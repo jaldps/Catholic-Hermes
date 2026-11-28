@@ -459,7 +459,7 @@ fun HomeScreen(
             Spacer(Modifier.height(ClusterGap))
         }
 
-        item(key = "today_invitation") {
+        if (!journey.completed) item(key = "today_invitation") {
             AppCard(Modifier.padding(horizontal = gutter).testTag("today_next_action")) {
                 Text(strings("Comienza aquí", "Start here", "Comece aqui"), style = styles.title2, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
                 Spacer(Modifier.height(6.dp))
@@ -469,8 +469,8 @@ fun HomeScreen(
                 if (!welcomed) {
                     Spacer(Modifier.height(8.dp))
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        androidx.compose.material3.TextButton(onClick = { showWelcome = true }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("welcome_personalize")) { Text(strings("Elige tu ritmo", "Choose your pace", "Escolha seu ritmo"), style = styles.footnote) }
-                        androidx.compose.material3.TextButton(onClick = { journeyStore.welcome(0, 5) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("welcome_skip")) { Text(strings("Ahora no", "Not now", "Agora não"), style = styles.footnote) }
+                        androidx.compose.material3.TextButton(onClick = { showWelcome = true }, colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = palette.textSecondary), modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("welcome_personalize")) { Text(strings("Elige tu ritmo", "Choose your pace", "Escolha seu ritmo"), style = styles.footnote) }
+                        androidx.compose.material3.TextButton(onClick = { journeyStore.welcome(0, 5) }, colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = palette.textSecondary), modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("welcome_skip")) { Text(strings("Ahora no", "Not now", "Agora não"), style = styles.footnote) }
                     }
                 }
             }

@@ -23,7 +23,7 @@ import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 
 /** What the welcome chose: whether it was answered, the profile (0 exploring, 1 returning, 2 practicing) and the minutes. */
-internal data class JourneyChoice(val welcomed: Boolean, val profile: Int, val minutes: Int)
+internal data class JourneyChoice(val welcomed: Boolean, val profile: Int, val minutes: Int, val completed: Boolean = false)
 
 /** A small independent store: journey choices never depend on database migrations. The backup carries it as `shared:beginner_journey`. */
 internal class BeginnerJourneyStore(context: Context) {
@@ -32,7 +32,7 @@ internal class BeginnerJourneyStore(context: Context) {
     val profile get() = prefs.getInt("profile", 0).takeIf { it in 0..2 } ?: 0
     val minutes get() = prefs.getInt("minutes", 5).takeIf { it in listOf(2, 5, 10) } ?: 5
     val step get() = prefs.getInt("step", 0).coerceIn(0, 6)
-    fun choice() = JourneyChoice(welcomed, profile, minutes)
+    fun choice() = JourneyChoice(welcomed, profile, minutes, step >= 6)
     /**
      * Saves the profile and time. The first-steps page starts at the profile's own step (returning 4, practicing 6) when the
      * answer is new or the profile changes; choosing only another time keeps the step already reached.

@@ -184,13 +184,6 @@ fun MoreScreen(
                     if (search != null) Box(Modifier.weight(1f).testTag("more_search_landscape")) {
                         EntryGroup(listOf(search), currentLanguage, modeFallback)
                     }
-                    Box(Modifier.weight(1f).testTag("explore_start_here")) {
-                        com.example.ui.design.AppCard {
-                            Text(pick("Empieza aquí", "Start here", "Comece aqui"), style = styles.title2, color = p.textPrimary, modifier = Modifier.semantics { heading() })
-                            Spacer(Modifier.height(8.dp))
-                            com.example.ui.design.AppPrimaryCapsule(pick("Dar un primer paso", "Take a first step", "Dar um primeiro passo"), onClick = onOpenBeginner, tag = "nav_beginner")
-                        }
-                    }
                 }
             },
             content = {
@@ -248,29 +241,6 @@ fun MoreScreen(
             }
         }
 
-        item(key = "more_beginner") {
-            com.example.ui.design.AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("explore_start_here")) {
-                Text(pick("Empieza aquí", "Start here", "Comece aqui"), style = styles.title2, color = p.textPrimary, modifier = Modifier.semantics { heading() })
-                Spacer(Modifier.height(8.dp))
-                Text(pick("Jesús, oración, primera Misa y confesión. Siete pasos a tu ritmo.", "Jesus, prayer, first Mass and confession. Seven steps at your pace.", "Jesus, oração, primeira Missa e confissão. Sete passos no seu ritmo."), style = styles.callout, color = p.textSecondary)
-                Spacer(Modifier.height(12.dp))
-                com.example.ui.design.AppPrimaryCapsule(pick("Dar un primer paso", "Take a first step", "Dar um primeiro passo"), onClick = onOpenBeginner, tag = "nav_beginner")
-            }
-        }
-        header("discover", pick("Descubre", "Discover", "Descubra"))
-        item(key = "more_discover_grid") {
-            val discover = study.take(6)
-            AppGrid(discover, columns = 2, spacing = 12.dp) { entry, m ->
-                val info = studyCardInfo(entry.tag, currentLanguage)
-                AppCategoryTile(
-                    label = info?.title ?: entry.title,
-                    icon = entry.icon ?: AppIcons.pair(entry.iconSlot).first,
-                    onClick = entry.onOpen,
-                    modifier = m,
-                    tag = entry.tag
-                )
-            }
-        }
         if (churchToday.isNotEmpty()) {
             header("church_near", pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você"))
             item(key = "more_church_near") { EntryGroup(churchToday, currentLanguage, modeFallback) }
