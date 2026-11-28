@@ -228,7 +228,7 @@ private fun OrderPage(
                             listOf(emblemCredit.author, emblemCredit.license, emblemCredit.source).map { it.trim() }.filter { it.isNotEmpty() }.joinToString(" · "),
                         style = com.example.ui.theme.LocalAppTextStyles.current.footnote,
                         color = com.example.ui.theme.LocalAppDesign.current.palette.textSecondary,
-                        modifier = Modifier.testTag("order_content_credit")
+                        modifier = Modifier.testTag("order_emblem_credit")
                     )
                 }
             }

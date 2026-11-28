@@ -201,7 +201,7 @@ fun MyPathHub(
             AppSectionHeader(tr("Hoy en mi camino", "Today on my path", "Hoje no meu caminho"), modifier = Modifier.testTag("my_path_today_header"))
         }
         item(key = "today") {
-            AppCard(Modifier.fillMaxWidth().testTag("my_path_today_highlight")) {
+            AppCard(Modifier.fillMaxWidth().testTag("my_path_today").testTag("my_path_today_highlight")) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("my_path_today_habits_card")) {
                     val done = habits?.done ?: 0
                     val total = DailyRule.habits.size

@@ -111,7 +111,7 @@ private val StudyTags = listOf(
 )
 private val InnerLifeTags = listOf("nav_my_path")
 private val ChurchTodayTags = listOf("nav_parishes", "nav_pilgrimage", "nav_churches_news")
-private val SettingsTags = listOf("app_bar_theme_button", "font_settings_button", "settings_welcome_profile", "backup_entry", "error_report_entry", "calendar_rules_settings", "app_bar_lang_button")
+private val SettingsTags = listOf("app_bar_theme_button", "font_settings_button", "settings_welcome_profile", "backup_entry", "error_report_entry", "calendar_rules_settings", "app_bar_lang_button", "preferences_recovery_settings")
 
 /**
  * Explore — the sixth tab: everything that does not earn a place in the tab
@@ -126,8 +126,8 @@ private val SettingsTags = listOf("app_bar_theme_button", "font_settings_button"
  * 4. **Settings** (appearance, font, language, image credits) with their
  *    current values, and the version.
  *
- * Every entry keeps its testTag on its clickable node; the scroll container
- * keeps `more_screen`.
+ * Every entry keeps its testTag on its clickable node, including destinations
+ * that are not part of Descubre; the scroll container keeps `more_screen`.
  */
 @Composable
 fun MoreScreen(
@@ -270,6 +270,16 @@ fun MoreScreen(
                     tag = entry.tag
                 )
             }
+        }
+        if (churchToday.isNotEmpty()) {
+            header("church_near", pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você"))
+            item(key = "more_church_near") { EntryGroup(churchToday, currentLanguage, modeFallback) }
+        }
+        val readMoreTags = setOf("nav_plans", "nav_scripture_study", "nav_saints", "nav_confession")
+        val readMore = leftovers.flatMap { it.entries }.filter { it.tag in readMoreTags }
+        if (readMore.isNotEmpty()) {
+            header("read_more", pick("Leer más", "Read more", "Ler mais"))
+            item(key = "more_read_more") { EntryGroup(readMore, currentLanguage, modeFallback) }
         }
         header("settings", pick("Ajustes", "Settings", "Ajustes"))
         item(key = "more_settings") {

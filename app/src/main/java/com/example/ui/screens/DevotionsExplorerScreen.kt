@@ -404,7 +404,7 @@ private fun DevotionPage(
                 Spacer(Modifier.height(6.dp))
                 Text(imageCreditLine(credit, language), style = styles.footnote, color = p.textSecondary,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
-                        .testTag("devotion_content_credit"))
+                        .testTag("devotion_image_credit"))
             }
             BlockGap(20.dp)
         }

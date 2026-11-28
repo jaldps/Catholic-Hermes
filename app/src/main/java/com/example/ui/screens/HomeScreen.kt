@@ -40,6 +40,7 @@ import androidx.compose.material.icons.outlined.NightsStay
 import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.material.icons.outlined.StarOutline
@@ -442,7 +443,18 @@ fun HomeScreen(
                 Quick(strings("Confesión", "Confession", "Confissão"), Icons.Outlined.Spa, onOpenConfession, "home_quick_confession")
             )
             AppGrid(quick, columns = 4, spacing = 12.dp) { item, m ->
-                AppCategoryTile(label = item.label, icon = item.icon, onClick = item.onClick, modifier = m, tag = item.tag)
+                val legacyTag = when (item.tag) {
+                    "home_quick_catechism" -> "home_gate_catechism"
+                    "home_quick_saints" -> "home_gate_saints"
+                    "home_quick_novenas" -> "home_gate_novenas"
+                    "home_quick_confession" -> "home_gate_confession"
+                    else -> null
+                }
+                if (legacyTag != null) Box(m.testTag(legacyTag)) {
+                    AppCategoryTile(label = item.label, icon = item.icon, onClick = item.onClick, tag = item.tag)
+                } else {
+                    AppCategoryTile(label = item.label, icon = item.icon, onClick = item.onClick, modifier = m, tag = item.tag)
+                }
             }
             Spacer(Modifier.height(ClusterGap))
         }
@@ -1059,15 +1071,20 @@ private fun FidelityCard(
             }
         }
         Spacer(Modifier.height(12.dp))
-        Box(Modifier.testTag("home_fidelity_open_habits")) {
-            AppListRow(
-                title = strings("Abrir Mi camino", "Open My path", "Abrir Meu caminho"),
-                subtitle = strings("Hábitos, diario y tentaciones", "Habits, journal and temptations", "Hábitos, diário e tentações"),
-                leadingIcon = Icons.Outlined.Spa,
-                onClick = onOpenHabits,
-                modifier = Modifier.testTag("home_open_temptations")
-            )
-        }
+        AppListRow(
+            title = strings("Abrir Mi camino", "Open My path", "Abrir Meu caminho"),
+            subtitle = strings("Hábitos, diario y tentaciones", "Habits, journal and temptations", "Hábitos, diário e tentações"),
+            leadingIcon = Icons.Outlined.Spa,
+            onClick = onOpenHabits,
+            modifier = Modifier.testTag("home_fidelity_open_habits")
+        )
+        AppListRow(
+            title = if (largeLabels) strings("Caídas y victorias", "Falls and victories", "Quedas e vitórias") else strings("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
+            subtitle = if (largeLabels) strings("Ayuda y oración", "Help and prayer", "Ajuda e oração") else strings("Registra una caída o una victoria", "Record a fall or a victory", "Registre uma queda ou uma vitória"),
+            leadingIcon = Icons.Outlined.Shield,
+            onClick = onOpenTemptations,
+            modifier = Modifier.testTag("home_open_temptations")
+        )
     }
 }
 

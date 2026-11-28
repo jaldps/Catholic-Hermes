@@ -328,7 +328,7 @@ private fun SaintDetail(
                 if (credit != null) {
                     Spacer(Modifier.height(6.dp))
                     Text(imageCreditLine(credit, language), style = styles.footnote, color = palette.textSecondary,
-                        modifier = Modifier.testTag("saint_content_credit"))
+                        modifier = Modifier.testTag("saint_image_credit"))
                 }
             }
         }
