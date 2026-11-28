@@ -26,6 +26,7 @@ import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Church
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.material.icons.outlined.VolunteerActivism
@@ -269,7 +270,7 @@ fun MyPathHub(
                 AppListRow(
                     title = tr("Diario", "Journal", "Diário"),
                     subtitle = tr("Intenciones, gratitud y gracias recibidas", "Intentions, gratitude and graces received", "Intenções, gratidão e graças recebidas"),
-                    leadingIcon = Icons.Outlined.AutoStories,
+                    leadingIcon = Icons.Outlined.EditNote,
                     onClick = { onOpenSection(MyPathSection.DIARY) },
                     modifier = Modifier.testTag("my_path_section_diary")
                 )

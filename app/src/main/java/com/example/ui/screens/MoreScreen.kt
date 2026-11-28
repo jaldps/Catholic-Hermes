@@ -29,6 +29,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Church
 import androidx.compose.material.icons.outlined.Collections
+import androidx.compose.material.icons.outlined.Favorite
+import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.outlined.HistoryEdu
+import androidx.compose.material.icons.outlined.LibraryBooks
+import androidx.compose.material.icons.outlined.Quiz
+import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Newspaper
 import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material3.Icon
@@ -241,6 +247,29 @@ fun MoreScreen(
             }
         }
 
+        header("discover", pick("Descubre", "Discover", "Descubra"))
+        item(key = "more_discover_grid") {
+            val discover = study.take(6)
+            AppGrid(discover, columns = 2, spacing = 12.dp) { entry, m ->
+                val info = studyCardInfo(entry.tag, currentLanguage)
+                val icon = when (entry.tag) {
+                    "nav_catechism" -> Icons.Outlined.School
+                    "nav_study_doctrine" -> Icons.Outlined.LibraryBooks
+                    "nav_study_mary_jesus" -> Icons.Outlined.Favorite
+                    "nav_study_history" -> Icons.Outlined.HistoryEdu
+                    "nav_questions" -> Icons.Outlined.Quiz
+                    "nav_study_orders" -> Icons.Outlined.Groups
+                    else -> AppIcons.pair(entry.iconSlot).first
+                }
+                AppCategoryTile(
+                    label = info?.title ?: entry.title,
+                    icon = entry.icon ?: icon,
+                    onClick = entry.onOpen,
+                    modifier = m,
+                    tag = entry.tag
+                )
+            }
+        }
         if (churchToday.isNotEmpty()) {
             header("church_near", pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você"))
             item(key = "more_church_near") { EntryGroup(churchToday, currentLanguage, modeFallback) }

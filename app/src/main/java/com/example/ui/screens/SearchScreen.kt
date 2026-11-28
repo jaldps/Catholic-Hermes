@@ -17,6 +17,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.LibraryBooks
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -270,10 +274,12 @@ fun SearchScreen(
                             AppListGroup {
                                 shown.forEach { r ->
                                     val icon = when (group.type) {
-                                        com.example.data.search.SearchType.BIBLE, com.example.data.search.SearchType.CATECHISM, com.example.data.search.SearchType.REFERENCE -> AppIcons.pair(AppIconSlot.BIBLE).first
-                                        com.example.data.search.SearchType.PRAYER, com.example.data.search.SearchType.NOVENA, com.example.data.search.SearchType.DEVOTION -> AppIcons.pair(AppIconSlot.PRAYERS).first
-                                        com.example.data.search.SearchType.SAINT -> AppIcons.pair(AppIconSlot.DOCTRINE).first
-                                        com.example.data.search.SearchType.COURSE, com.example.data.search.SearchType.PLAN -> AppIcons.pair(AppIconSlot.CATECHISM).first
+                                        com.example.data.search.SearchType.BIBLE, com.example.data.search.SearchType.REFERENCE -> AppIcons.pair(AppIconSlot.BIBLE).first
+                                        com.example.data.search.SearchType.CATECHISM -> Icons.Outlined.School
+                                        com.example.data.search.SearchType.PRAYER, com.example.data.search.SearchType.NOVENA, com.example.data.search.SearchType.DEVOTION -> AppIcons.pair(AppIconSlot.ROSARY).first
+                                        com.example.data.search.SearchType.SAINT -> Icons.Outlined.Person
+                                        com.example.data.search.SearchType.PLAN -> Icons.Outlined.CalendarMonth
+                                        com.example.data.search.SearchType.COURSE -> Icons.Outlined.LibraryBooks
                                         else -> AppIcons.pair(AppIconSlot.MORE).first
                                     }
                                     AppListRow(

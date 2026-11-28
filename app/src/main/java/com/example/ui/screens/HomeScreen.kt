@@ -39,6 +39,7 @@ import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.NightsStay
 import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Route
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Place
@@ -103,6 +104,8 @@ import com.example.ui.design.AppCategoryTile
 import com.example.ui.design.AppChevron
 import com.example.ui.AppDestination
 import com.example.ui.design.AppEdgeToEdge
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppIcons
 import com.example.ui.design.AppGlassIconButton
 import com.example.ui.design.AppGlassSurface
 import com.example.ui.design.AppGrid
@@ -439,8 +442,8 @@ fun HomeScreen(
             val quick = listOf(
                 Quick(strings("Catecismo", "Catechism", "Catecismo"), Icons.Outlined.MenuBook, onNavigateToCatechism, "home_quick_catechism"),
                 Quick(strings("Santos", "Saints", "Santos"), Icons.Outlined.Person, onOpenSaints, "home_quick_saints"),
-                Quick(strings("Novenas", "Novenas", "Novenas"), Icons.Outlined.AutoStories, onNavigateToPrayers, "home_quick_novenas"),
-                Quick(strings("Confesión", "Confession", "Confissão"), Icons.Outlined.Spa, onOpenConfession, "home_quick_confession")
+                Quick(strings("Novenas", "Novenas", "Novenas"), AppIcons.pair(AppIconSlot.ROSARY).first, onNavigateToPrayers, "home_quick_novenas"),
+                Quick(strings("Confesión", "Confession", "Confissão"), Icons.Outlined.Church, onOpenConfession, "home_quick_confession")
             )
             AppGrid(quick, columns = 4, spacing = 12.dp) { item, m ->
                 val legacyTag = when (item.tag) {
@@ -1074,7 +1077,7 @@ private fun FidelityCard(
         AppListRow(
             title = strings("Abrir Mi camino", "Open My path", "Abrir Meu caminho"),
             subtitle = strings("Hábitos, diario y tentaciones", "Habits, journal and temptations", "Hábitos, diário e tentações"),
-            leadingIcon = Icons.Outlined.Spa,
+            leadingIcon = Icons.Outlined.Route,
             onClick = onOpenHabits,
             modifier = Modifier.testTag("home_fidelity_open_habits")
         )
