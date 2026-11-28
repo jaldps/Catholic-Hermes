@@ -33,6 +33,27 @@ Sin defectos abiertos en los ejes revisados: un solo oro, sin fecha duplicada, j
 
 Ninguna. Todos los cambios caben en `HomeScreen.kt` y en el cableado de `MainApp.kt`.
 
+## 2. Mi camino (`MyPathScreen.kt`)
+
+### Qué cambió
+
+- La tarjeta de «Hoy en mi camino» es ahora una tarjeta destacada con anillo de progreso, título «Hábitos» y una sola fila «Abrir Mi camino»; conserva el tag `my_path_today_habits` y `my_path_today_habits_card`.
+- El grupo de secciones (Diario, Tentaciones y victorias, Prácticas) y la entrada independiente de Confesión quedan intactos, con sus tags.
+- Solo rama vertical; el panel `AppPageLayout` de `LandscapePhone` no se tocó.
+
+### Crítica
+
+Hallazgo corregido: la primera versión de la tarjeta repetía el encabezado «Hoje no meu caminho» dentro de la tarjeta, justo debajo del encabezado de sección. Se sustituyó por «Hábitos», que es el contenido de la tarjeta. Evidencia: dump de UI a 130 % mostró dos nodos con el mismo texto antes del arreglo y uno después.
+
+### Evidencia
+
+- Capturas al 60 %: `docs/tasks/T-072-shots/mypath/antes/` y `docs/tasks/T-072-shots/mypath/despues/`, Día y Noche.
+- Compilación: `BUILD SUCCESSFUL in 4m 03s` con el overlay Hermes Preview. Tests no ejecutados (regla 11).
+
+### Peticiones para la capa compartida
+
+Ninguna.
+
 ## Pendiente
 
-Mi camino, Explorar/Ajustes, Confesión, Búsqueda y fichas (secciones 2–6 del encargo).
+Explorar/Ajustes, Confesión, Búsqueda y fichas (secciones 3–6 del encargo).
