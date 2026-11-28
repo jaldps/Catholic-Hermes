@@ -479,14 +479,14 @@ fun HomeScreen(
         // The liturgical day: the season once, the week and obligation on one line.
         item {
             val seasonName = liturgicalDay.seasonName.get(currentLanguage)
-            val week = Regex("""(\d{1,2})\.?[ªa]?\s+Semana""", RegexOption.IGNORE_CASE)
-                .find(liturgicalDay.celebrationTitle.get(currentLanguage))?.groupValues?.get(1)
-            val detail = week?.let { n -> strings("Semana $n del Tiempo Ordinario", "Ordinary Time · Week $n", "Semana $n do Tempo Comum") }
-                ?: seasonDetail(
-                    season = seasonName,
-                    celebration = liturgicalDay.celebrationTitle.get(currentLanguage),
-                    rule = liturgicalDay.fastingRule?.get(currentLanguage)
-                )
+            val celebration = liturgicalDay.celebrationTitle.get(currentLanguage).trim()
+            val rankText = liturgicalDay.rank.get(currentLanguage).trim()
+            val ferial = rankText.equals("Feria", true) || rankText.equals("Weekday", true) ||
+                rankText.equals("Féria", true) || rankText.equals("Domingo", true) || rankText.equals("Sunday", true)
+            val weekLabel = liturgicalWeek(celebration, currentLanguage)
+            val core = if (ferial && weekLabel != null) weekLabel else celebration
+            val rule = liturgicalDay.fastingRule?.get(currentLanguage)?.trim().takeIf { !it.isNullOrBlank() }
+            val detail = listOfNotNull(core.takeIf { it.isNotBlank() }, rule).joinToString(" · ").ifBlank { null }
             AppSectionHeader(title = strings("Hoy en la Iglesia", "Today in the Church", "Hoje na Igreja"), modifier = Modifier.testTag("home_church_today_heading"))
             AppSeasonCard(
                 season = seasonName,
@@ -1175,7 +1175,48 @@ internal fun scriptureRef(reference: String, language: AppLanguage): String {
  * Season card detail on one line: the celebration without repeating the
  * season ("Domingo 32 del Tiempo Ordinario" → "Domingo XXXII") then the rule.
  */
-internal fun seasonDetail(season: String, celebration: String, rule: String?): String? {
+/** Week label taken from the calendar's own celebration title, never from the season name. */
+private fun liturgicalWeek(title: String, language: AppLanguage): String? {
+    val pt = Regex("""(\d{1,2})\.?[ªa]?\s+Semana""", RegexOption.IGNORE_CASE).find(title)?.groupValues?.get(1)
+    if (pt != null) return "$pt.ª Semana"
+    val es = Regex("""semana\s+([IVXLCDM]+)""", RegexOption.IGNORE_CASE).find(title)?.groupValues?.get(1)
+    if (es != null) {
+        val n = romanToWeek(es)
+        return if (n > 0) "Semana $n" else null
+    }
+    val en = Regex("""of the ([A-Za-z-]+) Week""", RegexOption.IGNORE_CASE).find(title)?.groupValues?.get(1)
+    if (en != null) {
+        val n = ordinalWeek(en.lowercase())
+        return if (n > 0) "Week $n" else null
+    }
+    return null
+}
+
+private fun romanToWeek(s: String): Int {
+    val values = mapOf('I' to 1, 'V' to 5, 'X' to 10, 'L' to 50, 'C' to 100, 'D' to 500, 'M' to 1000)
+    var total = 0
+    var prev = 0
+    for (ch in s.uppercase().reversed()) {
+        val v = values[ch] ?: return 0
+        if (v < prev) total -= v else { total += v; prev = v }
+    }
+    return total
+}
+
+private fun ordinalWeek(word: String): Int {
+    val small = listOf("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
+        "eleventh", "twelfth", "thirteenth", "fourteenth", " fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth")
+    small.indexOf(word).takeIf { it >= 0 }?.let { return it + 1 }
+    val tens = mapOf("twenty" to 20, "thirty" to 30, "forty" to 40, "fifty" to 50)
+    val units = mapOf("first" to 1, "second" to 2, "third" to 3, "fourth" to 4, "fifth" to 5, "sixth" to 6, "seventh" to 7, "eighth" to 8, "ninth" to 9)
+    for ((t, base) in tens) if (word.startsWith(t)) {
+        val rest = word.removePrefix(t).trimStart('-')
+        return base + (units[rest] ?: 0)
+    }
+    return 0
+}
+
+fun seasonDetail(season: String, celebration: String, rule: String?): String? {
     val cel = celebration.trim().takeUnless { it.isBlank() || it.equals(season, ignoreCase = true) }
         ?.let { c ->
             val stripped = Regex(
