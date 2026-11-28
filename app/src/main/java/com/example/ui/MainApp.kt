@@ -638,6 +638,8 @@ fun MainApp(
                         onOpenAppearance = { showCustomizerModal = true },
                         onOpenFontPicker = { showFontPicker = true },
                         onNavigateToMore = { go(AppDestination.MORE) },
+                        onOpenSaints = { go(AppDestination.SAINTS) },
+                        onOpenConfession = { go(AppDestination.CONFESSION) },
                         onOpenBeginner = { go(AppDestination.BEGINNER) },
                         onOpenSuggestion = { openSuggestion(it) },
                         onNavigateToHabits = { openHabits() },

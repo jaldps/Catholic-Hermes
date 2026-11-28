@@ -38,6 +38,7 @@ import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.NightsStay
 import androidx.compose.material.icons.outlined.NotificationsNone
+import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material.icons.outlined.Spa
@@ -169,6 +170,10 @@ fun HomeScreen(
     /** Supplied with the same date as [verseOfTheDay] by MainApp. */
     dailyVerseCanonicalReference: String? = null,
     onNavigateToMore: () -> Unit = {},
+    /** Quick access: open the Saints catalogue, not the Explore hub. */
+    onOpenSaints: () -> Unit = onNavigateToMore,
+    /** Quick access: open Confession itself, not the inner-life hub. */
+    onOpenConfession: () -> Unit = onNavigateToSpiritualLife,
     onOpenAppearance: () -> Unit = {},
     onOpenFontPicker: () -> Unit = {},
     // Pregunta del día data + entry point: "Leer respuesta" opens the Questions
@@ -393,8 +398,9 @@ fun HomeScreen(
         item {
             AppHeroHeader(
                 assetPath = heroAsset,
-                title = strings("Hoy", "Today", "Hoje"),
+                title = strings("¡Bienvenido!", "Welcome!", "Bem-vindo!"),
                 eyebrow = dateEyebrow,
+                meta = strings("Tu día con Dios", "Your day with God", "Seu dia com Deus"),
                 modifier = Modifier.testTag("screen_header_illustration")
             ) {
                 AppGlassIconButton(
@@ -414,14 +420,62 @@ fun HomeScreen(
             }
         }
 
+        item(key = "home_search") {
+            AppListGroup {
+                AppListRow(
+                    title = strings("Buscar", "Search", "Buscar"),
+                    subtitle = strings("Oraciones, santos, Catecismo, Biblia…", "Prayers, saints, Catechism, Bible…", "Orações, santos, Catecismo, Bíblia…"),
+                    leadingIcon = Icons.Outlined.Search,
+                    onClick = onOpenSearch,
+                    modifier = Modifier.testTag("home_search_row")
+                )
+            }
+            Spacer(Modifier.height(ClusterGap))
+        }
+
+        item(key = "home_quick_access") {
+            data class Quick(val label: String, val icon: ImageVector, val onClick: () -> Unit, val tag: String)
+            val quick = listOf(
+                Quick(strings("Catecismo", "Catechism", "Catecismo"), Icons.Outlined.MenuBook, onNavigateToCatechism, "home_quick_catechism"),
+                Quick(strings("Santos", "Saints", "Santos"), Icons.Outlined.Person, onOpenSaints, "home_quick_saints"),
+                Quick(strings("Novenas", "Novenas", "Novenas"), Icons.Outlined.AutoStories, onNavigateToPrayers, "home_quick_novenas"),
+                Quick(strings("Confesión", "Confession", "Confissão"), Icons.Outlined.Spa, onOpenConfession, "home_quick_confession")
+            )
+            AppGrid(quick, columns = 4, spacing = 12.dp) { item, m ->
+                AppCategoryTile(label = item.label, icon = item.icon, onClick = item.onClick, modifier = m, tag = item.tag)
+            }
+            Spacer(Modifier.height(ClusterGap))
+        }
+
+        item(key = "today_invitation") {
+            AppCard(Modifier.padding(horizontal = gutter).testTag("today_next_action")) {
+                Text(strings("Comienza aquí", "Start here", "Comece aqui"), style = styles.title2, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
+                Spacer(Modifier.height(6.dp))
+                Text(strings("${journey.minutes} min · Un paso sencillo, a tu ritmo", "${journey.minutes} min · One simple step, at your pace", "${journey.minutes} min · Um passo simples, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
+                Spacer(Modifier.height(16.dp))
+                AppPrimaryCapsule(strings("Dar un primer paso", "Take a first step", "Dar um primeiro passo"), onClick = onOpenBeginner, tag = "today_begin")
+                if (!welcomed) {
+                    Spacer(Modifier.height(8.dp))
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        androidx.compose.material3.TextButton(onClick = { showWelcome = true }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("welcome_personalize")) { Text(strings("Elige tu ritmo", "Choose your pace", "Escolha seu ritmo"), style = styles.footnote) }
+                        androidx.compose.material3.TextButton(onClick = { journeyStore.welcome(0, 5) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("welcome_skip")) { Text(strings("Ahora no", "Not now", "Agora não"), style = styles.footnote) }
+                    }
+                }
+            }
+            Spacer(Modifier.height(ClusterGap))
+        }
         // The liturgical day: the season once, the week and obligation on one line.
         item {
             val seasonName = liturgicalDay.seasonName.get(currentLanguage)
-            val detail = seasonDetail(
-                season = seasonName,
-                celebration = liturgicalDay.celebrationTitle.get(currentLanguage),
-                rule = liturgicalDay.fastingRule?.get(currentLanguage)
-            )
+            val week = Regex("""(\d{1,2})\.?[ªa]?\s+Semana""", RegexOption.IGNORE_CASE)
+                .find(liturgicalDay.celebrationTitle.get(currentLanguage))?.groupValues?.get(1)
+            val detail = week?.let { n -> strings("Semana $n del Tiempo Ordinario", "Ordinary Time · Week $n", "Semana $n do Tempo Comum") }
+                ?: seasonDetail(
+                    season = seasonName,
+                    celebration = liturgicalDay.celebrationTitle.get(currentLanguage),
+                    rule = liturgicalDay.fastingRule?.get(currentLanguage)
+                )
+            AppSectionHeader(title = strings("Hoy en la Iglesia", "Today in the Church", "Hoje na Igreja"), modifier = Modifier.testTag("home_church_today_heading"))
             AppSeasonCard(
                 season = seasonName,
                 detail = detail,
@@ -592,7 +646,7 @@ fun HomeScreen(
                         // One primary action, with a glass play circle beside it.
                         Spacer(Modifier.height(16.dp))
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            AppPrimaryCapsule(
+                            AppSecondaryCapsule(
                                 label = strings("Ver la liturgia de hoy", "Open today’s liturgy", "Ver a liturgia de hoje"),
                                 onClick = onNavigateToMissal,
                                 fillWidth = false,
@@ -683,23 +737,6 @@ fun HomeScreen(
             }
         }
 
-        item(key = "today_invitation") {
-            AppCard(Modifier.padding(horizontal = gutter).testTag("today_next_action")) {
-                Text(strings("Un momento con Dios", "A moment with God", "Um momento com Deus"), style = styles.title2, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
-                Spacer(Modifier.height(6.dp))
-                Text(strings("${journey.minutes} min · Un paso sencillo, a tu ritmo", "${journey.minutes} min · One simple step, at your pace", "${journey.minutes} min · Um passo simples, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
-                Spacer(Modifier.height(16.dp))
-                AppSecondaryCapsule(strings("Comenzar", "Begin", "Começar"), onClick = onOpenBeginner, tag = "today_begin")
-                if (!welcomed) {
-                    Spacer(Modifier.height(8.dp))
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        androidx.compose.material3.TextButton(onClick = { showWelcome = true }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("welcome_personalize")) { Text(strings("Elige tu ritmo", "Choose your pace", "Escolha seu ritmo"), style = styles.footnote) }
-                        androidx.compose.material3.TextButton(onClick = { journeyStore.welcome(0, 5) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("welcome_skip")) { Text(strings("Ahora no", "Not now", "Agora não"), style = styles.footnote) }
-                    }
-                }
-            }
-            Spacer(Modifier.height(ClusterGap))
-        }
         item(key = "today_continue_rosary") {
             val session = remember(now) { RosarySessionStore.load(context) }
             if (session != null && (session.rosaryStep > 0 || session.mercyStep > 0)) {
@@ -819,23 +856,6 @@ fun HomeScreen(
             }
         }
 
-        // Gateways to the rest of the faith.
-        item {
-            data class Gate(val label: String, val icon: ImageVector, val onClick: () -> Unit, val tag: String)
-            val gates = listOf(
-                Gate(strings("Catecismo", "Catechism", "Catecismo"), Icons.Outlined.MenuBook, onNavigateToCatechism, "home_gate_catechism"),
-                Gate(strings("Iglesias", "Churches", "Igrejas"), Icons.Outlined.Church, onNavigateToChurches, "home_gate_churches"),
-                Gate(strings("Santuarios", "Shrines", "Santuários"), Icons.Outlined.Place, onNavigateToShrines, "home_gate_shrines"),
-                Gate(strings("Trivia", "Trivia", "Quiz"), Icons.Outlined.StarOutline, onNavigateToQuiz, "home_gate_trivia"),
-                Gate(strings("Vida interior", "Inner life", "Vida interior"), Icons.Outlined.Spa, onNavigateToSpiritualLife, "home_gate_spiritual"),
-                Gate(strings("Explorar", "Explore", "Explorar"), Icons.Outlined.GridView, onNavigateToMore, "home_more_settings")
-            )
-            Spacer(Modifier.height(SectionLead))
-            AppSectionHeader(title = strings("Explorar la fe", "Explore the faith", "Explorar a fé"))
-            AppGrid(gates, columns = 3) { gate, m ->
-                AppCategoryTile(label = gate.label, icon = gate.icon, onClick = gate.onClick, modifier = m, tag = gate.tag)
-            }
-        }
         } // optional Today discovery
     }
 }
@@ -1039,15 +1059,15 @@ private fun FidelityCard(
             }
         }
         Spacer(Modifier.height(12.dp))
-        AppSecondaryCapsule(strings("Ver mis prácticas", "View my practices", "Ver minhas práticas"), onClick = onOpenHabits, tag = "home_fidelity_open_habits")
-        Spacer(Modifier.height(4.dp))
-        AppListRow(
-            title = if (largeLabels) strings("Caídas y victorias", "Falls and victories", "Quedas e vitórias") else strings("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
-            subtitle = if (largeLabels) strings("Ayuda y oración", "Help and prayer", "Ajuda e oração") else strings("Registra una caída o una victoria", "Record a fall or a victory", "Registre uma queda ou uma vitória"),
-            leadingIcon = if (largeLabels) null else Icons.Outlined.Spa,
-            onClick = onOpenTemptations,
-            modifier = Modifier.testTag("home_open_temptations")
-        )
+        Box(Modifier.testTag("home_fidelity_open_habits")) {
+            AppListRow(
+                title = strings("Abrir Mi camino", "Open My path", "Abrir Meu caminho"),
+                subtitle = strings("Hábitos, diario y tentaciones", "Habits, journal and temptations", "Hábitos, diário e tentações"),
+                leadingIcon = Icons.Outlined.Spa,
+                onClick = onOpenHabits,
+                modifier = Modifier.testTag("home_open_temptations")
+            )
+        }
     }
 }
 
