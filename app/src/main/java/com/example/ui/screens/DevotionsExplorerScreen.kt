@@ -1,10 +1,12 @@
 package com.example.ui.screens
 
+import coil.compose.AsyncImage
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -25,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -378,21 +381,31 @@ private fun DevotionPage(
     val styles = LocalAppTextStyles.current
     val p = design.palette
     LaunchedEffect(Unit) { nav.voice.prepare() }
+    val artPath = LocalReaderArt.current
     ReaderPage(
         title = title,
         eyebrow = eyebrow,
         meta = alias,
         pageTag = "devotion_detail_$id"
     ) {
-        if (credit != null) item(key = "image_credit") {
-            val uriHandler = LocalUriHandler.current
-            val url = credit.safeUrl
-            Text(
-                imageCreditLine(credit, language), style = styles.footnote, color = p.textSecondary,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
-                    .then(if (url != null) Modifier.clickable(role = Role.Button) { runCatching { uriHandler.openUri(url) } } else Modifier)
-                    .testTag("devotion_image_credit")
-            )
+        if (artPath != null) item(key = "content_image") {
+            androidx.compose.foundation.layout.Box(
+                Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
+                    .clip(design.shapes.card).testTag("devotion_content_image_card")
+            ) {
+                AsyncImage(
+                    model = "file:///android_asset/$artPath",
+                    contentDescription = title,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    modifier = Modifier.fillMaxWidth().aspectRatio(4f / 5f)
+                )
+            }
+            if (credit != null) {
+                Spacer(Modifier.height(6.dp))
+                Text(imageCreditLine(credit, language), style = styles.footnote, color = p.textSecondary,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
+                        .testTag("devotion_content_credit"))
+            }
             BlockGap(20.dp)
         }
         // The devotion's story, read aloud; the prayer below keeps its own button.

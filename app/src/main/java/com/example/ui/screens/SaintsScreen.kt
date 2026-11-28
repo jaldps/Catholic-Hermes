@@ -4,6 +4,7 @@ import com.example.data.repository.DevotionImageCredits
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
+import coil.compose.AsyncImage
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -29,6 +30,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -43,6 +45,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
@@ -297,16 +300,6 @@ private fun SaintDetail(
                 assetPath = imagePath ?: "heroes/lumen/saints.jpg",
                 eyebrow = saintDateLabel(celebration.month, celebration.day, language) + " · " + celebration.rank.displayName.get(language)
             )
-            if (credit != null) {
-                val uriHandler = LocalUriHandler.current
-                val url = credit.safeUrl
-                Text(
-                    imageCreditLine(credit, language), style = styles.footnote, color = palette.textSecondary,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = gutter).padding(top = 4.dp, bottom = 6.dp)
-                        .then(if (url != null) Modifier.clickable(role = Role.Button) { runCatching { uriHandler.openUri(url) } } else Modifier)
-                        .testTag("saint_image_credit")
-                )
-            }
             if (showBack) Row(Modifier.padding(horizontal = gutter).padding(top = 4.dp)) {
                 AppSecondaryButton(tr("Todos los santos", "All saints", "Todos os santos"), onBack, leadingIcon = Icons.AutoMirrored.Outlined.ArrowBack, modifier = Modifier.testTag("saint_detail_back"))
             }
@@ -321,6 +314,21 @@ private fun SaintDetail(
                         },
                         tag = "saint_listen_button"
                     )
+                }
+            }
+        }
+        if (imagePath != null) item(key = "content_image") {
+            AppCard(card.testTag("saint_content_image_card")) {
+                AsyncImage(
+                    model = "file:///android_asset/$imagePath",
+                    contentDescription = celebration.title.get(language),
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    modifier = Modifier.fillMaxWidth().aspectRatio(4f / 5f).clip(design.shapes.card)
+                )
+                if (credit != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(imageCreditLine(credit, language), style = styles.footnote, color = palette.textSecondary,
+                        modifier = Modifier.testTag("saint_content_credit"))
                 }
             }
         }

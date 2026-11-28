@@ -117,6 +117,27 @@ Sin defectos en las capturas a 130 %: campo en lo alto, grupos con título y fil
 
 Ninguna.
 
-## Pendiente
+## 6. Fichas (`SaintsScreen.kt`, `DevotionsExplorerScreen.kt`, `DoctrineOrders.kt`)
 
-Fichas de santo, devoción y orden (sección 6 del encargo).
+### Qué cambió
+
+- Las tres fichas muestran ahora una imagen de contenido en tarjeta 4:5 con el crédito debajo en `footnote`.
+- Se eliminaron los créditos duplicados que quedaban junto al banner o al final de la ficha; cada imagen tiene un solo crédito, bajo su tarjeta.
+- El banner sigue siendo el común (`AppDetailHeader` / `ReaderPage`), y las secciones siguen en tarjetas con sus tags.
+
+### Crítica
+
+El primer render mostró dos veces «Imagem: Public domain · Wikimedia Commons» en la ficha de devoción. Se rastreó al crédito antiguo junto al banner y al nuevo crédito bajo la tarjeta; se eliminó el antiguo en las tres fichas. El segundo render muestra un solo crédito por imagen.
+
+### Evidencia
+
+- Capturas al 60 %: `docs/tasks/T-072-shots/details/{santo,devocion,orden}/`, Día y Noche (con segunda captura tras desplazar).
+- Compilación: `BUILD SUCCESSFUL in 2m 40s` con el overlay Hermes Preview. Tests no ejecutados (regla 11).
+
+### Peticiones para la capa compartida
+
+Ninguna nueva además del botón destructivo de la sección 4.
+
+## Cierre
+
+Las 6 pantallas del lote B están entregadas con un push por pantalla. No se tocaron los archivos de T-071 (`RosaryScreen`, `ChapletUi`, `PrayersAndNovenasScreen`, `BibleScreen`, lector de `CatechismScreen`), `ui/design`, `ui/theme`, contenido religioso, `assets/`, `data/`, versiones, firma ni Room.

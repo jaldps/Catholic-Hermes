@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -25,6 +26,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import com.example.ui.design.AppCard
 import com.example.ui.design.AppSearchField
 import androidx.compose.material3.Text
 import com.example.data.models.AppLanguage
@@ -208,6 +210,30 @@ private fun OrderPage(
             ReaderActionRow(language, nav.voice, speak, null, "order_listen_button", null, title = name)
             BlockGap(24.dp)
         }
+        item(key = "content_image") {
+            AppCard(
+                com.example.ui.theme.LocalAppDesign.current.spacing.gutter.let { Modifier.fillMaxWidth().padding(horizontal = it) }
+                    .testTag("order_content_image_card")
+            ) {
+                androidx.compose.foundation.layout.Box(
+                    Modifier.fillMaxWidth().aspectRatio(4f / 5f),
+                    contentAlignment = androidx.compose.ui.Alignment.Center
+                ) {
+                    EmblemPlate(order.id, 200.dp, abbreviation = order.abbreviation, contentDescription = name, tag = "order_content_emblem")
+                }
+                if (emblemCredit != null) {
+                    Spacer(Modifier.height(6.dp))
+                    androidx.compose.material3.Text(
+                        language.tr("Emblema: ", "Emblem: ", "Emblema: ") +
+                            listOf(emblemCredit.author, emblemCredit.license, emblemCredit.source).map { it.trim() }.filter { it.isNotEmpty() }.joinToString(" · "),
+                        style = com.example.ui.theme.LocalAppTextStyles.current.footnote,
+                        color = com.example.ui.theme.LocalAppDesign.current.palette.textSecondary,
+                        modifier = Modifier.testTag("order_content_credit")
+                    )
+                }
+            }
+            BlockGap(20.dp)
+        }
         item(key = "description") {
             ReadingParagraphs(description, lead = true)
             BlockGap(28.dp)
@@ -217,20 +243,6 @@ private fun OrderPage(
             BlockGap(28.dp)
         }
         orderExtras(order, language)
-        if (emblemCredit != null) item(key = "emblem_credit") {
-            val uriHandler = androidx.compose.ui.platform.LocalUriHandler.current
-            val url = emblemCredit.safeUrl
-            val parts = listOf(emblemCredit.author, emblemCredit.license, emblemCredit.source).map { it.trim() }.filter { it.isNotEmpty() }
-            androidx.compose.material3.Text(
-                language.tr("Emblema: ", "Emblem: ", "Emblema: ") + parts.joinToString(" · "),
-                style = com.example.ui.theme.LocalAppTextStyles.current.footnote,
-                color = com.example.ui.theme.LocalAppDesign.current.palette.textSecondary,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = com.example.ui.theme.LocalAppDesign.current.spacing.gutter)
-                    .then(if (url != null) Modifier.clickable(role = androidx.compose.ui.semantics.Role.Button) { runCatching { uriHandler.openUri(url) } } else Modifier)
-                    .testTag("order_emblem_credit")
-            )
-            BlockGap(20.dp)
-        }
         item(key = "footer") {
             SequenceFooter(
                 language,
