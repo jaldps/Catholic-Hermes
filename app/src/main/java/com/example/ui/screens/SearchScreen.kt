@@ -45,6 +45,8 @@ import com.example.ui.design.LocalCompactSearch
 import com.example.ui.design.AppSearchField
 import com.example.ui.design.AppChip
 import com.example.ui.design.AppEdgeToEdge
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppIcons
 import com.example.ui.design.AppEmptyState
 import com.example.ui.design.AppLargeTitleHeader
 import com.example.ui.design.AppListGroup
@@ -267,9 +269,17 @@ fun SearchScreen(
                             )
                             AppListGroup {
                                 shown.forEach { r ->
+                                    val icon = when (group.type) {
+                                        com.example.data.search.SearchType.BIBLE, com.example.data.search.SearchType.CATECHISM, com.example.data.search.SearchType.REFERENCE -> AppIcons.pair(AppIconSlot.BIBLE).first
+                                        com.example.data.search.SearchType.PRAYER, com.example.data.search.SearchType.NOVENA, com.example.data.search.SearchType.DEVOTION -> AppIcons.pair(AppIconSlot.PRAYERS).first
+                                        com.example.data.search.SearchType.SAINT -> AppIcons.pair(AppIconSlot.DOCTRINE).first
+                                        com.example.data.search.SearchType.COURSE, com.example.data.search.SearchType.PLAN -> AppIcons.pair(AppIconSlot.CATECHISM).first
+                                        else -> AppIcons.pair(AppIconSlot.MORE).first
+                                    }
                                     AppListRow(
                                         title = r.title,
                                         subtitle = r.snippet ?: r.subtitle,
+                                        leadingIcon = icon,
                                         onClick = { onOpen(r.target) },
                                         modifier = Modifier.testTag("search_result_${group.type.tag}_${r.id}")
                                     )

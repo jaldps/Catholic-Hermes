@@ -97,6 +97,26 @@ Se revisaron las capturas del teléfono a 130 % y el código. Hallazgo: el botó
 
 - `AppDestructiveButton` (o parámetro `destructive` en `AppSecondaryButton`) con el rojo de iglesia del §5.6, para no depender del diálogo como única señal visual.
 
+## 5. Búsqueda (`SearchScreen.kt`)
+
+### Qué cambió
+
+- Las filas de resultados llevan ahora `leadingIcon` según el tipo (Biblia/Catecismo/Referencia, oración/novena/devoción, santo, curso/plan, otros), de modo que cada resultado usa el pozo de icono compartido.
+- El campo sigue siendo el `AppSearchBar` común y se conservan todos los tags de resultado y de grupo.
+
+### Crítica
+
+Sin defectos en las capturas a 130 %: campo en lo alto, grupos con título y filas con pozo visible, sin duplicados. No se encontró ninguna fila sin icono en los resultados visibles (`Deus`, 55 resultados).
+
+### Evidencia
+
+- Capturas al 60 %: `docs/tasks/T-072-shots/search/`, Día y Noche.
+- Compilación: `BUILD SUCCESSFUL in 2m 37s` con el overlay Hermes Preview. Tests no ejecutados (regla 11).
+
+### Peticiones para la capa compartida
+
+Ninguna.
+
 ## Pendiente
 
-Búsqueda y fichas (secciones 5–6 del encargo).
+Fichas de santo, devoción y orden (sección 6 del encargo).
