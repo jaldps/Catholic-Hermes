@@ -330,7 +330,9 @@ internal fun imageCreditLine(c: DevotionImageCredit, language: AppLanguage): Str
         return prefix + c.license.removePrefix("Derechos: ").trim()
     }
     if (c.userSupplied) return language.tr("Foto aportada por el usuario", "Photo supplied by the user", "Foto enviada pelo usuário")
-    val parts = listOf(c.author, c.license, c.source).map { it.trim() }.filter { it.isNotEmpty() }
+    val license = if (c.license.equals("Public domain", ignoreCase = true))
+        language.tr("Dominio público", "Public domain", "Domínio público") else c.license
+    val parts = listOf(c.author, license, c.source).map { it.trim() }.filter { it.isNotEmpty() }
     return language.tr("Imagen: ", "Image: ", "Imagem: ") + parts.joinToString(" · ")
 }
 
@@ -397,13 +399,17 @@ private fun DevotionPage(
                     model = "file:///android_asset/$artPath",
                     contentDescription = title,
                     contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    alignment = androidx.compose.ui.Alignment.TopCenter,
                     modifier = Modifier.fillMaxWidth().aspectRatio(4f / 5f)
                 )
             }
             if (credit != null) {
                 Spacer(Modifier.height(6.dp))
+                val uriHandler = LocalUriHandler.current
+                val url = credit.safeUrl
                 Text(imageCreditLine(credit, language), style = styles.footnote, color = p.textSecondary,
                     modifier = Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
+                        .then(if (url != null) Modifier.clickable(role = Role.Button) { runCatching { uriHandler.openUri(url) } } else Modifier)
                         .testTag("devotion_image_credit"))
             }
             BlockGap(20.dp)

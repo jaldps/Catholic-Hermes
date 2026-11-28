@@ -300,9 +300,6 @@ private fun SaintDetail(
                 assetPath = imagePath ?: "heroes/lumen/saints.jpg",
                 eyebrow = saintDateLabel(celebration.month, celebration.day, language) + " · " + celebration.rank.displayName.get(language)
             )
-            if (showBack) Row(Modifier.padding(horizontal = gutter).padding(top = 4.dp)) {
-                AppSecondaryButton(tr("Todos los santos", "All saints", "Todos os santos"), onBack, leadingIcon = Icons.AutoMirrored.Outlined.ArrowBack, modifier = Modifier.testTag("saint_detail_back"))
-            }
             if (ttsManager != null && speakText.isNotEmpty()) {
                 Row(Modifier.padding(horizontal = gutter).padding(top = 10.dp)) {
                     AppSecondaryCapsule(
@@ -321,14 +318,17 @@ private fun SaintDetail(
             AppCard(card.testTag("saint_content_image_card")) {
                 AsyncImage(
                     model = "file:///android_asset/$imagePath",
-                    contentDescription = celebration.title.get(language),
+                    contentDescription = tr("Imagen de ", "Image of ", "Imagem de ") + celebration.title.get(language),
                     contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                     modifier = Modifier.fillMaxWidth().aspectRatio(4f / 5f).clip(design.shapes.card)
                 )
                 if (credit != null) {
                     Spacer(Modifier.height(6.dp))
+                    val uriHandler = LocalUriHandler.current
+                    val url = credit.safeUrl
                     Text(imageCreditLine(credit, language), style = styles.footnote, color = palette.textSecondary,
-                        modifier = Modifier.testTag("saint_image_credit"))
+                        modifier = Modifier.then(if (url != null) Modifier.clickable(role = Role.Button) { runCatching { uriHandler.openUri(url) } } else Modifier)
+                            .testTag("saint_image_credit"))
                 }
             }
         }
