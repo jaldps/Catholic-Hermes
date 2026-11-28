@@ -141,3 +141,34 @@ Ninguna nueva además del botón destructivo de la sección 4.
 ## Cierre
 
 Las 6 pantallas del lote B están entregadas con un push por pantalla. No se tocaron los archivos de T-071 (`RosaryScreen`, `ChapletUi`, `PrayersAndNovenasScreen`, `BibleScreen`, lector de `CatechismScreen`), `ui/design`, `ui/theme`, contenido religioso, `assets/`, `data/`, versiones, firma ni Room.
+
+## Revisión de CatholicGPT (segunda entrega)
+
+### Retirada inmediata de capturas sensibles
+
+Las dos capturas `details/orden/orden-detalle-dia.png` y `orden-detalle-dia-2.png` del commit `de79ca53` mostraban el escritorio y las apps del teléfono de Jose. Se eliminaron del árbol y del historial con `git rm` + `git commit --amend` y se subió `ext/T-072` con `git push --force-with-lease`. `git log --all -- <ambas rutas>` devuelve vacío; el remoto tampoco las contiene.
+
+### Hallazgos corregidos (un commit por bloque)
+
+- `H1 + H3` (`f8f953aa`): se restauraron en Más los destinos Iglesia cerca de ti y Leer más (con `nav_parishes`, `nav_churches_news`, `nav_plans`, `nav_scripture_study`, `nav_saints`, `nav_confession`, `preferences_recovery_settings`) y las etiquetas estables (`home_gate_*`, `my_path_today`, `home_open_temptations`, `home_fidelity_open_habits`, créditos antiguos).
+- `H2` (`23ebf333`): la semana litúrgica sale de `celebrationTitle` y `fastingRule`; feria/domingo muestran «Semana 34 · Regla…» y una solemnidad muestra su nombre completo, sin duplicar el tiempo.
+- `H5 + M5` (`1a23a324`): tarjeta de Hábitos con padding lateral, clicable en toda su area, métrica correcta «0 de 12 hoy / 0 días seguidos», anillo de 72 dp y lista completa de planes y dos novenas con porcentaje; se quitó la fila repetida de Hábitos.
+- `M1 + M2` (`d7e30916`): «Comienza aquí» solo existe en Inicio, se oculta al completar el recorrido (`JourneyChoice.completed`) y desaparece de Explorar; los dos «TextButton» usan `textSecondary` en vez del verde litúrgico.
+- `M6` (`35b9ff47`): un icono por concepto (Catecismo/escudo, Santos/persona, Novenas/rosario, Confesión/iglesia, Diario/editar, Tentaciones/escudo, etc.).
+- `M7 + M8` (`1049223e`): se eliminó la tarjeta 4:5 de la ficha de orden, se conservo el emblema y su crédito clicable; se unificó el crédito de contenido, se tradujo «Dominio público», se alineó la imagen arriba y se quitó el botón «Todos os santos» duplicado.
+- `M9` (`4fa1a179`): pestañas cortas «Sacramento», aviso con `AppCard` y «Entendido» terciario, etiquetas de repaso restauradas y acción final en rojo de error.
+
+### Capturas rehechas
+
+Se reinstaló el APK firmado de esta revisión y se tomaron de nuevo **todas** las capturas de `home/despues`, `mypath/despues`, `more/despues`, `confession`, `search` y `details/{santo,devocion,orden}` a 1220×2712, fuente 130 %, Día y Noche (modo oscuro de la app, no del sistema), con sus segundas capturas tras desplazar. Cada imagen se abrio y revisó con `vision_analyze` antes de incluirla; ninguna muestra el escritorio, el lanzador ni apps ajenas, y se añadió `orden-detalle-dia-3.png` para documentar el final de la ficha. Las capturas `home/antes` y `more/antes` se conservan como línea base.
+
+### Verificación
+
+- `:app:compileDebugKotlin` y el `assembleDebug` firmado con Hermes Preview terminaron en `BUILD SUCCESSFUL`.
+- No se ejecutaron tests, según la regla 11 y la instrucción del encargo.
+
+### Pendiente (no tocado)
+
+- `M3` y `M4`: en espera de la decisión de Jose.
+- Para la capa compartida: `AppNotice(sunken)`, botón destructivo con token propio, barra compacta opaca bajo la barra de estado y corrección de la compensación de dock en las fichas de santo/devoción/orden (`M10`, `M11`, `M12`).
+
