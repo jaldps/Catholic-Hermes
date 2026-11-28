@@ -76,6 +76,27 @@ Revisión con capturas del teléfono a 130 % y dump de UI: la primera compilaci�
 
 Ninguna.
 
+## 4. Confesión (`ui/confession/ConfessionScreen.kt`)
+
+### Qué cambió
+
+- El aviso de privacidad vertical es ahora una tarjeta `surface.sunken` con título `headline`, cuerpo `body` y botón «Entendido»; conserva el tag `confession_privacy_notice`.
+- «Terminar y borrar» pasó de botón principal dorado a secundario y abre un `AppConfirmDialog(destructive = true)` antes de borrar. El borrado sigue siendo el mismo `draft.clear()`: la lista y las notas continúan sin escribirse en disco.
+- La rama horizontal y la persistencia no se tocaron.
+
+### Crítica
+
+Se revisaron las capturas del teléfono a 130 % y el código. Hallazgo: el botón destructivo no tiene un token propio en la capa compartida (solo `AppConfirmDialog` lo tiñe de rojo). La acción queda claramente marcada por el diálogo, pero se solicita un botón destructivo al wrapper. Sin otros defectos.
+
+### Evidencia
+
+- Capturas al 60 %: `docs/tasks/T-072-shots/confession/`, Día y Noche.
+- Compilación: `BUILD SUCCESSFUL in 3m 19s` con el overlay Hermes Preview. Tests no ejecutados (regla 11).
+
+### Peticiones para la capa compartida
+
+- `AppDestructiveButton` (o parámetro `destructive` en `AppSecondaryButton`) con el rojo de iglesia del §5.6, para no depender del diálogo como única señal visual.
+
 ## Pendiente
 
-Confesión, Búsqueda y fichas (secciones 4–6 del encargo).
+Búsqueda y fichas (secciones 5–6 del encargo).

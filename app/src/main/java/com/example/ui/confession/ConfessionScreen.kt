@@ -1,6 +1,7 @@
 package com.example.ui.confession
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
@@ -65,6 +66,7 @@ fun ConfessionScreen(
     var expanded by rememberSaveable(profileId) { mutableStateOf<String?>(null) }
     var chooseProfile by remember { mutableStateOf(false) }
     var privacyAcknowledged by rememberSaveable { mutableStateOf(false) }
+    var confirmErase by remember { mutableStateOf(false) }
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val p = design.palette
@@ -135,12 +137,23 @@ fun ConfessionScreen(
             listOf(tr("Prepararme", "Prepare", "Preparar-me"), tr("Mi lista", "My list", "Minha lista"), tr("El sacramento", "The sacrament", "O sacramento")),
             section, { section = it }, Modifier.testTag("confession_tabs")) }
         if (!privacyAcknowledged) item("privacy") {
-            Column {
-                AppBanner(tr("Una lista temporal", "A temporary list", "Uma lista temporária"),
-                    tr("Solo el perfil se recuerda. Tu lista y tus notas se borran al salir o reiniciar esta pantalla; no se guardan ni se incluyen en copias de seguridad.",
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = design.spacing.gutter)
+                    .background(p.sunken, design.shapes.listGroup)
+                    .padding(16.dp)
+                    .testTag("confession_privacy_notice")
+            ) {
+                Text(tr("Una lista temporal", "A temporary list", "Uma lista temporária"),
+                    style = styles.headline, color = p.textPrimary, modifier = Modifier.semantics { heading() })
+                Spacer(Modifier.height(6.dp))
+                Text(tr("Solo el perfil se recuerda. Tu lista y tus notas se borran al salir o reiniciar esta pantalla; no se guardan ni se incluyen en copias de seguridad.",
                         "Only your profile is remembered. Your list and notes are erased when you leave or restart this screen; they are never saved or included in backups.",
-                        "Apenas o perfil é lembrado. Sua lista e suas notas são apagadas ao sair ou reiniciar esta tela; não são salvas nem incluídas em backups."), modifier = Modifier.testTag("confession_privacy_notice"))
-                AppSecondaryButton(tr("Entendido", "Got it", "Entendi"), { privacyAcknowledged = true }, modifier = gutter.fillMaxWidth())
+                        "Apenas o perfil é lembrado. Sua lista e suas notas são apagadas ao sair ou reiniciar esta tela; não são salvas nem incluídas em backups."),
+                    style = styles.body, color = p.textSecondary)
+                Spacer(Modifier.height(12.dp))
+                AppSecondaryButton(tr("Entendido", "Got it", "Entendi"), { privacyAcknowledged = true }, modifier = Modifier.fillMaxWidth())
             }
         }
         if (loading) item("loading") { AppBanner(tr("Cargando…", "Loading…", "Carregando…")) }
@@ -210,11 +223,22 @@ fun ConfessionScreen(
             }
         }
     }
-    if (section == 1 && data != null) AppPrimaryButton(
-        tr("Terminar y borrar", "Finish and erase", "Terminar e apagar"),
-        { focus.clearFocus(); draft.clear() },
-        modifier = gutter.padding(vertical = 16.dp).fillMaxWidth().testTag("confession_finish_erase")
-    )
+    if (section == 1 && data != null) {
+        AppSecondaryButton(
+            tr("Terminar y borrar", "Finish and erase", "Terminar e apagar"),
+            { confirmErase = true },
+            modifier = gutter.padding(vertical = 16.dp).fillMaxWidth().testTag("confession_finish_erase")
+        )
+        if (confirmErase) AppConfirmDialog(
+            title = tr("¿Borrar la lista?", "Erase the list?", "Apagar a lista?"),
+            message = tr("Se borrarán las preguntas y notas de esta sesión.", "Questions and notes from this session will be erased.", "As perguntas e notas desta sessão serão apagadas."),
+            confirmLabel = tr("Borrar", "Erase", "Apagar"),
+            dismissLabel = tr("Cancelar", "Cancel", "Cancelar"),
+            onConfirm = { confirmErase = false; focus.clearFocus(); draft.clear() },
+            onDismiss = { confirmErase = false },
+            destructive = true
+        )
+    }
     }
     if (chooseProfile && data != null) AppSheet({ chooseProfile = false }, title = tr("Elegir perfil", "Choose profile", "Escolher perfil"), tag = "confession_profile_sheet") {
         Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) { AppListGroup { data.profiles.forEach { choice ->
