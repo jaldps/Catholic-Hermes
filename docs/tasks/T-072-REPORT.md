@@ -54,6 +54,28 @@ Hallazgo corregido: la primera versión de la tarjeta repetía el encabezado «H
 
 Ninguna.
 
+## 3. Explorar y Ajustes (`MoreScreen.kt`)
+
+### Qué cambió
+
+- El contenido vertical pasa a: búsqueda, CTA «Empieza aquí», **Descubre** con rejilla 2×3 de seis destinos de estudio y un único grupo **Ajustes**.
+- Se eliminaron el grupo duplicado de ajustes al principio, las tarjetas grandes de estudio y los grupos «Misa y comunidad», «Vida interior» y «Estudio» que repetían destinos del dock o de la rejilla.
+- El grupo final de Ajustes incluye ahora los créditos de imágenes, con el mismo estilo de fila y pozo de icono.
+- El CTA dorado de «Empieza aquí» sigue siendo el único de la vista; el horizontal no se tocó.
+
+### Crítica
+
+Revisión con capturas del teléfono a 130 % y dump de UI: la primera compilación no había incorporado el cambio (la APK instalada seguía mostrando «Missa e comunidade»). Se fuerza el reinicio de la app y se verifica que el árbol contiene `Descubra` con seis entradas y un solo `Ajustes`. Sin defectos abiertos.
+
+### Evidencia
+
+- Capturas al 60 %: `docs/tasks/T-072-shots/more/antes/` y `docs/tasks/T-072-shots/more/despues/`, Día y Noche.
+- Compilación: `BUILD SUCCESSFUL in 4m 34s` con el overlay Hermes Preview. Tests no ejecutados (regla 11).
+
+### Peticiones para la capa compartida
+
+Ninguna.
+
 ## Pendiente
 
-Explorar/Ajustes, Confesión, Búsqueda y fichas (secciones 3–6 del encargo).
+Confesión, Búsqueda y fichas (secciones 4–6 del encargo).

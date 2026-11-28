@@ -70,6 +70,8 @@ import com.example.ui.design.AppPageLayout
 import com.example.ui.design.AppPageKind
 import com.example.ui.design.AppHeroHeader
 import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppCategoryTile
+import com.example.ui.design.AppGrid
 import com.example.ui.design.AppIcons
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.design.lumenGlass
@@ -255,47 +257,20 @@ fun MoreScreen(
                 com.example.ui.design.AppPrimaryCapsule(pick("Dar un primer paso", "Take a first step", "Dar um primeiro passo"), onClick = onOpenBeginner, tag = "nav_beginner")
             }
         }
-        if (churchToday.isNotEmpty()) {
-            header("church_first", pick("Misa y comunidad", "Mass & community", "Missa e comunidade"))
-            item(key = "more_church_first") { EntryGroup(churchToday, currentLanguage, modeFallback) }
-        }
-        header("settings_first", pick("Ajustes", "Settings", "Ajustes"))
-        item(key = "more_settings_first") { EntryGroup(settings, currentLanguage, modeFallback) }
-
-        if (study.isNotEmpty()) {
-            header("study", pick("Estudio", "Study", "Estudo"))
-            item(key = "more_study_cards") {
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = design.spacing.gutter)
-                        .testTag("more_section_hero_0"),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    study.forEach { entry ->
-                        val info = studyCardInfo(entry.tag, currentLanguage)
-                        StudyCard(
-                            title = info?.title ?: entry.title,
-                            meta = info?.meta ?: entry.subtitle,
-                            spokenTitle = entry.title,
-                            assetPath = info?.art,
-                            onClick = entry.onOpen,
-                            tag = entry.tag
-                        )
-                    }
-                }
+        header("discover", pick("Descubre", "Discover", "Descubra"))
+        item(key = "more_discover_grid") {
+            val discover = study.take(6)
+            AppGrid(discover, columns = 2, spacing = 12.dp) { entry, m ->
+                val info = studyCardInfo(entry.tag, currentLanguage)
+                AppCategoryTile(
+                    label = info?.title ?: entry.title,
+                    icon = entry.icon ?: AppIcons.pair(entry.iconSlot).first,
+                    onClick = entry.onOpen,
+                    modifier = m,
+                    tag = entry.tag
+                )
             }
         }
-
-        if (innerLife.isNotEmpty()) {
-            header("inner", pick("Vida interior", "Inner life", "Vida interior"))
-            item(key = "more_inner") { EntryGroup(innerLife, currentLanguage, modeFallback) }
-        }
-        leftovers.forEachIndexed { i, section ->
-            header("other_$i", section.title)
-            item(key = "more_other_$i") { EntryGroup(section.entries, currentLanguage, modeFallback) }
-        }
-
         header("settings", pick("Ajustes", "Settings", "Ajustes"))
         item(key = "more_settings") {
             val creditsEntry = MoreEntry(
@@ -306,7 +281,7 @@ fun MoreScreen(
                 icon = Icons.Outlined.Collections,
                 onOpen = { showCredits = true }
             )
-            EntryGroup(listOf(creditsEntry), currentLanguage, modeFallback)
+            EntryGroup(settings + creditsEntry, currentLanguage, modeFallback)
         }
         item(key = "more_footer") {
             Text(
