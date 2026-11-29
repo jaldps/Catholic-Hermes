@@ -446,15 +446,13 @@ fun HomeScreen(
                 Quick(strings("Confesión", "Confession", "Confissão"), Icons.Outlined.Church, onOpenConfession, "home_quick_confession")
             )
             AppGrid(quick, columns = 4, spacing = 12.dp) { item, m ->
-                val legacyTag = when (item.tag) {
-                    "home_quick_catechism" -> "home_gate_catechism"
-                    "home_quick_saints" -> "home_gate_saints"
-                    "home_quick_novenas" -> "home_gate_novenas"
-                    "home_quick_confession" -> "home_gate_confession"
-                    else -> null
-                }
-                if (legacyTag != null) Box(m.testTag(legacyTag)) {
-                    AppCategoryTile(label = item.label, icon = item.icon, onClick = item.onClick, tag = item.tag)
+                if (item.tag == "home_quick_catechism") {
+                    Box(m.testTag("home_gate_catechism")) {
+                        AppCategoryTile(
+                            label = item.label, icon = item.icon, onClick = item.onClick,
+                            modifier = Modifier.fillMaxSize(), tag = item.tag
+                        )
+                    }
                 } else {
                     AppCategoryTile(label = item.label, icon = item.icon, onClick = item.onClick, modifier = m, tag = item.tag)
                 }
