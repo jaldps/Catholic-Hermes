@@ -14,6 +14,8 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 > **Aviso del 29-nov, ~03:00 UTC:** T-073 (la capa compartida) **ya está integrado en `CatholicGPT`**. Haz `git merge origin/CatholicGPT` (Hermes: `upstream/CatholicGPT`) antes de seguir y parte de ahí. Codex: crea `ext/T-074` desde `origin/CatholicGPT`; ya no necesitas el fork.
 
+> **Cambio del 29-nov, ~04:00 UTC:** como te quedaste sin cuota, **T-074 (Leer) lo está haciendo el coordinador** con un subagente. Cuando vuelvas, **empieza directamente por T-075** (`docs/tasks/T-075.md`, ahora ABIERTO), con `git switch -c ext/T-075 origin/CatholicGPT`. T-073 ya está integrado y la versión 2.0.2 está publicada. No toques los archivos de T-074: `BibleScreen`, `CatechismScreen`, `ScriptureStudyScreen`, `ReadingPlansScreen` y `CrossReferenceViews`.
+
 ## Mensaje actual · 29-nov, ~02:00 UTC
 
 **Bienvenido de vuelta.** Desde tu último encargo (T-047/T-048, horizontal) han cambiado muchas cosas. Ponte al día antes de tocar código.
