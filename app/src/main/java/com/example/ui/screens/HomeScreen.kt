@@ -416,6 +416,7 @@ fun HomeScreen(
         }
         // The liturgical day once: season card opens the calendar, liturgy row opens the Missal.
         item {
+            AppSectionHeader(title = strings("Hoy en la Iglesia", "Today in the Church", "Hoje na Igreja"), modifier = Modifier.testTag("home_church_today_heading"))
             val seasonName = liturgicalDay.seasonName.get(currentLanguage)
             val celebration = liturgicalDay.celebrationTitle.get(currentLanguage).trim()
             val rankText = liturgicalDay.rank.get(currentLanguage).trim()
@@ -423,7 +424,8 @@ fun HomeScreen(
                 rankText.equals("Féria", true) || rankText.equals("Domingo", true) || rankText.equals("Sunday", true)
             val weekLabel = liturgicalWeek(celebration, currentLanguage)
             val rule = liturgicalDay.fastingRule?.get(currentLanguage)?.trim().takeIf { !it.isNullOrBlank() }
-            val core = if (ferial && weekLabel != null) weekLabel else celebration
+            val core = (if (ferial && weekLabel != null) weekLabel else celebration)
+                .substringBefore(" · Domingo:").trim()
             val detail = listOfNotNull(core.takeIf { it.isNotBlank() }, rule).joinToString(" · ").ifBlank { seasonName }
             AppSeasonCard(
                 season = seasonName,
@@ -437,8 +439,8 @@ fun HomeScreen(
             AppListGroup(Modifier.padding(horizontal = gutter).testTag("daily_mass_card")) {
                 AppListRow(
                     title = strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"),
-                    subtitle = gospelRef,
-                    leadingIcon = AppIcons.pair(AppIconSlot.BIBLE).first,
+                    subtitle = gospelRef.takeIf { it.isNotBlank() },
+                    leadingIcon = AppIcons.pair(AppIconSlot.MASS).first,
                     onClick = onNavigateToMissal
                 )
             }
