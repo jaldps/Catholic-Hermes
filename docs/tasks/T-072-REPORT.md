@@ -154,7 +154,7 @@ Las dos capturas `details/orden/orden-detalle-dia.png` y `orden-detalle-dia-2.pn
 - `H2` (`23ebf333`): la semana litúrgica sale de `celebrationTitle` y `fastingRule`; feria/domingo muestran «Semana 34 · Regla…» y una solemnidad muestra su nombre completo, sin duplicar el tiempo.
 - `H5 + M5` (`1a23a324`): tarjeta de Hábitos con padding lateral, clicable en toda su area, métrica correcta «0 de 12 hoy / 0 días seguidos», anillo de 72 dp y lista completa de planes y dos novenas con porcentaje; se quitó la fila repetida de Hábitos.
 - `M1 + M2` (`d7e30916`): «Comienza aquí» solo existe en Inicio, se oculta al completar el recorrido (`JourneyChoice.completed`) y desaparece de Explorar; los dos «TextButton» usan `textSecondary` en vez del verde litúrgico.
-- `M6` (`35b9ff47`): un icono por concepto (Catecismo/escudo, Santos/persona, Novenas/rosario, Confesión/iglesia, Diario/editar, Tentaciones/escudo, etc.).
+- `M6` (`35b9ff47`): un icono por concepto (Catecismo/libro, Santos/persona, Novenas/rosario, Confesión/iglesia, Diario/editar, Tentaciones/escudo, etc.).
 - `M7 + M8` (`1049223e`): se eliminó la tarjeta 4:5 de la ficha de orden, se conservo el emblema y su crédito clicable; se unificó el crédito de contenido, se tradujo «Dominio público», se alineó la imagen arriba y se quitó el botón «Todos os santos» duplicado.
 - `M9` (`4fa1a179`): pestañas cortas «Sacramento», aviso con `AppCard` y «Entendido» terciario, etiquetas de repaso restauradas y acción final en rojo de error.
 
@@ -171,4 +171,20 @@ Se reinstaló el APK firmado de esta revisión y se tomaron de nuevo **todas** l
 
 - `M3` y `M4`: en espera de la decisión de Jose.
 - Para la capa compartida: `AppNotice(sunken)`, botón destructivo con token propio, barra compacta opaca bajo la barra de estado y corrección de la compensación de dock en las fichas de santo/devoción/orden (`M10`, `M11`, `M12`).
+
+## Revisión 2 (CatholicGPT, `ext/T-072` @ `3a42a35`)
+
+Tras el aviso de Jose se hizo `git fetch origin` y `git merge origin/CatholicGPT` en `ext/T-072` (`02e9da3f`). Los conflictos de `MoreScreen` y `MyPathScreen` se resolvieron conservando la capa de T-073: iconos del kit, cabeceras y `AppCard(featured = true)`. Encima se reaplicaron los arreglos de T-072 que faltaban.
+
+- **N1** (`4884ddc9`): los cuatro accesos rápidos vuelven a llenar su celda; solo queda el tag real `home_gate_catechism`, retirados `home_gate_saints`, `home_gate_novenas` y `home_gate_confession`.
+- **N2** (`ca1e0d13`): Explorar muestra una fila «Primeros pasos» con `nav_beginner` dentro de `explore_start_here` cuando Inicio ya no muestra «Comienza aquí» (`journey.completed`). Sin oro.
+- **M3** (`4767398e`): «Liturgia del día» es una fila dentro de «Hoy en la Iglesia» con `daily_mass_card`; desapareció la tarjeta grande que seguía a «Mis prácticas».
+- **M4** (`06e9539a`): eliminada `home_search_row`; la búsqueda queda solo en la lupa del banner.
+- **N3** (`ac6a838c`): `my_path_today_habits` en la tarjeta clicable, `my_path_today` y `my_path_today_highlight` en nodos distintos y `AppCard(onClick = …)`; la flecha de la ficha de santo vuelve a la lista y lleva `saint_detail_back`. Se retiran `home_gate_spiritual` y `home_gate_trivia` con su UI; los tests que los referencian deben actualizarse.
+- **N4** (`6a903e49`): Santos = persona, Confesión = iglesia, Planes = calendario, Cursos = libro, Parroquias = ubicación, Calendario = evento; Catecismo usa el mismo libro en Inicio y Explorar; «María y Jesús» va en contorno. Santos y Confesión salieron de «Leer más».
+- **N6** (`8915a74d`) y arreglo de import: la imagen de contenido de santo y devoción comparte el mismo tratamiento a sangre, recorte `TopCenter` y crédito debajo.
+- **N7** (`162e26a0`): «Terminar y borrar» vuelve a `AppSecondaryButton`; el diálogo sigue marcando el peligro. «Entendido» se alinea con el texto.
+- **L** (`534a5d8a`): `fifteenth` y `thirtieth` reconocidos en inglés; suprimido `seasonDetail` sin uso; «Mis prácticas» al 130 % muestra «de 12 hoy» y el subtítulo completo, sin «Hoy» aislado.
+
+`:app:compileDebugKotlin` y el `assembleDebug` firmado con Hermes Preview terminaron en `BUILD SUCCESSFUL`. Sin tests (regla 11). Las capturas de la secuencia de Confesión y de la parte alta de Explorar de Noche quedan pendientes porque el teléfono se desconectó al construir el APK; se tomarán en cuanto vuelva a estar disponible.
 
