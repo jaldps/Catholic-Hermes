@@ -1,0 +1,21 @@
+{
+  "version_name": "2.3.0",
+  "version_code": 53,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "file": "Catholic1-2.3.0.apk",
+  "sha256": "574e787c9229b30476b157f6057887241e62a7885efd761b1b6f6a201ab96a73",
+  "bytes": 111457649,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1-2.2.1 (same package and key)",
+  "built_from": "CatholicGPT at the version commit e87d638",
+  "published_as": "GitHub Release v2.3.0 «Catholic1 2.3.0» only, built and signed by CI",
+  "changes": [
+    "Reading bookmarks (T-076, Codex): «Marcar» in the Bible and Catechism reading bar, «Mis marcadores» screen from Leer and My path, stored on the phone and included in the encrypted backup (older backups still restore)."
+  ],
+  "tests": ["Build only (owner's rule); independent critic approved T-076 with follow-up changes (T-076b)."],
+  "known_limitations": ["Not tested on a physical phone.", "On 360 dp phones the Bible reading bar may wrap to two rows until T-076b."],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}

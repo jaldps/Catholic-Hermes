@@ -2,6 +2,14 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.3.0
+
+**Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.3.0** (`Catholic1-2.3.0.apk`). Versión `2.3.0`, código 53. Actualiza todas las anteriores y conserva el progreso.
+
+- **Marcadores:** «Marcar» en la Biblia y el Catecismo, y la pantalla «Mis marcadores». Se guardan en el teléfono y entran en la copia de seguridad.
+
+[Metadatos](../docs/quality/release-2.3.0/APK.json). No se ha probado en un teléfono físico.
+
 ## Catholic1 2.2.1
 
 **Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.2.1** (`Catholic1-2.2.1.apk`). Versión `2.2.1`, código 52. Actualiza todas las anteriores y conserva el progreso.
