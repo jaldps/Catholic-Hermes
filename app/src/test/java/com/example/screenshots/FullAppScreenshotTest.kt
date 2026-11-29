@@ -14,6 +14,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -60,6 +64,8 @@ class FullAppScreenshotTest {
     private val ime = System.getProperty("shots.ime")?.let { it != "false" } ?: false
     private val cutout = System.getProperty("shots.cutout")
     private val navbar = System.getProperty("shots.navbar")
+    private val scrollDp = System.getProperty("shots.scroll")?.toIntOrNull()?.coerceIn(0, 500) ?: 0
+    private val dockTint = System.getProperty("shots.dockTint") ?: "LITURGICAL"
 
     private fun qualifiers() = "w${widthDp}dp-h${heightDp}dp-${if (landscape) "land-" else ""}xhdpi"
 
@@ -154,7 +160,8 @@ class FullAppScreenshotTest {
                         darkModeSetting = prefs.darkModeSetting,
                         fontFamilyChoice = prefs.fontFamilyChoice,
                         fontScale = prefs.fontSizeScale,
-                        reduceTransparency = prefs.reduceTransparency
+                        reduceTransparency = prefs.reduceTransparency,
+                        dockIconTint = dockTint
                     ) {
                         // Holds looping ornament still so Compose can become idle.
                         CompositionLocalProvider(LocalInspectionMode provides true) {
@@ -188,7 +195,7 @@ class FullAppScreenshotTest {
                     renderApp = true
                 }
                 compose.waitForIdle()
-                if (landscape) {
+                if (landscape || scrollDp > 0) {
                     compose.runOnUiThread { com.example.LandscapeInsetsHarness.dispatch(compose.activity, heightDp, ime, cutout, navbar) }
                     compose.waitForIdle()
                 }
@@ -211,11 +218,11 @@ class FullAppScreenshotTest {
                     view.layout(0, 0, w, h)
                 }
                 compose.waitForIdle()
-                if (landscape) {
+                if (landscape || scrollDp > 0) {
                     compose.runOnUiThread { com.example.LandscapeInsetsHarness.dispatch(compose.activity, heightDp, ime, cutout, navbar) }
                     compose.waitForIdle()
                 }
-                val bitmap = compose.runOnIdle {
+                fun capture() = compose.runOnIdle {
                     val view = appComposeView()
                     check(view.width == w && view.height == h) {
                         "Unexpected capture viewport: ${view.width}x${view.height}, expected ${w}x$h"
@@ -229,16 +236,33 @@ class FullAppScreenshotTest {
                         }
                     }
                 }
+                val bitmap = capture()
                 val name = destination.name.lowercase()
                 val suffix = (if (language == AppLanguage.EN) "" else "_${language.code}") +
                     (if (prefs.fontFamilyChoice == UserPreferences.DEFAULT_FONT_FAMILY) "" else "_font_${prefs.fontFamilyChoice.lowercase()}") +
                     (if (prefs.fontSizeScale == 1f) "" else "_scale_${(prefs.fontSizeScale * 100).toInt()}") +
                     (if (widthDp == 411 && heightDp == 891) "" else "_w${widthDp}_h${heightDp}") +
                     (if (ime) "_ime" else "") + (cutout?.let { "_cut${it.first().uppercase()}" } ?: "") +
-                    (navbar?.let { "_nav${it.first().uppercase()}" } ?: "") + (if (prefs.reduceTransparency) "_opaque" else "")
+                    (navbar?.let { "_nav${it.first().uppercase()}" } ?: "") + (if (prefs.reduceTransparency) "_opaque" else "") +
+                    (if (dockTint == "THEME") "_theme" else "")
                 val file = File(outputDir, "${name}_${identity.id.lowercase()}_${if (dark) "dark" else "light"}$suffix.png")
                 file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 println("WROTE ${file.absolutePath}")
+                bitmap.recycle()
+                if (scrollDp > 0) {
+                    compose.onRoot().performTouchInput {
+                        val start = Offset(centerX, height * 0.72f)
+                        swipe(start, Offset(start.x, start.y - scrollDp * 2f), durationMillis = 1000)
+                    }
+                    compose.waitForIdle()
+                    val scrolled = capture()
+                    val scrollFile = File(outputDir, file.nameWithoutExtension + "_scroll${scrollDp}.png")
+                    scrollFile.outputStream().use { scrolled.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                    scrolled.recycle()
+                    val lightGlyphs = !androidx.core.view.WindowCompat.getInsetsController(
+                        compose.activity.window, compose.activity.window.decorView).isAppearanceLightStatusBars
+                    println("WROTE ${scrollFile.absolutePath}; light status glyphs = $lightGlyphs")
+                }
             }
         } finally {
             try {

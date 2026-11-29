@@ -141,14 +141,14 @@ fun MyPathHub(
                             plansNow.take(1).forEach { now ->
                                 AppListRow(title = now.plan.title.get(language),
                                     subtitle = tr("Día ${now.day} de ${now.plan.totalDays}", "Day ${now.day} of ${now.plan.totalDays}", "Dia ${now.day} de ${now.plan.totalDays}"),
-                                    leadingIcon = Icons.AutoMirrored.Outlined.MenuBook,
+                                    leadingIcon = AppIcons.pair(AppIconSlot.PLANS).first,
                                     onClick = { onOpenPlan(now.plan.id) },
                                     modifier = Modifier.testTag("my_path_today_plan_${now.plan.id}"))
                             }
                             novenasNow.take(1).forEach { now ->
                                 AppListRow(title = now.novena.title.get(language),
                                     subtitle = tr("Novena · día ${now.nextDay} de ${now.total}", "Novena · day ${now.nextDay} of ${now.total}", "Novena · dia ${now.nextDay} de ${now.total}"),
-                                    leadingIcon = Icons.Outlined.VolunteerActivism,
+                                    leadingIcon = AppIcons.pair(AppIconSlot.ROSARY).first,
                                     onClick = { onOpenNovena(now.novena.id) },
                                     modifier = Modifier.testTag("my_path_today_novena_${now.novena.id}"))
                             }
@@ -158,9 +158,9 @@ fun MyPathHub(
                         AppSectionHeader(tr("Secciones", "Sections", "Seções"))
                         AppListGroup(Modifier.testTag("my_path_sections")) {
                             listOf(
-                                MyPathSection.DIARY to Icons.Outlined.AutoStories,
-                                MyPathSection.TEMPTATIONS to Icons.Outlined.Shield,
-                                MyPathSection.PRACTICES to Icons.Outlined.Spa
+                                MyPathSection.DIARY to AppIcons.pair(AppIconSlot.JOURNAL).first,
+                                MyPathSection.TEMPTATIONS to AppIcons.pair(AppIconSlot.TEMPTATIONS).first,
+                                MyPathSection.PRACTICES to AppIcons.pair(AppIconSlot.PRACTICES).first
                             ).forEach { (section, icon) ->
                                 AppListRow(title = when (section) {
                                     MyPathSection.DIARY -> tr("Diario", "Journal", "Diário")
@@ -174,7 +174,7 @@ fun MyPathHub(
                         AppListGroup {
                             AppListRow(title = tr("Confesión", "Confession", "Confissão"),
                                 subtitle = tr("Examen de conciencia y guía del sacramento", "Examination and guide", "Exame e guia"),
-                                leadingIcon = Icons.Outlined.Church, onClick = onOpenConfession,
+                                leadingIcon = AppIcons.pair(AppIconSlot.CONFESSION).first, onClick = onOpenConfession,
                                 modifier = Modifier.testTag("my_path_confession_entry"))
                         }
                     }
@@ -223,7 +223,7 @@ fun MyPathHub(
                     AppListRow(
                         title = now.plan.title.get(language),
                         subtitle = tr("Día ${now.day} de ${now.plan.totalDays} · ${now.percent} %", "Day ${now.day} of ${now.plan.totalDays} · ${now.percent}%", "Dia ${now.day} de ${now.plan.totalDays} · ${now.percent} %"),
-                        leadingIcon = Icons.AutoMirrored.Outlined.MenuBook,
+                        leadingIcon = AppIcons.pair(AppIconSlot.PLANS).first,
                         onClick = { onOpenPlan(now.plan.id) },
                         modifier = Modifier.testTag("my_path_today_plan_${now.plan.id}")
                     )
@@ -232,7 +232,7 @@ fun MyPathHub(
                     AppListRow(
                         title = now.novena.title.get(language),
                         subtitle = tr("Novena · día ${now.nextDay} de ${now.total}", "Novena · day ${now.nextDay} of ${now.total}", "Novena · dia ${now.nextDay} de ${now.total}"),
-                        leadingIcon = Icons.Outlined.VolunteerActivism,
+                        leadingIcon = AppIcons.pair(AppIconSlot.ROSARY).first,
                         onClick = { onOpenNovena(now.novena.id) },
                         modifier = Modifier.testTag("my_path_today_novena_${now.novena.id}")
                     )
@@ -248,21 +248,21 @@ fun MyPathHub(
                 AppListRow(
                     title = tr("Diario", "Journal", "Diário"),
                     subtitle = tr("Intenciones, gratitud y gracias recibidas", "Intentions, gratitude and graces received", "Intenções, gratidão e graças recebidas"),
-                    leadingIcon = Icons.Outlined.AutoStories,
+                    leadingIcon = AppIcons.pair(AppIconSlot.JOURNAL).first,
                     onClick = { onOpenSection(MyPathSection.DIARY) },
                     modifier = Modifier.testTag("my_path_section_diary")
                 )
                 AppListRow(
                     title = tr("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
                     subtitle = tr("Ayuda en el momento y tu registro privado", "Help in the moment and your private record", "Ajuda na hora e seu registro privado"),
-                    leadingIcon = Icons.Outlined.Shield,
+                    leadingIcon = AppIcons.pair(AppIconSlot.TEMPTATIONS).first,
                     onClick = { onOpenSection(MyPathSection.TEMPTATIONS) },
                     modifier = Modifier.testTag("my_path_section_temptations")
                 )
                 AppListRow(
                     title = tr("Prácticas", "Practices", "Práticas"),
                     subtitle = tr("Vía Crucis, preguntas de fe y canto gregoriano", "Stations of the Cross, faith quiz and Gregorian chant", "Via-Sacra, quiz da fé e canto gregoriano"),
-                    leadingIcon = Icons.Outlined.Spa,
+                    leadingIcon = AppIcons.pair(AppIconSlot.PRACTICES).first,
                     onClick = { onOpenSection(MyPathSection.PRACTICES) },
                     modifier = Modifier.testTag("my_path_section_practices")
                 )
@@ -275,7 +275,7 @@ fun MyPathHub(
                     AppListRow(
                         title = tr("Confesión", "Confession", "Confissão"),
                         subtitle = tr("Examen de conciencia y guía del sacramento", "Examination of conscience and guide to the sacrament", "Exame de consciência e guia do sacramento"),
-                        leadingIcon = Icons.Outlined.Church,
+                        leadingIcon = AppIcons.pair(AppIconSlot.CONFESSION).first,
                         onClick = onOpenConfession,
                         modifier = Modifier.testTag("my_path_confession_entry")
                     )

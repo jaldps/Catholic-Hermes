@@ -525,14 +525,7 @@ private fun rowInfo(tag: String, language: AppLanguage): RowInfo? {
 }
 
 @Composable
-private fun glyphFor(entry: MoreEntry): ImageVector = when (entry.tag) {
-    // The glyph of the habits, which are where the path starts.
-    "nav_my_path" -> AppIcons.pair(AppIconSlot.HABITS).first
-    "nav_parishes" -> Icons.Outlined.Church
-    "nav_pilgrimage" -> Icons.Outlined.Place
-    "nav_churches_news" -> Icons.Outlined.Newspaper
-    else -> entry.icon ?: AppIcons.pair(entry.iconSlot).first
-}
+private fun glyphFor(entry: MoreEntry): ImageVector = entry.icon ?: AppIcons.pair(entry.iconSlot).first
 
 /** A glass group of [entries]: outline glyph, title, footnote, value, chevron. */
 @Composable

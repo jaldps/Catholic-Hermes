@@ -108,18 +108,18 @@ enum class AppDestination(
     DOCTRINE("Doctrina e Historia", "Doctrine & History", "Doutrina e História", AppIconSlot.DOCTRINE, "nav_doctrine"),
     PARISHES("Parroquias", "Parishes", "Paróquias", AppIconSlot.PARISH, "nav_parishes"),
     CHURCHES_NEWS("Noticias", "News", "Notícias", AppIconSlot.NEWS, "nav_churches_news"),
-    QUESTIONS("101 preguntas sobre la fe católica", "101 Questions on the Catholic Faith", "101 Perguntas sobre a fé católica", AppIconSlot.DOCTRINE, "nav_questions"),
-    STUDY_DOCTRINE("Doctrina", "Doctrine", "Doutrina", AppIconSlot.DOCTRINE, "nav_study_doctrine"),
-    STUDY_MARY_JESUS("María y Jesús", "Mary & Jesus", "Maria e Jesus", AppIconSlot.DOCTRINE, "nav_study_mary_jesus"),
-    STUDY_HISTORY("Historia", "History", "História", AppIconSlot.DOCTRINE, "nav_study_history"),
-    SAINTS("Santos", "Saints", "Santos", AppIconSlot.DOCTRINE, "nav_saints"),
-    STUDY_ORDERS("Órdenes y oficios", "Orders & Offices", "Ordens e ofícios", AppIconSlot.DOCTRINE, "nav_study_orders"),
+    QUESTIONS("101 preguntas sobre la fe católica", "101 Questions on the Catholic Faith", "101 Perguntas sobre a fé católica", AppIconSlot.QUESTIONS, "nav_questions"),
+    STUDY_DOCTRINE("Doctrina", "Doctrine", "Doutrina", AppIconSlot.STUDY_DOCTRINE, "nav_study_doctrine"),
+    STUDY_MARY_JESUS("María y Jesús", "Mary & Jesus", "Maria e Jesus", AppIconSlot.MARY_JESUS, "nav_study_mary_jesus"),
+    STUDY_HISTORY("Historia", "History", "História", AppIconSlot.HISTORY, "nav_study_history"),
+    SAINTS("Santos", "Saints", "Santos", AppIconSlot.SAINTS, "nav_saints"),
+    STUDY_ORDERS("Órdenes y oficios", "Orders & Offices", "Ordens e ofícios", AppIconSlot.ORDERS, "nav_study_orders"),
     SPIRITUAL_LIFE("Vida espiritual", "Spiritual Life", "Vida espiritual", AppIconSlot.JOURNAL, "nav_spiritual"),
-    CONFESSION("Confesión", "Confession", "Confissão", AppIconSlot.PRAYERS, "nav_confession"),
-    PLANS("Planes de lectura", "Reading plans", "Planos de leitura", AppIconSlot.BIBLE, "nav_plans"),
-    SEARCH("Buscar", "Search", "Buscar", AppIconSlot.MORE, "nav_search"),
-    REMINDERS("Recordatorios", "Reminders", "Lembretes", AppIconSlot.HABITS, "nav_reminders"),
-    BEGINNER("Primeros pasos", "Start here", "Primeiros passos", AppIconSlot.DOCTRINE, "nav_beginner"),
+    CONFESSION("Confesión", "Confession", "Confissão", AppIconSlot.CONFESSION, "nav_confession"),
+    PLANS("Planes de lectura", "Reading plans", "Planos de leitura", AppIconSlot.PLANS, "nav_plans"),
+    SEARCH("Buscar", "Search", "Buscar", AppIconSlot.SEARCH, "nav_search"),
+    REMINDERS("Recordatorios", "Reminders", "Lembretes", AppIconSlot.REMINDERS, "nav_reminders"),
+    BEGINNER("Primeros pasos", "Start here", "Primeiros passos", AppIconSlot.BEGINNER, "nav_beginner"),
     MORE("Explorar", "Explore", "Explorar", AppIconSlot.MORE, "nav_more");
 
     companion object {
@@ -1158,7 +1158,7 @@ private fun moreSections(
         MoreSection(
             pick("Estudio", "Study", "Estudo"),
             listOf(
-                MoreEntry(pick("Cursos bíblicos", "Scripture courses", "Cursos bíblicos"), AppDestination.BIBLE.iconSlot, "nav_scripture_study") { open(AppDestination.BIBLE) },
+                MoreEntry(pick("Cursos bíblicos", "Scripture courses", "Cursos bíblicos"), AppIconSlot.SCRIPTURE_STUDY, "nav_scripture_study") { open(AppDestination.BIBLE) },
                 entry(AppDestination.PLANS),
                 entry(AppDestination.CATECHISM),
                 entry(AppDestination.STUDY_DOCTRINE),

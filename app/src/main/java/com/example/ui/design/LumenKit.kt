@@ -44,8 +44,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBackIos
-import androidx.compose.material.icons.filled.AccountBalance
-import androidx.compose.material.icons.filled.Create
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.outlined.Inbox
 import androidx.compose.material.icons.outlined.Search
@@ -479,7 +477,7 @@ object LumenKit : AppKit {
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.Center
                             ) {
-                                Icon(if (active) solidGlyph(item.selectedIcon) else item.icon, null,
+                                Icon(if (active) item.selectedIcon else item.icon, null,
                                     tint = iconTint, modifier = Modifier.size(24.dp))
                                 Spacer(Modifier.height(3.dp))
                                 Text(item.label, style = styles.navLabel.copy(
@@ -523,7 +521,7 @@ object LumenKit : AppKit {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            Icon(if (active) solidGlyph(item.selectedIcon) else item.icon, null,
+                            Icon(if (active) item.selectedIcon else item.icon, null,
                                 tint = tint, modifier = Modifier.size(24.dp))
                             Spacer(Modifier.height(4.dp))
                             Text(item.label, style = styles.navLabel.copy(
@@ -624,7 +622,7 @@ object LumenKit : AppKit {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            Icon(if (active) solidGlyph(item.selectedIcon) else item.icon, null,
+                            Icon(if (active) item.selectedIcon else item.icon, null,
                                 tint = iconTint, modifier = Modifier.size(24.dp))
                             Spacer(Modifier.height(3.dp))
                             Text(item.label, style = styles.navLabel.copy(
@@ -671,7 +669,7 @@ object LumenKit : AppKit {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Icon(if (active) solidGlyph(item.selectedIcon) else item.icon, null,
+                        Icon(if (active) item.selectedIcon else item.icon, null,
                             tint = tint, modifier = Modifier.size(24.dp))
                         Spacer(Modifier.height(4.dp))
                         Text(item.label, style = styles.navLabel.copy(
@@ -743,7 +741,7 @@ object LumenKit : AppKit {
                             .clip(rowShape).lumenPress({ onNavSelected(index) }, role = Role.Tab, shape = rowShape)
                             .semantics { selected = active }.testTag(item.tag),
                             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                            Icon(if (active) solidGlyph(item.selectedIcon) else item.icon, null, tint = tint, modifier = Modifier.size(22.dp))
+                            Icon(if (active) item.selectedIcon else item.icon, null, tint = tint, modifier = Modifier.size(22.dp))
                             Spacer(Modifier.height(2.dp))
                             Text(item.label, style = styles.navLabel.copy(fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
                                 color = tint, textAlign = TextAlign.Center)
@@ -756,35 +754,6 @@ object LumenKit : AppKit {
             if (sanctuary) Box(Modifier.align(Alignment.CenterEnd).width(0.5.dp).fillMaxHeight().background(p.hairline))
         }
     }
-
-    private val solidCache = java.util.concurrent.ConcurrentHashMap<String, ImageVector>()
-
-    /** The filled twin of an outline glyph for the selected tab. */
-    private fun solidGlyph(icon: ImageVector): ImageVector {
-        val full = icon.name
-        return solidCache.getOrPut(full) {
-            val n = full.substringAfterLast('.').lowercase()
-            when {
-                full.startsWith("rosary") || n == "selfimprovement" -> DevotionalGlyphs.rosaryFilled
-                full.startsWith("candle") -> DevotionalGlyphs.candleFilled
-                n == "historyedu" -> Icons.Filled.AccountBalance
-                n == "editnote" -> Icons.Filled.Create
-                else -> filledVariant(full) ?: icon
-            }
-        }
-    }
-
-    private fun filledVariant(name: String): ImageVector? = runCatching {
-        val parts = name.split('.')
-        val simple = parts.last()
-        val mirrored = parts.first() == "AutoMirrored"
-        val style = if (mirrored) parts.getOrNull(1) else parts.first()
-        if (style == "Filled") return@runCatching null
-        if (style !in setOf("Outlined", "Rounded", "Sharp", "TwoTone")) return@runCatching null
-        val pkg = if (mirrored) "androidx.compose.material.icons.automirrored.filled" else "androidx.compose.material.icons.filled"
-        val owner: Any = if (mirrored) Icons.AutoMirrored.Filled else Icons.Filled
-        Class.forName("$pkg.${simple}Kt").getMethod("get$simple", owner.javaClass).invoke(null, owner) as ImageVector
-    }.getOrNull()
 
     @Composable
     override fun TopBar(title: String, subtitle: String?, onBack: (() -> Unit)?, actions: @Composable RowScope.() -> Unit) {
