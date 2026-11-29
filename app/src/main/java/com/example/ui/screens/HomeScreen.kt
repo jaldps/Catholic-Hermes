@@ -52,7 +52,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -90,8 +89,6 @@ import com.example.data.models.DailyMassReading
 import com.example.data.models.LiturgicalCalendarDay
 import com.example.data.models.SaintOfTheDay
 import com.example.data.models.VerseOfTheDay
-import com.example.data.news.ReadingsResult
-import com.example.data.news.VaticanGospelFetcher
 import com.example.data.prefs.ReadingPosition
 import com.example.data.repository.BibleData
 import com.example.data.repository.PilgrimageAndHabitsData
@@ -232,51 +229,8 @@ fun HomeScreen(
         AppLanguage.PT -> pt
     }
 
-    var meditationExpanded by rememberSaveable { mutableStateOf(false) }
     var showMoreToday by rememberSaveable { mutableStateOf(false) }
-
-    val meditation = liturgicalDay.missalMeditation?.get(currentLanguage)?.takeIf { it.isNotBlank() }
-    val resumeReading = remember(currentLanguage, now) {
-        ReadingPosition.load(context)?.let { position ->
-            BibleData.catholicCanonBooks.firstOrNull { it.id == position.bookId }
-                ?.let { "${it.name.get(currentLanguage)} ${position.chapter}" }
-        }
-    }
-
-    // Vatican News readings are the universal source (network, then the cached
-    // copy for the day); the bundled lectionary only fills in when neither exists.
-    val bundledGospel = dailyReading.gospelText.get(currentLanguage).takeIf { it.isNotBlank() }
-    val bundledFirst = dailyReading.firstReadingRef.takeIf { it.isNotBlank() }
-    val isoToday = now.toLocalDate().toString()
-    val injectedLoader = com.example.data.news.LocalReadingsLoader.current
-    var missalRetry by rememberSaveable { mutableIntStateOf(0) }
-    val vaticanResult by androidx.compose.runtime.key(currentLanguage, isoToday, missalRetry) {
-        produceState<ReadingsResult?>(null) {
-            value = injectedLoader?.invoke(currentLanguage, isoToday)
-                ?: VaticanGospelFetcher(cache = com.example.data.news.VaticanReadingsCache.forContext(context))
-                    .today(currentLanguage, isoToday)
-        }
-    }
-    val vatican = (vaticanResult as? ReadingsResult.Success)?.readings
-    // Vatican failed (no network and no cached copy for the day) and the bundled
-    // lectionary has neither a Gospel nor a first reading: the card has nothing to show.
-    val missalFailed = vaticanResult is ReadingsResult.Failure &&
-        bundledGospel == null && bundledFirst.isNullOrBlank()
-    val feedGospel = vatican?.sections?.lastOrNull()
-    val feedFirst = vatican?.sections?.firstOrNull()
-
-    val gospelReference = scriptureRef(
-        feedGospel?.citation?.takeIf { it.isNotBlank() } ?: dailyReading.gospelRef,
-        currentLanguage
-    )
-    val gospelExcerpt = feedGospel?.text?.takeIf { it.isNotBlank() } ?: bundledGospel
-    val gospelPreview = remember(gospelExcerpt, currentLanguage) {
-        gospelExcerpt?.let { firstSentenceOf(cleanScripture(it, currentLanguage)) }?.takeIf { it.isNotBlank() }
-    }
-    val firstReadingReference = scriptureRef(
-        feedFirst?.citation?.takeIf { it.isNotBlank() } ?: bundledFirst.orEmpty(),
-        currentLanguage
-    )
+    val gospelRef = scriptureRef(dailyReading.gospelRef, currentLanguage)
 
     // Pregunta del día: deterministic by date, so every reader sees the same
     // question on the same day; its index deep-links to THIS answer.
@@ -370,9 +324,7 @@ fun HomeScreen(
     val heroAsset = rememberFirstAsset("heroes/lumen/home.jpg", "heroes/church_window_light.jpg", "heroes/cathedral_dome.jpg")
     val saintAsset = rememberFirstAsset("heroes/church_window_light.jpg", "heroes/cathedral_dome.jpg")
     val ttsPlaying by (ttsManager?.isPlaying ?: kotlinx.coroutines.flow.MutableStateFlow(false)).collectAsState()
-    var listeningToGospel by remember { mutableStateOf(false) }
     // Leaving Home ends the Gospel it started (and its notification).
-    androidx.compose.runtime.DisposableEffect(ttsManager) { onDispose { if (listeningToGospel) ttsManager?.stop() } }
     val dateEyebrow = remember(currentLanguage, now.toLocalDate()) {
         val locale = when (currentLanguage) {
             AppLanguage.ES -> Locale("es", "ES")
@@ -464,7 +416,7 @@ fun HomeScreen(
             }
             Spacer(Modifier.height(ClusterGap))
         }
-        // The liturgical day as a quiet row inside «Hoy en la Iglesia».
+        // The liturgical day once: season card opens the calendar, liturgy row opens the Missal.
         item {
             val seasonName = liturgicalDay.seasonName.get(currentLanguage)
             val celebration = liturgicalDay.celebrationTitle.get(currentLanguage).trim()
@@ -472,20 +424,25 @@ fun HomeScreen(
             val ferial = rankText.equals("Feria", true) || rankText.equals("Weekday", true) ||
                 rankText.equals("Féria", true) || rankText.equals("Domingo", true) || rankText.equals("Sunday", true)
             val weekLabel = liturgicalWeek(celebration, currentLanguage)
-            val core = if (ferial && weekLabel != null) weekLabel else celebration
             val rule = liturgicalDay.fastingRule?.get(currentLanguage)?.trim().takeIf { !it.isNullOrBlank() }
+            val core = if (ferial && weekLabel != null) weekLabel else celebration
             val detail = listOfNotNull(core.takeIf { it.isNotBlank() }, rule).joinToString(" · ").ifBlank { seasonName }
-            AppSectionHeader(title = strings("Hoy en la Iglesia", "Today in the Church", "Hoje na Igreja"), modifier = Modifier.testTag("home_church_today_heading"))
-            Box(Modifier.padding(horizontal = gutter).testTag("liturgical_calendar_widget")) {
-                AppListGroup {
-                    AppListRow(
-                        title = strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"),
-                        subtitle = detail,
-                        leadingIcon = Icons.Outlined.MenuBook,
-                        onClick = onNavigateToMissal,
-                        modifier = Modifier.testTag("daily_mass_card")
-                    )
-                }
+            AppSeasonCard(
+                season = seasonName,
+                detail = detail,
+                seasonColor = lumenLiturgicalColor(seasonName, liturgicalDay.liturgicalColorHex),
+                onClick = onNavigateToPilgrimage,
+                tag = "liturgical_calendar_widget",
+                modifier = Modifier.padding(horizontal = gutter)
+            )
+            Spacer(Modifier.height(8.dp))
+            AppListGroup(Modifier.padding(horizontal = gutter).testTag("daily_mass_card")) {
+                AppListRow(
+                    title = strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"),
+                    subtitle = gospelRef,
+                    leadingIcon = AppIcons.pair(AppIconSlot.BIBLE).first,
+                    onClick = onNavigateToMissal
+                )
             }
             Spacer(Modifier.height(ClusterGap))
         }
