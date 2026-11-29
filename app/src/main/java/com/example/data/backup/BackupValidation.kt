@@ -1,5 +1,6 @@
 package com.example.data.backup
 
+import com.example.data.bookmarks.ReadingBookmarkCodec
 import java.time.LocalDate
 
 internal object BackupValidation {
@@ -69,6 +70,9 @@ internal object BackupValidation {
                     else -> null
                 }
                 valid(expected == null || pref.type == expected)
+                if (group.name == "settings" && pref.key.startsWith(ReadingBookmarkCodec.PREFIX)) {
+                    valid(pref.type == "STRING" && ReadingBookmarkCodec.decode(pref.key, value) != null)
+                }
                 if (group.name.startsWith("shared:")) valid(pref.type != "DOUBLE")
                 if (group.name == "temptations") valid(value.toIntOrNull()?.let { it >= 0 } == true)
                 if (pref.key == "font_size_scale") valid(pref.type == "FLOAT" && value.toFloat() in 0.5f..3f)
