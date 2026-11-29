@@ -1392,16 +1392,16 @@ fun RosaryScreen(
                                     ArtThumb(artPath, Modifier.fillMaxSize()
                                         .then(if (spec.heroPhotoTag != "rosary_hero_photo") Modifier.testTag(spec.heroPhotoTag) else Modifier)
                                         .then(if (labelInDecade) Modifier.testTag("mystery_hero_photo") else Modifier),
-                                        maxWidthPx = 1080)
+                                        maxWidthPx = 1080, topPortrait = true)
                                 }
                                 if (chaplet != null) {
                                     Spacer(Modifier.height(6.dp))
-                                    Text(chapletCreditLine(chaplet, lang), style = styles.caption,
+                                    Text(chapletCreditLine(chaplet, lang), style = styles.footnote,
                                         color = p.textSecondary, modifier = Modifier.testTag("chaplet_image_credit"))
                                 } else if (credit != null) {
                                     Spacer(Modifier.height(6.dp))
                                     Text(listOf(credit.title, credit.artist, credit.year).filter { it.isNotBlank() }.joinToString(" · "),
-                                        style = styles.caption, color = p.textSecondary)
+                                        style = styles.footnote, color = p.textSecondary)
                                 }
                             }
                         } }
@@ -1420,7 +1420,6 @@ fun RosaryScreen(
                             subStepCount = stepsOnBead.size, subStepIndex = stepsOnBead.indexOf(index).coerceAtLeast(0),
                             style = beadStyle, flat = true, height = 52.dp,
                             modifier = Modifier.testTag(spec.reelTag).semantics {
-                                traversalIndex = 1f
                                 contentDescription = listOfNotNull(where, step.name, count).joinToString(", ")
                                 stateDescription = stepText
                                 customActions = listOf(
@@ -1434,7 +1433,7 @@ fun RosaryScreen(
                                 prayerStartPx = (contentScroll.value + it.positionInRoot().y - readingAnchor.viewport.top).roundToInt().coerceAtLeast(0)
                             }) {
                             PrayerArea(step, prayerKey, lang, currentlySpeaking, instructionsOn, upNext, count,
-                                !nameRepeatsText(step), { dispatch(RosaryEvent.SkipOptional) }, readingAnchor,
+                                true, { dispatch(RosaryEvent.SkipOptional) }, readingAnchor,
                                 catholicPortrait = true)
                         }
                         artCard()
@@ -2616,8 +2615,8 @@ private fun PrayerBody(
     val density = LocalDensity.current
     // Set a typographic measure rather than a fixed dp width; it grows with Aa.
     val measureSample = "abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnop"
-    val maxReadingWidth = if (catholicPortrait) with(density) {
-        measure.measure(measureSample, reading, maxLines = 1).size.width.toDp()
+    val maxReadingWidth = if (catholicPortrait) remember(reading, density, measure) {
+        with(density) { measure.measure(measureSample, reading, maxLines = 1, softWrap = false).size.width.toDp() }
     } else design.spacing.readingMaxWidth
     val leaderSpoken = spokenNow != null && (spokenNow == step.leader || spokenNow == step.narration)
     val responseSpoken = spokenNow != null && step.response.isNotBlank() && spokenNow == step.response
@@ -2684,9 +2683,18 @@ private fun PrayerBody(
 @Composable
 private fun HungVoice(mark: String, text: String, style: TextStyle, ink: Color, markInk: Color, modifier: Modifier = Modifier, flat: Boolean = false) {
     if (flat) {
+        val markStyle = style.copy(fontWeight = FontWeight.Bold)
+        val measure = rememberTextMeasurer()
+        val density = LocalDensity.current
+        val markWidth = remember(markStyle, measure, density) {
+            with(density) { maxOf(
+                measure.measure("R.", markStyle, maxLines = 1).size.width,
+                measure.measure("V.", markStyle, maxLines = 1).size.width
+            ).toDp() }
+        }
         Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(mark, style = style.copy(fontWeight = FontWeight.Bold), color = markInk,
-                modifier = Modifier.alignByBaseline().clearAndSetSemantics {})
+            Text(mark, style = markStyle, color = markInk, maxLines = 1, softWrap = false,
+                modifier = Modifier.width(markWidth).alignByBaseline().clearAndSetSemantics {})
             Text(text, style = style, color = ink, modifier = Modifier.weight(1f).alignByBaseline())
         }
         return
@@ -3107,13 +3115,15 @@ private fun MysteriesSheet(
 }
 
 @Composable
-internal fun ArtThumb(path: String, modifier: Modifier, maxWidthPx: Int = 240) {
+internal fun ArtThumb(path: String, modifier: Modifier, maxWidthPx: Int = 240, topPortrait: Boolean = false) {
     val p = LocalAppDesign.current.palette
     val bitmap = rememberAssetBitmap(path, maxWidthPx)
     val meta = rememberHeroMeta(path)
     Box(modifier.clip(RoundedCornerShape(12.dp)).background(p.glass)) {
         if (bitmap != null) {
-            Image(bitmap, null, contentScale = ContentScale.Crop, alignment = meta.alignment, modifier = Modifier.fillMaxSize())
+            Image(bitmap, null, contentScale = ContentScale.Crop,
+                alignment = if (topPortrait && bitmap.height > bitmap.width) Alignment.TopCenter else meta.alignment,
+                modifier = Modifier.fillMaxSize())
         }
     }
 }
