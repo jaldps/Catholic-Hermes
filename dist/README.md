@@ -2,6 +2,17 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.0.2
+
+**Solo en Releases:** columna derecha del repositorio → Releases → **v2.0.2**. Versión `2.0.2`, código 49. **Actualiza todas las anteriores** y conserva el progreso.
+
+- **Una sola identidad, Catholic1:** marino, oro y marfil. Apariencia Día / Noche / Sistema.
+- **Banner nuevo:** la Virgen grande bajo los botones, el logo y una onda dorada. Al desplazar, la barra muestra el logo pequeño y el título.
+- **«Inicio»** como primera pestaña. El color litúrgico aparece solo en los iconos de la barra, con la opción «Del tema».
+- **Licencias** de las fuentes en Explorar › Ajustes, e ilustraciones nuevas en las pantallas vacías.
+
+[Metadatos](../docs/quality/release-2.0.2/APK.json). No se ha probado esta compilación exacta en un teléfono físico.
+
 ## Catholic1 2.0.1
 
 **Solo en Releases:** columna derecha del repositorio → Releases → **v2.0.1**. Versión `2.0.1`, código 48. **Actualiza todas las anteriores**, incluida la 2.0.0 del fork, y conserva el progreso.

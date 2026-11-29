@@ -1,0 +1,25 @@
+{
+  "version_name": "2.0.2",
+  "version_code": 49,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "sha256": "008e81339f59a0df9564e353a3c87cb6aa1491ee28765011e0261d527aabd2c6",
+  "bytes": 111342965,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1-2.0.1 (same package and key)",
+  "built_from": "CatholicGPT at the version commit 1197b62",
+  "published_as": "GitHub Release v2.0.2 only (APK above GitHub's 100 MiB file limit), built and signed by CI",
+  "changes": [
+    "Catholic1 single identity: navy, gold and ivory; Day / Night / System only; previous identities read as Catholic1.",
+    "Brand banner (176 dp): owner's background, large Virgin bust below the action row cut at the shoulders by a wave that is narrow on the left and deep on the right; compact bar with the Catholic1 lockup.",
+    "Night: ivory active tab and selected segment (gold only for the main action); warm featured card.",
+    "First tab «Inicio»; sober liturgical colours on the dock icons only, with a Liturgical / Theme switch.",
+    "Plus Jakarta Sans titles; shared layer from T-073 (Chaty): scroll-aware status bar and canvas veil, one icon set with folded hands, Licenses screen, dock labels that fit at 130 %, brand-medal empty states.",
+    "Fixes after the critic: no status-bar flicker, explicit night medals, root titles keep their size, Roboto and Cinzel licences."
+  ],
+  "tests": ["Build and screenshot renders only (owner's rule: no long suites)."],
+  "known_limitations": ["Not tested on a physical phone with this exact build (Hermes captured a test build of the same code minus the final banner and status-bar fixes).", "Screens being migrated: T-071 (Chaty), T-072 (Hermes), T-074 (coordinator), T-075 (Codex)."],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}

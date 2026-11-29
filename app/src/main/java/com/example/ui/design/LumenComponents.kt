@@ -635,13 +635,13 @@ private fun Catholic1Banner(
                     alpha = if (night) 0.5f else 1f, modifier = Modifier.fillMaxSize())
                 // Night: a navy veil from the left keeps the glow behind the Virgin, not behind the logotype.
                 if (night) Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color(0x8C0C2848), Color.Transparent))))
-                // The whole bust (owner, 29-nov): from just below the action row to the
-                // banner's foot, clear of the right edge and above the wave's deep side (0.985h).
+                // A large bust (owner, 29-nov): her head starts just below the action row, so
+                // no button covers her face, and the wave cuts her at the shoulders.
                 if (virgin != null) androidx.compose.foundation.Image(virgin, null,
-                    contentScale = androidx.compose.ui.layout.ContentScale.Fit, alignment = Alignment.BottomEnd,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Fit, alignment = Alignment.TopCenter,
                     colorFilter = if (night) androidx.compose.ui.graphics.ColorFilter.tint(Color(0xFFD9D9D9), androidx.compose.ui.graphics.BlendMode.Modulate) else null,
-                    modifier = Modifier.fillMaxSize()
-                        .padding(top = belowStatus + 48.dp, end = 10.dp, bottom = bannerHeight * 0.015f + 3.dp))
+                    modifier = Modifier.align(Alignment.TopEnd).offset(x = 4.dp, y = belowStatus + 46.dp)
+                        .size(width = 105.dp, height = 140.dp))
             }
             androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
                 // The gold line sits just inside the clipped edge, so no half of it bleeds onto the ivory.

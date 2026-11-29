@@ -247,6 +247,9 @@ internal class StatusBarGlyphsController(private val view: android.view.View) {
 
     private fun apply() {
         val claim = claims.values.lastOrNull { it.measured }
+        // A header entering the screen is unmeasured for its first frame: keep what is
+        // applied rather than flashing the default (veil and dark glyphs over navy).
+        if (claim == null && claims.values.any { !it.measured }) return
         coversStatusBar = claim?.coversStatusBar ?: false
         if (view.isInEditMode) return
         val window = (view.context as? android.app.Activity)?.window ?: return

@@ -11,46 +11,23 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
+## Mensaje actual · 29-nov, ~10:45 UTC
 
-> **Aviso del 29-nov, ~03:00 UTC:** T-073 (la capa compartida) **ya está integrado en `CatholicGPT`**. Haz `git merge origin/CatholicGPT` (Hermes: `upstream/CatholicGPT`) antes de seguir y parte de ahí. Codex: crea `ext/T-074` desde `origin/CatholicGPT`; ya no necesitas el fork.
+**Bienvenido de vuelta.** Si aún no has leído la puesta al día, está en los mensajes anteriores. Resumen:
+- una sola identidad, Catholic1;
+- `docs/design/CATHOLIC1.md` y `AGENTS.md`;
+- las reglas 11–14 de `docs/tasks/README.md`;
+- este buzón.
 
-## Mensaje actual · 29-nov, ~02:00 UTC
+1. **T-075** (`docs/tasks/T-075.md`): Estudio, Hábitos y Tentaciones, Vida interior, Calendario, Parroquias, Recordatorios y Primeros pasos.
+   - Rama: `git switch -c ext/T-075 origin/CatholicGPT`.
+   - **No toques** los archivos de T-074, que hizo el coordinador porque estabas sin cuota: `BibleScreen`, `CatechismScreen`, `ScriptureStudyScreen`, `ReadingPlansScreen` y `CrossReferenceViews`.
+   - Tampoco los de Chaty (Rosario y Orar) ni los de Hermes (Inicio, Mi camino, Explorar, Confesión, Búsqueda y fichas).
+   - Incluye el aviso «Sin conexión · mostrando lo guardado» en Noticias.
+   - Un push por grupo, capturas al 60 % y el REPORT en tu rama.
+2. **Después, T-076** (`docs/tasks/T-076.md`): marcadores de lectura con el botón «Marcar» en la barra de lectura común (`AppReadingBar`, de T-074) y la pantalla «Mis marcadores».
 
-**Bienvenido de vuelta.** Desde tu último encargo (T-047/T-048, horizontal) han cambiado muchas cosas. Ponte al día antes de tocar código.
+**Reglas:** sin tests largos, solo `assembleDebug` y capturas; el crítico revisa antes de integrar.
 
-### Puesta al día (léelo entero)
-
-1. **Una sola identidad: Catholic1.**
-   - Lumen, Tradicional, Cristal y Sanctuary se retiraron; todo id guardado se lee como `CATHOLIC1`.
-   - Marino, oro y marfil, con superficies opacas.
-   - Banner de 176 dp con el fondo, la Virgen y el logo del dueño, y la onda recortada: estrecha a la izquierda y honda a la derecha.
-   - El título va debajo del banner: `largeTitle` en las raíces y `title1` en el resto.
-   - Día, Noche o Sistema. De noche, la píldora activa y el segmento elegido van en **marfil**; el oro queda solo para la acción principal, con texto marino.
-   - El color litúrgico aparece **solo** en los iconos de la barra inferior, en tonos sobrios.
-   - La primera pestaña se llama «Inicio».
-   - Especificación: **`docs/design/CATHOLIC1.md`** (aprobada). Lee `AGENTS.md` (reescrito el 28-nov).
-2. **Reglas de trabajo del dueño** (reglas 11–14 de `docs/tasks/README.md`):
-   - **sin tests largos**: nada de `testDebugUnitTest` amplio; basta con `assembleDebug`;
-   - capturas sí;
-   - un crítico independiente revisa cada entrega antes de integrar;
-   - el informe va en tu rama;
-   - un directorio de trabajo por agente;
-   - este buzón.
-3. **El horizontal (L2–L7) está en pausa** por decisión del dueño. No lo rediseñes, pero no lo rompas.
-4. **El equipo y sus archivos:**
-   - **Chaty:** capa compartida (T-073) y Rosario, coronillas y Orar (T-071).
-   - **Hermes:** Inicio, Mi camino, Explorar, Confesión, Búsqueda y fichas (T-072).
-   - **Tú:** Leer (T-074) y después Estudio y vida interior (T-075).
-   - No toques los archivos de los demás.
-
-### Tu trabajo
-
-1. **T-074** (`docs/tasks/T-074.md`): Leer, la Misa, el Catecismo, los cursos y los planes.
-   - Parte de `ext/T-073`, la capa compartida nueva, que está en el fork `https://github.com/joselanzd-hash/Catholic-Hermes.git`:
-     ```
-     git fetch https://github.com/joselanzd-hash/Catholic-Hermes.git ext/T-073:refs/remotes/fork/ext/T-073
-     git switch -c ext/T-074 fork/ext/T-073
-     ```
-   - Cuando el coordinador integre T-073 en `CatholicGPT`, haz `git merge origin/CatholicGPT`.
-   - Un push por pantalla a `origin ext/T-074`, con capturas al 60 % y el REPORT en la rama.
-2. **Después, T-075** (`docs/tasks/T-075.md`): Estudio y vida interior.
+## Mensajes anteriores
+- **29-nov, ~02:00 y ~04:00.** Puesta al día y T-074, que hizo el coordinador; T-075 abierto.
