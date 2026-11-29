@@ -1,6 +1,7 @@
 package com.example.ui.design
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -135,7 +136,7 @@ internal object DevotionalGlyphs {
                     curveTo(17.1f, 17.3f, 14.3f, 17.7f, 12.8f, 18.9f); close()
                 }
             } else {
-                path(stroke = ink, strokeLineWidth = 1.75f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round) {
+                path(stroke = ink, strokeLineWidth = 1.5f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round) {
                     moveTo(12f, 7.7f); curveTo(10.3f, 6.2f, 7.1f, 5.7f, 3.6f, 6.1f); lineTo(3.6f, 17.9f)
                     curveTo(7.1f, 17.5f, 10.3f, 18.1f, 12f, 19.6f)
                     curveTo(13.7f, 18.1f, 16.9f, 17.5f, 20.4f, 17.9f); lineTo(20.4f, 6.1f)
@@ -145,6 +146,29 @@ internal object DevotionalGlyphs {
             }
         }.build()
 
+
+    /** Leer: same outer silhouette and weight in both dock states.
+     * The filled cut keeps a narrow negative-space gutter between pages. */
+    private fun bibleBook(filled: Boolean): ImageVector =
+        ImageVector.Builder(if (filled) "bible_book.filled" else "bible_book.outlined", 24.dp, 24.dp, 24f, 24f).apply {
+            val ink = SolidColor(Color.Black)
+            val outline: PathBuilder.() -> Unit = {
+                moveTo(12f, 7.7f); curveTo(10.3f, 6.2f, 7.1f, 5.7f, 3.6f, 6.1f); lineTo(3.6f, 17.9f)
+                curveTo(7.1f, 17.5f, 10.3f, 18.1f, 12f, 19.6f)
+                curveTo(13.7f, 18.1f, 16.9f, 17.5f, 20.4f, 17.9f); lineTo(20.4f, 6.1f)
+                curveTo(16.9f, 5.7f, 13.7f, 6.2f, 12f, 7.7f); close()
+            }
+            if (filled) path(fill = ink, pathFillType = PathFillType.EvenOdd) {
+                outline()
+                moveTo(11.25f, 8.1f); lineTo(12.75f, 8.1f)
+                lineTo(12.75f, 18.3f); lineTo(11.25f, 18.3f); close()
+            }
+            path(stroke = ink, strokeLineWidth = 1.75f, strokeLineCap = StrokeCap.Round,
+                strokeLineJoin = StrokeJoin.Round, pathBuilder = outline)
+            if (!filled) path(stroke = ink, strokeLineWidth = 1.75f, strokeLineCap = StrokeCap.Round) {
+                moveTo(12f, 7.7f); lineTo(12f, 19.6f)
+            }
+        }.build()
 
     /** Two upright palms, separated by negative space, with simplified cuffs. */
     private fun foldedHands(filled: Boolean): ImageVector =
@@ -167,15 +191,18 @@ internal object DevotionalGlyphs {
     private fun halo(filled: Boolean): ImageVector =
         ImageVector.Builder(if (filled) "halo.filled" else "halo.outlined", 24.dp, 24.dp, 24f, 24f).apply {
             val ink = SolidColor(Color.Black)
-            path(stroke = ink, strokeLineWidth = 1.75f, strokeLineCap = StrokeCap.Round) {
-                // A closed, foreshortened nimbus entirely above the head.
-                moveTo(6.8f, 3.4f)
-                arcTo(5.2f, 1.55f, 0f, false, true, 17.2f, 3.4f)
-                arcTo(5.2f, 1.55f, 0f, false, true, 6.8f, 3.4f)
-                close()
+            path(fill = ink, pathFillType = PathFillType.EvenOdd) {
+                // Closed nimbus, radius measured to its outside edge (not
+                // the centre of a stroke). Nominal top 1.8, head centre 11.
+                moveTo(6.8f, 3.6f)
+                arcTo(5.2f, 1.8f, 0f, false, true, 17.2f, 3.6f)
+                arcTo(5.2f, 1.8f, 0f, false, true, 6.8f, 3.6f); close()
+                moveTo(8.05f, 3.6f)
+                arcTo(3.95f, 0.75f, 0f, false, true, 15.95f, 3.6f)
+                arcTo(3.95f, 0.75f, 0f, false, true, 8.05f, 3.6f); close()
             }
             val figure: PathBuilder.() -> Unit = {
-                circle(12f, 10.5f, 3.0f)
+                circle(12f, 11f, 3.0f)
                 moveTo(4.4f, 21f); curveTo(4.4f, 13.8f, 19.6f, 13.8f, 19.6f, 21f)
                 close()
             }
@@ -189,6 +216,8 @@ internal object DevotionalGlyphs {
     val haloFilled by lazy { halo(true) }
     val bookOutlined by lazy { book("book.outlined", filled = false) }
     val bookFilled by lazy { book("book.filled", filled = true) }
+    val bibleBookOutlined by lazy { bibleBook(false) }
+    val bibleBookFilled by lazy { bibleBook(true) }
     val rosaryOutlined by lazy { rosary("rosary.outlined", filled = false, sharp = false) }
     val rosaryFilled by lazy { rosary("rosary.filled", filled = true, sharp = false) }
     val rosarySharp by lazy { rosary("rosary.sharp", filled = true, sharp = true) }

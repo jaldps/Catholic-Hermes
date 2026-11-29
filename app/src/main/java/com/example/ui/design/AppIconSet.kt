@@ -97,7 +97,7 @@ object AppIcons {
     fun pair(slot: AppIconSlot): Pair<ImageVector, ImageVector> = when (slot) {
         AppIconSlot.HOME -> Icons.Outlined.Home to Icons.Filled.Home
         AppIconSlot.HABITS -> Icons.Outlined.CheckCircle to Icons.Filled.CheckCircle
-        AppIconSlot.BIBLE -> DevotionalGlyphs.bookOutlined to DevotionalGlyphs.bookFilled
+        AppIconSlot.BIBLE -> DevotionalGlyphs.bibleBookOutlined to DevotionalGlyphs.bibleBookFilled
         AppIconSlot.CATECHISM -> Icons.Outlined.School to Icons.Filled.School
         AppIconSlot.ROSARY -> DevotionalGlyphs.rosaryOutlined to DevotionalGlyphs.rosaryFilled
         AppIconSlot.PRAYERS -> DevotionalGlyphs.foldedHandsOutlined to DevotionalGlyphs.foldedHandsFilled
