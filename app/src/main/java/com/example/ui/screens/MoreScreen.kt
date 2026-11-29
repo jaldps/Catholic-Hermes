@@ -316,21 +316,19 @@ fun MoreScreen(
                 )
             }
         }
-        if (churchToday.isNotEmpty()) {
-            header("church_near", pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você"))
-            item(key = "more_church_near") { EntryGroup(churchToday, currentLanguage, modeFallback) }
-        }
-        header("settings_first", pick("Ajustes", "Settings", "Ajustes"))
-        item(key = "more_settings_first") { EntryGroup(settings, currentLanguage, modeFallback) }
         val readMoreTags = setOf("nav_plans", "nav_scripture_study")
         val readMore = leftovers.flatMap { it.entries }.filter { it.tag in readMoreTags }
         if (readMore.isNotEmpty()) {
             header("read_more", pick("Leer más", "Read more", "Ler mais"))
             item(key = "more_read_more") { EntryGroup(readMore, currentLanguage, modeFallback) }
         }
+        if (churchToday.isNotEmpty()) {
+            header("church_near", pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você"))
+            item(key = "more_church_near") { EntryGroup(churchToday, currentLanguage, modeFallback) }
+        }
         header("settings", pick("Ajustes", "Settings", "Ajustes"))
         item(key = "more_settings") {
-            EntryGroup(information, currentLanguage, modeFallback)
+            EntryGroup(settings + information, currentLanguage, modeFallback)
         }
         item(key = "more_footer") {
             Text(
