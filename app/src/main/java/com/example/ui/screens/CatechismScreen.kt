@@ -97,6 +97,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.example.data.bookmarks.ReadingReference
 import com.example.data.models.AppLanguage
 import com.example.data.models.LocalizedText
 import com.example.data.prefs.UserPreferences
@@ -1972,12 +1973,18 @@ private fun CccReaderPage(
       }
 
         // The readers' common bar: Aa and the contents (the Catechism has no narration, so no Escuchar);
-        // its third slot stays free for «Marcar» (T-076).
         com.example.ui.design.AppReadingBar(
             textLabel = lang.pick("Tamaño del texto", "Text size", "Tamanho do texto"),
             onText = { sheet = 2 },
             modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp),
             textTag = "catechism_appearance_button",
+            third = {
+                ReadingBookmarkButton(
+                    ReadingReference.Catechism(crumbNumber),
+                    lang.pick("Catecismo §$crumbNumber", "Catechism §$crumbNumber", "Catecismo §$crumbNumber"),
+                    lang
+                )
+            },
             start = {
                 AppActionBarItem(
                     icon = Icons.AutoMirrored.Outlined.FormatListBulleted,

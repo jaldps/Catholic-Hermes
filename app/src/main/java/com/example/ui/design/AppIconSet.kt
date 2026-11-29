@@ -3,6 +3,8 @@
 package com.example.ui.design
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.CalendarMonth
@@ -89,7 +91,8 @@ enum class AppIconSlot {
     LICENSES,
     BIBLE_VERSIONS,
     /** The Mass: a chalice of the family's own (§6), never a calendar. */
-    MASS
+    MASS,
+    BOOKMARKS
 }
 
 /** The same icon in outlined and filled cuts; the dock chooses the cut by selection. */
@@ -127,5 +130,6 @@ object AppIcons {
         AppIconSlot.LICENSES -> Icons.Outlined.Description to Icons.Filled.Description
         AppIconSlot.BIBLE_VERSIONS -> Icons.Outlined.LibraryBooks to Icons.Filled.LibraryBooks
         AppIconSlot.MASS -> DevotionalGlyphs.chaliceOutlined to DevotionalGlyphs.chaliceFilled
+        AppIconSlot.BOOKMARKS -> Icons.Outlined.BookmarkBorder to Icons.Filled.Bookmark
     }
 }
