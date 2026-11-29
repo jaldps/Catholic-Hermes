@@ -524,9 +524,7 @@ fun DoctrineAndHistoryScreen(
                             3 -> QuestionsRoot(repository, currentLanguage, nav, spec)
                             4 -> OrdersRoot(repository, currentLanguage, nav, spec)
                             else -> ChurchesNewsRoot(
-                                repository, currentLanguage, spec,
-                                newsLoader = newsLoader,
-                                nav = nav
+                                currentLanguage, spec, newsLoader
                             )
                         }
                     } else {

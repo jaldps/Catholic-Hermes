@@ -37,6 +37,9 @@ import com.example.data.repository.CatholicDataRepository
 import com.example.ui.components.TextFormat
 import com.example.ui.design.AppChevron
 import com.example.ui.design.AppInlineTitle
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppIcons
+import com.example.ui.design.AppIconWell
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppPrimaryCapsule
 import com.example.ui.design.AppStepList
@@ -112,6 +115,8 @@ internal fun MoralDoctrineRoot(
                             "Virtue: ${v.opposingVirtue.get(language)}",
                             "Virtude: ${v.opposingVirtue.get(language)}"
                         ),
+                        leading = { AppIconWell(AppIcons.pair(AppIconSlot.TEMPTATIONS).first, size = 48.dp) },
+                        leadingWidth = 48.dp,
                         onClick = { nav.open("vice:$i") },
                         tag = "vice_row_$i"
                     )
@@ -123,7 +128,13 @@ internal fun MoralDoctrineRoot(
             SectionHeader(language.tr("El pecado y la confesión", "Sin and Confession", "O pecado e a confissão"))
             AppListGroup {
                 gravityTitles(language).forEachIndexed { i, title ->
-                    LeadRow(title = title, onClick = { nav.open("grav:$i") }, tag = "sin_row_$i")
+                    LeadRow(
+                        title = title,
+                        leading = { AppIconWell(AppIcons.pair(AppIconSlot.CONFESSION).first, size = 48.dp) },
+                        leadingWidth = 48.dp,
+                        onClick = { nav.open("grav:$i") },
+                        tag = "sin_row_$i"
+                    )
                 }
             }
         }

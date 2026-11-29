@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -41,7 +42,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.data.models.QuestionDeeper
 import com.example.data.repository.QuestionDeeperCatalog
-import com.example.ui.design.AppChip
+import com.example.ui.design.AppIconWell
+import com.example.ui.design.AppGlassIconButton
+import com.example.ui.design.appHasCompactHeight
+import com.example.ui.design.AppSheet
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -285,7 +289,9 @@ internal fun QuestionsRoot(
         val continueTarget = lastReadQuestion?.let { number ->
             LEARNING_TRACKS.firstOrNull { number in it.startQuestion..it.endQuestion }?.let { it to number }
         }
-        if (continueTarget != null && continueTarget.second - 1 in questions.indices) item(key = "continue") {
+        if (continueTarget != null && continueTarget.second - 1 in questions.indices &&
+            continueTarget.second - 1 != dayIndex
+        ) item(key = "continue") {
             val qi = continueTarget.second - 1
             val q = questions[qi]
             val total = continueTarget.first.total
@@ -404,7 +410,7 @@ internal fun QuestionsRoot(
                         "Catecismo, Didaqué e documentos do Vaticano"
                     ),
                     leading = {
-                        Icon(Icons.Outlined.MenuBook, null, tint = p.textPrimary, modifier = Modifier.size(22.dp))
+                        AppIconWell(Icons.Outlined.MenuBook)
                     },
                     onClick = { nav.open("sources:0") },
                     tag = "sources_entry"
@@ -1037,49 +1043,77 @@ private fun SourceBlock(label: String, body: String) {
     }
 }
 
-/** "Go deeper": collapsed shows the synthesis and a "read more" capsule; expanded shows all seven sections and sources. */
+/** The synthesis stays in the question; the full reading opens over it. */
 @Composable
 internal fun QuestionDeeperBlock(deeper: QuestionDeeper, language: AppLanguage) {
     val design = LocalAppDesign.current
-    val styles = LocalAppTextStyles.current
+    val title = language.tr("Profundizar", "Go deeper", "Aprofundar")
     var expanded by rememberSaveable(deeper.number) { mutableStateOf(false) }
-    val sections = listOf(
-        Triple("explanation", language.tr("Explicación", "Explanation", "Explicação"), deeper.explanation),
-        Triple("scripture", language.tr("Lo que dice la Escritura", "What Scripture says", "O que diz a Escritura"), deeper.scripture),
-        Triple("tradition", language.tr("Padres y Tradición", "Fathers and Tradition", "Padres e Tradição"), deeper.tradition),
-        Triple("magisterium", language.tr("Magisterio", "Magisterium", "Magistério"), deeper.magisterium),
-        Triple("objection", language.tr("La objeción más fuerte", "The strongest objection", "A objeção mais forte"), deeper.objection),
-        Triple("analogy", language.tr("Para entenderlo", "An image to understand it", "Para entender"), deeper.analogy),
-        Triple("synthesis", language.tr("En síntesis", "In summary", "Em síntese"), deeper.synthesis)
-    ).filter { it.third.get(language).isNotBlank() }
     Column(Modifier.fillMaxWidth().testTag("qa_deeper")) {
-        SectionHeader(language.tr("Profundizar", "Go deeper", "Aprofundar"), topGap = 36.dp)
-        val shown = if (expanded) sections else sections.filter { it.first == "synthesis" }
-        shown.forEach { (key, title, text) ->
-            Column(Modifier.fillMaxWidth().testTag("qa_deeper_$key")) {
-                if (expanded) {
-                    Text(
-                        title, style = styles.headline, color = design.palette.textPrimary,
-                        modifier = Modifier.padding(horizontal = design.spacing.gutter).padding(top = 8.dp, bottom = 6.dp)
-                            .semantics { heading() }
-                    )
-                }
-                ReadingParagraphs(text.get(language))
-                Spacer(Modifier.height(16.dp))
+        SectionHeader(title, topGap = 28.dp)
+        val synthesis = deeper.synthesis.get(language)
+        if (synthesis.isNotBlank()) {
+            Column(Modifier.fillMaxWidth().testTag("qa_deeper_synthesis")) {
+                ReadingParagraphs(synthesis)
+                Spacer(Modifier.height(12.dp))
             }
         }
-        if (expanded && deeper.sources.isNotEmpty()) {
-            Column(Modifier.testTag("qa_deeper_sources")) {
-                deeper.sources.forEach { FootnoteText(it) }
-            }
-        }
-        Box(Modifier.padding(horizontal = design.spacing.gutter).padding(top = 4.dp)) {
-            AppChip(
-                label = if (expanded) language.tr("Leer menos", "Read less", "Ler menos") else language.tr("Leer más", "Read more", "Ler mais"),
-                selected = false,
-                onClick = { expanded = !expanded },
-                modifier = Modifier.testTag("qa_deeper_expand")
+        Box(Modifier.padding(horizontal = design.spacing.gutter)) {
+            AppSecondaryCapsule(
+                label = language.tr("Leer más", "Read more", "Ler mais"),
+                icon = Icons.Outlined.AutoStories,
+                onClick = { expanded = true },
+                tag = "qa_deeper_expand"
             )
+        }
+    }
+    if (expanded) {
+        val closeFooter: @Composable RowScope.() -> Unit = {
+            Box(
+                Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter),
+                contentAlignment = Alignment.CenterEnd
+            ) {
+                AppGlassIconButton(
+                    Icons.Filled.Close,
+                    language.tr("Cerrar", "Close", "Fechar"),
+                    { expanded = false },
+                    tag = "qa_deeper_close"
+                )
+            }
+        }
+        AppSheet(
+            onDismiss = { expanded = false },
+            title = title,
+            tag = "qa_deeper_sheet",
+            wide = true,
+            footer = if (appHasCompactHeight()) null else closeFooter
+        ) {
+            val sections = listOf(
+                Triple("explanation", language.tr("Explicación", "Explanation", "Explicação"), deeper.explanation),
+                Triple("scripture", language.tr("Lo que dice la Escritura", "What Scripture says", "O que diz a Escritura"), deeper.scripture),
+                Triple("tradition", language.tr("Padres y Tradición", "Fathers and Tradition", "Padres e Tradição"), deeper.tradition),
+                Triple("magisterium", language.tr("Magisterio", "Magisterium", "Magistério"), deeper.magisterium),
+                Triple("objection", language.tr("La objeción más fuerte", "The strongest objection", "A objeção mais forte"), deeper.objection),
+                Triple("analogy", language.tr("Para entenderlo", "An image to understand it", "Para entender"), deeper.analogy),
+                Triple("synthesis", language.tr("En síntesis", "In summary", "Em síntese"), deeper.synthesis)
+            )
+            sections.forEach { (key, label, text) ->
+                val body = text.get(language)
+                if (body.isNotBlank()) {
+                    Column(Modifier.fillMaxWidth().then(
+                        if (key == "synthesis") Modifier else Modifier.testTag("qa_deeper_$key")
+                    )) {
+                        SectionHeader(label, topGap = 16.dp)
+                        ReadingParagraphs(body, modifier = Modifier.align(Alignment.CenterHorizontally))
+                    }
+                }
+            }
+            if (deeper.sources.isNotEmpty()) {
+                Column(Modifier.testTag("qa_deeper_sources")) {
+                    SectionHeader(language.tr("Fuentes", "Sources", "Fontes"), topGap = 16.dp)
+                    deeper.sources.forEach { FootnoteText(it) }
+                }
+            }
         }
     }
 }
