@@ -1,0 +1,25 @@
+{
+  "version_name": "2.2.0",
+  "version_code": 51,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "file": "Catholic1-2.2.0.apk",
+  "sha256": "e8376aa23467c65dce2dad3ed644a6edf821b9fc362001cf015f08a7354bf8d3",
+  "bytes": 111424881,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1-2.1.0 (same package and key)",
+  "built_from": "CatholicGPT at the version commit ab644cc",
+  "published_as": "GitHub Release v2.2.0 «Catholic1 2.2.0» only, built and signed by CI",
+  "changes": [
+    "The Virgin large on every banner, with the banner's buttons low on the right (owner's reference).",
+    "Rosary, Chaplet, «Otras coronillas» and Orar redesigned (T-071, Chaty): reading first, flat bead thread, one gold at night.",
+    "Home, My path, Explore, Confession, Search and saint/devotion/order pages (T-072, Hermes): liturgical season card, quick tiles, start here.",
+    "Study and inner life (T-075, Codex): doctrine, 101 questions, habits and temptations, journal, calendar and shrines, parishes, reminders, beginner journey; offline notice on News.",
+    "Search clear button speaks the app language everywhere."
+  ],
+  "tests": ["Build and screenshot renders only (owner's rule: no long suites); independent critics approved T-071, T-072 and T-075 with follow-up changes."],
+  "known_limitations": ["Not tested on a physical phone with this exact build.", "Follow-up rounds open: T-071b (readers, Night), T-072b (tests, icons, captures), T-075b and T-076 (bookmarks)."],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}

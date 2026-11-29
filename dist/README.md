@@ -2,6 +2,17 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.2.0
+
+**Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.2.0** (archivo `Catholic1-2.2.0.apk`). Versión `2.2.0`, código 51. **Actualiza todas las anteriores** y conserva el progreso.
+
+- **La Virgen grande en todas las pantallas**, con los botones abajo a la derecha.
+- **Rosario, Coronilla, «Otras coronillas» y Orar** renovados: al entrar se ven las cuentas y la oración.
+- **Inicio, Mi camino, Explorar, Confesión, Búsqueda y fichas** con la nueva identidad. Inicio muestra el tiempo litúrgico.
+- **Estudio y vida interior** renovados, con aviso de «Sin conexión» en Noticias.
+
+[Metadatos](../docs/quality/release-2.2.0/APK.json). No se ha probado esta compilación exacta en un teléfono físico.
+
 ## Catholic1 2.1.0
 
 **Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.1.0** (archivo `Catholic1-2.1.0.apk`). Versión `2.1.0`, código 50. **Actualiza todas las anteriores** y conserva el progreso.
