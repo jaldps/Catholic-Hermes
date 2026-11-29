@@ -149,7 +149,7 @@ fun ConfessionScreen(
                 androidx.compose.material3.TextButton(
                     onClick = { privacyAcknowledged = true },
                     colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = p.textSecondary),
-                    modifier = Modifier.testTag("confession_privacy_ok")
+                    modifier = Modifier.offset(x = (-8).dp).testTag("confession_privacy_ok")
                 ) { Text(tr("Entendido", "Got it", "Entendi")) }
             }
         }
@@ -222,14 +222,11 @@ fun ConfessionScreen(
         }
     }
     if (section == 1 && data != null) {
-        androidx.compose.material3.Button(
+        AppSecondaryButton(
+            label = tr("Terminar y borrar", "Finish and erase", "Terminar e apagar"),
             onClick = { confirmErase = true },
-            colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                containerColor = androidx.compose.material3.MaterialTheme.colorScheme.error,
-                contentColor = androidx.compose.ui.graphics.Color.White
-            ),
             modifier = gutter.padding(vertical = 16.dp).fillMaxWidth().testTag("confession_finish_erase")
-        ) { Text(tr("Terminar y borrar", "Finish and erase", "Terminar e apagar")) }
+        )
         if (confirmErase) AppConfirmDialog(
             title = tr("¿Borrar la lista?", "Erase the list?", "Apagar a lista?"),
             message = tr("Se borrarán las preguntas y notas de esta sesión.", "Questions and notes from this session will be erased.", "As perguntas e notas desta sessão serão apagadas."),
