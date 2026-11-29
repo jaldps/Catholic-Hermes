@@ -1399,16 +1399,14 @@ fun RosaryScreen(
                                 }
                             }
                         } }
-                        // One visible, precise progress counter; the accessible
-                        // range and the old map entry remain on this same control.
+                        // One non-interactive progress counter; the map lives in Options.
                         Row(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
-                            .heightIn(min = 48.dp).lumenPress({ sheet = RosarySheet.OPTIONS })
+                            .heightIn(min = 32.dp)
                             .testTag("page_dots").semantics {
                                 progressBarRangeInfo = ProgressBarRangeInfo((index + 1).toFloat(), 1f..guide.steps.size.toFloat())
                             }, verticalAlignment = Alignment.CenterVertically) {
                             Text(stepText, style = styles.footnote, color = p.textSecondary,
                                 modifier = Modifier.weight(1f).testTag(spec.stepCounterTag))
-                            Icon(Icons.Rounded.ChevronRight, null, tint = p.brand, modifier = Modifier.size(18.dp))
                         }
                         BeadReel(
                             beads = guide.beads.map { it.kind }, activeBead = step.bead,
@@ -2830,7 +2828,7 @@ private fun CatholicRosaryTransport(
                 .testTag("rosary_options_button").semantics {
                     contentDescription = lang.pick("Opciones del rosario", "Rosary options", "Opções do terço")
                 }, contentAlignment = Alignment.Center) {
-                Text(lang.pick("Avance", "Progress", "Avanço"), style = styles.subhead, color = p.brand)
+                Text(lang.pick("Opciones", "Options", "Opções"), style = styles.subhead, color = p.brand)
             }
         }
     }
