@@ -14,7 +14,8 @@ data class AppNavItem(
     val label: String,
     val icon: ImageVector,
     val selectedIcon: ImageVector = icon,
-    val tag: String
+    val tag: String,
+    val compactLabel: String? = null
 )
 
 /**

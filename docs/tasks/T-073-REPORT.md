@@ -28,6 +28,12 @@ Base: CatholicGPT `464ab265`. Trabajo aislado en `t073`, rama `ext/T-073`.
 - Los tres textos OFL se conservan íntegros, incluido un espacio final del original que git diff --check señala. Diff Kotlin limpio.
 - Validación: :app:compileDebugKotlin correcto (5m07s, salida 0). Pendientes capturas del listado, lector y navegación de créditos; no se ha ejecutado la suite.
 
-## Puntos 4–6
+## Punto 4 · Dock al 130 %
+
+- Margen lateral 12 dp. Se mide el texto con su fuente y peso efectivos frente al ancho de la ranura. Solo cuando no cabe se aplica la etiqueta breve existente (Ruta/Path/Rota, Más/More/Mais); el lector de pantalla conserva el nombre completo. No se reduce navLabel ni se impone elipsis.
+- Preparado un generador acotado de capturas del dock a 360/411 dp, 100/130 %, ES/EN/PT, ambos temas/tintes, y de los glifos reales a 24/48 dp.
+- Pendiente compilación conjunta final y revisión de las imágenes al 60 %.
+
+## Puntos 5–6
 
 Pendientes, salvo el velo descrito en el punto 1. T-070 está aprobado y el punto 5 desbloqueado. Este informe se actualizará con cada punto.

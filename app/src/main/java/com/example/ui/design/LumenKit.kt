@@ -79,6 +79,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -424,13 +425,20 @@ object LumenKit : AppKit {
         )
         Box(
             Modifier.fillMaxWidth().navigationBarsPadding()
-                .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 10.dp),
+                .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 10.dp),
             contentAlignment = Alignment.Center
         ) {
-            Box(Modifier.widthIn(max = 560.dp).fillMaxWidth().testTag("bottom_nav_bar")) {
+            BoxWithConstraints(Modifier.widthIn(max = 560.dp).fillMaxWidth().testTag("bottom_nav_bar")) {
                 LiquidBackdropFill(shape, Modifier.matchParentSize(), blur = 22.dp, cornerRadius = radius)
                 Box(Modifier.matchParentSize().liquidPane(shape, design.chromeGlassSpec(live)))
                 val inset = 5.dp
+                // Account for the actual slot and the caption's scaled font, including
+                // the system font scale. Shorten only when the full label cannot fit.
+                val textMeasurer = rememberTextMeasurer()
+                val labelWidth = with(LocalDensity.current) {
+                    (((maxWidth - inset * 2) / navItems.size.coerceAtLeast(1)) - 8.dp)
+                        .coerceAtLeast(1.dp).roundToPx()
+                }
                 Box(Modifier.fillMaxWidth().padding(inset)) {
                     // The lens. Drawn behind the row, sized to one slot.
                     if (navItems.isNotEmpty()) {
@@ -480,9 +488,17 @@ object LumenKit : AppKit {
                                 Icon(if (active) item.selectedIcon else item.icon, null,
                                     tint = iconTint, modifier = Modifier.size(24.dp))
                                 Spacer(Modifier.height(3.dp))
-                                Text(item.label, style = styles.navLabel.copy(
-                                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
-                                    color = tint, textAlign = TextAlign.Center)
+                                val labelStyle = styles.navLabel.copy(
+                                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium)
+                                val fullWidth = textMeasurer.measure(
+                                    AnnotatedString(item.label), style = labelStyle,
+                                    softWrap = false, maxLines = 1
+                                ).size.width
+                                val label = if (fullWidth > labelWidth) item.compactLabel ?: item.label else item.label
+                                Text(label, style = labelStyle, color = tint, textAlign = TextAlign.Center,
+                                    modifier = if (label == item.label) Modifier else Modifier.clearAndSetSemantics {
+                                        contentDescription = item.label
+                                    })
                             }
                         }
                     }

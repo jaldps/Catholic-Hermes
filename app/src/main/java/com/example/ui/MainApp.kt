@@ -155,6 +155,20 @@ enum class AppDestination(
      * label; non-tab destinations fall back to [title] and never appear in
      * the tab bar. Screen titles and back labels keep using [title].
      */
+    /** Short labels used only when the full dock caption cannot fit. */
+    fun compactTabLabel(language: AppLanguage): String = when (this) {
+        MORE -> when (language) {
+            AppLanguage.ES -> "Más"
+            AppLanguage.EN -> "More"
+            AppLanguage.PT -> "Mais"
+        }
+        MY_PATH -> when (language) {
+            AppLanguage.ES -> "Ruta"
+            AppLanguage.EN -> "Path"
+            AppLanguage.PT -> "Rota"
+        }
+        else -> tabLabel(language)
+    }
     fun tabLabel(language: AppLanguage): String = when (this) {
         HOME -> when (language) {
             AppLanguage.ES -> "Inicio"
@@ -461,18 +475,12 @@ fun MainApp(
     val navItems = tabs.map { destination ->
         val (resting, active) = AppIcons.pair(destination.iconSlot)
         AppNavItem(
-            label = if ((largeNavigationText || compactNavigation) &&
-                (destination == AppDestination.MORE || destination == AppDestination.MY_PATH)) when (destination) {
-                AppDestination.MORE -> when (currentLanguage) {
-                    AppLanguage.ES -> "Más"; AppLanguage.EN -> "More"; AppLanguage.PT -> "Mais"
-                }
-                else -> when (currentLanguage) {  // MY_PATH
-                    AppLanguage.ES -> "Ruta"; AppLanguage.EN -> "Path"; AppLanguage.PT -> "Rota"
-                }
-            } else destination.tabLabel(currentLanguage),
+            label = if (wide && (largeNavigationText || compactNavigation))
+                destination.compactTabLabel(currentLanguage) else destination.tabLabel(currentLanguage),
             icon = resting,
             selectedIcon = active,
-            tag = destination.tag
+            tag = destination.tag,
+            compactLabel = destination.compactTabLabel(currentLanguage)
         )
     }
 
