@@ -25,6 +25,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -258,7 +264,7 @@ class FullAppScreenshotTest {
                 file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 println("WROTE ${file.absolutePath}")
                 bitmap.recycle()
-                if (scrollDp > 0) {
+                if (scrollDp > 0 && destination in listOf(AppDestination.HOME, AppDestination.PRAYERS)) {
                     compose.onRoot().performTouchInput {
                         val start = Offset(centerX, height * 0.72f)
                         swipe(start, Offset(start.x, start.y - scrollDp * 2f), durationMillis = 1000)
@@ -271,6 +277,37 @@ class FullAppScreenshotTest {
                     val lightGlyphs = !androidx.core.view.WindowCompat.getInsetsController(
                         compose.activity.window, compose.activity.window.decorView).isAppearanceLightStatusBars
                     println("WROTE ${scrollFile.absolutePath}; light status glyphs = $lightGlyphs")
+                }
+                if (System.getProperty("shots.details") == "true") {
+                    fun detail(name: String, navigate: () -> Unit) {
+                        navigate()
+                        compose.waitForIdle()
+                        val image = capture()
+                        val detailFile = File(outputDir, file.nameWithoutExtension + "_$name.png")
+                        detailFile.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                        image.recycle()
+                        println("WROTE ${detailFile.absolutePath}")
+                    }
+                    when (destination) {
+                        AppDestination.LICENSES -> detail("reader") {
+                            compose.onNodeWithTag("license_plus_jakarta").performClick()
+                        }
+                        AppDestination.MORE -> detail("licenses_entry") {
+                            compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("settings_licenses"))
+                        }
+                        AppDestination.MY_PATH -> detail("diary_empty") {
+                            compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_section_diary"))
+                            compose.onNodeWithTag("my_path_section_diary").performClick()
+                            compose.waitForIdle()
+                        }
+                        AppDestination.SEARCH -> detail("empty") {
+                            compose.onNodeWithTag("search_field").performTextInput("zzzzqxt073")
+                            compose.waitUntil(30_000) {
+                                compose.onAllNodesWithTag("search_empty").fetchSemanticsNodes().isNotEmpty()
+                            }
+                        }
+                        else -> Unit
+                    }
                 }
             }
         } finally {

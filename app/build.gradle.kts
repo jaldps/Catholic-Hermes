@@ -65,7 +65,7 @@ android {
       isIncludeAndroidResources = true
       all { test ->
         // Lets a screenshot run be narrowed: -Pshots.only=home,bible
-        listOf("shots.only", "shots.lang", "shots.font", "shots.scale", "shots.zone", "shots.width", "shots.height", "shots.identity", "shots.mode", "shots.landscape", "shots.ime", "shots.cutout", "shots.navbar", "shots.opaque", "shots.scroll", "shots.dockTint", "audit.capture").forEach { key ->
+        listOf("shots.only", "shots.lang", "shots.font", "shots.scale", "shots.zone", "shots.width", "shots.height", "shots.identity", "shots.mode", "shots.landscape", "shots.ime", "shots.cutout", "shots.navbar", "shots.opaque", "shots.scroll", "shots.dockTint", "shots.details", "audit.capture").forEach { key ->
           project.findProperty(key)?.let { test.systemProperty(key, it) }
         }
         test.maxHeapSize = "3g"
