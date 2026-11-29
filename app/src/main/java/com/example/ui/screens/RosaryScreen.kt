@@ -107,6 +107,7 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
@@ -1373,7 +1374,8 @@ fun RosaryScreen(
                                 lang.pick("Otras ▾", "Others ▾", "Outras ▾")
                             ),
                             selectedIndex = selectedTab, onSelect = selectTab,
-                            optionTags = listOf(null, null, "other_chaplets_segment")
+                            optionTags = listOf(null, null, "other_chaplets_segment"),
+                            optionDescriptions = listOf(null, null, lang.pick("Otras", "Others", "Outras"))
                         )
                         val artCard: @Composable () -> Unit = { if (artPath != null) {
                             Spacer(Modifier.height(design.spacing.cardGap))
@@ -2806,10 +2808,10 @@ private fun CatholicRosaryTransport(
                 spec.nextTag, canNext, true, onNext, Modifier.weight(1f))
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onGuide)
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onGuide, role = Role.Switch)
                 .testTag("prayer_instructions_toggle").semantics {
-                    selected = guideOn
-                    contentDescription = lang.pick("Instrucciones", "Instructions", "Instruções")
+                    toggleableState = if (guideOn) ToggleableState.On else ToggleableState.Off
+                    contentDescription = lang.pick("Guía, instrucciones", "Guide, instructions", "Guia, instruções")
                     stateDescription = if (guideOn) lang.pick("Expandido", "Expanded", "Expandido")
                         else lang.pick("Contraído", "Collapsed", "Recolhido")
                 }, contentAlignment = Alignment.Center) {
@@ -2818,7 +2820,7 @@ private fun CatholicRosaryTransport(
             }
             Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onReading)
                 .testTag("rosary_reading_settings").semantics {
-                    contentDescription = lang.pick("Texto", "Text settings", "Texto")
+                    contentDescription = lang.pick("Aa, tamaño y fuente del texto", "Aa, text size and font", "Aa, tamanho e fonte do texto")
                 }, contentAlignment = Alignment.Center) {
                 Text("Aa", style = styles.subhead, color = p.brand)
             }
