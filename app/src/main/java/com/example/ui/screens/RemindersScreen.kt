@@ -19,6 +19,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -98,6 +99,9 @@ import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppEmptyState
 import com.example.ui.design.AppInlineTitle
+import com.example.ui.design.AppGroupedRow
+import com.example.ui.design.AppSectionHeader
+import com.example.ui.design.GroupPosition
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppPrimaryCapsule
@@ -320,7 +324,7 @@ fun RemindersScreen(
                         val pref = prefs?.get(reminder.id)
                         val (hour, minute) = timeOf(reminder)
                         item(key = reminder.id) {
-                            ReminderRow(
+                            LandscapeReminderRow(
                                 reminder = reminder, languageCode = languageCode,
                                 time = clock(hour, minute, is24h, lang),
                                 enabled = pref?.enabled ?: false,
@@ -417,6 +421,7 @@ fun RemindersScreen(
                                 action = lang.pick3("Permitir", "Allow", "Permitir"),
                                 actionDescription = lang.pick3("Permitir alarmas exactas", "Allow exact alarms", "Permitir alarmes exatos"),
                                 tag = "reminders_allow_exact_alarms",
+                                primary = notificationGranted,
                                 onAction = {
                                     runCatching {
                                         context.startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM).apply {
@@ -458,7 +463,7 @@ fun RemindersScreen(
                 }
             }
             item(key = "reminders_list") {
-                AppListGroup(Modifier.testTag("reminders_list")) {
+                Column(Modifier.testTag("reminders_list")) {
                     sorted.forEachIndexed { i, reminder ->
                         val pref = prefs?.get(reminder.id)
                         val (hour, minute) = timeOf(reminder)
@@ -472,14 +477,14 @@ fun RemindersScreen(
                             lang = lang,
                             onOpen = { if (!readFailure) sheetFor = reminder },
                             onToggle = { onToggle(reminder, it) },
-                            showDivider = i < sorted.lastIndex
+                            position = groupPosition(i, sorted.size)
                         )
                     }
                 }
                 Footnote(lang.pick3(
-                    "Toca un recordatorio para cambiar la hora o añadirlo a tu calendario.",
-                    "Tap a reminder to change its time or add it to your calendar.",
-                    "Toque num lembrete para mudar o horário ou adicioná-lo ao seu calendário."
+                    "Toca la fila para ajustar la hora o añadirlo a tu calendario.",
+                    "Tap the row to set the time or add it to your calendar.",
+                    "Toque na linha para ajustar a hora ou adicionar ao calendário."
                 ))
             }
 
@@ -690,6 +695,45 @@ private fun ReminderRow(
     lang: AppLanguage,
     onOpen: () -> Unit,
     onToggle: (Boolean) -> Unit,
+    position: GroupPosition
+) {
+    val title = reminder.title(languageCode)
+    val subtitle = if (inCalendar) {
+        "$time · " + lang.pick3("En tu calendario", "In your calendar", "No seu calendário")
+    } else time
+    AppGroupedRow(
+        title = title,
+        subtitle = subtitle,
+        leadingIcon = if (inCalendar) Icons.Outlined.CalendarMonth else Icons.Outlined.Notifications,
+        modifier = Modifier.lumenPress(onOpen, 0.99f),
+        position = position,
+        tag = "reminder_time_${reminder.id}",
+        trailing = {
+            Box(Modifier.size(width = 52.dp, height = 48.dp), contentAlignment = Alignment.Center) {
+                if (loaded) {
+                    AppSwitch(
+                        checked = enabled,
+                        onCheckedChange = onToggle,
+                        modifier = Modifier.semantics { contentDescription = title },
+                        tag = "reminder_switch_${reminder.id}"
+                    )
+                }
+            }
+        }
+    )
+}
+
+@Composable
+private fun LandscapeReminderRow(
+    reminder: DevotionReminder,
+    languageCode: String,
+    time: String,
+    enabled: Boolean,
+    loaded: Boolean,
+    inCalendar: Boolean,
+    lang: AppLanguage,
+    onOpen: () -> Unit,
+    onToggle: (Boolean) -> Unit,
     showDivider: Boolean
 ) {
     val design = LocalAppDesign.current
@@ -765,11 +809,15 @@ private fun PermissionRow(
     action: String,
     actionDescription: String,
     tag: String,
+    primary: Boolean = true,
     onAction: () -> Unit
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
+    val shape = RoundedCornerShape(percent = 50)
+    val actionSurface = if (primary) Modifier.background(p.action, shape)
+        else Modifier.border(1.dp, p.textSecondary, shape)
     val actionButton: @Composable (Modifier) -> Unit = { modifier ->
         Box(
             modifier
@@ -782,10 +830,8 @@ private fun PermissionRow(
             Text(
                 action,
                 style = styles.subhead.copy(fontWeight = FontWeight.SemiBold),
-                color = p.onAction,
-                modifier = Modifier
-                    .background(p.action, RoundedCornerShape(percent = 50))
-                    .padding(horizontal = 14.dp, vertical = 7.dp)
+                color = if (primary) p.onAction else p.textPrimary,
+                modifier = actionSurface.padding(horizontal = 14.dp, vertical = 7.dp)
             )
         }
     }
@@ -903,16 +949,7 @@ internal fun NotificationPreview(title: String, body: String, time: String) {
 }
 
 @Composable
-private fun SectionTitle(text: String) {
-    val design = LocalAppDesign.current
-    val styles = LocalAppTextStyles.current
-    Text(
-        text,
-        style = styles.title3,
-        color = design.palette.textPrimary,
-        modifier = Modifier.padding(start = design.spacing.gutter, end = design.spacing.gutter, top = 8.dp, bottom = 10.dp)
-    )
-}
+private fun SectionTitle(text: String) = AppSectionHeader(text)
 
 @Composable
 private fun Footnote(text: String) {

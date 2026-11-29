@@ -76,6 +76,10 @@ import com.example.ui.design.lumenGlass
 import com.example.ui.design.lumenPress
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
+import org.json.JSONObject
 
 // -----------------------------------------------------------------------------
 // Churches & News: the Vatican feed with photos, and the parish directory.
@@ -84,22 +88,77 @@ import com.example.ui.theme.LocalAppTextStyles
 /** Sentinel for "do not narrow at this level". */
 private const val ANY_PLACE = "__any__"
 
+private enum class SavedNewsReason { Offline, Unavailable }
+
+private data class NewsFeed(val result: NewsResult, val savedReason: SavedNewsReason? = null)
+
+private fun NewsResult.savedReason(): SavedNewsReason {
+    val reason = (this as? NewsResult.Failure)?.reason.orEmpty()
+    return if (listOf("unable to resolve host", "unknownhostexception", "network is unreachable", "no route to host")
+            .any { reason.contains(it, ignoreCase = true) }) {
+        SavedNewsReason.Offline
+    } else {
+        SavedNewsReason.Unavailable
+    }
+}
+
+/** Keep the last non-empty feed for each language across app restarts. */
+private class SavedNews(context: android.content.Context) {
+    private val preferences = context.getSharedPreferences("vatican_news_cache", android.content.Context.MODE_PRIVATE)
+
+    fun read(language: AppLanguage): List<VaticanNewsItem> = runCatching {
+        val array = JSONArray(preferences.getString(language.name, "[]") ?: "[]")
+        List(array.length()) { index ->
+            val article = array.getJSONObject(index)
+            VaticanNewsItem(
+                title = article.getString("title"),
+                summary = article.getString("summary"),
+                link = article.getString("link"),
+                publishedAt = article.getString("publishedAt"),
+                imageUrl = article.optString("imageUrl").ifBlank { null }
+            )
+        }
+    }.getOrDefault(emptyList())
+
+    fun write(language: AppLanguage, articles: List<VaticanNewsItem>) {
+        val array = JSONArray()
+        articles.forEach { article ->
+            array.put(JSONObject()
+                .put("title", article.title)
+                .put("summary", article.summary)
+                .put("link", article.link)
+                .put("publishedAt", article.publishedAt)
+                .put("imageUrl", article.imageUrl))
+        }
+        preferences.edit().putString(language.name, array.toString()).apply()
+    }
+}
+
 @Composable
 internal fun ChurchesNewsRoot(
-    repository: CatholicDataRepository,
     language: AppLanguage,
     spec: RootSpec,
-    newsLoader: suspend (AppLanguage) -> NewsResult,
-    nav: DoctrineNav
+    newsLoader: suspend (AppLanguage) -> NewsResult
 ) {
-    val design = LocalAppDesign.current
     val state = rememberLazyListState()
     val context = LocalContext.current
     var retry by rememberSaveable { mutableStateOf(0) }
 
-    val news by produceState<NewsResult?>(initialValue = null, language, retry) {
+    val savedNews = remember(context) { SavedNews(context.applicationContext) }
+    val news by produceState<NewsFeed?>(initialValue = null, language, retry) {
         value = null
-        value = newsLoader(language)
+        val cached = withContext(Dispatchers.IO) { savedNews.read(language) }
+        if (cached.isNotEmpty()) value = NewsFeed(NewsResult.Success(cached))
+        val result = newsLoader(language)
+        value = when {
+            result is NewsResult.Success && result.items.isNotEmpty() -> {
+                withContext(Dispatchers.IO) { savedNews.write(language, result.items) }
+                NewsFeed(result)
+            }
+            cached.isNotEmpty() -> NewsFeed(NewsResult.Success(cached), result.savedReason())
+            result is NewsResult.Failure -> NewsFeed(result)
+            else -> NewsFeed(NewsResult.Failure("empty feed"))
+        }
     }
 
     LazyColumn(
@@ -118,13 +177,13 @@ internal fun ChurchesNewsRoot(
 // -------------------------------------------------------------------- news
 
 private fun androidx.compose.foundation.lazy.LazyListScope.newsItems(
-    news: NewsResult?,
+    feed: NewsFeed?,
     language: AppLanguage,
     onRetry: () -> Unit,
     onOpenSite: () -> Unit,
     onOpenLink: (String) -> Unit
 ) {
-    when (news) {
+    when (val news = feed?.result) {
         null -> {
             item(key = "news_loading") {
                 Column(Modifier.testTag("news_loading")) {
@@ -175,6 +234,27 @@ private fun androidx.compose.foundation.lazy.LazyListScope.newsItems(
 
         is NewsResult.Success -> {
             val items = news.items
+            if (feed.savedReason != null) {
+                item(key = "news_saved") {
+                    val caption = if (feed.savedReason == SavedNewsReason.Offline) {
+                        language.tr(
+                            "Sin conexión · mostrando lo guardado",
+                            "Offline · showing saved news",
+                            "Sem conexão · mostrando o que foi guardado"
+                        )
+                    } else {
+                        language.tr(
+                            "Mostrando las noticias guardadas",
+                            "Showing saved news",
+                            "Mostrando as notícias guardadas"
+                        )
+                    }
+                    FootnoteText(
+                        caption,
+                        Modifier.testTag("news_saved").padding(bottom = 12.dp)
+                    )
+                }
+            }
             if (items.isNotEmpty()) {
                 item(key = "news_featured") {
                     NewsFeature(items.first(), language) { onOpenLink(items.first().link) }

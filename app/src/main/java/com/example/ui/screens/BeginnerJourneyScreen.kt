@@ -8,6 +8,7 @@ import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.*
@@ -219,6 +220,11 @@ fun BeginnerJourneyScreen(currentLanguage: AppLanguage, onOpenBible: () -> Unit,
     val uri = androidx.compose.ui.platform.LocalUriHandler.current
     val gutter = design.spacing.gutter
     val p = design.palette
+    val stepLabel = l.journey(
+        "Paso ${selected + 1} de ${titles.size}",
+        "Step ${selected + 1} of ${titles.size}",
+        "Passo ${selected + 1} de ${titles.size}"
+    )
     LazyColumn(Modifier.fillMaxSize().padding(bottom = appScreenInsets().calculateBottomPadding()).testTag("beginner_journey_screen"), contentPadding = PaddingValues(bottom = 32.dp)) {
         item {
             AppHeroHeader(
@@ -226,18 +232,26 @@ fun BeginnerJourneyScreen(currentLanguage: AppLanguage, onOpenBible: () -> Unit,
                 title = l.journey("Primeros pasos", "Start here", "Primeiros passos"),
                 meta = l.journey("Siete pasos a tu ritmo. Puedes saltar cualquiera.", "Seven steps at your pace. You may skip any step.", "Sete passos no seu ritmo. Você pode pular qualquer um.")
             )
-            AppSegmentedProgress(count = 7, current = selected, fraction = 1f, modifier = Modifier.padding(horizontal = gutter).padding(top = 6.dp, bottom = 18.dp), height = 5.dp)
+            AppSegmentedProgress(
+                count = titles.size,
+                current = selected,
+                fraction = 1f,
+                modifier = Modifier.padding(horizontal = gutter).padding(top = 6.dp, bottom = 18.dp)
+                    .semantics { stateDescription = stepLabel }
+                    .testTag("journey_progress"),
+                height = 5.dp
+            )
         }
         item {
             AppCard(Modifier.padding(horizontal = gutter)) {
-                Text(l.journey("Paso ${selected + 1} de 7", "Step ${selected + 1} of 7", "Passo ${selected + 1} de 7"), style = styles.eyebrow, color = p.accent)
+                Text(stepLabel, style = styles.eyebrow, color = p.textSecondary)
                 Spacer(Modifier.height(4.dp))
                 Text(titles[selected], style = styles.title2, color = p.textPrimary, modifier = Modifier.semantics { heading() })
                 Spacer(Modifier.height(12.dp))
                 Text(bodies[selected], style = styles.reading, color = p.textPrimary)
                 Spacer(Modifier.height(18.dp))
                 AppPrimaryCapsule(label = when(selected) { 0, 2 -> l.journey("Abrir el Evangelio", "Open the Gospel", "Abrir o Evangelho"); 1, 6 -> l.journey("Rezar", "Pray", "Rezar"); else -> l.journey("Encontrar una parroquia", "Find a parish", "Encontrar uma paróquia") }, onClick = when(selected) { 0,2 -> onOpenBible; 1,6 -> onOpenPrayer; else -> onOpenParishes }, tag = "journey_action")
-                if (selected < 6) {
+                if (selected < titles.lastIndex) {
                     Spacer(Modifier.height(8.dp))
                     AppSecondaryCapsule(l.journey("Paso siguiente", "Next step", "Próximo passo"), onClick = { selected++; store.advance(selected) }, fillWidth = true, tag = "journey_next")
                 }
@@ -258,8 +272,23 @@ fun BeginnerJourneyScreen(currentLanguage: AppLanguage, onOpenBible: () -> Unit,
             AppSectionHeader(l.journey("El camino", "The path", "O caminho"))
             AppListGroup {
                 titles.forEachIndexed { index, title ->
-                    AppListRow(title, trailingText = "${index + 1}", selected = selected == index, showsNavigationAffordance = false,
-                        onClick = { selected = index; store.advance(index) }, modifier = Modifier.testTag("journey_step_$index"))
+                    AppListRow(
+                        title = title,
+                        leadingIcon = AppIcons.pair(when (index) {
+                            0 -> AppIconSlot.MARY_JESUS
+                            1 -> AppIconSlot.PRAYERS
+                            2 -> AppIconSlot.BIBLE
+                            3 -> AppIconSlot.PILGRIMAGE
+                            4 -> AppIconSlot.CONFESSION
+                            5 -> AppIconSlot.PARISH
+                            else -> AppIconSlot.HABITS
+                        }).first,
+                        trailingText = "${index + 1}",
+                        selected = selected == index,
+                        showsNavigationAffordance = false,
+                        onClick = { selected = index; store.advance(index) },
+                        modifier = Modifier.testTag("journey_step_$index")
+                    )
                 }
             }
         }

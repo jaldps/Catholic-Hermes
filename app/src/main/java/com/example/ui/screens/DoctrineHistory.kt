@@ -36,6 +36,9 @@ import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
 import com.example.data.models.ChurchHistoryEpoch
 import com.example.data.repository.CatholicDataRepository
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppIcons
+import com.example.ui.design.AppIconWell
 import com.example.ui.design.AppChevron
 import com.example.ui.design.AppGlassSurface
 import com.example.ui.design.AppInlineTitle
@@ -87,7 +90,9 @@ internal fun HistoryRoot(
         contentPadding = PaddingValues(bottom = LocalBottomPad.current)
     ) {
         item(key = "hero", contentType = "hero") { RootHeader(spec) }
-        item(key = "gap") { Spacer(Modifier.height(8.dp)) }
+        item(key = "timeline_heading") {
+            SectionHeader(language.tr("Cronología", "Timeline", "Cronologia"), topGap = 8.dp)
+        }
         itemsIndexed(
             items,
             key = { _, it -> if (it is TimelineItem.Epoch) "e${it.dataIndex}" else "s${(it as TimelineItem.Schism).dataIndex}" },
@@ -190,6 +195,8 @@ private fun EpochCard(epoch: ChurchHistoryEpoch, language: AppLanguage, onClick:
         contentPadding = PaddingValues(horizontal = 18.dp, vertical = 16.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
+            AppIconWell(AppIcons.pair(AppIconSlot.HISTORY).first)
+            Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
                     span.years ?: span.centuries,
@@ -232,6 +239,8 @@ private fun EventRow(year: String, title: String, language: AppLanguage, tag: St
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
+        AppIconWell(AppIcons.pair(AppIconSlot.ORDERS).first)
+        Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(year, style = styles.eyebrow.copy(fontFeatureSettings = "tnum"), color = p.textSecondary)
             Spacer(Modifier.height(2.dp))

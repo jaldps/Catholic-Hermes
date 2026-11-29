@@ -22,6 +22,7 @@ import com.example.data.models.AppLanguage
 import com.example.data.models.LocalizedText
 import com.example.data.models.TemptationGuide
 import com.example.ui.design.AppCard
+import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppInlineTitle
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.theme.LocalAppDesign
@@ -44,6 +45,7 @@ fun TemptationGuidePage(
     val p = design.palette
     val styles = LocalAppTextStyles.current
     val gutter = design.spacing.gutter
+    val subject = lang.pick3("Frente a: ", "Against: ", "Contra: ") + sinTitle
     AppInlineTitle(virtue)
 
     @Composable
@@ -80,16 +82,9 @@ fun TemptationGuidePage(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item(key = "guide_header") {
-            Column(Modifier.fillMaxWidth().padding(horizontal = gutter).padding(top = 12.dp)) {
-                Text(virtue, style = styles.title2, color = p.textPrimary)
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    lang.pick3("Frente a: ", "Against: ", "Contra: ") + sinTitle,
-                    style = styles.footnote, color = p.textSecondary
-                )
-                Spacer(Modifier.height(12.dp))
-                AppCard(Modifier.fillMaxWidth()) { Body(guide.summary.get(lang)) }
-            }
+            AppDetailHeader(title = virtue, meta = subject)
+            Spacer(Modifier.height(12.dp))
+            AppCard(Modifier.fillMaxWidth().padding(horizontal = gutter)) { Body(guide.summary.get(lang)) }
         }
         section("guide_section_how", lang.pick3("Cómo actúa", "How it works", "Como atua")) {
             AppCard(Modifier.fillMaxWidth()) { Body(guide.howItWorks.get(lang)) }
@@ -159,8 +154,10 @@ fun TemptationGuidePage(
             AppCard(Modifier.fillMaxWidth()) { Body(guide.whenToSeekHelp.get(lang)) }
         }
         section("guide_section_sources", lang.pick3("Fuentes", "Sources", "Fontes")) {
-            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                guide.sources.forEach { Text(it.get(lang), style = styles.footnote, color = p.textSecondary) }
+            AppCard(Modifier.fillMaxWidth()) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    guide.sources.forEach { Text(it.get(lang), style = styles.footnote, color = p.textSecondary) }
+                }
             }
         }
     }
