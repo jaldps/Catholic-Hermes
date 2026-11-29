@@ -285,6 +285,7 @@ private fun SaintDetail(
     val listening = speakText.isNotEmpty() && narrating == speakText
     DisposableEffect(celebration.key, ttsManager) { onDispose { if (ttsManager != null && narrating == speakText) ttsManager.stop() } }
 
+    if (showBack) AppBackHandler(onBack = onBack)
     val gutter = design.spacing.gutter
     val card = Modifier.fillMaxWidth().padding(horizontal = gutter).widthIn(max = design.spacing.readingMaxWidth + gutter * 2)
     val context = LocalContext.current
@@ -299,6 +300,7 @@ private fun SaintDetail(
         item {
             AppDetailHeader(
                 title = celebration.title.get(language),
+                modifier = Modifier.testTag("saint_detail_back"),
                 assetPath = imagePath ?: "heroes/lumen/saints.jpg",
                 eyebrow = saintDateLabel(celebration.month, celebration.day, language) + " · " + celebration.rank.displayName.get(language)
             )
