@@ -37,6 +37,10 @@ import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Newspaper
 import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Event
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -163,7 +167,13 @@ fun MoreScreen(
     val known = (StudyTags + InnerLifeTags + ChurchTodayTags + SettingsTags + "nav_search").toSet()
     val study = StudyTags.mapNotNull { byTag[it] }
     val innerLife = InnerLifeTags.mapNotNull { byTag[it] }
-    val churchToday = ChurchTodayTags.mapNotNull { byTag[it] }
+    val churchToday = ChurchTodayTags.mapNotNull { byTag[it] }.map { e ->
+        when (e.tag) {
+            "nav_parishes" -> e.copy(icon = Icons.Outlined.Place)
+            "nav_pilgrimage" -> e.copy(icon = Icons.Outlined.Event)
+            else -> e
+        }
+    }
     val settings = SettingsTags.mapNotNull { byTag[it] }
     val leftovers = sections
         .map { s -> s.copy(entries = s.entries.filter { it.tag !in known }) }
@@ -305,9 +315,9 @@ fun MoreScreen(
             AppGrid(discover, columns = 2, spacing = 12.dp) { entry, m ->
                 val info = studyCardInfo(entry.tag, currentLanguage)
                 val icon = when (entry.tag) {
-                    "nav_catechism" -> Icons.Outlined.School
+                    "nav_catechism" -> Icons.Outlined.MenuBook
                     "nav_study_doctrine" -> Icons.Outlined.LibraryBooks
-                    "nav_study_mary_jesus" -> Icons.Outlined.Favorite
+                    "nav_study_mary_jesus" -> Icons.Outlined.FavoriteBorder
                     "nav_study_history" -> Icons.Outlined.HistoryEdu
                     "nav_questions" -> Icons.Outlined.Quiz
                     "nav_study_orders" -> Icons.Outlined.Groups
@@ -326,8 +336,14 @@ fun MoreScreen(
             header("church_near", pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você"))
             item(key = "more_church_near") { EntryGroup(churchToday, currentLanguage, modeFallback) }
         }
-        val readMoreTags = setOf("nav_plans", "nav_scripture_study", "nav_saints", "nav_confession")
-        val readMore = leftovers.flatMap { it.entries }.filter { it.tag in readMoreTags }
+        val readMoreTags = setOf("nav_plans", "nav_scripture_study")
+        val readMore = leftovers.flatMap { it.entries }.filter { it.tag in readMoreTags }.map { e ->
+            when (e.tag) {
+                "nav_plans" -> e.copy(icon = Icons.Outlined.CalendarMonth)
+                "nav_scripture_study" -> e.copy(icon = Icons.Outlined.LibraryBooks)
+                else -> e
+            }
+        }
         if (readMore.isNotEmpty()) {
             header("read_more", pick("Leer más", "Read more", "Ler mais"))
             item(key = "more_read_more") { EntryGroup(readMore, currentLanguage, modeFallback) }
