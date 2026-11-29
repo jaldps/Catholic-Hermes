@@ -9,3 +9,7 @@ M3 (halo cerrado), M4 (libro propio simétrico, 1,75 dp y relleno) y BIBLE_VERSI
 ## Orden de entrega
 
 Rosario y Coronilla verticales; otras coronillas; Orar; lector de oración; día de novena; Noche. Biblia y Catecismo quedan fuera del lote. Aún no se entrega ninguna de estas pantallas ni capturas: este commit corresponde solo al requisito previo de iconos del coordinador.
+
+### Shared fix · Etiquetas de segmentos
+
+El segmentado común no permitía asignar un testTag a una opción individual. Se añade el parámetro opcional optionTags al wrapper, a AppKit y a LumenKit (incluida su variante de panel). Los otros consumidores conservan su API y comportamiento. Es necesario para mantener other_chaplets_segment sobre la opción real «Otras ▾», no sobre toda la pista. Commit separado; se validará con Rosario.

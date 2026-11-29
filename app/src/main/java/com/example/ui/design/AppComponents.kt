@@ -189,8 +189,9 @@ fun AppSegmentedTabs(
     options: List<String>,
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
-    modifier: Modifier = Modifier
-) = appKit().SegmentedTabs(options, selectedIndex, onSelect, modifier)
+    modifier: Modifier = Modifier,
+    optionTags: List<String?> = emptyList()
+) = appKit().SegmentedTabs(options, selectedIndex, onSelect, modifier, optionTags)
 
 @Composable
 fun AppChip(

@@ -1075,7 +1075,7 @@ object LumenKit : AppKit {
     }
 
     @Composable
-    override fun SegmentedTabs(options: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier) {
+    override fun SegmentedTabs(options: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier, optionTags: List<String?>) {
         if (LocalHeaderPlacement.current == AppHeaderPlacement.SidePanel) {
             val design = LocalAppDesign.current
             val p = design.palette
@@ -1086,6 +1086,7 @@ object LumenKit : AppKit {
                     Box(Modifier.fillMaxWidth().heightIn(min = 44.dp)
                         .then(if (active) Modifier.liquidPane(design.shapes.buttonSmall, design.glassSpec(GlassRole.Thumb)) else Modifier)
                         .lumenPress({ onSelect(index) }, role = Role.Tab, shape = design.shapes.buttonSmall).semantics { selected = active }
+                        .then(optionTags.getOrNull(index)?.let { Modifier.testTag(it) } ?: Modifier)
                         .padding(horizontal = 12.dp, vertical = 8.dp), contentAlignment = Alignment.CenterStart) {
                         Text(label, style = styles.subhead.copy(fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
                             color = if (active && design.isSanctuary) p.accent else if (active && design.opaqueMaterial()) design.onThumb() else if (active) p.textPrimary else p.textSecondary)
@@ -1154,6 +1155,7 @@ object LumenKit : AppKit {
                                 .clip(shape)
                                 .lumenPress({ onSelect(index) }, role = Role.Tab, shape = shape)
                                 .semantics { selected = active }
+                                .then(optionTags.getOrNull(index)?.let { Modifier.testTag(it) } ?: Modifier)
                                 .padding(horizontal = 12.dp, vertical = 11.dp),
                             contentAlignment = Alignment.Center
                         ) {
