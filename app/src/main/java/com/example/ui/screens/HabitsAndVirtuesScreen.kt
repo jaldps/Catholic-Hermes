@@ -4,7 +4,6 @@ import android.os.Build
 import android.view.HapticFeedbackConstants
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -16,7 +15,6 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -45,6 +43,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -65,12 +64,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher
@@ -118,6 +113,8 @@ import com.example.ui.design.AppPageKind
 import com.example.ui.design.AppLargeTitleHeader
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
+import com.example.ui.design.AppProgressRing
+import com.example.ui.design.appFocusRing
 import com.example.ui.design.AppPrimaryCapsule
 import com.example.ui.design.AppProgressBar
 import com.example.ui.design.AppRoundPlayButton
@@ -673,7 +670,6 @@ private fun HabitsRoot(
             content = { Box(Modifier.fillMaxSize()) }
         )
     } else {
-    val title = lang.pick3("Hábitos", "Habits", "Hábitos")
     AppInlineTitle(title)
 
     LazyColumn(
@@ -826,7 +822,7 @@ private fun HabitsRoot(
 
 }
 
-/** Today's ring: gradient arc, growing sprout, "3/12" and one line of encouragement. */
+/** Today's practice count with the Catholic1 progress ring. */
 @Composable
 private fun TodayRing(done: Int, total: Int, loaded: Boolean, lang: AppLanguage) {
     val design = LocalAppDesign.current
@@ -838,99 +834,54 @@ private fun TodayRing(done: Int, total: Int, loaded: Boolean, lang: AppLanguage)
         "$done of $total kept today",
         "$done de $total cumpridos hoje"
     )
-    val sproutScale by animateFloatAsState(if (design.reduceMotion) 1f else 0.86f + 0.14f * fraction, if (design.reduceMotion) tween(0) else spring(0.7f, 200f), label = "sprout")
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .padding(top = 4.dp)
+    val unit = lang.pick3(
+        "Hábitos de hoy · $done de $total",
+        "Today's habits · $done of $total",
+        "Hábitos de hoje · $done de $total"
+    )
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter, vertical = 8.dp)
             .testTag("screen_header_illustration"),
-        horizontalAlignment = Alignment.CenterHorizontally
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        LumenGradientRing(
+        AppProgressRing(
             progress = if (loaded) fraction else 0f,
-            size = 216.dp,
-            stroke = 20.dp,
-            modifier = Modifier
-                .clearAndSetSemantics { contentDescription = description }
-                .testTag("habits_today_ring")
+            size = 72.dp,
+            stroke = 4.dp,
+            modifier = Modifier.clearAndSetSemantics {
+                contentDescription = description
+                this[androidx.compose.ui.semantics.SemanticsProperties.TestTag] = "habits_today_ring"
+            }
         ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Sprout(Modifier.size(30.dp).graphicsLayer { scaleX = sproutScale; scaleY = sproutScale })
-                Spacer(Modifier.height(2.dp))
-                Row(verticalAlignment = Alignment.Bottom) {
-                    val numeral = styles.display.copy(
-                        fontSize = styles.display.fontSize * 1.18f,
-                        lineHeight = styles.display.fontSize * 1.24f,
-                        fontWeight = FontWeight.Light,
-                        fontFeatureSettings = "tnum"
-                    )
-                    Text("$done", style = numeral, color = if (done > 0) p.success else p.textPrimary)
-                    Text("/$total", style = numeral, color = p.textSecondary)
-                }
-                Text(
-                    text = lang.pick3("Hábitos de hoy", "Today's habits", "Hábitos de hoje"),
-                    style = styles.subhead,
-                    color = p.textSecondary
+            Text(
+                "$done",
+                style = styles.title1.copy(fontFeatureSettings = "tnum"),
+                color = p.textPrimary,
+                maxLines = 1
+            )
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Text(unit, style = styles.footnote, color = p.textSecondary)
+            val message = when {
+                fraction >= 1f -> lang.pick3(
+                    "Has marcado las prácticas de hoy.",
+                    "You have marked today's practices.",
+                    "Você marcou as práticas de hoje."
+                )
+                fraction >= 0.5f -> lang.pick3(
+                    "Buen camino, persevera hasta la noche.",
+                    "Good progress — persevere until nightfall.",
+                    "Bom caminho, persevere até à noite."
+                )
+                else -> lang.pick3(
+                    "Empieza con un ofrecimiento de obras.",
+                    "Begin with an offering of the day's work.",
+                    "Comece com um oferecimento de obras."
                 )
             }
+            Text(message, style = styles.subhead, color = p.textPrimary)
         }
-        Spacer(Modifier.height(18.dp))
-        val message = when {
-            fraction >= 1f -> lang.pick3(
-                "Has marcado las prácticas de hoy.",
-                "You have marked today's practices.",
-                "Você marcou as práticas de hoje."
-            )
-            fraction >= 0.5f -> lang.pick3(
-                "Buen camino, persevera hasta la noche.",
-                "Good progress — persevere until nightfall.",
-                "Bom caminho, persevere até à noite."
-            )
-            else -> lang.pick3(
-                "Empieza con un ofrecimiento de obras.",
-                "Begin with an offering of the day's work.",
-                "Comece com um oferecimento de obras."
-            )
-        }
-        Crossfade(targetState = message, animationSpec = tween(if (design.reduceMotion) 0 else 300), label = "message") { m ->
-            Text(
-                text = m,
-                style = styles.subhead,
-                color = p.textSecondary,
-                textAlign = TextAlign.Center,
-                maxLines = com.example.ui.design.appMaxLines(2),
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 40.dp)
-            )
-        }
-    }
-}
-
-/** Two-leaf sprout above the count (the reference's seedling), in ring greens. */
-@Composable
-private fun Sprout(modifier: Modifier = Modifier) {
-    val p = LocalAppDesign.current.palette
-    Canvas(modifier.clearAndSetSemantics { }) {
-        val w = size.width
-        val h = size.height
-        val stem = Path().apply {
-            moveTo(w * 0.50f, h * 0.98f)
-            cubicTo(w * 0.50f, h * 0.80f, w * 0.49f, h * 0.66f, w * 0.52f, h * 0.52f)
-        }
-        drawPath(stem, p.ringEnd, style = Stroke(width = w * 0.075f, cap = StrokeCap.Round))
-        val left = Path().apply {
-            moveTo(w * 0.50f, h * 0.66f)
-            cubicTo(w * 0.30f, h * 0.70f, w * 0.08f, h * 0.58f, w * 0.04f, h * 0.30f)
-            cubicTo(w * 0.28f, h * 0.24f, w * 0.48f, h * 0.38f, w * 0.50f, h * 0.66f)
-            close()
-        }
-        drawPath(left, Brush.linearGradient(listOf(p.ringEnd, p.success), start = Offset(w * 0.04f, h * 0.3f), end = Offset(w * 0.5f, h * 0.66f)))
-        val right = Path().apply {
-            moveTo(w * 0.52f, h * 0.54f)
-            cubicTo(w * 0.52f, h * 0.28f, w * 0.70f, h * 0.06f, w * 0.97f, h * 0.04f)
-            cubicTo(w * 0.98f, h * 0.32f, w * 0.80f, h * 0.54f, w * 0.52f, h * 0.54f)
-            close()
-        }
-        drawPath(right, Brush.linearGradient(listOf(p.success, p.ringEnd), start = Offset(w * 0.52f, h * 0.54f), end = Offset(w * 0.97f, h * 0.04f)))
     }
 }
 
@@ -1009,7 +960,12 @@ private fun RuleRow(
             Row(
                 Modifier
                     .weight(1f)
-                    .clickable(rowSource, indication = null, role = Role.Button, onClick = onOpen ?: { haptic(!checked); onToggle() })
+                    .clickable(
+                        rowSource,
+                        indication = appFocusRing(rowSource, androidx.compose.ui.graphics.RectangleShape),
+                        role = Role.Button,
+                        onClick = onOpen ?: { haptic(!checked); onToggle() }
+                    )
                     .padding(vertical = 11.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -1395,6 +1351,7 @@ private fun TemptationPage(
                     AppListRow(
                         title = option.counterVirtue.get(lang),
                         subtitle = option.title.get(lang),
+                        leadingIcon = Icons.Outlined.Shield,
                         trailingText = if (count > 0) count.toString() else null,
                         onClick = { onRoot(option) },
                         modifier = Modifier

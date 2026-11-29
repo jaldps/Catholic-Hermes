@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
@@ -55,6 +56,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -265,7 +268,9 @@ internal fun MonthCalendar(
             targetState = month,
             transitionSpec = {
                 val dir = if (targetState > initialState) 1 else -1
-                (slideInHorizontally(tween(260)) { it / 5 * dir } + fadeIn(tween(220)))
+                if (design.reduceMotion) {
+                    androidx.compose.animation.EnterTransition.None.togetherWith(androidx.compose.animation.ExitTransition.None)
+                } else (slideInHorizontally(tween(260)) { it / 5 * dir } + fadeIn(tween(220)))
                     .togetherWith(slideOutHorizontally(tween(260)) { -it / 5 * dir } + fadeOut(tween(160)))
             },
             label = "month",
@@ -294,7 +299,12 @@ internal fun MonthCalendar(
                                 val isToday = date == today
                                 val isFuture = date.isAfter(today)
                                 val isSelected = date == selected
-                                val description = dayDescription(date)
+                                val description = if (isFuture) fullDate(date, language) else dayDescription(date)
+                                val calendarState = when {
+                                    isFuture -> language.pick3("Fecha futura", "Future date", "Data futura")
+                                    isToday -> language.pick3("Hoy", "Today", "Hoje")
+                                    else -> null
+                                }
                                 Box(
                                     Modifier
                                         .weight(1f)
@@ -311,11 +321,13 @@ internal fun MonthCalendar(
                                             .semantics {
                                                 contentDescription = description
                                                 this.selected = isSelected
+                                                if (calendarState != null) stateDescription = calendarState
+                                                if (isFuture) disabled()
                                             }
                                             .testTag("${tagPrefix}_day_$day"),
                                         contentAlignment = Alignment.TopCenter
                                     ) {
-                                        cell(date, isToday, isFuture, isSelected)
+                                        Box(Modifier.clearAndSetSemantics {}) { cell(date, isToday, isFuture, isSelected) }
                                         // Selection mark under the cell.
                                         Box(
                                             Modifier
@@ -421,7 +433,7 @@ private fun RingDayCell(day: Int, progress: Float, isToday: Boolean, isFuture: B
     }
 }
 
-/** One day as a soft ink disc whose density follows the count (no goal). */
+/** A disc with one to three marks for the recorded count; the day description has the exact count. */
 @Composable
 internal fun DiscDayCell(day: Int, count: Int, isToday: Boolean, isFuture: Boolean) {
     val design = LocalAppDesign.current
@@ -448,8 +460,19 @@ internal fun DiscDayCell(day: Int, count: Int, isToday: Boolean, isFuture: Boole
         Text(
             text = day.toString(),
             style = styles.caption.copy(fontWeight = if (isToday || count > 0) FontWeight.Bold else FontWeight.Medium),
-            color = if (isFuture) p.inkQuiet else p.textPrimary
+            color = if (isFuture) p.inkQuiet else p.textPrimary,
+            modifier = Modifier.offset(y = if (count > 0 && !isFuture) (-2).dp else 0.dp)
         )
+        if (count > 0 && !isFuture) {
+            Row(
+                Modifier.align(Alignment.BottomCenter).padding(bottom = 5.dp),
+                horizontalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                repeat(count.coerceAtMost(3)) {
+                    Box(Modifier.size(2.dp).background(p.textPrimary, CircleShape))
+                }
+            }
+        }
     }
 }
 

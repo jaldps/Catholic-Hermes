@@ -1,8 +1,8 @@
 # T-075 · Catholic1, Estudio y vida interior
 
-- Rama `ext/T-075`, desde `291402f` de `origin/CatholicGPT`.
-- Entregados 1 de 6 grupos.
-- Verificación con Gradle 9.3.1 y Java 21. Las capturas corresponden a Catholic1 en español, Día y Noche, 411 × 891 dp, renderizadas con Robolectric y reducidas al 60 %. Véase el detalle de cada grupo.
+- Rama `ext/T-075`. Arrancó desde `291402f` e incorporó `8b57fbd` de `origin/CatholicGPT` (2.1.0) siguiendo el buzón.
+- Entregados 2 de 6 grupos.
+- Verificación con Gradle 9.3.1 y Java 21. Las capturas corresponden a Catholic1 en español, Día y Noche, 411 × 891 dp, renderizadas con Robolectric y reducidas al 60 %. Las imágenes se hicieron antes del merge de 2.1.0, que ajusta la barra compacta compartida.
 - La captura de Noticias guardadas usa la pantalla aislada con un fallo de DNS inyectado y un artículo de prueba. En Noche, el PNG con canal alfa se compuso sobre el color de lienzo de Catholic1. El diario, los hábitos y las tentaciones usan datos de prueba.
 - Las capturas cubren un teléfono vertical de referencia. Quedan por comprobar un teléfono físico y las aperturas de Mapas o de Ajustes del sistema.
 
@@ -26,6 +26,23 @@ Doctrina e Historia usan encabezados de grupo y pozos de icono. «Profundizar» 
 - [profundizar noche](T-075-shots/estudio/profundizar-noche.png)
 - [respuesta dia](T-075-shots/estudio/respuesta-dia.png)
 - [respuesta noche](T-075-shots/estudio/respuesta-noche.png)
+
+## 2. Hábitos y Tentaciones
+
+Anillo de 72 dp con trazo de 4 dp, cifra legible y descripción del progreso. Las filas de virtudes tienen pozo de icono y las fuentes de la guía quedan en una tarjeta. El segmento activo usa marino de Día y marfil de Noche. El calendario distingue las fechas futuras para lectores de pantalla y las cantidades de registro mediante marcas además del contraste. La transición de mes respeta la reducción de movimiento. Los recuentos usan singular y plural también en el resumen y en la etiqueta accesible.
+
+- [calendario caidas dia](T-075-shots/habitos/calendario-caidas-dia.png)
+- [calendario caidas noche](T-075-shots/habitos/calendario-caidas-noche.png)
+- [calendario fidelidad dia](T-075-shots/habitos/calendario-fidelidad-dia.png)
+- [calendario fidelidad noche](T-075-shots/habitos/calendario-fidelidad-noche.png)
+- [calendario tentaciones dia](T-075-shots/habitos/calendario-tentaciones-dia.png)
+- [calendario tentaciones noche](T-075-shots/habitos/calendario-tentaciones-noche.png)
+- [guia tentacion dia](T-075-shots/habitos/guia-tentacion-dia.png)
+- [guia tentacion noche](T-075-shots/habitos/guia-tentacion-noche.png)
+- [habitos dia](T-075-shots/habitos/habitos-dia.png)
+- [habitos noche](T-075-shots/habitos/habitos-noche.png)
+- [tentaciones dia](T-075-shots/habitos/tentaciones-dia.png)
+- [tentaciones noche](T-075-shots/habitos/tentaciones-noche.png)
 
 ## Revisión
 
