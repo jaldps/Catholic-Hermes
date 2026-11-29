@@ -38,7 +38,8 @@ import androidx.compose.material.icons.outlined.Directions
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.NoFood
-import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.LocationOn
+import androidx.compose.material.icons.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -73,13 +74,12 @@ import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppEmptyState
 import com.example.ui.design.AppGlassSurface
 import com.example.ui.design.AppInlineTitle
+import com.example.ui.design.AppGroupedRow
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppPrimaryCapsule
 import com.example.ui.design.AppSegmentedTabs
-import com.example.ui.design.AppSeasonDot
 import com.example.ui.design.appDockInset
-import com.example.ui.design.lumenLiturgicalColor
 import com.example.ui.design.rememberFirstAsset
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
@@ -249,8 +249,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.calendarItems(
                     } else if (groupIndex > 0) {
                         Spacer(Modifier.height(20.dp))
                     }
-                    AppListGroup {
-                        entries.forEach { (day, date) -> CalendarDayRow(day, date, language) }
+                    entries.forEachIndexed { index, (day, date) ->
+                        CalendarDayRow(day, date, language, groupPosition(index, entries.size))
                     }
                 }
             }
@@ -271,11 +271,10 @@ private fun SectionHeadline(text: String) {
     )
 }
 
-/** The accent a liturgical colour takes in Lumen, and its spoken name. */
-private fun liturgicalAccent(hex: Long, language: AppLanguage): Pair<Color, String> {
-    val named = LiturgicalColor.entries.firstOrNull { it.hex == hex }
-    return lumenLiturgicalColor(named?.displayName?.en, hex) to
-        (named?.displayName?.get(language) ?: "")
+private fun liturgicalColourLabel(hex: Long, language: AppLanguage): String? {
+    val colour = LiturgicalColor.entries.firstOrNull { it.hex == hex } ?: return null
+    return language.pick("Color litúrgico", "Liturgical colour", "Cor litúrgica") + ": " +
+        colour.displayName.get(language).lowercase()
 }
 
 @Composable
@@ -283,7 +282,6 @@ private fun TodayCard(day: LiturgicalCalendarDay, date: CalendarDate?, language:
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
-    val (accent, colourName) = liturgicalAccent(day.liturgicalColorHex, language)
     val dateLine = date?.let { longDate(it, language) }
         ?: language.pick(
             "${day.dayOfMonth} de ${day.monthName.lowercase()}",
@@ -301,7 +299,7 @@ private fun TodayCard(day: LiturgicalCalendarDay, date: CalendarDate?, language:
     val gospel = day.gospelVerseRef.takeIf { it.isNotBlank() }?.let {
         language.pick("Evangelio", "Gospel", "Evangelho") + " · " + TextFormat.ranges(it)
     }
-    val colourLabel = language.pick("Color litúrgico", "Liturgical colour", "Cor litúrgica") + ": " + colourName.lowercase()
+    val colourLabel = liturgicalColourLabel(day.liturgicalColorHex, language)
     val spoken = listOfNotNull(eyebrow, day.celebrationTitle.get(language), meta, precept, gospel, colourLabel)
         .joinToString(". ")
 
@@ -319,7 +317,7 @@ private fun TodayCard(day: LiturgicalCalendarDay, date: CalendarDate?, language:
                     .width(3.dp)
                     .fillMaxHeight()
                     .clip(RoundedCornerShape(percent = 50))
-                    .background(accent)
+                    .background(p.hairline)
             )
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
@@ -329,6 +327,10 @@ private fun TodayCard(day: LiturgicalCalendarDay, date: CalendarDate?, language:
                 if (meta.isNotBlank()) {
                     Spacer(Modifier.height(4.dp))
                     Text(meta, style = styles.footnote, color = p.textSecondary)
+                }
+                if (colourLabel != null) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(colourLabel, style = styles.footnote, color = p.textSecondary)
                 }
                 if (precept != null) {
                     Spacer(Modifier.height(14.dp))
@@ -357,66 +359,32 @@ private fun IconLine(icon: ImageVector, text: String) {
 }
 
 @Composable
-private fun CalendarDayRow(day: LiturgicalCalendarDay, date: CalendarDate?, language: AppLanguage) {
-    val design = LocalAppDesign.current
-    val p = design.palette
-    val styles = LocalAppTextStyles.current
-    val (accent, colourName) = liturgicalAccent(day.liturgicalColorHex, language)
+private fun CalendarDayRow(
+    day: LiturgicalCalendarDay,
+    date: CalendarDate?,
+    language: AppLanguage,
+    position: com.example.ui.design.GroupPosition
+) {
+    val dateLabel = date?.let { longDate(it, language) } ?: "${day.dayOfMonth} ${day.monthName}"
     val gospel = day.gospelVerseRef.takeIf { it.isNotBlank() }?.let {
         language.pick("Evangelio", "Gospel", "Evangelho") + " · " + TextFormat.ranges(it)
     }
-    val precept = day.fastingRule?.get(language)?.takeIf { it.isNotBlank() }
     val redundantRank = day.rank == ferialRank || day.rank == sundayRank
     val detail = listOfNotNull(
+        dateLabel,
         day.rank.get(language).takeIf { !redundantRank },
-        precept,
-        gospel
+        day.fastingRule?.get(language)?.takeIf { it.isNotBlank() },
+        gospel,
+        liturgicalColourLabel(day.liturgicalColorHex, language)
     ).joinToString(" · ")
-    val spoken = listOfNotNull(
-        date?.let { longDate(it, language) } ?: "${day.dayOfMonth} ${day.monthName}",
-        day.celebrationTitle.get(language),
-        detail.takeIf { it.isNotBlank() },
-        language.pick("Color litúrgico", "Liturgical colour", "Cor litúrgica") + ": " + colourName.lowercase()
-    ).joinToString(". ")
 
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .testTag("calendar_day_${day.monthName}_${day.dayOfMonth}")
-            .semantics(mergeDescendants = true) { contentDescription = spoken }
-    ) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = 64.dp)
-                .padding(horizontal = 18.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.width(44.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                if (date != null) {
-                    Text(shortWeekday(date, language), style = styles.caption, color = p.textSecondary, maxLines = com.example.ui.design.appMaxLines(1))
-                }
-                Text(day.dayOfMonth.toString(), style = styles.title2, color = p.textPrimary, maxLines = com.example.ui.design.appMaxLines(1))
-            }
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f)) {
-                Text(day.celebrationTitle.get(language), style = styles.body, color = p.textPrimary, maxLines = com.example.ui.design.appMaxLines(3))
-                if (detail.isNotBlank()) {
-                    Spacer(Modifier.height(2.dp))
-                    Text(detail, style = styles.footnote, color = p.textSecondary)
-                }
-            }
-            Spacer(Modifier.width(12.dp))
-            AppSeasonDot(accent, size = 8.dp)
-        }
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .padding(start = 18.dp + 44.dp + 16.dp)
-                .height(0.5.dp)
-                .background(p.separator)
-        )
-    }
+    AppGroupedRow(
+        title = day.celebrationTitle.get(language),
+        subtitle = detail,
+        leadingIcon = Icons.Outlined.CalendarMonth,
+        position = position,
+        tag = "calendar_day_${day.monthName}_${day.dayOfMonth}"
+    )
 }
 
 private val ferialRank = com.example.data.liturgy.CelebrationRank.FERIAL.displayName
@@ -457,12 +425,6 @@ private fun monthName(month: Int, language: AppLanguage): String {
     return name.replaceFirstChar { it.uppercase() }
 }
 
-private fun shortWeekday(date: CalendarDate, language: AppLanguage): String {
-    val i = date.isoDayOfWeek - 1
-    return language.pick(ShortEs[i], ShortEn[i], ShortPt[i])
-}
-
-/** "domingo 8 de noviembre" · "Sunday, November 8" · "domingo, 8 de novembro". */
 private fun longDate(date: CalendarDate, language: AppLanguage): String {
     val wd = date.isoDayOfWeek - 1
     val m = date.month - 1
@@ -489,7 +451,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.shrineItems(
                     "The pilgrimage guide has no places loaded.",
                     "O guia de peregrinações não tem lugares carregados."
                 ),
-                icon = Icons.Outlined.Place
+                icon = Icons.Outlined.LocationOn
             )
         }
         return
@@ -516,7 +478,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.shrineItems(
                 AppListRow(
                     title = shrine.name.get(language),
                     subtitle = place,
-                    leadingIcon = Icons.Outlined.Place,
+                    leadingIcon = Icons.Outlined.LocationOn,
                     onClick = { onOpen(shrine) },
                     modifier = Modifier
                         .heightIn(min = 64.dp)
@@ -554,7 +516,7 @@ private fun ShrineDetail(
                 title = name,
                 assetPath = hero,
                 meta = placeLine(shrine.cityCountry.get(currentLanguage)),
-                metaIcon = Icons.Outlined.Place,
+                metaIcon = Icons.Outlined.LocationOn,
                 imageHeight = 180.dp
             )
         }
@@ -601,9 +563,9 @@ private fun ShrineDetail(
                     color = p.textSecondary
                 )
                 AppPrimaryCapsule(
-                    label = currentLanguage.pick("Ver en el mapa", "View on map", "Ver no mapa"),
+                    label = currentLanguage.pick("Abrir en otra app de mapas", "Open in a maps app", "Abrir em um app de mapas"),
                     onClick = { openOnMap(context, shrine, currentLanguage) },
-                    icon = Icons.Outlined.Directions,
+                    icon = Icons.Outlined.OpenInNew,
                     tag = "shrine_map_button_${shrine.id}"
                 )
             }

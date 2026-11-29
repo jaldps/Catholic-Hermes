@@ -1,7 +1,7 @@
 # T-075 · Catholic1, Estudio y vida interior
 
 - Rama `ext/T-075`. Arrancó desde `291402f` e incorporó `8b57fbd` de `origin/CatholicGPT` (2.1.0) siguiendo el buzón.
-- Entregados 3 de 6 grupos.
+- Entregados 4 de 6 grupos.
 - Verificación con Gradle 9.3.1 y Java 21. Las capturas corresponden a Catholic1 en español, Día y Noche, 411 × 891 dp, renderizadas con Robolectric y reducidas al 60 %. Las imágenes se hicieron antes del merge de 2.1.0, que ajusta la barra compacta compartida.
 - La captura de Noticias guardadas usa la pantalla aislada con un fallo de DNS inyectado y un artículo de prueba. En Noche, el PNG con canal alfa se compuso sobre el color de lienzo de Catholic1. El diario, los hábitos y las tentaciones usan datos de prueba.
 - Las capturas cubren un teléfono vertical de referencia. Quedan por comprobar un teléfono físico y las aperturas de Mapas o de Ajustes del sistema.
@@ -54,6 +54,19 @@ Las prácticas se presentan como filas con nombre y descripción. Las sugerencia
 - [practicas noche](T-075-shots/vida-interior/practicas-noche.png)
 - [preguntas de fe dia](T-075-shots/vida-interior/preguntas-de-fe-dia.png)
 - [preguntas de fe noche](T-075-shots/vida-interior/preguntas-de-fe-noche.png)
+
+## 4. Calendario, Santuarios y Parroquias
+
+Las celebraciones y los santuarios usan los iconos de calendario y ubicación. El color litúrgico de la celebración se lee como texto. Los destinos de Mapas se anuncian antes de abrirlos. Los accesos de Misa, Confesión y Adoración tienen filas que muestran que abren Google Maps.
+
+- [abrir mapa dia](T-075-shots/calendario-parroquias/abrir-mapa-dia.png)
+- [abrir mapa noche](T-075-shots/calendario-parroquias/abrir-mapa-noche.png)
+- [calendario liturgico dia](T-075-shots/calendario-parroquias/calendario-liturgico-dia.png)
+- [calendario liturgico noche](T-075-shots/calendario-parroquias/calendario-liturgico-noche.png)
+- [parroquias dia](T-075-shots/calendario-parroquias/parroquias-dia.png)
+- [parroquias noche](T-075-shots/calendario-parroquias/parroquias-noche.png)
+- [santuarios dia](T-075-shots/calendario-parroquias/santuarios-dia.png)
+- [santuarios noche](T-075-shots/calendario-parroquias/santuarios-noche.png)
 
 ## Revisión
 

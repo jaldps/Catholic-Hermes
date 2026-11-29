@@ -2,22 +2,18 @@ package com.example.ui.screens
 
 import android.content.Intent
 import android.net.Uri
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.NearMe
+import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.OpenInNew
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -37,7 +33,8 @@ import com.example.data.models.AppLanguage
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
-import com.example.ui.design.AppKitChip
+import com.example.ui.design.AppListGroup
+import com.example.ui.design.AppListRow
 import com.example.ui.design.AppPrimaryCapsule
 import com.example.ui.design.AppSearchBar
 import com.example.ui.design.appDockInset
@@ -47,7 +44,7 @@ import com.example.ui.theme.LocalAppTextStyles
 
 /**
  * Parishes is an honest launcher: there is no in-app directory, so the search
- * field, the "near me" button and the quick chips all open Google Maps with a
+ * field, the "near me" button and the quick rows all open Google Maps with a
  * Catholic-church query (Maps resolves "near me" with its own location access,
  * so the app asks for no location permission here).
  */
@@ -79,7 +76,7 @@ fun ParishFinderScreen(
         val text = if (place.isBlank()) what else "$what $place"
         val q = Uri.encode(text)
         failed = !(runCatching {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=$q")))
+            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=$q")).setPackage("com.google.android.apps.maps"))
         }.isSuccess || runCatching {
             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/search/$q")))
         }.isSuccess)
@@ -130,7 +127,7 @@ fun ParishFinderScreen(
                     label = strings("Parroquias cerca de mí", "Parishes near me", "Paróquias perto de mim"),
                     onClick = { focus.clearFocus(); openMaps(parishQuery, "") },
                     modifier = Modifier.padding(horizontal = design.spacing.gutter),
-                    icon = Icons.Outlined.NearMe,
+                    icon = Icons.Outlined.LocationOn,
                     tag = "gps_nearby_maps_button"
                 )
                 Spacer(Modifier.height(10.dp))
@@ -156,18 +153,13 @@ fun ParishFinderScreen(
                     )
                 }
                 Spacer(Modifier.height(design.spacing.sectionGap))
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = design.spacing.gutter)
-                        .testTag("parish_quick_chips"),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
+                AppListGroup(Modifier.testTag("parish_quick_chips")) {
                     quick.forEach { (label, query) ->
-                        AppKitChip(
-                            label = "$label ↗",
-                            selected = false,
+                        AppListRow(
+                            title = label,
+                            subtitle = strings("Abrir en Google Maps", "Open in Google Maps", "Abrir no Google Maps"),
+                            leadingIcon = Icons.Outlined.OpenInNew,
+                            showsNavigationAffordance = false,
                             onClick = { focus.clearFocus(); openMaps(query, placeQuery.trim()) }
                         )
                     }
