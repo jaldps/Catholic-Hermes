@@ -209,6 +209,10 @@ private const val FontScaleStep = 0.15f
 /** Verse search only runs once the query is long enough to mean something. */
 private const val MinSearchLength = 3
 
+/** Leer's own pages beyond its three segments (0 Bible · 1 Mass · 2 versions · 3 study). */
+private const val LeerPlansTab = 4
+private const val LeerCatechismTab = 5
+
 /** The tab root's title and segmented control, the first rows of every list. */
 internal const val BibleHeaderItems = 2
 
@@ -482,11 +486,22 @@ fun BibleScreen(
     val plansStore = LocalPreferencesStore.current
     val plansState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     var returnToPlans by rememberSaveable { mutableStateOf(false) }
+    // The Catechism inside Leer: the paragraph a plan opened it at, whether Back returns to that plan,
+    // and whether the reader returns to the Catechism (a citation followed from it).
+    var catechismParagraph by rememberSaveable { mutableStateOf<Int?>(null) }
+    var catechismFromPlans by rememberSaveable { mutableStateOf(false) }
+    var returnToCatechism by rememberSaveable { mutableStateOf(false) }
+    val leaveCatechism: () -> Unit = {
+        selectedMainTab = if (catechismFromPlans) LeerPlansTab else 0
+        catechismFromPlans = false
+        catechismParagraph = null
+    }
     val selectedBook = selectedBookId?.let { id -> BibleData.catholicCanonBooks.firstOrNull { it.id == id } }
 
     val openBook: (BibleBook, Int, Int?, Int?) -> Unit = { book, chapter, focus, scroll ->
         studyResumeLesson = null
         returnToPlans = false
+        returnToCatechism = false
         trail = ""
         selectedBookId = book.id
         selectedChapterNumber = chapter.coerceAtLeast(1)
@@ -560,7 +575,7 @@ fun BibleScreen(
         Box(modifier.fillMaxSize().nestedScroll(noScroll, pageDispatcher).testTag("bible_screen")) {
             val book = selectedBook
             when {
-                selectedMainTab == 4 && plansStore != null -> {
+                selectedMainTab == LeerPlansTab && plansStore != null -> {
                     AppBackHandler { selectedMainTab = 0 }
                     plansState.SaveableStateProvider("bible_plans") {
                         ReadingPlansRoute(
@@ -571,14 +586,31 @@ fun BibleScreen(
                                     returnToPlans = true
                                 }
                             },
-                            onOpenCatechism = { paragraph -> onOpenCatechism?.invoke(paragraph) }
+                            // A plan opened in Leer keeps its Catechism readings in Leer too (the dock stays on Leer).
+                            onOpenCatechism = { paragraph ->
+                                catechismParagraph = paragraph
+                                catechismFromPlans = true
+                                selectedMainTab = LeerCatechismTab
+                            }
                         )
                     }
                 }
 
-                selectedMainTab == 5 -> {
-                    AppBackHandler { selectedMainTab = 0 }
-                    CatechismScreen(repository, currentLanguage)
+                selectedMainTab == LeerCatechismTab -> {
+                    AppBackHandler(onBack = leaveCatechism)
+                    plansState.SaveableStateProvider("bible_catechism:${catechismParagraph ?: 0}") {
+                        CatechismScreen(
+                            repository, currentLanguage,
+                            initialParagraph = catechismParagraph,
+                            onExitContext = if (catechismParagraph != null) leaveCatechism else null,
+                            onOpenBible = { id, chapter, verse ->
+                                BibleData.catholicCanonBooks.firstOrNull { it.id == id }?.let {
+                                    openBook(it, chapter, verse, null)
+                                    returnToCatechism = true
+                                }
+                            }
+                        )
+                    }
                 }
 
                 selectedMainTab == 2 -> VersionsView(
@@ -638,10 +670,14 @@ fun BibleScreen(
                         } else if (studyResumeLesson != null) {
                             selectedBookId = null
                             selectedMainTab = 3
+                        } else if (returnToCatechism) {
+                            returnToCatechism = false
+                            selectedBookId = null
+                            selectedMainTab = LeerCatechismTab
                         } else if (returnToPlans) {
                             returnToPlans = false
                             selectedBookId = null
-                            selectedMainTab = 4
+                            selectedMainTab = LeerPlansTab
                         } else if (onExitContext != null) {
                             onExitContext()
                         } else {
@@ -710,8 +746,8 @@ fun BibleScreen(
                             selectedFilter = selectedFilter,
                             onFilterChange = { selectedFilter = it },
                             contentPadding = listBottom,
-                            onOpenCatechism = { selectedMainTab = 5 },
-                            onOpenPlans = if (plansStore != null) ({ selectedMainTab = 4 }) else null,
+                            onOpenCatechism = { catechismParagraph = null; catechismFromPlans = false; selectedMainTab = LeerCatechismTab },
+                            onOpenPlans = if (plansStore != null) ({ selectedMainTab = LeerPlansTab }) else null,
                             onOpenBook = openBook,
                             onListen = { b, chapter, verse ->
                                 openBook(b, chapter, null, verse)
