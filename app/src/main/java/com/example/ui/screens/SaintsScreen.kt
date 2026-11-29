@@ -270,6 +270,7 @@ private fun SaintDetail(
     /** False in the two-pane layout, where the list is always on screen and there is nothing to go back to. */
     showBack: Boolean = true
 ) {
+    AppEdgeToEdge()
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val palette = design.palette
