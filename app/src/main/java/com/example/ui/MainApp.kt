@@ -981,6 +981,7 @@ fun MainApp(
                         currentLanguage = currentLanguage,
                         onOpenBeginner = { go(AppDestination.BEGINNER) },
                         onOpenLicenses = { go(AppDestination.LICENSES) },
+                        showBeginner = journey.completed,
                         sections = moreSections(currentLanguage) { destination ->
                             if (destination == AppDestination.SEARCH) { openSearch(); return@moreSections }
                             if (destination == AppDestination.MY_PATH) enterMyPath(MyPathSection.HUB)

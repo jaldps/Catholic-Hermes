@@ -80,6 +80,8 @@ import com.example.ui.design.AppIconSlot
 import com.example.ui.design.AppCategoryTile
 import com.example.ui.design.AppGrid
 import com.example.ui.design.AppIcons
+import com.example.ui.design.AppListGroup
+import com.example.ui.design.AppListRow
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.design.lumenGlass
 import com.example.ui.design.lumenPress
@@ -141,7 +143,8 @@ fun MoreScreen(
     currentLanguage: AppLanguage,
     sections: List<MoreSection>,
     onOpenBeginner: () -> Unit = {},
-    onOpenLicenses: (() -> Unit)? = null
+    onOpenLicenses: (() -> Unit)? = null,
+    showBeginner: Boolean = false
 ) {
     val insets = AppEdgeToEdge()
     val context = LocalContext.current
@@ -168,6 +171,14 @@ fun MoreScreen(
 
     var showCredits by remember { mutableStateOf(false) }
     val creditCount = remember { ImageCredits.count(context) }
+    val beginnerEntry = MoreEntry(
+        title = pick("Primeros pasos", "First steps", "Primeiros passos"),
+        subtitle = pick("Una guía corta, a tu ritmo", "A short guide, at your pace", "Um guia curto, no seu ritmo"),
+        iconSlot = AppIconSlot.MORE,
+        tag = "nav_beginner",
+        icon = AppIcons.pair(AppIconSlot.ROSARY).first,
+        onOpen = onOpenBeginner
+    )
     val information = listOfNotNull(
         MoreEntry(
             title = pick("Créditos de las imágenes", "Image credits", "Créditos das imagens"),
@@ -210,6 +221,9 @@ fun MoreScreen(
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (search != null) Box(Modifier.weight(1f).testTag("more_search_landscape")) {
                         EntryGroup(listOf(search), currentLanguage, modeFallback)
+                    }
+                    if (showBeginner) Box(Modifier.weight(1f).testTag("explore_start_here")) {
+                        EntryGroup(listOf(beginnerEntry), currentLanguage, modeFallback)
                     }
                 }
             },
@@ -271,6 +285,20 @@ fun MoreScreen(
             }
         }
 
+        if (showBeginner) item(key = "more_beginner") {
+            Box(Modifier.padding(horizontal = design.spacing.gutter).testTag("explore_start_here")) {
+                AppListGroup {
+                    AppListRow(
+                        title = beginnerEntry.title,
+                        subtitle = beginnerEntry.subtitle.orEmpty(),
+                        leadingIcon = beginnerEntry.icon,
+                        onClick = onOpenBeginner,
+                        modifier = Modifier.testTag("nav_beginner")
+                    )
+                }
+            }
+            Spacer(Modifier.height(design.spacing.cardGap))
+        }
         header("discover", pick("Descubre", "Discover", "Descubra"))
         item(key = "more_discover_grid") {
             val discover = study.take(6)
