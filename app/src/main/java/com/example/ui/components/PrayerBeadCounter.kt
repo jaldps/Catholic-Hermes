@@ -318,6 +318,7 @@ fun BeadReel(
     if (beads.isEmpty()) return
     val inks = pearlInks()
     val palette = LocalAppDesign.current.palette
+    val night = LocalAppDesign.current.isDark
     val density = LocalDensity.current
     val view = LocalView.current
     val still = LocalInspectionMode.current || LocalAppDesign.current.reduceMotion
@@ -437,7 +438,8 @@ fun BeadReel(
                     val centre = Offset(x, y)
                     val emphasis = (1f - abs(i - pos)).coerceIn(0f, 1f)
                     val told = (pos - i).coerceIn(0f, 1f)
-                    val ink = lerp(lerp(palette.hairline, palette.brand, told), palette.accent, emphasis)
+                    val ink = lerp(lerp(palette.hairline, palette.brand, told),
+                        if (night) palette.brand else palette.accent, emphasis)
                     val dimmed = i in style.dimmed
                     val opacity = edge(x) * if (dimmed) 0.3f else 1f
                     val radius = when (beads[i]) {
@@ -448,7 +450,9 @@ fun BeadReel(
                         BeadKind.KNOT -> 3.5f
                     } * dpx
                     if (emphasis > 0f && !dimmed) {
-                        drawCircle(palette.accent, radius + 4f * dpx, centre,
+                        if (night) drawCircle(palette.accent, radius + 2f * dpx, centre,
+                            alpha = opacity * emphasis, style = Stroke(1.25f * dpx))
+                        else drawCircle(palette.accent, radius + 4f * dpx, centre,
                             alpha = opacity * emphasis * 0.22f)
                     }
                     when (beads[i]) {
