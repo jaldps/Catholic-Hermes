@@ -148,6 +148,9 @@ import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppSegmentedTabs
 import com.example.ui.design.AppSecondaryButton
+import com.example.ui.design.AppCard
+import com.example.ui.design.AppDetailHeader
+import com.example.ui.design.AppDivider
 import com.example.ui.design.DevotionalBackdrop
 import com.example.ui.design.LiquidGlassDevotionTrack
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -980,7 +983,7 @@ internal fun countLine(step: GuideStep, lang: AppLanguage): String? =
 // the thumb zone. Everything reads the same GuideStep, so the painting, the
 // rail, the counters and the narration can never disagree.
 
-private enum class RosarySheet { MYSTERIES, OPTIONS, MYSTERY, CHAPLETS, VARIABLES, INFO }
+private enum class RosarySheet { MYSTERIES, OPTIONS, MYSTERY, CHAPLETS, VARIABLES, INFO, READING }
 
 /** The quiet "then …" line under the prayer text. */
 /** Title row to text, and text to the "then" line. */
@@ -1220,6 +1223,8 @@ fun RosaryScreen(
     val stepText = stepLabel(lang, index, guide.steps.size)
 
     // The painting for this part of the devotion.
+    val window = appWindowSize()
+    val portrait = window.height >= window.width
     val artCandidate = when {
         isRosary -> mysteryArt(selectedMysteryType, (step.section - 1).coerceIn(0, guide.decadeCount - 1))
         chaplet != null -> chaplet.imagePath
@@ -1228,8 +1233,8 @@ fun RosaryScreen(
     val artPath = rememberFirstAsset(artCandidate, if (isRosary) "heroes/lumen/rosary.jpg" else "heroes/divine_mercy.jpg", "heroes/mary_statue.jpg")
     val artMeta = rememberHeroMeta(artPath)
     var glassFrame by remember { mutableStateOf(androidx.compose.ui.geometry.Rect.Zero) }
-    val glassImage = rememberAssetBitmap(artPath, 1080)
-    val glassSoftImage = rememberAssetBitmap(artPath, 40)
+    val glassImage = if (!portrait) rememberAssetBitmap(artPath, 1080) else null
+    val glassSoftImage = if (!portrait) rememberAssetBitmap(artPath, 40) else null
     // A chaplet's picture has no manifest entry: read its tone from the pixels behind the controls.
     val chapletArtDark = remember(glassSoftImage, chaplet?.id) {
         if (chaplet == null) null else glassSoftImage?.let { bitmap ->
@@ -1251,7 +1256,7 @@ fun RosaryScreen(
     val statusBarPx = with(LocalDensity.current) { com.example.ui.design.statusBarHeight().toPx() }
     val artCoversStatus = glassFrame != androidx.compose.ui.geometry.Rect.Zero &&
         glassFrame.top <= 0.5f && glassFrame.bottom >= statusBarPx
-    AppStatusBarGlyphs(lightGlyphs = design.isDark || (artCoversStatus && artIsDark), coversStatusBar = artCoversStatus)
+    if (!portrait) AppStatusBarGlyphs(lightGlyphs = design.isDark || (artCoversStatus && artIsDark), coversStatusBar = artCoversStatus)
 
     // A decade's label is the mystery (title and fruit); the opening, the
     // closing and every part of the chaplet are named by the part itself.
@@ -1267,7 +1272,19 @@ fun RosaryScreen(
     val prayerKey = "$selectedTab/$contentKey/$index"
     val contentScroll = rememberScrollState()
     val readingAnchor = rememberSaveable(prayerKey, key = "rosary_text_anchor", saver = RosaryTextAnchor.Saver) { RosaryTextAnchor() }
-    LaunchedEffect(prayerKey) { contentScroll.scrollTo(0) }
+    var prayerStartPx by remember { mutableStateOf(0) }
+    var previousContent by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(prayerKey) {
+            val content = "$selectedTab/$contentKey/${step.section}"
+        if (!portrait || previousContent != content) {
+            contentScroll.scrollTo(0)
+        } else if (prayerStartPx > 0 && contentScroll.value > prayerStartPx) {
+            // Once the reader has reached the prayer, do not send them back
+            // through the banner and painting on every bead.
+            contentScroll.scrollTo(prayerStartPx.coerceAtMost(contentScroll.maxValue))
+        }
+        previousContent = content
+    }
     BindRosaryTextAnchor(readingAnchor, contentScroll)
     val landscape = appWindowClass() == AppWindowClass.LandscapePhone
     val panelBack = if (landscape) rememberPanelBack() else null
@@ -1302,6 +1319,135 @@ fun RosaryScreen(
         if (landscape) {
             LandscapeRosaryPrayer(step, "$selectedTab/$contentKey/$index", lang, count,
                 currentlySpeaking, { dispatch(RosaryEvent.SkipOptional) }, contentScroll, readingAnchor, instructionsOn)
+        } else if (portrait) {
+            val title = when {
+                labelInDecade -> section.subtitle
+                chaplet != null -> chaplet.title.get(lang)
+                else -> where
+            }
+            val subtitle = when {
+                labelInDecade -> decadeFruit
+                chaplet != null -> listOf(where, chapletAnswers.intention.trim().takeIf { it.isNotEmpty() })
+                    .filterNotNull().joinToString(" · ")
+                else -> section.subtitle.takeIf { it != title }
+            }
+            val openDetail: (() -> Unit)? = when {
+                chaplet != null -> ({ sheet = RosarySheet.INFO })
+                labelInDecade -> ({ sheet = RosarySheet.MYSTERY })
+                else -> null
+            }
+            val credit = remember(artPath, context) { artPath?.let { ArtCredits.of(context, it) } }
+            Column(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(1f).fillMaxWidth().testTag("prayer_reading_viewport")
+                    .onGloballyPositioned { readingAnchor.viewport = it.boundsInRoot() }) {
+                    Column(Modifier.fillMaxSize().verticalScroll(contentScroll)
+                        .testTag("prayer_content_scroll").padding(bottom = design.spacing.cardGap)) {
+                        AppDetailHeader(
+                            title = title, eyebrow = spec.notificationName(lang).takeIf { it != title },
+                            meta = subtitle, titleTag = spec.heroTitleTag
+                        )
+                        AppSegmentedTabs(
+                            options = listOf(
+                                lang.pick("Rosario", "Rosary", "Terço"),
+                                lang.pick("Coronilla", "Chaplet", "Coroinha"),
+                                lang.pick("Otras ▾", "Others ▾", "Outras ▾")
+                            ),
+                            selectedIndex = selectedTab, onSelect = selectTab,
+                            optionTags = listOf(null, null, "other_chaplets_segment")
+                        )
+                        if (isRosary) {
+                            Spacer(Modifier.height(design.spacing.cardGap))
+                            AppSecondaryButton(
+                                label = selectedMysteryType.displayName.get(lang),
+                                onClick = { sheet = RosarySheet.MYSTERIES },
+                                leadingIcon = Icons.Rounded.KeyboardArrowDown,
+                                modifier = Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
+                                    .testTag("rosary_mystery_picker")
+                            )
+                        }
+                        val artCard: @Composable () -> Unit = { if (artPath != null) {
+                            Spacer(Modifier.height(design.spacing.cardGap))
+                            AppCard(Modifier.padding(horizontal = design.spacing.gutter), onClick = openDetail) {
+                                Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)
+                                    .testTag("rosary_hero_photo")
+                                    .semantics {
+                                        credit?.let { contentDescription = listOf(it.title, it.artist).filter { it.isNotBlank() }.joinToString(", ") }
+                                    }) {
+                                    ArtThumb(artPath, Modifier.fillMaxSize()
+                                        .then(if (spec.heroPhotoTag != "rosary_hero_photo") Modifier.testTag(spec.heroPhotoTag) else Modifier)
+                                        .then(if (labelInDecade) Modifier.testTag("mystery_hero_photo") else Modifier),
+                                        maxWidthPx = 1080)
+                                }
+                                if (chaplet != null) {
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(chapletCreditLine(chaplet, lang), style = styles.caption,
+                                        color = p.textSecondary, modifier = Modifier.testTag("chaplet_image_credit"))
+                                } else if (credit != null) {
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(listOf(credit.title, credit.artist, credit.year).filter { it.isNotBlank() }.joinToString(" · "),
+                                        style = styles.caption, color = p.textSecondary)
+                                }
+                                if (openDetail != null) {
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(if (chaplet != null) lang.pick("Sobre esta coronilla", "About this chaplet", "Sobre esta coroinha")
+                                        else lang.pick("Ver el misterio", "About this mystery", "Ver o mistério"),
+                                        style = styles.subhead, color = p.brand)
+                                }
+                            }
+                        } }
+                        val showArtAbove = labelInDecade || (!isRosary && step.section > 0)
+                        if (showArtAbove) artCard()
+                        // One visible, precise progress counter; the accessible
+                        // range and the old map entry remain on this same control.
+                        Row(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
+                            .heightIn(min = 48.dp).lumenPress({ sheet = RosarySheet.OPTIONS })
+                            .testTag("page_dots").semantics {
+                                progressBarRangeInfo = ProgressBarRangeInfo((index + 1).toFloat(), 1f..guide.steps.size.toFloat())
+                            }, verticalAlignment = Alignment.CenterVertically) {
+                            Text(stepText, style = styles.footnote, color = p.textSecondary,
+                                modifier = Modifier.weight(1f).testTag(spec.stepCounterTag))
+                            Icon(Icons.Rounded.ChevronRight, null, tint = p.brand, modifier = Modifier.size(18.dp))
+                        }
+                        BeadReel(
+                            beads = guide.beads.map { it.kind }, activeBead = step.bead,
+                            onSelectBead = { bead -> guide.firstStepOn(bead).takeIf { it >= 0 }?.let { go(it) } },
+                            subStepCount = stepsOnBead.size, subStepIndex = stepsOnBead.indexOf(index).coerceAtLeast(0),
+                            style = beadStyle, flat = true, height = 52.dp,
+                            modifier = Modifier.testTag(spec.reelTag).semantics {
+                                traversalIndex = 1f
+                                contentDescription = listOfNotNull(where, step.name, count).joinToString(", ")
+                                stateDescription = stepText
+                                customActions = listOf(
+                                    CustomAccessibilityAction(previousLabel) { if (index > 0) { go(index - 1); true } else false },
+                                    CustomAccessibilityAction(nextLabel) { if (index < guide.steps.lastIndex) { go(index + 1); true } else false }
+                                )
+                            }
+                        )
+                        AppCard(Modifier.padding(horizontal = design.spacing.gutter)
+                            .onGloballyPositioned {
+                                prayerStartPx = (contentScroll.value + it.positionInRoot().y - readingAnchor.viewport.top).roundToInt().coerceAtLeast(0)
+                            }) {
+                            PrayerArea(step, prayerKey, lang, currentlySpeaking, instructionsOn, upNext, count,
+                                !nameRepeatsText(step), { dispatch(RosaryEvent.SkipOptional) }, readingAnchor,
+                                catholicPortrait = true)
+                        }
+                        if (!showArtAbove) artCard()
+                    }
+                }
+                Column(Modifier.fillMaxWidth().background(p.canvas).testTag("prayer_transport")
+                    .padding(bottom = insets.calculateBottomPadding() + 4.dp)) {
+                    AppDivider()
+                    CatholicRosaryTransport(
+                        lang, spec, instructionsOn, narration.isSpeaking,
+                        index > 0, index < guide.steps.lastIndex,
+                        onPrevious = { go(index - 1) }, onNext = { go(index + 1) },
+                        onAudio = { view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP); toggleNarration() },
+                        onGuide = { dispatch(RosaryEvent.ToggleInstructions) },
+                        onReading = { sheet = RosarySheet.READING },
+                        onOptions = { sheet = RosarySheet.OPTIONS }
+                    )
+                }
+            }
         } else BoxWithConstraints(
         Modifier.fillMaxSize()
     ) {
@@ -1561,6 +1707,7 @@ fun RosaryScreen(
             onChangeAnswers = { pendingChaplet = chaplet.id; sheet = RosarySheet.VARIABLES },
             onDismiss = { sheet = null }
         )
+        RosarySheet.READING -> PrayerReadingSheet(lang) { sheet = null }
         null -> Unit
     }
 }
@@ -2404,13 +2551,15 @@ private fun PrayerArea(
     count: String?,
     showName: Boolean,
     onSkip: () -> Unit,
-    readingAnchor: RosaryTextAnchor? = null
+    readingAnchor: RosaryTextAnchor? = null,
+    catholicPortrait: Boolean = false
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
     val still = LocalInspectionMode.current || design.reduceMotion
-    Column(Modifier.fillMaxWidth().testTag("prayer_text_art").padding(horizontal = design.spacing.gutter)) {
+    Column(Modifier.fillMaxWidth().testTag("prayer_text_art")
+        .then(if (catholicPortrait) Modifier else Modifier.padding(horizontal = design.spacing.gutter))) {
         AnimatedContent(
             targetState = PrayerFrame(stepKey, step, count, showName),
             contentKey = { it.key },
@@ -2429,7 +2578,8 @@ private fun PrayerArea(
                 PrayerTitleRow(frame.step, frame.count, lang, frame.showName, onSkip, padded = false)
                 Spacer(Modifier.height(PrayerTitleGap))
                 PrayerBody(frame.step, lang, spokenNow, instructionsOn,
-                    responseModifier = Modifier.bringIntoViewRequester(responseView), readingAnchor = readingAnchor)
+                    responseModifier = Modifier.bringIntoViewRequester(responseView), readingAnchor = readingAnchor,
+                    catholicPortrait = catholicPortrait)
             }
         }
         if (upNext != null) {
@@ -2446,7 +2596,8 @@ private fun PrayerBody(
     spokenNow: String?,
     instructionsOn: Boolean,
     responseModifier: Modifier = Modifier,
-    readingAnchor: RosaryTextAnchor? = null
+    readingAnchor: RosaryTextAnchor? = null,
+    catholicPortrait: Boolean = false
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -2454,13 +2605,20 @@ private fun PrayerBody(
     // A short prayer (the Sign of the Cross, a chaplet decade) is set larger,
     // like a lyric, so the screen is never a few small lines over empty space.
     val short = isShortPrayer(step)
-    val reading = if (short) styles.reading.let { it.copy(fontSize = it.fontSize * 1.12f, lineHeight = it.lineHeight * 1.12f) } else styles.reading
+    val reading = if (short && !catholicPortrait) styles.reading.let { it.copy(fontSize = it.fontSize * 1.12f, lineHeight = it.lineHeight * 1.12f) } else styles.reading
+    val measure = rememberTextMeasurer()
+    val density = LocalDensity.current
+    // Set a typographic measure rather than a fixed dp width; it grows with Aa.
+    val measureSample = "abcdefghijklmnopqrstuvwxyz ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnop"
+    val maxReadingWidth = if (catholicPortrait) with(density) {
+        measure.measure(measureSample, reading, maxLines = 1).size.width.toDp()
+    } else design.spacing.readingMaxWidth
     val leaderSpoken = spokenNow != null && (spokenNow == step.leader || spokenNow == step.narration)
     val responseSpoken = spokenNow != null && step.response.isNotBlank() && spokenNow == step.response
 
     Column {
         if (instructionsOn) {
-            GuideHint(step, lang)
+            GuideHint(step, lang, flat = catholicPortrait)
             Spacer(Modifier.height(14.dp))
         }
         if (step.optional) {
@@ -2485,18 +2643,19 @@ private fun PrayerBody(
             Text(it, style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.textSecondary)
             Spacer(Modifier.height(6.dp))
         }
-        Column(Modifier.widthIn(max = design.spacing.readingMaxWidth)) {
+        Column(Modifier.widthIn(max = maxReadingWidth)) {
             if (step.response.isBlank()) {
                 val ink by animateColorAsState(p.textPrimary, label = "leader")
                 Text(text = step.leader, style = reading, color = ink, modifier = Modifier.testTag("prayer_leader_text").then(readingAnchor?.textModifier("leader") ?: Modifier))
             } else {
                 val leaderInk by animateColorAsState(if (responseSpoken) p.textSecondary else p.textPrimary, tween(if (design.reduceMotion) 0 else 300), label = "leader")
                 val responseInk by animateColorAsState(if (leaderSpoken) p.textSecondary else p.textPrimary, tween(if (design.reduceMotion) 0 else 300), label = "response")
-                HungVoice("V.", step.leader, reading, leaderInk, p.textSecondary, Modifier.testTag("prayer_leader_text").then(readingAnchor?.textModifier("leader") ?: Modifier))
+                HungVoice("V.", step.leader, reading, leaderInk, if (catholicPortrait) p.accent else p.textSecondary,
+                    Modifier.testTag("prayer_leader_text").then(readingAnchor?.textModifier("leader") ?: Modifier), flat = catholicPortrait)
                 Spacer(Modifier.height(10.dp))
                 HungVoice(
-                    "R.", step.response, reading, responseInk, p.textSecondary,
-                    responseModifier.then(readingAnchor?.textModifier("response") ?: Modifier)
+                    "R.", step.response, reading, responseInk, if (catholicPortrait) p.accent else p.textSecondary,
+                    responseModifier.then(readingAnchor?.textModifier("response") ?: Modifier), flat = catholicPortrait
                 )
             }
             if (!step.meditationFirst) step.meditation?.let {
@@ -2517,7 +2676,15 @@ private fun PrayerBody(
  * in a 14dp hang, so it starts 6dp from the screen edge and the column never moves.
  */
 @Composable
-private fun HungVoice(mark: String, text: String, style: TextStyle, ink: Color, markInk: Color, modifier: Modifier = Modifier) {
+private fun HungVoice(mark: String, text: String, style: TextStyle, ink: Color, markInk: Color, modifier: Modifier = Modifier, flat: Boolean = false) {
+    if (flat) {
+        Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(mark, style = style.copy(fontWeight = FontWeight.Bold), color = markInk,
+                modifier = Modifier.alignByBaseline().clearAndSetSemantics {})
+            Text(text, style = style, color = ink, modifier = Modifier.weight(1f).alignByBaseline())
+        }
+        return
+    }
     // 14dp hang: the mark starts 6dp from the screen edge and keeps 4dp clear of the text.
     // It is 0.72em; at large type (where it would pass 10dp) it steps down to 0.66em.
     val hang = if (LocalDensity.current.fontScale > 1.15f) 18.dp else if (appWindowClass() == AppWindowClass.LandscapePhone) 16.dp else 14.dp
@@ -2550,10 +2717,21 @@ private fun HungVoice(mark: String, text: String, style: TextStyle, ink: Color, 
 
 /** What a beginner does here: the rubric, and the ℣/℟ legend. */
 @Composable
-private fun GuideHint(step: GuideStep, lang: AppLanguage, compact: Boolean = false) {
+private fun GuideHint(step: GuideStep, lang: AppLanguage, compact: Boolean = false, flat: Boolean = false) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
+    if (flat) {
+        Column(Modifier.fillMaxWidth().testTag("prayer_instructions_text"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(step.rubric, style = styles.footnote, color = p.textSecondary)
+            if (step.response.isNotBlank()) Text(lang.pick(
+                "V. dice quien guía · R. responden todos. Si rezas solo, di las dos partes.",
+                "V. the leader says · R. everyone answers. Praying alone? Say both parts.",
+                "V. diz quem conduz · R. todos respondem. Rezando sozinho? Diga as duas partes."
+            ), style = styles.footnote, color = p.textSecondary)
+        }
+        return
+    }
     if (compact) {
         Column(Modifier.fillMaxWidth().background(if (design.isSanctuary) p.canvasTop else p.glass, RoundedCornerShape(8.dp))
             .padding(8.dp).testTag("prayer_instructions_text")) {
@@ -2601,6 +2779,83 @@ private fun GuideHint(step: GuideStep, lang: AppLanguage, compact: Boolean = fal
 }
 
 // --------------------------------------------------------------- transport
+
+/** The only primary action is Next; the same three slots align their labels. */
+@Composable
+private fun CatholicRosaryTransport(
+    lang: AppLanguage, spec: DevotionSpec, guideOn: Boolean, playing: Boolean,
+    canPrevious: Boolean, canNext: Boolean,
+    onPrevious: () -> Unit, onNext: () -> Unit, onAudio: () -> Unit,
+    onGuide: () -> Unit, onReading: () -> Unit, onOptions: () -> Unit
+) {
+    val design = LocalAppDesign.current
+    val p = design.palette
+    val styles = LocalAppTextStyles.current
+    Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)) {
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            CatholicTransportKey(Icons.Rounded.SkipPrevious, lang.pick("Anterior", "Back", "Anterior"),
+                spec.prevTag, canPrevious, false, onPrevious, Modifier.weight(1f))
+            CatholicTransportKey(if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                if (playing) lang.pick("Pausar", "Pause", "Pausar") else lang.pick("Escuchar", "Listen", "Ouvir"),
+                spec.audioTag, true, false, onAudio,
+                Modifier.weight(1f).semantics {
+                    stateDescription = if (playing) lang.pick("Rezando en voz alta", "Praying aloud", "Rezando em voz alta")
+                        else lang.pick("En silencio", "Silent", "Em silêncio")
+                })
+            CatholicTransportKey(Icons.Rounded.SkipNext, lang.pick("Siguiente", "Next", "Seguinte"),
+                spec.nextTag, canNext, true, onNext, Modifier.weight(1f))
+        }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onGuide)
+                .testTag("prayer_instructions_toggle").semantics {
+                    selected = guideOn
+                    contentDescription = lang.pick("Instrucciones", "Instructions", "Instruções")
+                    stateDescription = if (guideOn) lang.pick("Expandido", "Expanded", "Expandido")
+                        else lang.pick("Contraído", "Collapsed", "Recolhido")
+                }, contentAlignment = Alignment.Center) {
+                Text(lang.pick("Guía", "Guide", "Guia"), style = styles.subhead.copy(
+                    fontWeight = if (guideOn) FontWeight.Bold else FontWeight.Medium), color = p.brand)
+            }
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onReading)
+                .testTag("rosary_reading_settings").semantics {
+                    contentDescription = lang.pick("Texto", "Text settings", "Texto")
+                }, contentAlignment = Alignment.Center) {
+                Text("Aa", style = styles.subhead, color = p.brand)
+            }
+            // The current position is saved automatically. This is the real
+            // map/voice options, not a pretend bookmark.
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onOptions)
+                .testTag("rosary_options_button").semantics {
+                    contentDescription = lang.pick("Opciones del rosario", "Rosary options", "Opções do terço")
+                }, contentAlignment = Alignment.Center) {
+                Text(lang.pick("Avance", "Progress", "Avanço"), style = styles.subhead, color = p.brand)
+            }
+        }
+    }
+}
+
+@Composable
+private fun CatholicTransportKey(
+    icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, tag: String,
+    enabled: Boolean, primary: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier
+) {
+    val p = LocalAppDesign.current.palette
+    val ink = if (!enabled) p.inkQuiet else if (primary) p.onAction else p.brand
+    Column(modifier.heightIn(min = 82.dp).lumenPress(onClick, enabled = enabled)
+        .testTag(tag).semantics { contentDescription = label },
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        Box(Modifier.size(64.dp), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(if (primary) 64.dp else 48.dp)
+                .then(if (primary) Modifier.background(if (enabled) p.action else p.sunken, CircleShape)
+                    else Modifier.border(1.5.dp, ink, CircleShape)), contentAlignment = Alignment.Center) {
+                Icon(icon, null, tint = ink, modifier = Modifier.size(28.dp))
+            }
+        }
+        Spacer(Modifier.height(2.dp))
+        FitLabel(label, LocalAppTextStyles.current.caption, if (enabled) p.textPrimary else p.inkQuiet,
+            Modifier.fillMaxWidth().clearAndSetSemantics {})
+    }
+}
 
 /** Guide toggle · glass transport (previous / pray aloud / next) · more. */
 @Composable
