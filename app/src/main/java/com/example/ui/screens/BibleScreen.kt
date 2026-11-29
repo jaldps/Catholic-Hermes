@@ -130,6 +130,7 @@ import com.example.data.liturgy.LiturgicalCalendar
 import com.example.data.local.SanctaFidesDao
 import com.example.ui.components.rememberIoContent
 import com.example.ui.components.ContentLoadNotice
+import com.example.data.bookmarks.ReadingReference
 import com.example.data.models.AppLanguage
 import com.example.data.models.BibleBook
 import com.example.data.models.BibleVerse
@@ -427,7 +428,8 @@ fun BibleScreen(
     onExitContext: (() -> Unit)? = null,
     onOpenCatechism: ((Int) -> Unit)? = null,
     /** Study tab: opens this lesson on arrival (the global search). */
-    initialLessonId: String? = null
+    initialLessonId: String? = null,
+    onOpenBookmarks: (() -> Unit)? = null
 ) {
     var pendingListen by remember { mutableStateOf<Triple<BibleBook, Int, Int?>?>(null) }
     val context = LocalContext.current
@@ -748,6 +750,7 @@ fun BibleScreen(
                             contentPadding = listBottom,
                             onOpenCatechism = { catechismParagraph = null; catechismFromPlans = false; selectedMainTab = LeerCatechismTab },
                             onOpenPlans = if (plansStore != null) ({ selectedMainTab = LeerPlansTab }) else null,
+                            onOpenBookmarks = onOpenBookmarks,
                             onOpenBook = openBook,
                             onListen = { b, chapter, verse ->
                                 openBook(b, chapter, null, verse)
@@ -776,6 +779,7 @@ private fun BookDirectory(
     contentPadding: PaddingValues,
     onOpenCatechism: () -> Unit,
     onOpenPlans: (() -> Unit)?,
+    onOpenBookmarks: (() -> Unit)?,
     onOpenBook: (BibleBook, Int, Int?, Int?) -> Unit,
     onListen: (BibleBook, Int, Int?) -> Unit
 ) {
@@ -857,6 +861,13 @@ private fun BookDirectory(
                     onListen = { b, ch -> onListen(b, ch, if (resume != null) resumeVerse else null) }
                 )
                 Spacer(Modifier.height(20.dp))
+            }
+        }
+
+        if (!searching && onOpenBookmarks != null) {
+            item(key = "bible_bookmarks") {
+                AppListGroup { ReadingBookmarksEntry(currentLanguage, onOpenBookmarks) }
+                Spacer(Modifier.height(16.dp))
             }
         }
 
@@ -1512,6 +1523,8 @@ private fun ChapterReader(
             exit = slideOutVertically(tween(260)) { it / 2 } + fadeOut(tween(200)),
             modifier = Modifier.align(Alignment.BottomCenter)
         ) {
+            val visibleVerse = verseIndexForVisibleItem(listState.firstVisibleItemIndex, leading, verses.size)
+                ?.let { verses[it].number }
             ReaderBar(
                 book = book,
                 chapterNumber = chapterNumber,
@@ -1538,6 +1551,7 @@ private fun ChapterReader(
                 },
                 onChooseChapter = onChooseChapter,
                 onOpenText = onOpenText,
+                bookmarkVerse = visibleVerse ?: focusVerse ?: scrollVerse,
                 modifier = Modifier
                     .onSizeChanged { readerBarHeight = with(density) { it.height.toDp() } }
                     .padding(bottom = bottomInset + 12.dp)
@@ -1717,6 +1731,7 @@ private fun ReaderBar(
     onListen: () -> Unit,
     onChooseChapter: () -> Unit,
     onOpenText: () -> Unit,
+    bookmarkVerse: Int?,
     modifier: Modifier = Modifier
 ) {
     val design = LocalAppDesign.current
@@ -1735,7 +1750,6 @@ private fun ReaderBar(
     fun place(target: Pair<BibleBook, Int>?) = target?.let { "${it.first.shortName(currentLanguage)} ${it.second}" } ?: ""
 
     // The shared readers' bar (AppReadingBar): Escuchar in gold, Aa, and the chapter controls on either side.
-    // Its third slot stays free for «Marcar» (T-076).
     val stackedChapter = LocalConfiguration.current.screenWidthDp < 360 || styles.subhead.fontSize.value * LocalDensity.current.fontScale > 22f
     com.example.ui.design.AppReadingBar(
         textLabel = currentLanguage.pick("Texto: tamaño y tipo de letra", "Text: size and typeface", "Texto: tamanho e tipo de letra"),
@@ -1747,6 +1761,12 @@ private fun ReaderBar(
         listenLabel = currentLanguage.pick("Escuchar el capítulo", "Listen to the chapter", "Ouvir o capítulo"),
         pauseLabel = currentLanguage.pick("Pausar la lectura", "Pause reading", "Pausar a leitura"),
         listenTag = "bible_reader_listen",
+        third = {
+            val bookName = book.name.get(currentLanguage)
+            val title = bookmarkVerse?.let { citationOf(bookName, chapterNumber, it, currentLanguage) }
+                ?: "$bookName $chapterNumber"
+            ReadingBookmarkButton(ReadingReference.Bible(book.id, chapterNumber, bookmarkVerse), title, currentLanguage)
+        },
         start = {
             BarGlyph(
                 onClick = onPrevious,

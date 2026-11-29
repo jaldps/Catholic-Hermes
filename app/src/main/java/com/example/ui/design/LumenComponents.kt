@@ -1502,17 +1502,25 @@ fun AppActionBar(modifier: Modifier = Modifier, content: @Composable RowScope.()
 
 /** One icon action inside [AppActionBar] (48dp target). */
 @Composable
-fun AppActionBarItem(icon: ImageVector, contentDescription: String, onClick: () -> Unit, tag: String? = null, active: Boolean = false) {
+fun AppActionBarItem(
+    icon: ImageVector,
+    contentDescription: String,
+    onClick: () -> Unit,
+    tag: String? = null,
+    active: Boolean = false,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
+) {
     val p = LocalAppDesign.current.palette
     Box(
-        Modifier
+        modifier
             .size(52.dp)
-            .lumenPress(onClick, 0.9f, shape = CircleShape)
+            .lumenPress(onClick, 0.9f, enabled = enabled, shape = CircleShape)
             .semantics { this.contentDescription = contentDescription }
             .tagged(tag),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, null, tint = if (active) p.accent else p.textPrimary, modifier = Modifier.size(24.dp))
+        Icon(icon, null, tint = if (!enabled) p.inkQuiet else if (active) p.accent else p.textPrimary, modifier = Modifier.size(24.dp))
     }
 }
 

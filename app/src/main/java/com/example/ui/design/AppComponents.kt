@@ -947,7 +947,8 @@ fun AppReadingBar(
     }
     Box(veil.then(modifier).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
         BoxWithConstraints(Modifier.padding(horizontal = design.spacing.gutter).widthIn(max = 560.dp).fillMaxWidth()) {
-            val stacked = center != null && (maxWidth < 320.dp ||
+            val minimumInlineWidth = if (third == null) 320.dp else 352.dp
+            val stacked = center != null && (maxWidth < minimumInlineWidth ||
                 styles.subhead.fontSize.value * androidx.compose.ui.platform.LocalDensity.current.fontScale > 22f)
             val shape = if (stacked) androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
                 else androidx.compose.foundation.shape.RoundedCornerShape(percent = 50)
