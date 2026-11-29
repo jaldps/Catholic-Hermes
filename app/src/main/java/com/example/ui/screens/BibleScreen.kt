@@ -148,6 +148,7 @@ import com.example.ui.design.AppPrimaryCapsule
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppEmptyState
+import com.example.R
 import com.example.ui.design.AppGlassIconButton
 import com.example.ui.design.AppGlassSurface
 import com.example.ui.design.AppGroupedRow
@@ -854,7 +855,8 @@ private fun BookDirectory(
                         "No book or verse matches “$searchQuery”.",
                         "Nenhum livro ou versículo corresponde a “$searchQuery”."
                     ),
-                    icon = Icons.Outlined.SearchOff
+                    icon = Icons.Outlined.SearchOff,
+                    illustration = R.drawable.ill_empty_search
                 )
                 if (searching) {
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {

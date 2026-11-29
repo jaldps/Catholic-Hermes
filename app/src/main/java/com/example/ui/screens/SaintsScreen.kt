@@ -64,6 +64,7 @@ import com.example.ui.design.appWindowClass
 import com.example.ui.design.AppChip
 import com.example.ui.design.AppDivider
 import com.example.ui.design.AppEmptyState
+import com.example.R
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppMenuChip
@@ -177,7 +178,8 @@ fun SaintsScreenLandscape(
                             AppEmptyState(
                                 title = tr("Nada coincide", "Nothing matches", "Nada corresponde"),
                                 body = tr("Prueba con otra búsqueda o quita los filtros.", "Try another search or clear the filters.", "Tente outra busca ou limpe os filtros."),
-                                modifier = Modifier.testTag("list_empty")
+                                modifier = Modifier.testTag("list_empty"),
+                                illustration = R.drawable.ill_empty_search
                             )
                             AppSecondaryCapsule(
                                 label = tr("Quitar filtros", "Clear filters", "Limpar filtros"),
@@ -501,7 +503,8 @@ private fun SaintsList(
                             "Try another search or clear the filters.",
                             "Tente outra busca ou limpe os filtros."
                         ),
-                        modifier = Modifier.testTag("list_empty")
+                        modifier = Modifier.testTag("list_empty"),
+                        illustration = R.drawable.ill_empty_search
                     )
                     AppSecondaryCapsule(
                         label = tr("Quitar filtros", "Clear filters", "Limpar filtros"),

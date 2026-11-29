@@ -1217,7 +1217,7 @@ object LumenKit : AppKit {
     }
 
     @Composable
-    override fun EmptyState(title: String, body: String?, icon: ImageVector?, modifier: Modifier) {
+    override fun EmptyState(title: String, body: String?, icon: ImageVector?, modifier: Modifier, illustration: Int?) {
         val design = LocalAppDesign.current
         val p = design.palette
         val styles = LocalAppTextStyles.current
@@ -1225,8 +1225,12 @@ object LumenKit : AppKit {
             modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter * 2, vertical = 40.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(Modifier.size(64.dp).lumenGlass(CircleShape), contentAlignment = Alignment.Center) {
-                Icon(icon ?: Icons.Outlined.Inbox, null, tint = p.textSecondary, modifier = Modifier.size(28.dp))
+            if (illustration != null) {
+                AppStateIllustration(illustration)
+            } else {
+                Box(Modifier.size(64.dp).lumenGlass(CircleShape), contentAlignment = Alignment.Center) {
+                    Icon(icon ?: Icons.Outlined.Inbox, null, tint = p.textSecondary, modifier = Modifier.size(28.dp))
+                }
             }
             Spacer(Modifier.height(16.dp))
             Text(title, style = styles.headline, color = p.textPrimary, textAlign = TextAlign.Center)

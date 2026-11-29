@@ -34,6 +34,14 @@ Base: CatholicGPT `464ab265`. Trabajo aislado en `t073`, rama `ext/T-073`.
 - Preparado un generador acotado de capturas del dock a 360/411 dp, 100/130 %, ES/EN/PT, ambos temas/tintes, y de los glifos reales a 24/48 dp.
 - Pendiente compilación conjunta final y revisión de las imágenes al 60 %.
 
-## Puntos 5–6
+## Punto 5 · Medallas
+
+- 18 VectorDrawable (9 por apariencia), en res/drawable y res/drawable-night. Se preservan los grupos, orden de pintado, geometría, colores y filetes de los SVG aprobados (148 paths contrastados estructuralmente).
+- AppEmptyState recibe illustration opcional. AppStateIllustration presenta el recurso a 96 dp, recortado y decorativo (contentDescription null). La resolución de recursos fuerza la configuración Día/Noche efectiva de la app, aunque difiera de la del teléfono.
+- Integración en búsquedas vacías de la app, Biblia, Catecismo, compendio, santos, devociones, oraciones/novenas y preguntas; diario vacío (con sus acciones) y fallo de conexión de Noticias. Se conservan textos y tags.
+- No existe una pantalla o estado vacío de favoritos en esta base; se incluye ill_empty_heart, sin inventar un destino. Se conserva la barra de desconexión aprobada sin el pulido opcional.
+- Diff limpio. Pendiente compilación conjunta y capturas (en especial Noche forzada con sistema Día).
+
+## Punto 6
 
 Pendientes, salvo el velo descrito en el punto 1. T-070 está aprobado y el punto 5 desbloqueado. Este informe se actualizará con cada punto.

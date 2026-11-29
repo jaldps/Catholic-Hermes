@@ -194,7 +194,8 @@ interface AppKit {
         title: String,
         body: String?,
         icon: ImageVector?,
-        modifier: Modifier
+        modifier: Modifier,
+        illustration: Int?
     )
 
     /** Short attention-drawing strip, e.g. today's liturgical colour. */

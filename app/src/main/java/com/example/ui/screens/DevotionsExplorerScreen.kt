@@ -42,6 +42,7 @@ import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.DevotionImageCredit
 import com.example.data.repository.DevotionImageCredits
 import com.example.ui.design.AppEmptyState
+import com.example.R
 import com.example.ui.design.AppFilterChips
 import com.example.ui.design.AppFilterMenu
 import com.example.ui.design.AppInlineTitle
@@ -193,7 +194,8 @@ internal fun DevotionsExplorerScreen(
                             "Tente outra busca ou limpe os filtros."
                         ),
                         icon = Icons.Outlined.Search,
-                        modifier = Modifier.testTag("list_empty")
+                        modifier = Modifier.testTag("list_empty"),
+                        illustration = R.drawable.ill_empty_search
                     )
                     AppSecondaryCapsule(
                         label = language.tr("Quitar filtros", "Clear filters", "Limpar filtros"),

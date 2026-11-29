@@ -1,5 +1,11 @@
 package com.example.ui.design
 
+import android.content.res.Configuration
+import androidx.compose.foundation.Image
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.heightIn
@@ -218,8 +224,37 @@ fun AppEmptyState(
     title: String,
     body: String? = null,
     icon: ImageVector? = null,
-    modifier: Modifier = Modifier
-) = appKit().EmptyState(title, body, icon, modifier)
+    modifier: Modifier = Modifier,
+    illustration: Int? = null
+) = appKit().EmptyState(title, body, icon, modifier, illustration)
+
+/** Decorative 96 dp medallion. Resolve drawable-night using the app's appearance,
+ * even when the device is set to the opposite appearance. */
+@Composable
+fun AppStateIllustration(illustration: Int, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val configuration = LocalConfiguration.current
+    val dark = LocalAppDesign.current.isDark
+    val themedConfiguration = remember(configuration, dark) {
+        Configuration(configuration).apply {
+            uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
+                (if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO)
+        }
+    }
+    val themedContext = remember(context, themedConfiguration) {
+        context.createConfigurationContext(themedConfiguration)
+    }
+    CompositionLocalProvider(
+        LocalContext provides themedContext,
+        LocalConfiguration provides themedConfiguration
+    ) {
+        Image(
+            painter = painterResource(illustration),
+            contentDescription = null,
+            modifier = modifier.size(96.dp).clipToBounds()
+        )
+    }
+}
 
 @Composable
 fun AppBanner(

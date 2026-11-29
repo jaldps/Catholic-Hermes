@@ -61,6 +61,7 @@ import com.example.data.repository.ParishScheduleText
 import com.example.ui.components.MenuPickerRow
 import com.example.ui.components.TextFormat
 import com.example.ui.design.AppEmptyState
+import com.example.R
 import com.example.ui.design.AppFilterChips
 import com.example.ui.design.AppGlassSurface
 import com.example.ui.design.AppImageCard
@@ -153,7 +154,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.newsItems(
                         "Check your connection and try again.",
                         "Verifique a ligação e tente de novo."
                     ),
-                    icon = Icons.Outlined.Newspaper
+                    icon = Icons.Outlined.Newspaper,
+                    illustration = R.drawable.ill_error_offline
                 )
                 AppSecondaryCapsule(
                     label = language.tr("Reintentar", "Try again", "Tentar de novo"),
