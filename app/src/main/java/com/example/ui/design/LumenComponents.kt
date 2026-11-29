@@ -650,13 +650,15 @@ private fun Catholic1Banner(
                     alpha = if (night) 0.5f else 1f, modifier = Modifier.fillMaxSize())
                 // Night: a navy veil from the left keeps the glow behind the Virgin, not behind the logotype.
                 if (night) Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color(0x8C0C2848), Color.Transparent))))
-                // A large bust (owner, 29-nov): her head starts just below the action row, so
-                // no button covers her face, and the wave cuts her at the shoulders.
+                // The Virgin large on every screen (owner, 29-nov, from a phone reference): her
+                // head from the top of the banner, the wave cutting her at the chest. The banner's
+                // buttons sit low on the right, over her mantle, so they never cover her face.
                 if (virgin != null) androidx.compose.foundation.Image(virgin, null,
                     contentScale = androidx.compose.ui.layout.ContentScale.Fit, alignment = Alignment.TopCenter,
                     colorFilter = if (night) androidx.compose.ui.graphics.ColorFilter.tint(Color(0xFFD9D9D9), androidx.compose.ui.graphics.BlendMode.Modulate) else null,
-                    modifier = Modifier.align(Alignment.TopEnd).offset(x = 4.dp, y = belowStatus + 46.dp)
-                        .size(width = 105.dp, height = 140.dp))
+                    modifier = Modifier.align(Alignment.TopEnd)
+                        .offset(x = 10.dp, y = if (contentTop == 0.dp) 4.dp else 0.dp)
+                        .size(width = 180.dp, height = 240.dp))
             }
             androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
                 // The gold line sits just inside the clipped edge, so no half of it bleeds onto the ivory.
@@ -679,8 +681,9 @@ private fun Catholic1Banner(
             }
             androidx.compose.runtime.CompositionLocalProvider(LocalOnBrandChrome provides true) {
                 Row(
-                    Modifier.align(Alignment.TopEnd)
-                        .padding(top = belowStatus + 4.dp, end = design.spacing.gutter - 6.dp),
+                    // Low on the right, just above the wave's deep side (owner's reference).
+                    Modifier.align(Alignment.BottomEnd)
+                        .padding(bottom = bannerHeight * 0.015f + 12.dp, end = design.spacing.gutter - 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     content = actions
