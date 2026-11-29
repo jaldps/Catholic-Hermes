@@ -2,7 +2,6 @@ package com.example
 
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.pressBack
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -55,7 +54,7 @@ class SaintsLandscapeL5Test {
         compose.onNodeWithTag("sheet_close").performClick()
         compose.onNodeWithTag("saint_row_most_holy_name_of_jesus").performClick()
         compose.onNodeWithTag("saint_detail").assertIsDisplayed()
-        compose.pressBack()
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.onNodeWithTag("saints_screen").assertIsDisplayed()
     }
 }

@@ -45,6 +45,8 @@ import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.DevotionImageCredit
 import com.example.data.repository.DevotionImageCredits
 import com.example.ui.design.AppEmptyState
+import com.example.ui.design.appIsTwoPane
+import com.example.ui.design.appIsLandscapePhone
 import com.example.R
 import com.example.ui.design.AppFilterChips
 import com.example.ui.design.AppFilterMenu
@@ -386,13 +388,14 @@ private fun DevotionPage(
     val p = design.palette
     LaunchedEffect(Unit) { nav.voice.prepare() }
     val artPath = LocalReaderArt.current
+    val hideContentImageInWide = appIsTwoPane() || appIsLandscapePhone()
     ReaderPage(
         title = title,
         eyebrow = eyebrow,
         meta = alias,
         pageTag = "devotion_detail_$id"
     ) {
-        if (artPath != null && !appIsTwoPane() && !appIsLandscapePhone()) item(key = "content_image") {
+        if (artPath != null && !hideContentImageInWide) item(key = "content_image") {
             androidx.compose.foundation.layout.Box(
                 Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
                     .clip(design.shapes.card).testTag("devotion_content_image_card")
