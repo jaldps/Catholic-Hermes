@@ -196,53 +196,47 @@ fun MyPathHub(
         }
         item(key = "today") {
             Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).testTag("my_path_today")) {
-                Box(Modifier.fillMaxWidth().testTag("my_path_today_highlight")) {
-                    AppCard(
-                        modifier = Modifier.fillMaxWidth().testTag("my_path_today_habits"),
+                AppCard(Modifier.fillMaxWidth(), featured = true) {
+                    AppListRow(
+                        title = tr("Hábitos", "Habits", "Hábitos"),
+                        subtitle = buildList {
+                            if (habits != null) {
+                                add(if (habits.pending == 0)
+                                    tr("Todo hecho. Gracias a Dios.", "All done. Thanks be to God.", "Tudo feito. Graças a Deus.")
+                                else tr(
+                                    "${habits.done} ${if (habits.done == 1) "hecho" else "hechos"} · ${habits.pending} ${if (habits.pending == 1) "pendiente" else "pendientes"}",
+                                    "${habits.done} done · ${habits.pending} to go",
+                                    "${habits.done} ${if (habits.done == 1) "feito" else "feitos"} · ${habits.pending} ${if (habits.pending == 1) "pendente" else "pendentes"}"
+                                ))
+                            }
+                            add(if (streak > 0) tr(
+                                if (streak == 1) "1 día seguido" else "$streak días seguidos",
+                                if (streak == 1) "1 day in a row" else "$streak days in a row",
+                                if (streak == 1) "1 dia seguido" else "$streak dias seguidos"
+                            ) else tr("Empieza hoy, a tu ritmo.", "Begin today, at your own pace.", "Comece hoje, no seu ritmo."))
+                        }.joinToString(" · "),
+                        leadingIcon = AppIcons.pair(AppIconSlot.HABITS).first,
                         onClick = { onOpenSection(MyPathSection.HABITS) },
-                        featured = true
-                    ) {
+                        modifier = Modifier.testTag("my_path_today_habits")
+                    )
+                    plansNow.forEach { now ->
                         AppListRow(
-                            title = tr("Hábitos", "Habits", "Hábitos"),
-                            subtitle = buildList {
-                                if (habits != null) {
-                                    add(if (habits.pending == 0)
-                                        tr("Todo hecho. Gracias a Dios.", "All done. Thanks be to God.", "Tudo feito. Graças a Deus.")
-                                    else tr(
-                                        "${habits.done} ${if (habits.done == 1) "hecho" else "hechos"} · ${habits.pending} ${if (habits.pending == 1) "pendiente" else "pendientes"}",
-                                        "${habits.done} done · ${habits.pending} to go",
-                                        "${habits.done} ${if (habits.done == 1) "feito" else "feitos"} · ${habits.pending} ${if (habits.pending == 1) "pendente" else "pendentes"}"
-                                    ))
-                                }
-                                add(if (streak > 0) tr(
-                                    if (streak == 1) "1 día seguido" else "$streak días seguidos",
-                                    if (streak == 1) "1 day in a row" else "$streak days in a row",
-                                    if (streak == 1) "1 dia seguido" else "$streak dias seguidos"
-                                ) else tr("Empieza hoy, a tu ritmo.", "Begin today, at your own pace.", "Comece hoje, no seu ritmo."))
-                            }.joinToString(" · "),
-                            leadingIcon = AppIcons.pair(AppIconSlot.HABITS).first,
-                            onClick = { onOpenSection(MyPathSection.HABITS) },
-                            modifier = Modifier.testTag("my_path_today_habits_card")
+                            title = now.plan.title.get(language),
+                            subtitle = tr("Día ${now.day} de ${now.plan.totalDays} · ${now.percent} %", "Day ${now.day} of ${now.plan.totalDays} · ${now.percent}%", "Dia ${now.day} de ${now.plan.totalDays} · ${now.percent} %"),
+                            leadingIcon = AppIcons.pair(AppIconSlot.PLANS).first,
+                            onClick = { onOpenPlan(now.plan.id) },
+                            modifier = Modifier.testTag("my_path_today_plan_${now.plan.id}")
                         )
-                        plansNow.forEach { now ->
-                            AppListRow(
-                                title = now.plan.title.get(language),
-                                subtitle = tr("Día ${now.day} de ${now.plan.totalDays} · ${now.percent} %", "Day ${now.day} of ${now.plan.totalDays} · ${now.percent}%", "Dia ${now.day} de ${now.plan.totalDays} · ${now.percent} %"),
-                                leadingIcon = AppIcons.pair(AppIconSlot.PLANS).first,
-                                onClick = { onOpenPlan(now.plan.id) },
-                                modifier = Modifier.testTag("my_path_today_plan_${now.plan.id}")
-                            )
-                        }
-                        novenasNow.take(2).forEach { now ->
-                            val pct = if (now.total == 0) 0 else now.prayed * 100 / now.total
-                            AppListRow(
-                                title = now.novena.title.get(language),
-                                subtitle = tr("Novena · día ${now.nextDay} de ${now.total} · $pct %", "Novena · day ${now.nextDay} of ${now.total} · $pct%", "Novena · dia ${now.nextDay} de ${now.total} · $pct %"),
-                                leadingIcon = AppIcons.pair(AppIconSlot.ROSARY).first,
-                                onClick = { onOpenNovena(now.novena.id) },
-                                modifier = Modifier.testTag("my_path_today_novena_${now.novena.id}")
-                            )
-                        }
+                    }
+                    novenasNow.take(2).forEach { now ->
+                        val pct = if (now.total == 0) 0 else now.prayed * 100 / now.total
+                        AppListRow(
+                            title = now.novena.title.get(language),
+                            subtitle = tr("Novena · día ${now.nextDay} de ${now.total} · $pct %", "Novena · day ${now.nextDay} of ${now.total} · $pct%", "Novena · dia ${now.nextDay} de ${now.total} · $pct %"),
+                            leadingIcon = AppIcons.pair(AppIconSlot.ROSARY).first,
+                            onClick = { onOpenNovena(now.novena.id) },
+                            modifier = Modifier.testTag("my_path_today_novena_${now.novena.id}")
+                        )
                     }
                 }
             }
