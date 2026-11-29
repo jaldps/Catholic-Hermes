@@ -30,6 +30,8 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipe
@@ -264,7 +266,7 @@ class FullAppScreenshotTest {
                 file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 println("WROTE ${file.absolutePath}")
                 bitmap.recycle()
-                if (scrollDp > 0 && destination in listOf(AppDestination.HOME, AppDestination.PRAYERS)) {
+                if (scrollDp > 0 && destination in listOf(AppDestination.HOME, AppDestination.PRAYERS, AppDestination.BIBLE, AppDestination.CATECHISM, AppDestination.PLANS)) {
                     compose.onRoot().performTouchInput {
                         val start = Offset(centerX, height * 0.72f)
                         swipe(start, Offset(start.x, start.y - scrollDp * 2f), durationMillis = 1000)
@@ -299,6 +301,53 @@ class FullAppScreenshotTest {
                             compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_section_diary"))
                             compose.onNodeWithTag("my_path_section_diary").performClick()
                             compose.waitForIdle()
+                        }
+                        // T-074: the Leer root and its readers (chapter, Mass, study, lesson), the Catechism reader, a plan.
+                        AppDestination.BIBLE -> {
+                            fun tr(es: String, en: String, pt: String) = when (language) { AppLanguage.ES -> es; AppLanguage.PT -> pt; else -> en }
+                            fun settle() { compose.waitForIdle(); Thread.sleep(1500); compose.waitForIdle() }
+                            fun back() { compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle() }
+                            fun swipeUp(dp: Int) {
+                                compose.onRoot().performTouchInput {
+                                    val start = Offset(centerX, height * 0.72f)
+                                    swipe(start, Offset(start.x, start.y - dp * 2f), durationMillis = 1000)
+                                }
+                                settle()
+                            }
+                            detail("root_end") { swipeUp(500); swipeUp(500); swipeUp(500); swipeUp(500); swipeUp(500); swipeUp(500) }
+                            detail("formation_links") { compose.onNodeWithTag("bible_book_directory").performScrollToNode(hasTestTag("bible_plans_entry")); settle() }
+                            detail("catechism_entry") { compose.onNodeWithTag("bible_catechism_entry").performClick(); settle() }
+                            back()
+                            compose.onNodeWithTag("bible_book_directory").performScrollToIndex(0); settle()
+                            detail("chapter") { compose.onNodeWithTag("bible_continue_reading").performClick(); settle() }
+                            detail("chapter_scroll") { swipeUp(300) }
+                            back()
+                            detail("mass") { compose.onNodeWithText(tr("Misa", "Mass", "Missa")).performClick(); settle() }
+                            detail("mass_scroll") { swipeUp(500) }
+                            detail("study") { compose.onNodeWithTag("daily_missal_screen").performScrollToIndex(0); settle(); compose.onNodeWithText(tr("Estudio", "Study", "Estudo")).performClick(); settle() }
+                            detail("lesson") {
+                                compose.onNodeWithTag("study_overview_page").performScrollToNode(hasTestTag("study_continue_button")); settle()
+                                compose.onNodeWithTag("study_continue_button").performClick(); settle()
+                            }
+                            detail("lesson_scroll") { swipeUp(500) }
+                        }
+                        AppDestination.CATECHISM -> {
+                            detail("reader") { compose.onNodeWithTag("catechism_part_0").performClick(); compose.waitForIdle(); Thread.sleep(1500) }
+                            detail("reader_scroll") {
+                                compose.onRoot().performTouchInput {
+                                    val start = Offset(centerX, height * 0.72f)
+                                    swipe(start, Offset(start.x, start.y - 800f), durationMillis = 1000)
+                                }
+                                compose.waitForIdle()
+                            }
+                        }
+                        AppDestination.PLANS -> {
+                            val firstPlan = androidx.compose.ui.test.SemanticsMatcher("first plan card") {
+                                it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.TestTag) { null }?.startsWith("plan_card_") == true
+                            }
+                            detail("plan") { compose.onAllNodes(firstPlan)[0].performClick(); compose.waitForIdle() }
+                            detail("plan_started") {
+                                if (compose.onAllNodesWithTag("plan_start").fetchSemanticsNodes().isNotEmpty()) compose.onNodeWithTag("plan_start").performClick(); compose.waitForIdle(); Thread.sleep(1500); compose.waitForIdle() }
                         }
                         AppDestination.SEARCH -> detail("empty") {
                             compose.onNodeWithTag("search_field").performTextInput("zzzzqxt073")

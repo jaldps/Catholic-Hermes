@@ -156,6 +156,10 @@ import com.example.ui.design.AppHideTabBar
 import com.example.ui.design.AppInlineTitle
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppLargeTitleHeader
+import com.example.ui.design.AppCard
+import com.example.ui.design.AppIcons
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.LocalPreferencesStore
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppMenuChip
@@ -179,6 +183,7 @@ import com.example.ui.design.rememberAssetBitmap
 import com.example.ui.design.rememberFirstAsset
 import com.example.ui.design.rememberHeroMeta
 import com.example.ui.design.softShadow
+import com.example.ui.design.appContentSurface
 import com.example.ui.design.AppChevron
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
@@ -209,6 +214,18 @@ internal const val BibleHeaderItems = 2
 
 /** Text inset of the reading column; a little wider than the 20dp gutter, as a book's margin. */
 private val ReadingInset = 24.dp
+
+/** Inner margin of the opaque reading sheet. */
+internal val SheetInset = 20.dp
+
+/**
+ * The full width of a reading sheet in the gutter: its text column held to the 60–75 character
+ * measure of the reading face (CATHOLIC1.md §3), never a fixed 640 dp. On a phone the screen is
+ * narrower than the measure and the sheet simply fills the gutter.
+ */
+@Composable
+internal fun readingSheetWidth(): Dp =
+    com.example.ui.design.appReadingMeasure() + SheetInset * 2 + LocalAppDesign.current.spacing.gutter * 2
 
 /** Spanish and Portuguese cite 3,16; English 3:16. */
 internal fun citationOf(bookName: String, chapter: Int, verse: Int, language: AppLanguage): String =
@@ -462,10 +479,14 @@ fun BibleScreen(
     }
 
 
+    val plansStore = LocalPreferencesStore.current
+    val plansState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    var returnToPlans by rememberSaveable { mutableStateOf(false) }
     val selectedBook = selectedBookId?.let { id -> BibleData.catholicCanonBooks.firstOrNull { it.id == id } }
 
     val openBook: (BibleBook, Int, Int?, Int?) -> Unit = { book, chapter, focus, scroll ->
         studyResumeLesson = null
+        returnToPlans = false
         trail = ""
         selectedBookId = book.id
         selectedChapterNumber = chapter.coerceAtLeast(1)
@@ -475,7 +496,7 @@ fun BibleScreen(
         selectedMainTab = 0
     }
 
-    val title = currentLanguage.pick("Sagrada Biblia", "Holy Bible", "Bíblia Sagrada")
+    val title = currentLanguage.pick("Leer", "Read", "Ler")
     val header: LazyListScope.() -> Unit = {
         item(key = "bible_title") {
             AppDetailHeader(title = title, assetPath = "heroes/lumen/bible.jpg", root = true, titleTag = "bible_title") {
@@ -527,11 +548,39 @@ fun BibleScreen(
             }
         }
     }
+    // A new page (reader, chapter, segment) opens with the banner whole: the scaffold's compact bar
+    // follows accumulated scroll, so it is reset to this page's top, as the Catechism does.
+    val pageDispatcher = remember { androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher() }
+    val noScroll = remember { object : NestedScrollConnection {} }
+    LaunchedEffect(selectedMainTab, selectedBookId, selectedChapterNumber) {
+        pageDispatcher.dispatchPostScroll(consumed = Offset(0f, 1_000_000f), available = Offset.Zero, source = NestedScrollSource.UserInput)
+    }
     CompositionLocalProvider(LocalBibleEditionLabel provides editionLabel, LocalOpenBibleChooser provides openChooser) {
     ReadingTypography(settings) {
-        Box(modifier.fillMaxSize().testTag("bible_screen")) {
+        Box(modifier.fillMaxSize().nestedScroll(noScroll, pageDispatcher).testTag("bible_screen")) {
             val book = selectedBook
             when {
+                selectedMainTab == 4 && plansStore != null -> {
+                    AppBackHandler { selectedMainTab = 0 }
+                    plansState.SaveableStateProvider("bible_plans") {
+                        ReadingPlansRoute(
+                            store = plansStore, repository = repository, language = currentLanguage,
+                            onOpenBible = { id, chapter, verse ->
+                                BibleData.catholicCanonBooks.firstOrNull { it.id == id }?.let {
+                                    openBook(it, chapter, verse, null)
+                                    returnToPlans = true
+                                }
+                            },
+                            onOpenCatechism = { paragraph -> onOpenCatechism?.invoke(paragraph) }
+                        )
+                    }
+                }
+
+                selectedMainTab == 5 -> {
+                    AppBackHandler { selectedMainTab = 0 }
+                    CatechismScreen(repository, currentLanguage)
+                }
+
                 selectedMainTab == 2 -> VersionsView(
                     catalog = repository.bibleEditions,
                     currentLanguage = currentLanguage,
@@ -589,6 +638,10 @@ fun BibleScreen(
                         } else if (studyResumeLesson != null) {
                             selectedBookId = null
                             selectedMainTab = 3
+                        } else if (returnToPlans) {
+                            returnToPlans = false
+                            selectedBookId = null
+                            selectedMainTab = 4
                         } else if (onExitContext != null) {
                             onExitContext()
                         } else {
@@ -657,6 +710,11 @@ fun BibleScreen(
                             selectedFilter = selectedFilter,
                             onFilterChange = { selectedFilter = it },
                             contentPadding = listBottom,
+                            onOpenMass = { selectedMainTab = 1 },
+                            massSubtitle = dailyContent?.takeIf { it.date == currentDate && it.language == currentLanguage }?.reading
+                                ?.let { r -> r.feastTitle.get(currentLanguage).ifBlank { r.liturgicalSeason.get(currentLanguage) } }?.ifBlank { null },
+                            onOpenCatechism = { selectedMainTab = 5 },
+                            onOpenPlans = if (plansStore != null) ({ selectedMainTab = 4 }) else null,
                             onOpenBook = openBook,
                             onListen = { b, chapter, verse ->
                                 openBook(b, chapter, null, verse)
@@ -683,6 +741,10 @@ private fun BookDirectory(
     selectedFilter: Int,
     onFilterChange: (Int) -> Unit,
     contentPadding: PaddingValues,
+    onOpenMass: () -> Unit,
+    massSubtitle: String?,
+    onOpenCatechism: () -> Unit,
+    onOpenPlans: (() -> Unit)?,
     onOpenBook: (BibleBook, Int, Int?, Int?) -> Unit,
     onListen: (BibleBook, Int, Int?) -> Unit
 ) {
@@ -743,7 +805,10 @@ private fun BookDirectory(
     val versesLoading = matches.loading && query.length >= MinSearchLength
     val moreMatches = matches.data.orEmpty().size > searchLimit
 
-    val chaptersLabel: (Int) -> String = { n -> currentLanguage.pick("$n capítulos", "$n chapters", "$n capítulos") }
+    val chaptersLabel: (Int) -> String = { n ->
+        if (n == 1) currentLanguage.pick("1 capítulo", "1 chapter", "1 capítulo")
+        else currentLanguage.pick("$n capítulos", "$n chapters", "$n capítulos")
+    }
     val deuteroLabel = currentLanguage.pick("Deuterocanónico", "Deuterocanonical", "Deuterocanônico")
 
     LazyColumn(Modifier.fillMaxSize().testTag("bible_book_directory"), contentPadding = contentPadding) {
@@ -760,7 +825,19 @@ private fun BookDirectory(
                     onOpen = { b, ch -> onOpenBook(b, ch, null, if (resume != null) resumeVerse else null) },
                     onListen = { b, ch -> onListen(b, ch, if (resume != null) resumeVerse else null) }
                 )
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(16.dp))
+            }
+            item(key = "bible_mass_entry") {
+                AppListGroup {
+                    AppListRow(
+                        title = currentLanguage.pick("Lecturas de la Misa", "Mass readings", "Leituras da Missa"),
+                        subtitle = massSubtitle,
+                        leadingIcon = AppIcons.pair(AppIconSlot.PILGRIMAGE).first,
+                        onClick = onOpenMass,
+                        modifier = Modifier.testTag("bible_mass_entry")
+                    )
+                }
+                Spacer(Modifier.height(16.dp))
             }
         }
 
@@ -794,7 +871,7 @@ private fun BookDirectory(
             }
         }
 
-        // Section row: what the list is, and the canon it shows.
+        // The canon filter already identifies the directory.
         item(key = "bible_books_row") {
             val canonOptions = listOf(
                 currentLanguage.pick("Todos los libros", "All books", "Todos os livros"),
@@ -803,7 +880,6 @@ private fun BookDirectory(
                 currentLanguage.pick("Deuterocanónicos", "Deuterocanon", "Deuterocanônicos")
             )
             val selectedCanon = canonOptions.getOrElse(selectedFilter) { canonOptions.first() }
-            val booksTitle = currentLanguage.pick("Libros", "Books", "Livros")
             val canonChip: @Composable () -> Unit = {
                 AppMenuChip(
                     label = selectedCanon,
@@ -822,25 +898,7 @@ private fun BookDirectory(
                     tag = "bible_canon_filter"
                 )
             }
-            if (com.example.ui.design.appLargeText()) {
-                // Large text: the filter drops under the heading instead of squeezing «Libros» into a sliver.
-                Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 28.dp, bottom = 10.dp)) {
-                    Text(booksTitle, style = styles.title3, color = p.textPrimary, modifier = Modifier.semantics { heading() })
-                    Spacer(Modifier.height(8.dp))
-                    canonChip()
-                }
-            } else Row(
-                Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 28.dp, bottom = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    booksTitle,
-                    style = styles.title3,
-                    color = p.textPrimary,
-                    modifier = Modifier.weight(1f).semantics { heading() }
-                )
-                canonChip()
-            }
+            Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter, vertical = 12.dp)) { canonChip() }
         }
 
         if (counts.loading || counts.failed || (matches.failed && query.length >= MinSearchLength)) {
@@ -898,7 +956,7 @@ private fun BookDirectory(
                         Text(
                             if (testament == Testament.OLD) currentLanguage.pick("Antiguo Testamento", "Old Testament", "Antigo Testamento")
                             else currentLanguage.pick("Nuevo Testamento", "New Testament", "Novo Testamento"),
-                            style = styles.title2,
+                            style = styles.title3,
                             color = p.textPrimary,
                             modifier = Modifier.weight(1f).semantics { heading() }
                         )
@@ -921,6 +979,17 @@ private fun BookDirectory(
                     bookRow(inCategory)
                 }
                 item(key = "testament_gap_${testament.name}") { Spacer(Modifier.height(20.dp)) }
+            }
+        }
+
+        if (!searching) item(key = "bible_formation_links") {
+            AppListGroup {
+                AppListRow(currentLanguage.pick("Catecismo", "Catechism", "Catecismo"),
+                    leadingIcon = AppIcons.pair(AppIconSlot.CATECHISM).first, onClick = onOpenCatechism,
+                    modifier = Modifier.testTag("bible_catechism_entry"))
+                if (onOpenPlans != null) AppListRow(currentLanguage.pick("Planes de lectura", "Reading plans", "Planos de leitura"),
+                    leadingIcon = AppIcons.pair(AppIconSlot.PLANS).first, onClick = onOpenPlans,
+                    modifier = Modifier.testTag("bible_plans_entry"))
             }
         }
 
@@ -1033,104 +1102,44 @@ private fun ContinueReadingCard(
     val p = design.palette
     val art = rememberFirstAsset("heroes/lumen/john.jpg", "heroes/lumen/bible.jpg", "heroes/church_window_light.jpg")
     val bitmap = rememberAssetBitmap(art, 900)
-    val meta = rememberHeroMeta(art)
-    val shape = design.shapes.card
     val title = if (firstRun) {
         currentLanguage.pick("Evangelio según San Juan", "The Gospel of John", "Evangelho segundo São João")
     } else "${book.shortName(currentLanguage)} $chapter"
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = design.spacing.gutter)
-            .heightIn(min = 196.dp)
-            .lumenPress({ onOpen(book, chapter) }, 0.98f)
-            .softShadow(shape, p.shadow)
-            .clip(shape)
-            .background(p.raised)
-            .testTag("bible_continue_reading")
+    AppCard(
+        modifier = Modifier.padding(horizontal = design.spacing.gutter).testTag("bible_continue_reading"),
+        onClick = { onOpen(book, chapter) },
+        featured = true
     ) {
         if (bitmap != null) {
-            Image(
-                bitmap = bitmap,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                alignment = meta.alignment,
-                colorFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0.86f) }),
-                modifier = Modifier.matchParentSize().testTag("bible_hero_photo")
-            )
-        }
-        Box(
-            Modifier.matchParentSize().background(
-                Brush.verticalGradient(
-                    0f to Color.Black.copy(alpha = 0.05f),
-                    0.38f to Color.Transparent,
-                    1f to Color.Black.copy(alpha = if (design.isDark) 0.74f else 0.66f)
-                )
-            )
-        )
-        val configuration = LocalConfiguration.current
-        val stacked = configuration.screenWidthDp < 360 || styles.subhead.fontSize.value * LocalDensity.current.fontScale > 22f
-        val readingDetails: @Composable (Modifier) -> Unit = { detailsModifier ->
-            Column(detailsModifier) {
-                Text(
-                    if (firstRun) currentLanguage.pick("Empieza aquí", "Start here", "Comece aqui")
-                    else currentLanguage.pick("Seguir leyendo", "Continue reading", "Continuar a ler"),
-                    style = styles.caption,
-                    color = Color.White.copy(alpha = 0.86f)
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(title, style = styles.title2, color = Color.White, modifier = Modifier.testTag("bible_continue_title"))
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    if (firstRun) currentLanguage.pick("Toca para leer · Juan 1", "Tap to read · John 1", "Toque para ler · João 1")
-                    else currentLanguage.pick(
-                        "Capítulo $chapter de $chapterCount",
-                        "Chapter $chapter of $chapterCount",
-                        "Capítulo $chapter de $chapterCount"
-                    ),
-                    style = styles.footnote,
-                    color = Color.White.copy(alpha = 0.86f)
-                )
-                if (!firstRun) {
-                    Spacer(Modifier.height(10.dp))
-                    AppProgressBar(
-                        progress = chapter.toFloat() / chapterCount.coerceAtLeast(1),
-                        modifier = Modifier.fillMaxWidth(0.62f),
-                        color = Color.White,
-                        track = Color.White.copy(alpha = 0.3f),
-                        height = 3.dp
-                    )
+            Box(Modifier.fillMaxWidth().height(112.dp).clip(design.shapes.thumbnail)) {
+                Image(bitmap, null, modifier = Modifier.matchParentSize().testTag("bible_hero_photo"),
+                    contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
+                Box(Modifier.align(Alignment.BottomEnd).padding(8.dp).size(48.dp)
+                    .lumenPress({ onListen(book, chapter) }, shape = CircleShape)
+                    .semantics {
+                        contentDescription = currentLanguage.pick("Escuchar el capítulo", "Listen to the chapter", "Ouvir o capítulo")
+                    }.testTag("bible_continue_listen").background(p.brand, CircleShape),
+                    contentAlignment = Alignment.Center) {
+                    Icon(Icons.Filled.PlayArrow, null, tint = p.onBrand, modifier = Modifier.size(24.dp))
                 }
             }
+            Spacer(Modifier.height(12.dp))
         }
-        val listenControl: @Composable () -> Unit = {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                AppGlassIconButton(
-                    icon = Icons.Filled.PlayArrow,
-                    contentDescription = currentLanguage.pick("Escuchar el capítulo", "Listen to the chapter", "Ouvir o capítulo"),
-                    onClick = { onListen(book, chapter) },
-                    onImage = true,
-                    tag = "bible_continue_listen"
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(currentLanguage.pick("Escuchar", "Listen", "Ouvir"), style = styles.footnote, color = Color.White)
-            }
+        Text(
+            if (firstRun) currentLanguage.pick("Empieza aquí", "Start here", "Comece aqui")
+            else currentLanguage.pick("Continuar la lectura", "Continue reading", "Continuar a leitura"),
+            style = styles.footnote, color = p.textSecondary
+        )
+        Text(title, style = styles.title2, color = p.textPrimary, modifier = Modifier.testTag("bible_continue_title"))
+        Text(currentLanguage.pick("Capítulo $chapter de $chapterCount", "Chapter $chapter of $chapterCount", "Capítulo $chapter de $chapterCount"),
+            style = styles.footnote, color = p.textSecondary)
+        if (bitmap == null) {
+            AppSecondaryCapsule(currentLanguage.pick("Escuchar el capítulo", "Listen to the chapter", "Ouvir o capítulo"),
+                { onListen(book, chapter) }, icon = Icons.Filled.PlayArrow, tag = "bible_continue_listen")
         }
-        if (stacked) {
-            Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(18.dp)) {
-                readingDetails(Modifier.fillMaxWidth())
-                Spacer(Modifier.height(12.dp))
-                listenControl()
-            }
-        } else {
-            Row(
-                Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 18.dp, end = 14.dp, bottom = 16.dp),
-                verticalAlignment = Alignment.Bottom
-            ) {
-                readingDetails(Modifier.weight(1f))
-                Spacer(Modifier.width(12.dp))
-                listenControl()
-            }
+        if (!firstRun) {
+            Spacer(Modifier.height(10.dp))
+            AppProgressBar(chapter.toFloat() / chapterCount.coerceAtLeast(1), color = p.accent, track = p.separator, height = 3.dp)
         }
     }
 }
@@ -1233,6 +1242,8 @@ private fun ReaderHost(
                 onChooseChapter = { showChapters = true },
                 onOpenText = { showText = true },
                 onVerseClick = { if (landscape) onStudyVerse(it.number) else verseForSheet = it },
+                // Portrait carries the common detail banner; the landscape study keeps its compact column.
+                showHeader = !landscape,
                 modifier = m
             )
         }
@@ -1317,6 +1328,7 @@ private fun ChapterReader(
     onChooseChapter: () -> Unit,
     onOpenText: () -> Unit,
     onVerseClick: (BibleVerse) -> Unit,
+    showHeader: Boolean = true,
     modifier: Modifier = Modifier
 ) {
     val design = LocalAppDesign.current
@@ -1325,6 +1337,8 @@ private fun ChapterReader(
     val context = LocalContext.current
     val density = LocalDensity.current
     val listState = rememberLazyListState()
+    // The reading sheet: at most 60–75 characters of the reading face per line (CATHOLIC1.md §3).
+    val sheetWidth = readingSheetWidth()
     val top = appScreenInsets().calculateTopPadding()
     val bottomInset = appDockInset()
     var readerBarHeight by remember { mutableStateOf(bottomInset + 88.dp) }
@@ -1386,13 +1400,19 @@ private fun ChapterReader(
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize().testTag("bible_reader"),
-            contentPadding = PaddingValues(top = top + 4.dp, bottom = readerBarHeight + 32.dp),
+            contentPadding = PaddingValues(top = if (showHeader) 0.dp else top + 4.dp, bottom = readerBarHeight + 32.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             item(key = "opening") {
                 val edition = LocalBibleEditionLabel.current
                 val openChooser = LocalOpenBibleChooser.current
-                Row(Modifier.padding(horizontal = ReadingInset), verticalAlignment = Alignment.CenterVertically) {
+                if (showHeader) {
+                    AppDetailHeader(
+                        title = "${book.shortName(currentLanguage)} $chapterNumber",
+                        titleTag = "bible_reader_title"
+                    )
+                }
+                Row(Modifier.widthIn(max = sheetWidth).fillMaxWidth().padding(horizontal = ReadingInset), verticalAlignment = Alignment.CenterVertically) {
                     Text(
                         edition, style = styles.footnote, color = p.textSecondary,
                         // The touch target is the whole 48 dp band: click and tag come before the sizing that centres the text.
@@ -1403,7 +1423,7 @@ private fun ChapterReader(
                     )
                     Icon(Icons.Outlined.KeyboardArrowDown, contentDescription = null, tint = p.textSecondary, modifier = Modifier.size(18.dp))
                 }
-                ChapterOpening(book, chapterNumber, chapterCount, currentLanguage)
+                ChapterOpening(book, chapterNumber, chapterCount, currentLanguage, titled = !showHeader, maxWidth = sheetWidth)
             }
             if (verses.isEmpty()) {
                 item(key = "empty") {
@@ -1429,6 +1449,8 @@ private fun ChapterReader(
                 itemsIndexed(verses, key = { _, v -> v.number }) { index, verse ->
                     ReaderVerse(
                         verse = verse,
+                        position = positionOf(index, verses.size),
+                        sheetWidth = sheetWidth,
                         text = verse.text.get(currentLanguage),
                         marked = verse.number == focusVerse || verse.number == selectedVerse,
                         reading = index == playingIndex,
@@ -1494,24 +1516,34 @@ private fun ChapterReader(
 
 /** The head of a chapter: book, chapter, and on the first chapter what the book is. */
 @Composable
-private fun ChapterOpening(book: BibleBook, chapterNumber: Int, chapterCount: Int, currentLanguage: AppLanguage) {
+private fun ChapterOpening(
+    book: BibleBook,
+    chapterNumber: Int,
+    chapterCount: Int,
+    currentLanguage: AppLanguage,
+    /** False under the common banner, which already carries the title. */
+    titled: Boolean = true,
+    maxWidth: Dp = Dp.Unspecified
+) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
     Column(
-        Modifier.widthIn(max = design.spacing.readingMaxWidth).fillMaxWidth()
-            .padding(horizontal = ReadingInset).padding(top = 12.dp, bottom = 22.dp)
+        Modifier.widthIn(max = maxWidth).fillMaxWidth()
+            .padding(horizontal = ReadingInset).padding(top = if (titled) 12.dp else 4.dp, bottom = if (titled) 22.dp else 16.dp)
     ) {
-        Text(book.name.get(currentLanguage), style = styles.eyebrow, color = p.textSecondary)
-        Spacer(Modifier.height(2.dp))
-        Text(
-            currentLanguage.pick("Capítulo $chapterNumber", "Chapter $chapterNumber", "Capítulo $chapterNumber"),
-            style = styles.title1,
-            color = p.textPrimary,
-            modifier = Modifier.semantics { heading() }
-        )
+        if (titled) {
+            Text(book.name.get(currentLanguage), style = styles.eyebrow, color = p.textSecondary)
+            Spacer(Modifier.height(2.dp))
+            Text(
+                currentLanguage.pick("Capítulo $chapterNumber", "Chapter $chapterNumber", "Capítulo $chapterNumber"),
+                style = styles.title1,
+                color = p.textPrimary,
+                modifier = Modifier.semantics { heading() }
+            )
+        }
         if (chapterNumber == 1) {
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(if (titled) 12.dp else 4.dp))
             Text(book.summary.get(currentLanguage), style = styles.callout, color = p.textSecondary)
             if (book.isDeuterocanonical) {
                 Spacer(Modifier.height(12.dp))
@@ -1528,7 +1560,7 @@ private fun DeuteroNote(currentLanguage: AppLanguage) {
     val styles = LocalAppTextStyles.current
     Column {
         Box(
-            Modifier.lumenGlass(RoundedCornerShape(percent = 50), lifted = false)
+            Modifier.background(p.sunken, RoundedCornerShape(percent = 50))
                 .padding(horizontal = 10.dp, vertical = 3.dp)
         ) {
             Text(
@@ -1557,6 +1589,8 @@ private fun DeuteroNote(currentLanguage: AppLanguage) {
 @Composable
 private fun ReaderVerse(
     verse: BibleVerse,
+    position: GroupPosition,
+    sheetWidth: Dp,
     text: String,
     marked: Boolean,
     reading: Boolean,
@@ -1578,7 +1612,7 @@ private fun ReaderVerse(
                     fontWeight = FontWeight.SemiBold,
                     fontFamily = FontFamily.Default,
                     letterSpacing = 0.sp,
-                    color = p.textSecondary
+                    color = p.accent
                 )
             ) { append(verse.number.toString()) }
             append(" ")
@@ -1591,11 +1625,19 @@ private fun ReaderVerse(
         else -> Color.Transparent
     }
     val hasGloss = verse.commentary != null
+    // One opaque reading sheet across the chapter: each verse is a slice of it.
+    val first = position == GroupPosition.First || position == GroupPosition.Single
+    val last = position == GroupPosition.Last || position == GroupPosition.Single
     Box(
         Modifier
-            .widthIn(max = design.spacing.readingMaxWidth)
+            .widthIn(max = sheetWidth)
+            .groupedItem(position)
+            .padding(horizontal = SheetInset - 10.dp)
+            .padding(top = if (first) 18.dp else 0.dp, bottom = if (last) 18.dp else 0.dp)
+    ) {
+    Box(
+        Modifier
             .fillMaxWidth()
-            .padding(horizontal = ReadingInset - 10.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(wash)
             .clickable(
@@ -1618,6 +1660,7 @@ private fun ReaderVerse(
                 size = 5.dp
             )
         }
+    }
     }
 }
 
@@ -1716,7 +1759,7 @@ private fun ReaderBar(
                             stateDescription = currentLanguage.pick("Progreso en el libro", "Progress through the book", "Progresso no livro")
                         }
                         .testTag("bible_reader_progress"),
-                    color = p.textPrimary.copy(alpha = 0.72f),
+                    color = p.accent,
                     track = p.separator,
                     height = 3.dp
                 )
@@ -1769,9 +1812,10 @@ private fun ReaderBar(
             ) { tint -> Icon(Icons.AutoMirrored.Outlined.ArrowForwardIos, null, tint = tint, modifier = Modifier.size(18.dp)) }
         }
         }
+        // Opaque, like the sheet it floats over; the soft lift of §4 (no shadow at night).
         val surface = Modifier.fillMaxWidth()
-            .lumenGlass(barShape, strong = true)
-            .background(p.glassStrong.copy(alpha = (p.glassStrong.alpha + 0.12f).coerceAtMost(1f)), barShape)
+            .softShadow(barShape, p.shadow, blur = 16.dp, offsetY = 4.dp)
+            .appContentSurface(barShape)
             .padding(horizontal = 6.dp)
         if (stacked) {
             Column(surface.padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -1883,7 +1927,7 @@ private fun ChapterSheet(
                                     .weight(1f)
                                     .aspectRatio(1f)
                                     .then(
-                                        if (current) Modifier.clip(CircleShape).background(p.action)
+                                        if (current) Modifier.clip(CircleShape).background(p.brand)
                                         else Modifier.lumenGlass(CircleShape, lifted = false)
                                     )
                                     .clip(CircleShape)
@@ -1898,7 +1942,7 @@ private fun ChapterSheet(
                                 Text(
                                     "$n",
                                     style = styles.subhead.copy(fontWeight = if (current) FontWeight.SemiBold else FontWeight.Medium),
-                                    color = if (current) p.onAction else p.textPrimary
+                                    color = if (current) p.onBrand else p.textPrimary
                                 )
                             }
                         }
@@ -2000,7 +2044,7 @@ private fun TextSettingsSheet(
                 val tile = RoundedCornerShape(20.dp)
                 Column(
                     Modifier.weight(1f).height(88.dp)
-                        .then(if (selectedChoice) Modifier.clip(tile).background(p.action) else Modifier.lumenGlass(tile, lifted = false))
+                        .then(if (selectedChoice) Modifier.clip(tile).background(p.brand) else Modifier.lumenGlass(tile, lifted = false))
                         .clip(tile)
                         .clickable(role = Role.RadioButton) { onChange(settings.copy(font = choice)) }
                         .semantics { selected = selectedChoice }
@@ -2008,12 +2052,12 @@ private fun TextSettingsSheet(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    Text("Aa", style = styles.title1.copy(fontFamily = family), color = if (selectedChoice) p.onAction else p.textPrimary)
+                    Text("Aa", style = styles.title1.copy(fontFamily = family), color = if (selectedChoice) p.onBrand else p.textPrimary)
                     Spacer(Modifier.height(2.dp))
                     Text(
                         choice.label(currentLanguage),
                         style = styles.caption,
-                        color = if (selectedChoice) p.onAction else p.textSecondary,
+                        color = if (selectedChoice) p.onBrand else p.textSecondary,
                         maxLines = 1
                     )
                 }
@@ -2130,7 +2174,9 @@ internal fun DailyMissalView(
     val listening = speech.isPlaying(owner)
     val playingLesson = if (speech.owner == owner) speech.index else null
     val seasonColor = lumenLiturgicalColor(reading.liturgicalSeason.get(AppLanguage.EN), reading.liturgicalColorHex)
-    val rubric = SpanStyle(color = seasonColor, fontWeight = FontWeight.SemiBold)
+    // The liturgical colour stays on the season dot; the rubric (℟) takes the accent, as every reader's numbers do.
+    val rubric = SpanStyle(color = p.accent, fontWeight = FontWeight.SemiBold)
+    val sheetWidth = readingSheetWidth()
 
     // Item indices are fixed so the jump chips can scroll to a lesson.
     val lessonsStart = BibleHeaderItems + 2
@@ -2191,8 +2237,9 @@ internal fun DailyMissalView(
             Column(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 8.dp)) {
                 if (lessons.isNotEmpty() && !loadingVatican) {
                     if (speech.available) {
+                        // The view's one gold action (CATHOLIC1.md §1.2): listening to the readings.
                         Box(Modifier.padding(horizontal = design.spacing.gutter)) {
-                            AppSecondaryCapsule(
+                            AppPrimaryCapsule(
                                 label = if (listening) currentLanguage.pick("Pausar", "Pause", "Pausar")
                                 else currentLanguage.pick("Escuchar las lecturas", "Listen to the readings", "Ouvir as leituras"),
                                 onClick = {
@@ -2205,6 +2252,7 @@ internal fun DailyMissalView(
                                     )
                                 },
                                 icon = if (listening) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                                fillWidth = false,
                                 tag = "missal_listen_button"
                             )
                         }
@@ -2253,8 +2301,9 @@ internal fun DailyMissalView(
                         shortLabel = shortLabels[i],
                         lesson = lesson,
                         rubric = rubric,
-                        accent = seasonColor,
-                        beingRead = playingLesson == i
+                        accent = p.accent,
+                        beingRead = playingLesson == i,
+                        sheetWidth = sheetWidth
                     )
                 }
             }
@@ -2267,8 +2316,9 @@ internal fun DailyMissalView(
                         shortLabel = lesson.label,
                         lesson = lesson,
                         rubric = rubric,
-                        accent = seasonColor,
-                        beingRead = false
+                        accent = p.accent,
+                        beingRead = false,
+                        sheetWidth = sheetWidth
                     )
                 }
             }
@@ -2281,11 +2331,10 @@ internal fun DailyMissalView(
                     style = styles.eyebrow, color = p.textSecondary,
                     modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp, vertical = 8.dp)
                 )
-                AppGlassSurface(
-                    Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter),
-                    contentPadding = PaddingValues(20.dp)
-                ) {
-                    Text(reading.homilyReflection.get(currentLanguage), style = styles.reading, color = p.textPrimary)
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                    AppCard(Modifier.widthIn(max = sheetWidth).padding(horizontal = design.spacing.gutter)) {
+                        Text(reading.homilyReflection.get(currentLanguage), style = styles.reading, color = p.textPrimary)
+                    }
                 }
             }
         }
@@ -2327,53 +2376,39 @@ private fun TodayMassCard(reading: DailyMassReading, currentLanguage: AppLanguag
     val art = rememberFirstAsset("heroes/lumen/mass.jpg", "heroes/cathedral_dome.jpg")
     val bitmap = rememberAssetBitmap(art, 1080)
     val meta = rememberHeroMeta(art)
-    AppGlassSurface(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).testTag("missal_today_card")) {
-        Column(Modifier.fillMaxWidth()) {
-            Box(Modifier.fillMaxWidth().height(156.dp).clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))) {
-                if (bitmap != null) {
-                    Image(
-                        bitmap = bitmap,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        alignment = meta.alignment,
-                        colorFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0.84f) }),
-                        modifier = Modifier.fillMaxSize()
-                    )
-                }
-                Box(
-                    Modifier.fillMaxSize().background(
-                        Brush.verticalGradient(
-                            0f to Color.Transparent,
-                            0.5f to Color.Transparent,
-                            1f to p.groupedSurface
-                        )
-                    )
-                )
-            }
-            Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 4.dp, bottom = 20.dp)) {
-                Text(reading.dateDisplay, style = styles.eyebrow, color = p.textSecondary)
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    currentLanguage.pick("Misa de hoy", "Today's Mass", "Missa de hoje"),
-                    style = styles.title1, color = p.textPrimary,
-                    modifier = Modifier.semantics { heading() }
-                )
-                Spacer(Modifier.height(12.dp))
-                Row(
-                    Modifier.lumenGlass(RoundedCornerShape(percent = 50), strong = true, lifted = false)
-                        .padding(horizontal = 12.dp, vertical = 6.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    AppSeasonDot(seasonColor, size = 9.dp)
-                    Spacer(Modifier.width(8.dp))
-                    Text(reading.liturgicalSeason.get(currentLanguage), style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.textPrimary)
-                }
-                val feast = reading.feastTitle.get(currentLanguage)
-                if (feast.isNotBlank()) {
-                    Spacer(Modifier.height(10.dp))
-                    Text(feast, style = styles.subhead, color = p.textSecondary)
-                }
-            }
+    // A plain card: the Last Supper is content, framed and clipped inside it (CATHOLIC1.md §1.4).
+    AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("missal_today_card")) {
+        if (bitmap != null) {
+            Image(
+                bitmap = bitmap,
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                alignment = meta.alignment,
+                modifier = Modifier.fillMaxWidth().height(136.dp).clip(design.shapes.thumbnail)
+            )
+            Spacer(Modifier.height(14.dp))
+        }
+        Text(reading.dateDisplay, style = styles.footnote, color = p.textSecondary)
+        Spacer(Modifier.height(2.dp))
+        Text(
+            currentLanguage.pick("Misa de hoy", "Today's Mass", "Missa de hoje"),
+            style = styles.title2, color = p.textPrimary,
+            modifier = Modifier.semantics { heading() }
+        )
+        Spacer(Modifier.height(10.dp))
+        Row(
+            Modifier.background(p.sunken, RoundedCornerShape(percent = 50))
+                .padding(horizontal = 12.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            AppSeasonDot(seasonColor, size = 9.dp)
+            Spacer(Modifier.width(8.dp))
+            Text(reading.liturgicalSeason.get(currentLanguage), style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.textPrimary)
+        }
+        val feast = reading.feastTitle.get(currentLanguage)
+        if (feast.isNotBlank()) {
+            Spacer(Modifier.height(10.dp))
+            Text(feast, style = styles.subhead, color = p.textSecondary)
         }
     }
 }
@@ -2385,20 +2420,20 @@ private fun MissalLesson(
     lesson: MassLesson,
     rubric: SpanStyle,
     accent: Color,
-    beingRead: Boolean
+    beingRead: Boolean,
+    sheetWidth: Dp
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
-    Box(Modifier.fillMaxWidth().padding(top = 32.dp), contentAlignment = Alignment.TopCenter) {
-        Column(
-            Modifier.widthIn(max = design.spacing.readingMaxWidth).fillMaxWidth().padding(horizontal = ReadingInset)
-        ) {
-            Text(shortLabel, style = styles.eyebrow, color = p.textSecondary)
+    // Each lesson on its own opaque reading sheet, held to the reading measure.
+    Box(Modifier.fillMaxWidth().padding(top = 16.dp), contentAlignment = Alignment.TopCenter) {
+        AppCard(Modifier.widthIn(max = sheetWidth).padding(horizontal = design.spacing.gutter)) {
+            Text(shortLabel, style = styles.footnote, color = p.textSecondary)
             Spacer(Modifier.height(2.dp))
             Text(
                 lesson.reference.ifBlank { lesson.label },
-                style = styles.title2, color = p.textPrimary,
+                style = styles.title3, color = p.textPrimary,
                 modifier = Modifier.semantics { heading() }
             )
             if (lesson.reference.isNotBlank() && !lesson.label.equals(shortLabel, ignoreCase = true)) {
@@ -2413,7 +2448,7 @@ private fun MissalLesson(
                         Spacer(Modifier.width(11.dp))
                     }
                     Text(
-                        // The psalm's refrain is printed with ℟ in the season's ink.
+                        // The psalm's refrain is printed with ℟ in the accent ink.
                         text = withLiturgicalSigla(lesson.text, rubric),
                         style = styles.reading,
                         color = p.textPrimary
@@ -2440,12 +2475,12 @@ private fun MissalSkeleton(currentLanguage: AppLanguage) {
         Modifier.fillMaxWidth().padding(horizontal = ReadingInset).padding(top = 28.dp).testTag("daily_missal_loading")
     ) {
         repeat(2) { block ->
-            Box(Modifier.fillMaxWidth(0.32f).height(12.dp).graphicsLayer { this.alpha = alpha }.clip(RoundedCornerShape(percent = 50)).background(p.separator))
+            Box(Modifier.fillMaxWidth(0.32f).height(12.dp).graphicsLayer { this.alpha = alpha }.clip(RoundedCornerShape(percent = 50)).background(p.sunken))
             Spacer(Modifier.height(10.dp))
-            Box(Modifier.fillMaxWidth(0.55f).height(20.dp).graphicsLayer { this.alpha = alpha }.clip(RoundedCornerShape(percent = 50)).background(p.separator))
+            Box(Modifier.fillMaxWidth(0.55f).height(20.dp).graphicsLayer { this.alpha = alpha }.clip(RoundedCornerShape(percent = 50)).background(p.sunken))
             Spacer(Modifier.height(16.dp))
             listOf(1f, 0.94f, 0.97f, 0.6f).forEach { w ->
-                Box(Modifier.fillMaxWidth(w).height(12.dp).graphicsLayer { this.alpha = alpha }.clip(RoundedCornerShape(percent = 50)).background(p.separator))
+                Box(Modifier.fillMaxWidth(w).height(12.dp).graphicsLayer { this.alpha = alpha }.clip(RoundedCornerShape(percent = 50)).background(p.sunken))
                 Spacer(Modifier.height(12.dp))
             }
             if (block == 0) Spacer(Modifier.height(20.dp))

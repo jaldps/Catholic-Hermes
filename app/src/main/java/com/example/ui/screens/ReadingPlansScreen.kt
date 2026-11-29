@@ -41,6 +41,14 @@ import com.example.data.repository.ReadingPlan
 import com.example.data.repository.ReadingPlanLinks
 import com.example.data.repository.ReadingPlansCatalog
 import com.example.ui.design.AppBackHandler
+import com.example.ui.design.AppIconSlot
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import com.example.ui.design.AppIcons
+import com.example.ui.design.AppProgressRing
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.example.ui.design.AppBanner
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppChip
@@ -222,18 +230,40 @@ fun ReadingPlansScreen(
                         AppEmptyState(tr("No se pudo abrir el contenido", "Content could not be opened", "Não foi possível abrir o conteúdo"))
                         AppSecondaryButton(tr("Reintentar", "Try again", "Tentar novamente"), { retry++ }, modifier = gutter.fillMaxWidth())
                     }
-                } else items(loaded, key = { it.id }) { plan ->
+                } else {
+                    // The plan under way is the view's one featured card, with the ring of §5.9.
+                    val current = loaded.firstOrNull { progress[it.id]?.started == true }
+                    items(loaded, key = { it.id }) { plan ->
                     val state = progress[plan.id]
-                    AppCard(onClick = { selectedId = plan.id }, modifier = Modifier.padding(horizontal = design.spacing.gutter).testTag("plan_card_${plan.id}")) {
-                        Text(plan.title.get(language), style = styles.headline, color = p.textPrimary, modifier = Modifier.semantics { heading() })
-                        Spacer(Modifier.height(6.dp))
-                        Text(plan.description.get(language), style = styles.body, color = p.textSecondary)
-                        Spacer(Modifier.height(10.dp))
-                        Text(progressLine(plan), style = styles.subhead, color = p.textPrimary, modifier = Modifier.testTag("plan_progress_${plan.id}"))
-                        if (state?.started == true) {
-                            Spacer(Modifier.height(8.dp))
-                            AppProgressBar(PlanProgressMath.percent(state.done, plan.totalDays) / 100f)
+                    val featured = plan.id == current?.id
+                    AppCard(onClick = { selectedId = plan.id }, featured = featured,
+                        modifier = Modifier.padding(horizontal = design.spacing.gutter).testTag("plan_card_${plan.id}")) {
+                        if (featured && state != null) {
+                            Text(tr("Plan en curso", "Plan under way", "Plano em curso"), style = styles.footnote, color = p.textSecondary)
+                            Spacer(Modifier.height(4.dp))
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(plan.title.get(language), style = styles.headline, color = p.textPrimary, modifier = Modifier.semantics { heading() })
+                                    Spacer(Modifier.height(6.dp))
+                                    Text(progressLine(plan), style = styles.subhead, color = p.textPrimary, modifier = Modifier.testTag("plan_progress_${plan.id}"))
+                                }
+                                Spacer(Modifier.width(14.dp))
+                                PlanRing(state, plan.totalDays, language)
+                            }
+                            Spacer(Modifier.height(10.dp))
+                            Text(plan.description.get(language), style = styles.subhead, color = p.textSecondary)
+                        } else {
+                            Text(plan.title.get(language), style = styles.headline, color = p.textPrimary, modifier = Modifier.semantics { heading() })
+                            Spacer(Modifier.height(6.dp))
+                            Text(plan.description.get(language), style = styles.body, color = p.textSecondary)
+                            Spacer(Modifier.height(10.dp))
+                            Text(progressLine(plan), style = styles.subhead, color = p.textPrimary, modifier = Modifier.testTag("plan_progress_${plan.id}"))
+                            if (state?.started == true) {
+                                Spacer(Modifier.height(8.dp))
+                                AppProgressBar(PlanProgressMath.percent(state.done, plan.totalDays) / 100f)
+                            }
                         }
+                    }
                     }
                 }
             }
@@ -304,10 +334,17 @@ private fun PlanDetail(
                 AppPrimaryButton(tr("Empezar hoy", "Start today", "Começar hoje"), onStart, modifier = Modifier.fillMaxWidth().testTag("plan_start"))
             } }
         } else {
-            item("progress") { Column(gutter, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(progressLine, style = styles.subhead, color = p.textPrimary, modifier = Modifier.testTag("plan_progress"))
-                AppProgressBar(PlanProgressMath.percent(state.done, total) / 100f)
-            } }
+            item("progress") {
+                // The plan under way: a featured card with the progress ring (CATHOLIC1.md §5.9).
+                AppCard(featured = true, modifier = gutter) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        PlanRing(state, total, language)
+                        Spacer(Modifier.width(16.dp))
+                        Text(progressLine, style = styles.headline, color = p.textPrimary,
+                            modifier = Modifier.weight(1f).testTag("plan_progress"))
+                    }
+                }
+            }
             if (pending.isNotEmpty()) item("catch_up") { Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 val n = pending.size
                 AppBanner(
@@ -331,15 +368,22 @@ private fun PlanDetail(
                 if (viewDay == today) tr("Hoy · Día $viewDay", "Today · Day $viewDay", "Hoje · Dia $viewDay") else tr("Día $viewDay", "Day $viewDay", "Dia $viewDay"),
                 if (isDone) tr("Leído", "Read", "Lido") else null, Modifier.testTag("plan_day_title")) }
             if (day != null) item("readings") {
+                // «Leído» is said in words and with a check, never by colour alone.
+                val readMark = if (isDone) tr("Leído", "Read", "Lido") else null
+                val doneIcon = Icons.Filled.CheckCircle
                 AppListGroup {
                     if (day.paragraphs != null) {
                         // Where the day sits in the book (the deepest division holding it, or the two it crosses).
+                        val where = CatechismLabels.planSubtitle(catechismStructure, day.paragraphs, language)
+                            ?: tr("Catecismo de la Iglesia Católica", "Catechism of the Catholic Church", "Catecismo da Igreja Católica")
                         AppListRow(ReadingPlanLinks.catechismLabel(day.paragraphs, english),
-                            subtitle = CatechismLabels.planSubtitle(catechismStructure, day.paragraphs, language)
-                                ?: tr("Catecismo de la Iglesia Católica", "Catechism of the Catholic Church", "Catecismo da Igreja Católica"),
+                            subtitle = listOfNotNull(readMark, where).joinToString(" · "),
+                            leadingIcon = if (isDone) doneIcon else AppIcons.pair(AppIconSlot.CATECHISM).first,
                             onClick = { onOpenCatechism(day.paragraphs.first) }, modifier = Modifier.testTag("plan_reading_0"))
                     } else day.readings.forEachIndexed { index, raw ->
-                        AppListRow(bibleLabel(raw), onClick = { onOpenBibleReading(raw) }, modifier = Modifier.testTag("plan_reading_$index"))
+                        AppListRow(bibleLabel(raw), subtitle = readMark,
+                            leadingIcon = if (isDone) doneIcon else AppIcons.pair(AppIconSlot.BIBLE).first,
+                            onClick = { onOpenBibleReading(raw) }, modifier = Modifier.testTag("plan_reading_$index"))
                     }
                 }
             }
@@ -394,4 +438,31 @@ private fun PlanDetail(
         onConfirm = { confirmRestart = false; picked = 0; onRestart() }, onDismiss = { confirmRestart = false },
         destructive = true, tag = "plan_restart_dialog"
     )
+}
+
+/** The ring of CATHOLIC1.md §5.9: 72 dp, a `line` track and an `accent` arc; the days read in `title1` over their unit. */
+@Composable
+private fun PlanRing(state: PlanProgress, totalDays: Int, language: AppLanguage) {
+    val design = LocalAppDesign.current
+    val styles = LocalAppTextStyles.current
+    val p = design.palette
+    val read = state.done.size
+    // The progress line beside it already says the same in words; the ring is not read twice.
+    AppProgressRing(
+        progress = PlanProgressMath.percent(state.done, totalDays) / 100f,
+        size = 72.dp, stroke = 6.dp,
+        modifier = Modifier.clearAndSetSemantics { }
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Text("$read", style = styles.title1, color = p.textPrimary)
+            Text(
+                when (language) {
+                    AppLanguage.ES -> if (read == 1) "día" else "días"
+                    AppLanguage.EN -> if (read == 1) "day" else "days"
+                    AppLanguage.PT -> if (read == 1) "dia" else "dias"
+                },
+                style = styles.footnote, color = p.textSecondary
+            )
+        }
+    }
 }
