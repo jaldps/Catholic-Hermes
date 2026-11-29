@@ -122,7 +122,7 @@ El coordinador (Claude, en la nube) publica aquí encargos autocontenidos en la 
 | [T-073](T-073.md) | Chaty | INTEGRADO ([revisión](T-073-REVIEW.md); iconos M3/M4 pendientes) | Catholic1 capa compartida: barra de estado según el desplazamiento, iconos del dock y `folded_hands`, licencias, dock al 130 %, ilustraciones v2 en estados vacíos |
 | [T-074](T-074.md) | Coordinador (subagente) + Codex (raíz) | INTEGRADO en 2.1.0 ([revisión](T-074-REVIEW.md)) | Catholic1 lote D: Leer (Biblia, Misa, Catecismo, cursos y planes) |
 | [T-075](T-075.md) | Codex | INTEGRADO en 2.2.0 con cambios pendientes ([revisión](T-075-REVIEW.md)) | Catholic1 lote C: Estudio, Hábitos y Tentaciones, Vida interior, Calendario, Parroquias, Recordatorios y Primeros pasos |
-| [T-076](T-076.md) | Codex (tras T-075) | EN COLA | Marcadores de lectura: «Marcar» en la barra de lectura y «Mis marcadores» |
+| [T-076](T-076.md) | Codex | ABIERTO | Marcadores de lectura: «Marcar» en la barra de lectura y «Mis marcadores» |
 | [T-033](T-033.md) | Hermes | CERRADO ([revisión](T-033-REVIEW.md)) | M12.6 (contenido) · Textos del perfil de bienvenida por nivel |
 | [T-035](T-035.md) | Hermes | CERRADO ([revisión](T-035-REVIEW.md)) | M12.4 (contenido) · Textos de los avisos litúrgicos y recordatorios |
 | [T-036](T-036.md) | Hermes | CERRADO ([revisión](T-036-REVIEW.md)) | Índice completo del Catecismo (partes → artículos, con rangos) |

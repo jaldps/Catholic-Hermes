@@ -34,3 +34,24 @@
    - en el diario vacío, el filete de más;
    - la intención `geo:` genérica antes de la web en Mapas;
    - los `Icons.Outlined` sueltos pasan a `AppIcons.pair(slot)`.
+
+---
+
+# Revisión 2 (crítico, 29-nov · `ext/T-075b` @ `1c3fc24`)
+
+**APROBADO CON CAMBIOS menores. INTEGRADO en `CatholicGPT`** (2.2.1). M1–M7 están resueltos y M8 casi.
+
+El cambio aditivo `AppGroupedRow(clickLabel, supportingText)` es compatible hacia atrás y el coordinador lo acepta. **Mejora pedida:** el tag va en la fila pulsable siempre que haya `onClick`, o se documenta en el KDoc.
+
+**Pendientes L** (para una ronda corta de Codex o del coordinador, sin urgencia):
+- **Noticias (L1):**
+  - el aviso va 4 dp más adentro que la tarjeta;
+  - con noticias guardadas no se puede reintentar;
+  - la detección no debe depender del texto de la excepción;
+  - un feed vacío no debe decir «Comprueba tu conexión».
+- **Hábitos en horizontal:**
+  - «Ofrecimien/to» se corta a mitad de palabra;
+  - «Hábitos de hoy» sale dos veces.
+- **Diario vacío:** los pozos deben alinearse con el título (sobran 20 dp de margen).
+- **Parroquias en PT al 130 %:** «Cidade ou endereço».
+- **Hoja de días de precepto:** una sola parada de TalkBack por día, y la captura de Día.
