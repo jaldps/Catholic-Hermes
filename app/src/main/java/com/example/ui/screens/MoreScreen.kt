@@ -167,13 +167,7 @@ fun MoreScreen(
     val known = (StudyTags + InnerLifeTags + ChurchTodayTags + SettingsTags + "nav_search").toSet()
     val study = StudyTags.mapNotNull { byTag[it] }
     val innerLife = InnerLifeTags.mapNotNull { byTag[it] }
-    val churchToday = ChurchTodayTags.mapNotNull { byTag[it] }.map { e ->
-        when (e.tag) {
-            "nav_parishes" -> e.copy(icon = Icons.Outlined.Place)
-            "nav_pilgrimage" -> e.copy(icon = Icons.Outlined.Event)
-            else -> e
-        }
-    }
+    val churchToday = ChurchTodayTags.mapNotNull { byTag[it] }
     val settings = SettingsTags.mapNotNull { byTag[it] }
     val leftovers = sections
         .map { s -> s.copy(entries = s.entries.filter { it.tag !in known }) }
@@ -186,7 +180,6 @@ fun MoreScreen(
         subtitle = pick("Una guía corta, a tu ritmo", "A short guide, at your pace", "Um guia curto, no seu ritmo"),
         iconSlot = AppIconSlot.MORE,
         tag = "nav_beginner",
-        icon = AppIcons.pair(AppIconSlot.ROSARY).first,
         onOpen = onOpenBeginner
     )
     val information = listOfNotNull(
@@ -314,18 +307,9 @@ fun MoreScreen(
             val discover = study.take(6)
             AppGrid(discover, columns = 2, spacing = 12.dp) { entry, m ->
                 val info = studyCardInfo(entry.tag, currentLanguage)
-                val icon = when (entry.tag) {
-                    "nav_catechism" -> Icons.Outlined.MenuBook
-                    "nav_study_doctrine" -> Icons.Outlined.LibraryBooks
-                    "nav_study_mary_jesus" -> Icons.Outlined.FavoriteBorder
-                    "nav_study_history" -> Icons.Outlined.HistoryEdu
-                    "nav_questions" -> Icons.Outlined.Quiz
-                    "nav_study_orders" -> Icons.Outlined.Groups
-                    else -> AppIcons.pair(entry.iconSlot).first
-                }
                 AppCategoryTile(
                     label = info?.title ?: entry.title,
-                    icon = entry.icon ?: icon,
+                    icon = entry.icon ?: AppIcons.pair(entry.iconSlot).first,
                     onClick = entry.onOpen,
                     modifier = m,
                     tag = entry.tag
@@ -339,13 +323,7 @@ fun MoreScreen(
         header("settings_first", pick("Ajustes", "Settings", "Ajustes"))
         item(key = "more_settings_first") { EntryGroup(settings, currentLanguage, modeFallback) }
         val readMoreTags = setOf("nav_plans", "nav_scripture_study")
-        val readMore = leftovers.flatMap { it.entries }.filter { it.tag in readMoreTags }.map { e ->
-            when (e.tag) {
-                "nav_plans" -> e.copy(icon = Icons.Outlined.CalendarMonth)
-                "nav_scripture_study" -> e.copy(icon = Icons.Outlined.LibraryBooks)
-                else -> e
-            }
-        }
+        val readMore = leftovers.flatMap { it.entries }.filter { it.tag in readMoreTags }
         if (readMore.isNotEmpty()) {
             header("read_more", pick("Leer más", "Read more", "Ler mais"))
             item(key = "more_read_more") { EntryGroup(readMore, currentLanguage, modeFallback) }

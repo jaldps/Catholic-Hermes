@@ -427,10 +427,10 @@ fun HomeScreen(
         item(key = "home_quick_access") {
             data class Quick(val label: String, val icon: ImageVector, val onClick: () -> Unit, val tag: String)
             val quick = listOf(
-                Quick(strings("Catecismo", "Catechism", "Catecismo"), Icons.Outlined.MenuBook, onNavigateToCatechism, "home_quick_catechism"),
-                Quick(strings("Santos", "Saints", "Santos"), Icons.Outlined.Person, onOpenSaints, "home_quick_saints"),
+                Quick(strings("Catecismo", "Catechism", "Catecismo"), AppIcons.pair(AppIconSlot.CATECHISM).first, onNavigateToCatechism, "home_quick_catechism"),
+                Quick(strings("Santos", "Saints", "Santos"), AppIcons.pair(AppIconSlot.SAINTS).first, onOpenSaints, "home_quick_saints"),
                 Quick(strings("Novenas", "Novenas", "Novenas"), AppIcons.pair(AppIconSlot.ROSARY).first, onNavigateToPrayers, "home_quick_novenas"),
-                Quick(strings("Confesión", "Confession", "Confissão"), Icons.Outlined.Church, onOpenConfession, "home_quick_confession")
+                Quick(strings("Confesión", "Confession", "Confissão"), AppIcons.pair(AppIconSlot.CONFESSION).first, onOpenConfession, "home_quick_confession")
             )
             AppGrid(quick, columns = 4, spacing = 12.dp) { item, m ->
                 if (item.tag == "home_quick_catechism") {
