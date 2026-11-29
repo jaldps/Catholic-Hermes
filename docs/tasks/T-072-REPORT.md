@@ -5,7 +5,7 @@
 ### Qué cambió
 
 - El encabezado saluda ahora con `largeTitle` «¡Bienvenido!» y el subtítulo «Tu día con Dios»; la fecha queda solo en el antetítulo.
-- Se añadieron, en este orden y antes de la tarjeta litúrgica: buscador (`home_search_row`) y cuatro accesos rápidos (`home_quick_catechism`, `home_quick_saints`, `home_quick_novenas`, `home_quick_confession`) con `AppGrid` + `AppCategoryTile`. Santos y Confesión abren ahora sus destinos reales mediante dos callbacks nuevos con默认值 compatibles (valores por defecto).
+- Se añadieron, en este orden y antes de la tarjeta litúrgica: buscador (`home_search_row`) y cuatro accesos rápidos (`home_quick_catechism`, `home_quick_saints`, `home_quick_novenas`, `home_quick_confession`) con `AppGrid` + `AppCategoryTile`. Santos y Confesión abren ahora sus destinos reales mediante dos callbacks nuevos con valores por defecto.
 - «Comienza aquí» subió justo después de los accesos y es la **única** acción dorada de la vista; la acción de la Misa se degradó a secundaria.
 - «Hoy en la Iglesia» muestra ahora solo `Semana 34 do Tempo Comum`, sin repetir la fecha del antetítulo.
 - «Mis prácticas» conserva el anillo y pasa a **una sola** fila «Abrir Mi camino»; se eliminaron el botón «Ver mis prácticas» y la fila «Tentaciones y victorias» duplicadas.
@@ -193,4 +193,26 @@ Tras el aviso de Jose se hizo `git fetch origin` y `git merge origin/CatholicGPT
 - `docs/tasks/T-072-shots/confession/confesion-lista-dia.png` — «Minha lista» con «Terminar e apagar» como botón secundario.
 - `docs/tasks/T-072-shots/confession/confesion-dialogo-dia.png` — diálogo con «Apagar» en rojo.
 - `docs/tasks/T-072-shots/more/despues/more-top-noche.png` — parte alta de Explorar en modo noche, con barra compacta y dock legibles.
+
+## Revisión 3 (crítico, 29-nov · `ext/T-072` @ `3574a86`)
+
+Tras el aviso se hizo `git fetch origin` y un segundo merge de `origin/CatholicGPT` (`73fa91a0`), que trae la 2.0.2 y la revisión 3. Correcciones aplicadas:
+
+- **A1** (`e83f1cd6`): el crédito de la ficha de santo sale del `Box` de la imagen, como en la devoción.
+- **A2** (`a70ad9d5`): se borraron los `when`/`copy(icon = …)` de Inicio, Explorar y Búsqueda; todo usa `AppIcons.pair(slot)` con las ranuras de T-073 (Catecismo `CATECHISM`, Santos `SAINTS`, Primeros pasos `BEGINNER`, Planes `PLANS`, Cursos `SCRIPTURE_STUDY`, etc.). Queda sin efecto lo que este informe decía antes sobre «Catecismo/libro»: el libro es la ranura de Biblia.
+- **A3** (`1dce9542`): vuelve `AppSeasonCard` con el punto del tiempo, accesible al calendario (`liturgical_calendar_widget`); debajo queda la fila «Liturgia del día» con la cita del Evangelio (`daily_mass_card`). Se eliminó la descarga de Vatican News y las variables muertas.
+- **A4** (`33f63cb8`): Explorar queda Descubre › Leer más › Iglesia cerca de ti › Ajustes, con un solo grupo «Ajustes».
+- **A5** (`6192f815`): «Hoy en mi camino» vuelve a la estructura de T-073, sin `onClick` en la tarjeta; `my_path_today_habits` está en la fila de Hábitos y desaparece `my_path_today_highlight`.
+- **A6 + A7 + A8** (`2783ef0b`): el tag `saint_detail_back` pasa a la flecha del scaffold (`nav_back`) y los tests que lo usaban se actualizan; `thirtieth` devuelve 30; «Terminar y borrar» usa `AppSecondaryButton(destructive = true)`.
+- **N5** (`6ae8f7ef`): la ficha de santo declara `AppEdgeToEdge()` para que el banner arranque bajo la barra y no bajo una franja marfil adicional. Queda pendiente de confirmación visual con el teléfono.
+
+`:app:compileDebugKotlin` terminó en `BUILD SUCCESSFUL in 8m 12s`. Sin tests (regla 11).
+
+### Tests que hay que actualizar
+
+`nav_saints` (SaintsScreenTest, TabletLayoutTest, TabletScreenshotTest), `nav_confession` (ConfessionInteractionTest, MyPathUiTest), `read_mass_full_button` (AppNavigationTest, HomePrayerPrioritiesTest), `daily_missal_error` (EmptyStatesTest, EmptyStatesScreenshotTest), `liturgical_calendar_widget` (HomePrayerPrioritiesTest; ahora abre el calendario), `daily_mass_card` (LandscapeParityTest, DevotionalPrioritiesScreenshotTest; ahora abre el Misal), `saint_detail_back` → `nav_back` (NarrationEntryPointsTest, SaintsLandscapeL5Test, SaintsScreenTest, TabletLayoutTest), además de `home_gate_spiritual` y `home_gate_trivia`.
+
+### Pendiente por teléfono desconectado
+
+Falta la tanda corta de capturas A9 de la revisión 3: Confesión (Mi lista › Terminar y borrar › diálogo), Explorar de Noche, Inicio, Mi camino y la ficha de santo (para verificar N5 y A3). También está pendiente la tanda corta de T-069 sobre la 2.0.2 que pide `T-069-REVIEW.md` (`docs/tasks/T-069-shots/2026-11-29-v202/`): `inicio-top`, `inicio-300` y `orar-300` de Día y Noche, `mi-camino-noche`, `apariencia-fondo-dia` y una ficha de detalle con la barra compacta visible. El teléfono estaba desconectado al cerrar esta ronda.
 
