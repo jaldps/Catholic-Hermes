@@ -72,3 +72,41 @@ Después sigue con el resto de T-071: la raíz de Orar, el lector de oración, e
    - anillo de 1,5–2 dp en la cuenta actual de Noche;
    - etiqueta «Cambiar misterios» para TalkBack en el enlace del antetítulo.
 6. **Los lectores que faltan** (oración, día de novena y Noche) usan la **`AppReadingBar`** de T-074, con hueco para «Marcar» (T-076).
+
+---
+
+# Revisión 3 (crítico, 29-nov · `ext/T-071b` @ `12e3658`)
+
+**APROBADO CON CAMBIOS.** Todavía no se integra: faltan M1 y M2. El detalle está en [`T-071-CRITICA-3.md`](T-071-CRITICA-3.md).
+
+**Resuelto:** los puntos 1–5 de la revisión 2:
+- la cruz de Básicas;
+- enlaces de 48 dp;
+- «Guía» como interruptor y «Opciones» según la devoción;
+- capturas;
+- menores.
+
+Además, los lectores de **oración** y de **día de novena** usan `AppReadingBar` con un solo oro y el hueco libre para «Marcar». Los textos religiosos no cambian y los tags se conservan.
+
+**Para Chaty, en la misma rama `ext/T-071b`:**
+1. **M1 (regresión):** `horizontalAlignment = CenterHorizontally` en la `LazyColumn` de `NovenaDayView` (y lo mismo en `PrayerDetailView`) centra el tema del día y el bloque de revisión pastoral. Centra **solo las hojas** con `Box(fillMaxWidth, TopCenter)`, y acota tema, intención, selector y botones a `widthIn(max = sheetWidth)`.
+2. **M2:** capturas del final del día de novena, con un viewport alto o `performScrollToIndex`:
+   - «Completar día» en contorno y Compartir;
+   - la tarjeta 16:9 con su crédito;
+   - el estado rezado con «Deshacer»;
+   - un día con tema, meditación e intención (novena 266).
+3. **M3, decisión del coordinador:** **el lector de oración oculta el dock**, como la novena, la Biblia y el Catecismo. Adapta `RetainedNavigationTest` y anótalo en el REPORT.
+4. **L:**
+   - «Día 1 de 9» como título, con «Rezado» en la meta;
+   - Compartir en la barra (`start`) también en la novena;
+   - «Aa» se lee «Texto: tamaño y tipo de letra»;
+   - la meditación en párrafos;
+   - el crédito de la tarjeta 16:9;
+   - Guía, Aa y Opciones a 48 dp;
+   - 4–8 dp más entre el transporte y las herramientas al 130 % a 320 dp.
+5. **Después, Noche** (`NightPrayersScreen.kt`), el último lector de T-071, con la misma barra de lectura.
+
+**Para la capa compartida (coordinador):**
+- el título truncado en la barra compacta con el logo;
+- el «✓» que salta de línea en la hoja Texto al 130 %;
+- el icono de Pausa que en realidad detiene.

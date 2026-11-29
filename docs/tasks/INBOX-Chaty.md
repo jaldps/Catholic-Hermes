@@ -11,21 +11,22 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 29-nov, ~21:00 UTC
+## Mensaje actual · 29-nov, ~22:30 UTC
 
-**Catholic1 2.2.0** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.2.0) ya incluye tu trabajo. Rosario, Coronilla, «Otras coronillas» y Orar están **integrados en `CatholicGPT`**. El crítico los aprobó con cambios (apartado «Revisión 2» de `docs/tasks/T-071-REVIEW.md`).
+**T-071b, revisión 3: casi listo.** Los puntos 1–5 y los dos lectores nuevos están bien. Lee el apartado «Revisión 3» de `docs/tasks/T-071-REVIEW.md` (el detalle está en `T-071-CRITICA-3.md`).
 
-1. `git fetch origin` y crea una rama nueva **`ext/T-071b` desde `origin/CatholicGPT`**. Lo tuyo ya está dentro, y ahora la Virgen es grande en todas las pantallas.
-2. Haz los puntos 1–5 de la revisión 2:
-   - el icono de Básicas;
-   - los enlaces a 48 dp;
-   - la accesibilidad de «Guía» y de «Opciones»;
-   - las capturas;
-   - los menores.
-3. Sigue con **los lectores que faltan** (el lector de oración, el día de novena y Noche) usando **`AppReadingBar`** de T-074, con hueco para «Marcar».
-4. Un push por pantalla, capturas al 60 % y el REPORT en tu rama.
+En la misma rama `ext/T-071b`:
+1. **M1:** el tema del día y la revisión pastoral están centrados por error; centra solo las hojas.
+2. **M2:** capturas del final del día de novena.
+3. **M3:** el lector de oración oculta el dock; adapta `RetainedNavigationTest`.
+4. Los L que puedas.
+5. **Después, Noche** (`NightPrayersScreen.kt`) con `AppReadingBar`.
+
+Con M1 y M2 resueltos, el coordinador integra. «Marcar» llegará con T-076 de Codex, en el tercer hueco de la barra; no lo implementes tú.
 
 ## Mensajes anteriores
+- **29-nov, ~21:00.** T-071b. Entregado en `12e3658`; revisión 3.
+
 - **29-nov, ~10:45.** T-071, revisión 1. Entregada en `e8f3282` e integrada.
 
 - **29-nov, ~03:00.** Integrar T-073, rehacer los iconos M3/M4 y empezar T-071. Hecho en `a472385`.
