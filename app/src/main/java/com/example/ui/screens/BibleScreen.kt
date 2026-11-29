@@ -710,9 +710,6 @@ fun BibleScreen(
                             selectedFilter = selectedFilter,
                             onFilterChange = { selectedFilter = it },
                             contentPadding = listBottom,
-                            onOpenMass = { selectedMainTab = 1 },
-                            massSubtitle = dailyContent?.takeIf { it.date == currentDate && it.language == currentLanguage }?.reading
-                                ?.let { r -> r.feastTitle.get(currentLanguage).ifBlank { r.liturgicalSeason.get(currentLanguage) } }?.ifBlank { null },
                             onOpenCatechism = { selectedMainTab = 5 },
                             onOpenPlans = if (plansStore != null) ({ selectedMainTab = 4 }) else null,
                             onOpenBook = openBook,
@@ -741,8 +738,6 @@ private fun BookDirectory(
     selectedFilter: Int,
     onFilterChange: (Int) -> Unit,
     contentPadding: PaddingValues,
-    onOpenMass: () -> Unit,
-    massSubtitle: String?,
     onOpenCatechism: () -> Unit,
     onOpenPlans: (() -> Unit)?,
     onOpenBook: (BibleBook, Int, Int?, Int?) -> Unit,
@@ -825,19 +820,7 @@ private fun BookDirectory(
                     onOpen = { b, ch -> onOpenBook(b, ch, null, if (resume != null) resumeVerse else null) },
                     onListen = { b, ch -> onListen(b, ch, if (resume != null) resumeVerse else null) }
                 )
-                Spacer(Modifier.height(16.dp))
-            }
-            item(key = "bible_mass_entry") {
-                AppListGroup {
-                    AppListRow(
-                        title = currentLanguage.pick("Lecturas de la Misa", "Mass readings", "Leituras da Missa"),
-                        subtitle = massSubtitle,
-                        leadingIcon = AppIcons.pair(AppIconSlot.PILGRIMAGE).first,
-                        onClick = onOpenMass,
-                        modifier = Modifier.testTag("bible_mass_entry")
-                    )
-                }
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(20.dp))
             }
         }
 
