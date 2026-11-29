@@ -880,15 +880,15 @@ private fun FidelityCard(
             }
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
-                Text(if (largeLabels) strings("de $total", "of $total", "de $total") else strings("de $total hoy", "of $total today", "de $total hoje"), style = styles.headline, color = palette.textPrimary)
+                Text(strings("de $total hoy", "of $total today", "de $total hoje"), style = styles.headline, color = palette.textPrimary)
                 Spacer(Modifier.height(4.dp))
-                Text(if (largeLabels) strings("Hoy", "Today", "Hoje") else strings("Oración y caridad, a tu ritmo", "Prayer and charity, at your pace", "Oração e caridade, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
+                Text(strings("Oración y caridad, a tu ritmo", "Prayer and charity, at your pace", "Oração e caridade, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
             }
         }
         Spacer(Modifier.height(12.dp))
         AppListRow(
             title = strings("Abrir Mi camino", "Open My path", "Abrir Meu caminho"),
-            subtitle = strings("Hábitos, diario y tentaciones", "Habits, journal and temptations", "Hábitos, diário e tentações"),
+            subtitle = strings("Hábitos, diario", "Habits, journal", "Hábitos, diário"),
             leadingIcon = Icons.Outlined.Route,
             onClick = onOpenHabits,
             modifier = Modifier.testTag("home_fidelity_open_habits")
@@ -986,10 +986,6 @@ internal fun scriptureRef(reference: String, language: AppLanguage): String {
     return ref
 }
 
-/**
- * Season card detail on one line: the celebration without repeating the
- * season ("Domingo 32 del Tiempo Ordinario" → "Domingo XXXII") then the rule.
- */
 /** Week label taken from the calendar's own celebration title, never from the season name. */
 private fun liturgicalWeek(title: String, language: AppLanguage): String? {
     val pt = Regex("""(\d{1,2})\.?[ªa]?\s+Semana""", RegexOption.IGNORE_CASE).find(title)?.groupValues?.get(1)
@@ -1020,7 +1016,7 @@ private fun romanToWeek(s: String): Int {
 
 private fun ordinalWeek(word: String): Int {
     val small = listOf("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
-        "eleventh", "twelfth", "thirteenth", "fourteenth", " fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth")
+        "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth", "thirtieth")
     small.indexOf(word).takeIf { it >= 0 }?.let { return it + 1 }
     val tens = mapOf("twenty" to 20, "thirty" to 30, "forty" to 40, "fifty" to 50)
     val units = mapOf("first" to 1, "second" to 2, "third" to 3, "fourth" to 4, "fifth" to 5, "sixth" to 6, "seventh" to 7, "eighth" to 8, "ninth" to 9)
@@ -1029,26 +1025,6 @@ private fun ordinalWeek(word: String): Int {
         return base + (units[rest] ?: 0)
     }
     return 0
-}
-
-fun seasonDetail(season: String, celebration: String, rule: String?): String? {
-    val cel = celebration.trim().takeUnless { it.isBlank() || it.equals(season, ignoreCase = true) }
-        ?.let { c ->
-            val stripped = Regex(
-                """\s*(?:del|de la|de|of the|of|do|da|in)?\s*${Regex.escape(season)}""",
-                RegexOption.IGNORE_CASE
-            ).replace(c, "").trim()
-            romanSunday(stripped.ifBlank { c })
-        }
-    return listOfNotNull(cel?.takeIf { it.isNotBlank() }, rule?.trim()?.takeIf { it.isNotBlank() })
-        .joinToString(" · ").ifBlank { null }
-}
-
-/** "Domingo 32" → "Domingo XXXII" (Sundays only; other titles are left as written). */
-private fun romanSunday(text: String): String {
-    val m = Regex("""^(Domingo|Sunday)\s+(\d{1,2})$""", RegexOption.IGNORE_CASE).find(text) ?: return text
-    val n = m.groupValues[2].toInt()
-    return if (n in 1..60) "${m.groupValues[1]} ${TextFormat.roman(n)}" else text
 }
 
 /**
