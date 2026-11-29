@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -20,12 +23,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
 import com.example.ui.components.ImageCreditsSheet
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppDetailHeader
+import com.example.ui.design.AppDivider
 import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
@@ -36,7 +42,37 @@ import com.example.ui.theme.LocalAppTextStyles
 private enum class FontLicense(val title: String, val asset: String) {
     PLUS_JAKARTA("Plus Jakarta Sans", "OFL-PlusJakartaSans.txt"),
     INTER("Inter", "OFL-Inter.txt"),
-    EB_GARAMOND("EB Garamond", "OFL-EBGaramond.txt")
+    EB_GARAMOND("EB Garamond", "OFL-EBGaramond.txt"),
+    CINZEL("Cinzel", "OFL-Cinzel.txt"),
+    ROBOTO("Roboto", "OFL-Roboto.txt")
+}
+
+/** A licence text as shown: rule lines become dividers and hard-wrapped lines rejoin (presentation only). */
+private sealed interface LicenseBlock {
+    data object Rule : LicenseBlock
+    data class Heading(val text: String) : LicenseBlock
+    data class Paragraph(val text: String) : LicenseBlock
+}
+
+private fun licenseBlocks(text: String): List<LicenseBlock> {
+    val blocks = mutableListOf<LicenseBlock>()
+    val lines = mutableListOf<String>()
+    fun flush() {
+        if (lines.isNotEmpty()) blocks += LicenseBlock.Paragraph(lines.joinToString(" "))
+        lines.clear()
+    }
+    text.lines().map { it.trim() }.forEach { line ->
+        when {
+            line.isEmpty() -> flush()
+            line.length >= 5 && line.all { it == '-' } -> { flush(); blocks += LicenseBlock.Rule }
+            // A short all-capitals line opening a block («DEFINITIONS») is its heading.
+            lines.isEmpty() && line.length <= 32 && line.any { it.isLetter() } && line.none { it.isLowerCase() } ->
+                blocks += LicenseBlock.Heading(line)
+            else -> lines += line
+        }
+    }
+    flush()
+    return blocks
 }
 
 @Composable
@@ -57,67 +93,80 @@ fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit)
     AppBackHandler(enabled = license != null) { selected = null }
 
     key(license) {
-        LazyColumn(
-            modifier = Modifier.fillMaxSize().testTag(if (license == null) "licenses_screen" else "license_reader"),
-            contentPadding = PaddingValues(bottom = insets.calculateBottomPadding() + 32.dp)
-        ) {
-            item(key = "licenses_header") {
-                AppDetailHeader(
-                    title = license?.title ?: pick("Licencias", "Licenses", "Licenças"),
-                    meta = if (license != null) "SIL Open Font License 1.1" else null
-                )
-            }
-            if (license == null) {
-                item(key = "font_heading") {
-                    AppSectionHeader(pick("Fuentes tipográficas", "Fonts", "Fontes tipográficas"))
+        Box(Modifier.fillMaxSize().testTag("licenses_screen")) {
+            LazyColumn(
+                modifier = Modifier.fillMaxSize().then(if (license != null) Modifier.testTag("license_reader") else Modifier),
+                contentPadding = PaddingValues(bottom = insets.calculateBottomPadding() + 32.dp)
+            ) {
+                item(key = "licenses_header") {
+                    AppDetailHeader(
+                        title = license?.title ?: pick("Licencias", "Licenses", "Licenças"),
+                        meta = if (license != null) "SIL Open Font License 1.1" else null
+                    )
                 }
-                item(key = "fonts") {
-                    AppListGroup {
-                        FontLicense.entries.forEach { font ->
+                if (license == null) {
+                    item(key = "font_heading") {
+                        AppSectionHeader(pick("Fuentes tipográficas", "Fonts", "Fontes tipográficas"))
+                    }
+                    item(key = "fonts") {
+                        AppListGroup {
+                            FontLicense.entries.forEach { font ->
+                                AppListRow(
+                                    title = font.title,
+                                    subtitle = "SIL Open Font License 1.1",
+                                    leadingIcon = Icons.Outlined.TextFields,
+                                    onClick = { selected = font.name },
+                                    modifier = Modifier.testTag("license_${font.name.lowercase()}")
+                                )
+                            }
+                        }
+                    }
+                    item(key = "credits_heading") {
+                        AppSectionHeader(pick("Otros créditos", "Other credits", "Outros créditos"), modifier = Modifier.padding(top = design.spacing.sectionGap))
+                    }
+                    item(key = "credits") {
+                        AppListGroup {
                             AppListRow(
-                                title = font.title,
-                                subtitle = "SIL Open Font License 1.1",
-                                leadingIcon = Icons.Outlined.TextFields,
-                                onClick = { selected = font.name },
-                                modifier = Modifier.testTag("license_${font.name.lowercase()}")
+                                title = pick("Versiones de la Biblia", "Bible versions", "Versões da Bíblia"),
+                                leadingIcon = Icons.Outlined.MenuBook,
+                                onClick = onOpenBibleCredits,
+                                modifier = Modifier.testTag("licenses_bible_credits")
+                            )
+                            AppListRow(
+                                title = pick("Créditos de las imágenes", "Image credits", "Créditos das imagens"),
+                                leadingIcon = Icons.Outlined.Collections,
+                                onClick = { showCredits = true },
+                                modifier = Modifier.testTag("licenses_image_credits")
                             )
                         }
                     }
-                }
-                item(key = "credits_heading") {
-                    AppSectionHeader(pick("Otros créditos", "Other credits", "Outros créditos"), modifier = Modifier.padding(top = design.spacing.sectionGap))
-                }
-                item(key = "credits") {
-                    AppListGroup {
-                        AppListRow(
-                            title = pick("Versiones de la Biblia", "Bible versions", "Versões da Bíblia"),
-                            leadingIcon = Icons.Outlined.MenuBook,
-                            onClick = onOpenBibleCredits,
-                            modifier = Modifier.testTag("licenses_bible_credits")
-                        )
-                        AppListRow(
-                            title = pick("Créditos de las imágenes", "Image credits", "Créditos das imagens"),
-                            leadingIcon = Icons.Outlined.Collections,
-                            onClick = { showCredits = true },
-                            modifier = Modifier.testTag("licenses_image_credits")
-                        )
-                    }
-                }
-            } else {
-                item(key = "license_text") {
-                    val text = remember(context, license) {
-                        runCatching {
-                            context.assets.open("licenses/${license.asset}").bufferedReader().use { it.readText() }
-                        }.getOrNull()
-                    }
-                    AppCard(Modifier.padding(horizontal = design.spacing.gutter)) {
-                        SelectionContainer {
-                            Text(
-                                text = text ?: pick("No se pudo cargar la licencia.", "Could not load the license.", "Não foi possível carregar a licença."),
-                                style = styles.body,
-                                color = design.palette.textPrimary,
-                                modifier = Modifier.testTag("license_text")
-                            )
+                } else {
+                    item(key = "license_text") {
+                        val text = remember(context, license) {
+                            runCatching {
+                                context.assets.open("licenses/${license.asset}").bufferedReader().use { it.readText() }
+                            }.getOrNull()
+                        }
+                        val blocks = remember(text) { text?.let(::licenseBlocks) }
+                        AppCard(Modifier.padding(horizontal = design.spacing.gutter)) {
+                            SelectionContainer {
+                                if (blocks == null) Text(
+                                    text = pick("No se pudo cargar la licencia.", "Could not load the license.", "Não foi possível carregar a licença."),
+                                    style = styles.body,
+                                    color = design.palette.textPrimary,
+                                    modifier = Modifier.testTag("license_text")
+                                ) else Column(Modifier.testTag("license_text"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                                    blocks.forEach { block ->
+                                        when (block) {
+                                            LicenseBlock.Rule -> AppDivider()
+                                            is LicenseBlock.Heading -> Text(block.text, style = styles.headline,
+                                                color = design.palette.textPrimary, modifier = Modifier.semantics { heading() })
+                                            is LicenseBlock.Paragraph -> Text(block.text, style = styles.body,
+                                                color = design.palette.textPrimary)
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
                 }

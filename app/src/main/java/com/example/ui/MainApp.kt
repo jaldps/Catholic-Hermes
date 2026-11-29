@@ -121,7 +121,7 @@ enum class AppDestination(
     REMINDERS("Recordatorios", "Reminders", "Lembretes", AppIconSlot.REMINDERS, "nav_reminders"),
     BEGINNER("Primeros pasos", "Start here", "Primeiros passos", AppIconSlot.BEGINNER, "nav_beginner"),
     LICENSES("Licencias", "Licenses", "Licenças", AppIconSlot.LICENSES, "settings_licenses"),
-    BIBLE_VERSIONS("Versiones", "Versions", "Versões", AppIconSlot.BIBLE_VERSIONS, "licenses_bible_credits"),
+    BIBLE_VERSIONS("Versiones", "Versions", "Versões", AppIconSlot.BIBLE_VERSIONS, "nav_bible_versions"),
     MORE("Explorar", "Explore", "Explorar", AppIconSlot.MORE, "nav_more");
 
     companion object {
@@ -149,12 +149,6 @@ enum class AppDestination(
         AppLanguage.PT -> titlePt
     }
 
-    /**
-     * Short label for the tab bar only. [title] is too long for a tab
-     * ("Habits & Virtues" truncates), so tab destinations carry a compact
-     * label; non-tab destinations fall back to [title] and never appear in
-     * the tab bar. Screen titles and back labels keep using [title].
-     */
     /** Short labels used only when the full dock caption cannot fit. */
     fun compactTabLabel(language: AppLanguage): String = when (this) {
         MORE -> when (language) {
@@ -169,6 +163,13 @@ enum class AppDestination(
         }
         else -> tabLabel(language)
     }
+
+    /**
+     * Short label for the tab bar only. [title] is too long for a tab
+     * ("Habits & Virtues" truncates), so tab destinations carry a compact
+     * label; non-tab destinations fall back to [title] and never appear in
+     * the tab bar. Screen titles and back labels keep using [title].
+     */
     fun tabLabel(language: AppLanguage): String = when (this) {
         HOME -> when (language) {
             AppLanguage.ES -> "Inicio"

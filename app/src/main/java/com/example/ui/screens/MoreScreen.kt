@@ -30,8 +30,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Church
 import androidx.compose.material.icons.outlined.Collections
 import androidx.compose.material.icons.outlined.Description
-import androidx.compose.material.icons.outlined.Newspaper
-import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable

@@ -217,9 +217,13 @@ fun AppInlineTitle(title: String) {
 fun appDockInset(): Dp = LocalChrome.current?.dockInset
     ?: WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
-/** The most recently composed header owns the status bar until it leaves. */
+/**
+ * The most recently composed header owns the status bar until it leaves. Only
+ * measured claims count: a header precomposed off screen (a lazy list's or a
+ * pager's prefetch) registers unmeasured and never takes the status bar.
+ */
 internal class StatusBarGlyphsController(private val view: android.view.View) {
-    private data class Claim(val lightGlyphs: Boolean, val coversStatusBar: Boolean)
+    private data class Claim(val lightGlyphs: Boolean, val coversStatusBar: Boolean, val measured: Boolean)
     private val claims = linkedMapOf<Any, Claim>()
     private var defaultLightGlyphs = false
     var coversStatusBar by mutableStateOf(false)
@@ -230,18 +234,19 @@ internal class StatusBarGlyphsController(private val view: android.view.View) {
         apply()
     }
 
-    fun update(owner: Any, lightGlyphs: Boolean, coversStatusBar: Boolean) {
-        claims[owner] = Claim(lightGlyphs, coversStatusBar)
+    fun update(owner: Any, lightGlyphs: Boolean, coversStatusBar: Boolean, measured: Boolean = true) {
+        val claim = Claim(lightGlyphs, coversStatusBar, measured)
+        if (claims[owner] == claim) return
+        claims[owner] = claim
         apply()
     }
 
     fun release(owner: Any) {
-        claims.remove(owner)
-        apply()
+        if (claims.remove(owner) != null) apply()
     }
 
     private fun apply() {
-        val claim = claims.values.lastOrNull()
+        val claim = claims.values.lastOrNull { it.measured }
         coversStatusBar = claim?.coversStatusBar ?: false
         if (view.isInEditMode) return
         val window = (view.context as? android.app.Activity)?.window ?: return
@@ -252,9 +257,19 @@ internal class StatusBarGlyphsController(private val view: android.view.View) {
 
 internal val LocalStatusBarGlyphsController = staticCompositionLocalOf<StatusBarGlyphsController?> { null }
 
-/** Overrides the theme while the header is composed; disposal restores the preceding claim. */
+/**
+ * Overrides the theme's status-bar glyphs while composed; disposal restores the
+ * preceding claim. [coversStatusBar] is true only while the caller's own art is
+ * measured under the status bar: otherwise the canvas veil is drawn there.
+ */
 @Composable
-fun AppStatusBarGlyphs(lightGlyphs: Boolean, coversStatusBar: Boolean = true) {
+fun AppStatusBarGlyphs(lightGlyphs: Boolean, coversStatusBar: Boolean = false) {
+    AppStatusBarClaim(lightGlyphs, coversStatusBar, measured = true)
+}
+
+/** As [AppStatusBarGlyphs]; an unmeasured claim ([measured] false) is held but does not count yet. */
+@Composable
+internal fun AppStatusBarClaim(lightGlyphs: Boolean, coversStatusBar: Boolean, measured: Boolean) {
     val view = LocalView.current
     val isDark = LocalAppDesign.current.isDark
     if (view.isInEditMode) return
@@ -263,7 +278,7 @@ fun AppStatusBarGlyphs(lightGlyphs: Boolean, coversStatusBar: Boolean = true) {
     val owner = remember { Any() }
     SideEffect {
         if (shared == null) controller.setDefault(isDark)
-        controller.update(owner, lightGlyphs, coversStatusBar)
+        controller.update(owner, lightGlyphs, coversStatusBar, measured)
     }
     DisposableEffect(controller, owner) {
         onDispose { controller.release(owner) }

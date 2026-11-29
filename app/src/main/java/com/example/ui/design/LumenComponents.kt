@@ -66,6 +66,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -408,7 +409,10 @@ private fun AppHeaderFrame(
         return
     }
     if (LocalAppDesign.current.isCatholic1) {
-        Catholic1Banner(title, root && LocalBackOverrides.current?.effective == null, edgeToEdge, modifier, eyebrow, meta, metaIcon, titleTag, actions)
+        // The logo marks a root reached without Back; the title rank follows `root` alone,
+        // so a section root opened from Explore keeps `largeTitle`.
+        Catholic1Banner(title, root, showLogo = root && LocalBackOverrides.current?.effective == null,
+            edgeToEdge, modifier, eyebrow, meta, metaIcon, titleTag, actions)
         return
     }
     val design = LocalAppDesign.current
@@ -581,6 +585,7 @@ private val Catholic1WaveShape = androidx.compose.foundation.shape.GenericShape 
 private fun Catholic1Banner(
     title: String,
     root: Boolean,
+    showLogo: Boolean,
     edgeToEdge: Boolean,
     modifier: Modifier,
     eyebrow: String?,
@@ -606,14 +611,20 @@ private fun Catholic1Banner(
     // The shallow left edge of the wave is the first to expose the canvas
     // beneath the clock. Use unclipped window coordinates, not the title.
     val statusBottomPx = with(LocalDensity.current) { statusTop.toPx() }
-    var bannerUnderStatus by remember { mutableStateOf(contentTop == 0.dp) }
-    AppStatusBarGlyphs(lightGlyphs = night || bannerUnderStatus, coversStatusBar = bannerUnderStatus)
+    // null until placed on screen: a banner precomposed off screen (a lazy list's or a
+    // pager's prefetch, a neighbouring page) holds an unmeasured claim that never counts.
+    var bannerUnderStatus by remember { mutableStateOf<Boolean?>(null) }
+    val under = bannerUnderStatus == true
+    AppStatusBarClaim(lightGlyphs = night || under, coversStatusBar = under, measured = bannerUnderStatus != null)
     val belowStatus = (statusTop - contentTop).coerceAtLeast(0.dp)
     Column(modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth().height(bannerHeight).onGloballyPositioned { coordinates ->
-            val top = coordinates.localToWindow(Offset.Zero).y
-            val waveLeft = top + coordinates.size.height * 0.70f
-            bannerUnderStatus = top <= 0.5f && waveLeft >= statusBottomPx
+            val origin = coordinates.localToWindow(Offset.Zero)
+            val window = coordinates.findRootCoordinates().size
+            val centreX = origin.x + coordinates.size.width / 2f
+            val onScreen = centreX >= 0f && centreX < window.width && origin.y < window.height
+            val waveLeft = origin.y + coordinates.size.height * 0.70f
+            bannerUnderStatus = if (onScreen) origin.y <= 0.5f && waveLeft >= statusBottomPx else null
         }) {
             Box(
                 Modifier.matchParentSize().clip(Catholic1WaveShape)
@@ -624,12 +635,13 @@ private fun Catholic1Banner(
                     alpha = if (night) 0.5f else 1f, modifier = Modifier.fillMaxSize())
                 // Night: a navy veil from the left keeps the glow behind the Virgin, not behind the logotype.
                 if (night) Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(listOf(Color(0x8C0C2848), Color.Transparent))))
-                // Her face sits below the action row (status bar + 44dp), so buttons never cover it.
+                // The whole bust (owner, 29-nov): from just below the action row to the
+                // banner's foot, clear of the right edge and above the wave's deep side (0.985h).
                 if (virgin != null) androidx.compose.foundation.Image(virgin, null,
-                    contentScale = androidx.compose.ui.layout.ContentScale.Fit, alignment = Alignment.TopCenter,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Fit, alignment = Alignment.BottomEnd,
                     colorFilter = if (night) androidx.compose.ui.graphics.ColorFilter.tint(Color(0xFFD9D9D9), androidx.compose.ui.graphics.BlendMode.Modulate) else null,
-                    modifier = Modifier.align(Alignment.TopEnd).offset(x = 14.dp, y = belowStatus + 40.dp)
-                        .size(width = 168.dp, height = 224.dp))
+                    modifier = Modifier.fillMaxSize()
+                        .padding(top = belowStatus + 48.dp, end = 10.dp, bottom = bannerHeight * 0.015f + 3.dp))
             }
             androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
                 // The gold line sits just inside the clipped edge, so no half of it bleeds onto the ivory.
@@ -639,7 +651,7 @@ private fun Catholic1Banner(
                             cap = androidx.compose.ui.graphics.StrokeCap.Round))
                 }
             }
-            if (root) Row(
+            if (showLogo) Row(
                 Modifier.align(Alignment.TopStart)
                     .padding(start = design.spacing.gutter, top = belowStatus + 6.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -1629,14 +1641,24 @@ private fun AppPanelHeader(
     val poster = LocalHeaderPoster.current
     val back = rememberPanelBack()
     val heroMeta = rememberHeroMeta(assetPath)
-    AppStatusBarGlyphs(design.isDark || (!design.isSanctuary && heroMeta.tone != "light"))
+    // The panel's art owns the status bar only when measured under all of it; a side
+    // panel never does, so the scaffold's canvas veil (and its glyphs) stay.
+    var panelUnderStatus by remember { mutableStateOf<Boolean?>(null) }
+    val panelStatusPx = with(LocalDensity.current) { statusBarHeight().toPx() }
+    AppStatusBarClaim(lightGlyphs = design.isDark || (panelUnderStatus == true && heroMeta.tone != "light"),
+        coversStatusBar = panelUnderStatus == true, measured = panelUnderStatus != null)
     val reportOverflow = LocalPanelTitleOverflow.current
     val artHeight = (window.height * 0.46f).coerceIn(160.dp, 196.dp)
     val baseline = window.height * 0.46f - 14.dp
     val density = androidx.compose.ui.platform.LocalDensity.current
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val hasArt = assetPath != null || imageUrl != null
-    BoxWithConstraints(modifier.fillMaxWidth()) {
+    BoxWithConstraints(modifier.fillMaxWidth().onGloballyPositioned { coordinates ->
+        val top = coordinates.localToWindow(Offset.Zero).y
+        val windowWidth = coordinates.findRootCoordinates().size.width
+        panelUnderStatus = top <= 0.5f && top + coordinates.size.height >= panelStatusPx &&
+            coordinates.size.width >= windowWidth - 1
+    }) {
         val textWidth = with(density) { (maxWidth - design.spacing.gutter * 2).roundToPx() }
         val candidate = if (root) styles.largeTitle else styles.title1
         val measured = measurer.measure(title, candidate, constraints = androidx.compose.ui.unit.Constraints(maxWidth = textWidth))

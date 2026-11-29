@@ -1,10 +1,6 @@
 package com.example.ui.design
 
-import android.content.res.Configuration
 import androidx.compose.foundation.Image
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -54,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
+import com.example.R
 import com.example.ui.theme.DesignLanguage
 import com.example.ui.theme.LocalAppDesign
 
@@ -230,32 +227,33 @@ fun AppEmptyState(
     illustration: Int? = null
 ) = appKit().EmptyState(title, body, icon, modifier, illustration)
 
-/** Decorative 96 dp medallion. Resolve drawable-night using the app's appearance,
- * even when the device is set to the opposite appearance. */
+/**
+ * The night twin of an empty-state medallion. Callers pass the day drawable;
+ * the night art has its own name, so Compose's resource cache never serves the
+ * other appearance after an in-app Day/Night switch.
+ */
+@androidx.annotation.DrawableRes
+internal fun appIllustrationFor(@androidx.annotation.DrawableRes day: Int, dark: Boolean): Int = if (!dark) day else when (day) {
+    R.drawable.ill_empty_book -> R.drawable.ill_empty_book_night
+    R.drawable.ill_empty_candle -> R.drawable.ill_empty_candle_night
+    R.drawable.ill_empty_cross -> R.drawable.ill_empty_cross_night
+    R.drawable.ill_empty_dove -> R.drawable.ill_empty_dove_night
+    R.drawable.ill_empty_heart -> R.drawable.ill_empty_heart_night
+    R.drawable.ill_empty_journal -> R.drawable.ill_empty_journal_night
+    R.drawable.ill_empty_rosary -> R.drawable.ill_empty_rosary_night
+    R.drawable.ill_empty_search -> R.drawable.ill_empty_search_night
+    R.drawable.ill_error_offline -> R.drawable.ill_error_offline_night
+    else -> day
+}
+
+/** Decorative 96 dp medallion in the app's appearance (not the device's). Pass the day drawable. */
 @Composable
 fun AppStateIllustration(illustration: Int, modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-    val configuration = LocalConfiguration.current
-    val dark = LocalAppDesign.current.isDark
-    val themedConfiguration = remember(configuration, dark) {
-        Configuration(configuration).apply {
-            uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or
-                (if (dark) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO)
-        }
-    }
-    val themedContext = remember(context, themedConfiguration) {
-        context.createConfigurationContext(themedConfiguration)
-    }
-    CompositionLocalProvider(
-        LocalContext provides themedContext,
-        LocalConfiguration provides themedConfiguration
-    ) {
-        Image(
-            painter = painterResource(illustration),
-            contentDescription = null,
-            modifier = modifier.size(96.dp).clipToBounds()
-        )
-    }
+    Image(
+        painter = painterResource(appIllustrationFor(illustration, LocalAppDesign.current.isDark)),
+        contentDescription = null,
+        modifier = modifier.size(96.dp).clipToBounds()
+    )
 }
 
 @Composable

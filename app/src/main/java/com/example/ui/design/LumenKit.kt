@@ -306,7 +306,16 @@ object LumenKit : AppKit {
                                         .height(if (design.isCatholic1) BarRow else statusTop + BarRow)
                                         .background(if (design.isCatholic1) palette.canvasTop else palette.canvasTop.copy(alpha = 0.95f))
                                 ) {
-                                    Text(
+                                    if (design.isCatholic1) {
+                                        // Catholic1 (owner, 29-nov): the brand lockup leads, then the title;
+                                        // on a detail it follows the Back button.
+                                        val hasBack = effectiveBack != null && overrides.panelClaims == 0
+                                        Catholic1CompactTitle(
+                                            title = chrome.titleOverride ?: title,
+                                            modifier = Modifier.align(Alignment.CenterStart).fillMaxWidth()
+                                                .padding(start = if (hasBack) design.spacing.gutter + 46.dp else design.spacing.gutter, end = 72.dp)
+                                        )
+                                    } else Text(
                                         text = chrome.titleOverride ?: title,
                                         style = styles.headline,
                                         color = palette.textPrimary,
@@ -496,11 +505,15 @@ object LumenKit : AppKit {
                                 Spacer(Modifier.height(3.dp))
                                 val labelStyle = styles.navLabel.copy(
                                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium)
-                                val fullWidth = textMeasurer.measure(
-                                    AnnotatedString(item.label), style = labelStyle,
-                                    softWrap = false, maxLines = 1
-                                ).size.width
-                                val label = if (fullWidth > labelWidth) item.compactLabel ?: item.label else item.label
+                                // Fit is judged at the selected (heavier) weight, so a label never
+                                // switches to its short form when its tab is selected.
+                                val fits = remember(item.label, styles.navLabel, labelWidth, textMeasurer) {
+                                    textMeasurer.measure(
+                                        AnnotatedString(item.label), style = styles.navLabel.copy(fontWeight = FontWeight.SemiBold),
+                                        softWrap = false, maxLines = 1
+                                    ).size.width <= labelWidth
+                                }
+                                val label = if (fits) item.label else item.compactLabel ?: item.label
                                 Text(label, style = labelStyle, color = tint, textAlign = TextAlign.Center,
                                     modifier = if (label == item.label) Modifier else Modifier.clearAndSetSemantics {
                                         contentDescription = item.label
@@ -1275,5 +1288,40 @@ object LumenKit : AppKit {
                 }
             }
         }
+    }
+}
+
+/**
+ * The compact bar's title in Catholic1: the symbol and the wordmark, about 20 dp
+ * tall, then the screen title. On the ivory canvas by day the symbol is the full
+ * colour mark and the light wordmark is tinted to the text colour; at night both
+ * stay light on navy.
+ */
+@Composable
+private fun Catholic1CompactTitle(title: String, modifier: Modifier) {
+    val design = LocalAppDesign.current
+    val p = design.palette
+    val styles = LocalAppTextStyles.current
+    val night = design.isDark
+    val symbol = rememberAssetBitmap(if (night) "brand/logo_symbol_light.png" else "brand/logo_symbol.png", 96)
+    val wordmark = rememberAssetBitmap("brand/logo_wordmark_light.png", 240)
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.clearAndSetSemantics {}, verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (symbol != null) androidx.compose.foundation.Image(symbol, null, Modifier.size(20.dp))
+            if (wordmark != null) androidx.compose.foundation.Image(wordmark, null,
+                Modifier.height(11.dp).width(52.dp), contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                colorFilter = if (night) null else androidx.compose.ui.graphics.ColorFilter.tint(p.textPrimary,
+                    androidx.compose.ui.graphics.BlendMode.SrcIn))
+        }
+        Spacer(Modifier.width(10.dp))
+        Text(
+            text = title,
+            style = styles.headline,
+            color = p.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.testTag("app_bar_title")
+        )
     }
 }

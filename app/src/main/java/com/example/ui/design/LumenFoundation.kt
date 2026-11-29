@@ -130,9 +130,14 @@ fun Modifier.appContentSurface(shape: Shape, featured: Boolean = false): Modifie
     val design = LocalAppDesign.current
     if (design.opaqueMaterial()) {
         val p = design.palette
-        val fill = if (featured && design.isCatholic1)
-            androidx.compose.ui.graphics.lerp(p.groupedSurface, Color(0xFFFCF4E0), if (design.isDark) 0.08f else 0.60f)
-        else p.groupedSurface
+        // Featured (owner, M7 option b): by day an ivory wash (ivory.100 at 60 %); at night a warm
+        // tint, the surface 10 % toward the gold (#162438 → #2A333B), never a colder, lighter grey.
+        val fill = if (featured && design.isCatholic1) {
+            // Mixed in sRGB (Compose's lerp works in Oklab and lands cooler, ≈#28323E).
+            if (design.isDark) p.groupedSurface.let { s -> Color(s.red + (p.accent.red - s.red) * 0.10f,
+                s.green + (p.accent.green - s.green) * 0.10f, s.blue + (p.accent.blue - s.blue) * 0.10f) }
+            else androidx.compose.ui.graphics.lerp(p.groupedSurface, Color(0xFFFCF4E0), 0.60f)
+        } else p.groupedSurface
         background(fill, shape)
             .border(if (design.highContrast) 1.5.dp else if (design.isSanctuary) 0.75.dp else 0.5.dp,
                 if (design.highContrast || design.isSanctuary) p.hairline else p.separator, shape)
