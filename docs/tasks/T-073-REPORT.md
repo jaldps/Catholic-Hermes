@@ -1,6 +1,8 @@
 # T-073 · Informe de avance
 
-Base: CatholicGPT `464ab265`. Trabajo aislado en `t073`, rama `ext/T-073`.
+Base: CatholicGPT `464ab265` + actualización `b3e70cb9`. Trabajo aislado en `t073`, rama `ext/T-073`.
+
+Compilación conjunta de los seis puntos: `:app:assembleDebug` **BUILD SUCCESSFUL in 6m**, salida 0. Se corrigieron dos atributos vacíos de unión del trazo del libro (Día y Noche) usando el valor SVG predeterminado `miter`, sin cambiar la geometría. Los seis puntos están publicados por separado; capturas y revisión visual pendientes de finalizar.
 
 ## Punto 1 · Barra de estado (y velo del punto 6.1)
 
@@ -32,7 +34,7 @@ Base: CatholicGPT `464ab265`. Trabajo aislado en `t073`, rama `ext/T-073`.
 
 - Margen lateral 12 dp. Se mide el texto con su fuente y peso efectivos frente al ancho de la ranura. Solo cuando no cabe se aplica la etiqueta breve existente (Ruta/Path/Rota, Más/More/Mais); el lector de pantalla conserva el nombre completo. No se reduce navLabel ni se impone elipsis.
 - Preparado un generador acotado de capturas del dock a 360/411 dp, 100/130 %, ES/EN/PT, ambos temas/tintes, y de los glifos reales a 24/48 dp.
-- Pendiente compilación conjunta final y revisión de las imágenes al 60 %.
+- Compilación conjunta correcta. Pendiente revisión de las imágenes al 60 %.
 
 ## Punto 5 · Medallas
 
@@ -40,7 +42,7 @@ Base: CatholicGPT `464ab265`. Trabajo aislado en `t073`, rama `ext/T-073`.
 - AppEmptyState recibe illustration opcional. AppStateIllustration presenta el recurso a 96 dp, recortado y decorativo (contentDescription null). La resolución de recursos fuerza la configuración Día/Noche efectiva de la app, aunque difiera de la del teléfono.
 - Integración en búsquedas vacías de la app, Biblia, Catecismo, compendio, santos, devociones, oraciones/novenas y preguntas; diario vacío (con sus acciones) y fallo de conexión de Noticias. Se conservan textos y tags.
 - No existe una pantalla o estado vacío de favoritos en esta base; se incluye ill_empty_heart, sin inventar un destino. Se conserva la barra de desconexión aprobada sin el pulido opcional.
-- Diff limpio. Pendiente compilación conjunta y capturas (en especial Noche forzada con sistema Día).
+- Diff limpio y compilación conjunta correcta. Pendientes capturas (en especial Noche forzada con sistema Día).
 
 ## Punto 6 · Capa compartida
 
@@ -50,4 +52,4 @@ Base: CatholicGPT `464ab265`. Trabajo aislado en `t073`, rama `ext/T-073`.
 - 6.4: AppCard(featured = true) en «Hoy en mi camino», vertical y horizontal, mismo radio. Baño ivory.100 al 60 % Día; 8 % Noche para conservar la superficie oscura y el contraste con los textos marfil. Decisión de contraste a revisar por el crítico.
 - 6.5: AppSheet reserva los insets de navegación también cuando tiene footer fijo; si no tiene footer ya reservaba el margen en el contenido.
 - 6.6: franja opaca del lienzo bajo el dock, incluyendo el hueco de 10 dp y el inset inferior.
-- Pendiente compilación conjunta final y capturas. Sin cambios en contenido religioso, datos, versiones, Room o firma de producción.
+- Compilación conjunta correcta; capturas pendientes. Sin cambios en contenido religioso, datos, versiones, Room o firma de producción.
