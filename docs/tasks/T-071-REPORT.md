@@ -79,6 +79,12 @@ Base del crítico: a472385b. Se leyó T-071-REVIEW y T-071-CRITICA-1 y se incorp
 - :app:assembleDebug correcto (7m 31s, 39 tareas: 5 ejecutadas y 34 actualizadas). T071bReaderShotsTest dirigido a t071prayer: 100 % (3m 39s), 130 % (1m 15s), repetición al 130 % con preferencia de tamaño inicializada (6m 41s), todos código 0.
 - Ocho capturas inspeccionadas, al 60 % (493×1069 px), en `docs/tasks/T-071-shots/lector-oracion/`: Padre Nuestro y hoja Texto, Día/Noche, 100/130 %. El selector de tamaño muestra el valor correcto tras ajustar el fixture. Al 130 % la marca de tipografía predeterminada pasa a una segunda línea en la hoja común; no se modifica ese componente compartido. No se ha comprobado reproducción de audio real, teléfono ni suite completa.
 
+## 5 · Día de novena
+
+- En vertical: cabecera de detalle común, título del día y antetítulo de novena; selector de días con selección brand, meditación y oración en tarjeta opaca, medida de lectura compartida y selección de texto. Se conservan el progreso, el texto, las indicaciones, las acciones reales de completar/deshacer y compartir, y la presentación horizontal anterior. La imagen de contenido, cuando existe URL, pasa a una tarjeta 16:9.
+- AppReadingBar con Escuchar y Aa; completar el día usa un botón secundario de contorno. Slot third libre para T-076. Sin cambios en datos ni en el motor de novena.
+- `:app:assembleDebug`: correcto, 11m 25s (39 tareas, 5 ejecutadas y 34 actualizadas). Capturas pendientes.
+
 ## Pendientes de entrega
 
-- Lector de oración: compilado y capturado. Día de novena y Noche: pendientes de compilar, capturar y publicar. Marcadores reales sujetos a T-076.
+- Lector de oración publicado; día de novena compilado, pendiente de evidencias; Noche pendiente. Marcadores reales sujetos a T-076.

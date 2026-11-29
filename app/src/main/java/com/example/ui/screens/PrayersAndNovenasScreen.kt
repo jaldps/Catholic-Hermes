@@ -2750,15 +2750,27 @@ private fun NovenaDayView(
     val listenTitle = "$dayLabel · ${splitNovenaTitle(novena.title.get(currentLanguage), currentLanguage).subject}"
     AppInlineTitle(listenTitle)
     val paragraphs = remember(prayerText) { prayerText.split(Regex("\\n\\s*\\n")).map { it.trim() }.filter { it.isNotEmpty() } }
+    val window = appWindowSize()
+    val portrait = window.height >= window.width
+    val dockInset = appDockInset()
+    val sheetWidth = appReadingMeasure(currentLanguage) + design.spacing.cardPadding * 2
 
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
         Modifier
             .fillMaxSize()
             .testTag("novena_day_reader"),
-        contentPadding = PaddingValues(bottom = appDockInset() + 40.dp)
+        contentPadding = PaddingValues(bottom = dockInset + if (portrait) 104.dp else 40.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         item(key = "hero") {
-            RemoteArtHeader(
+            if (portrait) AppDetailHeader(
+                title = dayLabel,
+                eyebrow = novena.title.get(currentLanguage),
+                meta = if (prayed) currentLanguage.pick("de $total · Rezado", "of $total · Prayed", "de $total · Rezado")
+                    else currentLanguage.pick("de $total", "of $total", "de $total"),
+                titleTag = "novena_day_title"
+            ) else RemoteArtHeader(
                 title = dayLabel,
                 eyebrow = novena.title.get(currentLanguage),
                 imageUrl = novena.imageUrl,
@@ -2797,7 +2809,8 @@ private fun NovenaDayView(
                 activeDay = dayData.dayNumber,
                 prayed = daysPrayed,
                 onSelect = onSelectDay,
-                currentLanguage = currentLanguage
+                currentLanguage = currentLanguage,
+                quietSelection = portrait
             )
             Spacer(Modifier.height(22.dp))
         }
@@ -2809,7 +2822,9 @@ private fun NovenaDayView(
         }
         if (meditation.isNotBlank()) {
             item(key = "meditation") {
-                Column(Modifier.padding(horizontal = design.spacing.gutter)) { PrayerReadingParagraphs(meditation) }
+                if (portrait) AppCard(Modifier.padding(horizontal = design.spacing.gutter).widthIn(max = sheetWidth)) {
+                    SelectionContainer { PrayerReadingText(meditation, highlighted = false, measured = true) }
+                } else Column(Modifier.padding(horizontal = design.spacing.gutter)) { PrayerReadingParagraphs(meditation) }
                 Spacer(Modifier.height(20.dp))
             }
         }
@@ -2827,7 +2842,15 @@ private fun NovenaDayView(
                 Spacer(Modifier.height(22.dp))
             }
         }
-        itemsIndexed(paragraphs, key = { i, _ -> "para_$i" }) { _, para ->
+        if (portrait) item(key = "reading_sheet") {
+            AppCard(Modifier.padding(horizontal = design.spacing.gutter).widthIn(max = sheetWidth)) {
+                SelectionContainer {
+                    Column(verticalArrangement = Arrangement.spacedBy(design.spacing.cardGap)) {
+                        paragraphs.forEach { PrayerReadingText(it, highlighted = false, measured = true) }
+                    }
+                }
+            }
+        } else itemsIndexed(paragraphs, key = { i, _ -> "para_$i" }) { _, para ->
             Box(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp)) {
                 PrayerReadingText(para, highlighted = false)
             }
@@ -2841,7 +2864,14 @@ private fun NovenaDayView(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 if (!prayed) {
-                    AppPrimaryCapsule(
+                    val completeLabel = currentLanguage.pick("Completar día ${dayData.dayNumber}", "Complete day ${dayData.dayNumber}", "Completar dia ${dayData.dayNumber}")
+                    if (portrait) AppSecondaryCapsule(
+                        label = completeLabel,
+                        onClick = { onToggleDay(dayData.dayNumber) },
+                        icon = Icons.Filled.Check,
+                        fillWidth = true,
+                        tag = "complete_novena_day_button"
+                    ) else AppPrimaryCapsule(
                         label = currentLanguage.pick("Completar día ${dayData.dayNumber}", "Complete day ${dayData.dayNumber}", "Completar dia ${dayData.dayNumber}"),
                         onClick = { onToggleDay(dayData.dayNumber) },
                         icon = Icons.Filled.Check,
@@ -2876,6 +2906,29 @@ private fun NovenaDayView(
                 )
             }
         }
+        if (portrait && !novena.imageUrl.isNullOrBlank()) item(key = "day_art") {
+            Spacer(Modifier.height(design.spacing.cardGap))
+            AppCard(Modifier.padding(horizontal = design.spacing.gutter).widthIn(max = sheetWidth)) {
+                AppRemoteImage(
+                    imageUrl = novena.imageUrl,
+                    fallbackAssetPath = rememberFirstAsset(novenaFallbackArt(novena), ArtLily),
+                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(design.shapes.card)
+                )
+            }
+        }
+    }
+    if (portrait) AppReadingBar(
+        textLabel = currentLanguage.pick("Aa, tamaño y fuente del texto", "Aa, text size and font", "Aa, tamanho e fonte do texto"),
+        onText = { showReading = true },
+        textTag = "novena_text_settings",
+        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp),
+        onListen = { if (speaking) onStop() else onListen(prayerText, listenTitle) },
+        listening = speaking,
+        listenLabel = currentLanguage.pick("Escuchar", "Listen", "Ouvir"),
+        pauseLabel = currentLanguage.pick("Detener", "Stop", "Parar"),
+        listenTag = "novena_listen_button"
+        // third stays free for the real bookmark in T-076.
+    )
     }
 
     if (showReading) PrayerReadingSheet(currentLanguage) { showReading = false }
@@ -2888,7 +2941,8 @@ private fun DayStrip(
     activeDay: Int,
     prayed: Set<Int>,
     onSelect: (Int) -> Unit,
-    currentLanguage: AppLanguage
+    currentLanguage: AppLanguage,
+    quietSelection: Boolean = false
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
@@ -2925,14 +2979,16 @@ private fun DayStrip(
                 val circle = Modifier.size(38.dp)
                 Box(
                     when {
-                        active -> circle.background(p.action, CircleShape)
+                        active -> circle.background(if (quietSelection) p.brand else p.action, CircleShape)
                         done -> circle.background(p.success, CircleShape)
                         else -> circle.lumenGlass(CircleShape, lifted = false)
                     },
                     contentAlignment = Alignment.Center
                 ) {
                     if (done && !active) Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(17.dp))
-                    else Text("$day", style = styles.subhead, color = if (active) p.onAction else p.textPrimary)
+                    else Text("$day", style = styles.subhead, color = if (active) {
+                        if (quietSelection) p.onBrand else p.onAction
+                    } else p.textPrimary)
                 }
             }
         }

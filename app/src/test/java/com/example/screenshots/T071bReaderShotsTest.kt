@@ -99,6 +99,8 @@ class T071bReaderShotsTest {
                     compose.onNodeWithTag("novena_start_button").performClick()
                     compose.waitUntil(20_000) { compose.onAllNodesWithTag("novena_day_reader").fetchSemanticsNodes().isNotEmpty() }
                     shot("dia")
+                    compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("complete_novena_day_button"))
+                    shot("final")
                 }
                 else -> {
                     compose.onNodeWithTag("night_compline_reader").assertExists()
