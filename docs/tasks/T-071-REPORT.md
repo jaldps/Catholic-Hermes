@@ -60,7 +60,7 @@ Base del crítico: a472385b. Se leyó T-071-REVIEW y T-071-CRITICA-1 y se incorp
 ## 3 · Orar (raíz)
 
 - Un solo AppListGroup para Otras coronillas y Ayúdame a orar, con pozos de icono del catálogo común y las etiquetas de navegación existentes. Espacios de las tarjetas, búsquedas y mosaicos mediante cardGap/sectionGap. Manos en Básicas y corazón en Intenciones, con el color de texto del tema.
-- :app:assembleDebug correcto (6m 4s, 39 tareas, 5 ejecutadas). Capturas pendientes de generar e inspeccionar; respaldo WIP antes de la entrega.
+- :app:assembleDebug correcto (6m 4s, 39 tareas, 5 ejecutadas). T071OrarShotsTest correcto al 100 % (3m 56s) y 130 % (1m 12s). Cuatro PNG al 60 % (493×1069 px) inspeccionados, en `docs/tasks/T-071-shots/orar/`: `orar_{dia,noche}_{100,130}_411x891.png`. Las dos filas quedan completas y legibles en ambas escalas, los primeros mosaicos visibles al 100 %; al 130 % el mosaico continúa debajo del dock y requiere desplazamiento. El título adaptativo Oraciones/Orar y el dock Mi camino/Ruta son comportamiento preexistente. Sin suite general, teléfono ni verificación interactiva. Crítico pendiente del coordinador.
 
 ## Pendientes de entrega
 
