@@ -681,7 +681,7 @@ private fun Catholic1Banner(
                 if (eyebrowAction != null) {
                     Row(Modifier.heightIn(min = 44.dp).lumenPress(eyebrowAction).tagged(eyebrowTag),
                         verticalAlignment = Alignment.CenterVertically) {
-                        Text(eyebrow, style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.accent,
+                        Text(eyebrow, style = styles.subhead.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium), color = p.accent,
                             modifier = Modifier.weight(1f, fill = false))
                         AppChevron(Modifier.padding(start = 4.dp), tint = p.accent)
                     }
