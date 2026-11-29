@@ -96,3 +96,7 @@ Los siete pasos tienen un icono por tema y el indicador anuncia el paso actual. 
 - Revisión independiente de código y capturas con GPT‑6.2 Astra en solo lectura. Opus no estaba disponible. La revisión señaló la posición y las etiquetas accionables de las filas de avisos, el tinte litúrgico, el mensaje de Noticias, el tamaño de los pozos de Doctrina, el título de la guía cubierto por la barra, la jerarquía del diario y la duplicación de la pregunta diaria y el singular de los recuentos. Se corrigieron los hallazgos en este lote.
 - En vertical, la hoja de «Profundizar» lleva un cierre fijo de 44 dp al pie. El componente compartido coloca su propio cierre en las hojas de altura compacta. La variante de calendario mantiene un selector local porque el compartido solo admite una etiqueta para el grupo y los dos segmentos tienen etiquetas usadas en la app.
 - Las capturas de la guía, el selector de fundamentos, el calendario con registros, el aviso de Noticias guardadas y el botón del mapa se revisaron en detalle. La integración queda a cargo del coordinador.
+
+## Ajustes tras la revisión
+
+La rama `ext/T-075b` contiene los cambios de la revisión del coordinador, sus capturas y la validación. [Informe T-075b](T-075b-REPORT.md)

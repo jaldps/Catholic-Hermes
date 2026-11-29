@@ -13,8 +13,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.LocationOn
-import androidx.compose.material.icons.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -31,10 +30,11 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
 import com.example.data.repository.CatholicDataRepository
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppIcons
+import com.example.ui.design.AppGroupedRow
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
-import com.example.ui.design.AppListGroup
-import com.example.ui.design.AppListRow
 import com.example.ui.design.AppPrimaryCapsule
 import com.example.ui.design.AppSearchBar
 import com.example.ui.design.appDockInset
@@ -42,12 +42,7 @@ import com.example.ui.design.rememberFirstAsset
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 
-/**
- * Parishes is an honest launcher: there is no in-app directory, so the search
- * field, the "near me" button and the quick rows all open Google Maps with a
- * Catholic-church query (Maps resolves "near me" with its own location access,
- * so the app asks for no location permission here).
- */
+/** Hand parish searches to a maps app with a web fallback. */
 @Composable
 fun ParishFinderScreen(
     @Suppress("UNUSED_PARAMETER") repository: CatholicDataRepository,
@@ -71,25 +66,33 @@ fun ParishFinderScreen(
         AppLanguage.PT -> pt
     }
 
-    /** Opens Google Maps (geo: intent first, then the web URL) on [what], optionally near [place]. */
+    val openMapsLabel = strings("Abrir en una app de mapas", "Open in a maps app", "Abrir em um app de mapas")
     fun openMaps(what: String, place: String) {
         val text = if (place.isBlank()) what else "$what $place"
         val q = Uri.encode(text)
-        failed = !(runCatching {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("geo:0,0?q=$q")).setPackage("com.google.android.apps.maps"))
-        }.isSuccess || runCatching {
-            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/search/$q")))
-        }.isSuccess)
+        val geo = Uri.parse("geo:0,0?q=$q")
+        val attempts = listOf(
+            Intent(Intent.ACTION_VIEW, geo).setPackage("com.google.android.apps.maps"),
+            Intent(Intent.ACTION_VIEW, geo),
+            Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/maps/search/$q"))
+        )
+        failed = attempts.none { intent -> runCatching { context.startActivity(intent) }.isSuccess }
     }
 
     val parishQuery = strings("parroquia católica", "catholic church", "igreja católica")
     val quick = listOf(
-        strings("Misa hoy", "Mass today", "Missa hoje") to
-            strings("misa católica hoy", "catholic mass today", "missa católica hoje"),
-        strings("Confesiones", "Confessions", "Confissões") to
-            strings("confesiones iglesia católica", "catholic church confession", "confissões igreja católica"),
-        strings("Adoración", "Adoration", "Adoração") to
+        Triple(
+            strings("Misa hoy", "Mass today", "Missa hoje"), AppIconSlot.MASS,
+            strings("misa católica hoy", "catholic mass today", "missa católica hoje")
+        ),
+        Triple(
+            strings("Confesiones", "Confessions", "Confissões"), AppIconSlot.CONFESSION,
+            strings("confesiones iglesia católica", "catholic church confession", "confissões igreja católica")
+        ),
+        Triple(
+            strings("Adoración", "Adoration", "Adoração"), AppIconSlot.PRAYERS,
             strings("adoración eucarística", "eucharistic adoration", "adoração eucarística")
+        )
     )
 
     LazyColumn(
@@ -101,9 +104,9 @@ fun ParishFinderScreen(
                 title = strings("Parroquias", "Parishes", "Paróquias"),
                 assetPath = hero,
                 meta = strings(
-                    "Busca parroquias en Google Maps. Los resultados no son horarios verificados: confirma los horarios actuales de misa y confesión con la parroquia.",
-                    "Search for parishes in Google Maps. Results are not verified schedules: confirm current Mass and Confession times with the parish.",
-                    "Busque paróquias no Google Maps. Os resultados não são horários verificados: confirme os horários atuais de missa e confissão com a paróquia."
+                    "Confirma los horarios actuales de misa y confesión con la parroquia.",
+                    "Confirm current Mass and Confession times with the parish.",
+                    "Confirme os horários atuais de missa e confissão com a paróquia."
                 ),
                 root = true
             )
@@ -127,7 +130,7 @@ fun ParishFinderScreen(
                     label = strings("Parroquias cerca de mí", "Parishes near me", "Paróquias perto de mim"),
                     onClick = { focus.clearFocus(); openMaps(parishQuery, "") },
                     modifier = Modifier.padding(horizontal = design.spacing.gutter),
-                    icon = Icons.Outlined.LocationOn,
+                    icon = AppIcons.pair(AppIconSlot.PARISH).first,
                     tag = "gps_nearby_maps_button"
                 )
                 Spacer(Modifier.height(10.dp))
@@ -135,10 +138,10 @@ fun ParishFinderScreen(
                     Modifier.padding(horizontal = design.spacing.gutter + 4.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Icon(Icons.Outlined.OpenInNew, null, tint = p.textSecondary, modifier = Modifier.size(16.dp))
+                    Icon(Icons.AutoMirrored.Outlined.OpenInNew, null, tint = p.textSecondary, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(
-                        strings("Se abre en Google Maps", "Opens in Google Maps", "Abre no Google Maps"),
+                        strings("Se abre en una app de mapas", "Opens in a maps app", "Abre em um app de mapas"),
                         style = styles.footnote,
                         color = p.textSecondary
                     )
@@ -146,21 +149,29 @@ fun ParishFinderScreen(
                 if (failed) {
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        strings("No se pudo abrir Google Maps.", "Could not open Google Maps.", "Não foi possível abrir o Google Maps."),
+                        strings("No se pudo abrir el mapa.", "Could not open the map.", "Não foi possível abrir o mapa."),
                         style = styles.footnote,
                         color = p.textSecondary,
                         modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).testTag("parish_maps_error")
                     )
                 }
                 Spacer(Modifier.height(design.spacing.sectionGap))
-                AppListGroup(Modifier.testTag("parish_quick_chips")) {
-                    quick.forEach { (label, query) ->
-                        AppListRow(
+                Column(Modifier.testTag("parish_quick_chips")) {
+                    quick.forEachIndexed { index, (label, slot, query) ->
+                        AppGroupedRow(
                             title = label,
-                            subtitle = strings("Abrir en Google Maps", "Open in Google Maps", "Abrir no Google Maps"),
-                            leadingIcon = Icons.Outlined.OpenInNew,
-                            showsNavigationAffordance = false,
-                            onClick = { focus.clearFocus(); openMaps(query, placeQuery.trim()) }
+                            position = groupPosition(index, quick.size),
+                            leadingIcon = AppIcons.pair(slot).first,
+                            onClick = { focus.clearFocus(); openMaps(query, placeQuery.trim()) },
+                            clickLabel = openMapsLabel,
+                            trailing = {
+                                Icon(
+                                    Icons.AutoMirrored.Outlined.OpenInNew,
+                                    contentDescription = null,
+                                    tint = p.textSecondary,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                            }
                         )
                     }
                 }

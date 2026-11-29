@@ -333,7 +333,7 @@ internal fun MonthCalendar(
                                             Modifier
                                                 .align(Alignment.BottomCenter)
                                                 .padding(bottom = 1.dp)
-                                                .size(4.dp)
+                                                .size(width = 12.dp, height = 2.dp)
                                                 .clip(CircleShape)
                                                 .background(if (isSelected) p.textPrimary else Color.Transparent)
                                         )
@@ -461,7 +461,7 @@ internal fun DiscDayCell(day: Int, count: Int, isToday: Boolean, isFuture: Boole
             text = day.toString(),
             style = styles.caption.copy(fontWeight = if (isToday || count > 0) FontWeight.Bold else FontWeight.Medium),
             color = if (isFuture) p.inkQuiet else p.textPrimary,
-            modifier = Modifier.offset(y = if (count > 0 && !isFuture) (-2).dp else 0.dp)
+            modifier = Modifier.offset(y = if (count > 0 && !isFuture) (-3).dp else 0.dp)
         )
         if (count > 0 && !isFuture) {
             Row(
@@ -469,7 +469,7 @@ internal fun DiscDayCell(day: Int, count: Int, isToday: Boolean, isFuture: Boole
                 horizontalArrangement = Arrangement.spacedBy(2.dp)
             ) {
                 repeat(count.coerceAtMost(3)) {
-                    Box(Modifier.size(2.dp).background(p.textPrimary, CircleShape))
+                    Box(Modifier.size(3.5.dp).background(p.textPrimary, CircleShape))
                 }
             }
         }

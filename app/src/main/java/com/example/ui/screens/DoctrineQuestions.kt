@@ -42,6 +42,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.example.data.models.QuestionDeeper
 import com.example.data.repository.QuestionDeeperCatalog
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppIcons
 import com.example.ui.design.AppIconWell
 import com.example.ui.design.AppGlassIconButton
 import com.example.ui.design.appHasCompactHeight
@@ -410,7 +412,7 @@ internal fun QuestionsRoot(
                         "Catecismo, Didaqué e documentos do Vaticano"
                     ),
                     leading = {
-                        AppIconWell(Icons.Outlined.MenuBook)
+                        AppIconWell(AppIcons.pair(AppIconSlot.STUDY_DOCTRINE).first)
                     },
                     onClick = { nav.open("sources:0") },
                     tag = "sources_entry"

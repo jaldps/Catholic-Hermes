@@ -8,7 +8,6 @@ import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.runtime.*
@@ -237,7 +236,6 @@ fun BeginnerJourneyScreen(currentLanguage: AppLanguage, onOpenBible: () -> Unit,
                 current = selected,
                 fraction = 1f,
                 modifier = Modifier.padding(horizontal = gutter).padding(top = 6.dp, bottom = 18.dp)
-                    .semantics { stateDescription = stepLabel }
                     .testTag("journey_progress"),
                 height = 5.dp
             )
@@ -278,7 +276,7 @@ fun BeginnerJourneyScreen(currentLanguage: AppLanguage, onOpenBible: () -> Unit,
                             0 -> AppIconSlot.MARY_JESUS
                             1 -> AppIconSlot.PRAYERS
                             2 -> AppIconSlot.BIBLE
-                            3 -> AppIconSlot.PILGRIMAGE
+                            3 -> AppIconSlot.MASS
                             4 -> AppIconSlot.CONFESSION
                             5 -> AppIconSlot.PARISH
                             else -> AppIconSlot.HABITS
