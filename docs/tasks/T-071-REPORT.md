@@ -86,6 +86,16 @@ Base del crítico: a472385b. Se leyó T-071-REVIEW y T-071-CRITICA-1 y se incorp
 - `:app:assembleDebug`: correcto, 11m 25s (39 tareas, 5 ejecutadas y 34 actualizadas). Primera ejecución de capturas: se obtuvo el Día 1 en tema Día al 100 %, pero el desplazamiento extra al botón de completar bloqueó el worker de Robolectric en espera de inactividad de Espresso. Se interrumpió únicamente ese worker y se retiró el desplazamiento adicional del fixture. No es un fallo de compilación. Repetición de T071bReaderShotsTest (t071novena): 100 % en 3m 30s y 130 % en 1m 11s, ambos código 0.
 - Cuatro capturas inspeccionadas, reducidas al 60 % (493×1069 px), en `docs/tasks/T-071-shots/dia-novena/`: Día 1 de Novena a Cristo Rey, Día/Noche al 100/130 %. Lectura, selector de días desplazable y barra inferior visibles. El final y el botón de completar no tienen captura por el bloqueo del fixture; no se ha validado la acción de completar ni audio real en teléfono.
 
+## Revisión 3 · Lectores y T-076
+
+- Buzón actualizado y crítica 3 leídos tras el fetch. Merge de origin/CatholicGPT e87d6380 (Catholic1 2.3.0, T-076 integrado) sin conflictos, a11508ed.
+- M1: se elimina el centrado global de las listas de oración y novena. Las hojas se centran explícitamente, con tema, contexto pastoral, selector, intención y botones alineados a la medida de lectura en vertical; el texto mantiene su alineación natural.
+- M3: el lector de oración vertical oculta el dock con AppHideTabBar, como novena. RetainedNavigationTest se adapta al contrato: sin dock dentro del lector, volver y cambiar de pestaña desde Orar. Horizontal en pausa.
+- L: título «Día N de M», meta «Rezado» si corresponde, Compartir en el start de la barra en vertical, Aa con etiqueta «Texto: tamaño y tipo de letra», meditación por párrafos y medida calculada una vez por lector. Herramientas del Rosario con objetivo de 48 dp y 6 dp adicionales de separación.
+- T-076: ReadingBookmarkButton en third de ambas barras, con ReadingReference.Prayer(id) y ReadingReference.Novena(id, día). Sin cambios en almacenamiento ni rutas del coordinador.
+- No hay crédito de arte en el modelo Novena (solo imageUrl); no se inventa. Se conserva la tarjeta 16:9 y su fallback. Solicitudes de capa compartida de la crítica 3 (título compacto truncado, check de Texto al 130 %, glifo Pausa para detener) quedan para el coordinador.
+- :app:assembleDebug correcto (9m 15s, 39 tareas: 7 ejecutadas y 32 actualizadas, salida 0). M2 pendiente de completar. Fixture con acceso directo al día, desplazamiento por índice hacia el final y captura alta de Chiquinquirá (266), en vez de repetir performScrollToNode.
+
 ## Pendientes de entrega
 
-- Lector de oración y día de novena compilados y capturados; Noche pendiente. Marcadores reales sujetos a T-076.
+- Revisión 3: compilada; capturas e inspección pendientes. Noche pendiente; borrador revisado separado del árbol de trabajo. T-076 integrado y botones añadidos, pendientes de verificación visual.

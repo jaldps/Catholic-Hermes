@@ -43,7 +43,7 @@ class T071bReaderShotsTest {
 
     private fun capture(dark: Boolean) {
         val screen = System.getProperty("shots.only") ?: return
-        if (screen !in setOf("t071prayer", "t071novena", "t071night")) return
+        if (screen !in setOf("t071prayer", "t071novena", "t071night", "t071novena266")) return
         val scale = System.getProperty("shots.scale")?.toFloatOrNull() ?: 1f
         val lang = AppLanguage.ES
         val context = ApplicationProvider.getApplicationContext<Application>()
@@ -58,14 +58,15 @@ class T071bReaderShotsTest {
         val office = androidx.compose.runtime.mutableIntStateOf(0)
         val folder = when (screen) {
             "t071prayer" -> "lector-oracion"
-            "t071novena" -> "dia-novena"
+            "t071novena", "t071novena266" -> "revision-3/dia-novena"
             else -> "noche"
         }
         val suffix = "${if (dark) "noche" else "dia"}_${(scale * 100).toInt()}"
-        fun shot(name: String) = landscapeCapture(compose, compose.activity, 411, 891,
+        val height = if (screen == "t071novena266") 1800 else 891
+        fun shot(name: String) = landscapeCapture(compose, compose.activity, 411, height,
             File("build/screenshots/t071/$folder/${name}_$suffix.png"))
         try {
-            landscapeViewport(compose, compose.activity, 411, 891)
+            landscapeViewport(compose, compose.activity, 411, height)
             compose.setContent {
                 SanctaFidesTheme(designLanguage = DesignLanguage.CATHOLIC1.id, darkModeSetting = if (dark) "DARK" else "LIGHT", fontScale = scale, reduceMotion = true) {
                     CompositionLocalProvider(LocalInspectionMode provides true, LocalPreferencesStore provides store) {
@@ -77,8 +78,13 @@ class T071bReaderShotsTest {
                             key(office.intValue) {
                                 PrayersAndNovenasScreen(repo, narrator, lang, dao = database.dao(),
                                     initialPrayerId = if (screen == "t071prayer") "our_father" else null,
-                                    initialNovenaId = if (screen == "t071novena") "novena-a-cristo-rey" else null,
-                                    initialTab = when (screen) { "t071night" -> 2; "t071novena" -> 1; else -> 0 },
+                                    initialNovenaId = when (screen) {
+                                        "t071novena" -> "novena-a-cristo-rey"
+                                        "t071novena266" -> "novena-a-nuestra-senora-de-chiquinquira"
+                                        else -> null
+                                    },
+                                    initialNovenaDay = if (screen.startsWith("t071novena")) 1 else null,
+                                    initialTab = when (screen) { "t071night" -> 2; "t071novena", "t071novena266" -> 1; else -> 0 },
                                     initialNightOfficeTab = office.intValue)
                             }
                         }
@@ -89,16 +95,25 @@ class T071bReaderShotsTest {
             when (screen) {
                 "t071prayer" -> {
                     compose.onNodeWithTag("prayer_detail_our_father").assertExists()
+                    compose.onNodeWithTag("nav_bible").assertDoesNotExist()
                     shot("padrenuestro")
                     compose.onNodeWithTag("prayer_text_settings").performClick()
                     shot("texto")
                 }
                 "t071novena" -> {
-                    compose.waitUntil(20_000) { compose.onAllNodesWithTag("novena_detail_novena-a-cristo-rey").fetchSemanticsNodes().isNotEmpty() }
-                    compose.onNodeWithTag("novena_detail_novena-a-cristo-rey").performScrollToNode(hasTestTag("novena_start_button"))
-                    compose.onNodeWithTag("novena_start_button").performClick()
                     compose.waitUntil(20_000) { compose.onAllNodesWithTag("novena_day_reader").fetchSemanticsNodes().isNotEmpty() }
                     shot("dia")
+                    // Christ the King day 1: hero, day strip, reading sheet, completion, art.
+                    compose.onNodeWithTag("novena_day_reader").performScrollToIndex(3)
+                    compose.onNodeWithTag("complete_novena_day_button").assertIsDisplayed()
+                    shot("final")
+                    compose.onNodeWithTag("complete_novena_day_button").performClick()
+                    compose.waitUntil(20_000) { compose.onAllNodesWithText("Deshacer día").fetchSemanticsNodes().isNotEmpty() }
+                    shot("rezado")
+                }
+                "t071novena266" -> {
+                    compose.waitUntil(20_000) { compose.onAllNodesWithTag("novena_day_reader").fetchSemanticsNodes().isNotEmpty() }
+                    shot("chiquinquira")
                 }
                 else -> {
                     compose.onNodeWithTag("night_compline_reader").assertExists()

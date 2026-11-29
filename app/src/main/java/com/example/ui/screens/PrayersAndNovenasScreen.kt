@@ -112,6 +112,7 @@ import com.example.data.liturgy.LiturgicalSeason
 import com.example.data.local.NovenaProgressEntity
 import com.example.data.local.SanctaFidesDao
 import com.example.data.models.AppLanguage
+import com.example.data.bookmarks.ReadingReference
 import com.example.data.models.Novena
 import com.example.data.models.NovenaProvenance
 import com.example.data.models.NovenaStatus
@@ -1267,15 +1268,16 @@ internal fun PrayerDetailView(
     ).joinToString(" · ")
     val window = appWindowSize()
     val portrait = window.height >= window.width
+    AppHideTabBar(hidden = portrait)
     val dockInset = appDockInset()
+    val measure = appReadingMeasure(currentLanguage)
 
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
         Modifier
             .fillMaxSize()
             .testTag("prayer_detail_${prayer.id}"),
-        contentPadding = PaddingValues(bottom = if (portrait) dockInset + 104.dp else bottomPadding),
-        horizontalAlignment = Alignment.CenterHorizontally
+        contentPadding = PaddingValues(bottom = if (portrait) dockInset + 104.dp else bottomPadding)
     ) {
         item(key = "header") {
             AppDetailHeader(
@@ -1288,15 +1290,16 @@ internal fun PrayerDetailView(
         }
         item(key = "text") {
             val body: @Composable () -> Unit = {
-                PrayerReadingText(leader, highlighted = currentlySpeaking == leader, measured = portrait)
+                PrayerReadingText(leader, highlighted = currentlySpeaking == leader, measured = portrait, readingMeasure = measure)
                 if (response != null) {
                     Spacer(Modifier.height(if (portrait) design.spacing.cardGap else 16.dp))
-                    PrayerReadingText(response, highlighted = currentlySpeaking == response, measured = portrait)
+                    PrayerReadingText(response, highlighted = currentlySpeaking == response, measured = portrait, readingMeasure = measure)
                 }
             }
-            if (portrait) AppCard(Modifier.padding(horizontal = design.spacing.gutter)
-                .widthIn(max = appReadingMeasure(currentLanguage) + design.spacing.cardPadding * 2)) {
-                SelectionContainer { Column { body() } }
+            if (portrait) Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+                AppCard(Modifier.widthIn(max = measure + design.spacing.cardPadding * 2)) {
+                    SelectionContainer { Column { body() } }
+                }
             } else Column(
                 Modifier
                     .fillMaxWidth()
@@ -1352,7 +1355,7 @@ internal fun PrayerDetailView(
         }
     }
     if (portrait) AppReadingBar(
-        textLabel = currentLanguage.pick("Aa, tamaño y fuente del texto", "Aa, text size and font", "Aa, tamanho e fonte do texto"),
+        textLabel = currentLanguage.pick("Texto: tamaño y tipo de letra", "Text: size and font", "Texto: tamanho e tipo de letra"),
         onText = { showReading = true },
         textTag = "prayer_text_settings",
         modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp),
@@ -1366,8 +1369,8 @@ internal fun PrayerDetailView(
                 currentLanguage.pick("Compartir", "Share", "Compartilhar"),
                 onClick = { sharePrayerText(context, title, listOfNotNull(leader, response).joinToString("\n\n")) },
                 tag = "share_prayer_${prayer.id}")
-        }
-        // third stays free for the real bookmark in T-076.
+        },
+        third = { ReadingBookmarkButton(ReadingReference.Prayer(prayer.id), title, currentLanguage) }
     )
     }
 
@@ -2753,28 +2756,28 @@ private fun NovenaDayView(
     val speaking = currentlySpeaking != null
     val total = novena.days.size
     val dayLabel = dayTitle(currentLanguage, dayData.dayNumber)
+    val fullDayLabel = currentLanguage.pick("$dayLabel de $total", "$dayLabel of $total", "$dayLabel de $total")
     val listenTitle = "$dayLabel · ${splitNovenaTitle(novena.title.get(currentLanguage), currentLanguage).subject}"
     AppInlineTitle(listenTitle)
     val paragraphs = remember(prayerText) { prayerText.split(Regex("\\n\\s*\\n")).map { it.trim() }.filter { it.isNotEmpty() } }
     val window = appWindowSize()
     val portrait = window.height >= window.width
     val dockInset = appDockInset()
-    val sheetWidth = appReadingMeasure(currentLanguage) + design.spacing.cardPadding * 2
+    val measure = appReadingMeasure(currentLanguage)
+    val sheetWidth = measure + design.spacing.cardPadding * 2
 
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
         Modifier
             .fillMaxSize()
             .testTag("novena_day_reader"),
-        contentPadding = PaddingValues(bottom = dockInset + if (portrait) 104.dp else 40.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+        contentPadding = PaddingValues(bottom = dockInset + if (portrait) 104.dp else 40.dp)
     ) {
         item(key = "hero") {
             if (portrait) AppDetailHeader(
-                title = dayLabel,
+                title = fullDayLabel,
                 eyebrow = novena.title.get(currentLanguage),
-                meta = if (prayed) currentLanguage.pick("de $total · Rezado", "of $total · Prayed", "de $total · Rezado")
-                    else currentLanguage.pick("de $total", "of $total", "de $total"),
+                meta = if (prayed) currentLanguage.pick("Rezado", "Prayed", "Rezado") else null,
                 titleTag = "novena_day_title"
             ) else RemoteArtHeader(
                 title = dayLabel,
@@ -2803,13 +2806,17 @@ private fun NovenaDayView(
             }
         }
         if ("pastoral_review" in novena.tags) item(key = "pastoral_context") {
-            Column(Modifier.padding(horizontal = design.spacing.gutter, vertical = 16.dp)) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth().padding(vertical = 16.dp)) {
                 Text(currentLanguage.pick("Revisión pastoral pendiente", "Pastoral review pending", "Revisão pastoral pendente"), style = styles.headline, color = p.textPrimary)
                 Spacer(Modifier.height(8.dp))
                 Text(novena.description.get(currentLanguage), style = styles.callout, color = p.textSecondary)
             }
+            }
         }
         item(key = "strip") {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth + design.spacing.gutter * 2) else Modifier).fillMaxWidth()) {
             DayStrip(
                 days = novena.days.map { it.dayNumber },
                 activeDay = dayData.dayNumber,
@@ -2819,25 +2826,32 @@ private fun NovenaDayView(
                 quietSelection = portrait
             )
             Spacer(Modifier.height(22.dp))
+            }
+            }
         }
         if (theme != null) {
             item(key = "theme") {
-                Text(theme, style = styles.title2, color = p.textPrimary, modifier = Modifier.padding(horizontal = design.spacing.gutter))
+                Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+                    Text(theme, style = styles.title2, color = p.textPrimary,
+                        modifier = Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth())
+                }
                 Spacer(Modifier.height(14.dp))
             }
         }
         if (meditation.isNotBlank()) {
             item(key = "meditation") {
-                if (portrait) AppCard(Modifier.padding(horizontal = design.spacing.gutter).widthIn(max = sheetWidth)) {
-                    SelectionContainer { PrayerReadingText(meditation, highlighted = false, measured = true) }
+                if (portrait) Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+                    AppCard(Modifier.widthIn(max = sheetWidth)) {
+                        SelectionContainer { PrayerReadingParagraphs(meditation, measured = true, readingMeasure = measure) }
+                    }
                 } else Column(Modifier.padding(horizontal = design.spacing.gutter)) { PrayerReadingParagraphs(meditation) }
                 Spacer(Modifier.height(20.dp))
             }
         }
         if (guidance.isNotBlank()) {
             item(key = "guidance") {
-                Box(Modifier.padding(horizontal = design.spacing.gutter)) {
-                    AppGlassSurface(Modifier.fillMaxWidth(), contentPadding = PaddingValues(18.dp)) {
+                Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+                    AppGlassSurface(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth(), contentPadding = PaddingValues(18.dp)) {
                         Column {
                             Text(currentLanguage.pick("Tu intención", "Your intention", "Sua intenção"), style = styles.footnote, color = p.textSecondary)
                             Spacer(Modifier.height(4.dp))
@@ -2849,12 +2863,14 @@ private fun NovenaDayView(
             }
         }
         if (portrait) item(key = "reading_sheet") {
-            AppCard(Modifier.padding(horizontal = design.spacing.gutter).widthIn(max = sheetWidth)) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+            AppCard(Modifier.widthIn(max = sheetWidth)) {
                 SelectionContainer {
                     Column(verticalArrangement = Arrangement.spacedBy(design.spacing.cardGap)) {
-                        paragraphs.forEach { PrayerReadingText(it, highlighted = false, measured = true) }
+                        paragraphs.forEach { PrayerReadingText(it, highlighted = false, measured = true, readingMeasure = measure) }
                     }
                 }
+            }
             }
         } else itemsIndexed(paragraphs, key = { i, _ -> "para_$i" }) { _, para ->
             Box(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp)) {
@@ -2862,10 +2878,11 @@ private fun NovenaDayView(
             }
         }
         item(key = "complete") {
+            Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
             Column(
                 Modifier
+                    .then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier)
                     .fillMaxWidth()
-                    .padding(horizontal = design.spacing.gutter)
                     .padding(top = 22.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -2903,6 +2920,7 @@ private fun NovenaDayView(
                         tag = "complete_novena_day_button"
                     )
                 }
+                if (!portrait) {
                 Spacer(Modifier.height(18.dp))
                 AppSecondaryCapsule(
                     label = currentLanguage.pick("Compartir", "Share", "Compartilhar"),
@@ -2910,21 +2928,25 @@ private fun NovenaDayView(
                     onClick = { sharePrayerText(context, "${novena.title.get(currentLanguage)} · $dayLabel", prayerText) },
                     tag = "share_novena_day"
                 )
+                }
+            }
             }
         }
         if (portrait && !novena.imageUrl.isNullOrBlank()) item(key = "day_art") {
             Spacer(Modifier.height(design.spacing.cardGap))
-            AppCard(Modifier.padding(horizontal = design.spacing.gutter).widthIn(max = sheetWidth)) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+            AppCard(Modifier.widthIn(max = sheetWidth)) {
                 AppRemoteImage(
                     imageUrl = novena.imageUrl,
                     fallbackAssetPath = rememberFirstAsset(novenaFallbackArt(novena), ArtLily),
                     modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(design.shapes.card)
                 )
             }
+            }
         }
     }
     if (portrait) AppReadingBar(
-        textLabel = currentLanguage.pick("Aa, tamaño y fuente del texto", "Aa, text size and font", "Aa, tamanho e fonte do texto"),
+        textLabel = currentLanguage.pick("Texto: tamaño y tipo de letra", "Text: size and font", "Texto: tamanho e tipo de letra"),
         onText = { showReading = true },
         textTag = "novena_text_settings",
         modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp),
@@ -2932,8 +2954,14 @@ private fun NovenaDayView(
         listening = speaking,
         listenLabel = currentLanguage.pick("Escuchar", "Listen", "Ouvir"),
         pauseLabel = currentLanguage.pick("Detener", "Stop", "Parar"),
-        listenTag = "novena_listen_button"
-        // third stays free for the real bookmark in T-076.
+        listenTag = "novena_listen_button",
+        start = {
+            AppActionBarItem(Icons.Outlined.IosShare,
+                currentLanguage.pick("Compartir", "Share", "Compartilhar"),
+                onClick = { sharePrayerText(context, "${novena.title.get(currentLanguage)} · $dayLabel", prayerText) },
+                tag = "share_novena_day")
+        },
+        third = { ReadingBookmarkButton(ReadingReference.Novena(novena.id, dayData.dayNumber), listenTitle, currentLanguage) }
     )
     }
 
@@ -3005,7 +3033,7 @@ private fun DayStrip(
 
 /** Prayer text in the reader font; a soft glass wash while it is being read aloud. */
 @Composable
-internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Modifier = Modifier, measured: Boolean = false) {
+internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Modifier = Modifier, measured: Boolean = false, readingMeasure: Dp? = null) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val p = design.palette
@@ -3017,7 +3045,7 @@ internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Mod
         style = styles.reading,
         color = p.textPrimary,
         modifier = modifier
-            .then(if (measured) Modifier.widthIn(max = appReadingMeasure()) else Modifier)
+            .then(if (measured) Modifier.widthIn(max = readingMeasure ?: appReadingMeasure()) else Modifier)
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(wash)
@@ -3027,10 +3055,10 @@ internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Mod
 
 /** Paragraphs separated by blank lines, in the reader font. */
 @Composable
-internal fun PrayerReadingParagraphs(text: String) {
+internal fun PrayerReadingParagraphs(text: String, measured: Boolean = false, readingMeasure: Dp? = null) {
     val paragraphs = text.split(Regex("\\n\\s*\\n")).map { it.trim() }.filter { it.isNotEmpty() }
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        paragraphs.forEach { PrayerReadingText(it, highlighted = false) }
+        paragraphs.forEach { PrayerReadingText(it, highlighted = false, measured = measured, readingMeasure = readingMeasure) }
     }
 }
 

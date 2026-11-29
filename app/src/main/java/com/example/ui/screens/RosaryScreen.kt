@@ -2821,8 +2821,8 @@ private fun CatholicRosaryTransport(
             CatholicTransportKey(Icons.Rounded.SkipNext, lang.pick("Siguiente", "Next", "Seguinte"),
                 spec.nextTag, canNext, true, onNext, Modifier.weight(1f))
         }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f).heightIn(min = 44.dp).lumenPress(onGuide, role = Role.Switch)
+        Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onGuide, role = Role.Switch)
                 .testTag("prayer_instructions_toggle").semantics {
                     toggleableState = if (guideOn) ToggleableState.On else ToggleableState.Off
                     contentDescription = lang.pick("Guía, instrucciones", "Guide, instructions", "Guia, instruções")
@@ -2830,15 +2830,15 @@ private fun CatholicRosaryTransport(
                 CatholicReadingTool(if (guideOn) Icons.Filled.Description else Icons.Outlined.Description,
                     lang.pick("Guía", "Guide", "Guia"))
             }
-            Box(Modifier.weight(1f).heightIn(min = 44.dp).lumenPress(onReading)
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onReading)
                 .testTag("rosary_reading_settings").semantics {
-                    contentDescription = lang.pick("Aa, tamaño y fuente del texto", "Aa, text size and font", "Aa, tamanho e fonte do texto")
+                    contentDescription = lang.pick("Texto: tamaño y tipo de letra", "Text: size and font", "Texto: tamanho e tipo de letra")
                 }, contentAlignment = Alignment.Center) {
                 CatholicReadingTool(Icons.Outlined.TextFields, "Aa")
             }
             // The current position is saved automatically. This is the real
             // map/voice options, not a pretend bookmark.
-            Box(Modifier.weight(1f).heightIn(min = 44.dp).lumenPress(onOptions)
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onOptions)
                 .testTag("rosary_options_button").semantics {
                     contentDescription = if (spec.isRosary) lang.pick("Opciones del rosario", "Rosary options", "Opções do terço")
                         else lang.pick("Opciones de la coronilla", "Chaplet options", "Opções da coroinha")
