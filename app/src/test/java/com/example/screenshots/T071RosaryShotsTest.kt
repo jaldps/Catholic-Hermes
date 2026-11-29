@@ -7,6 +7,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.LandscapeRealAppFixture
@@ -72,8 +77,12 @@ class T071RosaryShotsTest {
                 shot("rosario_arte")
             }
             val mercyLabel = when (lang) { AppLanguage.ES -> "Coronilla"; AppLanguage.EN -> "Chaplet"; AppLanguage.PT -> "Coroinha" }
-            compose.onNodeWithText(mercyLabel, useUnmergedTree = true).performScrollTo().performClick()
+            // Invoke the actual tab action, not a pixel tap potentially covered by the
+            // compact header after a programmatic scroll on the narrow viewport.
+            val mercyTab = compose.onNode(hasText(mercyLabel) and hasClickAction())
+            mercyTab.performSemanticsAction(SemanticsActions.OnClick)
             compose.waitForIdle()
+            mercyTab.assertIsSelected()
             shot("coronilla_cabecera")
             compose.onNodeWithTag("prayer_text_art", useUnmergedTree = true).performScrollTo()
             shot("coronilla_lectura")
