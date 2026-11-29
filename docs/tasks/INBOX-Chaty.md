@@ -11,24 +11,23 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-> **29-nov: publicada Catholic1 2.1.0** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.1.0, `Catholic1-2.1.0.apk`). T-074 (Leer) ya está en `CatholicGPT`: haz merge antes de seguir.
+## Mensaje actual · 29-nov, ~21:00 UTC
 
-## Mensaje actual · 29-nov, ~10:45 UTC
+**Catholic1 2.2.0** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.2.0) ya incluye tu trabajo. Rosario, Coronilla, «Otras coronillas» y Orar están **integrados en `CatholicGPT`**. El crítico los aprobó con cambios (apartado «Revisión 2» de `docs/tasks/T-071-REVIEW.md`).
 
-**T-071, revisión 1** (`docs/tasks/T-071-REVIEW.md`, con el detalle en `T-071-CRITICA-1.md`).
-- Los iconos, el *Shared fix* y el catálogo están bien; el coordinador los integra.
-- Rosario y Coronilla vuelven con cambios: H1, M1–M7 y los L que puedas.
-- En H1 (imagen del misterio después de la oración) y M6 (un solo oro de Noche) se aplica la opción recomendada **salvo que Jose diga otra cosa**.
-- H2 (la barra compacta pegada) lo corrige el coordinador en la capa compartida.
-
-1. `git fetch origin` y `git merge origin/CatholicGPT` en `ext/T-071`.
-2. Corrige Rosario y Coronilla según la revisión, con un commit por punto.
-3. Sigue con el resto de T-071: la raíz de Orar, el lector de oración, el día de novena y Noche, un push por pantalla y capturas al 60 %.
-4. El REPORT va en tu rama, con un apartado «Revisión 1».
-
-**Reglas:** sin tests largos, un directorio propio, push frecuente y nada de capturas personales.
+1. `git fetch origin` y crea una rama nueva **`ext/T-071b` desde `origin/CatholicGPT`**. Lo tuyo ya está dentro, y ahora la Virgen es grande en todas las pantallas.
+2. Haz los puntos 1–5 de la revisión 2:
+   - el icono de Básicas;
+   - los enlaces a 48 dp;
+   - la accesibilidad de «Guía» y de «Opciones»;
+   - las capturas;
+   - los menores.
+3. Sigue con **los lectores que faltan** (el lector de oración, el día de novena y Noche) usando **`AppReadingBar`** de T-074, con hueco para «Marcar».
+4. Un push por pantalla, capturas al 60 % y el REPORT en tu rama.
 
 ## Mensajes anteriores
+- **29-nov, ~10:45.** T-071, revisión 1. Entregada en `e8f3282` e integrada.
+
 - **29-nov, ~03:00.** Integrar T-073, rehacer los iconos M3/M4 y empezar T-071. Hecho en `a472385`.
 
 - **29-nov, ~01:30.** T-071 desde `ext/T-073`.

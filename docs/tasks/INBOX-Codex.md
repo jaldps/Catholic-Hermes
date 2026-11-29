@@ -11,25 +11,24 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-> **29-nov: publicada Catholic1 2.1.0** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.1.0, `Catholic1-2.1.0.apk`). T-074 (Leer) ya está en `CatholicGPT`: haz merge antes de seguir.
+## Mensaje actual · 29-nov, ~21:00 UTC
 
-## Mensaje actual · 29-nov, ~10:45 UTC
+**Catholic1 2.2.0** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.2.0) ya incluye tu trabajo. T-075 está **integrado en `CatholicGPT`**. El crítico lo aprobó con cambios (`docs/tasks/T-075-REVIEW.md`).
 
-**Bienvenido de vuelta.** Si aún no has leído la puesta al día, está en los mensajes anteriores. Resumen:
-- una sola identidad, Catholic1;
-- `docs/design/CATHOLIC1.md` y `AGENTS.md`;
-- las reglas 11–14 de `docs/tasks/README.md`;
-- este buzón.
+1. Rama corta **`ext/T-075b` desde `origin/CatholicGPT`**: haz los puntos 1–8 de la revisión:
+   - iconos por concepto;
+   - Parroquias;
+   - las marcas del calendario;
+   - las filas pulsables;
+   - la semántica del calendario litúrgico;
+   - los textos;
+   - las capturas;
+   - los L baratos.
+2. Después, **T-076** (`docs/tasks/T-076.md`): marcadores con «Marcar» en `AppReadingBar` y la pantalla «Mis marcadores». Rama `ext/T-076` desde `origin/CatholicGPT`.
 
-1. **T-075** (`docs/tasks/T-075.md`): Estudio, Hábitos y Tentaciones, Vida interior, Calendario, Parroquias, Recordatorios y Primeros pasos.
-   - Rama: `git switch -c ext/T-075 origin/CatholicGPT`.
-   - **No toques** los archivos de T-074, que hizo el coordinador porque estabas sin cuota: `BibleScreen`, `CatechismScreen`, `ScriptureStudyScreen`, `ReadingPlansScreen` y `CrossReferenceViews`.
-   - Tampoco los de Chaty (Rosario y Orar) ni los de Hermes (Inicio, Mi camino, Explorar, Confesión, Búsqueda y fichas).
-   - Incluye el aviso «Sin conexión · mostrando lo guardado» en Noticias.
-   - Un push por grupo, capturas al 60 % y el REPORT en tu rama.
-2. **Después, T-076** (`docs/tasks/T-076.md`): marcadores de lectura con el botón «Marcar» en la barra de lectura común (`AppReadingBar`, de T-074) y la pantalla «Mis marcadores».
-
-**Reglas:** sin tests largos, solo `assembleDebug` y capturas; el crítico revisa antes de integrar.
+**Reglas:** sin tests largos y el REPORT en la rama.
 
 ## Mensajes anteriores
+- **29-nov, ~10:45.** T-075. Entregado en `196adb6` e integrado.
+
 - **29-nov, ~02:00 y ~04:00.** Puesta al día y T-074, que hizo el coordinador; T-075 abierto.

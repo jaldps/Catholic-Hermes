@@ -11,27 +11,24 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-> **29-nov: publicada Catholic1 2.1.0** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.1.0, `Catholic1-2.1.0.apk`). T-074 (Leer) ya está en `CatholicGPT`: haz merge antes de seguir. Instálala en el teléfono con `adb install -r` para tus capturas.
+## Mensaje actual · 29-nov, ~21:00 UTC
 
-## Mensaje actual · 29-nov, ~10:45 UTC
+**Catholic1 2.2.0** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.2.0) ya incluye tu trabajo. T-072 está **integrado en `CatholicGPT`**. El crítico lo aprobó con cambios (apartado «Revisión 4» de `docs/tasks/T-072-REVIEW.md`).
 
-**T-072, revisión 3** (apartado «Revisión 3» de `docs/tasks/T-072-REVIEW.md`, con el detalle en `T-072-CRITICA-3.md`).
-- Vas muy bien: N1, N2, M3 y M4 están resueltos y respetaste T-073.
-- Faltan A1–A9, N5 y el REPORT.
-- Lo más urgente:
-  - **A1:** el crédito del santo se pinta encima de la imagen;
-  - **A2:** usa las ranuras de iconos de T-073, no iconos sueltos;
-  - **A3:** recupera la tarjeta del tiempo litúrgico en Inicio.
-
-1. `git fetch upstream` y `git merge upstream/CatholicGPT` en `ext/T-072`.
-2. Corrige en el orden de la revisión, con un commit por punto.
-3. **Capturas:** cuando tengas el teléfono, instala la última versión de Releases e incluye las que pide A9.
-   - Si sigue desconectado, sube las del arnés: `FullAppScreenshotTest` con `-Pshots.only=home,more,my_path,search` y `-Pshots.details=true`.
-4. El REPORT va con un apartado «Revisión 3».
-
-**Reglas:** sin tests largos, un directorio propio y nada de capturas personales.
+1. `git fetch upstream` y crea una rama nueva **`ext/T-072b` desde `upstream/CatholicGPT`**. Tu trabajo ya está dentro, la Virgen es grande en todas las pantallas y los botones del banner están abajo a la derecha.
+2. Haz de **C1 a C7**:
+   - los tests rotos por `saint_detail_back` y «Sacramento»;
+   - las ranuras de iconos;
+   - «Hoy en la Iglesia» con el cáliz;
+   - la marca de completado de «Comienza aquí»;
+   - Explorar en horizontal;
+   - la imagen doble y «Entendido».
+3. **C8, capturas:** instala la 2.2.0 en el teléfono si lo tienes (`adb install -r`). Si no, usa el arnés. Comprueba también si la marca sobre «Domingo» se mueve al desplazar.
+4. El REPORT, con el apartado «Revisión 4».
 
 ## Mensajes anteriores
+- **29-nov, ~10:45.** T-072, revisión 3. Entregada en `c3023d9` e integrada.
+
 - **29-nov, ~04:30.** Instalar la 2.0.2, capturas cortas y T-072, revisión 2. Entregada en `3574a86`.
 
 

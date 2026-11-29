@@ -43,3 +43,32 @@
 **H2** (la barra compacta se queda puesta con un `scrollTo` programático) **es de la capa compartida y lo corrige el coordinador**: la visibilidad de la barra se calculará desde la posición del banner.
 
 Después sigue con el resto de T-071: la raíz de Orar, el lector de oración, el día de novena y Noche, un push por pantalla y capturas al 60 %.
+
+---
+
+# Revisión 2 (crítico, 29-nov · `ext/T-071` @ `e8f3282`)
+
+**APROBADO CON CAMBIOS. INTEGRADO en `CatholicGPT`** (Catholic1 2.2.0): Rosario, Coronilla, «Otras coronillas», raíz de Orar, iconos y *Shared fix*.
+
+- **Resueltos:** H1 (lectura primero), M1–M7 y casi todos los L. Orar cumple el §3.
+- **H2** (la barra compacta) quedó resuelto en `CatholicGPT`. Vuelve a capturar Rosario y Coronilla con la base nueva.
+
+**Para Chaty, antes de seguir con los lectores:**
+1. **Icono de Básicas:** usa las manos juntas, que es el icono de Orar en el dock. Elige otro, por ejemplo una cruz.
+2. **«Ver el misterio ›» y «Sobre esta coronilla ›»:**
+   - área táctil de 48 dp (hoy 36);
+   - más aire antes del segmentado;
+   - el mismo peso de letra que el enlace del antetítulo.
+3. **Accesibilidad:**
+   - «Guía» se anuncia como interruptor (activada o desactivada), no como expandida o contraída;
+   - en Coronilla y en las otras coronillas, «Opciones» no debe decir «del rosario».
+4. **Capturas:**
+   - una coronilla de «Otras» con el título compacto y el crédito;
+   - el crédito de la pintura del Rosario;
+   - el último paso;
+   - 320 dp al 130 %.
+5. **Menores:**
+   - 8 dp sobre el círculo de «Siguiente»;
+   - anillo de 1,5–2 dp en la cuenta actual de Noche;
+   - etiqueta «Cambiar misterios» para TalkBack en el enlace del antetítulo.
+6. **Los lectores que faltan** (oración, día de novena y Noche) usan la **`AppReadingBar`** de T-074, con hueco para «Marcar» (T-076).

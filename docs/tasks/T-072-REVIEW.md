@@ -226,3 +226,45 @@ Capturas nuevas al 60 % y REPORT actualizado. El crítico revisa otra vez **solo
 11. **REPORT:**
     - quita «默认值»;
     - lista los tests que habrá que actualizar: `nav_saints`, `nav_confession`, `read_mass_full_button`, `daily_missal_error`, `liturgical_calendar_widget`, `daily_mass_card` y `saint_detail_back`.
+
+---
+
+# Revisión 4 (crítico, 29-nov · `ext/T-072` @ `c3023d9`)
+
+**APROBADO CON CAMBIOS. INTEGRADO en `CatholicGPT`** (Catholic1 2.2.0).
+
+- **Resueltos:** A1, A3, A4 en vertical, A5, A7, A8 y el REPORT. No revierte nada de T-073 ni de T-074.
+- **Pendiente:** el visto bueno visual. Faltan las capturas de esta ronda.
+
+**Para Hermes:**
+1. **C1 (tests):** quitaste `saint_detail_back`. `SaintsLandscapeL5Test` y `NarrationEntryPointsTest` componen `SaintsScreen` sin scaffold, y ahí no hay `nav_back`. `TabletLayoutTest` también falla.
+   - Arregla esos tests: el «atrás» del sistema con `pressBack` o el dispatcher, y reescribe la aserción del panel doble.
+   - Ponlos en la lista del REPORT.
+   - No ejecutes la suite, solo esas clases si el dueño lo permite.
+2. **C2, ranuras de iconos:**
+   - «Primeros pasos» con la ranura `BEGINNER`; hoy sale sin icono en vertical;
+   - en `FidelityCard`, `PATH` y `TEMPTATIONS` en lugar de `Route` y `Shield`;
+   - en Búsqueda, `PRAYERS` para oración, novena y devoción;
+   - quita los imports muertos.
+3. **C3:** `ConfessionInteractionTest:140` busca «El sacramento», pero ahora es «Sacramento». Además, `AppCheckRow` lleva dos `testTag` en el mismo nodo: vuelve a como estaba.
+4. **C4, Inicio:**
+   - devuelve el encabezado **«Hoy en la Iglesia»** (§7, punto 5);
+   - en domingo no repitas «Domingo: día de la Eucaristía» tras el nombre del domingo;
+   - deja que la tarjeta use dos líneas;
+   - la fila «Liturgia del día» con la ranura **`MASS`** (el cáliz) y `subtitle = null` si no hay Evangelio.
+5. **C5:** «Comienza aquí» se oculta solo con una **marca explícita de completado**, no con `step >= 6`. El perfil practicante no debe perderlo sin haber empezado.
+6. **C6:** Explorar en horizontal con el mismo orden y los mismos grupos que en vertical.
+7. **C7:**
+   - la imagen doble del santo y de la devoción en horizontal;
+   - quita el « · 22 %» redundante de la novena;
+   - «Entendido» con el botón de texto del kit.
+8. **C8, capturas** de Día y de Noche, cuando tengas el teléfono:
+   - Inicio arriba;
+   - Mi camino;
+   - la ficha de santo (para N5);
+   - Confesión: Mi lista › Terminar y borrar › diálogo;
+   - Explorar de Noche.
+   
+   Si no tienes el teléfono, usa el arnés.
+
+**Glifo sobre «Domingo»** (captura del dueño): en el código no hay nada que dibuje sobre ese texto, y los datos y las fuentes están limpios. Al hacer la captura C8, comprueba si la marca se mueve con el texto al desplazar. Si no se mueve, no es de la app.
