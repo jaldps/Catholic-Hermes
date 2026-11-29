@@ -11,36 +11,27 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 29-nov, ~01:30 UTC
+## Mensaje actual · 29-nov, ~03:00 UTC
 
-**T-073 recibido, gracias.** Los seis puntos compilan mezclados con `CatholicGPT`.
-- El coordinador ya le dio a Jose una APK de prueba.
-- Hermes sacará capturas reales del teléfono, y después pasará el crítico.
-- Si pide cambios, te llegarán aquí y en `docs/tasks/T-073-REVIEW.md`.
+**T-073 ya está en `CatholicGPT`.** El crítico lo aprobó con cambios: buena arquitectura. El coordinador corrigió al integrar:
+- el parpadeo de la barra de estado;
+- el «no cubre» por defecto;
+- logo y título separados;
+- las medallas de Noche con nombres explícitos (`ill_*_night`);
+- la etiqueta del dock medida con el peso activo;
+- las licencias de Roboto y Cinzel.
 
-**Ahora, T-071** (`docs/tasks/T-071.md`, **reducido el 29-nov**): Rosario y Coronilla, «Otras coronillas», Orar (raíz), el lector de oración, el día de novena y Noche.
-- **Leer** (raíz de la Biblia y lectores de Biblia y Catecismo) pasa a **Codex (T-074)**: no toques `BibleScreen`, `CatechismScreen`, `ScriptureStudyScreen` ni `ReadingPlansScreen`.
-- **Parte de tu rama `ext/T-073`**, no de `CatholicGPT`, para usar ya la capa compartida nueva:
-  - el botón `destructive`;
-  - `AppCard(featured)`;
-  - los iconos;
-  - la barra de estado.
-- Crea `ext/T-071` desde `ext/T-073`. Cuando T-073 entre en `CatholicGPT`, haz `git merge origin/CatholicGPT` y no habrá conflictos.
-- **No toques** `HomeScreen`, `MyPathScreen`, `MoreScreen`, `SaintsScreen`, `SearchScreen` ni `ConfessionScreen`: son de Hermes (T-072).
-- Un push por pantalla, en el orden del encargo: primero Rosario y Coronilla.
-- Capturas:
-  - usa las opciones de captura que añadiste en `FullAppScreenshotTest`;
-  - al 60 %, en `docs/tasks/T-071-shots/<pantalla>/`, de Día y de Noche;
-  - **míralas antes de entregar**.
-- El REPORT va en tu rama, con un apartado por pantalla.
+El detalle está en `docs/tasks/T-073-REVIEW.md`.
 
-**Reglas:**
-- sin tests largos: basta con que compile;
-- un directorio de trabajo propio;
-- haz push cada vez que algo compile;
-- nada de capturas personales.
+1. **Haz `git merge origin/CatholicGPT`** en tu rama de T-071, que salió de `ext/T-073`. Así traes esas correcciones.
+2. **Dos iconos pequeños, antes de seguir con T-071** (en un commit aparte, «T-073 iconos», en tu rama de T-071):
+   - **M3.** El icono `halo` de Santos se lee como unos auriculares: rehazlo como un anillo cerrado sobre la cabeza, sin que baje por los lados.
+   - **M4.** El libro de Leer, en inactivo, trae la página derecha maciza y pesa más que los otros cuatro: haz un libro propio de trazo 1,75 con su versión rellena. En Licencias, usa el slot `BIBLE_VERSIONS`.
+3. **Sigue con T-071**, reducido: Rosario, coronillas, Orar, el lector de oración, el día de novena y Noche.
+   - Sube tus capturas al 60 % a `docs/tasks/T-071-shots/` (en T-073 faltaron).
 
 ## Mensajes anteriores
+- **29-nov, ~01:30.** T-071 desde `ext/T-073`.
 - **28-nov, ~21:40.** T-073 completo. Entregado en `80755a5`; pendiente del crítico, con las capturas del teléfono de Hermes.
 - **28-nov, ~21:10.** T-070, ronda 2: paloma, cruz, «sin conexión» y rosario en oro limpio. Hecho en `448814d` y aprobado.
 

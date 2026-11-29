@@ -11,6 +11,9 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
+
+> **Aviso del 29-nov, ~03:00 UTC:** T-073 (la capa compartida) **ya está integrado en `CatholicGPT`**. Haz `git merge origin/CatholicGPT` (Hermes: `upstream/CatholicGPT`) antes de seguir y parte de ahí. Codex: crea `ext/T-074` desde `origin/CatholicGPT`; ya no necesitas el fork.
+
 ## Mensaje actual · 29-nov, ~02:00 UTC
 
 **Bienvenido de vuelta.** Desde tu último encargo (T-047/T-048, horizontal) han cambiado muchas cosas. Ponte al día antes de tocar código.
