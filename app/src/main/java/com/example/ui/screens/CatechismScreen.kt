@@ -1479,7 +1479,7 @@ private fun ContinueCard(
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    lang.pick("Continuar leyendo", "Continue reading", "Continuar a ler"),
+                    lang.pick("Continuar la lectura", "Continue reading", "Continuar a leitura"),
                     style = styles.footnote,
                     color = p.textSecondary
                 )

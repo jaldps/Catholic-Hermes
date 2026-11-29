@@ -195,7 +195,7 @@ fun ReadingPlansScreen(
                             modifier = Modifier.padding(horizontal = design.spacing.gutter).testTag("plan_card_${plan.id}")) {
                             Text(plan.title.get(language), style = styles.headline, color = p.textPrimary, modifier = Modifier.semantics { heading() })
                             Spacer(Modifier.height(6.dp))
-                            Text(plan.description.get(language), style = styles.body, color = p.textSecondary)
+                            Text(plan.description.get(language), style = styles.subhead, color = p.textSecondary)
                             Spacer(Modifier.height(10.dp))
                             Text(progressLine(plan), style = styles.subhead, color = p.textPrimary, modifier = Modifier.testTag("plan_progress_${plan.id}"))
                         }
@@ -239,7 +239,7 @@ fun ReadingPlansScreen(
                     AppCard(onClick = { selectedId = plan.id }, featured = featured,
                         modifier = Modifier.padding(horizontal = design.spacing.gutter).testTag("plan_card_${plan.id}")) {
                         if (featured && state != null) {
-                            Text(tr("Plan en curso", "Plan under way", "Plano em curso"), style = styles.footnote, color = p.textSecondary)
+                            Text(tr("Plan en curso", "Plan in progress", "Plano em curso"), style = styles.footnote, color = p.textSecondary)
                             Spacer(Modifier.height(4.dp))
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
@@ -255,7 +255,7 @@ fun ReadingPlansScreen(
                         } else {
                             Text(plan.title.get(language), style = styles.headline, color = p.textPrimary, modifier = Modifier.semantics { heading() })
                             Spacer(Modifier.height(6.dp))
-                            Text(plan.description.get(language), style = styles.body, color = p.textSecondary)
+                            Text(plan.description.get(language), style = styles.subhead, color = p.textSecondary)
                             Spacer(Modifier.height(10.dp))
                             Text(progressLine(plan), style = styles.subhead, color = p.textPrimary, modifier = Modifier.testTag("plan_progress_${plan.id}"))
                             if (state?.started == true) {
@@ -457,9 +457,10 @@ private fun PlanRing(state: PlanProgress, totalDays: Int, language: AppLanguage)
             Text("$read", style = styles.title1, color = p.textPrimary)
             Text(
                 when (language) {
-                    AppLanguage.ES -> if (read == 1) "día" else "días"
-                    AppLanguage.EN -> if (read == 1) "day" else "days"
-                    AppLanguage.PT -> if (read == 1) "dia" else "dias"
+                    // Days read, not the day the plan is on: «0 leídos» beside «Día 1 de 365» never contradicts it.
+                    AppLanguage.ES -> if (read == 1) "leído" else "leídos"
+                    AppLanguage.EN -> "read"
+                    AppLanguage.PT -> if (read == 1) "lido" else "lidos"
                 },
                 style = styles.footnote, color = p.textSecondary
             )

@@ -117,6 +117,9 @@ private fun AppLanguage.pick(es: String, en: String, pt: String): String = when 
     AppLanguage.PT -> pt
 }
 
+/** Verse ranges are set with an en dash, as the Mass readings are («14–17», not «14-17»). */
+internal fun rangeDash(label: String): String = label.replace(Regex("""(\d)-(\d)"""), "$1–$2")
+
 private fun trackIcon(track: ScriptureCourseTrack): ImageVector = when (track.iconName) {
     "Church" -> Icons.Outlined.Church
     "AutoStories" -> Icons.Outlined.AutoStories
@@ -423,7 +426,7 @@ private fun TrackCard(
             .softShadow(shape, p.shadow, blur = 16.dp, offsetY = 4.dp)
             .appContentSurface(shape, featured)
             // The chosen course carries the brand outline, as the selected segment does (§5.5).
-            .then(if (selected) Modifier.border(1.5.dp, if (design.isDark) p.textPrimary else p.brand, shape) else Modifier)
+            .then(if (selected) Modifier.border(1.5.dp, p.brand, shape) else Modifier)
             .semantics { this.selected = selected }
             .testTag("track_row_${track.id}")
             .padding(18.dp)
@@ -441,7 +444,7 @@ private fun TrackCard(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                (if (featured) currentLanguage.pick("En curso · ", "Under way · ", "Em curso · ") else "") +
+                (if (featured) currentLanguage.pick("En curso · ", "In progress · ", "Em curso · ") else "") +
                     currentLanguage.pick("$read de ${track.lessons.size} lecciones", "$read of ${track.lessons.size} lessons", "$read de ${track.lessons.size} lições"),
                 style = styles.footnote, color = p.textSecondary
             )
@@ -484,7 +487,7 @@ private fun LessonRow(
             Column(Modifier.weight(1f)) {
                 Text(lesson.title.get(currentLanguage), style = styles.body, color = p.textPrimary)
                 Spacer(Modifier.height(2.dp))
-                Text(lesson.biblicalReference, style = styles.footnote, color = p.textSecondary)
+                Text(rangeDash(lesson.biblicalReference), style = styles.footnote, color = p.textSecondary)
             }
             Spacer(Modifier.width(10.dp))
             AppChevron()
@@ -568,7 +571,7 @@ private fun LessonDetailView(
                             .lumenPress({ onToggleComplete(notesText) }, 0.96f)
                             .then(
                                 if (isCompleted) Modifier.clip(RoundedCornerShape(percent = 50)).background(p.success)
-                                else Modifier.border(1.5.dp, if (design.isDark) p.textPrimary else p.brand, RoundedCornerShape(percent = 50))
+                                else Modifier.border(1.5.dp, p.brand, RoundedCornerShape(percent = 50))
                             )
                             .semantics { stateDescription = if (isCompleted) currentLanguage.pick("Completada", "Completed", "Concluída") else "" }
                             .testTag("toggle_lesson_complete_button")
@@ -590,7 +593,7 @@ private fun LessonDetailView(
                     }
                 }
                 Spacer(Modifier.height(12.dp))
-                Text(scriptureLabel, style = styles.subhead, color = p.textSecondary)
+                Text(rangeDash(scriptureLabel), style = styles.subhead, color = p.textSecondary)
                 lesson.estimatedMinutes?.let { minutes ->
                     Text(currentLanguage.pick("Unos $minutes minutos, a tu ritmo", "About $minutes minutes, at your pace", "Cerca de $minutes minutos, no seu ritmo"), style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 8.dp))
                 }

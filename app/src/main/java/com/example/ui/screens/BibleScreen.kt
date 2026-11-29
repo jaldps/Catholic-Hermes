@@ -1126,14 +1126,20 @@ private fun ContinueReadingCard(
             Spacer(Modifier.height(12.dp))
         }
         Text(
-            if (firstRun) currentLanguage.pick("Empieza aquí", "Start here", "Comece aqui")
+            if (firstRun) currentLanguage.pick("Comienza aquí", "Start here", "Comece aqui")
             else currentLanguage.pick("Continuar la lectura", "Continue reading", "Continuar a leitura"),
             style = styles.footnote, color = p.textSecondary
         )
-        Text(title, style = styles.title2, color = p.textPrimary, modifier = Modifier.testTag("bible_continue_title"))
+        // The chevron says the card opens the chapter; the disc only plays it.
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(title, style = styles.title2, color = p.textPrimary, modifier = Modifier.weight(1f).testTag("bible_continue_title"))
+            Spacer(Modifier.width(10.dp))
+            AppChevron()
+        }
         Text(currentLanguage.pick("Capítulo $chapter de $chapterCount", "Chapter $chapter of $chapterCount", "Capítulo $chapter de $chapterCount"),
             style = styles.footnote, color = p.textSecondary)
         if (bitmap == null) {
+            Spacer(Modifier.height(12.dp))
             AppSecondaryCapsule(currentLanguage.pick("Escuchar el capítulo", "Listen to the chapter", "Ouvir o capítulo"),
                 { onListen(book, chapter) }, icon = Icons.Filled.PlayArrow, tag = "bible_continue_listen")
         }
@@ -1351,7 +1357,8 @@ private fun ChapterReader(
     LaunchedEffect(focusVerse, scrollVerse, verses) {
         val target = focusVerse ?: scrollVerse ?: return@LaunchedEffect
         val i = verses.indexOfFirst { it.number == target }
-        if (i >= 0) listState.scrollToItem(leading + i, -with(density) { 96.dp.roundToPx() })
+        // Under the banner the list starts beneath the compact bar: clear it as the Catechism does.
+        if (i >= 0) listState.scrollToItem(leading + i, -with(density) { (if (showHeader) top + 72.dp else 96.dp).roundToPx() })
     }
     // The page follows the verse being read.
     LaunchedEffect(playingIndex) {
@@ -2303,7 +2310,8 @@ internal fun DailyMissalView(
                         rubric = rubric,
                         accent = p.accent,
                         beingRead = playingLesson == i,
-                        sheetWidth = sheetWidth
+                        sheetWidth = sheetWidth,
+                        nowLabel = currentLanguage.pick("Leyendo ahora", "Reading now", "Lendo agora")
                     )
                 }
             }
@@ -2421,7 +2429,8 @@ private fun MissalLesson(
     rubric: SpanStyle,
     accent: Color,
     beingRead: Boolean,
-    sheetWidth: Dp
+    sheetWidth: Dp,
+    nowLabel: String = ""
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -2442,7 +2451,9 @@ private fun MissalLesson(
             }
             if (lesson.text.isNotBlank()) {
                 Spacer(Modifier.height(14.dp))
-                Row {
+                Row(Modifier.semantics {
+                    if (beingRead) stateDescription = nowLabel
+                }) {
                     if (beingRead) {
                         Box(Modifier.padding(top = 4.dp).width(3.dp).height(48.dp).clip(RoundedCornerShape(percent = 50)).background(accent))
                         Spacer(Modifier.width(11.dp))
