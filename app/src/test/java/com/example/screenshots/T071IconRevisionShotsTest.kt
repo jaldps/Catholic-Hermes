@@ -43,7 +43,7 @@ class T071IconRevisionShotsTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     private fun capture(dark: Boolean) {
-        if (System.getProperty("shots.only") != "t071icons") return
+        if (System.getProperty("shots.only") !in setOf("t071icons", "t071revision")) return
         val active = mutableIntStateOf(0)
         landscapeViewport(compose, compose.activity, 411, 640)
         compose.setContent {

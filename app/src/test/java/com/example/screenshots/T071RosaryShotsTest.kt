@@ -44,7 +44,7 @@ class T071RosaryShotsTest {
         val context = ApplicationProvider.getApplicationContext<android.app.Application>()
         RosarySessionStore.save(context, RosarySession(
             mysterySelection = MysterySelection.Picked(RosaryMysteryType.JOYFUL),
-            rosaryStep = when (scene) { "inicio" -> 0; "fin" -> 84; "medalla" -> 75; else -> 10 },
+            rosaryStep = when (scene) { "inicio" -> 0; "fin" -> 84; "medalla" -> 77; else -> 10 },
             mercyStep = 13, instructionsOn = scene != "sin_guia"
         ), RosaryMysteryType.JOYFUL)
         val variant = if (revision) "_${width}x${height}_${lang.code}" else ""
