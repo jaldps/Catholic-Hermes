@@ -477,7 +477,7 @@ fun HomeScreen(
             }
             Spacer(Modifier.height(ClusterGap))
         }
-        // The liturgical day: the season once, the week and obligation on one line.
+        // The liturgical day as a quiet row inside «Hoy en la Iglesia».
         item {
             val seasonName = liturgicalDay.seasonName.get(currentLanguage)
             val celebration = liturgicalDay.celebrationTitle.get(currentLanguage).trim()
@@ -487,20 +487,22 @@ fun HomeScreen(
             val weekLabel = liturgicalWeek(celebration, currentLanguage)
             val core = if (ferial && weekLabel != null) weekLabel else celebration
             val rule = liturgicalDay.fastingRule?.get(currentLanguage)?.trim().takeIf { !it.isNullOrBlank() }
-            val detail = listOfNotNull(core.takeIf { it.isNotBlank() }, rule).joinToString(" · ").ifBlank { null }
+            val detail = listOfNotNull(core.takeIf { it.isNotBlank() }, rule).joinToString(" · ").ifBlank { seasonName }
             AppSectionHeader(title = strings("Hoy en la Iglesia", "Today in the Church", "Hoje na Igreja"), modifier = Modifier.testTag("home_church_today_heading"))
-            AppSeasonCard(
-                season = seasonName,
-                detail = detail,
-                seasonColor = lumenLiturgicalColor(seasonName, liturgicalDay.liturgicalColorHex),
-                onClick = onNavigateToPilgrimage,
-                tag = "liturgical_calendar_widget",
-                modifier = Modifier.padding(horizontal = gutter)
-            )
+            Box(Modifier.padding(horizontal = gutter).testTag("liturgical_calendar_widget")) {
+                AppListGroup {
+                    AppListRow(
+                        title = strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"),
+                        subtitle = detail,
+                        leadingIcon = Icons.Outlined.MenuBook,
+                        onClick = onNavigateToMissal,
+                        modifier = Modifier.testTag("daily_mass_card")
+                    )
+                }
+            }
             Spacer(Modifier.height(ClusterGap))
         }
 
-        // The hour's prayer and the next one.
         item(key = "prayer_of_the_moment") {
             AppSectionHeader(title = strings("Oración del momento", "Pray now", "Oração do momento"), modifier = Modifier.testTag("home_prayer_moment_heading"))
             AppListGroup {
@@ -512,181 +514,6 @@ fun HomeScreen(
 
         if (dao != null) item(key = "my_practices") {
             FidelityCard(dao = dao, currentLanguage = currentLanguage, onOpenHabits = onNavigateToHabits, onOpenTemptations = onOpenTemptations)
-            Spacer(Modifier.height(ClusterGap))
-        }
-
-        // Mass of the day, built around the Word: the Gospel in reading type,
-        // the first reading and the reflection as quiet rows, one primary action.
-        item {
-            AppGlassSurface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = gutter)
-                    .testTag("daily_mass_card"),
-                onClick = onNavigateToMissal,
-                contentPadding = PaddingValues(design.spacing.cardPadding)
-            ) {
-                Column {
-                    val homilyFirstLine = if (gospelPreview == null) {
-                        dailyReading.homilyReflection.get(currentLanguage)
-                            .takeIf { it.isNotBlank() }
-                            ?.let { firstSentenceOf(cleanScripture(it, currentLanguage)) }
-                    } else null
-                    val headerRef = when {
-                        gospelPreview != null ->
-                            TextFormat.ranges(gospelReference)
-                        else -> listOf(firstReadingReference, gospelReference).filter { it.isNotBlank() }
-                            .joinToString(" · ") { TextFormat.ranges(it) }
-                            .ifBlank { if (!homilyFirstLine.isNullOrBlank()) strings("Reflexión", "Reflection", "Reflexão") else "" }
-                    }
-                    CardHeader(strings("Liturgia de hoy", "Today's liturgy", "Liturgia de hoje"), headerRef)
-                    if (missalFailed) {
-                        Spacer(Modifier.height(8.dp))
-                        ContentLoadNotice(
-                            language = currentLanguage,
-                            failed = true,
-                            retry = { missalRetry++ },
-                            modifier = Modifier.testTag("daily_missal_error")
-                        )
-                    } else {
-                        val sourceLabel = when {
-                            bundledGospel != null -> strings("Escritura para la reflexión", "Scripture for reflection", "Escritura para reflexão")
-                            feedGospel?.text?.isNotBlank() == true -> "Vatican News"
-                            else -> ""
-                        }
-                        if (sourceLabel.isNotBlank()) {
-                            Spacer(Modifier.height(6.dp))
-                            Text(sourceLabel, style = styles.footnote, color = palette.textSecondary)
-                        }
-                        Spacer(Modifier.height(12.dp))
-                        if (gospelPreview != null) {
-                            ExcerptText(
-                                text = gospelPreview,
-                                style = styles.reading,
-                                color = palette.textPrimary,
-                                maxLines = com.example.ui.design.appMaxLines(3),
-                                modifier = Modifier.widthIn(max = design.spacing.readingMaxWidth)
-                            )
-                        } else if (!homilyFirstLine.isNullOrBlank()) {
-                            ExcerptText(homilyFirstLine, styles.reading, palette.textPrimary, 3)
-                        }
-
-                        // Quiet rows: first reading (information), reflection (disclosure), resume.
-                        val showFirstRow = gospelPreview != null && firstReadingReference.isNotBlank()
-                        if (showFirstRow || meditation != null || resumeReading != null) Spacer(Modifier.height(14.dp))
-                        if (showFirstRow) {
-                            CardHairline()
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 48.dp)
-                                    .clickable(
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = null,
-                                        role = Role.Button,
-                                        onClick = onNavigateToMissal
-                                    )
-                                    .testTag("home_first_reading_row"),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = listOf(strings("Primera lectura", "First reading", "Primeira leitura"), TextFormat.ranges(firstReadingReference))
-                                        .joinToString(" · "),
-                                    style = styles.callout,
-                                    color = palette.textPrimary,
-                                    maxLines = com.example.ui.design.appMaxLines(1),
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                AppChevron(tint = palette.inkQuiet)
-                            }
-                        }
-                        if (meditation != null) {
-                            CardHairline()
-                            DisclosureRow(
-                                label = strings("Meditación del día", "Today's reflection", "Meditação do dia"),
-                                expanded = meditationExpanded,
-                                onClick = { meditationExpanded = !meditationExpanded },
-                                modifier = Modifier.testTag("home_continue_row").semantics {
-                                    stateDescription = if (meditationExpanded) strings("Expandida", "Expanded", "Expandida")
-                                    else strings("Contraída", "Collapsed", "Recolhida")
-                                }
-                            )
-                            AnimatedVisibility(
-                                visible = meditationExpanded,
-                                enter = expandVertically(tween(design.motion.mediumMillis, easing = design.motion.standardEasing)) +
-                                    fadeIn(tween(design.motion.fastMillis)),
-                                exit = shrinkVertically(tween(design.motion.fastMillis, easing = design.motion.standardEasing)) +
-                                    fadeOut(tween(design.motion.fastMillis))
-                            ) {
-                                Text(
-                                    text = meditation,
-                                    style = styles.reading,
-                                    color = palette.textPrimary,
-                                    modifier = Modifier.padding(top = 4.dp, bottom = 12.dp).widthIn(max = design.spacing.readingMaxWidth)
-                                )
-                            }
-                        }
-                        if (resumeReading != null) {
-                            CardHairline()
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 52.dp)
-                                    .clickable(
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = null,
-                                        role = Role.Button,
-                                        onClick = onNavigateToBible
-                                    )
-                                    .testTag("home_continue_reading"),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(Icons.Outlined.Bookmark, null, tint = palette.textPrimary, modifier = Modifier.size(20.dp))
-                                Spacer(Modifier.width(12.dp))
-                                Column(Modifier.weight(1f)) {
-                                    Text(
-                                        strings("Seguir leyendo", "Continue reading", "Continuar a ler"),
-                                        style = styles.callout,
-                                        color = palette.textPrimary
-                                    )
-                                    Text(resumeReading, style = styles.footnote, color = palette.textSecondary)
-                                }
-                                AppChevron(tint = palette.inkQuiet)
-                            }
-                        }
-
-                        // One primary action, with a glass play circle beside it.
-                        Spacer(Modifier.height(16.dp))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            AppSecondaryCapsule(
-                                label = strings("Ver la liturgia de hoy", "Open today’s liturgy", "Ver a liturgia de hoje"),
-                                onClick = onNavigateToMissal,
-                                fillWidth = false,
-                                tag = "read_mass_full_button"
-                            )
-                            if (ttsManager != null && gospelExcerpt != null) {
-                                Spacer(Modifier.width(12.dp))
-                                AppRoundPlayButton(
-                                    playing = listeningToGospel && ttsPlaying,
-                                    onClick = {
-                                        if (listeningToGospel && ttsPlaying) {
-                                            ttsManager.stop(); listeningToGospel = false
-                                        } else {
-                                            ttsManager.speakSingle(
-                                                cleanScripture(gospelExcerpt, currentLanguage),
-                                                title = strings("Evangelio de hoy", "Today’s Gospel", "Evangelho de hoje")
-                                            ); listeningToGospel = true
-                                        }
-                                    },
-                                    contentDescription = strings("Escuchar el Evangelio", "Listen to the Gospel", "Ouvir o Evangelho"),
-                                    tag = "home_gospel_listen"
-                                )
-                            }
-                    }
-                    }
-                }
-            }
             Spacer(Modifier.height(ClusterGap))
         }
 
