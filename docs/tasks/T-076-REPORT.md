@@ -24,6 +24,23 @@ La barra permite dos filas en anchos estrechos para conservar visibles todos los
 
 La revisión independiente de código y capturas aprobó la legibilidad y la distinción por forma entre ambos estados. El agente revisor disponible fue GPT‑6.2 Astra.
 
-## Pendiente
+## Parte 3 · Mis marcadores
 
-Publicar la pantalla «Mis marcadores» y las capturas de la navegación.
+La pantalla abre desde Leer → Biblia y desde Mi camino. Presenta las lecturas por tipo, muestra cuándo se guardaron y permite quitarlas con un botón identificado para lectores de pantalla. Cada fila abre la referencia guardada. Al volver a un versículo, la Biblia lo destaca. La pantalla incluye un estado vacío y un reintento si no se pueden cargar los datos.
+
+Las acciones y los estados tienen textos en español, inglés y portugués. La lista reconoce las referencias de oraciones y días de novena, y puede abrirlas. Sus controles para guardar se añadirán cuando se integren esos lectores de T-071.
+
+| Flujo | Día | Noche |
+| --- | --- | --- |
+| Entrada desde Leer | [Captura](T-076-shots/lista/dia-entrada.png) | [Captura](T-076-shots/lista/noche-entrada.png) |
+| Lista vacía | [Captura](T-076-shots/lista/dia-vacio.png) | [Captura](T-076-shots/lista/noche-vacio.png) |
+| Marcadores agrupados | [Captura](T-076-shots/lista/dia-agrupados.png) | [Captura](T-076-shots/lista/noche-agrupados.png) |
+| Versículo recuperado | [Captura](T-076-shots/lista/dia-lectura-recuperada.png) | [Captura](T-076-shots/lista/noche-lectura-recuperada.png) |
+| Tras quitar el marcador de Biblia | [Captura](T-076-shots/lista/dia-eliminado.png) | [Captura](T-076-shots/lista/noche-eliminado.png) |
+
+## Validación y revisión
+
+- La captura acotada con `FullAppScreenshotTest` en Robolectric terminó con `BUILD SUCCESSFUL`. Pasaron `appleLight` y `appleDark`, 2 pruebas y 0 fallos. El recorrido comprobó la entrada desde Leer, el estado vacío, el guardado desde Biblia y Catecismo, la reapertura del versículo y la eliminación desde la lista.
+- En ambos modos se exportaron dos marcadores a través del códec cifrado existente, se quitaron temporalmente y se recuperaron mediante Combinar en el adaptador de preferencias. La comparación confirmó que las referencias, los títulos y las fechas coincidían con los originales. Ese recorrido usó datos de prueba.
+- El revisor encontró que un lector podía recuperar estado de una apertura anterior. Cada apertura explícita tiene ahora su propio estado. El revisor también señaló la barra estrecha y comprobó el ajuste de dos filas. Aprobó ambas apariencias, incluida la lista agrupada con la acción de quitar y el versículo resaltado.
+- La revisión de accesibilidad cubrió las etiquetas, el estado y las acciones en la semántica de Compose. Quedan sin verificación directa TalkBack, el selector de archivos, el dispositivo físico y el aspecto en inglés y portugués. Se siguió la indicación de evitar la suite larga.

@@ -428,7 +428,8 @@ fun BibleScreen(
     onExitContext: (() -> Unit)? = null,
     onOpenCatechism: ((Int) -> Unit)? = null,
     /** Study tab: opens this lesson on arrival (the global search). */
-    initialLessonId: String? = null
+    initialLessonId: String? = null,
+    onOpenBookmarks: (() -> Unit)? = null
 ) {
     var pendingListen by remember { mutableStateOf<Triple<BibleBook, Int, Int?>?>(null) }
     val context = LocalContext.current
@@ -749,6 +750,7 @@ fun BibleScreen(
                             contentPadding = listBottom,
                             onOpenCatechism = { catechismParagraph = null; catechismFromPlans = false; selectedMainTab = LeerCatechismTab },
                             onOpenPlans = if (plansStore != null) ({ selectedMainTab = LeerPlansTab }) else null,
+                            onOpenBookmarks = onOpenBookmarks,
                             onOpenBook = openBook,
                             onListen = { b, chapter, verse ->
                                 openBook(b, chapter, null, verse)
@@ -777,6 +779,7 @@ private fun BookDirectory(
     contentPadding: PaddingValues,
     onOpenCatechism: () -> Unit,
     onOpenPlans: (() -> Unit)?,
+    onOpenBookmarks: (() -> Unit)?,
     onOpenBook: (BibleBook, Int, Int?, Int?) -> Unit,
     onListen: (BibleBook, Int, Int?) -> Unit
 ) {
@@ -858,6 +861,13 @@ private fun BookDirectory(
                     onListen = { b, ch -> onListen(b, ch, if (resume != null) resumeVerse else null) }
                 )
                 Spacer(Modifier.height(20.dp))
+            }
+        }
+
+        if (!searching && onOpenBookmarks != null) {
+            item(key = "bible_bookmarks") {
+                AppListGroup { ReadingBookmarksEntry(currentLanguage, onOpenBookmarks) }
+                Spacer(Modifier.height(16.dp))
             }
         }
 
