@@ -2,6 +2,16 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.1.0
+
+**Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.1.0** (archivo `Catholic1-2.1.0.apk`). Versión `2.1.0`, código 50. **Actualiza todas las anteriores** y conserva el progreso.
+
+- **Leer renovado:** Biblia, Misa, Catecismo, cursos y planes con hoja de lectura y barra de lectura común. Las citas bíblicas del Catecismo se abren con un toque.
+- **Barra superior** más fiable al saltar a un versículo o al cambiar de década.
+- **Primera versión publicada con el nombre Catholic1.**
+
+[Metadatos](../docs/quality/release-2.1.0/APK.json). No se ha probado esta compilación exacta en un teléfono físico.
+
 ## Catholic1 2.0.2
 
 **Solo en Releases:** columna derecha del repositorio → Releases → **v2.0.2**. Versión `2.0.2`, código 49. **Actualiza todas las anteriores** y conserva el progreso.

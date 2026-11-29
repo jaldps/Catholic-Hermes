@@ -190,3 +190,39 @@ Capturas nuevas al 60 % y REPORT actualizado. El crítico revisa otra vez **solo
   - el REPORT: quita «默认值» y corrige lo de «Catecismo/escudo».
 
 **No es tuyo:** el cursor verde de Búsqueda. El coordinador ya lo corrigió en `CatholicGPT` (`colorScheme.primary` de Catholic1). Haz `git merge origin/CatholicGPT` antes de capturar y desaparece.
+
+---
+
+# Revisión 3 (crítico, 29-nov · `ext/T-072` @ `3574a86`, sobre la base con T-073)
+
+**Veredicto: CAMBIOS, acotados.** El detalle está en [`T-072-CRITICA-3.md`](T-072-CRITICA-3.md).
+
+**Bien resuelto:**
+- N1: los mosaicos y los tags;
+- N2: «Primeros pasos» en Explorar;
+- M3: la Liturgia como fila;
+- M4: solo la lupa;
+- T-073 respetado en casi todo (tarjeta destacada, cabeceras y Ajustes con Licencias).
+
+**Falta (en este orden):**
+1. **A1 (H).** En la ficha de santo, el crédito se pinta **encima** de la imagen, porque está dentro del `Box`. Sácalo del `Box`, como en la devoción.
+2. **A2.** Tus iconos sueltos pisan los de T-073: borra los `when` y `copy(icon = …)` y usa `AppIcons.pair(slot)` en Inicio, Explorar y Búsqueda. Cada concepto lleva su ranura:
+   - el Catecismo, la del Catecismo, no la de Leer;
+   - Santos, el halo;
+   - Doctrina y Cursos, cada uno la suya;
+   - Planes y Calendario, cada uno la suya;
+   - Primeros pasos, sin el rosario.
+3. **A3.** En Inicio volvió a faltar el **día litúrgico**: la tarjeta del tiempo con el punto de color y el acceso al calendario. Vuelve a poner la tarjeta del tiempo y, debajo, la fila de la Liturgia con la cita del Evangelio. Borra la descarga de Vatican News que ya no se usa y las variables muertas.
+4. **A4.** El orden de Explorar: Descubre › **Leer más** › Iglesia cerca de ti › Ajustes. El coordinador funde los dos grupos «Ajustes».
+5. **A5.** Mi camino tiene clics anidados. Vuelve a la estructura de T-073, con `my_path_today_habits` en la fila de Hábitos.
+6. **A6.** `saint_detail_back` va **en la flecha** de volver, no en el marco de la cabecera.
+7. **A7.** En inglés, la semana 30 sale «Week 21»: corrige el índice de «thirtieth».
+8. **A8.** «Terminar y borrar» con `destructive = true`.
+9. **N5.** La cabecera doble del santo sigue sin atender.
+10. **A9.** Capturas, cuando tengas el teléfono:
+    - Confesión: Mi lista › Terminar y borrar › diálogo;
+    - Explorar de Noche;
+    - Inicio, Mi camino y el santo.
+11. **REPORT:**
+    - quita «默认值»;
+    - lista los tests que habrá que actualizar: `nav_saints`, `nav_confession`, `read_mass_full_button`, `daily_missal_error`, `liturgical_calendar_widget`, `daily_mass_card` y `saint_detail_back`.

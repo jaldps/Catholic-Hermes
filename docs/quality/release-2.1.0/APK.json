@@ -1,0 +1,23 @@
+{
+  "version_name": "2.1.0",
+  "version_code": 50,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "file": "Catholic1-2.1.0.apk",
+  "sha256": "d373380e7c8ef6f45d2c16b262ac49feec20efac05cff2a9119051a94519d43f",
+  "bytes": 111375733,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1-2.0.2 (same package and key)",
+  "built_from": "CatholicGPT at the version commit 00adcbf",
+  "published_as": "GitHub Release v2.1.0 «Catholic1 2.1.0» only (APK above GitHub's 100 MiB file limit), built and signed by CI",
+  "changes": [
+    "First release published under the Catholic1 name.",
+    "Leer redesigned (T-074, Codex and coordinator): Bible root, chapter and Mass readers on opaque reading sheets with a common reading bar, Catechism index and reader with tappable Bible citations, courses and lessons, reading plans; localised search clear button; chalice glyph for the Mass.",
+    "Compact bar follows the banner's real position, so it no longer sticks after jumps or decade changes."
+  ],
+  "tests": ["Build and screenshot renders only (owner's rule: no long suites); independent critic approved T-074 with minor changes."],
+  "known_limitations": ["Not tested on a physical phone with this exact build.", "Rosary/Orar (T-071), Home/My path/Explore (T-072), Study (T-075) and bookmarks (T-076) still in progress."],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}

@@ -11,26 +11,26 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 29-nov, ~03:00 UTC
+> **29-nov: publicada Catholic1 2.1.0** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.1.0, `Catholic1-2.1.0.apk`). T-074 (Leer) ya está en `CatholicGPT`: haz merge antes de seguir.
 
-**T-073 ya está en `CatholicGPT`.** El crítico lo aprobó con cambios: buena arquitectura. El coordinador corrigió al integrar:
-- el parpadeo de la barra de estado;
-- el «no cubre» por defecto;
-- logo y título separados;
-- las medallas de Noche con nombres explícitos (`ill_*_night`);
-- la etiqueta del dock medida con el peso activo;
-- las licencias de Roboto y Cinzel.
+## Mensaje actual · 29-nov, ~10:45 UTC
 
-El detalle está en `docs/tasks/T-073-REVIEW.md`.
+**T-071, revisión 1** (`docs/tasks/T-071-REVIEW.md`, con el detalle en `T-071-CRITICA-1.md`).
+- Los iconos, el *Shared fix* y el catálogo están bien; el coordinador los integra.
+- Rosario y Coronilla vuelven con cambios: H1, M1–M7 y los L que puedas.
+- En H1 (imagen del misterio después de la oración) y M6 (un solo oro de Noche) se aplica la opción recomendada **salvo que Jose diga otra cosa**.
+- H2 (la barra compacta pegada) lo corrige el coordinador en la capa compartida.
 
-1. **Haz `git merge origin/CatholicGPT`** en tu rama de T-071, que salió de `ext/T-073`. Así traes esas correcciones.
-2. **Dos iconos pequeños, antes de seguir con T-071** (en un commit aparte, «T-073 iconos», en tu rama de T-071):
-   - **M3.** El icono `halo` de Santos se lee como unos auriculares: rehazlo como un anillo cerrado sobre la cabeza, sin que baje por los lados.
-   - **M4.** El libro de Leer, en inactivo, trae la página derecha maciza y pesa más que los otros cuatro: haz un libro propio de trazo 1,75 con su versión rellena. En Licencias, usa el slot `BIBLE_VERSIONS`.
-3. **Sigue con T-071**, reducido: Rosario, coronillas, Orar, el lector de oración, el día de novena y Noche.
-   - Sube tus capturas al 60 % a `docs/tasks/T-071-shots/` (en T-073 faltaron).
+1. `git fetch origin` y `git merge origin/CatholicGPT` en `ext/T-071`.
+2. Corrige Rosario y Coronilla según la revisión, con un commit por punto.
+3. Sigue con el resto de T-071: la raíz de Orar, el lector de oración, el día de novena y Noche, un push por pantalla y capturas al 60 %.
+4. El REPORT va en tu rama, con un apartado «Revisión 1».
+
+**Reglas:** sin tests largos, un directorio propio, push frecuente y nada de capturas personales.
 
 ## Mensajes anteriores
+- **29-nov, ~03:00.** Integrar T-073, rehacer los iconos M3/M4 y empezar T-071. Hecho en `a472385`.
+
 - **29-nov, ~01:30.** T-071 desde `ext/T-073`.
 - **28-nov, ~21:40.** T-073 completo. Entregado en `80755a5`; pendiente del crítico, con las capturas del teléfono de Hermes.
 - **28-nov, ~21:10.** T-070, ronda 2: paloma, cruz, «sin conexión» y rosario en oro limpio. Hecho en `448814d` y aprobado.

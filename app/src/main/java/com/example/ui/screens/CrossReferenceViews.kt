@@ -58,6 +58,7 @@ import com.example.ui.components.CrossReferenceArcStrip
 import com.example.ui.components.crossReferenceInks
 import com.example.ui.components.ContentLoadNotice
 import com.example.ui.components.rememberIoContent
+import com.example.ui.design.AppCard
 import com.example.ui.design.AppChip
 import com.example.ui.design.AppEmptyState
 import com.example.ui.design.AppGlassIconButton
@@ -131,7 +132,8 @@ fun VerseSheet(
             text = text,
             style = styles.reading,
             color = p.textPrimary,
-            modifier = Modifier.widthIn(max = design.spacing.readingMaxWidth).fillMaxWidth().padding(horizontal = inset)
+            // The reading measure of §3, not a fixed 640 dp.
+            modifier = Modifier.widthIn(max = com.example.ui.design.appReadingMeasure() + inset * 2).fillMaxWidth().padding(horizontal = inset)
         )
 
         // Copy · share · listen, the reference's own action row.
@@ -196,21 +198,15 @@ fun VerseSheet(
             )
             Spacer(Modifier.height(12.dp))
             line?.let {
-                AppGlassSurface(
-                    Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter),
-                    lifted = false,
-                    contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 12.dp)
-                ) {
-                    Column {
-                        CrossReferenceArcStrip(
-                            line = it,
-                            source = source,
-                            targets = references.map { r -> r.reference.target },
-                            modifier = Modifier.testTag("verse_arc_strip")
-                        )
-                        Spacer(Modifier.height(10.dp))
-                        ArcLegend(currentLanguage)
-                    }
+                AppCard(Modifier.padding(horizontal = design.spacing.gutter)) {
+                    CrossReferenceArcStrip(
+                        line = it,
+                        source = source,
+                        targets = references.map { r -> r.reference.target },
+                        modifier = Modifier.testTag("verse_arc_strip")
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    ArcLegend(currentLanguage)
                 }
                 Spacer(Modifier.height(14.dp))
             }
@@ -225,18 +221,13 @@ fun VerseSheet(
                 modifier = Modifier.padding(horizontal = inset).semantics { heading() }
             )
             Spacer(Modifier.height(10.dp))
-            AppGlassSurface(
-                Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter),
-                contentPadding = PaddingValues(20.dp)
-            ) {
-                Column {
-                    Text(
-                        verse.commentaryAuthor ?: currentLanguage.say("Padres de la Iglesia", "Church Fathers", "Padres da Igreja"),
-                        style = styles.eyebrow, color = p.textSecondary
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Text(commentary.get(currentLanguage), style = styles.callout, color = p.textPrimary)
-                }
+            AppCard(Modifier.padding(horizontal = design.spacing.gutter)) {
+                Text(
+                    verse.commentaryAuthor ?: currentLanguage.say("Padres de la Iglesia", "Church Fathers", "Padres da Igreja"),
+                    style = styles.footnote, color = p.textSecondary
+                )
+                Spacer(Modifier.height(6.dp))
+                Text(commentary.get(currentLanguage), style = styles.callout, color = p.textPrimary)
             }
         }
 

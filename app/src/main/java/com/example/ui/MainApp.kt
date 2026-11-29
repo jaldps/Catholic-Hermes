@@ -819,7 +819,8 @@ fun MainApp(
                         repository = repository,
                         currentLanguage = currentLanguage,
                         initialParagraph = catechismInitialParagraph,
-                        onExitContext = if ((stack.lastOrNull() == AppDestination.BIBLE || stack.lastOrNull() == AppDestination.SEARCH) && catechismInitialParagraph != null) ({ pop() }) else null
+                        onExitContext = if ((stack.lastOrNull() == AppDestination.BIBLE || stack.lastOrNull() == AppDestination.SEARCH) && catechismInitialParagraph != null) ({ pop() }) else null,
+                        onOpenBible = onOpenBible
                     )
 
                     AppDestination.ROSARY -> RosaryScreen(

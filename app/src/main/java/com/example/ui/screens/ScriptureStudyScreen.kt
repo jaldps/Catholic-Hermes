@@ -58,6 +58,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
@@ -82,6 +83,10 @@ import com.example.data.models.ScriptureLesson
 import com.example.data.models.StudyCourseLevel
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.design.AppBackHandler
+import com.example.ui.design.AppCard
+import com.example.ui.design.AppDetailHeader
+import com.example.ui.design.appContentSurface
+import com.example.ui.design.softShadow
 import com.example.ui.design.AppChevron
 import com.example.ui.design.AppEmptyState
 import com.example.ui.design.AppGlassSurface
@@ -111,6 +116,9 @@ private fun AppLanguage.pick(es: String, en: String, pt: String): String = when 
     AppLanguage.EN -> en
     AppLanguage.PT -> pt
 }
+
+/** Verse ranges are set with an en dash, as the Mass readings are («14–17», not «14-17»). */
+internal fun rangeDash(label: String): String = label.replace(Regex("""(\d)-(\d)"""), "$1–$2")
 
 private fun trackIcon(track: ScriptureCourseTrack): ImageVector = when (track.iconName) {
     "Church" -> Icons.Outlined.Church
@@ -156,7 +164,16 @@ fun ScriptureStudyScreen(
     val writes by PersonalDataCommands.states.collectAsState()
     val bottom = appScreenInsets().calculateBottomPadding() + 32.dp
 
-    Box(modifier.fillMaxSize().testTag("scripture_study_screen")) {
+    // Opening or leaving a lesson starts with the banner whole (the scaffold's bar follows accumulated scroll).
+    val pageDispatcher = remember { androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher() }
+    val noScroll = remember { object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {} }
+    LaunchedEffect(activeLessonId) {
+        pageDispatcher.dispatchPostScroll(
+            consumed = androidx.compose.ui.geometry.Offset(0f, 1_000_000f), available = androidx.compose.ui.geometry.Offset.Zero,
+            source = androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput
+        )
+    }
+    Box(modifier.fillMaxSize().nestedScroll(noScroll, pageDispatcher).testTag("scripture_study_screen")) {
         if (tracks.isEmpty()) {
             LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = bottom)) {
                 header()
@@ -261,6 +278,8 @@ private fun TrackOverviewView(
         "$done de $total lições · ${(fraction * 100).toInt()} % do curso"
     )
     val nextLesson = track.lessons.firstOrNull { !completedLessonIds.contains(it.id) }
+    // The one featured card (CATHOLIC1.md §5.3): the course under way, begun and not finished.
+    val underWay = tracks.firstOrNull { t -> t.lessons.count { completedLessonIds.contains(it.id) }.let { it > 0 && it < t.lessons.size } }
 
     LazyColumn(Modifier.fillMaxSize().padding(bottom = bottom - 32.dp).testTag("study_overview_page"), contentPadding = PaddingValues(bottom = 32.dp)) {
         header()
@@ -279,6 +298,7 @@ private fun TrackOverviewView(
                         track = candidate,
                         read = read,
                         selected = index == selectedTrackIndex,
+                        featured = candidate.id == underWay?.id,
                         currentLanguage = currentLanguage,
                         onClick = { onSelectTrack(index) }
                     )
@@ -389,6 +409,7 @@ private fun TrackCard(
     track: ScriptureCourseTrack,
     read: Int,
     selected: Boolean,
+    featured: Boolean,
     currentLanguage: AppLanguage,
     onClick: () -> Unit
 ) {
@@ -402,15 +423,17 @@ private fun TrackCard(
             .width(252.dp)
             .heightIn(min = 184.dp)
             .lumenPress(onClick, 0.97f, Role.Tab)
-            .lumenGlass(shape, strong = selected)
-            .then(if (selected) Modifier.border(1.5.dp, p.textPrimary, shape) else Modifier)
+            .softShadow(shape, p.shadow, blur = 16.dp, offsetY = 4.dp)
+            .appContentSurface(shape, featured)
+            // The chosen course carries the brand outline, as the selected segment does (§5.5).
+            .then(if (selected) Modifier.border(1.5.dp, p.brand, shape) else Modifier)
             .semantics { this.selected = selected }
             .testTag("track_row_${track.id}")
             .padding(18.dp)
     ) {
         Column {
             AppProgressRing(progress = read.toFloat() / total, size = 44.dp, stroke = 3.dp) {
-                Icon(trackIcon(track), null, tint = p.textPrimary, modifier = Modifier.size(20.dp))
+                Icon(trackIcon(track), null, tint = if (featured) p.accent else p.textPrimary, modifier = Modifier.size(20.dp))
             }
             Spacer(Modifier.height(18.dp))
             Text(
@@ -421,7 +444,8 @@ private fun TrackCard(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                currentLanguage.pick("$read de ${track.lessons.size} lecciones", "$read of ${track.lessons.size} lessons", "$read de ${track.lessons.size} lições"),
+                (if (featured) currentLanguage.pick("En curso · ", "In progress · ", "Em curso · ") else "") +
+                    currentLanguage.pick("$read de ${track.lessons.size} lecciones", "$read of ${track.lessons.size} lessons", "$read de ${track.lessons.size} lições"),
                 style = styles.footnote, color = p.textSecondary
             )
         }
@@ -452,7 +476,7 @@ private fun LessonRow(
             Box(
                 Modifier.size(32.dp).then(
                     if (done) Modifier.clip(CircleShape).background(p.success)
-                    else Modifier.lumenGlass(CircleShape, strong = true, lifted = false)
+                    else Modifier.clip(CircleShape).background(p.sunken)
                 ),
                 contentAlignment = Alignment.Center
             ) {
@@ -463,7 +487,7 @@ private fun LessonRow(
             Column(Modifier.weight(1f)) {
                 Text(lesson.title.get(currentLanguage), style = styles.body, color = p.textPrimary)
                 Spacer(Modifier.height(2.dp))
-                Text(lesson.biblicalReference, style = styles.footnote, color = p.textSecondary)
+                Text(rangeDash(lesson.biblicalReference), style = styles.footnote, color = p.textSecondary)
             }
             Spacer(Modifier.width(10.dp))
             AppChevron()
@@ -524,21 +548,30 @@ private fun LessonDetailView(
     val prayerIndex = reviewIndex + lesson.reviewQuestions.size
 
     AppInlineTitle(lesson.title.get(currentLanguage))
+    val compactHeight = com.example.ui.design.appIsLandscapePhone()
     LaunchedEffect(savedFlash) { if (savedFlash > 0) { delay(1600); savedFlash = 0 } }
 
     LazyColumn(
         Modifier.fillMaxSize().padding(bottom = insets.calculateBottomPadding()).imePadding().testTag("study_lesson_page"),
         state = listState,
-        contentPadding = PaddingValues(top = insets.calculateTopPadding(), bottom = 40.dp)
+        contentPadding = PaddingValues(top = if (compactHeight) insets.calculateTopPadding() else 0.dp, bottom = 40.dp)
     ) {
         item(key = "lesson_head") {
-            Column(Modifier.padding(horizontal = inset).padding(top = 8.dp)) {
+            val lessonEyebrow = currentLanguage.pick("Lección ${lesson.lessonNumber}", "Lesson ${lesson.lessonNumber}", "Lição ${lesson.lessonNumber}")
+            if (!compactHeight) {
+                // The common detail banner, the lesson's title in `title1` under it.
+                AppDetailHeader(title = lesson.title.get(currentLanguage), eyebrow = lessonEyebrow, titleTag = "study_lesson_title")
+            } else {
+                // A phone on its side keeps the text in view, as the Bible reader does: the title in line, no banner.
+                Column(Modifier.padding(horizontal = inset).padding(top = 8.dp)) {
+                    Text(lessonEyebrow, style = styles.footnote, color = p.textSecondary)
+                    Spacer(Modifier.height(2.dp))
+                    Text(lesson.title.get(currentLanguage), style = styles.title1, color = p.textPrimary,
+                        modifier = Modifier.semantics { heading() }.testTag("study_lesson_title"))
+                }
+            }
+            Column(Modifier.padding(horizontal = inset).padding(top = 4.dp)) {
                 Column {
-                    Text(
-                        currentLanguage.pick("Lección ${lesson.lessonNumber}", "Lesson ${lesson.lessonNumber}", "Lição ${lesson.lessonNumber}"),
-                        style = styles.eyebrow, color = p.textSecondary
-                    )
-                    Spacer(Modifier.height(12.dp))
                     // Done / not done, one tap either way.
                     Row(
                         Modifier
@@ -546,7 +579,7 @@ private fun LessonDetailView(
                             .lumenPress({ onToggleComplete(notesText) }, 0.96f)
                             .then(
                                 if (isCompleted) Modifier.clip(RoundedCornerShape(percent = 50)).background(p.success)
-                                else Modifier.lumenGlass(RoundedCornerShape(percent = 50), strong = true)
+                                else Modifier.border(1.5.dp, p.brand, RoundedCornerShape(percent = 50))
                             )
                             .semantics { stateDescription = if (isCompleted) currentLanguage.pick("Completada", "Completed", "Concluída") else "" }
                             .testTag("toggle_lesson_complete_button")
@@ -567,10 +600,8 @@ private fun LessonDetailView(
                         )
                     }
                 }
-                Spacer(Modifier.height(6.dp))
-                Text(lesson.title.get(currentLanguage), style = styles.title1, color = p.textPrimary, modifier = Modifier.semantics { heading() })
-                Spacer(Modifier.height(6.dp))
-                Text(scriptureLabel, style = styles.subhead, color = p.textSecondary)
+                Spacer(Modifier.height(12.dp))
+                Text(rangeDash(scriptureLabel), style = styles.subhead, color = p.textSecondary)
                 lesson.estimatedMinutes?.let { minutes ->
                     Text(currentLanguage.pick("Unos $minutes minutos, a tu ritmo", "About $minutes minutes, at your pace", "Cerca de $minutes minutos, no seu ritmo"), style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 8.dp))
                 }
@@ -604,13 +635,13 @@ private fun LessonDetailView(
         item(key = "lesson_lectio") {
             LessonSection(
                 eyebrow = currentLanguage.pick("Paso 1 · Lectio", "Step 1 · Lectio", "Passo 1 · Lectio"),
-                title = currentLanguage.pick("Lectura de la Escritura", "Reading of Scripture", "Leitura da Escritura")
+                title = currentLanguage.pick("Lectura de la Escritura", "Reading of Scripture", "Leitura da Escritura"),
+                sheet = true
             ) {
                 edition?.let { Text(it, style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(bottom = 12.dp)) }
                 if (passageLoading || passageFailed) ContentLoadNotice(currentLanguage, passageFailed, onRetryPassage)
                 else Text(
-                    passage.ifBlank { currentLanguage.pick("El pasaje no está disponible aquí; consulta la referencia en la Biblia incluida.", "The passage is unavailable here; consult the reference in the included Bible.", "A passagem não está disponível aqui; consulte a referência na Bíblia incluída.") }, style = styles.reading, color = p.textPrimary,
-                    modifier = Modifier.widthIn(max = design.spacing.readingMaxWidth)
+                    passage.ifBlank { currentLanguage.pick("El pasaje no está disponible aquí; consulta la referencia en la Biblia incluida.", "The passage is unavailable here; consult the reference in the included Bible.", "A passagem não está disponível aqui; consulte a referência na Bíblia incluída.") }, style = styles.reading, color = p.textPrimary
                 )
                 Spacer(Modifier.height(16.dp))
                 if (passage.isNotBlank()) AppSecondaryCapsule(
@@ -645,8 +676,8 @@ private fun LessonDetailView(
             }
         }
         itemsIndexed(lesson.teachingSections, key = { index, _ -> "teaching_$index" }) { index, section ->
-            LessonSection(currentLanguage.pick("Profundizar · ${index + 1}", "Explore · ${index + 1}", "Aprofundar · ${index + 1}"), section.title.get(currentLanguage)) {
-                Text(section.body.get(currentLanguage), style = styles.reading, color = p.textPrimary, modifier = Modifier.widthIn(max = design.spacing.readingMaxWidth).testTag("study_teaching_$index"))
+            LessonSection(currentLanguage.pick("Profundizar · ${index + 1}", "Explore · ${index + 1}", "Aprofundar · ${index + 1}"), section.title.get(currentLanguage), sheet = true) {
+                Text(section.body.get(currentLanguage), style = styles.reading, color = p.textPrimary, modifier = Modifier.testTag("study_teaching_$index"))
             }
         }
 
@@ -663,7 +694,7 @@ private fun LessonDetailView(
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         lesson.catechismRefs.forEach { ref ->
                             Box(
-                                Modifier.lumenGlass(RoundedCornerShape(percent = 50), lifted = false)
+                                Modifier.background(p.sunken, RoundedCornerShape(percent = 50))
                                     .padding(horizontal = 12.dp, vertical = 5.dp)
                             ) { Text(ref, style = styles.caption, color = p.textPrimary) }
                         }
@@ -804,16 +835,24 @@ private fun LessonDetailView(
 
 /** A section of the lesson: a quiet eyebrow, a heading, then its content. */
 @Composable
-private fun LessonSection(eyebrow: String, title: String, content: @Composable () -> Unit) {
+private fun LessonSection(eyebrow: String, title: String, sheet: Boolean = false, content: @Composable () -> Unit) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
-    Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 36.dp, bottom = 12.dp)) {
-        Text(eyebrow, style = styles.eyebrow, color = p.textSecondary)
-        Spacer(Modifier.height(2.dp))
-        Text(title, style = styles.title3, color = p.textPrimary, modifier = Modifier.semantics { heading() })
+    Column(Modifier.fillMaxWidth().padding(top = 36.dp, bottom = 12.dp)) {
+        Column(Modifier.padding(horizontal = design.spacing.gutter + 4.dp)) {
+            Text(eyebrow, style = styles.footnote, color = p.textSecondary)
+            Spacer(Modifier.height(2.dp))
+            Text(title, style = styles.title3, color = p.textPrimary, modifier = Modifier.semantics { heading() })
+        }
         Spacer(Modifier.height(14.dp))
-        content()
+        if (sheet) {
+            // Scripture and teaching on the opaque reading sheet, held to the reading measure (§3).
+            val width = readingSheetWidth()
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                AppCard(Modifier.widthIn(max = width).padding(horizontal = design.spacing.gutter)) { content() }
+            }
+        } else Column(Modifier.padding(horizontal = design.spacing.gutter + 4.dp)) { content() }
     }
 }
 
@@ -825,7 +864,7 @@ private fun LectioStep(number: Int, name: String, question: String, content: Str
     val styles = LocalAppTextStyles.current
     Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 16.dp)) {
         Box(
-            Modifier.size(30.dp).lumenGlass(CircleShape, strong = true, lifted = false),
+            Modifier.size(30.dp).background(p.sunken, CircleShape),
             contentAlignment = Alignment.Center
         ) { Text("$number", style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.textPrimary) }
         Spacer(Modifier.width(16.dp))
@@ -860,7 +899,7 @@ private fun NotesField(
         cursorBrush = SolidColor(p.textPrimary),
         decorationBox = { inner ->
             Box(
-                Modifier.fillMaxWidth().lumenGlass(shape, lifted = false).padding(horizontal = 18.dp, vertical = 14.dp)
+                Modifier.fillMaxWidth().background(p.sunken, shape).padding(horizontal = 18.dp, vertical = 14.dp)
             ) {
                 if (value.isEmpty()) Text(placeholder, style = styles.body, color = p.textSecondary)
                 inner()

@@ -617,12 +617,27 @@ private fun Catholic1Banner(
     val under = bannerUnderStatus == true
     AppStatusBarClaim(lightGlyphs = night || under, coversStatusBar = under, measured = bannerUnderStatus != null)
     val belowStatus = (statusTop - contentTop).coerceAtLeast(0.dp)
+    // The compact bar follows this banner's real position (not accumulated drags).
+    val chromeState = LocalChrome.current
+    val bannerKey = remember { Any() }
+    androidx.compose.runtime.DisposableEffect(chromeState) {
+        onDispose {
+            if (chromeState != null && chromeState.bannerOwner === bannerKey) {
+                chromeState.bannerOwner = null
+                chromeState.bannerBottomPx = null
+            }
+        }
+    }
     Column(modifier.fillMaxWidth()) {
         Box(Modifier.fillMaxWidth().height(bannerHeight).onGloballyPositioned { coordinates ->
             val origin = coordinates.localToWindow(Offset.Zero)
             val window = coordinates.findRootCoordinates().size
             val centreX = origin.x + coordinates.size.width / 2f
             val onScreen = centreX >= 0f && centreX < window.width && origin.y < window.height
+            if (chromeState != null && onScreen) {
+                chromeState.bannerOwner = bannerKey
+                chromeState.bannerBottomPx = origin.y + coordinates.size.height
+            }
             val waveLeft = origin.y + coordinates.size.height * 0.70f
             bannerUnderStatus = if (onScreen) origin.y <= 0.5f && waveLeft >= statusBottomPx else null
         }) {
