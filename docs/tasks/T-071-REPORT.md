@@ -31,4 +31,9 @@ El segmentado común no permitía asignar un testTag a una opción individual. S
 - Después de publicar Rosario, merge sin conflictos de origin/CatholicGPT 291402f9 (base de cabecera 2.0.2). Se mantienen los cambios del coordinador.
 - Catálogo en AppSheet con grupos opacos AppListGroup, miniaturas de 48 dp, título SemiBold, descripción «cuándo» en subhead sin límite artificial de dos líneas y encabezados title3 con espaciado de sección. Indicador de selección en brand. Se conservan búsqueda común, orden de grupos, «Para hoy» solo si hay sugerencias, IDs, variables, fuentes y textos religiosos.
 - La lectura de otra coronilla utiliza la migración vertical del bloque 1 y su hilo propio, con crédito completo. No se modifica el motor del plan ni el catálogo de datos.
-- Validación: `:app:assembleDebug` completado correctamente (5m 56s, 39 tareas: 7 ejecutadas y 32 actualizadas). Capturas de catálogo y Siete Dolores mediante `T071ChapletShotsTest`, pendientes de ejecución e inspección.
+- Validación: `:app:assembleDebug` completado correctamente (5m 56s, 39 tareas: 7 ejecutadas y 32 actualizadas). `T071ChapletShotsTest`, exclusivamente capturas, correcto al 100 % (4m 37s) y al 130 % (1m 55s).
+- Capturas: `docs/tasks/T-071-shots/otras-coronillas/{catalogo,siete_dolores_cabecera,siete_dolores_lectura}_{dia,noche}_{100,130}.png`: 12 PNG al 60 %, 493×1069 px. Inspeccionadas las 12: título, búsqueda, miniaturas y descripciones completas dentro de las filas visibles; el catálogo continúa por desplazamiento. Sesión sintética de Siete Dolores: paso 13 de 64, segunda de siete cuentas pequeñas, atribución completa, V/R y transporte legibles en ambos tamaños. La cabecera usa ya la base 2.0.2. La barra compacta en lectura sigue identificando el destino Rosario; se conserva el destino y se deja al crítico la observación del bloque 1. No se han probado en teléfono ni ejecutado suites largas.
+
+## Pendientes de entrega
+
+- Orar raíz, lector de oración, día de novena y Noche: pendientes de compilar, capturar y publicar. No forman parte de la entrega de coronillas.
