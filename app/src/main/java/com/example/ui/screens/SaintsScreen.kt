@@ -328,14 +328,15 @@ private fun SaintDetail(
                     alignment = androidx.compose.ui.Alignment.TopCenter,
                     modifier = Modifier.fillMaxWidth().aspectRatio(4f / 5f)
                 )
-                if (credit != null) {
-                    Spacer(Modifier.height(6.dp))
-                    val uriHandler = LocalUriHandler.current
-                    val url = credit.safeUrl
-                    Text(imageCreditLine(credit, language), style = styles.footnote, color = palette.textSecondary,
-                        modifier = Modifier.then(if (url != null) Modifier.clickable(role = Role.Button) { runCatching { uriHandler.openUri(url) } } else Modifier)
-                            .testTag("saint_image_credit"))
-                }
+            }
+            if (credit != null) {
+                Spacer(Modifier.height(6.dp))
+                val uriHandler = LocalUriHandler.current
+                val url = credit.safeUrl
+                Text(imageCreditLine(credit, language), style = styles.footnote, color = palette.textSecondary,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = gutter)
+                        .then(if (url != null) Modifier.clickable(role = Role.Button) { runCatching { uriHandler.openUri(url) } } else Modifier)
+                        .testTag("saint_image_credit"))
             }
         }
         if (bio.isNotBlank()) item {
