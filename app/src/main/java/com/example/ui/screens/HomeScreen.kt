@@ -973,9 +973,9 @@ private fun romanToWeek(s: String): Int {
 
 private fun ordinalWeek(word: String): Int {
     val small = listOf("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
-        "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth", "thirtieth")
+        "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth")
     small.indexOf(word).takeIf { it >= 0 }?.let { return it + 1 }
-    val tens = mapOf("twenty" to 20, "thirty" to 30, "forty" to 40, "fifty" to 50)
+    val tens = mapOf("twenty" to 20, "thirty" to 30, "thirtieth" to 30, "forty" to 40, "fifty" to 50)
     val units = mapOf("first" to 1, "second" to 2, "third" to 3, "fourth" to 4, "fifth" to 5, "sixth" to 6, "seventh" to 7, "eighth" to 8, "ninth" to 9)
     for ((t, base) in tens) if (word.startsWith(t)) {
         val rest = word.removePrefix(t).trimStart('-')

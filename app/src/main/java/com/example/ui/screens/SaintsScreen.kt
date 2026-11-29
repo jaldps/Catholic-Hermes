@@ -301,7 +301,6 @@ private fun SaintDetail(
         item {
             AppDetailHeader(
                 title = celebration.title.get(language),
-                modifier = Modifier.testTag("saint_detail_back"),
                 assetPath = imagePath ?: "heroes/lumen/saints.jpg",
                 eyebrow = saintDateLabel(celebration.month, celebration.day, language) + " · " + celebration.rank.displayName.get(language)
             )

@@ -225,6 +225,7 @@ fun ConfessionScreen(
         AppSecondaryButton(
             label = tr("Terminar y borrar", "Finish and erase", "Terminar e apagar"),
             onClick = { confirmErase = true },
+            destructive = true,
             modifier = gutter.padding(vertical = 16.dp).fillMaxWidth().testTag("confession_finish_erase")
         )
         if (confirmErase) AppConfirmDialog(
