@@ -156,6 +156,10 @@ import com.example.ui.design.AppHideTabBar
 import com.example.ui.design.AppInlineTitle
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppLargeTitleHeader
+import com.example.ui.design.AppCard
+import com.example.ui.design.AppIcons
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.LocalPreferencesStore
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppMenuChip
@@ -462,10 +466,14 @@ fun BibleScreen(
     }
 
 
+    val plansStore = LocalPreferencesStore.current
+    val plansState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    var returnToPlans by rememberSaveable { mutableStateOf(false) }
     val selectedBook = selectedBookId?.let { id -> BibleData.catholicCanonBooks.firstOrNull { it.id == id } }
 
     val openBook: (BibleBook, Int, Int?, Int?) -> Unit = { book, chapter, focus, scroll ->
         studyResumeLesson = null
+        returnToPlans = false
         trail = ""
         selectedBookId = book.id
         selectedChapterNumber = chapter.coerceAtLeast(1)
@@ -475,7 +483,7 @@ fun BibleScreen(
         selectedMainTab = 0
     }
 
-    val title = currentLanguage.pick("Sagrada Biblia", "Holy Bible", "Bíblia Sagrada")
+    val title = currentLanguage.pick("Leer", "Read", "Ler")
     val header: LazyListScope.() -> Unit = {
         item(key = "bible_title") {
             AppDetailHeader(title = title, assetPath = "heroes/lumen/bible.jpg", root = true, titleTag = "bible_title") {
@@ -532,6 +540,27 @@ fun BibleScreen(
         Box(modifier.fillMaxSize().testTag("bible_screen")) {
             val book = selectedBook
             when {
+                selectedMainTab == 4 && plansStore != null -> {
+                    AppBackHandler { selectedMainTab = 0 }
+                    plansState.SaveableStateProvider("bible_plans") {
+                        ReadingPlansRoute(
+                            store = plansStore, repository = repository, language = currentLanguage,
+                            onOpenBible = { id, chapter, verse ->
+                                BibleData.catholicCanonBooks.firstOrNull { it.id == id }?.let {
+                                    openBook(it, chapter, verse, null)
+                                    returnToPlans = true
+                                }
+                            },
+                            onOpenCatechism = { paragraph -> onOpenCatechism?.invoke(paragraph) }
+                        )
+                    }
+                }
+
+                selectedMainTab == 5 -> {
+                    AppBackHandler { selectedMainTab = 0 }
+                    CatechismScreen(repository, currentLanguage)
+                }
+
                 selectedMainTab == 2 -> VersionsView(
                     catalog = repository.bibleEditions,
                     currentLanguage = currentLanguage,
@@ -589,6 +618,10 @@ fun BibleScreen(
                         } else if (studyResumeLesson != null) {
                             selectedBookId = null
                             selectedMainTab = 3
+                        } else if (returnToPlans) {
+                            returnToPlans = false
+                            selectedBookId = null
+                            selectedMainTab = 4
                         } else if (onExitContext != null) {
                             onExitContext()
                         } else {
@@ -657,6 +690,9 @@ fun BibleScreen(
                             selectedFilter = selectedFilter,
                             onFilterChange = { selectedFilter = it },
                             contentPadding = listBottom,
+                            onOpenMass = { selectedMainTab = 1 },
+                            onOpenCatechism = { selectedMainTab = 5 },
+                            onOpenPlans = if (plansStore != null) ({ selectedMainTab = 4 }) else null,
                             onOpenBook = openBook,
                             onListen = { b, chapter, verse ->
                                 openBook(b, chapter, null, verse)
@@ -683,6 +719,9 @@ private fun BookDirectory(
     selectedFilter: Int,
     onFilterChange: (Int) -> Unit,
     contentPadding: PaddingValues,
+    onOpenMass: () -> Unit,
+    onOpenCatechism: () -> Unit,
+    onOpenPlans: (() -> Unit)?,
     onOpenBook: (BibleBook, Int, Int?, Int?) -> Unit,
     onListen: (BibleBook, Int, Int?) -> Unit
 ) {
@@ -760,7 +799,18 @@ private fun BookDirectory(
                     onOpen = { b, ch -> onOpenBook(b, ch, null, if (resume != null) resumeVerse else null) },
                     onListen = { b, ch -> onListen(b, ch, if (resume != null) resumeVerse else null) }
                 )
-                Spacer(Modifier.height(20.dp))
+                Spacer(Modifier.height(16.dp))
+            }
+            item(key = "bible_mass_entry") {
+                AppListGroup {
+                    AppListRow(
+                        title = currentLanguage.pick("Lecturas de la Misa", "Mass readings", "Leituras da Missa"),
+                        leadingIcon = AppIcons.pair(AppIconSlot.PILGRIMAGE).first,
+                        onClick = onOpenMass,
+                        modifier = Modifier.testTag("bible_mass_entry")
+                    )
+                }
+                Spacer(Modifier.height(16.dp))
             }
         }
 
@@ -794,7 +844,7 @@ private fun BookDirectory(
             }
         }
 
-        // Section row: what the list is, and the canon it shows.
+        // The canon filter already identifies the directory.
         item(key = "bible_books_row") {
             val canonOptions = listOf(
                 currentLanguage.pick("Todos los libros", "All books", "Todos os livros"),
@@ -803,7 +853,6 @@ private fun BookDirectory(
                 currentLanguage.pick("Deuterocanónicos", "Deuterocanon", "Deuterocanônicos")
             )
             val selectedCanon = canonOptions.getOrElse(selectedFilter) { canonOptions.first() }
-            val booksTitle = currentLanguage.pick("Libros", "Books", "Livros")
             val canonChip: @Composable () -> Unit = {
                 AppMenuChip(
                     label = selectedCanon,
@@ -822,25 +871,7 @@ private fun BookDirectory(
                     tag = "bible_canon_filter"
                 )
             }
-            if (com.example.ui.design.appLargeText()) {
-                // Large text: the filter drops under the heading instead of squeezing «Libros» into a sliver.
-                Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 28.dp, bottom = 10.dp)) {
-                    Text(booksTitle, style = styles.title3, color = p.textPrimary, modifier = Modifier.semantics { heading() })
-                    Spacer(Modifier.height(8.dp))
-                    canonChip()
-                }
-            } else Row(
-                Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 28.dp, bottom = 10.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    booksTitle,
-                    style = styles.title3,
-                    color = p.textPrimary,
-                    modifier = Modifier.weight(1f).semantics { heading() }
-                )
-                canonChip()
-            }
+            Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter, vertical = 12.dp)) { canonChip() }
         }
 
         if (counts.loading || counts.failed || (matches.failed && query.length >= MinSearchLength)) {
@@ -898,7 +929,7 @@ private fun BookDirectory(
                         Text(
                             if (testament == Testament.OLD) currentLanguage.pick("Antiguo Testamento", "Old Testament", "Antigo Testamento")
                             else currentLanguage.pick("Nuevo Testamento", "New Testament", "Novo Testamento"),
-                            style = styles.title2,
+                            style = styles.title3,
                             color = p.textPrimary,
                             modifier = Modifier.weight(1f).semantics { heading() }
                         )
@@ -921,6 +952,17 @@ private fun BookDirectory(
                     bookRow(inCategory)
                 }
                 item(key = "testament_gap_${testament.name}") { Spacer(Modifier.height(20.dp)) }
+            }
+        }
+
+        if (!searching) item(key = "bible_formation_links") {
+            AppListGroup {
+                AppListRow(currentLanguage.pick("Catecismo", "Catechism", "Catecismo"),
+                    leadingIcon = AppIcons.pair(AppIconSlot.CATECHISM).first, onClick = onOpenCatechism,
+                    modifier = Modifier.testTag("bible_catechism_entry"))
+                if (onOpenPlans != null) AppListRow(currentLanguage.pick("Planes de lectura", "Reading plans", "Planos de leitura"),
+                    leadingIcon = AppIcons.pair(AppIconSlot.PLANS).first, onClick = onOpenPlans,
+                    modifier = Modifier.testTag("bible_plans_entry"))
             }
         }
 
@@ -1033,104 +1075,44 @@ private fun ContinueReadingCard(
     val p = design.palette
     val art = rememberFirstAsset("heroes/lumen/john.jpg", "heroes/lumen/bible.jpg", "heroes/church_window_light.jpg")
     val bitmap = rememberAssetBitmap(art, 900)
-    val meta = rememberHeroMeta(art)
-    val shape = design.shapes.card
     val title = if (firstRun) {
         currentLanguage.pick("Evangelio según San Juan", "The Gospel of John", "Evangelho segundo São João")
     } else "${book.shortName(currentLanguage)} $chapter"
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = design.spacing.gutter)
-            .heightIn(min = 196.dp)
-            .lumenPress({ onOpen(book, chapter) }, 0.98f)
-            .softShadow(shape, p.shadow)
-            .clip(shape)
-            .background(p.raised)
-            .testTag("bible_continue_reading")
+    AppCard(
+        modifier = Modifier.padding(horizontal = design.spacing.gutter).testTag("bible_continue_reading"),
+        onClick = { onOpen(book, chapter) },
+        featured = true
     ) {
         if (bitmap != null) {
-            Image(
-                bitmap = bitmap,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                alignment = meta.alignment,
-                colorFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0.86f) }),
-                modifier = Modifier.matchParentSize().testTag("bible_hero_photo")
-            )
-        }
-        Box(
-            Modifier.matchParentSize().background(
-                Brush.verticalGradient(
-                    0f to Color.Black.copy(alpha = 0.05f),
-                    0.38f to Color.Transparent,
-                    1f to Color.Black.copy(alpha = if (design.isDark) 0.74f else 0.66f)
-                )
-            )
-        )
-        val configuration = LocalConfiguration.current
-        val stacked = configuration.screenWidthDp < 360 || styles.subhead.fontSize.value * LocalDensity.current.fontScale > 22f
-        val readingDetails: @Composable (Modifier) -> Unit = { detailsModifier ->
-            Column(detailsModifier) {
-                Text(
-                    if (firstRun) currentLanguage.pick("Empieza aquí", "Start here", "Comece aqui")
-                    else currentLanguage.pick("Seguir leyendo", "Continue reading", "Continuar a ler"),
-                    style = styles.caption,
-                    color = Color.White.copy(alpha = 0.86f)
-                )
-                Spacer(Modifier.height(2.dp))
-                Text(title, style = styles.title2, color = Color.White, modifier = Modifier.testTag("bible_continue_title"))
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    if (firstRun) currentLanguage.pick("Toca para leer · Juan 1", "Tap to read · John 1", "Toque para ler · João 1")
-                    else currentLanguage.pick(
-                        "Capítulo $chapter de $chapterCount",
-                        "Chapter $chapter of $chapterCount",
-                        "Capítulo $chapter de $chapterCount"
-                    ),
-                    style = styles.footnote,
-                    color = Color.White.copy(alpha = 0.86f)
-                )
-                if (!firstRun) {
-                    Spacer(Modifier.height(10.dp))
-                    AppProgressBar(
-                        progress = chapter.toFloat() / chapterCount.coerceAtLeast(1),
-                        modifier = Modifier.fillMaxWidth(0.62f),
-                        color = Color.White,
-                        track = Color.White.copy(alpha = 0.3f),
-                        height = 3.dp
-                    )
+            Box(Modifier.fillMaxWidth().height(112.dp).clip(design.shapes.thumbnail)) {
+                Image(bitmap, null, modifier = Modifier.matchParentSize().testTag("bible_hero_photo"),
+                    contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
+                Box(Modifier.align(Alignment.BottomEnd).padding(8.dp).size(48.dp)
+                    .lumenPress({ onListen(book, chapter) }, shape = CircleShape)
+                    .semantics {
+                        contentDescription = currentLanguage.pick("Escuchar el capítulo", "Listen to the chapter", "Ouvir o capítulo")
+                    }.testTag("bible_continue_listen").background(p.brand, CircleShape),
+                    contentAlignment = Alignment.Center) {
+                    Icon(Icons.Filled.PlayArrow, null, tint = p.onBrand, modifier = Modifier.size(24.dp))
                 }
             }
+            Spacer(Modifier.height(12.dp))
         }
-        val listenControl: @Composable () -> Unit = {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                AppGlassIconButton(
-                    icon = Icons.Filled.PlayArrow,
-                    contentDescription = currentLanguage.pick("Escuchar el capítulo", "Listen to the chapter", "Ouvir o capítulo"),
-                    onClick = { onListen(book, chapter) },
-                    onImage = true,
-                    tag = "bible_continue_listen"
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(currentLanguage.pick("Escuchar", "Listen", "Ouvir"), style = styles.footnote, color = Color.White)
-            }
+        Text(
+            if (firstRun) currentLanguage.pick("Empieza aquí", "Start here", "Comece aqui")
+            else currentLanguage.pick("Continuar la lectura", "Continue reading", "Continuar a leitura"),
+            style = styles.footnote, color = p.textSecondary
+        )
+        Text(title, style = styles.title2, color = p.textPrimary, modifier = Modifier.testTag("bible_continue_title"))
+        Text(currentLanguage.pick("Capítulo $chapter de $chapterCount", "Chapter $chapter of $chapterCount", "Capítulo $chapter de $chapterCount"),
+            style = styles.footnote, color = p.textSecondary)
+        if (bitmap == null) {
+            AppSecondaryCapsule(currentLanguage.pick("Escuchar el capítulo", "Listen to the chapter", "Ouvir o capítulo"),
+                { onListen(book, chapter) }, icon = Icons.Filled.PlayArrow, tag = "bible_continue_listen")
         }
-        if (stacked) {
-            Column(Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(18.dp)) {
-                readingDetails(Modifier.fillMaxWidth())
-                Spacer(Modifier.height(12.dp))
-                listenControl()
-            }
-        } else {
-            Row(
-                Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(start = 18.dp, end = 14.dp, bottom = 16.dp),
-                verticalAlignment = Alignment.Bottom
-            ) {
-                readingDetails(Modifier.weight(1f))
-                Spacer(Modifier.width(12.dp))
-                listenControl()
-            }
+        if (!firstRun) {
+            Spacer(Modifier.height(10.dp))
+            AppProgressBar(chapter.toFloat() / chapterCount.coerceAtLeast(1), color = p.accent, track = p.separator, height = 3.dp)
         }
     }
 }
