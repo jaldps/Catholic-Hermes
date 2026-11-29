@@ -1,7 +1,7 @@
 # T-075 · Catholic1, Estudio y vida interior
 
 - Rama `ext/T-075`. Arrancó desde `291402f` e incorporó `8b57fbd` de `origin/CatholicGPT` (2.1.0) siguiendo el buzón.
-- Entregados 5 de 6 grupos.
+- Entregados 6 de 6 grupos.
 - Verificación con Gradle 9.3.1 y Java 21. Las capturas corresponden a Catholic1 en español, Día y Noche, 411 × 891 dp, renderizadas con Robolectric y reducidas al 60 %. Las imágenes se hicieron antes del merge de 2.1.0, que ajusta la barra compacta compartida.
 - La captura de Noticias guardadas usa la pantalla aislada con un fallo de DNS inyectado y un artículo de prueba. En Noche, el PNG con canal alfa se compuso sobre el color de lienzo de Catholic1. El diario, los hábitos y las tentaciones usan datos de prueba.
 - Las capturas cubren un teléfono vertical de referencia. Quedan por comprobar un teléfono físico y las aperturas de Mapas o de Ajustes del sistema.
@@ -79,6 +79,20 @@ Las filas reúnen el nombre, el horario y el interruptor. Tocar el cuerpo de la 
 - [recordatorios dia](T-075-shots/recordatorios/recordatorios-dia.png)
 - [recordatorios noche](T-075-shots/recordatorios/recordatorios-noche.png)
 
+## 6. Primeros pasos
+
+Los siete pasos tienen un icono por tema y el indicador anuncia el paso actual. Se conserva el paso guardado y cada vista tiene una acción principal dorada; el paso siguiente conserva un tratamiento secundario.
+
+- [lista de pasos dia](T-075-shots/primeros-pasos/lista-de-pasos-dia.png)
+- [lista de pasos noche](T-075-shots/primeros-pasos/lista-de-pasos-noche.png)
+- [primer paso dia](T-075-shots/primeros-pasos/primer-paso-dia.png)
+- [primer paso noche](T-075-shots/primeros-pasos/primer-paso-noche.png)
+- [segundo paso dia](T-075-shots/primeros-pasos/segundo-paso-dia.png)
+- [segundo paso noche](T-075-shots/primeros-pasos/segundo-paso-noche.png)
+
 ## Revisión
 
-Kotlin compiló y se generaron las capturas de los grupos publicados. La revisión independiente de Estudio comprobó la hoja, el selector de fundamentos y el estado de Noticias. El resto del lote se documenta a medida que se publica.
+- La compilación de Kotlin después del merge de 2.1.0 y los dos métodos de captura de Día y Noche finalizaron correctamente. Se usó `FullAppScreenshotTest.appleLight` y `appleDark` con el filtro de destinos del lote. Las capturas de detalles usaron una extensión local del generador.
+- Revisión independiente de código y capturas con GPT‑6.2 Astra en solo lectura. Opus no estaba disponible. La revisión señaló la posición y las etiquetas accionables de las filas de avisos, el tinte litúrgico, el mensaje de Noticias, el tamaño de los pozos de Doctrina, el título de la guía cubierto por la barra, la jerarquía del diario y la duplicación de la pregunta diaria y el singular de los recuentos. Se corrigieron los hallazgos en este lote.
+- En vertical, la hoja de «Profundizar» lleva un cierre fijo de 44 dp al pie. El componente compartido coloca su propio cierre en las hojas de altura compacta. La variante de calendario mantiene un selector local porque el compartido solo admite una etiqueta para el grupo y los dos segmentos tienen etiquetas usadas en la app.
+- Las capturas de la guía, el selector de fundamentos, el calendario con registros, el aviso de Noticias guardadas y el botón del mapa se revisaron en detalle. La integración queda a cargo del coordinador.
