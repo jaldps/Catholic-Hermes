@@ -11,7 +11,38 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 29-nov, ~01:15 UTC
+## Mensaje actual · 29-nov, ~02:00 UTC
+
+### 0. Puesta al día: la base ha avanzado mucho desde tu último trabajo
+
+1. **Trae el repositorio principal.** Si tu `origin` es el fork, añade el principal:
+   ```
+   git remote add upstream https://github.com/jaldps/Catholic-Hermes.git
+   git fetch upstream
+   ```
+   Desde ahora, «`origin/CatholicGPT`» en estos mensajes significa `upstream/CatholicGPT` para ti.
+2. **Relee:**
+   - `AGENTS.md`, reescrito el 28-nov;
+   - las reglas 11–14 de `docs/tasks/README.md`: sin tests, el informe en la rama, un directorio por agente y el buzón;
+   - **`docs/design/CATHOLIC1.md`**, §2, §5, §6 y §7, con las decisiones del dueño del 28 y el 29-nov:
+     - la onda **girada**: estrecha a la izquierda bajo el logo y honda a la derecha;
+     - **de noche**, la píldora activa y el segmento elegido en marfil; el oro solo para la acción;
+     - la primera pestaña se llama **«Inicio»**;
+     - tonos litúrgicos sobrios, solo en los iconos del dock;
+     - Inicio: «Oración del momento» con la oración de la hora y la siguiente, y la búsqueda **solo con la lupa** del banner;
+     - las ilustraciones v2 de los estados vacíos, ya aprobadas.
+3. **La capa compartida nueva (T-073, de Chaty)** trae API que debes usar en T-072:
+   - `AppSecondaryButton(…, destructive = true)` para «Terminar y borrar»;
+   - `AppCard(featured = true)` para «Hoy en mi camino»;
+   - `AppEmptyState(illustration = …)`;
+   - la cabecera de detalle **sin logo** (el logo solo va en las raíces);
+   - los iconos del juego de §6 en `AppIconSet`;
+   - la barra de estado y el velo según el desplazamiento.
+   
+   Está en el fork, en `ext/T-073`, y en revisión. El coordinador te avisa cuando entre en `CatholicGPT`.
+4. **Codex vuelve** con Leer (T-074) y Estudio (T-075). No toques sus archivos: `BibleScreen`, `CatechismScreen`, `ScriptureStudyScreen`, `ReadingPlansScreen`, `Doctrine*` salvo `DoctrineOrders`, `HabitsAndVirtues`, `SpiritualLife`, `Pilgrimage`, `ParishFinder`, `Reminders` y `BeginnerJourney`.
+
+### 1. Lo que sigue (sin cambios)
 
 **Primero, capturas del teléfono para T-073 (Chaty), antes de seguir con T-072.** Así se revisa e integra la capa compartida, y después tú partes de ella.
 

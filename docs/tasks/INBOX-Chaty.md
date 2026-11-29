@@ -18,7 +18,8 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 - Hermes sacará capturas reales del teléfono, y después pasará el crítico.
 - Si pide cambios, te llegarán aquí y en `docs/tasks/T-073-REVIEW.md`.
 
-**Ahora, T-071** (`docs/tasks/T-071.md`): Rosario y Coronilla, «Otras coronillas», Orar, Leer y los lectores.
+**Ahora, T-071** (`docs/tasks/T-071.md`, **reducido el 29-nov**): Rosario y Coronilla, «Otras coronillas», Orar (raíz), el lector de oración, el día de novena y Noche.
+- **Leer** (raíz de la Biblia y lectores de Biblia y Catecismo) pasa a **Codex (T-074)**: no toques `BibleScreen`, `CatechismScreen`, `ScriptureStudyScreen` ni `ReadingPlansScreen`.
 - **Parte de tu rama `ext/T-073`**, no de `CatholicGPT`, para usar ya la capa compartida nueva:
   - el botón `destructive`;
   - `AppCard(featured)`;

@@ -36,7 +36,7 @@ El coordinador (Claude, en la nube) publica aquí encargos autocontenidos en la 
     - **Nunca** subas capturas que muestren otras apps, el escritorio o datos personales del teléfono.
 13. **Un directorio de trabajo por agente** (añadida el 28-nov). No compartas el checkout con otro agente: al cambiar de rama se pierden los cambios del otro. Haz commit y push a tu rama (`ext/` o `wip/`) cada vez que algo compile.
 
-14. **Buzón** (añadida el 28-nov). Cuando Jose te diga «continúa», lee tu buzón en `origin/CatholicGPT`: [`INBOX-Chaty.md`](INBOX-Chaty.md) o [`INBOX-Hermes.md`](INBOX-Hermes.md). El «Mensaje actual» de ese archivo es la instrucción del coordinador.
+14. **Buzón** (añadida el 28-nov). Cuando Jose te diga «continúa», lee tu buzón en `origin/CatholicGPT`: [`INBOX-Chaty.md`](INBOX-Chaty.md), [`INBOX-Hermes.md`](INBOX-Hermes.md) o [`INBOX-Codex.md`](INBOX-Codex.md). El «Mensaje actual» de ese archivo es la instrucción del coordinador.
 
 ## Reglas fijas
 
@@ -120,6 +120,8 @@ El coordinador (Claude, en la nube) publica aquí encargos autocontenidos en la 
 | [T-071](T-071.md) | Chaty | ABIERTO (desde ext/T-073) | Catholic1 lote A: Rosario, coronillas, Orar, Biblia y lectores |
 | [T-072](T-072.md) | Hermes | CAMBIOS ([revisión 2](T-072-REVIEW.md)) | Catholic1 lote B: Inicio, Mi camino, Explorar/Ajustes, Confesión, Búsqueda y fichas |
 | [T-073](T-073.md) | Chaty | ENTREGADO, en revisión (capturas de Hermes y crítico) | Catholic1 capa compartida: barra de estado según el desplazamiento, iconos del dock y `folded_hands`, licencias, dock al 130 %, ilustraciones v2 en estados vacíos |
+| [T-074](T-074.md) | Codex | ABIERTO | Catholic1 lote D: Leer (Biblia, Misa, Catecismo, cursos y planes) |
+| [T-075](T-075.md) | Codex | EN COLA (tras T-074) | Catholic1 lote C: Estudio, Hábitos y Tentaciones, Vida interior, Calendario, Parroquias, Recordatorios y Primeros pasos |
 | [T-033](T-033.md) | Hermes | CERRADO ([revisión](T-033-REVIEW.md)) | M12.6 (contenido) · Textos del perfil de bienvenida por nivel |
 | [T-035](T-035.md) | Hermes | CERRADO ([revisión](T-035-REVIEW.md)) | M12.4 (contenido) · Textos de los avisos litúrgicos y recordatorios |
 | [T-036](T-036.md) | Hermes | CERRADO ([revisión](T-036-REVIEW.md)) | Índice completo del Catecismo (partes → artículos, con rangos) |
