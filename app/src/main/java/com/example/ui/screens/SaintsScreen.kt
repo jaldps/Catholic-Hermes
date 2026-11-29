@@ -64,6 +64,7 @@ import com.example.ui.design.rememberAppListDetailState
 import com.example.ui.design.AppSheet
 import com.example.ui.design.AppWindowClass
 import com.example.ui.design.appIsTwoPane
+import com.example.ui.design.appIsLandscapePhone
 import com.example.ui.design.appWindowClass
 import com.example.ui.design.AppChip
 import com.example.ui.design.AppDivider
@@ -319,7 +320,7 @@ private fun SaintDetail(
                 }
             }
         }
-        if (imagePath != null) item(key = "content_image") {
+        if (imagePath != null && !appIsTwoPane() && !appIsLandscapePhone()) item(key = "content_image") {
             Box(Modifier.fillMaxWidth().padding(horizontal = gutter).clip(design.shapes.card).testTag("saint_content_image_card")) {
                 AsyncImage(
                     model = "file:///android_asset/$imagePath",

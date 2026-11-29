@@ -146,11 +146,11 @@ fun ConfessionScreen(
                         "Apenas o perfil é lembrado. Sua lista e suas notas são apagadas ao sair ou reiniciar esta tela; não são salvas nem incluídas em backups."),
                     style = styles.body, color = p.textSecondary)
                 Spacer(Modifier.height(8.dp))
-                androidx.compose.material3.TextButton(
+                AppTextButton(
+                    label = tr("Entendido", "Got it", "Entendi"),
                     onClick = { privacyAcknowledged = true },
-                    colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = p.textSecondary),
                     modifier = Modifier.offset(x = (-8).dp).testTag("confession_privacy_ok")
-                ) { Text(tr("Entendido", "Got it", "Entendi")) }
+                )
             }
         }
         if (loading) item("loading") { AppBanner(tr("Cargando…", "Loading…", "Carregando…")) }

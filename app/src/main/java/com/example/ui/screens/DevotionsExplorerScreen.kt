@@ -392,7 +392,7 @@ private fun DevotionPage(
         meta = alias,
         pageTag = "devotion_detail_$id"
     ) {
-        if (artPath != null) item(key = "content_image") {
+        if (artPath != null && !appIsTwoPane() && !appIsLandscapePhone()) item(key = "content_image") {
             androidx.compose.foundation.layout.Box(
                 Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
                     .clip(design.shapes.card).testTag("devotion_content_image_card")
