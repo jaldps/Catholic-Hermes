@@ -239,7 +239,7 @@ private fun EventRow(year: String, title: String, language: AppLanguage, tag: St
             .padding(vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        AppIconWell(AppIcons.pair(AppIconSlot.ORDERS).first)
+        AppIconWell(AppIcons.pair(AppIconSlot.HISTORY).first)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(year, style = styles.eyebrow.copy(fontFeatureSettings = "tnum"), color = p.textSecondary)

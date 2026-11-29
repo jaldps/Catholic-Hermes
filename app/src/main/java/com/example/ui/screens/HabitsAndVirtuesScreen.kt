@@ -16,6 +16,8 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -43,7 +45,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -111,6 +112,8 @@ import com.example.ui.design.appIsLandscapePhone
 import com.example.ui.design.AppPageLayout
 import com.example.ui.design.AppPageKind
 import com.example.ui.design.AppLargeTitleHeader
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppIcons
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppProgressRing
@@ -639,35 +642,36 @@ private fun HabitsRoot(
                 )
             },
             supporting = {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(Modifier.weight(1f)) {
-                        GroupHeader(lang.pick3("Fidelidad", "Fidelity", "Fidelidade"), null, topGap = 0.dp)
-                        FidelityCalendar(
-                            counts = ruleCounts,
-                            currentLanguage = lang,
-                            dailyGoal = DailyRule.size,
-                            legacyDayTagPrefix = "habit_month_day_"
+                GroupHeader(lang.pick3("Hábitos de hoy", "Today’s habits", "Hábitos de hoje"), null, topGap = 0.dp)
+                TodayRing(
+                    done = keptIds.size, total = DailyRule.size, loaded = loaded, lang = lang,
+                    horizontalPadding = 12.dp
+                )
+                AppListGroup(Modifier.testTag("habits_checklist_card")) {
+                    val habits = DailyRule.groups.flatten()
+                    habits.forEachIndexed { i, habit ->
+                        RuleRow(
+                            habit = habit,
+                            checked = habit.id in keptIds,
+                            lang = lang,
+                            onToggle = { onToggle(habit.id) },
+                            onOpen = if (habit.action != DailyHabitAction.NONE) ({ onOpen(habit.action) }) else null,
+                            showDivider = i < habits.lastIndex
                         )
-                    }
-                    Column(Modifier.weight(1f)) {
-                        GroupHeader(lang.pick3("Hábitos de hoy", "Today’s habits", "Hábitos de hoje"), null, topGap = 0.dp)
-                        TodayRing(done = keptIds.size, total = DailyRule.size, loaded = loaded, lang = lang)
-                        AppListGroup(Modifier.testTag("habits_checklist_card")) {
-                            DailyRule.groups.flatten().forEachIndexed { i, habit ->
-                                RuleRow(
-                                    habit = habit,
-                                    checked = habit.id in keptIds,
-                                    lang = lang,
-                                    onToggle = { onToggle(habit.id) },
-                                    onOpen = if (habit.action != DailyHabitAction.NONE) ({ onOpen(habit.action) }) else null,
-                                    showDivider = i < DailyRule.groups.flatten().lastIndex
-                                )
-                            }
-                        }
                     }
                 }
             },
-            content = { Box(Modifier.fillMaxSize()) }
+            content = {
+                Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 12.dp)) {
+                    GroupHeader(lang.pick3("Fidelidad", "Fidelity", "Fidelidade"), null, topGap = 0.dp)
+                    FidelityCalendar(
+                        counts = ruleCounts,
+                        currentLanguage = lang,
+                        dailyGoal = DailyRule.size,
+                        legacyDayTagPrefix = "habit_month_day_"
+                    )
+                }
+            }
         )
     } else {
     AppInlineTitle(title)
@@ -824,9 +828,14 @@ private fun HabitsRoot(
 
 /** Today's practice count with the Catholic1 progress ring. */
 @Composable
-private fun TodayRing(done: Int, total: Int, loaded: Boolean, lang: AppLanguage) {
-    val design = LocalAppDesign.current
-    val p = design.palette
+private fun TodayRing(
+    done: Int,
+    total: Int,
+    loaded: Boolean,
+    lang: AppLanguage,
+    horizontalPadding: Dp = LocalAppDesign.current.spacing.gutter
+) {
+    val p = LocalAppDesign.current.palette
     val styles = LocalAppTextStyles.current
     val fraction = if (total > 0) done / total.toFloat() else 0f
     val description = lang.pick3(
@@ -840,7 +849,7 @@ private fun TodayRing(done: Int, total: Int, loaded: Boolean, lang: AppLanguage)
         "Hábitos de hoje · $done de $total"
     )
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter, vertical = 8.dp)
+        Modifier.fillMaxWidth().padding(horizontal = horizontalPadding, vertical = 8.dp)
             .testTag("screen_header_illustration"),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp)
@@ -1351,7 +1360,7 @@ private fun TemptationPage(
                     AppListRow(
                         title = option.counterVirtue.get(lang),
                         subtitle = option.title.get(lang),
-                        leadingIcon = Icons.Outlined.Shield,
+                        leadingIcon = AppIcons.pair(AppIconSlot.TEMPTATIONS).first,
                         trailingText = if (count > 0) count.toString() else null,
                         onClick = { onRoot(option) },
                         modifier = Modifier

@@ -10,9 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CalendarMonth
-import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -44,13 +41,14 @@ import com.example.data.notices.NovenaNoticeData
 import com.example.data.notices.ObligationDays
 import com.example.data.notices.PlanNoticeData
 import com.example.data.persistence.PersonalDataCommands
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppIcons
 import com.example.ui.design.AppGroupedRow
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.design.GroupPosition
 import com.example.ui.design.AppPrimaryCapsule
 import com.example.ui.design.AppSheet
 import com.example.ui.design.AppSwitch
-import com.example.ui.design.lumenPress
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 import kotlinx.coroutines.Dispatchers
@@ -176,6 +174,8 @@ internal fun NoticeSettingsSection(
                         enabled = pref?.enabled == true,
                         loaded = settings?.available == true,
                         tag = type.id,
+                        icon = AppIconSlot.REMINDERS,
+                        clickLabel = lang.pick3("Configurar aviso", "Configure notice", "Configurar aviso"),
                         onOpen = {
                             if (settings?.available != true) return@NoticeRow
                             if (type == NoticeType.HOLY_DAY_OF_OBLIGATION && pref?.enabled == true) obligationSheet = true else sheetFor = type
@@ -249,6 +249,8 @@ internal fun NoticeSettingsSection(
                     NoticeRow(
                         title = day.title.get(lang), subtitle = null, enabled = day.key in chosen, loaded = true,
                         tag = "obligation_${day.key}",
+                        icon = AppIconSlot.PILGRIMAGE,
+                        clickLabel = lang.pick3("Cambiar selección", "Change selection", "Alterar seleção"),
                         onOpen = { chosen = if (day.key in chosen) chosen - day.key else chosen + day.key },
                         onToggle = { on -> chosen = if (on) chosen + day.key else chosen - day.key },
                         position = groupPosition(i, ObligationDays.ALL.size)
@@ -279,6 +281,8 @@ private fun NoticeRow(
     enabled: Boolean,
     loaded: Boolean,
     tag: String,
+    icon: AppIconSlot,
+    clickLabel: String,
     onOpen: () -> Unit,
     onToggle: (Boolean) -> Unit,
     position: GroupPosition
@@ -286,8 +290,9 @@ private fun NoticeRow(
     AppGroupedRow(
         title = title,
         subtitle = subtitle,
-        leadingIcon = if (subtitle == null) Icons.Outlined.CalendarMonth else Icons.Outlined.Notifications,
-        modifier = Modifier.lumenPress(if (loaded) onOpen else null, 0.99f),
+        leadingIcon = AppIcons.pair(icon).first,
+        onClick = if (loaded) onOpen else null,
+        clickLabel = clickLabel,
         position = position,
         tag = "notice_row_$tag",
         trailing = {
