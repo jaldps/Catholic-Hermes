@@ -83,8 +83,9 @@ Base del crítico: a472385b. Se leyó T-071-REVIEW y T-071-CRITICA-1 y se incorp
 
 - En vertical: cabecera de detalle común, título del día y antetítulo de novena; selector de días con selección brand, meditación y oración en tarjeta opaca, medida de lectura compartida y selección de texto. Se conservan el progreso, el texto, las indicaciones, las acciones reales de completar/deshacer y compartir, y la presentación horizontal anterior. La imagen de contenido, cuando existe URL, pasa a una tarjeta 16:9.
 - AppReadingBar con Escuchar y Aa; completar el día usa un botón secundario de contorno. Slot third libre para T-076. Sin cambios en datos ni en el motor de novena.
-- `:app:assembleDebug`: correcto, 11m 25s (39 tareas, 5 ejecutadas y 34 actualizadas). Capturas pendientes.
+- `:app:assembleDebug`: correcto, 11m 25s (39 tareas, 5 ejecutadas y 34 actualizadas). Primera ejecución de capturas: se obtuvo el Día 1 en tema Día al 100 %, pero el desplazamiento extra al botón de completar bloqueó el worker de Robolectric en espera de inactividad de Espresso. Se interrumpió únicamente ese worker y se retiró el desplazamiento adicional del fixture. No es un fallo de compilación. Repetición de T071bReaderShotsTest (t071novena): 100 % en 3m 30s y 130 % en 1m 11s, ambos código 0.
+- Cuatro capturas inspeccionadas, reducidas al 60 % (493×1069 px), en `docs/tasks/T-071-shots/dia-novena/`: Día 1 de Novena a Cristo Rey, Día/Noche al 100/130 %. Lectura, selector de días desplazable y barra inferior visibles. El final y el botón de completar no tienen captura por el bloqueo del fixture; no se ha validado la acción de completar ni audio real en teléfono.
 
 ## Pendientes de entrega
 
-- Lector de oración publicado; día de novena compilado, pendiente de evidencias; Noche pendiente. Marcadores reales sujetos a T-076.
+- Lector de oración y día de novena compilados y capturados; Noche pendiente. Marcadores reales sujetos a T-076.
