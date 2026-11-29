@@ -3,149 +3,128 @@
 package com.example.ui.design
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountBalance
 import androidx.compose.material.icons.filled.AutoStories
-import androidx.compose.material.icons.filled.Route
+import androidx.compose.material.icons.filled.CalendarMonth
+import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Church
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.EditNote
+import androidx.compose.material.icons.filled.EventNote
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.HelpOutline
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.HistoryEdu
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LibraryBooks
+import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.LocalLibrary
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Newspaper
-import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Route
+import androidx.compose.material.icons.filled.School
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Shield
-import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Spa
+import androidx.compose.material.icons.outlined.AccountBalance
 import androidx.compose.material.icons.outlined.AutoStories
-import androidx.compose.material.icons.outlined.Route
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Church
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.EventNote
+import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.HelpOutline
+import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.HistoryEdu
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.LibraryBooks
+import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.LocalLibrary
+import androidx.compose.material.icons.outlined.LocationOn
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Newspaper
-import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Route
+import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.Star
-import androidx.compose.material.icons.rounded.AutoStories
-import androidx.compose.material.icons.rounded.Route
-import androidx.compose.material.icons.rounded.Church
-import androidx.compose.material.icons.rounded.GridView
-import androidx.compose.material.icons.rounded.HistoryEdu
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.MenuBook
-import androidx.compose.material.icons.rounded.Newspaper
-import androidx.compose.material.icons.rounded.Place
-import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material.icons.sharp.AutoStories
-import androidx.compose.material.icons.sharp.Route
-import androidx.compose.material.icons.sharp.Church
-import androidx.compose.material.icons.sharp.GridView
-import androidx.compose.material.icons.sharp.HistoryEdu
-import androidx.compose.material.icons.sharp.Home
-import androidx.compose.material.icons.sharp.MenuBook
-import androidx.compose.material.icons.sharp.Newspaper
-import androidx.compose.material.icons.sharp.Place
-import androidx.compose.material.icons.sharp.Shield
-import androidx.compose.material.icons.sharp.Star
+import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.example.ui.theme.IconVariant
-import com.example.ui.theme.LocalAppDesign
 
-/** The navigation glyphs the app needs, independent of any one icon style. */
+/** Distinct destination glyphs from the Catholic1 icon family (§6). */
 enum class AppIconSlot {
-    HOME, HABITS, BIBLE, CATECHISM, ROSARY, PRAYERS, PILGRIMAGE, PARISH, DOCTRINE, NEWS, JOURNAL, MORE, PATH
+    HOME,
+    HABITS,
+    BIBLE,
+    CATECHISM,
+    ROSARY,
+    PRAYERS,
+    PILGRIMAGE,
+    PARISH,
+    DOCTRINE,
+    NEWS,
+    JOURNAL,
+    MORE,
+    PATH,
+    CONFESSION,
+    SAINTS,
+    TEMPTATIONS,
+    PRACTICES,
+    REMINDERS,
+    SEARCH,
+    QUESTIONS,
+    MARY_JESUS,
+    HISTORY,
+    ORDERS,
+    PLANS,
+    BEGINNER,
+    STUDY_DOCTRINE,
+    SCRIPTURE_STUDY,
+    LICENSES,
+    BIBLE_VERSIONS
 }
 
-/**
- * Resolves a slot to the icon style the active identity calls for.
- *
- * The idioms differ in more than line weight. iOS pairs an outlined glyph in
- * the resting state with a filled one when selected; Material 3 does the same
- * but with its rounded cut; the Vatican identity uses sharp, unrounded glyphs
- * throughout, because nothing else in that identity has a rounded corner.
- */
+/** The same icon in outlined and filled cuts; the dock chooses the cut by selection. */
 object AppIcons {
-
     @Composable
     @ReadOnlyComposable
-    fun pair(slot: AppIconSlot): Pair<ImageVector, ImageVector> {
-        val variant = LocalAppDesign.current.decor.iconVariant
-        val resting = when (variant) {
-            IconVariant.OUTLINED -> outlined(slot)
-            IconVariant.ROUNDED -> outlined(slot)
-            IconVariant.SHARP -> sharp(slot)
-        }
-        val active = when (variant) {
-            IconVariant.OUTLINED -> filled(slot)
-            IconVariant.ROUNDED -> rounded(slot)
-            IconVariant.SHARP -> sharp(slot)
-        }
-        return resting to active
-    }
-
-    private fun outlined(slot: AppIconSlot): ImageVector = when (slot) {
-        AppIconSlot.HOME -> Icons.Outlined.Home
-        AppIconSlot.HABITS -> Icons.Outlined.Shield
-        AppIconSlot.BIBLE -> Icons.Outlined.AutoStories
-        AppIconSlot.CATECHISM -> Icons.Outlined.MenuBook
-        AppIconSlot.ROSARY -> DevotionalGlyphs.rosaryOutlined
-        AppIconSlot.PRAYERS -> DevotionalGlyphs.candleOutlined
-        AppIconSlot.PILGRIMAGE -> Icons.Outlined.Place
-        AppIconSlot.PARISH -> Icons.Outlined.Church
-        AppIconSlot.DOCTRINE -> Icons.Outlined.HistoryEdu
-        AppIconSlot.NEWS -> Icons.Outlined.Newspaper
-        AppIconSlot.JOURNAL -> Icons.Outlined.Star
-        AppIconSlot.MORE -> Icons.Outlined.GridView
-        AppIconSlot.PATH -> Icons.Outlined.Route
-    }
-
-    private fun rounded(slot: AppIconSlot): ImageVector = when (slot) {
-        AppIconSlot.HOME -> Icons.Rounded.Home
-        AppIconSlot.HABITS -> Icons.Rounded.Shield
-        AppIconSlot.BIBLE -> Icons.Rounded.AutoStories
-        AppIconSlot.CATECHISM -> Icons.Rounded.MenuBook
-        AppIconSlot.ROSARY -> DevotionalGlyphs.rosaryFilled
-        AppIconSlot.PRAYERS -> DevotionalGlyphs.candleFilled
-        AppIconSlot.PILGRIMAGE -> Icons.Rounded.Place
-        AppIconSlot.PARISH -> Icons.Rounded.Church
-        AppIconSlot.DOCTRINE -> Icons.Rounded.HistoryEdu
-        AppIconSlot.NEWS -> Icons.Rounded.Newspaper
-        AppIconSlot.JOURNAL -> Icons.Rounded.Star
-        AppIconSlot.MORE -> Icons.Rounded.GridView
-        AppIconSlot.PATH -> Icons.Rounded.Route
-    }
-
-    private fun sharp(slot: AppIconSlot): ImageVector = when (slot) {
-        AppIconSlot.HOME -> Icons.Sharp.Home
-        AppIconSlot.HABITS -> Icons.Sharp.Shield
-        AppIconSlot.BIBLE -> Icons.Sharp.AutoStories
-        AppIconSlot.CATECHISM -> Icons.Sharp.MenuBook
-        AppIconSlot.ROSARY -> DevotionalGlyphs.rosarySharp
-        AppIconSlot.PRAYERS -> DevotionalGlyphs.candleSharp
-        AppIconSlot.PILGRIMAGE -> Icons.Sharp.Place
-        AppIconSlot.PARISH -> Icons.Sharp.Church
-        AppIconSlot.DOCTRINE -> Icons.Sharp.HistoryEdu
-        AppIconSlot.NEWS -> Icons.Sharp.Newspaper
-        AppIconSlot.JOURNAL -> Icons.Sharp.Star
-        AppIconSlot.MORE -> Icons.Sharp.GridView
-        AppIconSlot.PATH -> Icons.Sharp.Route
-    }
-
-    private fun filled(slot: AppIconSlot): ImageVector = when (slot) {
-        AppIconSlot.HOME -> Icons.Filled.Home
-        AppIconSlot.HABITS -> Icons.Filled.Shield
-        AppIconSlot.BIBLE -> Icons.Filled.AutoStories
-        AppIconSlot.CATECHISM -> Icons.Filled.MenuBook
-        AppIconSlot.ROSARY -> DevotionalGlyphs.rosaryFilled
-        AppIconSlot.PRAYERS -> DevotionalGlyphs.candleFilled
-        AppIconSlot.PILGRIMAGE -> Icons.Filled.Place
-        AppIconSlot.PARISH -> Icons.Filled.Church
-        AppIconSlot.DOCTRINE -> Icons.Filled.HistoryEdu
-        AppIconSlot.NEWS -> Icons.Filled.Newspaper
-        AppIconSlot.JOURNAL -> Icons.Filled.Star
-        AppIconSlot.MORE -> Icons.Filled.GridView
-        AppIconSlot.PATH -> Icons.Filled.Route
+    fun pair(slot: AppIconSlot): Pair<ImageVector, ImageVector> = when (slot) {
+        AppIconSlot.HOME -> Icons.Outlined.Home to Icons.Filled.Home
+        AppIconSlot.HABITS -> Icons.Outlined.CheckCircle to Icons.Filled.CheckCircle
+        AppIconSlot.BIBLE -> Icons.Outlined.MenuBook to Icons.Filled.MenuBook
+        AppIconSlot.CATECHISM -> Icons.Outlined.School to Icons.Filled.School
+        AppIconSlot.ROSARY -> DevotionalGlyphs.rosaryOutlined to DevotionalGlyphs.rosaryFilled
+        AppIconSlot.PRAYERS -> DevotionalGlyphs.foldedHandsOutlined to DevotionalGlyphs.foldedHandsFilled
+        AppIconSlot.PILGRIMAGE -> Icons.Outlined.CalendarMonth to Icons.Filled.CalendarMonth
+        AppIconSlot.PARISH -> Icons.Outlined.LocationOn to Icons.Filled.LocationOn
+        AppIconSlot.DOCTRINE -> Icons.Outlined.HistoryEdu to Icons.Filled.HistoryEdu
+        AppIconSlot.NEWS -> Icons.Outlined.Newspaper to Icons.Filled.Newspaper
+        AppIconSlot.JOURNAL -> Icons.Outlined.EditNote to Icons.Filled.EditNote
+        AppIconSlot.MORE -> Icons.Outlined.GridView to Icons.Filled.GridView
+        AppIconSlot.PATH -> Icons.Outlined.Route to Icons.Filled.Route
+        AppIconSlot.CONFESSION -> Icons.Outlined.Church to Icons.Filled.Church
+        AppIconSlot.SAINTS -> DevotionalGlyphs.haloOutlined to DevotionalGlyphs.haloFilled
+        AppIconSlot.TEMPTATIONS -> Icons.Outlined.Shield to Icons.Filled.Shield
+        AppIconSlot.PRACTICES -> Icons.Outlined.Spa to Icons.Filled.Spa
+        AppIconSlot.REMINDERS -> Icons.Outlined.Notifications to Icons.Filled.Notifications
+        AppIconSlot.SEARCH -> Icons.Outlined.Search to Icons.Filled.Search
+        AppIconSlot.QUESTIONS -> Icons.Outlined.HelpOutline to Icons.Filled.HelpOutline
+        AppIconSlot.MARY_JESUS -> Icons.Outlined.Favorite to Icons.Filled.Favorite
+        AppIconSlot.HISTORY -> Icons.Outlined.History to Icons.Filled.History
+        AppIconSlot.ORDERS -> Icons.Outlined.AccountBalance to Icons.Filled.AccountBalance
+        AppIconSlot.PLANS -> Icons.Outlined.EventNote to Icons.Filled.EventNote
+        AppIconSlot.BEGINNER -> Icons.Outlined.Lightbulb to Icons.Filled.Lightbulb
+        AppIconSlot.STUDY_DOCTRINE -> Icons.Outlined.LocalLibrary to Icons.Filled.LocalLibrary
+        AppIconSlot.SCRIPTURE_STUDY -> Icons.Outlined.AutoStories to Icons.Filled.AutoStories
+        AppIconSlot.LICENSES -> Icons.Outlined.Description to Icons.Filled.Description
+        AppIconSlot.BIBLE_VERSIONS -> Icons.Outlined.LibraryBooks to Icons.Filled.LibraryBooks
     }
 }

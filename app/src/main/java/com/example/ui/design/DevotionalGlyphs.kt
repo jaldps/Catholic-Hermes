@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathBuilder
+import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
 import kotlin.math.cos
@@ -144,6 +145,44 @@ internal object DevotionalGlyphs {
             }
         }.build()
 
+
+    /** Two upright palms, separated by negative space, with simplified cuffs. */
+    private fun foldedHands(filled: Boolean): ImageVector =
+        ImageVector.Builder(if (filled) "folded_hands.filled" else "folded_hands.outlined", 24.dp, 24.dp, 24f, 24f).apply {
+            val ink = SolidColor(Color.Black)
+            val hands = "M10.4 3.2 Q8.9 2.6 8.2 4.6 L5.9 11.5 L3.8 14 Q3 15 3.7 16.5 L6 20.5 L10.4 17.7 Z " +
+                "M13.6 3.2 Q15.1 2.6 15.8 4.6 L18.1 11.5 L20.2 14 Q21 15 20.3 16.5 L18 20.5 L13.6 17.7 Z"
+            addPath(
+                pathData = PathParser().parsePathString(hands).toNodes(),
+                fill = if (filled) ink else null, stroke = if (filled) null else ink,
+                strokeLineWidth = 1.75f, strokeLineCap = StrokeCap.Round, strokeLineJoin = StrokeJoin.Round
+            )
+            path(stroke = ink, strokeLineWidth = 1.75f, strokeLineCap = StrokeCap.Round) {
+                moveTo(3.5f, 21.5f); lineTo(1.8f, 18.2f)
+                moveTo(20.5f, 21.5f); lineTo(22.2f, 18.2f)
+            }
+        }.build()
+
+    /** A saint's nimbus and head/shoulders, rather than a generic user icon. */
+    private fun halo(filled: Boolean): ImageVector =
+        ImageVector.Builder(if (filled) "halo.filled" else "halo.outlined", 24.dp, 24.dp, 24f, 24f).apply {
+            val ink = SolidColor(Color.Black)
+            path(stroke = ink, strokeLineWidth = 1.75f, strokeLineCap = StrokeCap.Round) {
+                moveTo(4.4f, 8.2f); curveTo(4.4f, 1.8f, 19.6f, 1.8f, 19.6f, 8.2f)
+            }
+            val figure: PathBuilder.() -> Unit = {
+                circle(12f, 9.5f, 3.3f)
+                moveTo(4.4f, 21f); curveTo(4.4f, 13.8f, 19.6f, 13.8f, 19.6f, 21f)
+                close()
+            }
+            if (filled) path(fill = ink, pathBuilder = figure)
+            else path(stroke = ink, strokeLineWidth = 1.75f, strokeLineJoin = StrokeJoin.Round, pathBuilder = figure)
+        }.build()
+
+    val foldedHandsOutlined by lazy { foldedHands(false) }
+    val foldedHandsFilled by lazy { foldedHands(true) }
+    val haloOutlined by lazy { halo(false) }
+    val haloFilled by lazy { halo(true) }
     val bookOutlined by lazy { book("book.outlined", filled = false) }
     val bookFilled by lazy { book("book.filled", filled = true) }
     val rosaryOutlined by lazy { rosary("rosary.outlined", filled = false, sharp = false) }

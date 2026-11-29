@@ -134,6 +134,8 @@ import com.example.ui.design.AppGlassIconButton
 import com.example.ui.design.AppHeroHeader
 import com.example.ui.design.AppGlassSurface
 import com.example.ui.design.AppEmptyState
+import com.example.ui.design.AppStateIllustration
+import com.example.R
 import com.example.ui.design.AppGrid
 import com.example.ui.design.AppGroupedRow
 import com.example.ui.design.AppHideTabBar
@@ -1045,7 +1047,7 @@ private fun EmptyCard(
         contentPadding = PaddingValues(horizontal = 24.dp, vertical = 28.dp)
     ) {
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-            Icon(Icons.Outlined.SearchOff, null, tint = p.textSecondary, modifier = Modifier.size(28.dp))
+            AppStateIllustration(R.drawable.ill_empty_search)
             Spacer(Modifier.height(12.dp))
             Text(title, style = styles.headline, color = p.textPrimary, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
             Spacer(Modifier.height(4.dp))
@@ -2124,7 +2126,8 @@ private fun NovenaIndexView(
                     AppEmptyState(
                         title = currentLanguage.pick("Ninguna novena coincide", "No novena matches", "Nenhuma novena corresponde"),
                         body = currentLanguage.pick("Prueba con otro filtro.", "Try another filter.", "Tente outro filtro."),
-                        modifier = Modifier.testTag("novena_filter_empty")
+                        modifier = Modifier.testTag("novena_filter_empty"),
+                        illustration = R.drawable.ill_empty_search
                     )
                     AppSecondaryCapsule(
                         label = currentLanguage.pick("Quitar filtros", "Clear filters", "Limpar filtros"),

@@ -42,6 +42,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,6 +65,9 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -403,7 +408,7 @@ private fun AppHeaderFrame(
         return
     }
     if (LocalAppDesign.current.isCatholic1) {
-        Catholic1Banner(title, root, edgeToEdge, modifier, eyebrow, meta, metaIcon, titleTag, actions)
+        Catholic1Banner(title, root && LocalBackOverrides.current?.effective == null, edgeToEdge, modifier, eyebrow, meta, metaIcon, titleTag, actions)
         return
     }
     val design = LocalAppDesign.current
@@ -598,11 +603,18 @@ private fun Catholic1Banner(
     val wordmark = rememberAssetBitmap("brand/logo_wordmark_light.png", 420)
     val gold = if (night) Color(0xFFE3B65A) else Color(0xFFDCA83C)
     val reduce = design.reduceTransparency || design.highContrast
-    // Light status-bar glyphs while the navy banner sits under them (restored on dispose).
-    AppStatusBarGlyphs(lightGlyphs = true)
+    // The shallow left edge of the wave is the first to expose the canvas
+    // beneath the clock. Use unclipped window coordinates, not the title.
+    val statusBottomPx = with(LocalDensity.current) { statusTop.toPx() }
+    var bannerUnderStatus by remember { mutableStateOf(contentTop == 0.dp) }
+    AppStatusBarGlyphs(lightGlyphs = night || bannerUnderStatus, coversStatusBar = bannerUnderStatus)
     val belowStatus = (statusTop - contentTop).coerceAtLeast(0.dp)
     Column(modifier.fillMaxWidth()) {
-        Box(Modifier.fillMaxWidth().height(bannerHeight)) {
+        Box(Modifier.fillMaxWidth().height(bannerHeight).onGloballyPositioned { coordinates ->
+            val top = coordinates.localToWindow(Offset.Zero).y
+            val waveLeft = top + coordinates.size.height * 0.70f
+            bannerUnderStatus = top <= 0.5f && waveLeft >= statusBottomPx
+        }) {
             Box(
                 Modifier.matchParentSize().clip(Catholic1WaveShape)
                     .background(if (night) Color(0xFF0C2848) else Color(0xFF10345C))
@@ -1141,13 +1153,15 @@ fun AppSecondaryCapsule(
     icon: ImageVector? = null,
     enabled: Boolean = true,
     fillWidth: Boolean = false,
-    tag: String? = null
+    tag: String? = null,
+    destructive: Boolean = false
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val p = design.palette
     val compact = appIsLandscapePhone()
     val shape = design.shapes.button
+    val destructiveInk = if (design.isDark) Color(0xFFE59A8E) else Color(0xFF9B2C2C)
     Row(
         modifier
             .then(if (fillWidth) Modifier.fillMaxWidth() else Modifier)
@@ -1155,7 +1169,8 @@ fun AppSecondaryCapsule(
             .lumenPress(onClick, 0.97f, enabled = enabled, shape = shape)
             .then(
                 // Catholic1 secondary (CATHOLIC1.md §5.4): a 1.5dp navy outline (ivory at night), no fill.
-                if (design.isCatholic1) Modifier.border(1.5.dp, if (design.isDark) p.textPrimary else Color(0xFF10345C), shape)
+                if (destructive) Modifier.border(1.5.dp, if (enabled) destructiveInk else p.inkQuiet, shape)
+                else if (design.isCatholic1) Modifier.border(1.5.dp, if (design.isDark) p.textPrimary else Color(0xFF10345C), shape)
                 else if (design.opaqueMaterial()) Modifier
                     .background(if (design.isDark) Color.White.copy(alpha = 0.12f) else Color.Black.copy(alpha = 0.05f), shape)
                     .then(if (design.isDark) Modifier.border(1.dp,
@@ -1167,7 +1182,7 @@ fun AppSecondaryCapsule(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val ink = if (!enabled) p.inkQuiet else if (design.isCatholic1 && !design.isDark) Color(0xFF10345C) else p.textPrimary
+        val ink = if (!enabled) p.inkQuiet else if (destructive) destructiveInk else if (design.isCatholic1 && !design.isDark) Color(0xFF10345C) else p.textPrimary
         if (icon != null) {
             Icon(icon, null, tint = ink, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(10.dp))
