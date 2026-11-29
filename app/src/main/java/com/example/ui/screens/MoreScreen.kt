@@ -336,6 +336,8 @@ fun MoreScreen(
             header("church_near", pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você"))
             item(key = "more_church_near") { EntryGroup(churchToday, currentLanguage, modeFallback) }
         }
+        header("settings_first", pick("Ajustes", "Settings", "Ajustes"))
+        item(key = "more_settings_first") { EntryGroup(settings, currentLanguage, modeFallback) }
         val readMoreTags = setOf("nav_plans", "nav_scripture_study")
         val readMore = leftovers.flatMap { it.entries }.filter { it.tag in readMoreTags }.map { e ->
             when (e.tag) {
