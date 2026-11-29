@@ -120,6 +120,8 @@ enum class AppDestination(
     SEARCH("Buscar", "Search", "Buscar", AppIconSlot.SEARCH, "nav_search"),
     REMINDERS("Recordatorios", "Reminders", "Lembretes", AppIconSlot.REMINDERS, "nav_reminders"),
     BEGINNER("Primeros pasos", "Start here", "Primeiros passos", AppIconSlot.BEGINNER, "nav_beginner"),
+    LICENSES("Licencias", "Licenses", "Licenças", AppIconSlot.LICENSES, "settings_licenses"),
+    BIBLE_VERSIONS("Versiones", "Versions", "Versões", AppIconSlot.BIBLE_VERSIONS, "licenses_bible_credits"),
     MORE("Explorar", "Explore", "Explorar", AppIconSlot.MORE, "nav_more");
 
     companion object {
@@ -795,6 +797,15 @@ fun MainApp(
                         initialLessonId = bibleInitialLesson
                     )
 
+                    AppDestination.BIBLE_VERSIONS -> BibleScreen(
+                        repository = repository,
+                        currentLanguage = currentLanguage,
+                        dao = dao,
+                        ttsManager = ttsManager,
+                        initialMainTab = 2,
+                        onExitContext = { pop() }
+                    )
+
                     AppDestination.CATECHISM -> CatechismScreen(
                         repository = repository,
                         currentLanguage = currentLanguage,
@@ -958,6 +969,7 @@ fun MainApp(
                     AppDestination.MORE -> MoreScreen(
                         currentLanguage = currentLanguage,
                         onOpenBeginner = { go(AppDestination.BEGINNER) },
+                        onOpenLicenses = { go(AppDestination.LICENSES) },
                         sections = moreSections(currentLanguage) { destination ->
                             if (destination == AppDestination.SEARCH) { openSearch(); return@moreSections }
                             if (destination == AppDestination.MY_PATH) enterMyPath(MyPathSection.HUB)
@@ -1047,6 +1059,11 @@ fun MainApp(
                                 )
                             )
                         )
+                    )
+
+                    AppDestination.LICENSES -> com.example.ui.screens.LicensesScreen(
+                        currentLanguage = currentLanguage,
+                        onOpenBibleCredits = { go(AppDestination.BIBLE_VERSIONS) }
                     )
                 }
               }

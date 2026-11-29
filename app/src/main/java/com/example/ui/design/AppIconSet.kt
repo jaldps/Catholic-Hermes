@@ -8,6 +8,7 @@ import androidx.compose.material.icons.filled.AutoStories
 import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Church
+import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.EditNote
 import androidx.compose.material.icons.filled.EventNote
 import androidx.compose.material.icons.filled.Favorite
@@ -16,6 +17,7 @@ import androidx.compose.material.icons.filled.HelpOutline
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.HistoryEdu
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.LocalLibrary
 import androidx.compose.material.icons.filled.LocationOn
@@ -32,6 +34,7 @@ import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Church
+import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.EventNote
 import androidx.compose.material.icons.outlined.Favorite
@@ -40,6 +43,7 @@ import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.HistoryEdu
 import androidx.compose.material.icons.outlined.Home
+import androidx.compose.material.icons.outlined.LibraryBooks
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.LocalLibrary
 import androidx.compose.material.icons.outlined.LocationOn
@@ -83,7 +87,9 @@ enum class AppIconSlot {
     PLANS,
     BEGINNER,
     STUDY_DOCTRINE,
-    SCRIPTURE_STUDY
+    SCRIPTURE_STUDY,
+    LICENSES,
+    BIBLE_VERSIONS
 }
 
 /** The same icon in outlined and filled cuts; the dock chooses the cut by selection. */
@@ -118,5 +124,7 @@ object AppIcons {
         AppIconSlot.BEGINNER -> Icons.Outlined.Lightbulb to Icons.Filled.Lightbulb
         AppIconSlot.STUDY_DOCTRINE -> Icons.Outlined.LocalLibrary to Icons.Filled.LocalLibrary
         AppIconSlot.SCRIPTURE_STUDY -> Icons.Outlined.AutoStories to Icons.Filled.AutoStories
+        AppIconSlot.LICENSES -> Icons.Outlined.Description to Icons.Filled.Description
+        AppIconSlot.BIBLE_VERSIONS -> Icons.Outlined.LibraryBooks to Icons.Filled.LibraryBooks
     }
 }

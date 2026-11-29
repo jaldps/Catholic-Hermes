@@ -18,6 +18,16 @@ Base: CatholicGPT `464ab265`. Trabajo aislado en `t073`, rama `ext/T-073`.
 - Se elimina el reemplazo de glifos en Explorar y se actualizan las filas de Mi camino. Los tags y etiquetas se conservan.
 - Validación: :app:compileDebugKotlin correcto (4m13s, salida 0). Pendientes las capturas de ambos temas y tintes y la lámina de los glifos; se han preparado opciones de captura acotada (desplazamiento y tinte), aún no ejecutadas. Sin tests largos ni teléfono.
 
-## Puntos 3–6
+## Punto 3 · Licencias
+
+- Fila Licencias/Licenses/Licenças al final de información en Explorar → Ajustes, también en horizontal. Tags settings_licenses, licenses_screen, license_reader y license_text.
+- Pantalla con AppDetailHeader y filas comunes; cada OFL abre un lector seleccionable local. Se reutilizan ImageCreditsSheet y el catálogo de versiones de Biblia, mediante un destino contextual que conserva el estado del tab Leer.
+- Plus Jakarta Sans: copia exacta de docs/licenses/OFL-PlusJakartaSans.txt (commit c1eaf5957127410b314bfc2983b3aacfb8f3ce19).
+- Inter: https://github.com/google/fonts/blob/5026800714d07231937d92eb4cceabf06e05d74e/ofl/inter/OFL.txt
+- EB Garamond: https://github.com/google/fonts/blob/5026800714d07231937d92eb4cceabf06e05d74e/ofl/ebgaramond/OFL.txt
+- Los tres textos OFL se conservan íntegros, incluido un espacio final del original que git diff --check señala. Diff Kotlin limpio.
+- Validación: :app:compileDebugKotlin correcto (5m07s, salida 0). Pendientes capturas del listado, lector y navegación de créditos; no se ha ejecutado la suite.
+
+## Puntos 4–6
 
 Pendientes, salvo el velo descrito en el punto 1. T-070 está aprobado y el punto 5 desbloqueado. Este informe se actualizará con cada punto.

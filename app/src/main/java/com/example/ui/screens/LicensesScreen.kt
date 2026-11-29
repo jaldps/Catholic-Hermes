@@ -1,0 +1,131 @@
+package com.example.ui.screens
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Collections
+import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.unit.dp
+import com.example.data.models.AppLanguage
+import com.example.ui.components.ImageCreditsSheet
+import com.example.ui.design.AppBackHandler
+import com.example.ui.design.AppCard
+import com.example.ui.design.AppDetailHeader
+import com.example.ui.design.AppEdgeToEdge
+import com.example.ui.design.AppListGroup
+import com.example.ui.design.AppListRow
+import com.example.ui.design.AppSectionHeader
+import com.example.ui.theme.LocalAppDesign
+import com.example.ui.theme.LocalAppTextStyles
+
+private enum class FontLicense(val title: String, val asset: String) {
+    PLUS_JAKARTA("Plus Jakarta Sans", "OFL-PlusJakartaSans.txt"),
+    INTER("Inter", "OFL-Inter.txt"),
+    EB_GARAMOND("EB Garamond", "OFL-EBGaramond.txt")
+}
+
+@Composable
+fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit) {
+    val insets = AppEdgeToEdge()
+    val design = LocalAppDesign.current
+    val styles = LocalAppTextStyles.current
+    val context = LocalContext.current
+    fun pick(es: String, en: String, pt: String) = when (currentLanguage) {
+        AppLanguage.ES -> es
+        AppLanguage.EN -> en
+        AppLanguage.PT -> pt
+    }
+
+    var selected by rememberSaveable { mutableStateOf<String?>(null) }
+    val license = FontLicense.entries.firstOrNull { it.name == selected }
+    var showCredits by rememberSaveable { mutableStateOf(false) }
+    AppBackHandler(enabled = license != null) { selected = null }
+
+    key(license) {
+        LazyColumn(
+            modifier = Modifier.fillMaxSize().testTag(if (license == null) "licenses_screen" else "license_reader"),
+            contentPadding = PaddingValues(bottom = insets.calculateBottomPadding() + 32.dp)
+        ) {
+            item(key = "licenses_header") {
+                AppDetailHeader(
+                    title = license?.title ?: pick("Licencias", "Licenses", "Licenças"),
+                    meta = if (license != null) "SIL Open Font License 1.1" else null
+                )
+            }
+            if (license == null) {
+                item(key = "font_heading") {
+                    AppSectionHeader(pick("Fuentes tipográficas", "Fonts", "Fontes tipográficas"))
+                }
+                item(key = "fonts") {
+                    AppListGroup {
+                        FontLicense.entries.forEach { font ->
+                            AppListRow(
+                                title = font.title,
+                                subtitle = "SIL Open Font License 1.1",
+                                leadingIcon = Icons.Outlined.TextFields,
+                                onClick = { selected = font.name },
+                                modifier = Modifier.testTag("license_${font.name.lowercase()}")
+                            )
+                        }
+                    }
+                }
+                item(key = "credits_heading") {
+                    AppSectionHeader(pick("Otros créditos", "Other credits", "Outros créditos"), modifier = Modifier.padding(top = design.spacing.sectionGap))
+                }
+                item(key = "credits") {
+                    AppListGroup {
+                        AppListRow(
+                            title = pick("Versiones de la Biblia", "Bible versions", "Versões da Bíblia"),
+                            leadingIcon = Icons.Outlined.MenuBook,
+                            onClick = onOpenBibleCredits,
+                            modifier = Modifier.testTag("licenses_bible_credits")
+                        )
+                        AppListRow(
+                            title = pick("Créditos de las imágenes", "Image credits", "Créditos das imagens"),
+                            leadingIcon = Icons.Outlined.Collections,
+                            onClick = { showCredits = true },
+                            modifier = Modifier.testTag("licenses_image_credits")
+                        )
+                    }
+                }
+            } else {
+                item(key = "license_text") {
+                    val text = remember(context, license) {
+                        runCatching {
+                            context.assets.open("licenses/${license.asset}").bufferedReader().use { it.readText() }
+                        }.getOrNull()
+                    }
+                    AppCard(Modifier.padding(horizontal = design.spacing.gutter)) {
+                        SelectionContainer {
+                            Text(
+                                text = text ?: pick("No se pudo cargar la licencia.", "Could not load the license.", "Não foi possível carregar a licença."),
+                                style = styles.body,
+                                color = design.palette.textPrimary,
+                                modifier = Modifier.testTag("license_text")
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    if (showCredits) {
+        ImageCreditsSheet(currentLanguage = currentLanguage, onDismiss = { showCredits = false })
+    }
+}

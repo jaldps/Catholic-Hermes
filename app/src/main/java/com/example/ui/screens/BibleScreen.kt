@@ -534,7 +534,10 @@ fun BibleScreen(
                 selectedMainTab == 2 -> VersionsView(
                     catalog = repository.bibleEditions,
                     currentLanguage = currentLanguage,
-                    onBack = { selectedMainTab = 0 },
+                    onBack = {
+                        if (initialMainTab == 2 && onExitContext != null) onExitContext()
+                        else selectedMainTab = 0
+                    },
                     activeEditionId = resolvedEdition,
                     defaults = defaults,
                     onSelectEdition = { repository.requestBibleEdition(it) },
