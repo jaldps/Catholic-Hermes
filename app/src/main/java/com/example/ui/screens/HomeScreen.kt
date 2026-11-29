@@ -39,9 +39,7 @@ import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.NightsStay
 import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Route
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.material.icons.outlined.StarOutline
@@ -846,14 +844,14 @@ private fun FidelityCard(
         AppListRow(
             title = strings("Abrir Mi camino", "Open My path", "Abrir Meu caminho"),
             subtitle = strings("Hábitos, diario", "Habits, journal", "Hábitos, diário"),
-            leadingIcon = Icons.Outlined.Route,
+            leadingIcon = AppIcons.pair(AppIconSlot.PATH).first,
             onClick = onOpenHabits,
             modifier = Modifier.testTag("home_fidelity_open_habits")
         )
         AppListRow(
             title = if (largeLabels) strings("Caídas y victorias", "Falls and victories", "Quedas e vitórias") else strings("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
             subtitle = if (largeLabels) strings("Ayuda y oración", "Help and prayer", "Ajuda e oração") else strings("Registra una caída o una victoria", "Record a fall or a victory", "Registre uma queda ou uma vitória"),
-            leadingIcon = Icons.Outlined.Shield,
+            leadingIcon = AppIcons.pair(AppIconSlot.TEMPTATIONS).first,
             onClick = onOpenTemptations,
             modifier = Modifier.testTag("home_open_temptations")
         )

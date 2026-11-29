@@ -178,7 +178,7 @@ fun MoreScreen(
     val beginnerEntry = MoreEntry(
         title = pick("Primeros pasos", "First steps", "Primeiros passos"),
         subtitle = pick("Una guía corta, a tu ritmo", "A short guide, at your pace", "Um guia curto, no seu ritmo"),
-        iconSlot = AppIconSlot.MORE,
+        iconSlot = AppIconSlot.BEGINNER,
         tag = "nav_beginner",
         onOpen = onOpenBeginner
     )
