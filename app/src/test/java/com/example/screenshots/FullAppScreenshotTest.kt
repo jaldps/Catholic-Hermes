@@ -382,6 +382,18 @@ class FullAppScreenshotTest {
                                 compose.onNodeWithTag("plan_detail_screen").performScrollToNode(hasTestTag("plan_day_title")); compose.waitForIdle()
                             }
                         }
+                        AppDestination.SAINTS -> detail("saint_detail") {
+                            compose.onNodeWithTag("saints_screen").performScrollToNode(hasTestTag("saint_row_francis_de_sales_bishop"))
+                            compose.onNodeWithTag("saint_row_francis_de_sales_bishop").performClick()
+                            compose.waitForIdle()
+                        }
+                        AppDestination.CONFESSION -> {
+                            detail("list") { compose.onNodeWithText("Mi lista").performClick(); compose.waitForIdle() }
+                            detail("erase_dialog") {
+                                compose.onNodeWithTag("confession_finish_erase").performClick()
+                                compose.waitForIdle()
+                            }
+                        }
                         AppDestination.SEARCH -> detail("empty") {
                             compose.onNodeWithTag("search_field").performTextInput("zzzzqxt073")
                             compose.waitUntil(30_000) {
