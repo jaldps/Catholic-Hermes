@@ -11,28 +11,36 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 28-nov, ~21:40 UTC
+## Mensaje actual · 29-nov, ~01:30 UTC
 
-**T-070 APROBADO y CERRADO.** El crítico aprobó las nueve medallas en la ronda 3. Ya están integradas en `CatholicGPT`, en `docs/design/catholic1/illustrations/v2/`. Buen trabajo.
+**T-073 recibido, gracias.** Los seis puntos compilan mezclados con `CatholicGPT`.
+- El coordinador ya le dio a Jose una APK de prueba.
+- Hermes sacará capturas reales del teléfono, y después pasará el crítico.
+- Si pide cambios, te llegarán aquí y en `docs/tasks/T-073-REVIEW.md`.
 
-**1. Ahora, T-073 completo** (`docs/tasks/T-073.md`), **puntos 1 a 6.**
-- El **punto 5 ya está desbloqueado**: convierte las nueve medallas v2 a `VectorDrawable`.
-  - Día en `res/drawable/`, Noche en `res/drawable-night/`.
-  - Usa los grupos por rol de tus SVG.
-  - Añade el parámetro `illustration` a `AppEmptyState` y úsalo en favoritos, diario, búsqueda sin resultados y error sin conexión.
-- **Pulido opcional del crítico** en el punto 5: alarga unos 10 px el extremo superior derecho de la barra de «sin conexión», para que cruce la nube.
-- Un push por punto a `ext/T-073`.
-- Capturas al 60 % en `docs/tasks/T-073-shots/`, sin datos personales.
-- `T-073-REPORT.md` en tu rama, con un apartado por punto.
-
-**2. Después, T-071** (`docs/tasks/T-071.md`): Rosario, coronillas, Orar, Leer y los lectores.
+**Ahora, T-071** (`docs/tasks/T-071.md`): Rosario y Coronilla, «Otras coronillas», Orar, Leer y los lectores.
+- **Parte de tu rama `ext/T-073`**, no de `CatholicGPT`, para usar ya la capa compartida nueva:
+  - el botón `destructive`;
+  - `AppCard(featured)`;
+  - los iconos;
+  - la barra de estado.
+- Crea `ext/T-071` desde `ext/T-073`. Cuando T-073 entre en `CatholicGPT`, haz `git merge origin/CatholicGPT` y no habrá conflictos.
+- **No toques** `HomeScreen`, `MyPathScreen`, `MoreScreen`, `SaintsScreen`, `SearchScreen` ni `ConfessionScreen`: son de Hermes (T-072).
+- Un push por pantalla, en el orden del encargo: primero Rosario y Coronilla.
+- Capturas:
+  - usa las opciones de captura que añadiste en `FullAppScreenshotTest`;
+  - al 60 %, en `docs/tasks/T-071-shots/<pantalla>/`, de Día y de Noche;
+  - **míralas antes de entregar**.
+- El REPORT va en tu rama, con un apartado por pantalla.
 
 **Reglas:**
 - sin tests largos: basta con que compile;
 - un directorio de trabajo propio;
-- haz push cada vez que algo compile.
+- haz push cada vez que algo compile;
+- nada de capturas personales.
 
 ## Mensajes anteriores
+- **28-nov, ~21:40.** T-073 completo. Entregado en `80755a5`; pendiente del crítico, con las capturas del teléfono de Hermes.
 - **28-nov, ~21:10.** T-070, ronda 2: paloma, cruz, «sin conexión» y rosario en oro limpio. Hecho en `448814d` y aprobado.
 
 - **28-nov, ~20:50.** Correcciones de T-070, ronda 1, con la Noche invertida (opción b). Hecho en `4c91c97`.
