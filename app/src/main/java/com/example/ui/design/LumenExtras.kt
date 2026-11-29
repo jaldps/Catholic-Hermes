@@ -526,10 +526,19 @@ fun AppSearchBar(
     /** Takes the keyboard focus when the bar first appears (the global search opens ready to type). */
     autoFocus: Boolean = false,
     /** Spoken name of the clear button, in the reader's language (ES «Borrar», EN «Clear», PT «Limpar»). */
-    clearLabel: String = "Clear",
+    clearLabel: String? = null,
     /** Test tag of the clear button. */
     clearTag: String? = null
 ) {
+    // Without an explicit label, the clear button speaks the app's language (T-074/T-075 critic).
+    val storedPrefs = LocalPreferencesStore.current?.preferences?.collectAsState(initial = null)
+    val appLanguage = storedPrefs?.value?.language
+        ?: com.example.data.models.AppLanguage.fromCode(LocalConfiguration.current.locales[0].language)
+    val clearSpoken = clearLabel ?: when (appLanguage) {
+        com.example.data.models.AppLanguage.ES -> "Borrar"
+        com.example.data.models.AppLanguage.PT -> "Limpar"
+        else -> "Clear"
+    }
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
@@ -561,7 +570,7 @@ fun AppSearchBar(
             val clearSource = remember { MutableInteractionSource() }
             Box(
                 Modifier.size(48.dp).clickable(clearSource, appFocusRing(clearSource, androidx.compose.foundation.shape.CircleShape), role = Role.Button) { onValueChange("") }
-                    .semantics { contentDescription = clearLabel }.tag(clearTag),
+                    .semantics { contentDescription = clearSpoken }.tag(clearTag),
                 contentAlignment = Alignment.Center
             ) { Icon(Icons.Filled.Cancel, null, tint = p.inkQuiet, modifier = Modifier.size(18.dp)) }
         } else Spacer(Modifier.width(10.dp))
