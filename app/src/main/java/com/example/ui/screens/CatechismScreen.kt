@@ -94,6 +94,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
@@ -174,7 +175,9 @@ fun CatechismScreen(
     /** Deep link: a CCC paragraph (§) to open on entry, or null for the book's cover. */
     initialParagraph: Int? = null,
     modifier: Modifier = Modifier,
-    onExitContext: (() -> Unit)? = null
+    onExitContext: (() -> Unit)? = null,
+    /** Opens the Bible at a citation tapped in a paragraph or in «Escritura clave»; null leaves citations as text. */
+    onOpenBible: ((bookId: String, chapter: Int, verse: Int?) -> Unit)? = null
 ) {
     val insets = AppEdgeToEdge()
     val design = LocalAppDesign.current
@@ -293,7 +296,8 @@ fun CatechismScreen(
                         expandedRaw = (expanded + path).joinToString(",")
                         replaceTop(CccPage.Part(part))
                     },
-                    onIndex = { backToIndex() }
+                    onIndex = { backToIndex() },
+                    onOpenBible = onOpenBible
                 )
             }
 
@@ -638,7 +642,8 @@ internal fun buildParagraphText(
     number: Int,
     text: String,
     numberStyle: SpanStyle,
-    citationStyle: SpanStyle
+    citationStyle: SpanStyle,
+    links: CitationLinks? = null
 ): AnnotatedString = buildAnnotatedString {
     withStyle(numberStyle) { append(number.toString()) }
     append(" ")
@@ -646,10 +651,62 @@ internal fun buildParagraphText(
     for (m in CITATION.findAll(text)) {
         if (m.groupValues[1].none(Char::isDigit)) continue
         append(text.substring(last, m.range.first))
-        withStyle(citationStyle) { append(m.value) }
+        withStyle(citationStyle) {
+            append("(")
+            appendCitation(m.groupValues[1], links)
+            append(")")
+        }
         last = m.range.last + 1
     }
     append(text.substring(last))
+}
+
+/** How a Bible citation becomes a link: the parser for the reader's books, the link's look and where it goes. */
+internal class CitationLinks(
+    val resolve: (String) -> com.example.data.liturgy.ScriptureReference?,
+    val styles: androidx.compose.ui.text.TextLinkStyles,
+    val open: (com.example.data.liturgy.ScriptureReference) -> Unit
+)
+
+private val CITATION_PREFIX = Regex("""^\s*(?:(?:cf|cfr)\.\s*)?""", RegexOption.IGNORE_CASE)
+
+/**
+ * Appends a citation's inner text («cf. Jn 17,3; 1 Tim 2,4»); each part that reads as a Bible reference
+ * becomes a link to it, anything else (a council document, a Father) stays plain text, unchanged.
+ */
+internal fun AnnotatedString.Builder.appendCitation(inner: String, links: CitationLinks?) {
+    if (links == null) { append(inner); return }
+    inner.split(';').forEachIndexed { i, part ->
+        if (i > 0) append(";")
+        val lead = CITATION_PREFIX.find(part)?.value.orEmpty()
+        val body = part.substring(lead.length).trimEnd()
+        val tail = part.substring(lead.length + body.length)
+        val reference = body.takeIf { it.isNotBlank() }?.let(links.resolve)
+        append(lead)
+        if (reference != null) {
+            withLink(androidx.compose.ui.text.LinkAnnotation.Clickable("ccc_bible_ref", links.styles) { links.open(reference) }) { append(body) }
+        } else append(body)
+        append(tail)
+    }
+}
+
+/** The citation links of this reader, or null when nothing can open the Bible. */
+@Composable
+private fun rememberCitationLinks(onOpenBible: ((bookId: String, chapter: Int, verse: Int?) -> Unit)?): CitationLinks? {
+    if (onOpenBible == null) return null
+    val accent = LocalAppDesign.current.palette.accent
+    val parser = remember { com.example.data.liturgy.BibleReferenceQuery(com.example.data.repository.BibleData.catholicCanonBooks) }
+    val open by rememberUpdatedState(onOpenBible)
+    return remember(parser, accent) {
+        CitationLinks(
+            resolve = { parser.parse(it) },
+            // The link ink of CATHOLIC1.md §2.2 (gold on light, 5.5:1), underlined so it is not colour alone.
+            styles = androidx.compose.ui.text.TextLinkStyles(
+                SpanStyle(color = accent, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline)
+            ),
+            open = { ref -> open(ref.bookId, ref.chapter, ref.verseStart) }
+        )
+    }
 }
 
 /** Lower-case, accent-free form used to match query words against text. */
@@ -1799,7 +1856,8 @@ private fun CccReaderPage(
     focus: Int?,
     onOpenSection: (CatechismOutlineSection, Int?) -> Unit,
     onOpenPart: (part: Int, path: List<String>) -> Unit,
-    onIndex: () -> Unit
+    onIndex: () -> Unit,
+    onOpenBible: ((bookId: String, chapter: Int, verse: Int?) -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -1905,7 +1963,8 @@ private fun CccReaderPage(
                     treeLabel = if (fromTree) structure.nodeForRange(section.firstNumber, section.lastNumber)
                         ?.let { CatechismLabels.label(it, lang) } else null,
                     breadcrumb = breadcrumb,
-                    hasBreadcrumb = path.isNotEmpty()
+                    hasBreadcrumb = path.isNotEmpty(),
+                    onOpenBible = onOpenBible
                 )
             }
             items(count, key = { "paragraph_${section.firstNumber + it}" }) { offset ->
@@ -1916,7 +1975,8 @@ private fun CccReaderPage(
                     number = number,
                     focused = focus == number,
                     position = catGroupPosition(offset, count),
-                    sheetWidth = sheetWidth
+                    sheetWidth = sheetWidth,
+                    onOpenBible = onOpenBible
                 )
             }
             item(key = "paragraph_navigation") {
@@ -2068,7 +2128,8 @@ private fun ReaderHeader(
     /** "Artículo 1", "Capítulo segundo"… when the range is a node of the tree; replaces the part line. */
     treeLabel: String?,
     breadcrumb: @Composable () -> Unit,
-    hasBreadcrumb: Boolean = true
+    hasBreadcrumb: Boolean = true,
+    onOpenBible: ((bookId: String, chapter: Int, verse: Int?) -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
@@ -2093,8 +2154,15 @@ private fun ReaderHeader(
                 if (section.biblicalReferences.isNotBlank()) {
                     Spacer(Modifier.height(4.dp))
                     Box(Modifier.testTag("catechism_cross_references_${section.firstNumber}")) {
+                        val links = rememberCitationLinks(onOpenBible)
+                        val keyScripture = remember(section.biblicalReferences, lang, links) {
+                            buildAnnotatedString {
+                                append(lang.pick("Escritura clave: ", "Key Scripture: ", "Escritura-chave: "))
+                                appendCitation(section.biblicalReferences, links)
+                            }
+                        }
                         Text(
-                            lang.pick("Escritura clave: ", "Key Scripture: ", "Escritura-chave: ") + section.biblicalReferences,
+                            keyScripture,
                             style = styles.footnote,
                             color = p.textSecondary,
                             modifier = Modifier
@@ -2122,7 +2190,8 @@ private fun ParagraphBlock(
     number: Int,
     focused: Boolean,
     position: GroupPosition = GroupPosition.Single,
-    sheetWidth: Dp = Dp.Unspecified
+    sheetWidth: Dp = Dp.Unspecified,
+    onOpenBible: ((bookId: String, chapter: Int, verse: Int?) -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
@@ -2144,8 +2213,9 @@ private fun ParagraphBlock(
         fontFeatureSettings = "tnum"
     )
     val citationStyle = SpanStyle(color = p.textSecondary)
-    val text = remember(clean, p.textSecondary, p.accent, styles.footnote.fontSize) {
-        clean?.let { buildParagraphText(number, it, numberStyle, citationStyle) }
+    val links = rememberCitationLinks(onOpenBible)
+    val text = remember(clean, p.textSecondary, p.accent, styles.footnote.fontSize, links) {
+        clean?.let { buildParagraphText(number, it, numberStyle, citationStyle, links) }
     }
     val currentLabel = lang.pick(
         "Párrafo actual § $number",
