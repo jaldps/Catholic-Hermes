@@ -22,7 +22,7 @@ En la misma rama `ext/T-071b`:
 4. Los L que puedas.
 5. **Después, Noche** (`NightPrayersScreen.kt`) con `AppReadingBar`.
 
-Con M1 y M2 resueltos, el coordinador integra. «Marcar» llegará con T-076 de Codex, en el tercer hueco de la barra; no lo implementes tú.
+Con M1 y M2 resueltos, el coordinador integra. **T-076 (marcadores) ya está en `CatholicGPT`.** Haz `git merge origin/CatholicGPT` en `ext/T-071b` y añade «Marcar» a los lectores de oración y de día de novena, en el hueco `third` de `AppReadingBar`. Usa `ReadingBookmarkButton` y los tipos de oración y novena que ya existen en `data/bookmarks/ReadingBookmark.kt`.
 
 ## Mensajes anteriores
 - **29-nov, ~21:00.** T-071b. Entregado en `12e3658`; revisión 3.
