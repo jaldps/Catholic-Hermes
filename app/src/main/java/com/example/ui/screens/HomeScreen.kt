@@ -38,7 +38,10 @@ import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.NightsStay
 import androidx.compose.material.icons.outlined.NotificationsNone
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material.icons.outlined.Route
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.material.icons.outlined.StarOutline
@@ -49,7 +52,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -87,8 +89,6 @@ import com.example.data.models.DailyMassReading
 import com.example.data.models.LiturgicalCalendarDay
 import com.example.data.models.SaintOfTheDay
 import com.example.data.models.VerseOfTheDay
-import com.example.data.news.ReadingsResult
-import com.example.data.news.VaticanGospelFetcher
 import com.example.data.prefs.ReadingPosition
 import com.example.data.repository.BibleData
 import com.example.data.repository.PilgrimageAndHabitsData
@@ -101,6 +101,8 @@ import com.example.ui.design.AppCategoryTile
 import com.example.ui.design.AppChevron
 import com.example.ui.AppDestination
 import com.example.ui.design.AppEdgeToEdge
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppIcons
 import com.example.ui.design.AppGlassIconButton
 import com.example.ui.design.AppGlassSurface
 import com.example.ui.design.AppGrid
@@ -169,6 +171,10 @@ fun HomeScreen(
     /** Supplied with the same date as [verseOfTheDay] by MainApp. */
     dailyVerseCanonicalReference: String? = null,
     onNavigateToMore: () -> Unit = {},
+    /** Quick access: open the Saints catalogue, not the Explore hub. */
+    onOpenSaints: () -> Unit = onNavigateToMore,
+    /** Quick access: open Confession itself, not the inner-life hub. */
+    onOpenConfession: () -> Unit = onNavigateToSpiritualLife,
     onOpenAppearance: () -> Unit = {},
     onOpenFontPicker: () -> Unit = {},
     // Pregunta del día data + entry point: "Leer respuesta" opens the Questions
@@ -223,51 +229,8 @@ fun HomeScreen(
         AppLanguage.PT -> pt
     }
 
-    var meditationExpanded by rememberSaveable { mutableStateOf(false) }
     var showMoreToday by rememberSaveable { mutableStateOf(false) }
-
-    val meditation = liturgicalDay.missalMeditation?.get(currentLanguage)?.takeIf { it.isNotBlank() }
-    val resumeReading = remember(currentLanguage, now) {
-        ReadingPosition.load(context)?.let { position ->
-            BibleData.catholicCanonBooks.firstOrNull { it.id == position.bookId }
-                ?.let { "${it.name.get(currentLanguage)} ${position.chapter}" }
-        }
-    }
-
-    // Vatican News readings are the universal source (network, then the cached
-    // copy for the day); the bundled lectionary only fills in when neither exists.
-    val bundledGospel = dailyReading.gospelText.get(currentLanguage).takeIf { it.isNotBlank() }
-    val bundledFirst = dailyReading.firstReadingRef.takeIf { it.isNotBlank() }
-    val isoToday = now.toLocalDate().toString()
-    val injectedLoader = com.example.data.news.LocalReadingsLoader.current
-    var missalRetry by rememberSaveable { mutableIntStateOf(0) }
-    val vaticanResult by androidx.compose.runtime.key(currentLanguage, isoToday, missalRetry) {
-        produceState<ReadingsResult?>(null) {
-            value = injectedLoader?.invoke(currentLanguage, isoToday)
-                ?: VaticanGospelFetcher(cache = com.example.data.news.VaticanReadingsCache.forContext(context))
-                    .today(currentLanguage, isoToday)
-        }
-    }
-    val vatican = (vaticanResult as? ReadingsResult.Success)?.readings
-    // Vatican failed (no network and no cached copy for the day) and the bundled
-    // lectionary has neither a Gospel nor a first reading: the card has nothing to show.
-    val missalFailed = vaticanResult is ReadingsResult.Failure &&
-        bundledGospel == null && bundledFirst.isNullOrBlank()
-    val feedGospel = vatican?.sections?.lastOrNull()
-    val feedFirst = vatican?.sections?.firstOrNull()
-
-    val gospelReference = scriptureRef(
-        feedGospel?.citation?.takeIf { it.isNotBlank() } ?: dailyReading.gospelRef,
-        currentLanguage
-    )
-    val gospelExcerpt = feedGospel?.text?.takeIf { it.isNotBlank() } ?: bundledGospel
-    val gospelPreview = remember(gospelExcerpt, currentLanguage) {
-        gospelExcerpt?.let { firstSentenceOf(cleanScripture(it, currentLanguage)) }?.takeIf { it.isNotBlank() }
-    }
-    val firstReadingReference = scriptureRef(
-        feedFirst?.citation?.takeIf { it.isNotBlank() } ?: bundledFirst.orEmpty(),
-        currentLanguage
-    )
+    val gospelRef = scriptureRef(dailyReading.gospelRef, currentLanguage)
 
     // Pregunta del día: deterministic by date, so every reader sees the same
     // question on the same day; its index deep-links to THIS answer.
@@ -361,9 +324,7 @@ fun HomeScreen(
     val heroAsset = rememberFirstAsset("heroes/lumen/home.jpg", "heroes/church_window_light.jpg", "heroes/cathedral_dome.jpg")
     val saintAsset = rememberFirstAsset("heroes/church_window_light.jpg", "heroes/cathedral_dome.jpg")
     val ttsPlaying by (ttsManager?.isPlaying ?: kotlinx.coroutines.flow.MutableStateFlow(false)).collectAsState()
-    var listeningToGospel by remember { mutableStateOf(false) }
     // Leaving Home ends the Gospel it started (and its notification).
-    androidx.compose.runtime.DisposableEffect(ttsManager) { onDispose { if (listeningToGospel) ttsManager?.stop() } }
     val dateEyebrow = remember(currentLanguage, now.toLocalDate()) {
         val locale = when (currentLanguage) {
             AppLanguage.ES -> Locale("es", "ES")
@@ -393,8 +354,9 @@ fun HomeScreen(
         item {
             AppHeroHeader(
                 assetPath = heroAsset,
-                title = strings("Hoy", "Today", "Hoje"),
+                title = strings("¡Bienvenido!", "Welcome!", "Bem-vindo!"),
                 eyebrow = dateEyebrow,
+                meta = strings("Tu día con Dios", "Your day with God", "Seu dia com Deus"),
                 modifier = Modifier.testTag("screen_header_illustration")
             ) {
                 AppGlassIconButton(
@@ -414,14 +376,57 @@ fun HomeScreen(
             }
         }
 
-        // The liturgical day: the season once, the week and obligation on one line.
+        item(key = "home_quick_access") {
+            data class Quick(val label: String, val icon: ImageVector, val onClick: () -> Unit, val tag: String)
+            val quick = listOf(
+                Quick(strings("Catecismo", "Catechism", "Catecismo"), AppIcons.pair(AppIconSlot.CATECHISM).first, onNavigateToCatechism, "home_quick_catechism"),
+                Quick(strings("Santos", "Saints", "Santos"), AppIcons.pair(AppIconSlot.SAINTS).first, onOpenSaints, "home_quick_saints"),
+                Quick(strings("Novenas", "Novenas", "Novenas"), AppIcons.pair(AppIconSlot.ROSARY).first, onNavigateToPrayers, "home_quick_novenas"),
+                Quick(strings("Confesión", "Confession", "Confissão"), AppIcons.pair(AppIconSlot.CONFESSION).first, onOpenConfession, "home_quick_confession")
+            )
+            AppGrid(quick, columns = 4, spacing = 12.dp) { item, m ->
+                if (item.tag == "home_quick_catechism") {
+                    Box(m.testTag("home_gate_catechism")) {
+                        AppCategoryTile(
+                            label = item.label, icon = item.icon, onClick = item.onClick,
+                            modifier = Modifier.fillMaxSize(), tag = item.tag
+                        )
+                    }
+                } else {
+                    AppCategoryTile(label = item.label, icon = item.icon, onClick = item.onClick, modifier = m, tag = item.tag)
+                }
+            }
+            Spacer(Modifier.height(ClusterGap))
+        }
+
+        if (!journey.completed) item(key = "today_invitation") {
+            AppCard(Modifier.padding(horizontal = gutter).testTag("today_next_action")) {
+                Text(strings("Comienza aquí", "Start here", "Comece aqui"), style = styles.title2, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
+                Spacer(Modifier.height(6.dp))
+                Text(strings("${journey.minutes} min · Un paso sencillo, a tu ritmo", "${journey.minutes} min · One simple step, at your pace", "${journey.minutes} min · Um passo simples, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
+                Spacer(Modifier.height(16.dp))
+                AppPrimaryCapsule(strings("Dar un primer paso", "Take a first step", "Dar um primeiro passo"), onClick = onOpenBeginner, tag = "today_begin")
+                if (!welcomed) {
+                    Spacer(Modifier.height(8.dp))
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        androidx.compose.material3.TextButton(onClick = { showWelcome = true }, colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = palette.textSecondary), modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("welcome_personalize")) { Text(strings("Elige tu ritmo", "Choose your pace", "Escolha seu ritmo"), style = styles.footnote) }
+                        androidx.compose.material3.TextButton(onClick = { journeyStore.welcome(0, 5) }, colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = palette.textSecondary), modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("welcome_skip")) { Text(strings("Ahora no", "Not now", "Agora não"), style = styles.footnote) }
+                    }
+                }
+            }
+            Spacer(Modifier.height(ClusterGap))
+        }
+        // The liturgical day once: season card opens the calendar, liturgy row opens the Missal.
         item {
             val seasonName = liturgicalDay.seasonName.get(currentLanguage)
-            val detail = seasonDetail(
-                season = seasonName,
-                celebration = liturgicalDay.celebrationTitle.get(currentLanguage),
-                rule = liturgicalDay.fastingRule?.get(currentLanguage)
-            )
+            val celebration = liturgicalDay.celebrationTitle.get(currentLanguage).trim()
+            val rankText = liturgicalDay.rank.get(currentLanguage).trim()
+            val ferial = rankText.equals("Feria", true) || rankText.equals("Weekday", true) ||
+                rankText.equals("Féria", true) || rankText.equals("Domingo", true) || rankText.equals("Sunday", true)
+            val weekLabel = liturgicalWeek(celebration, currentLanguage)
+            val rule = liturgicalDay.fastingRule?.get(currentLanguage)?.trim().takeIf { !it.isNullOrBlank() }
+            val core = if (ferial && weekLabel != null) weekLabel else celebration
+            val detail = listOfNotNull(core.takeIf { it.isNotBlank() }, rule).joinToString(" · ").ifBlank { seasonName }
             AppSeasonCard(
                 season = seasonName,
                 detail = detail,
@@ -430,10 +435,18 @@ fun HomeScreen(
                 tag = "liturgical_calendar_widget",
                 modifier = Modifier.padding(horizontal = gutter)
             )
+            Spacer(Modifier.height(8.dp))
+            AppListGroup(Modifier.padding(horizontal = gutter).testTag("daily_mass_card")) {
+                AppListRow(
+                    title = strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"),
+                    subtitle = gospelRef,
+                    leadingIcon = AppIcons.pair(AppIconSlot.BIBLE).first,
+                    onClick = onNavigateToMissal
+                )
+            }
             Spacer(Modifier.height(ClusterGap))
         }
 
-        // The hour's prayer and the next one.
         item(key = "prayer_of_the_moment") {
             AppSectionHeader(title = strings("Oración del momento", "Pray now", "Oração do momento"), modifier = Modifier.testTag("home_prayer_moment_heading"))
             AppListGroup {
@@ -445,181 +458,6 @@ fun HomeScreen(
 
         if (dao != null) item(key = "my_practices") {
             FidelityCard(dao = dao, currentLanguage = currentLanguage, onOpenHabits = onNavigateToHabits, onOpenTemptations = onOpenTemptations)
-            Spacer(Modifier.height(ClusterGap))
-        }
-
-        // Mass of the day, built around the Word: the Gospel in reading type,
-        // the first reading and the reflection as quiet rows, one primary action.
-        item {
-            AppGlassSurface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = gutter)
-                    .testTag("daily_mass_card"),
-                onClick = onNavigateToMissal,
-                contentPadding = PaddingValues(design.spacing.cardPadding)
-            ) {
-                Column {
-                    val homilyFirstLine = if (gospelPreview == null) {
-                        dailyReading.homilyReflection.get(currentLanguage)
-                            .takeIf { it.isNotBlank() }
-                            ?.let { firstSentenceOf(cleanScripture(it, currentLanguage)) }
-                    } else null
-                    val headerRef = when {
-                        gospelPreview != null ->
-                            TextFormat.ranges(gospelReference)
-                        else -> listOf(firstReadingReference, gospelReference).filter { it.isNotBlank() }
-                            .joinToString(" · ") { TextFormat.ranges(it) }
-                            .ifBlank { if (!homilyFirstLine.isNullOrBlank()) strings("Reflexión", "Reflection", "Reflexão") else "" }
-                    }
-                    CardHeader(strings("Liturgia de hoy", "Today's liturgy", "Liturgia de hoje"), headerRef)
-                    if (missalFailed) {
-                        Spacer(Modifier.height(8.dp))
-                        ContentLoadNotice(
-                            language = currentLanguage,
-                            failed = true,
-                            retry = { missalRetry++ },
-                            modifier = Modifier.testTag("daily_missal_error")
-                        )
-                    } else {
-                        val sourceLabel = when {
-                            bundledGospel != null -> strings("Escritura para la reflexión", "Scripture for reflection", "Escritura para reflexão")
-                            feedGospel?.text?.isNotBlank() == true -> "Vatican News"
-                            else -> ""
-                        }
-                        if (sourceLabel.isNotBlank()) {
-                            Spacer(Modifier.height(6.dp))
-                            Text(sourceLabel, style = styles.footnote, color = palette.textSecondary)
-                        }
-                        Spacer(Modifier.height(12.dp))
-                        if (gospelPreview != null) {
-                            ExcerptText(
-                                text = gospelPreview,
-                                style = styles.reading,
-                                color = palette.textPrimary,
-                                maxLines = com.example.ui.design.appMaxLines(3),
-                                modifier = Modifier.widthIn(max = design.spacing.readingMaxWidth)
-                            )
-                        } else if (!homilyFirstLine.isNullOrBlank()) {
-                            ExcerptText(homilyFirstLine, styles.reading, palette.textPrimary, 3)
-                        }
-
-                        // Quiet rows: first reading (information), reflection (disclosure), resume.
-                        val showFirstRow = gospelPreview != null && firstReadingReference.isNotBlank()
-                        if (showFirstRow || meditation != null || resumeReading != null) Spacer(Modifier.height(14.dp))
-                        if (showFirstRow) {
-                            CardHairline()
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 48.dp)
-                                    .clickable(
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = null,
-                                        role = Role.Button,
-                                        onClick = onNavigateToMissal
-                                    )
-                                    .testTag("home_first_reading_row"),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    text = listOf(strings("Primera lectura", "First reading", "Primeira leitura"), TextFormat.ranges(firstReadingReference))
-                                        .joinToString(" · "),
-                                    style = styles.callout,
-                                    color = palette.textPrimary,
-                                    maxLines = com.example.ui.design.appMaxLines(1),
-                                    overflow = TextOverflow.Ellipsis,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                AppChevron(tint = palette.inkQuiet)
-                            }
-                        }
-                        if (meditation != null) {
-                            CardHairline()
-                            DisclosureRow(
-                                label = strings("Meditación del día", "Today's reflection", "Meditação do dia"),
-                                expanded = meditationExpanded,
-                                onClick = { meditationExpanded = !meditationExpanded },
-                                modifier = Modifier.testTag("home_continue_row").semantics {
-                                    stateDescription = if (meditationExpanded) strings("Expandida", "Expanded", "Expandida")
-                                    else strings("Contraída", "Collapsed", "Recolhida")
-                                }
-                            )
-                            AnimatedVisibility(
-                                visible = meditationExpanded,
-                                enter = expandVertically(tween(design.motion.mediumMillis, easing = design.motion.standardEasing)) +
-                                    fadeIn(tween(design.motion.fastMillis)),
-                                exit = shrinkVertically(tween(design.motion.fastMillis, easing = design.motion.standardEasing)) +
-                                    fadeOut(tween(design.motion.fastMillis))
-                            ) {
-                                Text(
-                                    text = meditation,
-                                    style = styles.reading,
-                                    color = palette.textPrimary,
-                                    modifier = Modifier.padding(top = 4.dp, bottom = 12.dp).widthIn(max = design.spacing.readingMaxWidth)
-                                )
-                            }
-                        }
-                        if (resumeReading != null) {
-                            CardHairline()
-                            Row(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 52.dp)
-                                    .clickable(
-                                        interactionSource = remember { MutableInteractionSource() },
-                                        indication = null,
-                                        role = Role.Button,
-                                        onClick = onNavigateToBible
-                                    )
-                                    .testTag("home_continue_reading"),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(Icons.Outlined.Bookmark, null, tint = palette.textPrimary, modifier = Modifier.size(20.dp))
-                                Spacer(Modifier.width(12.dp))
-                                Column(Modifier.weight(1f)) {
-                                    Text(
-                                        strings("Seguir leyendo", "Continue reading", "Continuar a ler"),
-                                        style = styles.callout,
-                                        color = palette.textPrimary
-                                    )
-                                    Text(resumeReading, style = styles.footnote, color = palette.textSecondary)
-                                }
-                                AppChevron(tint = palette.inkQuiet)
-                            }
-                        }
-
-                        // One primary action, with a glass play circle beside it.
-                        Spacer(Modifier.height(16.dp))
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            AppPrimaryCapsule(
-                                label = strings("Ver la liturgia de hoy", "Open today’s liturgy", "Ver a liturgia de hoje"),
-                                onClick = onNavigateToMissal,
-                                fillWidth = false,
-                                tag = "read_mass_full_button"
-                            )
-                            if (ttsManager != null && gospelExcerpt != null) {
-                                Spacer(Modifier.width(12.dp))
-                                AppRoundPlayButton(
-                                    playing = listeningToGospel && ttsPlaying,
-                                    onClick = {
-                                        if (listeningToGospel && ttsPlaying) {
-                                            ttsManager.stop(); listeningToGospel = false
-                                        } else {
-                                            ttsManager.speakSingle(
-                                                cleanScripture(gospelExcerpt, currentLanguage),
-                                                title = strings("Evangelio de hoy", "Today’s Gospel", "Evangelho de hoje")
-                                            ); listeningToGospel = true
-                                        }
-                                    },
-                                    contentDescription = strings("Escuchar el Evangelio", "Listen to the Gospel", "Ouvir o Evangelho"),
-                                    tag = "home_gospel_listen"
-                                )
-                            }
-                    }
-                    }
-                }
-            }
             Spacer(Modifier.height(ClusterGap))
         }
 
@@ -683,23 +521,6 @@ fun HomeScreen(
             }
         }
 
-        item(key = "today_invitation") {
-            AppCard(Modifier.padding(horizontal = gutter).testTag("today_next_action")) {
-                Text(strings("Un momento con Dios", "A moment with God", "Um momento com Deus"), style = styles.title2, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
-                Spacer(Modifier.height(6.dp))
-                Text(strings("${journey.minutes} min · Un paso sencillo, a tu ritmo", "${journey.minutes} min · One simple step, at your pace", "${journey.minutes} min · Um passo simples, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
-                Spacer(Modifier.height(16.dp))
-                AppSecondaryCapsule(strings("Comenzar", "Begin", "Começar"), onClick = onOpenBeginner, tag = "today_begin")
-                if (!welcomed) {
-                    Spacer(Modifier.height(8.dp))
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        androidx.compose.material3.TextButton(onClick = { showWelcome = true }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("welcome_personalize")) { Text(strings("Elige tu ritmo", "Choose your pace", "Escolha seu ritmo"), style = styles.footnote) }
-                        androidx.compose.material3.TextButton(onClick = { journeyStore.welcome(0, 5) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("welcome_skip")) { Text(strings("Ahora no", "Not now", "Agora não"), style = styles.footnote) }
-                    }
-                }
-            }
-            Spacer(Modifier.height(ClusterGap))
-        }
         item(key = "today_continue_rosary") {
             val session = remember(now) { RosarySessionStore.load(context) }
             if (session != null && (session.rosaryStep > 0 || session.mercyStep > 0)) {
@@ -819,23 +640,6 @@ fun HomeScreen(
             }
         }
 
-        // Gateways to the rest of the faith.
-        item {
-            data class Gate(val label: String, val icon: ImageVector, val onClick: () -> Unit, val tag: String)
-            val gates = listOf(
-                Gate(strings("Catecismo", "Catechism", "Catecismo"), Icons.Outlined.MenuBook, onNavigateToCatechism, "home_gate_catechism"),
-                Gate(strings("Iglesias", "Churches", "Igrejas"), Icons.Outlined.Church, onNavigateToChurches, "home_gate_churches"),
-                Gate(strings("Santuarios", "Shrines", "Santuários"), Icons.Outlined.Place, onNavigateToShrines, "home_gate_shrines"),
-                Gate(strings("Trivia", "Trivia", "Quiz"), Icons.Outlined.StarOutline, onNavigateToQuiz, "home_gate_trivia"),
-                Gate(strings("Vida interior", "Inner life", "Vida interior"), Icons.Outlined.Spa, onNavigateToSpiritualLife, "home_gate_spiritual"),
-                Gate(strings("Explorar", "Explore", "Explorar"), Icons.Outlined.GridView, onNavigateToMore, "home_more_settings")
-            )
-            Spacer(Modifier.height(SectionLead))
-            AppSectionHeader(title = strings("Explorar la fe", "Explore the faith", "Explorar a fé"))
-            AppGrid(gates, columns = 3) { gate, m ->
-                AppCategoryTile(label = gate.label, icon = gate.icon, onClick = gate.onClick, modifier = m, tag = gate.tag)
-            }
-        }
         } // optional Today discovery
     }
 }
@@ -1033,18 +837,23 @@ private fun FidelityCard(
             }
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
-                Text(if (largeLabels) strings("de $total", "of $total", "de $total") else strings("de $total hoy", "of $total today", "de $total hoje"), style = styles.headline, color = palette.textPrimary)
+                Text(strings("de $total hoy", "of $total today", "de $total hoje"), style = styles.headline, color = palette.textPrimary)
                 Spacer(Modifier.height(4.dp))
-                Text(if (largeLabels) strings("Hoy", "Today", "Hoje") else strings("Oración y caridad, a tu ritmo", "Prayer and charity, at your pace", "Oração e caridade, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
+                Text(strings("Oración y caridad, a tu ritmo", "Prayer and charity, at your pace", "Oração e caridade, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
             }
         }
         Spacer(Modifier.height(12.dp))
-        AppSecondaryCapsule(strings("Ver mis prácticas", "View my practices", "Ver minhas práticas"), onClick = onOpenHabits, tag = "home_fidelity_open_habits")
-        Spacer(Modifier.height(4.dp))
+        AppListRow(
+            title = strings("Abrir Mi camino", "Open My path", "Abrir Meu caminho"),
+            subtitle = strings("Hábitos, diario", "Habits, journal", "Hábitos, diário"),
+            leadingIcon = Icons.Outlined.Route,
+            onClick = onOpenHabits,
+            modifier = Modifier.testTag("home_fidelity_open_habits")
+        )
         AppListRow(
             title = if (largeLabels) strings("Caídas y victorias", "Falls and victories", "Quedas e vitórias") else strings("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
             subtitle = if (largeLabels) strings("Ayuda y oración", "Help and prayer", "Ajuda e oração") else strings("Registra una caída o una victoria", "Record a fall or a victory", "Registre uma queda ou uma vitória"),
-            leadingIcon = if (largeLabels) null else Icons.Outlined.Spa,
+            leadingIcon = Icons.Outlined.Shield,
             onClick = onOpenTemptations,
             modifier = Modifier.testTag("home_open_temptations")
         )
@@ -1134,28 +943,45 @@ internal fun scriptureRef(reference: String, language: AppLanguage): String {
     return ref
 }
 
-/**
- * Season card detail on one line: the celebration without repeating the
- * season ("Domingo 32 del Tiempo Ordinario" → "Domingo XXXII") then the rule.
- */
-internal fun seasonDetail(season: String, celebration: String, rule: String?): String? {
-    val cel = celebration.trim().takeUnless { it.isBlank() || it.equals(season, ignoreCase = true) }
-        ?.let { c ->
-            val stripped = Regex(
-                """\s*(?:del|de la|de|of the|of|do|da|in)?\s*${Regex.escape(season)}""",
-                RegexOption.IGNORE_CASE
-            ).replace(c, "").trim()
-            romanSunday(stripped.ifBlank { c })
-        }
-    return listOfNotNull(cel?.takeIf { it.isNotBlank() }, rule?.trim()?.takeIf { it.isNotBlank() })
-        .joinToString(" · ").ifBlank { null }
+/** Week label taken from the calendar's own celebration title, never from the season name. */
+private fun liturgicalWeek(title: String, language: AppLanguage): String? {
+    val pt = Regex("""(\d{1,2})\.?[ªa]?\s+Semana""", RegexOption.IGNORE_CASE).find(title)?.groupValues?.get(1)
+    if (pt != null) return "$pt.ª Semana"
+    val es = Regex("""semana\s+([IVXLCDM]+)""", RegexOption.IGNORE_CASE).find(title)?.groupValues?.get(1)
+    if (es != null) {
+        val n = romanToWeek(es)
+        return if (n > 0) "Semana $n" else null
+    }
+    val en = Regex("""of the ([A-Za-z-]+) Week""", RegexOption.IGNORE_CASE).find(title)?.groupValues?.get(1)
+    if (en != null) {
+        val n = ordinalWeek(en.lowercase())
+        return if (n > 0) "Week $n" else null
+    }
+    return null
 }
 
-/** "Domingo 32" → "Domingo XXXII" (Sundays only; other titles are left as written). */
-private fun romanSunday(text: String): String {
-    val m = Regex("""^(Domingo|Sunday)\s+(\d{1,2})$""", RegexOption.IGNORE_CASE).find(text) ?: return text
-    val n = m.groupValues[2].toInt()
-    return if (n in 1..60) "${m.groupValues[1]} ${TextFormat.roman(n)}" else text
+private fun romanToWeek(s: String): Int {
+    val values = mapOf('I' to 1, 'V' to 5, 'X' to 10, 'L' to 50, 'C' to 100, 'D' to 500, 'M' to 1000)
+    var total = 0
+    var prev = 0
+    for (ch in s.uppercase().reversed()) {
+        val v = values[ch] ?: return 0
+        if (v < prev) total -= v else { total += v; prev = v }
+    }
+    return total
+}
+
+private fun ordinalWeek(word: String): Int {
+    val small = listOf("first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth",
+        "eleventh", "twelfth", "thirteenth", "fourteenth", "fifteenth", "sixteenth", "seventeenth", "eighteenth", "nineteenth", "twentieth")
+    small.indexOf(word).takeIf { it >= 0 }?.let { return it + 1 }
+    val tens = mapOf("twenty" to 20, "thirty" to 30, "thirtieth" to 30, "forty" to 40, "fifty" to 50)
+    val units = mapOf("first" to 1, "second" to 2, "third" to 3, "fourth" to 4, "fifth" to 5, "sixth" to 6, "seventh" to 7, "eighth" to 8, "ninth" to 9)
+    for ((t, base) in tens) if (word.startsWith(t)) {
+        val rest = word.removePrefix(t).trimStart('-')
+        return base + (units[rest] ?: 0)
+    }
+    return 0
 }
 
 /**

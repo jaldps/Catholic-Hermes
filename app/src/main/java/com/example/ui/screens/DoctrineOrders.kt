@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -25,6 +26,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import com.example.ui.design.AppCard
 import com.example.ui.design.AppSearchField
 import androidx.compose.material3.Text
 import com.example.data.models.AppLanguage
@@ -229,7 +231,6 @@ private fun OrderPage(
                     .then(if (url != null) Modifier.clickable(role = androidx.compose.ui.semantics.Role.Button) { runCatching { uriHandler.openUri(url) } } else Modifier)
                     .testTag("order_emblem_credit")
             )
-            BlockGap(20.dp)
         }
         item(key = "footer") {
             SequenceFooter(

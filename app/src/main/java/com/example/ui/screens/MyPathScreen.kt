@@ -7,6 +7,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,15 +17,20 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Text
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.data.local.SanctaFidesDao
@@ -33,6 +39,7 @@ import com.example.data.prefs.UserPreferencesStore
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.ReadingPlan
 import com.example.data.repository.ReadingPlansCatalog
+import com.example.ui.design.AppCard
 import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppPageKind
 import com.example.ui.design.AppPageLayout
@@ -44,9 +51,11 @@ import com.example.ui.design.AppIcons
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
+import com.example.ui.design.AppProgressRing
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.design.rememberFirstAsset
 import com.example.ui.theme.LocalAppDesign
+import com.example.ui.theme.LocalAppTextStyles
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -186,49 +195,49 @@ fun MyPathHub(
             AppSectionHeader(tr("Hoy en mi camino", "Today on my path", "Hoje no meu caminho"), modifier = Modifier.testTag("my_path_today_header"))
         }
         item(key = "today") {
-            AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("my_path_today"), featured = true) {
-                // One row to habits: the two old rows ("Hábitos de hoy" and
-                // "Fidelidad") led to the same place. Reuse their exact copy;
-                // only the separator is new.
-                AppListRow(
-                    title = tr("Hábitos", "Habits", "Hábitos"),
-                    subtitle = buildList {
-                        if (habits != null) {
-                            add(if (habits.pending == 0)
-                                tr("Todo hecho. Gracias a Dios.", "All done. Thanks be to God.", "Tudo feito. Graças a Deus.")
-                            else tr(
-                                "${habits.done} ${if (habits.done == 1) "hecho" else "hechos"} · ${habits.pending} ${if (habits.pending == 1) "pendiente" else "pendientes"}",
-                                "${habits.done} done · ${habits.pending} to go",
-                                "${habits.done} ${if (habits.done == 1) "feito" else "feitos"} · ${habits.pending} ${if (habits.pending == 1) "pendente" else "pendentes"}"
-                            ))
-                        }
-                        add(if (streak > 0) tr(
-                            if (streak == 1) "1 día seguido" else "$streak días seguidos",
-                            if (streak == 1) "1 day in a row" else "$streak days in a row",
-                            if (streak == 1) "1 dia seguido" else "$streak dias seguidos"
-                        ) else tr("Empieza hoy, a tu ritmo.", "Begin today, at your own pace.", "Comece hoje, no seu ritmo."))
-                    }.joinToString(" · "),
-                    leadingIcon = AppIcons.pair(AppIconSlot.HABITS).first,
-                    onClick = { onOpenSection(MyPathSection.HABITS) },
-                    modifier = Modifier.testTag("my_path_today_habits")
-                )
-                plansNow.forEach { now ->
+            Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).testTag("my_path_today")) {
+                AppCard(Modifier.fillMaxWidth(), featured = true) {
                     AppListRow(
-                        title = now.plan.title.get(language),
-                        subtitle = tr("Día ${now.day} de ${now.plan.totalDays} · ${now.percent} %", "Day ${now.day} of ${now.plan.totalDays} · ${now.percent}%", "Dia ${now.day} de ${now.plan.totalDays} · ${now.percent} %"),
-                        leadingIcon = AppIcons.pair(AppIconSlot.PLANS).first,
-                        onClick = { onOpenPlan(now.plan.id) },
-                        modifier = Modifier.testTag("my_path_today_plan_${now.plan.id}")
+                        title = tr("Hábitos", "Habits", "Hábitos"),
+                        subtitle = buildList {
+                            if (habits != null) {
+                                add(if (habits.pending == 0)
+                                    tr("Todo hecho. Gracias a Dios.", "All done. Thanks be to God.", "Tudo feito. Graças a Deus.")
+                                else tr(
+                                    "${habits.done} ${if (habits.done == 1) "hecho" else "hechos"} · ${habits.pending} ${if (habits.pending == 1) "pendiente" else "pendientes"}",
+                                    "${habits.done} done · ${habits.pending} to go",
+                                    "${habits.done} ${if (habits.done == 1) "feito" else "feitos"} · ${habits.pending} ${if (habits.pending == 1) "pendente" else "pendentes"}"
+                                ))
+                            }
+                            add(if (streak > 0) tr(
+                                if (streak == 1) "1 día seguido" else "$streak días seguidos",
+                                if (streak == 1) "1 day in a row" else "$streak days in a row",
+                                if (streak == 1) "1 dia seguido" else "$streak dias seguidos"
+                            ) else tr("Empieza hoy, a tu ritmo.", "Begin today, at your own pace.", "Comece hoje, no seu ritmo."))
+                        }.joinToString(" · "),
+                        leadingIcon = AppIcons.pair(AppIconSlot.HABITS).first,
+                        onClick = { onOpenSection(MyPathSection.HABITS) },
+                        modifier = Modifier.testTag("my_path_today_habits")
                     )
-                }
-                novenasNow.take(2).forEach { now ->
-                    AppListRow(
-                        title = now.novena.title.get(language),
-                        subtitle = tr("Novena · día ${now.nextDay} de ${now.total}", "Novena · day ${now.nextDay} of ${now.total}", "Novena · dia ${now.nextDay} de ${now.total}"),
-                        leadingIcon = AppIcons.pair(AppIconSlot.ROSARY).first,
-                        onClick = { onOpenNovena(now.novena.id) },
-                        modifier = Modifier.testTag("my_path_today_novena_${now.novena.id}")
-                    )
+                    plansNow.forEach { now ->
+                        AppListRow(
+                            title = now.plan.title.get(language),
+                            subtitle = tr("Día ${now.day} de ${now.plan.totalDays} · ${now.percent} %", "Day ${now.day} of ${now.plan.totalDays} · ${now.percent}%", "Dia ${now.day} de ${now.plan.totalDays} · ${now.percent} %"),
+                            leadingIcon = AppIcons.pair(AppIconSlot.PLANS).first,
+                            onClick = { onOpenPlan(now.plan.id) },
+                            modifier = Modifier.testTag("my_path_today_plan_${now.plan.id}")
+                        )
+                    }
+                    novenasNow.take(2).forEach { now ->
+                        val pct = if (now.total == 0) 0 else now.prayed * 100 / now.total
+                        AppListRow(
+                            title = now.novena.title.get(language),
+                            subtitle = tr("Novena · día ${now.nextDay} de ${now.total} · $pct %", "Novena · day ${now.nextDay} of ${now.total} · $pct%", "Novena · dia ${now.nextDay} de ${now.total} · $pct %"),
+                            leadingIcon = AppIcons.pair(AppIconSlot.ROSARY).first,
+                            onClick = { onOpenNovena(now.novena.id) },
+                            modifier = Modifier.testTag("my_path_today_novena_${now.novena.id}")
+                        )
+                    }
                 }
             }
         }

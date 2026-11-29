@@ -649,6 +649,8 @@ fun MainApp(
                         onOpenAppearance = { showCustomizerModal = true },
                         onOpenFontPicker = { showFontPicker = true },
                         onNavigateToMore = { go(AppDestination.MORE) },
+                        onOpenSaints = { go(AppDestination.SAINTS) },
+                        onOpenConfession = { go(AppDestination.CONFESSION) },
                         onOpenBeginner = { go(AppDestination.BEGINNER) },
                         onOpenSuggestion = { openSuggestion(it) },
                         onNavigateToHabits = { openHabits() },
@@ -980,6 +982,7 @@ fun MainApp(
                         currentLanguage = currentLanguage,
                         onOpenBeginner = { go(AppDestination.BEGINNER) },
                         onOpenLicenses = { go(AppDestination.LICENSES) },
+                        showBeginner = journey.completed,
                         sections = moreSections(currentLanguage) { destination ->
                             if (destination == AppDestination.SEARCH) { openSearch(); return@moreSections }
                             if (destination == AppDestination.MY_PATH) enterMyPath(MyPathSection.HUB)

@@ -29,6 +29,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Church
 import androidx.compose.material.icons.outlined.Collections
+import androidx.compose.material.icons.outlined.Favorite
+import androidx.compose.material.icons.outlined.Groups
+import androidx.compose.material.icons.outlined.HistoryEdu
+import androidx.compose.material.icons.outlined.LibraryBooks
+import androidx.compose.material.icons.outlined.Quiz
+import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.Newspaper
+import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Event
+import androidx.compose.material.icons.outlined.FavoriteBorder
+import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -69,7 +81,11 @@ import com.example.ui.design.AppPageLayout
 import com.example.ui.design.AppPageKind
 import com.example.ui.design.AppHeroHeader
 import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppCategoryTile
+import com.example.ui.design.AppGrid
 import com.example.ui.design.AppIcons
+import com.example.ui.design.AppListGroup
+import com.example.ui.design.AppListRow
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.design.lumenGlass
 import com.example.ui.design.lumenPress
@@ -108,7 +124,7 @@ private val StudyTags = listOf(
 )
 private val InnerLifeTags = listOf("nav_my_path")
 private val ChurchTodayTags = listOf("nav_parishes", "nav_pilgrimage", "nav_churches_news")
-private val SettingsTags = listOf("app_bar_theme_button", "font_settings_button", "settings_welcome_profile", "backup_entry", "error_report_entry", "calendar_rules_settings", "app_bar_lang_button")
+private val SettingsTags = listOf("app_bar_theme_button", "font_settings_button", "settings_welcome_profile", "backup_entry", "error_report_entry", "calendar_rules_settings", "app_bar_lang_button", "preferences_recovery_settings")
 
 /**
  * Explore — the sixth tab: everything that does not earn a place in the tab
@@ -123,15 +139,16 @@ private val SettingsTags = listOf("app_bar_theme_button", "font_settings_button"
  * 4. **Settings** (appearance, font, language, image credits) with their
  *    current values, and the version.
  *
- * Every entry keeps its testTag on its clickable node; the scroll container
- * keeps `more_screen`.
+ * Every entry keeps its testTag on its clickable node, including destinations
+ * that are not part of Descubre; the scroll container keeps `more_screen`.
  */
 @Composable
 fun MoreScreen(
     currentLanguage: AppLanguage,
     sections: List<MoreSection>,
     onOpenBeginner: () -> Unit = {},
-    onOpenLicenses: (() -> Unit)? = null
+    onOpenLicenses: (() -> Unit)? = null,
+    showBeginner: Boolean = false
 ) {
     val insets = AppEdgeToEdge()
     val context = LocalContext.current
@@ -158,6 +175,13 @@ fun MoreScreen(
 
     var showCredits by remember { mutableStateOf(false) }
     val creditCount = remember { ImageCredits.count(context) }
+    val beginnerEntry = MoreEntry(
+        title = pick("Primeros pasos", "First steps", "Primeiros passos"),
+        subtitle = pick("Una guía corta, a tu ritmo", "A short guide, at your pace", "Um guia curto, no seu ritmo"),
+        iconSlot = AppIconSlot.MORE,
+        tag = "nav_beginner",
+        onOpen = onOpenBeginner
+    )
     val information = listOfNotNull(
         MoreEntry(
             title = pick("Créditos de las imágenes", "Image credits", "Créditos das imagens"),
@@ -201,12 +225,8 @@ fun MoreScreen(
                     if (search != null) Box(Modifier.weight(1f).testTag("more_search_landscape")) {
                         EntryGroup(listOf(search), currentLanguage, modeFallback)
                     }
-                    Box(Modifier.weight(1f).testTag("explore_start_here")) {
-                        com.example.ui.design.AppCard {
-                            Text(pick("Empieza aquí", "Start here", "Comece aqui"), style = styles.title2, color = p.textPrimary, modifier = Modifier.semantics { heading() })
-                            Spacer(Modifier.height(8.dp))
-                            com.example.ui.design.AppPrimaryCapsule(pick("Dar un primer paso", "Take a first step", "Dar um primeiro passo"), onClick = onOpenBeginner, tag = "nav_beginner")
-                        }
+                    if (showBeginner) Box(Modifier.weight(1f).testTag("explore_start_here")) {
+                        EntryGroup(listOf(beginnerEntry), currentLanguage, modeFallback)
                     }
                 }
             },
@@ -268,59 +288,47 @@ fun MoreScreen(
             }
         }
 
-        item(key = "more_beginner") {
-            com.example.ui.design.AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("explore_start_here")) {
-                Text(pick("Empieza aquí", "Start here", "Comece aqui"), style = styles.title2, color = p.textPrimary, modifier = Modifier.semantics { heading() })
-                Spacer(Modifier.height(8.dp))
-                Text(pick("Jesús, oración, primera Misa y confesión. Siete pasos a tu ritmo.", "Jesus, prayer, first Mass and confession. Seven steps at your pace.", "Jesus, oração, primeira Missa e confissão. Sete passos no seu ritmo."), style = styles.callout, color = p.textSecondary)
-                Spacer(Modifier.height(12.dp))
-                com.example.ui.design.AppPrimaryCapsule(pick("Dar un primer paso", "Take a first step", "Dar um primeiro passo"), onClick = onOpenBeginner, tag = "nav_beginner")
-            }
-        }
-        if (churchToday.isNotEmpty()) {
-            header("church_first", pick("Misa y comunidad", "Mass & community", "Missa e comunidade"))
-            item(key = "more_church_first") { EntryGroup(churchToday, currentLanguage, modeFallback) }
-        }
-        header("settings_first", pick("Ajustes", "Settings", "Ajustes"))
-        item(key = "more_settings_first") { EntryGroup(settings, currentLanguage, modeFallback) }
-
-        if (study.isNotEmpty()) {
-            header("study", pick("Estudio", "Study", "Estudo"))
-            item(key = "more_study_cards") {
-                Column(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = design.spacing.gutter)
-                        .testTag("more_section_hero_0"),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    study.forEach { entry ->
-                        val info = studyCardInfo(entry.tag, currentLanguage)
-                        StudyCard(
-                            title = info?.title ?: entry.title,
-                            meta = info?.meta ?: entry.subtitle,
-                            spokenTitle = entry.title,
-                            assetPath = info?.art,
-                            onClick = entry.onOpen,
-                            tag = entry.tag
-                        )
-                    }
+        if (showBeginner) item(key = "more_beginner") {
+            Box(Modifier.padding(horizontal = design.spacing.gutter).testTag("explore_start_here")) {
+                AppListGroup {
+                    AppListRow(
+                        title = beginnerEntry.title,
+                        subtitle = beginnerEntry.subtitle.orEmpty(),
+                        leadingIcon = beginnerEntry.icon,
+                        onClick = onOpenBeginner,
+                        modifier = Modifier.testTag("nav_beginner")
+                    )
                 }
             }
+            Spacer(Modifier.height(design.spacing.cardGap))
         }
-
-        if (innerLife.isNotEmpty()) {
-            header("inner", pick("Vida interior", "Inner life", "Vida interior"))
-            item(key = "more_inner") { EntryGroup(innerLife, currentLanguage, modeFallback) }
+        header("discover", pick("Descubre", "Discover", "Descubra"))
+        item(key = "more_discover_grid") {
+            val discover = study.take(6)
+            AppGrid(discover, columns = 2, spacing = 12.dp) { entry, m ->
+                val info = studyCardInfo(entry.tag, currentLanguage)
+                AppCategoryTile(
+                    label = info?.title ?: entry.title,
+                    icon = entry.icon ?: AppIcons.pair(entry.iconSlot).first,
+                    onClick = entry.onOpen,
+                    modifier = m,
+                    tag = entry.tag
+                )
+            }
         }
-        leftovers.forEachIndexed { i, section ->
-            header("other_$i", section.title)
-            item(key = "more_other_$i") { EntryGroup(section.entries, currentLanguage, modeFallback) }
+        val readMoreTags = setOf("nav_plans", "nav_scripture_study")
+        val readMore = leftovers.flatMap { it.entries }.filter { it.tag in readMoreTags }
+        if (readMore.isNotEmpty()) {
+            header("read_more", pick("Leer más", "Read more", "Ler mais"))
+            item(key = "more_read_more") { EntryGroup(readMore, currentLanguage, modeFallback) }
         }
-
+        if (churchToday.isNotEmpty()) {
+            header("church_near", pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você"))
+            item(key = "more_church_near") { EntryGroup(churchToday, currentLanguage, modeFallback) }
+        }
         header("settings", pick("Ajustes", "Settings", "Ajustes"))
         item(key = "more_settings") {
-            EntryGroup(information, currentLanguage, modeFallback)
+            EntryGroup(settings + information, currentLanguage, modeFallback)
         }
         item(key = "more_footer") {
             Text(

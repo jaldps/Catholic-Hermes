@@ -53,7 +53,7 @@ class SaintsLandscapeL5Test {
         compose.onNodeWithTag("sheet_close").performClick()
         compose.onNodeWithTag("saint_row_most_holy_name_of_jesus").performClick()
         compose.onNodeWithTag("saint_detail").assertIsDisplayed()
-        compose.onNodeWithTag("saint_detail_back").performClick()
+        compose.onNodeWithTag("nav_back").performClick()
         compose.onNodeWithTag("saints_screen").assertIsDisplayed()
     }
 }
