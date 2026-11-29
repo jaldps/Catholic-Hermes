@@ -76,8 +76,9 @@ Base del crítico: a472385b. Se leyó T-071-REVIEW y T-071-CRITICA-1 y se incorp
 
 - Vertical: banner de detalle común, título fuera de la pintura; oración y respuesta en AppCard opaca con selección de texto, estilo reading y appReadingMeasure (muestra real de 66 caracteres). Rúbricas en accent y resaltado de narración en sunken. Se mantiene el contenido, las notas y detalles de oración y el horizontal existente.
 - AppReadingBar de T-074: Compartir conserva su acción y etiqueta; Escuchar es el único relleno dorado; Aa usa la hoja persistente común. Se mantiene el dock para conservar el recorrido de navegación probado por RetainedNavigationTest; la barra de lectura se sitúa por encima. Slot third libre para T-076, sin marcador simulado.
-- :app:assembleDebug correcto (7m 31s, 39 tareas: 5 ejecutadas y 34 actualizadas). Capturas pendientes de revisión.
+- :app:assembleDebug correcto (7m 31s, 39 tareas: 5 ejecutadas y 34 actualizadas). T071bReaderShotsTest dirigido a t071prayer: 100 % (3m 39s), 130 % (1m 15s), repetición al 130 % con preferencia de tamaño inicializada (6m 41s), todos código 0.
+- Ocho capturas inspeccionadas, al 60 % (493×1069 px), en `docs/tasks/T-071-shots/lector-oracion/`: Padre Nuestro y hoja Texto, Día/Noche, 100/130 %. El selector de tamaño muestra el valor correcto tras ajustar el fixture. Al 130 % la marca de tipografía predeterminada pasa a una segunda línea en la hoja común; no se modifica ese componente compartido. No se ha comprobado reproducción de audio real, teléfono ni suite completa.
 
 ## Pendientes de entrega
 
-- Lector de oración: compilado; capturas y entrega pendientes. Día de novena y Noche: pendientes de compilar, capturar y publicar. Marcadores reales sujetos a T-076.
+- Lector de oración: compilado y capturado. Día de novena y Noche: pendientes de compilar, capturar y publicar. Marcadores reales sujetos a T-076.

@@ -51,7 +51,10 @@ class T071bReaderShotsTest {
         val database = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java).allowMainThreadQueries().build()
         val narrator = LiturgicalTtsManager(context)
         val store = UserPreferencesStore(context)
-        runBlocking { store.setLanguage(lang) }
+        runBlocking {
+            store.setLanguage(lang)
+            store.setFontSizeScale(scale)
+        }
         val office = androidx.compose.runtime.mutableIntStateOf(0)
         val folder = when (screen) {
             "t071prayer" -> "lector-oracion"
