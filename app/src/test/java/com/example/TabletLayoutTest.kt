@@ -155,8 +155,8 @@ class TabletLayoutTest(private val identity: DesignLanguage) {
         compose.onNodeWithTag("two_pane").assertDoesNotExist()
         compose.onNodeWithTag("saint_row_francis_de_sales_bishop").performClick()
         compose.onNodeWithTag("saint_detail").assertIsDisplayed()
-        compose.onNodeWithTag("nav_back").assertIsDisplayed()
-        compose.onNodeWithTag("saints_screen").assertDoesNotExist()
+        compose.pressBack()
+        compose.onNodeWithTag("saints_screen").assertIsDisplayed()
     }
 
     private fun assertSideBySide() {
@@ -177,7 +177,7 @@ class TabletLayoutTest(private val identity: DesignLanguage) {
         // The first profile is open without choosing anything; there is no page to go back from.
         compose.onNodeWithTag("saint_detail").assertIsDisplayed()
         compose.onNodeWithText("Obispo de Ginebra.").assertExists()
-        compose.onNodeWithTag("nav_back").assertDoesNotExist()
+        compose.onNodeWithTag("two_pane").assertIsDisplayed()
         compose.onNodeWithTag("saint_row_francis_de_sales_bishop").assertIsSelected()
         val detail = bounds("saint_detail")
         assertTrue("the detail is on the right pane", detail.left >= bounds("two_pane_list").right - 1f)

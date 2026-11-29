@@ -101,7 +101,7 @@ class NarrationEntryPointsTest {
         compose.onNodeWithTag("saint_listen_button").performClick()
         compose.waitForIdle()
         assertTrue(narrator!!.isPlaying.value)
-        compose.onNodeWithTag("nav_back").performClick()
+        compose.pressBack()
         compose.waitForIdle()
         assertFalse(narrator!!.isPlaying.value)
         assertTrue(app.narrationServiceStopped())

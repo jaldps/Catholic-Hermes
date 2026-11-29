@@ -1,7 +1,9 @@
 package com.example
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.pressBack
+import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -17,7 +19,7 @@ import org.robolectric.annotation.Config
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [34], qualifiers = "w891dp-h411dp-land-xhdpi")
 class SaintsLandscapeL5Test {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test fun selectionStaysInTwoPanesAndBackLeavesTheScreen() {
         var exited = false
@@ -53,7 +55,7 @@ class SaintsLandscapeL5Test {
         compose.onNodeWithTag("sheet_close").performClick()
         compose.onNodeWithTag("saint_row_most_holy_name_of_jesus").performClick()
         compose.onNodeWithTag("saint_detail").assertIsDisplayed()
-        compose.onNodeWithTag("nav_back").performClick()
+        compose.pressBack()
         compose.onNodeWithTag("saints_screen").assertIsDisplayed()
     }
 }
