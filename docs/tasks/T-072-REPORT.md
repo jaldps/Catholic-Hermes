@@ -186,5 +186,11 @@ Tras el aviso de Jose se hizo `git fetch origin` y `git merge origin/CatholicGPT
 - **N7** (`162e26a0`): «Terminar y borrar» vuelve a `AppSecondaryButton`; el diálogo sigue marcando el peligro. «Entendido» se alinea con el texto.
 - **L** (`534a5d8a`): `fifteenth` y `thirtieth` reconocidos en inglés; suprimido `seasonDetail` sin uso; «Mis prácticas» al 130 % muestra «de 12 hoy» y el subtítulo completo, sin «Hoy» aislado.
 
-`:app:compileDebugKotlin` y el `assembleDebug` firmado con Hermes Preview terminaron en `BUILD SUCCESSFUL`. Sin tests (regla 11). Las capturas de la secuencia de Confesión y de la parte alta de Explorar de Noche quedan pendientes porque el teléfono se desconectó al construir el APK; se tomarán en cuanto vuelva a estar disponible.
+`:app:compileDebugKotlin` y el `assembleDebug` firmado con Hermes Preview terminaron en `BUILD SUCCESSFUL`. Sin tests (regla 11). Durante la resolución del merge se restauró además el grupo «Ajustes» de T-073 en Explorar (`3574a860`), que se había perdido en la rama anterior y dejaba sin acceso a Apariencia/Fuente/Idioma.
+
+**Capturas que faltaban, ya tomadas y revisadas** (60 %, teléfono a 130 %, sin escritorio ni otras apps):
+
+- `docs/tasks/T-072-shots/confession/confesion-lista-dia.png` — «Minha lista» con «Terminar e apagar» como botón secundario.
+- `docs/tasks/T-072-shots/confession/confesion-dialogo-dia.png` — diálogo con «Apagar» en rojo.
+- `docs/tasks/T-072-shots/more/despues/more-top-noche.png` — parte alta de Explorar en modo noche, con barra compacta y dock legibles.
 
