@@ -1003,7 +1003,7 @@ private fun catGroupPosition(index: Int, count: Int): GroupPosition = when {
     else -> GroupPosition.Middle
 }
 
-/** The search capsule. Same glass as the kit's, with the Catechism's tags and spoken names. */
+/** The common search field ([AppSearchBar]) with the Catechism's tags and a spoken, localized clear button. */
 @Composable
 private fun CatSearchField(
     value: String,
@@ -1013,64 +1013,17 @@ private fun CatSearchField(
     fieldTag: String,
     modifier: Modifier = Modifier
 ) {
-    val design = LocalAppDesign.current
-    val p = design.palette
-    val styles = LocalAppTextStyles.current
     val focus = LocalFocusManager.current
-    val shape = design.shapes.field
-    Row(
-        modifier
-            .fillMaxWidth()
-            .padding(horizontal = design.spacing.gutter)
-            .heightIn(min = 48.dp)
-            .lumenGlass(shape, lifted = false)
-            .semantics { contentDescription = placeholder }
-            .padding(start = 16.dp, end = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(Icons.Outlined.Search, null, tint = p.textSecondary, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.width(10.dp))
-        Box(Modifier.weight(1f)) {
-            if (value.isEmpty()) {
-                Text(
-                    placeholder,
-                    style = styles.body,
-                    color = p.textSecondary,
-                    maxLines = com.example.ui.design.appMaxLines(1),
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                singleLine = true,
-                textStyle = styles.body.copy(color = p.textPrimary),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
-                modifier = Modifier.fillMaxWidth().testTag(fieldTag)
-            )
-        }
-        if (value.isNotEmpty()) {
-            Box(
-                Modifier
-                    .size(48.dp)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        role = Role.Button,
-                        onClickLabel = clearLabel
-                    ) { onValueChange("") }
-                    .semantics { contentDescription = clearLabel }
-                    .testTag("search_clear_button"),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Filled.Cancel, null, tint = p.inkQuiet, modifier = Modifier.size(18.dp))
-            }
-        } else {
-            Spacer(Modifier.width(12.dp))
-        }
-    }
+    com.example.ui.design.AppSearchBar(
+        value = value,
+        onValueChange = onValueChange,
+        placeholder = placeholder,
+        modifier = modifier,
+        onSubmit = { focus.clearFocus() },
+        tag = fieldTag,
+        clearLabel = clearLabel,
+        clearTag = "search_clear_button"
+    )
 }
 
 // ----------------------------------------------------------------- index
@@ -1166,7 +1119,7 @@ private fun CccIndexPage(
                         "Search a topic or number",
                         "Pesquisar tema ou número"
                     ),
-                    clearLabel = lang.pick("Limpiar", "Clear", "Limpar"),
+                    clearLabel = lang.pick("Borrar", "Clear", "Limpar"),
                     fieldTag = "ccc_search_input"
                 )
             }
@@ -2014,24 +1967,22 @@ private fun CccReaderPage(
         }
       }
 
-        AppActionBar(
-            Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = dockInset + 12.dp)
-        ) {
-            AppActionBarItem(
-                icon = Icons.AutoMirrored.Outlined.FormatListBulleted,
-                contentDescription = lang.pick("Contenido", "Contents", "Conteúdo"),
-                onClick = { sheet = 1 },
-                tag = "catechism_contents_button"
-            )
-            AppActionBarItem(
-                icon = Icons.Outlined.TextFields,
-                contentDescription = lang.pick("Tamaño del texto", "Text size", "Tamanho do texto"),
-                onClick = { sheet = 2 },
-                tag = "catechism_appearance_button"
-            )
-        }
+        // The readers' common bar: Aa and the contents (the Catechism has no narration, so no Escuchar);
+        // its third slot stays free for «Marcar» (T-076).
+        com.example.ui.design.AppReadingBar(
+            textLabel = lang.pick("Tamaño del texto", "Text size", "Tamanho do texto"),
+            onText = { sheet = 2 },
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp),
+            textTag = "catechism_appearance_button",
+            start = {
+                AppActionBarItem(
+                    icon = Icons.AutoMirrored.Outlined.FormatListBulleted,
+                    contentDescription = lang.pick("Contenido", "Contents", "Conteúdo"),
+                    onClick = { sheet = 1 },
+                    tag = "catechism_contents_button"
+                )
+            }
+        )
     }
 
     when (sheet) {
@@ -2596,7 +2547,7 @@ private fun CccCompendiumPage(
                         "Search the Compendium",
                         "Pesquisar no Compêndio"
                     ),
-                    clearLabel = lang.pick("Limpiar", "Clear", "Limpar"),
+                    clearLabel = lang.pick("Borrar", "Clear", "Limpar"),
                     fieldTag = "compendium_search_input"
                 )
                 Spacer(Modifier.height(10.dp))

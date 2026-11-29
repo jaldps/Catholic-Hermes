@@ -869,7 +869,8 @@ private fun BookDirectory(
                     "Search books and verses",
                     "Buscar livros e versículos"
                 ),
-                tag = "bible_search_input"
+                tag = "bible_search_input",
+                clearLabel = currentLanguage.pick("Borrar", "Clear", "Limpar")
             )
             if (versesLoading) {
                 Column(
@@ -1728,14 +1729,32 @@ private fun ReaderBar(
     val chapterLabel = currentLanguage.pick("Cap. $chapterNumber / $chapterCount", "Ch. $chapterNumber / $chapterCount", "Cap. $chapterNumber / $chapterCount")
     fun place(target: Pair<BibleBook, Int>?) = target?.let { "${it.first.shortName(currentLanguage)} ${it.second}" } ?: ""
 
-    BoxWithConstraints(modifier.padding(horizontal = design.spacing.gutter).widthIn(max = 560.dp).fillMaxWidth()) {
-        val stacked = maxWidth < 320.dp || styles.subhead.fontSize.value * LocalDensity.current.fontScale > 22f
-        val barShape = if (stacked) RoundedCornerShape(24.dp) else shape
-        val chapterControl: @Composable (Modifier) -> Unit = { chapterModifier ->
+    // The shared readers' bar (AppReadingBar): Escuchar in gold, Aa, and the chapter controls on either side.
+    // Its third slot stays free for «Marcar» (T-076).
+    val stackedChapter = LocalConfiguration.current.screenWidthDp < 360 || styles.subhead.fontSize.value * LocalDensity.current.fontScale > 22f
+    com.example.ui.design.AppReadingBar(
+        textLabel = currentLanguage.pick("Texto: tamaño y tipo de letra", "Text: size and typeface", "Texto: tamanho e tipo de letra"),
+        onText = onOpenText,
+        modifier = modifier,
+        textTag = "bible_reader_text_button",
+        onListen = if (canListen) onListen else null,
+        listening = listening,
+        listenLabel = currentLanguage.pick("Escuchar el capítulo", "Listen to the chapter", "Ouvir o capítulo"),
+        pauseLabel = currentLanguage.pick("Pausar la lectura", "Pause reading", "Pausar a leitura"),
+        listenTag = "bible_reader_listen",
+        start = {
+            BarGlyph(
+                onClick = onPrevious,
+                enabled = previous != null,
+                description = currentLanguage.pick("Capítulo anterior: ", "Previous chapter: ", "Capítulo anterior: ") + place(previous),
+                tag = "prev_chapter_button"
+            ) { tint -> Icon(Icons.AutoMirrored.Outlined.ArrowBackIos, null, tint = tint, modifier = Modifier.size(18.dp).offset(x = 3.dp)) }
+        },
+        center = {
             // The chapter, which opens the chapter sheet, over the book's progress.
             Column(
                 Modifier
-                    .then(chapterModifier)
+                    .weight(1f)
                     .heightIn(min = 48.dp)
                     .clip(RoundedCornerShape(16.dp))
                     .clickable(role = Role.Button, onClick = onChooseChapter)
@@ -1752,10 +1771,10 @@ private fun ReaderBar(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Row(
-                    modifier = if (stacked) Modifier.fillMaxWidth() else Modifier,
+                    modifier = if (stackedChapter) Modifier.fillMaxWidth() else Modifier,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    if (stacked) {
+                    if (stackedChapter) {
                         Text(
                             "${book.shortName(currentLanguage)} $chapterNumber",
                             style = styles.subhead.copy(fontWeight = FontWeight.SemiBold),
@@ -1790,75 +1809,18 @@ private fun ReaderBar(
                     height = 3.dp
                 )
             }
-        }
-        val previousControl: @Composable () -> Unit = {
-            BarGlyph(
-                onClick = onPrevious,
-                enabled = previous != null,
-                description = currentLanguage.pick("Capítulo anterior: ", "Previous chapter: ", "Capítulo anterior: ") + place(previous),
-                tag = "prev_chapter_button"
-            ) { tint -> Icon(Icons.AutoMirrored.Outlined.ArrowBackIos, null, tint = tint, modifier = Modifier.size(18.dp).offset(x = 3.dp)) }
-
-
-        }
-        val remainingControls: @Composable () -> Unit = {
-
-            if (canListen) {
-                Box(
-                    Modifier
-                        .size(48.dp)
-                        .lumenPress(onListen, 0.9f)
-                        .semantics {
-                            contentDescription = if (listening) currentLanguage.pick("Pausar la lectura", "Pause reading", "Pausar a leitura")
-                            else currentLanguage.pick("Escuchar el capítulo", "Listen to the chapter", "Ouvir o capítulo")
-                        }
-                        .testTag("bible_reader_listen"),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Box(Modifier.size(44.dp).clip(CircleShape).background(p.action), contentAlignment = Alignment.Center) {
-                        Icon(
-                            if (listening) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                            null, tint = p.onAction, modifier = Modifier.size(24.dp)
-                        )
-                    }
-                }
-        }
-        BarGlyph(
-            onClick = onOpenText,
-            enabled = true,
-            description = currentLanguage.pick("Texto: tamaño y tipo de letra", "Text: size and typeface", "Texto: tamanho e tipo de letra"),
-            tag = "bible_reader_text_button"
-        ) { tint -> Text("Aa", style = styles.headline.copy(fontWeight = FontWeight.Medium), color = tint) }
-        Box(Modifier.graphicsLayer { scaleX = pulse.value; scaleY = pulse.value }) {
-            BarGlyph(
-                onClick = onNext,
-                enabled = next != null,
-                description = currentLanguage.pick("Capítulo siguiente: ", "Next chapter: ", "Próximo capítulo: ") + place(next),
-                tag = "next_chapter_button"
-            ) { tint -> Icon(Icons.AutoMirrored.Outlined.ArrowForwardIos, null, tint = tint, modifier = Modifier.size(18.dp)) }
-        }
-        }
-        // Opaque, like the sheet it floats over; the soft lift of §4 (no shadow at night).
-        val surface = Modifier.fillMaxWidth()
-            .softShadow(barShape, p.shadow, blur = 16.dp, offsetY = 4.dp)
-            .appContentSurface(barShape)
-            .padding(horizontal = 6.dp)
-        if (stacked) {
-            Column(surface.padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                chapterControl(Modifier.fillMaxWidth().padding(vertical = 4.dp))
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
-                    previousControl()
-                    remainingControls()
-                }
-            }
-        } else {
-            Row(surface.height(64.dp), verticalAlignment = Alignment.CenterVertically) {
-                previousControl()
-                chapterControl(Modifier.weight(1f))
-                remainingControls()
+        },
+        end = {
+            Box(Modifier.graphicsLayer { scaleX = pulse.value; scaleY = pulse.value }) {
+                BarGlyph(
+                    onClick = onNext,
+                    enabled = next != null,
+                    description = currentLanguage.pick("Capítulo siguiente: ", "Next chapter: ", "Próximo capítulo: ") + place(next),
+                    tag = "next_chapter_button"
+                ) { tint -> Icon(Icons.AutoMirrored.Outlined.ArrowForwardIos, null, tint = tint, modifier = Modifier.size(18.dp)) }
             }
         }
-    }
+    )
 }
 
 @Composable
@@ -2415,13 +2377,20 @@ private fun TodayMassCard(reading: DailyMassReading, currentLanguage: AppLanguag
             )
             Spacer(Modifier.height(14.dp))
         }
-        Text(reading.dateDisplay, style = styles.footnote, color = p.textSecondary)
-        Spacer(Modifier.height(2.dp))
-        Text(
-            currentLanguage.pick("Misa de hoy", "Today's Mass", "Missa de hoje"),
-            style = styles.title2, color = p.textPrimary,
-            modifier = Modifier.semantics { heading() }
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            // The Mass's own glyph, the chalice (AppIconSlot.MASS), in the well of §5.3.
+            com.example.ui.design.AppIconWell(AppIcons.pair(AppIconSlot.MASS).first)
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(reading.dateDisplay, style = styles.footnote, color = p.textSecondary)
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    currentLanguage.pick("Misa de hoy", "Today's Mass", "Missa de hoje"),
+                    style = styles.title2, color = p.textPrimary,
+                    modifier = Modifier.semantics { heading() }
+                )
+            }
+        }
         Spacer(Modifier.height(10.dp))
         Row(
             Modifier.background(p.sunken, RoundedCornerShape(percent = 50))
