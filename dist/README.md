@@ -2,6 +2,18 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.2.1
+
+**Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.2.1** (`Catholic1-2.2.1.apk`). Versión `2.2.1`, código 52. Actualiza todas las anteriores y conserva el progreso.
+
+- **Estudio y vida interior** pulidos:
+  - un icono por concepto (el cáliz para la Misa);
+  - Parroquias más clara;
+  - marcas del calendario visibles;
+  - filas que anuncian su acción a TalkBack.
+
+[Metadatos](../docs/quality/release-2.2.1/APK.json). No se ha probado esta compilación exacta en un teléfono físico.
+
 ## Catholic1 2.2.0
 
 **Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.2.0** (archivo `Catholic1-2.2.0.apk`). Versión `2.2.0`, código 51. **Actualiza todas las anteriores** y conserva el progreso.

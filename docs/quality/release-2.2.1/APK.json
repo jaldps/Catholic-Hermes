@@ -1,0 +1,21 @@
+{
+  "version_name": "2.2.1",
+  "version_code": 52,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "file": "Catholic1-2.2.1.apk",
+  "sha256": "a9ff5264f582cf70ecabdaeed80f6c899fbabe2f1a149179ac5ecf92a022b1e4",
+  "bytes": 111424881,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1-2.2.0 (same package and key)",
+  "built_from": "CatholicGPT at the version commit c8647b6",
+  "published_as": "GitHub Release v2.2.1 «Catholic1 2.2.1» only, built and signed by CI",
+  "changes": [
+    "Study and inner life fixes (T-075b, Codex): one icon per concept (chalice for the Mass), clearer parishes list, visible calendar marks, rows that announce their action, liturgical calendar read as one stop, copy fixes."
+  ],
+  "tests": ["Build and screenshot renders only; independent critic approved T-075b."],
+  "known_limitations": ["Not tested on a physical phone with this exact build."],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}
