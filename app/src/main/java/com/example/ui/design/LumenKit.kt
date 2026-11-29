@@ -160,6 +160,7 @@ object LumenKit : AppKit {
         val edge by animateFloatAsState(edgeTarget, tween(design.motion.fastMillis), label = "barEdge")
 
         val statusTop = statusBarHeight()
+        val bannerCoversStatus = LocalStatusBarGlyphsController.current?.coversStatusBar == true
 
         val backdrop = rememberLiquidBackdrop()
         val live = backdrop != null
@@ -284,14 +285,21 @@ object LumenKit : AppKit {
                             )
                         }
 
+                        // The system clock and battery must never sit over scrolling
+                        // content. The banner owns this strip only while it covers it.
+                        if (!compact && design.isCatholic1 && !bannerCoversStatus) {
+                            Box(Modifier.fillMaxWidth().height(statusTop).background(palette.canvasTop))
+                        }
+
                         // The bar material, only once content has scrolled under it.
                         if (!compact && design.opaqueMaterial()) {
-                            Column(Modifier.fillMaxWidth().padding(start = railInset + safe.start, end = safe.end).graphicsLayer { alpha = edge }) {
+                            Column(Modifier.fillMaxWidth().padding(start = railInset + safe.start, end = safe.end,
+                                top = if (design.isCatholic1) statusTop else 0.dp).graphicsLayer { alpha = edge }) {
                                 Box(
                                     Modifier
                                         .fillMaxWidth()
-                                        .height(statusTop + BarRow)
-                                        .background(palette.canvasTop.copy(alpha = 0.95f))
+                                        .height(if (design.isCatholic1) BarRow else statusTop + BarRow)
+                                        .background(if (design.isCatholic1) palette.canvasTop else palette.canvasTop.copy(alpha = 0.95f))
                                 ) {
                                     Text(
                                         text = chrome.titleOverride ?: title,

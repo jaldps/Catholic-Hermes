@@ -9,10 +9,13 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
+import com.example.ui.design.LocalStatusBarGlyphsController
+import com.example.ui.design.StatusBarGlyphsController
 
 /**
  * The user's own text size (Settings → Apariencia), 1 = 100 %. The text styles already carry it; layouts read it
@@ -103,11 +106,12 @@ fun SanctaFidesTheme(
     // Edge-to-edge: system bar glyphs follow the app's own mode, not the
     // system's, so a light app on a dark phone still gets dark status icons.
     val view = androidx.compose.ui.platform.LocalView.current
+    val statusBarGlyphs = remember(view) { StatusBarGlyphsController(view) }
     if (!view.isInEditMode) {
         androidx.compose.runtime.SideEffect {
+            statusBarGlyphs.setDefault(isDark)
             val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
             androidx.core.view.WindowCompat.getInsetsController(window, view).apply {
-                isAppearanceLightStatusBars = !isDark
                 isAppearanceLightNavigationBars = !isDark
             }
         }
@@ -118,6 +122,7 @@ fun SanctaFidesTheme(
         else design.palette.textPrimary
     CompositionLocalProvider(
         LocalDockIconTint provides dockTint,
+        LocalStatusBarGlyphsController provides statusBarGlyphs,
         LocalAppDesign provides design,
         LocalAppTextStyles provides textStyles,
         LocalAppFontScale provides fontScale

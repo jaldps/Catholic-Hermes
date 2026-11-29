@@ -42,6 +42,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -63,6 +65,9 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -598,11 +603,18 @@ private fun Catholic1Banner(
     val wordmark = rememberAssetBitmap("brand/logo_wordmark_light.png", 420)
     val gold = if (night) Color(0xFFE3B65A) else Color(0xFFDCA83C)
     val reduce = design.reduceTransparency || design.highContrast
-    // Light status-bar glyphs while the navy banner sits under them (restored on dispose).
-    AppStatusBarGlyphs(lightGlyphs = true)
+    // The shallow left edge of the wave is the first to expose the canvas
+    // beneath the clock. Use unclipped window coordinates, not the title.
+    val statusBottomPx = with(LocalDensity.current) { statusTop.toPx() }
+    var bannerUnderStatus by remember { mutableStateOf(contentTop == 0.dp) }
+    AppStatusBarGlyphs(lightGlyphs = night || bannerUnderStatus, coversStatusBar = bannerUnderStatus)
     val belowStatus = (statusTop - contentTop).coerceAtLeast(0.dp)
     Column(modifier.fillMaxWidth()) {
-        Box(Modifier.fillMaxWidth().height(bannerHeight)) {
+        Box(Modifier.fillMaxWidth().height(bannerHeight).onGloballyPositioned { coordinates ->
+            val top = coordinates.localToWindow(Offset.Zero).y
+            val waveLeft = top + coordinates.size.height * 0.70f
+            bannerUnderStatus = top <= 0.5f && waveLeft >= statusBottomPx
+        }) {
             Box(
                 Modifier.matchParentSize().clip(Catholic1WaveShape)
                     .background(if (night) Color(0xFF0C2848) else Color(0xFF10345C))

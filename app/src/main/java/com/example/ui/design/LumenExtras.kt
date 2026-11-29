@@ -217,24 +217,56 @@ fun AppInlineTitle(title: String) {
 fun appDockInset(): Dp = LocalChrome.current?.dockInset
     ?: WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
-/**
- * Forces status-bar glyph colour while composed (e.g. light glyphs over a
- * dark painting in light mode). Restores the theme's choice on dispose.
- */
+/** The most recently composed header owns the status bar until it leaves. */
+internal class StatusBarGlyphsController(private val view: android.view.View) {
+    private data class Claim(val lightGlyphs: Boolean, val coversStatusBar: Boolean)
+    private val claims = linkedMapOf<Any, Claim>()
+    private var defaultLightGlyphs = false
+    var coversStatusBar by mutableStateOf(false)
+        private set
+
+    fun setDefault(lightGlyphs: Boolean) {
+        defaultLightGlyphs = lightGlyphs
+        apply()
+    }
+
+    fun update(owner: Any, lightGlyphs: Boolean, coversStatusBar: Boolean) {
+        claims[owner] = Claim(lightGlyphs, coversStatusBar)
+        apply()
+    }
+
+    fun release(owner: Any) {
+        claims.remove(owner)
+        apply()
+    }
+
+    private fun apply() {
+        val claim = claims.values.lastOrNull()
+        coversStatusBar = claim?.coversStatusBar ?: false
+        if (view.isInEditMode) return
+        val window = (view.context as? android.app.Activity)?.window ?: return
+        androidx.core.view.WindowCompat.getInsetsController(window, view)
+            .isAppearanceLightStatusBars = !(claim?.lightGlyphs ?: defaultLightGlyphs)
+    }
+}
+
+internal val LocalStatusBarGlyphsController = staticCompositionLocalOf<StatusBarGlyphsController?> { null }
+
+/** Overrides the theme while the header is composed; disposal restores the preceding claim. */
 @Composable
-fun AppStatusBarGlyphs(lightGlyphs: Boolean) {
+fun AppStatusBarGlyphs(lightGlyphs: Boolean, coversStatusBar: Boolean = true) {
     val view = LocalView.current
     val isDark = LocalAppDesign.current.isDark
     if (view.isInEditMode) return
+    val shared = LocalStatusBarGlyphsController.current
+    val controller = shared ?: remember(view) { StatusBarGlyphsController(view) }
+    val owner = remember { Any() }
     SideEffect {
-        val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
-        androidx.core.view.WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !lightGlyphs
+        if (shared == null) controller.setDefault(isDark)
+        controller.update(owner, lightGlyphs, coversStatusBar)
     }
-    DisposableEffect(lightGlyphs) {
-        onDispose {
-            val window = (view.context as? android.app.Activity)?.window ?: return@onDispose
-            androidx.core.view.WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !isDark
-        }
+    DisposableEffect(controller, owner) {
+        onDispose { controller.release(owner) }
     }
 }
 
