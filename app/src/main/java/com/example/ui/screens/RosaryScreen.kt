@@ -151,6 +151,7 @@ import com.example.ui.design.AppSecondaryButton
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppDivider
+import com.example.ui.design.AppInlineTitle
 import com.example.ui.design.statusBarHeight
 import com.example.ui.design.DevotionalBackdrop
 import com.example.ui.design.LiquidGlassDevotionTrack
@@ -1322,6 +1323,11 @@ fun RosaryScreen(
             LandscapeRosaryPrayer(step, "$selectedTab/$contentKey/$index", lang, count,
                 currentlySpeaking, { dispatch(RosaryEvent.SkipOptional) }, contentScroll, readingAnchor, instructionsOn)
         } else if (portrait) {
+            AppInlineTitle(when {
+                chaplet != null -> chaplet.title.get(lang)
+                selectedTab == 1 -> lang.pick("Coronilla", "Chaplet", "Coroinha")
+                else -> lang.pick("Rosario", "Rosary", "Terço")
+            })
             val title = when {
                 labelInDecade -> section.subtitle
                 chaplet != null -> chaplet.title.get(lang)
