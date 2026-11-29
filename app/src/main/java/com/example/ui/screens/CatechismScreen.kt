@@ -1829,12 +1829,16 @@ private fun CccReaderPage(
     AppInlineTitle(sectionTitle)
 
     val listState = rememberLazyListState()
+    val jumpDispatcher = remember { NestedScrollDispatcher() }
+    val noJumpScroll = remember { object : NestedScrollConnection {} }
     var ready by remember(section.firstNumber, focus) { mutableStateOf(focus == null) }
     LaunchedEffect(section.firstNumber, focus) {
         if (focus != null && focus in section.numbers) {
             listState.scrollToItem(focus - section.firstNumber + 1)
             // Clear the compact bar and the pinned place line above the text.
             listState.scrollBy(-with(density) { (insets.calculateTopPadding() + 72.dp).toPx() })
+            // A jump is not a drag: tell the scaffold the banner is gone so its compact bar shows.
+            jumpDispatcher.dispatchPostScroll(consumed = Offset(0f, -1_000_000f), available = Offset.Zero, source = NestedScrollSource.UserInput)
         }
         ready = true
     }
@@ -1901,7 +1905,7 @@ private fun CccReaderPage(
     val pinned by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
     val sheetWidth = readingSheetWidth()
 
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().nestedScroll(noJumpScroll, jumpDispatcher)) {
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize().testTag("catechism_reader_scroll").graphicsLayer { alpha = if (ready) 1f else 0f },

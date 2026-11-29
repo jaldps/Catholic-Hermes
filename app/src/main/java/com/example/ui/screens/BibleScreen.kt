@@ -1365,6 +1365,7 @@ private fun ChapterReader(
     val listState = rememberLazyListState()
     // The reading sheet: at most 60–75 characters of the reading face per line (CATHOLIC1.md §3).
     val sheetWidth = readingSheetWidth()
+    val jumpDispatcher = remember { androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher() }
     val top = appScreenInsets().calculateTopPadding()
     val bottomInset = appDockInset()
     var readerBarHeight by remember { mutableStateOf(bottomInset + 88.dp) }
@@ -1378,7 +1379,11 @@ private fun ChapterReader(
         val target = focusVerse ?: scrollVerse ?: return@LaunchedEffect
         val i = verses.indexOfFirst { it.number == target }
         // Under the banner the list starts beneath the compact bar: clear it as the Catechism does.
-        if (i >= 0) listState.scrollToItem(leading + i, -with(density) { (if (showHeader) top + 72.dp else 96.dp).roundToPx() })
+        if (i >= 0) {
+            listState.scrollToItem(leading + i, -with(density) { (if (showHeader) top + 72.dp else 96.dp).roundToPx() })
+            // A jump is not a drag: tell the scaffold the banner is gone so its compact bar shows.
+            if (showHeader) jumpDispatcher.dispatchPostScroll(consumed = Offset(0f, -1_000_000f), available = Offset.Zero, source = NestedScrollSource.UserInput)
+        }
     }
     // The page follows the verse being read.
     LaunchedEffect(playingIndex) {
@@ -1423,7 +1428,7 @@ private fun ChapterReader(
         }
     }
 
-    Box(modifier.fillMaxSize().nestedScroll(connection)) {
+    Box(modifier.fillMaxSize().nestedScroll(connection, jumpDispatcher)) {
         LazyColumn(
             state = listState,
             modifier = Modifier.fillMaxSize().testTag("bible_reader"),
