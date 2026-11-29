@@ -110,7 +110,6 @@ import com.example.data.models.ViaCrucisStation
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.components.TextFormat
 import com.example.ui.design.AppBackHandler
-import com.example.ui.design.AppCategoryTile
 import com.example.ui.design.AppChevron
 import com.example.ui.design.AppConfirmDialog
 import com.example.ui.design.AppContentCard
@@ -123,7 +122,6 @@ import com.example.ui.design.AppFilterChips
 import com.example.ui.design.AppFilterMenu
 import com.example.ui.design.AppGlassIconButton
 import com.example.ui.design.AppGlassSurface
-import com.example.ui.design.AppGrid
 import com.example.ui.design.AppInlineTitle
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.design.AppListRow
@@ -530,35 +528,20 @@ private fun SpiritualHub(
                     root = true
                 )
             }
-            if (showJournal) item(key = "confession_entry") {
-                com.example.ui.design.AppSecondaryButton(
-                    language.pick("Confesión", "Confession", "Confissão"), onOpenConfession,
-                    modifier = Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).testTag("spiritual_confession_entry")
-                )
-            }
             if (showPractices) item(key = "life_practices") {
                 Column {
                     if (focus == SpiritualFocus.ALL) SectionTitle(language.pick("Prácticas", "Practices", "Práticas"), top = 0.dp)
                     Box(Modifier.testTag("spiritual_life_learn_picker")) {
-                        if (focus == SpiritualFocus.PRACTICES) {
-                            // Its own section: a list, so the names and what they hold read in full at any text size.
-                            com.example.ui.design.AppListGroup(Modifier.padding(horizontal = design.spacing.gutter)) {
-                                practices.forEach { practice ->
-                                    com.example.ui.design.AppListRow(
-                                        title = practice.label,
-                                        subtitle = practice.subtitle,
-                                        leadingIcon = practice.icon,
-                                        onClick = { onOpenPage(practice.page) }
-                                    )
-                                }
+                        AppListGroup {
+                            practices.forEach { practice ->
+                                AppListRow(
+                                    title = practice.label,
+                                    subtitle = practice.subtitle,
+                                    leadingIcon = practice.icon,
+                                    onClick = { onOpenPage(practice.page) },
+                                    modifier = Modifier.testTag("practice_${practice.page}")
+                                )
                             }
-                        } else AppGrid(practices, columns = 3) { practice, cell ->
-                            AppCategoryTile(
-                                label = practice.label,
-                                icon = practice.icon,
-                                onClick = { onOpenPage(practice.page) },
-                                modifier = cell
-                            )
                         }
                     }
                 }
@@ -634,6 +617,14 @@ private fun SpiritualHub(
                     }
                 }
             }
+            if (showJournal) item(key = "confession_entry") {
+                Spacer(Modifier.height(12.dp))
+                com.example.ui.design.AppSecondaryButton(
+                    language.pick("Confesión", "Confession", "Confissão"), onOpenConfession,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).testTag("spiritual_confession_entry")
+                )
+            }
+
         }
 
         if (showJournal && !entries.isNullOrEmpty()) {
@@ -729,21 +720,11 @@ private fun JournalEmptyCard(language: AppLanguage, onCompose: (String?, String?
             }
             Spacer(Modifier.height(10.dp))
             prompts.forEach { prompt ->
-                Box(Modifier.fillMaxWidth().height(0.5.dp).padding(start = design.spacing.cardPadding).background(p.separator))
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .lumenPress({ onCompose(prompt.text, prompt.category) }, 0.99f)
-                        .heightIn(min = 52.dp)
-                        .padding(horizontal = design.spacing.cardPadding, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Icon(prompt.icon, null, tint = p.textPrimary, modifier = Modifier.size(22.dp))
-                    Spacer(Modifier.width(16.dp))
-                    Text(prompt.text, style = styles.body, color = p.textPrimary, modifier = Modifier.weight(1f))
-                    Spacer(Modifier.width(10.dp))
-                    AppChevron()
-                }
+                AppListRow(
+                    title = prompt.text,
+                    leadingIcon = prompt.icon,
+                    onClick = { onCompose(prompt.text, prompt.category) }
+                )
             }
             Spacer(Modifier.height(16.dp))
             AppPrimaryCapsule(

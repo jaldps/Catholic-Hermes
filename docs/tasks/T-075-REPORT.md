@@ -1,7 +1,7 @@
 # T-075 · Catholic1, Estudio y vida interior
 
 - Rama `ext/T-075`. Arrancó desde `291402f` e incorporó `8b57fbd` de `origin/CatholicGPT` (2.1.0) siguiendo el buzón.
-- Entregados 2 de 6 grupos.
+- Entregados 3 de 6 grupos.
 - Verificación con Gradle 9.3.1 y Java 21. Las capturas corresponden a Catholic1 en español, Día y Noche, 411 × 891 dp, renderizadas con Robolectric y reducidas al 60 %. Las imágenes se hicieron antes del merge de 2.1.0, que ajusta la barra compacta compartida.
 - La captura de Noticias guardadas usa la pantalla aislada con un fallo de DNS inyectado y un artículo de prueba. En Noche, el PNG con canal alfa se compuso sobre el color de lienzo de Catholic1. El diario, los hábitos y las tentaciones usan datos de prueba.
 - Las capturas cubren un teléfono vertical de referencia. Quedan por comprobar un teléfono físico y las aperturas de Mapas o de Ajustes del sistema.
@@ -43,6 +43,17 @@ Anillo de 72 dp con trazo de 4 dp, cifra legible y descripción del progreso. La
 - [habitos noche](T-075-shots/habitos/habitos-noche.png)
 - [tentaciones dia](T-075-shots/habitos/tentaciones-dia.png)
 - [tentaciones noche](T-075-shots/habitos/tentaciones-noche.png)
+
+## 3. Vida interior
+
+Las prácticas se presentan como filas con nombre y descripción. Las sugerencias de primera entrada usan la misma fila junto a la ilustración del diario vacío. El acceso a Confesión queda después del diario para que la primera entrada tenga prioridad. Se conserva la lógica de diario y del cuestionario, incluidos los estados accesibles de las respuestas.
+
+- [diario vacio dia](T-075-shots/vida-interior/diario-vacio-dia.png)
+- [diario vacio noche](T-075-shots/vida-interior/diario-vacio-noche.png)
+- [practicas dia](T-075-shots/vida-interior/practicas-dia.png)
+- [practicas noche](T-075-shots/vida-interior/practicas-noche.png)
+- [preguntas de fe dia](T-075-shots/vida-interior/preguntas-de-fe-dia.png)
+- [preguntas de fe noche](T-075-shots/vida-interior/preguntas-de-fe-noche.png)
 
 ## Revisión
 
