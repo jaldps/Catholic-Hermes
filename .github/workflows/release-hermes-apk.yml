@@ -107,7 +107,7 @@ jobs:
           "$bt/aapt2" dump badging "$apk" | head -1 | tee badging.txt
           grep -q "name='com.aistudio.sanctafides.qvmrpx.hermespreview'" badging.txt
           grep -q "versionCode='${{ steps.version.outputs.code }}'" badging.txt
-          out="Catholic-Hermes-${{ steps.version.outputs.name }}.apk"
+          out="Catholic1-${{ steps.version.outputs.name }}.apk"
           cp "$apk" "$out"
           echo "file=$out" >> "$GITHUB_OUTPUT"
           echo "sha=$(sha256sum "$out" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
@@ -119,7 +119,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat > notes.md <<NOTES
-          Catholic Hermes ${{ steps.version.outputs.name }} (código ${{ steps.version.outputs.code }}), compilada desde \`${{ github.sha }}\`.
+          Catholic1 ${{ steps.version.outputs.name }} (código ${{ steps.version.outputs.code }}), compilada desde \`${{ github.sha }}\`.
 
           - Paquete: \`com.aistudio.sanctafides.qvmrpx.hermespreview\`; actualiza las versiones 1.8.x anteriores.
           - Certificado SHA-256: \`b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9\`
@@ -129,4 +129,4 @@ jobs:
           NOTES
           gh release create "${{ steps.version.outputs.tag }}" "${{ steps.apk.outputs.file }}" \
             --target "${{ github.sha }}" --prerelease \
-            --title "Catholic Hermes ${{ steps.version.outputs.name }}" --notes-file notes.md
+            --title "Catholic1 ${{ steps.version.outputs.name }}" --notes-file notes.md

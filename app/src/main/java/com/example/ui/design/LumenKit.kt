@@ -155,7 +155,14 @@ object LumenKit : AppKit {
                 }
             }
         }
-        val edgeTarget = with(density) { ((scrolled.floatValue - 120.dp.toPx()) / 40.dp.toPx()).coerceIn(0f, 1f) }
+        val statusTopForEdge = statusBarHeight()
+        val bannerBottom = chrome.bannerBottomPx
+        val edgeTarget = with(density) {
+            if (bannerBottom != null && design.isCatholic1)
+                // The bar fades in as the banner's foot rises past the bar row (status + 52 dp).
+                ((statusTopForEdge.toPx() + 92.dp.toPx() - bannerBottom) / 40.dp.toPx()).coerceIn(0f, 1f)
+            else ((scrolled.floatValue - 120.dp.toPx()) / 40.dp.toPx()).coerceIn(0f, 1f)
+        }
         val edge by animateFloatAsState(edgeTarget, tween(design.motion.fastMillis), label = "barEdge")
 
         val statusTop = statusBarHeight()

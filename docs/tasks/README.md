@@ -120,7 +120,7 @@ El coordinador (Claude, en la nube) publica aquí encargos autocontenidos en la 
 | [T-071](T-071.md) | Chaty | CAMBIOS ([revisión 1](T-071-REVIEW.md)); sigue con Orar y lectores | Catholic1 lote A: Rosario, coronillas, Orar, Biblia y lectores |
 | [T-072](T-072.md) | Hermes | CAMBIOS ([revisión 3](T-072-REVIEW.md)) | Catholic1 lote B: Inicio, Mi camino, Explorar/Ajustes, Confesión, Búsqueda y fichas |
 | [T-073](T-073.md) | Chaty | INTEGRADO ([revisión](T-073-REVIEW.md); iconos M3/M4 pendientes) | Catholic1 capa compartida: barra de estado según el desplazamiento, iconos del dock y `folded_hands`, licencias, dock al 130 %, ilustraciones v2 en estados vacíos |
-| [T-074](T-074.md) | Coordinador (subagente; Codex sin cuota) | EN CURSO | Catholic1 lote D: Leer (Biblia, Misa, Catecismo, cursos y planes) |
+| [T-074](T-074.md) | Coordinador (subagente) + Codex (raíz) | INTEGRADO en 2.1.0 ([revisión](T-074-REVIEW.md)) | Catholic1 lote D: Leer (Biblia, Misa, Catecismo, cursos y planes) |
 | [T-075](T-075.md) | Codex | ABIERTO | Catholic1 lote C: Estudio, Hábitos y Tentaciones, Vida interior, Calendario, Parroquias, Recordatorios y Primeros pasos |
 | [T-076](T-076.md) | Codex (tras T-075) | EN COLA | Marcadores de lectura: «Marcar» en la barra de lectura y «Mis marcadores» |
 | [T-033](T-033.md) | Hermes | CERRADO ([revisión](T-033-REVIEW.md)) | M12.6 (contenido) · Textos del perfil de bienvenida por nivel |

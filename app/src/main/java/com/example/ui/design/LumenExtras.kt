@@ -143,6 +143,13 @@ class ChromeState {
     internal val statusArtwork = mutableStateListOf<HeaderStatusArtwork>()
     /** Bottom inset that clears the floating dock (or the nav bar when hidden). */
     var dockInset by mutableStateOf(0.dp)
+    /**
+     * Window y of the on-screen Catholic1 banner's foot, or null when no banner is
+     * measured. The compact bar follows it, so a programmatic scrollTo (Rosary
+     * decades, jumps) shows or hides the bar correctly without a drag.
+     */
+    internal var bannerBottomPx by mutableStateOf<Float?>(null)
+    internal var bannerOwner: Any? = null
     val dockHidden: Boolean get() = dockHiders > 0
     val titleOverride: String? get() = titles.lastOrNull()
 }
