@@ -99,6 +99,8 @@ import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppEmptyState
 import com.example.ui.design.AppInlineTitle
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppIcons
 import com.example.ui.design.AppGroupedRow
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.design.GroupPosition
@@ -482,9 +484,9 @@ fun RemindersScreen(
                     }
                 }
                 Footnote(lang.pick3(
-                    "Toca la fila para ajustar la hora o añadirlo a tu calendario.",
-                    "Tap the row to set the time or add it to your calendar.",
-                    "Toque na linha para ajustar a hora ou adicionar ao calendário."
+                    "Toca un recordatorio para cambiar la hora o añadirlo a tu calendario.",
+                    "Tap a reminder to change its time or add it to your calendar.",
+                    "Toque num lembrete para mudar o horário ou adicioná-lo ao seu calendário."
                 ))
             }
 
@@ -704,8 +706,11 @@ private fun ReminderRow(
     AppGroupedRow(
         title = title,
         subtitle = subtitle,
-        leadingIcon = if (inCalendar) Icons.Outlined.CalendarMonth else Icons.Outlined.Notifications,
-        modifier = Modifier.lumenPress(onOpen, 0.99f),
+        leadingIcon = AppIcons.pair(if (inCalendar) AppIconSlot.PILGRIMAGE else AppIconSlot.REMINDERS).first,
+        onClick = onOpen,
+        clickLabel = lang.pick3(
+            "Cambiar la hora del recordatorio", "Change the reminder time", "Alterar o horário do lembrete"
+        ),
         position = position,
         tag = "reminder_time_${reminder.id}",
         trailing = {

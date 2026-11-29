@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.local.SanctaFidesDao
+import com.example.data.bookmarks.ReadingReference
 import com.example.data.models.AppLanguage
 import com.example.data.prefs.UserPreferences
 import com.example.data.prefs.UserPreferencesStore
@@ -83,6 +84,7 @@ import com.example.ui.screens.MoreSection
 import com.example.ui.screens.ParishFinderScreen
 import com.example.ui.screens.PilgrimageAndHabitsScreen
 import com.example.ui.screens.PrayersAndNovenasScreen
+import com.example.ui.screens.ReadingBookmarksScreen
 import com.example.ui.screens.RemindersScreen
 import com.example.ui.screens.RosaryScreen
 import com.example.ui.screens.SpiritualLifeScreen
@@ -122,6 +124,7 @@ enum class AppDestination(
     BEGINNER("Primeros pasos", "Start here", "Primeiros passos", AppIconSlot.BEGINNER, "nav_beginner"),
     LICENSES("Licencias", "Licenses", "Licenças", AppIconSlot.LICENSES, "settings_licenses"),
     BIBLE_VERSIONS("Versiones", "Versions", "Versões", AppIconSlot.BIBLE_VERSIONS, "nav_bible_versions"),
+    BOOKMARKS("Mis marcadores", "My bookmarks", "Meus marcadores", AppIconSlot.BOOKMARKS, "nav_bookmarks"),
     MORE("Explorar", "Explore", "Explorar", AppIconSlot.MORE, "nav_more");
 
     companion object {
@@ -253,10 +256,12 @@ fun MainApp(
     var saintsInitialKey by rememberSaveable { mutableStateOf<String?>(null) }
     var studyInitialEntry by rememberSaveable { mutableStateOf<String?>(null) }
     var prayersInitialNovenaId by rememberSaveable { mutableStateOf<String?>(null) }
+    var prayersInitialNovenaDay by rememberSaveable { mutableStateOf<Int?>(null) }
+    var bookmarkReaderEntryId by rememberSaveable { mutableIntStateOf(0) }
     var bibleInitialLesson by rememberSaveable { mutableStateOf<String?>(null) }
     var plansInitialId by rememberSaveable { mutableStateOf<String?>(null) }
     fun clearSearchLinks() {
-        saintsInitialKey = null; studyInitialEntry = null; prayersInitialNovenaId = null
+        saintsInitialKey = null; studyInitialEntry = null; prayersInitialNovenaId = null; prayersInitialNovenaDay = null
         bibleInitialLesson = null; plansInitialId = null
     }
     // «Mi camino»: the section on show, the Practices page a deep link opens (0 = the list, 1 quiz, 2 Stations, 3 chant),
@@ -363,6 +368,31 @@ fun MainApp(
         stackNames = (stack + current).joinToString(",") { it.name }
         currentName = destination.name
     }
+    fun openBookmark(reference: ReadingReference) {
+        screenStateHolder.removeState("bookmark-reader:$bookmarkReaderEntryId")
+        bookmarkReaderEntryId++
+        when (reference) {
+            is ReadingReference.Bible -> onOpenBible(reference.bookId, reference.chapter, reference.verse)
+            is ReadingReference.Catechism -> onOpenCatechism(reference.paragraph)
+            is ReadingReference.Prayer -> {
+                pushOnSearch(AppDestination.PRAYERS)
+                prayersInitialTab = 0
+                prayersInitialNightTab = 0
+                prayersInitialOpenChaplet = false
+                prayersInitialPrayerId = reference.prayerId
+            }
+            is ReadingReference.Novena -> {
+                pushOnSearch(AppDestination.PRAYERS)
+                prayersInitialTab = 1
+                prayersInitialNightTab = 0
+                prayersInitialOpenChaplet = false
+                prayersInitialPrayerId = null
+                prayersInitialNovenaId = reference.novenaId
+                prayersInitialNovenaDay = reference.day
+            }
+        }
+    }
+
     fun openSection(destination: AppDestination) {
         when (destination) {
             AppDestination.ROSARY -> openRosary(0)
@@ -491,6 +521,13 @@ fun MainApp(
     fun pop() {
         val previous = stack.lastOrNull()
         if (previous != null) {
+            if (current == AppDestination.BOOKMARKS && previous == AppDestination.BIBLE) {
+                bibleInitialBook = null
+                bibleInitialChapter = null
+                bibleInitialVerse = null
+                bibleInitialLesson = null
+                bibleInitialTab = 0
+            }
             stackNames = stack.dropLast(1).joinToString(",") { it.name }
             currentName = previous.name
         } else if (current != AppDestination.HOME) {
@@ -594,9 +631,10 @@ fun MainApp(
                 },
                 label = "screen_transition"
             ) { target ->
-              screenStateHolder.SaveableStateProvider(when (target) {
+              val fromBookmarks = target == current && stack.lastOrNull() == AppDestination.BOOKMARKS
+              screenStateHolder.SaveableStateProvider(if (fromBookmarks) "bookmark-reader:$bookmarkReaderEntryId" else when (target) {
                   AppDestination.BIBLE -> "${target.name}:$bibleInitialTab:$bibleInitialBook:$bibleInitialChapter:$bibleInitialVerse:$bibleInitialLesson"
-                  AppDestination.PRAYERS -> "${target.name}:$prayersInitialTab:$prayersInitialPrayerId:$prayersInitialNightTab:$prayersInitialOpenChaplet:$prayersInitialNovenaId"
+                  AppDestination.PRAYERS -> "${target.name}:$prayersInitialTab:$prayersInitialPrayerId:$prayersInitialNightTab:$prayersInitialOpenChaplet:$prayersInitialNovenaId:$prayersInitialNovenaDay"
                   AppDestination.SEARCH -> "${target.name}:$searchEntryId"
                   AppDestination.SAINTS -> "${target.name}:$saintsInitialKey"
                   AppDestination.STUDY_MARY_JESUS, AppDestination.STUDY_ORDERS -> "${target.name}:$studyInitialEntry"
@@ -740,7 +778,8 @@ fun MainApp(
                                         prayersInitialPrayerId = null; prayersInitialTab = 1; prayersInitialNightTab = 0; prayersInitialOpenChaplet = false
                                         pushOnSearch(AppDestination.PRAYERS)
                                         prayersInitialNovenaId = id
-                                    }
+                                    },
+                                    onOpenBookmarks = { go(AppDestination.BOOKMARKS) }
                                 )
 
                                 MyPathSection.HABITS, MyPathSection.TEMPTATIONS -> HabitsAndVirtuesScreen(
@@ -805,8 +844,11 @@ fun MainApp(
                         initialChapter = bibleInitialChapter,
                         initialVerseStart = bibleInitialVerse,
                         onOpenCatechism = onOpenCatechism,
-                        initialLessonId = bibleInitialLesson
+                        initialLessonId = bibleInitialLesson,
+                        onOpenBookmarks = { go(AppDestination.BOOKMARKS) }
                     )
+
+                    AppDestination.BOOKMARKS -> ReadingBookmarksScreen(preferencesStore, currentLanguage, ::openBookmark)
 
                     AppDestination.BIBLE_VERSIONS -> BibleScreen(
                         repository = repository,
@@ -821,7 +863,7 @@ fun MainApp(
                         repository = repository,
                         currentLanguage = currentLanguage,
                         initialParagraph = catechismInitialParagraph,
-                        onExitContext = if ((stack.lastOrNull() == AppDestination.BIBLE || stack.lastOrNull() == AppDestination.SEARCH) && catechismInitialParagraph != null) ({ pop() }) else null,
+                        onExitContext = if (stack.lastOrNull() in setOf(AppDestination.BIBLE, AppDestination.SEARCH, AppDestination.BOOKMARKS) && catechismInitialParagraph != null) ({ pop() }) else null,
                         onOpenBible = onOpenBible
                     )
 
@@ -839,6 +881,7 @@ fun MainApp(
                         dao = dao,
                         initialPrayerId = prayersInitialPrayerId,
                         initialNovenaId = prayersInitialNovenaId,
+                        initialNovenaDay = prayersInitialNovenaDay,
                         initialTab = prayersInitialTab,
                         initialNightOfficeTab = prayersInitialNightTab,
                         onOpenRosary = { openRosary(0) },
@@ -846,7 +889,7 @@ fun MainApp(
                         onOpenOtherChaplets = { openRosary(2) },
                         onOpenChapletById = { id -> com.example.ui.screens.ChapletLaunch.request(id); openRosary(2) },
                         initialOpenChaplet = prayersInitialOpenChaplet,
-                        onExitContext = if (stack.lastOrNull() == AppDestination.SEARCH || stack.lastOrNull() == AppDestination.MY_PATH) ({ pop() }) else null
+                        onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.MY_PATH, AppDestination.BOOKMARKS)) ({ pop() }) else null
                     )
 
                     AppDestination.PILGRIMAGE_HABITS -> PilgrimageAndHabitsScreen(

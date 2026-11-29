@@ -11,15 +11,12 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -30,16 +27,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Church
 import androidx.compose.material.icons.outlined.Directions
 import androidx.compose.material.icons.outlined.Lightbulb
-import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.NoFood
-import androidx.compose.material.icons.outlined.LocationOn
-import androidx.compose.material.icons.outlined.OpenInNew
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -51,7 +44,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -75,6 +67,8 @@ import com.example.ui.design.AppEmptyState
 import com.example.ui.design.AppGlassSurface
 import com.example.ui.design.AppInlineTitle
 import com.example.ui.design.AppGroupedRow
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppIcons
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppPrimaryCapsule
@@ -212,7 +206,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.calendarItems(
                     "The calendar has no upcoming days loaded.",
                     "O calendário não tem dias próximos carregados."
                 ),
-                icon = Icons.Outlined.CalendarMonth
+                icon = AppIcons.pair(AppIconSlot.PILGRIMAGE).first
             )
         }
         return
@@ -311,38 +305,28 @@ private fun TodayCard(day: LiturgicalCalendarDay, date: CalendarDate?, language:
             .semantics(mergeDescendants = true) { contentDescription = spoken },
         contentPadding = PaddingValues(design.spacing.cardPadding)
     ) {
-        Row(Modifier.height(IntrinsicSize.Min)) {
-            Box(
-                Modifier
-                    .width(3.dp)
-                    .fillMaxHeight()
-                    .clip(RoundedCornerShape(percent = 50))
-                    .background(p.hairline)
-            )
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f)) {
-                Text(eyebrow, style = styles.eyebrow, color = p.textSecondary)
-                Spacer(Modifier.height(6.dp))
-                Text(day.celebrationTitle.get(language), style = styles.title2, color = p.textPrimary)
-                if (meta.isNotBlank()) {
-                    Spacer(Modifier.height(4.dp))
-                    Text(meta, style = styles.footnote, color = p.textSecondary)
-                }
-                if (colourLabel != null) {
-                    Spacer(Modifier.height(4.dp))
-                    Text(colourLabel, style = styles.footnote, color = p.textSecondary)
-                }
-                if (precept != null) {
-                    Spacer(Modifier.height(14.dp))
-                    IconLine(
-                        icon = if (day.isFastOrAbstinence) Icons.Outlined.NoFood else Icons.Outlined.Church,
-                        text = precept
-                    )
-                }
-                if (gospel != null) {
-                    Spacer(Modifier.height(if (precept != null) 8.dp else 14.dp))
-                    IconLine(icon = Icons.Outlined.MenuBook, text = gospel)
-                }
+        Column {
+            Text(eyebrow, style = styles.eyebrow, color = p.textSecondary)
+            Spacer(Modifier.height(6.dp))
+            Text(day.celebrationTitle.get(language), style = styles.title2, color = p.textPrimary)
+            if (meta.isNotBlank()) {
+                Spacer(Modifier.height(4.dp))
+                Text(meta, style = styles.footnote, color = p.textSecondary)
+            }
+            if (colourLabel != null) {
+                Spacer(Modifier.height(4.dp))
+                Text(colourLabel, style = styles.footnote, color = p.textSecondary)
+            }
+            if (precept != null) {
+                Spacer(Modifier.height(14.dp))
+                IconLine(
+                    icon = if (day.isFastOrAbstinence) Icons.Outlined.NoFood else AppIcons.pair(AppIconSlot.MASS).first,
+                    text = precept
+                )
+            }
+            if (gospel != null) {
+                Spacer(Modifier.height(if (precept != null) 8.dp else 14.dp))
+                IconLine(icon = AppIcons.pair(AppIconSlot.BIBLE).first, text = gospel)
             }
         }
     }
@@ -365,23 +349,29 @@ private fun CalendarDayRow(
     language: AppLanguage,
     position: com.example.ui.design.GroupPosition
 ) {
-    val dateLabel = date?.let { longDate(it, language) } ?: "${day.dayOfMonth} ${day.monthName}"
+    val dateLabel = date?.let { shortCalendarDate(it, language) } ?: "${day.dayOfMonth} ${day.monthName}"
+    val fullDate = date?.let { longDate(it, language) } ?: dateLabel
+    val rank = day.rank.get(language).takeUnless { day.rank == ferialRank || day.rank == sundayRank }
+    val celebration = day.celebrationTitle.get(language)
     val gospel = day.gospelVerseRef.takeIf { it.isNotBlank() }?.let {
         language.pick("Evangelio", "Gospel", "Evangelho") + " · " + TextFormat.ranges(it)
     }
-    val redundantRank = day.rank == ferialRank || day.rank == sundayRank
-    val detail = listOfNotNull(
-        dateLabel,
-        day.rank.get(language).takeIf { !redundantRank },
-        day.fastingRule?.get(language)?.takeIf { it.isNotBlank() },
+    val precept = day.fastingRule?.get(language)?.takeIf { it.isNotBlank() }
+    val spoken = listOfNotNull(
+        fullDate,
+        celebration,
+        rank,
+        precept,
         gospel,
         liturgicalColourLabel(day.liturgicalColorHex, language)
-    ).joinToString(" · ")
+    ).joinToString(". ")
 
     AppGroupedRow(
-        title = day.celebrationTitle.get(language),
-        subtitle = detail,
-        leadingIcon = Icons.Outlined.CalendarMonth,
+        title = celebration,
+        subtitle = listOfNotNull(dateLabel, rank).joinToString(" · "),
+        supportingText = listOfNotNull(precept, gospel).joinToString(" · ").ifBlank { null },
+        leadingIcon = AppIcons.pair(AppIconSlot.PILGRIMAGE).first,
+        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = spoken },
         position = position,
         tag = "calendar_day_${day.monthName}_${day.dayOfMonth}"
     )
@@ -415,9 +405,15 @@ private val MonthsPt = listOf("janeiro", "fevereiro", "março", "abril", "maio",
 private val WeekdaysEs = listOf("lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo")
 private val WeekdaysEn = listOf("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
 private val WeekdaysPt = listOf("segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo")
-private val ShortEs = listOf("lun.", "mar.", "mié.", "jue.", "vie.", "sáb.", "dom.")
-private val ShortEn = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
-private val ShortPt = listOf("seg.", "ter.", "qua.", "qui.", "sex.", "sáb.", "dom.")
+private fun shortCalendarDate(date: CalendarDate, language: AppLanguage): String {
+    val weekday = date.isoDayOfWeek - 1
+    val month = date.month - 1
+    return language.pick(
+        "${WeekdaysEs[weekday]} ${date.day} ${MonthsEs[month].take(3)}",
+        "${WeekdaysEn[weekday].take(3)}, ${MonthsEn[month].take(3)} ${date.day}",
+        "${WeekdaysPt[weekday].substringBefore('-')} ${date.day} ${MonthsPt[month].take(3)}"
+    )
+}
 
 private fun monthName(month: Int, language: AppLanguage): String {
     val i = (month - 1).coerceIn(0, 11)
@@ -451,7 +447,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.shrineItems(
                     "The pilgrimage guide has no places loaded.",
                     "O guia de peregrinações não tem lugares carregados."
                 ),
-                icon = Icons.Outlined.LocationOn
+                icon = AppIcons.pair(AppIconSlot.PARISH).first
             )
         }
         return
@@ -478,7 +474,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.shrineItems(
                 AppListRow(
                     title = shrine.name.get(language),
                     subtitle = place,
-                    leadingIcon = Icons.Outlined.LocationOn,
+                    leadingIcon = AppIcons.pair(AppIconSlot.PARISH).first,
                     onClick = { onOpen(shrine) },
                     modifier = Modifier
                         .heightIn(min = 64.dp)
@@ -516,7 +512,7 @@ private fun ShrineDetail(
                 title = name,
                 assetPath = hero,
                 meta = placeLine(shrine.cityCountry.get(currentLanguage)),
-                metaIcon = Icons.Outlined.LocationOn,
+                metaIcon = AppIcons.pair(AppIconSlot.PARISH).first,
                 imageHeight = 180.dp
             )
         }
@@ -563,9 +559,9 @@ private fun ShrineDetail(
                     color = p.textSecondary
                 )
                 AppPrimaryCapsule(
-                    label = currentLanguage.pick("Abrir en otra app de mapas", "Open in a maps app", "Abrir em um app de mapas"),
+                    label = currentLanguage.pick("Abrir en una app de mapas", "Open in a maps app", "Abrir em um app de mapas"),
                     onClick = { openOnMap(context, shrine, currentLanguage) },
-                    icon = Icons.Outlined.OpenInNew,
+                    icon = Icons.AutoMirrored.Outlined.OpenInNew,
                     tag = "shrine_map_button_${shrine.id}"
                 )
             }

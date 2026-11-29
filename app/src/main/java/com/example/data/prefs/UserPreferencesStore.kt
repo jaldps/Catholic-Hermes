@@ -24,6 +24,10 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.onEach
+import com.example.data.bookmarks.ReadingBookmark
+import com.example.data.bookmarks.ReadingBookmarkCodec
+import com.example.data.bookmarks.ReadingBookmarksSnapshot
+import com.example.data.bookmarks.ReadingReference
 import com.example.data.persistence.PersonalDataCommands
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
@@ -103,6 +107,27 @@ class UserPreferencesStore(
 
     private suspend fun editPreference(key: String, transform: suspend (MutablePreferences) -> Unit) {
         PersonalDataCommands.execute("preferences:$key") { dataStore.edit(transform); retryRead() }
+    }
+
+    internal val readingBookmarks: Flow<ReadingBookmarksSnapshot> = snapshots.map { snapshot ->
+        val entries = snapshot.data.asMap().mapNotNull { (key, value) ->
+            if (key.name.startsWith(ReadingBookmarkCodec.PREFIX) && value is String) {
+                ReadingBookmarkCodec.decode(key.name, value)
+            } else null
+        }.sortedWith(compareByDescending<ReadingBookmark> { it.createdAtMillis }.thenBy { it.reference.key })
+        ReadingBookmarksSnapshot(snapshot.available, entries)
+    }
+
+    internal suspend fun saveReadingBookmark(bookmark: ReadingBookmark) {
+        val key = ReadingBookmarkCodec.preferenceKey(bookmark.reference)
+        val serialized = ReadingBookmarkCodec.encode(bookmark)
+        require(ReadingBookmarkCodec.decode(key, serialized) != null)
+        editPreference(key) { it[stringPreferencesKey(key)] = serialized }
+    }
+
+    internal suspend fun removeReadingBookmark(reference: ReadingReference) {
+        val key = ReadingBookmarkCodec.preferenceKey(reference)
+        editPreference(key) { it.remove(stringPreferencesKey(key)) }
     }
 
     private val VOICE_KEYS = listOf("es", "en", "pt").flatMap { l ->

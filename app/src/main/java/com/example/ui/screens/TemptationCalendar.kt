@@ -145,7 +145,7 @@ internal fun TwoSegments(
         modifier
             .fillMaxWidth()
             .height(44.dp)
-            .background(p.groupedSurface, track)
+            .background(p.sunken, track)
             .padding(3.dp)
     ) {
         val segment = maxWidth / 2

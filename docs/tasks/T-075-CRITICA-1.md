@@ -112,3 +112,73 @@ Para integrar faltan:
 | 4. Calendario y Parroquias | Cambios | H1 (Parroquias), M2, M6, M7, L2 |
 | 5. Recordatorios y Avisos | Aprobado con cambios | M4, M7. Permisos y un solo oro, bien. |
 | 6. Primeros pasos | Aprobado con cambios | M1 (Misa → `MASS`) |
+
+---
+
+# Ronda 2 · T-075b (`origin/ext/T-075b` @ 1c3fc24)
+
+## Veredicto: **APROBADO CON CAMBIOS menores**
+
+- No queda ningún H ni M abierto. Se puede integrar.
+- Los L pendientes no bloquean.
+- Revisión de solo lectura: diff y las 35 capturas nuevas, todas vistas.
+
+## Capa compartida: `AppGroupedRow(clickLabel, supportingText)`
+
+**Compatible hacia atrás.**
+- Los parámetros nuevos tienen valor por defecto y van antes de `trailing`, así que la lambda final sigue funcionando.
+- Los 14 usos existentes pasan argumentos con nombre.
+- Con `clickLabel == null`, el tag sigue en la `Column`, como antes.
+
+**El tag va en el nodo correcto.**
+- Con `clickLabel`, el tag pasa a la `Row` pulsable, que es lo que necesitan `performClick` y TalkBack.
+- Esto vale para `notice_row_*` y `reminder_time_*`.
+
+**La etiqueta de clic está bien resuelta.**
+- `semantics { onClick(label, action = null) }` va junto al `clickable` de `lumenPress`, en el mismo nodo. Es el patrón documentado: la etiqueta viene de `semantics` y la acción del `clickable`.
+- Solo se aplica cuando `onClick != null`.
+
+**Nota de forma.** Que el tag cambie de nodo según `clickLabel` no es obvio para quien use el componente. Más claro: el tag en la `Row` siempre que haya `onClick`, o un KDoc que lo explique. Es L.
+
+**Norma de la capa.** El cambio toca `ui/design`, que el encargo dejaba fuera. Es aditivo y razonable, pero lo tiene que asumir el coordinador.
+
+## Puntos M
+
+| Punto | Estado | Comprobación |
+|---|---|---|
+| M1 | Resuelto | Misa → `MASS`, cismas → `HISTORY`, Fuentes → `STUDY_DOCTRINE`. Capturas `beginner-pasos`, `study-history-cismas` y `questions-fuentes`. |
+| M2 | Resuelto | Pozo por destino (cáliz, iglesia, manos), externo de 16 dp a la derecha y sin subtítulo repetido. Capturas `parishes` ES, EN y PT al 130 %. |
+| M3 | Resuelto | Marcas de 3,5 dp, legibles; la selección es una barra de 12 × 2. Captura `habits-virtues-marcas`. |
+| M4 | Resuelto | `onClick` va dentro de la fila (sin invadir el margen), con `clickLabel` en ES, EN y PT. |
+| M5 | Resuelto | Horizontal de Hábitos y de Vida espiritual capturado de Día y de Noche. Ver L-b. |
+| M6 | Resuelto | `mergeDescendants` con la fecha completa primero; subtítulo «lunes 30 nov · Fiesta»; ayuno y Evangelio en `supportingText`. |
+| M7 | Resuelto | «Abrir en una app de mapas» y «Toca un recordatorio…» en los tres idiomas. |
+| M8 | Casi resuelto | Falta la hoja de precepto de Día (el generador agotó el tiempo; solo hay Noche). Noticias sigue aislada. |
+
+## Puntos L
+
+**Resueltos:**
+- L2: filete fuera.
+- L3: pista `sunken` visible.
+- L4: sin filete bajo la última sugerencia.
+- L6: iconos sueltos de mi lista.
+- L7: icono explícito.
+- L8: `geo:` genérico antes de la web.
+- L9: `stateDescription` retirado.
+
+**Pendientes, no bloquean:**
+- **a. Noticias (L1), sin tocar.**
+  - El aviso va 4 dp más adentro que la tarjeta.
+  - Con noticias guardadas no se puede reintentar.
+  - La detección depende del texto de la excepción.
+  - Un feed vacío dice «Comprueba tu conexión».
+- **b. Horizontal de Hábitos.**
+  - «Ofrecimien / to del día» se corta a mitad de palabra en el panel de apoyo (captura `habits-virtues-horizontal-dia`, abajo a la izquierda).
+  - «Hábitos de hoy» se repite: está en la cabecera del grupo y otra vez en la unidad del anillo.
+  - Arreglo: en horizontal, quitar la cabecera o la unidad; y el título de `RuleRow` con `hyphens`/`softWrap` correcto o un ancho mínimo del panel.
+- **c. Diario vacío.**
+  - Las filas agrupadas meten 20 dp de margen dentro de la tarjeta: los pozos quedan en x≈70, frente a x≈48 de la ilustración, el título y el botón (captura `spiritual-life-dia`).
+  - Arreglo: quitar el margen de `groupedItem` en este caso, o volver a `AppListRow` sin el último filete.
+- **d. Placeholder de Parroquias en PT al 130 %.** Se corta en «ende…». Proponer «Cidade ou endereço».
+- **e. Hoja de precepto.** La fila y el interruptor hacen lo mismo, así que TalkBack se detiene dos veces por día. Valdría con solo el interruptor, o con la fila como `toggleable`.
+- **f. Fuera de alcance, ya anotado.** «Fuentes: John 1:35–39» en inglés en ES; `onOpenConfession` en «Tentaciones» en horizontal; pozos repetidos (decisión del dueño).

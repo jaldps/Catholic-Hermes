@@ -212,7 +212,15 @@ Tras el aviso se hizo `git fetch origin` y un segundo merge de `origin/CatholicG
 
 `nav_saints` (SaintsScreenTest, TabletLayoutTest, TabletScreenshotTest), `nav_confession` (ConfessionInteractionTest, MyPathUiTest), `read_mass_full_button` (AppNavigationTest, HomePrayerPrioritiesTest), `daily_missal_error` (EmptyStatesTest, EmptyStatesScreenshotTest), `liturgical_calendar_widget` (HomePrayerPrioritiesTest; ahora abre el calendario), `daily_mass_card` (LandscapeParityTest, DevotionalPrioritiesScreenshotTest; ahora abre el Misal), `saint_detail_back` → `nav_back` (NarrationEntryPointsTest, SaintsLandscapeL5Test, SaintsScreenTest, TabletLayoutTest), además de `home_gate_spiritual` y `home_gate_trivia`.
 
-### Pendiente por teléfono desconectado
+### Capturas A9 (revisión 3), ya tomadas
 
-Falta la tanda corta de capturas A9 de la revisión 3: Confesión (Mi lista › Terminar y borrar › diálogo), Explorar de Noche, Inicio, Mi camino y la ficha de santo (para verificar N5 y A3). También está pendiente la tanda corta de T-069 sobre la 2.0.2 que pide `T-069-REVIEW.md` (`docs/tasks/T-069-shots/2026-11-29-v202/`): `inicio-top`, `inicio-300` y `orar-300` de Día y Noche, `mi-camino-noche`, `apariencia-fondo-dia` y una ficha de detalle con la barra compacta visible. El teléfono estaba desconectado al cerrar esta ronda.
+Con el teléfono reconectado se instaló el APK firmado de `c3023d9f` y se tomaron, revisaron y subieron al 60 % (732×1627, fuente al 130 %, sin escritorio ni apps ajenas):
 
+- `docs/tasks/T-072-shots/confession/confesion-lista-rev3-dia.png` — «Mi lista» con «Terminar y borrar» en rojo.
+- `docs/tasks/T-072-shots/confession/confesion-dialogo-rev3-dia.png` — diálogo con «Borrar» en rojo.
+- `docs/tasks/T-072-shots/more/despues/explorar-top-rev3-noche.png` — Explorar de Noche, barra compacta y dock legibles.
+- `docs/tasks/T-072-shots/home/despues/inicio-rev3-dia.png` — Inicio con tarjeta del tiempo y accesos del kit.
+- `docs/tasks/T-072-shots/mypath/despues/mi-camino-rev3-dia.png` — tarjeta destacada sin clics anidados.
+- `docs/tasks/T-072-shots/details/santo/santo-rev3-dia-top.png` y `santo-rev3-dia-scroll.png` — N5 verificado: el banner empieza justo bajo la barra de estado, sin franja marfil adicional; el crédito queda fuera de la imagen.
+
+`:app:assembleDebug` firmado con Hermes Preview: `BUILD SUCCESSFUL in 6m 19s`. Sin tests (regla 11).

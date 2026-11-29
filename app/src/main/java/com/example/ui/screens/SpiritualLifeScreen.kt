@@ -125,6 +125,7 @@ import com.example.ui.design.AppGlassSurface
 import com.example.ui.design.AppInlineTitle
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.design.AppListRow
+import com.example.ui.design.AppGroupedRow
 import com.example.ui.design.AppHeroHeader
 import com.example.ui.design.appIsLandscapePhone
 import com.example.ui.design.AppPageLayout
@@ -468,13 +469,17 @@ private fun SpiritualHub(
         AppPageLayout(
             kind = AppPageKind.Hub,
             header = { AppHeroHeader(hero, language.pick("Vida espiritual", "Spiritual life", "Vida espiritual"), titleTag = "spiritual_life_title") },
-            supporting = {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            content = {
+                Row(
+                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 12.dp),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
                     if (showJournal) Column(Modifier.weight(1f)) {
                         AppSectionHeader(language.pick("Diario", "Journal", "Diário"), null)
-                        AppListGroup(Modifier.testTag("journal_landscape_list")) {
-                            if (entries.isNullOrEmpty()) JournalEmptyCard(language, onCompose)
-                            else entries.take(6).forEach { entry ->
+                        if (entries.isNullOrEmpty()) {
+                            Box(Modifier.testTag("journal_landscape_list")) { JournalEmptyCard(language, onCompose) }
+                        } else AppListGroup(Modifier.testTag("journal_landscape_list")) {
+                            entries.take(6).forEach { entry ->
                                 AppListRow(
                                     title = entry.title,
                                     subtitle = entry.category,
@@ -505,8 +510,7 @@ private fun SpiritualHub(
                         }
                     }
                 }
-            },
-            content = { Box(Modifier.fillMaxSize()) }
+            }
         )
         return
     }
@@ -719,9 +723,10 @@ private fun JournalEmptyCard(language: AppLanguage, onCompose: (String?, String?
                 )
             }
             Spacer(Modifier.height(10.dp))
-            prompts.forEach { prompt ->
-                AppListRow(
+            prompts.forEachIndexed { index, prompt ->
+                AppGroupedRow(
                     title = prompt.text,
+                    position = groupPosition(index, prompts.size),
                     leadingIcon = prompt.icon,
                     onClick = { onCompose(prompt.text, prompt.category) }
                 )

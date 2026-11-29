@@ -101,6 +101,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.heading
@@ -390,16 +391,24 @@ fun AppGroupedRow(
     onClick: (() -> Unit)? = null,
     selected: Boolean = false,
     tag: String? = null,
+    clickLabel: String? = null,
+    supportingText: String? = null,
     trailing: (@Composable () -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
-    Column(modifier.groupedItem(position).tag(tag)) {
+    Column(modifier.groupedItem(position).tag(if (clickLabel == null) tag else null)) {
         Row(
             Modifier
                 .fillMaxWidth()
+                .then(
+                    if (clickLabel != null && onClick != null) {
+                        Modifier.semantics { this.onClick(label = clickLabel, action = null) }
+                    } else Modifier
+                )
                 .lumenPress(onClick, 0.99f)
+                .tag(if (clickLabel != null) tag else null)
                 .heightIn(min = design.spacing.rowMinHeight)
                 .padding(horizontal = 18.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -417,6 +426,10 @@ fun AppGroupedRow(
                 if (second != null) {
                     Spacer(Modifier.height(2.dp))
                     Text(second, style = styles.footnote, color = p.textSecondary)
+                }
+                if (supportingText != null) {
+                    Spacer(Modifier.height(2.dp))
+                    Text(supportingText, style = styles.footnote, color = p.textSecondary)
                 }
             }
             if (trailingText != null && !stacked) {

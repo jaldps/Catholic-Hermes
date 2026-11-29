@@ -270,7 +270,9 @@ fun PrayersAndNovenasScreen(
     onOpenOtherChaplets: () -> Unit = {},
     /** Opens one chaplet of the catalogue by id (the St Michael row). */
     onOpenChapletById: (String) -> Unit = {},
-    /** Back from the prayer or novena opened by a deep link leaves to the caller (the global search) rather than the list. */
+    /** Optional day when a saved reading location opens this novena. */
+    initialNovenaDay: Int? = null,
+    /** Back from the prayer or novena opened by a deep link leaves to the caller rather than the list. */
     onExitContext: (() -> Unit)? = null
 ) {
     val insets = AppEdgeToEdge()
@@ -331,12 +333,13 @@ fun PrayersAndNovenasScreen(
     val novenas = catalog.orEmpty()
     // A deep link opens its novena once per arrival, as soon as the catalogue has loaded it.
     var consumedNovenaLink by rememberSaveable { mutableStateOf<String?>(null) }
-    LaunchedEffect(initialNovenaId, novenas.size) {
-        if (initialNovenaId != null && initialNovenaId != consumedNovenaLink && novenas.any { it.id == initialNovenaId }) {
-            consumedNovenaLink = initialNovenaId
+    val novenaLink = initialNovenaId?.let { "$it:${initialNovenaDay ?: 0}" }
+    LaunchedEffect(novenaLink, novenas.size) {
+        if (initialNovenaId != null && novenaLink != consumedNovenaLink && novenas.any { it.id == initialNovenaId }) {
+            consumedNovenaLink = novenaLink
             selectedTab = 1
             novenaId = initialNovenaId
-            novenaReaderDay = 0
+            novenaReaderDay = initialNovenaDay ?: 0
         }
     }
 
@@ -614,7 +617,7 @@ fun PrayersAndNovenasScreen(
                 )
 
                 is PrayersRoute.NovenaOverview -> {
-                    AppBackHandler { if (onExitContext != null && novenaId == consumedNovenaLink) onExitContext() else novenaId = null }
+                    AppBackHandler { if (onExitContext != null && novenaId == initialNovenaId && consumedNovenaLink == novenaLink) onExitContext() else novenaId = null }
                     NovenaBodyContent(repository, r.id, currentLanguage) { novena ->
                     NovenaOverviewView(
                         novena = novena,
@@ -630,7 +633,10 @@ fun PrayersAndNovenasScreen(
                 }
 
                 is PrayersRoute.NovenaDay -> {
-                    AppBackHandler { novenaReaderDay = 0 }
+                    AppBackHandler {
+                        if (r.id == initialNovenaId && initialNovenaDay != null && onExitContext != null) onExitContext()
+                        else novenaReaderDay = 0
+                    }
                     NovenaBodyContent(repository, r.id, currentLanguage) { novena ->
                     NovenaDayView(
                         novena = novena,
