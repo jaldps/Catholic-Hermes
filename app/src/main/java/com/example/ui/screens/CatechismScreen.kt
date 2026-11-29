@@ -94,6 +94,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.withLink
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
@@ -121,6 +122,9 @@ import com.example.ui.design.AppSearchField
 import com.example.ui.design.AppActionBarItem
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppChevron
+import com.example.ui.design.AppCard
+import com.example.ui.design.AppIconWell
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppEmptyState
@@ -171,7 +175,9 @@ fun CatechismScreen(
     /** Deep link: a CCC paragraph (§) to open on entry, or null for the book's cover. */
     initialParagraph: Int? = null,
     modifier: Modifier = Modifier,
-    onExitContext: (() -> Unit)? = null
+    onExitContext: (() -> Unit)? = null,
+    /** Opens the Bible at a citation tapped in a paragraph or in «Escritura clave»; null leaves citations as text. */
+    onOpenBible: ((bookId: String, chapter: Int, verse: Int?) -> Unit)? = null
 ) {
     val insets = AppEdgeToEdge()
     val design = LocalAppDesign.current
@@ -290,7 +296,8 @@ fun CatechismScreen(
                         expandedRaw = (expanded + path).joinToString(",")
                         replaceTop(CccPage.Part(part))
                     },
-                    onIndex = { backToIndex() }
+                    onIndex = { backToIndex() },
+                    onOpenBible = onOpenBible
                 )
             }
 
@@ -635,7 +642,8 @@ internal fun buildParagraphText(
     number: Int,
     text: String,
     numberStyle: SpanStyle,
-    citationStyle: SpanStyle
+    citationStyle: SpanStyle,
+    links: CitationLinks? = null
 ): AnnotatedString = buildAnnotatedString {
     withStyle(numberStyle) { append(number.toString()) }
     append(" ")
@@ -643,10 +651,62 @@ internal fun buildParagraphText(
     for (m in CITATION.findAll(text)) {
         if (m.groupValues[1].none(Char::isDigit)) continue
         append(text.substring(last, m.range.first))
-        withStyle(citationStyle) { append(m.value) }
+        withStyle(citationStyle) {
+            append("(")
+            appendCitation(m.groupValues[1], links)
+            append(")")
+        }
         last = m.range.last + 1
     }
     append(text.substring(last))
+}
+
+/** How a Bible citation becomes a link: the parser for the reader's books, the link's look and where it goes. */
+internal class CitationLinks(
+    val resolve: (String) -> com.example.data.liturgy.ScriptureReference?,
+    val styles: androidx.compose.ui.text.TextLinkStyles,
+    val open: (com.example.data.liturgy.ScriptureReference) -> Unit
+)
+
+private val CITATION_PREFIX = Regex("""^\s*(?:(?:cf|cfr)\.\s*)?""", RegexOption.IGNORE_CASE)
+
+/**
+ * Appends a citation's inner text («cf. Jn 17,3; 1 Tim 2,4»); each part that reads as a Bible reference
+ * becomes a link to it, anything else (a council document, a Father) stays plain text, unchanged.
+ */
+internal fun AnnotatedString.Builder.appendCitation(inner: String, links: CitationLinks?) {
+    if (links == null) { append(inner); return }
+    inner.split(';').forEachIndexed { i, part ->
+        if (i > 0) append(";")
+        val lead = CITATION_PREFIX.find(part)?.value.orEmpty()
+        val body = part.substring(lead.length).trimEnd()
+        val tail = part.substring(lead.length + body.length)
+        val reference = body.takeIf { it.isNotBlank() }?.let(links.resolve)
+        append(lead)
+        if (reference != null) {
+            withLink(androidx.compose.ui.text.LinkAnnotation.Clickable("ccc_bible_ref", links.styles) { links.open(reference) }) { append(body) }
+        } else append(body)
+        append(tail)
+    }
+}
+
+/** The citation links of this reader, or null when nothing can open the Bible. */
+@Composable
+private fun rememberCitationLinks(onOpenBible: ((bookId: String, chapter: Int, verse: Int?) -> Unit)?): CitationLinks? {
+    if (onOpenBible == null) return null
+    val accent = LocalAppDesign.current.palette.accent
+    val parser = remember { com.example.data.liturgy.BibleReferenceQuery(com.example.data.repository.BibleData.catholicCanonBooks) }
+    val open by rememberUpdatedState(onOpenBible)
+    return remember(parser, accent) {
+        CitationLinks(
+            resolve = { parser.parse(it) },
+            // The link ink of CATHOLIC1.md §2.2 (gold on light, 5.5:1), underlined so it is not colour alone.
+            styles = androidx.compose.ui.text.TextLinkStyles(
+                SpanStyle(color = accent, textDecoration = androidx.compose.ui.text.style.TextDecoration.Underline)
+            ),
+            open = { ref -> open(ref.bookId, ref.chapter, ref.verseStart) }
+        )
+    }
 }
 
 /** Lower-case, accent-free form used to match query words against text. */
@@ -854,8 +914,9 @@ private fun CatRowShell(
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (leadingIcon != null) {
-                Icon(leadingIcon, null, tint = p.textPrimary, modifier = Modifier.size(22.dp))
-                Spacer(Modifier.width(16.dp))
+                // CATHOLIC1.md §5.3: the row's glyph in a 48 dp sunken well.
+                AppIconWell(leadingIcon)
+                Spacer(Modifier.width(14.dp))
             } else if (leading != null && !stackLeading) {
                 Box(Modifier.width(leadingWidth), contentAlignment = Alignment.CenterStart) { leading() }
             }
@@ -877,7 +938,7 @@ private fun CatRowShell(
         }
         if (divider) {
             val inset = 18.dp + indent + when {
-                leadingIcon != null -> 38.dp
+                leadingIcon != null -> 62.dp
                 leading != null && !stackLeading -> leadingWidth
                 else -> 0.dp
             }
@@ -942,7 +1003,7 @@ private fun catGroupPosition(index: Int, count: Int): GroupPosition = when {
     else -> GroupPosition.Middle
 }
 
-/** The search capsule. Same glass as the kit's, with the Catechism's tags and spoken names. */
+/** The common search field ([AppSearchBar]) with the Catechism's tags and a spoken, localized clear button. */
 @Composable
 private fun CatSearchField(
     value: String,
@@ -952,64 +1013,17 @@ private fun CatSearchField(
     fieldTag: String,
     modifier: Modifier = Modifier
 ) {
-    val design = LocalAppDesign.current
-    val p = design.palette
-    val styles = LocalAppTextStyles.current
     val focus = LocalFocusManager.current
-    val shape = RoundedCornerShape(percent = 50)
-    Row(
-        modifier
-            .fillMaxWidth()
-            .padding(horizontal = design.spacing.gutter)
-            .heightIn(min = 48.dp)
-            .lumenGlass(shape, lifted = false)
-            .semantics { contentDescription = placeholder }
-            .padding(start = 16.dp, end = 4.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(Icons.Outlined.Search, null, tint = p.textSecondary, modifier = Modifier.size(20.dp))
-        Spacer(Modifier.width(10.dp))
-        Box(Modifier.weight(1f)) {
-            if (value.isEmpty()) {
-                Text(
-                    placeholder,
-                    style = styles.body,
-                    color = p.textSecondary,
-                    maxLines = com.example.ui.design.appMaxLines(1),
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            BasicTextField(
-                value = value,
-                onValueChange = onValueChange,
-                singleLine = true,
-                textStyle = styles.body.copy(color = p.textPrimary),
-                cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
-                modifier = Modifier.fillMaxWidth().testTag(fieldTag)
-            )
-        }
-        if (value.isNotEmpty()) {
-            Box(
-                Modifier
-                    .size(48.dp)
-                    .clickable(
-                        interactionSource = remember { MutableInteractionSource() },
-                        indication = null,
-                        role = Role.Button,
-                        onClickLabel = clearLabel
-                    ) { onValueChange("") }
-                    .semantics { contentDescription = clearLabel }
-                    .testTag("search_clear_button"),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(Icons.Filled.Cancel, null, tint = p.inkQuiet, modifier = Modifier.size(18.dp))
-            }
-        } else {
-            Spacer(Modifier.width(12.dp))
-        }
-    }
+    com.example.ui.design.AppSearchBar(
+        value = value,
+        onValueChange = onValueChange,
+        placeholder = placeholder,
+        modifier = modifier,
+        onSubmit = { focus.clearFocus() },
+        tag = fieldTag,
+        clearLabel = clearLabel,
+        clearTag = "search_clear_button"
+    )
 }
 
 // ----------------------------------------------------------------- index
@@ -1105,7 +1119,7 @@ private fun CccIndexPage(
                         "Search a topic or number",
                         "Pesquisar tema ou número"
                     ),
-                    clearLabel = lang.pick("Limpiar", "Clear", "Limpar"),
+                    clearLabel = lang.pick("Borrar", "Clear", "Limpar"),
                     fieldTag = "ccc_search_input"
                 )
             }
@@ -1243,6 +1257,8 @@ private fun CccIndexPage(
                             CatRow(
                                 title = node.title.get(lang),
                                 subtitle = if (label != null) "$label · $range" else range,
+                                leading = { NumeralWell(PartNumerals.getOrElse(part) { "" }) },
+                                leadingWidth = 62.dp,
                                 minHeight = 64.dp,
                                 divider = part < structure.nodes.lastIndex,
                                 trailing = if (lastPart == part) ({
@@ -1462,21 +1478,19 @@ private fun ContinueCard(
     val p = design.palette
     val part = CccStructure.sectionFor(number)?.part ?: 0
     val progress = (number - section.firstNumber + 1f) / section.paragraphCount.coerceAtLeast(1)
-    AppGlassSurface(
-        Modifier
-            .padding(horizontal = design.spacing.gutter)
-            .fillMaxWidth()
-            .testTag("catechism_continue"),
+    // The index's one featured card (CATHOLIC1.md §5.3).
+    AppCard(
+        modifier = Modifier.padding(horizontal = design.spacing.gutter).testTag("catechism_continue"),
         onClick = onClick,
-        contentPadding = PaddingValues(design.spacing.cardPadding)
+        featured = true
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Outlined.MenuBook, null, tint = p.textPrimary, modifier = Modifier.size(24.dp))
+            AppIconWell(Icons.Outlined.MenuBook, tint = p.accent)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(
-                    lang.pick("Continuar leyendo", "Continue reading", "Continuar a ler"),
-                    style = styles.caption,
+                    lang.pick("Continuar la lectura", "Continue reading", "Continuar a leitura"),
+                    style = styles.footnote,
                     color = p.textSecondary
                 )
                 Spacer(Modifier.height(2.dp))
@@ -1488,11 +1502,27 @@ private fun ContinueCard(
                     color = p.textSecondary
                 )
                 Spacer(Modifier.height(12.dp))
-                AppProgressBar(progress, height = 3.dp)
+                AppProgressBar(progress, color = p.accent, height = 3.dp)
             }
             Spacer(Modifier.width(12.dp))
             AppChevron()
         }
+    }
+}
+
+/** The Prologue and the four Parts, as the printed book numbers them. */
+private val PartNumerals = listOf("P", "I", "II", "III", "IV")
+
+/** A 48 dp sunken well holding a part's numeral, the same well as the rows' icons (§5.3). */
+@Composable
+private fun NumeralWell(numeral: String) {
+    val design = LocalAppDesign.current
+    val p = design.palette
+    Box(
+        Modifier.size(48.dp).background(p.sunken, RoundedCornerShape(16.dp)).clearAndSetSemantics { },
+        contentAlignment = Alignment.Center
+    ) {
+        Text(numeral, style = LocalAppTextStyles.current.headline, color = if (design.isDark) p.textPrimary else p.brand)
     }
 }
 
@@ -1779,7 +1809,8 @@ private fun CccReaderPage(
     focus: Int?,
     onOpenSection: (CatechismOutlineSection, Int?) -> Unit,
     onOpenPart: (part: Int, path: List<String>) -> Unit,
-    onIndex: () -> Unit
+    onIndex: () -> Unit,
+    onOpenBible: ((bookId: String, chapter: Int, verse: Int?) -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -1798,11 +1829,16 @@ private fun CccReaderPage(
     AppInlineTitle(sectionTitle)
 
     val listState = rememberLazyListState()
+    val jumpDispatcher = remember { NestedScrollDispatcher() }
+    val noJumpScroll = remember { object : NestedScrollConnection {} }
     var ready by remember(section.firstNumber, focus) { mutableStateOf(focus == null) }
     LaunchedEffect(section.firstNumber, focus) {
         if (focus != null && focus in section.numbers) {
             listState.scrollToItem(focus - section.firstNumber + 1)
-            listState.scrollBy(-with(density) { 24.dp.toPx() })
+            // Clear the compact bar and the pinned place line above the text.
+            listState.scrollBy(-with(density) { (insets.calculateTopPadding() + 72.dp).toPx() })
+            // A jump is not a drag: tell the scaffold the banner is gone so its compact bar shows.
+            jumpDispatcher.dispatchPostScroll(consumed = Offset(0f, -1_000_000f), available = Offset.Zero, source = NestedScrollSource.UserInput)
         }
         ready = true
     }
@@ -1854,8 +1890,7 @@ private fun CccReaderPage(
         derivedStateOf { listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 300 }
     }
 
-    Box(Modifier.fillMaxSize()) {
-      Column(Modifier.fillMaxSize().padding(top = topInset)) {
+    val breadcrumb: @Composable () -> Unit = {
         CccBreadcrumb(
             path = path,
             lang = lang,
@@ -1864,6 +1899,55 @@ private fun CccReaderPage(
                 onOpenPart(part, path.map { it.id })
             }
         )
+    }
+    // Under the common banner the place in the book reads with the title; once the banner has
+    // scrolled away it pins under the compact bar, on the canvas, with the reading line.
+    val pinned by remember { derivedStateOf { listState.firstVisibleItemIndex > 0 } }
+    val sheetWidth = readingSheetWidth()
+
+    Box(Modifier.fillMaxSize().nestedScroll(noJumpScroll, jumpDispatcher)) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize().testTag("catechism_reader_scroll").graphicsLayer { alpha = if (ready) 1f else 0f },
+            contentPadding = PaddingValues(top = 0.dp, bottom = dockInset + 104.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            item(key = "paragraph_range_title") {
+                ReaderHeader(
+                    lang = lang,
+                    section = section,
+                    book = book,
+                    treeLabel = if (fromTree) structure.nodeForRange(section.firstNumber, section.lastNumber)
+                        ?.let { CatechismLabels.label(it, lang) } else null,
+                    breadcrumb = breadcrumb,
+                    hasBreadcrumb = path.isNotEmpty(),
+                    onOpenBible = onOpenBible
+                )
+            }
+            items(count, key = { "paragraph_${section.firstNumber + it}" }) { offset ->
+                val number = section.firstNumber + offset
+                ParagraphBlock(
+                    repository = repository,
+                    lang = lang,
+                    number = number,
+                    focused = focus == number,
+                    position = catGroupPosition(offset, count),
+                    sheetWidth = sheetWidth,
+                    onOpenBible = onOpenBible
+                )
+            }
+            item(key = "paragraph_navigation") {
+                ReaderFooter(
+                    lang = lang,
+                    previous = previous,
+                    next = next,
+                    onOpenSection = { onOpenSection(it, null) },
+                    onIndex = onIndex
+                )
+            }
+        }
+      Column(Modifier.fillMaxWidth().padding(top = topInset).then(if (pinned) Modifier.background(p.canvas) else Modifier)) {
+        if (pinned) breadcrumb()
         // The reading line, under the breadcrumb, once the page has scrolled.
         Box(
             Modifier
@@ -1885,59 +1969,24 @@ private fun CccReaderPage(
                     .testTag("catechism_chapter_progress")
             )
         }
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxWidth().weight(1f).testTag("catechism_reader_scroll").graphicsLayer { alpha = if (ready) 1f else 0f },
-            contentPadding = PaddingValues(top = 0.dp, bottom = dockInset + 104.dp)
-        ) {
-            item(key = "paragraph_range_title") {
-                ReaderHeader(
-                    lang = lang,
-                    section = section,
-                    book = book,
-                    treeLabel = if (fromTree) structure.nodeForRange(section.firstNumber, section.lastNumber)
-                        ?.let { CatechismLabels.label(it, lang) } else null
-                )
-            }
-            items(count, key = { "paragraph_${section.firstNumber + it}" }) { offset ->
-                val number = section.firstNumber + offset
-                ParagraphBlock(
-                    repository = repository,
-                    lang = lang,
-                    number = number,
-                    focused = focus == number
-                )
-            }
-            item(key = "paragraph_navigation") {
-                ReaderFooter(
-                    lang = lang,
-                    previous = previous,
-                    next = next,
-                    onOpenSection = { onOpenSection(it, null) },
-                    onIndex = onIndex
-                )
-            }
-        }
       }
 
-        AppActionBar(
-            Modifier
-                .align(Alignment.BottomCenter)
-                .padding(bottom = dockInset + 12.dp)
-        ) {
-            AppActionBarItem(
-                icon = Icons.AutoMirrored.Outlined.FormatListBulleted,
-                contentDescription = lang.pick("Contenido", "Contents", "Conteúdo"),
-                onClick = { sheet = 1 },
-                tag = "catechism_contents_button"
-            )
-            AppActionBarItem(
-                icon = Icons.Outlined.TextFields,
-                contentDescription = lang.pick("Tamaño del texto", "Text size", "Tamanho do texto"),
-                onClick = { sheet = 2 },
-                tag = "catechism_appearance_button"
-            )
-        }
+        // The readers' common bar: Aa and the contents (the Catechism has no narration, so no Escuchar);
+        // its third slot stays free for «Marcar» (T-076).
+        com.example.ui.design.AppReadingBar(
+            textLabel = lang.pick("Tamaño del texto", "Text size", "Tamanho do texto"),
+            onText = { sheet = 2 },
+            modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp),
+            textTag = "catechism_appearance_button",
+            start = {
+                AppActionBarItem(
+                    icon = Icons.AutoMirrored.Outlined.FormatListBulleted,
+                    contentDescription = lang.pick("Contenido", "Contents", "Conteúdo"),
+                    onClick = { sheet = 1 },
+                    tag = "catechism_contents_button"
+                )
+            }
+        )
     }
 
     when (sheet) {
@@ -2025,14 +2074,17 @@ private fun CccBreadcrumb(
     }
 }
 
-/** The title block that scrolls with the text. */
+/** The title block that scrolls with the text: the common detail banner, the title in `title1` under it, then the place. */
 @Composable
 private fun ReaderHeader(
     lang: AppLanguage,
     section: CatechismOutlineSection,
     book: CccBookSection?,
     /** "Artículo 1", "Capítulo segundo"… when the range is a node of the tree; replaces the part line. */
-    treeLabel: String?
+    treeLabel: String?,
+    breadcrumb: @Composable () -> Unit,
+    hasBreadcrumb: Boolean = true,
+    onOpenBible: ((bookId: String, chapter: Int, verse: Int?) -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
@@ -2043,39 +2095,38 @@ private fun ReaderHeader(
         if (book != null && part != 0) append(" · ").append(book.title.get(lang))
     }
     val refsLabel = lang.pick("Referencias cruzadas", "Cross-references", "Referências cruzadas")
-    MeasureColumn {
-        Column(Modifier.padding(horizontal = design.spacing.gutter).padding(top = 8.dp, bottom = 32.dp)) {
-            Text(
-                crumb,
-                style = styles.eyebrow,
-                color = p.textSecondary
-            )
-            Spacer(Modifier.height(6.dp))
-            Text(
-                section.title.get(lang),
-                style = styles.title1,
-                color = p.textPrimary,
-                modifier = Modifier.semantics { heading() }
-            )
-            Spacer(Modifier.height(10.dp))
-            Text(
-                "§§ ${section.firstNumber}–${section.lastNumber} · " + section.paragraphCount.paragraphs(lang),
-                style = styles.footnote,
-                color = p.textSecondary
-            )
-            if (section.biblicalReferences.isNotBlank()) {
-                Spacer(Modifier.height(4.dp))
-                Box(Modifier.testTag("catechism_cross_references_${section.firstNumber}")) {
-                    Text(
-                        lang.pick("Escritura clave: ", "Key Scripture: ", "Escritura-chave: ") + section.biblicalReferences,
-                        style = styles.footnote,
-                        color = p.textSecondary,
-                        modifier = Modifier
-                            .semantics {
-                                contentDescription = "$refsLabel: ${section.biblicalReferences}"
+    Column(Modifier.fillMaxWidth()) {
+        // The breadcrumb under the title already names the place; the part line only stands in without one.
+        AppDetailHeader(title = section.title.get(lang), eyebrow = if (hasBreadcrumb) null else crumb, titleTag = "catechism_reader_title")
+        MeasureColumn {
+            breadcrumb()
+            Column(Modifier.padding(horizontal = design.spacing.gutter).padding(top = 2.dp, bottom = 20.dp)) {
+                Text(
+                    "§§ ${section.firstNumber}–${section.lastNumber} · " + section.paragraphCount.paragraphs(lang),
+                    style = styles.footnote,
+                    color = p.textSecondary
+                )
+                if (section.biblicalReferences.isNotBlank()) {
+                    Spacer(Modifier.height(4.dp))
+                    Box(Modifier.testTag("catechism_cross_references_${section.firstNumber}")) {
+                        val links = rememberCitationLinks(onOpenBible)
+                        val keyScripture = remember(section.biblicalReferences, lang, links) {
+                            buildAnnotatedString {
+                                append(lang.pick("Escritura clave: ", "Key Scripture: ", "Escritura-chave: "))
+                                appendCitation(section.biblicalReferences, links)
                             }
-                            .testTag("catechism_cross_references")
-                    )
+                        }
+                        Text(
+                            keyScripture,
+                            style = styles.footnote,
+                            color = p.textSecondary,
+                            modifier = Modifier
+                                .semantics {
+                                    contentDescription = "$refsLabel: ${section.biblicalReferences}"
+                                }
+                                .testTag("catechism_cross_references")
+                        )
+                    }
                 }
             }
         }
@@ -2092,7 +2143,10 @@ private fun ParagraphBlock(
     repository: CatholicDataRepository,
     lang: AppLanguage,
     number: Int,
-    focused: Boolean
+    focused: Boolean,
+    position: GroupPosition = GroupPosition.Single,
+    sheetWidth: Dp = Dp.Unspecified,
+    onOpenBible: ((bookId: String, chapter: Int, verse: Int?) -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
@@ -2110,19 +2164,28 @@ private fun ParagraphBlock(
     val numberStyle = SpanStyle(
         fontSize = styles.footnote.fontSize,
         fontWeight = FontWeight.SemiBold,
-        color = p.textSecondary,
+        color = p.accent,
         fontFeatureSettings = "tnum"
     )
     val citationStyle = SpanStyle(color = p.textSecondary)
-    val text = remember(clean, p.textSecondary, styles.footnote.fontSize) {
-        clean?.let { buildParagraphText(number, it, numberStyle, citationStyle) }
+    val links = rememberCitationLinks(onOpenBible)
+    val text = remember(clean, p.textSecondary, p.accent, styles.footnote.fontSize, links) {
+        clean?.let { buildParagraphText(number, it, numberStyle, citationStyle, links) }
     }
     val currentLabel = lang.pick(
         "Párrafo actual § $number",
         "Current paragraph § $number",
         "Parágrafo atual § $number"
     )
-    MeasureColumn {
+    // One opaque reading sheet across the section: each paragraph is a slice of it.
+    val first = position == GroupPosition.First || position == GroupPosition.Single
+    val last = position == GroupPosition.Last || position == GroupPosition.Single
+    Box(
+        Modifier
+            .widthIn(max = sheetWidth)
+            .groupedItem(position)
+            .padding(top = if (first) 12.dp else 0.dp, bottom = if (last) 12.dp else 0.dp)
+    ) {
         Box(
             Modifier
                 .fillMaxWidth()
@@ -2147,7 +2210,7 @@ private fun ParagraphBlock(
                 }
                 .semantics { if (focused) contentDescription = currentLabel }
                 .testTag("catechism_article_$number")
-                .padding(horizontal = design.spacing.gutter, vertical = 10.dp)
+                .padding(horizontal = SheetInset, vertical = 8.dp)
         ) {
             if (text != null) {
                 Text(text, style = styles.reading, color = p.textPrimary)
@@ -2488,7 +2551,7 @@ private fun CccCompendiumPage(
                         "Search the Compendium",
                         "Pesquisar no Compêndio"
                     ),
-                    clearLabel = lang.pick("Limpiar", "Clear", "Limpar"),
+                    clearLabel = lang.pick("Borrar", "Clear", "Limpar"),
                     fieldTag = "compendium_search_input"
                 )
                 Spacer(Modifier.height(10.dp))

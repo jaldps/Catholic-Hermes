@@ -89,7 +89,9 @@ enum class AppIconSlot {
     STUDY_DOCTRINE,
     SCRIPTURE_STUDY,
     LICENSES,
-    BIBLE_VERSIONS
+    BIBLE_VERSIONS,
+    /** The Mass: a chalice of the family's own (§6), never a calendar. */
+    MASS
 }
 
 /** The same icon in outlined and filled cuts; the dock chooses the cut by selection. */
@@ -126,5 +128,6 @@ object AppIcons {
         AppIconSlot.SCRIPTURE_STUDY -> Icons.Outlined.AutoStories to Icons.Filled.AutoStories
         AppIconSlot.LICENSES -> Icons.Outlined.Description to Icons.Filled.Description
         AppIconSlot.BIBLE_VERSIONS -> Icons.Outlined.LibraryBooks to Icons.Filled.LibraryBooks
+        AppIconSlot.MASS -> DevotionalGlyphs.chaliceOutlined to DevotionalGlyphs.chaliceFilled
     }
 }

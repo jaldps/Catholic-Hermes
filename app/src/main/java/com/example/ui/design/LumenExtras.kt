@@ -517,7 +517,11 @@ fun AppSearchBar(
     onSubmit: ((String) -> Unit)? = null,
     tag: String? = null,
     /** Takes the keyboard focus when the bar first appears (the global search opens ready to type). */
-    autoFocus: Boolean = false
+    autoFocus: Boolean = false,
+    /** Spoken name of the clear button, in the reader's language (ES «Borrar», EN «Clear», PT «Limpar»). */
+    clearLabel: String = "Clear",
+    /** Test tag of the clear button. */
+    clearTag: String? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -550,7 +554,7 @@ fun AppSearchBar(
             val clearSource = remember { MutableInteractionSource() }
             Box(
                 Modifier.size(48.dp).clickable(clearSource, appFocusRing(clearSource, androidx.compose.foundation.shape.CircleShape), role = Role.Button) { onValueChange("") }
-                    .semantics { contentDescription = "Clear" },
+                    .semantics { contentDescription = clearLabel }.tag(clearTag),
                 contentAlignment = Alignment.Center
             ) { Icon(Icons.Filled.Cancel, null, tint = p.inkQuiet, modifier = Modifier.size(18.dp)) }
         } else Spacer(Modifier.width(10.dp))

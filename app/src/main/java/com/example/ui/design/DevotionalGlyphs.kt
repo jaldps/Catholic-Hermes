@@ -179,6 +179,41 @@ internal object DevotionalGlyphs {
             else path(stroke = ink, strokeLineWidth = 1.75f, strokeLineJoin = StrokeJoin.Round, pathBuilder = figure)
         }.build()
 
+    /**
+     * A chalice for the Mass: a round cup, a knop on the stem and a wide foot, on the 24-unit grid with
+     * the 1.75 stroke of the family. No host, no text: it must read at 24 dp. The filled cut fills cup and foot.
+     */
+    private fun chalice(filled: Boolean): ImageVector =
+        ImageVector.Builder(if (filled) "chalice.filled" else "chalice.outlined", 24.dp, 24.dp, 24f, 24f).apply {
+            val ink = SolidColor(Color.Black)
+            val cup: PathBuilder.() -> Unit = {
+                moveTo(5.5f, 3.5f); lineTo(18.5f, 3.5f)
+                curveTo(18.5f, 8.6f, 15.6f, 11.6f, 12f, 11.6f)
+                curveTo(8.4f, 11.6f, 5.5f, 8.6f, 5.5f, 3.5f)
+                close()
+            }
+            val foot: PathBuilder.() -> Unit = {
+                moveTo(7f, 20.5f)
+                curveTo(7f, 18.4f, 9.4f, 17.2f, 12f, 17.2f)
+                curveTo(14.6f, 17.2f, 17f, 18.4f, 17f, 20.5f)
+                close()
+            }
+            if (filled) {
+                path(fill = ink, pathBuilder = cup)
+                path(fill = ink, pathBuilder = foot)
+            } else {
+                path(stroke = ink, strokeLineWidth = 1.75f, strokeLineJoin = StrokeJoin.Round, strokeLineCap = StrokeCap.Round, pathBuilder = cup)
+                path(stroke = ink, strokeLineWidth = 1.75f, strokeLineJoin = StrokeJoin.Round, strokeLineCap = StrokeCap.Round, pathBuilder = foot)
+            }
+            // The stem with its knop.
+            path(stroke = ink, strokeLineWidth = 1.75f, strokeLineCap = StrokeCap.Round) {
+                moveTo(12f, 11.6f); lineTo(12f, 17.2f)
+            }
+            path(fill = ink) { circle(12f, 14.2f, if (filled) 1.55f else 1.35f) }
+        }.build()
+
+    val chaliceOutlined by lazy { chalice(false) }
+    val chaliceFilled by lazy { chalice(true) }
     val foldedHandsOutlined by lazy { foldedHands(false) }
     val foldedHandsFilled by lazy { foldedHands(true) }
     val haloOutlined by lazy { halo(false) }

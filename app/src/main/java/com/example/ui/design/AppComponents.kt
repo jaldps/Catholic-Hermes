@@ -19,6 +19,9 @@ import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.traversalIndex
@@ -899,4 +902,102 @@ fun AppGuidedPrayerCard(
     if (appHasCompactHeight()) CompactGuidedPrayerCard(title, onClick, modifier, assetPath, meta, tag)
     else AppImageCard(title = title, onClick = onClick, modifier = modifier, assetPath = assetPath,
         meta = meta, aspectRatio = aspectRatio, tag = tag)
+}
+
+// ------------------------------------------------------------------ reading bar
+
+/**
+ * The readers' one bottom bar (CATHOLIC1.md §7 «Lectores»): an opaque pill with **Escuchar** as the
+ * view's one gold action, **Aa** for size and face, and a [third] slot kept for «Marcar» (T-076).
+ * [start], [center] and [end] carry a reader's own controls (previous · chapter · next, or contents).
+ * Behind it, the canvas veils the text from 24 dp above the bar down to the screen's edge, so no line
+ * shows through the gesture area. At large text or under 320 dp the [center] takes its own line.
+ * Pass [onListen] only where narration exists.
+ */
+@Composable
+fun AppReadingBar(
+    textLabel: String,
+    onText: () -> Unit,
+    modifier: Modifier = Modifier,
+    textTag: String? = null,
+    onListen: (() -> Unit)? = null,
+    listening: Boolean = false,
+    listenLabel: String = "",
+    pauseLabel: String = "",
+    listenTag: String? = null,
+    start: (@Composable RowScope.() -> Unit)? = null,
+    center: (@Composable RowScope.() -> Unit)? = null,
+    end: (@Composable RowScope.() -> Unit)? = null,
+    third: (@Composable RowScope.() -> Unit)? = null
+) {
+    val design = LocalAppDesign.current
+    val p = design.palette
+    val styles = com.example.ui.theme.LocalAppTextStyles.current
+    val veil = androidx.compose.ui.Modifier.drawBehind {
+        val fade = 24.dp.toPx()
+        drawRect(
+            androidx.compose.ui.graphics.Brush.verticalGradient(
+                listOf(androidx.compose.ui.graphics.Color.Transparent, p.canvas), startY = -fade, endY = 0f),
+            topLeft = androidx.compose.ui.geometry.Offset(0f, -fade),
+            size = androidx.compose.ui.geometry.Size(size.width, fade)
+        )
+        drawRect(p.canvas)
+    }
+    Box(veil.then(modifier).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
+        BoxWithConstraints(Modifier.padding(horizontal = design.spacing.gutter).widthIn(max = 560.dp).fillMaxWidth()) {
+            val stacked = center != null && (maxWidth < 320.dp ||
+                styles.subhead.fontSize.value * androidx.compose.ui.platform.LocalDensity.current.fontScale > 22f)
+            val shape = if (stacked) androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
+                else androidx.compose.foundation.shape.RoundedCornerShape(percent = 50)
+            val surface = Modifier.fillMaxWidth()
+                .softShadow(shape, p.shadow, blur = 16.dp, offsetY = 4.dp)
+                .appContentSurface(shape)
+                .padding(horizontal = 6.dp)
+            val actions: @Composable RowScope.() -> Unit = {
+                if (onListen != null) {
+                    Box(
+                        Modifier.size(48.dp)
+                            .lumenPress(onListen, 0.9f, shape = androidx.compose.foundation.shape.CircleShape)
+                            .semantics { contentDescription = if (listening) pauseLabel else listenLabel }
+                            .then(if (listenTag != null) Modifier.testTag(listenTag) else Modifier),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Box(Modifier.size(44.dp).background(p.action, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
+                            androidx.compose.material3.Icon(
+                                if (listening) androidx.compose.material.icons.Icons.Filled.Pause else androidx.compose.material.icons.Icons.Filled.PlayArrow,
+                                null, tint = p.onAction, modifier = Modifier.size(24.dp)
+                            )
+                        }
+                    }
+                }
+                Box(
+                    Modifier.size(48.dp)
+                        .lumenPress(onText, 0.9f, shape = androidx.compose.foundation.shape.CircleShape)
+                        .semantics { contentDescription = textLabel }
+                        .then(if (textTag != null) Modifier.testTag(textTag) else Modifier),
+                    contentAlignment = Alignment.Center
+                ) {
+                    androidx.compose.material3.Text("Aa", style = styles.headline.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium), color = p.textPrimary)
+                }
+                third?.invoke(this)
+            }
+            if (stacked) {
+                androidx.compose.foundation.layout.Column(surface.padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) { center?.invoke(this) }
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
+                        start?.invoke(this)
+                        actions()
+                        end?.invoke(this)
+                    }
+                }
+            } else {
+                Row(surface.height(64.dp), verticalAlignment = Alignment.CenterVertically) {
+                    start?.invoke(this)
+                    if (center != null) center() else androidx.compose.foundation.layout.Spacer(Modifier.weight(1f))
+                    actions()
+                    end?.invoke(this)
+                }
+            }
+        }
+    }
 }
