@@ -319,12 +319,13 @@ private fun SaintDetail(
             }
         }
         if (imagePath != null) item(key = "content_image") {
-            AppCard(card.testTag("saint_content_image_card")) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = gutter).clip(design.shapes.card).testTag("saint_content_image_card")) {
                 AsyncImage(
                     model = "file:///android_asset/$imagePath",
                     contentDescription = tr("Imagen de ", "Image of ", "Imagem de ") + celebration.title.get(language),
                     contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                    modifier = Modifier.fillMaxWidth().aspectRatio(4f / 5f).clip(design.shapes.card)
+                    alignment = androidx.compose.ui.Alignment.TopCenter,
+                    modifier = Modifier.fillMaxWidth().aspectRatio(4f / 5f)
                 )
                 if (credit != null) {
                     Spacer(Modifier.height(6.dp))
