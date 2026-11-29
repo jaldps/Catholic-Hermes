@@ -151,6 +151,7 @@ import com.example.ui.design.AppSecondaryButton
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppDivider
+import com.example.ui.design.statusBarHeight
 import com.example.ui.design.DevotionalBackdrop
 import com.example.ui.design.LiquidGlassDevotionTrack
 import androidx.compose.ui.layout.onGloballyPositioned
@@ -1274,6 +1275,7 @@ fun RosaryScreen(
     val readingAnchor = rememberSaveable(prayerKey, key = "rosary_text_anchor", saver = RosaryTextAnchor.Saver) { RosaryTextAnchor() }
     var prayerStartPx by remember { mutableStateOf(0) }
     var previousContent by remember { mutableStateOf<String?>(null) }
+    val compactBarPx = with(LocalDensity.current) { (statusBarHeight() + 52.dp + 8.dp).roundToPx() }
     LaunchedEffect(prayerKey) {
         val content = "$selectedTab/$contentKey"
         if (!portrait || previousContent != content) {
@@ -1281,7 +1283,7 @@ fun RosaryScreen(
         } else if (prayerStartPx > 0 && contentScroll.value > prayerStartPx) {
             // Once the reader has reached the prayer, do not send them back
             // through the banner and painting on every bead.
-            contentScroll.scrollTo(prayerStartPx.coerceAtMost(contentScroll.maxValue))
+            contentScroll.scrollTo((prayerStartPx - compactBarPx).coerceIn(0, contentScroll.maxValue))
         }
         previousContent = content
     }
