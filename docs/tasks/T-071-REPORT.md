@@ -72,6 +72,12 @@ Base del crítico: a472385b. Se leyó T-071-REVIEW y T-071-CRITICA-1 y se incorp
 - Capturas dirigidas de revisión 2: T071RosaryShotsTest y T071ChapletShotsTest al 100 % (2m 6s) y 130 % (59s); Rosario a 320 dp / 130 % repetido correctamente (1m 51s), último paso (40s), Orar con viewport alto para mostrar Básicas (42s). Todas estas ejecuciones finalizaron con código 0. En la primera pasada a 320 dp, el toque sintético de cambio de pestaña no seleccionó Coronilla; se sustituyó por la acción semántica del segmento y se añadió la aserción de selección, descartando las imágenes erróneas.
 - 58 PNG inspeccionados y reducidos al 60 % en `docs/tasks/T-071-shots/revision-2/`: Rosario y Coronilla (40; cabecera, lectura, crédito, último paso; 411×891 y 320×740 dp), otras coronillas (16; cabecera, lectura, crédito y catálogo), Orar (2; 411×1100 dp, 100 %, cruz y manos del dock diferenciadas). Se ve H2 resuelto al cambiar a Coronilla; título compacto de Siete Dolores correcto aunque el espacio compartido lo elide, y a 320 dp Coronilla se abrevia a «Coro…». Créditos completos al desplazar, incluso a 320 dp. Último paso 85/85 con Siguiente desactivado, probado también semánticamente. A 320 dp el selector es desplazable y el triángulo de Otras queda fuera del primer encuadre; los controles inferiores caben y la lectura requiere scroll. No se ha comprobado TalkBack real ni gestos en teléfono; revisión independiente pendiente.
 
+## 4 · Lector de oración
+
+- Vertical: banner de detalle común, título fuera de la pintura; oración y respuesta en AppCard opaca con selección de texto, estilo reading y appReadingMeasure (muestra real de 66 caracteres). Rúbricas en accent y resaltado de narración en sunken. Se mantiene el contenido, las notas y detalles de oración y el horizontal existente.
+- AppReadingBar de T-074: Compartir conserva su acción y etiqueta; Escuchar es el único relleno dorado; Aa usa la hoja persistente común. Se mantiene el dock para conservar el recorrido de navegación probado por RetainedNavigationTest; la barra de lectura se sitúa por encima. Slot third libre para T-076, sin marcador simulado.
+- :app:assembleDebug correcto (7m 31s, 39 tareas: 5 ejecutadas y 34 actualizadas). Capturas pendientes de revisión.
+
 ## Pendientes de entrega
 
-- Lector de oración, día de novena y Noche: pendientes de compilar, capturar y publicar. Marcadores reales sujetos a T-076.
+- Lector de oración: compilado; capturas y entrega pendientes. Día de novena y Noche: pendientes de compilar, capturar y publicar. Marcadores reales sujetos a T-076.

@@ -8,6 +8,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -152,6 +153,7 @@ import com.example.ui.design.AppMenuItem
 import com.example.ui.design.AppPrimaryCapsule
 import com.example.ui.design.AppProgressBar
 import com.example.ui.design.AppReadingSettingsSheet
+import com.example.ui.design.AppReadingBar
 import com.example.ui.design.AppRemoteImage
 import com.example.ui.design.AppRoundPlayButton
 import com.example.ui.design.AppSearchBar
@@ -163,6 +165,8 @@ import com.example.ui.design.GroupPosition
 import com.example.ui.design.LocalPreferencesStore
 import com.example.ui.design.ReadingSheetLabels
 import com.example.ui.design.appDockInset
+import com.example.ui.design.appReadingMeasure
+import com.example.ui.design.appWindowSize
 import com.example.ui.design.appScreenInsets
 import com.example.ui.design.groupedItem
 import com.example.ui.design.lumenGlass
@@ -1255,37 +1259,48 @@ internal fun PrayerDetailView(
         prayer.latinTitle?.takeIf { it.isNotBlank() && !it.equals(title, ignoreCase = true) },
         prayer.category.title.get(currentLanguage)
     ).joinToString(" · ")
+    val window = appWindowSize()
+    val portrait = window.height >= window.width
+    val dockInset = appDockInset()
 
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
         Modifier
             .fillMaxSize()
             .testTag("prayer_detail_${prayer.id}"),
-        contentPadding = PaddingValues(bottom = bottomPadding)
+        contentPadding = PaddingValues(bottom = if (portrait) dockInset + 104.dp else bottomPadding),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
         item(key = "header") {
             AppDetailHeader(
                 title = title,
-                assetPath = rememberFirstAsset(prayerArt(prayer), ArtLily),
+                assetPath = if (portrait) null else rememberFirstAsset(prayerArt(prayer), ArtLily),
                 meta = meta,
                 imageHeight = 300.dp,
                 titleTag = "prayer_detail_title"
             )
         }
         item(key = "text") {
-            Column(
+            val body: @Composable () -> Unit = {
+                PrayerReadingText(leader, highlighted = currentlySpeaking == leader, measured = portrait)
+                if (response != null) {
+                    Spacer(Modifier.height(if (portrait) design.spacing.cardGap else 16.dp))
+                    PrayerReadingText(response, highlighted = currentlySpeaking == response, measured = portrait)
+                }
+            }
+            if (portrait) AppCard(Modifier.padding(horizontal = design.spacing.gutter)
+                .widthIn(max = appReadingMeasure(currentLanguage) + design.spacing.cardPadding * 2)) {
+                SelectionContainer { Column { body() } }
+            } else Column(
                 Modifier
                     .fillMaxWidth()
                     .padding(horizontal = design.spacing.gutter)
                     .padding(top = 2.dp)
             ) {
-                PrayerReadingText(leader, highlighted = currentlySpeaking == leader)
-                if (response != null) {
-                    Spacer(Modifier.height(16.dp))
-                    PrayerReadingText(response, highlighted = currentlySpeaking == response)
-                }
+                body()
             }
         }
-        item(key = "actions") {
+        if (!portrait) item(key = "actions") {
             Box(Modifier.fillMaxWidth().padding(top = 32.dp), contentAlignment = Alignment.Center) {
                 AppActionBar(Modifier.widthIn(min = 220.dp)) {
                     AppActionBarItem(
@@ -1329,6 +1344,25 @@ internal fun PrayerDetailView(
                 }
             }
         }
+    }
+    if (portrait) AppReadingBar(
+        textLabel = currentLanguage.pick("Aa, tamaño y fuente del texto", "Aa, text size and font", "Aa, tamanho e fonte do texto"),
+        onText = { showReading = true },
+        textTag = "prayer_text_settings",
+        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp),
+        onListen = if (speaking) onStopAudio else onPlayAudio,
+        listening = speaking,
+        listenLabel = currentLanguage.pick("Escuchar", "Listen", "Ouvir"),
+        pauseLabel = currentLanguage.pick("Detener", "Stop", "Parar"),
+        listenTag = "play_prayer_audio_${prayer.id}",
+        start = {
+            AppActionBarItem(Icons.Outlined.IosShare,
+                currentLanguage.pick("Compartir", "Share", "Compartilhar"),
+                onClick = { sharePrayerText(context, title, listOfNotNull(leader, response).joinToString("\n\n")) },
+                tag = "share_prayer_${prayer.id}")
+        }
+        // third stays free for the real bookmark in T-076.
+    )
     }
 
     if (showReading) PrayerReadingSheet(currentLanguage) { showReading = false }
@@ -2909,20 +2943,23 @@ private fun DayStrip(
 
 /** Prayer text in the reader font; a soft glass wash while it is being read aloud. */
 @Composable
-internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Modifier = Modifier) {
+internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Modifier = Modifier, measured: Boolean = false) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val p = design.palette
-    val wash by animateColorAsState(if (highlighted) p.glassStrong else Color.Transparent, tween(300), label = "wash")
+    val wash by animateColorAsState(if (highlighted) {
+        if (measured) p.sunken else p.glassStrong
+    } else Color.Transparent, tween(300), label = "wash")
     Text(
-        text = withLiturgicalSigla(text, prayerQuietSigil()),
+        text = withLiturgicalSigla(text, if (measured) rubricSigil() else prayerQuietSigil()),
         style = styles.reading,
         color = p.textPrimary,
         modifier = modifier
+            .then(if (measured) Modifier.widthIn(max = appReadingMeasure()) else Modifier)
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))
             .background(wash)
-            .widthIn(max = design.spacing.readingMaxWidth)
+            .then(if (!measured) Modifier.widthIn(max = design.spacing.readingMaxWidth) else Modifier)
     )
 }
 
