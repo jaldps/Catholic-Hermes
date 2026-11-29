@@ -33,7 +33,9 @@ internal class BeginnerJourneyStore(context: Context) {
     val profile get() = prefs.getInt("profile", 0).takeIf { it in 0..2 } ?: 0
     val minutes get() = prefs.getInt("minutes", 5).takeIf { it in listOf(2, 5, 10) } ?: 5
     val step get() = prefs.getInt("step", 0).coerceIn(0, 6)
-    fun choice() = JourneyChoice(welcomed, profile, minutes, step >= 6)
+    val completed get() = prefs.getBoolean("completed", false)
+    fun choice() = JourneyChoice(welcomed, profile, minutes, completed)
+    fun complete() { prefs.edit().putBoolean("completed", true).apply() }
     /**
      * Saves the profile and time. The first-steps page starts at the profile's own step (returning 4, practicing 6) when the
      * answer is new or the profile changes; choosing only another time keeps the step already reached.
@@ -253,7 +255,7 @@ fun BeginnerJourneyScreen(currentLanguage: AppLanguage, onOpenBible: () -> Unit,
                 AppPrimaryCapsule(label = when(selected) { 0, 2 -> l.journey("Abrir el Evangelio", "Open the Gospel", "Abrir o Evangelho"); 1, 6 -> l.journey("Rezar", "Pray", "Rezar"); else -> l.journey("Encontrar una parroquia", "Find a parish", "Encontrar uma paróquia") }, onClick = when(selected) { 0,2 -> onOpenBible; 1,6 -> onOpenPrayer; else -> onOpenParishes }, tag = "journey_action")
                 if (selected < titles.lastIndex) {
                     Spacer(Modifier.height(8.dp))
-                    AppSecondaryCapsule(l.journey("Paso siguiente", "Next step", "Próximo passo"), onClick = { selected++; store.advance(selected) }, fillWidth = true, tag = "journey_next")
+                    AppSecondaryCapsule(l.journey("Paso siguiente", "Next step", "Próximo passo"), onClick = { selected++; store.advance(selected); if (selected == titles.lastIndex) store.complete() }, fillWidth = true, tag = "journey_next")
                 }
                 Spacer(Modifier.height(14.dp))
                 Text(l.journey("Guía editorial · Fuentes: ", "Editorial guide · Sources: ", "Guia editorial · Fontes: ") + sources[selected], style = styles.footnote, color = p.textSecondary)
