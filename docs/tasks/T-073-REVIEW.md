@@ -19,7 +19,7 @@ Para no frenar T-071, estos los corrige el coordinador:
 | **H1** | El banner reclamaba la barra de estado antes de medirse; un banner precargado fuera de pantalla hacía parpadear el velo y los iconos | El estado empieza sin medir; solo cuentan las reclamaciones ya medidas |
 | **M1** | «Raíz sin flecha» decidía también el tamaño del título | Se separa «mostrar logo» del estilo del título |
 | **M2** | La medalla de Día/Noche se cacheaba con la misma clave | Recursos `ill_x_night` explícitos, sin un contexto por ilustración |
-| **M5** | Faltaban las licencias de Roboto y Cinzel | Se añaden: Apache 2.0 y OFL |
+| **M5** | Faltaban las licencias de Roboto y Cinzel | Se añaden; **las dos son OFL**: la tabla de nombres de los TTF de Roboto lo confirma |
 | **M6** | Rosario y otros reclamaban la barra por defecto | Por defecto, «no cubre» |
 | **M8** | La etiqueta del dock cambiaba al seleccionarla | Se mide siempre con el peso de la activa |
 | L1, L2, L5, L6 y L7 | Pulido | Se corrigen |
@@ -34,9 +34,20 @@ Al mismo tiempo entran las dos decisiones del dueño del 29-nov:
 - **M4.** En Leer, el libro inactivo trae la página derecha maciza y pesa más que los otros cuatro. Haz un libro propio de trazo 1,75 con su versión rellena. En Licencias usa el slot `BIBLE_VERSIONS`.
 - **L12.** En las próximas entregas, sube tus capturas al 60 % a `docs/tasks/T-0NN-shots/`.
 
-## Pendiente de decisión del dueño
+## Decisiones del dueño (29-nov)
 
-- **M7.** De Noche, la tarjeta destacada lleva un baño marfil al 8 % que da `#283545`: tiene buen contraste, pero se ve fría. ¿Se acepta o se cambia por un tono cálido?
+- **M7.** De Noche, la tarjeta destacada lleva un **tono cálido** (`#2A333B`). El contraste del texto es de 10,3:1 y 6,1:1.
+- **Virgen grande**, de unos 140 dp, bajo la fila de botones y cortada por la onda a la altura de los hombros.
+- **Barra compacta** con el símbolo (24 dp) y el logotipo marino con el «1» dorado (`logo_wordmark_navy.png`, sin tinte), a 14 dp del título.
+
+## Ronda 2 del crítico ([`T-073-CRITICA-2.md`](T-073-CRITICA-2.md))
+
+**APROBADO CON CAMBIOS.** Los cambios ya están aplicados:
+- B1, la Virgen grande;
+- B2, el símbolo a 24 dp, el logotipo marino y la separación de 14 dp;
+- R1: con reclamaciones sin medir, se conserva el estado aplicado y no hay parpadeo al entrar.
+
+Quedan para pulir R2 (el icono de la tarjeta destacada, 2 dp a la derecha) y el pozo del icono de esa tarjeta, que de Noche sigue frío. **T-073 queda CERRADO** salvo los iconos M3 y M4, que Chaty hace antes de T-071.
 
 ## Solo se puede confirmar en el teléfono (capturas de Hermes, T-069)
 

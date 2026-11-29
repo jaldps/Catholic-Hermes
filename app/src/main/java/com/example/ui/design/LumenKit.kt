@@ -1306,17 +1306,16 @@ private fun Catholic1CompactTitle(title: String, modifier: Modifier) {
     val styles = LocalAppTextStyles.current
     val night = design.isDark
     val symbol = rememberAssetBitmap(if (night) "brand/logo_symbol_light.png" else "brand/logo_symbol.png", 96)
-    val wordmark = rememberAssetBitmap("brand/logo_wordmark_light.png", 240)
+    // Navy logotype with its gold "1" by day; the light one on the night canvas. No tint.
+    val wordmark = rememberAssetBitmap(if (night) "brand/logo_wordmark_light.png" else "brand/logo_wordmark_navy.png", 240)
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Row(Modifier.clearAndSetSemantics {}, verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            if (symbol != null) androidx.compose.foundation.Image(symbol, null, Modifier.size(20.dp))
+            if (symbol != null) androidx.compose.foundation.Image(symbol, null, Modifier.size(24.dp))
             if (wordmark != null) androidx.compose.foundation.Image(wordmark, null,
-                Modifier.height(11.dp).width(52.dp), contentScale = androidx.compose.ui.layout.ContentScale.Fit,
-                colorFilter = if (night) null else androidx.compose.ui.graphics.ColorFilter.tint(p.textPrimary,
-                    androidx.compose.ui.graphics.BlendMode.SrcIn))
+                Modifier.height(12.dp).width(56.dp), contentScale = androidx.compose.ui.layout.ContentScale.Fit)
         }
-        Spacer(Modifier.width(10.dp))
+        Spacer(Modifier.width(14.dp))
         Text(
             text = title,
             style = styles.headline,
