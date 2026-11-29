@@ -548,20 +548,28 @@ private fun LessonDetailView(
     val prayerIndex = reviewIndex + lesson.reviewQuestions.size
 
     AppInlineTitle(lesson.title.get(currentLanguage))
+    val compactHeight = com.example.ui.design.appIsLandscapePhone()
     LaunchedEffect(savedFlash) { if (savedFlash > 0) { delay(1600); savedFlash = 0 } }
 
     LazyColumn(
         Modifier.fillMaxSize().padding(bottom = insets.calculateBottomPadding()).imePadding().testTag("study_lesson_page"),
         state = listState,
-        contentPadding = PaddingValues(top = 0.dp, bottom = 40.dp)
+        contentPadding = PaddingValues(top = if (compactHeight) insets.calculateTopPadding() else 0.dp, bottom = 40.dp)
     ) {
         item(key = "lesson_head") {
-            // The common detail banner, the lesson's title in `title1` under it.
-            AppDetailHeader(
-                title = lesson.title.get(currentLanguage),
-                eyebrow = currentLanguage.pick("Lección ${lesson.lessonNumber}", "Lesson ${lesson.lessonNumber}", "Lição ${lesson.lessonNumber}"),
-                titleTag = "study_lesson_title"
-            )
+            val lessonEyebrow = currentLanguage.pick("Lección ${lesson.lessonNumber}", "Lesson ${lesson.lessonNumber}", "Lição ${lesson.lessonNumber}")
+            if (!compactHeight) {
+                // The common detail banner, the lesson's title in `title1` under it.
+                AppDetailHeader(title = lesson.title.get(currentLanguage), eyebrow = lessonEyebrow, titleTag = "study_lesson_title")
+            } else {
+                // A phone on its side keeps the text in view, as the Bible reader does: the title in line, no banner.
+                Column(Modifier.padding(horizontal = inset).padding(top = 8.dp)) {
+                    Text(lessonEyebrow, style = styles.footnote, color = p.textSecondary)
+                    Spacer(Modifier.height(2.dp))
+                    Text(lesson.title.get(currentLanguage), style = styles.title1, color = p.textPrimary,
+                        modifier = Modifier.semantics { heading() }.testTag("study_lesson_title"))
+                }
+            }
             Column(Modifier.padding(horizontal = inset).padding(top = 4.dp)) {
                 Column {
                     // Done / not done, one tap either way.
