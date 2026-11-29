@@ -424,19 +424,6 @@ fun HomeScreen(
             }
         }
 
-        item(key = "home_search") {
-            AppListGroup {
-                AppListRow(
-                    title = strings("Buscar", "Search", "Buscar"),
-                    subtitle = strings("Oraciones, santos, Catecismo, Biblia…", "Prayers, saints, Catechism, Bible…", "Orações, santos, Catecismo, Bíblia…"),
-                    leadingIcon = Icons.Outlined.Search,
-                    onClick = onOpenSearch,
-                    modifier = Modifier.testTag("home_search_row")
-                )
-            }
-            Spacer(Modifier.height(ClusterGap))
-        }
-
         item(key = "home_quick_access") {
             data class Quick(val label: String, val icon: ImageVector, val onClick: () -> Unit, val tag: String)
             val quick = listOf(
