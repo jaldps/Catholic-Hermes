@@ -45,6 +45,10 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material.icons.outlined.Tune
 import com.example.ui.design.DevotionalGlyphs
 import androidx.compose.material.icons.outlined.MoreHoriz
 import androidx.compose.material.icons.rounded.ArrowBack
@@ -2808,31 +2812,41 @@ private fun CatholicRosaryTransport(
                 spec.nextTag, canNext, true, onNext, Modifier.weight(1f))
         }
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onGuide, role = Role.Switch)
+            Box(Modifier.weight(1f).heightIn(min = 44.dp).lumenPress(onGuide, role = Role.Switch)
                 .testTag("prayer_instructions_toggle").semantics {
                     toggleableState = if (guideOn) ToggleableState.On else ToggleableState.Off
                     contentDescription = lang.pick("Guía, instrucciones", "Guide, instructions", "Guia, instruções")
                     stateDescription = if (guideOn) lang.pick("Expandido", "Expanded", "Expandido")
                         else lang.pick("Contraído", "Collapsed", "Recolhido")
                 }, contentAlignment = Alignment.Center) {
-                Text(lang.pick("Guía", "Guide", "Guia"), style = styles.subhead.copy(
-                    fontWeight = if (guideOn) FontWeight.Bold else FontWeight.Medium), color = p.brand)
+                CatholicReadingTool(if (guideOn) Icons.Filled.Description else Icons.Outlined.Description,
+                    lang.pick("Guía", "Guide", "Guia"))
             }
-            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onReading)
+            Box(Modifier.weight(1f).heightIn(min = 44.dp).lumenPress(onReading)
                 .testTag("rosary_reading_settings").semantics {
                     contentDescription = lang.pick("Aa, tamaño y fuente del texto", "Aa, text size and font", "Aa, tamanho e fonte do texto")
                 }, contentAlignment = Alignment.Center) {
-                Text("Aa", style = styles.subhead, color = p.brand)
+                CatholicReadingTool(Icons.Outlined.TextFields, "Aa")
             }
             // The current position is saved automatically. This is the real
             // map/voice options, not a pretend bookmark.
-            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onOptions)
+            Box(Modifier.weight(1f).heightIn(min = 44.dp).lumenPress(onOptions)
                 .testTag("rosary_options_button").semantics {
                     contentDescription = lang.pick("Opciones del rosario", "Rosary options", "Opções do terço")
                 }, contentAlignment = Alignment.Center) {
-                Text(lang.pick("Opciones", "Options", "Opções"), style = styles.subhead, color = p.brand)
+                CatholicReadingTool(Icons.Outlined.Tune, lang.pick("Opciones", "Options", "Opções"))
             }
         }
+    }
+}
+
+@Composable
+private fun CatholicReadingTool(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String) {
+    val p = LocalAppDesign.current.palette
+    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Icon(icon, null, tint = p.textSecondary, modifier = Modifier.size(20.dp))
+        FitLabel(label, LocalAppTextStyles.current.caption, p.textSecondary,
+            Modifier.fillMaxWidth().clearAndSetSemantics {})
     }
 }
 
