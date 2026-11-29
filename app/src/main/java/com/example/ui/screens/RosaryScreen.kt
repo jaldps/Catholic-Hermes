@@ -1275,7 +1275,7 @@ fun RosaryScreen(
     var prayerStartPx by remember { mutableStateOf(0) }
     var previousContent by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(prayerKey) {
-            val content = "$selectedTab/$contentKey/${step.section}"
+        val content = "$selectedTab/$contentKey"
         if (!portrait || previousContent != content) {
             contentScroll.scrollTo(0)
         } else if (prayerStartPx > 0 && contentScroll.value > prayerStartPx) {
@@ -1343,9 +1343,21 @@ fun RosaryScreen(
                     Column(Modifier.fillMaxSize().verticalScroll(contentScroll)
                         .testTag("prayer_content_scroll").padding(bottom = design.spacing.cardGap)) {
                         AppDetailHeader(
-                            title = title, eyebrow = spec.notificationName(lang).takeIf { it != title },
-                            meta = subtitle, titleTag = spec.heroTitleTag
+                            title = title, eyebrow = if (isRosary) selectedMysteryType.displayName.get(lang)
+                                else spec.notificationName(lang).takeIf { it != title },
+                            meta = subtitle, titleTag = spec.heroTitleTag,
+                            eyebrowAction = if (isRosary) ({ sheet = RosarySheet.MYSTERIES }) else null,
+                            eyebrowTag = if (isRosary) "rosary_mystery_picker" else null
                         )
+                        if (openDetail != null) {
+                            Row(Modifier.padding(horizontal = design.spacing.gutter).heightIn(min = 36.dp)
+                                .lumenPress(openDetail), verticalAlignment = Alignment.CenterVertically) {
+                                Text(if (chaplet != null) lang.pick("Sobre esta coronilla", "About this chaplet", "Sobre esta coroinha")
+                                    else lang.pick("Ver el misterio", "About this mystery", "Ver o mistério"),
+                                    style = styles.subhead, color = p.accent)
+                                Icon(Icons.Rounded.ChevronRight, null, tint = p.accent, modifier = Modifier.size(18.dp))
+                            }
+                        }
                         AppSegmentedTabs(
                             options = listOf(
                                 lang.pick("Rosario", "Rosary", "Terço"),
@@ -1355,19 +1367,9 @@ fun RosaryScreen(
                             selectedIndex = selectedTab, onSelect = selectTab,
                             optionTags = listOf(null, null, "other_chaplets_segment")
                         )
-                        if (isRosary) {
-                            Spacer(Modifier.height(design.spacing.cardGap))
-                            AppSecondaryButton(
-                                label = selectedMysteryType.displayName.get(lang),
-                                onClick = { sheet = RosarySheet.MYSTERIES },
-                                leadingIcon = Icons.Rounded.KeyboardArrowDown,
-                                modifier = Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
-                                    .testTag("rosary_mystery_picker")
-                            )
-                        }
                         val artCard: @Composable () -> Unit = { if (artPath != null) {
                             Spacer(Modifier.height(design.spacing.cardGap))
-                            AppCard(Modifier.padding(horizontal = design.spacing.gutter), onClick = openDetail) {
+                            AppCard(Modifier.padding(horizontal = design.spacing.gutter)) {
                                 Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)
                                     .testTag("rosary_hero_photo")
                                     .semantics {
@@ -1387,16 +1389,8 @@ fun RosaryScreen(
                                     Text(listOf(credit.title, credit.artist, credit.year).filter { it.isNotBlank() }.joinToString(" · "),
                                         style = styles.caption, color = p.textSecondary)
                                 }
-                                if (openDetail != null) {
-                                    Spacer(Modifier.height(6.dp))
-                                    Text(if (chaplet != null) lang.pick("Sobre esta coronilla", "About this chaplet", "Sobre esta coroinha")
-                                        else lang.pick("Ver el misterio", "About this mystery", "Ver o mistério"),
-                                        style = styles.subhead, color = p.brand)
-                                }
                             }
                         } }
-                        val showArtAbove = labelInDecade || (!isRosary && step.section > 0)
-                        if (showArtAbove) artCard()
                         // One visible, precise progress counter; the accessible
                         // range and the old map entry remain on this same control.
                         Row(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
@@ -1431,7 +1425,7 @@ fun RosaryScreen(
                                 !nameRepeatsText(step), { dispatch(RosaryEvent.SkipOptional) }, readingAnchor,
                                 catholicPortrait = true)
                         }
-                        if (!showArtAbove) artCard()
+                        artCard()
                     }
                 }
                 Column(Modifier.fillMaxWidth().background(p.canvas).testTag("prayer_transport")
