@@ -1,17 +1,18 @@
 package com.example.ui.screens
 
 import android.text.format.DateFormat
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -43,7 +44,9 @@ import com.example.data.notices.NovenaNoticeData
 import com.example.data.notices.ObligationDays
 import com.example.data.notices.PlanNoticeData
 import com.example.data.persistence.PersonalDataCommands
-import com.example.ui.design.AppListGroup
+import com.example.ui.design.AppGroupedRow
+import com.example.ui.design.AppSectionHeader
+import com.example.ui.design.GroupPosition
 import com.example.ui.design.AppPrimaryCapsule
 import com.example.ui.design.AppSheet
 import com.example.ui.design.AppSwitch
@@ -155,33 +158,30 @@ internal fun NoticeSettingsSection(
 
     Column(Modifier.fillMaxWidth().testTag("notice_settings")) {
         NoticeGroup.entries.forEach { group ->
-            Text(groupTitle(group, lang), style = styles.title3, color = p.textPrimary,
-                modifier = Modifier.padding(start = design.spacing.gutter, end = design.spacing.gutter, top = 8.dp, bottom = 10.dp))
+            AppSectionHeader(groupTitle(group, lang))
             val types = NoticeType.entries.filter { it.group == group }
-            AppListGroup(Modifier.testTag("notice_group_${group.name.lowercase()}")) {
+            Column(Modifier.testTag("notice_group_${group.name.lowercase()}")) {
                 types.forEachIndexed { i, type ->
                     val pref = settings?.pref(type)
                     val time = clock(pref?.hour ?: type.defaultHour, pref?.minute ?: type.defaultMinute, is24h, lang)
                     val cadence = if (type == NoticeType.HOLY_DAY_OF_OBLIGATION) {
                         val chosen = settings?.obligationDays.orEmpty().size
-                        (if (chosen == 0) lang.pick3("Elige los días de tu país", "Choose the days in your country", "Escolha os dias do seu país")
+                        if (chosen == 0) lang.pick3("Elige los días de tu país", "Choose local holy days", "Escolha os dias do seu país")
                         else lang.pick3("$chosen ${if (chosen == 1) "día elegido" else "días elegidos"}", "$chosen ${if (chosen == 1) "day" else "days"} chosen",
-                            "$chosen ${if (chosen == 1) "dia escolhido" else "dias escolhidos"}")) + " · " +
-                            lang.pick3("depende de tu conferencia episcopal", "set by your bishops' conference", "depende da sua conferência episcopal")
+                            "$chosen ${if (chosen == 1) "dia escolhido" else "dias escolhidos"}")
                     } else noticeCadence(type, lang)
                     NoticeRow(
                         title = noticeTitle(type, lang),
                         subtitle = "$time · $cadence",
                         enabled = pref?.enabled == true,
                         loaded = settings?.available == true,
-                        lang = lang,
                         tag = type.id,
                         onOpen = {
                             if (settings?.available != true) return@NoticeRow
                             if (type == NoticeType.HOLY_DAY_OF_OBLIGATION && pref?.enabled == true) obligationSheet = true else sheetFor = type
                         },
                         onToggle = { toggle(type, it) },
-                        showDivider = i < types.lastIndex
+                        position = groupPosition(i, types.size)
                     )
                 }
             }
@@ -244,14 +244,14 @@ internal fun NoticeSettingsSection(
                 style = styles.subhead, color = p.textSecondary,
                 modifier = Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp).testTag("obligation_note")
             )
-            AppListGroup {
+            Column {
                 ObligationDays.ALL.forEachIndexed { i, day ->
                     NoticeRow(
-                        title = day.title.get(lang), subtitle = null, enabled = day.key in chosen, loaded = true, lang = lang,
+                        title = day.title.get(lang), subtitle = null, enabled = day.key in chosen, loaded = true,
                         tag = "obligation_${day.key}",
                         onOpen = { chosen = if (day.key in chosen) chosen - day.key else chosen + day.key },
                         onToggle = { on -> chosen = if (on) chosen + day.key else chosen - day.key },
-                        showDivider = i < ObligationDays.ALL.lastIndex
+                        position = groupPosition(i, ObligationDays.ALL.size)
                     )
                 }
             }
@@ -278,45 +278,27 @@ private fun NoticeRow(
     subtitle: String?,
     enabled: Boolean,
     loaded: Boolean,
-    lang: AppLanguage,
     tag: String,
     onOpen: () -> Unit,
     onToggle: (Boolean) -> Unit,
-    showDivider: Boolean
+    position: GroupPosition
 ) {
-    val design = LocalAppDesign.current
-    val p = design.palette
-    val styles = LocalAppTextStyles.current
-    Column(Modifier.fillMaxWidth()) {
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .lumenPress(onOpen, 0.985f)
-                .heightIn(min = 60.dp)
-                .padding(start = 18.dp, end = 14.dp, top = 10.dp, bottom = 10.dp)
-                .testTag("notice_row_$tag"),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(title, style = styles.body, color = p.textPrimary)
-                if (subtitle != null) {
-                    Spacer(Modifier.height(2.dp))
-                    Text(subtitle, style = styles.footnote, color = p.textSecondary)
-                }
-            }
-            Spacer(Modifier.width(12.dp))
-            Box(Modifier.size(width = 56.dp, height = 48.dp), contentAlignment = Alignment.Center) {
+    AppGroupedRow(
+        title = title,
+        subtitle = subtitle,
+        leadingIcon = if (subtitle == null) Icons.Outlined.CalendarMonth else Icons.Outlined.Notifications,
+        modifier = Modifier.lumenPress(if (loaded) onOpen else null, 0.99f),
+        position = position,
+        tag = "notice_row_$tag",
+        trailing = {
+            Box(Modifier.size(width = 52.dp, height = 48.dp), contentAlignment = Alignment.Center) {
                 if (loaded) AppSwitch(
                     checked = enabled,
                     onCheckedChange = onToggle,
-                    modifier = Modifier.semantics {
-                        contentDescription = (if (enabled) lang.pick3("Desactivar", "Turn off", "Desativar")
-                            else lang.pick3("Activar", "Turn on", "Ativar")) + ": " + title
-                    },
+                    modifier = Modifier.semantics { contentDescription = title },
                     tag = "notice_switch_$tag"
                 )
             }
         }
-        if (showDivider) Box(Modifier.fillMaxWidth().padding(start = 18.dp).height(0.5.dp).background(p.separator))
-    }
+    )
 }

@@ -1,7 +1,7 @@
 # T-075 · Catholic1, Estudio y vida interior
 
 - Rama `ext/T-075`. Arrancó desde `291402f` e incorporó `8b57fbd` de `origin/CatholicGPT` (2.1.0) siguiendo el buzón.
-- Entregados 4 de 6 grupos.
+- Entregados 5 de 6 grupos.
 - Verificación con Gradle 9.3.1 y Java 21. Las capturas corresponden a Catholic1 en español, Día y Noche, 411 × 891 dp, renderizadas con Robolectric y reducidas al 60 %. Las imágenes se hicieron antes del merge de 2.1.0, que ajusta la barra compacta compartida.
 - La captura de Noticias guardadas usa la pantalla aislada con un fallo de DNS inyectado y un artículo de prueba. En Noche, el PNG con canal alfa se compuso sobre el color de lienzo de Catholic1. El diario, los hábitos y las tentaciones usan datos de prueba.
 - Las capturas cubren un teléfono vertical de referencia. Quedan por comprobar un teléfono físico y las aperturas de Mapas o de Ajustes del sistema.
@@ -67,6 +67,17 @@ Las celebraciones y los santuarios usan los iconos de calendario y ubicación. E
 - [parroquias noche](T-075-shots/calendario-parroquias/parroquias-noche.png)
 - [santuarios dia](T-075-shots/calendario-parroquias/santuarios-dia.png)
 - [santuarios noche](T-075-shots/calendario-parroquias/santuarios-noche.png)
+
+## 5. Recordatorios y Avisos
+
+Las filas reúnen el nombre, el horario y el interruptor. Tocar el cuerpo de la fila abre la edición; el interruptor conserva su acción y su etiqueta. En horizontal, los recordatorios diarios conservan la composición anterior. La tarjeta de permisos da prioridad a las notificaciones. Se mantuvo el cálculo de las notificaciones y los días de precepto.
+
+- [avisos dia](T-075-shots/recordatorios/avisos-dia.png)
+- [avisos noche](T-075-shots/recordatorios/avisos-noche.png)
+- [interruptores dia](T-075-shots/recordatorios/interruptores-dia.png)
+- [interruptores noche](T-075-shots/recordatorios/interruptores-noche.png)
+- [recordatorios dia](T-075-shots/recordatorios/recordatorios-dia.png)
+- [recordatorios noche](T-075-shots/recordatorios/recordatorios-noche.png)
 
 ## Revisión
 
