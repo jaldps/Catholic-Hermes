@@ -57,6 +57,11 @@ Base del crítico: a472385b. Se leyó T-071-REVIEW y T-071-CRITICA-1 y se incorp
 - 28 PNG nuevos al 60 %, inspeccionados: `docs/tasks/T-071-shots/revision-1/rosario/` (24, 493×1069 px; cabecera, lectura y arte de Rosario/Coronilla, Día/Noche, 100/130 %) e `iconos/` (4, 493×768 px; dock real con Leer activo/inactivo y fila de Santos, vectores a 24/48 dp). Se verifica el orden oración → pintura, títulos de devoción, etiquetas del transporte, V/R alineadas y cuenta actual marfil con anillo nocturno. Las imágenes de arte llegan hasta el borde inferior de la pintura; el crédito queda fuera de ese encuadre, no se declara comprobado en esta nueva matriz. Las 28 imágenes anteriores son referencia histórica, no evidencia de estas correcciones.
 - H2 sigue visible después del desplazamiento programático y del cambio de devoción; queda para el coordinador. L12 adicional (inicio, final, medalla, guía desactivada, audio, 320 dp y EN/PT) no ejecutado en esta entrega; los casos de captura preparados no equivalen a verificación. No se ha verificado TalkBack en dispositivo ni el salto entre decenas de manera interactiva; el crítico revisará el lote.
 
+## 3 · Orar (raíz)
+
+- Un solo AppListGroup para Otras coronillas y Ayúdame a orar, con pozos de icono del catálogo común y las etiquetas de navegación existentes. Espacios de las tarjetas, búsquedas y mosaicos mediante cardGap/sectionGap. Manos en Básicas y corazón en Intenciones, con el color de texto del tema.
+- :app:assembleDebug correcto (6m 4s, 39 tareas, 5 ejecutadas). Capturas pendientes de generar e inspeccionar; respaldo WIP antes de la entrega.
+
 ## Pendientes de entrega
 
-- Orar raíz, lector de oración, día de novena y Noche: pendientes de compilar, capturar y publicar. No forman parte de la entrega de coronillas.
+- Lector de oración, día de novena y Noche: pendientes de compilar, capturar y publicar. Marcadores reales sujetos a T-076.
