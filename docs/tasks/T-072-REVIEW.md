@@ -144,3 +144,49 @@ En la misma rama `ext/T-072`:
 2. después, un commit por bloque: H1+H3, H2, H5+M5, M1+M2, M6, M7+M8, M9.
 
 Capturas nuevas al 60 % y REPORT actualizado. El crítico revisa otra vez **solo** estos puntos.
+
+---
+
+# Revisión 2 (crítico y coordinador, 28-nov · `ext/T-072` @ `3a42a35`)
+
+**Veredicto: CAMBIOS, acotados.** El detalle está en [`T-072-CRITICA-2.md`](T-072-CRITICA-2.md).
+
+**Bien resuelto:** H1, H2, H5, M1, M5 y la limpieza de H4. Las capturas personales ya no están en ninguna versión de la rama. El merge sobre `CatholicGPT` compila.
+
+**Para integrar** (un commit por punto):
+1. **N1 · Accesos rápidos de Inicio rotos** (regresión de `f8f953a`).
+   - Cada mosaico debe llenar su celda: quita el `Box` o pásale el modifier `m` a `AppCategoryTile`.
+   - Quita los tags inventados `home_gate_saints`, `home_gate_novenas` y `home_gate_confession`; solo `home_gate_catechism` existía.
+2. **N2 · Primeros pasos queda sin acceso.**
+   - Cuando Inicio ya no muestra «Comienza aquí» (paso ≥ 6 o el perfil practicante), Explorar muestra una **fila** «Primeros pasos», sin oro, con el tag `nav_beginner`. Es §7, Explorar 3.
+   - El contenedor conserva `explore_start_here`.
+3. **M3 (decidido desde la revisión 1):** la Liturgia del día pasa a **fila dentro de «Hoy en la Iglesia»**. `daily_mass_card` deja de ser una tarjeta grande después de «Mis prácticas».
+4. **M4 (decidido):** quita la fila `home_search_row`. La búsqueda queda **solo en la lupa del banner**.
+5. **N3 · Tags.**
+   - `my_path_today_habits` va en la tarjeta: un solo `testTag` por nodo; usa `AppCard(onClick)` en vez de `clickable`.
+   - `saint_detail_back`: la flecha del banner vuelve a la lista de santos, y el tag va ahí.
+   - Anota en el REPORT que se retiran `home_gate_spiritual` y `home_gate_trivia`.
+6. **N5 · Cabecera doble en la ficha de santo** (franja marfil de unos 200 px y banner aplastado, también de Día), en `SaintsScreen`.
+7. **Capturas que faltan:**
+   - la secuencia de Confesión: Mi lista › Terminar y borrar › diálogo;
+   - la parte alta de Explorar de Noche.
+
+**En el mismo ciclo, antes de publicar:**
+- **N4 · Iconos**, con la tabla de §6 en la mano:
+  - Santos ≠ Historia;
+  - Confesión sin la vela de Orar;
+  - Cursos y Planes, cada uno con su icono;
+  - Parroquias con `location_on` y Calendario con `calendar_month`;
+  - el mismo icono para el Catecismo en Inicio y en Explorar;
+  - «María y Jesús» en contorno.
+  - Además, Santos y Confesión no encajan en «Leer más»: muévelos a un grupo que tenga sentido o quítalos si ya están en Inicio y en Mi camino.
+- **N6.** Una sola forma de mostrar la imagen en las fichas: a sangre y alineada arriba, como en la devoción.
+- **N7.** Confesión: «Terminar y borrar» con `AppSecondaryButton`, nunca `material3.Button` con `Color.White`. El diálogo ya marca en rojo; el botón destructivo del kit llegará con T-073. Alinea «Entendido» con el texto.
+- **L:**
+  - la semana en inglés: «fifteenth» con espacio y «thirtieth»;
+  - el domingo en español repite el tiempo;
+  - `seasonDetail` sin uso;
+  - «Mis prácticas» al 130 %;
+  - el REPORT: quita «默认值» y corrige lo de «Catecismo/escudo».
+
+**No es tuyo:** el cursor verde de Búsqueda. El coordinador ya lo corrigió en `CatholicGPT` (`colorScheme.primary` de Catholic1). Haz `git merge origin/CatholicGPT` antes de capturar y desaparece.
