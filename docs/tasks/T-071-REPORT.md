@@ -1,0 +1,67 @@
+# T-071 · Catholic1: oraciones y lectores
+
+Rama ext/T-071; worktree independiente t071. Base ext/T-073 80755a5f, actualizada mediante fast-forward a origin/CatholicGPT 1e768e84 según el buzón del 29-nov (~03:00 UTC).
+
+## Previo · T-073 iconos
+
+M3 (halo cerrado), M4 (libro propio simétrico, 1,75 dp y relleno) y BIBLE_VERSIONS en Licencias. Detalle en T-073-REPORT.md. :app:assembleDebug correcto en 8m 49s (salida 0). Revisión visual independiente pendiente. Sin suite larga ni teléfono.
+
+## Orden de entrega
+
+Rosario y Coronilla verticales; otras coronillas; Orar; lector de oración; día de novena; Noche. Biblia y Catecismo quedan fuera del lote.
+
+### Shared fix · Etiquetas de segmentos
+
+El segmentado común no permitía asignar un testTag a una opción individual. Se añade el parámetro opcional optionTags al wrapper, a AppKit y a LumenKit (incluida su variante de panel). Los otros consumidores conservan su API y comportamiento. Es necesario para mantener other_chaplets_segment sobre la opción real «Otras ▾», no sobre toda la pista. Commit separado 74805db6; compilado con Rosario.
+
+## 1 · Rosario y Coronilla (vertical)
+
+- Banner común y título de la sección/misterio; arte separado en tarjeta 16:9 con crédito. Durante la apertura y el cierre del Rosario se prioriza la oración y se deja la pintura después del texto.
+- Segmentado único Rosario / Coronilla / Otras ▾; selector de misterio, hoja de catálogo y opciones conservados.
+- Hilo plano optativo, paso de arrastre de 24 dp, desvanecido lateral, pendientes en hairline, rezadas en brand, actual en accent con halo de 4 dp, medallas en rombo. En vertical se priorizan los colores de avance de Catholic1 sobre los tintes particulares de cuentas; se conservan formas, posiciones y cuentas no activables. El hilo anterior queda para horizontal y mapas.
+- Un contador exacto de pasos, accesible, con entrada al mapa; oración sobre AppCard opaca, medida tipográfica aproximada de 70 caracteres, V/R en accent y negrita, guía en footnote.
+- Transporte fijo: Siguiente 64 dp dorado, Anterior/Escuchar con contorno, etiquetas de una línea. Barra secundaria Guía / Aa / Avance: Aa usa los ajustes persistentes de lectura; Avance abre las opciones reales (mapa y voces). No se inventa una acción de marcador: el Rosario ya guarda el paso automáticamente. Se conserva Escuchar en el transporte para no duplicarlo.
+- Se mantienen sesiones, voces, acciones TalkBack, salto opcional y etiquetas operativas. La disposición horizontal no se rediseña. La nueva hoja de lectura se reutiliza de Orar.
+- Validación: :app:assembleDebug correcto en 6m 33s (salida 0, 5 tareas ejecutadas, 34 actualizadas). T071RosaryShotsTest, solo para capturas, ejecutado al 100 % (4m 39s) y 130 % (1m 27s), ambos correctos. Sin suite general ni teléfono.
+- Capturas: `docs/tasks/T-071-shots/rosario/{rosario,coronilla}_{cabecera,lectura}_{dia,noche}_{100,130}.png` (16 PNG, 493×1069 px, al 60 % de 822×1782). Inspeccionadas las 16: lectura V/R, créditos completos, selector y transporte legibles también al 130 %, sin solapamiento del texto con las acciones. La cabecera completa requiere desplazar para llegar al hilo y a la oración; se incluye la vista desplazada de lectura. El contador local de decena se conserva por su significado en la oración, no como otra barra de progreso.
+- Observación para el crítico/capa compartida: en la captura de Coronilla inmediatamente tras cambiar de pestaña, permanece la barra compacta con el título del destino Rosario sobre el banner. No se altera el scaffold compartido en este lote. Revisar con la versión de cabecera 2.0.2, posterior a la base de estas capturas (1e768e84). Crítico independiente pendiente antes de integrar.
+
+## 2 · Otras coronillas
+
+- Después de publicar Rosario, merge sin conflictos de origin/CatholicGPT 291402f9 (base de cabecera 2.0.2). Se mantienen los cambios del coordinador.
+- Catálogo en AppSheet con grupos opacos AppListGroup, miniaturas de 48 dp, título SemiBold, descripción «cuándo» en subhead sin límite artificial de dos líneas y encabezados title3 con espaciado de sección. Indicador de selección en brand. Se conservan búsqueda común, orden de grupos, «Para hoy» solo si hay sugerencias, IDs, variables, fuentes y textos religiosos.
+- La lectura de otra coronilla utiliza la migración vertical del bloque 1 y su hilo propio, con crédito completo. No se modifica el motor del plan ni el catálogo de datos.
+- Validación: `:app:assembleDebug` completado correctamente (5m 56s, 39 tareas: 7 ejecutadas y 32 actualizadas). `T071ChapletShotsTest`, exclusivamente capturas, correcto al 100 % (4m 37s) y al 130 % (1m 55s).
+- Capturas: `docs/tasks/T-071-shots/otras-coronillas/{catalogo,siete_dolores_cabecera,siete_dolores_lectura}_{dia,noche}_{100,130}.png`: 12 PNG al 60 %, 493×1069 px. Inspeccionadas las 12: título, búsqueda, miniaturas y descripciones completas dentro de las filas visibles; el catálogo continúa por desplazamiento. Sesión sintética de Siete Dolores: paso 13 de 64, segunda de siete cuentas pequeñas, atribución completa, V/R y transporte legibles en ambos tamaños. La cabecera usa ya la base 2.0.2. La barra compacta en lectura sigue identificando el destino Rosario; se conserva el destino y se deja al crítico la observación del bloque 1. No se han probado en teléfono ni ejecutado suites largas.
+
+## Revisión 1 · Rosario y Coronilla (29-nov)
+
+Base del crítico: a472385b. Se leyó T-071-REVIEW y T-071-CRITICA-1 y se incorporó origin/CatholicGPT ed841e04 sin conflictos (merge 974b691a). Catálogo y optionTags aprobados; iconos aprobados con M7. H2 queda expresamente para el coordinador, sin cambios del scaffold por Chaty.
+
+| Punto | Cambio | Commit |
+|---|---|---|
+| H1 | Imagen 16:9 después de la oración, enlace de detalle bajo título y selector de misterios en el antetítulo. No reiniciar scroll por sección. | 20afb773 |
+| M1 | Descontar status bar + 52 + 8 dp al recolocar la oración. | c9a5c735 |
+| M2 | AppInlineTitle de la devoción activa, ES/EN/PT. | 571dead7 |
+| M3 | Paso N de M informativo (con rango semántico), una sola entrada Opciones. | 39f03989 |
+| M4 | Guía como Switch y estado, Aa con nombre accesible, Otras sin lectura del triángulo. | 98fae423 |
+| M5 | Guía/Aa/Opciones en caption, iconos 20 dp en textSecondary, área mínima 44 dp. Guía activa con documento relleno. | 350d3f54 |
+| M6 | Noche: cuenta actual marfil con anillo fino accent, V/R como texto, un solo relleno de acción. | 96a7bff2 |
+| M7 | Libro de Leer con contorno idéntico y 1,75 dp en ambos estados, relleno con canal central; halo cerrado con ry exterior 1,8 y centro 3,6, cabeza en 11. | 142440e7 |
+| L | Ancho común V/R medido, remember de medida, crédito footnote, título de oración también en Coronilla, orden de lectura de la tira, recorte de imágenes verticales arriba. | 6ce42195 |
+
+- Shared fixes separados: ba1e617a (enlace opcional del antetítulo de AppDetailHeader, solo Catholic1) y a654b192 (optionDescriptions opcional, compatible con consumidores existentes). Se solicita revisión de ambos por el coordinador; H2 permanece ajeno a estos cambios.
+- M7: el límite superior geométrico del halo es y=1,8 (0,2 unidades menos que el margen nominal de 2; se respeta ry=1,8 y centro=3,6 sin que un trazo exterior amplíe el límite). El libro histórico de Guía vuelve a 1,5 dp para no alterar horizontal (L10); Guía vertical usa documento y Leer tiene su propio vector. El halo no toca la cabeza.
+- L5 conserva hairline por especificación; L7 se deja el catálogo aprobado, incluyendo la sugerencia «Para hoy» y su pertenencia al grupo. L8 desaparece con el chevron eliminado; L4 resuelto por enlace a la derecha. T-076 asigna los marcadores reales al coordinador; no se simula un marcador en T-071.
+- Validación: primer assembleDebug falló únicamente por FontWeight sin calificar en el nuevo antetítulo; corregido en 27e57728. M1 ajustado en 2fca419f para aplicar el límite seguro al entrar en la tarjeta. Segundo :app:assembleDebug correcto (9m 40s, salida 0, 5 tareas ejecutadas, 34 actualizadas). Capturas dirigidas T071RosaryShotsTest y T071IconRevisionShotsTest al 100 % correctas (4m 38s); T071RosaryShotsTest al 130 % correcto (1m 19s). Sin suite general ni teléfono.
+- 28 PNG nuevos al 60 %, inspeccionados: `docs/tasks/T-071-shots/revision-1/rosario/` (24, 493×1069 px; cabecera, lectura y arte de Rosario/Coronilla, Día/Noche, 100/130 %) e `iconos/` (4, 493×768 px; dock real con Leer activo/inactivo y fila de Santos, vectores a 24/48 dp). Se verifica el orden oración → pintura, títulos de devoción, etiquetas del transporte, V/R alineadas y cuenta actual marfil con anillo nocturno. Las imágenes de arte llegan hasta el borde inferior de la pintura; el crédito queda fuera de ese encuadre, no se declara comprobado en esta nueva matriz. Las 28 imágenes anteriores son referencia histórica, no evidencia de estas correcciones.
+- H2 sigue visible después del desplazamiento programático y del cambio de devoción; queda para el coordinador. L12 adicional (inicio, final, medalla, guía desactivada, audio, 320 dp y EN/PT) no ejecutado en esta entrega; los casos de captura preparados no equivalen a verificación. No se ha verificado TalkBack en dispositivo ni el salto entre decenas de manera interactiva; el crítico revisará el lote.
+
+## 3 · Orar (raíz)
+
+- Un solo AppListGroup para Otras coronillas y Ayúdame a orar, con pozos de icono del catálogo común y las etiquetas de navegación existentes. Espacios de las tarjetas, búsquedas y mosaicos mediante cardGap/sectionGap. Manos en Básicas y corazón en Intenciones, con el color de texto del tema.
+- :app:assembleDebug correcto (6m 4s, 39 tareas, 5 ejecutadas). T071OrarShotsTest correcto al 100 % (3m 56s) y 130 % (1m 12s). Cuatro PNG al 60 % (493×1069 px) inspeccionados, en `docs/tasks/T-071-shots/orar/`: `orar_{dia,noche}_{100,130}_411x891.png`. Las dos filas quedan completas y legibles en ambas escalas, los primeros mosaicos visibles al 100 %; al 130 % el mosaico continúa debajo del dock y requiere desplazamiento. El título adaptativo Oraciones/Orar y el dock Mi camino/Ruta son comportamiento preexistente. Sin suite general, teléfono ni verificación interactiva. Crítico pendiente del coordinador.
+
+## Pendientes de entrega
+
+- Lector de oración, día de novena y Noche: pendientes de compilar, capturar y publicar. Marcadores reales sujetos a T-076.

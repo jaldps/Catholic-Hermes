@@ -153,7 +153,9 @@ interface AppKit {
         options: List<String>,
         selectedIndex: Int,
         onSelect: (Int) -> Unit,
-        modifier: Modifier
+        modifier: Modifier,
+        optionTags: List<String?>,
+        optionDescriptions: List<String?>
     )
 
     /** Scrollable filter chips for larger option sets. */

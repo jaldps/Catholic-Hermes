@@ -53,3 +53,11 @@ Compilación conjunta de los seis puntos: `:app:assembleDebug` **BUILD SUCCESSFU
 - 6.5: AppSheet reserva los insets de navegación también cuando tiene footer fijo; si no tiene footer ya reservaba el margen en el contenido.
 - 6.6: franja opaca del lienzo bajo el dock, incluyendo el hueco de 10 dp y el inset inferior.
 - Compilación conjunta correcta; capturas pendientes. Sin cambios en contenido religioso, datos, versiones, Room o firma de producción.
+
+## Revisión 1 · M3 y M4 (en ext/T-071)
+
+- Se incorporó CatholicGPT 1e768e84 mediante fast-forward desde la entrega 80755a5f, con las correcciones de integración del coordinador.
+- M3: halo cerrado elíptico, separado de la cabeza; ya no hay extremos descendentes. Contorno de 1,75 dp y figura rellena en el estado activo.
+- M4: BIBLE usa las dos páginas simétricas del libro propio, con contorno de 1,75 dp y versión rellena. Se reutilizó el vector del libro de la guía, ajustando su grosor en el estado inactivo. En Licencias se usa BIBLE_VERSIONS (LibraryBooks).
+- Archivos: DevotionalGlyphs.kt, AppIconSet.kt y LicensesScreen.kt. Sin modificaciones a los contenidos, ni a pantallas de Hermes/Codex.
+- Validación: :app:assembleDebug, BUILD SUCCESSFUL in 8m 49s, 39 tareas (23 ejecutadas, 16 desde caché), salida 0. git diff --check limpio. Sin suite de tests ni teléfono; revisión visual independiente de los dos glifos pendiente.

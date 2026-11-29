@@ -433,7 +433,7 @@ fun PrayersAndNovenasScreen(
         }
         if (selectedTab == 0 && (prayerSearchOpen || prayerSearchQuery.isNotEmpty())) {
             item(key = "prayer_search") {
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(LocalAppDesign.current.spacing.cardGap))
                 AppSearchBar(
                     value = prayerSearchQuery,
                     onValueChange = { prayerSearchQuery = it },
@@ -444,7 +444,7 @@ fun PrayersAndNovenasScreen(
         }
         if (selectedTab == 1 && (novenaSearchOpen || novenaSearchQuery.isNotEmpty())) {
             item(key = "novena_search") {
-                Spacer(Modifier.height(14.dp))
+                Spacer(Modifier.height(LocalAppDesign.current.spacing.cardGap))
                 AppSearchBar(
                     value = novenaSearchQuery,
                     onValueChange = { novenaSearchQuery = it },
@@ -456,14 +456,15 @@ fun PrayersAndNovenasScreen(
         // Guided prayers sit below the segmented control so the control keeps
         // the same position on every segment (Prayers, Novenas, Night).
         if (selectedTab == 0) item(key = "pray_start_here") {
-            Spacer(Modifier.height(14.dp))
+            val spacing = LocalAppDesign.current.spacing
+            Spacer(Modifier.height(spacing.cardGap))
             val twoColumns = LocalConfiguration.current.screenWidthDp >= 360 && LocalDensity.current.fontScale < 1.4f
             data class Guide(val title: String, val asset: String, val action: () -> Unit, val tag: String)
             val guides = listOf(
                 Guide(currentLanguage.pick("Rosario", "Rosary", "Terço"), ArtMary, onOpenRosary, "nav_rosary"),
                 Guide(currentLanguage.pick("Coronilla", "Divine Mercy", "Coroa da Misericórdia"), ArtDivineMercy, onOpenGuidedChaplet ?: { showChaplet = true }, "open_chaplet_row")
             )
-            AppGrid(guides, columns = if (twoColumns) 2 else 1, modifier = Modifier.testTag("pray_primary_guides")) { guide, cell ->
+            AppGrid(guides, columns = if (twoColumns) 2 else 1, spacing = spacing.cardGap, modifier = Modifier.testTag("pray_primary_guides")) { guide, cell ->
                 AppGuidedPrayerCard(
                     title = guide.title,
                     meta = currentLanguage.pick("Oración guiada", "Guided prayer", "Oração guiada"),
@@ -474,25 +475,25 @@ fun PrayersAndNovenasScreen(
                     tag = guide.tag
                 )
             }
-            Spacer(Modifier.height(8.dp))
+            Spacer(Modifier.height(spacing.cardGap))
             com.example.ui.design.AppListGroup(Modifier.testTag("pray_other_chaplets")) {
                 com.example.ui.design.AppListRow(
                     currentLanguage.pick("Otras coronillas", "Other chaplets", "Outras coroinhas"),
                     subtitle = currentLanguage.pick("Con hilo de cuentas, voces y guía paso a paso", "With a string of beads, voices and a step-by-step guide", "Com fio de contas, vozes e guia passo a passo"),
+                    leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.ROSARY).first,
                     onClick = onOpenOtherChaplets,
                     modifier = Modifier.testTag("nav_other_chaplets")
                 )
+                Column(Modifier.testTag("pray_beginner_start")) {
+                    com.example.ui.design.AppListRow(
+                        currentLanguage.pick("Ayúdame a orar", "Help me pray", "Ajude-me a rezar"),
+                        subtitle = currentLanguage.pick("Una guía sencilla para empezar", "A simple guide to begin", "Um guia simples para começar"),
+                        leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.BEGINNER).first,
+                        onClick = { showHowTo = true },
+                        modifier = Modifier.testTag("how_to_pray_toggle")
+                    )
+                }
             }
-            Spacer(Modifier.height(8.dp))
-            com.example.ui.design.AppListGroup(Modifier.testTag("pray_beginner_start")) {
-                com.example.ui.design.AppListRow(
-                    currentLanguage.pick("Ayúdame a orar", "Help me pray", "Ajude-me a rezar"),
-                    subtitle = currentLanguage.pick("Una guía sencilla para empezar", "A simple guide to begin", "Um guia simples para começar"),
-                    onClick = { showHowTo = true },
-                    modifier = Modifier.testTag("how_to_pray_toggle")
-                )
-            }
-            Spacer(Modifier.height(12.dp))
         }
     }
 
@@ -663,8 +664,8 @@ private data class PrayerCategoryTile(
 )
 
 private fun prayerTiles(language: AppLanguage): List<PrayerCategoryTile> = listOf(
-    PrayerCategoryTile("basic", language.pick("Básicas", "Basics", "Básicas"), Icons.Outlined.FavoriteBorder, null, PrayerCategory.BASIC),
-    PrayerCategoryTile("all", language.pick("Intenciones", "Intentions", "Intenções"), Icons.Outlined.Spa, null, null),
+    PrayerCategoryTile("basic", language.pick("Básicas", "Basics", "Básicas"), com.example.ui.design.DevotionalGlyphs.foldedHandsOutlined, null, PrayerCategory.BASIC),
+    PrayerCategoryTile("all", language.pick("Intenciones", "Intentions", "Intenções"), Icons.Outlined.FavoriteBorder, null, null),
     PrayerCategoryTile("family", language.pick("Familia", "Family", "Família"), Icons.Outlined.People, "family", null),
     PrayerCategoryTile("protection", language.pick("Protección", "Protection", "Proteção"), Icons.Outlined.Shield, "protection", null),
     PrayerCategoryTile("health", language.pick("Sanación", "Healing", "Cura"), Icons.Outlined.AutoAwesome, "health", null),
@@ -691,7 +692,7 @@ private fun seasonDot(season: LiturgicalSeason): Color = when (season) {
 }
 
 private fun categoryIcon(category: PrayerCategory): ImageVector = when (category) {
-    PrayerCategory.BASIC -> Icons.Outlined.FavoriteBorder
+    PrayerCategory.BASIC -> com.example.ui.design.DevotionalGlyphs.foldedHandsOutlined
     PrayerCategory.MORNING_NIGHT -> Icons.Outlined.WbTwilight
     PrayerCategory.MARIAN -> Icons.Outlined.LocalFlorist
     PrayerCategory.EUCHARISTIC -> Icons.Outlined.WbSunny
@@ -770,10 +771,11 @@ private fun PrayersLanding(
         }
 
         item(key = "tiles") {
-            Spacer(Modifier.height(20.dp))
+            Spacer(Modifier.height(design.spacing.sectionGap))
             AppGrid(
                 items = prayerTiles(currentLanguage),
                 columns = 3,
+                spacing = design.spacing.cardGap,
                 modifier = Modifier.testTag("prayer_theme_picker")
             ) { tile, m ->
                 AppCategoryTile(
@@ -1011,7 +1013,7 @@ internal fun PrayerSectionHeader(title: String, trailing: String? = null, modifi
         modifier
             .fillMaxWidth()
             .padding(horizontal = design.spacing.gutter)
-            .padding(top = design.spacing.sectionGap, bottom = 10.dp),
+            .padding(top = design.spacing.sectionGap, bottom = design.spacing.cardGap),
         verticalAlignment = Alignment.Bottom
     ) {
         Text(

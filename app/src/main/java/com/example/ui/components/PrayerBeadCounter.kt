@@ -308,7 +308,8 @@ fun BeadReel(
     subStepIndex: Int = 0,
     height: Dp = 70.dp,
     orientation: Orientation = Orientation.Horizontal,
-    style: BeadStyle = BeadStyle.Plain
+    style: BeadStyle = BeadStyle.Plain,
+    flat: Boolean = false
 ) {
     if (orientation == Orientation.Vertical) {
         VerticalBeadReel(beads, activeBead, onSelectBead, modifier, subStepCount, subStepIndex, style)
@@ -316,6 +317,8 @@ fun BeadReel(
     }
     if (beads.isEmpty()) return
     val inks = pearlInks()
+    val palette = LocalAppDesign.current.palette
+    val night = LocalAppDesign.current.isDark
     val density = LocalDensity.current
     val view = LocalView.current
     val still = LocalInspectionMode.current || LocalAppDesign.current.reduceMotion
@@ -324,9 +327,13 @@ fun BeadReel(
     val target = activeBead.coerceIn(0, beads.lastIndex)
 
     // Bead positions along the strand (dp from the first bead's centre).
-    val along = remember(beads) {
+    val along = remember(beads, flat) {
         val xs = FloatArray(beads.size)
         for (i in 1 until beads.size) {
+            if (flat) {
+                xs[i] = xs[i - 1] + 24f
+                continue
+            }
             val a = beads[i - 1]
             val b = beads[i]
             var gap = 15f
@@ -359,7 +366,7 @@ fun BeadReel(
             Modifier
                 .fillMaxWidth()
                 .height(height)
-                .pointerInput(beads, widthPx) {
+                .pointerInput(beads, widthPx, flat, if (flat) style else Unit) {
                     detectTapGestures { tap ->
                         val hit = ReelGesture.hit(along, alongAt(position.value), density.density, widthPx, tap.x)
                         if (hit != null && hit !in style.dimmed) {
@@ -368,7 +375,7 @@ fun BeadReel(
                         }
                     }
                 }
-                .pointerInput(beads, widthPx) {
+                .pointerInput(beads, widthPx, flat, if (flat) target else 0, if (flat) style else Unit) {
                     var lastTick = target
                     detectHorizontalDragGestures(
                         onDragStart = { lastTick = position.value.roundToInt() },
@@ -385,7 +392,7 @@ fun BeadReel(
                         }
                     ) { change, dragAmount ->
                         change.consume()
-                        val pitchPx = 30f * density.density
+                        val pitchPx = (if (flat) 24f else 30f) * density.density
                         val next = (position.value - dragAmount / pitchPx).coerceIn(0f, beads.lastIndex.toFloat())
                         scope.launch { position.snapTo(next) }
                         val r = next.roundToInt()
@@ -401,6 +408,71 @@ fun BeadReel(
             val half = w / 2f
             val pos = position.value
             val centreAlong = alongAt(pos)
+            if (flat) {
+                // Catholic1: a true horizontal thread, with opacity falling
+                // continuously to zero at the two viewport edges.
+                val y = size.height / 2f
+                fun xOf(i: Int) = (along[i] - centreAlong) * dpx + half
+                val fadeWidth = minOf(48f * dpx, half).coerceAtLeast(1f)
+                fun edge(x: Float): Float {
+                    val t = (minOf(x, w - x) / fadeWidth).coerceIn(0f, 1f)
+                    return t * t * (3f - 2f * t)
+                }
+                val startX = xOf(0).coerceAtLeast(0f)
+                val endX = xOf(beads.lastIndex).coerceAtMost(w)
+                if (w > 0f && endX > startX) {
+                    val stop = (fadeWidth / w).coerceIn(0f, 0.5f)
+                    val thread = palette.hairline
+                    drawLine(brush = Brush.horizontalGradient(
+                        0f to thread.copy(alpha = 0f),
+                        stop to thread,
+                        1f - stop to thread,
+                        1f to thread.copy(alpha = 0f),
+                        startX = 0f, endX = w
+                    ), start = Offset(startX, y), end = Offset(endX, y),
+                        strokeWidth = 1.5f * dpx)
+                }
+                beads.indices.forEach { i ->
+                    val x = xOf(i)
+                    if (x < -16f * dpx || x > w + 16f * dpx) return@forEach
+                    val centre = Offset(x, y)
+                    val emphasis = (1f - abs(i - pos)).coerceIn(0f, 1f)
+                    val told = (pos - i).coerceIn(0f, 1f)
+                    val ink = lerp(lerp(palette.hairline, palette.brand, told),
+                        if (night) palette.brand else palette.accent, emphasis)
+                    val dimmed = i in style.dimmed
+                    val opacity = edge(x) * if (dimmed) 0.3f else 1f
+                    val radius = when (beads[i]) {
+                        BeadKind.CRUCIFIX -> 10f
+                        BeadKind.LARGE, BeadKind.MEDAL -> 8f
+                        BeadKind.SMALL -> 6f
+                        BeadKind.SEPARATOR -> 4.5f
+                        BeadKind.KNOT -> 3.5f
+                    } * dpx
+                    if (emphasis > 0f && !dimmed) {
+                        if (night) drawCircle(palette.accent, radius + 2f * dpx, centre,
+                            alpha = opacity * emphasis, style = Stroke(1.25f * dpx))
+                        else drawCircle(palette.accent, radius + 4f * dpx, centre,
+                            alpha = opacity * emphasis * 0.22f)
+                    }
+                    when (beads[i]) {
+                        BeadKind.CRUCIFIX -> drawCrucifix(centre, radius * 2f, ink, opacity)
+                        BeadKind.MEDAL -> {
+                            val diamond = Path().apply {
+                                moveTo(x, y - radius)
+                                lineTo(x + radius, y)
+                                lineTo(x, y + radius)
+                                lineTo(x - radius, y)
+                                close()
+                            }
+                            drawPath(diamond, ink, alpha = opacity)
+                        }
+                        else -> drawCircle(ink, radius, centre, alpha = opacity)
+                    }
+                }
+                // The step counter already includes every prayer on a bead.
+                return@Canvas
+            }
             val baseY = size.height * 0.37f
             val sag = 9f * dpx
 

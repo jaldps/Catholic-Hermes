@@ -10,7 +10,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Collections
-import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,6 +32,8 @@ import com.example.ui.design.AppCard
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppDivider
 import com.example.ui.design.AppEdgeToEdge
+import com.example.ui.design.AppIconSlot
+import com.example.ui.design.AppIcons
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppSectionHeader
@@ -128,7 +129,7 @@ fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit)
                         AppListGroup {
                             AppListRow(
                                 title = pick("Versiones de la Biblia", "Bible versions", "Versões da Bíblia"),
-                                leadingIcon = Icons.Outlined.MenuBook,
+                                leadingIcon = AppIcons.pair(AppIconSlot.BIBLE_VERSIONS).first,
                                 onClick = onOpenBibleCredits,
                                 modifier = Modifier.testTag("licenses_bible_credits")
                             )
