@@ -623,7 +623,8 @@ fun AppSheet(
                             content()
                             Spacer(Modifier.height(if (compact || footer != null) 16.dp else navInset + 16.dp))
                         }
-                        Row(Modifier.fillMaxWidth().then(if (compact) Modifier.padding(horizontal = 16.dp) else Modifier),
+                        Row(Modifier.fillMaxWidth().then(if (compact) Modifier.padding(horizontal = 16.dp)
+                            else if (footer != null) Modifier.padding(bottom = navInset) else Modifier),
                             horizontalArrangement = if (compact) Arrangement.End else Arrangement.Start,
                             verticalAlignment = Alignment.CenterVertically) { footer?.invoke(this) }
                     }, modifier = modifier.then(if (compact) Modifier.width(width).height(height).offset { androidx.compose.ui.unit.IntOffset(drag.toInt(), 0) }

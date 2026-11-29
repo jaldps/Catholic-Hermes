@@ -49,6 +49,7 @@ import com.example.ui.design.appIsLandscapePhone
 import com.example.ui.design.AppHeroHeader
 import com.example.ui.design.AppIconSlot
 import com.example.ui.design.AppIcons
+import com.example.ui.design.AppCard
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppSectionHeader
@@ -130,7 +131,7 @@ fun MyPathHub(
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Column(Modifier.weight(1f)) {
                         AppSectionHeader(tr("Hoy en mi camino", "Today on my path", "Hoje no meu caminho"), modifier = Modifier.testTag("my_path_today_header"))
-                        AppListGroup(Modifier.testTag("my_path_today")) {
+                        AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("my_path_today"), featured = true) {
                             AppListRow(
                                 title = tr("Hábitos", "Habits", "Hábitos"),
                                 subtitle = if (habits != null) tr("${habits.done} hechos · ${habits.pending} pendientes", "${habits.done} done · ${habits.pending} to go", "${habits.done} feitos · ${habits.pending} pendentes") else streak.toString(),
@@ -193,7 +194,7 @@ fun MyPathHub(
             AppSectionHeader(tr("Hoy en mi camino", "Today on my path", "Hoje no meu caminho"), modifier = Modifier.testTag("my_path_today_header"))
         }
         item(key = "today") {
-            AppListGroup(Modifier.testTag("my_path_today")) {
+            AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("my_path_today"), featured = true) {
                 // One row to habits: the two old rows ("Hábitos de hoy" and
                 // "Fidelidad") led to the same place. Reuse their exact copy;
                 // only the separator is new.

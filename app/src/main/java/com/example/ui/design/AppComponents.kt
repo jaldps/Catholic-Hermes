@@ -127,8 +127,9 @@ fun AppSectionHeader(
 fun AppCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
+    featured: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
-) = appKit().Card(modifier, onClick, content)
+) = appKit().Card(modifier, onClick, featured, content)
 
 @Composable
 fun AppListGroup(
@@ -174,8 +175,9 @@ fun AppSecondaryButton(
     onClick: () -> Unit,
     enabled: Boolean = true,
     leadingIcon: ImageVector? = null,
-    modifier: Modifier = Modifier
-) = appKit().SecondaryButton(label, onClick, enabled, leadingIcon, modifier)
+    modifier: Modifier = Modifier,
+    destructive: Boolean = false
+) = appKit().SecondaryButton(label, onClick, enabled, leadingIcon, modifier, destructive)
 
 @Composable
 fun AppSearchField(

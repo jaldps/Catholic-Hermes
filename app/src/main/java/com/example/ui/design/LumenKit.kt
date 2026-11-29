@@ -284,6 +284,12 @@ object LumenKit : AppKit {
                             )
                         }
 
+                        // The bottom gesture strip and the gap below the floating dock
+                        // are opaque; no scrolling text appears behind the system handle.
+                        if (dockShown && design.isCatholic1) {
+                            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                                .height(navInset + 10.dp).background(palette.canvasBottom))
+                        }
                         // The system clock and battery must never sit over scrolling
                         // content. The banner owns this strip only while it covers it.
                         if (!compact && design.isCatholic1 && !bannerCoversStatus) {
@@ -858,14 +864,14 @@ object LumenKit : AppKit {
     }
 
     @Composable
-    override fun Card(modifier: Modifier, onClick: (() -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
+    override fun Card(modifier: Modifier, onClick: (() -> Unit)?, featured: Boolean, content: @Composable ColumnScope.() -> Unit) {
         val design = LocalAppDesign.current
         val shape = design.shapes.card
         Column(
             modifier
                 .fillMaxWidth()
                 .lumenPress(onClick, 0.98f, shape = shape)
-                .appContentSurface(shape)
+                .appContentSurface(shape, featured)
                 .clip(shape)
                 .padding(design.spacing.cardPadding)
         ) {
@@ -1016,8 +1022,8 @@ object LumenKit : AppKit {
     }
 
     @Composable
-    override fun SecondaryButton(label: String, onClick: () -> Unit, enabled: Boolean, leadingIcon: ImageVector?, modifier: Modifier) {
-        AppSecondaryCapsule(label, onClick, modifier, leadingIcon, enabled)
+    override fun SecondaryButton(label: String, onClick: () -> Unit, enabled: Boolean, leadingIcon: ImageVector?, modifier: Modifier, destructive: Boolean) {
+        AppSecondaryCapsule(label, onClick, modifier, leadingIcon, enabled, destructive = destructive)
     }
 
     @Composable

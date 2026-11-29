@@ -42,6 +42,12 @@ Base: CatholicGPT `464ab265`. Trabajo aislado en `t073`, rama `ext/T-073`.
 - No existe una pantalla o estado vacío de favoritos en esta base; se incluye ill_empty_heart, sin inventar un destino. Se conserva la barra de desconexión aprobada sin el pulido opcional.
 - Diff limpio. Pendiente compilación conjunta y capturas (en especial Noche forzada con sistema Día).
 
-## Punto 6
+## Punto 6 · Capa compartida
 
-Pendientes, salvo el velo descrito en el punto 1. T-070 está aprobado y el punto 5 desbloqueado. Este informe se actualizará con cada punto.
+- 6.1: velo de la barra de estado, publicado con el punto 1.
+- 6.2: un encabezado de raíz con logo solo cuando no hay una navegación de vuelta activa; los detalles con flecha no pintan el logo ni el título de raíz.
+- 6.3: AppSecondaryButton/AppSecondaryCapsule aceptan destructive = true; contorno y texto #9B2C2C Día, #E59A8E Noche (para mantener legibilidad). Hermes ya tiene una implementación local en Confesión; el coordinador puede sustituirla por AppSecondaryButton(..., destructive = true) conservando su confirmación de borrado. No se modifica su pantalla.
+- 6.4: AppCard(featured = true) en «Hoy en mi camino», vertical y horizontal, mismo radio. Baño ivory.100 al 60 % Día; 8 % Noche para conservar la superficie oscura y el contraste con los textos marfil. Decisión de contraste a revisar por el crítico.
+- 6.5: AppSheet reserva los insets de navegación también cuando tiene footer fijo; si no tiene footer ya reservaba el margen en el contenido.
+- 6.6: franja opaca del lienzo bajo el dock, incluyendo el hueco de 10 dp y el inset inferior.
+- Pendiente compilación conjunta final y capturas. Sin cambios en contenido religioso, datos, versiones, Room o firma de producción.

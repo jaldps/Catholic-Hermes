@@ -408,7 +408,7 @@ private fun AppHeaderFrame(
         return
     }
     if (LocalAppDesign.current.isCatholic1) {
-        Catholic1Banner(title, root, edgeToEdge, modifier, eyebrow, meta, metaIcon, titleTag, actions)
+        Catholic1Banner(title, root && LocalBackOverrides.current?.effective == null, edgeToEdge, modifier, eyebrow, meta, metaIcon, titleTag, actions)
         return
     }
     val design = LocalAppDesign.current
@@ -1153,13 +1153,15 @@ fun AppSecondaryCapsule(
     icon: ImageVector? = null,
     enabled: Boolean = true,
     fillWidth: Boolean = false,
-    tag: String? = null
+    tag: String? = null,
+    destructive: Boolean = false
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val p = design.palette
     val compact = appIsLandscapePhone()
     val shape = design.shapes.button
+    val destructiveInk = if (design.isDark) Color(0xFFE59A8E) else Color(0xFF9B2C2C)
     Row(
         modifier
             .then(if (fillWidth) Modifier.fillMaxWidth() else Modifier)
@@ -1167,7 +1169,8 @@ fun AppSecondaryCapsule(
             .lumenPress(onClick, 0.97f, enabled = enabled, shape = shape)
             .then(
                 // Catholic1 secondary (CATHOLIC1.md §5.4): a 1.5dp navy outline (ivory at night), no fill.
-                if (design.isCatholic1) Modifier.border(1.5.dp, if (design.isDark) p.textPrimary else Color(0xFF10345C), shape)
+                if (destructive) Modifier.border(1.5.dp, if (enabled) destructiveInk else p.inkQuiet, shape)
+                else if (design.isCatholic1) Modifier.border(1.5.dp, if (design.isDark) p.textPrimary else Color(0xFF10345C), shape)
                 else if (design.opaqueMaterial()) Modifier
                     .background(if (design.isDark) Color.White.copy(alpha = 0.12f) else Color.Black.copy(alpha = 0.05f), shape)
                     .then(if (design.isDark) Modifier.border(1.dp,
@@ -1179,7 +1182,7 @@ fun AppSecondaryCapsule(
         horizontalArrangement = Arrangement.Center,
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val ink = if (!enabled) p.inkQuiet else if (design.isCatholic1 && !design.isDark) Color(0xFF10345C) else p.textPrimary
+        val ink = if (!enabled) p.inkQuiet else if (destructive) destructiveInk else if (design.isCatholic1 && !design.isDark) Color(0xFF10345C) else p.textPrimary
         if (icon != null) {
             Icon(icon, null, tint = ink, modifier = Modifier.size(20.dp))
             Spacer(Modifier.width(10.dp))

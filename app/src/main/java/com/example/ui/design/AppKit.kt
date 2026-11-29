@@ -82,6 +82,7 @@ interface AppKit {
     fun Card(
         modifier: Modifier,
         onClick: (() -> Unit)?,
+        featured: Boolean,
         content: @Composable ColumnScope.() -> Unit
     )
 
@@ -134,7 +135,8 @@ interface AppKit {
         onClick: () -> Unit,
         enabled: Boolean,
         leadingIcon: ImageVector?,
-        modifier: Modifier
+        modifier: Modifier,
+        destructive: Boolean
     )
 
     @Composable

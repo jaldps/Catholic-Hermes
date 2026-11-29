@@ -126,11 +126,14 @@ fun Modifier.lumenGlass(shape: Shape, strong: Boolean = false, lifted: Boolean =
 }
 
 /** Content glass: the dense, calm pane reading text sits on. */
-fun Modifier.appContentSurface(shape: Shape): Modifier = composed {
+fun Modifier.appContentSurface(shape: Shape, featured: Boolean = false): Modifier = composed {
     val design = LocalAppDesign.current
     if (design.opaqueMaterial()) {
         val p = design.palette
-        background(p.groupedSurface, shape)
+        val fill = if (featured && design.isCatholic1)
+            androidx.compose.ui.graphics.lerp(p.groupedSurface, Color(0xFFFCF4E0), if (design.isDark) 0.08f else 0.60f)
+        else p.groupedSurface
+        background(fill, shape)
             .border(if (design.highContrast) 1.5.dp else if (design.isSanctuary) 0.75.dp else 0.5.dp,
                 if (design.highContrast || design.isSanctuary) p.hairline else p.separator, shape)
     } else liquidPane(shape, design.glassSpec(GlassRole.Content))
