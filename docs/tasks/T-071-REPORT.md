@@ -34,6 +34,27 @@ El segmentado común no permitía asignar un testTag a una opción individual. S
 - Validación: `:app:assembleDebug` completado correctamente (5m 56s, 39 tareas: 7 ejecutadas y 32 actualizadas). `T071ChapletShotsTest`, exclusivamente capturas, correcto al 100 % (4m 37s) y al 130 % (1m 55s).
 - Capturas: `docs/tasks/T-071-shots/otras-coronillas/{catalogo,siete_dolores_cabecera,siete_dolores_lectura}_{dia,noche}_{100,130}.png`: 12 PNG al 60 %, 493×1069 px. Inspeccionadas las 12: título, búsqueda, miniaturas y descripciones completas dentro de las filas visibles; el catálogo continúa por desplazamiento. Sesión sintética de Siete Dolores: paso 13 de 64, segunda de siete cuentas pequeñas, atribución completa, V/R y transporte legibles en ambos tamaños. La cabecera usa ya la base 2.0.2. La barra compacta en lectura sigue identificando el destino Rosario; se conserva el destino y se deja al crítico la observación del bloque 1. No se han probado en teléfono ni ejecutado suites largas.
 
+## Revisión 1 · Rosario y Coronilla (29-nov)
+
+Base del crítico: a472385b. Se leyó T-071-REVIEW y T-071-CRITICA-1 y se incorporó origin/CatholicGPT ed841e04 sin conflictos (merge 974b691a). Catálogo y optionTags aprobados; iconos aprobados con M7. H2 queda expresamente para el coordinador, sin cambios del scaffold por Chaty.
+
+| Punto | Cambio | Commit |
+|---|---|---|
+| H1 | Imagen 16:9 después de la oración, enlace de detalle bajo título y selector de misterios en el antetítulo. No reiniciar scroll por sección. | 20afb773 |
+| M1 | Descontar status bar + 52 + 8 dp al recolocar la oración. | c9a5c735 |
+| M2 | AppInlineTitle de la devoción activa, ES/EN/PT. | 571dead7 |
+| M3 | Paso N de M informativo (con rango semántico), una sola entrada Opciones. | 39f03989 |
+| M4 | Guía como Switch y estado, Aa con nombre accesible, Otras sin lectura del triángulo. | 98fae423 |
+| M5 | Guía/Aa/Opciones en caption, iconos 20 dp en textSecondary, área mínima 44 dp. Guía activa con documento relleno. | 350d3f54 |
+| M6 | Noche: cuenta actual marfil con anillo fino accent, V/R como texto, un solo relleno de acción. | 96a7bff2 |
+| M7 | Libro de Leer con contorno idéntico y 1,75 dp en ambos estados, relleno con canal central; halo cerrado con ry exterior 1,8 y centro 3,6, cabeza en 11. | 142440e7 |
+| L | Ancho común V/R medido, remember de medida, crédito footnote, título de oración también en Coronilla, orden de lectura de la tira, recorte de imágenes verticales arriba. | 6ce42195 |
+
+- Shared fixes separados: ba1e617a (enlace opcional del antetítulo de AppDetailHeader, solo Catholic1) y a654b192 (optionDescriptions opcional, compatible con consumidores existentes). Se solicita revisión de ambos por el coordinador; H2 permanece ajeno a estos cambios.
+- M7: el límite superior geométrico del halo es y=1,8 (0,2 unidades menos que el margen nominal de 2; se respeta ry=1,8 y centro=3,6 sin que un trazo exterior amplíe el límite). El libro histórico de Guía vuelve a 1,5 dp para no alterar horizontal (L10); Guía vertical usa documento y Leer tiene su propio vector. El halo no toca la cabeza.
+- L5 conserva hairline por especificación; L7 se deja el catálogo aprobado, incluyendo la sugerencia «Para hoy» y su pertenencia al grupo. L8 desaparece con el chevron eliminado; L4 resuelto por enlace a la derecha. T-076 asigna los marcadores reales al coordinador; no se simula un marcador en T-071.
+- Validación provisional: primer assembleDebug falló únicamente por FontWeight sin calificar en el nuevo antetítulo; corregido en 27e57728. M1 ajustado en 2fca419f para aplicar el límite seguro al entrar en la tarjeta. Segundo assembleDebug en curso; capturas de revisión y dock preparadas, todavía no generadas ni inspeccionadas. Las 28 imágenes anteriores quedan como referencia histórica de la revisión del crítico, no como evidencia de estas correcciones.
+
 ## Pendientes de entrega
 
 - Orar raíz, lector de oración, día de novena y Noche: pendientes de compilar, capturar y publicar. No forman parte de la entrega de coronillas.
