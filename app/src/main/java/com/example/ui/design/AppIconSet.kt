@@ -21,7 +21,6 @@ import androidx.compose.material.icons.filled.LibraryBooks
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.LocalLibrary
 import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.Route
@@ -47,7 +46,6 @@ import androidx.compose.material.icons.outlined.LibraryBooks
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.LocalLibrary
 import androidx.compose.material.icons.outlined.LocationOn
-import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Newspaper
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Route
@@ -99,7 +97,7 @@ object AppIcons {
     fun pair(slot: AppIconSlot): Pair<ImageVector, ImageVector> = when (slot) {
         AppIconSlot.HOME -> Icons.Outlined.Home to Icons.Filled.Home
         AppIconSlot.HABITS -> Icons.Outlined.CheckCircle to Icons.Filled.CheckCircle
-        AppIconSlot.BIBLE -> Icons.Outlined.MenuBook to Icons.Filled.MenuBook
+        AppIconSlot.BIBLE -> DevotionalGlyphs.bookOutlined to DevotionalGlyphs.bookFilled
         AppIconSlot.CATECHISM -> Icons.Outlined.School to Icons.Filled.School
         AppIconSlot.ROSARY -> DevotionalGlyphs.rosaryOutlined to DevotionalGlyphs.rosaryFilled
         AppIconSlot.PRAYERS -> DevotionalGlyphs.foldedHandsOutlined to DevotionalGlyphs.foldedHandsFilled
