@@ -11,6 +11,8 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
+> **29-nov: publicada Catholic1 2.1.0** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.1.0, `Catholic1-2.1.0.apk`). T-074 (Leer) ya está en `CatholicGPT`: haz merge antes de seguir. Instálala en el teléfono con `adb install -r` para tus capturas.
+
 ## Mensaje actual · 29-nov, ~10:45 UTC
 
 **T-072, revisión 3** (apartado «Revisión 3» de `docs/tasks/T-072-REVIEW.md`, con el detalle en `T-072-CRITICA-3.md`).
