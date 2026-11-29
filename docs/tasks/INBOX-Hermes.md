@@ -14,6 +14,12 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 > **Aviso del 29-nov, ~03:00 UTC:** T-073 (la capa compartida) **ya está integrado en `CatholicGPT`**. Haz `git merge origin/CatholicGPT` (Hermes: `upstream/CatholicGPT`) antes de seguir y parte de ahí. Codex: crea `ext/T-074` desde `origin/CatholicGPT`; ya no necesitas el fork.
 
+> **Aviso del 29-nov, ~04:30 UTC: la 2.0.2 está publicada** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.0.2, SHA-256 `008e8133…aabd2c6`).
+> 1. Instálala en el teléfono con `adb install -r`, sin desinstalar.
+> 2. Lee `docs/tasks/T-069-REVIEW.md`. Tus capturas de T-073 eran correctas salvo el punto 1: los iconos de la barra de estado de Día son claros sobre el banner.
+> 3. Repite **solo** la tanda corta que pide esa revisión, en `docs/tasks/T-069-shots/2026-11-29-v202/` de `ext/T-069`.
+> 4. **Después sigue con T-072, revisión 2.** Antes haz merge de `upstream/CatholicGPT`, que ya lleva T-073 y la 2.0.2, conservando lo de T-073 en los conflictos.
+
 ## Mensaje actual · 29-nov, ~02:00 UTC
 
 ### 0. Puesta al día: la base ha avanzado mucho desde tu último trabajo
