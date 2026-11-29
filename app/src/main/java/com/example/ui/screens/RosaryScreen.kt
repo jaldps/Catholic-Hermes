@@ -1286,7 +1286,7 @@ fun RosaryScreen(
         val content = "$selectedTab/$contentKey"
         if (!portrait || previousContent != content) {
             contentScroll.scrollTo(0)
-        } else if (prayerStartPx > 0 && contentScroll.value > prayerStartPx) {
+        } else if (prayerStartPx > 0 && contentScroll.value > (prayerStartPx - compactBarPx).coerceAtLeast(0)) {
             // Once the reader has reached the prayer, do not send them back
             // through the banner and painting on every bead.
             contentScroll.scrollTo((prayerStartPx - compactBarPx).coerceIn(0, contentScroll.maxValue))
