@@ -451,7 +451,7 @@ fun BeadReel(
                     } * dpx
                     if (emphasis > 0f && !dimmed) {
                         if (night) drawCircle(palette.accent, radius + 2f * dpx, centre,
-                            alpha = opacity * emphasis, style = Stroke(1.25f * dpx))
+                            alpha = opacity * emphasis, style = Stroke(1.75f * dpx))
                         else drawCircle(palette.accent, radius + 4f * dpx, centre,
                             alpha = opacity * emphasis * 0.22f)
                     }

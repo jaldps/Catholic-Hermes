@@ -62,6 +62,14 @@ Base del crítico: a472385b. Se leyó T-071-REVIEW y T-071-CRITICA-1 y se incorp
 - Un solo AppListGroup para Otras coronillas y Ayúdame a orar, con pozos de icono del catálogo común y las etiquetas de navegación existentes. Espacios de las tarjetas, búsquedas y mosaicos mediante cardGap/sectionGap. Manos en Básicas y corazón en Intenciones, con el color de texto del tema.
 - :app:assembleDebug correcto (6m 4s, 39 tareas, 5 ejecutadas). T071OrarShotsTest correcto al 100 % (3m 56s) y 130 % (1m 12s). Cuatro PNG al 60 % (493×1069 px) inspeccionados, en `docs/tasks/T-071-shots/orar/`: `orar_{dia,noche}_{100,130}_411x891.png`. Las dos filas quedan completas y legibles en ambas escalas, los primeros mosaicos visibles al 100 %; al 130 % el mosaico continúa debajo del dock y requiere desplazamiento. El título adaptativo Oraciones/Orar y el dock Mi camino/Ruta son comportamiento preexistente. Sin suite general, teléfono ni verificación interactiva. Crítico pendiente del coordinador.
 
+## Revisión 2 · seguimiento sobre Catholic1 2.2.0
+
+- Nueva rama ext/T-071b y worktree independiente t071b desde origin/CatholicGPT 3aaf74e7 (la entrega anterior e8f3282 está integrada y aprobada con cambios). La corrección H2 y la Virgen grande son del coordinador.
+- Básicas: cruz latina de contorno de 1,75 dp, común a mosaico y categoría; las manos juntas quedan reservadas al destino Orar.
+- Enlaces de misterio/coronilla con altura mínima 48 dp, peso Medium igual al antetítulo y 8 dp antes del selector. Se conserva la acción real. Etiqueta de acción «Cambiar misterios» localizada ES/EN/PT, sin sustituir el texto visible; ampliación opcional de AppDetailHeader en Shared fix separado.
+- Guía mantiene Role.Switch y ToggleableState sin descripción de expansión; Opciones usa la devoción correspondiente. 8 dp de aire sobre el transporte y anillo nocturno de 1,75 dp. Sin cambios en textos ni motor, horizontal o teléfono.
+- :app:assembleDebug correcto (4m 1s, 39 tareas: 20 ejecutadas y 19 desde caché). Capturas de revisión 2 pendientes; se conserva el histórico de revisión 1.
+
 ## Pendientes de entrega
 
 - Lector de oración, día de novena y Noche: pendientes de compilar, capturar y publicar. Marcadores reales sujetos a T-076.

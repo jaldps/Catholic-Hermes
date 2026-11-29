@@ -80,6 +80,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalConfiguration
@@ -663,8 +666,17 @@ private data class PrayerCategoryTile(
     val category: PrayerCategory?
 )
 
+private val basicPrayerCross by lazy {
+    ImageVector.Builder("BasicPrayerCross", 24.dp, 24.dp, 24f, 24f).apply {
+        path(stroke = SolidColor(Color.Black), strokeLineWidth = 1.75f, strokeLineCap = StrokeCap.Round) {
+            moveTo(12f, 3f); lineTo(12f, 21f)
+            moveTo(5f, 9f); lineTo(19f, 9f)
+        }
+    }.build()
+}
+
 private fun prayerTiles(language: AppLanguage): List<PrayerCategoryTile> = listOf(
-    PrayerCategoryTile("basic", language.pick("Básicas", "Basics", "Básicas"), com.example.ui.design.DevotionalGlyphs.foldedHandsOutlined, null, PrayerCategory.BASIC),
+    PrayerCategoryTile("basic", language.pick("Básicas", "Basics", "Básicas"), basicPrayerCross, null, PrayerCategory.BASIC),
     PrayerCategoryTile("all", language.pick("Intenciones", "Intentions", "Intenções"), Icons.Outlined.FavoriteBorder, null, null),
     PrayerCategoryTile("family", language.pick("Familia", "Family", "Família"), Icons.Outlined.People, "family", null),
     PrayerCategoryTile("protection", language.pick("Protección", "Protection", "Proteção"), Icons.Outlined.Shield, "protection", null),
@@ -692,7 +704,7 @@ private fun seasonDot(season: LiturgicalSeason): Color = when (season) {
 }
 
 private fun categoryIcon(category: PrayerCategory): ImageVector = when (category) {
-    PrayerCategory.BASIC -> com.example.ui.design.DevotionalGlyphs.foldedHandsOutlined
+    PrayerCategory.BASIC -> basicPrayerCross
     PrayerCategory.MORNING_NIGHT -> Icons.Outlined.WbTwilight
     PrayerCategory.MARIAN -> Icons.Outlined.LocalFlorist
     PrayerCategory.EUCHARISTIC -> Icons.Outlined.WbSunny
