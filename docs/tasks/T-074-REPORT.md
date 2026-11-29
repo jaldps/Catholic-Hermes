@@ -1,6 +1,68 @@
 # T-074 · Leer y sus lectores en Catholic1
 
-Base `fork/ext/T-073` en `80755a5`. Consulté el buzón, `AGENTS.md`, el informe de T-073 y la especificación aprobada `CATHOLIC1.md`. La URL de la maqueta devolvió la página contenedora y no pude verificar el contenido de la maqueta en ella. Usé el plano escrito §7.
+## Revisión 1 (respuesta a la crítica de ronda 1, rama `ext/T-074-coord`)
+
+Base de la ronda 1: `origin/CatholicGPT` @ `291402f` (L16: la línea de la base de Codex de abajo describe solo su entrega de la portada). Un commit por punto. Cada uno compiló con `:app:compileDebugKotlin`. Las capturas (`appleLight`, `appleDark` y `catholic1GlyphSheet`, en ES) terminaron con BUILD SUCCESSFUL. No se ejecutó ninguna suite.
+
+| Punto | Qué se hizo | Commit |
+|---|---|---|
+| **M1** salto a versículo | El salto deja el versículo a `top + 72 dp`, como en el Catecismo. Al saltar se avisa al scaffold de que el banner se ha ido, y la barra compacta aparece (antes quedaba texto bajo la hora). Se hizo lo mismo en el Catecismo. | f316616 y el commit de capturas |
+| **M2** citas del Catecismo | `CatechismScreen(onOpenBible = …)` es opcional. Las citas bíblicas de los párrafos («Mt 28,19-20») y de la «Escritura clave» son enlaces (`LinkAnnotation`), en `accent` y subrayadas, no solo por color. Las reconoce `BibleReferenceQuery`, el mismo analizador que el buscador. Las fuentes que no son bíblicas (DV, Padres) siguen como texto. Están cableadas desde el Catecismo de Leer, que vuelve al Catecismo al salir del lector, y desde `MainApp.kt`, con una línea: `onOpenBible = onOpenBible`. Límite: las abreviaturas que la app no conoce («1 Tm», por ejemplo; sí conoce «1 Tim» y «1 Timoteo») quedan sin enlace. | 9224abe |
+| **M3** navegación coherente | Un plan abierto desde Leer lleva sus lecturas del Catecismo al Catecismo dentro de Leer, en el párrafo, y el dock sigue en Leer. Atrás vuelve al plan. Los números 4 y 5 son ahora `LeerPlansTab` y `LeerCatechismTab`. Lo correcto (callbacks de `MainApp` y un enum) sigue pendiente para el coordinador. | 7d2fc8d |
+| **M4** lección en horizontal | El banner sale solo en vertical. En un teléfono horizontal el título va en línea, como en el lector bíblico. | 02c0c24 |
+| **M5** Misa duplicada (dueño) | Se quita la fila «Lecturas de la Misa» de la raíz. Se entra por el segmento Biblia \| Misa \| Estudio. El tag `bible_mass_entry` desaparece con ella: era nuevo en T-074 y ningún test lo usa. L2 deja de aplicar. | 32d923b |
+| **M6** barra única y capa compartida | Hay tres piezas nuevas en la capa compartida, y otro commit las adopta en Biblia y Catecismo (detalle debajo de la tabla). | c1569f6, 1be86c4, 3d552b6, 0a48073 |
+| **M7** «Marcar» (dueño) | No se implementa: se hará en T-076. La barra ya tiene un hueco `third` libre para ese botón. | — |
+| **M8** capturas | Antes de cada método se borran el sitio de lectura (Biblia y Catecismo) y el progreso de los planes. Día y Noche salen en el mismo estado. Hay capturas nuevas (lista debajo de la tabla). | test de capturas |
+| **M9** anillo del plan | La cifra cuenta los días leídos: «0 leídos», «1 leído» (EN «read», PT «lidos»). Ya no contradice «Día 1 de 365». | f316616 |
+
+Detalle de **M6**:
+- `AppReadingBar` (`AppComponents.kt`):
+  - una sola píldora opaca, con sombra P3 de día;
+  - Escuchar como único oro, «Aa» y el hueco `third` para «Marcar» (T-076);
+  - huecos `start`, `center` y `end` para los controles propios de cada lector;
+  - un velo del lienzo de 24 dp encima de la barra y hasta el borde de la pantalla (L14).
+- La adoptan:
+  - el lector bíblico: anterior · capítulo y progreso · Escuchar · Aa · siguiente, con todos los tags;
+  - el Catecismo: Contenido · Aa. No tiene narración, así que no hay Escuchar.
+- `AppSearchBar(clearLabel, clearTag)`: «Borrar», «Clear» o «Limpar». TalkBack ya no dice «Clear» en ES ni en PT. El Catecismo deja su campo propio y usa el común, con `search_clear_button`.
+- `AppIconSlot.MASS`: un cáliz propio (copa, nudo, pie; trazo 1,75; contorno y relleno). Va en el pozo de la tarjeta «Misa de hoy». A 24 dp recuerda un poco a un reloj de arena: el dueño aprueba el glifo.
+
+Capturas nuevas de **M8**:
+- la raíz después de leer, con la barra en `accent`;
+- el salto a Jn 1,14;
+- «Continuar la lectura» en el Catecismo;
+- una fila «Leído» con ✓;
+- la lámina de glifos con el cáliz.
+
+Las hojas «Aa», de versículo y de capítulos se abren en su propia ventana (`Dialog`). Esta captura no las pinta, así que siguen sin evidencia. Hacen falta capturas del teléfono.
+
+**L hechos:**
+- textos: «Comienza aquí», «Continuar la lectura» (Leer y Catecismo), EN «In progress» y «Plan in progress»;
+- rangos con raya corta (14–17) al mostrarlos en cursos;
+- tarjeta de Leer: chevron (L4) y 12 dp antes de la cápsula sin imagen (L3);
+- `p.brand` directo (L6);
+- descripción de planes en `subhead` (L1);
+- «Leyendo ahora» para TalkBack en la Misa (L12);
+- velo bajo la barra (L14);
+- la base corregida (L16).
+
+**Siguen abiertos:**
+- L5: `AppIconWell(text)`;
+- L7: la cita repetida en la lección y los dos «completar»;
+- L10 y L11: antetítulos;
+- L13: cristal restante;
+- L15: riesgo de tests no ejecutados, sobre todo `CatechismIndexTest`, que exige un solo `ccc_breadcrumb`. Hay dos sitios, bajo el título y fijado, y solo uno se compone a la vez;
+- L17: `waitUntil`;
+- la imagen por curso (decide el dueño).
+
+**Tags:** `git diff 7e1b6e5 -- app/src/main | grep -E '^-.*(testTag|tag = )'`. Cada línea quitada vuelve a estar en el código, salvo `bible_mass_entry`, que se quita con la fila (M5). Las que pasan a la barra común (`prev_chapter_button`, `next_chapter_button`, `bible_reader_listen`, `bible_reader_text_button`, `catechism_contents_button`, `catechism_appearance_button`) y al buscador común (`ccc_search_input`, `compendium_search_input`, `search_clear_button`, `bible_search_input`) llegan como parámetros `*Tag`.
+
+Capturas renovadas en `T-074-shots/` (mismos nombres) y nuevas: `leer/*-tras-leer`, `lector-capitulo/*-salto-jn-1-14`, `catecismo/*-continuar`, `planes/*-dia-leido`, `glifos/caliz.png`.
+
+---
+
+Base de la entrega de Codex (pantalla 1): `fork/ext/T-073` en `80755a5`. Consulté el buzón, `AGENTS.md`, el informe de T-073 y la especificación aprobada `CATHOLIC1.md`. La URL de la maqueta devolvió la página contenedora y no pude verificar el contenido de la maqueta en ella. Usé el plano escrito §7.
 
 ## 1. Leer (Codex, `ext/T-074` @ `10fe098`)
 

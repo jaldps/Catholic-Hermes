@@ -31,6 +31,8 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performTextClearance
+import kotlinx.coroutines.flow.first
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTouchInput
@@ -152,6 +154,14 @@ class FullAppScreenshotTest {
             .build()
         val tts = LiturgicalTtsManager(context)
         val store = UserPreferencesStore(context)
+        // Each method starts from the same state (T-074 M8): no reading place, no plan begun, so Day and
+        // Night captures compare like with like.
+        listOf("bible_reader", "reading_position", "catechism_reader").forEach {
+            context.getSharedPreferences(it, android.content.Context.MODE_PRIVATE).edit().clear().commit()
+        }
+        kotlinx.coroutines.runBlocking {
+            store.planProgress.first().keys.forEach { store.restartPlan(it) }
+        }
         val prefs = UserPreferences(
             language = language,
             designLanguage = identity.id,
@@ -322,6 +332,18 @@ class FullAppScreenshotTest {
                             detail("chapter") { compose.onNodeWithTag("bible_continue_reading").performClick(); settle() }
                             detail("chapter_scroll") { swipeUp(300) }
                             back()
+                            // The root after a reading: «Continuar la lectura» with the chapter's progress in accent.
+                            detail("root_resume") { compose.onNodeWithTag("bible_book_directory").performScrollToIndex(0); settle() }
+                            // A jump to a verse (Jn 1,14) through the verse search: the verse clears the compact bar.
+                            detail("jump") {
+                                compose.onNodeWithTag("bible_search_input").performTextInput(tr("se hizo carne", "made flesh", "se fez carne"))
+                                compose.waitUntil(30_000) { compose.onAllNodesWithTag("bible_verse_result_0").fetchSemanticsNodes().isNotEmpty() }
+                                compose.onNodeWithTag("bible_book_directory").performScrollToNode(hasTestTag("bible_verse_result_0")); settle()
+                                compose.onNodeWithTag("bible_verse_result_0").performClick(); settle()
+                            }
+                            back()
+                            compose.onNodeWithTag("bible_search_input").performTextClearance(); settle()
+                            compose.onNodeWithTag("bible_book_directory").performScrollToIndex(0); settle()
                             detail("mass") { compose.onNodeWithText(tr("Misa", "Mass", "Missa")).performClick(); settle() }
                             detail("mass_scroll") { swipeUp(500) }
                             detail("study") { compose.onNodeWithTag("daily_missal_screen").performScrollToIndex(0); settle(); compose.onNodeWithText(tr("Estudio", "Study", "Estudo")).performClick(); settle() }
@@ -340,6 +362,11 @@ class FullAppScreenshotTest {
                                 }
                                 compose.waitForIdle()
                             }
+                            // Back on the index: «Continuar la lectura», the one featured card.
+                            detail("continue") {
+                                compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+                                compose.waitForIdle(); Thread.sleep(1500); compose.waitForIdle()
+                            }
                         }
                         AppDestination.PLANS -> {
                             val firstPlan = androidx.compose.ui.test.SemanticsMatcher("first plan card") {
@@ -348,6 +375,12 @@ class FullAppScreenshotTest {
                             detail("plan") { compose.onAllNodes(firstPlan)[0].performClick(); compose.waitForIdle() }
                             detail("plan_started") {
                                 if (compose.onAllNodesWithTag("plan_start").fetchSemanticsNodes().isNotEmpty()) compose.onNodeWithTag("plan_start").performClick(); compose.waitForIdle(); Thread.sleep(1500); compose.waitForIdle() }
+                            // A day marked as read: the rows say «Leído» with a check, not by colour alone.
+                            detail("plan_read") {
+                                compose.onNodeWithTag("plan_detail_screen").performScrollToNode(hasTestTag("plan_mark_done"))
+                                compose.onNodeWithTag("plan_mark_done").performClick(); compose.waitForIdle(); Thread.sleep(1500)
+                                compose.onNodeWithTag("plan_detail_screen").performScrollToNode(hasTestTag("plan_day_title")); compose.waitForIdle()
+                            }
                         }
                         AppDestination.SEARCH -> detail("empty") {
                             compose.onNodeWithTag("search_field").performTextInput("zzzzqxt073")
@@ -446,12 +479,13 @@ class FullAppScreenshotTest {
             SanctaFidesTheme(darkModeSetting = "LIGHT", reduceMotion = true) {
                 val p = com.example.ui.theme.LocalAppDesign.current.palette
                 androidx.compose.foundation.layout.Column(
-                    Modifier.fillMaxWidth().height(320.dp).background(p.canvas).padding(16.dp),
+                    Modifier.fillMaxWidth().height(420.dp).background(p.canvas).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     listOf(com.example.ui.design.AppIconSlot.PRAYERS to "folded_hands",
                         com.example.ui.design.AppIconSlot.ROSARY to "rosary",
-                        com.example.ui.design.AppIconSlot.SAINTS to "halo").forEach { (slot, name) ->
+                        com.example.ui.design.AppIconSlot.SAINTS to "halo",
+                        com.example.ui.design.AppIconSlot.MASS to "chalice").forEach { (slot, name) ->
                         val (outline, filled) = com.example.ui.design.AppIcons.pair(slot)
                         androidx.compose.material3.Text(name, color = p.textPrimary)
                         androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(24.dp),
@@ -467,7 +501,7 @@ class FullAppScreenshotTest {
         compose.waitForIdle()
         val bitmap = compose.runOnIdle {
             val view = appComposeView()
-            Bitmap.createBitmap(view.width, 640, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
+            Bitmap.createBitmap(view.width, 840, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
         }
         File(outputDir, "catholic1_glyphs.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
         bitmap.recycle()
