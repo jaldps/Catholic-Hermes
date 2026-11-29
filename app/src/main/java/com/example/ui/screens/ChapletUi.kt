@@ -46,6 +46,7 @@ import com.example.data.repository.ChapletCatalog
 import com.example.data.repository.ChapletGroup
 import com.example.data.repository.ChapletVariable
 import com.example.ui.design.AppChip
+import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppPrimaryButton
 import com.example.ui.design.AppSearchField
 import com.example.ui.design.AppSecondaryButton
@@ -136,16 +137,16 @@ private fun ChapletRow(chaplet: Chaplet, lang: AppLanguage, selected: Boolean, t
         ArtThumb(chaplet.imagePath, Modifier.size(48.dp), maxWidthPx = 144)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
-            Text(chaplet.title.get(lang), style = styles.body, color = p.textPrimary, maxLines = 2)
+            Text(chaplet.title.get(lang), style = styles.body, fontWeight = FontWeight.SemiBold, color = p.textPrimary)
             val whenText = chaplet.whenToPray.get(lang)
             if (whenText.isNotBlank()) {
                 Spacer(Modifier.height(2.dp))
-                Text(whenText, style = styles.footnote, color = p.textSecondary, maxLines = 2)
+                Text(whenText, style = styles.subhead, color = p.textSecondary)
             }
         }
         if (selected) {
             Spacer(Modifier.width(10.dp))
-            Icon(Icons.Rounded.Check, null, tint = p.accent, modifier = Modifier.size(22.dp))
+            Icon(Icons.Rounded.Check, null, tint = p.brand, modifier = Modifier.size(22.dp))
         }
     }
 }
@@ -155,12 +156,12 @@ private fun CatalogHeader(text: String, tag: String) {
     val design = LocalAppDesign.current
     Text(
         text,
-        style = LocalAppTextStyles.current.eyebrow,
-        color = design.palette.textSecondary,
+        style = LocalAppTextStyles.current.title3,
+        color = design.palette.textPrimary,
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = design.spacing.gutter + 4.dp)
-            .padding(top = 12.dp, bottom = 6.dp)
+            .padding(top = design.spacing.sectionGap, bottom = design.spacing.cardGap)
             .testTag(tag)
             .semantics { heading() }
     )
@@ -184,7 +185,6 @@ internal fun ChapletCatalogSheet(
     val styles = LocalAppTextStyles.current
     val landscape = appWindowClass() == AppWindowClass.LandscapePhone
     var query by rememberSaveable { mutableStateOf("") }
-    val shape = RoundedCornerShape(20.dp)
     AppSheet(
         onDismiss = onDismiss,
         title = lang.pick("Otras coronillas", "Other chaplets", "Outras coroinhas"),
@@ -196,9 +196,9 @@ internal fun ChapletCatalogSheet(
             placeholder = lang.pick("Buscar coronilla", "Search chaplets", "Buscar coroinha"),
             modifier = Modifier.padding(horizontal = design.spacing.gutter).testTag("chaplet_search")
         )
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(design.spacing.cardGap))
         val list: @Composable (List<Chaplet>, String) -> Unit = { items, prefix ->
-            Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).lumenGlass(shape, lifted = false)) {
+            AppListGroup {
                 items.forEachIndexed { i, c ->
                     ChapletRow(c, lang, c.id == currentId, "$prefix${c.id}") { onPick(c) }
                     if (i < items.lastIndex) Box(Modifier.fillMaxWidth().padding(start = 74.dp).height(0.5.dp).background(p.separator))

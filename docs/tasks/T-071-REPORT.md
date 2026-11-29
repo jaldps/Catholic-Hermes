@@ -25,3 +25,10 @@ El segmentado común no permitía asignar un testTag a una opción individual. S
 - Validación: :app:assembleDebug correcto en 6m 33s (salida 0, 5 tareas ejecutadas, 34 actualizadas). T071RosaryShotsTest, solo para capturas, ejecutado al 100 % (4m 39s) y 130 % (1m 27s), ambos correctos. Sin suite general ni teléfono.
 - Capturas: `docs/tasks/T-071-shots/rosario/{rosario,coronilla}_{cabecera,lectura}_{dia,noche}_{100,130}.png` (16 PNG, 493×1069 px, al 60 % de 822×1782). Inspeccionadas las 16: lectura V/R, créditos completos, selector y transporte legibles también al 130 %, sin solapamiento del texto con las acciones. La cabecera completa requiere desplazar para llegar al hilo y a la oración; se incluye la vista desplazada de lectura. El contador local de decena se conserva por su significado en la oración, no como otra barra de progreso.
 - Observación para el crítico/capa compartida: en la captura de Coronilla inmediatamente tras cambiar de pestaña, permanece la barra compacta con el título del destino Rosario sobre el banner. No se altera el scaffold compartido en este lote. Revisar con la versión de cabecera 2.0.2, posterior a la base de estas capturas (1e768e84). Crítico independiente pendiente antes de integrar.
+
+## 2 · Otras coronillas
+
+- Después de publicar Rosario, merge sin conflictos de origin/CatholicGPT 291402f9 (base de cabecera 2.0.2). Se mantienen los cambios del coordinador.
+- Catálogo en AppSheet con grupos opacos AppListGroup, miniaturas de 48 dp, título SemiBold, descripción «cuándo» en subhead sin límite artificial de dos líneas y encabezados title3 con espaciado de sección. Indicador de selección en brand. Se conservan búsqueda común, orden de grupos, «Para hoy» solo si hay sugerencias, IDs, variables, fuentes y textos religiosos.
+- La lectura de otra coronilla utiliza la migración vertical del bloque 1 y su hilo propio, con crédito completo. No se modifica el motor del plan ni el catálogo de datos.
+- Validación: `:app:assembleDebug` completado correctamente (5m 56s, 39 tareas: 7 ejecutadas y 32 actualizadas). Capturas de catálogo y Siete Dolores mediante `T071ChapletShotsTest`, pendientes de ejecución e inspección.
