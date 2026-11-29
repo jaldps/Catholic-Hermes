@@ -44,8 +44,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBackIos
-import androidx.compose.material.icons.filled.AccountBalance
-import androidx.compose.material.icons.filled.Create
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.outlined.Inbox
 import androidx.compose.material.icons.outlined.Search
@@ -81,6 +79,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
@@ -160,6 +159,7 @@ object LumenKit : AppKit {
         val edge by animateFloatAsState(edgeTarget, tween(design.motion.fastMillis), label = "barEdge")
 
         val statusTop = statusBarHeight()
+        val bannerCoversStatus = LocalStatusBarGlyphsController.current?.coversStatusBar == true
 
         val backdrop = rememberLiquidBackdrop()
         val live = backdrop != null
@@ -284,16 +284,38 @@ object LumenKit : AppKit {
                             )
                         }
 
+                        // The bottom gesture strip and the gap below the floating dock
+                        // are opaque; no scrolling text appears behind the system handle.
+                        if (dockShown && design.isCatholic1) {
+                            Box(Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                                .height(navInset + 10.dp).background(palette.canvasBottom))
+                        }
+                        // The system clock and battery must never sit over scrolling
+                        // content. The banner owns this strip only while it covers it.
+                        if (!compact && design.isCatholic1 && !bannerCoversStatus) {
+                            Box(Modifier.fillMaxWidth().height(statusTop).background(palette.canvasTop))
+                        }
+
                         // The bar material, only once content has scrolled under it.
                         if (!compact && design.opaqueMaterial()) {
-                            Column(Modifier.fillMaxWidth().padding(start = railInset + safe.start, end = safe.end).graphicsLayer { alpha = edge }) {
+                            Column(Modifier.fillMaxWidth().padding(start = railInset + safe.start, end = safe.end,
+                                top = if (design.isCatholic1) statusTop else 0.dp).graphicsLayer { alpha = edge }) {
                                 Box(
                                     Modifier
                                         .fillMaxWidth()
-                                        .height(statusTop + BarRow)
-                                        .background(palette.canvasTop.copy(alpha = 0.95f))
+                                        .height(if (design.isCatholic1) BarRow else statusTop + BarRow)
+                                        .background(if (design.isCatholic1) palette.canvasTop else palette.canvasTop.copy(alpha = 0.95f))
                                 ) {
-                                    Text(
+                                    if (design.isCatholic1) {
+                                        // Catholic1 (owner, 29-nov): the brand lockup leads, then the title;
+                                        // on a detail it follows the Back button.
+                                        val hasBack = effectiveBack != null && overrides.panelClaims == 0
+                                        Catholic1CompactTitle(
+                                            title = chrome.titleOverride ?: title,
+                                            modifier = Modifier.align(Alignment.CenterStart).fillMaxWidth()
+                                                .padding(start = if (hasBack) design.spacing.gutter + 46.dp else design.spacing.gutter, end = 72.dp)
+                                        )
+                                    } else Text(
                                         text = chrome.titleOverride ?: title,
                                         style = styles.headline,
                                         color = palette.textPrimary,
@@ -418,13 +440,20 @@ object LumenKit : AppKit {
         )
         Box(
             Modifier.fillMaxWidth().navigationBarsPadding()
-                .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 10.dp),
+                .padding(start = 12.dp, end = 12.dp, top = 6.dp, bottom = 10.dp),
             contentAlignment = Alignment.Center
         ) {
-            Box(Modifier.widthIn(max = 560.dp).fillMaxWidth().testTag("bottom_nav_bar")) {
+            BoxWithConstraints(Modifier.widthIn(max = 560.dp).fillMaxWidth().testTag("bottom_nav_bar")) {
                 LiquidBackdropFill(shape, Modifier.matchParentSize(), blur = 22.dp, cornerRadius = radius)
                 Box(Modifier.matchParentSize().liquidPane(shape, design.chromeGlassSpec(live)))
                 val inset = 5.dp
+                // Account for the actual slot and the caption's scaled font, including
+                // the system font scale. Shorten only when the full label cannot fit.
+                val textMeasurer = rememberTextMeasurer()
+                val labelWidth = with(LocalDensity.current) {
+                    (((maxWidth - inset * 2) / navItems.size.coerceAtLeast(1)) - 8.dp)
+                        .coerceAtLeast(1.dp).roundToPx()
+                }
                 Box(Modifier.fillMaxWidth().padding(inset)) {
                     // The lens. Drawn behind the row, sized to one slot.
                     if (navItems.isNotEmpty()) {
@@ -471,12 +500,24 @@ object LumenKit : AppKit {
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.Center
                             ) {
-                                Icon(if (active) solidGlyph(item.selectedIcon) else item.icon, null,
+                                Icon(if (active) item.selectedIcon else item.icon, null,
                                     tint = iconTint, modifier = Modifier.size(24.dp))
                                 Spacer(Modifier.height(3.dp))
-                                Text(item.label, style = styles.navLabel.copy(
-                                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
-                                    color = tint, textAlign = TextAlign.Center)
+                                val labelStyle = styles.navLabel.copy(
+                                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium)
+                                // Fit is judged at the selected (heavier) weight, so a label never
+                                // switches to its short form when its tab is selected.
+                                val fits = remember(item.label, styles.navLabel, labelWidth, textMeasurer) {
+                                    textMeasurer.measure(
+                                        AnnotatedString(item.label), style = styles.navLabel.copy(fontWeight = FontWeight.SemiBold),
+                                        softWrap = false, maxLines = 1
+                                    ).size.width <= labelWidth
+                                }
+                                val label = if (fits) item.label else item.compactLabel ?: item.label
+                                Text(label, style = labelStyle, color = tint, textAlign = TextAlign.Center,
+                                    modifier = if (label == item.label) Modifier else Modifier.clearAndSetSemantics {
+                                        contentDescription = item.label
+                                    })
                             }
                         }
                     }
@@ -515,7 +556,7 @@ object LumenKit : AppKit {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            Icon(if (active) solidGlyph(item.selectedIcon) else item.icon, null,
+                            Icon(if (active) item.selectedIcon else item.icon, null,
                                 tint = tint, modifier = Modifier.size(24.dp))
                             Spacer(Modifier.height(4.dp))
                             Text(item.label, style = styles.navLabel.copy(
@@ -616,7 +657,7 @@ object LumenKit : AppKit {
                             horizontalAlignment = Alignment.CenterHorizontally,
                             verticalArrangement = Arrangement.Center
                         ) {
-                            Icon(if (active) solidGlyph(item.selectedIcon) else item.icon, null,
+                            Icon(if (active) item.selectedIcon else item.icon, null,
                                 tint = iconTint, modifier = Modifier.size(24.dp))
                             Spacer(Modifier.height(3.dp))
                             Text(item.label, style = styles.navLabel.copy(
@@ -663,7 +704,7 @@ object LumenKit : AppKit {
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center
                     ) {
-                        Icon(if (active) solidGlyph(item.selectedIcon) else item.icon, null,
+                        Icon(if (active) item.selectedIcon else item.icon, null,
                             tint = tint, modifier = Modifier.size(24.dp))
                         Spacer(Modifier.height(4.dp))
                         Text(item.label, style = styles.navLabel.copy(
@@ -735,7 +776,7 @@ object LumenKit : AppKit {
                             .clip(rowShape).lumenPress({ onNavSelected(index) }, role = Role.Tab, shape = rowShape)
                             .semantics { selected = active }.testTag(item.tag),
                             horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                            Icon(if (active) solidGlyph(item.selectedIcon) else item.icon, null, tint = tint, modifier = Modifier.size(22.dp))
+                            Icon(if (active) item.selectedIcon else item.icon, null, tint = tint, modifier = Modifier.size(22.dp))
                             Spacer(Modifier.height(2.dp))
                             Text(item.label, style = styles.navLabel.copy(fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
                                 color = tint, textAlign = TextAlign.Center)
@@ -748,35 +789,6 @@ object LumenKit : AppKit {
             if (sanctuary) Box(Modifier.align(Alignment.CenterEnd).width(0.5.dp).fillMaxHeight().background(p.hairline))
         }
     }
-
-    private val solidCache = java.util.concurrent.ConcurrentHashMap<String, ImageVector>()
-
-    /** The filled twin of an outline glyph for the selected tab. */
-    private fun solidGlyph(icon: ImageVector): ImageVector {
-        val full = icon.name
-        return solidCache.getOrPut(full) {
-            val n = full.substringAfterLast('.').lowercase()
-            when {
-                full.startsWith("rosary") || n == "selfimprovement" -> DevotionalGlyphs.rosaryFilled
-                full.startsWith("candle") -> DevotionalGlyphs.candleFilled
-                n == "historyedu" -> Icons.Filled.AccountBalance
-                n == "editnote" -> Icons.Filled.Create
-                else -> filledVariant(full) ?: icon
-            }
-        }
-    }
-
-    private fun filledVariant(name: String): ImageVector? = runCatching {
-        val parts = name.split('.')
-        val simple = parts.last()
-        val mirrored = parts.first() == "AutoMirrored"
-        val style = if (mirrored) parts.getOrNull(1) else parts.first()
-        if (style == "Filled") return@runCatching null
-        if (style !in setOf("Outlined", "Rounded", "Sharp", "TwoTone")) return@runCatching null
-        val pkg = if (mirrored) "androidx.compose.material.icons.automirrored.filled" else "androidx.compose.material.icons.filled"
-        val owner: Any = if (mirrored) Icons.AutoMirrored.Filled else Icons.Filled
-        Class.forName("$pkg.${simple}Kt").getMethod("get$simple", owner.javaClass).invoke(null, owner) as ImageVector
-    }.getOrNull()
 
     @Composable
     override fun TopBar(title: String, subtitle: String?, onBack: (() -> Unit)?, actions: @Composable RowScope.() -> Unit) {
@@ -865,14 +877,14 @@ object LumenKit : AppKit {
     }
 
     @Composable
-    override fun Card(modifier: Modifier, onClick: (() -> Unit)?, content: @Composable ColumnScope.() -> Unit) {
+    override fun Card(modifier: Modifier, onClick: (() -> Unit)?, featured: Boolean, content: @Composable ColumnScope.() -> Unit) {
         val design = LocalAppDesign.current
         val shape = design.shapes.card
         Column(
             modifier
                 .fillMaxWidth()
                 .lumenPress(onClick, 0.98f, shape = shape)
-                .appContentSurface(shape)
+                .appContentSurface(shape, featured)
                 .clip(shape)
                 .padding(design.spacing.cardPadding)
         ) {
@@ -1023,8 +1035,8 @@ object LumenKit : AppKit {
     }
 
     @Composable
-    override fun SecondaryButton(label: String, onClick: () -> Unit, enabled: Boolean, leadingIcon: ImageVector?, modifier: Modifier) {
-        AppSecondaryCapsule(label, onClick, modifier, leadingIcon, enabled)
+    override fun SecondaryButton(label: String, onClick: () -> Unit, enabled: Boolean, leadingIcon: ImageVector?, modifier: Modifier, destructive: Boolean) {
+        AppSecondaryCapsule(label, onClick, modifier, leadingIcon, enabled, destructive = destructive)
     }
 
     @Composable
@@ -1224,7 +1236,7 @@ object LumenKit : AppKit {
     }
 
     @Composable
-    override fun EmptyState(title: String, body: String?, icon: ImageVector?, modifier: Modifier) {
+    override fun EmptyState(title: String, body: String?, icon: ImageVector?, modifier: Modifier, illustration: Int?) {
         val design = LocalAppDesign.current
         val p = design.palette
         val styles = LocalAppTextStyles.current
@@ -1232,8 +1244,12 @@ object LumenKit : AppKit {
             modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter * 2, vertical = 40.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Box(Modifier.size(64.dp).lumenGlass(CircleShape), contentAlignment = Alignment.Center) {
-                Icon(icon ?: Icons.Outlined.Inbox, null, tint = p.textSecondary, modifier = Modifier.size(28.dp))
+            if (illustration != null) {
+                AppStateIllustration(illustration)
+            } else {
+                Box(Modifier.size(64.dp).lumenGlass(CircleShape), contentAlignment = Alignment.Center) {
+                    Icon(icon ?: Icons.Outlined.Inbox, null, tint = p.textSecondary, modifier = Modifier.size(28.dp))
+                }
             }
             Spacer(Modifier.height(16.dp))
             Text(title, style = styles.headline, color = p.textPrimary, textAlign = TextAlign.Center)
@@ -1272,5 +1288,40 @@ object LumenKit : AppKit {
                 }
             }
         }
+    }
+}
+
+/**
+ * The compact bar's title in Catholic1: the symbol and the wordmark, about 20 dp
+ * tall, then the screen title. On the ivory canvas by day the symbol is the full
+ * colour mark and the light wordmark is tinted to the text colour; at night both
+ * stay light on navy.
+ */
+@Composable
+private fun Catholic1CompactTitle(title: String, modifier: Modifier) {
+    val design = LocalAppDesign.current
+    val p = design.palette
+    val styles = LocalAppTextStyles.current
+    val night = design.isDark
+    val symbol = rememberAssetBitmap(if (night) "brand/logo_symbol_light.png" else "brand/logo_symbol.png", 96)
+    val wordmark = rememberAssetBitmap("brand/logo_wordmark_light.png", 240)
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.clearAndSetSemantics {}, verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            if (symbol != null) androidx.compose.foundation.Image(symbol, null, Modifier.size(20.dp))
+            if (wordmark != null) androidx.compose.foundation.Image(wordmark, null,
+                Modifier.height(11.dp).width(52.dp), contentScale = androidx.compose.ui.layout.ContentScale.Fit,
+                colorFilter = if (night) null else androidx.compose.ui.graphics.ColorFilter.tint(p.textPrimary,
+                    androidx.compose.ui.graphics.BlendMode.SrcIn))
+        }
+        Spacer(Modifier.width(10.dp))
+        Text(
+            text = title,
+            style = styles.headline,
+            color = p.textPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.testTag("app_bar_title")
+        )
     }
 }

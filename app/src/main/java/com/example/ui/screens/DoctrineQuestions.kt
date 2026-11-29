@@ -77,6 +77,8 @@ import com.example.ui.design.AppProgressBar
 import com.example.ui.design.AppProgressRing
 import com.example.ui.design.AppSearchBar
 import com.example.ui.design.AppSecondaryCapsule
+import com.example.ui.design.AppStateIllustration
+import com.example.R
 import com.example.ui.design.groupedItem
 import com.example.ui.design.lumenGlass
 import com.example.ui.design.lumenPress
@@ -210,6 +212,8 @@ internal fun QuestionsRoot(
                         Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 48.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
+                        AppStateIllustration(R.drawable.ill_empty_search)
+                        Spacer(Modifier.height(16.dp))
                         Text(language.tr("Sin resultados", "No results", "Sem resultados"), style = styles.headline, color = p.textPrimary)
                         Spacer(Modifier.height(6.dp))
                         Text(

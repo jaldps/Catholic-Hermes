@@ -97,7 +97,7 @@ enum class AppDestination(
     val iconSlot: AppIconSlot,
     val tag: String
 ) {
-    HOME("Hoy", "Today", "Hoje", AppIconSlot.HOME, "nav_home"),
+    HOME("Inicio", "Home", "Início", AppIconSlot.HOME, "nav_home"),
     HABITS_VIRTUES("Hábitos y Virtudes", "Habits & Virtues", "Hábitos e Virtudes", AppIconSlot.HABITS, "nav_habits"),
     MY_PATH("Mi camino", "My path", "Meu caminho", AppIconSlot.PATH, "nav_my_path"),
     BIBLE("Leer", "Read", "Ler", AppIconSlot.BIBLE, "nav_bible"),
@@ -108,18 +108,20 @@ enum class AppDestination(
     DOCTRINE("Doctrina e Historia", "Doctrine & History", "Doutrina e História", AppIconSlot.DOCTRINE, "nav_doctrine"),
     PARISHES("Parroquias", "Parishes", "Paróquias", AppIconSlot.PARISH, "nav_parishes"),
     CHURCHES_NEWS("Noticias", "News", "Notícias", AppIconSlot.NEWS, "nav_churches_news"),
-    QUESTIONS("101 preguntas sobre la fe católica", "101 Questions on the Catholic Faith", "101 Perguntas sobre a fé católica", AppIconSlot.DOCTRINE, "nav_questions"),
-    STUDY_DOCTRINE("Doctrina", "Doctrine", "Doutrina", AppIconSlot.DOCTRINE, "nav_study_doctrine"),
-    STUDY_MARY_JESUS("María y Jesús", "Mary & Jesus", "Maria e Jesus", AppIconSlot.DOCTRINE, "nav_study_mary_jesus"),
-    STUDY_HISTORY("Historia", "History", "História", AppIconSlot.DOCTRINE, "nav_study_history"),
-    SAINTS("Santos", "Saints", "Santos", AppIconSlot.DOCTRINE, "nav_saints"),
-    STUDY_ORDERS("Órdenes y oficios", "Orders & Offices", "Ordens e ofícios", AppIconSlot.DOCTRINE, "nav_study_orders"),
+    QUESTIONS("101 preguntas sobre la fe católica", "101 Questions on the Catholic Faith", "101 Perguntas sobre a fé católica", AppIconSlot.QUESTIONS, "nav_questions"),
+    STUDY_DOCTRINE("Doctrina", "Doctrine", "Doutrina", AppIconSlot.STUDY_DOCTRINE, "nav_study_doctrine"),
+    STUDY_MARY_JESUS("María y Jesús", "Mary & Jesus", "Maria e Jesus", AppIconSlot.MARY_JESUS, "nav_study_mary_jesus"),
+    STUDY_HISTORY("Historia", "History", "História", AppIconSlot.HISTORY, "nav_study_history"),
+    SAINTS("Santos", "Saints", "Santos", AppIconSlot.SAINTS, "nav_saints"),
+    STUDY_ORDERS("Órdenes y oficios", "Orders & Offices", "Ordens e ofícios", AppIconSlot.ORDERS, "nav_study_orders"),
     SPIRITUAL_LIFE("Vida espiritual", "Spiritual Life", "Vida espiritual", AppIconSlot.JOURNAL, "nav_spiritual"),
-    CONFESSION("Confesión", "Confession", "Confissão", AppIconSlot.PRAYERS, "nav_confession"),
-    PLANS("Planes de lectura", "Reading plans", "Planos de leitura", AppIconSlot.BIBLE, "nav_plans"),
-    SEARCH("Buscar", "Search", "Buscar", AppIconSlot.MORE, "nav_search"),
-    REMINDERS("Recordatorios", "Reminders", "Lembretes", AppIconSlot.HABITS, "nav_reminders"),
-    BEGINNER("Primeros pasos", "Start here", "Primeiros passos", AppIconSlot.DOCTRINE, "nav_beginner"),
+    CONFESSION("Confesión", "Confession", "Confissão", AppIconSlot.CONFESSION, "nav_confession"),
+    PLANS("Planes de lectura", "Reading plans", "Planos de leitura", AppIconSlot.PLANS, "nav_plans"),
+    SEARCH("Buscar", "Search", "Buscar", AppIconSlot.SEARCH, "nav_search"),
+    REMINDERS("Recordatorios", "Reminders", "Lembretes", AppIconSlot.REMINDERS, "nav_reminders"),
+    BEGINNER("Primeros pasos", "Start here", "Primeiros passos", AppIconSlot.BEGINNER, "nav_beginner"),
+    LICENSES("Licencias", "Licenses", "Licenças", AppIconSlot.LICENSES, "settings_licenses"),
+    BIBLE_VERSIONS("Versiones", "Versions", "Versões", AppIconSlot.BIBLE_VERSIONS, "nav_bible_versions"),
     MORE("Explorar", "Explore", "Explorar", AppIconSlot.MORE, "nav_more");
 
     companion object {
@@ -147,6 +149,21 @@ enum class AppDestination(
         AppLanguage.PT -> titlePt
     }
 
+    /** Short labels used only when the full dock caption cannot fit. */
+    fun compactTabLabel(language: AppLanguage): String = when (this) {
+        MORE -> when (language) {
+            AppLanguage.ES -> "Más"
+            AppLanguage.EN -> "More"
+            AppLanguage.PT -> "Mais"
+        }
+        MY_PATH -> when (language) {
+            AppLanguage.ES -> "Ruta"
+            AppLanguage.EN -> "Path"
+            AppLanguage.PT -> "Rota"
+        }
+        else -> tabLabel(language)
+    }
+
     /**
      * Short label for the tab bar only. [title] is too long for a tab
      * ("Habits & Virtues" truncates), so tab destinations carry a compact
@@ -155,9 +172,9 @@ enum class AppDestination(
      */
     fun tabLabel(language: AppLanguage): String = when (this) {
         HOME -> when (language) {
-            AppLanguage.ES -> "Hoy"
-            AppLanguage.EN -> "Today"
-            AppLanguage.PT -> "Hoje"
+            AppLanguage.ES -> "Inicio"
+            AppLanguage.EN -> "Home"
+            AppLanguage.PT -> "Início"
         }
         BIBLE -> when (language) {
             AppLanguage.ES -> "Leer"
@@ -459,18 +476,12 @@ fun MainApp(
     val navItems = tabs.map { destination ->
         val (resting, active) = AppIcons.pair(destination.iconSlot)
         AppNavItem(
-            label = if ((largeNavigationText || compactNavigation) &&
-                (destination == AppDestination.MORE || destination == AppDestination.MY_PATH)) when (destination) {
-                AppDestination.MORE -> when (currentLanguage) {
-                    AppLanguage.ES -> "Más"; AppLanguage.EN -> "More"; AppLanguage.PT -> "Mais"
-                }
-                else -> when (currentLanguage) {  // MY_PATH
-                    AppLanguage.ES -> "Ruta"; AppLanguage.EN -> "Path"; AppLanguage.PT -> "Rota"
-                }
-            } else destination.tabLabel(currentLanguage),
+            label = if (wide && (largeNavigationText || compactNavigation))
+                destination.compactTabLabel(currentLanguage) else destination.tabLabel(currentLanguage),
             icon = resting,
             selectedIcon = active,
-            tag = destination.tag
+            tag = destination.tag,
+            compactLabel = destination.compactTabLabel(currentLanguage)
         )
     }
 
@@ -797,6 +808,15 @@ fun MainApp(
                         initialLessonId = bibleInitialLesson
                     )
 
+                    AppDestination.BIBLE_VERSIONS -> BibleScreen(
+                        repository = repository,
+                        currentLanguage = currentLanguage,
+                        dao = dao,
+                        ttsManager = ttsManager,
+                        initialMainTab = 2,
+                        onExitContext = { pop() }
+                    )
+
                     AppDestination.CATECHISM -> CatechismScreen(
                         repository = repository,
                         currentLanguage = currentLanguage,
@@ -960,6 +980,7 @@ fun MainApp(
                     AppDestination.MORE -> MoreScreen(
                         currentLanguage = currentLanguage,
                         onOpenBeginner = { go(AppDestination.BEGINNER) },
+                        onOpenLicenses = { go(AppDestination.LICENSES) },
                         sections = moreSections(currentLanguage) { destination ->
                             if (destination == AppDestination.SEARCH) { openSearch(); return@moreSections }
                             if (destination == AppDestination.MY_PATH) enterMyPath(MyPathSection.HUB)
@@ -1049,6 +1070,11 @@ fun MainApp(
                                 )
                             )
                         )
+                    )
+
+                    AppDestination.LICENSES -> com.example.ui.screens.LicensesScreen(
+                        currentLanguage = currentLanguage,
+                        onOpenBibleCredits = { go(AppDestination.BIBLE_VERSIONS) }
                     )
                 }
               }
@@ -1160,7 +1186,7 @@ private fun moreSections(
         MoreSection(
             pick("Estudio", "Study", "Estudo"),
             listOf(
-                MoreEntry(pick("Cursos bíblicos", "Scripture courses", "Cursos bíblicos"), AppDestination.BIBLE.iconSlot, "nav_scripture_study") { open(AppDestination.BIBLE) },
+                MoreEntry(pick("Cursos bíblicos", "Scripture courses", "Cursos bíblicos"), AppIconSlot.SCRIPTURE_STUDY, "nav_scripture_study") { open(AppDestination.BIBLE) },
                 entry(AppDestination.PLANS),
                 entry(AppDestination.CATECHISM),
                 entry(AppDestination.STUDY_DOCTRINE),

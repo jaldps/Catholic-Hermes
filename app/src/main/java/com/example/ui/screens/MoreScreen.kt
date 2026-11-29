@@ -37,6 +37,7 @@ import androidx.compose.material.icons.outlined.Quiz
 import androidx.compose.material.icons.outlined.School
 import androidx.compose.material.icons.outlined.Newspaper
 import androidx.compose.material.icons.outlined.Place
+import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -139,7 +140,8 @@ private val SettingsTags = listOf("app_bar_theme_button", "font_settings_button"
 fun MoreScreen(
     currentLanguage: AppLanguage,
     sections: List<MoreSection>,
-    onOpenBeginner: () -> Unit = {}
+    onOpenBeginner: () -> Unit = {},
+    onOpenLicenses: (() -> Unit)? = null
 ) {
     val insets = AppEdgeToEdge()
     val context = LocalContext.current
@@ -166,6 +168,25 @@ fun MoreScreen(
 
     var showCredits by remember { mutableStateOf(false) }
     val creditCount = remember { ImageCredits.count(context) }
+    val information = listOfNotNull(
+        MoreEntry(
+            title = pick("Créditos de las imágenes", "Image credits", "Créditos das imagens"),
+            iconSlot = AppIconSlot.MORE,
+            tag = "image_credits_button",
+            value = creditCount.takeIf { it > 0 }?.toString(),
+            icon = Icons.Outlined.Collections,
+            onOpen = { showCredits = true }
+        ),
+        onOpenLicenses?.let { open ->
+            MoreEntry(
+                title = pick("Licencias", "Licenses", "Licenças"),
+                iconSlot = AppIconSlot.MORE,
+                tag = "settings_licenses",
+                icon = Icons.Outlined.Description,
+                onOpen = open
+            )
+        }
+    )
     val heroAsset = rememberFirstAsset("heroes/lumen/explore.jpg", "heroes/sunrise_mountains.jpg")
 
     // Appearance value when the caller sends none: the mode in force.
@@ -176,7 +197,7 @@ fun MoreScreen(
             pick("Estudio", "Study", "Estudo") to study,
             pick("Vida interior", "Inner life", "Vida interior") to innerLife,
             pick("Misa y comunidad", "Mass & community", "Missa e comunidade") to churchToday,
-            pick("Ajustes", "Settings", "Ajustes") to settings
+            pick("Ajustes", "Settings", "Ajustes") to (settings + information)
         ).filter { it.second.isNotEmpty() }.map { it.first to it.second } + leftovers.map { it.title to it.entries }
         val twoColumns = appWindowSize().width >= 891.dp
         AppPageLayout(
@@ -211,6 +232,9 @@ fun MoreScreen(
                 }
             }
         )
+        if (showCredits) {
+            ImageCreditsSheet(currentLanguage = currentLanguage, onDismiss = { showCredits = false })
+        }
         return
     }
 
@@ -282,15 +306,7 @@ fun MoreScreen(
         }
         header("settings", pick("Ajustes", "Settings", "Ajustes"))
         item(key = "more_settings") {
-            val creditsEntry = MoreEntry(
-                title = pick("Créditos de las imágenes", "Image credits", "Créditos das imagens"),
-                iconSlot = AppIconSlot.MORE,
-                tag = "image_credits_button",
-                value = creditCount.takeIf { it > 0 }?.toString(),
-                icon = Icons.Outlined.Collections,
-                onOpen = { showCredits = true }
-            )
-            EntryGroup(settings + creditsEntry, currentLanguage, modeFallback)
+            EntryGroup(information, currentLanguage, modeFallback)
         }
         item(key = "more_footer") {
             Text(
@@ -509,14 +525,7 @@ private fun rowInfo(tag: String, language: AppLanguage): RowInfo? {
 }
 
 @Composable
-private fun glyphFor(entry: MoreEntry): ImageVector = when (entry.tag) {
-    // The glyph of the habits, which are where the path starts.
-    "nav_my_path" -> AppIcons.pair(AppIconSlot.HABITS).first
-    "nav_parishes" -> Icons.Outlined.Church
-    "nav_pilgrimage" -> Icons.Outlined.Place
-    "nav_churches_news" -> Icons.Outlined.Newspaper
-    else -> entry.icon ?: AppIcons.pair(entry.iconSlot).first
-}
+private fun glyphFor(entry: MoreEntry): ImageVector = entry.icon ?: AppIcons.pair(entry.iconSlot).first
 
 /** A glass group of [entries]: outline glyph, title, footnote, value, chevron. */
 @Composable

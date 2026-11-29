@@ -31,6 +31,13 @@ El coordinador (Claude, en la nube) publica aquí encargos autocontenidos en la 
 
 11. **Sin tests por ahora** (decisión del dueño, 28-nov). No ejecutes `testDebugUnitTest` ni la suite. Basta con que compile: `./gradlew :app:assembleDebug`. Esta regla prevalece sobre la 10 y sobre lo que digan los encargos, hasta que el README diga lo contrario.
 
+12. **El informe va en tu rama** (añadida el 28-nov). Cada vez que entregues, también después de una revisión, actualiza `docs/tasks/T-0NN-REPORT.md` en tu rama `ext/T-0NN`, con lo que hiciste y lo que queda abierto. Cuando Jose avise de que has terminado, el coordinador lee ese archivo primero.
+    - Si es una revisión, pon arriba un apartado «Revisión N» que conteste a cada punto de `T-0NN-REVIEW.md`.
+    - **Nunca** subas capturas que muestren otras apps, el escritorio o datos personales del teléfono.
+13. **Un directorio de trabajo por agente** (añadida el 28-nov). No compartas el checkout con otro agente: al cambiar de rama se pierden los cambios del otro. Haz commit y push a tu rama (`ext/` o `wip/`) cada vez que algo compile.
+
+14. **Buzón** (añadida el 28-nov). Cuando Jose te diga «continúa», lee tu buzón en `origin/CatholicGPT`: [`INBOX-Chaty.md`](INBOX-Chaty.md), [`INBOX-Hermes.md`](INBOX-Hermes.md) o [`INBOX-Codex.md`](INBOX-Codex.md). El «Mensaje actual» de ese archivo es la instrucción del coordinador.
+
 ## Reglas fijas
 
 - No hagas push a `CatholicGPT` ni a `main`. No hagas force-push sobre ramas ajenas.
@@ -109,9 +116,12 @@ El coordinador (Claude, en la nube) publica aquí encargos autocontenidos en la 
 | [T-067](T-067.md) | Hermes | CERRADO (el dueño subió los recursos) | Subir los recursos de marca de Catholic1 (`Downloads/Catholic1`) para la identidad única |
 | [T-068](T-068.md) | Chaty | CERRADO ([revisión](T-068-REVIEW.md)) | Ilustraciones lineales de los estados vacíos (9, genéricas, marino y oro) |
 | [T-069](T-069.md) | Hermes | ABIERTO (repetible) | Capturas reales desde el teléfono del dueño por adb (día y noche) |
-| [T-070](T-070.md) | Chaty | ABIERTO · primero | Ilustraciones v2: «medallas de marca» en duotono relleno, Día y Noche (tras el crítico) |
-| [T-071](T-071.md) | Chaty | ABIERTO (tras T-070) | Catholic1 lote A: Rosario, coronillas, Orar, Biblia y lectores |
-| [T-072](T-072.md) | Hermes | ABIERTO | Catholic1 lote B: Inicio, Mi camino, Explorar/Ajustes, Confesión, Búsqueda y fichas |
+| [T-070](T-070.md) | Chaty | CERRADO ([informe](T-070-REPORT.md), [revisión](T-070-REVIEW.md)) | Ilustraciones v2: «medallas de marca» en duotono relleno, Día y Noche (tras el crítico) |
+| [T-071](T-071.md) | Chaty | ABIERTO (desde ext/T-073) | Catholic1 lote A: Rosario, coronillas, Orar, Biblia y lectores |
+| [T-072](T-072.md) | Hermes | CAMBIOS ([revisión 2](T-072-REVIEW.md)) | Catholic1 lote B: Inicio, Mi camino, Explorar/Ajustes, Confesión, Búsqueda y fichas |
+| [T-073](T-073.md) | Chaty | INTEGRADO ([revisión](T-073-REVIEW.md); iconos M3/M4 pendientes) | Catholic1 capa compartida: barra de estado según el desplazamiento, iconos del dock y `folded_hands`, licencias, dock al 130 %, ilustraciones v2 en estados vacíos |
+| [T-074](T-074.md) | Codex | ABIERTO | Catholic1 lote D: Leer (Biblia, Misa, Catecismo, cursos y planes) |
+| [T-075](T-075.md) | Codex | EN COLA (tras T-074) | Catholic1 lote C: Estudio, Hábitos y Tentaciones, Vida interior, Calendario, Parroquias, Recordatorios y Primeros pasos |
 | [T-033](T-033.md) | Hermes | CERRADO ([revisión](T-033-REVIEW.md)) | M12.6 (contenido) · Textos del perfil de bienvenida por nivel |
 | [T-035](T-035.md) | Hermes | CERRADO ([revisión](T-035-REVIEW.md)) | M12.4 (contenido) · Textos de los avisos litúrgicos y recordatorios |
 | [T-036](T-036.md) | Hermes | CERRADO ([revisión](T-036-REVIEW.md)) | Índice completo del Catecismo (partes → artículos, con rangos) |

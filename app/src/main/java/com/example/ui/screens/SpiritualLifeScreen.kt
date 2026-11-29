@@ -117,6 +117,8 @@ import com.example.ui.design.AppContentCard
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppEmptyState
+import com.example.ui.design.AppStateIllustration
+import com.example.R
 import com.example.ui.design.AppFilterChips
 import com.example.ui.design.AppFilterMenu
 import com.example.ui.design.AppGlassIconButton
@@ -711,7 +713,7 @@ private fun JournalEmptyCard(language: AppLanguage, onCompose: (String?, String?
     ) {
         Column {
             Column(Modifier.padding(horizontal = design.spacing.cardPadding)) {
-                Icon(Icons.Outlined.EditNote, null, tint = p.textPrimary, modifier = Modifier.size(26.dp))
+                AppStateIllustration(R.drawable.ill_empty_journal)
                 Spacer(Modifier.height(14.dp))
                 Text(language.pick("Tu diario está vacío", "Your journal is empty", "Seu diário está vazio"), style = styles.headline, color = p.textPrimary, modifier = Modifier.semantics { heading() })
                 Spacer(Modifier.height(4.dp))

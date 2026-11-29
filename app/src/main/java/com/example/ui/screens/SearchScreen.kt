@@ -52,6 +52,7 @@ import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppIconSlot
 import com.example.ui.design.AppIcons
 import com.example.ui.design.AppEmptyState
+import com.example.R
 import com.example.ui.design.AppLargeTitleHeader
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
@@ -255,7 +256,8 @@ fun SearchScreen(
                         tr("Sin resultados", "No results", "Sem resultados"),
                         tr("Prueba con otra palabra.", "Try another word.", "Tente outra palavra."),
                         icon = Icons.Outlined.Search,
-                        modifier = gutter.testTag("search_empty")
+                        modifier = gutter.testTag("search_empty"),
+                        illustration = R.drawable.ill_empty_search
                     )
                 }
                 groups.forEach { group ->

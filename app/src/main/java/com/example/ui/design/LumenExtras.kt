@@ -218,23 +218,70 @@ fun appDockInset(): Dp = LocalChrome.current?.dockInset
     ?: WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
 /**
- * Forces status-bar glyph colour while composed (e.g. light glyphs over a
- * dark painting in light mode). Restores the theme's choice on dispose.
+ * The most recently composed header owns the status bar until it leaves. Only
+ * measured claims count: a header precomposed off screen (a lazy list's or a
+ * pager's prefetch) registers unmeasured and never takes the status bar.
+ */
+internal class StatusBarGlyphsController(private val view: android.view.View) {
+    private data class Claim(val lightGlyphs: Boolean, val coversStatusBar: Boolean, val measured: Boolean)
+    private val claims = linkedMapOf<Any, Claim>()
+    private var defaultLightGlyphs = false
+    var coversStatusBar by mutableStateOf(false)
+        private set
+
+    fun setDefault(lightGlyphs: Boolean) {
+        defaultLightGlyphs = lightGlyphs
+        apply()
+    }
+
+    fun update(owner: Any, lightGlyphs: Boolean, coversStatusBar: Boolean, measured: Boolean = true) {
+        val claim = Claim(lightGlyphs, coversStatusBar, measured)
+        if (claims[owner] == claim) return
+        claims[owner] = claim
+        apply()
+    }
+
+    fun release(owner: Any) {
+        if (claims.remove(owner) != null) apply()
+    }
+
+    private fun apply() {
+        val claim = claims.values.lastOrNull { it.measured }
+        coversStatusBar = claim?.coversStatusBar ?: false
+        if (view.isInEditMode) return
+        val window = (view.context as? android.app.Activity)?.window ?: return
+        androidx.core.view.WindowCompat.getInsetsController(window, view)
+            .isAppearanceLightStatusBars = !(claim?.lightGlyphs ?: defaultLightGlyphs)
+    }
+}
+
+internal val LocalStatusBarGlyphsController = staticCompositionLocalOf<StatusBarGlyphsController?> { null }
+
+/**
+ * Overrides the theme's status-bar glyphs while composed; disposal restores the
+ * preceding claim. [coversStatusBar] is true only while the caller's own art is
+ * measured under the status bar: otherwise the canvas veil is drawn there.
  */
 @Composable
-fun AppStatusBarGlyphs(lightGlyphs: Boolean) {
+fun AppStatusBarGlyphs(lightGlyphs: Boolean, coversStatusBar: Boolean = false) {
+    AppStatusBarClaim(lightGlyphs, coversStatusBar, measured = true)
+}
+
+/** As [AppStatusBarGlyphs]; an unmeasured claim ([measured] false) is held but does not count yet. */
+@Composable
+internal fun AppStatusBarClaim(lightGlyphs: Boolean, coversStatusBar: Boolean, measured: Boolean) {
     val view = LocalView.current
     val isDark = LocalAppDesign.current.isDark
     if (view.isInEditMode) return
+    val shared = LocalStatusBarGlyphsController.current
+    val controller = shared ?: remember(view) { StatusBarGlyphsController(view) }
+    val owner = remember { Any() }
     SideEffect {
-        val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
-        androidx.core.view.WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !lightGlyphs
+        if (shared == null) controller.setDefault(isDark)
+        controller.update(owner, lightGlyphs, coversStatusBar, measured)
     }
-    DisposableEffect(lightGlyphs) {
-        onDispose {
-            val window = (view.context as? android.app.Activity)?.window ?: return@onDispose
-            androidx.core.view.WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars = !isDark
-        }
+    DisposableEffect(controller, owner) {
+        onDispose { controller.release(owner) }
     }
 }
 
@@ -591,7 +638,8 @@ fun AppSheet(
                             content()
                             Spacer(Modifier.height(if (compact || footer != null) 16.dp else navInset + 16.dp))
                         }
-                        Row(Modifier.fillMaxWidth().then(if (compact) Modifier.padding(horizontal = 16.dp) else Modifier),
+                        Row(Modifier.fillMaxWidth().then(if (compact) Modifier.padding(horizontal = 16.dp)
+                            else if (footer != null) Modifier.padding(bottom = navInset) else Modifier),
                             horizontalArrangement = if (compact) Arrangement.End else Arrangement.Start,
                             verticalAlignment = Alignment.CenterVertically) { footer?.invoke(this) }
                     }, modifier = modifier.then(if (compact) Modifier.width(width).height(height).offset { androidx.compose.ui.unit.IntOffset(drag.toInt(), 0) }

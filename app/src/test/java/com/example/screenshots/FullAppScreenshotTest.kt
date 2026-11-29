@@ -14,6 +14,25 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
@@ -60,6 +79,8 @@ class FullAppScreenshotTest {
     private val ime = System.getProperty("shots.ime")?.let { it != "false" } ?: false
     private val cutout = System.getProperty("shots.cutout")
     private val navbar = System.getProperty("shots.navbar")
+    private val scrollDp = System.getProperty("shots.scroll")?.toIntOrNull()?.coerceIn(0, 500) ?: 0
+    private val dockTint = System.getProperty("shots.dockTint") ?: "LITURGICAL"
 
     private fun qualifiers() = "w${widthDp}dp-h${heightDp}dp-${if (landscape) "land-" else ""}xhdpi"
 
@@ -154,7 +175,8 @@ class FullAppScreenshotTest {
                         darkModeSetting = prefs.darkModeSetting,
                         fontFamilyChoice = prefs.fontFamilyChoice,
                         fontScale = prefs.fontSizeScale,
-                        reduceTransparency = prefs.reduceTransparency
+                        reduceTransparency = prefs.reduceTransparency,
+                        dockIconTint = dockTint
                     ) {
                         // Holds looping ornament still so Compose can become idle.
                         CompositionLocalProvider(LocalInspectionMode provides true) {
@@ -188,7 +210,7 @@ class FullAppScreenshotTest {
                     renderApp = true
                 }
                 compose.waitForIdle()
-                if (landscape) {
+                if (landscape || scrollDp > 0) {
                     compose.runOnUiThread { com.example.LandscapeInsetsHarness.dispatch(compose.activity, heightDp, ime, cutout, navbar) }
                     compose.waitForIdle()
                 }
@@ -211,11 +233,11 @@ class FullAppScreenshotTest {
                     view.layout(0, 0, w, h)
                 }
                 compose.waitForIdle()
-                if (landscape) {
+                if (landscape || scrollDp > 0) {
                     compose.runOnUiThread { com.example.LandscapeInsetsHarness.dispatch(compose.activity, heightDp, ime, cutout, navbar) }
                     compose.waitForIdle()
                 }
-                val bitmap = compose.runOnIdle {
+                fun capture() = compose.runOnIdle {
                     val view = appComposeView()
                     check(view.width == w && view.height == h) {
                         "Unexpected capture viewport: ${view.width}x${view.height}, expected ${w}x$h"
@@ -229,16 +251,64 @@ class FullAppScreenshotTest {
                         }
                     }
                 }
+                val bitmap = capture()
                 val name = destination.name.lowercase()
                 val suffix = (if (language == AppLanguage.EN) "" else "_${language.code}") +
                     (if (prefs.fontFamilyChoice == UserPreferences.DEFAULT_FONT_FAMILY) "" else "_font_${prefs.fontFamilyChoice.lowercase()}") +
                     (if (prefs.fontSizeScale == 1f) "" else "_scale_${(prefs.fontSizeScale * 100).toInt()}") +
                     (if (widthDp == 411 && heightDp == 891) "" else "_w${widthDp}_h${heightDp}") +
                     (if (ime) "_ime" else "") + (cutout?.let { "_cut${it.first().uppercase()}" } ?: "") +
-                    (navbar?.let { "_nav${it.first().uppercase()}" } ?: "") + (if (prefs.reduceTransparency) "_opaque" else "")
+                    (navbar?.let { "_nav${it.first().uppercase()}" } ?: "") + (if (prefs.reduceTransparency) "_opaque" else "") +
+                    (if (dockTint == "THEME") "_theme" else "")
                 val file = File(outputDir, "${name}_${identity.id.lowercase()}_${if (dark) "dark" else "light"}$suffix.png")
                 file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 println("WROTE ${file.absolutePath}")
+                bitmap.recycle()
+                if (scrollDp > 0 && destination in listOf(AppDestination.HOME, AppDestination.PRAYERS)) {
+                    compose.onRoot().performTouchInput {
+                        val start = Offset(centerX, height * 0.72f)
+                        swipe(start, Offset(start.x, start.y - scrollDp * 2f), durationMillis = 1000)
+                    }
+                    compose.waitForIdle()
+                    val scrolled = capture()
+                    val scrollFile = File(outputDir, file.nameWithoutExtension + "_scroll${scrollDp}.png")
+                    scrollFile.outputStream().use { scrolled.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                    scrolled.recycle()
+                    val lightGlyphs = !androidx.core.view.WindowCompat.getInsetsController(
+                        compose.activity.window, compose.activity.window.decorView).isAppearanceLightStatusBars
+                    println("WROTE ${scrollFile.absolutePath}; light status glyphs = $lightGlyphs")
+                }
+                if (System.getProperty("shots.details") == "true") {
+                    fun detail(name: String, navigate: () -> Unit) {
+                        navigate()
+                        compose.waitForIdle()
+                        val image = capture()
+                        val detailFile = File(outputDir, file.nameWithoutExtension + "_$name.png")
+                        detailFile.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                        image.recycle()
+                        println("WROTE ${detailFile.absolutePath}")
+                    }
+                    when (destination) {
+                        AppDestination.LICENSES -> detail("reader") {
+                            compose.onNodeWithTag("license_plus_jakarta").performClick()
+                        }
+                        AppDestination.MORE -> detail("licenses_entry") {
+                            compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("settings_licenses"))
+                        }
+                        AppDestination.MY_PATH -> detail("diary_empty") {
+                            compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_section_diary"))
+                            compose.onNodeWithTag("my_path_section_diary").performClick()
+                            compose.waitForIdle()
+                        }
+                        AppDestination.SEARCH -> detail("empty") {
+                            compose.onNodeWithTag("search_field").performTextInput("zzzzqxt073")
+                            compose.waitUntil(30_000) {
+                                compose.onAllNodesWithTag("search_empty").fetchSemanticsNodes().isNotEmpty()
+                            }
+                        }
+                        else -> Unit
+                    }
+                }
             }
         } finally {
             try {
@@ -255,6 +325,103 @@ class FullAppScreenshotTest {
                 }
             }
         }
+    }
+
+    /** Capture only: the actual shared dock at the required widths, scales and languages. */
+    @Test fun catholic1DockMatrix() {
+        if (only?.contains("dock_matrix") != true) return
+        data class Case(val width: Int, val scale: Float, val lang: AppLanguage, val dark: Boolean, val tint: String, val active: Int)
+        val cases = buildList {
+            for (width in listOf(360, 411)) for (scale in listOf(1f, 1.3f)) for (lang in AppLanguage.entries) {
+                add(Case(width, scale, lang, false, "THEME", 0))
+            }
+            for (dark in listOf(false, true)) for (tint in listOf("THEME", "LITURGICAL")) {
+                add(Case(411, 1f, AppLanguage.ES, dark, tint, 1))
+            }
+        }
+        cases.forEachIndexed { index, case ->
+            widthDp = case.width
+            heightDp = if (case.width == 360) 780 else 891
+            org.robolectric.RuntimeEnvironment.setQualifiers(qualifiers())
+            compose.runOnUiThread {
+                compose.activity.onConfigurationChanged(compose.activity.resources.configuration)
+                if (index > 0) compose.activity.setContent {}
+            }
+            compose.waitForIdle()
+            val body: @Composable () -> Unit = {
+                SanctaFidesTheme(darkModeSetting = if (case.dark) "DARK" else "LIGHT",
+                    fontScale = case.scale, reduceMotion = true, dockIconTint = case.tint) {
+                    CompositionLocalProvider(LocalInspectionMode provides true) {
+                        val items = AppDestination.tabs.map { destination ->
+                            val (outline, solid) = com.example.ui.design.AppIcons.pair(destination.iconSlot)
+                            com.example.ui.design.AppNavItem(destination.tabLabel(case.lang), outline, solid,
+                                destination.tag, destination.compactTabLabel(case.lang))
+                        }
+                        com.example.ui.design.AppScaffold("", items, case.active, {}) {}
+                    }
+                }
+            }
+            if (index == 0) compose.setContent(body)
+            else compose.runOnUiThread { compose.activity.setContent(content = body) }
+            compose.waitForIdle()
+            compose.runOnUiThread { com.example.LandscapeInsetsHarness.dispatch(compose.activity, heightDp) }
+            compose.waitForIdle()
+            val w = widthDp * 2
+            val h = heightDp * 2
+            val crop = 128 * 2
+            val bitmap = compose.runOnIdle {
+                val view = appComposeView()
+                view.layoutParams = view.layoutParams.apply { width = w; height = h }
+                view.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+                view.layout(0, 0, w, h)
+                Bitmap.createBitmap(w, crop, Bitmap.Config.ARGB_8888).also {
+                    val canvas = Canvas(it)
+                    canvas.translate(0f, (crop - h).toFloat())
+                    view.draw(canvas)
+                    androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
+                    view.draw(canvas)
+                }
+            }
+            val name = "dock_${case.lang.code}_${case.width}_${(case.scale * 100).toInt()}_${if (case.dark) "night" else "day"}_${case.tint.lowercase()}_${case.active}.png"
+            File(outputDir, name).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            bitmap.recycle()
+            println("WROTE $name")
+        }
+    }
+
+    /** Capture the actual custom ImageVectors at 24 and 48 dp. */
+    @Test fun catholic1GlyphSheet() {
+        if (only?.contains("glyph_sheet") != true) return
+        compose.setContent {
+            SanctaFidesTheme(darkModeSetting = "LIGHT", reduceMotion = true) {
+                val p = com.example.ui.theme.LocalAppDesign.current.palette
+                androidx.compose.foundation.layout.Column(
+                    Modifier.fillMaxWidth().height(320.dp).background(p.canvas).padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    listOf(com.example.ui.design.AppIconSlot.PRAYERS to "folded_hands",
+                        com.example.ui.design.AppIconSlot.ROSARY to "rosary",
+                        com.example.ui.design.AppIconSlot.SAINTS to "halo").forEach { (slot, name) ->
+                        val (outline, filled) = com.example.ui.design.AppIcons.pair(slot)
+                        androidx.compose.material3.Text(name, color = p.textPrimary)
+                        androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(24.dp),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            for (size in listOf(24.dp, 48.dp)) for (glyph in listOf(outline, filled)) {
+                                androidx.compose.material3.Icon(glyph, null, tint = p.textPrimary, modifier = Modifier.size(size))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        val bitmap = compose.runOnIdle {
+            val view = appComposeView()
+            Bitmap.createBitmap(view.width, 640, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
+        }
+        File(outputDir, "catholic1_glyphs.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        bitmap.recycle()
     }
 
     @Test fun appleLight() = render(DesignLanguage.APPLE, false)

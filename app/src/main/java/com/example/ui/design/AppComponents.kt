@@ -1,5 +1,7 @@
 package com.example.ui.design
 
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.heightIn
@@ -48,6 +50,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Dp
+import com.example.R
 import com.example.ui.theme.DesignLanguage
 import com.example.ui.theme.LocalAppDesign
 
@@ -121,8 +124,9 @@ fun AppSectionHeader(
 fun AppCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
+    featured: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
-) = appKit().Card(modifier, onClick, content)
+) = appKit().Card(modifier, onClick, featured, content)
 
 @Composable
 fun AppListGroup(
@@ -168,8 +172,9 @@ fun AppSecondaryButton(
     onClick: () -> Unit,
     enabled: Boolean = true,
     leadingIcon: ImageVector? = null,
-    modifier: Modifier = Modifier
-) = appKit().SecondaryButton(label, onClick, enabled, leadingIcon, modifier)
+    modifier: Modifier = Modifier,
+    destructive: Boolean = false
+) = appKit().SecondaryButton(label, onClick, enabled, leadingIcon, modifier, destructive)
 
 @Composable
 fun AppSearchField(
@@ -218,8 +223,38 @@ fun AppEmptyState(
     title: String,
     body: String? = null,
     icon: ImageVector? = null,
-    modifier: Modifier = Modifier
-) = appKit().EmptyState(title, body, icon, modifier)
+    modifier: Modifier = Modifier,
+    illustration: Int? = null
+) = appKit().EmptyState(title, body, icon, modifier, illustration)
+
+/**
+ * The night twin of an empty-state medallion. Callers pass the day drawable;
+ * the night art has its own name, so Compose's resource cache never serves the
+ * other appearance after an in-app Day/Night switch.
+ */
+@androidx.annotation.DrawableRes
+internal fun appIllustrationFor(@androidx.annotation.DrawableRes day: Int, dark: Boolean): Int = if (!dark) day else when (day) {
+    R.drawable.ill_empty_book -> R.drawable.ill_empty_book_night
+    R.drawable.ill_empty_candle -> R.drawable.ill_empty_candle_night
+    R.drawable.ill_empty_cross -> R.drawable.ill_empty_cross_night
+    R.drawable.ill_empty_dove -> R.drawable.ill_empty_dove_night
+    R.drawable.ill_empty_heart -> R.drawable.ill_empty_heart_night
+    R.drawable.ill_empty_journal -> R.drawable.ill_empty_journal_night
+    R.drawable.ill_empty_rosary -> R.drawable.ill_empty_rosary_night
+    R.drawable.ill_empty_search -> R.drawable.ill_empty_search_night
+    R.drawable.ill_error_offline -> R.drawable.ill_error_offline_night
+    else -> day
+}
+
+/** Decorative 96 dp medallion in the app's appearance (not the device's). Pass the day drawable. */
+@Composable
+fun AppStateIllustration(illustration: Int, modifier: Modifier = Modifier) {
+    Image(
+        painter = painterResource(appIllustrationFor(illustration, LocalAppDesign.current.isDark)),
+        contentDescription = null,
+        modifier = modifier.size(96.dp).clipToBounds()
+    )
+}
 
 @Composable
 fun AppBanner(

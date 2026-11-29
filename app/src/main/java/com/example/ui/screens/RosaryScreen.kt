@@ -1246,7 +1246,12 @@ fun RosaryScreen(
         artMeta.focusX, artMeta.focusY, if (artPath?.endsWith("divine_mercy.jpg") == true) 1f else 0.92f,
         if (design.isDark) 0.81f else 1f)
 
-    AppStatusBarGlyphs(lightGlyphs = design.isDark || artIsDark)
+    // The painting owns the status bar only while it is measured under it; once it
+    // scrolls away the scaffold's canvas veil returns, and the glyphs follow the canvas.
+    val statusBarPx = with(LocalDensity.current) { com.example.ui.design.statusBarHeight().toPx() }
+    val artCoversStatus = glassFrame != androidx.compose.ui.geometry.Rect.Zero &&
+        glassFrame.top <= 0.5f && glassFrame.bottom >= statusBarPx
+    AppStatusBarGlyphs(lightGlyphs = design.isDark || (artCoversStatus && artIsDark), coversStatusBar = artCoversStatus)
 
     // A decade's label is the mystery (title and fruit); the opening, the
     // closing and every part of the chaplet are named by the part itself.

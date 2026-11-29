@@ -124,6 +124,7 @@ import com.example.ui.design.AppChevron
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppEmptyState
+import com.example.R
 import com.example.ui.design.AppFilterChips
 import com.example.ui.design.AppFilterMenu
 import com.example.ui.design.AppGlassSurface
@@ -1163,7 +1164,8 @@ private fun CccIndexPage(
                                     "Tente outra palavra ou um número de 1 a 2865."
                                 ),
                                 icon = Icons.Outlined.Search,
-                                modifier = Modifier.testTag("ccc_search_empty")
+                                modifier = Modifier.testTag("ccc_search_empty"),
+                                illustration = R.drawable.ill_empty_search
                             )
                         }
                     } else {
@@ -2532,7 +2534,8 @@ private fun CccCompendiumPage(
                         "No question matches that search. Try a number from 1 to 598, or another word.",
                         "Nenhuma pergunta corresponde a essa pesquisa. Tente um número de 1 a 598 ou outra palavra."
                     ),
-                    icon = Icons.Outlined.Search
+                    icon = Icons.Outlined.Search,
+                    illustration = R.drawable.ill_empty_search
                 )
             }
         } else {
