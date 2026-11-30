@@ -1,5 +1,25 @@
 # T-075 · Catholic1, Estudio y vida interior
 
+## Pulido final · T-075d
+
+Rama `ext/T-075d`, desde CatholicGPT `53de0210` (2.4.1). [Revisión del coordinador](CRITICA-PULIDO-30nov.md)
+
+- **Nombres de hábitos.** La fila usa el título del catálogo en ambas orientaciones y en los tres idiomas. En horizontal, el margen de la tarjeta baja a 12 dp para dar espacio al nombre. El recuento ocupa su propia línea sin un punto medio al inicio.
+- **Abrir o marcar.** La casilla conserva su objetivo de 48 dp y anuncia el nombre del hábito. El texto que abre la práctica conserva el chevron junto al subtítulo en horizontal y se anuncia con la acción «Abrir práctica».
+- **Noticias.** «Reintentar» se retira mientras se actualiza el canal. El aviso conserva su altura y los artículos guardados siguen a la vista.
+- **Preceptos.** Los días y los meses de las fechas fijas se mantienen juntos al pasar de línea en ES, EN y PT.
+
+### Capturas y comprobaciones
+
+- [Hábitos horizontal en español](T-075d-shots/habitos-es-horizontal.png), 800 × 360 dp con letra al 100 %.
+- [Hábitos horizontal en portugués](T-075d-shots/habitos-pt-130-horizontal.png), 800 × 360 dp con letra al 130 %.
+- [Noticias durante la actualización](T-075d-shots/noticias-actualizando.png), con los artículos guardados y una respuesta de prueba controlada.
+- [Hoja de preceptos de Día](T-075d-shots/preceptos-dia.png), con «15 ago» en la misma línea.
+
+Los dos recorridos horizontales de `FullAppScreenshotTest.appleLight` terminaron con `BUILD SUCCESSFUL`. `DoctrineAreaScreenshotTest.light` verificó las fases de reintento, actualización con el botón oculto y respuesta recibida. El recorrido de la hoja de preceptos terminó con `BUILD SUCCESSFUL` al repetirlo por separado tras liberar espacio temporal. Las capturas se exportaron al 60 %. Las dos vistas de Hábitos se tomaron con el panel desplazado para que se viera la fila completa, por lo que solo aparece una parte de la cabecera.
+
+Quedan por verificar TalkBack en un teléfono y la recepción de noticias en vivo.
+
 ## Revisión 2 · T-075c
 
 Rama `ext/T-075c` actualizada desde CatholicGPT `0f1032b8`. [Revisión del coordinador](T-075-REVIEW.md)

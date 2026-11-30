@@ -33,6 +33,7 @@ import com.example.ui.design.ScreenFrame
 import com.example.ui.screens.DoctrineAndHistoryScreen
 import com.example.ui.theme.SanctaFidesTheme
 import kotlinx.coroutines.awaitCancellation
+import kotlinx.coroutines.CompletableDeferred
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -136,6 +137,7 @@ class DoctrineAreaScreenshotTest {
         val context = ApplicationProvider.getApplicationContext<android.app.Application>()
         val repository = CatholicDataRepository(context).apply { setLanguage(language) }
         val wanted = states.filter { only == null || it.name in only!! }
+        val finishRetry = CompletableDeferred<Unit>()
         var current by mutableStateOf<State?>(null)
         try {
             compose.setContent {
@@ -173,8 +175,12 @@ class DoctrineAreaScreenshotTest {
                                                 when (state.news) {
                                                     "loading" -> awaitCancellation()
                                                     "fail" -> NewsResult.Failure("fixture", connectionUnavailable = true)
-                                                    "saved" -> if (newsRequests.getAndIncrement() == 0)
-                                                        NewsResult.Failure("fixture", connectionUnavailable = true) else sampleNews
+                                                    "saved" -> if (newsRequests.getAndIncrement() == 0) {
+                                                        NewsResult.Failure("fixture", connectionUnavailable = true)
+                                                    } else {
+                                                        finishRetry.await()
+                                                        sampleNews
+                                                    }
                                                     "empty" -> NewsResult.Success(emptyList())
                                                     else -> sampleNews
                                                 }
@@ -189,6 +195,17 @@ class DoctrineAreaScreenshotTest {
             }
             val w = 411 * 2
             val h = heightDp * 2
+            fun capture(name: String) {
+                val bitmap = compose.runOnIdle {
+                    val view = compose.activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0) as ComposeView
+                    Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
+                }
+                val suffix = "_${language.code}"
+                val file = File(outputDir, "${name}_${if (dark) "dark" else "light"}$suffix${if (heightDp != 891) "_h$heightDp" else ""}.png")
+                file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                println("WROTE ${file.absolutePath}")
+                bitmap.recycle()
+            }
             for (state in wanted) {
                 if (state.news == "saved" || state.news == "empty" || state.news == "fail") {
                     val cache = context.getSharedPreferences("vatican_news_cache", android.content.Context.MODE_PRIVATE)
@@ -220,19 +237,18 @@ class DoctrineAreaScreenshotTest {
                         compose.onAllNodesWithTag("news_failed").fetchSemanticsNodes().isNotEmpty()
                     }
                 }
-                val bitmap = compose.runOnIdle {
-                    val view = compose.activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0) as ComposeView
-                    Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
-                }
-                val suffix = "_${language.code}"
-                val file = File(outputDir, "${state.name}_${if (dark) "dark" else "light"}$suffix${if (heightDp != 891) "_h$heightDp" else ""}.png")
-                file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-                println("WROTE ${file.absolutePath}")
-                bitmap.recycle()
+                capture(state.name)
                 if (state.news == "saved") {
                     compose.onNodeWithTag("news_retry").performClick()
                     compose.waitUntil(10_000) {
                         compose.onAllNodesWithTag("news_retry").fetchSemanticsNodes().isEmpty() &&
+                            compose.onAllNodesWithTag("news_saved").fetchSemanticsNodes().isNotEmpty() &&
+                            compose.onAllNodesWithTag("news_featured").fetchSemanticsNodes().isNotEmpty()
+                    }
+                    capture("news_refreshing")
+                    finishRetry.complete(Unit)
+                    compose.waitUntil(10_000) {
+                        compose.onAllNodesWithTag("news_saved").fetchSemanticsNodes().isEmpty() &&
                             compose.onAllNodesWithTag("news_featured").fetchSemanticsNodes().isNotEmpty()
                     }
                 }
