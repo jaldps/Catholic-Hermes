@@ -2,6 +2,18 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.4.2
+
+**Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.4.2** (`Catholic1-2.4.2.apk`). Versión `2.4.2`, código 57. Actualiza todas las anteriores y conserva el progreso.
+
+- **Pulido:**
+  - Noche en tableta: el título alineado con el texto;
+  - «Ofrecimiento del día» con el mismo nombre en vertical y horizontal;
+  - «Reintentar» oculto mientras se actualizan las noticias;
+  - fechas que ya no se parten en dos líneas.
+
+[Metadatos](../docs/quality/release-2.4.2/APK.json). No se ha probado en un teléfono físico.
+
 ## Catholic1 2.4.1
 
 **Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.4.1** (`Catholic1-2.4.1.apk`). Versión `2.4.1`, código 56. Actualiza todas las anteriores y conserva el progreso.

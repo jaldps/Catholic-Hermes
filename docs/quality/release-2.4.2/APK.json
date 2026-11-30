@@ -1,0 +1,22 @@
+{
+  "version_name": "2.4.2",
+  "version_code": 57,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "file": "Catholic1-2.4.2.apk",
+  "sha256": "6c6f693132716e7efb1ac74c93488149ad67fee926ecd0afcd9e1ca29f1b2bbb",
+  "bytes": 111539569,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1-2.4.1 (same package and key)",
+  "built_from": "CatholicGPT at the version commit 36b36d7",
+  "published_as": "GitHub Release v2.4.2 «Catholic1 2.4.2» only, built and signed by CI",
+  "changes": [
+    "Night prayer readers on tablet: title aligned with the text column (T-071e).",
+    "Study and inner life: «Ofrecimiento del día» named the same in both orientations, chevron back on rows that open a practice, News «Reintentar» hidden while refreshing, dates no longer split across lines (T-075d)."
+  ],
+  "tests": ["Build only; independent critic approved T-071e and T-075d."],
+  "known_limitations": ["Not tested on a physical phone."],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}
