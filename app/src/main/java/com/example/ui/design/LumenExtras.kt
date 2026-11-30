@@ -101,6 +101,8 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
@@ -379,7 +381,11 @@ fun Modifier.groupedItem(position: GroupPosition): Modifier {
     }
 }
 
-/** A list row usable as a lazy item; see [groupedItem]. */
+/**
+ * A list row usable as a lazy item; see [groupedItem].
+ * With a [clickLabel] or [checked], [tag] identifies the actionable row. Without either,
+ * [tag] stays on the group wrapper for compatibility with existing callers.
+ */
 @Composable
 fun AppGroupedRow(
     title: String,
@@ -393,22 +399,27 @@ fun AppGroupedRow(
     tag: String? = null,
     clickLabel: String? = null,
     supportingText: String? = null,
+    checked: Boolean? = null,
     trailing: (@Composable () -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
-    Column(modifier.groupedItem(position).tag(if (clickLabel == null) tag else null)) {
+    val tagOnAction = clickLabel != null || checked != null
+    Column(modifier.groupedItem(position).tag(if (!tagOnAction) tag else null)) {
         Row(
             Modifier
                 .fillMaxWidth()
                 .then(
-                    if (clickLabel != null && onClick != null) {
-                        Modifier.semantics { this.onClick(label = clickLabel, action = null) }
+                    if (onClick != null && tagOnAction) {
+                        Modifier.semantics {
+                            if (clickLabel != null) this.onClick(label = clickLabel, action = null)
+                            if (checked != null) toggleableState = ToggleableState(checked)
+                        }
                     } else Modifier
                 )
-                .lumenPress(onClick, 0.99f)
-                .tag(if (clickLabel != null) tag else null)
+                .lumenPress(onClick, 0.99f, role = if (checked == null) Role.Button else Role.Switch)
+                .tag(if (tagOnAction) tag else null)
                 .heightIn(min = design.spacing.rowMinHeight)
                 .padding(horizontal = 18.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -456,9 +467,9 @@ fun AppGroupedRow(
 
 // ------------------------------------------------------------------ toggles
 
-/** Glass switch: an accent-lit track with a bright lens that slides on a spring. */
+/** Glass switch. Pass a null [onCheckedChange] for a visual indicator inside an already actionable row. */
 @Composable
-fun AppSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Modifier = Modifier, tag: String? = null) {
+fun AppSwitch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, modifier: Modifier = Modifier, tag: String? = null) {
     val design = LocalAppDesign.current
     val p = design.palette
     val feedback = rememberGlassFeedback()
@@ -468,8 +479,11 @@ fun AppSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, modifier: Mo
         if (design.reduceMotion) androidx.compose.animation.core.snap() else androidx.compose.animation.core.spring(dampingRatio = 0.7f, stiffness = 520f),
         label = "knob")
     val capsule = RoundedCornerShape(percent = 50)
+    val interaction = if (onCheckedChange == null) Modifier else Modifier.toggleable(
+        value = checked, role = Role.Switch, onValueChange = { feedback.tick(); onCheckedChange(it) }
+    )
     Box(modifier.size(width = 56.dp, height = 48.dp)
-        .toggleable(value = checked, role = Role.Switch, onValueChange = { feedback.tick(); onCheckedChange(it) })
+        .then(interaction)
         .tag(tag), contentAlignment = Alignment.Center) {
         Box(Modifier.size(width = 51.dp, height = 31.dp)
             .clip(capsule).background(track)

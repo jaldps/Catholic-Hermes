@@ -44,6 +44,14 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import java.util.concurrent.atomic.AtomicInteger
+import org.json.JSONArray
+import org.json.JSONObject
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.isEnabled
 
 /**
  * The Doctrine & Study area's reading pages and states the full-app render
@@ -91,6 +99,8 @@ class DoctrineAreaScreenshotTest {
         State("news", 5),
         State("news_loading", 5, news = "loading"),
         State("news_failed", 5, news = "fail"),
+        State("news_saved", 5, news = "saved"),
+        State("news_empty", 5, news = "empty"),
         State("churches", 5, churches = 1),
         State("parish", 5, "parish:", churches = 1)
     )
@@ -146,6 +156,7 @@ class DoctrineAreaScreenshotTest {
                 SanctaFidesTheme(darkModeSetting = if (dark) "DARK" else "LIGHT") {
                     CompositionLocalProvider(LocalInspectionMode provides true) {
                         key(state) {
+                            val newsRequests = remember { AtomicInteger() }
                             AppScaffold(title = "Estudio", navItems = nav, selectedNavIndex = 5, onNavSelected = {}, onBack = {}) { inner ->
                                 val frame = remember { ScreenFrame() }
                                 if (frame.insets != inner) frame.insets = inner
@@ -170,7 +181,10 @@ class DoctrineAreaScreenshotTest {
                                             newsLoader = {
                                                 when (state.news) {
                                                     "loading" -> awaitCancellation()
-                                                    "fail" -> NewsResult.Failure("offline")
+                                                    "fail" -> NewsResult.Failure("fixture", connectionUnavailable = true)
+                                                    "saved" -> if (newsRequests.getAndIncrement() == 0)
+                                                        NewsResult.Failure("fixture", connectionUnavailable = true) else sampleNews
+                                                    "empty" -> NewsResult.Success(emptyList())
                                                     else -> sampleNews
                                                 }
                                             }
@@ -185,6 +199,17 @@ class DoctrineAreaScreenshotTest {
             val w = 411 * 2
             val h = heightDp * 2
             for (state in wanted) {
+                if (state.news == "saved" || state.news == "empty" || state.news == "fail") {
+                    val cache = context.getSharedPreferences("vatican_news_cache", android.content.Context.MODE_PRIVATE)
+                    val editor = cache.edit().remove(language.name)
+                    if (state.news == "saved") {
+                        editor.putString(language.name, JSONArray(sampleNews.items.map { article ->
+                            JSONObject().put("title", article.title).put("summary", article.summary)
+                                .put("link", article.link).put("publishedAt", article.publishedAt)
+                        }).toString())
+                    }
+                    editor.apply()
+                }
                 compose.runOnUiThread { current = state }
                 compose.waitForIdle()
                 compose.runOnIdle {
@@ -194,6 +219,16 @@ class DoctrineAreaScreenshotTest {
                     view.layout(0, 0, w, h)
                 }
                 compose.waitForIdle()
+                when (state.news) {
+                    "saved" -> compose.waitUntil(10_000) {
+                        compose.onAllNodesWithTag("news_saved").fetchSemanticsNodes().isNotEmpty() &&
+                            compose.onAllNodesWithTag("news_featured").fetchSemanticsNodes().isNotEmpty() &&
+                            compose.onAllNodes(hasTestTag("news_retry") and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+                    }
+                    "empty", "fail" -> compose.waitUntil(10_000) {
+                        compose.onAllNodesWithTag("news_failed").fetchSemanticsNodes().isNotEmpty()
+                    }
+                }
                 val bitmap = compose.runOnIdle {
                     val view = compose.activity.findViewById<ViewGroup>(android.R.id.content).getChildAt(0) as ComposeView
                     Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
@@ -202,6 +237,14 @@ class DoctrineAreaScreenshotTest {
                 val file = File(outputDir, "${state.name}_${if (dark) "dark" else "light"}$suffix${if (heightDp != 891) "_h$heightDp" else ""}.png")
                 file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 println("WROTE ${file.absolutePath}")
+                bitmap.recycle()
+                if (state.news == "saved") {
+                    compose.onNodeWithTag("news_retry").performClick()
+                    compose.waitUntil(10_000) {
+                        compose.onAllNodesWithTag("news_retry").fetchSemanticsNodes().isEmpty() &&
+                            compose.onAllNodesWithTag("news_featured").fetchSemanticsNodes().isNotEmpty()
+                    }
+                }
             }
         } finally {
             compose.runOnUiThread { current = null }

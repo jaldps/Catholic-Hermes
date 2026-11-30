@@ -124,6 +124,7 @@ import com.example.ui.design.AppGlassIconButton
 import com.example.ui.design.AppGlassSurface
 import com.example.ui.design.AppInlineTitle
 import com.example.ui.design.AppSectionHeader
+import com.example.ui.design.AppCard
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppGroupedRow
 import com.example.ui.design.AppHeroHeader
@@ -702,44 +703,35 @@ private fun JournalEmptyCard(language: AppLanguage, onCompose: (String?, String?
         Prompt(language.pick("Una intención para rezar", "An intention to pray for", "Uma intenção para rezar"), Icons.Outlined.VolunteerActivism, "Intención"),
         Prompt(language.pick("Algo por lo que dar gracias", "Something to give thanks for", "Algo por que agradecer"), Icons.Outlined.FavoriteBorder, "Agradecimiento")
     )
-    AppGlassSurface(
-        Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter),
-        contentPadding = PaddingValues(top = design.spacing.cardPadding, bottom = design.spacing.cardPadding)
-    ) {
-        Column {
-            Column(Modifier.padding(horizontal = design.spacing.cardPadding)) {
-                AppStateIllustration(R.drawable.ill_empty_journal)
-                Spacer(Modifier.height(14.dp))
-                Text(language.pick("Tu diario está vacío", "Your journal is empty", "Seu diário está vazio"), style = styles.headline, color = p.textPrimary, modifier = Modifier.semantics { heading() })
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    language.pick(
-                        "Anota intenciones, agradecimientos y gracias recibidas.",
-                        "Keep your intentions, thanksgivings and the graces you receive.",
-                        "Anote intenções, agradecimentos e graças recebidas."
-                    ),
-                    style = styles.subhead,
-                    color = p.textSecondary
-                )
-            }
-            Spacer(Modifier.height(10.dp))
-            prompts.forEachIndexed { index, prompt ->
-                AppGroupedRow(
-                    title = prompt.text,
-                    position = groupPosition(index, prompts.size),
-                    leadingIcon = prompt.icon,
-                    onClick = { onCompose(prompt.text, prompt.category) }
-                )
-            }
-            Spacer(Modifier.height(16.dp))
-            AppPrimaryCapsule(
-                label = language.pick("Escribir la primera entrada", "Write your first entry", "Escrever a primeira entrada"),
-                onClick = { onCompose(null, null) },
-                modifier = Modifier.padding(horizontal = design.spacing.cardPadding),
-                icon = Icons.Outlined.Add,
-                tag = "add_first_journal_entry"
+    AppCard(Modifier.padding(horizontal = design.spacing.gutter)) {
+        AppStateIllustration(R.drawable.ill_empty_journal)
+        Spacer(Modifier.height(14.dp))
+        Text(language.pick("Tu diario está vacío", "Your journal is empty", "Seu diário está vazio"), style = styles.headline, color = p.textPrimary, modifier = Modifier.semantics { heading() })
+        Spacer(Modifier.height(4.dp))
+        Text(
+            language.pick(
+                "Anota intenciones, agradecimientos y gracias recibidas.",
+                "Keep your intentions, thanksgivings and the graces you receive.",
+                "Anote intenções, agradecimentos e graças recebidas."
+            ),
+            style = styles.subhead,
+            color = p.textSecondary
+        )
+        Spacer(Modifier.height(10.dp))
+        prompts.forEach { prompt ->
+            AppListRow(
+                title = prompt.text,
+                leadingIcon = prompt.icon,
+                onClick = { onCompose(prompt.text, prompt.category) }
             )
         }
+        Spacer(Modifier.height(16.dp))
+        AppPrimaryCapsule(
+            label = language.pick("Escribir la primera entrada", "Write your first entry", "Escrever a primeira entrada"),
+            onClick = { onCompose(null, null) },
+            icon = Icons.Outlined.Add,
+            tag = "add_first_journal_entry"
+        )
     }
 }
 

@@ -33,6 +33,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
@@ -88,19 +89,13 @@ import org.json.JSONObject
 /** Sentinel for "do not narrow at this level". */
 private const val ANY_PLACE = "__any__"
 
-private enum class SavedNewsReason { Offline, Unavailable }
+private enum class NewsIssue { Offline, Unavailable, Empty }
 
-private data class NewsFeed(val result: NewsResult, val savedReason: SavedNewsReason? = null)
-
-private fun NewsResult.savedReason(): SavedNewsReason {
-    val reason = (this as? NewsResult.Failure)?.reason.orEmpty()
-    return if (listOf("unable to resolve host", "unknownhostexception", "network is unreachable", "no route to host")
-            .any { reason.contains(it, ignoreCase = true) }) {
-        SavedNewsReason.Offline
-    } else {
-        SavedNewsReason.Unavailable
-    }
-}
+private data class NewsFeed(
+    val items: List<VaticanNewsItem>,
+    val issue: NewsIssue? = null,
+    val refreshing: Boolean = false
+)
 
 /** Keep the last non-empty feed for each language across app restarts. */
 private class SavedNews(context: android.content.Context) {
@@ -145,19 +140,20 @@ internal fun ChurchesNewsRoot(
     var retry by rememberSaveable { mutableStateOf(0) }
 
     val savedNews = remember(context) { SavedNews(context.applicationContext) }
-    val news by produceState<NewsFeed?>(initialValue = null, language, retry) {
-        value = null
-        val cached = withContext(Dispatchers.IO) { savedNews.read(language) }
-        if (cached.isNotEmpty()) value = NewsFeed(NewsResult.Success(cached))
-        val result = newsLoader(language)
-        value = when {
-            result is NewsResult.Success && result.items.isNotEmpty() -> {
-                withContext(Dispatchers.IO) { savedNews.write(language, result.items) }
-                NewsFeed(result)
+    val news by key(language) {
+        produceState<NewsFeed?>(initialValue = null, savedNews, retry) {
+            val cached = value?.items?.takeIf { it.isNotEmpty() }
+                ?: withContext(Dispatchers.IO) { savedNews.read(language) }
+            value = if (cached.isNotEmpty()) NewsFeed(cached, refreshing = true) else null
+            value = when (val result = newsLoader(language)) {
+                is NewsResult.Success -> if (result.items.isEmpty()) NewsFeed(cached, NewsIssue.Empty) else {
+                    withContext(Dispatchers.IO) { savedNews.write(language, result.items) }
+                    NewsFeed(result.items)
+                }
+                is NewsResult.Failure -> NewsFeed(
+                    cached, if (result.connectionUnavailable) NewsIssue.Offline else NewsIssue.Unavailable
+                )
             }
-            cached.isNotEmpty() -> NewsFeed(NewsResult.Success(cached), result.savedReason())
-            result is NewsResult.Failure -> NewsFeed(result)
-            else -> NewsFeed(NewsResult.Failure("empty feed"))
         }
     }
 
@@ -183,8 +179,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.newsItems(
     onOpenSite: () -> Unit,
     onOpenLink: (String) -> Unit
 ) {
-    when (val news = feed?.result) {
-        null -> {
+    when {
+        feed == null -> {
             item(key = "news_loading") {
                 Column(Modifier.testTag("news_loading")) {
                     SkeletonBlock(220.dp)
@@ -204,17 +200,31 @@ private fun androidx.compose.foundation.lazy.LazyListScope.newsItems(
             }
         }
 
-        is NewsResult.Failure -> item(key = "news_failed") {
+        feed.items.isEmpty() -> item(key = "news_failed") {
+            val empty = feed.issue == NewsIssue.Empty
             Column(Modifier.fillMaxWidth().testTag("news_failed"), horizontalAlignment = Alignment.CenterHorizontally) {
                 AppEmptyState(
-                    title = language.tr("Noticias no disponibles", "News unavailable", "Notícias indisponíveis"),
-                    body = language.tr(
-                        "Comprueba tu conexión y vuelve a intentarlo.",
-                        "Check your connection and try again.",
-                        "Verifique a ligação e tente de novo."
-                    ),
+                    title = if (empty) language.tr("Aún no hay noticias", "No news yet", "Ainda não há notícias")
+                        else language.tr("Noticias no disponibles", "News unavailable", "Notícias indisponíveis"),
+                    body = when (feed.issue) {
+                        NewsIssue.Offline -> language.tr(
+                            "Comprueba tu conexión y vuelve a intentarlo.",
+                            "Check your connection and try again.",
+                            "Verifique sua conexão e tente novamente."
+                        )
+                        NewsIssue.Empty -> language.tr(
+                            "Vatican News no ha enviado artículos por ahora.",
+                            "Vatican News hasn't sent any articles yet.",
+                            "O Vatican News ainda não enviou artigos."
+                        )
+                        else -> language.tr(
+                            "Vuelve a intentarlo en unos momentos.",
+                            "Try again in a moment.",
+                            "Tente novamente em alguns instantes."
+                        )
+                    },
                     icon = Icons.Outlined.Newspaper,
-                    illustration = R.drawable.ill_error_offline
+                    illustration = if (empty) R.drawable.ill_empty_book else R.drawable.ill_error_offline
                 )
                 AppSecondaryCapsule(
                     label = language.tr("Reintentar", "Try again", "Tentar de novo"),
@@ -232,27 +242,38 @@ private fun androidx.compose.foundation.lazy.LazyListScope.newsItems(
             }
         }
 
-        is NewsResult.Success -> {
-            val items = news.items
-            if (feed.savedReason != null) {
+        else -> {
+            val items = feed.items
+            if (feed.issue != null || feed.refreshing) {
                 item(key = "news_saved") {
-                    val caption = if (feed.savedReason == SavedNewsReason.Offline) {
-                        language.tr(
+                    val caption = when {
+                        feed.refreshing -> language.tr("Actualizando noticias…", "Refreshing news…", "Atualizando notícias…")
+                        feed.issue == NewsIssue.Offline -> language.tr(
                             "Sin conexión · mostrando lo guardado",
                             "Offline · showing saved news",
                             "Sem conexão · mostrando o que foi guardado"
                         )
-                    } else {
-                        language.tr(
+                        else -> language.tr(
                             "Mostrando las noticias guardadas",
                             "Showing saved news",
                             "Mostrando as notícias guardadas"
                         )
                     }
-                    FootnoteText(
-                        caption,
-                        Modifier.testTag("news_saved").padding(bottom = 12.dp)
-                    )
+                    val design = LocalAppDesign.current
+                    Row(
+                        Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(bottom = 12.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(caption, Modifier.weight(1f).testTag("news_saved"),
+                            style = LocalAppTextStyles.current.footnote, color = design.palette.textSecondary)
+                        AppSecondaryCapsule(
+                            label = language.tr("Reintentar", "Try again", "Tentar de novo"),
+                            onClick = onRetry,
+                            enabled = !feed.refreshing,
+                            tag = "news_retry"
+                        )
+                    }
                 }
             }
             if (items.isNotEmpty()) {

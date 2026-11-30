@@ -14,6 +14,9 @@ import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.room.Room
@@ -94,9 +97,9 @@ class NoticesScreenshotTest(private val identity: DesignLanguage, private val da
         compose.waitForIdle()
     }
 
-    private fun save(bitmap: Bitmap, name: String, factor: Int = 5) {
+    private fun save(bitmap: Bitmap, name: String, factor: Int = 5, directory: File = out) {
         val small = Bitmap.createScaledBitmap(bitmap, bitmap.width * factor / 10, bitmap.height * factor / 10, true)
-        val file = File(out, "$name.png")
+        val file = File(directory, "$name.png")
         file.parentFile!!.mkdirs(); file.outputStream().use { small.compress(Bitmap.CompressFormat.PNG, 100, it) }
         small.recycle()
     }
@@ -154,13 +157,31 @@ class NoticesScreenshotTest(private val identity: DesignLanguage, private val da
         }
     }
 
+    @Test fun obligationDay() {
+        Assume.assumeTrue(identity == DesignLanguage.APPLE && !dark)
+        render(AppLanguage.ES, 1f)
+        bringToTop("notice_group_reminders")
+        compose.onNodeWithTag("notice_switch_holy_day_of_obligation", useUnmergedTree = true)
+            .performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntil(20_000) { compose.onAllNodesWithTag("obligation_note").fetchSemanticsNodes().isNotEmpty() }
+        val row = "notice_row_obligation_all_saints"
+        val control = compose.onNodeWithTag("notice_switch_obligation_all_saints", useUnmergedTree = true)
+        compose.onAllNodes(hasAnyAncestor(hasTestTag(row)) and hasClickAction(), useUnmergedTree = true)
+            .assertCountEquals(1)
+        check(control.fetchSemanticsNode().config[SemanticsProperties.Role] == Role.Switch)
+        check(control.fetchSemanticsNode().config[SemanticsProperties.ToggleableState] == ToggleableState.Off)
+        control.performSemanticsAction(SemanticsActions.OnClick)
+        check(control.fetchSemanticsNode().config[SemanticsProperties.ToggleableState] == ToggleableState.On)
+        captureDialog("t075c_obligation_day", 6, File("build/screenshots/notices"))
+    }
+
     /** Sheets live in their own Dialog window; draw its decor view. */
-    private fun captureDialog(name: String) {
+    private fun captureDialog(name: String, factor: Int = 5, directory: File = out) {
         compose.runOnIdle {
             val view = requireNotNull(org.robolectric.shadows.ShadowDialog.getLatestDialog()?.window).decorView
             val full = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
             view.draw(Canvas(full))
-            save(full, "${identity.id.lowercase()}_${if (dark) "dark" else "light"}_$name")
+            save(full, "${identity.id.lowercase()}_${if (dark) "dark" else "light"}_$name", factor, directory)
             full.recycle()
         }
     }

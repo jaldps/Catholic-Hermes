@@ -120,7 +120,7 @@ fun ParishFinderScreen(
                     placeholder = strings(
                         "Ciudad, barrio o dirección",
                         "City, neighbourhood or address",
-                        "Cidade, bairro ou endereço"
+                        "Cidade ou endereço"
                     ),
                     onSubmit = { focus.clearFocus(); openMaps(parishQuery, placeQuery.trim()) },
                     tag = "parish_place_field"
