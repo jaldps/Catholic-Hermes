@@ -44,9 +44,9 @@ class T071bReaderShotsTest {
 
     private fun capture(dark: Boolean, variant: String? = null) {
         val requested = System.getProperty("shots.only") ?: return
-        if (variant != null && requested !in setOf("t071revision4", "t071revision5")) return
-        if (requested == "t071revision5" && variant !in setOf("t071night4tablet", "t071night4compact")) return
-        val screen = if (requested in setOf("t071revision4", "t071revision5")) variant ?: "t071night4" else requested
+        if (variant != null && requested !in setOf("t071revision4", "t071revision5", "t071revision6")) return
+        if (requested in setOf("t071revision5", "t071revision6") && variant !in setOf("t071night4tablet", "t071night4compact")) return
+        val screen = if (requested in setOf("t071revision4", "t071revision5", "t071revision6")) variant ?: "t071night4" else requested
         if (screen !in setOf("t071prayer", "t071novena", "t071night", "t071novena266", "t071night4", "t071night4tablet", "t071night4compact", "t071novena4")) return
         val scale = System.getProperty("shots.scale")?.toFloatOrNull() ?: 1f
         val lang = AppLanguage.ES
@@ -59,8 +59,10 @@ class T071bReaderShotsTest {
             store.setLanguage(lang)
             store.setFontSizeScale(scale)
         }
-        val office = androidx.compose.runtime.mutableIntStateOf(if (screen == "t071night4compact") 1 else 0)
-        val folder = if (requested == "t071revision5") {
+        val office = androidx.compose.runtime.mutableIntStateOf(if (screen == "t071night4compact" || requested == "t071revision6") 1 else 0)
+        val folder = if (requested == "t071revision6") {
+            if (screen == "t071night4tablet") "revision-6/tableta" else "revision-6/estrecho"
+        } else if (requested == "t071revision5") {
             if (screen == "t071night4tablet") "revision-5/tableta" else "revision-5/estrecho"
         } else when (screen) {
             "t071prayer" -> "revision-3/lector-oracion"
@@ -107,6 +109,28 @@ class T071bReaderShotsTest {
                 }
             }
             compose.waitForIdle()
+            if (requested == "t071revision6") {
+                fun checkAlignment(title: String, eyebrow: String, intro: String) {
+                    val left = compose.onNodeWithText(intro).fetchSemanticsNode().boundsInRoot.left
+                    for (label in listOf(title, eyebrow)) {
+                        val actual = compose.onNode(hasText(label) and !hasTestTag("app_bar_title"))
+                            .fetchSemanticsNode().boundsInRoot.left
+                        check(kotlin.math.abs(actual - left) <= 1f) {
+                            "Header text '$label' starts at $actual instead of $left"
+                        }
+                    }
+                }
+                compose.onNodeWithTag("night_examen_reader").assertExists()
+                checkAlignment("Examen ignaciano", "Examen de conciencia",
+                    "Cinco pasos de San Ignacio para revisar el día ante Dios.")
+                shot("examen")
+                compose.runOnIdle { office.intValue = 2 }
+                compose.onNodeWithTag("night_traditional_reader").assertExists()
+                checkAlignment("Oración tradicional", "Oración de la noche",
+                    "Nueve oraciones sencillas antes de dormir, de la señal de la cruz a la acción de gracias por el día.")
+                shot("tradicional")
+                return
+            }
             when (screen) {
                 "t071prayer" -> {
                     compose.onNodeWithTag("prayer_detail_our_father").assertExists()
