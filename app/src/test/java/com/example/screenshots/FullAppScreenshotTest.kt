@@ -319,6 +319,14 @@ class FullAppScreenshotTest {
                         AppDestination.MORE -> detail("licenses_entry") {
                             compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("settings_licenses"))
                         }
+                        AppDestination.HABITS_VIRTUES -> if (landscape) detail("checklist") {
+                            compose.onNodeWithTag("app_page_panel").performSemanticsAction(SemanticsActions.ScrollBy) { scroll ->
+                                scroll(0f, with(compose.density) { 120.dp.toPx() })
+                            }
+                            compose.waitForIdle()
+                            val title = com.example.ui.screens.DailyRule.habits.first { it.id == "daily_offering" }.title(language)
+                            compose.onNodeWithText(title, useUnmergedTree = true).assertIsDisplayed()
+                        }
                         AppDestination.MY_PATH -> {
                             if (!landscape) detail("bookmark_section") {
                                 val list = compose.onNodeWithTag("my_path_screen")

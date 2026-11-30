@@ -90,17 +90,18 @@ object NoticeCelebrations {
 object ObligationDays {
     data class Day(val key: String, val title: LocalizedText, val month: Int? = null, val day: Int? = null)
 
+    // Keep the day and month together when a feast title wraps.
     val ALL: List<Day> = listOf(
-        Day("mary_mother_of_god", LocalizedText("Santa María, Madre de Dios (1 ene)", "Mary, Mother of God (1 Jan)", "Santa Maria, Mãe de Deus (1 jan)"), 1, 1),
-        Day("epiphany", LocalizedText("Epifanía del Señor (6 ene)", "Epiphany of the Lord (6 Jan)", "Epifania do Senhor (6 jan)"), 1, 6),
-        Day("st_joseph", LocalizedText("San José (19 mar)", "Saint Joseph (19 Mar)", "São José (19 mar)"), 3, 19),
+        Day("mary_mother_of_god", LocalizedText("Santa María, Madre de Dios (1\u00A0ene)", "Mary, Mother of God (1\u00A0Jan)", "Santa Maria, Mãe de Deus (1\u00A0jan)"), 1, 1),
+        Day("epiphany", LocalizedText("Epifanía del Señor (6\u00A0ene)", "Epiphany of the Lord (6\u00A0Jan)", "Epifania do Senhor (6\u00A0jan)"), 1, 6),
+        Day("st_joseph", LocalizedText("San José (19\u00A0mar)", "Saint Joseph (19\u00A0Mar)", "São José (19\u00A0mar)"), 3, 19),
         Day("ascension", LocalizedText("Ascensión del Señor (jueves)", "Ascension of the Lord (Thursday)", "Ascensão do Senhor (quinta-feira)")),
         Day("corpus_christi", LocalizedText("Corpus Christi (jueves)", "Corpus Christi (Thursday)", "Corpus Christi (quinta-feira)")),
-        Day("peter_and_paul", LocalizedText("San Pedro y San Pablo (29 jun)", "Saints Peter and Paul (29 Jun)", "São Pedro e São Paulo (29 jun)"), 6, 29),
-        Day("assumption", LocalizedText("Asunción de la Virgen (15 ago)", "Assumption of Mary (15 Aug)", "Assunção de Nossa Senhora (15 ago)"), 8, 15),
-        Day("all_saints", LocalizedText("Todos los Santos (1 nov)", "All Saints (1 Nov)", "Todos os Santos (1 nov)"), 11, 1),
-        Day("immaculate_conception", LocalizedText("Inmaculada Concepción (8 dic)", "Immaculate Conception (8 Dec)", "Imaculada Conceição (8 dez)"), 12, 8),
-        Day("christmas_day", LocalizedText("Natividad del Señor (25 dic)", "Christmas (25 Dec)", "Natal do Senhor (25 dez)"), 12, 25)
+        Day("peter_and_paul", LocalizedText("San Pedro y San Pablo (29\u00A0jun)", "Saints Peter and Paul (29\u00A0Jun)", "São Pedro e São Paulo (29\u00A0jun)"), 6, 29),
+        Day("assumption", LocalizedText("Asunción de la Virgen (15\u00A0ago)", "Assumption of Mary (15\u00A0Aug)", "Assunção de Nossa Senhora (15\u00A0ago)"), 8, 15),
+        Day("all_saints", LocalizedText("Todos los Santos (1\u00A0nov)", "All Saints (1\u00A0Nov)", "Todos os Santos (1\u00A0nov)"), 11, 1),
+        Day("immaculate_conception", LocalizedText("Inmaculada Concepción (8\u00A0dic)", "Immaculate Conception (8\u00A0Dec)", "Imaculada Conceição (8\u00A0dez)"), 12, 8),
+        Day("christmas_day", LocalizedText("Natividad del Señor (25\u00A0dic)", "Christmas (25\u00A0Dec)", "Natal do Senhor (25\u00A0dez)"), 12, 25)
     )
     val KEYS: Set<String> = ALL.map { it.key }.toSet()
 

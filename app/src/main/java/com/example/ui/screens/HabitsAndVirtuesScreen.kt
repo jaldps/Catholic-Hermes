@@ -114,6 +114,7 @@ import com.example.ui.design.AppPageKind
 import com.example.ui.design.AppLargeTitleHeader
 import com.example.ui.design.AppIconSlot
 import com.example.ui.design.AppIcons
+import com.example.ui.design.AppGlassSurface
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppProgressRing
@@ -646,18 +647,23 @@ private fun HabitsRoot(
                     done = keptIds.size, total = DailyRule.size, loaded = loaded, lang = lang,
                     horizontalPadding = 12.dp, showEncouragement = false
                 )
-                AppListGroup(Modifier.testTag("habits_checklist_card")) {
-                    val habits = DailyRule.groups.flatten()
-                    habits.forEachIndexed { i, habit ->
-                        RuleRow(
-                            habit = habit,
-                            checked = habit.id in keptIds,
-                            lang = lang,
-                            onToggle = { onToggle(habit.id) },
-                            onOpen = if (habit.action != DailyHabitAction.NONE) ({ onOpen(habit.action) }) else null,
-                            showDivider = i < habits.lastIndex,
-                            compact = true
-                        )
+                AppGlassSurface(
+                    Modifier.fillMaxWidth().padding(horizontal = 12.dp).testTag("habits_checklist_card"),
+                    shape = design.shapes.listGroup
+                ) {
+                    Column {
+                        val habits = DailyRule.groups.flatten()
+                        habits.forEachIndexed { i, habit ->
+                            RuleRow(
+                                habit = habit,
+                                checked = habit.id in keptIds,
+                                lang = lang,
+                                onToggle = { onToggle(habit.id) },
+                                onOpen = if (habit.action != DailyHabitAction.NONE) ({ onOpen(habit.action) }) else null,
+                                showDivider = i < habits.lastIndex,
+                                compact = true
+                            )
+                        }
                     }
                 }
             },
@@ -844,11 +850,9 @@ private fun TodayRing(
         "$done of $total kept today",
         "$done de $total cumpridos hoje"
     )
-    val unit = lang.pick3(
-        "Hábitos de hoy · $done de $total",
-        "Today's habits · $done of $total",
-        "Hábitos de hoje · $done de $total"
-    )
+    val heading = lang.pick3("Hábitos de hoy", "Today's habits", "Hábitos de hoje")
+    val count = lang.pick3("$done de $total", "$done of $total", "$done de $total")
+    val unit = if (showEncouragement) "$heading · $count" else "$heading\n$count"
     Row(
         Modifier.fillMaxWidth().padding(horizontal = horizontalPadding, vertical = 8.dp)
             .testTag("screen_header_illustration"),
@@ -935,9 +939,7 @@ private fun RuleRow(
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
-    val title = if (compact && habit.id == "daily_offering") {
-        lang.pick3("Ofrenda del día", "Daily offering", "Ofereça o dia")
-    } else habit.title(lang)
+    val title = habit.title(lang)
     val view = LocalView.current
     val state = lang.pick3(
         if (checked) "Cumplido hoy" else "Pendiente hoy",
@@ -963,16 +965,17 @@ private fun RuleRow(
                 .fillMaxWidth()
                 .background(rowFill)
                 .heightIn(min = 60.dp)
-                .padding(start = if (compact) 4.dp else 8.dp, end = if (compact) 8.dp else 16.dp),
+                .padding(start = if (compact) 2.dp else 8.dp, end = if (compact) 4.dp else 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             CheckCircle(
                 checked = checked,
+                label = title,
                 stateLabel = state,
                 tag = "toggle_habit_${habit.id}",
                 onToggle = { haptic(!checked); onToggle() }
             )
-            Spacer(Modifier.width(4.dp))
+            Spacer(Modifier.width(if (compact) 2.dp else 4.dp))
             Row(
                 Modifier
                     .weight(1f)
@@ -980,6 +983,7 @@ private fun RuleRow(
                         rowSource,
                         indication = appFocusRing(rowSource, androidx.compose.ui.graphics.RectangleShape),
                         role = Role.Button,
+                        onClickLabel = if (onOpen != null) lang.pick3("Abrir práctica", "Open practice", "Abrir prática") else null,
                         onClick = onOpen ?: { haptic(!checked); onToggle() }
                     )
                     .padding(vertical = 11.dp),
@@ -988,7 +992,16 @@ private fun RuleRow(
                 Column(Modifier.weight(1f)) {
                     Text(title, style = if (compact) styles.subhead else styles.body, color = p.textPrimary, maxLines = com.example.ui.design.appMaxLines(2))
                     Spacer(Modifier.height(1.dp))
-                    Text(habit.subtitle(lang), style = styles.footnote, color = p.textSecondary, maxLines = com.example.ui.design.appMaxLines(2))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            habit.subtitle(lang), style = styles.footnote, color = p.textSecondary,
+                            maxLines = com.example.ui.design.appMaxLines(2), modifier = Modifier.weight(1f)
+                        )
+                        if (onOpen != null && compact) {
+                            Spacer(Modifier.width(4.dp))
+                            AppChevron()
+                        }
+                    }
                 }
                 if (onOpen != null && !compact) {
                     Spacer(Modifier.width(10.dp))
@@ -1004,7 +1017,7 @@ private fun RuleRow(
 
 /** The habit check: open ring when pending, success fill and a springing tick when kept. */
 @Composable
-private fun CheckCircle(checked: Boolean, stateLabel: String, tag: String, onToggle: () -> Unit) {
+private fun CheckCircle(checked: Boolean, label: String, stateLabel: String, tag: String, onToggle: () -> Unit) {
     val design = LocalAppDesign.current
     val p = design.palette
     val source = remember { MutableInteractionSource() }
@@ -1023,7 +1036,10 @@ private fun CheckCircle(checked: Boolean, stateLabel: String, tag: String, onTog
                 role = Role.Checkbox,
                 onValueChange = { onToggle() }
             )
-            .semantics { stateDescription = stateLabel }
+            .semantics {
+                contentDescription = label
+                stateDescription = stateLabel
+            }
             .testTag(tag),
         contentAlignment = Alignment.Center
     ) {

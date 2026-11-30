@@ -261,18 +261,20 @@ private fun androidx.compose.foundation.lazy.LazyListScope.newsItems(
                     }
                     val design = LocalAppDesign.current
                     Row(
-                        Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(bottom = 12.dp),
+                        Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(bottom = 12.dp)
+                            .heightIn(min = 50.dp),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(caption, Modifier.weight(1f).testTag("news_saved"),
                             style = LocalAppTextStyles.current.footnote, color = design.palette.textSecondary)
-                        AppSecondaryCapsule(
-                            label = language.tr("Reintentar", "Try again", "Tentar de novo"),
-                            onClick = onRetry,
-                            enabled = !feed.refreshing,
-                            tag = "news_retry"
-                        )
+                        if (!feed.refreshing) {
+                            AppSecondaryCapsule(
+                                label = language.tr("Reintentar", "Try again", "Tentar de novo"),
+                                onClick = onRetry,
+                                tag = "news_retry"
+                            )
+                        }
                     }
                 }
             }
