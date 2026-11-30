@@ -31,6 +31,13 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.performTextClearance
 import kotlinx.coroutines.flow.first
 import androidx.compose.ui.test.onNodeWithText
@@ -42,10 +49,13 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.data.audio.LiturgicalTtsManager
+import com.example.data.bookmarks.ReadingBookmark
+import com.example.data.bookmarks.ReadingReference
 import com.example.data.local.SanctaFidesDatabase
 import com.example.data.models.AppLanguage
 import com.example.data.prefs.UserPreferences
 import com.example.data.prefs.UserPreferencesStore
+import com.example.data.persistence.PersonalDataCommands
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.AppDestination
 import com.example.ui.MainApp
@@ -218,7 +228,9 @@ class FullAppScreenshotTest {
                 compose.runOnUiThread { renderApp = false }
                 compose.waitForIdle()
                 compose.runOnUiThread {
-                    currentDestination = destination
+                    currentDestination = if (!landscape && destination == AppDestination.BOOKMARKS &&
+                        System.getProperty("shots.details") == "true")
+                        AppDestination.BIBLE else destination
                     renderApp = true
                 }
                 compose.waitForIdle()
@@ -307,11 +319,21 @@ class FullAppScreenshotTest {
                         AppDestination.MORE -> detail("licenses_entry") {
                             compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("settings_licenses"))
                         }
-                        AppDestination.MY_PATH -> detail("diary_empty") {
-                            compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_section_diary"))
-                            compose.onNodeWithTag("my_path_section_diary").performClick()
-                            compose.waitForIdle()
+                        AppDestination.MY_PATH -> {
+                            if (!landscape) detail("bookmark_section") {
+                                val list = compose.onNodeWithTag("my_path_screen")
+                                list.performScrollToNode(hasTestTag("my_path_confession_entry"))
+                                val row = compose.onNodeWithTag("my_path_bookmarks").getUnclippedBoundsInRoot()
+                                val dock = compose.onNodeWithTag("nav_my_path").getUnclippedBoundsInRoot()
+                                check(row.bottom < dock.top)
+                            }
+                            detail("diary_empty") {
+                                compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_section_diary"))
+                                compose.onNodeWithTag("my_path_section_diary").performClick()
+                                compose.waitForIdle()
+                            }
                         }
+                        AppDestination.BOOKMARKS -> if (!landscape) bookmarkDetails(store, prefs.fontSizeScale, ::detail)
                         // T-074: the Leer root and its readers (chapter, Mass, study, lesson), the Catechism reader, a plan.
                         AppDestination.BIBLE -> {
                             fun tr(es: String, en: String, pt: String) = when (language) { AppLanguage.ES -> es; AppLanguage.PT -> pt; else -> en }
@@ -422,6 +444,132 @@ class FullAppScreenshotTest {
     }
 
     /** Capture only: the actual shared dock at the required widths, scales and languages. */
+    private fun bookmarkDetails(
+        store: UserPreferencesStore,
+        fontScale: Float,
+        detail: (String, () -> Unit) -> Unit
+    ) {
+        fun node(tag: String) = compose.onNodeWithTag(tag, useUnmergedTree = true)
+        fun await(tag: String) = compose.waitUntil(12_000) {
+            compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        fun marks() = kotlinx.coroutines.runBlocking { store.readingBookmarks.first().entries }
+        fun back() {
+            compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+            compose.waitForIdle()
+        }
+        fun assertLeer() {
+            check(node("nav_bible").fetchSemanticsNode().config[SemanticsProperties.Selected])
+        }
+        fun scrollBy(listTag: String, offset: androidx.compose.ui.unit.Dp) {
+            val offsetPx = with(compose.density) { offset.toPx() }
+            node(listTag).performSemanticsAction(SemanticsActions.ScrollBy) { scroll -> scroll(0f, offsetPx) }
+            compose.waitForIdle()
+        }
+        fun revealBibleRow(tag: String) {
+            val list = node("bible_book_directory")
+            list.performScrollToNode(hasTestTag(tag))
+            val viewport = list.getUnclippedBoundsInRoot()
+            val row = node(tag).getUnclippedBoundsInRoot()
+            val offset = (row.top + row.bottom - viewport.top - viewport.bottom) / 2f
+            scrollBy("bible_book_directory", offset)
+            node(tag).assertIsDisplayed()
+        }
+        fun keepAboveDock(tag: String) {
+            val dockTop = node("nav_bible").getUnclippedBoundsInRoot().top
+            val overlap = node(tag).getUnclippedBoundsInRoot().bottom + 8.dp - dockTop
+            if (overlap > 0.dp) scrollBy("reading_bookmarks_screen", overlap)
+            check(node(tag).getUnclippedBoundsInRoot().bottom < dockTop)
+        }
+        val toggle = "reader_bookmark_toggle"
+        val empty = "bookmarks_open_bible"
+        kotlinx.coroutines.runBlocking {
+            store.readingBookmarks.first().entries.forEach { store.removeReadingBookmark(it.reference) }
+        }
+        detail("t076b_vacio") {
+            revealBibleRow("nav_bookmarks")
+            node("nav_bookmarks").performClick()
+            await("reading_bookmarks_screen")
+            await("reading_bookmarks_empty")
+            node("reading_bookmarks_screen").performScrollToNode(hasTestTag(empty))
+            keepAboveDock(empty)
+            assertLeer()
+        }
+        node(empty).performSemanticsAction(SemanticsActions.OnClick)
+        await("bible_book_directory")
+        revealBibleRow("bible_continue_reading")
+        node("bible_continue_reading").performClick()
+        await(toggle)
+        detail("t076b_barra") {
+            val mark = node(toggle)
+            val bounds = mark.getUnclippedBoundsInRoot()
+            val chapter = node("choose_chapter_header_button").getUnclippedBoundsInRoot()
+            check(bounds.right - bounds.left >= 48.dp && bounds.bottom - bounds.top >= 48.dp)
+            check(mark.fetchSemanticsNode().config[SemanticsProperties.Role] == Role.Switch)
+            check(mark.fetchSemanticsNode().config[SemanticsProperties.ToggleableState] == ToggleableState.Off)
+            if (widthDp == 360 && fontScale == 1f) {
+                val centerDelta = (chapter.top + chapter.bottom - bounds.top - bounds.bottom).value / 2f
+                check(kotlin.math.abs(centerDelta) < 4f)
+            }
+            if (widthDp == 320 && fontScale >= 1.3f) check(chapter.bottom <= bounds.top)
+        }
+        // In a chapter LazyColumn, item zero is the opening and item 13 is verse 13.
+        node("bible_reader").performScrollToIndex(13)
+        await(toggle)
+        val originalName = node(toggle).fetchSemanticsNode().config[SemanticsProperties.ContentDescription]
+        detail("t076b_marcado") {
+            node(toggle).performClick()
+            await("bookmark_notice")
+            compose.waitUntil(12_000) { marks().any { it.reference is ReadingReference.Bible } }
+            check(node(toggle).fetchSemanticsNode().config[SemanticsProperties.ToggleableState] == ToggleableState.On)
+            check(node(toggle).fetchSemanticsNode().config[SemanticsProperties.ContentDescription] == originalName)
+        }
+        val bible = marks().single { it.reference is ReadingReference.Bible }
+        check((bible.reference as ReadingReference.Bible).verse == 13)
+        val (view, undo) = when (language) {
+            AppLanguage.ES -> "Ver" to "Deshacer"
+            AppLanguage.EN -> "View" to "Undo"
+            AppLanguage.PT -> "Ver" to "Desfazer"
+        }
+        // Keep a known, deliberately Spanish fallback to show the list resolves its own language.
+        kotlinx.coroutines.runBlocking {
+            store.saveReadingBookmark(ReadingBookmark(ReadingReference.Catechism(27), "Catecismo §27", bible.createdAtMillis))
+        }
+        detail("t076b_agrupados") {
+            compose.onNodeWithText(view).performClick()
+            await("open_bookmark_${bible.reference.key}")
+            await("open_bookmark_catechism/27")
+            keepAboveDock("open_bookmark_catechism/27")
+            assertLeer()
+        }
+        detail("t076b_reabierto") {
+            node("open_bookmark_${bible.reference.key}").performClick()
+            await(toggle)
+            node("verse_13").assertIsDisplayed()
+            check(node(toggle).fetchSemanticsNode().config[SemanticsProperties.ContentDescription] == originalName)
+        }
+        back()
+        detail("t076b_quitado") {
+            node("remove_bookmark_${bible.reference.key}").performClick()
+            await("bookmark_notice")
+            compose.waitUntil(12_000) { bible !in marks() }
+            assertLeer()
+        }
+        detail("t076b_restaurado") {
+            compose.onNodeWithText(undo).performClick()
+            compose.waitUntil(12_000) { bible in marks() }
+            await("open_bookmark_${bible.reference.key}")
+        }
+        // Exercise deletion in the reader as well, and verify Undo preserves the original object.
+        node("open_bookmark_${bible.reference.key}").performClick()
+        await(toggle)
+        node(toggle).performClick()
+        await("bookmark_notice")
+        compose.onNodeWithText(undo).performClick()
+        compose.waitUntil(12_000) { bible in marks() }
+        kotlinx.coroutines.runBlocking { PersonalDataCommands.awaitIdle() }
+    }
+
     @Test fun catholic1DockMatrix() {
         if (only?.contains("dock_matrix") != true) return
         data class Case(val width: Int, val scale: Float, val lang: AppLanguage, val dark: Boolean, val tint: String, val active: Int)

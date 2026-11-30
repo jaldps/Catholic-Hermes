@@ -118,16 +118,19 @@ class UserPreferencesStore(
         ReadingBookmarksSnapshot(snapshot.available, entries)
     }
 
-    internal suspend fun saveReadingBookmark(bookmark: ReadingBookmark) {
+    internal suspend fun saveReadingBookmark(bookmark: ReadingBookmark, onlyIfMissing: Boolean = false) {
         val key = ReadingBookmarkCodec.preferenceKey(bookmark.reference)
+        val preference = stringPreferencesKey(key)
         val serialized = ReadingBookmarkCodec.encode(bookmark)
-        require(ReadingBookmarkCodec.decode(key, serialized) != null)
-        editPreference(key) { it[stringPreferencesKey(key)] = serialized }
+        require(ReadingBookmarkCodec.isPortableShape(serialized) && ReadingBookmarkCodec.decode(key, serialized) != null)
+        editPreference(key) { if (!onlyIfMissing || it[preference] == null) it[preference] = serialized }
     }
 
-    internal suspend fun removeReadingBookmark(reference: ReadingReference) {
+    internal suspend fun removeReadingBookmark(reference: ReadingReference): ReadingBookmark? {
         val key = ReadingBookmarkCodec.preferenceKey(reference)
-        editPreference(key) { it.remove(stringPreferencesKey(key)) }
+        var removed: ReadingBookmark? = null
+        editPreference(key) { removed = it.remove(stringPreferencesKey(key))?.let { raw -> ReadingBookmarkCodec.decode(key, raw) } }
+        return removed
     }
 
     private val VOICE_KEYS = listOf("es", "en", "pt").flatMap { l ->
