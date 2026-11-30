@@ -55,6 +55,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -489,7 +490,7 @@ private fun ComplineView(
                 title = title,
                 assetPath = if (portrait) null else rememberFirstAsset(NightArt, NightArtFallback),
                 eyebrow = currentLanguage.pick("Oración de la noche", "Night prayer", "Oração da noite"),
-                meta = currentLanguage.pick(
+                meta = if (portrait) null else currentLanguage.pick(
                     "Selección devocional abreviada inspirada en Completas",
                     "Abbreviated devotional selection inspired by Compline",
                     "Seleção devocional abreviada inspirada nas Completas"
@@ -506,13 +507,14 @@ private fun ComplineView(
             }
         }
         item(key = "listen") {
-            Column(Modifier.padding(horizontal = design.spacing.gutter)) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth()) {
                 Text(
                     text = compline.selectionNote.get(currentLanguage),
                     style = styles.footnote,
                     color = p.textSecondary
                 )
-                Spacer(Modifier.height(16.dp))
+                if (!portrait) Spacer(Modifier.height(16.dp))
                 if (!portrait) AppSecondaryCapsule(
                     label = if (isNarrating) currentLanguage.pick("Detener", "Stop", "Parar")
                     else currentLanguage.pick("Escuchar la oración", "Listen to the prayer", "Ouvir a oração"),
@@ -524,7 +526,7 @@ private fun ComplineView(
                         else currentLanguage.pick("Detenido", "Stopped", "Parado")
                     }
                 )
-                if (isNarrating) {
+                if (!portrait && isNarrating) {
                     Spacer(Modifier.height(8.dp))
                     Text(
                         currentLanguage.pick("Narrando la oración…", "Reading the prayer aloud…", "Narrando a oração…"),
@@ -533,7 +535,8 @@ private fun ComplineView(
                     )
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            }
+            Spacer(Modifier.height(if (portrait) 8.dp else 12.dp))
         }
 
         item(key = "part1") {
@@ -652,9 +655,11 @@ private fun ComplineView(
                     number = 8,
                     caption = currentLanguage.pick("Antífona mariana final", "Final Marian antiphon", "Antífona mariana final"),
                     reference = currentAntiphon.seasonTag.get(currentLanguage),
+                    sheetWidth = if (portrait) sheetWidth else null,
                     trailing = null
                 )
-                Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)) {
+                Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+                Box(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth()) {
                     AppMenuChip(
                         label = currentAntiphon.titleLatin,
                         icon = Icons.Outlined.NightsStay,
@@ -668,6 +673,7 @@ private fun ComplineView(
                             )
                         }
                     )
+                }
                 }
                 Spacer(Modifier.height(16.dp))
                 val antiphonBody: @Composable () -> Unit = {
@@ -715,11 +721,7 @@ private fun ComplineView(
     if (portrait) AppReadingBar(
         textLabel = currentLanguage.pick("Texto: tamaño y tipo de letra", "Text: size and typeface", "Texto: tamanho e tipo de letra"),
         onText = { showReading = true }, textTag = "compline_text_settings",
-        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp)
-            .semantics {
-                stateDescription = if (isNarrating) currentLanguage.pick("Narrando", "Narrating", "Narrando")
-                    else currentLanguage.pick("Detenido", "Stopped", "Parado")
-            },
+        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp),
         onListen = { if (isNarrating) ttsManager.stop() else ttsManager.speakSingle(officeText, title = title) },
         listening = isNarrating,
         listenLabel = currentLanguage.pick("Escuchar la oración", "Listen to the prayer", "Ouvir a oração"),
@@ -734,14 +736,15 @@ private fun ComplineView(
 
 /** A part's heading: numbered glass circle, caption, reference, optional trailing toggle. */
 @Composable
-private fun PartHeading(number: Int, caption: String, reference: String?, trailing: (@Composable () -> Unit)?) {
+private fun PartHeading(number: Int, caption: String, reference: String?, sheetWidth: Dp? = null, trailing: (@Composable () -> Unit)?) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val p = design.palette
+    Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
     Row(
         Modifier
+            .then(if (sheetWidth != null) Modifier.widthIn(max = sheetWidth) else Modifier)
             .fillMaxWidth()
-            .padding(horizontal = design.spacing.gutter)
             .padding(top = 36.dp, bottom = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -761,6 +764,7 @@ private fun PartHeading(number: Int, caption: String, reference: String?, traili
             trailing()
         }
     }
+    }
 }
 
 /** One part of the office: heading, its Latin on demand, the vernacular text. */
@@ -777,11 +781,11 @@ private fun OfficePart(
     body: @Composable ColumnScope.() -> Unit
 ) {
     val design = LocalAppDesign.current
-    PartHeading(number, caption, reference) {
-        LatinToggle(showing = latinShown, currentLanguage = currentLanguage, onToggle = onToggleLatin)
-    }
     val window = appWindowSize()
     val portrait = window.height >= window.width
+    PartHeading(number, caption, reference, sheetWidth = if (portrait) sheetWidth else null) {
+        LatinToggle(showing = latinShown, currentLanguage = currentLanguage, onToggle = onToggleLatin)
+    }
     val readingBody: @Composable ColumnScope.() -> Unit = {
         AnimatedVisibility(
             visible = latinShown,
@@ -1007,6 +1011,9 @@ private fun GuidedOfficeView(
     val portrait = window.height >= window.width
     val dockInset = appDockInset()
     val sheetWidth = appReadingMeasure(currentLanguage) + design.spacing.cardPadding * 2
+    // The common bar stacks its center label on a separate line at narrow widths or large text.
+    val stackedBar = portrait && (window.width - design.spacing.gutter * 2 < 320.dp ||
+        styles.subhead.fontSize.value * LocalDensity.current.fontScale > 22f)
     fun selectStep(next: Int) {
         if (portrait && next != index && isNarrating) ttsManager.stop()
         onSelect(next)
@@ -1017,7 +1024,7 @@ private fun GuidedOfficeView(
         Modifier
             .fillMaxSize()
             .testTag(rootTag),
-        contentPadding = PaddingValues(bottom = if (portrait) dockInset + 104.dp else appScreenInsets().calculateBottomPadding() + 48.dp)
+        contentPadding = PaddingValues(bottom = if (portrait) dockInset + (if (stackedBar) 152.dp else 104.dp) else appScreenInsets().calculateBottomPadding() + 48.dp)
     ) {
         item(key = "header") {
             AppDetailHeader(
@@ -1033,7 +1040,8 @@ private fun GuidedOfficeView(
                     onImage = true
                 )
             }
-            Column(Modifier.padding(horizontal = design.spacing.gutter)) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth()) {
                 Text(intro, style = styles.subhead, color = p.textSecondary)
                 Spacer(Modifier.height(20.dp))
                 AppProgressBar(
@@ -1046,6 +1054,7 @@ private fun GuidedOfficeView(
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(stepsDoneText, style = styles.footnote, color = p.textSecondary)
+            }
             }
         }
 
@@ -1130,7 +1139,7 @@ private fun GuidedOfficeView(
                         )
                     } else if (portrait) {
                         AppSecondaryCapsule(
-                            label = currentLanguage.pick("Marcar como hecho", "Mark as done", "Marcar como feito"),
+                            label = currentLanguage.pick("Hecho", "Done", "Feito"),
                             onClick = toggle, icon = Icons.Filled.Check, fillWidth = true,
                             tag = "${rootTag}_done",
                             modifier = Modifier.semantics { stateDescription = pendingLabel }
@@ -1202,10 +1211,7 @@ private fun GuidedOfficeView(
         textLabel = currentLanguage.pick("Texto: tamaño y tipo de letra", "Text: size and typeface", "Texto: tamanho e tipo de letra"),
         onText = { showReading = true }, textTag = "${rootTag}_text_settings",
         modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp)
-            .testTag(ttsTag).semantics {
-                stateDescription = if (isNarrating) currentLanguage.pick("Narrando", "Narrating", "Narrando")
-                else currentLanguage.pick("Detenido", "Stopped", "Parado")
-            },
+            .testTag(ttsTag),
         onListen = step?.let { active -> {
             if (isNarrating) ttsManager.stop() else ttsManager.speakSingle(active.prayer, title = "$title · ${active.title}")
         } },
@@ -1217,6 +1223,13 @@ private fun GuidedOfficeView(
         start = {
             NightBarStep(Icons.Filled.SkipPrevious, currentLanguage.pick("Anterior", "Previous", "Anterior"),
                 "${ttsTag}_transport_previous", index > 0) { selectStep(index - 1) }
+        },
+        center = {
+            if (step != null) Text(
+                currentLanguage.pick("Paso ${step.number} de $total", "Step ${step.number} of $total", "Passo ${step.number} de $total"),
+                style = styles.footnote, color = p.textPrimary, textAlign = TextAlign.Center,
+                modifier = Modifier.weight(1f).padding(horizontal = 4.dp).testTag("${rootTag}_bar_step")
+            ) else Spacer(Modifier.weight(1f))
         },
         end = {
             NightBarStep(Icons.Filled.SkipNext, currentLanguage.pick("Siguiente", "Next", "Seguinte"),
