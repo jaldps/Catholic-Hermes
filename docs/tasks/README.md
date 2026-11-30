@@ -117,7 +117,7 @@ El coordinador (Claude, en la nube) publica aquí encargos autocontenidos en la 
 | [T-068](T-068.md) | Chaty | CERRADO ([revisión](T-068-REVIEW.md)) | Ilustraciones lineales de los estados vacíos (9, genéricas, marino y oro) |
 | [T-069](T-069.md) | Hermes | ABIERTO (repetible) | Capturas reales desde el teléfono del dueño por adb (día y noche) |
 | [T-070](T-070.md) | Chaty | CERRADO ([informe](T-070-REPORT.md), [revisión](T-070-REVIEW.md)) | Ilustraciones v2: «medallas de marca» en duotono relleno, Día y Noche (tras el crítico) |
-| [T-071](T-071.md) | Chaty | INTEGRADO en 2.4.0: lote A completo ([revisión 4](T-071-REVIEW.md)); solo pulido | Catholic1 lote A: Rosario, coronillas, Orar, Biblia y lectores |
+| [T-071](T-071.md) | Chaty | CERRADO (lote A completo; [revisión 4](T-071-REVIEW.md), T-071c y T-071d integrados) | Catholic1 lote A: Rosario, coronillas, Orar, Biblia y lectores |
 | [T-072](T-072.md) | Hermes | CERRADO (2.4.1) ([revisión 5](T-072-REVIEW.md)) | Catholic1 lote B: Inicio, Mi camino, Explorar/Ajustes, Confesión, Búsqueda y fichas |
 | [T-073](T-073.md) | Chaty | INTEGRADO ([revisión](T-073-REVIEW.md); iconos M3/M4 pendientes) | Catholic1 capa compartida: barra de estado según el desplazamiento, iconos del dock y `folded_hands`, licencias, dock al 130 %, ilustraciones v2 en estados vacíos |
 | [T-074](T-074.md) | Coordinador (subagente) + Codex (raíz) | INTEGRADO en 2.1.0 ([revisión](T-074-REVIEW.md)) | Catholic1 lote D: Leer (Biblia, Misa, Catecismo, cursos y planes) |

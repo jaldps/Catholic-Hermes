@@ -44,8 +44,9 @@ class T071bReaderShotsTest {
 
     private fun capture(dark: Boolean, variant: String? = null) {
         val requested = System.getProperty("shots.only") ?: return
-        if (variant != null && requested != "t071revision4") return
-        val screen = if (requested == "t071revision4") variant ?: "t071night4" else requested
+        if (variant != null && requested !in setOf("t071revision4", "t071revision5")) return
+        if (requested == "t071revision5" && variant !in setOf("t071night4tablet", "t071night4compact")) return
+        val screen = if (requested in setOf("t071revision4", "t071revision5")) variant ?: "t071night4" else requested
         if (screen !in setOf("t071prayer", "t071novena", "t071night", "t071novena266", "t071night4", "t071night4tablet", "t071night4compact", "t071novena4")) return
         val scale = System.getProperty("shots.scale")?.toFloatOrNull() ?: 1f
         val lang = AppLanguage.ES
@@ -59,7 +60,9 @@ class T071bReaderShotsTest {
             store.setFontSizeScale(scale)
         }
         val office = androidx.compose.runtime.mutableIntStateOf(if (screen == "t071night4compact") 1 else 0)
-        val folder = when (screen) {
+        val folder = if (requested == "t071revision5") {
+            if (screen == "t071night4tablet") "revision-5/tableta" else "revision-5/estrecho"
+        } else when (screen) {
             "t071prayer" -> "revision-3/lector-oracion"
             "t071novena", "t071novena266" -> "revision-3/dia-novena"
             "t071night4" -> "revision-4/noche"
@@ -178,11 +181,31 @@ class T071bReaderShotsTest {
                         examen.performScrollToIndex(2)
                         compose.onNodeWithTag("night_examen_reader_complete").assertExists()
                         shot("examen_completado")
+                    } else if (requested == "t071revision5" && screen == "t071night4tablet") {
+                        repeat(5) { i ->
+                            counter.assertTextEquals("Paso ${i + 1} de 5")
+                            examen.performScrollToIndex(1)
+                            compose.onNodeWithTag("night_examen_reader_done")
+                                .performSemanticsAction(SemanticsActions.OnClick)
+                            compose.waitForIdle()
+                        }
+                        examen.performScrollToIndex(2)
+                        compose.onNodeWithTag("night_examen_reader_complete").assertExists()
+                        shot("examen_completado")
                     } else {
                         compose.onNodeWithTag("examen_tts_button_transport_next")
                             .performSemanticsAction(SemanticsActions.OnClick)
                         counter.assertTextEquals("Paso 2 de 5")
                         shot("examen_paso2")
+                        if (requested == "t071revision5") {
+                            examen.performScrollToIndex(7)
+                            val last = compose.onNodeWithTag("night_examen_reader_step_5").assertIsDisplayed()
+                            val bar = compose.onNodeWithTag("examen_tts_button").fetchSemanticsNode().boundsInRoot
+                            check(last.fetchSemanticsNode().boundsInRoot.bottom <= bar.top) {
+                                "The last step must scroll above the measured reading bar"
+                            }
+                            shot("final_lista")
+                        }
                     }
                     compose.runOnIdle { office.intValue = 2 }
                     compose.onNodeWithTag("night_traditional_reader").assertExists()

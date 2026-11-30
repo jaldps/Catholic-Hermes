@@ -55,6 +55,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -1011,9 +1012,11 @@ private fun GuidedOfficeView(
     val portrait = window.height >= window.width
     val dockInset = appDockInset()
     val sheetWidth = appReadingMeasure(currentLanguage) + design.spacing.cardPadding * 2
-    // The common bar stacks its center label on a separate line at narrow widths or large text.
-    val stackedBar = portrait && (window.width - design.spacing.gutter * 2 < 320.dp ||
-        styles.subhead.fontSize.value * LocalDensity.current.fontScale > 22f)
+    // Reserve the measured bar (including its bottom inset) and its 24dp veil,
+    // plus a little reading space. No duplicate width/font threshold.
+    val density = LocalDensity.current
+    var readingBarHeight by remember { mutableStateOf(0.dp) }
+    val listRowWidth = sheetWidth + design.spacing.gutter * 2
     fun selectStep(next: Int) {
         if (portrait && next != index && isNarrating) ttsManager.stop()
         onSelect(next)
@@ -1024,7 +1027,7 @@ private fun GuidedOfficeView(
         Modifier
             .fillMaxSize()
             .testTag(rootTag),
-        contentPadding = PaddingValues(bottom = if (portrait) dockInset + (if (stackedBar) 152.dp else 104.dp) else appScreenInsets().calculateBottomPadding() + 48.dp)
+        contentPadding = PaddingValues(bottom = if (portrait) maxOf(dockInset + 104.dp, readingBarHeight + 28.dp) else appScreenInsets().calculateBottomPadding() + 48.dp)
     ) {
         item(key = "header") {
             AppDetailHeader(
@@ -1135,14 +1138,15 @@ private fun GuidedOfficeView(
                             icon = Icons.Filled.Check,
                             fillWidth = true,
                             tag = "${rootTag}_done",
-                            modifier = Modifier.semantics { stateDescription = doneLabel }
+                            modifier = Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier)
+                                .semantics { stateDescription = doneLabel }
                         )
                     } else if (portrait) {
                         AppSecondaryCapsule(
                             label = currentLanguage.pick("Hecho", "Done", "Feito"),
                             onClick = toggle, icon = Icons.Filled.Check, fillWidth = true,
                             tag = "${rootTag}_done",
-                            modifier = Modifier.semantics { stateDescription = pendingLabel }
+                            modifier = Modifier.widthIn(max = sheetWidth).semantics { stateDescription = pendingLabel }
                         )
                     } else {
                         AppPrimaryCapsule(
@@ -1160,10 +1164,11 @@ private fun GuidedOfficeView(
         if (total > 0 && done.size == total) {
             item(key = "complete") {
                 Spacer(Modifier.height(28.dp))
+                Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
                 AppGlassSurface(
                     Modifier
+                        .then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier)
                         .fillMaxWidth()
-                        .padding(horizontal = design.spacing.gutter)
                         .testTag("${rootTag}_complete"),
                     contentPadding = PaddingValues(horizontal = 24.dp, vertical = 28.dp)
                 ) {
@@ -1183,16 +1188,21 @@ private fun GuidedOfficeView(
                         )
                     }
                 }
+                }
             }
         }
 
         item(key = "steps_header") {
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             PrayerSectionHeader(
                 currentLanguage.pick("Los pasos", "The steps", "Os passos"),
-                trailing = "${done.size}/$total"
+                trailing = "${done.size}/$total",
+                modifier = if (portrait) Modifier.widthIn(max = listRowWidth) else Modifier
             )
+            }
         }
         itemsIndexed(steps, key = { _, s -> "step_${s.number}" }) { i, s ->
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             PrayerNumberedStep(
                 number = s.number,
                 title = s.title,
@@ -1202,15 +1212,19 @@ private fun GuidedOfficeView(
                 onClick = { selectStep(i) },
                 quietSelection = portrait,
                 modifier = Modifier
+                    .then(if (portrait) Modifier.widthIn(max = listRowWidth) else Modifier)
                     .testTag("${rootTag}_step_${s.number}")
                     .semantics { stateDescription = if (s.number in done) doneLabel else pendingLabel }
             )
+            }
         }
     }
     if (portrait) AppReadingBar(
         textLabel = currentLanguage.pick("Texto: tamaño y tipo de letra", "Text: size and typeface", "Texto: tamanho e tipo de letra"),
         onText = { showReading = true }, textTag = "${rootTag}_text_settings",
-        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp)
+        modifier = Modifier.align(Alignment.BottomCenter)
+            .onSizeChanged { readingBarHeight = with(density) { it.height.toDp() } }
+            .padding(bottom = dockInset + 12.dp)
             .testTag(ttsTag),
         onListen = step?.let { active -> {
             if (isNarrating) ttsManager.stop() else ttsManager.speakSingle(active.prayer, title = "$title · ${active.title}")
