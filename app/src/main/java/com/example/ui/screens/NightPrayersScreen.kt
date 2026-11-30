@@ -724,6 +724,7 @@ private fun ComplineView(
         listening = isNarrating,
         listenLabel = currentLanguage.pick("Escuchar la oración", "Listen to the prayer", "Ouvir a oração"),
         pauseLabel = currentLanguage.pick("Detener", "Stop", "Parar"),
+        listeningStops = true,
         listenTag = "compline_tts_button"
     )
     }
@@ -1211,6 +1212,7 @@ private fun GuidedOfficeView(
         listening = isNarrating,
         listenLabel = currentLanguage.pick("Escuchar", "Listen", "Ouvir"),
         pauseLabel = currentLanguage.pick("Detener", "Stop", "Parar"),
+        listeningStops = true,
         listenTag = "${ttsTag}_transport_play",
         start = {
             NightBarStep(Icons.Filled.SkipPrevious, currentLanguage.pick("Anterior", "Previous", "Anterior"),

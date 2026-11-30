@@ -590,6 +590,11 @@ fun MainApp(
         selectedNavIndex = tabs.indexOf(if (isPushed) origin else current),
         onNavSelected = {
             val dest = tabs[it]
+            // A reader opened from «Mis marcadores» must not survive a tab tap (critic, T-076 round 2, M8).
+            if (stack.lastOrNull() == AppDestination.BOOKMARKS) {
+                screenStateHolder.removeState("bookmark-reader:$bookmarkReaderEntryId")
+                bookmarkReaderEntryId++
+            }
             if (dest == AppDestination.BIBLE) {
                 bibleInitialBook = null; bibleInitialChapter = null; bibleInitialVerse = null; bibleInitialTab = 0
             }
@@ -675,7 +680,7 @@ fun MainApp(
                 },
                 label = "screen_transition"
             ) { target ->
-              val bookmarkState = remember(target) {
+              val bookmarkState = remember(target, bookmarkReaderEntryId) {
                   if (target == current && stack.lastOrNull() == AppDestination.BOOKMARKS) "bookmark-reader:$bookmarkReaderEntryId"
                   else null
               }

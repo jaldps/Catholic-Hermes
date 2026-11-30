@@ -1363,6 +1363,7 @@ internal fun PrayerDetailView(
         listening = speaking,
         listenLabel = currentLanguage.pick("Escuchar", "Listen", "Ouvir"),
         pauseLabel = currentLanguage.pick("Detener", "Stop", "Parar"),
+        listeningStops = true,
         listenTag = "play_prayer_audio_${prayer.id}",
         start = {
             AppActionBarItem(Icons.Outlined.IosShare,
@@ -1370,7 +1371,7 @@ internal fun PrayerDetailView(
                 onClick = { sharePrayerText(context, title, listOfNotNull(leader, response).joinToString("\n\n")) },
                 tag = "share_prayer_${prayer.id}")
         },
-        third = { ReadingBookmarkButton(ReadingReference.Prayer(prayer.id), title, currentLanguage) }
+        third = { ReadingBookmarkButton(ReadingReference.Prayer(prayer.id), title, title, currentLanguage) }
     )
     }
 
@@ -2957,6 +2958,7 @@ private fun NovenaDayView(
         listening = speaking,
         listenLabel = currentLanguage.pick("Escuchar", "Listen", "Ouvir"),
         pauseLabel = currentLanguage.pick("Detener", "Stop", "Parar"),
+        listeningStops = true,
         listenTag = "novena_listen_button",
         start = {
             AppActionBarItem(Icons.Outlined.IosShare,
@@ -2964,7 +2966,7 @@ private fun NovenaDayView(
                 onClick = { sharePrayerText(context, "${novena.title.get(currentLanguage)} · $dayLabel", prayerText) },
                 tag = "share_novena_day")
         },
-        third = { ReadingBookmarkButton(ReadingReference.Novena(novena.id, dayData.dayNumber), listenTitle, currentLanguage) }
+        third = { ReadingBookmarkButton(ReadingReference.Novena(novena.id, dayData.dayNumber), listenTitle, listenTitle, currentLanguage) }
     )
     }
 
