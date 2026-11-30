@@ -1,10 +1,10 @@
 package com.example.ui.screens
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
@@ -12,17 +12,20 @@ import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.R
 import com.example.data.bookmarks.BookmarkKind
-import com.example.data.bookmarks.ReadingBookmarkCodec
+import com.example.data.bookmarks.ReadingBookmark
 import com.example.data.bookmarks.ReadingReference
 import com.example.data.models.AppLanguage
+import com.example.data.models.LocalizedText
 import com.example.data.persistence.PersonalDataCommands
 import com.example.data.prefs.UserPreferencesStore
+import com.example.data.repository.CatholicDataRepository
 import com.example.ui.design.AppActionBarItem
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
@@ -34,6 +37,8 @@ import com.example.ui.design.AppListRow
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.theme.LocalAppDesign
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -56,13 +61,29 @@ internal fun ReadingBookmarksEntry(language: AppLanguage, onClick: () -> Unit, t
 @Composable
 internal fun ReadingBookmarksScreen(
     store: UserPreferencesStore,
+    repository: CatholicDataRepository,
     language: AppLanguage,
-    onOpen: (ReadingReference) -> Unit
+    onOpen: (ReadingReference) -> Unit,
+    onOpenBible: () -> Unit
 ) {
     val insets = AppEdgeToEdge()
+    val gutter = LocalAppDesign.current.spacing.gutter
     val snapshot by store.readingBookmarks.collectAsState(initial = null)
     val commands by PersonalDataCommands.states.collectAsState()
+    val onNotice = LocalBookmarkNotice.current
     val grouped = remember(snapshot) { snapshot?.entries.orEmpty().groupBy { it.reference.kind } }
+    val hasPrayers = BookmarkKind.PRAYER in grouped
+    val hasNovenas = BookmarkKind.NOVENA in grouped
+    val catalogTitles by produceState(emptyMap<BookmarkKind, Map<String, LocalizedText>>(), repository, hasPrayers, hasNovenas) {
+        value = withContext(Dispatchers.IO) {
+            buildMap {
+                if (hasPrayers) runCatching { repository.vaticanPrayers.associate { it.id to it.title } }
+                    .onSuccess { put(BookmarkKind.PRAYER, it) }
+                if (hasNovenas) runCatching { repository.officialNovenas.associate { it.id to it.title } }
+                    .onSuccess { put(BookmarkKind.NOVENA, it) }
+            }
+        }
+    }
     val date = remember(language) {
         DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)
             .withLocale(Locale.forLanguageTag(language.code))
@@ -83,16 +104,16 @@ internal fun ReadingBookmarksScreen(
                 AppEmptyState(
                     title = language.pick3("Marcadores no disponibles", "Bookmarks unavailable", "Marcadores indisponíveis"),
                     body = language.pick3(
-                        "Vuelve a intentar leer los marcadores guardados.",
-                        "Try loading your saved bookmarks again.",
-                        "Tente carregar seus marcadores salvos novamente."
+                        "No se pudieron cargar tus marcadores. Siguen guardados en el teléfono.",
+                        "Your bookmarks couldn’t be loaded. They are still saved on your phone.",
+                        "Não foi possível carregar seus marcadores. Eles continuam salvos no celular."
                     ),
                     icon = AppIcons.pair(AppIconSlot.BOOKMARKS).first
                 )
                 AppSecondaryCapsule(
                     label = language.pick3("Reintentar", "Try again", "Tentar de novo"),
                     onClick = store::retryRead,
-                    modifier = Modifier.padding(horizontal = LocalAppDesign.current.spacing.gutter)
+                    modifier = Modifier.padding(horizontal = gutter)
                 )
             }
         } else if (snapshot != null && grouped.isEmpty()) {
@@ -100,14 +121,20 @@ internal fun ReadingBookmarksScreen(
                 AppEmptyState(
                     title = language.pick3("Aún no hay marcadores", "No bookmarks yet", "Ainda não há marcadores"),
                     body = language.pick3(
-                        "Toca Marcar al leer la Biblia o el Catecismo para volver a ese punto.",
-                        "Tap Bookmark in the Bible or Catechism to return to that spot.",
-                        "Toque em Marcar na Bíblia ou no Catecismo para voltar a esse ponto."
+                        "Toca el icono de marcador al leer la Biblia o el Catecismo para volver a ese punto.",
+                        "Tap the bookmark icon in the Bible or Catechism to return to that spot.",
+                        "Toque no ícone de marcador ao ler a Bíblia ou o Catecismo para voltar a esse ponto."
                     ),
                     icon = AppIcons.pair(AppIconSlot.BOOKMARKS).first,
                     illustration = R.drawable.ill_empty_book,
                     modifier = Modifier.testTag("reading_bookmarks_empty")
-                )
+                ) {
+                    AppSecondaryCapsule(
+                        label = language.pick3("Abrir la Biblia", "Open the Bible", "Abrir a Bíblia"),
+                        onClick = onOpenBible,
+                        tag = "bookmarks_open_bible"
+                    )
+                }
             }
         }
 
@@ -119,9 +146,10 @@ internal fun ReadingBookmarksScreen(
                 AppSectionHeader(kind.label(language))
             }
             itemsIndexed(entries, key = { _, item -> item.reference.key }) { index, item ->
-                val command = "preferences:${ReadingBookmarkCodec.preferenceKey(item.reference)}"
+                val command = bookmarkCommand(item.reference)
+                val displayTitle = item.displayTitle(repository, language, catalogTitles[kind].orEmpty())
                 AppGroupedRow(
-                    title = item.title,
+                    title = displayTitle,
                     subtitle = date.format(Instant.ofEpochMilli(item.createdAtMillis)),
                     position = groupPosition(index, entries.size),
                     leadingIcon = AppIcons.pair(kind.icon()).first,
@@ -132,10 +160,8 @@ internal fun ReadingBookmarksScreen(
                         AppActionBarItem(
                             icon = Icons.Outlined.DeleteOutline,
                             contentDescription = language.pick3("Quitar marcador", "Remove bookmark", "Remover marcador") +
-                                ". " + item.title,
-                            onClick = {
-                                PersonalDataCommands.submit(command) { store.removeReadingBookmark(item.reference) }
-                            },
+                                ". " + displayTitle,
+                            onClick = { removeBookmark(store, item.reference, onNotice) },
                             enabled = snapshot?.available == true && commands[command]?.status != PersonalDataCommands.Status.SAVING,
                             tag = "remove_bookmark_${item.reference.key}"
                         )
@@ -156,5 +182,22 @@ private fun BookmarkKind.label(language: AppLanguage): String = when (this) {
 private fun BookmarkKind.icon(): AppIconSlot = when (this) {
     BookmarkKind.BIBLE -> AppIconSlot.BIBLE
     BookmarkKind.CATECHISM -> AppIconSlot.CATECHISM
-    BookmarkKind.PRAYER, BookmarkKind.NOVENA -> AppIconSlot.PRAYERS
+    BookmarkKind.PRAYER -> AppIconSlot.PRAYERS
+    BookmarkKind.NOVENA -> AppIconSlot.ROSARY
 }
+
+private fun ReadingBookmark.displayTitle(
+    repository: CatholicDataRepository,
+    language: AppLanguage,
+    catalogTitles: Map<String, LocalizedText>
+): String = when (val location = reference) {
+    is ReadingReference.Bible -> repository.catholicBooks.firstOrNull { it.id == location.bookId }?.name?.get(language)
+        ?.let { name -> location.verse?.let { citationOf(name, location.chapter, it, language) } ?: "$name ${location.chapter}" }
+    is ReadingReference.Catechism -> repository.catechismSectionFor(location.paragraph)?.title?.get(language)
+        ?.let { "§${location.paragraph} · $it" }
+    is ReadingReference.Prayer -> catalogTitles[location.prayerId]?.get(language)
+    is ReadingReference.Novena -> catalogTitles[location.novenaId]?.get(language)?.let { name ->
+        val day = location.day
+        "$name · " + language.pick3("Día $day", "Day $day", "Dia $day")
+    }
+} ?: title

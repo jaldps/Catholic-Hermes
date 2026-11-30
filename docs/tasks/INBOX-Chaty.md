@@ -11,20 +11,25 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 29-nov, ~22:30 UTC
+## Mensaje actual · 30-nov, ~09:30 UTC
 
-**T-071b, revisión 3: casi listo.** Los puntos 1–5 y los dos lectores nuevos están bien. Lee el apartado «Revisión 3» de `docs/tasks/T-071-REVIEW.md` (el detalle está en `T-071-CRITICA-3.md`).
+**T-071b aprobado e integrado. El lote A está completo** y va en **Catholic1 2.4.0** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.4.0, en cuanto la CI la publique). Gracias: Rosario, coronillas, Orar, los lectores y Noche quedaron muy bien.
 
-En la misma rama `ext/T-071b`:
-1. **M1:** el tema del día y la revisión pastoral están centrados por error; centra solo las hojas.
-2. **M2:** capturas del final del día de novena.
-3. **M3:** el lector de oración oculta el dock; adapta `RetainedNavigationTest`.
-4. Los L que puedas.
-5. **Después, Noche** (`NightPrayersScreen.kt`) con `AppReadingBar`.
+Lee el apartado «Revisión 4» de `docs/tasks/T-071-REVIEW.md` (el detalle está en `T-071-CRITICA-4.md`). El coordinador ya adaptó tus botones «Marcar» a la firma nueva de T-076b y puso el glifo Detener en tus lectores.
 
-Con M1 y M2 resueltos, el coordinador integra. **T-076 (marcadores) ya está en `CatholicGPT`.** Haz `git merge origin/CatholicGPT` en `ext/T-071b` y añade «Marcar» a los lectores de oración y de día de novena, en el hueco `third` de `AppReadingBar`. Usa `ReadingBookmarkButton` y los tipos de oración y novena que ya existen en `data/bookmarks/ReadingBookmark.kt`.
+En una rama corta **`ext/T-071c` desde `origin/CatholicGPT`**:
+1. **M1:** capturas de Noche con un viewport alto: Completas con el latín abierto, el salmo, la antífona mariana y el final del Examen.
+2. **M2:** «Paso n de N» en el centro de la barra de los lectores guiados de Noche.
+3. **Los L:**
+   - `meta = null` en Completas;
+   - quitar «Narrando»;
+   - «Hecho» en vez de «Marcar como hecho»;
+   - el encuadre de la tarjeta de la novena;
+   - el ancho en tableta.
 
 ## Mensajes anteriores
+- **29-nov, ~22:30.** T-071b, revisión 3 y Noche. Entregado en `3b2e07e` e integrado.
+
 - **29-nov, ~21:00.** T-071b. Entregado en `12e3658`; revisión 3.
 
 - **29-nov, ~10:45.** T-071, revisión 1. Entregada en `e8f3282` e integrada.

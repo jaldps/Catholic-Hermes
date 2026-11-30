@@ -71,7 +71,7 @@ internal object BackupValidation {
                 }
                 valid(expected == null || pref.type == expected)
                 if (group.name == "settings" && pref.key.startsWith(ReadingBookmarkCodec.PREFIX)) {
-                    valid(pref.type == "STRING" && ReadingBookmarkCodec.decode(pref.key, value) != null)
+                    valid(pref.type == "STRING" && ReadingBookmarkCodec.isPortableShape(value))
                 }
                 if (group.name.startsWith("shared:")) valid(pref.type != "DOUBLE")
                 if (group.name == "temptations") valid(value.toIntOrNull()?.let { it >= 0 } == true)

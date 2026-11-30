@@ -9,6 +9,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,6 +34,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.filled.SkipPrevious
+import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.outlined.Bedtime
 import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.NightsStay
@@ -62,6 +65,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.liturgy.LiturgicalCalendar
@@ -72,6 +76,11 @@ import com.example.data.models.IgnatianExamenStep
 import com.example.data.models.VaticanPrayer
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.design.AppBackHandler
+import com.example.ui.design.AppCard
+import com.example.ui.design.AppReadingBar
+import com.example.ui.design.appReadingMeasure
+import com.example.ui.design.appWindowSize
+import com.example.ui.design.appDockInset
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppGlassIconButton
 import com.example.ui.design.AppGlassSurface
@@ -464,16 +473,21 @@ private fun ComplineView(
         }
     }.trim()
 
+    val window = appWindowSize()
+    val portrait = window.height >= window.width
+    val dockInset = appDockInset()
+    val sheetWidth = appReadingMeasure(currentLanguage) + design.spacing.cardPadding * 2
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
         Modifier
             .fillMaxSize()
             .testTag("night_compline_reader"),
-        contentPadding = PaddingValues(bottom = appScreenInsets().calculateBottomPadding() + 48.dp)
+        contentPadding = PaddingValues(bottom = if (portrait) dockInset + 104.dp else appScreenInsets().calculateBottomPadding() + 48.dp)
     ) {
         item(key = "header") {
             AppDetailHeader(
                 title = title,
-                assetPath = rememberFirstAsset(NightArt, NightArtFallback),
+                assetPath = if (portrait) null else rememberFirstAsset(NightArt, NightArtFallback),
                 eyebrow = currentLanguage.pick("Oración de la noche", "Night prayer", "Oração da noite"),
                 meta = currentLanguage.pick(
                     "Selección devocional abreviada inspirada en Completas",
@@ -482,7 +496,7 @@ private fun ComplineView(
                 ),
                 imageHeight = 220.dp
             ) {
-                AppGlassIconButton(
+                if (!portrait) AppGlassIconButton(
                     icon = Icons.Outlined.TextFields,
                     contentDescription = currentLanguage.pick("Tamaño del texto", "Text size", "Tamanho do texto"),
                     onClick = { showReading = true },
@@ -499,7 +513,7 @@ private fun ComplineView(
                     color = p.textSecondary
                 )
                 Spacer(Modifier.height(16.dp))
-                AppSecondaryCapsule(
+                if (!portrait) AppSecondaryCapsule(
                     label = if (isNarrating) currentLanguage.pick("Detener", "Stop", "Parar")
                     else currentLanguage.pick("Escuchar la oración", "Listen to the prayer", "Ouvir a oração"),
                     onClick = { if (isNarrating) ttsManager.stop() else ttsManager.speakSingle(officeText, title = title) },
@@ -530,7 +544,7 @@ private fun ComplineView(
                 latinText = compline.openingVerseLatin,
                 latinShown = 1 in latinParts,
                 onToggleLatin = { toggleLatin(1) },
-                currentLanguage = currentLanguage
+                currentLanguage = currentLanguage, sheetWidth = sheetWidth
             ) { LiturgicalText(compline.openingVerseTranslation.get(currentLanguage)) }
         }
         item(key = "part2") {
@@ -541,7 +555,7 @@ private fun ComplineView(
                 latinText = ConfiteorLatin,
                 latinShown = 2 in latinParts,
                 onToggleLatin = { toggleLatin(2) },
-                currentLanguage = currentLanguage
+                currentLanguage = currentLanguage, sheetWidth = sheetWidth
             ) { LiturgicalText(compline.confiteorText.get(currentLanguage)) }
         }
         item(key = "part3") {
@@ -552,7 +566,7 @@ private fun ComplineView(
                 latinText = compline.hymnLatin,
                 latinShown = 3 in latinParts,
                 onToggleLatin = { toggleLatin(3) },
-                currentLanguage = currentLanguage
+                currentLanguage = currentLanguage, sheetWidth = sheetWidth
             ) { LiturgicalText(compline.hymnTranslation.get(currentLanguage)) }
         }
         item(key = "part4") {
@@ -563,7 +577,7 @@ private fun ComplineView(
                 latinText = PsalmLatin,
                 latinShown = 4 in latinParts,
                 onToggleLatin = { toggleLatin(4) },
-                currentLanguage = currentLanguage
+                currentLanguage = currentLanguage, sheetWidth = sheetWidth
             ) {
                 AntiphonLine(compline.psalmAntiphon.get(currentLanguage))
                 Spacer(Modifier.height(16.dp))
@@ -581,7 +595,7 @@ private fun ComplineView(
                 latinText = compline.responsoryLatin,
                 latinShown = 5 in latinParts,
                 onToggleLatin = { toggleLatin(5) },
-                currentLanguage = currentLanguage
+                currentLanguage = currentLanguage, sheetWidth = sheetWidth
             ) {
                 LiturgicalText(compline.readingText.get(currentLanguage))
                 Spacer(Modifier.height(22.dp))
@@ -602,7 +616,7 @@ private fun ComplineView(
                 latinText = "${compline.canticleAntiphon.get(currentLanguage)}\n\n" + compline.canticleOfSimeonLatin,
                 latinShown = 6 in latinParts,
                 onToggleLatin = { toggleLatin(6) },
-                currentLanguage = currentLanguage
+                currentLanguage = currentLanguage, sheetWidth = sheetWidth
             ) {
                 AntiphonLine(compline.canticleAntiphon.get(currentLanguage))
                 Spacer(Modifier.height(16.dp))
@@ -624,7 +638,7 @@ private fun ComplineView(
                 latinText = ConcludingLatin,
                 latinShown = 7 in latinParts,
                 onToggleLatin = { toggleLatin(7) },
-                currentLanguage = currentLanguage
+                currentLanguage = currentLanguage, sheetWidth = sheetWidth
             ) {
                 LiturgicalText(compline.concludingPrayer.get(currentLanguage))
                 Spacer(Modifier.height(16.dp))
@@ -656,12 +670,7 @@ private fun ComplineView(
                     )
                 }
                 Spacer(Modifier.height(16.dp))
-                AppGlassSurface(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = design.spacing.gutter),
-                    contentPadding = PaddingValues(design.spacing.cardPadding)
-                ) {
+                val antiphonBody: @Composable () -> Unit = {
                     Column {
                         Text(currentAntiphon.titleTranslation.get(currentLanguage), style = styles.title2, color = p.textPrimary)
                         Spacer(Modifier.height(14.dp))
@@ -688,8 +697,36 @@ private fun ComplineView(
                         )
                     }
                 }
+                if (portrait) Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+                    AppCard(Modifier.widthIn(max = sheetWidth)) {
+                        SelectionContainer { antiphonBody() }
+                    }
+                } else AppGlassSurface(
+                    Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = design.spacing.gutter),
+                    contentPadding = PaddingValues(design.spacing.cardPadding)
+                ) {
+                    antiphonBody()
+                }
             }
         }
+    }
+    if (portrait) AppReadingBar(
+        textLabel = currentLanguage.pick("Texto: tamaño y tipo de letra", "Text: size and typeface", "Texto: tamanho e tipo de letra"),
+        onText = { showReading = true }, textTag = "compline_text_settings",
+        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp)
+            .semantics {
+                stateDescription = if (isNarrating) currentLanguage.pick("Narrando", "Narrating", "Narrando")
+                    else currentLanguage.pick("Detenido", "Stopped", "Parado")
+            },
+        onListen = { if (isNarrating) ttsManager.stop() else ttsManager.speakSingle(officeText, title = title) },
+        listening = isNarrating,
+        listenLabel = currentLanguage.pick("Escuchar la oración", "Listen to the prayer", "Ouvir a oração"),
+        pauseLabel = currentLanguage.pick("Detener", "Stop", "Parar"),
+        listeningStops = true,
+        listenTag = "compline_tts_button"
+    )
     }
 
     if (showReading) PrayerReadingSheet(currentLanguage) { showReading = false }
@@ -736,13 +773,16 @@ private fun OfficePart(
     latinShown: Boolean,
     onToggleLatin: () -> Unit,
     currentLanguage: AppLanguage,
+    sheetWidth: Dp,
     body: @Composable ColumnScope.() -> Unit
 ) {
     val design = LocalAppDesign.current
     PartHeading(number, caption, reference) {
         LatinToggle(showing = latinShown, currentLanguage = currentLanguage, onToggle = onToggleLatin)
     }
-    Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)) {
+    val window = appWindowSize()
+    val portrait = window.height >= window.width
+    val readingBody: @Composable ColumnScope.() -> Unit = {
         AnimatedVisibility(
             visible = latinShown,
             enter = expandVertically(tween(if (design.reduceMotion) 0 else 260)) + fadeIn(tween(if (design.reduceMotion) 0 else 260)),
@@ -755,6 +795,11 @@ private fun OfficePart(
         }
         body()
     }
+    if (portrait) Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+        AppCard(Modifier.widthIn(max = sheetWidth)) {
+            SelectionContainer { Column(content = readingBody) }
+        }
+    } else Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), content = readingBody)
 }
 
 /** The quiet capsule that opens the Latin of one part. */
@@ -766,9 +811,11 @@ private fun LatinToggle(showing: Boolean, currentLanguage: AppLanguage, onToggle
     val label = if (showing) currentLanguage.pick("Ocultar Latín", "Hide Latin", "Ocultar Latim")
     else currentLanguage.pick("Ver Latín", "Show Latin", "Ver Latim")
     val shape = RoundedCornerShape(percent = 50)
+    val window = appWindowSize()
+    val portrait = window.height >= window.width
     Box(
         Modifier
-            .heightIn(min = 44.dp)
+            .heightIn(min = if (portrait) 48.dp else 44.dp)
             .lumenPress(onToggle, 0.95f, Role.Button)
             .semantics {
                 contentDescription = label
@@ -779,11 +826,13 @@ private fun LatinToggle(showing: Boolean, currentLanguage: AppLanguage, onToggle
     ) {
         Box(
             Modifier
-                .then(if (showing) Modifier.background(p.action, shape) else Modifier.lumenGlass(shape, lifted = false))
+                .then(if (showing) Modifier.background(if (portrait) p.brand else p.action, shape) else Modifier.lumenGlass(shape, lifted = false))
                 .padding(horizontal = 12.dp, vertical = 6.dp)
         ) {
             Text(currentLanguage.pick("Latín", "Latin", "Latim"),
-                style = styles.caption, color = if (showing) p.onAction else p.textSecondary)
+                style = styles.caption, color = if (showing) {
+                    if (portrait) p.onBrand else p.onAction
+                } else p.textSecondary)
         }
     }
 }
@@ -793,16 +842,18 @@ private fun LatinToggle(showing: Boolean, currentLanguage: AppLanguage, onToggle
 private fun VerseLine(number: Int, text: String) {
     val styles = LocalAppTextStyles.current
     val p = LocalAppDesign.current.palette
+    val window = appWindowSize()
+    val portrait = window.height >= window.width
     Row(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
         Text(
             "$number",
             style = styles.caption,
-            color = p.textSecondary,
+            color = if (portrait) p.accent else p.textSecondary,
             textAlign = TextAlign.End,
             modifier = Modifier.width(24.dp).padding(top = 7.dp)
         )
         Spacer(Modifier.width(12.dp))
-        Text(withLiturgicalSigla(text, prayerQuietSigil()), style = styles.reading, color = p.textPrimary, modifier = Modifier.weight(1f))
+        Text(withLiturgicalSigla(text, if (portrait) rubricSigil() else prayerQuietSigil()), style = styles.reading, color = p.textPrimary, modifier = Modifier.weight(1f))
     }
 }
 
@@ -830,8 +881,11 @@ private fun LiturgicalText(text: String, muted: Boolean = false, latin: Boolean 
     val styles = LocalAppTextStyles.current
     val body = if (latin) styles.reading.copy(fontStyle = FontStyle.Italic) else styles.reading
     val ink = if (muted) design.palette.textSecondary else design.palette.textPrimary
-    val sigil = prayerQuietSigil()
-    Column(Modifier.fillMaxWidth().widthIn(max = design.spacing.readingMaxWidth)) {
+    val window = appWindowSize()
+    val portrait = window.height >= window.width
+    val sigil = if (portrait) rubricSigil() else prayerQuietSigil()
+    Column(if (portrait) Modifier.fillMaxWidth()
+        else Modifier.fillMaxWidth().widthIn(max = design.spacing.readingMaxWidth)) {
         text.split("\n").forEach { rawLine ->
             val line = rawLine.trim()
             if (line.isEmpty()) {
@@ -949,21 +1003,30 @@ private fun GuidedOfficeView(
     )
     val doneLabel = currentLanguage.pick("Hecho", "Done", "Feito")
     val pendingLabel = currentLanguage.pick("Pendiente", "Pending", "Pendente")
+    val window = appWindowSize()
+    val portrait = window.height >= window.width
+    val dockInset = appDockInset()
+    val sheetWidth = appReadingMeasure(currentLanguage) + design.spacing.cardPadding * 2
+    fun selectStep(next: Int) {
+        if (portrait && next != index && isNarrating) ttsManager.stop()
+        onSelect(next)
+    }
 
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
         Modifier
             .fillMaxSize()
             .testTag(rootTag),
-        contentPadding = PaddingValues(bottom = appScreenInsets().calculateBottomPadding() + 48.dp)
+        contentPadding = PaddingValues(bottom = if (portrait) dockInset + 104.dp else appScreenInsets().calculateBottomPadding() + 48.dp)
     ) {
         item(key = "header") {
             AppDetailHeader(
                 title = title,
                 eyebrow = eyebrow,
-                assetPath = rememberFirstAsset(NightArt, NightArtFallback),
+                assetPath = if (portrait) null else rememberFirstAsset(NightArt, NightArtFallback),
                 imageHeight = 230.dp
             ) {
-                AppGlassIconButton(
+                if (!portrait) AppGlassIconButton(
                     icon = Icons.Outlined.TextFields,
                     contentDescription = currentLanguage.pick("Tamaño del texto", "Text size", "Tamanho do texto"),
                     onClick = { showReading = true },
@@ -990,12 +1053,7 @@ private fun GuidedOfficeView(
             item(key = "stage") {
                 val isDone = step.number in done
                 Spacer(Modifier.height(24.dp))
-                AppGlassSurface(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = design.spacing.gutter),
-                    contentPadding = PaddingValues(design.spacing.cardPadding)
-                ) {
+                val stageBody: @Composable () -> Unit = {
                     Column {
                         Text(
                             currentLanguage.pick("Paso ${step.number} de $total", "Step ${step.number} of $total", "Passo ${step.number} de $total"),
@@ -1011,15 +1069,23 @@ private fun GuidedOfficeView(
                             Text(currentLanguage.pick("Oración sugerida", "Suggested prayer", "Oração sugerida"), style = styles.footnote, color = p.textSecondary)
                         }
                         Spacer(Modifier.height(10.dp))
-                        LiturgicalText(step.prayer)
+                        if (portrait) SelectionContainer { LiturgicalText(step.prayer) }
+                        else LiturgicalText(step.prayer)
                         if (!step.guidance.isNullOrBlank()) {
                             Spacer(Modifier.height(14.dp))
                             Text(step.guidance, style = styles.footnote, color = p.textSecondary)
                         }
                     }
                 }
-                Spacer(Modifier.height(22.dp))
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                if (portrait) Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+                    AppCard(Modifier.widthIn(max = sheetWidth)) { stageBody() }
+                } else AppGlassSurface(
+                    Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter),
+                    contentPadding = PaddingValues(design.spacing.cardPadding)
+                ) { stageBody() }
+                if (!portrait) {
+                    Spacer(Modifier.height(22.dp))
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     AppTransportBar(
                         isPlaying = isNarrating,
                         onPlayPause = { if (isNarrating) ttsManager.stop() else ttsManager.speakSingle(step.prayer, title = "$title · ${step.title}") },
@@ -1038,8 +1104,9 @@ private fun GuidedOfficeView(
                             }
                     )
                 }
+                }
                 Spacer(Modifier.height(16.dp))
-                Box(Modifier.padding(horizontal = design.spacing.gutter)) {
+                Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
                     val toggle: () -> Unit = {
                         if (isDone) {
                             onDone(done - step.number)
@@ -1049,7 +1116,7 @@ private fun GuidedOfficeView(
                             // Move on to the next step still to pray.
                             val nextIndex = steps.indexOfFirst { it.number !in now && it.number > step.number }
                                 .takeIf { it >= 0 } ?: steps.indexOfFirst { it.number !in now }
-                            if (nextIndex >= 0) onSelect(nextIndex)
+                            if (nextIndex >= 0) selectStep(nextIndex)
                         }
                     }
                     if (isDone) {
@@ -1060,6 +1127,13 @@ private fun GuidedOfficeView(
                             fillWidth = true,
                             tag = "${rootTag}_done",
                             modifier = Modifier.semantics { stateDescription = doneLabel }
+                        )
+                    } else if (portrait) {
+                        AppSecondaryCapsule(
+                            label = currentLanguage.pick("Marcar como hecho", "Mark as done", "Marcar como feito"),
+                            onClick = toggle, icon = Icons.Filled.Check, fillWidth = true,
+                            tag = "${rootTag}_done",
+                            modifier = Modifier.semantics { stateDescription = pendingLabel }
                         )
                     } else {
                         AppPrimaryCapsule(
@@ -1085,8 +1159,8 @@ private fun GuidedOfficeView(
                     contentPadding = PaddingValues(horizontal = 24.dp, vertical = 28.dp)
                 ) {
                     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Box(Modifier.size(40.dp).background(p.action, CircleShape), contentAlignment = Alignment.Center) {
-                            Icon(Icons.Filled.Check, null, tint = p.onAction, modifier = Modifier.size(22.dp))
+                        Box(Modifier.size(40.dp).background(if (portrait) p.brand else p.action, CircleShape), contentAlignment = Alignment.Center) {
+                            Icon(Icons.Filled.Check, null, tint = if (portrait) p.onBrand else p.onAction, modifier = Modifier.size(22.dp))
                         }
                         Spacer(Modifier.height(14.dp))
                         Text(completionTitle, style = styles.title2, color = p.textPrimary, textAlign = TextAlign.Center,
@@ -1116,13 +1190,49 @@ private fun GuidedOfficeView(
                 body = null,
                 done = s.number in done,
                 current = i == index,
-                onClick = { onSelect(i) },
+                onClick = { selectStep(i) },
+                quietSelection = portrait,
                 modifier = Modifier
                     .testTag("${rootTag}_step_${s.number}")
                     .semantics { stateDescription = if (s.number in done) doneLabel else pendingLabel }
             )
         }
     }
+    if (portrait) AppReadingBar(
+        textLabel = currentLanguage.pick("Texto: tamaño y tipo de letra", "Text: size and typeface", "Texto: tamanho e tipo de letra"),
+        onText = { showReading = true }, textTag = "${rootTag}_text_settings",
+        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp)
+            .testTag(ttsTag).semantics {
+                stateDescription = if (isNarrating) currentLanguage.pick("Narrando", "Narrating", "Narrando")
+                else currentLanguage.pick("Detenido", "Stopped", "Parado")
+            },
+        onListen = step?.let { active -> {
+            if (isNarrating) ttsManager.stop() else ttsManager.speakSingle(active.prayer, title = "$title · ${active.title}")
+        } },
+        listening = isNarrating,
+        listenLabel = currentLanguage.pick("Escuchar", "Listen", "Ouvir"),
+        pauseLabel = currentLanguage.pick("Detener", "Stop", "Parar"),
+        listeningStops = true,
+        listenTag = "${ttsTag}_transport_play",
+        start = {
+            NightBarStep(Icons.Filled.SkipPrevious, currentLanguage.pick("Anterior", "Previous", "Anterior"),
+                "${ttsTag}_transport_previous", index > 0) { selectStep(index - 1) }
+        },
+        end = {
+            NightBarStep(Icons.Filled.SkipNext, currentLanguage.pick("Siguiente", "Next", "Seguinte"),
+                "${ttsTag}_transport_next", index < total - 1) { selectStep(index + 1) }
+        }
+    )
+    }
 
     if (showReading) PrayerReadingSheet(currentLanguage) { showReading = false }
+}
+
+@Composable
+private fun NightBarStep(icon: ImageVector, label: String, tag: String, enabled: Boolean, onClick: () -> Unit) {
+    val p = LocalAppDesign.current.palette
+    Box(Modifier.size(48.dp).lumenPress(onClick, enabled = enabled, shape = CircleShape)
+        .semantics { contentDescription = label }.testTag(tag), contentAlignment = Alignment.Center) {
+        Icon(icon, null, tint = if (enabled) p.textPrimary else p.inkQuiet, modifier = Modifier.size(24.dp))
+    }
 }

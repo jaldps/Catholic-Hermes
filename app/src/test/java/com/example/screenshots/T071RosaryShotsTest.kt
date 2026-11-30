@@ -7,6 +7,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.LandscapeRealAppFixture
@@ -34,7 +39,8 @@ class T071RosaryShotsTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     private fun capture(dark: Boolean) {
-        val revision = System.getProperty("shots.only") == "t071revision"
+        val revision2 = System.getProperty("shots.only") == "t071revision2"
+        val revision = revision2 || System.getProperty("shots.only") == "t071revision"
         if (!revision && System.getProperty("shots.only") != "t071rosary") return
         val scale = System.getProperty("shots.scale")?.toFloatOrNull() ?: 1f
         val width = System.getProperty("shots.width")?.toIntOrNull() ?: 411
@@ -49,7 +55,7 @@ class T071RosaryShotsTest {
         ), RosaryMysteryType.JOYFUL)
         val variant = if (revision) "_${width}x${height}_${lang.code}" else ""
         val suffix = "${if (dark) "noche" else "dia"}_${(scale * 100).toInt()}$variant"
-        val folder = if (revision) "revision-1/rosario" else "rosario"
+        val folder = if (revision2) "revision-2/rosario" else if (revision) "revision-1/rosario" else "rosario"
         fun shot(name: String) = landscapeCapture(compose, compose.activity, width, height,
             File("build/screenshots/t071/$folder/${name}_$suffix.png"))
         LandscapeRealAppFixture(context, lang).use { fixture ->
@@ -67,17 +73,21 @@ class T071RosaryShotsTest {
             compose.onNodeWithTag("prayer_text_art", useUnmergedTree = true).performScrollTo()
             shot("rosario_lectura")
             if (revision) {
-                compose.onNodeWithTag("rosary_hero_photo", useUnmergedTree = true).performScrollTo()
+                compose.onNodeWithTag(if (revision2) "rosary_image_credit" else "rosary_hero_photo", useUnmergedTree = true).performScrollTo()
                 shot("rosario_arte")
             }
             val mercyLabel = when (lang) { AppLanguage.ES -> "Coronilla"; AppLanguage.EN -> "Chaplet"; AppLanguage.PT -> "Coroinha" }
-            compose.onNodeWithText(mercyLabel, useUnmergedTree = true).performScrollTo().performClick()
+            // Invoke the actual tab action, not a pixel tap potentially covered by the
+            // compact header after a programmatic scroll on the narrow viewport.
+            val mercyTab = compose.onNode(hasText(mercyLabel) and hasClickAction())
+            mercyTab.performSemanticsAction(SemanticsActions.OnClick)
             compose.waitForIdle()
+            mercyTab.assertIsSelected()
             shot("coronilla_cabecera")
             compose.onNodeWithTag("prayer_text_art", useUnmergedTree = true).performScrollTo()
             shot("coronilla_lectura")
             if (revision) {
-                compose.onNodeWithTag("rosary_hero_photo", useUnmergedTree = true).performScrollTo()
+                compose.onNodeWithTag(if (revision2) "rosary_image_credit" else "rosary_hero_photo", useUnmergedTree = true).performScrollTo()
                 shot("coronilla_arte")
             }
         }

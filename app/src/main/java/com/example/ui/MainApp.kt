@@ -43,7 +43,10 @@ import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -70,6 +73,9 @@ import com.example.ui.design.AppIcons
 import com.example.ui.design.AppNavItem
 import com.example.ui.design.AppScaffold
 import com.example.ui.screens.BibleScreen
+import com.example.ui.screens.BookmarkNotice
+import com.example.ui.screens.BookmarkNoticeHost
+import com.example.ui.screens.LocalBookmarkNotice
 import com.example.ui.screens.CatechismScreen
 import com.example.ui.screens.DoctrineAndHistoryScreen
 import com.example.ui.screens.HabitsAndVirtuesScreen
@@ -91,6 +97,8 @@ import com.example.ui.screens.SpiritualLifeScreen
 import com.example.ui.theme.DesignLanguage
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
+import com.example.ui.design.appDockInset
+import kotlinx.coroutines.channels.Channel
 
 enum class AppDestination(
     val titleEs: String,
@@ -308,7 +316,9 @@ fun MainApp(
     var bibleInitialBook by rememberSaveable { mutableStateOf<String?>(null) }
     var bibleInitialChapter by rememberSaveable { mutableStateOf<Int?>(null) }
     var bibleInitialVerse by rememberSaveable { mutableStateOf<Int?>(null) }
+    var bibleBeforeBookmarks by rememberSaveable { mutableStateOf(arrayListOf<String?>()) }
     var catechismInitialParagraph by rememberSaveable { mutableStateOf<Int?>(null) }
+    var catechismBeforeBookmarks by rememberSaveable { mutableStateOf<Int?>(null) }
     val onOpenBible: (bookId: String, chapter: Int, verseStart: Int?) -> Unit =
         { bookId, chapter, verseStart ->
             clearSearchLinks()
@@ -499,6 +509,7 @@ fun MainApp(
     }
     val tabs = AppDestination.tabs
     val isPushed = stack.isNotEmpty() || current !in tabs
+    val bookmarkNotices = remember(current, bookmarkReaderEntryId) { Channel<BookmarkNotice>(Channel.CONFLATED) }
 
     val compactNavigation = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp <= 360 ||
         (com.example.ui.design.appIsLandscapePhone() && com.example.ui.design.appLargeText())
@@ -521,12 +532,18 @@ fun MainApp(
     fun pop() {
         val previous = stack.lastOrNull()
         if (previous != null) {
+            if (previous == AppDestination.BOOKMARKS) screenStateHolder.removeState("bookmark-reader:$bookmarkReaderEntryId")
             if (current == AppDestination.BOOKMARKS && previous == AppDestination.BIBLE) {
-                bibleInitialBook = null
-                bibleInitialChapter = null
-                bibleInitialVerse = null
-                bibleInitialLesson = null
-                bibleInitialTab = 0
+                bibleInitialBook = bibleBeforeBookmarks.getOrNull(0)
+                bibleInitialChapter = bibleBeforeBookmarks.getOrNull(1)?.toIntOrNull()
+                bibleInitialVerse = bibleBeforeBookmarks.getOrNull(2)?.toIntOrNull()
+                bibleInitialLesson = bibleBeforeBookmarks.getOrNull(3)
+                bibleInitialTab = bibleBeforeBookmarks.getOrNull(4)?.toIntOrNull() ?: 0
+                bibleBeforeBookmarks = arrayListOf()
+            }
+            if (current == AppDestination.BOOKMARKS && previous == AppDestination.CATECHISM) {
+                catechismInitialParagraph = catechismBeforeBookmarks
+                catechismBeforeBookmarks = null
             }
             stackNames = stack.dropLast(1).joinToString(",") { it.name }
             currentName = previous.name
@@ -535,17 +552,49 @@ fun MainApp(
         }
     }
 
+    fun openBookmarkList() {
+        if (stack.lastOrNull() == AppDestination.BOOKMARKS) pop()
+        else {
+            if (current == AppDestination.BIBLE) {
+                bibleBeforeBookmarks = arrayListOf(bibleInitialBook, bibleInitialChapter?.toString(),
+                    bibleInitialVerse?.toString(), bibleInitialLesson, bibleInitialTab.toString())
+            }
+            if (current == AppDestination.CATECHISM) catechismBeforeBookmarks = catechismInitialParagraph
+            go(AppDestination.BOOKMARKS)
+        }
+    }
+
+    fun openBibleDirectory() {
+        if (stack.lastOrNull() == AppDestination.BIBLE && bibleBeforeBookmarks.getOrNull(0) == null &&
+            bibleBeforeBookmarks.getOrNull(3) == null) pop()
+        else {
+            bibleInitialBook = null
+            bibleInitialChapter = null
+            bibleInitialVerse = null
+            bibleInitialTab = 0
+            go(AppDestination.BIBLE)
+        }
+    }
+
     // Hoisted above the scaffold so system back is honoured regardless of
     // which identity is in force or whether the scaffold content is composed.
     BackHandler(enabled = current != AppDestination.HOME) { pop() }
 
-    CompositionLocalProvider(com.example.ui.design.LocalPreferencesStore provides preferencesStore) {
+    CompositionLocalProvider(
+        com.example.ui.design.LocalPreferencesStore provides preferencesStore,
+        LocalBookmarkNotice provides { bookmarkNotices.trySend(it) }
+    ) {
     AppScaffold(
         title = current.title(currentLanguage),
         navItems = navItems,
         selectedNavIndex = tabs.indexOf(if (isPushed) origin else current),
         onNavSelected = {
             val dest = tabs[it]
+            // A reader opened from «Mis marcadores» must not survive a tab tap (critic, T-076 round 2, M8).
+            if (stack.lastOrNull() == AppDestination.BOOKMARKS) {
+                screenStateHolder.removeState("bookmark-reader:$bookmarkReaderEntryId")
+                bookmarkReaderEntryId++
+            }
             if (dest == AppDestination.BIBLE) {
                 bibleInitialBook = null; bibleInitialChapter = null; bibleInitialVerse = null; bibleInitialTab = 0
             }
@@ -631,8 +680,11 @@ fun MainApp(
                 },
                 label = "screen_transition"
             ) { target ->
-              val fromBookmarks = target == current && stack.lastOrNull() == AppDestination.BOOKMARKS
-              screenStateHolder.SaveableStateProvider(if (fromBookmarks) "bookmark-reader:$bookmarkReaderEntryId" else when (target) {
+              val bookmarkState = remember(target, bookmarkReaderEntryId) {
+                  if (target == current && stack.lastOrNull() == AppDestination.BOOKMARKS) "bookmark-reader:$bookmarkReaderEntryId"
+                  else null
+              }
+              screenStateHolder.SaveableStateProvider(bookmarkState ?: when (target) {
                   AppDestination.BIBLE -> "${target.name}:$bibleInitialTab:$bibleInitialBook:$bibleInitialChapter:$bibleInitialVerse:$bibleInitialLesson"
                   AppDestination.PRAYERS -> "${target.name}:$prayersInitialTab:$prayersInitialPrayerId:$prayersInitialNightTab:$prayersInitialOpenChaplet:$prayersInitialNovenaId:$prayersInitialNovenaDay"
                   AppDestination.SEARCH -> "${target.name}:$searchEntryId"
@@ -845,10 +897,12 @@ fun MainApp(
                         initialVerseStart = bibleInitialVerse,
                         onOpenCatechism = onOpenCatechism,
                         initialLessonId = bibleInitialLesson,
-                        onOpenBookmarks = { go(AppDestination.BOOKMARKS) }
+                        onOpenBookmarks = ::openBookmarkList
                     )
 
-                    AppDestination.BOOKMARKS -> ReadingBookmarksScreen(preferencesStore, currentLanguage, ::openBookmark)
+                    AppDestination.BOOKMARKS -> ReadingBookmarksScreen(
+                        preferencesStore, repository, currentLanguage, ::openBookmark, ::openBibleDirectory
+                    )
 
                     AppDestination.BIBLE_VERSIONS -> BibleScreen(
                         repository = repository,
@@ -1125,6 +1179,23 @@ fun MainApp(
               }
               }
               }
+            }
+            if (current == AppDestination.BIBLE || current == AppDestination.CATECHISM || current == AppDestination.BOOKMARKS) {
+                val readerClearance = when (current) {
+                    AppDestination.BIBLE -> {
+                        val stacked = LocalConfiguration.current.screenWidthDp.dp - design.spacing.gutter * 2 < 320.dp ||
+                            LocalAppTextStyles.current.subhead.fontSize.value * LocalDensity.current.fontScale > 22f
+                        if (stacked) 132.dp else 80.dp
+                    }
+                    AppDestination.CATECHISM -> 80.dp
+                    else -> 12.dp
+                }
+                BookmarkNoticeHost(
+                    bookmarkNotices, currentLanguage, preferencesStore, ::openBookmarkList,
+                    Modifier.align(Alignment.BottomCenter)
+                        .padding(start = design.spacing.gutter, end = design.spacing.gutter,
+                            bottom = appDockInset() + readerClearance)
+                )
             }
         }
     }

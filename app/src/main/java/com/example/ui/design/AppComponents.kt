@@ -20,6 +20,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -246,8 +247,9 @@ fun AppEmptyState(
     body: String? = null,
     icon: ImageVector? = null,
     modifier: Modifier = Modifier,
-    illustration: Int? = null
-) = appKit().EmptyState(title, body, icon, modifier, illustration)
+    illustration: Int? = null,
+    action: (@Composable () -> Unit)? = null
+) = appKit().EmptyState(title, body, icon, modifier, illustration, action)
 
 /**
  * The night twin of an empty-state medallion. Callers pass the day drawable;
@@ -943,6 +945,8 @@ fun AppReadingBar(
     listening: Boolean = false,
     listenLabel: String = "",
     pauseLabel: String = "",
+    /** True when tapping while listening stops the narration (shows Stop, not Pause). */
+    listeningStops: Boolean = false,
     listenTag: String? = null,
     start: (@Composable RowScope.() -> Unit)? = null,
     center: (@Composable RowScope.() -> Unit)? = null,
@@ -964,8 +968,7 @@ fun AppReadingBar(
     }
     Box(veil.then(modifier).fillMaxWidth(), contentAlignment = Alignment.BottomCenter) {
         BoxWithConstraints(Modifier.padding(horizontal = design.spacing.gutter).widthIn(max = 560.dp).fillMaxWidth()) {
-            val minimumInlineWidth = if (third == null) 320.dp else 352.dp
-            val stacked = center != null && (maxWidth < minimumInlineWidth ||
+            val stacked = center != null && (maxWidth < 320.dp ||
                 styles.subhead.fontSize.value * androidx.compose.ui.platform.LocalDensity.current.fontScale > 22f)
             val shape = if (stacked) androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
                 else androidx.compose.foundation.shape.RoundedCornerShape(percent = 50)
@@ -984,7 +987,7 @@ fun AppReadingBar(
                     ) {
                         Box(Modifier.size(44.dp).background(p.action, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
                             androidx.compose.material3.Icon(
-                                if (listening) androidx.compose.material.icons.Icons.Filled.Pause else androidx.compose.material.icons.Icons.Filled.PlayArrow,
+                                if (listening) (if (listeningStops) androidx.compose.material.icons.Icons.Filled.Stop else androidx.compose.material.icons.Icons.Filled.Pause) else androidx.compose.material.icons.Icons.Filled.PlayArrow,
                                 null, tint = p.onAction, modifier = Modifier.size(24.dp)
                             )
                         }

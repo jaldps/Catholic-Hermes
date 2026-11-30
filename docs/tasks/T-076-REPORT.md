@@ -1,5 +1,46 @@
 # T-076 · Marcadores de lectura
 
+## Revisión 1 · T-076b
+
+Rama `ext/T-076b`, desde CatholicGPT `42cd028f`. Cambios de [la revisión del coordinador](T-076-REVIEW.md).
+
+1. **M1 · Barra de la Biblia.** El marcador ocupa 48 dp. La barra conserva una fila cuando dispone de 320 dp útiles con letra normal. El nombre del libro se abrevia cuando hace falta. En pantallas estrechas con letra grande, el selector de capítulo ocupa su propia fila.
+2. **M2 · Copias.** La validación de cada marcador comprueba que sea una cadena con un objeto JSON, un tipo de texto no vacío y hasta 4 KB en UTF-8. Los tipos futuros llegan a DataStore y vuelven a exportarse en la siguiente copia. La lista los omite hasta que la app pueda abrirlos.
+3. **M3 · Títulos.** La pantalla resuelve los nombres de los libros, las secciones del Catecismo y los títulos de los catálogos en el idioma actual. El título guardado sirve de reserva cuando falta la referencia en el catálogo.
+4. **M4 · Confirmación y deshacer.** Después de guardar aparece «Marcado» con la acción «Ver». Después de quitar aparece «Marcador quitado» con «Deshacer», tanto desde el lector como desde la lista. Se recupera el marcador original con su fecha. Si ya se guardó otro en esa ubicación, Deshacer lo conserva.
+5. **M5 · Accesibilidad.** El control se expone como un interruptor con el nombre de la lectura y el estado «Marcado» o «Sin marcar». En la Biblia, el nombre indica el versículo que se quitaría si ya hay un marcador en el capítulo.
+6. **M6 · Lista vacía.** El texto identifica el icono del marcador y «Abrir la Biblia» vuelve a Leer.
+7. **M7 · Ubicación y arnés.** «Mis marcadores» queda al final de «Secciones» en Mi camino, también en horizontal. El arnés recorre Leer → Mis marcadores sin abrir la pantalla como destino inicial.
+
+La Biblia calcula el punto al pulsar y omite el versículo si el capítulo todavía está en su cabecera. Los marcadores de novena usan el icono del Rosario. Combinar conserva el registro con fecha más reciente cuando coinciden las claves y conserva el importado si empatan. El texto de la copia menciona los marcadores, y el panel de recuperación identifica el fallo de guardado y ofrece reintentar. La salida conserva la clave del lector durante su animación y limpia el estado una vez que se vuelve a la lista.
+
+### Validación y arnés
+
+`ReadingBookmarkCodecTest` verifica la ida y vuelta de las cuatro referencias, la copia antigua, la conservación de un marcador futuro, el límite en bytes y la elección por fecha. El arnés `FullAppScreenshotTest` usa la entrada real desde Leer, guarda al desplazarse hasta el versículo 13, comprueba que sigue marcada la pestaña Leer y verifica que Deshacer restaura el objeto original desde la lista y el lector.
+
+La compilación terminó correctamente. Pasaron los cuatro casos de `ReadingBookmarkCodecTest` y los tres recorridos finales de Robolectric, Día en español, Noche en portugués y Día en inglés. Cada recorrido final terminó con `BUILD SUCCESSFUL`. Los casos verifican los 48 dp del interruptor, la disposición de la barra y que la acción del estado vacío y las dos filas de la lista quedan por encima del dock al capturarlas.
+
+Para reproducir el recorrido de Día en el entorno Android, usa `-Pshots.only=bookmarks,my_path -Pshots.details=true -Pshots.lang=es -Pshots.width=360 -Pshots.height=800` con el filtro `--tests com.example.screenshots.FullAppScreenshotTest.appleLight`. Para Noche, usa `appleDark` y `-Pshots.lang=pt -Pshots.width=320 -Pshots.height=760 -Pshots.scale=1.3`. Las capturas entregadas conservan el 60 % de las dimensiones originales.
+
+| Recorrido | Día · ES · 360 dp · 100 % | Noche · PT · 320 dp · 130 % |
+| --- | --- | --- |
+| Barra de lectura | [Captura](T-076b-shots/dia-barra.png) | [Captura](T-076b-shots/noche-barra.png) |
+| Marcado · Ver | [Captura](T-076b-shots/dia-marcado.png) | [Captura](T-076b-shots/noche-marcado.png) |
+| Lista vacía y acción | [Captura](T-076b-shots/dia-vacio.png) | [Captura](T-076b-shots/noche-vacio.png) |
+| Lista con Leer seleccionado | [Captura](T-076b-shots/dia-lista.png) | [Captura](T-076b-shots/noche-lista.png) |
+| Volver al versículo 13 | [Captura](T-076b-shots/dia-versiculo.png) | [Captura](T-076b-shots/noche-versiculo.png) |
+| Quitado · Deshacer | [Captura](T-076b-shots/dia-quitado.png) | [Captura](T-076b-shots/noche-quitado.png) |
+| Marcador recuperado | [Captura](T-076b-shots/dia-restaurado.png) | [Captura](T-076b-shots/noche-restaurado.png) |
+| Fila al final de Mi camino | [Captura](T-076b-shots/dia-mi-camino.png) | [Captura](T-076b-shots/noche-mi-camino.png) |
+
+La variante inglesa conserva «Read» seleccionado y localiza el libro, la fecha y el título de la sección del Catecismo. La ficha de prueba del Catecismo partía de un título guardado en español. [Estado vacío](T-076b-shots/en-vacio.png) · [Lista en inglés](T-076b-shots/en-lista.png)
+
+El crítico independiente disponible aprobó Día, Noche e inglés. Opus no estaba disponible en el entorno. A 320 dp con letra al 130 %, el encabezado compacto compartido abrevia «Meu caminho» y «São João 1». La fila y el selector de capítulo se leen completos. El salto de prueba de la captura «Marcado» puede dejar una línea bajo el botón Atrás mientras se ajusta la cabecera. El aviso tras Deshacer se superpone brevemente a la última fila en Noche.
+
+La revisión de accesibilidad cubre la semántica de Compose. Queda por comprobar TalkBack en un teléfono físico.
+
+### Entrega original
+
 Rama `ext/T-076`, desde CatholicGPT `9eee807`.
 
 ## Parte 1 · Datos y copia de seguridad

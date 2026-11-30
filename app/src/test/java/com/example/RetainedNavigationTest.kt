@@ -60,16 +60,19 @@ class RetainedNavigationTest {
         return repository
     }
 
-    @Test fun ordinaryPrayerReaderSurvivesReadTabRoundTrip() {
+    @Test fun ordinaryPrayerReaderHidesDockAndRestoresItOnBack() {
         launch()
         compose.onNodeWithTag("nav_prayers").performClick()
         compose.onNodeWithTag("prayers_landing").performScrollToNode(hasTestTag("prayer_row_our_father"))
         compose.onNodeWithTag("prayer_row_our_father").performClick()
         compose.onNodeWithTag("prayer_detail_our_father").assertIsDisplayed()
+        compose.onNodeWithTag("nav_bible").assertDoesNotExist()
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithTag("prayer_detail_our_father").assertDoesNotExist()
         compose.onNodeWithTag("nav_bible").performClick()
         compose.onNodeWithTag("bible_screen").assertIsDisplayed()
         compose.onNodeWithTag("nav_prayers").performClick()
-        compose.onNodeWithTag("prayer_detail_our_father").assertIsDisplayed()
+        compose.onNodeWithTag("prayers_landing").assertIsDisplayed()
     }
 
     @Test fun questionReferenceReturnsToSameExpandedExplanation() {

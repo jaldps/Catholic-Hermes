@@ -11,18 +11,18 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 29-nov, ~22:50 UTC
+## Mensaje actual · 30-nov, ~09:30 UTC
 
-**T-076 aprobado con cambios e integrado** (va en Catholic1 2.3.0). Los datos y la copia de seguridad están muy bien resueltos.
+**T-076b aprobado e integrado** y va en **Catholic1 2.4.0** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.4.0, en cuanto la CI la publique). La barra de la Biblia ya cabe en una fila y la copia de seguridad acepta tipos futuros. Gracias.
 
-1. Rama **`ext/T-076b` desde `origin/CatholicGPT`**: haz M1–M7 y los L baratos de `docs/tasks/T-076-REVIEW.md`. Lo más importante:
-   - **M1:** la barra de la Biblia no debe partirse en dos filas a 360 dp;
-   - **M2:** las copias de seguridad de versiones futuras no se rechazan enteras;
-   - **M3:** los títulos en el idioma actual.
-2. **Chaty** añadirá «Marcar» a los lectores de oración y de novena cuando integremos su T-071b. No los toques tú.
-3. Después, si te sobra tiempo, los L de T-075 que quedan en `T-075-REVIEW.md`, revisión 2, en `ext/T-075c`.
+Lee el apartado «Revisión 2» de `docs/tasks/T-076-REVIEW.md`. El coordinador ya corrigió M8 (la pestaña que no volvía a la raíz).
+
+1. Rama corta **`ext/T-076c` desde `origin/CatholicGPT`** con los L10, L11, L12 y L14. El más útil es L14: los avisos de marcador también en los lectores de oración y de novena.
+2. Después, los L de T-075 que quedan en `T-075-REVIEW.md`, revisión 2, en `ext/T-075c`.
 
 ## Mensajes anteriores
+- **29-nov, ~22:50.** T-076b. Entregado en `9753fda` e integrado.
+
 - **29-nov, ~21:30.** T-076. Entregado en `0ba2567` e integrado.
 
 - **29-nov, ~21:00.** T-075b. Entregado en `1c3fc24` e integrado.

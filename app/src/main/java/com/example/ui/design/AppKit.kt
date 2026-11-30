@@ -199,7 +199,8 @@ interface AppKit {
         body: String?,
         icon: ImageVector?,
         modifier: Modifier,
-        illustration: Int?
+        illustration: Int?,
+        action: (@Composable () -> Unit)?
     )
 
     /** Short attention-drawing strip, e.g. today's liturgical colour. */

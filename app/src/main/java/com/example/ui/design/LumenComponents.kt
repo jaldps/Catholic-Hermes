@@ -73,6 +73,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -387,6 +388,7 @@ private fun AppHeaderFrame(
     overlap: Dp = 0.dp,
     eyebrowAction: (() -> Unit)? = null,
     eyebrowTag: String? = null,
+    eyebrowActionLabel: String? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     when (LocalHeaderPlacement.current) {
@@ -414,7 +416,7 @@ private fun AppHeaderFrame(
         // The logo marks a root reached without Back; the title rank follows `root` alone,
         // so a section root opened from Explore keeps `largeTitle`.
         Catholic1Banner(title, root, showLogo = root && LocalBackOverrides.current?.effective == null,
-            edgeToEdge, modifier, eyebrow, meta, metaIcon, titleTag, actions, eyebrowAction, eyebrowTag)
+            edgeToEdge, modifier, eyebrow, meta, metaIcon, titleTag, actions, eyebrowAction, eyebrowTag, eyebrowActionLabel)
         return
     }
     val design = LocalAppDesign.current
@@ -596,7 +598,8 @@ private fun Catholic1Banner(
     titleTag: String?,
     actions: @Composable RowScope.() -> Unit,
     eyebrowAction: (() -> Unit)? = null,
-    eyebrowTag: String? = null
+    eyebrowTag: String? = null,
+    eyebrowActionLabel: String? = null
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
@@ -697,7 +700,9 @@ private fun Catholic1Banner(
         Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 2.dp, bottom = 12.dp)) {
             if (eyebrow != null) {
                 if (eyebrowAction != null) {
-                    Row(Modifier.heightIn(min = 44.dp).lumenPress(eyebrowAction).tagged(eyebrowTag),
+                    Row(Modifier.heightIn(min = 48.dp).semantics {
+                        if (eyebrowActionLabel != null) onClick(label = eyebrowActionLabel, action = null)
+                    }.lumenPress(eyebrowAction).tagged(eyebrowTag),
                         verticalAlignment = Alignment.CenterVertically) {
                         Text(eyebrow, style = styles.subhead.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium), color = p.accent,
                             modifier = Modifier.weight(1f, fill = false))
@@ -769,12 +774,13 @@ fun AppDetailHeader(
     root: Boolean = false,
     eyebrowAction: (() -> Unit)? = null,
     eyebrowTag: String? = null,
+    eyebrowActionLabel: String? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     val edgeToEdge = appScreenInsets().calculateTopPadding() > 0.dp
     AppHeaderFrame(title, root = root, edgeToEdge = edgeToEdge, modifier = modifier, assetPath = assetPath,
         imageUrl = imageUrl, eyebrow = eyebrow, meta = meta, metaIcon = metaIcon, titleTag = titleTag,
-        eyebrowAction = eyebrowAction, eyebrowTag = eyebrowTag, actions = actions)
+        eyebrowAction = eyebrowAction, eyebrowTag = eyebrowTag, eyebrowActionLabel = eyebrowActionLabel, actions = actions)
 }
 
 /**
@@ -1500,7 +1506,7 @@ fun AppActionBar(modifier: Modifier = Modifier, content: @Composable RowScope.()
     )
 }
 
-/** One icon action inside [AppActionBar] (48dp target). */
+/** One icon action inside [AppActionBar], with a target of at least 48 dp. */
 @Composable
 fun AppActionBarItem(
     icon: ImageVector,
@@ -1509,13 +1515,15 @@ fun AppActionBarItem(
     tag: String? = null,
     active: Boolean = false,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    targetSize: Dp = 52.dp,
+    role: Role = Role.Button
 ) {
     val p = LocalAppDesign.current.palette
     Box(
         modifier
-            .size(52.dp)
-            .lumenPress(onClick, 0.9f, enabled = enabled, shape = CircleShape)
+            .size(targetSize.coerceAtLeast(48.dp))
+            .lumenPress(onClick, 0.9f, role = role, enabled = enabled, shape = CircleShape)
             .semantics { this.contentDescription = contentDescription }
             .tagged(tag),
         contentAlignment = Alignment.Center
