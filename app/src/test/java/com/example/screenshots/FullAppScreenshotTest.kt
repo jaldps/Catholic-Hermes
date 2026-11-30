@@ -340,6 +340,24 @@ class FullAppScreenshotTest {
                                 compose.onNodeWithTag("my_path_section_diary").performClick()
                                 compose.waitForIdle()
                             }
+                            // Owner, 30-nov: the victory kind is a dropdown. Sheets are dialogs: capture the dialog window.
+                            if (!landscape) {
+                                compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+                                compose.waitForIdle()
+                                compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_section_temptations"))
+                                compose.onNodeWithTag("my_path_section_temptations").performClick()
+                                compose.waitForIdle()
+                                compose.onNodeWithTag("emergency_overcome_button").performClick()
+                                compose.waitForIdle()
+                                fun dialogShot(suffix: String) = compose.runOnIdle {
+                                    val window = requireNotNull(org.robolectric.shadows.ShadowDialog.getLatestDialog()).window!!.decorView
+                                    val image = Bitmap.createBitmap(window.width, window.height, Bitmap.Config.ARGB_8888)
+                                    window.draw(Canvas(image))
+                                    File(outputDir, file.nameWithoutExtension + "_$suffix.png").outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                                    image.recycle()
+                                }
+                                dialogShot("victory_sheet")
+                            }
                         }
                         AppDestination.BOOKMARKS -> if (!landscape) bookmarkDetails(store, prefs.fontSizeScale, ::detail)
                         // T-074: the Leer root and its readers (chapter, Mass, study, lesson), the Catechism reader, a plan.

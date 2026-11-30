@@ -1334,8 +1334,8 @@ fun AppProgressRing(
     val p = LocalAppDesign.current.palette
     val animated by animateFloatAsState(progress.coerceIn(0f, 1f), tween(if (LocalAppDesign.current.reduceMotion) 0 else 600), label = "ring")
     val trackDesign = LocalAppDesign.current
-    // Catholic1 ring track: the warm hairline (§5.9), never a cold grey.
-    val trackColor = if (trackDesign.isCatholic1) trackDesign.palette.hairline
+    // Catholic1 ring track (§5.9): visible even at 0, so an empty ring reads as a goal, not a border.
+    val trackColor = if (trackDesign.isCatholic1) trackDesign.palette.textSecondary.copy(alpha = 0.22f)
         else if (trackDesign.isDark) Color.White.copy(alpha = 0.14f) else Color.Black.copy(alpha = 0.13f)
     Box(modifier.size(size), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {

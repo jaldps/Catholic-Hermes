@@ -105,17 +105,18 @@ class HomePrayerPrioritiesTest(private val identity: DesignLanguage, private val
         return repository
     }
 
-    @Test fun prayerFollowsSeasonAndCounterPrecedesLiturgyWithExactVerseReader() {
+    @Test fun prayerFollowsSeasonAndPracticesOpenHomeWithExactVerseReader() {
         val repository = start()
         val season = compose.onNodeWithTag("liturgical_calendar_widget").getUnclippedBoundsInRoot()
         val prayer = compose.onNodeWithTag("home_prayer_moment_heading").getUnclippedBoundsInRoot()
         val practices = compose.onNodeWithTag("home_practices_heading").getUnclippedBoundsInRoot()
         assertTrue("The current prayer is directly after the liturgical season", prayer.top >= season.bottom && prayer.top - season.bottom < 72.dp)
-        assertTrue("Practices follow the current prayer near the start of Home", practices.top > prayer.bottom)
+        // Owner, 30-nov: «Mis prácticas» opens Home, above the Church's day.
+        assertTrue("Practices come first on Home", practices.bottom <= season.top)
         compose.waitUntil(10_000) {
-            runCatching { compose.onNodeWithTag("home_fidelity_count").assertTextEquals("3") }.isSuccess
+            runCatching { compose.onNodeWithTag("home_fidelity_count", useUnmergedTree = true).assertTextEquals("3") }.isSuccess
         }
-        compose.onNodeWithTag("home_fidelity_count").assertTextEquals("3").assertIsDisplayed()
+        compose.onNodeWithTag("home_fidelity_count", useUnmergedTree = true).assertTextEquals("3").assertIsDisplayed()
 
         // An earlier ordinary Read visit keeps its own canon selection. The
         // explicit Home action must still open Mass, with a tappable target

@@ -230,7 +230,9 @@ Píldora `surface` con sombra P3, lupa en `text.secondary` y marcador en `text.s
 
 ### 5.9 Progreso
 
-Anillo de 72 dp con pista `line` y arco `accent`. La cifra en `title1` y la unidad en `footnote`, como «12 días» en los renders.
+Anillo de 72 dp con pista `text.secondary` al 22 % (visible también a 0) y arco `accent`. La cifra en `title1` y la unidad en `footnote`, como «12 días» en los renders.
+
+**Contador de «Mis prácticas» en Inicio (decisión del dueño, 30-nov):** anillo de 112 dp con trazo de 9 dp; la cifra en `largeTitle` y «de 12» en `caption` dentro (con letra grande, solo la cifra en `title1` y «de 12 hoy» al lado). A la derecha, una frase de ánimo según el avance (`title3`): 0 «Empieza con una práctica», menos de la mitad «Buen comienzo», la mitad o más «¡Vas muy bien!», 12 «¡Día completo! Gracias a Dios». Todo el bloque abre Hábitos, con el enlace visual «Ver mis hábitos ›».
 
 ---
 
@@ -262,11 +264,15 @@ Cada pantalla, con el banner de §5.1 y lo de debajo.
 **Inicio**
 1. Saludo (`largeTitle` «¡Bienvenido!» más el subtítulo).
 2. Búsqueda: solo la lupa del banner, sin fila aparte (decisión del dueño, 28-nov).
-3. Accesos rápidos: Catecismo, Santos, Novenas y Confesión. Son 4, sin repetir el dock.
-4. «Comienza aquí»: la tarjeta con el único botón principal. Desaparece cuando la persona completa los pasos.
-5. «Hoy en la Iglesia»: fecha con el punto litúrgico, celebración y «Liturgia del día» como fila.
-6. «Oración del momento»: la oración de la hora y la siguiente, por ejemplo Ángelus ahora y Coronilla a las 15:00 (decisión del dueño, 28-nov).
-7. «Mis prácticas»: anillo de racha y una fila a Mi camino.
+3. **«Mis prácticas», arriba del todo (decisión del dueño, 30-nov):** el contador de §5.9, que abre Hábitos, y la fila «Tentaciones y victorias». Sin fila a Mi camino (mismo destino que el contador).
+4. Accesos rápidos: Catecismo, Santos, Novenas y Confesión. Son 4, sin repetir el dock.
+5. «Comienza aquí»: la tarjeta con el único botón principal. Desaparece cuando la persona completa los pasos.
+6. «Hoy en la Iglesia»: fecha con el punto litúrgico, celebración y «Liturgia del día» como fila.
+7. «Oración del momento»: la oración de la hora y la siguiente, por ejemplo Ángelus ahora y Coronilla a las 15:00 (decisión del dueño, 28-nov).
+
+**Hábitos:** sin tarjeta de tentaciones; registrar victoria o caída y «Cómo vencer» viven en Mi camino › Tentaciones y victorias (decisión del dueño, 30-nov). En «Registrar victoria», el tipo se elige con un desplegable.
+
+**Barra compacta al desplazar (decisión del dueño, 30-nov):** el símbolo y el logotipo a la izquierda (o tras la flecha de volver) y el título **centrado en la barra**. Si el título centrado tocaría el logotipo, el logotipo se retira; si aún no cabe, el título se centra en el espacio que queda.
 
 **Orar**
 1. Antetítulo, título y segmentado Oraciones | Novenas | Noche.

@@ -319,8 +319,9 @@ object LumenKit : AppKit {
                                         val hasBack = effectiveBack != null && overrides.panelClaims == 0
                                         Catholic1CompactTitle(
                                             title = chrome.titleOverride ?: title,
-                                            modifier = Modifier.align(Alignment.CenterStart).fillMaxWidth()
-                                                .padding(start = if (hasBack) design.spacing.gutter + 46.dp else design.spacing.gutter, end = 72.dp)
+                                            startPad = if (hasBack) design.spacing.gutter + 46.dp else design.spacing.gutter,
+                                            endPad = 72.dp,
+                                            modifier = Modifier.matchParentSize()
                                         )
                                     } else Text(
                                         text = chrome.titleOverride ?: title,
@@ -1326,7 +1327,7 @@ object LumenKit : AppKit {
  * stay light on navy.
  */
 @Composable
-private fun Catholic1CompactTitle(title: String, modifier: Modifier) {
+private fun Catholic1CompactTitle(title: String, startPad: Dp, endPad: Dp, modifier: Modifier) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
@@ -1337,29 +1338,36 @@ private fun Catholic1CompactTitle(title: String, modifier: Modifier) {
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
     val density = androidx.compose.ui.platform.LocalDensity.current
     androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
-        // The title has priority: when it would not fit beside the full lockup, the
-        // logotype steps back and only the symbol stays (critic, T-071 round 3).
+        // Owner, 30-nov: the lockup stays at the leading edge and the title is centred on the bar.
+        // The title has priority: the logotype steps back when the centred title would touch it
+        // (critic, T-071 round 3); if even the symbol is in the way, the title centres in the
+        // space that is left rather than overlap anything.
         val titleWidth = remember(title, styles.headline, density) {
             with(density) { measurer.measure(title, styles.headline).size.width.toDp() }
         }
-        val fullLockup = 24.dp + 4.dp + 56.dp + 14.dp
-        val showWordmark = titleWidth + fullLockup <= maxWidth
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Row(Modifier.clearAndSetSemantics {}, verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        val gap = 12.dp
+        val fullLockup = 24.dp + 4.dp + 56.dp
+        val symbolOnly = 24.dp
+        fun side(lockup: Dp) = maxOf(startPad + lockup + gap, endPad)
+        fun centredFits(lockup: Dp) = titleWidth <= maxWidth - side(lockup) * 2
+        val showWordmark = centredFits(fullLockup)
+        val centred = showWordmark || centredFits(symbolOnly)
+        Row(Modifier.align(Alignment.CenterStart).padding(start = startPad).clearAndSetSemantics {},
+            verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             if (symbol != null) androidx.compose.foundation.Image(symbol, null, Modifier.size(24.dp))
             if (wordmark != null && showWordmark) androidx.compose.foundation.Image(wordmark, null,
                 Modifier.height(12.dp).width(56.dp), contentScale = androidx.compose.ui.layout.ContentScale.Fit)
         }
-        Spacer(Modifier.width(if (showWordmark) 14.dp else 10.dp))
+        val titleSpace = if (centred) Modifier.padding(horizontal = side(if (showWordmark) fullLockup else symbolOnly))
+            else Modifier.padding(start = startPad + symbolOnly + gap, end = endPad)
         Text(
             text = title,
             style = styles.headline,
             color = p.textPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.testTag("app_bar_title")
+            textAlign = TextAlign.Center,
+            modifier = Modifier.align(Alignment.Center).fillMaxWidth().then(titleSpace).testTag("app_bar_title")
         )
-    }
     }
 }

@@ -45,6 +45,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -102,6 +103,8 @@ import com.example.data.temptation.TemptationStore
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppChevron
 import com.example.ui.design.AppChip
+import com.example.ui.design.AppMenuChip
+import com.example.ui.design.AppMenuItem
 import com.example.ui.design.AppContentCard
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
@@ -511,9 +514,6 @@ fun HabitsAndVirtuesScreen(
                     onToggle = { id -> toggle(id, id in keptIds) },
                     onOpen = { open(it) },
                     onOpenSummary = { page = HabitsPage.SUMMARY },
-                    onOpenTemptation = { page = HabitsPage.TEMPTATION },
-                    onVictory = { sheetRootKey = null; sheet = TemptationSheet.VICTORY },
-                    onFall = { sheet = TemptationSheet.FALL },
                     onOpenReminders = { onOpenReminders?.invoke() ?: run { page = HabitsPage.REMINDERS } },
                     saveNotice = { com.example.ui.components.SaveFailureNotice("habits:$todayKey",lang) }
                 )
@@ -620,9 +620,6 @@ private fun HabitsRoot(
     onToggle: (String) -> Unit,
     onOpen: (DailyHabitAction) -> Unit,
     onOpenSummary: () -> Unit,
-    onOpenTemptation: () -> Unit,
-    onVictory: () -> Unit,
-    onFall: () -> Unit,
     onOpenReminders: () -> Unit,
     saveNotice: @Composable () -> Unit = {}
 ) {
@@ -706,39 +703,7 @@ private fun HabitsRoot(
             }
         }
 
-        item(key = "temptation_card") {
-            AppContentCard(
-                title = lang.pick3("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
-                subtitle = lang.pick3(
-                    "La tentación en sí no es pecado. Tu registro es privado y opcional.",
-                    "Temptation itself is not sin. Your record is private and optional.",
-                    "A tentação em si não é pecado. Seu registro é privado e opcional."
-                ),
-                modifier = Modifier.padding(horizontal = design.spacing.gutter, vertical = 12.dp).testTag("fidelity_card_photo"),
-                tag = "temptation_entry_card"
-            ) {
-                AppSecondaryCapsule(
-                    label = lang.pick3("Registrar victoria", "Record victory", "Registrar vitória"),
-                    onClick = onVictory,
-                    fillWidth = true,
-                    tag = "habits_record_victory"
-                )
-                Spacer(Modifier.height(8.dp))
-                AppSecondaryCapsule(
-                    label = lang.pick3("Registrar caída", "Record a fall", "Registrar queda"),
-                    onClick = onFall,
-                    fillWidth = true,
-                    tag = "habits_record_fall"
-                )
-                Spacer(Modifier.height(8.dp))
-                AppSecondaryCapsule(
-                    label = lang.pick3("Cómo vencer una tentación", "Help to overcome temptation", "Como vencer uma tentação"),
-                    onClick = onOpenTemptation,
-                    fillWidth = true,
-                    tag = "open_temptation"
-                )
-            }
-        }
+        // Temptations and victories live in their own section of Mi camino (owner, 30-nov).
 
         item(key = "ring") {
             TodayRing(done = keptIds.size, total = DailyRule.size, loaded = loaded, lang = lang)
@@ -1564,22 +1529,18 @@ private fun VictorySheet(
                 color = p.textSecondary
             )
             Spacer(Modifier.height(8.dp))
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                AppChip(
-                    label = lang.pick3("Sin especificar", "Unspecified", "Sem especificar"),
-                    selected = choice == null,
-                    onClick = { choiceKey = null },
-                    modifier = Modifier.heightIn(min = 48.dp)
-                )
-                catalog.forEach { option ->
-                    AppChip(
-                        label = option.title.get(lang).substringBefore(" / "),
-                        selected = choice?.sinKey == option.sinKey,
-                        onClick = { choiceKey = option.sinKey },
-                        modifier = Modifier.heightIn(min = 48.dp)
-                    )
-                }
-            }
+            val unspecified = lang.pick3("Sin especificar", "Unspecified", "Sem especificar")
+            fun short(option: SinAvoiderOption) = option.title.get(lang).substringBefore(" / ")
+            AppMenuChip(
+                label = choice?.let(::short) ?: unspecified,
+                items = listOf(AppMenuItem(unspecified, icon = Icons.Outlined.Check.takeIf { choice == null }, selected = choice == null, tag = "victory_kind_none") { choiceKey = null }) +
+                    catalog.map { option ->
+                        val picked = choice?.sinKey == option.sinKey
+                        AppMenuItem(short(option), icon = Icons.Outlined.Check.takeIf { picked }, selected = picked, tag = "victory_kind_${option.sinKey}") { choiceKey = option.sinKey }
+                    },
+                tag = "victory_kind_picker",
+                spokenLabel = lang.pick3("¿Frente a qué? (opcional): ", "Against what? (optional): ", "Contra quê? (opcional): ") + (choice?.let(::short) ?: unspecified)
+            )
             Spacer(Modifier.height(20.dp))
             GlassField(
                 value = note,
