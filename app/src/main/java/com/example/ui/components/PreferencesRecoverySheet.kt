@@ -5,6 +5,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.example.data.bookmarks.ReadingBookmarkCodec
 import com.example.data.models.AppLanguage
 import com.example.data.persistence.PersonalDataCommands
 import com.example.data.prefs.UserPreferencesStore
@@ -25,7 +26,12 @@ internal fun PreferencesRecoverySheet(store: UserPreferencesStore, available: Bo
                 AppSecondaryCapsule(pick("Reintentar lectura", "Read again", "Ler novamente"), store::retryRead, tag = "retry_preferences_read")
             }
             if (failedKeys.isNotEmpty()) {
-                Text(pick("Uno o varios cambios no se pudieron guardar. Puedes volver a intentarlo.", "One or more changes could not be saved. You can retry those changes.", "Não foi possível salvar uma ou mais alterações. Você pode tentar novamente."), style = styles.body, color = palette.textPrimary)
+                val message = if (failedKeys.all { it.startsWith("preferences:${ReadingBookmarkCodec.PREFIX}") }) {
+                    pick("No se pudo actualizar el marcador. Puedes volver a intentarlo.", "The bookmark couldn’t be updated. You can try again.", "Não foi possível atualizar o marcador. Você pode tentar novamente.")
+                } else {
+                    pick("Uno o varios cambios no se pudieron guardar. Puedes volver a intentarlo.", "One or more changes could not be saved. You can retry those changes.", "Não foi possível salvar uma ou mais alterações. Você pode tentar novamente.")
+                }
+                Text(message, style = styles.body, color = palette.textPrimary)
                 AppPrimaryCapsule(pick("Reintentar guardado", "Retry saving", "Tentar salvar novamente"), { failedKeys.forEach(PersonalDataCommands::retry) }, tag = "retry_preferences_write")
             } else if (saving) {
                 Text(pick("Guardando cambios…", "Saving changes…", "Salvando alterações…"), style = styles.body, color = palette.textSecondary)

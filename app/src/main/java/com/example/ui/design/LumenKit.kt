@@ -1253,7 +1253,14 @@ object LumenKit : AppKit {
     }
 
     @Composable
-    override fun EmptyState(title: String, body: String?, icon: ImageVector?, modifier: Modifier, illustration: Int?) {
+    override fun EmptyState(
+        title: String,
+        body: String?,
+        icon: ImageVector?,
+        modifier: Modifier,
+        illustration: Int?,
+        action: (@Composable () -> Unit)?
+    ) {
         val design = LocalAppDesign.current
         val p = design.palette
         val styles = LocalAppTextStyles.current
@@ -1273,6 +1280,10 @@ object LumenKit : AppKit {
             if (body != null) {
                 Spacer(Modifier.height(6.dp))
                 Text(body, style = styles.subhead, color = p.textSecondary, textAlign = TextAlign.Center)
+            }
+            if (action != null) {
+                Spacer(Modifier.height(16.dp))
+                action()
             }
         }
     }

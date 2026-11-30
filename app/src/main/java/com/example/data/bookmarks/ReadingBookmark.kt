@@ -49,7 +49,19 @@ internal data class ReadingBookmarksSnapshot(
 /** A preference per location lets the existing backup merge combine records by stable key. */
 internal object ReadingBookmarkCodec {
     const val PREFIX = "reading_bookmark/"
+    private const val MAX_BACKUP_BYTES = 4 * 1024
     fun preferenceKey(reference: ReadingReference): String = PREFIX + reference.key
+
+    private fun backupObject(raw: String): JSONObject? {
+        if (raw.length > MAX_BACKUP_BYTES || raw.toByteArray(Charsets.UTF_8).size > MAX_BACKUP_BYTES) return null
+        return runCatching { JSONObject(raw) }.getOrNull()
+            ?.takeIf { (it.opt("kind") as? String)?.isNotBlank() == true }
+    }
+
+    fun isPortableShape(raw: String): Boolean = backupObject(raw) != null
+
+    fun backupTimestamp(raw: String?): Long? =
+        raw?.let(::backupObject)?.optLong("createdAtMillis")?.takeIf { it > 0 }
 
     fun encode(bookmark: ReadingBookmark): String = JSONObject().apply {
         val reference = bookmark.reference

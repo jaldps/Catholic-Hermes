@@ -160,7 +160,6 @@ fun MyPathHub(
                     Column(Modifier.weight(1f)) {
                         AppSectionHeader(tr("Secciones", "Sections", "Seções"))
                         AppListGroup(Modifier.testTag("my_path_sections")) {
-                            if (onOpenBookmarks != null) ReadingBookmarksEntry(language, onOpenBookmarks, "my_path_bookmarks")
                             listOf(
                                 MyPathSection.DIARY to AppIcons.pair(AppIconSlot.JOURNAL).first,
                                 MyPathSection.TEMPTATIONS to AppIcons.pair(AppIconSlot.TEMPTATIONS).first,
@@ -173,6 +172,7 @@ fun MyPathHub(
                                 }, leadingIcon = icon, onClick = { onOpenSection(section) },
                                     modifier = Modifier.testTag("my_path_section_${section.name.lowercase()}"))
                             }
+                            if (onOpenBookmarks != null) ReadingBookmarksEntry(language, onOpenBookmarks, "my_path_bookmarks")
                         }
                         Spacer(Modifier.height(12.dp))
                         AppListGroup {
@@ -249,7 +249,6 @@ fun MyPathHub(
         }
         item(key = "sections") {
             AppListGroup(Modifier.testTag("my_path_sections")) {
-                if (onOpenBookmarks != null) ReadingBookmarksEntry(language, onOpenBookmarks, "my_path_bookmarks")
                 AppListRow(
                     title = tr("Diario", "Journal", "Diário"),
                     subtitle = tr("Intenciones, gratitud y gracias recibidas", "Intentions, gratitude and graces received", "Intenções, gratidão e graças recebidas"),
@@ -271,6 +270,7 @@ fun MyPathHub(
                     onClick = { onOpenSection(MyPathSection.PRACTICES) },
                     modifier = Modifier.testTag("my_path_section_practices")
                 )
+                if (onOpenBookmarks != null) ReadingBookmarksEntry(language, onOpenBookmarks, "my_path_bookmarks")
             }
         }
         item(key = "confession") {

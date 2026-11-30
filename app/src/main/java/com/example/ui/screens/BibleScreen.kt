@@ -74,6 +74,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -1523,8 +1524,6 @@ private fun ChapterReader(
             exit = slideOutVertically(tween(260)) { it / 2 } + fadeOut(tween(200)),
             modifier = Modifier.align(Alignment.BottomCenter)
         ) {
-            val visibleVerse = verseIndexForVisibleItem(listState.firstVisibleItemIndex, leading, verses.size)
-                ?.let { verses[it].number }
             ReaderBar(
                 book = book,
                 chapterNumber = chapterNumber,
@@ -1551,7 +1550,7 @@ private fun ChapterReader(
                 },
                 onChooseChapter = onChooseChapter,
                 onOpenText = onOpenText,
-                bookmarkVerse = visibleVerse ?: focusVerse ?: scrollVerse,
+                bookmarkVerse = { verses.getOrNull(listState.firstVisibleItemIndex - leading)?.number },
                 modifier = Modifier
                     .onSizeChanged { readerBarHeight = with(density) { it.height.toDp() } }
                     .padding(bottom = bottomInset + 12.dp)
@@ -1731,7 +1730,7 @@ private fun ReaderBar(
     onListen: () -> Unit,
     onChooseChapter: () -> Unit,
     onOpenText: () -> Unit,
-    bookmarkVerse: Int?,
+    bookmarkVerse: () -> Int?,
     modifier: Modifier = Modifier
 ) {
     val design = LocalAppDesign.current
@@ -1750,7 +1749,7 @@ private fun ReaderBar(
     fun place(target: Pair<BibleBook, Int>?) = target?.let { "${it.first.shortName(currentLanguage)} ${it.second}" } ?: ""
 
     // The shared readers' bar (AppReadingBar): Escuchar in gold, Aa, and the chapter controls on either side.
-    val stackedChapter = LocalConfiguration.current.screenWidthDp < 360 || styles.subhead.fontSize.value * LocalDensity.current.fontScale > 22f
+    val inlineInsets = if (LocalConfiguration.current.screenWidthDp <= 380) 2.dp else 8.dp
     com.example.ui.design.AppReadingBar(
         textLabel = currentLanguage.pick("Texto: tamaño y tipo de letra", "Text: size and typeface", "Texto: tamanho e tipo de letra"),
         onText = onOpenText,
@@ -1763,9 +1762,18 @@ private fun ReaderBar(
         listenTag = "bible_reader_listen",
         third = {
             val bookName = book.name.get(currentLanguage)
-            val title = bookmarkVerse?.let { citationOf(bookName, chapterNumber, it, currentLanguage) }
+            fun title(verse: Int?) = verse?.let { citationOf(bookName, chapterNumber, it, currentLanguage) }
                 ?: "$bookName $chapterNumber"
-            ReadingBookmarkButton(ReadingReference.Bible(book.id, chapterNumber, bookmarkVerse), title, currentLanguage)
+            val latestVerse by rememberUpdatedState(bookmarkVerse)
+            val targetVerse by remember { derivedStateOf { latestVerse() } }
+            ReadingBookmarkButton(
+                ReadingReference.Bible(book.id, chapterNumber), title(targetVerse), title(null), currentLanguage,
+                savedTargetLabel = { title((it as? ReadingReference.Bible)?.verse) },
+                bookmarkAtTap = {
+                    val verse = bookmarkVerse()
+                    ReadingReference.Bible(book.id, chapterNumber, verse) to title(verse)
+                }
+            )
         },
         start = {
             BarGlyph(
@@ -1791,31 +1799,21 @@ private fun ReaderBar(
                         )
                     }
                     .testTag("choose_chapter_header_button")
-                    .padding(horizontal = 8.dp),
+                    .padding(horizontal = inlineInsets),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Row(
-                    modifier = if (stackedChapter) Modifier.fillMaxWidth() else Modifier,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    if (stackedChapter) {
-                        Text(
-                            "${book.shortName(currentLanguage)} $chapterNumber",
-                            style = styles.subhead.copy(fontWeight = FontWeight.SemiBold),
-                            color = p.textPrimary,
-                            textAlign = TextAlign.Center,
-                            modifier = Modifier.weight(1f).testTag("bible_reader_chapter_title")
-                        )
-                    } else {
-                        FittedPlace(
-                            full = "${book.shortName(currentLanguage)} $chapterNumber",
-                            short = "${book.abbreviation} $chapterNumber",
-                            style = styles.subhead.copy(fontWeight = FontWeight.SemiBold),
-                            color = p.textPrimary,
-                            modifier = Modifier.weight(1f, fill = false)
-                        )
-                    }
+                    FittedPlace(
+                        full = "${book.shortName(currentLanguage)} $chapterNumber",
+                        short = "${book.abbreviation} $chapterNumber",
+                        style = styles.subhead.copy(fontWeight = FontWeight.SemiBold),
+                        compactStyle = styles.footnote.copy(fontWeight = FontWeight.SemiBold),
+                        color = p.textPrimary,
+                        modifier = Modifier.weight(1f, fill = false).testTag("bible_reader_chapter_title")
+                    )
                     Spacer(Modifier.width(2.dp))
                     Icon(Icons.Outlined.KeyboardArrowDown, null, tint = p.textSecondary, modifier = Modifier.size(16.dp))
                 }
@@ -1869,15 +1867,20 @@ private fun BarGlyph(
     }
 }
 
-/** [full] when it fits on one line, else [short]: never an ellipsis mid-name. */
+/** A full title when it fits, then the abbreviation, with compact type for long chapter numbers. */
 @Composable
-private fun FittedPlace(full: String, short: String, style: TextStyle, color: Color, modifier: Modifier = Modifier) {
+private fun FittedPlace(full: String, short: String, style: TextStyle, compactStyle: TextStyle, color: Color, modifier: Modifier = Modifier) {
     val measurer = rememberTextMeasurer()
     BoxWithConstraints(modifier) {
-        val fits = remember(full, style, constraints.maxWidth) {
-            measurer.measure(full, style, maxLines = 1).size.width <= constraints.maxWidth
+        val (label, labelStyle) = remember(measurer, full, short, style, compactStyle, constraints.maxWidth) {
+            fun fits(label: String) = measurer.measure(label, style, maxLines = 1).size.width <= constraints.maxWidth
+            when {
+                fits(full) -> full to style
+                fits(short) -> short to style
+                else -> short to compactStyle
+            }
         }
-        Text(if (fits) full else short, style = style, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, style = labelStyle, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

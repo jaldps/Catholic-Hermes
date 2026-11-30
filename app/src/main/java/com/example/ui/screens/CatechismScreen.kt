@@ -1981,7 +1981,8 @@ private fun CccReaderPage(
             third = {
                 ReadingBookmarkButton(
                     ReadingReference.Catechism(crumbNumber),
-                    lang.pick("Catecismo §$crumbNumber", "Catechism §$crumbNumber", "Catecismo §$crumbNumber"),
+                    "§$crumbNumber",
+                    "§$crumbNumber · $sectionTitle",
                     lang
                 )
             },
