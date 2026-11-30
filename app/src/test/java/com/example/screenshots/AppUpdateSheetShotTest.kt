@@ -57,7 +57,9 @@ class AppUpdateSheetShotTest(private val dark: Boolean) {
             "downloading" to UpdateState.Downloading(release, 0.42f),
             "permission" to UpdateState.NeedsPermission(release),
             "installing" to UpdateState.Installing(release),
-            "failed_verify" to UpdateState.Failed(release, UpdateFailure.VERIFY)
+            "confirm" to UpdateState.Confirm(release, android.content.Intent()),
+            "failed_verify" to UpdateState.Failed(release, UpdateFailure.VERIFY),
+            "failed_signature" to UpdateState.Failed(release, UpdateFailure.SIGNATURE)
         )
         AppUpdater.showForCapture(states.first().second)
         compose.setContent {

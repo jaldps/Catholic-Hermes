@@ -17,7 +17,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -38,7 +40,11 @@ import com.example.ui.design.AppTextButton
 import com.example.ui.design.AppToggleRow
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
+import java.text.NumberFormat
 import java.util.Locale
+
+/** Church red for errors (CATHOLIC1.md §5.6). */
+private const val ErrorRed = 0xFF9B2C2CL
 
 /**
  * Settings › Updates: checks GitHub Releases, updates in place when Android
@@ -48,12 +54,16 @@ import java.util.Locale
 fun AppUpdateSheet(language: AppLanguage, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val state by AppUpdater.state.collectAsState()
-    val p = LocalAppDesign.current.palette
+    val design = LocalAppDesign.current
+    val p = design.palette
     val styles = LocalAppTextStyles.current
     fun pick(es: String, en: String, pt: String) = when (language) { AppLanguage.ES -> es; AppLanguage.EN -> en; AppLanguage.PT -> pt }
-    fun mb(bytes: Long) = String.format(Locale.ROOT, "%.0f MB", bytes / 1_048_576.0)
+    val locale = when (language) { AppLanguage.ES -> Locale("es"); AppLanguage.EN -> Locale.ENGLISH; AppLanguage.PT -> Locale("pt", "BR") }
+    fun mb(bytes: Long) = String.format(locale, "%.0f MB", bytes / 1_048_576.0)
+    val percent = remember(locale) { NumberFormat.getPercentInstance(locale) }
     val installedName = remember { AppUpdater.installed(context).second }
     var auto by remember { mutableStateOf(AppUpdater.autoCheck(context)) }
+    var browserMissing by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         val s = AppUpdater.state.value
@@ -61,35 +71,37 @@ fun AppUpdateSheet(language: AppLanguage, onDismiss: () -> Unit) {
             AppUpdater.check(context)
         }
     }
-    // Back from Android's "install unknown apps" page: carry on if it is now allowed.
+    // Back from Android's settings or its install prompt: carry on, or notice a closed session.
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) AppUpdater.resumeAfterPermission(context)
+            if (event == Lifecycle.Event.ON_RESUME) AppUpdater.onResume(context)
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
 
-    val busy = state is UpdateState.Downloading || state is UpdateState.Installing
+    val busy = state is UpdateState.Downloading || state is UpdateState.Installing || state is UpdateState.Confirm
     val browserLabel = pick("Descargar la APK", "Download the APK", "Baixar o APK")
-    val retryLabel = pick("Reintentar", "Try again", "Tentar novamente")
+    val retryLabel = pick("Reintentar", "Retry", "Tentar de novo")
     fun browser(release: AppRelease?) {
-        AppUpdater.openInBrowser(context, release?.apkUrl ?: AppUpdater.RELEASES_PAGE)
+        browserMissing = !AppUpdater.openInBrowser(context, release?.apkUrl ?: AppUpdater.RELEASES_PAGE)
     }
+    // Lists and banners bring their own gutter; text and buttons get it here.
+    val inset = Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
+    val status = inset.semantics { liveRegion = LiveRegionMode.Polite }
 
     AppSheet(
         onDismiss = { AppUpdater.dismissResult(); onDismiss() },
         title = pick("Actualizaciones", "Updates", "Atualizações"),
         tag = "app_update_sheet"
     ) {
-        Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Column(Modifier.fillMaxWidth().padding(vertical = 20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(
-                pick("Versión instalada: ", "Installed version: ", "Versão instalada: ") + installedName,
+                pick("Versión instalada: $installedName", "Installed version: $installedName", "Versão instalada: $installedName"),
                 style = styles.footnote, color = p.textSecondary,
-                modifier = Modifier.testTag("app_update_installed")
+                modifier = inset.testTag("app_update_installed")
             )
-            val status = Modifier.fillMaxWidth().semantics { liveRegion = LiveRegionMode.Polite }
             when (val s = state) {
                 UpdateState.Idle, UpdateState.Checking -> {
                     Text(pick("Buscando actualizaciones…", "Checking for updates…", "Procurando atualizações…"),
@@ -99,7 +111,7 @@ fun AppUpdateSheet(language: AppLanguage, onDismiss: () -> Unit) {
                     Text(pick("Tienes la versión más reciente.", "You have the latest version.", "Você tem a versão mais recente."),
                         style = styles.body, color = p.textPrimary, modifier = status.testTag("app_update_current"))
                     AppSecondaryButton(pick("Buscar de nuevo", "Check again", "Procurar de novo"),
-                        { AppUpdater.check(context) }, modifier = Modifier.fillMaxWidth().testTag("app_update_check"))
+                        { AppUpdater.check(context) }, modifier = inset.testTag("app_update_check"))
                 }
                 is UpdateState.Available -> {
                     val r = s.release
@@ -107,86 +119,111 @@ fun AppUpdateSheet(language: AppLanguage, onDismiss: () -> Unit) {
                         pick("Puedes intentarlo cuando quieras.", "You can try again whenever you like.", "Você pode tentar quando quiser."))
                     Text(pick("Catholic1 ${r.versionName} está disponible.", "Catholic1 ${r.versionName} is available.", "Catholic1 ${r.versionName} está disponível."),
                         style = styles.headline, color = p.textPrimary, modifier = status.testTag("app_update_available"))
-                    Text(pick("Descarga de ${mb(r.apkBytes)}; mejor con wifi. Conservas tu progreso.",
-                        "A ${mb(r.apkBytes)} download; Wi‑Fi is best. Your progress is kept.",
-                        "Download de ${mb(r.apkBytes)}; melhor com Wi‑Fi. Seu progresso é mantido."),
-                        style = styles.footnote, color = p.textSecondary)
+                    Text(pick("Descarga de ${mb(r.apkBytes)}; mejor con wifi. Tus datos se conservan.",
+                        "A ${mb(r.apkBytes)} download; Wi‑Fi is best. Your data is kept.",
+                        "Download de ${mb(r.apkBytes)}; melhor com Wi‑Fi. Seus dados são mantidos."),
+                        style = styles.footnote, color = p.textSecondary, modifier = inset)
                     if (AppUpdater.canInstallInApp(context, r)) {
                         AppPrimaryButton(pick("Actualizar", "Update", "Atualizar"), { AppUpdater.update(context, r) },
-                            modifier = Modifier.fillMaxWidth().testTag("app_update_install"))
-                        AppSecondaryButton(browserLabel, { browser(r) }, modifier = Modifier.fillMaxWidth().testTag("app_update_browser"))
+                            modifier = inset.testTag("app_update_install"))
+                        AppSecondaryButton(browserLabel, { browser(r) }, modifier = inset.testTag("app_update_browser"))
                     } else {
-                        AppPrimaryButton(browserLabel, { browser(r) }, modifier = Modifier.fillMaxWidth().testTag("app_update_browser"))
+                        AppPrimaryButton(browserLabel, { browser(r) }, modifier = inset.testTag("app_update_browser"))
                     }
                     AppTextButton(pick("Ver novedades en GitHub", "See what's new on GitHub", "Ver novidades no GitHub"),
-                        { AppUpdater.openInBrowser(context, r.pageUrl) }, modifier = Modifier.testTag("app_update_notes"))
+                        { browserMissing = !AppUpdater.openInBrowser(context, r.pageUrl) },
+                        modifier = Modifier.padding(horizontal = design.spacing.gutter - 12.dp).testTag("app_update_notes"))
                 }
                 is UpdateState.Downloading -> {
                     val r = s.release
-                    val percent = (s.progress * 100).toInt().coerceIn(0, 100)
-                    Text(pick("Descargando Catholic1 ${r.versionName}…", "Downloading Catholic1 ${r.versionName}…", "Baixando Catholic1 ${r.versionName}…"),
-                        style = styles.body, color = p.textPrimary, modifier = Modifier.fillMaxWidth())
-                    AppProgressBar(s.progress, modifier = Modifier.testTag("app_update_progress"), height = 6.dp)
-                    Text("$percent % · ${mb((s.progress * r.apkBytes).toLong())} / ${mb(r.apkBytes)}",
-                        style = styles.footnote, color = p.textSecondary)
-                    Text(pick("Puedes cerrar esta hoja; la descarga sigue.", "You can close this sheet; the download continues.", "Você pode fechar esta folha; o download continua."),
-                        style = styles.footnote, color = p.textSecondary)
-                    AppSecondaryButton(pick("Cancelar descarga", "Cancel download", "Cancelar download"),
-                        { AppUpdater.cancel() }, modifier = Modifier.fillMaxWidth().testTag("app_update_cancel"))
+                    val progress = s.progress
+                    Text(
+                        if (progress == null) pick("Comprobando la descarga…", "Checking the download…", "Verificando o download…")
+                        else pick("Descargando Catholic1 ${r.versionName}…", "Downloading Catholic1 ${r.versionName}…", "Baixando Catholic1 ${r.versionName}…"),
+                        style = styles.body, color = p.textPrimary, modifier = status.testTag("app_update_downloading"))
+                    if (progress != null) {
+                        AppProgressBar(progress, height = 6.dp, modifier = inset.testTag("app_update_progress")
+                            .semantics { progressBarRangeInfo = ProgressBarRangeInfo(progress, 0f..1f) })
+                        Text("${percent.format(progress.toDouble())} · ${mb((progress * r.apkBytes).toLong())} / ${mb(r.apkBytes)}",
+                            style = styles.footnote, color = p.textSecondary, modifier = inset)
+                        Text(pick("Puedes seguir usando la app; la descarga continúa.", "You can keep using the app; the download continues.", "Você pode continuar usando o app; o download continua."),
+                            style = styles.footnote, color = p.textSecondary, modifier = inset)
+                        AppSecondaryButton(pick("Cancelar descarga", "Cancel download", "Cancelar download"),
+                            { AppUpdater.cancel() }, modifier = inset.testTag("app_update_cancel"))
+                    }
                 }
                 is UpdateState.NeedsPermission -> {
-                    Text(pick("Para instalarla, permite que Catholic1 instale aplicaciones. Android solo lo usa para actualizar esta app y te pedirá confirmación.",
-                        "To install it, allow Catholic1 to install apps. Android only uses this to update this app and will ask you to confirm.",
-                        "Para instalá-la, permita que o Catholic1 instale aplicativos. O Android só usa isso para atualizar este app e pedirá sua confirmação."),
+                    Text(pick("Para instalar la actualización, permite que Catholic1 instale apps. Solo lo usa para actualizarse, y Android te pedirá confirmación.",
+                        "To install the update, allow Catholic1 to install apps. It only uses this to update itself, and Android will ask you to confirm.",
+                        "Para instalar a atualização, permita que o Catholic1 instale apps. Ele só usa isso para se atualizar, e o Android pedirá sua confirmação."),
                         style = styles.body, color = p.textPrimary, modifier = status.testTag("app_update_permission"))
-                    AppPrimaryButton(pick("Abrir ajustes de Android", "Open Android settings", "Abrir ajustes do Android"),
-                        { AppUpdater.openInstallPermission(context) }, modifier = Modifier.fillMaxWidth().testTag("app_update_permission_button"))
-                    AppSecondaryButton(browserLabel, { browser(s.release) }, modifier = Modifier.fillMaxWidth().testTag("app_update_browser"))
+                    AppPrimaryButton(pick("Permitir en Ajustes", "Allow in Settings", "Permitir nos Ajustes"),
+                        { if (!AppUpdater.openInstallPermission(context)) browser(s.release) },
+                        modifier = inset.testTag("app_update_permission_button"))
+                    AppSecondaryButton(browserLabel, { browser(s.release) }, modifier = inset.testTag("app_update_browser"))
                 }
                 is UpdateState.Installing -> {
-                    Text(pick("Confirma la instalación en el aviso de Android. Catholic1 se cerrará al actualizarse; ábrela de nuevo.",
-                        "Confirm the installation in Android's prompt. Catholic1 will close when it updates; open it again.",
-                        "Confirme a instalação no aviso do Android. O Catholic1 será fechado ao atualizar; abra-o de novo."),
+                    Text(pick("Preparando la instalación… Después, confirma en el aviso de Android. Catholic1 se cerrará al actualizarse; ábrela de nuevo.",
+                        "Preparing the installation… Then confirm in Android's prompt. Catholic1 will close when it updates; open it again.",
+                        "Preparando a instalação… Depois, confirme no aviso do Android. O Catholic1 será fechado ao atualizar; abra-o de novo."),
                         style = styles.body, color = p.textPrimary, modifier = status.testTag("app_update_installing"))
+                    AppSecondaryButton(pick("Cancelar", "Cancel", "Cancelar"), { AppUpdater.abandonInstall(context) },
+                        modifier = inset.testTag("app_update_abandon"))
                 }
                 is UpdateState.Confirm -> {
-                    Text(pick("Android necesita tu confirmación para instalar la actualización.",
-                        "Android needs your confirmation to install the update.",
-                        "O Android precisa da sua confirmação para instalar a atualização."),
-                        style = styles.body, color = p.textPrimary, modifier = status)
-                    AppPrimaryButton(pick("Continuar", "Continue", "Continuar"), { AppUpdater.openConfirmation(context, s.intent) },
-                        modifier = Modifier.fillMaxWidth().testTag("app_update_confirm"))
+                    Text(pick("Android espera tu confirmación. Catholic1 se cerrará al actualizarse; ábrela de nuevo.",
+                        "Android is waiting for your confirmation. Catholic1 will close when it updates; open it again.",
+                        "O Android aguarda sua confirmação. O Catholic1 será fechado ao atualizar; abra-o de novo."),
+                        style = styles.body, color = p.textPrimary, modifier = status.testTag("app_update_confirm_text"))
+                    AppPrimaryButton(pick("Confirmar instalación", "Confirm installation", "Confirmar instalação"),
+                        { if (!AppUpdater.openConfirmation(context, s.intent)) browser(s.release) },
+                        modifier = inset.testTag("app_update_confirm"))
+                    AppSecondaryButton(pick("Cancelar", "Cancel", "Cancelar"), { AppUpdater.abandonInstall(context) },
+                        modifier = inset.testTag("app_update_abandon"))
                 }
                 is UpdateState.Failed -> {
+                    val release = s.release
+                    val manual = pick("Descarga la APK desde el navegador e instálala a mano.", "Download the APK in the browser and install it yourself.", "Baixe o APK pelo navegador e instale manualmente.")
                     val (title, body) = when (s.reason) {
                         UpdateFailure.CHECK -> pick("No se pudo comprobar", "Couldn't check", "Não foi possível verificar") to
                             pick("Revisa la conexión e inténtalo de nuevo.", "Check your connection and try again.", "Verifique a conexão e tente novamente.")
+                        UpdateFailure.RATE_LIMIT -> pick("GitHub pide esperar", "GitHub asks to wait", "O GitHub pede para esperar") to
+                            pick("Hubo demasiadas consultas desde tu red. Inténtalo dentro de una hora.", "Too many requests came from your network. Try again in an hour.", "Houve consultas demais da sua rede. Tente novamente em uma hora.")
                         UpdateFailure.DOWNLOAD -> pick("La descarga se interrumpió", "The download stopped", "O download foi interrompido") to
-                            pick("Revisa la conexión o descarga la APK desde el navegador.", "Check your connection or download the APK in the browser.", "Verifique a conexão ou baixe o APK pelo navegador.")
+                            pick("Revisa la conexión y vuelve a intentarlo.", "Check your connection and try again.", "Verifique a conexão e tente novamente.")
                         UpdateFailure.VERIFY -> pick("La descarga no coincide con la publicada", "The download doesn't match the release", "O download não corresponde ao publicado") to
-                            pick("Por seguridad no se instaló. Vuelve a intentarlo o descarga la APK desde el navegador.", "For safety it was not installed. Try again or download the APK in the browser.", "Por segurança não foi instalado. Tente de novo ou baixe o APK pelo navegador.")
+                            pick("Por seguridad no se instaló. Vuelve a intentarlo.", "For safety it was not installed. Try again.", "Por segurança não foi instalado. Tente novamente.")
                         UpdateFailure.STORAGE -> pick("No hay espacio suficiente", "Not enough space", "Espaço insuficiente") to
-                            pick("Libera unos ${mb((s.release?.apkBytes ?: 0L) * 2)} e inténtalo de nuevo.", "Free about ${mb((s.release?.apkBytes ?: 0L) * 2)} and try again.", "Libere cerca de ${mb((s.release?.apkBytes ?: 0L) * 2)} e tente novamente.")
-                        UpdateFailure.INCOMPATIBLE -> pick("No se puede instalar encima de tu versión", "It can't install over your version", "Não é possível instalar sobre sua versão") to
-                            pick("Descarga la APK desde el navegador e instálala a mano.", "Download the APK in the browser and install it by hand.", "Baixe o APK pelo navegador e instale manualmente.")
-                        UpdateFailure.INSTALL -> pick("No se pudo instalar", "Couldn't install", "Não foi possível instalar") to
-                            pick("Descarga la APK desde el navegador e instálala a mano.", "Download the APK in the browser and install it by hand.", "Baixe o APK pelo navegador e instale manualmente.")
+                            pick("Libera unos ${mb((release?.apkBytes ?: 0L) * 5 / 2)} y vuelve a intentarlo.", "Free about ${mb((release?.apkBytes ?: 0L) * 5 / 2)} and try again.", "Libere cerca de ${mb((release?.apkBytes ?: 0L) * 5 / 2)} e tente novamente.")
+                        UpdateFailure.SIGNATURE -> pick("Firmada con otra clave", "Signed with another key", "Assinada com outra chave") to
+                            pick("Esta versión no puede instalarse encima de la tuya. Haz una copia de seguridad, desinstala Catholic1 e instala la nueva.",
+                                "This version can't install over yours. Make a backup, uninstall Catholic1 and install the new one.",
+                                "Esta versão não pode ser instalada sobre a sua. Faça uma cópia de segurança, desinstale o Catholic1 e instale a nova.")
+                        UpdateFailure.INCOMPATIBLE -> pick("No se puede instalar encima de esta versión", "Can't install over this version", "Não é possível instalar sobre esta versão") to manual
+                        UpdateFailure.INSTALL -> pick("No se pudo instalar", "Couldn't install", "Não foi possível instalar") to manual
                     }
-                    AppBanner(title, body, modifier = status.testTag("app_update_error"))
-                    val release = s.release
-                    if (release == null) {
-                        AppPrimaryButton(retryLabel, { AppUpdater.check(context) }, modifier = Modifier.fillMaxWidth().testTag("app_update_retry"))
-                        AppSecondaryButton(pick("Ver versiones en GitHub", "See releases on GitHub", "Ver versões no GitHub"),
-                            { browser(null) }, modifier = Modifier.fillMaxWidth().testTag("app_update_browser"))
-                    } else {
-                        AppPrimaryButton(browserLabel, { browser(release) }, modifier = Modifier.fillMaxWidth().testTag("app_update_browser"))
-                        if (s.reason != UpdateFailure.INCOMPATIBLE && AppUpdater.canInstallInApp(context, release)) {
-                            AppSecondaryButton(retryLabel, { AppUpdater.update(context, release) },
-                                modifier = Modifier.fillMaxWidth().testTag("app_update_retry"))
+                    AppBanner(title, body, accentColorHex = ErrorRed, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("app_update_error"))
+                    val transient = s.reason in setOf(UpdateFailure.DOWNLOAD, UpdateFailure.VERIFY, UpdateFailure.STORAGE)
+                    when {
+                        release == null -> {
+                            AppPrimaryButton(retryLabel, { AppUpdater.check(context) }, modifier = inset.testTag("app_update_retry"))
+                            AppSecondaryButton(pick("Ver versiones en GitHub", "See releases on GitHub", "Ver versões no GitHub"),
+                                { browser(null) }, modifier = inset.testTag("app_update_browser"))
                         }
+                        transient && AppUpdater.canInstallInApp(context, release) -> {
+                            AppPrimaryButton(retryLabel, { AppUpdater.update(context, release) }, modifier = inset.testTag("app_update_retry"))
+                            AppSecondaryButton(browserLabel, { browser(release) }, modifier = inset.testTag("app_update_browser"))
+                        }
+                        else -> AppPrimaryButton(browserLabel, { browser(release) }, modifier = inset.testTag("app_update_browser"))
                     }
                 }
             }
+            if (browserMissing) AppBanner(
+                pick("No hay navegador", "No browser found", "Nenhum navegador"),
+                pick("Abre ${AppUpdater.RELEASES_PAGE} en otro dispositivo o instala un navegador.",
+                    "Open ${AppUpdater.RELEASES_PAGE} on another device or install a browser.",
+                    "Abra ${AppUpdater.RELEASES_PAGE} em outro dispositivo ou instale um navegador."),
+                accentColorHex = ErrorRed, modifier = Modifier.testTag("app_update_no_browser"))
             if (!busy) AppListGroup {
                 AppToggleRow(
                     title = pick("Buscar automáticamente", "Check automatically", "Procurar automaticamente"),

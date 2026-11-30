@@ -44,4 +44,14 @@ class AppReleaseParserTest {
         assertTrue(AppReleaseParser.parse("{}").isEmpty())
         assertTrue(AppReleaseParser.parse("[" + release("v2.4.2", 57, host = "http://evil.example") + "]").isEmpty())
     }
+
+    @Test fun edgeCases() {
+        assertTrue(AppReleaseParser.parse("[" + release("v2.4.2", 57).replace("111539569", "0") + "]").isEmpty())
+        val upper = AppReleaseParser.parse("[" + release("v2.4.2", 57, digest = "sha256:" + "A".repeat(64)) + "]").single()
+        assertEquals("a".repeat(64), upper.sha256)
+        val badDigest = AppReleaseParser.parse("[" + release("v2.4.2", 57, digest = "md5:xyz") + "]").single()
+        assertEquals("b".repeat(64), badDigest.sha256)
+        assertTrue(AppReleaseParser.parse("[" + release("v2.4.2", 57, asset = "Catholic1-2.4.2 (1).apk") + "]").isEmpty())
+        assertEquals(null, AppReleaseParser.parseOrNull("<html>"))
+    }
 }

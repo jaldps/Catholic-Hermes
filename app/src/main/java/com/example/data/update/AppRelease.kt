@@ -35,9 +35,12 @@ object AppReleaseParser {
     }
 
     /** Releases with a usable Catholic1 APK, newest first. Malformed entries are skipped. */
-    fun parse(json: String): List<AppRelease> {
-        val raw = runCatching { adapter.fromJson(json) }.getOrNull() ?: return emptyList()
-        return raw.mapNotNull(::release).sortedWith(newestFirst)
+    fun parse(json: String): List<AppRelease> = parseOrNull(json).orEmpty()
+
+    /** Like [parse], but null when the response is not a release list at all. */
+    fun parseOrNull(json: String): List<AppRelease>? {
+        val raw = runCatching { adapter.fromJson(json) }.getOrNull() ?: return null
+        return raw.mapNotNull { item -> runCatching { release(item) }.getOrNull() }.sortedWith(newestFirst)
     }
 
     private fun release(item: Map<String, Any?>): AppRelease? {
