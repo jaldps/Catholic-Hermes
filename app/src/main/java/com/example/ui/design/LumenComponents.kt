@@ -27,6 +27,7 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -389,6 +390,7 @@ private fun AppHeaderFrame(
     eyebrowAction: (() -> Unit)? = null,
     eyebrowTag: String? = null,
     eyebrowActionLabel: String? = null,
+    titleContentMaxWidth: Dp? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     when (LocalHeaderPlacement.current) {
@@ -416,7 +418,8 @@ private fun AppHeaderFrame(
         // The logo marks a root reached without Back; the title rank follows `root` alone,
         // so a section root opened from Explore keeps `largeTitle`.
         Catholic1Banner(title, root, showLogo = root && LocalBackOverrides.current?.effective == null,
-            edgeToEdge, modifier, eyebrow, meta, metaIcon, titleTag, actions, eyebrowAction, eyebrowTag, eyebrowActionLabel)
+            edgeToEdge, modifier, eyebrow, meta, metaIcon, titleTag, actions, eyebrowAction, eyebrowTag, eyebrowActionLabel,
+            titleContentMaxWidth)
         return
     }
     val design = LocalAppDesign.current
@@ -599,7 +602,8 @@ private fun Catholic1Banner(
     actions: @Composable RowScope.() -> Unit,
     eyebrowAction: (() -> Unit)? = null,
     eyebrowTag: String? = null,
-    eyebrowActionLabel: String? = null
+    eyebrowActionLabel: String? = null,
+    titleContentMaxWidth: Dp? = null
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
@@ -697,7 +701,15 @@ private fun Catholic1Banner(
                 )
             }
         }
-        Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 2.dp, bottom = 12.dp)) {
+        Column(
+            Modifier.align(Alignment.CenterHorizontally)
+                .then(if (titleContentMaxWidth != null) {
+                    Modifier.widthIn(max = titleContentMaxWidth + design.spacing.gutter * 2)
+                } else Modifier)
+                .fillMaxWidth()
+                .padding(horizontal = design.spacing.gutter)
+                .padding(top = 2.dp, bottom = 12.dp)
+        ) {
             if (eyebrow != null) {
                 if (eyebrowAction != null) {
                     Row(Modifier.heightIn(min = 48.dp).semantics {
@@ -758,6 +770,8 @@ fun AppHeroHeader(
  * back with [AppBackHandler]. [actions] (bookmark, more) sit top-right.
  * With an [imageUrl], [assetPath] is the bundled fallback shown while it
  * loads. [imageHeight] is ignored: every header has the same art height.
+ * [titleContentMaxWidth] optionally centers the Catholic1 text block at the
+ * reader's measure, excluding the usual gutter; the banner stays full width.
  */
 @Composable
 fun AppDetailHeader(
@@ -775,12 +789,14 @@ fun AppDetailHeader(
     eyebrowAction: (() -> Unit)? = null,
     eyebrowTag: String? = null,
     eyebrowActionLabel: String? = null,
+    titleContentMaxWidth: Dp? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     val edgeToEdge = appScreenInsets().calculateTopPadding() > 0.dp
     AppHeaderFrame(title, root = root, edgeToEdge = edgeToEdge, modifier = modifier, assetPath = assetPath,
         imageUrl = imageUrl, eyebrow = eyebrow, meta = meta, metaIcon = metaIcon, titleTag = titleTag,
-        eyebrowAction = eyebrowAction, eyebrowTag = eyebrowTag, eyebrowActionLabel = eyebrowActionLabel, actions = actions)
+        eyebrowAction = eyebrowAction, eyebrowTag = eyebrowTag, eyebrowActionLabel = eyebrowActionLabel,
+        titleContentMaxWidth = titleContentMaxWidth, actions = actions)
 }
 
 /**
