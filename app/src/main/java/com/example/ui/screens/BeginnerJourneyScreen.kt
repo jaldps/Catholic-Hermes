@@ -286,7 +286,7 @@ fun BeginnerJourneyScreen(currentLanguage: AppLanguage, onOpenBible: () -> Unit,
                         trailingText = "${index + 1}",
                         selected = selected == index,
                         showsNavigationAffordance = false,
-                        onClick = { selected = index; store.advance(index) },
+                        onClick = { selected = index; store.advance(index); if (index == titles.lastIndex) store.complete() },
                         modifier = Modifier.testTag("journey_step_$index")
                     )
                 }
