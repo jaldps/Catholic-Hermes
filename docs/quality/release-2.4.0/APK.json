@@ -1,0 +1,23 @@
+{
+  "version_name": "2.4.0",
+  "version_code": 55,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "file": "Catholic1-2.4.0.apk",
+  "sha256": "1e7ed45ddab204670c563c7c1425366b1a9526a9ee56f01cd9a5374293306a68",
+  "bytes": 111523189,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1-2.3.1 (same package and key)",
+  "built_from": "CatholicGPT at the version commit 0f1032b",
+  "published_as": "GitHub Release v2.4.0 «Catholic1 2.4.0» only, built and signed by CI",
+  "changes": [
+    "Prayer lot complete (T-071b, Chaty): prayer and novena-day readers on the common reading bar with «Marcar», Night prayers (Compline, Examen, traditional) redesigned.",
+    "Bookmark fixes (T-076b, Codex): Bible reading bar on one row at 360 dp, titles in the current language, Undo/View notices, accessible toggle, empty-state action, backups tolerant of future versions.",
+    "Shared layer: Stop glyph when listening stops, compact bar keeps the title, short trailing marks stay on one line at large text; a tab tap leaves a reader opened from «Mis marcadores»."
+  ],
+  "tests": ["Build and screenshot renders only; independent critics approved T-071b and T-076b with minor follow-ups."],
+  "known_limitations": ["Not tested on a physical phone."],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}

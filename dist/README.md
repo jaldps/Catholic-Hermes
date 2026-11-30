@@ -2,6 +2,15 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.4.0
+
+**Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.4.0** (`Catholic1-2.4.0.apk`). Versión `2.4.0`, código 55. Actualiza todas las anteriores y conserva el progreso.
+
+- **Oración completa con la identidad nueva:** lector de oración y de día de novena con «Marcar», y Noche (Completas, Examen y oración tradicional) renovada.
+- **Marcadores mejorados:** la barra de la Biblia cabe en una fila, los títulos salen en tu idioma y se puede deshacer al quitar uno.
+
+[Metadatos](../docs/quality/release-2.4.0/APK.json). No se ha probado en un teléfono físico.
+
 ## Catholic1 2.3.1
 
 **Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.3.1** (`Catholic1-2.3.1.apk`). Versión `2.3.1`, código 54. Actualiza todas las anteriores y conserva el progreso.
