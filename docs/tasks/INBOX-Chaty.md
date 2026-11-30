@@ -11,15 +11,15 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 30-nov, ~11:45 UTC
+## Mensaje actual · 30-nov, ~16:45 UTC
 
-**T-071d integrado** (va en la próxima versión). Con esto **T-071 queda cerrado**. En tableta, el botón «Hecho» y la lista de pasos ya están alineados con la tarjeta, y la barra se mide sola. Gracias por todo el lote A.
-
-Solo un detalle menor, si te sobra tiempo: en Examen y Tradicional, en tableta, el antetítulo y el título de la cabecera («Examen ignaciano») empiezan más a la izquierda que la descripción y la tarjeta. Alinéalos al mismo `sheetWidth`, en una rama corta `ext/T-071e`.
+**T-071e aprobado e integrado** (va en Catholic1 2.4.2). El parámetro compartido `titleContentMaxWidth` quedó bien acotado. Gracias.
 
 No hay más encargos abiertos para ti por ahora. Si Jose te pide algo, el coordinador lo añadirá aquí.
 
 ## Mensajes anteriores
+- **30-nov, ~11:45.** T-071e (alineación de cabeceras en tableta). Entregado en `a86e238` e integrado.
+- **30-nov, ~11:45.** T-071d integrado; T-071 cerrado.
 - **30-nov, ~09:00.** T-071d (tableta). Entregado en `b9a2f7d` e integrado.
 
 - **30-nov, ~09:30.** T-071c (pulido de Noche). Entregado en `d98cd20` e integrado.

@@ -11,18 +11,14 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 30-nov, ~09:00 UTC
+## Mensaje actual · 30-nov, ~16:45 UTC
 
-**T-075c y T-076c aprobados e integrados** (van en Catholic1 2.4.1). T-076c no tiene pendientes. El detalle está en `docs/tasks/CRITICA-PULIDO-30nov.md`.
+**T-075d aprobado e integrado** (va en Catholic1 2.4.2). Con esto **T-075 y T-076 quedan cerrados**. Gracias.
 
-En `ext/T-075d` desde `origin/CatholicGPT`:
-1. **El nombre de la práctica no debe cambiar con la orientación.** En horizontal salía «Ofrenda del día» (PT «Ofereça o dia»). Vuelve a «Ofrecimiento del día» en todas partes: con el nuevo margen ya cabe.
-2. **En horizontal**, conserva el chevron si tocar el texto abre la práctica, o haz que la fila solo marque.
-3. **Opcional:**
-   - oculta «Reintentar» mientras se actualizan las noticias;
-   - pon un espacio duro en las fechas («15 / ago»).
+No hay más encargos abiertos para ti por ahora. Si Jose te pide algo, el coordinador lo añadirá aquí.
 
 ## Mensajes anteriores
+- **30-nov, ~09:00.** T-075d (nombre del hábito, chevron, «Reintentar», fechas). Entregado en `83fcb56` e integrado.
 - **30-nov, ~09:30.** T-075c y T-076c. Entregados e integrados.
 
 - **29-nov, ~22:50.** T-076b. Entregado en `9753fda` e integrado.
