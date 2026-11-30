@@ -178,7 +178,7 @@ fun MoreScreen(
     val beginnerEntry = MoreEntry(
         title = pick("Primeros pasos", "First steps", "Primeiros passos"),
         subtitle = pick("Una guía corta, a tu ritmo", "A short guide, at your pace", "Um guia curto, no seu ritmo"),
-        iconSlot = AppIconSlot.MORE,
+        iconSlot = AppIconSlot.BEGINNER,
         tag = "nav_beginner",
         onOpen = onOpenBeginner
     )
@@ -207,10 +207,12 @@ fun MoreScreen(
     val modeFallback = if (design.isDark) pick("Oscuro", "Dark", "Escuro") else pick("Claro", "Light", "Claro")
 
     if (appIsLandscapePhone()) {
+        val readMoreTags = setOf("nav_plans", "nav_scripture_study")
+        val readMore = leftovers.flatMap { it.entries }.filter { it.tag in readMoreTags }
         val groups = listOf(
-            pick("Estudio", "Study", "Estudo") to study,
-            pick("Vida interior", "Inner life", "Vida interior") to innerLife,
-            pick("Misa y comunidad", "Mass & community", "Missa e comunidade") to churchToday,
+            pick("Descubre", "Discover", "Descubra") to study,
+            pick("Leer más", "Read more", "Ler mais") to readMore,
+            pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você") to churchToday,
             pick("Ajustes", "Settings", "Ajustes") to (settings + information)
         ).filter { it.second.isNotEmpty() }.map { it.first to it.second } + leftovers.map { it.title to it.entries }
         val twoColumns = appWindowSize().width >= 891.dp

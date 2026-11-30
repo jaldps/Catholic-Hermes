@@ -179,6 +179,23 @@ fun AppSecondaryButton(
     destructive: Boolean = false
 ) = appKit().SecondaryButton(label, onClick, enabled, leadingIcon, modifier, destructive)
 
+/** Quiet tertiary text action: no outlined capsule, ink follows the current theme. */
+@Composable
+fun AppTextButton(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
+) {
+    val ink = com.example.ui.theme.LocalAppDesign.current.palette.textSecondary
+    androidx.compose.material3.TextButton(
+        onClick = onClick,
+        enabled = enabled,
+        colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = ink),
+        modifier = modifier
+    ) { androidx.compose.material3.Text(label) }
+}
+
 @Composable
 fun AppSearchField(
     value: String,

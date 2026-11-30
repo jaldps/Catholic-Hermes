@@ -146,11 +146,11 @@ fun ConfessionScreen(
                         "Apenas o perfil é lembrado. Sua lista e suas notas são apagadas ao sair ou reiniciar esta tela; não são salvas nem incluídas em backups."),
                     style = styles.body, color = p.textSecondary)
                 Spacer(Modifier.height(8.dp))
-                androidx.compose.material3.TextButton(
+                AppTextButton(
+                    label = tr("Entendido", "Got it", "Entendi"),
                     onClick = { privacyAcknowledged = true },
-                    colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = p.textSecondary),
                     modifier = Modifier.offset(x = (-8).dp).testTag("confession_privacy_ok")
-                ) { Text(tr("Entendido", "Got it", "Entendi")) }
+                )
             }
         }
         if (loading) item("loading") { AppBanner(tr("Cargando…", "Loading…", "Carregando…")) }
@@ -192,9 +192,8 @@ fun ConfessionScreen(
                     tr("Marca las preguntas que quieras recordar en Prepararme.", "Mark questions you want to remember in Prepare.", "Marque as perguntas que deseja lembrar em Preparar-me."), modifier = Modifier.testTag("confession_empty_list")) }
                 items(selected, key = { "private_${it.id}" }) { question ->
                     Column { AppListGroup { AppCheckRow(question.text.get(language), true, { draft.toggle(question.id) },
-                        subtitle = "${question.profile.get(language)} · ${basis(question.basis)}", tag = "confession_review_item_${question.id}",
-                        checkTag = "confession_remove_${question.id}", showDivider = false,
-                        modifier = Modifier.testTag("confession_selected_${question.id}")) } }
+                        subtitle = "${question.profile.get(language)} · ${basis(question.basis)}", tag = "confession_selected_${question.id}",
+                        checkTag = "confession_remove_${question.id}", showDivider = false) } }
                 }
                 item("notes") { Column(gutter) { AppNotesField(draft.notes, { draft.notes = it },
                     tr("Notas personales (opcionales)", "Personal notes (optional)", "Notas pessoais (opcionais)"), Modifier.testTag("confession_notes")) } }

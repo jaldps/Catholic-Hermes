@@ -137,7 +137,7 @@ class ConfessionInteractionTest {
             MainApp(repository,database.dao(),narrator,store,prefs,initialDestination=AppDestination.SPIRITUAL_LIFE)
         }}}
         compose.onNodeWithTag("spiritual_confession_entry").performScrollTo().performClick()
-        waitForContent();tab("El sacramento")
+        waitForContent();tab("Sacramento")
         compose.onNodeWithTag("confession_guide").assertExists()
         compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_prayer_source_senor_mio_jesucristo"))
         compose.onNodeWithTag("confession_prayer_source_senor_mio_jesucristo").assertTextContains("Arquidiócesis de Monterrey",substring=true)

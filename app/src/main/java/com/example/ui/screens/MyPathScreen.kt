@@ -234,7 +234,7 @@ fun MyPathHub(
                         val pct = if (now.total == 0) 0 else now.prayed * 100 / now.total
                         AppListRow(
                             title = now.novena.title.get(language),
-                            subtitle = tr("Novena · día ${now.nextDay} de ${now.total} · $pct %", "Novena · day ${now.nextDay} of ${now.total} · $pct%", "Novena · dia ${now.nextDay} de ${now.total} · $pct %"),
+                            subtitle = tr("Novena · día ${now.nextDay} de ${now.total}", "Novena · day ${now.nextDay} of ${now.total}", "Novena · dia ${now.nextDay} de ${now.total}"),
                             leadingIcon = AppIcons.pair(AppIconSlot.ROSARY).first,
                             onClick = { onOpenNovena(now.novena.id) },
                             modifier = Modifier.testTag("my_path_today_novena_${now.novena.id}")

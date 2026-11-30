@@ -39,9 +39,7 @@ import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.NightsStay
 import androidx.compose.material.icons.outlined.NotificationsNone
 import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Route
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material.icons.outlined.Place
 import androidx.compose.material.icons.outlined.Spa
 import androidx.compose.material.icons.outlined.StarOutline
@@ -418,6 +416,7 @@ fun HomeScreen(
         }
         // The liturgical day once: season card opens the calendar, liturgy row opens the Missal.
         item {
+            AppSectionHeader(title = strings("Hoy en la Iglesia", "Today in the Church", "Hoje na Igreja"), modifier = Modifier.testTag("home_church_today_heading"))
             val seasonName = liturgicalDay.seasonName.get(currentLanguage)
             val celebration = liturgicalDay.celebrationTitle.get(currentLanguage).trim()
             val rankText = liturgicalDay.rank.get(currentLanguage).trim()
@@ -425,7 +424,8 @@ fun HomeScreen(
                 rankText.equals("Féria", true) || rankText.equals("Domingo", true) || rankText.equals("Sunday", true)
             val weekLabel = liturgicalWeek(celebration, currentLanguage)
             val rule = liturgicalDay.fastingRule?.get(currentLanguage)?.trim().takeIf { !it.isNullOrBlank() }
-            val core = if (ferial && weekLabel != null) weekLabel else celebration
+            val core = (if (ferial && weekLabel != null) weekLabel else celebration)
+                .substringBefore(" · Domingo:").trim()
             val detail = listOfNotNull(core.takeIf { it.isNotBlank() }, rule).joinToString(" · ").ifBlank { seasonName }
             AppSeasonCard(
                 season = seasonName,
@@ -439,8 +439,8 @@ fun HomeScreen(
             AppListGroup(Modifier.padding(horizontal = gutter).testTag("daily_mass_card")) {
                 AppListRow(
                     title = strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"),
-                    subtitle = gospelRef,
-                    leadingIcon = AppIcons.pair(AppIconSlot.BIBLE).first,
+                    subtitle = gospelRef.takeIf { it.isNotBlank() },
+                    leadingIcon = AppIcons.pair(AppIconSlot.MASS).first,
                     onClick = onNavigateToMissal
                 )
             }
@@ -846,14 +846,14 @@ private fun FidelityCard(
         AppListRow(
             title = strings("Abrir Mi camino", "Open My path", "Abrir Meu caminho"),
             subtitle = strings("Hábitos, diario", "Habits, journal", "Hábitos, diário"),
-            leadingIcon = Icons.Outlined.Route,
+            leadingIcon = AppIcons.pair(AppIconSlot.PATH).first,
             onClick = onOpenHabits,
             modifier = Modifier.testTag("home_fidelity_open_habits")
         )
         AppListRow(
             title = if (largeLabels) strings("Caídas y victorias", "Falls and victories", "Quedas e vitórias") else strings("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
             subtitle = if (largeLabels) strings("Ayuda y oración", "Help and prayer", "Ajuda e oração") else strings("Registra una caída o una victoria", "Record a fall or a victory", "Registre uma queda ou uma vitória"),
-            leadingIcon = Icons.Outlined.Shield,
+            leadingIcon = AppIcons.pair(AppIconSlot.TEMPTATIONS).first,
             onClick = onOpenTemptations,
             modifier = Modifier.testTag("home_open_temptations")
         )
