@@ -20,6 +20,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -943,6 +944,8 @@ fun AppReadingBar(
     listening: Boolean = false,
     listenLabel: String = "",
     pauseLabel: String = "",
+    /** True when tapping while listening stops the narration (shows Stop, not Pause). */
+    listeningStops: Boolean = false,
     listenTag: String? = null,
     start: (@Composable RowScope.() -> Unit)? = null,
     center: (@Composable RowScope.() -> Unit)? = null,
@@ -984,7 +987,7 @@ fun AppReadingBar(
                     ) {
                         Box(Modifier.size(44.dp).background(p.action, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
                             androidx.compose.material3.Icon(
-                                if (listening) androidx.compose.material.icons.Icons.Filled.Pause else androidx.compose.material.icons.Icons.Filled.PlayArrow,
+                                if (listening) (if (listeningStops) androidx.compose.material.icons.Icons.Filled.Stop else androidx.compose.material.icons.Icons.Filled.Pause) else androidx.compose.material.icons.Icons.Filled.PlayArrow,
                                 null, tint = p.onAction, modifier = Modifier.size(24.dp)
                             )
                         }

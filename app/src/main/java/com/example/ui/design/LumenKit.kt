@@ -970,7 +970,7 @@ object LumenKit : AppKit {
                     Spacer(Modifier.width(14.dp))
                 }
                 // Large text: a trailing value would leave the title a sliver of width, so it joins the second line.
-                val stacked = appLargeText() && !trailingText.isNullOrBlank()
+                val stacked = appLargeText() && !trailingText.isNullOrBlank() && trailingText.length > 2 // a ✓ or a count never stacks
                 Column(Modifier.weight(1f)) {
                     // Catholic1 (CATHOLIC1.md §5.3): SemiBold 17 title over a 15 subtitle, a clear two-step hierarchy.
                     Text(title, style = if (design.isCatholic1) styles.headline else styles.body, color = if (selected) scheme.primary else p.textPrimary)
@@ -1323,14 +1323,24 @@ private fun Catholic1CompactTitle(title: String, modifier: Modifier) {
     val symbol = rememberAssetBitmap(if (night) "brand/logo_symbol_light.png" else "brand/logo_symbol.png", 96)
     // Navy logotype with its gold "1" by day; the light one on the night canvas. No tint.
     val wordmark = rememberAssetBitmap(if (night) "brand/logo_wordmark_light.png" else "brand/logo_wordmark_navy.png", 240)
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+    val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    androidx.compose.foundation.layout.BoxWithConstraints(modifier) {
+        // The title has priority: when it would not fit beside the full lockup, the
+        // logotype steps back and only the symbol stays (critic, T-071 round 3).
+        val titleWidth = remember(title, styles.headline, density) {
+            with(density) { measurer.measure(title, styles.headline).size.width.toDp() }
+        }
+        val fullLockup = 24.dp + 4.dp + 56.dp + 14.dp
+        val showWordmark = titleWidth + fullLockup <= maxWidth
+    Row(verticalAlignment = Alignment.CenterVertically) {
         Row(Modifier.clearAndSetSemantics {}, verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(4.dp)) {
             if (symbol != null) androidx.compose.foundation.Image(symbol, null, Modifier.size(24.dp))
-            if (wordmark != null) androidx.compose.foundation.Image(wordmark, null,
+            if (wordmark != null && showWordmark) androidx.compose.foundation.Image(wordmark, null,
                 Modifier.height(12.dp).width(56.dp), contentScale = androidx.compose.ui.layout.ContentScale.Fit)
         }
-        Spacer(Modifier.width(14.dp))
+        Spacer(Modifier.width(if (showWordmark) 14.dp else 10.dp))
         Text(
             text = title,
             style = styles.headline,
@@ -1339,5 +1349,6 @@ private fun Catholic1CompactTitle(title: String, modifier: Modifier) {
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.testTag("app_bar_title")
         )
+    }
     }
 }
