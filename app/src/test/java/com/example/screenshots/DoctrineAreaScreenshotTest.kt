@@ -7,13 +7,6 @@ import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoStories
-import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.MoreHoriz
-import androidx.compose.material.icons.outlined.Shield
-import androidx.compose.material.icons.outlined.Spa
-import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -31,6 +24,8 @@ import com.example.data.models.AppLanguage
 import com.example.data.news.NewsResult
 import com.example.data.news.VaticanNewsItem
 import com.example.data.repository.CatholicDataRepository
+import com.example.ui.AppDestination
+import com.example.ui.design.AppIcons
 import com.example.ui.design.AppNavItem
 import com.example.ui.design.AppScaffold
 import com.example.ui.design.LocalScreenFrame
@@ -142,22 +137,18 @@ class DoctrineAreaScreenshotTest {
         val repository = CatholicDataRepository(context).apply { setLanguage(language) }
         val wanted = states.filter { only == null || it.name in only!! }
         var current by mutableStateOf<State?>(null)
-        val nav = listOf(
-            AppNavItem("Inicio", Icons.Outlined.Home, tag = "nav_home"),
-            AppNavItem("Biblia", Icons.Outlined.AutoStories, tag = "nav_bible"),
-            AppNavItem("Rosario", Icons.Outlined.Spa, tag = "nav_rosary"),
-            AppNavItem("Oraciones", Icons.Outlined.WbSunny, tag = "nav_prayers"),
-            AppNavItem("Hábitos", Icons.Outlined.Shield, tag = "nav_habits"),
-            AppNavItem("Más", Icons.Outlined.MoreHoriz, tag = "nav_more")
-        )
         try {
             compose.setContent {
                 val state = current ?: return@setContent
                 SanctaFidesTheme(darkModeSetting = if (dark) "DARK" else "LIGHT") {
+                    val nav = AppDestination.tabs.map { destination ->
+                        val (outline, solid) = AppIcons.pair(destination.iconSlot)
+                        AppNavItem(destination.tabLabel(language), outline, solid, destination.tag, destination.compactTabLabel(language))
+                    }
                     CompositionLocalProvider(LocalInspectionMode provides true) {
                         key(state) {
                             val newsRequests = remember { AtomicInteger() }
-                            AppScaffold(title = "Estudio", navItems = nav, selectedNavIndex = 5, onNavSelected = {}, onBack = {}) { inner ->
+                            AppScaffold(title = "Estudio", navItems = nav, selectedNavIndex = AppDestination.tabs.indexOf(AppDestination.MORE), onNavSelected = {}, onBack = {}) { inner ->
                                 val frame = remember { ScreenFrame() }
                                 if (frame.insets != inner) frame.insets = inner
                                 CompositionLocalProvider(LocalScreenFrame provides frame) {
