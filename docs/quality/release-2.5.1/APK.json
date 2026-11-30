@@ -1,0 +1,28 @@
+{
+  "version_name": "2.5.1",
+  "version_code": 59,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "file": "Catholic1-2.5.1.apk",
+  "sha256": "307c6d8f897bf96c573f0c5d8345beebb1133ac19dcd2e8847611dd9e30d7387",
+  "bytes": 111588789,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1-2.5.0 (same package and key); from 2.5.0 it can be installed from Explore › Settings › Updates",
+  "built_from": "CatholicGPT at the version commit 1bd3dde",
+  "published_as": "GitHub Release v2.5.1 «Catholic1 2.5.1» only, built and signed by CI",
+  "changes": [
+    "Home: «Mis prácticas» first, larger counter with encouragement; tapping it opens Habits.",
+    "Habits: the temptations card moves out (it lives in Mi camino › Temptations and victories).",
+    "Record victory: the kind is chosen from a dropdown.",
+    "Compact bar on scroll: logo at the start, title centred."
+  ],
+  "tests": [
+    "Build; captures ES day/night and 150 % text; independent critic approved."
+  ],
+  "known_limitations": [
+    "Not tested on a physical phone; first release that can be installed through the in-app updater."
+  ],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}

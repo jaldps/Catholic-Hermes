@@ -2,6 +2,17 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.1
+
+**Solo en Releases:** **Catholic1 2.5.1** (`Catholic1-2.5.1.apk`), versión `2.5.1`, código 59. **Con la 2.5.0 instalada, se instala desde Explorar → Ajustes → Actualizaciones.**
+
+- Inicio: «Mis prácticas» arriba del todo, con un contador más grande; al tocarlo se abre Hábitos.
+- Hábitos: sin la tarjeta de tentaciones, que vive en Mi camino.
+- «Registrar victoria»: el tipo se elige en un desplegable.
+- Barra al desplazar: el título va centrado.
+
+[Metadatos](../docs/quality/release-2.5.1/APK.json). No se ha probado en un teléfono físico.
+
 ## Catholic1 2.5.0
 
 **Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.5.0** (`Catholic1-2.5.0.apk`). Versión `2.5.0`, código 58. Actualiza todas las anteriores y conserva el progreso.

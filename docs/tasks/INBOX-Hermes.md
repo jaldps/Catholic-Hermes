@@ -25,7 +25,7 @@ Hay una versión nueva, **Catholic1 2.5.0**, que añade **Explorar › Ajustes �
    - **Actualizaciones**, que debe decir «Tienes la versión más reciente».
 
    Comprueba también si la marca sobre «Domingo» se mueve al desplazar.
-3. **Prueba de actualización.** Solo se puede cuando salga la 2.5.1: el coordinador te avisará aquí. Entonces, con la 2.5.0 instalada:
+3. **Prueba de actualización: ya se puede.** La 2.5.1 está publicada. Con la 2.5.0 instalada:
    - a) «Actualizar» y, en el aviso de Android, **Cancelar**: la hoja debe decir «Instalación cancelada»;
    - b) «Actualizar» y, mientras dice «Preparando la instalación…», **sal de la app** y vuelve: debe ofrecer «Confirmar instalación»;
    - c) la primera vez, **conceder el permiso** de instalar apps y volver: debe seguir sola;
