@@ -423,9 +423,11 @@ fun HomeScreen(
             val ferial = rankText.equals("Feria", true) || rankText.equals("Weekday", true) ||
                 rankText.equals("Féria", true) || rankText.equals("Domingo", true) || rankText.equals("Sunday", true)
             val weekLabel = liturgicalWeek(celebration, currentLanguage)
-            val rule = liturgicalDay.fastingRule?.get(currentLanguage)?.trim().takeIf { !it.isNullOrBlank() }
-            val core = (if (ferial && weekLabel != null) weekLabel else celebration)
-                .substringBefore(" · Domingo:").trim()
+            // Only fasting and abstinence rules join the line; the Sunday note ("day of the
+            // Eucharist") would repeat the Sunday's own name (critic, T-072 round 5).
+            val rule = liturgicalDay.fastingRule?.get(currentLanguage)?.trim()
+                ?.takeIf { it.isNotBlank() && liturgicalDay.isFastOrAbstinence }
+            val core = (if (ferial && weekLabel != null) weekLabel else celebration).trim()
             val detail = listOfNotNull(core.takeIf { it.isNotBlank() }, rule).joinToString(" · ").ifBlank { seasonName }
             AppSeasonCard(
                 season = seasonName,
@@ -436,7 +438,7 @@ fun HomeScreen(
                 modifier = Modifier.padding(horizontal = gutter)
             )
             Spacer(Modifier.height(8.dp))
-            AppListGroup(Modifier.padding(horizontal = gutter).testTag("daily_mass_card")) {
+            AppListGroup(Modifier.testTag("daily_mass_card")) {
                 AppListRow(
                     title = strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"),
                     subtitle = gospelRef.takeIf { it.isNotBlank() },

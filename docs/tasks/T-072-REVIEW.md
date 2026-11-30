@@ -268,3 +268,29 @@ Capturas nuevas al 60 % y REPORT actualizado. El crítico revisa otra vez **solo
    Si no tienes el teléfono, usa el arnés.
 
 **Glifo sobre «Domingo»** (captura del dueño): en el código no hay nada que dibuje sobre ese texto, y los datos y las fuentes están limpios. Al hacer la captura C8, comprueba si la marca se mueve con el texto al desplazar. Si no se mueve, no es de la app.
+
+---
+
+# Revisión 5 (crítico, 30-nov · `ext/T-072b` @ `8890fbb`)
+
+**APROBADO CON CAMBIOS. INTEGRADO en `CatholicGPT`** (Catholic1 2.3.1). Las capturas C8 las sacó el coordinador con el arnés: Inicio, Mi camino, Explorar y Búsqueda, de Día y de Noche.
+
+- **C1, C3, C5, C6 y C7: resueltos.** C2, las ranuras, también; el REPORT dice que se retiraron los imports muertos, pero no es cierto (ver abajo).
+- **Lo corrigió el coordinador al integrar:**
+  - **C4a:** en Inicio, la regla dominical («Domingo: día de la Eucaristía») ya no se une al nombre del domingo. Solo se añaden reglas de ayuno o abstinencia. Ahora dice «Domingo I de Adviento».
+  - **C4b:** «Liturgia del día» y la fila «Primeros pasos» de Explorar tenían doble margen (el grupo ya aplica el margen lateral). Se quitó el margen extra.
+
+**Para Hermes (no urgente):**
+- Imports muertos que siguen:
+  - 12 iconos y `heading` en `MoreScreen`;
+  - 4 en `SearchScreen`;
+  - 8 en `HomeScreen`;
+  - en `MyPathScreen`: `clickable`, `heading`, `AppProgressRing`, `LocalAppTextStyles` y `AppCard` duplicado.
+- Corrige el REPORT.
+- `TabletLayoutTest`: vuelve a poner `saints_screen.assertDoesNotExist()` antes del atrás.
+- **C5:** marcar también como completado al tocar el chip del último paso.
+- **C8 en el teléfono**, cuando se reconecte:
+  - la ficha de santo (N5);
+  - Confesión › diálogo;
+  - Búsqueda con resultados;
+  - si la marca sobre «Domingo» se mueve con el texto.

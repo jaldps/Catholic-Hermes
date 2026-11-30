@@ -291,7 +291,7 @@ fun MoreScreen(
         }
 
         if (showBeginner) item(key = "more_beginner") {
-            Box(Modifier.padding(horizontal = design.spacing.gutter).testTag("explore_start_here")) {
+            Box(Modifier.testTag("explore_start_here")) {
                 AppListGroup {
                     AppListRow(
                         title = beginnerEntry.title,
