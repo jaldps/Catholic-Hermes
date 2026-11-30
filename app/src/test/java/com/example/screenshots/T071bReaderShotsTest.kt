@@ -57,7 +57,7 @@ class T071bReaderShotsTest {
         }
         val office = androidx.compose.runtime.mutableIntStateOf(0)
         val folder = when (screen) {
-            "t071prayer" -> "lector-oracion"
+            "t071prayer" -> "revision-3/lector-oracion"
             "t071novena", "t071novena266" -> "revision-3/dia-novena"
             else -> "noche"
         }
@@ -106,9 +106,13 @@ class T071bReaderShotsTest {
                     // Christ the King day 1: hero, day strip, reading sheet, completion, art.
                     compose.onNodeWithTag("novena_day_reader").performScrollToIndex(3)
                     compose.onNodeWithTag("complete_novena_day_button").assertIsDisplayed()
+                    Thread.sleep(2500) // Bundled art is decoded on the asset dispatcher.
+                    compose.waitForIdle()
                     shot("final")
                     compose.onNodeWithTag("complete_novena_day_button").performClick()
                     compose.waitUntil(20_000) { compose.onAllNodesWithText("Deshacer día").fetchSemanticsNodes().isNotEmpty() }
+                    compose.onNodeWithTag("novena_day_reader").performScrollToIndex(4)
+                    compose.waitForIdle()
                     shot("rezado")
                 }
                 "t071novena266" -> {
