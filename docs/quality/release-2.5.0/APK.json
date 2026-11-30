@@ -1,0 +1,21 @@
+{
+  "version_name": "2.5.0",
+  "version_code": 58,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "file": "Catholic1-2.5.0.apk",
+  "sha256": "6e5f01dc4dcacc1b28482d11b16adefde57438cfed1ae0aa4a097445ce93b990",
+  "bytes": 111588789,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1-2.4.2 (same package and key)",
+  "built_from": "CatholicGPT at the version commit f9107ab",
+  "published_as": "GitHub Release v2.5.0 «Catholic1 2.5.0» only, built and signed by CI",
+  "changes": [
+    "Explore › Settings › Updates: checks GitHub Releases (on opening and, by default, once a day), downloads the APK, verifies size, SHA-256, package, version and signer, and installs it in place with Android's confirmation; a browser APK download is always offered as a fallback. Preview package only; adds REQUEST_INSTALL_PACKAGES to debug/preview builds."
+  ],
+  "tests": ["Build; AppReleaseParserTest 5/5; AppUpdateSheetShotTest 2/2 (captures only); independent critic approved after three rounds."],
+  "known_limitations": ["Not tested on a physical phone. This version must be installed by hand; later versions can be installed from the app."],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}

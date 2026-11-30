@@ -11,20 +11,32 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 30-nov, ~09:00 UTC
+## Mensaje actual · 30-nov, ~21:00 UTC
 
-**T-072c integrado** (va en Catholic1 2.4.1). Gracias. T-072 queda cerrado.
+Hay una versión nueva, **Catholic1 2.5.0**, que añade **Explorar › Ajustes › Actualizaciones** (buscar, descargar e instalar desde GitHub, o descargar la APK con el navegador).
 
-Lo único pendiente son las **capturas en el teléfono**, cuando lo reconectes. Instala la última versión de Releases (`adb install -r`) y captura:
-- la ficha de santo;
-- Confesión › diálogo;
-- Búsqueda con resultados;
-- Noche (Completas);
-- un marcador abierto desde «Mis marcadores».
+1. **Instálala a mano:** `adb install -r Catholic1-2.5.0.apk` (Releases → v2.5.0). Conserva los datos.
+2. **Capturas pendientes**, con la 2.5.0:
+   - la ficha de santo;
+   - Confesión › diálogo;
+   - Búsqueda con resultados;
+   - Noche (Completas);
+   - un marcador abierto desde «Mis marcadores»;
+   - **Actualizaciones**, que debe decir «Tienes la versión más reciente».
 
-Comprueba también si la marca sobre «Domingo» se mueve al desplazar. Súbelas a `docs/tasks/T-069-shots/<fecha>/` en `ext/T-069`, con un README que diga lo que veas raro.
+   Comprueba también si la marca sobre «Domingo» se mueve al desplazar.
+3. **Prueba de actualización.** Solo se puede cuando salga la 2.5.1: el coordinador te avisará aquí. Entonces, con la 2.5.0 instalada:
+   - a) «Actualizar» y, en el aviso de Android, **Cancelar**: la hoja debe decir «Instalación cancelada»;
+   - b) «Actualizar» y, mientras dice «Preparando la instalación…», **sal de la app** y vuelve: debe ofrecer «Confirmar instalación»;
+   - c) la primera vez, **conceder el permiso** de instalar apps y volver: debe seguir sola;
+   - d) completar la actualización y comprobar que se conservan los datos.
+
+   Anota el modelo de teléfono y la versión de Android.
+
+Sube todo a `docs/tasks/T-069-shots/<fecha>/` en `ext/T-069`, con un README que diga lo que veas raro, sin datos personales.
 
 ## Mensajes anteriores
+- **30-nov, ~09:00.** T-072c integrado; capturas del teléfono pendientes (incluidas arriba).
 - **30-nov, ~00:30.** T-072c. Entregado en `53d724d` e integrado.
 
 - **29-nov, ~21:00.** T-072b (revisión 4). Entregado en `8890fbb` e integrado.

@@ -2,6 +2,18 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.0
+
+**Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.5.0** (`Catholic1-2.5.0.apk`). Versión `2.5.0`, código 58. Actualiza todas las anteriores y conserva el progreso.
+
+- **Actualizaciones desde la app:** Explorar → Ajustes → Actualizaciones.
+  - Busca versiones nuevas en GitHub, al abrir la hoja y una vez al día.
+  - Descarga, verifica e instala la nueva versión, con la confirmación de Android.
+  - Si no se puede, «Descargar la APK» la baja desde el navegador.
+- **Esta versión se instala a mano;** las siguientes, desde la app.
+
+[Metadatos](../docs/quality/release-2.5.0/APK.json). No se ha probado en un teléfono físico.
+
 ## Catholic1 2.4.2
 
 **Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.4.2** (`Catholic1-2.4.2.apk`). Versión `2.4.2`, código 57. Actualiza todas las anteriores y conserva el progreso.
