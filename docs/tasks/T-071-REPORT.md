@@ -98,6 +98,13 @@ Base del crítico: a472385b. Se leyó T-071-REVIEW y T-071-CRITICA-1 y se incorp
 - 24 PNG inspeccionados al 60 % en `docs/tasks/T-071-shots/revision-3/`: lector-oracion (8: Padre Nuestro y Texto), dia-novena (16: entrada, final, rezado de Cristo Rey y Chiquinquirá 266, ambos temas y escalas). Chiquinquirá usa viewport alto 411×1800 dp; tema alineado a izquierda, meditación por párrafos e intención visibles. El botón Completar día es de contorno y su pulsación real en el fixture muestra Día 1 rezado y Deshacer día. Compartir, Escuchar, Aa y Marcar visibles sin dock. La tarjeta artística 16:9 muestra el respaldo local en ambos temas al 130 %; al 100 % queda vacía intermitentemente en Robolectric pese a esperar la decodificación. Se conservan esas capturas como evidencia del final y estado rezado, no como prueba de carga de arte. No se atribuye el fallo al teléfono sin verificar. El check de tipografía predeterminada aún salta de línea al 130 %.
 - No se ejecutó RetainedNavigationTest por separado ni suite general. El fixture de oración comprueba ausencia del dock; no se probó la persistencia del marcador, TalkBack, audio ni teléfono. Los cambios en Rosario de 48 dp y separación se compilaron, sin nueva captura estrecha en esta revisión.
 
+## 6 · Noche (Completas, Examen y oración tradicional)
+
+- Vertical: banner de detalle común, título fuera de la imagen, hojas AppCard opacas con selección de texto, estilo reading, medida compartida calculada una vez por lector. En Completas se mantienen las partes, el aviso de selección devocional abreviada, el latín optativo y la antífona mariana seleccionable; números de versículo en accent, rúbricas V/R en accent y negrita.
+- AppReadingBar fija con Escuchar/Detener real y Texto (Aa), sin dock. Los lectores guiados conservan Anterior/Siguiente, selección de paso, progreso, completar/deshacer y las etiquetas de transporte; al cambiar de paso en vertical se detiene la narración anterior. Selección de paso y latín activo en brand; completar en contorno. Un solo relleno dorado, Escuchar. La acción secundaria de audio de la antífona permanece.
+- No se añade un marcador simulado: T-076 define referencias para Biblia, Catecismo, oración individual y día de novena, pero no para las oficinas de Noche. El hueco third permanece disponible. No se modifica data ni se crea un tipo de referencia nuevo.
+- Sin rediseñar horizontal ni cambiar textos, recursos, persistencia o capa compartida. :app:assembleDebug correcto (7m 43s, 39 tareas: 5 ejecutadas y 34 actualizadas, salida 0). Capturas de Noche pendientes.
+
 ## Pendientes de entrega
 
-- Revisión 3: compilada, capturada e inspeccionada; pendiente de revisión independiente del coordinador. Noche pendiente; borrador revisado separado del árbol de trabajo.
+- Revisión 3: publicada en 03b2f924; pendiente de revisión independiente del coordinador. Noche compilada, pendiente de capturas, inspección y entrega.

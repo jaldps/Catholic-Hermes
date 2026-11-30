@@ -1488,6 +1488,7 @@ internal fun PrayerNumberedStep(
     modifier: Modifier = Modifier,
     done: Boolean = false,
     current: Boolean = false,
+    quietSelection: Boolean = false,
     onClick: (() -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
@@ -1505,13 +1506,15 @@ internal fun PrayerNumberedStep(
         Box(
             when {
                 done -> circle.background(p.success, CircleShape)
-                current -> circle.background(p.action, CircleShape)
+                current -> circle.background(if (quietSelection) p.brand else p.action, CircleShape)
                 else -> circle.lumenGlass(CircleShape, lifted = false)
             },
             contentAlignment = Alignment.Center
         ) {
             if (done) Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(18.dp))
-            else Text("$number", style = styles.subhead, color = if (current) p.onAction else p.textPrimary)
+            else Text("$number", style = styles.subhead, color = if (current) {
+                if (quietSelection) p.onBrand else p.onAction
+            } else p.textPrimary)
         }
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f).padding(top = 6.dp)) {
