@@ -1172,7 +1172,7 @@ fun MainApp(
                                 ),
                                 MoreEntry(
                                     title = when (currentLanguage) { AppLanguage.ES -> "Actualizaciones"; AppLanguage.EN -> "Updates"; AppLanguage.PT -> "Atualizações" },
-                                    value = updateAvailable?.let { v -> when (currentLanguage) { AppLanguage.ES -> "Nueva: $v"; AppLanguage.EN -> "New: $v"; AppLanguage.PT -> "Nova: $v" } },
+                                    value = updateAvailable?.let { v -> when (currentLanguage) { AppLanguage.ES -> "$v disponible"; AppLanguage.EN -> "$v available"; AppLanguage.PT -> "$v disponível" } },
                                     iconSlot = AppIconSlot.MORE, tag = "app_update_entry",
                                     onOpen = { showAppUpdate = true }, icon = Icons.Outlined.SystemUpdate
                                 ).takeIf { updateSupported },
