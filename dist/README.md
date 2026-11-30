@@ -2,6 +2,15 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.3.1
+
+**Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.3.1** (`Catholic1-2.3.1.apk`). Versión `2.3.1`, código 54. Actualiza todas las anteriores y conserva el progreso.
+
+- **Inicio:** «Hoy en la Iglesia» con el tiempo litúrgico y la fila «Liturgia del día». «Comienza aquí» se queda hasta completar el recorrido.
+- Iconos coherentes, Explorar ordenado también en horizontal y fichas sin imagen repetida.
+
+[Metadatos](../docs/quality/release-2.3.1/APK.json). No se ha probado en un teléfono físico.
+
 ## Catholic1 2.3.0
 
 **Solo en Releases:** columna derecha del repositorio → Releases → **Catholic1 2.3.0** (`Catholic1-2.3.0.apk`). Versión `2.3.0`, código 53. Actualiza todas las anteriores y conserva el progreso.

@@ -1,0 +1,22 @@
+{
+  "version_name": "2.3.1",
+  "version_code": 54,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "file": "Catholic1-2.3.1.apk",
+  "sha256": "3a32841418c2dbcfb66a97edd09b1fe16ca2738ee6c5ce86a9fe4b2acec03f1e",
+  "bytes": 111457649,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1-2.3.0 (same package and key)",
+  "built_from": "CatholicGPT at the version commit 581eaf4",
+  "published_as": "GitHub Release v2.3.1 «Catholic1 2.3.1» only, built and signed by CI",
+  "changes": [
+    "Home, My path, Explore, Confession and pages polished (T-072b, Hermes): «Hoy en la Iglesia» with the chalice Liturgy row, «Comienza aquí» stays until the journey is completed, icon slots, Explore order in landscape, no doubled content image.",
+    "Home season card shows «Domingo I de Adviento» without repeating the Sunday note; aligned margins."
+  ],
+  "tests": ["Build and screenshot renders only; independent critic approved T-072b."],
+  "known_limitations": ["Not tested on a physical phone.", "On 360 dp phones the Bible reading bar may wrap to two rows until T-076b."],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}
