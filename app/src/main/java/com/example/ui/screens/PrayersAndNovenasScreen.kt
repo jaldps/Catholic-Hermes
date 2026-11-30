@@ -77,6 +77,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
@@ -2943,7 +2944,8 @@ private fun NovenaDayView(
                 AppRemoteImage(
                     imageUrl = novena.imageUrl,
                     fallbackAssetPath = rememberFirstAsset(novenaFallbackArt(novena), ArtLily),
-                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(design.shapes.card)
+                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(design.shapes.card),
+                    alignment = BiasAlignment(0f, -0.4f)
                 )
             }
             }

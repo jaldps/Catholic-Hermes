@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.room.Room
@@ -41,9 +42,11 @@ import java.io.File
 class T071bReaderShotsTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private fun capture(dark: Boolean) {
-        val screen = System.getProperty("shots.only") ?: return
-        if (screen !in setOf("t071prayer", "t071novena", "t071night", "t071novena266")) return
+    private fun capture(dark: Boolean, variant: String? = null) {
+        val requested = System.getProperty("shots.only") ?: return
+        if (variant != null && requested != "t071revision4") return
+        val screen = if (requested == "t071revision4") variant ?: "t071night4" else requested
+        if (screen !in setOf("t071prayer", "t071novena", "t071night", "t071novena266", "t071night4", "t071night4tablet", "t071night4compact", "t071novena4")) return
         val scale = System.getProperty("shots.scale")?.toFloatOrNull() ?: 1f
         val lang = AppLanguage.ES
         val context = ApplicationProvider.getApplicationContext<Application>()
@@ -55,18 +58,23 @@ class T071bReaderShotsTest {
             store.setLanguage(lang)
             store.setFontSizeScale(scale)
         }
-        val office = androidx.compose.runtime.mutableIntStateOf(0)
+        val office = androidx.compose.runtime.mutableIntStateOf(if (screen == "t071night4compact") 1 else 0)
         val folder = when (screen) {
             "t071prayer" -> "revision-3/lector-oracion"
             "t071novena", "t071novena266" -> "revision-3/dia-novena"
+            "t071night4" -> "revision-4/noche"
+            "t071night4tablet" -> "revision-4/tableta"
+            "t071night4compact" -> "revision-4/estrecho"
+            "t071novena4" -> "revision-4/dia-novena"
             else -> "noche"
         }
         val suffix = "${if (dark) "noche" else "dia"}_${(scale * 100).toInt()}"
-        val height = if (screen == "t071novena266") 1800 else 891
-        fun shot(name: String) = landscapeCapture(compose, compose.activity, 411, height,
+        val width = when (screen) { "t071night4tablet" -> 800; "t071night4compact" -> 320; else -> 411 }
+        val height = when (screen) { "t071novena266", "t071night4" -> 1800; "t071night4tablet" -> 1280; "t071night4compact" -> 740; else -> 891 }
+        fun shot(name: String) = landscapeCapture(compose, compose.activity, width, height,
             File("build/screenshots/t071/$folder/${name}_$suffix.png"))
         try {
-            landscapeViewport(compose, compose.activity, 411, height)
+            landscapeViewport(compose, compose.activity, width, height)
             compose.setContent {
                 SanctaFidesTheme(designLanguage = DesignLanguage.CATHOLIC1.id, darkModeSetting = if (dark) "DARK" else "LIGHT", fontScale = scale, reduceMotion = true) {
                     CompositionLocalProvider(LocalInspectionMode provides true, LocalPreferencesStore provides store) {
@@ -79,12 +87,16 @@ class T071bReaderShotsTest {
                                 PrayersAndNovenasScreen(repo, narrator, lang, dao = database.dao(),
                                     initialPrayerId = if (screen == "t071prayer") "our_father" else null,
                                     initialNovenaId = when (screen) {
-                                        "t071novena" -> "novena-a-cristo-rey"
+                                        "t071novena", "t071novena4" -> "novena-a-cristo-rey"
                                         "t071novena266" -> "novena-a-nuestra-senora-de-chiquinquira"
                                         else -> null
                                     },
                                     initialNovenaDay = if (screen.startsWith("t071novena")) 1 else null,
-                                    initialTab = when (screen) { "t071night" -> 2; "t071novena", "t071novena266" -> 1; else -> 0 },
+                                    initialTab = when {
+                                        screen.startsWith("t071night") -> 2
+                                        screen.startsWith("t071novena") -> 1
+                                        else -> 0
+                                    },
                                     initialNightOfficeTab = office.intValue)
                             }
                         }
@@ -119,6 +131,64 @@ class T071bReaderShotsTest {
                     compose.waitUntil(20_000) { compose.onAllNodesWithTag("novena_day_reader").fetchSemanticsNodes().isNotEmpty() }
                     shot("chiquinquira")
                 }
+                "t071novena4" -> {
+                    compose.waitUntil(20_000) { compose.onAllNodesWithTag("novena_day_reader").fetchSemanticsNodes().isNotEmpty() }
+                    compose.onNodeWithTag("novena_day_reader").performScrollToIndex(4)
+                    Thread.sleep(2500)
+                    compose.waitForIdle()
+                    shot("encuadre")
+                }
+                "t071night4", "t071night4tablet", "t071night4compact" -> {
+                    if (screen != "t071night4compact") {
+                        val compline = compose.onNodeWithTag("night_compline_reader")
+                        compline.assertExists()
+                        shot("completas")
+                        if (screen == "t071night4") {
+                            compose.onAllNodesWithContentDescription("Ver Latín").onFirst()
+                                .performSemanticsAction(SemanticsActions.OnClick)
+                            compose.onNodeWithContentDescription("Ocultar Latín").assertExists()
+                            shot("latin")
+                            // header, selection note, parts 1 through 8.
+                            compline.performScrollToIndex(5)
+                            compose.onNodeWithText("Extracto del salmo").assertExists()
+                            shot("salmo")
+                            compline.performScrollToIndex(9)
+                            compose.onNodeWithTag("marian_antiphon_picker").assertExists()
+                            shot("antifona")
+                        }
+                        compose.runOnIdle { office.intValue = 1 }
+                    }
+                    val examen = compose.onNodeWithTag("night_examen_reader")
+                    examen.assertExists()
+                    val counter = compose.onNodeWithTag("night_examen_reader_bar_step")
+                    counter.assertTextEquals("Paso 1 de 5")
+                    shot("examen")
+                    if (screen == "t071night4") {
+                        examen.performScrollToIndex(2)
+                        compose.onNodeWithTag("night_examen_reader_step_5").assertExists()
+                        shot("pasos")
+                        examen.performScrollToIndex(1)
+                        repeat(5) { i ->
+                            counter.assertTextEquals("Paso ${i + 1} de 5")
+                            examen.performScrollToIndex(1)
+                            compose.onNodeWithTag("night_examen_reader_done")
+                                .performSemanticsAction(SemanticsActions.OnClick)
+                            compose.waitForIdle()
+                        }
+                        examen.performScrollToIndex(2)
+                        compose.onNodeWithTag("night_examen_reader_complete").assertExists()
+                        shot("examen_completado")
+                    } else {
+                        compose.onNodeWithTag("examen_tts_button_transport_next")
+                            .performSemanticsAction(SemanticsActions.OnClick)
+                        counter.assertTextEquals("Paso 2 de 5")
+                        shot("examen_paso2")
+                    }
+                    compose.runOnIdle { office.intValue = 2 }
+                    compose.onNodeWithTag("night_traditional_reader").assertExists()
+                    compose.onNodeWithTag("night_traditional_reader_bar_step").assertTextEquals("Paso 1 de 9")
+                    shot("tradicional")
+                }
                 else -> {
                     compose.onNodeWithTag("night_compline_reader").assertExists()
                     shot("completas")
@@ -137,4 +207,10 @@ class T071bReaderShotsTest {
     }
     @Test fun dia() = capture(false)
     @Test fun noche() = capture(true)
+    @Test fun diaTablet() = capture(false, "t071night4tablet")
+    @Test fun nocheTablet() = capture(true, "t071night4tablet")
+    @Test fun diaCompacto() = capture(false, "t071night4compact")
+    @Test fun nocheCompacto() = capture(true, "t071night4compact")
+    @Test fun diaNovena() = capture(false, "t071novena4")
+    @Test fun nocheNovena() = capture(true, "t071novena4")
 }
