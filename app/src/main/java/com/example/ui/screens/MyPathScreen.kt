@@ -88,6 +88,11 @@ fun MyPathHub(
     val design = LocalAppDesign.current
     val context = LocalContext.current
     fun tr(es: String, en: String, pt: String) = language.pick3(es, en, pt)
+    val bookmarkSubtitle = tr(
+        "Lecturas guardadas de la Biblia, el Catecismo y la oración",
+        "Saved readings from the Bible, Catechism and prayer",
+        "Leituras salvas da Bíblia, do Catecismo e da oração"
+    )
 
     val today = rememberToday()
     val todayKey = today.toString()
@@ -172,7 +177,7 @@ fun MyPathHub(
                                 }, leadingIcon = icon, onClick = { onOpenSection(section) },
                                     modifier = Modifier.testTag("my_path_section_${section.name.lowercase()}"))
                             }
-                            if (onOpenBookmarks != null) ReadingBookmarksEntry(language, onOpenBookmarks, "my_path_bookmarks")
+                            if (onOpenBookmarks != null) ReadingBookmarksEntry(language, onOpenBookmarks, "my_path_bookmarks", bookmarkSubtitle)
                         }
                         Spacer(Modifier.height(12.dp))
                         AppListGroup {
@@ -270,7 +275,7 @@ fun MyPathHub(
                     onClick = { onOpenSection(MyPathSection.PRACTICES) },
                     modifier = Modifier.testTag("my_path_section_practices")
                 )
-                if (onOpenBookmarks != null) ReadingBookmarksEntry(language, onOpenBookmarks, "my_path_bookmarks")
+                if (onOpenBookmarks != null) ReadingBookmarksEntry(language, onOpenBookmarks, "my_path_bookmarks", bookmarkSubtitle)
             }
         }
         item(key = "confession") {

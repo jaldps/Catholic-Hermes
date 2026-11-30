@@ -49,9 +49,15 @@ internal fun bookmarksTitle(language: AppLanguage): String =
     language.pick3("Mis marcadores", "My bookmarks", "Meus marcadores")
 
 @Composable
-internal fun ReadingBookmarksEntry(language: AppLanguage, onClick: () -> Unit, tag: String = "nav_bookmarks") {
+internal fun ReadingBookmarksEntry(
+    language: AppLanguage,
+    onClick: () -> Unit,
+    tag: String = "nav_bookmarks",
+    subtitle: String? = null
+) {
     AppListRow(
         title = bookmarksTitle(language),
+        subtitle = subtitle,
         leadingIcon = AppIcons.pair(AppIconSlot.BOOKMARKS).first,
         onClick = onClick,
         modifier = Modifier.testTag(tag)

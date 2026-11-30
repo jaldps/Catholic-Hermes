@@ -1,5 +1,6 @@
 package com.example.ui
 
+import android.os.Bundle
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -335,6 +336,7 @@ fun MainApp(
         go(AppDestination.CATECHISM)
     }
     var prayersInitialPrayerId by rememberSaveable { mutableStateOf<String?>(null) }
+    var prayersBeforeBookmarks by rememberSaveable { mutableStateOf<Bundle?>(null) }
     var prayersInitialTab by rememberSaveable { mutableIntStateOf(0) }
     var prayersInitialNightTab by rememberSaveable { mutableIntStateOf(0) }
     var prayersInitialOpenChaplet by rememberSaveable { mutableStateOf(false) }
@@ -545,6 +547,17 @@ fun MainApp(
                 catechismInitialParagraph = catechismBeforeBookmarks
                 catechismBeforeBookmarks = null
             }
+            if (current == AppDestination.BOOKMARKS && previous == AppDestination.PRAYERS) {
+                prayersBeforeBookmarks?.let { entry ->
+                    prayersInitialPrayerId = entry.getString("prayer")
+                    prayersInitialNovenaId = entry.getString("novena")
+                    prayersInitialNovenaDay = entry.getInt("day").takeIf { it > 0 }
+                    prayersInitialTab = entry.getInt("tab")
+                    prayersInitialNightTab = entry.getInt("night")
+                    prayersInitialOpenChaplet = entry.getBoolean("chaplet")
+                }
+                prayersBeforeBookmarks = null
+            }
             stackNames = stack.dropLast(1).joinToString(",") { it.name }
             currentName = previous.name
         } else if (current != AppDestination.HOME) {
@@ -560,6 +573,16 @@ fun MainApp(
                     bibleInitialVerse?.toString(), bibleInitialLesson, bibleInitialTab.toString())
             }
             if (current == AppDestination.CATECHISM) catechismBeforeBookmarks = catechismInitialParagraph
+            if (current == AppDestination.PRAYERS) {
+                prayersBeforeBookmarks = Bundle().apply {
+                    putString("prayer", prayersInitialPrayerId)
+                    putString("novena", prayersInitialNovenaId)
+                    putInt("day", prayersInitialNovenaDay ?: 0)
+                    putInt("tab", prayersInitialTab)
+                    putInt("night", prayersInitialNightTab)
+                    putBoolean("chaplet", prayersInitialOpenChaplet)
+                }
+            }
             go(AppDestination.BOOKMARKS)
         }
     }
@@ -1180,14 +1203,15 @@ fun MainApp(
               }
               }
             }
-            if (current == AppDestination.BIBLE || current == AppDestination.CATECHISM || current == AppDestination.BOOKMARKS) {
+            if (current == AppDestination.BIBLE || current == AppDestination.CATECHISM ||
+                current == AppDestination.PRAYERS || current == AppDestination.BOOKMARKS) {
                 val readerClearance = when (current) {
                     AppDestination.BIBLE -> {
                         val stacked = LocalConfiguration.current.screenWidthDp.dp - design.spacing.gutter * 2 < 320.dp ||
                             LocalAppTextStyles.current.subhead.fontSize.value * LocalDensity.current.fontScale > 22f
                         if (stacked) 132.dp else 80.dp
                     }
-                    AppDestination.CATECHISM -> 80.dp
+                    AppDestination.CATECHISM, AppDestination.PRAYERS -> 80.dp
                     else -> 12.dp
                 }
                 BookmarkNoticeHost(

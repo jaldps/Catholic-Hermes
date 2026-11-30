@@ -39,7 +39,6 @@ import kotlinx.coroutines.flow.receiveAsFlow
 internal sealed interface BookmarkNotice {
     data object Saved : BookmarkNotice
     data class Removed(val bookmark: ReadingBookmark) : BookmarkNotice
-    data object Restored : BookmarkNotice
 }
 
 internal val LocalBookmarkNotice = staticCompositionLocalOf<(BookmarkNotice) -> Unit> { {} }
@@ -62,20 +61,17 @@ internal fun BookmarkNoticeHost(
                     language.pick3("Ver", "View", "Ver")
                 is BookmarkNotice.Removed -> language.pick3("Marcador quitado", "Bookmark removed", "Marcador removido") to
                     language.pick3("Deshacer", "Undo", "Desfazer")
-                BookmarkNotice.Restored -> language.pick3("Marcador restaurado", "Bookmark restored", "Marcador restaurado") to null
             }
             val result = host.showSnackbar(
                 message = message,
                 actionLabel = action,
-                duration = if (action == null) SnackbarDuration.Short else SnackbarDuration.Long
+                duration = SnackbarDuration.Long
             )
             if (result == SnackbarResult.ActionPerformed) when (notice) {
                 BookmarkNotice.Saved -> openList()
                 is BookmarkNotice.Removed -> PersonalDataCommands.submit(bookmarkCommand(notice.bookmark.reference)) {
                     store.saveReadingBookmark(notice.bookmark, onlyIfMissing = true)
-                    notices.trySend(BookmarkNotice.Restored)
                 }
-                BookmarkNotice.Restored -> Unit
             }
         }
     }
@@ -83,9 +79,9 @@ internal fun BookmarkNoticeHost(
         Snackbar(
             snackbarData = data,
             modifier = Modifier.testTag("bookmark_notice"),
-            containerColor = palette.glassStrong,
-            contentColor = palette.textPrimary,
-            actionColor = palette.textPrimary
+            containerColor = palette.brand,
+            contentColor = palette.onBrand,
+            actionColor = palette.onBrand
         )
     }
 }

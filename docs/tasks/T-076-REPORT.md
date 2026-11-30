@@ -1,5 +1,22 @@
 # T-076 · Marcadores de lectura
 
+## Revisión 2 · T-076c
+
+Rama `ext/T-076c`, desde CatholicGPT `0f1032b8`. [Revisión del coordinador](T-076-REVIEW.md)
+
+- **L10.** Los avisos usan la superficie de marca y su color de texto. Esto separa «Marcado · Ver» de la hoja de lectura blanca en Día.
+- **L11.** Deshacer recupera el marcador original y su fecha. La fila que reaparece confirma el cambio sin un segundo aviso.
+- **L12.** La fila de Mi camino explica qué lecturas contiene, en español, inglés y portugués.
+- **L14.** Los lectores de oración y día de novena muestran «Marcado · Ver» y «Marcador quitado · Deshacer» por encima de la barra de lectura. Al volver desde «Mis marcadores», se conserva la lectura de origen, incluido el día si se llegó mediante un enlace de novena.
+
+Los recorridos acotados en Robolectric guardaron el Ave María y el primer día de la Novena a la Divina Misericordia. En ambos, el aviso quedó por encima de la barra. El arnés abrió la lista con «Ver», reabrió la lectura correspondiente y comprobó que Deshacer recuperaba el mismo marcador, incluida su fecha, sin un segundo aviso. Atrás devolvió a la lectura original. El ensayo usó progreso de prueba. Queda la verificación en un teléfono físico.
+
+`PrayersScreenshotTest.light` y `FullAppScreenshotTest.appleLight` terminaron con `BUILD SUCCESSFUL`. El crítico independiente disponible aprobó las tres capturas al 60 %. El aviso se superpone brevemente a la lectura. El día 9 queda al final de la tira desplazable de la novena. La captura de Mi camino muestra una franja del contenido anterior durante la transición de su cabecera compacta.
+
+- [Aviso del Ave María, Día](T-076c-shots/avemaria-dia.png)
+- [Aviso de novena, Día](T-076c-shots/novena-dia.png)
+- [Subtítulo en Mi camino, Día](T-076c-shots/mi-camino-dia.png)
+
 ## Revisión 1 · T-076b
 
 Rama `ext/T-076b`, desde CatholicGPT `42cd028f`. Cambios de [la revisión del coordinador](T-076-REVIEW.md).

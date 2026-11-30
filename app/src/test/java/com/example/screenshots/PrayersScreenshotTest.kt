@@ -13,18 +13,26 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.isEnabled
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollToNode
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.example.data.audio.LiturgicalTtsManager
+import com.example.data.bookmarks.ReadingReference
 import com.example.data.local.SanctaFidesDatabase
 import com.example.data.models.AppLanguage
 import com.example.data.prefs.UserPreferences
@@ -34,6 +42,8 @@ import com.example.ui.AppDestination
 import com.example.ui.MainApp
 import com.example.ui.theme.DesignLanguage
 import com.example.ui.theme.SanctaFidesTheme
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Before
 import org.junit.Rule
@@ -100,6 +110,11 @@ class PrayersScreenshotTest {
         "prayers" to {},
         "prayers_scrolled" to { scrollTo("prayer_devotion_angelus") },
         "prayer_detail" to { scrollTo("prayer_row_hail_mary"); tap("prayer_row_hail_mary") },
+        "t076c_prayer_notice" to {
+            scrollTo("prayer_row_hail_mary")
+            tap("prayer_row_hail_mary")
+            captureBookmarkNotice("prayer_text_settings")
+        },
         "prayer_history" to { scrollTo("prayer_row_hail_mary"); tap("prayer_row_hail_mary"); scrollTo("prayer_history") },
         "prayer_extra" to { scrollTo("prayer_row_litany_of_st_joseph"); tap("prayer_row_litany_of_st_joseph"); scrollTo("prayer_instructions") },
         "category" to { tap("prayer_category_tile_all") },
@@ -129,6 +144,17 @@ class PrayersScreenshotTest {
             tap("novena_card_novena-a-la-divina-misericordia")
             tap("novena_start_button")
         },
+        "t076c_novena_notice" to {
+            tapText(segNovenas)
+            val id = "novena-a-la-divina-misericordia"
+            scrollTo("novena_card_$id")
+            compose.onNodeWithTag("novena_card_$id", useUnmergedTree = true).performSemanticsAction(SemanticsActions.OnClick)
+            val detail = "novena_detail_$id"
+            compose.waitUntil(15_000) { compose.onAllNodesWithTag(detail).fetchSemanticsNodes().isNotEmpty() }
+            compose.onNodeWithTag(detail).performScrollToNode(hasTestTag("novena_start_button"))
+            compose.onNodeWithTag("novena_start_button", useUnmergedTree = true).performSemanticsAction(SemanticsActions.OnClick)
+            captureBookmarkNotice("novena_text_settings")
+        },
         "night" to { tapText(segNight) },
         "compline" to { tapText(segNight); tap("night_office_compline") },
         "examen" to { tapText(segNight); tap("night_office_examen") },
@@ -140,7 +166,7 @@ class PrayersScreenshotTest {
 
     private fun render(dark: Boolean) {
         if (modeFilter != null && modeFilter != (if (dark) "dark" else "light")) return
-        val chosen = scenarios.filter { only == null || it.first in only }
+        val chosen = scenarios.filter { if (only == null) !it.first.startsWith("t076c_") else it.first in only }
         if (chosen.isEmpty()) return
 
         var renderApp by mutableStateOf(false)
@@ -198,7 +224,8 @@ class PrayersScreenshotTest {
                     renderApp = true
                 }
                 compose.waitForIdle()
-                runCatching { go() }.onFailure { println("SCENARIO $name failed: ${it.message}") }
+                if (name.startsWith("t076c_")) go()
+                else runCatching { go() }.onFailure { println("SCENARIO $name failed: ${it.message}") }
                 compose.waitForIdle()
                 compose.runOnIdle {
                     val view = appComposeView()
@@ -222,7 +249,14 @@ class PrayersScreenshotTest {
                     (if (heightDp == 891) "" else "_h$heightDp")
                 val file = File(outputDir, "${name}_${if (dark) "dark" else "light"}$suffix.png")
                 file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                bitmap.recycle()
                 println("WROTE ${file.absolutePath}")
+                when (name) {
+                    "t076c_prayer_notice" -> verifyBookmarkNotice(store, ReadingReference.Prayer("hail_mary"), "prayer_text_settings")
+                    "t076c_novena_notice" -> verifyBookmarkNotice(
+                        store, ReadingReference.Novena("novena-a-la-divina-misericordia", 1), "novena_text_settings"
+                    )
+                }
             }
         } finally {
             try {
@@ -236,6 +270,47 @@ class PrayersScreenshotTest {
                 }
             }
         }
+    }
+
+    private fun captureBookmarkNotice(readerTag: String) {
+        compose.waitUntil(15_000) { compose.onAllNodesWithTag(readerTag).fetchSemanticsNodes().isNotEmpty() }
+        toggleBookmark()
+        compose.waitUntil(15_000) { compose.onAllNodesWithTag("bookmark_notice").fetchSemanticsNodes().isNotEmpty() }
+        val notice = compose.onNodeWithTag("bookmark_notice").getUnclippedBoundsInRoot()
+        val reader = compose.onNodeWithTag(readerTag).getUnclippedBoundsInRoot()
+        check(notice.bottom <= reader.top)
+    }
+
+    private fun toggleBookmark() {
+        val tag = "reader_bookmark_toggle"
+        compose.waitUntil(15_000) {
+            compose.onAllNodes(hasTestTag(tag) and isEnabled(), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(tag, useUnmergedTree = true).performSemanticsAction(SemanticsActions.OnClick)
+    }
+
+    private fun verifyBookmarkNotice(store: UserPreferencesStore, reference: ReadingReference, readerTag: String) {
+        val (view, undo) = when (language) {
+            AppLanguage.ES -> "Ver" to "Deshacer"
+            AppLanguage.EN -> "View" to "Undo"
+            AppLanguage.PT -> "Ver" to "Desfazer"
+        }
+        fun currentBookmark() = runBlocking { store.readingBookmarks.first().entries.firstOrNull { it.reference == reference } }
+        val original = checkNotNull(currentBookmark())
+        tapText(view)
+        tap("open_bookmark_${reference.key}")
+        compose.waitUntil(15_000) { compose.onAllNodesWithTag(readerTag).fetchSemanticsNodes().isNotEmpty() }
+        toggleBookmark()
+        compose.waitUntil(15_000) { currentBookmark() == null }
+        compose.waitUntil(15_000) { compose.onAllNodesWithText(undo).fetchSemanticsNodes().isNotEmpty() }
+        tapText(undo)
+        compose.waitUntil(15_000) { currentBookmark() == original }
+        compose.onNodeWithText("Marcador restaurado").assertDoesNotExist()
+        repeat(2) {
+            compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+            compose.waitForIdle()
+        }
+        compose.onNodeWithTag(readerTag).assertIsDisplayed()
     }
 
     @Test fun light() = render(false)
