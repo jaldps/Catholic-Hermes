@@ -4,7 +4,7 @@ Petición del dueño: buscar actualizaciones, actualizar dentro de la app cuando
 
 ## Qué hace
 - **Explorar › Ajustes › Actualizaciones** (solo en el paquete `.hermespreview`; producción no ve la opción ni pide el permiso).
-- Consulta las Releases públicas de `jaldps/Catholic-Hermes` al abrir la hoja y, con «Buscar automáticamente» (activado de serie, pendiente de confirmar por el dueño), una vez al día al abrir la app.
+- Consulta las Releases públicas de `jaldps/Catholic-Hermes` al abrir la hoja y, con «Buscar automáticamente» (activado de serie, confirmado por el dueño el 30-nov), una vez al día al abrir la app.
 - **Actualizar:** descarga la APK, comprueba el tamaño exacto y el SHA-256 de la Release, el paquete, que la versión sea mayor y (Android 9+) la misma firma; luego `PackageInstaller`, que siempre pide confirmación. Se conservan los datos.
 - **Reserva:** «Descargar la APK» abre la descarga en el navegador, siempre disponible.
 - Código: `data/update/{AppRelease,AppUpdater,UpdateInstallReceiver}.kt`, `ui/update/AppUpdateSheet.kt`; permiso `REQUEST_INSTALL_PACKAGES` solo en `app/src/debug/AndroidManifest.xml`.
