@@ -2326,6 +2326,24 @@ internal fun DailyMissalView(
             }
         }
 
+        // The Pope's words after the Gospel stand apart from Scripture (owner, 30-nov).
+        vatican?.commentary?.let { words ->
+            item(key = "pope_words") {
+                Column(Modifier.padding(top = 36.dp).testTag("mass_pope_words")) {
+                    Text(
+                        currentLanguage.pick("Palabras del Papa", "The Pope's words", "Palavras do Papa"),
+                        style = styles.eyebrow, color = p.textSecondary,
+                        modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp, vertical = 8.dp).semantics { heading() }
+                    )
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                        AppCard(Modifier.widthIn(max = sheetWidth).padding(horizontal = design.spacing.gutter)) {
+                            Text(words, style = styles.body, color = p.textPrimary)
+                        }
+                    }
+                }
+            }
+        }
+
         if (showLocalNote && showLocalSelection) {
             bundledLessons.forEachIndexed { i, lesson ->
                 item(key = "local_lesson_$i") {
