@@ -35,3 +35,17 @@
    - los marcadores en el texto de la copia;
    - un aviso si falla el guardado;
    - un test rápido del códec (una sola clase).
+
+---
+
+# Revisión 2 (crítico, 30-nov · `ext/T-076b` @ `9753fda`)
+
+**APROBADO CON CAMBIOS. INTEGRADO en `CatholicGPT`** (Catholic1 2.4.0). Los siete puntos medios de la ronda 1 están resueltos y los datos siguen seguros. El detalle está en [`T-076-CRITICA-2.md`](T-076-CRITICA-2.md).
+
+- **M8 (regresión):** tocar la pestaña del dock no volvía a la raíz después de abrir un marcador. **Lo corrigió el coordinador al integrar:** la clave del lector se renueva al tocar una pestaña desde «Mis marcadores».
+
+**Para Codex (no urgente, en `ext/T-076c`):**
+- **L10:** el aviso «Marcado · Ver» casi no se ve de día sobre la hoja blanca. Añade un filete `line` de 1 dp o usa la superficie `brand`.
+- **L11:** quita el aviso «Marcador restaurado», porque la fila ya reaparece sola.
+- **L12:** subtítulo para la fila de Mi camino: «Lecturas guardadas de la Biblia, el Catecismo y la oración».
+- **L14:** los avisos de marcador también en los lectores de oración y de novena, que ya tienen «Marcar». Añade PRAYERS a esa condición en `MainApp`.

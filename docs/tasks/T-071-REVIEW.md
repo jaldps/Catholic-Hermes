@@ -110,3 +110,37 @@ Además, los lectores de **oración** y de **día de novena** usan `AppReadingBa
 - el título truncado en la barra compacta con el logo;
 - el «✓» que salta de línea en la hoja Texto al 130 %;
 - el icono de Pausa que en realidad detiene.
+
+---
+
+# Revisión 4 (crítico, 30-nov · `ext/T-071b` @ `3b2e07e`)
+
+**APROBADO CON CAMBIOS. INTEGRADO en `CatholicGPT`** (Catholic1 2.4.0). **El lote A está completo:** Rosario, coronillas, Orar, los lectores de oración y de novena, y Noche. El detalle está en [`T-071-CRITICA-4.md`](T-071-CRITICA-4.md).
+
+- **Resueltos de la revisión 3:**
+  - M1: alineación;
+  - M2: capturas del final de novena;
+  - M3: sin dock en el lector de oración;
+  - todos los L.
+- **«Marcar» en los lectores de oración y de novena.** El coordinador lo adaptó a la firma nueva de `ReadingBookmarkButton` de T-076b.
+- **Noche**, conforme al §4: Completas, Examen y oración tradicional con el contenido intacto, tags conservados y un solo oro.
+- **Capa compartida (el coordinador):**
+  - glifo **Detener** en los lectores que detienen la narración (`listeningStops`);
+  - el título compacto ya no se trunca, porque el logotipo se retira cuando no cabe;
+  - el «✓» no salta de línea al 130 %.
+
+**Para Chaty, en una rama corta `ext/T-071c` desde `origin/CatholicGPT`:**
+1. **M1, capturas de Noche** con un viewport alto (411×1800):
+   - Completas con el latín abierto;
+   - el salmo, con los números en `accent`;
+   - la antífona mariana con su selector;
+   - la lista de pasos y la tarjeta de finalización del Examen.
+2. **M2:** en los lectores guiados de Noche, `center = «Paso n de N»` en la barra, para que no quede un hueco vacío.
+3. **L:**
+   - en Completas, `meta = null` en vertical, porque repite el aviso, y 20 dp menos antes de la primera parte;
+   - quita «Narrando / Detenido» del contenedor, porque TalkBack no lo anuncia;
+   - «Marcar como hecho» pasa a **«Hecho»**, para no confundirlo con el marcador;
+   - la tarjeta 16:9 de la novena con `BiasAlignment(0f, -0.4f)`, para no cortar los rostros;
+   - en tableta, el título de cada parte y el progreso de Noche acotados a `sheetWidth`.
+
+**Decisión del coordinador:** de momento **no hay «Marcar» en Noche**. Las oficinas de Noche son fijas y no tienen una referencia estable propia; se reconsidera si el dueño lo pide.
