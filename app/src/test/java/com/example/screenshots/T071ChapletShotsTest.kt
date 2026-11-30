@@ -35,7 +35,8 @@ class T071ChapletShotsTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     private fun capture(dark: Boolean) {
-        if (System.getProperty("shots.only") != "t071chaplet") return
+        val revision2 = System.getProperty("shots.only") == "t071revision2"
+        if (!revision2 && System.getProperty("shots.only") != "t071chaplet") return
         val scale = System.getProperty("shots.scale")?.toFloatOrNull() ?: 1f
         val context = ApplicationProvider.getApplicationContext<Application>()
         val id = "siete-dolores-corona"
@@ -47,8 +48,9 @@ class T071ChapletShotsTest {
         RosarySessionStore.save(context, RosarySession(chapletId = id, chapletStep = target, instructionsOn = true), RosaryMysteryType.JOYFUL)
         ChapletLaunch.request(id)
         val suffix = "${if (dark) "noche" else "dia"}_${(scale * 100).toInt()}"
+        val folder = if (revision2) "revision-2/otras-coronillas" else "chaplets"
         fun shot(name: String) = landscapeCapture(compose, compose.activity, 411, 891,
-            File("build/screenshots/t071/chaplets/${name}_$suffix.png"))
+            File("build/screenshots/t071/$folder/${name}_$suffix.png"))
         try {
             LandscapeRealAppFixture(context, AppLanguage.ES).use { fixture ->
                 landscapeViewport(compose, compose.activity, 411, 891)
@@ -57,6 +59,10 @@ class T071ChapletShotsTest {
                 shot("siete_dolores_cabecera")
                 compose.onNodeWithTag("prayer_text_art", useUnmergedTree = true).performScrollTo()
                 shot("siete_dolores_lectura")
+                if (revision2) {
+                    compose.onNodeWithTag("chaplet_image_credit", useUnmergedTree = true).performScrollTo()
+                    shot("siete_dolores_credito")
+                }
                 compose.onNodeWithTag("other_chaplets_segment").performScrollTo().performClick()
                 compose.waitForIdle()
                 shot("catalogo")

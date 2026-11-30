@@ -1360,16 +1360,18 @@ fun RosaryScreen(
                                 else spec.notificationName(lang).takeIf { it != title },
                             meta = subtitle, titleTag = spec.heroTitleTag,
                             eyebrowAction = if (isRosary) ({ sheet = RosarySheet.MYSTERIES }) else null,
-                            eyebrowTag = if (isRosary) "rosary_mystery_picker" else null
+                            eyebrowTag = if (isRosary) "rosary_mystery_picker" else null,
+                            eyebrowActionLabel = if (isRosary) lang.pick("Cambiar misterios", "Change mysteries", "Mudar mistérios") else null
                         )
                         if (openDetail != null) {
-                            Row(Modifier.padding(horizontal = design.spacing.gutter).heightIn(min = 36.dp)
+                            Row(Modifier.padding(horizontal = design.spacing.gutter).heightIn(min = 48.dp)
                                 .lumenPress(openDetail), verticalAlignment = Alignment.CenterVertically) {
                                 Text(if (chaplet != null) lang.pick("Sobre esta coronilla", "About this chaplet", "Sobre esta coroinha")
                                     else lang.pick("Ver el misterio", "About this mystery", "Ver o mistério"),
-                                    style = styles.subhead, color = p.accent)
+                                    style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.accent)
                                 Icon(Icons.Rounded.ChevronRight, null, tint = p.accent, modifier = Modifier.size(18.dp))
                             }
+                            Spacer(Modifier.height(8.dp))
                         }
                         AppSegmentedTabs(
                             options = listOf(
@@ -1401,7 +1403,7 @@ fun RosaryScreen(
                                 } else if (credit != null) {
                                     Spacer(Modifier.height(6.dp))
                                     Text(listOf(credit.title, credit.artist, credit.year).filter { it.isNotBlank() }.joinToString(" · "),
-                                        style = styles.footnote, color = p.textSecondary)
+                                        style = styles.footnote, color = p.textSecondary, modifier = Modifier.testTag("rosary_image_credit"))
                                 }
                             }
                         } }
@@ -2805,7 +2807,7 @@ private fun CatholicRosaryTransport(
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
-    Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             CatholicTransportKey(Icons.Rounded.SkipPrevious, lang.pick("Anterior", "Back", "Anterior"),
                 spec.prevTag, canPrevious, false, onPrevious, Modifier.weight(1f))
@@ -2819,28 +2821,27 @@ private fun CatholicRosaryTransport(
             CatholicTransportKey(Icons.Rounded.SkipNext, lang.pick("Siguiente", "Next", "Seguinte"),
                 spec.nextTag, canNext, true, onNext, Modifier.weight(1f))
         }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.weight(1f).heightIn(min = 44.dp).lumenPress(onGuide, role = Role.Switch)
+        Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onGuide, role = Role.Switch)
                 .testTag("prayer_instructions_toggle").semantics {
                     toggleableState = if (guideOn) ToggleableState.On else ToggleableState.Off
                     contentDescription = lang.pick("Guía, instrucciones", "Guide, instructions", "Guia, instruções")
-                    stateDescription = if (guideOn) lang.pick("Expandido", "Expanded", "Expandido")
-                        else lang.pick("Contraído", "Collapsed", "Recolhido")
                 }, contentAlignment = Alignment.Center) {
                 CatholicReadingTool(if (guideOn) Icons.Filled.Description else Icons.Outlined.Description,
                     lang.pick("Guía", "Guide", "Guia"))
             }
-            Box(Modifier.weight(1f).heightIn(min = 44.dp).lumenPress(onReading)
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onReading)
                 .testTag("rosary_reading_settings").semantics {
-                    contentDescription = lang.pick("Aa, tamaño y fuente del texto", "Aa, text size and font", "Aa, tamanho e fonte do texto")
+                    contentDescription = lang.pick("Texto: tamaño y tipo de letra", "Text: size and font", "Texto: tamanho e tipo de letra")
                 }, contentAlignment = Alignment.Center) {
                 CatholicReadingTool(Icons.Outlined.TextFields, "Aa")
             }
             // The current position is saved automatically. This is the real
             // map/voice options, not a pretend bookmark.
-            Box(Modifier.weight(1f).heightIn(min = 44.dp).lumenPress(onOptions)
+            Box(Modifier.weight(1f).heightIn(min = 48.dp).lumenPress(onOptions)
                 .testTag("rosary_options_button").semantics {
-                    contentDescription = lang.pick("Opciones del rosario", "Rosary options", "Opções do terço")
+                    contentDescription = if (spec.isRosary) lang.pick("Opciones del rosario", "Rosary options", "Opções do terço")
+                        else lang.pick("Opciones de la coronilla", "Chaplet options", "Opções da coroinha")
                 }, contentAlignment = Alignment.Center) {
                 CatholicReadingTool(Icons.Outlined.Tune, lang.pick("Opciones", "Options", "Opções"))
             }
