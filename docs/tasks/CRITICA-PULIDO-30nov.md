@@ -67,3 +67,25 @@ Notas:
 - Hay un extra razonable: `prayersBeforeBookmarks` restaura la oración, la novena y el día de origen al volver de «Mis marcadores», con el mismo patrón que Biblia y Catecismo.
 - Alcance correcto. No se tocan los textos religiosos.
 - Nota: la captura de Mi camino sale a media transición de la cabecera compacta (contenido visible bajo el título). Es de la capa compartida y no de esta rama.
+
+---
+
+# Addendum · T-071e y T-075d (30-nov)
+
+## `fork/ext/T-071e` · **APROBADO**
+- `titleContentMaxWidth: Dp? = null` se añade a `AppDetailHeader`, `AppHeaderFrame` y `Catholic1Banner`.
+- **Con null, el comportamiento es idéntico:** la columna pasa a `align(CenterHorizontally).fillMaxWidth().padding(gutter)`. Con `fillMaxWidth` el centrado no tiene efecto, y no se añade `widthIn`.
+- Solo `GuidedOfficeView` lo usa, y solo en vertical.
+- El banner de 176 dp, las acciones y las variantes de panel y compacta no cambian.
+- La medida es `sheetWidth + 2·gutter` menos el gutter, igual que la intro.
+- En las capturas, en tableta coinciden los bordes del antetítulo, el título, la intro, el progreso, la hoja, «Hecho» y la lista. A 320 dp se conserva el gutter.
+
+## `origin/ext/T-075d` · **APROBADO**
+- **Hábitos:** se muestra «Ofrecimiento del día» / «Oferecimento do dia» en las dos orientaciones.
+  - En horizontal, el chevron vuelve junto al subtítulo y se añade `onClickLabel` «Abrir práctica».
+  - La casilla anuncia el nombre del hábito.
+  - El recuento sale en su propia línea, sin el «·».
+  - En PT al 130 % el nombre cabe sin cortar palabras.
+- **Noticias:** «Reintentar» se oculta mientras se actualiza y `heightIn(50 dp)` evita el salto de altura.
+- **Preceptos:** hay ` ` en las fechas fijas en ES/EN/PT. Las claves no cambian y ningún test busca esos textos.
+- Nota menor (no bloquea): en horizontal, `AppGlassSurface` con la forma `listGroup` sustituye a `AppListGroup` para ganar margen. Se ve opaca y coherente. Si se repite el patrón, conviene añadir un parámetro de padding a `AppListGroup`.
