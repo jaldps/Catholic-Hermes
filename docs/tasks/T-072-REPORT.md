@@ -224,3 +224,15 @@ Con el teléfono reconectado se instaló el APK firmado de `c3023d9f` y se tomar
 - `docs/tasks/T-072-shots/details/santo/santo-rev3-dia-top.png` y `santo-rev3-dia-scroll.png` — N5 verificado: el banner empieza justo bajo la barra de estado, sin franja marfil adicional; el crédito queda fuera de la imagen.
 
 `:app:assembleDebug` firmado con Hermes Preview: `BUILD SUCCESSFUL in 6m 19s`. Sin tests (regla 11).
+
+## Revisión 5 (crítico, 30-nov · `ext/T-072b` @ `8890fbb`)
+
+T-072b quedó aprobado e integrado en Catholic1 2.3.1. El coordinador corrigió al integrar la regla dominical (C4a) y el doble margen de «Liturgia del día» y «Primeros pasos» (C4b).
+
+Trabajo de `ext/T-072c`, creada desde `origin/CatholicGPT` @ `0f1032b8` (2.4.0):
+
+- **Imports muertos** (`16dddf9f`): retirados los 12 iconos y `heading` de `MoreScreen`, 4 de `SearchScreen`, 8 de `HomeScreen`, y `clickable`, `heading`, `AppProgressRing`, `LocalAppTextStyles` y el `AppCard` duplicado de `MyPathScreen`. La afirmación anterior de que ya se habían retirado era incorrecta; queda corregida aquí.
+- **TabletLayoutTest** (`8fed1726`): restaurado `saints_screen.assertDoesNotExist()` antes del atrás del sistema.
+- **C5** (`fc6f6fc2`): tocar el chip del último paso también marca el recorrido como completado, además del botón «Paso siguiente».
+
+Pendiente de teléfono: instalar la última versión de Releases con `adb install -r` y capturar en `ext/T-069` la ficha de santo, el diálogo de Confesión, Búsqueda con resultados y la marca sobre «Domingo» al desplazar. Sin tests largos: basta con compilar.

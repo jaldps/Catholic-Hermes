@@ -155,6 +155,7 @@ class TabletLayoutTest(private val identity: DesignLanguage) {
         compose.onNodeWithTag("two_pane").assertDoesNotExist()
         compose.onNodeWithTag("saint_row_francis_de_sales_bishop").performClick()
         compose.onNodeWithTag("saint_detail").assertIsDisplayed()
+        compose.onNodeWithTag("saints_screen").assertDoesNotExist()
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.onNodeWithTag("saints_screen").assertIsDisplayed()
     }

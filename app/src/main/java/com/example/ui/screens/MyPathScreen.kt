@@ -7,7 +7,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -29,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
@@ -39,7 +37,6 @@ import com.example.data.prefs.UserPreferencesStore
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.ReadingPlan
 import com.example.data.repository.ReadingPlansCatalog
-import com.example.ui.design.AppCard
 import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppPageKind
 import com.example.ui.design.AppPageLayout
@@ -51,11 +48,9 @@ import com.example.ui.design.AppIcons
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
-import com.example.ui.design.AppProgressRing
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.design.rememberFirstAsset
 import com.example.ui.theme.LocalAppDesign
-import com.example.ui.theme.LocalAppTextStyles
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
