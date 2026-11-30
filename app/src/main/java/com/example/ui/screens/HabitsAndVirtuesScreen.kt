@@ -642,10 +642,9 @@ private fun HabitsRoot(
                 )
             },
             supporting = {
-                GroupHeader(lang.pick3("Hábitos de hoy", "Today’s habits", "Hábitos de hoje"), null, topGap = 0.dp)
                 TodayRing(
                     done = keptIds.size, total = DailyRule.size, loaded = loaded, lang = lang,
-                    horizontalPadding = 12.dp
+                    horizontalPadding = 12.dp, showEncouragement = false
                 )
                 AppListGroup(Modifier.testTag("habits_checklist_card")) {
                     val habits = DailyRule.groups.flatten()
@@ -656,7 +655,8 @@ private fun HabitsRoot(
                             lang = lang,
                             onToggle = { onToggle(habit.id) },
                             onOpen = if (habit.action != DailyHabitAction.NONE) ({ onOpen(habit.action) }) else null,
-                            showDivider = i < habits.lastIndex
+                            showDivider = i < habits.lastIndex,
+                            compact = true
                         )
                     }
                 }
@@ -833,7 +833,8 @@ private fun TodayRing(
     total: Int,
     loaded: Boolean,
     lang: AppLanguage,
-    horizontalPadding: Dp = LocalAppDesign.current.spacing.gutter
+    horizontalPadding: Dp = LocalAppDesign.current.spacing.gutter,
+    showEncouragement: Boolean = true
 ) {
     val p = LocalAppDesign.current.palette
     val styles = LocalAppTextStyles.current
@@ -872,24 +873,26 @@ private fun TodayRing(
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(unit, style = styles.footnote, color = p.textSecondary)
-            val message = when {
-                fraction >= 1f -> lang.pick3(
-                    "Has marcado las prácticas de hoy.",
-                    "You have marked today's practices.",
-                    "Você marcou as práticas de hoje."
-                )
-                fraction >= 0.5f -> lang.pick3(
-                    "Buen camino, persevera hasta la noche.",
-                    "Good progress — persevere until nightfall.",
-                    "Bom caminho, persevere até à noite."
-                )
-                else -> lang.pick3(
-                    "Empieza con un ofrecimiento de obras.",
-                    "Begin with an offering of the day's work.",
-                    "Comece com um oferecimento de obras."
-                )
+            if (showEncouragement) {
+                val message = when {
+                    fraction >= 1f -> lang.pick3(
+                        "Has marcado las prácticas de hoy.",
+                        "You have marked today's practices.",
+                        "Você marcou as práticas de hoje."
+                    )
+                    fraction >= 0.5f -> lang.pick3(
+                        "Buen camino, persevera hasta la noche.",
+                        "Good progress — persevere until nightfall.",
+                        "Bom caminho, persevere até à noite."
+                    )
+                    else -> lang.pick3(
+                        "Empieza con un ofrecimiento de obras.",
+                        "Begin with an offering of the day's work.",
+                        "Comece com um oferecimento de obras."
+                    )
+                }
+                Text(message, style = styles.subhead, color = p.textPrimary)
             }
-            Text(message, style = styles.subhead, color = p.textPrimary)
         }
     }
 }
@@ -926,11 +929,15 @@ private fun RuleRow(
     lang: AppLanguage,
     onToggle: () -> Unit,
     onOpen: (() -> Unit)?,
-    showDivider: Boolean
+    showDivider: Boolean,
+    compact: Boolean = false
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
+    val title = if (compact && habit.id == "daily_offering") {
+        lang.pick3("Ofrenda del día", "Daily offering", "Ofereça o dia")
+    } else habit.title(lang)
     val view = LocalView.current
     val state = lang.pick3(
         if (checked) "Cumplido hoy" else "Pendiente hoy",
@@ -956,7 +963,7 @@ private fun RuleRow(
                 .fillMaxWidth()
                 .background(rowFill)
                 .heightIn(min = 60.dp)
-                .padding(start = 8.dp, end = 16.dp),
+                .padding(start = if (compact) 4.dp else 8.dp, end = if (compact) 8.dp else 16.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             CheckCircle(
@@ -979,11 +986,11 @@ private fun RuleRow(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Column(Modifier.weight(1f)) {
-                    Text(habit.title(lang), style = styles.body, color = p.textPrimary, maxLines = com.example.ui.design.appMaxLines(2))
+                    Text(title, style = if (compact) styles.subhead else styles.body, color = p.textPrimary, maxLines = com.example.ui.design.appMaxLines(2))
                     Spacer(Modifier.height(1.dp))
                     Text(habit.subtitle(lang), style = styles.footnote, color = p.textSecondary, maxLines = com.example.ui.design.appMaxLines(2))
                 }
-                if (onOpen != null) {
+                if (onOpen != null && !compact) {
                     Spacer(Modifier.width(10.dp))
                     AppChevron()
                 }

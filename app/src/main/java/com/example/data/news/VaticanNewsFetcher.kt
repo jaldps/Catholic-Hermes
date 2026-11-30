@@ -11,6 +11,8 @@ import okhttp3.Request
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserFactory
 import java.io.StringReader
+import java.net.NoRouteToHostException
+import java.net.UnknownHostException
 import java.util.concurrent.TimeUnit
 
 /** One story from the Vatican's own feed. */
@@ -25,7 +27,7 @@ data class VaticanNewsItem(
 
 sealed interface NewsResult {
     data class Success(val items: List<VaticanNewsItem>) : NewsResult
-    data class Failure(val reason: String) : NewsResult
+    data class Failure(val reason: String, val connectionUnavailable: Boolean = false) : NewsResult
 }
 
 /**
@@ -74,7 +76,14 @@ class VaticanNewsFetcher(
                     ?: return@use NewsResult.Failure("empty response")
                 NewsResult.Success(parse(body, limit))
             }
-        }.getOrElse { AppLog.failure(LogEvent.NEWS_FEED,it);NewsResult.Failure(it.message ?: it::class.java.simpleName) }
+        }.getOrElse { failure ->
+            AppLog.failure(LogEvent.NEWS_FEED, failure)
+            val connectionUnavailable = generateSequence(failure) { it.cause }.any {
+                it is UnknownHostException || it is NoRouteToHostException ||
+                    it is android.system.ErrnoException && it.errno in setOf(android.system.OsConstants.ENETUNREACH, android.system.OsConstants.EHOSTUNREACH)
+            }
+            NewsResult.Failure(failure.message ?: failure::class.java.simpleName, connectionUnavailable)
+        }
     }
 
     /**

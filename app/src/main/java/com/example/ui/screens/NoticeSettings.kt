@@ -246,14 +246,16 @@ internal fun NoticeSettingsSection(
             )
             Column {
                 ObligationDays.ALL.forEachIndexed { i, day ->
-                    NoticeRow(
-                        title = day.title.get(lang), subtitle = null, enabled = day.key in chosen, loaded = true,
-                        tag = "obligation_${day.key}",
-                        icon = AppIconSlot.PILGRIMAGE,
-                        clickLabel = lang.pick3("Cambiar selección", "Change selection", "Alterar seleção"),
-                        onOpen = { chosen = if (day.key in chosen) chosen - day.key else chosen + day.key },
-                        onToggle = { on -> chosen = if (on) chosen + day.key else chosen - day.key },
-                        position = groupPosition(i, ObligationDays.ALL.size)
+                    val checked = day.key in chosen
+                    AppGroupedRow(
+                        title = day.title.get(lang),
+                        position = groupPosition(i, ObligationDays.ALL.size),
+                        modifier = Modifier.testTag("notice_row_obligation_${day.key}"),
+                        leadingIcon = AppIcons.pair(AppIconSlot.PILGRIMAGE).first,
+                        onClick = { chosen = if (checked) chosen - day.key else chosen + day.key },
+                        tag = "notice_switch_obligation_${day.key}",
+                        checked = checked,
+                        trailing = { AppSwitch(checked, onCheckedChange = null) }
                     )
                 }
             }

@@ -1,5 +1,29 @@
 # T-075 · Catholic1, Estudio y vida interior
 
+## Revisión 2 · T-075c
+
+Rama `ext/T-075c` actualizada desde CatholicGPT `0f1032b8`. [Revisión del coordinador](T-075-REVIEW.md)
+
+- **Noticias.** El aviso comparte el margen de las tarjetas. «Reintentar» mantiene a la vista los artículos guardados mientras se refresca el canal. El lector distingue los fallos de DNS o de ruta mediante el tipo de excepción y su causa. Un canal vacío muestra su propio mensaje.
+- **Hábitos en horizontal.** El contador presenta «Hábitos de hoy» una sola vez. La fila del ofrecimiento usa un título compacto localizado y gana espacio para el texto. Los controles de marcar el hábito y abrir la práctica conservan sus acciones.
+- **Diario vacío.** Las tres sugerencias usan filas dentro de la misma tarjeta. Los pozos de icono se alinean con el título y la ilustración.
+- **Parroquias.** El campo en portugués dice «Cidade ou endereço».
+- **Preceptos.** Cada día tiene una sola fila accionable con título y estado de interruptor. El interruptor que se ve a la derecha es su indicador. Los dos tags existentes quedan disponibles.
+- **Filas agrupadas.** El KDoc describe dónde se aplica el tag de la fila y qué se conserva para los llamadores anteriores.
+
+### Capturas de Día
+
+- [Noticias guardadas con Reintentar](T-075c-shots/noticias-guardadas-dia.png) y [canal vacío](T-075c-shots/noticias-vacio-dia.png), 411 × 891 dp.
+- [Hoja de días de precepto](T-075c-shots/preceptos-dia.png), 411 × 891 dp.
+- [Hábitos en horizontal](T-075c-shots/habitos-horizontal-dia.png), 800 × 360 dp.
+- [Diario vacío](T-075c-shots/diario-pt-130-dia.png) y [Parroquias en portugués](T-075c-shots/parroquias-pt-130-dia.png), 320 × 891 dp con letra al 130 %.
+
+La compilación y los recorridos acotados de Noticias, preceptos, Hábitos horizontal, Diario y Parroquias terminaron con `BUILD SUCCESSFUL`. Noticias usó artículos de prueba y un fallo de conexión inyectado. El arnés comprobó que Reintentar volvía a mostrar el canal sin el aviso. En preceptos comprobó una sola acción en la fila de Todos los Santos y su cambio de estado. Las capturas se publican al 60 %.
+
+El crítico independiente disponible aprobó las seis capturas. Quedan por verificar TalkBack en un teléfono y la recepción del canal en vivo. En el horizontal de referencia, el punto medio del contador cae al inicio de la segunda línea. En la hoja de preceptos y el Diario con letra ampliada se puede seguir desplazando para llegar a las acciones finales.
+
+## Entrega original
+
 - Rama `ext/T-075`. Arrancó desde `291402f` e incorporó `8b57fbd` de `origin/CatholicGPT` (2.1.0) siguiendo el buzón.
 - Entregados 6 de 6 grupos.
 - Verificación con Gradle 9.3.1 y Java 21. Las capturas corresponden a Catholic1 en español, Día y Noche, 411 × 891 dp, renderizadas con Robolectric y reducidas al 60 %. Las imágenes se hicieron antes del merge de 2.1.0, que ajusta la barra compacta compartida.
