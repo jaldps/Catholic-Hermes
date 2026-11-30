@@ -1034,7 +1034,8 @@ private fun GuidedOfficeView(
                 title = title,
                 eyebrow = eyebrow,
                 assetPath = if (portrait) null else rememberFirstAsset(NightArt, NightArtFallback),
-                imageHeight = 230.dp
+                imageHeight = 230.dp,
+                titleContentMaxWidth = if (portrait) sheetWidth else null
             ) {
                 if (!portrait) AppGlassIconButton(
                     icon = Icons.Outlined.TextFields,
