@@ -43,8 +43,9 @@ import com.example.ui.theme.LocalAppTextStyles
 import java.text.NumberFormat
 import java.util.Locale
 
-/** Church red for errors (CATHOLIC1.md §5.6). */
-private const val ErrorRed = 0xFF9B2C2CL
+/** Church red for errors (CATHOLIC1.md §5.6); the lighter night tone matches the destructive buttons. */
+private const val ErrorRedDay = 0xFF9B2C2CL
+private const val ErrorRedNight = 0xFFE59A8EL
 
 /**
  * Settings › Updates: checks GitHub Releases, updates in place when Android
@@ -58,18 +59,22 @@ fun AppUpdateSheet(language: AppLanguage, onDismiss: () -> Unit) {
     val p = design.palette
     val styles = LocalAppTextStyles.current
     fun pick(es: String, en: String, pt: String) = when (language) { AppLanguage.ES -> es; AppLanguage.EN -> en; AppLanguage.PT -> pt }
-    val locale = when (language) { AppLanguage.ES -> Locale("es"); AppLanguage.EN -> Locale.ENGLISH; AppLanguage.PT -> Locale("pt", "BR") }
+    val locale = when (language) { AppLanguage.ES -> Locale.forLanguageTag("es"); AppLanguage.EN -> Locale.ENGLISH; AppLanguage.PT -> Locale.forLanguageTag("pt-BR") }
     fun mb(bytes: Long) = String.format(locale, "%.0f MB", bytes / 1_048_576.0)
     val percent = remember(locale) { NumberFormat.getPercentInstance(locale) }
     val installedName = remember { AppUpdater.installed(context).second }
     var auto by remember { mutableStateOf(AppUpdater.autoCheck(context)) }
     var browserMissing by remember { mutableStateOf(false) }
+    val errorRed = if (design.isDark) ErrorRedNight else ErrorRedDay
 
     LaunchedEffect(Unit) {
         val s = AppUpdater.state.value
-        if (s is UpdateState.Idle || s is UpdateState.UpToDate || (s is UpdateState.Failed && s.release == null)) {
-            AppUpdater.check(context)
-        }
+        if (s is UpdateState.UpToDate || (s is UpdateState.Failed && s.release == null)) AppUpdater.check(context)
+    }
+    // Idle while the sheet is open always means "go and look".
+    LaunchedEffect(state) {
+        browserMissing = false
+        if (state is UpdateState.Idle) AppUpdater.check(context)
     }
     // Back from Android's settings or its install prompt: carry on, or notice a closed session.
     val lifecycle = LocalLifecycleOwner.current.lifecycle
@@ -202,7 +207,7 @@ fun AppUpdateSheet(language: AppLanguage, onDismiss: () -> Unit) {
                         UpdateFailure.INCOMPATIBLE -> pick("No se puede instalar encima de esta versión", "Can't install over this version", "Não é possível instalar sobre esta versão") to manual
                         UpdateFailure.INSTALL -> pick("No se pudo instalar", "Couldn't install", "Não foi possível instalar") to manual
                     }
-                    AppBanner(title, body, accentColorHex = ErrorRed, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("app_update_error"))
+                    AppBanner(title, body, accentColorHex = errorRed, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }.testTag("app_update_error"))
                     val transient = s.reason in setOf(UpdateFailure.DOWNLOAD, UpdateFailure.VERIFY, UpdateFailure.STORAGE)
                     when {
                         release == null -> {
@@ -223,7 +228,7 @@ fun AppUpdateSheet(language: AppLanguage, onDismiss: () -> Unit) {
                 pick("Abre ${AppUpdater.RELEASES_PAGE} en otro dispositivo o instala un navegador.",
                     "Open ${AppUpdater.RELEASES_PAGE} on another device or install a browser.",
                     "Abra ${AppUpdater.RELEASES_PAGE} em outro dispositivo ou instale um navegador."),
-                accentColorHex = ErrorRed, modifier = Modifier.testTag("app_update_no_browser"))
+                accentColorHex = errorRed, modifier = Modifier.testTag("app_update_no_browser"))
             if (!busy) AppListGroup {
                 AppToggleRow(
                     title = pick("Buscar automáticamente", "Check automatically", "Procurar automaticamente"),

@@ -84,6 +84,7 @@ object AppUpdater {
             .build()
     }
     private var work: Job? = null
+    private var cleanJob: Job? = null
     @Volatile private var activeCall: Call? = null
     private val cleaned = AtomicBoolean(false)
     @Volatile private var installPermissionDeclared: Boolean? = null
@@ -120,7 +121,7 @@ object AppUpdater {
             _available.value = latest.takeIf { newer }
         }
         if (work?.isActive != true && cleaned.compareAndSet(false, true)) {
-            scope.launch { cleanDownloads(app, keep = null, installedName = name) }
+            cleanJob = scope.launch { cleanDownloads(app, keep = null, installedName = name) }
         }
         val now = System.currentTimeMillis()
         val due = now - prefs(app).getLong("last_check", 0L) > AUTO_INTERVAL_MS &&
@@ -180,7 +181,12 @@ object AppUpdater {
                         Result.failure(UpdateFailureException(UpdateFailure.CHECK))
                     }
                     else -> {
-                        val body = response.body?.takeIf { it.contentLength() <= 2L * 1024 * 1024 }?.string()
+                        val body = response.body?.let { b ->
+                            val limit = 2L * 1024 * 1024
+                            val source = b.source()
+                            // request() returns false at end of stream; true means more than the limit is waiting.
+                            if (b.contentLength() > limit || source.request(limit + 1)) null else source.buffer.readUtf8()
+                        }
                         val parsed = body?.let(AppReleaseParser::parseOrNull)
                         if (parsed == null) {
                             AppLog.failure(LogEvent.UPDATE_CHECK, level = LogLevel.WARN)
@@ -209,6 +215,7 @@ object AppUpdater {
         if (work?.isActive == true) return
         work = scope.launch {
             try {
+                cleanJob?.join()
                 val file = verifiedDownload(app, release) ?: return@launch
                 install(app, release, file)
             } catch (e: CancellationException) {
@@ -233,6 +240,7 @@ object AppUpdater {
             is UpdateState.Confirm -> s.release to s.sessionId
             else -> return
         }
+        work?.cancel()
         if (id >= 0) runCatching { context.packageManager.packageInstaller.abandonSession(id) }
         _state.value = UpdateState.Available(release, cancelled = true)
     }
@@ -289,15 +297,17 @@ object AppUpdater {
 
     // ------------------------------------------------------------------ install
 
-    internal fun onInstallStatus(context: Context, status: Int, confirm: Intent?) {
+    internal fun onInstallStatus(context: Context, sessionId: Int, status: Int, confirm: Intent?) {
         val (release, id) = when (val s = _state.value) {
             is UpdateState.Installing -> s.release to s.sessionId
             is UpdateState.Confirm -> s.release to s.sessionId
-            else -> null to -1
+            // A late answer (for example after "Cancel") must not overwrite what the person sees now.
+            else -> return
         }
+        if (sessionId >= 0 && id >= 0 && sessionId != id) return
         when (status) {
             PackageInstaller.STATUS_PENDING_USER_ACTION -> {
-                if (confirm == null || release == null) {
+                if (confirm == null) {
                     _state.value = UpdateState.Failed(release, UpdateFailure.INSTALL)
                     return
                 }
@@ -307,11 +317,12 @@ object AppUpdater {
                 if (inForeground(context)) openActivity(context, confirm)
             }
             PackageInstaller.STATUS_SUCCESS -> _state.value = UpdateState.Idle
-            PackageInstaller.STATUS_FAILURE_ABORTED ->
-                _state.value = release?.let { UpdateState.Available(it, cancelled = true) } ?: UpdateState.Idle
+            PackageInstaller.STATUS_FAILURE_ABORTED -> _state.value = UpdateState.Available(release, cancelled = true)
             PackageInstaller.STATUS_FAILURE_CONFLICT -> {
                 AppLog.failure(LogEvent.UPDATE_INSTALL)
-                _state.value = UpdateState.Failed(release, UpdateFailure.SIGNATURE)
+                // From Android 9 the signer was already compared before asking; a conflict then is something else.
+                _state.value = UpdateState.Failed(release,
+                    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.P) UpdateFailure.SIGNATURE else UpdateFailure.INSTALL)
             }
             PackageInstaller.STATUS_FAILURE_INCOMPATIBLE -> {
                 AppLog.failure(LogEvent.UPDATE_INSTALL)
@@ -334,7 +345,8 @@ object AppUpdater {
         return info.importance <= ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
     }
 
-    private fun install(context: Context, release: AppRelease, file: File) {
+    private suspend fun install(context: Context, release: AppRelease, file: File) {
+        coroutineContext.ensureActive()
         if (!installAllowed(context)) {
             _state.value = UpdateState.NeedsPermission(release)
             return
@@ -353,6 +365,7 @@ object AppUpdater {
             _state.value = UpdateState.Failed(release, UpdateFailure.SIGNATURE)
             return
         }
+        coroutineContext.ensureActive()
         _state.value = UpdateState.Installing(release)
         val installer = pm.packageInstaller
         // A session left open by a process that died half way would block nothing, but tidy it.
@@ -365,13 +378,23 @@ object AppUpdater {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 params.setPackageSource(PackageInstaller.PACKAGE_SOURCE_DOWNLOADED_FILE)
             }
+            coroutineContext.ensureActive()
             sessionId = installer.createSession(params)
             _state.value = UpdateState.Installing(release, sessionId)
             installer.openSession(sessionId).use { session ->
                 session.openWrite("base.apk", 0, file.length()).use { out ->
-                    file.inputStream().use { it.copyTo(out, 1 shl 16) }
+                    file.inputStream().use { input ->
+                        val buffer = ByteArray(1 shl 16)
+                        while (true) {
+                            coroutineContext.ensureActive()
+                            val n = input.read(buffer)
+                            if (n < 0) break
+                            out.write(buffer, 0, n)
+                        }
+                    }
                     session.fsync(out)
                 }
+                coroutineContext.ensureActive()
                 val flags = PendingIntent.FLAG_UPDATE_CURRENT or
                     (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) PendingIntent.FLAG_MUTABLE else 0)
                 val callback = PendingIntent.getBroadcast(
@@ -382,9 +405,11 @@ object AppUpdater {
                 session.commit(callback.intentSender)
             }
         } catch (e: Exception) {
-            if (e is CancellationException) throw e
-            AppLog.failure(LogEvent.UPDATE_INSTALL, e)
             if (sessionId >= 0) runCatching { installer.abandonSession(sessionId) }
+            // Cancelled by the person (or the session abandoned under us): abandonInstall already set the state.
+            if (e is CancellationException) throw e
+            if (!coroutineContext.isActive) return
+            AppLog.failure(LogEvent.UPDATE_INSTALL, e)
             _state.value = UpdateState.Failed(release, if (e is IOException) UpdateFailure.STORAGE else UpdateFailure.INSTALL)
         }
     }
@@ -496,6 +521,9 @@ object AppUpdater {
         } finally {
             activeCall = null
         }
+        coroutineContext.ensureActive()
+        // From here the download can no longer be cancelled: show "Checking the download…" without a Cancel button.
+        _state.value = UpdateState.Downloading(release, null)
         val actual = digest.digest().joinToString("") { "%02x".format(it) }
         if (written != release.apkBytes || actual != expected) {
             part.delete()
