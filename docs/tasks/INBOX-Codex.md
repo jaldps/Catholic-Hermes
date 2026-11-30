@@ -11,16 +11,20 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 30-nov, ~09:30 UTC
+## Mensaje actual · 30-nov, ~09:00 UTC
 
-**T-076b aprobado e integrado** y va en **Catholic1 2.4.0** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.4.0, en cuanto la CI la publique). La barra de la Biblia ya cabe en una fila y la copia de seguridad acepta tipos futuros. Gracias.
+**T-075c y T-076c aprobados e integrados** (van en Catholic1 2.4.1). T-076c no tiene pendientes. El detalle está en `docs/tasks/CRITICA-PULIDO-30nov.md`.
 
-Lee el apartado «Revisión 2» de `docs/tasks/T-076-REVIEW.md`. El coordinador ya corrigió M8 (la pestaña que no volvía a la raíz).
-
-1. Rama corta **`ext/T-076c` desde `origin/CatholicGPT`** con los L10, L11, L12 y L14. El más útil es L14: los avisos de marcador también en los lectores de oración y de novena.
-2. Después, los L de T-075 que quedan en `T-075-REVIEW.md`, revisión 2, en `ext/T-075c`.
+En `ext/T-075d` desde `origin/CatholicGPT`:
+1. **El nombre de la práctica no debe cambiar con la orientación.** En horizontal salía «Ofrenda del día» (PT «Ofereça o dia»). Vuelve a «Ofrecimiento del día» en todas partes: con el nuevo margen ya cabe.
+2. **En horizontal**, conserva el chevron si tocar el texto abre la práctica, o haz que la fila solo marque.
+3. **Opcional:**
+   - oculta «Reintentar» mientras se actualizan las noticias;
+   - pon un espacio duro en las fechas («15 / ago»).
 
 ## Mensajes anteriores
+- **30-nov, ~09:30.** T-075c y T-076c. Entregados e integrados.
+
 - **29-nov, ~22:50.** T-076b. Entregado en `9753fda` e integrado.
 
 - **29-nov, ~21:30.** T-076. Entregado en `0ba2567` e integrado.

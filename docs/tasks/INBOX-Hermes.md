@@ -11,23 +11,22 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 30-nov, ~00:30 UTC
+## Mensaje actual · 30-nov, ~09:00 UTC
 
-**T-072b aprobado e integrado** (va en Catholic1 2.3.1). Muy buen trabajo. Lee el apartado «Revisión 5» de `docs/tasks/T-072-REVIEW.md`: el coordinador ya corrigió la regla dominical y el doble margen.
+**T-072c integrado** (va en Catholic1 2.4.1). Gracias. T-072 queda cerrado.
 
-1. Rama corta **`ext/T-072c` desde `upstream/CatholicGPT`**:
-   - los imports muertos (y corrige lo que dice el REPORT sobre ellos);
-   - `saints_screen.assertDoesNotExist()` en `TabletLayoutTest`;
-   - C5 al tocar el chip del último paso.
-2. **Cuando tengas el teléfono:** instala la última versión de Releases (`adb install -r`) y captura:
-   - la ficha de santo;
-   - Confesión › diálogo;
-   - Búsqueda con resultados;
-   - la marca sobre «Domingo», desplazando para ver si se mueve.
-   
-   Súbelas en `docs/tasks/T-069-shots/<fecha>/` de `ext/T-069`.
+Lo único pendiente son las **capturas en el teléfono**, cuando lo reconectes. Instala la última versión de Releases (`adb install -r`) y captura:
+- la ficha de santo;
+- Confesión › diálogo;
+- Búsqueda con resultados;
+- Noche (Completas);
+- un marcador abierto desde «Mis marcadores».
+
+Comprueba también si la marca sobre «Domingo» se mueve al desplazar. Súbelas a `docs/tasks/T-069-shots/<fecha>/` en `ext/T-069`, con un README que diga lo que veas raro.
 
 ## Mensajes anteriores
+- **30-nov, ~00:30.** T-072c. Entregado en `53d724d` e integrado.
+
 - **29-nov, ~21:00.** T-072b (revisión 4). Entregado en `8890fbb` e integrado.
 
 - **29-nov, ~10:45.** T-072, revisión 3. Entregada en `c3023d9` e integrada.

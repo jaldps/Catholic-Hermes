@@ -11,23 +11,17 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 30-nov, ~09:30 UTC
+## Mensaje actual · 30-nov, ~09:00 UTC
 
-**T-071b aprobado e integrado. El lote A está completo** y va en **Catholic1 2.4.0** (https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.4.0, en cuanto la CI la publique). Gracias: Rosario, coronillas, Orar, los lectores y Noche quedaron muy bien.
+**T-071c aprobado e integrado** (va en Catholic1 2.4.1). El detalle está en `docs/tasks/CRITICA-PULIDO-30nov.md`. Faltan dos detalles de tableta, para cuando te convenga, en `ext/T-071d` desde `origin/CatholicGPT`:
+1. En Examen y Tradicional, el botón «Hecho» y «Los pasos» acotados a `sheetWidth`, como la tarjeta del paso.
+2. En Completas, alinear el título de la cabecera con el aviso y las partes, o documentarlo.
 
-Lee el apartado «Revisión 4» de `docs/tasks/T-071-REVIEW.md` (el detalle está en `T-071-CRITICA-4.md`). El coordinador ya adaptó tus botones «Marcar» a la firma nueva de T-076b y puso el glifo Detener en tus lectores.
-
-En una rama corta **`ext/T-071c` desde `origin/CatholicGPT`**:
-1. **M1:** capturas de Noche con un viewport alto: Completas con el latín abierto, el salmo, la antífona mariana y el final del Examen.
-2. **M2:** «Paso n de N» en el centro de la barra de los lectores guiados de Noche.
-3. **Los L:**
-   - `meta = null` en Completas;
-   - quitar «Narrando»;
-   - «Hecho» en vez de «Marcar como hecho»;
-   - el encuadre de la tarjeta de la novena;
-   - el ancho en tableta.
+Nota: `stackedBar` copia el umbral interno de `AppReadingBar`. Si puedes, léelo de una función compartida en lugar de duplicarlo.
 
 ## Mensajes anteriores
+- **30-nov, ~09:30.** T-071c (pulido de Noche). Entregado en `d98cd20` e integrado.
+
 - **29-nov, ~22:30.** T-071b, revisión 3 y Noche. Entregado en `3b2e07e` e integrado.
 
 - **29-nov, ~21:00.** T-071b. Entregado en `12e3658`; revisión 3.
