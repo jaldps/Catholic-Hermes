@@ -33,6 +33,7 @@ import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.semantics.verticalScrollAxisRange
 import androidx.compose.ui.semantics.scrollBy
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.role
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -859,14 +860,16 @@ fun AppMenu(expanded: Boolean, onDismiss: () -> Unit, items: List<AppMenuItem>, 
 
 /** Chip that opens an [AppMenu] (label + chevron down), e.g. "Misterios Luminosos ⌄". */
 @Composable
-fun AppMenuChip(label: String, items: List<AppMenuItem>, modifier: Modifier = Modifier, icon: ImageVector? = null, tag: String? = null) {
+fun AppMenuChip(label: String, items: List<AppMenuItem>, modifier: Modifier = Modifier, icon: ImageVector? = null, tag: String? = null,
+                spokenLabel: String? = null) {
     val p = LocalAppDesign.current.palette
     val styles = LocalAppTextStyles.current
     var open by remember { mutableStateOf(false) }
     Box(modifier) {
         Row(
-            Modifier.heightIn(min = 44.dp).lumenPress({ open = true }, 0.96f)
+            Modifier.heightIn(min = 48.dp).lumenPress({ open = true }, 0.96f)
                 .lumenGlass(LocalAppDesign.current.shapes.button, strong = true)
+                .semantics { role = Role.DropdownList; if (spokenLabel != null) contentDescription = spokenLabel }
                 .tag(tag).padding(horizontal = 16.dp, vertical = 9.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

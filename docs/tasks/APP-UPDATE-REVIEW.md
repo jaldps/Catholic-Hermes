@@ -18,3 +18,13 @@ Petición del dueño: buscar actualizaciones, actualizar dentro de la app cuando
 ## Pendiente
 - Probar en el teléfono del dueño por `adb`: cancelar en el aviso de Android, app en segundo plano durante «Preparando la instalación…», volver de conceder el permiso.
 - Mejoras menores: enlace a «Copia de seguridad» en el aviso de firma distinta; inyectar el permiso desde `hermes-preview.gradle` en vez de `src/debug`.
+
+# 2.5.1 · Mis prácticas, Hábitos, victoria y barra compacta (dueño, 30-nov)
+- Inicio: «Mis prácticas» arriba del todo; contador de 112 dp con frase de ánimo; todo el bloque abre Hábitos; sin fila «Abrir Mi camino».
+- Hábitos: sin la tarjeta «Tentaciones y victorias» (vive en Mi camino).
+- «Registrar victoria»: el tipo se elige con un desplegable (48 dp, anunciado como lista con su pregunta, marca en la opción elegida).
+- Barra compacta al desplazar: logotipo a la izquierda y título centrado.
+- Componentes compartidos: `AppMenuChip` a 48 dp con rol de lista; pista de los anillos Catholic1 visible a 0.
+- Crítico: APROBADO CON CAMBIOS → APROBADO. Capturas ES día/noche, Inicio al 150 %, Rosario, Explorar y Parroquias sin saltos.
+- Pendiente del dueño: con los primeros pasos sin terminar, ¿«Comienza aquí» encima del contador? (por defecto, no).
+- Primera versión que se puede instalar desde la app (Ajustes › Actualizaciones) sobre la 2.5.0.

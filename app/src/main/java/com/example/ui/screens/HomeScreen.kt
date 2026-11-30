@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
+import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.outlined.Church
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.IosShare
@@ -55,6 +57,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -366,6 +369,12 @@ fun HomeScreen(
             }
         }
 
+        // Owner, 30-nov: «Mis prácticas» first, with a counter that invites the day's practice.
+        if (dao != null) item(key = "my_practices") {
+            FidelityCard(dao = dao, currentLanguage = currentLanguage, onOpenHabits = onNavigateToHabits, onOpenTemptations = onOpenTemptations)
+            Spacer(Modifier.height(ClusterGap))
+        }
+
         item(key = "home_quick_access") {
             data class Quick(val label: String, val icon: ImageVector, val onClick: () -> Unit, val tag: String)
             val quick = listOf(
@@ -447,11 +456,6 @@ fun HomeScreen(
                 DailyPrayerRow(currentPrayerSlot, strings("Ahora", "Now", "Agora"))
                 DailyPrayerRow(nextPrayerSlot, strings("Después", "Next", "Depois"))
             }
-            Spacer(Modifier.height(ClusterGap))
-        }
-
-        if (dao != null) item(key = "my_practices") {
-            FidelityCard(dao = dao, currentLanguage = currentLanguage, onOpenHabits = onNavigateToHabits, onOpenTemptations = onOpenTemptations)
             Spacer(Modifier.height(ClusterGap))
         }
 
@@ -796,9 +800,9 @@ private fun MarginalQuote(text: String) {
 
 /**
  * Today's spiritual fidelity from the fixed rule of twelve ([DailyRule], the
- * same ids and goal as the Habits screen): a ring "N / 12", one line of copy
- * and ONE capsule that opens Habits (where the temptation log and the month
- * calendar live).
+ * same ids and goal as the Habits screen), first on Home (owner, 30-nov): a
+ * large ring "N de 12" with a word of encouragement; the whole counter opens
+ * Habits. Below it, one row to Temptations and victories in Mi camino.
  */
 @Composable
 private fun FidelityCard(
@@ -824,26 +828,49 @@ private fun FidelityCard(
     val points = remember(completions, todayKey) { completions?.let { DailyRule.countsFrom(it)[todayKey] ?: 0 } }
     val total = DailyRule.habits.size
     AppSectionHeader(title = strings("Mis prácticas", "My practices", "Minhas práticas"), modifier = Modifier.testTag("home_practices_heading"))
+    val done = points ?: 0
+    // A word of encouragement that grows with the day; never a reproach.
+    val cheer = when {
+        points == null -> ""
+        done == 0 -> strings("Empieza con una práctica", "Begin with one practice", "Comece com uma prática")
+        done >= total -> strings("¡Día completo! Gracias a Dios", "A full day! Thanks be to God", "Dia completo! Graças a Deus")
+        done * 2 >= total -> strings("¡Vas muy bien!", "You're doing well!", "Você vai muito bem!")
+        else -> strings("Buen comienzo", "A good start", "Bom começo")
+    }
+    val openLabel = strings("Abrir hábitos", "Open habits", "Abrir hábitos")
     AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("home_fidelity_card")) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.testTag("home_habit_tracker_card")) {
-            AppProgressRing(progress = (points ?: 0).toFloat() / total, size = 76.dp, stroke = 5.dp) {
-                Text(points?.toString() ?: "…", style = styles.title2, color = palette.textPrimary, modifier = Modifier.testTag("home_fidelity_count"))
-            }
-            Spacer(Modifier.width(16.dp))
-            Column(Modifier.weight(1f)) {
-                Text(strings("de $total hoy", "of $total today", "de $total hoje"), style = styles.headline, color = palette.textPrimary)
-                Spacer(Modifier.height(4.dp))
-                Text(strings("Oración y caridad, a tu ritmo", "Prayer and charity, at your pace", "Oração e caridade, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
+        // The whole counter opens Habits (one destination, one target).
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .clip(design.shapes.card)
+                .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onOpenHabits)
+                .testTag("home_fidelity_open_habits")
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp).testTag("home_habit_tracker_card")) {
+                // With large text only the figure stays inside the ring; "de 12" moves beside it.
+                AppProgressRing(progress = done.toFloat() / total, size = 112.dp, stroke = 9.dp) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(points?.toString() ?: "…", style = if (largeLabels) styles.title1 else styles.largeTitle, color = palette.textPrimary, maxLines = 1, modifier = Modifier.testTag("home_fidelity_count"))
+                        if (!largeLabels) Text(strings("de $total", "of $total", "de $total"), style = styles.caption, color = palette.textSecondary)
+                    }
+                }
+                Spacer(Modifier.width(18.dp))
+                Column(Modifier.weight(1f)) {
+                    if (largeLabels) Text(strings("de $total hoy", "of $total today", "de $total hoje"), style = styles.subhead, color = palette.textSecondary)
+                    if (cheer.isNotEmpty()) Text(cheer, style = styles.title3, color = palette.textPrimary, modifier = Modifier.testTag("home_fidelity_cheer"))
+                    Spacer(Modifier.height(4.dp))
+                    Text(strings("Oración y caridad, a tu ritmo", "Prayer and charity, at your pace", "Oração e caridade, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
+                    Spacer(Modifier.height(10.dp))
+                    // The link repeats the block's own action: silent for TalkBack.
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clearAndSetSemantics {}) {
+                        Text(strings("Ver mis hábitos", "See my habits", "Ver meus hábitos"), style = styles.subhead.copy(fontWeight = FontWeight.SemiBold), color = palette.textPrimary)
+                        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = palette.textSecondary, modifier = Modifier.size(20.dp))
+                    }
+                }
             }
         }
-        Spacer(Modifier.height(12.dp))
-        AppListRow(
-            title = strings("Abrir Mi camino", "Open My path", "Abrir Meu caminho"),
-            subtitle = strings("Hábitos, diario", "Habits, journal", "Hábitos, diário"),
-            leadingIcon = AppIcons.pair(AppIconSlot.PATH).first,
-            onClick = onOpenHabits,
-            modifier = Modifier.testTag("home_fidelity_open_habits")
-        )
+        Spacer(Modifier.height(8.dp))
         AppListRow(
             title = if (largeLabels) strings("Caídas y victorias", "Falls and victories", "Quedas e vitórias") else strings("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
             subtitle = if (largeLabels) strings("Ayuda y oración", "Help and prayer", "Ajuda e oração") else strings("Registra una caída o una victoria", "Record a fall or a victory", "Registre uma queda ou uma vitória"),
