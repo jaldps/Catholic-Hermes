@@ -60,6 +60,10 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
+        <!-- Result of a self-update session (preview builds only; see AppUpdater). -->
+        <receiver
+            android:name=".data.update.UpdateInstallReceiver"
+            android:exported="false" />
         <receiver
             android:name=".data.reminders.ReminderReceiver"
             android:exported="false" />

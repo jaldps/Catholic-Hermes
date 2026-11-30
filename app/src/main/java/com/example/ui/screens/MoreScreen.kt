@@ -111,7 +111,7 @@ private val StudyTags = listOf(
 )
 private val InnerLifeTags = listOf("nav_my_path")
 private val ChurchTodayTags = listOf("nav_parishes", "nav_pilgrimage", "nav_churches_news")
-private val SettingsTags = listOf("app_bar_theme_button", "font_settings_button", "settings_welcome_profile", "backup_entry", "error_report_entry", "calendar_rules_settings", "app_bar_lang_button", "preferences_recovery_settings")
+private val SettingsTags = listOf("app_bar_theme_button", "font_settings_button", "settings_welcome_profile", "backup_entry", "app_update_entry", "error_report_entry", "calendar_rules_settings", "app_bar_lang_button", "preferences_recovery_settings")
 
 /**
  * Explore — the sixth tab: everything that does not earn a place in the tab

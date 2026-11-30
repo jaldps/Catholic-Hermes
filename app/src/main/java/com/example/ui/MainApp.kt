@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BugReport
+import androidx.compose.material.icons.outlined.SystemUpdate
 import androidx.compose.material.icons.outlined.SaveAlt
 import androidx.compose.material.icons.outlined.AutoStories
 import androidx.compose.material.icons.outlined.Language
@@ -482,6 +483,11 @@ fun MainApp(
     var showCalendarRules by remember { mutableStateOf(false) }
     var showBackup by rememberSaveable { mutableStateOf(false) }
     var showErrorReport by rememberSaveable { mutableStateOf(false) }
+    var showAppUpdate by rememberSaveable { mutableStateOf(false) }
+    val updateContext = androidx.compose.ui.platform.LocalContext.current
+    val updateSupported = remember { com.example.data.update.AppUpdater.isSupported(updateContext) }
+    val updateAvailable by com.example.data.update.AppUpdater.available.collectAsState()
+    LaunchedEffect(Unit) { com.example.data.update.AppUpdater.onLaunch(updateContext) }
     var showPreferenceRecovery by remember { mutableStateOf(false) }
     val preferenceWrites by com.example.data.persistence.PersonalDataCommands.states.collectAsState()
     val failedPreferenceKeys = preferenceWrites.filter { (key, state) -> state.status == com.example.data.persistence.PersonalDataCommands.Status.ERROR }.keys.toList()
@@ -1165,6 +1171,12 @@ fun MainApp(
                                     onOpen = { showJourneyChoice = true }, icon = Icons.Outlined.Tune
                                 ),
                                 MoreEntry(
+                                    title = when (currentLanguage) { AppLanguage.ES -> "Actualizaciones"; AppLanguage.EN -> "Updates"; AppLanguage.PT -> "Atualizações" },
+                                    value = updateAvailable?.let { v -> when (currentLanguage) { AppLanguage.ES -> "$v disponible"; AppLanguage.EN -> "$v available"; AppLanguage.PT -> "$v disponível" } },
+                                    iconSlot = AppIconSlot.MORE, tag = "app_update_entry",
+                                    onOpen = { showAppUpdate = true }, icon = Icons.Outlined.SystemUpdate
+                                ).takeIf { updateSupported },
+                                MoreEntry(
                                     title = when (currentLanguage) { AppLanguage.ES -> "Enviar informe de errores"; AppLanguage.EN -> "Send error report"; AppLanguage.PT -> "Enviar relatório de erros" },
                                     iconSlot = AppIconSlot.MORE, tag = "error_report_entry", onOpen = { showErrorReport = true }, icon = Icons.Outlined.BugReport
                                 ),
@@ -1262,6 +1274,9 @@ fun MainApp(
             saving = preferenceWrites.values.any { it.status == com.example.data.persistence.PersonalDataCommands.Status.SAVING })
     }
 
+    if (showAppUpdate) {
+        com.example.ui.update.AppUpdateSheet(currentLanguage) { showAppUpdate = false }
+    }
     if (showErrorReport) {
         com.example.ui.diagnostics.ErrorReportSheet(currentLanguage) { showErrorReport = false }
     }
