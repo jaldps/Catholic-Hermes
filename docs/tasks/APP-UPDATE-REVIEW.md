@@ -28,3 +28,10 @@ Petición del dueño: buscar actualizaciones, actualizar dentro de la app cuando
 - Crítico: APROBADO CON CAMBIOS → APROBADO. Capturas ES día/noche, Inicio al 150 %, Rosario, Explorar y Parroquias sin saltos.
 - Decisión del dueño (30-nov): «Mis prácticas» siempre arriba, también para quien empieza; «Comienza aquí» sigue debajo.
 - Primera versión que se puede instalar desde la app (Ajustes › Actualizaciones) sobre la 2.5.0.
+
+# 2.5.2 · Lecturas del día (dueño, 30-nov)
+- **Fallo:** el feed de Vatican News en español del 30-nov abrió cada lectura solo con su cita, sin «Lectura de…»; el parser no encontraba lecturas y caía al leccionario incluido (vacío en ferias). Ahora una cita sola abre la lectura con rótulo deducido (Lectura / Salmo responsorial / Evangelio); se reconocen «Primera/Segunda lectura» y «Comienzo del libro…» (domingos: «Segunda lectura» ya no se cuela en la primera).
+- **Decisión del dueño:** la reflexión del Papa va aparte del Evangelio, en la tarjeta «Palabras del Papa» (o «Comentario» si la atribución no es de un Papa), con la fuente como línea al pie. Se separa solo si el párrafo va pegado al Evangelio en el feed y termina con la atribución y el año.
+- Tests con los feeds reales guardados (15 días × ES/EN/PT): VaticanGospelNoHeadingsTest 7/7, VaticanGospelTest 7/7, VaticanReadingsCacheTest 4/4, MassVaticanSourceTest 2/2; capturas MassPopeWordsShotTest.
+- Crítico: APROBADO CON CAMBIOS → APROBADO (dos rondas); sus L1–L3 aplicados.
+- Pendiente: subtítulo de «Liturgia del día» en Inicio desde el leccionario incluido; «Escuchar» para la tarjeta del Papa (a decidir).

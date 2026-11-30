@@ -2326,6 +2326,35 @@ internal fun DailyMissalView(
             }
         }
 
+        // The Pope's words after the Gospel stand apart from Scripture (owner, 30-nov).
+        vatican?.commentary?.let { full ->
+            // The closing "(Papa Francisco, Ángelus, …)" becomes a source line; the label names a Pope only when it says so.
+            val source = Regex("\\(([^()]{3,200}\\d{4})\\)\\s*\\.?$").find(full)
+            val words = source?.let { full.substring(0, it.range.first).trimEnd() } ?: full
+            val byPope = source != null && Regex("Papa|Pope|Benedict|Benedicto|Bento|Juan Pablo|João Paulo|John Paul", RegexOption.IGNORE_CASE)
+                .containsMatchIn(source.groupValues[1])
+            item(key = "pope_words") {
+                Column(Modifier.padding(top = 36.dp).testTag("mass_pope_words")) {
+                    Text(
+                        if (byPope) currentLanguage.pick("Palabras del Papa", "The Pope's words", "Palavras do Papa")
+                        else currentLanguage.pick("Comentario", "Commentary", "Comentário"),
+                        style = styles.eyebrow, color = p.textSecondary,
+                        modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp, vertical = 8.dp).semantics { heading() }
+                    )
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                        AppCard(Modifier.widthIn(max = sheetWidth).padding(horizontal = design.spacing.gutter)) {
+                            Text(words, style = styles.body, color = p.textPrimary)
+                            if (source != null) {
+                                Spacer(Modifier.height(12.dp))
+                                Text("— " + source.groupValues[1].trim(), style = styles.footnote, color = p.textSecondary,
+                                    modifier = Modifier.testTag("mass_pope_words_source"))
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         if (showLocalNote && showLocalSelection) {
             bundledLessons.forEachIndexed { i, lesson ->
                 item(key = "local_lesson_$i") {
