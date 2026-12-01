@@ -10,7 +10,7 @@ Desde la 1.8.22, cada versión se publica también en **Releases** (columna dere
 - Pantalla de inicio de Android: nuevo widget «Mis prácticas». «Día litúrgico» y «Mi camino» se adaptan a tamaños pequeños.
 - Coronillas: corregido el orden de las cuentas y las oraciones en varias guías. Al volver a elegir una coronilla terminada, empieza desde el principio. La actualización conserva la oración guardada donde hay una correspondencia. En la coronilla de la Madre de la Eucaristía, algunos pasos corregidos reanudan al inicio del grupo correspondiente.
 
-No se ha probado en un teléfono físico.
+[Metadatos](../docs/quality/release-2.5.3/APK.json). No se ha probado en un teléfono físico.
 
 ## Catholic1 2.5.2
 

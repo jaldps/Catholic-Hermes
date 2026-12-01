@@ -1,0 +1,34 @@
+{
+  "version_name": "2.5.3",
+  "version_code": 61,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "file": "Catholic1-2.5.3.apk",
+  "sha256": "c9284f2812b6c7e97099bb458ef45fbc07047fc250b6093fa80c77540605fe64",
+  "bytes": 111673933,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1–2.5.2 (same package and key); from 2.5.0, Explore › Settings › Updates",
+  "built_from": "CatholicGPT at 3df620646f4ea666b0a67754a9d61aa64ca08323",
+  "published_as": "GitHub Release v2.5.3 «Catholic1 2.5.3», built and signed by CI",
+  "download": "https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.3/Catholic1-2.5.3.apk",
+  "build_run": "https://github.com/jaldps/Catholic-Hermes/actions/runs/46711881786",
+  "changes": [
+    "Scripture Study course selector shows the progress of every course.",
+    "New My Practices widget and responsive Liturgical Day and My Path widgets.",
+    "Chaplet steps and bead gestures follow the prayer; six chaplets migrate saved positions after order corrections."
+  ],
+  "tests": [
+    "28 focused tests passed, 0 failed; 2 duplicate legacy theme captures skipped.",
+    "Chaplet validator: 55 files, 959 steps, 0 errors.",
+    "Independent review of Day/Night captures, including compact widgets at 130% font size.",
+    "Downloaded the release asset and checked SHA-256, byte count, Android package, version and signature."
+  ],
+  "known_limitations": [
+    "No physical-phone install or launcher QA.",
+    "At 180×60 dp and 130% font, the Liturgical Day widget shortens long lines visually; its accessible summary retains them.",
+    "Eleven legacy positions in the Mother of the Eucharist chaplet fall back to the opening of the corresponding decade."
+  ],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}
