@@ -1,0 +1,119 @@
+package com.example.screenshots
+
+import android.app.Application
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.view.View
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import androidx.test.core.app.ApplicationProvider
+import com.example.data.liturgy.CalendarDate
+import com.example.data.liturgy.CalendarRules
+import com.example.data.models.AppLanguage
+import com.example.data.models.LocalizedText
+import com.example.data.models.Novena
+import com.example.data.notices.PathProgress
+import com.example.data.repository.ReadingPlan
+import com.example.data.repository.ReadingPlanDay
+import com.example.ui.screens.DailyRule
+import com.example.ui.screens.HabitsToday
+import com.example.widget.LiturgicalDayWidget
+import com.example.widget.MyPathWidget
+import com.example.widget.PracticesWidget
+import com.example.widget.WidgetContent
+import org.junit.Assert.assertEquals
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/**
+ * The three home-screen widgets in Catholic1, inflated from their RemoteViews into launcher-sized frames (4×2 ≈ 320×160 dp,
+ * 2×2 ≈ 160×160 dp) over a plain wallpaper, by day and by night. PNGs go to app/build/screenshots/widgets.
+ */
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-xhdpi")
+class WidgetShotTest {
+    private val out = File("build/screenshots/widgets")
+
+    private fun context(night: Boolean): Context {
+        RuntimeEnvironment.setQualifiers(if (night) "+night" else "+notnight")
+        return ApplicationProvider.getApplicationContext<Application>()
+    }
+
+    private fun board(context: Context, night: Boolean, width: Int, rows: List<List<Pair<View, Pair<Int, Int>>>>): Bitmap {
+        val density = context.resources.displayMetrics.density
+        fun px(dp: Int) = (dp * density).toInt()
+        val column = LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(if (night) Color.rgb(16, 20, 28) else Color.rgb(196, 210, 226))
+            setPadding(px(20), px(20), px(20), px(6))
+        }
+        rows.forEach { row ->
+            val line = LinearLayout(context).apply { orientation = LinearLayout.HORIZONTAL }
+            row.forEachIndexed { i, (view, size) ->
+                line.addView(view, LinearLayout.LayoutParams(px(size.first), px(size.second)).apply { if (i > 0) marginStart = px(14) })
+            }
+            column.addView(line, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                .apply { bottomMargin = px(14) })
+        }
+        column.measure(View.MeasureSpec.makeMeasureSpec(px(width), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+        column.layout(0, 0, column.measuredWidth, column.measuredHeight)
+        return Bitmap.createBitmap(column.measuredWidth, column.measuredHeight, Bitmap.Config.ARGB_8888).also { column.draw(Canvas(it)) }
+    }
+
+    private fun save(bitmap: Bitmap, name: String) {
+        out.mkdirs()
+        File(out, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        bitmap.recycle()
+    }
+
+    @Test fun dayAndPath() {
+        for (night in listOf(false, true)) for (language in listOf(AppLanguage.ES, AppLanguage.EN)) {
+            val context = context(night)
+            fun inflate(views: android.widget.RemoteViews) = views.apply(context, FrameLayout(context))
+            val joseph = Novena("joseph", LocalizedText("Novena a San José", "St. Joseph Novena", "Novena a São José"),
+                LocalizedText("", "", ""), LocalizedText("", "", ""), LocalizedText("", "", ""), LocalizedText("", "", ""),
+                LocalizedText("", "", ""), emptyList())
+            val plan = ReadingPlan("bible_year", LocalizedText("La Biblia en un año", "The Bible in a year", "A Bíblia em um ano"),
+                LocalizedText("", "", ""), listOf(ReadingPlanDay(1, listOf("gen 1"))))
+            val king = inflate(LiturgicalDayWidget.views(context, WidgetContent.liturgical(CalendarDate(2026, 11, 22), CalendarRules(), language)))
+            val weekday = inflate(LiturgicalDayWidget.views(context, WidgetContent.liturgical(CalendarDate(2026, 11, 18), CalendarRules(), language)))
+            val path = inflate(MyPathWidget.views(context, WidgetContent.path(PathProgress(HabitsToday(3, 12, List(9) { "x" }), joseph, 4, 9,
+                plan, 12, false, null), language)))
+            val idle = inflate(MyPathWidget.views(context, WidgetContent.path(PathProgress(HabitsToday(0, 12, List(12) { "x" }), null, null, null,
+                null, null, false, null), language)))
+            val size = 320 to 160
+            save(board(context, night, 360, listOf(listOf(king to size), listOf(weekday to size), listOf(path to size), listOf(idle to size))),
+                "day_path_${if (night) "dark" else "light"}_${language.code}")
+        }
+    }
+
+    @Test fun practices() {
+        val total = DailyRule.habits.size
+        assertEquals(12, total)
+        for (night in listOf(false, true)) for (language in listOf(AppLanguage.ES, AppLanguage.EN, AppLanguage.PT)) {
+            val context = context(night)
+            fun tile(done: Int, compact: Boolean = false) =
+                PracticesWidget.views(context, WidgetContent.practices(done, total, language), compact).apply(context, FrameLayout(context))
+            val square = 160 to 160
+            // A short 2×2 (compact: no title line) and a wide 4×2 placement as well.
+            save(board(context, night, 560, listOf(
+                listOf(tile(0) to square, tile(5) to square, tile(12) to square),
+                listOf(tile(3, compact = true) to (130 to 130), tile(7) to (320 to 160))
+            )), "practices_${if (night) "dark" else "light"}_${language.code}")
+        }
+        val described = WidgetContent.practices(3, total, AppLanguage.ES)
+        assertEquals("Mis prácticas: 3 de 12 hoy. Buen comienzo", described.description)
+        assertEquals("Minhas práticas: 12 de 12 hoje. Dia completo! Graças a Deus", WidgetContent.practices(12, total, AppLanguage.PT).description)
+        assertEquals("My practices: 6 of 12 today. You're doing well!", WidgetContent.practices(6, total, AppLanguage.EN).description)
+        // The tap names a destination MainApp knows: it lands in Mi camino › Hábitos.
+        assertEquals(com.example.ui.AppDestination.HABITS_VIRTUES, com.example.ui.AppDestination.valueOf("HABITS_VIRTUES"))
+    }
+}

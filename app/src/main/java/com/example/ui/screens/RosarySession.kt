@@ -74,8 +74,12 @@ internal sealed interface RosaryEvent {
     /** Leave the optional prayer on screen for the next required one. */
     object SkipOptional : Move
     object ToggleInstructions : RosaryEvent
-    /** Starts (or, if already on it, resumes) another chaplet of the catalogue. */
-    data class PickChaplet(val id: String) : RosaryEvent
+    /**
+     * Starts (or, if already on it, resumes) another chaplet of the catalogue. [stepCount] is that
+     * chaplet's length, when known: a chaplet left on its last prayer was finished, so picking it
+     * again starts it over instead of reopening it on its «Amén».
+     */
+    data class PickChaplet(val id: String, val stepCount: Int = 0) : RosaryEvent
 }
 
 internal data class RosarySession(
@@ -120,9 +124,9 @@ internal data class RosarySession(
         RosaryEvent.Previous -> withStep(step - 1, steps)
         RosaryEvent.SkipOptional -> steps.firstRequiredAfter(step)?.let { withStep(it, steps) } ?: this
         RosaryEvent.ToggleInstructions -> copy(instructionsOn = !instructionsOn)
-        // The same chaplet keeps its place; another one starts at its first prayer.
+        // The same chaplet keeps its place unless it was finished; another one starts at its first prayer.
         is RosaryEvent.PickChaplet ->
-            if (event.id == chapletId) copy(devotion = Devotion.OTHER)
+            if (event.id == chapletId && (event.stepCount <= 0 || chapletStep < event.stepCount - 1)) copy(devotion = Devotion.OTHER)
             else copy(devotion = Devotion.OTHER, chapletId = event.id, chapletStep = 0)
     }
 

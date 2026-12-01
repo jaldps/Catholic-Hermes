@@ -107,18 +107,13 @@
       }
     },
     {
-      "bead": 6,
-      "text": {
-        "es": "Por el Corazón doloroso, sangrante e inmaculado de María, y en unión con el sufrimiento de su Hijo Jesús en la Cruz, imploro del Padre la gracia de la conversión del mundo.",
-        "en": "Through the Sorrowful, Bleeding, Immaculate Heart of Mary, and in union with the suffering of her Son, Jesus, on the Cross, I implore of the Father, the grace of the conversion for the world.",
-        "pt": "Pelo Coração doloroso, sangrante e imaculado de Maria, e em união com o sofrimento do seu Filho Jesus na Cruz, imploro do Pai a graça da conversão do mundo."
-      },
-      "repeat": 10,
+      "bead": 5,
       "rubric": {
         "es": "Se reza en conjunto",
         "en": "Said together",
         "pt": "Rezado em conjunto"
-      }
+      },
+      "prayerRef": "hail_mary"
     },
     {
       "bead": 5,
@@ -134,13 +129,40 @@
       }
     },
     {
-      "bead": 5,
+      "bead": 6,
+      "text": {
+        "es": "Por el Corazón doloroso, sangrante e inmaculado de María, y en unión con el sufrimiento de su Hijo Jesús en la Cruz, imploro del Padre la gracia de la conversión del mundo.",
+        "en": "Through the Sorrowful, Bleeding, Immaculate Heart of Mary, and in union with the suffering of her Son, Jesus, on the Cross, I implore of the Father, the grace of the conversion for the world.",
+        "pt": "Pelo Coração doloroso, sangrante e imaculado de Maria, e em união com o sofrimento do seu Filho Jesus na Cruz, imploro do Pai a graça da conversão do mundo."
+      },
+      "repeat": 10,
+      "rubric": {
+        "es": "Se reza en conjunto",
+        "en": "Said together",
+        "pt": "Rezado em conjunto"
+      }
+    },
+    {
+      "bead": 7,
       "rubric": {
         "es": "Se reza en conjunto",
         "en": "Said together",
         "pt": "Rezado em conjunto"
       },
       "prayerRef": "hail_mary"
+    },
+    {
+      "bead": 7,
+      "text": {
+        "es": "Santa Madre María, Medianera de todas las gracias, obtén de Dios para nosotros la conversión del mundo.",
+        "en": "Holy Mother Mary, Mediatrix of all graces, obtain for us from God, the conversion of the world.",
+        "pt": "Santa Mãe Maria, Mediadora de todas as graças, obtém de Deus para nós a conversão do mundo."
+      },
+      "rubric": {
+        "es": "Se reza en conjunto",
+        "en": "Said together",
+        "pt": "Rezado em conjunto"
+      }
     },
     {
       "bead": 8,
@@ -157,7 +179,16 @@
       }
     },
     {
-      "bead": 7,
+      "bead": 9,
+      "rubric": {
+        "es": "Se reza en conjunto",
+        "en": "Said together",
+        "pt": "Rezado em conjunto"
+      },
+      "prayerRef": "hail_mary"
+    },
+    {
+      "bead": 9,
       "text": {
         "es": "Santa Madre María, Medianera de todas las gracias, obtén de Dios para nosotros la conversión del mundo.",
         "en": "Holy Mother Mary, Mediatrix of all graces, obtain for us from God, the conversion of the world.",
@@ -168,15 +199,6 @@
         "en": "Said together",
         "pt": "Rezado em conjunto"
       }
-    },
-    {
-      "bead": 7,
-      "rubric": {
-        "es": "Se reza en conjunto",
-        "en": "Said together",
-        "pt": "Rezado em conjunto"
-      },
-      "prayerRef": "hail_mary"
     },
     {
       "bead": 10,
@@ -193,7 +215,16 @@
       }
     },
     {
-      "bead": 9,
+      "bead": 11,
+      "rubric": {
+        "es": "Se reza en conjunto",
+        "en": "Said together",
+        "pt": "Rezado em conjunto"
+      },
+      "prayerRef": "hail_mary"
+    },
+    {
+      "bead": 11,
       "text": {
         "es": "Santa Madre María, Medianera de todas las gracias, obtén de Dios para nosotros la conversión del mundo.",
         "en": "Holy Mother Mary, Mediatrix of all graces, obtain for us from God, the conversion of the world.",
@@ -204,15 +235,6 @@
         "en": "Said together",
         "pt": "Rezado em conjunto"
       }
-    },
-    {
-      "bead": 9,
-      "rubric": {
-        "es": "Se reza en conjunto",
-        "en": "Said together",
-        "pt": "Rezado em conjunto"
-      },
-      "prayerRef": "hail_mary"
     },
     {
       "bead": 12,
@@ -229,7 +251,16 @@
       }
     },
     {
-      "bead": 11,
+      "bead": 13,
+      "rubric": {
+        "es": "Se reza en conjunto",
+        "en": "Said together",
+        "pt": "Rezado em conjunto"
+      },
+      "prayerRef": "hail_mary"
+    },
+    {
+      "bead": 13,
       "text": {
         "es": "Santa Madre María, Medianera de todas las gracias, obtén de Dios para nosotros la conversión del mundo.",
         "en": "Holy Mother Mary, Mediatrix of all graces, obtain for us from God, the conversion of the world.",
@@ -240,15 +271,6 @@
         "en": "Said together",
         "pt": "Rezado em conjunto"
       }
-    },
-    {
-      "bead": 11,
-      "rubric": {
-        "es": "Se reza en conjunto",
-        "en": "Said together",
-        "pt": "Rezado em conjunto"
-      },
-      "prayerRef": "hail_mary"
     },
     {
       "bead": 14,
@@ -265,28 +287,6 @@
       }
     },
     {
-      "bead": 13,
-      "text": {
-        "es": "Santa Madre María, Medianera de todas las gracias, obtén de Dios para nosotros la conversión del mundo.",
-        "en": "Holy Mother Mary, Mediatrix of all graces, obtain for us from God, the conversion of the world.",
-        "pt": "Santa Mãe Maria, Mediadora de todas as graças, obtém de Deus para nós a conversão do mundo."
-      },
-      "rubric": {
-        "es": "Se reza en conjunto",
-        "en": "Said together",
-        "pt": "Rezado em conjunto"
-      }
-    },
-    {
-      "bead": 13,
-      "rubric": {
-        "es": "Se reza en conjunto",
-        "en": "Said together",
-        "pt": "Rezado em conjunto"
-      },
-      "prayerRef": "hail_mary"
-    },
-    {
       "bead": null,
       "prayerRef": "glory_be",
       "repeat": 3
@@ -296,7 +296,7 @@
       "prayerRef": "salve_regina"
     }
   ],
-  "notes": "Texto literal de Catholic Doors. La fuente pide Avemaría en las cuentas grandes y Salve al principio y al final. Auditoría: la fuente pide Avemaría en TODAS las cuentas grandes y después la jaculatoria «Santa Madre María»; se añade la Avemaría que faltaba en las cinco grandes. En la introducción se reza una sola Avemaría en la segunda cuenta, como dice la fuente.",
+  "notes": "Texto literal de Catholic Doors. La fuente pide Avemaría en las cuentas grandes y Salve al principio y al final. Auditoría: la fuente pide Avemaría en TODAS las cuentas grandes y después la jaculatoria «Santa Madre María»; se añade la Avemaría que faltaba en las cinco grandes. En la introducción se reza una sola Avemaría en la segunda cuenta, como dice la fuente. Auditoría del flujo (30-nov-2026): en cada decena se reza primero la cuenta grande (Avemaría y después «Santa Madre María») y luego las diez pequeñas, en el orden del hilo desde la medalla.",
   "image": "conversion-coronilla",
   "variables": [],
   "promise": null,

@@ -257,6 +257,14 @@ internal class PrayerGuide(
 
     fun firstStepOn(bead: Int): Int = steps.indexOfFirst { it.bead == bead }
 
+    /**
+     * Where a tap or a drag onto [bead] goes from step [current]: the first prayer said on it. The bead
+     * already in hand keeps its place (tapping it never sends the person back to its first prayer),
+     * and a bead no prayer rests on goes nowhere.
+     */
+    fun stepForBead(bead: Int, current: Int): Int? =
+        if (steps.getOrNull(current)?.bead == bead) null else firstStepOn(bead).takeIf { it >= 0 }
+
     /** Moving one step forward from [from] to [to] completes a decade (a firmer haptic tick). Jumps never do. */
     fun finishesDecade(from: Int, to: Int): Boolean =
         to == from + 1 && steps[to].section != steps[from].section && steps[from].section in 1..decadeCount
@@ -1098,11 +1106,11 @@ fun RosaryScreen(
             val restored = it.copy(devotion = Devotion.fromTab(initialTab))
             val picked = restored.copy(mysterySelection = MysterySelection.Picked(restored.mysterySet(todayMystery.type)))
             when {
-                requestedChaplet != null && chapletCatalog.get(requestedChaplet) != null ->
-                    picked.copy(
-                        devotion = Devotion.OTHER, chapletId = requestedChaplet,
-                        chapletStep = if (picked.chapletId == requestedChaplet) picked.chapletStep else 0
-                    )
+                requestedChaplet != null && chapletCatalog.get(requestedChaplet) != null -> {
+                    // The same rule as picking it from the catalogue: resume, unless it was finished.
+                    val plan = ChapletPlan(chapletCatalog.get(requestedChaplet)!!)
+                    picked.reduce(RosaryEvent.PickChaplet(requestedChaplet, plan.stepCount), plan, todayMystery.type)
+                }
                 // «Otras» with nothing in progress shows the catalogue instead of an empty screen.
                 picked.devotion == Devotion.OTHER && chapletCatalog.get(picked.chapletId) == null -> picked.copy(devotion = Devotion.ROSARY)
                 else -> picked
@@ -1312,7 +1320,7 @@ fun RosaryScreen(
                 selectedMysteryType, selectedTab, labelInDecade, decadeFruit, artPath, glassBackdrop,
                 panelBack, instructionsOn,
                 onSelect = selectTab,
-                onPrevious = { go(index - 1) }, onNext = { go(index + 1) }, onBead = { bead -> guide.firstStepOn(bead).takeIf { it >= 0 }?.let { go(it) } },
+                onPrevious = { go(index - 1) }, onNext = { go(index + 1) }, onBead = { bead -> guide.stepForBead(bead, index)?.let { go(it) } },
                 onOptions = { sheet = RosarySheet.OPTIONS }, onMysteries = { sheet = RosarySheet.MYSTERIES },
                 onMystery = { sheet = RosarySheet.MYSTERY }, onInfo = { sheet = RosarySheet.INFO }
             )
@@ -1418,7 +1426,7 @@ fun RosaryScreen(
                         }
                         BeadReel(
                             beads = guide.beads.map { it.kind }, activeBead = step.bead,
-                            onSelectBead = { bead -> guide.firstStepOn(bead).takeIf { it >= 0 }?.let { go(it) } },
+                            onSelectBead = { bead -> guide.stepForBead(bead, index)?.let { go(it) } },
                             subStepCount = stepsOnBead.size, subStepIndex = stepsOnBead.indexOf(index).coerceAtLeast(0),
                             style = beadStyle, flat = true, height = 52.dp,
                             modifier = Modifier.testTag(spec.reelTag).semantics {
@@ -1526,7 +1534,7 @@ fun RosaryScreen(
             BeadReel(
                 beads = guide.beads.map { it.kind },
                 activeBead = step.bead,
-                onSelectBead = { bead -> guide.firstStepOn(bead).takeIf { it >= 0 }?.let { go(it) } },
+                onSelectBead = { bead -> guide.stepForBead(bead, index)?.let { go(it) } },
                 subStepCount = stepsOnBead.size,
                 subStepIndex = stepsOnBead.indexOf(index).coerceAtLeast(0),
                 style = beadStyle,
@@ -1685,7 +1693,7 @@ fun RosaryScreen(
                     pendingChaplet = picked.id
                     sheet = RosarySheet.VARIABLES
                 } else {
-                    dispatch(RosaryEvent.PickChaplet(picked.id))
+                    dispatch(RosaryEvent.PickChaplet(picked.id, ChapletPlan(picked).stepCount))
                     sheet = null
                 }
             },
@@ -1700,7 +1708,7 @@ fun RosaryScreen(
                 initial = ChapletVariablesMemory.of(asking.id) ?: ChapletVariables(),
                 onConfirm = { answers ->
                     ChapletVariablesMemory.put(asking.id, answers)
-                    dispatch(RosaryEvent.PickChaplet(asking.id))
+                    dispatch(RosaryEvent.PickChaplet(asking.id, ChapletPlan(asking).stepCount))
                     pendingChaplet = null
                     sheet = null
                 },

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- «Día litúrgico» widget (RemoteViews): the day's colour as a bar, date, celebration, season and Gospel reference. -->
+<!-- «Día litúrgico» widget (RemoteViews), Catholic1: the day's colour as a slim bar, date and brand symbol, the
+     celebration as the title, season with its colour dot, and the Gospel reference. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
@@ -7,14 +8,14 @@
     android:background="@drawable/widget_background"
     android:clipToOutline="true"
     android:orientation="horizontal"
-    android:paddingStart="16dp"
-    android:paddingTop="14dp"
-    android:paddingEnd="16dp"
-    android:paddingBottom="14dp">
+    android:paddingStart="18dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="18dp"
+    android:paddingBottom="16dp">
 
     <ImageView
         android:id="@+id/widget_color_bar"
-        android:layout_width="5dp"
+        android:layout_width="4dp"
         android:layout_height="match_parent"
         android:importantForAccessibility="no"
         android:scaleType="fitXY"
@@ -28,28 +29,44 @@
         android:layout_weight="1"
         android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/widget_date"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="@color/widget_ink_secondary"
-            android:textSize="13sp" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/widget_date"
+                style="@style/Catholic1WidgetLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textSize="13sp" />
+
+            <ImageView
+                android:id="@+id/widget_brand"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="8dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/widget_brand_symbol" />
+        </LinearLayout>
 
         <TextView
             android:id="@+id/widget_celebration"
+            style="@style/Catholic1WidgetTitle"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_marginTop="2dp"
             android:layout_weight="1"
             android:ellipsize="end"
-            android:fontFamily="serif"
             android:gravity="center_vertical"
+            android:lineSpacingExtra="2sp"
             android:maxLines="2"
-            android:textColor="@color/widget_ink"
-            android:textSize="18sp"
-            android:textStyle="bold" />
+            android:textSize="18sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -66,24 +83,24 @@
 
             <TextView
                 android:id="@+id/widget_season"
+                style="@style/Catholic1WidgetLabel"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:maxLines="1"
-                android:textColor="@color/widget_ink_secondary"
-                android:textSize="14sp" />
+                android:textSize="13sp" />
         </LinearLayout>
 
         <TextView
             android:id="@+id/widget_gospel"
+            style="@style/Catholic1WidgetStrong"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="6dp"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="@color/widget_ink"
             android:textSize="14sp" />
     </LinearLayout>
 </LinearLayout>

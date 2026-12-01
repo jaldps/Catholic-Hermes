@@ -27,20 +27,34 @@ private fun AppLanguage.pick(es: String, en: String, pt: String): String = when 
 /** One physical bead of the instrument, drawn from the chaplet's pattern. */
 internal data class FlatBead(val kind: ChapletBeadKind, val group: Int, val color: Long?, val label: LocalizedText?)
 
-/** One saying of a step: [repetition] of [repeatCount], resting on [bead] (-1 when the chaplet has no string). */
+/**
+ * One saying of a step: [repetition] of [repeatCount], resting on [bead] (0 when the chaplet has no
+ * string). [home] is the bead the file names for it, which gives the step its bead name and hint; it
+ * differs from [bead] only when the file names a bead the hand has already passed (see [ChapletPlan]).
+ */
 internal data class PlannedStep(
     val def: Int,
     val repetition: Int,
     val repeatCount: Int,
     val bead: Int,
-    val section: Int
+    val section: Int,
+    val home: Int = bead
 )
 
 /**
- * The generic step map of a chaplet. Every repetition is a step; each step knows its bead. A group
- * with several beads hands out one bead per saying (and starts over if the steps pass it twice);
- * a step off the strand rests on the bead of the step before it. Beads no step rests on belong to
- * the instrument but not to this devotion: they are drawn dimmed and cannot be picked.
+ * The generic step map of a chaplet. Every repetition is a step; each step knows its bead.
+ *
+ *  - A group with several beads hands out one bead per saying.
+ *  - Consecutive lines on the same group of several beads, each repeated the same number of times,
+ *    are said bead by bead: «on each of the 14 beads, A and B» is written as A ×14, B ×14 and prayed
+ *    A1 B1 A2 B2 …, so the hand never goes round the group a second time.
+ *  - The hand only moves forward along the string. A step off the strand, or one the file places on
+ *    a bead already passed (the Glory Be the sources give to the decade's large bead, a closing on
+ *    the medal the chaplet started from), rests on the bead in hand. At the very start, a step off
+ *    the strand rests on the first bead of the chaplet.
+ *
+ * Beads no step rests on belong to the instrument but not to this devotion: they are drawn dimmed and
+ * cannot be picked.
  */
 internal class ChapletPlan(val chaplet: Chaplet) : StepMap {
     val beads: List<FlatBead>
@@ -68,28 +82,43 @@ internal class ChapletPlan(val chaplet: Chaplet) : StepMap {
         }
         beads = flat
         val used = IntArray(chaplet.beads.size)
-        val raw = ArrayList<IntArray>() // def, repetition, repeatCount, bead(-2 = off the strand)
-        chaplet.steps.forEachIndexed { d, def ->
-            repeat(def.repeat) { r ->
-                val g = def.bead?.takeIf { it in chaplet.beads.indices }
-                val bead = if (g == null || flat.isEmpty()) -2 else {
-                    val n = chaplet.beads[g].count
-                    (groupStart[g] + used[g] % n).also { used[g]++ }
-                }
-                raw += intArrayOf(d, r + 1, def.repeat, bead)
+        val raw = ArrayList<IntArray>() // def, repetition, repeatCount, named bead (-2 = off the strand)
+        fun groupOf(d: Int): Int? = chaplet.steps[d].bead?.takeIf { it in chaplet.beads.indices && flat.isNotEmpty() }
+        var d = 0
+        while (d < chaplet.steps.size) {
+            val def = chaplet.steps[d]
+            val g = groupOf(d)
+            // The run of lines said together on each bead of one group (A ×n, B ×n → A1 B1 A2 B2 …).
+            var end = d + 1
+            if (g != null && chaplet.beads[g].count > 1 && def.repeat > 1) {
+                while (end < chaplet.steps.size && groupOf(end) == g && chaplet.steps[end].repeat == def.repeat) end++
             }
+            val base = if (g != null) used[g] else 0
+            repeat(def.repeat) { r ->
+                for (line in d until end) {
+                    val bead = if (g == null) -2 else groupStart[g] + (base + r) % chaplet.beads[g].count
+                    raw += intArrayOf(line, r + 1, def.repeat, bead)
+                }
+            }
+            if (g != null) used[g] += def.repeat
+            d = end
         }
-        // Off-strand steps rest on the previous bead, or on the next one at the very start.
-        var previous = -2
-        raw.forEach { if (it[3] != -2) previous = it[3] else if (previous != -2) it[3] = previous }
-        var following = -2
-        for (i in raw.indices.reversed()) { if (raw[i][3] != -2) following = raw[i][3] else if (following != -2 && raw[i][3] == -2) raw[i][3] = following }
+        // The hand only moves forward: off-strand steps and beads already passed rest on the bead in
+        // hand; off-strand steps before the first bead rest on that first bead.
+        val firstBead = raw.firstOrNull { it[3] != -2 }?.get(3) ?: 0
+        var hand = -1
+        val rest = IntArray(raw.size)
+        raw.forEachIndexed { i, it ->
+            val named = it[3]
+            if (named != -2 && named > hand) hand = named
+            rest[i] = if (hand < 0) firstBead else hand
+        }
         val starts = ArrayList<Int>()
         var section = -1
         val planned = raw.mapIndexed { i, it ->
             val opens = it[1] == 1 && chaplet.steps[it[0]].meditation != null
             if (section < 0 || (opens && i > 0)) { section++; starts += i }
-            PlannedStep(it[0], it[1], it[2], if (it[3] < 0) 0 else it[3], section)
+            PlannedStep(it[0], it[1], it[2], rest[i], section, home = if (it[3] == -2) rest[i] else it[3])
         }
         steps = planned
         sectionStarts = starts
@@ -218,7 +247,8 @@ internal fun buildChapletGuide(
     fun LocalizedText.text() = variables.apply(get(lang), lang)
     val steps = plan.steps.map { planned ->
         val def = chaplet.steps[planned.def]
-        val flat = plan.beads.getOrNull(planned.bead)
+        // The bead the file names gives the step its name and hint; the reel shows where it rests.
+        val flat = plan.beads.getOrNull(planned.home)
         val group = flat?.let { chaplet.beads[it.group] }
         val rubricOwn = def.rubric?.text()
         val hint = rubricOwn ?: group?.let { beadHint(it.kind, it.count, lang) }

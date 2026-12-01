@@ -231,6 +231,18 @@ private fun DrawScope.drawCrucifix(centre: Offset, height: Float, inkIn: Color, 
     drawLine(ink, Offset(centre.x - half, barY), Offset(centre.x + half, barY), stroke, StrokeCap.Round)
 }
 
+/**
+ * The Our Father beads stand out from the Hail Marys (owner, 30-nov-2026): besides being larger, every
+ * large bead still ahead carries a fine gold ring, so the next one can be seen coming. Prayed beads drop
+ * it (at night a prayed bead is ivory, like the bead in hand, whose gold ring must stay its own). It is
+ * a line, never a fill, so the single gold fill stays «Siguiente»'s; the accent measures ≥ 5:1 on the
+ * canvas by day and by night.
+ */
+private fun DrawScope.drawLargeBeadRing(centre: Offset, r: Float, gold: Color, a: Float) {
+    if (a <= 0f) return
+    drawCircle(gold, r + 1.5f * density, centre, alpha = a, style = Stroke(1.1f * density))
+}
+
 /** Half the drawn extent of a bead along the strand, in dp. */
 private fun halfExtent(kind: BeadKind): Float = when (kind) {
     BeadKind.CRUCIFIX -> 13f
@@ -325,6 +337,9 @@ fun BeadReel(
     val scope = rememberCoroutineScope()
     val select by rememberUpdatedState(onSelectBead)
     val target = activeBead.coerceIn(0, beads.lastIndex)
+    // The gesture handlers outlive a step change (their keys leave the target out on the classic
+    // reel): they read the bead in hand through this, never a copy captured when the drag began.
+    val inHand by rememberUpdatedState(target)
 
     // Bead positions along the strand (dp from the first bead's centre).
     val along = remember(beads, flat) {
@@ -376,19 +391,19 @@ fun BeadReel(
                     }
                 }
                 .pointerInput(beads, widthPx, flat, if (flat) target else 0, if (flat) style else Unit) {
-                    var lastTick = target
+                    var lastTick = inHand
                     detectHorizontalDragGestures(
                         onDragStart = { lastTick = position.value.roundToInt() },
                         onDragEnd = {
                             val landed = style.nearest(ReelGesture.landed(position.value, beads.lastIndex), beads.lastIndex)
-                            when (val end = ReelGesture.onDragEnd(landed.toFloat(), target, beads.lastIndex)) {
+                            when (val end = ReelGesture.onDragEnd(landed.toFloat(), inHand, beads.lastIndex)) {
                                 is ReelGesture.DragEnd.Select -> select(end.bead)
                                 ReelGesture.DragEnd.SnapBack ->
-                                    scope.launch { position.animateTo(target.toFloat(), spring(0.82f, 300f)) }
+                                    scope.launch { position.animateTo(inHand.toFloat(), spring(0.82f, 300f)) }
                             }
                         },
                         onDragCancel = {
-                            scope.launch { position.animateTo(target.toFloat(), spring(0.82f, 300f)) }
+                            scope.launch { position.animateTo(inHand.toFloat(), spring(0.82f, 300f)) }
                         }
                     ) { change, dragAmount ->
                         change.consume()
@@ -444,7 +459,8 @@ fun BeadReel(
                     val opacity = edge(x) * if (dimmed) 0.3f else 1f
                     val radius = when (beads[i]) {
                         BeadKind.CRUCIFIX -> 10f
-                        BeadKind.LARGE, BeadKind.MEDAL -> 8f
+                        BeadKind.LARGE -> 9.5f
+                        BeadKind.MEDAL -> 8f
                         BeadKind.SMALL -> 6f
                         BeadKind.SEPARATOR -> 4.5f
                         BeadKind.KNOT -> 3.5f
@@ -469,6 +485,7 @@ fun BeadReel(
                         }
                         else -> drawCircle(ink, radius, centre, alpha = opacity)
                     }
+                    if (beads[i] == BeadKind.LARGE) drawLargeBeadRing(centre, radius, palette.accent, opacity * (1f - emphasis) * (1f - told))
                 }
                 // The step counter already includes every prayer on a bead.
                 return@Canvas
@@ -544,6 +561,7 @@ fun BeadReel(
                     BeadKind.MEDAL -> drawMedal(c, r, fill, inks, pale, shade)
                     else -> drawPearl(c, r, fill, inks, pale, shade)
                 }
+                if (beads[i] == BeadKind.LARGE) drawLargeBeadRing(c, r, inks.ring, shade * (1f - emphasis) * (1f - told))
                 if (emphasis > 0.02f) {
                     val ringR = r + (if (beads[i] == BeadKind.CRUCIFIX) 5f else 4.5f) * dpx
                     if (i !in style.dimmed) drawCircle(
@@ -784,7 +802,10 @@ fun RosaryLoopMap(
                 when (kind) {
                     BeadKind.CRUCIFIX -> drawCrucifix(c, g.crucifixHeight, if (current) inks.currentFill else inks.toldFill, dim)
                     BeadKind.MEDAL -> drawMedal(c, g.medal, fill, inks, todo, dim)
-                    BeadKind.LARGE -> drawPearl(c, g.large, fill, inks, todo, dim)
+                    BeadKind.LARGE -> {
+                        drawPearl(c, g.large, fill, inks, todo, dim)
+                        if (!current && !told) drawLargeBeadRing(c, g.large, inks.ring, dim)
+                    }
                     BeadKind.SMALL -> drawPearl(c, g.small, fill, inks, todo, dim)
                     BeadKind.SEPARATOR -> drawPearl(c, g.small * 1.3f, fill, inks, todo, dim)
                     BeadKind.KNOT -> drawPearl(c, g.small * 0.8f, fill, inks, todo, dim)
@@ -908,6 +929,7 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
                 BeadKind.MEDAL -> drawMedal(c, radius, fill, inks, pale, a)
                 else -> drawPearl(c, radius, fill, inks, pale, a)
             }
+            if (beads[i] == BeadKind.LARGE && todo) drawLargeBeadRing(c, radius, inks.ring, a * (1f - emphasis))
             if (emphasis > 0f && i !in style.dimmed) drawCircle(inks.ring, radius + 3.dp.toPx(), c,
                 style = Stroke(2.dp.toPx()), alpha = emphasis * a)
         }

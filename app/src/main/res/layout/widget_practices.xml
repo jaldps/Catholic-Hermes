@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- «Mis prácticas» widget (RemoteViews), Catholic1: today's count of the rule's practices in the §5.9 ring (track in
+     text.secondary at 22 %, arc in gold), the figure and «de 12» inside, and Home's word of encouragement below.
+     The texts here are the picker preview and the first frame; the provider fills them in the app's language. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_background"
+    android:clipToOutline="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="12dp"
+    android:paddingTop="14dp"
+    android:paddingEnd="12dp"
+    android:paddingBottom="12dp">
+
+    <!-- A square tile is too small for the brand symbol beside the title: the gold ring carries the identity. -->
+    <TextView
+        android:id="@+id/widget_practices_title"
+        style="@style/Catholic1WidgetTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="center_horizontal"
+        android:maxLines="1"
+        android:text="@string/widget_practices_label"
+        android:textSize="13sp" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_weight="1">
+
+        <!-- Both ring layers are white masks tinted here, so they follow the system's day or night like the text. -->
+        <ImageView
+            android:id="@+id/widget_ring_track"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/widget_ring_track"
+            android:tint="@color/widget_ring_track"
+            android:tintMode="src_in" />
+
+        <ImageView
+            android:id="@+id/widget_ring_arc"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:tint="@color/widget_accent"
+            android:tintMode="src_in" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_practices_count"
+                style="@style/Catholic1WidgetTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:maxLines="1"
+                android:text="0"
+                android:textSize="26sp" />
+
+            <TextView
+                android:id="@+id/widget_practices_total"
+                style="@style/Catholic1WidgetLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:maxLines="1"
+                android:text="@string/widget_practices_preview_total"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Two lines are always reserved, so the ring keeps its size from 0 to 12. -->
+    <TextView
+        android:id="@+id/widget_practices_cheer"
+        style="@style/Catholic1WidgetStrong"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:breakStrategy="balanced"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:lineSpacingExtra="1sp"
+        android:maxLines="2"
+        android:minLines="2"
+        android:text="@string/widget_practices_preview_cheer"
+        android:textSize="12sp" />
+</LinearLayout>

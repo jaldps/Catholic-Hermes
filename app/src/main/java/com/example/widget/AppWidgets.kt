@@ -8,10 +8,17 @@ import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.RectF
 import android.widget.RemoteViews
 import com.example.R
+import com.example.data.fidelity.FidelityStore
 import com.example.data.liturgy.CalendarRules
 import com.example.data.local.SanctaFidesDao
+import com.example.data.local.SanctaFidesDatabase
 import com.example.data.models.AppLanguage
 import com.example.data.notices.NoticeProgress
 import com.example.data.notices.NoticeScheduler
@@ -19,6 +26,7 @@ import com.example.data.notices.PathProgress
 import com.example.data.prefs.UserPreferencesStore
 import com.example.data.reminders.ReminderScheduler
 import com.example.data.reminders.ReminderStore
+import com.example.ui.screens.DailyRule
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -33,6 +41,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeout
+import java.time.LocalDate
 import java.util.Calendar
 
 /**
@@ -44,7 +53,7 @@ import java.util.Calendar
 object AppWidgets {
     const val ACTION_MIDNIGHT = "com.example.action.WIDGETS_MIDNIGHT"
 
-    private val providers = listOf(LiturgicalDayWidget::class.java, MyPathWidget::class.java)
+    private val providers = listOf(LiturgicalDayWidget::class.java, MyPathWidget::class.java, PracticesWidget::class.java)
 
     private fun ids(context: Context, provider: Class<*>): IntArray = runCatching {
         AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, provider))
@@ -190,6 +199,79 @@ class MyPathWidget : AppWidgetProvider() {
             appWidgetIds.forEach { manager.updateAppWidget(it, views) }
             AppWidgets.scheduleMidnight(app)
         }
+    }
+
+    override fun onDisabled(context: Context) { if (!AppWidgets.hasAny(context)) AppWidgets.cancelMidnight(context) }
+}
+
+/**
+ * «Mis prácticas»: today's count of the rule's twelve practices in the §5.9 ring, with Home's encouragement.
+ * Reads the same records as Home's counter (DailyRule.countsFrom on today's completions). Tap opens Habits.
+ */
+class PracticesWidget : AppWidgetProvider() {
+    companion object {
+        /** The ring as two white masks (track and arc); the layout tints them, so they follow day and night. */
+        fun ring(context: Context, done: Int, total: Int): Pair<Bitmap, Bitmap> {
+            val size = (96 * context.resources.displayMetrics.density).toInt().coerceIn(96, 288)
+            // §5.9 proportions: a 9 dp stroke on a 112 dp ring.
+            val stroke = size * 9f / 112f
+            val inset = stroke / 2f
+            val bounds = RectF(inset, inset, size - inset, size - inset)
+            val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                style = Paint.Style.STROKE; strokeWidth = stroke; color = Color.WHITE; strokeCap = Paint.Cap.ROUND
+            }
+            val track = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            Canvas(track).drawOval(bounds, paint)
+            val arc = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            val fraction = if (total <= 0) 0f else done.coerceIn(0, total).toFloat() / total
+            if (fraction >= 1f) Canvas(arc).drawOval(bounds, paint)
+            else if (fraction > 0f) Canvas(arc).drawArc(bounds, -90f, 360f * fraction, false, paint)
+            return track to arc
+        }
+
+        /** Below this height (a short 2×2 cell) the title gives its line to the ring; TalkBack still hears it. */
+        const val COMPACT_HEIGHT_DP = 150
+
+        fun views(context: Context, state: PracticesWidgetState, compact: Boolean = false): RemoteViews =
+            RemoteViews(context.packageName, R.layout.widget_practices).apply {
+                setTextViewText(R.id.widget_practices_title, state.title)
+                setViewVisibility(R.id.widget_practices_title, if (compact) android.view.View.GONE else android.view.View.VISIBLE)
+                setTextViewText(R.id.widget_practices_count, state.count)
+                setTextViewText(R.id.widget_practices_total, state.ofTotal)
+                setTextViewText(R.id.widget_practices_cheer, state.cheer)
+                val (track, arc) = ring(context, state.done, state.total)
+                setImageViewBitmap(R.id.widget_ring_track, track)
+                setImageViewBitmap(R.id.widget_ring_arc, arc)
+                setContentDescription(R.id.widget_root, state.description)
+                setOnClickPendingIntent(R.id.widget_root, AppWidgets.openIntent(context, "widget_practices", "HABITS_VIRTUES"))
+            }
+
+        /** Today's practices kept, exactly as Home counts them. */
+        suspend fun keptToday(context: Context, today: LocalDate = LocalDate.now()): Int {
+            val key = FidelityStore.dateKey(today)
+            val rows = SanctaFidesDatabase.getInstance(context.applicationContext).dao().getCompletionsForDate(key).first()
+            return DailyRule.countsFrom(rows)[key] ?: 0
+        }
+    }
+
+    override fun onUpdate(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) {
+        val app = context.applicationContext
+        AppWidgets.runAsync(this) {
+            val settings = AppWidgets.settings(app)
+            val state = WidgetContent.practices(keptToday(app), DailyRule.habits.size, settings.language)
+            appWidgetIds.forEach { manager.updateAppWidget(it, views(app, state, isCompact(manager, it))) }
+            AppWidgets.scheduleMidnight(app)
+        }
+    }
+
+    /** Portrait height is the larger of the two reported heights. */
+    private fun isCompact(manager: AppWidgetManager, id: Int): Boolean = runCatching {
+        val height = manager.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
+        height in 1 until COMPACT_HEIGHT_DP
+    }.getOrDefault(false)
+
+    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, appWidgetId: Int, newOptions: android.os.Bundle?) {
+        onUpdate(context, manager, intArrayOf(appWidgetId))
     }
 
     override fun onDisabled(context: Context) { if (!AppWidgets.hasAny(context)) AppWidgets.cancelMidnight(context) }

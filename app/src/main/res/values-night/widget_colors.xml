@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Catholic1 by night: the navy card surface, ivory ink (no pure white), the lighter gold. Ivory 12.6:1, cool grey 7.5:1. -->
 <resources>
-    <color name="widget_surface">#FF201E1C</color>
-    <color name="widget_ink">#FFF3EFE9</color>
-    <color name="widget_ink_secondary">#FFBDB6AD</color>
-    <color name="widget_hairline">#29F3EFE9</color>
+    <color name="widget_surface">#FF162438</color>
+    <color name="widget_ink">#FFEDE6D8</color>
+    <color name="widget_ink_secondary">#FFA9B4C6</color>
+    <color name="widget_hairline">#FF2A3A52</color>
+    <color name="widget_accent">#FFE3B65A</color>
+    <color name="widget_ring_track">#38A9B4C6</color>
 </resources>

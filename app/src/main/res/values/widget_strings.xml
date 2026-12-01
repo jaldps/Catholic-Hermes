@@ -5,4 +5,9 @@
     <string name="widget_liturgical_day_description">Today\'s celebration, season and colour, and the Gospel reference</string>
     <string name="widget_my_path_label">My path</string>
     <string name="widget_my_path_description">Today\'s habits and the novena or reading plan in progress</string>
+    <string name="widget_practices_label">My practices</string>
+    <string name="widget_practices_description">Today\'s count of the rule\'s practices, with a word of encouragement</string>
+    <!-- Picker preview and first frame only; the provider writes the live values in the app's language. -->
+    <string name="widget_practices_preview_total">of 12</string>
+    <string name="widget_practices_preview_cheer">Begin with one practice</string>
 </resources>

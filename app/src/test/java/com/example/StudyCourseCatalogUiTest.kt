@@ -63,7 +63,7 @@ class StudyCourseCatalogUiTest {
         }
         compose.onNodeWithTag("nav_bible").performClick()
         compose.onNodeWithText("Estudio", useUnmergedTree = true).performClick()
-        compose.onNodeWithTag("study_track_picker").performScrollToNode(hasTestTag("track_row_track_fixture_course"))
+        compose.onNodeWithTag("study_track_picker").performClick(); compose.waitForIdle()
         compose.onNodeWithTag("track_row_track_fixture_course").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("study_overview_page").performScrollToNode(hasTestTag("lesson_row_fixture_2"))
         compose.onNodeWithTag("lesson_row_fixture_2").performClick()

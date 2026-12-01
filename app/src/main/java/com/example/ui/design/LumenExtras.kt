@@ -824,8 +824,9 @@ fun AppDialog(
     }
 }
 
-/** One entry of [AppMenu]. */
-data class AppMenuItem(val label: String, val icon: ImageVector? = null, val selected: Boolean = false, val tag: String? = null, val onClick: () -> Unit)
+/** One entry of [AppMenu]. [supporting] adds a second line; [leading] a small visual before the label (e.g. a progress ring). */
+data class AppMenuItem(val label: String, val icon: ImageVector? = null, val selected: Boolean = false, val tag: String? = null,
+                       val supporting: String? = null, val leading: (@Composable () -> Unit)? = null, val onClick: () -> Unit)
 
 /** Glass dropdown menu anchored to its parent Box. */
 @Composable
@@ -843,10 +844,18 @@ fun AppMenu(expanded: Boolean, onDismiss: () -> Unit, items: List<AppMenuItem>, 
                     Modifier.fillMaxWidth().heightIn(min = 48.dp)
                         .clickable { item.onClick(); onDismiss() }
                         .tag(item.tag).semantics { selected = item.selected }
-                        .padding(horizontal = 16.dp),
+                        .padding(horizontal = 16.dp, vertical = if (item.supporting != null) 10.dp else 0.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Text(item.label, style = styles.body, color = p.textPrimary, modifier = Modifier.weight(1f))
+                    if (item.leading != null) {
+                        item.leading.invoke()
+                        Spacer(Modifier.width(14.dp))
+                    }
+                    if (item.supporting == null) Text(item.label, style = styles.body, color = p.textPrimary, modifier = Modifier.weight(1f))
+                    else Column(Modifier.weight(1f)) {
+                        Text(item.label, style = styles.headline, color = p.textPrimary)
+                        Text(item.supporting, style = styles.footnote, color = p.textSecondary)
+                    }
                     if (item.icon != null) {
                         Spacer(Modifier.width(12.dp))
                         Icon(item.icon, null, tint = if (item.selected) p.accent else p.textSecondary, modifier = Modifier.size(20.dp))

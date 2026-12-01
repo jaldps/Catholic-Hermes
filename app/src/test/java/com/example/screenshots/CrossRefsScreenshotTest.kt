@@ -103,7 +103,7 @@ class CrossRefsScreenshotTest(private val identity: DesignLanguage, private val 
         waitFor("nav_bible")
         compose.onNodeWithText(study, useUnmergedTree = true).performClick()
         waitFor("study_track_picker")
-        compose.onNodeWithTag("study_track_picker").performScrollToNode(hasTestTag("track_row_track_psalms_prayer"))
+        compose.onNodeWithTag("study_track_picker").performClick(); compose.waitForIdle()
         compose.onNodeWithTag("track_row_track_psalms_prayer").performClick()
         compose.onNodeWithTag("study_overview_page").performScrollToNode(hasTestTag("lesson_row_psalms_3_lament"))
         compose.onNodeWithTag("lesson_row_psalms_3_lament").performClick()

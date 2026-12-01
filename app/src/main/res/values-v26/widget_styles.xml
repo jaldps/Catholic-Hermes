@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 26+: font resources resolve when the launcher inflates the layout with the app's resources. -->
+<resources>
+    <style name="Catholic1WidgetTitle">
+        <item name="android:fontFamily">@font/plusjakarta_bold</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:textColor">@color/widget_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Catholic1WidgetLabel">
+        <item name="android:fontFamily">@font/inter_medium</item>
+        <item name="android:textColor">@color/widget_ink_secondary</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Catholic1WidgetBody">
+        <item name="android:fontFamily">@font/inter_regular</item>
+        <item name="android:textColor">@color/widget_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="Catholic1WidgetStrong">
+        <item name="android:fontFamily">@font/inter_semibold</item>
+        <item name="android:textColor">@color/widget_ink</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+</resources>

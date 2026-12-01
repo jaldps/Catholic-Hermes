@@ -1,5 +1,9 @@
 package com.example.ui.screens
 
+import com.example.ui.design.AppMenu
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.material.icons.outlined.Check
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -284,26 +288,17 @@ private fun TrackOverviewView(
     LazyColumn(Modifier.fillMaxSize().padding(bottom = bottom - 32.dp).testTag("study_overview_page"), contentPadding = PaddingValues(bottom = 32.dp)) {
         header()
 
-        // The itineraries as cards: each shows how far it has been read and
-        // selects itself, so no second index of tracks is needed.
+        // Owner, 30-nov: the courses as one handsome dropdown — the chosen course with its ring,
+        // and a menu that lists every course with its own progress.
         item(key = "study_tracks") {
-            LazyRow(
-                Modifier.fillMaxWidth().testTag("study_track_picker"),
-                contentPadding = PaddingValues(horizontal = design.spacing.gutter),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                itemsIndexed(tracks, key = { _, t -> t.id }) { index, candidate ->
-                    val read = candidate.lessons.count { completedLessonIds.contains(it.id) }
-                    TrackCard(
-                        track = candidate,
-                        read = read,
-                        selected = index == selectedTrackIndex,
-                        featured = candidate.id == underWay?.id,
-                        currentLanguage = currentLanguage,
-                        onClick = { onSelectTrack(index) }
-                    )
-                }
-            }
+            CoursePicker(
+                tracks = tracks,
+                selectedIndex = selectedTrackIndex,
+                completedLessonIds = completedLessonIds,
+                underWayId = underWay?.id,
+                currentLanguage = currentLanguage,
+                onSelect = onSelectTrack
+            )
         }
 
         item(key = "study_track_head") {
@@ -405,50 +400,78 @@ private fun TrackOverviewView(
 }
 
 @Composable
-private fun TrackCard(
-    track: ScriptureCourseTrack,
-    read: Int,
-    selected: Boolean,
-    featured: Boolean,
+private fun CoursePicker(
+    tracks: List<ScriptureCourseTrack>,
+    selectedIndex: Int,
+    completedLessonIds: Set<String>,
+    underWayId: String?,
     currentLanguage: AppLanguage,
-    onClick: () -> Unit
+    onSelect: (Int) -> Unit
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    var open by remember { mutableStateOf(false) }
+    var width by remember { mutableStateOf(0) }
+    val track = tracks.getOrNull(selectedIndex) ?: tracks.firstOrNull() ?: return
+    fun read(t: ScriptureCourseTrack) = t.lessons.count { completedLessonIds.contains(it.id) }
+    fun fraction(t: ScriptureCourseTrack) = read(t).toFloat() / t.lessons.size.coerceAtLeast(1)
+    fun progressLine(t: ScriptureCourseTrack) =
+        (if (t.id == underWayId) currentLanguage.pick("En curso · ", "In progress · ", "Em curso · ") else "") +
+            currentLanguage.pick("${read(t)} de ${t.lessons.size} lecciones", "${read(t)} of ${t.lessons.size} lessons", "${read(t)} de ${t.lessons.size} lições")
+    val featured = track.id == underWayId
     val shape = RoundedCornerShape(24.dp)
-    val total = track.lessons.size.coerceAtLeast(1)
-    Box(
-        Modifier
-            .width(252.dp)
-            .heightIn(min = 184.dp)
-            .lumenPress(onClick, 0.97f, Role.Tab)
-            .softShadow(shape, p.shadow, blur = 16.dp, offsetY = 4.dp)
-            .appContentSurface(shape, featured)
-            // The chosen course carries the brand outline, as the selected segment does (§5.5).
-            .then(if (selected) Modifier.border(1.5.dp, p.brand, shape) else Modifier)
-            .semantics { this.selected = selected }
-            .testTag("track_row_${track.id}")
-            .padding(18.dp)
-    ) {
-        Column {
-            AppProgressRing(progress = read.toFloat() / total, size = 44.dp, stroke = 3.dp) {
-                Icon(trackIcon(track), null, tint = if (featured) p.accent else p.textPrimary, modifier = Modifier.size(20.dp))
+    val title = track.title.get(currentLanguage)
+    Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)) {
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .onSizeChanged { width = it.width }
+                .lumenPress({ open = true }, 0.98f, Role.DropdownList)
+                .softShadow(shape, p.shadow, blur = 16.dp, offsetY = 4.dp)
+                .appContentSurface(shape, featured)
+                .semantics {
+                    contentDescription = currentLanguage.pick("Curso: $title. ", "Course: $title. ", "Curso: $title. ") + progressLine(track)
+                    stateDescription = currentLanguage.pick("${tracks.size} cursos", "${tracks.size} courses", "${tracks.size} cursos")
+                }
+                .testTag("study_track_picker")
+                .padding(horizontal = 18.dp, vertical = 16.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            AppProgressRing(progress = fraction(track), size = 52.dp, stroke = 4.dp) {
+                Icon(trackIcon(track), null, tint = if (featured) p.accent else p.textPrimary, modifier = Modifier.size(22.dp))
             }
-            Spacer(Modifier.height(18.dp))
-            Text(
-                track.title.get(currentLanguage),
-                style = styles.headline,
-                color = p.textPrimary,
-                modifier = Modifier.semantics { heading() }
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                (if (featured) currentLanguage.pick("En curso · ", "In progress · ", "Em curso · ") else "") +
-                    currentLanguage.pick("$read de ${track.lessons.size} lecciones", "$read of ${track.lessons.size} lessons", "$read de ${track.lessons.size} lições"),
-                style = styles.footnote, color = p.textSecondary
-            )
+            Spacer(Modifier.width(14.dp))
+            Column(Modifier.weight(1f)) {
+                Text(currentLanguage.pick("Curso", "Course", "Curso"), style = styles.caption, color = p.textSecondary)
+                Text(title, style = styles.headline, color = p.textPrimary, maxLines = 2)
+                Spacer(Modifier.height(2.dp))
+                Text(progressLine(track), style = styles.footnote, color = p.textSecondary)
+            }
+            Spacer(Modifier.width(8.dp))
+            Icon(Icons.Outlined.KeyboardArrowDown, null, tint = p.textSecondary, modifier = Modifier.size(24.dp))
         }
+        AppMenu(
+            expanded = open,
+            onDismiss = { open = false },
+            modifier = Modifier.width(with(density) { width.toDp() }),
+            items = tracks.mapIndexed { index, t ->
+                val chosen = index == selectedIndex
+                AppMenuItem(
+                    label = t.title.get(currentLanguage),
+                    icon = Icons.Outlined.Check.takeIf { chosen },
+                    selected = chosen,
+                    tag = "track_row_${t.id}",
+                    supporting = progressLine(t),
+                    leading = {
+                        AppProgressRing(progress = fraction(t), size = 36.dp, stroke = 3.dp) {
+                            Icon(trackIcon(t), null, tint = if (t.id == underWayId) p.accent else p.textPrimary, modifier = Modifier.size(16.dp))
+                        }
+                    }
+                ) { onSelect(index) }
+            }
+        )
     }
 }
 

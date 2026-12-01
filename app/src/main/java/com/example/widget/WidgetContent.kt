@@ -27,6 +27,17 @@ data class LiturgicalWidgetState(
 /** What the «Mi camino» widget shows. Novena names follow the same privacy rule as the notices. */
 data class PathWidgetState(val title: String, val habits: String, val novena: String?, val plan: String?, val empty: String?, val description: String)
 
+/** What the «Mis prácticas» widget shows: today's count of the rule's practices, as Home's counter. */
+data class PracticesWidgetState(
+    val title: String,
+    val done: Int,
+    val total: Int,
+    val count: String,
+    val ofTotal: String,
+    val cheer: String,
+    val description: String
+)
+
 object WidgetContent {
     private fun pick(language: AppLanguage, es: String, en: String, pt: String) = when (language) {
         AppLanguage.ES -> es; AppLanguage.EN -> en; AppLanguage.PT -> pt
@@ -79,5 +90,20 @@ object WidgetContent {
         val empty = if (novena == null && plan == null) pick(language, "Sin novena ni plan en curso", "No novena or plan in progress",
             "Sem novena nem plano em curso") else null
         return PathWidgetState(title, habits, novena, plan, empty, listOfNotNull(title, habits, novena, plan, empty).joinToString(". "))
+    }
+
+    /** Home's counter in words (HomeScreen FidelityCard): the same goal, the same encouragement, never a reproach. */
+    fun practices(done: Int, total: Int, language: AppLanguage): PracticesWidgetState {
+        val kept = done.coerceIn(0, total)
+        val title = pick(language, "Mis prácticas", "My practices", "Minhas práticas")
+        val cheer = when {
+            kept == 0 -> pick(language, "Empieza con una práctica", "Begin with one practice", "Comece com uma prática")
+            kept >= total -> pick(language, "¡Día completo! Gracias a Dios", "A full day! Thanks be to God", "Dia completo! Graças a Deus")
+            kept * 2 >= total -> pick(language, "¡Vas muy bien!", "You're doing well!", "Você vai muito bem!")
+            else -> pick(language, "Buen comienzo", "A good start", "Bom começo")
+        }
+        val today = pick(language, "$kept de $total hoy", "$kept of $total today", "$kept de $total hoje")
+        return PracticesWidgetState(title, kept, total, kept.toString(), pick(language, "de $total", "of $total", "de $total"), cheer,
+            "$title: $today. $cheer")
     }
 }

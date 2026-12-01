@@ -1,8 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Home-screen widgets: warm paper by day, warm ink by night (values-night). Body text keeps >= 4.5:1. -->
+<!-- Home-screen widgets in the Catholic1 identity (docs/design/CATHOLIC1.md §2): ivory paper and navy ink by day,
+     navy surface and ivory ink by night (values-night). Gold is decorative only (ring, symbol), never behind text.
+     Text pairs: navy on ivory 14.3:1, slate on ivory 5.7:1. -->
 <resources>
-    <color name="widget_surface">#FFF7F4EE</color>
-    <color name="widget_ink">#FF1E1C1A</color>
-    <color name="widget_ink_secondary">#FF5C5751</color>
-    <color name="widget_hairline">#1F1E1C1A</color>
+    <color name="widget_surface">#FFFCFAF6</color>
+    <color name="widget_ink">#FF0C2848</color>
+    <color name="widget_ink_secondary">#FF5B6475</color>
+    <color name="widget_hairline">#FFE9E4DA</color>
+    <color name="widget_accent">#FFDCA83C</color>
+    <!-- §5.9: the ring's track is text.secondary at 22 %, visible at 0. -->
+    <color name="widget_ring_track">#385B6475</color>
 </resources>

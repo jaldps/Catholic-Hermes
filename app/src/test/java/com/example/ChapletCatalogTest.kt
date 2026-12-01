@@ -70,16 +70,22 @@ class ChapletCatalogTest {
                 return@forEach
             }
             plan.steps.forEach { assertTrue("${c.id} bead ${it.bead}", it.bead in plan.beads.indices) }
-            // A step on a bead group never rests on another group's beads.
-            plan.steps.forEach { s ->
-                val g = c.steps[s.def].bead ?: return@forEach
-                assertEquals("${c.id} step on group", g, plan.beads[s.bead].group)
+            // A step on a bead group is named after that group's bead; it rests there unless the hand
+            // has already passed it (then it stays on the bead in hand: the reel never goes back).
+            plan.steps.forEachIndexed { i, s ->
+                if (i > 0) assertTrue("${c.id} step $i goes back on the string", s.bead >= plan.steps[i - 1].bead)
+                val g = c.steps[s.def].bead ?: return@forEachIndexed
+                assertEquals("${c.id} step on group", g, plan.beads[s.home].group)
+                if (s.home != s.bead) assertTrue("${c.id} step $i rests ahead of its bead", s.home < s.bead)
             }
-            // A group the steps pass a whole number of times is prayed on every one of its beads.
+            // A group the steps pass a whole number of times is prayed on every one of its beads, save
+            // beads the file names only after the hand has gone past them (the pendant prayed last on
+            // Perpetual Help, the medal that closes the Two Hearts): those stay on the bead in hand.
+            val passed = plan.steps.filter { it.home < it.bead }.map { it.home }.toSet()
             c.beads.forEachIndexed { g, group ->
                 val said = c.steps.filter { it.bead == g }.sumOf { it.repeat }
                 if (said > 0 && said % group.count == 0) {
-                    val unused = plan.beads.indices.filter { plan.beads[it].group == g && it in plan.dimmed }
+                    val unused = plan.beads.indices.filter { plan.beads[it].group == g && it in plan.dimmed && it !in passed }
                     assertEquals("${c.id} group $g dimmed beads", emptyList<Int>(), unused)
                 }
             }

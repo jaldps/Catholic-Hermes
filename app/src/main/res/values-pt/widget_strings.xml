@@ -4,4 +4,9 @@
     <string name="widget_liturgical_day_description">A celebração, o tempo e a sua cor, e a referência do Evangelho do dia</string>
     <string name="widget_my_path_label">Meu caminho</string>
     <string name="widget_my_path_description">Os hábitos de hoje e a novena ou o plano de leitura em curso</string>
+    <string name="widget_practices_label">Minhas práticas</string>
+    <string name="widget_practices_description">Quantas práticas da regra você já fez hoje, com uma palavra de ânimo</string>
+    <!-- Picker preview and first frame only; the provider writes the live values in the app's language. -->
+    <string name="widget_practices_preview_total">de 12</string>
+    <string name="widget_practices_preview_cheer">Comece com uma prática</string>
 </resources>

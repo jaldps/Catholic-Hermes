@@ -130,15 +130,6 @@
     },
     {
       "bead": 1,
-      "prayerRef": "our_father"
-    },
-    {
-      "bead": 2,
-      "prayerRef": "hail_mary",
-      "repeat": 3
-    },
-    {
-      "bead": 1,
       "text": {
         "es": "Por la intercesión de san Miguel y del coro celestial de los serafines, dígnese Dios hacernos dignos de recibir en nuestros corazones el fuego de su perfecta caridad. Amén.",
         "en": "By the intercession of St. Michael and the Celestial choir of Seraphim, may the Lord make us worthy to burn with the fire of perfect charity. Amen.",
@@ -156,11 +147,11 @@
       }
     },
     {
-      "bead": 3,
+      "bead": 1,
       "prayerRef": "our_father"
     },
     {
-      "bead": 4,
+      "bead": 2,
       "prayerRef": "hail_mary",
       "repeat": 3
     },
@@ -183,11 +174,11 @@
       }
     },
     {
-      "bead": 5,
+      "bead": 3,
       "prayerRef": "our_father"
     },
     {
-      "bead": 6,
+      "bead": 4,
       "prayerRef": "hail_mary",
       "repeat": 3
     },
@@ -210,11 +201,11 @@
       }
     },
     {
-      "bead": 7,
+      "bead": 5,
       "prayerRef": "our_father"
     },
     {
-      "bead": 8,
+      "bead": 6,
       "prayerRef": "hail_mary",
       "repeat": 3
     },
@@ -237,11 +228,11 @@
       }
     },
     {
-      "bead": 9,
+      "bead": 7,
       "prayerRef": "our_father"
     },
     {
-      "bead": 10,
+      "bead": 8,
       "prayerRef": "hail_mary",
       "repeat": 3
     },
@@ -264,11 +255,11 @@
       }
     },
     {
-      "bead": 11,
+      "bead": 9,
       "prayerRef": "our_father"
     },
     {
-      "bead": 12,
+      "bead": 10,
       "prayerRef": "hail_mary",
       "repeat": 3
     },
@@ -291,11 +282,11 @@
       }
     },
     {
-      "bead": 13,
+      "bead": 11,
       "prayerRef": "our_father"
     },
     {
-      "bead": 14,
+      "bead": 12,
       "prayerRef": "hail_mary",
       "repeat": 3
     },
@@ -318,11 +309,11 @@
       }
     },
     {
-      "bead": 15,
+      "bead": 13,
       "prayerRef": "our_father"
     },
     {
-      "bead": 16,
+      "bead": 14,
       "prayerRef": "hail_mary",
       "repeat": 3
     },
@@ -345,11 +336,11 @@
       }
     },
     {
-      "bead": 17,
+      "bead": 15,
       "prayerRef": "our_father"
     },
     {
-      "bead": 18,
+      "bead": 16,
       "prayerRef": "hail_mary",
       "repeat": 3
     },
@@ -370,6 +361,15 @@
         "en": "Said together",
         "pt": "Rezado em conjunto"
       }
+    },
+    {
+      "bead": 17,
+      "prayerRef": "our_father"
+    },
+    {
+      "bead": 18,
+      "prayerRef": "hail_mary",
+      "repeat": 3
     },
     {
       "bead": 19,
@@ -466,7 +466,7 @@
     "pt": "traducción fiel de T-007"
   },
   "rights": null,
-  "notes": "Texto inglés original de la Raccolta 1910 n.º 291, ya presente en text-overrides.json (T-007), tomado de los campos leaderText y responseText sin reescribirlo. No se usa la versión de ninguna otra web. Auditoría: la invocación inicial se dice en la medalla (no en la cruz); se quitan los prefijos V/ y R/ del contenido y el bloque final, que mezclaba antífona, versículo y oración en un solo text, se separa en antífona + vr + oración. Fidelidad: texto EN sustituido por el literal de Catholic Doors (chap08).",
+  "notes": "Texto inglés original de la Raccolta 1910 n.º 291, ya presente en text-overrides.json (T-007), tomado de los campos leaderText y responseText sin reescribirlo. No se usa la versión de ninguna otra web. Auditoría: la invocación inicial se dice en la medalla (no en la cruz); se quitan los prefijos V/ y R/ del contenido y el bloque final, que mezclaba antífona, versículo y oración en un solo text, se separa en antífona + vr + oración. Fidelidad: texto EN sustituido por el literal de Catholic Doors (chap08). Auditoría del flujo (30-nov-2026): cada salutación va antes de su Padre Nuestro y sus tres Avemarías, como indica la fuente («after each of the following nine salutations»).",
   "image": "corona-san-miguel-raccolta",
   "variables": [],
   "promise": null,
