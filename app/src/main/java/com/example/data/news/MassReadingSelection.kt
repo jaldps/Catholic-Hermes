@@ -65,7 +65,7 @@ internal fun massCitationReference(citation: String): ScriptureReference? {
 }
 
 private fun exactCitation(section: MassSection, language: AppLanguage) =
-    (massCitationReference(section.citation) ?: parseFoundation(section.heading, language, books)
+    (massCitationReference(section.citation) ?: parseFoundation("${section.heading} ${section.citation}", language, books)
         .filterIsInstance<FoundationRef.BibleRef>().singleOrNull()?.reference)
         ?.let { ref -> ref.bookId to ref.ranges.map { it.copy(verseEnd = it.verseEnd ?: it.verseStart) } }
 

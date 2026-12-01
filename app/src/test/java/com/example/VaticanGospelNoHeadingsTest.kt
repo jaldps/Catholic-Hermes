@@ -93,4 +93,21 @@ class VaticanGospelNoHeadingsTest {
         assertEquals(null, words)
         assertTrue(sections.single().text.endsWith("más que todos."))
     }
+
+    @Test fun standaloneEnglishAndSpacedPortugueseSignaturesDoNotBecomeScripture() {
+        val cases = listOf(
+            Triple(AppLanguage.EN, "From the Gospel according to Luke", "<i>Pope Benedict XVI, General Audience, December 7, 2011</i>"),
+            Triple(AppLanguage.PT, "Proclamação do Evangelho de Jesus Cristo segundo Lucas", "(<i> Papa Bento XVI, Catequese de 7 de dezembro de 2011 </i>)")
+        )
+        for ((language, heading, signature) in cases) {
+            val html = "<p>$heading</p>\n<p>10,21-24</p>\n<p>End of the Gospel.</p>" +
+                "<p>First paragraph of the commentary.</p><p>Another paragraph.</p><p>$signature</p>"
+            val (sections, commentary) = VaticanGospelFetcher.split(html, language)
+            assertEquals("10,21-24", sections.single().citation)
+            assertEquals("End of the Gospel.", sections.single().text)
+            val (words, source) = VaticanGospelFetcher.splitCommentarySource(requireNotNull(commentary))
+            assertEquals("First paragraph of the commentary.\n\nAnother paragraph.", words)
+            assertTrue(source?.endsWith("2011") == true)
+        }
+    }
 }

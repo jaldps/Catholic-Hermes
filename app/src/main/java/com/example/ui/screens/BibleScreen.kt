@@ -2448,13 +2448,10 @@ internal fun DailyMissalView(
         // The Pope's words after the Gospel stand apart from Scripture (owner, 30-nov).
         val commentary = vatican?.commentary?.takeIf { it.isNotBlank() }
         if (commentary != null) {
-            // The closing "(Papa Francisco, Ángelus, …)" becomes a source line; the label names a Pope only when it says so.
-            val full = commentary
-            val source = Regex("\\(([^()]{3,200}\\d{4})\\)\\s*\\.?$").find(full)
-            val words = source?.let { full.substring(0, it.range.first).trimEnd() } ?: full
+            val (words, source) = VaticanGospelFetcher.splitCommentarySource(commentary)
             val byPope = vatican?.commentaryFromPapalSection == true || (source != null &&
                 Regex("Papa|Pope|Benedict|Benedicto|Bento|Juan Pablo|João Paulo|John Paul", RegexOption.IGNORE_CASE)
-                    .containsMatchIn(source.groupValues[1]))
+                    .containsMatchIn(source))
             item(key = "pope_words") {
                 Column(Modifier.padding(top = 36.dp).testTag("mass_pope_words")) {
                     Text(
@@ -2468,7 +2465,7 @@ internal fun DailyMissalView(
                             Text(words, style = styles.body, color = p.textPrimary)
                             if (source != null) {
                                 Spacer(Modifier.height(12.dp))
-                                Text("— " + source.groupValues[1].trim(), style = styles.footnote, color = p.textSecondary,
+                                Text("— $source", style = styles.footnote, color = p.textSecondary,
                                     modifier = Modifier.testTag("mass_pope_words_source"))
                             }
                             Spacer(Modifier.height(8.dp))

@@ -113,6 +113,7 @@ class VaticanGospelFetcher(
 
         // "Filipenses 1, 18-26", "Lucas 14, 1. 7-11", "1 Juan 3, 1-2".
         private val CITATION = Regex("^[1-3]?\\s?\\p{L}[\\p{L} .]{1,30}\\s\\d{1,3}[,:].{0,40}$")
+        private val BARE_CITATION = Regex("""^\d{1,3}\s*[:,]\s*\d[0-9a-e\s,;:.\-–—]{0,40}$""")
 
         /**
          * Splits one day's HTML description into readings. Exposed so the
@@ -121,8 +122,17 @@ class VaticanGospelFetcher(
         fun sectionsFrom(descriptionHtml: String, language: AppLanguage = AppLanguage.ES): List<MassSection> =
             split(descriptionHtml, language).first
 
-        // "(Papa Francisco, Ángelus, 28 de noviembre de 2021)", "(Pope Leo XIV, Homily, 15 July 2025)".
-        private val ATTRIBUTION = Regex("\\([^()]{3,200}\\d{4}\\)\\s*\\.?$")
+        // Vatican News uses both a parenthesized signature and a separate italic line.
+        private val ATTRIBUTION = Regex("""\(([^()\n]{3,200}\d{4})\s*\)\s*\.?\s*$""")
+        private val ATTRIBUTION_LINE = Regex(
+            """(?:^|\n)\s*((?:Pope|Papa)\s+\p{L}[^\n]{2,200}\d{4})\.?\s*$""",
+            RegexOption.IGNORE_CASE
+        )
+
+        internal fun splitCommentarySource(text: String): Pair<String, String?> {
+            val source = ATTRIBUTION.find(text) ?: ATTRIBUTION_LINE.find(text) ?: return text to null
+            return text.substring(0, source.range.first).trimEnd() to source.groupValues[1].trim()
+        }
 
         /**
          * The readings, and apart from them the Pope's words that close the day's item.
@@ -142,7 +152,7 @@ class VaticanGospelFetcher(
             val lastLabel = all.indexOfLast { isLabel(it.text) }
             val start = all.indices.firstOrNull { it > lastLabel && all[it].glued } ?: -1
             val commentaryAt = start.takeIf {
-                it > 0 && ATTRIBUTION.containsMatchIn(all.last().text) && !isLabel(all[it].text) &&
+                it > 0 && splitCommentarySource(all.last().text).second != null && !isLabel(all[it].text) &&
                     // The Gospel itself has a body before the commentary begins.
                     all.subList(0, it).let { before -> before.isNotEmpty() && !isLabel(before.last().text) }
             }
@@ -175,7 +185,7 @@ class VaticanGospelFetcher(
                         citation = p
                     }
                     heading != null && citation.isEmpty() && body.isEmpty() &&
-                        p.length < 60 && CITATION.matches(p) -> citation = p
+                        p.length < 60 && (CITATION.matches(p) || BARE_CITATION.matches(p)) -> citation = p
                     heading != null -> {
                         if (body.isNotEmpty()) body.append("\n\n")
                         body.append(p)
