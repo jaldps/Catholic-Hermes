@@ -1,8 +1,10 @@
 package com.example
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.example.data.models.AppLanguage
 import com.example.data.news.ReadingsResult
 import com.example.data.news.VaticanGospelFetcher
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -85,5 +87,48 @@ class VaticanGospelTest {
     fun dateMustBeTheDatedItemPathNotAnUnrelatedSubstring() {
         val wrongPath = feed("es").replace("/2026/10/31.html", "/2026/10/31.html/other")
         assertTrue(VaticanGospelFetcher().parse(wrongPath, "2026-10-31") is ReadingsResult.Failure)
+    }
+
+    private val requestedDay = "2026-12-01"
+    private val datedUrl = "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/01.html"
+
+    private fun page(canonical: String) = """
+        <link rel="canonical" href="$canonical">
+        <section class="section section--evidence"><h2>Lectura del Día</h2><p>Escritura.</p></section>
+        <section class="section section--evidence"><h2>Las palabras de los Papas</h2>
+            <p>Una oraci&oacute;n de confianza.</p><p><i>Papa Benedicto XVI, 7 de diciembre de 2011</i></p>
+        </section>
+    """.trimIndent()
+
+    @Test
+    fun recoversVaticanCommentaryWhenTheFeedFails() = runBlocking {
+        val fetcher = VaticanGospelFetcher(
+            rawLoader = { error("feed unavailable") },
+            htmlLoader = { language, date ->
+                assertEquals(AppLanguage.ES, language)
+                assertEquals(requestedDay, date)
+                page(datedUrl)
+            }
+        )
+        val result = fetcher.today(AppLanguage.ES, requestedDay) as ReadingsResult.Success
+        assertTrue(result.readings.sections.isEmpty())
+        assertEquals(datedUrl, result.readings.link)
+        assertEquals("Una oración de confianza.\n\nPapa Benedicto XVI, 7 de diciembre de 2011", result.readings.commentary)
+    }
+
+    @Test
+    fun keepsFeedReadingsWhenPageCanonicalDateOrHostIsWrong() = runBlocking {
+        val xml = """
+            <rss><channel><item><link>$datedUrl</link><description><![CDATA[
+                <p>Lucas 10, 21-24</p>
+                <p>Texto del Evangelio.</p>
+            ]]></description></item></channel></rss>
+        """.trimIndent()
+        for (canonical in listOf(datedUrl.replace("/01.html", "/02.html"), datedUrl.replace("www.vaticannews.va", "example.org"))) {
+            val fetcher = VaticanGospelFetcher(rawLoader = { xml }, htmlLoader = { _, _ -> page(canonical) })
+            val result = fetcher.today(AppLanguage.ES, requestedDay) as ReadingsResult.Success
+            assertEquals("Texto del Evangelio.", result.readings.sections.single().text)
+            assertEquals(null, result.readings.commentary)
+        }
     }
 }

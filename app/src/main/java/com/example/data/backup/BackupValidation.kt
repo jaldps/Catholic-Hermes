@@ -47,7 +47,7 @@ internal object BackupValidation {
                 })
                 val expected = when (group.name) {
                     "settings" -> when(pref.key) {
-                        "language", "design_language", "theme_preset", "dark_mode_setting", "font_family_choice", "active_bible_translation_id", "bible_default_editions", "track_progress" -> "STRING"
+                        "language", "design_language", "theme_preset", "dark_mode_setting", "font_family_choice", "active_bible_translation_id", "bible_default_editions", "track_progress", "mass_reading_source" -> "STRING"
                         "has_chosen_language", "reduce_motion", "reduce_transparency", "high_contrast", "is_full_ccc_downloaded", "calendar_epiphany_sunday", "calendar_ascension_sunday", "calendar_corpus_sunday" -> "BOOLEAN"
                         "font_size_scale", "audio_narration_speed" -> "FLOAT"
                         "last_read_question" -> "INT"

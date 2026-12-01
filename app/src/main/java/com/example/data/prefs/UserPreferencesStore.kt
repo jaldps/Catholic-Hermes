@@ -1,6 +1,7 @@
 package com.example.data.prefs
 
 import com.example.data.diagnostics.LogEvent
+import com.example.data.news.MassReadingPreference
 import com.example.data.diagnostics.AppLog
 import android.content.Context
 import androidx.datastore.core.DataStore
@@ -138,6 +139,7 @@ class UserPreferencesStore(
     }.toMap()
 
     private object Keys {
+        val MASS_READING_SOURCE = stringPreferencesKey("mass_reading_source")
         val EPIPHANY_SUNDAY = booleanPreferencesKey("calendar_epiphany_sunday")
         val ASCENSION_SUNDAY = booleanPreferencesKey("calendar_ascension_sunday")
         val CORPUS_SUNDAY = booleanPreferencesKey("calendar_corpus_sunday")
@@ -163,6 +165,15 @@ class UserPreferencesStore(
         val TRACK_PROGRESS = stringPreferencesKey("track_progress")
         val READ_QUESTIONS = stringSetPreferencesKey("read_questions_v2")
         val LAST_QUESTION = intPreferencesKey("last_read_question")
+    }
+
+    internal val massReadingPreference: Flow<MassReadingPreference> = snapshots.map { snapshot ->
+        if (snapshot.data[Keys.MASS_READING_SOURCE] == MassReadingPreference.API.name) MassReadingPreference.API
+        else MassReadingPreference.VATICAN
+    }
+
+    internal suspend fun setMassReadingPreference(source: MassReadingPreference) {
+        editPreference("setMassReadingPreference") { it[Keys.MASS_READING_SOURCE] = source.name }
     }
 
     // ---- Reading plans: per plan id, the start epoch day (LONG) and completed days (compact STRING).

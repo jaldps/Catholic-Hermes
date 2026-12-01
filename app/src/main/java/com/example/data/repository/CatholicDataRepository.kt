@@ -226,6 +226,13 @@ class CatholicDataRepository(
     val bibleVersions: List<BibleVersionInfo> get() = BibleData.bibleVersions
     val dailyMassReading: DailyMassReading get() = getMassReading(dateProvider())
 
+    internal fun massPassage(citation: String, language: AppLanguage): String? {
+        val reference = com.example.data.news.massCitationReference(citation) ?: return null
+        val verses = scriptureResolver.verses(reference, language)
+        if (verses.isEmpty() || verses.any { it.text.get(language).isBlank() }) return null
+        return verses.joinToString(" ") { it.text.get(language).trim() }
+    }
+
     /**
      * The Mass of [date], assembled from the computed liturgical day and the
      * lectionary, with the readings' text drawn from the bundled Bible in the

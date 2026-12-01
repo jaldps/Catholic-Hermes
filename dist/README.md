@@ -2,6 +2,17 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.4
+
+**Solo en Releases:** **Catholic1 2.5.4** (`Catholic1-2.5.4.apk`), versión `2.5.4`, código 62. Desde la 2.5.0 se instala en Explorar → Ajustes → Actualizaciones.
+
+- Biblia → Misa permite guardar Vaticano o API como fuente. La alternativa usa Lecturas del Día en español (calendario de España y Biblia Platense), Ave en inglés (Estados Unidos y World English Bible) y Liturgia Diária en portugués (Brasil).
+- Cuando faltan lecturas, la app completa las coincidencias verificables de la misma celebración. El comentario sigue llegando de Vatican News y tiene su propia tarjeta. Si no está disponible, la app lo indica.
+- «Cómo seguir la Misa» ofrece una guía breve del rito romano en los tres idiomas y explica cómo encontrar la hoja parroquial cuando está disponible.
+- Las cuentas grandes toman forma de rombo facetado en tono rubí. Las coronillas con un color simbólico propio lo conservan.
+
+No se ha probado en un teléfono físico.
+
 ## Catholic1 2.5.3
 
 **Solo en Releases:** **Catholic1 2.5.3** (`Catholic1-2.5.3.apk`), versión `2.5.3`, código 61. Desde la 2.5.0 se instala en Explorar → Ajustes → Actualizaciones.

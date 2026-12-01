@@ -3,16 +3,18 @@ package com.example.data.news
 import com.example.data.diagnostics.LogEvent
 import com.example.data.diagnostics.AppLog
 import com.example.data.models.AppLanguage
+import com.example.data.network.awaitText
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.Request
 import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserFactory
 import java.io.StringReader
 import java.time.LocalDate
-import kotlinx.coroutines.CancellationException
 
 /** One reading of the day: its heading, its citation, and its text. */
 data class MassSection(
@@ -28,7 +30,8 @@ data class VaticanDailyReadings(
     val link: String,
     val sections: List<MassSection>,
     /** The Pope's words that follow the Gospel, with their attribution; shown apart from Scripture. */
-    val commentary: String? = null
+    val commentary: String? = null,
+    val commentaryFromPapalSection: Boolean = false
 )
 
 sealed interface ReadingsResult {
@@ -37,27 +40,27 @@ sealed interface ReadingsResult {
 }
 
 /**
- * Reads the day's Mass readings from the Vatican's own feed.
- *
- * The readings page itself fills its content in with JavaScript and shows a
- * cookie banner that covers half the screen and cannot be dismissed from a
- * WebView, so the page is not used. The same text is published per language as
- * an RSS feed, one item per day, which is read and rendered natively instead.
+ * Reads the day's Mass readings from the Vatican's feed, and checks the dated
+ * Vatican News page when the feed lacks the Pope's words.
  */
 class VaticanGospelFetcher(
     private val client: OkHttpClient = VaticanNewsFetcher.defaultClient(),
     private val cache: VaticanReadingsCache? = null,
     /** Replaces the HTTP request (tests); returns the raw feed or throws. */
-    private val rawLoader: ((AppLanguage) -> String)? = null
+    private val rawLoader: ((AppLanguage) -> String)? = null,
+    /** Replaces the dated Vatican News page request in tests. */
+    private val htmlLoader: ((AppLanguage, String) -> String)? = null
 ) {
+    private val vaticanClient by lazy { client.newBuilder().followRedirects(false).build() }
 
     companion object {
         private const val TIMEOUT_MS = 20_000L
+        private const val PAGE_TIMEOUT_MS = 4_000L
 
         fun feedUrl(language: AppLanguage): String = when (language) {
-            AppLanguage.ES -> "https://www.vaticannews.va/content/vaticannews/es/evangelio-de-hoy.rss.xml"
-            AppLanguage.EN -> "https://www.vaticannews.va/content/vaticannews/en/word-of-the-day.rss.xml"
-            AppLanguage.PT -> "https://www.vaticannews.va/content/vaticannews/pt/palavra-do-dia.rss.xml"
+            AppLanguage.ES -> "https://www.vaticannews.va/es/evangelio-de-hoy.rss.xml"
+            AppLanguage.EN -> "https://www.vaticannews.va/en/word-of-the-day.rss.xml"
+            AppLanguage.PT -> "https://www.vaticannews.va/pt/palavra-do-dia.rss.xml"
         }
 
         /** The day's readings page, for opening in a browser. */
@@ -65,6 +68,36 @@ class VaticanGospelFetcher(
             AppLanguage.ES -> "https://www.vaticannews.va/es/evangelio-de-hoy.html"
             AppLanguage.EN -> "https://www.vaticannews.va/en/word-of-the-day.html"
             AppLanguage.PT -> "https://www.vaticannews.va/pt/palavra-do-dia.html"
+        }
+
+        /** Exact-date Vatican News page for attribution and browser links. */
+        fun pageUrl(language: AppLanguage, date: LocalDate): String =
+            pageUrl(language).removeSuffix(".html") + "/" + date.toString().replace('-', '/') + ".html"
+
+        private val LINK_TAG = Regex("<link\\b[^>]*>", RegexOption.IGNORE_CASE)
+        private val CANONICAL_REL = Regex("""\brel=["']canonical["']""", RegexOption.IGNORE_CASE)
+        private val HREF = Regex("""\bhref=["']([^"']+)["']""", RegexOption.IGNORE_CASE)
+        private val EVIDENCE_SECTION =
+            Regex("""<section\b[^>]*\bclass=["'][^"']*\bsection--evidence\b[^"']*["'][^>]*>(.*?)</section>""", RegexOption.DOT_MATCHES_ALL)
+        private val SECTION_HEADING = Regex("<h2[^>]*>(.*?)</h2>", RegexOption.DOT_MATCHES_ALL)
+        private val PARAGRAPH = Regex("<p[^>]*>(.*?)</p>", RegexOption.DOT_MATCHES_ALL)
+
+        private fun commentaryFromPage(html: String, language: AppLanguage, url: String): String? {
+            val canonical = LINK_TAG.findAll(html).firstOrNull { CANONICAL_REL.containsMatchIn(it.value) }
+                ?.let { HREF.find(it.value)?.groupValues?.get(1) }
+            if (canonical != url) return null
+            // Vatican News has used both singular and plural headings in each language.
+            val headings = when (language) {
+                AppLanguage.ES -> setOf("Las palabras de los Papas", "Palabras del Santo Padre", "Las palabras del Santo Padre")
+                AppLanguage.EN -> setOf("The words of the Popes", "Words of the Holy Father", "The words of the Holy Father")
+                AppLanguage.PT -> setOf("As palavras dos Papas", "Palavras do Santo Padre", "As palavras do Santo Padre")
+            }
+            val section = EVIDENCE_SECTION.findAll(html).map { it.groupValues[1] }.firstOrNull {
+                val heading = SECTION_HEADING.find(it)?.groupValues?.get(1)?.stripHtml()
+                headings.any { label -> label.equals(heading, ignoreCase = true) }
+            } ?: return null
+            return PARAGRAPH.findAll(section).map { it.groupValues[1].stripHtml() }
+                .filter { it.isNotBlank() }.joinToString("\n\n").takeIf { it.isNotBlank() }
         }
 
         // How each language opens a reading. Spanish then gives the citation a
@@ -99,7 +132,7 @@ class VaticanGospelFetcher(
          */
         fun split(descriptionHtml: String, language: AppLanguage = AppLanguage.ES): Pair<List<MassSection>, String?> {
             data class Para(val text: String, val glued: Boolean)
-            val all = Regex("<p[^>]*>(.*?)</p>", RegexOption.DOT_MATCHES_ALL)
+            val all = PARAGRAPH
                 .findAll(descriptionHtml)
                 .map { m -> Para(m.groupValues[1].stripHtml(), m.range.first >= 4 && descriptionHtml.startsWith("</p>", m.range.first - 4)) }
                 .filter { it.text.isNotBlank() }
@@ -214,25 +247,43 @@ class VaticanGospelFetcher(
                 ?: ReadingsResult.Failure("timed out")
         }
 
-    /** Network first, then the cache for that date; the caller falls back to bundled text. */
-    private fun fetch(language: AppLanguage, isoDate: String): ReadingsResult {
+    private suspend fun fetch(language: AppLanguage, isoDate: String): ReadingsResult {
+        val date = runCatching { LocalDate.parse(isoDate) }.getOrNull()
+            ?: return ReadingsResult.Failure("invalid requested date")
         val live = fetchLive(language, isoDate)
-        if (live is ReadingsResult.Success) return live
-        val cached = cache?.read(language, isoDate)?.let { parse(it, isoDate, language) }
-        return if (cached is ReadingsResult.Success) cached else live
+        val feed = if (live is ReadingsResult.Success) live else {
+            val cached = cache?.read(language, isoDate)?.let { parse(it, isoDate, language) }
+            if (cached is ReadingsResult.Success) cached else live
+        }
+        val readings = (feed as? ReadingsResult.Success)?.readings
+        if (readings?.commentary != null || (rawLoader != null && htmlLoader == null)) return feed
+        val url = pageUrl(language, date)
+        val commentary = withTimeoutOrNull(PAGE_TIMEOUT_MS) {
+            fetchPageCommentary(language, isoDate, url)
+        } ?: return feed
+        return ReadingsResult.Success(
+            readings?.copy(commentary = commentary, commentaryFromPapalSection = true)
+                ?: VaticanDailyReadings("", isoDate, url, emptyList(), commentary, commentaryFromPapalSection = true)
+        )
     }
 
-    private fun fetchLive(language: AppLanguage, isoDate: String): ReadingsResult = runCatching {
-        val body = rawLoader?.invoke(language) ?: run {
-            val request = Request.Builder()
-                .url(feedUrl(language))
-                .header("User-Agent", "SanctaFides/1.0 (Catholic companion app)")
-                .build()
-            client.newCall(request).execute().use { response ->
-                if (!response.isSuccessful) return@runCatching ReadingsResult.Failure("HTTP ${response.code}")
-                response.body?.string() ?: return@runCatching ReadingsResult.Failure("empty response")
-            }
-        }
+    private fun request(url: String): Request =
+        Request.Builder().url(url)
+            .header("User-Agent", "SanctaFides/1.0 (Catholic companion app)")
+            .build()
+
+    private suspend fun fetchPageCommentary(language: AppLanguage, isoDate: String, url: String): String? = runCatching {
+        val html = htmlLoader?.invoke(language, isoDate) ?: vaticanClient.awaitText(request(url))
+        html?.let { commentaryFromPage(it, language, url) }
+    }.getOrElse {
+        if (it is CancellationException) throw it
+        AppLog.failure(LogEvent.READINGS_FEED, it)
+        null
+    }
+
+    private suspend fun fetchLive(language: AppLanguage, isoDate: String): ReadingsResult = runCatching {
+        val body = rawLoader?.invoke(language) ?: vaticanClient.awaitText(request(feedUrl(language)))
+            ?: return@runCatching ReadingsResult.Failure("readings feed unavailable")
         parse(body, isoDate, language).also { if (it is ReadingsResult.Success) cache?.write(language, isoDate, body) }
     }.getOrElse {
         if (it is CancellationException) throw it
@@ -249,12 +300,14 @@ class VaticanGospelFetcher(
             return ReadingsResult.Failure("invalid readings feed")
         }
         if (items.isEmpty()) return ReadingsResult.Failure("no readings in feed")
-        val datePath = date.toString().replace('-', '/')
-        val datedPath = Regex("/" + Regex.escape(datePath) + "(?:\\.html)?(?:[?#].*)?$")
-        val chosen = items.firstOrNull { datedPath.containsMatchIn(it.link) }
+        val datedUrls = AppLanguage.entries.map { pageUrl(it, date) }
+        val chosen = items.firstOrNull { item ->
+            item.link.toHttpUrlOrNull()?.newBuilder()?.query(null)?.fragment(null)?.build()
+                ?.toString() in datedUrls
+        }
             ?: return ReadingsResult.Failure("readings unavailable for $isoDate")
         val (sections, commentary) = split(chosen.description, language)
-        if (sections.isEmpty()) {
+        if (sections.isEmpty() && commentary == null) {
             // A change in the feed's layout should show up in the error report.
             AppLog.failure(LogEvent.READINGS_PARSE, level = com.example.data.diagnostics.LogLevel.WARN)
             return ReadingsResult.Failure("no readings in item")

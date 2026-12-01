@@ -74,7 +74,7 @@ enum class BeadKind { CRUCIFIX, LARGE, SMALL, MEDAL,
 
 /**
  * How a chaplet's string differs from the plain rosary: [colors] tints beads (null keeps the
- * theme's pearl) and [dimmed] marks beads of the instrument the devotion does not pray on, which are
+ * default material) and [dimmed] marks beads of the instrument the devotion does not pray on, which are
  * drawn pale and skipped by tap, drag and the accessibility actions. The default changes nothing.
  */
 @androidx.compose.runtime.Immutable
@@ -121,7 +121,10 @@ private class PearlInks(
     val toldThread: Color,
     val corpus: Color,
     val pip: Color,
-    val pipOn: Color
+    val pipOn: Color,
+    val rubyTodo: Color,
+    val rubyTold: Color,
+    val rubyCurrent: Color,
 )
 
 @Composable
@@ -141,7 +144,10 @@ private fun pearlInks(): PearlInks {
             toldThread = p.textPrimary.copy(alpha = 0.42f),
             corpus = p.canvasTop,
             pip = p.textPrimary.copy(alpha = 0.22f),
-            pipOn = p.textPrimary
+            pipOn = p.textPrimary,
+            rubyTodo = Color(0xFF78374C),
+            rubyTold = Color(0xFF9C465D),
+            rubyCurrent = Color(0xFFB94A65),
         )
     } else {
         PearlInks(
@@ -156,9 +162,60 @@ private fun pearlInks(): PearlInks {
             toldThread = p.textSecondary.copy(alpha = 0.7f),
             corpus = p.canvasTop,
             pip = p.textPrimary.copy(alpha = 0.16f),
-            pipOn = p.textPrimary
+            pipOn = p.textPrimary,
+            rubyTodo = Color(0xFFAA596C),
+            rubyTold = Color(0xFF752139),
+            rubyCurrent = Color(0xFF9F2B46),
         )
     }
+}
+
+/** A large bead has a diamond cut with restrained facets lit from the upper left. */
+private fun DrawScope.drawLargeBead(
+    centre: Offset,
+    radius: Float,
+    inks: PearlInks,
+    tint: Color?,
+    told: Float,
+    emphasis: Float,
+    alpha: Float,
+) {
+    if (alpha <= 0f) return
+    val fill = if (tint == null) {
+        lerp(lerp(inks.rubyTodo, inks.rubyTold, told), inks.rubyCurrent, emphasis)
+    } else {
+        lerp(lerp(inks.corpus, tint, 0.5f), tint, maxOf(told, emphasis))
+    }
+    val top = centre + Offset(0f, -radius)
+    val right = centre + Offset(radius, 0f)
+    val bottom = centre + Offset(0f, radius)
+    val left = centre + Offset(-radius, 0f)
+    val diamond = Path().apply {
+        moveTo(top.x, top.y)
+        lineTo(right.x, right.y)
+        lineTo(bottom.x, bottom.y)
+        lineTo(left.x, left.y)
+        close()
+    }
+    val lit = lerp(fill, Color(0xFFFFDEC9), 0.25f)
+    val shade = lerp(fill, Color(0xFF281A29), 0.25f)
+    drawPath(diamond, fill, alpha = alpha)
+    val crown = centre + Offset(-radius * 0.16f, -radius * 0.16f)
+    val pavilion = centre + Offset(radius * 0.26f, radius * 0.20f)
+    val upperFacet = Path().apply {
+        moveTo(left.x, left.y)
+        lineTo(top.x, top.y)
+        lineTo(crown.x, crown.y)
+        close()
+    }
+    val lowerFacet = Path().apply {
+        moveTo(bottom.x, bottom.y)
+        lineTo(right.x, right.y)
+        lineTo(pavilion.x, pavilion.y)
+        close()
+    }
+    drawPath(upperFacet, lit, alpha = alpha)
+    drawPath(lowerFacet, shade, alpha = alpha)
 }
 
 /**
@@ -234,9 +291,7 @@ private fun DrawScope.drawCrucifix(centre: Offset, height: Float, inkIn: Color, 
 /**
  * The Our Father beads stand out from the Hail Marys (owner, 30-nov-2026): besides being larger, every
  * large bead still ahead carries a fine gold ring, so the next one can be seen coming. Prayed beads drop
- * it (at night a prayed bead is ivory, like the bead in hand, whose gold ring must stay its own). It is
- * a line, never a fill, so the single gold fill stays «Siguiente»'s; the accent measures ≥ 5:1 on the
- * canvas by day and by night.
+ * it. The bead in hand has its own stronger indicator.
  */
 private fun DrawScope.drawLargeBeadRing(centre: Offset, r: Float, gold: Color, a: Float) {
     if (a <= 0f) return
@@ -474,6 +529,7 @@ fun BeadReel(
                     }
                     when (beads[i]) {
                         BeadKind.CRUCIFIX -> drawCrucifix(centre, radius * 2f, ink, opacity)
+                        BeadKind.LARGE -> drawLargeBead(centre, radius, inks, style.color(i), told, emphasis, opacity)
                         BeadKind.MEDAL -> {
                             val diamond = Path().apply {
                                 moveTo(x, y - radius)
@@ -560,6 +616,7 @@ fun BeadReel(
                         shade
                     )
                     BeadKind.MEDAL -> drawMedal(c, r, fill, inks, pale, shade)
+                    BeadKind.LARGE -> drawLargeBead(c, r, inks, tint, told, emphasis, shade)
                     else -> drawPearl(c, r, fill, inks, pale, shade)
                 }
                 if (beads[i] == BeadKind.LARGE) drawLargeBeadRing(c, r, inks.ring, shade * (1f - emphasis) * (1f - told))
@@ -805,7 +862,7 @@ fun RosaryLoopMap(
                     BeadKind.CRUCIFIX -> drawCrucifix(c, g.crucifixHeight, if (current) inks.currentFill else inks.toldFill, dim)
                     BeadKind.MEDAL -> drawMedal(c, g.medal, fill, inks, todo, dim)
                     BeadKind.LARGE -> {
-                        drawPearl(c, g.large, fill, inks, todo, dim)
+                        drawLargeBead(c, g.large, inks, tint, if (told) 1f else 0f, if (current) 1f else 0f, dim)
                         if (!current && !told) drawLargeBeadRing(c, g.large, inks.ring, dim)
                     }
                     BeadKind.SMALL -> drawPearl(c, g.small, fill, inks, todo, dim)
@@ -919,6 +976,7 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
             val y = y(i)
             if (y < -20.dp.toPx() || y > size.height + 20.dp.toPx()) return@forEach
             val emphasis = (1f - abs(i - position)).coerceIn(0f, 1f)
+            val told = (position - i).coerceIn(0f, 1f)
             val todo = i > position
             var fill = if (emphasis > .5f) inks.currentFill else if (todo) inks.todoFill else inks.toldFill
             val tint = style.color(i)
@@ -930,6 +988,7 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
             when (beads[i]) {
                 BeadKind.CRUCIFIX -> drawCrucifix(c, radius * 2f, fill, a)
                 BeadKind.MEDAL -> drawMedal(c, radius, fill, inks, pale, a)
+                BeadKind.LARGE -> drawLargeBead(c, radius, inks, tint, told, emphasis, a)
                 else -> drawPearl(c, radius, fill, inks, pale, a)
             }
             if (beads[i] == BeadKind.LARGE && todo) drawLargeBeadRing(c, radius, inks.ring, a * (1f - emphasis))
