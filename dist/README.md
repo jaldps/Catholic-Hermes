@@ -11,7 +11,7 @@ Desde la 1.8.22, cada versión se publica también en **Releases** (columna dere
 - «Cómo seguir la Misa» ofrece una guía breve del rito romano en los tres idiomas y explica cómo encontrar la hoja parroquial cuando está disponible.
 - Las cuentas grandes toman forma de rombo facetado en tono rubí. Las coronillas con un color simbólico propio lo conservan.
 
-No se ha probado en un teléfono físico.
+[Metadatos](../docs/quality/release-2.5.4/APK.json). No se ha probado en un teléfono físico.
 
 ## Catholic1 2.5.3
 

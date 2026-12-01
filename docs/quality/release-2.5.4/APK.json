@@ -1,0 +1,41 @@
+{
+  "version_name": "2.5.4",
+  "version_code": 62,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "file": "Catholic1-2.5.4.apk",
+  "sha256": "fe48d479dffe14cc10ea59e5f54fbc441f1ea9b3aa3e40f1b42b5f788a837c26",
+  "bytes": 111723085,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1–2.5.3 (same package and key); from 2.5.0, Explore › Settings › Updates",
+  "built_from": "CatholicGPT at ae30acbf6718a080ddd6afa1707685f1785be145",
+  "published_as": "GitHub Release v2.5.4 «Catholic1 2.5.4», built and signed by CI",
+  "download": "https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.4/Catholic1-2.5.4.apk",
+  "build_run": "https://github.com/jaldps/Catholic-Hermes/actions/runs/46765669792",
+  "changes": [
+    "Persistent Vatican/API Mass reading choice in ES/EN/PT. Same-celebration verification for supplementary readings.",
+    "Independent same-date Vatican News papal commentary with an exact-date page fallback.",
+    "Optional Roman Rite beginner guide in three languages and new faceted large rosary and chaplet beads."
+  ],
+  "sources": {
+    "vatican": "https://www.vaticannews.va/",
+    "es": "https://github.com/zeanuri/lecturasdeldia",
+    "en": "https://github.com/ccscroggin/ave",
+    "pt": "https://github.com/Dancrf/liturgia-diaria"
+  },
+  "tests": [
+    "39 focused checks passed. Native Day/Night captures covered Mass sources, Vatican commentary, guide, rosary and chaplet.",
+    "Verified the live alternate providers in three languages on 2026-12-01 and 2026-12-06. The critic checked the corrected commentary parser against all 45 current Vatican feed items.",
+    "Downloaded the release asset and verified SHA-256, byte count, package, Android version code and signature."
+  ],
+  "known_limitations": [
+    "Physical Android installation was not tested.",
+    "Alternate sources have regional calendars. Spain's CEE references use bundled Biblia Platense where whole verses resolve; some cards link to the source for the text.",
+    "Vatican commentary depends on the official source for the requested date and language.",
+    "The Portuguese provider link opens its dated JSON response.",
+    "Symbolic bead colors explicitly supplied by a chaplet are kept."
+  ],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}
