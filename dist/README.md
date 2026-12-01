@@ -2,6 +2,16 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.3
+
+**Solo en Releases:** **Catholic1 2.5.3** (`Catholic1-2.5.3.apk`), versión `2.5.3`, código 61. Desde la 2.5.0 se instala en Explorar → Ajustes → Actualizaciones.
+
+- Biblia → Estudio: un selector muestra todos los cursos y el avance de cada uno.
+- Pantalla de inicio de Android: nuevo widget «Mis prácticas». «Día litúrgico» y «Mi camino» se adaptan a tamaños pequeños.
+- Coronillas: corregido el orden de las cuentas y las oraciones en varias guías. Al volver a elegir una coronilla terminada, empieza desde el principio. La actualización conserva la oración guardada donde hay una correspondencia. En la coronilla de la Madre de la Eucaristía, algunos pasos corregidos reanudan al inicio del grupo correspondiente.
+
+No se ha probado en un teléfono físico.
+
 ## Catholic1 2.5.2
 
 **Solo en Releases:** **Catholic1 2.5.2** (`Catholic1-2.5.2.apk`), versión `2.5.2`, código 60. Desde la 2.5.0 se instala en Explorar → Ajustes → Actualizaciones.

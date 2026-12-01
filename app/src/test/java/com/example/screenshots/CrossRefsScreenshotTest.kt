@@ -3,6 +3,7 @@ package com.example.screenshots
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.view.inspector.WindowInspector
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
@@ -81,6 +82,40 @@ class CrossRefsScreenshotTest(private val identity: DesignLanguage, private val 
             val full = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
             view.draw(Canvas(full)); save(full, name); full.recycle()
         }
+    }
+
+    @Test fun coursePicker() {
+        Assume.assumeTrue(identity == DesignLanguage.APPLE || identity == DesignLanguage.SANCTUARY)
+        render(AppLanguage.ES, 1f, AppDestination.BIBLE)
+        waitFor("nav_bible")
+        compose.onNodeWithText("Estudio", useUnmergedTree = true).performClick()
+        waitFor("study_track_picker")
+        fun pickerShot(open: Boolean) {
+            compose.waitForIdle()
+            compose.runOnIdle {
+                val view = compose.activity.window.decorView
+                val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+                val canvas = Canvas(bitmap)
+                view.draw(canvas)
+                if (open) {
+                    val popup = WindowInspector.getGlobalWindowViews().last {
+                        it.javaClass.name.contains("PopupLayout") && it.isAttachedToWindow && it.width > 0 && it.height > 0
+                    }
+                    val origin = IntArray(2).also(view::getLocationOnScreen)
+                    val position = IntArray(2).also(popup::getLocationOnScreen)
+                    canvas.translate((position[0] - origin[0]).toFloat(), (position[1] - origin[1]).toFloat())
+                    popup.draw(canvas)
+                }
+                val file = File("build/screenshots/study/course_${if (open) "open" else "closed"}_${if (dark) "night" else "day"}.png")
+                file.parentFile!!.mkdirs()
+                file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                bitmap.recycle()
+            }
+        }
+        pickerShot(false)
+        compose.onNodeWithTag("study_track_picker").performClick()
+        waitFor("track_row_track_psalms_prayer")
+        pickerShot(true)
     }
 
     /** Sheets live in their own Dialog window; draw its decor view. */

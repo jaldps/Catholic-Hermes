@@ -119,7 +119,8 @@ class ChapletCatalogTest {
 
     @Test fun forTodayListsTheChapletsOfThatWeekday() {
         assertEquals(listOf("rosario-espiritu-santo"), catalog.forWeekday(7).map { it.id })
-        assertTrue(catalog.forWeekday(3).isEmpty())
+        assertEquals(listOf("santa-rita-coronilla"), catalog.forWeekday(3).map { it.id })
+        assertTrue(catalog.forWeekday(6).isEmpty())
     }
 
     @Test fun rubricsAreShownButNeverNarrated() {

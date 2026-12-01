@@ -46,7 +46,7 @@ class ChapletShotsTest(private val identity: DesignLanguage, private val dark: B
 
     private val scenes = mapOf(
         "catalog" to null, "vars" to "coronilla-difuntos-45", "siete" to "siete-dolores-corona", "anne" to "santa-ana-coronilla",
-        "lagrimas" to "coronilla-lagrimas", "jose" to "coronilla-san-jose-hozana"
+        "lagrimas" to "coronilla-lagrimas", "jose" to "coronilla-san-jose-hozana", "miguel" to "corona-san-miguel-raccolta"
     )
 
     @Test fun capture() {

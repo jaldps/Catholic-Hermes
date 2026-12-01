@@ -2,6 +2,7 @@ package com.example.screenshots
 
 import android.app.Application
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
@@ -9,6 +10,7 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
 import androidx.test.core.app.ApplicationProvider
+import com.example.R
 import com.example.data.liturgy.CalendarDate
 import com.example.data.liturgy.CalendarRules
 import com.example.data.models.AppLanguage
@@ -24,6 +26,7 @@ import com.example.widget.MyPathWidget
 import com.example.widget.PracticesWidget
 import com.example.widget.WidgetContent
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -115,5 +118,32 @@ class WidgetShotTest {
         assertEquals("My practices: 6 of 12 today. You're doing well!", WidgetContent.practices(6, total, AppLanguage.EN).description)
         // The tap names a destination MainApp knows: it lands in Mi camino › Hábitos.
         assertEquals(com.example.ui.AppDestination.HABITS_VIRTUES, com.example.ui.AppDestination.valueOf("HABITS_VIRTUES"))
+    }
+
+    @Test fun minimumHeightsAtLargeFont() {
+        for (night in listOf(false, true)) {
+            val base = context(night)
+            val context = base.createConfigurationContext(Configuration(base.resources.configuration).apply { fontScale = 1.3f })
+            fun inflate(views: android.widget.RemoteViews) = views.apply(context, FrameLayout(context))
+            val day = inflate(LiturgicalDayWidget.views(context, WidgetContent.liturgical(
+                CalendarDate(2026, 11, 22), CalendarRules(), AppLanguage.ES), compact = true))
+            val path = inflate(MyPathWidget.views(context, WidgetContent.path(
+                PathProgress(HabitsToday(3, 12, List(9) { "x" }), null, null, null, null, null, false, null),
+                AppLanguage.ES), compact = true))
+            val practices = inflate(PracticesWidget.views(context, WidgetContent.practices(12, 12, AppLanguage.ES), compact = true))
+            val bitmap = board(context, night, 260, listOf(listOf(day to (180 to 60)), listOf(path to (180 to 60)),
+                listOf(practices to (110 to 110))))
+            for ((widget, id) in listOf(day to R.id.widget_celebration, path to R.id.widget_habits,
+                practices to R.id.widget_practices_cheer)) {
+                val text = widget.findViewById<android.widget.TextView>(id)
+                assertTrue("${text.text} must fit at its minimum height", text.height >= text.layout.height)
+                if (widget !== day) assertEquals("${text.text} must fit at its minimum width", 0, text.layout.getEllipsisCount(0))
+            }
+            val ring = practices.findViewById<View>(R.id.widget_ring_track)
+            val count = practices.findViewById<View>(R.id.widget_practices_count)
+            val total = practices.findViewById<View>(R.id.widget_practices_total)
+            assertTrue("Both labels must fit inside the ring", count.height + total.height < ring.height)
+            save(bitmap, "minimum_130_${if (night) "dark" else "light"}")
+        }
     }
 }

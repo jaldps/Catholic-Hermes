@@ -52,6 +52,7 @@
 
     <!-- RemoteViews cannot inflate a bare View: the filete is an empty FrameLayout. -->
     <FrameLayout
+        android:id="@+id/widget_path_divider"
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_marginTop="10dp"

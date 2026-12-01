@@ -21,11 +21,20 @@ data class LiturgicalWidgetState(
     val colorName: String,
     val colorArgb: Int,
     val gospel: String?,
+    val gospelReference: String?,
     val description: String
 )
 
 /** What the «Mi camino» widget shows. Novena names follow the same privacy rule as the notices. */
-data class PathWidgetState(val title: String, val habits: String, val novena: String?, val plan: String?, val empty: String?, val description: String)
+data class PathWidgetState(
+    val title: String,
+    val habits: String,
+    val compactHabits: String,
+    val novena: String?,
+    val plan: String?,
+    val empty: String?,
+    val description: String
+)
 
 /** What the «Mis prácticas» widget shows: today's count of the rule's practices, as Home's counter. */
 data class PracticesWidgetState(
@@ -35,6 +44,7 @@ data class PracticesWidgetState(
     val count: String,
     val ofTotal: String,
     val cheer: String,
+    val compactCheer: String,
     val description: String
 )
 
@@ -68,7 +78,7 @@ object WidgetContent {
             season + ", " + pick(language, "color ", "colour ", "cor ") + color.lowercase(Locale.forLanguageTag(language.code)),
             gospelLabel
         ).joinToString(". ")
-        return LiturgicalWidgetState(dateLabel(date, language), celebration, "$season · $color", color, info.color.hex.toInt(), gospelLabel, description)
+        return LiturgicalWidgetState(dateLabel(date, language), celebration, "$season · $color", color, info.color.hex.toInt(), gospelLabel, gospel, description)
     }
 
     fun path(progress: PathProgress, language: AppLanguage): PathWidgetState {
@@ -77,6 +87,9 @@ object WidgetContent {
             if (h.pending == 0 && h.total > 0) pick(language, "Hábitos de hoy: todo hecho", "Today's habits: all done", "Hábitos de hoje: tudo feito")
             else pick(language, "Hábitos de hoy: ${h.done} de ${h.total}", "Today's habits: ${h.done} of ${h.total}", "Hábitos de hoje: ${h.done} de ${h.total}")
         } ?: pick(language, "Hábitos de hoy", "Today's habits", "Hábitos de hoje")
+        val compactHabits = progress.habits?.let { h ->
+            pick(language, "${h.done} de ${h.total} hábitos", "${h.done} of ${h.total} habits", "${h.done} de ${h.total} hábitos")
+        } ?: habits
         val novena = progress.novena?.let { n ->
             val name = NovenaRecipient.of(n.title)?.get(language)
             val day = pick(language, "día ${progress.novenaDay} de ${progress.novenaTotal}", "day ${progress.novenaDay} of ${progress.novenaTotal}",
@@ -89,21 +102,25 @@ object WidgetContent {
         }
         val empty = if (novena == null && plan == null) pick(language, "Sin novena ni plan en curso", "No novena or plan in progress",
             "Sem novena nem plano em curso") else null
-        return PathWidgetState(title, habits, novena, plan, empty, listOfNotNull(title, habits, novena, plan, empty).joinToString(". "))
+        return PathWidgetState(title, habits, compactHabits, novena, plan, empty, listOfNotNull(title, habits, novena, plan, empty).joinToString(". "))
     }
 
     /** Home's counter in words (HomeScreen FidelityCard): the same goal, the same encouragement, never a reproach. */
     fun practices(done: Int, total: Int, language: AppLanguage): PracticesWidgetState {
         val kept = done.coerceIn(0, total)
         val title = pick(language, "Mis prácticas", "My practices", "Minhas práticas")
-        val cheer = when {
-            kept == 0 -> pick(language, "Empieza con una práctica", "Begin with one practice", "Comece com uma prática")
-            kept >= total -> pick(language, "¡Día completo! Gracias a Dios", "A full day! Thanks be to God", "Dia completo! Graças a Deus")
-            kept * 2 >= total -> pick(language, "¡Vas muy bien!", "You're doing well!", "Você vai muito bem!")
-            else -> pick(language, "Buen comienzo", "A good start", "Bom começo")
+        val (cheer, compactCheer) = when {
+            kept == 0 -> pick(language, "Empieza con una práctica", "Begin with one practice", "Comece com uma prática") to
+                pick(language, "Empieza hoy", "Begin today", "Comece hoje")
+            kept >= total -> pick(language, "¡Día completo! Gracias a Dios", "A full day! Thanks be to God", "Dia completo! Graças a Deus") to
+                pick(language, "¡Completo!", "Complete!", "Completo!")
+            kept * 2 >= total -> pick(language, "¡Vas muy bien!", "You're doing well!", "Você vai muito bem!") to
+                pick(language, "¡Muy bien!", "Well done!", "Muito bem!")
+            else -> pick(language, "Buen comienzo", "A good start", "Bom começo") to
+                pick(language, "Buen inicio", "Good start", "Bom começo")
         }
         val today = pick(language, "$kept de $total hoy", "$kept of $total today", "$kept de $total hoje")
-        return PracticesWidgetState(title, kept, total, kept.toString(), pick(language, "de $total", "of $total", "de $total"), cheer,
+        return PracticesWidgetState(title, kept, total, kept.toString(), pick(language, "de $total", "of $total", "de $total"), cheer, compactCheer,
             "$title: $today. $cheer")
     }
 }

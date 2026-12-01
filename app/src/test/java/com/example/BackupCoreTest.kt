@@ -12,6 +12,8 @@ import com.example.data.prefs.UserPreferencesStore
 import com.example.data.models.AppLanguage
 import com.example.data.reminders.ReminderStore
 import com.example.data.temptation.TemptationStore
+import com.example.data.models.RosaryMysteryType
+import com.example.ui.screens.RosarySessionStore
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import kotlinx.coroutines.*
@@ -255,6 +257,25 @@ class BackupCoreTest {
         val chars="niño · oração · שלום".toCharArray();val salt=ByteArray(16) { it.toByte() }
         assertArrayEquals(BackupCodec.derive(chars,salt,1000),BackupCodec.derive(chars,salt,1000,true))
     }
+
+    @Test fun migratedChapletPositionSurvivesAnEncryptedBackup() = runBlocking {
+        val source = device("source")
+        val target = device("target")
+        source.context.getSharedPreferences("unfinished_prayer_session", Context.MODE_PRIVATE).edit()
+            .putInt("rosary_step", 0)
+            .putString("chaplet_id", "corona-san-miguel-raccolta")
+            .putInt("chaplet_step", 2)
+            .commit()
+        val session = requireNotNull(RosarySessionStore.load(source.context))
+        assertEquals(3, session.chapletStep)
+        RosarySessionStore.save(source.context, session, RosaryMysteryType.JOYFUL)
+        val saved = source.service.export(password.toCharArray())
+        target.service.apply(target.service.preview(saved, password.toCharArray()), RestoreMode.REPLACE)
+        val restored = requireNotNull(RosarySessionStore.load(target.context))
+        assertEquals(session.chapletId, restored.chapletId)
+        assertEquals(session.chapletStep, restored.chapletStep)
+    }
+
     @Test fun answeredJournalUpdatesMergeIntoTheSameNaturalEntryAndMalformedPreferenceTypesAreRejected() = runBlocking {
         val source=device("source");val target=device("target");source.seed("source")
         val original=source.dao.journalEntries().single()

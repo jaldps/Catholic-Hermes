@@ -12,6 +12,7 @@ import com.example.ui.screens.Devotion
 import com.example.ui.screens.PrayerGuide
 import com.example.ui.screens.RosaryEvent
 import com.example.ui.screens.RosarySession
+import com.example.ui.screens.RosarySessionStore
 import com.example.ui.screens.Said
 import com.example.ui.screens.buildChapletGuide
 import com.example.ui.screens.buildMercyGuide
@@ -175,5 +176,19 @@ class ChapletWalkInvariantsTest {
             assertEquals(id, mid, restored)
             assertEquals(id, guide.stepCount / 2, restored.step)
         }
+    }
+
+    @Test fun originalSavedPositionsFollowThePrayerInTheCorrectedOrder() {
+        fun migrated(id: String, step: Int) = RosarySessionStore.fromOriginalChapletOrder(id, step)
+        assertEquals(3, migrated("corona-san-miguel-raccolta", 2)) // first Our Father
+        assertEquals(2, migrated("corona-san-miguel-raccolta", 6)) // first salutation
+        assertEquals(5, migrated("conversion-coronilla", 16)) // first large-bead Hail Mary
+        assertEquals(6, migrated("conversion-coronilla", 15)) // first large-bead invocation
+        assertEquals(18, migrated("madre-eucaristia-coronilla", 23)) // restart the corrected decade
+        assertEquals(69, migrated("madre-eucaristia-coronilla", 65)) // final prayer
+        assertEquals(6, migrated("estrella-mar-coronilla", 17)) // first invocation
+        assertEquals(2, migrated("maximiliano-coronilla", 15)) // first St Maximilian response
+        assertEquals(5, migrated("san-rafael-coronilla", 13)) // first Glory Be
+        assertEquals(5, migrated("san-charbel", 5))
     }
 }

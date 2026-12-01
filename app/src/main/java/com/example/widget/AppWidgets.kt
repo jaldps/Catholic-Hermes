@@ -13,6 +13,9 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.RectF
+import android.os.Bundle
+import android.util.TypedValue
+import android.view.View
 import android.widget.RemoteViews
 import com.example.R
 import com.example.data.fidelity.FidelityStore
@@ -60,6 +63,20 @@ object AppWidgets {
     }.getOrNull() ?: IntArray(0)
 
     fun hasAny(context: Context): Boolean = providers.any { ids(context, it).isNotEmpty() }
+
+    /** Launchers report a shorter landscape height and a taller portrait height for the same tile. */
+    internal fun sizedViews(
+        manager: AppWidgetManager,
+        id: Int,
+        fullHeightDp: Int,
+        render: (compact: Boolean) -> RemoteViews
+    ): RemoteViews {
+        val sizes = manager.getAppWidgetOptions(id)
+        val portrait = sizes.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT) in 1 until fullHeightDp
+        val landscape = sizes.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT) in 1 until fullHeightDp
+        val views = render(portrait)
+        return if (portrait == landscape) views else RemoteViews(render(landscape), views)
+    }
 
     /** Asks every placed widget to redraw; schedules (or drops) the midnight refresh accordingly. */
     fun refreshAll(context: Context) {
@@ -140,18 +157,26 @@ object AppWidgets {
 /** «Día litúrgico»: celebration, season with its colour, and the day's Gospel reference. Tap opens Today. */
 class LiturgicalDayWidget : AppWidgetProvider() {
     companion object {
-        fun views(context: Context, state: LiturgicalWidgetState): RemoteViews =
+        fun views(context: Context, state: LiturgicalWidgetState, compact: Boolean = false): RemoteViews =
             RemoteViews(context.packageName, R.layout.widget_liturgical_day).apply {
-                setTextViewText(R.id.widget_date, state.dateLabel)
+                setTextViewText(R.id.widget_date, if (compact) state.gospelReference ?: state.dateLabel else state.dateLabel)
                 setTextViewText(R.id.widget_celebration, state.celebration)
                 setTextViewText(R.id.widget_season, state.season)
                 setInt(R.id.widget_color_bar, "setColorFilter", state.colorArgb)
                 setInt(R.id.widget_color_dot, "setColorFilter", state.colorArgb)
                 setContentDescription(R.id.widget_color_dot, state.colorName)
-                if (state.gospel != null) {
+                if (state.gospel != null && !compact) {
                     setTextViewText(R.id.widget_gospel, state.gospel)
-                    setViewVisibility(R.id.widget_gospel, android.view.View.VISIBLE)
-                } else setViewVisibility(R.id.widget_gospel, android.view.View.GONE)
+                    setViewVisibility(R.id.widget_gospel, View.VISIBLE)
+                } else setViewVisibility(R.id.widget_gospel, View.GONE)
+                setViewVisibility(R.id.widget_season_row, if (compact) View.GONE else View.VISIBLE)
+                setViewVisibility(R.id.widget_brand, if (compact) View.GONE else View.VISIBLE)
+                val density = context.resources.displayMetrics.density
+                val horizontal = ((if (compact) 10 else 18) * density).toInt()
+                val vertical = ((if (compact) 5 else 16) * density).toInt()
+                setViewPadding(R.id.widget_root, horizontal, vertical, horizontal, vertical)
+                setInt(R.id.widget_celebration, "setMaxLines", if (compact) 1 else 2)
+                setTextViewTextSize(R.id.widget_celebration, TypedValue.COMPLEX_UNIT_SP, if (compact) 15f else 18f)
                 setContentDescription(R.id.widget_root, state.description)
                 setOnClickPendingIntent(R.id.widget_root, AppWidgets.openIntent(context, "widget_day", "HOME"))
             }
@@ -162,11 +187,16 @@ class LiturgicalDayWidget : AppWidgetProvider() {
         AppWidgets.runAsync(this) {
             val settings = AppWidgets.settings(app)
             val today = NoticeScheduler.dateOf(Calendar.getInstance())
-            val views = views(app, WidgetContent.liturgical(today, settings.rules, settings.language))
-            appWidgetIds.forEach { manager.updateAppWidget(it, views) }
+            val state = WidgetContent.liturgical(today, settings.rules, settings.language)
+            appWidgetIds.forEach { id ->
+                manager.updateAppWidget(id, AppWidgets.sizedViews(manager, id, 130) { views(app, state, it) })
+            }
             AppWidgets.scheduleMidnight(app)
         }
     }
+
+    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, appWidgetId: Int, newOptions: Bundle?) =
+        onUpdate(context, manager, intArrayOf(appWidgetId))
 
     override fun onDisabled(context: Context) { if (!AppWidgets.hasAny(context)) AppWidgets.cancelMidnight(context) }
 }
@@ -174,17 +204,24 @@ class LiturgicalDayWidget : AppWidgetProvider() {
 /** «Mi camino»: today's habits and the novena or plan in progress. Tap opens «Mi camino». */
 class MyPathWidget : AppWidgetProvider() {
     companion object {
-        fun views(context: Context, state: PathWidgetState): RemoteViews =
+        fun views(context: Context, state: PathWidgetState, compact: Boolean = false): RemoteViews =
             RemoteViews(context.packageName, R.layout.widget_my_path).apply {
-                setTextViewText(R.id.widget_path_title, state.title)
-                setTextViewText(R.id.widget_habits, state.habits)
+                setTextViewText(R.id.widget_path_title, if (compact) state.novena ?: state.plan ?: state.title else state.title)
+                setTextViewText(R.id.widget_habits, if (compact) state.compactHabits else state.habits)
                 fun line(id: Int, text: String?) {
-                    if (text != null) { setTextViewText(id, text); setViewVisibility(id, android.view.View.VISIBLE) }
-                    else setViewVisibility(id, android.view.View.GONE)
+                    if (text != null && !compact) { setTextViewText(id, text); setViewVisibility(id, View.VISIBLE) }
+                    else setViewVisibility(id, View.GONE)
                 }
                 line(R.id.widget_novena, state.novena)
                 line(R.id.widget_plan, state.plan)
                 line(R.id.widget_path_empty, state.empty)
+                setViewVisibility(R.id.widget_path_divider, if (compact) View.GONE else View.VISIBLE)
+                setViewVisibility(R.id.widget_brand, if (compact) View.GONE else View.VISIBLE)
+                val density = context.resources.displayMetrics.density
+                val horizontal = ((if (compact) 12 else 18) * density).toInt()
+                val vertical = ((if (compact) 5 else 16) * density).toInt()
+                setViewPadding(R.id.widget_root, horizontal, vertical, horizontal, vertical)
+                setTextViewTextSize(R.id.widget_habits, TypedValue.COMPLEX_UNIT_SP, if (compact) 15f else 18f)
                 setContentDescription(R.id.widget_root, state.description)
                 setOnClickPendingIntent(R.id.widget_root, AppWidgets.openIntent(context, "widget_path", "MY_PATH"))
             }
@@ -195,11 +232,16 @@ class MyPathWidget : AppWidgetProvider() {
         AppWidgets.runAsync(this) {
             val settings = AppWidgets.settings(app)
             val progress: PathProgress = NoticeProgress.load(app)
-            val views = views(app, WidgetContent.path(progress, settings.language))
-            appWidgetIds.forEach { manager.updateAppWidget(it, views) }
+            val state = WidgetContent.path(progress, settings.language)
+            appWidgetIds.forEach { id ->
+                manager.updateAppWidget(id, AppWidgets.sizedViews(manager, id, 144) { views(app, state, it) })
+            }
             AppWidgets.scheduleMidnight(app)
         }
     }
+
+    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, appWidgetId: Int, newOptions: Bundle?) =
+        onUpdate(context, manager, intArrayOf(appWidgetId))
 
     override fun onDisabled(context: Context) { if (!AppWidgets.hasAny(context)) AppWidgets.cancelMidnight(context) }
 }
@@ -235,10 +277,20 @@ class PracticesWidget : AppWidgetProvider() {
         fun views(context: Context, state: PracticesWidgetState, compact: Boolean = false): RemoteViews =
             RemoteViews(context.packageName, R.layout.widget_practices).apply {
                 setTextViewText(R.id.widget_practices_title, state.title)
-                setViewVisibility(R.id.widget_practices_title, if (compact) android.view.View.GONE else android.view.View.VISIBLE)
+                setViewVisibility(R.id.widget_practices_title, if (compact) View.GONE else View.VISIBLE)
+                val density = context.resources.displayMetrics.density
+                val x = ((if (compact) 6 else 12) * density).toInt()
+                val top = ((if (compact) 3 else 14) * density).toInt()
+                val bottom = ((if (compact) 4 else 12) * density).toInt()
+                setViewPadding(R.id.widget_root, x, top, x, bottom)
+                setTextViewTextSize(R.id.widget_practices_count, TypedValue.COMPLEX_UNIT_SP, if (compact) 18f else 26f)
+                setTextViewTextSize(R.id.widget_practices_total, TypedValue.COMPLEX_UNIT_SP, if (compact) 10f else 11f)
+                setTextViewTextSize(R.id.widget_practices_cheer, TypedValue.COMPLEX_UNIT_SP, if (compact) 11f else 12f)
+                setInt(R.id.widget_practices_cheer, "setMinLines", if (compact) 1 else 2)
+                setInt(R.id.widget_practices_cheer, "setMaxLines", if (compact) 1 else 2)
                 setTextViewText(R.id.widget_practices_count, state.count)
                 setTextViewText(R.id.widget_practices_total, state.ofTotal)
-                setTextViewText(R.id.widget_practices_cheer, state.cheer)
+                setTextViewText(R.id.widget_practices_cheer, if (compact) state.compactCheer else state.cheer)
                 val (track, arc) = ring(context, state.done, state.total)
                 setImageViewBitmap(R.id.widget_ring_track, track)
                 setImageViewBitmap(R.id.widget_ring_arc, arc)
@@ -259,20 +311,15 @@ class PracticesWidget : AppWidgetProvider() {
         AppWidgets.runAsync(this) {
             val settings = AppWidgets.settings(app)
             val state = WidgetContent.practices(keptToday(app), DailyRule.habits.size, settings.language)
-            appWidgetIds.forEach { manager.updateAppWidget(it, views(app, state, isCompact(manager, it))) }
+            appWidgetIds.forEach { id ->
+                manager.updateAppWidget(id, AppWidgets.sizedViews(manager, id, COMPACT_HEIGHT_DP) { views(app, state, it) })
+            }
             AppWidgets.scheduleMidnight(app)
         }
     }
 
-    /** Portrait height is the larger of the two reported heights. */
-    private fun isCompact(manager: AppWidgetManager, id: Int): Boolean = runCatching {
-        val height = manager.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
-        height in 1 until COMPACT_HEIGHT_DP
-    }.getOrDefault(false)
-
-    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, appWidgetId: Int, newOptions: android.os.Bundle?) {
+    override fun onAppWidgetOptionsChanged(context: Context, manager: AppWidgetManager, appWidgetId: Int, newOptions: Bundle?) =
         onUpdate(context, manager, intArrayOf(appWidgetId))
-    }
 
     override fun onDisabled(context: Context) { if (!AppWidgets.hasAny(context)) AppWidgets.cancelMidnight(context) }
 }

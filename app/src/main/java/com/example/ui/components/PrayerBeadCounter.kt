@@ -336,6 +336,7 @@ fun BeadReel(
     val still = LocalInspectionMode.current || LocalAppDesign.current.reduceMotion
     val scope = rememberCoroutineScope()
     val select by rememberUpdatedState(onSelectBead)
+    val gestureStyle by rememberUpdatedState(style)
     val target = activeBead.coerceIn(0, beads.lastIndex)
     // The gesture handlers outlive a step change (their keys leave the target out on the classic
     // reel): they read the bead in hand through this, never a copy captured when the drag began.
@@ -381,21 +382,21 @@ fun BeadReel(
             Modifier
                 .fillMaxWidth()
                 .height(height)
-                .pointerInput(beads, widthPx, flat, if (flat) style else Unit) {
+                .pointerInput(beads, widthPx, flat) {
                     detectTapGestures { tap ->
                         val hit = ReelGesture.hit(along, alongAt(position.value), density.density, widthPx, tap.x)
-                        if (hit != null && hit !in style.dimmed) {
+                        if (hit != null && hit !in gestureStyle.dimmed) {
                             view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
                             select(hit)
                         }
                     }
                 }
-                .pointerInput(beads, widthPx, flat, if (flat) target else 0, if (flat) style else Unit) {
+                .pointerInput(beads, widthPx, flat, if (flat) target else 0) {
                     var lastTick = inHand
                     detectHorizontalDragGestures(
                         onDragStart = { lastTick = position.value.roundToInt() },
                         onDragEnd = {
-                            val landed = style.nearest(ReelGesture.landed(position.value, beads.lastIndex), beads.lastIndex)
+                            val landed = gestureStyle.nearest(ReelGesture.landed(position.value, beads.lastIndex), beads.lastIndex)
                             when (val end = ReelGesture.onDragEnd(landed.toFloat(), inHand, beads.lastIndex)) {
                                 is ReelGesture.DragEnd.Select -> select(end.bead)
                                 ReelGesture.DragEnd.SnapBack ->
@@ -748,6 +749,7 @@ fun RosaryLoopMap(
     val density = LocalDensity.current
     val view = LocalView.current
     val select by rememberUpdatedState(onSelectBead)
+    val gestureStyle by rememberUpdatedState(style)
     BoxWithConstraints(modifier.fillMaxWidth()) {
         val widthPx = with(density) { maxWidth.toPx() }
         val g = remember(beads, widthPx, ring) { LoopGeometry.layout(beads, widthPx, density, ring) }
@@ -758,7 +760,7 @@ fun RosaryLoopMap(
                 .pointerInput(g) {
                     detectTapGestures { tap ->
                         val hit = g.centres.indices.minByOrNull { (g.centres[it] - tap).getDistance() }
-                        if (hit != null && hit !in style.dimmed && (g.centres[hit] - tap).getDistance() <= 20.dp.toPx()) {
+                        if (hit != null && hit !in gestureStyle.dimmed && (g.centres[hit] - tap).getDistance() <= 20.dp.toPx()) {
                             view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
                             select(hit)
                         }
@@ -834,6 +836,7 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
     val inks = pearlInks()
     val view = LocalView.current
     val select by rememberUpdatedState(onSelect)
+    val gestureStyle by rememberUpdatedState(style)
     val target = active.coerceIn(beads.indices)
     val current by rememberUpdatedState(target)
     var position by remember { mutableFloatStateOf(target.toFloat()) }
@@ -888,9 +891,9 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
                 pressed = change.pressed
             }
             if (!cancelled) {
-                val destination = if (dragging) style.nearest(position.roundToInt().coerceIn(beads.indices), beads.lastIndex, if (position > current) 1 else -1) else when {
-                    down.position.y < size.height / 2f - halfTarget -> style.step(current, -1, beads.lastIndex)
-                    down.position.y > size.height / 2f + halfTarget -> style.step(current, 1, beads.lastIndex)
+                val destination = if (dragging) gestureStyle.nearest(position.roundToInt().coerceIn(beads.indices), beads.lastIndex, if (position > current) 1 else -1) else when {
+                    down.position.y < size.height / 2f - halfTarget -> gestureStyle.step(current, -1, beads.lastIndex)
+                    down.position.y > size.height / 2f + halfTarget -> gestureStyle.step(current, 1, beads.lastIndex)
                     else -> current
                 }.coerceIn(beads.indices)
                 position = destination.toFloat()

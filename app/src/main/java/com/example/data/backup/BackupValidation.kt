@@ -66,7 +66,7 @@ internal object BackupValidation {
                     "shared:bible_reader" -> when(pref.key) { "scale" -> "FLOAT"; "spacing", "chapter", "verse" -> "INT"; "font", "book" -> "STRING"; else -> null }
                     "shared:catechism_reader" -> if(pref.key == "last_paragraph") "INT" else null
                     "shared:beginner_journey" -> if(pref.key == "welcomed") "BOOLEAN" else if(pref.key in setOf("step","profile","minutes")) "INT" else null
-                    "shared:unfinished_prayer_session" -> when(pref.key) { "instructions" -> "BOOLEAN"; "mystery" -> "STRING"; else -> "INT" }
+                    "shared:unfinished_prayer_session" -> when(pref.key) { "instructions" -> "BOOLEAN"; "mystery", "chaplet_id" -> "STRING"; else -> "INT" }
                     else -> null
                 }
                 valid(expected == null || pref.type == expected)

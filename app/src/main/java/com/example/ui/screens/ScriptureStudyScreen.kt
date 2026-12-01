@@ -302,9 +302,7 @@ private fun TrackOverviewView(
         }
 
         item(key = "study_track_head") {
-            Column(Modifier.padding(horizontal = design.spacing.gutter).padding(top = 28.dp)) {
-                Text(track.title.get(currentLanguage), style = styles.title2, color = p.textPrimary, modifier = Modifier.semantics { heading() })
-                Spacer(Modifier.height(8.dp))
+            Column(Modifier.padding(horizontal = design.spacing.gutter).padding(top = 20.dp)) {
                 Text(track.description.get(currentLanguage), style = styles.callout, color = p.textSecondary)
                 Spacer(Modifier.height(12.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -428,7 +426,7 @@ private fun CoursePicker(
             Modifier
                 .fillMaxWidth()
                 .onSizeChanged { width = it.width }
-                .lumenPress({ open = true }, 0.98f, Role.DropdownList)
+                .lumenPress({ open = true }, 0.98f, Role.DropdownList, shape = shape)
                 .softShadow(shape, p.shadow, blur = 16.dp, offsetY = 4.dp)
                 .appContentSurface(shape, featured)
                 .semantics {
