@@ -1,0 +1,30 @@
+{
+  "version_name": "2.5.5",
+  "version_code": 63,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "file": "Catholic1-2.5.5.apk",
+  "sha256": "26fe5ee72ee613260338c819da49d821785d538d442ea46aa278b8d7b281d8ad",
+  "bytes": 111723085,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1–2.5.4 (same package and key); from 2.5.0, Explore › Settings › Updates",
+  "built_from": "CatholicGPT at c396a768e1d6cd230c5324a59e2b09a17baa62c2",
+  "published_as": "GitHub Release v2.5.5 «Catholic1 2.5.5», built and signed by CI",
+  "download": "https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.5/Catholic1-2.5.5.apk",
+  "build_run": "https://github.com/jaldps/Catholic-Hermes/actions/runs/46896224743",
+  "changes": [
+    "Three equal Night tiles show the Night Ritual, Devotional and Ignatian Examen inline.",
+    "The Morning Ritual appears before For this season, sharing the same nine prayers and adapting the thanksgiving.",
+    "The Compline-inspired Devotional includes the full Psalm 91 (90) in Spanish, English and Portuguese."
+  ],
+  "tests": [
+    "Two focused screenshot tests passed, producing ten Day/Night captures reviewed independently.",
+    "Downloaded the release asset and verified SHA-256, byte count, package, Android version code and signature."
+  ],
+  "known_limitations": [
+    "Physical Android installation was not tested."
+  ],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}

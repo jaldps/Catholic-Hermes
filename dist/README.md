@@ -10,7 +10,7 @@ Desde la 1.8.22, cada versión se publica también en **Releases** (columna dere
 - El Ritual de la mañana aparece entre las categorías de Oraciones y «Para este tiempo». Comparte las nueve oraciones del ritual nocturno, con la acción de gracias adaptada a la mañana.
 - El Devocional incluye el Salmo 91 (90) completo en español, inglés y portugués.
 
-No se ha probado en un teléfono físico.
+[Metadatos](../docs/quality/release-2.5.5/APK.json). No se ha probado en un teléfono físico.
 
 ## Catholic1 2.5.4
 
