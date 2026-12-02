@@ -1,0 +1,33 @@
+Catholic1 offline voices
+
+Spanish — Sharvard. Corpus by Vincent Aubanel, Maria Luisa Garcia Lecumberri
+and Martin Cooke, CC BY 3.0. The pinned model fine-tunes Hi-Fi TTS reader 92
+(Cori Samuel), using licensed recordings from NVIDIA Corporation's Hi-Fi TTS
+dataset, CC BY 4.0.
+https://datashare.ed.ac.uk/handle/10283/574
+https://www.openslr.org/109/
+https://creativecommons.org/licenses/by/3.0/
+https://creativecommons.org/licenses/by/4.0/
+
+English — LJ Speech, public-domain recordings. Piper model by Bryce Beattie.
+https://keithito.com/LJ-Speech-Dataset/
+https://brycebeattie.com/files/tts/
+
+Brazilian Portuguese — Miro by TigreGotico Lda, CC BY-NC-ND 4.0.
+https://huggingface.co/Phoonnx/pipertts_pt-BR_miro
+https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+Voice weights are obtained from their publishers on request. Sherpa
+metadata is generated locally for compatibility without changing the
+learned weights.
+
+Sherpa-ONNX 2.0.3 — Apache-2.0. ONNX Runtime — MIT.
+https://github.com/k2-fsa/sherpa-onnx/tree/v2.0.3
+https://github.com/microsoft/onnxruntime
+
+The separate libcatholic_phonemize.so command-line program and its eSpeak
+NG pronunciation data are GPL-3.0-or-later. The corresponding source,
+build steps and license details are linked under tools/piper.
+https://github.com/jaldps/Catholic-Hermes/tree/CatholicGPT/tools/piper
+https://github.com/csukuangfj/piper-phonemize/tree/5f92f0be450da6d26bf0321f814411b1369f1e49
+https://github.com/csukuangfj/espeak-ng/tree/ed530aa113046142eb5115cf2fc9157854d0ffe1

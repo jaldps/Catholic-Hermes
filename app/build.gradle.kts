@@ -60,6 +60,8 @@ android {
     compose = true
     buildConfig = true
   }
+  // Compress the multi-ABI engine in the standalone APK distributed from GitHub.
+  packaging { jniLibs { useLegacyPackaging = true } }
   testOptions {
     unitTests {
       isIncludeAndroidResources = true
@@ -99,6 +101,7 @@ android.sourceSets.getByName("test").resources.srcDir("src/main/assets/onboardin
 // This makes it easy to add them back in the future if needed.
 dependencies {
   coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.5")
+  implementation("com.k2fsa:sherpa-onnx-static-link-onnxruntime:2.0.3@aar")
   implementation(platform(libs.androidx.compose.bom))
   // implementation(libs.accompanist.permissions)
   implementation(libs.androidx.activity.compose)

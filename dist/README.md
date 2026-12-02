@@ -2,6 +2,14 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.7
+
+[Descargar Catholic1 2.5.7](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.7/Catholic1-2.5.7.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- En Explorar → Ajustes → Apariencia → Voz de lectura puedes descargar, escuchar y elegir una voz Piper. Una vez instalada, lee texto nuevo sin conexión.
+- Sharvard en español incluye una voz para guiar y otra para responder. La voz que guía también sirve para la lectura habitual. En inglés está LJ Speech y en portugués de Brasil está Miro. Las voces instaladas de Android se pueden usar para cualquiera de los dos papeles.
+- Los pesos se descargan del proveedor al elegir una voz. [Créditos, licencias y código fuente del conversor de fonemas](../tools/piper/README.md).
+
 ## Catholic1 2.5.6
 
 **Solo en Releases:** **Catholic1 2.5.6** (`Catholic1-2.5.6.apk`), versión `2.5.6`, código 64. Desde la 2.5.0 se instala en Explorar → Ajustes → Actualizaciones.

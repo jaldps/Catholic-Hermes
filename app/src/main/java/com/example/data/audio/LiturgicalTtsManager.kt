@@ -25,7 +25,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import androidx.core.content.ContextCompat
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.io.File
 import java.util.Locale
 
 /**
@@ -62,6 +67,8 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     private var tts: TextToSpeech? = null
     private var isInitialized = false
+    private var androidAvailability = VoiceAvailability.INITIALIZING
+    internal val piperVoices = PiperVoiceStore.get(this.context)
 
     /** Ready only when the requested app language is supported by the engine. */
     private val _isReady = MutableStateFlow(false)
@@ -81,8 +88,9 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     fun refreshAvailability() {
         if (isInitialized) applyLanguage(requestedLanguage ?: deviceLanguage())
-        else if (_availability.value == VoiceAvailability.ENGINE_ERROR) {
-            _availability.value = VoiceAvailability.INITIALIZING
+        else if (androidAvailability == VoiceAvailability.ENGINE_ERROR) {
+            androidAvailability = VoiceAvailability.INITIALIZING
+            updateVoiceOptions(requestedLanguage ?: deviceLanguage())
             tts?.shutdown()
             tts = TextToSpeech(context.applicationContext, this)
         }
@@ -121,6 +129,8 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
      * recitation find nothing registered and are ignored.
      */
     private val tracker = SpeechTracker()
+    private var mixedPlayback: Job? = null
+    private var pendingAndroid: Pair<String, CompletableDeferred<Boolean>>? = null
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -167,6 +177,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         .setUsage(AudioAttributes.USAGE_MEDIA)
         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
         .build()
+    private val piperPlayer = PiperAudioPlayer(focusAttributes)
 
     /** Focus changes from the system. Exposed internally so tests can drive it. */
     internal val focusListener = AudioManager.OnAudioFocusChangeListener { change -> handleFocusChange(change) }
@@ -342,6 +353,9 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
                 }
             }.onFailure {AppLog.failure(LogEvent.TTS_PREFERENCES,it)}
         }
+        scope.launch(Dispatchers.Main.immediate) {
+            piperVoices.operations.collect { updateVoiceOptions(requestedLanguage ?: deviceLanguage()) }
+        }
     }
 
     override fun onInit(status: Int) {
@@ -356,22 +370,38 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
                 override fun onDone(utteranceId: String?) {
                     val id = utteranceId ?: return
-                    mainHandler.post { tracker.onDone(id); publish() }
+                    mainHandler.post { finishAndroid(id, succeeded = true) }
                 }
 
                 @Deprecated("Deprecated in Java")
                 override fun onError(utteranceId: String?) {
                     val id = utteranceId ?: return
-                    AppLog.failure(LogEvent.TTS_PLAYBACK)
-                    mainHandler.post { tracker.onError(id); publish(); _playbackIssue.value = VoiceAvailability.PLAYBACK_ERROR }
+                    mainHandler.post { finishAndroid(id, succeeded = false) }
                 }
             })
         } else {
             AppLog.failure(LogEvent.TTS_ENGINE)
             isInitialized = false
-            _isReady.value = false
-            _availability.value = VoiceAvailability.ENGINE_ERROR
+            androidAvailability = VoiceAvailability.ENGINE_ERROR
+            updateVoiceOptions(requestedLanguage ?: deviceLanguage())
         }
+    }
+
+    private fun finishAndroid(id: String, succeeded: Boolean) {
+        if (!id.startsWith("g$generation:")) return
+        val pending = pendingAndroid
+        if (pending?.first == id) {
+            pending.second.complete(succeeded)
+        } else {
+            if (succeeded) tracker.onDone(id) else reportPlaybackFailure(id)
+            publish()
+        }
+    }
+
+    private fun reportPlaybackFailure(id: String) {
+        AppLog.failure(LogEvent.TTS_PLAYBACK)
+        tracker.onError(id)
+        _playbackIssue.value = VoiceAvailability.PLAYBACK_ERROR
     }
 
     /** Mirrors the tracker into the public flows. */
@@ -386,10 +416,9 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     }
 
     fun setLanguage(lang: AppLanguage) {
-        if (requestedLanguage != lang && _isPlaying.value) stop()
+        if (requestedLanguage != lang && (_isPlaying.value || _interrupted.value)) stop()
         requestedLanguage = lang
-        if (!isInitialized) return
-        applyLanguage(lang)
+        if (isInitialized) applyLanguage(lang) else updateVoiceOptions(lang)
     }
 
     private fun applyLanguage(lang: AppLanguage) {
@@ -399,14 +428,13 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
             AppLanguage.PT -> Locale("pt", "BR")
         }
         val result = runCatching { tts?.setLanguage(targetLocale) }.onFailure {AppLog.failure(LogEvent.TTS_LANGUAGE,it)}.getOrNull()
-        _availability.value = when {
+        androidAvailability = when {
             result == null -> VoiceAvailability.ENGINE_ERROR
             result >= TextToSpeech.LANG_AVAILABLE -> VoiceAvailability.READY
             result == TextToSpeech.LANG_MISSING_DATA -> VoiceAvailability.MISSING_DATA
             result == TextToSpeech.LANG_NOT_SUPPORTED -> VoiceAvailability.UNSUPPORTED
             else -> VoiceAvailability.ENGINE_ERROR
         }
-        _isReady.value = _availability.value == VoiceAvailability.READY
         refreshVoices(lang)
     }
 
@@ -431,17 +459,47 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         }
         voiceByName = map
         candidates = list
-        val code = langCode(lang)
-        _voiceOptions.value = VoiceSelector.ranked(list, code, VoiceSelector.appCountry(code))
-            .mapIndexed { i, c -> VoiceOption(c.name, VoiceSelector.label(i, c, code)) }
+        updateVoiceOptions(lang)
     }
 
-    private fun currentChoice(overrideLeader: String? = null, overrideResponse: String? = null): VoiceChoice {
+    private fun installedPack(lang: AppLanguage) = PiperVoicePack.forLanguage(lang).takeIf { piperVoices.isInstalled(it) }
+
+    private fun updateVoiceOptions(lang: AppLanguage) {
+        val code = langCode(lang)
+        val piper = installedPack(lang)
+        val androidReady = androidAvailability == VoiceAvailability.READY
+        _availability.value = if (piper != null) VoiceAvailability.READY else androidAvailability
+        _isReady.value = _availability.value == VoiceAvailability.READY
+        _voiceOptions.value = buildList {
+            piper?.speakers?.forEach { add(VoiceOption(it.key, it.label)) }
+            if (piper != null && androidReady) add(VoiceOption(ANDROID_AUTOMATIC, "Android"))
+            VoiceSelector.ranked(candidates, code, VoiceSelector.appCountry(code)).forEachIndexed { i, voice ->
+                add(VoiceOption(voice.name, "Android · ${VoiceSelector.label(i, voice, code)}"))
+            }
+        }
+    }
+
+    private data class NarrationChoice(
+        val android: VoiceChoice,
+        val leader: PiperSpeaker?,
+        val response: PiperSpeaker?
+    )
+
+    private fun currentChoice(): NarrationChoice {
         val code = currentLangCode()
-        return VoiceSelector.choose(
-            candidates, code, VoiceSelector.appCountry(code),
-            overrideLeader ?: savedVoices["$code.leader"], overrideResponse ?: savedVoices["$code.response"]
+        return chooseVoices(savedVoices["$code.leader"], savedVoices["$code.response"])
+    }
+
+    private fun chooseVoices(leader: String?, response: String?): NarrationChoice {
+        val lang = requestedLanguage ?: deviceLanguage()
+        val country = VoiceSelector.appCountry(lang.code)
+        val ranked = VoiceSelector.ranked(candidates, lang.code, country)
+        fun valid(name: String?) = name?.takeIf { it == ANDROID_AUTOMATIC || it.startsWith("piper:") || ranked.any { v -> v.name == it } }
+        val android = VoiceSelector.choose(candidates, lang.code, country, leader, response)
+        val (piperLeader, piperResponse) = choosePiperSpeakers(
+            installedPack(lang), valid(leader), valid(response), androidAvailability == VoiceAvailability.READY
         )
+        return NarrationChoice(android, piperLeader, piperResponse)
     }
 
     /** Speaks a short sample with [voiceName] (null = automatic) in the given role. */
@@ -458,12 +516,11 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         publish()
         val code = currentLangCode()
         // Auto must preview the automatic pick, not the saved one.
-        val choice = VoiceSelector.choose(
-            candidates, code, VoiceSelector.appCountry(code),
+        val choice = chooseVoices(
             if (response) savedVoices["$code.leader"] else voiceName,
             if (response) voiceName else null
         )
-        queuePart(gen, "preview", sample, female = response, flush = true, choice = choice)
+        queueSingle(gen, "preview", sample, response, choice)
     }
 
     fun setVoiceMode(mode: RecitationVoiceMode) {
@@ -493,13 +550,13 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         val gen = generation
         tracker.begin(text)
         publish()
-        queuePart(gen, "single", text, female = isFemaleVoice, flush = true)
+        queueSingle(gen, "single", text, isFemaleVoice, currentChoice())
     }
 
     /**
      * A prayer said as leader and response. In [RecitationVoiceMode.DUAL_DIALOGUE]
      * the leader is read in one voice, then, after a breath, the response
-     * in another (a different system voice when the device has two); the other modes read only their half (a prayer with no
+     * in another when two voices are available. The other modes read only their half (a prayer with no
      * response is always read in full).
      */
     fun speakDialogue(leaderText: String, responseText: String, title: String? = null) {
@@ -522,28 +579,124 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         tracker.begin(if (readLeader) leaderText else responseText)
         publish()
 
+        val choice = currentChoice()
+        val parts = buildList {
+            if (readLeader && leaderText.isNotBlank()) add(VoicePart("leader", leaderText, response = false, choice.leader))
+            if (readResponse) add(VoicePart("response", responseText, response = true, choice.response))
+        }
+        if (parts.any { it.speaker != null }) {
+            queueMixed(gen, parts, choice.android, chime = true)
+            return
+        }
+
         // A short silence lets the chime ring before the first word.
         silence(gen, "pre", 350, flush = true)
         if (readLeader && leaderText.isNotBlank()) {
-            queuePart(gen, "leader", leaderText, female = false, flush = false)
+            queuePart(gen, "leader", leaderText, female = false, flush = false, choice.android)
         }
         if (readLeader && readResponse) silence(gen, "breath", 900, flush = false)
         if (readResponse) {
-            queuePart(gen, "response", responseText, female = true, flush = false)
+            queuePart(gen, "response", responseText, female = true, flush = false, choice.android)
         }
+    }
+
+    private data class VoicePart(val name: String, val text: String, val response: Boolean, val speaker: PiperSpeaker?)
+
+    private fun queueSingle(gen: Int, name: String, text: String, response: Boolean, choice: NarrationChoice) {
+        val speaker = if (response) choice.response else choice.leader
+        if (speaker == null) queuePart(gen, name, text, response, flush = true, choice.android)
+        else queueMixed(gen, listOf(VoicePart(name, text, response, speaker)), choice.android)
+    }
+
+    /** One queue for both engines, so V. always finishes before R. starts. */
+    private fun queueMixed(gen: Int, parts: List<VoicePart>, android: VoiceChoice, chime: Boolean = false) {
+        mixedPlayback = scope.launch(Dispatchers.Main.immediate) {
+            try {
+                if (chime) delay(350)
+                parts.forEachIndexed { index, part ->
+                    if (index > 0) delay(900)
+                    val limit = if (part.speaker != null) minOf(maxInput(), 260) else maxInput()
+                    chunk(part.text, limit).forEachIndexed { i, text ->
+                        val id = "g$gen:${part.name}:$i"
+                        tracker.register(id, part.text)
+                        tracker.onStart(id)
+                        publish()
+                        val piperPlayed = part.speaker?.let { playPiper(it, text) } == true
+                        if (!piperPlayed && !awaitAndroid(id, text, part.response, android)) {
+                            reportPlaybackFailure(id)
+                            return@launch
+                        }
+                    }
+                }
+            } finally {
+                if (gen == generation) {
+                    tracker.stop()
+                    publish()
+                }
+            }
+        }
+    }
+
+    private suspend fun playPiper(speaker: PiperSpeaker, text: String): Boolean {
+        val wav = try {
+            File.createTempFile("piper-", ".wav", context.cacheDir)
+        } catch (error: Exception) {
+            AppLog.failure(LogEvent.TTS_PLAYBACK, error)
+            return false
+        }
+        try {
+            PiperNarrator.synthesize(context, speaker, text, speedMultiplier, wav)
+            piperPlayer.play(wav)
+            return true
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            AppLog.failure(LogEvent.TTS_PLAYBACK, error)
+            return false
+        } catch (error: LinkageError) {
+            AppLog.failure(LogEvent.TTS_ENGINE, error)
+            return false
+        } finally {
+            wav.delete()
+        }
+    }
+
+    private suspend fun awaitAndroid(id: String, text: String, response: Boolean, choice: VoiceChoice): Boolean {
+        if (androidAvailability != VoiceAvailability.READY) return false
+        val engine = tts ?: return false
+        val signal = CompletableDeferred<Boolean>()
+        pendingAndroid = id to signal
+        try {
+            val queued = runCatching {
+                applyAndroidVoice(engine, response, choice)
+                engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.ERROR
+            }.getOrDefault(false)
+            return queued && signal.await()
+        } finally {
+            if (pendingAndroid?.first == id) pendingAndroid = null
+        }
+    }
+
+    private fun applyAndroidVoice(engine: TextToSpeech, response: Boolean, choice: VoiceChoice) {
+        val name = if (response) choice.response else choice.leader
+        voiceByName[name]?.let { v -> runCatching { engine.setVoice(v) } }
+        engine.setPitch(if (response) choice.responsePitch else choice.leaderPitch)
+        engine.setSpeechRate((0.92f * speedMultiplier).coerceIn(0.4f, 2.0f))
     }
 
     /** Queues [text] in engine-sized chunks under one logical part. */
     private fun queuePart(
         gen: Int, part: String, text: String, female: Boolean, flush: Boolean,
-        choice: VoiceChoice = currentChoice()
+        choice: VoiceChoice
     ) {
-        val engine = tts ?: return
-        // Real voices, not pitch-shifting; a mild offset only if one voice plays both roles.
-        val name = if (female) choice.response else choice.leader
-        voiceByName[name]?.let { v -> runCatching { engine.setVoice(v) } }
-        engine.setPitch(if (female) choice.responsePitch else choice.leaderPitch)
-        engine.setSpeechRate((0.92f * speedMultiplier).coerceIn(0.4f, 2.0f))
+        val engine = tts
+        if (engine == null || androidAvailability != VoiceAvailability.READY) {
+            tracker.stop()
+            publish()
+            _playbackIssue.value = androidAvailability
+            return
+        }
+        applyAndroidVoice(engine, female, choice)
         val chunks = chunk(text, maxInput())
         chunks.forEachIndexed { i, piece ->
             val id = "g$gen:$part:$i"
@@ -574,6 +727,10 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     /** Cancels speech only; the session (focus, service) is left for the caller to keep or end. */
     private fun halt() {
         generation++
+        mixedPlayback?.cancel()
+        mixedPlayback = null
+        pendingAndroid = null
+        piperPlayer.stop()
         mainHandler.removeCallbacksAndMessages(null)
         tracker.stop()
         tts?.stop()

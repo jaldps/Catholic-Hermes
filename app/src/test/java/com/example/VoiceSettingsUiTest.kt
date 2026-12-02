@@ -1,13 +1,18 @@
 package com.example
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
+import com.example.data.audio.LiturgicalTtsManager
+import com.example.data.audio.PiperVoicePack
 import com.example.data.models.AppLanguage
 import com.example.data.prefs.UserPreferences
 import com.example.data.prefs.UserPreferencesStore
@@ -19,6 +24,9 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
+import java.io.File
+import java.io.RandomAccessFile
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -48,4 +56,45 @@ class VoiceSettingsUiTest {
 
     @Test fun lumenShowsVoiceSection() { show("LUMEN"); check() }
     @Test fun sanctuaryShowsVoiceSection() { show("SANCTUARY"); check() }
+
+    @Test fun offlineVoicePackCard() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val store = UserPreferencesStore(context)
+        val prefs = UserPreferences(AppLanguage.ES, "CATHOLIC1", "LITURGICAL_DYNAMIC", "LIGHT", "IDENTITY_DEFAULT", 1f, 1f, "bundled", false, true)
+        val manager = LiturgicalTtsManager(context)
+        val pack = PiperVoicePack.SHARVARD
+        val install = manager.piperVoices.directory(pack)
+        try {
+            // Fixture only. Native synthesis is covered separately with the upstream models.
+            install.mkdirs()
+            RandomAccessFile(File(install, "model.onnx"), "rw").use { it.setLength(pack.modelBytes + 1) }
+            RandomAccessFile(File(install, "model.json"), "rw").use { it.setLength(pack.configBytes) }
+            File(install, "tokens.txt").writeText("fixture")
+            File(install, pack.verificationMarker).createNewFile()
+            manager.setLanguage(AppLanguage.ES)
+            compose.setContent {
+                SanctaFidesTheme(darkModeSetting = "LIGHT", fontScale = 1f, reduceMotion = true) {
+                    GuiCustomizerModal(store, prefs, AppLanguage.ES, manager) {}
+                }
+            }
+            compose.onNodeWithTag("offline_voice_pack").performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText("Disponible sin conexión").assertIsDisplayed()
+            compose.onNodeWithTag("offline_voice_remove").assertIsDisplayed()
+            compose.runOnIdle {
+                System.getenv("CATHOLIC_PIPER_CAPTURE")?.let { path ->
+                    val view = checkNotNull(ShadowDialog.getLatestDialog()?.window).decorView
+                    val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+                    view.draw(Canvas(bitmap))
+                    File(path).outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                    bitmap.recycle()
+                }
+            }
+            compose.onNodeWithTag("voice_response_picker").performScrollTo().performClick()
+            compose.onNodeWithText("Sharvard · Masculina").assertIsDisplayed()
+            compose.onNodeWithText("Sharvard · Femenina").assertIsDisplayed()
+        } finally {
+            manager.release()
+            install.deleteRecursively()
+        }
+    }
 }

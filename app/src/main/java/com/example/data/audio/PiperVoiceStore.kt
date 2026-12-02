@@ -1,0 +1,169 @@
+package com.example.data.audio
+
+import android.content.Context
+import com.example.data.diagnostics.AppLog
+import com.example.data.diagnostics.LogEvent
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import java.io.File
+import java.io.IOException
+import java.net.URL
+import java.security.MessageDigest
+import javax.net.ssl.HttpsURLConnection
+
+internal sealed interface PiperInstallState {
+    data object Missing : PiperInstallState
+    data class Downloading(val progress: Int) : PiperInstallState
+    data object Installing : PiperInstallState
+    data object Installed : PiperInstallState
+    data object Removing : PiperInstallState
+    data class Failed(val reason: PiperInstallFailure) : PiperInstallState
+}
+
+internal enum class PiperInstallFailure { DOWNLOAD, STORAGE, REMOVE }
+
+/** Downloads are owned by the app so they survive closing the settings sheet and rotation. */
+internal class PiperVoiceStore private constructor(context: Context) {
+    private val root = File(context.noBackupFilesDir, "piper-v1")
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val _operations = MutableStateFlow<Map<PiperVoicePack, PiperInstallState>>(emptyMap())
+    val operations = _operations.asStateFlow()
+    private val cleanInterruptedDownloads = scope.launch {
+        PiperVoicePack.entries.forEach { File(root, "${it.model}.partial").deleteRecursively() }
+    }
+
+    fun directory(pack: PiperVoicePack) = File(root, pack.model)
+
+    fun isInstalled(pack: PiperVoicePack): Boolean {
+        val dir = directory(pack)
+        return File(dir, pack.verificationMarker).isFile &&
+            File(dir, "model.onnx").length() > pack.modelBytes &&
+            File(dir, "model.json").length() == pack.configBytes &&
+            File(dir, "tokens.txt").length() > 0
+    }
+
+    fun state(pack: PiperVoicePack): PiperInstallState =
+        operations.value[pack] ?: if (isInstalled(pack)) PiperInstallState.Installed else PiperInstallState.Missing
+
+    fun download(pack: PiperVoicePack) {
+        if (!begin(pack, PiperInstallState.Downloading(0))) return
+        scope.launch {
+            cleanInterruptedDownloads.join()
+            perform(pack, PiperInstallFailure.DOWNLOAD) {
+                val stage = File(root, "${pack.model}.partial")
+                stage.deleteRecursively()
+                try {
+                    check(stage.mkdirs())
+                    if (stage.usableSpace <= pack.downloadBytes + 64 * 1024) throw VoiceStorageException()
+                    val config = File(stage, "model.json")
+                    val weights = File(stage, "model.onnx")
+                    fetch(pack.configUrl, pack.configBytes, pack.configSha256, config) {}
+                    fetch(pack.modelUrl, pack.modelBytes, pack.modelSha256, weights) { progress ->
+                        update(pack, PiperInstallState.Downloading(progress))
+                    }
+                    update(pack, PiperInstallState.Installing)
+                    PiperModelDefinition.read(pack, config).prepareSherpaFiles(weights, File(stage, "tokens.txt"))
+                    check(File(stage, pack.verificationMarker).createNewFile())
+                    val destination = directory(pack)
+                    check(destination.deleteRecursively())
+                    check(stage.renameTo(destination))
+                } finally {
+                    stage.deleteRecursively()
+                }
+            }
+        }
+    }
+
+    fun remove(pack: PiperVoicePack) {
+        if (!begin(pack, PiperInstallState.Removing)) return
+        scope.launch {
+            perform(pack, PiperInstallFailure.REMOVE) {
+                PiperNarrator.remove(pack) { check(directory(pack).deleteRecursively()) }
+            }
+        }
+    }
+
+    @Synchronized
+    private fun begin(pack: PiperVoicePack, operation: PiperInstallState): Boolean {
+        when (state(pack)) {
+            is PiperInstallState.Downloading, PiperInstallState.Installing, PiperInstallState.Removing -> return false
+            else -> Unit
+        }
+        if (operation is PiperInstallState.Downloading && isInstalled(pack)) return false
+        update(pack, operation)
+        return true
+    }
+
+    private suspend fun perform(pack: PiperVoicePack, failure: PiperInstallFailure, operation: suspend () -> Unit) {
+        try {
+            operation()
+            _operations.update { it - pack }
+        } catch (error: CancellationException) {
+            _operations.update { it - pack }
+            throw error
+        } catch (error: Exception) {
+            AppLog.failure(LogEvent.TTS_VOICE_DOWNLOAD, error)
+            val reason = if (error is VoiceStorageException) PiperInstallFailure.STORAGE else failure
+            update(pack, PiperInstallState.Failed(reason))
+        }
+    }
+
+    private fun update(pack: PiperVoicePack, operation: PiperInstallState) {
+        _operations.update { it + (pack to operation) }
+    }
+
+    private suspend fun fetch(
+        url: String, expectedBytes: Long, sha256: String, file: File, onProgress: (Int) -> Unit
+    ) {
+        val connection = URL(url).openConnection() as HttpsURLConnection
+        try {
+            connection.connectTimeout = 15_000
+            connection.readTimeout = 30_000
+            check(connection.responseCode == HttpsURLConnection.HTTP_OK)
+            val digest = MessageDigest.getInstance("SHA-256")
+            var total = 0L
+            var progress = 0
+            val coroutine = currentCoroutineContext()
+            connection.inputStream.use { input ->
+                file.outputStream().buffered().use { output ->
+                    val buffer = ByteArray(64 * 1024)
+                    while (true) {
+                        coroutine.ensureActive()
+                        val count = input.read(buffer)
+                        if (count == -1) break
+                        total += count
+                        check(total <= expectedBytes)
+                        output.write(buffer, 0, count)
+                        digest.update(buffer, 0, count)
+                        val next = (100 * total / expectedBytes).toInt()
+                        if (next != progress) {
+                            progress = next
+                            onProgress(progress)
+                        }
+                    }
+                }
+            }
+            check(total == expectedBytes)
+            check(digest.digest().joinToString("") { "%02x".format(it) } == sha256)
+        } finally {
+            connection.disconnect()
+        }
+    }
+
+    private class VoiceStorageException : IOException()
+
+    companion object {
+        private var instance: PiperVoiceStore? = null
+
+        @Synchronized
+        fun get(context: Context) = instance ?: PiperVoiceStore(context.applicationContext).also { instance = it }
+    }
+}

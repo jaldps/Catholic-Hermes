@@ -154,6 +154,7 @@ fun GuiCustomizerModal(
         Label(t("Voz de lectura", "Reading voice", "Voz de leitura"))
         val langCode = when (currentLanguage) { AppLanguage.ES -> "es"; AppLanguage.EN -> "en"; AppLanguage.PT -> "pt" }
         val voiceOptions = ttsManager?.voiceOptions?.collectAsState()?.value.orEmpty()
+        ttsManager?.piperVoices?.let { OfflineVoiceSettings(it, currentLanguage) }
         val auto = t("Automática (recomendada)", "Automatic (recommended)", "Automática (recomendada)")
         val sample = t("Dios te salve, María, llena eres de gracia.", "Hail Mary, full of grace.", "Ave Maria, cheia de graça.")
         @Composable
@@ -179,7 +180,8 @@ fun GuiCustomizerModal(
                         }
                     },
                     modifier = Modifier.weight(1f, fill = false),
-                    tag = "voice_${role}_picker"
+                    tag = "voice_${role}_picker",
+                    spokenLabel = "$title · ${selected?.label ?: auto}"
                 )
                 Spacer(Modifier.width(8.dp))
                 AppGlassIconButton(
@@ -190,7 +192,7 @@ fun GuiCustomizerModal(
                 )
             }
         }
-        VoicePicker("leader", t("Voz que guía", "Leading voice", "Voz que conduz"),
+        VoicePicker("leader", t("Voz que lee y guía", "Reading and leading voice", "Voz que lê e conduz"),
             t("Escuchar la voz que guía", "Play the leading voice", "Ouvir a voz que conduz"))
         VoicePicker("response", t("Voz que responde", "Responding voice", "Voz que responde"),
             t("Escuchar la voz que responde", "Play the responding voice", "Ouvir a voz que responde"))
@@ -213,18 +215,9 @@ fun GuiCustomizerModal(
         }
         val appContext = LocalContext.current
         AppSecondaryButton(
-            label = t("Descargar voces de mejor calidad", "Get better voices", "Baixar vozes melhores"),
+            label = t("Configurar voces de Android", "Manage Android voices", "Configurar vozes do Android"),
             onClick = { openVoiceSettings(appContext) },
             modifier = Modifier.padding(horizontal = design.spacing.gutter, vertical = 8.dp).testTag("voice_get_more")
-        )
-        Text(
-            t(
-                "El motor de voz de Google ofrece voces gratuitas sin conexión en español, inglés y portugués; una vez descargadas funcionan sin internet. Otros motores pueden ofrecer las suyas.",
-                "Google's speech engine offers free offline voices in Spanish, English and Portuguese; once downloaded they work without internet. Other engines may offer their own.",
-                "O motor de voz do Google oferece vozes gratuitas offline em espanhol, inglês e português; depois de baixadas, funcionam sem internet. Outros motores podem oferecer as suas."
-            ),
-            style = styles.footnote, color = p.textSecondary,
-            modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp, vertical = 4.dp)
         )
 
         Label(t("Accesibilidad", "Accessibility", "Acessibilidade"))

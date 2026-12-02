@@ -58,6 +58,7 @@ enum class LogEvent(val tag: String, val description: String) {
     TTS_LANGUAGE("Audio", "Narration language could not be applied"),
     TTS_ENGINE("Audio", "Speech engine initialization failed"),
     TTS_PLAYBACK("Audio", "Speech engine refused or failed an utterance"),
+    TTS_VOICE_DOWNLOAD("Audio", "Offline voice installation or removal failed"),
     REPORT_SHARE("Diagnostics", "Error report could not be shared"),
     UPDATE_CHECK("Update", "Release list could not be read"),
     UPDATE_DOWNLOAD("Update", "Update download failed"),
