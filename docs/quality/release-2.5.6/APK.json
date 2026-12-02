@@ -1,0 +1,30 @@
+{
+  "version_name": "2.5.6",
+  "version_code": 64,
+  "package": "com.aistudio.sanctafides.qvmrpx.hermespreview",
+  "app_label": "Catholic1",
+  "file": "Catholic1-2.5.6.apk",
+  "sha256": "57ebe35f25c0e13811753122b4b989d59fd7fddbc87bae24b77e8efbb3933224",
+  "bytes": 111723085,
+  "signing_certificate_sha256": "b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9",
+  "updates": "1.8.1–2.5.5 (same package and key); from 2.5.0, Explore › Settings › Updates",
+  "built_from": "CatholicGPT at 758e283a329e64dabe2369d1d448c7035d941ca3",
+  "published_as": "GitHub Release v2.5.6 «Catholic1 2.5.6», built and signed by CI",
+  "download": "https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.6/Catholic1-2.5.6.apk",
+  "build_run": "https://github.com/jaldps/Catholic-Hermes/actions/runs/46900850978",
+  "changes": [
+    "Spanish API-mode Mass readings render in the app from the bundled Biblia Platense.",
+    "Spanish citations support partial verses, conjunctions, cross-chapter ranges and biblical refrains."
+  ],
+  "tests": [
+    "Focused API, bundled Bible, citation and three-language source picker checks.",
+    "Downloaded the release asset and verified SHA-256, byte count, package, Android version code and signature."
+  ],
+  "known_limitations": [
+    "Physical Android installation was not tested.",
+    "The Spanish API view renders full biblical verses where CEE references a verse fragment. A source link remains available when a passage cannot be resolved."
+  ],
+  "min_sdk": 24,
+  "target_sdk": 36,
+  "device_installation_tested": false
+}

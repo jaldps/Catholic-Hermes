@@ -9,7 +9,7 @@ Desde la 1.8.22, cada versión se publica también en **Releases** (columna dere
 - Misa → Fuente API en español muestra las lecturas y los salmos dentro de la app. Las citas de Lecturas del Día se resuelven en la Biblia Platense, con su respuesta bíblica cuando se puede identificar.
 - Las citas se conservan tal como vienen de la fuente. Cuando citan una fracción, la app muestra el versículo entero y lo indica.
 
-No se ha probado en un teléfono físico.
+[Metadatos](../docs/quality/release-2.5.6/APK.json). No se ha probado en un teléfono físico.
 
 ## Catholic1 2.5.5
 
