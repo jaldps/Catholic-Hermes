@@ -2,6 +2,16 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.5
+
+**Solo en Releases:** **Catholic1 2.5.5** (`Catholic1-2.5.5.apk`), versión `2.5.5`, código 63. Desde la 2.5.0 se instala en Explorar → Ajustes → Actualizaciones.
+
+- Oraciones → Noche muestra tres tarjetas del mismo tamaño: Ritual Nocturno, Devocional y Examen Ignaciano. La selección se abre debajo de las tarjetas.
+- El Ritual de la mañana aparece entre las categorías de Oraciones y «Para este tiempo». Comparte las nueve oraciones del ritual nocturno, con la acción de gracias adaptada a la mañana.
+- El Devocional incluye el Salmo 91 (90) completo en español, inglés y portugués.
+
+No se ha probado en un teléfono físico.
+
 ## Catholic1 2.5.4
 
 **Solo en Releases:** **Catholic1 2.5.4** (`Catholic1-2.5.4.apk`), versión `2.5.4`, código 62. Desde la 2.5.0 se instala en Explorar → Ajustes → Actualizaciones.
