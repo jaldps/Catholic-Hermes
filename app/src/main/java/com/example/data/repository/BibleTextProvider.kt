@@ -92,7 +92,8 @@ class BibleTextProvider internal constructor(
         bookId: String,
         chapterNumber: Int,
         requested: AppLanguage = AppLanguage.EN,
-        editionId: String? = null
+        editionId: String? = null,
+        fallbackToEnglish: Boolean = true
     ): List<BibleVerse> {
         val language = lang(requested, editionId)
         if (isAlternate(editionId)) {
@@ -106,7 +107,7 @@ class BibleTextProvider internal constructor(
             }
         }
         val verses = chapterArray(language, bookId, chapterNumber, editionId)?.toStringList()
-            ?: chapterArray(AppLanguage.EN, bookId, chapterNumber)?.toStringList()
+            ?: (if (fallbackToEnglish) chapterArray(AppLanguage.EN, bookId, chapterNumber)?.toStringList() else null)
             ?: return emptyList()
         return verses.mapIndexed { idx, text ->
             BibleVerse(number = idx + 1, text = LocalizedText(es = text, en = text, pt = text))

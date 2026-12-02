@@ -2,6 +2,15 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.6
+
+**Solo en Releases:** **Catholic1 2.5.6** (`Catholic1-2.5.6.apk`), versión `2.5.6`, código 64. Desde la 2.5.0 se instala en Explorar → Ajustes → Actualizaciones.
+
+- Misa → Fuente API en español muestra las lecturas y los salmos dentro de la app. Las citas de Lecturas del Día se resuelven en la Biblia Platense, con su respuesta bíblica cuando se puede identificar.
+- Las citas se conservan tal como vienen de la fuente. Cuando citan una fracción, la app muestra el versículo entero y lo indica.
+
+No se ha probado en un teléfono físico.
+
 ## Catholic1 2.5.5
 
 **Solo en Releases:** **Catholic1 2.5.5** (`Catholic1-2.5.5.apk`), versión `2.5.5`, código 63. Desde la 2.5.0 se instala en Explorar → Ajustes → Actualizaciones.

@@ -51,17 +51,59 @@ private val books by lazy { BibleData.catholicCanonBooks }
 private val bookQuery by lazy { BibleReferenceQuery(books) }
 private val referenceParts = Regex("""^(.+?)\s*(\d{1,3})\s*[:,]\s*(.+)$""")
 private val qualifiers = Regex("""\([^()]*\)""")
+private val versePartSuffix = Regex("""(?<=\d)[a-f]+(?=\s*(?:[.,;:\-–—]|\by\b|$))""", RegexOption.IGNORE_CASE)
+private val spanishConjunction = Regex("""\s+y\s+""", RegexOption.IGNORE_CASE)
+private val spanishChapterSpan = Regex("""\s+[—–]\s+(\d{1,3})\s*,\s*(?=\d)""")
+private val leadingCf = Regex("""^cf\.\s*""", RegexOption.IGNORE_CASE)
+private val ceeAliases = mapOf(
+    "1re" to "1ki", "2re" to "2ki", "1cron" to "1ch", "2cron" to "2ch", "1cro" to "1ch", "2cro" to "2ch",
+    "1mac" to "1ma", "2mac" to "2ma", "prov" to "pro", "cant" to "sng", "ct" to "sng",
+    "1tes" to "1th", "2tes" to "2th", "1ts" to "1th", "2ts" to "2th",
+    "1tim" to "1ti", "2tim" to "2ti", "1tm" to "1ti", "2tm" to "2ti",
+    "flm" to "phm", "sant" to "jam", "st" to "jam", "jds" to "jde"
+)
 
-/** Parses full verses, including the dot-separated ranges used by the Spanish CEE. Reject incomplete or ambiguous citations. */
-internal fun massCitationReference(citation: String): ScriptureReference? {
-    val clean = citation.replace(qualifiers, "").trim()
+/** Use whole verses for the bundled reader only. Keep verse-part notation strict when comparing sources. */
+internal fun massCitationReference(citation: String, wholeVerses: Boolean = false): ScriptureReference? {
+    val clean = citation.replace(qualifiers, "").trim().let { if (wholeVerses) it.replace(leadingCf, "") else it }
     val match = referenceParts.matchEntire(clean) ?: return null
-    val book = bookQuery.parse("${match.groupValues[1].trim()} ${match.groupValues[2]}") ?: return null
-    val verses = match.groupValues[3].replace(Regex("""\s+"""), "")
-        .replace('–', '-').replace('—', '-').replace('.', ',')
-    val reference = ScriptureReference.parse("${book.bookId} ${book.chapter}:$verses") ?: return null
-    val chapterCount = books.first { it.id == book.bookId }.chaptersCount
-    return reference.takeIf { it.ranges.all { range -> range.verseStart != null && range.endChapter <= chapterCount } }
+    val bookLabel = match.groupValues[1].trim()
+    val bookId = ceeAliases[bookLabel.lowercase(Locale.ROOT).replace(Regex("""[.\s]+"""), "")]
+        ?: bookQuery.parse("$bookLabel ${match.groupValues[2]}")?.bookId
+        ?: return null
+    val segments = match.groupValues[3].split(';')
+    val normalized = segments.mapIndexed { index, segment ->
+        val read = if (wholeVerses) segment.replace(versePartSuffix, "") else segment
+        val withChapter = if (index == 0) "${match.groupValues[2]}:$read"
+        else read.trim().replaceFirst(Regex("""^(\d{1,3})\s*,\s*"""), "$1:")
+        withChapter.replace(spanishConjunction, ",").replace(spanishChapterSpan, "-$1:")
+            .replace(Regex("""\s+"""), "").replace('–', '-').replace('—', '-').replace('.', ',')
+    }.joinToString(";")
+    val reference = ScriptureReference.parse("$bookId $normalized") ?: return null
+    val chapterCount = books.first { it.id == bookId }.chaptersCount
+    if (reference.ranges.any { it.verseStart == null || it.endChapter > chapterCount }) return null
+    return if (wholeVerses) bundledSpanishPsalmNumbering(reference) else reference
+}
+
+private fun bundledSpanishPsalmNumbering(reference: ScriptureReference): ScriptureReference {
+    // Some CEE citations for Psalm 115 (including Holy Thursday) keep Hebrew Psalm 116's verse numbers.
+    // The Platense Bible starts the second part at 115:1, corresponding to Hebrew 116:10.
+    val ranges = reference.ranges
+    if (reference.bookId != "psa" ||
+        ranges.any { it.chapter != 115 || it.endChapter != 115 || (it.verseStart ?: 0) !in 10..19 || (it.verseEnd ?: 0) !in 10..19 } ||
+        ranges.none { (it.verseEnd ?: 0) > 10 }) return reference
+    val local = ranges.map { it.copy(verseStart = it.verseStart!! - 9, verseEnd = it.verseEnd!! - 9) }
+    return reference.copy(verseStart = local.first().verseStart, verseEnd = local.first().verseEnd, additionalRanges = local.drop(1))
+}
+
+private val psalmResponse = Regex("""\(R\.?\s*:\s*(.+?)\)""", RegexOption.IGNORE_CASE)
+
+internal fun massPsalmResponseReference(citation: String, psalm: ScriptureReference): ScriptureReference? {
+    val response = psalmResponse.find(citation)?.groupValues?.get(1)?.trim()?.replace(leadingCf, "") ?: return null
+    val coordinate = if (response.firstOrNull()?.isDigit() == true && !response.contains(' ')) {
+        "${psalm.bookId} ${psalm.chapter}:$response"
+    } else response
+    return massCitationReference(coordinate, wholeVerses = true)
 }
 
 private fun exactCitation(section: MassSection, language: AppLanguage) =

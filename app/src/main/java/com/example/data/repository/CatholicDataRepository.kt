@@ -86,14 +86,17 @@ class CatholicDataRepository(
     private val bibleProvider: BibleTextProvider? = context?.let { BibleTextProvider(it, bibleEditions!!) }
 
     /** Resolves lectionary citations against the bundled Bible. */
-    private val scriptureResolver by lazy { ScriptureResolver(
+    private val scriptureResolver by lazy { bundledScriptureResolver(fallbackToEnglish = true) }
+    private val massScriptureResolver by lazy { bundledScriptureResolver(fallbackToEnglish = false) }
+
+    private fun bundledScriptureResolver(fallbackToEnglish: Boolean) = ScriptureResolver(
         bookName = { bookId, language ->
             BibleData.catholicCanonBooks.firstOrNull { it.id == bookId }?.name?.get(language)
         },
         versesOf = { bookId, chapter, language ->
-            bibleProvider?.getVerses(bookId, chapter, language) ?: emptyList()
+            bibleProvider?.getVerses(bookId, chapter, language, fallbackToEnglish = fallbackToEnglish).orEmpty()
         }
-    ) }
+    )
 
     private val canonIds: List<String> by lazy { BibleData.catholicCanonBooks.map { it.id } }
     private val crossReferenceIndex: CrossReferenceIndex? by lazy {
@@ -227,10 +230,16 @@ class CatholicDataRepository(
     val dailyMassReading: DailyMassReading get() = getMassReading(dateProvider())
 
     internal fun massPassage(citation: String, language: AppLanguage): String? {
-        val reference = com.example.data.news.massCitationReference(citation) ?: return null
-        val verses = scriptureResolver.verses(reference, language)
-        if (verses.isEmpty() || verses.any { it.text.get(language).isBlank() }) return null
-        return verses.joinToString(" ") { it.text.get(language).trim() }
+        val reference = com.example.data.news.massCitationReference(citation, wholeVerses = language == AppLanguage.ES) ?: return null
+        fun read(ref: com.example.data.liturgy.ScriptureReference) =
+            massScriptureResolver.verses(ref, language, deduplicate = true).map { it.text.get(language).trim() }
+                .takeIf { it.isNotEmpty() && it.none(String::isBlank) }
+        val verses = read(reference) ?: return null
+        val response = com.example.data.news.massPsalmResponseReference(citation, reference)
+            ?.let(::read)?.joinToString(" ")
+        if (reference.bookId != "psa" && response == null) return verses.joinToString(" ")
+        val body = verses.joinToString("\n")
+        return response?.let { "℟. $it\n\n$body" } ?: body
     }
 
     /**

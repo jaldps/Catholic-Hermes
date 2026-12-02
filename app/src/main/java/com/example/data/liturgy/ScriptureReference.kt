@@ -122,8 +122,9 @@ class ScriptureResolver(
      * English substitution would conceal an unavailable or mismatched edition.
      * Current bundled Daniel/Esther additions exist in all three languages.
      */
-    fun verses(reference: ScriptureReference, language: AppLanguage): List<BibleVerse> {
+    fun verses(reference: ScriptureReference, language: AppLanguage, deduplicate: Boolean = false): List<BibleVerse> {
         val result = mutableListOf<BibleVerse>()
+        val seen = if (deduplicate) mutableSetOf<Pair<Int, Int>>() else null
         for (range in reference.ranges) {
             // Bound malformed programmatic ranges before requesting any chapter.
             if (range.chapter <= 0 || range.endChapter < range.chapter || range.endChapter - range.chapter > 150) return emptyList()
@@ -135,7 +136,7 @@ class ScriptureResolver(
                 if (start <= 0 || end < start) return emptyList()
                 val selected = chapter.filter { it.number in start..end }
                 if (selected.size.toLong() != end.toLong() - start + 1) return emptyList()
-                result += selected
+                result += if (seen == null) selected else selected.filter { seen.add(chapterNumber to it.number) }
             }
         }
         return result

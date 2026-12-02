@@ -2329,6 +2329,13 @@ internal fun DailyMissalView(
                 }
                 Text(sourceNote, style = styles.footnote, color = p.textSecondary,
                     modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 8.dp).testTag("mass_source_note"))
+                if (usesApi && provider == MassReadingsProvider.LECTURAS_DEL_DIA) {
+                    Text(
+                        "Los pasajes de la API usan la Biblia Platense. Si una cita indica una fracción, se muestra el versículo entero.",
+                        style = styles.footnote, color = p.textSecondary,
+                        modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 6.dp)
+                    )
+                }
             }
             if (usesVatican && !loading && !hasCoreMassReadings(lessons, requiresSecond)) {
                 Text(

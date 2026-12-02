@@ -62,5 +62,7 @@ class MassReadingSelectionTest {
         assertNotNull(massCitationReference("1 Cor 1, 3-9"))
         assertNull(massCitationReference("Sl 71(72)"))
         assertNull(massCitationReference("Mt 3,2b-4a"))
+        assertEquals(listOf(9, 11), massCitationReference("Psalm 85:9–10,11")?.ranges?.map { it.verseStart })
+        assertEquals(19, massCitationReference("Jn 18, 1 — 19, 42", wholeVerses = true)?.endChapter)
     }
 }
