@@ -108,6 +108,11 @@ class PrayersScreenshotTest {
     /** State name → how to get there from the Prayers tab. */
     private val scenarios: List<Pair<String, () -> Unit>> = listOf(
         "prayers" to {},
+        "morning_ritual" to {
+            scrollTo("morning_ritual")
+            tap("morning_ritual")
+            scrollTo("morning_ritual_9")
+        },
         "prayers_scrolled" to { scrollTo("prayer_devotion_angelus") },
         "prayer_detail" to { scrollTo("prayer_row_hail_mary"); tap("prayer_row_hail_mary") },
         "t076c_prayer_notice" to {
@@ -156,9 +161,9 @@ class PrayersScreenshotTest {
             captureBookmarkNotice("novena_text_settings")
         },
         "night" to { tapText(segNight) },
-        "compline" to { tapText(segNight); tap("night_office_compline") },
-        "examen" to { tapText(segNight); tap("night_office_examen") },
-        "traditional" to { tapText(segNight); tap("night_office_traditional") }
+        "compline" to { tapText(segNight); scrollTo("night_office_compline"); tap("night_office_compline") },
+        "examen" to { tapText(segNight); scrollTo("night_office_examen"); tap("night_office_examen") },
+        "traditional" to { tapText(segNight); scrollTo("night_office_traditional"); tap("night_office_traditional") }
     )
 
     private fun appComposeView(): ComposeView =

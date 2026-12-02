@@ -1,15 +1,17 @@
 package com.example.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.text.selection.SelectionContainer
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +29,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -37,7 +41,11 @@ import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.outlined.Bedtime
+import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.WbTwilight
 import androidx.compose.material.icons.outlined.Headphones
+import androidx.compose.material.icons.outlined.KeyboardArrowDown
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.material.icons.outlined.NightsStay
 import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material3.Icon
@@ -46,8 +54,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -61,6 +71,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.buildAnnotatedString
@@ -72,9 +83,9 @@ import androidx.compose.ui.unit.dp
 import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.liturgy.LiturgicalCalendar
 import com.example.data.liturgy.LiturgicalSeason
+import com.example.data.liturgy.ScriptureReference
 import com.example.data.models.AppLanguage
 import com.example.data.models.ComplineOffice
-import com.example.data.models.IgnatianExamenStep
 import com.example.data.models.VaticanPrayer
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.design.AppBackHandler
@@ -83,12 +94,8 @@ import com.example.ui.design.AppReadingBar
 import com.example.ui.design.appReadingMeasure
 import com.example.ui.design.appWindowSize
 import com.example.ui.design.appDockInset
-import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppGlassIconButton
 import com.example.ui.design.AppGlassSurface
-import com.example.ui.design.AppHideTabBar
-import com.example.ui.design.AppImageCard
-import com.example.ui.design.AppInlineTitle
 import com.example.ui.design.AppKitChip
 import com.example.ui.design.AppMenuChip
 import com.example.ui.design.AppMenuItem
@@ -99,20 +106,10 @@ import com.example.ui.design.AppTransportBar
 import com.example.ui.design.appScreenInsets
 import com.example.ui.design.lumenGlass
 import com.example.ui.design.lumenPress
-import com.example.ui.design.rememberFirstAsset
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
-
-/*
- * The night office — a calm nocturne.
- *
- * The Night segment opens on a choice of three offices (Compline, the
- * Ignatian examen, the traditional night prayer), each a reader of its own:
- * Friedrich's moonlit cross misted into the canvas, the reader font at its
- * loosest, no ornaments, no accent ink. Compline reads as one continuous
- * page; the examen and the traditional prayer are guided one step at a time
- * with the same transport as the Rosary.
- */
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 private fun AppLanguage.pick(es: String, en: String, pt: String): String = when (this) {
     AppLanguage.ES -> es
@@ -127,10 +124,6 @@ private val Sigla = listOf(VersicleSigil, ResponseSigil)
 
 /** The Nunc Dimittis is Luke 2, 29-32, so its stichs carry the Gospel's figures. */
 private const val NuncDimittisFirstVerse = 29
-
-/** Friedrich's "Cross beside the Baltic" — the night's one image. */
-private const val NightArt = "heroes/lumen/night.jpg"
-private const val NightArtFallback = "heroes/candle_prayer.jpg"
 
 /**
  * Latin the office prints but the bundled office does not carry as data: the
@@ -149,8 +142,7 @@ private const val ConcludingLatin =
  * Compline, the Ignatian examen and the traditional night prayer.
  *
  * [openOffice] is the office whose reader is open (0 = Compline, 1 = Examen,
- * 2 = Traditional, -1 = the overview); the host holds it so a deep link can
- * open a reader directly and the back button returns to the overview.
+ * 2 = Traditional, -1 = the default ritual). The host preserves deep links.
  */
 @Composable
 fun NightPrayersScreen(
@@ -163,21 +155,29 @@ fun NightPrayersScreen(
     openOffice: Int = -1,
     onOpenOffice: (Int) -> Unit = {}
 ) {
-    val design = LocalAppDesign.current
     val compline = repository.complineOffice
     val examenSteps = repository.ignatianExamenSteps
     val prayers = repository.vaticanPrayers
     val isPlayingAudio by ttsManager.isPlaying.collectAsState()
+    val selectedOffice = if (openOffice in 0..2) openOffice else 2
     // Changing office or leaving the screen ends the narration (and its notification).
-    DisposableEffect(openOffice) { onDispose { ttsManager.stop() } }
+    DisposableEffect(selectedOffice) { onDispose { ttsManager.stop() } }
 
-    // Progress through the guided offices survives a trip back to the overview.
+    // Keep progress when switching between the three panels.
     var examenDone by rememberSaveable { mutableStateOf(listOf<Int>()) }
     var examenIndex by rememberSaveable { mutableIntStateOf(0) }
     var traditionalDone by rememberSaveable { mutableStateOf(listOf<Int>()) }
     var traditionalIndex by rememberSaveable { mutableIntStateOf(0) }
 
-    val traditionalSteps = traditionalSteps(prayers, currentLanguage)
+    val traditionalSteps = remember(prayers, currentLanguage) { ritualSteps(prayers, currentLanguage, morning = false) }
+    val listState = rememberLazyListState()
+    val nightHeader: LazyListScope.() -> Unit = {
+        header()
+        item(key = "night_offices") {
+            NightOfficePicker(currentLanguage, selectedOffice, onOpenOffice)
+        }
+    }
+    if (selectedOffice != 2) AppBackHandler { onOpenOffice(-1) }
     val seasonalAntiphon = remember(compline) { seasonalAntiphonIndex(compline) }
 
     Box(
@@ -185,88 +185,83 @@ fun NightPrayersScreen(
             .fillMaxSize()
             .testTag("night_prayers_screen")
     ) {
-        Crossfade(targetState = openOffice, animationSpec = tween(if (design.reduceMotion) 0 else 300), label = "nightOffice") { office ->
-            when (office) {
-                0 -> {
-                    AppBackHandler { onOpenOffice(-1) }
-                    ComplineView(compline, ttsManager, isPlayingAudio, currentLanguage, seasonalAntiphon)
+        when (selectedOffice) {
+            0 -> {
+                val psalmVerses by key(repository, currentLanguage) {
+                    produceState<List<String>?>(null) {
+                        value = withContext(Dispatchers.IO) {
+                            repository.referenceVerses(ScriptureReference("psa", 90, 1, 16), currentLanguage)
+                                .map { it.text.get(currentLanguage) }
+                                .takeIf { it.size == 16 && it.none(String::isBlank) }
+                        }
+                    }
                 }
-                1 -> {
-                    AppBackHandler { onOpenOffice(-1) }
-                    GuidedOfficeView(
-                        title = currentLanguage.pick("Examen ignaciano", "Ignatian examen", "Exame inaciano"),
-                        eyebrow = currentLanguage.pick("Examen de conciencia", "Examination of conscience", "Exame de consciência"),
-                        intro = currentLanguage.pick(
-                            "Cinco pasos de San Ignacio para revisar el día ante Dios.",
-                            "St. Ignatius's five steps to review the day before God.",
-                            "Cinco passos de Santo Inácio para rever o dia diante de Deus."
-                        ),
-                        steps = examenSteps.map {
-                            GuidedStep(
-                                title = stripStepNumber(it.title.get(currentLanguage)),
-                                description = it.description.get(currentLanguage),
-                                prayer = it.guidedPrayer.get(currentLanguage),
-                                guidance = null,
-                                number = it.stepNumber
-                            )
-                        },
-                        done = examenDone.toSet(),
-                        onDone = { examenDone = it.toList() },
-                        selectedIndex = examenIndex,
-                        onSelect = { examenIndex = it },
-                        progressLabel = currentLanguage.pick("Progreso del examen", "Examen progress", "Progresso do exame"),
-                        completionTitle = currentLanguage.pick("Examen completado", "Examen complete", "Exame concluído"),
-                        completionText = currentLanguage.pick(
-                            "Descansa en la paz y el perdón de Nuestro Señor Jesucristo. Que la Virgen María y los santos Ángeles custodien tu sueño.",
-                            "Rest in the peace and the forgiveness of Our Lord Jesus Christ. May the Virgin Mary and the holy Angels keep watch over your sleep.",
-                            "Descansa na paz e no perdão de Nosso Senhor Jesus Cristo. Que a Virgem Maria e os santos Anjos guardem o teu sono."
-                        ),
-                        ttsTag = "examen_tts_button",
-                        rootTag = "night_examen_reader",
-                        ttsManager = ttsManager,
-                        isNarrating = isPlayingAudio,
-                        currentLanguage = currentLanguage
-                    )
-                }
-                2 -> {
-                    AppBackHandler { onOpenOffice(-1) }
-                    GuidedOfficeView(
-                        title = currentLanguage.pick("Oración tradicional", "Traditional prayer", "Oração tradicional"),
-                        eyebrow = currentLanguage.pick("Oración de la noche", "Night prayer", "Oração da noite"),
-                        intro = currentLanguage.pick(
-                            "Nueve oraciones sencillas antes de dormir, de la señal de la cruz a la acción de gracias por el día.",
-                            "Nine simple prayers before sleep, from the sign of the cross to thanks for the day.",
-                            "Nove orações simples antes de dormir, do sinal da cruz à ação de graças pelo dia."
-                        ),
-                        steps = traditionalSteps,
-                        done = traditionalDone.toSet(),
-                        onDone = { traditionalDone = it.toList() },
-                        selectedIndex = traditionalIndex,
-                        onSelect = { traditionalIndex = it },
-                        progressLabel = currentLanguage.pick("Progreso de la oración", "Prayer progress", "Progresso da oração"),
-                        completionTitle = currentLanguage.pick("Oración completada", "Prayer complete", "Oração concluída"),
-                        completionText = currentLanguage.pick(
-                            "Descansa en la paz del Señor. Que la Virgen María y los santos Ángeles custodien tu sueño.",
-                            "Rest in the peace of the Lord. May the Virgin Mary and the holy Angels keep watch over your sleep.",
-                            "Descansa na paz do Senhor. Que a Virgem Maria e os santos Anjos guardem o teu sono."
-                        ),
-                        ttsTag = "tradicional_tts_button",
-                        rootTag = "night_traditional_reader",
-                        ttsManager = ttsManager,
-                        isNarrating = isPlayingAudio,
-                        currentLanguage = currentLanguage
-                    )
-                }
-                else -> NightOverview(
-                    header = header,
-                    compline = compline,
-                    seasonalAntiphon = seasonalAntiphon,
-                    examenTotal = examenSteps.size,
-                    examenDone = examenDone.size,
-                    traditionalTotal = traditionalSteps.size,
-                    traditionalDone = traditionalDone.size,
+                ComplineView(compline, ttsManager, isPlayingAudio, currentLanguage, seasonalAntiphon, nightHeader, listState, psalmVerses)
+            }
+            1 -> {
+                GuidedOfficeView(
+                    title = currentLanguage.pick("Examen Ignaciano", "Ignatian Examen", "Exame Inaciano"),
+                    intro = currentLanguage.pick(
+                        "Cinco pasos de San Ignacio para revisar el día ante Dios.",
+                        "St. Ignatius's five steps to review the day before God.",
+                        "Cinco passos de Santo Inácio para rever o dia diante de Deus."
+                    ),
+                    steps = examenSteps.map {
+                        GuidedStep(
+                            title = stripStepNumber(it.title.get(currentLanguage)),
+                            description = it.description.get(currentLanguage),
+                            prayer = it.guidedPrayer.get(currentLanguage),
+                            guidance = null,
+                            number = it.stepNumber
+                        )
+                    },
+                    done = examenDone.toSet(),
+                    onDone = { examenDone = it.toList() },
+                    selectedIndex = examenIndex,
+                    onSelect = { examenIndex = it },
+                    progressLabel = currentLanguage.pick("Progreso del examen", "Examen progress", "Progresso do exame"),
+                    completionTitle = currentLanguage.pick("Examen completado", "Examen complete", "Exame concluído"),
+                    completionText = currentLanguage.pick(
+                        "Descansa en la paz y el perdón de Nuestro Señor Jesucristo. Que la Virgen María y los santos Ángeles custodien tu sueño.",
+                        "Rest in the peace and the forgiveness of Our Lord Jesus Christ. May the Virgin Mary and the holy Angels keep watch over your sleep.",
+                        "Descansa na paz e no perdão de Nosso Senhor Jesus Cristo. Que a Virgem Maria e os santos Anjos guardem o teu sono."
+                    ),
+                    ttsTag = "examen_tts_button",
+                    rootTag = "night_examen_reader",
+                    ttsManager = ttsManager,
+                    isNarrating = isPlayingAudio,
                     currentLanguage = currentLanguage,
-                    onOpen = onOpenOffice
+                    header = nightHeader,
+                    listState = listState
+                )
+            }
+            else -> {
+                GuidedOfficeView(
+                    title = currentLanguage.pick("Ritual Nocturno", "Night Ritual", "Ritual Noturno"),
+                    intro = currentLanguage.pick(
+                        "Nueve oraciones sencillas antes de dormir, de la señal de la cruz a la acción de gracias por el día.",
+                        "Nine simple prayers before sleep, from the sign of the cross to thanks for the day.",
+                        "Nove orações simples antes de dormir, do sinal da cruz à ação de graças pelo dia."
+                    ),
+                    steps = traditionalSteps,
+                    done = traditionalDone.toSet(),
+                    onDone = { traditionalDone = it.toList() },
+                    selectedIndex = traditionalIndex,
+                    onSelect = { traditionalIndex = it },
+                    progressLabel = currentLanguage.pick("Progreso de la oración", "Prayer progress", "Progresso da oração"),
+                    completionTitle = currentLanguage.pick("Oración completada", "Prayer complete", "Oração concluída"),
+                    completionText = currentLanguage.pick(
+                        "Descansa en la paz del Señor. Que la Virgen María y los santos Ángeles custodien tu sueño.",
+                        "Rest in the peace of the Lord. May the Virgin Mary and the holy Angels keep watch over your sleep.",
+                        "Descansa na paz do Senhor. Que a Virgem Maria e os santos Anjos guardem o teu sono."
+                    ),
+                    ttsTag = "tradicional_tts_button",
+                    rootTag = "night_traditional_reader",
+                    ttsManager = ttsManager,
+                    isNarrating = isPlayingAudio,
+                    currentLanguage = currentLanguage,
+                    header = nightHeader,
+                    listState = listState
                 )
             }
         }
@@ -287,141 +282,90 @@ private fun seasonalAntiphonIndex(compline: ComplineOffice): Int {
 
 private fun stripStepNumber(title: String): String = title.replace(Regex("^\\s*\\d+\\s*[.)]\\s*"), "")
 
-// ------------------------------------------------------------------ overview
-
 @Composable
-private fun NightOverview(
-    header: LazyListScope.() -> Unit,
-    compline: ComplineOffice,
-    seasonalAntiphon: Int,
-    examenTotal: Int,
-    examenDone: Int,
-    traditionalTotal: Int,
-    traditionalDone: Int,
-    currentLanguage: AppLanguage,
-    onOpen: (Int) -> Unit
-) {
+private fun NightOfficePicker(language: AppLanguage, selectedOffice: Int, onOpen: (Int) -> Unit) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
-    val p = design.palette
-    val antiphon = compline.marianAntiphons.getOrNull(seasonalAntiphon)
-    LazyColumn(
-        Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = appScreenInsets().calculateBottomPadding() + 32.dp)
+    val tiles = listOf(
+        Triple(2, language.pick("Ritual Nocturno", "Night Ritual", "Ritual Noturno"), Icons.Outlined.Bedtime),
+        Triple(0, language.pick("Devocional", "Devotional", "Devocional"), Icons.Outlined.AutoStories),
+        Triple(1, language.pick("Examen Ignaciano", "Ignatian Examen", "Exame Inaciano"), Icons.Outlined.NightsStay)
+    )
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter, vertical = 8.dp)
+            .height(IntrinsicSize.Min).testTag("night_office_picker"),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        header()
-        item(key = "night_offices") {
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(top = 20.dp)
-                    .testTag("night_office_picker")
-                    .semantics { contentDescription = currentLanguage.pick("Oficio", "Office", "Ofício") }
-            ) {
-                Box(
-                    Modifier
-                        .padding(horizontal = design.spacing.gutter)
-                        .testTag("screen_header_illustration")
-                ) {
-                    AppImageCard(
-                        title = currentLanguage.pick("Completas", "Compline", "Completas"),
-                        eyebrow = currentLanguage.pick("Selección devocional abreviada", "Abbreviated devotional selection", "Seleção devocional abreviada"),
-                        meta = listOfNotNull(
-                            currentLanguage.pick("8 partes", "8 parts", "8 partes"),
-                            antiphon?.titleLatin
-                        ).joinToString(" · "),
-                        onClick = { onOpen(0) },
-                        assetPath = rememberFirstAsset(NightArt, NightArtFallback),
-                        aspectRatio = 1.3f,
-                        tag = "night_office_compline"
-                    )
-                }
-                Spacer(Modifier.height(12.dp))
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = design.spacing.gutter),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    OfficeTile(
-                        title = currentLanguage.pick("Examen ignaciano", "Ignatian examen", "Exame inaciano"),
-                        meta = officeMeta(examenDone, examenTotal, currentLanguage),
-                        icon = Icons.Outlined.NightsStay,
-                        onClick = { onOpen(1) },
-                        tag = "night_office_examen",
-                        modifier = Modifier.weight(1f)
-                    )
-                    OfficeTile(
-                        title = currentLanguage.pick("Oración tradicional", "Traditional prayer", "Oração tradicional"),
-                        meta = officeMeta(traditionalDone, traditionalTotal, currentLanguage),
-                        icon = Icons.Outlined.Bedtime,
-                        onClick = { onOpen(2) },
-                        tag = "night_office_traditional",
-                        modifier = Modifier.weight(1f)
-                    )
-                }
+        tiles.forEach { (office, label, icon) ->
+            val active = office == selectedOffice
+            val tag = when (office) {
+                0 -> "night_office_compline"
+                1 -> "night_office_examen"
+                else -> "night_office_traditional"
             }
-        }
-        if (antiphon != null) {
-            item(key = "antiphon") {
-                PrayerSectionHeader(currentLanguage.pick("Antífona a la Virgen", "Antiphon to Our Lady", "Antífona a Nossa Senhora"))
-                AppGlassSurface(
-                    Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = design.spacing.gutter)
-                        .testTag("night_antiphon_card"),
-                    onClick = { onOpen(0) },
-                    contentPadding = PaddingValues(design.spacing.cardPadding)
+            AppGlassSurface(
+                modifier = Modifier.weight(1f).fillMaxHeight().heightIn(min = 84.dp)
+                    .then(if (active) Modifier.border(1.5.dp, design.palette.accent, design.shapes.listGroup) else Modifier)
+                    .lumenPress({ onOpen(office) }, role = Role.Tab, shape = design.shapes.listGroup)
+                    .testTag(tag).semantics { selected = active },
+                shape = design.shapes.listGroup,
+                lifted = false,
+                contentPadding = PaddingValues(horizontal = 5.dp, vertical = 10.dp)
+            ) {
+                Column(
+                    Modifier.fillMaxWidth().align(Alignment.Center),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    Column {
-                        Text(antiphon.seasonTag.get(currentLanguage), style = styles.footnote, color = p.textSecondary)
-                        Spacer(Modifier.height(6.dp))
-                        Text(antiphon.titleLatin, style = styles.title2, color = p.textPrimary)
-                        Spacer(Modifier.height(8.dp))
-                        Text(
-                            antiphon.translatedText.get(currentLanguage),
-                            style = styles.reading.copy(fontStyle = FontStyle.Italic),
-                            color = p.textSecondary,
-                            maxLines = com.example.ui.design.appMaxLines(3),
-                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
-                        )
-                    }
+                    val ink = if (active) design.palette.accent else design.palette.textPrimary
+                    Icon(icon, contentDescription = null, tint = ink, modifier = Modifier.size(22.dp))
+                    Text(label, style = styles.footnote, color = ink, textAlign = TextAlign.Center)
                 }
             }
         }
     }
 }
 
-private fun officeMeta(done: Int, total: Int, language: AppLanguage): String =
-    if (done == 0) language.pick("$total pasos", "$total steps", "$total passos")
-    else language.pick("$done de $total", "$done of $total", "$done de $total")
-
-@Composable
-private fun OfficeTile(
-    title: String,
-    meta: String,
-    icon: ImageVector,
-    onClick: () -> Unit,
-    tag: String,
-    modifier: Modifier = Modifier
+internal fun LazyListScope.morningRitual(
+    prayers: List<VaticanPrayer>,
+    language: AppLanguage,
+    expanded: Boolean,
+    onToggle: () -> Unit
 ) {
-    val design = LocalAppDesign.current
-    val styles = LocalAppTextStyles.current
-    val p = design.palette
-    AppGlassSurface(
-        modifier
-            .heightIn(min = 136.dp)
-            .testTag(tag),
-        shape = design.shapes.listGroup,
-        onClick = onClick,
-        contentPadding = PaddingValues(18.dp)
-    ) {
-        Column(Modifier.fillMaxWidth().heightIn(min = 100.dp), verticalArrangement = Arrangement.SpaceBetween) {
-            Icon(icon, null, tint = p.textPrimary, modifier = Modifier.size(26.dp))
-            Column {
-                Text(title, style = styles.headline, color = p.textPrimary)
-                Spacer(Modifier.height(2.dp))
-                Text(meta, style = styles.footnote, color = p.textSecondary)
+    item(key = "morning_ritual") {
+        val design = LocalAppDesign.current
+        val styles = LocalAppTextStyles.current
+        AppGlassSurface(
+            Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter, vertical = 12.dp)
+                .testTag("morning_ritual").semantics {
+                    stateDescription = if (expanded) language.pick("Expandido", "Expanded", "Expandido")
+                    else language.pick("Contraído", "Collapsed", "Recolhido")
+                },
+            onClick = onToggle,
+            contentPadding = PaddingValues(design.spacing.cardPadding)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Icon(Icons.Outlined.WbTwilight, null, tint = design.palette.accent, modifier = Modifier.size(24.dp))
+                Text(language.pick("Ritual de la mañana", "Morning Ritual", "Ritual da Manhã"),
+                    style = styles.headline, color = design.palette.textPrimary, modifier = Modifier.weight(1f))
+                Icon(Icons.Outlined.KeyboardArrowDown, null, tint = design.palette.textSecondary,
+                    modifier = Modifier.size(24.dp).graphicsLayer { rotationZ = if (expanded) 180f else 0f })
+            }
+        }
+    }
+    if (expanded) {
+        itemsIndexed(ritualSteps(prayers, language, morning = true), key = { _, step -> "morning_ritual_${step.number}" }) { _, step ->
+            val design = LocalAppDesign.current
+            AppCard(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(bottom = 10.dp)
+                .testTag("morning_ritual_${step.number}")) {
+                Text(step.title, style = LocalAppTextStyles.current.title3, color = design.palette.textPrimary,
+                    modifier = Modifier.semantics { heading() })
+                Spacer(Modifier.height(8.dp))
+                SelectionContainer { LiturgicalText(step.prayer) }
+                if (!step.guidance.isNullOrBlank()) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(step.guidance, style = LocalAppTextStyles.current.footnote, color = design.palette.textSecondary)
+                }
             }
         }
     }
@@ -435,14 +379,15 @@ private fun ComplineView(
     ttsManager: LiturgicalTtsManager,
     isNarrating: Boolean,
     currentLanguage: AppLanguage,
-    seasonalAntiphon: Int
+    seasonalAntiphon: Int,
+    header: LazyListScope.() -> Unit,
+    listState: LazyListState,
+    psalmVerses: List<String>?
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val p = design.palette
-    val title = currentLanguage.pick("Completas", "Compline", "Completas")
-    AppInlineTitle(title)
-    AppHideTabBar()
+    val title = currentLanguage.pick("Devocional", "Devotional", "Devocional")
     var showReading by remember { mutableStateOf(false) }
 
     var selectedMarianAntiphonIndex by rememberSaveable { mutableIntStateOf(seasonalAntiphon) }
@@ -461,7 +406,7 @@ private fun ComplineView(
             compline.confiteorText.get(currentLanguage),
             compline.hymnTranslation.get(currentLanguage),
             compline.psalmAntiphon.get(currentLanguage),
-            compline.psalmText.get(currentLanguage),
+            psalmVerses?.joinToString("\n") ?: compline.psalmText.get(currentLanguage),
             compline.readingText.get(currentLanguage),
             compline.responsoryTranslation.get(currentLanguage),
             compline.canticleAntiphon.get(currentLanguage),
@@ -484,28 +429,19 @@ private fun ComplineView(
         Modifier
             .fillMaxSize()
             .testTag("night_compline_reader"),
+        state = listState,
         contentPadding = PaddingValues(bottom = if (portrait) dockInset + 104.dp else appScreenInsets().calculateBottomPadding() + 48.dp)
     ) {
-        item(key = "header") {
-            AppDetailHeader(
-                title = title,
-                assetPath = if (portrait) null else rememberFirstAsset(NightArt, NightArtFallback),
-                eyebrow = currentLanguage.pick("Oración de la noche", "Night prayer", "Oração da noite"),
-                meta = if (portrait) null else currentLanguage.pick(
-                    "Selección devocional abreviada inspirada en Completas",
-                    "Abbreviated devotional selection inspired by Compline",
-                    "Seleção devocional abreviada inspirada nas Completas"
-                ),
-                imageHeight = 220.dp
-            ) {
-                if (!portrait) AppGlassIconButton(
-                    icon = Icons.Outlined.TextFields,
-                    contentDescription = currentLanguage.pick("Tamaño del texto", "Text size", "Tamanho do texto"),
-                    onClick = { showReading = true },
-                    onImage = true,
-                    tag = "compline_text_settings"
-                )
-            }
+        header()
+        item(key = "devotional_heading") {
+            PrayerSectionHeader(title)
+            if (!portrait) AppGlassIconButton(
+                icon = Icons.Outlined.TextFields,
+                contentDescription = currentLanguage.pick("Tamaño del texto", "Text size", "Tamanho do texto"),
+                onClick = { showReading = true },
+                modifier = Modifier.padding(horizontal = design.spacing.gutter),
+                tag = "compline_text_settings"
+            )
         }
         item(key = "listen") {
             Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
@@ -576,7 +512,8 @@ private fun ComplineView(
         item(key = "part4") {
             OfficePart(
                 number = 4,
-                caption = currentLanguage.pick("Extracto del salmo", "Psalm excerpt", "Trecho do salmo"),
+                caption = if (psalmVerses != null) currentLanguage.pick("Salmo completo", "Full psalm", "Salmo completo")
+                else currentLanguage.pick("Extracto del salmo", "Psalm excerpt", "Trecho do salmo"),
                 reference = compline.psalmReference,
                 latinText = PsalmLatin,
                 latinShown = 4 in latinParts,
@@ -585,8 +522,7 @@ private fun ComplineView(
             ) {
                 AntiphonLine(compline.psalmAntiphon.get(currentLanguage))
                 Spacer(Modifier.height(16.dp))
-                // The bundled psalm is one paragraph: set stich by stich.
-                stichs(compline.psalmText.get(currentLanguage)).forEachIndexed { index, stich ->
+                (psalmVerses ?: stichs(compline.psalmText.get(currentLanguage))).forEachIndexed { index, stich ->
                     VerseLine(index + 1, stich)
                 }
             }
@@ -705,13 +641,14 @@ private fun ComplineView(
                     }
                 }
                 if (portrait) Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
-                    AppCard(Modifier.widthIn(max = sheetWidth)) {
+                    AppCard(Modifier.widthIn(max = sheetWidth).testTag("night_antiphon_card")) {
                         SelectionContainer { antiphonBody() }
                     }
                 } else AppGlassSurface(
                     Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = design.spacing.gutter),
+                        .padding(horizontal = design.spacing.gutter)
+                        .testTag("night_antiphon_card"),
                     contentPadding = PaddingValues(design.spacing.cardPadding)
                 ) {
                     antiphonBody()
@@ -933,7 +870,7 @@ private data class GuidedStep(
  * Steps 1-8 are existing Vatican prayer entries by id; step 9, the good-night
  * thanksgiving, has no bundled entry and is carried inline.
  */
-private fun traditionalSteps(prayers: List<VaticanPrayer>, language: AppLanguage): List<GuidedStep> {
+private fun ritualSteps(prayers: List<VaticanPrayer>, language: AppLanguage, morning: Boolean): List<GuidedStep> {
     fun prayerById(id: String) = prayers.find { it.id == id }
     fun body(prayer: VaticanPrayer): String {
         val leader = prayer.leaderText.get(language)
@@ -959,9 +896,9 @@ private fun traditionalSteps(prayers: List<VaticanPrayer>, language: AppLanguage
         title = language.pick("Gracias por el día", "Thanks for the day", "Obrigado pelo dia"),
         description = null,
         prayer = language.pick(
-            "Gracias te doy buen Señor y alabo tu gran poder, pues con el alma en el cuerpo me has dejado anochecer. Así te pido Señor por tu santísima madre y por el Eterno Padre me dejes amanecer, para poder alabar a Jesús, María y José, por los siglos de los siglos. Amén.",
-            "I thank you, good Lord, and I praise your great power, for with my soul in my body you have allowed me to see the nightfall. So I ask you, Lord, through your most holy Mother and through the eternal Father, to let me see the dawn, so that I may praise Jesus, Mary and Joseph, for ever and ever. Amen.",
-            "Dou-vos graças, bom Senhor, e louvo o vosso grande poder, pois com a alma no corpo me deixastes chegar ao anoitecer. Assim vos peço, Senhor, por vossa santíssima Mãe e pelo Pai eterno, que me deixeis amanhecer, para poder louvar Jesus, Maria e José, pelos séculos dos séculos. Amém."
+            "Gracias te doy buen Señor y alabo tu gran poder, pues con el alma en el cuerpo me has dejado ${if (morning) "amanecer" else "anochecer"}. Así te pido Señor por tu santísima madre y por el Eterno Padre me dejes ${if (morning) "anochecer" else "amanecer"}, para poder alabar a Jesús, María y José, por los siglos de los siglos. Amén.",
+            "I thank you, good Lord, and I praise your great power, for with my soul in my body you have allowed me to see the ${if (morning) "dawn" else "nightfall"}. So I ask you, Lord, through your most holy Mother and through the eternal Father, to let me see the ${if (morning) "nightfall" else "dawn"}, so that I may praise Jesus, Mary and Joseph, for ever and ever. Amen.",
+            "Dou-vos graças, bom Senhor, e louvo o vosso grande poder, pois com a alma no corpo me deixastes chegar ao ${if (morning) "amanhecer" else "anoitecer"}. Assim vos peço, Senhor, por vossa santíssima Mãe e pelo Pai eterno, que me deixeis ${if (morning) "anoitecer" else "amanhecer"}, para poder louvar Jesus, Maria e José, pelos séculos dos séculos. Amém."
         ),
         guidance = null,
         number = 0
@@ -976,7 +913,6 @@ private fun traditionalSteps(prayers: List<VaticanPrayer>, language: AppLanguage
 @Composable
 private fun GuidedOfficeView(
     title: String,
-    eyebrow: String,
     intro: String,
     steps: List<GuidedStep>,
     done: Set<Int>,
@@ -990,13 +926,13 @@ private fun GuidedOfficeView(
     rootTag: String,
     ttsManager: LiturgicalTtsManager,
     isNarrating: Boolean,
-    currentLanguage: AppLanguage
+    currentLanguage: AppLanguage,
+    header: LazyListScope.() -> Unit,
+    listState: LazyListState
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val p = design.palette
-    AppInlineTitle(title)
-    AppHideTabBar()
     var showReading by remember { mutableStateOf(false) }
     val index = selectedIndex.coerceIn(0, (steps.size - 1).coerceAtLeast(0))
     val step = steps.getOrNull(index)
@@ -1027,23 +963,18 @@ private fun GuidedOfficeView(
         Modifier
             .fillMaxSize()
             .testTag(rootTag),
+        state = listState,
         contentPadding = PaddingValues(bottom = if (portrait) maxOf(dockInset + 104.dp, readingBarHeight + 28.dp) else appScreenInsets().calculateBottomPadding() + 48.dp)
     ) {
-        item(key = "header") {
-            AppDetailHeader(
-                title = title,
-                eyebrow = eyebrow,
-                assetPath = if (portrait) null else rememberFirstAsset(NightArt, NightArtFallback),
-                imageHeight = 230.dp,
-                titleContentMaxWidth = if (portrait) sheetWidth else null
-            ) {
-                if (!portrait) AppGlassIconButton(
-                    icon = Icons.Outlined.TextFields,
-                    contentDescription = currentLanguage.pick("Tamaño del texto", "Text size", "Tamanho do texto"),
-                    onClick = { showReading = true },
-                    onImage = true
-                )
-            }
+        header()
+        item(key = "guided_heading") {
+            PrayerSectionHeader(title)
+            if (!portrait) AppGlassIconButton(
+                icon = Icons.Outlined.TextFields,
+                contentDescription = currentLanguage.pick("Tamaño del texto", "Text size", "Tamanho do texto"),
+                onClick = { showReading = true },
+                modifier = Modifier.padding(horizontal = design.spacing.gutter)
+            )
             Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
             Column(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth()) {
                 Text(intro, style = styles.subhead, color = p.textSecondary)

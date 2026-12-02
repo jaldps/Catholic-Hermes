@@ -749,6 +749,7 @@ private fun PrayersLanding(
 ) {
     val design = LocalAppDesign.current
     val all = repository.vaticanPrayers
+    var morningRitualExpanded by rememberSaveable { mutableStateOf(false) }
     val dayInfo = remember { LiturgicalCalendar.dayInfo(LiturgicalCalendar.today()) }
     val seasonPrayer = remember(all) {
         val id = seasonPrayerId(dayInfo)
@@ -810,6 +811,10 @@ private fun PrayersLanding(
                     tag = "prayer_category_tile_${tile.key}"
                 )
             }
+        }
+
+        morningRitual(all, currentLanguage, morningRitualExpanded) {
+            morningRitualExpanded = !morningRitualExpanded
         }
 
         if (seasonPrayer != null) {
