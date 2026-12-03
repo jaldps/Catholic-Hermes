@@ -318,6 +318,12 @@ private fun restRadius(kind: BeadKind): Float = when (kind) {
     BeadKind.KNOT -> 5f
 }
 
+/** A shallow parabola that keeps the bead in hand at the same centre. */
+private fun strandOffset(position: Float, length: Float, depth: Float): Float {
+    val distance = (2f * position / length.coerceAtLeast(1f) - 1f).coerceIn(-1f, 1f)
+    return -depth * distance * distance
+}
+
 /**
  * The reel's gesture decisions as pure functions (no Compose, no Android),
  * so what a tap or the end of a drag means can be tested on the JVM.
@@ -480,9 +486,10 @@ fun BeadReel(
             val pos = position.value
             val centreAlong = alongAt(pos)
             if (flat) {
-                // Catholic1: a true horizontal thread, with opacity falling
-                // continuously to zero at the two viewport edges.
-                val y = size.height / 2f
+                // Catholic1's compact strand drapes toward the bead in hand.
+                // The primary-axis positions still drive taps and scrubbing.
+                val depth = minOf(10f * dpx, w * 0.03f, size.height * 0.24f)
+                fun yOf(x: Float) = size.height / 2f + strandOffset(x, w, depth)
                 fun xOf(i: Int) = (along[i] - centreAlong) * dpx + half
                 val fadeWidth = minOf(48f * dpx, half).coerceAtLeast(1f)
                 fun edge(x: Float): Float {
@@ -494,18 +501,27 @@ fun BeadReel(
                 if (w > 0f && endX > startX) {
                     val stop = (fadeWidth / w).coerceIn(0f, 0.5f)
                     val thread = palette.hairline
-                    drawLine(brush = Brush.horizontalGradient(
+                    val startY = yOf(startX)
+                    val endY = yOf(endX)
+                    val midX = (startX + endX) / 2f
+                    // Fit the quadratic to the visible span, including when
+                    // the first or last bead ends the cord inside the viewport.
+                    val cord = Path().apply {
+                        moveTo(startX, startY)
+                        quadraticTo(midX, 2f * yOf(midX) - (startY + endY) / 2f, endX, endY)
+                    }
+                    drawPath(cord, brush = Brush.horizontalGradient(
                         0f to thread.copy(alpha = 0f),
                         stop to thread,
                         1f - stop to thread,
                         1f to thread.copy(alpha = 0f),
                         startX = 0f, endX = w
-                    ), start = Offset(startX, y), end = Offset(endX, y),
-                        strokeWidth = 1.5f * dpx)
+                    ), style = Stroke(1.5f * dpx, cap = StrokeCap.Round))
                 }
                 beads.indices.forEach { i ->
                     val x = xOf(i)
                     if (x < -16f * dpx || x > w + 16f * dpx) return@forEach
+                    val y = yOf(x)
                     val centre = Offset(x, y)
                     val emphasis = (1f - abs(i - pos)).coerceIn(0f, 1f)
                     val told = (pos - i).coerceIn(0f, 1f)
@@ -962,15 +978,17 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
         }
     }) {
         val pitch = 24.dp.toPx()
-        val x = size.width / 2f - 3.dp.toPx()
+        val centreX = size.width / 2f - 3.dp.toPx()
         val centre = size.height / 2f
+        val depth = minOf(4.5.dp.toPx(), size.width * 0.11f, size.height * 0.045f)
+        fun xOf(y: Float) = centreX + strandOffset(y, size.height, depth)
         fun y(i: Int) = centre + (i - position) * pitch
         fun opacity(y: Float) = (minOf(y, size.height - y) / 20.dp.toPx()).coerceIn(0f, 1f)
         for (i in 0 until beads.lastIndex) {
             val a = y(i); val b = y(i + 1)
             if (b < 0 || a > size.height) continue
             drawLine(if (i < position) inks.toldThread else inks.thread,
-                Offset(x, a), Offset(x, b), 1.dp.toPx(), StrokeCap.Round)
+                Offset(xOf(a), a), Offset(xOf(b), b), 1.dp.toPx(), StrokeCap.Round)
         }
         beads.indices.forEach { i ->
             val y = y(i)
@@ -983,7 +1001,7 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
             if (tint != null) fill = if (todo && emphasis <= .5f) tint.copy(alpha = 0.42f) else tint
             val pale = todo || (tint != null && isLight(tint))
             val radius = (if (beads[i] == BeadKind.SMALL || beads[i] == BeadKind.KNOT) 5f else 7f).dp.toPx() * (1f + .35f * emphasis)
-            val c = Offset(x, y)
+            val c = Offset(xOf(y), y)
             val a = if (i in style.dimmed) opacity(y) * 0.3f else opacity(y)
             when (beads[i]) {
                 BeadKind.CRUCIFIX -> drawCrucifix(c, radius * 2f, fill, a)

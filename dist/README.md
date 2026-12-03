@@ -2,6 +2,12 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.9
+
+[Descargar Catholic1 2.5.9](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.9/Catholic1-2.5.9.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- El cordón del Rosario, la Divina Misericordia y las demás coronillas cae suavemente hacia la cuenta activa. Con el móvil de lado, la hilera se arquea dentro de su columna.
+
 ## Catholic1 2.5.8
 
 [Descargar Catholic1 2.5.8](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.8/Catholic1-2.5.8.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
