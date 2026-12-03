@@ -613,15 +613,17 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         mixedPlayback = scope.launch(Dispatchers.Main.immediate) {
             try {
                 if (chime) delay(350)
+                var usePiper = true
                 parts.forEachIndexed { index, part ->
                     if (index > 0) delay(900)
-                    val limit = if (part.speaker != null) minOf(maxInput(), 260) else maxInput()
+                    val limit = if (part.speaker != null && usePiper) minOf(maxInput(), PiperTtsService.MAX_TEXT) else maxInput()
                     chunk(part.text, limit).forEachIndexed { i, text ->
                         val id = "g$gen:${part.name}:$i"
                         tracker.register(id, part.text)
                         tracker.onStart(id)
                         publish()
-                        val piperPlayed = part.speaker?.let { playPiper(it, text) } == true
+                        val piperPlayed = part.speaker != null && usePiper && playPiper(part.speaker, text)
+                        if (part.speaker != null && !piperPlayed) usePiper = false
                         if (!piperPlayed && !awaitAndroid(id, text, part.response, android)) {
                             reportPlaybackFailure(id)
                             return@launch

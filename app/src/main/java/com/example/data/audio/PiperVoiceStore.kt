@@ -32,7 +32,7 @@ internal enum class PiperInstallFailure { DOWNLOAD, STORAGE, REMOVE }
 
 /** Downloads are owned by the app so they survive closing the settings sheet and rotation. */
 internal class PiperVoiceStore private constructor(context: Context) {
-    private val root = File(context.noBackupFilesDir, "piper-v1")
+    private val root = File(context.noBackupFilesDir, DIRECTORY)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val _operations = MutableStateFlow<Map<PiperVoicePack, PiperInstallState>>(emptyMap())
     val operations = _operations.asStateFlow()
@@ -42,13 +42,7 @@ internal class PiperVoiceStore private constructor(context: Context) {
 
     fun directory(pack: PiperVoicePack) = File(root, pack.model)
 
-    fun isInstalled(pack: PiperVoicePack): Boolean {
-        val dir = directory(pack)
-        return File(dir, pack.verificationMarker).isFile &&
-            File(dir, "model.onnx").length() > pack.modelBytes &&
-            File(dir, "model.json").length() == pack.configBytes &&
-            File(dir, "tokens.txt").length() > 0
-    }
+    fun isInstalled(pack: PiperVoicePack): Boolean = isInstalled(pack, directory(pack))
 
     fun state(pack: PiperVoicePack): PiperInstallState =
         operations.value[pack] ?: if (isInstalled(pack)) PiperInstallState.Installed else PiperInstallState.Missing
@@ -86,7 +80,7 @@ internal class PiperVoiceStore private constructor(context: Context) {
         if (!begin(pack, PiperInstallState.Removing)) return
         scope.launch {
             perform(pack, PiperInstallFailure.REMOVE) {
-                PiperNarrator.remove(pack) { check(directory(pack).deleteRecursively()) }
+                PiperNarrator.remove { check(directory(pack).deleteRecursively()) }
             }
         }
     }
@@ -161,7 +155,17 @@ internal class PiperVoiceStore private constructor(context: Context) {
     private class VoiceStorageException : IOException()
 
     companion object {
+        private const val DIRECTORY = "piper-v1"
         private var instance: PiperVoiceStore? = null
+
+        // Pure checks used by the service without starting cleanup in its process.
+        fun directory(context: Context, pack: PiperVoicePack) = File(File(context.noBackupFilesDir, DIRECTORY), pack.model)
+
+        fun isInstalled(pack: PiperVoicePack, dir: File): Boolean =
+            File(dir, pack.verificationMarker).isFile &&
+                File(dir, "model.onnx").length() > pack.modelBytes &&
+                File(dir, "model.json").length() == pack.configBytes &&
+                File(dir, "tokens.txt").length() > 0
 
         @Synchronized
         fun get(context: Context) = instance ?: PiperVoiceStore(context.applicationContext).also { instance = it }

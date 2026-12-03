@@ -1,91 +1,87 @@
 package com.example.data.audio
 
+import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
+import android.content.ServiceConnection
 import android.media.AudioAttributes
 import android.media.MediaPlayer
-import com.k2fsa.sherpa.onnx.GenerationConfig
-import com.k2fsa.sherpa.onnx.OfflineTts
-import com.k2fsa.sherpa.onnx.OfflineTtsConfig
-import com.k2fsa.sherpa.onnx.OfflineTtsModelConfig
-import com.k2fsa.sherpa.onnx.OfflineTtsVitsModelConfig
+import android.os.Bundle
+import android.os.Handler
+import android.os.IBinder
+import android.os.Looper
+import android.os.Message
+import android.os.Messenger
+import android.os.ParcelFileDescriptor
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.isActive
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.io.File
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 
-/** Keeps just one native model in memory and never frees it during inference. */
+/** The app process only handles requests and WAV files. Sherpa runs in :piper. */
 internal object PiperNarrator {
-    private val lock = Mutex()
-    private var loadedPack: PiperVoicePack? = null
-    private data class VoiceEngine(val tts: OfflineTts, val definition: PiperModelDefinition)
-    private var engine: VoiceEngine? = null
+    private val requests = Mutex()
 
     suspend fun synthesize(context: Context, speaker: PiperSpeaker, text: String, speed: Float, wav: File) {
-        withContext(Dispatchers.Default) {
-            lock.withLock {
-                val store = PiperVoiceStore.get(context)
-                check(store.isInstalled(speaker.pack))
-                val model = engineFor(store, speaker.pack)
-                val ipa = PiperPhonemes.convert(context, model.definition.voice, text)
-                    .map(model.definition::phonemeCodepoints).toTypedArray()
-                val coroutine = currentCoroutineContext()
-                val config = GenerationConfig(sid = speaker.id, speed = speed, silenceScale = 0.65f, phonemeCodepoints = ipa)
-                val audio = model.tts.generateWithConfigAndCallback("", config) {
-                    if (coroutine.isActive) 1 else 0
+        requests.withLock {
+            withContext(Dispatchers.Main.immediate) {
+                val result = CompletableDeferred<Boolean>()
+                val reply = Messenger(Handler(Looper.getMainLooper()) { message ->
+                    result.complete(message.what == PiperTtsService.READY)
+                    true
+                })
+                val connection = object : ServiceConnection {
+                    override fun onServiceConnected(name: ComponentName, service: IBinder) {
+                        if (result.isCompleted) return
+                        try {
+                            ParcelFileDescriptor.open(
+                                wav, ParcelFileDescriptor.MODE_WRITE_ONLY or ParcelFileDescriptor.MODE_TRUNCATE
+                            ).use { output ->
+                                val request = Message.obtain(null, PiperTtsService.SYNTHESIZE).apply {
+                                    replyTo = reply
+                                    data = Bundle().apply {
+                                        putString("pack", speaker.pack.name)
+                                        putInt("speaker", speaker.id)
+                                        putString("text", text)
+                                        putFloat("speed", speed)
+                                        putParcelable("output", output)
+                                    }
+                                }
+                                Messenger(service).send(request)
+                            }
+                        } catch (_: Exception) {
+                            result.complete(false)
+                        }
+                    }
+
+                    override fun onServiceDisconnected(name: ComponentName) { result.complete(false) }
+                    override fun onBindingDied(name: ComponentName) { result.complete(false) }
+                    override fun onNullBinding(name: ComponentName) { result.complete(false) }
                 }
-                coroutine.ensureActive()
-                check(audio.samples.isNotEmpty() && audio.save(wav.path))
-            }
-        }
-    }
-
-    suspend fun remove(pack: PiperVoicePack, deleteFiles: () -> Unit) = lock.withLock {
-        if (pack == loadedPack) unload()
-        deleteFiles()
-    }
-
-    private fun engineFor(store: PiperVoiceStore, pack: PiperVoicePack): VoiceEngine {
-        if (pack != loadedPack) {
-            unload()
-            val files = store.directory(pack)
-            val definition = PiperModelDefinition.read(pack, File(files, "model.json"))
-            val model = OfflineTts(
-                config = OfflineTtsConfig(
-                    model = OfflineTtsModelConfig(
-                        vits = OfflineTtsVitsModelConfig(
-                            model = File(files, "model.onnx").path,
-                            tokens = File(files, "tokens.txt").path,
-                            noiseScale = definition.noiseScale,
-                            noiseScaleW = definition.noiseScaleW,
-                            lengthScale = definition.lengthScale
-                        ),
-                        numThreads = 2
-                    ),
-                    silenceScale = 0.65f
+                val bound = context.bindService(
+                    Intent(context, PiperTtsService::class.java), connection, Context.BIND_AUTO_CREATE
                 )
-            )
-            if (model.numSpeakers() != pack.speakerNames.size) {
-                model.release()
-                error("Unexpected Piper speaker count")
+                try {
+                    check(bound && withTimeoutOrNull(30_000) { result.await() } == true) {
+                        "Piper service unavailable"
+                    }
+                } finally {
+                    result.cancel()
+                    // Android requires unbinding even when bindService returned false.
+                    runCatching { context.unbindService(connection) }
+                }
             }
-            engine = VoiceEngine(model, definition)
-            loadedPack = pack
         }
-        return checkNotNull(engine)
     }
 
-    private fun unload() {
-        engine?.tts?.release()
-        engine = null
-        loadedPack = null
-    }
+    /** Wait until the current request has finished before changing its installed files. */
+    suspend fun remove(deleteFiles: () -> Unit) = requests.withLock { deleteFiles() }
 }
 
 /** Owned by the existing narration session. All player actions run on the main thread. */

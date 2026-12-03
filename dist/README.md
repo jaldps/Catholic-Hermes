@@ -2,6 +2,13 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.8
+
+[Descargar Catholic1 2.5.8](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.8/Catholic1-2.5.8.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- Corregido el cierre al reproducir las voces Piper. El motor se ejecuta en un proceso de audio separado y, si falla, la lectura usa una voz de Android disponible.
+- La actualización conserva las voces descargadas y sus selecciones.
+
 ## Catholic1 2.5.7
 
 [Descargar Catholic1 2.5.7](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.7/Catholic1-2.5.7.apk). También se instala desde Explorar → Ajustes → Actualizaciones.

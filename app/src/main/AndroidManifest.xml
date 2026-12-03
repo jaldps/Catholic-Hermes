@@ -60,6 +60,11 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
+        <service
+            android:name=".data.audio.PiperTtsService"
+            android:exported="false"
+            android:process=":piper" />
+
         <!-- Result of a self-update session (preview builds only; see AppUpdater). -->
         <receiver
             android:name=".data.update.UpdateInstallReceiver"
