@@ -2,6 +2,16 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.13
+
+[Descargar Catholic1 2.5.13](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.13/Catholic1-2.5.13.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- Vibraciones del Rosario y las coronillas:
+  - en el modo «por número», las cuentas grandes vibran con pulsos largos (tres pulsos largos para el tercer misterio);
+  - la primera cuenta vibra al entrar;
+  - al girar el teléfono o retomar una oración ya empezada, la vibración no se repite.
+- SHA-256 `20675e3e411f8642acd3263361cd54fc3a2bab134aafb3541ff202b7adbe75b8`, 157338869 bytes.
+
 ## Catholic1 2.5.12
 
 [Descargar Catholic1 2.5.12](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.12/Catholic1-2.5.12.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
