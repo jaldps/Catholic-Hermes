@@ -1682,7 +1682,7 @@ private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguag
 // ------------------------------------------------------------------ prayer
 
 /**
- * The promises of the Hour of Mercy (Diary of St Faustina, 1320) and of the chaplet (687), set at the foot of the chaplet's first
+ * The promises of the Hour of Mercy (Diary of St Faustina, 1320) and of the chaplet (687 and 811), set at the foot of the chaplet's first
  * step, before the «Next» hint, so whoever begins it learns them; the words are the Diary's, each source on its own line.
  */
 @Composable
@@ -1691,20 +1691,20 @@ private fun MercyHourPromise(lang: AppLanguage, modifier: Modifier = Modifier) {
     val styles = LocalAppTextStyles.current
     val quote = when (lang) {
         AppLanguage.ES -> "«A las tres de la tarde implora Mi misericordia, especialmente para los pecadores; y aunque sea por un brevísimo momento, sumérgete en Mi Pasión, particularmente en Mi abandono en el momento de la agonía. Esta es la hora de la gran misericordia para todo el mundo. Te permitiré penetrar en Mi tristeza mortal. En esta hora no negaré nada al alma que Me pida por los méritos de Mi Pasión»"
-        AppLanguage.EN -> "“At three o'clock, implore My mercy, especially for sinners; and, if only for a brief moment, immerse yourself in My Passion, particularly in My abandonment at the moment of agony. This is the hour of great mercy for the whole world. I will allow you to enter into My mortal sorrow. In this hour I will refuse nothing to the soul that makes a request of Me in virtue of My Passion”"
+        AppLanguage.EN -> "“At three o’clock, implore My mercy, especially for sinners; and, if only for a brief moment, immerse yourself in My Passion, particularly in My abandonment at the moment of agony. This is the hour of great mercy for the whole world. I will allow you to enter into My mortal sorrow. In this hour I will refuse nothing to the soul that makes a request of Me in virtue of My Passion”"
         AppLanguage.PT -> "«Às três horas da tarde implora a Minha misericórdia, especialmente para os pecadores e, ao menos por um breve momento, aprofunda-te na Minha Paixão, particularmente no Meu desamparo no momento da agonia. Esta é a hora da grande misericórdia para o mundo inteiro. […] Nesta hora nada negarei à alma que Me pedir pelos méritos da Minha Paixão»"
     }
-    val source = lang.pick("Diario de Santa Faustina Kowalska, 1320", "Diary of Saint Faustina, 1320", "Diário de Santa Faustina, 1320")
+    val source = lang.pick("Diario de Santa Faustina, 1320", "Diary of Saint Faustina, 1320", "Diário de Santa Faustina, 1320")
     // The chaplet's own promise, as the app has always quoted it; the gap it left is marked «[…]».
     val chapletQuote = when (lang) {
         AppLanguage.ES -> "«Quienquiera que la rece recibirá gran misericordia a la hora de la muerte […] Defenderé como Mi propia gloria a cada alma que rece esta coronilla»"
         AppLanguage.EN -> "“Whoever will recite it will receive great mercy at the hour of death […] I will defend as My own glory every soul that will say this chaplet”"
         AppLanguage.PT -> "«Quem quer que a recite receberá grande misericórdia na hora da morte […] Defenderei como Minha própria glória cada alma que recitar este terço»"
     }
-    val chapletSource = lang.pick("Diario de Santa Faustina, 687", "Diary of Saint Faustina, 687", "Diário de Santa Faustina, 687")
+    val chapletSource = lang.pick("Diario de Santa Faustina, 687 y 811", "Diary of Saint Faustina, 687 and 811", "Diário de Santa Faustina, 687 e 811")
     AppCard(modifier.fillMaxWidth().testTag("mercy_hour_promise")) {
         Text(
-            lang.pick("La hora de la misericordia · 15:00", "The Hour of Mercy · 3:00 PM", "A Hora da Misericórdia · 15:00"),
+            lang.pick("Promesas de la Divina Misericordia", "Promises of Divine Mercy", "Promessas da Divina Misericórdia"),
             style = styles.footnote.copy(fontWeight = FontWeight.Medium), color = p.textSecondary,
             modifier = Modifier.semantics { heading() }
         )

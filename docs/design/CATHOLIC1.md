@@ -216,7 +216,7 @@ Pista `surface` con sombra P3. El segmento activo es una píldora `brand` con te
 
 - Si las etiquetas caben en partes iguales, los segmentos miden lo mismo.
 - Si una no cabe pero todas caben juntas, cada segmento mide según su etiqueta (sin huecos vacíos al final).
-- Una barra puede dar palabras compactas para cuando las completas no caben (Orar, decisión del dueño, 4-dic: «Oración | Novenas | Mañana | Noche»). Antes se prueba con las palabras completas y 8 dp de relleno lateral (así caben a 390 dp); las compactas son palabras claras, nunca abreviaturas con punto, y si aun así no caben, el relleno baja de 12 a 8 o 4 dp y, por último, las palabras compactas bajan de tamaño lo justo para caber (con 4 o, si hace falta, 2 dp de relleno), nunca por debajo de su tamaño con la letra al 100 %. El nombre accesible de cada segmento sigue siendo el completo.
+- Una barra puede dar palabras compactas para cuando las completas no caben (Orar, decisión del dueño, 4-dic: «Oración | Novenas | Mañana | Noche»). Antes se prueba con las palabras completas y 8 dp de relleno lateral (así caben a 390 dp); las compactas son palabras claras, nunca abreviaturas con punto, y si aun así no caben, el relleno baja de 12 a 8 o 6 dp y, por último, las palabras compactas bajan de tamaño lo justo para caber, nunca por debajo de su tamaño con la letra al 100 % y siempre con 6 dp a cada lado de la palabra; si hace falta, el hueco entre segmentos y el margen de la pista bajan de 4 a 2 dp. El nombre accesible de cada segmento sigue siendo el completo.
 - Si ni así caben (320 dp con letra grande), la pista se desplaza: el borde hacia el que aún se puede desplazar se funde en 28 dp, y el segmento elegido se centra solo. Es la red de seguridad de las demás barras; Orar no se desplaza.
 
 ### 5.6 Hojas y diálogos
@@ -298,7 +298,7 @@ El ritual cuenta como abierto hoy cuando se muestra Orar › Mañana entre las 0
 1. Antetítulo, título y segmentado Oraciones | Novenas | Mañana | Noche (§5.5).
 2. **Oraciones:** dos tarjetas grandes con su imagen, Rosario y Coronilla de la Divina Misericordia (imágenes de contenido); filas «Otras coronillas» y «Ayúdame a orar»; mosaicos de categorías.
 3. **Novenas:** la lista de novenas.
-4. **Mañana (decisión del dueño, 4-dic):** el ritual de la mañana, desplegado de entrada, y la sección «Laudes» con dos filas: «Laudes · selección abreviada» (el lector de la app) y «Laudes de hoy» (oficio completo en iBreviary, en el navegador).
+4. **Mañana (decisión del dueño, 4-dic):** el ritual de la mañana, desplegado de entrada, y la sección «Laudes» con dos filas: «Selección abreviada» (el lector de la app) y «Oficio completo de hoy» (en iBreviary, en el navegador).
 5. **Noche:** las oraciones de la noche, sin cambios.
 
 Los enlaces (Inicio, recordatorios) abren el segmento que toca, también la segunda vez. Mañana y Oraciones recuerdan por separado qué oración tienen abierta.
@@ -326,7 +326,7 @@ Los enlaces (Inicio, recordatorios) abren el segmento que toca, también la segu
 - **Tarjeta de oración:** opaca, en `surface` y en serif `reading`. Las marcas V. y R. van en `accent` y en negrita; la rúbrica, en `footnote`.
 - **Transporte:** Anterior (secundario), «Siguiente» (círculo de 64 dp en `action`) y Escuchar. Es el único oro relleno de la vista.
 - **Selector:** Rosario | Coronilla | Otras ▾, con el estilo de §5.5.
-- **Coronilla de la Divina Misericordia:** sin página aparte de introducción. En el paso 1, al pie de la oración y antes de la pista «Después · …», va la tarjeta «La hora de la misericordia · 15:00» con dos promesas del Diario, cada una en serif `reading` con su fuente debajo en `caption`: la de la hora de la misericordia («Diario de Santa Faustina Kowalska, 1320») y la de la Coronilla («Diario de Santa Faustina, 687», decisión del dueño, 4-dic; el texto es el que la app ya citaba, con el corte marcado «[…]»).
+- **Coronilla de la Divina Misericordia:** sin página aparte de introducción. En el paso 1, al pie de la oración y antes de la pista «Después · …», va la tarjeta «Promesas de la Divina Misericordia» (encabezado) con dos promesas del Diario, cada una en serif `reading` con su fuente debajo en `caption`: la de la hora de la misericordia («Diario de Santa Faustina, 1320») y la de la Coronilla («Diario de Santa Faustina, 687 y 811», decisión del dueño, 4-dic; el texto es el que la app ya citaba, con el corte marcado «[…]»; la segunda frase es del 811).
 
 **Lectores** (Biblia, Misa, oración, día de novena, Catecismo)
 - Banner detalle y título `title1`.

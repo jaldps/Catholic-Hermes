@@ -1126,36 +1126,47 @@ object LumenKit : AppKit {
             }
             fun widthsOf(labels: List<String>, pad: Float, scale: Float = 1f) =
                 textWidthsOf(labels).map { (it * scale + 2 * pad).coerceAtLeast(48f) }
-            val track = maxWidth.value - 8f - (options.size - 1) * 4f
+            fun trackOf(gap: Float, edge: Float) = maxWidth.value - 2 * edge - (options.size - 1) * gap
+            val track = trackOf(4f, 4f)
             fun fits(w: List<Float>) = w.sum() <= track
             // Full words first, with a little less padding if that is all they need; where they still
             // cannot share the track (320 dp at 130 % text), the compact words, and only then less
             // padding around them. Last, the compact words step down in size, never below the
-            // labels' size at 100 % text; a track that still cannot fit them scrolls.
+            // labels' size at 100 % text, keeping 6 dp beside each word (the gaps and the track's
+            // edge narrow to 2 dp if that is what it takes); a track that still cannot fit scrolls.
             val compact = compactOptions.size == options.size
             val fullWidths = widthsOf(options, 12f)
             // The app's own text size and the system's together: never smaller than at 100 %.
             val floor = 1f / (com.example.ui.theme.LocalAppFontScale.current * density.fontScale).coerceAtLeast(1f)
-            fun shrinkAt(pad: Float): Float? = if (!compact) null else {
+            fun shrinkIn(room: Float): Float? = if (!compact) null else {
                 val text = textWidthsOf(compactOptions).sum() + options.size * 1f
-                (((track - options.size * 2 * pad) / text).coerceAtMost(1f)).takeIf { it >= floor }
+                (((room - options.size * 2 * 6f) / text).coerceAtMost(1f)).takeIf { it >= floor }
             }
-            val (labels, hPad, labelScale) = when {
-                fits(fullWidths) || !compact -> Triple(options, 12f, 1f)
-                fits(widthsOf(options, 8f)) -> Triple(options, 8f, 1f)
-                fits(widthsOf(compactOptions, 12f)) -> Triple(compactOptions, 12f, 1f)
-                fits(widthsOf(compactOptions, 8f)) -> Triple(compactOptions, 8f, 1f)
-                fits(widthsOf(compactOptions, 4f)) -> Triple(compactOptions, 4f, 1f)
-                shrinkAt(4f) != null -> Triple(compactOptions, 4f, shrinkAt(4f)!!)
-                shrinkAt(2f) != null -> Triple(compactOptions, 2f, shrinkAt(2f)!!)
-                else -> Triple(compactOptions, 12f, 1f)
+            val shrinkNormal = shrinkIn(track)
+            val shrinkTight = shrinkIn(trackOf(2f, 2f))
+            // Labels, padding beside each word, word scale, and the gap between segments (also the track's edge).
+            data class Fit(val labels: List<String>, val pad: Float, val scale: Float = 1f, val gap: Float = 4f)
+            val fit = when {
+                fits(fullWidths) || !compact -> Fit(options, 12f)
+                fits(widthsOf(options, 8f)) -> Fit(options, 8f)
+                fits(widthsOf(compactOptions, 12f)) -> Fit(compactOptions, 12f)
+                fits(widthsOf(compactOptions, 8f)) -> Fit(compactOptions, 8f)
+                fits(widthsOf(compactOptions, 6f)) -> Fit(compactOptions, 6f)
+                shrinkNormal != null -> Fit(compactOptions, 6f, shrinkNormal)
+                shrinkTight != null -> Fit(compactOptions, 6f, shrinkTight, gap = 2f)
+                else -> Fit(compactOptions, 12f)
             }
+            val labels = fit.labels
+            val hPad = fit.pad
+            val labelScale = fit.scale
+            val gapDp = fit.gap
+            val usable = trackOf(gapDp, gapDp)
             val widths = if (labels === options && hPad == 12f) fullWidths else widthsOf(labels, hPad, labelScale)
-            val slotWidth = track / options.size
+            val slotWidth = usable / options.size
             val uneven = widths.any { it > slotWidth }
             // Labels too wide for equal slots but that fit together share the track in proportion to
             // their width (four segments on a phone); only a track that cannot fit them scrolls.
-            val proportional = uneven && fits(widths)
+            val proportional = uneven && widths.sum() <= usable
             val scrolling = uneven && !proportional
             val initialOffset = if (scrolling) ((widths.take(selectedIndex.coerceAtLeast(0)).sum() + selectedIndex * 4f) * density.density).toInt() else 0
             val scrollState = rememberScrollState(initial = initialOffset)
@@ -1180,8 +1191,8 @@ object LumenKit : AppKit {
                 if (!scrolling && !design.isSanctuary) {
                     val weights = if (proportional) widths else List(options.size) { 1f }
                     Box(
-                        Modifier.matchParentSize().padding(4.dp).layout { measurable, constraints ->
-                            val gap = 4.dp.toPx()
+                        Modifier.matchParentSize().padding(gapDp.dp).layout { measurable, constraints ->
+                            val gap = gapDp.dp.toPx()
                             val free = constraints.maxWidth - gap * (options.size - 1)
                             val slots = weights.map { free * it / weights.sum() }
                             val starts = slots.runningFold(0f) { x, w -> x + w + gap }
@@ -1201,8 +1212,8 @@ object LumenKit : AppKit {
                 Row(
                     Modifier.fillMaxWidth().height(IntrinsicSize.Min)
                         .then(if (scrolling) Modifier.segmentScrollFades(scrollState)
-                            .horizontalScroll(scrollState) else Modifier).padding(4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                            .horizontalScroll(scrollState) else Modifier).padding(gapDp.dp),
+                    horizontalArrangement = Arrangement.spacedBy(gapDp.dp)
                 ) {
                     labels.forEachIndexed { index, label ->
                         val active = index == selectedIndex

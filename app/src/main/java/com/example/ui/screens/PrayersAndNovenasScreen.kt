@@ -924,15 +924,15 @@ private fun MorningPrayersPage(
             PrayerSectionHeader(currentLanguage.pick("Laudes", "Lauds", "Laudes"))
             com.example.ui.design.AppListGroup {
                 if (laudes != null) com.example.ui.design.AppListRow(
-                    currentLanguage.pick("Laudes · selección abreviada", "Lauds · abridged selection", "Laudes · seleção abreviada"),
+                    currentLanguage.pick("Selección abreviada", "Abridged selection", "Seleção abreviada"),
                     subtitle = currentLanguage.pick("Para rezar al amanecer", "To pray at daybreak", "Para rezar ao amanhecer"),
                     leadingIcon = Icons.Outlined.WbSunny,
                     onClick = onOpenLaudes,
                     modifier = Modifier.testTag("morning_segment_laudes")
                 )
                 com.example.ui.design.AppListRow(
-                    currentLanguage.pick("Laudes de hoy", "Today’s Lauds", "Laudes de hoje"),
-                    subtitle = currentLanguage.pick("Oficio completo en iBreviary", "The full office on iBreviary", "Ofício completo no iBreviary"),
+                    currentLanguage.pick("Oficio completo de hoy", "Today’s full office", "Ofício completo de hoje"),
+                    subtitle = currentLanguage.pick("En iBreviary, en el navegador", "On iBreviary, in the browser", "No iBreviary, no navegador"),
                     leadingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
                     showsNavigationAffordance = false,
                     onClick = { browserFailed = runCatching { uriHandler.openUri(laudsUrl(currentLanguage, today)) }.isFailure },
