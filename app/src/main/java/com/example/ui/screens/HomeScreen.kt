@@ -52,7 +52,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -90,7 +89,6 @@ import com.example.data.verse.DailyVerseRotation
 import com.example.ui.components.ContentLoadNotice
 import com.example.ui.components.TextFormat
 import com.example.ui.design.AppCard
-import com.example.ui.design.AppCategoryTile
 import com.example.ui.design.AppChevron
 import com.example.ui.design.AppDivider
 import com.example.ui.AppDestination
@@ -99,7 +97,6 @@ import com.example.ui.design.AppIconSlot
 import com.example.ui.design.AppIcons
 import com.example.ui.design.AppGlassIconButton
 import com.example.ui.design.AppGlassSurface
-import com.example.ui.design.AppGrid
 import com.example.ui.design.AppHeroHeader
 import com.example.ui.design.AppHeroImage
 import com.example.ui.design.AppListGroup
@@ -146,17 +143,18 @@ fun HomeScreen(
     onNavigateToMissal: () -> Unit = onNavigateToBible,
     onNavigateToRosary: () -> Unit,
     onNavigateToPrayers: () -> Unit,
-    onNavigateToLaudes: () -> Unit = onNavigateToPrayers,
+    /** Opens the season's Marian prayer (Angelus, or Regina Caeli in Eastertide) in the prayer reader. */
     onNavigateToAngelus: () -> Unit = onNavigateToPrayers,
+    /** Opens Orar › Mañana on the morning ritual. */
     onNavigateToMorningPrayers: () -> Unit = {},
     onNavigateToChaplet: () -> Unit = {},
     /** Resumes the chaplet of «Otras coronillas» that was in progress. */
     onNavigateToOtherChaplet: () -> Unit = {},
+    /** Opens Orar › Noche on the traditional night ritual. */
     onNavigateToNightPrayers: () -> Unit = {},
     onNavigateToDoctrine: () -> Unit,
     onNavigateToSpiritualLife: () -> Unit,
     onNavigateToQuiz: () -> Unit = onNavigateToSpiritualLife,
-    onNavigateToCatechism: () -> Unit = {},
     onNavigateToPilgrimage: () -> Unit = {},
     onNavigateToHabits: () -> Unit = {},
     onOpenTemptations: () -> Unit = onNavigateToHabits,
@@ -165,10 +163,6 @@ fun HomeScreen(
     /** Supplied with the same date as [verseOfTheDay] by MainApp. */
     dailyVerseCanonicalReference: String? = null,
     onNavigateToMore: () -> Unit = {},
-    /** Quick access: open the Saints catalogue, not the Explore hub. */
-    onOpenSaints: () -> Unit = onNavigateToMore,
-    /** Quick access: open Confession itself, not the inner-life hub. */
-    onOpenConfession: () -> Unit = onNavigateToSpiritualLife,
     onOpenAppearance: () -> Unit = {},
     onOpenFontPicker: () -> Unit = {},
     // Pregunta del día data + entry point: "Leer respuesta" opens the Questions
@@ -269,46 +263,31 @@ fun HomeScreen(
         dailyVerseTarget?.let { onOpenDailyVerse(it.bookId, it.chapter, it.verseStart ?: 1) }
     }
 
-    // Time-based daily prayer: the hour decides which prayer is "now" and which
-    // is next. 5am is Morning Prayers (before the 6am Laudes); the small hours
-    // stay on the traditional night prayers.
-    val prayerHour = now.hour
-    val currentPrayerSlot = dailyPrayerSlotForHour(prayerHour)
-    val nextPrayerSlot = nextDailyPrayerSlot(currentPrayerSlot)
+    // «Oración del momento»: the hour (and whether the morning ritual was opened today) decides which
+    // prayer is now and which is next; the lifecycle clock recomputes it each minute.
+    val ritualVersion by MorningRitualLog.version
+    val todayDate = now.toLocalDate()
+    val morningRitualOpened = remember(todayDate, ritualVersion) { MorningRitualLog.openedOn(context, todayDate) }
+    val prayerMoment = homePrayerMoment(now.hour, morningRitualOpened)
+    val prayerDate = remember(todayDate) { com.example.data.liturgy.CalendarDate(now.year, now.monthValue, now.dayOfMonth) }
 
     @Composable
-    fun DailyPrayerRow(slot: DailyPrayerSlot, caption: String) {
-        val title = when (slot) {
-            DailyPrayerSlot.MORNING_PRAYERS ->
-                strings("Oraciones de la mañana", "Morning Prayers", "Orações da manhã")
-            DailyPrayerSlot.LAUDES ->
-                strings("Oración de la mañana · selección", "Morning prayer · selection", "Oração da manhã · seleção")
-            DailyPrayerSlot.ANGELUS, DailyPrayerSlot.ANGELUS_EVENING ->
-                com.example.data.liturgy.SeasonalMarianPrayer.forDate(
-                    com.example.data.liturgy.CalendarDate(now.year, now.monthValue, now.dayOfMonth)
-                ).title.get(currentLanguage)
-            DailyPrayerSlot.CORONILLA ->
-                strings("Coronilla de la Misericordia", "Divine Mercy Chaplet", "Coroa da Misericórdia")
-            DailyPrayerSlot.NIGHT_PRAYERS ->
-                strings("Oraciones de la noche", "Night prayers", "Orações da noite")
+    fun DailyPrayerRow(slot: HomePrayerSlot, caption: String, testTag: String) {
+        val icon = when (slot) {
+            HomePrayerSlot.MORNING_RITUAL -> Icons.Outlined.LightMode
+            HomePrayerSlot.ANGELUS_MORNING, HomePrayerSlot.ANGELUS_NOON, HomePrayerSlot.ANGELUS_EVENING -> DevotionalGlyphs.sunriseOutlined
+            HomePrayerSlot.CHAPLET -> DevotionalGlyphs.rosaryOutlined
+            HomePrayerSlot.NIGHT_RITUAL -> Icons.Outlined.NightsStay
         }
-        val (icon, onClick, clockHour, testTag) = when (slot) {
-            DailyPrayerSlot.MORNING_PRAYERS ->
-                Quad(Icons.Outlined.LightMode, onNavigateToMorningPrayers, 5, "home_morning_prayers_tile")
-            DailyPrayerSlot.LAUDES ->
-                Quad(Icons.Outlined.LightMode, onNavigateToLaudes, 6, "home_laudes_tile")
-            DailyPrayerSlot.ANGELUS ->
-                Quad(DevotionalGlyphs.sunriseOutlined, onNavigateToAngelus, 12, "home_angelus_tile")
-            DailyPrayerSlot.CORONILLA ->
-                Quad(DevotionalGlyphs.rosaryOutlined, onNavigateToChaplet, 15, "home_chaplet_tile")
-            DailyPrayerSlot.ANGELUS_EVENING ->
-                Quad(DevotionalGlyphs.sunriseOutlined, onNavigateToAngelus, 18, "home_angelus_tile")
-            DailyPrayerSlot.NIGHT_PRAYERS ->
-                Quad(Icons.Outlined.NightsStay, onNavigateToNightPrayers, 20, "home_night_prayers_tile")
+        val onClick = when (slot) {
+            HomePrayerSlot.MORNING_RITUAL -> onNavigateToMorningPrayers
+            HomePrayerSlot.ANGELUS_MORNING, HomePrayerSlot.ANGELUS_NOON, HomePrayerSlot.ANGELUS_EVENING -> onNavigateToAngelus
+            HomePrayerSlot.CHAPLET -> onNavigateToChaplet
+            HomePrayerSlot.NIGHT_RITUAL -> onNavigateToNightPrayers
         }
         AppListRow(
-            title = title,
-            subtitle = "$caption · ${TextFormat.clock(clockHour, 0, currentLanguage)}",
+            title = homePrayerTitle(slot, prayerDate, currentLanguage),
+            subtitle = "$caption · ${TextFormat.clock(slot.clockHour, 0, currentLanguage)}",
             leadingIcon = icon,
             onClick = onClick,
             modifier = Modifier.testTag(testTag)
@@ -378,25 +357,12 @@ fun HomeScreen(
             Spacer(Modifier.height(ClusterGap))
         }
 
-        item(key = "home_quick_access") {
-            data class Quick(val label: String, val icon: ImageVector, val onClick: () -> Unit, val tag: String)
-            val quick = listOf(
-                Quick(strings("Catecismo", "Catechism", "Catecismo"), AppIcons.pair(AppIconSlot.CATECHISM).first, onNavigateToCatechism, "home_quick_catechism"),
-                Quick(strings("Santos", "Saints", "Santos"), AppIcons.pair(AppIconSlot.SAINTS).first, onOpenSaints, "home_quick_saints"),
-                Quick(strings("Novenas", "Novenas", "Novenas"), AppIcons.pair(AppIconSlot.ROSARY).first, onNavigateToPrayers, "home_quick_novenas"),
-                Quick(strings("Confesión", "Confession", "Confissão"), AppIcons.pair(AppIconSlot.CONFESSION).first, onOpenConfession, "home_quick_confession")
-            )
-            AppGrid(quick, columns = 4, spacing = 12.dp) { item, m ->
-                if (item.tag == "home_quick_catechism") {
-                    Box(m.testTag("home_gate_catechism")) {
-                        AppCategoryTile(
-                            label = item.label, icon = item.icon, onClick = item.onClick,
-                            modifier = Modifier.fillMaxSize(), tag = item.tag
-                        )
-                    }
-                } else {
-                    AppCategoryTile(label = item.label, icon = item.icon, onClick = item.onClick, modifier = m, tag = item.tag)
-                }
+        // Owner, 4-dic: the prayer of the hour takes the place of the four shortcuts, right after «Mis prácticas».
+        item(key = "prayer_of_the_moment") {
+            AppSectionHeader(title = strings("Oración del momento", "Pray now", "Oração do momento"), modifier = Modifier.testTag("home_prayer_moment_heading"))
+            AppListGroup {
+                DailyPrayerRow(prayerMoment.now, strings("Ahora", "Now", "Agora"), prayerMoment.now.testTag)
+                DailyPrayerRow(prayerMoment.next, strings("Después", "Next", "Depois"), prayerMoment.nextTag)
             }
             Spacer(Modifier.height(ClusterGap))
         }
@@ -449,15 +415,6 @@ fun HomeScreen(
                     leadingIcon = AppIcons.pair(AppIconSlot.MASS).first,
                     onClick = onNavigateToMissal
                 )
-            }
-            Spacer(Modifier.height(ClusterGap))
-        }
-
-        item(key = "prayer_of_the_moment") {
-            AppSectionHeader(title = strings("Oración del momento", "Pray now", "Oração do momento"), modifier = Modifier.testTag("home_prayer_moment_heading"))
-            AppListGroup {
-                DailyPrayerRow(currentPrayerSlot, strings("Ahora", "Now", "Agora"))
-                DailyPrayerRow(nextPrayerSlot, strings("Después", "Next", "Depois"))
             }
             Spacer(Modifier.height(ClusterGap))
         }
@@ -1097,49 +1054,3 @@ private fun stripInlineFeastDate(name: String, feastDate: String): String {
     }
     return trimmed
 }
-
-// ================================================================ prayers
-
-/** Time-based daily-prayer slot: which prayer the hour calls for. */
-private enum class DailyPrayerSlot {
-    MORNING_PRAYERS,
-    LAUDES,
-    ANGELUS,
-    CORONILLA,
-    ANGELUS_EVENING,
-    NIGHT_PRAYERS
-}
-
-/** The schedule's next prayer after [slot]; the cycle wraps from night back to morning. */
-private fun nextDailyPrayerSlot(slot: DailyPrayerSlot): DailyPrayerSlot = when (slot) {
-    DailyPrayerSlot.MORNING_PRAYERS -> DailyPrayerSlot.LAUDES
-    DailyPrayerSlot.LAUDES -> DailyPrayerSlot.ANGELUS
-    DailyPrayerSlot.ANGELUS -> DailyPrayerSlot.CORONILLA
-    DailyPrayerSlot.CORONILLA -> DailyPrayerSlot.ANGELUS_EVENING
-    DailyPrayerSlot.ANGELUS_EVENING -> DailyPrayerSlot.NIGHT_PRAYERS
-    DailyPrayerSlot.NIGHT_PRAYERS -> DailyPrayerSlot.MORNING_PRAYERS
-}
-
-/**
- * The slot for [hour]: `morning -> Morning Prayers` (5am, before the 6am
- * Laudes), 06:00 Laudes, 12:00 Angelus, 15:00 Coronilla, 18:00 Angelus,
- * 20:00+ traditional night prayers. The small hours (0–4) stay on the
- * night prayers.
- */
-private fun dailyPrayerSlotForHour(hour: Int): DailyPrayerSlot = when (hour) {
-    in 0..4 -> DailyPrayerSlot.NIGHT_PRAYERS
-    5 -> DailyPrayerSlot.MORNING_PRAYERS
-    in 6..11 -> DailyPrayerSlot.LAUDES
-    in 12..14 -> DailyPrayerSlot.ANGELUS
-    in 15..17 -> DailyPrayerSlot.CORONILLA
-    in 18..19 -> DailyPrayerSlot.ANGELUS_EVENING
-    else -> DailyPrayerSlot.NIGHT_PRAYERS
-}
-
-/** One daily-prayer row payload: icon, tap, clock hour and test tag. */
-private data class Quad(
-    val icon: ImageVector,
-    val onClick: () -> Unit,
-    val clockHour: Int,
-    val testTag: String
-)

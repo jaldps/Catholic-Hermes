@@ -103,15 +103,20 @@ class PrayersScreenshotTest {
     }
 
     private val segNovenas get() = when (language) { AppLanguage.EN -> "Novenas"; else -> "Novenas" }
+    private val segMorning get() = when (language) { AppLanguage.ES -> "Mañana"; AppLanguage.EN -> "Morning"; AppLanguage.PT -> "Manhã" }
     private val segNight get() = when (language) { AppLanguage.ES -> "Noche"; AppLanguage.EN -> "Night"; AppLanguage.PT -> "Noite" }
 
     /** State name → how to get there from the Prayers tab. */
     private val scenarios: List<Pair<String, () -> Unit>> = listOf(
         "prayers" to {},
+        "morning" to { tapText(segMorning) },
         "morning_ritual" to {
-            scrollTo("morning_ritual")
-            tap("morning_ritual")
+            tapText(segMorning)
             scrollTo("morning_ritual_9")
+        },
+        "morning_laudes" to {
+            tapText(segMorning)
+            scrollTo("morning_segment_laudes_ibreviary")
         },
         "prayers_scrolled" to { scrollTo("prayer_devotion_angelus") },
         "prayer_detail" to { scrollTo("prayer_row_hail_mary"); tap("prayer_row_hail_mary") },
@@ -125,6 +130,11 @@ class PrayersScreenshotTest {
         "category" to { tap("prayer_category_tile_all") },
         "how_to_pray" to { scrollTo("how_to_pray_toggle"); tap("how_to_pray_toggle") },
         "chaplet" to { scrollTo("open_chaplet_row"); tap("open_chaplet_row") },
+        "mercy_promise" to {
+            scrollTo("open_chaplet_row"); tap("open_chaplet_row")
+            compose.onNodeWithTag("prayer_content_scroll").performScrollToNode(hasTestTag("mercy_hour_promise_source"))
+            compose.waitForIdle()
+        },
         "novenas" to { tapText(segNovenas) },
         "novena_detail" to {
             tapText(segNovenas)

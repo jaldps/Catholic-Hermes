@@ -43,6 +43,9 @@ private enum class PrayerHour(val slug: String, val brazilSlug: String, val titl
     fun url(language: AppLanguage, date: LocalDate) = "https://www.ibreviary.com/m2/breviario.php?lang=${language.code}&s=$slug&date=$date"
 }
 
+/** Today's Lauds on iBreviary, the same link as the Liturgy of the Hours sheet. */
+internal fun laudsUrl(language: AppLanguage, date: LocalDate): String = PrayerHour.LAUDS.url(language, date)
+
 private enum class PrayerSituation(val title: LocalizedText, val subtitle: LocalizedText, val prayerId: String? = null) {
     SHORT(
         LocalizedText("Tengo cinco minutos", "I have five minutes", "Tenho cinco minutos"),

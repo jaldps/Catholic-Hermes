@@ -1122,7 +1122,11 @@ object LumenKit : AppKit {
                 (measure.measure(AnnotatedString(label), styles.subhead.copy(fontWeight = FontWeight.SemiBold), maxLines = 1).size.width / density.density + 24f).coerceAtLeast(48f)
             }
             val slotWidth = (maxWidth.value - 8f - (options.size - 1) * 4f) / options.size
-            val scrolling = widths.any { it > slotWidth }
+            val uneven = widths.any { it > slotWidth }
+            // Labels too wide for equal slots but that fit together share the track in proportion to
+            // their width (four segments on a phone); only a track that cannot fit them scrolls.
+            val proportional = uneven && widths.sum() + 8f + (options.size - 1) * 4f <= maxWidth.value
+            val scrolling = uneven && !proportional
             val initialOffset = if (scrolling) ((widths.take(selectedIndex.coerceAtLeast(0)).sum() + selectedIndex * 4f) * density.density).toInt() else 0
             val scrollState = rememberScrollState(initial = initialOffset)
             val still = design.reduceMotion || androidx.compose.ui.platform.LocalInspectionMode.current
@@ -1135,7 +1139,7 @@ object LumenKit : AppKit {
             Box(Modifier.fillMaxWidth().lumenGlass(shape, lifted = false).clip(shape)) {
                 // One thumb slides between equal slots; a scrolling track
                 // (labels wider than their slot) lights the selected item instead.
-                if (!scrolling && !design.isSanctuary) {
+                if (!uneven && !design.isSanctuary) {
                     Box(
                         Modifier.matchParentSize().padding(4.dp).layout { measurable, constraints ->
                             val gap = 4.dp.roundToPx()
@@ -1158,10 +1162,10 @@ object LumenKit : AppKit {
                         val ink by animateColorAsState(if (active) onThumb else if (design.isCatholic1) p.textPrimary else p.textSecondary,
                             tween(design.motion.fastMillis), label = "segmentInk")
                         Box(
-                            (if (scrolling) Modifier.widthIn(min = 48.dp) else Modifier.weight(1f)).heightIn(min = 48.dp)
+                            (if (scrolling) Modifier.widthIn(min = 48.dp) else Modifier.weight(if (proportional) widths[index] else 1f)).heightIn(min = 48.dp)
                                 .then(
                                     if (active && design.isSanctuary) Modifier.clip(shape).background(p.action)
-                                    else if (active && scrolling) Modifier.liquidPane(shape, thumb)
+                                    else if (active && uneven) Modifier.liquidPane(shape, thumb)
                                     else Modifier
                                 )
                                 .clip(shape)

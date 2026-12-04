@@ -340,7 +340,6 @@ fun MainApp(
     var prayersBeforeBookmarks by rememberSaveable { mutableStateOf<Bundle?>(null) }
     var prayersInitialTab by rememberSaveable { mutableIntStateOf(0) }
     var prayersInitialNightTab by rememberSaveable { mutableIntStateOf(0) }
-    var prayersInitialOpenChaplet by rememberSaveable { mutableStateOf(false) }
     // Deep link from Home's "Pregunta del día": the 0-based index of the
     // question whose answer opens directly (DoctrineAndHistoryScreen
     // initialQuestionIndex). Cleared on the next direct nav.
@@ -358,10 +357,30 @@ fun MainApp(
     // Home's "Santuarios" tile opens Calendar & Shrines on its shrines tab
     // (PilgrimageAndHabitsScreen initialTab); every other entry opens the calendar.
     var pilgrimageInitialTab by rememberSaveable { mutableIntStateOf(0) }
-    val onOpenPrayer: (prayerId: String) -> Unit = { prayerId ->
+    fun prayersStateKey() =
+        "${AppDestination.PRAYERS.name}:$prayersInitialTab:$prayersInitialPrayerId:$prayersInitialNightTab:$prayersInitialNovenaId:$prayersInitialNovenaDay"
+    /**
+     * A link into Orar (a prayer, the Morning segment or a night office) arrives on a fresh page: the state
+     * saved by an earlier visit to the same link (a prayer already consumed, a night office closed) must not
+     * turn the second tap into the list.
+     */
+    fun openPrayersLink(segment: Int, prayerId: String? = null, nightOffice: Int = 0) {
         prayersInitialPrayerId = prayerId
-        prayersInitialTab = 0
+        prayersInitialTab = segment
+        prayersInitialNightTab = nightOffice
+        if (current != AppDestination.PRAYERS) {
+            clearSearchLinks()
+            screenStateHolder.removeState(prayersStateKey())
+        }
         go(AppDestination.PRAYERS)
+    }
+    val onOpenPrayer: (prayerId: String) -> Unit = { prayerId ->
+        openPrayersLink(com.example.ui.screens.PrayersSegment.PRAYERS, prayerId = prayerId)
+    }
+    val openMorningPrayers: () -> Unit = { openPrayersLink(com.example.ui.screens.PrayersSegment.MORNING) }
+    /** Orar › Noche on [office] (0 Compline, 1 Examen, 2 the traditional night ritual). */
+    val openNightPrayers: (office: Int) -> Unit = { office ->
+        openPrayersLink(com.example.ui.screens.PrayersSegment.NIGHT, nightOffice = office)
     }
     // Global search. It opens with an empty field every time (a new entry id drops the saved state of the last
     // visit); coming back from a result keeps the query. Results open the app's own screens; a screen that is
@@ -391,14 +410,12 @@ fun MainApp(
                 pushOnSearch(AppDestination.PRAYERS)
                 prayersInitialTab = 0
                 prayersInitialNightTab = 0
-                prayersInitialOpenChaplet = false
                 prayersInitialPrayerId = reference.prayerId
             }
             is ReadingReference.Novena -> {
                 pushOnSearch(AppDestination.PRAYERS)
                 prayersInitialTab = 1
                 prayersInitialNightTab = 0
-                prayersInitialOpenChaplet = false
                 prayersInitialPrayerId = null
                 prayersInitialNovenaId = reference.novenaId
                 prayersInitialNovenaDay = reference.day
@@ -418,7 +435,7 @@ fun MainApp(
                 pushOnSearch(destination)
             }
             AppDestination.PRAYERS -> {
-                prayersInitialPrayerId = null; prayersInitialTab = 0; prayersInitialNightTab = 0; prayersInitialOpenChaplet = false
+                prayersInitialPrayerId = null; prayersInitialTab = 0; prayersInitialNightTab = 0
                 pushOnSearch(destination)
             }
             else -> {
@@ -441,7 +458,7 @@ fun MainApp(
                 go(AppDestination.BIBLE)
             }
             AppDestination.PRAYERS -> {
-                prayersInitialPrayerId = null; prayersInitialTab = 0; prayersInitialNightTab = 0; prayersInitialOpenChaplet = false
+                prayersInitialPrayerId = null; prayersInitialTab = 0; prayersInitialNightTab = 0
                 go(AppDestination.PRAYERS)
             }
             else -> openSection(destination)
@@ -450,12 +467,12 @@ fun MainApp(
     fun openFromSearch(target: SearchTarget) {
         when (target) {
             is SearchTarget.Prayer -> {
-                prayersInitialTab = 0; prayersInitialNightTab = 0; prayersInitialOpenChaplet = false
+                prayersInitialTab = 0; prayersInitialNightTab = 0
                 pushOnSearch(AppDestination.PRAYERS)
                 prayersInitialPrayerId = target.id
             }
             is SearchTarget.Novena -> {
-                prayersInitialPrayerId = null; prayersInitialTab = 1; prayersInitialNightTab = 0; prayersInitialOpenChaplet = false
+                prayersInitialPrayerId = null; prayersInitialTab = 1; prayersInitialNightTab = 0
                 pushOnSearch(AppDestination.PRAYERS)
                 prayersInitialNovenaId = target.id
             }
@@ -560,7 +577,6 @@ fun MainApp(
                     prayersInitialNovenaDay = entry.getInt("day").takeIf { it > 0 }
                     prayersInitialTab = entry.getInt("tab")
                     prayersInitialNightTab = entry.getInt("night")
-                    prayersInitialOpenChaplet = entry.getBoolean("chaplet")
                 }
                 prayersBeforeBookmarks = null
             }
@@ -586,7 +602,6 @@ fun MainApp(
                     putInt("day", prayersInitialNovenaDay ?: 0)
                     putInt("tab", prayersInitialTab)
                     putInt("night", prayersInitialNightTab)
-                    putBoolean("chaplet", prayersInitialOpenChaplet)
                 }
             }
             go(AppDestination.BOOKMARKS)
@@ -628,7 +643,7 @@ fun MainApp(
                 bibleInitialBook = null; bibleInitialChapter = null; bibleInitialVerse = null; bibleInitialTab = 0
             }
             if (dest == AppDestination.PRAYERS) {
-                prayersInitialPrayerId = null; prayersInitialTab = 0; prayersInitialNightTab = 0; prayersInitialOpenChaplet = false
+                prayersInitialPrayerId = null; prayersInitialTab = 0; prayersInitialNightTab = 0
             }
             if (dest == AppDestination.MY_PATH) {
                 // Tapping the tab again from inside a section returns to the hub.
@@ -715,7 +730,7 @@ fun MainApp(
               }
               screenStateHolder.SaveableStateProvider(bookmarkState ?: when (target) {
                   AppDestination.BIBLE -> "${target.name}:$bibleInitialTab:$bibleInitialBook:$bibleInitialChapter:$bibleInitialVerse:$bibleInitialLesson"
-                  AppDestination.PRAYERS -> "${target.name}:$prayersInitialTab:$prayersInitialPrayerId:$prayersInitialNightTab:$prayersInitialOpenChaplet:$prayersInitialNovenaId:$prayersInitialNovenaDay"
+                  AppDestination.PRAYERS -> prayersStateKey()
                   AppDestination.SEARCH -> "${target.name}:$searchEntryId"
                   AppDestination.SAINTS -> "${target.name}:$saintsInitialKey"
                   AppDestination.STUDY_MARY_JESUS, AppDestination.STUDY_ORDERS -> "${target.name}:$studyInitialEntry"
@@ -768,8 +783,6 @@ fun MainApp(
                         onOpenAppearance = { showCustomizerModal = true },
                         onOpenFontPicker = { showFontPicker = true },
                         onNavigateToMore = { go(AppDestination.MORE) },
-                        onOpenSaints = { go(AppDestination.SAINTS) },
-                        onOpenConfession = { go(AppDestination.CONFESSION) },
                         onOpenBeginner = { go(AppDestination.BEGINNER) },
                         onOpenSuggestion = { openSuggestion(it) },
                         onNavigateToHabits = { openHabits() },
@@ -793,27 +806,16 @@ fun MainApp(
                             bibleInitialTab = 1
                             go(AppDestination.BIBLE)
                         },
-                        onNavigateToCatechism = {
-                            catechismInitialParagraph = null
-                            go(AppDestination.CATECHISM)
-                        },
                         onOpenCatechismParagraph = onOpenCatechism,
                         onNavigateToRosary = { openRosary(0) },
                         onNavigateToPrayers = { go(AppDestination.PRAYERS) },
-                        onNavigateToLaudes = { onOpenPrayer("laudes") },
                         onNavigateToAngelus = { onOpenPrayer(SeasonalMarianPrayer.forDate(today).id) },
-                        onNavigateToMorningPrayers = { onOpenPrayer("morning_offering") },
+                        onNavigateToMorningPrayers = openMorningPrayers,
                         onNavigateToChaplet = {
                             openRosary(1)
                         },
                         onNavigateToOtherChaplet = { openRosary(2) },
-                        onNavigateToNightPrayers = {
-                            prayersInitialPrayerId = null
-                            prayersInitialTab = 2
-                            prayersInitialNightTab = 2
-                            prayersInitialOpenChaplet = false
-                            go(AppDestination.PRAYERS)
-                        },
+                        onNavigateToNightPrayers = { openNightPrayers(2) },
                         onNavigateToPilgrimage = {
                             pilgrimageInitialTab = 0
                             go(AppDestination.PILGRIMAGE_HABITS)
@@ -857,7 +859,7 @@ fun MainApp(
                                     onOpenConfession = { go(AppDestination.CONFESSION) },
                                     onOpenPlan = { id -> go(AppDestination.PLANS); plansInitialId = id },
                                     onOpenNovena = { id ->
-                                        prayersInitialPrayerId = null; prayersInitialTab = 1; prayersInitialNightTab = 0; prayersInitialOpenChaplet = false
+                                        prayersInitialPrayerId = null; prayersInitialTab = 1; prayersInitialNightTab = 0
                                         pushOnSearch(AppDestination.PRAYERS)
                                         prayersInitialNovenaId = id
                                     },
@@ -893,12 +895,7 @@ fun MainApp(
                                         bibleInitialTab = 1
                                         go(AppDestination.BIBLE)
                                     },
-                                    onOpenNight = { office ->
-                                        prayersInitialPrayerId = null
-                                        prayersInitialTab = 2
-                                        prayersInitialNightTab = office
-                                        go(AppDestination.PRAYERS)
-                                    },
+                                    onOpenNight = openNightPrayers,
                                     onOpenReminders = { go(AppDestination.REMINDERS) }
                                 )
 
@@ -972,7 +969,6 @@ fun MainApp(
                         onOpenGuidedChaplet = { openRosary(1) },
                         onOpenOtherChaplets = { openRosary(2) },
                         onOpenChapletById = { id -> com.example.ui.screens.ChapletLaunch.request(id); openRosary(2) },
-                        initialOpenChaplet = prayersInitialOpenChaplet,
                         onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.MY_PATH, AppDestination.BOOKMARKS)) ({ pop() }) else null
                     )
 
@@ -1243,9 +1239,9 @@ fun MainApp(
         val id = initialReminderId ?: return@LaunchedEffect
         when {
             id.startsWith("angelus_") -> onOpenPrayer(SeasonalMarianPrayer.forDate(today).id)
-            id == "morning_prayer" -> onOpenPrayer("morning_offering")
+            id == "morning_prayer" -> openMorningPrayers()
             id == "coronilla" -> openRosary(1)
-            id == "night_prayer" -> { prayersInitialTab = 2; prayersInitialNightTab = 2; go(AppDestination.PRAYERS) }
+            id == "night_prayer" -> openNightPrayers(2)
             id == "daily_reading" -> { bibleInitialTab = 1; go(AppDestination.BIBLE) }
             // Liturgical notices and widgets: `notice:<source>:<destination>` (T-032).
             id.startsWith(com.example.data.notices.NoticeScheduler.OPEN_PREFIX) -> {
