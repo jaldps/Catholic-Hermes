@@ -2,12 +2,19 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.17
+
+[Descargar Catholic1 2.5.17](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.17/Catholic1-2.5.17.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- La súplica a la Inmaculada de Pío XII vuelve a la versión abreviada de la estampa en portugués, repartida gratuitamente en una parroquia, con sus traducciones al español y al inglés. Se respetan así las condiciones de uso de vatican.va (§4), que piden autorización escrita para reproducir sus textos.
+- El botón «Texto completo en italiano (vatican.va)» abre el original en el navegador, con la línea «Original italiano: © Dicastero per la Comunicazione – Libreria Editrice Vaticana».
+- SHA-256 `57d064a49ae7e0da94cbad666313dd8bea4d51dd3b1f1b5b3387ebeb22d4b4a9`, 157353385 bytes.
+
 ## Catholic1 2.5.16
 
 [Descargar Catholic1 2.5.16](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.16/Catholic1-2.5.16.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
 
-- La súplica a la Inmaculada de Pío XII (*Rapiti dal fulgore*, Año Mariano, 1953) aparece completa, con sus cinco párrafos en español, inglés y portugués. Son traducciones propias y fieles del original italiano.
-- La fuente acredita el original: © Dicastero per la Comunicazione – Libreria Editrice Vaticana. Debajo, el botón «Original en italiano (vatican.va)» lo abre en el navegador.
+- La súplica a la Inmaculada de Pío XII (*Rapiti dal fulgore*, Año Mariano, 1953) apareció completa en español, inglés y portugués, en traducciones propias del original italiano. **Se retiró en la 2.5.17**: las condiciones de uso de vatican.va (§4) exigen autorización escrita del Dicastero per la Comunicazione, y no la teníamos.
 - SHA-256 `18e61e95977faed3c07b931452c1eb2297ee37cc0d274c8c797b9c5a555e8a02`, 157354337 bytes.
 
 ## Catholic1 2.5.15
