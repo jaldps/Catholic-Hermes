@@ -46,3 +46,20 @@ Integrado en Catholic1 2.5.15. La ficha mantiene la versión abreviada de la est
 **Pendientes menores (L), sin urgencia:**
 - llevar el enlace a un mapa `prayerId → original externo` en la capa de datos, en lugar del `if` en la UI;
 - un test de que la tag `prayer_full_text_vatican` solo aparece en esta ficha.
+
+## Revisión 3 · texto íntegro de Pío XII (4-dic · coordinador)
+
+**Decisión del dueño:** publicar las traducciones íntegras al ES, EN y PT, acreditando y enlazando el original con copyright del Vaticano (© Dicastero per la Comunicazione – Libreria Editrice Vaticana). Queda registrada como excepción a la regla 26 de `EDITORIAL-RULES-1.8.md`, que solo prevé traducir originales de dominio público, decidida por el dueño.
+
+**Traducciones:** las hizo el coordinador a partir del original italiano de vatican.va (cinco párrafos).
+
+**Crítico: aprobado con cambios.** El coordinador aplicó:
+- EN: «may they know themselves to be brothers, and the nations members of one family», «after you were assumed», «downcast», «blessed with you» y la ortografía estadounidense;
+- ES: «nos acosan» y «se reconozcan hermanos»;
+- PT: «confiantes em»;
+- `history`: cita *Fulgens corona* (1953) e *Ineffabilis Deus* (1854), y se retira la afirmación general sin fuente sobre su difusión;
+- `textNote`: firma «Catholic Hermes, 2026», como las demás entradas.
+
+Validador: 29 entradas, 0 errores. Los tests de oraciones pasan. Integrado en Catholic1 2.5.16.
+
+**Pendiente (L):** llevar el id fijado en la UI a un mapa de la capa de datos.
