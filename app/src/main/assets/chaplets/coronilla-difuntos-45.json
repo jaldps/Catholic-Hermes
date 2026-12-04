@@ -102,9 +102,9 @@
     {
       "bead": 2,
       "text": {
-        "es": "Concede el descanso eterno a {{nombre}} y haz que brille sobre {{nombre}} la luz perpetua. Que {{el|ella}} descanse en paz.",
-        "en": "Eternal Rest Grant unto (him/her) and let the perpetual light shine upon (him/her). May (he/she) rest in peace.",
-        "pt": "Concede o descanso eterno a {{nombre}} e faz brilhar sobre {{nombre}} a luz perpétua. Que {{el|ella}} descanse em paz."
+        "es": "Concede el descanso eterno a {{nombre}} y haz que brille sobre {{nombre}} la luz perpetua. Que {{él|ella}} descanse en paz.",
+        "en": "Eternal Rest Grant unto {{nombre}} and let the perpetual light shine upon {{nombre}}. May {{he|she}} rest in peace.",
+        "pt": "Concede o descanso eterno a {{nombre}} e faz brilhar sobre {{nombre}} a luz perpétua. Que {{ele|ela}} descanse em paz."
       },
       "rubric": {
         "es": "Al final de cada grupo de diez",
@@ -129,9 +129,9 @@
     {
       "bead": 4,
       "text": {
-        "es": "Concede el descanso eterno a {{nombre}} y haz que brille sobre {{nombre}} la luz perpetua. Que {{el|ella}} descanse en paz.",
-        "en": "Eternal Rest Grant unto (him/her) and let the perpetual light shine upon (him/her). May (he/she) rest in peace.",
-        "pt": "Concede o descanso eterno a {{nombre}} e faz brilhar sobre {{nombre}} a luz perpétua. Que {{el|ella}} descanse em paz."
+        "es": "Concede el descanso eterno a {{nombre}} y haz que brille sobre {{nombre}} la luz perpetua. Que {{él|ella}} descanse en paz.",
+        "en": "Eternal Rest Grant unto {{nombre}} and let the perpetual light shine upon {{nombre}}. May {{he|she}} rest in peace.",
+        "pt": "Concede o descanso eterno a {{nombre}} e faz brilhar sobre {{nombre}} a luz perpétua. Que {{ele|ela}} descanse em paz."
       },
       "rubric": {
         "es": "Al final de cada grupo de diez",
@@ -156,9 +156,9 @@
     {
       "bead": 6,
       "text": {
-        "es": "Concede el descanso eterno a {{nombre}} y haz que brille sobre {{nombre}} la luz perpetua. Que {{el|ella}} descanse en paz.",
-        "en": "Eternal Rest Grant unto (him/her) and let the perpetual light shine upon (him/her). May (he/she) rest in peace.",
-        "pt": "Concede o descanso eterno a {{nombre}} e faz brilhar sobre {{nombre}} a luz perpétua. Que {{el|ella}} descanse em paz."
+        "es": "Concede el descanso eterno a {{nombre}} y haz que brille sobre {{nombre}} la luz perpetua. Que {{él|ella}} descanse en paz.",
+        "en": "Eternal Rest Grant unto {{nombre}} and let the perpetual light shine upon {{nombre}}. May {{he|she}} rest in peace.",
+        "pt": "Concede o descanso eterno a {{nombre}} e faz brilhar sobre {{nombre}} a luz perpétua. Que {{ele|ela}} descanse em paz."
       },
       "rubric": {
         "es": "Al final de cada grupo de diez",
@@ -183,9 +183,9 @@
     {
       "bead": 8,
       "text": {
-        "es": "Concede el descanso eterno a {{nombre}} y haz que brille sobre {{nombre}} la luz perpetua. Que {{el|ella}} descanse en paz.",
-        "en": "Eternal Rest Grant unto (him/her) and let the perpetual light shine upon (him/her). May (he/she) rest in peace.",
-        "pt": "Concede o descanso eterno a {{nombre}} e faz brilhar sobre {{nombre}} a luz perpétua. Que {{el|ella}} descanse em paz."
+        "es": "Concede el descanso eterno a {{nombre}} y haz que brille sobre {{nombre}} la luz perpetua. Que {{él|ella}} descanse en paz.",
+        "en": "Eternal Rest Grant unto {{nombre}} and let the perpetual light shine upon {{nombre}}. May {{he|she}} rest in peace.",
+        "pt": "Concede o descanso eterno a {{nombre}} e faz brilhar sobre {{nombre}} a luz perpétua. Que {{ele|ela}} descanse em paz."
       },
       "rubric": {
         "es": "Al final de cada grupo de diez",
@@ -198,12 +198,12 @@
       "vr": {
         "v": {
           "es": "Concede el descanso eterno a {{nombre}}, Señor.",
-          "en": "Eternal rest grant unto (him/her), O Lord.",
+          "en": "Eternal rest grant unto {{nombre}}, O Lord.",
           "pt": "Concede o descanso eterno a {{nombre}}, Senhor."
         },
         "r": {
           "es": "Y haz que brille sobre {{nombre}} la luz perpetua.",
-          "en": "And let perpetual light shine upon (him/her).",
+          "en": "And let perpetual light shine upon {{nombre}}.",
           "pt": "E faz brilhar sobre {{nombre}} a luz perpétua."
         }
       }
@@ -212,9 +212,9 @@
       "bead": null,
       "vr": {
         "v": {
-          "es": "Que {{el|ella}} descanse en paz.",
-          "en": "May (he/she) rest in peace.",
-          "pt": "Que {{el|ella}} descanse em paz."
+          "es": "Que {{él|ella}} descanse en paz.",
+          "en": "May {{he|she}} rest in peace.",
+          "pt": "Que {{ele|ela}} descanse em paz."
         },
         "r": {
           "es": "Amén.",
@@ -228,7 +228,7 @@
       "vr": {
         "v": {
           "es": "Que el alma de {{nombre}} y las almas de todos los fieles difuntos, por la misericordia de Dios, descansen en paz.",
-          "en": "May (his/her) soul and the souls of all the faithful departed, through the mercy of God, rest in peace.",
+          "en": "May the soul of {{nombre}} and the souls of all the faithful departed, through the mercy of God, rest in peace.",
           "pt": "Que a alma de {{nombre}} e as almas de todos os fiéis defuntos, pela misericórdia de Deus, descansem em paz."
         },
         "r": {
