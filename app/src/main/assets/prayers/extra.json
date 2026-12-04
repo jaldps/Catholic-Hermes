@@ -1349,5 +1349,221 @@
       "en": "Original translation of the public-domain ancient Latin text (Catholic Hermes, 2026); not an official liturgical translation.",
       "pt": "Tradução própria do original latino antigo em domínio público (Catholic Hermes, 2026); não é uma tradução litúrgica oficial."
     }
+  },
+  {
+    "id": "immaculate_conception_supplication",
+    "title": {
+      "es": "Oración a la Inmaculada Concepción (súplica)",
+      "en": "Prayer to the Immaculate Conception (Supplication)",
+      "pt": "Oração à Imaculada Conceição (súplica)"
+    },
+    "latinTitle": null,
+    "category": "MARIAN",
+    "leaderText": {
+      "es": "Oh María, Madre Inmaculada de Jesús y Madre nuestra, atraídos por el fulgor de tu belleza celestial e impulsados por las angustias de nuestro tiempo, nos arrojamos en tus brazos, con la certeza de encontrar en tu corazón amantísimo la satisfacción de nuestros ardientes deseos y el puerto seguro en las tempestades que, por todas partes, nos azotan.\n\nEscucha, oh Predilecta de Dios, el grito ardiente que se eleva de cada corazón fiel. Inclínate sobre nuestras dolorosas llagas. Cambia el corazón de los malos, enjuga las lágrimas de los afligidos y de los oprimidos. Conforta a los pobres y a los humillados, extingue los odios, suaviza la dureza de las costumbres, guarda en los jóvenes la flor de la pureza, protege a la Santa Iglesia, haz que todos los hombres sientan el encanto de la bondad cristiana.\n\nAcoge, oh Madre dulcísima, nuestras humildes súplicas, y alcánzanos, sobre todo, que un día, felices contigo, podamos repetir ante tu trono el himno que hoy se eleva en la tierra junto a tus altares: Toda hermosa eres, oh María. Tú eres la gloria, la alegría y la honra de nuestro pueblo. Amén.",
+      "en": "O Mary, Immaculate Mother of Jesus and our Mother, drawn by the splendor of your heavenly beauty and urged on by the anguish of our times, we cast ourselves into your arms, certain that in your most loving heart we shall find the fulfillment of our ardent desires and a safe harbor amid the storms that assail us from every side.\n\nHear, O Beloved of God, the ardent cry that rises from every faithful heart. Bend over our painful wounds. Change the hearts of the wicked, wipe away the tears of the afflicted and oppressed. Comfort the poor and the humiliated, extinguish hatred, soften the harshness of customs, preserve in the young the flower of purity, protect the Holy Church, and let all people feel the charm of Christian goodness.\n\nReceive, O sweetest Mother, our humble supplications, and obtain for us, above all, that one day, happy with you, we may repeat before your throne the hymn that rises today on earth beside your altars: You are all beautiful, O Mary. You are the glory, the joy and the honor of our people. Amen.",
+      "pt": "Ó Maria, Imaculada Mãe de Jesus e nossa Mãe, atraídos pelo fulgor de vossa celeste beleza, e impelidos pelas angústias de nosso tempo, lançamo-nos em vossos braços, com a certeza de encontrar em vosso coração amantíssimo a satisfação de nossos desejos ardentes e o porto seguro nas tempestades que, de todos os lados, nos açoitam.\n\nOuvi, ó Predileta de Deus, o grito ardente que se eleva de cada coração fiel. Inclinai-vos sobre as nossas chagas dolorosas. Mudai o coração dos maus, enxugai as lágrimas dos aflitos e dos oprimidos. Confortai os pobres e os humilhados, extingui os ódios, suavizai a dureza dos costumes, guardai nos jovens a flor da pureza, protegei a Santa Igreja, fazei que todos os homens sintam o encanto da bondade cristã.\n\nAcolhei, ó Mãe dulcíssima, nossas humildes súplicas, e alcançai-nos, sobretudo, que um dia, felizes convosco, possamos repetir diante do vosso trono, o hino que hoje se eleva na terra junto de vossos altares: Toda sois formosa, ó Maria. Vós sóis a glória, a alegria e a honra de nosso povo. Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "El 8 de diciembre, solemnidad de la Inmaculada Concepción, o en las dificultades.",
+      "en": "On December 8, the solemnity of the Immaculate Conception, or in difficult times.",
+      "pt": "Em 8 de dezembro, solenidade da Imaculada Conceição, ou nas dificuldades."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "marian",
+      "faith",
+      "peace",
+      "protection"
+    ],
+    "history": {
+      "es": "Esta súplica extensa procede de la estampa portuguesa facilitada por el usuario. Es distinta de la breve invocación de la Medalla Milagrosa que ya figura en el catálogo. La estampa no identifica autor ni edición. La oración presenta las angustias del mundo a María y pide su intercesión por los afligidos, los pobres, los jóvenes y la Iglesia. Concluye con una expresión de alabanza mariana y de esperanza en la vida junto a ella.",
+      "en": "This extended supplication comes from the Portuguese prayer card supplied by the user. It differs from the brief invocation of the Miraculous Medal already in the catalog. The card identifies neither author nor edition. The prayer brings the anguish of the world to Mary and asks her intercession for the afflicted, the poor, the young and the Church. It concludes with Marian praise and an expression of hope for life with her.",
+      "pt": "Esta súplica extensa provém da estampa portuguesa fornecida pelo usuário. É distinta da breve invocação da Medalha Milagrosa que já consta no catálogo. A estampa não identifica autor nem edição. A oração apresenta a Maria as angústias do mundo e pede sua intercessão pelos aflitos, pelos pobres, pelos jovens e pela Igreja. Termina com uma expressão de louvor mariano e de esperança na vida junto dela."
+    },
+    "instructions": {
+      "es": "Reza despacio los tres párrafos, personalmente o en comunidad. Presenta tus intenciones y recuerda a las personas mencionadas en la súplica. Puedes hacer una pausa entre párrafos y concluir con el Amén del texto.",
+      "en": "Pray the three paragraphs slowly, alone or with others. Bring your intentions and remember the people mentioned in the supplication. You may pause between paragraphs and conclude with the Amen in the text.",
+      "pt": "Reze devagar os três parágrafos, sozinho ou em comunidade. Apresente suas intenções e recorde as pessoas mencionadas na súplica. Pode fazer uma pausa entre os parágrafos e concluir com o Amém do texto."
+    },
+    "source": {
+      "es": "Estampa «Oração à Imaculada Conceição», foto del usuario del 4 de diciembre de 2026.",
+      "en": "Prayer card “Oração à Imaculada Conceição,” user photograph dated December 4, 2026.",
+      "pt": "Estampa «Oração à Imaculada Conceição», foto do usuário de 4 de dezembro de 2026."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Transcripción portuguesa y traducciones propias al español e inglés; no es una edición litúrgica oficial.",
+      "en": "Portuguese transcription and original Spanish and English translations; not an official liturgical edition.",
+      "pt": "Transcrição portuguesa e traduções próprias para espanhol e inglês; não é uma edição litúrgica oficial."
+    }
+  },
+  {
+    "id": "miraculous_medal_supplication",
+    "title": {
+      "es": "Súplica a Nuestra Señora de la Medalla Milagrosa",
+      "en": "Supplication to Our Lady of the Miraculous Medal",
+      "pt": "Súplica a Nossa Senhora da Medalha Milagrosa"
+    },
+    "latinTitle": null,
+    "category": "MARIAN",
+    "leaderText": {
+      "es": "Oh Virgen Inmaculada, Madre de Dios y Madre nuestra, al contemplarte con los brazos abiertos derramando gracias sobre quienes te las piden, llenos de confianza en tu poderosa intercesión, tantas veces manifestada por la Medalla Milagrosa, aunque reconocemos nuestra indignidad a causa de nuestras innumerables culpas, nos acercamos a tus pies para exponerte, durante esta oración, nuestras más apremiantes necesidades (momento de silencio y de pedir la gracia deseada).\n\nConcede, pues, oh Virgen de la Medalla Milagrosa, este favor que confiados te solicitamos, para mayor gloria de Dios, engrandecimiento de tu nombre y bien de nuestras almas. Y para servir mejor a tu Divino Hijo, inspíranos un profundo odio al pecado y danos valor para afirmarnos siempre como verdaderos cristianos. Amén.\n\nRezar tres Avemarías, añadiendo en cada una: Oh María, concebida sin pecado, ruega por nosotros que recurrimos a ti.\n\nOración final\nSantísima Virgen, creo y confieso tu Santa e Inmaculada Concepción, pura y sin mancha. Oh purísima Virgen María, por tu Concepción Inmaculada y gloriosa prerrogativa de Madre de Dios, alcánzame de tu amado Hijo la humildad, la caridad, la obediencia, la castidad, la santa pureza de corazón, de cuerpo y espíritu, la perseverancia en la práctica del bien, una santa vida, una buena muerte y la gracia... que pido con toda confianza. Amén.",
+      "en": "O Immaculate Virgin, Mother of God and our Mother, as we contemplate you with arms open, pouring out graces upon those who ask them of you, filled with confidence in your powerful intercession so often manifested through the Miraculous Medal, though recognizing our unworthiness because of our countless faults, we approach your feet to lay before you, during this prayer, our most pressing needs (a moment of silence to ask for the desired grace).\n\nGrant, then, O Virgin of the Miraculous Medal, this favor that we confidently ask of you, for the greater glory of God, the honor of your name and the good of our souls. And that we may better serve your Divine Son, inspire in us a deep hatred of sin and give us courage always to stand as true Christians. Amen.\n\nPray three Hail Marys, adding to each: O Mary, conceived without sin, pray for us who have recourse to you.\n\nFinal prayer\nMost Holy Virgin, I believe and confess your Holy and Immaculate Conception, pure and without stain. O most pure Virgin Mary, by your Immaculate Conception and glorious prerogative as Mother of God, obtain for me from your beloved Son humility, charity, obedience, chastity, holy purity of heart, body and spirit, perseverance in the practice of good, a holy life, a good death, and the grace... that I ask with complete confidence. Amen.",
+      "pt": "Ó Imaculada Virgem, Mãe de Deus e nossa Mãe, ao contemplar-Vos de braços abertos derramando graças sobre os que Vô-las pedem, cheios de confiança na Vossa poderosa intercessão e inúmeras vezes manifestada pela Medalha Milagrosa, embora reconhecendo a nossa indignidade por causa de nossas inúmeras culpas, acercamo-nos de Vossos pés para vos expor, durante esta oração, as nossas mais prementes necessidades (momento de silêncio e de pedir a graça desejada).\n\nConcedei, pois, ó Virgem da Medalha Milagrosa, este favor que confiantes vos solicitamos, para maior glória de Deus, engrandecimento do Vosso nome, e o bem de nossas almas. E para melhor servirmos ao Vosso Divino Filho, inspirai-nos profundo ódio ao pecado e dai-nos coragem de nos afirmar sempre verdadeiros cristãos. Amém.\n\n3 Ave-Marias, acrescentando em cada uma: Ó Maria, concebida sem pecado, rogai por nós, que recorremos a Vós.\n\nOração final\nSantíssima Virgem, eu creio e confesso Vossa Santa e Imaculada Conceição, pura e sem mancha. Ó puríssima Virgem Maria, por vossa Conceição Imaculada e gloriosa prerrogativa de Mãe de Deus, alcançai-me de Vosso amado Filho a humildade, a caridade, a obediência, a castidade, a santa pureza de coração, de corpo e espírito, a perseverança na prática do bem, uma santa vida, uma boa morte, e a graça... que peço com toda confiança. Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Al encomendar una necesidad a Nuestra Señora y pedir crecer en las virtudes cristianas.",
+      "en": "When entrusting a need to Our Lady and asking to grow in Christian virtues.",
+      "pt": "Ao confiar uma necessidade a Nossa Senhora e pedir crescimento nas virtudes cristãs."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "marian",
+      "faith",
+      "protection",
+      "forgiveness"
+    ],
+    "history": {
+      "es": "La estampa reúne una súplica a la Virgen de la Medalla Milagrosa, tres Avemarías acompañadas de la invocación a María concebida sin pecado y una oración final. No se identifica la edición ni el autor de este conjunto. Se conserva la secuencia de la estampa, que une el pedido de una gracia con la petición de virtudes y perseverancia en el bien. La medalla no es una garantía automática de obtener un favor.",
+      "en": "The card brings together a supplication to the Virgin of the Miraculous Medal, three Hail Marys accompanied by the invocation to Mary conceived without sin, and a final prayer. The edition and author of this collection are not identified. The sequence of the card is preserved, joining the request for a grace to petitions for virtues and perseverance in doing good. The medal is not an automatic guarantee of receiving a favor.",
+      "pt": "A estampa reúne uma súplica à Virgem da Medalha Milagrosa, três Ave-Marias acompanhadas da invocação a Maria concebida sem pecado e uma oração final. Não identifica a edição nem o autor deste conjunto. Conserva-se a sequência da estampa, que une o pedido de uma graça aos pedidos de virtudes e perseverança na prática do bem. A medalha não é uma garantia automática de obter um favor."
+    },
+    "instructions": {
+      "es": "Reza los dos primeros párrafos, haciendo el momento de silencio indicado para presentar tu intención. Reza tres Avemarías y después de cada una añade la invocación a María concebida sin pecado. Termina con la oración final de la estampa, presentando de nuevo la gracia que deseas pedir.",
+      "en": "Pray the first two paragraphs, keeping the indicated moment of silence to present your intention. Pray three Hail Marys and after each add the invocation to Mary conceived without sin. Conclude with the final prayer of the card, presenting again the grace you wish to ask for.",
+      "pt": "Reze os dois primeiros parágrafos, fazendo o momento de silêncio indicado para apresentar sua intenção. Reze três Ave-Marias e, após cada uma, acrescente a invocação a Maria concebida sem pecado. Termine com a oração final da estampa, apresentando novamente a graça que deseja pedir."
+    },
+    "source": {
+      "es": "Estampa «Súplica a Nossa Senhora» y «Oração final», foto del usuario del 4 de diciembre de 2026.",
+      "en": "Prayer card “Súplica a Nossa Senhora” and “Oração final,” user photograph dated December 4, 2026.",
+      "pt": "Estampa «Súplica a Nossa Senhora» e «Oração final», foto do usuário de 4 de dezembro de 2026."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Transcripción portuguesa y traducciones propias al español e inglés; se conservan la secuencia y las repeticiones indicadas.",
+      "en": "Portuguese transcription and original Spanish and English translations; the indicated sequence and repetitions are retained.",
+      "pt": "Transcrição portuguesa e traduções próprias para espanhol e inglês; conservam-se a sequência e as repetições indicadas."
+    }
+  },
+  {
+    "id": "conversation_with_jesus_christ",
+    "title": {
+      "es": "Conversación con Jesucristo",
+      "en": "Conversation with Jesus Christ",
+      "pt": "Conversa com Jesus Cristo"
+    },
+    "latinTitle": null,
+    "category": "INTERCESSION",
+    "leaderText": {
+      "es": "Mi querido Jesucristo, en ti deposito toda mi confianza y esperanza. Tú lo sabes todo. Oh Padre y Señor del Universo. Tú eres el Rey de Reyes. Tú que hiciste ver al ciego, andar al paralítico, volver a vivir al muerto y sanar al leproso. Tú que ves mis angustias, mis lágrimas, bien sabes, Divino Amigo, cuánto necesito alcanzar de ti esta gracia que espero, con mucha fe y confianza. Haz, Divino Jesucristo, que la alcance, pues la necesito mucho. Por eso te la pido con mucha fe (hacer la petición). La conversación contigo, mi gran Maestro, me da ánimo y alegría para vivir. Ilumina mis pasos, así como el sol ilumina todos los días el amanecer. Jesucristo, tengo plena confianza en ti y cada día que pasa aumenta mi fe y mi amor.\n\nRezar un Padrenuestro, un Avemaría y un Gloria al Padre.",
+      "en": "My dear Jesus Christ, in you I place all my trust and hope. You know everything. O Father and Lord of the Universe. You are the King of Kings. You who made the blind see, the paralytic walk, the dead come back to life and the leper heal. You who see my anguish and my tears, you know well, Divine Friend, how much I need to obtain from you this grace for which I hope with great faith and trust. Grant, Divine Jesus Christ, that I may receive it, for I need it very much. That is why I ask you for it with great faith (make your request). Conversation with you, my great Master, gives me courage and joy to live. Light my steps, just as the sun lights the dawn each day. Jesus Christ, I have complete trust in you, and with each passing day my faith and my love grow.\n\nPray an Our Father, a Hail Mary and a Glory Be.",
+      "pt": "Meu querido Jesus Cristo, em Vós deposito toda minha confiança e esperança. Vós sabeis de tudo. Ó Pai e Senhor do Universo. Vós sois o Rei dos Reis. Vós que fizestes o cego ver, o paralítico andar, o morto voltar a viver e o leproso sarar. Vós que vedes minhas angústias, minhas lágrimas, bem sabeis, Divino Amigo, como preciso alcançar de Vós esta graça que espero, com muita fé e confiança. Fazei, Divino Jesus Cristo, que eu a alcance, pois necessito muito. Por isso lhe peço com muita fé (fazer o pedido). A conversa convosco, meu grande Mestre, me dá ânimo e alegria para viver. Ilumina meus passos, assim como o sol ilumina todos os dias o amanhecer. Jesus Cristo, tenho total confiança em Vós e cada dia que passa aumenta minha fé e meu amor.\n\nRezar Pai Nosso, Ave Maria e Glória ao Pai."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Cuando te sientas solo o ante un problema difícil y quieras presentar tu necesidad a Jesús con confianza.",
+      "en": "When you feel alone or face a difficult problem and wish to bring your need to Jesus with trust.",
+      "pt": "Quando se sentir só ou diante de um problema difícil e quiser apresentar sua necessidade a Jesus com confiança."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "faith",
+      "trust",
+      "mercy",
+      "peace"
+    ],
+    "history": {
+      "es": "Esta oración de confianza procede de una estampa portuguesa que invita a conversar con Jesucristo en las situaciones difíciles. No indica autor ni fecha de composición. Recuerda las acciones de Jesús en favor de los enfermos y expresa la esperanza del orante al pedir una gracia. La estampa incluye un compromiso de mandar imprimir y distribuir la oración como agradecimiento. Ese añadido de difusión no forma parte de la práctica necesaria de la oración y se omite de la lectura. La plegaria no asegura un resultado determinado.",
+      "en": "This prayer of trust comes from a Portuguese card inviting the reader to converse with Jesus Christ in difficult situations. It identifies neither author nor date of composition. It recalls Jesus' actions for the sick and expresses the hope of the person asking for a grace. The card includes a pledge to have the prayer printed and distributed as an expression of thanks. That dissemination clause is not a necessary part of praying and is omitted from the reading. The prayer does not guarantee a particular outcome.",
+      "pt": "Esta oração de confiança provém de uma estampa portuguesa que convida a conversar com Jesus Cristo nas situações difíceis. Não indica autor nem data de composição. Recorda as ações de Jesus em favor dos doentes e exprime a esperança de quem pede uma graça. A estampa inclui um compromisso de mandar imprimir e distribuir a oração em agradecimento. Esse acréscimo de divulgação não faz parte da prática necessária da oração e foi omitido da leitura. A prece não garante um resultado determinado."
+    },
+    "instructions": {
+      "es": "Reza con calma y presenta tu petición en el momento señalado. Puedes hablar también a Jesús con tus propias palabras. Concluye con un Padrenuestro, un Avemaría y un Gloria al Padre. No hay obligación de imprimir ni distribuir ejemplares.",
+      "en": "Pray calmly and present your request at the indicated point. You may also speak to Jesus in your own words. Conclude with an Our Father, a Hail Mary and a Glory Be. There is no obligation to print or distribute copies.",
+      "pt": "Reze com calma e apresente seu pedido no momento indicado. Pode também falar a Jesus com suas próprias palavras. Conclua com um Pai Nosso, uma Ave Maria e um Glória ao Pai. Não há obrigação de imprimir nem distribuir exemplares."
+    },
+    "source": {
+      "es": "Estampa «Conversa com Jesus Cristo», con identificación ajudadivina.com.br, foto del usuario del 4 de diciembre de 2026.",
+      "en": "Prayer card “Conversa com Jesus Cristo,” bearing the identification ajudadivina.com.br, user photograph dated December 4, 2026.",
+      "pt": "Estampa «Conversa com Jesus Cristo», com identificação ajudadivina.com.br, foto do usuário de 4 de dezembro de 2026."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Transcripción portuguesa y traducciones propias al español e inglés; se omite el compromiso de impresión y distribución. La introducción de la estampa se recoge en las indicaciones de uso.",
+      "en": "Portuguese transcription and original Spanish and English translations; the printing and distribution pledge is omitted. The card's introduction is reflected in the directions for use.",
+      "pt": "Transcrição portuguesa e traduções próprias para espanhol e inglês; omite-se o compromisso de impressão e distribuição. A introdução da estampa é refletida nas indicações de uso."
+    }
+  },
+  {
+    "id": "saint_expeditus_urgent_causes",
+    "title": {
+      "es": "Oración a San Expedito",
+      "en": "Prayer to Saint Expeditus",
+      "pt": "Oração a Santo Expedito"
+    },
+    "latinTitle": null,
+    "category": "INTERCESSION",
+    "leaderText": {
+      "es": "Mi San Expedito de las causas justas y urgentes, socórreme en esta hora de aflicción y desesperación, ¡intercede por mí ante Nuestro Señor Jesucristo! Tú que eres un santo guerrero, tú que eres el santo de los afligidos, tú que eres el santo de los desesperados, tú que eres el santo de las causas urgentes, protégeme, ayúdame, dame fuerza, valor y serenidad. Atiende mi petición: (hacer la petición). Ayúdame a superar estas horas difíciles, protégeme de todos los que puedan perjudicarme, protege a mi familia, atiende mi petición con urgencia. Devuélveme la paz y la tranquilidad. Seré agradecido por el resto de mi vida y llevaré tu nombre a todos los que tienen fe. ¡Muchas gracias, mi San Expedito!\n\nRezar un Padrenuestro, un Avemaría y hacer la señal de la cruz.",
+      "en": "My Saint Expeditus of just and urgent causes, help me in this hour of affliction and despair; intercede for me before Our Lord Jesus Christ! You who are a holy warrior, you who are the saint of the afflicted, you who are the saint of the desperate, you who are the saint of urgent causes, protect me, help me, grant me strength, courage and serenity. Hear my request: (make your request). Help me overcome these difficult hours, protect me from all who may harm me, protect my family, hear my request urgently. Restore my peace and tranquility. I will be grateful for the rest of my life and will carry your name to all who have faith. Thank you very much, my Saint Expeditus!\n\nPray an Our Father, a Hail Mary and make the Sign of the Cross.",
+      "pt": "Meu Santo Expedito das Causas Justas e Urgentes, Socorrei-me nesta Hora de Aflição e Desespero, intercedei por mim junto ao Nosso Senhor JESUS CRISTO! Vós que sois um Santo Guerreiro, Vós que sois o Santo dos Aflitos, Vós que sois o Santo dos Desesperados, Vós que sois o Santo das Causas Urgentes, Protegei-me, Ajudai-me, Dai-me Força, Coragem e Serenidade. Atendei ao meu pedido: “Fazer o pedido”. Ajudai-me a superar estas Horas Difíceis, protegei-me de todos que possam me prejudicar, Protegei a Minha Família, atendei ao meu pedido com urgência. Devolvei-me a Paz e a Tranquilidade. Serei grato pelo resto de minha vida e levarei seu nome a todos que tem fé. Muito Obrigado, Meu Santo Expedito!\n\nRezar um Pai Nosso, uma Ave Maria e fazer o Sinal da Cruz."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "En situaciones difíciles y peticiones urgentes, al pedir fuerza, valor y serenidad.",
+      "en": "In difficult situations and urgent needs, when asking for strength, courage and serenity.",
+      "pt": "Em situações difíceis e pedidos urgentes, ao pedir força, coragem e serenidade."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "faith",
+      "protection",
+      "peace",
+      "family"
+    ],
+    "history": {
+      "es": "La estampa identifica a San Expedito como intercesor en las causas justas y urgentes. Su plegaria pide ayuda por medio de Cristo, protección para la familia, fortaleza y serenidad. La estampa señala el 19 de abril como fiesta y menciona el día 19 de cada mes como costumbre devocional, sin identificar un calendario litúrgico. No consta el autor de la oración. Los anuncios de impresión y venta, así como el testimonio de distribución de ejemplares, son añadidos comerciales ajenos a la oración y se omiten. La súplica no garantiza un resultado ni un plazo.",
+      "en": "The card identifies Saint Expeditus as an intercessor in just and urgent causes. Its prayer asks for help through Christ, protection for the family, strength and serenity. The card gives April 19 as the feast and mentions the nineteenth of each month as a devotional custom, without identifying a liturgical calendar. The author of the prayer is not identified. Printing and sales advertisements and the testimony about distributing copies are commercial additions separate from the prayer and are omitted. The supplication guarantees neither an outcome nor a deadline.",
+      "pt": "A estampa identifica Santo Expedito como intercessor nas causas justas e urgentes. Sua oração pede auxílio por meio de Cristo, proteção para a família, força e serenidade. A estampa indica 19 de abril como festa e menciona o dia 19 de cada mês como costume devocional, sem identificar um calendário litúrgico. Não consta o autor da oração. Os anúncios de impressão e venda e o testemunho de distribuição de exemplares são acréscimos comerciais alheios à oração e foram omitidos. A súplica não garante resultado nem prazo."
+    },
+    "instructions": {
+      "es": "Reza la súplica y presenta tu necesidad en el momento señalado. Concluye con un Padrenuestro, un Avemaría y la señal de la cruz, como indica la estampa. Puedes expresar tu gratitud con libertad, sin obligación de comprar, imprimir ni repartir ejemplares.",
+      "en": "Pray the supplication and present your need at the indicated point. Conclude with an Our Father, a Hail Mary and the Sign of the Cross, as directed on the card. You may express gratitude freely, with no obligation to buy, print or distribute copies.",
+      "pt": "Reze a súplica e apresente sua necessidade no momento indicado. Conclua com um Pai Nosso, uma Ave Maria e o Sinal da Cruz, conforme indica a estampa. Pode expressar sua gratidão livremente, sem obrigação de comprar, imprimir ou distribuir exemplares."
+    },
+    "source": {
+      "es": "Estampa «Oração a Santo Expedito», Editora Santo Expedito, foto del usuario del 4 de diciembre de 2026.",
+      "en": "Prayer card “Oração a Santo Expedito,” Editora Santo Expedito, user photograph dated December 4, 2026.",
+      "pt": "Estampa «Oração a Santo Expedito», Editora Santo Expedito, foto do usuário de 4 de dezembro de 2026."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Transcripción de la oración portuguesa y traducciones propias al español e inglés; se omiten publicidad y afirmaciones promocionales.",
+      "en": "Transcription of the Portuguese prayer and original Spanish and English translations; advertising and promotional claims are omitted.",
+      "pt": "Transcrição da oração portuguesa e traduções próprias para espanhol e inglês; omitem-se publicidade e afirmações promocionais."
+    }
   }
 ]
