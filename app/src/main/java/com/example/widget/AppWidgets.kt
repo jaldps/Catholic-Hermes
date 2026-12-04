@@ -252,7 +252,7 @@ class MyPathWidget : AppWidgetProvider() {
  */
 class PracticesWidget : AppWidgetProvider() {
     companion object {
-        /** The ring as two white masks (track and arc); the layout tints them, so they follow day and night. */
+        /** The layout tints these alpha masks, so the track and arc follow day and night. */
         fun ring(context: Context, done: Int, total: Int): Pair<Bitmap, Bitmap> {
             val size = (96 * context.resources.displayMetrics.density).toInt().coerceIn(96, 288)
             // §5.9 proportions: a 9 dp stroke on a 112 dp ring.
@@ -262,9 +262,9 @@ class PracticesWidget : AppWidgetProvider() {
             val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 style = Paint.Style.STROKE; strokeWidth = stroke; color = Color.WHITE; strokeCap = Paint.Cap.ROUND
             }
-            val track = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            val track = Bitmap.createBitmap(size, size, Bitmap.Config.ALPHA_8)
             Canvas(track).drawOval(bounds, paint)
-            val arc = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+            val arc = Bitmap.createBitmap(size, size, Bitmap.Config.ALPHA_8)
             val fraction = if (total <= 0) 0f else done.coerceIn(0, total).toFloat() / total
             if (fraction >= 1f) Canvas(arc).drawOval(bounds, paint)
             else if (fraction > 0f) Canvas(arc).drawArc(bounds, -90f, 360f * fraction, false, paint)

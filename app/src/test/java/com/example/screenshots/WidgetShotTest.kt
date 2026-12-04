@@ -77,6 +77,18 @@ class WidgetShotTest {
         bitmap.recycle()
     }
 
+    private fun savePickerPreview(context: Context, view: View, widthDp: Int, heightDp: Int, name: String) {
+        val density = context.resources.displayMetrics.density
+        val width = (widthDp * density).toInt()
+        val height = (heightDp * density).toInt()
+        view.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
+        view.layout(0, 0, width, height)
+        val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        view.draw(Canvas(bitmap))
+        save(bitmap, "widget_${name}_preview")
+    }
+
     @Test fun dayAndPath() {
         for (night in listOf(false, true)) for (language in listOf(AppLanguage.ES, AppLanguage.EN)) {
             val context = context(night)
@@ -93,6 +105,10 @@ class WidgetShotTest {
             val idle = inflate(MyPathWidget.views(context, WidgetContent.path(PathProgress(HabitsToday(0, 12, List(12) { "x" }), null, null, null,
                 null, null, false, null), language)))
             val size = 320 to 160
+            if (!night && language == AppLanguage.ES) {
+                savePickerPreview(context, king, size.first, size.second, "liturgical_day")
+                savePickerPreview(context, path, size.first, size.second, "my_path")
+            }
             save(board(context, night, 360, listOf(listOf(king to size), listOf(weekday to size), listOf(path to size), listOf(idle to size))),
                 "day_path_${if (night) "dark" else "light"}_${language.code}")
         }
@@ -106,6 +122,9 @@ class WidgetShotTest {
             fun tile(done: Int, compact: Boolean = false) =
                 PracticesWidget.views(context, WidgetContent.practices(done, total, language), compact).apply(context, FrameLayout(context))
             val square = 160 to 160
+            if (!night && language == AppLanguage.ES) {
+                savePickerPreview(context, tile(5), square.first, square.second, "practices")
+            }
             // A short 2×2 (compact: no title line) and a wide 4×2 placement as well.
             save(board(context, night, 560, listOf(
                 listOf(tile(0) to square, tile(5) to square, tile(12) to square),
