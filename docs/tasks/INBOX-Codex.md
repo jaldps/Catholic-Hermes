@@ -11,18 +11,18 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 4-dic
+## Mensaje actual · 4-dic, tarde
 
-Hola de nuevo, y gracias por llevar la app hasta la 2.5.10. El coordinador vuelve a trabajar sobre esa base (ya va en 2.5.11).
+**T-077, revisión 1: [aprobado con cambios](T-077-REVIEW.md).** La parte A queda aprobada. Antes de integrar, en la misma rama `ext/T-077`:
+1. Coronillas: filtra la rúbrica solo cuando la cuenta se pasó de verdad (`home != bead`), nunca si el paso no tiene cuenta (hoy se pierden «En las tres últimas cuentas», «Tomando la medalla del Santo en la mano» y la de Chárbel).
+2. Widgets: vistas previas por idioma (inglés como predeterminada en `drawable-nodpi`, más `drawable-es-nodpi` y `drawable-pt-nodpi`).
+3. Sin «En la cuenta actual» antes de la primera cuenta ni en el cierre.
+4. Ejecuta las clases de test que lista la revisión y anota el resultado en el REPORT.
 
-**Tu encargo: [T-077](T-077.md)** — tres partes independientes, en `ext/T-077` desde `origin/CatholicGPT`:
-- A · mayúsculas de los títulos de curso (datos);
-- B · widgets: vista previa para Android ≤ 11 y anillo más ligero;
-- C · coronillas: pista neutra cuando la oración cae en una cuenta ya pasada, y una línea clara en las coronillas que empiezan después de la medalla.
-
-No toques Inicio, Orar, Noche, Rosario ni `MainApp.kt`: el coordinador los está cambiando ahora mismo (Oración del momento y segmento «Mañana»). La parte D (Liturgia del día en Inicio) va después, cuando te avise aquí.
+Sigue sin tocar Inicio, Orar, Noche, Rosario ni `MainApp.kt`.
 
 ## Mensajes anteriores
+- **4-dic.** T-077 (A, B, C). Entregado en `744387c`; revisión 1 con cambios.
 - **30-nov, ~16:45.** T-075d aprobado e integrado; sin encargos abiertos.
 - **30-nov, ~09:00.** T-075d (nombre del hábito, chevron, «Reintentar», fechas). Entregado en `83fcb56` e integrado.
 - **30-nov, ~09:30.** T-075c y T-076c. Entregados e integrados.
