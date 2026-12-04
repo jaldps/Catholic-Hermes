@@ -210,9 +210,14 @@ Todas las cabeceras actuales lo usan: `AppHeroHeader`, `AppDetailHeader` y `AppL
 
 Alto mínimo de 48 dp. Estado pulsado: escala 0,98 más un velo de 8 %.
 
-### 5.5 Selector segmentado (Oraciones | Novenas | Noche)
+### 5.5 Selector segmentado (Oraciones | Novenas | Mañana | Noche)
 
-Pista `surface` con sombra P3. El segmento activo es una píldora `brand` con texto `text.onBrand`; los inactivos llevan texto `text.primary` en peso Medium.
+Pista `surface` con sombra P3. El segmento activo es una píldora `brand` con texto `text.onBrand`; los inactivos llevan texto `text.primary` en peso Medium. La píldora se desliza al cambiar de segmento.
+
+- Si las etiquetas caben en partes iguales, los segmentos miden lo mismo.
+- Si una no cabe pero todas caben juntas, cada segmento mide según su etiqueta (sin huecos vacíos al final).
+- Una barra puede dar palabras compactas para cuando las completas no caben (Orar, decisión del dueño, 4-dic: «Oración | Novenas | Mañana | Noche»). Antes se prueba con las palabras completas y 8 dp de relleno lateral (así caben a 390 dp); las compactas son palabras claras, nunca abreviaturas con punto, y si aun así no caben, el relleno baja de 12 a 8 o 6 dp y, por último, las palabras compactas bajan de tamaño lo justo para caber, nunca por debajo de su tamaño con la letra al 100 % y con 6 dp a cada lado de la palabra. En el modo más apretado, el hueco entre segmentos y el margen de la pista bajan a 2 dp, y solo el segmento elegido conserva 6 dp (4 dp en los demás); esos 4 dp de más se reservan sea cual sea el elegido, así que nada salta al cambiar de pestaña. El nombre accesible de cada segmento sigue siendo el completo.
+- Si ni así caben (320 dp con letra grande), la pista se desplaza: el borde hacia el que aún se puede desplazar se funde en 28 dp, y el segmento elegido se centra solo. Es la red de seguridad de las demás barras; Orar no se desplaza.
 
 ### 5.6 Hojas y diálogos
 
@@ -265,20 +270,38 @@ Cada pantalla, con el banner de §5.1 y lo de debajo.
 1. Saludo (`largeTitle` «¡Bienvenido!» más el subtítulo).
 2. Búsqueda: solo la lupa del banner, sin fila aparte (decisión del dueño, 28-nov).
 3. **«Mis prácticas», arriba del todo (decisión del dueño, 30-nov):** el contador de §5.9, que abre Hábitos, y la fila «Tentaciones y victorias». Sin fila a Mi camino (mismo destino que el contador).
-4. Accesos rápidos: Catecismo, Santos, Novenas y Confesión. Son 4, sin repetir el dock.
+4. **«Oración del momento», justo debajo (decisión del dueño, 4-dic):** dos filas, «Ahora · HH:MM» y «Después · HH:MM». Cada una abre su oración: el Ángelus (Regina Caeli en Pascua) en su lector, la Coronilla guiada, o Orar › Mañana / Noche.
 5. «Comienza aquí»: la tarjeta con el único botón principal. Desaparece cuando la persona completa los pasos.
 6. «Hoy en la Iglesia»: fecha con el punto litúrgico, celebración y «Liturgia del día» como fila.
-7. «Oración del momento»: la oración de la hora y la siguiente, por ejemplo Ángelus ahora y Coronilla a las 15:00 (decisión del dueño, 28-nov).
+7. «Más para hoy» y «Continuar mi oración».
+
+Sin accesos rápidos (decisión del dueño, 4-dic): Catecismo, Santos, Novenas y Confesión se alcanzan desde Orar, Leer, Mi camino y Explorar.
+
+Horario de «Oración del momento» (función pura `homePrayerMoment`, con pruebas por cada hora):
+
+| Hora | Ahora | Después |
+|---|---|---|
+| 04:00–05:59 | Ritual de la mañana (04:00) | Ángelus (06:00) |
+| 06:00–11:59 | Ángelus (06:00) | Ritual de la mañana, «Pendiente hoy» y sin hora, si aún no se abrió hoy; si ya se abrió, Ángelus (12:00) |
+| 12:00–14:59 | Ángelus (12:00) | Coronilla de la Divina Misericordia (15:00) |
+| 15:00–17:59 | Coronilla (15:00) | Ángelus (18:00) |
+| 18:00–19:59 | Ángelus (18:00) | Ritual de la noche (20:00) |
+| 20:00–03:59 | Ritual de la noche (20:00) | Ritual de la mañana (04:00) |
+
+El ritual cuenta como abierto hoy cuando se muestra Orar › Mañana entre las 04:00 y las 11:59.
 
 **Hábitos:** sin tarjeta de tentaciones; registrar victoria o caída y «Cómo vencer» viven en Mi camino › Tentaciones y victorias (decisión del dueño, 30-nov). En «Registrar victoria», el tipo se elige con un desplegable.
 
 **Barra compacta al desplazar (decisión del dueño, 30-nov):** el símbolo y el logotipo a la izquierda (o tras la flecha de volver) y el título **centrado en la barra**. Si el título centrado tocaría el logotipo, el logotipo se retira; si aún no cabe, el título se centra en el espacio que queda.
 
 **Orar**
-1. Antetítulo, título y segmentado Oraciones | Novenas | Noche.
-2. Dos tarjetas grandes con su imagen: Rosario y Coronilla de la Divina Misericordia. Son imágenes de contenido.
-3. Filas «Otras coronillas» y «Ayúdame a orar».
-4. Mosaicos de categorías.
+1. Antetítulo, título y segmentado Oraciones | Novenas | Mañana | Noche (§5.5).
+2. **Oraciones:** dos tarjetas grandes con su imagen, Rosario y Coronilla de la Divina Misericordia (imágenes de contenido); filas «Otras coronillas» y «Ayúdame a orar»; mosaicos de categorías.
+3. **Novenas:** la lista de novenas.
+4. **Mañana (decisión del dueño, 4-dic):** el ritual de la mañana, desplegado de entrada, y la sección «Laudes» con dos filas: «Selección abreviada» (el lector de la app) y «Oficio completo de hoy» (en iBreviary, en el navegador).
+5. **Noche:** las oraciones de la noche, sin cambios.
+
+Los enlaces (Inicio, recordatorios) abren el segmento que toca, también la segunda vez. Mañana y Oraciones recuerdan por separado qué oración tienen abierta.
 
 **Leer**
 1. Continuar la lectura (tarjeta destacada).
@@ -303,6 +326,7 @@ Cada pantalla, con el banner de §5.1 y lo de debajo.
 - **Tarjeta de oración:** opaca, en `surface` y en serif `reading`. Las marcas V. y R. van en `accent` y en negrita; la rúbrica, en `footnote`.
 - **Transporte:** Anterior (secundario), «Siguiente» (círculo de 64 dp en `action`) y Escuchar. Es el único oro relleno de la vista.
 - **Selector:** Rosario | Coronilla | Otras ▾, con el estilo de §5.5.
+- **Coronilla de la Divina Misericordia:** sin página aparte de introducción. En el paso 1, al pie de la oración y antes de la pista «Después · …», va la tarjeta «Promesas de la Divina Misericordia» (encabezado) con dos promesas del Diario, cada una en serif `reading` con su fuente debajo en `caption`: la de la hora de la misericordia («Diario de Santa Faustina, 1320») y la de la Coronilla («Diario de Santa Faustina, 687 y 811», decisión del dueño, 4-dic; el texto es el que la app ya citaba, con el corte marcado «[…]»; la segunda frase es del 811).
 
 **Lectores** (Biblia, Misa, oración, día de novena, Catecismo)
 - Banner detalle y título `title1`.

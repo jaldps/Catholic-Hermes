@@ -61,7 +61,7 @@ import java.util.TimeZone
  * detail, How to pray, the chaplet, the night overview and its three readers.
  *
  * Output: build/screenshots/prayers/<state>_<light|dark>[_<lang>].png
- * Narrow with -Pshots.only=novenas,novena_detail and -Pshots.mode=dark.
+ * Narrow with -Pshots.only=novenas,novena_detail and -Pshots.mode=dark. Add -Pshots.width=320 -Pshots.scale=1.3 for a narrow phone with large text.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -71,9 +71,10 @@ class PrayersScreenshotTest {
 
     private val previousTimeZone = TimeZone.getDefault()
     private val heightDp = System.getProperty("shots.height")?.toIntOrNull()?.coerceIn(640, 1600) ?: 891
+    private val widthDp = System.getProperty("shots.width")?.toIntOrNull()?.coerceIn(320, 1280) ?: 411
 
     @Before fun setUp() {
-        if (heightDp != 891) org.robolectric.RuntimeEnvironment.setQualifiers("w411dp-h${heightDp}dp-xhdpi")
+        if (heightDp != 891 || widthDp != 411) org.robolectric.RuntimeEnvironment.setQualifiers("w${widthDp}dp-h${heightDp}dp-xhdpi")
         TimeZone.setDefault(TimeZone.getTimeZone(System.getProperty("shots.zone", "America/Sao_Paulo")))
     }
 
@@ -103,15 +104,20 @@ class PrayersScreenshotTest {
     }
 
     private val segNovenas get() = when (language) { AppLanguage.EN -> "Novenas"; else -> "Novenas" }
+    private val segMorning get() = when (language) { AppLanguage.ES -> "Mañana"; AppLanguage.EN -> "Morning"; AppLanguage.PT -> "Manhã" }
     private val segNight get() = when (language) { AppLanguage.ES -> "Noche"; AppLanguage.EN -> "Night"; AppLanguage.PT -> "Noite" }
 
     /** State name → how to get there from the Prayers tab. */
     private val scenarios: List<Pair<String, () -> Unit>> = listOf(
         "prayers" to {},
+        "morning" to { tapText(segMorning) },
         "morning_ritual" to {
-            scrollTo("morning_ritual")
-            tap("morning_ritual")
+            tapText(segMorning)
             scrollTo("morning_ritual_9")
+        },
+        "morning_laudes" to {
+            tapText(segMorning)
+            scrollTo("morning_segment_laudes_ibreviary")
         },
         "prayers_scrolled" to { scrollTo("prayer_devotion_angelus") },
         "prayer_detail" to { scrollTo("prayer_row_hail_mary"); tap("prayer_row_hail_mary") },
@@ -125,6 +131,11 @@ class PrayersScreenshotTest {
         "category" to { tap("prayer_category_tile_all") },
         "how_to_pray" to { scrollTo("how_to_pray_toggle"); tap("how_to_pray_toggle") },
         "chaplet" to { scrollTo("open_chaplet_row"); tap("open_chaplet_row") },
+        "mercy_promise" to {
+            scrollTo("open_chaplet_row"); tap("open_chaplet_row")
+            compose.onNodeWithTag("prayer_content_scroll").performScrollToNode(hasTestTag("mercy_hour_promise_source"))
+            compose.waitForIdle()
+        },
         "novenas" to { tapText(segNovenas) },
         "novena_detail" to {
             tapText(segNovenas)
@@ -219,7 +230,7 @@ class PrayersScreenshotTest {
                     }
                 }
             }
-            val w = 411 * 2
+            val w = widthDp * 2
             val h = heightDp * 2
             for ((name, go) in chosen) {
                 compose.runOnUiThread { renderApp = false }
@@ -251,6 +262,7 @@ class PrayersScreenshotTest {
                     Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
                 }
                 val suffix = (if (language == AppLanguage.ES) "" else "_${language.code}") +
+                    (if (widthDp == 411) "" else "_w$widthDp") +
                     (if (heightDp == 891) "" else "_h$heightDp")
                 val file = File(outputDir, "${name}_${if (dark) "dark" else "light"}$suffix.png")
                 file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }

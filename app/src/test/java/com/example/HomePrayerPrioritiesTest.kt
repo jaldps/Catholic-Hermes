@@ -22,6 +22,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.dp
 import androidx.room.Room
@@ -107,12 +108,17 @@ class HomePrayerPrioritiesTest(private val identity: DesignLanguage, private val
 
     @Test fun prayerFollowsSeasonAndPracticesOpenHomeWithExactVerseReader() {
         val repository = start()
+        // Owner, 30-nov: «Mis prácticas» opens Home; owner, 4-dic: the prayer of the moment takes the
+        // shortcuts' place right under it, then the Church's day.
+        val practices = compose.onNodeWithTag("home_practices_heading").getUnclippedBoundsInRoot()
+        val prayerFirst = compose.onNodeWithTag("home_prayer_moment_heading").getUnclippedBoundsInRoot()
+        assertTrue("The current prayer follows the practices", prayerFirst.top >= practices.bottom)
+        compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("liturgical_calendar_widget"))
         val season = compose.onNodeWithTag("liturgical_calendar_widget").getUnclippedBoundsInRoot()
         val prayer = compose.onNodeWithTag("home_prayer_moment_heading").getUnclippedBoundsInRoot()
-        val practices = compose.onNodeWithTag("home_practices_heading").getUnclippedBoundsInRoot()
-        assertTrue("The current prayer is directly after the liturgical season", prayer.top >= season.bottom && prayer.top - season.bottom < 72.dp)
-        // Owner, 30-nov: «Mis prácticas» opens Home, above the Church's day.
-        assertTrue("Practices come first on Home", practices.bottom <= season.top)
+        assertTrue("The current prayer precedes the liturgical season", prayer.bottom <= season.top)
+        compose.onNodeWithTag("home_screen").performScrollToIndex(0)
+        compose.onNodeWithTag("home_quick_catechism").assertDoesNotExist()
         compose.waitUntil(10_000) {
             runCatching { compose.onNodeWithTag("home_fidelity_count", useUnmergedTree = true).assertTextEquals("3") }.isSuccess
         }

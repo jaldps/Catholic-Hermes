@@ -98,7 +98,7 @@ class T071bReaderShotsTest {
                                     },
                                     initialNovenaDay = if (screen.startsWith("t071novena")) 1 else null,
                                     initialTab = when {
-                                        screen.startsWith("t071night") -> 2
+                                        screen.startsWith("t071night") -> com.example.ui.screens.PrayersSegment.NIGHT
                                         screen.startsWith("t071novena") -> 1
                                         else -> 0
                                     },

@@ -133,6 +133,7 @@ import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppSegmentedTabs
 import com.example.ui.design.AppSecondaryButton
+import com.example.ui.design.AppCard
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppDivider
 import com.example.ui.design.AppInlineTitle
@@ -1144,6 +1145,8 @@ fun RosaryScreen(
     val guide = when (spec.devotion) { Devotion.ROSARY -> rosaryGuide; Devotion.MERCY -> mercyGuide; Devotion.OTHER -> chapletGuide?.guide ?: mercyGuide }
     val index = session.stepIn(spec.devotion).coerceIn(0, guide.steps.lastIndex)
     val step = guide.steps[index]
+    // The Divine Mercy chaplet opens with the promise of the Hour of Mercy, under its first step.
+    val showsMercyPromise = spec.devotion == Devotion.MERCY && index == 0
     val section = guide.sections.lastOrNull { it.index == step.section } ?: guide.sections.first()
     val selectedTab = spec.devotion.tab
     val contentKey = if (spec.isOther) chaplet?.id ?: "other" else selectedMysteryType.toString()
@@ -1363,7 +1366,8 @@ fun RosaryScreen(
             if (landscape) {
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     LandscapeRosaryPrayer(step, prayerKey, lang, count, currentlySpeaking,
-                        { dispatch(RosaryEvent.SkipOptional) }, contentScroll, readingAnchor, instructionsOn)
+                        { dispatch(RosaryEvent.SkipOptional) }, contentScroll, readingAnchor, instructionsOn,
+                        footer = if (showsMercyPromise) ({ MercyHourPromise(lang, Modifier.padding(top = 24.dp, end = 12.dp)) }) else null)
                 }
             } else {
                 Box(Modifier.weight(1f).fillMaxWidth().testTag("prayer_reading_viewport")
@@ -1385,7 +1389,8 @@ fun RosaryScreen(
                                     .roundToInt().coerceAtLeast(0)
                             }) {
                             PrayerArea(step, prayerKey, lang, currentlySpeaking, instructionsOn, upNext, count,
-                                true, { dispatch(RosaryEvent.SkipOptional) }, readingAnchor, catholicPortrait = true)
+                                true, { dispatch(RosaryEvent.SkipOptional) }, readingAnchor, catholicPortrait = true,
+                                beforeUpNext = if (showsMercyPromise) ({ MercyHourPromise(lang, Modifier.padding(top = 24.dp)) }) else null)
                         }
                     }
                     RosaryScrollHint(contentScroll.canScrollForward, 16.dp, "prayer_scroll_hint")
@@ -1643,7 +1648,8 @@ private fun RosaryScrollHint(visible: Boolean, height: Dp, tag: String) {
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguage, count: String?, spoken: String?, onSkip: () -> Unit, scroll: androidx.compose.foundation.ScrollState, readingAnchor: RosaryTextAnchor, guidance: Boolean = false) {
+private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguage, count: String?, spoken: String?, onSkip: () -> Unit, scroll: androidx.compose.foundation.ScrollState, readingAnchor: RosaryTextAnchor, guidance: Boolean = false,
+    footer: (@Composable () -> Unit)? = null) {
     val safe = appSafeInsets()
     val p = LocalAppDesign.current.palette
     val responseView = remember(key) { BringIntoViewRequester() }
@@ -1665,6 +1671,7 @@ private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguag
                 Column(Modifier.onSizeChanged { contentHeight = it.height }) {
                     PrayerBody(step, lang, spoken, instructionsOn = guidance, responseModifier = Modifier.bringIntoViewRequester(responseView),
                         readingAnchor = readingAnchor, catholicPortrait = true)
+                    footer?.invoke()
                 }
             }
             RosaryScrollHint(scroll.canScrollForward, 24.dp, "prayer_scroll_hint")
@@ -1673,6 +1680,45 @@ private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguag
 }
 
 // ------------------------------------------------------------------ prayer
+
+/**
+ * The promises of the Hour of Mercy (Diary of St Faustina, 1320) and of the chaplet (687 and 811), set at the foot of the chaplet's first
+ * step, before the «Next» hint, so whoever begins it learns them; the words are the Diary's, each source on its own line.
+ */
+@Composable
+private fun MercyHourPromise(lang: AppLanguage, modifier: Modifier = Modifier) {
+    val p = LocalAppDesign.current.palette
+    val styles = LocalAppTextStyles.current
+    val quote = when (lang) {
+        AppLanguage.ES -> "«A las tres de la tarde implora Mi misericordia, especialmente para los pecadores; y aunque sea por un brevísimo momento, sumérgete en Mi Pasión, particularmente en Mi abandono en el momento de la agonía. Esta es la hora de la gran misericordia para todo el mundo. Te permitiré penetrar en Mi tristeza mortal. En esta hora no negaré nada al alma que Me pida por los méritos de Mi Pasión»"
+        AppLanguage.EN -> "“At three o’clock, implore My mercy, especially for sinners; and, if only for a brief moment, immerse yourself in My Passion, particularly in My abandonment at the moment of agony. This is the hour of great mercy for the whole world. I will allow you to enter into My mortal sorrow. In this hour I will refuse nothing to the soul that makes a request of Me in virtue of My Passion”"
+        AppLanguage.PT -> "«Às três horas da tarde implora a Minha misericórdia, especialmente para os pecadores e, ao menos por um breve momento, aprofunda-te na Minha Paixão, particularmente no Meu desamparo no momento da agonia. Esta é a hora da grande misericórdia para o mundo inteiro. […] Nesta hora nada negarei à alma que Me pedir pelos méritos da Minha Paixão»"
+    }
+    val source = lang.pick("Diario de Santa Faustina, 1320", "Diary of Saint Faustina, 1320", "Diário de Santa Faustina, 1320")
+    // The chaplet's own promise, as the app has always quoted it; the gap it left is marked «[…]».
+    val chapletQuote = when (lang) {
+        AppLanguage.ES -> "«Quienquiera que la rece recibirá gran misericordia a la hora de la muerte […] Defenderé como Mi propia gloria a cada alma que rece esta coronilla»"
+        AppLanguage.EN -> "“Whoever will recite it will receive great mercy at the hour of death […] I will defend as My own glory every soul that will say this chaplet”"
+        AppLanguage.PT -> "«Quem quer que a recite receberá grande misericórdia na hora da morte […] Defenderei como Minha própria glória cada alma que recitar este terço»"
+    }
+    val chapletSource = lang.pick("Diario de Santa Faustina, 687 y 811", "Diary of Saint Faustina, 687 and 811", "Diário de Santa Faustina, 687 e 811")
+    AppCard(modifier.fillMaxWidth().testTag("mercy_hour_promise")) {
+        Text(
+            lang.pick("Promesas de la Divina Misericordia", "Promises of Divine Mercy", "Promessas da Divina Misericórdia"),
+            style = styles.footnote.copy(fontWeight = FontWeight.Medium), color = p.textSecondary,
+            modifier = Modifier.semantics { heading() }
+        )
+        Spacer(Modifier.height(8.dp))
+        // The Diary's words in the reading face (EB Garamond), as every prayer text.
+        PrayerReadingText(quote, highlighted = false)
+        Spacer(Modifier.height(8.dp))
+        Text(source, style = styles.caption, color = p.textSecondary, modifier = Modifier.testTag("mercy_hour_promise_source"))
+        Spacer(Modifier.height(16.dp))
+        PrayerReadingText(chapletQuote, highlighted = false)
+        Spacer(Modifier.height(8.dp))
+        Text(chapletSource, style = styles.caption, color = p.textSecondary, modifier = Modifier.testTag("mercy_chaplet_promise_source"))
+    }
+}
 
 /** The prayer's name, title2, with its repetition count or a "skip". */
 @Composable
@@ -1744,7 +1790,9 @@ private fun PrayerArea(
     showName: Boolean,
     onSkip: () -> Unit,
     readingAnchor: RosaryTextAnchor? = null,
-    catholicPortrait: Boolean = false
+    catholicPortrait: Boolean = false,
+    /** Set between the prayer and the «Después» hint (the Hour of Mercy promise on the chaplet's first step). */
+    beforeUpNext: (@Composable () -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -1774,6 +1822,7 @@ private fun PrayerArea(
                     catholicPortrait = catholicPortrait)
             }
         }
+        beforeUpNext?.invoke()
         if (upNext != null) {
             Spacer(Modifier.height(PrayerThenGap))
             Text(upNext, style = styles.footnote, color = p.textSecondary)
@@ -2272,7 +2321,7 @@ private fun OptionsSheet(
                 Text(
                     lang.pick(
                         "«A las tres de la tarde implora mi misericordia… En esta hora nada le será negado al alma que lo pida».",
-                        "“At three o'clock, implore My mercy… In this hour nothing will be denied the soul that makes a request of Me.”",
+                        "“At three o’clock, implore My mercy… In this hour nothing will be denied the soul that makes a request of Me.”",
                         "«Às três horas da tarde, implora a minha misericórdia… Nesta hora, nada será negado à alma que o pedir»."
                     ),
                     style = styles.reading.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic),

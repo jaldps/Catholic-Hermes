@@ -26,6 +26,28 @@ def norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip()
 
 
+# The app writes the source's blanks as variables («(him/her)» becomes the deceased's name or
+# pronoun) and corrects the zero-for-«O» typos of some sources (owner, 4-dic-2026). Compare in the
+# source's own form.
+PLACEHOLDERS = [
+    (re.compile(r"\{\{\s*nombre\s*\}\}"), "(him/her)"),
+    (re.compile(r"\{\{\s*him\s*\|\s*her\s*\}\}"), "(him/her)"),
+    (re.compile(r"\{\{\s*he\s*\|\s*she\s*\}\}"), "(he/she)"),
+    (re.compile(r"\{\{\s*his\s*\|\s*her\s*\}\}"), "(his/her)"),
+]
+
+
+def as_source(text: str, lang: str) -> str:
+    if lang == "en":
+        for pattern, blank in PLACEHOLDERS:
+            text = pattern.sub(blank, text)
+    return text
+
+
+def norm_source(s: str) -> str:
+    return re.sub(r"(^|[\s,(\"'])0 (?=[a-z])", r"\1o ", norm(s))
+
+
 def source_lang(source_id: str) -> str:
     # CD-32 originally used a Catholic Doors (English) chaplet; by the owner's
     # request it now follows the Portuguese Terço published by the Londrina
@@ -44,7 +66,7 @@ def main() -> int:
         sid = d.get("sourceId", "")
         lang = source_lang(sid)
         src = SOURCES / (d["id"] + ".txt")
-        src_text = norm(src.read_text(encoding="utf-8")) if src.exists() else ""
+        src_text = norm_source(src.read_text(encoding="utf-8")) if src.exists() else ""
         for i, step in enumerate(d.get("steps", [])):
             totals["steps"] += 1
             tag = f"{d['id']}.steps[{i}]"
@@ -58,13 +80,13 @@ def main() -> int:
             if vr:
                 totals["vr"] += 1
                 for role in ("v", "r"):
-                    text = (vr.get(role) or {}).get(lang, "")
+                    text = as_source((vr.get(role) or {}).get(lang, ""), lang)
                     if re.match(r"^\s*[VRvRr][./]", text):
                         errors.append(f"{tag}.{role}: voice prefix must not be in the text")
                     if src_text and len(norm(text)) >= 25 and norm(text)[:40] not in src_text:
                         errors.append(f"{tag}.{role}: source text not found verbatim")
             text = step.get("text") or {}
-            literal = norm(text.get(lang, ""))
+            literal = norm(as_source(text.get(lang, ""), lang))
             if literal:
                 if re.search(r"(que estás en el cielo|full of grace,? the lord is with|llena de gracia; el señor|hallowed be thy name|santificado sea tu nombre|glory be to the father|gloria al padre, y al hijo)", literal):
                     errors.append(f"{tag}: canonical prayer written as literal text; use prayerRef")

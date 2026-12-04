@@ -228,7 +228,7 @@
       "vr": {
         "v": {
           "es": "Que el alma de {{nombre}} y las almas de todos los fieles difuntos, por la misericordia de Dios, descansen en paz.",
-          "en": "May the soul of {{nombre}} and the souls of all the faithful departed, through the mercy of God, rest in peace.",
+          "en": "May {{his|her}} soul and the souls of all the faithful departed, through the mercy of God, rest in peace.",
           "pt": "Que a alma de {{nombre}} e as almas de todos os fiéis defuntos, pela misericórdia de Deus, descansem em paz."
         },
         "r": {

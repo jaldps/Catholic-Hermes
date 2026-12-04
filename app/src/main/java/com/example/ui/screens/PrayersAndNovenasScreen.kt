@@ -61,6 +61,7 @@ import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.material.icons.outlined.WbSunny
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.WbTwilight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -87,19 +88,21 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -162,7 +165,6 @@ import com.example.ui.design.AppSearchBar
 import com.example.ui.design.AppSeasonDot
 import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.design.AppSegmentedTabs
-import com.example.ui.design.AppTransportBar
 import com.example.ui.design.GroupPosition
 import com.example.ui.design.LocalPreferencesStore
 import com.example.ui.design.ReadingSheetLabels
@@ -192,25 +194,15 @@ import kotlin.math.roundToInt
 /*
  * Prayers, novenas and the night office — Lumen.
  *
- * One tab, three segments. Each segment is a calm root (large title, the
+ * One tab, four segments. Each segment is a calm root (large title, the
  * segmented control, then what you came for) and every deeper page is an
  * in-screen detail whose back is the scaffold's single glass back button
  * ([AppBackHandler]). Long prayer text is set in the reader font
  * (`styles.reading`) and the "Aa" action opens the shared reading sheet.
  */
 
-/** The chaplet: a lead bead and ten small ones, five times over. */
-private const val ChapletDecades = 5
-private const val ChapletBeadsPerDecade = 10
-
-/** The lead bead of a decade is cut larger than the ten that follow it. */
-private const val ChapletLeadBeadScale = 1.45f
-
 /** Image cards (DESIGN.md: image card radius 22). */
 private val ImageCardShape = RoundedCornerShape(22.dp)
-
-/** Id of the Divine Mercy novena in the official (crawled) catalogue. */
-private const val DivineMercyNovenaId = "novena-a-la-divina-misericordia"
 
 /** Art used across the area: Lumen PD art first, older bundled photo second. */
 private const val ArtLily = "heroes/lumen/prayers_lily.jpg"
@@ -237,17 +229,26 @@ private sealed interface PrayersRoute {
     data object Landing : PrayersRoute
     data class Category(val key: String) : PrayersRoute
     data object HowTo : PrayersRoute
-    data object Chaplet : PrayersRoute
-    data class Prayer(val id: String) : PrayersRoute
+    /** A prayer reader; [fromMorning] when it was opened from the Morning segment (Laudes), whose back returns there. */
+    data class Prayer(val id: String, val fromMorning: Boolean = false) : PrayersRoute
     data object NovenaIndex : PrayersRoute
     data class NovenaOverview(val id: String) : PrayersRoute
     data class NovenaDay(val id: String, val day: Int) : PrayersRoute
+    data object Morning : PrayersRoute
     data object Night : PrayersRoute
 }
 
+/** The four segments of Orar, in order. */
+internal object PrayersSegment {
+    const val PRAYERS = 0
+    const val NOVENAS = 1
+    const val MORNING = 2
+    const val NIGHT = 3
+}
+
 /**
- * The Vatican devotional, the chaplet of Divine Mercy, the 246 official
- * novenas and the night office, behind one segmented control.
+ * The Vatican devotional, the official novenas, the morning ritual with
+ * Laudes and the night office, behind one segmented control.
  */
 @Composable
 fun PrayersAndNovenasScreen(
@@ -259,15 +260,13 @@ fun PrayersAndNovenasScreen(
     initialPrayerId: String? = null,
     /** Opens this novena's overview on arrival (the global search); an unknown id is ignored. */
     initialNovenaId: String? = null,
-    /** Tab opened on arrival (0 = Prayers, 1 = Novenas, 2 = Night). */
+    /** Segment opened on arrival ([PrayersSegment]: 0 = Prayers, 1 = Novenas, 2 = Morning, 3 = Night). */
     initialTab: Int = 0,
-    /** Night office opened on arrival when [initialTab] is 2. */
+    /** Night office opened on arrival when [initialTab] is [PrayersSegment.NIGHT]. */
     initialNightOfficeTab: Int = 0,
-    /** Opens the Divine Mercy chaplet on arrival instead of the prayers list. */
-    initialOpenChaplet: Boolean = false,
     onOpenRosary: () -> Unit = {},
-    /** Opens the full guide; the devotional page remains available below. */
-    onOpenGuidedChaplet: (() -> Unit)? = null,
+    /** Opens the guided Divine Mercy chaplet. */
+    onOpenGuidedChaplet: () -> Unit = {},
     /** Opens the Rosary screen on «Otras coronillas» (its catalogue). */
     onOpenOtherChaplets: () -> Unit = {},
     /** Opens one chaplet of the catalogue by id (the St Michael row). */
@@ -281,19 +280,20 @@ fun PrayersAndNovenasScreen(
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
 
-    var selectedTab by rememberSaveable { mutableIntStateOf(initialTab.coerceIn(0, 2)) }
+    var selectedTab by rememberSaveable { mutableIntStateOf(initialTab.coerceIn(PrayersSegment.PRAYERS, PrayersSegment.NIGHT)) }
 
     // ---- Prayers segment
     var prayerSearchQuery by rememberSaveable { mutableStateOf("") }
     var prayerSearchOpen by rememberSaveable { mutableStateOf(false) }
     var openPrayerId by rememberSaveable { mutableStateOf<String?>(null) }
+    // The Morning segment's own reader (Laudes), kept apart from the Prayers segment's.
+    var morningPrayerId by rememberSaveable { mutableStateOf<String?>(null) }
     var categoryKey by rememberSaveable { mutableStateOf<String?>(null) }
     var showHowTo by rememberSaveable { mutableStateOf(false) }
     // The Corona de San Miguel row opens its chaplet; its prayer page stays reachable (search, deep links).
     val openFromList: (VaticanPrayer) -> Unit = {
         if (it.id == "chaplet_of_st_michael") onOpenChapletById(com.example.data.repository.StMichaelChapletId) else openPrayerId = it.id
     }
-    var showChaplet by rememberSaveable { mutableStateOf(false) }
 
     // A deep link opens its prayer once per arrival; an unknown id is ignored.
     var consumedPrayerLink by rememberSaveable { mutableStateOf<String?>(null) }
@@ -304,15 +304,6 @@ fun PrayersAndNovenasScreen(
             consumedPrayerLink = initialPrayerId
             selectedTab = 0
             openPrayerId = initialPrayerId
-        }
-    }
-    var consumedChapletLink by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(initialOpenChaplet) {
-        if (initialOpenChaplet && !consumedChapletLink) {
-            consumedChapletLink = true
-            selectedTab = 0
-            openPrayerId = null
-            showChaplet = true
         }
     }
 
@@ -327,7 +318,7 @@ fun PrayersAndNovenasScreen(
 
     // ---- Night segment: a deep link opens its office's reader directly.
     var nightOffice by rememberSaveable {
-        mutableIntStateOf(if (initialTab == 2) initialNightOfficeTab.coerceIn(0, 2) else -1)
+        mutableIntStateOf(if (initialTab == PrayersSegment.NIGHT) initialNightOfficeTab.coerceIn(0, 2) else -1)
     }
 
     val catalog by repository.novenaCatalog.collectAsState()
@@ -381,7 +372,6 @@ fun PrayersAndNovenasScreen(
         0 -> when {
             openPrayerId != null && repository.vaticanPrayers.any { it.id == openPrayerId } ->
                 PrayersRoute.Prayer(openPrayerId!!)
-            showChaplet -> PrayersRoute.Chaplet
             showHowTo -> PrayersRoute.HowTo
             categoryKey != null -> PrayersRoute.Category(categoryKey!!)
             else -> PrayersRoute.Landing
@@ -394,6 +384,9 @@ fun PrayersAndNovenasScreen(
                 else -> PrayersRoute.NovenaOverview(id)
             }
         }
+        // Laudes opens from the Morning segment, and back returns there.
+        PrayersSegment.MORNING -> morningPrayerId?.takeIf { id -> repository.vaticanPrayers.any { it.id == id } }
+            ?.let { PrayersRoute.Prayer(it, fromMorning = true) } ?: PrayersRoute.Morning
         else -> PrayersRoute.Night
     }
     // Opening another page or leaving the screen ends the narration (and its notification).
@@ -411,7 +404,7 @@ fun PrayersAndNovenasScreen(
                 height = 260.dp,
                 titleTag = "prayers_title"
             ) {
-                if (selectedTab != 2) {
+                if (selectedTab == PrayersSegment.PRAYERS || selectedTab == PrayersSegment.NOVENAS) {
                     val open = if (selectedTab == 0) prayerSearchOpen else novenaSearchOpen
                     AppGlassIconButton(
                         icon = Icons.Outlined.Search,
@@ -436,11 +429,20 @@ fun PrayersAndNovenasScreen(
                 options = listOf(
                     currentLanguage.pick("Oraciones", "Prayers", "Orações"),
                     currentLanguage.pick("Novenas", "Novenas", "Novenas"),
+                    currentLanguage.pick("Mañana", "Morning", "Manhã"),
                     currentLanguage.pick("Noche", "Night", "Noite")
                 ),
                 selectedIndex = selectedTab,
                 onSelect = { selectedTab = it },
-                modifier = Modifier.testTag("prayers_segments")
+                modifier = Modifier.testTag("prayers_segments"),
+                optionTags = listOf("prayers_segment_prayers", "prayers_segment_novenas", "prayers_segment_morning", "prayers_segment_night"),
+                // Owner, 4-dic: where the four full words cannot share the bar, clear shorter words, never a scroll.
+                compactOptions = listOf(
+                    currentLanguage.pick("Oración", "Prayers", "Orações"),
+                    currentLanguage.pick("Novenas", "Novenas", "Novenas"),
+                    currentLanguage.pick("Mañana", "Morning", "Manhã"),
+                    currentLanguage.pick("Noche", "Night", "Noite")
+                )
             )
         }
         if (selectedTab == 0 && (prayerSearchOpen || prayerSearchQuery.isNotEmpty())) {
@@ -474,7 +476,7 @@ fun PrayersAndNovenasScreen(
             data class Guide(val title: String, val asset: String, val action: () -> Unit, val tag: String)
             val guides = listOf(
                 Guide(currentLanguage.pick("Rosario", "Rosary", "Terço"), ArtMary, onOpenRosary, "nav_rosary"),
-                Guide(currentLanguage.pick("Coronilla", "Divine Mercy", "Coroa da Misericórdia"), ArtDivineMercy, onOpenGuidedChaplet ?: { showChaplet = true }, "open_chaplet_row")
+                Guide(currentLanguage.pick("Coronilla", "Divine Mercy", "Coroa da Misericórdia"), ArtDivineMercy, onOpenGuidedChaplet, "open_chaplet_row")
             )
             AppGrid(guides, columns = if (twoColumns) 2 else 1, spacing = spacing.cardGap, modifier = Modifier.testTag("pray_primary_guides")) { guide, cell ->
                 AppGuidedPrayerCard(
@@ -535,7 +537,6 @@ fun PrayersAndNovenasScreen(
                     },
                     onOpenPrayer = { openFromList(it) },
                     onOpenCategory = { categoryKey = it },
-                    onOpenChaplet = { showChaplet = true },
                     bottomPadding = bottomPadding
                 )
 
@@ -555,29 +556,12 @@ fun PrayersAndNovenasScreen(
                     HowToPrayPage(currentLanguage = currentLanguage, bottomPadding = bottomPadding)
                 }
 
-                PrayersRoute.Chaplet -> {
-                    AppBackHandler { showChaplet = false }
-                    DivineMercyChapletView(
-                        ttsManager = ttsManager,
-                        currentLanguage = currentLanguage,
-                        novenaArtUrl = novenas.firstOrNull { it.id == DivineMercyNovenaId }?.imageUrl,
-                        onOpenNovena = {
-                            showChaplet = false
-                            selectedTab = 1
-                            novenaId = novenas
-                                .firstOrNull { it.id == DivineMercyNovenaId }?.id
-                                ?: novenas.firstOrNull {
-                                    it.title.es.contains("Misericordia", ignoreCase = true)
-                                }?.id
-                            novenaReaderDay = 0
-                        },
-                        bottomPadding = bottomPadding
-                    )
-                }
-
                 is PrayersRoute.Prayer -> {
                     val prayer = repository.vaticanPrayers.first { it.id == r.id }
-                    AppBackHandler { if (onExitContext != null && openPrayerId == consumedPrayerLink) onExitContext() else openPrayerId = null }
+                    AppBackHandler {
+                        if (r.fromMorning) morningPrayerId = null
+                        else if (onExitContext != null && openPrayerId == consumedPrayerLink) onExitContext() else openPrayerId = null
+                    }
                     PrayerDetailView(
                         prayer = prayer,
                         currentLanguage = currentLanguage,
@@ -653,6 +637,14 @@ fun PrayersAndNovenasScreen(
                     )
                     }
                 }
+
+                PrayersRoute.Morning -> MorningPrayersPage(
+                    header = header,
+                    repository = repository,
+                    currentLanguage = currentLanguage,
+                    onOpenLaudes = { morningPrayerId = "laudes" },
+                    bottomPadding = bottomPadding
+                )
 
                 PrayersRoute.Night -> NightPrayersScreen(
                     repository = repository,
@@ -744,12 +736,10 @@ private fun PrayersLanding(
     onListen: (VaticanPrayer) -> Unit,
     onOpenPrayer: (VaticanPrayer) -> Unit,
     onOpenCategory: (String) -> Unit,
-    onOpenChaplet: () -> Unit,
     bottomPadding: Dp
 ) {
     val design = LocalAppDesign.current
     val all = repository.vaticanPrayers
-    var morningRitualExpanded by rememberSaveable { mutableStateOf(false) }
     val dayInfo = remember { LiturgicalCalendar.dayInfo(LiturgicalCalendar.today()) }
     val seasonPrayer = remember(all) {
         val id = seasonPrayerId(dayInfo)
@@ -813,10 +803,6 @@ private fun PrayersLanding(
             }
         }
 
-        morningRitual(all, currentLanguage, morningRitualExpanded) {
-            morningRitualExpanded = !morningRitualExpanded
-        }
-
         if (seasonPrayer != null) {
             item(key = "season_prayer") {
                 PrayerSectionHeader(currentLanguage.pick("Para este tiempo", "For this season", "Para este tempo"))
@@ -861,16 +847,6 @@ private fun PrayersLanding(
             }
         }
 
-        item(key = "guided") {
-            PrayerSectionHeader(currentLanguage.pick("Para profundizar", "Go deeper", "Para aprofundar"))
-            AppGroupedRow(
-                title = currentLanguage.pick("Coronilla: oraciones y devoción", "Chaplet: prayers and devotion", "Coroa: orações e devoção"),
-                position = GroupPosition.Single,
-                onClick = onOpenChaplet,
-                tag = "chaplet_devotion_row"
-            )
-        }
-
         item(key = "seasons") {
             val rows = SeasonalPrayers.mapNotNull { (id, season) -> all.firstOrNull { it.id == id }?.let { it to season } }
             if (rows.isNotEmpty()) {
@@ -910,6 +886,70 @@ private fun PrayersLanding(
                     )
                 }
             }
+        }
+    }
+}
+
+// =================================================================== morning
+
+/**
+ * Orar › Mañana: the owner's morning ritual, open from the start, and Laudes (the bundled selection
+ * and today's full office on iBreviary). Showing it counts as opening the ritual today, which Home's
+ * «Oración del momento» reads.
+ */
+@Composable
+private fun MorningPrayersPage(
+    header: LazyListScope.() -> Unit,
+    repository: CatholicDataRepository,
+    currentLanguage: AppLanguage,
+    onOpenLaudes: () -> Unit,
+    bottomPadding: Dp
+) {
+    val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
+    val today = rememberToday()
+    // Only a morning visit (04:00–11:59) counts as having opened the ritual today.
+    val clock = rememberLifecycleClock()
+    val countsNow = morningRitualCountsAt(clock.hour)
+    LaunchedEffect(today, countsNow) { if (countsNow) MorningRitualLog.markOpened(context, today) }
+    val all = repository.vaticanPrayers
+    var ritualExpanded by rememberSaveable { mutableStateOf(true) }
+    var browserFailed by rememberSaveable { mutableStateOf(false) }
+    val laudes = remember(all) { all.firstOrNull { it.id == "laudes" } }
+    LazyColumn(Modifier.fillMaxSize().testTag("prayers_morning"), contentPadding = PaddingValues(bottom = bottomPadding)) {
+        header()
+        item(key = "morning_lead") { Spacer(Modifier.height(LocalAppDesign.current.spacing.cardGap)) }
+        morningRitual(all, currentLanguage, ritualExpanded) { ritualExpanded = !ritualExpanded }
+        item(key = "morning_laudes") {
+            PrayerSectionHeader(currentLanguage.pick("Laudes", "Lauds", "Laudes"))
+            com.example.ui.design.AppListGroup {
+                if (laudes != null) com.example.ui.design.AppListRow(
+                    currentLanguage.pick("Selección abreviada", "Abridged selection", "Seleção abreviada"),
+                    subtitle = currentLanguage.pick("Para rezar al amanecer", "To pray at daybreak", "Para rezar ao amanhecer"),
+                    leadingIcon = Icons.Outlined.WbSunny,
+                    onClick = onOpenLaudes,
+                    modifier = Modifier.testTag("morning_segment_laudes")
+                )
+                com.example.ui.design.AppListRow(
+                    currentLanguage.pick("Oficio completo de hoy", "Today’s full office", "Ofício completo de hoje"),
+                    subtitle = currentLanguage.pick("En iBreviary, en el navegador", "On iBreviary, in the browser", "No iBreviary, no navegador"),
+                    leadingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
+                    showsNavigationAffordance = false,
+                    onClick = { browserFailed = runCatching { uriHandler.openUri(laudsUrl(currentLanguage, today)) }.isFailure },
+                    modifier = Modifier.testTag("morning_segment_laudes_ibreviary")
+                )
+            }
+            if (browserFailed) Text(
+                currentLanguage.pick(
+                    "No se pudo abrir el navegador. Comprueba si tienes uno disponible.",
+                    "The browser could not open. Check that one is available.",
+                    "Não foi possível abrir o navegador. Confira se há um disponível."
+                ),
+                style = LocalAppTextStyles.current.footnote,
+                color = LocalAppDesign.current.palette.textSecondary,
+                modifier = Modifier.padding(horizontal = LocalAppDesign.current.spacing.gutter, vertical = 8.dp)
+                    .semantics { liveRegion = LiveRegionMode.Polite }
+            )
         }
     }
 }
@@ -1535,321 +1575,6 @@ internal fun PrayerNumberedStep(
             if (!body.isNullOrBlank()) {
                 Spacer(Modifier.height(4.dp))
                 Text(body, style = styles.callout, color = p.textSecondary)
-            }
-        }
-    }
-}
-
-// ================================================================ the chaplet
-
-@Composable
-private fun DivineMercyChapletView(
-    ttsManager: LiturgicalTtsManager,
-    currentLanguage: AppLanguage,
-    novenaArtUrl: String?,
-    onOpenNovena: () -> Unit,
-    bottomPadding: Dp
-) {
-    val design = LocalAppDesign.current
-    val styles = LocalAppTextStyles.current
-    val p = design.palette
-    val currentlySpeaking by ttsManager.currentlySpeaking.collectAsState()
-    val speaking = currentlySpeaking != null
-
-    // 0 = opening prayers, 1 = the five decades, 2 = conclusion, 3 = 3:00 PM
-    var chapletStep by rememberSaveable { mutableIntStateOf(1) }
-    var currentDecade by rememberSaveable { mutableIntStateOf(1) }
-    // 0 = the lead bead (Eternal Father), 1..10 = the small ones (His Passion)
-    var currentBead by rememberSaveable { mutableIntStateOf(0) }
-
-    val title = currentLanguage.pick(
-        "Coronilla de la Divina Misericordia",
-        "Chaplet of Divine Mercy",
-        "Terço da Divina Misericórdia"
-    )
-    AppInlineTitle(title)
-    AppHideTabBar()
-
-    val openingPrayer = when (currentLanguage) {
-        AppLanguage.ES -> "En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.\n\n«Expiraste, Jesús, pero la fuente de vida brotó para las almas y el mar de misericordia se abrió para el mundo entero. ¡Oh fuente de vida, insondable Misericordia Divina!, abarca al mundo entero y derrámate sobre nosotros.\n\n¡Oh Sangre y Agua que brotaste del Corazón de Jesús como una fuente de misericordia para nosotros, en Ti confío! (repetir 3 veces)»\n\n[Padre Nuestro, Ave María, Credo de los Apóstoles]"
-        AppLanguage.EN -> "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n«You expired, Jesus, but the source of life gushed forth for souls, and the ocean of mercy opened up for the whole world. O Fount of Life, unfathomable Divine Mercy, envelop the whole world and empty Yourself out upon us.\n\nO Blood and Water, which gushed forth from the Heart of Jesus as a fount of mercy for us, I trust in You! (repeat 3 times)»\n\n[Our Father, Hail Mary, Apostles' Creed]"
-        AppLanguage.PT -> "Em nome do Pai, e do Filho, e do Espírito Santo. Amém.\n\n«Expirastes, Jesus, mas a fonte da vida brotou para as almas e o mar de misericórdia abriu-se para o mundo inteiro. Ó fonte de vida, insondável Misericórdia Divina, envolvei o mundo inteiro e derramai-vos sobre nós.\n\nÓ Sangue e Água que brotastes do Coração de Jesus como fonte de misericórdia para nós, eu confio em Vós! (repetir 3 vezes)»\n\n[Pai Nosso, Ave Maria, Credo dos Apóstolos]"
-    }
-    val largeBeadPrayer = when (currentLanguage) {
-        AppLanguage.ES -> "Padre Eterno, te ofrezco el Cuerpo y la Sangre, el Alma y la Divinidad de tu amadísimo Hijo, nuestro Señor Jesucristo, como propiciación de nuestros pecados y los del mundo entero."
-        AppLanguage.EN -> "Eternal Father, I offer you the Body and Blood, Soul and Divinity of Your Dearly Beloved Son, Our Lord, Jesus Christ, in atonement for our sins and those of the whole world."
-        AppLanguage.PT -> "Eterno Pai, eu Vos ofereço o Corpo e o Sangue, a Alma e a Divindade de Vosso diletíssimo Filho, Nosso Senhor Jesus Cristo, em expiação dos nossos pecados e dos do mundo inteiro."
-    }
-    val smallBeadPrayer = when (currentLanguage) {
-        AppLanguage.ES -> "Por su dolorosa Pasión, ten misericordia de nosotros y del mundo entero."
-        AppLanguage.EN -> "For the sake of His sorrowful Passion, have mercy on us and on the whole world."
-        AppLanguage.PT -> "Pela Sua dolorosa Paixão, tende misericórdia de nós e do mundo inteiro."
-    }
-    val closingPrayer = when (currentLanguage) {
-        AppLanguage.ES -> "«Santo Dios, Santo Fuerte, Santo Inmortal, ten piedad de nosotros y del mundo entero.» (Repetir 3 veces)\n\nOh Dios Eterno, en quien la misericordia es infinita y el tesoro de compasión inagotable, vuelve a nosotros Tu mirada bondadosa y aumenta Tu misericordia en nosotros, para que en los momentos difíciles no desesperemos ni nos desalentemos, sino que con gran confianza nos sometamos a Tu santa voluntad, que es el Amor y la Misericordia mismos. Amén.\n\n¡Jesús, en Ti confío! (x3)"
-        AppLanguage.EN -> "«Holy God, Holy Mighty One, Holy Immortal One, have mercy on us and on the whole world.» (Repeat 3 times)\n\nEternal God, in whom mercy is endless and the treasury of compassion inexhaustible, look kindly upon us and increase Your mercy in us, that in difficult moments we might not despair nor become despondent, but with great confidence submit ourselves to Your holy will, which is Love and Mercy itself. Amen.\n\nJesus, I trust in You! (x3)"
-        AppLanguage.PT -> "«Santo Deus, Santo Forte, Santo Imortal, tende piedade de nós e do mundo inteiro.» (Repetir 3 vezes)\n\nÓ Deus Eterno, em quem a misericórdia é infinita e o tesouro da compaixão inesgotável, olhai-nos com bondade e aumentai a Vossa misericórdia em nós, para que nos momentos difíceis não desesperemos nem desanimemos, mas com grande confiança nos submetamos à Vossa santa vontade, que é o próprio Amor e a Misericórdia. Amém.\n\nJesus, eu confio em Vós! (x3)"
-    }
-    val hourOfMercyText = when (currentLanguage) {
-        AppLanguage.ES -> "«A las tres de la tarde implora Mi misericordia, especialmente para los pecadores; y aunque sea por un brevísimo momento, sumérgete en Mi Pasión, particularmente en Mi abandono en el momento de la agonía. Esta es la hora de la gran misericordia para todo el mundo. En esta hora no negaré nada al alma que Me pida por los méritos de Mi Pasión» (Diario de Santa Faustina Kowalska, 1320)."
-        AppLanguage.EN -> "«At three o'clock, implore My mercy, especially for sinners; and, if only for a brief moment, immerse yourself in My Passion, particularly in My abandonment at the moment of agony. This is the hour of great mercy for the whole world. In this hour I will refuse nothing to the soul that makes a request of Me in virtue of My Passion» (Diary, 1320)."
-        AppLanguage.PT -> "«Às três horas da tarde implora a Minha misericórdia, especialmente para os pecadores e, ao menos por um breve momento, aprofunda-te na Minha Paixão, particularmente no Meu desamparo no momento da agonia. Esta é a hora da grande misericórdia para o mundo inteiro. Nesta hora nada negarei à alma que Me pedir pelos méritos da Minha Paixão» (Diário, 1320)."
-    }
-    val promise = currentLanguage.pick(
-        "Promesa de Nuestro Señor: «Quienquiera que la rece recibirá gran misericordia a la hora de la muerte... Defenderé como Mi propia gloria a cada alma que rece esta coronilla» (Diario, 687).",
-        "Our Lord's Promise: «Whoever will recite it will receive great mercy at the hour of death... I will defend as My own glory every soul that will say this chaplet» (Diary, 687).",
-        "Promessa de Nosso Senhor: «Quem quer que a recite receberá grande misericórdia na hora da morte... Defenderei como Minha própria glória cada alma que recitar este terço» (Diário, 687)."
-    )
-    val stepNames = when (currentLanguage) {
-        AppLanguage.ES -> listOf("Inicio", "Decenas", "Cierre", "15:00")
-        AppLanguage.EN -> listOf("Opening", "Decades", "Closing", "3:00 PM")
-        AppLanguage.PT -> listOf("Início", "Dezenas", "Final", "15:00")
-    }
-    val beadPrayer = if (currentBead == 0) largeBeadPrayer else smallBeadPrayer
-    val listenLabel = currentLanguage.pick("Escuchar", "Listen", "Ouvir")
-    val stopLabel = currentLanguage.pick("Detener", "Stop", "Parar")
-
-    @Composable
-    fun ListenCapsule(text: String) {
-        AppSecondaryCapsule(
-            label = if (speaking) stopLabel else listenLabel,
-            onClick = { if (speaking) ttsManager.stop() else ttsManager.speakSingle(text, title = title) },
-            icon = if (speaking) Icons.Filled.Stop else Icons.Outlined.Headphones,
-            tag = "chaplet_tts_button",
-            modifier = Modifier.semantics {
-                stateDescription = if (speaking) currentLanguage.pick("Narrando", "Narrating", "Narrando")
-                else currentLanguage.pick("Detenido", "Stopped", "Parado")
-            }
-        )
-    }
-
-    LazyColumn(Modifier.fillMaxSize().testTag("chaplet_screen"), contentPadding = PaddingValues(bottom = bottomPadding)) {
-        item(key = "hero") {
-            AppDetailHeader(
-                title = title,
-                assetPath = rememberFirstAsset(ArtDivineMercy, "heroes/divine_mercy.jpg"),
-                meta = currentLanguage.pick(
-                    "Revelada a santa Faustina en Vilna, 1935",
-                    "Revealed to St. Faustina in Vilnius, 1935",
-                    "Revelado a santa Faustina em Vilna, 1935"
-                ),
-                imageHeight = 340.dp,
-                modifier = Modifier
-                    .testTag("chaplet_hero")
-                    .semantics { contentDescription = title }
-            )
-        }
-        item(key = "promise") {
-            Text(
-                promise,
-                style = styles.reading.copy(fontStyle = FontStyle.Italic),
-                color = p.textSecondary,
-                modifier = Modifier.padding(horizontal = design.spacing.gutter)
-            )
-            Spacer(Modifier.height(24.dp))
-            AppSegmentedTabs(
-                options = stepNames,
-                selectedIndex = chapletStep,
-                onSelect = { chapletStep = it },
-                modifier = Modifier.testTag("chaplet_parts")
-            )
-            Spacer(Modifier.height(28.dp))
-        }
-
-        when (chapletStep) {
-            0 -> item(key = "opening") {
-                Column(Modifier.padding(horizontal = design.spacing.gutter)) {
-                    Text(
-                        currentLanguage.pick("Oraciones iniciales", "Opening prayers", "Orações iniciais"),
-                        style = styles.title2, color = p.textPrimary
-                    )
-                    Spacer(Modifier.height(14.dp))
-                    PrayerReadingParagraphs(openingPrayer)
-                    Spacer(Modifier.height(24.dp))
-                    ListenCapsule(openingPrayer)
-                    Spacer(Modifier.height(14.dp))
-                    AppPrimaryCapsule(
-                        label = currentLanguage.pick("Comenzar la 1ª decena", "Begin the 1st decade", "Começar a 1ª dezena"),
-                        onClick = {
-                            chapletStep = 1
-                            currentDecade = 1
-                            currentBead = 0
-                        },
-                        icon = Icons.Filled.PlayArrow,
-                        tag = "chaplet_begin_decades"
-                    )
-                }
-            }
-
-            1 -> item(key = "decades") {
-                val position = (currentDecade - 1) * (ChapletBeadsPerDecade + 1) + currentBead + 1
-                val total = ChapletDecades * (ChapletBeadsPerDecade + 1)
-                val atLastBead = currentBead == ChapletBeadsPerDecade && currentDecade == ChapletDecades
-                val canGoBack = currentBead > 0 || currentDecade > 1
-                Column(Modifier.padding(horizontal = design.spacing.gutter)) {
-                    Text(
-                        if (currentBead == 0) currentLanguage.pick(
-                            "Decena $currentDecade de $ChapletDecades",
-                            "Decade $currentDecade of $ChapletDecades",
-                            "Dezena $currentDecade de $ChapletDecades"
-                        ) else currentLanguage.pick(
-                            "Decena $currentDecade de $ChapletDecades · cuenta $currentBead de $ChapletBeadsPerDecade",
-                            "Decade $currentDecade of $ChapletDecades · bead $currentBead of $ChapletBeadsPerDecade",
-                            "Dezena $currentDecade de $ChapletDecades · conta $currentBead de $ChapletBeadsPerDecade"
-                        ),
-                        style = styles.footnote,
-                        color = p.textSecondary
-                    )
-                    Spacer(Modifier.height(8.dp))
-                    AppProgressBar(
-                        position.toFloat() / total,
-                        modifier = Modifier.semantics {
-                            stateDescription = currentLanguage.pick("Paso $position de $total", "Step $position of $total", "Passo $position de $total")
-                        }
-                    )
-                    Spacer(Modifier.height(22.dp))
-                    Text(
-                        if (currentBead == 0) currentLanguage.pick("Cuenta grande · Padre Eterno", "Lead bead · Eternal Father", "Conta grande · Eterno Pai")
-                        else currentLanguage.pick("Cuenta pequeña · Dolorosa Pasión", "Small bead · His sorrowful Passion", "Conta pequena · Dolorosa Paixão"),
-                        style = styles.title2,
-                        color = p.textPrimary
-                    )
-                    Spacer(Modifier.height(18.dp))
-                    BeadRail(
-                        activeIndex = currentBead,
-                        onSelect = { currentBead = it },
-                        currentLanguage = currentLanguage
-                    )
-                    Spacer(Modifier.height(20.dp))
-                    PrayerReadingText(beadPrayer, highlighted = currentlySpeaking == beadPrayer)
-                    Spacer(Modifier.height(28.dp))
-                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                        AppTransportBar(
-                            isPlaying = speaking,
-                            onPlayPause = { if (speaking) ttsManager.stop() else ttsManager.speakSingle(beadPrayer, title = title) },
-                            onPrevious = if (canGoBack) ({
-                                if (currentBead > 0) currentBead-- else {
-                                    currentDecade--
-                                    currentBead = ChapletBeadsPerDecade
-                                }
-                            }) else null,
-                            onNext = if (!atLastBead) ({
-                                if (currentBead < ChapletBeadsPerDecade) currentBead++ else {
-                                    currentDecade++
-                                    currentBead = 0
-                                }
-                            }) else null,
-                            previousLabel = currentLanguage.pick("Atrás", "Back", "Voltar"),
-                            nextLabel = currentLanguage.pick("Avanzar", "Next", "Avançar"),
-                            playLabel = listenLabel,
-                            pauseLabel = stopLabel,
-                            tagPrefix = "chaplet_transport",
-                            modifier = Modifier.testTag("chaplet_tts_button")
-                        )
-                    }
-                    if (atLastBead) {
-                        Spacer(Modifier.height(18.dp))
-                        AppPrimaryCapsule(
-                            label = currentLanguage.pick("Ir a la conclusión", "Go to the conclusion", "Ir à conclusão"),
-                            onClick = { chapletStep = 2 },
-                            tag = "chaplet_to_conclusion"
-                        )
-                    }
-                }
-            }
-
-            2 -> item(key = "closing") {
-                Column(Modifier.padding(horizontal = design.spacing.gutter)) {
-                    Text(
-                        currentLanguage.pick(
-                            "Doxología trinitaria y conclusión",
-                            "Trinitarian doxology and conclusion",
-                            "Doxologia trinitária e conclusão"
-                        ),
-                        style = styles.title2, color = p.textPrimary
-                    )
-                    Spacer(Modifier.height(14.dp))
-                    PrayerReadingParagraphs(closingPrayer)
-                    Spacer(Modifier.height(24.dp))
-                    ListenCapsule(closingPrayer)
-                }
-                PrayerSectionHeader(currentLanguage.pick("Rezar la novena de 9 días", "Pray the 9-day novena", "Rezar a novena de 9 dias"))
-                Box(Modifier.padding(horizontal = design.spacing.gutter)) {
-                    RemoteArtCard(
-                        title = currentLanguage.pick("Divina Misericordia", "Divine Mercy", "Divina Misericórdia"),
-                        eyebrow = currentLanguage.pick("Novena a la", "Novena to the", "Novena à"),
-                        meta = currentLanguage.pick("9 días", "9 days", "9 dias"),
-                        imageUrl = novenaArtUrl,
-                        fallbackAsset = rememberFirstAsset(ArtDivineMercy, ArtChrist),
-                        aspectRatio = 2.1f,
-                        onClick = onOpenNovena,
-                        tag = "chaplet_open_novena"
-                    )
-                }
-            }
-
-            else -> item(key = "hour") {
-                Column(Modifier.padding(horizontal = design.spacing.gutter)) {
-                    Text(currentLanguage.pick("15:00", "3:00 PM", "15:00"), style = styles.footnote, color = p.textSecondary)
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        currentLanguage.pick("La Hora de la Misericordia", "The Hour of Mercy", "A Hora da Misericórdia"),
-                        style = styles.title2, color = p.textPrimary
-                    )
-                    Spacer(Modifier.height(14.dp))
-                    PrayerReadingParagraphs(hourOfMercyText)
-                    Spacer(Modifier.height(24.dp))
-                    ListenCapsule(hourOfMercyText)
-                }
-            }
-        }
-    }
-}
-
-/** The decade: a lead bead and ten small ones; told = filled, current = action. */
-@Composable
-private fun BeadRail(activeIndex: Int, onSelect: (Int) -> Unit, currentLanguage: AppLanguage) {
-    val p = LocalAppDesign.current.palette
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .heightIn(min = 44.dp)
-            .testTag("chaplet_bead_rail"),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        repeat(ChapletBeadsPerDecade + 1) { index ->
-            val active = index == activeIndex
-            val told = index < activeIndex
-            val fill by animateColorAsState(
-                when {
-                    active -> p.action
-                    told -> p.textSecondary.copy(alpha = 0.55f)
-                    else -> Color.Transparent
-                },
-                tween(200),
-                label = "bead"
-            )
-            val size = if (index == 0) 18.dp * ChapletLeadBeadScale else 18.dp
-            Box(
-                Modifier
-                    .size(30.dp, 44.dp)
-                    .lumenPress({ onSelect(index) }, 0.85f)
-                    .semantics {
-                        contentDescription = if (index == 0) currentLanguage.pick("Cuenta grande", "Lead bead", "Conta grande")
-                        else currentLanguage.pick("Cuenta $index", "Bead $index", "Conta $index")
-                        this.selected = active
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                Box(
-                    Modifier
-                        .size(size)
-                        .clip(CircleShape)
-                        .then(if (fill == Color.Transparent) Modifier.lumenGlass(CircleShape, lifted = false) else Modifier)
-                        .background(fill)
-                        .border(1.dp, if (active) Color.Transparent else p.separator, CircleShape)
-                )
             }
         }
     }

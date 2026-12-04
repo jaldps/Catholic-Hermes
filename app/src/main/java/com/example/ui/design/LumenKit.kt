@@ -51,12 +51,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import kotlin.math.roundToInt
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -1083,7 +1085,7 @@ object LumenKit : AppKit {
     }
 
     @Composable
-    override fun SegmentedTabs(options: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier, optionTags: List<String?>, optionDescriptions: List<String?>) {
+    override fun SegmentedTabs(options: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier, optionTags: List<String?>, optionDescriptions: List<String?>, compactOptions: List<String>) {
         if (LocalHeaderPlacement.current == AppHeaderPlacement.SidePanel) {
             val design = LocalAppDesign.current
             val p = design.palette
@@ -1118,11 +1120,58 @@ object LumenKit : AppKit {
         BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)) {
             val density = LocalDensity.current
             val measure = rememberTextMeasurer()
-            val widths = options.map { label ->
-                (measure.measure(AnnotatedString(label), styles.subhead.copy(fontWeight = FontWeight.SemiBold), maxLines = 1).size.width / density.density + 24f).coerceAtLeast(48f)
+            val labelStyle = styles.subhead.copy(fontWeight = FontWeight.SemiBold)
+            fun textWidthsOf(labels: List<String>) = labels.map { label ->
+                measure.measure(AnnotatedString(label), labelStyle, maxLines = 1).size.width / density.density
             }
-            val slotWidth = (maxWidth.value - 8f - (options.size - 1) * 4f) / options.size
-            val scrolling = widths.any { it > slotWidth }
+            fun widthsOf(labels: List<String>, pad: Float, scale: Float = 1f) =
+                textWidthsOf(labels).map { (it * scale + 2 * pad).coerceAtLeast(48f) }
+            fun trackOf(gap: Float, edge: Float) = maxWidth.value - 2 * edge - (options.size - 1) * gap
+            val track = trackOf(4f, 4f)
+            fun fits(w: List<Float>) = w.sum() <= track
+            // Full words first, with a little less padding if that is all they need; where they still
+            // cannot share the track (320 dp at 130 % text), the compact words, and only then less
+            // padding around them. Last, the compact words step down in size, never below the
+            // labels' size at 100 % text, keeping 6 dp beside each word. Tightest, the gaps and the
+            // track's edge narrow to 2 dp and only the selected word keeps 6 dp (4 dp beside the
+            // others), its 4 dp more reserved whichever segment is chosen, so nothing jumps when
+            // the selection moves. A track that still cannot fit scrolls.
+            val compact = compactOptions.size == options.size
+            val fullWidths = widthsOf(options, 12f)
+            // The app's own text size and the system's together: never smaller than at 100 %.
+            val floor = 1f / (com.example.ui.theme.LocalAppFontScale.current * density.fontScale).coerceAtLeast(1f)
+            fun shrinkIn(room: Float, pad: Float, reserve: Float = 0f): Float? = if (!compact) null else {
+                val text = textWidthsOf(compactOptions).sum() + options.size * 1f
+                (((room - options.size * 2 * pad - reserve) / text).coerceAtMost(1f)).takeIf { it >= floor }
+            }
+            val selectedExtra = 4f // 6 dp beside the selected word against 4 dp beside the others.
+            val shrinkNormal = shrinkIn(track, 6f)
+            val shrinkTight = shrinkIn(trackOf(2f, 2f), 4f, selectedExtra)
+            // Labels, padding beside each word, word scale, the gap between segments (also the
+            // track's edge), and whether the selected segment alone takes [selectedExtra].
+            data class Fit(val labels: List<String>, val pad: Float, val scale: Float = 1f, val gap: Float = 4f, val tight: Boolean = false)
+            val fit = when {
+                fits(fullWidths) || !compact -> Fit(options, 12f)
+                fits(widthsOf(options, 8f)) -> Fit(options, 8f)
+                fits(widthsOf(compactOptions, 12f)) -> Fit(compactOptions, 12f)
+                fits(widthsOf(compactOptions, 8f)) -> Fit(compactOptions, 8f)
+                fits(widthsOf(compactOptions, 6f)) -> Fit(compactOptions, 6f)
+                shrinkNormal != null -> Fit(compactOptions, 6f, shrinkNormal)
+                shrinkTight != null -> Fit(compactOptions, 4f, shrinkTight, gap = 2f, tight = true)
+                else -> Fit(compactOptions, 12f)
+            }
+            val labels = fit.labels
+            val hPad = fit.pad
+            val labelScale = fit.scale
+            val gapDp = fit.gap
+            val usable = trackOf(gapDp, gapDp)
+            val widths = if (labels === options && hPad == 12f) fullWidths else widthsOf(labels, hPad, labelScale)
+            val slotWidth = usable / options.size
+            val uneven = widths.any { it > slotWidth }
+            // Labels too wide for equal slots but that fit together share the track in proportion to
+            // their width (four segments on a phone); only a track that cannot fit them scrolls.
+            val proportional = uneven && widths.sum() + (if (fit.tight) selectedExtra else 0f) <= usable
+            val scrolling = uneven && !proportional
             val initialOffset = if (scrolling) ((widths.take(selectedIndex.coerceAtLeast(0)).sum() + selectedIndex * 4f) * density.density).toInt() else 0
             val scrollState = rememberScrollState(initial = initialOffset)
             val still = design.reduceMotion || androidx.compose.ui.platform.LocalInspectionMode.current
@@ -1132,33 +1181,64 @@ object LumenKit : AppKit {
                 else androidx.compose.animation.core.spring(dampingRatio = 0.76f, stiffness = 420f),
                 label = "segmentThumb"
             )
+            // Tightest mode: each slot is its word plus 4 dp a side and a share of any room left; the
+            // selected one (following the thumb) has 4 dp more, so its word keeps 6 dp a side.
+            fun tightSlots(at: Float): List<Float> {
+                val spare = (usable - widths.sum() - selectedExtra).coerceAtLeast(0f)
+                return widths.mapIndexed { i, w ->
+                    w + spare * w / widths.sum() + selectedExtra * (1f - kotlin.math.abs(at - i)).coerceIn(0f, 1f)
+                }
+            }
+            // A scrolling track keeps the chosen segment in view (centred when it can be).
+            if (scrolling) LaunchedEffect(selectedIndex) {
+                val i = selectedIndex.coerceIn(0, options.lastIndex)
+                val start = (4f + widths.take(i).sum() + i * 4f) * density.density
+                val target = (start + widths[i] * density.density / 2f - constraints.maxWidth / 2f)
+                    .roundToInt().coerceIn(0, scrollState.maxValue)
+                if (still) scrollState.scrollTo(target) else scrollState.animateScrollTo(target)
+            }
             Box(Modifier.fillMaxWidth().lumenGlass(shape, lifted = false).clip(shape)) {
-                // One thumb slides between equal slots; a scrolling track
-                // (labels wider than their slot) lights the selected item instead.
+                // One thumb slides between the slots, equal or (labels too wide for equal slots)
+                // proportional to each label; a scrolling track lights the selected item instead.
                 if (!scrolling && !design.isSanctuary) {
+                    val weights = if (proportional) widths else List(options.size) { 1f }
                     Box(
-                        Modifier.matchParentSize().padding(4.dp).layout { measurable, constraints ->
-                            val gap = 4.dp.roundToPx()
-                            val slot = (constraints.maxWidth - gap * (options.size - 1)) / options.size
-                            val placeable = measurable.measure(constraints.copy(minWidth = slot, maxWidth = slot))
+                        Modifier.matchParentSize().padding(gapDp.dp).layout { measurable, constraints ->
+                            val gap = gapDp.dp.toPx()
+                            val free = constraints.maxWidth - gap * (options.size - 1)
+                            val slots = if (fit.tight) tightSlots(position).let { t -> t.map { free * it / t.sum() } }
+                                else weights.map { free * it / weights.sum() }
+                            val starts = slots.runningFold(0f) { x, w -> x + w + gap }
+                            // Between two slots the thumb moves and resizes with the same spring.
+                            val from = position.toInt().coerceIn(0, options.lastIndex)
+                            val to = (from + 1).coerceAtMost(options.lastIndex)
+                            val t = position - from
+                            val x = starts[from] + (starts[to] - starts[from]) * t
+                            val w = (slots[from] + (slots[to] - slots[from]) * t).roundToInt().coerceAtLeast(0)
+                            val placeable = measurable.measure(constraints.copy(minWidth = w, maxWidth = w))
                             layout(constraints.maxWidth, placeable.height) {
-                                placeable.place((position * (slot + gap)).toInt(), 0)
+                                placeable.place(x.roundToInt(), 0)
                             }
                         }
                     ) { Box(Modifier.fillMaxSize().liquidPane(shape, thumb)) }
                 }
                 Row(
                     Modifier.fillMaxWidth().height(IntrinsicSize.Min)
-                        .then(if (scrolling) Modifier.horizontalScroll(scrollState) else Modifier).padding(4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                        .then(if (scrolling) Modifier.segmentScrollFades(scrollState)
+                            .horizontalScroll(scrollState) else Modifier).padding(gapDp.dp),
+                    horizontalArrangement = Arrangement.spacedBy(gapDp.dp)
                 ) {
-                    options.forEachIndexed { index, label ->
+                    labels.forEachIndexed { index, label ->
                         val active = index == selectedIndex
+                        // A compact word still announces the full option.
+                        val description = optionDescriptions.getOrNull(index) ?: options[index].takeIf { it != label }
                         // Catholic1 §5.5: idle segments in primary ink, Medium weight.
                         val ink by animateColorAsState(if (active) onThumb else if (design.isCatholic1) p.textPrimary else p.textSecondary,
                             tween(design.motion.fastMillis), label = "segmentInk")
                         Box(
-                            (if (scrolling) Modifier.widthIn(min = 48.dp) else Modifier.weight(1f)).heightIn(min = 48.dp)
+                            (if (scrolling) Modifier.widthIn(min = 48.dp)
+                                else if (fit.tight) Modifier.weight(tightSlots(position)[index])
+                                else Modifier.weight(if (proportional) widths[index] else 1f)).heightIn(min = 48.dp)
                                 .then(
                                     if (active && design.isSanctuary) Modifier.clip(shape).background(p.action)
                                     else if (active && scrolling) Modifier.liquidPane(shape, thumb)
@@ -1168,16 +1248,17 @@ object LumenKit : AppKit {
                                 .lumenPress({ onSelect(index) }, role = Role.Tab, shape = shape)
                                 .semantics {
                                     selected = active
-                                    optionDescriptions.getOrNull(index)?.let { contentDescription = it }
+                                    description?.let { contentDescription = it }
                                 }
                                 .then(optionTags.getOrNull(index)?.let { Modifier.testTag(it) } ?: Modifier)
-                                .padding(horizontal = 12.dp, vertical = 11.dp),
+                                .padding(horizontal = hPad.dp, vertical = 11.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(label, style = styles.subhead.copy(fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
+                            Text(label, style = styles.subhead.copy(fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                                    fontSize = styles.subhead.fontSize * labelScale),
                                 color = ink,
                                 maxLines = 1, textAlign = TextAlign.Center,
-                                modifier = if (optionDescriptions.getOrNull(index) != null) Modifier.clearAndSetSemantics {} else Modifier)
+                                modifier = if (description != null) Modifier.clearAndSetSemantics {} else Modifier)
                         }
                     }
                 }
@@ -1370,4 +1451,24 @@ private fun Catholic1CompactTitle(title: String, startPad: Dp, endPad: Dp, modif
             modifier = Modifier.align(Alignment.Center).fillMaxWidth().then(titleSpace).testTag("app_bar_title")
         )
     }
+}
+
+/** A scrolling segment track fades out at the edge it can still scroll towards. */
+private fun Modifier.segmentScrollFades(scroll: androidx.compose.foundation.ScrollState): Modifier = drawWithContent {
+    // Read while drawing, so the edges follow every scroll without a recomposition.
+    val back = scroll.value > 0
+    val forward = scroll.value < scroll.maxValue
+    if (!back && !forward) { drawContent(); return@drawWithContent }
+    val fade = 28.dp.toPx().coerceAtMost(size.width / 3f)
+    val span = (fade / size.width.coerceAtLeast(1f)).coerceIn(0f, 0.5f)
+    drawContext.canvas.saveLayer(androidx.compose.ui.geometry.Rect(Offset.Zero, size), androidx.compose.ui.graphics.Paint())
+    drawContent()
+    drawRect(
+        Brush.horizontalGradient(
+            0f to (if (back) Color.Transparent else Color.Black), span to Color.Black,
+            (1f - span) to Color.Black, 1f to (if (forward) Color.Transparent else Color.Black)
+        ),
+        blendMode = androidx.compose.ui.graphics.BlendMode.DstIn
+    )
+    drawContext.canvas.restore()
 }

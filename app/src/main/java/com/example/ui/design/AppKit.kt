@@ -155,7 +155,8 @@ interface AppKit {
         onSelect: (Int) -> Unit,
         modifier: Modifier,
         optionTags: List<String?>,
-        optionDescriptions: List<String?>
+        optionDescriptions: List<String?>,
+        compactOptions: List<String> = emptyList()
     )
 
     /** Scrollable filter chips for larger option sets. */
