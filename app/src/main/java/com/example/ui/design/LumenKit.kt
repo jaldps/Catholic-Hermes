@@ -1126,12 +1126,14 @@ object LumenKit : AppKit {
             }
             val track = maxWidth.value - 8f - (options.size - 1) * 4f
             fun fits(w: List<Float>) = w.sum() <= track
-            // Full words first; where they cannot share the track (320 dp at 130 % text), the compact
-            // words, and only then less padding around them. A track that still cannot fit scrolls.
+            // Full words first, with a little less padding if that is all they need; where they still
+            // cannot share the track (320 dp at 130 % text), the compact words, and only then less
+            // padding around them. A track that still cannot fit scrolls.
             val compact = compactOptions.size == options.size
             val fullWidths = widthsOf(options, 12f)
             val (labels, hPad) = when {
                 fits(fullWidths) || !compact -> options to 12f
+                fits(widthsOf(options, 8f)) -> options to 8f
                 fits(widthsOf(compactOptions, 12f)) -> compactOptions to 12f
                 fits(widthsOf(compactOptions, 8f)) -> compactOptions to 8f
                 fits(widthsOf(compactOptions, 4f)) -> compactOptions to 4f
