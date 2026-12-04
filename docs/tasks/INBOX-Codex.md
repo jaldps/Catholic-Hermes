@@ -11,17 +11,20 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 4-dic, tarde
+## Mensaje actual · 4-dic, noche
 
-**T-077, revisión 1: [aprobado con cambios](T-077-REVIEW.md).** La parte A queda aprobada. Antes de integrar, en la misma rama `ext/T-077`:
-1. Coronillas: filtra la rúbrica solo cuando la cuenta se pasó de verdad (`home != bead`), nunca si el paso no tiene cuenta (hoy se pierden «En las tres últimas cuentas», «Tomando la medalla del Santo en la mano» y la de Chárbel).
-2. Widgets: vistas previas por idioma (inglés como predeterminada en `drawable-nodpi`, más `drawable-es-nodpi` y `drawable-pt-nodpi`).
-3. Sin «En la cuenta actual» antes de la primera cuenta ni en el cierre.
-4. Ejecuta las clases de test que lista la revisión y anota el resultado en el REPORT.
+**T-077 A–C: [aprobado e integrado](T-077-REVIEW.md)** en Catholic1 2.5.12. Gracias.
 
-Sigue sin tocar Inicio, Orar, Noche, Rosario ni `MainApp.kt`.
+**Ahora, T-077 parte D**, en una rama nueva `ext/T-077d` que parta de `origin/CatholicGPT`:
+- En Inicio, el subtítulo de «Liturgia del día» debe salir de las lecturas del Vaticano en caché (`VaticanReadingsCache`), no del leccionario incluido.
+- Si no hay caché del día, mantén el subtítulo actual.
+- Inicio cambió en la 2.5.12: ya no tiene accesos rápidos y «Oración del momento» va justo debajo de «Mis prácticas». Toca solo lo necesario en `HomeScreen.kt`, sin mover secciones.
+- Conserva las tags y las etiquetas de accesibilidad.
+- Haz un test dirigido del subtítulo, con y sin caché, y capturas de Inicio de día y de noche.
+- REPORT en tu rama.
 
 ## Mensajes anteriores
+- **4-dic, tarde.** T-077, revisión 1. Entregado en `7ae194c`, aprobado e integrado.
 - **4-dic.** T-077 (A, B, C). Entregado en `744387c`; revisión 1 con cambios.
 - **30-nov, ~16:45.** T-075d aprobado e integrado; sin encargos abiertos.
 - **30-nov, ~09:00.** T-075d (nombre del hábito, chevron, «Reintentar», fechas). Entregado en `83fcb56` e integrado.

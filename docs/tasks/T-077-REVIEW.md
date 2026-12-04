@@ -11,3 +11,14 @@
 4. **Ejecuta y anota en el REPORT:** `ChapletWalkInvariantsTest`, `ChapletFlowTest`, `ChapletGuideAuditTest`, `ChapletCatalogTest`, `WidgetRemoteViewsTest`, `WidgetShotTest`, `StudyCourseIntegrityTest`, `StudyCourseCatalogUiTest` (solo esas clases).
 
 Nota del coordinador: las 15 diferencias del validador de fidelidad venían de los arreglos de la 2.5.11 (no de tu rama). Ya está corregido en el validador (entiende `{{nombre}}`/`{{he|she}}` y la corrección «0 → O»); se integrará junto con tu entrega.
+
+# T-077 · Revisión 2 (4-dic · `ext/T-077` @ `7ae194c`)
+
+**APROBADO E INTEGRADO** en `CatholicGPT`, Catholic1 2.5.12.
+
+- **Rúbricas:** el filtro solo actúa si el paso tenía cuenta y la mano ya la pasó (`passedBead`). Las instrucciones de Pasiones de Cristo, san Antonio y san Chárbel se conservan en los tres idiomas. Sin pista neutra antes de la primera cuenta ni en el cierre.
+- **Vistas previas:** inglés en `drawable-nodpi`, español y portugués en sus carpetas. Las nueve imágenes están en el idioma de su carpeta.
+- **Tests:** el coordinador los repitió aparte. Pasaron 35 de 35 casos en `ChapletWalkInvariantsTest`, `ChapletFlowTest`, `ChapletGuideAuditTest`, `ChapletCatalogTest`, `WidgetRemoteViewsTest`, `StudyCourseIntegrityTest` y `StudyCourseCatalogUiTest`.
+- **(L) Seguimiento:** `ChapletFlowTest` ya no entra por el selector del Rosario, que se retiró. Cuando exista la entrada nueva, cúbrela con un test de navegación.
+
+La **parte D** queda abierta: Inicio ya está asentado. Ver el buzón de Codex.
