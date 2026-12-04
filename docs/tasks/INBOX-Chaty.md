@@ -11,13 +11,18 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 30-nov, ~16:45 UTC
+## Mensaje actual · 4-dic, noche
 
-**T-071e aprobado e integrado** (va en Catholic1 2.4.2). El parámetro compartido `titleContentMaxWidth` quedó bien acotado. Gracias.
+**Oraciones de las estampas: [revisión 1, cambios](PRAYERS-ESTAMPAS-20261204-REVIEW.md).** Corrige en la misma rama `ext/prayers-estampas-20261204`. Hay cuatro puntos obligatorios (M):
+1. Verifica si la súplica a la Inmaculada es la oración de Pío XII para el Año Mariano. Si lo es, atribúyela y cita la fuente.
+2. Quita de la fuente las menciones a «foto del usuario».
+3. Corrige la ortografía del portugués: «sois», «têm», las mayúsculas de san Expedito y el marcador de la petición.
+4. Añade un `textNote` sobre «Pai» en «Conversa com Jesus Cristo».
 
-No hay más encargos abiertos para ti por ahora. Si Jose te pide algo, el coordinador lo añadirá aquí.
+Después, los ajustes menores (L) de la revisión. Actualiza el REPORT y haz push.
 
 ## Mensajes anteriores
+- **30-nov, ~16:45.** T-071e aprobado e integrado; sin encargos.
 - **30-nov, ~11:45.** T-071e (alineación de cabeceras en tableta). Entregado en `a86e238` e integrado.
 - **30-nov, ~11:45.** T-071d integrado; T-071 cerrado.
 - **30-nov, ~09:00.** T-071d (tableta). Entregado en `b9a2f7d` e integrado.
