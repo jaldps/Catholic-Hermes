@@ -391,6 +391,7 @@ private fun AppHeaderFrame(
     eyebrowTag: String? = null,
     eyebrowActionLabel: String? = null,
     titleContentMaxWidth: Dp? = null,
+    titleLeading: (@Composable () -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     when (LocalHeaderPlacement.current) {
@@ -419,7 +420,7 @@ private fun AppHeaderFrame(
         // so a section root opened from Explore keeps `largeTitle`.
         Catholic1Banner(title, root, showLogo = root && LocalBackOverrides.current?.effective == null,
             edgeToEdge, modifier, eyebrow, meta, metaIcon, titleTag, actions, eyebrowAction, eyebrowTag, eyebrowActionLabel,
-            titleContentMaxWidth)
+            titleContentMaxWidth, titleLeading)
         return
     }
     val design = LocalAppDesign.current
@@ -603,7 +604,8 @@ private fun Catholic1Banner(
     eyebrowAction: (() -> Unit)? = null,
     eyebrowTag: String? = null,
     eyebrowActionLabel: String? = null,
-    titleContentMaxWidth: Dp? = null
+    titleContentMaxWidth: Dp? = null,
+    titleLeading: (@Composable () -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
@@ -701,36 +703,41 @@ private fun Catholic1Banner(
                 )
             }
         }
-        Column(
+        Row(
             Modifier.align(Alignment.CenterHorizontally)
                 .then(if (titleContentMaxWidth != null) {
                     Modifier.widthIn(max = titleContentMaxWidth + design.spacing.gutter * 2)
                 } else Modifier)
                 .fillMaxWidth()
                 .padding(horizontal = design.spacing.gutter)
-                .padding(top = 2.dp, bottom = 12.dp)
+                .padding(top = 2.dp, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            if (eyebrow != null) {
-                if (eyebrowAction != null) {
-                    Row(Modifier.heightIn(min = 48.dp).semantics {
-                        if (eyebrowActionLabel != null) onClick(label = eyebrowActionLabel, action = null)
-                    }.lumenPress(eyebrowAction).tagged(eyebrowTag),
-                        verticalAlignment = Alignment.CenterVertically) {
-                        Text(eyebrow, style = styles.subhead.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium), color = p.accent,
-                            modifier = Modifier.weight(1f, fill = false))
-                        AppChevron(Modifier.padding(start = 4.dp), tint = p.accent)
-                    }
-                } else Text(eyebrow, style = styles.subhead, color = p.textSecondary, maxLines = appMaxLines(2), overflow = TextOverflow.Ellipsis)
-                Spacer(Modifier.height(2.dp))
-            }
-            Text(title, style = if (root) styles.largeTitle else styles.title1, color = p.textPrimary,
-                modifier = Modifier.semantics { heading() }.tagged(titleTag))
-            if (meta != null) Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (metaIcon != null) {
-                    Icon(metaIcon, null, tint = p.textSecondary, modifier = Modifier.size(18.dp))
-                    Spacer(Modifier.width(8.dp))
+            titleLeading?.invoke()
+            Column(Modifier.weight(1f)) {
+                if (eyebrow != null) {
+                    if (eyebrowAction != null) {
+                        Row(Modifier.heightIn(min = 48.dp).semantics {
+                            if (eyebrowActionLabel != null) onClick(label = eyebrowActionLabel, action = null)
+                        }.lumenPress(eyebrowAction).tagged(eyebrowTag),
+                            verticalAlignment = Alignment.CenterVertically) {
+                            Text(eyebrow, style = styles.subhead.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium), color = p.accent,
+                                modifier = Modifier.weight(1f, fill = false))
+                            AppChevron(Modifier.padding(start = 4.dp), tint = p.accent)
+                        }
+                    } else Text(eyebrow, style = styles.subhead, color = p.textSecondary, maxLines = appMaxLines(2), overflow = TextOverflow.Ellipsis)
+                    Spacer(Modifier.height(2.dp))
                 }
-                Text(meta, style = styles.subhead, color = p.textSecondary)
+                Text(title, style = if (root) styles.largeTitle else styles.title1, color = p.textPrimary,
+                    modifier = Modifier.semantics { heading() }.tagged(titleTag))
+                if (meta != null) Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    if (metaIcon != null) {
+                        Icon(metaIcon, null, tint = p.textSecondary, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                    }
+                    Text(meta, style = styles.subhead, color = p.textSecondary)
+                }
             }
         }
     }
@@ -790,13 +797,15 @@ fun AppDetailHeader(
     eyebrowTag: String? = null,
     eyebrowActionLabel: String? = null,
     titleContentMaxWidth: Dp? = null,
+    /** Optional content artwork alongside the title in Catholic1. */
+    titleLeading: (@Composable () -> Unit)? = null,
     actions: @Composable RowScope.() -> Unit = {}
 ) {
     val edgeToEdge = appScreenInsets().calculateTopPadding() > 0.dp
     AppHeaderFrame(title, root = root, edgeToEdge = edgeToEdge, modifier = modifier, assetPath = assetPath,
         imageUrl = imageUrl, eyebrow = eyebrow, meta = meta, metaIcon = metaIcon, titleTag = titleTag,
         eyebrowAction = eyebrowAction, eyebrowTag = eyebrowTag, eyebrowActionLabel = eyebrowActionLabel,
-        titleContentMaxWidth = titleContentMaxWidth, actions = actions)
+        titleContentMaxWidth = titleContentMaxWidth, titleLeading = titleLeading, actions = actions)
 }
 
 /**

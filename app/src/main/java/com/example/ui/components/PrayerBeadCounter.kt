@@ -382,10 +382,11 @@ fun BeadReel(
     height: Dp = 70.dp,
     orientation: Orientation = Orientation.Horizontal,
     style: BeadStyle = BeadStyle.Plain,
-    flat: Boolean = false
+    flat: Boolean = false,
+    gestureHaptics: Boolean = true
 ) {
     if (orientation == Orientation.Vertical) {
-        VerticalBeadReel(beads, activeBead, onSelectBead, modifier, subStepCount, subStepIndex, style)
+        VerticalBeadReel(beads, activeBead, onSelectBead, modifier, subStepCount, subStepIndex, style, gestureHaptics)
         return
     }
     if (beads.isEmpty()) return
@@ -443,16 +444,16 @@ fun BeadReel(
             Modifier
                 .fillMaxWidth()
                 .height(height)
-                .pointerInput(beads, widthPx, flat) {
+                .pointerInput(beads, widthPx, flat, gestureHaptics) {
                     detectTapGestures { tap ->
                         val hit = ReelGesture.hit(along, alongAt(position.value), density.density, widthPx, tap.x)
                         if (hit != null && hit !in gestureStyle.dimmed) {
-                            view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                            if (gestureHaptics) view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
                             select(hit)
                         }
                     }
                 }
-                .pointerInput(beads, widthPx, flat, if (flat) target else 0) {
+                .pointerInput(beads, widthPx, flat, if (flat) target else 0, gestureHaptics) {
                     var lastTick = inHand
                     detectHorizontalDragGestures(
                         onDragStart = { lastTick = position.value.roundToInt() },
@@ -473,7 +474,7 @@ fun BeadReel(
                         val next = (position.value - dragAmount / pitchPx).coerceIn(0f, beads.lastIndex.toFloat())
                         scope.launch { position.snapTo(next) }
                         val r = next.roundToInt()
-                        if (r != lastTick) {
+                        if (gestureHaptics && r != lastTick) {
                             lastTick = r
                             view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
                         }
@@ -815,7 +816,8 @@ fun RosaryLoopMap(
     modifier: Modifier = Modifier,
     style: BeadStyle = BeadStyle.Plain,
     /** The rosary's own shape (loop, medal, pendant) or, for other chaplets, one closed ring. */
-    ring: Boolean = false
+    ring: Boolean = false,
+    gestureHaptics: Boolean = true
 ) {
     if (beads.isEmpty()) return
     val inks = pearlInks()
@@ -830,11 +832,11 @@ fun RosaryLoopMap(
             Modifier
                 .fillMaxWidth()
                 .height(with(density) { g.height.toDp() })
-                .pointerInput(g) {
+                .pointerInput(g, gestureHaptics) {
                     detectTapGestures { tap ->
                         val hit = g.centres.indices.minByOrNull { (g.centres[it] - tap).getDistance() }
                         if (hit != null && hit !in gestureStyle.dimmed && (g.centres[hit] - tap).getDistance() <= 20.dp.toPx()) {
-                            view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                            if (gestureHaptics) view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
                             select(hit)
                         }
                     }
@@ -904,7 +906,7 @@ fun RosaryLoopMap(
 /** A single adjustable control; the drawn 24 dp beads are not separate tap targets. */
 @Composable
 private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int) -> Unit,
-    modifier: Modifier, subSteps: Int, subIndex: Int, style: BeadStyle = BeadStyle.Plain) {
+    modifier: Modifier, subSteps: Int, subIndex: Int, style: BeadStyle, gestureHaptics: Boolean) {
     if (beads.isEmpty()) return
     val inks = pearlInks()
     val view = LocalView.current
@@ -928,7 +930,7 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
         setProgress { requested ->
             if (!requested.isFinite()) false else { select(style.nearest(requested.roundToInt().coerceIn(beads.indices), beads.lastIndex)); true }
         }
-    }.focusable(interactionSource = focus).pointerInput(beads) {
+    }.focusable(interactionSource = focus).pointerInput(beads, gestureHaptics) {
         val pitch = 24.dp.toPx()
         val halfTarget = 22.dp.toPx()
         awaitEachGesture {
@@ -948,7 +950,7 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
                     change.consume()
                     position = (origin - distance / pitch).coerceIn(0f, beads.lastIndex.toFloat())
                     val nextTick = position.roundToInt()
-                    if (nextTick != tick) {
+                    if (gestureHaptics && nextTick != tick) {
                         // One tick for every crossed bead, even in a fast drag; a large bead is a firm one.
                         val crossed = if (nextTick > tick) (tick + 1)..nextTick else (nextTick..tick - 1)
                         for (k in crossed) {
@@ -971,7 +973,7 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
                 }.coerceIn(beads.indices)
                 position = destination.toFloat()
                 if (destination != current) {
-                    if (!dragging) view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+                    if (gestureHaptics && !dragging) view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
                     select(destination)
                 }
             } else position = current.toFloat()

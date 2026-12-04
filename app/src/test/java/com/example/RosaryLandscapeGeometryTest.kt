@@ -38,14 +38,16 @@ class RosaryLandscapeGeometryTest {
     private fun check(width: Int, height: Int, right: Int = 0, left: Int = 0) {
         assertEquals((.32f * width).coerceIn(256f, 340f), b("app_supporting_panel").width, 1f)
         val next = b("next_bead_button")
-        assertEquals(56f, next.width, .5f); assertEquals(56f, next.height, .5f)
-        assertEquals(height * .70f, next.center.y, 1f)
+        val previous = b("prev_bead_button")
+        assertEquals(48f, next.height, .5f)
+        assertEquals(48f, previous.height, .5f)
+        assertEquals(previous.center.y, next.center.y, 1f)
         // Safe edges are applied once by AppScaffold, not by RosaryScreen itself;
         // RosaryInsetsMainAppTest checks the absolute positions in the real frame.
-        assertTrue(width - right - next.center.x <= 120f + right)
         assertTrue(next.right <= width - 12f)
+        assertTrue(next.bottom <= height)
+        assertTrue(previous.left < next.left)
         assertEquals(maxOf(0, 32 - left) + 8f, b("prayer_bead_counter").left, 1f)
-        assertEquals(44f, b("prev_bead_button").height, 1f)
         // The fixed 32 dp title row starts at S + 4; its 28 dp text is vertically centered.
         assertEquals(30f, b("current_prayer_title").top, 1f)
         compose.onNodeWithTag("next_bead_button").assertIsDisplayed().performClick()

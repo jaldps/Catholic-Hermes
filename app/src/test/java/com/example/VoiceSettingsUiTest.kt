@@ -62,24 +62,32 @@ class VoiceSettingsUiTest {
         val store = UserPreferencesStore(context)
         val prefs = UserPreferences(AppLanguage.ES, "CATHOLIC1", "LITURGICAL_DYNAMIC", "LIGHT", "IDENTITY_DEFAULT", 1f, 1f, "bundled", false, true)
         val manager = LiturgicalTtsManager(context)
-        val pack = PiperVoicePack.SHARVARD
-        val install = manager.piperVoices.directory(pack)
+        val installedPacks = listOf(PiperVoicePack.SHARVARD, PiperVoicePack.ALD)
         try {
             // Fixture only. Native synthesis is covered separately with the upstream models.
-            install.mkdirs()
-            RandomAccessFile(File(install, "model.onnx"), "rw").use { it.setLength(pack.modelBytes + 1) }
-            RandomAccessFile(File(install, "model.json"), "rw").use { it.setLength(pack.configBytes) }
-            File(install, "tokens.txt").writeText("fixture")
-            File(install, pack.verificationMarker).createNewFile()
+            for (pack in installedPacks) {
+                val install = manager.piperVoices.directory(pack)
+                install.mkdirs()
+                RandomAccessFile(File(install, "model.onnx"), "rw").use { it.setLength(pack.modelBytes + 1) }
+                RandomAccessFile(File(install, "model.json"), "rw").use { it.setLength(pack.configBytes) }
+                File(install, "tokens.txt").writeText("fixture")
+                File(install, pack.verificationMarker).createNewFile()
+            }
             manager.setLanguage(AppLanguage.ES)
             compose.setContent {
-                SanctaFidesTheme(darkModeSetting = "LIGHT", fontScale = 1f, reduceMotion = true) {
+                SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "LIGHT", fontScale = 1f, reduceMotion = true) {
                     GuiCustomizerModal(store, prefs, AppLanguage.ES, manager) {}
                 }
             }
             compose.onNodeWithTag("offline_voice_pack").performScrollTo().assertIsDisplayed()
             compose.onNodeWithText("Disponible sin conexión").assertIsDisplayed()
             compose.onNodeWithTag("offline_voice_remove").assertIsDisplayed()
+            compose.onNodeWithTag("offline_voice_language").performClick()
+            compose.onNodeWithText("Português").performClick()
+            compose.onNodeWithTag("offline_voice_picker").performClick()
+            compose.onNodeWithTag("offline_voice_tugao").performClick()
+            compose.onNodeWithTag("offline_voice_download").performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText("Portugal · Femenina").assertIsDisplayed()
             compose.runOnIdle {
                 System.getenv("CATHOLIC_PIPER_CAPTURE")?.let { path ->
                     val view = checkNotNull(ShadowDialog.getLatestDialog()?.window).decorView
@@ -92,9 +100,10 @@ class VoiceSettingsUiTest {
             compose.onNodeWithTag("voice_response_picker").performScrollTo().performClick()
             compose.onNodeWithText("Sharvard · Masculina").assertIsDisplayed()
             compose.onNodeWithText("Sharvard · Femenina").assertIsDisplayed()
+            compose.onNodeWithText("Ald · Masculina").assertIsDisplayed()
         } finally {
             manager.release()
-            install.deleteRecursively()
+            installedPacks.forEach { manager.piperVoices.directory(it).deleteRecursively() }
         }
     }
 }

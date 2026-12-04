@@ -38,7 +38,8 @@ internal object PiperPhonemes {
     /** Called under the narrator lock. Keep an interrupted extraction out of the live path. */
     private fun pronunciationData(context: Context): File {
         val installed = File(context.noBackupFilesDir, "piper-phonemizer-1.6.1")
-        if (File(installed, "phondata").isFile) return installed
+        // Earlier versions did not extract the Latin American Spanish variant.
+        if (File(installed, "phondata").isFile && File(installed, "lang/roa/es-419").isFile) return installed
         val stage = File(context.noBackupFilesDir, "piper-phonemizer.partial")
         stage.deleteRecursively()
         try {
@@ -51,7 +52,7 @@ internal object PiperPhonemes {
                     file.outputStream().buffered().use { zip.copyTo(it) }
                 }
             }
-            check(File(stage, "phondata").isFile)
+            check(File(stage, "phondata").isFile && File(stage, "lang/roa/es-419").isFile)
             check(installed.deleteRecursively())
             check(stage.renameTo(installed))
             return installed

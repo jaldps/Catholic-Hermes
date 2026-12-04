@@ -93,21 +93,17 @@ class RosaryInsetsMainAppTest {
         all.forEach { m ->
             assertEquals("supporting panel stays 256 dp", 256f, m.panelWidth, 1f)
             assertEquals("thread x = max(safeStart, gestures) + 8 = 40", 40f, m.beadLeft, 1f)
-            assertEquals("Siguiente is 56x56", 56f, m.nextWidth, .5f)
-            assertEquals("Siguiente is 56x56", 56f, m.nextHeight, .5f)
-            assertEquals("Siguiente centre at 0.70 H", 252f, m.nextCenterY, 1f)
+            assertTrue("Siguiente retains at least 48 dp of width", m.nextWidth >= 48f)
+            assertEquals("Single transport row with 48 dp controls", 48f, m.nextHeight, .5f)
+            assertTrue("Siguiente stays above the navigation inset", m.nextCenterY + m.nextHeight / 2 <= 344.5f)
         }
         // W_L + 20 + the 4 dp spine seam; one safeStart shift, never two.
         assertEquals(280f, none.textLeft, 1f)
         assertEquals(312f, left.textLeft, 1f)
         assertEquals(280f, right.textLeft, 1f)
-        assertEquals(424f, none.textWidth, 1f)
-        assertEquals("left cut shifts the column by safeStart once", 392f, left.textWidth, 1f)
-        assertEquals("right cut reserves safeEnd + 8 once", 396f, right.textWidth, 1f)
-        assertEquals("Siguiente keeps its baseline x with a left cut", 780f, left.nextRight, 1f)
-        assertEquals("Siguiente moves only 28 dp with a right cut", 752f, right.nextRight, 1f)
-        assertEquals(28f, none.textWidth - right.textWidth, 1f)
-        assertEquals(28f, none.nextRight - right.nextRight, 1f)
+        assertTrue("The reader reclaimed the space from the old vertical transport", none.textWidth > 424f)
+        assertEquals("left cut reserves safeStart once", 32f, none.textWidth - left.textWidth, 1f)
+        assertEquals("right cut reserves safeEnd once", 32f, none.textWidth - right.textWidth, 1f)
         assertTrue("Siguiente inside the safe right edge", right.nextRight <= 768f + 1f)
     }
 }

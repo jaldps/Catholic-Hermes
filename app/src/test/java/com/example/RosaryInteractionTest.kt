@@ -3,6 +3,8 @@ package com.example
 import android.app.Application
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.assertHeightIsAtLeast
@@ -10,7 +12,6 @@ import androidx.compose.ui.test.assertWidthIsAtLeast
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextEquals
@@ -54,13 +55,14 @@ class RosaryInteractionTest(private val identity: DesignLanguage) {
         val context = ApplicationProvider.getApplicationContext<Application>()
         val repository = CatholicDataRepository(context).apply { setLanguage(AppLanguage.EN) }
         val tts = LiturgicalTtsManager(context).also { narration = it }
+        val entry = mutableIntStateOf(0)
         compose.setContent {
             SanctaFidesTheme(designLanguage = identity.id, darkModeSetting = "LIGHT") {
                 // Match screenshot rendering: no decorative animation should
                 // keep the Compose test clock waiting for an idle frame.
                 CompositionLocalProvider(LocalInspectionMode provides true) {
                     Surface {
-                        RosaryScreen(repository, tts, AppLanguage.EN)
+                        key(entry.intValue) { RosaryScreen(repository, tts, AppLanguage.EN, initialTab = entry.intValue) }
                     }
                 }
             }
@@ -87,11 +89,8 @@ class RosaryInteractionTest(private val identity: DesignLanguage) {
         assertTrue("The end of a long prayer must be reachable above transport", longPrayer.bottom <= transportTop)
         compose.onNodeWithTag("next_bead_button").assertIsDisplayed()
 
-        // Entering the chaplet starts its own guide, rather than reusing the
-        // Rosary's current index or leaving its previous prayer on screen.
-        // The third segment «Otras ▾» takes room from the track, so the labels may be the short ones.
-        compose.onNode(hasText("Divine Mercy", ignoreCase = true) or hasText("Chaplet", ignoreCase = true))
-            .performScrollTo().performClick()
+        // Each entry from Orar opens the intended guide with its own saved position.
+        compose.runOnIdle { entry.intValue = 1 }
         compose.onNodeWithTag("current_prayer_title").assertTextEquals("Sign of the Cross")
         compose.onNodeWithText(signOfCross).assertExists()
         compose.onNodeWithTag("prev_mercy_step_button").assertIsNotEnabled()
@@ -101,8 +100,7 @@ class RosaryInteractionTest(private val identity: DesignLanguage) {
         compose.onNodeWithTag("prev_mercy_step_button").assertIsEnabled()
 
         // Switching devotions preserves the Rosary's position independently.
-        compose.onNode(hasText("The Holy Rosary", ignoreCase = true) or hasText("Rosary", ignoreCase = true))
-            .performScrollTo().performClick()
+        compose.runOnIdle { entry.intValue = 0 }
         compose.onNodeWithTag("current_prayer_title").assertTextEquals("Apostles' Creed")
     }
 

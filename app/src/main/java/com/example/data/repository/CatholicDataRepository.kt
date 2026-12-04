@@ -857,6 +857,11 @@ class CatholicDataRepository(
     fun studyScriptureLabel(raw: String, language: AppLanguage, editionId: String = BibleEditionCatalog.initialDefault(language)): String =
         studyResolver(editionId).display(raw, language, PsalmNumberingMap.numberingOf(editionId))
 
+    internal fun studyScripturePassage(raw: String, language: AppLanguage): String? {
+        val edition = BibleEditionCatalog.initialDefault(language)
+        return studyResolver(edition).passage(raw, language, PsalmNumberingMap.numberingOf(edition))
+    }
+
     fun referenceLabel(reference: com.example.data.liturgy.ScriptureReference, language: AppLanguage): String =
         scriptureResolver.display(reference, language)
 

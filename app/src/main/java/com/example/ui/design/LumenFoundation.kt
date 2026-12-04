@@ -186,7 +186,8 @@ fun Modifier.lumenPress(
     scale: Float = 0.97f,
     role: Role = Role.Button,
     enabled: Boolean = true,
-    shape: Shape? = null
+    shape: Shape? = null,
+    hapticFeedback: Boolean = true
 ): Modifier = if (onClick == null) this else composed {
     val source = remember { MutableInteractionSource() }
     val pressed by source.collectIsPressedAsState()
@@ -201,8 +202,10 @@ fun Modifier.lumenPress(
     )
     graphicsLayer { scaleX = s; scaleY = s }
         .clickable(source, indication = appFocusRing(source, shape ?: design.shapes.button), enabled = enabled, role = role) {
-            if (role == Role.Tab || role == Role.Switch || role == Role.Checkbox || role == Role.RadioButton) feedback.tick()
-            else feedback.click()
+            if (hapticFeedback) {
+                if (role == Role.Tab || role == Role.Switch || role == Role.Checkbox || role == Role.RadioButton) feedback.tick()
+                else feedback.click()
+            }
             latest()
         }
 }

@@ -55,7 +55,8 @@ class ChapletFlowTest {
     }
 
     private fun openCatalog() {
-        compose.onNodeWithTag("other_chaplets_segment").performClick()
+        compose.onNodeWithTag("rosary_options_button").performClick()
+        compose.onNodeWithTag("other_chaplets_segment").performScrollTo().performClick()
         compose.onNodeWithTag("chaplet_catalog").assertExists()
     }
 

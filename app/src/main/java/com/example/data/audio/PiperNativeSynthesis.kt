@@ -58,7 +58,7 @@ internal object PiperNativeSynthesis {
                 )
             )
         )
-        if (tts.numSpeakers() != pack.speakerNames.size) {
+        if (tts.numSpeakers() != pack.genders.size) {
             tts.release()
             error("Unexpected Piper speaker count")
         }

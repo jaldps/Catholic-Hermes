@@ -92,6 +92,7 @@ import com.example.ui.components.TextFormat
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppCategoryTile
 import com.example.ui.design.AppChevron
+import com.example.ui.design.AppDivider
 import com.example.ui.AppDestination
 import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppIconSlot
@@ -189,7 +190,8 @@ fun HomeScreen(
     onOpenBeginner: () -> Unit = {},
     /** «Para ti hoy»: opens the destination of a welcome suggestion (never [AppDestination.HOME]; Home handles that itself). */
     onOpenSuggestion: (AppDestination) -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenCatechismParagraph: ((Int) -> Unit)? = null
 ) {
     val context = LocalContext.current
     val design = LocalAppDesign.current
@@ -280,7 +282,7 @@ fun HomeScreen(
             DailyPrayerSlot.MORNING_PRAYERS ->
                 strings("Oraciones de la mañana", "Morning Prayers", "Orações da manhã")
             DailyPrayerSlot.LAUDES ->
-                strings("Laudes", "Morning Prayer", "Laudes")
+                strings("Oración de la mañana · selección", "Morning prayer · selection", "Oração da manhã · seleção")
             DailyPrayerSlot.ANGELUS, DailyPrayerSlot.ANGELUS_EVENING ->
                 com.example.data.liturgy.SeasonalMarianPrayer.forDate(
                     com.example.data.liturgy.CalendarDate(now.year, now.monthValue, now.dayOfMonth)
@@ -371,7 +373,8 @@ fun HomeScreen(
 
         // Owner, 30-nov: «Mis prácticas» first, with a counter that invites the day's practice.
         if (dao != null) item(key = "my_practices") {
-            FidelityCard(dao = dao, currentLanguage = currentLanguage, onOpenHabits = onNavigateToHabits, onOpenTemptations = onOpenTemptations)
+            FidelityCard(dao = dao, currentLanguage = currentLanguage, onOpenHabits = onNavigateToHabits,
+                onOpenTemptations = onOpenTemptations, onOpenCatechism = onOpenCatechismParagraph)
             Spacer(Modifier.height(ClusterGap))
         }
 
@@ -809,7 +812,8 @@ private fun FidelityCard(
     dao: SanctaFidesDao,
     currentLanguage: AppLanguage,
     onOpenHabits: () -> Unit,
-    onOpenTemptations: () -> Unit
+    onOpenTemptations: () -> Unit,
+    onOpenCatechism: ((Int) -> Unit)?
 ) {
     val design = LocalAppDesign.current
     val palette = design.palette
@@ -878,6 +882,8 @@ private fun FidelityCard(
             onClick = onOpenTemptations,
             modifier = Modifier.testTag("home_open_temptations")
         )
+        AppDivider()
+        WeeklyMercy(currentLanguage, today, onOpenCatechism)
     }
 }
 

@@ -462,17 +462,17 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         updateVoiceOptions(lang)
     }
 
-    private fun installedPack(lang: AppLanguage) = PiperVoicePack.forLanguage(lang).takeIf { piperVoices.isInstalled(it) }
+    private fun installedPacks(lang: AppLanguage) = PiperVoicePack.forLanguage(lang).filter(piperVoices::isInstalled)
 
     private fun updateVoiceOptions(lang: AppLanguage) {
         val code = langCode(lang)
-        val piper = installedPack(lang)
+        val piper = installedPacks(lang)
         val androidReady = androidAvailability == VoiceAvailability.READY
-        _availability.value = if (piper != null) VoiceAvailability.READY else androidAvailability
+        _availability.value = if (piper.isNotEmpty()) VoiceAvailability.READY else androidAvailability
         _isReady.value = _availability.value == VoiceAvailability.READY
         _voiceOptions.value = buildList {
-            piper?.speakers?.forEach { add(VoiceOption(it.key, it.label)) }
-            if (piper != null && androidReady) add(VoiceOption(ANDROID_AUTOMATIC, "Android"))
+            piper.flatMap { it.speakers }.forEach { add(VoiceOption(it.key, it.label)) }
+            if (piper.isNotEmpty() && androidReady) add(VoiceOption(ANDROID_AUTOMATIC, "Android"))
             VoiceSelector.ranked(candidates, code, VoiceSelector.appCountry(code)).forEachIndexed { i, voice ->
                 add(VoiceOption(voice.name, "Android · ${VoiceSelector.label(i, voice, code)}"))
             }
@@ -497,7 +497,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         fun valid(name: String?) = name?.takeIf { it == ANDROID_AUTOMATIC || it.startsWith("piper:") || ranked.any { v -> v.name == it } }
         val android = VoiceSelector.choose(candidates, lang.code, country, leader, response)
         val (piperLeader, piperResponse) = choosePiperSpeakers(
-            installedPack(lang), valid(leader), valid(response), androidAvailability == VoiceAvailability.READY
+            installedPacks(lang), valid(leader), valid(response), androidAvailability == VoiceAvailability.READY
         )
         return NarrationChoice(android, piperLeader, piperResponse)
     }

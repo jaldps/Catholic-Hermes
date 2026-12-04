@@ -1,32 +1,52 @@
 package com.example
 
 import com.example.data.audio.ANDROID_AUTOMATIC
+import com.example.data.audio.PiperVoiceGender
 import com.example.data.audio.PiperVoicePack
 import com.example.data.audio.choosePiperSpeakers
+import com.example.data.models.AppLanguage
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class PiperVoiceSelectionTest {
     @Test fun sharvardAlternatesTheTwoSpeakersByDefault() {
         val pack = PiperVoicePack.SHARVARD
-        assertEquals(pack.speakers[0] to pack.speakers[1], choosePiperSpeakers(pack, null, null, true))
+        assertEquals(pack.speakers[0] to pack.speakers[1], choosePiperSpeakers(listOf(pack, PiperVoicePack.ALD), null, null, true))
         val female = pack.speakers[1]
-        assertEquals(female to pack.speakers[0], choosePiperSpeakers(pack, female.key, null, true))
+        assertEquals(female to pack.speakers[0], choosePiperSpeakers(listOf(pack), female.key, null, true))
     }
 
     @Test fun aSinglePiperVoiceCanBePairedWithAndroidInEitherOrder() {
         for (pack in listOf(PiperVoicePack.LJ_SPEECH, PiperVoicePack.MIRO)) {
             val speaker = pack.speakers.single()
-            assertEquals(speaker to null, choosePiperSpeakers(pack, null, null, true))
-            assertEquals(null to speaker, choosePiperSpeakers(pack, ANDROID_AUTOMATIC, null, true))
-            assertEquals(speaker to speaker, choosePiperSpeakers(pack, null, "installed-android", false))
+            assertEquals(speaker to null, choosePiperSpeakers(listOf(pack), null, null, true))
+            assertEquals(null to speaker, choosePiperSpeakers(listOf(pack), ANDROID_AUTOMATIC, null, true))
+            assertEquals(speaker to speaker, choosePiperSpeakers(listOf(pack), null, "installed-android", false))
         }
     }
 
     @Test fun explicitSelectionsAndRemovalKeepAndroidAvailable() {
         val piper = PiperVoicePack.SHARVARD.speakers[0]
-        assertEquals(piper to null, choosePiperSpeakers(piper.pack, piper.key, "installed-android", true))
-        assertEquals(null to null, choosePiperSpeakers(piper.pack, ANDROID_AUTOMATIC, ANDROID_AUTOMATIC, true))
-        assertEquals(null to null, choosePiperSpeakers(null, piper.key, null, true))
+        assertEquals(piper to null, choosePiperSpeakers(listOf(piper.pack), piper.key, "installed-android", true))
+        assertEquals(null to null, choosePiperSpeakers(listOf(piper.pack), ANDROID_AUTOMATIC, ANDROID_AUTOMATIC, true))
+        assertEquals(null to null, choosePiperSpeakers(emptyList(), piper.key, null, true))
+    }
+
+    @Test fun installedPacksCanAlternateAndKeepExplicitChoices() {
+        val first = PiperVoicePack.LJ_SPEECH.speakers.single()
+        val second = PiperVoicePack.NORMAN.speakers.single()
+        val installed = listOf(first.pack, second.pack)
+        assertEquals(first to second, choosePiperSpeakers(installed, null, null, true))
+        assertEquals(second to first, choosePiperSpeakers(installed, second.key, first.key, true))
+        assertEquals(first to null, choosePiperSpeakers(listOf(first.pack), second.key, null, true))
+    }
+
+    @Test fun eachLanguageOffersTwoVoicesOfEachGenderWithUniqueKeys() {
+        for (language in AppLanguage.entries) {
+            val packs = PiperVoicePack.forLanguage(language)
+            assertEquals(mapOf(PiperVoiceGender.MALE to 2, PiperVoiceGender.FEMALE to 2),
+                packs.flatMap { it.genders }.groupingBy { it }.eachCount())
+            assertEquals(4, packs.flatMap { it.speakers }.map { it.key }.toSet().size)
+        }
     }
 }

@@ -199,6 +199,7 @@ fun ScriptureStudyScreen(
         val lesson = activeLessonId?.let { id -> tracks.flatMap { it.lessons }.firstOrNull { it.id == id } }
         if (lesson == null) {
             TrackOverviewView(
+                repository = repository,
                 header = header,
                 tracks = tracks,
                 track = currentTrack,
@@ -207,7 +208,11 @@ fun ScriptureStudyScreen(
                 currentLanguage = currentLanguage,
                 bottom = bottom,
                 onSelectTrack = { selectedTrackIndex = it },
-                onSelectLesson = { activeLessonId = it.id }
+                onOpenCatechism = onOpenCatechism,
+                onSelectLesson = {
+                    selectedTrackIndex = tracks.indexOfFirst { track -> track.id == it.trackId }.coerceAtLeast(0)
+                    activeLessonId = it.id
+                }
             )
         } else {
             val passage = rememberIoContent(listOf(repository, lesson.id, currentLanguage)) { repository.studyScriptureText(lesson, currentLanguage) }
@@ -259,6 +264,7 @@ fun ScriptureStudyScreen(
 
 @Composable
 private fun TrackOverviewView(
+    repository: CatholicDataRepository,
     header: LazyListScope.() -> Unit,
     tracks: List<ScriptureCourseTrack>,
     track: ScriptureCourseTrack,
@@ -267,6 +273,7 @@ private fun TrackOverviewView(
     currentLanguage: AppLanguage,
     bottom: androidx.compose.ui.unit.Dp,
     onSelectTrack: (Int) -> Unit,
+    onOpenCatechism: ((Int) -> Unit)?,
     onSelectLesson: (ScriptureLesson) -> Unit
 ) {
     val design = LocalAppDesign.current
@@ -299,6 +306,13 @@ private fun TrackOverviewView(
                 currentLanguage = currentLanguage,
                 onSelect = onSelectTrack
             )
+        }
+
+        item(key = "study_faith_paths") {
+            FaithPathsEntry(repository, currentLanguage, onOpenCatechism) { id ->
+                tracks.asSequence().flatMap { it.lessons.asSequence() }
+                    .firstOrNull { it.id == id }?.let(onSelectLesson)
+            }
         }
 
         item(key = "study_track_head") {

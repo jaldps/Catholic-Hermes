@@ -47,7 +47,7 @@ internal class PiperModelDefinition private constructor(
             val sampleRate = root.getJSONObject("audio").getInt("sample_rate")
             val voice = root.optString("lang_code").ifBlank { root.getJSONObject("espeak").getString("voice") }
             val speakers = root.getInt("num_speakers")
-            check(speakers == pack.speakerNames.size)
+            check(speakers == pack.genders.size)
             val ids = root.getJSONObject("phoneme_id_map")
             val tokenIds = ids.keys().asSequence()
                 .filter { '\n' !in it && '\r' !in it }

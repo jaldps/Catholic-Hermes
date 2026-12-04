@@ -2,6 +2,15 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.10
+
+[Descargar Catholic1 2.5.10](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.10/Catholic1-2.5.10.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- El lector del Rosario y las coronillas pone la imagen al lado del título, muestra el paso debajo de las cuentas y reúne Anterior, Escuchar y Siguiente en una fila. Las oraciones a dos voces mantienen las marcas V. y R.
+- Las cuentas grandes admiten vibración larga o pulsos por número. Cada uno de los 20 misterios incluye una cita breve de Francisco o Benedicto XVI con enlace a la fuente.
+- Oraciones ofrece las Horas del día en iBreviary y cuatro formas de empezar a rezar. Mis prácticas incluye una obra de misericordia semanal. Biblia → Estudio ofrece 12 temas en los cuatro itinerarios de fe.
+- El catálogo ofrece 12 voces sin conexión en español, inglés y portugués. Se descargan por separado y se pueden combinar para guiar y responder. [Créditos y licencias](../tools/piper/README.md).
+
 ## Catholic1 2.5.9
 
 [Descargar Catholic1 2.5.9](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.9/Catholic1-2.5.9.apk). También se instala desde Explorar → Ajustes → Actualizaciones.

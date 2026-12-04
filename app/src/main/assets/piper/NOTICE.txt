@@ -9,13 +9,37 @@ https://www.openslr.org/109/
 https://creativecommons.org/licenses/by/3.0/
 https://creativecommons.org/licenses/by/4.0/
 
+Spanish (Mexico) — Ald. Recordings by rmcpantoja under the Unlicense.
+The pinned model uses the CC0 rdh base.
+https://huggingface.co/datasets/rmcpantoja/Ald_Mexican_Spanish_speech_dataset
+https://huggingface.co/rhasspy/piper-voices/blob/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/es/es_MX/ald/medium/MODEL_CARD
+
+Spanish (Mexico) — Laura by HirCoir. CC BY-NC 4.0, with the publisher's
+terms in the pinned model card.
+https://huggingface.co/HirCoir/Piper-TTS-Laura/blob/e0c134a42e8c945cf7bfa2044cf97f8ae2ca92ae/README.md
+https://creativecommons.org/licenses/by-nc/4.0/
+
 English — LJ Speech, public-domain recordings. Piper model by Bryce Beattie.
 https://keithito.com/LJ-Speech-Dataset/
 https://brycebeattie.com/files/tts/
 
-Brazilian Portuguese — Miro by TigreGotico Lda, CC BY-NC-ND 4.0.
+English — Cori, Norman and John by Bryce Beattie. Public-domain
+LibriVox recordings. John uses the Kristin base, also from LibriVox.
+https://brycebeattie.com/files/tts/
+https://librivox.org/
+
+Brazilian Portuguese — Miro and Dii by TigreGotico Lda, CC BY-NC-ND 4.0.
 https://huggingface.co/Phoonnx/pipertts_pt-BR_miro
+https://huggingface.co/Phoonnx/pipertts_pt-BR_dii
 https://creativecommons.org/licenses/by-nc-nd/4.0/
+
+Portuguese — Cadu (Brazil) and Tugão (Portugal). OHF-Voice recordings,
+CC0. Cadu uses the CC0 rdh base. Tugão uses Hi-Fi TTS reader 92 (Cori
+Samuel), from NVIDIA Corporation's Hi-Fi TTS dataset, CC BY 4.0.
+https://huggingface.co/rhasspy/piper-voices/blob/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/pt/pt_BR/cadu/medium/MODEL_CARD
+https://huggingface.co/rhasspy/piper-voices/blob/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/pt/pt_PT/tug%C3%A3o/medium/MODEL_CARD
+https://www.openslr.org/109/
+https://creativecommons.org/licenses/by/4.0/
 
 Voice weights are obtained from their publishers on request. Sherpa
 metadata is generated locally for compatibility without changing the

@@ -52,7 +52,7 @@ class LandscapeAuditTest(private val identity: DesignLanguage, private val langu
     private val essentialByArea = landscapeRoots.associateWith { emptyList<String>() } +
         (AppDestination.ROSARY to listOf("prayer_bead_counter", "rosary_hero_title", "current_prayer_title",
             "prev_bead_button", "toggle_prayer_audio_button", "next_bead_button", "rosary_options_button",
-            "prayer_instructions_toggle", "page_dots"))
+            "page_dots"))
     private fun all() = compose.onAllNodes(SemanticsMatcher("any node") { true }, useUnmergedTree = true).fetchSemanticsNodes(false)
     private fun name(node: SemanticsNode) = generateSequence(node) { it.parent }.firstNotNullOfOrNull { it.config.getOrNull(SemanticsProperties.TestTag) }
         ?: node.config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }?.take(70).orEmpty()
@@ -175,16 +175,18 @@ class LandscapeAuditTest(private val identity: DesignLanguage, private val langu
     @Test fun rosaryEssentialsRespectInsetsAndStayVisible() {
         landscapeViewport(compose, compose.activity, width, height)
         val resources = LandscapeRealAppFixture(ApplicationProvider.getApplicationContext<Application>(), language).also { fixture = it }
-        compose.setContent { resources.Content(AppDestination.ROSARY, identity, scale) }
+        compose.setContent { resources.Content(AppDestination.PRAYERS, identity, scale) }
         val variants = mutableListOf<Pair<String?, String?>>(null to null)
         if (identity == DesignLanguage.APPLE && language == AppLanguage.ES && scale == 1f)
             variants += listOf("left" to null, "right" to null, null to "right", null to "left")
         for ((cutout, navbar) in variants) {
             compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, height, cutout = cutout, navbar = navbar) }; compose.waitForIdle()
+            compose.onNodeWithTag("nav_rosary").performScrollTo().performClick()
             sample(AppDestination.ROSARY, cutout, navbar, "rosary")
-            compose.onNodeWithText(if (language == AppLanguage.ES) "Coronilla" else "Coroinha").performClick()
+            compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+            compose.onNodeWithTag("open_chaplet_row").performScrollTo().performClick()
             sample(AppDestination.ROSARY, cutout, navbar, "chaplet")
-            compose.onNodeWithText(if (language == AppLanguage.ES) "Rosario" else "Terço").performClick()
+            compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         }
         val output = File("build/audit/l1_${identity.id.lowercase()}_${language.code}_${width}x${height}_${(scale * 100).toInt()}.tsv")
         output.parentFile!!.mkdirs(); output.writeText(findings.joinToString("\n"))

@@ -38,6 +38,8 @@ private val Context.preferencesDataStore: DataStore<Preferences> by preferencesD
     name = "sancta_fides_preferences"
 )
 
+internal enum class RosaryLargeBeadFeedback { LONG, COUNTED }
+
 /**
  * Every user-facing preference, persisted with DataStore so it survives process
  * death, independently of Room schema upgrades.
@@ -140,6 +142,7 @@ class UserPreferencesStore(
 
     private object Keys {
         val MASS_READING_SOURCE = stringPreferencesKey("mass_reading_source")
+        val ROSARY_LARGE_BEAD_FEEDBACK = stringPreferencesKey("rosary_large_bead_feedback")
         val EPIPHANY_SUNDAY = booleanPreferencesKey("calendar_epiphany_sunday")
         val ASCENSION_SUNDAY = booleanPreferencesKey("calendar_ascension_sunday")
         val CORPUS_SUNDAY = booleanPreferencesKey("calendar_corpus_sunday")
@@ -174,6 +177,18 @@ class UserPreferencesStore(
 
     internal suspend fun setMassReadingPreference(source: MassReadingPreference) {
         editPreference("setMassReadingPreference") { it[Keys.MASS_READING_SOURCE] = source.name }
+    }
+
+    internal val rosaryLargeBeadFeedback: Flow<RosaryLargeBeadFeedback> = snapshots.map { snapshot ->
+        if (snapshot.data[Keys.ROSARY_LARGE_BEAD_FEEDBACK] == RosaryLargeBeadFeedback.COUNTED.name) {
+            RosaryLargeBeadFeedback.COUNTED
+        } else {
+            RosaryLargeBeadFeedback.LONG
+        }
+    }
+
+    internal suspend fun setRosaryLargeBeadFeedback(mode: RosaryLargeBeadFeedback) {
+        editPreference("setRosaryLargeBeadFeedback") { it[Keys.ROSARY_LARGE_BEAD_FEEDBACK] = mode.name }
     }
 
     // ---- Reading plans: per plan id, the start epoch day (LONG) and completed days (compact STRING).

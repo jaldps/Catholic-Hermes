@@ -831,6 +831,12 @@ private fun PrayersLanding(
             }
         }
 
+        item(key = "prayer_guides") {
+            PrayerGuideEntries(repository, currentLanguage) { id ->
+                all.firstOrNull { it.id == id }?.let(onOpenPrayer)
+            }
+        }
+
         item(key = "fundamentals") {
             val fundamentals = FundamentalOrder.mapNotNull { id -> all.firstOrNull { it.id == id } }
             val basicCount = all.count { it.category == PrayerCategory.BASIC }

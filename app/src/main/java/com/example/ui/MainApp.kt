@@ -797,6 +797,7 @@ fun MainApp(
                             catechismInitialParagraph = null
                             go(AppDestination.CATECHISM)
                         },
+                        onOpenCatechismParagraph = onOpenCatechism,
                         onNavigateToRosary = { openRosary(0) },
                         onNavigateToPrayers = { go(AppDestination.PRAYERS) },
                         onNavigateToLaudes = { onOpenPrayer("laudes") },

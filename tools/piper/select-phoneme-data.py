@@ -4,7 +4,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 DATA_FILES = (
     "en_dict", "es_dict", "pt_dict", "intonations", "phondata", "phondata-manifest",
-    "phonindex", "phontab", "lang/gmw/en", "lang/gmw/en-US", "lang/roa/es",
+    "phonindex", "phontab", "lang/gmw/en", "lang/gmw/en-US", "lang/roa/es", "lang/roa/es-419",
     "lang/roa/pt", "lang/roa/pt-BR",
 )
 
