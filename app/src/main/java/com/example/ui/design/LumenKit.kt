@@ -1121,25 +1121,36 @@ object LumenKit : AppKit {
             val density = LocalDensity.current
             val measure = rememberTextMeasurer()
             val labelStyle = styles.subhead.copy(fontWeight = FontWeight.SemiBold)
-            fun widthsOf(labels: List<String>, pad: Float) = labels.map { label ->
-                (measure.measure(AnnotatedString(label), labelStyle, maxLines = 1).size.width / density.density + 2 * pad).coerceAtLeast(48f)
+            fun textWidthsOf(labels: List<String>) = labels.map { label ->
+                measure.measure(AnnotatedString(label), labelStyle, maxLines = 1).size.width / density.density
             }
+            fun widthsOf(labels: List<String>, pad: Float, scale: Float = 1f) =
+                textWidthsOf(labels).map { (it * scale + 2 * pad).coerceAtLeast(48f) }
             val track = maxWidth.value - 8f - (options.size - 1) * 4f
             fun fits(w: List<Float>) = w.sum() <= track
             // Full words first, with a little less padding if that is all they need; where they still
             // cannot share the track (320 dp at 130 % text), the compact words, and only then less
-            // padding around them. A track that still cannot fit scrolls.
+            // padding around them. Last, the compact words step down in size, never below the
+            // labels' size at 100 % text; a track that still cannot fit them scrolls.
             val compact = compactOptions.size == options.size
             val fullWidths = widthsOf(options, 12f)
-            val (labels, hPad) = when {
-                fits(fullWidths) || !compact -> options to 12f
-                fits(widthsOf(options, 8f)) -> options to 8f
-                fits(widthsOf(compactOptions, 12f)) -> compactOptions to 12f
-                fits(widthsOf(compactOptions, 8f)) -> compactOptions to 8f
-                fits(widthsOf(compactOptions, 4f)) -> compactOptions to 4f
-                else -> compactOptions to 12f
+            val shrink: Float = if (!compact) 1f else {
+                val text = textWidthsOf(compactOptions).sum() + options.size * 1f
+                val room = track - options.size * 2 * 4f
+                // The app's own text size and the system's together: never smaller than at 100 %.
+                val floor = 1f / (com.example.ui.theme.LocalAppFontScale.current * density.fontScale).coerceAtLeast(1f)
+                (room / text).coerceAtMost(1f).takeIf { it >= floor } ?: 1f
             }
-            val widths = if (labels === options && hPad == 12f) fullWidths else widthsOf(labels, hPad)
+            val (labels, hPad, labelScale) = when {
+                fits(fullWidths) || !compact -> Triple(options, 12f, 1f)
+                fits(widthsOf(options, 8f)) -> Triple(options, 8f, 1f)
+                fits(widthsOf(compactOptions, 12f)) -> Triple(compactOptions, 12f, 1f)
+                fits(widthsOf(compactOptions, 8f)) -> Triple(compactOptions, 8f, 1f)
+                fits(widthsOf(compactOptions, 4f)) -> Triple(compactOptions, 4f, 1f)
+                shrink < 1f -> Triple(compactOptions, 4f, shrink)
+                else -> Triple(compactOptions, 12f, 1f)
+            }
+            val widths = if (labels === options && hPad == 12f) fullWidths else widthsOf(labels, hPad, labelScale)
             val slotWidth = track / options.size
             val uneven = widths.any { it > slotWidth }
             // Labels too wide for equal slots but that fit together share the track in proportion to
@@ -1217,7 +1228,8 @@ object LumenKit : AppKit {
                                 .padding(horizontal = hPad.dp, vertical = 11.dp),
                             contentAlignment = Alignment.Center
                         ) {
-                            Text(label, style = styles.subhead.copy(fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
+                            Text(label, style = styles.subhead.copy(fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
+                                    fontSize = styles.subhead.fontSize * labelScale),
                                 color = ink,
                                 maxLines = 1, textAlign = TextAlign.Center,
                                 modifier = if (description != null) Modifier.clearAndSetSemantics {} else Modifier)
