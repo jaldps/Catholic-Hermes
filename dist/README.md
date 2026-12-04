@@ -2,6 +2,14 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.11
+
+[Descargar Catholic1 2.5.11](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.11/Catholic1-2.5.11.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- La coronilla de difuntos inserta el nombre también en inglés y en portugués («ele/ela»), y en español escribe «él» con tilde.
+- «O» en lugar de «0» en la coronilla de Madre de la Eucaristía, en la de Guadalupe y en la novena 217.
+- SHA-256 `6cb1d899e9362381d956044076302dc83ff4b75fbe943d2acfc2a1b1011732de`, 157083398 bytes.
+
 ## Catholic1 2.5.10
 
 [Descargar Catholic1 2.5.10](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.10/Catholic1-2.5.10.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
