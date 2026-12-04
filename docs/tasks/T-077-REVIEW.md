@@ -21,4 +21,4 @@ Nota del coordinador: las 15 diferencias del validador de fidelidad venían de l
 - **Tests:** el coordinador los repitió aparte. Pasaron 35 de 35 casos en `ChapletWalkInvariantsTest`, `ChapletFlowTest`, `ChapletGuideAuditTest`, `ChapletCatalogTest`, `WidgetRemoteViewsTest`, `StudyCourseIntegrityTest` y `StudyCourseCatalogUiTest`.
 - **(L) Seguimiento:** `ChapletFlowTest` ya no entra por el selector del Rosario, que se retiró. Cuando exista la entrada nueva, cúbrela con un test de navegación.
 
-La **parte D** queda abierta: Inicio ya está asentado. Ver el buzón de Codex.
+La **parte D** se retira. La sustituye el encargo que Jose le dio directamente a Codex: elegir entre las API de lecturas y mostrar las palabras de los Papas también con ellas.

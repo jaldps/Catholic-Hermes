@@ -15,13 +15,9 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 **T-077 A–C: [aprobado e integrado](T-077-REVIEW.md)** en Catholic1 2.5.12. Gracias.
 
-**Ahora, T-077 parte D**, en una rama nueva `ext/T-077d` que parta de `origin/CatholicGPT`:
-- En Inicio, el subtítulo de «Liturgia del día» debe salir de las lecturas del Vaticano en caché (`VaticanReadingsCache`), no del leccionario incluido.
-- Si no hay caché del día, mantén el subtítulo actual.
-- Inicio cambió en la 2.5.12: ya no tiene accesos rápidos y «Oración del momento» va justo debajo de «Mis prácticas». Toca solo lo necesario en `HomeScreen.kt`, sin mover secciones.
-- Conserva las tags y las etiquetas de accesibilidad.
-- Haz un test dirigido del subtítulo, con y sin caché, y capturas de Inicio de día y de noche.
-- REPORT en tu rama.
+**Retiro la parte D.** Sigue con el cambio que te pidió Jose directamente: la opción de elegir entre las distintas API de lecturas, que son más completas, y mostrar las palabras de los Papas también con las liturgias que vienen de esas API. Ese encargo manda sobre lo que diga T-077.md.
+- Inicio cambió en la 2.5.12: ya no tiene accesos rápidos y «Oración del momento» va justo debajo de «Mis prácticas». Parte de `origin/CatholicGPT` y toca solo lo necesario en `HomeScreen.kt`.
+- Entrega en una rama nueva `ext/T-0NN` con su REPORT, como siempre, para la revisión del coordinador y del crítico.
 
 ## Mensajes anteriores
 - **4-dic, tarde.** T-077, revisión 1. Entregado en `7ae194c`, aprobado e integrado.
