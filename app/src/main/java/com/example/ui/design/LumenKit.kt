@@ -1134,12 +1134,11 @@ object LumenKit : AppKit {
             // labels' size at 100 % text; a track that still cannot fit them scrolls.
             val compact = compactOptions.size == options.size
             val fullWidths = widthsOf(options, 12f)
-            val shrink: Float = if (!compact) 1f else {
+            // The app's own text size and the system's together: never smaller than at 100 %.
+            val floor = 1f / (com.example.ui.theme.LocalAppFontScale.current * density.fontScale).coerceAtLeast(1f)
+            fun shrinkAt(pad: Float): Float? = if (!compact) null else {
                 val text = textWidthsOf(compactOptions).sum() + options.size * 1f
-                val room = track - options.size * 2 * 4f
-                // The app's own text size and the system's together: never smaller than at 100 %.
-                val floor = 1f / (com.example.ui.theme.LocalAppFontScale.current * density.fontScale).coerceAtLeast(1f)
-                (room / text).coerceAtMost(1f).takeIf { it >= floor } ?: 1f
+                (((track - options.size * 2 * pad) / text).coerceAtMost(1f)).takeIf { it >= floor }
             }
             val (labels, hPad, labelScale) = when {
                 fits(fullWidths) || !compact -> Triple(options, 12f, 1f)
@@ -1147,7 +1146,8 @@ object LumenKit : AppKit {
                 fits(widthsOf(compactOptions, 12f)) -> Triple(compactOptions, 12f, 1f)
                 fits(widthsOf(compactOptions, 8f)) -> Triple(compactOptions, 8f, 1f)
                 fits(widthsOf(compactOptions, 4f)) -> Triple(compactOptions, 4f, 1f)
-                shrink < 1f -> Triple(compactOptions, 4f, shrink)
+                shrinkAt(4f) != null -> Triple(compactOptions, 4f, shrinkAt(4f)!!)
+                shrinkAt(2f) != null -> Triple(compactOptions, 2f, shrinkAt(2f)!!)
                 else -> Triple(compactOptions, 12f, 1f)
             }
             val widths = if (labels === options && hPad == 12f) fullWidths else widthsOf(labels, hPad, labelScale)

@@ -216,7 +216,7 @@ Pista `surface` con sombra P3. El segmento activo es una píldora `brand` con te
 
 - Si las etiquetas caben en partes iguales, los segmentos miden lo mismo.
 - Si una no cabe pero todas caben juntas, cada segmento mide según su etiqueta (sin huecos vacíos al final).
-- Una barra puede dar palabras compactas para cuando las completas no caben (Orar, decisión del dueño, 4-dic: «Oración | Novenas | Mañana | Noche»). Antes se prueba con las palabras completas y 8 dp de relleno lateral (así caben a 390 dp); las compactas son palabras claras, nunca abreviaturas con punto, y si aun así no caben, el relleno baja de 12 a 8 o 4 dp y, por último, las palabras compactas bajan de tamaño lo justo para caber, nunca por debajo de su tamaño con la letra al 100 %. El nombre accesible de cada segmento sigue siendo el completo.
+- Una barra puede dar palabras compactas para cuando las completas no caben (Orar, decisión del dueño, 4-dic: «Oración | Novenas | Mañana | Noche»). Antes se prueba con las palabras completas y 8 dp de relleno lateral (así caben a 390 dp); las compactas son palabras claras, nunca abreviaturas con punto, y si aun así no caben, el relleno baja de 12 a 8 o 4 dp y, por último, las palabras compactas bajan de tamaño lo justo para caber (con 4 o, si hace falta, 2 dp de relleno), nunca por debajo de su tamaño con la letra al 100 %. El nombre accesible de cada segmento sigue siendo el completo.
 - Si ni así caben (320 dp con letra grande), la pista se desplaza: el borde hacia el que aún se puede desplazar se funde en 28 dp, y el segmento elegido se centra solo. Es la red de seguridad de las demás barras; Orar no se desplaza.
 
 ### 5.6 Hojas y diálogos
