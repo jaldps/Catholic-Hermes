@@ -102,7 +102,7 @@
       "bead": 5,
       "text": {
         "es": "Dios te salve, oh Madre de la Santísima Eucaristía, ayúdame a creer plenamente, a amar plenamente, a vivir plenamente lo que creo y amo.",
-        "en": "Hail Mary,\n0 Mother of the Most Holy Eucharist,\nhelp me to believe completely,\nhelp me to love completely,\nhelp me to live what I believe\nand love completely.",
+        "en": "Hail Mary,\nO Mother of the Most Holy Eucharist,\nhelp me to believe completely,\nhelp me to love completely,\nhelp me to live what I believe\nand love completely.",
         "pt": "Salve, ó Mãe da Santíssima Eucaristia, ajuda-me a crer plenamente, a amar plenamente, a viver plenamente o que creio e amo."
       }
     },
@@ -123,7 +123,7 @@
       "bead": 7,
       "text": {
         "es": "Dios te salve, oh Madre de la Santísima Eucaristía, ayúdame a creer plenamente, a amar plenamente, a vivir plenamente lo que creo y amo.",
-        "en": "Hail Mary,\n0 Mother of the Most Holy Eucharist,\nhelp me to believe completely,\nhelp me to love completely,\nhelp me to live what I believe\nand love completely.",
+        "en": "Hail Mary,\nO Mother of the Most Holy Eucharist,\nhelp me to believe completely,\nhelp me to love completely,\nhelp me to live what I believe\nand love completely.",
         "pt": "Salve, ó Mãe da Santíssima Eucaristia, ajuda-me a crer plenamente, a amar plenamente, a viver plenamente o que creio e amo."
       }
     },
@@ -144,7 +144,7 @@
       "bead": 9,
       "text": {
         "es": "Dios te salve, oh Madre de la Santísima Eucaristía, ayúdame a creer plenamente, a amar plenamente, a vivir plenamente lo que creo y amo.",
-        "en": "Hail Mary,\n0 Mother of the Most Holy Eucharist,\nhelp me to believe completely,\nhelp me to love completely,\nhelp me to live what I believe\nand love completely.",
+        "en": "Hail Mary,\nO Mother of the Most Holy Eucharist,\nhelp me to believe completely,\nhelp me to love completely,\nhelp me to live what I believe\nand love completely.",
         "pt": "Salve, ó Mãe da Santíssima Eucaristia, ajuda-me a crer plenamente, a amar plenamente, a viver plenamente o que creio e amo."
       }
     },
@@ -165,7 +165,7 @@
       "bead": 11,
       "text": {
         "es": "Dios te salve, oh Madre de la Santísima Eucaristía, ayúdame a creer plenamente, a amar plenamente, a vivir plenamente lo que creo y amo.",
-        "en": "Hail Mary,\n0 Mother of the Most Holy Eucharist,\nhelp me to believe completely,\nhelp me to love completely,\nhelp me to live what I believe\nand love completely.",
+        "en": "Hail Mary,\nO Mother of the Most Holy Eucharist,\nhelp me to believe completely,\nhelp me to love completely,\nhelp me to live what I believe\nand love completely.",
         "pt": "Salve, ó Mãe da Santíssima Eucaristia, ajuda-me a crer plenamente, a amar plenamente, a viver plenamente o que creio e amo."
       }
     },
@@ -186,7 +186,7 @@
       "bead": 13,
       "text": {
         "es": "Dios te salve, oh Madre de la Santísima Eucaristía, ayúdame a creer plenamente, a amar plenamente, a vivir plenamente lo que creo y amo.",
-        "en": "Hail Mary,\n0 Mother of the Most Holy Eucharist,\nhelp me to believe completely,\nhelp me to love completely,\nhelp me to live what I believe\nand love completely.",
+        "en": "Hail Mary,\nO Mother of the Most Holy Eucharist,\nhelp me to believe completely,\nhelp me to love completely,\nhelp me to live what I believe\nand love completely.",
         "pt": "Salve, ó Mãe da Santíssima Eucaristia, ajuda-me a crer plenamente, a amar plenamente, a viver plenamente o que creio e amo."
       }
     },
@@ -220,13 +220,13 @@
       "bead": null,
       "text": {
         "es": "Oh Madre de la Santísima Eucaristía, ruega por nosotros.",
-        "en": "0 Mother of the Most Holy Eucharist, Pray for us.",
+        "en": "O Mother of the Most Holy Eucharist, Pray for us.",
         "pt": "Ó Mãe da Santíssima Eucaristia, roga por nós."
       },
       "repeat": 3
     }
   ],
-  "notes": "Texto literal de Catholic Doors. «Hail Mary» se cita con prayerRef y la invocación propia «0 Mother of the Most Holy Eucharist...» se copia literalmente de la fuente (incluida la grafía «0» del original). La profesión de fe y la jaculatoria final también van en su texto EN literal. Estatus eclesial: la página no menciona visionario ni revelación privada; no hay elemento que excluir según las Normas DDF 2024. Origen no documentado en la fuente: se conserva el texto tal como lo publica Catholic Doors Ministry; no se afirma revelación privada ni autoría. Auditoría del flujo (30-nov-2026): las cinco decenas siguen la fuente literalmente: «Before each decade, on the large bead» la oración «Hail Mary, 0 Mother of the Most Holy Eucharist…» (una sola oración), «0 Mother help me!» en las diez pequeñas y «Then say the Memorare». Se corrigen la decena sin cuentas pequeñas, las cuentas cruzadas y el Memorare que faltaba en la primera decena; la Avemaría completa y la invocación sueltas, que duplicaban esa oración, se sustituyen por ella.",
+  "notes": "Texto literal de Catholic Doors. «Hail Mary» se cita con prayerRef y la invocación propia «O Mother of the Most Holy Eucharist...» se copia literalmente de la fuente (la errata «0 Mother» del original, con cero, se corrige a «O Mother» por decisión del dueño, 4-dic-2026). La profesión de fe y la jaculatoria final también van en su texto EN literal. Estatus eclesial: la página no menciona visionario ni revelación privada; no hay elemento que excluir según las Normas DDF 2024. Origen no documentado en la fuente: se conserva el texto tal como lo publica Catholic Doors Ministry; no se afirma revelación privada ni autoría. Auditoría del flujo (30-nov-2026): las cinco decenas siguen la fuente literalmente: «Before each decade, on the large bead» la oración «Hail Mary, O Mother of the Most Holy Eucharist…» (una sola oración), «O Mother help me!» en las diez pequeñas y «Then say the Memorare». Se corrigen la decena sin cuentas pequeñas, las cuentas cruzadas y el Memorare que faltaba en la primera decena; la Avemaría completa y la invocación sueltas, que duplicaban esa oración, se sustituyen por ella.",
   "image": "madre-eucaristia-coronilla",
   "variables": [],
   "promise": null,
