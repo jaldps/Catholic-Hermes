@@ -2,6 +2,18 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.14
+
+[Descargar Catholic1 2.5.14](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.14/Catholic1-2.5.14.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- Cuatro oraciones nuevas de estampas, en ES, EN y PT:
+  - Súplica a la Inmaculada (Pío XII), en la versión abreviada de la estampa;
+  - Súplica a Nuestra Señora de la Medalla Milagrosa;
+  - Conversación con Jesucristo;
+  - Oración a san Expedito por las causas urgentes.
+- Cada oración trae su historia, instrucciones y fuente. Lo que se omite de las estampas (publicidad y cadenas de reparto) queda declarado.
+- SHA-256 `8479a1eddd2b537c4077533df2dfcec080c6c89c0f2758748717bc308d665ac4`, 157350521 bytes.
+
 ## Catholic1 2.5.13
 
 [Descargar Catholic1 2.5.13](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.13/Catholic1-2.5.13.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
