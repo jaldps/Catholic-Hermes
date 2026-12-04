@@ -3048,7 +3048,7 @@ private fun PrayerDetailsSections(details: PrayerDetails, language: AppLanguage)
                         fillWidth = true,
                         tag = "prayer_full_text_vatican"
                     )
-                    Text(language.pick("© Dicastero per la Comunicazione – Libreria Editrice Vaticana", "© Dicastero per la Comunicazione – Libreria Editrice Vaticana", "© Dicastero per la Comunicazione – Libreria Editrice Vaticana"), style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 4.dp))
+                    Text(language.pick("Original italiano: © Dicastero per la Comunicazione – Libreria Editrice Vaticana", "Italian original: © Dicastero per la Comunicazione – Libreria Editrice Vaticana", "Original italiano: © Dicastero per la Comunicazione – Libreria Editrice Vaticana"), style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 4.dp))
                     if (browserFailed) Text(
                         language.pick(
                             "No se pudo abrir el navegador. Comprueba si tienes uno disponible.",

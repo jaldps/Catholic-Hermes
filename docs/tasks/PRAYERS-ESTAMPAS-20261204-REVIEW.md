@@ -75,4 +75,6 @@ Validador: 29 entradas, 0 errores. Los tests de oraciones pasan. Integrado en Ca
 
 **Pendiente del dueño:** enviar la solicitud de autorización al DPC (policies@spc.va, con copia a spc@spc.va). Si la conceden, la traducción íntegra de la revisión 3 se puede recuperar del commit `ece175ed`.
 
+**Crítico: aprobado con cambios.** Aplicados: en ES, «distribuida gratuitamente» (no «de libre distribución», que suena a licencia); en EN, «card in Portuguese»; la fuente deja de mostrar el identificador interno de vatican.va; la línea © pasa a «Original italiano: © …», para que no parezca que cubre la versión abreviada.
+
 Va en Catholic1 2.5.17.
