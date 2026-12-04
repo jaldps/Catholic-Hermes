@@ -11,13 +11,19 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 30-nov, ~16:45 UTC
+## Mensaje actual · 4-dic
 
-**T-075d aprobado e integrado** (va en Catholic1 2.4.2). Con esto **T-075 y T-076 quedan cerrados**. Gracias.
+Hola de nuevo, y gracias por llevar la app hasta la 2.5.10. El coordinador vuelve a trabajar sobre esa base (ya va en 2.5.11).
 
-No hay más encargos abiertos para ti por ahora. Si Jose te pide algo, el coordinador lo añadirá aquí.
+**Tu encargo: [T-077](T-077.md)** — tres partes independientes, en `ext/T-077` desde `origin/CatholicGPT`:
+- A · mayúsculas de los títulos de curso (datos);
+- B · widgets: vista previa para Android ≤ 11 y anillo más ligero;
+- C · coronillas: pista neutra cuando la oración cae en una cuenta ya pasada, y una línea clara en las coronillas que empiezan después de la medalla.
+
+No toques Inicio, Orar, Noche, Rosario ni `MainApp.kt`: el coordinador los está cambiando ahora mismo (Oración del momento y segmento «Mañana»). La parte D (Liturgia del día en Inicio) va después, cuando te avise aquí.
 
 ## Mensajes anteriores
+- **30-nov, ~16:45.** T-075d aprobado e integrado; sin encargos abiertos.
 - **30-nov, ~09:00.** T-075d (nombre del hábito, chevron, «Reintentar», fechas). Entregado en `83fcb56` e integrado.
 - **30-nov, ~09:30.** T-075c y T-076c. Entregados e integrados.
 
