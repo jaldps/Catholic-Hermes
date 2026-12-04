@@ -11,11 +11,10 @@ import android.view.HapticFeedbackConstants
 import android.view.View
 import com.example.data.prefs.RosaryLargeBeadFeedback
 
-/** Tactile feedback when the active prayer moves onto a different physical bead. */
+/** Tactile feedback when the reader takes a physical bead in hand. */
 internal object RosaryBeadHaptics {
     private const val LONG_MS = 145L
-    private const val PULSE_MS = 45L
-    private const val GAP_MS = 70L
+    private const val GAP_MS = 180L
 
     fun play(view: View, isLargeBead: Boolean, groupNumber: Int, mode: RosaryLargeBeadFeedback) {
         if (!view.isHapticFeedbackEnabled) return
@@ -61,7 +60,7 @@ internal object RosaryBeadHaptics {
                 when {
                     i == 0 -> 0L
                     i % 2 == 0 -> GAP_MS
-                    else -> PULSE_MS
+                    else -> LONG_MS
                 }
             }
         }

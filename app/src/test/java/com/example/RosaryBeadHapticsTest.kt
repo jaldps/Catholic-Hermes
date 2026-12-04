@@ -7,17 +7,17 @@ import org.junit.Test
 
 class RosaryBeadHapticsTest {
     @Test
-    fun thirdGroupGivesThreeSeparatedPulses() {
+    fun thirdGroupGivesThreeSeparatedLongPulses() {
         assertArrayEquals(
-            longArrayOf(0, 45, 70, 45, 70, 45),
+            longArrayOf(0, 145, 180, 145, 180, 145),
             RosaryBeadHaptics.pattern(RosaryLargeBeadFeedback.COUNTED, 3)
         )
     }
 
     @Test
-    fun openingLargeBeadGetsOnePulseInCountedMode() {
+    fun openingLargeBeadGetsOneLongPulseInCountedMode() {
         assertArrayEquals(
-            longArrayOf(0, 45),
+            longArrayOf(0, 145),
             RosaryBeadHaptics.pattern(RosaryLargeBeadFeedback.COUNTED, 0)
         )
     }

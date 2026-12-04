@@ -51,6 +51,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -1150,6 +1151,25 @@ fun RosaryScreen(
     val section = guide.sections.lastOrNull { it.index == step.section } ?: guide.sections.first()
     val selectedTab = spec.devotion.tab
     val contentKey = if (spec.isOther) chaplet?.id ?: "other" else selectedMysteryType.toString()
+    val devotionKey = "$selectedTab/$contentKey"
+
+    var lastFeedbackDevotion by rememberSaveable { mutableStateOf<String?>(null) }
+    var lastFeedbackBead by rememberSaveable { mutableIntStateOf(-1) }
+    val choosingChaplet = sheet == RosarySheet.CHAPLETS || sheet == RosarySheet.VARIABLES
+    LaunchedEffect(devotionKey, step.bead, choosingChaplet) {
+        if (choosingChaplet) return@LaunchedEffect
+        // Mark the first bead on entry. Resuming mid-prayer or rotating does not replay feedback.
+        val shouldVibrate = if (lastFeedbackDevotion == devotionKey) lastFeedbackBead != step.bead else index == 0
+        lastFeedbackDevotion = devotionKey
+        lastFeedbackBead = step.bead
+        if (!shouldVibrate) return@LaunchedEffect
+        val bead = guide.beads.getOrNull(step.bead) ?: return@LaunchedEffect
+        val large = bead.kind == BeadKind.LARGE
+        val group = if (large && spec.isOther) {
+            guide.beads.take(step.bead + 1).count { it.kind == BeadKind.LARGE && !it.dimmed }
+        } else step.section
+        RosaryBeadHaptics.play(view, large, group, largeFeedback)
+    }
 
     fun narrate(s: GuideStep) {
         audio.setLanguage(lang)
@@ -1197,24 +1217,7 @@ fun RosaryScreen(
     }
 
     fun dispatch(event: RosaryEvent) {
-        val before = session
-        val after = before.reduce(event, guide, todayMystery.type)
-        if (event is RosaryEvent.Move) {
-            val to = after.step
-            if (to == index) return
-            val destination = guide.steps[to]
-            if (destination.bead != step.bead) {
-                val bead = guide.beads.getOrNull(destination.bead)
-                if (bead != null) {
-                    val large = bead.kind == BeadKind.LARGE
-                    val group = if (large && spec.isOther) {
-                        guide.beads.take(destination.bead + 1).count { it.kind == BeadKind.LARGE && !it.dimmed }
-                    } else destination.section
-                    RosaryBeadHaptics.play(view, large, group.coerceAtLeast(1), largeFeedback)
-                }
-            }
-        }
-        if (after != before) session = after
+        session = session.reduce(event, guide, todayMystery.type)
     }
 
     fun go(target: Int) = dispatch(RosaryEvent.GoTo(target))
@@ -1243,7 +1246,7 @@ fun RosaryScreen(
 
     val stepsOnBead = remember(guide, step.bead) { guide.steps.indices.filter { guide.steps[it].bead == step.bead } }
 
-    val prayerKey = "$selectedTab/$contentKey/$index"
+    val prayerKey = "$devotionKey/$index"
     val contentScroll = rememberScrollState()
     val readingAnchor = rememberSaveable(prayerKey, key = "rosary_text_anchor", saver = RosaryTextAnchor.Saver) { RosaryTextAnchor() }
     var prayerStartPx by remember { mutableStateOf(0) }
@@ -1251,14 +1254,13 @@ fun RosaryScreen(
     val landscape = appWindowClass() == AppWindowClass.LandscapePhone
     val compactBarPx = with(LocalDensity.current) { (statusBarHeight() + 52.dp + 8.dp).roundToPx() }
     LaunchedEffect(prayerKey) {
-        val content = "$selectedTab/$contentKey"
-        if (landscape || previousContent != content) {
+        if (landscape || previousContent != devotionKey) {
             contentScroll.scrollTo(0)
         } else if (prayerStartPx > 0 && contentScroll.value > (prayerStartPx - compactBarPx).coerceAtLeast(0)) {
             // Stay in the reader if the previous prayer needed the scarce vertical space.
             contentScroll.scrollTo((prayerStartPx - compactBarPx).coerceIn(0, contentScroll.maxValue))
         }
-        previousContent = content
+        previousContent = devotionKey
     }
     BindRosaryTextAnchor(readingAnchor, contentScroll)
 
@@ -2206,9 +2208,9 @@ private fun OptionsSheet(
             )
             Text(
                 lang.pick(
-                    "Por número, el tercer misterio o grupo se distingue con tres pulsos breves.",
-                    "In counted mode, the third mystery or group is marked by three short pulses.",
-                    "No modo por número, o terceiro mistério ou grupo é marcado por três pulsos breves."
+                    "Por número, el tercer misterio o grupo se distingue con tres pulsos largos.",
+                    "In counted mode, the third mystery or group is marked by three long pulses.",
+                    "No modo por número, o terceiro mistério ou grupo é marcado por três pulsos longos."
                 ),
                 style = styles.footnote, color = p.textSecondary,
                 modifier = Modifier.padding(horizontal = if (landscape) 8.dp else design.spacing.gutter, vertical = 6.dp)
