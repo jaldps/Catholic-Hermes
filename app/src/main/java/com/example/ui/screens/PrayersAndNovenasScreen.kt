@@ -3037,7 +3037,7 @@ private fun PrayerDetailsSections(details: PrayerDetails, language: AppLanguage)
                     val uriHandler = LocalUriHandler.current
                     var browserFailed by rememberSaveable { mutableStateOf(false) }
                     AppSecondaryCapsule(
-                        label = language.pick("Oración completa (italiano)", "Full prayer (Italian)", "Oração completa (italiano)"),
+                        label = language.pick("Texto completo en italiano (vatican.va)", "Full text in Italian (vatican.va)", "Texto completo em italiano (vatican.va)"),
                         onClick = {
                             browserFailed = runCatching {
                                 uriHandler.openUri("https://www.vatican.va/content/pius-xii/it/prayers/documents/hf_p-xii_19531121_prayer-immacolata.html")
@@ -3050,8 +3050,13 @@ private fun PrayerDetailsSections(details: PrayerDetails, language: AppLanguage)
                     )
                     Text(language.pick("Original en la web de la Santa Sede", "Original on the Holy See website", "Original no site da Santa Sé"), style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 4.dp))
                     if (browserFailed) Text(
-                        language.pick("No se pudo abrir el navegador.", "Could not open the browser.", "Não foi possível abrir o navegador."),
-                        style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 4.dp)
+                        language.pick(
+                            "No se pudo abrir el navegador. Comprueba si tienes uno disponible.",
+                            "The browser could not open. Check that one is available.",
+                            "Não foi possível abrir o navegador. Confira se há um disponível."
+                        ),
+                        style = styles.footnote, color = p.textSecondary,
+                        modifier = Modifier.padding(top = 4.dp).semantics { liveRegion = LiveRegionMode.Polite }
                     )
                 }
             }

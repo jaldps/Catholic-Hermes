@@ -34,3 +34,15 @@ Chaty aplicó los puntos M1–M4 y L5–L8.
 Comprobaciones del coordinador: el validador da 29 entradas, 0 errores y 10 avisos. Pasaron `PrayerDetailsCatalogTest`, `PrayerDetailsContentTest`, `PrayerDetailsUiTest` y `PrayerExtrasIntegrationTest`.
 
 **Pendiente, a decisión del dueño:** el texto íntegro de Pío XII (*Rapiti dal fulgore*, 1953). La página de vatican.va lleva aviso de copyright del Dicasterio para la Comunicación. Hasta que Jose confirme el permiso, la app muestra la versión abreviada de la estampa, señalada como tal.
+
+## Revisión 2 · enlace al original (4-dic · `33a4135`)
+
+El crítico lo **aprobó con cambios**: el botón no decía que abre una web externa y el aviso de fallo no se anunciaba. El coordinador aplicó los dos arreglos:
+- la etiqueta pasa a ser «Texto completo en italiano (vatican.va)», y lo mismo en EN y PT;
+- el aviso de fallo usa el mismo texto que iBreviary y lleva `liveRegion = Polite`.
+
+Integrado en Catholic1 2.5.15. La ficha mantiene la versión abreviada de la estampa y enlaza al original (© Libreria Editrice Vaticana / Dicasterio para la Comunicación).
+
+**Pendientes menores (L), sin urgencia:**
+- llevar el enlace a un mapa `prayerId → original externo` en la capa de datos, en lugar del `if` en la UI;
+- un test de que la tag `prayer_full_text_vatican` solo aparece en esta ficha.
