@@ -10,9 +10,9 @@ object ScriptureStudyData {
         ScriptureCourseTrack(
             id = "track_sacraments",
             title = LocalizedText(
-                "Los Sacramentos de Gracia en la Escritura",
+                "Los sacramentos de gracia en la Escritura",
                 "The Sacraments of Grace in Scripture",
-                "Os Sacramentos da Graça na Escritura"
+                "Os sacramentos da graça na Escritura"
             ),
             description = LocalizedText(
                 "Curso editorial de 6 lecciones sobre las raíces bíblicas de los siete sacramentos instituidos por Jesucristo.",
@@ -254,9 +254,9 @@ object ScriptureStudyData {
         ScriptureCourseTrack(
             id = "track_parables",
             title = LocalizedText(
-                "Las Parábolas del Reino de Dios",
+                "Las parábolas del Reino de Dios",
                 "The Parables of the Kingdom of God",
-                "As Parábolas do Reino de Deus"
+                "As parábolas do Reino de Deus"
             ),
             description = LocalizedText(
                 "Estudio contemplativo de las historias y alegorías con las que Nuestro Señor Jesucristo reveló los misterios del Cielo.",
@@ -498,9 +498,9 @@ object ScriptureStudyData {
         ScriptureCourseTrack(
             id = "track_apostolic",
             title = LocalizedText(
-                "Enseñanzas Apostólicas y Cartas Paulinas",
+                "Enseñanzas apostólicas y cartas paulinas",
                 "Apostolic Teachings & Pauline Epistles",
-                "Ensinamentos Apostólicos e Cartas Paulinas"
+                "Ensinamentos apostólicos e cartas paulinas"
             ),
             description = LocalizedText(
                 "Profundización en las epístolas del Nuevo Testamento sobre la justificación, la caridad cristiana, la armadura espiritual y la esperanza de la resurrección.",
