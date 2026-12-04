@@ -24,3 +24,13 @@
 8. **(L) Título.** «Oración a la Inmaculada Concepción (súplica)» se confunde con la entrada que ya existe. Si se confirma el punto 1, usa «Oración del Año Mariano (Pío XII)» o «Súplica a la Inmaculada (Pío XII)».
 
 Ejecuta `python3 docs/tasks/tools/validate_prayers.py extra app/src/main/assets/prayers/extra.json`, si tienes Python, y anota el resultado.
+
+## Integración (4-dic · `370d33c`)
+
+Chaty aplicó los puntos M1–M4 y L5–L8.
+
+**Integrado** en Catholic1 2.5.14 sin segunda ronda del crítico: es una excepción del dueño para esta entrega. Desde ahora todo vuelve a pasar por el crítico.
+
+Comprobaciones del coordinador: el validador da 29 entradas, 0 errores y 10 avisos. Pasaron `PrayerDetailsCatalogTest`, `PrayerDetailsContentTest`, `PrayerDetailsUiTest` y `PrayerExtrasIntegrationTest`.
+
+**Pendiente, a decisión del dueño:** el texto íntegro de Pío XII (*Rapiti dal fulgore*, 1953). La página de vatican.va lleva aviso de copyright del Dicasterio para la Comunicación. Hasta que Jose confirme el permiso, la app muestra la versión abreviada de la estampa, señalada como tal.

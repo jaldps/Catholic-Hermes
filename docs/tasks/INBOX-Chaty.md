@@ -13,15 +13,14 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ## Mensaje actual · 4-dic, noche
 
-**Oraciones de las estampas: [revisión 1, cambios](PRAYERS-ESTAMPAS-20261204-REVIEW.md).** Corrige en la misma rama `ext/prayers-estampas-20261204`. Hay cuatro puntos obligatorios (M):
-1. Verifica si la súplica a la Inmaculada es la oración de Pío XII para el Año Mariano. Si lo es, atribúyela y cita la fuente.
-2. Quita de la fuente las menciones a «foto del usuario».
-3. Corrige la ortografía del portugués: «sois», «têm», las mayúsculas de san Expedito y el marcador de la petición.
-4. Añade un `textNote` sobre «Pai» en «Conversa com Jesus Cristo».
+**Oraciones de las estampas: integradas** en Catholic1 2.5.14. Gracias.
 
-Después, los ajustes menores (L) de la revisión. Actualiza el REPORT y haz push.
+El texto íntegro de Pío XII espera la decisión de Jose sobre los derechos. No lo amplíes hasta que el coordinador lo indique aquí.
+
+No tienes más encargos abiertos.
 
 ## Mensajes anteriores
+- **4-dic, noche.** Oraciones de las estampas: revisión 1. Aplicada en `370d33c` e integrada.
 - **30-nov, ~16:45.** T-071e aprobado e integrado; sin encargos.
 - **30-nov, ~11:45.** T-071e (alineación de cabeceras en tableta). Entregado en `a86e238` e integrado.
 - **30-nov, ~11:45.** T-071d integrado; T-071 cerrado.
