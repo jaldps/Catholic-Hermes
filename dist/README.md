@@ -2,6 +2,24 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.12
+
+[Descargar Catholic1 2.5.12](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.12/Catholic1-2.5.12.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **Inicio:** «Oración del momento» ocupa el lugar de los accesos a Catecismo, Santos, Novenas y Confesión, y sigue la hora:
+  - el ritual de la mañana desde las 04:00;
+  - el Ángelus de las 06:00, las 12:00 y las 18:00;
+  - la Coronilla a las 15:00;
+  - el ritual tradicional de la noche.
+
+  Al tocar el Ángelus se abre el Ángelus.
+- **Orar:** las pestañas pasan a ser Oraciones | Novenas | Mañana | Noche. Mañana reúne el Ritual de la mañana y Laudes, y en pantallas estrechas la barra cabe sin deslizarse.
+- **Coronilla de la Divina Misericordia:** el primer paso muestra las promesas del Diario de Santa Faustina (1320 y 687/811). Se retira «Para profundizar».
+- **Cursos:** los títulos llevan las mayúsculas corregidas.
+- **Widgets:** las vistas previas aparecen en el idioma del teléfono.
+- **Coronillas:** las indicaciones sobre en qué cuenta rezar son más claras.
+- SHA-256 `e88d4af1b6671ce2b7bdcdc1dcc5301e67505080e5feba295466e928bf3d8c7d`, 157339673 bytes.
+
 ## Catholic1 2.5.11
 
 [Descargar Catholic1 2.5.11](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.11/Catholic1-2.5.11.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
