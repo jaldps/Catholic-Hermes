@@ -1389,9 +1389,9 @@ fun RosaryScreen(
                                     .roundToInt().coerceAtLeast(0)
                             }) {
                             PrayerArea(step, prayerKey, lang, currentlySpeaking, instructionsOn, upNext, count,
-                                true, { dispatch(RosaryEvent.SkipOptional) }, readingAnchor, catholicPortrait = true)
+                                true, { dispatch(RosaryEvent.SkipOptional) }, readingAnchor, catholicPortrait = true,
+                                beforeUpNext = if (showsMercyPromise) ({ MercyHourPromise(lang, Modifier.padding(top = 24.dp)) }) else null)
                         }
-                        if (showsMercyPromise) MercyHourPromise(lang, Modifier.padding(horizontal = design.spacing.gutter).padding(top = 24.dp))
                     }
                     RosaryScrollHint(contentScroll.canScrollForward, 16.dp, "prayer_scroll_hint")
                 }
@@ -1682,19 +1682,19 @@ private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguag
 // ------------------------------------------------------------------ prayer
 
 /**
- * The promise of the Hour of Mercy (Diary of St Faustina, 1320), set quietly under the chaplet's first
- * step so whoever begins it learns the promise; the words are the Diary's, the source on its own line.
+ * The promise of the Hour of Mercy (Diary of St Faustina, 1320), set at the foot of the chaplet's first
+ * step, before the «Next» hint, so whoever begins it learns the promise; the words are the Diary's, the source on its own line.
  */
 @Composable
 private fun MercyHourPromise(lang: AppLanguage, modifier: Modifier = Modifier) {
     val p = LocalAppDesign.current.palette
     val styles = LocalAppTextStyles.current
     val quote = when (lang) {
-        AppLanguage.ES -> "«A las tres de la tarde implora Mi misericordia, especialmente para los pecadores; y aunque sea por un brevísimo momento, sumérgete en Mi Pasión, particularmente en Mi abandono en el momento de la agonía. Esta es la hora de la gran misericordia para todo el mundo. En esta hora no negaré nada al alma que Me pida por los méritos de Mi Pasión»"
-        AppLanguage.EN -> "«At three o'clock, implore My mercy, especially for sinners; and, if only for a brief moment, immerse yourself in My Passion, particularly in My abandonment at the moment of agony. This is the hour of great mercy for the whole world. In this hour I will refuse nothing to the soul that makes a request of Me in virtue of My Passion»"
-        AppLanguage.PT -> "«Às três horas da tarde implora a Minha misericórdia, especialmente para os pecadores e, ao menos por um breve momento, aprofunda-te na Minha Paixão, particularmente no Meu desamparo no momento da agonia. Esta é a hora da grande misericórdia para o mundo inteiro. Nesta hora nada negarei à alma que Me pedir pelos méritos da Minha Paixão»"
+        AppLanguage.ES -> "«A las tres de la tarde implora Mi misericordia, especialmente para los pecadores; y aunque sea por un brevísimo momento, sumérgete en Mi Pasión, particularmente en Mi abandono en el momento de la agonía. Esta es la hora de la gran misericordia para todo el mundo. Te permitiré penetrar en Mi tristeza mortal. En esta hora no negaré nada al alma que Me pida por los méritos de Mi Pasión»"
+        AppLanguage.EN -> "“At three o'clock, implore My mercy, especially for sinners; and, if only for a brief moment, immerse yourself in My Passion, particularly in My abandonment at the moment of agony. This is the hour of great mercy for the whole world. I will allow you to enter into My mortal sorrow. In this hour I will refuse nothing to the soul that makes a request of Me in virtue of My Passion”"
+        AppLanguage.PT -> "«Às três horas da tarde implora a Minha misericórdia, especialmente para os pecadores e, ao menos por um breve momento, aprofunda-te na Minha Paixão, particularmente no Meu desamparo no momento da agonia. Esta é a hora da grande misericórdia para o mundo inteiro. […] Nesta hora nada negarei à alma que Me pedir pelos méritos da Minha Paixão»"
     }
-    val source = lang.pick("Diario de Santa Faustina Kowalska, 1320", "Diary, 1320", "Diário, 1320")
+    val source = lang.pick("Diario de Santa Faustina Kowalska, 1320", "Diary of Saint Faustina, 1320", "Diário de Santa Faustina, 1320")
     AppCard(modifier.fillMaxWidth().testTag("mercy_hour_promise")) {
         Text(
             lang.pick("La hora de la misericordia · 15:00", "The Hour of Mercy · 3:00 PM", "A Hora da Misericórdia · 15:00"),
@@ -1702,7 +1702,8 @@ private fun MercyHourPromise(lang: AppLanguage, modifier: Modifier = Modifier) {
             modifier = Modifier.semantics { heading() }
         )
         Spacer(Modifier.height(8.dp))
-        Text(quote, style = styles.subhead, color = p.textPrimary)
+        // The Diary's words in the reading face (EB Garamond), as every prayer text.
+        PrayerReadingText(quote, highlighted = false)
         Spacer(Modifier.height(8.dp))
         Text(source, style = styles.caption, color = p.textSecondary, modifier = Modifier.testTag("mercy_hour_promise_source"))
     }
@@ -1778,7 +1779,9 @@ private fun PrayerArea(
     showName: Boolean,
     onSkip: () -> Unit,
     readingAnchor: RosaryTextAnchor? = null,
-    catholicPortrait: Boolean = false
+    catholicPortrait: Boolean = false,
+    /** Set between the prayer and the «Después» hint (the Hour of Mercy promise on the chaplet's first step). */
+    beforeUpNext: (@Composable () -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -1808,6 +1811,7 @@ private fun PrayerArea(
                     catholicPortrait = catholicPortrait)
             }
         }
+        beforeUpNext?.invoke()
         if (upNext != null) {
             Spacer(Modifier.height(PrayerThenGap))
             Text(upNext, style = styles.footnote, color = p.textSecondary)

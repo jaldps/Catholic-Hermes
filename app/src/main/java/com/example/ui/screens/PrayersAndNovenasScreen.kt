@@ -229,7 +229,8 @@ private sealed interface PrayersRoute {
     data object Landing : PrayersRoute
     data class Category(val key: String) : PrayersRoute
     data object HowTo : PrayersRoute
-    data class Prayer(val id: String) : PrayersRoute
+    /** A prayer reader; [fromMorning] when it was opened from the Morning segment (Laudes), whose back returns there. */
+    data class Prayer(val id: String, val fromMorning: Boolean = false) : PrayersRoute
     data object NovenaIndex : PrayersRoute
     data class NovenaOverview(val id: String) : PrayersRoute
     data class NovenaDay(val id: String, val day: Int) : PrayersRoute
@@ -285,6 +286,8 @@ fun PrayersAndNovenasScreen(
     var prayerSearchQuery by rememberSaveable { mutableStateOf("") }
     var prayerSearchOpen by rememberSaveable { mutableStateOf(false) }
     var openPrayerId by rememberSaveable { mutableStateOf<String?>(null) }
+    // The Morning segment's own reader (Laudes), kept apart from the Prayers segment's.
+    var morningPrayerId by rememberSaveable { mutableStateOf<String?>(null) }
     var categoryKey by rememberSaveable { mutableStateOf<String?>(null) }
     var showHowTo by rememberSaveable { mutableStateOf(false) }
     // The Corona de San Miguel row opens its chaplet; its prayer page stays reachable (search, deep links).
@@ -382,8 +385,8 @@ fun PrayersAndNovenasScreen(
             }
         }
         // Laudes opens from the Morning segment, and back returns there.
-        PrayersSegment.MORNING -> openPrayerId?.takeIf { id -> repository.vaticanPrayers.any { it.id == id } }
-            ?.let { PrayersRoute.Prayer(it) } ?: PrayersRoute.Morning
+        PrayersSegment.MORNING -> morningPrayerId?.takeIf { id -> repository.vaticanPrayers.any { it.id == id } }
+            ?.let { PrayersRoute.Prayer(it, fromMorning = true) } ?: PrayersRoute.Morning
         else -> PrayersRoute.Night
     }
     // Opening another page or leaving the screen ends the narration (and its notification).
@@ -548,7 +551,10 @@ fun PrayersAndNovenasScreen(
 
                 is PrayersRoute.Prayer -> {
                     val prayer = repository.vaticanPrayers.first { it.id == r.id }
-                    AppBackHandler { if (onExitContext != null && openPrayerId == consumedPrayerLink) onExitContext() else openPrayerId = null }
+                    AppBackHandler {
+                        if (r.fromMorning) morningPrayerId = null
+                        else if (onExitContext != null && openPrayerId == consumedPrayerLink) onExitContext() else openPrayerId = null
+                    }
                     PrayerDetailView(
                         prayer = prayer,
                         currentLanguage = currentLanguage,
@@ -629,7 +635,7 @@ fun PrayersAndNovenasScreen(
                     header = header,
                     repository = repository,
                     currentLanguage = currentLanguage,
-                    onOpenLaudes = { openPrayerId = "laudes" },
+                    onOpenLaudes = { morningPrayerId = "laudes" },
                     bottomPadding = bottomPadding
                 )
 
@@ -895,7 +901,10 @@ private fun MorningPrayersPage(
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
     val today = rememberToday()
-    LaunchedEffect(today) { MorningRitualLog.markOpened(context, today) }
+    // Only a morning visit (04:00–11:59) counts as having opened the ritual today.
+    val clock = rememberLifecycleClock()
+    val countsNow = morningRitualCountsAt(clock.hour)
+    LaunchedEffect(today, countsNow) { if (countsNow) MorningRitualLog.markOpened(context, today) }
     val all = repository.vaticanPrayers
     var ritualExpanded by rememberSaveable { mutableStateOf(true) }
     var browserFailed by rememberSaveable { mutableStateOf(false) }
@@ -908,7 +917,7 @@ private fun MorningPrayersPage(
             PrayerSectionHeader(currentLanguage.pick("Laudes", "Lauds", "Laudes"))
             com.example.ui.design.AppListGroup {
                 if (laudes != null) com.example.ui.design.AppListRow(
-                    laudes.title.get(currentLanguage),
+                    currentLanguage.pick("Laudes · selección abreviada", "Lauds · abridged selection", "Laudes · seleção abreviada"),
                     subtitle = currentLanguage.pick("Para rezar al amanecer", "To pray at daybreak", "Para rezar ao amanhecer"),
                     leadingIcon = Icons.Outlined.WbSunny,
                     onClick = onOpenLaudes,

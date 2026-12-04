@@ -35,6 +35,8 @@ class HomePrayerScheduleTest {
             assertEquals("$hour:00, ritual opened = $opened", expected(hour, opened), moment.now to moment.next)
             assertNotEquals("Now and next differ at $hour:00", moment.now, moment.next)
             assertNotEquals("Row tags stay unique at $hour:00", moment.now.testTag, moment.nextTag)
+            assertEquals("Only the morning ritual still due after the Angelus is «Pendiente hoy» ($hour:00)",
+                hour in 6..11 && !opened, moment.nextPendingToday)
         }
     }
 
@@ -49,6 +51,10 @@ class HomePrayerScheduleTest {
         // Laudes is no longer part of Home's sequence.
         assertEquals(setOf(MORNING_RITUAL, ANGELUS_MORNING, ANGELUS_NOON, CHAPLET, ANGELUS_EVENING, NIGHT_RITUAL),
             (0..23).flatMap { h -> listOf(true, false).flatMap { homePrayerMoment(h, it).let { m -> listOf(m.now, m.next) } } }.toSet())
+    }
+
+    @Test fun theRitualCountsAsOpenedOnlyInTheMorning() {
+        assertEquals((4..11).toList(), (0..23).filter { com.example.ui.screens.morningRitualCountsAt(it) })
     }
 
     @Test fun angelusTitleFollowsTheSeason() {

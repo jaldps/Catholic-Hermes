@@ -27,7 +27,16 @@ internal enum class HomePrayerSlot(val clockHour: Int, val testTag: String) {
 internal data class HomePrayerMoment(val now: HomePrayerSlot, val next: HomePrayerSlot) {
     /** The «Después» row's tag; two Angelus rows (06:00 then 12:00) never share one. */
     val nextTag: String get() = if (next.testTag == now.testTag) "${next.testTag}_next" else next.testTag
+
+    /**
+     * After the 06:00 Angelus the morning ritual not yet opened is still due today: its «Después» row says
+     * so («Pendiente hoy») instead of showing 04:00, an hour already past.
+     */
+    val nextPendingToday: Boolean get() = now == HomePrayerSlot.ANGELUS_MORNING && next == HomePrayerSlot.MORNING_RITUAL
 }
+
+/** Opening Orar › Mañana counts as opening the morning ritual only in the morning, 04:00–11:59. */
+internal fun morningRitualCountsAt(hour: Int): Boolean = hour in 4..11
 
 /**
  * The slots for [hour] (0–23). Between 06:00 and 11:59 the morning ritual, until it has been opened today

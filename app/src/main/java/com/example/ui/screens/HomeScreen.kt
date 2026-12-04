@@ -272,7 +272,7 @@ fun HomeScreen(
     val prayerDate = remember(todayDate) { com.example.data.liturgy.CalendarDate(now.year, now.monthValue, now.dayOfMonth) }
 
     @Composable
-    fun DailyPrayerRow(slot: HomePrayerSlot, caption: String, testTag: String) {
+    fun DailyPrayerRow(slot: HomePrayerSlot, caption: String, testTag: String, pendingToday: Boolean = false) {
         val icon = when (slot) {
             HomePrayerSlot.MORNING_RITUAL -> Icons.Outlined.LightMode
             HomePrayerSlot.ANGELUS_MORNING, HomePrayerSlot.ANGELUS_NOON, HomePrayerSlot.ANGELUS_EVENING -> DevotionalGlyphs.sunriseOutlined
@@ -287,7 +287,9 @@ fun HomeScreen(
         }
         AppListRow(
             title = homePrayerTitle(slot, prayerDate, currentLanguage),
-            subtitle = "$caption · ${TextFormat.clock(slot.clockHour, 0, currentLanguage)}",
+            // The morning ritual still due after the 06:00 Angelus shows no (past) hour.
+            subtitle = if (pendingToday) strings("Pendiente hoy", "Still today", "Pendente hoje")
+            else "$caption · ${TextFormat.clock(slot.clockHour, 0, currentLanguage)}",
             leadingIcon = icon,
             onClick = onClick,
             modifier = Modifier.testTag(testTag)
@@ -362,7 +364,7 @@ fun HomeScreen(
             AppSectionHeader(title = strings("Oración del momento", "Pray now", "Oração do momento"), modifier = Modifier.testTag("home_prayer_moment_heading"))
             AppListGroup {
                 DailyPrayerRow(prayerMoment.now, strings("Ahora", "Now", "Agora"), prayerMoment.now.testTag)
-                DailyPrayerRow(prayerMoment.next, strings("Después", "Next", "Depois"), prayerMoment.nextTag)
+                DailyPrayerRow(prayerMoment.next, strings("Después", "Next", "Depois"), prayerMoment.nextTag, prayerMoment.nextPendingToday)
             }
             Spacer(Modifier.height(ClusterGap))
         }

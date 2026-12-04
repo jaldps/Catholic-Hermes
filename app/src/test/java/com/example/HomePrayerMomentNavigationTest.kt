@@ -142,7 +142,8 @@ class HomePrayerMomentNavigationTest {
     @Test fun openingTheMorningRitualMovesTheNextAngelusUp() {
         start(8)
         rowSays("home_angelus_tile", "Ahora")
-        rowSays("home_morning_prayers_tile", "Después")
+        rowSays("home_morning_prayers_tile", "Pendiente hoy")
+        compose.onNode(hasTestTag("home_morning_prayers_tile") and hasAnyDescendant(hasText("04:00", substring = true))).assertDoesNotExist()
         tapHomeRow("home_morning_prayers_tile")
         compose.onNodeWithTag("prayers_segment_morning").assertIsSelected()
         compose.onNodeWithTag("morning_ritual").assertIsDisplayed()

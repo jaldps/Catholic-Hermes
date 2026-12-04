@@ -51,12 +51,14 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
+import kotlin.math.roundToInt
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -1136,24 +1138,42 @@ object LumenKit : AppKit {
                 else androidx.compose.animation.core.spring(dampingRatio = 0.76f, stiffness = 420f),
                 label = "segmentThumb"
             )
+            // A scrolling track keeps the chosen segment in view (centred when it can be).
+            if (scrolling) LaunchedEffect(selectedIndex) {
+                val i = selectedIndex.coerceIn(0, options.lastIndex)
+                val start = (4f + widths.take(i).sum() + i * 4f) * density.density
+                val target = (start + widths[i] * density.density / 2f - constraints.maxWidth / 2f)
+                    .roundToInt().coerceIn(0, scrollState.maxValue)
+                if (still) scrollState.scrollTo(target) else scrollState.animateScrollTo(target)
+            }
             Box(Modifier.fillMaxWidth().lumenGlass(shape, lifted = false).clip(shape)) {
-                // One thumb slides between equal slots; a scrolling track
-                // (labels wider than their slot) lights the selected item instead.
-                if (!uneven && !design.isSanctuary) {
+                // One thumb slides between the slots, equal or (labels too wide for equal slots)
+                // proportional to each label; a scrolling track lights the selected item instead.
+                if (!scrolling && !design.isSanctuary) {
+                    val weights = if (proportional) widths else List(options.size) { 1f }
                     Box(
                         Modifier.matchParentSize().padding(4.dp).layout { measurable, constraints ->
-                            val gap = 4.dp.roundToPx()
-                            val slot = (constraints.maxWidth - gap * (options.size - 1)) / options.size
-                            val placeable = measurable.measure(constraints.copy(minWidth = slot, maxWidth = slot))
+                            val gap = 4.dp.toPx()
+                            val free = constraints.maxWidth - gap * (options.size - 1)
+                            val slots = weights.map { free * it / weights.sum() }
+                            val starts = slots.runningFold(0f) { x, w -> x + w + gap }
+                            // Between two slots the thumb moves and resizes with the same spring.
+                            val from = position.toInt().coerceIn(0, options.lastIndex)
+                            val to = (from + 1).coerceAtMost(options.lastIndex)
+                            val t = position - from
+                            val x = starts[from] + (starts[to] - starts[from]) * t
+                            val w = (slots[from] + (slots[to] - slots[from]) * t).roundToInt().coerceAtLeast(0)
+                            val placeable = measurable.measure(constraints.copy(minWidth = w, maxWidth = w))
                             layout(constraints.maxWidth, placeable.height) {
-                                placeable.place((position * (slot + gap)).toInt(), 0)
+                                placeable.place(x.roundToInt(), 0)
                             }
                         }
                     ) { Box(Modifier.fillMaxSize().liquidPane(shape, thumb)) }
                 }
                 Row(
                     Modifier.fillMaxWidth().height(IntrinsicSize.Min)
-                        .then(if (scrolling) Modifier.horizontalScroll(scrollState) else Modifier).padding(4.dp),
+                        .then(if (scrolling) Modifier.segmentScrollFades(scrollState)
+                            .horizontalScroll(scrollState) else Modifier).padding(4.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     options.forEachIndexed { index, label ->
@@ -1165,7 +1185,7 @@ object LumenKit : AppKit {
                             (if (scrolling) Modifier.widthIn(min = 48.dp) else Modifier.weight(if (proportional) widths[index] else 1f)).heightIn(min = 48.dp)
                                 .then(
                                     if (active && design.isSanctuary) Modifier.clip(shape).background(p.action)
-                                    else if (active && uneven) Modifier.liquidPane(shape, thumb)
+                                    else if (active && scrolling) Modifier.liquidPane(shape, thumb)
                                     else Modifier
                                 )
                                 .clip(shape)
@@ -1374,4 +1394,24 @@ private fun Catholic1CompactTitle(title: String, startPad: Dp, endPad: Dp, modif
             modifier = Modifier.align(Alignment.Center).fillMaxWidth().then(titleSpace).testTag("app_bar_title")
         )
     }
+}
+
+/** A scrolling segment track fades out at the edge it can still scroll towards. */
+private fun Modifier.segmentScrollFades(scroll: androidx.compose.foundation.ScrollState): Modifier = drawWithContent {
+    // Read while drawing, so the edges follow every scroll without a recomposition.
+    val back = scroll.value > 0
+    val forward = scroll.value < scroll.maxValue
+    if (!back && !forward) { drawContent(); return@drawWithContent }
+    val fade = 28.dp.toPx().coerceAtMost(size.width / 3f)
+    val span = (fade / size.width.coerceAtLeast(1f)).coerceIn(0f, 0.5f)
+    drawContext.canvas.saveLayer(androidx.compose.ui.geometry.Rect(Offset.Zero, size), androidx.compose.ui.graphics.Paint())
+    drawContent()
+    drawRect(
+        Brush.horizontalGradient(
+            0f to (if (back) Color.Transparent else Color.Black), span to Color.Black,
+            (1f - span) to Color.Black, 1f to (if (forward) Color.Transparent else Color.Black)
+        ),
+        blendMode = androidx.compose.ui.graphics.BlendMode.DstIn
+    )
+    drawContext.canvas.restore()
 }
