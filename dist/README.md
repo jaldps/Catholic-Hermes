@@ -2,6 +2,21 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.16
+
+[Descargar Catholic1 2.5.16](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.16/Catholic1-2.5.16.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- La súplica a la Inmaculada de Pío XII (*Rapiti dal fulgore*, Año Mariano, 1953) aparece completa, con sus cinco párrafos en español, inglés y portugués. Son traducciones propias y fieles del original italiano.
+- La fuente acredita el original: © Dicastero per la Comunicazione – Libreria Editrice Vaticana. Debajo, el botón «Original en italiano (vatican.va)» lo abre en el navegador.
+- SHA-256 `18e61e95977faed3c07b931452c1eb2297ee37cc0d274c8c797b9c5a555e8a02`, 157354337 bytes.
+
+## Catholic1 2.5.15
+
+[Descargar Catholic1 2.5.15](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.15/Catholic1-2.5.15.apk).
+
+- La súplica a la Inmaculada añade un enlace al original de Pío XII en vatican.va.
+- SHA-256 `b9e6a48c6a2bb2a95fda3257a656bc869fb4f590b2c54c2faf1c938775801d27`, 157352773 bytes.
+
 ## Catholic1 2.5.14
 
 [Descargar Catholic1 2.5.14](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.14/Catholic1-2.5.14.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
