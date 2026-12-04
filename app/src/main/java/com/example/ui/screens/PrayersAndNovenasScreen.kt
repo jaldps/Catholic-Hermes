@@ -3033,6 +3033,27 @@ private fun PrayerDetailsSections(details: PrayerDetails, language: AppLanguage)
                 PrayerReadingParagraphs(history)
                 if (source.isNotBlank()) Text(source, style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 12.dp))
                 if (note.isNotBlank()) Text(note, style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 4.dp))
+                if (details.prayerId == "immaculate_conception_supplication") {
+                    val uriHandler = LocalUriHandler.current
+                    var browserFailed by rememberSaveable { mutableStateOf(false) }
+                    AppSecondaryCapsule(
+                        label = language.pick("Oración completa (italiano)", "Full prayer (Italian)", "Oração completa (italiano)"),
+                        onClick = {
+                            browserFailed = runCatching {
+                                uriHandler.openUri("https://www.vatican.va/content/pius-xii/it/prayers/documents/hf_p-xii_19531121_prayer-immacolata.html")
+                            }.isFailure
+                        },
+                        modifier = Modifier.padding(top = 12.dp),
+                        icon = Icons.AutoMirrored.Outlined.OpenInNew,
+                        fillWidth = true,
+                        tag = "prayer_full_text_vatican"
+                    )
+                    Text(language.pick("Original en la web de la Santa Sede", "Original on the Holy See website", "Original no site da Santa Sé"), style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 4.dp))
+                    if (browserFailed) Text(
+                        language.pick("No se pudo abrir el navegador.", "Could not open the browser.", "Não foi possível abrir o navegador."),
+                        style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
             }
         }
         if (approval.isNotBlank()) Column(Modifier.fillMaxWidth().testTag("prayer_approval")) {
