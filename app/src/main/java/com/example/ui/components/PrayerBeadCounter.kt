@@ -121,7 +121,9 @@ private class PearlInks(
     val toldThread: Color,
     val corpus: Color,
     val pip: Color,
-    val pipOn: Color
+    val pipOn: Color,
+    /** The fine ring on large beads still ahead; at night half as strong, so the full gold ring stays the bead in hand's. */
+    val pendingRing: Color = ring
 )
 
 @Composable
@@ -141,7 +143,8 @@ private fun pearlInks(): PearlInks {
             toldThread = p.textPrimary.copy(alpha = 0.42f),
             corpus = p.canvasTop,
             pip = p.textPrimary.copy(alpha = 0.22f),
-            pipOn = p.textPrimary
+            pipOn = p.textPrimary,
+            pendingRing = p.accent.copy(alpha = 0.5f)
         )
     } else {
         PearlInks(
@@ -485,7 +488,7 @@ fun BeadReel(
                         }
                         else -> drawCircle(ink, radius, centre, alpha = opacity)
                     }
-                    if (beads[i] == BeadKind.LARGE) drawLargeBeadRing(centre, radius, palette.accent, opacity * (1f - emphasis) * (1f - told))
+                    if (beads[i] == BeadKind.LARGE) drawLargeBeadRing(centre, radius, if (night) palette.accent.copy(alpha = 0.5f) else palette.accent, opacity * (1f - emphasis) * (1f - told))
                 }
                 // The step counter already includes every prayer on a bead.
                 return@Canvas
@@ -561,7 +564,7 @@ fun BeadReel(
                     BeadKind.MEDAL -> drawMedal(c, r, fill, inks, pale, shade)
                     else -> drawPearl(c, r, fill, inks, pale, shade)
                 }
-                if (beads[i] == BeadKind.LARGE) drawLargeBeadRing(c, r, inks.ring, shade * (1f - emphasis) * (1f - told))
+                if (beads[i] == BeadKind.LARGE) drawLargeBeadRing(c, r, inks.pendingRing, shade * (1f - emphasis) * (1f - told))
                 if (emphasis > 0.02f) {
                     val ringR = r + (if (beads[i] == BeadKind.CRUCIFIX) 5f else 4.5f) * dpx
                     if (i !in style.dimmed) drawCircle(
@@ -804,7 +807,7 @@ fun RosaryLoopMap(
                     BeadKind.MEDAL -> drawMedal(c, g.medal, fill, inks, todo, dim)
                     BeadKind.LARGE -> {
                         drawPearl(c, g.large, fill, inks, todo, dim)
-                        if (!current && !told) drawLargeBeadRing(c, g.large, inks.ring, dim)
+                        if (!current && !told) drawLargeBeadRing(c, g.large, inks.pendingRing, dim)
                     }
                     BeadKind.SMALL -> drawPearl(c, g.small, fill, inks, todo, dim)
                     BeadKind.SEPARATOR -> drawPearl(c, g.small * 1.3f, fill, inks, todo, dim)
@@ -929,7 +932,7 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
                 BeadKind.MEDAL -> drawMedal(c, radius, fill, inks, pale, a)
                 else -> drawPearl(c, radius, fill, inks, pale, a)
             }
-            if (beads[i] == BeadKind.LARGE && todo) drawLargeBeadRing(c, radius, inks.ring, a * (1f - emphasis))
+            if (beads[i] == BeadKind.LARGE && todo) drawLargeBeadRing(c, radius, inks.pendingRing, a * (1f - emphasis))
             if (emphasis > 0f && i !in style.dimmed) drawCircle(inks.ring, radius + 3.dp.toPx(), c,
                 style = Stroke(2.dp.toPx()), alpha = emphasis * a)
         }

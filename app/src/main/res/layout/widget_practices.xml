@@ -3,6 +3,8 @@
      text.secondary at 22 %, arc in gold), the figure and «de 12» inside, and Home's word of encouragement below.
      The texts here are the picker preview and the first frame; the provider fills them in the app's language. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    tools:ignore="UnusedAttribute"
     android:id="@+id/widget_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -20,12 +22,16 @@
         android:id="@+id/widget_practices_title"
         style="@style/Catholic1WidgetTitle"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="18dp"
         android:ellipsize="end"
         android:gravity="center_horizontal"
         android:maxLines="1"
         android:text="@string/widget_practices_label"
-        android:textSize="13sp" />
+        android:textSize="13sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="9sp"
+        android:autoSizeMaxTextSize="13sp"
+        android:autoSizeStepGranularity="1sp" />
 
     <FrameLayout
         android:layout_width="match_parent"
@@ -64,20 +70,28 @@
                 android:id="@+id/widget_practices_count"
                 style="@style/Catholic1WidgetTitle"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="34dp"
                 android:maxLines="1"
                 android:text="0"
-                android:textSize="26sp" />
+                android:textSize="26sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="14sp"
+        android:autoSizeMaxTextSize="26sp"
+        android:autoSizeStepGranularity="1sp" />
 
             <TextView
                 android:id="@+id/widget_practices_total"
                 style="@style/Catholic1WidgetLabel"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_height="14dp"
                 android:layout_marginTop="1dp"
                 android:maxLines="1"
                 android:text="@string/widget_practices_preview_total"
-                android:textSize="11sp" />
+                android:textSize="11sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="8sp"
+        android:autoSizeMaxTextSize="11sp"
+        android:autoSizeStepGranularity="1sp" />
         </LinearLayout>
     </FrameLayout>
 
@@ -86,7 +100,7 @@
         android:id="@+id/widget_practices_cheer"
         style="@style/Catholic1WidgetStrong"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="32dp"
         android:layout_marginTop="6dp"
         android:breakStrategy="balanced"
         android:ellipsize="end"
@@ -95,5 +109,9 @@
         android:maxLines="2"
         android:minLines="2"
         android:text="@string/widget_practices_preview_cheer"
-        android:textSize="12sp" />
+        android:textSize="12sp"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="9sp"
+        android:autoSizeMaxTextSize="12sp"
+        android:autoSizeStepGranularity="1sp" />
 </LinearLayout>
