@@ -254,14 +254,14 @@ internal fun buildChapletGuide(
     fun LocalizedText.text() = variables.apply(get(lang), lang)
     val steps = plan.steps.mapIndexed { index, planned ->
         val def = chaplet.steps[planned.def]
-        val flat = plan.beads.getOrNull(planned.bead)
-        val group = flat?.let { chaplet.beads[it.group] }
-        val restsOnCurrentBead = flat != null && (planned.home != planned.bead || def.bead == null)
-        val startsAfterMedal = index == 0 && def.bead != null && flat?.kind == ChapletBeadKind.LARGE &&
+        // A step outside the strand has no named bead. Its source rubric still applies.
+        val passedBead = def.bead != null && planned.home != planned.bead
+        val namedBead = plan.beads.getOrNull(planned.bead)?.takeIf { def.bead != null && !passedBead }
+        val startsAfterMedal = index == 0 && namedBead?.kind == ChapletBeadKind.LARGE &&
             plan.beads.getOrNull(planned.bead - 1)?.kind == ChapletBeadKind.MEDAL
         val rubricOwn = def.rubric?.takeUnless {
             val english = it.en.trim().trimEnd('.')
-            (restsOnCurrentBead && beadPlacementRubric.containsMatchIn(english)) ||
+            (passedBead && beadPlacementRubric.containsMatchIn(english)) ||
                 (startsAfterMedal && english.equals("Large bead", ignoreCase = true))
         }?.text()?.takeIf { it.isNotBlank() }
         val opening = if (startsAfterMedal) lang.pick(
@@ -269,14 +269,14 @@ internal fun buildChapletGuide(
             "Start on the first large bead after the medal.",
             "Comece na primeira conta grande, depois da medalha."
         ) else null
-        val current = if (restsOnCurrentBead) lang.pick(
+        val current = if (passedBead) lang.pick(
             "En la cuenta actual.", "On the current bead.", "Na conta atual."
         ) else null
         // Keep the one-time opening and source instructions visible when the beginner's guide is off.
         val visibleRubric = if (opening != null) listOfNotNull(opening, rubricOwn).joinToString("\n") else rubricOwn
-        val hint = visibleRubric ?: current ?: group?.let { beadHint(it.kind, it.count, lang) }
+        val hint = visibleRubric ?: current ?: namedBead?.let { beadHint(it.kind, chaplet.beads[it.group].count, lang) }
             ?: if (!chaplet.hasBeads) lang.pick("Sin cuentas: cuenta las oraciones.", "No beads: count the prayers.", "Sem contas: conte as orações.") else ""
-        val inlineName = flat?.takeUnless { restsOnCurrentBead }?.let { beadName(it.kind, it.label, lang) }
+        val inlineName = namedBead?.let { beadName(it.kind, it.label, lang) }
             ?: lang.pick("Oración", "Prayer", "Oração")
         val meditation = def.meditation?.takeIf { planned.repetition == 1 }?.text()
         val name: String
