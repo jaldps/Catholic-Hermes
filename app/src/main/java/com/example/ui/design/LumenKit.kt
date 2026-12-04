@@ -1132,20 +1132,24 @@ object LumenKit : AppKit {
             // Full words first, with a little less padding if that is all they need; where they still
             // cannot share the track (320 dp at 130 % text), the compact words, and only then less
             // padding around them. Last, the compact words step down in size, never below the
-            // labels' size at 100 % text, keeping 6 dp beside each word (the gaps and the track's
-            // edge narrow to 2 dp if that is what it takes); a track that still cannot fit scrolls.
+            // labels' size at 100 % text, keeping 6 dp beside each word. Tightest, the gaps and the
+            // track's edge narrow to 2 dp and only the selected word keeps 6 dp (4 dp beside the
+            // others), its 4 dp more reserved whichever segment is chosen, so nothing jumps when
+            // the selection moves. A track that still cannot fit scrolls.
             val compact = compactOptions.size == options.size
             val fullWidths = widthsOf(options, 12f)
             // The app's own text size and the system's together: never smaller than at 100 %.
             val floor = 1f / (com.example.ui.theme.LocalAppFontScale.current * density.fontScale).coerceAtLeast(1f)
-            fun shrinkIn(room: Float): Float? = if (!compact) null else {
+            fun shrinkIn(room: Float, pad: Float, reserve: Float = 0f): Float? = if (!compact) null else {
                 val text = textWidthsOf(compactOptions).sum() + options.size * 1f
-                (((room - options.size * 2 * 6f) / text).coerceAtMost(1f)).takeIf { it >= floor }
+                (((room - options.size * 2 * pad - reserve) / text).coerceAtMost(1f)).takeIf { it >= floor }
             }
-            val shrinkNormal = shrinkIn(track)
-            val shrinkTight = shrinkIn(trackOf(2f, 2f))
-            // Labels, padding beside each word, word scale, and the gap between segments (also the track's edge).
-            data class Fit(val labels: List<String>, val pad: Float, val scale: Float = 1f, val gap: Float = 4f)
+            val selectedExtra = 4f // 6 dp beside the selected word against 4 dp beside the others.
+            val shrinkNormal = shrinkIn(track, 6f)
+            val shrinkTight = shrinkIn(trackOf(2f, 2f), 4f, selectedExtra)
+            // Labels, padding beside each word, word scale, the gap between segments (also the
+            // track's edge), and whether the selected segment alone takes [selectedExtra].
+            data class Fit(val labels: List<String>, val pad: Float, val scale: Float = 1f, val gap: Float = 4f, val tight: Boolean = false)
             val fit = when {
                 fits(fullWidths) || !compact -> Fit(options, 12f)
                 fits(widthsOf(options, 8f)) -> Fit(options, 8f)
@@ -1153,7 +1157,7 @@ object LumenKit : AppKit {
                 fits(widthsOf(compactOptions, 8f)) -> Fit(compactOptions, 8f)
                 fits(widthsOf(compactOptions, 6f)) -> Fit(compactOptions, 6f)
                 shrinkNormal != null -> Fit(compactOptions, 6f, shrinkNormal)
-                shrinkTight != null -> Fit(compactOptions, 6f, shrinkTight, gap = 2f)
+                shrinkTight != null -> Fit(compactOptions, 4f, shrinkTight, gap = 2f, tight = true)
                 else -> Fit(compactOptions, 12f)
             }
             val labels = fit.labels
@@ -1166,7 +1170,7 @@ object LumenKit : AppKit {
             val uneven = widths.any { it > slotWidth }
             // Labels too wide for equal slots but that fit together share the track in proportion to
             // their width (four segments on a phone); only a track that cannot fit them scrolls.
-            val proportional = uneven && widths.sum() <= usable
+            val proportional = uneven && widths.sum() + (if (fit.tight) selectedExtra else 0f) <= usable
             val scrolling = uneven && !proportional
             val initialOffset = if (scrolling) ((widths.take(selectedIndex.coerceAtLeast(0)).sum() + selectedIndex * 4f) * density.density).toInt() else 0
             val scrollState = rememberScrollState(initial = initialOffset)
@@ -1177,6 +1181,14 @@ object LumenKit : AppKit {
                 else androidx.compose.animation.core.spring(dampingRatio = 0.76f, stiffness = 420f),
                 label = "segmentThumb"
             )
+            // Tightest mode: each slot is its word plus 4 dp a side and a share of any room left; the
+            // selected one (following the thumb) has 4 dp more, so its word keeps 6 dp a side.
+            fun tightSlots(at: Float): List<Float> {
+                val spare = (usable - widths.sum() - selectedExtra).coerceAtLeast(0f)
+                return widths.mapIndexed { i, w ->
+                    w + spare * w / widths.sum() + selectedExtra * (1f - kotlin.math.abs(at - i)).coerceIn(0f, 1f)
+                }
+            }
             // A scrolling track keeps the chosen segment in view (centred when it can be).
             if (scrolling) LaunchedEffect(selectedIndex) {
                 val i = selectedIndex.coerceIn(0, options.lastIndex)
@@ -1194,7 +1206,8 @@ object LumenKit : AppKit {
                         Modifier.matchParentSize().padding(gapDp.dp).layout { measurable, constraints ->
                             val gap = gapDp.dp.toPx()
                             val free = constraints.maxWidth - gap * (options.size - 1)
-                            val slots = weights.map { free * it / weights.sum() }
+                            val slots = if (fit.tight) tightSlots(position).let { t -> t.map { free * it / t.sum() } }
+                                else weights.map { free * it / weights.sum() }
                             val starts = slots.runningFold(0f) { x, w -> x + w + gap }
                             // Between two slots the thumb moves and resizes with the same spring.
                             val from = position.toInt().coerceIn(0, options.lastIndex)
@@ -1223,7 +1236,9 @@ object LumenKit : AppKit {
                         val ink by animateColorAsState(if (active) onThumb else if (design.isCatholic1) p.textPrimary else p.textSecondary,
                             tween(design.motion.fastMillis), label = "segmentInk")
                         Box(
-                            (if (scrolling) Modifier.widthIn(min = 48.dp) else Modifier.weight(if (proportional) widths[index] else 1f)).heightIn(min = 48.dp)
+                            (if (scrolling) Modifier.widthIn(min = 48.dp)
+                                else if (fit.tight) Modifier.weight(tightSlots(position)[index])
+                                else Modifier.weight(if (proportional) widths[index] else 1f)).heightIn(min = 48.dp)
                                 .then(
                                     if (active && design.isSanctuary) Modifier.clip(shape).background(p.action)
                                     else if (active && scrolling) Modifier.liquidPane(shape, thumb)

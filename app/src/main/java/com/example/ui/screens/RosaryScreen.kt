@@ -2321,7 +2321,7 @@ private fun OptionsSheet(
                 Text(
                     lang.pick(
                         "«A las tres de la tarde implora mi misericordia… En esta hora nada le será negado al alma que lo pida».",
-                        "“At three o'clock, implore My mercy… In this hour nothing will be denied the soul that makes a request of Me.”",
+                        "“At three o’clock, implore My mercy… In this hour nothing will be denied the soul that makes a request of Me.”",
                         "«Às três horas da tarde, implora a minha misericórdia… Nesta hora, nada será negado à alma que o pedir»."
                     ),
                     style = styles.reading.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic),

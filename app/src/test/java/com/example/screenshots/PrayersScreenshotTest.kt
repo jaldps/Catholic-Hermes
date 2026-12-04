@@ -61,7 +61,7 @@ import java.util.TimeZone
  * detail, How to pray, the chaplet, the night overview and its three readers.
  *
  * Output: build/screenshots/prayers/<state>_<light|dark>[_<lang>].png
- * Narrow with -Pshots.only=novenas,novena_detail and -Pshots.mode=dark.
+ * Narrow with -Pshots.only=novenas,novena_detail and -Pshots.mode=dark. Add -Pshots.width=320 -Pshots.scale=1.3 for a narrow phone with large text.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -71,9 +71,10 @@ class PrayersScreenshotTest {
 
     private val previousTimeZone = TimeZone.getDefault()
     private val heightDp = System.getProperty("shots.height")?.toIntOrNull()?.coerceIn(640, 1600) ?: 891
+    private val widthDp = System.getProperty("shots.width")?.toIntOrNull()?.coerceIn(320, 1280) ?: 411
 
     @Before fun setUp() {
-        if (heightDp != 891) org.robolectric.RuntimeEnvironment.setQualifiers("w411dp-h${heightDp}dp-xhdpi")
+        if (heightDp != 891 || widthDp != 411) org.robolectric.RuntimeEnvironment.setQualifiers("w${widthDp}dp-h${heightDp}dp-xhdpi")
         TimeZone.setDefault(TimeZone.getTimeZone(System.getProperty("shots.zone", "America/Sao_Paulo")))
     }
 
@@ -229,7 +230,7 @@ class PrayersScreenshotTest {
                     }
                 }
             }
-            val w = 411 * 2
+            val w = widthDp * 2
             val h = heightDp * 2
             for ((name, go) in chosen) {
                 compose.runOnUiThread { renderApp = false }
@@ -261,6 +262,7 @@ class PrayersScreenshotTest {
                     Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888).also { view.draw(Canvas(it)) }
                 }
                 val suffix = (if (language == AppLanguage.ES) "" else "_${language.code}") +
+                    (if (widthDp == 411) "" else "_w$widthDp") +
                     (if (heightDp == 891) "" else "_h$heightDp")
                 val file = File(outputDir, "${name}_${if (dark) "dark" else "light"}$suffix.png")
                 file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
