@@ -1085,7 +1085,7 @@ object LumenKit : AppKit {
     }
 
     @Composable
-    override fun SegmentedTabs(options: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier, optionTags: List<String?>, optionDescriptions: List<String?>) {
+    override fun SegmentedTabs(options: List<String>, selectedIndex: Int, onSelect: (Int) -> Unit, modifier: Modifier, optionTags: List<String?>, optionDescriptions: List<String?>, compactOptions: List<String>) {
         if (LocalHeaderPlacement.current == AppHeaderPlacement.SidePanel) {
             val design = LocalAppDesign.current
             val p = design.palette
@@ -1120,14 +1120,29 @@ object LumenKit : AppKit {
         BoxWithConstraints(modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)) {
             val density = LocalDensity.current
             val measure = rememberTextMeasurer()
-            val widths = options.map { label ->
-                (measure.measure(AnnotatedString(label), styles.subhead.copy(fontWeight = FontWeight.SemiBold), maxLines = 1).size.width / density.density + 24f).coerceAtLeast(48f)
+            val labelStyle = styles.subhead.copy(fontWeight = FontWeight.SemiBold)
+            fun widthsOf(labels: List<String>, pad: Float) = labels.map { label ->
+                (measure.measure(AnnotatedString(label), labelStyle, maxLines = 1).size.width / density.density + 2 * pad).coerceAtLeast(48f)
             }
-            val slotWidth = (maxWidth.value - 8f - (options.size - 1) * 4f) / options.size
+            val track = maxWidth.value - 8f - (options.size - 1) * 4f
+            fun fits(w: List<Float>) = w.sum() <= track
+            // Full words first; where they cannot share the track (320 dp at 130 % text), the compact
+            // words, and only then less padding around them. A track that still cannot fit scrolls.
+            val compact = compactOptions.size == options.size
+            val fullWidths = widthsOf(options, 12f)
+            val (labels, hPad) = when {
+                fits(fullWidths) || !compact -> options to 12f
+                fits(widthsOf(compactOptions, 12f)) -> compactOptions to 12f
+                fits(widthsOf(compactOptions, 8f)) -> compactOptions to 8f
+                fits(widthsOf(compactOptions, 4f)) -> compactOptions to 4f
+                else -> compactOptions to 12f
+            }
+            val widths = if (labels === options && hPad == 12f) fullWidths else widthsOf(labels, hPad)
+            val slotWidth = track / options.size
             val uneven = widths.any { it > slotWidth }
             // Labels too wide for equal slots but that fit together share the track in proportion to
             // their width (four segments on a phone); only a track that cannot fit them scrolls.
-            val proportional = uneven && widths.sum() + 8f + (options.size - 1) * 4f <= maxWidth.value
+            val proportional = uneven && fits(widths)
             val scrolling = uneven && !proportional
             val initialOffset = if (scrolling) ((widths.take(selectedIndex.coerceAtLeast(0)).sum() + selectedIndex * 4f) * density.density).toInt() else 0
             val scrollState = rememberScrollState(initial = initialOffset)
@@ -1176,8 +1191,10 @@ object LumenKit : AppKit {
                             .horizontalScroll(scrollState) else Modifier).padding(4.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
-                    options.forEachIndexed { index, label ->
+                    labels.forEachIndexed { index, label ->
                         val active = index == selectedIndex
+                        // A compact word still announces the full option.
+                        val description = optionDescriptions.getOrNull(index) ?: options[index].takeIf { it != label }
                         // Catholic1 §5.5: idle segments in primary ink, Medium weight.
                         val ink by animateColorAsState(if (active) onThumb else if (design.isCatholic1) p.textPrimary else p.textSecondary,
                             tween(design.motion.fastMillis), label = "segmentInk")
@@ -1192,16 +1209,16 @@ object LumenKit : AppKit {
                                 .lumenPress({ onSelect(index) }, role = Role.Tab, shape = shape)
                                 .semantics {
                                     selected = active
-                                    optionDescriptions.getOrNull(index)?.let { contentDescription = it }
+                                    description?.let { contentDescription = it }
                                 }
                                 .then(optionTags.getOrNull(index)?.let { Modifier.testTag(it) } ?: Modifier)
-                                .padding(horizontal = 12.dp, vertical = 11.dp),
+                                .padding(horizontal = hPad.dp, vertical = 11.dp),
                             contentAlignment = Alignment.Center
                         ) {
                             Text(label, style = styles.subhead.copy(fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
                                 color = ink,
                                 maxLines = 1, textAlign = TextAlign.Center,
-                                modifier = if (optionDescriptions.getOrNull(index) != null) Modifier.clearAndSetSemantics {} else Modifier)
+                                modifier = if (description != null) Modifier.clearAndSetSemantics {} else Modifier)
                         }
                     }
                 }

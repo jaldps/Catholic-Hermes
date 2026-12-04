@@ -435,7 +435,14 @@ fun PrayersAndNovenasScreen(
                 selectedIndex = selectedTab,
                 onSelect = { selectedTab = it },
                 modifier = Modifier.testTag("prayers_segments"),
-                optionTags = listOf("prayers_segment_prayers", "prayers_segment_novenas", "prayers_segment_morning", "prayers_segment_night")
+                optionTags = listOf("prayers_segment_prayers", "prayers_segment_novenas", "prayers_segment_morning", "prayers_segment_night"),
+                // Owner, 4-dic: where the four full words cannot share the bar, clear shorter words, never a scroll.
+                compactOptions = listOf(
+                    currentLanguage.pick("Oración", "Prayers", "Orações"),
+                    currentLanguage.pick("Novenas", "Novenas", "Novenas"),
+                    currentLanguage.pick("Mañana", "Morning", "Manhã"),
+                    currentLanguage.pick("Noche", "Night", "Noite")
+                )
             )
         }
         if (selectedTab == 0 && (prayerSearchOpen || prayerSearchQuery.isNotEmpty())) {

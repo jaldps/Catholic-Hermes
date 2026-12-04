@@ -216,7 +216,8 @@ Pista `surface` con sombra P3. El segmento activo es una píldora `brand` con te
 
 - Si las etiquetas caben en partes iguales, los segmentos miden lo mismo.
 - Si una no cabe pero todas caben juntas, cada segmento mide según su etiqueta (sin huecos vacíos al final).
-- Si ni así caben (320 dp con letra grande), la pista se desplaza: el borde hacia el que aún se puede desplazar se funde en 28 dp, y el segmento elegido se centra solo.
+- Una barra puede dar palabras compactas para cuando las completas no caben (Orar, decisión del dueño, 4-dic: «Oración | Novenas | Mañana | Noche»). Son palabras claras, nunca abreviaturas con punto; si aun así no caben, se reduce el relleno lateral de 12 a 8 o 4 dp. El nombre accesible de cada segmento sigue siendo el completo.
+- Si ni así caben (320 dp con letra grande), la pista se desplaza: el borde hacia el que aún se puede desplazar se funde en 28 dp, y el segmento elegido se centra solo. Es la red de seguridad de las demás barras; Orar no se desplaza.
 
 ### 5.6 Hojas y diálogos
 
@@ -325,7 +326,7 @@ Los enlaces (Inicio, recordatorios) abren el segmento que toca, también la segu
 - **Tarjeta de oración:** opaca, en `surface` y en serif `reading`. Las marcas V. y R. van en `accent` y en negrita; la rúbrica, en `footnote`.
 - **Transporte:** Anterior (secundario), «Siguiente» (círculo de 64 dp en `action`) y Escuchar. Es el único oro relleno de la vista.
 - **Selector:** Rosario | Coronilla | Otras ▾, con el estilo de §5.5.
-- **Coronilla de la Divina Misericordia:** sin página aparte de introducción. En el paso 1, al pie de la oración y antes de la pista «Después · …», va la tarjeta «La hora de la misericordia · 15:00» con la promesa del Diario, 1320, en serif `reading`, y la fuente en `footnote` («Diario de Santa Faustina Kowalska, 1320»).
+- **Coronilla de la Divina Misericordia:** sin página aparte de introducción. En el paso 1, al pie de la oración y antes de la pista «Después · …», va la tarjeta «La hora de la misericordia · 15:00» con dos promesas del Diario, cada una en serif `reading` con su fuente debajo en `caption`: la de la hora de la misericordia («Diario de Santa Faustina Kowalska, 1320») y la de la Coronilla («Diario de Santa Faustina, 687», decisión del dueño, 4-dic; el texto es el que la app ya citaba, con el corte marcado «[…]»).
 
 **Lectores** (Biblia, Misa, oración, día de novena, Catecismo)
 - Banner detalle y título `title1`.

@@ -1682,8 +1682,8 @@ private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguag
 // ------------------------------------------------------------------ prayer
 
 /**
- * The promise of the Hour of Mercy (Diary of St Faustina, 1320), set at the foot of the chaplet's first
- * step, before the «Next» hint, so whoever begins it learns the promise; the words are the Diary's, the source on its own line.
+ * The promises of the Hour of Mercy (Diary of St Faustina, 1320) and of the chaplet (687), set at the foot of the chaplet's first
+ * step, before the «Next» hint, so whoever begins it learns them; the words are the Diary's, each source on its own line.
  */
 @Composable
 private fun MercyHourPromise(lang: AppLanguage, modifier: Modifier = Modifier) {
@@ -1695,6 +1695,13 @@ private fun MercyHourPromise(lang: AppLanguage, modifier: Modifier = Modifier) {
         AppLanguage.PT -> "«Às três horas da tarde implora a Minha misericórdia, especialmente para os pecadores e, ao menos por um breve momento, aprofunda-te na Minha Paixão, particularmente no Meu desamparo no momento da agonia. Esta é a hora da grande misericórdia para o mundo inteiro. […] Nesta hora nada negarei à alma que Me pedir pelos méritos da Minha Paixão»"
     }
     val source = lang.pick("Diario de Santa Faustina Kowalska, 1320", "Diary of Saint Faustina, 1320", "Diário de Santa Faustina, 1320")
+    // The chaplet's own promise, as the app has always quoted it; the gap it left is marked «[…]».
+    val chapletQuote = when (lang) {
+        AppLanguage.ES -> "«Quienquiera que la rece recibirá gran misericordia a la hora de la muerte […] Defenderé como Mi propia gloria a cada alma que rece esta coronilla»"
+        AppLanguage.EN -> "“Whoever will recite it will receive great mercy at the hour of death […] I will defend as My own glory every soul that will say this chaplet”"
+        AppLanguage.PT -> "«Quem quer que a recite receberá grande misericórdia na hora da morte […] Defenderei como Minha própria glória cada alma que recitar este terço»"
+    }
+    val chapletSource = lang.pick("Diario de Santa Faustina, 687", "Diary of Saint Faustina, 687", "Diário de Santa Faustina, 687")
     AppCard(modifier.fillMaxWidth().testTag("mercy_hour_promise")) {
         Text(
             lang.pick("La hora de la misericordia · 15:00", "The Hour of Mercy · 3:00 PM", "A Hora da Misericórdia · 15:00"),
@@ -1706,6 +1713,10 @@ private fun MercyHourPromise(lang: AppLanguage, modifier: Modifier = Modifier) {
         PrayerReadingText(quote, highlighted = false)
         Spacer(Modifier.height(8.dp))
         Text(source, style = styles.caption, color = p.textSecondary, modifier = Modifier.testTag("mercy_hour_promise_source"))
+        Spacer(Modifier.height(16.dp))
+        PrayerReadingText(chapletQuote, highlighted = false)
+        Spacer(Modifier.height(8.dp))
+        Text(chapletSource, style = styles.caption, color = p.textSecondary, modifier = Modifier.testTag("mercy_chaplet_promise_source"))
     }
 }
 

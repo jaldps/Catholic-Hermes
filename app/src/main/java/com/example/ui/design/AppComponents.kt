@@ -212,8 +212,11 @@ fun AppSegmentedTabs(
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
     optionTags: List<String?> = emptyList(),
-    optionDescriptions: List<String?> = emptyList()
-) = appKit().SegmentedTabs(options, selectedIndex, onSelect, modifier, optionTags, optionDescriptions)
+    optionDescriptions: List<String?> = emptyList(),
+    // Shorter words for the same options, used only when the full ones cannot share the track; each
+    // segment's accessible name stays the full option.
+    compactOptions: List<String> = emptyList()
+) = appKit().SegmentedTabs(options, selectedIndex, onSelect, modifier, optionTags, optionDescriptions, compactOptions)
 
 @Composable
 fun AppChip(
