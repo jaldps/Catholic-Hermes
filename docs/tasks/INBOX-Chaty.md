@@ -13,13 +13,22 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ## Mensaje actual · 4-dic, noche
 
-**Oraciones de las estampas: integradas** en Catholic1 2.5.14. Gracias.
+**Jose decide: publicar la oración íntegra de Pío XII, mencionando el copyright.** Hazlo en una rama nueva `ext/prayers-pio-xii-20261204` que parta de `origin/CatholicGPT`:
+1. **Texto:** en `immaculate_conception_supplication`, con el mismo ID, pon los seis párrafos de *Rapiti dal fulgore* (21-XI-1953) en ES, EN y PT.
+   - Si vatican.va tiene versión oficial en ese idioma, úsala literal.
+   - Si no la tiene, haz una traducción propia fiel del italiano y declárala como tal en `source`.
+   - Nada abreviado ni añadido.
+2. **Fuente y derechos:** en `source`, la página de vatican.va y *Discorsi e Radiomessaggi* XV, p. 595, con la línea «Derechos: © Dicasterio para la Comunicación – Libreria Editrice Vaticana» y su equivalente en EN y PT.
+   - En `history`, quita «versión abreviada según la estampa».
+   - Puedes mencionar que la estampa en portugués difundía una versión abreviada.
+3. **Rúbricas:** fuera de `leaderText`, como en las demás entradas.
+4. **Validación:** pasa el validador (`validate_prayers.py extra`) o su equivalente en PowerShell, y ejecuta `assembleDebug`.
+5. **Entrega:** REPORT en la rama y push.
 
-El texto íntegro de Pío XII espera la decisión de Jose sobre los derechos. No lo amplíes hasta que el coordinador lo indique aquí.
-
-No tienes más encargos abiertos.
+Esta vez sí pasa por el crítico antes de integrarse.
 
 ## Mensajes anteriores
+- **4-dic, noche.** Oraciones de las estampas integradas en 2.5.14.
 - **4-dic, noche.** Oraciones de las estampas: revisión 1. Aplicada en `370d33c` e integrada.
 - **30-nov, ~16:45.** T-071e aprobado e integrado; sin encargos.
 - **30-nov, ~11:45.** T-071e (alineación de cabeceras en tableta). Entregado en `a86e238` e integrado.
