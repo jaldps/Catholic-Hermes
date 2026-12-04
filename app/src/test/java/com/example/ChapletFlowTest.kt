@@ -2,6 +2,10 @@ package com.example
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -37,6 +41,7 @@ import org.robolectric.annotation.GraphicsMode
 class ChapletFlowTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private var voice: LiturgicalTtsManager? = null
+    private var readerEntry by mutableIntStateOf(0)
 
     @Before fun fresh() {
         ChapletCatalog.override = chapletFileCatalog
@@ -49,7 +54,9 @@ class ChapletFlowTest {
         val repo = CatholicDataRepository(compose.activity).apply { setLanguage(AppLanguage.EN) }
         val audio = LiturgicalTtsManager(compose.activity).also { voice = it }
         compose.setContent { SanctaFidesTheme(reduceMotion = true) {
-            CompositionLocalProvider(LocalInspectionMode provides true) { RosaryScreen(repo, audio, AppLanguage.EN, initialTab = tab) }
+            CompositionLocalProvider(LocalInspectionMode provides true) {
+                key(readerEntry) { RosaryScreen(repo, audio, AppLanguage.EN, initialTab = tab) }
+            }
         } }
         compose.waitForIdle()
     }
@@ -130,7 +137,8 @@ class ChapletFlowTest {
         launch(); openCatalog(); pick("san-charbel")
         repeat(4) { compose.onNodeWithTag("next_chaplet_step_button").performClick() }
         compose.onNodeWithTag("chaplet_step_counter", useUnmergedTree = true).assertTextEquals("Step 5 of ${ChapletPlan(chapletFileCatalog.get("san-charbel")!!).stepCount}")
-        compose.onNodeWithText("Rosary").performClick()
+        // The Rosary now opens from a separate entry, which recreates the reader.
+        compose.runOnIdle { readerEntry++ }
         compose.onNodeWithTag("next_bead_button").assertExists()
         openCatalog(); pick("san-charbel")
         compose.onNodeWithTag("chaplet_step_counter", useUnmergedTree = true).assertTextEquals("Step 5 of ${ChapletPlan(chapletFileCatalog.get("san-charbel")!!).stepCount}")

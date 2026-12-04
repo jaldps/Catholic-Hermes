@@ -29,8 +29,8 @@ internal data class FlatBead(val kind: ChapletBeadKind, val group: Int, val colo
 
 /**
  * One saying of a step: [repetition] of [repeatCount], resting on [bead] (0 when the chaplet has no
- * string). [home] is the bead the file names for it, which gives the step its bead name and hint; it
- * differs from [bead] only when the file names a bead the hand has already passed (see [ChapletPlan]).
+ * string). [home] records where the file places it, and differs from [bead] only when the file
+ * names a bead the hand has already passed (see [ChapletPlan]).
  */
 internal data class PlannedStep(
     val def: Int,
@@ -221,6 +221,13 @@ private fun beadHint(kind: ChapletBeadKind, groupCount: Int, lang: AppLanguage):
     ChapletBeadKind.KNOT -> lang.pick("En el nudo.", "On the knot.", "No nó.")
 }
 
+// Editorial rubrics can also tell the reader when or how to pray. Check the common English field
+// only for physical placement instructions, so the same guidance is kept in all three languages.
+private val beadPlacementRubric = Regex(
+    """^(?:on|at|hold(?:ing)?)\b.*\b(?:beads?|medals?|cross|crucifix|knots?)\b""",
+    RegexOption.IGNORE_CASE
+)
+
 internal fun ChapletBeadKind.toBeadKind(): BeadKind = when (this) {
     ChapletBeadKind.CROSS -> BeadKind.CRUCIFIX
     ChapletBeadKind.MEDAL -> BeadKind.MEDAL
@@ -245,14 +252,32 @@ internal fun buildChapletGuide(
     plan: ChapletPlan = ChapletPlan(chaplet)
 ): ChapletGuide {
     fun LocalizedText.text() = variables.apply(get(lang), lang)
-    val steps = plan.steps.map { planned ->
+    val steps = plan.steps.mapIndexed { index, planned ->
         val def = chaplet.steps[planned.def]
-        // The bead the file names gives the step its name and hint; the reel shows where it rests.
-        val flat = plan.beads.getOrNull(planned.home)
-        val group = flat?.let { chaplet.beads[it.group] }
-        val rubricOwn = def.rubric?.text()
-        val hint = rubricOwn ?: group?.let { beadHint(it.kind, it.count, lang) }
+        // A step outside the strand has no named bead. Its source rubric still applies.
+        val passedBead = def.bead != null && planned.home != planned.bead
+        val namedBead = plan.beads.getOrNull(planned.bead)?.takeIf { def.bead != null && !passedBead }
+        val startsAfterMedal = index == 0 && namedBead?.kind == ChapletBeadKind.LARGE &&
+            plan.beads.getOrNull(planned.bead - 1)?.kind == ChapletBeadKind.MEDAL
+        val rubricOwn = def.rubric?.takeUnless {
+            val english = it.en.trim().trimEnd('.')
+            (passedBead && beadPlacementRubric.containsMatchIn(english)) ||
+                (startsAfterMedal && english.equals("Large bead", ignoreCase = true))
+        }?.text()?.takeIf { it.isNotBlank() }
+        val opening = if (startsAfterMedal) lang.pick(
+            "Empieza en la primera cuenta grande, después de la medalla.",
+            "Start on the first large bead after the medal.",
+            "Comece na primeira conta grande, depois da medalha."
+        ) else null
+        val current = if (passedBead) lang.pick(
+            "En la cuenta actual.", "On the current bead.", "Na conta atual."
+        ) else null
+        // Keep the one-time opening and source instructions visible when the beginner's guide is off.
+        val visibleRubric = if (opening != null) listOfNotNull(opening, rubricOwn).joinToString("\n") else rubricOwn
+        val hint = visibleRubric ?: current ?: namedBead?.let { beadHint(it.kind, chaplet.beads[it.group].count, lang) }
             ?: if (!chaplet.hasBeads) lang.pick("Sin cuentas: cuenta las oraciones.", "No beads: count the prayers.", "Sem contas: conte as orações.") else ""
+        val inlineName = namedBead?.let { beadName(it.kind, it.label, lang) }
+            ?: lang.pick("Oración", "Prayer", "Oração")
         val meditation = def.meditation?.takeIf { planned.repetition == 1 }?.text()
         val name: String
         val leader: String
@@ -265,12 +290,12 @@ internal fun buildChapletGuide(
                 response = prayer.responseText?.get(lang)?.let { variables.apply(it, lang) }.orEmpty()
             }
             is ChapletContent.Text -> {
-                name = flat?.let { beadName(it.kind, it.label, lang) } ?: lang.pick("Oración", "Prayer", "Oração")
+                name = inlineName
                 leader = c.text.text()
                 response = ""
             }
             is ChapletContent.Vr -> {
-                name = flat?.let { beadName(it.kind, it.label, lang) } ?: lang.pick("Oración", "Prayer", "Oração")
+                name = inlineName
                 leader = c.v.text().withoutVoiceMark()
                 response = c.r.text().withoutVoiceMark()
             }
@@ -279,7 +304,7 @@ internal fun buildChapletGuide(
             name = name, rubric = hint, leader = leader, response = response, meditation = meditation,
             bead = planned.bead, section = planned.section,
             repetition = planned.repetition, count = planned.repeatCount,
-            chapletRubric = rubricOwn, meditationFirst = true
+            chapletRubric = visibleRubric, meditationFirst = true
         )
     }
     // Sections: «Inicio» when the first lines come before any meditation, then «Parte i de n».

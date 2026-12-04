@@ -6,6 +6,7 @@
     android:minHeight="80dp"
     android:minResizeWidth="180dp"
     android:minResizeHeight="60dp"
+    android:previewImage="@drawable/widget_liturgical_day_preview"
     android:previewLayout="@layout/widget_liturgical_day"
     android:resizeMode="horizontal|vertical"
     android:targetCellWidth="4"

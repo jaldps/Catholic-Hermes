@@ -131,14 +131,61 @@ class ChapletWalkInvariantsTest {
         assertEquals(9, nine.map { it.bead }.distinct().size)
     }
 
-    @Test fun aGloryBeOnTheDecadesLargeBeadStaysOnTheBeadInHandAndKeepsItsHint() {
+    @Test fun aGloryBeOnAPassedBeadGuidesTheReaderToTheBeadInHand() {
         val c = catalog.get("lourdes-rosario")!!
-        val g = buildChapletGuide(c, AppLanguage.ES, prayers)
         val glory = c.steps.indexOfFirst { (it.content as? ChapletContent.PrayerRef)?.id == "glory_be" && it.bead == 5 }
-        val at = g.plan.steps.indexOfFirst { it.def == glory }
-        assertEquals("rests on the tenth Hail Mary's bead", g.plan.steps[at - 1].bead, g.plan.steps[at].bead)
-        assertEquals("names the bead the source gives it", g.plan.beads.indexOfFirst { it.group == 5 }, g.plan.steps[at].home)
-        assertEquals("En la cuenta grande.", g.guide.steps[at].rubric)
+        for ((language, hint) in listOf(
+            AppLanguage.ES to "En la cuenta actual.",
+            AppLanguage.EN to "On the current bead.",
+            AppLanguage.PT to "Na conta atual."
+        )) {
+            val g = buildChapletGuide(c, language, prayers)
+            val at = g.plan.steps.indexOfFirst { it.def == glory }
+            assertEquals("rests on the tenth Hail Mary's bead", g.plan.steps[at - 1].bead, g.plan.steps[at].bead)
+            assertEquals("records the bead from the source", g.plan.beads.indexOfFirst { it.group == 5 }, g.plan.steps[at].home)
+            assertEquals(hint, g.guide.steps[at].rubric)
+            assertNull(g.guide.steps[at].chapletRubric)
+        }
+    }
+
+    @Test fun offStrandPrayersKeepTheirOriginalInstructionsInEveryLanguage() {
+        for ((id, rubric) in listOf(
+            "pasiones-cristo-rosario" to "En las tres últimas cuentas",
+            "san-antonio-padua-coronilla" to "Tomando la medalla del Santo en la mano",
+            "san-charbel" to "En la medalla de S. Charbel",
+            "santa-rita-coronilla" to "Haz tu petición"
+        )) {
+            val chaplet = catalog.get(id)!!
+            val source = chaplet.steps.single { it.bead == null && it.rubric?.es == rubric }.rubric!!
+            for (language in AppLanguage.entries) {
+                val guide = buildChapletGuide(chaplet, language, prayers)
+                val at = guide.plan.steps.indexOfFirst { chaplet.steps[it.def].rubric == source }
+                val step = guide.guide.steps[at]
+                assertEquals("$id ($language)", source.get(language), step.rubric)
+                assertEquals(source.get(language), step.chapletRubric)
+            }
+        }
+    }
+
+    @Test fun theOpeningHintNamesTheLargeBeadAfterTheMedalOnlyWhenTheFirstPrayerIsAssignedThere() {
+        val dimpna = buildChapletGuide(catalog.get("santa-dimpna-coronilla")!!, AppLanguage.ES, prayers)
+        val message = "Empieza en la primera cuenta grande, después de la medalla."
+        val first = dimpna.guide.steps.first()
+        assertEquals(message, first.rubric.lineSequence().first())
+        assertEquals(dimpna.plan.chaplet.steps.first().rubric?.es, first.rubric.lineSequence().last())
+        assertEquals(first.rubric, first.chapletRubric)
+        assertTrue(dimpna.guide.steps.drop(1).none { it.rubric.contains(message) })
+    }
+
+    @Test fun offStrandOpeningAndClosingWithoutInstructionsDoNotGetABeadHint() {
+        for (language in AppLanguage.entries) {
+            val spirit = buildChapletGuide(catalog.get("rosario-espiritu-santo")!!, language, prayers)
+            val rita = buildChapletGuide(catalog.get("santa-rita-coronilla")!!, language, prayers)
+            for (step in listOf(spirit.guide.steps.first(), rita.guide.steps.last())) {
+                assertEquals("", step.rubric)
+                assertNull(step.chapletRubric)
+            }
+        }
     }
 
     @Test fun tappingTheBeadInHandKeepsThePlaceAndOtherBeadsGoToTheirFirstPrayer() {
