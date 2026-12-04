@@ -463,7 +463,7 @@ object PrayerAndNovenaData {
                 "Animado, pois, de igual confiança, a vós recorro, ó Virgem das virgens, minha Mãe; a vós me acolho e, gemendo sob o peso dos meus pecados, me prostro a vossos pés. Não desprezeis as minhas súplicas, ó Mãe do Filho de Deus humanado, mas ouvi-as propícia e alcançai-me o que vos rogo. Amém."
             ),
             whenToPray = LocalizedText("Atribuida a San Bernardo de Claraval. Oración de máxima confianza para pedir milagros marianos.", "Great prayer of unreserved confidence in Mother Mary in desperate trials.", "Invocação de confiança irrestrita na intercessão da Mãe de Deus."),
-            thematicTags = listOf("marian", "miracles", "health", "family")
+            thematicTags = listOf("marian", "miracles", "health", "family", "difficult_causes")
         ),
         VaticanPrayer(
             id = "anima_christi",
@@ -629,7 +629,7 @@ object PrayerAndNovenaData {
             leaderText = LocalizedText("Señor mío Jesucristo, espero con certeza la vida eterna, porque tú, que eres infinitamente poderoso y misericordioso, lo has prometido.", "O my Jesus, I hope with certain hope to attain everlasting life, because thou, who art infinitely powerful and merciful, hast promised it.", "Senhor meu Jesus Cristo, espero com firme confiança alcançar a vida eterna, porque Vós, infinitamente poderoso e misericordioso, o prometestes."),
             responseText = LocalizedText("No sean defraudadas mis esperanzas. Amén.", "Let not my hopes be in vain. Amen.", "Não sejam frustradas as minhas esperanças. Amém."),
             whenToPray = LocalizedText("En la oración de la mañana, en la tentación y en el dolor.", "In morning prayer, in temptation and in sorrow.", "Na oração da manhã, na tentação e na dor."),
-            thematicTags = listOf("faith", "protection")
+            thematicTags = listOf("faith", "protection", "difficult_causes")
         ),
         VaticanPrayer(
             id = "act_of_charity",
@@ -804,7 +804,7 @@ object PrayerAndNovenaData {
             leaderText = LocalizedText("Oh santo apóstol San Judas, fiel siervo y amigo de Jesús, la Iglesia te invoca como patrón de los casos imposibles. Intercede por mí, que necesito tu ayuda. Ruega al Señor que escuche mi oración.", "O holy apostle St Jude, faithful servant and friend of Jesus, the Church invokes thee as patron of desperate causes. Intercede for me, who need thy help. Pray to the Lord to hear my prayer.", "Ó santo apóstolo São Judas, fiel servo e amigo de Jesus, a Igreja vos invoca como patrono das causas impossíveis. Intercedei por mim, que necessito de vosso auxílio. Rogai ao Senhor que ouça minha oração."),
             responseText = LocalizedText("Oh San Judas, muestra tu amor y socorreme en mi necesidad. Amén.", "O St Jude, show thy love and aid me in my need. Amen.", "Ó São Judas, mostrai vosso amor e socorrei-me na minha necessidade. Amém."),
             whenToPray = LocalizedText("En casos difíciles y desesperados.", "In difficult and desperate cases.", "Nos casos difíceis e desesperados."),
-            thematicTags = listOf("health", "family")
+            thematicTags = listOf("health", "family", "difficult_causes")
         ),
         VaticanPrayer(
             id = "st_anthony",
@@ -1129,7 +1129,7 @@ object PrayerAndNovenaData {
                 "Ó Santa Padroeira dos necessitados, Santa Rita, cujas súplicas diante do teu Senhor Divino são quase irresistíveis, que pela tua liberalidade em conceder favores foste chamada a Advogada dos Desesperados e até dos Impossíveis; Santa Rita, tão humilde, tão pura, tão mortificada, tão paciente e de tão compassivo amor pelo teu Jesus Crucificado que pudeste obter d'Ele tudo quanto pedias, pelo que todos confiadamente recorrem a ti, esperando, se não sempre alívio, pelo menos consolação; sê propícia à nossa petição, mostrando o teu poder com Deus em favor do teu suplicante; sê liberal connosco, como o foste em tantos casos maravilhosos, para maior glória de Deus, para a propagação da tua própria devoção, e para a consolação dos que em ti confiam. Prometemos, se a nossa petição for concedida, glorificar-te fazendo conhecido o teu favor, bendizendo e cantando os teus louvores para sempre. Confiando então nos teus méritos e poder diante do Sagrado Coração de Jesus, oramos: (aqui menciona o teu pedido). Obtém para nós o nosso pedido pelos singulares méritos da tua infância, pela tua perfeita união com a Divina Vontade, pelas tuas heroicas sofrimentos durante a tua vida matrimonial, pela consolação que experimentaste na conversão do teu esposo, pelo sacrifício dos teus filhos antes de os ver ofender gravemente a Deus, pela tua miraculosa entrada no convento, pelas tuas severas penitências e flagelações sangrentas três vezes ao dia, pela dor causada pela ferida que recebeste do espinho do teu Salvador Crucificado, pelo amor divino que consumiu o teu coração, por aquela notável devoção ao Santíssimo Sacramento, no qual só exististe durante quatro anos, pela felicidade com que partiste das tuas provações para te unires ao teu Divino Esposo, pelo perfeito exemplo que deste às pessoas de todo o estado de vida. Ora por nós, ó santa Rita, para que sejamos feitos dignos das promesas de Cristo. Amém."
             ),
             whenToPray = LocalizedText("Se reza en situaciones difíciles, causas imposibles e intercesión.", "Prayed for difficult situations, impossible causes, and intercession", "É rezada em situações difíceis, causas impossíveis e intercessão."),
-            thematicTags = listOf("health", "family")
+            thematicTags = listOf("health", "family", "difficult_causes")
         ),
         VaticanPrayer(
             id = "prayer_to_st_therese",

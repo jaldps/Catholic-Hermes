@@ -26,6 +26,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollToNode
 import androidx.room.Room
@@ -103,6 +104,12 @@ class PrayersScreenshotTest {
         compose.waitForIdle()
     }
 
+    private fun openIntentions() {
+        scrollTo("prayer_category_tile_all")
+        tap("prayer_category_tile_all")
+        compose.onNodeWithTag("prayer_category_page_all").assertIsDisplayed()
+    }
+
     private val segNovenas get() = when (language) { AppLanguage.EN -> "Novenas"; else -> "Novenas" }
     private val segMorning get() = when (language) { AppLanguage.ES -> "Mañana"; AppLanguage.EN -> "Morning"; AppLanguage.PT -> "Manhã" }
     private val segNight get() = when (language) { AppLanguage.ES -> "Noche"; AppLanguage.EN -> "Night"; AppLanguage.PT -> "Noite" }
@@ -128,7 +135,16 @@ class PrayersScreenshotTest {
         },
         "prayer_history" to { scrollTo("prayer_row_hail_mary"); tap("prayer_row_hail_mary"); scrollTo("prayer_history") },
         "prayer_extra" to { scrollTo("prayer_row_litany_of_st_joseph"); tap("prayer_row_litany_of_st_joseph"); scrollTo("prayer_instructions") },
-        "category" to { tap("prayer_category_tile_all") },
+        "category" to { openIntentions() },
+        "category_difficult" to {
+            openIntentions()
+            tap("prayer_intention_picker")
+            tap("prayer_intention_difficult_causes")
+            compose.onNodeWithTag("prayer_row_creed").assertDoesNotExist()
+            scrollTo("prayer_row_st_jude_thaddeus")
+            compose.onNodeWithTag("prayer_row_st_jude_thaddeus").assertIsDisplayed()
+            compose.onNodeWithTag("prayer_category_page_all").performScrollToIndex(0)
+        },
         "how_to_pray" to { scrollTo("how_to_pray_toggle"); tap("how_to_pray_toggle") },
         "chaplet" to { scrollTo("open_chaplet_row"); tap("open_chaplet_row") },
         "mercy_promise" to {
@@ -240,7 +256,7 @@ class PrayersScreenshotTest {
                     renderApp = true
                 }
                 compose.waitForIdle()
-                if (name.startsWith("t076c_")) go()
+                if (name.startsWith("t076c_") || name == "category" || name == "category_difficult") go()
                 else runCatching { go() }.onFailure { println("SCENARIO $name failed: ${it.message}") }
                 compose.waitForIdle()
                 compose.runOnIdle {
