@@ -3037,7 +3037,7 @@ private fun PrayerDetailsSections(details: PrayerDetails, language: AppLanguage)
                     val uriHandler = LocalUriHandler.current
                     var browserFailed by rememberSaveable { mutableStateOf(false) }
                     AppSecondaryCapsule(
-                        label = language.pick("Original en italiano (vatican.va)", "Italian original (vatican.va)", "Original em italiano (vatican.va)"),
+                        label = language.pick("Texto completo en italiano (vatican.va)", "Full text in Italian (vatican.va)", "Texto completo em italiano (vatican.va)"),
                         onClick = {
                             browserFailed = runCatching {
                                 uriHandler.openUri("https://www.vatican.va/content/pius-xii/it/prayers/documents/hf_p-xii_19531121_prayer-immacolata.html")

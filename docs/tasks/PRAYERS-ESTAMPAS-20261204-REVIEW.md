@@ -63,3 +63,16 @@ Integrado en Catholic1 2.5.15. La ficha mantiene la versión abreviada de la est
 Validador: 29 entradas, 0 errores. Los tests de oraciones pasan. Integrado en Catholic1 2.5.16.
 
 **Pendiente (L):** llevar el id fijado en la UI a un mapa de la capa de datos.
+
+## Revisión 4 · vuelta a la versión abreviada (4-dic · coordinador)
+
+**Motivo:** las Condizioni di Utilizzo de vatican.va (§4) prohíben reproducir, modificar o difundir sus contenidos, incluso en parte, fuera del uso personal, sin autorización previa y por escrito del Dicastero per la Comunicazione (DPC). La traducción íntegra de la 2.5.16 no tenía esa autorización.
+
+**Decisión del dueño:** respetar el §4.
+- La ficha vuelve al estado de la 2.5.15: la versión abreviada de la estampa en portugués y sus traducciones al ES y EN.
+- La estampa es un folleto de libre distribución en una parroquia, y la fuente lo dice ahora en los tres idiomas.
+- El botón «Texto completo en italiano (vatican.va)» abre el original sin copiarlo, con la línea «© Dicastero per la Comunicazione – Libreria Editrice Vaticana».
+
+**Pendiente del dueño:** enviar la solicitud de autorización al DPC (policies@spc.va, con copia a spc@spc.va). Si la conceden, la traducción íntegra de la revisión 3 se puede recuperar del commit `ece175ed`.
+
+Va en Catholic1 2.5.17.
