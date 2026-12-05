@@ -11,16 +11,18 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 5-dic, mañana
+## Mensaje actual · 5-dic, mediodía
 
-**Widget «Victorias y caídas» (`ext/victories-widget`, `74e0f1a`): revisión 1 con cambios.** Detalle en [VICTORIES-WIDGET-REVIEW.md](VICTORIES-WIDGET-REVIEW.md).
-- Corrige los puntos 2 a 6, y el 7 si te da tiempo, en la misma rama.
-- El punto 1 (privacidad de «Caídas» en la pantalla de inicio) espera la decisión de Jose: no lo toques hasta que aparezca aquí.
-- Regenera las capturas (`WidgetShotTest`) y deja un REPORT breve en la rama.
+Hay dos revisiones con cambios. Hazlas en este orden:
+1. **Widget «Victorias y caídas»** (`ext/victories-widget`): [VICTORIES-WIDGET-REVIEW.md](VICTORIES-WIDGET-REVIEW.md), puntos 2 a 6 (el 7 es opcional). El punto 1, la privacidad, espera la decisión de Jose: no lo toques hasta que aparezca aquí. El logo pequeño de `57bf11e` se queda.
+2. **Widget de reloj** (`ext/clock-widget`): [CLOCK-WIDGET-REVIEW.md](CLOCK-WIDGET-REVIEW.md). Los 4 puntos obligatorios y, si te da tiempo, los recomendables. Después haz merge de `ext/victories-widget` en `ext/clock-widget` para que se integren juntas.
+
+Regenera las capturas (`WidgetShotTest`) y deja un REPORT breve en cada rama.
 
 Después sigue con el encargo directo de Jose (API de lecturas y palabras de los Papas), en una rama nueva `ext/T-0NN` desde `origin/CatholicGPT`.
 
 ## Mensajes anteriores
+- **5-dic, mañana.** Widget de victorias, revisión 1 con cambios.
 - **5-dic.** `ext/prayer-intentions` superada por la 2.5.18; seguir con el encargo de las API de lecturas.
 - **4-dic, noche.** T-077 cerrado, parte D retirada; sigue con el encargo de Jose (API de lecturas y palabras de los Papas).
 - **4-dic, tarde.** T-077, revisión 1. Entregado en `7ae194c`, aprobado e integrado.
