@@ -10,6 +10,8 @@ Desde la 1.8.22, cada versión se publica también en **Releases** (columna dere
 - Al tocar el clima, «Usar mi ubicación» propone una ciudad a partir de una ubicación aproximada. Puedes confirmar la sugerencia o buscar la ciudad por nombre.
 - Se ajustaron los textos del reloj para el tamaño compacto en español, inglés y portugués.
 
+- SHA-256 `e377af1fd97f92dcbb8a957a6d67ecd3c556c3d90b2073744a87b626f44913e2`, 157607823 bytes.
+
 ## Catholic1 2.5.19
 
 [Descargar Catholic1 2.5.19](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.19/Catholic1-2.5.19.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
