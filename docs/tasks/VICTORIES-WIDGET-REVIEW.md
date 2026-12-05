@@ -1,0 +1,42 @@
+# Revisión · widget «Victorias y caídas» (`ext/victories-widget`)
+
+## Revisión 1 · 5-dic (coordinador + crítico Opus) · **CAMBIOS**
+
+Entregado en `74e0f1a` (Codex), sin REPORT. Pruebas pasadas por el coordinador en un worktree temporal:
+- `WidgetRemoteViewsTest`: 3/3.
+- `JournalTemptationInteractionTest`: 5/5.
+- `WidgetShotTest`: 4/4.
+
+**Bien hecho:**
+- El alcance es correcto.
+- Los toques solo navegan y nunca escriben; está verificado y probado.
+- Solo lee los contadores de DataStore, sin notas ni Room.
+- Los PendingIntent son correctos.
+- La hoja no se reabre por error.
+- El oro lleva el glifo en marino.
+- El arreglo del recordatorio guardado en `MainActivity` es correcto y también corrige un fallo que ya existía en los enlaces de avisos.
+
+**Cambios pedidos.** Las líneas son las de la rama.
+1. **Privacidad (pendiente de la decisión de Jose).** El widget muestra «Caídas N» en la pantalla de inicio, sin modo discreto. No lo cambies hasta que el coordinador te diga qué opción eligió Jose.
+2. **Tamaño:** `minHeight`/`minResizeHeight` de 128dp superan las 2 filas (110dp) en launchers anteriores a Android 12. Bájalos a ≤ 110dp y comprueba el diseño a esa altura (`widget_temptations_info.xml:5-8`).
+3. **Jerarquía y coherencia:**
+   - a 130 % la cifra queda casi del mismo tamaño que la etiqueta; dale más altura a la fila de la cifra (`widget_temptations.xml:107`, `:170`);
+   - alinea padding y tamaños con MiCamino y Día litúrgico: 20/16dp, antetítulo de 13sp y título de 18sp (`:6-10`, `:40`, `:50`);
+   - «Hoy» va muy pegado al borde superior.
+4. **Noche:** el mosaico de victorias #393225 se ve marrón u oliva, fuera de la paleta marino/oro/marfil. Usa oro con poca opacidad sobre marino, o borde dorado (`values-night/widget_colors.xml:9`).
+5. **Recorte:**
+   - añade `ellipsize="end"` a los textos (en API 24-25 el autosize no funciona), como en `widget_practices.xml`;
+   - la aserción de `WidgetShotTest.kt:192` (`getEllipsisCount`) no comprueba nada sin `ellipsize`: arréglala o compara `layout.getLineWidth(0) <= width`.
+6. **Textos:**
+   - el nombre del widget debe coincidir con la sección de la app, «Tentaciones y victorias», o justificarlo;
+   - en PT la app usa sobre todo la forma de Brasil: el widget está bien con «Registrar», pero pasa también la hoja de la app a «Registrar vitória» / «Vitória registrada» (`HabitsAndVirtuesScreen.kt:1553`, `:1689` y la confirmación);
+   - en ES, «Abrir el seguimiento…» (`values-es/widget_strings.xml:14`);
+   - quita el punto final de las descripciones, como en los otros widgets, y usa `\'` en EN (`values*/widget_strings.xml:10-11`);
+   - actualiza el comentario de `widget_colors.xml:3`, porque ahora el oro sí rellena.
+7. **Opcional:**
+   - ignorar `FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY` en `acceptReminderIntent`, porque desde Recientes reabriría el formulario;
+   - una prueba del estado guardado en `MainActivity`;
+   - poner `myPathTemptationEntry` en `OVERVIEW` al consumirlo;
+   - el caso de prueba de volver a «Mi camino» desde otra pestaña después de cerrar la hoja.
+
+Entrega en la misma rama, con capturas regeneradas y un REPORT breve.

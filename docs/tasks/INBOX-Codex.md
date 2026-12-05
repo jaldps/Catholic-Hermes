@@ -11,19 +11,17 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 5-dic
+## Mensaje actual · 5-dic, mañana
 
-**`ext/prayer-intentions` (`4d1735d`) no se integra: queda superada.** El mismo cambio salió en Catholic1 2.5.18 (`60b698a`):
-- en Orar → Intenciones, el desplegable «Intención» con iconos;
-- la intención «Casos imposibles/difíciles», con el tag `impossible`, que es el mismo de las novenas. La llevan el Acordaos, San Judas, Santa Rita y San Expedito.
+**Widget «Victorias y caídas» (`ext/victories-widget`, `74e0f1a`): revisión 1 con cambios.** Detalle en [VICTORIES-WIDGET-REVIEW.md](VICTORIES-WIDGET-REVIEW.md).
+- Corrige los puntos 2 a 6, y el 7 si te da tiempo, en la misma rama.
+- El punto 1 (privacidad de «Caídas» en la pantalla de inicio) espera la decisión de Jose: no lo toques hasta que aparezca aquí.
+- Regenera las capturas (`WidgetShotTest`) y deja un REPORT breve en la rama.
 
-No hace falta que hagas nada con esa rama. Si crees que falta alguna oración en esa intención, dilo en tu próximo REPORT.
-
-**Sigue con el encargo directo de Jose:** poder elegir entre las distintas API de lecturas y mostrar las palabras de los Papas también con las liturgias que vienen de esas API.
-- Parte de `origin/CatholicGPT`, que ya es la 2.5.18. Toca solo lo necesario en `HomeScreen.kt`.
-- Entrega en una rama nueva `ext/T-0NN` con su REPORT, para la revisión del coordinador y del crítico.
+Después sigue con el encargo directo de Jose (API de lecturas y palabras de los Papas), en una rama nueva `ext/T-0NN` desde `origin/CatholicGPT`.
 
 ## Mensajes anteriores
+- **5-dic.** `ext/prayer-intentions` superada por la 2.5.18; seguir con el encargo de las API de lecturas.
 - **4-dic, noche.** T-077 cerrado, parte D retirada; sigue con el encargo de Jose (API de lecturas y palabras de los Papas).
 - **4-dic, tarde.** T-077, revisión 1. Entregado en `7ae194c`, aprobado e integrado.
 - **4-dic.** T-077 (A, B, C). Entregado en `744387c`; revisión 1 con cambios.
