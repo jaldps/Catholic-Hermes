@@ -2,6 +2,35 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.21
+
+[Descargar Catholic1 2.5.21](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.21/Catholic1-2.5.21.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **Reloj más grande:** ocupa 4×3 celdas al colocarlo. La fila «Ahora» muestra la oración del momento (ritual de la mañana, Ángelus o Regina Caeli, Coronilla o ritual nocturno) y al tocarla la abre. En el tamaño pequeño esa fila se oculta.
+- **Caritas en los hábitos:** el reloj, «Mis prácticas» y «Mi camino» muestran una carita según el avance del día, de 😔 al 0 % a 🥳 al 100 %.
+- SHA-256 `f527418d7e6ea0e748e12e60a3eaeff753ccf4895dd693d50e7f13b4bd33c4f1`, 157671483 bytes.
+
+## Catholic1 2.5.20
+
+[Descargar Catholic1 2.5.20](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.20/Catholic1-2.5.20.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **Reloj y hábitos** muestra la fecha debajo de la hora y la ciudad elegida en la zona del clima.
+- Al tocar el clima, «Usar mi ubicación» propone una ciudad a partir de una ubicación aproximada. Puedes confirmar la sugerencia o buscar la ciudad por nombre.
+- Se ajustaron los textos del reloj para el tamaño compacto en español, inglés y portugués.
+
+- SHA-256 `e377af1fd97f92dcbb8a957a6d67ecd3c556c3d90b2073744a87b626f44913e2`, 157607823 bytes.
+
+## Catholic1 2.5.19
+
+[Descargar Catholic1 2.5.19](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.19/Catholic1-2.5.19.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **Reloj y hábitos:** nuevo widget con la hora, el clima opcional de la ciudad elegida y el contador de hábitos. Los domingos, «Misa hoy» abre las lecturas de la Misa.
+- Fondo translúcido para leer la hora sobre fondos claros, con opción de fondo transparente en los ajustes del reloj.
+- **Día litúrgico, Mi camino y Mis prácticas:** tarjetas translúcidas, esquinas menos redondas y el logo pequeño. Mi camino muestra el progreso de hábitos y Día litúrgico conserva los números de la referencia en el tamaño compacto.
+- El contenido de los widgets sigue el idioma de la app en español, inglés y portugués.
+
+- SHA-256 `cba09b6949c141697afcecfe494de610fe45748dd9a6f691adac618c72496d5c`, 157564479 bytes.
+
 ## Catholic1 2.5.18
 
 [Descargar Catholic1 2.5.18](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.18/Catholic1-2.5.18.apk). También se instala desde Explorar → Ajustes → Actualizaciones.

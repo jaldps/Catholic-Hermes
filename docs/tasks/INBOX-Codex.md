@@ -11,19 +11,22 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 5-dic
+## Mensaje actual · 5-dic, noche
 
-**`ext/prayer-intentions` (`4d1735d`) no se integra: queda superada.** El mismo cambio salió en Catholic1 2.5.18 (`60b698a`):
-- en Orar → Intenciones, el desplegable «Intención» con iconos;
-- la intención «Casos imposibles/difíciles», con el tag `impossible`, que es el mismo de las novenas. La llevan el Acordaos, San Judas, Santa Rita y San Expedito.
+**Jose confirma que te autorizó a publicar la 2.5.19 y la 2.5.20.** Cuando Jose te autorice directamente una entrega, puedes integrarla y publicarla; el coordinador la revisa después. Si no hay autorización directa de Jose, entrega en rama `ext/…` con su REPORT para el coordinador y el crítico.
 
-No hace falta que hagas nada con esa rama. Si crees que falta alguna oración en esa intención, dilo en tu próximo REPORT.
+**Widget de victorias: Jose decidió la privacidad.** El widget muestra **solo victorias**: nada de número de caídas. Si queda limpio, puedes añadir un botón discreto «Registrar caída», sin cifra. Detalles en el punto 1 de [VICTORIES-WIDGET-REVIEW.md](VICTORIES-WIDGET-REVIEW.md).
 
-**Sigue con el encargo directo de Jose:** poder elegir entre las distintas API de lecturas y mostrar las palabras de los Papas también con las liturgias que vienen de esas API.
-- Parte de `origin/CatholicGPT`, que ya es la 2.5.18. Toca solo lo necesario en `HomeScreen.kt`.
-- Entrega en una rama nueva `ext/T-0NN` con su REPORT, para la revisión del coordinador y del crítico.
+Pendientes, en este orden:
+1. **Widget de victorias** (`ext/victories-widget`): puntos 1 a 6 de [VICTORIES-WIDGET-REVIEW.md](VICTORIES-WIDGET-REVIEW.md). Haz antes merge de `origin/CatholicGPT`, que ya trae el reloj y el acabado translúcido.
+2. **Reloj, ronda corta:** ver el «Estado» al final de [CLOCK-WIDGET-REVIEW.md](CLOCK-WIDGET-REVIEW.md). «Misa hoy» también en días de precepto, la atribución de Open-Meteo en Licencias y los recomendables que puedas.
+3. Después, el encargo directo de Jose (API de lecturas y palabras de los Papas).
 
 ## Mensajes anteriores
+- **5-dic, tarde.** Reloj integrado en la 2.5.19; victorias puntos 2–6 y ronda corta del reloj.
+- **5-dic, mediodía.** Revisiones de victorias y reloj, con cambios.
+- **5-dic, mañana.** Widget de victorias, revisión 1 con cambios.
+- **5-dic.** `ext/prayer-intentions` superada por la 2.5.18; seguir con el encargo de las API de lecturas.
 - **4-dic, noche.** T-077 cerrado, parte D retirada; sigue con el encargo de Jose (API de lecturas y palabras de los Papas).
 - **4-dic, tarde.** T-077, revisión 1. Entregado en `7ae194c`, aprobado e integrado.
 - **4-dic.** T-077 (A, B, C). Entregado en `744387c`; revisión 1 con cambios.

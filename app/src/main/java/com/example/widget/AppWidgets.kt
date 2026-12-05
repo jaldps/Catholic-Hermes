@@ -56,9 +56,11 @@ import java.util.Calendar
  */
 object AppWidgets {
     const val ACTION_MIDNIGHT = "com.example.action.WIDGETS_MIDNIGHT"
+    const val ACTION_CLOCK_PRAYER = "com.example.action.WIDGET_CLOCK_PRAYER"
 
     private val providers = listOf(
-        LiturgicalDayWidget::class.java, MyPathWidget::class.java, PracticesWidget::class.java, TemptationsWidget::class.java
+        LiturgicalDayWidget::class.java, MyPathWidget::class.java, PracticesWidget::class.java,
+        ClockWidget::class.java, TemptationsWidget::class.java
     )
 
     private fun ids(context: Context, provider: Class<*>): IntArray = runCatching {
@@ -117,6 +119,41 @@ object AppWidgets {
         alarms.cancel(midnightIntent(context))
     }
 
+    private fun clockPrayerIntent(context: Context) = PendingIntent.getBroadcast(
+        context, ACTION_CLOCK_PRAYER.hashCode(),
+        Intent(context, WidgetRefreshReceiver::class.java).setAction(ACTION_CLOCK_PRAYER),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    internal fun nextClockPrayer(now: Calendar = Calendar.getInstance()): Long = (now.clone() as Calendar).apply {
+        val hours = com.example.ui.screens.HomePrayerSlot.entries.map { it.clockHour }.sorted()
+        val next = hours.firstOrNull { it > get(Calendar.HOUR_OF_DAY) }
+        if (next == null) add(Calendar.DAY_OF_YEAR, 1)
+        set(Calendar.HOUR_OF_DAY, next ?: hours.first())
+        set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+    }.timeInMillis
+
+    // No exact-alarm permission or wakeup: refresh at the next prayer boundary when Android permits.
+    fun scheduleClockPrayer(context: Context) {
+        if (ids(context, ClockWidget::class.java).isEmpty()) return
+        val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        alarms.set(AlarmManager.RTC, nextClockPrayer(), clockPrayerIntent(context))
+    }
+
+    fun cancelClockPrayer(context: Context) {
+        val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        alarms.cancel(clockPrayerIntent(context))
+    }
+
+    fun refreshClockPrayer(context: Context) {
+        val clockIds = ids(context, ClockWidget::class.java)
+        if (clockIds.isEmpty()) return
+        context.sendBroadcast(Intent(context, ClockWidget::class.java).apply {
+            action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+            putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, clockIds)
+        })
+    }
+
     /** A tap opens the app on [destination] through MainActivity's reminder intent, like a notice. */
     fun openIntent(context: Context, source: String, destination: String): PendingIntent =
         ReminderScheduler.contentIntent(context, NoticeScheduler.openId(source, destination))
@@ -144,9 +181,8 @@ object AppWidgets {
             combine(
                 store.preferences.map { it.language to it.calendarRules },
                 ReminderStore(app).novena,
-                temptations.counts,
-                temptations.fellCounts
-            ) { preferences, novena, victories, falls -> listOf(preferences, novena, victories, falls) }
+                temptations.counts
+            ) { preferences, novena, victories -> listOf(preferences, novena, victories) }
         ) { a, b, c, d, e -> listOf(a, b, c, d, e) }
         return scope.launch(Dispatchers.IO) {
             signals.distinctUntilChanged().drop(1).debounce(1_000).collect { if (hasAny(app)) refreshAll(app) }
@@ -169,7 +205,7 @@ class LiturgicalDayWidget : AppWidgetProvider() {
     companion object {
         fun views(context: Context, state: LiturgicalWidgetState, compact: Boolean = false): RemoteViews =
             RemoteViews(context.packageName, R.layout.widget_liturgical_day).apply {
-                setTextViewText(R.id.widget_date, if (compact) state.gospelReference ?: state.dateLabel else state.dateLabel)
+                setTextViewText(R.id.widget_date, if (compact) state.compactGospelReference ?: state.dateLabel else state.dateLabel)
                 setTextViewText(R.id.widget_celebration, state.celebration)
                 setTextViewText(R.id.widget_season, state.season)
                 setInt(R.id.widget_color_bar, "setColorFilter", state.colorArgb)
@@ -181,11 +217,13 @@ class LiturgicalDayWidget : AppWidgetProvider() {
                 } else setViewVisibility(R.id.widget_gospel, View.GONE)
                 setViewVisibility(R.id.widget_season_row, if (compact) View.GONE else View.VISIBLE)
                 setViewVisibility(R.id.widget_brand, if (compact) View.GONE else View.VISIBLE)
+                setViewVisibility(R.id.widget_compact_brand, if (compact) View.VISIBLE else View.GONE)
                 val density = context.resources.displayMetrics.density
                 val horizontal = ((if (compact) 10 else 18) * density).toInt()
                 val vertical = ((if (compact) 5 else 16) * density).toInt()
                 setViewPadding(R.id.widget_root, horizontal, vertical, horizontal, vertical)
                 setInt(R.id.widget_celebration, "setMaxLines", if (compact) 1 else 2)
+                setTextViewTextSize(R.id.widget_date, TypedValue.COMPLEX_UNIT_SP, if (compact) 11f else 13f)
                 setTextViewTextSize(R.id.widget_celebration, TypedValue.COMPLEX_UNIT_SP, if (compact) 15f else 18f)
                 setContentDescription(R.id.widget_root, state.description)
                 setOnClickPendingIntent(R.id.widget_root, AppWidgets.openIntent(context, "widget_day", "HOME"))
@@ -218,6 +256,8 @@ class MyPathWidget : AppWidgetProvider() {
             RemoteViews(context.packageName, R.layout.widget_my_path).apply {
                 setTextViewText(R.id.widget_path_title, if (compact) state.novena ?: state.plan ?: state.title else state.title)
                 setTextViewText(R.id.widget_habits, if (compact) state.compactHabits else state.habits)
+                setTextViewText(R.id.widget_path_habit_face, state.habitFace.orEmpty())
+                setViewVisibility(R.id.widget_path_habit_face, if (state.habitFace == null) View.GONE else View.VISIBLE)
                 fun line(id: Int, text: String?) {
                     if (text != null && !compact) { setTextViewText(id, text); setViewVisibility(id, View.VISIBLE) }
                     else setViewVisibility(id, View.GONE)
@@ -225,8 +265,10 @@ class MyPathWidget : AppWidgetProvider() {
                 line(R.id.widget_novena, state.novena)
                 line(R.id.widget_plan, state.plan)
                 line(R.id.widget_path_empty, state.empty)
+                setProgressBar(R.id.widget_path_divider, 100, state.habitProgress, false)
                 setViewVisibility(R.id.widget_path_divider, if (compact) View.GONE else View.VISIBLE)
                 setViewVisibility(R.id.widget_brand, if (compact) View.GONE else View.VISIBLE)
+                setViewVisibility(R.id.widget_compact_brand, if (compact) View.VISIBLE else View.GONE)
                 val density = context.resources.displayMetrics.density
                 val horizontal = ((if (compact) 12 else 18) * density).toInt()
                 val vertical = ((if (compact) 5 else 16) * density).toInt()
@@ -265,8 +307,7 @@ class PracticesWidget : AppWidgetProvider() {
         /** The layout tints these alpha masks, so the track and arc follow day and night. */
         fun ring(context: Context, done: Int, total: Int): Pair<Bitmap, Bitmap> {
             val size = (96 * context.resources.displayMetrics.density).toInt().coerceIn(96, 288)
-            // §5.9 proportions: a 9 dp stroke on a 112 dp ring.
-            val stroke = size * 9f / 112f
+            val stroke = size * 7f / 112f
             val inset = stroke / 2f
             val bounds = RectF(inset, inset, size - inset, size - inset)
             val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -287,7 +328,8 @@ class PracticesWidget : AppWidgetProvider() {
         fun views(context: Context, state: PracticesWidgetState, compact: Boolean = false): RemoteViews =
             RemoteViews(context.packageName, R.layout.widget_practices).apply {
                 setTextViewText(R.id.widget_practices_title, state.title)
-                setViewVisibility(R.id.widget_practices_title, if (compact) View.GONE else View.VISIBLE)
+                setViewVisibility(R.id.widget_practices_header, if (compact) View.GONE else View.VISIBLE)
+                setViewVisibility(R.id.widget_practices_compact_brand, if (compact) View.VISIBLE else View.GONE)
                 val density = context.resources.displayMetrics.density
                 val x = ((if (compact) 6 else 12) * density).toInt()
                 val top = ((if (compact) 3 else 14) * density).toInt()
@@ -300,6 +342,7 @@ class PracticesWidget : AppWidgetProvider() {
                 setInt(R.id.widget_practices_cheer, "setMaxLines", if (compact) 1 else 2)
                 setTextViewText(R.id.widget_practices_count, state.count)
                 setTextViewText(R.id.widget_practices_total, state.ofTotal)
+                setTextViewText(R.id.widget_practices_face, WidgetContent.habitFace(state.done, state.total))
                 setTextViewText(R.id.widget_practices_cheer, if (compact) state.compactCheer else state.cheer)
                 val (track, arc) = ring(context, state.done, state.total)
                 setImageViewBitmap(R.id.widget_ring_track, track)
@@ -337,6 +380,9 @@ class PracticesWidget : AppWidgetProvider() {
 /** The midnight alarm (and any explicit refresh request) lands here. */
 class WidgetRefreshReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
-        if (intent?.action == AppWidgets.ACTION_MIDNIGHT) AppWidgets.refreshAll(context)
+        when (intent?.action) {
+            AppWidgets.ACTION_MIDNIGHT -> AppWidgets.refreshAll(context)
+            AppWidgets.ACTION_CLOCK_PRAYER -> AppWidgets.refreshClockPrayer(context)
+        }
     }
 }
