@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Catholic1 by night: the navy card surface, ivory ink (no pure white), the lighter gold. Ivory 12.6:1, cool grey 7.5:1. -->
+<!-- Translucent Catholic1 widgets with day/night contrast. -->
 <resources>
-    <color name="widget_surface">#FF162438</color>
+    <color name="widget_glass_top">#D6213249</color>
+    <color name="widget_glass_bottom">#CC101D30</color>
+    <color name="widget_glass_edge">#806D87A6</color>
     <color name="widget_ink">#FFEDE6D8</color>
-    <color name="widget_ink_secondary">#FFA9B4C6</color>
-    <color name="widget_hairline">#FF2A3A52</color>
+    <color name="widget_ink_secondary">#FFCBD4E1</color>
+    <color name="widget_hairline">#558C9EB5</color>
     <color name="widget_accent">#FFE3B65A</color>
     <color name="widget_ring_track">#38A9B4C6</color>
 </resources>

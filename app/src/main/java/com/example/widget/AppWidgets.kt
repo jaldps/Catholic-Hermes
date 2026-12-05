@@ -219,6 +219,7 @@ class MyPathWidget : AppWidgetProvider() {
                 line(R.id.widget_novena, state.novena)
                 line(R.id.widget_plan, state.plan)
                 line(R.id.widget_path_empty, state.empty)
+                setProgressBar(R.id.widget_path_divider, 100, state.habitProgress, false)
                 setViewVisibility(R.id.widget_path_divider, if (compact) View.GONE else View.VISIBLE)
                 setViewVisibility(R.id.widget_brand, if (compact) View.GONE else View.VISIBLE)
                 setViewVisibility(R.id.widget_compact_brand, if (compact) View.VISIBLE else View.GONE)
@@ -260,8 +261,7 @@ class PracticesWidget : AppWidgetProvider() {
         /** The layout tints these alpha masks, so the track and arc follow day and night. */
         fun ring(context: Context, done: Int, total: Int): Pair<Bitmap, Bitmap> {
             val size = (96 * context.resources.displayMetrics.density).toInt().coerceIn(96, 288)
-            // §5.9 proportions: a 9 dp stroke on a 112 dp ring.
-            val stroke = size * 9f / 112f
+            val stroke = size * 7f / 112f
             val inset = stroke / 2f
             val bounds = RectF(inset, inset, size - inset, size - inset)
             val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {

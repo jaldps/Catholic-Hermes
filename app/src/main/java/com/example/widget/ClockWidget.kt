@@ -31,12 +31,12 @@ class ClockWidget : AppWidgetProvider() {
             val today = LocalDate.now()
             val done = PracticesWidget.keptToday(app, today)
             val weather = ClockWeather(app)
-            fun draw(id: Int, date: LocalDate, kept: Int) {
+            fun draw(id: Int, date: LocalDate, kept: Int, language: AppLanguage) {
                 manager.updateAppWidget(
                     id, views(app, id, language, date, kept, weather.city(id), weather.conditions(id))
                 )
             }
-            ids.forEach { draw(it, today, done) }
+            ids.forEach { draw(it, today, done, language) }
             AppWidgets.scheduleMidnight(app)
             coroutineScope {
                 for (id in ids) {
@@ -44,7 +44,8 @@ class ClockWidget : AppWidgetProvider() {
                     launch {
                         if (weather.refresh(id, city) != null && manager.getAppWidgetInfo(id)?.provider == provider) {
                             val date = LocalDate.now()
-                            draw(id, date, PracticesWidget.keptToday(app, date))
+                            val kept = PracticesWidget.keptToday(app, date)
+                            draw(id, date, kept, AppWidgets.settings(app).language)
                         }
                     }
                 }

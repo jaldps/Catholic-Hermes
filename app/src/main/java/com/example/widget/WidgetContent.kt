@@ -33,7 +33,8 @@ data class PathWidgetState(
     val novena: String?,
     val plan: String?,
     val empty: String?,
-    val description: String
+    val description: String,
+    val habitProgress: Int
 )
 
 /** What the «Mis prácticas» widget shows: today's count of the rule's practices, as Home's counter. */
@@ -102,7 +103,10 @@ object WidgetContent {
         }
         val empty = if (novena == null && plan == null) pick(language, "Sin novena ni plan en curso", "No novena or plan in progress",
             "Sem novena nem plano em curso") else null
-        return PathWidgetState(title, habits, compactHabits, novena, plan, empty, listOfNotNull(title, habits, novena, plan, empty).joinToString(". "))
+        val habitProgress = progress.habits?.takeIf { it.total > 0 }
+            ?.let { (it.done.coerceIn(0, it.total) * 100L / it.total).toInt() } ?: 0
+        return PathWidgetState(title, habits, compactHabits, novena, plan, empty,
+            listOfNotNull(title, habits, novena, plan, empty).joinToString(". "), habitProgress)
     }
 
     /** Home's counter in words (HomeScreen FidelityCard): the same goal, the same encouragement, never a reproach. */

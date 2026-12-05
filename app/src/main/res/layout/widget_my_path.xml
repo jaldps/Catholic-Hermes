@@ -60,13 +60,19 @@
         android:maxLines="1"
         android:textSize="18sp" />
 
-    <!-- RemoteViews cannot inflate a bare View: the filete is an empty FrameLayout. -->
-    <FrameLayout
+    <ProgressBar
         android:id="@+id/widget_path_divider"
+        style="?android:attr/progressBarStyleHorizontal"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginTop="10dp"
-        android:background="@color/widget_hairline" />
+        android:layout_height="2dp"
+        android:layout_marginTop="9dp"
+        android:importantForAccessibility="no"
+        android:indeterminate="false"
+        android:max="100"
+        android:minHeight="2dp"
+        android:maxHeight="2dp"
+        android:progressBackgroundTint="@color/widget_hairline"
+        android:progressTint="@color/widget_accent" />
 
     <TextView
         android:id="@+id/widget_novena"
