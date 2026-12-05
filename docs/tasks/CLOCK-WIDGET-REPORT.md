@@ -11,7 +11,7 @@ Compilación correcta. Seis pruebas dirigidas pasaron con cero fallos, incluidas
 
 La revisión visual independiente aprobó las capturas finales. Con la opción transparente activada, la legibilidad de la hora depende del fondo que elija la persona.
 
-## Fecha y ciudad
+## Fecha y ciudad en Catholic1 2.5.20
 
 El reloj muestra una fecha corta en el idioma de la app. La fecha completa queda disponible para el lector de pantalla. La zona del clima muestra la ciudad guardada, incluso cuando falta la temperatura, y abre los ajustes al tocarla.
 

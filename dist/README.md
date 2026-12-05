@@ -2,6 +2,14 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.20
+
+[Descargar Catholic1 2.5.20](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.20/Catholic1-2.5.20.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **Reloj y hábitos** muestra la fecha debajo de la hora y la ciudad elegida en la zona del clima.
+- Al tocar el clima, «Usar mi ubicación» propone una ciudad a partir de una ubicación aproximada. Puedes confirmar la sugerencia o buscar la ciudad por nombre.
+- Se ajustaron los textos del reloj para el tamaño compacto en español, inglés y portugués.
+
 ## Catholic1 2.5.19
 
 [Descargar Catholic1 2.5.19](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.19/Catholic1-2.5.19.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
