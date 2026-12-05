@@ -12,12 +12,18 @@ import android.text.format.DateFormat
 import android.view.View
 import android.widget.RemoteViews
 import com.example.R
+import com.example.data.liturgy.CalendarDate
 import com.example.data.models.AppLanguage
+import com.example.data.reminders.ReminderScheduler
 import com.example.ui.screens.DailyRule
+import com.example.ui.screens.HomePrayerSlot
+import com.example.ui.screens.homePrayerMoment
+import com.example.ui.screens.homePrayerTitle
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.util.Locale
@@ -36,12 +42,15 @@ class ClockWidget : AppWidgetProvider() {
             val weather = ClockWeather(app)
             fun draw(id: Int, date: LocalDate, kept: Int, language: AppLanguage) {
                 manager.updateAppWidget(
-                    id, views(app, id, language, date, kept, weather.city(id), weather.conditions(id),
-                        transparent = weather.hasTransparentBackground(id))
+                    id, AppWidgets.sizedViews(manager, id, PRAYER_HEIGHT_DP) { compact ->
+                        views(app, id, language, date, kept, weather.city(id), weather.conditions(id),
+                            transparent = weather.hasTransparentBackground(id), compact = compact)
+                    }
                 )
             }
             ids.forEach { draw(it, today, done, language) }
             AppWidgets.scheduleMidnight(app)
+            AppWidgets.scheduleClockPrayer(app)
             coroutineScope {
                 for (id in ids) {
                     val city = weather.city(id) ?: continue
@@ -66,10 +75,23 @@ class ClockWidget : AppWidgetProvider() {
     }
 
     override fun onDisabled(context: Context) {
+        AppWidgets.cancelClockPrayer(context)
         if (!AppWidgets.hasAny(context)) AppWidgets.cancelMidnight(context)
     }
 
     companion object {
+        internal const val PRAYER_HEIGHT_DP = 148
+
+        // The same current slot and destinations as Home. The morning ritual's log only affects the next slot.
+        internal fun prayerReminderId(slot: HomePrayerSlot): String = when (slot) {
+            HomePrayerSlot.MORNING_RITUAL -> "morning_prayer"
+            HomePrayerSlot.ANGELUS_MORNING -> "angelus_morning"
+            HomePrayerSlot.ANGELUS_NOON -> "angelus_noon"
+            HomePrayerSlot.ANGELUS_EVENING -> "angelus_evening"
+            HomePrayerSlot.CHAPLET -> "coronilla"
+            HomePrayerSlot.NIGHT_RITUAL -> "night_prayer"
+        }
+
         internal fun views(
             context: Context,
             id: Int,
@@ -78,7 +100,9 @@ class ClockWidget : AppWidgetProvider() {
             done: Int,
             city: ClockCity?,
             conditions: ClockConditions?,
-            transparent: Boolean = false
+            transparent: Boolean = false,
+            compact: Boolean = false,
+            hour: Int = LocalTime.now().hour
         ): RemoteViews {
             val strings = context.clockWidgetLanguage(language)
             val locale = strings.resources.configuration.locales[0]
@@ -87,6 +111,8 @@ class ClockWidget : AppWidgetProvider() {
                 .replaceFirstChar { it.titlecase(locale) }
             val spokenDate = date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale))
             val total = DailyRule.habits.size
+            val slot = homePrayerMoment(hour, morningRitualOpenedToday = false).now
+            val prayerTitle = homePrayerTitle(slot, CalendarDate(date.year, date.monthValue, date.dayOfMonth), language)
             val sunday = date.dayOfWeek == DayOfWeek.SUNDAY
             val (weatherLabel, weatherDescription) = when {
                 city == null -> strings.getString(R.string.widget_clock_weather_setup).let { it to it }
@@ -121,8 +147,13 @@ class ClockWidget : AppWidgetProvider() {
                     context, id, setup, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 ))
                 setTextViewText(R.id.widget_clock_habits, strings.getString(R.string.widget_clock_habits, done, total))
+                setTextViewText(R.id.widget_clock_habit_face, WidgetContent.habitFace(done, total))
                 setContentDescription(R.id.widget_clock_habits, strings.getString(R.string.widget_clock_habits_desc, done, total))
                 setOnClickPendingIntent(R.id.widget_clock_habits, AppWidgets.openIntent(context, "widget_clock_habits", "HABITS_VIRTUES"))
+                setOnClickPendingIntent(R.id.widget_clock_habit_face, AppWidgets.openIntent(context, "widget_clock_habits", "HABITS_VIRTUES"))
+                setViewVisibility(R.id.widget_clock_prayer, if (compact) View.GONE else View.VISIBLE)
+                setTextViewText(R.id.widget_clock_prayer, strings.getString(R.string.widget_clock_prayer_now, prayerTitle))
+                setOnClickPendingIntent(R.id.widget_clock_prayer, ReminderScheduler.contentIntent(context, prayerReminderId(slot)))
                 setViewVisibility(R.id.widget_clock_mass, if (sunday) View.VISIBLE else View.GONE)
                 setTextViewText(R.id.widget_clock_mass_label, strings.getString(R.string.widget_clock_mass))
                 setContentDescription(R.id.widget_clock_sunday_action, if (sunday) strings.getString(R.string.widget_clock_mass) else null)

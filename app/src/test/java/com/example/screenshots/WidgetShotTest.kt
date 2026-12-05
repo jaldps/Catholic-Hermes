@@ -149,6 +149,7 @@ class WidgetShotTest {
             // A short 2×2 (compact: no title line) and a wide 4×2 placement as well.
             save(board(context, night, 560, listOf(
                 listOf(tile(0) to square, tile(5) to square, tile(12) to square),
+                listOf(tile(6) to square, tile(9) to square),
                 listOf(tile(3, compact = true) to (130 to 130), tile(7) to (320 to 160))
             )), "practices_${if (night) "dark" else "light"}_${language.code}")
         }
@@ -184,10 +185,12 @@ class WidgetShotTest {
                 time: String,
                 selectedCity: ClockCity? = null,
                 conditions: ClockConditions? = null,
-                transparent: Boolean = false
+                transparent: Boolean = false,
+                compact: Boolean = false,
+                hour: Int = 10
             ): View {
                 val view = ClockWidget.views(
-                    viewContext, 1, language, date, 4, selectedCity, conditions, transparent
+                    viewContext, 1, language, date, 4, selectedCity, conditions, transparent, compact, hour
                 ).apply(viewContext, FrameLayout(viewContext))
                 val dateView = view.findViewById<TextView>(R.id.widget_clock_date)
                 val languageLocale = Locale.forLanguageTag(language.code)
@@ -212,6 +215,12 @@ class WidgetShotTest {
                     AppLanguage.PT -> "Hábitos 4/12" to "Missa hoje"
                 }
                 assertEquals(habits, view.findViewById<TextView>(R.id.widget_clock_habits).text.toString())
+                assertEquals("🙂", view.findViewById<TextView>(R.id.widget_clock_habit_face).text.toString())
+                val prayer = view.findViewById<TextView>(R.id.widget_clock_prayer)
+                assertEquals(if (compact) View.GONE else View.VISIBLE, prayer.visibility)
+                assertTrue(prayer.text.toString().contains(com.example.ui.screens.homePrayerTitle(
+                    com.example.ui.screens.homePrayerMoment(hour, false).now,
+                    CalendarDate(date.year, date.monthValue, date.dayOfMonth), language)))
                 if (date == sunday) assertEquals(mass, view.findViewById<TextView>(R.id.widget_clock_mass_label).text.toString())
                 return view
             }
@@ -220,14 +229,19 @@ class WidgetShotTest {
                 setLocale(Locale.US)
             })
             clock(englishHost, sunday, "10:08")
-            val size = 320 to 144
-            val full = clock(context, sunday, "10:08", city, weather)
-            val minimum = clock(largeText, sunday, "10:08 AM", longCity, weather)
-            val noCity = clock(largeText, sunday.plusDays(1), "20:38", transparent = true)
-            val staleWeather = clock(largeText, sunday.plusDays(3), "18:42", city)
+            val size = 320 to 184
+            val full = clock(context, sunday, "15:08", city, weather, hour = 15)
+            val minimum = clock(largeText, sunday, "10:08 AM", longCity, weather, compact = true)
+            val noCity = clock(largeText, sunday.plusDays(1), "20:38", transparent = true, compact = true, hour = 20)
+            val staleWeather = clock(largeText, sunday.plusDays(3), "18:42", city, compact = true, hour = 18)
+            val tallMinimum = clock(largeText, sunday, "15:08", longCity, weather, hour = 15)
             if (!night) savePickerPreview(context, full, size.first, size.second, "clock", language)
             val image = board(context, night, 360, listOf(listOf(full to size),
+                listOf(tallMinimum to (230 to ClockWidget.PRAYER_HEIGHT_DP)),
                 listOf(minimum to (230 to 110)), listOf(noCity to (230 to 110)), listOf(staleWeather to (230 to 110))))
+            val prayer = tallMinimum.findViewById<TextView>(R.id.widget_clock_prayer)
+            assertTrue(prayer.height >= prayer.layout.height)
+            assertEquals(0, prayer.layout.getEllipsisCount(prayer.layout.lineCount - 1))
             for (view in listOf(minimum, noCity, staleWeather)) {
                 assertTrue(view.findViewById<View>(R.id.widget_clock_weather_action).height >=
                     (48 * largeText.resources.displayMetrics.density).toInt())

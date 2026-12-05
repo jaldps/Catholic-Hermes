@@ -54,6 +54,15 @@
         android:layout_marginTop="6dp"
         android:layout_weight="1">
 
+        <TextView
+            android:id="@+id/widget_practices_face"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|start"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:textSize="14sp" />
+
         <ImageView
             android:id="@+id/widget_practices_compact_brand"
             android:layout_width="16dp"

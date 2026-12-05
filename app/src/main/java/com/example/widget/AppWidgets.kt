@@ -55,6 +55,7 @@ import java.util.Calendar
  */
 object AppWidgets {
     const val ACTION_MIDNIGHT = "com.example.action.WIDGETS_MIDNIGHT"
+    const val ACTION_CLOCK_PRAYER = "com.example.action.WIDGET_CLOCK_PRAYER"
 
     private val providers = listOf(
         LiturgicalDayWidget::class.java, MyPathWidget::class.java, PracticesWidget::class.java, ClockWidget::class.java
@@ -114,6 +115,41 @@ object AppWidgets {
     fun cancelMidnight(context: Context) {
         val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         alarms.cancel(midnightIntent(context))
+    }
+
+    private fun clockPrayerIntent(context: Context) = PendingIntent.getBroadcast(
+        context, ACTION_CLOCK_PRAYER.hashCode(),
+        Intent(context, WidgetRefreshReceiver::class.java).setAction(ACTION_CLOCK_PRAYER),
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+    )
+
+    internal fun nextClockPrayer(now: Calendar = Calendar.getInstance()): Long = (now.clone() as Calendar).apply {
+        val hours = com.example.ui.screens.HomePrayerSlot.entries.map { it.clockHour }.sorted()
+        val next = hours.firstOrNull { it > get(Calendar.HOUR_OF_DAY) }
+        if (next == null) add(Calendar.DAY_OF_YEAR, 1)
+        set(Calendar.HOUR_OF_DAY, next ?: hours.first())
+        set(Calendar.MINUTE, 0); set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+    }.timeInMillis
+
+    // No exact-alarm permission or wakeup: refresh at the next prayer boundary when Android permits.
+    fun scheduleClockPrayer(context: Context) {
+        if (ids(context, ClockWidget::class.java).isEmpty()) return
+        val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        alarms.set(AlarmManager.RTC, nextClockPrayer(), clockPrayerIntent(context))
+    }
+
+    fun cancelClockPrayer(context: Context) {
+        val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+        alarms.cancel(clockPrayerIntent(context))
+    }
+
+    fun refreshClockPrayer(context: Context) {
+        val clockIds = ids(context, ClockWidget::class.java)
+        if (clockIds.isEmpty()) return
+        context.sendBroadcast(Intent(context, ClockWidget::class.java).apply {
+            action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+            putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, clockIds)
+        })
     }
 
     /** A tap opens the app on [destination] through MainActivity's reminder intent, like a notice. */
@@ -212,6 +248,8 @@ class MyPathWidget : AppWidgetProvider() {
             RemoteViews(context.packageName, R.layout.widget_my_path).apply {
                 setTextViewText(R.id.widget_path_title, if (compact) state.novena ?: state.plan ?: state.title else state.title)
                 setTextViewText(R.id.widget_habits, if (compact) state.compactHabits else state.habits)
+                setTextViewText(R.id.widget_path_habit_face, state.habitFace.orEmpty())
+                setViewVisibility(R.id.widget_path_habit_face, if (state.habitFace == null) View.GONE else View.VISIBLE)
                 fun line(id: Int, text: String?) {
                     if (text != null && !compact) { setTextViewText(id, text); setViewVisibility(id, View.VISIBLE) }
                     else setViewVisibility(id, View.GONE)
@@ -296,6 +334,7 @@ class PracticesWidget : AppWidgetProvider() {
                 setInt(R.id.widget_practices_cheer, "setMaxLines", if (compact) 1 else 2)
                 setTextViewText(R.id.widget_practices_count, state.count)
                 setTextViewText(R.id.widget_practices_total, state.ofTotal)
+                setTextViewText(R.id.widget_practices_face, WidgetContent.habitFace(state.done, state.total))
                 setTextViewText(R.id.widget_practices_cheer, if (compact) state.compactCheer else state.cheer)
                 val (track, arc) = ring(context, state.done, state.total)
                 setImageViewBitmap(R.id.widget_ring_track, track)
@@ -333,6 +372,9 @@ class PracticesWidget : AppWidgetProvider() {
 /** The midnight alarm (and any explicit refresh request) lands here. */
 class WidgetRefreshReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent?) {
-        if (intent?.action == AppWidgets.ACTION_MIDNIGHT) AppWidgets.refreshAll(context)
+        when (intent?.action) {
+            AppWidgets.ACTION_MIDNIGHT -> AppWidgets.refreshAll(context)
+            AppWidgets.ACTION_CLOCK_PRAYER -> AppWidgets.refreshClockPrayer(context)
+        }
     }
 }

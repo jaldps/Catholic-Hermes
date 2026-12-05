@@ -34,7 +34,8 @@ data class PathWidgetState(
     val plan: String?,
     val empty: String?,
     val description: String,
-    val habitProgress: Int
+    val habitProgress: Int,
+    val habitFace: String? = null
 )
 
 /** What the «Mis prácticas» widget shows: today's count of the rule's practices, as Home's counter. */
@@ -50,6 +51,16 @@ data class PracticesWidgetState(
 )
 
 object WidgetContent {
+    /** Small, decorative progress cue; the accessible count and encouraging text remain the primary status. */
+    internal fun habitFace(done: Int, total: Int): String = when {
+        total <= 0 -> ""
+        done >= total -> "🥳"
+        done <= 0 -> "😔"
+        done * 4L >= total * 3L -> "🥰"
+        done * 2L >= total -> "😊"
+        else -> "🙂"
+    }
+
     private fun pick(language: AppLanguage, es: String, en: String, pt: String) = when (language) {
         AppLanguage.ES -> es; AppLanguage.EN -> en; AppLanguage.PT -> pt
     }
@@ -123,7 +134,8 @@ object WidgetContent {
         val habitProgress = progress.habits?.takeIf { it.total > 0 }
             ?.let { (it.done.coerceIn(0, it.total) * 100L / it.total).toInt() } ?: 0
         return PathWidgetState(title, habits, compactHabits, novena, plan, empty,
-            listOfNotNull(title, habits, novena, plan, empty).joinToString(". "), habitProgress)
+            listOfNotNull(title, habits, novena, plan, empty).joinToString(". "), habitProgress,
+            progress.habits?.takeIf { it.total > 0 }?.let { habitFace(it.done, it.total) })
     }
 
     /** Home's counter in words (HomeScreen FidelityCard): the same goal, the same encouragement, never a reproach. */

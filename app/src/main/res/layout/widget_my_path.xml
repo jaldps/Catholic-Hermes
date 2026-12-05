@@ -30,6 +30,21 @@
             android:maxLines="1"
             android:textSize="13sp" />
 
+        <TextView
+            android:id="@+id/widget_path_habit_face"
+            android:layout_width="18dp"
+            android:layout_height="16dp"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="9sp"
+            android:autoSizeMaxTextSize="13sp"
+            android:autoSizeStepGranularity="1sp"
+            android:maxLines="1"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
         <ImageView
             android:id="@+id/widget_brand"
             android:layout_width="20dp"
