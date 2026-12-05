@@ -161,7 +161,7 @@ class LiturgicalDayWidget : AppWidgetProvider() {
     companion object {
         fun views(context: Context, state: LiturgicalWidgetState, compact: Boolean = false): RemoteViews =
             RemoteViews(context.packageName, R.layout.widget_liturgical_day).apply {
-                setTextViewText(R.id.widget_date, if (compact) state.gospelReference ?: state.dateLabel else state.dateLabel)
+                setTextViewText(R.id.widget_date, if (compact) state.compactGospelReference ?: state.dateLabel else state.dateLabel)
                 setTextViewText(R.id.widget_celebration, state.celebration)
                 setTextViewText(R.id.widget_season, state.season)
                 setInt(R.id.widget_color_bar, "setColorFilter", state.colorArgb)

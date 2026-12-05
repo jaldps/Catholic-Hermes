@@ -40,6 +40,7 @@ import com.example.ui.design.AppListRow
 import com.example.ui.design.AppPrimaryButton
 import com.example.ui.design.AppSearchField
 import com.example.ui.design.AppTextButton
+import com.example.ui.design.AppToggleRow
 import com.example.ui.theme.DesignLanguage
 import com.example.ui.theme.SanctaFidesTheme
 import kotlinx.coroutines.launch
@@ -65,9 +66,9 @@ class ClockWidgetSetupActivity : ComponentActivity() {
         setContent {
             val language by produceState(AppLanguage.fromCode("")) { value = AppWidgets.settings(this@ClockWidgetSetupActivity).language }
             SanctaFidesTheme(designLanguage = DesignLanguage.CATHOLIC1.id) {
-                WeatherSetup(language, weather) { city ->
+                WeatherSetup(language, weather) { city, transparent ->
                     if (isBound()) {
-                        weather.setCity(id, city)
+                        weather.saveConfiguration(id, city, transparent)
                         sendBroadcast(Intent(this, ClockWidget::class.java).apply {
                             action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
                             putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, intArrayOf(id))
@@ -81,9 +82,11 @@ class ClockWidgetSetupActivity : ComponentActivity() {
     }
 
     @Composable
-    private fun WeatherSetup(language: AppLanguage, weather: ClockWeather, saveCity: (ClockCity?) -> Unit) {
+    private fun WeatherSetup(language: AppLanguage, weather: ClockWeather, save: (ClockCity?, Boolean) -> Unit) {
         val strings = remember(language) { clockWidgetLanguage(language) }
         val current = remember { weather.city(id) }
+        val currentBackground = remember { weather.hasTransparentBackground(id) }
+        var transparent by rememberSaveable { mutableStateOf(currentBackground) }
         var query by rememberSaveable { mutableStateOf(current?.name.orEmpty()) }
         var results by remember { mutableStateOf<List<ClockCity>>(emptyList()) }
         var message by remember { mutableStateOf<Int?>(null) }
@@ -95,6 +98,14 @@ class ClockWidgetSetupActivity : ComponentActivity() {
             Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState())) {
                 AppDetailHeader(strings.getString(R.string.widget_clock_setup_title))
                 Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    AppToggleRow(
+                        title = strings.getString(R.string.widget_clock_transparent),
+                        checked = transparent,
+                        onCheckedChange = { transparent = it }
+                    )
+                    if (transparent != currentBackground) {
+                        AppTextButton(strings.getString(R.string.widget_clock_save_background), onClick = { save(current, transparent) })
+                    }
                     Text(strings.getString(R.string.widget_clock_setup_help))
                     if (current != null) Text(strings.getString(R.string.widget_clock_current_city, current.name))
                     AppSearchField(
@@ -135,13 +146,13 @@ class ClockWidgetSetupActivity : ComponentActivity() {
                         Column(Modifier.semantics { liveRegion = LiveRegionMode.Polite }) {
                             message?.let { Text(strings.getString(it)) }
                             results.forEach { city ->
-                                AppListRow(city.name, subtitle = city.region.ifBlank { null }, onClick = { saveCity(city) })
+                                AppListRow(city.name, subtitle = city.region.ifBlank { null }, onClick = { save(city, transparent) })
                             }
                         }
                     }
                     AppTextButton(
                         strings.getString(if (current == null) R.string.widget_clock_skip_weather else R.string.widget_clock_remove_weather),
-                        onClick = { saveCity(null) }
+                        onClick = { save(null, transparent) }
                     )
                     AppTextButton(strings.getString(R.string.widget_clock_attribution), onClick = {
                         val link = Intent(Intent.ACTION_VIEW, Uri.parse("https://open-meteo.com/"))

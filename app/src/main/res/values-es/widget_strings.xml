@@ -28,7 +28,7 @@
     <string name="widget_clock_snow">Nieve</string>
     <string name="widget_clock_storm">Tormentas</string>
     <string name="widget_clock_conditions">Temperatura actual</string>
-    <string name="widget_clock_setup_title">Clima del widget</string>
+    <string name="widget_clock_setup_title">Ajustes del reloj</string>
     <string name="widget_clock_setup_help">Elige una ciudad para ver su temperatura en el reloj. Añadir el clima es opcional.</string>
     <string name="widget_clock_current_city">Ciudad actual: %1$s</string>
     <string name="widget_clock_city_query">Nombre de la ciudad</string>
@@ -39,4 +39,6 @@
     <string name="widget_clock_skip_weather">Continuar sin clima</string>
     <string name="widget_clock_remove_weather">Quitar el clima</string>
     <string name="widget_clock_attribution">Datos de clima de Open-Meteo</string>
+    <string name="widget_clock_transparent">Fondo transparente</string>
+    <string name="widget_clock_save_background">Guardar fondo</string>
 </resources>

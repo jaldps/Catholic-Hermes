@@ -33,7 +33,8 @@ class ClockWidget : AppWidgetProvider() {
             val weather = ClockWeather(app)
             fun draw(id: Int, date: LocalDate, kept: Int, language: AppLanguage) {
                 manager.updateAppWidget(
-                    id, views(app, id, language, date, kept, weather.city(id), weather.conditions(id))
+                    id, views(app, id, language, date, kept, weather.city(id), weather.conditions(id),
+                        transparent = weather.hasTransparentBackground(id))
                 )
             }
             ids.forEach { draw(it, today, done, language) }
@@ -58,7 +59,7 @@ class ClockWidget : AppWidgetProvider() {
 
     override fun onDeleted(context: Context, appWidgetIds: IntArray) {
         val weather = ClockWeather(context)
-        appWidgetIds.forEach { weather.setCity(it, null) }
+        appWidgetIds.forEach(weather::removeConfiguration)
     }
 
     override fun onDisabled(context: Context) {
@@ -73,7 +74,8 @@ class ClockWidget : AppWidgetProvider() {
             date: LocalDate,
             done: Int,
             city: ClockCity?,
-            conditions: ClockConditions?
+            conditions: ClockConditions?,
+            transparent: Boolean = false
         ): RemoteViews {
             val strings = context.clockWidgetLanguage(language)
             val total = DailyRule.habits.size
@@ -99,6 +101,8 @@ class ClockWidget : AppWidgetProvider() {
             val setup = Intent(context, ClockWidgetSetupActivity::class.java)
                 .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
             return RemoteViews(context.packageName, R.layout.widget_clock).apply {
+                setInt(R.id.widget_clock_root, "setBackgroundResource",
+                    if (transparent) android.R.color.transparent else R.drawable.widget_clock_veil)
                 setTextViewText(R.id.widget_clock_weather, weatherLabel)
                 setContentDescription(R.id.widget_clock_weather, weatherDescription)
                 setOnClickPendingIntent(R.id.widget_clock_weather, PendingIntent.getActivity(

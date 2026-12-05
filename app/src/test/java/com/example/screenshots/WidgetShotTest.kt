@@ -102,8 +102,7 @@ class WidgetShotTest {
         val bitmap = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
         view.draw(Canvas(bitmap))
         val alpha = Color.alpha(bitmap.getPixel(width / 2, (3 * density).toInt()))
-        if (name == "clock") assertEquals("The clock floats above the wallpaper", 0, alpha)
-        else assertTrue("The card lets the wallpaper through", alpha in 1..254)
+        assertTrue("The card lets the wallpaper through", alpha in 1..254)
         save(bitmap, "widget_${name}_preview_${language.code}")
     }
 
@@ -176,9 +175,9 @@ class WidgetShotTest {
             val largeText = context.createConfigurationContext(Configuration(context.resources.configuration).apply {
                 fontScale = 1.3f
             })
-            fun clock(viewContext: Context, date: LocalDate, setWeather: Boolean, time: String): View {
+            fun clock(viewContext: Context, date: LocalDate, setWeather: Boolean, time: String, transparent: Boolean = false): View {
                 val view = ClockWidget.views(
-                    viewContext, 1, language, date, 4, city.takeIf { setWeather }, weather.takeIf { setWeather }
+                    viewContext, 1, language, date, 4, city.takeIf { setWeather }, weather.takeIf { setWeather }, transparent = transparent
                 ).apply(viewContext, FrameLayout(viewContext))
                 view.findViewById<TextClock>(R.id.widget_clock_time).text = time
                 assertEquals(if (date == sunday) View.VISIBLE else View.GONE,
@@ -200,7 +199,7 @@ class WidgetShotTest {
             val size = 320 to 144
             val full = clock(context, sunday, true, "10:08")
             val minimum = clock(largeText, sunday, true, "10:08 AM")
-            val noCity = clock(largeText, sunday.plusDays(1), false, "20:38")
+            val noCity = clock(largeText, sunday.plusDays(1), false, "20:38", transparent = true)
             if (!night) savePickerPreview(context, full, size.first, size.second, "clock", language)
             val image = board(context, night, 360, listOf(listOf(full to size),
                 listOf(minimum to (230 to 110)), listOf(noCity to (230 to 110))))
@@ -237,6 +236,9 @@ class WidgetShotTest {
                 assertTrue("${text.text} must fit at its minimum height", text.height >= text.layout.height)
                 if (widget !== day) assertEquals("${text.text} must fit at its minimum width", 0, text.layout.getEllipsisCount(0))
             }
+            val reference = day.findViewById<TextView>(R.id.widget_date)
+            assertEquals("Mt 25, 31-46", reference.text.toString())
+            assertEquals("The Gospel reference fits at 180 dp and 130% font", 0, reference.layout.getEllipsisCount(0))
             assertEquals(View.VISIBLE, day.findViewById<View>(R.id.widget_compact_brand).visibility)
             assertEquals(View.VISIBLE, path.findViewById<View>(R.id.widget_compact_brand).visibility)
             val ring = practices.findViewById<View>(R.id.widget_ring_track)

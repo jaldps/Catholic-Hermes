@@ -59,9 +59,19 @@ internal class ClockWeather(context: Context) {
     fun conditions(id: Int): ClockConditions? = readObject("conditions_$id")
         ?.let(ClockConditions::parse)?.takeIf { it.isRecent(System.currentTimeMillis()) }
 
-    fun setCity(id: Int, city: ClockCity?) = synchronized(storageLock) {
-        prefs.edit().putString("city_$id", city?.encode())
-            .remove("conditions_$id").remove("attempt_$id").apply()
+    fun hasTransparentBackground(id: Int): Boolean = prefs.getBoolean("transparent_$id", false)
+
+    fun saveConfiguration(id: Int, city: ClockCity?, transparent: Boolean) = synchronized(storageLock) {
+        val edit = prefs.edit().putBoolean("transparent_$id", transparent)
+        if (this.city(id) != city) {
+            edit.putString("city_$id", city?.encode()).remove("conditions_$id").remove("attempt_$id")
+        }
+        edit.apply()
+    }
+
+    fun removeConfiguration(id: Int) = synchronized(storageLock) {
+        prefs.edit().remove("city_$id").remove("conditions_$id").remove("attempt_$id")
+            .remove("transparent_$id").apply()
     }
 
     /** A single explicit query from the configuration screen. Null represents a failed fetch. */
@@ -110,7 +120,7 @@ internal class ClockWeather(context: Context) {
     }
 
     companion object {
-        private const val REFRESH_MS = 30 * 60_000L
+        private const val REFRESH_MS = 60 * 60_000L
         private val storageLock = Any()
         private val client = OkHttpClient.Builder().callTimeout(4, TimeUnit.SECONDS).build()
 

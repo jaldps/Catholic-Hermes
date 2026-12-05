@@ -21,7 +21,7 @@ data class LiturgicalWidgetState(
     val colorName: String,
     val colorArgb: Int,
     val gospel: String?,
-    val gospelReference: String?,
+    val compactGospelReference: String?,
     val description: String
 )
 
@@ -59,6 +59,21 @@ object WidgetContent {
         versesOf = { _, _, _ -> emptyList() }
     )
 
+    private val compactCitations = ScriptureResolver(
+        bookName = { id, language ->
+            when (language) {
+                AppLanguage.EN -> when (id) {
+                    "mar" -> "Mk"
+                    "luk" -> "Lk"
+                    else -> null
+                }
+                AppLanguage.PT -> if (id == "joh") "Jo" else null
+                AppLanguage.ES -> null
+            } ?: BibleData.catholicCanonBooks.firstOrNull { it.id == id }?.abbreviation
+        },
+        versesOf = { _, _, _ -> emptyList() }
+    )
+
     fun dateLabel(date: CalendarDate, language: AppLanguage): String {
         val locale = Locale.forLanguageTag(language.code)
         val pattern = pick(language, "EEEE, d 'de' MMMM", "EEEE, MMMM d", "EEEE, d 'de' MMMM")
@@ -68,7 +83,9 @@ object WidgetContent {
 
     fun liturgical(date: CalendarDate, rules: CalendarRules, language: AppLanguage): LiturgicalWidgetState {
         val info = LiturgicalCalendar.dayInfo(date, rules)
-        val gospel = LectionaryData.entryFor(info.lectionaryKey, info.sundayCycle)?.gospel?.let { citations.display(it, language) }
+        val gospelReference = LectionaryData.entryFor(info.lectionaryKey, info.sundayCycle)?.gospel
+        val gospel = gospelReference?.let { citations.display(it, language) }
+        val compactGospel = gospelReference?.let { compactCitations.display(it, language) }
         val celebration = info.title.get(language)
         val season = info.season.displayName.get(language)
         val color = info.color.displayName.get(language)
@@ -79,7 +96,7 @@ object WidgetContent {
             season + ", " + pick(language, "color ", "colour ", "cor ") + color.lowercase(Locale.forLanguageTag(language.code)),
             gospelLabel
         ).joinToString(". ")
-        return LiturgicalWidgetState(dateLabel(date, language), celebration, "$season · $color", color, info.color.hex.toInt(), gospelLabel, gospel, description)
+        return LiturgicalWidgetState(dateLabel(date, language), celebration, "$season · $color", color, info.color.hex.toInt(), gospelLabel, compactGospel, description)
     }
 
     fun path(progress: PathProgress, language: AppLanguage): PathWidgetState {

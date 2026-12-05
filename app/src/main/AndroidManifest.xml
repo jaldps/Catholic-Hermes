@@ -132,6 +132,8 @@
         </receiver>
         <activity
             android:name=".widget.ClockWidgetSetupActivity"
+            android:taskAffinity=""
+            android:excludeFromRecents="true"
             android:exported="true"
             android:label="@string/widget_clock_setup_title">
             <intent-filter>
