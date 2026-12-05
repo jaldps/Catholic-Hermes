@@ -41,6 +41,10 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.outlined.AllInclusive
+import androidx.compose.material.icons.outlined.Anchor
+import androidx.compose.material.icons.outlined.Church
+import androidx.compose.material.icons.outlined.Public
+import androidx.compose.material.icons.outlined.Work
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.FavoriteBorder
@@ -1160,7 +1164,7 @@ private fun seasonPrayerId(info: LiturgicalDayInfo): String = when {
 
 // ============================================================ category page
 
-private val IntentionChipTags = listOf("peace", "work", "faith", "mercy", "trust", "mission")
+private val IntentionChipTags = listOf("impossible", "peace", "work", "faith", "mercy", "trust", "mission")
 
 private fun intentionLabel(tag: String, language: AppLanguage): String = when (tag) {
     "peace" -> language.pick("Paz", "Peace", "Paz")
@@ -1169,7 +1173,19 @@ private fun intentionLabel(tag: String, language: AppLanguage): String = when (t
     "mercy" -> language.pick("Misericordia", "Mercy", "Misericórdia")
     "trust" -> language.pick("Confianza", "Trust", "Confiança")
     "mission" -> language.pick("Misiones", "Missions", "Missões")
+    "impossible" -> language.pick("Casos imposibles/difíciles", "Impossible/difficult cases", "Casos impossíveis/difíceis")
     else -> tag
+}
+
+private fun prayerIntentionIcon(tag: String): ImageVector = when (tag) {
+    "peace" -> Icons.Outlined.WbTwilight
+    "work" -> Icons.Outlined.Work
+    "faith" -> Icons.Outlined.Church
+    "mercy" -> Icons.Outlined.VolunteerActivism
+    "trust" -> Icons.Outlined.Anchor
+    "mission" -> Icons.Outlined.Public
+    "impossible" -> Icons.Outlined.Shield
+    else -> Icons.Outlined.LocalFlorist
 }
 
 private fun categoryArt(key: String): String = when (key) {
@@ -1231,26 +1247,36 @@ private fun PrayerCategoryPage(
         }
         if (key == "all") {
             item(key = "chips") {
-                val options = listOf<String?>(null) + IntentionChipTags.filter { t ->
+                val options = IntentionChipTags.filter { t ->
                     repository.vaticanPrayers.any { t in it.thematicTags }
                 }
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState())
-                        .padding(horizontal = LocalAppDesign.current.spacing.gutter)
-                        .testTag("prayer_intention_chips"),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        .padding(horizontal = LocalAppDesign.current.spacing.gutter, vertical = 4.dp)
+                        .testTag("prayer_intention_chips")
                 ) {
-                    options.forEach { t ->
-                        AppKitChip(
-                            label = t?.let { intentionLabel(it, currentLanguage) }
-                                ?: currentLanguage.pick("Todas", "All", "Todas"),
-                            selected = intention == t,
-                            onClick = { intention = t },
-                            modifier = Modifier.testTag("prayer_intention_${t ?: "all"}")
-                        )
-                    }
+                    AppMenuChip(
+                        label = intention?.let { intentionLabel(it, currentLanguage) }
+                            ?: currentLanguage.pick("Intención", "Intention", "Intenção"),
+                        icon = intention?.let { prayerIntentionIcon(it) },
+                        tag = "prayer_intention_picker",
+                        items = listOf(
+                            AppMenuItem(
+                                label = currentLanguage.pick("Todas las intenciones", "All intentions", "Todas as intenções"),
+                                selected = intention == null,
+                                icon = if (intention == null) Icons.Filled.Check else null,
+                                tag = "prayer_intention_all"
+                            ) { intention = null }
+                        ) + options.map { t ->
+                            AppMenuItem(
+                                label = intentionLabel(t, currentLanguage),
+                                icon = if (intention == t) Icons.Filled.Check else prayerIntentionIcon(t),
+                                selected = intention == t,
+                                tag = "prayer_intention_$t"
+                            ) { intention = t }
+                        }
+                    )
                 }
             }
         }
