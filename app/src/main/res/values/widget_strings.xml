@@ -11,7 +11,9 @@
     <string name="widget_practices_preview_total">of 12</string>
     <string name="widget_practices_preview_cheer">Begin with one practice</string>
     <string name="widget_clock_label">Clock and habits</string>
-    <string name="widget_clock_description">Transparent clock with local weather, today\'s habits and Sunday Mass</string>
+    <string name="widget_clock_description">Clock with local weather, prayer of the moment, today\'s habits and Sunday Mass</string>
+    <string name="widget_clock_prayer_now">Now: %1$s</string>
+    <string name="widget_clock_prayer_preview">Now: Angelus</string>
     <string name="widget_clock_weather_setup">Set weather</string>
     <string name="widget_clock_weather_unavailable">No weather data</string>
     <string name="widget_clock_weather_unavailable_desc">Weather unavailable for %1$s. Tap to change city.</string>

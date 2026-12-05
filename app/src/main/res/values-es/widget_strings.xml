@@ -10,7 +10,9 @@
     <string name="widget_practices_preview_total">de 12</string>
     <string name="widget_practices_preview_cheer">Empieza con una práctica</string>
     <string name="widget_clock_label">Reloj y hábitos</string>
-    <string name="widget_clock_description">Reloj transparente con clima local, hábitos de hoy y Misa dominical</string>
+    <string name="widget_clock_description">Reloj con clima local, oración del momento, hábitos de hoy y Misa dominical</string>
+    <string name="widget_clock_prayer_now">Ahora: %1$s</string>
+    <string name="widget_clock_prayer_preview">Ahora: Ángelus</string>
     <string name="widget_clock_weather_setup">Configurar clima</string>
     <string name="widget_clock_weather_unavailable">Clima sin datos</string>
     <string name="widget_clock_weather_unavailable_desc">Clima sin datos para %1$s. Toca para cambiar de ciudad.</string>
