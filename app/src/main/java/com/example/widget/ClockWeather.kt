@@ -50,7 +50,7 @@ internal data class ClockConditions(val celsius: Double, val code: Int, val meas
     }
 }
 
-/** Uses only the city chosen for this widget. No location permission or background fixes. */
+/** Fetches weather for the saved city. The widget never requests a device location in the background. */
 internal class ClockWeather(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences("clock_widget_weather", Context.MODE_PRIVATE)
 
@@ -88,7 +88,7 @@ internal class ClockWeather(context: Context) {
         }.distinct()
     }
 
-    /** Coordinates refer to a city centre. Debounces concurrent launcher refreshes per widget. */
+    /** Uses the saved coordinates for a city. Debounces concurrent launcher refreshes per widget. */
     suspend fun refresh(id: Int, city: ClockCity): ClockConditions? {
         val now = System.currentTimeMillis()
         synchronized(storageLock) {

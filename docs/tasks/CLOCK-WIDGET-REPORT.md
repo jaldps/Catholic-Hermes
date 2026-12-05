@@ -10,3 +10,13 @@
 Compilación correcta. Seis pruebas dirigidas pasaron con cero fallos, incluidas dos de RemoteViews y cuatro de capturas. Se revisaron español, inglés y portugués en claro y oscuro, y las variantes compactas con texto al 130 %. En Día litúrgico, «Mt 25, 31-46» cabe completo a 180 dp de ancho con el logo. Queda pendiente la comprobación en un teléfono físico.
 
 La revisión visual independiente aprobó las capturas finales. Con la opción transparente activada, la legibilidad de la hora depende del fondo que elija la persona.
+
+## Fecha y ciudad
+
+El reloj muestra una fecha corta en el idioma de la app. La fecha completa queda disponible para el lector de pantalla. La zona del clima muestra la ciudad guardada, incluso cuando falta la temperatura, y abre los ajustes al tocarla.
+
+«Usar mi ubicación» solicita solamente el permiso de ubicación aproximada cuando la persona toca el botón. El geocodificador de Android propone una ciudad que se guarda al confirmarla. El widget consulta el clima de esa ciudad y la búsqueda manual sigue disponible si la detección falla. El teléfono no se consulta periódicamente para obtener la ubicación.
+
+La compilación y la prueba dirigida del reloj pasaron. Las capturas cubren ES, EN y PT en claro y oscuro, con domingo en formato de 12 h, ciudad larga, clima sin datos y widget sin ciudad. A 230 × 110 dp y texto al 130 %, fecha y controles caben. Los nombres de ciudad muy largos pueden verse abreviados y se anuncian completos. La detección de ubicación en un teléfono físico queda pendiente.
+
+La revisión visual independiente aprobó las capturas en los tres idiomas. Confirmó que la hora, la fecha y los controles conservan su jerarquía y separación también en compacto.
