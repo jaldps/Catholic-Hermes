@@ -56,7 +56,9 @@ import java.util.Calendar
 object AppWidgets {
     const val ACTION_MIDNIGHT = "com.example.action.WIDGETS_MIDNIGHT"
 
-    private val providers = listOf(LiturgicalDayWidget::class.java, MyPathWidget::class.java, PracticesWidget::class.java)
+    private val providers = listOf(
+        LiturgicalDayWidget::class.java, MyPathWidget::class.java, PracticesWidget::class.java, ClockWidget::class.java
+    )
 
     private fun ids(context: Context, provider: Class<*>): IntArray = runCatching {
         AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, provider))
@@ -171,11 +173,13 @@ class LiturgicalDayWidget : AppWidgetProvider() {
                 } else setViewVisibility(R.id.widget_gospel, View.GONE)
                 setViewVisibility(R.id.widget_season_row, if (compact) View.GONE else View.VISIBLE)
                 setViewVisibility(R.id.widget_brand, if (compact) View.GONE else View.VISIBLE)
+                setViewVisibility(R.id.widget_compact_brand, if (compact) View.VISIBLE else View.GONE)
                 val density = context.resources.displayMetrics.density
                 val horizontal = ((if (compact) 10 else 18) * density).toInt()
                 val vertical = ((if (compact) 5 else 16) * density).toInt()
                 setViewPadding(R.id.widget_root, horizontal, vertical, horizontal, vertical)
                 setInt(R.id.widget_celebration, "setMaxLines", if (compact) 1 else 2)
+                setTextViewTextSize(R.id.widget_date, TypedValue.COMPLEX_UNIT_SP, if (compact) 11f else 13f)
                 setTextViewTextSize(R.id.widget_celebration, TypedValue.COMPLEX_UNIT_SP, if (compact) 15f else 18f)
                 setContentDescription(R.id.widget_root, state.description)
                 setOnClickPendingIntent(R.id.widget_root, AppWidgets.openIntent(context, "widget_day", "HOME"))
@@ -217,6 +221,7 @@ class MyPathWidget : AppWidgetProvider() {
                 line(R.id.widget_path_empty, state.empty)
                 setViewVisibility(R.id.widget_path_divider, if (compact) View.GONE else View.VISIBLE)
                 setViewVisibility(R.id.widget_brand, if (compact) View.GONE else View.VISIBLE)
+                setViewVisibility(R.id.widget_compact_brand, if (compact) View.VISIBLE else View.GONE)
                 val density = context.resources.displayMetrics.density
                 val horizontal = ((if (compact) 12 else 18) * density).toInt()
                 val vertical = ((if (compact) 5 else 16) * density).toInt()
@@ -277,7 +282,8 @@ class PracticesWidget : AppWidgetProvider() {
         fun views(context: Context, state: PracticesWidgetState, compact: Boolean = false): RemoteViews =
             RemoteViews(context.packageName, R.layout.widget_practices).apply {
                 setTextViewText(R.id.widget_practices_title, state.title)
-                setViewVisibility(R.id.widget_practices_title, if (compact) View.GONE else View.VISIBLE)
+                setViewVisibility(R.id.widget_practices_header, if (compact) View.GONE else View.VISIBLE)
+                setViewVisibility(R.id.widget_practices_compact_brand, if (compact) View.VISIBLE else View.GONE)
                 val density = context.resources.displayMetrics.density
                 val x = ((if (compact) 6 else 12) * density).toInt()
                 val top = ((if (compact) 3 else 14) * density).toInt()

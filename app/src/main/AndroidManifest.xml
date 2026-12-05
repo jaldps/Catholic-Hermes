@@ -120,6 +120,25 @@
                 android:resource="@xml/widget_practices_info" />
         </receiver>
         <receiver
+            android:name=".widget.ClockWidget"
+            android:exported="true"
+            android:label="@string/widget_clock_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_clock_info" />
+        </receiver>
+        <activity
+            android:name=".widget.ClockWidgetSetupActivity"
+            android:exported="true"
+            android:label="@string/widget_clock_setup_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+        <receiver
             android:name=".widget.WidgetRefreshReceiver"
             android:exported="false" />
     </application>

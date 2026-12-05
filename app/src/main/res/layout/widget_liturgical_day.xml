@@ -47,12 +47,22 @@
 
             <ImageView
                 android:id="@+id/widget_brand"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
                 android:layout_marginStart="8dp"
                 android:importantForAccessibility="no"
                 android:scaleType="fitCenter"
                 android:src="@drawable/widget_brand_symbol" />
+
+            <ImageView
+                android:id="@+id/widget_compact_brand"
+                android:layout_width="16dp"
+                android:layout_height="16dp"
+                android:layout_marginStart="4dp"
+                android:importantForAccessibility="no"
+                android:scaleType="fitCenter"
+                android:src="@drawable/widget_brand_symbol"
+                android:visibility="gone" />
         </LinearLayout>
 
         <TextView

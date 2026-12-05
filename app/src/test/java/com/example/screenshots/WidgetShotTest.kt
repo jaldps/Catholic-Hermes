@@ -9,6 +9,8 @@ import android.graphics.Color
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.TextClock
+import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
 import com.example.R
 import com.example.data.liturgy.CalendarDate
@@ -21,6 +23,9 @@ import com.example.data.repository.ReadingPlan
 import com.example.data.repository.ReadingPlanDay
 import com.example.ui.screens.DailyRule
 import com.example.ui.screens.HabitsToday
+import com.example.widget.ClockCity
+import com.example.widget.ClockConditions
+import com.example.widget.ClockWidget
 import com.example.widget.LiturgicalDayWidget
 import com.example.widget.MyPathWidget
 import com.example.widget.PracticesWidget
@@ -34,9 +39,11 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import java.time.LocalDate
+import java.util.Locale
 
 /**
- * The three home-screen widgets in Catholic1, inflated from their RemoteViews into launcher-sized frames (4×2 ≈ 320×160 dp,
+ * The home-screen widgets in Catholic1, inflated from their RemoteViews into launcher-sized frames (4×2 ≈ 320×160 dp,
  * 2×2 ≈ 160×160 dp) over a plain wallpaper, by day and by night. PNGs go to app/build/screenshots/widgets.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -141,6 +148,53 @@ class WidgetShotTest {
         assertEquals(com.example.ui.AppDestination.HABITS_VIRTUES, com.example.ui.AppDestination.valueOf("HABITS_VIRTUES"))
     }
 
+    @Test fun clock() {
+        val sunday = LocalDate.of(2026, 12, 6)
+        val city = ClockCity("Madrid", "España", 40.42, -3.70)
+        val weather = ClockConditions(19.0, 2, 0)
+        for (night in listOf(false, true)) for (language in AppLanguage.entries) {
+            val base = context(night)
+            val locale = when (language) {
+                AppLanguage.ES -> Locale.forLanguageTag("es-ES")
+                AppLanguage.EN -> Locale.US
+                AppLanguage.PT -> Locale.forLanguageTag("pt-BR")
+            }
+            val context = base.createConfigurationContext(Configuration(base.resources.configuration).apply {
+                setLocale(locale)
+            })
+            val largeText = context.createConfigurationContext(Configuration(context.resources.configuration).apply {
+                fontScale = 1.3f
+            })
+            fun clock(viewContext: Context, date: LocalDate, setWeather: Boolean, time: String): View {
+                val view = ClockWidget.views(
+                    viewContext, 1, language, date, 4, city.takeIf { setWeather }, weather.takeIf { setWeather }
+                ).apply(viewContext, FrameLayout(viewContext))
+                view.findViewById<TextClock>(R.id.widget_clock_time).text = time
+                assertEquals(if (date == sunday) View.VISIBLE else View.GONE,
+                    view.findViewById<View>(R.id.widget_clock_mass).visibility)
+                return view
+            }
+            val size = 320 to 144
+            val full = clock(context, sunday, true, "10:08")
+            val minimum = clock(largeText, sunday, true, "10:08 AM")
+            val noCity = clock(largeText, sunday.plusDays(1), false, "20:38")
+            if (!night) savePickerPreview(context, full, size.first, size.second, "clock", language)
+            val image = board(context, night, 360, listOf(listOf(full to size),
+                listOf(minimum to (230 to 110)), listOf(noCity to (230 to 110))))
+            for (view in listOf(minimum, noCity)) {
+                for (id in listOf(R.id.widget_clock_time, R.id.widget_clock_habits, R.id.widget_clock_weather)) {
+                    val label = view.findViewById<TextView>(id)
+                    assertTrue("${label.text} fits at 230×110 dp, 130% font", label.height >= label.layout.height)
+                    assertEquals(0, label.layout.getEllipsisCount(0))
+                    val lineLeft = label.layout.getLineLeft(0)
+                    val lineRight = label.layout.getLineRight(0)
+                    assertTrue("${label.text} fits horizontally", lineLeft >= -1f && lineRight <= label.width + 1f)
+                }
+            }
+            save(image, "clock_${if (night) "dark" else "light"}_${language.code}")
+        }
+    }
+
     @Test fun minimumHeightsAtLargeFont() {
         for (night in listOf(false, true)) {
             val base = context(night)
@@ -160,6 +214,8 @@ class WidgetShotTest {
                 assertTrue("${text.text} must fit at its minimum height", text.height >= text.layout.height)
                 if (widget !== day) assertEquals("${text.text} must fit at its minimum width", 0, text.layout.getEllipsisCount(0))
             }
+            assertEquals(View.VISIBLE, day.findViewById<View>(R.id.widget_compact_brand).visibility)
+            assertEquals(View.VISIBLE, path.findViewById<View>(R.id.widget_compact_brand).visibility)
             val ring = practices.findViewById<View>(R.id.widget_ring_track)
             val count = practices.findViewById<View>(R.id.widget_practices_count)
             val total = practices.findViewById<View>(R.id.widget_practices_total)
