@@ -2,6 +2,15 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.19
+
+[Descargar Catholic1 2.5.19](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.19/Catholic1-2.5.19.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **Reloj y hábitos:** nuevo widget con la hora, el clima opcional de la ciudad elegida y el contador de hábitos. Los domingos, «Misa hoy» abre las lecturas de la Misa.
+- Fondo translúcido para leer la hora sobre fondos claros, con opción de fondo transparente en los ajustes del reloj.
+- **Día litúrgico, Mi camino y Mis prácticas:** tarjetas translúcidas, esquinas menos redondas y el logo pequeño. Mi camino muestra el progreso de hábitos y Día litúrgico conserva los números de la referencia en el tamaño compacto.
+- El contenido de los widgets sigue el idioma de la app en español, inglés y portugués.
+
 ## Catholic1 2.5.18
 
 [Descargar Catholic1 2.5.18](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.18/Catholic1-2.5.18.apk). También se instala desde Explorar → Ajustes → Actualizaciones.

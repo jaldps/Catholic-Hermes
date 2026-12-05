@@ -9,4 +9,36 @@
     <!-- Picker preview and first frame only; the provider writes the live values in the app's language. -->
     <string name="widget_practices_preview_total">de 12</string>
     <string name="widget_practices_preview_cheer">Comece com uma prática</string>
+    <string name="widget_clock_label">Relógio e hábitos</string>
+    <string name="widget_clock_description">Relógio transparente com previsão local, hábitos de hoje e Missa de domingo</string>
+    <string name="widget_clock_weather_setup">Configurar clima</string>
+    <string name="widget_clock_weather_unavailable">Clima indisponível</string>
+    <string name="widget_clock_weather_unavailable_desc">Clima indisponível em %1$s. Toque para trocar a cidade.</string>
+    <string name="widget_clock_weather_desc">%1$s: %2$s, %3$d %4$s. Toque para trocar a cidade.</string>
+    <string name="widget_clock_temperature">%1$s  %2$d%3$s</string>
+    <string name="widget_clock_habits_initial">Hábitos</string>
+    <string name="widget_clock_habits">Hábitos %1$d/%2$d</string>
+    <string name="widget_clock_habits_desc">Hábitos de hoje: %1$d de %2$d concluídos</string>
+    <string name="widget_clock_mass">Missa hoje</string>
+    <string name="widget_clock_clear">Céu limpo</string>
+    <string name="widget_clock_partly_cloudy">Parcialmente nublado</string>
+    <string name="widget_clock_cloudy">Nublado</string>
+    <string name="widget_clock_fog">Neblina</string>
+    <string name="widget_clock_rain">Chuva</string>
+    <string name="widget_clock_snow">Neve</string>
+    <string name="widget_clock_storm">Trovoadas</string>
+    <string name="widget_clock_conditions">Temperatura atual</string>
+    <string name="widget_clock_setup_title">Configurações do relógio</string>
+    <string name="widget_clock_setup_help">Escolha uma cidade para ver a temperatura no relógio. Adicionar o clima é opcional.</string>
+    <string name="widget_clock_current_city">Cidade atual: %1$s</string>
+    <string name="widget_clock_city_query">Nome da cidade</string>
+    <string name="widget_clock_search">Buscar cidade</string>
+    <string name="widget_clock_searching">Buscando…</string>
+    <string name="widget_clock_search_error">Não foi possível buscar a cidade. Confira a conexão e tente novamente.</string>
+    <string name="widget_clock_no_cities">Nenhuma cidade encontrada. Tente outro nome.</string>
+    <string name="widget_clock_skip_weather">Continuar sem clima</string>
+    <string name="widget_clock_remove_weather">Remover o clima</string>
+    <string name="widget_clock_attribution">Dados meteorológicos do Open-Meteo</string>
+    <string name="widget_clock_transparent">Fundo transparente</string>
+    <string name="widget_clock_save_background">Salvar fundo</string>
 </resources>
