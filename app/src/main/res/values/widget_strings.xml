@@ -13,7 +13,7 @@
     <string name="widget_clock_label">Clock and habits</string>
     <string name="widget_clock_description">Transparent clock with local weather, today\'s habits and Sunday Mass</string>
     <string name="widget_clock_weather_setup">Set weather</string>
-    <string name="widget_clock_weather_unavailable">Weather unavailable</string>
+    <string name="widget_clock_weather_unavailable">No weather data</string>
     <string name="widget_clock_weather_unavailable_desc">Weather unavailable for %1$s. Tap to change city.</string>
     <string name="widget_clock_weather_desc">%1$s: %2$s, %3$d %4$s. Tap to change city.</string>
     <string name="widget_clock_temperature">%1$s  %2$d%3$s</string>
@@ -42,4 +42,9 @@
     <string name="widget_clock_attribution">Weather data by Open-Meteo</string>
     <string name="widget_clock_transparent">Transparent background</string>
     <string name="widget_clock_save_background">Save background</string>
+    <string name="widget_clock_use_location">Use my location</string>
+    <string name="widget_clock_locating">Finding your city…</string>
+    <string name="widget_clock_location_confirm">Select this city to confirm.</string>
+    <string name="widget_clock_location_unavailable">Couldn’t detect your city. You can search by name.</string>
+    <string name="widget_clock_location_denied">Location permission was denied. You can search for your city by name.</string>
 </resources>

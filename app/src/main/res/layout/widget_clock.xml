@@ -17,24 +17,49 @@
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <TextClock
-            android:id="@+id/widget_clock_time"
+        <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:autoSizeMaxTextSize="54sp"
-            android:autoSizeMinTextSize="16sp"
-            android:autoSizeStepGranularity="1sp"
-            android:autoSizeTextType="uniform"
-            android:fontFamily="sans-serif-medium"
-            android:gravity="center_vertical|start"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:shadowColor="#FF091421"
-            android:shadowDy="1"
-            android:shadowRadius="4"
-            android:textColor="#FFFAF3E7"
-            android:textSize="32sp" />
+            android:orientation="vertical">
+
+            <TextClock
+                android:id="@+id/widget_clock_time"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:autoSizeMaxTextSize="54sp"
+                android:autoSizeMinTextSize="16sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center_vertical|start"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:shadowColor="#FF091421"
+                android:shadowDy="1"
+                android:shadowRadius="4"
+                android:textColor="#FFFAF3E7"
+                android:textSize="32sp" />
+
+            <TextView
+                android:id="@+id/widget_clock_date"
+                android:layout_width="match_parent"
+                android:layout_height="18dp"
+                android:autoSizeMaxTextSize="13sp"
+                android:autoSizeMinTextSize="9sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center_vertical|start"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:shadowColor="#FF091421"
+                android:shadowRadius="3"
+                android:textColor="#FFFAF3E7"
+                android:textSize="11sp" />
+        </LinearLayout>
 
         <LinearLayout
             android:id="@+id/widget_clock_sunday_action"
@@ -101,30 +126,58 @@
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="44dp"
+        android:layout_height="48dp"
         android:layout_marginTop="4dp"
         android:background="@drawable/widget_clock_controls"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/widget_clock_weather"
+        <LinearLayout
+            android:id="@+id/widget_clock_weather_action"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
-            android:autoSizeMaxTextSize="15sp"
-            android:autoSizeMinTextSize="9sp"
-            android:autoSizeStepGranularity="1sp"
-            android:autoSizeTextType="uniform"
-            android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
-            android:gravity="center"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:paddingHorizontal="4dp"
-            android:text="@string/widget_clock_weather_setup"
-            android:textColor="@color/widget_ink"
-            android:textSize="13sp" />
+            android:orientation="vertical"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp">
+
+            <TextView
+                android:id="@+id/widget_clock_weather"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:autoSizeMaxTextSize="15sp"
+                android:autoSizeMinTextSize="9sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:importantForAccessibility="no"
+                android:text="@string/widget_clock_weather_setup"
+                android:textColor="@color/widget_ink"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/widget_clock_city"
+                android:layout_width="match_parent"
+                android:layout_height="20dp"
+                android:autoSizeMaxTextSize="12sp"
+                android:autoSizeMinTextSize="9sp"
+                android:autoSizeStepGranularity="1sp"
+                android:autoSizeTextType="uniform"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="top|center_horizontal"
+                android:importantForAccessibility="no"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="@color/widget_ink_secondary"
+                android:textSize="10sp"
+                android:visibility="gone" />
+        </LinearLayout>
 
         <FrameLayout
             android:layout_width="1dp"

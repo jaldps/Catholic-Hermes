@@ -41,4 +41,9 @@
     <string name="widget_clock_attribution">Datos de clima de Open-Meteo</string>
     <string name="widget_clock_transparent">Fondo transparente</string>
     <string name="widget_clock_save_background">Guardar fondo</string>
+    <string name="widget_clock_use_location">Usar mi ubicación</string>
+    <string name="widget_clock_locating">Detectando tu ciudad…</string>
+    <string name="widget_clock_location_confirm">Toca la ciudad para confirmarla.</string>
+    <string name="widget_clock_location_unavailable">No se pudo detectar tu ciudad. Puedes buscarla por nombre.</string>
+    <string name="widget_clock_location_denied">El permiso de ubicación está desactivado. Puedes buscar tu ciudad por nombre.</string>
 </resources>

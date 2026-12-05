@@ -1,12 +1,16 @@
 package com.example.widget
 
+import android.Manifest
 import android.appwidget.AppWidgetManager
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
+import android.location.Geocoder
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Arrangement
@@ -34,11 +38,13 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.R
+import com.example.data.location.DeviceLocationProvider
 import com.example.data.models.AppLanguage
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppPrimaryButton
 import com.example.ui.design.AppSearchField
+import com.example.ui.design.AppSecondaryButton
 import com.example.ui.design.AppTextButton
 import com.example.ui.design.AppToggleRow
 import com.example.ui.theme.DesignLanguage
@@ -91,8 +97,29 @@ class ClockWidgetSetupActivity : ComponentActivity() {
         var results by remember { mutableStateOf<List<ClockCity>>(emptyList()) }
         var message by remember { mutableStateOf<Int?>(null) }
         var searching by remember { mutableStateOf(false) }
+        var locating by remember { mutableStateOf(false) }
         val focus = LocalFocusManager.current
         val scope = rememberCoroutineScope()
+        val locationProvider = remember { DeviceLocationProvider(this@ClockWidgetSetupActivity) }
+
+        fun locateCity() {
+            val queryBeforeLookup = query
+            locating = true
+            scope.launch {
+                val detected = detectClockCity(this@ClockWidgetSetupActivity, language)
+                if (query == queryBeforeLookup) {
+                    results = listOfNotNull(detected)
+                    message = if (detected == null) R.string.widget_clock_location_unavailable
+                        else R.string.widget_clock_location_confirm
+                }
+                locating = false
+            }
+        }
+
+        val requestLocation = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) locateCity()
+            else message = R.string.widget_clock_location_denied
+        }
 
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState())) {
@@ -120,7 +147,7 @@ class ClockWidgetSetupActivity : ComponentActivity() {
                     )
                     AppPrimaryButton(
                         strings.getString(if (searching) R.string.widget_clock_searching else R.string.widget_clock_search),
-                        enabled = query.trim().length >= 2 && !searching,
+                        enabled = query.trim().length >= 2 && !searching && !locating,
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
                             focus.clearFocus()
@@ -139,6 +166,21 @@ class ClockWidgetSetupActivity : ComponentActivity() {
                                     }
                                 }
                                 searching = false
+                            }
+                        }
+                    )
+                    AppSecondaryButton(
+                        strings.getString(if (locating) R.string.widget_clock_locating else R.string.widget_clock_use_location),
+                        enabled = !searching && !locating,
+                        modifier = Modifier.fillMaxWidth(),
+                        onClick = {
+                            focus.clearFocus()
+                            results = emptyList()
+                            message = null
+                            when {
+                                !Geocoder.isPresent() -> message = R.string.widget_clock_location_unavailable
+                                locationProvider.hasApproximatePermission() -> locateCity()
+                                else -> requestLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
                             }
                         }
                     )

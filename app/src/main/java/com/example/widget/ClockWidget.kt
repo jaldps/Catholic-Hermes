@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
+import android.text.format.DateFormat
 import android.view.View
 import android.widget.RemoteViews
 import com.example.R
@@ -17,6 +18,8 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import java.time.DayOfWeek
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.util.Locale
 import kotlin.math.roundToInt
 
@@ -78,6 +81,11 @@ class ClockWidget : AppWidgetProvider() {
             transparent: Boolean = false
         ): RemoteViews {
             val strings = context.clockWidgetLanguage(language)
+            val locale = strings.resources.configuration.locales[0]
+            val datePattern = DateFormat.getBestDateTimePattern(locale, "EEEMMMd")
+            val dateLabel = date.format(DateTimeFormatter.ofPattern(datePattern, locale))
+                .replaceFirstChar { it.titlecase(locale) }
+            val spokenDate = date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(locale))
             val total = DailyRule.habits.size
             val sunday = date.dayOfWeek == DayOfWeek.SUNDAY
             val (weatherLabel, weatherDescription) = when {
@@ -103,9 +111,13 @@ class ClockWidget : AppWidgetProvider() {
             return RemoteViews(context.packageName, R.layout.widget_clock).apply {
                 setInt(R.id.widget_clock_root, "setBackgroundResource",
                     if (transparent) android.R.color.transparent else R.drawable.widget_clock_veil)
+                setTextViewText(R.id.widget_clock_date, dateLabel)
+                setContentDescription(R.id.widget_clock_date, spokenDate)
                 setTextViewText(R.id.widget_clock_weather, weatherLabel)
-                setContentDescription(R.id.widget_clock_weather, weatherDescription)
-                setOnClickPendingIntent(R.id.widget_clock_weather, PendingIntent.getActivity(
+                setTextViewText(R.id.widget_clock_city, city?.name)
+                setViewVisibility(R.id.widget_clock_city, if (city == null) View.GONE else View.VISIBLE)
+                setContentDescription(R.id.widget_clock_weather_action, weatherDescription)
+                setOnClickPendingIntent(R.id.widget_clock_weather_action, PendingIntent.getActivity(
                     context, id, setup, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
                 ))
                 setTextViewText(R.id.widget_clock_habits, strings.getString(R.string.widget_clock_habits, done, total))

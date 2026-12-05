@@ -42,6 +42,8 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import java.time.LocalDate
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.util.Locale
 
 /**
@@ -161,6 +163,7 @@ class WidgetShotTest {
     @Test fun clock() {
         val sunday = LocalDate.of(2026, 12, 6)
         val city = ClockCity("Madrid", "España", 40.42, -3.70)
+        val longCity = ClockCity("São José dos Campos", "São Paulo, Brasil", -23.19, -45.88)
         val weather = ClockConditions(19.0, 2, 0)
         for (night in listOf(false, true)) for (language in AppLanguage.entries) {
             val base = context(night)
@@ -175,10 +178,31 @@ class WidgetShotTest {
             val largeText = context.createConfigurationContext(Configuration(context.resources.configuration).apply {
                 fontScale = 1.3f
             })
-            fun clock(viewContext: Context, date: LocalDate, setWeather: Boolean, time: String, transparent: Boolean = false): View {
+            fun clock(
+                viewContext: Context,
+                date: LocalDate,
+                time: String,
+                selectedCity: ClockCity? = null,
+                conditions: ClockConditions? = null,
+                transparent: Boolean = false
+            ): View {
                 val view = ClockWidget.views(
-                    viewContext, 1, language, date, 4, city.takeIf { setWeather }, weather.takeIf { setWeather }, transparent = transparent
+                    viewContext, 1, language, date, 4, selectedCity, conditions, transparent
                 ).apply(viewContext, FrameLayout(viewContext))
+                val dateView = view.findViewById<TextView>(R.id.widget_clock_date)
+                val languageLocale = Locale.forLanguageTag(language.code)
+                assertEquals(date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL).withLocale(languageLocale)),
+                    dateView.contentDescription.toString())
+                assertTrue(dateView.text.toString().contains(date.dayOfMonth.toString()))
+                val cityView = view.findViewById<TextView>(R.id.widget_clock_city)
+                if (selectedCity == null) {
+                    assertEquals(View.GONE, cityView.visibility)
+                } else {
+                    assertEquals(View.VISIBLE, cityView.visibility)
+                    assertEquals(selectedCity.name, cityView.text.toString())
+                    assertTrue(view.findViewById<View>(R.id.widget_clock_weather_action)
+                        .contentDescription.toString().contains(selectedCity.name))
+                }
                 view.findViewById<TextClock>(R.id.widget_clock_time).text = time
                 assertEquals(if (date == sunday) View.VISIBLE else View.GONE,
                     view.findViewById<View>(R.id.widget_clock_mass).visibility)
@@ -195,19 +219,25 @@ class WidgetShotTest {
             val englishHost = base.createConfigurationContext(Configuration(base.resources.configuration).apply {
                 setLocale(Locale.US)
             })
-            clock(englishHost, sunday, false, "10:08")
+            clock(englishHost, sunday, "10:08")
             val size = 320 to 144
-            val full = clock(context, sunday, true, "10:08")
-            val minimum = clock(largeText, sunday, true, "10:08 AM")
-            val noCity = clock(largeText, sunday.plusDays(1), false, "20:38", transparent = true)
+            val full = clock(context, sunday, "10:08", city, weather)
+            val minimum = clock(largeText, sunday, "10:08 AM", longCity, weather)
+            val noCity = clock(largeText, sunday.plusDays(1), "20:38", transparent = true)
+            val staleWeather = clock(largeText, sunday.plusDays(3), "18:42", city)
             if (!night) savePickerPreview(context, full, size.first, size.second, "clock", language)
             val image = board(context, night, 360, listOf(listOf(full to size),
-                listOf(minimum to (230 to 110)), listOf(noCity to (230 to 110))))
-            for (view in listOf(minimum, noCity)) {
-                for (id in listOf(R.id.widget_clock_time, R.id.widget_clock_habits, R.id.widget_clock_weather)) {
+                listOf(minimum to (230 to 110)), listOf(noCity to (230 to 110)), listOf(staleWeather to (230 to 110))))
+            for (view in listOf(minimum, noCity, staleWeather)) {
+                assertTrue(view.findViewById<View>(R.id.widget_clock_weather_action).height >=
+                    (48 * largeText.resources.displayMetrics.density).toInt())
+                val cityText = view.findViewById<TextView>(R.id.widget_clock_city)
+                if (cityText.visibility == View.VISIBLE) assertTrue(cityText.height >= cityText.layout.height)
+                for (id in listOf(R.id.widget_clock_time, R.id.widget_clock_date,
+                    R.id.widget_clock_habits, R.id.widget_clock_weather)) {
                     val label = view.findViewById<TextView>(id)
                     assertTrue("${label.text} fits at 230×110 dp, 130% font", label.height >= label.layout.height)
-                    assertEquals(0, label.layout.getEllipsisCount(0))
+                    assertEquals("${label.text} stays whole at 230×110 dp, 130% font", 0, label.layout.getEllipsisCount(0))
                     val lineLeft = label.layout.getLineLeft(0)
                     val lineRight = label.layout.getLineRight(0)
                     assertTrue("${label.text} fits horizontally", lineLeft >= -1f && lineRight <= label.width + 1f)
