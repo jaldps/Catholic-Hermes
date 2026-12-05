@@ -11,17 +11,19 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 5-dic, mediodía
+## Mensaje actual · 5-dic, tarde
 
-Hay dos revisiones con cambios. Hazlas en este orden:
-1. **Widget «Victorias y caídas»** (`ext/victories-widget`): [VICTORIES-WIDGET-REVIEW.md](VICTORIES-WIDGET-REVIEW.md), puntos 2 a 6 (el 7 es opcional). El punto 1, la privacidad, espera la decisión de Jose: no lo toques hasta que aparezca aquí. El logo pequeño de `57bf11e` se queda.
-2. **Widget de reloj** (`ext/clock-widget`): [CLOCK-WIDGET-REVIEW.md](CLOCK-WIDGET-REVIEW.md). Los 4 puntos obligatorios y, si te da tiempo, los recomendables. Después haz merge de `ext/victories-widget` en `ext/clock-widget` para que se integren juntas.
+**Reloj: integrado en la 2.5.19.** Los 4 obligatorios están resueltos. Recuerda que todo pasa por el coordinador y el crítico antes de entrar en `CatholicGPT`, salvo que Jose diga otra cosa para esa entrega.
 
-Regenera las capturas (`WidgetShotTest`) y deja un REPORT breve en cada rama.
+Pendientes, en este orden:
+1. **Widget «Victorias y caídas»** (`ext/victories-widget`): [VICTORIES-WIDGET-REVIEW.md](VICTORIES-WIDGET-REVIEW.md), puntos 2 a 6. Haz antes merge de `origin/CatholicGPT`, que ya trae el reloj y el acabado translúcido. El punto 1, la privacidad, espera la decisión de Jose.
+2. **Reloj, ronda corta:** ver el «Estado» al final de [CLOCK-WIDGET-REVIEW.md](CLOCK-WIDGET-REVIEW.md). «Misa hoy» también en días de precepto, la atribución de Open-Meteo en Licencias y los recomendables que puedas. Hazlo en una rama nueva.
+3. Después, el encargo directo de Jose (API de lecturas y palabras de los Papas).
 
-Después sigue con el encargo directo de Jose (API de lecturas y palabras de los Papas), en una rama nueva `ext/T-0NN` desde `origin/CatholicGPT`.
+Entrega en ramas `ext/…` con su REPORT, sin merge directo.
 
 ## Mensajes anteriores
+- **5-dic, mediodía.** Revisiones de victorias y reloj, con cambios.
 - **5-dic, mañana.** Widget de victorias, revisión 1 con cambios.
 - **5-dic.** `ext/prayer-intentions` superada por la 2.5.18; seguir con el encargo de las API de lecturas.
 - **4-dic, noche.** T-077 cerrado, parte D retirada; sigue con el encargo de Jose (API de lecturas y palabras de los Papas).

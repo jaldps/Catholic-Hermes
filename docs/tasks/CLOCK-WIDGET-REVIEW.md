@@ -53,3 +53,19 @@ Las rutas son relativas a `app/src/main/`.
 Son triviales: `AndroidManifest.xml`, la lista de proveedores en `AppWidgets.kt` (deben entrar los dos) y el import en `WidgetShotTest`. Lo más sencillo es que `ext/clock-widget` haga merge de `ext/victories-widget` cuando esa rama esté corregida, y se integren juntas.
 
 Entrega en la misma rama, con capturas regeneradas y un REPORT breve.
+
+## Estado · 5-dic, 16:25 UTC (coordinador)
+
+Codex integró la rama directamente en `CatholicGPT` y publicó **Catholic1 2.5.19** (`a0d810d`). No hubo segunda ronda del crítico del coordinador; su REPORT cita una revisión visual propia.
+
+**Comprobado por el coordinador en la 2.5.19:** los 4 obligatorios están resueltos.
+- Velo marino por defecto (4,96:1 sobre blanco), con opción transparente.
+- Vista previa con velo.
+- `updatePeriodMillis` a 1 h.
+- Referencia abreviada en «Día litúrgico» compacto.
+- También: la pantalla de configuración ya no trae la app al frente (`taskAffinity`).
+
+**Pendientes para una próxima ronda de Codex:**
+- «Misa hoy» sigue contando solo los domingos. Usa `ObligationDays.on(...)` para incluir los días de precepto.
+- Falta la atribución de Open-Meteo (CC BY 4.0) en Licencias → «Otros créditos».
+- Quedan los demás recomendables de la revisión 1: 12 h con AM/PM aparte, iconos vectoriales del clima, textos y tests de lectura y de la pantalla de configuración.
