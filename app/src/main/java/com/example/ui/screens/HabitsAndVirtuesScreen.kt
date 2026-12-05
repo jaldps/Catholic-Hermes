@@ -100,6 +100,7 @@ import com.example.data.models.SinAvoiderOption
 import com.example.data.reminders.ReminderStore
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.temptation.TemptationStore
+import com.example.data.temptation.TemptationEntry
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppChevron
 import com.example.ui.design.AppChip
@@ -361,7 +362,8 @@ fun HabitsAndVirtuesScreen(
      * «Mi camino» opens the temptation page as a section of its own: back from it leaves to the caller
      * rather than falling through to the habits list.
      */
-    onExitTemptations: (() -> Unit)? = null
+    onExitTemptations: (() -> Unit)? = null,
+    initialTemptationEntry: TemptationEntry = TemptationEntry.OVERVIEW
 ) {
     val insets = AppEdgeToEdge()
     val design = LocalAppDesign.current
@@ -397,7 +399,13 @@ fun HabitsAndVirtuesScreen(
         mutableStateOf(if (initialOpenTemptations) HabitsPage.TEMPTATION else HabitsPage.ROOT)
     }
     // Save routes and catalog keys, never catalog objects or private history.
-    var sheet by rememberSaveable { mutableStateOf<TemptationSheet?>(null) }
+    var sheet by rememberSaveable {
+        mutableStateOf<TemptationSheet?>(if (initialOpenTemptations) when (initialTemptationEntry) {
+            TemptationEntry.OVERVIEW -> null
+            TemptationEntry.VICTORY -> TemptationSheet.VICTORY
+            TemptationEntry.FALL -> TemptationSheet.FALL
+        } else null)
+    }
     var sheetRootKey by rememberSaveable { mutableStateOf<String?>(null) }
     val sheetRoot = catalog.firstOrNull { it.sinKey == sheetRootKey }
     var recording by remember { mutableStateOf(false) }

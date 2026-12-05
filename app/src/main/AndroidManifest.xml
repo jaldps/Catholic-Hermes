@@ -120,6 +120,17 @@
                 android:resource="@xml/widget_practices_info" />
         </receiver>
         <receiver
+            android:name=".widget.TemptationsWidget"
+            android:exported="true"
+            android:label="@string/widget_temptations_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_temptations_info" />
+        </receiver>
+        <receiver
             android:name=".widget.WidgetRefreshReceiver"
             android:exported="false" />
     </application>

@@ -8,6 +8,9 @@
     <color name="widget_ink_secondary">#FF5B6475</color>
     <color name="widget_hairline">#FFE9E4DA</color>
     <color name="widget_accent">#FFDCA83C</color>
+    <color name="widget_victory_tile">#FFF6EBD1</color>
+    <color name="widget_fall_tile">#FFF0F0EF</color>
+    <color name="widget_action_ink">#FF0C2848</color>
     <!-- §5.9: the ring's track is text.secondary at 22 %, visible at 0. -->
     <color name="widget_ring_track">#385B6475</color>
 </resources>

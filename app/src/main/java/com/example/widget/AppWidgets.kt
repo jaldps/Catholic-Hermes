@@ -29,6 +29,7 @@ import com.example.data.notices.PathProgress
 import com.example.data.prefs.UserPreferencesStore
 import com.example.data.reminders.ReminderScheduler
 import com.example.data.reminders.ReminderStore
+import com.example.data.temptation.TemptationStore
 import com.example.ui.screens.DailyRule
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -56,7 +57,9 @@ import java.util.Calendar
 object AppWidgets {
     const val ACTION_MIDNIGHT = "com.example.action.WIDGETS_MIDNIGHT"
 
-    private val providers = listOf(LiturgicalDayWidget::class.java, MyPathWidget::class.java, PracticesWidget::class.java)
+    private val providers = listOf(
+        LiturgicalDayWidget::class.java, MyPathWidget::class.java, PracticesWidget::class.java, TemptationsWidget::class.java
+    )
 
     private fun ids(context: Context, provider: Class<*>): IntArray = runCatching {
         AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, provider))
@@ -126,17 +129,24 @@ object AppWidgets {
 
     /**
      * While the app runs, redraws the widgets when what they show changes: habits kept, novena days, plan progress,
-     * the free-text novena, the language or the transfer rules. Nothing happens when no widget is placed.
+     * the free-text novena, temptation counts, the language or the transfer rules.
+     * Nothing happens when no widget is placed.
      */
     @OptIn(FlowPreview::class)
     fun observe(scope: CoroutineScope, context: Context, dao: SanctaFidesDao, store: UserPreferencesStore): Job {
         val app = context.applicationContext
+        val temptations = TemptationStore(app)
         val signals = combine(
             dao.getAllCompletions().map { it.size to it.maxOfOrNull { c -> c.id } },
             dao.getAllNovenaProgress(),
             dao.novenaDaySnapshot(),
             store.planProgress,
-            combine(store.preferences.map { it.language to it.calendarRules }, ReminderStore(app).novena) { a, b -> a to b }
+            combine(
+                store.preferences.map { it.language to it.calendarRules },
+                ReminderStore(app).novena,
+                temptations.counts,
+                temptations.fellCounts
+            ) { preferences, novena, victories, falls -> listOf(preferences, novena, victories, falls) }
         ) { a, b, c, d, e -> listOf(a, b, c, d, e) }
         return scope.launch(Dispatchers.IO) {
             signals.distinctUntilChanged().drop(1).debounce(1_000).collect { if (hasAny(app)) refreshAll(app) }

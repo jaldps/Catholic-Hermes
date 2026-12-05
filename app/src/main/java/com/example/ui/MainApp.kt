@@ -58,6 +58,7 @@ import com.example.data.bookmarks.ReadingReference
 import com.example.data.models.AppLanguage
 import com.example.data.prefs.UserPreferences
 import com.example.data.prefs.UserPreferencesStore
+import com.example.data.temptation.TemptationEntry
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.components.GuiCustomizerModal
 import com.example.ui.components.FontPickerDialog
@@ -281,9 +282,16 @@ fun MainApp(
     var myPathFromHub by rememberSaveable { mutableStateOf(AppDestination.myPathSectionFor(initialDestination) != null) }
     var myPathEntryId by rememberSaveable { mutableIntStateOf(0) }
     var myPathSectionId by rememberSaveable { mutableIntStateOf(0) }
-    fun enterMyPath(section: MyPathSection, practicesTab: Int = 0, backToHub: Boolean = false) {
+    var myPathTemptationEntry by rememberSaveable { mutableStateOf(TemptationEntry.OVERVIEW) }
+    fun enterMyPath(
+        section: MyPathSection,
+        practicesTab: Int = 0,
+        backToHub: Boolean = false,
+        temptationEntry: TemptationEntry = TemptationEntry.OVERVIEW
+    ) {
         if (current != AppDestination.MY_PATH) screenStateHolder.removeState("${AppDestination.MY_PATH.name}:$myPathEntryId")
         myPathSection = section.name
+        myPathTemptationEntry = temptationEntry
         spiritualLifeInitialTab = practicesTab
         // Deep links, search, notifications and onboarding land on the tab and
         // go back to the hub; Home's own shortcuts keep their old back target.
@@ -394,6 +402,7 @@ fun MainApp(
         clearSearchLinks()
         AppDestination.myPathSectionFor(destination)?.let {
             myPathSection = it.name
+            myPathTemptationEntry = TemptationEntry.OVERVIEW
             myPathFromHub = true
             myPathSectionId++
         }
@@ -852,6 +861,7 @@ fun MainApp(
                                     language = currentLanguage,
                                     onOpenSection = { next ->
                                         myPathSection = next.name
+                                        myPathTemptationEntry = TemptationEntry.OVERVIEW
                                         spiritualLifeInitialTab = 0
                                         myPathFromHub = true
                                         myPathSectionId++
@@ -872,6 +882,7 @@ fun MainApp(
                                     ttsManager = ttsManager,
                                     onOpenPrayer = onOpenPrayer,
                                     initialOpenTemptations = shown == MyPathSection.TEMPTATIONS,
+                                    initialTemptationEntry = myPathTemptationEntry,
                                     onExitTemptations = if (shown == MyPathSection.TEMPTATIONS && myPathFromHub) ({
                                         myPathSection = MyPathSection.HUB.name
                                         myPathSectionId++
@@ -1237,15 +1248,20 @@ fun MainApp(
 
     LaunchedEffect(initialReminderId) {
         val id = initialReminderId ?: return@LaunchedEffect
+        val action = com.example.data.notices.NoticeScheduler.actionOf(id)
+        val temptationEntry = TemptationEntry.fromAction(action)
         when {
             id.startsWith("angelus_") -> onOpenPrayer(SeasonalMarianPrayer.forDate(today).id)
             id == "morning_prayer" -> openMorningPrayers()
             id == "coronilla" -> openRosary(1)
             id == "night_prayer" -> openNightPrayers(2)
             id == "daily_reading" -> { bibleInitialTab = 1; go(AppDestination.BIBLE) }
+            temptationEntry != null -> {
+                enterMyPath(MyPathSection.TEMPTATIONS, backToHub = true, temptationEntry = temptationEntry)
+                go(AppDestination.MY_PATH)
+            }
             // Liturgical notices and widgets: `notice:<source>:<destination>` (T-032).
             id.startsWith(com.example.data.notices.NoticeScheduler.OPEN_PREFIX) -> {
-                val action = com.example.data.notices.NoticeScheduler.actionOf(id)
                 when (val target = AppDestination.entries.firstOrNull { it.name == action } ?: AppDestination.HOME) {
                     AppDestination.HOME -> go(AppDestination.HOME)
                     // A notice's Gospel or reading opens the day's Mass readings.

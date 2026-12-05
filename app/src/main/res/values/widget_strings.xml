@@ -7,6 +7,14 @@
     <string name="widget_my_path_description">Today\'s habits and the novena or reading plan in progress</string>
     <string name="widget_practices_label">My practices</string>
     <string name="widget_practices_description">Today\'s count of the rule\'s practices, with a word of encouragement</string>
+    <string name="widget_temptations_label">Victories and falls</string>
+    <string name="widget_temptations_description">See today’s totals and open the forms to record a victory or a fall.</string>
+    <string name="widget_temptations_today">Today</string>
+    <string name="widget_temptations_victories">Victories</string>
+    <string name="widget_temptations_falls">Falls</string>
+    <string name="widget_temptations_overview">Open the victories and falls tracker</string>
+    <string name="widget_temptations_record_victory">Record a victory. Today: %1$s.</string>
+    <string name="widget_temptations_record_fall">Record a fall. Today: %1$s.</string>
     <!-- Picker preview and first frame only; the provider writes the live values in the app's language. -->
     <string name="widget_practices_preview_total">of 12</string>
     <string name="widget_practices_preview_cheer">Begin with one practice</string>

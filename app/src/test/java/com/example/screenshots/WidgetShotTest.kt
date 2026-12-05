@@ -9,6 +9,7 @@ import android.graphics.Color
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
 import com.example.R
 import com.example.data.liturgy.CalendarDate
@@ -24,6 +25,7 @@ import com.example.ui.screens.HabitsToday
 import com.example.widget.LiturgicalDayWidget
 import com.example.widget.MyPathWidget
 import com.example.widget.PracticesWidget
+import com.example.widget.TemptationsWidget
 import com.example.widget.WidgetContent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -165,6 +167,31 @@ class WidgetShotTest {
             val total = practices.findViewById<View>(R.id.widget_practices_total)
             assertTrue("Both labels must fit inside the ring", count.height + total.height < ring.height)
             save(bitmap, "minimum_130_${if (night) "dark" else "light"}")
+        }
+    }
+
+    @Test fun temptations() {
+        for (night in listOf(false, true)) for (language in AppLanguage.entries) {
+            val context = context(night)
+            val sample = TemptationsWidget.views(context, 3, 1, language).apply(context, FrameLayout(context))
+            savePickerPreview(context, sample, 320, 160, if (night) "temptations_night" else "temptations", language)
+
+            val largeText = context.createConfigurationContext(Configuration(context.resources.configuration).apply {
+                fontScale = 1.3f
+            })
+            val compact = TemptationsWidget.views(largeText, 12, 0, language).apply(largeText, FrameLayout(largeText))
+            val bitmap = board(largeText, night, 268, listOf(listOf(compact to (228 to 128))))
+            val target = 48 * largeText.resources.displayMetrics.density
+            for (id in listOf(R.id.widget_temptation_overview, R.id.widget_victory_action, R.id.widget_fall_action)) {
+                assertTrue("Action must be at least 48 dp tall", compact.findViewById<View>(id).height >= target)
+            }
+            for (id in listOf(R.id.widget_temptation_title, R.id.widget_victories_count, R.id.widget_falls_count,
+                R.id.widget_victories_label, R.id.widget_falls_label)) {
+                val label = compact.findViewById<TextView>(id)
+                assertTrue("${label.text} must fit vertically", label.height >= label.layout.height)
+                assertEquals("${label.text} must fit horizontally", 0, label.layout.getEllipsisCount(0))
+            }
+            save(bitmap, "temptations_${if (night) "dark" else "light"}_minimum_130_${language.code}")
         }
     }
 }

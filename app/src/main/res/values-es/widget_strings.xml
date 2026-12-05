@@ -6,6 +6,14 @@
     <string name="widget_my_path_description">Los hábitos de hoy y la novena o el plan de lectura en curso</string>
     <string name="widget_practices_label">Mis prácticas</string>
     <string name="widget_practices_description">Cuántas prácticas de la regla llevas hoy, con una palabra de ánimo</string>
+    <string name="widget_temptations_label">Victorias y caídas</string>
+    <string name="widget_temptations_description">Consulta los totales de hoy y abre el formulario para registrar una victoria o una caída.</string>
+    <string name="widget_temptations_today">Hoy</string>
+    <string name="widget_temptations_victories">Victorias</string>
+    <string name="widget_temptations_falls">Caídas</string>
+    <string name="widget_temptations_overview">Abrir seguimiento de victorias y caídas</string>
+    <string name="widget_temptations_record_victory">Registrar una victoria. Hoy: %1$s.</string>
+    <string name="widget_temptations_record_fall">Registrar una caída. Hoy: %1$s.</string>
     <!-- Picker preview and first frame only; the provider writes the live values in the app's language. -->
     <string name="widget_practices_preview_total">de 12</string>
     <string name="widget_practices_preview_cheer">Empieza con una práctica</string>
