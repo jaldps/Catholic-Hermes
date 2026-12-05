@@ -11,6 +11,8 @@ Desde la 1.8.22, cada versión se publica también en **Releases** (columna dere
 - **Día litúrgico, Mi camino y Mis prácticas:** tarjetas translúcidas, esquinas menos redondas y el logo pequeño. Mi camino muestra el progreso de hábitos y Día litúrgico conserva los números de la referencia en el tamaño compacto.
 - El contenido de los widgets sigue el idioma de la app en español, inglés y portugués.
 
+- SHA-256 `cba09b6949c141697afcecfe494de610fe45748dd9a6f691adac618c72496d5c`, 157564479 bytes.
+
 ## Catholic1 2.5.18
 
 [Descargar Catholic1 2.5.18](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.18/Catholic1-2.5.18.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
