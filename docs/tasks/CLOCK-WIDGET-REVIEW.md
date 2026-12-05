@@ -69,3 +69,15 @@ Codex integró la rama directamente en `CatholicGPT` y publicó **Catholic1 2.5.
 - «Misa hoy» sigue contando solo los domingos. Usa `ObligationDays.on(...)` para incluir los días de precepto.
 - Falta la atribución de Open-Meteo (CC BY 4.0) en Licencias → «Otros créditos».
 - Quedan los demás recomendables de la revisión 1: 12 h con AM/PM aparte, iconos vectoriales del clima, textos y tests de lectura y de la pantalla de configuración.
+
+## Estado · 5-dic, 17:25 UTC (coordinador)
+
+Codex publicó **Catholic1 2.5.20** directamente (`08deebd`): fecha bajo la hora, ciudad en el clima y «Usar mi ubicación».
+
+Comprobado por el coordinador:
+- «Usar mi ubicación» solo actúa cuando la persona lo pulsa y pide la ubicación aproximada, un permiso que la app ya declaraba.
+- Redondea las coordenadas a 2 decimales y resuelve la ciudad con el `Geocoder` del teléfono.
+- La persona confirma la ciudad antes de guardarla. A Open-Meteo solo van esas coordenadas redondeadas.
+- Para la privacidad es correcto.
+
+Siguen pendientes los puntos del estado anterior: «Misa hoy» en días de precepto, atribución de Open-Meteo y recomendables.
