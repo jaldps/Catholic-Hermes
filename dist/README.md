@@ -2,6 +2,14 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.18
+
+[Descargar Catholic1 2.5.18](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.18/Catholic1-2.5.18.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- En Orar → Intenciones, los botones sueltos pasan a un desplegable «Intención», igual que en Novenas, con su icono para cada tema.
+- Nueva intención «Casos imposibles/difíciles»: el Acordaos, San Judas Tadeo, Santa Rita y San Expedito.
+- SHA-256 `a3ac8bbea0c1e9a912c30d03aff89d3f1fcc30de00d23fb61a22cf4ab4b412b4`, 157353885 bytes.
+
 ## Catholic1 2.5.17
 
 [Descargar Catholic1 2.5.17](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.17/Catholic1-2.5.17.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
