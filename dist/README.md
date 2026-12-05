@@ -2,6 +2,14 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.21
+
+[Descargar Catholic1 2.5.21](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.21/Catholic1-2.5.21.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **Reloj más grande:** ocupa 4×3 celdas al colocarlo. La fila «Ahora» muestra la oración del momento (ritual de la mañana, Ángelus o Regina Caeli, Coronilla o ritual nocturno) y al tocarla la abre. En el tamaño pequeño esa fila se oculta.
+- **Caritas en los hábitos:** el reloj, «Mis prácticas» y «Mi camino» muestran una carita según el avance del día, de 😔 al 0 % a 🥳 al 100 %.
+- SHA-256 `f527418d7e6ea0e748e12e60a3eaeff753ccf4895dd693d50e7f13b4bd33c4f1`, 157671483 bytes.
+
 ## Catholic1 2.5.20
 
 [Descargar Catholic1 2.5.20](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.20/Catholic1-2.5.20.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
