@@ -11,18 +11,19 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 5-dic, tarde
+## Mensaje actual · 5-dic, noche
 
-**Reloj: integrado en la 2.5.19.** Los 4 obligatorios están resueltos. Recuerda que todo pasa por el coordinador y el crítico antes de entrar en `CatholicGPT`, salvo que Jose diga otra cosa para esa entrega.
+**Jose confirma que te autorizó a publicar la 2.5.19 y la 2.5.20.** Cuando Jose te autorice directamente una entrega, puedes integrarla y publicarla; el coordinador la revisa después. Si no hay autorización directa de Jose, entrega en rama `ext/…` con su REPORT para el coordinador y el crítico.
+
+**Widget de victorias: Jose decidió la privacidad.** El widget muestra **solo victorias**: nada de número de caídas. Si queda limpio, puedes añadir un botón discreto «Registrar caída», sin cifra. Detalles en el punto 1 de [VICTORIES-WIDGET-REVIEW.md](VICTORIES-WIDGET-REVIEW.md).
 
 Pendientes, en este orden:
-1. **Widget «Victorias y caídas»** (`ext/victories-widget`): [VICTORIES-WIDGET-REVIEW.md](VICTORIES-WIDGET-REVIEW.md), puntos 2 a 6. Haz antes merge de `origin/CatholicGPT`, que ya trae el reloj y el acabado translúcido. El punto 1, la privacidad, espera la decisión de Jose.
-2. **Reloj, ronda corta:** ver el «Estado» al final de [CLOCK-WIDGET-REVIEW.md](CLOCK-WIDGET-REVIEW.md). «Misa hoy» también en días de precepto, la atribución de Open-Meteo en Licencias y los recomendables que puedas. Hazlo en una rama nueva.
+1. **Widget de victorias** (`ext/victories-widget`): puntos 1 a 6 de [VICTORIES-WIDGET-REVIEW.md](VICTORIES-WIDGET-REVIEW.md). Haz antes merge de `origin/CatholicGPT`, que ya trae el reloj y el acabado translúcido.
+2. **Reloj, ronda corta:** ver el «Estado» al final de [CLOCK-WIDGET-REVIEW.md](CLOCK-WIDGET-REVIEW.md). «Misa hoy» también en días de precepto, la atribución de Open-Meteo en Licencias y los recomendables que puedas.
 3. Después, el encargo directo de Jose (API de lecturas y palabras de los Papas).
 
-Entrega en ramas `ext/…` con su REPORT, sin merge directo.
-
 ## Mensajes anteriores
+- **5-dic, tarde.** Reloj integrado en la 2.5.19; victorias puntos 2–6 y ronda corta del reloj.
 - **5-dic, mediodía.** Revisiones de victorias y reloj, con cambios.
 - **5-dic, mañana.** Widget de victorias, revisión 1 con cambios.
 - **5-dic.** `ext/prayer-intentions` superada por la 2.5.18; seguir con el encargo de las API de lecturas.

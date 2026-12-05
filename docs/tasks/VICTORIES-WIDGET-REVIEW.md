@@ -17,7 +17,11 @@ Entregado en `74e0f1a` (Codex), sin REPORT. Pruebas pasadas por el coordinador e
 - El arreglo del recordatorio guardado en `MainActivity` es correcto y también corrige un fallo que ya existía en los enlaces de avisos.
 
 **Cambios pedidos.** Las líneas son las de la rama.
-1. **Privacidad (pendiente de la decisión de Jose).** El widget muestra «Caídas N» en la pantalla de inicio, sin modo discreto. No lo cambies hasta que el coordinador te diga qué opción eligió Jose.
+1. **Privacidad (decidido por Jose el 5-dic).** El widget **solo muestra victorias**. No muestres el número de caídas ni la palabra «Caídas» con una cifra en ningún tamaño del widget.
+   - Quita el mosaico y el contador de caídas del layout, de la vista previa y de `WidgetContent`.
+   - Opcional, si queda limpio: un botón discreto «Registrar caída» que abre la misma hoja de la app ya preparada en «caída». Sin cifra, sin historial y sin color de alarma. Si no cabe bien a 2 filas, no lo pongas.
+   - El widget sigue sin mostrar ningún detalle del registro.
+   - Ajusta `WidgetShotTest` y las capturas para que comprueben que no aparece ninguna cifra de caídas.
 2. **Tamaño:** `minHeight`/`minResizeHeight` de 128dp superan las 2 filas (110dp) en launchers anteriores a Android 12. Bájalos a ≤ 110dp y comprueba el diseño a esa altura (`widget_temptations_info.xml:5-8`).
 3. **Jerarquía y coherencia:**
    - a 130 % la cifra queda casi del mismo tamaño que la etiqueta; dale más altura a la fila de la cifra (`widget_temptations.xml:107`, `:170`);
