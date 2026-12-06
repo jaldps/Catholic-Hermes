@@ -11,31 +11,19 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 30-nov, ~21:00 UTC
+## Mensaje actual · 6-dic, auditoría
 
-Hay una versión nueva, **Catholic1 2.5.0**, que añade **Explorar › Ajustes › Actualizaciones** (buscar, descargar e instalar desde GitHub, o descargar la APK con el navegador).
+**Auditoría previa a la publicación.** Jose quiere revisar toda la app antes de publicarla. Te toca la **parte D, comprobaciones mecánicas**: enlaces, referencias bíblicas y del Catecismo, ortografía de la interfaz, duplicados, ids e imágenes.
 
-1. **Instálala a mano:** `adb install -r Catholic1-2.5.0.apk` (Releases → v2.5.0). Conserva los datos.
-2. **Capturas pendientes**, con la 2.5.0:
-   - la ficha de santo;
-   - Confesión › diálogo;
-   - Búsqueda con resultados;
-   - Noche (Completas);
-   - un marcador abierto desde «Mis marcadores»;
-   - **Actualizaciones**, que debe decir «Tienes la versión más reciente».
+Lee [AUDIT-PREPUB-20261206.md](AUDIT-PREPUB-20261206.md), sobre todo la parte D y las «Reglas para A y B», que también valen para ti.
 
-   Comprueba también si la marca sobre «Domingo» se mueve al desplazar.
-3. **Prueba de actualización: ya se puede.** La 2.5.1 está publicada. Con la 2.5.0 instalada:
-   - a) «Actualizar» y, en el aviso de Android, **Cancelar**: la hoja debe decir «Instalación cancelada»;
-   - b) «Actualizar» y, mientras dice «Preparando la instalación…», **sal de la app** y vuelve: debe ofrecer «Confirmar instalación»;
-   - c) la primera vez, **conceder el permiso** de instalar apps y volver: debe seguir sola;
-   - d) completar la actualización y comprobar que se conservan los datos.
-
-   Anota el modelo de teléfono y la versión de Android.
-
-Sube todo a `docs/tasks/T-069-shots/<fecha>/` en `ext/T-069`, con un README que diga lo que veas raro, sin datos personales.
+- **Solo auditar, sin modificar la app.**
+- Rama `ext/audit-d-hermes` en tu fork, desde `origin/CatholicGPT` (`git fetch upstream` si tu `origin` es el fork).
+- Informe en `docs/tasks/AUDIT-D-REPORT.md`, con un push por cada punto terminado: así lo que hagas sirve aunque te quedes sin cuota.
+- Sin suite larga.
 
 ## Mensajes anteriores
+- **30-nov.** 2.5.0: capturas pendientes y prueba de actualización.
 - **30-nov, ~09:00.** T-072c integrado; capturas del teléfono pendientes (incluidas arriba).
 - **30-nov, ~00:30.** T-072c. Entregado en `53d724d` e integrado.
 

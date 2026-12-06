@@ -20,6 +20,7 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 - **Solo auditar, sin corregir nada.** Cada hallazgo lleva su evidencia (URL o edición y página).
 - Rama `ext/audit-b-chaty` en tu fork, desde `origin/CatholicGPT`. Informe en `docs/tasks/AUDIT-B-REPORT.md`, con un push por avance.
 - Sin suite larga.
+- **Cierra el informe con «Propuestas de contenido nuevo»:** lo que un católico practicante esperaría encontrar en tu área y no está, con un máximo de 5 «imprescindibles». Ver la regla 8.
 
 ## Mensajes anteriores
 - **6-dic.** Remates de victorias y reloj; entregados en `ext/widgets-polish-chaty` (350aaa6d).

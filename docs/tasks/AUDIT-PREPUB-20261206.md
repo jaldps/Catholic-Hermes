@@ -8,6 +8,7 @@ Jose quiere revisar toda la app antes de publicarla: contenido y su exactitud, c
 |---|---|---|---|
 | **A · Oración y liturgia:** exactitud del contenido | **Codex** | `ext/audit-a-codex` (origin) | `docs/tasks/AUDIT-A-REPORT.md` |
 | **B · Estudio y vida interior:** exactitud y contenido que falta | **Chaty** | `ext/audit-b-chaty` (fork) | `docs/tasks/AUDIT-B-REPORT.md` |
+| **D · Comprobaciones mecánicas:** enlaces, ortografía, referencias, duplicados | **Hermes** | `ext/audit-d-hermes` (fork) | `docs/tasks/AUDIT-D-REPORT.md` |
 | **C · Visual y experiencia:** pantalla por pantalla, desde Inicio, en ES/EN/PT, Día y Noche, al 130 % | Coordinador y críticos Opus | — | informe consolidado para Jose |
 
 ## Reglas para A y B
@@ -32,7 +33,16 @@ Jose quiere revisar toda la app antes de publicarla: contenido y su exactitud, c
    - un resumen con recuentos por gravedad;
    - qué revisaste entero y qué por muestreo;
    - lo que no pudiste verificar.
-8. Un push por avance a tu rama. Sin suite larga: si ejecutas algo, que sean solo los validadores de `docs/tasks/tools/` o tests dirigidos.
+8. **Qué falta, con mirada de experto católico.** Además de auditar lo que hay, cierra tu informe con una sección «Propuestas de contenido nuevo»:
+   - lo que un católico practicante esperaría encontrar en tu área y no está;
+   - para cada propuesta: por qué importa, a quién sirve (principiante, practicante, avanzado), qué fuente libre o autorizada existe y cuánto trabajo supone;
+   - ordénalas por valor y marca como máximo 5 como «imprescindibles antes de publicar».
+
+   Respeta las decisiones ya tomadas por Jose:
+   - nada de Ordinario de la Misa ni Liturgia de las Horas completa;
+   - ningún texto de oración inventado;
+   - textos con derechos solo con «Derechos: titular» verificado.
+9. Un push por avance a tu rama. Sin suite larga: si ejecutas algo, que sean solo los validadores de `docs/tasks/tools/` o tests dirigidos.
 
 ## Parte A · Codex · Oración y liturgia
 
@@ -90,3 +100,31 @@ Jose quiere revisar toda la app antes de publicarla: contenido y su exactitud, c
     - textos que quedaron en un solo idioma.
 
     Haz una lista priorizada, sin rellenar nada.
+
+## Parte D · Hermes · Comprobaciones mecánicas
+
+Trabajo sistemático y sin interpretación doctrinal. Cuando algo parezca doctrinal, anótalo como «para A/B» y sigue. Para cada punto, el informe lleva el recuento total y la lista de fallos.
+
+1. **Enlaces:**
+   - extrae todas las URL de `app/src/main/assets/**/*.json`, salvo `bible*`, `xref` y `piper`, y de `app/src/main/java` (`"https://…"`);
+   - pide cada una (HEAD, o GET si falla) con 2 reintentos;
+   - anota las que den 404, 410, error de DNS o redirijan a una portada genérica.
+
+   Agrupa los resultados por dominio.
+2. **Referencias bíblicas:** en `assets/courses`, `assets/questions`, `assets/plans`, `assets/chaplets` y `assets/saints`, comprueba que cada referencia exista: libro, capítulo y versículo dentro del rango. Usa `assets/bible/bible_es.json` y ten en cuenta la numeración de los Salmos (ver `PsalmNumbering.kt`).
+3. **Referencias del Catecismo:** cada «CIC n» o «CEC n» debe estar entre 1 y 2865.
+4. **Ortografía y erratas** en los textos de interfaz:
+   - `app/src/main/res/values*/strings*.xml`, `widget_strings.xml` y las cadenas `pick("…","…","…")` / `LocalizedText(...)` de `app/src/main/java/com/example/ui/**`;
+   - ES, EN y PT de Brasil;
+   - erratas evidentes, mayúsculas incoherentes, espacios dobles, comillas mezcladas y puntos finales en títulos.
+
+   No toques el texto de las oraciones: solo anótalo.
+5. **Duplicados:** títulos repetidos o casi iguales en `novenas/index.json`, oraciones, coronillas, devociones y santos. Indica el par y si parecen la misma devoción.
+6. **Ids y nombres:** ids con erratas, como `novena-de-alguinaldos`, y títulos con mayúsculas raras, como «Novena Al Niño De Atocha». Solo listarlos; los ids no se cambian.
+7. **Imágenes:**
+   - tamaño en disco por carpeta;
+   - las 20 más pesadas;
+   - imágenes con más de 1600 px de lado;
+   - imágenes sin entrada en su `credits.json`.
+
+Sin suite larga. Solo scripts propios de lectura. No modifiques archivos de la app.

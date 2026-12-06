@@ -18,6 +18,7 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 - **Solo auditar, sin corregir nada.** Cada hallazgo lleva su evidencia (URL o edición y página).
 - Rama `ext/audit-a-codex`, desde `origin/CatholicGPT`. Informe en `docs/tasks/AUDIT-A-REPORT.md`, con un push por avance.
 - Sin suite larga.
+- **Cierra el informe con «Propuestas de contenido nuevo»:** lo que un católico practicante esperaría encontrar en tu área y no está, con un máximo de 5 «imprescindibles». Ver la regla 8.
 
 ## Mensajes anteriores
 - **6-dic.** Widgets integrados en 2.5.22 por Chaty; API de lecturas cerrada; sin encargos.
