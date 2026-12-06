@@ -24,6 +24,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
+    private companion object {
+        const val STATE_PENDING_REMINDER = "pending_reminder"
+    }
 
     private var pendingReminderId by mutableStateOf<String?>(null)
     private var appReady by mutableStateOf(false)
@@ -38,7 +41,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        acceptReminderIntent(intent)
+        // A saved null means the tap was already consumed before the activity was recreated.
+        if (savedInstanceState?.containsKey(STATE_PENDING_REMINDER) == true) {
+            pendingReminderId = savedInstanceState.getString(STATE_PENDING_REMINDER)
+        } else {
+            acceptReminderIntent(intent)
+        }
 
         preferencesStore = UserPreferencesStore(applicationContext)
         repository = CatholicDataRepository(applicationContext, preferencesStore)
@@ -128,6 +136,11 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         acceptReminderIntent(intent)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_PENDING_REMINDER, pendingReminderId)
     }
 
     private fun acceptReminderIntent(intent: Intent?) {

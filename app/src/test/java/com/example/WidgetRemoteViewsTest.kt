@@ -19,9 +19,11 @@ import com.example.data.notices.PathProgress
 import com.example.data.reminders.ReminderScheduler
 import com.example.data.repository.ReadingPlan
 import com.example.data.repository.ReadingPlanDay
+import com.example.data.temptation.TemptationEntry
 import com.example.ui.screens.HabitsToday
 import com.example.widget.LiturgicalDayWidget
 import com.example.widget.MyPathWidget
+import com.example.widget.TemptationsWidget
 import com.example.widget.WidgetContent
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -84,5 +86,24 @@ class WidgetRemoteViewsTest {
         assertEquals("Hábitos de hoje: tudo feito", idle.findViewById<TextView>(R.id.widget_habits).text.toString())
         assertEquals(View.GONE, idle.findViewById<TextView>(R.id.widget_novena).visibility)
         assertEquals(View.VISIBLE, idle.findViewById<TextView>(R.id.widget_path_empty).visibility)
+    }
+
+    @Test fun temptationTotalsAndActionsStaySeparate() {
+        val view = inflate(TemptationsWidget.views(app, 3, AppLanguage.PT))
+        assertEquals("Vitórias", view.findViewById<TextView>(R.id.widget_temptation_title).text.toString())
+        assertEquals("3", view.findViewById<TextView>(R.id.widget_victories_count).text.toString())
+        assertEquals(0, app.resources.getIdentifier("widget_falls_count", "id", app.packageName))
+        for ((id, entry) in listOf(
+            R.id.widget_temptation_overview to TemptationEntry.OVERVIEW,
+            R.id.widget_victory_action to TemptationEntry.VICTORY
+        )) {
+            val action = view.findViewById<View>(id)
+            assertTrue(action.contentDescription.isNotBlank())
+            assertTrue(action.performClick())
+            val launched = shadowOf(app).nextStartedActivity
+            assertEquals(ReminderScheduler.ACTION_OPEN_REMINDER, launched.action)
+            val notice = launched.getStringExtra(ReminderScheduler.EXTRA_ID)
+            assertEquals(entry, TemptationEntry.fromAction(NoticeScheduler.actionOf(notice)))
+        }
     }
 }

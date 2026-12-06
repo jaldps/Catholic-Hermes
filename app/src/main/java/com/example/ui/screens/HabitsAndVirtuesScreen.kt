@@ -100,6 +100,7 @@ import com.example.data.models.SinAvoiderOption
 import com.example.data.reminders.ReminderStore
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.temptation.TemptationStore
+import com.example.data.temptation.TemptationEntry
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppChevron
 import com.example.ui.design.AppChip
@@ -361,7 +362,8 @@ fun HabitsAndVirtuesScreen(
      * «Mi camino» opens the temptation page as a section of its own: back from it leaves to the caller
      * rather than falling through to the habits list.
      */
-    onExitTemptations: (() -> Unit)? = null
+    onExitTemptations: (() -> Unit)? = null,
+    initialTemptationEntry: TemptationEntry = TemptationEntry.OVERVIEW
 ) {
     val insets = AppEdgeToEdge()
     val design = LocalAppDesign.current
@@ -397,7 +399,13 @@ fun HabitsAndVirtuesScreen(
         mutableStateOf(if (initialOpenTemptations) HabitsPage.TEMPTATION else HabitsPage.ROOT)
     }
     // Save routes and catalog keys, never catalog objects or private history.
-    var sheet by rememberSaveable { mutableStateOf<TemptationSheet?>(null) }
+    var sheet by rememberSaveable {
+        mutableStateOf<TemptationSheet?>(if (initialOpenTemptations) when (initialTemptationEntry) {
+            TemptationEntry.OVERVIEW -> null
+            TemptationEntry.VICTORY -> TemptationSheet.VICTORY
+            TemptationEntry.FALL -> TemptationSheet.FALL
+        } else null)
+    }
     var sheetRootKey by rememberSaveable { mutableStateOf<String?>(null) }
     val sheetRoot = catalog.firstOrNull { it.sinKey == sheetRootKey }
     var recording by remember { mutableStateOf(false) }
@@ -458,7 +466,7 @@ fun HabitsAndVirtuesScreen(
                 temptationStore.recordVictory(recordedDate)
                 ttsManager.stop()
                 sheet = null
-                toast = lang.pick3("Victoria registrada. Gracias a Dios.", "Victory recorded. Thanks be to God.", "Vitória registada. Graças a Deus.")
+                toast = lang.pick3("Victoria registrada. Gracias a Dios.", "Victory recorded. Thanks be to God.", "Vitória registrada. Graças a Deus.")
             } finally {
                 recording = false
             }
@@ -1550,7 +1558,7 @@ private fun VictorySheet(
             )
             Spacer(Modifier.height(20.dp))
             AppPrimaryCapsule(
-                label = lang.pick3("Registrar victoria", "Record victory", "Registar vitória"),
+                label = lang.pick3("Registrar victoria", "Record victory", "Registrar vitória"),
                 onClick = { onRecord(choice, note) },
                 tag = "confirm_victory_button"
             )
@@ -1686,7 +1694,7 @@ private fun RootSheet(
             )
             Spacer(Modifier.height(18.dp))
             AppPrimaryCapsule(
-                label = lang.pick3("Registrar victoria", "Record victory", "Registar vitória"),
+                label = lang.pick3("Registrar victoria", "Record victory", "Registrar vitória"),
                 onClick = { onRecord(note) },
                 tag = "confirm_victory_button"
             )

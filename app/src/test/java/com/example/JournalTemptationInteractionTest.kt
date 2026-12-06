@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -33,10 +34,12 @@ import com.example.data.local.JournalEntryEntity
 import com.example.data.local.SanctaFidesDatabase
 import com.example.data.local.SinOvercomeLogEntity
 import com.example.data.models.AppLanguage
+import com.example.data.notices.NoticeScheduler
 import com.example.data.prefs.UserPreferences
 import com.example.data.prefs.UserPreferencesStore
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.temptation.TemptationStore
+import com.example.data.temptation.TemptationEntry
 import com.example.ui.MainApp
 import com.example.ui.screens.SpiritualLifeScreen
 import com.example.ui.screens.DoctrineAndHistoryScreen
@@ -177,6 +180,48 @@ class JournalTemptationInteractionTest {
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.waitForIdle()
         assertEquals(1, exitsToCaller)
+    }
+
+    @Test fun widgetActionsOpenTheExistingFormsAndWaitForConfirmation() {
+        val repo = CatholicDataRepository(context).apply { setLanguage(AppLanguage.ES); repository = this }
+        val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java).allowMainThreadQueries().build().also { database = it }
+        val tts = LiturgicalTtsManager(context).also { narration = it }
+        val store = UserPreferencesStore(context)
+        val log = TemptationStore(context)
+        val date = LocalDate.now()
+        val before = runBlocking { log.totalsFor(date) }
+        val prefs = UserPreferences(AppLanguage.ES, "SANCTUARY", "LITURGICAL_DYNAMIC", "LIGHT", "IDENTITY_DEFAULT", 1f, 1f, "bundled", false, true)
+        val pending = mutableStateOf<String?>(NoticeScheduler.openId("widget_temptations", TemptationEntry.VICTORY.action))
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent {
+            SanctaFidesTheme(reduceMotion = true) {
+                CompositionLocalProvider(LocalInspectionMode provides true) {
+                    MainApp(repo, db.dao(), tts, store, prefs,
+                        initialReminderId = pending.value, onReminderConsumed = { pending.value = null })
+                }
+            }
+        }
+        waitFor("victory_sheet")
+        assertEquals(before, runBlocking { log.totalsFor(date) })
+        assertTrue(runBlocking { db.dao().getAllSinOvercomeLogs().first() }.isEmpty())
+
+        fun open(entry: TemptationEntry) = compose.runOnIdle {
+            pending.value = NoticeScheduler.openId("widget_temptations", entry.action)
+        }
+        open(TemptationEntry.FALL)
+        waitFor("fall_sheet")
+        assertEquals(before, runBlocking { log.totalsFor(date) })
+        tag("record_fall_button").performScrollTo().performClick()
+        compose.waitUntil(10_000) { runBlocking { log.totalsFor(date) }.second == before.second + 1 }
+        compose.waitUntil(10_000) { !exists("fall_sheet") }
+
+        restoration.emulateSavedInstanceStateRestore()
+        tag("fall_sheet").assertDoesNotExist()
+        open(TemptationEntry.OVERVIEW)
+        waitFor("tab_sin_avoider")
+        tag("victory_sheet").assertDoesNotExist()
+        tag("fall_sheet").assertDoesNotExist()
+        assertEquals(before.first to before.second + 1, runBlocking { log.totalsFor(date) })
     }
 
     @Test fun homeSupportRecordsBothKindsAndKeepsHistoryAndPendingConfessionContext() {

@@ -25,10 +25,12 @@ import com.example.data.local.SanctaFidesDatabase
 import com.example.data.models.AppLanguage
 import com.example.data.notices.NoticeProgress
 import com.example.data.notices.NoticeScheduler
+import com.example.data.notices.NoticeStore
 import com.example.data.notices.PathProgress
 import com.example.data.prefs.UserPreferencesStore
 import com.example.data.reminders.ReminderScheduler
 import com.example.data.reminders.ReminderStore
+import com.example.data.temptation.TemptationStore
 import com.example.ui.screens.DailyRule
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -58,7 +60,8 @@ object AppWidgets {
     const val ACTION_CLOCK_PRAYER = "com.example.action.WIDGET_CLOCK_PRAYER"
 
     private val providers = listOf(
-        LiturgicalDayWidget::class.java, MyPathWidget::class.java, PracticesWidget::class.java, ClockWidget::class.java
+        LiturgicalDayWidget::class.java, MyPathWidget::class.java, PracticesWidget::class.java,
+        ClockWidget::class.java, TemptationsWidget::class.java
     )
 
     private fun ids(context: Context, provider: Class<*>): IntArray = runCatching {
@@ -156,25 +159,34 @@ object AppWidgets {
     fun openIntent(context: Context, source: String, destination: String): PendingIntent =
         ReminderScheduler.contentIntent(context, NoticeScheduler.openId(source, destination))
 
-    data class Settings(val language: AppLanguage, val rules: CalendarRules)
+    data class Settings(val language: AppLanguage, val rules: CalendarRules, val obligationDays: Set<String> = emptySet())
 
     suspend fun settings(context: Context): Settings = runCatching {
-        UserPreferencesStore(context.applicationContext).preferences.first().let { Settings(it.language, it.calendarRules) }
+        val prefs = UserPreferencesStore(context.applicationContext).preferences.first()
+        val days = NoticeStore(context.applicationContext).settings.first().obligationDays
+        Settings(prefs.language, prefs.calendarRules, days)
     }.getOrElse { Settings(AppLanguage.fromCode(""), CalendarRules()) }
 
     /**
      * While the app runs, redraws the widgets when what they show changes: habits kept, novena days, plan progress,
-     * the free-text novena, the language or the transfer rules. Nothing happens when no widget is placed.
+     * the free-text novena, temptation counts, the language or the transfer rules.
+     * Nothing happens when no widget is placed.
      */
     @OptIn(FlowPreview::class)
     fun observe(scope: CoroutineScope, context: Context, dao: SanctaFidesDao, store: UserPreferencesStore): Job {
         val app = context.applicationContext
+        val temptations = TemptationStore(app)
         val signals = combine(
             dao.getAllCompletions().map { it.size to it.maxOfOrNull { c -> c.id } },
             dao.getAllNovenaProgress(),
             dao.novenaDaySnapshot(),
             store.planProgress,
-            combine(store.preferences.map { it.language to it.calendarRules }, ReminderStore(app).novena) { a, b -> a to b }
+            combine(
+                store.preferences.map { it.language to it.calendarRules },
+                ReminderStore(app).novena,
+                temptations.counts,
+                NoticeStore(app).settings.map { it.obligationDays }
+            ) { preferences, novena, victories, days -> listOf(preferences, novena, victories, days) }
         ) { a, b, c, d, e -> listOf(a, b, c, d, e) }
         return scope.launch(Dispatchers.IO) {
             signals.distinctUntilChanged().drop(1).debounce(1_000).collect { if (hasAny(app)) refreshAll(app) }

@@ -8,6 +8,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
+import kotlin.math.round
 
 internal data class ClockCity(
     val name: String,
@@ -97,8 +98,8 @@ internal class ClockWeather(context: Context) {
             prefs.edit().putLong("attempt_$id", now).apply()
         }
         val url = "https://api.open-meteo.com/v1/forecast".toHttpUrl().newBuilder()
-            .addQueryParameter("latitude", city.latitude.toString())
-            .addQueryParameter("longitude", city.longitude.toString())
+            .addQueryParameter("latitude", (round(city.latitude * 100) / 100).toString())
+            .addQueryParameter("longitude", (round(city.longitude * 100) / 100).toString())
             .addQueryParameter("current", "temperature_2m,weather_code")
             .addQueryParameter("timeformat", "unixtime")
             .build()

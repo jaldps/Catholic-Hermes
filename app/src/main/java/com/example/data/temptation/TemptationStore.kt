@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 import java.time.LocalDate
@@ -39,17 +40,28 @@ class TemptationStore(
     internal val backupDataStore: DataStore<Preferences> get() = dataStore
     private fun keyFor(dateKey: String) = intPreferencesKey("temptation_count_$dateKey")
     private fun fellKeyFor(dateKey: String) = intPreferencesKey("temptation_fall_count_$dateKey")
+    private val preferences = dataStore.data
+        .catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }
 
     /** All per-date counts: `"yyyy-MM-dd" -> temptations overcome that day`. */
-    val counts: Flow<Map<String, Int>> = dataStore.data
-        .catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }
+    val counts: Flow<Map<String, Int>> = preferences
         .map { prefs -> extractCounts(prefs, VICTORY_PREFIX) }
 
     /** All per-date fall counts: `"yyyy-MM-dd" -> falls that day`. Separate
      * from [counts] — same shape, never summed with victories. */
-    val fellCounts: Flow<Map<String, Int>> = dataStore.data
-        .catch { e -> if (e is IOException) emit(emptyPreferences()) else throw e }
+    val fellCounts: Flow<Map<String, Int>> = preferences
         .map { prefs -> extractCounts(prefs, FALL_PREFIX) }
+
+    /** Only the public-to-widget victory count is selected; the fall counter stays in the app. */
+    internal suspend fun victoriesFor(date: LocalDate): Int =
+        preferences.first()[keyFor(dateKey(date))] ?: 0
+
+    /** Retrieves both counters from one snapshot, without loading any notes or records from Room. */
+    internal suspend fun totalsFor(date: LocalDate): Pair<Int, Int> {
+        val key = dateKey(date)
+        val snapshot = preferences.first()
+        return (snapshot[keyFor(key)] ?: 0) to (snapshot[fellKeyFor(key)] ?: 0)
+    }
 
     /** Records one more temptation overcome on [date] (defaults to today). */
     suspend fun recordVictory(date: LocalDate = LocalDate.now()) {
