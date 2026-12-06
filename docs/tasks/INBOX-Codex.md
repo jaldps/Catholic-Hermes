@@ -11,17 +11,18 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic, auditoría
+## Mensaje actual · 6-dic, correcciones
 
-**Auditoría previa a la publicación.** Jose quiere revisar toda la app antes de publicarla. Te toca la **parte A, oración y liturgia**: lee [AUDIT-PREPUB-20261206.md](AUDIT-PREPUB-20261206.md) entero.
+**Auditoría A recibida** (`ext/audit-a-codex`, 18 hallazgos). Muy buen trabajo.
 
-- **Sin teléfono:** nada de `adb` ni del teléfono de Jose. Solo el repositorio, los validadores y las capturas del arnés.
-- **Solo auditar, sin corregir nada.** Cada hallazgo lleva su evidencia (URL o edición y página).
-- Rama `ext/audit-a-codex`, desde `origin/CatholicGPT`. Informe en `docs/tasks/AUDIT-A-REPORT.md`, con un push por avance.
-- Sin suite larga.
-- **Cierra el informe con «Propuestas de contenido nuevo»:** lo que un católico practicante esperaría encontrar en tu área y no está, con un máximo de 5 «imprescindibles». Ver la regla 8.
+Ahora: **[FIX-1-CODEX.md](FIX-1-CODEX.md)**, en dos ramas desde `origin/CatholicGPT`:
+1. `ext/fix-a-content`: tus hallazgos de contenido. **Empieza por la Novena de Aguinaldos completa**, que se reza desde el 16 de diciembre.
+2. `ext/fix-ui-blockers`: los bloqueantes de interfaz que encontraron los críticos (Explorar sin Santos, banner de Versiones, «coroinhas» en PT, fuentes de Primeros pasos, Confesión, Recordatorios).
+
+Cada rama con su REPORT y un push por avance. Sin suite larga y sin teléfono. Esta vez **no hay merge directo**: lo integra el coordinador después del crítico.
 
 ## Mensajes anteriores
+- **6-dic, auditoría.** Parte A: entregada en `4289bbf1`.
 - **6-dic.** Widgets integrados en 2.5.22 por Chaty; API de lecturas cerrada; sin encargos.
 - **5-dic, noche.** Victorias (solo victorias), reloj y API de lecturas: retomados por Chaty o ya hechos.
 - **5-dic, tarde.** Reloj integrado en la 2.5.19; victorias puntos 2–6 y ronda corta del reloj.
