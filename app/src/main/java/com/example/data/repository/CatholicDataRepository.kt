@@ -704,24 +704,6 @@ class CatholicDataRepository(
     val nearbyParishes: List<NearbyParish> get() = DoctrineAndSpiritualData.nearbyParishes
     val catholicNews: List<CatholicNewsArticle> get() = DoctrineAndSpiritualData.catholicNews
 
-    // Catechism of the Catholic Church (CCC) Full Index & Compendium
-    val catechismParts: List<com.example.data.models.CatechismPart> get() = CatechismData.catechismParts
-    fun findCatechismArticle(num: Int) = CatechismData.findArticleByNumber(num)
-    fun searchCatechismArticles(query: String) = CatechismData.searchArticles(query)
-    /**
-     * Full text of CCC paragraph [number] in [language]; read directly from
-     * [CatechismFullData], falling back to the article content (curated or
-     * synthesized) so a blank localized field still resolves to filled text.
-     * Returns null when no paragraph exists for [number].
-     */
-    fun catechismParagraphText(number: Int, language: AppLanguage): String? {
-        val direct = CatechismFullData.contentByNumber[number]?.get(language)
-        if (!direct.isNullOrBlank()) return direct
-        return findCatechismArticle(number)?.content?.get(language)?.takeIf { it.isNotBlank() }
-    }
-    val compendiumQAEntries: List<CompendiumQA> get() = CatechismCompendiumData.keyCompendiumEntries
-    val compendiumPartTitles: List<com.example.data.models.LocalizedText> get() = CatechismCompendiumData.compendiumPartTitles
-    val doctrineFormulas: List<DoctrineFormula> get() = CatechismCompendiumData.doctrineFormulas
     /** The Didache (Doctrine of the Twelve Apostles), 16 chapters in ES/EN/PT. */
     val didacheChapters: List<com.example.data.models.DidacheChapter> get() = DidacheData.chapters
     val didacheIntro: com.example.data.models.LocalizedText get() = DidacheData.intro
@@ -730,14 +712,10 @@ class CatholicDataRepository(
     /** Religious orders compendium + Church offices guide in ES/EN/PT. */
     val religiousOrders: List<com.example.data.models.ReligiousOrder> get() = ordersCatalog.orders
     val churchOffices: List<com.example.data.models.ChurchOffice> get() = ordersCatalog.offices
-    val officialVaticanLinks: List<CatechismData.OfficialVaticanLink> get() = CatechismData.officialVaticanLinks
-
-    /** A browsable index reaching all 2,865 paragraphs of the Catechism. */
+    /** Numeric and heading metadata only; the official Catechism is read at vatican.va. */
     val catechismOutline: List<CatechismOutlineSection> get() = CatechismOutline.sections
     val catechismParagraphCount: Int get() = CatechismOutline.totalParagraphs
     fun catechismSectionFor(number: Int) = CatechismOutline.sectionFor(number)
-    fun getCompendiumQA(number: Int) = CatechismCompendiumData.getCompendiumQA(number)
-    fun searchCompendium(query: String) = CatechismCompendiumData.searchCompendium(query)
 
     // Flagship Additions: Pilgrimages, Habits, Calendar
     val globalPilgrimages: List<com.example.data.models.CatholicPilgrimageSanctuary> get() = PilgrimageAndHabitsData.globalPilgrimages

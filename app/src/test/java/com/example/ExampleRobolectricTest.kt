@@ -59,13 +59,19 @@ class ExampleRobolectricTest {
   }
 
   @Test
-  fun `verify catechism 4 pillars and article lookup`() {
-    val repo = com.example.data.repository.CatholicDataRepository()
-    assertEquals(4, repo.catechismParts.size)
-
-    val eucharistArticle = repo.findCatechismArticle(1324)
-    org.junit.Assert.assertNotNull(eucharistArticle)
-    org.junit.Assert.assertEquals(1324, eucharistArticle?.cccNumber)
+  fun `verify catechism 4 pillars and numeric lookup`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val structure = com.example.data.repository.CatechismStructureCatalog {
+      context.assets.open("catechism/structure.json")
+    }.structure
+    org.junit.Assert.assertTrue(structure.fromAsset)
+    assertEquals(4, structure.nodesOfKind(com.example.data.repository.CatechismNodeKind.PART).size)
+    val eucharistArticle = structure.deepestNode(1324)
+    org.junit.Assert.assertTrue(eucharistArticle?.range?.contains(1324) == true)
+    val sources = com.example.data.repository.CatechismSourceCatalog.bundled(context)
+    com.example.data.models.AppLanguage.entries.forEach { language ->
+      org.junit.Assert.assertTrue(sources.pageFor(language, 1324)?.range?.contains(1324) == true)
+    }
   }
 
   @Test

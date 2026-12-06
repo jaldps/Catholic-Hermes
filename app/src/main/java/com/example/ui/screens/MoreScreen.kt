@@ -57,7 +57,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.BuildConfig
 import com.example.data.models.AppLanguage
-import com.example.data.repository.CatechismOutline
+import com.example.data.repository.CatechismStructure
 import com.example.ui.components.ImageCredits
 import com.example.ui.components.ImageCreditsSheet
 import com.example.ui.design.AppChevron
@@ -350,13 +350,13 @@ private fun studyCardInfo(tag: String, language: AppLanguage): StudyCardInfo? {
     }
     return when (tag) {
         "nav_catechism" -> {
-            val n = CatechismOutline.totalParagraphs
+            val n = CatechismStructure.TOTAL_PARAGRAPHS
             // Spanish and Portuguese leave four-digit numbers unseparated.
             val count = if (language == AppLanguage.EN) NumberFormat.getIntegerInstance(Locale.US).format(n) else n.toString()
             StudyCardInfo(
                 "heroes/lumen/catechism.jpg",
                 pick("Catecismo", "Catechism", "Catecismo"),
-                pick("El texto completo: $count puntos", "The full text: $count paragraphs", "O texto completo: $count parágrafos")
+                pick("Índice de $count párrafos · vatican.va", "Index of $count paragraphs · vatican.va", "Índice de $count parágrafos · vatican.va")
             )
         }
         "nav_study_doctrine" -> StudyCardInfo(

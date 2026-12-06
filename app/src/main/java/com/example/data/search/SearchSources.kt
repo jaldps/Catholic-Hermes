@@ -7,7 +7,9 @@ import com.example.data.liturgy.ScriptureReference
 import com.example.data.liturgy.ScriptureResolver
 import com.example.data.models.AppLanguage
 import com.example.data.repository.BibleData
-import com.example.data.repository.CatechismOutline
+import com.example.data.repository.CatechismLabels
+import com.example.data.repository.CatechismStructure
+import com.example.data.repository.CatechismStructureCatalog
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.ReadingPlanLinks
 import com.example.data.repository.ReadingPlansCatalog
@@ -121,13 +123,13 @@ object SearchSources {
         // Screens by title (the confession screen is findable by its name only).
         for (s in sections) add(SearchType.SECTION, s.destination.lowercase(), s.title, null, "", SearchTarget.Section(s.destination))
 
-        // The Catechism, paragraph by paragraph, in the interface language.
-        val label = if (language == AppLanguage.EN) "CCC" else "CIC"
-        val outline = CatechismOutline.sections
-        for (n in 1..CatechismOutline.totalParagraphs) {
-            val text = repository.catechismParagraphText(n, language) ?: continue
-            val section = outline.firstOrNull { n in it.numbers }?.title?.get(language)
-            add(SearchType.CATECHISM, n.toString(), "$label $n", section, text, SearchTarget.Catechism(n))
+        // Only the reviewed index is searchable; paragraph text is read at vatican.va.
+        val structure = CatechismStructureCatalog.default.structure
+        for (node in structure.all) {
+            val title = node.title.get(language)
+            val range = CatechismLabels.rangeLabel(node.range, language)
+            val subtitle = listOfNotNull(CatechismLabels.shortLabel(node, language), range).joinToString(" · ")
+            add(SearchType.CATECHISM, node.id, title, subtitle, "", SearchTarget.Catechism(node.first))
         }
 
         return SearchIndex(language, out, (System.nanoTime() - started) / 1_000_000)
@@ -136,7 +138,7 @@ object SearchSources {
     // ---------------------------------------------------------------- references
 
     private val canon by lazy { BibleReferenceQuery(BibleData.catholicCanonBooks) }
-    private val cccQuery = Regex("""^(?:(ccc|cic|catecismo|catechism|§)\s*[,.]?\s*)?(\d{1,4})(?:\s*-\s*\d{1,4})?$""")
+    private val cccQuery = Regex("""^(?:(ccc|cec|cic|catecismo|catechism|§)\s*[,.]?\s*)?(\d{1,4})(?:\s*[-–]\s*\d{1,4})?$""")
     private val labelOnly = ScriptureResolver({ id, lang -> BibleData.catholicCanonBooks.firstOrNull { it.id == id }?.name?.get(lang) }) { _, _, _ -> emptyList() }
 
     /**
@@ -151,10 +153,10 @@ object SearchSources {
         cccQuery.matchEntire(q)?.let { m ->
             val n = m.groupValues[2].toIntOrNull()
             // A bare number is only a paragraph when it could be one; a labelled one must be valid too.
-            if (n != null && n in 1..CatechismOutline.totalParagraphs) {
+            if (n != null && n in 1..CatechismStructure.TOTAL_PARAGRAPHS) {
                 val label = if (language == AppLanguage.EN) "CCC" else "CIC"
                 return SearchResult(SearchType.REFERENCE, "ccc_$n", "$label $n",
-                    when (language) {
+                    CatechismStructureCatalog.default.structure.articleTitle(n, language) ?: when (language) {
                         AppLanguage.ES -> "Catecismo de la Iglesia Católica"
                         AppLanguage.EN -> "Catechism of the Catholic Church"
                         AppLanguage.PT -> "Catecismo da Igreja Católica"

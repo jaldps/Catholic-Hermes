@@ -240,10 +240,10 @@ class NarrowLargeTextAuditTest(private val identity: DesignLanguage, private val
             tap("catechism_part_2"); waitFor(matchTag("ccc_node_p2s2")); audit("part")
             tap("ccc_node_p2s2"); waitFor(matchTag("ccc_node_p2s2c1"))
             tap("ccc_node_p2s2c1"); waitFor(matchTag("ccc_node_p2s2c1a3"))
-            tap("ccc_node_p2s2c1a3"); waitFor(matchTag("catechism_article_1322")); audit("article")
+            tap("ccc_node_p2s2c1a3"); waitFor(matchTag("catechism_viewer_offline")); audit("offline_viewer")
         }
-        list += Scenario("catechism_compendium", AppDestination.CATECHISM) {
-            tap("catechism_open_compendium"); waitFor(matchTag("compendium_search_input")); audit("compendium")
+        list += Scenario("catechism_goto", AppDestination.CATECHISM) {
+            tap("catechism_goto_open"); waitFor(matchTag("catechism_goto_sheet")); audit("goto")
         }
         list += Scenario("plan_detail", AppDestination.PLANS) {
             tap("plan_card_bible_year"); waitFor(matchTag("plan_detail_screen")); audit("plan")

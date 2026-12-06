@@ -329,6 +329,16 @@ fun MainApp(
     var bibleBeforeBookmarks by rememberSaveable { mutableStateOf(arrayListOf<String?>()) }
     var catechismInitialParagraph by rememberSaveable { mutableStateOf<Int?>(null) }
     var catechismBeforeBookmarks by rememberSaveable { mutableStateOf<Int?>(null) }
+    var catechismEntryId by rememberSaveable { mutableIntStateOf(0) }
+    fun resetCatechismEntry() {
+        screenStateHolder.removeState("${AppDestination.CATECHISM.name}:$catechismEntryId")
+        catechismEntryId++
+    }
+    fun openCatechismIndex() {
+        resetCatechismEntry()
+        catechismInitialParagraph = null
+        go(AppDestination.CATECHISM)
+    }
     val onOpenBible: (bookId: String, chapter: Int, verseStart: Int?) -> Unit =
         { bookId, chapter, verseStart ->
             clearSearchLinks()
@@ -341,8 +351,17 @@ fun MainApp(
             currentName = AppDestination.BIBLE.name
         }
     val onOpenCatechism: (paragraph: Int) -> Unit = { paragraph ->
+        // A fresh numbered reference must open that paragraph, not restore the
+        // page reached on a previous visit. A bookmark reader already has its own key.
+        if (current != AppDestination.BOOKMARKS && current != AppDestination.CATECHISM) {
+            resetCatechismEntry()
+        }
         catechismInitialParagraph = paragraph
-        go(AppDestination.CATECHISM)
+        // Preserve the calling question, lesson or plan's deep-link state.
+        if (current != AppDestination.CATECHISM) {
+            stackNames = (stack + current).joinToString(",") { it.name }
+            currentName = AppDestination.CATECHISM.name
+        }
     }
     var prayersInitialPrayerId by rememberSaveable { mutableStateOf<String?>(null) }
     var prayersBeforeBookmarks by rememberSaveable { mutableStateOf<Bundle?>(null) }
@@ -435,6 +454,7 @@ fun MainApp(
     fun openSection(destination: AppDestination) {
         when (destination) {
             AppDestination.ROSARY -> openRosary(0)
+            AppDestination.CATECHISM -> openCatechismIndex()
             // Search results arrive here: the section is on the tab and back returns to its hub.
             AppDestination.HABITS_VIRTUES -> { enterMyPath(MyPathSection.HABITS, backToHub = true); go(AppDestination.MY_PATH) }
             AppDestination.SPIRITUAL_LIFE -> { enterMyPath(MyPathSection.DIARY, backToHub = true); go(AppDestination.MY_PATH) }
@@ -449,7 +469,6 @@ fun MainApp(
             }
             else -> {
                 if (destination == AppDestination.QUESTIONS) questionsInitialIndex = null
-                if (destination == AppDestination.CATECHISM) catechismInitialParagraph = null
                 if (destination == AppDestination.PILGRIMAGE_HABITS) pilgrimageInitialTab = 0
                 if (destination == AppDestination.DOCTRINE) doctrineInitialEntry = null
                 go(destination)
@@ -603,7 +622,13 @@ fun MainApp(
                 bibleBeforeBookmarks = arrayListOf(bibleInitialBook, bibleInitialChapter?.toString(),
                     bibleInitialVerse?.toString(), bibleInitialLesson, bibleInitialTab.toString())
             }
-            if (current == AppDestination.CATECHISM) catechismBeforeBookmarks = catechismInitialParagraph
+            if (current == AppDestination.CATECHISM) {
+                catechismBeforeBookmarks = catechismInitialParagraph
+                // Keep the question or lesson beneath the Catechism in the stack.
+                stackNames = (stack + current).joinToString(",") { it.name }
+                currentName = AppDestination.BOOKMARKS.name
+                return
+            }
             if (current == AppDestination.PRAYERS) {
                 prayersBeforeBookmarks = Bundle().apply {
                     putString("prayer", prayersInitialPrayerId)
@@ -748,6 +773,7 @@ fun MainApp(
                   AppDestination.ROSARY -> "${target.name}:$rosaryEntryId"
                   AppDestination.MY_PATH -> "${target.name}:$myPathEntryId"
                   AppDestination.DOCTRINE -> "${target.name}:$doctrineInitialEntry"
+                  AppDestination.CATECHISM -> "${target.name}:$catechismEntryId"
                   else -> target.name
               }) {
               val frame = remember(target) { ScreenFrame() }
@@ -955,7 +981,7 @@ fun MainApp(
                         repository = repository,
                         currentLanguage = currentLanguage,
                         initialParagraph = catechismInitialParagraph,
-                        onExitContext = if (stack.lastOrNull() in setOf(AppDestination.BIBLE, AppDestination.SEARCH, AppDestination.BOOKMARKS) && catechismInitialParagraph != null) ({ pop() }) else null,
+                        onExitContext = if (stack.isNotEmpty() && catechismInitialParagraph != null) ({ pop() }) else null,
                         onOpenBible = onOpenBible
                     )
 
@@ -1119,6 +1145,7 @@ fun MainApp(
                         showBeginner = journey.completed,
                         sections = moreSections(currentLanguage) { destination ->
                             if (destination == AppDestination.SEARCH) { openSearch(); return@moreSections }
+                            if (destination == AppDestination.CATECHISM) { openCatechismIndex(); return@moreSections }
                             if (destination == AppDestination.MY_PATH) enterMyPath(MyPathSection.HUB)
                             if (destination == AppDestination.QUESTIONS) questionsInitialIndex = null
                             if (destination == AppDestination.PILGRIMAGE_HABITS) pilgrimageInitialTab = 0
@@ -1127,8 +1154,6 @@ fun MainApp(
                                 bibleInitialChapter = null
                                 bibleInitialVerse = null
                                 bibleInitialTab = 3
-                            } else if (destination == AppDestination.CATECHISM) {
-                                catechismInitialParagraph = null
                             }
                             go(destination)
                         } + MoreSection(

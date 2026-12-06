@@ -142,6 +142,24 @@ fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit)
                                 modifier = Modifier.testTag("licenses_image_credits")
                             )
                             AppListRow(
+                                title = pick("Catecismo de la Iglesia Católica", "Catechism of the Catholic Church", "Catecismo da Igreja Católica"),
+                                subtitle = pick(
+                                    "Enlaces a vatican.va · © Libreria Editrice Vaticana. La app no incluye el texto.",
+                                    "Links to vatican.va · © Libreria Editrice Vaticana. The app does not include the text.",
+                                    "Links para vatican.va · © Libreria Editrice Vaticana. O app não inclui o texto."
+                                ),
+                                onClick = {
+                                    runCatching {
+                                        uriHandler.openUri(pick(
+                                            "https://www.vatican.va/archive/catechism_sp/index_sp.html",
+                                            "https://www.vatican.va/archive/ENG0015/_INDEX.HTM",
+                                            "https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html"
+                                        ))
+                                    }
+                                },
+                                modifier = Modifier.testTag("licenses_catechism_links")
+                            )
+                            AppListRow(
                                 title = "Open-Meteo · GeoNames",
                                 subtitle = pick(
                                     "Datos meteorológicos y de ciudades · CC BY 4.0. Temperaturas redondeadas y códigos representados con símbolos.",

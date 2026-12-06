@@ -2,8 +2,12 @@ package com.example
 
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import android.content.Context
 import com.example.data.models.AppLanguage
 import com.example.data.repository.CatechismOutline
+import com.example.data.repository.CatechismSourceCatalog
+import com.example.data.repository.CatechismStructureCatalog
+import com.example.data.repository.CatechismWebPolicy
 import com.example.data.repository.CatholicDataRepository
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -12,9 +16,8 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 /**
- * The Catechism text was always complete, but the hand-written browse tree
- * named only twenty-six paragraphs, so the rest could be reached only by typing
- * a number. These guard the index that replaced it.
+ * Guard the numeric fallback, structural index and official page mapping.
+ * No local Catechism paragraph text is required or expected.
  */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [34])
@@ -44,38 +47,36 @@ class CatechismCoverageTest {
         assertTrue("paragraphs no section covers: ${unreachable.take(20)}", unreachable.isEmpty())
     }
 
-    /**
-     * Reaching a paragraph is not enough — it has to carry real text. The
-     * article builder falls back to a generic sentence when the bundled content
-     * is missing, so this checks against that fallback.
-     *
-     * Two paragraphs came out of the source incomplete (§2349 has no Spanish or
-     * English, §2357 no Portuguese); the builder fills those from a language
-     * that does have the text, so none of the 2,865 renders empty.
-     */
     @Test
-    fun everyParagraphCarriesRealTextInEveryLanguage() {
-        val placeholders = mutableListOf<String>()
-        for (language in listOf(AppLanguage.ES, AppLanguage.EN, AppLanguage.PT)) {
-            for (number in 1..2865) {
-                val article = repository.findCatechismArticle(number)
-                if (article == null) {
-                    placeholders += "§$number missing (${language.code})"
-                    continue
-                }
-                val text = article.content.get(language)
-                if (text.isBlank() ||
-                    text.startsWith("Enseñanza íntegra de la Iglesia") ||
-                    text.startsWith("Official teaching of the Universal") ||
-                    text.startsWith("Doutrina oficial da Igreja")
-                ) {
-                    placeholders += "§$number is placeholder in ${language.code}"
-                }
+    fun everyParagraphHasAnIndexTitleAndOfficialPageInEveryLanguage() {
+        val context = ApplicationProvider.getApplicationContext<Context>()
+        val structure = CatechismStructureCatalog {
+            context.assets.open("catechism/structure.json")
+        }.structure
+        val sources = CatechismSourceCatalog.bundled(context)
+        assertTrue("The reviewed structure asset must load", structure.fromAsset)
+        for (language in AppLanguage.entries) {
+            val pages = sources.pages(language)
+            val expectedCount = when (language) {
+                AppLanguage.ES -> 107
+                AppLanguage.EN -> 368
+                AppLanguage.PT -> 27
             }
+            assertEquals(expectedCount, pages.size)
+            assertEquals((1..2865).toList(), pages.flatMap { it.range.toList() })
+            assertTrue(pages.all { CatechismWebPolicy.isOfficial(it.url) })
+            for (number in 1..2865) {
+                assertTrue("§$number title (${language.code})",
+                    !structure.articleTitle(number, language).isNullOrBlank())
+                assertTrue("§$number page (${language.code})",
+                    sources.pageFor(language, number)?.range?.contains(number) == true)
+            }
+            assertEquals(null, sources.pageFor(language, 0))
+            assertEquals(null, sources.pageFor(language, 2866))
         }
-        assertTrue(
-            "paragraphs without real text (${placeholders.size}): ${placeholders.take(20)}",
-            placeholders.isEmpty()
+        assertEquals(
+            "https://www.vatican.va/archive/catechism_sp/p122a3p3_sp.html",
+            sources.pageFor(AppLanguage.ES, 512)?.url
         )
     }
 

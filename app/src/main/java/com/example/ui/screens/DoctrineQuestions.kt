@@ -73,6 +73,7 @@ import com.example.data.models.ApologeticsQuestion
 import com.example.data.models.TriviaQuestion
 import com.example.data.prefs.UserPreferencesStore
 import com.example.data.repository.CatholicDataRepository
+import com.example.data.repository.CatechismStructureCatalog
 import com.example.ui.design.AppChevron
 import com.example.ui.design.AppGlassSurface
 import com.example.ui.design.AppInlineTitle
@@ -781,12 +782,15 @@ private fun refLabel(ref: FoundationRef, repository: CatholicDataRepository, lan
     is FoundationRef.BibleRef -> {
         repository.referenceLabel(ref.reference, language)
     }
-    is FoundationRef.CatechismRef ->
-        language.tr("Catecismo", "Catechism", "Catecismo") + " " + ref.startParagraph +
+    is FoundationRef.CatechismRef -> {
+        val number = language.tr("CIC", "CCC", "CIC") + " " + ref.startParagraph +
             (ref.endParagraph?.let { "–$it" } ?: "")
+        listOfNotNull(number, CatechismStructureCatalog.default.structure.articleTitle(ref.startParagraph, language))
+            .joinToString(" · ")
+    }
 }
 
-/** The opened reference: its text, and a way into the full Bible or Catechism. */
+/** The opened reference: Bible text or a Catechism index heading, with a link to its reader. */
 @Composable
 private fun PassageCard(
     ref: FoundationRef,
@@ -842,28 +846,9 @@ private fun PassageCard(
                 )
             }
             is FoundationRef.CatechismRef -> {
-                val paragraphs = (ref.startParagraph..(ref.endParagraph ?: ref.startParagraph)).mapNotNull { n ->
-                    repository.catechismParagraphText(n, language)?.trim()?.takeIf { it.isNotBlank() }?.let { n to it }
-                }
-                if (paragraphs.isNotEmpty()) {
-                    Spacer(Modifier.height(12.dp))
-                    Text(
-                        buildAnnotatedString {
-                            paragraphs.forEachIndexed { i, (n, text) ->
-                                if (i > 0) append("\n\n")
-                                withStyle(number) { append("$n") }
-                                append(" ")
-                                append(text)
-                            }
-                        },
-                        style = styles.reading,
-                        color = p.textPrimary,
-                        modifier = Modifier.testTag("foundation_ref_text_$key")
-                    )
-                }
                 Spacer(Modifier.height(16.dp))
                 AppSecondaryCapsule(
-                    label = language.tr("Abrir en el Catecismo", "Open in the Catechism", "Abrir no Catecismo"),
+                    label = language.tr("Leer texto oficial", "Read official text", "Ler texto oficial"),
                     icon = Icons.Outlined.AutoStories,
                     onClick = { nav.openCatechism(ref.startParagraph) },
                     fillWidth = true,
@@ -967,9 +952,9 @@ private fun SourcesPage(language: AppLanguage) {
                 SourceBlock(
                     language.tr("Catecismo — texto completo", "Catechism — full text", "Catecismo — texto completo"),
                     language.tr(
-                        "Catechism of the Catholic Church (CCC), texto completo en vatican.va. Las referencias del tipo «Catecismo, 309-314» abren los párrafos citados en la app.",
-                        "Catechism of the Catholic Church (CCC), full text at vatican.va. References such as \"Catechism, 309-314\" open the cited paragraphs in the app.",
-                        "Catecismo da Igreja Católica (CCC), texto completo em vatican.va. As referências do tipo «Catecismo, 309-314» abrem os parágrafos citados na app."
+                        "El texto completo del Catecismo está en vatican.va. Las referencias del tipo «Catecismo, 309-314» abren la página oficial en el visor de la app.",
+                        "The full Catechism text is at vatican.va. References such as \"Catechism, 309-314\" open the official page in the app's viewer.",
+                        "O texto completo do Catecismo está em vatican.va. As referências do tipo «Catecismo, 309-314» abrem a página oficial no leitor do aplicativo."
                     )
                 )
                 SourceBlock(

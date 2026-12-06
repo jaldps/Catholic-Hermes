@@ -600,6 +600,7 @@ fun BibleScreen(
                             },
                             // A plan opened in Leer keeps its Catechism readings in Leer too (the dock stays on Leer).
                             onOpenCatechism = { paragraph ->
+                                plansState.removeState("bible_catechism:$paragraph")
                                 catechismParagraph = paragraph
                                 catechismFromPlans = true
                                 selectedMainTab = LeerCatechismTab
@@ -614,7 +615,7 @@ fun BibleScreen(
                         CatechismScreen(
                             repository, currentLanguage,
                             initialParagraph = catechismParagraph,
-                            onExitContext = if (catechismParagraph != null) leaveCatechism else null,
+                            onExitContext = leaveCatechism,
                             onOpenBible = { id, chapter, verse ->
                                 BibleData.catholicCanonBooks.firstOrNull { it.id == id }?.let {
                                     openBook(it, chapter, verse, null)

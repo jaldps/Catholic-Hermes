@@ -184,7 +184,7 @@ class SearchUiTest {
         openFromToday()
         openResult("lectio divina", "course", "study_lesson_page")
         openResult("Biblia en un año", "plan", "plan_detail_screen", id = "bible_year")
-        openResult("pecado original", "catechism", "catechism_screen")
+        openResult("eucaristia", "catechism", "catechism_viewer_offline", id = "p2s2c1a3")
         openResult("confesion", "section", "confession_screen")
     }
 
@@ -195,6 +195,13 @@ class SearchUiTest {
         waitFor("search_group_reference")
         compose.onNodeWithTag("search_result_reference_bible_joh_3_16").performClick()
         waitFor("bible_screen")
+        back()
+        waitFor("search_field")
+        type("CIC 512")
+        waitFor("search_result_reference_ccc_512")
+        compose.onNodeWithTag("search_result_reference_ccc_512").performClick()
+        waitFor("catechism_viewer_offline")
+        compose.onNodeWithTag("catechism_viewer_title", useUnmergedTree = true).assertTextEquals("Párrafo 512")
         back()
         waitFor("search_field")
         // A psalm is typed in the usual numbering and opens the edition's own chapter.

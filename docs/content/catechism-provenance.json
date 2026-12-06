@@ -2,12 +2,20 @@
   "retrieved": "2026-11-12",
   "publisher": "Libreria Editrice Vaticana / Holy See",
   "edition": "Official Vatican online Catechism, including the 2018 revision of §2267",
-  "normalization": "HTML layout whitespace and headings omitted; paragraph prose and source note markers retained. Source footnote bodies are available at the original URLs.",
+  "distribution": {
+    "bundledText": false,
+    "bundledCompendiumText": false,
+    "mode": "official-links-only",
+    "notice": "The app includes only index headings, paragraph numbers, ranges and links to the official Vatican pages; it does not include or redistribute Catechism paragraph prose or Compendium text.",
+    "indexAsset": "app/src/main/assets/catechism/structure.json",
+    "sourcePagesAsset": "app/src/main/assets/catechism/source-pages.json"
+  },
+  "normalization": "Historical extraction metadata only, retained to document the source-page mapping. The previously bundled corpus has been removed; the original text and footnotes are read at the official URLs.",
   "numberingRepairs": [
     "EN §2077 is embedded in the preceding paragraph; §2436 follows a br inside §2435. Split at the explicit source numbers.",
     "PT 2217 is printed 2117 and 2439 is printed 1439 in p3s2cap2_2196-2557_po.html. IDs follow neighbouring numbers and parallel official ES/EN text; prose is unchanged."
   ],
-  "corpus": {
+  "historicalCorpus": {
     "es": {
       "count": 2865,
       "sha256": "d3d819528c9b1edbb60799727db4bdd52563a79ca5ab73a49563f69e7fd7b86c"
