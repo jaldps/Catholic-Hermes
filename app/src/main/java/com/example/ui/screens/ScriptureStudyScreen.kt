@@ -86,6 +86,9 @@ import com.example.data.models.ScriptureCourseTrack
 import com.example.data.models.ScriptureLesson
 import com.example.data.models.StudyCourseLevel
 import com.example.data.repository.CatholicDataRepository
+import com.example.data.repository.CatechismLabels
+import com.example.data.repository.CatechismStructure
+import com.example.data.repository.CatechismStructureCatalog
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppDetailHeader
@@ -123,6 +126,22 @@ private fun AppLanguage.pick(es: String, en: String, pt: String): String = when 
 
 /** Verse ranges are set with an en dash, as the Mass readings are («14–17», not «14-17»). */
 internal fun rangeDash(label: String): String = label.replace(Regex("""(\d)-(\d)"""), "$1–$2")
+
+/** Legacy course references contain a mix of Catechism and other documents. */
+private fun catechismCourseRange(reference: String): IntRange? {
+    val match = Regex("""^(?:CIC|CEC|CCC)\s+(\d{1,4})(?:\s*[-–]\s*(\d{1,4}))?$""", RegexOption.IGNORE_CASE)
+        .matchEntire(reference.trim()) ?: return null
+    val first = match.groupValues[1].toIntOrNull() ?: return null
+    val last = match.groupValues[2].toIntOrNull() ?: first
+    return if (first in 1..CatechismStructure.TOTAL_PARAGRAPHS && last in first..CatechismStructure.TOTAL_PARAGRAPHS)
+        first..last else null
+}
+
+private fun catechismCourseLabel(range: IntRange, language: AppLanguage): String =
+    listOfNotNull(
+        CatechismLabels.rangeLabel(range, language),
+        CatechismStructureCatalog.default.structure.articleTitle(range.first, language)
+    ).joinToString(" · ")
 
 private fun trackIcon(track: ScriptureCourseTrack): ImageVector = when (track.iconName) {
     "Church" -> Icons.Outlined.Church
@@ -728,10 +747,19 @@ private fun LessonDetailView(
                 if (lesson.catechismRefs.isNotEmpty()) {
                     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         lesson.catechismRefs.forEach { ref ->
-                            Box(
-                                Modifier.background(p.sunken, RoundedCornerShape(percent = 50))
-                                    .padding(horizontal = 12.dp, vertical = 5.dp)
-                            ) { Text(ref, style = styles.caption, color = p.textPrimary) }
+                            val range = catechismCourseRange(ref)
+                            if (range != null && onOpenCatechism != null) {
+                                AppSecondaryCapsule(
+                                    label = catechismCourseLabel(range, currentLanguage),
+                                    onClick = { onOpenCatechism(range.first) },
+                                    tag = "study_catechism_ref_${range.first}"
+                                )
+                            } else {
+                                Box(
+                                    Modifier.background(p.sunken, RoundedCornerShape(percent = 50))
+                                        .padding(horizontal = 12.dp, vertical = 5.dp)
+                                ) { Text(ref, style = styles.caption, color = p.textPrimary) }
+                            }
                         }
                     }
                     Spacer(Modifier.height(14.dp))
@@ -744,7 +772,9 @@ private fun LessonDetailView(
                     Spacer(Modifier.height(12.dp))
                     if (source.catechismStart != null && onOpenCatechism != null) {
                         AppSecondaryCapsule(
-                            label = source.title.get(currentLanguage),
+                            label = catechismCourseLabel(
+                                source.catechismStart..(source.catechismEnd ?: source.catechismStart), currentLanguage
+                            ),
                             onClick = { onOpenCatechism(source.catechismStart) },
                             tag = "study_source_${source.id}"
                         )

@@ -12,7 +12,7 @@ import json, re, sys, pathlib
 LANGS = ("es", "en", "pt")
 KINDS = {"order", "congregation", "society", "secular_institute", "prelature", "monastic_federation"}
 GROUPS = {"altar", "clergy", "consecrated", "mission", "governance"}
-BANNED = [r"https?://", r"\bTODO\b", r"lorem", r"as an AI", r"modelo de lenguaje"]
+BANNED = [r"https?://", r"(?-i:\bTODO\b)", r"lorem", r"as an AI", r"modelo de lenguaje"]
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 errors, warns = [], []
 

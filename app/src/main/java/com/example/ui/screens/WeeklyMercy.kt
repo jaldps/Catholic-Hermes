@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
 import com.example.data.models.LocalizedText
 import com.example.data.repository.WorksOfMercy
+import com.example.data.repository.CatechismStructureCatalog
 import com.example.ui.design.AppIconSlot
 import com.example.ui.design.AppIcons
 import com.example.ui.design.AppListRow
@@ -35,7 +36,10 @@ internal fun WeeklyMercy(language: AppLanguage, today: LocalDate, onOpenCatechis
         onClick = { show = true }
     )
     if (show) {
-        val source = LocalizedText("Catecismo §2447", "Catechism §2447", "Catecismo §2447").get(language)
+        val source = listOfNotNull(
+            LocalizedText("CIC 2447", "CCC 2447", "CIC 2447").get(language),
+            CatechismStructureCatalog.default.structure.articleTitle(2447, language)
+        ).joinToString(" · ")
         AppSheet(onDismiss = { show = false }, title = title, tag = "weekly_mercy_sheet") {
             Column(Modifier.padding(horizontal = LocalAppDesign.current.spacing.gutter), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 GuideText(work.invitation.get(language))

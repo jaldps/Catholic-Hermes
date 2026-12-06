@@ -314,11 +314,10 @@ object LiturgicalCalendar {
     }
 
     /** UNLYC 5, 60 and the proper March solemnity transfer rubrics. */
-    private fun fixedFor(date: CalendarDate, rules: CalendarRules): Fixed? {
-        val year = date.year
+    private fun fixedTransfers(year: Int, rules: CalendarRules): Map<Pair<Int, Int>, CalendarDate> {
         val palm = palmSunday(year)
         val easter = easter(year)
-        val transfers = mapOf(
+        return mapOf(
             (1 to 6) to epiphany(year, rules),
             (3 to 19) to CalendarDate(year, 3, 19).let {
                 when {
@@ -341,6 +340,13 @@ object LiturgicalCalendar {
                 if (it == sacredHeart(year)) it.plusDays(-1) else it
             }
         )
+    }
+
+    internal fun transferredFixedDay(date: CalendarDate, rules: CalendarRules): CalendarDate? =
+        fixedTransfers(date.year, rules)[date.month to date.day]?.takeIf { it != date }
+
+    private fun fixedFor(date: CalendarDate, rules: CalendarRules): Fixed? {
+        val transfers = fixedTransfers(date.year, rules)
         transfers.entries.firstOrNull { it.value == date }?.let { return fixedDays[it.key] }
         val key = date.month to date.day
         return if (key in transfers) null else fixedDays[key] ?: importedFixed(key)

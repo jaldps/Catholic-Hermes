@@ -163,60 +163,14 @@ enum class AppDestination(
         AppLanguage.PT -> titlePt
     }
 
-    /** Short labels used only when the full dock caption cannot fit. */
-    fun compactTabLabel(language: AppLanguage): String = when (this) {
-        MORE -> when (language) {
-            AppLanguage.ES -> "Más"
-            AppLanguage.EN -> "More"
-            AppLanguage.PT -> "Mais"
-        }
-        MY_PATH -> when (language) {
-            AppLanguage.ES -> "Ruta"
+    fun dockTitle(language: AppLanguage): String = if (this == MY_PATH) {
+        when (language) {
+            AppLanguage.ES -> title(language)
             AppLanguage.EN -> "Path"
             AppLanguage.PT -> "Rota"
         }
-        else -> tabLabel(language)
-    }
+    } else title(language)
 
-    /**
-     * Short label for the tab bar only. [title] is too long for a tab
-     * ("Habits & Virtues" truncates), so tab destinations carry a compact
-     * label; non-tab destinations fall back to [title] and never appear in
-     * the tab bar. Screen titles and back labels keep using [title].
-     */
-    fun tabLabel(language: AppLanguage): String = when (this) {
-        HOME -> when (language) {
-            AppLanguage.ES -> "Inicio"
-            AppLanguage.EN -> "Home"
-            AppLanguage.PT -> "Início"
-        }
-        BIBLE -> when (language) {
-            AppLanguage.ES -> "Leer"
-            AppLanguage.EN -> "Read"
-            AppLanguage.PT -> "Ler"
-        }
-        ROSARY -> when (language) {
-            AppLanguage.ES -> "Rosario"
-            AppLanguage.EN -> "Rosary"
-            AppLanguage.PT -> "Terço"
-        }
-        PRAYERS -> when (language) {
-            AppLanguage.ES -> "Orar"
-            AppLanguage.EN -> "Pray"
-            AppLanguage.PT -> "Orar"
-        }
-        HABITS_VIRTUES -> when (language) {
-            AppLanguage.ES -> "Hábitos"
-            AppLanguage.EN -> "Habits"
-            AppLanguage.PT -> "Hábitos"
-        }
-        MORE -> when (language) {
-            AppLanguage.ES -> "Explorar"
-            AppLanguage.EN -> "Explore"
-            AppLanguage.PT -> "Explorar"
-        }
-        else -> title(language)
-    }
 }
 
 @Composable
@@ -329,6 +283,16 @@ fun MainApp(
     var bibleBeforeBookmarks by rememberSaveable { mutableStateOf(arrayListOf<String?>()) }
     var catechismInitialParagraph by rememberSaveable { mutableStateOf<Int?>(null) }
     var catechismBeforeBookmarks by rememberSaveable { mutableStateOf<Int?>(null) }
+    var catechismEntryId by rememberSaveable { mutableIntStateOf(0) }
+    fun resetCatechismEntry() {
+        screenStateHolder.removeState("${AppDestination.CATECHISM.name}:$catechismEntryId")
+        catechismEntryId++
+    }
+    fun openCatechismIndex() {
+        resetCatechismEntry()
+        catechismInitialParagraph = null
+        go(AppDestination.CATECHISM)
+    }
     val onOpenBible: (bookId: String, chapter: Int, verseStart: Int?) -> Unit =
         { bookId, chapter, verseStart ->
             clearSearchLinks()
@@ -341,8 +305,17 @@ fun MainApp(
             currentName = AppDestination.BIBLE.name
         }
     val onOpenCatechism: (paragraph: Int) -> Unit = { paragraph ->
+        // A fresh numbered reference must open that paragraph, not restore the
+        // page reached on a previous visit. A bookmark reader already has its own key.
+        if (current != AppDestination.BOOKMARKS && current != AppDestination.CATECHISM) {
+            resetCatechismEntry()
+        }
         catechismInitialParagraph = paragraph
-        go(AppDestination.CATECHISM)
+        // Preserve the calling question, lesson or plan's deep-link state.
+        if (current != AppDestination.CATECHISM) {
+            stackNames = (stack + current).joinToString(",") { it.name }
+            currentName = AppDestination.CATECHISM.name
+        }
     }
     var prayersInitialPrayerId by rememberSaveable { mutableStateOf<String?>(null) }
     var prayersBeforeBookmarks by rememberSaveable { mutableStateOf<Bundle?>(null) }
@@ -435,6 +408,7 @@ fun MainApp(
     fun openSection(destination: AppDestination) {
         when (destination) {
             AppDestination.ROSARY -> openRosary(0)
+            AppDestination.CATECHISM -> openCatechismIndex()
             // Search results arrive here: the section is on the tab and back returns to its hub.
             AppDestination.HABITS_VIRTUES -> { enterMyPath(MyPathSection.HABITS, backToHub = true); go(AppDestination.MY_PATH) }
             AppDestination.SPIRITUAL_LIFE -> { enterMyPath(MyPathSection.DIARY, backToHub = true); go(AppDestination.MY_PATH) }
@@ -449,7 +423,6 @@ fun MainApp(
             }
             else -> {
                 if (destination == AppDestination.QUESTIONS) questionsInitialIndex = null
-                if (destination == AppDestination.CATECHISM) catechismInitialParagraph = null
                 if (destination == AppDestination.PILGRIMAGE_HABITS) pilgrimageInitialTab = 0
                 if (destination == AppDestination.DOCTRINE) doctrineInitialEntry = null
                 go(destination)
@@ -545,18 +518,13 @@ fun MainApp(
     val isPushed = stack.isNotEmpty() || current !in tabs
     val bookmarkNotices = remember(current, bookmarkReaderEntryId) { Channel<BookmarkNotice>(Channel.CONFLATED) }
 
-    val compactNavigation = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp <= 360 ||
-        (com.example.ui.design.appIsLandscapePhone() && com.example.ui.design.appLargeText())
-    val largeNavigationText = LocalAppTextStyles.current.navLabel.fontSize.value * androidx.compose.ui.platform.LocalDensity.current.fontScale > 18f
     val navItems = tabs.map { destination ->
         val (resting, active) = AppIcons.pair(destination.iconSlot)
         AppNavItem(
-            label = if (wide && (largeNavigationText || compactNavigation))
-                destination.compactTabLabel(currentLanguage) else destination.tabLabel(currentLanguage),
+            label = destination.dockTitle(currentLanguage),
             icon = resting,
             selectedIcon = active,
-            tag = destination.tag,
-            compactLabel = destination.compactTabLabel(currentLanguage)
+            tag = destination.tag
         )
     }
 
@@ -603,7 +571,13 @@ fun MainApp(
                 bibleBeforeBookmarks = arrayListOf(bibleInitialBook, bibleInitialChapter?.toString(),
                     bibleInitialVerse?.toString(), bibleInitialLesson, bibleInitialTab.toString())
             }
-            if (current == AppDestination.CATECHISM) catechismBeforeBookmarks = catechismInitialParagraph
+            if (current == AppDestination.CATECHISM) {
+                catechismBeforeBookmarks = catechismInitialParagraph
+                // Keep the question or lesson beneath the Catechism in the stack.
+                stackNames = (stack + current).joinToString(",") { it.name }
+                currentName = AppDestination.BOOKMARKS.name
+                return
+            }
             if (current == AppDestination.PRAYERS) {
                 prayersBeforeBookmarks = Bundle().apply {
                     putString("prayer", prayersInitialPrayerId)
@@ -748,6 +722,7 @@ fun MainApp(
                   AppDestination.ROSARY -> "${target.name}:$rosaryEntryId"
                   AppDestination.MY_PATH -> "${target.name}:$myPathEntryId"
                   AppDestination.DOCTRINE -> "${target.name}:$doctrineInitialEntry"
+                  AppDestination.CATECHISM -> "${target.name}:$catechismEntryId"
                   else -> target.name
               }) {
               val frame = remember(target) { ScreenFrame() }
@@ -777,6 +752,7 @@ fun MainApp(
               ) {
                 when (target) {
                     AppDestination.HOME -> HomeScreen(
+                        calendarRules = activeCalendarRules,
                         dailyReading = todayReading,
                         verseOfTheDay = todayContent?.takeIf { it.date == today && it.language == currentLanguage && it.rules == activeCalendarRules }?.verse ?: repository.emptyVerseOfTheDay(),
                         saintOfTheDay = saintOfTheDay,
@@ -883,6 +859,7 @@ fun MainApp(
                                     onOpenPrayer = onOpenPrayer,
                                     initialOpenTemptations = shown == MyPathSection.TEMPTATIONS,
                                     initialTemptationEntry = myPathTemptationEntry,
+                                    onTemptationEntryConsumed = { myPathTemptationEntry = TemptationEntry.OVERVIEW },
                                     onExitTemptations = if (shown == MyPathSection.TEMPTATIONS && myPathFromHub) ({
                                         myPathSection = MyPathSection.HUB.name
                                         myPathSectionId++
@@ -955,7 +932,7 @@ fun MainApp(
                         repository = repository,
                         currentLanguage = currentLanguage,
                         initialParagraph = catechismInitialParagraph,
-                        onExitContext = if (stack.lastOrNull() in setOf(AppDestination.BIBLE, AppDestination.SEARCH, AppDestination.BOOKMARKS) && catechismInitialParagraph != null) ({ pop() }) else null,
+                        onExitContext = if (stack.isNotEmpty() && catechismInitialParagraph != null) ({ pop() }) else null,
                         onOpenBible = onOpenBible
                     )
 
@@ -1119,6 +1096,7 @@ fun MainApp(
                         showBeginner = journey.completed,
                         sections = moreSections(currentLanguage) { destination ->
                             if (destination == AppDestination.SEARCH) { openSearch(); return@moreSections }
+                            if (destination == AppDestination.CATECHISM) { openCatechismIndex(); return@moreSections }
                             if (destination == AppDestination.MY_PATH) enterMyPath(MyPathSection.HUB)
                             if (destination == AppDestination.QUESTIONS) questionsInitialIndex = null
                             if (destination == AppDestination.PILGRIMAGE_HABITS) pilgrimageInitialTab = 0
@@ -1127,8 +1105,6 @@ fun MainApp(
                                 bibleInitialChapter = null
                                 bibleInitialVerse = null
                                 bibleInitialTab = 3
-                            } else if (destination == AppDestination.CATECHISM) {
-                                catechismInitialParagraph = null
                             }
                             go(destination)
                         } + MoreSection(
@@ -1255,6 +1231,9 @@ fun MainApp(
             id == "morning_prayer" -> openMorningPrayers()
             id == "coronilla" -> openRosary(1)
             id == "night_prayer" -> openNightPrayers(2)
+            id.startsWith(com.example.data.notices.NoticeScheduler.openId(
+                com.example.data.notices.NoticeType.EXAMEN_NIGHT.id, ""
+            )) -> openNightPrayers(1)
             id == "daily_reading" -> { bibleInitialTab = 1; go(AppDestination.BIBLE) }
             temptationEntry != null -> {
                 enterMyPath(MyPathSection.TEMPTATIONS, backToHub = true, temptationEntry = temptationEntry)
@@ -1332,7 +1311,7 @@ fun MainApp(
 }
 
 /** The More tab's contents, grouped by what the reader has come to do. */
-private fun moreSections(
+internal fun moreSections(
     language: AppLanguage,
     open: (AppDestination) -> Unit
 ): List<MoreSection> {
@@ -1365,10 +1344,6 @@ private fun moreSections(
                 entry(AppDestination.SAINTS),
                 entry(AppDestination.CHURCHES_NEWS)
             )
-        ),
-        MoreSection(
-            pick("Vida interior", "Inner life", "Vida interior"),
-            listOf(entry(AppDestination.CONFESSION))
         ),
         MoreSection(
             pick("Lugares", "Places", "Lugares"),

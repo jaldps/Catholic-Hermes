@@ -163,7 +163,9 @@ object AppWidgets {
 
     suspend fun settings(context: Context): Settings = runCatching {
         val prefs = UserPreferencesStore(context.applicationContext).preferences.first()
-        val days = NoticeStore(context.applicationContext).settings.first().obligationDays
+        val days = runCatching {
+            NoticeStore(context.applicationContext).settings.first().obligationDays
+        }.getOrDefault(emptySet())
         Settings(prefs.language, prefs.calendarRules, days)
     }.getOrElse { Settings(AppLanguage.fromCode(""), CalendarRules()) }
 

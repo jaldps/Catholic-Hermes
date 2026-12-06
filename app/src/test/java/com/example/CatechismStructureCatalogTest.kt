@@ -106,6 +106,18 @@ class CatechismStructureCatalogTest {
         assertEquals("CIC\u00A01213–1284", CatechismLabels.rangeLabel(1213..1284, AppLanguage.PT))
     }
 
+    @Test fun viewerTitleUsesTheArticleAndFallsBackToTheDeepestDivision() {
+        val article = structure.node("p1s2c3a9")!!
+        assertEquals("p1s2c3a9p1", structure.deepestNode(751)?.id)
+        for (language in AppLanguage.entries) {
+            assertEquals(article.title.get(language), structure.articleTitle(751, language))
+            assertEquals(structure.node("prologue")!!.title.get(language), structure.articleTitle(1, language))
+            assertEquals(structure.deepestNode(1210)!!.title.get(language), structure.articleTitle(1210, language))
+            assertNull(structure.articleTitle(0, language))
+            assertNull(structure.articleTitle(2866, language))
+        }
+    }
+
     @Test fun planDaysAreNamedByTheDivisionsTheyHold() {
         fun names(range: IntRange) = CatechismLabels.planSubtitle(structure, range, AppLanguage.ES)
         assertEquals("Prólogo", names(1..8))

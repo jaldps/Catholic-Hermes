@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.AppDestination
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -57,7 +58,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.BuildConfig
 import com.example.data.models.AppLanguage
-import com.example.data.repository.CatechismOutline
+import com.example.data.repository.CatechismStructure
 import com.example.ui.components.ImageCredits
 import com.example.ui.components.ImageCreditsSheet
 import com.example.ui.design.AppChevron
@@ -107,9 +108,8 @@ data class MoreSection(val title: String, val entries: List<MoreEntry>)
 // its caller's section and still renders (nothing is ever dropped).
 private val StudyTags = listOf(
     "nav_catechism", "nav_study_doctrine", "nav_study_mary_jesus",
-    "nav_study_history", "nav_questions", "nav_study_orders"
+    "nav_study_history", "nav_questions", "nav_study_orders", "nav_saints"
 )
-private val InnerLifeTags = listOf("nav_my_path")
 private val ChurchTodayTags = listOf("nav_parishes", "nav_pilgrimage", "nav_churches_news")
 private val SettingsTags = listOf("app_bar_theme_button", "font_settings_button", "settings_welcome_profile", "backup_entry", "app_update_entry", "error_report_entry", "calendar_rules_settings", "app_bar_lang_button", "preferences_recovery_settings")
 
@@ -118,7 +118,7 @@ private val SettingsTags = listOf("app_bar_theme_button", "font_settings_button"
  * bar, one tap away, with a clear order of weight:
  *
  * 1. a quiet hero (Friedrich's meadows) with the "Explorar" title;
- * 2. **Study** as six art-led cards — the reference's misty card: the
+ * 2. **Study** as art-led cards — the reference's misty card: the
  *    painting on the trailing side dissolving into glass, the title and a
  *    one-line promise of what is inside on the leading side, in ink;
  * 3. **Inner life** and **The Church today** as quiet grouped lists with
@@ -151,9 +151,10 @@ fun MoreScreen(
     val all = sections.flatMap { it.entries }
     val byTag = all.associateBy { it.tag }
     val search = byTag["nav_search"]
-    val known = (StudyTags + InnerLifeTags + ChurchTodayTags + SettingsTags + "nav_search").toSet()
+    val readMoreTags = listOf("nav_plans", "nav_scripture_study")
+    val known = (StudyTags + readMoreTags + ChurchTodayTags + SettingsTags + "nav_search").toSet()
     val study = StudyTags.mapNotNull { byTag[it] }
-    val innerLife = InnerLifeTags.mapNotNull { byTag[it] }
+    val readMore = readMoreTags.mapNotNull { byTag[it] }
     val churchToday = ChurchTodayTags.mapNotNull { byTag[it] }
     val settings = SettingsTags.mapNotNull { byTag[it] }
     val leftovers = sections
@@ -194,19 +195,17 @@ fun MoreScreen(
     val modeFallback = if (design.isDark) pick("Oscuro", "Dark", "Escuro") else pick("Claro", "Light", "Claro")
 
     if (appIsLandscapePhone()) {
-        val readMoreTags = setOf("nav_plans", "nav_scripture_study")
-        val readMore = leftovers.flatMap { it.entries }.filter { it.tag in readMoreTags }
         val groups = listOf(
             pick("Descubre", "Discover", "Descubra") to study,
             pick("Leer más", "Read more", "Ler mais") to readMore,
             pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você") to churchToday,
             pick("Ajustes", "Settings", "Ajustes") to (settings + information)
-        ).filter { it.second.isNotEmpty() }.map { it.first to it.second } + leftovers.map { it.title to it.entries }
+        ).filter { it.second.isNotEmpty() } + leftovers.map { it.title to it.entries }
         val twoColumns = appWindowSize().width >= 891.dp
         AppPageLayout(
             kind = AppPageKind.Hub,
             header = {
-                AppHeroHeader(heroAsset, pick("Explorar", "Explore", "Explorar"), height = 120.dp,
+                AppHeroHeader(heroAsset, AppDestination.MORE.title(currentLanguage), height = 120.dp,
                     titleTag = "more_title", modifier = Modifier.testTag("more_hero_photo"))
             },
             supporting = {
@@ -253,7 +252,7 @@ fun MoreScreen(
         item(key = "more_hero") {
             AppHeroHeader(
                 assetPath = heroAsset,
-                title = pick("Explorar", "Explore", "Explorar"),
+                title = AppDestination.MORE.title(currentLanguage),
                 height = 232.dp,
                 titleTag = "more_title",
                 modifier = Modifier.testTag("more_hero_photo")
@@ -293,8 +292,7 @@ fun MoreScreen(
         }
         header("discover", pick("Descubre", "Discover", "Descubra"))
         item(key = "more_discover_grid") {
-            val discover = study.take(6)
-            AppGrid(discover, columns = 2, spacing = 12.dp) { entry, m ->
+            AppGrid(study, columns = 2, spacing = 12.dp) { entry, m ->
                 val info = studyCardInfo(entry.tag, currentLanguage)
                 AppCategoryTile(
                     label = info?.title ?: entry.title,
@@ -305,8 +303,6 @@ fun MoreScreen(
                 )
             }
         }
-        val readMoreTags = setOf("nav_plans", "nav_scripture_study")
-        val readMore = leftovers.flatMap { it.entries }.filter { it.tag in readMoreTags }
         if (readMore.isNotEmpty()) {
             header("read_more", pick("Leer más", "Read more", "Ler mais"))
             item(key = "more_read_more") { EntryGroup(readMore, currentLanguage, modeFallback) }
@@ -314,6 +310,10 @@ fun MoreScreen(
         if (churchToday.isNotEmpty()) {
             header("church_near", pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você"))
             item(key = "more_church_near") { EntryGroup(churchToday, currentLanguage, modeFallback) }
+        }
+        leftovers.forEachIndexed { index, section ->
+            header("other_$index", section.title)
+            item(key = "more_other_$index") { EntryGroup(section.entries, currentLanguage, modeFallback) }
         }
         header("settings", pick("Ajustes", "Settings", "Ajustes"))
         item(key = "more_settings") {
@@ -350,13 +350,13 @@ private fun studyCardInfo(tag: String, language: AppLanguage): StudyCardInfo? {
     }
     return when (tag) {
         "nav_catechism" -> {
-            val n = CatechismOutline.totalParagraphs
+            val n = CatechismStructure.TOTAL_PARAGRAPHS
             // Spanish and Portuguese leave four-digit numbers unseparated.
             val count = if (language == AppLanguage.EN) NumberFormat.getIntegerInstance(Locale.US).format(n) else n.toString()
             StudyCardInfo(
                 "heroes/lumen/catechism.jpg",
                 pick("Catecismo", "Catechism", "Catecismo"),
-                pick("El texto completo: $count puntos", "The full text: $count paragraphs", "O texto completo: $count parágrafos")
+                pick("Índice de $count párrafos · vatican.va", "Index of $count paragraphs · vatican.va", "Índice de $count parágrafos · vatican.va")
             )
         }
         "nav_study_doctrine" -> StudyCardInfo(

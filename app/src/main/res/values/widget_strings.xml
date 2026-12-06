@@ -7,10 +7,10 @@
     <string name="widget_my_path_description">Today\'s habits and the novena or reading plan in progress</string>
     <string name="widget_practices_label">My practices</string>
     <string name="widget_practices_description">Today\'s count of the rule\'s practices, with a word of encouragement</string>
-    <string name="widget_temptations_label">Victories</string>
-    <string name="widget_temptations_description">See today\'s victories and open the form to record a victory</string>
+    <string name="widget_temptations_label">Temptations and victories</string>
+    <string name="widget_temptations_description">Today\'s victories, with a shortcut to record one</string>
     <string name="widget_temptations_today">Today</string>
-    <string name="widget_temptations_victories">Record</string>
+    <string name="widget_temptations_record">Record</string>
     <string name="widget_temptations_overview">Open the temptations and victories tracker</string>
     <string name="widget_temptations_record_victory">Record a victory. Today: %1$s</string>
     <!-- Picker preview and first frame only; the provider writes the live values in the app's language. -->
@@ -21,10 +21,10 @@
     <string name="widget_clock_prayer_now">Now: %1$s</string>
     <string name="widget_clock_prayer_preview">Now: Angelus</string>
     <string name="widget_clock_weather_setup">Add weather</string>
-    <string name="widget_clock_weather_unavailable">No weather data</string>
+    <string name="widget_clock_weather_unavailable">Weather unavailable</string>
     <string name="widget_clock_weather_unavailable_desc">Weather unavailable for %1$s. Tap to change city.</string>
     <string name="widget_clock_weather_desc">%1$s: %2$s, %3$d %4$s. Tap to change city.</string>
-    <string name="widget_clock_temperature">%1$s  %2$d%3$s</string>
+    <string name="widget_clock_temperature">%1$s %2$d%3$s</string>
     <string name="widget_clock_habits_initial">Habits</string>
     <string name="widget_clock_habits">Habits %1$d/%2$d</string>
     <string name="widget_clock_habits_desc">Habits today: %1$d of %2$d completed</string>

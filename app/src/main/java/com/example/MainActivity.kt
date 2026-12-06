@@ -144,6 +144,7 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun acceptReminderIntent(intent: Intent?) {
+        if (intent != null && (intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) != 0) return
         if (intent?.action == com.example.data.reminders.ReminderScheduler.ACTION_OPEN_REMINDER) {
             pendingReminderId = intent.getStringExtra(com.example.data.reminders.ReminderScheduler.EXTRA_ID)
         }

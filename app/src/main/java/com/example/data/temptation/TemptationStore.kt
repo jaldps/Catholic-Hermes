@@ -57,6 +57,7 @@ class TemptationStore(
         preferences.first()[keyFor(dateKey(date))] ?: 0
 
     /** Retrieves both counters from one snapshot, without loading any notes or records from Room. */
+    @androidx.annotation.VisibleForTesting
     internal suspend fun totalsFor(date: LocalDate): Pair<Int, Int> {
         val key = dateKey(date)
         val snapshot = preferences.first()

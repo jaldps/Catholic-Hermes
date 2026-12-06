@@ -4,6 +4,7 @@ import com.example.data.models.AppLanguage
 import com.example.data.news.MassReadingOrigin
 import com.example.data.news.MassReadingPreference
 import com.example.data.news.MassSection
+import com.example.data.news.differentMassGospels
 import com.example.data.news.hasCoreMassReadings
 import com.example.data.news.massCitationReference
 import com.example.data.news.selectMassReadings
@@ -51,6 +52,29 @@ class MassReadingSelectionTest {
         val fallback = selectMassReadings(MassReadingPreference.API, emptyList(), emptyList(), listOf(first),
             AppLanguage.ES, includesSecond = false, calendarMatches = false)
         assertEquals(MassReadingOrigin.INCLUDED, fallback.single().origin)
+    }
+
+    @Test fun responseFromAnotherLiveSourceComesBeforeTheChosenCache() {
+        val vaticanEmpty = vatican.map { it.copy(text = "") }
+        fun select(
+            v: List<MassSection>, other: List<MassSection>, vaticanCached: Boolean = false, apiCached: Boolean = false,
+            preference: MassReadingPreference = MassReadingPreference.VATICAN
+        ) = selectMassReadings(preference, v, other, listOf(psalm), AppLanguage.ES, false, true, vaticanCached, apiCached)
+        assertTrue(select(vaticanEmpty, api).all { it.origin == MassReadingOrigin.API })
+        assertTrue(select(vatican, api, vaticanCached = true).all { it.origin == MassReadingOrigin.API })
+        assertTrue(select(api, api, apiCached = true, preference = MassReadingPreference.API).all { it.origin == MassReadingOrigin.VATICAN })
+        assertTrue(select(vatican, emptyList(), vaticanCached = true).all { it.fromCache })
+        assertEquals(MassReadingOrigin.INCLUDED, select(vaticanEmpty, emptyList()).single().origin)
+    }
+
+    @Test fun differentCelebrationsAndShortFormsAreDistinguishedByGospel() {
+        val shortForm = listOf(gospel.copy(citation = "Lc 10, 21-22"))
+        val otherBook = listOf(gospel.copy(citation = "Jn 17, 1-11"))
+        val otherVerses = listOf(gospel.copy(citation = "Lc 10, 1-9"))
+        assertFalse(differentMassGospels(vatican, shortForm, AppLanguage.ES))
+        assertTrue(differentMassGospels(vatican, otherBook, AppLanguage.ES))
+        assertTrue(differentMassGospels(vatican, otherVerses, AppLanguage.ES))
+        assertFalse(differentMassGospels(vatican, emptyList(), AppLanguage.ES))
     }
 
     @Test fun sundayRequiresSecondReadingAndCitationsDoNotInventVerseParts() {

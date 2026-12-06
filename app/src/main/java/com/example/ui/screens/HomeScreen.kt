@@ -53,6 +53,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import com.example.data.liturgy.CalendarRules
+import com.example.data.notices.FridayPenance
+import com.example.data.notices.NoticeStore
+import com.example.data.notices.penanceOn
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -185,7 +189,8 @@ fun HomeScreen(
     /** «Para ti hoy»: opens the destination of a welcome suggestion (never [AppDestination.HOME]; Home handles that itself). */
     onOpenSuggestion: (AppDestination) -> Unit = {},
     modifier: Modifier = Modifier,
-    onOpenCatechismParagraph: ((Int) -> Unit)? = null
+    onOpenCatechismParagraph: ((Int) -> Unit)? = null,
+    calendarRules: CalendarRules = CalendarRules()
 ) {
     val context = LocalContext.current
     val design = LocalAppDesign.current
@@ -267,6 +272,9 @@ fun HomeScreen(
     // prayer is now and which is next; the lifecycle clock recomputes it each minute.
     val ritualVersion by MorningRitualLog.version
     val todayDate = now.toLocalDate()
+    val noticeStore = remember(context) { NoticeStore(context) }
+    val reminderSettings by noticeStore.settings.collectAsState(initial = null)
+    val fridayPenance = reminderSettings?.fridayPenance ?: FridayPenance.OFF
     val morningRitualOpened = remember(todayDate, ritualVersion) { MorningRitualLog.openedOn(context, todayDate) }
     val prayerMoment = homePrayerMoment(now.hour, morningRitualOpened)
     val prayerDate = remember(todayDate) { com.example.data.liturgy.CalendarDate(now.year, now.monthValue, now.dayOfMonth) }
@@ -395,12 +403,8 @@ fun HomeScreen(
             val ferial = rankText.equals("Feria", true) || rankText.equals("Weekday", true) ||
                 rankText.equals("Féria", true) || rankText.equals("Domingo", true) || rankText.equals("Sunday", true)
             val weekLabel = liturgicalWeek(celebration, currentLanguage)
-            // Only fasting and abstinence rules join the line; the Sunday note ("day of the
-            // Eucharist") would repeat the Sunday's own name (critic, T-072 round 5).
-            val rule = liturgicalDay.fastingRule?.get(currentLanguage)?.trim()
-                ?.takeIf { it.isNotBlank() && liturgicalDay.isFastOrAbstinence }
-            val core = (if (ferial && weekLabel != null) weekLabel else celebration).trim()
-            val detail = listOfNotNull(core.takeIf { it.isNotBlank() }, rule).joinToString(" · ").ifBlank { seasonName }
+            val penance = remember(prayerDate, calendarRules, fridayPenance) { penanceOn(prayerDate, calendarRules, fridayPenance) }
+            val detail = (if (ferial && weekLabel != null) weekLabel else celebration).trim().ifBlank { seasonName }
             AppSeasonCard(
                 season = seasonName,
                 detail = detail,
@@ -409,6 +413,11 @@ fun HomeScreen(
                 tag = "liturgical_calendar_widget",
                 modifier = Modifier.padding(horizontal = gutter)
             )
+            if (penance != null) {
+                Text("${penance.today.get(currentLanguage)} · ${penance.requirements.get(currentLanguage)}",
+                    style = styles.footnote, color = palette.textSecondary,
+                    modifier = Modifier.padding(horizontal = gutter).padding(top = 8.dp).testTag("home_fasting_today"))
+            }
             Spacer(Modifier.height(8.dp))
             AppListGroup(Modifier.testTag("daily_mass_card")) {
                 AppListRow(
@@ -835,7 +844,7 @@ private fun FidelityCard(
         }
         Spacer(Modifier.height(8.dp))
         AppListRow(
-            title = if (largeLabels) strings("Caídas y victorias", "Falls and victories", "Quedas e vitórias") else strings("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
+            title = strings("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
             subtitle = if (largeLabels) strings("Ayuda y oración", "Help and prayer", "Ajuda e oração") else strings("Registra una caída o una victoria", "Record a fall or a victory", "Registre uma queda ou uma vitória"),
             leadingIcon = AppIcons.pair(AppIconSlot.TEMPTATIONS).first,
             onClick = onOpenTemptations,

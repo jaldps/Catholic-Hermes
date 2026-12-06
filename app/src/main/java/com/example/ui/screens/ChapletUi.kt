@@ -187,13 +187,13 @@ internal fun ChapletCatalogSheet(
     var query by rememberSaveable { mutableStateOf("") }
     AppSheet(
         onDismiss = onDismiss,
-        title = lang.pick("Otras coronillas", "Other chaplets", "Outras coroinhas"),
+        title = lang.pick("Otras coronillas", "Other chaplets", "Outros terços"),
         tag = "chaplet_catalog",
         wide = landscape
     ) {
         AppSearchField(
             value = query, onValueChange = { query = it },
-            placeholder = lang.pick("Buscar coronilla", "Search chaplets", "Buscar coroinha"),
+            placeholder = lang.pick("Buscar coronilla", "Search chaplets", "Buscar terço"),
             modifier = Modifier.padding(horizontal = design.spacing.gutter).testTag("chaplet_search")
         )
         Spacer(Modifier.height(design.spacing.cardGap))
@@ -209,7 +209,7 @@ internal fun ChapletCatalogSheet(
             val found = searchChaplets(catalog.all, query, lang)
             if (found.isEmpty()) {
                 Text(
-                    lang.pick("Ninguna coronilla coincide.", "No chaplet matches.", "Nenhuma coroinha corresponde."),
+                    lang.pick("Ninguna coronilla coincide.", "No chaplet matches.", "Nenhum terço corresponde."),
                     style = styles.subhead, color = p.textSecondary,
                     modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp, vertical = 16.dp)
                 )

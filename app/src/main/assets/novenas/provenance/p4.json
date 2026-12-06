@@ -2094,14 +2094,14 @@
   "id": "novena-de-alguinaldos",
   "status": "traditional",
   "origin": {
-   "es": "Tradición navideña colombiana (siglos XVIII-XIX); el texto se atribuye a un franciscano, sin consenso, y ha tenido muchas ediciones.",
-   "en": "Colombian Christmas tradition (18th-19th centuries); the text is attributed to a Franciscan, without consensus, and has had many editions.",
-   "pt": "Tradição natalina colombiana (séculos XVIII-XIX); o texto é atribuído a um franciscano, sem consenso, e teve muitas edições."
+   "es": "Fray Fernando de Jesús Larrea, versión de la Madre María Ignacia (Bertilda Samper Acosta), Novena del Aguinaldo, Hojas de Cultura Popular Colombiana, n.º 72, Bogotá, diciembre de 1956. Texto de dominio público según la ficha de la Biblioteca Virtual Miguel de Cervantes. ES según las transcripciones cotejadas de esta edición, con acentuación actualizada y correcciones de erratas documentadas. EN y PT son traducciones propias fieles.",
+   "en": "Fray Fernando de Jesús Larrea, as revised by Mother María Ignacia (Bertilda Samper Acosta), Novena del Aguinaldo, Hojas de Cultura Popular Colombiana, no. 72, Bogotá, December 1956. Public-domain text according to the Biblioteca Virtual Miguel de Cervantes record. Faithful English and Portuguese translations from the collated Spanish transcriptions, with modernized accents and documented corrections of misprints.",
+   "pt": "Frei Fernando de Jesús Larrea, versão da Madre María Ignacia (Bertilda Samper Acosta), Novena del Aguinaldo, Hojas de Cultura Popular Colombiana, n.º 72, Bogotá, dezembro de 1956. Texto de domínio público segundo a ficha da Biblioteca Virtual Miguel de Cervantes. Traduções próprias e fiéis para o português e o inglês, a partir das transcrições espanholas cotejadas, com acentuação atualizada e correções de erratas documentadas."
   },
   "history": {
-   "es": "La Novena de Aguinaldos, o Novena del Niño Dios, es una tradición navideña muy viva en Colombia y países cercanos. Se reza del 16 al 24 de diciembre, con oraciones diarias, gozos, villancicos y los «aguinaldos» o pequeños regalos. Se emparenta con las posadas y novenas de Navidad españolas, que preparan la fiesta del Nacimiento del Señor (Lc 2,1-20). Por tradición se atribuye a un fraile franciscano, pero la autoría no está establecida y el texto ha cambiado en sus ediciones. Es una devoción familiar y comunitaria.",
-   "en": "The Novena of Aguinaldos, or Novena of the Child God, is a Christmas tradition very much alive in Colombia and nearby countries. It is prayed from December 16 to 24, with daily prayers, joys (gozos), carols and the \"aguinaldos\" or small gifts. It is related to the Spanish posadas and Christmas novenas, which prepare for the feast of the Lord's Birth (Luke 2:1-20). By tradition it is attributed to a Franciscan friar, but authorship is not established and the text has changed over its editions. It is a family and community devotion.",
-   "pt": "A Novena de Aguinaldos, ou Novena do Menino Deus, é uma tradição natalina muito viva na Colômbia e países próximos. É rezada de 16 a 24 de dezembro, com orações diárias, gozos, cantos de Natal e os \"aguinaldos\", pequenos presentes. Relaciona-se com as posadas e novenas de Natal espanholas, que preparam a festa do Nascimento do Senhor (Lc 2,1-20). Por tradição é atribuída a um frade franciscano, mas a autoria não está estabelecida e o texto mudou ao longo das edições. É uma devoção familiar e comunitária."
+   "es": "Esta tradición navideña colombiana se reza del 16 al 24 de diciembre. Del formulario de fray Fernando de Jesús Larrea se conserva una edición de 1843. La Madre María Ignacia publicó su revisión en 1910. Aquí se sigue el testimonio impreso en 1956 que publica su versión y reúne las consideraciones diarias, los gozos y las oraciones comunes.",
+   "en": "This Colombian Christmas tradition is prayed from December 16 to 24. An 1843 edition of Fray Fernando de Jesús Larrea’s form survives. Mother María Ignacia published her revision in 1910. This text follows the 1956 printing of her version, with the daily meditations, the gozos, and the shared prayers.",
+   "pt": "Esta tradição natalina colombiana é rezada de 16 a 24 de dezembro. Conserva-se uma edição de 1843 do formulário de frei Fernando de Jesús Larrea. A Madre María Ignacia publicou sua revisão em 1910. Aqui se segue o impresso de 1956 de sua versão, com as considerações diárias, os gozos e as orações comuns."
   },
   "approval": {
    "es": "El Enchiridion Indulgentiarum (1999), conc. 22, concede indulgencia parcial a quien participa devotamente en la novena celebrada públicamente antes de Navidad.",
@@ -2137,14 +2137,17 @@
    "pt": ""
   },
   "pastoralNote": {
-   "es": "",
-   "en": "",
-   "pt": ""
+   "es": "La oración al Niño Jesús conserva una promesa atribuida por la edición a la Venerable Margarita del Santísimo Sacramento. Es una tradición devocional y una invitación a confiar en Dios al pedir, cuya voluntad y sabiduría guían la respuesta a nuestras súplicas.",
+   "en": "The prayer to the Child Jesus preserves a promise that the edition attributes to Venerable Margaret of the Blessed Sacrament. It is a devotional tradition and an invitation to trust in God, whose will and wisdom guide his answer to our prayers.",
+   "pt": "A oração ao Menino Jesus conserva uma promessa que a edição atribui à Venerável Margarida do Santíssimo Sacramento. É uma tradição devocional e um convite a confiar em Deus, cuja vontade e sabedoria orientam a resposta às nossas súplicas."
   },
   "sources": [
-   "Lc 2,1-20",
-   "Enchiridion Indulgentiarum (1999), conc. 22 (novenas públicas antes de Navidad)",
-   "Tradición navideña colombiana (Novena de Aguinaldos)"
+   "Edición de la Madre María Ignacia, Hojas de Cultura Popular Colombiana, n.º 72, 1956, Biblioteca Digital de Bogotá: https://www.bibliotecadigitaldebogota.gov.co/resources/2092684/",
+   "Biblioteca Virtual Miguel de Cervantes, ficha de dominio público: https://www.cervantesvirtual.com/obra/novena-de-aguinaldo-868626/",
+   "Transcripciones de contraste de la edición de 1956: https://angelguard.app/es/oraciones/novena-de-aguinaldos y https://rosal.app/fiestas/novena-de-navidad/",
+   "Rueda Peñaloza, «Estas palabras…», Nueva Revista de Literaturas Populares 5, 2026, pp. 100–111: https://www.revistas.untref.edu.ar/index.php/nrlp/article/download/2340/2819/",
+   "Conferencia Episcopal de Colombia, pautas y fechas: https://cec.org.co/sistema-informativo/actualidad/pautas-para-vivir-el-ciclo-de-las-manifestaciones-del-senor-adviento",
+   "Enchiridion Indulgentiarum (1999), conc. 22 §1.º (novenas públicas)."
   ]
  },
  {
@@ -2834,7 +2837,7 @@
   "origin": {
    "es": "Oración popular de origen desconocido, difundida sobre todo en el mundo de habla inglesa; se reza desde la fiesta de san Andrés (30 de noviembre) hasta Navidad.",
    "en": "Popular prayer of unknown origin, spread mainly in the English-speaking world; prayed from the feast of St. Andrew (November 30) until Christmas.",
-   "pt": "Oração popular de origem desconhecida, difundida sobretudo no mundo de língua inglesa; reza-se desde a festa de santo André (30 de novembro) até o Natal."
+   "pt": "Oração popular de origem desconhecida, difundida sobretudo no mundo de língua inglesa; reza-se desde a festa de santo André (30 de novembro) até o Natal. O texto em português é tradução própria e fiel do formulário devocional inglês."
   },
   "history": {
    "es": "La oración «Bendita y alabada sea la hora y el momento en que el Hijo de Dios nació de la purísima Virgen María…» se reza tradicionalmente quince veces al día desde el 30 de noviembre, fiesta del apóstol san Andrés, hasta Navidad. Por eso se llama «novena de san Andrés», aunque no dura nueve días y no hay vínculo documentado con el apóstol más allá de la fecha de inicio. Se desconocen su autor y su fecha. Es una devoción privada de Adviento que prepara el nacimiento de Cristo (Lc 2,1-20); no tiene aprobación específica.",
@@ -2875,13 +2878,14 @@
    "pt": ""
   },
   "pastoralNote": {
-   "es": "",
-   "en": "",
-   "pt": ""
+   "es": "Tradicionalmente se reza quince veces al día desde el 30 de noviembre. La Arquidiócesis de Brisbane describe la práctica hasta Nochebuena. Esta ficha permite rezarla también el día de Navidad.",
+   "en": "Traditionally prayed fifteen times a day from November 30. The Archdiocese of Brisbane describes the custom through Christmas Eve. This guide also lets you pray it on Christmas Day.",
+   "pt": "Tradicionalmente, reza-se quinze vezes ao dia a partir de 30 de novembro. A Arquidiocese de Brisbane descreve o costume até a véspera de Natal. Este guia permite rezá-la também no dia de Natal."
   },
   "sources": [
    "Lc 2,1-20",
-   "Calendario Romano General, 30 de noviembre (san Andrés, apóstol)"
+   "Calendario Romano General, 30 de noviembre (san Andrés, apóstol)",
+   "Archdiocese of Brisbane, Saint Andrew Christmas Novena (texto inglês e prática a partir de 30 de novembro): https://brisbanecatholic.org.au/gods-people/saint-andrew-christmas-novena/"
   ]
  },
  {

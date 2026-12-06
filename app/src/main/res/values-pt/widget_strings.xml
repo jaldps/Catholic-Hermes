@@ -6,10 +6,10 @@
     <string name="widget_my_path_description">Os hábitos de hoje e a novena ou o plano de leitura em curso</string>
     <string name="widget_practices_label">Minhas práticas</string>
     <string name="widget_practices_description">Quantas práticas da regra você já fez hoje, com uma palavra de ânimo</string>
-    <string name="widget_temptations_label">Vitórias</string>
-    <string name="widget_temptations_description">Consulte as vitórias de hoje e abra o formulário para registrar uma vitória</string>
+    <string name="widget_temptations_label">Tentações e vitórias</string>
+    <string name="widget_temptations_description">As vitórias de hoje, com atalho para registrar outra</string>
     <string name="widget_temptations_today">Hoje</string>
-    <string name="widget_temptations_victories">Registrar</string>
+    <string name="widget_temptations_record">Registrar</string>
     <string name="widget_temptations_overview">Abrir o acompanhamento de tentações e vitórias</string>
     <string name="widget_temptations_record_victory">Registrar uma vitória. Hoje: %1$s</string>
     <!-- Picker preview and first frame only; the provider writes the live values in the app's language. -->
@@ -20,10 +20,10 @@
     <string name="widget_clock_prayer_now">Agora: %1$s</string>
     <string name="widget_clock_prayer_preview">Agora: Ângelus</string>
     <string name="widget_clock_weather_setup">Adicionar clima</string>
-    <string name="widget_clock_weather_unavailable">Clima sem dados</string>
+    <string name="widget_clock_weather_unavailable">Clima indisponível</string>
     <string name="widget_clock_weather_unavailable_desc">Clima indisponível em %1$s. Toque para trocar a cidade.</string>
     <string name="widget_clock_weather_desc">%1$s: %2$s, %3$d %4$s. Toque para trocar a cidade.</string>
-    <string name="widget_clock_temperature">%1$s  %2$d%3$s</string>
+    <string name="widget_clock_temperature">%1$s %2$d%3$s</string>
     <string name="widget_clock_habits_initial">Hábitos</string>
     <string name="widget_clock_habits">Hábitos %1$d/%2$d</string>
     <string name="widget_clock_habits_desc">Hábitos de hoje: %1$d de %2$d concluídos</string>

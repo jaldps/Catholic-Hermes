@@ -28,12 +28,17 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.Role
@@ -116,9 +121,11 @@ class FullAppScreenshotTest {
     @After fun restoreTimeZone() { TimeZone.setDefault(previousTimeZone) }
 
 
-    private val outputDir = File("build/screenshots/app").also { it.mkdirs() }
+    private val outputDir = File(System.getProperty("fixOne.shotsOutput", "build/screenshots/app")).also { it.mkdirs() }
     private val context get() = ApplicationProvider.getApplicationContext<android.app.Application>()
 
+    private val fixReview = System.getProperty("shots.details") == "fix-one" ||
+        System.getProperty("fixOne.shots") == "true"
     private val only: Set<String>? = System.getProperty("shots.only")
         ?.split(',')?.map { it.trim().lowercase() }?.filter { it.isNotEmpty() }?.toSet()
 
@@ -171,6 +178,11 @@ class FullAppScreenshotTest {
         }
         kotlinx.coroutines.runBlocking {
             store.planProgress.first().keys.forEach { store.restartPlan(it) }
+            if (fixReview) {
+                val reminders = com.example.data.reminders.ReminderStore(context)
+                reminders.setEnabled("morning_prayer", true)
+                reminders.setEnabled("night_prayer", true)
+            }
         }
         val prefs = UserPreferences(
             language = language,
@@ -302,15 +314,83 @@ class FullAppScreenshotTest {
                         compose.activity.window, compose.activity.window.decorView).isAppearanceLightStatusBars
                     println("WROTE ${scrollFile.absolutePath}; light status glyphs = $lightGlyphs")
                 }
-                if (System.getProperty("shots.details") == "true") {
-                    fun detail(name: String, navigate: () -> Unit) {
+                if (fixReview || System.getProperty("shots.details") == "true") {
+                    fun detail(name: String, includeDialog: Boolean = false, navigate: () -> Unit) {
                         navigate()
                         compose.waitForIdle()
                         val image = capture()
+                        if (includeDialog) compose.runOnIdle {
+                            val dialog = checkNotNull(org.robolectric.shadows.ShadowDialog.getLatestDialog())
+                            check(dialog.isShowing) { "The captured confirmation dialog must be showing" }
+                            val decor = checkNotNull(dialog.window).decorView
+                            check(decor.width > 0 && decor.height > 0) { "The confirmation dialog has no layout" }
+                            val canvas = Canvas(image)
+                            canvas.drawColor(android.graphics.Color.argb(96, 0, 0, 0))
+                            canvas.translate((image.width - decor.width) / 2f, (image.height - decor.height) / 2f)
+                            decor.draw(canvas)
+                        }
                         val detailFile = File(outputDir, file.nameWithoutExtension + "_$name.png")
                         detailFile.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
                         image.recycle()
                         println("WROTE ${detailFile.absolutePath}")
+                    }
+                    if (fixReview) {
+                        when (destination) {
+                            AppDestination.MORE -> {
+                                val list = compose.onNodeWithTag("more_screen")
+                                val saints = runCatching { list.performScrollToNode(hasTestTag("nav_saints")) }.isSuccess
+                                if (saints) detail("discover_saints") {
+                                    compose.onNodeWithTag("nav_saints").assertIsDisplayed()
+                                } else detail("discover_without_saints") {
+                                    list.performScrollToNode(hasTestTag("nav_study_orders"))
+                                }
+                            }
+                            AppDestination.PRAYERS -> detail("mercy_and_other_chaplets") {
+                                compose.onNodeWithTag("open_chaplet_row").performScrollTo()
+                            }
+                            AppDestination.BEGINNER -> detail("sources") {
+                                compose.onNodeWithTag("journey_action").performScrollTo()
+                            }
+                            AppDestination.CONFESSION -> {
+                                val list = compose.onNodeWithTag("confession_screen")
+                                val labels = when (language) {
+                                    AppLanguage.ES -> listOf("Prepararme", "Mi lista", "Sacramento")
+                                    AppLanguage.PT -> listOf("Preparar-me", "Minha lista", "Sacramento")
+                                    AppLanguage.EN -> listOf("Prepare", "My list", "Sacrament")
+                                }
+                                fun tab(index: Int) {
+                                    list.performScrollToNode(hasTestTag("confession_tabs"))
+                                    compose.onNode(
+                                        androidx.compose.ui.test.hasText(labels[index]) and
+                                            androidx.compose.ui.test.hasAnyAncestor(hasTestTag("confession_tabs")),
+                                        useUnmergedTree = true
+                                    ).performScrollTo().performClick()
+                                }
+                                detail("tabs") { list.performScrollToNode(hasTestTag("confession_tabs")) }
+                                detail("empty_list") {
+                                    tab(1)
+                                    list.performScrollToNode(hasTestTag("confession_empty_list"))
+                                }
+                                tab(0)
+                                list.performScrollToNode(hasTestTag("confession_section_c1"))
+                                compose.onNodeWithTag("confession_section_c1").performClick()
+                                list.performScrollToNode(hasTestTag("confession_question_single:c1:0"))
+                                compose.onNodeWithTag("confession_question_single:c1:0").performClick()
+                                tab(1)
+                                if (compose.onAllNodesWithTag("confession_finish_erase").fetchSemanticsNodes().isNotEmpty()) {
+                                    detail("erase_dialog", includeDialog = true) {
+                                        compose.onNodeWithTag("confession_finish_erase").performClick()
+                                    }
+                                } else println("SHOT-NOTE confession_finish_erase not present after marking a question")
+                            }
+                            AppDestination.MY_PATH -> detail("temptation_privacy") {
+                                compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_section_temptations"))
+                                compose.onNodeWithTag("my_path_section_temptations").performClick()
+                                compose.onNodeWithTag("temptation_context").performScrollTo()
+                            }
+                            else -> Unit
+                        }
+                        continue
                     }
                     when (destination) {
                         AppDestination.LICENSES -> detail("reader") {
@@ -359,7 +439,7 @@ class FullAppScreenshotTest {
                                 dialogShot("victory_sheet")
                             }
                         }
-                        AppDestination.BOOKMARKS -> if (!landscape) bookmarkDetails(store, prefs.fontSizeScale, ::detail)
+                        AppDestination.BOOKMARKS -> if (!landscape) bookmarkDetails(store, prefs.fontSizeScale) { label, navigate -> detail(label, navigate = navigate) }
                         // T-074: the Leer root and its readers (chapter, Mass, study, lesson), the Catechism reader, a plan.
                         AppDestination.BIBLE -> {
                             fun tr(es: String, en: String, pt: String) = when (language) { AppLanguage.ES -> es; AppLanguage.PT -> pt; else -> en }
@@ -402,13 +482,13 @@ class FullAppScreenshotTest {
                             detail("lesson_scroll") { swipeUp(500) }
                         }
                         AppDestination.CATECHISM -> {
-                            detail("reader") { compose.onNodeWithTag("catechism_part_0").performClick(); compose.waitForIdle(); Thread.sleep(1500) }
-                            detail("reader_scroll") {
-                                compose.onRoot().performTouchInput {
-                                    val start = Offset(centerX, height * 0.72f)
-                                    swipe(start, Offset(start.x, start.y - 800f), durationMillis = 1000)
+                            detail("viewer_offline") {
+                                compose.onNode(hasScrollToNodeAction() and hasAnyAncestor(hasTestTag("catechism_screen")))
+                                    .performScrollToNode(hasTestTag("catechism_part_0"))
+                                compose.onNodeWithTag("catechism_part_0").performClick()
+                                compose.waitUntil(15_000) {
+                                    compose.onAllNodesWithTag("catechism_viewer_offline", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
                                 }
-                                compose.waitForIdle()
                             }
                             // Back on the index: «Continuar la lectura», the one featured card.
                             detail("continue") {
@@ -436,11 +516,8 @@ class FullAppScreenshotTest {
                             compose.waitForIdle()
                         }
                         AppDestination.CONFESSION -> {
-                            detail("list") { compose.onNodeWithText("Mi lista").performClick(); compose.waitForIdle() }
-                            detail("erase_dialog") {
-                                compose.onNodeWithTag("confession_finish_erase").performClick()
-                                compose.waitForIdle()
-                            }
+                            // The erase dialog needs a marked question; the details pass above captures it.
+                            detail("list") { compose.onNodeWithText(when (language) { AppLanguage.ES -> "Mi lista"; AppLanguage.PT -> "Minha lista"; AppLanguage.EN -> "My list" }).performClick(); compose.waitForIdle() }
                         }
                         AppDestination.SEARCH -> detail("empty") {
                             compose.onNodeWithTag("search_field").performTextInput("zzzzqxt073")
@@ -622,8 +699,8 @@ class FullAppScreenshotTest {
                     CompositionLocalProvider(LocalInspectionMode provides true) {
                         val items = AppDestination.tabs.map { destination ->
                             val (outline, solid) = com.example.ui.design.AppIcons.pair(destination.iconSlot)
-                            com.example.ui.design.AppNavItem(destination.tabLabel(case.lang), outline, solid,
-                                destination.tag, destination.compactTabLabel(case.lang))
+                            com.example.ui.design.AppNavItem(destination.dockTitle(case.lang), outline, solid,
+                                destination.tag)
                         }
                         com.example.ui.design.AppScaffold("", items, case.active, {}) {}
                     }
@@ -636,6 +713,33 @@ class FullAppScreenshotTest {
             compose.waitForIdle()
             val w = widthDp * 2
             val h = heightDp * 2
+            compose.runOnIdle {
+                val view = appComposeView()
+                view.layoutParams = view.layoutParams.apply { width = w; height = h }
+                view.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+                view.layout(0, 0, w, h)
+            }
+            compose.waitForIdle()
+            val expected = when (case.lang) {
+                AppLanguage.ES -> listOf("Inicio", "Orar", "Leer", "Mi camino", "Explorar")
+                AppLanguage.EN -> listOf("Home", "Pray", "Read", "Path", "Explore")
+                AppLanguage.PT -> listOf("Início", "Orar", "Ler", "Rota", "Explorar")
+            }
+            AppDestination.tabs.zip(expected).forEach { (destination, label) ->
+                compose.onNodeWithTag(destination.tag).assertTextEquals(label).assertIsDisplayed()
+                compose.onNode(hasText(label) and hasAnyAncestor(hasTestTag(destination.tag)), useUnmergedTree = true)
+                    .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { layout ->
+                        val results = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+                        layout(results)
+                        val text = results.single()
+                        check(text.lineCount == 1 && !text.didOverflowHeight &&
+                            text.getLineLeft(0) >= -1f && text.getLineRight(0) <= text.size.width + 1f) {
+                            "$case · $label · ${text.size} · ${text.lineCount} lines · " +
+                                "width overflow=${text.didOverflowWidth} height overflow=${text.didOverflowHeight}"
+                        }
+                    }
+            }
             val crop = 128 * 2
             val bitmap = compose.runOnIdle {
                 val view = appComposeView()

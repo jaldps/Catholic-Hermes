@@ -8,14 +8,14 @@
     "pt": "24 Glórias a Santa Teresinha"
   },
   "summary": {
-    "es": "24 cuentas por los 24 años de Santa Teresita, con oraciones propias en cada cuenta.",
-    "en": "24 beads for the 24 years of St Thérèse, with proper prayers on each bead.",
-    "pt": "24 contas pelos 24 anos de Santa Teresinha, com orações próprias em cada conta."
+    "es": "24 Glorias en acción de gracias por los 24 años de Santa Teresita.",
+    "en": "Twenty-four Glory Bes in thanksgiving for the 24 years of St Thérèse’s life.",
+    "pt": "24 Glórias ao Pai em ação de graças pelos 24 anos de Santa Teresinha."
   },
   "instrument": {
-    "es": "Rosario de 25 cuentas: 24 y una adicional separadas por una medalla de Santa Teresa.",
-    "en": "Rosary of 25 beads: 24 plus one additional bead separated by a medal of St Thérèse.",
-    "pt": "Terço de 25 contas: 24 e uma adicional separadas por uma medalha de Santa Teresinha."
+    "es": "24 cuentas para los Glorias. La oración preparatoria y la súplica final se rezan aparte.",
+    "en": "24 beads for the Glory Bes. Say the preparatory and closing prayers separately.",
+    "pt": "24 contas para os Glórias ao Pai. Reze a oração preparatória e a súplica final à parte."
   },
   "when": {
     "es": "Uso libre.",
@@ -27,57 +27,45 @@
     {
       "kind": "small",
       "count": 24
-    },
-    {
-      "kind": "medal"
-    },
-    {
-      "kind": "small"
     }
   ],
   "steps": [
     {
+      "text": {
+        "es": "Santísima Trinidad, Padre, Hijo y Espíritu Santo, yo te agradezco todos los favores y todas las gracias con que enriqueciste el alma de tu amiga Teresita del Niño Jesús durante los 24 años que pasó en la tierra y por los méritos de tan querida Santita, te ruego me concedas la gracia que con fervor te pido, si es conforme a tu Santa Voluntad y para la salvación de mi alma. Amén.",
+        "en": "Most Holy Trinity, Father, Son and Holy Spirit, I thank you for all the favors and graces with which you enriched the soul of your friend Thérèse of the Child Jesus during her 24 years on earth. Through the merits of this beloved little saint, I ask you to grant me the grace I fervently seek, if it is in keeping with your holy will and for the salvation of my soul. Amen.",
+        "pt": "Santíssima Trindade, Pai, Filho e Espírito Santo, agradeço-vos todos os favores e todas as graças com que enriquecestes a alma de vossa amiga Teresinha do Menino Jesus durante os 24 anos que passou na terra. Pelos méritos de tão querida santinha, rogo-vos que me concedais a graça que com fervor vos peço, se for conforme à vossa santa vontade e para a salvação da minha alma. Amém."
+      },
+      "rubric": {
+        "es": "Oración preparatoria",
+        "en": "Preparatory prayer",
+        "pt": "Oração preparatória"
+      }
+    },
+    {
       "bead": 0,
-      "text": {
-        "es": "Santa Teresa del Niño Jesús y de la Santa Faz, recuerda tu promesa de hacer el bien en la tierra, derrama tu lluvia de rosas en abundancia sobre los que te invocan, y alcánzanos de Dios las gracias que esperamos de su infinita bondad. Amén",
-        "en": "St Thérèse of the Child Jesus and the Holy Face, remember your promise to do good on earth, pour your rain of roses abundantly on those who invoke you, and obtain for us from God the graces we hope for from his infinite goodness. Amen",
-        "pt": "Santa Teresinha do Menino Jesus e da Sagrada Faz, lembra-te da tua promessa de fazer o bem na terra, derrama a tua chuva de rosas em abundância sobre os que te invocam e alcança-nos de Deus as graças que esperamos da sua infinita bondade. Amém"
-      },
-      "repeat": 24
-    },
-    {
-      "bead": 1,
+      "prayerRef": "glory_be",
+      "repeat": 24,
       "rubric": {
-        "es": "En la medalla",
-        "en": "At the medal",
-        "pt": "Na medalha"
-      },
-      "prayerRef": "our_father",
-      "meditation": {
-        "es": "Oh Padre nuestro celestial, que, por medio de santa Teresa del Niño Jesús, quieres recordar al mundo el Amor misericordioso que llena tu corazón y la confianza filial que debemos tener en ti, te damos humildemente gracias por haber colmado de tanta gloria a la que fue siempre tu hija más fiel, y por haberle dado un poder maravilloso para atraer hacia ti cada día un gran número de almas que te alabarán eternamente",
-        "en": "O heavenly Father, who through St Thérèse of the Child Jesus wish to remind the world of the merciful Love that fills your heart and of the filial trust we ought to have in you, we humbly thank you for having filled with such glory her who was always your most faithful daughter, and for having given her a wonderful power to draw to you each day a great number of souls who will praise you eternally",
-        "pt": "Ó Pai celestial, que, por meio de Santa Teresinha do Menino Jesus, queres recordar ao mundo o Amor misericordioso que enche o teu coração e a confiança filial que devemos ter em ti, damos-te humildemente graças por teres colmado de tanta glória a que foi sempre a tua filha mais fiel, e por lhe teres dado um poder maravilhoso para atrair a ti cada dia um grande número de almas que te louvarão eternamente"
+        "es": "Pide la gracia que deseas alcanzar. Reza un Gloria al Padre en cada cuenta.",
+        "en": "Ask for the grace you seek. Say a Glory Be on each bead.",
+        "pt": "Peça a graça que deseja alcançar. Reze um Glória ao Pai em cada conta."
       }
     },
     {
-      "bead": 2,
       "text": {
-        "es": "Oh Santa Teresa del Niño Jesús y de la Santa Faz, que mereciste ser proclamada Patrona de las misiones católicas en todo el mundo y Doctora de la Iglesia, recuerda tu promesa de ayudar a los sacerdotes, a los misioneros y a toda la Iglesia",
-        "en": "O St Thérèse of the Child Jesus and the Holy Face, who were worthy to be proclaimed Patroness of the Catholic missions throughout the world and Doctor of the Church, remember your promise to help priests, missionaries and the whole Church",
-        "pt": "Ó Santa Teresinha do Menino Jesus e da Sagrada Faz, que mereceste ser proclamada Padroeira das missões católicas em todo o mundo e Doutora da Igreja, lembra-te da tua promessa de ajudar os sacerdotes, os missionários e toda a Igreja"
+        "es": "Santa Teresita, acordate de tu promesa de hacer el bien sobre la Tierra; derramá con abundancia tu lluvia de rosas sobre los que te invocamos, y alcanzanos de Dios las gracias que de su bondad infinita esperamos. Amén.",
+        "en": "St Thérèse, remember your promise to do good on earth. Pour down your shower of roses in abundance on us who invoke you, and obtain from God the graces we hope for from his infinite goodness. Amen.",
+        "pt": "Santa Teresinha, lembrai-vos de vossa promessa de fazer o bem na terra. Derramai com abundância vossa chuva de rosas sobre nós, que vos invocamos, e alcançai-nos de Deus as graças que esperamos de sua infinita bondade. Amém."
       },
       "rubric": {
-        "es": "En la última cuenta, seguida de un Padre Nuestro",
-        "en": "On the last bead, followed by an Our Father",
-        "pt": "Na última conta, seguida de um Pai-Nosso"
+        "es": "Oración final",
+        "en": "Closing prayer",
+        "pt": "Oração final"
       }
-    },
-    {
-      "bead": 2,
-      "prayerRef": "our_father"
     }
   ],
-  "notes": "Texto literal de Hozana. El título «24 Glorias» no coincide con el cuerpo, que prescribe oraciones propias: se conservan el título y las oraciones literales de la fuente. La «Oración complementaria» opcional de François Lugan no se añade porque la fuente no ofrece traducción publicada EN/PT y la regla de auditoría prohíbe inventarla; queda documentada aquí.",
+  "notes": "Fundación La Santa Faz, tríptico p. 2. Según ese formulario, las 24 cuentas corresponden a 24 Gloria Patri. La súplica a santa Teresita está al final. Se usa el bloque de oración sin la letanía complementaria. Se conserva el identificador de catálogo HZ-08.",
   "image": "teresita-24-glorias",
   "variables": [],
   "promise": null,
@@ -91,8 +79,8 @@
   },
   "sources": [
     {
-      "title": "Hozana · Santo Rosario",
-      "url": "https://hozana.org/es/oracion/santo-rosario/santa-teresita"
+      "title": "Fundación La Santa Faz · Novena de los 24 Glorias, p. 2",
+      "url": "https://santafaz.org.ar/wp-content/uploads/2022/07/Trii%CC%80ptico-Santa-Teresita-5.pdf"
     }
   ]
 }

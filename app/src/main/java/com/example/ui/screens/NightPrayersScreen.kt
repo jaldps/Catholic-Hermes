@@ -237,7 +237,7 @@ fun NightPrayersScreen(
             }
             else -> {
                 GuidedOfficeView(
-                    title = currentLanguage.pick("Ritual Nocturno", "Night Ritual", "Ritual Noturno"),
+                    title = nightRitualTitle.get(currentLanguage),
                     intro = currentLanguage.pick(
                         "Nueve oraciones sencillas antes de dormir, de la señal de la cruz a la acción de gracias por el día.",
                         "Nine simple prayers before sleep, from the sign of the cross to thanks for the day.",
@@ -287,7 +287,7 @@ private fun NightOfficePicker(language: AppLanguage, selectedOffice: Int, onOpen
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val tiles = listOf(
-        Triple(2, language.pick("Ritual Nocturno", "Night Ritual", "Ritual Noturno"), Icons.Outlined.Bedtime),
+        Triple(2, nightRitualTitle.get(language), Icons.Outlined.Bedtime),
         Triple(0, language.pick("Devocional", "Devotional", "Devocional"), Icons.Outlined.AutoStories),
         Triple(1, language.pick("Examen Ignaciano", "Ignatian Examen", "Exame Inaciano"), Icons.Outlined.NightsStay)
     )
@@ -531,7 +531,7 @@ private fun ComplineView(
             OfficePart(
                 number = 5,
                 caption = currentLanguage.pick("Lectura breve y responsorio", "Short reading and responsory", "Leitura breve e responsório"),
-                reference = compline.readingReference,
+                reference = compline.readingReference.get(currentLanguage),
                 latinText = compline.responsoryLatin,
                 latinShown = 5 in latinParts,
                 onToggleLatin = { toggleLatin(5) },

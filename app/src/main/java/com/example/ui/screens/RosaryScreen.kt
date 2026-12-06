@@ -1296,7 +1296,7 @@ fun RosaryScreen(
                 .testTag(actionTag).semantics {
                     contentDescription = when {
                         labelInDecade -> lang.pick("Ver el misterio", "About this mystery", "Ver o mistério")
-                        chaplet != null -> lang.pick("Sobre esta coronilla", "About this chaplet", "Sobre esta coroinha")
+                        chaplet != null -> lang.pick("Sobre esta coronilla", "About this chaplet", "Sobre este terço")
                         else -> lang.pick("Créditos de la imagen", "Image credits", "Créditos da imagem")
                     }
                 }) {
@@ -2194,7 +2194,7 @@ private fun OptionsSheet(
             AppListRow(lang.pick("Tamaño y tipo de letra", "Text size and font", "Tamanho e tipo de letra"),
                 onClick = onReading, modifier = Modifier.testTag("rosary_reading_settings"))
             AppListRow(
-                lang.pick("Ver otras coronillas", "Browse other chaplets", "Ver outras coroinhas"),
+                lang.pick("Ver otras coronillas", "Browse other chaplets", "Ver outros terços"),
                 onClick = onOpenCatalogue, modifier = Modifier.testTag("other_chaplets_segment")
             )
         }
@@ -2319,22 +2319,8 @@ private fun OptionsSheet(
         }
         if (spec.isMercy) {
             Spacer(Modifier.height(24.dp))
-            Column(Modifier.padding(horizontal = design.spacing.gutter + 8.dp)) {
-                Text(
-                    lang.pick(
-                        "«A las tres de la tarde implora mi misericordia… En esta hora nada le será negado al alma que lo pida».",
-                        "“At three o’clock, implore My mercy… In this hour nothing will be denied the soul that makes a request of Me.”",
-                        "«Às três horas da tarde, implora a minha misericórdia… Nesta hora, nada será negado à alma que o pedir»."
-                    ),
-                    style = styles.reading.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic),
-                    color = p.textPrimary
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    lang.pick("Diario de Santa Faustina", "Diary of Saint Faustina", "Diário de Santa Faustina"),
-                    style = styles.footnote, color = p.textSecondary
-                )
-            }
+            MercyPracticeGuide(lang, MercyPractice.CHAPLET,
+                Modifier.padding(horizontal = if (landscape) 8.dp else design.spacing.gutter))
         }
     }
     AppSheet(

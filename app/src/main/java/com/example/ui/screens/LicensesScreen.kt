@@ -10,6 +10,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Collections
+import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -142,20 +143,33 @@ fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit)
                                 modifier = Modifier.testTag("licenses_image_credits")
                             )
                             AppListRow(
-                                title = "Open-Meteo · GeoNames",
+                                title = pick("Catecismo de la Iglesia Católica", "Catechism of the Catholic Church", "Catecismo da Igreja Católica"),
                                 subtitle = pick(
-                                    "Datos meteorológicos y de ciudades · CC BY 4.0. Temperaturas redondeadas y códigos representados con símbolos.",
-                                    "Weather and city data · CC BY 4.0. Temperatures rounded and codes displayed as symbols.",
-                                    "Dados meteorológicos e de cidades · CC BY 4.0. Temperaturas arredondadas e códigos apresentados com símbolos."
+                                    "Enlaces a vatican.va · © Libreria Editrice Vaticana. La app no incluye el texto.",
+                                    "Links to vatican.va · © Libreria Editrice Vaticana. The app does not include the text.",
+                                    "Links para vatican.va · © Libreria Editrice Vaticana. O app não inclui o texto."
                                 ),
-                                onClick = { runCatching { uriHandler.openUri("https://open-meteo.com/en/license") } },
-                                modifier = Modifier.testTag("licenses_weather_credits")
+                                onClick = {
+                                    runCatching {
+                                        uriHandler.openUri(pick(
+                                            "https://www.vatican.va/archive/catechism_sp/index_sp.html",
+                                            "https://www.vatican.va/archive/ENG0015/_INDEX.HTM",
+                                            "https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html"
+                                        ))
+                                    }
+                                },
+                                modifier = Modifier.testTag("licenses_catechism_links")
                             )
                             AppListRow(
-                                title = "Creative Commons Attribution 4.0",
-                                subtitle = pick("Licencia de los datos del clima", "Weather data licence", "Licença dos dados meteorológicos"),
-                                onClick = { runCatching { uriHandler.openUri("https://creativecommons.org/licenses/by/4.0/") } },
-                                modifier = Modifier.testTag("licenses_weather_cc_by")
+                                title = "Open-Meteo · GeoNames",
+                                subtitle = pick(
+                                    "Datos del clima y de ciudades · CC BY 4.0 · Adaptados",
+                                    "Weather and city data · CC BY 4.0 License · Adapted",
+                                    "Dados do clima e de cidades · CC BY 4.0 · Adaptados"
+                                ),
+                                leadingIcon = Icons.Outlined.Cloud,
+                                onClick = { runCatching { uriHandler.openUri("https://open-meteo.com/en/license") } },
+                                modifier = Modifier.testTag("licenses_weather_credits")
                             )
                         }
                     }

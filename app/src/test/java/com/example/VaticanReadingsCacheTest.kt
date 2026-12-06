@@ -41,6 +41,18 @@ class VaticanReadingsCacheTest {
         assertNotNull(cache.read(AppLanguage.ES, "2026-10-10"))
     }
 
+    @Test fun apiCacheStaysSeparateAndExpiresWithTheVaticanCache() {
+        val cache = VaticanReadingsCache(tmp.newFolder())
+        cache.write(AppLanguage.ES, "2026-10-01", "feed")
+        cache.writeApi(AppLanguage.ES, "2026-10-01", "api")
+        assertEquals("feed", cache.read(AppLanguage.ES, "2026-10-01"))
+        assertEquals("api", cache.readApi(AppLanguage.ES, "2026-10-01"))
+        assertNull(cache.readApi(AppLanguage.EN, "2026-10-01"))
+        cache.writeApi(AppLanguage.ES, "2026-10-08", "new-day")
+        assertNull(cache.readApi(AppLanguage.ES, "2026-10-01"))
+        assertNull(cache.read(AppLanguage.ES, "2026-10-01"))
+    }
+
     @Test fun orderIsNetworkThenCacheThenNothing() = runBlocking {
         val cache = VaticanReadingsCache(tmp.newFolder())
         val xml = feed("es")

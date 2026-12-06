@@ -24,7 +24,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalInspectionMode
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performClick
@@ -48,7 +47,6 @@ import com.example.ui.design.LocalScreenFrame
 import com.example.ui.design.ScreenFrame
 import com.example.ui.screens.BibleScreen
 import com.example.ui.AppDestination
-import com.example.ui.theme.LocalAppTextStyles
 import com.example.ui.theme.SanctaFidesTheme
 import org.junit.Before
 import org.junit.Rule
@@ -111,13 +109,9 @@ class BibleAreaScreenshotTest {
             compose.setContent {
                 val state = current ?: return@setContent
                 SanctaFidesTheme(designLanguage = identity, fontScale = textScale, darkModeSetting = if (dark) "DARK" else "LIGHT") {
-                    val largeNav = LocalAppTextStyles.current.navLabel.fontSize.value * LocalDensity.current.fontScale > 18f
                     val nav = AppDestination.tabs.map { destination ->
                         val (resting, active) = AppIcons.pair(destination.iconSlot)
-                        val label = if (destination == AppDestination.MORE && largeNav) when (language) {
-                            AppLanguage.ES -> "Más"; AppLanguage.EN -> "More"; AppLanguage.PT -> "Mais"
-                        } else destination.tabLabel(language)
-                        AppNavItem(label, resting, selectedIcon = active, tag = destination.tag)
+                        AppNavItem(destination.dockTitle(language), resting, selectedIcon = active, tag = destination.tag)
                     }
                     CompositionLocalProvider(LocalInspectionMode provides true) {
                         key(state) {

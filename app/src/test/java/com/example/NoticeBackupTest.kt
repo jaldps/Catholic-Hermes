@@ -10,6 +10,7 @@ import com.example.data.backup.BackupService
 import com.example.data.backup.RestoreMode
 import com.example.data.local.SanctaFidesDatabase
 import com.example.data.notices.NoticeStore
+import com.example.data.notices.FridayPenance
 import com.example.data.notices.NoticeType
 import com.example.data.persistence.PersonalDataCommands
 import com.example.data.prefs.UserPreferencesStore
@@ -75,13 +76,17 @@ class NoticeBackupTest {
         source.notices.setEnabled(NoticeType.FEAST_EVE, true)
         source.notices.setTime(NoticeType.FEAST_EVE, 20, 15)
         source.notices.setEnabled(NoticeType.HOLY_DAY_OF_OBLIGATION, true)
-        source.notices.setObligationDays(setOf("all_saints", "christmas_day"))
+        source.notices.setObligationDays(setOf("all_saints", "christmas_day"), followTransfer = true)
+        source.notices.setFridayPenance(FridayPenance.OTHER, 19, 0, enable = true)
         val file = source.service.export(password.toCharArray())
         target.service.apply(target.service.preview(file, password.toCharArray()), RestoreMode.REPLACE)
         val restored = target.notices.settings.first()
         assertTrue(restored.pref(NoticeType.FEAST_EVE).enabled)
         assertEquals(20, restored.pref(NoticeType.FEAST_EVE).hour); assertEquals(15, restored.pref(NoticeType.FEAST_EVE).minute)
         assertTrue(restored.pref(NoticeType.HOLY_DAY_OF_OBLIGATION).enabled)
+        assertTrue(restored.obligationFollowTransfer)
+        assertTrue(restored.pref(NoticeType.FAST_ABSTINENCE).enabled)
+        assertEquals(FridayPenance.OTHER, restored.fridayPenance)
         assertFalse(restored.pref(NoticeType.SUNDAY_MASS).enabled)
         assertEquals(setOf("all_saints", "christmas_day"), restored.obligationDays)
     }

@@ -207,7 +207,7 @@ fun BeginnerJourneyScreen(currentLanguage: AppLanguage, onOpenBible: () -> Unit,
         l.journey("Un ritmo sostenible", "A sustainable rhythm", "Um ritmo sustentável")
     )
     val bodies = listOf(
-        l.journey("Lee Juan 1,35–39. Jesús pregunta: «¿Qué buscan?». No necesitas tener todas las respuestas. Quédate un momento con esa pregunta y dile qué buscas.", "Read John 1:35–39. Jesus asks, ‘What are you looking for?’ You do not need every answer. Stay with that question for a moment and tell him what you seek.", "Leia João 1,35–39. Jesus pergunta: ‘Que procurais?’. Você não precisa ter todas as respostas. Fique um momento com essa pergunta e diga o que procura."),
+        l.journey("Lee Jn 1,35–39. Jesús pregunta: «¿Qué buscan?». No necesitas tener todas las respuestas. Quédate un momento con esa pregunta y dile qué buscas.", "Read John 1:35–39. Jesus asks, ‘What are you looking for?’ You do not need every answer. Stay with that question for a moment and tell him what you seek.", "Leia Jo 1,35–39. Jesus pergunta: ‘Que procurais?’. Você não precisa ter todas as respostas. Fique um momento com essa pergunta e diga o que procura."),
         l.journey("Puedes empezar: «Dios, aquí estoy. Ayúdame a conocerte». Habla con tus propias palabras y deja un momento de silencio. Después, reza el Padre Nuestro despacio; Jesús enseñó esta oración a sus discípulos.", "You can begin: ‘God, here I am. Help me to know you.’ Speak in your own words and leave a little silence. Then pray the Lord’s Prayer slowly; Jesus taught this prayer to his disciples.", "Você pode começar: ‘Deus, aqui estou. Ajuda-me a te conhecer’. Fale com suas palavras e faça um pouco de silêncio. Depois, reze o Pai-Nosso devagar; Jesus ensinou esta oração aos discípulos."),
         l.journey("Evangelio significa buena noticia. Los cuatro Evangelios anuncian la vida, muerte y resurrección de Jesús. Empieza con unos versículos de Juan; pregunta qué hace Jesús y cómo puedes responder hoy.", "Gospel means good news. The four Gospels proclaim Jesus’ life, death and resurrection. Begin with a few verses of John; ask what Jesus does and how you could respond today.", "Evangelho significa boa notícia. Os quatro Evangelhos anunciam a vida, morte e ressurreição de Jesus. Comece com alguns versículos de João; pergunte o que Jesus faz e como responder hoje."),
         l.journey("Esta guía sigue el rito romano. Llega unos minutos antes; puedes sentarte y observar. La Misa reúne escucha de la Escritura, oración, ofrenda y Eucaristía. Sigue a la asamblea al sentarte o ponerte de pie, si puedes. No tienes que recibir la Comunión: permanece en tu lugar si no eres católico o no estás preparado para recibir. Un sacerdote puede orientarte personalmente. Confirma los horarios con la parroquia.", "This guide follows the Roman Rite. Arrive a few minutes early; you are welcome to sit and observe. Mass brings together Scripture, prayer, offering and Eucharist. Follow the congregation’s sitting and standing as you are able. You need not receive Communion: remain in your place if you are not Catholic or are not prepared to receive. A priest can guide you personally. Confirm times with the parish.", "Este guia segue o rito romano. Chegue alguns minutos antes; você pode sentar e observar. A Missa reúne Escritura, oração, oferenda e Eucaristia. Acompanhe a assembleia ao sentar e levantar, conforme puder. Você não precisa comungar: permaneça no lugar se não é católico ou não está preparado. Um sacerdote pode orientar você pessoalmente. Confirme os horários com a paróquia."),
@@ -215,8 +215,28 @@ fun BeginnerJourneyScreen(currentLanguage: AppLanguage, onOpenBible: () -> Unit,
         l.journey("La fe se vive con otros. Una parroquia es una comunidad local para la Misa, los sacramentos y el servicio. Si deseas hacerte católico, pregunta por el proceso local de iniciación cristiana. Puedes pedir una conversación sin comprometerte a nada.", "Faith is lived with others. A parish is a local community for Mass, the sacraments and service. If you wish to become Catholic, ask about the local Christian initiation process. You can request a conversation without making a commitment.", "A fé é vivida com outros. Uma paróquia é uma comunidade local para a Missa, os sacramentos e o serviço. Se deseja se tornar católico, pergunte pelo processo local de iniciação cristã. Você pode pedir uma conversa sem compromisso."),
         l.journey("Elige algo pequeño: unos minutos de oración, un pasaje del Evangelio y un gesto concreto de caridad. La vida sacramental y la comunidad sostienen este camino. Un día perdido es una invitación a volver, no una medida de tu valor ante Dios.", "Choose something small: a few minutes of prayer, a Gospel passage and a concrete act of charity. Sacramental life and community sustain this path. A missed day is an invitation to return, never a measure of your worth before God.", "Escolha algo pequeno: alguns minutos de oração, uma passagem do Evangelho e um gesto concreto de caridade. A vida sacramental e a comunidade sustentam este caminho. Um dia perdido é um convite a voltar, nunca uma medida de seu valor diante de Deus.")
     )
-    val sources = listOf("John 1:35–39", "Matthew 6:9–13; CCC 2759", "CCC 125–127", "CCC 1346–1355, 1385; Code of Canon Law 844 §1, 916", "CCC 1451–1460; Code of Canon Law 916, 988 §1", "CCC 1212, 2179", "CCC 2447, 2697–2699")
-    val sourceUrls = listOf("https://bible.usccb.org/bible/john/1", "https://www.vatican.va/archive/ENG0015/_INDEX.HTM", "https://www.vatican.va/archive/ENG0015/_INDEX.HTM", "https://www.usccb.org/prayer-and-worship/the-mass/order-of-mass", "https://www.vatican.va/archive/ENG0015/_INDEX.HTM", "https://www.vatican.va/archive/ENG0015/_INDEX.HTM", "https://www.vatican.va/archive/ENG0015/_INDEX.HTM")
+    val sources = listOf(
+        l.journey("Jn 1,35–39", "John 1:35–39", "Jo 1,35–39"),
+        l.journey("Mt 6,9–13 · CEC 2759", "Matthew 6:9–13 · CCC 2759", "Mt 6,9–13 · CIC 2759"),
+        l.journey("CEC 125–127", "CCC 125–127", "CIC 125–127"),
+        l.journey("CEC 1346–1355, 1385 · CIC cc. 844 §1, 916", "CCC 1346–1355, 1385 · Code of Canon Law cc. 844 §1, 916", "CIC 1346–1355, 1385 · Código de Direito Canônico, cân. 844 §1 e 916"),
+        l.journey("CEC 1451–1460 · CIC cc. 916, 988 §1", "CCC 1451–1460 · Code of Canon Law cc. 916, 988 §1", "CIC 1451–1460 · Código de Direito Canônico, cân. 916 e 988 §1"),
+        l.journey("CEC 1212, 2179", "CCC 1212, 2179", "CIC 1212, 2179"),
+        l.journey("CEC 2447, 2697–2699", "CCC 2447, 2697–2699", "CIC 2447, 2697–2699")
+    )
+    val catechismSource = l.journey(
+        "https://www.vatican.va/archive/catechism_sp/index_sp.html",
+        "https://www.vatican.va/archive/ENG0015/_INDEX.HTM",
+        "https://www.vatican.va/archive/cathechism_po/index_new/prima-pagina-cic_po.html"
+    )
+    val otherSource = when (selected) {
+        3, 4 -> l.journey(
+            "https://www.vatican.va/archive/cod-iuris-canonici/cic_index_sp.html",
+            "https://www.vatican.va/archive/cod-iuris-canonici/cic_index_en.html",
+            "https://www.vatican.va/archive/cod-iuris-canonici/portuguese/codex-iuris-canonici_po.pdf"
+        )
+        else -> null
+    }
     AppEdgeToEdge()
     val uri = androidx.compose.ui.platform.LocalUriHandler.current
     val gutter = design.spacing.gutter
@@ -256,15 +276,20 @@ fun BeginnerJourneyScreen(currentLanguage: AppLanguage, onOpenBible: () -> Unit,
                     AppSecondaryCapsule(l.journey("Paso siguiente", "Next step", "Próximo passo"), onClick = { selected++; store.advance(selected); if (selected == titles.lastIndex) store.complete() }, fillWidth = true, tag = "journey_next")
                 }
                 Spacer(Modifier.height(14.dp))
-                Text(l.journey("Guía editorial · Fuentes: ", "Editorial guide · Sources: ", "Guia editorial · Fontes: ") + sources[selected], style = styles.footnote, color = p.textSecondary)
-                Row(
-                    Modifier.heightIn(min = 48.dp).lumenPress({ uri.openUri(sourceUrls[selected]) }, 0.97f).testTag("journey_source"),
+                Text(l.journey("Fuentes · ", "Sources · ", "Fontes · ") + sources[selected], style = styles.footnote, color = p.textSecondary)
+                if (selected != 0) Row(
+                    Modifier.heightIn(min = 48.dp).lumenPress({ uri.openUri(catechismSource) }, 0.97f).testTag("journey_source"),
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
                 ) {
-                    Text(l.journey("Consultar la fuente", "Read the source", "Consultar a fonte"), style = styles.subhead.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), color = p.accent)
+                    Text(l.journey("Consultar el Catecismo", "Read the Catechism", "Consultar o Catecismo"), style = styles.subhead.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), color = p.accent)
                     Spacer(Modifier.width(6.dp))
                     androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Outlined.OpenInNew, null, tint = p.accent, modifier = Modifier.size(16.dp))
                 }
+                if (otherSource != null) AppSecondaryCapsule(
+                    l.journey("Consultar el Código", "Read the Code of Canon Law", "Consultar o Código"),
+                    onClick = { uri.openUri(otherSource) },
+                    tag = "journey_canon_source"
+                )
             }
             Spacer(Modifier.height(design.spacing.sectionGap))
         }

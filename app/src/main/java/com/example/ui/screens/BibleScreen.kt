@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.AppDestination
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -144,6 +145,7 @@ import com.example.data.news.MassReadingOrigin
 import com.example.data.news.MassReadingPreference
 import com.example.data.news.MassReadingsApi
 import com.example.data.news.MassReadingsProvider
+import com.example.data.news.differentMassGospels
 import com.example.data.news.MassSection
 import com.example.data.news.VaticanGospelFetcher
 import com.example.data.news.hasCoreMassReadings
@@ -523,7 +525,7 @@ fun BibleScreen(
         selectedMainTab = 0
     }
 
-    val title = currentLanguage.pick("Leer", "Read", "Ler")
+    val title = AppDestination.BIBLE.title(currentLanguage)
     val header: LazyListScope.() -> Unit = {
         item(key = "bible_title") {
             AppDetailHeader(title = title, assetPath = "heroes/lumen/bible.jpg", root = true, titleTag = "bible_title") {
@@ -600,6 +602,7 @@ fun BibleScreen(
                             },
                             // A plan opened in Leer keeps its Catechism readings in Leer too (the dock stays on Leer).
                             onOpenCatechism = { paragraph ->
+                                plansState.removeState("bible_catechism:$paragraph")
                                 catechismParagraph = paragraph
                                 catechismFromPlans = true
                                 selectedMainTab = LeerCatechismTab
@@ -614,7 +617,7 @@ fun BibleScreen(
                         CatechismScreen(
                             repository, currentLanguage,
                             initialParagraph = catechismParagraph,
-                            onExitContext = if (catechismParagraph != null) leaveCatechism else null,
+                            onExitContext = leaveCatechism,
                             onOpenBible = { id, chapter, verse ->
                                 BibleData.catholicCanonBooks.firstOrNull { it.id == id }?.let {
                                     openBook(it, chapter, verse, null)
@@ -2168,10 +2171,11 @@ internal fun DailyMissalView(
     var previewPreference by rememberSaveable { mutableStateOf(MassReadingPreference.VATICAN) }
     val preference = store?.massReadingPreference?.collectAsState(MassReadingPreference.VATICAN)?.value ?: previewPreference
     val injectedLoader = com.example.data.news.LocalReadingsLoader.current
+    val readingsCache = remember(context) { com.example.data.news.VaticanReadingsCache.forContext(context) }
     val vaticanResult by androidx.compose.runtime.key(currentLanguage, isoToday) {
         produceState<ReadingsResult?>(null) {
             value = injectedLoader?.invoke(currentLanguage, isoToday)
-                ?: VaticanGospelFetcher(cache = com.example.data.news.VaticanReadingsCache.forContext(context))
+                ?: VaticanGospelFetcher(cache = readingsCache)
                     .today(currentLanguage, isoToday)
         }
     }
@@ -2179,10 +2183,11 @@ internal fun DailyMissalView(
     val vaticanSections = vatican?.sections.orEmpty()
     val requiresSecond = date.isSunday || !reading.secondReadingRef.isNullOrBlank()
     val vaticanComplete = hasCoreMassReadings(vaticanSections, requiresSecond)
-    val needsApi = preference == MassReadingPreference.API || (vaticanResult != null && !vaticanComplete)
+    val vaticanCached = vatican?.fromCache == true
+    val needsApi = preference == MassReadingPreference.API || (vaticanResult != null && (!vaticanComplete || vaticanCached))
     val apiLoader = LocalMassApiLoader.current
     val canLoadApi = apiLoader != null || (resolvePassage != null && injectedLoader == null && !LocalInspectionMode.current)
-    val apiFetcher = remember { MassReadingsApi() }
+    val apiFetcher = remember(readingsCache) { MassReadingsApi(cache = readingsCache) }
     var api by remember(currentLanguage, isoToday) { mutableStateOf<com.example.data.news.ApiMassReadings?>(null) }
     var apiFinished by remember(currentLanguage, isoToday) { mutableStateOf(false) }
     LaunchedEffect(currentLanguage, isoToday, needsApi, canLoadApi) {
@@ -2202,22 +2207,31 @@ internal fun DailyMissalView(
         MassSection(currentLanguage.pick("Segunda lectura", "Second Reading", "Segunda Leitura"), reading.secondReadingRef.orEmpty(), reading.secondReadingText?.get(currentLanguage).orEmpty()),
         MassSection(currentLanguage.pick("Santo Evangelio", "Holy Gospel", "Santo Evangelho"), reading.gospelRef, reading.gospelText.get(currentLanguage))
     ).filter { it.citation.isNotBlank() || it.text.isNotBlank() }
-    val sourced = remember(preference, vaticanSections, api, bundledLessons, currentLanguage, requiresSecond, calendarMatches) {
-        selectMassReadings(preference, vaticanSections, api?.sections.orEmpty(), bundledLessons, currentLanguage, requiresSecond, calendarMatches)
+    val sourced = remember(preference, vaticanSections, api, bundledLessons, currentLanguage, requiresSecond, calendarMatches, vaticanCached) {
+        selectMassReadings(preference, vaticanSections, api?.sections.orEmpty(), bundledLessons, currentLanguage,
+            requiresSecond, calendarMatches, vaticanCached, api?.fromCache == true)
     }
     val origins = sourced.map { it.origin }.toSet()
     val usesApi = MassReadingOrigin.API in origins
     val usesVatican = MassReadingOrigin.VATICAN in origins
     val showLocalNote = usesVatican && !calendarMatches
     val loading = when (preference) {
-        MassReadingPreference.VATICAN -> vaticanResult == null || (vaticanSections.isEmpty() && canLoadApi && !apiFinished)
-        MassReadingPreference.API -> if (canLoadApi && !apiFinished) true else api == null && vaticanResult == null
+        MassReadingPreference.VATICAN -> vaticanResult == null ||
+            (needsApi && canLoadApi && !apiFinished && (vaticanCached || vaticanSections.none { it.text.isNotBlank() }))
+        MassReadingPreference.API -> (canLoadApi && !apiFinished) ||
+            ((api == null || api?.fromCache == true) && vaticanResult == null)
     }
     val offline = !loading && !usesApi && !usesVatican
     val lessons = sourced.map { it.section }
     val provider = api?.provider
     val providerName = provider?.label(currentLanguage)
     val vaticanPage = vatican?.link ?: VaticanGospelFetcher.pageUrl(currentLanguage, localDate)
+    val romanCalendarLabel = currentLanguage.pick("Calendario romano general", "General Roman Calendar", "Calendário Romano Geral")
+    val localCalendarLabel = currentLanguage.pick("Calendario de tu país (traslados elegidos)",
+        "Your calendar (selected transfers)", "Calendário do seu país (transferências escolhidas)")
+    val includedSourceName = currentLanguage.pick("Selecciones bíblicas incluidas", "Bundled Scripture selections", "Seleções bíblicas incluídas")
+    val cachedLabel = currentLanguage.pick("caché del día", "cached for this date", "cache do dia")
+    val mismatch = (offline && !calendarMatches) || (usesApi && differentMassGospels(lessons, vaticanSections, currentLanguage))
     fun openPage(url: String) {
         runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
     }
@@ -2281,11 +2295,8 @@ internal fun DailyMissalView(
                         AppMenuItem(
                             label = if (option == MassReadingPreference.VATICAN) vaticanLabel else "API",
                             icon = if (option == preference) Icons.Outlined.CheckCircle else null,
-                            supporting = if (option == MassReadingPreference.VATICAN) "Vatican News" else when (currentLanguage) {
-                                AppLanguage.ES -> MassReadingsProvider.LECTURAS_DEL_DIA.label(currentLanguage)
-                                AppLanguage.EN -> MassReadingsProvider.AVE.label(currentLanguage)
-                                AppLanguage.PT -> MassReadingsProvider.LITURGIA_DIARIA.label(currentLanguage)
-                            },
+                            supporting = if (option == MassReadingPreference.VATICAN) "Vatican News"
+                            else MassReadingsProvider.forLanguage(currentLanguage).label(currentLanguage),
                             selected = option == preference,
                             tag = if (option == MassReadingPreference.VATICAN) "mass_source_vatican" else "mass_source_api",
                             onClick = {
@@ -2309,33 +2320,12 @@ internal fun DailyMissalView(
                     modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 10.dp)
                 )
             }
-            if (!loading && (usesApi || (preference == MassReadingPreference.API && usesVatican))) {
-                val sourceNote = when {
-                    usesVatican && usesApi -> currentLanguage.pick(
-                        "Lecturas completadas con $providerName.",
-                        "Missing readings supplied by $providerName.",
-                        "Leituras em falta completadas com $providerName."
-                    )
-                    usesApi -> currentLanguage.pick(
-                        "$providerName · ${api?.title.orEmpty()}. Tu parroquia puede usar otro calendario.",
-                        "$providerName · ${api?.title.orEmpty()}. Your parish may follow a different calendar.",
-                        "$providerName · ${api?.title.orEmpty()}. A sua paróquia pode seguir outro calendário."
-                    )
-                    else -> currentLanguage.pick(
-                        "API no disponible para esta fecha. Mostrando Vatican News.",
-                        "The API is unavailable for this date. Showing Vatican News.",
-                        "API indisponível para esta data. A mostrar Vatican News."
-                    )
-                }
-                Text(sourceNote, style = styles.footnote, color = p.textSecondary,
-                    modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 8.dp).testTag("mass_source_note"))
-                if (usesApi && provider == MassReadingsProvider.LECTURAS_DEL_DIA) {
-                    Text(
-                        "Los pasajes de la API usan la Biblia Platense. Si una cita indica una fracción, se muestra el versículo entero.",
-                        style = styles.footnote, color = p.textSecondary,
-                        modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 6.dp)
-                    )
-                }
+            if (!loading && usesApi && provider == MassReadingsProvider.LECTURAS_DEL_DIA && currentLanguage == AppLanguage.ES) {
+                Text(
+                    "Los pasajes de la API usan la Biblia Platense. Si una cita indica una fracción, se muestra el versículo entero.",
+                    style = styles.footnote, color = p.textSecondary,
+                    modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 6.dp)
+                )
             }
             if (usesVatican && !loading && !hasCoreMassReadings(lessons, requiresSecond)) {
                 Text(
@@ -2452,6 +2442,25 @@ internal fun DailyMissalView(
             }
         }
 
+        if (!loading && sourced.isNotEmpty()) item(key = "mass_reading_origin") {
+            Column(Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 8.dp).testTag("mass_source_note")) {
+                sourced.distinctBy { it.origin }.forEach { section ->
+                    val source = when (section.origin) {
+                        MassReadingOrigin.VATICAN -> "$romanCalendarLabel · Vatican News"
+                        MassReadingOrigin.API -> when (provider) {
+                            MassReadingsProvider.LECTURAS_DEL_DIA -> currentLanguage.pick("Calendario de España · Lecturas del Día", "Calendar of Spain · Lecturas del Día", "Calendário da Espanha · Lecturas del Día")
+                            MassReadingsProvider.AVE -> currentLanguage.pick("Calendario de Estados Unidos · Ave", "United States calendar · Ave", "Calendário dos Estados Unidos · Ave")
+                            MassReadingsProvider.LITURGIA_DIARIA -> currentLanguage.pick("Calendario de Brasil · Liturgia Diária", "Calendar of Brazil · Liturgia Diária", "Calendário do Brasil · Liturgia Diária")
+                            null -> "API"
+                        }
+                        MassReadingOrigin.INCLUDED -> "${if (calendarMatches) romanCalendarLabel else localCalendarLabel} · $includedSourceName"
+                    }
+                    Text(if (section.fromCache) "$source · $cachedLabel" else source,
+                        style = styles.footnote, color = p.textSecondary)
+                }
+            }
+        }
+
         // The Pope's words after the Gospel stand apart from Scripture (owner, 30-nov).
         val commentary = vatican?.commentary?.takeIf { it.isNotBlank() }
         if (commentary != null) {
@@ -2469,6 +2478,13 @@ internal fun DailyMissalView(
                     )
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                         AppCard(Modifier.widthIn(max = sheetWidth).padding(horizontal = design.spacing.gutter)) {
+                            if (mismatch) {
+                                val celebration = com.example.data.liturgy.LiturgicalCalendar.dayInfo(date).title.get(currentLanguage)
+                                Text(currentLanguage.pick("El comentario corresponde a $celebration.",
+                                    "The commentary is for $celebration.", "O comentário é de $celebration."),
+                                    style = styles.footnote, color = p.textSecondary, modifier = Modifier.testTag("mass_commentary_celebration"))
+                                Spacer(Modifier.height(8.dp))
+                            }
                             Text(words, style = styles.body, color = p.textPrimary)
                             if (source != null) {
                                 Spacer(Modifier.height(12.dp))
@@ -2743,12 +2759,11 @@ private fun VersionsView(
 
     LazyColumn(
         Modifier.fillMaxSize().testTag("bible_versions_screen"),
-        contentPadding = PaddingValues(top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding() + 32.dp)
+        contentPadding = PaddingValues(bottom = insets.calculateBottomPadding() + 32.dp)
     ) {
         item(key = "versions_title") {
-            Column(Modifier.padding(horizontal = design.spacing.gutter).padding(top = 8.dp, bottom = 16.dp)) {
-                Text(title, style = styles.title1, color = p.textPrimary, modifier = Modifier.semantics { heading() })
-                Spacer(Modifier.height(8.dp))
+            AppDetailHeader(title = title, assetPath = "heroes/lumen/bible.jpg", titleTag = "bible_versions_title")
+            Column(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 16.dp)) {
                 Text(
                     currentLanguage.pick(
                         "Diez Biblias católicas (73 libros), incluidas en la app y disponibles sin conexión.",

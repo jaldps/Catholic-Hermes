@@ -101,6 +101,7 @@ import com.example.data.reminders.ReminderStore
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.temptation.TemptationStore
 import com.example.data.temptation.TemptationEntry
+import com.example.ui.components.SecureWindow
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppChevron
 import com.example.ui.design.AppChip
@@ -363,7 +364,8 @@ fun HabitsAndVirtuesScreen(
      * rather than falling through to the habits list.
      */
     onExitTemptations: (() -> Unit)? = null,
-    initialTemptationEntry: TemptationEntry = TemptationEntry.OVERVIEW
+    initialTemptationEntry: TemptationEntry = TemptationEntry.OVERVIEW,
+    onTemptationEntryConsumed: () -> Unit = {}
 ) {
     val insets = AppEdgeToEdge()
     val design = LocalAppDesign.current
@@ -405,6 +407,11 @@ fun HabitsAndVirtuesScreen(
             TemptationEntry.VICTORY -> TemptationSheet.VICTORY
             TemptationEntry.FALL -> TemptationSheet.FALL
         } else null)
+    }
+    LaunchedEffect(initialTemptationEntry) {
+        if (initialOpenTemptations && initialTemptationEntry != TemptationEntry.OVERVIEW) {
+            onTemptationEntryConsumed()
+        }
     }
     var sheetRootKey by rememberSaveable { mutableStateOf<String?>(null) }
     val sheetRoot = catalog.firstOrNull { it.sinKey == sheetRootKey }
@@ -584,6 +591,7 @@ fun HabitsAndVirtuesScreen(
         }
     }
 
+    SecureWindow(enabled = page == HabitsPage.TEMPTATION || sheet != null)
     // Sheets of the temptation flow.
     when (sheet) {
         null -> {}
@@ -1296,9 +1304,9 @@ private fun TemptationPage(
             }
             Text(
                 text = lang.pick3(
-                    "Anótalo solo para ti: queda en este dispositivo.",
-                    "Noted only for you: it stays on this device.",
-                    "Anotado só para si: fica neste dispositivo."
+                    "Tu registro queda en este dispositivo, salvo que exportes una copia de seguridad.",
+                    "Your record stays on this device unless you export a backup.",
+                    "Seu registro fica neste dispositivo, a menos que você exporte uma cópia de segurança."
                 ),
                 style = styles.footnote,
                 color = p.textSecondary,
@@ -1518,6 +1526,7 @@ private fun VictorySheet(
     val choice = catalog.firstOrNull { it.sinKey == choiceKey }
     var note by rememberSaveable { mutableStateOf("") }
     AppSheet(onDismiss = onDismiss, tag = "victory_sheet") {
+        SecureWindow()
         Column(Modifier.padding(horizontal = design.spacing.gutter)) {
             Text(lang.pick3("Gracias a Dios", "Thanks be to God", "Graças a Deus"), style = styles.title2, color = p.textPrimary)
             Spacer(Modifier.height(6.dp))
@@ -1579,6 +1588,7 @@ private fun FallSheet(
     val p = design.palette
     val styles = LocalAppTextStyles.current
     AppSheet(onDismiss = onDismiss, tag = "fall_sheet") {
+        SecureWindow()
         Column(Modifier.padding(horizontal = design.spacing.gutter)) {
             Text(lang.pick3("Levántate", "Rise again", "Levante-se"), style = styles.title2, color = p.textPrimary)
             Spacer(Modifier.height(10.dp))
@@ -1643,6 +1653,7 @@ private fun RootSheet(
     var note by rememberSaveable(option.sinKey) { mutableStateOf("") }
     val playing by ttsManager.isPlaying.collectAsState()
     AppSheet(onDismiss = onDismiss, tag = "root_sheet") {
+        SecureWindow()
         Column(Modifier.padding(horizontal = design.spacing.gutter)) {
             Text(option.counterVirtue.get(lang), style = styles.title2, color = p.textPrimary)
             Spacer(Modifier.height(2.dp))

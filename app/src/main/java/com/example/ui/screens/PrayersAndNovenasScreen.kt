@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.AppDestination
 import android.content.Context
 import android.content.Intent
 import androidx.compose.animation.Crossfade
@@ -132,6 +133,9 @@ import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.PrayerDetailsCatalog
 import com.example.data.models.PrayerDetails
 import com.example.data.models.NovenaPromise
+import com.example.ui.design.AppSheet
+import com.example.ui.design.AppListRow
+import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppActionBar
 import com.example.ui.design.AppBanner
 import com.example.ui.design.AppCard
@@ -401,9 +405,7 @@ fun PrayersAndNovenasScreen(
         item(key = "prayers_screen_title") {
             AppHeroHeader(
                 assetPath = "heroes/lumen/prayers_lily.jpg",
-                title = if (LocalAppTextStyles.current.body.fontSize.value * LocalDensity.current.fontScale > 22f)
-                    currentLanguage.pick("Orar", "Pray", "Orar")
-                else currentLanguage.pick("Oraciones", "Prayers", "Orações"),
+                title = AppDestination.PRAYERS.title(currentLanguage),
                 eyebrow = currentLanguage.pick("Ora sin cesar", "Pray without ceasing", "Orai sem cessar"),
                 height = 260.dp,
                 titleTag = "prayers_title"
@@ -476,11 +478,13 @@ fun PrayersAndNovenasScreen(
         if (selectedTab == 0) item(key = "pray_start_here") {
             val spacing = LocalAppDesign.current.spacing
             Spacer(Modifier.height(spacing.cardGap))
-            val twoColumns = LocalConfiguration.current.screenWidthDp >= 360 && LocalDensity.current.fontScale < 1.4f
+            val width = LocalConfiguration.current.screenWidthDp
+            val twoColumns = width >= 360 && LocalDensity.current.fontScale < 1.4f &&
+                (width >= 400 || !com.example.ui.design.appLargeText())
             data class Guide(val title: String, val asset: String, val action: () -> Unit, val tag: String)
             val guides = listOf(
                 Guide(currentLanguage.pick("Rosario", "Rosary", "Terço"), ArtMary, onOpenRosary, "nav_rosary"),
-                Guide(currentLanguage.pick("Coronilla", "Divine Mercy", "Coroa da Misericórdia"), ArtDivineMercy, onOpenGuidedChaplet, "open_chaplet_row")
+                Guide(currentLanguage.pick("Coronilla de la Divina Misericordia", "Chaplet of Divine Mercy", "Terço da Divina Misericórdia"), ArtDivineMercy, onOpenGuidedChaplet, "open_chaplet_row")
             )
             AppGrid(guides, columns = if (twoColumns) 2 else 1, spacing = spacing.cardGap, modifier = Modifier.testTag("pray_primary_guides")) { guide, cell ->
                 AppGuidedPrayerCard(
@@ -496,7 +500,7 @@ fun PrayersAndNovenasScreen(
             Spacer(Modifier.height(spacing.cardGap))
             com.example.ui.design.AppListGroup(Modifier.testTag("pray_other_chaplets")) {
                 com.example.ui.design.AppListRow(
-                    currentLanguage.pick("Otras coronillas", "Other chaplets", "Outras coroinhas"),
+                    currentLanguage.pick("Otras coronillas", "Other chaplets", "Outros terços"),
                     subtitle = currentLanguage.pick("Con hilo de cuentas, voces y guía paso a paso", "With a string of beads, voices and a step-by-step guide", "Com fio de contas, vozes e guia passo a passo"),
                     leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.ROSARY).first,
                     onClick = onOpenOtherChaplets,
@@ -631,7 +635,7 @@ fun PrayersAndNovenasScreen(
                     NovenaDayView(
                         novena = novena,
                         currentLanguage = currentLanguage,
-                        activeDay = r.day.coerceIn(1, novena.days.maxOfOrNull { it.dayNumber } ?: 1),
+                        activeDay = r.day,
                         onSelectDay = { novenaReaderDay = it },
                         daysPrayed = daysPrayed[novena.id].orEmpty(),
                         currentlySpeaking = currentlySpeaking,
@@ -2268,12 +2272,16 @@ internal fun NovenaOverviewView(
     val styles = LocalAppTextStyles.current
     val p = design.palette
     val context = LocalContext.current
+    var showMercyGuide by rememberSaveable(novena.id) { mutableStateOf(false) }
+    val isMercyNovena = novena.id == "novena-a-la-divina-misericordia"
     var confirmReset by remember { mutableStateOf(false) }
     val title = novena.title.get(currentLanguage)
     AppInlineTitle(title)
-    val total = novena.days.size
-    val finished = isNovenaFinished(novena, daysPrayed)
-    val next = nextNovenaDay(novena, daysPrayed)
+    val days = remember(novena, currentLanguage) { novena.availableDays(currentLanguage) }
+    val prayedCount = days.count { it.dayNumber in daysPrayed }
+    val total = days.size
+    val finished = total > 0 && prayedCount == total
+    val next = days.firstOrNull { it.dayNumber !in daysPrayed }?.dayNumber ?: days.firstOrNull()?.dayNumber
     val dateFormat = remember(currentLanguage) { DateFormat.getDateInstance(DateFormat.MEDIUM, Locale(currentLanguage.code)) }
     val started = startedOn?.takeIf { daysPrayed.isNotEmpty() }?.let { dateFormat.format(Date(it)) }
     val description = novena.description.get(currentLanguage)
@@ -2295,7 +2303,7 @@ internal fun NovenaOverviewView(
                 imageUrl = novena.imageUrl,
                 fallbackAsset = rememberFirstAsset(novenaFallbackArt(novena), ArtLily),
                 meta = listOfNotNull(
-                    currentLanguage.pick("$total días", "$total days", "$total dias"),
+                    days.takeIf { it.isNotEmpty() }?.let { currentLanguage.pick("$total días", "$total days", "$total dias") },
                     started?.let { currentLanguage.pick("comenzada el $it", "started $it", "iniciada em $it") }
                 ).joinToString(" · "),
                 metaIcon = Icons.Outlined.CalendarMonth,
@@ -2320,14 +2328,14 @@ internal fun NovenaOverviewView(
                     Text(description, style = styles.callout, color = p.textPrimary)
                     Spacer(Modifier.height(22.dp))
                 }
-                if (daysPrayed.isNotEmpty()) {
+                if (prayedCount > 0) {
                     val progressText = currentLanguage.pick(
-                        "${daysPrayed.size} de $total días rezados",
-                        "${daysPrayed.size} of $total days prayed",
-                        "${daysPrayed.size} de $total dias rezados"
+                        "$prayedCount de $total días rezados",
+                        "$prayedCount of $total days prayed",
+                        "$prayedCount de $total dias rezados"
                     )
                     AppProgressBar(
-                        daysPrayed.size.toFloat() / total.coerceAtLeast(1),
+                        prayedCount.toFloat() / total,
                         color = if (finished) p.success else null,
                         modifier = Modifier.semantics { stateDescription = progressText }
                     )
@@ -2335,26 +2343,35 @@ internal fun NovenaOverviewView(
                     Text(progressText, style = styles.footnote, color = p.textSecondary)
                     Spacer(Modifier.height(20.dp))
                 }
-                AppPrimaryCapsule(
+                if (days.size < novena.days.size) NovenaLanguageNotice(novena, currentLanguage, days.isEmpty())
+                if (next != null) AppPrimaryCapsule(
                     label = when {
-                        daysPrayed.isEmpty() -> currentLanguage.pick("Comenzar novena", "Begin novena", "Começar novena")
+                        prayedCount == 0 -> currentLanguage.pick("Comenzar novena", "Begin novena", "Começar novena")
                         finished -> currentLanguage.pick("Rezar de nuevo", "Pray again", "Rezar de novo")
                         else -> currentLanguage.pick("Continuar · Día $next", "Continue · Day $next", "Continuar · Dia $next")
                     },
-                    onClick = { onOpenDay(if (finished) novena.days.first().dayNumber else next) },
+                    onClick = { onOpenDay(next) },
                     icon = Icons.Filled.PlayArrow,
                     tag = "novena_start_button"
                 )
             }
         }
-        item(key = "days_header") {
+        if (isMercyNovena) item(key = "mercy_guide") {
+            AppListGroup {
+                AppListRow(title = mercyPracticeTitle.get(currentLanguage),
+                    subtitle = currentLanguage.pick("El calendario y las nueve intenciones", "When to begin and the nine intentions",
+                        "Quando começar e as nove intenções"),
+                    onClick = { showMercyGuide = true }, modifier = Modifier.testTag("open_mercy_novena_guide"))
+            }
+        }
+        if (days.isNotEmpty()) item(key = "days_header") {
             PrayerSectionHeader(
                 currentLanguage.pick("Días", "Days", "Dias"),
-                trailing = "${daysPrayed.size}/$total"
+                trailing = "$prayedCount/$total"
             )
         }
-        itemsIndexed(novena.days, key = { _, d -> "day_${d.dayNumber}" }) { index, day ->
-            val position = prayerGroupPosition(index, novena.days.size)
+        itemsIndexed(days, key = { _, d -> "day_${d.dayNumber}" }) { index, day ->
+            val position = prayerGroupPosition(index, days.size)
             val prayed = day.dayNumber in daysPrayed
             val theme = day.theme.get(currentLanguage).trim()
             val label = dayTitle(currentLanguage, day.dayNumber)
@@ -2368,7 +2385,7 @@ internal fun NovenaOverviewView(
                     checked = prayed,
                     onToggle = { onToggleDay(day.dayNumber) },
                     subtitle = subtitle,
-                    trailingText = if (!finished && daysPrayed.isNotEmpty() && day.dayNumber == next)
+                    trailingText = if (!finished && prayedCount > 0 && day.dayNumber == next)
                         currentLanguage.pick("Siguiente", "Next", "Próximo") else null,
                     onOpen = { onOpenDay(day.dayNumber) },
                     showDivider = position == GroupPosition.First || position == GroupPosition.Middle,
@@ -2412,6 +2429,13 @@ internal fun NovenaOverviewView(
         }
     }
 
+    if (showMercyGuide && isMercyNovena) {
+        AppSheet(onDismiss = { showMercyGuide = false }, title = mercyPracticeTitle.get(currentLanguage),
+            tag = "mercy_novena_guide_sheet") {
+            MercyPracticeGuide(currentLanguage, MercyPractice.NOVENA, Modifier.padding(horizontal = design.spacing.gutter))
+        }
+    }
+
     if (confirmReset) {
         AppConfirmDialog(
             title = currentLanguage.pick("¿Reiniciar la novena?", "Restart this novena?", "Reiniciar a novena?"),
@@ -2431,6 +2455,36 @@ internal fun NovenaOverviewView(
             tag = "restart_novena_dialog"
         )
     }
+}
+
+private fun Novena.availableDays(language: AppLanguage) = days.filter { it.prayer.get(language).isNotBlank() }
+
+@Composable
+private fun NovenaLanguageNotice(novena: Novena, language: AppLanguage, allDaysMissing: Boolean) {
+    val available = remember(novena) {
+        AppLanguage.entries.filter { candidate -> novena.days.any { it.prayer.get(candidate).isNotBlank() } }
+            .joinToString(" · ") { it.displayName }
+    }
+    val text = if (available.isBlank()) language.pick(
+        "Esta novena todavía no tiene un texto disponible.",
+        "This novena's text is unavailable.",
+        "O texto desta novena ainda não está disponível."
+    ) else if (allDaysMissing) language.pick(
+        "Esta novena está disponible en $available. Puedes cambiar el idioma en Ajustes.",
+        "This novena is available in $available. You can change the language in Settings.",
+        "Esta novena está disponível em $available. Você pode alterar o idioma nos Ajustes."
+    ) else language.pick(
+        "Algunos días todavía no están disponibles en este idioma.",
+        "Some days are unavailable in this language.",
+        "Alguns dias ainda não estão disponíveis neste idioma."
+    )
+    Text(
+        text,
+        Modifier.testTag("novena_language_notice"),
+        style = LocalAppTextStyles.current.callout,
+        color = LocalAppDesign.current.palette.textSecondary
+    )
+    Spacer(Modifier.height(16.dp))
 }
 
 @Composable
@@ -2512,7 +2566,20 @@ private fun NovenaDayView(
     var showReading by remember { mutableStateOf(false) }
     AppHideTabBar()
 
-    val dayData = novena.days.firstOrNull { it.dayNumber == activeDay } ?: novena.days.first()
+    val days = remember(novena, currentLanguage) { novena.availableDays(currentLanguage) }
+    val dayData = days.firstOrNull { it.dayNumber == activeDay }
+    if (dayData == null) {
+        AppInlineTitle(novena.title.get(currentLanguage))
+        Column(Modifier.fillMaxWidth().padding(design.spacing.gutter)) {
+            NovenaLanguageNotice(novena, currentLanguage, days.isEmpty())
+            AppSecondaryCapsule(
+                label = currentLanguage.pick("Ver la ficha de la novena", "Open the novena overview", "Ver a ficha da novena"),
+                onClick = { onSelectDay(0) },
+                tag = "novena_unavailable_overview"
+            )
+        }
+        return
+    }
     val prayerText = dayData.prayer.get(currentLanguage)
     // The source stores each day's prayer in both fields: the meditation is
     // shown only when it says something the prayer does not.
@@ -2585,7 +2652,7 @@ private fun NovenaDayView(
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
             Column(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth + design.spacing.gutter * 2) else Modifier).fillMaxWidth()) {
             DayStrip(
-                days = novena.days.map { it.dayNumber },
+                days = days.map { it.dayNumber },
                 activeDay = dayData.dayNumber,
                 prayed = daysPrayed,
                 onSelect = onSelectDay,
@@ -3059,6 +3126,16 @@ private fun PrayerDetailsSections(details: PrayerDetails, language: AppLanguage)
                 PrayerReadingParagraphs(history)
                 if (source.isNotBlank()) Text(source, style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 12.dp))
                 if (note.isNotBlank()) Text(note, style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 4.dp))
+                if (details.prayerId == "nicene_creed" && language == AppLanguage.EN) {
+                    val uriHandler = LocalUriHandler.current
+                    AppSecondaryCapsule(
+                        label = "Roman Missal text (USCCB)",
+                        onClick = { uriHandler.openUri("https://www.usccb.org/beliefs-and-teachings/what-we-believe") },
+                        modifier = Modifier.padding(top = 12.dp),
+                        icon = Icons.AutoMirrored.Outlined.OpenInNew,
+                        tag = "nicene_creed_missal"
+                    )
+                }
                 if (details.prayerId == "immaculate_conception_supplication") {
                     val uriHandler = LocalUriHandler.current
                     var browserFailed by rememberSaveable { mutableStateOf(false) }

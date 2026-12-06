@@ -1,9 +1,12 @@
 package com.example
 
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
@@ -16,6 +19,8 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
+import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -36,11 +41,11 @@ class NovenaProvenanceUiTest {
         )
     )
 
-    private fun render(identity: String, n: Novena) {
+    private fun render(identity: String, n: Novena, language: AppLanguage = AppLanguage.ES) {
         compose.setContent {
             SanctaFidesTheme(designLanguage = identity, darkModeSetting = "LIGHT", reduceMotion = true, fontScale = 1.3f) {
                 Box(Modifier.fillMaxSize()) {
-                    NovenaOverviewView(n, AppLanguage.ES, emptySet(), null, {}, {}, {}, 0.dp)
+                    NovenaOverviewView(n, language, emptySet(), null, {}, {}, {}, 0.dp)
                 }
             }
         }
@@ -58,6 +63,20 @@ class NovenaProvenanceUiTest {
     @Test fun historyAndPromiseRenderInLumen() = assertHistoryAndPromise("LUMEN")
     @Test fun historyAndPromiseRenderInSanctuary() = assertHistoryAndPromise("SANCTUARY")
 
+    @Test fun missingTranslationShowsAvailableLanguageAndNoPrayerDayActions() {
+        val fixture = novena(PromiseKind.NONE, "", "")
+        val onlySpanish = fixture.copy(days = fixture.days.map { day ->
+            day.copy(prayer = LocalizedText(day.prayer.es, "", ""))
+        })
+        render("LUMEN", onlySpanish, AppLanguage.PT)
+        val list = compose.onNodeWithTag("novena_detail_fixture")
+        list.performScrollToNode(hasTestTag("novena_language_notice"))
+        compose.onNodeWithTag("novena_language_notice").assertTextContains("Español", substring = true)
+        compose.onNodeWithTag("novena_start_button").assertDoesNotExist()
+        compose.onNodeWithTag("novena_day_1").assertDoesNotExist()
+        compose.onNodeWithTag("novena_day_2").assertDoesNotExist()
+    }
+
     @Test fun warningAndPastoralNoteAppearWhenPresent() {
         render("LUMEN", novena(PromiseKind.NONE, "Cadenas", "Prudencia"))
         val list = compose.onNodeWithTag("novena_detail_fixture")
@@ -65,5 +84,33 @@ class NovenaProvenanceUiTest {
         compose.onNodeWithTag("novena_commercial_warning").assertExists()
         list.performScrollToNode(hasTestTag("novena_pastoral_note"))
         compose.onNodeWithTag("novena_pastoral_note").assertExists()
+    }
+
+    @Test fun mercyNovenaOpensGuideWithNineIntentionsAndDecree() {
+        val id = "novena-a-la-divina-misericordia"
+        render("CATHOLIC1", novena(PromiseKind.SOURCED, "", "").copy(id = id))
+        val guide = hasTestTag("open_mercy_novena_guide")
+        compose.onNodeWithTag("novena_detail_$id").performScrollToNode(guide)
+        compose.onNode((guide or hasAnyAncestor(guide)) and hasClickAction(), useUnmergedTree = true)
+            .performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("mercy_novena_guide_sheet").assertIsDisplayed()
+        (1..9).forEach { day -> compose.onNodeWithTag("mercy_intention_$day").assertExists() }
+        val decree = hasTestTag("mercy_indulgence_decree")
+        compose.onNode((decree or hasAnyAncestor(decree)) and hasClickAction(), useUnmergedTree = true)
+            .assertExists()
+        compose.runOnIdle {
+            val view = checkNotNull(ShadowDialog.getLatestDialog()?.window).decorView
+            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            try {
+                val canvas = Canvas(bitmap)
+                compose.activity.window.decorView.draw(canvas)
+                view.draw(canvas)
+                val screenshot = File("build/screenshots/fix-four/mercy-novena-es-130.png")
+                screenshot.parentFile!!.mkdirs()
+                screenshot.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            } finally {
+                bitmap.recycle()
+            }
+        }
     }
 }

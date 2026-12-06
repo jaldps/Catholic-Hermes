@@ -1,5 +1,7 @@
 # Content repair evidence — 12 November 2026
 
+> **FIX-5 (6 December 2026):** This is historical evidence, not the current distribution policy. The Catechism and Compendium corpus are no longer bundled. Only the reviewed structural index and official Vatican page mappings remain. `python tools/content/catechism_corpus.py --verify` now validates that link-only catalog; rebuilding the former text corpus is disabled. The old Kotlin novena checks are also historical (novenas now use JSON assets).
+
 The Catechism was rebuilt from 508 HTML pages published by the Holy See, rather than filling missing translations with another language. All 2,865 paragraph IDs are present exactly once in Spanish, English and Portuguese. Every Spanish and Portuguese field differs from its corresponding English field. That last check detects fallback copies; it does not establish a formal linguistic or ecclesiastical review.
 
 Primary source indexes:
