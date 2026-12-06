@@ -22,3 +22,33 @@ data class SaintProfile(
     val quote: SaintQuote?,
     val sources: List<String>
 )
+
+/** Region of a [WorldSaint]; an id the app does not know reads as [OTHER]. */
+enum class WorldRegion(val id: String) {
+    AMERICAS("americas"), BRAZIL("brazil"), EUROPE("europe"), AFRICA("africa"), ASIA("asia"), OCEANIA("oceania"), OTHER("other");
+
+    companion object {
+        fun fromId(id: String?): WorldRegion = entries.firstOrNull { it.id == id?.trim()?.lowercase() } ?: OTHER
+    }
+}
+
+/** Who canonized a [WorldSaint], when, and the official page that records it. */
+data class WorldCanonization(val year: Int, val pope: String, val source: String?)
+
+/**
+ * A saint celebrated in a country or region, outside the General Roman Calendar
+ * (see docs/tasks/SAINTS-WORLD-PLAN.md). Kept apart from [SaintProfile] so that the
+ * saint of the day stays the one of the General Roman Calendar.
+ */
+data class WorldSaint(
+    val key: String,
+    val name: LocalizedText,
+    val region: WorldRegion,
+    val country: LocalizedText,
+    val month: Int,
+    val day: Int,
+    /** Where and how the day is kept, as written by the editors («… no es memoria universal»). */
+    val observance: LocalizedText,
+    val canonized: WorldCanonization?,
+    val profile: SaintProfile
+)

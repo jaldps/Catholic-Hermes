@@ -141,6 +141,10 @@ fun HomeScreen(
     verseOfTheDay: VerseOfTheDay,
     saintOfTheDay: SaintOfTheDay,
     currentLanguage: AppLanguage,
+    /** Saints of the world kept today; listed under the saint of the day, which stays the General Roman Calendar's. */
+    alsoToday: List<com.example.data.models.WorldSaint> = emptyList(),
+    /** Opens a saint's page in Santos. */
+    onOpenSaint: (String) -> Unit = {},
     onOpenLanguageSelector: () -> Unit,
     onNavigateToBible: () -> Unit,
     onNavigateToMissal: () -> Unit = onNavigateToBible,
@@ -563,6 +567,28 @@ fun HomeScreen(
                             MarginalQuote(text = saintQuote)
                             Text(saintOfTheDay.quoteSource.orEmpty(), style = styles.footnote, color = palette.textSecondary)
                         }
+                    }
+                }
+            }
+        }
+
+        // «También hoy»: saints of the world on this date. Nothing at all when there are none.
+        if (alsoToday.isNotEmpty()) item(key = "home_also_today") {
+            Column(Modifier.fillMaxWidth().padding(top = 14.dp).testTag("home_also_today")) {
+                Text(
+                    strings("También hoy", "Also today", "Também hoje"),
+                    style = styles.eyebrow,
+                    color = palette.textSecondary,
+                    modifier = Modifier.padding(horizontal = gutter + 4.dp).padding(bottom = 6.dp).semantics { heading() }
+                )
+                AppListGroup {
+                    alsoToday.forEach { w ->
+                        AppListRow(
+                            title = w.name.get(currentLanguage),
+                            subtitle = w.country.get(currentLanguage).takeIf { it.isNotBlank() },
+                            onClick = { onOpenSaint(w.key) },
+                            modifier = Modifier.testTag("home_also_today_${w.key}")
+                        )
                     }
                 }
             }

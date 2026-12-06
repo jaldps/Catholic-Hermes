@@ -38,6 +38,7 @@ class SaintsScreenTest {
 
     @After fun close() {
         SaintsCatalog.override = null
+        com.example.ui.screens.saintsStartMonthForTests = null
         compose.runOnUiThread { compose.activity.setContent {} }
         compose.waitForIdle()
         runBlocking { com.example.data.persistence.PersonalDataCommands.awaitIdle() }
@@ -46,6 +47,7 @@ class SaintsScreenTest {
 
     private fun launch(design: String = "LUMEN") {
         SaintsCatalog.override = saintsFixtureCatalog()
+        com.example.ui.screens.saintsStartMonthForTests = 0
         val context = ApplicationProvider.getApplicationContext<Application>()
         val repo = CatholicDataRepository(context).apply { setLanguage(AppLanguage.ES) }.also { repository = it }
         val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java).allowMainThreadQueries().build().also { database = it }
@@ -74,11 +76,16 @@ class SaintsScreenTest {
         compose.onNodeWithTag("saint_row_agatha_of_sicily_virgin").assertDoesNotExist()
         compose.onNodeWithTag("saint_row_francis_de_sales_bishop").performClick()
         compose.onNodeWithTag("saint_detail").assertIsDisplayed()
+        // The portrait card comes first; the biography and the quote are further down the page.
+        compose.onNodeWithTag("saint_detail").performScrollToNode(hasText("Obispo de Ginebra."))
         compose.onNodeWithText("Obispo de Ginebra.").assertExists()
+        compose.onNodeWithTag("saint_detail").performScrollToNode(hasText("Introducción a la vida devota, I, 3"))
         compose.onNodeWithText("Introducción a la vida devota, I, 3").assertExists()
         // T-034: the bundled saint picture is credited under the header.
+        compose.onNodeWithTag("saint_detail").performScrollToNode(hasTestTag("saint_image_credit"))
         compose.onNodeWithTag("saint_image_credit").assertExists()
             .assert(androidx.compose.ui.test.hasText("Imagen: ", substring = true))
+        compose.onNodeWithTag("saint_detail").performScrollToIndex(0)
         compose.onNodeWithTag("nav_back").performClick()
         compose.onNodeWithTag("saints_screen").assertIsDisplayed()
     }
