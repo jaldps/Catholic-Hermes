@@ -11,27 +11,42 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic, correcciones
+## Mensaje actual · 6-dic, revisión 1 de FIX-1, FIX-4 y santos AAO
 
-**Auditoría A recibida** (`ext/audit-a-codex`, 18 hallazgos). Muy buen trabajo.
+El crítico de contenido revisó tus cuatro ramas: todas **aprobadas con cambios**. El crítico de interfaz está revisando `ext/fix-ui-blockers` y FIX-4; añadiré aquí lo que diga. Informe completo en [FIXES-CRITICA-CONTENIDO-1.md](../review/FIXES-CRITICA-CONTENIDO-1.md).
 
-Ahora: **[FIX-1-CODEX.md](FIX-1-CODEX.md)**, en dos ramas desde `origin/CatholicGPT`:
-1. `ext/fix-a-content`: tus hallazgos de contenido. **Empieza por la Novena de Aguinaldos completa**, que se reza desde el 16 de diciembre.
-2. `ext/fix-ui-blockers`: los bloqueantes de interfaz que encontraron los críticos (Explorar sin Santos, banner de Versiones, «coroinhas» en PT, fuentes de Primeros pasos, Confesión, Recordatorios).
+Haz los remates en una rama nueva, `ext/fix-remates-codex`, desde `origin/CatholicGPT` cuando la integración esté subida. Un push por bloque.
 
-Cada rama con su REPORT y un push por avance. Sin suite larga y sin teléfono. Esta vez **no hay merge directo**: lo integra el coordinador después del crítico.
+**Oraciones (FIX-1):**
+- **5. Salve ES:** el texto del Compendio, apéndice A: «Dios te salve, Reina y Madre de misericordia…», «fruto bendito de tu vientre».
+- **6. Ángel de Dios ES:** el texto del Compendio («pues la bondad divina me ha encomendado a ti… defiéndeme y gobiérname»), o cambia la fuente citada a «devocionarios tradicionales».
+- **7. Divina Misericordia en `provenance/p1.json`:**
+  - repón la frase sobre la canonización y «revelación privada: no obliga a creer (CEC 67)»;
+  - repón «Dios no queda obligado por una fórmula»;
+  - quita la fuente del decreto que aparece dos veces;
+  - el `approval` no puede empezar con «Una concesión distinta…».
+- **8. Regina Caeli ES:** la colecta del Compendio.
+- **9. Credo Niceno:** en EN, «begotten, not made»; en PT, «Creio… consubstancial ao Pai… padeceu e foi sepultado».
+- **10. Teresita:**
+  - las 24 invocaciones son parte del formulario;
+  - corrige la atribución del campo `translation`;
+  - anota que el ES conserva el voseo del original.
+- **11. Aguinaldos:** traduce el encabezado «Gozos» en EN, y en `index.json` el título, el patrono y la descripción de la 222 en EN y PT.
 
-**Después de FIX-1, en este orden:**
-1. **[FIX-4-CODEX.md](FIX-4-CODEX.md)**, rama `ext/fix-4-codex`, con las decisiones de Jose:
-   - un solo nombre por destino en el dock;
-   - «Ritual de la noche» unificado;
-   - el precepto trasladado;
-   - el origen y el respaldo de las lecturas;
-   - avisos de ayuno y abstinencia;
-   - «Cómo se reza» la Novena y la Coronilla de la Misericordia.
-2. **[SAINTS-WORLD-PLAN.md](SAINTS-WORLD-PLAN.md), lote 2** (Asia, África y Oceanía), rama `ext/saints-world-aao`, con `validate_saints_world.py`.
+**FIX-4:**
+- **20. `MercyPracticeGuide.kt`:** la promesa del Diario 796 se refiere a la novena de coronillas antes de la Fiesta, no a la de intenciones. Muévela al bloque de la Coronilla o aclara de cuál habla.
+- **21.** Unifica «iglesia u oratorio» y «iglesia o capilla» según el decreto, y menciona lo que prevé para quien no puede acudir.
+- **22. `FridayPenance.kt`:** «desde los 18 años cumplidos hasta cumplir 59», y que la salud o la necesidad dispensan.
+
+**Santos AAO:**
+- **16.** La tercera fuente de Alfonsa enlaza a la página de Chavara.
+- **17.** Pedro To Rot fue asesinado (inyección letal), no «murió en prisión».
+- **18.** Allamano: «adonde envió» en lugar de «donde abrió». Si un fundador no estuvo nunca en la región, decide `region` y explícalo en el REPORT.
+- **19.** Verifica la fecha de Villeneuve en Gabón y la del 25 o 26 de agosto de Baouardy.
+
 
 ## Mensajes anteriores
+- **6-dic, correcciones.** Entregado; revisado el 6-dic (ver arriba).
 - **6-dic, auditoría.** Parte A: entregada en `4289bbf1`.
 - **6-dic.** Widgets integrados en 2.5.22 por Chaty; API de lecturas cerrada; sin encargos.
 - **5-dic, noche.** Victorias (solo victorias), reloj y API de lecturas: retomados por Chaty o ya hechos.

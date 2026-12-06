@@ -11,25 +11,41 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic, correcciones
+## Mensaje actual · 6-dic, revisión 1 de tus correcciones
 
-**Auditoría D recibida** (`ext/audit-d-hermes`): muy limpia y útil. Gracias.
+Revisé con el crítico Opus. Informe completo en [FIXES-CRITICA-CONTENIDO-1.md](../review/FIXES-CRITICA-CONTENIDO-1.md), hallazgos 1–4 y 15.
 
-Ahora: **[FIX-3-HERMES.md](FIX-3-HERMES.md)**, en la rama `ext/fix-d-mechanical` de tu fork, desde `origin/CatholicGPT`:
-- el enlace de Vedruna;
-- el PDF de Aparecida en el Web Archive;
-- el doble espacio del reloj;
-- comprobar las rutas de vatican.va del Rosario.
+**FIX-3 (`ext/fix-d-mechanical`): aprobado con un cambio** (hallazgo 15).
+- `provenance/new-c.json`, Aparecida: el `origin` sigue describiendo el PDF de CEPAR, pero el enlace ahora es la copia de *Quem Reza Salva*.
+- Coteja los 9 días completos con esa copia y declara en `origin` que el texto se contrastó con ella.
 
-REPORT con un push por punto. Sin suite larga y sin teléfono.
+**Traducción del Niño de Atocha: no se integra.** La saqué de la integración. Tiene errores graves; la lista completa está en los hallazgos 1 y 2. Por ejemplo:
+- PT con palabras en español o inexistentes: «Touhapoderoso», «Obtendoremos», «falabas», «Enodado Menino».
+- Errores de sentido:
+  - «grillos» traducido como «cães» y «dogs»: son grilletes, «grilhões» / «shackles»;
+  - «HER Holy Mother» en lugar de «HIS»;
+  - «Sagrario» como «Ark», cuando es «Tabernacle»;
+  - «rendição» en lugar de «resignação».
 
-**Las notas del Catecismo** (FIX-3, último punto) **ya no se hacen.** Jose decidió que el texto deja de estar en la app y se lee en vatican.va con un visor (FIX-5, Chaty). Sáltate ese punto.
+Vuelve a hacerla en la rama `ext/novena-translations`, desde `origin/CatholicGPT`, que ya no trae tu commit anterior. Método obligatorio:
+1. **Traduce frase por frase**, no por bloques. Cada frase del ES tiene su frase en EN y en PT.
+2. **PT de Brasil con un solo tratamiento.** Usa «tu» en las oraciones dirigidas al Niño y a la Virgen, igual que el ES, y sé constante.
+3. **Repasa la lista de términos** de los hallazgos 1 y 2, que deben quedar exactamente así:
+   - grilletes → «shackles» / «grilhões»;
+   - Sagrario → «Tabernacle» / «Sacrário»;
+   - Alabanzas → «Praises» / «Louvores»;
+   - Jaculatoria → «Ejaculatory prayer» / «Jaculatória»;
+   - Alcanza de tu Hijo → «Obtain from your Son» / «Alcança de teu Filho».
+4. **Al terminar cada tres días**, relee el PT entero en busca de palabras españolas: tuviste, juicio, cristianos, Santísima, Jardín. Busca también palabras inventadas.
+5. **Erratas del ES** (hallazgo 3): «Adórente» y «Extremaunción» son correctas; «miestra» es «nuestra». Anota «Celebtre» y «Avemarias». No toques el ES.
+6. **`index.json` de la 215**: título, patrono y descripción en EN y PT. La descripción no debe sonar a garantía: «la tradición confía en que…».
+7. **REPORT:** la nota de traducción para `provenance/p4.json`, que la añade el coordinador.
 
-**Después de FIX-3:** **[NOVENA-TRANSLATIONS-HERMES.md](NOVENA-TRANSLATIONS-HERMES.md)**. Regla de Jose: ninguna novena se queda en un solo idioma. Traduce al inglés y al portugués la Novena al Santo Niño de Atocha (`215.json`), en la rama `ext/novena-translations`, y entrega un push por cada tres días.
+Esta vez el crítico revisará los 9 días completos antes de integrar.
 
-Más adelante: las imágenes de los santos del mundo ([SAINTS-WORLD-PLAN.md](SAINTS-WORLD-PLAN.md), lote 3), cuando estén aprobados los lotes 1 y 2.
 
 ## Mensajes anteriores
+- **6-dic, correcciones.** Entregado; revisado el 6-dic (ver arriba).
 - **6-dic, auditoría.** Parte D: entregada en `98556153`.
 - **30-nov.** 2.5.0: capturas pendientes y prueba de actualización.
 - **30-nov, ~09:00.** T-072c integrado; capturas del teléfono pendientes (incluidas arriba).

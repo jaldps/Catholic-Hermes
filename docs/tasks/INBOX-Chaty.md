@@ -11,22 +11,24 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic, correcciones
+## Mensaje actual · 6-dic, revisión 1 de FIX-2 y FIX-5
 
-**Auditoría B recibida** (`ext/audit-b-chaty`). Muy buen trabajo.
+**FIX-2 (`ext/fix-b-content`): aprobado con cambios.** Los puntos graves (A) están bien y el crítico los verificó con los cánones. Faltan tres remates (informe completo en [FIXES-CRITICA-CONTENIDO-1.md](../review/FIXES-CRITICA-CONTENIDO-1.md), hallazgos 12–14):
+1. `devotions/christ-new.json`, `preciosa_sangre`:
+   - quita la mención de la sangre de san Gennaro (no es la Sangre de Cristo);
+   - el santuario debe tener sede documentada (Brujas, Basílica de la Santa Sangre) o quedar vacío.
+2. Cuando la referencia es al Catecismo, en ES escribe «CEC», no «CIC», que en español es el Código. Pasa en `DoctrineAndSpiritualData.kt:191` («CIC 2351») y en `guide.json` (`basis: "CIC 1456"`). Busca otras con grep.
+3. El Gesù de Roma como «Basílica del Santísimo Nombre» queda en duda: verifícalo o quita el nombre.
 
-Ahora: **[FIX-2-CHATY.md](FIX-2-CHATY.md)**, en la rama `ext/fix-b-content` de tu fork, desde `origin/CatholicGPT`.
-- **Bloque 1, bloqueantes:** Confesión, cargos, Basilio, devociones, lujuria y lección de los Salmos.
-- **Bloque 2:** lo que conviene corregir antes de publicar.
+Haz los remates en una rama nueva, `ext/fix-b2`, desde `origin/CatholicGPT` (la integración ya trae tu FIX-2), con un push.
 
-REPORT con un push por bloque. Sin suite larga y sin teléfono. No toques novenas, oraciones, coronillas ni la interfaz: eso lo hace Codex.
+**FIX-5 (Catecismo):** lo revisa el crítico de interfaz. Te escribo aquí en cuanto termine.
 
-**Después de FIX-2, en este orden:**
-0. **[FIX-5-CATECISMO-VISOR.md](FIX-5-CATECISMO-VISOR.md)**: bloquea la publicación. El Catecismo deja de llevar el texto dentro de la app y se lee en vatican.va con un visor propio. Rama `ext/fix-5-catecismo`.
-1. **[SAINTS-WORLD-PLAN.md](SAINTS-WORLD-PLAN.md), lote 1** (Américas y Brasil, más Carlo Acutis y Pier Giorgio Frassati), rama `ext/saints-world-americas` de tu fork, con `validate_saints_world.py`.
-2. **[FIRST-FRIDAYS-SATURDAYS.md](FIRST-FRIDAYS-SATURDAYS.md)**: seguimiento de los primeros viernes y primeros sábados, rama `ext/first-fridays`.
+Después sigue el orden de antes: santos de América y Brasil, y luego primeros viernes y sábados.
+
 
 ## Mensajes anteriores
+- **6-dic, correcciones.** Entregado; revisado el 6-dic (ver arriba).
 - **6-dic, auditoría.** Parte B: entregada en `fe0b4f1f`.
 - **6-dic.** Remates de victorias y reloj; entregados en `ext/widgets-polish-chaty` (350aaa6d).
 - **4-dic, noche.** Pío XII con enlace al original, integrado en 2.5.15; sin encargos.
