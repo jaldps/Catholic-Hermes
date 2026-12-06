@@ -53,7 +53,7 @@ class BackupPreferences(
                             PlanProgressMath.decode(old.value) + PlanProgressMath.decode(p.value)))
                         group.name == "settings" && p.key.startsWith("plan_start_") && old?.type == "LONG" ->
                             p.copy(value=minOf(old.value!!.toLong(), p.value!!.toLong()).toString())
-                        group.name == "settings" && p.key.startsWith(FirstMonthSeriesCodec.PREFIX) &&
+                        group.name == "settings" && FirstMonthSeriesCodec.practiceForKey(p.key) != null &&
                             p.type == "STRING" && old?.type == "STRING" ->
                             p.copy(value = FirstMonthSeriesCodec.merge(
                                 requireNotNull(FirstMonthSeriesCodec.practiceForKey(p.key)), old.value!!, p.value!!))

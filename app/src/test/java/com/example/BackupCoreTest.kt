@@ -176,7 +176,7 @@ class BackupCoreTest {
         target.store.markFirstMonthSeries(friday, restart)
         target.service.apply(prepared, RestoreMode.MERGE)
         val merged = target.store.firstMonthSeries.first()
-        assertEquals(FirstMonthSeries(restart, setOf(YearMonth.of(2026, 3))), merged[friday])
+        assertEquals(FirstMonthSeries(restart, setOf(YearMonth.of(2026, 3)), previousStart = january), merged[friday])
         assertEquals(original[saturday], merged[saturday])
         target.service.apply(prepared, RestoreMode.MERGE)
         assertEquals(merged, target.store.firstMonthSeries.first())
@@ -197,10 +197,64 @@ class BackupCoreTest {
         assertEquals(FirstMonthSeries(), target.store.firstMonthSeries.first()[practice])
         val bad = old.copy(preferences = old.preferences.map { group ->
             if (group.name == "settings") group.copy(entries = group.entries +
-                BackupPreference(key, "STRING", "2026-01-02|2026-01,2026-03"))
+                BackupPreference(key, "STRING", "1|2026-01-02|2026-01|2026-01,2026-03|prev="))
             else group
         })
         expect(BackupError.INVALID_FILE) { BackupValidation.validate(bad) }
+    }
+
+    @Test fun firstMonthSeriesCanRestartOrRestoreCorruptLocalValueIndependently() = runBlocking {
+        val source = device("source")
+        val target = device("target")
+        val friday = FirstMonthPractice.FIRST_FRIDAYS
+        val saturday = FirstMonthPractice.FIRST_SATURDAYS
+        val key = stringPreferencesKey(FirstMonthSeriesCodec.key(friday))
+        val start = LocalDate.of(2026, 1, 2)
+        source.store.startFirstMonthSeries(friday, start, doneThisMonth = true)
+        target.store.startFirstMonthSeries(saturday, start)
+        target.settingsData.edit { it[key] = "basura" }
+        val damaged = target.store.firstMonthSeries.first()
+        assertTrue(damaged.storageAvailable)
+        assertFalse(damaged.available(friday))
+        assertTrue(damaged.available(saturday))
+        target.store.restartFirstMonthSeries(friday, start)
+        assertTrue(target.store.firstMonthSeries.first().available(friday))
+        target.settingsData.edit { it[key] = "basura" }
+        val prepared = target.service.preview(source.service.export(password.toCharArray()), password.toCharArray())
+        target.service.apply(prepared, RestoreMode.MERGE)
+        val restored = target.store.firstMonthSeries.first()
+        assertEquals(source.store.firstMonthSeries.first()[friday], restored[friday])
+        assertEquals(damaged[saturday], restored[saturday])
+        assertTrue(restored.available(friday))
+        assertTrue(restored.available(saturday))
+        assertNotNull(target.service.export(password.toCharArray()))
+    }
+
+    @Test fun firstMonthSeriesIndependentDevicesKeepLongerUnbrokenProgress() = runBlocking {
+        val a = device("source")
+        val b = device("target")
+        val practice = FirstMonthPractice.FIRST_FRIDAYS
+        // End both independent runs in the current month so neither is broken.
+        val current = YearMonth.now()
+        val last = if (LocalDate.now() >= practice.dateIn(current)) current else current.minusMonths(1)
+        val first = last.minusMonths(4)
+        a.store.startFirstMonthSeries(practice, practice.dateIn(first))
+        for (i in 0L..4L) a.store.markFirstMonthSeries(practice, practice.dateIn(first.plusMonths(i)))
+        val later = last.minusMonths(1)
+        b.store.startFirstMonthSeries(practice, practice.dateIn(later))
+        for (i in 0L..1L) b.store.markFirstMonthSeries(practice, practice.dateIn(later.plusMonths(i)))
+        val longer = a.store.firstMonthSeries.first()[practice]
+        val prepared = b.service.preview(a.service.export(password.toCharArray()), password.toCharArray())
+        b.service.apply(prepared, RestoreMode.MERGE)
+        assertEquals(longer, b.store.firstMonthSeries.first()[practice])
+    }
+
+    @Test fun unknownFirstMonthPracticeIsOpaqueInBackup() = runBlocking {
+        val source = device("source")
+        val key = stringPreferencesKey("first_month_series_future")
+        source.settingsData.edit { it[key] = "future format" }
+        val prepared = source.service.preview(source.service.export(password.toCharArray()), password.toCharArray())
+        assertTrue(prepared.data.preferences.any { group -> group.entries.any { it.key == key.name && it.value == "future format" } })
     }
 
     @Test fun replaceClearsPortablePreferenceGroupsAbsentFromTheFile() = runBlocking {

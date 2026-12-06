@@ -261,35 +261,42 @@ class UserPreferencesStore(
     internal val firstMonthSeries: Flow<FirstMonthSeriesSnapshot> = snapshots.map { snapshot ->
         val decoded = FirstMonthPractice.entries.associateWith { readFirstMonthSeries(snapshot.data, it) }
         FirstMonthSeriesSnapshot(
-            storageAvailable = snapshot.available && decoded.values.none { it == null },
+            storageAvailable = snapshot.available,
             series = decoded.mapNotNull { (practice, series) -> series?.let { practice to it } }.toMap(),
+            invalidPractices = decoded.filterValues { it == null }.keys,
         )
     }
 
     private suspend fun updateFirstMonthSeries(
         practice: FirstMonthPractice,
+        recoverInvalid: Boolean = false,
         transform: (FirstMonthSeries) -> FirstMonthSeries,
     ) {
         val key = FirstMonthSeriesCodec.key(practice)
+        // A retry must not perform an old date-sensitive command on a different civil day.
+        val requestedOn = LocalDate.now()
         editPreference(key) { prefs ->
+            if (LocalDate.now() != requestedOn) throw IOException("First-month command expired")
             val current = readFirstMonthSeries(prefs, practice)
-                ?: throw IOException("Invalid first-month series")
-            val next = transform(current)
+            if (current == null && !recoverInvalid) throw IOException("Invalid first-month series")
+            val next = transform(current ?: FirstMonthSeries())
             if (next != current) {
+                // Remove a corrupt value even if its stored DataStore type is wrong.
+                prefs.asMap().keys.filter { it.name == key }.forEach { prefs.remove(it) }
                 prefs[stringPreferencesKey(key)] = FirstMonthSeriesCodec.encode(practice, next)
             }
         }
     }
 
-    internal suspend fun startFirstMonthSeries(practice: FirstMonthPractice, today: LocalDate = LocalDate.now()) =
-        updateFirstMonthSeries(practice) { if (it.startedOn == null) it.restart(today) else it }
+    internal suspend fun startFirstMonthSeries(practice: FirstMonthPractice, today: LocalDate = LocalDate.now(), doneThisMonth: Boolean = false) =
+        updateFirstMonthSeries(practice) { if (it.startedOn == null) FirstMonthSeries.start(practice, today, doneThisMonth) else it }
 
     internal suspend fun markFirstMonthSeries(practice: FirstMonthPractice, today: LocalDate = LocalDate.now()) =
         updateFirstMonthSeries(practice) { it.mark(practice, today) }
 
     /** Only call after explicit user confirmation when a series already exists. */
-    internal suspend fun restartFirstMonthSeries(practice: FirstMonthPractice, today: LocalDate = LocalDate.now()) =
-        updateFirstMonthSeries(practice) { it.restart(today) }
+    internal suspend fun restartFirstMonthSeries(practice: FirstMonthPractice, today: LocalDate = LocalDate.now(), doneThisMonth: Boolean = false) =
+        updateFirstMonthSeries(practice, recoverInvalid = true) { it.restart(practice, today, doneThisMonth) }
 
     /** Track index for a 1-based question number in the three guided tracks
      *  (Fundamentos Q1-40, Iglesia y sacramentos Q41-60, Vida y moral Q61-101);

@@ -76,9 +76,9 @@ internal object BackupValidation {
                 if (group.name == "settings" && pref.key.startsWith(ReadingBookmarkCodec.PREFIX)) {
                     valid(pref.type == "STRING" && ReadingBookmarkCodec.isPortableShape(value))
                 }
-                if (group.name == "settings" && pref.key.startsWith(FirstMonthSeriesCodec.PREFIX)) {
+                if (group.name == "settings") {
                     val practice = FirstMonthSeriesCodec.practiceForKey(pref.key)
-                    valid(pref.type == "STRING" && practice != null &&
+                    if (practice != null) valid(pref.type == "STRING" &&
                         FirstMonthSeriesCodec.decode(practice, value) != null)
                 }
                 if (group.name.startsWith("shared:")) valid(pref.type != "DOUBLE")

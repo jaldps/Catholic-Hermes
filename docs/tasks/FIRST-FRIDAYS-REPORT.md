@@ -1,5 +1,19 @@
 # Primeros viernes y sábados · Chaty
 
+## Entrega parcial 3 · Revisión B1–B9
+
+Base oficial 7262405b, merge sin conflictos de contenido. Sustituye la política de inicio y combinación de la entrega 2:
+
+- B1: inicio tardío sin práctica confirmada comienza el mes siguiente; si ya se realizó, la confirmación registra el mes actual. El inicio civil y el primer mes se guardan por separado.
+- B2: la fecha pendiente permanece visible hasta el cierre del mes, incluso después del día de la práctica; se expone pendingMonth.
+- B3: la combinación no une series distintas. Una sustitución explícita identificada por prev= tiene prioridad; para series independientes se prefiere una no rota y después el mayor progreso. Empates deterministas.
+- B4/B6: reinicio explícito permite recuperar un valor dañado, incluso con tipo incorrecto; una copia válida puede sustituirlo. La disponibilidad se expresa por práctica. Una exportación con una serie todavía dañada no se presenta como copia válida.
+- B5: formato 1|fechaInicio|primerMes|meses|prev=fechaAnterior; las claves futuras desconocidas son opacas. No hubo publicación de la función con el formato provisional anterior.
+- B7/B8: un comando personal reintentado después del día de su solicitud no se ejecuta con fecha obsoleta; se distingue un reloj anterior al inicio. La interfaz debe mostrar esos estados y permitir una nueva acción explícita.
+- B9: casos añadidos para inicio 20 de enero, 1 y 6 de febrero, fecha vencida dentro del último mes, rotura al cambiar de mes, prefijo y fechas inválidas, recuperación, restauración y combinación de dos teléfonos.
+
+Validación: compilación aislada del calendario, códec y fuente de pruebas Kotlin correcta; compilación Android completa :app:assembleDebug correcta (BUILD SUCCESSFUL, 39 tareas, 16 ejecutadas, 23 al día). No se ejecutaron tests por regla 11; las nuevas pruebas de BackupCoreTest no se han ejecutado. El coordinador había validado la entrega anterior, no esta revisión. Pendientes UI, fuentes, avisos y capturas. Límite: prev identifica una sustitución directa por fecha civil; no es un historial completo de reinicios ni distingue dos reinicios en el mismo día.
+
 ## Entrega parcial 2 · Persistencia y copia de seguridad
 
 Base oficial sincronizada con `origin/CatholicGPT` en `47364223` sin conflictos. Se retoma la rama `ext/first-fridays` tras entregar FIX-5d en su rama independiente.

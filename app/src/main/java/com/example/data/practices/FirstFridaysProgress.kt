@@ -13,21 +13,23 @@ enum class FirstMonthPractice(val weekday: DayOfWeek, val requiredMonths: Int) {
         month.atDay(1).with(TemporalAdjusters.firstInMonth(weekday))
 }
 
-enum class FirstMonthSeriesStatus { NOT_STARTED, ACTIVE, BROKEN, COMPLETE }
+enum class FirstMonthSeriesStatus { NOT_STARTED, ACTIVE, BROKEN, COMPLETE, CLOCK_BEFORE_START }
 
 /**
  * Local calendar bookkeeping only. A mark is the user's own record of a practice,
  * not a judgment about sacramental conditions, grace, or the private revelation.
- * Starting during a month permits recording that month from its first Friday or
- * Saturday onward, but never backdating a previous month.
+ * A late start without a completed practice begins the following month.
+ * An explicit confirmation of this month's practice records that month at start.
  */
 data class FirstMonthSeries(
     val startedOn: LocalDate? = null,
     val completedMonths: Set<YearMonth> = emptySet(),
+    val firstMonth: YearMonth? = startedOn?.let(YearMonth::from),
+    val previousStart: LocalDate? = null,
 ) {
     private fun months(practice: FirstMonthPractice): List<YearMonth> =
-        startedOn?.let { start ->
-            List(practice.requiredMonths) { YearMonth.from(start).plusMonths(it.toLong()) }
+        firstMonth?.let { start ->
+            List(practice.requiredMonths) { start.plusMonths(it.toLong()) }
         }.orEmpty()
 
     fun completedCount(practice: FirstMonthPractice, today: LocalDate): Int {
@@ -38,7 +40,8 @@ data class FirstMonthSeries(
     }
 
     fun status(practice: FirstMonthPractice, today: LocalDate): FirstMonthSeriesStatus {
-        if (startedOn == null || today < startedOn) return FirstMonthSeriesStatus.NOT_STARTED
+        if (startedOn == null) return FirstMonthSeriesStatus.NOT_STARTED
+        if (today < startedOn) return FirstMonthSeriesStatus.CLOCK_BEFORE_START
         val count = completedCount(practice, today)
         if (count == practice.requiredMonths) return FirstMonthSeriesStatus.COMPLETE
         val pending = months(practice)[count]
@@ -47,9 +50,8 @@ data class FirstMonthSeries(
     }
 
     fun canMark(practice: FirstMonthPractice, today: LocalDate): Boolean {
-        if (status(practice, today) != FirstMonthSeriesStatus.ACTIVE) return false
         val current = YearMonth.from(today)
-        val pending = months(practice)[completedCount(practice, today)]
+        val pending = pendingMonth(practice, today) ?: return false
         return current == pending && today >= practice.dateIn(current)
     }
 
@@ -57,14 +59,29 @@ data class FirstMonthSeries(
         if (canMark(practice, today)) copy(completedMonths = completedMonths + YearMonth.from(today))
         else this
 
-    /** Next scheduled date within an active series, including today if still pending. */
+    fun pendingMonth(practice: FirstMonthPractice, today: LocalDate): YearMonth? =
+        if (status(practice, today) == FirstMonthSeriesStatus.ACTIVE)
+            months(practice).getOrNull(completedCount(practice, today))
+        else null
+
+    /** The actual pending date, even after it has passed within the current month. */
     fun nextDate(practice: FirstMonthPractice, today: LocalDate): LocalDate? {
-        if (status(practice, today) != FirstMonthSeriesStatus.ACTIVE) return null
-        return months(practice)
-            .drop(completedCount(practice, today))
-            .map(practice::dateIn)
-            .firstOrNull { it >= today }
+        return pendingMonth(practice, today)?.let(practice::dateIn)
     }
 
-    fun restart(today: LocalDate): FirstMonthSeries = FirstMonthSeries(startedOn = today)
+    fun restart(practice: FirstMonthPractice, today: LocalDate, doneThisMonth: Boolean = false): FirstMonthSeries =
+        start(practice, today, doneThisMonth).copy(previousStart = if (startedOn == today) previousStart else startedOn)
+
+    companion object {
+        fun start(practice: FirstMonthPractice, today: LocalDate, doneThisMonth: Boolean = false): FirstMonthSeries {
+            val current = YearMonth.from(today)
+            val date = practice.dateIn(current)
+            val done = doneThisMonth && today >= date
+            return FirstMonthSeries(
+                startedOn = today,
+                completedMonths = if (done) setOf(current) else emptySet(),
+                firstMonth = if (today > date && !done) current.plusMonths(1) else current,
+            )
+        }
+    }
 }
