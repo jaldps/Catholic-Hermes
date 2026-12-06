@@ -1,6 +1,7 @@
 package com.example.data.backup
 
 import com.example.data.bookmarks.ReadingBookmarkCodec
+import com.example.data.practices.FirstMonthSeriesCodec
 import java.time.LocalDate
 
 internal object BackupValidation {
@@ -74,6 +75,11 @@ internal object BackupValidation {
                 valid(expected == null || pref.type == expected)
                 if (group.name == "settings" && pref.key.startsWith(ReadingBookmarkCodec.PREFIX)) {
                     valid(pref.type == "STRING" && ReadingBookmarkCodec.isPortableShape(value))
+                }
+                if (group.name == "settings" && pref.key.startsWith(FirstMonthSeriesCodec.PREFIX)) {
+                    val practice = FirstMonthSeriesCodec.practiceForKey(pref.key)
+                    valid(pref.type == "STRING" && practice != null &&
+                        FirstMonthSeriesCodec.decode(practice, value) != null)
                 }
                 if (group.name.startsWith("shared:")) valid(pref.type != "DOUBLE")
                 if (group.name == "temptations") valid(value.toIntOrNull()?.let { it >= 0 } == true)

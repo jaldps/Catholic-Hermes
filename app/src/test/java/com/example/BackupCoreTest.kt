@@ -9,6 +9,9 @@ import com.example.data.backup.*
 import com.example.data.local.*
 import com.example.data.persistence.PersonalDataCommands
 import com.example.data.prefs.UserPreferencesStore
+import com.example.data.practices.FirstMonthPractice
+import com.example.data.practices.FirstMonthSeries
+import com.example.data.practices.FirstMonthSeriesCodec
 import com.example.data.models.AppLanguage
 import com.example.data.reminders.ReminderStore
 import com.example.data.temptation.TemptationStore
@@ -30,6 +33,7 @@ import java.io.File
 import java.io.IOException
 import java.nio.ByteBuffer
 import java.time.LocalDate
+import java.time.YearMonth
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -147,6 +151,56 @@ class BackupCoreTest {
         target.service.apply(prepared,RestoreMode.REPLACE)
         assertEquals(stable(source.service.snapshot()),stable(target.service.snapshot()))
         assertTrue(target.dao.committed("novena-days-v1"))
+    }
+
+    @Test fun firstMonthSeriesRoundTripAndMergeNeverCombineDifferentRuns() = runBlocking {
+        val source = device("source")
+        val target = device("target")
+        val friday = FirstMonthPractice.FIRST_FRIDAYS
+        val saturday = FirstMonthPractice.FIRST_SATURDAYS
+        val january = LocalDate.of(2026, 1, 2)
+        source.store.startFirstMonthSeries(friday, january)
+        source.store.markFirstMonthSeries(friday, january)
+        source.store.markFirstMonthSeries(friday, LocalDate.of(2026, 2, 6))
+        source.store.startFirstMonthSeries(saturday, january)
+        source.store.markFirstMonthSeries(saturday, LocalDate.of(2026, 1, 3))
+        val original = source.store.firstMonthSeries.first()
+        assertTrue(original.storageAvailable)
+        assertEquals(FirstMonthSeries(january, setOf(YearMonth.of(2026, 1), YearMonth.of(2026, 2))), original[friday])
+        assertEquals(FirstMonthSeries(january, setOf(YearMonth.of(2026, 1))), original[saturday])
+        val prepared = target.service.preview(source.service.export(password.toCharArray()), password.toCharArray())
+        target.service.apply(prepared, RestoreMode.REPLACE)
+        assertEquals(original, target.store.firstMonthSeries.first())
+        val restart = LocalDate.of(2026, 3, 6)
+        target.store.restartFirstMonthSeries(friday, restart)
+        target.store.markFirstMonthSeries(friday, restart)
+        target.service.apply(prepared, RestoreMode.MERGE)
+        val merged = target.store.firstMonthSeries.first()
+        assertEquals(FirstMonthSeries(restart, setOf(YearMonth.of(2026, 3))), merged[friday])
+        assertEquals(original[saturday], merged[saturday])
+        target.service.apply(prepared, RestoreMode.MERGE)
+        assertEquals(merged, target.store.firstMonthSeries.first())
+    }
+
+    @Test fun firstMonthSeriesRejectsMalformedBackupAndOldBackupsHaveNoSeries() = runBlocking {
+        val source = device("source")
+        val target = device("target")
+        val practice = FirstMonthPractice.FIRST_FRIDAYS
+        val key = FirstMonthSeriesCodec.key(practice)
+        val old = source.service.snapshot()
+        target.store.startFirstMonthSeries(practice, LocalDate.of(2026, 1, 2))
+        val current = target.store.firstMonthSeries.first()
+        val prepared = target.service.preview(BackupCodec().encrypt(old, password.toCharArray()), password.toCharArray())
+        target.service.apply(prepared, RestoreMode.MERGE)
+        assertEquals(current, target.store.firstMonthSeries.first())
+        target.service.apply(prepared, RestoreMode.REPLACE)
+        assertEquals(FirstMonthSeries(), target.store.firstMonthSeries.first()[practice])
+        val bad = old.copy(preferences = old.preferences.map { group ->
+            if (group.name == "settings") group.copy(entries = group.entries +
+                BackupPreference(key, "STRING", "2026-01-02|2026-01,2026-03"))
+            else group
+        })
+        expect(BackupError.INVALID_FILE) { BackupValidation.validate(bad) }
     }
 
     @Test fun replaceClearsPortablePreferenceGroupsAbsentFromTheFile() = runBlocking {

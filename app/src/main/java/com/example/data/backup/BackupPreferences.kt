@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.*
 import com.example.data.bookmarks.ReadingBookmarkCodec
 import com.example.data.prefs.UserPreferencesStore
+import com.example.data.practices.FirstMonthSeriesCodec
 import com.example.data.repository.PlanProgressMath
 import com.example.data.reminders.ReminderStore
 import com.example.data.temptation.TemptationStore
@@ -52,6 +53,10 @@ class BackupPreferences(
                             PlanProgressMath.decode(old.value) + PlanProgressMath.decode(p.value)))
                         group.name == "settings" && p.key.startsWith("plan_start_") && old?.type == "LONG" ->
                             p.copy(value=minOf(old.value!!.toLong(), p.value!!.toLong()).toString())
+                        group.name == "settings" && p.key.startsWith(FirstMonthSeriesCodec.PREFIX) &&
+                            p.type == "STRING" && old?.type == "STRING" ->
+                            p.copy(value = FirstMonthSeriesCodec.merge(
+                                requireNotNull(FirstMonthSeriesCodec.practiceForKey(p.key)), old.value!!, p.value!!))
                         group.name == "settings" && p.key.startsWith(ReadingBookmarkCodec.PREFIX) && old?.type == "STRING" ->
                             if ((ReadingBookmarkCodec.backupTimestamp(old.value) ?: 0L) >
                                 (ReadingBookmarkCodec.backupTimestamp(p.value) ?: 0L)) old else p
