@@ -534,7 +534,7 @@
       "pt": "Reza-se ou canta-se de pé, da Páscoa a Pentecostes, em vez do Angelus. Quem guia diz «V. Rainha do céu, alegrai-vos, aleluia» e todos respondem «R. Porque Aquele que merecestes trazer no vosso seio, aleluia»; alternam-se os versos e conclui-se com a oração «Ó Deus, que pela ressurreição do vosso Filho...». Na Liturgia das Horas canta-se nas Completas. O tom é pascal e alegre."
     },
     "source": {
-      "es": "Compendio del Catecismo, apéndice A.",
+      "es": "Compendio del Catecismo, apéndice A; Liturgia de las Horas, Completas (antífona pascual).",
       "en": "Liturgy of the Hours, Compline (Easter antiphon).",
       "pt": "Liturgia das Horas, Completas (antífona pascal)."
     },
@@ -563,12 +563,12 @@
       "pt": "Pode ser rezada ao final do Terço, na oração da noite ou como súplica pessoal. Reze a antífona completa até «ó doce sempre Virgem Maria». Quem reza em grupo pode recitá-la em uma só voz. É uma das antífonas marianas das Completas fora do Tempo Pascal."
     },
     "source": {
-      "es": "Compendio del Catecismo, apéndice A.",
+      "es": "Compendio del Catecismo, apéndice A; Liturgia de las Horas, Completas (antífona mariana); Enciclopedia Católica (Salve Regina); Enchiridion 1999, concesión 17 §2, 3°.",
       "en": "Liturgy of the Hours, Compline (Marian antiphon); Catholic Encyclopedia (Salve Regina); Enchiridion 1999, grant 17 §2, 3°.",
       "pt": "Liturgia das Horas, Completas (antífona mariana); Enciclopédia Católica (Salve Regina); Enchiridion 1999, concessão 17 §2, 3°."
     },
     "approval": {
-      "es": "Antífona mariana en la Liturgia de las Horas (Completas); concesión parcial del Enchiridion 1999, concesión 17 §2, 3°.",
+      "es": "Antífona mariana en la Liturgia de las Horas (Completas); indulgencia parcial del Enchiridion 1999, concesión 17 §2, 3°.",
       "en": "Marian antiphon in the Liturgy of the Hours (Compline); partial indulgence, Enchiridion 1999, grant 17 §2, 3°.",
       "pt": "Antífona mariana na Liturgia das Horas (Completas); indulgência parcial do Enchiridion 1999, concessão 17 §2, 3°."
     },
@@ -854,8 +854,8 @@
     },
     "source": {
       "es": "Compendio del Catecismo, Símbolo niceno-constantinopolitano.",
-      "en": "Creed of the Councils of Nicaea (325) and Constantinople (381). English rendering of the app, not the text of the current Roman Missal.",
-      "pt": "Compêndio do Catecismo da Igreja Católica, apêndice A, Símbolo Niceno-Constantinopolitano (ortografia brasileira)."
+      "en": "Creed of the Councils of Nicaea (325) and Constantinople (381), in the app's own English translation; not the text of the current Roman Missal.",
+      "pt": "Compêndio do Catecismo da Igreja Católica, Primeira Parte, Segunda Secção, «O Credo»: Símbolo Niceno-Constantinopolitano (ortografia brasileira)."
     },
     "approval": {
       "es": "Profesión de fe recitada en la Misa dominical y en las solemnidades.",
@@ -864,9 +864,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto conciliar de dominio público.",
+      "es": "Traducción del Compendio del Catecismo (© Libreria Editrice Vaticana), citada para la oración personal.",
       "en": "Independent devotional translation of the traditional Latin Symbol, included for personal prayer. The English Roman Missal wording is available from the USCCB.",
-      "pt": "Texto conciliar de domínio público."
+      "pt": "Tradução do Compêndio do Catecismo (© Libreria Editrice Vaticana), citada para a oração pessoal."
     }
   },
   {

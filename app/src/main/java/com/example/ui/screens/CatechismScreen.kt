@@ -174,7 +174,7 @@ private const val TOTAL = CatechismStructure.TOTAL_PARAGRAPHS
 /** "1324", "§1324", "#1324" and "CEC 1324" resolve to a number, not a text search. */
 internal fun parseParagraphQuery(query: String, lang: AppLanguage? = null): Int? {
     // «CIC n» is the Code of Canon Law in Spanish and English: not a paragraph number there.
-    if (lang != null && lang != AppLanguage.PT && Regex("^CIC\\b", RegexOption.IGNORE_CASE).containsMatchIn(query.trim())) return null
+    if (lang != null && lang != AppLanguage.PT && Regex("^CIC(?![a-z])", RegexOption.IGNORE_CASE).containsMatchIn(query.trim())) return null
     val digits = query.trim().replace(Regex("^(?:CIC|CEC|CCC)\\s*", RegexOption.IGNORE_CASE), "")
         .trimStart('§', '#', ' ').trim()
     if (digits.isEmpty() || digits.length > 6 || !digits.all(Char::isDigit)) return null

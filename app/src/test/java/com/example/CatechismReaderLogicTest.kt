@@ -30,6 +30,9 @@ class CatechismReaderLogicTest {
         assertNull(parseParagraphQuery("CIC 1324", AppLanguage.ES))
         assertEquals(1324, parseParagraphQuery("CIC 1324", AppLanguage.PT))
         assertEquals(1324, parseParagraphQuery("CEC 1324", AppLanguage.ES))
+        assertNull(parseParagraphQuery("cic1324", AppLanguage.ES))
+        assertNull(parseParagraphQuery("CIC 1324", AppLanguage.EN))
+        assertEquals(1324, parseParagraphQuery("CCC 1324", AppLanguage.EN))
         listOf("gracia", "13a", "", "1–8").forEach { assertNull(parseParagraphQuery(it)) }
     }
 

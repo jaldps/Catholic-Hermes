@@ -47,3 +47,20 @@ Rama `ext/fix-remates-codex-2`, desde `origin/CatholicGPT`. Sin push, sin cambio
 - No se hicieron capturas de pantalla ni de dispositivo.
 - N3 (Santos) lo hace el coordinador.
 - La fuente del Credo EN describe un texto de la app sin editor publicado identificado. Si se quiere un texto EN publicado, habrá que pedir el del Misal a ICEL/USCCB; no se copió.
+
+## Revisión del crítico Opus y correcciones del coordinador
+
+El crítico dio CAMBIOS. El punto 2 no estaba hecho, aunque este informe lo daba por hecho. El coordinador corrigió:
+- **H1:**
+  - Salve ES, fuente: «Compendio del Catecismo, apéndice A; Liturgia de las Horas, Completas (antífona mariana); Enciclopedia Católica (Salve Regina); Enchiridion 1999, concesión 17 §2, 3°».
+  - Regina Caeli ES, fuente: «Compendio del Catecismo, apéndice A; Liturgia de las Horas, Completas (antífona pascual)».
+- **M1:** la fuente del Credo PT cita la «Primeira Parte, Segunda Secção, «O Credo»» del Compendio, no el apéndice A.
+- **L1:** el Credo PT quita la coma de «Pai todo-poderoso Criador», como en vatican.va (comprobado).
+- **L2:** la nota de derechos del Credo ES/PT dice «Traducción del Compendio del Catecismo (© Libreria Editrice Vaticana), citada para la oración personal».
+- **L3:** en la aprobación de la Salve ES, «indulgencia parcial».
+- **L4:** «cic1324» tampoco abre el Catecismo en ES/EN. Se añaden tests de «CIC 1324» en EN y «CCC 1324» en EN.
+- **L6:** una etiqueta de nota vacía vuelve a «Nota histórica».
+- **M2, decisión de Jose:** el Credo EN es traducción propia de la app. La fuente lo dice ahora: «the app's own English translation; not the text of the current Roman Missal». Las alternativas son un texto publicado de dominio público o pedir licencia del Misal.
+- Pendientes menores sin cambios: pruebas de semántica de N2 y N5, y la paridad EN de N4.
+
+Pruebas: `CatechismReaderLogicTest`, `ChapletCatalogTest`, `PrayerDetails*` y `GlobalSearchIndexTest` pasan, y `validate_prayers.py details` da 34 entradas y 0 errores.
