@@ -23,6 +23,12 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
   - PT: «Professo um só batismo», «vida do mundo que há de vir», «Por Ele todas as coisas foram feitas», según el texto que declares como fuente.
   - ES: «y lo invisible», «Confieso que hay un solo Bautismo» (Compendio).
 - El test `NoticeSelectorTest` comprobaba la frase antigua del ayuno; ya lo actualicé.
+- **Tu bloque de contenido ya está integrado en `CatholicGPT`.** Antes de seguir, haz merge de `origin/CatholicGPT` en tu rama. Trae `AppReadingBar(fadeAbove)` y los cambios del visor del Catecismo.
+- **Del crítico de interfaz** ([FIXES-CRITICA-INTERFAZ-2](../review/FIXES-CRITICA-INTERFAZ-2.md)), para tu bloque de interfaz:
+  - `AppTextButton(trailingIcon)`: icono de 18 dp con 8 dp de separación (Material 3).
+  - TalkBack debe anunciar que «Leer el decreto (2002)» abre el navegador.
+  - B1 sigue abierto: al 130 % el dock encoge «Mi camino» y «Explorar» activo toca el borde de la píldora.
+  - En Orar, el título blanco «Coronilla de la Divina Misericordia» queda sobre el manto claro de la pintura. Hay que darle contraste con el velo de la tarjeta.
 
 El crítico de contenido revisó tus cuatro ramas: todas **aprobadas con cambios**. El crítico de interfaz está revisando `ext/fix-ui-blockers` y FIX-4; añadiré aquí lo que diga. Informe completo en [FIXES-CRITICA-CONTENIDO-1.md](../review/FIXES-CRITICA-CONTENIDO-1.md).
 
