@@ -476,7 +476,9 @@ fun PrayersAndNovenasScreen(
         if (selectedTab == 0) item(key = "pray_start_here") {
             val spacing = LocalAppDesign.current.spacing
             Spacer(Modifier.height(spacing.cardGap))
-            val twoColumns = LocalConfiguration.current.screenWidthDp >= 360 && LocalDensity.current.fontScale < 1.4f
+            val width = LocalConfiguration.current.screenWidthDp
+            val twoColumns = width >= 360 && LocalDensity.current.fontScale < 1.4f &&
+                (width >= 400 || !com.example.ui.design.appLargeText())
             data class Guide(val title: String, val asset: String, val action: () -> Unit, val tag: String)
             val guides = listOf(
                 Guide(currentLanguage.pick("Rosario", "Rosary", "Terço"), ArtMary, onOpenRosary, "nav_rosary"),

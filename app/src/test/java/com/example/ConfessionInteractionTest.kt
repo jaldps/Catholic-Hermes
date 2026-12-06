@@ -47,7 +47,8 @@ class ConfessionInteractionTest {
         tts?.release();repo?.close();db?.close();ConfessionCatalog.override=null
     }
     private fun waitForContent() {
-        compose.onNodeWithText("Entendido").performScrollTo().performClick()
+        compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_privacy_ok"))
+        compose.onNodeWithTag("confession_privacy_ok").performClick()
         compose.waitUntil(15_000) {runCatching {
             compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_profile_button")); true
         }.getOrDefault(false)}
@@ -57,10 +58,12 @@ class ConfessionInteractionTest {
         compose.onNode(hasText(label) and hasAnyAncestor(hasTestTag("confession_tabs")), useUnmergedTree=true).performScrollTo().performClick()
     }
     private fun mark(id: String) {
-        compose.onNodeWithTag("confession_section_c1").performScrollTo()
+        val list = compose.onNodeWithTag("confession_screen")
+        list.performScrollToNode(hasTestTag("confession_section_c1"))
         if (compose.onAllNodesWithTag("confession_question_$id").fetchSemanticsNodes().isEmpty())
             compose.onNodeWithTag("confession_section_c1").performClick()
-        compose.onNodeWithTag("confession_question_$id").performScrollTo().performClick()
+        list.performScrollToNode(hasTestTag("confession_question_$id"))
+        compose.onNodeWithTag("confession_question_$id").performClick()
     }
     private fun openConfessionFromMyPath() {
         compose.onNodeWithTag("nav_my_path").performClick()
@@ -100,6 +103,7 @@ class ConfessionInteractionTest {
         val before=runBlocking {backup.snapshot()}.copy(createdAt=0)
         mark("married:c1:0")
         tab("Mi lista")
+        compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_selected_married:c1:0"))
         compose.onNodeWithTag("confession_selected_married:c1:0").performScrollTo().assertExists()
         val secret="PRIVATE-NOTE-T028-sentinel"
         compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_notes"))
@@ -164,6 +168,7 @@ class ConfessionInteractionTest {
         }}}
         compose.onNodeWithTag("spiritual_confession_entry").performScrollTo().performClick()
         waitForContent();tab("Sacramento")
+        compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_guide"))
         compose.onNodeWithTag("confession_guide").assertExists()
         compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_prayer_source_senor_mio_jesucristo"))
         compose.onNodeWithTag("confession_prayer_source_senor_mio_jesucristo").assertTextContains("Arquidiócesis de Monterrey",substring=true)
