@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetProvider
 import android.content.Context
 import android.content.res.Configuration
 import android.os.Bundle
+import android.view.View
 import android.widget.RemoteViews
 import com.example.R
 import com.example.data.models.AppLanguage
@@ -13,11 +14,25 @@ import com.example.data.temptation.TemptationStore
 import java.text.NumberFormat
 import java.time.LocalDate
 import java.util.Locale
+import kotlin.random.Random
 
 /** Displays today's victories only. No fall counts or journal details reach RemoteViews. Taps never write. */
 class TemptationsWidget : AppWidgetProvider() {
     companion object {
-        internal fun views(context: Context, victories: Int, language: AppLanguage, compact: Boolean = false): RemoteViews {
+        // Shuffle a daily deck once logically, rather than choosing on each redraw. A new victory
+        // advances to a different symbol; launcher refreshes, resizing and process restarts do not.
+        private val encouragements = listOf("❤️", "💖", "💪", "🙌", "🎉", "🥳", "😊", "😄", "🥰", "👏", "🌟", "🤩")
+
+        internal fun encouragement(date: LocalDate, victories: Int): String? {
+            if (victories <= 0) return null
+            val deck = encouragements.shuffled(Random(date.toEpochDay()))
+            return deck[(victories - 1) % deck.size]
+        }
+
+        internal fun views(
+            context: Context, victories: Int, language: AppLanguage, compact: Boolean = false,
+            date: LocalDate = LocalDate.now()
+        ): RemoteViews {
             val locale = Locale.forLanguageTag(language.code)
             val strings = context.createConfigurationContext(Configuration(context.resources.configuration).apply {
                 setLocale(locale)
@@ -29,6 +44,9 @@ class TemptationsWidget : AppWidgetProvider() {
                 setTextViewText(R.id.widget_temptation_today, strings.getString(R.string.widget_temptations_today))
                 setTextViewText(R.id.widget_victories_label, strings.getString(R.string.widget_temptations_victories))
                 setTextViewText(R.id.widget_victories_count, victoriesText)
+                val symbol = encouragement(date, victories)
+                setTextViewText(R.id.widget_victory_encouragement, symbol.orEmpty())
+                setViewVisibility(R.id.widget_victory_encouragement, if (symbol == null) View.GONE else View.VISIBLE)
                 val density = context.resources.displayMetrics.density
                 val x = ((if (compact) 12 else 20) * density).toInt()
                 val y = ((if (compact) 6 else 16) * density).toInt()
@@ -45,10 +63,11 @@ class TemptationsWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) {
         val app = context.applicationContext
         AppWidgets.runAsync(this) {
-            val victories = TemptationStore(app).victoriesFor(LocalDate.now())
+            val date = LocalDate.now()
+            val victories = TemptationStore(app).victoriesFor(date)
             val language = AppWidgets.settings(app).language
             appWidgetIds.forEach { id ->
-                manager.updateAppWidget(id, AppWidgets.sizedViews(manager, id, 140) { views(app, victories, language, it) })
+                manager.updateAppWidget(id, AppWidgets.sizedViews(manager, id, 140) { views(app, victories, language, it, date) })
             }
             AppWidgets.scheduleMidnight(app)
         }

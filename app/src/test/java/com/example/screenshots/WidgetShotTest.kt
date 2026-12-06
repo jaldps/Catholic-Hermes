@@ -295,28 +295,54 @@ class WidgetShotTest {
     }
 
     @Test fun temptations() {
+        val date = LocalDate.of(2026, 12, 5)
+        val deck = (1..12).map { TemptationsWidget.encouragement(date, it) }
+        assertEquals(12, deck.toSet().size)
+        assertEquals(null, TemptationsWidget.encouragement(date, 0))
+        assertEquals(deck, (1..12).map { TemptationsWidget.encouragement(date, it) })
+        assertTrue((1..24).all { TemptationsWidget.encouragement(date, it) != TemptationsWidget.encouragement(date, it + 1) })
+        assertTrue(deck != (1..12).map { TemptationsWidget.encouragement(date.plusDays(1), it) })
         for (night in listOf(false, true)) for (language in AppLanguage.entries) {
             val context = context(night)
-            val sample = TemptationsWidget.views(context, 3, language).apply(context, FrameLayout(context))
+            val sample = TemptationsWidget.views(context, 3, language, date = date).apply(context, FrameLayout(context))
             savePickerPreview(context, sample, 320, 160, if (night) "temptations_night" else "temptations", language)
 
             val largeText = context.createConfigurationContext(Configuration(context.resources.configuration).apply {
                 fontScale = 1.3f
             })
-            val compact = TemptationsWidget.views(largeText, 12, language, compact = true).apply(largeText, FrameLayout(largeText))
+            val compact = TemptationsWidget.views(largeText, 12, language, compact = true, date = date).apply(largeText, FrameLayout(largeText))
             val bitmap = board(largeText, night, 268, listOf(listOf(compact to (228 to 110))))
             val target = 48 * largeText.resources.displayMetrics.density
             assertEquals(0, context.resources.getIdentifier("widget_falls_count", "id", context.packageName))
             for (id in listOf(R.id.widget_temptation_overview, R.id.widget_victory_action)) {
                 assertTrue("Action must be at least 48 dp tall", compact.findViewById<View>(id).height >= target)
             }
-            for (id in listOf(R.id.widget_temptation_title, R.id.widget_victories_count, R.id.widget_victories_label)) {
+            for (id in listOf(R.id.widget_temptation_title, R.id.widget_victories_count, R.id.widget_victories_label,
+                R.id.widget_victory_encouragement)) {
                 val label = compact.findViewById<TextView>(id)
                 assertTrue("${label.text} must fit vertically", label.height >= label.layout.height)
                 assertEquals("${label.text} must fit horizontally", 0, label.layout.getEllipsisCount(0))
                 assertTrue(label.layout.getLineWidth(0) <= label.width + 1f)
             }
             save(bitmap, "temptations_${if (night) "dark" else "light"}_minimum_130_${language.code}")
+            val idle = TemptationsWidget.views(largeText, 0, language, compact = true, date = date)
+                .apply(largeText, FrameLayout(largeText))
+            assertEquals(View.GONE, idle.findViewById<View>(R.id.widget_victory_encouragement).visibility)
+            if (language == AppLanguage.ES) {
+                val variants = (1..12).map { count ->
+                    TemptationsWidget.views(largeText, count, language, compact = true, date = date)
+                        .apply(largeText, FrameLayout(largeText)) to (228 to 110)
+                }
+                val sheet = board(largeText, night, 510, variants.chunked(2))
+                variants.forEachIndexed { index, (view, _) ->
+                    val symbol = view.findViewById<TextView>(R.id.widget_victory_encouragement)
+                    assertEquals(deck[index], symbol.text.toString())
+                    assertTrue(symbol.height >= symbol.layout.height)
+                    assertEquals(0, symbol.layout.getEllipsisCount(0))
+                    assertTrue(symbol.layout.getLineWidth(0) <= symbol.width + 1f)
+                }
+                save(sheet, "victory_encouragements_${if (night) "dark" else "light"}")
+            }
         }
     }
 }

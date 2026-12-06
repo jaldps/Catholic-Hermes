@@ -56,6 +56,22 @@
                 android:autoSizeStepGranularity="1sp" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/widget_victory_encouragement"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="6dp"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textSize="20sp"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeMaxTextSize="22sp"
+            android:autoSizeStepGranularity="1sp"
+            android:visibility="gone" />
+
         <ImageView
             android:layout_width="20dp"
             android:layout_height="20dp"
