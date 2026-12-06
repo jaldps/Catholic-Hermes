@@ -20,7 +20,7 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 2. Cuando la referencia es al Catecismo, en ES escribe «CEC», no «CIC», que en español es el Código. Pasa en `DoctrineAndSpiritualData.kt:191` («CIC 2351») y en `guide.json` (`basis: "CIC 1456"`). Busca otras con grep.
 3. El Gesù de Roma como «Basílica del Santísimo Nombre» queda en duda: verifícalo o quita el nombre.
 
-Haz los remates en una rama nueva, `ext/fix-b2`, desde `origin/CatholicGPT` (la integración ya trae tu FIX-2), con un push.
+Haz los remates en una rama nueva, `ext/fix-b2`, desde `origin/CatholicGPT` cuando la integración esté subida (traerá tu FIX-2). Un push.
 
 **FIX-5 (Catecismo):** lo revisa el crítico de interfaz. Te escribo aquí en cuanto termine.
 
