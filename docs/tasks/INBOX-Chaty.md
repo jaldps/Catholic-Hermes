@@ -20,9 +20,9 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 2. *(«CEC» y «CIC»: lo hará Codex en toda la app; tú no lo toques.)*
 3. El Gesù de Roma como «Basílica del Santísimo Nombre» queda en duda: verifícalo o quita el nombre.
 
-Haz los remates en una rama nueva, `ext/fix-b2`, desde `origin/CatholicGPT` cuando la integración esté subida (traerá tu FIX-2). Un push.
+Haz los remates en una rama nueva, `ext/fix-b2`, desde `origin/CatholicGPT` (la integración ya está subida, `906f38d5`). Un push.
 
-**FIX-5 (Catecismo): cambios** ([FIXES-CRITICA-INTERFAZ-1.md](../review/FIXES-CRITICA-INTERFAZ-1.md), apartado C). La seguridad del WebView está muy bien: el dominio es exacto, solo HTTPS y sin interfaz JS. Los tests de catecismo, planes y marcadores pasan aquí. Pendiente, en la rama `ext/fix-5b` desde `origin/CatholicGPT` cuando esté la integración:
+**FIX-5 (Catecismo): cambios** ([FIXES-CRITICA-INTERFAZ-1.md](../review/FIXES-CRITICA-INTERFAZ-1.md), apartado C). La seguridad del WebView está muy bien: el dominio es exacto, solo HTTPS y sin interfaz JS. Los tests de catecismo, planes y marcadores pasan aquí. Pendiente, en la rama `ext/fix-5b` desde `origin/CatholicGPT` (integración ya subida):
 - **C1 (H).** `novenas/012.json` todavía copia el n.º 2697 del Catecismo («La oración es la vida del corazón nuevo…») en ES, EN y PT.
   - Sustitúyelo por la referencia «Catecismo de la Iglesia Católica, n.º 2697» y su enlace, y anótalo en la procedencia.
   - El coordinador regenera el hash.

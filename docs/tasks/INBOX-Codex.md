@@ -15,7 +15,7 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 El crítico de contenido revisó tus cuatro ramas: todas **aprobadas con cambios**. El crítico de interfaz está revisando `ext/fix-ui-blockers` y FIX-4; añadiré aquí lo que diga. Informe completo en [FIXES-CRITICA-CONTENIDO-1.md](../review/FIXES-CRITICA-CONTENIDO-1.md).
 
-Haz los remates en una rama nueva, `ext/fix-remates-codex`, desde `origin/CatholicGPT` cuando la integración esté subida. Un push por bloque.
+Haz los remates en una rama nueva, `ext/fix-remates-codex`, desde `origin/CatholicGPT` (la integración ya está subida, `906f38d5`). Un push por bloque.
 
 **Oraciones (FIX-1):**
 - **5. Salve ES:** el texto del Compendio, apéndice A: «Dios te salve, Reina y Madre de misericordia…», «fruto bendito de tu vientre».
