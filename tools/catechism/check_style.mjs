@@ -1,7 +1,7 @@
 // Run from the repository: npm install --no-save playwright; npx playwright install chromium
 // node tools/catechism/check_style.mjs
 // Optional: C1_PLAYWRIGHT_MODULE (absolute module path), C1_BROWSER_PATH (existing Chromium),
-// C1_SHOTS (output directory). Never saves the source HTML or paragraph text.
+// C1_SHOTS (output directory). Captures official-page evidence, never saves the source HTML or extracted paragraph text.
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,6 +43,60 @@ const contrasts = Object.fromEntries(Object.entries(colors).map(([mode, c]) => [
   text: +contrast(c.canvas, c.text).toFixed(2), link: +contrast(c.canvas, c.link).toFixed(2),
 }]));
 if (Object.values(contrasts).some(c => c.text < 4.5 || c.link < 4.5)) throw new Error('Insufficient contrast');
+const footerPages = { es: 'prologue_sp.html', en: '__P2.HTM', pt: 'prologo%201-25_po.html' };
+// Read only the actual rendered footer. ES/PT archive chapters may not carry
+// an explicit legal line; distinguish that case from a hidden legal notice.
+async function footerEvidence(page) {
+  return page.evaluate(() => {
+    const legal = /copyright|\u00a9|libreria editrice|derechos reservados|direitos reservados/i;
+    const rgb = value => {
+      const match = value.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)$/);
+      return match && [Number(match[1]), Number(match[2]), Number(match[3]), match[4] === undefined ? 1 : Number(match[4])];
+    };
+    const luminance = channels => channels.slice(0, 3).map(x => x / 255)
+      .map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4)
+      .reduce((sum, x, i) => sum + x * [.2126, .7152, .0722][i], 0);
+    const ratio = (a, b) => {
+      const values = [luminance(a), luminance(b)].sort((x, y) => y - x);
+      return (values[0] + .05) / (values[1] + .05);
+    };
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (!node.textContent.trim() || ['SCRIPT', 'STYLE'].includes(node.parentElement.tagName)) continue;
+      nodes.push(node);
+    }
+    const notices = nodes.filter(n => legal.test(n.textContent));
+    window.scrollTo(0, document.documentElement.scrollHeight);
+    if (notices.length) notices[notices.length - 1].parentElement.scrollIntoView({ block: 'center' });
+    const visible = nodes.filter(n => {
+      const range = document.createRange();
+      range.selectNodeContents(n);
+      const r = range.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < innerHeight &&
+        r.right > 0 && r.left < innerWidth;
+    });
+    const sample = notices.length ? notices.filter(n => visible.includes(n)) : visible.slice(-20);
+    const measured = sample.map(n => {
+      const fg = rgb(getComputedStyle(n.parentElement).color);
+      let bg = null, image = false;
+      for (let el = n.parentElement; el; el = el.parentElement) {
+        const style = getComputedStyle(el);
+        if (style.backgroundImage !== 'none') image = true;
+        const c = rgb(style.backgroundColor);
+        if (c && c[3] === 1) { bg = c; break; }
+        if (c && c[3] !== 0) return null;
+      }
+      return fg && fg[3] === 1 && bg && !image ? ratio(fg, bg) : null;
+    });
+    const ratios = measured.filter(n => n !== null);
+    return { legalNotice: notices.length > 0, legalNodes: notices.length,
+      visibleLegalNodes: notices.filter(n => visible.includes(n)).length,
+      sampled: sample.length, measured: ratios.length,
+      minimumContrast: ratios.length ? +Math.min(...ratios).toFixed(2) : null };
+  });
+}
 const wanted = {
   es: ['prologue_sp.html', 'p122a3p3_sp.html', 'p2s2_sp.html', 'p3s2_sp.html', 'p4s1c3_sp.html', 'p2s2c1a3_sp.html'],
   en: ['__P2.HTM', '__P1L.HTM', '__P3E.HTM', '__P78.HTM', '__P9J.HTM', '__P2A.HTM'],
@@ -108,11 +162,27 @@ try {
           const retained = await page.locator('#c1-style').count();
           if (retained !== (style.ok ? 1 : 0)) throw new Error('STYLE_ROLLBACK');
           Object.assign(entry, { ok: style.ok, reason: style.reason || null });
+          if (style.ok) {
+            entry.imageCells = await page.evaluate(() => {
+              const cells = Array.from(document.querySelectorAll('td')).filter(td =>
+                td.querySelector('img') && !td.innerText.trim());
+              return { count: cells.length, normalLineHeight: cells.filter(td =>
+                getComputedStyle(td).lineHeight === 'normal').length };
+            });
+            if (entry.imageCells.count !== entry.imageCells.normalLineHeight) throw new Error('IMAGE_CELL_LINE_HEIGHT');
+          }
           // Capture the top of the actual page, with the Vatican header, and leave the source intact.
           await page.evaluate('window.scrollTo(0,0)');
           await page.screenshot({ path: join(shots, `${label}.png`), timeout: 15000 });
+          if (style.ok && p.name === footerPages[p.lang] && scale === 100) {
+            entry.footer = await footerEvidence(page);
+            await page.screenshot({ path: join(shots, `${label}_footer.png`), timeout: 15000 });
+            const f = entry.footer;
+            if (!f.sampled || f.sampled !== f.measured || f.minimumContrast < 4.5 ||
+                (f.legalNotice && f.visibleLegalNodes !== f.legalNodes)) throw new Error('FOOTER_CONTRAST');
+          }
         } catch (error) {
-          Object.assign(entry, { ok: false, reason: ['PAGE_LOAD', 'STYLE_ROLLBACK'].includes(error.message) ? error.message : 'BROWSER_ERROR' });
+          Object.assign(entry, { ok: false, reason: ['PAGE_LOAD', 'STYLE_ROLLBACK', 'IMAGE_CELL_LINE_HEIGHT', 'FOOTER_CONTRAST'].includes(error.message) ? error.message : 'BROWSER_ERROR' });
         }
         results.push(entry);
         console.log(`${label}: ${entry.ok ? 'OK' : entry.reason}`);

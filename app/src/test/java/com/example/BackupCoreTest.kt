@@ -104,7 +104,7 @@ class BackupCoreTest {
         assertTrue(target.dao.committed("keep-local-marker"))
         assertEquals(99L,target.reminders.calendarEvents.first()["coronilla"])
         val prefs=target.store.preferences.first()
-        assertEquals(AppLanguage.PT,prefs.language);assertEquals("SANCTUARY",prefs.designLanguage)
+        assertEquals(AppLanguage.PT,prefs.language);assertEquals("CATHOLIC1",prefs.designLanguage)
         assertEquals("EB_GARAMOND",prefs.fontFamilyChoice);assertEquals(1.3f,prefs.fontSizeScale,0f)
         assertEquals("chosen-voice",prefs.narrationVoices["pt.leader"])
         assertTrue(prefs.reduceTransparency);assertEquals(setOf(12),target.store.visitedQuestions.first())

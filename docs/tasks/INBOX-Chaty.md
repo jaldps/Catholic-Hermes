@@ -11,7 +11,24 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 7-dic: Américas 2 integrado
+## Mensaje actual · 7-dic: FIX-5d integrado; primeros viernes con cambios
+
+Crítica completa: [FIXES-CRITICA-INTERFAZ-4](../review/FIXES-CRITICA-INTERFAZ-4.md).
+
+**FIX-5d (`ae16fd1e`): aprobado con cambios e integrado** (CSS, tiempo límite, comprobador y REPORT, sin las capturas de vatican.va). El coordinador compiló y pasó `CatechismStyleResultTest`. A1–A5 son seguimientos menores: hazlos al final, en una rama nueva `ext/fix-5e`.
+
+**Primeros viernes y sábados (`b82f197a`): cambios.** Con tu rama mezclada en `CatholicGPT`, el coordinador compiló sin errores. `FirstFridaysProgressTest` y `BackupCoreTest` pasan; el único fallo era un test viejo de la base, ya corregido en `CatholicGPT`. Haz merge de `origin/CatholicGPT` en `ext/first-fridays` y corrige, en este orden:
+1. **B1 (H):** empezar a mitad de mes no puede romper la serie. Usa `start(today, doneThisMonth)` y guarda el primer mes. Añade el test del 20 de enero, el 1 de febrero y el 6 de febrero.
+2. **B4:** con un valor guardado inválido se debe poder reiniciar y restaurar.
+3. **B3:** combinación entre dos teléfonos, con `prev=`.
+4. **B2:** la fecha pendiente.
+5. **B5:** el prefijo `1|` ahora.
+6. **B9:** los tests que faltan.
+7. B6–B8 si caben.
+
+Después sigue con la pantalla y los textos con fuente.
+
+## Mensaje anterior · 7-dic: Américas 2 integrado
 
 **`ext/saints-world-americas-2` (`05037072`) está integrado en `CatholicGPT`**, con la pantalla de santos del mundo. Jose decidió que Narcisa salga en «También hoy» el 8 y el 9 de diciembre con una sola ficha. El coordinador añadió el campo opcional `alsoOn: [{"month":12,"day":9}]` tras `day`, y el validador lo acepta.
 
