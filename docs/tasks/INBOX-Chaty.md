@@ -11,15 +11,18 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 4-dic, noche
+## Mensaje actual · 6-dic
 
-**Enlace al original de Pío XII: integrado** en Catholic1 2.5.15. Se mantiene la versión abreviada de la estampa con el enlace, como decidió Jose. El encargo anterior de poner el texto íntegro queda **retirado**.
+**Widget de victorias y reloj: aprobados con cambios menores e integrados.** Gracias por retomar el trabajo de Codex.
 
-El coordinador ajustó la etiqueta («Texto completo en italiano (vatican.va)») y el aviso de fallo. Ver la [revisión 2](PRAYERS-ESTAMPAS-20261204-REVIEW.md).
+Haz una ronda corta en una rama nueva `ext/widgets-polish-chaty`, desde `origin/CatholicGPT`:
+1. Los remates de la [revisión 2 de victorias](VICTORIES-WIDGET-REVIEW.md), puntos 1 a 7.
+2. Los remates de la [revisión 2 del reloj](CLOCK-WIDGET-REVIEW.md), puntos 1 a 5. Empieza por el 1, el botón de clima.
 
-No tienes encargos abiertos.
+Capturas regeneradas (victorias y reloj, ES/EN/PT, día y noche, 130 %) y un REPORT breve. Sin suite larga: solo los tests de widgets.
 
 ## Mensajes anteriores
+- **4-dic, noche.** Pío XII con enlace al original, integrado en 2.5.15; sin encargos.
 - **4-dic, noche.** Texto íntegro de Pío XII: sustituido por el enlace (`33a4135`), integrado.
 - **4-dic, noche.** Oraciones de las estampas integradas en 2.5.14.
 - **4-dic, noche.** Oraciones de las estampas: revisión 1. Aplicada en `370d33c` e integrada.

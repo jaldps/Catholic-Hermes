@@ -44,3 +44,23 @@ Entregado en `74e0f1a` (Codex), sin REPORT. Pruebas pasadas por el coordinador e
    - el caso de prueba de volver a «Mi camino» desde otra pestaña después de cerrar la hoja.
 
 Entrega en la misma rama, con capturas regeneradas y un REPORT breve.
+
+## Revisión 2 · 6-dic (coordinador + crítico Opus) · **APROBADO CON CAMBIOS menores**
+
+Entrega de Chaty en el fork (`e71c4b75`), retomada por encargo directo de Jose. Integrada junto con la ronda corta del reloj (`1a8923d7`).
+
+**Resuelto:**
+- **Privacidad:** ninguna cifra de caídas llega a RemoteViews, al layout, a las vistas previas, a las descripciones ni a la observación del widget. El registro de la app no cambia.
+- `minHeight` de 110 dp, objetivos de 48 dp al 130 %.
+- Noche en marino con borde dorado y el «+» marino sobre oro.
+- `ellipsize` y la aserción de recorte ya comprueban algo.
+- Textos PT-BR en la hoja de la app. El nombre «Victorias» se acepta por privacidad.
+
+**Remates (ronda corta, en una rama nueva):**
+1. Descripción del selector como frase nominal, sin repetir «victoria»: ES «Las victorias de hoy, con acceso para registrar otra»; EN «Today's victories, with a shortcut to record one»; PT «As vitórias de hoje, com atalho para registrar outra».
+2. Renombrar el recurso `widget_temptations_victories` (contiene «Registrar») a `widget_temptations_record`.
+3. Separar la cifra de la acción («12 Registrar ⊕» se lee como una frase): más aire o un separador.
+4. Borrar `widget_temptation_chevron.xml`, que no se usa. Marcar `totalsFor` (`TemptationStore.kt:60`) con `@VisibleForTesting` o moverla a las pruebas.
+5. Prueba de privacidad más fuerte: recorrer el árbol inflado y comprobar que ningún texto ni descripción contiene una cifra distinta de las victorias ni las cadenas de caída.
+6. Logo de 20 dp ilegible: subirlo a 24 dp o quitarlo.
+7. Opcionales de la revisión 1 que siguen abiertos: ignorar `FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY` en `acceptReminderIntent` (`MainActivity.kt:146`) y poner `myPathTemptationEntry` en `OVERVIEW` al consumirlo.

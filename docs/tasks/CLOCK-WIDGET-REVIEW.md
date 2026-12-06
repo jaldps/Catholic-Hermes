@@ -81,3 +81,20 @@ Comprobado por el coordinador:
 - Para la privacidad es correcto.
 
 Siguen pendientes los puntos del estado anterior: «Misa hoy» en días de precepto, atribución de Open-Meteo y recomendables.
+
+## Revisión 2 · 6-dic (coordinador + crítico Opus) · **APROBADO CON CAMBIOS menores**
+
+Ronda corta de Chaty en el fork (`1a8923d7`), retomada por encargo directo de Jose.
+
+**Resuelto:**
+- «Misa hoy» usa `ObligationDays.on(fecha, CalendarRules, NoticeStore.obligationDays)` sin suponer la ley de ningún país, cuenta los domingos y se refresca al cambiar la selección.
+- Atribución de Open-Meteo y GeoNames en Licencias.
+- Coordenadas de ciudad redondeadas a 2 decimales.
+- Encargo de las API de lecturas y palabras de los Papas: ya estaba hecho en la 2.5.4 (`8b15f34a`). **Cerrado.**
+
+**Remates (ronda corta):**
+1. **(M) Botón de clima:** en ES al 130 %, «Añadir / clima» ocupa dos líneas grandes y pesa más que la temperatura; «Clima no disponible / Madrid» queda apretado en tres. Vuelve a `maxLines=1` con autoajuste hasta unos 11 sp, o un texto más corto (`widget_clock.xml:177`).
+2. **Licencias:** una sola fila «Open-Meteo · GeoNames», con subtítulo «Datos del clima y de ciudades · CC BY 4.0 · Adaptados», sin punto final, con icono (`Icons.Outlined.Cloud`) como las filas vecinas y enlace a `open-meteo.com/en/license`. En EN, «License».
+3. Igualar los textos del clima: EN «Weather unavailable» y PT «Clima indisponível», como sus descripciones.
+4. Leer `obligationDays` con su propio `runCatching` y `emptySet()` como respaldo, para no perder idioma y reglas si falla NoticeStore (`AppWidgets.kt:344-349`).
+5. Añadir a las capturas un fotograma del martes 8 de diciembre con «Misa hoy» por precepto.

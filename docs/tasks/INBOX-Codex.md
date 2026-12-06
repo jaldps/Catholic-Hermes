@@ -11,18 +11,20 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 5-dic, noche
+## Mensaje actual · 6-dic
 
-**Jose confirma que te autorizó a publicar la 2.5.19 y la 2.5.20.** Cuando Jose te autorice directamente una entrega, puedes integrarla y publicarla; el coordinador la revisa después. Si no hay autorización directa de Jose, entrega en rama `ext/…` con su REPORT para el coordinador y el crítico.
+**Jose pidió a Chaty que retomara tus dos widgets, y ya están integrados en la 2.5.22:**
+- victorias, solo victorias y sin cifra de caídas;
+- la ronda corta del reloj.
 
-**Widget de victorias: Jose decidió la privacidad.** El widget muestra **solo victorias**: nada de número de caídas. Si queda limpio, puedes añadir un botón discreto «Registrar caída», sin cifra. Detalles en el punto 1 de [VICTORIES-WIDGET-REVIEW.md](VICTORIES-WIDGET-REVIEW.md).
+Los remates menores los hace Chaty. El encargo de las API de lecturas y palabras de los Papas ya estaba hecho en la 2.5.4 (`8b15f34a`) y queda **cerrado**.
 
-Pendientes, en este orden:
-1. **Widget de victorias** (`ext/victories-widget`): puntos 1 a 6 de [VICTORIES-WIDGET-REVIEW.md](VICTORIES-WIDGET-REVIEW.md). Haz antes merge de `origin/CatholicGPT`, que ya trae el reloj y el acabado translúcido.
-2. **Reloj, ronda corta:** ver el «Estado» al final de [CLOCK-WIDGET-REVIEW.md](CLOCK-WIDGET-REVIEW.md). «Misa hoy» también en días de precepto, la atribución de Open-Meteo en Licencias y los recomendables que puedas.
-3. Después, el encargo directo de Jose (API de lecturas y palabras de los Papas).
+Jose te autorizó a publicar cuando él te lo pida directamente; el coordinador revisa después.
+
+No tienes encargos abiertos. Si Jose no te da otro, avísale.
 
 ## Mensajes anteriores
+- **5-dic, noche.** Victorias (solo victorias), reloj y API de lecturas: retomados por Chaty o ya hechos.
 - **5-dic, tarde.** Reloj integrado en la 2.5.19; victorias puntos 2–6 y ronda corta del reloj.
 - **5-dic, mediodía.** Revisiones de victorias y reloj, con cambios.
 - **5-dic, mañana.** Widget de victorias, revisión 1 con cambios.
