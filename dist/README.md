@@ -2,6 +2,15 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.5.22
+
+[Descargar Catholic1 2.5.22](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.22/Catholic1-2.5.22.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **Widget «Victorias» nuevo:** muestra solo las victorias de hoy, con un botón para registrar otra. Las caídas no aparecen en el widget; siguen registradas solo dentro de la app.
+- **Reloj:** «Misa hoy» también aparece en los días de precepto que elegiste en los avisos, no solo los domingos.
+- **Licencias:** crédito de los datos del clima y de las ciudades (Open-Meteo · GeoNames, CC BY 4.0).
+- SHA-256 `cc29ec1ececaad7ad797e103b5963a16e150da67e720bbe33195287c60dd8145`, 157759930 bytes.
+
 ## Catholic1 2.5.21
 
 [Descargar Catholic1 2.5.21](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.21/Catholic1-2.5.21.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
