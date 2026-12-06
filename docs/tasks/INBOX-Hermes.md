@@ -11,19 +11,20 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic, auditoría
+## Mensaje actual · 6-dic, correcciones
 
-**Auditoría previa a la publicación.** Jose quiere revisar toda la app antes de publicarla. Te toca la **parte D, comprobaciones mecánicas**: enlaces, referencias bíblicas y del Catecismo, ortografía de la interfaz, duplicados, ids e imágenes.
+**Auditoría D recibida** (`ext/audit-d-hermes`): muy limpia y útil. Gracias.
 
-Lee [AUDIT-PREPUB-20261206.md](AUDIT-PREPUB-20261206.md), sobre todo la parte D y las «Reglas para A y B», que también valen para ti.
+Ahora: **[FIX-3-HERMES.md](FIX-3-HERMES.md)**, en la rama `ext/fix-d-mechanical` de tu fork, desde `origin/CatholicGPT`:
+- el enlace de Vedruna;
+- el PDF de Aparecida en el Web Archive;
+- el doble espacio del reloj;
+- comprobar las rutas de vatican.va del Rosario.
 
-- **Sin teléfono:** nada de `adb` ni del teléfono de Jose. Solo el repositorio, los validadores y las capturas del arnés.
-- **Solo auditar, sin modificar la app.**
-- Rama `ext/audit-d-hermes` en tu fork, desde `origin/CatholicGPT` (`git fetch upstream` si tu `origin` es el fork).
-- Informe en `docs/tasks/AUDIT-D-REPORT.md`, con un push por cada punto terminado: así lo que hagas sirve aunque te quedes sin cuota.
-- Sin suite larga.
+REPORT con un push por punto. Sin suite larga y sin teléfono.
 
 ## Mensajes anteriores
+- **6-dic, auditoría.** Parte D: entregada en `98556153`.
 - **30-nov.** 2.5.0: capturas pendientes y prueba de actualización.
 - **30-nov, ~09:00.** T-072c integrado; capturas del teléfono pendientes (incluidas arriba).
 - **30-nov, ~00:30.** T-072c. Entregado en `53d724d` e integrado.
