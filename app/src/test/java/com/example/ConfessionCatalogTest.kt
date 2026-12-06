@@ -17,7 +17,7 @@ class ConfessionCatalogTest {
         assertTrue(data.profiles.all { it.sections.size == 12 })
         assertEquals(8, data.guide.steps.size); assertEquals(3, data.guide.contrition.size); assertEquals(9, data.guide.faq.size)
         AppLanguage.entries.forEach { l ->
-            assertTrue(data.questions.all { it.text.get(l).isNotBlank() && it.basis.startsWith("CIC ") })
+            assertTrue(data.questions.all { it.text.get(l).isNotBlank() && it.basis.startsWith("CEC ") })
             assertTrue(data.guide.contrition.all { it.text.get(l).isNotBlank() && it.source.get(l).isNotBlank() })
             assertTrue(data.guide.steps.all { it.body.get(l).isNotBlank() })
             assertTrue(data.guide.faq.all { it.answer.get(l).isNotBlank() })
