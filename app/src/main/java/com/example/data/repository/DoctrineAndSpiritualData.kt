@@ -188,7 +188,7 @@ object DoctrineAndSpiritualData {
         ),
         CapitalSinVsVirtue(
             capitalSin = LocalizedText("Lujuria", "Lust", "Luxúria"),
-            sinMeaning = LocalizedText("Deseo desordenado o disfrute egoísta del placer sexual fuera del matrimonio.", "Inordinate desire for sexual pleasure detached from sacramental love and procreation.", "Busca desordenada do prazer da carne fora do plano de Deus."),
+            sinMeaning = LocalizedText("Deseo o disfrute desordenado del placer sexual, separado de sus fines de unión y procreación (CIC 2351).", "Disordered desire for or enjoyment of sexual pleasure, separated from its unitive and procreative meaning (CCC 2351).", "Desejo ou desfrute desordenado do prazer sexual, separado de suas finalidades de união e procriação (CIC 2351)."),
             opposingVirtue = LocalizedText("Castidad / Pureza", "Chastity / Purity", "Castidade / Pureza"),
             virtueRemedy = LocalizedText("Tratar el cuerpo propio y ajeno como templo vivo del Espíritu Santo (1 Cor 6).", "Viewing the human body as a living temple of the Holy Trinity.", "Guardar os sentidos e consagrar a alma à Virgem Maria."),
             practicalAdvice = LocalizedText("Custodia la mirada en internet y acude a María ante las tentaciones.", "Guard your eyes, avoid near occasions, and pray the Hail Mary instantly.", "Evite ocasiões de pecado e reze a Ave Maria nas tentações.")

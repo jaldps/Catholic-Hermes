@@ -192,9 +192,9 @@
         "pt": "O que acontece se me esqueço de um pecado mortal?"
       },
       "answer": {
-        "es": "Si lo olvidaste sin querer, se perdona en la confesión. Si te acuerdas después, conviene decirlo en la siguiente confesión. Lo que no vale es callar a propósito un pecado por vergüenza: entonces no se recibe la absolución de ese pecado.",
-        "en": "If you forgot it unwillingly, it is forgiven in confession. If you remember it later, it is good to mention it at your next confession. What is not valid is deliberately hiding a sin out of shame: then you do not receive absolution for that sin.",
-        "pt": "Se o esqueceste sem querer, ele é perdoado na confissão. Se te lembrares depois, convém dizê-lo na confissão seguinte. O que não vale é esconder de propósito um pecado por vergonha: então não recebes a absolvição desse pecado."
+        "es": "Si olvidaste un pecado grave sin querer, después de un examen sincero, queda perdonado en una confesión válida. Si lo recuerdas después, debes confesarlo la próxima vez. Ocultar deliberadamente un pecado grave impide una confesión válida: no se trata de recibir perdón solo por los demás pecados. Si te ocurrió, habla con el sacerdote con confianza. Un olvido involuntario no invalida la confesión.",
+        "en": "If you unintentionally forgot a grave sin after a sincere examination of conscience, it is forgiven in a valid confession. If you remember it later, you must confess it next time. Deliberately concealing a grave sin prevents a valid confession; it is not a matter of receiving forgiveness only for the other sins. If this has happened, speak to the priest with confidence. An unintentional omission does not invalidate confession.",
+        "pt": "Se você esqueceu um pecado grave sem querer, depois de um exame sincero de consciência, ele é perdoado em uma confissão válida. Se lembrar dele depois, deve confessá-lo na próxima vez. Esconder de propósito um pecado grave impede uma confissão válida; não se trata de receber o perdão apenas dos outros pecados. Se isso aconteceu, converse com o sacerdote com confiança. Um esquecimento involuntário não invalida a confissão."
       },
       "basis": "CIC 1456"
     },
