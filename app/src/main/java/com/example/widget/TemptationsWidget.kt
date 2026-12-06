@@ -42,7 +42,7 @@ class TemptationsWidget : AppWidgetProvider() {
             return RemoteViews(context.packageName, R.layout.widget_temptations).apply {
                 setTextViewText(R.id.widget_temptation_title, strings.getString(R.string.widget_temptations_label))
                 setTextViewText(R.id.widget_temptation_today, strings.getString(R.string.widget_temptations_today))
-                setTextViewText(R.id.widget_victories_label, strings.getString(R.string.widget_temptations_victories))
+                setTextViewText(R.id.widget_victories_label, strings.getString(R.string.widget_temptations_record))
                 setTextViewText(R.id.widget_victories_count, victoriesText)
                 val symbol = encouragement(date, victories)
                 setTextViewText(R.id.widget_victory_encouragement, symbol.orEmpty())

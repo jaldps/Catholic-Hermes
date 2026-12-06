@@ -188,10 +188,12 @@ class WidgetShotTest {
                 conditions: ClockConditions? = null,
                 transparent: Boolean = false,
                 compact: Boolean = false,
-                hour: Int = 10
+                hour: Int = 10,
+                obligationDays: Set<String> = emptySet()
             ): View {
                 val view = ClockWidget.views(
-                    viewContext, 1, language, date, 4, selectedCity, conditions, transparent, compact, hour
+                    viewContext, 1, language, date, 4, selectedCity, conditions, transparent, compact, hour,
+                    obligationDays = obligationDays
                 ).apply(viewContext, FrameLayout(viewContext))
                 val dateView = view.findViewById<TextView>(R.id.widget_clock_date)
                 val languageLocale = Locale.forLanguageTag(language.code)
@@ -208,7 +210,8 @@ class WidgetShotTest {
                         .contentDescription.toString().contains(selectedCity.name))
                 }
                 view.findViewById<TextClock>(R.id.widget_clock_time).text = time
-                assertEquals(if (date == sunday) View.VISIBLE else View.GONE,
+                val massToday = date == sunday || (date == LocalDate.of(2026, 12, 8) && "immaculate_conception" in obligationDays)
+                assertEquals(if (massToday) View.VISIBLE else View.GONE,
                     view.findViewById<View>(R.id.widget_clock_mass).visibility)
                 val (habits, mass) = when (language) {
                     AppLanguage.ES -> "Hábitos 4/12" to "Misa hoy"
@@ -222,7 +225,7 @@ class WidgetShotTest {
                 assertTrue(prayer.text.toString().contains(com.example.ui.screens.homePrayerTitle(
                     com.example.ui.screens.homePrayerMoment(hour, false).now,
                     CalendarDate(date.year, date.monthValue, date.dayOfMonth), language)))
-                if (date == sunday) assertEquals(mass, view.findViewById<TextView>(R.id.widget_clock_mass_label).text.toString())
+                if (massToday) assertEquals(mass, view.findViewById<TextView>(R.id.widget_clock_mass_label).text.toString())
                 return view
             }
             // A widget hosted by a launcher in English still displays the current app language.
@@ -236,8 +239,11 @@ class WidgetShotTest {
             val noCity = clock(largeText, sunday.plusDays(1), "20:38", transparent = true, compact = true, hour = 20)
             val staleWeather = clock(largeText, sunday.plusDays(3), "18:42", city, compact = true, hour = 18)
             val tallMinimum = clock(largeText, sunday, "15:08", longCity, weather, hour = 15)
+            val holyDay = clock(largeText, LocalDate.of(2026, 12, 8), "12:08", city, weather,
+                hour = 12, obligationDays = setOf("immaculate_conception"))
             if (!night) savePickerPreview(context, full, size.first, size.second, "clock", language)
             val image = board(context, night, 360, listOf(listOf(full to size),
+                listOf(holyDay to size),
                 listOf(tallMinimum to (230 to ClockWidget.PRAYER_HEIGHT_DP)),
                 listOf(minimum to (230 to 110)), listOf(noCity to (230 to 110)), listOf(staleWeather to (230 to 110))))
             val prayer = tallMinimum.findViewById<TextView>(R.id.widget_clock_prayer)
@@ -249,13 +255,15 @@ class WidgetShotTest {
                 val cityText = view.findViewById<TextView>(R.id.widget_clock_city)
                 if (cityText.visibility == View.VISIBLE) assertTrue(cityText.height >= cityText.layout.height)
                 for (id in listOf(R.id.widget_clock_time, R.id.widget_clock_date,
-                    R.id.widget_clock_habits, R.id.widget_clock_weather)) {
+                    R.id.widget_clock_habits, R.id.widget_clock_weather, R.id.widget_clock_weather_status)) {
                     val label = view.findViewById<TextView>(id)
+                    if (label.visibility != View.VISIBLE) continue
                     assertTrue("${label.text} fits at 230×110 dp, 130% font", label.height >= label.layout.height)
                     assertEquals("${label.text} stays whole at 230×110 dp, 130% font", 0, label.layout.getEllipsisCount(0))
                     val lineLeft = label.layout.getLineLeft(0)
                     val lineRight = label.layout.getLineRight(0)
                     assertTrue("${label.text} fits horizontally", lineLeft >= -1f && lineRight <= label.width + 1f)
+                    if (id == R.id.widget_clock_weather_status) assertEquals(1, label.layout.lineCount)
                 }
             }
             save(image, "clock_${if (night) "dark" else "light"}_${language.code}")

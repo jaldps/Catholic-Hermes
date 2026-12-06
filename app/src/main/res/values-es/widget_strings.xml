@@ -7,9 +7,9 @@
     <string name="widget_practices_label">Mis prácticas</string>
     <string name="widget_practices_description">Cuántas prácticas de la regla llevas hoy, con una palabra de ánimo</string>
     <string name="widget_temptations_label">Victorias</string>
-    <string name="widget_temptations_description">Consulta las victorias de hoy y abre el formulario para registrar una victoria</string>
+    <string name="widget_temptations_description">Las victorias de hoy, con acceso para registrar otra</string>
     <string name="widget_temptations_today">Hoy</string>
-    <string name="widget_temptations_victories">Registrar</string>
+    <string name="widget_temptations_record">Registrar</string>
     <string name="widget_temptations_overview">Abrir el seguimiento de tentaciones y victorias</string>
     <string name="widget_temptations_record_victory">Registrar una victoria. Hoy: %1$s</string>
     <!-- Picker preview and first frame only; the provider writes the live values in the app's language. -->
