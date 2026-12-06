@@ -29,7 +29,19 @@ El coordinador (Claude, en la nube) publica aquí encargos autocontenidos en la 
     - Ejecuta los tests que nombra tu encargo y los de las clases que tocas.
     - **La suite completa la ejecuta el coordinador** antes de integrar.
 
-11. **Sin tests por ahora** (decisión del dueño, 28-nov). No ejecutes `testDebugUnitTest` ni la suite. Basta con que compile: `./gradlew :app:assembleDebug`. Esta regla prevalece sobre la 10 y sobre lo que digan los encargos, hasta que el README diga lo contrario.
+11. **Cada agente prueba y captura lo suyo** (Jose, 7-dic; sustituye la versión del 28-nov, «sin tests»). El coordinador ya no repite tus pruebas para ahorrar cuota.
+    - **Sigue prohibida la suite completa** (`testDebugUnitTest` sin `--tests`).
+    - **Antes de entregar:**
+      - `:app:assembleDebug`;
+      - los tests de las clases que tocas y los que nombra el encargo (`--tests 'com.example.X'`);
+      - si cambias interfaz, las capturas de esas pantallas con `screenshots.FullAppScreenshotTest -Pshots.only=<pantalla>`: ES y PT, día y noche, y además ES con `-Pshots.scale=1.3 -Pshots.width=360 -Pshots.height=780`. Para ver una pantalla larga entera, usa `-Pshots.height=1600` (es el máximo). `-Pshots.details=true` da las vistas de detalle.
+    - **En el REPORT:**
+      - los comandos;
+      - el resultado (número de tests y fallos);
+      - una lámina `_contact.png` en `docs/tasks/<encargo>-shots/`: PNG pequeños, archivos `lumen_*`, que ya son Catholic1. Nunca pongas páginas de vatican.va ni datos personales.
+    - Después de las pruebas, `git checkout -- docs/tasks` para no subir capturas regeneradas ajenas.
+    - **Una entrega sin tests o sin capturas** (si tocaste interfaz) **vuelve sin revisión.**
+    - El coordinador lee el REPORT, revisa el diff, pasa el crítico y, tras integrar, solo compila.
 
 12. **El informe va en tu rama** (añadida el 28-nov). Cada vez que entregues, también después de una revisión, actualiza `docs/tasks/T-0NN-REPORT.md` en tu rama `ext/T-0NN`, con lo que hiciste y lo que queda abierto. Cuando Jose avise de que has terminado, el coordinador lee ese archivo primero.
     - Si es una revisión, pon arriba un apartado «Revisión N» que conteste a cada punto de `T-0NN-REVIEW.md`.

@@ -13,6 +13,8 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ## Mensaje actual · 6-dic, revisión 1 de tus correcciones
 
+> **Regla 11 nueva (7-dic):** desde ahora tú ejecutas los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies. Pon los resultados y la lámina `_contact.png` en el REPORT. El coordinador ya no repite esas pruebas; las detalla el [README](README.md#protocolo).
+
 Revisé con el crítico Opus. Informe completo en [FIXES-CRITICA-CONTENIDO-1.md](../review/FIXES-CRITICA-CONTENIDO-1.md), hallazgos 1–4 y 15.
 
 **FIX-3 (`ext/fix-d-mechanical`): aprobado con un cambio** (hallazgo 15).
