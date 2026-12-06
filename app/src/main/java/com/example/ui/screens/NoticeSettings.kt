@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import com.example.ui.design.AppDivider
+import androidx.compose.ui.layout.layout
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -242,14 +244,23 @@ internal fun NoticeSettingsSection(
                         FridayPenance.OTHER to lang.pick3("Otra penitencia u obra de caridad", "Another penance or work of charity", "Outra penitência ou obra de caridade"),
                         FridayPenance.OFF to lang.pick3("Sin aviso los viernes", "No Friday reminder", "Sem aviso às sextas-feiras")
                     )
-                    AppListGroup(Modifier.selectableGroup()) {
-                        options.forEach { (option, label) ->
+                    // The sheet already insets its content; cancel the group's own gutter so the
+                    // options line up with the title above.
+                    val gutter = design.spacing.gutter
+                    AppListGroup(Modifier.layout { measurable, constraints ->
+                        val g = gutter.roundToPx()
+                        val placeable = measurable.measure(constraints.copy(
+                            minWidth = constraints.maxWidth + 2 * g, maxWidth = constraints.maxWidth + 2 * g))
+                        layout(constraints.maxWidth, placeable.height) { placeable.place(-g, 0) }
+                    }.selectableGroup()) {
+                        options.forEachIndexed { index, (option, label) ->
+                            if (index > 0) AppDivider()
                             val chosen = fridayPenance == option
                             Row(
                                 Modifier.fillMaxWidth()
                                     .selectable(selected = chosen, role = Role.RadioButton, onClick = { fridayPenance = option })
                                     .testTag("notice_friday_${option.id}")
-                                    .heightIn(min = 48.dp).padding(horizontal = 12.dp, vertical = 8.dp),
+                                    .heightIn(min = 48.dp).padding(horizontal = 16.dp, vertical = 8.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 Text(label, style = styles.body, color = p.textPrimary, modifier = Modifier.weight(1f))

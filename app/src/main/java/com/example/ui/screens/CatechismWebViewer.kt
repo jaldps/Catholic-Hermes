@@ -66,7 +66,6 @@ import com.example.ui.design.AppReadingBar
 import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.design.appDockInset
 import com.example.ui.theme.LocalAppDesign
-import com.example.ui.theme.LocalAppFontScale
 import com.example.ui.theme.LocalAppTextStyles
 import java.io.ByteArrayInputStream
 import java.util.Locale
@@ -212,7 +211,8 @@ internal fun CatechismWebViewer(
         }
     }
     val change by rememberUpdatedState(onParagraphChange)
-    val readerTextZoom = (LocalAppFontScale.current * 100).roundToInt().coerceAtLeast(100)
+    // App scale × system scale: a fixed textZoom replaces the WebView default that follows the system.
+    val readerTextZoom = (com.example.ui.design.appTextScale() * 100).roundToInt().coerceAtLeast(100)
     AppHideTabBar()
     AppInlineTitle(numberLabel)
 
