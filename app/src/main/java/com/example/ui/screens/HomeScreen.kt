@@ -835,7 +835,7 @@ private fun FidelityCard(
         }
         Spacer(Modifier.height(8.dp))
         AppListRow(
-            title = if (largeLabels) strings("Caídas y victorias", "Falls and victories", "Quedas e vitórias") else strings("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
+            title = strings("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
             subtitle = if (largeLabels) strings("Ayuda y oración", "Help and prayer", "Ajuda e oração") else strings("Registra una caída o una victoria", "Record a fall or a victory", "Registre uma queda ou uma vitória"),
             leadingIcon = AppIcons.pair(AppIconSlot.TEMPTATIONS).first,
             onClick = onOpenTemptations,

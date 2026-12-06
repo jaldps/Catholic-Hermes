@@ -145,7 +145,7 @@ class DoctrineAreaScreenshotTest {
                 SanctaFidesTheme(darkModeSetting = if (dark) "DARK" else "LIGHT") {
                     val nav = AppDestination.tabs.map { destination ->
                         val (outline, solid) = AppIcons.pair(destination.iconSlot)
-                        AppNavItem(destination.tabLabel(language), outline, solid, destination.tag, destination.compactTabLabel(language))
+                        AppNavItem(destination.title(language), outline, solid, destination.tag)
                     }
                     CompositionLocalProvider(LocalInspectionMode provides true) {
                         key(state) {

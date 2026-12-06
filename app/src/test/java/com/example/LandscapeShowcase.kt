@@ -44,11 +44,9 @@ internal fun LandscapeShowcaseScreen(showcase: LandscapeShowcase, language: AppL
     val frame = remember(showcase) { ScreenFrame() }
     var exited by rememberSaveable(key = "showcase_exited") { mutableIntStateOf(0) }
     androidx.activity.compose.BackHandler { exited++ }
-    val large = appLargeText()
     val nav = AppDestination.tabs.map { dest ->
         val (icon, selected) = AppIcons.pair(dest.iconSlot)
-        AppNavItem(if (large && dest == AppDestination.MY_PATH) language.ui("Ruta", "Path", "Rota")
-            else if (large && dest == AppDestination.MORE) language.ui("Más", "More", "Mais") else dest.tabLabel(language), icon, selected, dest.tag)
+        AppNavItem(dest.title(language), icon, selected, dest.tag)
     }
     CompositionLocalProvider(LocalPreferencesStore provides store, LocalInspectionMode provides true) {
         AppScaffold(language.ui("Orar", "Pray", "Orar"), nav, 1, {},

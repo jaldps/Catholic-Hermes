@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.AppDestination
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -118,7 +119,7 @@ fun MyPathHub(
     }
 
     val art = rememberFirstAsset("heroes/lumen/habits.jpg", "heroes/lumen/spiritual.jpg")
-    val title = tr("Mi camino", "My path", "Meu caminho")
+    val title = AppDestination.MY_PATH.title(language)
 
     val landscape = appIsLandscapePhone()
     AppPageLayout(

@@ -6,7 +6,7 @@
     <string name="widget_my_path_description">Los hábitos de hoy y la novena o el plan de lectura en curso</string>
     <string name="widget_practices_label">Mis prácticas</string>
     <string name="widget_practices_description">Cuántas prácticas de la regla llevas hoy, con una palabra de ánimo</string>
-    <string name="widget_temptations_label">Victorias</string>
+    <string name="widget_temptations_label">Tentaciones y victorias</string>
     <string name="widget_temptations_description">Consulta las victorias de hoy y abre el formulario para registrar una victoria</string>
     <string name="widget_temptations_today">Hoy</string>
     <string name="widget_temptations_victories">Registrar</string>

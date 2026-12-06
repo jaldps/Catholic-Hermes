@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.AppDestination
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -523,7 +524,7 @@ fun BibleScreen(
         selectedMainTab = 0
     }
 
-    val title = currentLanguage.pick("Leer", "Read", "Ler")
+    val title = AppDestination.BIBLE.title(currentLanguage)
     val header: LazyListScope.() -> Unit = {
         item(key = "bible_title") {
             AppDetailHeader(title = title, assetPath = "heroes/lumen/bible.jpg", root = true, titleTag = "bible_title") {

@@ -34,6 +34,7 @@ import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.Role
@@ -622,8 +623,8 @@ class FullAppScreenshotTest {
                     CompositionLocalProvider(LocalInspectionMode provides true) {
                         val items = AppDestination.tabs.map { destination ->
                             val (outline, solid) = com.example.ui.design.AppIcons.pair(destination.iconSlot)
-                            com.example.ui.design.AppNavItem(destination.tabLabel(case.lang), outline, solid,
-                                destination.tag, destination.compactTabLabel(case.lang))
+                            com.example.ui.design.AppNavItem(destination.title(case.lang), outline, solid,
+                                destination.tag)
                         }
                         com.example.ui.design.AppScaffold("", items, case.active, {}) {}
                     }
@@ -634,6 +635,14 @@ class FullAppScreenshotTest {
             compose.waitForIdle()
             compose.runOnUiThread { com.example.LandscapeInsetsHarness.dispatch(compose.activity, heightDp) }
             compose.waitForIdle()
+            val expected = when (case.lang) {
+                AppLanguage.ES -> listOf("Inicio", "Orar", "Leer", "Mi camino", "Explorar")
+                AppLanguage.EN -> listOf("Home", "Pray", "Read", "My path", "Explore")
+                AppLanguage.PT -> listOf("Início", "Orar", "Ler", "Meu caminho", "Explorar")
+            }
+            AppDestination.tabs.zip(expected).forEach { (destination, label) ->
+                compose.onNodeWithTag(destination.tag).assertTextEquals(label).assertIsDisplayed()
+            }
             val w = widthDp * 2
             val h = heightDp * 2
             val crop = 128 * 2

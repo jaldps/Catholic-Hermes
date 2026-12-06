@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.AppDestination
 import android.content.Context
 import android.content.Intent
 import androidx.compose.animation.Crossfade
@@ -401,9 +402,7 @@ fun PrayersAndNovenasScreen(
         item(key = "prayers_screen_title") {
             AppHeroHeader(
                 assetPath = "heroes/lumen/prayers_lily.jpg",
-                title = if (LocalAppTextStyles.current.body.fontSize.value * LocalDensity.current.fontScale > 22f)
-                    currentLanguage.pick("Orar", "Pray", "Orar")
-                else currentLanguage.pick("Oraciones", "Prayers", "Orações"),
+                title = AppDestination.PRAYERS.title(currentLanguage),
                 eyebrow = currentLanguage.pick("Ora sin cesar", "Pray without ceasing", "Orai sem cessar"),
                 height = 260.dp,
                 titleTag = "prayers_title"

@@ -163,60 +163,6 @@ enum class AppDestination(
         AppLanguage.PT -> titlePt
     }
 
-    /** Short labels used only when the full dock caption cannot fit. */
-    fun compactTabLabel(language: AppLanguage): String = when (this) {
-        MORE -> when (language) {
-            AppLanguage.ES -> "Más"
-            AppLanguage.EN -> "More"
-            AppLanguage.PT -> "Mais"
-        }
-        MY_PATH -> when (language) {
-            AppLanguage.ES -> "Ruta"
-            AppLanguage.EN -> "Path"
-            AppLanguage.PT -> "Rota"
-        }
-        else -> tabLabel(language)
-    }
-
-    /**
-     * Short label for the tab bar only. [title] is too long for a tab
-     * ("Habits & Virtues" truncates), so tab destinations carry a compact
-     * label; non-tab destinations fall back to [title] and never appear in
-     * the tab bar. Screen titles and back labels keep using [title].
-     */
-    fun tabLabel(language: AppLanguage): String = when (this) {
-        HOME -> when (language) {
-            AppLanguage.ES -> "Inicio"
-            AppLanguage.EN -> "Home"
-            AppLanguage.PT -> "Início"
-        }
-        BIBLE -> when (language) {
-            AppLanguage.ES -> "Leer"
-            AppLanguage.EN -> "Read"
-            AppLanguage.PT -> "Ler"
-        }
-        ROSARY -> when (language) {
-            AppLanguage.ES -> "Rosario"
-            AppLanguage.EN -> "Rosary"
-            AppLanguage.PT -> "Terço"
-        }
-        PRAYERS -> when (language) {
-            AppLanguage.ES -> "Orar"
-            AppLanguage.EN -> "Pray"
-            AppLanguage.PT -> "Orar"
-        }
-        HABITS_VIRTUES -> when (language) {
-            AppLanguage.ES -> "Hábitos"
-            AppLanguage.EN -> "Habits"
-            AppLanguage.PT -> "Hábitos"
-        }
-        MORE -> when (language) {
-            AppLanguage.ES -> "Explorar"
-            AppLanguage.EN -> "Explore"
-            AppLanguage.PT -> "Explorar"
-        }
-        else -> title(language)
-    }
 }
 
 @Composable
@@ -545,18 +491,13 @@ fun MainApp(
     val isPushed = stack.isNotEmpty() || current !in tabs
     val bookmarkNotices = remember(current, bookmarkReaderEntryId) { Channel<BookmarkNotice>(Channel.CONFLATED) }
 
-    val compactNavigation = androidx.compose.ui.platform.LocalConfiguration.current.screenWidthDp <= 360 ||
-        (com.example.ui.design.appIsLandscapePhone() && com.example.ui.design.appLargeText())
-    val largeNavigationText = LocalAppTextStyles.current.navLabel.fontSize.value * androidx.compose.ui.platform.LocalDensity.current.fontScale > 18f
     val navItems = tabs.map { destination ->
         val (resting, active) = AppIcons.pair(destination.iconSlot)
         AppNavItem(
-            label = if (wide && (largeNavigationText || compactNavigation))
-                destination.compactTabLabel(currentLanguage) else destination.tabLabel(currentLanguage),
+            label = destination.title(currentLanguage),
             icon = resting,
             selectedIcon = active,
-            tag = destination.tag,
-            compactLabel = destination.compactTabLabel(currentLanguage)
+            tag = destination.tag
         )
     }
 

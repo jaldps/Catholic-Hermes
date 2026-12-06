@@ -5,6 +5,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import com.example.data.liturgy.CalendarDate
 import com.example.data.liturgy.SeasonalMarianPrayer
 import com.example.data.models.AppLanguage
+import com.example.data.models.LocalizedText
 import java.time.LocalDate
 
 /**
@@ -55,6 +56,8 @@ internal fun homePrayerMoment(hour: Int, morningRitualOpenedToday: Boolean): Hom
     else -> HomePrayerMoment(HomePrayerSlot.NIGHT_RITUAL, HomePrayerSlot.MORNING_RITUAL)
 }
 
+internal val nightRitualTitle = LocalizedText("Ritual de la noche", "Night ritual", "Ritual da noite")
+
 /** The row's title; the Angelus follows the season (Regina Caeli in Eastertide). */
 internal fun homePrayerTitle(slot: HomePrayerSlot, date: CalendarDate, language: AppLanguage): String {
     fun pick(es: String, en: String, pt: String) = when (language) {
@@ -67,7 +70,7 @@ internal fun homePrayerTitle(slot: HomePrayerSlot, date: CalendarDate, language:
         HomePrayerSlot.ANGELUS_MORNING, HomePrayerSlot.ANGELUS_NOON, HomePrayerSlot.ANGELUS_EVENING ->
             SeasonalMarianPrayer.forDate(date).title.get(language)
         HomePrayerSlot.CHAPLET -> pick("Coronilla de la Misericordia", "Divine Mercy Chaplet", "Coroa da Misericórdia")
-        HomePrayerSlot.NIGHT_RITUAL -> pick("Ritual de la noche", "Night Ritual", "Ritual da Noite")
+        HomePrayerSlot.NIGHT_RITUAL -> nightRitualTitle.get(language)
     }
 }
 

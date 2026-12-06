@@ -458,7 +458,7 @@ object LumenKit : AppKit {
                 Box(Modifier.matchParentSize().liquidPane(shape, design.chromeGlassSpec(live)))
                 val inset = 5.dp
                 // Account for the actual slot and the caption's scaled font, including
-                // the system font scale. Shorten only when the full label cannot fit.
+                // the system font scale. Allow two lines before reducing the type size.
                 val textMeasurer = rememberTextMeasurer()
                 val labelWidth = with(LocalDensity.current) {
                     (((maxWidth - inset * 2) / navItems.size.coerceAtLeast(1)) - 8.dp)
@@ -515,19 +515,21 @@ object LumenKit : AppKit {
                                 Spacer(Modifier.height(3.dp))
                                 val labelStyle = styles.navLabel.copy(
                                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium)
-                                // Fit is judged at the selected (heavier) weight, so a label never
-                                // switches to its short form when its tab is selected.
-                                val fits = remember(item.label, styles.navLabel, labelWidth, textMeasurer) {
-                                    textMeasurer.measure(
-                                        AnnotatedString(item.label), style = styles.navLabel.copy(fontWeight = FontWeight.SemiBold),
-                                        softWrap = false, maxLines = 1
-                                    ).size.width <= labelWidth
+                                val fittedSize = remember(item.label, styles.navLabel, labelWidth, textMeasurer) {
+                                    val fullLabel = AnnotatedString(item.label)
+                                    val words = item.label.split(' ').map { AnnotatedString(it) }
+                                    var fit = styles.navLabel.copy(fontWeight = FontWeight.SemiBold)
+                                    val available = androidx.compose.ui.unit.Constraints(maxWidth = labelWidth)
+                                    while (fit.fontSize.value > 1f && (
+                                        textMeasurer.measure(fullLabel, fit, maxLines = 2, constraints = available).hasVisualOverflow ||
+                                            words.any { textMeasurer.measure(it, fit, softWrap = false, maxLines = 1).size.width > labelWidth }
+                                        )) {
+                                        fit = fit.copy(fontSize = (fit.fontSize.value - 0.5f).sp)
+                                    }
+                                    fit.fontSize
                                 }
-                                val label = if (fits) item.label else item.compactLabel ?: item.label
-                                Text(label, style = labelStyle, color = tint, textAlign = TextAlign.Center,
-                                    modifier = if (label == item.label) Modifier else Modifier.clearAndSetSemantics {
-                                        contentDescription = item.label
-                                    })
+                                Text(item.label, style = labelStyle.copy(fontSize = fittedSize), color = tint,
+                                    textAlign = TextAlign.Center, maxLines = 2)
                             }
                         }
                     }

@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.AppDestination
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
@@ -206,7 +207,7 @@ fun MoreScreen(
         AppPageLayout(
             kind = AppPageKind.Hub,
             header = {
-                AppHeroHeader(heroAsset, pick("Explorar", "Explore", "Explorar"), height = 120.dp,
+                AppHeroHeader(heroAsset, AppDestination.MORE.title(currentLanguage), height = 120.dp,
                     titleTag = "more_title", modifier = Modifier.testTag("more_hero_photo"))
             },
             supporting = {
@@ -253,7 +254,7 @@ fun MoreScreen(
         item(key = "more_hero") {
             AppHeroHeader(
                 assetPath = heroAsset,
-                title = pick("Explorar", "Explore", "Explorar"),
+                title = AppDestination.MORE.title(currentLanguage),
                 height = 232.dp,
                 titleTag = "more_title",
                 modifier = Modifier.testTag("more_hero_photo")
