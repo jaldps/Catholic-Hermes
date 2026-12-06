@@ -145,12 +145,10 @@ class MassSourceGuideShotTest(private val language: AppLanguage, private val dar
         apiOption.performClick()
 
         mass.performScrollToNode(hasTestTag("mass_source_note"))
-        compose.onNodeWithTag("mass_source_note").assertTextContains(
-            tr("Lecturas del Día", "Ave", "Liturgia Diária"),
-            substring = true
-        )
-        selector.assertTextContains("API", substring = true)
+        compose.onNodeWithText(tr("Lecturas del Día", "Ave", "Liturgia Diária"), substring = true).assertIsDisplayed()
         capture("api")
+        mass.performScrollToNode(hasTestTag("mass_source_selector"))
+        selector.assertTextContains("API", substring = true)
         val apiText = api.sections.first().text
         mass.performScrollToNode(hasText(apiText))
         compose.onNodeWithText(apiText).assertIsDisplayed()

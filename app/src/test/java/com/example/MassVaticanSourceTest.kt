@@ -10,6 +10,9 @@ import androidx.activity.compose.setContent
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.assertIsDisplayed
@@ -17,7 +20,13 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.data.liturgy.CalendarDate
 import com.example.data.liturgy.CalendarRules
 import com.example.data.models.AppLanguage
+import com.example.data.news.ApiMassReadings
+import com.example.data.news.LocalMassApiLoader
 import com.example.data.news.LocalReadingsLoader
+import com.example.data.news.MassApiLoader
+import com.example.data.news.MassReadingsProvider
+import com.example.data.news.MassSection
+import com.example.data.news.ReadingsResult
 import com.example.data.news.ReadingsLoader
 import com.example.data.news.VaticanGospelFetcher
 import com.example.data.repository.CatholicDataRepository
@@ -48,14 +57,14 @@ class MassVaticanSourceTest {
     private fun feed() = javaClass.classLoader!!.getResourceAsStream("vaticangospel_es.rss.xml")!!
         .bufferedReader().use { it.readText() }
 
-    private fun launch(rules: CalendarRules, loader: ReadingsLoader) {
+    private fun launch(rules: CalendarRules, loader: ReadingsLoader, api: MassApiLoader? = null) {
         val repo = CatholicDataRepository(ApplicationProvider.getApplicationContext<Application>())
             .apply { applyPersistedLanguage(AppLanguage.ES) }.also { repository = it }
         val date = CalendarDate(2026, 5, 17)
         repo.applyCalendarRules(rules)
         compose.setContent {
             SanctaFidesTheme(designLanguage = "LUMEN", darkModeSetting = "LIGHT", reduceMotion = true) {
-                CompositionLocalProvider(LocalInspectionMode provides true, LocalReadingsLoader provides loader) {
+                CompositionLocalProvider(LocalInspectionMode provides true, LocalReadingsLoader provides loader, LocalMassApiLoader provides api) {
                     DailyMissalView(
                         header = {},
                         reading = repo.getMassReading(date),
@@ -85,6 +94,34 @@ class MassVaticanSourceTest {
         compose.waitForIdle()
         compose.onNodeWithTag("daily_missal_screen").performScrollToNode(androidx.compose.ui.test.hasTestTag("mass_source_attribution"))
         compose.onNodeWithTag("mass_source_attribution").assertIsDisplayed()
+    }
+
+    private val alternate: MassApiLoader = { _, _ ->
+        ApiMassReadings(MassReadingsProvider.LECTURAS_DEL_DIA, "Misa de prueba", "https://lecturasdeldia.org/", listOf(
+            MassSection("Primera lectura", "Hch 1, 1-11", "Primera lectura de prueba"),
+            MassSection("Salmo responsorial", "Sal 46, 2-3", "Salmo de prueba"),
+            MassSection("Segunda lectura", "Ef 1, 17-23", "Segunda lectura de prueba"),
+            MassSection("Evangelio", "Mt 28, 16-20", "Evangelio de prueba")
+        ))
+    }
+
+    @Test fun firstSourceFailsAndAlternativeShowsItsOwnCalendar() {
+        launch(CalendarRules(), { _, _ -> ReadingsResult.Failure("test offline") }, alternate)
+        val mass = compose.onNodeWithTag("daily_missal_screen")
+        await { runCatching { mass.performScrollToNode(hasTestTag("mass_source_note")) }.isSuccess }
+        compose.onNodeWithText("Calendario de España · Lecturas del Día").assertIsDisplayed()
+        mass.performScrollToNode(hasTestTag("mass_source_selector"))
+        compose.onNodeWithTag("mass_source_selector").assertTextContains("Vaticano", substring = true)
+    }
+
+    @Test fun aPapalCommentaryForAnotherCelebrationIsLabelled() {
+        launch(CalendarRules(ascensionOnSunday = true), ok, alternate)
+        val mass = compose.onNodeWithTag("daily_missal_screen")
+        mass.performScrollToNode(hasTestTag("mass_source_selector"))
+        compose.onNodeWithTag("mass_source_selector").performClick()
+        compose.onNodeWithTag("mass_source_api").performClick()
+        await { runCatching { mass.performScrollToNode(hasTestTag("mass_commentary_celebration")) }.isSuccess }
+        compose.onNodeWithTag("mass_commentary_celebration").assertTextContains("El comentario corresponde a", substring = true)
     }
 
     @Test fun matchingCalendarShowsNoLocalNote() {
