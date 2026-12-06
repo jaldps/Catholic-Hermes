@@ -364,7 +364,8 @@ fun HabitsAndVirtuesScreen(
      * rather than falling through to the habits list.
      */
     onExitTemptations: (() -> Unit)? = null,
-    initialTemptationEntry: TemptationEntry = TemptationEntry.OVERVIEW
+    initialTemptationEntry: TemptationEntry = TemptationEntry.OVERVIEW,
+    onTemptationEntryConsumed: () -> Unit = {}
 ) {
     val insets = AppEdgeToEdge()
     val design = LocalAppDesign.current
@@ -406,6 +407,11 @@ fun HabitsAndVirtuesScreen(
             TemptationEntry.VICTORY -> TemptationSheet.VICTORY
             TemptationEntry.FALL -> TemptationSheet.FALL
         } else null)
+    }
+    LaunchedEffect(initialTemptationEntry) {
+        if (initialOpenTemptations && initialTemptationEntry != TemptationEntry.OVERVIEW) {
+            onTemptationEntryConsumed()
+        }
     }
     var sheetRootKey by rememberSaveable { mutableStateOf<String?>(null) }
     val sheetRoot = catalog.firstOrNull { it.sinKey == sheetRootKey }

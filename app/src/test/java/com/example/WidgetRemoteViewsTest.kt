@@ -4,6 +4,7 @@ import android.app.Application
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffColorFilter
 import android.view.View
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
@@ -104,6 +105,26 @@ class WidgetRemoteViewsTest {
             assertEquals(ReminderScheduler.ACTION_OPEN_REMINDER, launched.action)
             val notice = launched.getStringExtra(ReminderScheduler.EXTRA_ID)
             assertEquals(entry, TemptationEntry.fromAction(NoticeScheduler.actionOf(notice)))
+        }
+    }
+
+    @Test fun victoriesExposeOnlyThePublicCounterInAllLanguagesAndSizes() {
+        fun descendants(root: View): Sequence<View> = sequence {
+            yield(root)
+            if (root is ViewGroup) for (i in 0 until root.childCount) yieldAll(descendants(root.getChildAt(i)))
+        }
+        val privateTerms = Regex("ca[ií]d[ao]s?|quedas?|falls?|fallen", RegexOption.IGNORE_CASE)
+        val numbers = Regex("\\p{Nd}+")
+        for (language in AppLanguage.entries) for (compact in listOf(false, true)) for (count in listOf(0, 17, 123)) {
+            val view = inflate(TemptationsWidget.views(app, count, language, compact))
+            val strings = descendants(view).flatMap { node ->
+                sequenceOf(node.contentDescription?.toString().orEmpty(), (node as? TextView)?.text?.toString().orEmpty())
+            }.toList()
+            assertTrue(strings.any { it == count.toString() })
+            for (value in strings) {
+                assertFalse("Private term in: $value", privateTerms.containsMatchIn(value))
+                assertTrue("Unexpected number in: $value", numbers.findAll(value).all { it.value == count.toString() })
+            }
         }
     }
 }

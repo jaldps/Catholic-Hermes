@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:autoMirrored="true"
-    android:width="22dp" android:height="22dp"
-    android:viewportWidth="22" android:viewportHeight="22">
-    <path android:pathData="M9,6 L14,11 L9,16"
-        android:strokeColor="@color/widget_ink_secondary" android:strokeWidth="1.8"
-        android:strokeLineCap="round" android:strokeLineJoin="round" />
-</vector>

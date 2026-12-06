@@ -56,9 +56,25 @@
                 android:autoSizeStepGranularity="1sp" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/widget_victory_encouragement"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_marginEnd="6dp"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textSize="20sp"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeMaxTextSize="22sp"
+            android:autoSizeStepGranularity="1sp"
+            android:visibility="gone" />
+
         <ImageView
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:importantForAccessibility="no"
             android:src="@drawable/widget_brand_symbol" />
     </LinearLayout>
@@ -92,6 +108,14 @@
             android:autoSizeMaxTextSize="36sp"
             android:autoSizeStepGranularity="1sp" />
 
+        <ImageView
+            android:layout_width="1dp"
+            android:layout_height="26dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginStart="4dp"
+            android:background="@color/widget_hairline"
+            android:importantForAccessibility="no" />
+
         <TextView
             android:id="@+id/widget_victories_label"
             style="@style/Catholic1WidgetStrong"
@@ -101,7 +125,7 @@
             android:importantForAccessibility="no"
             android:maxLines="1"
             android:ellipsize="end"
-            android:text="@string/widget_temptations_victories"
+            android:text="@string/widget_temptations_record"
             android:textSize="12sp" />
 
         <ImageView

@@ -146,7 +146,11 @@ class ClockWidget : AppWidgetProvider() {
                     if (transparent) android.R.color.transparent else R.drawable.widget_clock_veil)
                 setTextViewText(R.id.widget_clock_date, dateLabel)
                 setContentDescription(R.id.widget_clock_date, spokenDate)
-                setTextViewText(R.id.widget_clock_weather, weatherLabel)
+                val hasWeather = city != null && conditions != null
+                setTextViewText(R.id.widget_clock_weather, if (hasWeather) weatherLabel else "")
+                setTextViewText(R.id.widget_clock_weather_status, if (hasWeather) "" else weatherLabel)
+                setViewVisibility(R.id.widget_clock_weather, if (hasWeather) View.VISIBLE else View.GONE)
+                setViewVisibility(R.id.widget_clock_weather_status, if (hasWeather) View.GONE else View.VISIBLE)
                 setTextViewText(R.id.widget_clock_city, city?.name)
                 setViewVisibility(R.id.widget_clock_city, if (city == null) View.GONE else View.VISIBLE)
                 setContentDescription(R.id.widget_clock_weather_action, weatherDescription)

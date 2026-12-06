@@ -859,6 +859,7 @@ fun MainApp(
                                     onOpenPrayer = onOpenPrayer,
                                     initialOpenTemptations = shown == MyPathSection.TEMPTATIONS,
                                     initialTemptationEntry = myPathTemptationEntry,
+                                    onTemptationEntryConsumed = { myPathTemptationEntry = TemptationEntry.OVERVIEW },
                                     onExitTemptations = if (shown == MyPathSection.TEMPTATIONS && myPathFromHub) ({
                                         myPathSection = MyPathSection.HUB.name
                                         myPathSectionId++
