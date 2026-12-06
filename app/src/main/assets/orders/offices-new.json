@@ -7,15 +7,15 @@
       "pt": "Bispo auxiliar"
     },
     "description": {
-      "es": "Es un obispo que el Sumo Pontífice nombra, a petición del obispo diocesano, para ayudarle en el gobierno de toda la diócesis; no tiene derecho de sucesión. El Código de Derecho Canónico (cc. 403-411) lo prevé cuando las necesidades pastorales lo aconsejan, y en circunstancias más graves puede dotársele de facultades especiales. Recibe la consagración episcopal, debe ser nombrado vicario general o, al menos, vicario episcopal, asiste al obispo en el gobierno de la diócesis y le suple cuando está ausente o impedido. Ha de consultarse con él en los asuntos de mayor importancia, residir en la diócesis y actuar en unión de acción e intenciones.",
-      "en": "He is a bishop whom the Supreme Pontiff appoints, at the request of the diocesan bishop, to help him govern the whole diocese; he has no right of succession. The Code of Canon Law (cc. 403-411) provides for him when pastoral needs advise it, and in more serious circumstances he may be given special faculties. He receives episcopal consecration, must be appointed vicar general or at least episcopal vicar, assists the bishop in the whole government and takes his place when he is absent or impeded. He must be consulted on matters of greater importance, reside in the diocese, and act in union of purpose and intention.",
-      "pt": "É um bispo que o Sumo Pontífice nomeia, a pedido do bispo diocesano, para ajudá-lo no governo de toda a diocese; não tem direito de sucessão. O Código de Direito Canônico (cc. 403-411) prevê-o quando as necessidades pastorais o aconselham, e em circunstâncias mais graves pode ser dotado de faculdades especiais. Recebe a consagração episcopal, deve ser nomeado vigário geral ou, ao menos, vigário episcopal, assiste o bispo no governo da diocese e substitui-o quando está ausente ou impedido. Deve ser consultado nos assuntos de maior importância, residir na diocese e agir em união de ação e intenções."
+      "es": "El Papa puede nombrar a uno o varios obispos auxiliares a petición del obispo diocesano, según las necesidades pastorales. No tienen derecho de sucesión. El auxiliar ayuda al diocesano y, salvo disposición distinta en las letras apostólicas, es nombrado vicario general o episcopal. En circunstancias graves, un auxiliar puede recibir facultades especiales: entonces es nombrado vicario general, ayuda en todo el gobierno de la diócesis y suple al diocesano cuando está ausente o impedido. El obispo consulta a los auxiliares en los asuntos importantes y todos colaboran en unidad.",
+      "en": "The Pope may appoint one or more auxiliary bishops at the diocesan bishop's request, according to pastoral needs. They have no right of succession. An auxiliary assists the diocesan bishop and, unless the apostolic letters provide otherwise, is appointed vicar general or episcopal vicar. In serious circumstances an auxiliary may receive special faculties: he is then appointed vicar general, assists in the whole government of the diocese and takes the diocesan bishop's place when he is absent or impeded. The bishop consults auxiliaries on important matters and all work together in unity.",
+      "pt": "O Papa pode nomear um ou mais bispos auxiliares a pedido do bispo diocesano, conforme as necessidades pastorais. Eles não têm direito de sucessão. O auxiliar ajuda o diocesano e, salvo disposição diferente nas letras apostólicas, é nomeado vigário geral ou episcopal. Em circunstâncias graves, um auxiliar pode receber faculdades especiais: nesse caso, é nomeado vigário geral, ajuda em todo o governo da diocese e substitui o diocesano quando este está ausente ou impedido. O bispo consulta os auxiliares nos assuntos importantes e todos colaboram em unidade."
     },
     "group": "governance",
     "after": "office_obispo",
     "sources": [
-      "Código de Derecho Canónico, cc. 403-411",
-      "Catecismo de la Iglesia Católica, nn. 1555-1571"
+      "Código de Derecho Canónico, cc. 403 §§1-2, 405-407",
+      "Código de Derecho Canónico, cc. 408-411"
     ]
   },
   {
@@ -26,15 +26,15 @@
       "pt": "Bispo coadjutor"
     },
     "description": {
-      "es": "Es un obispo que el Sumo Pontífice nombra por propia iniciativa, con facultades especiales y derecho de sucesión, para que al quedar vacante la sede pase a ser obispo de la diócesis. El Código de Derecho Canónico (cc. 403 y 409) lo prevé en circunstancias graves, también de carácter personal. Debe ser nombrado vicario general, asiste al obispo diocesano en el gobierno de la diócesis y le suple cuando está ausente o impedido. Los tres se consultan mutuamente en los asuntos de mayor importancia, y el coadjutor debe residir en la diócesis y actuar en unión de intenciones. Toma posesión presentando las letras apostólicas al obispo y al colegio de consultores.",
-      "en": "He is a bishop whom the Supreme Pontiff appoints on his own initiative, with special faculties and the right of succession, so that when the see becomes vacant he becomes bishop of the diocese. The Code of Canon Law (cc. 403 and 409) provides for him in serious circumstances, including personal ones. He must be appointed vicar general, assists the diocesan bishop in the whole government, and takes his place when he is absent or impeded. The three consult one another on matters of greater importance, and the coadjutor must reside in the diocese and act in union of intention. He takes possession by presenting the apostolic letters to the bishop and the college of consultors.",
-      "pt": "É um bispo que o Sumo Pontífice nomeia por própria iniciativa, com faculdades especiais e direito de sucessão, para que, ao vagar a sé, torne-se bispo da diocese. O Código de Direito Canônico (cc. 403 e 409) prevê-o em circunstâncias graves, também de caráter pessoal. Deve ser nomeado vigário geral, assiste o bispo diocesano no governo da diocese e substitui-o quando está ausente ou impedido. Os três consultam-se mutuamente nos assuntos de maior importância, e o coadjutor deve residir na diocese e agir em união de intenções. Toma posse apresentando as letras apostólicas ao bispo e ao colégio de consultores."
+      "es": "Es un obispo que la Santa Sede nombra con facultades especiales y derecho de sucesión. Al quedar vacante la sede, pasa inmediatamente a ser obispo diocesano si ha tomado posesión legítima. Debe ser nombrado vicario general; ayuda en todo el gobierno y suple al diocesano en su ausencia o impedimento. El diocesano, el coadjutor y los auxiliares se consultan en los asuntos importantes. El coadjutor toma posesión presentando las letras apostólicas al obispo diocesano y al colegio de consultores, en presencia del canciller de la curia, que levanta acta. Si el diocesano está totalmente impedido, basta presentarlas al colegio de consultores en presencia del canciller.",
+      "en": "He is a bishop appointed by the Holy See with special faculties and the right of succession. When the see becomes vacant, he immediately becomes diocesan bishop if he has legitimately taken possession. He must be appointed vicar general; he assists in the entire governance and takes the diocesan bishop's place when absent or impeded. The diocesan bishop, coadjutor and auxiliaries consult one another on important matters. The coadjutor takes possession by presenting the apostolic letters to the diocesan bishop and the college of consultors in the presence of the chancellor of the curia, who records the act. If the diocesan bishop is completely impeded, presentation to the college of consultors in the chancellor's presence suffices.",
+      "pt": "É o bispo nomeado pela Santa Sé com faculdades especiais e direito de sucessão. Quando a sé fica vacante, torna-se imediatamente bispo diocesano, desde que tenha tomado posse legitimamente. Deve ser nomeado vigário geral; auxilia em todo o governo e substitui o diocesano em caso de ausência ou impedimento. O diocesano, o coadjutor e os auxiliares consultam-se nos assuntos importantes. O coadjutor toma posse apresentando as letras apostólicas ao bispo diocesano e ao colégio de consultores, na presença do chanceler da cúria, que lavra a ata. Se o diocesano estiver totalmente impedido, basta apresentá-las ao colégio de consultores na presença do chanceler."
     },
     "group": "governance",
     "after": "office_obispo_auxiliar",
     "sources": [
-      "Código de Derecho Canónico, cc. 403 y 409",
-      "Catecismo de la Iglesia Católica, nn. 1555-1571"
+      "Código de Derecho Canónico, cc. 403-407",
+      "Código de Derecho Canónico, cc. 409-410"
     ]
   },
   {
@@ -64,15 +64,15 @@
       "pt": "Administrador apostólico"
     },
     "description": {
-      "es": "Es quien rige una administración apostólica en nombre del Sumo Pontífice. El Código de Derecho Canónico (cc. 368 y 381 §2) la equipara a la diócesis: por razones especiales y particularmente graves, aquella porción del pueblo de Dios no se erige como diócesis, y su atención pastoral se encomienda al administrador, que la rige en nombre del Sumo Pontífice. Goza en derecho de las mismas potestades que el obispo diocesano, salvo lo que la naturaleza del asunto o la ley disponga. Su nombramiento corresponde a la autoridad competente, y la curia actúa con estructura diocesana.",
-      "en": "He is the one who governs an apostolic administration in the name of the Supreme Pontiff. The Code of Canon Law (cc. 368 and 381 §2) equates it to a diocese: for special and particularly grave reasons, that portion of the People of God is not erected as a diocese, and its pastoral care is entrusted to the administrator, who governs it in the name of the Supreme Pontiff. He enjoys in law the same powers as the diocesan bishop, except what the nature of the matter or the law provides. His appointment belongs to the competent authority, and the curia acts with a diocesan structure.",
-      "pt": "É quem rege uma administração apostólica em nome do Sumo Pontífice. O Código de Direito Canônico (cc. 368 e 381 §2) equipara-a à diocese: por razões especiais e particularmente graves, aquela porção do povo de Deus não é erigida como diocese, e sua atenção pastoral é confiada ao administrador, que a rege em nome do Sumo Pontífice. Goza em direito das mesmas potestades que o bispo diocesano, salvo o que a natureza do assunto ou a lei dispuser. Sua nomeação compete à autoridade competente, e a curia age com estrutura diocesana."
+      "es": "Es quien gobierna una administración apostólica constituida de modo estable, o quien recibe de la Santa Sede el encargo temporal de regir una Iglesia particular. Sus facultades dependen del derecho y del mandato recibido. La administración apostólica estable es una porción del Pueblo de Dios que, por razones especiales y particularmente graves, no se erige como diócesis. El administrador que la rige en nombre del Romano Pontífice está jurídicamente equiparado al obispo diocesano, salvo que la naturaleza del asunto o la ley dispongan otra cosa.",
+      "en": "He governs a stably erected apostolic administration, or receives from the Holy See a temporary mandate to govern a particular Church. His faculties depend on the law and the mandate received. A stably erected apostolic administration is a portion of the People of God which, for special and particularly grave reasons, is not erected as a diocese. The administrator who governs it in the name of the Roman Pontiff is juridically equivalent to a diocesan bishop unless the nature of the matter or the law provides otherwise.",
+      "pt": "É quem governa uma administração apostólica constituída de modo estável ou recebe da Santa Sé o encargo temporário de reger uma Igreja particular. Suas faculdades dependem do direito e do mandato recebido. A administração apostólica estável é uma porção do Povo de Deus que, por razões especiais e particularmente graves, não é erigida como diocese. O administrador que a rege em nome do Romano Pontífice é juridicamente equiparado ao bispo diocesano, salvo se a natureza da questão ou a lei dispuser de outro modo."
     },
     "group": "governance",
     "after": "office_obispo_emerito",
     "sources": [
-      "Código de Derecho Canónico, cc. 368 y 381 §2",
-      "Código de Derecho Canónico, cc. 412-430"
+      "Código de Derecho Canónico, cc. 368 y 371 §2",
+      "Código de Derecho Canónico, c. 381 §2"
     ]
   },
   {
@@ -102,15 +102,15 @@
       "pt": "Vicário episcopal"
     },
     "description": {
-      "es": "Es el presbítero que el obispo diocesano nombra, cuando el buen gobierno lo requiere, para una determinada circunscripción, para ciertos asuntos o respecto a fieles de un mismo rito o grupo. El Código de Derecho Canónico (cc. 476-481) le concede la misma potestad ordinaria que por derecho universal compete al vicario general, pero solo en su propio ámbito, con las mismas exigencias de edad, doctrina y prudencia. No puede ser obispo auxiliar no sea que lo sea obispo, y se le nombra para un tiempo determinado. Informa al obispo y no actúa contra su voluntad e intenciones.",
-      "en": "He is the presbyter whom the diocesan bishop appoints, when good government requires it, for a given circumscription, for certain matters, or with regard to the faithful of the same rite or group. The Code of Canon Law (cc. 476-481) grants him the same ordinary power that universal law grants to the vicar general, but only in his own sphere, with the same demands of age, doctrine, and prudence. He may be an auxiliary bishop, and otherwise is appointed for a determined time. He informs the bishop and does not act against his will and intentions.",
-      "pt": "É o presbítero que o bispo diocesano nomeia, quando o bom governo o exige, para uma determinada circunscrição, para certos assuntos ou relativamente aos fiéis do mesmo rito ou grupo. O Código de Direito Canônico (cc. 476-481) concede-lhe a mesma potestade ordinária que o direito universal confere ao vigário geral, mas apenas no seu próprio âmbito, com as mesmas exigências de idade, doutrina e prudência. Pode ser bispo auxiliar e, em caso contrário, é nomeado por tempo determinado. Informa o bispo e não age contra a sua vontade e intenções."
+      "es": "El obispo diocesano puede nombrar uno o más vicarios episcopales para una región, determinados asuntos o fieles de un rito o grupo. Cada vicario tiene potestad ejecutiva ordinaria dentro del ámbito asignado, salvo los asuntos reservados o que exigen mandato especial. Debe reunir los requisitos del canon 478. Si no es obispo auxiliar, su nombramiento debe ser por tiempo determinado. Informa al diocesano de los asuntos importantes y actúa conforme a su voluntad.",
+      "en": "The diocesan bishop may appoint one or more episcopal vicars for a region, particular matters or faithful of a rite or group. Each vicar has ordinary executive power within the assigned scope, except in reserved matters or those requiring a special mandate. He must meet the requirements of canon 478. If he is not an auxiliary bishop, he must be appointed for a fixed term. He reports important matters to the diocesan bishop and acts in accordance with his intentions.",
+      "pt": "O bispo diocesano pode nomear um ou mais vigários episcopais para uma região, determinados assuntos ou fiéis de um rito ou grupo. Cada vigário tem poder executivo ordinário dentro do âmbito atribuído, exceto nos assuntos reservados ou que exigem mandato especial. Deve preencher os requisitos do cânon 478. Se não for bispo auxiliar, sua nomeação deve ser por tempo determinado. Informa o diocesano sobre os assuntos importantes e atua conforme sua vontade."
     },
     "group": "governance",
     "after": "office_vicario_general",
     "sources": [
       "Código de Derecho Canónico, cc. 476-481",
-      "Código de Derecho Canónico, c. 478 §1"
+      "Código de Derecho Canónico, cc. 406 y 477 §1"
     ]
   },
   {
@@ -121,15 +121,15 @@
       "pt": "Vicário judicial"
     },
     "description": {
-      "es": "Es el presbítero que el obispo diocesano debe nombrar, distinto del vicario general, con potestad ordinaria de juzgar. El Código de Derecho Canónico (cc. 1419-1421) establece que el obispo es juez de primera instancia en la diócesis y puede ejercer la potestad judicial por sí o por medio de otros; el vicario judicial constituye un solo tribunal con el obispo, pero no juzga las causas que este se haya reservado. Debe ser doctor o licenciado en derecho canónico, de al menos treinta años y de buena fama. Al quedar vacante la sede no cesa ni puede ser removido por el administrador diocesano.",
-      "en": "He is the presbyter whom the diocesan bishop must appoint, distinct from the vicar general, with ordinary power to judge. The Code of Canon Law (cc. 1419-1421) establishes that the bishop is the judge of first instance in the diocese and may exercise judicial power himself or through others; the judicial vicar forms a single tribunal with the bishop, but does not judge the causes the bishop has reserved. He must be a doctor or licentiate in canon law, at least thirty years old, and of good reputation. When the see becomes vacant he does not cease and cannot be removed by the diocesan administrator.",
-      "pt": "É o presbítero que o bispo diocesano deve nomear, distinto do vigário geral, com potestade ordinária de julgar. O Código de Direito Canônico (cc. 1419-1421) estabelece que o bispo é juiz de primeira instância na diocese e pode exercer a potestade judicial por si ou por meio de outros; o vicário judicial constitui um só tribunal com o bispo, mas não julga as causas que este reservou. Deve ser doutor ou licenciado em direito canônico, de ao menos trinta anos e de boa fama. Ao vagar a sé, não cessa nem pode ser removido pelo administrador diocesano."
+      "es": "Es el sacerdote que el obispo diocesano debe nombrar con potestad ordinaria de juzgar. Debe ser distinto del vicario general, salvo que lo aconsejen la pequeñez de la diócesis o el escaso número de causas. Constituye un solo tribunal con el obispo, pero no juzga las causas que este se haya reservado. Debe ser doctor o licenciado en derecho canónico, de al menos treinta años y de buena fama. Al quedar vacante la sede no cesa ni puede ser removido por el administrador diocesano; necesita confirmación al llegar el nuevo obispo.",
+      "en": "He is the priest whom the diocesan bishop must appoint with ordinary judicial power. He must be distinct from the vicar general unless the small size of the diocese or the small number of cases suggests otherwise. He forms a single tribunal with the bishop but does not judge cases reserved by the bishop. He must hold a doctorate or licentiate in canon law, be at least thirty years old and have a good reputation. When the see becomes vacant, he does not cease in office and cannot be removed by the diocesan administrator; he needs confirmation by the new bishop.",
+      "pt": "É o sacerdote que o bispo diocesano deve nomear com poder ordinário de julgar. Deve ser distinto do vigário geral, salvo se o pequeno tamanho da diocese ou o número reduzido de causas aconselhar o contrário. Constitui um só tribunal com o bispo, mas não julga as causas que este reservou para si. Deve ser doutor ou licenciado em direito canônico, ter pelo menos trinta anos e boa reputação. Na vacância da sé, não perde o ofício nem pode ser removido pelo administrador diocesano; precisa ser confirmado pelo novo bispo."
     },
     "group": "governance",
     "after": "office_vicario_episcopal",
     "sources": [
       "Código de Derecho Canónico, cc. 1419-1421",
-      "Código de Derecho Canónico, cc. 1419-1446"
+      "Código de Derecho Canónico, c. 1422"
     ]
   },
   {
@@ -140,9 +140,9 @@
       "pt": "Chanceler da cúria"
     },
     "description": {
-      "es": "Es quien cuida de que se redacten las actas de la curia, se expidan y se custodien en el archivo, según el Código de Derecho Canónico (cc. 482-486). Debe haber un canciller en cada curia y, si es necesario, un vicecanciller; ambos son de propio derecho notarios y secretarios de la curia. El canciller y los demás notarios deben ser personas de buena fama y por encima de toda sospecha, y el obispo puede removerlos libremente, salvo que el administrador diocesano lo haga sin el consentimiento del colegio de consultores. El archivo diocesano debe guardar con diligencia los documentos espirituales y temporales de la diócesis y de las parroquias.",
-      "en": "He is the one who sees to it that the acts of the curia are drawn up, dispatched, and kept in the archive, according to the Code of Canon Law (cc. 482-486). There must be a chancellor in each curia and, if necessary, a vice-chancellor; both are by office notaries and secretaries of the curia. The chancellor and the other notaries must be persons of good reputation and above all suspicion, and the bishop can remove them freely, unless the diocesan administrator does so without the consent of the college of consultors. The diocesan archive must carefully keep the spiritual and temporal documents of the diocese and the parishes.",
-      "pt": "É quem cuida para que as atas da cúria sejam redigidas, expedidas e guardadas no arquivo, segundo o Código de Direito Canônico (cc. 482-486). Deve haver um chanceler em cada cúria e, se necessário, um vice-chanceler; ambos são de próprio direito notários e secretários da cúria. O chanceler e os demais notários devem ser pessoas de boa fama e acima de toda suspeita, e o bispo pode removê-los livremente, salvo se o administrador diocesano o fizer sem o consentimento do colégio de consultores. O arquivo diocesano deve guardar com diligência os documentos espirituais e temporais da diocese e das paróquias."
+      "es": "Cuida de que se redacten y expidan las actas de la curia y se custodien en su archivo. Cada curia debe contar con un canciller y, si es necesario, un vicecanciller; ambos son por derecho notarios y secretarios de la curia. El canciller y los demás notarios deben ser personas de buena fama y por encima de toda sospecha. El obispo puede removerlos libremente; el administrador diocesano solo puede hacerlo con el consentimiento del colegio de consultores. Los documentos espirituales y temporales de la diócesis y de las parroquias se guardan diligentemente en el archivo.",
+      "en": "He ensures that the acts of the curia are drawn up, dispatched and kept in its archive. Each curia must have a chancellor and, if necessary, a vice-chancellor; both are by law notaries and secretaries of the curia. The chancellor and other notaries must be of good reputation and above all suspicion. The bishop may remove them freely; the diocesan administrator may do so only with the consent of the college of consultors. The spiritual and temporal documents of the diocese and parishes are carefully preserved in the archive.",
+      "pt": "Cuida para que os atos da cúria sejam redigidos, expedidos e guardados em seu arquivo. Cada cúria deve ter um chanceler e, se necessário, um vice-chanceler; ambos são, por direito, notários e secretários da cúria. O chanceler e os demais notários devem ser pessoas de boa reputação e acima de toda suspeita. O bispo pode removê-los livremente; o administrador diocesano só pode fazê-lo com o consentimento do colégio de consultores. Os documentos espirituais e temporais da diocese e das paróquias são guardados com diligência no arquivo."
     },
     "group": "governance",
     "after": "office_vicario_judicial",
@@ -156,12 +156,12 @@
     "name": {
       "es": "Ecónomo diocesano",
       "en": "Diocesan Finance Officer",
-      "pt": "Economo diocesano"
+      "pt": "Ecônomo diocesano"
     },
     "description": {
       "es": "Es la persona que el obispo nombra, oído el colegio de consultores y el consejo de asuntos económicos, para administrar los bienes de la diócesis bajo la autoridad del obispo. El Código de Derecho Canónico (c. 494) pide que sea verdaderamente experto en materia económica y de reconocida honradez, lo nombra por cinco años, renovables, y no debe ser removido sin causa grave, que el obispo pondera oídos el colegio y el consejo. Corresponde al consejo aprobar el presupuesto anual de ingresos y gastos y las cuentas de fin de año. Al final de cada año, el ecónomo rinde cuentas al consejo.",
       "en": "He is the person whom the bishop appoints, having heard the college of consultors and the finance council, to administer the goods of the diocese under the authority of the bishop. The Code of Canon Law (c. 494) requires that he be truly expert in financial matters and of proven honesty, appoints him for five years, renewable, and he is not to be removed without grave cause, which the bishop weighs having heard the college and the council. It belongs to the council to approve the annual budget of income and expenditure and the year-end accounts. At the end of each year the finance officer renders an account to the council.",
-      "pt": "É a pessoa que o bispo nomeia, ouvido o colégio de consultores e o conselho para os assuntos econômicos, para administrar os bens da diocese sob a autoridade do bispo. O Código de Direito Canônico (c. 494) pede que seja verdadeiro experto em matéria econômica e de reconhecida probidade, nomeia-o por cinco anos, renováveis, e não deve ser removido sem causa grave, que o bispo pondera ouvidos o colégio e o conselho. Compete ao conselho aprovar o orçamento anual de receitas e despesas e as contas de fim de ano. Ao final de cada ano, o economo presta contas ao conselho."
+      "pt": "É a pessoa que o bispo nomeia, ouvido o colégio de consultores e o conselho para os assuntos econômicos, para administrar os bens da diocese sob a autoridade do bispo. O Código de Direito Canônico (c. 494) pede que seja verdadeiramente especialista em matéria econômica e de reconhecida probidade, nomeia-o por cinco anos, renováveis, e não deve ser removido sem causa grave, que o bispo pondera ouvidos o colégio e o conselho. Compete ao conselho aprovar o orçamento anual de receitas e despesas e as contas de fim de ano. Ao final de cada ano, o ecônomo presta contas ao conselho."
     },
     "group": "governance",
     "after": "office_canciller_curia",
@@ -178,15 +178,16 @@
       "pt": "Decano do Colégio dos Cardeais"
     },
     "description": {
-      "es": "Es el cardenal que preside el Colegio cardenalicio y, impedido, hace sus veces el subdecano; ninguno de los dos tiene potestad de régimen sobre los demás cardenales, sino que se le considera primero entre iguales. El Código de Derecho Canónico (cc. 350 §4, 352 y 355) le da como título la diócesis de Ostia, junto con la Iglesia de la que ya era titular. Al quedar vacante el oficio, los cardenales con título suburbicario eligen al decano, y el Sumo Pontífice aprueba al elegido. Corresponde al decano ordenar de obispo al elegido Romano Pontífice si careciera de esa ordenación.",
-      "en": "He is the cardinal who presides over the College of Cardinals and, when impeded, is replaced by the subdean; neither of them has any power of governance over the other cardinals, but is considered first among equals. The Code of Canon Law (cc. 350 §4, 352 and 355) gives him as title the diocese of Ostia, together with the church of which he was already titular. When the office becomes vacant, the cardinals with a suburbicarian title elect the dean, and the Supreme Pontiff approves the one elected. It belongs to the dean to ordain as bishop the one elected Roman Pontiff if he lacked that ordination.",
-      "pt": "É o cardeal que preside o Colégio dos Cardeais e, impedido, é substituído pelo subdecano; nenhum dos dois tem potestade de regime sobre os demais cardeais, mas é considerado primeiro entre iguais. O Código de Direito Canônico (cc. 350 §4, 352 e 355) dá-lhe como título a diocese de Óstia, junto com a Igreja da qual já era titular. Ao vagar o ofício, os cardeais com título suburbicário elegem o decano, e o Sumo Pontífice aprova o eleito. Compete ao decano ordenar de bispo o eleito Romano Pontífice se carecesse dessa ordenação."
+      "es": "Es el cardenal que preside el Colegio Cardenalicio; si está impedido, lo sustituye el subdecano. Ninguno tiene potestad de régimen sobre los demás cardenales: es primero entre iguales. El decano recibe el título de la diócesis de Ostia, además de su título anterior. Al quedar vacante el oficio, los cardenales con título suburbicario y los equiparados a ellos por el derecho eligen al decano de entre ellos, y el Papa aprueba al elegido. Su mandato dura cinco años y puede renovarse. Le corresponde ordenar obispo al elegido Romano Pontífice si este carece de esa ordenación.",
+      "en": "He is the cardinal who presides over the College of Cardinals; if impeded, he is replaced by the subdean. Neither exercises power of governance over the other cardinals: he is first among equals. The dean receives the title of the Diocese of Ostia in addition to his previous title. When the office becomes vacant, the cardinals holding a suburbicarian title and those juridically equated with them elect the dean from among themselves, and the Pope approves the person elected. His term is five years and may be renewed. He ordains the Roman Pontiff elected as bishop if the latter has not yet received episcopal ordination.",
+      "pt": "É o cardeal que preside o Colégio dos Cardeais; se estiver impedido, é substituído pelo subdecano. Nenhum dos dois exerce poder de governo sobre os demais cardeais: é o primeiro entre iguais. O decano recebe o título da Diocese de Óstia, além do título anterior. Na vacância do ofício, os cardeais com título suburbicário e os juridicamente equiparados a eles elegem o decano entre si, e o Papa aprova o eleito. Seu mandato dura cinco anos e pode ser renovado. Compete-lhe ordenar bispo o eleito Romano Pontífice, caso este ainda não tenha recebido a ordenação episcopal."
     },
     "group": "governance",
     "after": "office_economo_diocesano",
     "sources": [
-      "Código de Derecho Canónico, cc. 350 §4, 352 y 355",
-      "Código de Derecho Canónico, cc. 350-355"
+      "Código de Derecho Canónico, cc. 350 §4, 352 y 355 §1",
+      "Francisco, motu proprio sobre el oficio de decano del Colegio Cardenalicio (21-XII-2019)",
+      "Francisco, rescripto ex audientia SS.mi (26-VI-2018)"
     ]
   },
   {
@@ -216,15 +217,15 @@
       "pt": "Delegado apostólico"
     },
     "description": {
-      "es": "Es el representante del Romano Pontífice enviado ante una misión pontificia, ante organismos internacionales o ante conferencias y reuniones. El Código de Derecho Canónico (cc. 362-367) equipara a los legados del Papa a quienes se envían como delegados u observadores, y les encomienda representar de modo estable a la Sede Apostólica. Su tarea es procurar la unidad entre la Sede Apostólica y las Iglesias particulares y dar cuenta de cuanto se le encomienda. El nombramiento, el traslado y el cese corresponden al Romano Pontífice, y ante los Estados se observan las normas del derecho internacional.",
-      "en": "He is the representative of the Roman Pontiff sent before a pontifical mission, before international organizations, or before conferences and meetings. The Code of Canon Law (cc. 362-367) places on the same level the legates of the Pope and those sent as delegates or observers, and entrusts them with stably representing the Apostolic See. His task is to foster unity between the Apostolic See and the particular Churches and to give an account of all that is entrusted to him. Appointment, transfer, and removal belong to the Roman Pontiff, and before States the norms of international law are observed.",
-      "pt": "É o representante do Romano Pontífice enviado ante uma missão pontifícia, ante organismos internacionais ou ante conferências e reuniões. O Código de Direito Canônico (cc. 362-367) equipara os legados do Papa aos que são enviados como delegados ou observadores, e confia-lhes representar de modo estável a Sé Apostólica. Sua tarefa é promover a união entre a Sé Apostólica e as Igrejas particulares e prestar contas do que lhe é confiado. A nomeação, a transferência e o cessar competem ao Romano Pontífice, e perante os Estados observam-se as normas do direito internacional."
+      "es": "Es un representante estable del Romano Pontífice ante las Iglesias particulares de un país o región, sin que su cargo implique por sí mismo acreditación diplomática ante el Estado. Promueve los vínculos entre la Sede Apostólica y las Iglesias locales, informa sobre su situación y colabora con los obispos respetando su autoridad. El Papa decide su nombramiento, traslado y cese. Es distinto del delegado u observador enviado en misión pontificia ante organismos internacionales, conferencias o reuniones (c. 363 §2).",
+      "en": "An apostolic delegate is a stable representative of the Roman Pontiff to the particular Churches of a country or region; the office does not itself imply diplomatic accreditation to the state. He strengthens ties between the Apostolic See and local Churches, reports on their situation and cooperates with the bishops while respecting their authority. The Pope decides his appointment, transfer and termination of office. This is distinct from a delegate or observer sent on a pontifical mission to international bodies, conferences or meetings (can. 363 §2).",
+      "pt": "O delegado apostólico é um representante estável do Romano Pontífice junto às Igrejas particulares de um país ou região; o cargo não implica, por si só, acreditação diplomática junto ao Estado. Fortalece os vínculos entre a Sé Apostólica e as Igrejas locais, informa sobre sua situação e coopera com os bispos, respeitando sua autoridade. Cabe ao Papa sua nomeação, transferência e cessação do cargo. É distinto do delegado ou observador enviado em missão pontifícia a organismos internacionais, conferências ou reuniões (cân. 363 §2)."
     },
     "group": "governance",
     "after": "office_nuncio_apostolico",
     "sources": [
-      "Código de Derecho Canónico, cc. 362-367",
-      "Código de Derecho Canónico, c. 363 §2"
+      "Código de Derecho Canónico, cc. 362-364",
+      "Código de Derecho Canónico, c. 363 §§1-2"
     ]
   },
   {
@@ -235,15 +236,15 @@
       "pt": "Secretário de Estado"
     },
     "description": {
-      "es": "Es quien dirige la Secretaría de Estado y ayuda de cerca al Romano Pontífice en el ejercicio de su suprema misión. La constitución apostólica Praedicate Evangelium (arts. 44-52) la describe como secretaría papal y la divide en tres secciones: Asuntos Generales, Relaciones con los Estados y Organismos Internacionales, y Personal Diplomático de la Santa Sede. El secretario de Estado convoca y coordina las reuniones de los dirigentes de las instituciones curiales, y los documentos sobre relaciones con los Estados requieren el nihil obstat de la Secretaría. Es la institución que colabora más directamente con el Papa en el gobierno de la Iglesia universal.",
-      "en": "He is the one who directs the Secretariat of State and closely assists the Roman Pontiff in the exercise of his supreme mission. The apostolic constitution Praedicate Evangelium (arts. 44-52) describes it as the papal secretariat and divides it into three sections: General Affairs, Relations with States and International Organizations, and Diplomatic Personnel of the Holy See. The Secretary of State convenes and coordinates the meetings of the heads of the curial institutions, and documents concerning relations with States require the nihil obstat of the Secretariat. It is the institution that collaborates most directly with the Pope in the governance of the universal Church.",
-      "pt": "É quem dirige a Secretaria de Estado e auxilia de perto o Romano Pontífice no exercício de sua suprema missão. A constituição apostólica Praedicate Evangelium (arts. 44-52) descreve-a como secretaria papal e divide-a em três seções: Assuntos Gerais, Relações com os Estados e Organismos Internacionais e Pessoal Diplomático da Santa Sé. O Secretário de Estado convoca e coordena as reuniões dos dirigentes das instituições curiais, e os documentos sobre relações com os Estados requerem o nihil obstat da Secretaria. É a instituição que colabora mais diretamente com o Papa no governo da Igreja universal."
+      "es": "Dirige la Secretaría de Estado, que ayuda de cerca al Romano Pontífice en el ejercicio de su misión. Praedicate Evangelium distingue tres secciones: Asuntos Generales, Relaciones con los Estados y Organismos Internacionales, y Personal Diplomático de la Santa Sede. El secretario de Estado convoca y coordina las reuniones de los dirigentes de las instituciones curiales de acuerdo con el Papa. Los documentos o declaraciones sobre relaciones con los Estados y otros sujetos de derecho internacional requieren el nihil obstat de la Secretaría.",
+      "en": "He directs the Secretariat of State, which closely assists the Roman Pontiff in his mission. Praedicate Evangelium distinguishes three sections: General Affairs, Relations with States and International Organizations, and Diplomatic Personnel of the Holy See. The Secretary of State convenes and coordinates meetings of the heads of curial institutions in agreement with the Pope. Documents or statements concerning relations with States and other subjects of international law require the Secretariat's nihil obstat.",
+      "pt": "Dirige a Secretaria de Estado, que auxilia de perto o Romano Pontífice no exercício de sua missão. Praedicate Evangelium distingue três seções: Assuntos Gerais, Relações com os Estados e Organismos Internacionais e Pessoal Diplomático da Santa Sé. O secretário de Estado convoca e coordena as reuniões dos dirigentes das instituições curiais de acordo com o Papa. Documentos ou declarações sobre relações com os Estados e outros sujeitos de direito internacional exigem o nihil obstat da Secretaria."
     },
     "group": "governance",
     "after": "office_delegado_apostolico",
     "sources": [
       "Praedicate Evangelium, arts. 44-52",
-      "Praedicate Evangelium, arts. 163 y 170"
+      "Praedicate Evangelium, arts. 29 §2 y 34 §2"
     ]
   },
   {
@@ -254,15 +255,15 @@
       "pt": "Prefeito de dicastério"
     },
     "description": {
-      "es": "Es quien gobierna y representa un dicasterio de la Curia Romana. La constitución apostólica Praedicate Evangelium (arts. 174-188) dispone que cada institución curial se compone de un prefecto, o equiparado, de un número adecuado de miembros, secretarios, subsecretarios y oficiales. El prefecto la dirige y la representa, es nombrado por el Romano Pontífice por un período de cinco años, y debe presentar su renuncia al alcanzar la edad prevista por el Reglamento General de la Curia Romana. Verifica y evalúa periódicamente con el Papa la eficacia, la viabilidad y la oportunidad de las facultades de su dicasterio.",
-      "en": "He is the one who governs and represents a dicastery of the Roman Curia. The apostolic constitution Praedicate Evangelium (arts. 174-188) provides that each curial institution is composed of a prefect, or equivalent, an adequate number of members, secretaries, undersecretaries, and officials. The prefect directs and represents it, is appointed by the Roman Pontiff for a period of five years, and must present his resignation upon reaching the age set by the General Regulations of the Roman Curia. He periodically verifies and evaluates with the Pope the effectiveness, viability, and timeliness of the faculties of his dicastery.",
-      "pt": "É quem governa e representa um dicastério da Cúria Romana. A constituição apostólica Praedicate Evangelium (arts. 174-188) dispõe que cada instituição curial se compõe de um prefeito, ou equiparado, de número adequado de membros, secretários, subsecretários e oficiais. O prefeito dirige-o e representa-o, é nomeado pelo Romano Pontífice por um período de cinco anos, e deve apresentar sua renúncia ao atingir a idade prevista pelo Regulamento Geral da Cúria Romana. Verifica e avalia periodicamente com o Papa a eficácia, a viabilidade e a oportunidade das faculdades de seu dicastério."
+      "es": "Dirige y representa un dicasterio de la Curia Romana. Según su naturaleza, competencia y funciones, la presidencia puede confiarse a un fiel no ordenado. El Romano Pontífice nombra al prefecto por cinco años; este presenta su renuncia al alcanzar la edad prevista en el Reglamento General de la Curia Romana. Con la ayuda de los secretarios y demás colaboradores, ejerce las competencias asignadas a su dicasterio y evalúa periódicamente con el Papa las facultades especiales que le han sido concedidas.",
+      "en": "He directs and represents a dicastery of the Roman Curia. Depending on its nature, competence and functions, leadership may be entrusted to a non-ordained member of the faithful. The Roman Pontiff appoints the prefect for five years; the prefect submits his or her resignation upon reaching the age specified in the General Regulations of the Roman Curia. Assisted by the secretaries and other collaborators, the prefect exercises the dicastery's assigned responsibilities and periodically reviews its special faculties with the Pope.",
+      "pt": "Dirige e representa um dicastério da Cúria Romana. Conforme sua natureza, competência e funções, a presidência pode ser confiada a um fiel não ordenado. O Romano Pontífice nomeia o prefeito por cinco anos; ao atingir a idade prevista no Regulamento Geral da Cúria Romana, o prefeito apresenta sua renúncia. Com o auxílio dos secretários e demais colaboradores, exerce as competências atribuídas ao dicastério e avalia periodicamente com o Papa as faculdades especiais concedidas a ele."
     },
     "group": "governance",
     "after": "office_secretario_de_estado",
     "sources": [
-      "Praedicate Evangelium, arts. 174-188",
-      "Praedicate Evangelium, art. 177 §1"
+      "Praedicate Evangelium, II, n. 5",
+      "Praedicate Evangelium, arts. 13-14, 17 y 31 §3"
     ]
   },
   {
@@ -273,15 +274,15 @@
       "pt": "Camerlengo"
     },
     "description": {
-      "es": "Es el cardenal al que la constitución apostólica Praedicate Evangelium (arts. 235-237) encomienda las funciones de la legislación especial sobre la Sede Apostólica vacante y la elección del Romano Pontífice. Durante la Sede vacante vela y administra los bienes y derechos temporales de la Sede Apostólica, y en caso de impedimento asume la función el vicecamarlengo. Es un cargo propio del gobierno de la Iglesia universal en el tiempo en que la Sede está vacante, y está previsto en la Curia Romana como oficina.",
-      "en": "He is the cardinal to whom the apostolic constitution Praedicate Evangelium (arts. 235-237) entrusts the functions of the special legislation on the vacant Apostolic See and the election of the Roman Pontiff. During the vacancy of the See he watches over and administers the goods and temporal rights of the Apostolic See, and in case of impediment the vice-camerlengo assumes the function. It is an office proper to the governance of the universal Church when the See is vacant, and it is provided for in the Roman Curia as an office.",
-      "pt": "É o cardeal a quem a constituição apostólica Praedicate Evangelium (arts. 235-237) confia as funções da legislação especial sobre a Sé Apostólica vacante e a eleição do Romano Pontífice. Durante a vacância da Sé, vela e administra os bens e direitos temporais da Sé Apostólica, e em caso de impedimento assume a função o vice-camerlengo. É um cargo próprio do governo da Igreja universal no tempo em que a Sé está vacante, e está previsto na Cúria Romana como ofício."
+      "es": "Es el cardenal al que se confían las funciones previstas por la legislación especial sobre la sede apostólica vacante y la elección del Romano Pontífice. Durante la vacante vela por los bienes y derechos temporales de la Santa Sede y los administra conforme a esa legislación. Si está impedido, lo sustituye el vicecamarlengo. El camarlengo es un oficio de la Curia Romana y no asume la potestad propia del Romano Pontífice.",
+      "en": "He is the cardinal entrusted with the functions laid down by special law concerning the vacant Apostolic See and the election of the Roman Pontiff. During the vacancy he safeguards and administers the temporal goods and rights of the Holy See according to that law. If impeded, he is replaced by the vice-camerlengo. The Camerlengo holds an office of the Roman Curia and does not assume the authority proper to the Roman Pontiff.",
+      "pt": "É o cardeal a quem são confiadas as funções previstas pela legislação especial sobre a vacância da Sé Apostólica e a eleição do Romano Pontífice. Durante a vacância, zela pelos bens e direitos temporais da Santa Sé e os administra conforme essa legislação. Se estiver impedido, é substituído pelo vice-camerlengo. O camerlengo exerce um ofício da Cúria Romana e não assume a autoridade própria do Romano Pontífice."
     },
     "group": "governance",
     "after": "office_prefecto_dicasterio",
     "sources": [
       "Praedicate Evangelium, arts. 235-237",
-      "Praedicate Evangelium, art. 172 §3"
+      "Juan Pablo II, constitución apostólica Universi Dominici Gregis (22-II-1996), nn. 1-2 y 17"
     ]
   },
   {
@@ -311,15 +312,15 @@
       "pt": "Ordinário militar"
     },
     "description": {
-      "es": "Es el obispo que rige un ordinariato militar, la circunscripción eclesiástica que atiende pastoralmente a los fieles católicos de las fuerzas armadas y a sus familias. La constitución apostólica Spirituali militum curae (Juan Pablo II, 1986) erige y regula el ordinariato militar y la figura del ordinario castrense, con su curia, la condición eclesiástica de los sacerdotes adscritos y las normas sobre la asistencia a los fieles. No es una diócesis: es una circunscripción especial de carácter personal, y sus estatutos los aprueba la Sede Apostólica.",
-      "en": "He is the bishop who governs a military ordinariate, the ecclesiastical circumscription that pastorally serves the Catholic faithful of the armed forces and their families. The apostolic constitution Spirituali militum curae (John Paul II, 1986) erects and regulates the military ordinariate and the figure of the military ordinary, with its curia, the ecclesiastical condition of the assigned priests, and the norms on the assistance to the faithful. It is not a diocese: it is a special circumscription of a personal character, and its statutes are approved by the Apostolic See.",
-      "pt": "É o bispo que rege um ordinariato militar, a circunscrição eclesiástica que atende pastoralmente aos fiéis católicos das forças armadas e às suas famílias. A constituição apostólica Spirituali militum curae (João Paulo II, 1986) erige e regula o ordinariato militar e a figura do ordinário castrense, com sua cúria, a condição eclesiástica dos presbíteros adscritos e as normas sobre a assistência aos fiéis. Não é uma diocese: é uma circunscrição especial de caráter pessoal, e seus estatutos são aprovados pela Sé Apostólica."
+      "es": "Es el Ordinario, normalmente obispo, que rige un ordinariato militar, circunscripción eclesiástica que atiende pastoralmente a los fieles católicos de las fuerzas armadas y a sus familias, entre otros fieles previstos por los estatutos. La constitución apostólica Spirituali militum curae regula estos ordinariatos. Cada uno está jurídicamente equiparado a una diócesis y se rige por estatutos establecidos por la Sede Apostólica. La jurisdicción del Ordinario es personal y acumulativa con la del obispo diocesano.",
+      "en": "He is the Ordinary, normally a bishop, who governs a military ordinariate, an ecclesiastical jurisdiction serving the Catholic faithful of the armed forces and their families, among others specified by its statutes. The apostolic constitution Spirituali militum curae governs these ordinariates. Each is juridically equivalent to a diocese and governed by statutes established by the Apostolic See. The Ordinary's jurisdiction is personal and concurrent with that of the diocesan bishop.",
+      "pt": "É o Ordinário, normalmente bispo, que rege um ordinariato militar, circunscrição eclesiástica que oferece cuidado pastoral aos fiéis católicos das forças armadas e às suas famílias, entre outros fiéis previstos pelos estatutos. A constituição apostólica Spirituali militum curae regula esses ordinariatos. Cada um é juridicamente equiparado a uma diocese e regido por estatutos estabelecidos pela Sé Apostólica. A jurisdição do Ordinário é pessoal e cumulativa com a do bispo diocesano."
     },
     "group": "governance",
     "after": "office_penitenciario_mayor",
     "sources": [
-      "Spirituali militum curae (Juan Pablo II, 21-IV-1986)",
-      "Praedicate Evangelium, arts. 190-193"
+      "Juan Pablo II, constitución apostólica Spirituali militum curae (21-IV-1986), arts. I-II",
+      "Spirituali militum curae, arts. IV y X"
     ]
   },
   {
@@ -368,15 +369,15 @@
       "pt": "Prelado pessoal"
     },
     "description": {
-      "es": "Es el ordinario propio que gobierna una prelatura personal, erigida por la Sede Apostólica, oídas las Conferencias Episcopales, para promover una conveniente distribución de presbíteros o peculiares obras pastorales o misionales en favor de varias regiones o grupos sociales. El Código de Derecho Canónico (cc. 294-297) la compone de presbíteros y diáconos del clero secular, y el prelado tiene la potestad de erigir un seminario y de incardinar y promover a sus alumnos a título de servicio a la prelatura. Los laicos pueden cooperar según los estatutos, y se determinan las relaciones con los ordinarios locales.",
-      "en": "He is the proper ordinary who governs a personal prelature, erected by the Apostolic See, having heard the Episcopal Conferences, to promote a suitable distribution of presbyters or peculiar pastoral or missionary works for various regions or social groups. The Code of Canon Law (cc. 294-297) composes it of presbyters and deacons of the secular clergy, and the prelate has the power to erect a seminary and to incardinate and promote his students by title of service to the prelature. Lay people may cooperate according to the statutes, and the relations with the local ordinaries are determined.",
-      "pt": "É o ordinário próprio que governa uma prelado pessoal, erigida pela Sé Apostólica, ouvidas as Conferências Episcopais, para promover uma conveniente distribuição de presbíteros ou peculiares obras pastorais ou missionais em favor de várias regiões ou grupos sociais. O Código de Direito Canônico (cc. 294-297) compõe-a de presbíteros e diáconos do clero secular, e o prelado tem a potestade de erigir um seminário e de incardinar e promover seus alunos a título de serviço à prelado. Os leigos podem cooperar segundo os estatutos, e determinam-se as relações com os ordinários locais."
+      "es": "El prelado dirige una prelatura personal erigida por la Sede Apostólica para determinadas necesidades pastorales o misionales. Desde la reforma de 2023, la prelatura se asimila a las asociaciones públicas clericales de derecho pontificio con facultad de incardinar clérigos; el prelado es su moderador, dotado de facultades de ordinario. Se rige por estatutos aprobados o emanados de la Sede Apostólica. El prelado puede erigir un seminario, incardinar y promover alumnos a las órdenes para el servicio de la prelatura, y debe atender su formación espiritual y sustento. Los laicos cooperan mediante acuerdos según los estatutos, respetando el canon 107 sobre su párroco y ordinario propios.",
+      "en": "The prelate directs a personal prelature erected by the Apostolic See for particular pastoral or missionary needs. Under the 2023 reform, a personal prelature is assimilated to public clerical associations of pontifical right with the faculty to incardinate clerics; the prelate is its moderator with the faculties of an ordinary. It is governed by statutes approved or issued by the Apostolic See. The prelate may establish a seminary, incardinate and promote students to orders for the service of the prelature, and must provide for their spiritual formation and support. Lay people cooperate by agreements under the statutes, respecting canon 107 concerning their proper pastor and ordinary.",
+      "pt": "O prelado dirige uma prelazia pessoal erigida pela Sé Apostólica para determinadas necessidades pastorais ou missionárias. Desde a reforma de 2023, a prelazia é equiparada às associações públicas clericais de direito pontifício com faculdade de incardinar clérigos; o prelado é seu moderador, dotado de faculdades de ordinário. Rege-se por estatutos aprovados ou promulgados pela Sé Apostólica. O prelado pode erigir um seminário, incardinar e promover alunos às ordens para o serviço da prelazia, e deve cuidar de sua formação espiritual e sustento. Os leigos cooperam mediante acordos conforme os estatutos, respeitando o cânon 107 sobre seu pároco e ordinário próprios."
     },
     "group": "governance",
     "after": "office_abad_territorial",
     "sources": [
-      "Código de Derecho Canónico, cc. 294-297",
-      "Constitución Apostólica Ut sit (Juan Pablo II, 1982)"
+      "Código de Derecho Canónico, cc. 294-297 y 107",
+      "Francisco, motu proprio de 8-VIII-2023 sobre los cc. 295-296, arts. 1-3"
     ]
   },
   {
@@ -406,15 +407,15 @@
       "pt": "Diácono permanente"
     },
     "description": {
-      "es": "Es el diácono que no aspira al presbiterado y recibe el orden diaconal de manera estable, para servir en la caridad, la liturgia de la Palabra y el altar. El Código de Derecho Canónico (cc. 236 y 288) prevé su formación según las prescripciones de la Conferencia Episcopal y le aplica las normas de los clérigos con las excepciones propias de su estado. Quien no está casado ha de tener al menos veinticinco años, y quien está casado al menos treinta y cinco, con el consentimiento de su mujer. Puede estar casado si contrajo matrimonio antes de la ordenación, y no celebra la Eucaristía como presidente principal.",
-      "en": "He is the deacon who does not aspire to the presbyterate and receives the diaconal order in a stable manner, to serve in charity, the Liturgy of the Word, and the altar. The Code of Canon Law (cc. 236 and 288) provides for his formation according to the prescriptions of the Episcopal Conference and applies to him the norms of the clergy with the exceptions proper to his state. One who is not married must be at least twenty-five years old, and one who is married at least thirty-five, with the consent of his wife. He may be married if he contracted marriage before ordination, and he does not celebrate the Eucharist as principal celebrant.",
-      "pt": "É o diácono que não aspira ao presbiterado e recebe a ordem diaconal de maneira estável, para servir na caridade, na liturgia da Palavra e no altar. O Código de Direito Canônico (cc. 236 e 288) prevê sua formação segundo as prescrições da Conferência Episcopal e aplica-lhe as normas dos clérigos com as exceções próprias do seu estado. Quem não é casado deve ter ao menos vinte e cinco anos, e quem é casado ao menos trinta e cinco, com o consentimento da esposa. Pode ser casado se contraiu matrimônio antes da ordenação, e não celebra a Eucaristia como presidente principal."
+      "es": "El diácono permanente recibe el orden diaconal de manera estable para servir en la caridad, la Palabra y la liturgia. Su formación y disciplina se rigen por las normas de la Iglesia. Para la ordenación, el candidato no casado debe tener al menos 25 años; el casado, al menos 35 y el consentimiento de su esposa, sin perjuicio de edades superiores fijadas por la Conferencia Episcopal. En la Misa asiste al obispo o al presbítero, proclama el Evangelio y puede distribuir la Comunión como ministro ordinario. No puede consagrar la Eucaristía, presidir su sacrificio ni concelebrarlo.",
+      "en": "The permanent deacon receives the diaconate on a stable basis to serve in charity, the Word and the liturgy. His formation and discipline follow Church norms. For ordination an unmarried candidate must be at least 25; a married candidate must be at least 35 and have his wife's consent, subject to higher ages set by the episcopal conference. At Mass he assists the bishop or priest, proclaims the Gospel and may distribute Communion as an ordinary minister. He cannot consecrate the Eucharist, preside over its sacrifice or concelebrate it.",
+      "pt": "O diácono permanente recebe a ordem diaconal de forma estável para servir na caridade, na Palavra e na liturgia. Sua formação e disciplina seguem as normas da Igreja. Para a ordenação, o candidato não casado deve ter ao menos 25 anos; o casado, ao menos 35 e o consentimento da esposa, sem prejuízo de idades superiores fixadas pela Conferência Episcopal. Na Missa, auxilia o bispo ou presbítero, proclama o Evangelho e pode distribuir a Comunhão como ministro ordinário. Não pode consagrar a Eucaristia, presidir seu sacrifício nem concelebrá-lo."
     },
     "group": "clergy",
     "after": "office_diacono",
     "sources": [
-      "Código de Derecho Canónico, cc. 236 y 288",
-      "Código de Derecho Canónico, c. 1031 §2"
+      "Código de Derecho Canónico, cc. 236, 288 y 1031 §§2-3",
+      "Código de Derecho Canónico, cc. 900 §1, 907 y 910 §1"
     ]
   },
   {
@@ -444,15 +445,15 @@
       "pt": "Capelão"
     },
     "description": {
-      "es": "Es el sacerdote a quien el Ordinario del lugar encomienda establemente, al menos en parte, la atención pastoral de alguna comunidad o grupo de fieles, para que la ejerza según el derecho universal y particular. El Código de Derecho Canónico (cc. 564-569) le nombra y le otorga las facultades necesarias: oír confesiones, predicar, administrar el Viático y la unción de los enfermos, y confirmar a quienes estén en peligro de muerte. En hospitales, cárceles y viajes marítimos puede absolver de censuras no reservadas. Se constituyen capellanías para quienes, por su género de vida, no pueden gozar de la atención parroquial ordinaria, como emigrantes, prófugos, nómadas y marinos.",
-      "en": "He is the priest to whom the local Ordinary stably entrusts, at least in part, the pastoral care of some community or group of the faithful, so that he may exercise it according to universal and particular law. The Code of Canon Law (cc. 564-569) appoints him and grants him the necessary faculties: to hear confessions, preach, administer Viaticum and the anointing of the sick, and confirm those in danger of death. In hospitals, prisons, and maritime journeys he can absolve from non-reserved censures. Chaplaincies are established for those who, by their way of life, cannot enjoy ordinary parish care, such as emigrants, refugees, nomads, and seafarers.",
-      "pt": "É o sacerdote a quem o Ordinário do lugar confia estavelmente, ao menos em parte, a atenção pastoral de alguma comunidade ou grupo de fiéis, para que a exerça segundo o direito universal e particular. O Código de Direito Canônico (cc. 564-569) nomeia-o e outorga-lhe as faculdades necessárias: ouvir confissões, pregar, administrar o Viático e a unção dos enfermos e confirmar quem estiver em perigo de morte. Em hospitais, cárceres e viagens marítimas, pode absolver de censuras não reservadas. Constituem-se capelanias para quem, por seu gênero de vida, não pode gozar da atenção paroquial ordinária, como emigrantes, prófugos, nômades e marinheiros."
+      "es": "Es el sacerdote encargado de forma estable de la atención pastoral, al menos parcial, de una comunidad o grupo de fieles. Lo nombra el ordinario del lugar según el derecho. Por su oficio puede oír las confesiones de los fieles que atiende, anunciarles la Palabra, administrar el Viático y la unción de los enfermos, y confirmar a quienes estén en peligro de muerte. Solo en hospitales, cárceles y viajes marítimos puede además remitir censuras latae sententiae no reservadas ni declaradas, sin perjuicio del canon 976 sobre peligro de muerte. Atiende especialmente a quienes no pueden beneficiarse de la atención parroquial ordinaria.",
+      "en": "A chaplain is a priest entrusted on a stable basis with at least part of the pastoral care of a community or group of faithful. The local ordinary appoints him according to law. By office he may hear the confessions of those entrusted to him, preach the Word to them, administer Viaticum and anoint the sick, and confirm those in danger of death. Only in hospitals, prisons and sea voyages may he additionally remit undeclared latae sententiae censures that are not reserved, without prejudice to canon 976 on danger of death. He especially serves those unable to benefit from ordinary parish care.",
+      "pt": "O capelão é o sacerdote encarregado de forma estável, ao menos em parte, do cuidado pastoral de uma comunidade ou grupo de fiéis. O ordinário local o nomeia conforme o direito. Pelo ofício, pode ouvir as confissões dos fiéis confiados a ele, anunciar-lhes a Palavra, administrar o Viático e a unção dos enfermos e crismar quem está em perigo de morte. Somente em hospitais, prisões e viagens marítimas pode também remitir censuras latae sententiae não reservadas nem declaradas, sem prejuízo do cânon 976 sobre perigo de morte. Atende especialmente quem não pode receber o cuidado paroquial habitual."
     },
     "group": "clergy",
     "after": "office_vicario_parroquial",
     "sources": [
       "Código de Derecho Canónico, cc. 564-569",
-      "Código de Derecho Canónico, c. 566 §1"
+      "Código de Derecho Canónico, cc. 566 §§1-2 y 976"
     ]
   },
   {
@@ -482,15 +483,15 @@
       "pt": "Abade"
     },
     "description": {
-      "es": "Es el superior de un monasterio autónomo, que, aparte de su propio superior, no tiene otro superior mayor ni está asociado a un instituto de religiosos con potestad sobre él. El Código de Derecho Canónico (cc. 615-617 y 620) encomienda la vigilancia peculiar de ese monasterio al obispo diocesano, y el superior gobierna a su comunidad según el derecho universal y el propio, cumpliendo su función con espíritu de servicio. El abad recibe la obediencia de los monjes y los gobierna como a hijos de Dios, fomentando la obediencia voluntaria y escuchándolos. En la tradición monástica, el abad es padre y pastor del monasterio.",
-      "en": "He is the superior of an autonomous monastery which, apart from its own superior, has no other major superior and is not associated with an institute of religious with power over it. The Code of Canon Law (cc. 615-617 and 620) entrusts the peculiar vigilance of that monastery to the diocesan bishop, and the superior governs his community according to universal and proper law, fulfilling his function with a spirit of service. The abbot receives the obedience of the monks and governs them as children of God, fostering voluntary obedience and listening to them. In the monastic tradition, the abbot is the father and pastor of the monastery.",
-      "pt": "É o superior de um mosteiro autônomo que, além do seu próprio superior, não tem outro superior maior nem está associado a um instituto de religiosos com potestade sobre ele. O Código de Direito Canônico (cc. 615-617 e 620) confia a vigilância peculiar desse mosteiro ao bispo diocesano, e o superior governa sua comunidade segundo o direito universal e o próprio, cumprindo sua função com espírito de serviço. O abade recebe a obediência dos monges e governa-os como a filhos de Deus, fomentando a obediência voluntária e ouvindo-os. Na tradição monástica, o abade é pai e pastor do mosteiro."
+      "es": "Es el superior de una comunidad monástica organizada como abadía. Si el monasterio autónomo reúne las condiciones del canon 615, está sujeto a la vigilancia especial del obispo diocesano. El abad gobierna a su comunidad conforme al derecho universal y propio, con espíritu de servicio. Fomenta la obediencia voluntaria de los monjes, los escucha y cuida su vida espiritual. En la tradición monástica es padre y pastor del monasterio.",
+      "en": "He is the superior of a monastic community organized as an abbey. If the autonomous monastery meets the conditions of canon 615, it is subject to the special vigilance of the diocesan bishop. The abbot governs his community according to universal and proper law, in a spirit of service. He fosters the monks' voluntary obedience, listens to them and cares for their spiritual life. In the monastic tradition he is the father and shepherd of the monastery.",
+      "pt": "É o superior de uma comunidade monástica organizada como abadia. Se o mosteiro autônomo reunir as condições do cânon 615, estará sujeito à vigilância especial do bispo diocesano. O abade governa sua comunidade conforme o direito universal e o próprio, com espírito de serviço. Promove a obediência voluntária dos monges, escuta-os e cuida de sua vida espiritual. Na tradição monástica é pai e pastor do mosteiro."
     },
     "group": "consecrated",
     "after": "office_madre_general",
     "sources": [
-      "Código de Derecho Canónico, cc. 615-617 y 620",
-      "Código de Derecho Canónico, c. 618"
+      "Código de Derecho Canónico, cc. 613 y 615",
+      "Código de Derecho Canónico, cc. 617-620"
     ]
   },
   {
@@ -539,15 +540,15 @@
       "pt": "Superior geral"
     },
     "description": {
-      "es": "Es el superior mayor que tiene potestad sobre todas las provincias, casas y miembros del instituto, según el derecho propio. El Código de Derecho Canónico (cc. 622-625) dispone que debe ser designado por elección canónica de acuerdo con las constituciones, por un tiempo determinado y conveniente, y que gobierna con su consejo propio. Los demás superiores la tienen dentro de los límites de su cargo. Para ser nombrado válidamente se requiere un tiempo conveniente desde la profesión perpetua o definitiva, determinado en las constituciones. El superior general reside en su propia casa y no se ausenta de ella sino a tenor del derecho propio.",
-      "en": "He is the major superior who has power over all the provinces, houses, and members of the institute, according to proper law. The Code of Canon Law (cc. 622-625) provides that he is to be appointed by canonical election in accordance with the constitutions, for a determined and suitable time, and that he governs with his own council. The other superiors have it within the limits of their office. To be validly appointed, a suitable time is required since perpetual or definitive profession, determined in the constitutions. The superior general resides in his own house and does not leave it except in accordance with proper law.",
-      "pt": "É o superior maior que tem potestade sobre todas as províncias, casas e membros do instituto, segundo o direito próprio. O Código de Direito Canônico (cc. 622-625) dispõe que deve ser designado por eleição canónica de acordo com as constituições, por tempo determinado e conveniente, e que governa com o seu conselho próprio. Os demais superiores a têm dentro dos limites do seu cargo. Para ser nomeado validamente requer-se tempo conveniente desde a profissão perpétua ou definida, determinado nas constituições. O superior geral reside na sua própria casa e não se ausenta dela senão a tenor do direito próprio."
+      "es": "Es el superior mayor que tiene potestad sobre todas las provincias, casas y miembros del instituto, según el derecho propio. Es elegido canónicamente conforme a las constituciones, por un tiempo determinado y conveniente, salvo que estas dispongan otra cosa para el superior general; cuenta con la ayuda de su consejo. Los demás superiores ejercen su potestad dentro de los límites de su cargo. Para ser nombrado válidamente se requiere un tiempo conveniente desde la profesión perpetua o definitiva, determinado en el derecho propio. Reside en su propia casa y no se ausenta de ella sino conforme al derecho propio.",
+      "en": "He is the major superior who has authority over all provinces, houses and members of the institute according to proper law. He is canonically elected according to the constitutions for a definite and appropriate term unless they provide otherwise for the supreme moderator; he is assisted by his council. Other superiors exercise their authority within the limits of their office. Valid appointment requires a suitable period since perpetual or definitive profession, determined by proper law. He resides in his own house and is absent only in accordance with proper law.",
+      "pt": "É o superior maior que tem poder sobre todas as províncias, casas e membros do instituto, conforme o direito próprio. É eleito canonicamente conforme as constituições, por prazo determinado e conveniente, salvo se estas dispuserem de outro modo para o moderador supremo; conta com o auxílio de seu conselho. Os demais superiores exercem seu poder dentro dos limites de seu cargo. Para a nomeação válida, exige-se um tempo conveniente desde a profissão perpétua ou definitiva, determinado pelo direito próprio. Reside em sua própria casa e só se ausenta conforme o direito próprio."
     },
     "group": "consecrated",
     "after": "office_superior_provincial",
     "sources": [
       "Código de Derecho Canónico, cc. 622-625",
-      "Código de Derecho Canónico, c. 625 §1"
+      "Código de Derecho Canónico, cc. 627 y 629"
     ]
   },
   {
@@ -578,9 +579,9 @@
       "pt": "Eremita"
     },
     "description": {
-      "es": "Es el fiel que, con un apartamiento más estricto del mundo, el silencio de la soledad, la oración asidua y la penitencia, dedica su vida a la alabanza de Dios y a la salvación del mundo. El Código de Derecho Canónico (c. 603) reconoce la vida eremítica o anacorética además de los institutos de vida consagrada, y llama ermitaño al que se entrega a Dios dentro de la vida consagrada si profiera públicamente los tres consejos evangélicos, corroborados mediante voto u otro vínculo sagrado, en manos del obispo diocesano, y sigue su forma propia de vida bajo la dirección de este. Es una consagración personal, no una pertenencia a un instituto.",
+      "es": "Es el fiel que, con un apartamiento más estricto del mundo, el silencio de la soledad, la oración asidua y la penitencia, dedica su vida a la alabanza de Dios y a la salvación del mundo. El Código de Derecho Canónico (c. 603) reconoce la vida eremítica o anacorética además de los institutos de vida consagrada, y llama ermitaño al que se entrega a Dios dentro de la vida consagrada si profesa públicamente los tres consejos evangélicos, corroborados mediante voto u otro vínculo sagrado, en manos del obispo diocesano, y sigue su forma propia de vida bajo la dirección de este. Es una consagración personal, no una pertenencia a un instituto.",
       "en": "He is the faithful who, with a stricter withdrawal from the world, the silence of solitude, assiduous prayer, and penance, dedicates his life to the praise of God and the salvation of the world. The Code of Canon Law (c. 603) recognizes the eremitic or anchoritic life in addition to the institutes of consecrated life, and calls a hermit the one who gives himself to God within consecrated life if he publicly professes the three evangelical counsels, confirmed by vow or another sacred bond, in the hands of the diocesan bishop, and follows his own form of life under the direction of the bishop. It is a personal consecration, not a belonging to an institute.",
-      "pt": "É o fiel que, com um apartamento mais estrito do mundo, o silêncio da solidão, a oração assídua e a penitência, dedica sua vida ao louvor de Deus e à salvação do mundo. O Código de Direito Canônico (c. 603) reconhece a vida eremítica ou anacorética além dos institutos de vida consagrada, e chama eremita aquele que se entrega a Deus dentro da vida consagrada se professar publicamente os três conselhos evangélicos, corroborados por voto ou outro vínculo sagrado, nas mãos do bispo diocesano, e segue sua forma própria de vida sob a direção deste. É uma consagração pessoal, não uma pertença a um instituto."
+      "pt": "É o fiel que, com um afastamento mais rigoroso do mundo, o silêncio da solidão, a oração assídua e a penitência, dedica sua vida ao louvor de Deus e à salvação do mundo. O Código de Direito Canônico (c. 603) reconhece a vida eremítica ou anacorética além dos institutos de vida consagrada, e chama eremita aquele que se entrega a Deus dentro da vida consagrada se professar publicamente os três conselhos evangélicos, corroborados por voto ou outro vínculo sagrado, nas mãos do bispo diocesano, e seguir sua forma própria de vida sob a direção deste. É uma consagração pessoal, não uma pertença a um instituto."
     },
     "group": "consecrated",
     "after": "office_virgen_consagrada",
@@ -597,16 +598,15 @@
       "pt": "Viúva consagrada"
     },
     "description": {
-      "es": "Su estatus canónico debe precisarse: el Código de Derecho Canónico de 1983 no la menciona. El canon 604 habla del orden de las vírgenes y no de las viudas, y el Ordo consecrationis virginum, promulgado en 1970, contempla dos formas, para mujeres que permanecen en el mundo y para monjas, sin incluir a las viudas. La liturgia latina distingue la consagración de vírgenes de la bendición de viudas (benedictio viduarum), rito propio y distinto, atestiguado en los pontificales. Quien recibe la bendición de viudas profesa un propósito de castidad perpetua y se entrega a la oración y al servicio de la Iglesia, pero su rito es una bendición, no una consagración equiparable a la de las vírgenes.",
-      "en": "Her canonical status must be made precise: the Code of Canon Law of 1983 does not mention her. Canon 604 speaks of the order of virgins and not of widows, and the Ordo consecrationis virginum, promulgated in 1970, contemplates two forms, for women who remain in the world and for nuns, without including widows. The Latin liturgy distinguishes the consecration of virgins from the blessing of widows (benedictio viduarum), a proper and distinct rite, attested in the pontificals. She who receives the blessing of widows professes a purpose of perpetual chastity and gives herself to prayer and the service of the Church, but her rite is a blessing, not a consecration comparable to that of virgins.",
-      "pt": "Seu estatuto canônico deve ser precisado: o Código de Direito Canônico de 1983 não a menciona. O canon 604 fala da ordem das virgens e não das viúvas, e o Ordo consecrationis virginum, promulgado em 1970, contempla duas formas, para mulheres que permanecem no mundo e para monjas, sem incluir as viúvas. A liturgia latina distingue a consagração de virgens da bênção das viúvas (benedictio viduarum), rito próprio e distinto, atestado nos pontifícios. Aquela que recebe a bênção das viúvas professa um propósito de castidade perpétua e se entrega à oração e ao serviço da Igreja, mas seu rito é uma bênção, não uma consagração equiparável à das virgens."
+      "es": "La consagración de viudas es una forma de entrega a Dios de raíces antiguas, que san Juan Pablo II reconoce expresamente en Vita consecrata, 7, junto con la de los viudos. Mediante un voto de castidad perpetua, estas personas dedican su estado de vida a la oración y al servicio eclesial. No se identifica con el orden de las vírgenes del canon 604; el Código latino de 1983 no establece un régimen general específico para las viudas consagradas. La forma concreta de reconocimiento y sus compromisos se disciernen con la autoridad eclesiástica competente.",
+      "en": "The consecration of widows is a form of dedication to God with ancient roots, expressly acknowledged by Saint John Paul II in Vita consecrata, 7, alongside the consecration of widowers. Through a vow of perpetual chastity, these persons dedicate their state of life to prayer and the service of the Church. It is distinct from the order of virgins under canon 604; the 1983 Latin Code does not establish a specific general regime for consecrated widows. The concrete form of recognition and commitments is discerned with the competent ecclesiastical authority.",
+      "pt": "A consagração de viúvas é uma forma de dedicação a Deus de raízes antigas, reconhecida expressamente por São João Paulo II em Vita consecrata, 7, junto com a consagração de viúvos. Por meio de um voto de castidade perpétua, essas pessoas dedicam seu estado de vida à oração e ao serviço da Igreja. É distinta da ordem das virgens do cânon 604; o Código latino de 1983 não estabelece um regime geral específico para viúvas consagradas. A forma concreta de reconhecimento e os compromissos são discernidos com a autoridade eclesiástica competente."
     },
     "group": "consecrated",
     "after": "office_ermiteno",
     "sources": [
-      "Código de Derecho Canónico, c. 604",
-      "Ordo consecrationis virginum (31-V-1970)",
-      "Pontificale Romanum, Benedictio viduarum"
+      "Juan Pablo II, exhortación apostólica Vita consecrata (25-III-1996), n. 7",
+      "Código de Derecho Canónico, c. 604"
     ]
   },
   {
@@ -636,15 +636,15 @@
       "pt": "Ministro extraordinário da comunhão"
     },
     "description": {
-      "es": "Es el acólito u otro fiel designado que, donde lo aconseja la necesidad de la Iglesia y no hay ministros ordinarios, puede ejercer el ministerio de la palabra, presidir las oraciones litúrgicas, administrar el bautismo y dar la sagrada Comunión. El Código de Derecho Canónico (cc. 230 §3 y 910 §2) distingue los ministros ordinarios de la sagrada comunión, que son el obispo, el presbítero y el diácono, del ministro extraordinario, que es el acólito o también otro fiel designado. El motu proprio Spiritus Domini (10 de enero de 2021) recordó que esos ministerios laicales pueden confiarse a todos los fieles, hombres y mujeres.",
-      "en": "He is the acolyte or other designated faithful who, where the need of the Church advises it and there are no ordinary ministers, may exercise the ministry of the word, preside over liturgical prayers, administer baptism, and give holy Communion. The Code of Canon Law (cc. 230 §3 and 910 §2) distinguishes the ordinary ministers of holy Communion, who are the bishop, the presbyter, and the deacon, from the extraordinary minister, who is the acolyte or also another designated faithful. The motu proprio Spiritus Domini (10 January 2021) recalled that these lay ministries may be entrusted to all the faithful, men and women.",
-      "pt": "É o acólito ou outro fiel designado que, onde o aconselha a necessidade da Igreja e não há ministros ordinários, pode exercer o ministério da palavra, presidir as orações litúrgicas, administrar o batismo e dar a sagrada Comunhão. O Código de Direito Canônico (cc. 230 §3 e 910 §2) distingue os ministros ordinários da sagrada comunhão, que são o bispo, o presbítero e o diácono, do ministro extraordinário, que é o acólito ou também outro fiel designado. O motu proprio Spiritus Domini (10 de janeiro de 2021) recordou que esses ministérios laicais podem confiar-se a todos os fiéis, homens e mulheres."
+      "es": "El ministro extraordinario de la sagrada Comunión es un acólito instituido u otro fiel debidamente designado, hombre o mujer. Los ministros ordinarios son el obispo, el presbítero y el diácono. El extraordinario distribuye la Comunión cuando faltan ministros ordinarios, estos están realmente impedidos o la cantidad de comulgantes prolongaría excesivamente la celebración. Esta designación no confiere por sí misma otras funciones de suplencia, ni permite consagrar la Eucaristía o delegar a otra persona. Debe actuar según las normas de la Iglesia y del obispo diocesano.",
+      "en": "An extraordinary minister of Holy Communion is an instituted acolyte or another duly designated member of the faithful, male or female. Ordinary ministers are bishops, priests and deacons. An extraordinary minister distributes Communion when ordinary ministers are lacking, genuinely impeded or the number of communicants would unduly prolong the celebration. This designation does not itself confer other substitute functions, nor allow the minister to consecrate the Eucharist or delegate another person. The minister follows the norms of the Church and the diocesan bishop.",
+      "pt": "O ministro extraordinário da sagrada Comunhão é um acólito instituído ou outro fiel devidamente designado, homem ou mulher. Os ministros ordinários são o bispo, o presbítero e o diácono. O extraordinário distribui a Comunhão quando faltam ministros ordinários, estes estão realmente impedidos ou o número de comungantes prolongaria excessivamente a celebração. Essa designação não confere por si só outras funções de suplência, nem permite consagrar a Eucaristia ou delegar outra pessoa. Deve atuar conforme as normas da Igreja e do bispo diocesano."
     },
     "group": "altar",
     "after": "office_acolito",
     "sources": [
-      "Código de Derecho Canónico, cc. 230 §3 y 910 §2",
-      "Motu proprio Spiritus Domini (Francisco, 10-I-2021)"
+      "Código de Derecho Canónico, cc. 230 §3, 900 §1 y 910",
+      "Redemptionis Sacramentum (25-III-2004), nn. 154-160"
     ]
   }
 ]

@@ -51,9 +51,9 @@ object ReligiousOrdersData {
         foundationYear = "1928",
         founder = LocalizedText("San Josemaría Escrivá", "St. Josemaría Escrivá", "São Josemaría Escrivá"),
         description = LocalizedText(
-            "Es una prelatura personal de la Iglesia Católica fundada por San Josemaría Escrivá en 1928 para promover la santidad en medio del trabajo y la vida ordinaria. Su mensaje es que toda actividad honesta puede ser camino de santidad y de servicio a los demás. Se distinguen por la santificación del trabajo, la vida interior, la libertad y la responsabilidad personal. Hoy sus fieles laicos y sacerdotes impulsan formación cristiana, universidades, escuelas, obras sociales y apostolado en la vida profesional.",
-            "It is a personal prelature of the Catholic Church founded by Saint Josemaría Escrivá in 1928 to promote holiness amid work and ordinary life. Its message is that all honest activity can be a path to holiness and service to others. It is marked by the sanctification of work, interior life, freedom and personal responsibility. Today its lay and priest members promote Christian formation, universities, schools, charitable works and apostolate in professional life.",
-            "É uma prelatura pessoal da Igreja Católica fundada por São Josemaría Escrivá em 1928 para promover a santidade no meio do trabalho e da vida ordinária. Sua mensagem é que toda atividade honesta pode ser caminho de santidade e serviço aos outros. Caracteriza-se pela santificação do trabalho, a vida interior, a liberdade e a responsabilidade pessoal. Hoje seus fiéis leigos e sacerdotes promovem formação cristã, universidades, escolas, obras sociais e apostolado na vida profissional."
+            "El Opus Dei, fundado en 1928 por san Josemaría Escrivá, fue erigido como prelatura personal de la Iglesia católica en 1982 para promover la santidad en el trabajo y en la vida ordinaria. Su mensaje es que toda actividad honesta puede ser camino de santidad y de servicio a los demás. Se caracteriza por la santificación del trabajo, la vida interior, la libertad y la responsabilidad personal. Hoy sus sacerdotes y los laicos que cooperan con la prelatura impulsan formación cristiana, universidades, escuelas, obras sociales y apostolado en la vida profesional.",
+            "Opus Dei, founded by Saint Josemaría Escrivá in 1928, was erected as a personal prelature of the Catholic Church in 1982 to promote holiness in work and ordinary life. Its message is that all honest activity can be a path to holiness and service to others. It is marked by the sanctification of work, interior life, freedom and personal responsibility. Today its priests and lay people who cooperate with the prelature promote Christian formation, universities, schools, charitable works and apostolate in professional life.",
+            "O Opus Dei, fundado em 1928 por São Josemaria Escrivá, foi erigido como prelazia pessoal da Igreja Católica em 1982 para promover a santidade no trabalho e na vida cotidiana. Sua mensagem é que toda atividade honesta pode ser caminho de santidade e serviço aos outros. Caracteriza-se pela santificação do trabalho, pela vida interior, pela liberdade e pela responsabilidade pessoal. Hoje seus sacerdotes e os leigos que cooperam com a prelazia promovem formação cristã, universidades, escolas, obras sociais e apostolado na vida profissional."
         ),
         charism = LocalizedText(
             "Santidad en el trabajo y en la vida ordinaria.",
@@ -98,7 +98,7 @@ object ReligiousOrdersData {
     ReligiousOrder(
         id = "carmelitas-oc",
         name = LocalizedText("Orden de Nuestra Señora del Monte Carmelo", "Order of Our Lady of Mount Carmel", "Ordem de Nossa Senhora do Carmo"),
-        abbreviation = "OC",
+        abbreviation = "O.Carm.",
         foundationYear = "1247",
         founder = LocalizedText("Ermitaños del Monte Carmelo, formalizados bajo San Alberto de Jerusalén", "Hermits of Mount Carmel, formalised under St. Albert of Jerusalem", "Eremitas do Monte Carmelo, formalizados sob Santo Alberto de Jerusalém"),
         description = LocalizedText(
