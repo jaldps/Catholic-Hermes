@@ -107,17 +107,17 @@ class ReadingPlansUiTest {
         compose.onNodeWithTag("plan_card_catechism_year").performClick()
         waitFor("plan_reading_0")
         compose.onNodeWithText("Párrafos 1–8", useUnmergedTree = true).assertExists()
-        compose.onNodeWithTag("plan_detail_screen").performScrollToNode(hasTestTag("plan_day_picker"))
-        compose.onNodeWithTag("plan_day_picker").performScrollToNode(hasTestTag("plan_day_3"))
+        compose.onNodeWithTag("plan_detail_screen").performScrollToKey("day_picker")
+        compose.onNodeWithTag("plan_day_picker").performScrollToKey(3)
         compose.onNodeWithTag("plan_day_3").performClick()
         compose.onNodeWithText("Día 3", useUnmergedTree = true).assertExists()
-        compose.onNodeWithTag("plan_detail_screen").performScrollToNode(hasTestTag("plan_reading_0"))
+        compose.onNodeWithTag("plan_detail_screen").performScrollToKey("readings")
         compose.onNodeWithTag("plan_reading_0").performClick()
         compose.waitUntil(15_000) { compose.onAllNodesWithTag("catechism_viewer_offline", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("catechism_viewer_title", useUnmergedTree = true).assertTextEquals("Párrafo 17")
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         waitFor("plan_detail_screen")
-        compose.onNodeWithTag("plan_detail_screen").performScrollToNode(hasTestTag("plan_mark_done"))
+        compose.onNodeWithTag("plan_detail_screen").performScrollToKey("mark")
         compose.onNodeWithTag("plan_mark_done").performClick()
         compose.waitUntil(10_000) { progress("catechism_year")?.done == setOf(3) }
     }
@@ -130,16 +130,18 @@ class ReadingPlansUiTest {
         compose.onNodeWithText("Párrafos 1–8", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("Prólogo", useUnmergedTree = true).assertExists()
         // Day 153 (§§ 1217–1224) lies inside the article on Baptism.
-        compose.onNodeWithTag("plan_day_picker").performScrollToNode(hasTestTag("plan_day_153"))
+        compose.onNodeWithTag("plan_detail_screen").performScrollToKey("day_picker")
+        compose.onNodeWithTag("plan_day_picker").performScrollToKey(153)
         compose.onNodeWithTag("plan_day_153").performClick()
         compose.onNodeWithText("Párrafos 1217–1224", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("El sacramento del Bautismo", useUnmergedTree = true).assertExists()
         // Day 161 (§§ 1281–1288) crosses from Baptism into Confirmation: both are named, joined with a dot.
-        compose.onNodeWithTag("plan_day_picker").performScrollToNode(hasTestTag("plan_day_161"))
+        compose.onNodeWithTag("plan_detail_screen").performScrollToKey("day_picker")
+        compose.onNodeWithTag("plan_day_picker").performScrollToKey(161)
         compose.onNodeWithTag("plan_day_161").performClick()
         compose.onNodeWithText("El sacramento del Bautismo · El sacramento de la Confirmación", useUnmergedTree = true).assertExists()
         // The reading still opens the Catechism at its first paragraph.
-        compose.onNodeWithTag("plan_detail_screen").performScrollToNode(hasTestTag("plan_reading_0"))
+        compose.onNodeWithTag("plan_detail_screen").performScrollToKey("readings")
         compose.onNodeWithTag("plan_reading_0").performClick()
         compose.waitUntil(15_000) { compose.onAllNodesWithTag("catechism_viewer_offline", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("catechism_viewer_title", useUnmergedTree = true).assertTextEquals("Párrafo 1281")

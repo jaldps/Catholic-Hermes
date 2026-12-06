@@ -119,10 +119,10 @@ class RetainedNavigationTest {
         val key = "ccc_${ref.startParagraph}_${ref.endParagraph ?: ""}"
         compose.onNodeWithTag("qa_search_input").performScrollTo().performTextInput(question.question.get(language))
         compose.onNodeWithTag("catholic_question_${question.number}").performScrollTo().performClick()
-        compose.onNodeWithTag("doctrine_entry_page").performScrollToNode(hasTestTag("foundation_ref_picker"))
+        compose.onNodeWithTag("doctrine_entry_page").performScrollToKey("foundation")
         compose.onNodeWithTag("foundation_ref_picker").performClick()
         compose.onNodeWithTag("foundation_ref_$key", useUnmergedTree = true).performClick()
-        compose.onNodeWithTag("doctrine_entry_page").performScrollToNode(hasTestTag("foundation_ref_open_$key"))
+        compose.onNodeWithTag("doctrine_entry_page").performScrollToKey("foundation")
         compose.onNodeWithTag("foundation_ref_text_$key", useUnmergedTree = true).assertDoesNotExist()
         compose.revealAboveDock("foundation_ref_open_$key").performClick()
         awaitOffline(ref.startParagraph)
@@ -139,7 +139,7 @@ class RetainedNavigationTest {
         }
         val row = "open_bookmark_${reference.key}"
         compose.waitUntil(10_000) { compose.onAllNodesWithTag(row).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag("reading_bookmarks_screen").performScrollToNode(hasTestTag(row))
+        compose.onNodeWithTag("reading_bookmarks_screen").performScrollToKey(reference.key)
         compose.revealAboveDock(row).performClick()
         awaitOffline(1324)
         compose.waitUntil(10_000) {

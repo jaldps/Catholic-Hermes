@@ -4,6 +4,14 @@ Rama de entrega: `ext/fix-5-catecismo`, fork de Jose. Base: `origin/CatholicGPT`
 
 **Estado: entrega parcial, no apta todavía para publicación.**
 
+## Revisión 2 · validación local
+
+- Recompilación de `7067df23`: `assembleDebug` y los cuatro tests dirigidos, `BUILD SUCCESSFUL` (4m 6s). XML: `CatechismCoverageTest` 4/4, `CatechismReaderLogicTest` 6/6, `CatechismStructureCatalogTest` 10/10, `GlobalSearchIndexTest` 10/10. Total 30/30, sin errores ni omisiones.
+- APK debug regenerado: 157.358.894 bytes, SHA-256 `1E300D43D1F6610FEBB8DF65640699284DC12EAE798DFF6537AA418049A25A2A`. 909 entradas DEX/assets de texto examinadas: cero coincidencias para los nueve prefijos requeridos y para la clase retirada. No sustituye la revisión de las citas residuales.
+- Reparación del arnés: saltos a las claves de las listas lazy en lugar de desplazamientos por búsqueda que bloqueaban la espera de Compose/Robolectric en Windows. La hoja «Ir al número» se captura desde su ventana modal sobre la actividad, no desde la actividad sola. Sin cambios en producción.
+- Evidencia en `FIX-5-shots/`: índice, hoja numérica, visor sin conexión, referencia de pregunta y día del plan, ambos temas, ES/EN/PT (30 PNG generados con los tres ensayos satisfactorios). La revisión visual de muestras confirma la hoja real, atribución, acción de reintento, referencias y rango del plan. El selector compacto de referencia muestra parte del título largo; la tarjeta inmediatamente inferior lo muestra entero. El botón flotante de retroceso puede solaparse con el encabezado de una sección al desplazar la pregunta (remitir al crítico).
+- ES al 130 %: 10 PNG adicionales, 40 capturas en total. Los cuatro primeros estados por tema se generaron antes de una aserción de margen del arnés en la tarjeta de plan; las dos capturas del plan se generaron después de corregir esa aserción usando la acción semántica de la tarjeta. Las muestras del visor, hoja y plan al 130 % muestran los controles y textos principales completos. No se declara verde la ejecución conjunta: se bloqueó posteriormente en `ReadingPlansUiTest.catechismDaysNameTheDivisionOfTheBookTheyBelongTo` (línea 136, espera de inactividad de Robolectric después del cambio de día). Se terminó exclusivamente nuestro proceso Gradle, sin afectar otras ramas. Las pruebas dirigidas de retorno, marcado y referencias quedan sin resultado final; el crítico y el coordinador deben verificarlas. No se hizo suite completa ni prueba de teléfono.
+
 ## Cambios
 
 - Retirados los 30 `CatechismFullData*.kt` y los datos/modelos del lector y Compendio locales (4.231.532 bytes en total). Se mantiene `structure.json` y `source-pages.json`, sin modificar sus datos, con índice ES/EN/PT y los 2865 números.
@@ -27,7 +35,7 @@ Retirados con el lector local: `catechism_reader_title`, `catechism_reader_scrol
 - Comparación offline de catálogo con procedencia mediante PowerShell: ES 107, EN 368, PT 27 páginas; 2865 números por idioma, sin huecos ni mapeos discrepantes. ES §512 → `https://www.vatican.va/archive/catechism_sp/p122a3p3_sp.html`. No quedan fuentes `CatechismFullData*.kt`.
 - Primer APK debug: búsqueda de nueve prefijos de 100 caracteres (o longitud disponible) de §§1, 1234 y 2865, ES/EN/PT, extraídos del commit base y contrastados con los DEX y assets de texto: cero coincidencias. El muestreo no es una certificación de ausencia de toda cita residual.
 - Tests adaptados a la navegación y catálogo. `compileDebugUnitTestKotlin` completó durante el primer intento dirigido. La ejecución quedó bloqueada en Robolectric/Compose, esperando inactividad durante el desplazamiento a planes (`ReadingPlansUiTest.launch`); se terminó únicamente el proceso propio. Sin XML de resultados ni capturas nuevos. Se simplificó la entrada del test a `AppDestination.PLANS` para evitar ese desplazamiento. Los últimos ajustes de tags y tests necesitan recompilación y ejecución.
-- Arnés pendiente: `:app:testDebugUnitTest --tests 'com.example.screenshots.CatechismScreenshotTest' -Pshots.lang=es` (repetir `en`, `pt`, y `es -Pshots.scale=1.3`). Los cinco estados en ambos temas quedan definidos en el test, pero no se han producido ni inspeccionado imágenes nuevas. No se ejecutó la suite completa.
+- Arnés original pendiente en la primera entrega; sustituido por la evidencia de la revisión 2, arriba. Los cuatro casos de navegación dirigidos todavía requieren un resultado completo.
 - El verificador Python no se ejecutó por no disponer de Python en el equipo Windows; se comprobó el mapeo equivalente con PowerShell.
 
 ## Incidencia bloqueante para publicación
