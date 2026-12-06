@@ -12,7 +12,7 @@ import json, re, sys, pathlib
 
 LANGS = ("es", "en", "pt")
 REGIONS = {"Americas", "Europe", "Asia_Africa", "Universal"}
-BANNED = [r"https?://", r"\bTODO\b", r"lorem", r"nunca falla", r"never fails", r"nunca falha",
+BANNED = [r"https?://", r"(?-i:\bTODO\b)", r"lorem", r"nunca falla", r"never fails", r"nunca falha",
           r"incontables milagros", r"countless miracles", r"incont[aá]veis milagres", r"publ[ií]cala", r"garantizad"]
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 errors, warns = [], []

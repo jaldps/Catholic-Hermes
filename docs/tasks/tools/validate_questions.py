@@ -13,7 +13,7 @@ FIELDS = {"explanation": (90, 160), "scripture": (50, 110), "tradition": (40, 10
           "objection": (60, 120), "analogy": (25, 70), "synthesis": (20, 50)}
 KEYS = ["number"] + list(FIELDS) + ["sources"]
 CCC = {"es": r"\bCIC\s?\d", "en": r"\bCCC\s?\d", "pt": r"\bCIC\s?\d"}
-BANNED = [r"https?://", r"\bcomo modelo de lenguaje\b", r"\bas an AI\b", r"\bTODO\b", r"\blorem\b"]
+BANNED = [r"https?://", r"\bcomo modelo de lenguaje\b", r"\bas an AI\b", r"(?-i:\bTODO\b)", r"\blorem\b"]
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 errors, warns = [], []
 

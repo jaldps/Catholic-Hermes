@@ -10,7 +10,7 @@ import json, re, sys, pathlib
 LANGS = ("es", "en", "pt")
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 LEVELS = {"FOUNDATION", "INTERMEDIATE"}
-BANNED = [r"\bTODO\b", r"lorem", r"as an AI", r"modelo de lenguaje", r"imprimatur", r"aprobad[oa] por (el Vaticano|la Iglesia)"]
+BANNED = [r"(?-i:\bTODO\b)", r"lorem", r"as an AI", r"modelo de lenguaje", r"imprimatur", r"aprobad[oa] por (el Vaticano|la Iglesia)"]
 errors, warns = [], []
 
 def words(s): return len(re.findall(r"\w+", s))
