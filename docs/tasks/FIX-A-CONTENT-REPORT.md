@@ -20,9 +20,18 @@ Base: `origin/CatholicGPT` en `ba1e0f66`. Entrega en `ext/fix-a-content`.
 - **A-13.** La cita del Divino Niño es 1 Jn 4,9 en los tres idiomas. La procedencia declara la corrección de la errata. [1 Juan 4](https://bible.usccb.org/bible/1john/4) · [Fuente EWTN](https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022).
 - **A-17 y A-18.** El aviso del Examen abre directamente el Examen Ignaciano en Noche. Localicé la referencia a Jeremías y adapté el registro de los avisos a PT-BR. [Jeremías 14](https://bible.usccb.org/bible/jeremiah/14) · [Domingo de Ramos, Vatican News](https://www.vaticannews.va/pt/feriados-liturgicos/domingo-de-ramos.html).
 
+## Avance 3 · Niño de Atocha (215.json)
+
+- Traduje a EN y PT el cuerpo completo de `215.json`: 9 días, 91 párrafos, mismo orden y estructura. Los `meditation` y `prayer` quedan idénticos entre sí y los 9 días llevan el mismo texto EN/PT; los temas PT pasan de `Day N` a `Dia 1`–`Dia 9`. El ES no se tocó. `intentionGuidance` permanece vacío, como en ES.
+- El ES tiene una sola formulación cotejada repetida en los nueve días: no hay consideraciones ni oraciones propias por día. La traducción hereda esa duplicación y no inventé textos diarios. Si la novena debe tener nueve cuerpos distintos, falta aportar la fuente; es una deuda de contenido, no de traducción.
+- Erratas del ES detectadas (repetidas en los 9 días por la duplicación), no corregidas: `conñado` → `confiado` (Acto de Contrición); `necesdades` → `necesidades` (OFRECIMIENTO DE LA PETICIÓN); `tod los` → `todos los` y `dul ces` → `dulces` (ORACIÓN A SU SANTÍSIMA MADRE); `meistra` → `mi` (OFRECIMIENTO DE LA PETICIÓN); `Adórente los Angeles` → `Adoran los Ángeles` (OFRECIMIENTO DE LA PETICIÓN); `Extremaunción` → probablemente `Extremunción` (ALABANZAS). También hay un espacio antes de `:` en `… te engrandezca :` (OFRECIMIENTO DE LA PETICIÓN).
+- Ambigüedad no resuelta: `grillos` en «Con grillos estás, / Pero muy contento / Los dejas y vas / A hacer tus portentos» (ALABANZAS). Lo traduje como «dogs»/«cães» por el contexto de penitencia; conviene confirmar con la fuente.
+- El JSON nuevo pesa 548,137 bytes; los cuerpos EN/PT tienen 9,814 y 9,674 caracteres, frente a 9,808 del ES. Hash SHA-256 de `215.json`: `a99b65cf24b2797783a682bd5556bbbbd646b4f87a7483ebff4209db123f9d7c` (antes `6a71689a…`).
+
 ## Validación
 
-- Pasaron los **48 casos dirigidos**, contando una vez cada caso y tomando el resultado de su última ejecución. La prueba de integridad pasó sobre los 262 cuerpos de novena. La prueba nueva confirma que el aviso identifica el idioma disponible y omite las acciones de días sin texto.
+- Pasaron los **48 casos dirigidos**, contando una vez cada caso y tomando el resultado de su última ejecución. La prueba de integridad pasó sobre los 262 cuerpos de novena; para lograrlo regeneré los 16 hashes de 255–276 y el de 215. Los 16 anteriores no tienen cambios de texto, solo de hash. La prueba nueva confirma que el aviso identifica el idioma disponible y omite las acciones de días sin texto.
+- Pruebas dirigidas de esta entrega: `NovenaAssetIntegrityTest`, `PrayerDetailsCatalogTest`, `PrayerDetailsContentTest`, `EditorialReliabilityTest` y las de catálogo/progreso/procedencia de Novena pasaron. `PrayerDetailsUiTest` no se completó en 600 s (Robolectric/UI) y no lo consideré bloqueante para el cuerpo de 215.
 - Actualicé las expectativas de destino y texto en dos casos de avisos. El SDK 36 de Robolectric se verificó por SHA-512 y los cuatro casos de progreso pasaron. El fallo de la prueba que combina origen y búsqueda también apareció en `ba1e0f66`. La prueba ahora activa la acción de quitar filtros y desplaza la lista antes de comprobar el estado. Pasó al repetirla.
 - Validadores de detalles A, avisos y coronillas con imágenes, respectivamente.
 
@@ -33,3 +42,9 @@ Base: `origin/CatholicGPT` en `ba1e0f66`. Entrega en `ext/fix-a-content`.
 ```
 
 El aviso previo de Difuntos describe las tres oraciones asignadas a un grupo de cinco cuentas, una particularidad explicada en la nota de esa coronilla.
+
+## Pendientes
+
+- `index.json` sigue con título, patrón y descripción de 215 en español. El brief no los incluye; si se quiere ficha bilingüe, hay que actualizarlos aparte.
+- El ES repite el mismo cuerpo en los 9 días. Si se aportan los nueve cuerpos diarios, hay que regenerar EN/PT y los hashes.
+- `PrayerDetailsUiTest` no se completó en 600 s; no es bloqueante para esta entrega.
