@@ -30,7 +30,7 @@ data class ComplineOffice(
     val psalmReference: String,
     val psalmAntiphon: LocalizedText,
     val psalmText: LocalizedText,
-    val readingReference: String,
+    val readingReference: LocalizedText,
     val readingText: LocalizedText,
     val responsoryLatin: String,
     val responsoryTranslation: LocalizedText,

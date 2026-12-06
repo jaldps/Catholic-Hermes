@@ -1255,6 +1255,9 @@ fun MainApp(
             id == "morning_prayer" -> openMorningPrayers()
             id == "coronilla" -> openRosary(1)
             id == "night_prayer" -> openNightPrayers(2)
+            id.startsWith(com.example.data.notices.NoticeScheduler.openId(
+                com.example.data.notices.NoticeType.EXAMEN_NIGHT.id, ""
+            )) -> openNightPrayers(1)
             id == "daily_reading" -> { bibleInitialTab = 1; go(AppDestination.BIBLE) }
             temptationEntry != null -> {
                 enterMyPath(MyPathSection.TEMPTATIONS, backToHub = true, temptationEntry = temptationEntry)

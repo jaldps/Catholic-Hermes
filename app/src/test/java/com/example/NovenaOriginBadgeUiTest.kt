@@ -172,8 +172,12 @@ class NovenaOriginBadgeUiTest {
         // «Ver todas» in the empty state clears the origin too.
         pickOrigin("traditional")
         compose.waitUntil(20_000) { compose.onAllNodesWithTag("novena_clear_filters", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag("novena_clear_filters", useUnmergedTree = true).performClick()
+        compose.onNodeWithTag("novena_clear_filters", useUnmergedTree = true)
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        // Results restored above the empty-state button can move the filter row offscreen.
+        compose.onNodeWithTag("novena_index").performScrollToNode(hasTestTag("novena_filter_chips"))
         compose.waitUntil(20_000) { compose.onAllNodesWithText("Origen: Todas").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("novena_index").performScrollToNode(hasTestTag("novena_search_input"))
         assertTrue(compose.onAllNodesWithTag("novena_search_input", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
     }
 

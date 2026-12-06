@@ -531,7 +531,7 @@ private fun ComplineView(
             OfficePart(
                 number = 5,
                 caption = currentLanguage.pick("Lectura breve y responsorio", "Short reading and responsory", "Leitura breve e responsório"),
-                reference = compline.readingReference,
+                reference = compline.readingReference.get(currentLanguage),
                 latinText = compline.responsoryLatin,
                 latinShown = 5 in latinParts,
                 onToggleLatin = { toggleLatin(5) },

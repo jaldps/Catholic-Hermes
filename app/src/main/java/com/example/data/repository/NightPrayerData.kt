@@ -48,7 +48,7 @@ object NightPrayerData {
             "He who dwells in the shelter of the Most High will abide in the shadow of the Almighty. I will say to the Lord, 'My refuge and my fortress, my God, in whom I trust.' For He will deliver you from the snare of the fowler and from the deadly pestilence. He will cover you with His pinions, and under His wings you will find refuge; His faithfulness is a shield and buckler. You will not fear the terror of the night, nor the arrow that flies by day, nor the pestilence that stalks in darkness, nor the destruction that wastes at noonday.",
             "Tu que habitas sob o amparo do Altíssimo e descansas à sombra do Onipotente, dize ao Senhor: 'Meu refúgio e minha fortaleza, meu Deus, em quem confio.' Porque Ele te livrará do laço do caçador e da peste perniciosa. Ele te cobrirá com as Suas penas, e sob as Suas asas encontrarás refúgio."
         ),
-        readingReference = "Jeremías 14, 9",
+        readingReference = LocalizedText("Jer 14,9", "Jeremiah 14:9", "Jr 14,9"),
         readingText = LocalizedText(
             "«Tú, Señor, estás en medio de nosotros, y tu santo Nombre ha sido invocado sobre nosotros; ¡no nos desampares, Señor, Dios nuestro!»",
             "“You are in our midst, O Lord, your name we bear: do not forsake us, O Lord, our God!”",
