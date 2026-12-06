@@ -466,7 +466,7 @@ fun HabitsAndVirtuesScreen(
                 temptationStore.recordVictory(recordedDate)
                 ttsManager.stop()
                 sheet = null
-                toast = lang.pick3("Victoria registrada. Gracias a Dios.", "Victory recorded. Thanks be to God.", "Vitória registada. Graças a Deus.")
+                toast = lang.pick3("Victoria registrada. Gracias a Dios.", "Victory recorded. Thanks be to God.", "Vitória registrada. Graças a Deus.")
             } finally {
                 recording = false
             }
@@ -1558,7 +1558,7 @@ private fun VictorySheet(
             )
             Spacer(Modifier.height(20.dp))
             AppPrimaryCapsule(
-                label = lang.pick3("Registrar victoria", "Record victory", "Registar vitória"),
+                label = lang.pick3("Registrar victoria", "Record victory", "Registrar vitória"),
                 onClick = { onRecord(choice, note) },
                 tag = "confirm_victory_button"
             )
@@ -1694,7 +1694,7 @@ private fun RootSheet(
             )
             Spacer(Modifier.height(18.dp))
             AppPrimaryCapsule(
-                label = lang.pick3("Registrar victoria", "Record victory", "Registar vitória"),
+                label = lang.pick3("Registrar victoria", "Record victory", "Registrar vitória"),
                 onClick = { onRecord(note) },
                 tag = "confirm_victory_button"
             )

@@ -297,23 +297,24 @@ class WidgetShotTest {
     @Test fun temptations() {
         for (night in listOf(false, true)) for (language in AppLanguage.entries) {
             val context = context(night)
-            val sample = TemptationsWidget.views(context, 3, 1, language).apply(context, FrameLayout(context))
+            val sample = TemptationsWidget.views(context, 3, language).apply(context, FrameLayout(context))
             savePickerPreview(context, sample, 320, 160, if (night) "temptations_night" else "temptations", language)
 
             val largeText = context.createConfigurationContext(Configuration(context.resources.configuration).apply {
                 fontScale = 1.3f
             })
-            val compact = TemptationsWidget.views(largeText, 12, 0, language).apply(largeText, FrameLayout(largeText))
-            val bitmap = board(largeText, night, 268, listOf(listOf(compact to (228 to 128))))
+            val compact = TemptationsWidget.views(largeText, 12, language, compact = true).apply(largeText, FrameLayout(largeText))
+            val bitmap = board(largeText, night, 268, listOf(listOf(compact to (228 to 110))))
             val target = 48 * largeText.resources.displayMetrics.density
-            for (id in listOf(R.id.widget_temptation_overview, R.id.widget_victory_action, R.id.widget_fall_action)) {
+            assertEquals(0, context.resources.getIdentifier("widget_falls_count", "id", context.packageName))
+            for (id in listOf(R.id.widget_temptation_overview, R.id.widget_victory_action)) {
                 assertTrue("Action must be at least 48 dp tall", compact.findViewById<View>(id).height >= target)
             }
-            for (id in listOf(R.id.widget_temptation_title, R.id.widget_victories_count, R.id.widget_falls_count,
-                R.id.widget_victories_label, R.id.widget_falls_label)) {
+            for (id in listOf(R.id.widget_temptation_title, R.id.widget_victories_count, R.id.widget_victories_label)) {
                 val label = compact.findViewById<TextView>(id)
                 assertTrue("${label.text} must fit vertically", label.height >= label.layout.height)
                 assertEquals("${label.text} must fit horizontally", 0, label.layout.getEllipsisCount(0))
+                assertTrue(label.layout.getLineWidth(0) <= label.width + 1f)
             }
             save(bitmap, "temptations_${if (night) "dark" else "light"}_minimum_130_${language.code}")
         }

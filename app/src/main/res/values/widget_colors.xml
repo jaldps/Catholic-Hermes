@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Translucent Catholic1 widgets with day/night contrast. -->
+<!-- Translucent Catholic1 widgets; gold accents, victory tile and action fill. -->
 <resources>
     <color name="widget_glass_top">#E6FFFCF5</color>
     <color name="widget_glass_bottom">#BFF8F0E4</color>
@@ -9,7 +9,6 @@
     <color name="widget_hairline">#402D4054</color>
     <color name="widget_accent">#FFDCA83C</color>
     <color name="widget_victory_tile">#FFF6EBD1</color>
-    <color name="widget_fall_tile">#FFF0F0EF</color>
     <color name="widget_action_ink">#FF0C2848</color>
     <!-- §5.9: the ring's track is text.secondary at 22 %, visible at 0. -->
     <color name="widget_ring_track">#385B6475</color>

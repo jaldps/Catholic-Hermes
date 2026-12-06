@@ -52,6 +52,10 @@ class TemptationStore(
     val fellCounts: Flow<Map<String, Int>> = preferences
         .map { prefs -> extractCounts(prefs, FALL_PREFIX) }
 
+    /** Only the public-to-widget victory count is selected; the fall counter stays in the app. */
+    internal suspend fun victoriesFor(date: LocalDate): Int =
+        preferences.first()[keyFor(dateKey(date))] ?: 0
+
     /** Retrieves both counters from one snapshot, without loading any notes or records from Room. */
     internal suspend fun totalsFor(date: LocalDate): Pair<Int, Int> {
         val key = dateKey(date)
