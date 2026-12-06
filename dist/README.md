@@ -2,6 +2,20 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.6.0
+
+[Descargar Catholic1 2.6.0](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.6.0/Catholic1-2.6.0.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **Santos del mundo.** En Santos puedes cambiar entre «Calendario general» y «Santos del mundo», y filtrar por región (Américas, Brasil, Europa, África, Asia, Oceanía). Cada ficha dice dónde y cuándo se celebra el santo, enlaza su canonización e incluye sus fuentes. En Inicio, «Más para hoy» muestra «También hoy» y la búsqueda global también los encuentra.
+- **Visor del Catecismo:** mejor interlineado, compatible con WebView antiguos y con más margen antes de recurrir a la página sin estilo. Si el estilo tarda demasiado, queda anotado en el registro de errores.
+- **Fuentes de oraciones:** corregidas las de la Salve y el Regina Caeli en español, y la del Credo en portugués, ahora con el texto del Compendio. El Credo en español y en portugués lleva la nota de la Libreria Editrice Vaticana.
+- **Retoques:**
+  - «Santa» y «Beata» en el santo del día;
+  - el subtítulo de «Tu perfil»;
+  - Confesión con notas pero sin preguntas marcadas;
+  - los enlaces anuncian que se abren en el navegador.
+- SHA-256 `979982caa91f9ed54be3d9f1866bec29bd29e76de6e876326d25a21621a91c35`, 156002435 bytes. Todavía no se ha probado en un teléfono físico.
+
 ## Catholic1 2.5.22
 
 [Descargar Catholic1 2.5.22](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.5.22/Catholic1-2.5.22.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
