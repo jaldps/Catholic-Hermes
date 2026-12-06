@@ -55,9 +55,9 @@ internal fun MercyPracticeGuide(language: AppLanguage, practice: MercyPractice, 
     Column(modifier.fillMaxWidth().testTag("mercy_how_to_${practice.name.lowercase()}"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (practice == MercyPractice.NOVENA) {
             Text(tr(
-                "Empieza el Viernes Santo y reza nueve días, hasta el sábado anterior al Domingo de la Divina Misericordia. Cada día ofrece la intención y reza la novena. Puedes añadir la Coronilla ($diary 1209–1229).",
-                "Start on Good Friday and pray for nine days, through the Saturday before Divine Mercy Sunday. Offer each day's intention and pray the novena. You can also pray the Chaplet ($diary 1209–1229).",
-                "Comece na Sexta-feira Santa e reze por nove dias, até o sábado anterior ao Domingo da Divina Misericórdia. Ofereça a intenção de cada dia e reze a novena. Você também pode rezar o Terço ($diary 1209–1229)."
+                "Empieza el Viernes Santo y reza nueve días, hasta el sábado anterior al Domingo de la Divina Misericordia. Cada día ofrece la intención y reza la novena ($diary 1209–1229). Puedes añadir la Coronilla.",
+                "Start on Good Friday and pray for nine days, through the Saturday before Divine Mercy Sunday. Offer each day's intention and pray the novena ($diary 1209–1229). You can also pray the Chaplet.",
+                "Comece na Sexta-feira Santa e reze por nove dias, até o sábado anterior ao Domingo da Divina Misericórdia. Ofereça a intenção de cada dia e reze a novena ($diary 1209–1229). Você também pode rezar o Terço."
             ), style = styles.body, color = palette.textPrimary)
             Text(tr("Intenciones de cada día", "Daily intentions", "Intenções de cada dia"),
                 style = styles.headline, color = palette.textPrimary, modifier = Modifier.semantics { heading() })

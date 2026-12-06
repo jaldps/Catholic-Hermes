@@ -37,3 +37,10 @@ Base `48515453` de `CatholicGPT`. Entrega en `ext/fix-remates-codex`.
 
 - Kotlin de producción y de tests compiló. Pasaron 54 pruebas dirigidas contando la repetición del caso corregido de copia de seguridad. Incluyen Confesión en horizontal a 891 × 411 dp, el estado vacío a 360 dp y 130 %, las radios de los viernes, la caída de la API de Misa y el recorrido de navegación Catholic1. La hoja de copia de seguridad usa `SecureWindow` y declara su propia política de ventana segura. La prueba comprobó `FLAG_SECURE` en el diálogo abierto.
 - La matriz del dock verificó 18 configuraciones. En todos los casos, las cinco etiquetas completas caben en una línea, usan el mismo tamaño y respetan el mínimo de 11 sp. La lámina muestra cinco vistas a 360 dp y 130 % en ES, EN y PT, dos de ellas con «Explorar» seleccionada. Las capturas y la verificación de interfaz se hicieron en el arnés de Android. [Lámina del dock](fix-remates-shots/dock-360.webp).
+
+## Revisión 2 · Contenido
+
+- «Salve» usa el título breve. La Salve y el Regina Caeli citan en español el apéndice A. El Credo sigue las fórmulas indicadas para español y portugués, con adaptación devocional declarada en portugués. [Compendio ES](https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html) · [Compendio PT](https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_po.html).
+- La hoja de información de Teresita ya muestra la nota del tríptico en español, inglés y portugués. Aguinaldos muestra «Navidad» en el patrono español y «Alegrias» en los nueve días en portugués.
+- La referencia al Diario §§1209–1229 acompaña la novena de intenciones. La promesa del §796 sigue identificada con la novena de coronillas. [Diario, §1209](https://www.faustyna.pl/zmbm/konkordancja-do-dzienniczka-sw-siostry-faustyny/?diary=1209).
+- Tras integrar CatholicGPT, se conservaron la restauración del día 8 de la novena 012 y sus enlaces de referencia. Se actualizaron las huellas de 012 y 222 por sus cambios editoriales. Los validadores de detalles de oraciones y de Teresita (incluida su imagen) dieron cero errores.
