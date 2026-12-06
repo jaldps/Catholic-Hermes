@@ -70,10 +70,15 @@
   "variables": [],
   "promise": null,
   "historicalNote": {
+    "label": {
+      "es": "Cómo sigue la app este formulario",
+      "en": "How the app follows this form",
+      "pt": "Como o app segue este formulário"
+    },
     "text": {
-      "es": "En el formulario del tríptico se intercala una de las 24 invocaciones con cada Gloria al Padre. La guía de la app ofrece los 24 Glorias y la súplica final. El español de la súplica conserva el voseo del original.",
-      "en": "The leaflet places one of its 24 invocations with each Glory Be. The app guides you through the 24 Glory Bes and the closing prayer.",
-      "pt": "O folheto intercala uma das 24 invocações com cada Glória ao Pai. O guia do app inclui os 24 Glórias e a súplica final."
+      "es": "En el formulario del tríptico se intercala una de las 24 invocaciones con cada Gloria al Padre. Esas 24 invocaciones forman parte del formulario y el lector no las reproduce: consúltalas en el tríptico. La guía de la app ofrece los 24 Glorias y la súplica final. El español de la súplica conserva el voseo del original.",
+      "en": "The leaflet places one of its 24 invocations with each Glory Be. Those 24 invocations are part of the form and the reader does not reproduce them: see the leaflet for them. The app guides you through the 24 Glory Bes and the closing prayer.",
+      "pt": "O folheto intercala uma das 24 invocações com cada Glória ao Pai. Essas 24 invocações fazem parte do formulário e o leitor não as reproduz: consulte-as no folheto. O guia do app inclui os 24 Glórias e a súplica final."
     },
     "source": "Fundación La Santa Faz · Novena de los 24 Glorias, p. 2"
   },

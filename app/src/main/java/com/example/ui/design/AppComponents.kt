@@ -34,7 +34,6 @@ import kotlinx.coroutines.flow.collect
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -198,7 +197,8 @@ fun AppTextButton(
         enabled = enabled,
         colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = ink),
         modifier = modifier.semantics {
-            if (externalDestinationDescription != null) stateDescription = externalDestinationDescription
+            // The destination is part of the control's name (it is not a state), so it is read with the label.
+            if (externalDestinationDescription != null) contentDescription = "$label. $externalDestinationDescription"
         }
     ) {
         androidx.compose.material3.Text(label)

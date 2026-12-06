@@ -102,9 +102,12 @@ fun ConfessionScreen(
         }
         if (emptyList) item("empty") {
             Box(Modifier.testTag("confession_private_list")) {
+                val hasNotes = draft.notes.isNotBlank()
                 AppBanner(
-                    tr("Tu lista está vacía", "Your list is empty", "Sua lista está vazia"),
-                    tr("Marca preguntas en Prepararme.", "Mark questions in Prepare.", "Marque perguntas em Preparar-me."),
+                    if (hasNotes) tr("Aún no hay preguntas marcadas", "No questions marked yet", "Ainda não há perguntas marcadas")
+                    else tr("Tu lista está vacía", "Your list is empty", "Sua lista está vazia"),
+                    if (hasNotes) tr("Tus notas siguen abajo. Marca preguntas en Prepararme.", "Your notes are below. Mark questions in Prepare.", "Suas notas estão abaixo. Marque perguntas em Preparar-me.")
+                    else tr("Marca preguntas en Prepararme.", "Mark questions in Prepare.", "Marque perguntas em Preparar-me."),
                     modifier = Modifier.testTag("confession_empty_list")
                 )
             }
