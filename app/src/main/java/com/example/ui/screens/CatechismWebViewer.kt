@@ -231,7 +231,7 @@ internal fun CatechismWebViewer(
                         else language.viewerText("No se pudo cargar la página oficial", "The official page could not be loaded", "Não foi possível carregar a página oficial"),
                         icon = if (failure == ViewerFailure.OFFLINE) Icons.Outlined.CloudOff else Icons.Outlined.ErrorOutline,
                         illustration = if (failure == ViewerFailure.OFFLINE) R.drawable.ill_error_offline else null,
-                        action = if (page == null) null else {
+                        action = if (page == null) null else ({
                             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 AppPrimaryCapsule(
                                     label = language.viewerText("Reintentar", "Retry", "Tentar novamente"),
@@ -251,7 +251,7 @@ internal fun CatechismWebViewer(
                                     tag = "catechism_viewer_error_browser"
                                 )
                             }
-                        }
+                        })
                     )
                 }
             } else {
