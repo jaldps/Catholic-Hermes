@@ -46,6 +46,7 @@ class TabletLayoutTest(private val identity: DesignLanguage) {
 
     @After fun close() {
         SaintsCatalog.override = null
+        com.example.ui.screens.saintsStartMonthForTests = null
         compose.runOnUiThread { compose.activity.setContent {} }
         compose.waitForIdle()
         runBlocking { com.example.data.persistence.PersonalDataCommands.awaitIdle() }
@@ -54,6 +55,7 @@ class TabletLayoutTest(private val identity: DesignLanguage) {
 
     private fun launch() {
         SaintsCatalog.override = saintsFixtureCatalog()
+        com.example.ui.screens.saintsStartMonthForTests = 0
         val context = ApplicationProvider.getApplicationContext<Application>()
         val repo = CatholicDataRepository(context).apply { setLanguage(AppLanguage.ES) }.also { repository = it }
         val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java).allowMainThreadQueries().build().also { database = it }

@@ -52,6 +52,16 @@ class HomeTextTest {
         assertEquals("San Juan", saintHeading("san Juan", AppLanguage.ES).title)
     }
 
+    @Test fun saintHeadingGivesWomenAFeminineHonorific() {
+        assertEquals("Santa Angela de Foligno", saintHeading("s. Angela de Foligno, religiosa franciscana", AppLanguage.ES).title)
+        assertEquals("Santa Ângela de Foligno", saintHeading("s. Ângela de Foligno, religiosa franciscana", AppLanguage.PT).title)
+        assertEquals("Santa Inés", saintHeading("s. Inés, virgen y mártir", AppLanguage.ES).title)
+        assertEquals("Beata Laura Vicuña", saintHeading("b. Laura Vicuña", AppLanguage.ES).title)
+        assertEquals("St. Angela of Foligno", saintHeading("s. Angela of Foligno, Franciscan religious", AppLanguage.EN).title)
+        assertEquals("San Buenaventura", saintHeading("s. Buenaventura, obispo y doctor", AppLanguage.ES).title)
+        assertEquals("San Andrés", saintHeading("s. Andrés, apóstol", AppLanguage.ES).title)
+    }
+
     @Test fun saintHeadingKeepsParentheticalsAndEmptyRoles() {
         val h = saintHeading("Santos Simón y Judas Tadeo (Apóstoles, mártires)", AppLanguage.ES)
         assertEquals("Santos Simón y Judas Tadeo (Apóstoles, mártires)", h.title)

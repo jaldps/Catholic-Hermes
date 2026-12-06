@@ -18,6 +18,15 @@ enum class AppLanguage(val code: String, val displayName: String, val flag: Stri
     internal fun catechismReference(text: String): String =
         text.replace(catechismReferencePattern, catechismAbbreviation)
 
+    /**
+     * Whether [label] ("CEC", "CCC", "CIC", "Catecismo", "§"…) names the Catechism for a reader of this language.
+     * "CIC" is the Catechism only in Portuguese; in Spanish and English it is the Code of Canon Law.
+     */
+    fun isCatechismLabel(label: String): Boolean = when (label.lowercase()) {
+        "cic" -> this == PT
+        else -> true
+    }
+
     companion object {
         private val catechismReferencePattern = Regex("\\bCEC\\b")
         fun fromCode(code: String): AppLanguage {

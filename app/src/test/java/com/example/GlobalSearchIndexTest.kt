@@ -60,6 +60,14 @@ class GlobalSearchIndexTest {
         find("confesion", SearchType.SECTION, "confession")
     }
 
+    @Test fun saintsOfTheWorldAreSaintsWithTheirCountry() {
+        val saints = build().search("Calungsod").group(SearchType.SAINT)
+        val pedro = saints?.results?.firstOrNull { it.id == "w_pedro_calungsod" }
+        assertNotNull("Pedro Calungsod should be found among the saints; got ${saints?.results?.map { it.id }}", pedro)
+        assertTrue(pedro!!.subtitle.orEmpty().startsWith("Filipinas"))
+        assertEquals(com.example.data.search.SearchTarget.Saint("w_pedro_calungsod"), pedro.target)
+    }
+
     @Test fun mariaMatchesMariaWithAccentsAndAnyCase() {
         val index = build()
         val plain = index.search("maria")
@@ -119,7 +127,12 @@ class GlobalSearchIndexTest {
         assertEquals(SearchTarget.Bible("luk", 1, 1), target("Luke 1:1-4", AppLanguage.EN))
         assertEquals(SearchTarget.Bible("gen", 1, null), target("gen 1"))
         assertEquals(SearchTarget.Bible("1co", 13, null), target("1 Cor 13"))
-        assertEquals(SearchTarget.Catechism(1030), target("CIC 1030"))
+        assertEquals(SearchTarget.Catechism(1030), target("CEC 1030"))
+        assertNull(target("CIC 1030")) // Spanish: Code of Canon Law, not the Catechism
+        assertNull(target("CIC 1030", AppLanguage.EN))
+        assertEquals(SearchTarget.Catechism(1030), target("CIC 1030", AppLanguage.PT))
+        assertEquals("CIC 1030", SearchSources.reference("cic 1030", AppLanguage.PT, "bundled-pt")!!.title)
+        assertEquals("CEC 1030", SearchSources.reference("CEC 1030", AppLanguage.ES, "bundled-es")!!.title)
         assertEquals(SearchTarget.Catechism(1030), target("ccc 1030", AppLanguage.EN))
         assertEquals(SearchTarget.Catechism(2865), target("2865"))
         assertNull(target("Sal 151"))

@@ -37,9 +37,8 @@ class SaintsLandscapeL5Test {
         assert(!exited)
     }
 
-    @Test
-    @Config(sdk = [34], qualifiers = "w411dp-h891dp")
-    fun filtersOpenInSheetAndBackReturnsToTheList() {
+    // Landscape phone: the month filter lives in the sheet, not inline above the list.
+    @Test fun filtersOpenInSheetAndBackReturnsToTheList() {
         compose.setContent {
             SanctaFidesTheme(designLanguage = "LUMEN", darkModeSetting = "LIGHT", reduceMotion = true) {
                 SaintsScreen(AppLanguage.ES)

@@ -54,8 +54,11 @@ data class ChapletStep(
     val rubric: LocalizedText? = null
 )
 
-/** `promise` / `historicalNote`: only ever shown in the information sheet, with the source. */
-data class ChapletNote(val text: LocalizedText, val source: String)
+/**
+ * `promise` / `historicalNote`: only ever shown in the information sheet, with the source.
+ * `label` (optional) replaces the sheet's default heading when the note is not history (e.g. how the reader follows the source).
+ */
+data class ChapletNote(val text: LocalizedText, val source: String, val label: LocalizedText? = null)
 
 data class ChapletSource(val title: String, val url: String)
 
@@ -189,7 +192,7 @@ class ChapletCatalog(private val ids: List<String> = ChapletIds, private val ope
                 rubric = if (m["rubric"] != null) m.lt("rubric") else null
             )
         }
-        fun note(key: String) = (d[key] as? Map<*, *>)?.let { ChapletNote(it.lt("text"), it.str("source").orEmpty()) }
+        fun note(key: String) = (d[key] as? Map<*, *>)?.let { ChapletNote(it.lt("text"), it.str("source").orEmpty(), if (it["label"] is Map<*, *>) it.lt("label") else null) }
         val image = d.str("image").orEmpty()
         return Chaplet(
             id = id, sourceId = d.str("sourceId").orEmpty(),

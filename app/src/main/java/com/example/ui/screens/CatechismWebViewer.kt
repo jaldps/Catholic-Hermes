@@ -375,7 +375,7 @@ internal fun CatechismWebViewer(
                                                 fallbackReload()
                                             } else reveal()
                                         }
-                                        reader.postDelayed(timeout, 1500L)
+                                        reader.postDelayed(timeout, 2500L)
                                         val script = if (withStyle) requireNotNull(styleAssets).script(
                                             language.code, cssHex(design.palette.canvas.toArgb()),
                                             cssHex(design.palette.textPrimary.toArgb()), cssHex((if (design.isDark) design.palette.accent else design.palette.textPrimary).toArgb()),

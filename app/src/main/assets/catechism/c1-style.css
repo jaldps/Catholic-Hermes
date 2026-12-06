@@ -8,35 +8,38 @@ body {
     margin: 12px auto !important;
     max-width: 68ch !important;
     font-family: "Noto Serif", Georgia, serif !important;
-    line-height: 1.6 !important;
+    line-height: normal !important;
 }
 body * {
     color: var(--c1-text) !important;
     font-family: "Noto Serif", Georgia, serif !important;
-    line-height: 1.6 !important;
 }
-:is(body table, body td, body tr) {
+body table, body td, body tr {
     background-color: var(--c1-canvas) !important;
     max-width: 100% !important;
 }
 body table {
     width: 100% !important;
-    margin-inline: auto !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
 }
 body td {
     width: auto !important;
+    line-height: normal !important;
 }
 body p {
     max-width: 68ch !important;
-    margin-block: 0.8em !important;
-    margin-inline: 0.5em !important;
+    line-height: 1.6 !important;
+    margin: 0.8em 0.5em !important;
 }
-:is(body a[href], body a[href] *) {
+body a[href], body a[href] * {
     color: var(--c1-link) !important;
     text-decoration: underline !important;
 }
 body img {
     max-width: 100% !important;
     height: auto !important;
-    margin-inline: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    vertical-align: bottom !important;
 }

@@ -20,7 +20,26 @@ internal fun saintHeading(raw: String, language: AppLanguage): SaintHeading {
     val head = if (cut >= 0) trimmed.substring(0, cut).trim() else trimmed
     val tail = if (cut >= 0) trimmed.substring(cut + 1).trim().trimEnd('.', ' ') else ""
     val role = tail.takeIf { it.isNotBlank() }?.let { it.replaceFirstChar(Char::titlecase) }
-    return SaintHeading(writeOutHonorific(head, language), role)
+    return SaintHeading(writeOutHonorific(head, language, feminine = looksFeminine(head, tail)), role)
+}
+
+/**
+ * The feed writes "s." for every saint, men and women alike ("s. Angela de
+ * Foligno, religiosa franciscana"), so «San» or «São» would be wrong for a woman.
+ * A feminine role word or a first name ending in -a marks a woman; a few men's
+ * names that end in -a are excluded.
+ */
+private val FeminineRoles = Regex(
+    """^(religiosa|virgen|virgem|viuda|viúva|abadesa|monja|reina|rainha|fundadora|doctora|doutora|madre|mãe|esposa|beata|santa|mártir (?:y|e) virgen)\b""",
+    RegexOption.IGNORE_CASE
+)
+private val MasculineNamesEndingInA = setOf("buenaventura", "boaventura", "bonaventura", "luca", "andrea", "mattia", "nicola", "elia", "jona", "barnaba", "josué")
+
+private fun looksFeminine(head: String, role: String): Boolean {
+    if (FeminineRoles.containsMatchIn(role.trim())) return true
+    val name = Honorific.matchEntire(head)?.groupValues?.get(3) ?: return false
+    val first = name.substringBefore(' ').lowercase().trimEnd(',', '.')
+    return first.length > 2 && first.endsWith('a') && first !in MasculineNamesEndingInA
 }
 
 /** Index of the first comma that is not inside parentheses, or -1. */
@@ -40,14 +59,20 @@ private val Honorific = Regex("""^(ss|sts|stas|stos|bb|sta|sto|bta|bto|bl|st|s|b
 private val SingleLetterNeedsDot = setOf("s", "b")
 
 /** "s. León" -> "San León", "sta. Isabel" -> "Santa Isabel"; full words are only capitalised. */
-internal fun writeOutHonorific(name: String, language: AppLanguage): String {
+internal fun writeOutHonorific(name: String, language: AppLanguage, feminine: Boolean = false): String {
     val m = Honorific.matchEntire(name)
     if (m != null) {
         val abbreviation = m.groupValues[1].lowercase()
         val hasDot = m.groupValues[2].contains('.')
         if (abbreviation !in SingleLetterNeedsDot || hasDot) {
             val rest = m.groupValues[3]
-            return honorific(abbreviation, rest, language) + " " + rest
+            val written = when {
+                !feminine -> abbreviation
+                abbreviation in setOf("s", "st") -> "sta"
+                abbreviation in setOf("b", "bl", "bto") -> "bta"
+                else -> abbreviation
+            }
+            return honorific(written, rest, language) + " " + rest
         }
     }
     return name.replaceFirstChar(Char::titlecase)

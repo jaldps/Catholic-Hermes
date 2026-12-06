@@ -761,6 +761,8 @@ fun MainApp(
                         verseOfTheDay = todayContent?.takeIf { it.date == today && it.language == currentLanguage && it.rules == activeCalendarRules }?.verse ?: repository.emptyVerseOfTheDay(),
                         saintOfTheDay = saintOfTheDay,
                         currentLanguage = currentLanguage,
+                        alsoToday = remember(today.month, today.day) { com.example.data.repository.SaintsCatalog.default.worldOn(today.month, today.day) },
+                        onOpenSaint = { key -> go(AppDestination.SAINTS); saintsInitialKey = key },
                         liturgicalDay = todayLiturgy,
                         fridayPenance = noticeSettings?.fridayPenance ?: com.example.data.notices.FridayPenance.OFF,
                         dao = dao,
@@ -1031,7 +1033,7 @@ fun MainApp(
 
                     AppDestination.SAINTS -> com.example.ui.screens.SaintsScreen(
                         currentLanguage, ttsManager = ttsManager, initialKey = saintsInitialKey,
-                        onExitContext = if (stack.lastOrNull() == AppDestination.SEARCH && saintsInitialKey != null) ({ pop() }) else null
+                        onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.HOME) && saintsInitialKey != null) ({ pop() }) else null
                     )
 
                     AppDestination.PARISHES -> ParishFinderScreen(
@@ -1154,7 +1156,7 @@ fun MainApp(
                                 ),
                                 MoreEntry(
                                     title = when (currentLanguage) { AppLanguage.ES -> "Tu perfil"; AppLanguage.EN -> "Your profile"; AppLanguage.PT -> "Seu perfil" },
-                                    subtitle = when (currentLanguage) { AppLanguage.ES -> "Perfil y tiempo para hoy"; AppLanguage.EN -> "Profile and time for today"; AppLanguage.PT -> "Perfil e tempo para hoje" },
+                                    subtitle = when (currentLanguage) { AppLanguage.ES -> "Cómo vienes y tu tiempo para hoy"; AppLanguage.EN -> "Where you start and your time for today"; AppLanguage.PT -> "Como você chega e seu tempo para hoje" },
                                     value = if (journey.welcomed) com.example.ui.screens.journeyProfileShort(currentLanguage, journey.profile) else null,
                                     iconSlot = AppIconSlot.MORE, tag = "settings_welcome_profile",
                                     onOpen = { showJourneyChoice = true }, icon = Icons.Outlined.Tune
