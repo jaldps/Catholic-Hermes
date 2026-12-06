@@ -10,4 +10,4 @@ Base: `origin/CatholicGPT` en `ba1e0f66`. Rama `ext/fix-ui-blockers`.
 - **Recordatorios.** Cuando Android no permite notificaciones, la pantalla cuenta recordatorios programados y muestra cómo volver a activarlas.
 - **Tentaciones.** La explicación de privacidad menciona la exportación de una copia de seguridad. El registro y sus hojas de captura activan la protección de sus ventanas.
 
-Validación dirigida y capturas comparativas en preparación. La matriz se genera con datos sintéticos del arnés.
+La compilación Kotlin de la app pasó. Están en ejecución los tests dirigidos y las capturas comparativas. La matriz usa datos sintéticos del arnés, con el diálogo de borrado abierto sobre una lista de ejemplo.

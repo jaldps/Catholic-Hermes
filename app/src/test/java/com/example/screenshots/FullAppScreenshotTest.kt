@@ -29,6 +29,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.compose.ui.test.performSemanticsAction
@@ -116,9 +117,11 @@ class FullAppScreenshotTest {
     @After fun restoreTimeZone() { TimeZone.setDefault(previousTimeZone) }
 
 
-    private val outputDir = File("build/screenshots/app").also { it.mkdirs() }
+    private val outputDir = File(System.getProperty("fixOne.shotsOutput", "build/screenshots/app")).also { it.mkdirs() }
     private val context get() = ApplicationProvider.getApplicationContext<android.app.Application>()
 
+    private val fixReview = System.getProperty("shots.details") == "fix-one" ||
+        System.getProperty("fixOne.shots") == "true"
     private val only: Set<String>? = System.getProperty("shots.only")
         ?.split(',')?.map { it.trim().lowercase() }?.filter { it.isNotEmpty() }?.toSet()
 
@@ -171,6 +174,11 @@ class FullAppScreenshotTest {
         }
         kotlinx.coroutines.runBlocking {
             store.planProgress.first().keys.forEach { store.restartPlan(it) }
+            if (fixReview) {
+                val reminders = com.example.data.reminders.ReminderStore(context)
+                reminders.setEnabled("morning_prayer", true)
+                reminders.setEnabled("night_prayer", true)
+            }
         }
         val prefs = UserPreferences(
             language = language,
@@ -302,15 +310,81 @@ class FullAppScreenshotTest {
                         compose.activity.window, compose.activity.window.decorView).isAppearanceLightStatusBars
                     println("WROTE ${scrollFile.absolutePath}; light status glyphs = $lightGlyphs")
                 }
-                if (System.getProperty("shots.details") == "true") {
-                    fun detail(name: String, navigate: () -> Unit) {
+                if (fixReview || System.getProperty("shots.details") == "true") {
+                    fun detail(name: String, includeDialog: Boolean = false, navigate: () -> Unit) {
                         navigate()
                         compose.waitForIdle()
                         val image = capture()
+                        if (includeDialog) compose.runOnIdle {
+                            val dialog = checkNotNull(org.robolectric.shadows.ShadowDialog.getLatestDialog())
+                            check(dialog.isShowing) { "The captured confirmation dialog must be showing" }
+                            val decor = checkNotNull(dialog.window).decorView
+                            check(decor.width > 0 && decor.height > 0) { "The confirmation dialog has no layout" }
+                            val canvas = Canvas(image)
+                            canvas.drawColor(android.graphics.Color.argb(96, 0, 0, 0))
+                            canvas.translate((image.width - decor.width) / 2f, (image.height - decor.height) / 2f)
+                            decor.draw(canvas)
+                        }
                         val detailFile = File(outputDir, file.nameWithoutExtension + "_$name.png")
                         detailFile.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
                         image.recycle()
                         println("WROTE ${detailFile.absolutePath}")
+                    }
+                    if (fixReview) {
+                        when (destination) {
+                            AppDestination.MORE -> {
+                                val list = compose.onNodeWithTag("more_screen")
+                                val saints = runCatching { list.performScrollToNode(hasTestTag("nav_saints")) }.isSuccess
+                                if (saints) detail("discover_saints") {
+                                    compose.onNodeWithTag("nav_saints").assertIsDisplayed()
+                                } else detail("discover_without_saints") {
+                                    list.performScrollToNode(hasTestTag("nav_study_orders"))
+                                }
+                            }
+                            AppDestination.PRAYERS -> detail("mercy_and_other_chaplets") {
+                                compose.onNodeWithTag("open_chaplet_row").performScrollTo()
+                            }
+                            AppDestination.BEGINNER -> detail("sources") {
+                                compose.onNodeWithTag("journey_action").performScrollTo()
+                            }
+                            AppDestination.CONFESSION -> {
+                                val list = compose.onNodeWithTag("confession_screen")
+                                val labels = when (language) {
+                                    AppLanguage.ES -> listOf("Prepararme", "Mi lista", "Sacramento")
+                                    AppLanguage.PT -> listOf("Preparar-me", "Minha lista", "Sacramento")
+                                    AppLanguage.EN -> listOf("Prepare", "My list", "Sacrament")
+                                }
+                                fun tab(index: Int) {
+                                    list.performScrollToNode(hasTestTag("confession_tabs"))
+                                    compose.onNode(
+                                        androidx.compose.ui.test.hasText(labels[index]) and
+                                            androidx.compose.ui.test.hasAnyAncestor(hasTestTag("confession_tabs")),
+                                        useUnmergedTree = true
+                                    ).performScrollTo().performClick()
+                                }
+                                detail("tabs") { list.performScrollToNode(hasTestTag("confession_tabs")) }
+                                detail("empty_list") {
+                                    tab(1)
+                                    list.performScrollToNode(hasTestTag("confession_empty_list"))
+                                }
+                                tab(0)
+                                list.performScrollToNode(hasTestTag("confession_section_c1"))
+                                compose.onNodeWithTag("confession_section_c1").performClick()
+                                list.performScrollToNode(hasTestTag("confession_question_single:c1:0"))
+                                compose.onNodeWithTag("confession_question_single:c1:0").performClick()
+                                tab(1)
+                                detail("erase_dialog", includeDialog = true) {
+                                    compose.onNodeWithTag("confession_finish_erase").performClick()
+                                }
+                            }
+                            AppDestination.MY_PATH -> detail("temptation_privacy") {
+                                compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_section_temptations"))
+                                compose.onNodeWithTag("my_path_section_temptations").performClick()
+                                compose.onNodeWithTag("temptation_context").performScrollTo()
+                            }
+                            else -> Unit
+                        }
+                        continue
                     }
                     when (destination) {
                         AppDestination.LICENSES -> detail("reader") {
@@ -359,7 +433,7 @@ class FullAppScreenshotTest {
                                 dialogShot("victory_sheet")
                             }
                         }
-                        AppDestination.BOOKMARKS -> if (!landscape) bookmarkDetails(store, prefs.fontSizeScale, ::detail)
+                        AppDestination.BOOKMARKS -> if (!landscape) bookmarkDetails(store, prefs.fontSizeScale) { label, navigate -> detail(label, navigate = navigate) }
                         // T-074: the Leer root and its readers (chapter, Mass, study, lesson), the Catechism reader, a plan.
                         AppDestination.BIBLE -> {
                             fun tr(es: String, en: String, pt: String) = when (language) { AppLanguage.ES -> es; AppLanguage.PT -> pt; else -> en }
