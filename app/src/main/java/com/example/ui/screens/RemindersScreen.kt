@@ -306,7 +306,7 @@ fun RemindersScreen(
             kind = AppPageKind.Hub,
             header = {
                 AppDetailHeader(title = title, assetPath = "heroes/lumen/angelus.jpg", meta = summary,
-                    root = true, titleTag = "reminders_title")
+                    titleTag = "reminders_title")
             },
             supporting = {
                 Column(Modifier.fillMaxWidth()) {
@@ -361,7 +361,6 @@ fun RemindersScreen(
                         title = title,
                         assetPath = "heroes/lumen/angelus.jpg",
                         meta = summary,
-                        root = true,
                         titleTag = "reminders_title"
                     )
                 }

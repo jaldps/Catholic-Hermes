@@ -201,9 +201,9 @@ object CatechismLabels {
         return "$word $n"
     }
 
-    /** "CIC 1213–1284" ("CCC" in English), with a non-breaking space so a narrow row never parts the acronym from its number. */
+    /** Localised Catechism range, with a non-breaking space so a narrow row never parts the acronym from its number. */
     fun rangeLabel(range: IntRange, lang: AppLanguage): String =
-        ReadingPlanLinks.catechismLabel(range, lang == AppLanguage.EN).replaceFirst(' ', '\u00A0')
+        ReadingPlanLinks.catechismLabel(range, lang).replaceFirst(' ', '\u00A0')
 
     /** The titles a plan day sits in, in the language asked for, joined with " · ". */
     fun planSubtitle(structure: CatechismStructure, range: IntRange, lang: AppLanguage): String? =

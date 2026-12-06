@@ -143,7 +143,7 @@ object SearchSources {
 
     /**
      * Reads [query] as a reference: a Bible passage ("Jn 3,16", "Sal 23", "Luke 1:1-4") or a Catechism
-     * paragraph ("CIC 1030", "1030"). The psalm number is read as the usual (Hebrew) number and converted to
+     * paragraph ("CEC 1030", "1030"). The psalm number is read as the usual (Hebrew) number and converted to
      * the numbering of [editionId], so "Sal 23" opens chapter 22 of a Vulgate-numbered edition. Null when
      * the query is not a reference.
      */
@@ -154,7 +154,7 @@ object SearchSources {
             val n = m.groupValues[2].toIntOrNull()
             // A bare number is only a paragraph when it could be one; a labelled one must be valid too.
             if (n != null && n in 1..CatechismStructure.TOTAL_PARAGRAPHS) {
-                val label = if (language == AppLanguage.EN) "CCC" else "CIC"
+                val label = language.catechismAbbreviation
                 return SearchResult(SearchType.REFERENCE, "ccc_$n", "$label $n",
                     CatechismStructureCatalog.default.structure.articleTitle(n, language) ?: when (language) {
                         AppLanguage.ES -> "Catecismo de la Iglesia Católica"

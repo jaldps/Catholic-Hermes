@@ -74,7 +74,7 @@ internal fun FaithPathsEntry(
                         GuidePassage(repository, language, topic.scripture)
                         GuideHeading(LocalizedText("Para vivirlo", "Put it into practice", "Para viver na prática").get(language))
                         GuideText(topic.practice.get(language))
-                        val catechism = LocalizedText("CIC", "CCC", "CIC").get(language)
+                        val catechism = language.catechismAbbreviation
                         val reference = listOfNotNull(
                             "$catechism ${topic.catechism}",
                             CatechismStructureCatalog.default.structure.articleTitle(topic.catechism, language)

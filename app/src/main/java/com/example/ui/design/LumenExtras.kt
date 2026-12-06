@@ -620,6 +620,7 @@ fun AppSheet(
     tag: String? = null,
     wide: Boolean = false,
     footer: (@Composable RowScope.() -> Unit)? = null,
+    secure: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val design = LocalAppDesign.current
@@ -643,7 +644,15 @@ fun AppSheet(
     var shown by remember { mutableStateOf(false) }
     var drag by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     LaunchedEffect(Unit) { shown = true }
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
+            securePolicy = if (secure) androidx.compose.ui.window.SecureFlagPolicy.SecureOn
+            else androidx.compose.ui.window.SecureFlagPolicy.Inherit
+        )
+    ) {
         if (compact) {
             val host = androidx.compose.ui.platform.LocalView.current
             androidx.compose.runtime.DisposableEffect(host) {

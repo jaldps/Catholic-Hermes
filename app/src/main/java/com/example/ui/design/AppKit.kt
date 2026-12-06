@@ -106,7 +106,8 @@ interface AppKit {
         showsNavigationAffordance: Boolean,
         selected: Boolean,
         onClick: (() -> Unit)?,
-        modifier: Modifier
+        modifier: Modifier,
+        selectedContainerColor: androidx.compose.ui.graphics.Color?
     )
 
     /** Separator between rows, in whatever idiom the identity uses. */

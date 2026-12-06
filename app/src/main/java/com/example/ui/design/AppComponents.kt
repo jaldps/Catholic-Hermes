@@ -147,10 +147,11 @@ fun AppListRow(
     showsNavigationAffordance: Boolean = true,
     selected: Boolean = false,
     onClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    selectedContainerColor: androidx.compose.ui.graphics.Color? = null
 ) = appKit().Row(
     title, subtitle, leadingIcon, trailingText,
-    showsNavigationAffordance, selected, onClick, modifier
+    showsNavigationAffordance, selected, onClick, modifier, selectedContainerColor
 )
 
 @Composable

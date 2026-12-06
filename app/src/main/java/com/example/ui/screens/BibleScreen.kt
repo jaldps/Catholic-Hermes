@@ -2228,7 +2228,7 @@ internal fun DailyMissalView(
     val vaticanPage = vatican?.link ?: VaticanGospelFetcher.pageUrl(currentLanguage, localDate)
     val romanCalendarLabel = currentLanguage.pick("Calendario romano general", "General Roman Calendar", "Calendário Romano Geral")
     val localCalendarLabel = currentLanguage.pick("Calendario de tu país (traslados elegidos)",
-        "Your calendar (selected transfers)", "Calendário do seu país (transferências escolhidas)")
+        "Your country's calendar (selected transfers)", "Calendário do seu país (transferências escolhidas)")
     val includedSourceName = currentLanguage.pick("Selecciones bíblicas incluidas", "Bundled Scripture selections", "Seleções bíblicas incluídas")
     val cachedLabel = currentLanguage.pick("caché del día", "cached for this date", "cache do dia")
     val mismatch = (offline && !calendarMatches) || (usesApi && differentMassGospels(lessons, vaticanSections, currentLanguage))
@@ -2336,6 +2336,18 @@ internal fun DailyMissalView(
                     ),
                     style = styles.footnote, color = p.textSecondary,
                     modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 8.dp)
+                )
+            }
+            if (!loading && preference == MassReadingPreference.API && !usesApi && usesVatican) {
+                Text(
+                    currentLanguage.pick(
+                        "API no disponible. Mostrando las lecturas de Vatican News.",
+                        "API unavailable. Showing the Vatican News readings.",
+                        "API indisponível. Exibindo as leituras do Vatican News."
+                    ),
+                    style = styles.footnote, color = p.textSecondary,
+                    modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 8.dp)
+                        .testTag("mass_api_fallback")
                 )
             }
             if (showLocalNote) {
@@ -2823,7 +2835,8 @@ fun BibleEditionChooser(
                         showsNavigationAffordance = false,
                         selected = edition.id == activeEditionId,
                         onClick = { onSelect(edition.id) },
-                        modifier = Modifier.testTag("bible_edition_${edition.id}")
+                        modifier = Modifier.testTag("bible_edition_${edition.id}"),
+                        selectedContainerColor = p.sunken.takeIf { design.isDark }
                     )
                 }
             }

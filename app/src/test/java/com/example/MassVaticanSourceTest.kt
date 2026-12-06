@@ -114,6 +114,18 @@ class MassVaticanSourceTest {
         compose.onNodeWithTag("mass_source_selector").assertTextContains("Vaticano", substring = true)
     }
 
+    @Test fun unavailableApiShowsVaticanFallbackWithoutChangingPreference() {
+        launch(CalendarRules(), ok) { _, _ -> null }
+        val mass = compose.onNodeWithTag("daily_missal_screen")
+        mass.performScrollToNode(hasTestTag("mass_source_selector"))
+        compose.onNodeWithTag("mass_source_selector").performClick()
+        compose.onNodeWithTag("mass_source_api").performClick()
+        await { runCatching { mass.performScrollToNode(hasTestTag("mass_api_fallback")) }.isSuccess }
+        compose.onNodeWithTag("mass_api_fallback").assertIsDisplayed()
+        mass.performScrollToNode(hasTestTag("mass_source_selector"))
+        compose.onNodeWithTag("mass_source_selector").assertTextContains("API", substring = true)
+    }
+
     @Test fun aPapalCommentaryForAnotherCelebrationIsLabelled() {
         launch(CalendarRules(ascensionOnSunday = true), ok, alternate)
         val mass = compose.onNodeWithTag("daily_missal_screen")

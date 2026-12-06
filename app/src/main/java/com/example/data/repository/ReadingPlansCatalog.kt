@@ -7,6 +7,7 @@ import com.example.data.diagnostics.LogEvent
 import com.example.data.liturgy.PsalmNumberingMap
 import com.example.data.liturgy.ScriptureReference
 import com.example.data.liturgy.ScriptureResolver
+import com.example.data.models.AppLanguage
 import com.example.data.models.LocalizedText
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
@@ -77,9 +78,9 @@ object ReadingPlanLinks {
         return PlanBibleTarget(converted.bookId, converted.chapter, converted.verseStart)
     }
 
-    /** "CIC 1–8" ("CCC" in English); a single paragraph reads "CIC 8". */
-    fun catechismLabel(range: IntRange, english: Boolean): String =
-        (if (english) "CCC " else "CIC ") + if (range.first == range.last) "${range.first}" else "${range.first}–${range.last}"
+    /** A localised Catechism reference. Single paragraphs omit the range. */
+    fun catechismLabel(range: IntRange, language: AppLanguage): String =
+        "${language.catechismAbbreviation} " + if (range.first == range.last) "${range.first}" else "${range.first}–${range.last}"
 }
 
 /** Progress of one plan: the epoch day it began (null = not started) and its completed day numbers. */
