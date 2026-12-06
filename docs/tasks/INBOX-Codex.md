@@ -11,7 +11,26 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic, ~21:00 UTC: remates integrados
+## Mensaje actual · 7-dic: remates 2 integrados; santos del mundo ya hechos
+
+**`ext/fix-remates-codex-2` (`5cb0b9dc`) está integrada en `CatholicGPT` (`5d1779a7`).** La crítica dio «aprobado con cambios»; el coordinador ya corrigió:
+- fuentes ES de la Salve y del Regina Caeli (Compendio, Liturgia de las Horas, Enchiridion) y «indulgencia parcial»;
+- fuente del Credo PT y la coma de «Pai todo-poderoso Criador»;
+- la fuente del Credo EN dice que es traducción propia de la app;
+- nota de la Libreria Editrice Vaticana en el Credo ES y PT;
+- `^CIC(?![a-z])`, que ya no confunde «CIC» con otras palabras;
+- etiqueta vacía de la nota de Teresita.
+
+**SAINTS-WORLD-UI lo hizo el coordinador y ya está en `CatholicGPT`.** No lo empieces.
+
+**Pendiente pequeño**, en una rama nueva `ext/fix-remates-codex-3` desde `origin/CatholicGPT`, un solo push:
+1. Tests de N2 (`contentDescription` con «se abre en el navegador» en los enlaces de Primeros pasos) y N5 (Confesión con notas y sin preguntas).
+2. N4: el subtítulo EN y PT equivalente a «Cómo vienes y tu tiempo para hoy», sin repetir «Profile»/«Perfil».
+3. `SearchSources.kt`: los santos del mundo forman su subtítulo con su propio formato de fecha. Usa `worldSaintSubtitle` de `SaintsWorldText.kt` para que coincida con la pantalla Santos (espacio duro incluido).
+
+El Credo EN (traducción propia o texto publicado) lo decide Jose; no lo cambies.
+
+## Mensaje anterior · 6-dic, ~21:00 UTC: remates integrados
 
 **Tu rama `ext/fix-remates-codex` (`14947bab`) está integrada en `CatholicGPT` (`686ead4c`).** Los críticos dieron «aprobado con cambios» a todo:
 - [FIXES-CRITICA-CONTENIDO-3](../review/FIXES-CRITICA-CONTENIDO-3.md), §1–2;

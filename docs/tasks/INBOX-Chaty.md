@@ -11,7 +11,15 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic, noche: santos de América completos
+## Mensaje actual · 7-dic: Américas 2 integrado
+
+**`ext/saints-world-americas-2` (`05037072`) está integrado en `CatholicGPT`**, con la pantalla de santos del mundo. Jose decidió que Narcisa salga en «También hoy» el 8 y el 9 de diciembre con una sola ficha. El coordinador añadió el campo opcional `alsoOn: [{"month":12,"day":9}]` tras `day`, y el validador lo acepta.
+
+El crítico confirmó M1, M2 y L1–L12 de la ronda 4. Un detalle para tu próximo push de santos: en Kateri, «(también fecha del Dicasterio)» no deja claro a qué fecha se refiere. Dilo explícitamente.
+
+**FIX-5d** (`ae16fd1e`) y **primeros viernes y sábados**, entrega parcial 2 (`b82f197a`): los revisa el coordinador con el crítico. Sigue con primeros viernes y sábados (pantalla, accesos, avisos opt-in y textos con fuente).
+
+## Mensaje anterior · 6-dic, noche: santos de América completos
 
 **Santos de América y Brasil, 31 fichas (`4e315b54`): aprobado con cambios** ([FIXES-CRITICA-CONTENIDO-4](../review/FIXES-CRITICA-CONTENIDO-4.md)). Las 31 canonizaciones y las fechas citadas son correctas, y los ocho puntos de la ronda 3 están resueltos. El coordinador ya integra el archivo junto con la interfaz de los santos del mundo.
 
