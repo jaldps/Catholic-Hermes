@@ -32,7 +32,6 @@ import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
 import com.example.data.xref.VerseRef
 import com.example.data.prefs.UserPreferencesStore
-import com.example.data.repository.CatechismLabels
 import com.example.data.repository.CatechismStructureCatalog
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.PlanProgress
@@ -317,7 +316,6 @@ private fun PlanDetail(
     val isDone = viewDay in state.done
     val chips = rememberLazyListState(initialFirstVisibleItemIndex = (viewDay - 1).coerceAtLeast(0))
     LaunchedEffect(viewDay) { chips.animateScrollToItem((viewDay - 1).coerceAtLeast(0)) }
-    val english = language == AppLanguage.EN
     val catechismStructure = remember { CatechismStructureCatalog.default.structure }
     // The reading whose cross-references are open, by position in the day.
     var xrefIndex by rememberSaveable(plan.id, viewDay) { mutableStateOf<Int?>(null) }
@@ -373,13 +371,20 @@ private fun PlanDetail(
                 val doneIcon = Icons.Filled.CheckCircle
                 AppListGroup {
                     if (day.paragraphs != null) {
-                        // Where the day sits in the book (the deepest division holding it, or the two it crosses).
-                        val where = CatechismLabels.planSubtitle(catechismStructure, day.paragraphs, language)
+                        val paragraphs = day.paragraphs
+                        val where = listOfNotNull(
+                            catechismStructure.articleTitle(paragraphs.first, language),
+                            catechismStructure.articleTitle(paragraphs.last, language)
+                        ).distinct().joinToString(" · ").ifBlank { null }
                             ?: tr("Catecismo de la Iglesia Católica", "Catechism of the Catholic Church", "Catecismo da Igreja Católica")
-                        AppListRow(ReadingPlanLinks.catechismLabel(day.paragraphs, english),
+                        val range = if (paragraphs.first == paragraphs.last) "${paragraphs.first}" else "${paragraphs.first}–${paragraphs.last}"
+                        val label = if (paragraphs.first == paragraphs.last) tr("Párrafo $range", "Paragraph $range", "Parágrafo $range")
+                            else tr("Párrafos $range", "Paragraphs $range", "Parágrafos $range")
+                        AppListRow(label,
                             subtitle = listOfNotNull(readMark, where).joinToString(" · "),
+                            trailingText = tr("Leer", "Read", "Ler"),
                             leadingIcon = if (isDone) doneIcon else AppIcons.pair(AppIconSlot.CATECHISM).first,
-                            onClick = { onOpenCatechism(day.paragraphs.first) }, modifier = Modifier.testTag("plan_reading_0"))
+                            onClick = { onOpenCatechism(paragraphs.first) }, modifier = Modifier.testTag("plan_reading_0"))
                     } else day.readings.forEachIndexed { index, raw ->
                         AppListRow(bibleLabel(raw), subtitle = readMark,
                             leadingIcon = if (isDone) doneIcon else AppIcons.pair(AppIconSlot.BIBLE).first,

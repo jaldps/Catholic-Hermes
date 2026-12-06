@@ -26,6 +26,7 @@ import com.example.data.models.LocalizedText
 import com.example.data.persistence.PersonalDataCommands
 import com.example.data.prefs.UserPreferencesStore
 import com.example.data.repository.CatholicDataRepository
+import com.example.data.repository.CatechismStructureCatalog
 import com.example.ui.design.AppActionBarItem
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
@@ -199,8 +200,10 @@ private fun ReadingBookmark.displayTitle(
 ): String = when (val location = reference) {
     is ReadingReference.Bible -> repository.catholicBooks.firstOrNull { it.id == location.bookId }?.name?.get(language)
         ?.let { name -> location.verse?.let { citationOf(name, location.chapter, it, language) } ?: "$name ${location.chapter}" }
-    is ReadingReference.Catechism -> repository.catechismSectionFor(location.paragraph)?.title?.get(language)
-        ?.let { "§${location.paragraph} · $it" }
+    is ReadingReference.Catechism -> listOfNotNull(
+        "§${location.paragraph}",
+        CatechismStructureCatalog.default.structure.articleTitle(location.paragraph, language)
+    ).joinToString(" · ")
     is ReadingReference.Prayer -> catalogTitles[location.prayerId]?.get(language)
     is ReadingReference.Novena -> catalogTitles[location.novenaId]?.get(language)?.let { name ->
         val day = location.day

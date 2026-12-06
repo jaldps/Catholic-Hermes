@@ -33,9 +33,9 @@ import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
 /**
- * The Catechism's navigable index (top level, unfolded to articles), the reader with its breadcrumb and the
+ * The Catechism's navigable index (top level, unfolded to articles), the offline viewer and the
  * plan day with its division subtitle, per identity, at phone width and at 320 dp / 130 %.
- * PNGs go to docs/tasks/T-038-shots.
+ * PNGs go to build/screenshots/catechism-index.
  */
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -73,6 +73,10 @@ class CatechismIndexScreenshotTest(private val identity: DesignLanguage, private
 
     private fun tap(tag: String) {
         // Scroll above the floating dock first: a minimal scroll leaves the row under it and the tap opens another tab.
+        if (compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isEmpty()) {
+            compose.onNode(hasScrollToNodeAction() and hasAnyAncestor(hasTestTag("catechism_screen")))
+                .performScrollToNode(hasTestTag(tag))
+        }
         compose.revealAboveDock(tag, clearance = 100.dp, useUnmergedTree = true).performClick()
         compose.waitForIdle()
     }
@@ -85,14 +89,14 @@ class CatechismIndexScreenshotTest(private val identity: DesignLanguage, private
             val full = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
             view.draw(Canvas(full))
             val small = Bitmap.createScaledBitmap(full, full.width / 2, full.height / 2, true)
-            val file = File("../docs/tasks/T-038-shots/${identity.id.lowercase()}_${if (dark) "dark" else "light"}_$name.png")
+            val file = File("build/screenshots/catechism-index/${identity.id.lowercase()}_${if (dark) "dark" else "light"}_$name.png")
             file.parentFile!!.mkdirs(); file.outputStream().use { small.compress(Bitmap.CompressFormat.PNG, 100, it) }
             full.recycle(); small.recycle()
         }
     }
 
     private fun catechismFlow(prefix: String) {
-        waitFor("ccc_index")
+        waitFor("catechism_screen")
         compose.onNode(hasScrollToNodeAction() and hasAnyAncestor(hasTestTag("catechism_screen"))).performScrollToNode(hasTestTag("ccc_index"))
         capture("${prefix}index_top")
         tap("catechism_part_2"); waitFor("ccc_tree")
@@ -100,11 +104,8 @@ class CatechismIndexScreenshotTest(private val identity: DesignLanguage, private
         tap("ccc_node_p2s2"); tap("ccc_node_p2s2c1")
         compose.onNode(hasScrollToNodeAction() and hasAnyAncestor(hasTestTag("catechism_screen"))).performScrollToNode(hasTestTag("ccc_node_p2s2"))
         capture("${prefix}index_articles")
-        tap("ccc_node_p2s2c1a1"); waitFor("catechism_article_1213")
-        waitFor("ccc_breadcrumb")
-        capture("${prefix}reader")
-        compose.onNodeWithTag("catechism_reader_scroll").performScrollToNode(hasTestTag("catechism_article_1250"))
-        capture("${prefix}reader_scrolled")
+        tap("ccc_node_p2s2c1a1"); waitFor("catechism_viewer_offline")
+        capture("${prefix}viewer_offline")
     }
 
     /** Day 161 (§§ 1281–1288) crosses from Baptism into Confirmation: the longest subtitle. */
@@ -131,20 +132,19 @@ class CatechismIndexScreenshotTest(private val identity: DesignLanguage, private
     }
 
     @Test @Config(qualifiers = "w320dp-h891dp-xhdpi") fun narrowLargeText() {
-        render(AppLanguage.PT, 1.3f, AppDestination.CATECHISM)
+        render(AppLanguage.ES, 1.3f, AppDestination.CATECHISM)
         catechismFlow("320_130_")
     }
 
     @Test @Config(qualifiers = "w320dp-h891dp-xhdpi") fun narrowLargeTextPlan() {
-        render(AppLanguage.PT, 1.3f, AppDestination.PLANS, startAtDay161)
+        render(AppLanguage.ES, 1.3f, AppDestination.PLANS, startAtDay161)
         planFlow("320_130_")
     }
 
     companion object {
         @JvmStatic @ParameterizedRobolectricTestRunner.Parameters(name = "{0}, dark={1}")
         fun modes() = listOf(
-            arrayOf<Any>(DesignLanguage.APPLE, false), arrayOf<Any>(DesignLanguage.SANCTUARY, true),
-            arrayOf<Any>(DesignLanguage.GLASS, false), arrayOf<Any>(DesignLanguage.CLASSIC, true)
+            arrayOf<Any>(DesignLanguage.APPLE, false), arrayOf<Any>(DesignLanguage.APPLE, true)
         )
     }
 }

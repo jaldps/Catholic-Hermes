@@ -941,7 +941,7 @@ fun AppGuidedPrayerCard(
 @Composable
 fun AppReadingBar(
     textLabel: String,
-    onText: () -> Unit,
+    onText: (() -> Unit)?,
     modifier: Modifier = Modifier,
     textTag: String? = null,
     onListen: (() -> Unit)? = null,
@@ -996,7 +996,7 @@ fun AppReadingBar(
                         }
                     }
                 }
-                Box(
+                if (onText != null) Box(
                     Modifier.size(48.dp)
                         .lumenPress(onText, 0.9f, shape = androidx.compose.foundation.shape.CircleShape)
                         .semantics { contentDescription = textLabel }

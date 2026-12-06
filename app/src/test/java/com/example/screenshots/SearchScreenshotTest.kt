@@ -91,9 +91,8 @@ class SearchScreenshotTest(private val identity: DesignLanguage, private val dar
         capture("maria")
         compose.onNodeWithTag("search_screen").performScrollToNode(hasTestTag("search_group_catechism"))
         capture("maria_scrolled")
-        compose.onNodeWithTag("search_screen").performScrollToNode(hasTestTag("search_more_catechism"))
-        compose.onNodeWithTag("search_more_catechism").performClick()
-        capture("maria_expanded")
+        // Three index headings mention María; a "see all" button is not expected.
+        compose.onNodeWithTag("search_more_catechism").assertDoesNotExist()
     }
 
     @Test @Config(qualifiers = "w320dp-h891dp-xhdpi") fun narrowLargeTextPortuguese() {

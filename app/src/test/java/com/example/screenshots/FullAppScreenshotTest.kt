@@ -30,6 +30,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasScrollToNodeAction
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
@@ -479,13 +480,13 @@ class FullAppScreenshotTest {
                             detail("lesson_scroll") { swipeUp(500) }
                         }
                         AppDestination.CATECHISM -> {
-                            detail("reader") { compose.onNodeWithTag("catechism_part_0").performClick(); compose.waitForIdle(); Thread.sleep(1500) }
-                            detail("reader_scroll") {
-                                compose.onRoot().performTouchInput {
-                                    val start = Offset(centerX, height * 0.72f)
-                                    swipe(start, Offset(start.x, start.y - 800f), durationMillis = 1000)
+                            detail("viewer_offline") {
+                                compose.onNode(hasScrollToNodeAction() and hasAnyAncestor(hasTestTag("catechism_screen")))
+                                    .performScrollToNode(hasTestTag("catechism_part_0"))
+                                compose.onNodeWithTag("catechism_part_0").performClick()
+                                compose.waitUntil(15_000) {
+                                    compose.onAllNodesWithTag("catechism_viewer_offline", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
                                 }
-                                compose.waitForIdle()
                             }
                             // Back on the index: «Continuar la lectura», the one featured card.
                             detail("continue") {

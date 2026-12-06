@@ -17,13 +17,9 @@ data class CatechismOutlineSection(
 }
 
 /**
- * A browsable index over the whole Catechism.
- *
- * All 2,865 paragraphs are bundled in `CatechismFullData*`, but the hand-written
- * tree in [CatechismData.catechismParts] names only twenty-six of them, so
- * browsing reached a fraction of the book and the rest could be found only by
- * typing a number. These sections tile 1..2865 without gap or overlap, so a
- * screen can walk the entire Catechism from the index alone.
+ * A fallback index of headings and paragraph ranges for the Catechism.
+ * These sections tile 1..2865 without gap or overlap.
+ * No paragraph prose is bundled; the official text is read at vatican.va.
  */
 object CatechismOutline {
 

@@ -55,7 +55,7 @@ class GlobalSearchIndexTest {
         find("compañía de jesús", SearchType.ORDER)
         find("sufrimiento inocente", SearchType.QUESTION, "1")
         find("lectio divina", SearchType.COURSE)
-        find("pecado original", SearchType.CATECHISM)
+        find("eucaristia", SearchType.CATECHISM, "p2s2c1a3")
         find("Biblia en un año", SearchType.PLAN, "bible_year")
         find("confesion", SearchType.SECTION, "confession")
     }
@@ -82,15 +82,16 @@ class GlobalSearchIndexTest {
         assertTrue(verses.all { (_, _, v) -> SearchText.containsWord(SearchText.fold(v.text.pt), "maria") })
     }
 
-    @Test fun titleMatchesRankAboveBodyMatchesAndSnippetsShowTheMatch() {
+    @Test fun catechismMatchesOnlyIndexHeadingsAndHasNoBodySnippet() {
         val index = build()
         val prayers = index.search("ave maria").group(SearchType.PRAYER)!!
         assertTrue(prayers.results.first().title.contains("Ave María", ignoreCase = true))
-        val catechism = index.search("pecado original").group(SearchType.CATECHISM)!!
-        val snippet = catechism.results.first().snippet
-        assertNotNull(snippet)
-        assertTrue(SearchText.fold(snippet!!).contains("pecado") || SearchText.fold(snippet).contains("original"))
-        assertTrue(snippet.length <= 140)
+        val catechism = index.search("eucaristia").group(SearchType.CATECHISM)!!
+        assertTrue(catechism.results.all { it.snippet == null })
+        val article = catechism.results.first { it.id == "p2s2c1a3" }
+        assertEquals(SearchTarget.Catechism(1322), article.target)
+        assertTrue(article.title.contains("Eucaristía"))
+        assertNull(index.search("pecado original").group(SearchType.CATECHISM))
     }
 
     @Test fun shortQueriesFindNothingAndEachGroupIsCapped() {
@@ -143,8 +144,9 @@ class GlobalSearchIndexTest {
     @Test fun indexIsBuiltInOtherLanguagesAndNeverLoadsNovenaBodies() {
         val en = build(AppLanguage.EN)
         assertTrue(en.search("our father").ids(SearchType.PRAYER).contains("our_father"))
-        assertTrue(en.search("purgatory").ids(SearchType.CATECHISM).contains("1031"))
-        assertEquals("CCC 1031", en.search("purgatory").group(SearchType.CATECHISM)!!.results.first { it.id == "1031" }.title)
+        assertTrue(en.search("eucharist").ids(SearchType.CATECHISM).contains("p2s2c1a3"))
+        assertEquals(SearchTarget.Catechism(1322),
+            en.search("eucharist").group(SearchType.CATECHISM)!!.results.first { it.id == "p2s2c1a3" }.target)
         val pt = build(AppLanguage.PT, listOf(SearchSection("CONFESSION", "Confissão")))
         assertTrue(pt.search("confissao").ids(SearchType.SECTION).contains("confession"))
         assertTrue(pt.search("pai nosso").group(SearchType.PRAYER) != null)
@@ -156,7 +158,8 @@ class GlobalSearchIndexTest {
         println("T-030 search index: ${first.size} entries in ${first.buildMillis} ms (ES, Robolectric JVM)")
         val counts = SearchType.entries.associateWith { first.countOf(it) }.filterValues { it > 0 }
         println("T-030 entries by type: $counts")
-        assertTrue(first.size > 3000)
+        assertEquals(123, first.countOf(SearchType.CATECHISM))
+        assertTrue(first.size > 123)
         val started = System.nanoTime()
         repeat(20) { first.search("misericordia de dios") }
         println("T-030 search: ${(System.nanoTime() - started) / 20 / 1_000_000.0} ms per query")

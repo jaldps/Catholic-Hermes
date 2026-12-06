@@ -93,7 +93,10 @@ class StudyJourneyTest {
         compose.onNodeWithTag("lesson_notes_field").performTextInput("Mi pregunta sobre la Tradición")
         compose.onNodeWithTag("study_lesson_page").performScrollToNode(hasTestTag("study_source_ccc_80_87"))
         compose.onNodeWithTag("study_source_ccc_80_87").performClick()
-        compose.onNodeWithTag("catechism_screen").assertExists()
+        compose.waitUntil(15_000) {
+            compose.onAllNodesWithTag("catechism_viewer_offline", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("catechism_viewer_title", useUnmergedTree = true).assertTextEquals("Párrafo 80")
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.onNodeWithTag("study_lesson_page").performScrollToNode(hasTestTag("lesson_notes_field"))
         compose.onNodeWithTag("lesson_notes_field").assertTextContains("Mi pregunta sobre la Tradición")

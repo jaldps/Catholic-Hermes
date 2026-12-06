@@ -10,15 +10,21 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.audio.LiturgicalTtsManager
+import com.example.data.bookmarks.ReadingBookmark
+import com.example.data.bookmarks.ReadingReference
 import com.example.data.liturgy.FoundationRef
 import com.example.data.liturgy.parseFoundation
 import com.example.data.local.SanctaFidesDatabase
 import com.example.data.models.AppLanguage
+import com.example.data.persistence.PersonalDataCommands
 import com.example.data.prefs.UserPreferences
 import com.example.data.prefs.UserPreferencesStore
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.MainApp
+import com.example.ui.AppDestination
 import com.example.ui.theme.SanctaFidesTheme
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Rule
 import org.junit.Test
@@ -36,25 +42,31 @@ class RetainedNavigationTest {
     private var database: SanctaFidesDatabase? = null
     private var narration: LiturgicalTtsManager? = null
     private var contentRepository: CatholicDataRepository? = null
+    private lateinit var store: UserPreferencesStore
 
     @After fun close() {
         compose.runOnUiThread { compose.activity.setContent {} }
         compose.waitForIdle()
+        runBlocking { PersonalDataCommands.awaitIdle() }
         narration?.release()
         contentRepository?.close()
         database?.close()
     }
 
-    private fun launch(): CatholicDataRepository {
+    private fun launch(destination: AppDestination? = null, seed: suspend (UserPreferencesStore) -> Unit = {}): CatholicDataRepository {
         val context = ApplicationProvider.getApplicationContext<Application>()
         val repository = CatholicDataRepository(context).apply { setLanguage(AppLanguage.EN) }.also { contentRepository = it }
         val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java).allowMainThreadQueries().build().also { database = it }
         val tts = LiturgicalTtsManager(context).also { narration = it }
-        val store = UserPreferencesStore(context)
+        store = UserPreferencesStore(context)
+        runBlocking { seed(store) }
         val prefs = UserPreferences(AppLanguage.EN, "APPLE", "LITURGICAL_DYNAMIC", "LIGHT", "IDENTITY_DEFAULT", 1f, 1f, "bundled", false, true)
         compose.setContent {
             SanctaFidesTheme(designLanguage = "APPLE", darkModeSetting = "LIGHT") {
-                CompositionLocalProvider(LocalInspectionMode provides true) { MainApp(repository, db.dao(), tts, store, prefs) }
+                CompositionLocalProvider(LocalInspectionMode provides true) {
+                    if (destination == null) MainApp(repository, db.dao(), tts, store, prefs)
+                    else MainApp(repository, db.dao(), tts, store, prefs, initialDestination = destination)
+                }
             }
         }
         return repository
@@ -94,5 +106,66 @@ class RetainedNavigationTest {
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
         compose.onNodeWithTag("doctrine_entry_page").assertIsDisplayed()
         compose.onNodeWithTag("foundation_ref_open_$key").assertIsDisplayed()
+    }
+
+    @Test fun catechismQuestionReferenceOpensExactNumberAndReturnsToQuestion() {
+        val repository = launch(AppDestination.QUESTIONS)
+        val language = AppLanguage.EN
+        val question = repository.catholicQuestions.first { q ->
+            parseFoundation(q.foundation.get(language), language, repository.catholicBooks).any { it is FoundationRef.CatechismRef }
+        }
+        val ref = parseFoundation(question.foundation.get(language), language, repository.catholicBooks)
+            .filterIsInstance<FoundationRef.CatechismRef>().first()
+        val key = "ccc_${ref.startParagraph}_${ref.endParagraph ?: ""}"
+        compose.onNodeWithTag("qa_search_input").performScrollTo().performTextInput(question.question.get(language))
+        compose.onNodeWithTag("catholic_question_${question.number}").performScrollTo().performClick()
+        compose.onNodeWithTag("doctrine_entry_page").performScrollToKey("foundation")
+        compose.onNodeWithTag("foundation_ref_picker").performClick()
+        compose.onNodeWithTag("foundation_ref_$key", useUnmergedTree = true).performClick()
+        compose.onNodeWithTag("doctrine_entry_page").performScrollToKey("foundation")
+        compose.onNodeWithTag("foundation_ref_text_$key", useUnmergedTree = true).assertDoesNotExist()
+        compose.revealAboveDock("foundation_ref_open_$key").performClick()
+        awaitOffline(ref.startParagraph)
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithTag("doctrine_entry_page").assertIsDisplayed()
+        compose.onNodeWithTag("foundation_ref_open_$key").assertIsDisplayed()
+    }
+
+    @Test fun catechismBookmarkOpensExactParagraphAndCanSaveAnotherNumber() {
+        val reference = ReadingReference.Catechism(1324)
+        launch(AppDestination.BOOKMARKS) { prefs ->
+            prefs.readingBookmarks.first().entries.forEach { prefs.removeReadingBookmark(it.reference) }
+            prefs.saveReadingBookmark(ReadingBookmark(reference, "CCC 1324", 123L))
+        }
+        val row = "open_bookmark_${reference.key}"
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag(row).fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("reading_bookmarks_screen").performScrollToKey(reference.key)
+        compose.revealAboveDock(row).performClick()
+        awaitOffline(1324)
+        compose.waitUntil(10_000) {
+            runCatching { compose.onNodeWithTag("reader_bookmark_toggle", useUnmergedTree = true).assertIsOn().assertIsEnabled() }.isSuccess
+        }
+        compose.onNodeWithTag("reader_bookmark_toggle", useUnmergedTree = true).assertIsOn()
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val next = com.example.data.repository.CatechismSourceCatalog.bundled(context)
+            .adjacent(AppLanguage.EN, 1324, true)!!.from
+        compose.onNodeWithTag("catechism_viewer_next", useUnmergedTree = true).performClick()
+        awaitOffline(next)
+        compose.waitUntil(10_000) {
+            runCatching { compose.onNodeWithTag("reader_bookmark_toggle", useUnmergedTree = true).assertIsOff().assertIsEnabled() }.isSuccess
+        }
+        compose.onNodeWithTag("reader_bookmark_toggle", useUnmergedTree = true).assertIsOff().performClick()
+        compose.waitUntil(10_000) {
+            runBlocking { store.readingBookmarks.first().entries.any { it.reference == ReadingReference.Catechism(next) } }
+        }
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.onNodeWithTag("reading_bookmarks_screen").assertExists()
+    }
+
+    private fun awaitOffline(number: Int) {
+        compose.waitUntil(15_000) {
+            compose.onAllNodesWithTag("catechism_viewer_offline", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("catechism_viewer_title", useUnmergedTree = true).assertTextEquals("Paragraph $number")
     }
 }

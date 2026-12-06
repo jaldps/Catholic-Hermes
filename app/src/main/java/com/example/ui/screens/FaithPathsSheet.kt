@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
 import com.example.data.models.LocalizedText
 import com.example.data.repository.CatholicDataRepository
+import com.example.data.repository.CatechismStructureCatalog
 import com.example.data.repository.FaithPillar
 import com.example.data.repository.faithTopics
 import com.example.ui.design.AppIconSlot
@@ -73,10 +74,14 @@ internal fun FaithPathsEntry(
                         GuidePassage(repository, language, topic.scripture)
                         GuideHeading(LocalizedText("Para vivirlo", "Put it into practice", "Para viver na prática").get(language))
                         GuideText(topic.practice.get(language))
-                        val catechism = LocalizedText("Catecismo", "Catechism", "Catecismo").get(language)
+                        val catechism = LocalizedText("CIC", "CCC", "CIC").get(language)
+                        val reference = listOfNotNull(
+                            "$catechism ${topic.catechism}",
+                            CatechismStructureCatalog.default.structure.articleTitle(topic.catechism, language)
+                        ).joinToString(" · ")
                         if (onOpenCatechism != null) {
-                            AppTextButton("$catechism §${topic.catechism}", onClick = { close(); onOpenCatechism(topic.catechism) })
-                        } else GuideText("$catechism §${topic.catechism}", secondary = true)
+                            AppTextButton(reference, onClick = { close(); onOpenCatechism(topic.catechism) })
+                        } else GuideText(reference, secondary = true)
                         val lesson = repository.scriptureStudyTracks.asSequence().flatMap { it.lessons.asSequence() }
                             .firstOrNull { it.id == topic.lessonId }
                         if (lesson != null) AppListGroup {

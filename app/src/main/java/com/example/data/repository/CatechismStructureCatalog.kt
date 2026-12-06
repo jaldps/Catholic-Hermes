@@ -63,6 +63,12 @@ class CatechismStructure internal constructor(
 
     fun deepestNode(paragraph: Int): CatechismNode? = breadcrumb(paragraph).lastOrNull()
 
+    /** Prefer the article heading, falling back to the deepest available index division. */
+    fun articleTitle(paragraph: Int, language: AppLanguage): String? {
+        val path = breadcrumb(paragraph)
+        return (path.lastOrNull { it.kind == CatechismNodeKind.ARTICLE } ?: path.lastOrNull())?.title?.get(language)
+    }
+
     /** All the nodes at one depth (0 = prologue and parts). */
     fun nodesAtDepth(depth: Int): List<CatechismNode> = all.filter { it.depth == depth }
 

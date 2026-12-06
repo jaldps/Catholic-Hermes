@@ -6,7 +6,7 @@ import com.example.data.liturgy.ScriptureReference
 import com.example.data.models.AppLanguage
 import com.example.data.repository.CatholicBibleCourseData
 import com.example.data.repository.CatholicDataRepository
-import com.example.data.repository.CatechismFullData
+import com.example.data.repository.CatechismSourceCatalog
 import com.example.data.repository.ScriptureStudyData
 import org.junit.Assert.*
 import org.junit.Test
@@ -18,7 +18,9 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class StudyCourseIntegrityTest {
     @Test fun everyCitationResolvesAndSourcesExistInEveryLanguage() {
-        val repository = CatholicDataRepository(ApplicationProvider.getApplicationContext<Application>())
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val repository = CatholicDataRepository(context)
+        val catechismSources = CatechismSourceCatalog.bundled(context)
         try {
             val tracks = repository.scriptureStudyTracks
             val lessons = tracks.flatMap { it.lessons }
@@ -43,8 +45,13 @@ class StudyCourseIntegrityTest {
                 for (source in lesson.sourceReferences) {
                     val start = source.catechismStart!!
                     val end = source.catechismEnd!!
-                    assertTrue(end >= start)
-                    (start..end).forEach { assertNotNull("Missing CCC $it", CatechismFullData.contentByNumber[it]) }
+                    assertTrue(start in 1..2865 && end in start..2865)
+                    for (number in start..end) {
+                        for (language in AppLanguage.entries) {
+                            assertTrue("Missing official CCC page $number/${language.code}",
+                                catechismSources.pageFor(language, number)?.range?.contains(number) == true)
+                        }
+                    }
                 }
             }
         } finally { repository.close() }
