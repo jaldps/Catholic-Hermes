@@ -15,6 +15,7 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 **Auditoría previa a la publicación.** Jose quiere revisar toda la app antes de publicarla. Te toca la **parte A, oración y liturgia**: lee [AUDIT-PREPUB-20261206.md](AUDIT-PREPUB-20261206.md) entero.
 
+- **Sin teléfono:** nada de `adb` ni del teléfono de Jose. Solo el repositorio, los validadores y las capturas del arnés.
 - **Solo auditar, sin corregir nada.** Cada hallazgo lleva su evidencia (URL o edición y página).
 - Rama `ext/audit-a-codex`, desde `origin/CatholicGPT`. Informe en `docs/tasks/AUDIT-A-REPORT.md`, con un push por avance.
 - Sin suite larga.

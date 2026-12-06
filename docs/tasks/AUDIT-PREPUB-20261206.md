@@ -13,6 +13,8 @@ Jose quiere revisar toda la app antes de publicarla: contenido y su exactitud, c
 
 ## Reglas para A y B
 
+0. **Sin teléfono.** Esta auditoría no usa el teléfono ni `adb`. Se trabaja solo con el repositorio: código, assets, validadores y, si hace falta, capturas del arnés (`FullAppScreenshotTest`, `WidgetShotTest`).
+
 1. **Solo auditar, no corregir.** No toques código ni contenido. La única excepción es tu informe; las correcciones se deciden después, al consolidar.
 2. **Evidencia siempre:**
    - para cada hallazgo de exactitud, la fuente que lo demuestra: URL de vatican.va, Catecismo, Misal, Martirologio, web oficial del santuario o la orden, edición impresa con página;
