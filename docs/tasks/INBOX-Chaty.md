@@ -11,19 +11,18 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic, auditoría
+## Mensaje actual · 6-dic, correcciones
 
-**Remates de los widgets recibidos** (`ext/widgets-polish-chaty`). Entran en la revisión visual general de la auditoría, así que no hace falta tocarlos ahora.
+**Auditoría B recibida** (`ext/audit-b-chaty`). Muy buen trabajo.
 
-**Auditoría previa a la publicación.** Jose quiere revisar toda la app antes de publicarla. Te toca la **parte B, estudio, vida interior y contenido que falta**: lee [AUDIT-PREPUB-20261206.md](AUDIT-PREPUB-20261206.md) entero.
+Ahora: **[FIX-2-CHATY.md](FIX-2-CHATY.md)**, en la rama `ext/fix-b-content` de tu fork, desde `origin/CatholicGPT`.
+- **Bloque 1, bloqueantes:** Confesión, cargos, Basilio, devociones, lujuria y lección de los Salmos.
+- **Bloque 2:** lo que conviene corregir antes de publicar.
 
-- **Sin teléfono:** nada de `adb` ni del teléfono de Jose. Solo el repositorio, los validadores y las capturas del arnés.
-- **Solo auditar, sin corregir nada.** Cada hallazgo lleva su evidencia (URL o edición y página).
-- Rama `ext/audit-b-chaty` en tu fork, desde `origin/CatholicGPT`. Informe en `docs/tasks/AUDIT-B-REPORT.md`, con un push por avance.
-- Sin suite larga.
-- **Cierra el informe con «Propuestas de contenido nuevo»:** lo que un católico practicante esperaría encontrar en tu área y no está, con un máximo de 5 «imprescindibles». Ver la regla 8.
+REPORT con un push por bloque. Sin suite larga y sin teléfono. No toques novenas, oraciones, coronillas ni la interfaz: eso lo hace Codex.
 
 ## Mensajes anteriores
+- **6-dic, auditoría.** Parte B: entregada en `fe0b4f1f`.
 - **6-dic.** Remates de victorias y reloj; entregados en `ext/widgets-polish-chaty` (350aaa6d).
 - **4-dic, noche.** Pío XII con enlace al original, integrado en 2.5.15; sin encargos.
 - **4-dic, noche.** Texto íntegro de Pío XII: sustituido por el enlace (`33a4135`), integrado.
