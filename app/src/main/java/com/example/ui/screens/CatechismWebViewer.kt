@@ -85,6 +85,7 @@ internal fun openCatechismBrowser(context: Context, url: String) {
 }
 
 private enum class ViewerFailure { OFFLINE, PAGE }
+private const val STYLE_EVAL_TIMEOUT_MS = 2_500L
 
 private fun darkeningSupported(): Boolean = runCatching {
     WebViewFeature.isFeatureSupported(WebViewFeature.ALGORITHMIC_DARKENING)
@@ -371,11 +372,11 @@ internal fun CatechismWebViewer(
                                         val timeout = Runnable {
                                             if (!active()) return@Runnable
                                             if (withStyle) {
-                                                AppLog.catechismViewerStyle(page.url, CatechismStyleFailure.SCRIPT_ERROR)
+                                                AppLog.catechismViewerStyle(page.url, CatechismStyleFailure.TIMEOUT)
                                                 fallbackReload()
                                             } else reveal()
                                         }
-                                        reader.postDelayed(timeout, 2500L)
+                                        reader.postDelayed(timeout, STYLE_EVAL_TIMEOUT_MS)
                                         val script = if (withStyle) requireNotNull(styleAssets).script(
                                             language.code, cssHex(design.palette.canvas.toArgb()),
                                             cssHex(design.palette.textPrimary.toArgb()), cssHex((if (design.isDark) design.palette.accent else design.palette.textPrimary).toArgb()),

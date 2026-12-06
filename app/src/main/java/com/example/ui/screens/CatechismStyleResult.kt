@@ -10,7 +10,7 @@ private val styleMoshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).bui
 private val styleResultAdapter = styleMoshi.adapter(CatechismStyleResult::class.java)
 private val styleStringAdapter = styleMoshi.adapter(String::class.java)
 
-/** The page is untrusted: only the four fixed reason codes leave the callback. */
+/** The page is untrusted: only fixed reason codes leave the callback. */
 internal fun applyCatechismStyleResult(
     raw: String?,
     night: Boolean,
