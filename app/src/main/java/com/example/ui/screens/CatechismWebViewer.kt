@@ -296,13 +296,15 @@ internal fun CatechismWebViewer(
         }
         // Use the full-width footer rather than crowding the four controls at large text sizes.
         Text(
-            language.viewerText("Texto: Libreria Editrice Vaticana · vatican.va", "Text: Libreria Editrice Vaticana · vatican.va", "Texto: Libreria Editrice Vaticana · vatican.va"),
+            language.viewerText("Texto: Libreria Editrice Vaticana\u00A0· vatican.va", "Text: Libreria Editrice Vaticana\u00A0· vatican.va", "Texto: Libreria Editrice Vaticana\u00A0· vatican.va"),
             style = styles.footnote, color = design.palette.textSecondary,
             textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).testTag("catechism_viewer_attribution")
+            modifier = Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
+                .padding(top = 4.dp, bottom = 8.dp).testTag("catechism_viewer_attribution")
         )
         AppReadingBar(
             textLabel = "", onText = null,
+            fadeAbove = false,
             start = {
                 AppActionBarItem(
                     Icons.AutoMirrored.Outlined.ArrowBack,

@@ -2629,7 +2629,7 @@ private fun NovenaDayView(
                     icon = if (speaking) Icons.Filled.Stop else Icons.Outlined.Headphones,
                     contentDescription = if (speaking) currentLanguage.pick("Detener", "Stop", "Parar")
                     else currentLanguage.pick("Escuchar", "Listen", "Ouvir"),
-                    onClick = { if (speaking) onStop() else onListen(prayerText, listenTitle) },
+                    onClick = { if (speaking) onStop() else onListen(withoutCatechismUrls(prayerText), listenTitle) },
                     onImage = true,
                     tag = "novena_listen_button"
                 )
@@ -2788,7 +2788,7 @@ private fun NovenaDayView(
         onText = { showReading = true },
         textTag = "novena_text_settings",
         modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp),
-        onListen = { if (speaking) onStop() else onListen(prayerText, listenTitle) },
+        onListen = { if (speaking) onStop() else onListen(withoutCatechismUrls(prayerText), listenTitle) },
         listening = speaking,
         listenLabel = currentLanguage.pick("Escuchar", "Listen", "Ouvir"),
         pauseLabel = currentLanguage.pick("Detener", "Stop", "Parar"),
@@ -2870,6 +2870,27 @@ private fun DayStrip(
 
 // ========================================================== shared pieces
 
+private val officialCatechismUrlLine =
+    Regex("""^\s*(https://www\.vatican\.va/archive/(?:catechism_sp|ENG0015|cathechism_po)/\S+)\s*$""")
+
+/** Removes lines that hold only an official Catechism URL and pairs each with the reference line above it. */
+internal fun catechismReferenceLinks(text: String): Pair<String, List<Pair<String, String>>> {
+    if (!text.contains("https://www.vatican.va/archive/")) return text to emptyList()
+    val kept = mutableListOf<String>()
+    val links = mutableListOf<Pair<String, String>>()
+    text.split('\n').forEach { line ->
+        val url = officialCatechismUrlLine.matchEntire(line)?.groupValues?.get(1)
+        val label = kept.lastOrNull()?.trim().orEmpty()
+        if (url != null && com.example.data.repository.CatechismWebPolicy.isOfficial(url) && label.isNotEmpty()) {
+            links += label to url
+        } else kept += line
+    }
+    return kept.joinToString("\n") to links
+}
+
+/** Text for narration: the official URL lines are not read aloud. */
+internal fun withoutCatechismUrls(text: String): String = catechismReferenceLinks(text).first
+
 /** Prayer text in the reader font; a soft glass wash while it is being read aloud. */
 @Composable
 internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Modifier = Modifier, measured: Boolean = false, readingMeasure: Dp? = null) {
@@ -2879,19 +2900,25 @@ internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Mod
     val wash by animateColorAsState(if (highlighted) {
         if (measured) p.sunken else p.glassStrong
     } else Color.Transparent, tween(300), label = "wash")
-    val reading = withLiturgicalSigla(text, if (measured) rubricSigil() else prayerQuietSigil())
-    // The novena's source reference is a real link, not another copy of the official text.
-    // Only annotate official Catechism archive URLs; no arbitrary links from devotional prose.
+    // A line that is only an official Catechism URL is not shown or read aloud: the reference
+    // line just above it ("CEC 2697") becomes the link. No links from devotional prose.
+    val catechismLinks = remember(text) { catechismReferenceLinks(text) }
+    val reading = withLiturgicalSigla(catechismLinks.first, if (measured) rubricSigil() else prayerQuietSigil())
+    val linkStyle = TextLinkStyles(
+        style = SpanStyle(color = p.textSecondary, textDecoration = TextDecoration.Underline),
+        focusedStyle = SpanStyle(color = p.textPrimary, textDecoration = TextDecoration.Underline),
+        pressedStyle = SpanStyle(color = p.textPrimary, textDecoration = TextDecoration.Underline)
+    )
     val linkedReading = buildAnnotatedString {
         append(reading)
-        Regex("https://www\\.vatican\\.va/archive/(?:catechism_sp|ENG0015|cathechism_po)/[^\\s]+")
-            .findAll(reading.text).forEach { match ->
-                if (com.example.data.repository.CatechismWebPolicy.isOfficial(match.value)) {
-                    addLink(LinkAnnotation.Url(match.value, TextLinkStyles(style = SpanStyle(
-                        color = p.textSecondary, textDecoration = TextDecoration.Underline
-                    ))), match.range.first, match.range.last + 1)
-                }
+        var from = 0
+        catechismLinks.second.forEach { (label, url) ->
+            val at = reading.text.indexOf(label, from)
+            if (at >= 0) {
+                addLink(LinkAnnotation.Url(url, linkStyle), at, at + label.length)
+                from = at + label.length
             }
+        }
     }
     Text(
         text = linkedReading,
