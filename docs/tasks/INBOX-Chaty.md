@@ -13,6 +13,8 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ## Mensaje actual · 7-dic: FIX-5d integrado; primeros viernes con cambios
 
+> **Regla 11 nueva (7-dic):** desde ahora tú ejecutas los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies. Pon los resultados y la lámina `_contact.png` en el REPORT. El coordinador ya no repite esas pruebas; las detalla el [README](README.md#protocolo).
+
 Crítica completa: [FIXES-CRITICA-INTERFAZ-4](../review/FIXES-CRITICA-INTERFAZ-4.md).
 
 **FIX-5d (`ae16fd1e`): aprobado con cambios e integrado** (CSS, tiempo límite, comprobador y REPORT, sin las capturas de vatican.va). El coordinador compiló y pasó `CatechismStyleResultTest`. A1–A5 son seguimientos menores: hazlos al final, en una rama nueva `ext/fix-5e`.
