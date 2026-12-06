@@ -15,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -145,7 +146,9 @@ class MassSourceGuideShotTest(private val language: AppLanguage, private val dar
         apiOption.performClick()
 
         mass.performScrollToNode(hasTestTag("mass_source_note"))
-        compose.onNodeWithText(tr("Lecturas del Día", "Ave", "Liturgia Diária"), substring = true).assertIsDisplayed()
+        val attribution = hasAnyAncestor(hasTestTag("mass_source_note"))
+        compose.onNode(attribution and hasText(tr("Lecturas del Día", "Ave", "Liturgia Diária"), substring = true))
+            .assertIsDisplayed()
         capture("api")
         mass.performScrollToNode(hasTestTag("mass_source_selector"))
         selector.assertTextContains("API", substring = true)

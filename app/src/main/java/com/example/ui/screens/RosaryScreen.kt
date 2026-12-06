@@ -2319,22 +2319,8 @@ private fun OptionsSheet(
         }
         if (spec.isMercy) {
             Spacer(Modifier.height(24.dp))
-            Column(Modifier.padding(horizontal = design.spacing.gutter + 8.dp)) {
-                Text(
-                    lang.pick(
-                        "«A las tres de la tarde implora mi misericordia… En esta hora nada le será negado al alma que lo pida».",
-                        "“At three o’clock, implore My mercy… In this hour nothing will be denied the soul that makes a request of Me.”",
-                        "«Às três horas da tarde, implora a minha misericórdia… Nesta hora, nada será negado à alma que o pedir»."
-                    ),
-                    style = styles.reading.copy(fontStyle = androidx.compose.ui.text.font.FontStyle.Italic),
-                    color = p.textPrimary
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    lang.pick("Diario de Santa Faustina", "Diary of Saint Faustina", "Diário de Santa Faustina"),
-                    style = styles.footnote, color = p.textSecondary
-                )
-            }
+            MercyPracticeGuide(lang, MercyPractice.CHAPLET,
+                Modifier.padding(horizontal = if (landscape) 8.dp else design.spacing.gutter))
         }
     }
     AppSheet(
