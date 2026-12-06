@@ -7,7 +7,7 @@
     <string name="widget_my_path_description">Today\'s habits and the novena or reading plan in progress</string>
     <string name="widget_practices_label">My practices</string>
     <string name="widget_practices_description">Today\'s count of the rule\'s practices, with a word of encouragement</string>
-    <string name="widget_temptations_label">Victories</string>
+    <string name="widget_temptations_label">Temptations and victories</string>
     <string name="widget_temptations_description">See today\'s victories and open the form to record a victory</string>
     <string name="widget_temptations_today">Today</string>
     <string name="widget_temptations_victories">Record</string>

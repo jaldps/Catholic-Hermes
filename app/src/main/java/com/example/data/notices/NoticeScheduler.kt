@@ -96,7 +96,8 @@ object NoticeScheduler {
         val notices = catalog.load()
         val rules = if (settings.anyEnabled) runCatching { UserPreferencesStore(app).preferences.first().calendarRules }
             .getOrDefault(com.example.data.liturgy.CalendarRules()) else com.example.data.liturgy.CalendarRules()
-        val noticeContext = NoticeContext(rules, settings.obligationDays)
+        val noticeContext = NoticeContext(rules, settings.obligationDays, obligationFollowTransfer = settings.obligationFollowTransfer,
+            fridayPenance = settings.fridayPenance)
         var scheduled = 0
         for (type in NoticeType.entries) {
             val pref = settings.pref(type)
@@ -142,7 +143,7 @@ object NoticeScheduler {
         val language = prefs?.language ?: AppLanguage.fromCode("")
         val progress = if (type == NoticeType.NOVENA_DAY || type == NoticeType.PLAN_DAY) NoticeProgress.load(app) else null
         val noticeContext = NoticeContext(prefs?.calendarRules ?: com.example.data.liturgy.CalendarRules(), settings.obligationDays,
-            progress?.novenaNotice, progress?.planNotice)
+            progress?.novenaNotice, progress?.planNotice, settings.obligationFollowTransfer, settings.fridayPenance)
         val message = NoticeSelector.select(type, today, notices, noticeContext, language) ?: return
         try { NotificationManagerCompat.from(app).notify(requestCode(type), buildNotification(app, message)) }
         catch (_: SecurityException) { /* Notifications can be declined independently. */ }

@@ -3,6 +3,7 @@ package com.example.data.news
 import androidx.compose.runtime.compositionLocalOf
 import com.example.data.liturgy.BibleReferenceQuery
 import com.example.data.liturgy.FoundationRef
+import com.example.data.liturgy.ScriptureRange
 import com.example.data.liturgy.ScriptureReference
 import com.example.data.liturgy.parseFoundation
 import com.example.data.models.AppLanguage
@@ -16,7 +17,7 @@ internal val LocalMassApiLoader = compositionLocalOf<MassApiLoader?> { null }
 
 internal enum class MassReadingOrigin { VATICAN, API, INCLUDED }
 
-internal data class SourcedMassSection(val section: MassSection, val origin: MassReadingOrigin)
+internal data class SourcedMassSection(val section: MassSection, val origin: MassReadingOrigin, val fromCache: Boolean = false)
 
 private enum class Slot { FIRST, PSALM, SECOND, SEQUENCE, ACCLAMATION, GOSPEL }
 
@@ -122,14 +123,19 @@ internal fun selectMassReadings(
     included: List<MassSection>,
     language: AppLanguage,
     includesSecond: Boolean,
-    calendarMatches: Boolean
+    calendarMatches: Boolean,
+    vaticanCached: Boolean = false,
+    apiCached: Boolean = false
 ): List<SourcedMassSection> {
-    fun List<MassSection>.from(origin: MassReadingOrigin) = map { SourcedMassSection(it, origin) }
-    if (preference == MassReadingPreference.API && api.isNotEmpty()) return api.from(MassReadingOrigin.API)
-    if (vatican.isEmpty()) return api.from(MassReadingOrigin.API).ifEmpty { included.from(MassReadingOrigin.INCLUDED) }
+    fun List<MassSection>.from(origin: MassReadingOrigin, cached: Boolean = false) = map { SourcedMassSection(it, origin, cached) }
+    val hasVatican = vatican.any { it.text.isNotBlank() }
+    val hasApi = api.any { it.text.isNotBlank() }
+    if (!hasApi && !hasVatican) return included.from(MassReadingOrigin.INCLUDED)
+    val apiFirst = if (vaticanCached == apiCached) preference == MassReadingPreference.API else vaticanCached
+    if (hasApi && (apiFirst || !hasVatican)) return api.from(MassReadingOrigin.API, apiCached)
 
-    val original = vatican.from(MassReadingOrigin.VATICAN)
-    if (api.isEmpty() || !calendarMatches || hasCoreMassReadings(vatican, includesSecond)) return original
+    val original = vatican.from(MassReadingOrigin.VATICAN, vaticanCached)
+    if (!hasApi || !calendarMatches || hasCoreMassReadings(vatican, includesSecond)) return original
     val a = slots(vatican)
     val b = slots(api)
     if (listOf(a, b).any { set -> set.any { it.first == null } || set.distinctBy { it.first }.size != set.size }) return original
@@ -145,8 +151,34 @@ internal fun selectMassReadings(
     }
     if (same < 2) return original
     return Slot.entries.mapNotNull { slot ->
-        first[slot]?.let { SourcedMassSection(it, MassReadingOrigin.VATICAN) }
-            ?: supplemental[slot]?.takeIf { slot in core && (slot != Slot.SECOND || includesSecond) && it.text.isNotBlank() }
-                ?.let { SourcedMassSection(it, MassReadingOrigin.API) }
+        val primary = first[slot]
+        val secondary = supplemental[slot]?.takeIf { slot in core && (slot != Slot.SECOND || includesSecond) && it.text.isNotBlank() }
+        when {
+            primary?.text?.isNotBlank() == true -> SourcedMassSection(primary, MassReadingOrigin.VATICAN, vaticanCached)
+            secondary != null -> SourcedMassSection(secondary, MassReadingOrigin.API, apiCached)
+            primary != null -> SourcedMassSection(primary, MassReadingOrigin.VATICAN, vaticanCached)
+            else -> null
+        }
     }
+}
+
+internal fun differentMassGospels(first: List<MassSection>, second: List<MassSection>, language: AppLanguage): Boolean {
+    fun gospels(sections: List<MassSection>) = slots(sections).mapNotNull { (role, section) ->
+        if (role == Slot.GOSPEL) exactCitation(section, language) else null
+    }
+    val firstGospels = gospels(first)
+    val secondGospels = gospels(second)
+    if (firstGospels.isEmpty() || secondGospels.isEmpty()) return false
+    return firstGospels.none { (book, ranges) ->
+        secondGospels.any { (otherBook, otherRanges) ->
+            book == otherBook && ranges.any { range -> otherRanges.any(range::overlaps) }
+        }
+    }
+}
+
+private fun ScriptureRange.overlaps(other: ScriptureRange): Boolean {
+    fun position(chapter: Int, verse: Int) = (chapter.toLong() shl 32) + verse
+    val start = maxOf(position(chapter, verseStart ?: 1), position(other.chapter, other.verseStart ?: 1))
+    val end = minOf(position(endChapter, verseEnd ?: Int.MAX_VALUE), position(other.endChapter, other.verseEnd ?: Int.MAX_VALUE))
+    return start <= end
 }

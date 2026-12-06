@@ -22,6 +22,7 @@ enum class NoticeType(val id: String, val group: NoticeGroup, val defaultHour: I
     FEAST_DAY("feast_day", NoticeGroup.FEASTS, 8, 0),
     SUNDAY_MASS("sunday_mass", NoticeGroup.REMINDERS, 18, 0),
     HOLY_DAY_OF_OBLIGATION("holy_day_of_obligation", NoticeGroup.REMINDERS, 19, 30),
+    FAST_ABSTINENCE("fast_abstinence", NoticeGroup.REMINDERS, 19, 0),
     NOVENA_DAY("novena_day", NoticeGroup.REMINDERS, 9, 0),
     PLAN_DAY("plan_day", NoticeGroup.REMINDERS, 8, 30),
     ROSARY_EVENING("rosary_evening", NoticeGroup.REMINDERS, 20, 0),
@@ -106,17 +107,23 @@ object ObligationDays {
     val KEYS: Set<String> = ALL.map { it.key }.toSet()
 
     /**
-     * The holy day kept on [date] among those the person selected, or null. Sundays are left to the Sunday notice. A
-     * fixed solemnity counts only on its own date: whether the obligation follows a rubrical transfer is again a
-     * conference decision, so a transferred day is not announced as one of precept.
+     * The holy day kept on [date] among those the person selected, or null. Sundays use their own notice.
+     * A fixed solemnity follows the calendar's transfer when the reader has chosen that local rule.
      */
-    fun on(date: CalendarDate, rules: CalendarRules, selected: Set<String>): String? {
+    fun on(date: CalendarDate, rules: CalendarRules, selected: Set<String>, followTransfer: Boolean = false): String? {
         if (selected.isEmpty() || date.isSunday) return null
         val info = LiturgicalCalendar.dayInfo(date, rules)
         val day = ALL.firstOrNull { it.key == info.lectionaryKey && it.key in selected } ?: return null
         if (info.rank != CelebrationRank.SOLEMNITY) return null
-        if (day.month != null && (date.month != day.month || date.day != day.day)) return null
+        if (day.month != null && (date.month != day.month || date.day != day.day) && !followTransfer) return null
         return day.key
+    }
+
+    internal fun transferFrom(date: CalendarDate, rules: CalendarRules, selected: Set<String>): Pair<String, CalendarDate>? {
+        val day = ALL.firstOrNull { it.key in selected && it.month == date.month && it.day == date.day } ?: return null
+        val target = LiturgicalCalendar.transferredFixedDay(date, rules) ?: return null
+        val celebration = LiturgicalCalendar.dayInfo(target, rules)
+        return if (celebration.rank == CelebrationRank.SOLEMNITY && celebration.lectionaryKey == day.key) day.key to target else null
     }
 }
 
@@ -131,7 +138,9 @@ data class NoticeContext(
     val rules: CalendarRules = CalendarRules(),
     val obligationDays: Set<String> = emptySet(),
     val novena: NovenaNoticeData? = null,
-    val plan: PlanNoticeData? = null
+    val plan: PlanNoticeData? = null,
+    val obligationFollowTransfer: Boolean = false,
+    val fridayPenance: FridayPenance = FridayPenance.OFF
 )
 
 /** What a notification shows and where its tap leads ([action] is an AppDestination name). */
@@ -208,8 +217,28 @@ object NoticeSelector {
             }
             NoticeType.SUNDAY_MASS -> if (date.isoDayOfWeek != 6) null
                 else notices.reminders[type.id]?.let { message(type.id, it) }
-            NoticeType.HOLY_DAY_OF_OBLIGATION -> ObligationDays.on(date.plusDays(1), rules, context.obligationDays)?.let { key ->
-                notices.reminders[type.id]?.let { message("${type.id}.$key", it) }
+            NoticeType.HOLY_DAY_OF_OBLIGATION -> {
+                val tomorrow = date.plusDays(1)
+                val key = ObligationDays.on(tomorrow, rules, context.obligationDays, context.obligationFollowTransfer)
+                if (key != null) {
+                    notices.reminders[type.id]?.let { message("${type.id}.$key", it) }
+                } else if (!context.obligationFollowTransfer) {
+                    ObligationDays.transferFrom(tomorrow, rules, context.obligationDays)?.let { (movedKey, target) ->
+                        val locale = java.util.Locale.forLanguageTag(language.code)
+                        val day = java.time.LocalDate.of(target.year, target.month, target.day)
+                            .format(java.time.format.DateTimeFormatter.ofLocalizedDate(java.time.format.FormatStyle.FULL).withLocale(locale))
+                        val title = LocalizedText("Una solemnidad trasladada", "A transferred solemnity", "Uma solenidade transferida")
+                        val body = LocalizedText(
+                            "Este año la celebración se traslada al $day. Consulta en tu parroquia si se mantiene el precepto.",
+                            "This year the celebration moves to $day. Ask your parish whether the obligation still applies.",
+                            "Neste ano, a celebração passa para $day. Consulte sua paróquia para saber se o preceito continua a valer."
+                        )
+                        NoticeMessage(type, "${type.id}.$movedKey.transfer", title.get(language), body.get(language), "BIBLE")
+                    }
+                } else null
+            }
+            NoticeType.FAST_ABSTINENCE -> penanceOn(date.plusDays(1), rules, context.fridayPenance)?.let {
+                NoticeMessage(type, type.id, it.tomorrow.get(language), it.requirements.get(language), "HOME")
             }
             NoticeType.CONFESSION_GENTLE -> if (!isFirstSaturdayOfMonth(date)) null
                 else notices.reminders[type.id]?.let { message(type.id, it) }

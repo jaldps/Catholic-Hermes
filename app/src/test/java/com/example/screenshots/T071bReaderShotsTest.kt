@@ -85,7 +85,7 @@ class T071bReaderShotsTest {
                     CompositionLocalProvider(LocalInspectionMode provides true, LocalPreferencesStore provides store) {
                         val items = AppDestination.tabs.map { d ->
                             val (outline, solid) = AppIcons.pair(d.iconSlot)
-                            AppNavItem(d.tabLabel(lang), outline, solid, d.tag, d.compactTabLabel(lang))
+                            AppNavItem(d.dockTitle(lang), outline, solid, d.tag)
                         }
                         AppScaffold("Orar", items, AppDestination.tabs.indexOf(AppDestination.PRAYERS), {}) {
                             key(office.intValue) {

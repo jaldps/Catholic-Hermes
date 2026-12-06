@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.liturgy.CalendarRules
 import com.example.data.liturgy.LiturgicalCalendar
 import com.example.data.models.AppLanguage
+import com.example.data.notices.FridayPenance
 import com.example.data.notices.NoticeContext
 import com.example.data.notices.NoticeGroup
 import com.example.data.notices.NoticeMessage
@@ -63,6 +64,7 @@ internal fun noticeTitle(type: NoticeType, lang: AppLanguage): String = when (ty
     NoticeType.FEAST_DAY -> lang.pick3("Día de la fiesta", "Day of the feast", "Dia da festa")
     NoticeType.SUNDAY_MASS -> lang.pick3("Misa del domingo", "Sunday Mass", "Missa do domingo")
     NoticeType.HOLY_DAY_OF_OBLIGATION -> lang.pick3("Días de precepto", "Holy days of obligation", "Dias de preceito")
+    NoticeType.FAST_ABSTINENCE -> lang.pick3("Ayuno y abstinencia", "Fasting and abstinence", "Jejum e abstinência")
     NoticeType.NOVENA_DAY -> lang.pick3("Día de la novena", "Novena day", "Dia da novena")
     NoticeType.PLAN_DAY -> lang.pick3("Día del plan de lectura", "Reading plan day", "Dia do plano de leitura")
     NoticeType.ROSARY_EVENING -> lang.pick3("Rosario de la tarde", "Evening Rosary", "Terço da tarde")
@@ -77,6 +79,7 @@ internal fun noticeCadence(type: NoticeType, lang: AppLanguage): String = when (
     NoticeType.FEAST_DAY -> lang.pick3("Ese mismo día", "On the day", "No próprio dia")
     NoticeType.SUNDAY_MASS -> lang.pick3("Los sábados", "On Saturdays", "Aos sábados")
     NoticeType.HOLY_DAY_OF_OBLIGATION -> lang.pick3("La víspera de los días que elijas", "The eve of the days you choose", "Na véspera dos dias que escolher")
+    NoticeType.FAST_ABSTINENCE -> lang.pick3("La víspera", "The evening before", "Na véspera")
     NoticeType.NOVENA_DAY -> lang.pick3("Cada día, si hay una novena en curso", "Daily, while a novena is in progress", "Cada dia, se houver uma novena em curso")
     NoticeType.PLAN_DAY -> lang.pick3("Cada día, si hay un plan en curso", "Daily, while a plan is in progress", "Cada dia, se houver um plano em curso")
     NoticeType.ROSARY_EVENING, NoticeType.EXAMEN_NIGHT -> lang.pick3("Cada día", "Every day", "Todos os dias")
@@ -109,7 +112,8 @@ private fun example(type: NoticeType, settings: NoticeSettings, lang: AppLanguag
     val notices = NoticesCatalog.default.load() ?: return null
     val sample = NoticeContext(CalendarRules(), settings.obligationDays.ifEmpty { ObligationDays.KEYS },
         NovenaNoticeData(com.example.data.models.LocalizedText("San José", "Saint Joseph", "São José"), 3),
-        PlanNoticeData(com.example.data.models.LocalizedText("La Biblia en un año", "The Bible in a year", "A Bíblia em um ano"), 12))
+        PlanNoticeData(com.example.data.models.LocalizedText("La Biblia en un año", "The Bible in a year", "A Bíblia em um ano"), 12),
+        settings.obligationFollowTransfer, settings.fridayPenance)
     val from = LiturgicalCalendar.today()
     val date = NoticeSelector.nextOccurrence(type, from, notices, sample) ?: return null
     return NoticeSelector.select(type, date, notices, sample, lang)
@@ -137,6 +141,7 @@ internal fun NoticeSettingsSection(
     val is24h = remember(context) { DateFormat.is24HourFormat(context) }
     var sheetFor by remember { mutableStateOf<NoticeType?>(null) }
     var obligationSheet by remember { mutableStateOf(false) }
+    var enableFastingWhenSaved by remember { mutableStateOf(false) }
 
     fun reschedule(write: suspend () -> Unit, message: String) {
         PersonalDataCommands.submit("reminders") {
@@ -149,6 +154,11 @@ internal fun NoticeSettingsSection(
     fun toggle(type: NoticeType, enabled: Boolean) {
         val current = settings ?: return
         if (!current.available) return
+        if (enabled && type == NoticeType.FAST_ABSTINENCE) {
+            enableFastingWhenSaved = true
+            sheetFor = type
+            return
+        }
         if (enabled) onFirstEnable()
         if (enabled && type == NoticeType.HOLY_DAY_OF_OBLIGATION && current.obligationDays.isEmpty()) obligationSheet = true
         reschedule({ store.setEnabled(type, enabled) }, lang.pick3("Aviso actualizado.", "Notice updated.", "Aviso atualizado."))
@@ -178,7 +188,12 @@ internal fun NoticeSettingsSection(
                         clickLabel = lang.pick3("Configurar aviso", "Configure notice", "Configurar aviso"),
                         onOpen = {
                             if (settings?.available != true) return@NoticeRow
-                            if (type == NoticeType.HOLY_DAY_OF_OBLIGATION && pref?.enabled == true) obligationSheet = true else sheetFor = type
+                            if (type == NoticeType.HOLY_DAY_OF_OBLIGATION && pref?.enabled == true) {
+                                obligationSheet = true
+                            } else {
+                                enableFastingWhenSaved = false
+                                sheetFor = type
+                            }
                         },
                         onToggle = { toggle(type, it) },
                         position = groupPosition(i, types.size)
@@ -198,13 +213,41 @@ internal fun NoticeSettingsSection(
         var hour by remember(open) { mutableIntStateOf(pref.hour) }
         var minute by remember(open) { mutableIntStateOf(pref.minute) }
         // The catalog is parsed once and cached (normally already by the scheduler at start), so this is cheap.
-        val preview = remember(open, lang) { runCatching { example(open, current, lang) }.getOrNull() }
-        AppSheet(onDismiss = { sheetFor = null }, tag = "notice_sheet") {
+        var fridayPenance by remember(open) { mutableStateOf(current.fridayPenance) }
+        val preview = remember(open, lang, current, fridayPenance) {
+            runCatching { example(open, current.copy(fridayPenance = fridayPenance), lang) }.getOrNull()
+        }
+        AppSheet(onDismiss = {
+            sheetFor = null
+            enableFastingWhenSaved = false
+        }, tag = "notice_sheet") {
             Column(Modifier.padding(horizontal = design.spacing.gutter)) {
                 Text(noticeTitle(open, lang), style = styles.title2, color = p.textPrimary)
                 Spacer(Modifier.height(2.dp))
                 Text(noticeCadence(open, lang), style = styles.footnote, color = p.textSecondary)
                 Spacer(Modifier.height(14.dp))
+                if (open == NoticeType.FAST_ABSTINENCE) {
+                    Text(lang.pick3("En mi país, los viernes fuera de Cuaresma…", "In my country, on Fridays outside Lent…",
+                        "No meu país, às sextas-feiras fora da Quaresma…"), style = styles.subhead, color = p.textPrimary)
+                    Spacer(Modifier.height(8.dp))
+                    val options = listOf(
+                        FridayPenance.MEAT to lang.pick3("Abstinencia de carne", "Abstinence from meat", "Abstinência de carne"),
+                        FridayPenance.OTHER to lang.pick3("Otra penitencia u obra de caridad", "Another penance or work of charity", "Outra penitência ou obra de caridade"),
+                        FridayPenance.OFF to lang.pick3("No avisar", "No reminder", "Sem aviso")
+                    )
+                    options.forEachIndexed { index, (option, label) ->
+                        val checked = fridayPenance == option
+                        AppGroupedRow(title = label, position = groupPosition(index, options.size),
+                            checked = checked, onClick = { fridayPenance = option }, tag = "notice_friday_${option.id}",
+                            trailing = { AppSwitch(checked, onCheckedChange = null) })
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Text(lang.pick3("Los viernes de Cuaresma conservan el aviso de abstinencia.",
+                        "Fridays in Lent still have an abstinence reminder.",
+                        "As sextas-feiras da Quaresma continuam com aviso de abstinência."),
+                        style = styles.footnote, color = p.textSecondary)
+                    Spacer(Modifier.height(14.dp))
+                }
                 TimeWheel(hour = pref.hour, minute = pref.minute, is24h = is24h, lang = lang,
                     onChange = { h, m -> hour = h; minute = m }, modifier = Modifier.testTag("notice_time_wheel"))
                 preview?.let { message ->
@@ -219,7 +262,16 @@ internal fun NoticeSettingsSection(
                     onClick = {
                         val (h, m) = hour to minute
                         sheetFor = null
-                        reschedule({ store.setTime(open, h, m) }, lang.pick3("Horario actualizado.", "Time updated.", "Horário atualizado."))
+                        if (open == NoticeType.FAST_ABSTINENCE) {
+                            val choice = fridayPenance
+                            val enable = enableFastingWhenSaved
+                            enableFastingWhenSaved = false
+                            if (enable) onFirstEnable()
+                            reschedule({ store.setFridayPenance(choice, h, m, enable) },
+                                lang.pick3("Aviso actualizado.", "Notice updated.", "Aviso atualizado."))
+                        } else {
+                            reschedule({ store.setTime(open, h, m) }, lang.pick3("Horario actualizado.", "Time updated.", "Horário atualizado."))
+                        }
                     },
                     tag = "notice_save"
                 )
@@ -230,6 +282,7 @@ internal fun NoticeSettingsSection(
 
     if (obligationSheet && current != null) {
         var chosen by remember { mutableStateOf(current.obligationDays) }
+        var followTransfer by remember { mutableStateOf(current.obligationFollowTransfer) }
         AppSheet(onDismiss = { obligationSheet = false }, tag = "obligation_sheet",
             title = noticeTitle(NoticeType.HOLY_DAY_OF_OBLIGATION, lang)) {
             Text(
@@ -260,13 +313,25 @@ internal fun NoticeSettingsSection(
                 }
             }
             Column(Modifier.padding(horizontal = design.spacing.gutter)) {
+                Spacer(Modifier.height(12.dp))
+                AppGroupedRow(
+                    title = lang.pick3("Si la solemnidad se traslada, mi país mantiene el precepto en el día trasladado",
+                        "My country keeps the obligation on the day to which a solemnity is moved",
+                        "Se a solenidade mudar de data, meu país mantém o preceito na nova data"),
+                    position = GroupPosition.Single,
+                    checked = followTransfer,
+                    onClick = { followTransfer = !followTransfer },
+                    tag = "obligation_follow_transfer",
+                    trailing = { AppSwitch(followTransfer, onCheckedChange = null) }
+                )
                 Spacer(Modifier.height(18.dp))
                 AppPrimaryCapsule(
                     label = lang.pick3("Guardar", "Save", "Salvar"),
                     onClick = {
                         val days = chosen
+                        val follow = followTransfer
                         obligationSheet = false
-                        reschedule({ store.setObligationDays(days) }, lang.pick3("Días de precepto guardados.", "Holy days saved.", "Dias de preceito guardados."))
+                        reschedule({ store.setObligationDays(days, follow) }, lang.pick3("Días de precepto guardados.", "Holy days saved.", "Dias de preceito guardados."))
                     },
                     tag = "obligation_save"
                 )

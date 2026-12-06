@@ -17,18 +17,26 @@ import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import java.util.Locale
 
-internal enum class MassReadingsProvider { AVE, LECTURAS_DEL_DIA, LITURGIA_DIARIA }
+internal enum class MassReadingsProvider(val language: AppLanguage) {
+    AVE(AppLanguage.EN), LECTURAS_DEL_DIA(AppLanguage.ES), LITURGIA_DIARIA(AppLanguage.PT);
+
+    companion object {
+        fun forLanguage(language: AppLanguage): MassReadingsProvider = entries.first { it.language == language }
+    }
+}
 
 internal data class ApiMassReadings(
     val provider: MassReadingsProvider,
     val title: String,
     val link: String,
     val sections: List<MassSection>,
-    val edition: String? = null
+    val edition: String? = null,
+    val fromCache: Boolean = false
 )
 
 internal class MassReadingsApi(
-    private val client: OkHttpClient = VaticanNewsFetcher.defaultClient()
+    private val client: OkHttpClient = VaticanNewsFetcher.defaultClient(),
+    private val cache: VaticanReadingsCache? = null
 ) {
     /** Provider calendars, keyed by the requested civil date in the selected language. */
     suspend fun load(
@@ -42,22 +50,22 @@ internal class MassReadingsApi(
         } catch (_: DateTimeParseException) {
             return@withContext null
         }
-        val url = when (language) {
-            AppLanguage.EN -> "https://ave-daily.vercel.app/data/readings/${date.take(7)}.json"
-            AppLanguage.ES -> spanishPage(date)
-            AppLanguage.PT -> portugueseEndpoint(day)
+        val provider = MassReadingsProvider.forLanguage(language)
+        val url = when (provider) {
+            MassReadingsProvider.AVE -> "https://ave-daily.vercel.app/data/readings/${date.take(7)}.json"
+            MassReadingsProvider.LECTURAS_DEL_DIA -> spanishPage(date)
+            MassReadingsProvider.LITURGIA_DIARIA -> portugueseEndpoint(day)
         }
         val request = Request.Builder()
             .url(url)
             .header("User-Agent", "SanctaFides/1.0 (Catholic companion app)")
             .build()
-        val body = client.awaitText(request) ?: return@withContext null
-        try {
-            when (language) {
-                AppLanguage.EN -> english(body, day)
-                AppLanguage.ES -> spanish(body, day, resolvePassage)
-                AppLanguage.PT -> portuguese(body, day)
-            }
+        fun parse(body: String): ApiMassReadings? = try {
+            when (provider) {
+                MassReadingsProvider.AVE -> english(body, day)
+                MassReadingsProvider.LECTURAS_DEL_DIA -> spanish(body, day, resolvePassage)
+                MassReadingsProvider.LITURGIA_DIARIA -> portuguese(body, day)
+            }?.takeIf { result -> result.sections.any { it.text.isNotBlank() } }
         } catch (error: IOException) {
             AppLog.failure(LogEvent.READINGS_PARSE, error)
             null
@@ -65,6 +73,12 @@ internal class MassReadingsApi(
             AppLog.failure(LogEvent.READINGS_PARSE, error)
             null
         }
+        val body = client.awaitText(request)
+        val live = body?.let(::parse)
+        if (body != null && live != null) {
+            cache?.writeApi(language, date, body)
+            live
+        } else cache?.readApi(language, date)?.let(::parse)?.copy(fromCache = true)
     }
 
     companion object {

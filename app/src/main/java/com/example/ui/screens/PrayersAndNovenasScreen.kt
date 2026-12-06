@@ -1,5 +1,6 @@
 package com.example.ui.screens
 
+import com.example.ui.AppDestination
 import android.content.Context
 import android.content.Intent
 import androidx.compose.animation.Crossfade
@@ -132,6 +133,9 @@ import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.PrayerDetailsCatalog
 import com.example.data.models.PrayerDetails
 import com.example.data.models.NovenaPromise
+import com.example.ui.design.AppSheet
+import com.example.ui.design.AppListRow
+import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppActionBar
 import com.example.ui.design.AppBanner
 import com.example.ui.design.AppCard
@@ -401,9 +405,7 @@ fun PrayersAndNovenasScreen(
         item(key = "prayers_screen_title") {
             AppHeroHeader(
                 assetPath = "heroes/lumen/prayers_lily.jpg",
-                title = if (LocalAppTextStyles.current.body.fontSize.value * LocalDensity.current.fontScale > 22f)
-                    currentLanguage.pick("Orar", "Pray", "Orar")
-                else currentLanguage.pick("Oraciones", "Prayers", "Orações"),
+                title = AppDestination.PRAYERS.title(currentLanguage),
                 eyebrow = currentLanguage.pick("Ora sin cesar", "Pray without ceasing", "Orai sem cessar"),
                 height = 260.dp,
                 titleTag = "prayers_title"
@@ -2270,6 +2272,8 @@ internal fun NovenaOverviewView(
     val styles = LocalAppTextStyles.current
     val p = design.palette
     val context = LocalContext.current
+    var showMercyGuide by rememberSaveable(novena.id) { mutableStateOf(false) }
+    val isMercyNovena = novena.id == "novena-a-la-divina-misericordia"
     var confirmReset by remember { mutableStateOf(false) }
     val title = novena.title.get(currentLanguage)
     AppInlineTitle(title)
@@ -2352,6 +2356,14 @@ internal fun NovenaOverviewView(
                 )
             }
         }
+        if (isMercyNovena) item(key = "mercy_guide") {
+            AppListGroup {
+                AppListRow(title = mercyPracticeTitle.get(currentLanguage),
+                    subtitle = currentLanguage.pick("El calendario y las nueve intenciones", "When to begin and the nine intentions",
+                        "Quando começar e as nove intenções"),
+                    onClick = { showMercyGuide = true }, modifier = Modifier.testTag("open_mercy_novena_guide"))
+            }
+        }
         if (days.isNotEmpty()) item(key = "days_header") {
             PrayerSectionHeader(
                 currentLanguage.pick("Días", "Days", "Dias"),
@@ -2414,6 +2426,13 @@ internal fun NovenaOverviewView(
                     trailing = {}
                 )
             }
+        }
+    }
+
+    if (showMercyGuide && isMercyNovena) {
+        AppSheet(onDismiss = { showMercyGuide = false }, title = mercyPracticeTitle.get(currentLanguage),
+            tag = "mercy_novena_guide_sheet") {
+            MercyPracticeGuide(currentLanguage, MercyPractice.NOVENA, Modifier.padding(horizontal = design.spacing.gutter))
         }
     }
 

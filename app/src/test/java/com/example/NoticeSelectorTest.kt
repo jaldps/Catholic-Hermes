@@ -2,6 +2,9 @@ package com.example
 
 import com.example.data.liturgy.CalendarDate
 import com.example.data.liturgy.CalendarRules
+import com.example.data.liturgy.LiturgicalCalendar
+import com.example.data.notices.FridayPenance
+import com.example.data.notices.ObligationDays
 import com.example.data.models.AppLanguage
 import com.example.data.models.LocalizedText
 import com.example.data.notices.NoticeCelebrations
@@ -144,6 +147,49 @@ class NoticeSelectorTest {
         val ascension = NoticeContext(CalendarRules(ascensionOnSunday = true), setOf("ascension"))
         assertNull(pick(NoticeType.HOLY_DAY_OF_OBLIGATION, d(2026, 5, 16), ascension))
         assertNotNull(pick(NoticeType.HOLY_DAY_OF_OBLIGATION, d(2026, 5, 13), NoticeContext(obligationDays = setOf("ascension"))))
+    }
+
+    @Test fun chooseWhetherTheObligationFollowsATransfer() {
+        val type = NoticeType.HOLY_DAY_OF_OBLIGATION
+        val off = NoticeContext(obligationDays = setOf("immaculate_conception"))
+        val on = off.copy(obligationFollowTransfer = true)
+        assertNull(ObligationDays.on(d(2024, 12, 8), on.rules, on.obligationDays, true))
+        assertNull(pick(type, d(2024, 12, 7), on))
+        assertTrue(pick(type, d(2024, 12, 7), off)!!.body.contains("9 de diciembre"))
+        assertNull(pick(type, d(2024, 12, 8), off))
+        assertEquals("Víspera de precepto", pick(type, d(2024, 12, 8), on)!!.title)
+        for (year in listOf(2025, 2026)) {
+            assertEquals(pick(type, d(year, 12, 7), off), pick(type, d(year, 12, 7), on))
+        }
+
+        // 2008: 19 March fell in Holy Week. The General Calendar keeps Saint Joseph on 15 March.
+        val joseph = off.copy(obligationDays = setOf("st_joseph"))
+        assertTrue(pick(type, d(2008, 3, 18), joseph)!!.body.contains("15 de marzo"))
+        assertNull(pick(type, d(2008, 3, 14), joseph))
+        assertEquals("holy_day_of_obligation.st_joseph",
+            pick(type, d(2008, 3, 14), joseph.copy(obligationFollowTransfer = true))!!.key)
+    }
+
+    @Test fun fastingAndFridayNoticesRespectTheCalendarAndLocalChoice() {
+        val type = NoticeType.FAST_ABSTINENCE
+        for (year in 2026..2028) {
+            val dates = listOf(LiturgicalCalendar.ashWednesday(year), LiturgicalCalendar.goodFriday(year))
+            for (day in dates) {
+                val message = pick(type, day.plusDays(-1))!!
+                assertEquals("Mañana es día de ayuno y abstinencia", message.title)
+                assertTrue(message.body.contains("18 a los 59"))
+                assertTrue(message.body.contains("desde los 14"))
+            }
+            assertEquals("Mañana es viernes: abstinencia de carne",
+                pick(type, LiturgicalCalendar.ashWednesday(year).plusDays(1))!!.title)
+            assertNull(pick(type, LiturgicalCalendar.sacredHeart(year).plusDays(-1),
+                none.copy(fridayPenance = FridayPenance.MEAT)))
+        }
+        assertNull(pick(type, d(2022, 3, 24), none.copy(fridayPenance = FridayPenance.MEAT))) // Annunciation
+        val ordinaryFridayEve = d(2026, 11, 12)
+        assertNull(pick(type, ordinaryFridayEve))
+        assertTrue(pick(type, ordinaryFridayEve, none.copy(fridayPenance = FridayPenance.OTHER))!!.title.contains("penitencia"))
+        assertTrue(pick(type, ordinaryFridayEve, none.copy(fridayPenance = FridayPenance.MEAT))!!.title.contains("abstinencia"))
     }
 
     @Test fun weeklyAndMonthlyRemindersAndPlans() {

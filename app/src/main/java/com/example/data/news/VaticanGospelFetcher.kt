@@ -31,7 +31,8 @@ data class VaticanDailyReadings(
     val sections: List<MassSection>,
     /** The Pope's words that follow the Gospel, with their attribution; shown apart from Scripture. */
     val commentary: String? = null,
-    val commentaryFromPapalSection: Boolean = false
+    val commentaryFromPapalSection: Boolean = false,
+    val fromCache: Boolean = false
 )
 
 sealed interface ReadingsResult {
@@ -252,18 +253,18 @@ class VaticanGospelFetcher(
 
     /** Readings for the requested civil date; an absent day is unavailable. */
     suspend fun today(language: AppLanguage, isoDate: String): ReadingsResult =
-        withContext(Dispatchers.IO) {
-            withTimeoutOrNull(TIMEOUT_MS) { fetch(language, isoDate) }
-                ?: ReadingsResult.Failure("timed out")
-        }
+        withContext(Dispatchers.IO) { fetch(language, isoDate) }
 
     private suspend fun fetch(language: AppLanguage, isoDate: String): ReadingsResult {
         val date = runCatching { LocalDate.parse(isoDate) }.getOrNull()
             ?: return ReadingsResult.Failure("invalid requested date")
-        val live = fetchLive(language, isoDate)
-        val feed = if (live is ReadingsResult.Success) live else {
+        val live = withTimeoutOrNull(TIMEOUT_MS) { fetchLive(language, isoDate) }
+            ?: ReadingsResult.Failure("timed out")
+        val feed = if (live is ReadingsResult.Success && live.readings.sections.any { it.text.isNotBlank() }) live else {
             val cached = cache?.read(language, isoDate)?.let { parse(it, isoDate, language) }
-            if (cached is ReadingsResult.Success) cached else live
+            if (cached is ReadingsResult.Success && cached.readings.sections.any { it.text.isNotBlank() }) {
+                ReadingsResult.Success(cached.readings.copy(fromCache = true, commentary = (live as? ReadingsResult.Success)?.readings?.commentary ?: cached.readings.commentary))
+            } else live
         }
         val readings = (feed as? ReadingsResult.Success)?.readings
         if (readings?.commentary != null || (rawLoader != null && htmlLoader == null)) return feed
@@ -294,7 +295,11 @@ class VaticanGospelFetcher(
     private suspend fun fetchLive(language: AppLanguage, isoDate: String): ReadingsResult = runCatching {
         val body = rawLoader?.invoke(language) ?: vaticanClient.awaitText(request(feedUrl(language)))
             ?: return@runCatching ReadingsResult.Failure("readings feed unavailable")
-        parse(body, isoDate, language).also { if (it is ReadingsResult.Success) cache?.write(language, isoDate, body) }
+        parse(body, isoDate, language).also {
+            if (it is ReadingsResult.Success && it.readings.sections.any { section -> section.text.isNotBlank() }) {
+                cache?.write(language, isoDate, body)
+            }
+        }
     }.getOrElse {
         if (it is CancellationException) throw it
         AppLog.failure(LogEvent.READINGS_FEED,it)

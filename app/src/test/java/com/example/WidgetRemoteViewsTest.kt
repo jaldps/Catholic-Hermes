@@ -90,7 +90,7 @@ class WidgetRemoteViewsTest {
 
     @Test fun temptationTotalsAndActionsStaySeparate() {
         val view = inflate(TemptationsWidget.views(app, 3, AppLanguage.PT))
-        assertEquals("Vitórias", view.findViewById<TextView>(R.id.widget_temptation_title).text.toString())
+        assertEquals("Tentações e vitórias", view.findViewById<TextView>(R.id.widget_temptation_title).text.toString())
         assertEquals("3", view.findViewById<TextView>(R.id.widget_victories_count).text.toString())
         assertEquals(0, app.resources.getIdentifier("widget_falls_count", "id", app.packageName))
         for ((id, entry) in listOf(
