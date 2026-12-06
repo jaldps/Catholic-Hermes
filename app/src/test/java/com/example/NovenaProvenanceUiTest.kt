@@ -36,11 +36,11 @@ class NovenaProvenanceUiTest {
         )
     )
 
-    private fun render(identity: String, n: Novena) {
+    private fun render(identity: String, n: Novena, language: AppLanguage = AppLanguage.ES) {
         compose.setContent {
             SanctaFidesTheme(designLanguage = identity, darkModeSetting = "LIGHT", reduceMotion = true, fontScale = 1.3f) {
                 Box(Modifier.fillMaxSize()) {
-                    NovenaOverviewView(n, AppLanguage.ES, emptySet(), null, {}, {}, {}, 0.dp)
+                    NovenaOverviewView(n, language, emptySet(), null, {}, {}, {}, 0.dp)
                 }
             }
         }
@@ -57,6 +57,20 @@ class NovenaProvenanceUiTest {
 
     @Test fun historyAndPromiseRenderInLumen() = assertHistoryAndPromise("LUMEN")
     @Test fun historyAndPromiseRenderInSanctuary() = assertHistoryAndPromise("SANCTUARY")
+
+    @Test fun missingTranslationShowsAvailableLanguageAndNoPrayerDayActions() {
+        val fixture = novena(PromiseKind.NONE, "", "")
+        val onlySpanish = fixture.copy(days = fixture.days.map { day ->
+            day.copy(prayer = LocalizedText(day.prayer.es, "", ""))
+        })
+        render("LUMEN", onlySpanish, AppLanguage.PT)
+        val list = compose.onNodeWithTag("novena_detail_fixture")
+        list.performScrollToNode(hasTestTag("novena_language_notice"))
+        compose.onNodeWithTag("novena_language_notice").assertTextContains("Español", substring = true)
+        compose.onNodeWithTag("novena_start_button").assertDoesNotExist()
+        compose.onNodeWithTag("novena_day_1").assertDoesNotExist()
+        compose.onNodeWithTag("novena_day_2").assertDoesNotExist()
+    }
 
     @Test fun warningAndPastoralNoteAppearWhenPresent() {
         render("LUMEN", novena(PromiseKind.NONE, "Cadenas", "Prudencia"))

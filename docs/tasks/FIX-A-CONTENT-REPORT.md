@@ -20,6 +20,16 @@ Base: `origin/CatholicGPT` en `ba1e0f66`. Entrega en `ext/fix-a-content`.
 - **A-13.** La cita del Divino Niño es 1 Jn 4,9 en los tres idiomas. La procedencia declara la corrección de la errata. [1 Juan 4](https://bible.usccb.org/bible/1john/4) · [Fuente EWTN](https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022).
 - **A-17 y A-18.** El aviso del Examen abre directamente el Examen Ignaciano en Noche. Localicé la referencia a Jeremías y adapté el registro de los avisos a PT-BR. [Jeremías 14](https://bible.usccb.org/bible/jeremiah/14) · [Domingo de Ramos, Vatican News](https://www.vaticannews.va/pt/feriados-liturgicos/domingo-de-ramos.html).
 
-## Validación del avance 2
+## Validación
 
-Compilación Kotlin completada. Primera ejecución dirigida: 44 casos, 40 aprobados. Actualicé dos expectativas que todavía apuntaban al destino y al texto de avisos anteriores. Una prueba de progreso requería el SDK 36 de Robolectric, que descargué y verifiqué por SHA-512. Una prueba de combinación de filtros de novenas agotó sus 20 segundos. Queda pendiente repetir esos casos. La prueba de integridad pasó sobre los 262 cuerpos. Los validadores de detalles A, avisos y coronillas quedaron en cero errores. Coronillas conservó el aviso previo de Difuntos.
+- Pasaron los **48 casos dirigidos**, contando una vez cada caso y tomando el resultado de su última ejecución. La prueba de integridad pasó sobre los 262 cuerpos de novena. La prueba nueva confirma que el aviso identifica el idioma disponible y omite las acciones de días sin texto.
+- Actualicé las expectativas de destino y texto en dos casos de avisos. El SDK 36 de Robolectric se verificó por SHA-512 y los cuatro casos de progreso pasaron. El fallo de la prueba que combina origen y búsqueda también apareció en `ba1e0f66`. La prueba ahora activa la acción de quitar filtros y desplaza la lista antes de comprobar el estado. Pasó al repetirla.
+- Validadores de detalles A, avisos y coronillas con imágenes, respectivamente.
+
+```text
+34 entries · 0 errors · 0 warnings
+0 errores · 0 avisos
+55 files · 0 errors · 1 warnings
+```
+
+El aviso previo de Difuntos describe las tres oraciones asignadas a un grupo de cinco cuentas, una particularidad explicada en la nota de esa coronilla.
