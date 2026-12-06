@@ -25,6 +25,7 @@ import com.example.data.local.SanctaFidesDatabase
 import com.example.data.models.AppLanguage
 import com.example.data.notices.NoticeProgress
 import com.example.data.notices.NoticeScheduler
+import com.example.data.notices.NoticeStore
 import com.example.data.notices.PathProgress
 import com.example.data.prefs.UserPreferencesStore
 import com.example.data.reminders.ReminderScheduler
@@ -158,10 +159,12 @@ object AppWidgets {
     fun openIntent(context: Context, source: String, destination: String): PendingIntent =
         ReminderScheduler.contentIntent(context, NoticeScheduler.openId(source, destination))
 
-    data class Settings(val language: AppLanguage, val rules: CalendarRules)
+    data class Settings(val language: AppLanguage, val rules: CalendarRules, val obligationDays: Set<String> = emptySet())
 
     suspend fun settings(context: Context): Settings = runCatching {
-        UserPreferencesStore(context.applicationContext).preferences.first().let { Settings(it.language, it.calendarRules) }
+        val prefs = UserPreferencesStore(context.applicationContext).preferences.first()
+        val days = NoticeStore(context.applicationContext).settings.first().obligationDays
+        Settings(prefs.language, prefs.calendarRules, days)
     }.getOrElse { Settings(AppLanguage.fromCode(""), CalendarRules()) }
 
     /**
@@ -181,8 +184,9 @@ object AppWidgets {
             combine(
                 store.preferences.map { it.language to it.calendarRules },
                 ReminderStore(app).novena,
-                temptations.counts
-            ) { preferences, novena, victories -> listOf(preferences, novena, victories) }
+                temptations.counts,
+                NoticeStore(app).settings.map { it.obligationDays }
+            ) { preferences, novena, victories, days -> listOf(preferences, novena, victories, days) }
         ) { a, b, c, d, e -> listOf(a, b, c, d, e) }
         return scope.launch(Dispatchers.IO) {
             signals.distinctUntilChanged().drop(1).debounce(1_000).collect { if (hasAny(app)) refreshAll(app) }

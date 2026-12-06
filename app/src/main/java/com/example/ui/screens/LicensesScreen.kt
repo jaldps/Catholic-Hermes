@@ -21,6 +21,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -82,6 +83,7 @@ fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit)
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     fun pick(es: String, en: String, pt: String) = when (currentLanguage) {
         AppLanguage.ES -> es
         AppLanguage.EN -> en
@@ -138,6 +140,22 @@ fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit)
                                 leadingIcon = Icons.Outlined.Collections,
                                 onClick = { showCredits = true },
                                 modifier = Modifier.testTag("licenses_image_credits")
+                            )
+                            AppListRow(
+                                title = "Open-Meteo · GeoNames",
+                                subtitle = pick(
+                                    "Datos meteorológicos y de ciudades · CC BY 4.0. Temperaturas redondeadas y códigos representados con símbolos.",
+                                    "Weather and city data · CC BY 4.0. Temperatures rounded and codes displayed as symbols.",
+                                    "Dados meteorológicos e de cidades · CC BY 4.0. Temperaturas arredondadas e códigos apresentados com símbolos."
+                                ),
+                                onClick = { runCatching { uriHandler.openUri("https://open-meteo.com/en/license") } },
+                                modifier = Modifier.testTag("licenses_weather_credits")
+                            )
+                            AppListRow(
+                                title = "Creative Commons Attribution 4.0",
+                                subtitle = pick("Licencia de los datos del clima", "Weather data licence", "Licença dos dados meteorológicos"),
+                                onClick = { runCatching { uriHandler.openUri("https://creativecommons.org/licenses/by/4.0/") } },
+                                modifier = Modifier.testTag("licenses_weather_cc_by")
                             )
                         }
                     }

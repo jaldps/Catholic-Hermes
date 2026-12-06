@@ -16,12 +16,12 @@
     <string name="widget_practices_preview_total">de 12</string>
     <string name="widget_practices_preview_cheer">Empieza con una práctica</string>
     <string name="widget_clock_label">Reloj y hábitos</string>
-    <string name="widget_clock_description">Reloj con clima local, oración del momento, hábitos de hoy y Misa dominical</string>
+    <string name="widget_clock_description">Reloj con clima local, oración del momento, hábitos de hoy y Misa en días de precepto</string>
     <string name="widget_clock_prayer_now">Ahora: %1$s</string>
     <string name="widget_clock_prayer_preview">Ahora: Ángelus</string>
-    <string name="widget_clock_weather_setup">Configurar clima</string>
-    <string name="widget_clock_weather_unavailable">Clima sin datos</string>
-    <string name="widget_clock_weather_unavailable_desc">Clima sin datos para %1$s. Toca para cambiar de ciudad.</string>
+    <string name="widget_clock_weather_setup">Añadir clima</string>
+    <string name="widget_clock_weather_unavailable">Clima no disponible</string>
+    <string name="widget_clock_weather_unavailable_desc">Clima no disponible en %1$s. Toca para cambiar de ciudad.</string>
     <string name="widget_clock_weather_desc">%1$s: %2$s, %3$d %4$s. Toca para cambiar de ciudad.</string>
     <string name="widget_clock_temperature">%1$s  %2$d%3$s</string>
     <string name="widget_clock_habits_initial">Hábitos</string>
@@ -34,7 +34,7 @@
     <string name="widget_clock_fog">Niebla</string>
     <string name="widget_clock_rain">Lluvia</string>
     <string name="widget_clock_snow">Nieve</string>
-    <string name="widget_clock_storm">Tormentas</string>
+    <string name="widget_clock_storm">Tormenta</string>
     <string name="widget_clock_conditions">Temperatura actual</string>
     <string name="widget_clock_setup_title">Ajustes del reloj</string>
     <string name="widget_clock_setup_help">Elige una ciudad para ver su temperatura en el reloj. Añadir el clima es opcional.</string>

@@ -16,10 +16,10 @@
     <string name="widget_practices_preview_total">de 12</string>
     <string name="widget_practices_preview_cheer">Comece com uma prática</string>
     <string name="widget_clock_label">Relógio e hábitos</string>
-    <string name="widget_clock_description">Relógio com previsão local, oração do momento, hábitos de hoje e Missa de domingo</string>
+    <string name="widget_clock_description">Relógio com previsão local, oração do momento, hábitos de hoje e Missa nos dias de preceito</string>
     <string name="widget_clock_prayer_now">Agora: %1$s</string>
     <string name="widget_clock_prayer_preview">Agora: Ângelus</string>
-    <string name="widget_clock_weather_setup">Configurar clima</string>
+    <string name="widget_clock_weather_setup">Adicionar clima</string>
     <string name="widget_clock_weather_unavailable">Clima sem dados</string>
     <string name="widget_clock_weather_unavailable_desc">Clima indisponível em %1$s. Toque para trocar a cidade.</string>
     <string name="widget_clock_weather_desc">%1$s: %2$s, %3$d %4$s. Toque para trocar a cidade.</string>

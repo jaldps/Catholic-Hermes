@@ -174,7 +174,7 @@
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:importantForAccessibility="no"
                 android:text="@string/widget_clock_weather_setup"
                 android:textColor="@color/widget_ink"
