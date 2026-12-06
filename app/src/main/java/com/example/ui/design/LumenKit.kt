@@ -459,7 +459,8 @@ object LumenKit : AppKit {
                 val inset = 5.dp
                 val textMeasurer = rememberTextMeasurer()
                 val slotSpace = with(LocalDensity.current) { (maxWidth - inset * 2).roundToPx() }
-                val labelPadding = with(LocalDensity.current) { 8.dp.roundToPx() + 2 }
+                val labelInset = 8.dp
+                val labelPadding = with(LocalDensity.current) { (labelInset * 2).roundToPx() + 2 }
                 val minimumSlot = with(LocalDensity.current) { 48.dp.roundToPx() }
                 val labelStyle = styles.navLabel.copy(fontWeight = FontWeight.SemiBold)
                 val (labelSize, slotWeights) = remember(navItems, slotSpace, labelPadding, minimumSlot, labelStyle, textMeasurer) {
@@ -533,7 +534,7 @@ object LumenKit : AppKit {
                                     .lumenPress({ onNavSelected(index) }, 0.94f, Role.Tab, shape = RoundedCornerShape(radius - inset))
                                     .semantics { selected = active }
                                     .testTag(item.tag)
-                                    .padding(horizontal = 4.dp, vertical = 6.dp),
+                                    .padding(horizontal = labelInset, vertical = 6.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.Center
                             ) {

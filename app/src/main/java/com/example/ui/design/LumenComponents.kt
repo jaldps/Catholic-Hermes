@@ -48,6 +48,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.unit.IntOffset
@@ -1051,7 +1052,8 @@ fun AppImageCard(
     meta: String? = null,
     progress: Float? = null,
     aspectRatio: Float = 0.8f,
-    tag: String? = null
+    tag: String? = null,
+    captionVeil: Boolean = false
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
@@ -1092,7 +1094,7 @@ fun AppImageCard(
                 modifier = Modifier.matchParentSize()
             )
         }
-        Box(
+        if (!captionVeil) Box(
             Modifier.matchParentSize().background(
                 Brush.verticalGradient(
                     0f to Color.Transparent,
@@ -1105,7 +1107,24 @@ fun AppImageCard(
             Color.White.copy(alpha = if (design.isDark) 0.30f else 0.70f),
             Color.White.copy(alpha = if (design.isDark) 0.04f else 0.12f),
             Color.White.copy(alpha = if (design.isDark) 0.12f else 0.32f))), shape))
-        Column(Modifier.align(Alignment.BottomStart).padding(14.dp)) {
+        val caption = Modifier.align(Alignment.BottomStart).then(
+            if (captionVeil) Modifier.fillMaxWidth().drawBehind {
+                // Follow the actual caption height, including wrapping at large text sizes.
+                val fadeHeight = 36.dp.toPx()
+                drawRect(
+                    brush = Brush.verticalGradient(
+                        0f to Color.Transparent,
+                        (fadeHeight / (size.height + fadeHeight)) to Color.Black.copy(alpha = 0.66f),
+                        1f to Color.Black.copy(alpha = 0.84f),
+                        startY = -fadeHeight,
+                        endY = size.height
+                    ),
+                    topLeft = androidx.compose.ui.geometry.Offset(0f, -fadeHeight),
+                    size = androidx.compose.ui.geometry.Size(size.width, size.height + fadeHeight)
+                )
+            } else Modifier
+        )
+        Column(caption.padding(14.dp)) {
             if (eyebrow != null) {
                 Text(eyebrow, style = styles.caption, color = Color.White.copy(alpha = 0.85f), maxLines = appMaxLines(1))
                 Spacer(Modifier.height(2.dp))

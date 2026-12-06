@@ -86,9 +86,9 @@ internal fun MercyPracticeGuide(language: AppLanguage, practice: MercyPractice, 
         }
         if (practice == MercyPractice.CHAPLET) {
             Text(tr(
-                "Sobre la novena de coronillas del Viernes Santo al sábado anterior a la Fiesta, se lee: «En esta novena concederé a las almas toda clase de gracias» ($diary 796). Palabras de Jesús según santa Faustina, en una revelación privada.",
-                "About the novena of chaplets from Good Friday to the Saturday before the Feast, we read: ‘In this novena I will grant souls every kind of grace’ ($diary 796). Words of Jesus as recorded by Saint Faustina in a private revelation.",
-                "Sobre a novena de terços da Sexta-feira Santa ao sábado anterior à Festa, lemos: «Nesta novena concederei às almas toda espécie de graças» ($diary 796). Palavras de Jesus registradas por santa Faustina em uma revelação privada."
+                "Para la novena de coronillas, del Viernes Santo al sábado antes de la Fiesta: «En esta novena concederé a las almas toda clase de gracias» ($diary 796). Palabras de Jesús según santa Faustina, en una revelación privada.",
+                "For the novena of chaplets, from Good Friday to the Saturday before the Feast: ‘In this novena I will grant souls every kind of grace’ ($diary 796). Words of Jesus as recorded by Saint Faustina in a private revelation.",
+                "Para a novena de terços, da Sexta-feira Santa ao sábado antes da Festa: «Nesta novena concederei às almas toda espécie de graças» ($diary 796). Palavras de Jesus registradas por santa Faustina em uma revelação privada."
             ), style = styles.footnote, color = palette.textSecondary)
             Text(tr(
                 "«Te permitiré penetrar en Mi tristeza mortal» ($diary 1320). Palabras de Jesús según santa Faustina, en una revelación privada.",
@@ -111,7 +111,8 @@ internal fun MercyPracticeGuide(language: AppLanguage, practice: MercyPractice, 
         AppTextButton(
             tr("Leer el decreto (2002)", "Read the decree (2002)", "Ler o decreto (2002)"),
             { uri.openUri(decree) }, Modifier.testTag("mercy_indulgence_decree"),
-            trailingIcon = Icons.AutoMirrored.Outlined.OpenInNew
+            trailingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
+            externalDestinationDescription = tr("Se abre en el navegador", "Opens in the browser", "Abre no navegador")
         )
     }
 }

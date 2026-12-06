@@ -44,3 +44,10 @@ Base `48515453` de `CatholicGPT`. Entrega en `ext/fix-remates-codex`.
 - La hoja de información de Teresita ya muestra la nota del tríptico en español, inglés y portugués. Aguinaldos muestra «Navidad» en el patrono español y «Alegrias» en los nueve días en portugués.
 - La referencia al Diario §§1209–1229 acompaña la novena de intenciones. La promesa del §796 sigue identificada con la novena de coronillas. [Diario, §1209](https://www.faustyna.pl/zmbm/konkordancja-do-dzienniczka-sw-siostry-faustyny/?diary=1209).
 - Tras integrar CatholicGPT, se conservaron la restauración del día 8 de la novena 012 y sus enlaces de referencia. Se actualizaron las huellas de 012 y 222 por sus cambios editoriales. Los validadores de detalles de oraciones y de Teresita (incluida su imagen) dieron cero errores.
+
+## Revisión 2 · Interfaz
+
+- El icono externo mide 18 dp y deja 8 dp respecto a la etiqueta. El enlace del decreto anuncia «Se abre en el navegador» mediante su semántica accesible, localizada en los tres idiomas. Una prueba comprueba el anuncio en la hoja de la novena.
+- El dock reserva 8 dp a cada lado de la etiqueta y reparte espacio entre pestañas cuando hace falta. La matriz de 18 configuraciones verifica un tamaño uniforme de al menos 11 sp, una línea completa y margen a ambos lados. Conserva «Path» y «Rota» por indicación de Jose. [Capturas del dock a 360 dp y 130 %](fix-remates-shots/dock-r2.webp).
+- En Orar, el velo sigue la altura del título y del subtítulo de cada tarjeta guiada. La captura a 360 dp y 130 % deja el título de la Coronilla sobre una superficie oscura aun donde la pintura es clara. [Captura de Orar](fix-remates-shots/orar-r2.webp).
+- Compilar Kotlin y las comprobaciones dirigidas de referencias, avisos, integridad de las 262 novenas, guía de la Misericordia, dock y Orar pasaron en el arnés de Android.

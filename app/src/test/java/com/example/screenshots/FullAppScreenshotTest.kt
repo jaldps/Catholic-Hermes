@@ -730,9 +730,15 @@ class FullAppScreenshotTest {
             }
             val measuredSizes = mutableSetOf<Float>()
             AppDestination.tabs.zip(expected).forEach { (destination, label) ->
-                compose.onNodeWithTag(destination.tag).assertTextEquals(label).assertIsDisplayed()
-                compose.onNode(hasText(label) and hasAnyAncestor(hasTestTag(destination.tag)), useUnmergedTree = true)
-                    .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { layout ->
+                val tab = compose.onNodeWithTag(destination.tag).assertTextEquals(label).assertIsDisplayed()
+                val textNode = compose.onNode(hasText(label) and hasAnyAncestor(hasTestTag(destination.tag)), useUnmergedTree = true)
+                val tabBounds = tab.fetchSemanticsNode().boundsInRoot
+                val textBounds = textNode.fetchSemanticsNode().boundsInRoot
+                val minimumInset = with(compose.density) { 7.dp.toPx() }
+                check(textBounds.left - tabBounds.left >= minimumInset && tabBounds.right - textBounds.right >= minimumInset) {
+                    "$case · $label · tab $tabBounds · text $textBounds"
+                }
+                textNode.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { layout ->
                         val results = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
                         layout(results)
                         val text = results.single()
