@@ -158,4 +158,21 @@ class NoticeUiTest {
         compose.runOnUiThread { openId = NoticeScheduler.openId("widget_path", "MY_PATH") }
         waitFor("my_path_screen")
     }
+
+    @Test fun monthlyDevotionNoticeOpensTheSameTrackingDestination() {
+        openId = NoticeScheduler.openId(NoticeType.FIRST_FRIDAY_SATURDAY.id, "FIRST_FRIDAYS")
+        launch(AppDestination.HOME)
+        waitFor("first_fridays_title")
+        waitFor("first_month_FIRST_FRIDAYS")
+    }
+
+    @Test fun monthlyDevotionTrackingIsReachableFromMyPathPractices() {
+        launch(AppDestination.MY_PATH)
+        waitFor("my_path_screen")
+        compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_section_practices"))
+        compose.onNodeWithTag("my_path_section_practices").performClick()
+        waitFor("spiritual_life_screen")
+        compose.onNodeWithTag("practice_first_fridays").performScrollTo().performClick()
+        waitFor("first_fridays_title")
+    }
 }

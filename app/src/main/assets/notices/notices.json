@@ -1957,6 +1957,19 @@
         "pt": "Se desejas, a confissão é uma porta aberta. Aqui tens uma guia simples."
       },
       "action": "CONFESSION"
+    },
+    "first_friday_saturday": {
+      "title": {
+        "es": "Una devoción mensual",
+        "en": "A monthly devotion",
+        "pt": "Uma devoção mensal"
+      },
+      "body": {
+        "es": "Mañana puedes dedicar un momento a tu devoción mensual. Prepara con calma tu encuentro de oración.",
+        "en": "Tomorrow is an opportunity for your monthly devotion. Take a little time to prepare for prayer.",
+        "pt": "Amanhã você pode dedicar um momento à sua devoção mensal. Prepare com serenidade seu encontro de oração."
+      },
+      "action": "FIRST_FRIDAYS"
     }
   }
 }

@@ -119,7 +119,8 @@ internal class DoctrineNav(
     val openBible: (bookId: String, chapter: Int, verseStart: Int?) -> Unit,
     val openCatechism: (paragraph: Int) -> Unit,
     val openPrayer: (prayerId: String) -> Unit,
-    val voice: ReaderVoice
+    val voice: ReaderVoice,
+    val openFirstFridays: (() -> Unit)? = null
 )
 
 // --------------------------------------------------------------------- voice

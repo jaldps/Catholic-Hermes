@@ -12,6 +12,8 @@ import com.example.data.diagnostics.LogEvent
 import com.example.data.liturgy.CalendarDate
 import com.example.data.models.AppLanguage
 import com.example.data.prefs.UserPreferencesStore
+import com.example.data.practices.FirstMonthPractice
+import com.example.data.practices.FirstMonthSeries
 import com.example.data.reminders.REMINDER_CHANNEL_ID
 import com.example.data.reminders.ReminderReceiver
 import com.example.data.reminders.ReminderScheduler
@@ -34,6 +36,12 @@ object NoticeScheduler {
     const val OPEN_PREFIX = "notice:"
 
     private val reconciliation = Mutex()
+
+    /** Read only the valid, local progress needed to decide whether an eve notice is due. */
+    private suspend fun monthlySeries(app: Context): Map<FirstMonthPractice, FirstMonthSeries> {
+        val snapshot = UserPreferencesStore(app).firstMonthSeries.first()
+        return snapshot.series.filterKeys(snapshot::available)
+    }
 
     fun openId(source: String, action: String) = "$OPEN_PREFIX$source:$action"
 
@@ -97,7 +105,8 @@ object NoticeScheduler {
         val rules = if (settings.anyEnabled) runCatching { UserPreferencesStore(app).preferences.first().calendarRules }
             .getOrDefault(com.example.data.liturgy.CalendarRules()) else com.example.data.liturgy.CalendarRules()
         val noticeContext = NoticeContext(rules, settings.obligationDays, obligationFollowTransfer = settings.obligationFollowTransfer,
-            fridayPenance = settings.fridayPenance)
+            fridayPenance = settings.fridayPenance,
+            firstMonthSeries = if (settings.pref(NoticeType.FIRST_FRIDAY_SATURDAY).enabled) monthlySeries(app) else emptyMap())
         var scheduled = 0
         for (type in NoticeType.entries) {
             val pref = settings.pref(type)
@@ -143,7 +152,8 @@ object NoticeScheduler {
         val language = prefs?.language ?: AppLanguage.fromCode("")
         val progress = if (type == NoticeType.NOVENA_DAY || type == NoticeType.PLAN_DAY) NoticeProgress.load(app) else null
         val noticeContext = NoticeContext(prefs?.calendarRules ?: com.example.data.liturgy.CalendarRules(), settings.obligationDays,
-            progress?.novenaNotice, progress?.planNotice, settings.obligationFollowTransfer, settings.fridayPenance)
+            progress?.novenaNotice, progress?.planNotice, settings.obligationFollowTransfer, settings.fridayPenance,
+            if (type == NoticeType.FIRST_FRIDAY_SATURDAY) monthlySeries(app) else emptyMap())
         val message = NoticeSelector.select(type, today, notices, noticeContext, language) ?: return
         try { NotificationManagerCompat.from(app).notify(requestCode(type), buildNotification(app, message)) }
         catch (_: SecurityException) { /* Notifications can be declined independently. */ }

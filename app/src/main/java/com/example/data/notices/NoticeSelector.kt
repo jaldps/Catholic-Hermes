@@ -7,6 +7,9 @@ import com.example.data.liturgy.LiturgicalCalendar
 import com.example.data.liturgy.LiturgicalSeason
 import com.example.data.models.AppLanguage
 import com.example.data.models.LocalizedText
+import com.example.data.practices.FirstMonthPractice
+import com.example.data.practices.FirstMonthSeries
+import java.time.LocalDate
 
 /** The three groups of the Reminders screen. */
 enum class NoticeGroup { SEASON, FEASTS, REMINDERS }
@@ -27,7 +30,8 @@ enum class NoticeType(val id: String, val group: NoticeGroup, val defaultHour: I
     PLAN_DAY("plan_day", NoticeGroup.REMINDERS, 8, 30),
     ROSARY_EVENING("rosary_evening", NoticeGroup.REMINDERS, 20, 0),
     EXAMEN_NIGHT("examen_night", NoticeGroup.REMINDERS, 22, 0),
-    CONFESSION_GENTLE("confession_gentle", NoticeGroup.REMINDERS, 10, 0);
+    CONFESSION_GENTLE("confession_gentle", NoticeGroup.REMINDERS, 10, 0),
+    FIRST_FRIDAY_SATURDAY("first_friday_saturday", NoticeGroup.REMINDERS, 19, 0);
 
     companion object {
         fun byId(id: String?): NoticeType? = entries.firstOrNull { it.id == id }
@@ -140,7 +144,8 @@ data class NoticeContext(
     val novena: NovenaNoticeData? = null,
     val plan: PlanNoticeData? = null,
     val obligationFollowTransfer: Boolean = false,
-    val fridayPenance: FridayPenance = FridayPenance.OFF
+    val fridayPenance: FridayPenance = FridayPenance.OFF,
+    val firstMonthSeries: Map<FirstMonthPractice, FirstMonthSeries> = emptyMap()
 )
 
 /** What a notification shows and where its tap leads ([action] is an AppDestination name). */
@@ -242,6 +247,14 @@ object NoticeSelector {
             }
             NoticeType.CONFESSION_GENTLE -> if (!isFirstSaturdayOfMonth(date)) null
                 else notices.reminders[type.id]?.let { message(type.id, it) }
+            NoticeType.FIRST_FRIDAY_SATURDAY -> {
+                val eve = LocalDate.of(date.year, date.month, date.day)
+                val tomorrow = eve.plusDays(1)
+                val practice = FirstMonthPractice.entries.firstOrNull {
+                    context.firstMonthSeries[it]?.nextDate(it, eve) == tomorrow
+                } ?: return null
+                notices.reminders[type.id]?.let { message("${type.id}.${practice.name}", it, "FIRST_FRIDAYS") }
+            }
             NoticeType.ROSARY_EVENING, NoticeType.EXAMEN_NIGHT -> notices.reminders[type.id]?.let { message(type.id, it) }
             NoticeType.NOVENA_DAY -> {
                 val novena = context.novena ?: return null

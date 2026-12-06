@@ -51,6 +51,8 @@ import com.example.R
 import com.example.ui.design.AppFilterChips
 import com.example.ui.design.AppFilterMenu
 import com.example.ui.design.AppInlineTitle
+import com.example.ui.design.AppListGroup
+import com.example.ui.design.AppListRow
 import com.example.ui.design.AppSearchBar
 import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.design.AppSegmentedTabs
@@ -428,6 +430,17 @@ private fun DevotionPage(
         item(key = "facts") {
             FactsGroup(facts)
             BlockGap(28.dp)
+        }
+        if (id in setOf("sacred_heart_jesus", "fatima") && nav.openFirstFridays != null) item(key = "first_fridays") {
+            AppListGroup {
+                AppListRow(
+                    title = firstFridaysTitle(language),
+                    subtitle = language.tr("Seguimiento personal", "Personal tracking", "Acompanhamento pessoal"),
+                    onClick = nav.openFirstFridays,
+                    modifier = Modifier.testTag("devotion_first_fridays")
+                )
+            }
+            BlockGap(24.dp)
         }
         if (extras.recognition.isNotBlank()) item(key = "recognition") {
             NoteCard(

@@ -17,6 +17,9 @@ import com.example.data.notices.NovenaNoticeData
 import com.example.data.notices.NovenaRecipient
 import com.example.data.notices.PlanNoticeData
 import com.example.data.repository.NovenaCatalog
+import com.example.data.practices.FirstMonthPractice
+import com.example.data.practices.FirstMonthSeries
+import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -38,7 +41,39 @@ class NoticeSelectorTest {
         assertEquals(32, notices.seasons.values.sumOf { it.weekly.size })
         assertEquals(48, notices.celebrations.size)
         assertEquals(NoticeCelebrations.ALL, notices.celebrations.keys)
-        assertEquals(7, notices.reminders.size)
+        assertEquals(NoticesCatalog.REMINDER_KEYS, notices.reminders.keys)
+    }
+
+    @Test fun monthlyDevotionsOnlyNotifyOnTheEveOfAnActivePendingDate() {
+        val friday = FirstMonthPractice.FIRST_FRIDAYS
+        val saturday = FirstMonthPractice.FIRST_SATURDAYS
+        val type = NoticeType.FIRST_FRIDAY_SATURDAY
+        val start = LocalDate.of(2026, 12, 1)
+        val context = NoticeContext(firstMonthSeries = mapOf(
+            friday to FirstMonthSeries.start(friday, start),
+            saturday to FirstMonthSeries.start(saturday, start)
+        ))
+        assertEquals(19, type.defaultHour)
+        assertEquals(0, type.defaultMinute)
+        assertNull(pick(type, d(2026, 12, 3)))
+        assertNull(pick(type, d(2026, 12, 2), context))
+        for (lang in AppLanguage.entries) {
+            val fridayMessage = pick(type, d(2026, 12, 3), context, lang)!!
+            val saturdayMessage = pick(type, d(2026, 12, 4), context, lang)!!
+            assertEquals("FIRST_FRIDAYS", fridayMessage.action)
+            assertTrue(fridayMessage.key.endsWith(friday.name))
+            assertTrue(saturdayMessage.key.endsWith(saturday.name))
+            assertTrue(fridayMessage.body.isNotBlank())
+        }
+        assertNull(pick(type, d(2026, 12, 5), context))
+        assertNull(pick(type, d(2026, 12, 31), context)) // Unrecorded December.
+        val marked = context.copy(firstMonthSeries = mapOf(friday to
+            context.firstMonthSeries.getValue(friday).mark(friday, LocalDate.of(2026, 12, 4))))
+        assertEquals(d(2026, 12, 31), NoticeSelector.nextOccurrence(type, d(2026, 12, 5), notices, marked))
+        assertNotNull(pick(type, d(2026, 12, 31), marked))
+        val late = context.copy(firstMonthSeries = mapOf(friday to
+            FirstMonthSeries.start(friday, LocalDate.of(2026, 12, 20))))
+        assertNotNull(pick(type, d(2026, 12, 31), late))
     }
 
     @Test fun firstSundayOfAdventIsAdventStartAndItsFirstWeek() {

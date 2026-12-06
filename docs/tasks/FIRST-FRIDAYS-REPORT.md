@@ -1,5 +1,26 @@
 # Primeros viernes y sábados · Chaty
 
+## Entrega 4 · Pantalla, fuentes y avisos
+
+Sobre la revisión B1–B9 (f62edb2a): pantalla única `FIRST_FRIDAYS` para ambas prácticas, accesible desde Mi camino > Prácticas, Sagrado Corazón de Jesús, Fátima (cuya ficha contiene la devoción al Inmaculado Corazón) y el aviso. No se añade otra pestaña principal. Se muestran el progreso, la fecha pendiente, el estado, la posibilidad de comenzar contando el mes ya practicado, el reinicio con confirmación y los estados de lectura/escritura dañada o fallida. Los comandos se vuelven a validar en el almacenamiento; no hay recuperación automática de meses anteriores ni registro de confesiones.
+
+Los avisos `FIRST_FRIDAY_SATURDAY` son opt-in, desactivados por defecto, a las 19:00 locales de la víspera (hora modificable en los ajustes existentes). Una sola alarma por tipo; selección y ejecución consultan la serie vigente y la fecha pendiente. Una serie rota, completa, inexistente o ilegible no genera aviso. Se reconcilia al cambiar el progreso, incluida una restauración, y se conserva la infraestructura de permisos, reinicio y programación existente. El texto genérico no expone datos sacramentales en la notificación.
+
+### Fuentes doctrinales y límites
+
+- [Directorio sobre la piedad popular y la liturgia, 171–174 (ES)](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_sp.html) y [EN](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html): comunión reparadora, primacía del domingo, cinco primeros sábados. En PT el enlace al Directorio indica que está en inglés.
+- Pío XI, [Miserentissimus Redemptor](https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19280508_miserentissimus-redemptor.html), y Pío XII, [Haurietis Aquas](https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_15051956_haurietis-aquas.html): sentido de la reparación y del culto al Sagrado Corazón.
+- [Fuente parroquial sobre los nueve primeros viernes](https://www.holycrossvt.org/nine-first-fridays-devotion-of-reparation-to-the-sacred-heart-of-our-lord), junto a la atribución documentada en `docs/quality/release-1.8.1/SOURCES.md`: resumen de la Gran Promesa atribuida a la carta de mayo de 1688, no cita literal. No se impone una confesión mensual como condición específica del viernes.
+- Catecismo 67 (revelación privada) y 1385 (preparación para comulgar), enlazados a sus páginas oficiales en las tres lenguas. No se presenta la promesa como garantía automática, obligación litúrgica ni sustitución de los sacramentos.
+- Santuario de Fátima: [primeros sábados ES](https://www.fatima.pt/es/pages/primeros-sabados), [EN](https://www.fatima.pt/en/pages/first-saturdays), [PT](https://www.fatima.pt/pt/pages/primeiros-sabados) y [relato de las apariciones](https://www.fatima.pt/en/pages/narrative-of-the-apparitions-). Confesión, comunión en gracia, cinco decenas, quince minutos adicionales de meditación e intención reparadora; la confesión puede realizarse otro día. Se distingue el relato de Pontevedra (1925) del reconocimiento diocesano de las apariciones de Fátima de 1917. No se incorpora oración nueva ni se atribuye aprobación específica no documentada.
+
+### Validación y entrega al coordinador
+
+- `:app:assembleDebug` final con pantalla y avisos: BUILD SUCCESSFUL, 39 tareas (9 ejecutadas, 30 al día), sin errores de compilación ni empaquetado. Advertencias de API obsoleta existentes. No equivale a ejecución de pruebas.
+- Validador de avisos actualizado para la octava clave y el nuevo destino: 0 errores, 0 avisos. `git diff --check` correcto. Casos nuevos en `NoticeSelectorTest`, `NoticeSchedulingTest` y `NoticeUiTest`: vísperas consecutivas, serie rota, siguiente mes, hora/alarma única, acceso y destino de notificación. Pruebas escritas, no ejecutadas (regla 11).
+- El arnés de capturas existente enumera `AppDestination`, incluido `FIRST_FRIDAYS`. Para revisión: `-Pshots.only=first_fridays`, `-Pshots.lang=es|en|pt`, `-Pshots.mode=light|dark`, `-Pshots.scale=1.3`. No se ha ejecutado el arnés porque es una prueba, y ADB no muestra dispositivos conectados. Las capturas y la revisión visual en tamaños de letra grandes quedan pendientes del coordinador; no se presentan como realizadas.
+
+
 ## Entrega parcial 3 · Revisión B1–B9
 
 Base oficial 7262405b, merge sin conflictos de contenido. Sustituye la política de inicio y combinación de la entrega 2:

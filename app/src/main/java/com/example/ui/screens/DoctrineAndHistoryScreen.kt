@@ -139,7 +139,8 @@ fun DoctrineAndHistoryScreen(
     initialEntry: String? = null,
     newsLoader: suspend (AppLanguage) -> NewsResult = defaultNewsLoader,
     /** The app's narrator; readers speak through it (notification, focus, sleep timer). */
-    ttsManager: com.example.data.audio.LiturgicalTtsManager? = null
+    ttsManager: com.example.data.audio.LiturgicalTtsManager? = null,
+    onOpenFirstFridays: (() -> Unit)? = null
 ) {
     val insets = AppEdgeToEdge()
     val context = LocalContext.current
@@ -178,7 +179,8 @@ fun DoctrineAndHistoryScreen(
         openBible = onOpenBible,
         openCatechism = onOpenCatechism,
         openPrayer = onOpenPrayer,
-        voice = voice
+        voice = voice,
+        openFirstFridays = onOpenFirstFridays
     )
 
     val saveable = rememberSaveableStateHolder()
@@ -186,7 +188,8 @@ fun DoctrineAndHistoryScreen(
     // Choosing a row of the list replaces the page beside it instead of stacking another.
     val listNav = DoctrineNav(
         open = { stack = it }, replace = { stack = it },
-        openBible = onOpenBible, openCatechism = onOpenCatechism, openPrayer = onOpenPrayer, voice = voice
+        openBible = onOpenBible, openCatechism = onOpenCatechism, openPrayer = onOpenPrayer, voice = voice,
+        openFirstFridays = onOpenFirstFridays
     )
     // Until something is chosen, the detail pane shows the first entry of the list.
     val defaultEntry = if (!twoPane) null else when (initialTopTab) {
