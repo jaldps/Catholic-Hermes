@@ -2837,7 +2837,7 @@
   "origin": {
    "es": "Oración popular de origen desconocido, difundida sobre todo en el mundo de habla inglesa; se reza desde la fiesta de san Andrés (30 de noviembre) hasta Navidad.",
    "en": "Popular prayer of unknown origin, spread mainly in the English-speaking world; prayed from the feast of St. Andrew (November 30) until Christmas.",
-   "pt": "Oração popular de origem desconhecida, difundida sobretudo no mundo de língua inglesa; reza-se desde a festa de santo André (30 de novembro) até o Natal."
+   "pt": "Oração popular de origem desconhecida, difundida sobretudo no mundo de língua inglesa; reza-se desde a festa de santo André (30 de novembro) até o Natal. O texto em português é tradução própria e fiel do formulário devocional inglês."
   },
   "history": {
    "es": "La oración «Bendita y alabada sea la hora y el momento en que el Hijo de Dios nació de la purísima Virgen María…» se reza tradicionalmente quince veces al día desde el 30 de noviembre, fiesta del apóstol san Andrés, hasta Navidad. Por eso se llama «novena de san Andrés», aunque no dura nueve días y no hay vínculo documentado con el apóstol más allá de la fecha de inicio. Se desconocen su autor y su fecha. Es una devoción privada de Adviento que prepara el nacimiento de Cristo (Lc 2,1-20); no tiene aprobación específica.",
@@ -2878,13 +2878,14 @@
    "pt": ""
   },
   "pastoralNote": {
-   "es": "",
-   "en": "",
-   "pt": ""
+   "es": "Tradicionalmente se reza quince veces al día desde el 30 de noviembre. La Arquidiócesis de Brisbane describe la práctica hasta Nochebuena. Esta ficha permite rezarla también el día de Navidad.",
+   "en": "Traditionally prayed fifteen times a day from November 30. The Archdiocese of Brisbane describes the custom through Christmas Eve. This guide also lets you pray it on Christmas Day.",
+   "pt": "Tradicionalmente, reza-se quinze vezes ao dia a partir de 30 de novembro. A Arquidiocese de Brisbane descreve o costume até a véspera de Natal. Este guia permite rezá-la também no dia de Natal."
   },
   "sources": [
    "Lc 2,1-20",
-   "Calendario Romano General, 30 de noviembre (san Andrés, apóstol)"
+   "Calendario Romano General, 30 de noviembre (san Andrés, apóstol)",
+   "Archdiocese of Brisbane, Saint Andrew Christmas Novena (texto inglês e prática a partir de 30 de novembro): https://brisbanecatholic.org.au/gods-people/saint-andrew-christmas-novena/"
   ]
  },
  {

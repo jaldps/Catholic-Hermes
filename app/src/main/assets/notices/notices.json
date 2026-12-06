@@ -25,7 +25,7 @@
           "body": {
             "es": "Dedica un rato cada día a preparar el corazón para la Navidad.",
             "en": "Spend a little time each day preparing your heart for Christmas.",
-            "pt": "Dedica um pouco de tempo a preparar o coração para o Natal."
+            "pt": "Dedique um pouco de tempo a preparar o coração para o Natal."
           },
           "action": "PRAYERS"
         },
@@ -39,7 +39,7 @@
           "body": {
             "es": "Enciende la vela de la corona de Adviento y reza un misterio del Rosario.",
             "en": "Light the candle on the Advent wreath and pray one mystery of the Rosary.",
-            "pt": "Acende a vela da coroa do Advento e reza um mistério do Terço."
+            "pt": "Acenda a vela da coroa do Advento e reze um mistério do Terço."
           },
           "action": "ROSARY"
         },
@@ -67,7 +67,7 @@
           "body": {
             "es": "Si puedes, acércate al sacramento de la Confesión para llegar ligero a la Navidad.",
             "en": "If you can, go to the sacrament of Confession to arrive at Christmas unburdened.",
-            "pt": "Se puderes, aproxima-te do sacramento da Confissão para chegar leve ao Natal."
+            "pt": "Se puder, procure o sacramento da Confissão para chegar ao Natal com o coração em paz."
           },
           "action": "CONFESSION"
         }
@@ -98,7 +98,7 @@
           "body": {
             "es": "Haz una pausa hoy para dar gracias por el misterio de la encarnación.",
             "en": "Pause today to give thanks for the mystery of the incarnation.",
-            "pt": "Faz uma pausa hoje para dar graças pelo mistério da encarnação."
+            "pt": "Faça uma pausa hoje para dar graças pelo mistério da encarnação."
           },
           "action": "PRAYERS"
         },
@@ -112,7 +112,7 @@
           "body": {
             "es": "Mira un belén o una imagen del Niño y déjate mirar por Él.",
             "en": "Look at a nativity scene or an image of the Child and let Him look at you.",
-            "pt": "Olha um presépio ou uma imagem do Menino e deixa-te olhar por Ele."
+            "pt": "Olhe um presépio ou uma imagem do Menino e deixe que Ele olhe para você."
           },
           "action": "HOME"
         },
@@ -126,7 +126,7 @@
           "body": {
             "es": "Reza por tu familia y pídele a la Sagrada Familia que la guarde.",
             "en": "Pray for your family and ask the Holy Family to keep it.",
-            "pt": "Reza pela tua família e pede à Sagrada Família que a guarde."
+            "pt": "Reze pela sua família e peça à Sagrada Família que a guarde."
           },
           "action": "PRAYERS"
         },
@@ -154,7 +154,7 @@
           "body": {
             "es": "Recuerda tu bautismo y lo que prometiste: perteneces a Dios.",
             "en": "Remember your baptism and what you promised: you belong to God.",
-            "pt": "Lembra-te do teu batismo e do que prometeste: pertences a Deus."
+            "pt": "Lembre-se do seu batismo e do que você prometeu: você pertence a Deus."
           },
           "action": "BIBLE"
         }
@@ -185,7 +185,7 @@
           "body": {
             "es": "Lee el Evangelio del día y quédate con una palabra que te hable.",
             "en": "Read the Gospel of the day and keep one word that speaks to you.",
-            "pt": "Lê o Evangelho do dia e fica com uma palavra que te fale."
+            "pt": "Leia o Evangelho do dia e guarde uma palavra que fale ao seu coração."
           },
           "action": "BIBLE"
         },
@@ -199,7 +199,7 @@
           "body": {
             "es": "Elige un hábito pequeño para este tiempo y repítelo cada día.",
             "en": "Choose one small habit for this season and repeat it each day.",
-            "pt": "Escolhe um hábito pequeno para este tempo e repete-o cada dia."
+            "pt": "Escolha um pequeno hábito para este tempo e pratique-o todos os dias."
           },
           "action": "HABITS_VIRTUES"
         },
@@ -213,7 +213,7 @@
           "body": {
             "es": "Lee un párrafo del Catecismo y deja que la fe se ordene.",
             "en": "Read one paragraph of the Catechism and let your faith find its order.",
-            "pt": "Lê um parágrafo do Catecismo e deixa que a fé se ordene."
+            "pt": "Leia um parágrafo do Catecismo e deixe que a fé se ordene."
           },
           "action": "CATECHISM"
         },
@@ -227,7 +227,7 @@
           "body": {
             "es": "Busca a alguien que esté solo o enfermo y hazle una visita o una llamada.",
             "en": "Look for someone who is alone or ill and visit or call them.",
-            "pt": "Procura alguém que esteja só ou doente e faz-lhe uma visita ou uma chamada."
+            "pt": "Procure alguém que esteja só ou doente e faça uma visita ou uma ligação."
           },
           "action": "HOME"
         },
@@ -241,7 +241,7 @@
           "body": {
             "es": "Haz un breve examen de conciencia al final del día, sin prisa.",
             "en": "Make a short examination of conscience at the end of the day, unhurried.",
-            "pt": "Faz um breve exame de consciência no fim do dia, sem pressa."
+            "pt": "Faça um breve exame de consciência no fim do dia, sem pressa."
           },
           "action": "CONFESSION"
         }
@@ -272,7 +272,7 @@
           "body": {
             "es": "Elige una forma concreta de ayuno y otra de limosna para estos cuarenta días.",
             "en": "Choose one concrete form of fasting and one of almsgiving for these forty days.",
-            "pt": "Escolhe uma forma concreta de jejum e outra de esmola para estes quarenta dias."
+            "pt": "Escolha uma forma concreta de jejum e outra de esmola para estes quarenta dias."
           },
           "action": "HABITS_VIRTUES"
         },
@@ -286,7 +286,7 @@
           "body": {
             "es": "Lee el Evangelio del día con calma, como quien escucha a alguien que quiere.",
             "en": "Read the Gospel of the day calmly, as one who listens to someone they love.",
-            "pt": "Lê o Evangelho do dia com calma, como quem escuta alguém que ama."
+            "pt": "Leia o Evangelho do dia com calma, como quem escuta alguém que ama."
           },
           "action": "BIBLE"
         },
@@ -300,7 +300,7 @@
           "body": {
             "es": "Reza el Vía Crucis y acompaña a Jesús en el camino de la cruz.",
             "en": "Pray the Stations of the Cross and accompany Jesus on the way of the cross.",
-            "pt": "Reza a Via-Sacra e acompanha Jesus no caminho da cruz."
+            "pt": "Reze a Via-Sacra e acompanhe Jesus no caminho da cruz."
           },
           "action": "PRAYERS"
         },
@@ -314,7 +314,7 @@
           "body": {
             "es": "Pide perdón a alguien a quien hayas hecho daño, si puedes hacerlo bien.",
             "en": "Ask forgiveness of anyone you have hurt, if you can do it well.",
-            "pt": "Pede perdão a alguém a quem tenhas feito mal, se o puderes fazer bem."
+            "pt": "Se for possível, peça perdão a alguém a quem você tenha feito mal."
           },
           "action": "CONFESSION"
         },
@@ -328,7 +328,7 @@
           "body": {
             "es": "Acércate al sacramento de la Confesión para recibir de nuevo la misericordia.",
             "en": "Go to the sacrament of Confession to receive mercy again.",
-            "pt": "Aproxima-te do sacramento da Confissão para receber de novo a misericórdia."
+            "pt": "Procure o sacramento da Confissão para receber novamente a misericórdia de Deus."
           },
           "action": "CONFESSION"
         }
@@ -354,12 +354,12 @@
           "title": {
             "es": "Domingo de Ramos",
             "en": "Palm Sunday",
-            "pt": "Domingo das Palmas"
+            "pt": "Domingo de Ramos e da Paixão"
           },
           "body": {
             "es": "Participa de la misa del Domingo de Ramos y lleva a casa una palma.",
             "en": "Attend Mass on Palm Sunday and bring a palm home.",
-            "pt": "Participa na missa do Domingo de Ramos e leva para casa uma palma."
+            "pt": "Participe da Missa do Domingo de Ramos e leve um ramo para casa."
           },
           "action": "HOME"
         },
@@ -373,7 +373,7 @@
           "body": {
             "es": "Lee con calma un pasaje de la Pasión según uno de los evangelios.",
             "en": "Read calmly a passage of the Passion from one of the Gospels.",
-            "pt": "Lê com calma um trecho da Paixão segundo um dos evangelhos."
+            "pt": "Leia com calma um trecho da Paixão segundo um dos evangelhos."
           },
           "action": "BIBLE"
         },
@@ -387,7 +387,7 @@
           "body": {
             "es": "Visita al Santísimo o reza ante la cruz en una iglesia.",
             "en": "Visit the Blessed Sacrament or pray before the cross in a church.",
-            "pt": "Visita o Santíssimo ou reza diante da cruz numa igreja."
+            "pt": "Visite o Santíssimo ou reze diante da cruz numa igreja."
           },
           "action": "PRAYERS"
         },
@@ -401,7 +401,7 @@
           "body": {
             "es": "Reza un misterio doloroso del Rosario junto a María, al pie de la cruz.",
             "en": "Pray a sorrowful mystery of the Rosary with Mary, at the foot of the cross.",
-            "pt": "Reza um mistério doloroso do Terço com Maria, aos pés da cruz."
+            "pt": "Reze um mistério doloroso do Terço com Maria, aos pés da cruz."
           },
           "action": "ROSARY"
         }
@@ -432,7 +432,7 @@
           "body": {
             "es": "Recuerda las palabras de Jesús: amaos como yo os he amado.",
             "en": "Remember the words of Jesus: love one another as I have loved you.",
-            "pt": "Lembra-te das palavras de Jesus: amai-vos como Eu vos amei."
+            "pt": "Lembre-se das palavras de Jesus: amai-vos como Eu vos amei."
           },
           "action": "BIBLE"
         },
@@ -446,7 +446,7 @@
           "body": {
             "es": "Guarda silencio y adora la cruz en este día de la pasión del Señor.",
             "en": "Keep silence and adore the cross on this day of the Lord's passion.",
-            "pt": "Guarda silêncio e adora a cruz neste dia da paixão do Senhor."
+            "pt": "Guarde silêncio e adore a cruz neste dia da paixão do Senhor."
           },
           "action": "PRAYERS"
         },
@@ -460,7 +460,7 @@
           "body": {
             "es": "Si puedes, participa de la Vigilia Pascual, la madre de todas las vigilias.",
             "en": "If you can, take part in the Easter Vigil, the mother of all vigils.",
-            "pt": "Se puderes, participa na Vigília Pascal, a mãe de todas as vigílias."
+            "pt": "Se puder, participe da Vigília Pascal, a mãe de todas as vigílias."
           },
           "action": "HOME"
         },
@@ -474,7 +474,7 @@
           "body": {
             "es": "Acompaña a María en la espera y deja que la esperanza vuelva.",
             "en": "Accompany Mary in her waiting and let hope return.",
-            "pt": "Acompanha Maria na espera e deixa que a esperança volte."
+            "pt": "Acompanhe Maria na espera e deixe que a esperança volte."
           },
           "action": "ROSARY"
         }
@@ -505,7 +505,7 @@
           "body": {
             "es": "Habla con alguien de lo que la Pascua cambia en tu vida.",
             "en": "Tell someone what Easter changes in your life.",
-            "pt": "Fala com alguém do que a Páscoa muda na tua vida."
+            "pt": "Fale com alguém do que a Páscoa muda na sua vida."
           },
           "action": "HOME"
         },
@@ -519,7 +519,7 @@
           "body": {
             "es": "Lee un relato de la Resurrección y detente en lo que te llama la atención.",
             "en": "Read an account of the Resurrection and pause at what strikes you.",
-            "pt": "Lê um relato da Ressurreição e detém-te no que te chama a atenção."
+            "pt": "Leia um relato da Ressurreição e reflita sobre o que chamar sua atenção."
           },
           "action": "BIBLE"
         },
@@ -533,7 +533,7 @@
           "body": {
             "es": "Reza una oración a la misericordia de Dios y confía en su bondad.",
             "en": "Pray a prayer to the mercy of God and trust in his goodness.",
-            "pt": "Reza uma oração à misericórdia de Deus e confia na sua bondade."
+            "pt": "Reze uma oração à misericórdia de Deus e confie na sua bondade."
           },
           "action": "PRAYERS"
         },
@@ -547,7 +547,7 @@
           "body": {
             "es": "Haz un gesto concreto de servicio o limosna en este tiempo de alegría.",
             "en": "Make a concrete gesture of service or almsgiving in this time of joy.",
-            "pt": "Faz um gesto concreto de serviço ou esmola neste tempo de alegria."
+            "pt": "Faça um gesto concreto de serviço ou esmola neste tempo de alegria."
           },
           "action": "HOME"
         },
@@ -561,7 +561,7 @@
           "body": {
             "es": "Prepara tu corazón para Pentecostés pidiendo el don del Espíritu.",
             "en": "Prepare your heart for Pentecost by asking for the gift of the Spirit.",
-            "pt": "Prepara o teu coração para Pentecostes pedindo o dom do Espírito."
+            "pt": "Prepare o seu coração para Pentecostes pedindo o dom do Espírito."
           },
           "action": "SPIRITUAL_LIFE"
         }
@@ -606,14 +606,14 @@
         "body": {
           "es": "Mañana entrará Jesús en Jerusalén. Prepara tu corazón para acompañarle.",
           "en": "Tomorrow Jesus enters Jerusalem. Prepare your heart to accompany him.",
-          "pt": "Amanhã Jesus entrará em Jerusalém. Prepara o teu coração para O acompanhar."
+          "pt": "Amanhã Jesus entrará em Jerusalém. Prepare o seu coração para O acompanhar."
         }
       },
       "day": {
         "title": {
           "es": "Domingo de Ramos",
           "en": "Palm Sunday",
-          "pt": "Domingo das Palmas"
+          "pt": "Domingo de Ramos e da Paixão"
         },
         "body": {
           "es": "Bendecimos las palmas: Hosanna al Hijo de David. Comienza la Semana Santa.",
@@ -660,7 +660,7 @@
         "body": {
           "es": "Mañana es el día de la cruz. Prepara el corazón para el silencio.",
           "en": "Tomorrow is the day of the cross. Prepare your heart for silence.",
-          "pt": "Amanhã é o dia da cruz. Prepara o coração para o silêncio."
+          "pt": "Amanhã é o dia da cruz. Prepare o coração para o silêncio."
         }
       },
       "day": {
@@ -726,7 +726,7 @@
         "body": {
           "es": "La misericordia de Dios es más grande que nuestras faltas. Confía en Él.",
           "en": "The mercy of God is greater than our faults. Trust in him.",
-          "pt": "A misericórdia de Deus é maior que as nossas faltas. Confia nEle."
+          "pt": "A misericórdia de Deus é maior que as nossas faltas. Confie nEle."
         },
         "action": "PRAYERS"
       }
@@ -741,7 +741,7 @@
         "body": {
           "es": "Mañana Jesús sube al cielo y no nos deja: nos prepara un lugar.",
           "en": "Tomorrow Jesus ascends to heaven and does not leave us: he prepares a place for us.",
-          "pt": "Amanhã Jesus sobe ao céu e não nos deixa: prepara-nos um lugar."
+          "pt": "Amanhã Jesus sobe ao céu e não nos deixa: prepara um lugar para nós."
         }
       },
       "day": {
@@ -753,7 +753,7 @@
         "body": {
           "es": "Cristo sube al Padre y nos abre el cielo. Él estará con nosotros siempre.",
           "en": "Christ ascends to the Father and opens heaven for us. He will be with us always.",
-          "pt": "Cristo sobe ao Pai e abre-nos o céu. Ele estará sempre connosco."
+          "pt": "Cristo sobe ao Pai e abre o céu para nós. Ele estará sempre conosco."
         },
         "action": "BIBLE"
       }
@@ -768,7 +768,7 @@
         "body": {
           "es": "Mañana vendrá el Espíritu Santo. Prepara tu corazón para su venida.",
           "en": "Tomorrow the Holy Spirit will come. Prepare your heart for his coming.",
-          "pt": "Amanhã virá o Espírito Santo. Prepara o teu coração para a sua vinda."
+          "pt": "Amanhã virá o Espírito Santo. Prepare o seu coração para a sua vinda."
         }
       },
       "day": {
@@ -915,7 +915,7 @@
         "body": {
           "es": "En Nazaret, Jesús creció en sabiduría y gracia. Reza por tu familia.",
           "en": "In Nazareth, Jesus grew in wisdom and grace. Pray for your family.",
-          "pt": "Em Nazaré, Jesus cresceu em sabedoria e graça. Reza pela tua família."
+          "pt": "Em Nazaré, Jesus cresceu em sabedoria e graça. Reze pela sua família."
         },
         "action": "PRAYERS"
       }
@@ -984,7 +984,7 @@
         "body": {
           "es": "Esta noche nace Jesús en Belén. Dios se hace niño.",
           "en": "Tonight Jesus is born in Bethlehem. God becomes a child.",
-          "pt": "Esta noite nasce Jesus em Belém. Deus faz-se menino."
+          "pt": "Nesta noite, Jesus nasce em Belém. Deus se faz menino."
         }
       },
       "day": {
@@ -1050,7 +1050,7 @@
         "body": {
           "es": "En el camino de Damasco, Pablo se encuentra con el Resucitado. Deja que Dios te cambie.",
           "en": "On the road to Damascus, Paul meets the Risen One. Let God change you.",
-          "pt": "No caminho de Damasco, Paulo encontra o Ressuscitado. Deixa que Deus te mude."
+          "pt": "No caminho de Damasco, Paulo encontra o Ressuscitado. Deixe que Deus te mude."
         },
         "action": "SAINTS"
       }
@@ -1131,7 +1131,7 @@
         "body": {
           "es": "San José guardó a Jesús y a María con fe y trabajo. Reza por los padres de familia.",
           "en": "Saint Joseph kept Jesus and Mary with faith and work. Pray for fathers.",
-          "pt": "São José guardou Jesus e Maria com fé e trabalho. Reza pelos pais de família."
+          "pt": "São José guardou Jesus e Maria com fé e trabalho. Reze pelos pais de família."
         },
         "action": "SAINTS"
       }
@@ -1185,7 +1185,7 @@
         "body": {
           "es": "San Marcos nos transmite el evangelio de Pedro. Lee hoy un fragmento suyo.",
           "en": "Saint Mark hands on Peter's Gospel. Read a passage of his today.",
-          "pt": "São Marcos transmite-nos o evangelho de Pedro. Lê hoje um trecho seu."
+          "pt": "São Marcos transmite-nos o evangelho de Pedro. Leia hoje um trecho seu."
         },
         "action": "BIBLE"
       }
@@ -1212,7 +1212,7 @@
         "body": {
           "es": "Los apóstoles dejaron las redes para seguir a Jesús. Ora por quienes anuncian el evangelio.",
           "en": "The apostles left their nets to follow Jesus. Pray for those who proclaim the Gospel.",
-          "pt": "Os apóstolos deixaram as redes para seguir Jesus. Reza por quem anuncia o evangelho."
+          "pt": "Os apóstolos deixaram as redes para seguir Jesus. Reze por quem anuncia o evangelho."
         },
         "action": "SAINTS"
       }
@@ -1239,7 +1239,7 @@
         "body": {
           "es": "San Matías fue elegido apóstol en lugar de Judas. Ora por los ministros de la Iglesia.",
           "en": "Saint Matthias was chosen apostle in place of Judas. Pray for the ministers of the Church.",
-          "pt": "São Matias foi escolhido apóstolo no lugar de Judas. Reza pelos ministros da Igreja."
+          "pt": "São Matias foi escolhido apóstolo no lugar de Judas. Reze pelos ministros da Igreja."
         },
         "action": "SAINTS"
       }
@@ -1266,7 +1266,7 @@
         "body": {
           "es": "María lleva a Jesús a casa de Isabel. Reza el Magníficat en tu casa.",
           "en": "Mary brings Jesus to Elizabeth's house. Pray the Magnificat in your home.",
-          "pt": "Maria leva Jesus a casa de Isabel. Reza o Magníficat em tua casa."
+          "pt": "Maria leva Jesus a casa de Isabel. Reze o Magníficat em sua casa."
         },
         "action": "ROSARY"
       }
@@ -1293,7 +1293,7 @@
         "body": {
           "es": "Juan nace para preparar los caminos del Señor. Alégrate por quien Dios envía.",
           "en": "John is born to prepare the ways of the Lord. Rejoice in the one God sends.",
-          "pt": "João nasce para preparar os caminhos do Senhor. Alegra-te por quem Deus envia."
+          "pt": "João nasce para preparar os caminhos do Senhor. Alegre-se por quem Deus envia."
         },
         "action": "SAINTS"
       }
@@ -1320,7 +1320,7 @@
         "body": {
           "es": "Pedro y Pablo dieron la vida por Cristo en Roma. Ora por la unidad de la Iglesia.",
           "en": "Peter and Paul gave their lives for Christ in Rome. Pray for the unity of the Church.",
-          "pt": "Pedro e Paulo deram a vida por Cristo em Roma. Reza pela unidade da Igreja."
+          "pt": "Pedro e Paulo deram a vida por Cristo em Roma. Reze pela unidade da Igreja."
         },
         "action": "SAINTS"
       }
@@ -1374,7 +1374,7 @@
         "body": {
           "es": "María Magdalena anunció la Resurrección a los discípulos. Da tú también buenas noticias.",
           "en": "Mary Magdalene announced the Resurrection to the disciples. Bring good news too.",
-          "pt": "Maria Madalena anunciou a Ressurreição aos discípulos. Leva tu também boas novas."
+          "pt": "Maria Madalena anunciou a Ressurreição aos discípulos. Leve você também boas notícias."
         },
         "action": "SAINTS"
       }
@@ -1401,7 +1401,7 @@
         "body": {
           "es": "Santiago bebió el cáliz del Señor. Ora por los que peregrinan a Compostela.",
           "en": "James drank the chalice of the Lord. Pray for those who pilgrimage to Compostela.",
-          "pt": "Santiago bebeu o cálice do Senhor. Reza pelos que peregrinam a Compostela."
+          "pt": "Santiago bebeu o cálice do Senhor. Reze pelos que peregrinam a Compostela."
         },
         "action": "SAINTS"
       }
@@ -1455,7 +1455,7 @@
         "body": {
           "es": "San Lorenzo sirvió a los pobres hasta dar la vida. Reza por los que pasan necesidad.",
           "en": "Saint Lawrence served the poor until he gave his life. Pray for those in need.",
-          "pt": "São Lourenço serviu os pobres até dar a vida. Reza pelos que passam necessidade."
+          "pt": "São Lourenço serviu os pobres até dar a vida. Reze pelos que passam necessidade."
         },
         "action": "SAINTS"
       }
@@ -1509,7 +1509,7 @@
         "body": {
           "es": "Hoy nace María, la llena de gracia. Reza el Ave María en familia.",
           "en": "Today Mary is born, full of grace. Pray the Hail Mary as a family.",
-          "pt": "Hoje nasce Maria, a cheia de graça. Reza a Ave-Maria em família."
+          "pt": "Hoje nasce Maria, a cheia de graça. Reze a Ave-Maria em família."
         },
         "action": "ROSARY"
       }
@@ -1563,7 +1563,7 @@
         "body": {
           "es": "Mateo dejó las cuentas por seguir a Jesús. Él te llama por tu nombre.",
           "en": "Matthew left his accounts to follow Jesus. He calls you by name.",
-          "pt": "Mateus deixou as contas para seguir Jesus. Ele chama-te pelo teu nome."
+          "pt": "Mateus deixou as contas para seguir Jesus. Ele chama você pelo nome."
         },
         "action": "SAINTS"
       }
@@ -1590,7 +1590,7 @@
         "body": {
           "es": "Los arcángeles custodian y anuncian. Invoca a tu ángel de la guarda.",
           "en": "The archangels guard and announce. Call on your guardian angel.",
-          "pt": "Os arcanjos guardam e anunciam. Invoca o teu anjo da guarda."
+          "pt": "Os arcanjos guardam e anunciam. Invoque o seu anjo da guarda."
         },
         "action": "SAINTS"
       }
@@ -1617,7 +1617,7 @@
         "body": {
           "es": "San Lucas escribió el evangelio y los Hechos. Lee un pasaje suyo.",
           "en": "Saint Luke wrote the Gospel and Acts. Read a passage of his.",
-          "pt": "São Lucas escreveu o evangelho e os Atos. Lê um trecho seu."
+          "pt": "São Lucas escreveu o evangelho e os Atos. Leia um trecho seu."
         },
         "action": "BIBLE"
       }
@@ -1644,7 +1644,7 @@
         "body": {
           "es": "Judas Tadeo es patrono de las causas difíciles. Ora por tus peticiones.",
           "en": "Jude Thaddeus is patron of difficult causes. Pray for your petitions.",
-          "pt": "Judas Tadeu é padroeiro das causas difíceis. Reza pelas tuas petições."
+          "pt": "Judas Tadeu é padroeiro das causas difíceis. Reze pelas tuas petições."
         },
         "action": "SAINTS"
       }
@@ -1671,7 +1671,7 @@
         "body": {
           "es": "La Iglesia celebra a la multitud de los que ya están con Dios. Ora por tus difuntos.",
           "en": "The Church celebrates the multitude of those already with God. Pray for your dead.",
-          "pt": "A Igreja celebra a multidão dos que já estão com Deus. Reza pelos teus defuntos."
+          "pt": "A Igreja celebra a multidão dos que já estão com Deus. Reze pelos seus defuntos."
         },
         "action": "SAINTS"
       }
@@ -1698,7 +1698,7 @@
         "body": {
           "es": "Hoy la Iglesia recuerda a los que han muerto en Cristo. Reza por ellos.",
           "en": "Today the Church remembers those who have died in Christ. Pray for them.",
-          "pt": "Hoje a Igreja recorda os que morreram em Cristo. Reza por eles."
+          "pt": "Hoje a Igreja recorda os que morreram em Cristo. Reze por eles."
         },
         "action": "PRAYERS"
       }
@@ -1725,7 +1725,7 @@
         "body": {
           "es": "Letrán es la cabeza de las iglesias de Roma y del mundo. Ora por tu obispo.",
           "en": "The Lateran is the head of the churches of Rome and of the world. Pray for your bishop.",
-          "pt": "O Latrão é a cabeça das igrejas de Roma e do mundo. Reza pelo teu bispo."
+          "pt": "O Latrão é a cabeça das igrejas de Roma e do mundo. Reze pelo seu bispo."
         },
         "action": "CATECHISM"
       }
@@ -1752,7 +1752,7 @@
         "body": {
           "es": "Andrés presentó a su hermano Pedro a Jesús. Presenta tú también a otros a Cristo.",
           "en": "Andrew presented his brother Peter to Jesus. Present others to Christ too.",
-          "pt": "André apresentou o seu irmão Pedro a Jesus. Apresenta tu também outros a Cristo."
+          "pt": "André apresentou o seu irmão Pedro a Jesus. Apresente também outras pessoas a Cristo."
         },
         "action": "SAINTS"
       }
@@ -1779,7 +1779,7 @@
         "body": {
           "es": "María es llena de gracia. Reza el Rosario o un Ave María en su fiesta.",
           "en": "Mary is full of grace. Pray the Rosary or a Hail Mary on her feast.",
-          "pt": "Maria é cheia de graça. Reza o Terço ou uma Ave-Maria na sua festa."
+          "pt": "Maria é cheia de graça. Reze o Terço ou uma Ave-Maria na sua festa."
         },
         "action": "ROSARY"
       }
@@ -1806,7 +1806,7 @@
         "body": {
           "es": "Esteban perdona a quienes lo apedrean. Pide fuerza para perdonar.",
           "en": "Stephen forgives those who stone him. Ask for strength to forgive.",
-          "pt": "Estêvão perdoa aos que o apedrejam. Pede força para perdoar."
+          "pt": "Estêvão perdoa aos que o apedrejam. Peça força para perdoar."
         },
         "action": "SAINTS"
       }
@@ -1833,7 +1833,7 @@
         "body": {
           "es": "Juan estuvo al pie de la cruz y nos entregó su evangelio. Lee un poco hoy.",
           "en": "John stood at the foot of the cross and gave us his Gospel. Read a little today.",
-          "pt": "João esteve aos pés da cruz e entregou-nos o seu evangelho. Lê um pouco hoje."
+          "pt": "João esteve aos pés da cruz e entregou-nos o seu evangelho. Leia um pouco hoje."
         },
         "action": "BIBLE"
       }
@@ -1860,7 +1860,7 @@
         "body": {
           "es": "Los niños de Belén dieron la vida por el Niño. Reza por los niños que sufren.",
           "en": "The children of Bethlehem gave their lives for the Child. Pray for children who suffer.",
-          "pt": "As crianças de Belém deram a vida pelo Menino. Reza pelas crianças que sofrem."
+          "pt": "As crianças de Belém deram a vida pelo Menino. Reze pelas crianças que sofrem."
         },
         "action": "PRAYERS"
       }
@@ -1876,7 +1876,7 @@
       "body": {
         "es": "Mañana es domingo. Prepara tu corazón y reserva un rato para la eucaristía.",
         "en": "Tomorrow is Sunday. Prepare your heart and set aside a moment for the Eucharist.",
-        "pt": "Amanhã é domingo. Prepara o coração e reserva um momento para a eucaristia."
+        "pt": "Amanhã é domingo. Prepare o coração e reserva um momento para a eucaristia."
       },
       "action": "HOME"
     },
@@ -1889,7 +1889,7 @@
       "body": {
         "es": "Mañana es día de precepto en tu diócesis. Prepara tu corazón para la eucaristía.",
         "en": "Tomorrow is a day of obligation in your diocese. Prepare your heart for the Eucharist.",
-        "pt": "Amanhã é dia de preceito na tua diocese. Prepara o coração para a eucaristia."
+        "pt": "Amanhã é dia de preceito na sua diocese. Prepare o coração para a eucaristia."
       },
       "action": "HOME"
     },
@@ -1902,7 +1902,7 @@
       "body": {
         "es": "Hoy es el día {{day}} de la novena de {{novena}}. Reza hoy con confianza.",
         "en": "Today is day {{day}} of the novena of {{novena}}. Pray today with trust.",
-        "pt": "Hoje é o dia {{day}} da novena de {{novena}}. Reza hoje com confiança."
+        "pt": "Hoje é o dia {{day}} da novena de {{novena}}. Reze hoje com confiança."
       },
       "action": "ROSARY"
     },
@@ -1915,7 +1915,7 @@
       "body": {
         "es": "Hoy toca el día {{day}} del plan {{plan}}. Lee la propuesta de hoy.",
         "en": "Today is day {{day}} of the {{plan}} plan. Read today's proposal.",
-        "pt": "Hoje é o dia {{day}} do plano {{plan}}. Lê a proposta de hoje."
+        "pt": "Hoje é o dia {{day}} do plano {{plan}}. Leia a proposta de hoje."
       },
       "action": "PLANS"
     },
@@ -1928,7 +1928,7 @@
       "body": {
         "es": "Al final del día, reza un misterio del Rosario y encomienda el día a Dios.",
         "en": "At the end of the day, pray one mystery of the Rosary and entrust the day to God.",
-        "pt": "No fim do dia, reza um mistério do Terço e confia o dia a Deus."
+        "pt": "No fim do dia, reze um mistério do Terço e confie o dia a Deus."
       },
       "action": "ROSARY"
     },
@@ -1941,9 +1941,9 @@
       "body": {
         "es": "Antes de dormir, haz un breve examen: gracias, perdón y propósito.",
         "en": "Before sleeping, make a brief examination: thanks, forgiveness and purpose.",
-        "pt": "Antes de dormir, faz um breve exame: graças, perdão e propósito."
+        "pt": "Antes de dormir, faça um breve exame: graças, perdão e propósito."
       },
-      "action": "CONFESSION"
+      "action": "PRAYERS"
     },
     "confession_gentle": {
       "title": {

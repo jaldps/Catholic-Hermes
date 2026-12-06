@@ -102,7 +102,7 @@ class NoticeSelectorTest {
         assertEquals("Hoy es el día 3 de la novena de San José. Reza hoy con confianza.", es.body)
         assertEquals("Today is day 3 of the novena of St. Joseph. Pray today with trust.",
             pick(NoticeType.NOVENA_DAY, d(2026, 11, 17), context, AppLanguage.EN)!!.body)
-        assertEquals("Hoje é o dia 3 da novena de São José. Reza hoje com confiança.",
+        assertEquals("Hoje é o dia 3 da novena de São José. Reze hoje com confiança.",
             pick(NoticeType.NOVENA_DAY, d(2026, 11, 17), context, AppLanguage.PT)!!.body)
         // Articles contract: «del Sagrado Corazón», «da Imaculada Conceição».
         val heart = NovenaRecipient.of(LocalizedText("Novena al Sagrado Corazón de Jesús", "Sacred Heart Novena", "Novena ao Sagrado Coração de Jesus"))
@@ -156,7 +156,7 @@ class NoticeSelectorTest {
         assertEquals("Plan: La Biblia en un año, día 12", pick(NoticeType.PLAN_DAY, d(2026, 11, 17), plan)!!.title)
         assertNull("a day already read is not announced",
             pick(NoticeType.PLAN_DAY, d(2026, 11, 17), plan.copy(plan = plan.plan!!.copy(doneToday = true))))
-        assertEquals("CONFESSION", pick(NoticeType.EXAMEN_NIGHT, d(2026, 11, 17))!!.action)
+        assertEquals("PRAYERS", pick(NoticeType.EXAMEN_NIGHT, d(2026, 11, 17))!!.action)
     }
 
     @Test fun holyWeekAndTriduumGiveEachDayItsText() {
