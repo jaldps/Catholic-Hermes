@@ -71,7 +71,7 @@ enum class LogEvent(val tag: String, val description: String) {
 
 enum class LogLevel { WARN, ERROR }
 
-enum class CatechismStyleFailure { NO_PARAGRAPHS, SELECTOR_EMPTY, TEXT_HIDDEN, SCRIPT_ERROR }
+enum class CatechismStyleFailure { NO_PARAGRAPHS, SELECTOR_EMPTY, TEXT_HIDDEN, SCRIPT_ERROR, TIMEOUT }
 
 internal object SafeLogFormat {
     private val identifier=Regex("[A-Za-z0-9_.$<>-]{1,180}")

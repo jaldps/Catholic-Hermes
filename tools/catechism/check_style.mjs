@@ -2,6 +2,7 @@
 // node tools/catechism/check_style.mjs
 // Optional: C1_PLAYWRIGHT_MODULE (absolute module path), C1_BROWSER_PATH (existing Chromium),
 // C1_SHOTS (output directory). Captures official-page evidence, never saves the source HTML or extracted paragraph text.
+// C1_NO_SCREENSHOTS=1 records only numeric/boolean measurements.
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -16,6 +17,9 @@ const [js, css, catalog, design] = await Promise.all([
   readFile(join(assets, 'source-pages.json'), 'utf8').then(JSON.parse),
   readFile(join(root, 'app/src/main/java/com/example/ui/theme/DesignSystem.kt'), 'utf8'),
 ]);
+const incompatible = /:(?:is|where|has)\s*\(|\b(?:margin-inline|margin-block|inset)(?:-[\w-]+)?\s*:|@layer\b/i;
+if (incompatible.test(css.replace(/\/\*[\s\S]*?\*\//g, ''))) throw new Error('CSS_COMPATIBILITY');
+const capture = process.env.C1_NO_SCREENSHOTS !== '1';
 const shots = resolve(process.env.C1_SHOTS || join(root, 'docs/tasks/FIX-5C-shots'));
 await mkdir(shots, { recursive: true });
 
@@ -97,6 +101,64 @@ async function footerEvidence(page) {
       minimumContrast: ratios.length ? +Math.min(...ratios).toFixed(2) : null };
   });
 }
+// CSS pixels, not screenshot pixels; document zoom in this harness is not Android textZoom.
+// Only measurable, loaded, single-image cells without text enter the gap sample.
+async function layoutEvidence(page, scale) {
+  return page.evaluate(zoom => {
+    const px = value => +((value / zoom).toFixed(2));
+    const visible = el => {
+      const r = el.getBoundingClientRect();
+      return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility === 'visible';
+    };
+    const cells = Array.from(document.querySelectorAll('td')).filter(td =>
+      !td.querySelector('table, td') && td.querySelector('img') && !td.innerText.trim() && visible(td));
+    const sampled = cells.flatMap(td => {
+      const images = Array.from(td.querySelectorAll('img')).filter(visible);
+      if (images.length !== 1 || !images[0].complete || !images[0].naturalWidth) return [];
+      return [{ td, cell: td.getBoundingClientRect(), image: images[0].getBoundingClientRect() }];
+    });
+    const vertical = sampled.map(({ cell, image }) => px(cell.height - image.height));
+    const horizontal = [], horizontalCells = [];
+    const rows = new Map();
+    for (const s of sampled) {
+      const row = s.td.parentElement;
+      if (!rows.has(row)) rows.set(row, []);
+      rows.get(row).push(s);
+    }
+    for (const group of rows.values()) {
+      group.sort((a, b) => a.cell.left - b.cell.left);
+      for (let i = 1; i < group.length; i++) {
+        const s = group[i - 1], next = group[i];
+        horizontal.push(px(next.image.left - s.image.right));
+        horizontalCells.push(px(next.cell.left - s.cell.right));
+      }
+    }
+    const stats = values => ({ count: values.length, within1px: values.filter(v => Math.abs(v) <= 1).length,
+      min: values.length ? Math.min(...values) : null, max: values.length ? Math.max(...values) : null });
+    const textBlocks = Array.from(document.querySelectorAll('li, dd, blockquote')).filter(el =>
+      visible(el) && el.innerText.trim() && !el.querySelector('p, li, dd, blockquote'));
+    const looseCellText = new Map();
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const n = walker.currentNode, el = n.parentElement;
+      const td = el?.closest('td');
+      if (!td || el.closest('p, li, dd, blockquote, script, style') || !n.textContent.trim() || !visible(el)) continue;
+      looseCellText.set(td, (looseCellText.get(td) || 0) + n.textContent.trim().length);
+    }
+    return {
+      imageCells: cells.length, sampled: sampled.length, unsampled: cells.length - sampled.length,
+      vertical: stats(vertical), horizontal: stats(horizontal), horizontalCells: stats(horizontalCells),
+      overflow: px(Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)),
+      nonParagraphBlocks: textBlocks.length,
+      nonParagraphAt1_6: textBlocks.filter(el => {
+        const s = getComputedStyle(el);
+        return Math.abs(parseFloat(s.lineHeight) / parseFloat(s.fontSize) - 1.6) < .03;
+      }).length,
+      looseTextCells: looseCellText.size,
+      looseTextMaxChars: Math.max(0, ...looseCellText.values()),
+    };
+  }, scale / 100);
+}
 const wanted = {
   es: ['prologue_sp.html', 'p122a3p3_sp.html', 'p2s2_sp.html', 'p3s2_sp.html', 'p4s1c3_sp.html', 'p2s2c1a3_sp.html'],
   en: ['__P2.HTM', '__P1L.HTM', '__P3E.HTM', '__P78.HTM', '__P9J.HTM', '__P2A.HTM'],
@@ -170,13 +232,23 @@ try {
                 getComputedStyle(td).lineHeight === 'normal').length };
             });
             if (entry.imageCells.count !== entry.imageCells.normalLineHeight) throw new Error('IMAGE_CELL_LINE_HEIGHT');
+            await page.waitForLoadState('load', { timeout: 10000 }).catch(() => {});
+            entry.layout = await layoutEvidence(page, scale);
+            // A3: compare only the width declaration; never change image rules.
+            const auto = css.replace(/(body table\s*\{\s*width:\s*)100%/, '$1auto');
+            if (auto !== css) {
+              const alternative = await page.evaluate(expr(p.lang, colors[mode], p.from, p.to, auto));
+              entry.autoWidth = alternative.ok ? await layoutEvidence(page, scale) : { reason: alternative.reason };
+              const restored = await page.evaluate(expr(p.lang, colors[mode], p.from, p.to));
+              if (!restored.ok) throw new Error('STYLE_ROLLBACK');
+            }
           }
           // Capture the top of the actual page, with the Vatican header, and leave the source intact.
           await page.evaluate('window.scrollTo(0,0)');
-          await page.screenshot({ path: join(shots, `${label}.png`), timeout: 15000 });
+          if (capture) await page.screenshot({ path: join(shots, `${label}.png`), timeout: 15000 });
           if (style.ok && p.name === footerPages[p.lang] && scale === 100) {
             entry.footer = await footerEvidence(page);
-            await page.screenshot({ path: join(shots, `${label}_footer.png`), timeout: 15000 });
+            if (capture) await page.screenshot({ path: join(shots, `${label}_footer.png`), timeout: 15000 });
             const f = entry.footer;
             if (!f.sampled || f.sampled !== f.measured || f.minimumContrast < 4.5 ||
                 (f.legalNotice && f.visibleLegalNodes !== f.legalNodes)) throw new Error('FOOTER_CONTRAST');
