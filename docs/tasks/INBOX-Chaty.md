@@ -22,6 +22,7 @@ Ahora: **[FIX-2-CHATY.md](FIX-2-CHATY.md)**, en la rama `ext/fix-b-content` de t
 REPORT con un push por bloque. Sin suite larga y sin teléfono. No toques novenas, oraciones, coronillas ni la interfaz: eso lo hace Codex.
 
 **Después de FIX-2, en este orden:**
+0. **[FIX-5-CATECISMO-VISOR.md](FIX-5-CATECISMO-VISOR.md)**: bloquea la publicación. El Catecismo deja de llevar el texto dentro de la app y se lee en vatican.va con un visor propio. Rama `ext/fix-5-catecismo`.
 1. **[SAINTS-WORLD-PLAN.md](SAINTS-WORLD-PLAN.md), lote 1** (Américas y Brasil, más Carlo Acutis y Pier Giorgio Frassati), rama `ext/saints-world-americas` de tu fork, con `validate_saints_world.py`.
 2. **[FIRST-FRIDAYS-SATURDAYS.md](FIRST-FRIDAYS-SATURDAYS.md)**: seguimiento de los primeros viernes y primeros sábados, rama `ext/first-fridays`.
 

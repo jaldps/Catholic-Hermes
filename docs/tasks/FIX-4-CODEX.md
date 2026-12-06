@@ -11,7 +11,7 @@ Reglas de siempre:
 
 ## 1 · D2 · Un solo nombre por destino, igual en todos los idiomas y tamaños
 
-**Decisión de Jose:** el dock debe ser uniforme en todos los idiomas.
+**Decisión de Jose:** el dock debe ser uniforme en todos los idiomas. Lo aclaró después: cada idioma lleva sus propios nombres, siempre los mismos en todos los tamaños y pantallas.
 
 1. **Un nombre por destino.** Se usa el mismo nombre en el dock, en el título de la pantalla raíz y en las filas que llevan a ella.
    - ES: Inicio · Orar · Leer · Mi camino · Explorar.

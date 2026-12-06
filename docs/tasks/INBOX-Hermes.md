@@ -23,7 +23,7 @@ Ahora: **[FIX-3-HERMES.md](FIX-3-HERMES.md)**, en la rama `ext/fix-d-mechanical`
 
 REPORT con un push por punto. Sin suite larga y sin teléfono.
 
-**Las notas del Catecismo** (FIX-3, último punto) esperan a que Jose decida si el texto completo se queda. No las toques hasta que este buzón lo diga.
+**Las notas del Catecismo** (FIX-3, último punto) **ya no se hacen.** Jose decidió que el texto deja de estar en la app y se lee en vatican.va con un visor (FIX-5, Chaty). Sáltate ese punto.
 
 Más adelante: las imágenes de los santos del mundo ([SAINTS-WORLD-PLAN.md](SAINTS-WORLD-PLAN.md), lote 3), cuando estén aprobados los lotes 1 y 2.
 

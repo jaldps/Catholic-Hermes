@@ -37,8 +37,8 @@ Lo que falta son correcciones concretas, casi todas de arreglo corto, y **una de
 
 | # | Decisión | Dónde se aplica |
 |---|---|---|
-| D1 | Mantener el Catecismo. Jose creía que la app mostraba la página de vatican.va. En realidad el texto completo está copiado dentro de la app, así que queda pendiente de que lo confirme. | — |
-| D2 | Un solo nombre por destino, igual en todos los idiomas y tamaños | [FIX-4](../tasks/FIX-4-CODEX.md) §1 |
+| D1 | **b**: el texto deja de ir dentro de la app. Se conservan el índice y los números, y cada párrafo se lee en vatican.va con un visor propio de la app. | [FIX-5](../tasks/FIX-5-CATECISMO-VISOR.md) (Chaty) |
+| D2 | Los nombres del dock van en el idioma de la app: un nombre fijo por destino en cada idioma, igual en todos los tamaños | [FIX-4](../tasks/FIX-4-CODEX.md) §1 |
 | D3 | Se queda «¡Bienvenido!» | — |
 | D4 | Se quedan los emojis de los widgets, para animar a las prácticas | — |
 | D5 | Se queda «Ritual de la noche», escrito igual en todas partes | FIX-4 §2 |
