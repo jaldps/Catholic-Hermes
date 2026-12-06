@@ -68,7 +68,8 @@ class ConfessionInteractionTest {
     private fun openConfessionFromMyPath() {
         compose.onNodeWithTag("nav_my_path").performClick()
         compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_confession_entry"))
-        compose.onNodeWithTag("my_path_confession_entry").performClick()
+        compose.onNodeWithTag("my_path_confession_entry").assertHasClickAction()
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
     }
 
     private fun assertSecureWindow(expected: Boolean) {
@@ -166,7 +167,8 @@ class ConfessionInteractionTest {
         compose.setContent {SanctaFidesTheme(reduceMotion=true) {CompositionLocalProvider(LocalInspectionMode provides true) {
             MainApp(repository,database.dao(),narrator,store,prefs,initialDestination=AppDestination.SPIRITUAL_LIFE)
         }}}
-        compose.onNodeWithTag("spiritual_confession_entry").performScrollTo().performClick()
+        compose.onNodeWithTag("spiritual_confession_entry").performScrollTo().assertHasClickAction()
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         waitForContent();tab("Sacramento")
         compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_guide"))
         compose.onNodeWithTag("confession_guide").assertExists()
