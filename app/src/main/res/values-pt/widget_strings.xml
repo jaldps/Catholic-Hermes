@@ -23,7 +23,7 @@
     <string name="widget_clock_weather_unavailable">Clima sem dados</string>
     <string name="widget_clock_weather_unavailable_desc">Clima indisponível em %1$s. Toque para trocar a cidade.</string>
     <string name="widget_clock_weather_desc">%1$s: %2$s, %3$d %4$s. Toque para trocar a cidade.</string>
-    <string name="widget_clock_temperature">%1$s  %2$d%3$s</string>
+    <string name="widget_clock_temperature">%1$s %2$d%3$s</string>
     <string name="widget_clock_habits_initial">Hábitos</string>
     <string name="widget_clock_habits">Hábitos %1$d/%2$d</string>
     <string name="widget_clock_habits_desc">Hábitos de hoje: %1$d de %2$d concluídos</string>
