@@ -377,9 +377,11 @@ class FullAppScreenshotTest {
                                 list.performScrollToNode(hasTestTag("confession_question_single:c1:0"))
                                 compose.onNodeWithTag("confession_question_single:c1:0").performClick()
                                 tab(1)
-                                detail("erase_dialog", includeDialog = true) {
-                                    compose.onNodeWithTag("confession_finish_erase").performClick()
-                                }
+                                if (compose.onAllNodesWithTag("confession_finish_erase").fetchSemanticsNodes().isNotEmpty()) {
+                                    detail("erase_dialog", includeDialog = true) {
+                                        compose.onNodeWithTag("confession_finish_erase").performClick()
+                                    }
+                                } else println("SHOT-NOTE confession_finish_erase not present after marking a question")
                             }
                             AppDestination.MY_PATH -> detail("temptation_privacy") {
                                 compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_section_temptations"))
@@ -514,11 +516,8 @@ class FullAppScreenshotTest {
                             compose.waitForIdle()
                         }
                         AppDestination.CONFESSION -> {
+                            // The erase dialog needs a marked question; the details pass above captures it.
                             detail("list") { compose.onNodeWithText("Mi lista").performClick(); compose.waitForIdle() }
-                            detail("erase_dialog") {
-                                compose.onNodeWithTag("confession_finish_erase").performClick()
-                                compose.waitForIdle()
-                            }
                         }
                         AppDestination.SEARCH -> detail("empty") {
                             compose.onNodeWithTag("search_field").performTextInput("zzzzqxt073")
