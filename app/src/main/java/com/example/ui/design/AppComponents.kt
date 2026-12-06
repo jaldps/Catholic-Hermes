@@ -186,7 +186,8 @@ fun AppTextButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    trailingIcon: ImageVector? = null
 ) {
     val ink = com.example.ui.theme.LocalAppDesign.current.palette.textSecondary
     androidx.compose.material3.TextButton(
@@ -194,7 +195,17 @@ fun AppTextButton(
         enabled = enabled,
         colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = ink),
         modifier = modifier
-    ) { androidx.compose.material3.Text(label) }
+    ) {
+        androidx.compose.material3.Text(label)
+        if (trailingIcon != null) {
+            androidx.compose.foundation.layout.Spacer(Modifier.width(6.dp))
+            androidx.compose.material3.Icon(
+                trailingIcon,
+                contentDescription = null,
+                modifier = Modifier.width(16.dp).height(16.dp)
+            )
+        }
+    }
 }
 
 @Composable
