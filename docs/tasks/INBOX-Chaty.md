@@ -21,6 +21,10 @@ Ahora: **[FIX-2-CHATY.md](FIX-2-CHATY.md)**, en la rama `ext/fix-b-content` de t
 
 REPORT con un push por bloque. Sin suite larga y sin teléfono. No toques novenas, oraciones, coronillas ni la interfaz: eso lo hace Codex.
 
+**Después de FIX-2, en este orden:**
+1. **[SAINTS-WORLD-PLAN.md](SAINTS-WORLD-PLAN.md), lote 1** (Américas y Brasil, más Carlo Acutis y Pier Giorgio Frassati), rama `ext/saints-world-americas` de tu fork, con `validate_saints_world.py`.
+2. **[FIRST-FRIDAYS-SATURDAYS.md](FIRST-FRIDAYS-SATURDAYS.md)**: seguimiento de los primeros viernes y primeros sábados, rama `ext/first-fridays`.
+
 ## Mensajes anteriores
 - **6-dic, auditoría.** Parte B: entregada en `fe0b4f1f`.
 - **6-dic.** Remates de victorias y reloj; entregados en `ext/widgets-polish-chaty` (350aaa6d).

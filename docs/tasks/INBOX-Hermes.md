@@ -23,6 +23,10 @@ Ahora: **[FIX-3-HERMES.md](FIX-3-HERMES.md)**, en la rama `ext/fix-d-mechanical`
 
 REPORT con un push por punto. Sin suite larga y sin teléfono.
 
+**Las notas del Catecismo** (FIX-3, último punto) esperan a que Jose decida si el texto completo se queda. No las toques hasta que este buzón lo diga.
+
+Más adelante: las imágenes de los santos del mundo ([SAINTS-WORLD-PLAN.md](SAINTS-WORLD-PLAN.md), lote 3), cuando estén aprobados los lotes 1 y 2.
+
 ## Mensajes anteriores
 - **6-dic, auditoría.** Parte D: entregada en `98556153`.
 - **30-nov.** 2.5.0: capturas pendientes y prueba de actualización.

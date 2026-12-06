@@ -33,6 +33,26 @@ Lo que falta son correcciones concretas, casi todas de arreglo corto, y **una de
 | D6 | **Precepto trasladado a lunes** (A-03): hoy no avisa | avisar si el usuario marca que en su país se mantiene la obligación | Una opción en Avisos. |
 | D7 | **Lecturas de la Misa:** cuando hay traslados, las palabras del Papa pueden ser de otra celebración (A-01), y faltan lecturas si cae una fuente (A-02) | — | Mostrar de qué calendario vienen; pasar sola a otra fuente. Puede ir después. |
 
+### Respuestas de Jose (6-dic)
+
+| # | Decisión | Dónde se aplica |
+|---|---|---|
+| D1 | Mantener el Catecismo. Jose creía que la app mostraba la página de vatican.va. En realidad el texto completo está copiado dentro de la app, así que queda pendiente de que lo confirme. | — |
+| D2 | Un solo nombre por destino, igual en todos los idiomas y tamaños | [FIX-4](../tasks/FIX-4-CODEX.md) §1 |
+| D3 | Se queda «¡Bienvenido!» | — |
+| D4 | Se quedan los emojis de los widgets, para animar a las prácticas | — |
+| D5 | Se queda «Ritual de la noche», escrito igual en todas partes | FIX-4 §2 |
+| D6 | Avisar del precepto trasladado | FIX-4 §3 |
+| D7 | Mostrar de qué calendario vienen las lecturas y pasar a otra fuente si una falla | FIX-4 §4 |
+
+**Contenido nuevo aprobado:**
+- avisos de ayuno y abstinencia: FIX-4 §5;
+- «Cómo se reza» la Novena y la Coronilla de la Misericordia: FIX-4 §6;
+- santos del mundo: [SAINTS-WORLD-PLAN](../tasks/SAINTS-WORLD-PLAN.md);
+- primeros viernes y primeros sábados: [FIRST-FRIDAYS-SATURDAYS](../tasks/FIRST-FRIDAYS-SATURDAYS.md).
+
+**Se descarta** «qué se celebra hoy en mi parroquia»: no hay una fuente común para todas las parroquias.
+
 ## 2 · Bloquean la publicación
 
 **Interfaz.** Encargada a Codex en [FIX-1](../tasks/FIX-1-CODEX.md), rama 2:

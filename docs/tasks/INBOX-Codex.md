@@ -21,6 +21,16 @@ Ahora: **[FIX-1-CODEX.md](FIX-1-CODEX.md)**, en dos ramas desde `origin/Catholic
 
 Cada rama con su REPORT y un push por avance. Sin suite larga y sin teléfono. Esta vez **no hay merge directo**: lo integra el coordinador después del crítico.
 
+**Después de FIX-1, en este orden:**
+1. **[FIX-4-CODEX.md](FIX-4-CODEX.md)**, rama `ext/fix-4-codex`, con las decisiones de Jose:
+   - un solo nombre por destino en el dock;
+   - «Ritual de la noche» unificado;
+   - el precepto trasladado;
+   - el origen y el respaldo de las lecturas;
+   - avisos de ayuno y abstinencia;
+   - «Cómo se reza» la Novena y la Coronilla de la Misericordia.
+2. **[SAINTS-WORLD-PLAN.md](SAINTS-WORLD-PLAN.md), lote 2** (Asia, África y Oceanía), rama `ext/saints-world-aao`, con `validate_saints_world.py`.
+
 ## Mensajes anteriores
 - **6-dic, auditoría.** Parte A: entregada en `4289bbf1`.
 - **6-dic.** Widgets integrados en 2.5.22 por Chaty; API de lecturas cerrada; sin encargos.
