@@ -21,7 +21,7 @@ internal const val WORLD_SAINTS_FIXTURE = """[
   "patronages":{"es":[],"en":[],"pt":[]},"quote":null,"sources":["https://www.causesanti.va/"]},
  {"key":"w_jose_gregorio_hernandez","name":{"es":"José Gregorio Hernández","en":"José Gregorio Hernández","pt":"José Gregório Hernández"},
   "region":"americas","country":{"es":"Venezuela","en":"Venezuela","pt":"Venezuela"},
-  "month":10,"day":26,
+  "month":10,"day":26,"alsoOn":[{"month":10,"day":27},{"month":10,"day":26},{"month":13,"day":1}],
   "observance":{"es":"Celebración en Venezuela · no es memoria universal","en":"Kept in Venezuela · not a universal memorial","pt":"Celebração na Venezuela · não é memória universal"},
   "canonized":{"year":2025,"pope":"Leo XIV","source":"http://insecure.example/"},
   "bio":{"es":"Médico.","en":"Physician.","pt":"Médico."},
@@ -58,6 +58,10 @@ class SaintsWorldCatalogTest {
         assertNull(c.world[2].canonized?.source)
         assertEquals(listOf("w_pedro_calungsod", "w_somewhere"), c.worldOn(4, 2).map { it.key })
         assertTrue(c.worldOn(4, 3).isEmpty())
+        // Another date lists the same page once; its main date and impossible dates are dropped.
+        assertEquals(listOf(10 to 27), c.world[2].alsoOn)
+        assertEquals(listOf("w_jose_gregorio_hernandez"), c.worldOn(10, 27).map { it.key })
+        assertEquals(listOf("w_jose_gregorio_hernandez"), c.worldOn(10, 26).map { it.key })
     }
 
     @Test fun missingOrMalformedWorldFilesLeaveTheCatalogWorking() {
@@ -82,6 +86,9 @@ class SaintsWorldCatalogTest {
         assertTrue(c.world.none { it.key in c.byKey })
         assertTrue(c.world.all { it.name.es.isNotBlank() && it.name.en.isNotBlank() && it.name.pt.isNotBlank() })
         assertTrue(c.world.none { it.region == WorldRegion.OTHER })
+        // Jose's decision: Narcisa is listed on 8 December (Roman Martyrology) and 9 December (Nobol), once each day.
+        for (d in listOf(8, 9)) assertEquals(1, c.worldOn(12, d).count { it.key == "w_narcisa_de_jesus_martillo" })
+        assertEquals(1, c.world.count { it.key == "w_narcisa_de_jesus_martillo" })
     }
 
     @Test fun canonizationAndSubtitleReadInEachLanguage() {

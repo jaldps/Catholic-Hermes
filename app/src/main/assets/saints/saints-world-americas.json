@@ -435,9 +435,9 @@
     "month": 5,
     "day": 26,
     "observance": {
-      "es": "Fecha del Dicasterio: 26 de mayo, en Quito (Ecuador); no es memoria universal.",
-      "en": "Dicastery date: 26 May, in Quito (Ecuador); not a universal memorial.",
-      "pt": "Data do Dicastério: 26 de maio, em Quito (Equador); não é memória universal."
+      "es": "Fiesta en Ecuador el 26 de mayo (también fecha del Martirologio Romano); no es memoria universal.",
+      "en": "Feast in Ecuador on 26 May (also the Roman Martyrology date); not a universal memorial.",
+      "pt": "Festa no Equador em 26 de maio (também data do Martirológio Romano); não é memória universal."
     },
     "canonized": {
       "year": 1950,
@@ -445,7 +445,7 @@
       "source": "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19500709_santa-de-paredes.html"
     },
     "bio": {
-      "es": "Mariana de Jesús Paredes nació en Quito en 1618, cuando la ciudad formaba parte de los dominios españoles en América. Desde niña quiso dedicar su existencia a Dios. Sin ingresar en un monasterio, organizó su vida en torno a la oración y a la entrega cristiana. La tradición franciscana la reconoce como terciaria. Su vocación se desarrolló en su propio ambiente familiar, en una sociedad marcada por grandes diferencias económicas y sociales.\n\nEn 1645 Quito sufrió terremotos y una epidemia. Mariana ofreció su vida a Dios por sus conciudadanos y murió aquel año, el 26 de mayo. Pío XII la canonizó el 9 de julio de 1950. La primera santa ecuatoriana es conocida como la Azucena de Quito. Su testimonio invita a vivir la consagración a Dios en medio del mundo y a hacer propias las necesidades de la comunidad.",
+      "es": "Mariana de Jesús Paredes nació en Quito en 1618, cuando la ciudad formaba parte de los dominios españoles en América. Desde niña quiso dedicar su existencia a Dios. Sin ingresar en un monasterio, organizó su vida en torno a la oración y a la entrega cristiana. La tradición franciscana la reconoce como terciaria. Su vocación se desarrolló en su propio ambiente familiar, en una sociedad marcada por grandes diferencias económicas y sociales.\n\nEn 1645 Quito sufrió terremotos y una epidemia. Mariana ofreció su vida a Dios por sus conciudadanos y murió aquel año, el 26 de mayo. Pío XII la canonizó el 9 de julio de 1950. La primera santa ecuatoriana es conocida como la Azucena de Quito. Su testimonio invita a buscar la santidad en medio de la sociedad y a hacer propias las necesidades de la comunidad.",
       "en": "Mariana of Jesus Paredes was born in Quito in 1618, when the city belonged to the Spanish territories in the Americas. From childhood she wanted to dedicate her life to God. Without entering a monastery, she organized her days around prayer and Christian devotion. The Franciscan tradition recognizes her as a member of its Third Order. Her vocation developed within her family environment, in a society marked by considerable economic and social differences.\n\nIn 1645 Quito experienced earthquakes and an epidemic. Mariana offered her life to God for her fellow citizens and died that year, on 26 May. Pius XII canonized her on 9 July 1950. Ecuador's first canonized saint is known as the Lily of Quito. Her witness invites Christians to seek holiness amid ordinary society and to make the needs of their community a concern of their own.",
       "pt": "Mariana de Jesus Paredes nasceu em Quito, em 1618, quando a cidade integrava os domínios espanhóis na América. Desde criança desejou dedicar sua existência a Deus. Sem ingressar num mosteiro, organizou a vida em torno da oração e da entrega cristã. A tradição franciscana a reconhece como integrante da Ordem Terceira. Sua vocação amadureceu no próprio ambiente familiar, numa sociedade marcada por grandes diferenças econômicas e sociais.\n\nEm 1645 Quito sofreu terremotos e uma epidemia. Mariana ofereceu sua vida a Deus pelos habitantes da cidade e morreu naquele ano, em 26 de maio. Pio XII a canonizou em 9 de julho de 1950. A primeira santa equatoriana é conhecida como o Lírio de Quito. Seu testemunho convida a buscar a santidade em meio à sociedade e a assumir como próprias as necessidades da comunidade em que se vive."
     },
@@ -458,7 +458,9 @@
     "sources": [
       "https://www.vatican.va/content/pius-xii/la/homilies/documents/hf_p-xii_hom_19500709_santa-de-paredes.html",
       "https://www.causesanti.va/it/santi-e-beati/maria-anna-di-gesu-de-paredes.html",
-      "https://www.vatican.va/content/pius-xii/es/speeches/1950/documents/hf_p-xii_spe_19500710_mariana-paredes.html"
+      "https://www.vatican.va/content/pius-xii/es/speeches/1950/documents/hf_p-xii_spe_19500710_mariana-paredes.html",
+      "https://gcatholic.org/calendar/2026/EC-es",
+      "https://jesuitas.ec/eventos/"
     ]
   },
   {
@@ -476,10 +478,16 @@
     },
     "month": 12,
     "day": 8,
+    "alsoOn": [
+      {
+        "month": 12,
+        "day": 9
+      }
+    ],
     "observance": {
-      "es": "Fecha del Dicasterio: 8 de diciembre, en referencia a su muerte en Lima (Perú); no es memoria universal.",
-      "en": "Dicastery date: 8 December, referring to her death in Lima (Peru); not a universal memorial.",
-      "pt": "Data do Dicastério: 8 de dezembro, referente à sua morte em Lima (Peru); não é memória universal."
+      "es": "8 de diciembre: Martirologio Romano, coincidiendo con la solemnidad de la Inmaculada Concepción, que conserva su precedencia litúrgica. 9 de diciembre: celebración local en el santuario de Nobol (Ecuador). Ninguna de las dos fechas es memoria universal de santa Narcisa.",
+      "en": "8 December: Roman Martyrology, coinciding with the Solemnity of the Immaculate Conception, which retains its liturgical precedence. 9 December: local celebration at the shrine in Nobol (Ecuador). Neither date is a universal memorial of Saint Narcisa.",
+      "pt": "8 de dezembro: Martirológio Romano, coincidindo com a solenidade da Imaculada Conceição, que mantém sua precedência litúrgica. 9 de dezembro: celebração local no santuário de Nobol (Equador). Nenhuma das duas datas é memória universal de Santa Narcisa."
     },
     "canonized": {
       "year": 2008,
@@ -499,7 +507,9 @@
     "quote": null,
     "sources": [
       "https://www.vatican.va/content/benedict-xvi/en/homilies/2008/documents/hf_ben-xvi_hom_20081012_canonizzazioni.html",
-      "https://www.causesanti.va/it/santi-e-beati/narcisa-de-jesus-martillo-moran.html"
+      "https://www.causesanti.va/it/santi-e-beati/narcisa-de-jesus-martillo-moran.html",
+      "https://www.ssnj.ec/wp-content/uploads/2024/11/Folleto-de-Novena-2024-Digital.pdf",
+      "https://jesuitas.ec/eventos/"
     ]
   },
   {
@@ -518,9 +528,9 @@
     "month": 2,
     "day": 9,
     "observance": {
-      "es": "Memoria celebrada el 9 de febrero por los Hermanos de las Escuelas Cristianas. No es memoria universal.",
-      "en": "Memorial celebrated on 9 February by the Brothers of the Christian Schools. Not a universal memorial.",
-      "pt": "Memória celebrada em 9 de fevereiro pelos Irmãos das Escolas Cristãs. Não é memória universal."
+      "es": "Memoria el 9 de febrero en Ecuador y en el Instituto de los Hermanos de las Escuelas Cristianas; no es memoria universal.",
+      "en": "Memorial on 9 February in Ecuador and in the Institute of the Brothers of the Christian Schools; not a universal memorial.",
+      "pt": "Memória em 9 de fevereiro no Equador e no Instituto dos Irmãos das Escolas Cristãs; não é memória universal."
     },
     "canonized": {
       "year": 1984,
@@ -541,7 +551,9 @@
     "sources": [
       "https://www.vatican.va/content/john-paul-ii/la/apost_letters/1984/documents/hf_jp-ii_apl_19841021_febres-cordero.html",
       "https://www.lasalle.org/santidad-lasaliana/san-miguel-febres-cordero/",
-      "https://www.lasalle.org/san-miguel-febres-cordero-educador-catequista-y-academico/"
+      "https://www.lasalle.org/san-miguel-febres-cordero-educador-catequista-y-academico/",
+      "https://iglesiadecuenca.ec/mensajes-pastor/mensaje/?Id_Mensaje=529",
+      "https://gcatholic.org/calendar/2026/EC-es"
     ]
   },
   {
@@ -603,9 +615,9 @@
     "month": 7,
     "day": 14,
     "observance": {
-      "es": "Conmemoración franciscana el 14 de julio, también indicada por el Dicasterio; no es memoria universal.",
-      "en": "Franciscan commemoration on 14 July, also given by the Dicastery; not a universal memorial.",
-      "pt": "Comemoração franciscana em 14 de julho, também indicada pelo Dicastério; não é memória universal."
+      "es": "Celebración el 14 de julio en Perú y en la familia franciscana (fecha del Martirologio Romano); no es memoria universal.",
+      "en": "Celebrated on 14 July in Peru and in the Franciscan family (Roman Martyrology date); not a universal memorial.",
+      "pt": "Celebração em 14 de julho no Peru e na família franciscana (data do Martirológio Romano); não é memória universal."
     },
     "canonized": {
       "year": 1726,
@@ -626,7 +638,8 @@
     "sources": [
       "https://www.causesanti.va/it/santi-e-beati/francisco-solano.html",
       "https://www.causesanti.va/it/celebrazioni/canonizzazioni/1726.html",
-      "https://www.ofmsantoantonio.org/santo-do-dia/1905-07-14"
+      "https://www.ofmsantoantonio.org/santo-do-dia/1905-07-14",
+      "https://franciscanos.pe/san-francisco-solano-patrono-jurado-de-lima-2/"
     ]
   },
   {
@@ -645,9 +658,9 @@
     "month": 4,
     "day": 24,
     "observance": {
-      "es": "Celebración el 24 de abril según la diócesis guatemalteca de Sololá-Chimaltenango; el Dicasterio señala el 25 de abril. No es memoria universal.",
-      "en": "Celebrated on 24 April by Guatemala's Diocese of Sololá-Chimaltenango; the Dicastery lists 25 April. Not a universal memorial.",
-      "pt": "Celebração em 24 de abril na Diocese de Sololá-Chimaltenango, Guatemala; o Dicastério indica 25 de abril. Não é memória universal."
+      "es": "Celebración en Guatemala el 24 de abril; el Martirologio Romano lo recuerda el 25 de abril. No es memoria universal.",
+      "en": "Celebrated in Guatemala on 24 April; the Roman Martyrology commemorates him on 25 April. Not a universal memorial.",
+      "pt": "Celebração na Guatemala em 24 de abril; o Martirológio Romano o recorda em 25 de abril. Não é memória universal."
     },
     "canonized": {
       "year": 2002,
@@ -687,9 +700,9 @@
     "month": 3,
     "day": 24,
     "observance": {
-      "es": "Fecha del Dicasterio: 24 de marzo, aniversario de su martirio en El Salvador; no es memoria universal.",
-      "en": "Dicastery date: 24 March, anniversary of his martyrdom in El Salvador; not a universal memorial.",
-      "pt": "Data do Dicastério: 24 de março, aniversário de seu martírio em El Salvador; não é memória universal."
+      "es": "Celebración en El Salvador el 24 de marzo (fecha del Martirologio Romano); no es memoria universal.",
+      "en": "Celebrated in El Salvador on 24 March (Roman Martyrology date); not a universal memorial.",
+      "pt": "Celebração em El Salvador em 24 de março (data do Martirológio Romano); não é memória universal."
     },
     "canonized": {
       "year": 2018,
@@ -709,7 +722,8 @@
     "quote": null,
     "sources": [
       "https://www.vatican.va/content/francesco/en/homilies/2018/documents/papa-francesco_20181014_omelia-canonizzazione.html",
-      "https://www.causesanti.va/it/santi-e-beati/oscar-romero.html"
+      "https://www.causesanti.va/it/santi-e-beati/oscar-romero.html",
+      "https://www.vaticannews.va/es/iglesia/news/2022-03/san-oscar-romero-un-ejemplo-para-el-santo-pueblo-fiel-de-dios.html"
     ]
   },
   {
@@ -728,9 +742,9 @@
     "month": 8,
     "day": 13,
     "observance": {
-      "es": "Celebración incluida en el calendario propio de Brasil (CNBB). No es memoria universal.",
-      "en": "Celebration included in Brazil's proper calendar (CNBB). Not a universal memorial.",
-      "pt": "Celebração incluída no calendário próprio do Brasil (CNBB). Não é memória universal."
+      "es": "Celebración en Brasil el 13 de agosto (calendario propio, CNBB); no es memoria universal.",
+      "en": "Celebrated in Brazil on 13 August (proper calendar, CNBB); not a universal memorial.",
+      "pt": "Celebração no Brasil em 13 de agosto (calendário próprio, CNBB); não é memória universal."
     },
     "canonized": {
       "year": 2019,
@@ -740,7 +754,7 @@
     "bio": {
       "es": "María Rita Lopes Pontes nació en Salvador de Bahía en 1914. Desde joven se interesó por las personas que vivían en condiciones de pobreza. Ingresó en las Hermanas Misioneras de la Inmaculada Concepción de la Madre de Dios y tomó el nombre de Dulce. Trabajó en la enseñanza y en la asistencia sanitaria, acercándose también a las familias de los trabajadores de su ciudad.\n\nLa falta de lugares adecuados para atender a los enfermos la llevó a buscar espacios de acogida y a organizar una obra social que creció con el apoyo de muchas personas. De aquella iniciativa surgieron las Obras Sociales Hermana Dulce, que continúan prestando asistencia en Bahía. Murió en 1992 y Francisco la canonizó en 2019. Su testimonio muestra cómo la caridad puede transformar una preocupación personal en una respuesta comunitaria y organizada al sufrimiento.",
       "en": "Maria Rita Lopes Pontes was born in Salvador, Bahia, in 1914. From her youth she took an interest in people living in poverty. She entered the Missionary Sisters of the Immaculate Conception of the Mother of God and took the name Dulce. She worked in education and health care, becoming involved with the families of workers in her city as well.\n\nThe shortage of suitable places for sick people led her to find spaces where they could receive care and to organize a charitable undertaking that grew with the help of many supporters. This work developed into the Sister Dulce Social Works, which continue to provide assistance in Bahia. She died in 1992 and Francis canonized her in 2019. Her witness shows how charity can transform a personal concern into an organized community response to suffering.",
-      "pt": "Maria Rita Lopes Pontes nasceu em Salvador, na Bahia, em 1914. Desde jovem interessou-se pelas pessoas que viviam em situação de pobreza. Ingressou nas Irmãs Missionárias da Imaculada Conceição da Mãe de Deus e recebeu o nome de Dulce. Trabalhou no ensino e na assistência à saúde, aproximando-se também das famílias dos trabalhadores de sua cidade.\n\nA falta de lugares adequados para atender os enfermos levou-a a procurar espaços de acolhimento e a organizar uma obra social que cresceu com o apoio de muitas pessoas. Dessa iniciativa nasceram as Obras Sociais Irmã Dulce, que continuam prestando assistência na Bahia. Morreu em 1992 e foi canonizada por Francisco em 2019. Seu testemunho mostra como a caridade pode transformar uma preocupação pessoal numa resposta comunitária e organizada ao sofrimento, sustentada pela colaboração de pessoas de diferentes origens."
+      "pt": "Maria Rita Lopes Pontes nasceu em Salvador, na Bahia, em 1914. Desde jovem interessou-se pelas pessoas que viviam em situação de pobreza. Ingressou nas Irmãs Missionárias da Imaculada Conceição da Mãe de Deus e recebeu o nome de Dulce. Trabalhou no ensino e na assistência à saúde, aproximando-se também das famílias dos trabalhadores de sua cidade.\n\nA falta de lugares adequados para atender os enfermos levou-a a procurar espaços de acolhimento e a organizar uma obra social que cresceu com o apoio de muitas pessoas. Dessa iniciativa nasceram as Obras Sociais Irmã Dulce, que continuam prestando assistência na Bahia. Morreu em 1992 e foi canonizada por Francisco em 2019. Seu testemunho mostra como a caridade pode transformar uma preocupação pessoal numa resposta comunitária e organizada ao sofrimento."
     },
     "patronages": {
       "es": [],
@@ -814,9 +828,9 @@
     "month": 7,
     "day": 9,
     "observance": {
-      "es": "Celebración incluida en el calendario propio de Brasil (CNBB). No es memoria universal.",
-      "en": "Celebration included in Brazil's proper calendar (CNBB). Not a universal memorial.",
-      "pt": "Celebração incluída no calendário próprio do Brasil (CNBB). Não é memória universal."
+      "es": "Celebración en Brasil el 9 de julio (calendario propio, CNBB); no es memoria universal.",
+      "en": "Celebrated in Brazil on 9 July (proper calendar, CNBB); not a universal memorial.",
+      "pt": "Celebração no Brasil em 9 de julho (calendário próprio, CNBB); não é memória universal."
     },
     "canonized": {
       "year": 2002,
@@ -844,7 +858,7 @@
     "key": "w_jose_de_anchieta",
     "name": {
       "es": "José de Anchieta",
-      "en": "Joseph of Anchieta",
+      "en": "José de Anchieta",
       "pt": "José de Anchieta"
     },
     "region": "brazil",
@@ -856,9 +870,9 @@
     "month": 6,
     "day": 9,
     "observance": {
-      "es": "Celebración incluida en el calendario propio de Brasil (CNBB). No es memoria universal.",
-      "en": "Celebration included in Brazil's proper calendar (CNBB). Not a universal memorial.",
-      "pt": "Celebração incluída no calendário próprio do Brasil (CNBB). Não é memória universal."
+      "es": "Celebración en Brasil el 9 de junio (calendario propio, CNBB); no es memoria universal.",
+      "en": "Celebrated in Brazil on 9 June (proper calendar, CNBB); not a universal memorial.",
+      "pt": "Celebração no Brasil em 9 de junho (calendário próprio, CNBB); não é memória universal."
     },
     "canonized": {
       "year": 2014,
@@ -899,9 +913,9 @@
     "month": 10,
     "day": 3,
     "observance": {
-      "es": "Celebración incluida en el calendario propio de Brasil (CNBB). No es memoria universal.",
-      "en": "Celebration included in Brazil's proper calendar (CNBB). Not a universal memorial.",
-      "pt": "Celebração incluída no calendário próprio do Brasil (CNBB). Não é memória universal."
+      "es": "Celebración en Brasil el 3 de octubre (calendario propio, CNBB); no es memoria universal.",
+      "en": "Celebrated in Brazil on 3 October (proper calendar, CNBB); not a universal memorial.",
+      "pt": "Celebração no Brasil em 3 de outubro (calendário próprio, CNBB); não é memória universal."
     },
     "canonized": {
       "year": 2017,
@@ -909,9 +923,9 @@
       "source": "https://www.vatican.va/content/francesco/it/homilies/2017/documents/papa-francesco_20171015_omelia-ritodicanonizzazione.html"
     },
     "bio": {
-      "es": "André de Soveral, Ambrósio Francisco Ferro, Mateus Moreira y sus compañeros pertenecían a las comunidades católicas de la región que hoy corresponde a Rio Grande do Norte, Brasil. En el siglo XVII aquella zona estaba marcada por la disputa colonial entre portugueses y neerlandeses, con graves consecuencias para la población y su libertad religiosa. En 1645, las comunidades de Cunhaú y Uruaçu sufrieron persecución y muchos fieles perdieron la vida.\n\nLa Iglesia reconoció el martirio de treinta personas de aquellas comunidades, entre ellas dos sacerdotes y fieles laicos. Juan Pablo II los beatificó en 2000 y Francisco los canonizó el 15 de octubre de 2017. Su celebración conjunta en el calendario brasileño tiene lugar el 3 de octubre. Su memoria invita a defender la libertad de conciencia y la convivencia pacífica entre personas de diferentes confesiones, y a reconocer el valor de la fidelidad cristiana en situaciones de persecución.",
-      "en": "André de Soveral, Ambrósio Francisco Ferro, Mateus Moreira and their companions belonged to Catholic communities in what is now Rio Grande do Norte, Brazil. In the seventeenth century the region was affected by colonial rivalry between the Portuguese and the Dutch, with grave consequences for local inhabitants and their religious freedom. In 1645 the communities of Cunhaú and Uruaçu suffered persecution and many faithful people lost their lives.\n\nThe Church recognized the martyrdom of thirty members of those communities, including two priests and laypeople. John Paul II beatified them in 2000, and Francis canonized them on 15 October 2017. Their joint celebration in the Brazilian calendar falls on 3 October. Their memory encourages Christians to uphold freedom of conscience and peaceful coexistence among people of different denominations, and to appreciate the significance of Christian fidelity in the face of persecution.",
-      "pt": "André de Soveral, Ambrósio Francisco Ferro, Mateus Moreira e seus companheiros pertenciam às comunidades católicas da região que hoje corresponde ao Rio Grande do Norte, no Brasil. No século XVII aquela região era marcada pela disputa colonial entre portugueses e neerlandeses, com graves consequências para a população e sua liberdade religiosa. Em 1645, as comunidades de Cunhaú e Uruaçu sofreram perseguição e muitos fiéis perderam a vida.\n\nA Igreja reconheceu o martírio de trinta pessoas dessas comunidades, entre elas dois sacerdotes e fiéis leigos. João Paulo II os beatificou em 2000 e Francisco os canonizou em 15 de outubro de 2017. Sua celebração conjunta no calendário brasileiro ocorre em 3 de outubro. Sua memória convida os cristãos a defender a liberdade de consciência e a convivência pacífica entre pessoas de diferentes confissões e a reconhecer o valor da fidelidade cristã em situações de perseguição."
+      "es": "André de Soveral, Ambrósio Francisco Ferro, Mateus Moreira y sus compañeros pertenecían a las comunidades católicas de la región que hoy corresponde a Rio Grande do Norte, Brasil. En el siglo XVII aquella zona estaba marcada por la disputa colonial entre portugueses y neerlandeses, con graves consecuencias para la población y su libertad religiosa. En 1645, fieles de Cunhaú fueron asesinados durante la misa en julio; el 3 de octubre fueron martirizados los de Uruaçu.\n\nLa Iglesia reconoció el martirio de treinta personas de aquellas comunidades, entre ellas dos sacerdotes y fieles laicos. Juan Pablo II los beatificó en 2000 y Francisco los canonizó el 15 de octubre de 2017. Su celebración conjunta en el calendario brasileño tiene lugar el 3 de octubre. Su memoria invita a defender la libertad de conciencia y la convivencia pacífica entre personas de diferentes confesiones, y a reconocer el valor de la fidelidad cristiana en situaciones de persecución.",
+      "en": "André de Soveral, Ambrósio Francisco Ferro, Mateus Moreira and their companions belonged to Catholic communities in what is now Rio Grande do Norte, Brazil. In the seventeenth century the region was affected by colonial rivalry between the Portuguese and the Dutch, with grave consequences for local inhabitants and their religious freedom. In 1645, worshippers at Cunhaú were killed during Mass in July; the faithful of Uruaçu were martyred on 3 October.\n\nThe Church recognized the martyrdom of thirty members of those communities, including two priests and laypeople. John Paul II beatified them in 2000, and Francis canonized them on 15 October 2017. Their joint celebration in the Brazilian calendar falls on 3 October. Their memory encourages Christians to uphold freedom of conscience and peaceful coexistence among people of different denominations, and to appreciate the significance of Christian fidelity in the face of persecution.",
+      "pt": "André de Soveral, Ambrósio Francisco Ferro, Mateus Moreira e seus companheiros pertenciam às comunidades católicas da região que hoje corresponde ao Rio Grande do Norte, no Brasil. No século XVII aquela região era marcada pela disputa colonial entre portugueses e neerlandeses, com graves consequências para a população e sua liberdade religiosa. Em 1645, fiéis de Cunhaú foram mortos durante a missa em julho; os de Uruaçu foram martirizados em 3 de outubro.\n\nA Igreja reconheceu o martírio de trinta pessoas dessas comunidades, entre elas dois sacerdotes e fiéis leigos. João Paulo II os beatificou em 2000 e Francisco os canonizou em 15 de outubro de 2017. Sua celebração conjunta no calendário brasileiro ocorre em 3 de outubro. Sua memória convida os cristãos a defender a liberdade de consciência e a convivência pacífica entre pessoas de diferentes confissões e a reconhecer o valor da fidelidade cristã em situações de perseguição."
     },
     "patronages": {
       "es": [],
@@ -1036,9 +1050,9 @@
       "source": "https://www.vatican.va/content/john-paul-ii/es/homilies/2000/documents/hf_jp-ii_hom_20000521_canonizations.html"
     },
     "bio": {
-      "es": "José María de Yermo y Parres nació en Jalmolonga, en el Estado de México, en 1851. Perdió a su madre cuando era pequeño y fue educado por su padre y una tía. Después de una etapa en la Congregación de la Misión, continuó su preparación sacerdotal en la diócesis de León, donde fue ordenado en 1879. Ejerció tareas de predicación y catequesis, y una enfermedad le llevó a asumir un ministerio más sencillo en las afueras de la ciudad.\n\nEl encuentro con personas abandonadas le impulsó a abrir en 1885 el Asilo del Sagrado Corazón, origen de las Siervas del Sagrado Corazón de Jesús y de los Pobres. Con ellas promovió escuelas, hospitales y hogares de acogida, y extendió su apostolado a comunidades indígenas del norte de México. Murió en Puebla en 1904 y fue canonizado por Juan Pablo II en 2000. Su espiritualidad une la contemplación del amor de Cristo con la atención concreta a las necesidades humanas.",
-      "en": "José María de Yermo y Parres was born in Jalmolonga, in the State of Mexico, in 1851. He lost his mother as a small child and was raised by his father and an aunt. After a period in the Congregation of the Mission, he continued his priestly preparation in the Diocese of León, where he was ordained in 1879. He preached and taught catechism, and illness led him to undertake a simpler ministry on the outskirts of the city.\n\nEncountering abandoned people prompted him to open the Sacred Heart refuge in 1885, the beginning of the Servants of the Sacred Heart of Jesus and of the Poor. With them he developed schools, hospitals and shelters, and extended his apostolate to Indigenous communities in northern Mexico. He died in Puebla in 1904 and was canonized by John Paul II in 2000. His spirituality connects contemplation of Christ's love with practical attention to human needs.",
-      "pt": "José María de Yermo y Parres nasceu em Jalmolonga, no Estado do México, em 1851. Perdeu a mãe ainda pequeno e foi educado pelo pai e por uma tia. Depois de um período na Congregação da Missão, prosseguiu a formação sacerdotal na Diocese de León, onde foi ordenado em 1879. Dedicou-se à pregação e à catequese, e uma doença levou-o a assumir um ministério mais simples na periferia da cidade.\n\nO encontro com pessoas abandonadas motivou-o a abrir, em 1885, o Asilo do Sagrado Coração, origem das Servas do Sagrado Coração de Jesus e dos Pobres. Com elas, promoveu escolas, hospitais e casas de acolhimento, estendendo seu apostolado a comunidades indígenas do norte do México. Morreu em Puebla em 1904 e foi canonizado por João Paulo II em 2000. Sua espiritualidade une a contemplação do amor de Cristo à atenção concreta às necessidades humanas."
+      "es": "José María de Yermo y Parres nació en Jalmolonga, en el Estado de México, en 1851. Perdió a su madre cuando era pequeño y fue educado por su padre y una tía. Después de una etapa en la Congregación de la Misión, continuó su preparación sacerdotal en la diócesis de León, donde fue ordenado en 1879. Ejerció tareas de predicación y catequesis. Tras dejar algunos cargos por enfermedad, el obispo le confió dos pequeñas iglesias de la periferia.\n\nEl encuentro con personas abandonadas le impulsó a abrir en 1885 el Asilo del Sagrado Corazón, origen de las Siervas del Sagrado Corazón de Jesús y de los Pobres. Con ellas promovió escuelas, hospitales y hogares de acogida, y extendió su apostolado a comunidades indígenas del norte de México. Murió en Puebla en 1904 y fue canonizado por Juan Pablo II en 2000. Su espiritualidad une la contemplación del amor de Cristo con la atención concreta a las necesidades humanas.",
+      "en": "José María de Yermo y Parres was born in Jalmolonga, in the State of Mexico, in 1851. He lost his mother as a small child and was raised by his father and an aunt. After a period in the Congregation of the Mission, he continued his priestly preparation in the Diocese of León, where he was ordained in 1879. He preached and taught catechism. After relinquishing some responsibilities because of illness, the bishop entrusted him with two small churches on the outskirts of the city.\n\nEncountering abandoned people prompted him to open the Sacred Heart refuge in 1885, the beginning of the Servants of the Sacred Heart of Jesus and of the Poor. With them he developed schools, hospitals and shelters, and extended his apostolate to Indigenous communities in northern Mexico. He died in Puebla in 1904 and was canonized by John Paul II in 2000. His spirituality connects contemplation of Christ's love with practical attention to human needs.",
+      "pt": "José María de Yermo y Parres nasceu em Jalmolonga, no Estado do México, em 1851. Perdeu a mãe ainda pequeno e foi educado pelo pai e por uma tia. Depois de um período na Congregação da Missão, prosseguiu a formação sacerdotal na Diocese de León, onde foi ordenado em 1879. Dedicou-se à pregação e à catequese. Depois de deixar alguns cargos por motivo de doença, o bispo lhe confiou duas pequenas igrejas na periferia da cidade.\n\nO encontro com pessoas abandonadas motivou-o a abrir, em 1885, o Asilo do Sagrado Coração, origem das Servas do Sagrado Coração de Jesus e dos Pobres. Com elas, promoveu escolas, hospitais e casas de acolhimento, estendendo seu apostolado a comunidades indígenas do norte do México. Morreu em Puebla em 1904 e foi canonizado por João Paulo II em 2000. Sua espiritualidade une a contemplação do amor de Cristo à atenção concreta às necessidades humanas."
     },
     "patronages": {
       "es": [],
@@ -1078,9 +1092,9 @@
       "source": "https://www.vatican.va/content/john-paul-ii/es/homilies/1988/documents/hf_jp-ii_hom_19880516_asuncion.html"
     },
     "bio": {
-      "es": "Roque González de Santa Cruz nació en Asunción en 1576. Después de ejercer como sacerdote diocesano, ingresó en la Compañía de Jesús y participó en las misiones entre los pueblos guaraníes de la región del Río de la Plata. En aquel territorio, marcado por los conflictos de la expansión colonial, los jesuitas organizaron comunidades en las que se combinaban la evangelización, la enseñanza y el trabajo comunitario. Roque compartió esta misión con los sacerdotes españoles Alonso Rodríguez y Juan del Castillo.\n\nLos tres murieron violentamente en noviembre de 1628 en el territorio del actual Brasil. Su causa reconoció su martirio y Juan Pablo II los canonizó juntos el 16 de mayo de 1988, durante su visita a Asunción. Roque fue el primer santo paraguayo. Su memoria invita a servir a los pueblos con respeto, a anunciar la fe sin violencia y a reconocer la dignidad de cada cultura en la misión de la Iglesia.",
-      "en": "Roque González de Santa Cruz was born in Asunción in 1576. After serving as a diocesan priest, he joined the Society of Jesus and took part in missions among the Guaraní peoples of the Río de la Plata region. In a territory marked by the conflicts of colonial expansion, the Jesuits organized communities combining evangelization, education and communal work. Roque shared this mission with the Spanish priests Alonso Rodríguez and Juan del Castillo.\n\nAll three died violently in November 1628 in the territory of present-day Brazil. Their cause recognized their martyrdom, and John Paul II canonized them together on 16 May 1988 during his visit to Asunción. Roque became the first Paraguayan saint. Their memory invites Christians to serve peoples respectfully, proclaim the faith without violence and recognize the dignity of every culture in the Church's mission.",
-      "pt": "Roque González de Santa Cruz nasceu em Assunção em 1576. Depois de exercer o ministério como sacerdote diocesano, ingressou na Companhia de Jesus e participou das missões entre os povos guaranis da região do Rio da Prata. Naquele território, marcado pelos conflitos da expansão colonial, os jesuítas organizaram comunidades que reuniam evangelização, ensino e trabalho comunitário. Roque compartilhou essa missão com os sacerdotes espanhóis Alonso Rodríguez e Juan del Castillo.\n\nOs três morreram violentamente em novembro de 1628 no território do atual Brasil. Sua causa reconheceu o martírio, e João Paulo II os canonizou juntos em 16 de maio de 1988, durante sua visita a Assunção. Roque tornou-se o primeiro santo paraguaio. Sua memória convida os cristãos a servir aos povos com respeito, anunciar a fé sem violência e reconhecer a dignidade de cada cultura na missão da Igreja."
+      "es": "Roque González de Santa Cruz nació en Asunción en 1576. Después de ejercer como sacerdote diocesano, ingresó en la Compañía de Jesús y participó en las misiones entre los pueblos guaraníes de la región del Río de la Plata. En aquel territorio, marcado por los conflictos de la expansión colonial, los jesuitas organizaron comunidades en las que se combinaban la evangelización, la enseñanza y el trabajo comunitario. Roque compartió esta misión con los sacerdotes españoles Alfonso Rodríguez y Juan del Castillo.\n\nLos tres murieron violentamente en noviembre de 1628 en el territorio del actual Brasil. Su causa reconoció su martirio y Juan Pablo II los canonizó juntos el 16 de mayo de 1988, durante su visita a Asunción. Roque fue el primer santo paraguayo. Su memoria invita a servir a los pueblos con respeto, a anunciar la fe sin violencia y a reconocer la dignidad de cada cultura en la misión de la Iglesia.",
+      "en": "Roque González de Santa Cruz was born in Asunción in 1576. After serving as a diocesan priest, he joined the Society of Jesus and took part in missions among the Guaraní peoples of the Río de la Plata region. In a territory marked by the conflicts of colonial expansion, the Jesuits organized communities combining evangelization, education and communal work. Roque shared this mission with the Spanish priests Alfonso Rodríguez and Juan del Castillo.\n\nAll three died violently in November 1628 in the territory of present-day Brazil. Their cause recognized their martyrdom, and John Paul II canonized them together on 16 May 1988 during his visit to Asunción. Roque became the first Paraguayan saint. Their memory invites Christians to serve peoples respectfully, proclaim the faith without violence and recognize the dignity of every culture in the Church's mission.",
+      "pt": "Roque González de Santa Cruz nasceu em Assunção em 1576. Depois de exercer o ministério como sacerdote diocesano, ingressou na Companhia de Jesus e participou das missões entre os povos guaranis da região do Rio da Prata. Naquele território, marcado pelos conflitos da expansão colonial, os jesuítas organizaram comunidades que reuniam evangelização, ensino e trabalho comunitário. Roque compartilhou essa missão com os sacerdotes espanhóis Afonso Rodríguez e Juan del Castillo.\n\nOs três morreram violentamente em novembro de 1628 no território do atual Brasil. Sua causa reconheceu o martírio, e João Paulo II os canonizou juntos em 16 de maio de 1988, durante sua visita a Assunção. Roque tornou-se o primeiro santo paraguaio. Sua memória convida os cristãos a servir aos povos com respeito, anunciar a fé sem violência e reconhecer a dignidade de cada cultura na missão da Igreja."
     },
     "patronages": {
       "es": [],
@@ -1112,9 +1126,9 @@
     "month": 7,
     "day": 14,
     "observance": {
-      "es": "Memoria en el calendario propio de Estados Unidos el 14 de julio; el Dicasterio indica el 17 de abril. No es memoria universal.",
-      "en": "Memorial in the United States proper calendar on 14 July; the Dicastery gives 17 April. Not a universal memorial.",
-      "pt": "Memória no calendário próprio dos Estados Unidos em 14 de julho; o Dicastério indica 17 de abril. Não é memória universal."
+      "es": "Memoria el 14 de julio en Estados Unidos y el 17 de abril en Canadá (también fecha del Dicasterio). No es memoria universal.",
+      "en": "Memorial on 14 July in the United States and on 17 April in Canada (also the Dicastery date). Not a universal memorial.",
+      "pt": "Memória em 14 de julho nos Estados Unidos e em 17 de abril no Canadá (também data do Dicastério). Não é memória universal."
     },
     "canonized": {
       "year": 2012,
@@ -1136,8 +1150,8 @@
       "https://www.vatican.va/content/benedict-xvi/en/homilies/2012/documents/hf_ben-xvi_hom_20121021_canonizzazioni.html",
       "https://www.usccb.org/prayer-and-worship/liturgical-year-and-calendar/proper-calendar",
       "https://www.causesanti.va/it/santi-e-beati/caterina-tekakwitha.html",
-      "https://www.usccb.org/committees/evangelization-catechesis/us-saints-and-blesseds",
-      "https://www.usccb.org/prayer-and-worship/liturgical-year"
+      "https://www.usccb.org/prayer-worship/liturgical-year/saint-kateri-tekakwitha",
+      "https://www.cccb.ca/letter/decree-authorizing-use-three-devotional-titles/"
     ]
   },
   {

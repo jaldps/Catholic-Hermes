@@ -50,5 +50,7 @@ data class WorldSaint(
     /** Where and how the day is kept, as written by the editors («… no es memoria universal»). */
     val observance: LocalizedText,
     val canonized: WorldCanonization?,
-    val profile: SaintProfile
+    val profile: SaintProfile,
+    /** Other days (month to day) on which «También hoy» lists the same page, e.g. a local celebration. */
+    val alsoOn: List<Pair<Int, Int>> = emptyList()
 )

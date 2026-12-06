@@ -46,6 +46,10 @@ Rama `integ/world-saints`, desde `origin/CatholicGPT` (`47364223`). Encargo: [SA
   - Se añade el gancho `saintsStartMonthForTests`, y el test horizontal ya no corre en vertical.
 - **Capturas:** `FullAppScreenshotTest` con `-Pshots.only=saints,home -Pshots.details=true -Pshots.date=2026-01-04`, en ES, PT y ES al 130 %. Son nuevas las vistas `saints_*_world`, `_world_region`, `_world_detail` y `home_*_saint_today`. `-Pshots.date` es una propiedad nueva del arnés.
 
+**Fechas adicionales (decisión de Jose, Narcisa el 8 y el 9 de diciembre).**
+- Campo opcional `alsoOn: [{month, day}]`, justo después de `day`. Lo aceptan el validador y el catálogo, que descarta fechas imposibles o repetidas.
+- `worldOn` lista la misma ficha una vez en cualquiera de sus fechas; en Santos y en la búsqueda sigue habiendo una sola ficha.
+- Entra la entrega `ext/saints-world-americas-2` de Chaty (`05037072`), y se añade `alsoOn` a Narcisa (12/9).
+
 ## Pendiente
 - Crítico Opus de interfaz.
-- Decisión de Jose: Narcisa de Jesús el 8 de diciembre (Inmaculada) o el 9 (calendario ecuatoriano, si se documenta).

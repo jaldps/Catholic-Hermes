@@ -25,10 +25,12 @@ internal data class RawSaint(
     val quote: RawSaintQuote? = null, val sources: List<String>? = null
 )
 
+internal data class RawDay(val month: Int? = null, val day: Int? = null)
 internal data class RawCanonization(val year: Int? = null, val pope: String? = null, val source: String? = null)
 internal data class RawWorldSaint(
     val key: String? = null, val name: RawLT? = null, val region: String? = null, val country: RawLT? = null,
-    val month: Int? = null, val day: Int? = null, val observance: RawLT? = null, val canonized: RawCanonization? = null,
+    val month: Int? = null, val day: Int? = null, val alsoOn: List<RawDay?>? = null,
+    val observance: RawLT? = null, val canonized: RawCanonization? = null,
     val bio: RawLT? = null, val patronages: RawLTList? = null,
     val quote: RawSaintQuote? = null, val sources: List<String>? = null
 )
@@ -112,16 +114,21 @@ class SaintsCatalog(private val open: (String) -> InputStream) {
             if (month !in 1..12 || day !in 1..31 || !seen.add(key)) return@forEach
             val canonized = e.canonized?.takeIf { it.year != null && !it.pope.isNullOrBlank() }
                 ?.let { WorldCanonization(it.year!!, it.pope!!.trim(), it.source?.trim()?.takeIf { s -> s.startsWith("https://") }) }
+            val alsoOn = e.alsoOn.orEmpty().mapNotNull { d ->
+                val m = d?.month; val dd = d?.day
+                if (m != null && dd != null && m in 1..12 && dd in 1..31 && (m != month || dd != day)) m to dd else null
+            }.distinct()
             out += WorldSaint(
                 key, name, WorldRegion.fromId(e.region), e.country.lt(), month, day, e.observance.lt(), canonized,
-                profile(key, month, day, e.bio, e.patronages, e.quote, e.sources)
+                profile(key, month, day, e.bio, e.patronages, e.quote, e.sources), alsoOn
             )
         }
         out.sortedWith(compareBy({ it.month }, { it.day }, { it.key }))
     }
 
-    /** Saints of the world kept on this day of the year. */
-    fun worldOn(month: Int, day: Int): List<WorldSaint> = world.filter { it.month == month && it.day == day }
+    /** Saints of the world kept on this day of the year, on their main date or on one of their other dates. */
+    fun worldOn(month: Int, day: Int): List<WorldSaint> =
+        world.filter { (it.month == month && it.day == day) || (month to day) in it.alsoOn }
 
     fun worldByKey(key: String?): WorldSaint? = key?.let { k -> world.firstOrNull { it.key == k } }
 }
