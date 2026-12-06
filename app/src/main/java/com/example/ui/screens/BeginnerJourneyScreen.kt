@@ -281,13 +281,15 @@ fun BeginnerJourneyScreen(currentLanguage: AppLanguage, onOpenBible: () -> Unit,
                     label = l.journey("Consultar el Catecismo", "Read the Catechism", "Consultar o Catecismo"),
                     onClick = { uri.openUri(catechismSource) },
                     modifier = Modifier.testTag("journey_source"),
-                    trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Outlined.OpenInNew
+                    trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Outlined.OpenInNew,
+                    externalDestinationDescription = l.journey("Se abre en el navegador", "Opens in the browser", "Abre no navegador")
                 )
                 if (otherSource != null) AppTextButton(
                     label = l.journey("Consultar el Código", "Read the Code of Canon Law", "Consultar o Código (PDF)"),
                     onClick = { uri.openUri(otherSource) },
                     modifier = Modifier.testTag("journey_canon_source"),
-                    trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Outlined.OpenInNew
+                    trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Outlined.OpenInNew,
+                    externalDestinationDescription = l.journey("Se abre en el navegador", "Opens in the browser", "Abre no navegador")
                 )
             }
             Spacer(Modifier.height(design.spacing.sectionGap))

@@ -153,7 +153,8 @@ object SearchSources {
         cccQuery.matchEntire(q)?.let { m ->
             val n = m.groupValues[2].toIntOrNull()
             // A bare number is only a paragraph when it could be one; a labelled one must be valid too.
-            if (n != null && n in 1..CatechismStructure.TOTAL_PARAGRAPHS) {
+            // «CIC n» is the Code of Canon Law outside Portuguese, so it is not a Catechism paragraph there.
+            if (n != null && n in 1..CatechismStructure.TOTAL_PARAGRAPHS && language.isCatechismLabel(m.groupValues[1])) {
                 val label = language.catechismAbbreviation
                 return SearchResult(SearchType.REFERENCE, "ccc_$n", "$label $n",
                     CatechismStructureCatalog.default.structure.articleTitle(n, language) ?: when (language) {

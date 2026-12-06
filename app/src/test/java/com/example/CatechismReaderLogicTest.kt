@@ -27,6 +27,9 @@ class CatechismReaderLogicTest {
     @Test fun aParagraphQueryAcceptsSectionSignsAndReferencePrefixes() {
         listOf("1324", "§1324", " § 1324 ", "#1324", "CIC 1324", "CEC 1324", "ccc 1324")
             .forEach { assertEquals(it, 1324, parseParagraphQuery(it)) }
+        assertNull(parseParagraphQuery("CIC 1324", AppLanguage.ES))
+        assertEquals(1324, parseParagraphQuery("CIC 1324", AppLanguage.PT))
+        assertEquals(1324, parseParagraphQuery("CEC 1324", AppLanguage.ES))
         listOf("gracia", "13a", "", "1–8").forEach { assertNull(parseParagraphQuery(it)) }
     }
 

@@ -119,7 +119,12 @@ class GlobalSearchIndexTest {
         assertEquals(SearchTarget.Bible("luk", 1, 1), target("Luke 1:1-4", AppLanguage.EN))
         assertEquals(SearchTarget.Bible("gen", 1, null), target("gen 1"))
         assertEquals(SearchTarget.Bible("1co", 13, null), target("1 Cor 13"))
-        assertEquals(SearchTarget.Catechism(1030), target("CIC 1030"))
+        assertEquals(SearchTarget.Catechism(1030), target("CEC 1030"))
+        assertNull(target("CIC 1030")) // Spanish: Code of Canon Law, not the Catechism
+        assertNull(target("CIC 1030", AppLanguage.EN))
+        assertEquals(SearchTarget.Catechism(1030), target("CIC 1030", AppLanguage.PT))
+        assertEquals("CIC 1030", SearchSources.reference("cic 1030", AppLanguage.PT, "bundled-pt")!!.title)
+        assertEquals("CEC 1030", SearchSources.reference("CEC 1030", AppLanguage.ES, "bundled-es")!!.title)
         assertEquals(SearchTarget.Catechism(1030), target("ccc 1030", AppLanguage.EN))
         assertEquals(SearchTarget.Catechism(2865), target("2865"))
         assertNull(target("Sal 151"))

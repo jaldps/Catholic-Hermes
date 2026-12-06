@@ -172,7 +172,9 @@ fun CatechismScreen(
 private const val TOTAL = CatechismStructure.TOTAL_PARAGRAPHS
 
 /** "1324", "§1324", "#1324" and "CEC 1324" resolve to a number, not a text search. */
-internal fun parseParagraphQuery(query: String): Int? {
+internal fun parseParagraphQuery(query: String, lang: AppLanguage? = null): Int? {
+    // «CIC n» is the Code of Canon Law in Spanish and English: not a paragraph number there.
+    if (lang != null && lang != AppLanguage.PT && Regex("^CIC\\b", RegexOption.IGNORE_CASE).containsMatchIn(query.trim())) return null
     val digits = query.trim().replace(Regex("^(?:CIC|CEC|CCC)\\s*", RegexOption.IGNORE_CASE), "")
         .trimStart('§', '#', ' ').trim()
     if (digits.isEmpty() || digits.length > 6 || !digits.all(Char::isDigit)) return null
@@ -199,7 +201,7 @@ private fun CccGoToSheet(lang: AppLanguage, onDismiss: () -> Unit, onOpen: (Int)
     val design = LocalAppDesign.current
     val focus = LocalFocusManager.current
     fun submit() {
-        val number = parseParagraphQuery(value)
+        val number = parseParagraphQuery(value, lang)
         if (number != null && number in 1..TOTAL) {
             focus.clearFocus()
             onOpen(number)
@@ -250,7 +252,7 @@ private fun CccIndexPage(
     val styles = LocalAppTextStyles.current
     val p = design.palette
     val focus = LocalFocusManager.current
-    val number = remember(query) { parseParagraphQuery(query) }
+    val number = remember(query, lang) { parseParagraphQuery(query, lang) }
     val matches = remember(query, lang, structure) {
         if (number == null && query.isNotBlank()) searchCatechismIndex(structure, query, lang) else emptyList()
     }
