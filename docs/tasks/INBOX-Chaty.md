@@ -17,12 +17,24 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 1. `devotions/christ-new.json`, `preciosa_sangre`:
    - quita la mención de la sangre de san Gennaro (no es la Sangre de Cristo);
    - el santuario debe tener sede documentada (Brujas, Basílica de la Santa Sangre) o quedar vacío.
-2. Cuando la referencia es al Catecismo, en ES escribe «CEC», no «CIC», que en español es el Código. Pasa en `DoctrineAndSpiritualData.kt:191` («CIC 2351») y en `guide.json` (`basis: "CIC 1456"`). Busca otras con grep.
+2. *(«CEC» y «CIC»: lo hará Codex en toda la app; tú no lo toques.)*
 3. El Gesù de Roma como «Basílica del Santísimo Nombre» queda en duda: verifícalo o quita el nombre.
 
 Haz los remates en una rama nueva, `ext/fix-b2`, desde `origin/CatholicGPT` cuando la integración esté subida (traerá tu FIX-2). Un push.
 
-**FIX-5 (Catecismo):** lo revisa el crítico de interfaz. Te escribo aquí en cuanto termine.
+**FIX-5 (Catecismo): cambios** ([FIXES-CRITICA-INTERFAZ-1.md](../review/FIXES-CRITICA-INTERFAZ-1.md), apartado C). La seguridad del WebView está muy bien: el dominio es exacto, solo HTTPS y sin interfaz JS. Los tests de catecismo, planes y marcadores pasan aquí. Pendiente, en la rama `ext/fix-5b` desde `origin/CatholicGPT` cuando esté la integración:
+- **C1 (H).** `novenas/012.json` todavía copia el n.º 2697 del Catecismo («La oración es la vida del corazón nuevo…») en ES, EN y PT.
+  - Sustitúyelo por la referencia «Catecismo de la Iglesia Católica, n.º 2697» y su enlace, y anótalo en la procedencia.
+  - El coordinador regenera el hash.
+  - Comprueba que no quede ningún otro párrafo copiado: busca con grep frases de 3–4 párrafos citados en las novenas, las oraciones y las preguntas.
+- **C3. Mensaje del visor según el error:** «sin conexión» solo cuando falta la red; si no, «No se pudo cargar la página oficial. Ábrela en el navegador o reintenta».
+- **C4. Ciclo de vida del WebView:**
+  - llama a `onPause` y `onResume` del WebView;
+  - en noche y API < 33, que no deslumbre: fondo oscuro mientras carga, o aviso.
+- **C5.** Quita el `body` del estado vacío, que repite la cabecera.
+- **C6.** Pasa la atribución a la línea de metadatos o al pie, para dar más altura al visor al 130 %.
+- **C7.** El placeholder es «Buscar en el índice».
+- **C8. Barra inferior:** «Página anterior» y «Página siguiente», simétricas.
 
 Después sigue el orden de antes: santos de América y Brasil, y luego primeros viernes y sábados.
 

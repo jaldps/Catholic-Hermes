@@ -44,6 +44,35 @@ Haz los remates en una rama nueva, `ext/fix-remates-codex`, desde `origin/Cathol
 - **18.** Allamano: «adonde envió» en lugar de «donde abrió». Si un fundador no estuvo nunca en la región, decide `region` y explícalo en el REPORT.
 - **19.** Verifica la fecha de Villeneuve en Gabón y la del 25 o 26 de agosto de Baouardy.
 
+**Interfaz** ([FIXES-CRITICA-INTERFAZ-1.md](../review/FIXES-CRITICA-INTERFAZ-1.md): A aprobado con cambios, B aprobado con cambios):
+
+- **CEC y CIC (decisión del coordinador).** En español, «CEC» es el Catecismo y «CIC» el Código de Derecho Canónico. Unifícalo en toda la app en ES, en interfaz y datos. Lugares conocidos:
+  - el índice;
+  - Tentaciones;
+  - `DoctrineQuestions.kt:786`, `FaithPathsSheet.kt:77`, `SearchSources.kt:157`;
+  - `DoctrineAndSpiritualData.kt:191`;
+  - `confession/guide.json` (`basis`).
+
+  Busca todos con grep. EN dice «CCC»; PT dice «CIC» para el Catecismo y «Código de Direito Canônico» escrito completo.
+- **A2. Confesión en horizontal:** las pestañas «Mi lista» y «Sacramento» deben pintar su contenido, y debe aparecer «Terminar y borrar». Usa `AppSegmentedTabs` con estado de selección, igual que en vertical.
+- **A3. Cabecera de Confesión:** es pantalla hija, así que va con `AppDetailHeader` y `title1`. Lo mismo para Santos, que además debe abrir en el mes actual.
+- **A4.** `BackupSheet` debe usar también `SecureWindow`, para que al salir no se quite el `FLAG_SECURE`.
+- **A5. Primeros pasos:**
+  - el mismo componente para «Consultar el Catecismo» y «Consultar el Código»;
+  - en PT, «(PDF)» cuando el enlace abre un PDF.
+- **A6. Diálogo de borrado:** el botón dice «Borrar lista».
+- **A7. Lista vacía al 130 %:** el estado vacío debe verse sin desplazar aunque el aviso de privacidad esté abierto.
+- **A8. Orar en una columna:** la tarjeta del Rosario baja a 16:9, para que asome la siguiente.
+- **A9.** `AppNavigationTest` busca `read_mass_full_button`, que ya no existe. Actualiza el test.
+- **B1. Dock:** un solo tamaño para todas las etiquetas (el menor), con un mínimo de unos 11 sp. Si aun así no cabe, dos líneas. Nunca tamaños distintos ni por debajo de 11 sp. «Explorar» activo al 130 % no debe tocar el borde de la píldora.
+- **B2. Hoja de los viernes:** son opciones excluyentes, así que usa radio (`Role.RadioButton`, `selected` y `selectableGroup()`), no interruptores. «No avisar» pasa a «Sin aviso los viernes».
+- **B3.** En la línea de origen de la Misa en EN, «Your country's calendar (selected transfers)».
+- **B4.** Repón una nota breve cuando la preferencia era la API y se usó Vatican News.
+- **B5. Guía de la Misericordia:**
+  - «Leer el decreto (2002)» con el icono `OpenInNew`;
+  - un encabezado «Intenciones de cada día» con `heading()`.
+- **B6.** `HomeScreen.kt:275` no crea su propio `NoticeStore`: recibe `fridayPenance` desde `MainApp`.
+
 
 ## Mensajes anteriores
 - **6-dic, correcciones.** Entregado; revisado el 6-dic (ver arriba).
