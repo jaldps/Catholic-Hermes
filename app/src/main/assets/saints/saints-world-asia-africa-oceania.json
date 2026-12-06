@@ -331,7 +331,7 @@
     "sources": [
       "https://www.vatican.va/content/francesco/en/homilies/2014/documents/papa-francesco_20141123_omelia-canonizzazione.html",
       "https://www.causesanti.va/it/santi-e-beati/eufrasia-eluvathingal-del-sacro-cuore.html",
-      "https://steuphrasia.com/wp-content/uploads/2024/07/5-Eng-Letters-of-St-Euphrasia.pdf"
+      "https://www.vatican.va/news_services/liturgy/libretti/2014/20141123-libretto-cristo-re_canonizzazione.pdf"
     ]
   },
   {
@@ -434,9 +434,9 @@
     "month": 10,
     "day": 10,
     "observance": {
-      "es": "Memoria el 10 de octubre en la familia comboniana.",
-      "en": "Commemorated on 10 October by the Comboni missionary family.",
-      "pt": "Memória em 10 de outubro na família comboniana."
+      "es": "Solemnidad de la familia comboniana el 10 de octubre.",
+      "en": "Solemnity in the Comboni missionary family on 10 October.",
+      "pt": "Solenidade da família comboniana em 10 de outubro."
     },
     "canonized": {
       "year": 2003,
@@ -456,7 +456,8 @@
     "quote": null,
     "sources": [
       "https://www.vatican.va/content/john-paul-ii/en/homilies/2003/documents/hf_jp-ii_hom_20031005_canonizations.html",
-      "https://www.causesanti.va/it/santi-e-beati/daniele-comboni.html"
+      "https://www.causesanti.va/it/santi-e-beati/daniele-comboni.html",
+      "https://www.comboni.org/app-data/files/allegati/620.pdf"
     ]
   },
   {
@@ -833,6 +834,217 @@
       "https://www.vatican.va/content/francesco/en/homilies/2024/documents/20241020-omelia-canonizzazione.html",
       "https://www.causesanti.va/it/santi-e-beati/giuseppe-allamano.html",
       "https://www.consolatamissionarysisters.org/feast-of-saint-joseph-allamano-in-turin-and-castelnuovo/"
+    ]
+  },
+  {
+    "key": "w_mariam_baouardy",
+    "name": {
+      "es": "María de Jesús Crucificado Baouardy",
+      "en": "Mary of Jesus Crucified Baouardy",
+      "pt": "Maria de Jesus Crucificado Baouardy"
+    },
+    "region": "asia",
+    "country": {
+      "es": "Tierra Santa e India",
+      "en": "Holy Land and India",
+      "pt": "Terra Santa e Índia"
+    },
+    "month": 8,
+    "day": 26,
+    "observance": {
+      "es": "Memoria el 26 de agosto en el Carmelo y en Tierra Santa.",
+      "en": "Commemorated on 26 August in the Carmel and in the Holy Land.",
+      "pt": "Memória em 26 de agosto no Carmelo e na Terra Santa."
+    },
+    "canonized": {
+      "year": 2015,
+      "pope": "Francis",
+      "source": "https://www.vatican.va/content/francesco/en/homilies/2015/documents/papa-francesco_20150517_omelia-canonizzazioni.html"
+    },
+    "bio": {
+      "es": "Mariam Baouardy nació en 1846 en Ibillin, en Galilea, en una familia greco-católica. Perdió a sus padres siendo niña y vivió en varios lugares de Oriente Medio, donde trabajó en el servicio doméstico. En Francia entró en el Carmelo de Pau y recibió el nombre religioso de María de Jesús Crucificado. En 1870 partió con otras hermanas hacia la India para la fundación del Carmelo de Mangalore, donde hizo la profesión religiosa.\n\nRegresó después a Pau y, en 1875, se trasladó a Belén. Participó en la fundación del Carmelo de aquella ciudad, donde murió en 1878. Francisco, que la canonizó en 2015, destacó su atención al Espíritu Santo. Su memoria une a las comunidades que compartieron su vocación en lugares muy distintos, y conserva el testimonio de una mujer que sostuvo su vida religiosa mediante la oración y el trabajo concreto de fundar una comunidad.",
+      "en": "Mariam Baouardy was born in 1846 at Ibillin in Galilee into a Greek Catholic family. She lost her parents as a child and lived in several places in the Middle East, working in domestic service. In France she entered the Carmel at Pau and received the name Mary of Jesus Crucified. In 1870 she set out with other sisters to found the Carmel at Mangalore, India, where she made her religious profession.\n\nShe later returned to Pau and in 1875 went to Bethlehem. She helped establish the Carmel there and died in that community in 1878. Francis, who canonised her in 2015, drew attention to her openness to the Holy Spirit. Her memory connects communities that shared her vocation in very different places and preserves the witness of a woman whose religious life embraced both prayer and the practical work of founding a community.",
+      "pt": "Mariam Baouardy nasceu em 1846 em Ibillin, na Galileia, em uma família greco-católica. Perdeu os pais na infância e viveu em vários lugares do Oriente Médio, onde trabalhou no serviço doméstico. Na França, ingressou no Carmelo de Pau e recebeu o nome religioso de Maria de Jesus Crucificado. Em 1870, partiu com outras irmãs para fundar o Carmelo de Mangalore, na Índia, onde fez a profissão religiosa.\n\nMais tarde, voltou a Pau e, em 1875, foi para Belém. Colaborou na fundação do Carmelo daquela cidade e morreu nessa comunidade em 1878. Francisco, que a canonizou em 2015, destacou sua abertura ao Espírito Santo. Sua memória une comunidades que compartilharam sua vocação em lugares muito diferentes e guarda o testemunho de uma mulher que viveu a oração e o trabalho concreto de fundar uma comunidade."
+    },
+    "patronages": {
+      "es": [],
+      "en": [],
+      "pt": []
+    },
+    "quote": null,
+    "sources": [
+      "https://www.vatican.va/content/francesco/en/homilies/2015/documents/papa-francesco_20150517_omelia-canonizzazioni.html",
+      "https://www.causesanti.va/it/santi-e-beati/maria-di-gesu-crocifisso-baouardy.html",
+      "https://www.lecarmel.org/saint-du-jour/sainte-marie-de-jesus-crucifie"
+    ]
+  },
+  {
+    "key": "w_maria_alfonsina_ghattas",
+    "name": {
+      "es": "María Alfonsina Ghattas",
+      "en": "Marie Alphonsine Ghattas",
+      "pt": "Maria Alfonsina Ghattas"
+    },
+    "region": "asia",
+    "country": {
+      "es": "Tierra Santa",
+      "en": "Holy Land",
+      "pt": "Terra Santa"
+    },
+    "month": 11,
+    "day": 19,
+    "observance": {
+      "es": "Fiesta celebrada el 19 de noviembre por el Patriarcado Latino de Jerusalén.",
+      "en": "Feast celebrated by the Latin Patriarchate of Jerusalem on 19 November.",
+      "pt": "Festa celebrada em 19 de novembro pelo Patriarcado Latino de Jerusalém."
+    },
+    "canonized": {
+      "year": 2015,
+      "pope": "Francis",
+      "source": "https://www.vatican.va/content/francesco/en/homilies/2015/documents/papa-francesco_20150517_omelia-canonizzazioni.html"
+    },
+    "bio": {
+      "es": "María Alfonsina nació en Jerusalén en 1843 en una familia católica palestina. Estudió con las Hermanas de San José de la Aparición y entró en su comunidad. Como religiosa enseñó en Jerusalén y Belén. Su experiencia como educadora y su devoción al rosario acompañaron el proyecto de fundar una congregación de religiosas árabes católicas al servicio de las comunidades de Tierra Santa.\n\nCon la ayuda del sacerdote José Tannous participó en la fundación de las Hermanas del Rosario de Jerusalén. La congregación desarrolló un trabajo de educación y de servicio parroquial. María Alfonsina murió en 1927. Francisco la canonizó en 2015 y destacó cómo entendió el apostolado desde la comunión y la mansedumbre. Su memoria conserva el lugar que tuvieron las mujeres cristianas palestinas en la formación de niñas y jóvenes y en la vida de las parroquias de Tierra Santa.",
+      "en": "Marie Alphonsine was born in Jerusalem in 1843 into a Palestinian Catholic family. She was educated by the Sisters of Saint Joseph of the Apparition and entered their community. As a religious sister she taught in Jerusalem and Bethlehem. Her experience as a teacher and her devotion to the Rosary accompanied a project to establish a congregation of Arab Catholic women religious for the communities of the Holy Land.\n\nWith the assistance of the priest Joseph Tannous she helped found the Rosary Sisters of Jerusalem. The congregation developed a ministry of education and parish service. Marie Alphonsine died in 1927. Francis canonised her in 2015 and drew attention to the gentleness and communion that shaped her apostolate. Her memory preserves the place of Palestinian Christian women in the education of girls and young people and in the life of Holy Land parishes.",
+      "pt": "Maria Alfonsina nasceu em Jerusalém em 1843, em uma família católica palestina. Estudou com as Irmãs de São José da Aparição e entrou na comunidade. Como religiosa, ensinou em Jerusalém e Belém. A experiência de educadora e a devoção ao terço acompanharam seu projeto de fundar uma congregação de religiosas árabes católicas a serviço das comunidades da Terra Santa.\n\nCom a ajuda do sacerdote José Tannous, colaborou na fundação das Irmãs do Rosário de Jerusalém. A congregação desenvolveu um trabalho de educação e de serviço às paróquias. Maria Alfonsina morreu em 1927. Francisco a canonizou em 2015 e destacou a mansidão e a comunhão que marcaram seu apostolado. Sua memória conserva o lugar das mulheres cristãs palestinas na formação de meninas e jovens e na vida das paróquias da Terra Santa."
+    },
+    "patronages": {
+      "es": [],
+      "en": [],
+      "pt": []
+    },
+    "quote": null,
+    "sources": [
+      "https://www.vatican.va/content/francesco/en/homilies/2015/documents/papa-francesco_20150517_omelia-canonizzazioni.html",
+      "https://www.causesanti.va/it/santi-e-beati/marie-alphonsine-danil-ghattas.html",
+      "https://www.lpj.org/index.php/en/news/feast-of-saint-marie-alphonsine",
+      "https://www.lpj.org/index.php/en/news/the-rosary-sisters"
+    ]
+  },
+  {
+    "key": "w_ezequiel_moreno",
+    "name": {
+      "es": "Ezequiel Moreno",
+      "en": "Ezekiel Moreno",
+      "pt": "Ezequiel Moreno"
+    },
+    "region": "asia",
+    "country": {
+      "es": "Filipinas, Colombia y España",
+      "en": "Philippines, Colombia and Spain",
+      "pt": "Filipinas, Colômbia e Espanha"
+    },
+    "month": 8,
+    "day": 19,
+    "observance": {
+      "es": "Memoria el 19 de agosto en la familia agustiniana.",
+      "en": "Commemorated on 19 August in the Augustinian family.",
+      "pt": "Memória em 19 de agosto na família agostiniana."
+    },
+    "canonized": {
+      "year": 1992,
+      "pope": "John Paul II",
+      "source": "https://www.vatican.va/content/john-paul-ii/es/homilies/1992/documents/hf_jp-ii_hom_19921011_v-centenario.html"
+    },
+    "bio": {
+      "es": "Ezequiel Moreno nació en Alfaro, España, en 1848. Entró en los Agustinos Recoletos y llegó a Manila en 1870. Recibió allí la ordenación sacerdotal al año siguiente. Durante quince años sirvió en Filipinas. Estuvo en Mindoro, participó en una misión a Palawan y recibió encargos parroquiales en Las Piñas, Batangas y Manila. Esos años de ministerio marcaron también su trabajo posterior en la formación de misioneros.\n\nRegresó un tiempo a España y se ofreció para trabajar en Colombia. Allí fue vicario apostólico de Casanare y después obispo de Pasto. Murió en 1906 en Monteagudo, España. Juan Pablo II lo canonizó en Santo Domingo en 1992. Su inclusión en la galería de Asia recuerda los años de servicio que la Iglesia filipina conserva en su memoria, junto con la etapa episcopal por la que se le conoce en Colombia.",
+      "en": "Ezekiel Moreno was born in Alfaro, Spain, in 1848. He entered the Augustinian Recollects and reached Manila in 1870, where he was ordained the following year. He served in the Philippines for fifteen years. His work took him to Mindoro, on a mission to Palawan and to parish assignments in Las Piñas, Batangas and Manila. These years of ministry also shaped his later work in the formation of missionaries.\n\nHe returned to Spain for a time and then volunteered to serve in Colombia. There he became apostolic vicar of Casanare and later Bishop of Pasto. He died at Monteagudo in Spain in 1906. John Paul II canonised him in Santo Domingo in 1992. His place in the Asian collection recalls the years of service remembered by the Philippine Church, alongside the episcopal ministry for which he is known in Colombia.",
+      "pt": "Ezequiel Moreno nasceu em Alfaro, na Espanha, em 1848. Ingressou nos Agostinianos Recoletos e chegou a Manila em 1870. Ali recebeu a ordenação sacerdotal no ano seguinte. Serviu nas Filipinas durante quinze anos. Esteve em Mindoro, participou de uma missão a Palawan e assumiu serviços paroquiais em Las Piñas, Batangas e Manila. Esses anos também marcaram seu trabalho posterior na formação de missionários.\n\nPassou um período na Espanha e se ofereceu para trabalhar na Colômbia. Ali foi vigário apostólico de Casanare e depois bispo de Pasto. Morreu em Monteagudo, na Espanha, em 1906. João Paulo II o canonizou em Santo Domingo em 1992. Sua presença na galeria da Ásia recorda os anos de serviço guardados pela Igreja filipina, ao lado da etapa episcopal pela qual é conhecido na Colômbia."
+    },
+    "patronages": {
+      "es": [],
+      "en": [],
+      "pt": []
+    },
+    "quote": null,
+    "sources": [
+      "https://www.vatican.va/content/john-paul-ii/es/homilies/1992/documents/hf_jp-ii_hom_19921011_v-centenario.html",
+      "https://www.causesanti.va/it/santi-e-beati/ezequiel-moreno-y-diaz.html",
+      "https://thearchdioceseofcebu.com/st-ezekiel-moreno-the-saint-who-served-the-philippines/",
+      "https://augustinian.org/august-19/"
+    ]
+  },
+  {
+    "key": "w_martires_de_damasco",
+    "name": {
+      "es": "Manuel Ruiz y compañeros, mártires de Damasco",
+      "en": "Manuel Ruiz and companions, Martyrs of Damascus",
+      "pt": "Manuel Ruiz e companheiros, mártires de Damasco"
+    },
+    "region": "asia",
+    "country": {
+      "es": "Siria",
+      "en": "Syria",
+      "pt": "Síria"
+    },
+    "month": 7,
+    "day": 10,
+    "observance": {
+      "es": "Memoria de los once mártires el 10 de julio en Damasco.",
+      "en": "The eleven martyrs are commemorated on 10 July in Damascus.",
+      "pt": "Memória dos onze mártires em 10 de julho em Damasco."
+    },
+    "canonized": {
+      "year": 2024,
+      "pope": "Francis",
+      "source": "https://www.vatican.va/content/francesco/en/homilies/2024/documents/20241020-omelia-canonizzazione.html"
+    },
+    "bio": {
+      "es": "Los mártires de Damasco son once cristianos asesinados en la noche del 9 al 10 de julio de 1860. Ocho eran franciscanos del convento de San Pablo y tres eran hermanos laicos maronitas: Francisco, Abdel Mooti y Rafael Massabki. La violencia que había alcanzado a comunidades del Líbano se extendió al barrio cristiano de Damasco. Entre las víctimas del ataque al convento estaba Manuel Ruiz, superior de la comunidad franciscana.\n\nLos frailes tenían distintos orígenes. En Damasco atendían a los fieles y desempeñaban tareas de enseñanza y de servicio en la parroquia y el convento. Los hermanos Massabki pertenecían a la comunidad cristiana local. Francisco canonizó juntos a los once en 2024. Su memoria permite conocer el vínculo entre los franciscanos y la comunidad maronita en la vida cristiana de Damasco en el siglo XIX.",
+      "en": "The Martyrs of Damascus are eleven Christians killed on the night of 9–10 July 1860. Eight were Franciscans from the convent of Saint Paul and three were Maronite lay brothers: Francis, Abdel Mooti and Raphael Massabki. Violence that had reached communities in Lebanon spread to the Christian quarter of Damascus. Manuel Ruiz, superior of the Franciscan community, was among those killed in the attack on the convent.\n\nThe friars came from different places. In Damascus they cared for the faithful and served in the parish and convent, including through teaching. The Massabki brothers belonged to the local Christian community. Francis canonised all eleven together in 2024. Their remembrance sheds light on the relationship between the Franciscans and the Maronite community in the Christian life of nineteenth-century Damascus.",
+      "pt": "Os mártires de Damasco são onze cristãos mortos na noite de 9 para 10 de julho de 1860. Oito eram franciscanos do convento de São Paulo e três eram irmãos leigos maronitas: Francisco, Abdel Mooti e Rafael Massabki. A violência que havia atingido comunidades no Líbano se estendeu ao bairro cristão de Damasco. Entre as vítimas do ataque ao convento estava Manuel Ruiz, superior da comunidade franciscana.\n\nOs frades vinham de lugares diferentes. Em Damasco, atendiam os fiéis e realizavam tarefas de ensino e de serviço na paróquia e no convento. Os irmãos Massabki pertenciam à comunidade cristã local. Francisco canonizou juntos os onze em 2024. Sua memória ajuda a conhecer o vínculo entre os franciscanos e a comunidade maronita na vida cristã de Damasco no século XIX."
+    },
+    "patronages": {
+      "es": [],
+      "en": [],
+      "pt": []
+    },
+    "quote": null,
+    "sources": [
+      "https://www.vatican.va/content/francesco/en/homilies/2024/documents/20241020-omelia-canonizzazione.html",
+      "https://www.causesanti.va/it/santi-e-beati/martiri-damasco-ruiz-e-co-fratelli-massabki.html",
+      "https://www.vatican.va/news_services/liturgy/libretti/2024/20241020-libretto-canonizzazione.pdf"
+    ]
+  },
+  {
+    "key": "w_juana_emilia_de_villeneuve",
+    "name": {
+      "es": "Juana Emilia de Villeneuve",
+      "en": "Jeanne Émilie de Villeneuve",
+      "pt": "Joana Emília de Villeneuve"
+    },
+    "region": "africa",
+    "country": {
+      "es": "Francia, Senegal y Gabón, primeras misiones",
+      "en": "France, Senegal and Gabon, first missions",
+      "pt": "França, Senegal e Gabão, primeiras missões"
+    },
+    "month": 10,
+    "day": 2,
+    "observance": {
+      "es": "El Dicasterio indica el 2 de octubre como memoria litúrgica.",
+      "en": "The dicastery gives 2 October as her liturgical memorial.",
+      "pt": "O Dicastério indica 2 de outubro como memória litúrgica."
+    },
+    "canonized": {
+      "year": 2015,
+      "pope": "Francis",
+      "source": "https://www.vatican.va/content/francesco/en/homilies/2015/documents/papa-francesco_20150517_omelia-canonizzazioni.html"
+    },
+    "bio": {
+      "es": "Juana Emilia de Villeneuve nació en Toulouse en 1811 y se crió cerca de Castres. Fundó las Hermanas de la Inmaculada Concepción de Castres. Las religiosas visitaban a enfermos, enseñaban y atendían a personas en situación de pobreza. Emilia también promovió un refugio en Castres. Su congregación extendió ese trabajo a pueblos cercanos antes de enviar a sus primeras misioneras a África.\n\nEn diciembre de 1847, durante su vida, partió el primer grupo de hermanas hacia Senegal. Otro grupo salió al año siguiente hacia Libreville, en el actual Gabón. Estos envíos, preparados con la colaboración de otros misioneros, explican el vínculo de su fundación con África. Emilia murió en Castres durante la epidemia de cólera de 1854. Francisco la canonizó en 2015. Su memoria conserva el origen de un servicio que comenzó en su región y arraigó también en comunidades africanas.",
+      "en": "Jeanne Émilie de Villeneuve was born in Toulouse in 1811 and grew up near Castres. She founded the Sisters of the Immaculate Conception of Castres. The sisters visited the sick, taught and cared for people living in poverty. Émilie also established a refuge in Castres. Her congregation extended this work to neighbouring settlements before sending its first missionaries to Africa.\n\nIn December 1847, in her lifetime, the first group of sisters departed for Senegal. Another group left the following year for Libreville, in present-day Gabon. The work of organising those missions with the help of other missionaries explains the foundation's connection to Africa. Émilie died at Castres during the cholera epidemic of 1854. Francis canonised her in 2015. Her memory preserves the origins of work that began in her own region and found a home in African communities as well.",
+      "pt": "Joana Emília de Villeneuve nasceu em Toulouse em 1811 e cresceu perto de Castres. Fundou as Irmãs da Imaculada Conceição de Castres. As religiosas visitavam enfermos, ensinavam e atendiam pessoas em situação de pobreza. Emília também estabeleceu um abrigo em Castres. Sua congregação levou esse trabalho a localidades próximas antes de enviar as primeiras missionárias à África.\n\nEm dezembro de 1847, durante sua vida, partiu o primeiro grupo de irmãs para o Senegal. Outro grupo partiu no ano seguinte para Libreville, no atual Gabão. Esses envios, preparados com a colaboração de outros missionários, explicam o vínculo da fundação com a África. Emília morreu em Castres durante a epidemia de cólera de 1854. Francisco a canonizou em 2015. Sua memória guarda a origem de um serviço que começou em sua região e também ganhou raízes em comunidades africanas."
+    },
+    "patronages": {
+      "es": [],
+      "en": [],
+      "pt": []
+    },
+    "quote": null,
+    "sources": [
+      "https://www.vatican.va/content/francesco/en/homilies/2015/documents/papa-francesco_20150517_omelia-canonizzazioni.html",
+      "https://www.causesanti.va/it/santi-e-beati/jeanne-emilie-de-villeneuve.html"
     ]
   }
 ]
