@@ -1,5 +1,13 @@
 # FIX-2 — Chaty: correcciones de contenido de la Parte B
 
+## Revisión 1 · remates (ext/fix-b2, base 48515453)
+
+- Hallazgo 12: retirada la mención de san Genaro en los tres idiomas; `miracles` queda nulo, sin afirmaciones de milagros no comprobados. Sede y país corregidos a Brujas, Bélgica, según el [sitio de la basílica](https://www.holyblood.com/homepage-of-the-basilica-of-the-holy-blood) y [Visit Bruges](https://press.visitbruges.be/en/experiencing-bruges/storylines/religious-heritage/basilica-of-the-holy-blood). No se afirma autenticidad de la reliquia.
+- Hallazgo 13: no se toca la nomenclatura CEC/CIC, reservada a Codex.
+- Hallazgo 14: la sede se denomina Iglesia del Gesù (Santísimo Nombre de Jesús, Roma), no basílica. Verificada en el [sitio oficial](https://www.chiesadelgesu.org/contatti/) y [Turismo Roma](https://www.turismoroma.it/it/luoghi/chiesa-del-ges%C3%B9).
+- JSON analizado con PowerShell: 18 entradas; solo se modifican las dos fichas señaladas, conservando IDs. Sin suite ni teléfono. Fuentes añadidas a las fichas.
+
+
 Base: `08736a60` (`origin/CatholicGPT`, Catholic1 2.5.22). Entrega: `ext/fix-b-content` al fork de Jose. Encargo `FIX-2-CHATY.md`. No se modifica el Catecismo íntegro (decisión del dueño), no se añade contenido nuevo y no se toca interfaz, novenas, catálogo de oraciones, coronillas, widgets, teléfono ni configuración de firma.
 
 ## Bloque 1 — bloqueantes
