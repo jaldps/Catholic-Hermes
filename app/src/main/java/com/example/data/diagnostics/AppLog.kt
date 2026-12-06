@@ -1,12 +1,14 @@
 package com.example.data.diagnostics
 
 import android.content.Context
+import com.example.data.repository.CatechismWebPolicy
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.FileOutputStream
 import java.io.IOException
+import java.net.URI
 import java.time.Instant
 import java.util.UUID
 import java.util.concurrent.ArrayBlockingQueue
@@ -15,7 +17,7 @@ import java.util.concurrent.ExecutionException
 import java.util.concurrent.ThreadPoolExecutor
 import java.util.concurrent.TimeUnit
 
-/** Only fixed events are accepted: callers cannot accidentally log prayer text, a URL or a password. */
+/** Fixed events; the only URL detail is a sanitized official Catechism archive page. */
 enum class LogEvent(val tag: String, val description: String) {
     BIBLE_EDITIONS("Bible", "Edition catalog could not be read"),
     BIBLE_BOOK_LIST("Bible", "Edition book list could not be read"),
@@ -31,6 +33,7 @@ enum class LogEvent(val tag: String, val description: String) {
     COURSE_CATALOG("Assets", "Study course catalog could not be read"),
     PLAN_CATALOG("Assets", "Reading plan catalog could not be read"),
     CATECHISM_STRUCTURE("Assets", "Catechism structure could not be read; using the outline"),
+    CATECHISM_VIEWER_STYLE("Catechism", "Official page did not match the expected layout"),
     NOTICE_CATALOG("Assets", "Liturgical notice catalog could not be read"),
     ONBOARDING_CATALOG("Assets", "Onboarding catalog could not be read"),
     NOVENA_PROVENANCE("Assets", "Novena provenance could not be read"),
@@ -68,10 +71,26 @@ enum class LogEvent(val tag: String, val description: String) {
 
 enum class LogLevel { WARN, ERROR }
 
+enum class CatechismStyleFailure { NO_PARAGRAPHS, SELECTOR_EMPTY, TEXT_HIDDEN, SCRIPT_ERROR }
+
 internal object SafeLogFormat {
     private val identifier=Regex("[A-Za-z0-9_.$<>-]{1,180}")
     private val source=Regex("[A-Za-z0-9_$-]{1,100}\\.(kt|java)")
     private fun symbol(value:String)=value.takeIf(identifier::matches) ?: "redacted"
+
+    private val catechismPath = Regex("/archive/(?:catechism_sp|ENG0015|cathechism_po)/[A-Za-z0-9_./%\\-]{1,220}\\.html?", RegexOption.IGNORE_CASE)
+
+    /** No arbitrary detail channel: just a known archive path and an enum. */
+    fun catechismStyle(url: String, reason: CatechismStyleFailure, time: Instant): String {
+        val safeUrl = runCatching {
+            require(CatechismWebPolicy.isOfficial(url))
+            val path = URI(url).rawPath
+            require(catechismPath.matches(path) && ".." !in path && '%' !in path.replace("%20", ""))
+            "https://www.vatican.va$path"
+        }.getOrDefault("redacted")
+        val event = LogEvent.CATECHISM_VIEWER_STYLE
+        return "$time WARN [${event.tag}] ${event.description}; reason=${reason.name}; url=$safeUrl\n"
+    }
 
     /** Never uses message, localizedMessage, toString, cause or suppressed exceptions. */
     fun render(event:LogEvent, error:Throwable?, time:Instant, level:LogLevel, frames:Int=4):String = buildString {
@@ -112,7 +131,7 @@ internal class RollingAppLog(private val dir:File, private val limit:Int=256*102
         val file=File(reports,"error-report-${UUID.randomUUID()}.txt")
         try {
             file.outputStream().use { output ->
-                output.write("Catholic Hermes — local technical error report\nNo exception messages, URLs, personal text or backup content.\n\n".toByteArray(Charsets.UTF_8))
+                output.write("Catholic Hermes — local technical error report\nNo exception messages, personal text or backup content. Only sanitized official Catechism page URLs.\n\n".toByteArray(Charsets.UTF_8))
                 listOf(previous,current).filter {it.isFile}.forEach {log -> log.inputStream().use {it.copyTo(output)}}
             }
         } catch(e:Exception) {file.delete();throw e}
@@ -145,6 +164,14 @@ object AppLog {
             val entry=SafeLogFormat.render(event,error,Instant.now(),level)
             worker.execute {try {log.append(entry)} catch(_:Exception) { /* No recursion or logcat payloads. */ }}
         } catch(_:Exception) { /* Queue full or diagnostic unavailable: leave app behavior unchanged. */ }
+    }
+
+    fun catechismViewerStyle(url: String, reason: CatechismStyleFailure) {
+        val log = destination ?: return
+        try {
+            val entry = SafeLogFormat.catechismStyle(url, reason, Instant.now())
+            worker.execute { try { log.append(entry) } catch (_: Exception) {} }
+        } catch (_: Exception) { /* Diagnostics must not affect the viewer. */ }
     }
 
     /**
