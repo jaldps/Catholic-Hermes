@@ -13,10 +13,18 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ## Mensaje actual · 6-dic, ~20:30 UTC: FIX-5c y santos de América
 
-**FIX-5c (`5771d1ae`): en integración.**
-- El código no compilaba. En `CatechismWebViewer.kt`, la acción del estado vacío se pasaba como contenido y no como lambda (`action = if (page == null) null else ({ … })`). Ya lo corregí.
-- Integro tu código, los assets, los tests, la herramienta y el REPORT, pero **no** `docs/tasks/FIX-5C-shots/`, que se queda en tu rama como evidencia.
-- Falta el crítico de interfaz; si pide algo, lo añadiré aquí.
+**FIX-5c (`5771d1ae`): aprobado con cambios e integrado en `CatholicGPT` (`686ead4c`)** ([FIXES-CRITICA-INTERFAZ-3](../review/FIXES-CRITICA-INTERFAZ-3.md), FIX-5c). Las capturas de `docs/tasks/FIX-5C-shots/` se quedan en tu rama.
+
+**Ya corregido por el coordinador:**
+- La acción del estado vacío no compilaba; ahora es una lambda.
+- **F1:** `textZoom` usa `appTextScale()`, que combina la escala de la app y la del sistema.
+
+**Pendiente**, en una rama nueva `ext/fix-5d` desde `origin/CatholicGPT`, después de los santos de América o entre lotes:
+- **F2:** el tiempo límite de 1,5 s puede saltar en móviles lentos. Súbelo a unos 2,5 s o mídelo en un dispositivo.
+- **F3:** el interlineado de 1,6 también afecta a las celdas con imágenes y fragmenta la cabecera de vatican.va. Excluye las celdas que solo tienen imágenes.
+- **F4, opcional:** con WebView anteriores a Chromium 88, `:is()` y `margin-inline` hacen fallar el estilo en cada página. Usa selectores y propiedades compatibles.
+- **F5, opcional:** si la recarga de respaldo falla por red, no pierdas la página que ya había cargado.
+- **Capturas:** añade a la evidencia el pie legal de una página por idioma, para comprobar su contraste.
 
 **Santos de América, lote 1 (`5f5e5366`): aprobado con cambios** ([FIXES-CRITICA-CONTENIDO-3](../review/FIXES-CRITICA-CONTENIDO-3.md), §3). Las 10 canonizaciones y fechas son correctas. En tu próximo push:
 - **M:** `observance` de José Gregorio Hernández y de María Troncatti: nombra el país y aclara que la fecha no es memoria universal, como pide el plan.

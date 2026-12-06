@@ -53,4 +53,22 @@ class AppLogTest {
         repeat(6){log.snapshot(reports)}
         assertEquals(3,reports.listFiles()!!.size)
     }
+
+    @Test fun catechismStyleWarningOnlyContainsFixedReasonAndOfficialArchivePath() {
+        val url = "https://www.vatican.va/archive/cathechism_po/index_new/prologo%201-25_po.html"
+        val log = SafeLogFormat.catechismStyle(url, CatechismStyleFailure.NO_PARAGRAPHS, Instant.EPOCH)
+        assertTrue(log.contains("WARN [Catechism]"))
+        assertTrue(log.contains("reason=NO_PARAGRAPHS; url=$url"))
+        val withQuery = SafeLogFormat.catechismStyle("$url?private=secret#bookmark", CatechismStyleFailure.TEXT_HIDDEN, Instant.EPOCH)
+        assertTrue(withQuery.endsWith("url=$url\n"))
+        assertFalse(withQuery.contains("secret"))
+        assertFalse(withQuery.contains("bookmark"))
+        for (invalid in listOf("https://example.org/archive/a.html", "https://www.vatican.va.evil.com/archive/a.html",
+            "https://user@www.vatican.va/archive/a.html", "http://www.vatican.va/archive/ENG0015/__P2.HTM",
+            "https://www.vatican.va/archive/ENG0015/%0Asecret.HTM", "https://www.vatican.va/archive/ENG0015/../secret.HTM")) {
+            val redacted = SafeLogFormat.catechismStyle(invalid, CatechismStyleFailure.SCRIPT_ERROR, Instant.EPOCH)
+            assertTrue(redacted.endsWith("url=redacted\n"))
+            assertFalse(redacted.contains(invalid))
+        }
+    }
 }

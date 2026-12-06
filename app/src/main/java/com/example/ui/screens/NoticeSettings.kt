@@ -1,16 +1,23 @@
 package com.example.ui.screens
 
+import com.example.ui.design.AppDivider
+import androidx.compose.ui.layout.layout
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Text
+import androidx.compose.material3.RadioButton
+import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -20,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -45,6 +53,7 @@ import com.example.data.persistence.PersonalDataCommands
 import com.example.ui.design.AppIconSlot
 import com.example.ui.design.AppIcons
 import com.example.ui.design.AppGroupedRow
+import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.design.GroupPosition
 import com.example.ui.design.AppPrimaryCapsule
@@ -233,13 +242,33 @@ internal fun NoticeSettingsSection(
                     val options = listOf(
                         FridayPenance.MEAT to lang.pick3("Abstinencia de carne", "Abstinence from meat", "Abstinência de carne"),
                         FridayPenance.OTHER to lang.pick3("Otra penitencia u obra de caridad", "Another penance or work of charity", "Outra penitência ou obra de caridade"),
-                        FridayPenance.OFF to lang.pick3("No avisar", "No reminder", "Sem aviso")
+                        FridayPenance.OFF to lang.pick3("Sin aviso los viernes", "No Friday reminder", "Sem aviso às sextas-feiras")
                     )
-                    options.forEachIndexed { index, (option, label) ->
-                        val checked = fridayPenance == option
-                        AppGroupedRow(title = label, position = groupPosition(index, options.size),
-                            checked = checked, onClick = { fridayPenance = option }, tag = "notice_friday_${option.id}",
-                            trailing = { AppSwitch(checked, onCheckedChange = null) })
+                    // The sheet already insets its content; cancel the group's own gutter so the
+                    // options line up with the title above.
+                    val gutter = design.spacing.gutter
+                    AppListGroup(Modifier.layout { measurable, constraints ->
+                        val g = gutter.roundToPx()
+                        val placeable = measurable.measure(constraints.copy(
+                            minWidth = constraints.maxWidth + 2 * g, maxWidth = constraints.maxWidth + 2 * g))
+                        layout(constraints.maxWidth, placeable.height) { placeable.place(-g, 0) }
+                    }.selectableGroup()) {
+                        options.forEachIndexed { index, (option, label) ->
+                            if (index > 0) AppDivider()
+                            val chosen = fridayPenance == option
+                            Row(
+                                Modifier.fillMaxWidth()
+                                    .selectable(selected = chosen, role = Role.RadioButton, onClick = { fridayPenance = option })
+                                    .testTag("notice_friday_${option.id}")
+                                    .heightIn(min = 48.dp).padding(horizontal = 16.dp, vertical = 8.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(label, style = styles.body, color = p.textPrimary, modifier = Modifier.weight(1f))
+                                RadioButton(chosen, onClick = null, colors = RadioButtonDefaults.colors(
+                                    selectedColor = p.accent, unselectedColor = p.textSecondary
+                                ))
+                            }
+                        }
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(lang.pick3("Los viernes de Cuaresma conservan el aviso de abstinencia.",

@@ -138,6 +138,7 @@ dependencies {
   implementation(libs.logging.interceptor)
   implementation(libs.moshi.kotlin)
   implementation(libs.okhttp)
+  implementation("androidx.webkit:webkit:1.12.1")
   constraints {
     // These versions were already selected through the removed Navigation/Firebase SDKs.
     // Keep the effective UI/network versions rather than downgrading their transitive users.

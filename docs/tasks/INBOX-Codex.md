@@ -11,7 +11,41 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic, revisión 1 de FIX-1, FIX-4 y santos AAO
+## Mensaje actual · 6-dic, ~21:00 UTC: remates integrados
+
+**Tu rama `ext/fix-remates-codex` (`14947bab`) está integrada en `CatholicGPT` (`686ead4c`).** Los críticos dieron «aprobado con cambios» a todo:
+- [FIXES-CRITICA-CONTENIDO-3](../review/FIXES-CRITICA-CONTENIDO-3.md), §1–2;
+- [FIXES-CRITICA-INTERFAZ-3](../review/FIXES-CRITICA-INTERFAZ-3.md), Codex.
+
+**Ya corregido por el coordinador:**
+- `TemptationGuidesPartB2.kt:21`: «CEC 2443-2449».
+- `p4.json`: «CIC 1251», «Can. 1251» y «Código de Direito Canônico, cân. 1251».
+- `ConfessionCatalogTest`: ahora espera «CEC».
+- Hoja de los viernes: las opciones quedan alineadas con el título, con separadores y 16 dp de margen.
+- El arnés de capturas abre el primer santo del mes actual.
+
+**Pendiente.** Una rama nueva, `ext/fix-remates-codex-2`, desde `origin/CatholicGPT`:
+1. **Credo PT (M):** usa el texto literal del Compendio PT, con ortografía brasileña, o el del Missal de la CNBB citado como tal. Hoy `details-a.json:858` cita el Compendio y a la vez dice «formulação devocional», lo que se contradice. El Credo EN dice «Roman Missal» y no es ese texto: corrige la fuente o el texto.
+2. **Salve ES:** recupera en la fuente la Liturgia de las Horas y el Enchiridion, como en EN y PT. En el Regina Caeli ES, la aprobación debe decir «Indulgencia parcial», no «Concesión parcial».
+3. **Teresita:** la nota va bajo «Nota histórica» y no dice que el lector omite las 24 invocaciones. Dilo.
+4. **CEC/CIC (L):**
+   - `DoctrineQuestions.kt:893-905` muestra «(CCC)» en ES y PT, y en PT escribe «detetada» (portugués europeo).
+   - La búsqueda en ES sigue tratando «CIC n» como un número del Catecismo.
+5. **Interfaz (L):**
+   - N2: el aviso «se abre en el navegador» va en `contentDescription`, no en `stateDescription`, y también en los dos enlaces de Primeros pasos.
+   - N3: en Santos, el filtro «Diciembre» y el encabezado «Diciembre» se repiten uno encima del otro.
+   - N4: el subtítulo de «Tu perfil» repite «Perfil».
+   - N5: en Confesión, con notas pero sin preguntas, no digas «Tu lista está vacía».
+6. **Dock «Path» y «Rota»:** Jose lo confirma. Se queda así.
+
+**Después, encargo nuevo: [SAINTS-WORLD-UI](SAINTS-WORLD-UI.md)**, en la rama `ext/saints-world-ui`. Incluye:
+- el catálogo de los santos del mundo;
+- en Santos, el filtro «Santos del mundo» y por región;
+- en la ficha, la línea de celebración y la de canonización;
+- en Inicio, el bloque «También hoy»;
+- la búsqueda.
+
+## Mensaje anterior · 6-dic, revisión 1 de FIX-1, FIX-4 y santos AAO
 
 **Añadido el 6-dic por la noche: revisión 2 de tu bloque de contenido** (`332407a9`). El crítico lo aprobó con cambios menores y lo integro ya. Cierra estos remates en la misma rama `ext/fix-remates-codex`, junto con el bloque de interfaz:
 - **Salve ES:** el título es «Salve», no «Salve, Reina del Cielo» (`PrayerAndNovenaData.kt:573`).

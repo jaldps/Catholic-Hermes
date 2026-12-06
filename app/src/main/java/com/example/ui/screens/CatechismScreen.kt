@@ -171,7 +171,7 @@ fun CatechismScreen(
 
 private const val TOTAL = CatechismStructure.TOTAL_PARAGRAPHS
 
-/** "1324", "§1324", "#1324" and "CIC 1324" resolve to a number, not a text search. */
+/** "1324", "§1324", "#1324" and "CEC 1324" resolve to a number, not a text search. */
 internal fun parseParagraphQuery(query: String): Int? {
     val digits = query.trim().replace(Regex("^(?:CIC|CEC|CCC)\\s*", RegexOption.IGNORE_CASE), "")
         .trimStart('§', '#', ' ').trim()

@@ -154,7 +154,9 @@ fun MoreScreen(
     val readMoreTags = listOf("nav_plans", "nav_scripture_study")
     val known = (StudyTags + readMoreTags + ChurchTodayTags + SettingsTags + "nav_search").toSet()
     val study = StudyTags.mapNotNull { byTag[it] }
-    val readMore = readMoreTags.mapNotNull { byTag[it] }
+    val companionTile = byTag["nav_plans"].takeIf { study.size % 2 == 1 }
+    val discover = study + listOfNotNull(companionTile)
+    val readMore = readMoreTags.mapNotNull { byTag[it] }.filterNot { it == companionTile }
     val churchToday = ChurchTodayTags.mapNotNull { byTag[it] }
     val settings = SettingsTags.mapNotNull { byTag[it] }
     val leftovers = sections
@@ -196,7 +198,7 @@ fun MoreScreen(
 
     if (appIsLandscapePhone()) {
         val groups = listOf(
-            pick("Descubre", "Discover", "Descubra") to study,
+            pick("Descubre", "Discover", "Descubra") to discover,
             pick("Leer más", "Read more", "Ler mais") to readMore,
             pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você") to churchToday,
             pick("Ajustes", "Settings", "Ajustes") to (settings + information)
@@ -292,7 +294,7 @@ fun MoreScreen(
         }
         header("discover", pick("Descubre", "Discover", "Descubra"))
         item(key = "more_discover_grid") {
-            AppGrid(study, columns = 2, spacing = 12.dp) { entry, m ->
+            AppGrid(discover, columns = 2, spacing = 12.dp) { entry, m ->
                 val info = studyCardInfo(entry.tag, currentLanguage)
                 AppCategoryTile(
                     label = info?.title ?: entry.title,

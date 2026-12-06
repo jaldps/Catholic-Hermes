@@ -484,6 +484,10 @@ fun MainApp(
     var showErrorReport by rememberSaveable { mutableStateOf(false) }
     var showAppUpdate by rememberSaveable { mutableStateOf(false) }
     val updateContext = androidx.compose.ui.platform.LocalContext.current
+    val noticeStore = remember(updateContext.applicationContext) {
+        com.example.data.notices.NoticeStore(updateContext.applicationContext)
+    }
+    val noticeSettings by noticeStore.settings.collectAsState(initial = null)
     val updateSupported = remember { com.example.data.update.AppUpdater.isSupported(updateContext) }
     val updateAvailable by com.example.data.update.AppUpdater.available.collectAsState()
     LaunchedEffect(Unit) { com.example.data.update.AppUpdater.onLaunch(updateContext) }
@@ -758,6 +762,7 @@ fun MainApp(
                         saintOfTheDay = saintOfTheDay,
                         currentLanguage = currentLanguage,
                         liturgicalDay = todayLiturgy,
+                        fridayPenance = noticeSettings?.fridayPenance ?: com.example.data.notices.FridayPenance.OFF,
                         dao = dao,
                         catholicQuestions = repository.catholicQuestions,
                         onOpenQuestions = { index ->
@@ -1148,7 +1153,7 @@ fun MainApp(
                                     icon = Icons.Outlined.TextFields
                                 ),
                                 MoreEntry(
-                                    title = when (currentLanguage) { AppLanguage.ES -> "Tu camino"; AppLanguage.EN -> "Your path"; AppLanguage.PT -> "Seu caminho" },
+                                    title = when (currentLanguage) { AppLanguage.ES -> "Tu perfil"; AppLanguage.EN -> "Your profile"; AppLanguage.PT -> "Seu perfil" },
                                     subtitle = when (currentLanguage) { AppLanguage.ES -> "Perfil y tiempo para hoy"; AppLanguage.EN -> "Profile and time for today"; AppLanguage.PT -> "Perfil e tempo para hoje" },
                                     value = if (journey.welcomed) com.example.ui.screens.journeyProfileShort(currentLanguage, journey.profile) else null,
                                     iconSlot = AppIconSlot.MORE, tag = "settings_welcome_profile",

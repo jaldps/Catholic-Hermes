@@ -22,10 +22,10 @@ internal object SacredHeartPromisesData {
             12. Para quienes comulgan nueve primeros viernes de meses consecutivos: gracia del arrepentimiento final; no morir en su desgracia ni sin los sacramentos, y refugio de su Corazón en la última hora.
 
             Cómo vivirla
-            Comulgar dignamente esos nueve primeros viernes, con intención de honrar al Sagrado Corazón y reparar las ofensas a su amor. Quien tenga conciencia de pecado grave debe confesarse antes de comulgar (CIC 1385). El Directorio sobre la piedad popular, 171, recomienda esta devoción vinculada a la fe vivida y mantiene la primacía de la Misa dominical.
+            Comulgar dignamente esos nueve primeros viernes, con intención de honrar al Sagrado Corazón y reparar las ofensas a su amor. Quien tenga conciencia de pecado grave debe confesarse antes de comulgar (CEC 1385). El Directorio sobre la piedad popular, 171, recomienda esta devoción vinculada a la fe vivida y mantiene la primacía de la Misa dominical.
 
             Fuente y alcance
-            La Gran Promesa se transmite en la carta a la madre de Saumaise de mayo de 1688. Las doce formulaciones son una recopilación devocional, aquí resumida a partir de las síntesis de Saint Charles Borromeo Seminary y Holy Cross & Our Lady of Grace. Tipo: promesas atribuidas con fuente; revelación privada, distinta de una concesión de indulgencia. La Iglesia recomienda esta devoción; su carácter privado no la vuelve falsa ni la convierte en dogma (CIC 67).
+            La Gran Promesa se transmite en la carta a la madre de Saumaise de mayo de 1688. Las doce formulaciones son una recopilación devocional, aquí resumida a partir de las síntesis de Saint Charles Borromeo Seminary y Holy Cross & Our Lady of Grace. Tipo: promesas atribuidas con fuente; revelación privada, distinta de una concesión de indulgencia. La Iglesia recomienda esta devoción; su carácter privado no la vuelve falsa ni la convierte en dogma (CEC 67).
         """.trimIndent(),
         en = """
             A traditional collection of twelve promises attributed to Jesus in the writings of Saint Margaret Mary Alacoque. Our own summary, not a literal quotation.

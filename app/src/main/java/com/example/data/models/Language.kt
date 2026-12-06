@@ -7,7 +7,19 @@ enum class AppLanguage(val code: String, val displayName: String, val flag: Stri
     EN("en", "English", "🇺🇸"),
     PT("pt", "Português", "🇧🇷");
 
+    val catechismAbbreviation: String
+        get() = when (this) {
+            ES -> "CEC"
+            EN -> "CCC"
+            PT -> "CIC"
+        }
+
+    /** The shared source records write Catechism references as CEC. */
+    internal fun catechismReference(text: String): String =
+        text.replace(catechismReferencePattern, catechismAbbreviation)
+
     companion object {
+        private val catechismReferencePattern = Regex("\\bCEC\\b")
         fun fromCode(code: String): AppLanguage {
             return when (code.lowercase()) {
                 "es" -> ES

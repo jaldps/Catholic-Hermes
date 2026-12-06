@@ -1,8 +1,8 @@
 package com.example.ui.confession
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
@@ -17,7 +17,6 @@ import com.example.data.models.AppLanguage
 import com.example.data.prefs.UserPreferencesStore
 import com.example.data.repository.*
 import com.example.ui.components.SecureWindow
-import com.example.ui.design.appDockInset
 import com.example.ui.design.*
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
@@ -79,66 +78,36 @@ fun ConfessionScreen(
     val canErase = draft.selected.isNotEmpty() || draft.notes.isNotBlank()
     val gutter = Modifier.padding(horizontal = design.spacing.gutter)
     val focus = LocalFocusManager.current
-    fun basis(text: String) = if (language == AppLanguage.EN) text.replaceFirst("CIC", "CCC") else text
+    fun basis(text: String) = language.catechismReference(text)
 
-    if (appIsLandscapePhone()) {
-        AppPageLayout(
-            kind = AppPageKind.Immersive,
-            header = { AppHeroHeader("heroes/lumen/spiritual.jpg", tr("Confesión", "Confession", "Confissão")) },
-            supporting = {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(Modifier.weight(1f).testTag("confession_tabs")) {
-                        listOf(
-                            tr("Prepararme", "Prepare", "Preparar-me"),
-                            tr("Mi lista", "My list", "Minha lista"),
-                            tr("Sacramento", "Sacrament", "Sacramento")
-                        ).forEachIndexed { i, label ->
-                            AppSecondaryButton(label, { section = i }, modifier = Modifier.fillMaxWidth())
-                        }
-                    }
-                    if (section == 0) {
-                        Column(Modifier.weight(2f)) {
-                            if (!privacyAcknowledged) AppBanner(
-                                tr("Una lista temporal", "A temporary list", "Uma lista temporária"),
-                                tr("Tu lista y tus notas se borran al salir; nunca se guardan en disco.",
-                                    "Your list and notes are erased on exit; never written to disk.",
-                                    "Sua lista e notas são apagadas ao sair; nunca gravadas em disco."),
-                                modifier = Modifier.testTag("confession_privacy_notice")
-                            )
-                            Column(Modifier.testTag("confession_examen")) {
-                                AppSecondaryButton(tr("Elegir perfil", "Choose profile", "Escolher perfil"),
-                                    { chooseProfile = true }, modifier = gutter.fillMaxWidth().testTag("confession_profile_button"))
-                                profile?.let { Text(it.title.get(language), style = styles.headline, color = p.textPrimary,
-                                    modifier = gutter.testTag("confession_profile_title")) }
-                            }
-                        }
-                        Column(Modifier.weight(2f).testTag("confession_private_list")) {
-                            if (selected.isEmpty()) AppEmptyState(tr("Tu lista está vacía", "Your list is empty", "Sua lista está vazia"),
-                                tr("Marca preguntas en Prepararme.", "Mark questions in Prepare.", "Marque perguntas em Preparar-me."),
-                                modifier = Modifier.testTag("confession_empty_list"))
-                            else selected.forEach { q -> AppCheckRow(q.text.get(language), true, { draft.toggle(q.id) }) }
-                            AppNotesField(draft.notes, { draft.notes = it },
-                                tr("Notas personales (opcionales)", "Personal notes (optional)", "Notas pessoais (opcionais)"),
-                                Modifier.testTag("confession_notes"))
-                        }
-                    }
-                }
-            },
-            content = { Box(Modifier.fillMaxSize()) }
-        )
-        return
+    val listState = rememberLazyListState()
+    fun selectSection(next: Int) {
+        if (next == section) return
+        section = next
+        listState.requestScrollToItem(0)
     }
+    val emptyList = !loading && data != null && profile != null && section == 1 && selected.isEmpty()
 
     Column(Modifier.fillMaxSize().padding(bottom = appDockInset()).imePadding()) {
     LazyColumn(
         Modifier.weight(1f).fillMaxWidth().testTag("confession_screen"),
+        state = listState,
         contentPadding = PaddingValues(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        item("header") { AppHeroHeader("heroes/lumen/spiritual.jpg", tr("Confesión", "Confession", "Confissão"),
+        item("header") { AppDetailHeader(title = tr("Confesión", "Confession", "Confissão"), assetPath = "heroes/lumen/spiritual.jpg",
             eyebrow = tr("Un encuentro con la misericordia", "An encounter with mercy", "Um encontro com a misericórdia")) }
         item("tabs") {
             val labels = listOf(tr("Prepararme", "Prepare", "Preparar-me"), tr("Mi lista", "My list", "Minha lista"), tr("Sacramento", "Sacrament", "Sacramento"))
-            AppSegmentedTabs(labels, section, { section = it }, Modifier.testTag("confession_tabs"), compactOptions = labels)
+            AppSegmentedTabs(labels, section, ::selectSection, Modifier.testTag("confession_tabs"), compactOptions = labels)
+        }
+        if (emptyList) item("empty") {
+            Box(Modifier.testTag("confession_private_list")) {
+                AppBanner(
+                    tr("Tu lista está vacía", "Your list is empty", "Sua lista está vazia"),
+                    tr("Marca preguntas en Prepararme.", "Mark questions in Prepare.", "Marque perguntas em Preparar-me."),
+                    modifier = Modifier.testTag("confession_empty_list")
+                )
+            }
         }
         if (!privacyAcknowledged) item("privacy") {
             AppCard(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).testTag("confession_privacy_notice")) {
@@ -186,14 +155,12 @@ fun ConfessionScreen(
                         }
                     }
                 }
-                item("review") { AppPrimaryButton(tr("Ver mi lista", "View my list", "Ver minha lista"), { section = 1 },
+                item("review") { AppPrimaryButton(tr("Ver mi lista", "View my list", "Ver minha lista"), { selectSection(1) },
                     modifier = gutter.fillMaxWidth().testTag("confession_review_list")) }
             }
             1 -> {
-                item("list_title") { AppSectionHeader(tr("Mi lista", "My list", "Minha lista"),
+                if (!emptyList) item("list_title") { AppSectionHeader(tr("Mi lista", "My list", "Minha lista"),
                     tr("Para conversar con el sacerdote", "To discuss with the priest", "Para conversar com o sacerdote"), Modifier.testTag("confession_private_list")) }
-                if (selected.isEmpty()) item("empty") { AppEmptyState(tr("Tu lista está vacía", "Your list is empty", "Sua lista está vazia"),
-                    tr("Marca las preguntas que quieras recordar en Prepararme.", "Mark questions you want to remember in Prepare.", "Marque as perguntas que deseja lembrar em Preparar-me."), modifier = Modifier.testTag("confession_empty_list")) }
                 items(selected, key = { "private_${it.id}" }) { question ->
                     Column { AppListGroup { AppCheckRow(question.text.get(language), true, { draft.toggle(question.id) },
                         subtitle = "${question.profile.get(language)} · ${basis(question.basis)}", tag = "confession_selected_${question.id}",
@@ -229,12 +196,12 @@ fun ConfessionScreen(
             label = tr("Terminar y borrar", "Finish and erase", "Terminar e apagar"),
             onClick = { confirmErase = true },
             destructive = true,
-            modifier = gutter.padding(vertical = 16.dp).fillMaxWidth().testTag("confession_finish_erase")
+            modifier = gutter.padding(vertical = if (appIsLandscapePhone()) 4.dp else 16.dp).fillMaxWidth().testTag("confession_finish_erase")
         )
         if (confirmErase) AppConfirmDialog(
             title = tr("¿Borrar la lista?", "Erase the list?", "Apagar a lista?"),
             message = tr("Se borrarán las preguntas y notas de esta sesión.", "Questions and notes from this session will be erased.", "As perguntas e notas desta sessão serão apagadas."),
-            confirmLabel = tr("Borrar", "Erase", "Apagar"),
+            confirmLabel = tr("Borrar lista", "Erase list", "Apagar lista"),
             dismissLabel = tr("Cancelar", "Cancel", "Cancelar"),
             onConfirm = { confirmErase = false; focus.clearFocus(); draft.clear() },
             onDismiss = { confirmErase = false },

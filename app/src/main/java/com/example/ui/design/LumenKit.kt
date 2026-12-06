@@ -457,12 +457,32 @@ object LumenKit : AppKit {
                 LiquidBackdropFill(shape, Modifier.matchParentSize(), blur = 22.dp, cornerRadius = radius)
                 Box(Modifier.matchParentSize().liquidPane(shape, design.chromeGlassSpec(live)))
                 val inset = 5.dp
-                // Account for the actual slot and the caption's scaled font, including
-                // the system font scale. Keep the whole caption on one line.
                 val textMeasurer = rememberTextMeasurer()
-                val labelWidth = with(LocalDensity.current) {
-                    (((maxWidth - inset * 2) / navItems.size.coerceAtLeast(1)) - 8.dp)
-                        .coerceAtLeast(1.dp).roundToPx()
+                val slotSpace = with(LocalDensity.current) { (maxWidth - inset * 2).roundToPx() }
+                val labelInset = 8.dp
+                val labelPadding = with(LocalDensity.current) { (labelInset * 2).roundToPx() + 2 }
+                val minimumSlot = with(LocalDensity.current) { 48.dp.roundToPx() }
+                val labelStyle = styles.navLabel.copy(fontWeight = FontWeight.SemiBold)
+                val (labelSize, slotWeights) = remember(navItems, slotSpace, labelPadding, minimumSlot, labelStyle, textMeasurer) {
+                    val slot = slotSpace / navItems.size.coerceAtLeast(1)
+                    var size = labelStyle.fontSize.value.coerceAtLeast(11f)
+                    fun widths(): List<Int> = navItems.map { item ->
+                        val labelWidth = textMeasurer.measure(AnnotatedString(item.label), labelStyle.copy(fontSize = size.sp),
+                            softWrap = false, maxLines = 1).size.width
+                        maxOf(minimumSlot, labelWidth + labelPadding)
+                    }
+                    var required = widths()
+                    while (size > 11f && required.any { it > slot }) {
+                        size = (size - 0.5f).coerceAtLeast(11f)
+                        required = widths()
+                    }
+                    val total = required.sum()
+                    // At the font floor, give extra room to wider words before falling back to ellipsis.
+                    val weights = if (total <= slotSpace && required.any { it > slot }) {
+                        val spare = (slotSpace - total).toFloat() / navItems.size
+                        required.map { it + spare }
+                    } else List(navItems.size) { 1f }
+                    size.sp to weights
                 }
                 Box(Modifier.fillMaxWidth().padding(inset)) {
                     // The lens. Drawn behind the row, sized to one slot.
@@ -470,12 +490,20 @@ object LumenKit : AppKit {
                         val lensShape = RoundedCornerShape(radius - inset)
                         Box(
                             Modifier.matchParentSize().layout { measurable, constraints ->
-                                val slot = constraints.maxWidth / navItems.size
-                                val placeable = measurable.measure(
-                                    constraints.copy(minWidth = slot, maxWidth = slot)
-                                )
+                                val totalWeight = slotWeights.sum()
+                                val lower = position.toInt().coerceIn(navItems.indices)
+                                val upper = (lower + 1).coerceAtMost(navItems.lastIndex)
+                                val progress = (position - lower).coerceIn(0f, 1f)
+                                val width = constraints.maxWidth * androidx.compose.ui.util.lerp(
+                                    slotWeights[lower], slotWeights[upper], progress
+                                ) / totalWeight
+                                val starts = slotWeights.runningFold(0f, Float::plus)
+                                val left = constraints.maxWidth * androidx.compose.ui.util.lerp(
+                                    starts[lower], starts[upper], progress
+                                ) / totalWeight
+                                val placeable = measurable.measure(constraints.copy(minWidth = width.roundToInt(), maxWidth = width.roundToInt()))
                                 layout(constraints.maxWidth, placeable.height) {
-                                    placeable.place((position * slot).toInt(), 0)
+                                    placeable.placeRelative(left.roundToInt(), 0)
                                 }
                             }
                         ) {
@@ -501,32 +529,26 @@ object LumenKit : AppKit {
                                 if (catholic1 && !active) dockIcon else tint,
                                 tween(design.motion.fastMillis), label = "tabIconTint")
                             Column(
-                                Modifier.weight(1f).heightIn(min = 56.dp)
+                                Modifier.weight(slotWeights[index]).heightIn(min = 56.dp)
                                     .clip(RoundedCornerShape(radius - inset))
                                     .lumenPress({ onNavSelected(index) }, 0.94f, Role.Tab, shape = RoundedCornerShape(radius - inset))
                                     .semantics { selected = active }
                                     .testTag(item.tag)
-                                    .padding(horizontal = 4.dp, vertical = 6.dp),
+                                    .padding(horizontal = labelInset, vertical = 6.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally,
                                 verticalArrangement = Arrangement.Center
                             ) {
                                 Icon(if (active) item.selectedIcon else item.icon, null,
                                     tint = iconTint, modifier = Modifier.size(24.dp))
                                 Spacer(Modifier.height(3.dp))
-                                val labelStyle = styles.navLabel.copy(
-                                    fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium)
-                                val fittedSize = remember(item.label, styles.navLabel, labelWidth, textMeasurer) {
-                                    val fullLabel = AnnotatedString(item.label)
-                                    var fit = styles.navLabel.copy(fontWeight = FontWeight.SemiBold)
-                                    while (fit.fontSize.value > 1f &&
-                                        textMeasurer.measure(fullLabel, fit, softWrap = false, maxLines = 1).size.width > labelWidth) {
-                                        fit = fit.copy(fontSize = (fit.fontSize.value - 0.5f).sp)
-                                    }
-                                    fit.fontSize
-                                }
-                                Text(item.label, modifier = Modifier.fillMaxWidth(),
-                                    style = labelStyle.copy(fontSize = fittedSize), color = tint,
-                                    textAlign = TextAlign.Center, softWrap = false, maxLines = 1)
+                                Text(
+                                    item.label,
+                                    modifier = Modifier.fillMaxWidth(),
+                                    style = labelStyle.copy(fontSize = labelSize,
+                                        fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
+                                    color = tint, textAlign = TextAlign.Center, softWrap = false,
+                                    maxLines = 1, overflow = TextOverflow.Ellipsis
+                                )
                             }
                         }
                     }
@@ -934,7 +956,8 @@ object LumenKit : AppKit {
         showsNavigationAffordance: Boolean,
         selected: Boolean,
         onClick: (() -> Unit)?,
-        modifier: Modifier
+        modifier: Modifier,
+        selectedContainerColor: Color?
     ) {
         val design = LocalAppDesign.current
         val p = design.palette
@@ -945,7 +968,7 @@ object LumenKit : AppKit {
         val fill by animateColorAsState(
             when {
                 pressed -> p.textPrimary.copy(alpha = 0.06f)
-                selected -> scheme.primary.copy(alpha = if (design.isDark) 0.16f else 0.08f)
+                selected -> selectedContainerColor ?: scheme.primary.copy(alpha = if (design.isDark) 0.16f else 0.08f)
                 else -> Color.Transparent
             },
             if (pressed) tween(0) else tween(design.motion.mediumMillis),

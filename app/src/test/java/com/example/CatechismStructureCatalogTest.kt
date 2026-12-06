@@ -101,7 +101,7 @@ class CatechismStructureCatalogTest {
             "Parte 3 › Sección 2 › Capítulo 2 › Artículo 6",
             structure.breadcrumb(2331).joinToString(" › ") { CatechismLabels.shortLabel(it, AppLanguage.ES)!! }
         )
-        assertEquals("CIC\u00A01213–1284", CatechismLabels.rangeLabel(1213..1284, AppLanguage.ES))
+        assertEquals("CEC\u00A01213–1284", CatechismLabels.rangeLabel(1213..1284, AppLanguage.ES))
         assertEquals("CCC\u00A01213–1284", CatechismLabels.rangeLabel(1213..1284, AppLanguage.EN))
         assertEquals("CIC\u00A01213–1284", CatechismLabels.rangeLabel(1213..1284, AppLanguage.PT))
     }

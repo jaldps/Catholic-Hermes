@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
@@ -97,7 +98,7 @@ class NovenaProvenanceUiTest {
         (1..9).forEach { day -> compose.onNodeWithTag("mercy_intention_$day").assertExists() }
         val decree = hasTestTag("mercy_indulgence_decree")
         compose.onNode((decree or hasAnyAncestor(decree)) and hasClickAction(), useUnmergedTree = true)
-            .assertExists()
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Se abre en el navegador"))
         compose.runOnIdle {
             val view = checkNotNull(ShadowDialog.getLatestDialog()?.window).decorView
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)

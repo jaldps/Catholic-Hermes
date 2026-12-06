@@ -55,9 +55,9 @@ internal fun MercyPracticeGuide(language: AppLanguage, practice: MercyPractice, 
     Column(modifier.fillMaxWidth().testTag("mercy_how_to_${practice.name.lowercase()}"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (practice == MercyPractice.NOVENA) {
             Text(tr(
-                "Empieza el Viernes Santo y reza nueve días, hasta el sábado anterior al Domingo de la Divina Misericordia. Cada día ofrece la intención y reza la novena. Puedes añadir la Coronilla ($diary 1209–1229).",
-                "Start on Good Friday and pray for nine days, through the Saturday before Divine Mercy Sunday. Offer each day's intention and pray the novena. You can also pray the Chaplet ($diary 1209–1229).",
-                "Comece na Sexta-feira Santa e reze por nove dias, até o sábado anterior ao Domingo da Divina Misericórdia. Ofereça a intenção de cada dia e reze a novena. Você também pode rezar o Terço ($diary 1209–1229)."
+                "Empieza el Viernes Santo y reza nueve días, hasta el sábado anterior al Domingo de la Divina Misericordia. Cada día ofrece la intención y reza la novena ($diary 1209–1229). Puedes añadir la Coronilla.",
+                "Start on Good Friday and pray for nine days, through the Saturday before Divine Mercy Sunday. Offer each day's intention and pray the novena ($diary 1209–1229). You can also pray the Chaplet.",
+                "Comece na Sexta-feira Santa e reze por nove dias, até o sábado anterior ao Domingo da Divina Misericórdia. Ofereça a intenção de cada dia e reze a novena ($diary 1209–1229). Você também pode rezar o Terço."
             ), style = styles.body, color = palette.textPrimary)
             Text(tr("Intenciones de cada día", "Daily intentions", "Intenções de cada dia"),
                 style = styles.headline, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
@@ -86,9 +86,9 @@ internal fun MercyPracticeGuide(language: AppLanguage, practice: MercyPractice, 
         }
         if (practice == MercyPractice.CHAPLET) {
             Text(tr(
-                "Sobre la novena de coronillas del Viernes Santo al sábado anterior a la Fiesta, se lee: «En esta novena concederé a las almas toda clase de gracias» ($diary 796). Palabras de Jesús según santa Faustina, en una revelación privada.",
-                "About the novena of chaplets from Good Friday to the Saturday before the Feast, we read: ‘In this novena I will grant souls every kind of grace’ ($diary 796). Words of Jesus as recorded by Saint Faustina in a private revelation.",
-                "Sobre a novena de terços da Sexta-feira Santa ao sábado anterior à Festa, lemos: «Nesta novena concederei às almas toda espécie de graças» ($diary 796). Palavras de Jesus registradas por santa Faustina em uma revelação privada."
+                "Para la novena de coronillas, del Viernes Santo al sábado antes de la Fiesta: «En esta novena concederé a las almas toda clase de gracias» ($diary 796). Palabras de Jesús según santa Faustina, en una revelación privada.",
+                "For the novena of chaplets, from Good Friday to the Saturday before the Feast: ‘In this novena I will grant souls every kind of grace’ ($diary 796). Words of Jesus as recorded by Saint Faustina in a private revelation.",
+                "Para a novena de terços, da Sexta-feira Santa ao sábado antes da Festa: «Nesta novena concederei às almas toda espécie de graças» ($diary 796). Palavras de Jesus registradas por santa Faustina em uma revelação privada."
             ), style = styles.footnote, color = palette.textSecondary)
             Text(tr(
                 "«Te permitiré penetrar en Mi tristeza mortal» ($diary 1320). Palabras de Jesús según santa Faustina, en una revelación privada.",
@@ -111,7 +111,8 @@ internal fun MercyPracticeGuide(language: AppLanguage, practice: MercyPractice, 
         AppTextButton(
             tr("Leer el decreto (2002)", "Read the decree (2002)", "Ler o decreto (2002)"),
             { uri.openUri(decree) }, Modifier.testTag("mercy_indulgence_decree"),
-            trailingIcon = Icons.AutoMirrored.Outlined.OpenInNew
+            trailingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
+            externalDestinationDescription = tr("Se abre en el navegador", "Opens in the browser", "Abre no navegador")
         )
     }
 }

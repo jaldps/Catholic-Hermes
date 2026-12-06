@@ -758,7 +758,7 @@ private fun LessonDetailView(
                                 Box(
                                     Modifier.background(p.sunken, RoundedCornerShape(percent = 50))
                                         .padding(horizontal = 12.dp, vertical = 5.dp)
-                                ) { Text(ref, style = styles.caption, color = p.textPrimary) }
+                                ) { Text(currentLanguage.catechismReference(ref), style = styles.caption, color = p.textPrimary) }
                             }
                         }
                     }

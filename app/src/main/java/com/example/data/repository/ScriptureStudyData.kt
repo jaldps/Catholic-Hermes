@@ -57,7 +57,7 @@ object ScriptureStudyData {
                         "Bless yourself with holy water today with reverent recollection of your baptismal calling.",
                         "Faça o sinal da Cruz com água benta recordando o dia bendito do seu Batismo."
                     ),
-                    catechismRefs = listOf("CIC 1213-1284", "Lumen Gentium 11", "Dei Verbum 2")
+                    catechismRefs = listOf("CEC 1213-1284", "Lumen Gentium 11", "Dei Verbum 2")
                 ),
                 ScriptureLesson(
                     id = "sac_2_confirmation",
@@ -71,7 +71,7 @@ object ScriptureStudyData {
                         "“Chegando o dia de Pentecostes, estavam todos reunidos... apareceram línguas como de fogo e todos ficaram cheios do Espírito Santo.”"
                     ),
                     vaticanContext = LocalizedText(
-                        "El Catecismo (CIC §1285) declara que la Confirmación consuma la gracia bautismal; por este sacramento los fieles se vinculan más estrechamente a la Iglesia y se enriquecen con una fortaleza especial del Espíritu Santo para difundir y defender la fe como verdaderos testigos de Cristo.",
+                        "El Catecismo (CEC §1285) declara que la Confirmación consuma la gracia bautismal; por este sacramento los fieles se vinculan más estrechamente a la Iglesia y se enriquecen con una fortaleza especial del Espíritu Santo para difundir y defender la fe como verdaderos testigos de Cristo.",
                         "The Catechism (CCC 1285) highlights Confirmation as completing baptismal grace, imparting a special outpouring of the Spirit for apostolic mission.",
                         "O sacramento da Confirmação confere a unção e os sete dons do Espírito Santo para sermos apóstolos intrépidos de Cristo."
                     ),
@@ -95,7 +95,7 @@ object ScriptureStudyData {
                         "Pray a short ejaculation to the Holy Spirit before embarking on any major task today.",
                         "Invoque o Espírito Santo antes de iniciar qualquer trabalho importante hoje."
                     ),
-                    catechismRefs = listOf("CIC 1285-1321", "Ad Gentes 3-5")
+                    catechismRefs = listOf("CEC 1285-1321", "Ad Gentes 3-5")
                 ),
                 ScriptureLesson(
                     id = "sac_3_eucharist",
@@ -133,7 +133,7 @@ object ScriptureStudyData {
                         "Make a 10-minute visit to the Blessed Sacrament in a nearby Catholic church today.",
                         "Faça uma visita de adoração ao Santíssimo Sacramento hoje."
                     ),
-                    catechismRefs = listOf("CIC 1322-1419", "Ecclesia de Eucharistia", "Mysterium Fidei")
+                    catechismRefs = listOf("CEC 1322-1419", "Ecclesia de Eucharistia", "Mysterium Fidei")
                 ),
                 ScriptureLesson(
                     id = "sac_4_confession",
@@ -147,7 +147,7 @@ object ScriptureStudyData {
                         "“Jesus soprou sobre eles e disse: 'Recebei o Espírito Santo. Àqueles a quem perdoardes os pecados, ser-lhes-ão perdoados'.”"
                     ),
                     vaticanContext = LocalizedText(
-                        "El Santo Padre y el Catecismo (CIC §1441) recuerdan que sólo Dios perdona los pecados; sin embargo, Cristo encomendó a los Apóstoles y a sus sucesores en el sacerdocio el ministerio de la reconciliación sacramental (Reconciliatio et Paenitentia).",
+                        "El Santo Padre y el Catecismo (CEC §1441) recuerdan que sólo Dios perdona los pecados; sin embargo, Cristo encomendó a los Apóstoles y a sus sucesores en el sacerdocio el ministerio de la reconciliación sacramental (Reconciliatio et Paenitentia).",
                         "Pope St. John Paul II (Reconciliatio et Paenitentia) expounded the divine authority entrusted to ordained priests to reconcile sinners through sacramental absolution.",
                         "Cristo confiou aos sacerdotes o ministério da reconciliação para absolver os pecados em Seu Nome (CIC 1441)."
                     ),
@@ -171,7 +171,7 @@ object ScriptureStudyData {
                         "Check confession schedules at your local parish and set a date to receive absolution.",
                         "Programe a sua próxima Confissão sacramental para esta semana."
                     ),
-                    catechismRefs = listOf("CIC 1422-1498", "Reconciliatio et Paenitentia", "Misericordia Dei")
+                    catechismRefs = listOf("CEC 1422-1498", "Reconciliatio et Paenitentia", "Misericordia Dei")
                 ),
                 ScriptureLesson(
                     id = "sac_5_anointing",
@@ -209,7 +209,7 @@ object ScriptureStudyData {
                         "Offer a decade of the Holy Rosary specifically for a sick or suffering relative today.",
                         "Reze um Terço hoje pela saúde física e espiritual de um enfermo conhecido."
                     ),
-                    catechismRefs = listOf("CIC 1499-1532", "Sacrosanctum Concilium 73")
+                    catechismRefs = listOf("CEC 1499-1532", "Sacrosanctum Concilium 73")
                 ),
                 ScriptureLesson(
                     id = "sac_6_vocation",
@@ -223,7 +223,7 @@ object ScriptureStudyData {
                         "“Maridos, amai as vossas mulheres, como Cristo amou a Igreja e a si mesmo se entregou por ela... Grande é este mistério; digo-o, porém, a respeito de Cristo e da Igreja.”"
                     ),
                     vaticanContext = LocalizedText(
-                        "El Catecismo (CIC §1534) los denomina 'Sacramentos al servicio de la comunidad'. Están ordenados a la salvación de los demás, configurando a los esposos al amor esponsal de Cristo y a los ministros al sacerdocio de Cristo Cabeza (Pastores Dabo Vobis, Familiaris Consortio).",
+                        "El Catecismo (CEC §1534) los denomina 'Sacramentos al servicio de la comunidad'. Están ordenados a la salvación de los demás, configurando a los esposos al amor esponsal de Cristo y a los ministros al sacerdocio de Cristo Cabeza (Pastores Dabo Vobis, Familiaris Consortio).",
                         "The Catechism classifies Holy Orders and Matrimony as Sacraments at the Service of Communion (CCC 1534), conferring graces for self-sacrificing love and service.",
                         "Ordem e Matrimônio são dons do amor de Deus destinados à edificação do Corpo místico da Igreja e santificação das famílias."
                     ),
@@ -247,7 +247,7 @@ object ScriptureStudyData {
                         "Offer a prayer for your local parish pastor and for couples experiencing trials today.",
                         "Ofereça uma oração sincera pelo seu pároco e pelas famílias de sua comunidade."
                     ),
-                    catechismRefs = listOf("CIC 1533-1666", "Pastores Dabo Vobis", "Familiaris Consortio")
+                    catechismRefs = listOf("CEC 1533-1666", "Pastores Dabo Vobis", "Familiaris Consortio")
                 )
             )
         ),
@@ -301,7 +301,7 @@ object ScriptureStudyData {
                         "Set aside 15 uninterrupted minutes of silence away from screens to read Scripture today.",
                         "Desligue as notificações por 15 minutos para fazer uma leitura bíblica em silêncio."
                     ),
-                    catechismRefs = listOf("CIC 546", "Dei Verbum 21-26")
+                    catechismRefs = listOf("CEC 546", "Dei Verbum 21-26")
                 ),
                 ScriptureLesson(
                     id = "par_2_samaritan",
@@ -339,7 +339,7 @@ object ScriptureStudyData {
                         "Perform an intentional corporal or spiritual work of mercy today for someone who cannot repay you.",
                         "Realize um ato concreto de caridade por alguém que precise de amparo hoje."
                     ),
-                    catechismRefs = listOf("CIC 1825", "Deus Caritas Est 19-39", "Fratelli Tutti 56-86")
+                    catechismRefs = listOf("CEC 1825", "Deus Caritas Est 19-39", "Fratelli Tutti 56-86")
                 ),
                 ScriptureLesson(
                     id = "par_3_prodigal_son",
@@ -377,7 +377,7 @@ object ScriptureStudyData {
                         "Extend unconditional forgiveness to someone who hurt you, releasing all bitter resentment.",
                         "Perdoe de coração hoje a alguém que tenha ofendido você."
                     ),
-                    catechismRefs = listOf("CIC 1439", "Dives in Misericordia", "Misericordiae Vultus")
+                    catechismRefs = listOf("CEC 1439", "Dives in Misericordia", "Misericordiae Vultus")
                 ),
                 ScriptureLesson(
                     id = "par_4_wheat_tares",
@@ -391,7 +391,7 @@ object ScriptureStudyData {
                         "“'Deixai crescer ambos juntos até à ceifa; e, por ocasião da ceifa, direi aos ceifeiros: Colhei primeiro o joio e atai-o em feixes para queimar; mas o trigo, ajuntai-o no meu celeiro'.”"
                     ),
                     vaticanContext = LocalizedText(
-                        "El Papa Francisco y el Catecismo (CIC §827) enseñan que la Iglesia en la tierra es a la vez santa y siempre necesitada de purificación, pues en ella coexisten pecadores y santos hasta el Juicio Final.",
+                        "El Papa Francisco y el Catecismo (CEC §827) enseñan que la Iglesia en la tierra es a la vez santa y siempre necesitada de purificación, pues en ella coexisten pecadores y santos hasta el Juicio Final.",
                         "The Catechism (CCC 827) explains the coexistence of sanctity and sin within the pilgrim Church, cautioning against hasty puritanical fanaticism.",
                         "A Igreja é santa e ao mesmo tempo acolhe os pecadores, chamando todos à conversão antes do Juízo Final."
                     ),
@@ -415,7 +415,7 @@ object ScriptureStudyData {
                         "Offer a decade of the Rosary for the renewal and holiness of the clergy and Catholic faithful.",
                         "Reze hoje pela santificação dos padres e pela pureza da Santa Igreja."
                     ),
-                    catechismRefs = listOf("CIC 827", "Lumen Gentium 8")
+                    catechismRefs = listOf("CEC 827", "Lumen Gentium 8")
                 ),
                 ScriptureLesson(
                     id = "par_5_pearl",
@@ -453,7 +453,7 @@ object ScriptureStudyData {
                         "Renounce one unnecessary material indulgence today as a token of devotion to Christ your Treasure.",
                         "Abra mão de um apego material hoje em sinal de amor exclusivo a Cristo."
                     ),
-                    catechismRefs = listOf("CIC 546", "Gaudium et Spes 22")
+                    catechismRefs = listOf("CEC 546", "Gaudium et Spes 22")
                 ),
                 ScriptureLesson(
                     id = "par_6_pharisee_tax_collector",
@@ -467,7 +467,7 @@ object ScriptureStudyData {
                         "“O publicano, porém, estando em pé, de longe, nem ainda queria levantar os olhos ao céu, mas batia no peito, dizendo: 'Ó Deus, tem misericórdia de mim, pecador!'”"
                     ),
                     vaticanContext = LocalizedText(
-                        "El Catecismo (CIC §2559) abre el tratado sobre la oración con la máxima de Santa Teresa de Jesús: 'La humildad es la base de la oración'. Si oramos con autosuficiencia, Dios no puede entrar.",
+                        "El Catecismo (CEC §2559) abre el tratado sobre la oración con la máxima de Santa Teresa de Jesús: 'La humildad es la base de la oración'. Si oramos con autosuficiencia, Dios no puede entrar.",
                         "The Catechism introduces prayer with this scripture (CCC 2559): 'Humility is the foundation of prayer.' We receive grace only with open, contrite hands.",
                         "O Catecismo (CIC 2559) ensina que a humildade é o fundamento da oração. Quem se justifica a si mesmo impede a ação da graça."
                     ),
@@ -491,7 +491,7 @@ object ScriptureStudyData {
                         "Pray the Jesus Prayer ten times in reverent, contrite adoration today.",
                         "Reze a oração do publicano dez vezes com profunda devoção ao longo do dia."
                     ),
-                    catechismRefs = listOf("CIC 2559", "CIC 2613")
+                    catechismRefs = listOf("CEC 2559", "CEC 2613")
                 )
             )
         ),
@@ -521,7 +521,7 @@ object ScriptureStudyData {
                         "“Justificados, pois, pela fé, temos paz com Deus, por nosso Senhor Jesus Cristo... e a esperança não nos decepciona, porque o amor de Deus foi derramado em nossos corações pelo Espírito Santo.”"
                     ),
                     vaticanContext = LocalizedText(
-                        "La Declaración Conjunta sobre la Doctrina de la Justificación del Vaticano y el Catecismo (CIC §1987-2005) enseñan que la justificación es la gracia gratuita de Dios que no sólo perdona los pecados, sino que renueva interiormente al creyente haciéndole partícipe de la naturaleza divina.",
+                        "La Declaración Conjunta sobre la Doctrina de la Justificación del Vaticano y el Catecismo (CEC §1987-2005) enseñan que la justificación es la gracia gratuita de Dios que no sólo perdona los pecados, sino que renueva interiormente al creyente haciéndole partícipe de la naturaleza divina.",
                         "Vatican teaching on justification emphasizes that divine grace gratuitously forgives sin and interiorly sanctifies the soul through infused theological virtues.",
                         "A justificação é dom gratuito de Deus que nos liberta do pecado e nos transforma em templos vivos da Santíssima Trindade (CIC 1987)."
                     ),
@@ -545,7 +545,7 @@ object ScriptureStudyData {
                         "Memorize and repeat Romans 8:31 today: 'If God is for us, who can be against us?'",
                         "Memorize e proclame hoje com fé: 'Se Deus é por nós, quem será contra nós?'"
                     ),
-                    catechismRefs = listOf("CIC 1987-2005", "Dei Verbum 5")
+                    catechismRefs = listOf("CEC 1987-2005", "Dei Verbum 5")
                 ),
                 ScriptureLesson(
                     id = "apo_2_charity",
@@ -559,7 +559,7 @@ object ScriptureStudyData {
                         "“Ainda que eu fale as línguas dos homens e dos anjos, se não tiver amor, serei como o bronze que soa... O amor é paciente, é benigno; não é invejoso, não se ensoberbece... O amor jamais acaba.”"
                     ),
                     vaticanContext = LocalizedText(
-                        "Benedicto XVI (Deus Caritas Est) enseña que el ágape es el amor sacrificial de Dios derramado en la Cruz. Sin la virtud teologal de la caridad, los carismas más extraordinarios quedan vacíos y estériles (CIC §1822).",
+                        "Benedicto XVI (Deus Caritas Est) enseña que el ágape es el amor sacrificial de Dios derramado en la Cruz. Sin la virtud teologal de la caridad, los carismas más extraordinarios quedan vacíos y estériles (CEC §1822).",
                         "Pope Benedict XVI demonstrated in Deus Caritas Est that agape is the supreme revelation of God's essence; without charity, external works are spiritually barren.",
                         "Bento XVI recorda que Deus é Amor e que a caridade fraterna é a forma e a alma de todas as virtudes cristãs."
                     ),
@@ -583,7 +583,7 @@ object ScriptureStudyData {
                         "Respond to any irritation or slight today with deliberate, quiet kindness and prayer.",
                         "Responda com mansidão e silêncio diante de qualquer contrariedade hoje."
                     ),
-                    catechismRefs = listOf("CIC 1822-1829", "Deus Caritas Est")
+                    catechismRefs = listOf("CEC 1822-1829", "Deus Caritas Est")
                 ),
                 ScriptureLesson(
                     id = "apo_3_spiritual_armor",
@@ -621,7 +621,7 @@ object ScriptureStudyData {
                         "Recite the Saint Michael prayer with reverent fervor at the start of your day.",
                         "Reze a oração a São Miguel Arcanjo pedindo proteção para sua família hoje."
                     ),
-                    catechismRefs = listOf("CIC 2850-2854", "Gaudete et Exsultate 158-165")
+                    catechismRefs = listOf("CEC 2850-2854", "Gaudete et Exsultate 158-165")
                 )
             )
         )

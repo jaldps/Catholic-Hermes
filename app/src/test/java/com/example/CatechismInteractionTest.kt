@@ -123,6 +123,7 @@ class CatechismInteractionTest {
         compose.onNodeWithText("Text: Libreria Editrice Vaticana\u00A0· vatican.va", useUnmergedTree = true).assertExists()
         click("catechism_viewer_retry")
         viewer(1324)
+        tag("catechism_viewer_retry_status").assertExists()
     }
 
     @Test fun previousAndNextFollowSourcePagesAndContinueSavesNumber() {

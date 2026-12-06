@@ -54,11 +54,16 @@ class BackupUiTest {
             CompositionLocalProvider(LocalInspectionMode provides true) {MainApp(repo,database.dao(),tts,store,prefs)}
         }}
         compose.onNodeWithTag("nav_more").performClick()
-        compose.revealAboveDock("backup_entry").assertIsDisplayed().assertHasClickAction()
-        compose.mainClock.advanceTimeByFrame()
-        compose.waitForIdle()
-        compose.onNodeWithTag("backup_entry").performClick()
+        val entry = hasTestTag("backup_entry")
+        compose.onNodeWithTag("more_screen").performScrollToNode(entry)
+        compose.onNode((entry or hasAnyAncestor(entry)) and hasClickAction())
+            .performScrollTo().assertIsDisplayed()
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         compose.onNodeWithTag("backup_export_button").assertIsDisplayed().assertIsEnabled()
+        compose.runOnIdle {
+            val window = checkNotNull(org.robolectric.shadows.ShadowDialog.getLatestDialog()?.window)
+            assertTrue(window.attributes.flags and android.view.WindowManager.LayoutParams.FLAG_SECURE != 0)
+        }
         compose.onNodeWithTag("backup_import_button").assertIsDisplayed().assertIsEnabled()
         compose.onNodeWithTag("backup_export_button").performClick()
         compose.onNodeWithTag("backup_password_field").performScrollTo().assertIsDisplayed()
