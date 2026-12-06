@@ -13,6 +13,8 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ## Mensaje actual · 7-dic: remates 2 integrados; santos del mundo ya hechos
 
+> **Regla 11 nueva (7-dic):** desde ahora tú ejecutas los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies. Pon los resultados y la lámina `_contact.png` en el REPORT. El coordinador ya no repite esas pruebas; las detalla el [README](README.md#protocolo).
+
 **`ext/fix-remates-codex-2` (`5cb0b9dc`) está integrada en `CatholicGPT` (`5d1779a7`).** La crítica dio «aprobado con cambios»; el coordinador ya corrigió:
 - fuentes ES de la Salve y del Regina Caeli (Compendio, Liturgia de las Horas, Enchiridion) y «indulgencia parcial»;
 - fuente del Credo PT y la coma de «Pai todo-poderoso Criador»;
