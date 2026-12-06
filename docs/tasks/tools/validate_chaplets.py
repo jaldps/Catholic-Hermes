@@ -270,6 +270,8 @@ def check(path, prayer_ids, seen_ids, seen_sources, images=False, credits=None):
                 errors.append(f"{where}.{key}: null or {{text: {{es,en,pt}}, source: str}}")
             else:
                 lt(v["text"], f"{where}.{key}.text")
+                if "label" in v:
+                    lt(v["label"], f"{where}.{key}.label")
     sources = d.get("sources")
     if not isinstance(sources, list) or not sources:
         errors.append(f"{where}.sources: at least one")

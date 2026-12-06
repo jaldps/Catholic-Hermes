@@ -347,7 +347,7 @@ internal fun ChapletInfoSheet(
                 Text(lang.pick("Cuándo: ", "When: ", "Quando: ") + it, style = styles.subhead, color = p.textPrimary)
             }
             chaplet.historicalNote?.let { n ->
-                Text(lang.pick("Nota histórica", "Historical note", "Nota histórica"), style = styles.footnote.copy(fontWeight = FontWeight.Medium), color = p.textSecondary)
+                Text(n.label?.get(lang) ?: lang.pick("Nota histórica", "Historical note", "Nota histórica"), style = styles.footnote.copy(fontWeight = FontWeight.Medium), color = p.textSecondary)
                 Text(n.text.get(lang), style = styles.subhead, color = p.textPrimary)
                 if (n.source.isNotBlank()) Text(n.source, style = styles.caption, color = p.textSecondary)
             }
