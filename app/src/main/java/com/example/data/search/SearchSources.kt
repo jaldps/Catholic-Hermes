@@ -151,6 +151,7 @@ object SearchSources {
         val q = SearchText.fold(query.trim()).replace(Regex("\\s+"), " ")
         if (q.isEmpty()) return null
         cccQuery.matchEntire(q)?.let { m ->
+            if (language == AppLanguage.ES && m.groupValues[1] == "cic") return null
             val n = m.groupValues[2].toIntOrNull()
             // A bare number is only a paragraph when it could be one; a labelled one must be valid too.
             if (n != null && n in 1..CatechismStructure.TOTAL_PARAGRAPHS) {

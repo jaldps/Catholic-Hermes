@@ -197,7 +197,7 @@ fun SaintsScreenLandscape(
                     }
                 } else {
                     visible.groupBy { it.month }.forEach { (m, entries) ->
-                        item(key = "month_$m") {
+                        if (month == 0) item(key = "month_$m") {
                             AppSectionHeader(title = saintMonthName(m, currentLanguage), modifier = Modifier.testTag("saints_month_header_$m"))
                         }
                         item(key = "group_$m") {
@@ -536,7 +536,7 @@ private fun SaintsList(
         } else {
             val byMonth = visible.groupBy { it.month }
             byMonth.forEach { (m, entries) ->
-                item(key = "month_$m") {
+                if (month == 0) item(key = "month_$m") {
                     AppSectionHeader(title = saintMonthName(m, language), modifier = Modifier.testTag("saints_month_header_$m"))
                 }
                 item(key = "group_$m") {

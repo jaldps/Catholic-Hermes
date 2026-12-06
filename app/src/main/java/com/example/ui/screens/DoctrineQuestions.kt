@@ -890,9 +890,9 @@ internal fun foundationLevelExplanation(level: Char, language: AppLanguage): Str
         "Cita apenas referências bíblicas; sinal automático, pode não capturar latim ou outras citações."
     )
     'B' -> language.tr(
-        "Cita el Catecismo (CCC); señal automática, no sustituye leer los párrafos citados.",
+        "Cita el Catecismo (CEC); señal automática, no sustituye leer los párrafos citados.",
         "Cites the Catechism (CCC); automatic signal, does not replace reading the cited paragraphs.",
-        "Cita o Catecismo (CCC); sinal automático, não substitui ler os parágrafos citados."
+        "Cita o Catecismo (CIC); sinal automático, não substitui ler os parágrafos citados."
     )
     'C' -> language.tr(
         "La aclaración menciona la Tradición; señal automática y orientativa.",
@@ -900,9 +900,9 @@ internal fun foundationLevelExplanation(level: Char, language: AppLanguage): Str
         "O esclarecimento menciona a Tradição; sinal automático e indicativo."
     )
     else -> language.tr(
-        "Sin cita bíblica o del CCC detectada; señal automática, no clasifica todo el contenido.",
+        "Sin cita bíblica o del CEC detectada; señal automática, no clasifica todo el contenido.",
         "No Bible or CCC citation detected; automatic signal, does not classify all content.",
-        "Nenhuma citação bíblica ou do CCC detetada; sinal automático, não classifica todo o conteúdo."
+        "Nenhuma citação bíblica ou do CIC detectada; sinal automático, não classifica todo o conteúdo."
     )
 }
 

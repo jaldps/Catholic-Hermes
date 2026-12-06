@@ -86,7 +86,7 @@ fun ConfessionScreen(
         section = next
         listState.requestScrollToItem(0)
     }
-    val emptyList = !loading && data != null && profile != null && section == 1 && selected.isEmpty()
+    val emptyList = !loading && data != null && profile != null && section == 1 && selected.isEmpty() && draft.notes.isBlank()
 
     Column(Modifier.fillMaxSize().padding(bottom = appDockInset()).imePadding()) {
     LazyColumn(

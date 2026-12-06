@@ -539,7 +539,7 @@
       "pt": "Liturgia das Horas, Completas (antífona pascal)."
     },
     "approval": {
-      "es": "Concesión parcial del Enchiridion 1999, concesión 17 §2, 2° (Regina caeli en tiempo pascual).",
+      "es": "Indulgencia parcial del Enchiridion 1999, concesión 17 §2, 2° (Regina caeli en tiempo pascual).",
       "en": "Partial indulgence, Enchiridion 1999, grant 17 §2, 2° (Regina caeli in Easter time).",
       "pt": "Indulgência parcial do Enchiridion 1999, concessão 17 §2, 2° (Regina caeli no tempo pascal)."
     },
@@ -563,12 +563,12 @@
       "pt": "Pode ser rezada ao final do Terço, na oração da noite ou como súplica pessoal. Reze a antífona completa até «ó doce sempre Virgem Maria». Quem reza em grupo pode recitá-la em uma só voz. É uma das antífonas marianas das Completas fora do Tempo Pascal."
     },
     "source": {
-      "es": "Compendio del Catecismo, apéndice A.",
+      "es": "Compendio del Catecismo, apéndice A. Liturgia de las Horas, Completas (antífona mariana). Enchiridion 1999, concesión 17 §2, 3°.",
       "en": "Liturgy of the Hours, Compline (Marian antiphon); Catholic Encyclopedia (Salve Regina); Enchiridion 1999, grant 17 §2, 3°.",
       "pt": "Liturgia das Horas, Completas (antífona mariana); Enciclopédia Católica (Salve Regina); Enchiridion 1999, concessão 17 §2, 3°."
     },
     "approval": {
-      "es": "Antífona mariana en la Liturgia de las Horas (Completas); concesión parcial del Enchiridion 1999, concesión 17 §2, 3°.",
+      "es": "Antífona mariana en la Liturgia de las Horas (Completas); indulgencia parcial del Enchiridion 1999, concesión 17 §2, 3°.",
       "en": "Marian antiphon in the Liturgy of the Hours (Compline); partial indulgence, Enchiridion 1999, grant 17 §2, 3°.",
       "pt": "Antífona mariana na Liturgia das Horas (Completas); indulgência parcial do Enchiridion 1999, concessão 17 §2, 3°."
     },
@@ -854,8 +854,8 @@
     },
     "source": {
       "es": "Compendio del Catecismo, Símbolo niceno-constantinopolitano.",
-      "en": "Councils of Nicaea (325) and Constantinople (381); Roman Missal.",
-      "pt": "Compêndio do Catecismo, Símbolo Niceno-Constantinopolitano (formulação devocional em português brasileiro)."
+      "en": "Latin Nicene-Constantinopolitan Creed, reproduced in the Compendium of the Catechism (The Profession of the Christian Faith).",
+      "pt": "Compêndio do Catecismo, Símbolo Niceno-Constantinopolitano (ortografia brasileira)."
     },
     "approval": {
       "es": "Profesión de fe recitada en la Misa dominical y en las solemnidades.",
@@ -865,7 +865,7 @@
     "promise": null,
     "textNote": {
       "es": "Texto conciliar de dominio público.",
-      "en": "Independent devotional translation of the traditional Latin Symbol, included for personal prayer. The English Roman Missal wording is available from the USCCB.",
+      "en": "Independent English translation of the Latin Creed for personal prayer. For Mass, follow the approved liturgical text used by your parish.",
       "pt": "Texto conciliar de domínio público."
     }
   },

@@ -34,7 +34,6 @@ import kotlinx.coroutines.flow.collect
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -197,8 +196,8 @@ fun AppTextButton(
         onClick = onClick,
         enabled = enabled,
         colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = ink),
-        modifier = modifier.semantics {
-            if (externalDestinationDescription != null) stateDescription = externalDestinationDescription
+        modifier = if (externalDestinationDescription == null) modifier else modifier.semantics {
+            contentDescription = "$label. $externalDestinationDescription"
         }
     ) {
         androidx.compose.material3.Text(label)

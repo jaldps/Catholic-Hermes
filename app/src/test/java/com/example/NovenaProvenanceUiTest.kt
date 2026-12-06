@@ -98,7 +98,7 @@ class NovenaProvenanceUiTest {
         (1..9).forEach { day -> compose.onNodeWithTag("mercy_intention_$day").assertExists() }
         val decree = hasTestTag("mercy_indulgence_decree")
         compose.onNode((decree or hasAnyAncestor(decree)) and hasClickAction(), useUnmergedTree = true)
-            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Se abre en el navegador"))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.ContentDescription, listOf("Leer el decreto (2002). Se abre en el navegador")))
         compose.runOnIdle {
             val view = checkNotNull(ShadowDialog.getLatestDialog()?.window).decorView
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)

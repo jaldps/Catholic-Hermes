@@ -197,7 +197,7 @@ class SearchUiTest {
         waitFor("bible_screen")
         back()
         waitFor("search_field")
-        type("CIC 512")
+        type("CEC 512")
         waitFor("search_result_reference_ccc_512")
         compose.onNodeWithTag("search_result_reference_ccc_512").performClick()
         waitFor("catechism_viewer_offline")
