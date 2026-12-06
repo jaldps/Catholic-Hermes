@@ -49,8 +49,8 @@ internal class DevotionSpec(
             "mercy_step_counter", "prev_mercy_step_button", "next_mercy_step_button", "toggle_mercy_audio_button",
             hasMysteries = false, ringMap = false,
             notificationName = { it.pick("Coronilla de la Divina Misericordia", "Chaplet of Divine Mercy", "Terço da Divina Misericórdia") },
-            optionsTitle = { it.pick("Coronilla", "Chaplet", "Coroinha") },
-            partsLabel = { it.pick("Pasos de la coronilla", "Steps of the chaplet", "Passos da coroinha") }
+            optionsTitle = { it.pick("Coronilla", "Chaplet", "Terço") },
+            partsLabel = { it.pick("Pasos de la coronilla", "Steps of the chaplet", "Passos do terço") }
         )
 
         /** Any chaplet of the catalogue; [chaplet] gives the notification and sheet their name. */
@@ -60,8 +60,8 @@ internal class DevotionSpec(
             hasMysteries = false, ringMap = ring,
             notificationName = { chaplet.title.get(it) },
             optionsTitle = { chaplet.title.get(it) },
-            partsLabel = { if (chaplet.hasBeads) it.pick("Partes de la coronilla", "Parts of the chaplet", "Partes da coroinha")
-                else it.pick("Pasos de la coronilla", "Steps of the chaplet", "Passos da coroinha") }
+            partsLabel = { if (chaplet.hasBeads) it.pick("Partes de la coronilla", "Parts of the chaplet", "Partes do terço")
+                else it.pick("Pasos de la coronilla", "Steps of the chaplet", "Passos do terço") }
         )
     }
 }

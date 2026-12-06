@@ -61,6 +61,19 @@ class ConfessionInteractionTest {
             compose.onNodeWithTag("confession_section_c1").performClick()
         compose.onNodeWithTag("confession_question_$id").performScrollTo().performClick()
     }
+    private fun openConfessionFromMyPath() {
+        compose.onNodeWithTag("nav_my_path").performClick()
+        compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_confession_entry"))
+        compose.onNodeWithTag("my_path_confession_entry").performClick()
+    }
+
+    private fun assertSecureWindow(expected: Boolean) {
+        compose.runOnIdle {
+            val flags = compose.activity.window.attributes.flags
+            assertEquals(expected, flags and android.view.WindowManager.LayoutParams.FLAG_SECURE != 0)
+        }
+    }
+
     @Test fun navigationProfilePrivateListNotesAndEraseNeverPersistTheDraft() {
         val store=UserPreferencesStore(app)
         runBlocking { store.setLanguage(AppLanguage.ES) }
@@ -71,10 +84,12 @@ class ConfessionInteractionTest {
         compose.setContent {SanctaFidesTheme(reduceMotion=true) {CompositionLocalProvider(LocalInspectionMode provides true) {
             MainApp(repository,database.dao(),narrator,store,prefs)
         }}}
-        compose.onNodeWithTag("nav_more").performClick()
-        compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_confession"))
-        compose.onNodeWithTag("nav_confession").performClick()
+        openConfessionFromMyPath()
         waitForContent()
+        assertSecureWindow(true)
+        tab("Mi lista")
+        compose.onNodeWithTag("confession_finish_erase").assertDoesNotExist()
+        tab("Prepararme")
         compose.onNodeWithTag("confession_profile_button").performScrollTo().performClick()
         compose.onNodeWithTag("confession_profile_married").performClick()
         compose.waitUntil(10_000) {runBlocking {store.preferences.first().confessionProfileId=="married"}}
@@ -95,15 +110,18 @@ class ConfessionInteractionTest {
         assertEquals(beforePreferences,runBlocking {store.backupDataStore.data.first().asMap()})
         assertEquals(before,runBlocking {backup.snapshot()}.copy(createdAt=0)) // Reads every personal Room table and all exported preference stores.
         compose.onNodeWithTag("confession_finish_erase").performClick()
+        compose.onNodeWithTag("confession_erase_dialog").assertIsDisplayed()
+        compose.onNodeWithTag("confession_erase_dialog_confirm").performClick()
+        compose.onNodeWithTag("confession_finish_erase").assertDoesNotExist()
         compose.onNodeWithTag("confession_empty_list").performScrollTo().assertExists()
         compose.onNodeWithTag("confession_notes").assertTextEquals("")
         // Mark again, then leave via the dock and return. SaveableStateHolder must not restore private data.
         tab("Prepararme");mark("married:c1:0");tab("Mi lista")
         compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_notes"))
         compose.onNodeWithTag("confession_notes").performScrollTo().performTextInput(secret)
-        compose.onNodeWithTag("nav_more").performClick()
-        compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_confession"))
-        compose.onNodeWithTag("nav_confession").performClick()
+        compose.onNodeWithTag("nav_home").performClick()
+        assertSecureWindow(false)
+        openConfessionFromMyPath()
         tab("Mi lista")
         compose.waitUntil(10_000) {compose.onAllNodesWithTag("confession_empty_list").fetchSemanticsNodes().isNotEmpty()}
         compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_notes"))

@@ -280,7 +280,12 @@ fun RemindersScreen(
     val summary = when {
         readFailure -> lang.pick3("Recordatorios no disponibles", "Reminders unavailable", "Lembretes indisponíveis")
         enabledCount == null -> null
-        enabledCount == 0 -> lang.pick3("Ningún recordatorio activo", "No reminders on", "Nenhum lembrete ativo")
+        enabledCount == 0 -> lang.pick3("Ningún recordatorio programado", "No reminders scheduled", "Nenhum lembrete agendado")
+        !notificationGranted -> lang.pick3(
+            if (enabledCount == 1) "1 programado · activa las notificaciones" else "$enabledCount programados · activa las notificaciones",
+            if (enabledCount == 1) "1 scheduled · turn on notifications" else "$enabledCount scheduled · turn on notifications",
+            if (enabledCount == 1) "1 agendado · ative as notificações" else "$enabledCount agendados · ative as notificações"
+        )
         else -> {
             val active = lang.pick3(
                 if (enabledCount == 1) "1 activo" else "$enabledCount activos",

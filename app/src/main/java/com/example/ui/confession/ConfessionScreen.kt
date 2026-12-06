@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
 import com.example.data.prefs.UserPreferencesStore
 import com.example.data.repository.*
+import com.example.ui.components.SecureWindow
 import com.example.ui.design.appDockInset
 import com.example.ui.design.*
 import com.example.ui.theme.LocalAppDesign
@@ -47,6 +48,7 @@ fun ConfessionScreen(
     profileSaveFailed: Boolean = false
 ) {
     AppEdgeToEdge()
+    SecureWindow(enabled = active)
     fun tr(es: String, en: String, pt: String) = when (language) { AppLanguage.ES -> es; AppLanguage.EN -> en; AppLanguage.PT -> pt }
     val catalog = remember { ConfessionCatalog.default }
     var retry by remember { mutableIntStateOf(0) }
@@ -74,6 +76,7 @@ fun ConfessionScreen(
     val profile = data?.profiles?.firstOrNull { it.id == profileId } ?: data?.profiles?.firstOrNull()
     val questions = remember(data) { data?.questions.orEmpty() }
     val selected = questions.filter { it.id in draft.selected }
+    val canErase = draft.selected.isNotEmpty() || draft.notes.isNotBlank()
     val gutter = Modifier.padding(horizontal = design.spacing.gutter)
     val focus = LocalFocusManager.current
     fun basis(text: String) = if (language == AppLanguage.EN) text.replaceFirst("CIC", "CCC") else text
@@ -133,9 +136,10 @@ fun ConfessionScreen(
     ) {
         item("header") { AppHeroHeader("heroes/lumen/spiritual.jpg", tr("Confesión", "Confession", "Confissão"),
             eyebrow = tr("Un encuentro con la misericordia", "An encounter with mercy", "Um encontro com a misericórdia")) }
-        item("tabs") { AppSegmentedTabs(
-            listOf(tr("Prepararme", "Prepare", "Preparar-me"), tr("Mi lista", "My list", "Minha lista"), tr("Sacramento", "Sacrament", "Sacramento")),
-            section, { section = it }, Modifier.testTag("confession_tabs")) }
+        item("tabs") {
+            val labels = listOf(tr("Prepararme", "Prepare", "Preparar-me"), tr("Mi lista", "My list", "Minha lista"), tr("Sacramento", "Sacrament", "Sacramento"))
+            AppSegmentedTabs(labels, section, { section = it }, Modifier.testTag("confession_tabs"), compactOptions = labels)
+        }
         if (!privacyAcknowledged) item("privacy") {
             AppCard(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).testTag("confession_privacy_notice")) {
                 Text(tr("Una lista temporal", "A temporary list", "Uma lista temporária"),
@@ -220,7 +224,7 @@ fun ConfessionScreen(
             }
         }
     }
-    if (section == 1 && data != null) {
+    if (section == 1 && data != null && canErase) {
         AppSecondaryButton(
             label = tr("Terminar y borrar", "Finish and erase", "Terminar e apagar"),
             onClick = { confirmErase = true },
@@ -234,7 +238,8 @@ fun ConfessionScreen(
             dismissLabel = tr("Cancelar", "Cancel", "Cancelar"),
             onConfirm = { confirmErase = false; focus.clearFocus(); draft.clear() },
             onDismiss = { confirmErase = false },
-            destructive = true
+            destructive = true,
+            tag = "confession_erase_dialog"
         )
     }
     }
