@@ -34,8 +34,9 @@ private val popeNames = mapOf(
     "Benedict XIII" to Triple("Benedicto XIII", "Benedict XIII", "Bento XIII")
 )
 
+/** Joined with no-break spaces so «Pablo VI» never splits across lines. */
 internal fun popeName(pope: String, language: AppLanguage): String =
-    popeNames[pope.trim()]?.let { pick(language, it.first, it.second, it.third) } ?: pope.trim()
+    (popeNames[pope.trim()]?.let { pick(language, it.first, it.second, it.third) } ?: pope.trim()).replace(' ', '\u00A0')
 
 /** «Canonización: papa León XIV, 2025» — the same wording for one saint or a group of martyrs. */
 internal fun canonizationLine(c: WorldCanonization, language: AppLanguage): String =

@@ -70,3 +70,10 @@ Rama `integ/world-saints`, desde `origin/CatholicGPT` (`47364223`). Encargo: [SA
   - L8: `SearchSources` repite el formato de fecha.
   - L10: solo en parte.
 - Pruebas añadidas: `sourceLabels`, `alsoOn` (Narcisa una vez el 8 y una vez el 9 de diciembre) y la vuelta al mes. `SaintsWorldCatalogTest` 5 y `SaintsWorldUiTest` 6, en verde.
+
+## Confirmación del crítico (ronda 2)
+- Pidió un cambio: al 130 % el enlace de canonización perdía el icono. `AppTextButton` ahora da `weight(1f, fill = false)` al texto (`AppComponents.kt`), así que el icono se mantiene aunque el texto ocupe dos líneas. Los nombres de los papas van con espacio duro («Pablo VI»). Comprobado en `saints_*_es_scale_130_*_world_detail`.
+- Con eso queda **APROBADO**.
+- Seguimientos menores:
+  - El 9 de diciembre la ficha de Narcisa dice «8 de diciembre»; el texto de celebración explica las dos fechas.
+  - En Kateri, «(también fecha del Dicasterio)» no dice a qué fecha se refiere.

@@ -100,7 +100,7 @@ class SaintsWorldUiTest {
         compose.onNodeWithTag("saint_row_w_pedro_calungsod").performClick()
         compose.onNodeWithTag("saint_detail").assertIsDisplayed()
         compose.onNodeWithTag("saint_observance").assertTextContains("no es memoria universal", substring = true)
-        compose.onNodeWithTag("saint_canonized").assertTextEquals("Canonización: papa Benedicto XVI, 2012")
+        compose.onNodeWithTag("saint_canonized").assertTextEquals("Canonización: papa Benedicto\u00A0XVI, 2012")
         compose.onNodeWithTag("saint_canonized").assertHasClickAction()
         // No borrowed portrait: a world saint has no content image yet.
         compose.onNodeWithTag("saint_content_image_card").assertDoesNotExist()

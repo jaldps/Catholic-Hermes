@@ -101,9 +101,9 @@ class SaintsWorldCatalogTest {
 
     @Test fun canonizationAndSubtitleReadInEachLanguage() {
         val w = worldFixtureCatalog().world.first { it.key == "w_jose_gregorio_hernandez" }
-        assertEquals("Canonización: papa León XIV, 2025", canonizationLine(w.canonized!!, AppLanguage.ES))
-        assertEquals("Canonization: Pope Leo XIV, 2025", canonizationLine(w.canonized!!, AppLanguage.EN))
-        assertEquals("Canonização: papa Leão XIV, 2025", canonizationLine(w.canonized!!, AppLanguage.PT))
+        assertEquals("Canonización: papa León\u00A0XIV, 2025", canonizationLine(w.canonized!!, AppLanguage.ES))
+        assertEquals("Canonization: Pope Leo\u00A0XIV, 2025", canonizationLine(w.canonized!!, AppLanguage.EN))
+        assertEquals("Canonização: papa Leão\u00A0XIV, 2025", canonizationLine(w.canonized!!, AppLanguage.PT))
         assertEquals("Venezuela · 26\u00A0de\u00A0octubre", worldSaintSubtitle(w, AppLanguage.ES))
         assertEquals("Venezuela · October\u00A026", worldSaintSubtitle(w, AppLanguage.EN))
     }
