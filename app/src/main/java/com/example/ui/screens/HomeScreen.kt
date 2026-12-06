@@ -439,7 +439,7 @@ fun HomeScreen(
 
         item(key = "today_more_toggle") {
             AppListGroup {
-                AppListRow(strings("Más para hoy", "More for today", "Mais para hoje"), subtitle = strings("Santo, otras lecturas y oraciones", "Saint, more Scripture and prayers", "Santo, mais leituras e orações"), onClick = { showMoreToday = !showMoreToday }, modifier = Modifier.testTag("today_more_toggle").semantics { stateDescription = if (showMoreToday) strings("Expandido", "Expanded", "Expandido") else strings("Contraído", "Collapsed", "Recolhido") })
+                AppListRow(strings("Más para hoy", "More for today", "Mais para hoje"), subtitle = if (alsoToday.isEmpty()) strings("Santo, otras lecturas y oraciones", "Saint, more Scripture and prayers", "Santo, mais leituras e orações") else strings("Santos, otras lecturas y oraciones", "Saints, more Scripture and prayers", "Santos, mais leituras e orações"), onClick = { showMoreToday = !showMoreToday }, modifier = Modifier.testTag("today_more_toggle").semantics { stateDescription = if (showMoreToday) strings("Expandido", "Expanded", "Expandido") else strings("Contraído", "Collapsed", "Recolhido") })
             }
         }
         if (showMoreToday) {
@@ -574,12 +574,13 @@ fun HomeScreen(
 
         // «También hoy»: saints of the world on this date. Nothing at all when there are none.
         if (alsoToday.isNotEmpty()) item(key = "home_also_today") {
-            Column(Modifier.fillMaxWidth().padding(top = 14.dp).testTag("home_also_today")) {
+            Column(Modifier.fillMaxWidth().padding(top = ClusterGap).testTag("home_also_today")) {
                 Text(
                     strings("También hoy", "Also today", "Também hoje"),
                     style = styles.eyebrow,
                     color = palette.textSecondary,
-                    modifier = Modifier.padding(horizontal = gutter + 4.dp).padding(bottom = 6.dp).semantics { heading() }
+                    // Aligned with the row titles below it.
+                    modifier = Modifier.padding(horizontal = gutter + 16.dp).padding(bottom = 6.dp).semantics { heading() }
                 )
                 AppListGroup {
                     alsoToday.forEach { w ->

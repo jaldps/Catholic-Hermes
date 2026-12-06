@@ -167,6 +167,7 @@ class FullAppScreenshotTest {
         var currentDestination by mutableStateOf(destinations.first())
         // -Pshots.date=2026-12-08 renders Home and the calendar on that day (e.g. a day with «También hoy»).
         val shotDate = System.getProperty("shots.date")?.takeIf { it.isNotBlank() }?.let { java.time.LocalDate.parse(it) }
+        com.example.ui.screens.saintsStartMonthForTests = shotDate?.monthValue
         val repository = (if (shotDate == null) CatholicDataRepository(context)
             else CatholicDataRepository(context, dateProvider = { com.example.data.liturgy.CalendarDate(shotDate.year, shotDate.monthValue, shotDate.dayOfMonth) }))
             .apply { setLanguage(language) }

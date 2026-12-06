@@ -96,7 +96,7 @@ class SaintsWorldUiTest {
         compose.onNodeWithTag("saints_region_header_asia").assertDoesNotExist()
         compose.onNodeWithTag("saint_row_w_jose_gregorio_hernandez").assertDoesNotExist()
         compose.onNodeWithTag("saints_screen").performScrollToNode(hasTestTag("saint_row_w_pedro_calungsod"))
-        compose.onNode(hasText("Filipinas y Guam · 2 de abril", substring = true)).assertExists()
+        compose.onNode(hasText("Filipinas y Guam · 2\u00A0de\u00A0abril", substring = true)).assertExists()
         compose.onNodeWithTag("saint_row_w_pedro_calungsod").performClick()
         compose.onNodeWithTag("saint_detail").assertIsDisplayed()
         compose.onNodeWithTag("saint_observance").assertTextContains("no es memoria universal", substring = true)
@@ -147,6 +147,16 @@ class SaintsWorldUiTest {
         compose.onNodeWithTag("nav_back").performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("home_screen").assertIsDisplayed()
+    }
+
+    @Test fun theListOpensOnTheCurrentMonthWithoutRepeatingIt() {
+        start()
+        com.example.ui.screens.saintsStartMonthForTests = 2
+        openSaints()
+        compose.onNodeWithTag("saints_month_picker").assertTextContains("Febrero", substring = true)
+        compose.onNodeWithTag("saints_month_header_2").assertDoesNotExist()
+        compose.onNodeWithTag("saints_screen").performScrollToNode(hasTestTag("saint_row_agatha_of_sicily_virgin"))
+        compose.onNodeWithTag("saint_row_francis_de_sales_bishop").assertDoesNotExist()
     }
 
     @Test fun homeShowsNothingWhenNoWorldSaintIsKeptToday() {

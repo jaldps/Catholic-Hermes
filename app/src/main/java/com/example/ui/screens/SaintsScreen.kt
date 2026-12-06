@@ -65,6 +65,9 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.foundation.layout.offset
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import com.example.ui.design.AppTextButton
 import com.example.data.repository.SaintsCatalog
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppTwoPane
@@ -100,9 +103,9 @@ internal fun saintMonthName(month: Int, language: AppLanguage): String {
 }
 
 internal fun saintDateLabel(month: Int, day: Int, language: AppLanguage): String = when (language) {
-    AppLanguage.ES -> "$day de ${monthsEs[month - 1]}"
-    AppLanguage.EN -> "${monthsEn[month - 1]} $day"
-    AppLanguage.PT -> "$day de ${monthsPt[month - 1]}"
+    AppLanguage.ES -> "$day\u00A0de\u00A0${monthsEs[month - 1]}"
+    AppLanguage.EN -> "${monthsEn[month - 1]}\u00A0$day"
+    AppLanguage.PT -> "$day\u00A0de\u00A0${monthsPt[month - 1]}"
 }
 
 private fun fold(s: String): String =
@@ -131,7 +134,7 @@ private fun saintPage(key: String?, all: List<GeneralCelebration>, profiles: Map
     return world.firstOrNull { it.key == key }?.let { w -> SaintPage(w.key, w.name, { l -> worldSaintSubtitle(w, l) }, w.profile, w) }
 }
 
-/** Search, month, scope and region of the saints list; one per layout, kept across rotation. */
+/** Search, month, scope and region of the saints list; saved per layout (portrait and landscape keep their own). */
 @Stable
 private class SaintsFilters(query: String, month: Int, monthBeforeSearch: Int, profilesOnly: Boolean, world: Boolean, region: String) {
     var query by mutableStateOf(query)
@@ -249,6 +252,38 @@ private fun SaintsMonthChips(filters: SaintsFilters, hasProfiles: Boolean, langu
     }
 }
 
+/** What the list shows for the current filters: General Roman Calendar rows and world rows. */
+private class SaintsVisible(val general: List<GeneralCelebration>, val world: List<WorldSaint>, val searching: Boolean)
+
+@Composable
+private fun rememberSaintsVisible(
+    filters: SaintsFilters,
+    language: AppLanguage,
+    all: List<GeneralCelebration>,
+    profiles: Map<String, SaintProfile>,
+    world: List<WorldSaint>
+): SaintsVisible {
+    val folded = fold(filters.query.trim())
+    return remember(folded, filters.month, filters.profilesOnly, filters.world, filters.region, language, all, profiles, world) {
+        val searching = folded.isNotEmpty()
+        // A search covers the whole year and both lists; the month and profile chips are hidden meanwhile.
+        val general = when {
+            searching -> all.filter { c ->
+                fold(c.title.get(language)).contains(folded) ||
+                    profiles[c.key]?.let { fold(it.bio.get(language)).contains(folded) } == true
+            }
+            filters.world -> emptyList()
+            else -> all.filter { c -> (filters.month == 0 || c.month == filters.month) && (!filters.profilesOnly || c.key in profiles) }
+        }
+        val worldRows = when {
+            searching -> world.filter { worldMatches(it, folded, language) }
+            filters.world -> world.filter { filters.region == SaintsFilters.ALL_REGIONS || it.region.id == filters.region }
+            else -> emptyList()
+        }
+        SaintsVisible(general, worldRows, searching)
+    }
+}
+
 /**
  * The list under the header, shared by every layout: scope tabs, then the General Roman
  * Calendar by month, the saints of the world by region, or, while searching, both scopes
@@ -258,7 +293,7 @@ private fun SaintsMonthChips(filters: SaintsFilters, hasProfiles: Boolean, langu
 private fun LazyListScope.saintsListItems(
     filters: SaintsFilters,
     language: AppLanguage,
-    all: List<GeneralCelebration>,
+    visible: SaintsVisible,
     profiles: Map<String, SaintProfile>,
     world: List<WorldSaint>,
     selectedKey: String?,
@@ -268,8 +303,7 @@ private fun LazyListScope.saintsListItems(
     gutter: androidx.compose.ui.unit.Dp,
     cardGap: androidx.compose.ui.unit.Dp
 ) {
-    val folded = fold(filters.query.trim())
-    val searching = folded.isNotEmpty()
+    val searching = visible.searching
     val regions = worldRegionOrder.filter { r -> world.any { it.region == r } }
     if (world.isNotEmpty() && !searching) item(key = "scope") {
         SaintsScopeTabs(filters, language)
@@ -277,7 +311,7 @@ private fun LazyListScope.saintsListItems(
     }
     if (filters.world && !searching) {
         if (regions.size > 1) item(key = "regions") { SaintsRegionChips(filters, regions, language); Spacer(Modifier.height(6.dp)) }
-    } else if (monthChips) item(key = "months") {
+    } else if (monthChips && !searching) item(key = "months") {
         SaintsMonthChips(filters, profiles.isNotEmpty(), language)
         Spacer(Modifier.height(6.dp))
     }
@@ -305,24 +339,15 @@ private fun LazyListScope.saintsListItems(
         )
     }
     fun group(key: String, header: String?, headerTag: String, rows: List<@Composable () -> Unit>) {
-        if (header != null) item(key = "h_$key") { AppSectionHeader(title = header, modifier = Modifier.testTag(headerTag)) }
+        if (header != null && headerTag.isNotEmpty()) item(key = "h_$key") { AppSectionHeader(title = header, modifier = Modifier.testTag(headerTag)) }
         item(key = "g_$key") {
             AppListGroup { rows.forEach { it() } }
             Spacer(Modifier.height(cardGap))
         }
     }
 
-    val generalVisible = if (filters.world && !searching) emptyList() else all.filter { c ->
-        (filters.month == 0 || c.month == filters.month) &&
-            (!filters.profilesOnly || c.key in profiles) &&
-            (!searching || fold(c.title.get(language)).contains(folded) ||
-                profiles[c.key]?.let { fold(it.bio.get(language)).contains(folded) } == true)
-    }
-    val worldVisible = when {
-        searching -> world.filter { worldMatches(it, folded, language) }
-        filters.world -> world.filter { filters.region == SaintsFilters.ALL_REGIONS || it.region.id == filters.region }
-        else -> emptyList()
-    }
+    val generalVisible = visible.general
+    val worldVisible = visible.world
 
     if (generalVisible.isEmpty() && worldVisible.isEmpty()) {
         item(key = "empty") {
@@ -346,7 +371,12 @@ private fun LazyListScope.saintsListItems(
         }
     } else if (searching) {
         // Each result says which list it belongs to.
-        if (generalVisible.isNotEmpty()) group("general", tr(language, "Calendario general", "General calendar", "Calendário geral"), "saints_results_general", generalVisible.map { generalRow(it) })
+        if (generalVisible.isNotEmpty()) {
+            item(key = "h_general") {
+                AppSectionHeader(title = tr(language, "Calendario general", "General calendar", "Calendário geral"), modifier = Modifier.testTag("saints_results_general"))
+            }
+            generalVisible.groupBy { it.month }.forEach { (m, entries) -> group("search_month_$m", null, "", entries.map { generalRow(it) }) }
+        }
         if (worldVisible.isNotEmpty()) group("world", tr(language, "Santos del mundo", "Saints of the world", "Santos do mundo"), "saints_results_world", worldVisible.map { worldRow(it) })
     } else if (filters.world) {
         // One region chosen: its chip already names it, so no heading repeats it.
@@ -394,8 +424,7 @@ fun SaintsScreenLandscape(
             AppDetailHeader(
                 assetPath = "heroes/lumen/saints.jpg",
                 title = tr(language, "Santos", "Saints", "Santos"),
-                eyebrow = if (filters.world && !searching) tr(language, "Santos del mundo", "Saints of the world", "Santos do mundo")
-                    else tr(language, "Calendario Romano General", "General Roman Calendar", "Calendário Romano Geral")
+                eyebrow = if (world.isEmpty()) tr(language, "Calendario Romano General", "General Roman Calendar", "Calendário Romano Geral") else null
             )
         },
         search = {
@@ -407,10 +436,10 @@ fun SaintsScreenLandscape(
             )
         },
         // The month filter belongs to the General Roman Calendar; the world list filters by region inline.
-        onOpenFilters = if (filters.world && !searching) null else ({ filtersOpen = true }),
+        onOpenFilters = if (filters.world || searching) null else ({ filtersOpen = true }),
         filterLabel = tr(language, "Filtros", "Filters", "Filtros"),
         activeFilters = {
-            if (!filters.world || searching) {
+            if (!filters.world && !searching) {
                 if (filters.month != 0) AppChip(label = saintMonthName(filters.month, language), selected = true, onClick = { filters.month = 0 }, modifier = Modifier.testTag("saints_month_chip"))
                 if (filters.profilesOnly) AppChip(
                     label = tr(language, "Solo con ficha", "With profile only", "Só com ficha"),
@@ -422,13 +451,14 @@ fun SaintsScreenLandscape(
         },
         list = { headerItem ->
             val design = LocalAppDesign.current
+            val visible = rememberSaintsVisible(filters, language, all, profiles, world)
             LazyColumn(
                 modifier = Modifier.fillMaxSize().padding(bottom = appDockInset()).testTag("saints_screen"),
                 contentPadding = PaddingValues(bottom = 32.dp)
             ) {
                 item(key = "title") { headerItem(); Spacer(Modifier.height(6.dp)) }
                 saintsListItems(
-                    filters, language, all, profiles, world, state.selectedKey, markSelection = state.selectedKey != null,
+                    filters, language, visible, profiles, world, state.selectedKey, markSelection = state.selectedKey != null,
                     onOpen = { state.select(it) }, monthChips = false, gutter = design.spacing.gutter, cardGap = design.spacing.cardGap
                 )
             }
@@ -549,20 +579,17 @@ private fun SaintDetail(
                     if (observance.isNotBlank()) Spacer(Modifier.height(10.dp))
                     val line = canonizationLine(canonized, language)
                     val url = canonized.source
-                    val opens = tr(language, "Se abre en el navegador", "Opens in the browser", "Abre no navegador")
-                    Text(
-                        line,
-                        style = styles.footnote,
-                        color = palette.textSecondary,
-                        textDecoration = if (url != null) TextDecoration.Underline else null,
-                        modifier = Modifier.testTag("saint_canonized")
-                            .then(
-                                if (url != null) Modifier
-                                    .clickable(role = Role.Button) { runCatching { uriHandler.openUri(url) } }
-                                    .semantics { contentDescription = "$line. $opens" }
-                                else Modifier
-                            )
-                    )
+                    if (url != null) {
+                        AppTextButton(
+                            label = line,
+                            onClick = { runCatching { uriHandler.openUri(url) } },
+                            trailingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
+                            externalDestinationDescription = opensInBrowser(language),
+                            modifier = Modifier.offset(x = (-12).dp).testTag("saint_canonized")
+                        )
+                    } else {
+                        Text(line, style = styles.footnote, color = palette.textSecondary, modifier = Modifier.testTag("saint_canonized"))
+                    }
                 }
             }
         }
@@ -597,7 +624,7 @@ private fun SaintDetail(
         }
         if (quote != null && quoteText.isNotBlank()) item {
             AppCard(card.testTag("saint_quote")) {
-                Text("“", style = styles.display, color = palette.accent, modifier = Modifier.height(34.dp).clearAndSetSemantics { })
+                Text("\u201C", style = styles.display, color = palette.accent, modifier = Modifier.height(34.dp).clearAndSetSemantics { })
                 Text(quoteText, style = styles.quote, color = palette.textPrimary)
                 Spacer(Modifier.height(10.dp))
                 Text(quote.source, style = styles.footnote, color = palette.textSecondary)
@@ -609,7 +636,16 @@ private fun SaintDetail(
                 Text(tr(language, "Fuentes", "Sources", "Fontes"), style = styles.eyebrow, color = palette.textSecondary, modifier = Modifier.semantics { heading() })
                 Spacer(Modifier.height(6.dp))
                 Column(Modifier.testTag("saint_sources"), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    sources.forEach { Text(it, style = styles.footnote, color = palette.textSecondary) }
+                    sourceLabels(sources).forEach { (label, url) ->
+                        if (url == null) Text(label, style = styles.footnote, color = palette.textSecondary)
+                        else AppTextButton(
+                            label = label,
+                            onClick = { runCatching { uriHandler.openUri(url) } },
+                            trailingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
+                            externalDestinationDescription = opensInBrowser(language),
+                            modifier = Modifier.offset(x = (-12).dp)
+                        )
+                    }
                 }
             }
         }
@@ -639,8 +675,9 @@ fun SaintsScreenBase(
         // Wide windows: the list stays on the left and the profile is on the right, so
         // choosing another saint changes the right pane instead of pushing a page.
         // With nothing chosen, the first profile of the month on show, so its row is in the list.
-        val firstKey = all.firstOrNull { it.key in profiles && (filters.month == 0 || it.month == filters.month) }?.key
-            ?: all.firstOrNull { it.key in profiles }?.key
+        val firstKey = if (filters.world) world.firstOrNull { filters.region == SaintsFilters.ALL_REGIONS || it.region.id == filters.region }?.key
+            else all.firstOrNull { it.key in profiles && (filters.month == 0 || it.month == filters.month) }?.key
+                ?: all.firstOrNull { it.key in profiles }?.key
         val shown = selected ?: saintPage(firstKey, all, profiles, world)
         // Only a profile opened from outside has somewhere to go back to.
         if (onExitContext != null && selectedKey == initialKey) AppBackHandler { onExitContext() }
@@ -694,6 +731,7 @@ private fun SaintsList(
     AppEdgeToEdge()
     val design = LocalAppDesign.current
     val searching = filters.query.isNotBlank()
+    val visible = rememberSaintsVisible(filters, language, all, profiles, world)
 
     LazyColumn(
         // The header reaches the top edge; scroll-to and keyboard focus stop
@@ -705,8 +743,7 @@ private fun SaintsList(
             AppDetailHeader(
                 assetPath = "heroes/lumen/saints.jpg",
                 title = tr(language, "Santos", "Saints", "Santos"),
-                eyebrow = if (filters.world && !searching) tr(language, "Santos del mundo", "Saints of the world", "Santos do mundo")
-                    else tr(language, "Calendario Romano General", "General Roman Calendar", "Calendário Romano Geral")
+                eyebrow = if (world.isEmpty()) tr(language, "Calendario Romano General", "General Roman Calendar", "Calendário Romano Geral") else null
             )
             Spacer(Modifier.height(6.dp))
         }
@@ -720,8 +757,27 @@ private fun SaintsList(
             Spacer(Modifier.height(10.dp))
         }
         saintsListItems(
-            filters, language, all, profiles, world, selectedRowKey, markSelection = selectedRowKey != null,
+            filters, language, visible, profiles, world, selectedRowKey, markSelection = selectedRowKey != null,
             onOpen = onOpen, monthChips = true, gutter = design.spacing.gutter, cardGap = design.spacing.cardGap
         )
+    }
+}
+
+private fun opensInBrowser(language: AppLanguage) = tr(language, "Se abre en el navegador", "Opens in the browser", "Abre no navegador")
+
+/**
+ * Sources as shown: a citation stays text; a web address becomes a link named by its site
+ * («vatican.va»), numbered when one site is cited more than once.
+ */
+internal fun sourceLabels(sources: List<String>): List<Pair<String, String?>> {
+    fun host(s: String) = s.takeIf { it.startsWith("https://") }
+        ?.let { runCatching { java.net.URI(it.trim()).host }.getOrNull() }?.removePrefix("www.")?.takeIf { it.isNotBlank() }
+    val hosts = sources.map { host(it) }
+    val totals = hosts.filterNotNull().groupingBy { it }.eachCount()
+    val seen = HashMap<String, Int>()
+    return sources.mapIndexed { i, s ->
+        val h = hosts[i] ?: return@mapIndexed s to null
+        val n = seen.merge(h, 1, Int::plus)!!
+        (if (totals.getValue(h) > 1) "$h ($n)" else h) to s.trim()
     }
 }

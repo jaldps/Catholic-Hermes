@@ -42,6 +42,14 @@ internal fun worldFixtureCatalog(world: String = WORLD_SAINTS_FIXTURE) = SaintsC
 }
 
 class SaintsWorldCatalogTest {
+    @Test fun webSourcesAreNamedBySiteAndNumberedWhenRepeated() {
+        val labels = com.example.ui.screens.sourceLabels(listOf(
+            "https://www.vatican.va/content/a.html", "Martirologio Romano (2004)", "https://www.vatican.va/content/b.html", "https://www.causesanti.va/it/x.html"
+        ))
+        assertEquals(listOf("vatican.va (1)", "Martirologio Romano (2004)", "vatican.va (2)", "causesanti.va"), labels.map { it.first })
+        assertEquals(listOf("https://www.vatican.va/content/a.html", null, "https://www.vatican.va/content/b.html", "https://www.causesanti.va/it/x.html"), labels.map { it.second })
+    }
+
     @Test fun worldSaintsStayOutOfTheGeneralCalendar() {
         val c = worldFixtureCatalog()
         assertEquals(setOf("francis_de_sales_bishop", "agatha_of_sicily_virgin"), c.byKey.keys)
@@ -96,7 +104,7 @@ class SaintsWorldCatalogTest {
         assertEquals("Canonización: papa León XIV, 2025", canonizationLine(w.canonized!!, AppLanguage.ES))
         assertEquals("Canonization: Pope Leo XIV, 2025", canonizationLine(w.canonized!!, AppLanguage.EN))
         assertEquals("Canonização: papa Leão XIV, 2025", canonizationLine(w.canonized!!, AppLanguage.PT))
-        assertEquals("Venezuela · 26 de octubre", worldSaintSubtitle(w, AppLanguage.ES))
-        assertEquals("Venezuela · October 26", worldSaintSubtitle(w, AppLanguage.EN))
+        assertEquals("Venezuela · 26\u00A0de\u00A0octubre", worldSaintSubtitle(w, AppLanguage.ES))
+        assertEquals("Venezuela · October\u00A026", worldSaintSubtitle(w, AppLanguage.EN))
     }
 }
