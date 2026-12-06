@@ -38,6 +38,13 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
    - N5: en Confesión, con notas pero sin preguntas, no digas «Tu lista está vacía».
 6. **Dock «Path» y «Rota»:** Jose lo confirma. Se queda así.
 
+**Después, encargo nuevo: [SAINTS-WORLD-UI](SAINTS-WORLD-UI.md)**, en la rama `ext/saints-world-ui`. Incluye:
+- el catálogo de los santos del mundo;
+- en Santos, el filtro «Santos del mundo» y por región;
+- en la ficha, la línea de celebración y la de canonización;
+- en Inicio, el bloque «También hoy»;
+- la búsqueda.
+
 ## Mensaje anterior · 6-dic, revisión 1 de FIX-1, FIX-4 y santos AAO
 
 **Añadido el 6-dic por la noche: revisión 2 de tu bloque de contenido** (`332407a9`). El crítico lo aprobó con cambios menores y lo integro ya. Cierra estos remates en la misma rama `ext/fix-remates-codex`, junto con el bloque de interfaz:
