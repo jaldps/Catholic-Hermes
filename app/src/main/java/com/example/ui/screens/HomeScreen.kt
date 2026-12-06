@@ -141,6 +141,10 @@ fun HomeScreen(
     verseOfTheDay: VerseOfTheDay,
     saintOfTheDay: SaintOfTheDay,
     currentLanguage: AppLanguage,
+    /** Saints of the world kept today; listed under the saint of the day, which stays the General Roman Calendar's. */
+    alsoToday: List<com.example.data.models.WorldSaint> = emptyList(),
+    /** Opens a saint's page in Santos. */
+    onOpenSaint: (String) -> Unit = {},
     onOpenLanguageSelector: () -> Unit,
     onNavigateToBible: () -> Unit,
     onNavigateToMissal: () -> Unit = onNavigateToBible,
@@ -435,7 +439,7 @@ fun HomeScreen(
 
         item(key = "today_more_toggle") {
             AppListGroup {
-                AppListRow(strings("Más para hoy", "More for today", "Mais para hoje"), subtitle = strings("Santo, otras lecturas y oraciones", "Saint, more Scripture and prayers", "Santo, mais leituras e orações"), onClick = { showMoreToday = !showMoreToday }, modifier = Modifier.testTag("today_more_toggle").semantics { stateDescription = if (showMoreToday) strings("Expandido", "Expanded", "Expandido") else strings("Contraído", "Collapsed", "Recolhido") })
+                AppListRow(strings("Más para hoy", "More for today", "Mais para hoje"), subtitle = if (alsoToday.isEmpty()) strings("Santo, otras lecturas y oraciones", "Saint, more Scripture and prayers", "Santo, mais leituras e orações") else strings("Santos, otras lecturas y oraciones", "Saints, more Scripture and prayers", "Santos, mais leituras e orações"), onClick = { showMoreToday = !showMoreToday }, modifier = Modifier.testTag("today_more_toggle").semantics { stateDescription = if (showMoreToday) strings("Expandido", "Expanded", "Expandido") else strings("Contraído", "Collapsed", "Recolhido") })
             }
         }
         if (showMoreToday) {
@@ -563,6 +567,29 @@ fun HomeScreen(
                             MarginalQuote(text = saintQuote)
                             Text(saintOfTheDay.quoteSource.orEmpty(), style = styles.footnote, color = palette.textSecondary)
                         }
+                    }
+                }
+            }
+        }
+
+        // «También hoy»: saints of the world on this date. Nothing at all when there are none.
+        if (alsoToday.isNotEmpty()) item(key = "home_also_today") {
+            Column(Modifier.fillMaxWidth().padding(top = ClusterGap).testTag("home_also_today")) {
+                Text(
+                    strings("También hoy", "Also today", "Também hoje"),
+                    style = styles.eyebrow,
+                    color = palette.textSecondary,
+                    // Aligned with the row titles below it.
+                    modifier = Modifier.padding(horizontal = gutter + 16.dp).padding(bottom = 6.dp).semantics { heading() }
+                )
+                AppListGroup {
+                    alsoToday.forEach { w ->
+                        AppListRow(
+                            title = w.name.get(currentLanguage),
+                            subtitle = w.country.get(currentLanguage).takeIf { it.isNotBlank() },
+                            onClick = { onOpenSaint(w.key) },
+                            modifier = Modifier.testTag("home_also_today_${w.key}")
+                        )
                     }
                 }
             }

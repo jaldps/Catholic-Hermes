@@ -201,7 +201,8 @@ fun AppTextButton(
             if (externalDestinationDescription != null) contentDescription = "$label. $externalDestinationDescription"
         }
     ) {
-        androidx.compose.material3.Text(label)
+        // Weighted without fill so a wrapped label leaves room for the trailing icon.
+        androidx.compose.material3.Text(label, Modifier.weight(1f, fill = false))
         if (trailingIcon != null) {
             androidx.compose.foundation.layout.Spacer(Modifier.width(8.dp))
             androidx.compose.material3.Icon(

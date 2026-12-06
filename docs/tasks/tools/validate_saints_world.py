@@ -43,7 +43,16 @@ def main():
     known = calendar_names()
     for e in data:
         k = e.get("key", "?")
-        if list(e.keys()) != KEYS: errors.append(f"{k}: keys must be exactly {KEYS} in that order")
+        # Optional "alsoOn" (other days the same page is listed under «También hoy») goes right after "day".
+        keys_ok = list(e.keys()) == KEYS or list(e.keys()) == KEYS[:6] + ["alsoOn"] + KEYS[6:]
+        if not keys_ok: errors.append(f"{k}: keys must be exactly {KEYS} in that order (optional alsoOn after day)")
+        if "alsoOn" in e:
+            a = e["alsoOn"]
+            if not (isinstance(a, list) and a and all(isinstance(x, dict) and set(x) == {"month", "day"} and isinstance(x["month"], int)
+                    and 1 <= x["month"] <= 12 and isinstance(x["day"], int) and 1 <= x["day"] <= 31 for x in a)):
+                errors.append(f"{k}.alsoOn: non-empty list of {{month, day}}")
+            elif any((x["month"], x["day"]) == (e.get("month"), e.get("day")) for x in a) or len({(x["month"], x["day"]) for x in a}) != len(a):
+                errors.append(f"{k}.alsoOn: dates must differ from month/day and from each other")
         if not re.fullmatch(r"w_[a-z0-9_]+", str(k)): errors.append(f"{k}: key must match w_[a-z0-9_]+")
         if k in seen: errors.append(f"{k}: duplicate key")
         seen.add(k)

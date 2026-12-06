@@ -165,7 +165,12 @@ class FullAppScreenshotTest {
 
         var renderApp by mutableStateOf(false)
         var currentDestination by mutableStateOf(destinations.first())
-        val repository = CatholicDataRepository(context).apply { setLanguage(language) }
+        // -Pshots.date=2026-12-08 renders Home and the calendar on that day (e.g. a day with «También hoy»).
+        val shotDate = System.getProperty("shots.date")?.takeIf { it.isNotBlank() }?.let { java.time.LocalDate.parse(it) }
+        com.example.ui.screens.saintsStartMonthForTests = shotDate?.monthValue
+        val repository = (if (shotDate == null) CatholicDataRepository(context)
+            else CatholicDataRepository(context, dateProvider = { com.example.data.liturgy.CalendarDate(shotDate.year, shotDate.monthValue, shotDate.dayOfMonth) }))
+            .apply { setLanguage(language) }
         val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java)
             .allowMainThreadQueries()
             .build()
@@ -511,12 +516,40 @@ class FullAppScreenshotTest {
                             }
                         }
                         // Saints opens on the current month, so take the first saint row shown.
-                        AppDestination.SAINTS -> detail("saint_detail") {
-                            val firstSaint = androidx.compose.ui.test.SemanticsMatcher("first saint row") {
-                                it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.TestTag) { null }?.startsWith("saint_row_") == true
+                        AppDestination.SAINTS -> {
+                            detail("saint_detail") {
+                                val firstSaint = androidx.compose.ui.test.SemanticsMatcher("first saint row") {
+                                    it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.TestTag) { null }?.startsWith("saint_row_") == true
+                                }
+                                compose.onNodeWithTag("saints_screen").performScrollToNode(firstSaint)
+                                compose.onAllNodes(firstSaint)[0].performClick()
+                                compose.waitForIdle()
                             }
-                            compose.onNodeWithTag("saints_screen").performScrollToNode(firstSaint)
-                            compose.onAllNodes(firstSaint)[0].performClick()
+                            // «Santos del mundo», one region chosen, then one of its saints.
+                            if (compose.onAllNodesWithTag("nav_back").fetchSemanticsNodes().isNotEmpty()) { compose.onNodeWithTag("nav_back").performClick(); compose.waitForIdle() }
+                            if (compose.onAllNodesWithTag("saints_scope_world").fetchSemanticsNodes().isNotEmpty()) {
+                                detail("world") { compose.onNodeWithTag("saints_scope_world").performClick(); compose.waitForIdle() }
+                                detail("world_region") {
+                                    compose.onNodeWithTag("saints_screen").performScrollToNode(hasTestTag("saints_region_americas"))
+                                    compose.onNodeWithTag("saints_region_americas").performClick(); compose.waitForIdle()
+                                }
+                                detail("world_detail") {
+                                    val worldSaint = androidx.compose.ui.test.SemanticsMatcher("first world saint row") {
+                                        it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.TestTag) { null }?.startsWith("saint_row_w_") == true
+                                    }
+                                    compose.onNodeWithTag("saints_screen").performScrollToNode(worldSaint)
+                                    compose.onAllNodes(worldSaint)[0].performClick()
+                                    compose.waitForIdle()
+                                }
+                            }
+                        }
+                        // «Más para hoy» open on the saint of the day and «También hoy» (pass -Pshots.date for a day with world saints).
+                        AppDestination.HOME -> detail("saint_today") {
+                            compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("today_more_toggle"))
+                            compose.onNodeWithTag("today_more_toggle").performClick(); compose.waitForIdle()
+                            val target = if (compose.onAllNodesWithTag("home_also_today", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() ||
+                                runCatching { compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("home_also_today")) }.isSuccess) "home_also_today" else "saint_of_the_day_card"
+                            compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag(target))
                             compose.waitForIdle()
                         }
                         AppDestination.CONFESSION -> {

@@ -60,6 +60,14 @@ class GlobalSearchIndexTest {
         find("confesion", SearchType.SECTION, "confession")
     }
 
+    @Test fun saintsOfTheWorldAreSaintsWithTheirCountry() {
+        val saints = build().search("Calungsod").group(SearchType.SAINT)
+        val pedro = saints?.results?.firstOrNull { it.id == "w_pedro_calungsod" }
+        assertNotNull("Pedro Calungsod should be found among the saints; got ${saints?.results?.map { it.id }}", pedro)
+        assertTrue(pedro!!.subtitle.orEmpty().startsWith("Filipinas"))
+        assertEquals(com.example.data.search.SearchTarget.Saint("w_pedro_calungsod"), pedro.target)
+    }
+
     @Test fun mariaMatchesMariaWithAccentsAndAnyCase() {
         val index = build()
         val plain = index.search("maria")
