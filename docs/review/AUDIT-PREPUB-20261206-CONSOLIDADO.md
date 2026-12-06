@@ -38,6 +38,7 @@ Lo que falta son correcciones concretas, casi todas de arreglo corto, y **una de
 | # | Decisión | Dónde se aplica |
 |---|---|---|
 | D1 | **b**: el texto deja de ir dentro de la app. Se conservan el índice y los números, y cada párrafo se lee en vatican.va con un visor propio de la app. | [FIX-5](../tasks/FIX-5-CATECISMO-VISOR.md) (Chaty) |
+| D1 (6-dic, noche) | Las **citas** del Catecismo se mantienen en toda la app, con su referencia por idioma (ES «CEC», EN «CCC», PT «CIC») y el enlace a vatican.va. El visor tendrá el formato de Catholic1 cuando la página lo permita. | [FIX-5c](../tasks/FIX-5C-CATECISMO-ESTILO.md) (Chaty); novena 012, día 8, restaurada por el coordinador |
 | D2 | Los nombres del dock van en el idioma de la app: un nombre fijo por destino en cada idioma, igual en todos los tamaños | [FIX-4](../tasks/FIX-4-CODEX.md) §1 |
 | D3 | Se queda «¡Bienvenido!» | — |
 | D4 | Se quedan los emojis de los widgets, para animar a las prácticas | — |
