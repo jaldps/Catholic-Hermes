@@ -19,18 +19,21 @@ Base: `origin/CatholicGPT` en `08736a60`
 **Commit/push.** `9ab170cb` — `FIX-3: link Vedruna to live institutional site`  
 Rama nueva creada en `fork/ext/fix-d-mechanical` en `9ab170cb` (`git push fork HEAD:ext/fix-d-mechanical`).
 
-## 2. PDF “Novena de Nossa Senhora Aparecida”: sin copia en Wayback
+## 2. PDF “Novena de Nossa Senhora Aparecida”: sin Wayback; sustituido por copia en vivo
 
-**Acción.** No se aplicó cambio: no existe copia archivada de la URL exacta en el Wayback, así que no hay enlace archivado que añadir junto al original.
+**Acción.** No existía copia archivada de la URL exacta en el Wayback, así que no había enlace archivado que añadir. Sustituí el enlace muerto por una copia en vivo del mismo formulario tradicional en `app/src/main/assets/novenas/provenance/new-c.json`:
 
-**Comprobado.**
+- Antes: CEPAR / Missionários Xaverianos, PDF: `https://ceparms.xaverianos.org/images/PDF/Novena-de-Nossa-Senhora-aparecida.pdf`
+- Ahora: Quem Reza Salva, *Novena a Nossa Senhora Aparecida*, PDF, 2022: `https://quemrezasesalva.com.br/wp-content/uploads/2022/10/NOVENA-A-NOSSA-SENHORA-APARECIDA.pdf` — “cópia online do mesmo formulário tradicional; a edição CEPAR / Missionários Xaverianos original está indisponível e não tem cópia no Wayback”.
 
-- La URL original ya no resuelve: `ceparms.xaverianos.org` falla en DNS desde este entorno (no hay HTTP/HTTPS).
-- Wayback CDX para el dominio `ceparms.xaverianos.org` no contiene capturas de `images/PDF/Novena-de-Nossa-Senhora-aparecida.pdf` (ni variantes con mayúsculas/espacios). El prefijo `/images/PDF/` solo devuelve otros cuatro PDF.
-- La ruta directa en `web.archive.org` devuelve 404.
-- La página `/oracoes` tampoco tiene captura en el Wayback.
+**Verificación.**
 
-**Consecuencia.** Se deja intacto el enlace original y la lista de fuentes de `app/src/main/assets/novenas/provenance/new-c.json`. No se sustituye ni se borra nada. Si aparece una copia en Wayback de esa misma URL, se puede añadir como enlace adicional sin borrar el original.
+- La URL viva responde 200, 30.961 bytes, SHA-256 `9bd29833b405bf2c203506d67c8808d6eff0b35dc7b0e64304e0caf3533cba80`.
+- El PDF contiene la oración inicial, la oración final y las nueve novenas. Las nueve oraciones diarias de `app/src/main/assets/novenas/267.json` (pt) coinciden con el texto de esa copia en los tramos clave comprobados.
+- La original CEPAR sigue sin resolver DNS, la ruta directa en Wayback devuelve 404 y el CDX del dominio no contiene esa PDF (ni variantes con mayúsculas/espacios). Se deja constancia de la original en el texto de la fuente, sin dejarla como enlace activo.
+
+**Commit/push.** `021732f1` — `FIX-3: replace dead Aparecida PDF source with live mirror`
+`git push fork HEAD:ext/fix-d-mechanical` → `61d6b6a1..021732f1` en `fork/ext/fix-d-mechanical`.
 
 ## 3. Doble espacio en el formato del reloj
 
@@ -63,8 +66,8 @@ Rama nueva creada en `fork/ext/fix-d-mechanical` en `9ab170cb` (`git push fork H
 | Punto | Estado | Cambio |
 |---|---|---|
 | 1. Vedruna | Corregido | `orders/credits.json` → `https://vedruna.org/` |
-| 2. PDF Aparecida | Sin cambio | No hay copia en Wayback; enlace original intacto |
+| 2. PDF Aparecida | Corregido (sustitución) | Fuente viva Quem Reza Salva; original CEPAR sin Wayback |
 | 3. Espacio doble | Corregido | Formato en `en/es/pt` con un solo espacio |
 | 4. Rosary | Verificado | 60/60 URLs 200 |
 
-Commits: `9ab170cb`, `37cc1e8a`. Rama publicada en `fork/ext/fix-d-mechanical`.
+Commits: `9ab170cb`, `37cc1e8a`, `021732f1`. Rama publicada en `fork/ext/fix-d-mechanical`.
