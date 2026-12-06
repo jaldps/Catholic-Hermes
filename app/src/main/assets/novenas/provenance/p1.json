@@ -688,9 +688,9 @@
   "id": "novena-a-la-virgen-de-la-revelacion",
   "status": "modern",
   "origin": {
-   "es": "Novena moderna de autor desconocido; basada en las apariciones de 1947 en Tre Fontane (Roma).",
-   "en": "Modern novena, author unknown; based on the 1947 apparitions at Tre Fontane (Rome).",
-   "pt": "Novena moderna de autor desconhecido; baseada nas aparições de 1947 em Tre Fontane (Roma)."
+   "es": "Novena moderna de autor desconocido; basada en las apariciones de 1947 en Tre Fontane (Roma). Día 8: la cita textual del Catecismo, n.º 2697, se sustituye por la referencia y el enlace oficial; la oración se conserva.",
+   "en": "Modern novena, author unknown; based on the 1947 apparitions at Tre Fontane (Rome). Day 8: the quotation from Catechism no. 2697 is replaced by the reference and official link; the prayer is preserved.",
+   "pt": "Novena moderna de autor desconhecido; baseada nas aparições de 1947 em Tre Fontane (Roma). Dia 8: a citação textual do Catecismo, n.º 2697, é substituída pela referência e pelo link oficial; a oração é preservada."
   },
   "history": {
    "es": "El 12 de abril de 1947, en la gruta de Tre Fontane, en Roma, Bruno Cornacchiola, empleado de tranvías y adventista que, según su propio testimonio, planeaba atentar contra Pío XII, y sus tres hijos refirieron haber visto a la Virgen, que se presentó como «la Virgen de la Revelación» y llamó al rezo del Rosario y a la conversión. Cornacchiola se hizo católico. El Vicariato de Roma encomendó la gruta a los Franciscanos Conventuales en 1956. Son apariciones privadas: no obligan a creer, y no consta una declaración formal de su sobrenaturalidad.",
@@ -738,7 +738,10 @@
   "sources": [
    "Vicariato de Roma: santuario de Tre Fontane (Santa Maria del Terzo Millennio)",
    "DDF, Normas para el discernimiento de presuntos fenómenos sobrenaturales (17-05-2024)",
-   "CIC 67"
+   "CIC 67",
+   "Catecismo 2697 (ES): https://www.vatican.va/archive/catechism_sp/p4s1c3_sp.html",
+   "Catechism 2697 (EN): https://www.vatican.va/archive/ENG0015/__P9J.HTM",
+   "Catecismo 2697 (PT): https://www.vatican.va/archive/cathechism_po/index_new/p4s1cap3_2697-2758_po.html"
   ]
  },
  {

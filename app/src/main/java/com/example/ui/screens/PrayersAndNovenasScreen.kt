@@ -106,10 +106,13 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
@@ -2876,8 +2879,22 @@ internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Mod
     val wash by animateColorAsState(if (highlighted) {
         if (measured) p.sunken else p.glassStrong
     } else Color.Transparent, tween(300), label = "wash")
+    val reading = withLiturgicalSigla(text, if (measured) rubricSigil() else prayerQuietSigil())
+    // The novena's source reference is a real link, not another copy of the official text.
+    // Only annotate official Catechism archive URLs; no arbitrary links from devotional prose.
+    val linkedReading = buildAnnotatedString {
+        append(reading)
+        Regex("https://www\\.vatican\\.va/archive/(?:catechism_sp|ENG0015|cathechism_po)/[^\\s]+")
+            .findAll(reading.text).forEach { match ->
+                if (com.example.data.repository.CatechismWebPolicy.isOfficial(match.value)) {
+                    addLink(LinkAnnotation.Url(match.value, TextLinkStyles(style = SpanStyle(
+                        color = p.textSecondary, textDecoration = TextDecoration.Underline
+                    ))), match.range.first, match.range.last + 1)
+                }
+            }
+    }
     Text(
-        text = withLiturgicalSigla(text, if (measured) rubricSigil() else prayerQuietSigil()),
+        text = linkedReading,
         style = styles.reading,
         color = p.textPrimary,
         modifier = modifier
