@@ -2743,12 +2743,11 @@ private fun VersionsView(
 
     LazyColumn(
         Modifier.fillMaxSize().testTag("bible_versions_screen"),
-        contentPadding = PaddingValues(top = insets.calculateTopPadding(), bottom = insets.calculateBottomPadding() + 32.dp)
+        contentPadding = PaddingValues(bottom = insets.calculateBottomPadding() + 32.dp)
     ) {
         item(key = "versions_title") {
-            Column(Modifier.padding(horizontal = design.spacing.gutter).padding(top = 8.dp, bottom = 16.dp)) {
-                Text(title, style = styles.title1, color = p.textPrimary, modifier = Modifier.semantics { heading() })
-                Spacer(Modifier.height(8.dp))
+            AppDetailHeader(title = title, assetPath = "heroes/lumen/bible.jpg", titleTag = "bible_versions_title")
+            Column(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 16.dp)) {
                 Text(
                     currentLanguage.pick(
                         "Diez Biblias católicas (73 libros), incluidas en la app y disponibles sin conexión.",

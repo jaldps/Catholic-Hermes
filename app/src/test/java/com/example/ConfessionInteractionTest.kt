@@ -47,20 +47,40 @@ class ConfessionInteractionTest {
         tts?.release();repo?.close();db?.close();ConfessionCatalog.override=null
     }
     private fun waitForContent() {
-        compose.onNodeWithText("Entendido").performScrollTo().performClick()
+        compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_privacy_ok"))
+        compose.onNodeWithTag("confession_privacy_ok").performClick()
         compose.waitUntil(15_000) {runCatching {
             compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_profile_button")); true
         }.getOrDefault(false)}
     }
     private fun tab(label: String) {
+        compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_tabs"))
         compose.onNode(hasText(label) and hasAnyAncestor(hasTestTag("confession_tabs")), useUnmergedTree=true).performScrollTo().performClick()
     }
     private fun mark(id: String) {
-        compose.onNodeWithTag("confession_section_c1").performScrollTo()
+        val list = compose.onNodeWithTag("confession_screen")
+        list.performScrollToNode(hasTestTag("confession_section_c1"))
         if (compose.onAllNodesWithTag("confession_question_$id").fetchSemanticsNodes().isEmpty())
             compose.onNodeWithTag("confession_section_c1").performClick()
-        compose.onNodeWithTag("confession_question_$id").performScrollTo().performClick()
+        list.performScrollToNode(hasTestTag("confession_question_$id"))
+        compose.onNodeWithTag("confession_question_$id").performClick()
     }
+    private fun openConfessionFromMyPath() {
+        compose.onNodeWithTag("nav_my_path").performClick()
+        compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_confession_entry"))
+        val row = hasTestTag("my_path_confession_entry")
+        compose.onNode(hasClickAction() and (row or hasAnyAncestor(row)))
+            .performScrollTo()
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+    }
+
+    private fun assertSecureWindow(expected: Boolean) {
+        compose.runOnIdle {
+            val flags = compose.activity.window.attributes.flags
+            assertEquals(expected, flags and android.view.WindowManager.LayoutParams.FLAG_SECURE != 0)
+        }
+    }
+
     @Test fun navigationProfilePrivateListNotesAndEraseNeverPersistTheDraft() {
         val store=UserPreferencesStore(app)
         runBlocking { store.setLanguage(AppLanguage.ES) }
@@ -71,10 +91,12 @@ class ConfessionInteractionTest {
         compose.setContent {SanctaFidesTheme(reduceMotion=true) {CompositionLocalProvider(LocalInspectionMode provides true) {
             MainApp(repository,database.dao(),narrator,store,prefs)
         }}}
-        compose.onNodeWithTag("nav_more").performClick()
-        compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_confession"))
-        compose.onNodeWithTag("nav_confession").performClick()
+        openConfessionFromMyPath()
         waitForContent()
+        assertSecureWindow(true)
+        tab("Mi lista")
+        compose.onNodeWithTag("confession_finish_erase").assertDoesNotExist()
+        tab("Prepararme")
         compose.onNodeWithTag("confession_profile_button").performScrollTo().performClick()
         compose.onNodeWithTag("confession_profile_married").performClick()
         compose.waitUntil(10_000) {runBlocking {store.preferences.first().confessionProfileId=="married"}}
@@ -84,6 +106,7 @@ class ConfessionInteractionTest {
         val before=runBlocking {backup.snapshot()}.copy(createdAt=0)
         mark("married:c1:0")
         tab("Mi lista")
+        compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_selected_married:c1:0"))
         compose.onNodeWithTag("confession_selected_married:c1:0").performScrollTo().assertExists()
         val secret="PRIVATE-NOTE-T028-sentinel"
         compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_notes"))
@@ -95,15 +118,25 @@ class ConfessionInteractionTest {
         assertEquals(beforePreferences,runBlocking {store.backupDataStore.data.first().asMap()})
         assertEquals(before,runBlocking {backup.snapshot()}.copy(createdAt=0)) // Reads every personal Room table and all exported preference stores.
         compose.onNodeWithTag("confession_finish_erase").performClick()
-        compose.onNodeWithTag("confession_empty_list").performScrollTo().assertExists()
+        compose.onNodeWithTag("confession_erase_dialog").assertIsDisplayed()
+        compose.runOnIdle {
+            val dialog = checkNotNull(org.robolectric.shadows.ShadowDialog.getLatestDialog())
+            val flags = checkNotNull(dialog.window).attributes.flags
+            assertTrue(flags and android.view.WindowManager.LayoutParams.FLAG_SECURE != 0)
+        }
+        compose.onNodeWithTag("confession_erase_dialog_confirm").performClick()
+        compose.onNodeWithTag("confession_finish_erase").assertDoesNotExist()
+        compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_empty_list"))
+        compose.onNodeWithTag("confession_empty_list").assertIsDisplayed()
+        compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_notes"))
         compose.onNodeWithTag("confession_notes").assertTextEquals("")
         // Mark again, then leave via the dock and return. SaveableStateHolder must not restore private data.
         tab("Prepararme");mark("married:c1:0");tab("Mi lista")
         compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_notes"))
         compose.onNodeWithTag("confession_notes").performScrollTo().performTextInput(secret)
-        compose.onNodeWithTag("nav_more").performClick()
-        compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_confession"))
-        compose.onNodeWithTag("nav_confession").performClick()
+        compose.onNodeWithTag("nav_home").performClick()
+        assertSecureWindow(false)
+        openConfessionFromMyPath()
         tab("Mi lista")
         compose.waitUntil(10_000) {compose.onAllNodesWithTag("confession_empty_list").fetchSemanticsNodes().isNotEmpty()}
         compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_notes"))
@@ -136,8 +169,10 @@ class ConfessionInteractionTest {
         compose.setContent {SanctaFidesTheme(reduceMotion=true) {CompositionLocalProvider(LocalInspectionMode provides true) {
             MainApp(repository,database.dao(),narrator,store,prefs,initialDestination=AppDestination.SPIRITUAL_LIFE)
         }}}
-        compose.onNodeWithTag("spiritual_confession_entry").performScrollTo().performClick()
+        compose.onNodeWithTag("spiritual_confession_entry").performScrollTo().assertHasClickAction()
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         waitForContent();tab("Sacramento")
+        compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_guide"))
         compose.onNodeWithTag("confession_guide").assertExists()
         compose.onNodeWithTag("confession_screen").performScrollToNode(hasTestTag("confession_prayer_source_senor_mio_jesucristo"))
         compose.onNodeWithTag("confession_prayer_source_senor_mio_jesucristo").assertTextContains("Arquidiócesis de Monterrey",substring=true)

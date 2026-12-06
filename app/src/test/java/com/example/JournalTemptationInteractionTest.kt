@@ -202,6 +202,12 @@ class JournalTemptationInteractionTest {
             }
         }
         waitFor("victory_sheet")
+        compose.runOnIdle {
+            val flag = android.view.WindowManager.LayoutParams.FLAG_SECURE
+            val dialog = checkNotNull(org.robolectric.shadows.ShadowDialog.getLatestDialog())
+            assertTrue(checkNotNull(dialog.window).attributes.flags and flag != 0)
+            assertTrue(compose.activity.window.attributes.flags and flag != 0)
+        }
         assertEquals(before, runBlocking { log.totalsFor(date) })
         assertTrue(runBlocking { db.dao().getAllSinOvercomeLogs().first() }.isEmpty())
 

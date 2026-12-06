@@ -1335,7 +1335,7 @@ fun MainApp(
 }
 
 /** The More tab's contents, grouped by what the reader has come to do. */
-private fun moreSections(
+internal fun moreSections(
     language: AppLanguage,
     open: (AppDestination) -> Unit
 ): List<MoreSection> {
@@ -1368,10 +1368,6 @@ private fun moreSections(
                 entry(AppDestination.SAINTS),
                 entry(AppDestination.CHURCHES_NEWS)
             )
-        ),
-        MoreSection(
-            pick("Vida interior", "Inner life", "Vida interior"),
-            listOf(entry(AppDestination.CONFESSION))
         ),
         MoreSection(
             pick("Lugares", "Places", "Lugares"),

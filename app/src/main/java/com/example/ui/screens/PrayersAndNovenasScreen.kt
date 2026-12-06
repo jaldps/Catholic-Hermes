@@ -476,11 +476,13 @@ fun PrayersAndNovenasScreen(
         if (selectedTab == 0) item(key = "pray_start_here") {
             val spacing = LocalAppDesign.current.spacing
             Spacer(Modifier.height(spacing.cardGap))
-            val twoColumns = LocalConfiguration.current.screenWidthDp >= 360 && LocalDensity.current.fontScale < 1.4f
+            val width = LocalConfiguration.current.screenWidthDp
+            val twoColumns = width >= 360 && LocalDensity.current.fontScale < 1.4f &&
+                (width >= 400 || !com.example.ui.design.appLargeText())
             data class Guide(val title: String, val asset: String, val action: () -> Unit, val tag: String)
             val guides = listOf(
                 Guide(currentLanguage.pick("Rosario", "Rosary", "Terço"), ArtMary, onOpenRosary, "nav_rosary"),
-                Guide(currentLanguage.pick("Coronilla", "Divine Mercy", "Coroa da Misericórdia"), ArtDivineMercy, onOpenGuidedChaplet, "open_chaplet_row")
+                Guide(currentLanguage.pick("Coronilla de la Divina Misericordia", "Chaplet of Divine Mercy", "Terço da Divina Misericórdia"), ArtDivineMercy, onOpenGuidedChaplet, "open_chaplet_row")
             )
             AppGrid(guides, columns = if (twoColumns) 2 else 1, spacing = spacing.cardGap, modifier = Modifier.testTag("pray_primary_guides")) { guide, cell ->
                 AppGuidedPrayerCard(
@@ -496,7 +498,7 @@ fun PrayersAndNovenasScreen(
             Spacer(Modifier.height(spacing.cardGap))
             com.example.ui.design.AppListGroup(Modifier.testTag("pray_other_chaplets")) {
                 com.example.ui.design.AppListRow(
-                    currentLanguage.pick("Otras coronillas", "Other chaplets", "Outras coroinhas"),
+                    currentLanguage.pick("Otras coronillas", "Other chaplets", "Outros terços"),
                     subtitle = currentLanguage.pick("Con hilo de cuentas, voces y guía paso a paso", "With a string of beads, voices and a step-by-step guide", "Com fio de contas, vozes e guia passo a passo"),
                     leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.ROSARY).first,
                     onClick = onOpenOtherChaplets,

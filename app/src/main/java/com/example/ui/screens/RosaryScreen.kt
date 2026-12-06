@@ -1296,7 +1296,7 @@ fun RosaryScreen(
                 .testTag(actionTag).semantics {
                     contentDescription = when {
                         labelInDecade -> lang.pick("Ver el misterio", "About this mystery", "Ver o mistério")
-                        chaplet != null -> lang.pick("Sobre esta coronilla", "About this chaplet", "Sobre esta coroinha")
+                        chaplet != null -> lang.pick("Sobre esta coronilla", "About this chaplet", "Sobre este terço")
                         else -> lang.pick("Créditos de la imagen", "Image credits", "Créditos da imagem")
                     }
                 }) {
@@ -2194,7 +2194,7 @@ private fun OptionsSheet(
             AppListRow(lang.pick("Tamaño y tipo de letra", "Text size and font", "Tamanho e tipo de letra"),
                 onClick = onReading, modifier = Modifier.testTag("rosary_reading_settings"))
             AppListRow(
-                lang.pick("Ver otras coronillas", "Browse other chaplets", "Ver outras coroinhas"),
+                lang.pick("Ver otras coronillas", "Browse other chaplets", "Ver outros terços"),
                 onClick = onOpenCatalogue, modifier = Modifier.testTag("other_chaplets_segment")
             )
         }
