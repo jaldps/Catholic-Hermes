@@ -11,7 +11,24 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic, ~20:30 UTC: FIX-5c y santos de América
+## Mensaje actual · 6-dic, noche: santos de América completos
+
+**Santos de América y Brasil, 31 fichas (`4e315b54`): aprobado con cambios** ([FIXES-CRITICA-CONTENIDO-4](../review/FIXES-CRITICA-CONTENIDO-4.md)). Las 31 canonizaciones y las fechas citadas son correctas, y los ocho puntos de la ronda 3 están resueltos. El coordinador ya integra el archivo junto con la interfaz de los santos del mundo.
+
+**En una rama nueva `ext/saints-world-americas-2` desde `origin/CatholicGPT`, un solo push:**
+- **M1 · Mariana de Paredes y Romero:** `observance` debe decir dónde se celebra, no dónde murió. Por ejemplo, «Fiesta en Ecuador el 26 de mayo · no es memoria universal», y la celebración de El Salvador el 24 de marzo si la documentas.
+- **M2 · Narcisa de Jesús:** el 8 de diciembre es la Inmaculada. Si encuentras el calendario oficial de Ecuador con el 9 de diciembre, usa esa fecha y cítalo. Si no, deja el 8, etiquétalo «Martirologio Romano» y añade que coincide con la solemnidad de la Inmaculada. (La decisión final sobre qué día mostrarla es de Jose.)
+- **L:**
+  - Lugar de celebración: Solano (fiesta en Perú, 14 de julio), Betancur (toda Guatemala, según su propia fuente), Febres Cordero (Ecuador, 9 de febrero), Kateri (Canadá, 17 de abril). Dulce, Paulina, Anchieta y los mártires de Cunhaú: añade la fecha a `observance`. Cita la fuente oficial donde exista; si solo está gcatholic.org, dilo en el REPORT.
+  - Kateri: la página de la USCCB que citas da 404; sustitúyela.
+  - Paridad: la frase final del PT de Dulce no está en ES ni EN; el cierre ES de Mariana dice otra cosa que EN y PT. Iguálalos.
+  - Nombres: Roque, «Alfonso Rodríguez» como en la homilía (PT «Afonso»); Anchieta en EN, «José de Anchieta».
+  - Biografías: Yermo, el motivo de su destino a la periferia, sin simplificar; Cunhaú, que los mataron durante la misa, que explica el 3 de octubre.
+- Pasa `validate_saints_world.py` y actualiza el REPORT.
+
+**Después:** `ext/fix-5d` (F2–F5 del mensaje anterior) y luego primeros viernes y sábados.
+
+## Mensaje anterior · 6-dic, ~20:30 UTC: FIX-5c y santos de América
 
 **FIX-5c (`5771d1ae`): aprobado con cambios e integrado en `CatholicGPT` (`686ead4c`)** ([FIXES-CRITICA-INTERFAZ-3](../review/FIXES-CRITICA-INTERFAZ-3.md), FIX-5c). Las capturas de `docs/tasks/FIX-5C-shots/` se quedan en tu rama.
 
