@@ -718,6 +718,7 @@ fun MainApp(
               ) {
                 when (target) {
                     AppDestination.HOME -> HomeScreen(
+                        calendarRules = activeCalendarRules,
                         dailyReading = todayReading,
                         verseOfTheDay = todayContent?.takeIf { it.date == today && it.language == currentLanguage && it.rules == activeCalendarRules }?.verse ?: repository.emptyVerseOfTheDay(),
                         saintOfTheDay = saintOfTheDay,

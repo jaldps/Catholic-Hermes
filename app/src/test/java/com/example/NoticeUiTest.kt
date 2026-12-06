@@ -11,6 +11,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -18,11 +19,13 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.local.SanctaFidesDatabase
 import com.example.data.models.AppLanguage
+import com.example.data.notices.FridayPenance
 import com.example.data.notices.NoticeScheduler
 import com.example.data.notices.NoticeStore
 import com.example.data.notices.NoticeType
@@ -107,9 +110,40 @@ class NoticeUiTest {
         compose.onNodeWithTag("notice_switch_holy_day_of_obligation", useUnmergedTree = true).performClick()
         waitFor("obligation_note")
         compose.onNodeWithTag("notice_switch_obligation_all_saints", useUnmergedTree = true).performScrollTo().performClick()
+        compose.onNodeWithTag("obligation_follow_transfer", useUnmergedTree = true).performScrollTo()
+            .performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("obligation_save", useUnmergedTree = true).performScrollTo().performClick()
         compose.waitUntil(15_000) { runBlocking { NoticeStore(app).settings.first() }.obligationDays.isNotEmpty() }
         assertEquals(setOf("all_saints"), runBlocking { NoticeStore(app).settings.first() }.obligationDays)
+        assertTrue(runBlocking { NoticeStore(app).settings.first() }.obligationFollowTransfer)
+    }
+
+    @Test fun fastingSetupSavesEachOfTheThreeLocalChoices() {
+        launch(AppDestination.REMINDERS)
+        waitFor("reminders_screen")
+        val store = NoticeStore(app)
+        val list = compose.onNodeWithTag("reminders_screen")
+        list.performScrollToNode(hasTestTag("notice_switch_fast_abstinence"))
+        compose.onNodeWithTag("notice_switch_fast_abstinence", useUnmergedTree = true)
+            .performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("notice_sheet")
+        assertTrue(!runBlocking { store.settings.first() }.pref(NoticeType.FAST_ABSTINENCE).enabled)
+        for (choice in listOf(FridayPenance.MEAT, FridayPenance.OTHER, FridayPenance.OFF)) {
+            if (choice != FridayPenance.MEAT) {
+                list.performScrollToNode(hasTestTag("notice_row_fast_abstinence"))
+                compose.onNodeWithTag("notice_row_fast_abstinence").performSemanticsAction(SemanticsActions.OnClick)
+                waitFor("notice_sheet")
+            }
+            compose.onNodeWithTag("notice_friday_${choice.id}", useUnmergedTree = true).performScrollTo()
+                .performSemanticsAction(SemanticsActions.OnClick)
+            compose.onNodeWithTag("notice_save", useUnmergedTree = true).performScrollTo()
+                .performSemanticsAction(SemanticsActions.OnClick)
+            compose.waitUntil(15_000) {
+                runBlocking { store.settings.first() }.let {
+                    it.fridayPenance == choice && it.pref(NoticeType.FAST_ABSTINENCE).enabled
+                }
+            }
+        }
     }
 
     @Test fun tappingANoticeOpensItsDestination() {
