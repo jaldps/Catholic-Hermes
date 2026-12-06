@@ -20,9 +20,9 @@ internal enum class PenanceDay(val today: LocalizedText, val tomorrow: Localized
     FAST_AND_ABSTINENCE(
         LocalizedText("Hoy · Ayuno y abstinencia", "Today · Fasting and abstinence", "Hoje · Jejum e abstinência"),
         LocalizedText("Mañana es día de ayuno y abstinencia", "Tomorrow is a day of fasting and abstinence", "Amanhã é dia de jejum e abstinência"),
-        LocalizedText("Ayuno de los 18 a los 59 años. Abstinencia desde los 14. (CIC 1252)",
-            "Fasting from ages 18 to 59. Abstinence from age 14. (Can. 1252)",
-            "Jejum dos 18 aos 59 anos. Abstinência a partir dos 14. (Cân. 1252)")),
+        LocalizedText("Ayuno desde los 18 años cumplidos hasta cumplir 59. Abstinencia desde los 14. Una razón de salud o necesidad puede excusar o justificar una dispensa. (CIC 1245, 1252)",
+            "Fasting from your 18th birthday until your 59th. Abstinence from age 14. Health or necessity may excuse you or justify a dispensation. (Cann. 1245, 1252)",
+            "Jejum dos 18 anos completos até completar 59. Abstinência a partir dos 14. Motivos de saúde ou necessidade podem isentar ou justificar uma dispensa. (Cân. 1245, 1252)")),
     ABSTINENCE(
         LocalizedText("Hoy · Abstinencia", "Today · Abstinence", "Hoje · Abstinência"),
         LocalizedText("Mañana es viernes: abstinencia de carne", "Tomorrow is Friday: abstinence from meat", "Amanhã é sexta-feira: abstinência de carne"),
