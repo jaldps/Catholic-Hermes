@@ -144,14 +144,23 @@ class ConfessionInteractionTest {
         assertEquals(before,runBlocking {backup.snapshot()}.copy(createdAt=0))
     }
     @Test @Config(qualifiers = "w360dp-h780dp-xhdpi")
-    fun emptyListIsVisibleWithLargeTextAndThePrivacyNotice() {
+    fun notesWithoutMarkedQuestionsExplainTheListAtLargeText() {
         compose.setContent {
             SanctaFidesTheme(reduceMotion = true, fontScale = 1.3f) { ConfessionScreen(AppLanguage.ES) }
         }
         tab("Mi lista")
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("confession_empty_list").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("confession_empty_list").assertIsDisplayed()
+        compose.onNodeWithText("Tu lista está vacía").assertExists()
         compose.onNodeWithTag("confession_privacy_notice").assertExists()
+
+        val screen = compose.onNodeWithTag("confession_screen")
+        screen.performScrollToNode(hasTestTag("confession_notes"))
+        compose.onNodeWithTag("confession_notes").performTextInput("Nota personal")
+        screen.performScrollToNode(hasTestTag("confession_empty_list"))
+        compose.onNodeWithText("Aún no hay preguntas marcadas").assertExists()
+        compose.onNodeWithText("Tu lista está vacía").assertDoesNotExist()
+        compose.onNodeWithTag("confession_finish_erase").assertExists()
     }
 
     @Test fun androidStateRestorationDropsBothQuestionIdsAndNotes() {
