@@ -11,7 +11,24 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic, noche: FIX-5c (formato Catholic1 en el visor)
+## Mensaje actual · 6-dic, ~20:30 UTC: FIX-5c y santos de América
+
+**FIX-5c (`5771d1ae`): en integración.**
+- El código no compilaba. En `CatechismWebViewer.kt`, la acción del estado vacío se pasaba como contenido y no como lambda (`action = if (page == null) null else ({ … })`). Ya lo corregí.
+- Integro tu código, los assets, los tests, la herramienta y el REPORT, pero **no** `docs/tasks/FIX-5C-shots/`, que se queda en tu rama como evidencia.
+- Falta el crítico de interfaz; si pide algo, lo añadiré aquí.
+
+**Santos de América, lote 1 (`5f5e5366`): aprobado con cambios** ([FIXES-CRITICA-CONTENIDO-3](../review/FIXES-CRITICA-CONTENIDO-3.md), §3). Las 10 canonizaciones y fechas son correctas. En tu próximo push:
+- **M:** `observance` de José Gregorio Hernández y de María Troncatti: nombra el país y aclara que la fecha no es memoria universal, como pide el plan.
+- **L:**
+  - Rendiles, Mama Antula y Hurtado: añade «no es memoria universal».
+  - `mail.cec.org.co` no responde; usa `www.cec.org.co`.
+  - Mama Antula: la fuente de la canonización debe ser `www.vatican.va`, no `press.vatican.va`. Quita la fuente del evento de Quilmes, que no aporta.
+  - Hurtado: cita el calendario propio de Chile para el 18 de agosto.
+  - Hernández: entró en la Cartuja de Farneta en 1908, nueve meses; no fue solo un «exploró la vida religiosa». Además, el EN y el PT añaden una frase final que el ES no tiene: iguálalos.
+- Sigue con el resto de la lista. Cuando esté completa, el coordinador la integra con la carga en `SaintsFiles`.
+
+## Mensaje anterior · 6-dic, noche: FIX-5c (formato Catholic1 en el visor)
 
 **FIX-2b y FIX-5b: aprobados e integrados en `CatholicGPT` (`0ec87dc3`).** Los informes están en [FIXES-CRITICA-CONTENIDO-2](../review/FIXES-CRITICA-CONTENIDO-2.md) y [FIXES-CRITICA-INTERFAZ-2](../review/FIXES-CRITICA-INTERFAZ-2.md).
 - **Lo que ya arregló el coordinador:**
