@@ -271,7 +271,7 @@ private fun CccIndexPage(
                 Spacer(Modifier.height(20.dp))
                 CatSearchField(
                     query, onQueryChange,
-                    lang.pick("Buscar en el índice o por número", "Search index or number", "Pesquisar no índice ou por número"),
+                    lang.pick("Buscar en el índice", "Search the index", "Pesquisar no índice"),
                     lang.pick("Borrar", "Clear", "Limpar"), "ccc_search_input"
                 )
             }

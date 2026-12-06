@@ -966,14 +966,16 @@ fun AppReadingBar(
     start: (@Composable RowScope.() -> Unit)? = null,
     center: (@Composable RowScope.() -> Unit)? = null,
     end: (@Composable RowScope.() -> Unit)? = null,
-    third: (@Composable RowScope.() -> Unit)? = null
+    third: (@Composable RowScope.() -> Unit)? = null,
+    /** Fades content that scrolls under the bar; pass false where nothing scrolls beneath it. */
+    fadeAbove: Boolean = true
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = com.example.ui.theme.LocalAppTextStyles.current
     val veil = androidx.compose.ui.Modifier.drawBehind {
         val fade = 24.dp.toPx()
-        drawRect(
+        if (fadeAbove) drawRect(
             androidx.compose.ui.graphics.Brush.verticalGradient(
                 listOf(androidx.compose.ui.graphics.Color.Transparent, p.canvas), startY = -fade, endY = 0f),
             topLeft = androidx.compose.ui.geometry.Offset(0f, -fade),

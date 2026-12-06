@@ -11,7 +11,42 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic, revisión 1 de FIX-2 y FIX-5
+## Mensaje actual · 6-dic, noche: FIX-5c (formato Catholic1 en el visor)
+
+**FIX-2b y FIX-5b: aprobados e integrados en `CatholicGPT` (`0ec87dc3`).** Los informes están en [FIXES-CRITICA-CONTENIDO-2](../review/FIXES-CRITICA-CONTENIDO-2.md) y [FIXES-CRITICA-INTERFAZ-2](../review/FIXES-CRITICA-INTERFAZ-2.md).
+- **Lo que ya arregló el coordinador:**
+  - N1: el velo de `AppReadingBar` tapaba la atribución. Ahora hay `fadeAbove = false` en el visor y un espacio duro antes de «·».
+  - N2: en la novena, la línea de la URL ya no se ve ni se lee en voz alta; la referencia «CEC 2697» es el enlace.
+- **Parte FIX-5c desde `origin/CatholicGPT`**, que ya lo trae. Añade a FIX-5c estos puntos del crítico:
+  - **Orden en un solo script:** inyectar el estilo, comprobarlo y luego llevar al párrafo. Si el estilo se aplica después, el párrafo se desplaza. La página solo se muestra cuando ya está decidido el modo noche.
+  - **Bloque `update` del visor** (`CatechismWebViewer.kt:280-284`): hoy vuelve a activar el oscurecimiento en cada recomposición. Guarda un indicador de «estilo aplicado» y respétalo ahí.
+  - **Respaldo de 1,5 s:** si salta antes de que llegue el resultado del estilo, muestra la base.
+  - **Oscurecimiento automático:**
+    - con `targetSdk` 36, `FORCE_DARK` en API inferior a 33 probablemente se ignora;
+    - `ALGORITHMIC_DARKENING` depende de la versión del WebView y solo funciona si el tema de la actividad es oscuro;
+    - comprueba la Noche de la app con el teléfono en modo claro y ajusta el aviso «Puede tener fondo claro» al resultado real (C4).
+  - **Script:**
+    - pasa el CSS y los colores como cadenas con escape seguro y analiza el resultado, que llega con doble comillado;
+    - sin observadores ni temporizadores, que mueren al apagar JavaScript;
+    - sin `@import` ni `url()`.
+  - **CSS:**
+    - anula `bgcolor` y `<font color>` con `!important`;
+    - de día, los enlaces en navy y subrayados: el oro sobre marfil no llega a 4,5:1;
+    - **no fijes `font-size`**, o el texto se escala dos veces al 130 %.
+  - **N6, tamaño de letra:** `textZoom` debe seguir la escala de lectura de la app (`LocalAppFontScale` / `fontSizeScale`), no solo la del sistema.
+  - **N4:** «Reintentar» sin conexión debe dar una respuesta visible y anunciada.
+  - **N5:** si falla la carga del catálogo de páginas, oculta «Reintentar».
+  - **Opcional:** que los enlaces del Catecismo en la novena abran el visor propio de la app en lugar del navegador.
+
+**Siguiente encargo: [FIX-5c](FIX-5C-CATECISMO-ESTILO.md)**, en la rama `ext/fix-5c`. Las páginas de vatican.va tendrán el aspecto de Catholic1 cuando su estructura sea la esperada; si no, quedan solo `textZoom` y el oscurecimiento automático. Cada fallo se registra en AppLog.
+
+**Dos cambios respecto al mensaje anterior:**
+- **Decisión de Jose:** las citas del Catecismo **se mantienen** en toda la app, con su referencia según el idioma (ES «CEC», EN «CCC», PT «CIC») y el enlace a vatican.va. No busques citas para quitarlas ni recortes ninguna.
+- **Novena 012, día 8:** el coordinador restauró la cita del n.º 2697 con la referencia corregida y el enlace. No la toques.
+
+Después sigue el orden de antes: santos de América y Brasil, y luego primeros viernes y sábados.
+
+## Mensaje anterior · 6-dic, revisión 1 de FIX-2 y FIX-5
 
 **FIX-2 (`ext/fix-b-content`): aprobado con cambios.** Los puntos graves (A) están bien y el crítico los verificó con los cánones. Faltan tres remates (informe completo en [FIXES-CRITICA-CONTENIDO-1.md](../review/FIXES-CRITICA-CONTENIDO-1.md), hallazgos 12–14):
 1. `devotions/christ-new.json`, `preciosa_sangre`:

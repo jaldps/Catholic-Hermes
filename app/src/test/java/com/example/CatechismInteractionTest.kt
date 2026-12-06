@@ -120,7 +120,7 @@ class CatechismInteractionTest {
         show(initialParagraph = 1324)
         viewer(1324)
         compose.onNodeWithText("You need a connection to read the official text", useUnmergedTree = true).assertExists()
-        compose.onNodeWithText("Text: Libreria Editrice Vaticana · vatican.va", useUnmergedTree = true).assertExists()
+        compose.onNodeWithText("Text: Libreria Editrice Vaticana\u00A0· vatican.va", useUnmergedTree = true).assertExists()
         click("catechism_viewer_retry")
         viewer(1324)
     }

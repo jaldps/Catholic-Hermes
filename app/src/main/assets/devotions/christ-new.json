@@ -13,9 +13,9 @@
     },
     "year": "",
     "primarySanctuary": {
-      "es": "Basílica de la Preciosísima Sangre (Nápoles)",
-      "en": "Basilica of the Most Precious Blood (Naples)",
-      "pt": "Basílica do Preciosíssimo Sangue (Nápoles)"
+      "es": "Basílica de la Santa Sangre (Brujas, Bélgica)",
+      "en": "Basilica of the Holy Blood (Bruges, Belgium)",
+      "pt": "Basílica do Santo Sangue (Bruges, Bélgica)"
     },
     "history": {
       "es": "La devoción a la Preciosísima Sangre de Cristo tiene raíces en la antigüedad cristiana: la Sangre fue venerada como precio de la redención junto con la cruz y la corona de espinas. El papa Pío IX extendió la fiesta a la Iglesia universal el 10 de agosto de 1849. En la reforma del calendario de 1969 la fiesta del 1 de julio se retiró del Calendario Romano General; hoy se conservan una misa votiva y la devoción del mes de julio. El culto se difundió con las cofradías y archicofradías de la Preciosa Sangre. La devoción se une al misterio pascual y a la veneración de las reliquias de la Pasión.",
@@ -28,17 +28,13 @@
       "pt": "O Sangue de Cristo é o preço de nossa redenção e a vida das almas: «o Sangue é a vida» (Dt 12,23). A Igreja venera-o como prova do amor de Cristo, que o derramou até à última gota pela salvação do mundo."
     },
     "promises": null,
-    "miracles": {
-      "es": "La tradición napolitana atestigua el período de la reliquia de la Sangre de san Gennaro; la Iglesia no ha declarado milagros de curación concretos con documentación canónica.",
-      "en": "The Neapolitan tradition attests the miracle of the relic of the Blood of St Januarius; the Church has not declared specific healing miracles with canonical documentation.",
-      "pt": "A tradição napolitana atesta o milagre da relíquia do Sangue de São Januário; a Igreja não declarou milagres de cura concretos com documentação canónica."
-    },
+    "miracles": null,
     "prayer": null,
     "region": "Universal",
     "country": {
-      "es": "Italia / Universal",
-      "en": "Italy / Universal",
-      "pt": "Itália / Universal"
+      "es": "Bélgica / Universal",
+      "en": "Belgium / Universal",
+      "pt": "Bélgica / Universal"
     },
     "recognition": {
       "es": "La antigua fiesta del 1 de julio se conserva en algunos calendarios particulares, no en el Calendario Romano General. La devoción se apoya en la liturgia y en la piedad popular (Directorio sobre la piedad popular y la liturgia, 175-179).",
@@ -53,7 +49,8 @@
     "sources": [
       "Pío IX, decreto Redempti sumus (10-VIII-1849)",
       "Calendario Romano General de 1969; Directorio sobre la piedad popular y la liturgia (2001), nn. 175-179",
-      "Cofradías y archicofradías de la Preciosa Sangre"
+      "Cofradías y archicofradías de la Preciosa Sangre",
+      "Basílica de la Santa Sangre (sitio oficial)"
     ]
   },
   {
@@ -241,9 +238,9 @@
     },
     "year": "",
     "primarySanctuary": {
-      "es": "Basílica del Santísimo Nombre de Jesús (Roma)",
-      "en": "Basilica of the Holy Name of Jesus (Rome)",
-      "pt": "Basílica do Santíssimo Nome de Jesus (Roma)"
+      "es": "Iglesia del Gesù (Santísimo Nombre de Jesús, Roma)",
+      "en": "Church of the Gesù (Most Holy Name of Jesus, Rome)",
+      "pt": "Igreja do Gesù (Santíssimo Nome de Jesus, Roma)"
     },
     "history": {
       "es": "La devoción al Nombre de Jesús es una de las más antiguas: el Nombre revelado en la circuncisión (Lc 2,21) es alabado en las cartas de san Pablo, que invocan a Jesús «por encima de cualquier otro nombre». Los franciscanos promovieron la celebración del Nombre de Jesús; actualmente figura como memoria facultativa el 3 de enero en el Calendario Romano General. La letanía del Santísimo Nombre y el monograma JHS se difundieron en la Iglesia latina como expresión de fe en el Nombre que salva. El Nombre se invoca al comienzo de las obras y en los momentos de peligro. La devoción se une al monograma JHS y a las cofradías del Nombre de Jesús.",
@@ -281,7 +278,8 @@
     "sources": [
       "Calendario Romano General, 3 de enero; USCCB, Liturgical Calendar 2026, p. 14",
       "Letanía del Santísimo Nombre de Jesús",
-      "Cartas de san Pablo (Flp 2,9-11)"
+      "Cartas de san Pablo (Flp 2,9-11)",
+      "Chiesa del Santissimo Nome di Gesù all’Argentina (sitio oficial)"
     ]
   },
   {

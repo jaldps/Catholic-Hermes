@@ -103,7 +103,7 @@ def main():
             else:
                 lt(e.get("theologicalMeaning"), f"{k}.theologicalMeaning", lo=40, hi=120)
             lt(e.get("history"), f"{k}.history", lo=100, hi=220)
-            lt(e.get("miracles"), f"{k}.miracles")
+            if e.get("miracles") is not None: lt(e.get("miracles"), f"{k}.miracles")
             sourced(e.get("promises"), f"{k}.promises", "promises")
             sourced(e.get("prayer"), f"{k}.prayer", "prayer")
             if e.get("region") not in REGIONS: errors.append(f"{k}.region invalid")
