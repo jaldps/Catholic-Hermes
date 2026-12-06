@@ -36,7 +36,7 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
    - N3: en Santos, el filtro «Diciembre» y el encabezado «Diciembre» se repiten uno encima del otro.
    - N4: el subtítulo de «Tu perfil» repite «Perfil».
    - N5: en Confesión, con notas pero sin preguntas, no digas «Tu lista está vacía».
-6. **Dock «Path» y «Rota»:** lo estoy confirmando con Jose. No lo cambies hasta que te lo diga.
+6. **Dock «Path» y «Rota»:** Jose lo confirma. Se queda así.
 
 ## Mensaje anterior · 6-dic, revisión 1 de FIX-1, FIX-4 y santos AAO
 
