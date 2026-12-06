@@ -25,6 +25,8 @@ REPORT con un push por punto. Sin suite larga y sin teléfono.
 
 **Las notas del Catecismo** (FIX-3, último punto) **ya no se hacen.** Jose decidió que el texto deja de estar en la app y se lee en vatican.va con un visor (FIX-5, Chaty). Sáltate ese punto.
 
+**Después de FIX-3:** **[NOVENA-TRANSLATIONS-HERMES.md](NOVENA-TRANSLATIONS-HERMES.md)**. Regla de Jose: ninguna novena se queda en un solo idioma. Traduce al inglés y al portugués la Novena al Santo Niño de Atocha (`215.json`), en la rama `ext/novena-translations`, y entrega un push por cada tres días.
+
 Más adelante: las imágenes de los santos del mundo ([SAINTS-WORLD-PLAN.md](SAINTS-WORLD-PLAN.md), lote 3), cuando estén aprobados los lotes 1 y 2.
 
 ## Mensajes anteriores

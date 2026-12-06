@@ -16,8 +16,8 @@ Reglas de siempre:
 1. **A-14 · Novena de Aguinaldos (`novenas/222.json`).**
    - Edición completa cotejada, con la consideración de cada día y sus oraciones comunes, en el orden tradicional (Fray Fernando de Jesús Larrea, versión de la madre María Ignacia; dominio público).
    - EN y PT: traducción fiel declarada.
-   - Si para algún idioma no se puede completar con garantías, la app debe mostrar la novena **solo en los idiomas disponibles**, con un aviso claro, nunca días vacíos.
-   - Lo mismo para el Niño de Atocha (`215.json`).
+   - Si para algún idioma no se puede completar con garantías, la app debe mostrar la novena **solo en los idiomas disponibles**, con un aviso claro, nunca días vacíos. Esto queda como red de seguridad: **regla de Jose (6-dic), ninguna novena se queda en un solo idioma.**
+   - El Niño de Atocha (`215.json`) lo traduce Hermes (`NOVENA-TRANSLATIONS-HERMES.md`). No lo toques.
    - En `PrayersAndNovenasScreen.kt`: no construir tarjetas de día con el cuerpo vacío.
 2. **A-12 · San Andrés (`235.json`), PT:** quitar la novena navideña equivocada de los días 1–9 y completar los días 10–26 con traducción fiel del texto ES/EN. Muestra la pauta de 15 repeticiones desde el 30-XI.
 3. **A-04 · Ángel de la guarda (`guardian_angel`):**
