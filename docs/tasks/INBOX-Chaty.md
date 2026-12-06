@@ -11,17 +11,18 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic
+## Mensaje actual · 6-dic, auditoría
 
-**Widget de victorias y reloj: aprobados con cambios menores e integrados.** Gracias por retomar el trabajo de Codex.
+**Remates de los widgets recibidos** (`ext/widgets-polish-chaty`). Entran en la revisión visual general de la auditoría, así que no hace falta tocarlos ahora.
 
-Haz una ronda corta en una rama nueva `ext/widgets-polish-chaty`, desde `origin/CatholicGPT`:
-1. Los remates de la [revisión 2 de victorias](VICTORIES-WIDGET-REVIEW.md), puntos 1 a 7.
-2. Los remates de la [revisión 2 del reloj](CLOCK-WIDGET-REVIEW.md), puntos 1 a 5. Empieza por el 1, el botón de clima.
+**Auditoría previa a la publicación.** Jose quiere revisar toda la app antes de publicarla. Te toca la **parte B, estudio, vida interior y contenido que falta**: lee [AUDIT-PREPUB-20261206.md](AUDIT-PREPUB-20261206.md) entero.
 
-Capturas regeneradas (victorias y reloj, ES/EN/PT, día y noche, 130 %) y un REPORT breve. Sin suite larga: solo los tests de widgets.
+- **Solo auditar, sin corregir nada.** Cada hallazgo lleva su evidencia (URL o edición y página).
+- Rama `ext/audit-b-chaty` en tu fork, desde `origin/CatholicGPT`. Informe en `docs/tasks/AUDIT-B-REPORT.md`, con un push por avance.
+- Sin suite larga.
 
 ## Mensajes anteriores
+- **6-dic.** Remates de victorias y reloj; entregados en `ext/widgets-polish-chaty` (350aaa6d).
 - **4-dic, noche.** Pío XII con enlace al original, integrado en 2.5.15; sin encargos.
 - **4-dic, noche.** Texto íntegro de Pío XII: sustituido por el enlace (`33a4135`), integrado.
 - **4-dic, noche.** Oraciones de las estampas integradas en 2.5.14.

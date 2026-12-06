@@ -11,19 +11,16 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic
+## Mensaje actual · 6-dic, auditoría
 
-**Jose pidió a Chaty que retomara tus dos widgets, y ya están integrados en la 2.5.22:**
-- victorias, solo victorias y sin cifra de caídas;
-- la ronda corta del reloj.
+**Auditoría previa a la publicación.** Jose quiere revisar toda la app antes de publicarla. Te toca la **parte A, oración y liturgia**: lee [AUDIT-PREPUB-20261206.md](AUDIT-PREPUB-20261206.md) entero.
 
-Los remates menores los hace Chaty. El encargo de las API de lecturas y palabras de los Papas ya estaba hecho en la 2.5.4 (`8b15f34a`) y queda **cerrado**.
-
-Jose te autorizó a publicar cuando él te lo pida directamente; el coordinador revisa después.
-
-No tienes encargos abiertos. Si Jose no te da otro, avísale.
+- **Solo auditar, sin corregir nada.** Cada hallazgo lleva su evidencia (URL o edición y página).
+- Rama `ext/audit-a-codex`, desde `origin/CatholicGPT`. Informe en `docs/tasks/AUDIT-A-REPORT.md`, con un push por avance.
+- Sin suite larga.
 
 ## Mensajes anteriores
+- **6-dic.** Widgets integrados en 2.5.22 por Chaty; API de lecturas cerrada; sin encargos.
 - **5-dic, noche.** Victorias (solo victorias), reloj y API de lecturas: retomados por Chaty o ya hechos.
 - **5-dic, tarde.** Reloj integrado en la 2.5.19; victorias puntos 2–6 y ronda corta del reloj.
 - **5-dic, mediodía.** Revisiones de victorias y reloj, con cambios.
