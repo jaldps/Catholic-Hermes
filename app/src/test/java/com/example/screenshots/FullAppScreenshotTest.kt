@@ -510,9 +510,13 @@ class FullAppScreenshotTest {
                                 compose.onNodeWithTag("plan_detail_screen").performScrollToNode(hasTestTag("plan_day_title")); compose.waitForIdle()
                             }
                         }
+                        // Saints opens on the current month, so take the first saint row shown.
                         AppDestination.SAINTS -> detail("saint_detail") {
-                            compose.onNodeWithTag("saints_screen").performScrollToNode(hasTestTag("saint_row_francis_de_sales_bishop"))
-                            compose.onNodeWithTag("saint_row_francis_de_sales_bishop").performClick()
+                            val firstSaint = androidx.compose.ui.test.SemanticsMatcher("first saint row") {
+                                it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.TestTag) { null }?.startsWith("saint_row_") == true
+                            }
+                            compose.onNodeWithTag("saints_screen").performScrollToNode(firstSaint)
+                            compose.onAllNodes(firstSaint)[0].performClick()
                             compose.waitForIdle()
                         }
                         AppDestination.CONFESSION -> {
@@ -683,6 +687,8 @@ class FullAppScreenshotTest {
             for (dark in listOf(false, true)) for (tint in listOf("THEME", "LITURGICAL")) {
                 add(Case(411, 1f, AppLanguage.ES, dark, tint, 1))
             }
+            add(Case(360, 1.3f, AppLanguage.ES, false, "THEME", 4))
+            add(Case(360, 1.3f, AppLanguage.PT, true, "THEME", 4))
         }
         cases.forEachIndexed { index, case ->
             widthDp = case.width
@@ -726,19 +732,30 @@ class FullAppScreenshotTest {
                 AppLanguage.EN -> listOf("Home", "Pray", "Read", "Path", "Explore")
                 AppLanguage.PT -> listOf("Início", "Orar", "Ler", "Rota", "Explorar")
             }
+            val measuredSizes = mutableSetOf<Float>()
             AppDestination.tabs.zip(expected).forEach { (destination, label) ->
-                compose.onNodeWithTag(destination.tag).assertTextEquals(label).assertIsDisplayed()
-                compose.onNode(hasText(label) and hasAnyAncestor(hasTestTag(destination.tag)), useUnmergedTree = true)
-                    .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { layout ->
+                val tab = compose.onNodeWithTag(destination.tag).assertTextEquals(label).assertIsDisplayed()
+                val textNode = compose.onNode(hasText(label) and hasAnyAncestor(hasTestTag(destination.tag)), useUnmergedTree = true)
+                val tabBounds = tab.fetchSemanticsNode().boundsInRoot
+                val textBounds = textNode.fetchSemanticsNode().boundsInRoot
+                val minimumInset = with(compose.density) { 7.dp.toPx() }
+                check(textBounds.left - tabBounds.left >= minimumInset && tabBounds.right - textBounds.right >= minimumInset) {
+                    "$case · $label · tab $tabBounds · text $textBounds"
+                }
+                textNode.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { layout ->
                         val results = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
                         layout(results)
                         val text = results.single()
-                        check(text.lineCount == 1 && !text.didOverflowHeight &&
+                        measuredSizes += text.layoutInput.style.fontSize.value
+                        check(text.lineCount == 1 && !text.isLineEllipsized(0) && !text.didOverflowHeight &&
                             text.getLineLeft(0) >= -1f && text.getLineRight(0) <= text.size.width + 1f) {
                             "$case · $label · ${text.size} · ${text.lineCount} lines · " +
                                 "width overflow=${text.didOverflowWidth} height overflow=${text.didOverflowHeight}"
                         }
                     }
+            }
+            check(measuredSizes.singleOrNull()?.let { it >= 11f } == true) {
+                "$case · font sizes $measuredSizes"
             }
             val crop = 128 * 2
             val bitmap = compose.runOnIdle {

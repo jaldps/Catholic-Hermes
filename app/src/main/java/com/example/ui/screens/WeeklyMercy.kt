@@ -37,7 +37,7 @@ internal fun WeeklyMercy(language: AppLanguage, today: LocalDate, onOpenCatechis
     )
     if (show) {
         val source = listOfNotNull(
-            LocalizedText("CIC 2447", "CCC 2447", "CIC 2447").get(language),
+            "${language.catechismAbbreviation} 2447",
             CatechismStructureCatalog.default.structure.articleTitle(2447, language)
         ).joinToString(" · ")
         AppSheet(onDismiss = { show = false }, title = title, tag = "weekly_mercy_sheet") {

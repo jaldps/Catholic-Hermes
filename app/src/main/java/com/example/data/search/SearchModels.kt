@@ -2,7 +2,7 @@ package com.example.data.search
 
 /** The kinds of result the global search groups by. [tag] is the segment used in the stable test tags. */
 enum class SearchType(val tag: String) {
-    /** A Bible or Catechism reference typed as the query ("Jn 3,16", "Sal 23", "CIC 1030"). */
+    /** A Bible or Catechism reference typed as the query ("Jn 3,16", "Sal 23", "CEC 1030"). */
     REFERENCE("reference"),
     PRAYER("prayer"),
     NOVENA("novena"),

@@ -133,8 +133,8 @@ class ReadingPlansLogicTest {
         assertEquals(118, ReadingPlanLinks.bibleTarget("psa 119:89-176", "bundled-es")!!.chapter)
         assertEquals(89, ReadingPlanLinks.bibleTarget("psa 119:89-176", "bundled-es")!!.verse)
         assertEquals(ReadingPlanLinks.bibleTarget("gen 1", "bundled-es")!!.let { it.chapter to it.verse }, 1 to null)
-        assertEquals("CCC 1–8", ReadingPlanLinks.catechismLabel(1..8, true))
-        assertEquals("CIC 8", ReadingPlanLinks.catechismLabel(8..8, false))
+        assertEquals("CCC 1–8", ReadingPlanLinks.catechismLabel(1..8, AppLanguage.EN))
+        assertEquals("CEC 8", ReadingPlanLinks.catechismLabel(8..8, AppLanguage.ES))
     }
 
     @Test fun psalm23InTheBundledSpanishEditionIsTheShepherdAndPsalm51TheMiserere() {

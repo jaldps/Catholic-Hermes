@@ -164,7 +164,7 @@ internal fun WelcomeChoices(language: AppLanguage, onChooseLanguage: () -> Unit 
     }
 }
 
-/** Settings → «Tu camino»: the same profile-and-time choice as the welcome, saved the moment it changes. */
+/** Settings → «Tu perfil»: the same profile-and-time choice as the welcome, saved the moment it changes. */
 @Composable
 internal fun JourneyChoiceSheet(language: AppLanguage, onDismiss: () -> Unit) {
     val context = LocalContext.current
@@ -175,7 +175,7 @@ internal fun JourneyChoiceSheet(language: AppLanguage, onDismiss: () -> Unit) {
     val chosen = profiles?.firstOrNull { it.index == profile }
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
-    AppSheet(onDismiss = onDismiss, title = language.journey("Tu camino", "Your path", "Seu caminho"), tag = "welcome_profile_sheet") {
+    AppSheet(onDismiss = onDismiss, title = language.journey("Tu perfil", "Your profile", "Seu perfil"), tag = "welcome_profile_sheet") {
         Text(
             language.journey("Elige cómo vienes y cuánto tiempo tienes.", "Choose how you are coming and how much time you have.", "Escolha como você vem e quanto tempo tem."),
             style = styles.subhead, color = design.palette.textSecondary, modifier = Modifier.padding(horizontal = 24.dp)
@@ -248,7 +248,7 @@ fun BeginnerJourneyScreen(currentLanguage: AppLanguage, onOpenBible: () -> Unit,
     )
     LazyColumn(Modifier.fillMaxSize().padding(bottom = appScreenInsets().calculateBottomPadding()).testTag("beginner_journey_screen"), contentPadding = PaddingValues(bottom = 32.dp)) {
         item {
-            AppHeroHeader(
+            AppDetailHeader(
                 assetPath = "heroes/lumen/begin.jpg",
                 title = l.journey("Primeros pasos", "Start here", "Primeiros passos"),
                 meta = l.journey("Siete pasos a tu ritmo. Puedes saltar cualquiera.", "Seven steps at your pace. You may skip any step.", "Sete passos no seu ritmo. Você pode pular qualquer um.")
@@ -277,18 +277,17 @@ fun BeginnerJourneyScreen(currentLanguage: AppLanguage, onOpenBible: () -> Unit,
                 }
                 Spacer(Modifier.height(14.dp))
                 Text(l.journey("Fuentes · ", "Sources · ", "Fontes · ") + sources[selected], style = styles.footnote, color = p.textSecondary)
-                if (selected != 0) Row(
-                    Modifier.heightIn(min = 48.dp).lumenPress({ uri.openUri(catechismSource) }, 0.97f).testTag("journey_source"),
-                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
-                ) {
-                    Text(l.journey("Consultar el Catecismo", "Read the Catechism", "Consultar o Catecismo"), style = styles.subhead.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), color = p.accent)
-                    Spacer(Modifier.width(6.dp))
-                    androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Outlined.OpenInNew, null, tint = p.accent, modifier = Modifier.size(16.dp))
-                }
-                if (otherSource != null) AppSecondaryCapsule(
-                    l.journey("Consultar el Código", "Read the Code of Canon Law", "Consultar o Código"),
+                if (selected != 0) AppTextButton(
+                    label = l.journey("Consultar el Catecismo", "Read the Catechism", "Consultar o Catecismo"),
+                    onClick = { uri.openUri(catechismSource) },
+                    modifier = Modifier.testTag("journey_source"),
+                    trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Outlined.OpenInNew
+                )
+                if (otherSource != null) AppTextButton(
+                    label = l.journey("Consultar el Código", "Read the Code of Canon Law", "Consultar o Código (PDF)"),
                     onClick = { uri.openUri(otherSource) },
-                    tag = "journey_canon_source"
+                    modifier = Modifier.testTag("journey_canon_source"),
+                    trailingIcon = androidx.compose.material.icons.Icons.AutoMirrored.Outlined.OpenInNew
                 )
             }
             Spacer(Modifier.height(design.spacing.sectionGap))

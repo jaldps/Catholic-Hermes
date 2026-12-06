@@ -1282,7 +1282,7 @@ private fun TemptationPage(
             ) {
                 Text(
                     lang.pick3(
-                        "La tentación en sí no es pecado. Registrar es opcional: las cifras no juzgan tu culpabilidad ni tu santidad (CIC 2847, 1861).",
+                        "La tentación en sí no es pecado. Registrar es opcional: las cifras no juzgan tu culpabilidad ni tu santidad (CEC 2847, 1861).",
                         "Temptation itself is not sin. Recording is optional: these counts do not judge your guilt or holiness (CCC 2847, 1861).",
                         "A tentação em si não é pecado. Registrar é opcional: os números não julgam a sua culpabilidade nem a sua santidade (CIC 2847, 1861)."
                     ),
@@ -1594,7 +1594,7 @@ private fun FallSheet(
             Spacer(Modifier.height(10.dp))
             Text(
                 lang.pick3(
-                    "Confía en la misericordia de Dios y vuelve a empezar. Haz un acto sincero de contrición; recitar una oración no equivale a recibir la absolución sacramental. Si eres consciente de pecado grave, busca la confesión. Si tienes dudas, pide orientación a un sacerdote (CIC 1451–1453, 1857–1861).",
+                    "Confía en la misericordia de Dios y vuelve a empezar. Haz un acto sincero de contrición; recitar una oración no equivale a recibir la absolución sacramental. Si eres consciente de pecado grave, busca la confesión. Si tienes dudas, pide orientación a un sacerdote (CEC 1451–1453, 1857–1861).",
                     "Trust in God's mercy and begin again. Make a sincere act of contrition; reciting a prayer is not the same as receiving sacramental absolution. If you are conscious of grave sin, seek confession. If you are unsure, ask a priest for guidance (CCC 1451–1453, 1857–1861).",
                     "Confie na misericórdia de Deus e recomece. Faça um ato sincero de contrição; recitar uma oração não equivale a receber a absolvição sacramental. Se tem consciência de pecado grave, procure a confissão. Se tem dúvidas, peça orientação a um sacerdote (CIC 1451–1453, 1857–1861)."
                 ),

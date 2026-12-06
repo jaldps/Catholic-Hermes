@@ -1,6 +1,5 @@
 package com.example.ui.backup
 
-import android.view.WindowManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.*
@@ -14,19 +13,18 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogWindowProvider
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.data.backup.*
 import com.example.data.models.AppLanguage
 import com.example.data.prefs.UserPreferencesStore
+import com.example.ui.components.SecureWindow
 import com.example.ui.design.*
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
@@ -58,15 +56,14 @@ fun BackupSheet(store:UserPreferencesStore,language:AppLanguage,service:BackupSe
             catch(_:Exception) {model.pickerFailed()}
         }
     }
-    AppSheet(onDismiss=::dismiss,modifier=Modifier.imePadding(),title=language.backup("Copia de seguridad","Backup","Cópia de segurança"),tag="backup_sheet") {
-        // Protect the real dialog window; screenshot tests use synthetic fixtures and a Canvas.
-        val view=LocalView.current
-        DisposableEffect(view) {
-            val window=(view.parent as? DialogWindowProvider)?.window
-            val secure=window?.attributes?.flags?.and(WindowManager.LayoutParams.FLAG_SECURE)!=0
-            window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-            onDispose {if(!secure)window?.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)}
-        }
+    AppSheet(
+        onDismiss = ::dismiss,
+        modifier = Modifier.imePadding(),
+        title = language.backup("Copia de seguridad", "Backup", "Cópia de segurança"),
+        tag = "backup_sheet",
+        secure = true
+    ) {
+        SecureWindow()
         BackupContent(state,language,model::startExport,{try {open.launch(arrayOf("*/*"))}catch(_:Exception){model.pickerFailed()}},
             model::export,model::preview,model::selectMode,model::apply,::dismiss,model::reset)
     }

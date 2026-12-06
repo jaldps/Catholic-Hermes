@@ -23,7 +23,6 @@ import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.appScreenInsets
 import com.example.ui.design.appDockInset
-import com.example.ui.design.AppHeroHeader
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -122,7 +121,7 @@ fun SaintsScreenLandscape(
     val keys = remember(all, profiles) { all.filter { it.key in profiles }.map { it.key } }
     val state = rememberAppListDetailState(keys, initialKey, key = "saints_list_detail")
     var query by rememberSaveable(key = "saints_query") { mutableStateOf("") }
-    var month by rememberSaveable(key = "saints_month") { mutableIntStateOf(0) }
+    var month by rememberSaveable(key = "saints_month") { mutableIntStateOf(java.time.LocalDate.now().monthValue) }
     var profilesOnly by rememberSaveable(key = "saints_profiles_only") { mutableStateOf(false) }
     var filtersOpen by rememberSaveable(key = "saints_filters_open") { mutableStateOf(false) }
     fun tr(es: String, en: String, pt: String) = when (currentLanguage) { AppLanguage.ES -> es; AppLanguage.EN -> en; AppLanguage.PT -> pt }
@@ -132,7 +131,7 @@ fun SaintsScreenLandscape(
         state = state,
         modifier = modifier,
         listHeader = {
-            AppHeroHeader(
+            AppDetailHeader(
                 assetPath = "heroes/lumen/saints.jpg",
                 title = tr("Santos", "Saints", "Santos"),
                 eyebrow = tr("Calendario Romano General", "General Roman Calendar", "Calendário Romano Geral")
@@ -141,7 +140,10 @@ fun SaintsScreenLandscape(
         search = {
             AppSearchField(
                 value = query,
-                onValueChange = { query = it },
+                onValueChange = {
+                        if (query.isBlank() && it.isNotBlank()) month = 0
+                        query = it
+                    },
                 placeholder = tr("Buscar un santo", "Search for a saint", "Buscar um santo"),
                 modifier = Modifier.fillMaxWidth().testTag("saints_search")
             )
@@ -443,7 +445,7 @@ private fun SaintsList(
     val design = LocalAppDesign.current
     val gutter = design.spacing.gutter
     var query by rememberSaveable { mutableStateOf("") }
-    var month by rememberSaveable { mutableIntStateOf(0) }
+    var month by rememberSaveable { mutableIntStateOf(java.time.LocalDate.now().monthValue) }
     var profilesOnly by rememberSaveable { mutableStateOf(false) }
     val all = remember { saintCelebrations() }
 
@@ -466,7 +468,7 @@ private fun SaintsList(
         contentPadding = PaddingValues(bottom = 32.dp)
     ) {
         item(key = "title") {
-            AppHeroHeader(
+            AppDetailHeader(
                 assetPath = "heroes/lumen/saints.jpg",
                 title = tr("Santos", "Saints", "Santos"),
                 eyebrow = tr("Calendario Romano General", "General Roman Calendar", "Calendário Romano Geral")
@@ -477,7 +479,10 @@ private fun SaintsList(
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 AppSearchField(
                     value = query,
-                    onValueChange = { query = it },
+                    onValueChange = {
+                        if (query.isBlank() && it.isNotBlank()) month = 0
+                        query = it
+                    },
                     placeholder = tr("Buscar un santo", "Search for a saint", "Buscar um santo"),
                     modifier = Modifier.fillMaxWidth().testTag("saints_search")
                 )

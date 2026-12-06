@@ -783,7 +783,7 @@ private fun refLabel(ref: FoundationRef, repository: CatholicDataRepository, lan
         repository.referenceLabel(ref.reference, language)
     }
     is FoundationRef.CatechismRef -> {
-        val number = language.tr("CIC", "CCC", "CIC") + " " + ref.startParagraph +
+        val number = language.catechismAbbreviation + " " + ref.startParagraph +
             (ref.endParagraph?.let { "–$it" } ?: "")
         listOfNotNull(number, CatechismStructureCatalog.default.structure.articleTitle(ref.startParagraph, language))
             .joinToString(" · ")
@@ -1098,7 +1098,7 @@ internal fun QuestionDeeperBlock(deeper: QuestionDeeper, language: AppLanguage) 
             if (deeper.sources.isNotEmpty()) {
                 Column(Modifier.testTag("qa_deeper_sources")) {
                     SectionHeader(language.tr("Fuentes", "Sources", "Fontes"), topGap = 16.dp)
-                    deeper.sources.forEach { FootnoteText(it) }
+                    deeper.sources.forEach { FootnoteText(language.catechismReference(it)) }
                 }
             }
         }

@@ -143,6 +143,17 @@ class ConfessionInteractionTest {
         compose.onNodeWithTag("confession_notes").performScrollTo().assertTextEquals("")
         assertEquals(before,runBlocking {backup.snapshot()}.copy(createdAt=0))
     }
+    @Test @Config(qualifiers = "w360dp-h780dp-xhdpi")
+    fun emptyListIsVisibleWithLargeTextAndThePrivacyNotice() {
+        compose.setContent {
+            SanctaFidesTheme(reduceMotion = true, fontScale = 1.3f) { ConfessionScreen(AppLanguage.ES) }
+        }
+        tab("Mi lista")
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("confession_empty_list").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("confession_empty_list").assertIsDisplayed()
+        compose.onNodeWithTag("confession_privacy_notice").assertExists()
+    }
+
     @Test fun androidStateRestorationDropsBothQuestionIdsAndNotes() {
         val restorer=StateRestorationTester(compose)
         var registry: androidx.compose.runtime.saveable.SaveableStateRegistry? = null

@@ -495,7 +495,7 @@ fun PrayersAndNovenasScreen(
                     meta = currentLanguage.pick("Oración guiada", "Guided prayer", "Oração guiada"),
                     assetPath = guide.asset,
                     onClick = guide.action,
-                    aspectRatio = if (twoColumns) 0.95f else 1.35f,
+                    aspectRatio = if (twoColumns) 0.95f else 16f / 9f,
                     modifier = cell,
                     tag = guide.tag
                 )
@@ -2516,7 +2516,7 @@ private fun NovenaProvenanceSections(provenance: NovenaProvenance, language: App
                 )
             }
             provenance.sources.forEach {
-                Text(it, style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 4.dp))
+                Text(language.catechismReference(it), style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 4.dp))
             }
         }
     }

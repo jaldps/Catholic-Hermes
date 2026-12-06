@@ -34,6 +34,7 @@ import kotlinx.coroutines.flow.collect
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -147,10 +148,11 @@ fun AppListRow(
     showsNavigationAffordance: Boolean = true,
     selected: Boolean = false,
     onClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    selectedContainerColor: androidx.compose.ui.graphics.Color? = null
 ) = appKit().Row(
     title, subtitle, leadingIcon, trailingText,
-    showsNavigationAffordance, selected, onClick, modifier
+    showsNavigationAffordance, selected, onClick, modifier, selectedContainerColor
 )
 
 @Composable
@@ -187,22 +189,25 @@ fun AppTextButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
-    trailingIcon: ImageVector? = null
+    trailingIcon: ImageVector? = null,
+    externalDestinationDescription: String? = null
 ) {
     val ink = com.example.ui.theme.LocalAppDesign.current.palette.textSecondary
     androidx.compose.material3.TextButton(
         onClick = onClick,
         enabled = enabled,
         colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = ink),
-        modifier = modifier
+        modifier = modifier.semantics {
+            if (externalDestinationDescription != null) stateDescription = externalDestinationDescription
+        }
     ) {
         androidx.compose.material3.Text(label)
         if (trailingIcon != null) {
-            androidx.compose.foundation.layout.Spacer(Modifier.width(6.dp))
+            androidx.compose.foundation.layout.Spacer(Modifier.width(8.dp))
             androidx.compose.material3.Icon(
                 trailingIcon,
                 contentDescription = null,
-                modifier = Modifier.width(16.dp).height(16.dp)
+                modifier = Modifier.width(18.dp).height(18.dp)
             )
         }
     }
@@ -936,7 +941,7 @@ fun AppGuidedPrayerCard(
 ) {
     if (appHasCompactHeight()) CompactGuidedPrayerCard(title, onClick, modifier, assetPath, meta, tag)
     else AppImageCard(title = title, onClick = onClick, modifier = modifier, assetPath = assetPath,
-        meta = meta, aspectRatio = aspectRatio, tag = tag)
+        meta = meta, aspectRatio = aspectRatio, tag = tag, captionVeil = true)
 }
 
 // ------------------------------------------------------------------ reading bar

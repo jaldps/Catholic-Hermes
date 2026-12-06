@@ -12,6 +12,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -134,8 +136,10 @@ class NoticeUiTest {
                 compose.onNodeWithTag("notice_row_fast_abstinence").performSemanticsAction(SemanticsActions.OnClick)
                 waitFor("notice_sheet")
             }
-            compose.onNodeWithTag("notice_friday_${choice.id}", useUnmergedTree = true).performScrollTo()
-                .performSemanticsAction(SemanticsActions.OnClick)
+            val option = compose.onNodeWithTag("notice_friday_${choice.id}", useUnmergedTree = true)
+            assertEquals(Role.RadioButton, option.fetchSemanticsNode().config[SemanticsProperties.Role])
+            option.performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+            assertTrue(option.fetchSemanticsNode().config[SemanticsProperties.Selected])
             compose.onNodeWithTag("notice_save", useUnmergedTree = true).performScrollTo()
                 .performSemanticsAction(SemanticsActions.OnClick)
             compose.waitUntil(15_000) {

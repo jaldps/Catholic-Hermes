@@ -15,7 +15,7 @@ import pathlib
 LANGS = ("es", "en", "pt")
 PERFILES = {"children", "youth", "married", "single", "consecrated"}
 MIN_SECTIONS = 12
-BASIS = re.compile(r"^CIC (\d{1,4})(?:-(\d{1,4}))?$")
+BASIS = re.compile(r"^CEC (\d{1,4})(?:-(\d{1,4}))?$")
 errors, warns = [], []
 
 
@@ -41,7 +41,7 @@ def check_basis(value, where):
         return
     m = BASIS.match(value.strip())
     if not m:
-        errors.append(f"{where}: bad basis {value!r} (expected 'CIC n' or 'CIC n-m')")
+        errors.append(f"{where}: bad basis {value!r} (expected 'CEC n' or 'CEC n-m')")
         return
     a = int(m.group(1))
     b = int(m.group(2)) if m.group(2) else a

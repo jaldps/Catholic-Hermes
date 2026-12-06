@@ -55,7 +55,6 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import com.example.data.liturgy.CalendarRules
 import com.example.data.notices.FridayPenance
-import com.example.data.notices.NoticeStore
 import com.example.data.notices.penanceOn
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -177,6 +176,7 @@ fun HomeScreen(
     // Nullable so previews/screenshot callers that pass no database keep
     // compiling; the fidelity card is the only thing gated on it.
     dao: SanctaFidesDao? = null,
+    fridayPenance: FridayPenance = FridayPenance.OFF,
     liturgicalDay: LiturgicalCalendarDay = PilgrimageAndHabitsData.upcomingLiturgicalDays.first(),
     onOpenReminders: () -> Unit = {},
     /** The magnifier in the header: opens the global search. */
@@ -272,9 +272,6 @@ fun HomeScreen(
     // prayer is now and which is next; the lifecycle clock recomputes it each minute.
     val ritualVersion by MorningRitualLog.version
     val todayDate = now.toLocalDate()
-    val noticeStore = remember(context) { NoticeStore(context) }
-    val reminderSettings by noticeStore.settings.collectAsState(initial = null)
-    val fridayPenance = reminderSettings?.fridayPenance ?: FridayPenance.OFF
     val morningRitualOpened = remember(todayDate, ritualVersion) { MorningRitualLog.openedOn(context, todayDate) }
     val prayerMoment = homePrayerMoment(now.hour, morningRitualOpened)
     val prayerDate = remember(todayDate) { com.example.data.liturgy.CalendarDate(now.year, now.monthValue, now.dayOfMonth) }
