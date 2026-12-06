@@ -510,9 +510,13 @@ class FullAppScreenshotTest {
                                 compose.onNodeWithTag("plan_detail_screen").performScrollToNode(hasTestTag("plan_day_title")); compose.waitForIdle()
                             }
                         }
+                        // Saints opens on the current month, so take the first saint row shown.
                         AppDestination.SAINTS -> detail("saint_detail") {
-                            compose.onNodeWithTag("saints_screen").performScrollToNode(hasTestTag("saint_row_francis_de_sales_bishop"))
-                            compose.onNodeWithTag("saint_row_francis_de_sales_bishop").performClick()
+                            val firstSaint = androidx.compose.ui.test.SemanticsMatcher("first saint row") {
+                                it.config.getOrElseNullable(androidx.compose.ui.semantics.SemanticsProperties.TestTag) { null }?.startsWith("saint_row_") == true
+                            }
+                            compose.onNodeWithTag("saints_screen").performScrollToNode(firstSaint)
+                            compose.onAllNodes(firstSaint)[0].performClick()
                             compose.waitForIdle()
                         }
                         AppDestination.CONFESSION -> {
