@@ -28,6 +28,8 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performScrollToIndex
@@ -623,7 +625,7 @@ class FullAppScreenshotTest {
                     CompositionLocalProvider(LocalInspectionMode provides true) {
                         val items = AppDestination.tabs.map { destination ->
                             val (outline, solid) = com.example.ui.design.AppIcons.pair(destination.iconSlot)
-                            com.example.ui.design.AppNavItem(destination.title(case.lang), outline, solid,
+                            com.example.ui.design.AppNavItem(destination.dockTitle(case.lang), outline, solid,
                                 destination.tag)
                         }
                         com.example.ui.design.AppScaffold("", items, case.active, {}) {}
@@ -635,16 +637,35 @@ class FullAppScreenshotTest {
             compose.waitForIdle()
             compose.runOnUiThread { com.example.LandscapeInsetsHarness.dispatch(compose.activity, heightDp) }
             compose.waitForIdle()
+            val w = widthDp * 2
+            val h = heightDp * 2
+            compose.runOnIdle {
+                val view = appComposeView()
+                view.layoutParams = view.layoutParams.apply { width = w; height = h }
+                view.measure(View.MeasureSpec.makeMeasureSpec(w, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY))
+                view.layout(0, 0, w, h)
+            }
+            compose.waitForIdle()
             val expected = when (case.lang) {
                 AppLanguage.ES -> listOf("Inicio", "Orar", "Leer", "Mi camino", "Explorar")
-                AppLanguage.EN -> listOf("Home", "Pray", "Read", "My path", "Explore")
-                AppLanguage.PT -> listOf("Início", "Orar", "Ler", "Meu caminho", "Explorar")
+                AppLanguage.EN -> listOf("Home", "Pray", "Read", "Path", "Explore")
+                AppLanguage.PT -> listOf("Início", "Orar", "Ler", "Rota", "Explorar")
             }
             AppDestination.tabs.zip(expected).forEach { (destination, label) ->
                 compose.onNodeWithTag(destination.tag).assertTextEquals(label).assertIsDisplayed()
+                compose.onNode(hasText(label) and hasAnyAncestor(hasTestTag(destination.tag)), useUnmergedTree = true)
+                    .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { layout ->
+                        val results = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+                        layout(results)
+                        val text = results.single()
+                        check(text.lineCount == 1 && !text.didOverflowHeight &&
+                            text.getLineLeft(0) >= -1f && text.getLineRight(0) <= text.size.width + 1f) {
+                            "$case · $label · ${text.size} · ${text.lineCount} lines · " +
+                                "width overflow=${text.didOverflowWidth} height overflow=${text.didOverflowHeight}"
+                        }
+                    }
             }
-            val w = widthDp * 2
-            val h = heightDp * 2
             val crop = 128 * 2
             val bitmap = compose.runOnIdle {
                 val view = appComposeView()

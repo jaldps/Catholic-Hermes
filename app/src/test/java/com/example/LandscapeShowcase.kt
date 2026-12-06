@@ -46,7 +46,7 @@ internal fun LandscapeShowcaseScreen(showcase: LandscapeShowcase, language: AppL
     androidx.activity.compose.BackHandler { exited++ }
     val nav = AppDestination.tabs.map { dest ->
         val (icon, selected) = AppIcons.pair(dest.iconSlot)
-        AppNavItem(dest.title(language), icon, selected, dest.tag)
+        AppNavItem(dest.dockTitle(language), icon, selected, dest.tag)
     }
     CompositionLocalProvider(LocalPreferencesStore provides store, LocalInspectionMode provides true) {
         AppScaffold(language.ui("Orar", "Pray", "Orar"), nav, 1, {},

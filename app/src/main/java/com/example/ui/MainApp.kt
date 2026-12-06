@@ -163,6 +163,14 @@ enum class AppDestination(
         AppLanguage.PT -> titlePt
     }
 
+    fun dockTitle(language: AppLanguage): String = if (this == MY_PATH) {
+        when (language) {
+            AppLanguage.ES -> title(language)
+            AppLanguage.EN -> "Path"
+            AppLanguage.PT -> "Rota"
+        }
+    } else title(language)
+
 }
 
 @Composable
@@ -494,7 +502,7 @@ fun MainApp(
     val navItems = tabs.map { destination ->
         val (resting, active) = AppIcons.pair(destination.iconSlot)
         AppNavItem(
-            label = destination.title(currentLanguage),
+            label = destination.dockTitle(currentLanguage),
             icon = resting,
             selectedIcon = active,
             tag = destination.tag

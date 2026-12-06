@@ -111,7 +111,7 @@ class BibleAreaScreenshotTest {
                 SanctaFidesTheme(designLanguage = identity, fontScale = textScale, darkModeSetting = if (dark) "DARK" else "LIGHT") {
                     val nav = AppDestination.tabs.map { destination ->
                         val (resting, active) = AppIcons.pair(destination.iconSlot)
-                        AppNavItem(destination.title(language), resting, selectedIcon = active, tag = destination.tag)
+                        AppNavItem(destination.dockTitle(language), resting, selectedIcon = active, tag = destination.tag)
                     }
                     CompositionLocalProvider(LocalInspectionMode provides true) {
                         key(state) {

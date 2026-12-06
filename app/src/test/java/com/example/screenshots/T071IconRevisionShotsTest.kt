@@ -51,7 +51,7 @@ class T071IconRevisionShotsTest {
                 CompositionLocalProvider(LocalInspectionMode provides true) {
                     val items = AppDestination.tabs.map { d ->
                         val (outline, solid) = AppIcons.pair(d.iconSlot)
-                        AppNavItem(d.title(AppLanguage.ES), outline, solid, d.tag)
+                        AppNavItem(d.dockTitle(AppLanguage.ES), outline, solid, d.tag)
                     }
                     AppScaffold("", items, active.intValue, { active.intValue = it }) { insets ->
                         val p = LocalAppDesign.current.palette

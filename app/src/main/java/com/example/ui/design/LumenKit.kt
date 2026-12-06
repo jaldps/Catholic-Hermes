@@ -458,7 +458,7 @@ object LumenKit : AppKit {
                 Box(Modifier.matchParentSize().liquidPane(shape, design.chromeGlassSpec(live)))
                 val inset = 5.dp
                 // Account for the actual slot and the caption's scaled font, including
-                // the system font scale. Allow two lines before reducing the type size.
+                // the system font scale. Keep the whole caption on one line.
                 val textMeasurer = rememberTextMeasurer()
                 val labelWidth = with(LocalDensity.current) {
                     (((maxWidth - inset * 2) / navItems.size.coerceAtLeast(1)) - 8.dp)
@@ -517,19 +517,16 @@ object LumenKit : AppKit {
                                     fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium)
                                 val fittedSize = remember(item.label, styles.navLabel, labelWidth, textMeasurer) {
                                     val fullLabel = AnnotatedString(item.label)
-                                    val words = item.label.split(' ').map { AnnotatedString(it) }
                                     var fit = styles.navLabel.copy(fontWeight = FontWeight.SemiBold)
-                                    val available = androidx.compose.ui.unit.Constraints(maxWidth = labelWidth)
-                                    while (fit.fontSize.value > 1f && (
-                                        textMeasurer.measure(fullLabel, fit, maxLines = 2, constraints = available).hasVisualOverflow ||
-                                            words.any { textMeasurer.measure(it, fit, softWrap = false, maxLines = 1).size.width > labelWidth }
-                                        )) {
+                                    while (fit.fontSize.value > 1f &&
+                                        textMeasurer.measure(fullLabel, fit, softWrap = false, maxLines = 1).size.width > labelWidth) {
                                         fit = fit.copy(fontSize = (fit.fontSize.value - 0.5f).sp)
                                     }
                                     fit.fontSize
                                 }
-                                Text(item.label, style = labelStyle.copy(fontSize = fittedSize), color = tint,
-                                    textAlign = TextAlign.Center, maxLines = 2)
+                                Text(item.label, modifier = Modifier.fillMaxWidth(),
+                                    style = labelStyle.copy(fontSize = fittedSize), color = tint,
+                                    textAlign = TextAlign.Center, softWrap = false, maxLines = 1)
                             }
                         }
                     }
