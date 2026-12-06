@@ -517,7 +517,7 @@ class FullAppScreenshotTest {
                         }
                         AppDestination.CONFESSION -> {
                             // The erase dialog needs a marked question; the details pass above captures it.
-                            detail("list") { compose.onNodeWithText("Mi lista").performClick(); compose.waitForIdle() }
+                            detail("list") { compose.onNodeWithText(when (language) { AppLanguage.ES -> "Mi lista"; AppLanguage.PT -> "Minha lista"; AppLanguage.EN -> "My list" }).performClick(); compose.waitForIdle() }
                         }
                         AppDestination.SEARCH -> detail("empty") {
                             compose.onNodeWithTag("search_field").performTextInput("zzzzqxt073")
