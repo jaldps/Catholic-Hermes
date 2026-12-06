@@ -10,5 +10,25 @@ Rama `ext/fix-remates-codex-3`, desde `CatholicGPT` en `7262405b`. Sigue el mens
 
 ## Validación
 
-- `git diff --check`: correcto.
-- `:app:compileDebugUnitTestKotlin` terminó con `BUILD SUCCESSFUL`. Se compiló la app y las pruebas. La ejecución de las pruebas queda pendiente según la regla 11 del protocolo de encargos.
+- `git diff --check` y `:app:assembleDebug :app:compileDebugUnitTestKotlin` terminaron correctamente.
+- Pruebas dirigidas en el arnés Android, **21 aprobadas, 0 fallos**. En el primer intento, Robolectric no pudo crear su bloqueo de descarga por usar un directorio de solo lectura. Configuré el directorio de usuario del entorno y repetí las cuatro clases.
+- Lámina de Explorar → «Tu perfil» y Búsqueda → Pedro Calungsod en ES y PT de día y de noche, ES a 360 × 780 dp con texto al 130 %, e inglés de día para documentar el subtítulo. La fecha permanece junta aunque pase a la línea siguiente en la vista estrecha. Capturas del arnés Android. [Lámina de revisión](fix-remates-codex-3-shots/_contact.png).
+
+Comandos de referencia con el entorno Android configurado y el bloqueo compartido de Gradle:
+
+```sh
+flock /tmp/gradle.lock gradle --no-daemon --max-workers=1 --no-configuration-cache :app:assembleDebug :app:compileDebugUnitTestKotlin
+
+flock /tmp/gradle.lock gradle --no-daemon --max-workers=1 --no-configuration-cache :app:testDebugUnitTest \
+  --tests 'com.example.BeginnerJourneyAccessibilityTest' \
+  --tests 'com.example.ConfessionInteractionTest' \
+  --tests 'com.example.GlobalSearchIndexTest' \
+  --tests 'com.example.SaintsWorldCatalogTest'
+
+flock /tmp/gradle.lock gradle --no-daemon --max-workers=1 --no-configuration-cache :app:testDebugUnitTest \
+  --tests 'com.example.screenshots.FullAppScreenshotTest.appleLight' \
+  -Pshots.only=more,search -Pshots.details=remates -Pshots.lang=es \
+  -Pshots.width=360 -Pshots.height=780 -Pshots.scale=1.3
+```
+
+Para los demás paneles usé `appleLight` o `appleDark` con la configuración predeterminada de tamaño, y `-Pshots.lang=es|pt|en` según la columna.
