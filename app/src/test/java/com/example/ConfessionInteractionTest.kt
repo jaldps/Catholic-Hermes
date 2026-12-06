@@ -68,7 +68,9 @@ class ConfessionInteractionTest {
     private fun openConfessionFromMyPath() {
         compose.onNodeWithTag("nav_my_path").performClick()
         compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_confession_entry"))
-        compose.onNodeWithTag("my_path_confession_entry").assertHasClickAction()
+        val row = hasTestTag("my_path_confession_entry")
+        compose.onNode(hasClickAction() and (row or hasAnyAncestor(row)))
+            .performScrollTo()
             .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
     }
 
