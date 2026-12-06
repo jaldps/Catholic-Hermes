@@ -51,5 +51,22 @@ Rama `integ/world-saints`, desde `origin/CatholicGPT` (`47364223`). Encargo: [SA
 - `worldOn` lista la misma ficha una vez en cualquiera de sus fechas; en Santos y en la búsqueda sigue habiendo una sola ficha.
 - Entra la entrega `ext/saints-world-americas-2` de Chaty (`05037072`), y se añade `alsoOn` a Narcisa (12/9).
 
-## Pendiente
-- Crítico Opus de interfaz.
+## Crítica de interfaz (Opus) y correcciones (`a6f9f8f5`)
+- **Primera ronda:** APROBADO CON CAMBIOS, con M1–M5 y L1–L12.
+- **Corregido:**
+  - **M1:** las fuentes web ya no muestran la URL cruda. Son enlaces con el nombre del sitio, numerados si se repite el sitio («vatican.va (1)»). Las citas siguen como texto (`sourceLabels`).
+  - **M2:** la canonización es un `AppTextButton` con icono de abrir fuera y se anuncia «Se abre en el navegador».
+  - **M3:** en tableta, la ficha inicial sigue al ámbito y a la región.
+  - **M4:** la búsqueda es perezosa y se memoriza con `remember`.
+  - **M5:** mientras se busca no hay chips de mes.
+  - **L1:** subtítulo en plural de «Más para hoy».
+  - **L2:** alineación del rótulo «También hoy».
+  - **L3:** fechas con espacio duro.
+  - **L4:** antetítulo «Calendario Romano General» solo cuando no hay santos del mundo.
+  - **L9, L11 y L12:** comentario, mes del arnés y comillas tipográficas.
+- **No aplicado:**
+  - L5, «Mundo» compacto: lo decide Jose; se queda «Del mundo».
+  - L6 y L7: menores.
+  - L8: `SearchSources` repite el formato de fecha.
+  - L10: solo en parte.
+- Pruebas añadidas: `sourceLabels`, `alsoOn` (Narcisa una vez el 8 y una vez el 9 de diciembre) y la vuelta al mes. `SaintsWorldCatalogTest` 5 y `SaintsWorldUiTest` 6, en verde.
