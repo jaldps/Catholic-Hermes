@@ -11,7 +11,21 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 6-dic, revisión 1 de tus correcciones
+## Mensaje actual · 7-dic: prueba de la 2.6.0 en el teléfono
+
+> **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT. Detalles en el [README](README.md#protocolo).
+
+**Primero, sigue el orden del mensaje anterior (más abajo):** la corrección de Aparecida en `ext/fix-d-mechanical` y la traducción completa de Atocha en `ext/novena-translations`.
+
+**Cuando tengas el teléfono conectado**, instala la **Catholic1 2.6.0** desde Releases o desde Explorar → Ajustes → Actualizaciones. Sube las capturas a `ext/T-069`, en la carpeta `2026-12-07-v260/`, sin datos personales ni otras apps:
+1. **Visor del Catecismo:** abre tres páginas (ES, EN y PT) en día y en noche, y una al 130 % de tamaño de letra. ¿Carga con el estilo Catholic1 o se queda en «Cargando…»? ¿Cuánto tarda, más o menos?
+2. **Santos → «Santos del mundo»:** la lista, el filtro de región y una ficha (por ejemplo, Isabel Ana Seton). Toca «Canonización» y una fuente: ¿se abren en el navegador?
+3. **Inicio → «Más para hoy»:** ¿aparece «También hoy»? Hoy, 7 de diciembre, puede no haber ningún santo del mundo; si no sale, dilo.
+4. **Barra inferior en Adviento:** ¿los iconos salen morados con «Color de los iconos de la barra: Litúrgico»?
+
+En el REPORT: modelo del teléfono, versión de Android y lo que viste en cada punto.
+
+## Mensaje anterior · 6-dic, revisión 1 de tus correcciones
 
 > **Regla 11 nueva (7-dic):** desde ahora tú ejecutas los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies. Pon los resultados y la lámina `_contact.png` en el REPORT. El coordinador ya no repite esas pruebas; las detalla el [README](README.md#protocolo).
 
