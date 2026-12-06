@@ -127,9 +127,9 @@
    "pt": "Santa Faustina Kowalska (1905–1938), religiosa polonesa da Congregação de Nossa Senhora da Misericórdia, registrou em seu Diário (nn. 1209–1229) as intenções de uma novena que Jesus lhe pediu, iniciada na Sexta-feira Santa e concluída no sábado anterior à Festa da Misericórdia. Cada dia se leva a Deus um grupo diferente de almas, desde toda a humanidade até as almas do purgatório. Faustina foi canonizada em 30 de abril de 2000 por João Paulo II, que estabeleceu o segundo domingo da Páscoa como Domingo da Divina Misericórdia. A novena costuma ser rezada com o Terço da Divina Misericórdia."
   },
   "approval": {
-   "es": "Una concesión distinta es la indulgencia plenaria del Domingo de la Divina Misericordia. En una iglesia o capilla, participa en las oraciones y devociones en honor de la Divina Misericordia o, ante el Santísimo expuesto o reservado en el sagrario, reza el Padre Nuestro, el Credo y una invocación a Jesús misericordioso. Se requiere confesión sacramental, comunión eucarística, oración por las intenciones del Papa y desapego de todo pecado, incluso venial. El decreto prevé formas para quienes no pueden acudir.",
-   "en": "A separate grant is the plenary indulgence on Divine Mercy Sunday. In a church or chapel, take part in prayers and devotions in honor of Divine Mercy or, before the Blessed Sacrament exposed or reserved in the tabernacle, pray the Our Father, the Creed and an invocation to merciful Jesus. Sacramental confession, Eucharistic Communion, prayer for the Pope’s intentions and detachment from all sin, even venial sin, are required. The decree provides alternatives for those unable to attend.",
-   "pt": "Há também uma concessão distinta: a indulgência plenária do Domingo da Divina Misericórdia. Em igreja ou capela, participe das orações e devoções em honra da Divina Misericórdia ou, diante do Santíssimo Sacramento exposto ou reservado no sacrário, reze o Pai-Nosso, o Credo e uma invocação a Jesus misericordioso. Requer confissão sacramental, comunhão eucarística, oração nas intenções do Papa e desapego de todo pecado, até venial. O decreto prevê outras formas para quem não pode comparecer."
+   "es": "Juan Pablo II canonizó a santa Faustina el 30 de abril de 2000. Sus experiencias pertenecen a la revelación privada y no obligan a creer (CEC 67). La Penitenciaría Apostólica concedió la indulgencia plenaria del Domingo de la Divina Misericordia. En una iglesia u oratorio, participa en las oraciones y devociones en honor de la Divina Misericordia o, ante el Santísimo expuesto o reservado en el sagrario, reza el Padre Nuestro, el Credo y una invocación a Jesús misericordioso. Se requiere confesión sacramental, comunión eucarística, oración por las intenciones del Papa y desapego de todo pecado, incluso venial. El decreto prevé formas para quienes no pueden acudir.",
+   "en": "John Paul II canonized St Faustina on 30 April 2000. Her experiences belong to private revelation and do not require assent (CCC 67). The Apostolic Penitentiary granted the plenary indulgence for Divine Mercy Sunday. In a church or oratory, take part in prayers and devotions in honor of Divine Mercy or, before the Blessed Sacrament exposed or reserved in the tabernacle, pray the Our Father, the Creed and an invocation to merciful Jesus. Sacramental confession, Eucharistic Communion, prayer for the Pope’s intentions and detachment from all sin, even venial sin, are required. The decree provides alternatives for those unable to attend.",
+   "pt": "João Paulo II canonizou santa Faustina em 30 de abril de 2000. Suas experiências pertencem à revelação privada e não obrigam a crer (CIC 67). A Penitenciaria Apostólica concedeu a indulgência plenária do Domingo da Divina Misericórdia. Em igreja ou oratório, participe das orações e devoções em honra da Divina Misericórdia ou, diante do Santíssimo Sacramento exposto ou reservado no sacrário, reze o Pai-Nosso, o Credo e uma invocação a Jesus misericordioso. Requer confissão sacramental, comunhão eucarística, oração nas intenções do Papa e desapego de todo pecado, até venial. O decreto prevê outras formas para quem não pode comparecer."
   },
   "promise": {
    "kind": "SOURCED",
@@ -149,9 +149,9 @@
     "pt": "Diário de Santa Faustina, nn. 1209–1229."
    },
    "conditions": {
-    "es": "El Diario invita a confiar en la misericordia de Dios y a practicarla con el prójimo.",
-    "en": "The Diary calls for trust in God’s mercy and for showing mercy to others.",
-    "pt": "O Diário convida a confiar na misericórdia de Deus e a praticá-la com o próximo."
+    "es": "El Diario invita a confiar en la misericordia de Dios y a practicarla con el prójimo. Dios no queda obligado por una fórmula.",
+    "en": "The Diary calls for trust in God’s mercy and for showing mercy to others. God is not bound by a formula.",
+    "pt": "O Diário convida a confiar na misericórdia de Deus e a praticá-la com o próximo. Deus não fica obrigado por uma fórmula."
    }
   },
   "commercialAdditions": {
@@ -166,7 +166,6 @@
   },
   "sources": [
    "Diario de Santa Faustina Kowalska, nn. 1209–1229",
-   "Penitenciaría Apostólica, decreto del 29-06-2002",
    "Juan Pablo II, canonización de Santa Faustina (30-04-2000)",
    "Penitenciaría Apostólica, decreto del 29-VI-2002: https://www.vatican.va/roman_curia/tribunals/apost_penit/documents/rc_trib_appen_doc_20020629_decree-ii_en.html"
   ]
@@ -688,9 +687,9 @@
   "id": "novena-a-la-virgen-de-la-revelacion",
   "status": "modern",
   "origin": {
-   "es": "Novena moderna de autor desconocido; basada en las apariciones de 1947 en Tre Fontane (Roma).",
-   "en": "Modern novena, author unknown; based on the 1947 apparitions at Tre Fontane (Rome).",
-   "pt": "Novena moderna de autor desconhecido; baseada nas aparições de 1947 em Tre Fontane (Roma)."
+   "es": "Novena moderna de autor desconocido; basada en las apariciones de 1947 en Tre Fontane (Roma). El día 8 cita el Catecismo de la Iglesia Católica, n.º 2697 (CEC 2697), con el texto oficial de vatican.va y su enlace.",
+   "en": "Modern novena, author unknown; based on the 1947 apparitions at Tre Fontane (Rome). Day 8 quotes the Catechism of the Catholic Church, no. 2697 (CCC 2697), in the official vatican.va text, with its link.",
+   "pt": "Novena moderna de autor desconhecido; baseada nas aparições de 1947 em Tre Fontane (Roma). O dia 8 cita o Catecismo da Igreja Católica, n.º 2697 (CIC 2697), no texto oficial do vatican.va, com o seu link."
   },
   "history": {
    "es": "El 12 de abril de 1947, en la gruta de Tre Fontane, en Roma, Bruno Cornacchiola, empleado de tranvías y adventista que, según su propio testimonio, planeaba atentar contra Pío XII, y sus tres hijos refirieron haber visto a la Virgen, que se presentó como «la Virgen de la Revelación» y llamó al rezo del Rosario y a la conversión. Cornacchiola se hizo católico. El Vicariato de Roma encomendó la gruta a los Franciscanos Conventuales en 1956. Son apariciones privadas: no obligan a creer, y no consta una declaración formal de su sobrenaturalidad.",
@@ -738,7 +737,10 @@
   "sources": [
    "Vicariato de Roma: santuario de Tre Fontane (Santa Maria del Terzo Millennio)",
    "DDF, Normas para el discernimiento de presuntos fenómenos sobrenaturales (17-05-2024)",
-   "CIC 67"
+   "CIC 67",
+   "Catecismo 2697 (ES): https://www.vatican.va/archive/catechism_sp/p4s1c3_sp.html",
+   "Catechism 2697 (EN): https://www.vatican.va/archive/ENG0015/__P9J.HTM",
+   "Catecismo 2697 (PT): https://www.vatican.va/archive/cathechism_po/index_new/p4s1cap3_2697-2758_po.html"
   ]
  },
  {

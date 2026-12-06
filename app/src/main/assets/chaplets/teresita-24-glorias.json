@@ -65,7 +65,7 @@
       }
     }
   ],
-  "notes": "Fundación La Santa Faz, tríptico p. 2. Según ese formulario, las 24 cuentas corresponden a 24 Gloria Patri. La súplica a santa Teresita está al final. Se usa el bloque de oración sin la letanía complementaria. Se conserva el identificador de catálogo HZ-08.",
+  "notes": "Fundación La Santa Faz, tríptico p. 2. Según ese formulario, las 24 cuentas corresponden a 24 Gloria Patri. El formulario completo intercala una de las 24 invocaciones entre los Gloria Patri y termina con la súplica a santa Teresita. El lector incluye los Gloria Patri y la súplica. Consulta el tríptico para las 24 invocaciones. El texto español conserva el voseo del original. Se conserva el identificador de catálogo HZ-08.",
   "image": "teresita-24-glorias",
   "variables": [],
   "promise": null,
@@ -74,8 +74,8 @@
   "rights": null,
   "translation": {
     "es": "original",
-    "en": "traducción fiel de Hermes, 2026",
-    "pt": "traducción fiel de Hermes, 2026"
+    "en": "Faithful translation from Spanish, Codex (2026)",
+    "pt": "Tradução fiel do espanhol, Codex (2026)"
   },
   "sources": [
     {

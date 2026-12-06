@@ -177,7 +177,7 @@ class NoticeSelectorTest {
             for (day in dates) {
                 val message = pick(type, day.plusDays(-1))!!
                 assertEquals("Mañana es día de ayuno y abstinencia", message.title)
-                assertTrue(message.body.contains("18 a los 59"))
+                assertTrue(message.body.contains("18 años cumplidos hasta cumplir 59"))
                 assertTrue(message.body.contains("desde los 14"))
             }
             assertEquals("Mañana es viernes: abstinencia de carne",

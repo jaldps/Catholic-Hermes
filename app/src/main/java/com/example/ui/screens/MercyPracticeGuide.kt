@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -53,15 +55,12 @@ internal fun MercyPracticeGuide(language: AppLanguage, practice: MercyPractice, 
     Column(modifier.fillMaxWidth().testTag("mercy_how_to_${practice.name.lowercase()}"), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         if (practice == MercyPractice.NOVENA) {
             Text(tr(
-                "Empieza el Viernes Santo y reza nueve días, hasta el sábado anterior al Domingo de la Divina Misericordia. Cada día ofrece la intención y reza la novena. Puedes añadir la Coronilla ($diary 796, 1209–1229).",
-                "Start on Good Friday and pray for nine days, through the Saturday before Divine Mercy Sunday. Offer each day's intention and pray the novena. You can also pray the Chaplet ($diary 796, 1209–1229).",
-                "Comece na Sexta-feira Santa e reze por nove dias, até o sábado anterior ao Domingo da Divina Misericórdia. Ofereça a intenção de cada dia e reze a novena. Você também pode rezar o Terço ($diary 796, 1209–1229)."
+                "Empieza el Viernes Santo y reza nueve días, hasta el sábado anterior al Domingo de la Divina Misericordia. Cada día ofrece la intención y reza la novena. Puedes añadir la Coronilla ($diary 1209–1229).",
+                "Start on Good Friday and pray for nine days, through the Saturday before Divine Mercy Sunday. Offer each day's intention and pray the novena. You can also pray the Chaplet ($diary 1209–1229).",
+                "Comece na Sexta-feira Santa e reze por nove dias, até o sábado anterior ao Domingo da Divina Misericórdia. Ofereça a intenção de cada dia e reze a novena. Você também pode rezar o Terço ($diary 1209–1229)."
             ), style = styles.body, color = palette.textPrimary)
-            Text(tr(
-                "«En esta novena concederé a las almas toda clase de gracias» ($diary 796). Palabras de Jesús según santa Faustina, en una revelación privada.",
-                "‘In this novena I will grant souls every kind of grace’ ($diary 796). Words of Jesus as recorded by Saint Faustina in a private revelation.",
-                "«Nesta novena concederei às almas toda espécie de graças» ($diary 796). Palavras de Jesus registradas por santa Faustina em uma revelação privada."
-            ), style = styles.footnote, color = palette.textSecondary)
+            Text(tr("Intenciones de cada día", "Daily intentions", "Intenções de cada dia"),
+                style = styles.headline, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
             novenaDays.forEachIndexed { index, (number, intention) ->
                 val day = tr("Día ${index + 1}", "Day ${index + 1}", "Dia ${index + 1}")
                 Text("$day · ${intention.get(language)} · $diary $number", style = styles.callout,
@@ -87,6 +86,11 @@ internal fun MercyPracticeGuide(language: AppLanguage, practice: MercyPractice, 
         }
         if (practice == MercyPractice.CHAPLET) {
             Text(tr(
+                "Sobre la novena de coronillas del Viernes Santo al sábado anterior a la Fiesta, se lee: «En esta novena concederé a las almas toda clase de gracias» ($diary 796). Palabras de Jesús según santa Faustina, en una revelación privada.",
+                "About the novena of chaplets from Good Friday to the Saturday before the Feast, we read: ‘In this novena I will grant souls every kind of grace’ ($diary 796). Words of Jesus as recorded by Saint Faustina in a private revelation.",
+                "Sobre a novena de terços da Sexta-feira Santa ao sábado anterior à Festa, lemos: «Nesta novena concederei às almas toda espécie de graças» ($diary 796). Palavras de Jesus registradas por santa Faustina em uma revelação privada."
+            ), style = styles.footnote, color = palette.textSecondary)
+            Text(tr(
                 "«Te permitiré penetrar en Mi tristeza mortal» ($diary 1320). Palabras de Jesús según santa Faustina, en una revelación privada.",
                 "‘I will let you enter into My mortal sorrow’ ($diary 1320). Words of Jesus as recorded by Saint Faustina in a private revelation.",
                 "«Eu lhe permitirei penetrar em Minha tristeza mortal» ($diary 1320). Palavras de Jesus registradas por santa Faustina em uma revelação privada."
@@ -96,10 +100,18 @@ internal fun MercyPracticeGuide(language: AppLanguage, practice: MercyPractice, 
             style = styles.headline, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
         Text(tr(
             "En el segundo domingo de Pascua, participa en una práctica de piedad en honor de la Divina Misericordia en una iglesia u oratorio. También puedes rezar ante el Santísimo el Padre Nuestro y el Credo, con una invocación a Jesús misericordioso. Para la indulgencia plenaria se requieren confesión, comunión, oración por las intenciones del Papa y desapego de todo pecado, incluso venial.",
-            "On the Second Sunday of Easter, take part in a prayer or devotion in honour of Divine Mercy in a church or chapel. You may also say the Our Father and Creed before the Blessed Sacrament, with an invocation to merciful Jesus. A plenary indulgence also requires Confession, Communion, prayer for the Pope’s intentions and detachment from all sin, even venial sin.",
-            "No segundo domingo da Páscoa, participe de uma prática de piedade em honra da Divina Misericórdia em uma igreja ou capela. Você também pode rezar diante do Santíssimo o Pai-Nosso e o Credo, com uma invocação a Jesus misericordioso. Para a indulgência plenária são necessárias Confissão, Comunhão, oração pelas intenções do Papa e desapego de todo pecado, mesmo venial."
+            "On the Second Sunday of Easter, take part in a prayer or devotion in honour of Divine Mercy in a church or oratory. You may also say the Our Father and Creed before the Blessed Sacrament, with an invocation to merciful Jesus. A plenary indulgence also requires Confession, Communion, prayer for the Pope’s intentions and detachment from all sin, even venial sin.",
+            "No segundo domingo da Páscoa, participe de uma prática de piedade em honra da Divina Misericórdia em uma igreja ou oratório. Você também pode rezar diante do Santíssimo o Pai-Nosso e o Credo, com uma invocação a Jesus misericordioso. Para a indulgência plenária são necessárias Confissão, Comunhão, oração pelas intenções do Papa e desapego de todo pecado, mesmo venial."
         ), style = styles.body, color = palette.textPrimary)
-        AppTextButton(tr("Decreto de la Iglesia · 2002", "Church decree · 2002", "Decreto da Igreja · 2002"),
-            { uri.openUri(decree) }, Modifier.testTag("mercy_indulgence_decree"))
+        Text(tr(
+            "Si ese día no puedes acudir por una causa justa, reza esas oraciones ante una imagen de Jesús misericordioso. Si tampoco puedes hacerlo, únete con la intención a quienes cumplen la obra y ofrece a Dios una oración y tus sufrimientos. Procura estar libre de todo apego al pecado y cumplir las tres condiciones habituales en cuanto te sea posible.",
+            "If on that day you cannot attend for a just reason, say those prayers before an image of merciful Jesus. If even that is impossible, unite yourself in intention to those carrying out the devotion and offer God a prayer and your sufferings. Seek to be free of all attachment to sin and to fulfil the three usual conditions as soon as you can.",
+            "Se nesse dia você não puder comparecer por um motivo justo, reze essas orações diante de uma imagem de Jesus misericordioso. Se nem isso for possível, una-se em intenção aos que cumprem a obra e ofereça a Deus uma oração e seus sofrimentos. Procure estar livre de todo apego ao pecado e cumprir as três condições habituais assim que for possível."
+        ), style = styles.body, color = palette.textPrimary)
+        AppTextButton(
+            tr("Leer el decreto (2002)", "Read the decree (2002)", "Ler o decreto (2002)"),
+            { uri.openUri(decree) }, Modifier.testTag("mercy_indulgence_decree"),
+            trailingIcon = Icons.AutoMirrored.Outlined.OpenInNew
+        )
     }
 }

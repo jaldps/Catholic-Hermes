@@ -186,7 +186,8 @@ fun AppTextButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    enabled: Boolean = true
+    enabled: Boolean = true,
+    trailingIcon: ImageVector? = null
 ) {
     val ink = com.example.ui.theme.LocalAppDesign.current.palette.textSecondary
     androidx.compose.material3.TextButton(
@@ -194,7 +195,17 @@ fun AppTextButton(
         enabled = enabled,
         colors = androidx.compose.material3.ButtonDefaults.textButtonColors(contentColor = ink),
         modifier = modifier
-    ) { androidx.compose.material3.Text(label) }
+    ) {
+        androidx.compose.material3.Text(label)
+        if (trailingIcon != null) {
+            androidx.compose.foundation.layout.Spacer(Modifier.width(6.dp))
+            androidx.compose.material3.Icon(
+                trailingIcon,
+                contentDescription = null,
+                modifier = Modifier.width(16.dp).height(16.dp)
+            )
+        }
+    }
 }
 
 @Composable
@@ -954,14 +965,16 @@ fun AppReadingBar(
     start: (@Composable RowScope.() -> Unit)? = null,
     center: (@Composable RowScope.() -> Unit)? = null,
     end: (@Composable RowScope.() -> Unit)? = null,
-    third: (@Composable RowScope.() -> Unit)? = null
+    third: (@Composable RowScope.() -> Unit)? = null,
+    /** Fades content that scrolls under the bar; pass false where nothing scrolls beneath it. */
+    fadeAbove: Boolean = true
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = com.example.ui.theme.LocalAppTextStyles.current
     val veil = androidx.compose.ui.Modifier.drawBehind {
         val fade = 24.dp.toPx()
-        drawRect(
+        if (fadeAbove) drawRect(
             androidx.compose.ui.graphics.Brush.verticalGradient(
                 listOf(androidx.compose.ui.graphics.Color.Transparent, p.canvas), startY = -fade, endY = 0f),
             topLeft = androidx.compose.ui.geometry.Offset(0f, -fade),
