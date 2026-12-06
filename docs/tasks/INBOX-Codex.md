@@ -55,7 +55,10 @@ Haz los remates en una rama nueva, `ext/fix-remates-codex`, desde `origin/Cathol
 
   Busca todos con grep. EN dice «CCC»; PT dice «CIC» para el Catecismo y «Código de Direito Canônico» escrito completo.
 - **A2. Confesión en horizontal:** las pestañas «Mi lista» y «Sacramento» deben pintar su contenido, y debe aparecer «Terminar y borrar». Usa `AppSegmentedTabs` con estado de selección, igual que en vertical.
-- **A3. Cabecera de Confesión:** es pantalla hija, así que va con `AppDetailHeader` y `title1`. Lo mismo para Santos, que además debe abrir en el mes actual.
+- **A3. Cabeceras de las pantallas hijas:** `AppDetailHeader` con `title1` en Confesión, Recordatorios, Primeros pasos y Santos, como ya hace Versiones. Además, Santos debe abrir en el mes actual.
+- **A10. «Descubre» en Explorar:** que Santos no quede sola en la última fila de la cuadrícula.
+- **A11. Versiones de noche:** la fila elegida usa `surface.sunken`, no el gris oliva.
+- **A12. Ajuste «Tu camino» en Explorar:** cámbialo a «Tu perfil», para no confundirlo con la pestaña «Mi camino».
 - **A4.** `BackupSheet` debe usar también `SecureWindow`, para que al salir no se quite el `FLAG_SECURE`.
 - **A5. Primeros pasos:**
   - el mismo componente para «Consultar el Catecismo» y «Consultar el Código»;
