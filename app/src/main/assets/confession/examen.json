@@ -10,7 +10,7 @@
       "intro": {
         "es": "Un examen sencillo para ayudarte a hablar con Dios de lo que haces cada día, con palabras que puedas entender.",
         "en": "A simple examination to help you speak with God about what you do each day, in words you can understand.",
-        "pt": "Um exame simples para te ajudar a falar com Deus do que fazes cada dia, com palavras que podes entender."
+        "pt": "Um exame simples para ajudar você a falar com Deus sobre o que faz a cada dia, com palavras que possa entender."
       },
       "sections": [
         {
@@ -23,9 +23,9 @@
           "basis": "CIC 2083-2141",
           "questions": [
             {
-              "es": "¿He rezado con atención y ganas, o solo por costumbre?",
-              "en": "Have I prayed with attention and desire, or only out of habit?",
-              "pt": "Rezei com atenção e vontade, ou só por costume?"
+              "es": "¿He procurado rezar con atención, aunque a veces me cueste?",
+              "en": "Have I tried to pray attentively, even when it is difficult?",
+              "pt": "Procurei rezar com atenção, mesmo quando foi difícil?"
             },
             {
               "es": "¿He puesto a Dios en primer lugar en mi día, o lo he dejado para el final?",
@@ -39,8 +39,8 @@
             },
             {
               "es": "¿He dado gracias a Dios por lo que tengo?",
-              "en": "Have I given thanks to God for what I have?",
-              "pt": "Agradeceu a Deus pelo que tem?"
+              "en": "Have I thanked God for what I have?",
+              "pt": "Agradeci a Deus pelo que tenho?"
             }
           ]
         },
@@ -85,14 +85,14 @@
           "basis": "CIC 2168-2195",
           "questions": [
             {
-              "es": "¿He asistido a misa los domingos y fiestas, o me he quedado sin venir?",
-              "en": "Have I attended Mass on Sundays and feast days, or stayed away?",
-              "pt": "Assisti à missa aos domingos e festas, ou fiquei sem vir?"
+              "es": "¿He participado en la misa de los domingos y fiestas de precepto cuando me ha sido posible?",
+              "en": "Have I attended Mass on Sundays and holy days of obligation when I was able to?",
+              "pt": "Participei da Missa aos domingos e dias santos de guarda quando pude?"
             },
             {
-              "es": "¿He atendido en misa o he estado distraído a propósito?",
-              "en": "Have I paid attention in Mass, or distracted myself on purpose?",
-              "pt": "Atendi na missa, ou distraí-me de propósito?"
+              "es": "¿He procurado atender en misa sin distraerme a propósito?",
+              "en": "Have I tried to pay attention at Mass without deliberately distracting myself?",
+              "pt": "Procurei prestar atenção à Missa sem me distrair de propósito?"
             },
             {
               "es": "¿He hecho trabajos innecesarios los domingos?",
@@ -116,9 +116,9 @@
           "basis": "CIC 2196-2257",
           "questions": [
             {
-              "es": "¿He obedecido a mis padres con respeto y sin pereza?",
-              "en": "Have I obeyed my parents with respect and without laziness?",
-              "pt": "Obedeci aos meus pais com respeito e sem preguiça?"
+              "es": "¿He obedecido con respeto a mis padres en lo que es justo y seguro?",
+              "en": "Have I respectfully obeyed my parents in what is right and safe?",
+              "pt": "Obedeci aos meus pais com respeito naquilo que é justo e seguro?"
             },
             {
               "es": "¿He tratado con cariño a mis hermanos y a mi familia?",
@@ -245,9 +245,9 @@
               "pt": "Disse mentiras?"
             },
             {
-              "es": "¿He contado secretos o dichos que dañan a otros?",
-              "en": "Have I repeated secrets or remarks that harm others?",
-              "pt": "Contei segredos ou ditos que prejudicam os outros?"
+              "es": "¿He evitado divulgar secretos que dañen a otros? Si alguien me hace daño o me pide guardar un secreto peligroso, puedo contárselo a un adulto de confianza.",
+              "en": "Have I avoided spreading secrets that harm others? If someone hurts me or asks me to keep a dangerous secret, I can tell a trusted adult.",
+              "pt": "Evitei espalhar segredos que prejudiquem os outros? Se alguém me machucar ou pedir que eu guarde um segredo perigoso, posso contar a um adulto de confiança."
             },
             {
               "es": "¿He acusado a alguien sin saber si era verdad?",
@@ -333,14 +333,14 @@
           "basis": "CIC 2041-2043",
           "questions": [
             {
-              "es": "¿He oído misa entera los domingos?",
-              "en": "Have I heard Mass in full on Sundays?",
-              "pt": "Ouvi missa inteira aos domingos?"
+              "es": "¿He procurado participar en toda la misa dominical cuando he podido?",
+              "en": "Have I tried to take part in the whole Sunday Mass when I could?",
+              "pt": "Procurei participar de toda a Missa dominical quando pude?"
             },
             {
-              "es": "¿He confesado mis pecados y comulgado en la Pascua, al menos una vez?",
-              "en": "Have I confessed my sins and received Communion at Easter at least once?",
-              "pt": "Confessei os meus pecados e comunguei na Páscoa ao menos uma vez?"
+              "es": "¿He confesado los pecados graves al menos una vez al año? Si ya hice la Primera Comunión, ¿he comulgado en Pascua, o en otro momento por causa justa?",
+              "en": "Have I confessed grave sins at least once a year? If I have made my First Communion, have I received Communion at Easter, or at another time for a just cause?",
+              "pt": "Confessei os pecados graves pelo menos uma vez por ano? Se já fiz a Primeira Comunhão, comunguei na Páscoa ou em outro momento por justa causa?"
             },
             {
               "es": "¿He procurado vivir los días de penitencia con pequeñas obras de amor, oración y ayuda a los demás, según mi edad?",
@@ -397,7 +397,7 @@
       "intro": {
         "es": "Un examen para revisar tu vida ante Dios con sinceridad y confianza, sin miedo y sin morbosidad.",
         "en": "An examination to review your life before God with sincerity and trust, without fear and without morbidity.",
-        "pt": "Um exame para rever a tua vida diante de Deus com sinceridade e confiança, sem medo nem morbidez."
+        "pt": "Um exame para rever sua vida diante de Deus com sinceridade e confiança, sem medo nem morbidez."
       },
       "sections": [
         {
@@ -536,7 +536,7 @@
             {
               "es": "¿He hecho daño a otros con peleas, burlas o exclusiones?",
               "en": "Have I harmed others through fights, mockery or exclusion?",
-              "pt": "Causa dano aos outros com brigas, zombarias ou exclusões?"
+              "pt": "Causei dano aos outros com brigas, zombarias ou exclusões?"
             },
             {
               "es": "¿He cuidado mi vida y mi salud, evitando lo que me hace daño?",
@@ -637,9 +637,9 @@
               "pt": "Espalhei rumores ou falei mal dos outros sem confirmar?"
             },
             {
-              "es": "¿He guardado los secretos que me confiaron?",
-              "en": "Have I kept the secrets entrusted to me?",
-              "pt": "Guardei os segredos que me confiaram?"
+              "es": "¿He respetado las confidencias legítimas, sin ocultar abusos, peligros o daños que deban comunicarse?",
+              "en": "Have I respected legitimate confidences without concealing abuse, danger or harm that should be reported?",
+              "pt": "Respeitei as confidências legítimas sem ocultar abusos, perigos ou danos que precisem ser comunicados?"
             },
             {
               "es": "¿He defendido a quien hablan mal sin razón?",
@@ -725,14 +725,14 @@
               "pt": "Cumpri o preceito da missa dominical e das festas?"
             },
             {
-              "es": "¿Me he confesado y he comulgado al menos una vez al año?",
-              "en": "Have I confessed and received Communion at least once a year?",
-              "pt": "Confessei e comunguei ao menos uma vez ao ano?"
+              "es": "¿He confesado los pecados graves al menos una vez al año y recibido la Comunión en Pascua, o en otro momento por causa justa?",
+              "en": "Have I confessed grave sins at least once a year and received Communion at Easter, or at another time for a just cause?",
+              "pt": "Confessei os pecados graves pelo menos uma vez por ano e recebi a Comunhão na Páscoa ou em outro momento por justa causa?"
             },
             {
-              "es": "¿He guardado el ayuno y la abstinencia los días establecidos?",
-              "en": "Have I kept the fast and abstinence on the appointed days?",
-              "pt": "Guardei o jejum e a abstinência nos dias estabelecidos?"
+              "es": "¿He observado el ayuno y la abstinencia cuando me obligan según mi edad, salud y las normas de la Iglesia?",
+              "en": "Have I observed fasting and abstinence when required according to my age, health and Church norms?",
+              "pt": "Observei o jejum e a abstinência quando me obrigam, conforme minha idade, saúde e as normas da Igreja?"
             },
             {
               "es": "¿He colaborado con la Iglesia según mis posibilidades?",
@@ -767,8 +767,8 @@
             },
             {
               "es": "¿He consolado al triste y perdonado al que me ofendió?",
-              "en": "Have I consoled the sad and forgiven the one who offended me?",
-              "pt": "Consoliez o triste e perdoei quem me ofendeu?"
+              "en": "Have I comforted the sorrowful and forgiven those who offended me?",
+              "pt": "Consolei quem estava triste e perdoei quem me ofendeu?"
             }
           ]
         }
@@ -784,7 +784,7 @@
       "intro": {
         "es": "Un examen pensado para quienes viven el matrimonio y la familia, con sus deberes propios.",
         "en": "An examination for those who live marriage and family life, with their own duties.",
-        "pt": "Um exame pensado para quem vive o matrimônio e a família, com os seus deveres próprios."
+        "pt": "Um exame pensado para quem vive o matrimônio e a vida familiar, com seus deveres próprios."
       },
       "sections": [
         {
@@ -895,9 +895,9 @@
               "pt": "Honrei os meus pais e cuidei deles?"
             },
             {
-              "es": "¿He sido fiel a mi cónyuge y guardado la promesa del matrimonio?",
-              "en": "Have I been faithful to my spouse and kept the promise of marriage?",
-              "pt": "Fui fiel ao meu cônjuge e guardei a promessa do matrimônio?"
+              "es": "¿He compartido con mi cónyuge las responsabilidades familiares con justicia y generosidad?",
+              "en": "Have I shared family responsibilities with my spouse fairly and generously?",
+              "pt": "Compartilhei as responsabilidades familiares com meu cônjuge com justiça e generosidade?"
             },
             {
               "es": "¿He educado a mis hijos en la fe y en las virtudes?",
@@ -1029,9 +1029,9 @@
               "pt": "Evitei a calúnia, a maledicência e os rumores?"
             },
             {
-              "es": "¿He guardado la confianza que otros me han dado?",
-              "en": "Have I kept the trust others have placed in me?",
-              "pt": "Guardei a confiança que os outros me deram?"
+              "es": "¿He respetado las confidencias legítimas, sin ocultar abusos, peligros o daños que deban comunicarse?",
+              "en": "Have I respected legitimate confidences without concealing abuse, danger or harm that should be reported?",
+              "pt": "Respeitei as confidências legítimas sem ocultar abusos, perigos ou danos que precisem ser comunicados?"
             },
             {
               "es": "¿He reparado el daño cuando he hablado mal de alguien?",
@@ -1096,9 +1096,9 @@
               "pt": "Fui grato pelo que Deus nos deu?"
             },
             {
-              "es": "¿He sido generoso con los necesitados?",
-              "en": "Have I been generous with those in need?",
-              "pt": "Fui generoso com os necessitados?"
+              "es": "¿He evitado comparar nuestros bienes con los de otras familias por envidia o afán de aparentar?",
+              "en": "Have I avoided comparing our possessions with other families' out of envy or a desire to impress?",
+              "pt": "Evitei comparar nossos bens com os de outras famílias por inveja ou desejo de ostentar?"
             }
           ]
         },
@@ -1117,14 +1117,14 @@
               "pt": "Cumpri os preceitos da Igreja e ensinei a minha família a cumpri-los?"
             },
             {
-              "es": "¿Me he confesado y comulgado en la Pascua de resurrección?",
-              "en": "Have I confessed and received Communion at the Easter season?",
-              "pt": "Confessei e comunguei no tempo Pascal?"
+              "es": "¿He confesado los pecados graves al menos una vez al año y recibido la Comunión en Pascua, o en otro momento por causa justa?",
+              "en": "Have I confessed grave sins at least once a year and received Communion at Easter, or at another time for a just cause?",
+              "pt": "Confessei os pecados graves pelo menos uma vez por ano e recebi a Comunhão na Páscoa ou em outro momento por justa causa?"
             },
             {
-              "es": "¿He guardado el ayuno y la abstinencia?",
-              "en": "Have I kept the fast and abstinence?",
-              "pt": "Guardei o jejum e a abstinência?"
+              "es": "¿He observado el ayuno y la abstinencia cuando me obligan según mi edad, salud y las normas de la Iglesia?",
+              "en": "Have I observed fasting and abstinence when required according to my age, health and Church norms?",
+              "pt": "Observei o jejum e a abstinência quando me obrigam, conforme minha idade, saúde e as normas da Igreja?"
             },
             {
               "es": "¿He sostenido a la Iglesia y a las obras de caridad?",
@@ -1181,7 +1181,7 @@
       "intro": {
         "es": "Un examen para quien vive la soltería, con sus deberes y su vocación propia.",
         "en": "An examination for those who live the single life, with its duties and its own vocation.",
-        "pt": "Um exame para quem vive a solteiria, com os seus deveres e a sua vocação própria."
+        "pt": "Um exame para quem vive a solteirice, com seus deveres e sua vocação própria."
       },
       "sections": [
         {
@@ -1266,9 +1266,9 @@
               "pt": "Respeitei o descanso e a oração do domingo?"
             },
             {
-              "es": "¿He elegido un trabajo que me permita santificar las fiestas?",
-              "en": "Have I chosen work that lets me sanctify feast days?",
-              "pt": "Escolhi um trabalho que me permite santificar as festas?"
+              "es": "¿He procurado organizar mi trabajo, en la medida de mis posibilidades, para santificar las fiestas?",
+              "en": "Have I tried, as far as possible, to arrange my work so I can keep holy days sacred?",
+              "pt": "Procurei organizar meu trabalho, na medida do possível, para santificar os dias santos?"
             },
             {
               "es": "¿He aprovechado el domingo para servir a otros?",
@@ -1302,9 +1302,9 @@
               "pt": "Cuidei dos meus irmãos, avós ou familiares necessitados?"
             },
             {
-              "es": "¿He usado bien la libertad que da no tener obligaciones de familia?",
-              "en": "Have I used well the freedom that comes from having no family duties?",
-              "pt": "Usei bem a liberdade de não ter obrigações de família?"
+              "es": "¿He usado mi libertad para cumplir mis responsabilidades y servir a quienes me necesitan?",
+              "en": "Have I used my freedom to fulfil my responsibilities and serve those who need me?",
+              "pt": "Usei minha liberdade para cumprir minhas responsabilidades e servir a quem precisa de mim?"
             }
           ]
         },
@@ -1421,9 +1421,9 @@
               "pt": "Evitei a maledicência, a calúnia e a inveja no falar?"
             },
             {
-              "es": "¿He guardado los secretos que me confiaron?",
-              "en": "Have I kept the secrets entrusted to me?",
-              "pt": "Guardei os segredos que me confiaram?"
+              "es": "¿He respetado las confidencias legítimas, sin ocultar abusos, peligros o daños que deban comunicarse?",
+              "en": "Have I respected legitimate confidences without concealing abuse, danger or harm that should be reported?",
+              "pt": "Respeitei as confidências legítimas sem ocultar abusos, perigos ou danos que precisem ser comunicados?"
             },
             {
               "es": "¿He hablado bien de los ausentes y defendido su fama?",
@@ -1509,14 +1509,14 @@
               "pt": "Cumpri os preceitos da Igreja?"
             },
             {
-              "es": "¿Me he confesado y comulgado al menos una vez al año?",
-              "en": "Have I confessed and received Communion at least once a year?",
-              "pt": "Confessei e comunguei ao menos uma vez ao ano?"
+              "es": "¿He confesado los pecados graves al menos una vez al año y recibido la Comunión en Pascua, o en otro momento por causa justa?",
+              "en": "Have I confessed grave sins at least once a year and received Communion at Easter, or at another time for a just cause?",
+              "pt": "Confessei os pecados graves pelo menos uma vez por ano e recebi a Comunhão na Páscoa ou em outro momento por justa causa?"
             },
             {
-              "es": "¿He guardado el ayuno y la abstinencia?",
-              "en": "Have I kept the fast and abstinence?",
-              "pt": "Guardei o jejum e a abstinência?"
+              "es": "¿He observado el ayuno y la abstinencia cuando me obligan según mi edad, salud y las normas de la Iglesia?",
+              "en": "Have I observed fasting and abstinence when required according to my age, health and Church norms?",
+              "pt": "Observei o jejum e a abstinência quando me obrigam, conforme minha idade, saúde e as normas da Igreja?"
             },
             {
               "es": "¿He colaborado con la Iglesia según mis posibilidades?",
@@ -1571,9 +1571,9 @@
         "pt": "Consagrados"
       },
       "intro": {
-        "es": "Un examen para religiosos, religiosas y sacerdotes, con los votos y el carisma que profesan.",
-        "en": "An examination for religious and priests, with the vows and charism they profess.",
-        "pt": "Um exame para religiosos e sacerdotes, com os votos e o carisma que professam."
+        "es": "Un examen para personas consagradas y sacerdotes. Considera solo los compromisos, las responsabilidades y la forma de vida que realmente te corresponden.",
+        "en": "An examination for consecrated people and priests. Consider only the commitments, responsibilities and form of life that actually apply to you.",
+        "pt": "Um exame para pessoas consagradas e sacerdotes. Considere apenas os compromissos, as responsabilidades e a forma de vida que realmente se aplicam a você."
       },
       "sections": [
         {
@@ -1586,9 +1586,9 @@
           "basis": "CIC 2083-2141",
           "questions": [
             {
-              "es": "¿He guardado fidelidad a mis votos y al carisma de mi instituto?",
-              "en": "Have I kept faithfulness to my vows and to the charism of my institute?",
-              "pt": "Guardei fidelidade aos meus votos e ao carisma do meu instituto?"
+              "es": "¿He sido fiel a los compromisos propios de mi vocación y, cuando corresponde, a los votos y al carisma de mi instituto?",
+              "en": "Have I been faithful to the commitments of my vocation and, where applicable, to my vows and my institute's charism?",
+              "pt": "Fui fiel aos compromissos da minha vocação e, quando cabível, aos votos e ao carisma do meu instituto?"
             },
             {
               "es": "¿He dado a Dios el primer lugar por encima del trabajo y de la comunidad?",
@@ -1684,9 +1684,9 @@
               "pt": "Honrei os meus pais e a minha família segundo o meu estado?"
             },
             {
-              "es": "¿He guardado la obediencia y la caridad con los superiores y con los hermanos?",
-              "en": "Have I kept obedience and charity toward superiors and brothers?",
-              "pt": "Guardei a obediência e a caridade com os superiores e os irmãos?"
+              "es": "¿He vivido la obediencia legítima y la caridad con quienes ejercen autoridad y con quienes conviven conmigo?",
+              "en": "Have I practised legitimate obedience and charity toward those in authority and those with whom I live?",
+              "pt": "Vivi a obediência legítima e a caridade com quem exerce autoridade e com quem convive comigo?"
             },
             {
               "es": "¿He tratado con respeto a quienes me han sido confiados en la comunidad?",
@@ -1751,14 +1751,14 @@
               "pt": "Tratei todos com respeito e sem confundir a caridade com afeição?"
             },
             {
-              "es": "¿He sido fiel al voto de castidad en la vida cotidiana?",
-              "en": "Have I been faithful to the vow of chastity in daily life?",
-              "pt": "Fui fiel ao voto de castidade na vida cotidiana?"
+              "es": "¿He sido fiel a los compromisos de castidad propios de mi estado de vida?",
+              "en": "Have I been faithful to the commitments of chastity proper to my state of life?",
+              "pt": "Fui fiel aos compromissos de castidade próprios do meu estado de vida?"
             },
             {
-              "es": "¿He dado testimonio de la virginidad consagrada?",
-              "en": "Have I borne witness to consecrated virginity?",
-              "pt": "Dei testemunho da virgindade consagrada?"
+              "es": "¿He dado testimonio de una entrega a Dios que respeta la dignidad de cada persona?",
+              "en": "Have I borne witness to dedication to God that respects every person's dignity?",
+              "pt": "Dei testemunho de uma entrega a Deus que respeita a dignidade de cada pessoa?"
             }
           ]
         },
@@ -1813,9 +1813,9 @@
               "pt": "Evitei a maledicência e os rumores?"
             },
             {
-              "es": "¿He guardado la confianza y los secretos que me confiaron?",
-              "en": "Have I kept the trust and secrets entrusted to me?",
-              "pt": "Guardei a confiança e os segredos que me confiaram?"
+              "es": "Fuera del sigilo sacramental, ¿he respetado las confidencias legítimas sin ocultar abusos, peligros o daños que deban comunicarse?",
+              "en": "Outside the sacramental seal, have I respected legitimate confidences without concealing abuse, danger or harm that should be reported?",
+              "pt": "Fora do sigilo sacramental, respeitei as confidências legítimas sem ocultar abusos, perigos ou danos que precisem ser comunicados?"
             },
             {
               "es": "¿He sido sencillo en el trato y veraz en el testimonio?",
@@ -1901,14 +1901,14 @@
               "pt": "Cumpri fielmente os preceitos da Igreja?"
             },
             {
-              "es": "¿He dado ejemplo a los fieles en el cumplimiento de los preceptos?",
-              "en": "Have I given the faithful example in keeping the precepts?",
-              "pt": "Dei aos fiéis exemplo no cumprimento dos preceitos?"
+              "es": "¿He confesado los pecados graves al menos una vez al año y recibido la Comunión en Pascua, o en otro momento por causa justa?",
+              "en": "Have I confessed grave sins at least once a year and received Communion at Easter, or at another time for a just cause?",
+              "pt": "Confessei os pecados graves pelo menos uma vez por ano e recebi a Comunhão na Páscoa ou em outro momento por justa causa?"
             },
             {
-              "es": "¿He guardado el ayuno y la abstinencia?",
-              "en": "Have I kept the fast and abstinence?",
-              "pt": "Guardei o jejum e a abstinência?"
+              "es": "¿He observado el ayuno y la abstinencia cuando me obligan según mi edad, salud y las normas de la Iglesia?",
+              "en": "Have I observed fasting and abstinence when required according to my age, health and Church norms?",
+              "pt": "Observei o jejum e a abstinência quando me obrigam, conforme minha idade, saúde e as normas da Igreja?"
             },
             {
               "es": "¿He sostenido a la Iglesia con la oración y el servicio?",
@@ -1943,8 +1943,8 @@
             },
             {
               "es": "¿He consolado y perdonado a los que sufren?",
-              "en": "Have I consoled and forgiven those who suffer?",
-              "pt": "Consoliez e perdoei os que sofrem?"
+              "en": "Have I comforted and forgiven those who suffer?",
+              "pt": "Consolei e perdoei os que sofrem?"
             },
             {
               "es": "¿He cumplido los deberes de mi estado según el carisma?",

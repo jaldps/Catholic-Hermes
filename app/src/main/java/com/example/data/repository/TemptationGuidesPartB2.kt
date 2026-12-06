@@ -187,9 +187,9 @@ internal object TemptationGuidesPartB2 {
                         "Conte a alguém de confiança (cônjuge, amigo, diretor) seu propósito e peça que lhe pergunte."
                     ),
                     LocalizedText(
-                        "Confiésate de lo concreto (ansiedad por tener, retención de lo debido, dureza ante el pobre).",
-                        "Confess the concrete (anxiety about having, withholding what is owed, hardness toward the poor).",
-                        "Confesse o concreto (ansiedade por ter, retenção do devido, dureza diante do pobre)."
+                        "En confesión, habla de las decisiones consentidas y de los actos injustos, como retener deliberadamente lo debido. Sentir ansiedad por los bienes no es en sí un pecado (CIC 1735, 1767).",
+                        "In confession, speak about deliberate choices and unjust acts, such as knowingly withholding what is owed. Feeling anxious about possessions is not in itself a sin (CCC 1735, 1767).",
+                        "Na confissão, fale das escolhas conscientes e dos atos injustos, como reter deliberadamente o que é devido. Sentir ansiedade em relação aos bens não é, por si só, pecado (CIC 1735, 1767)."
                     )
                 )
             ),

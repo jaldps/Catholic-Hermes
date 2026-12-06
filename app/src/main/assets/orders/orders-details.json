@@ -91,7 +91,9 @@
     },
     "sources": [
       "Opus Dei, Prelature of Opus Dei",
-      "Francisco, Ad charisma tuendum, 14-VII-2022"
+      "Francisco, Ad charisma tuendum, 14-VII-2022",
+      "Juan Pablo II, constitución apostólica Ut sit (28-XI-1982)",
+      "Francisco, motu proprio de modificación de los cánones 295-296 (8-VIII-2023), arts. 1-2"
     ]
   },
   {
@@ -1190,9 +1192,9 @@
     "kind": "order",
     "motto": null,
     "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "Sixto IV reconoció la orden eremítica el 17-V-1474; Alejandro VI aprobó su regla.",
+      "en": "Sixtus IV recognized the hermit order on 17 May 1474; Alexander VI approved its rule.",
+      "pt": "Sisto IV reconheceu a ordem eremítica em 17 de maio de 1474; Alexandre VI aprovou sua regra."
     },
     "notableSaints": {
       "es": [
@@ -1212,7 +1214,8 @@
     },
     "sources": [
       "Catholic Encyclopedia: Minimi",
-      "Juan Pablo II, discurso al capítulo general de los Mínimos, 3-VII-2000"
+      "Juan Pablo II, discurso al capítulo general de los Mínimos, 3-VII-2000",
+      "Vatican News, san Francisco de Paula, sección Papal Approvals"
     ]
   },
   {
@@ -1220,9 +1223,9 @@
     "kind": "order",
     "motto": null,
     "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "Honorio II aprobó el proyecto de vida de san Norberto en 1126.",
+      "en": "Honorius II approved Saint Norbert's way of life in 1126.",
+      "pt": "Honório II aprovou o projeto de vida de São Norberto em 1126."
     },
     "notableSaints": {
       "es": [
@@ -1243,7 +1246,8 @@
     "sources": [
       "Canónigos Regulares de Prémontré, History",
       "Premonstratensian Abbeys in the UK, Origins and Organisation",
-      "Catholic Encyclopedia: Premonstratensian Canons"
+      "Catholic Encyclopedia: Premonstratensian Canons",
+      "Francisco, carta al abad general de los premonstratenses (6-VI-2021)"
     ]
   },
   {
@@ -1251,9 +1255,9 @@
     "kind": "order",
     "motto": null,
     "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "Gregorio XIII, decreto Pia consideratione, 22-VI-1580: autorización de una provincia propia dentro de la Orden del Carmen.",
+      "en": "Gregory XIII, decree Pia consideratione, 22 June 1580: authorization of a separate province within the Carmelite Order.",
+      "pt": "Gregório XIII, decreto Pia consideratione, 22 de junho de 1580: autorização de uma província própria dentro da Ordem do Carmo."
     },
     "notableSaints": {
       "es": [
@@ -1277,7 +1281,8 @@
     "sources": [
       "Carmelitas Descalzos, Curia general",
       "Carmelitas Descalzos, biografía de san Juan de la Cruz",
-      "Catholic Encyclopedia: The Carmelite Order, reforma descalza"
+      "Catholic Encyclopedia: The Carmelite Order, reforma descalza",
+      "Carmelitas Descalzos de Tierra Santa, The history of the Carmelites"
     ]
   },
   {
@@ -1285,9 +1290,9 @@
     "kind": "order",
     "motto": null,
     "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "Pío X, breve Religiosas familias, 16-IX-1912: constitución como orden religiosa independiente.",
+      "en": "Pius X, brief Religiosas familias, 16 September 1912: establishment as an independent religious order.",
+      "pt": "Pio X, breve Religiosas familias, 16 de setembro de 1912: constituição como ordem religiosa independente."
     },
     "notableSaints": {
       "es": [],
@@ -1301,7 +1306,8 @@
     },
     "sources": [
       "Agustinos Recoletos, Quiénes somos, sitio institucional actual",
-      "Agustinos Recoletos, Constituciones e identidad carismática"
+      "Agustinos Recoletos, Constituciones e identidad carismática",
+      "Orden de Agustinos Recoletos, Constitución de la Orden de Agustinos Recoletos"
     ]
   },
   {
@@ -1368,9 +1374,9 @@
     "kind": "order",
     "motto": null,
     "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "Pablo V aprobó la congregación en 1617; Gregorio XV la elevó a orden religiosa en 1621.",
+      "en": "Paul V approved the congregation in 1617; Gregory XV raised it to a religious order in 1621.",
+      "pt": "Paulo V aprovou a congregação em 1617; Gregório XV elevou-a à condição de ordem religiosa em 1621."
     },
     "notableSaints": {
       "es": [
@@ -1391,7 +1397,8 @@
     "sources": [
       "Escuelas Pías, sitio general",
       "Penitenciaría Apostólica, documento del jubileo escolapio de 2016–2017, introducción histórica",
-      "Catholic Encyclopedia: St. Joseph Calasanctius"
+      "Catholic Encyclopedia: St. Joseph Calasanctius",
+      "Orden de las Escuelas Pías, Somos: Escolapios"
     ]
   },
   {
@@ -1459,9 +1466,9 @@
     "kind": "order",
     "motto": null,
     "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "Pío V, 6-XII-1568: reconocimiento entre los clérigos regulares y facultad de profesar votos solemnes.",
+      "en": "Pius V, 6 December 1568: recognition among the clerics regular and permission to profess solemn vows.",
+      "pt": "Pio V, 6 de dezembro de 1568: reconhecimento entre os clérigos regulares e faculdade de professar votos solenes."
     },
     "notableSaints": {
       "es": [
@@ -1520,9 +1527,9 @@
     "kind": "order",
     "motto": null,
     "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "Sixto V, breve Etsi pro debito, 1-X-1586: elevación a orden religiosa.",
+      "en": "Sixtus V, brief Etsi pro debito, 1 October 1586: elevation to a religious order.",
+      "pt": "Sisto V, breve Etsi pro debito, 1º de outubro de 1586: elevação à condição de ordem religiosa."
     },
     "notableSaints": {
       "es": [
@@ -1543,7 +1550,8 @@
     "sources": [
       "Orden Hospitalaria de San Juan de Dios, Curia general",
       "Orden Hospitalaria, El rostro de la Orden cambia, 26-IV-2009",
-      "Catholic Encyclopedia: Brothers Hospitallers of St. John of God"
+      "Catholic Encyclopedia: Brothers Hospitallers of St. John of God",
+      "Curia general de la Orden Hospitalaria, 440 Years Since the Brief Etsi pro debito (1-X-2026)"
     ]
   },
   {
@@ -1551,9 +1559,9 @@
     "kind": "society",
     "motto": null,
     "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "Gregorio XIII, bula Copiosus in misericordia, 1575: institución de la congregación.",
+      "en": "Gregory XIII, bull Copiosus in misericordia, 1575: establishment of the congregation.",
+      "pt": "Gregório XIII, bula Copiosus in misericordia, 1575: instituição da congregação."
     },
     "notableSaints": {
       "es": [
@@ -1574,7 +1582,8 @@
     "sources": [
       "Francisco, mensaje por el quinto centenario de san Felipe Neri, 26-V-2015",
       "Catholic-Hierarchy, Confederation of Oratorians of St. Philip Neri",
-      "Catholic Encyclopedia: The Oratory of Saint Philip Neri"
+      "Catholic Encyclopedia: The Oratory of Saint Philip Neri",
+      "Juan Pablo II, discurso al Congreso general de la Confederación del Oratorio (5-X-2000), n. 3"
     ]
   },
   {
@@ -1644,9 +1653,9 @@
     "kind": "congregation",
     "motto": null,
     "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "León XIII aprobó las constituciones de la Compañía de María en 1891.",
+      "en": "Leo XIII approved the Constitutions of the Society of Mary in 1891.",
+      "pt": "Leão XIII aprovou as constituições da Companhia de Maria em 1891."
     },
     "notableSaints": {
       "es": [
@@ -1666,7 +1675,8 @@
     },
     "sources": [
       "Marianistas, Society of Mary: identidad y carisma",
-      "Marianistas, History"
+      "Marianistas, History",
+      "NACMS, The General History of the Society of Mary, volume 1"
     ]
   },
   {
@@ -1674,9 +1684,9 @@
     "kind": "congregation",
     "motto": null,
     "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "Pío IX, decreto de aprobación del 8-V-1863.",
+      "en": "Pius IX, decree of approbation, 8 May 1863.",
+      "pt": "Pio IX, decreto de aprovação de 8 de maio de 1863."
     },
     "notableSaints": {
       "es": [
@@ -1696,7 +1706,8 @@
     },
     "sources": [
       "Congregación del Santísimo Sacramento, Who We Are",
-      "Congregación del Santísimo Sacramento, Saint Peter Julian Eymard"
+      "Congregación del Santísimo Sacramento, Saint Peter Julian Eymard",
+      "Congregación del Santísimo Sacramento, Historia de vida de san Pedro Julián Eymard"
     ]
   },
   {
