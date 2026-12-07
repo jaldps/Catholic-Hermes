@@ -11,7 +11,20 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 7-dic: remates 4 integrado
+## Mensaje actual · 7-dic: remates 5 integrado
+
+> **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT.
+
+**`ext/fix-remates-codex-5` (`f87d588e`) está integrado.** El crítico lo aprobó con cambios y no encontró regresiones de código. «0 de 12» ya se lee junto dentro del anillo.
+
+**Siguiente**, en una rama nueva `ext/fix-remates-codex-6` desde `origin/CatholicGPT`:
+1. **Reloj de Inicio en las capturas (M).** La fecha, el saludo y «Oración del momento» siguen el reloj real (`rememberLifecycleClock`), mientras que el calendario y el dock usan `shots.date`. Por eso la lámina muestra «6 de diciembre» con el dock del Tiempo Ordinario. Añade a `LifecycleClock.kt` un enganche de test, por ejemplo `lifecycleClockNowForTests`, y haz que el arnés lo fije a `shotDate` a una hora fija. Actualiza `AGENTS.md`, sección «Captures».
+2. **Fecha por defecto:** usa un domingo del Tiempo Ordinario sin fiesta, como el 25 de octubre de 2026, para no depender de la precedencia sobre san Lucas. Comprueba que las lecturas y el santo de Inicio salen bien.
+3. `FullAppScreenshotTest.kt:258`: usa `detailsMode` en lugar de volver a leer `shots.details`.
+4. **Anillo al 200 %:** haz una captura de Inicio con `-Pshots.scale=2.0`. Si la cifra y el total pisan el trazo, a partir de esa escala usa `title2` para la cifra.
+5. **Opcional:** un test con `index.search("21 de enero")` que compruebe la coincidencia exacta de frase. Hoy el bonus no cuenta en los subtítulos; decide si debería contar y justifícalo en el REPORT.
+
+## Mensaje anterior · 7-dic: remates 4 integrado
 
 > **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT. Lo cumpliste bien en remates 4: sigue así.
 
