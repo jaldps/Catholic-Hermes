@@ -2261,10 +2261,23 @@ internal fun DailyMissalView(
     // Item indices are fixed so the jump chips can scroll to a lesson.
     val serviceGuidance = com.example.data.liturgy.LiturgicalServiceGuidance.forDate(date)
     val lessonsStart = headerItems + 1 + if (serviceGuidance != null) 1 else 0
+    // A short final reading may not reach the top because the list ends.
+    // Keep that explicit selection only while its clamped scroll position holds.
+    var clampedJump by remember(lessons, lessonsStart) { mutableStateOf<Triple<Int, Int, Int>?>(null) }
+    LaunchedEffect(clampedJump) {
+        val anchor = clampedJump ?: return@LaunchedEffect
+        snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }
+            .collect { position ->
+                if (position != (anchor.second to anchor.third)) clampedJump = null
+            }
+    }
     val currentLesson by remember(lessons, lessonsStart) {
         derivedStateOf {
             val first = listState.firstVisibleItemIndex
-            lessons.indices.lastOrNull { lessonsStart + it <= first + 1 } ?: 0
+            val anchor = clampedJump
+            if (anchor != null && first == anchor.second &&
+                listState.firstVisibleItemScrollOffset == anchor.third) anchor.first
+            else lessons.indices.lastOrNull { lessonsStart + it <= first } ?: 0
         }
     }
 
@@ -2585,7 +2598,17 @@ internal fun DailyMissalView(
                                 icon = Icons.Outlined.AutoStories,
                                 selected = i == currentLesson,
                                 tag = "missal_jump_$i",
-                                onClick = { scope.launch { listState.animateScrollToItem(lessonsStart + i) } }
+                                onClick = {
+                                    scope.launch {
+                                        clampedJump = null
+                                        val target = lessonsStart + i
+                                        listState.animateScrollToItem(target)
+                                        if (listState.firstVisibleItemIndex != target &&
+                                            listState.layoutInfo.visibleItemsInfo.any { it.index == target }) {
+                                            clampedJump = Triple(i, listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset)
+                                        }
+                                    }
+                                }
                             )
                         }
                     ) else Text(shortLabels.first(), style = styles.subhead, color = p.textPrimary)
