@@ -15,6 +15,9 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -181,7 +184,13 @@ class NoticeUiTest {
         launch(AppDestination.FIRST_FRIDAYS)
         waitFor("first_month_list")
         compose.onNodeWithTag("first_month_list").performScrollToNode(hasTestTag("first_fridays_reminders"))
-        compose.onNodeWithTag("first_fridays_reminders", useUnmergedTree = true)
+        val insideRow = hasAnyAncestor(hasTestTag("first_fridays_reminders"))
+        compose.waitUntil(15_000) {
+            compose.onAllNodes(hasText("Desactivado", substring = true) and insideRow, useUnmergedTree = true)
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+        // AppListRow tags its container; its inner Row owns the accessible click.
+        compose.onNode(hasClickAction() and insideRow, useUnmergedTree = true)
             .performSemanticsAction(SemanticsActions.OnClick)
         waitFor("notice_row_first_friday_saturday")
         compose.onNodeWithTag("notice_row_first_friday_saturday", useUnmergedTree = true)
