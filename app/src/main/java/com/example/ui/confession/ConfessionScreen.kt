@@ -117,9 +117,9 @@ fun ConfessionScreen(
                 Text(tr("Una lista temporal", "A temporary list", "Uma lista temporária"),
                     style = styles.headline, color = p.textPrimary, modifier = Modifier.semantics { heading() })
                 Spacer(Modifier.height(6.dp))
-                Text(tr("Solo el perfil se recuerda. Tu lista y tus notas se borran al salir o reiniciar esta pantalla; no se guardan ni se incluyen en copias de seguridad.",
-                        "Only your profile is remembered. Your list and notes are erased when you leave or restart this screen; they are never saved or included in backups.",
-                        "Apenas o perfil é lembrado. Sua lista e suas notas são apagadas ao sair ou reiniciar esta tela; não são salvas nem incluídas em backups."),
+                Text(tr("Solo se recuerda tu perfil; la lista y las notas se borran al salir o reiniciar y nunca se incluyen en copias de seguridad.",
+                        "Only your profile is remembered; your list and notes are erased on leaving or restarting and never included in backups.",
+                        "Só seu perfil é lembrado; a lista e as notas são apagadas ao sair ou reiniciar e nunca entram em backups."),
                     style = styles.body, color = p.textSecondary)
                 Spacer(Modifier.height(8.dp))
                 AppTextButton(
@@ -138,6 +138,7 @@ fun ConfessionScreen(
         } else when (section) {
             0 -> {
                 item("profile") { Column(Modifier.testTag("confession_examen"), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(tr("El perfil adapta las preguntas a tu estado de vida.", "Your profile adapts the questions to your state of life.", "O perfil adapta as perguntas ao seu estado de vida."), style = styles.footnote, color = p.textSecondary, modifier = gutter)
                     AppSecondaryButton(tr("Elegir perfil", "Choose profile", "Escolher perfil"), { chooseProfile = true }, modifier = gutter.fillMaxWidth().testTag("confession_profile_button"))
                     Text(profile.title.get(language), style = styles.headline, color = p.textPrimary, modifier = gutter.testTag("confession_profile_title"))
                     Text(profile.intro.get(language), style = styles.body, color = p.textSecondary, modifier = gutter)
