@@ -45,5 +45,5 @@ data class BackupSummary(
     val rosariesPrayed: Int = 0, val chapletsPrayed: Int = 0
 )
 
-enum class BackupError { INVALID_FILE, UNSUPPORTED_VERSION, WRONG_PASSWORD_OR_DAMAGED, TOO_LARGE, PASSWORD_REQUIRED, STORAGE }
+enum class BackupError { INVALID_FILE, UNSUPPORTED_VERSION, WRONG_PASSWORD_OR_DAMAGED, TOO_LARGE, PASSWORD_REQUIRED, STORAGE, FIRST_FRIDAYS_DAMAGED, FIRST_SATURDAYS_DAMAGED }
 class BackupException(val reason: BackupError, cause: Throwable? = null) : Exception(reason.name, cause)

@@ -929,7 +929,7 @@ fun MainApp(
                     }
 
                     AppDestination.FIRST_FRIDAYS -> com.example.ui.screens.FirstFridaysScreen(
-                        preferencesStore, currentLanguage, onOpenReminders = { go(AppDestination.REMINDERS) }
+                        preferencesStore, currentLanguage, noticeSettings, onOpenReminders = { go(AppDestination.REMINDERS) }
                     )
 
                     AppDestination.BIBLE -> BibleScreen(
@@ -1112,7 +1112,9 @@ fun MainApp(
 
                     AppDestination.REMINDERS -> RemindersScreen(
                         repository = repository,
-                        onBack = { pop() }
+                        onBack = { pop() },
+                        focusNotice = if (stack.lastOrNull() == AppDestination.FIRST_FRIDAYS)
+                            com.example.data.notices.NoticeType.FIRST_FRIDAY_SATURDAY else null
                     )
 
                     AppDestination.BEGINNER -> com.example.ui.screens.BeginnerJourneyScreen(

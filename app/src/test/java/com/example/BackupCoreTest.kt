@@ -45,7 +45,7 @@ class BackupCoreTest {
         override fun getApplicationContext(): Context = this
         override fun getSharedPreferences(name: String, mode: Int) = super.getSharedPreferences("$prefix.$name",mode)
     }
-    private inner class Device(name: String) {
+    private inner class Device(name: String, today: () -> LocalDate) {
         val context = DeviceContext(ApplicationProvider.getApplicationContext(),name)
         val directory = folder.newFolder(name)
         val job = SupervisorJob()
@@ -58,7 +58,7 @@ class BackupCoreTest {
         val db = Room.inMemoryDatabaseBuilder(context,SanctaFidesDatabase::class.java).allowMainThreadQueries().build()
         val dao get() = db.backupDao()
         val journal = File(directory,"restore.json")
-        val service = BackupService(context,db,prefs,journal)
+        val service = BackupService(context,db,prefs,journal,today=today)
         suspend fun seed(label: String) {
             dao.putJournalEntries(listOf(JournalEntryEntity(7,"Private title","Intention","Private diary $label",100,false,"Answer $label")))
             dao.putNovenaProgress(listOf(NovenaProgressEntity("mercy",3,"Intention $label",100,200,false)))
@@ -78,7 +78,7 @@ class BackupCoreTest {
             context.getSharedPreferences("reading_position",0).edit().putString("book_id","joh").putInt("chapter",3).commit()
         }
     }
-    private fun device(name: String) = Device(name).also { fixtures+=it }
+    private fun device(name: String, today: () -> LocalDate = LocalDate::now) = Device(name,today).also { fixtures+=it }
     @After fun release() = runBlocking {
         PersonalDataCommands.awaitIdle()
         fixtures.forEach { it.job.cancelAndJoin();it.db.close() }
@@ -217,6 +217,8 @@ class BackupCoreTest {
         assertTrue(damaged.storageAvailable)
         assertFalse(damaged.available(friday))
         assertTrue(damaged.available(saturday))
+        expect(BackupError.FIRST_FRIDAYS_DAMAGED) { target.service.export(password.toCharArray()) }
+        assertEquals(damaged, target.store.firstMonthSeries.first())
         target.store.restartFirstMonthSeries(friday, start)
         assertTrue(target.store.firstMonthSeries.first().available(friday))
         target.settingsData.edit { it[key] = "basura" }
@@ -231,12 +233,12 @@ class BackupCoreTest {
     }
 
     @Test fun firstMonthSeriesIndependentDevicesKeepLongerUnbrokenProgress() = runBlocking {
-        val a = device("source")
-        val b = device("target")
+        val today = LocalDate.of(2026, 5, 15)
+        val a = device("source") { today }
+        val b = device("target") { today }
         val practice = FirstMonthPractice.FIRST_FRIDAYS
-        // End both independent runs in the current month so neither is broken.
-        val current = YearMonth.now()
-        val last = if (LocalDate.now() >= practice.dateIn(current)) current else current.minusMonths(1)
+        // Both runs end in May, relative to the injected date.
+        val last = YearMonth.from(today)
         val first = last.minusMonths(4)
         a.store.startFirstMonthSeries(practice, practice.dateIn(first))
         for (i in 0L..4L) a.store.markFirstMonthSeries(practice, practice.dateIn(first.plusMonths(i)))
@@ -247,6 +249,17 @@ class BackupCoreTest {
         val prepared = b.service.preview(a.service.export(password.toCharArray()), password.toCharArray())
         b.service.apply(prepared, RestoreMode.MERGE)
         assertEquals(longer, b.store.firstMonthSeries.first()[practice])
+    }
+
+    @Test fun damagedSaturdayWithWrongTypeHasItsOwnExportErrorAndCanBeReplaced() = runBlocking {
+        val target = device("target")
+        val practice = FirstMonthPractice.FIRST_SATURDAYS
+        target.settingsData.edit { it[intPreferencesKey(FirstMonthSeriesCodec.key(practice))] = 5 }
+        expect(BackupError.FIRST_SATURDAYS_DAMAGED) { target.service.export(password.toCharArray()) }
+        assertFalse(target.store.firstMonthSeries.first().available(practice))
+        target.store.restartFirstMonthSeries(practice, LocalDate.of(2026, 5, 1))
+        assertTrue(target.store.firstMonthSeries.first().available(practice))
+        assertNotNull(target.service.export(password.toCharArray()))
     }
 
     @Test fun unknownFirstMonthPracticeIsOpaqueInBackup() = runBlocking {

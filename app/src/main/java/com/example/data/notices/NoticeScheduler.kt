@@ -40,6 +40,7 @@ object NoticeScheduler {
     /** Read only the valid, local progress needed to decide whether an eve notice is due. */
     private suspend fun monthlySeries(app: Context): Map<FirstMonthPractice, FirstMonthSeries> {
         val snapshot = UserPreferencesStore(app).firstMonthSeries.first()
+        if (!snapshot.storageAvailable) throw java.io.IOException("Monthly devotion progress unavailable")
         return snapshot.series.filterKeys(snapshot::available)
     }
 

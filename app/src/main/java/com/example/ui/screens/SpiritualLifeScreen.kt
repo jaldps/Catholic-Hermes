@@ -507,7 +507,8 @@ private fun SpiritualHub(
                             }
                             if (onOpenFirstFridays != null) AppListRow(
                                 title = firstFridaysTitle(language),
-                                subtitle = language.pick("Devociones mensuales", "Monthly devotions", "Devoções mensais"),
+                                subtitle = language.pick("Seguimiento mensual", "Monthly tracking", "Acompanhamento mensal"),
+                                leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.PILGRIMAGE).first,
                                 onClick = onOpenFirstFridays,
                                 modifier = Modifier.testTag("practice_first_fridays")
                             )
@@ -558,7 +559,8 @@ private fun SpiritualHub(
                             }
                             if (onOpenFirstFridays != null) AppListRow(
                                 title = firstFridaysTitle(language),
-                                subtitle = language.pick("Devociones mensuales", "Monthly devotions", "Devoções mensais"),
+                                subtitle = language.pick("Seguimiento mensual", "Monthly tracking", "Acompanhamento mensal"),
+                                leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.PILGRIMAGE).first,
                                 onClick = onOpenFirstFridays,
                                 modifier = Modifier.testTag("practice_first_fridays")
                             )

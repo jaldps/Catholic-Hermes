@@ -11,6 +11,7 @@ import com.example.data.reminders.ReminderStore
 import com.example.data.temptation.TemptationStore
 import kotlinx.coroutines.flow.first
 import java.io.IOException
+import java.time.LocalDate
 
 /** Includes portable reading/prayer state too. Remote calendar event ids and verse caches are device-local. */
 class BackupPreferences(
@@ -36,7 +37,7 @@ class BackupPreferences(
         private fun progress(raw: String?): Map<Int,Int> = raw.orEmpty().split(',').mapNotNull { item ->
             val p = item.split(':'); if (p.size != 2) null else p[0].toIntOrNull()?.let { k -> p[1].toIntOrNull()?.let { k to it } }
         }.toMap()
-        fun merge(local: List<BackupPreferenceGroup>, incoming: List<BackupPreferenceGroup>): List<BackupPreferenceGroup> {
+        fun merge(local: List<BackupPreferenceGroup>, incoming: List<BackupPreferenceGroup>, today: LocalDate = LocalDate.now()): List<BackupPreferenceGroup> {
             val groups = local.associateByTo(linkedMapOf()) { it.name }
             incoming.forEach { group ->
                 val previous = groups[group.name]
@@ -56,7 +57,7 @@ class BackupPreferences(
                         group.name == "settings" && FirstMonthSeriesCodec.practiceForKey(p.key) != null &&
                             p.type == "STRING" && old?.type == "STRING" ->
                             p.copy(value = FirstMonthSeriesCodec.merge(
-                                requireNotNull(FirstMonthSeriesCodec.practiceForKey(p.key)), old.value!!, p.value!!))
+                                requireNotNull(FirstMonthSeriesCodec.practiceForKey(p.key)), old.value!!, p.value!!, today))
                         group.name == "settings" && p.key.startsWith(ReadingBookmarkCodec.PREFIX) && old?.type == "STRING" ->
                             if ((ReadingBookmarkCodec.backupTimestamp(old.value) ?: 0L) >
                                 (ReadingBookmarkCodec.backupTimestamp(p.value) ?: 0L)) old else p

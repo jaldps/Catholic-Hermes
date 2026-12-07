@@ -1,5 +1,33 @@
 # Primeros viernes y sábados · Chaty
 
+## Revisión 2 · FIXES-CRITICA-INTERFAZ-5
+
+Base oficial `e787556f` (2.6.0), merge `bb60a53a`. La función no se publicó en 2.6.0. Esta revisión sustituye las decisiones de interfaz y las fuentes provisionales de la entrega 4.
+
+### Respuesta a los puntos de la crítica
+
+- **1–4:** una vista segmentada Viernes | Sábados, una sola tarjeta de seguimiento y un solo botón primario como máximo. Encabezados, grupos y segmentado aplican su propio margen, sin volver a envolverlos en el gutter. Fuentes solo de la práctica seleccionada.
+- **5, 12, 14:** acciones calculadas según estado y fecha civil, verbo Registrar, inicio programado sin fingir serie en curso, próximo día sin botón inactivo, nueva serie con opciones dentro del diálogo. Contador con unidad accesible, viñetas sangradas y etiquetas estables. Al cambiar de día se actualiza la fecha y no se ejecuta una acción obsoleta.
+- **6:** enlaces externos identificados con OpenInNew y descripción accesible, no navegación interna.
+- **7–9:** atribución documental de la Gran Promesa, precisión de la aprobación y de las condiciones de Pontevedra. Ambos textos distinguen el seguimiento personal de la práctica religiosa y de una supuesta garantía automática. Cautela sobre el signo temporal y primacía de la Eucaristía dominical.
+- **10, 13, 17:** estado de los avisos optativos y entrada enfocada en su ajuste; subtítulo Seguimiento mensual e icono en Prácticas. Título discreto del aviso, paridad ES/EN/PT y ortografía estadounidense en EN.
+- **11:** se elige el error explícito por práctica, no una exportación parcial. Una serie local ilegible impide crear una copia incompleta; el mensaje identifica viernes o sábados y ofrece reiniciar o restaurar una copia válida. No se altera el error INVALID_FILE de un archivo importado. Restaurar y reemplazar sigue siendo posible.
+- **15–16:** reloj fijo para combinación entre teléfonos; pruebas de recuperación y exportación de registros dañados. Si la lectura temporal de seguimiento falla, la programación lanza IOException antes de cancelar alarmas; el receptor ya protege su trabajo asíncrono frente a excepciones. Test de pantalla nuevo con DataStore temporal y fecha fija; pruebas de navegación a avisos. Arneses de capturas con registros ficticios, no datos del propietario.
+
+### Fuentes verificadas en esta revisión
+
+- [Directorio ES, 171 y 174](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_sp.html) y [EN](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html). El n.º 171 identifica el origen de la práctica en la Gran Promesa y previene contra la credulidad; el 174 extiende la cautela sobre el signo temporal a los primeros sábados.
+- Marguerite-Marie Alacoque, *Vie et œuvres de la bienheureuse Marguerite-Marie Alacoque*, 3.ª edición, Mgr Gauthey, París, 1915, tomo II, carta LXXXVII, pp. 397–398 (carta desde p. 395). [Ejemplar de la Universidad de Toronto](https://archive.org/details/vieetoeuvre02alac); [texto digitalizado](https://archive.org/stream/vieetoeuvre02alac/vieetoeuvre02alac_djvu.txt). Comprobados portada, destinataria, datación editorial [Mai] 1688 y pasaje repartido entre pp. 397 y 398. Se parafrasea, no se copia la traducción de una web parroquial; esa web se retira de la app.
+- [Santuario de Fátima, Devoção dos Cinco Primeiros Sábados (13-03-2007)](https://www.fatima.pt/pt/news/devocao-cinco-primeiros-sabados): aprobación diocesana del 13-09-1939. [Relato de las apariciones (EN)](https://www.fatima.pt/en/pages/narrative-of-the-apparitions-): Pontevedra, 10-12-1925, carta de sor Lucía del 17-12-1927, y relato del 15-02-1926 sobre la confesión en otro día y la comunión en gracia.
+- Las dos encíclicas y los seis enlaces oficiales del Catecismo 67/1385 abren las páginas esperadas. Las encíclicas están en EN y el Directorio en ES/EN, tal como indican los rótulos cuando el idioma de destino es distinto.
+
+### Validación de la revisión 2
+
+- `git diff --check`: limpio antes de la compilación.
+- `validate_notices.py app/src/main/assets/notices/notices.json`: **0 errores, 0 avisos**.
+- Regla 11 vigente: compilación, tests dirigidos y capturas son responsabilidad del agente. Los resultados de las entregas anteriores no cuentan como validación de esta revisión.
+- Punto de control de código, **no apto aún para integración**: `:app:assembleDebug --no-daemon --max-workers=4 --no-configuration-cache` bajo el bloqueo compartido. Kotlin y Java alcanzaron las fases posteriores sin errores de compilación; empaquetado DEX todavía en curso al registrar este punto. No se ha confirmado BUILD SUCCESSFUL ni se han ejecutado los tests nuevos o las capturas. Pendiente validar la revisión completa antes de solicitar al crítico.
+
 ## Entrega 4 · Pantalla, fuentes y avisos
 
 Sobre la revisión B1–B9 (f62edb2a): pantalla única `FIRST_FRIDAYS` para ambas prácticas, accesible desde Mi camino > Prácticas, Sagrado Corazón de Jesús, Fátima (cuya ficha contiene la devoción al Inmaculado Corazón) y el aviso. No se añade otra pestaña principal. Se muestran el progreso, la fecha pendiente, el estado, la posibilidad de comenzar contando el mes ya practicado, el reinicio con confirmación y los estados de lectura/escritura dañada o fallida. Los comandos se vuelven a validar en el almacenamiento; no hay recuperación automática de meses anteriores ni registro de confesiones.

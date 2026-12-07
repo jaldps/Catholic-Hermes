@@ -37,7 +37,7 @@ internal object BackupMerge {
         })
     }
 
-    fun combine(local: BackupData, incoming: BackupData): BackupData {
+    fun combine(local: BackupData, incoming: BackupData, today: java.time.LocalDate = java.time.LocalDate.now()): BackupData {
         val a = canonicalDays(local); val original = canonicalDays(incoming)
         // Two independently created custom habits can share a primary key. Keep both, with a stable remap.
         val localHabits = a.habits.associateBy { it.id }
@@ -78,7 +78,7 @@ internal object BackupMerge {
             studyProgress=union(a.studyProgress,b.studyProgress,{it.lessonId}) { x,y -> x.copy(
                 isCompleted=x.isCompleted||y.isCompleted,completedTimestamp=if(x.isCompleted&&x.completedTimestamp>0)x.completedTimestamp else if(y.isCompleted)y.completedTimestamp else 0,
                 personalNotes=text(x.personalNotes,y.personalNotes)) },
-            preferences=BackupPreferences.merge(a.preferences,b.preferences)
+            preferences=BackupPreferences.merge(a.preferences,b.preferences,today)
         ))
     }
 }

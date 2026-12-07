@@ -142,7 +142,8 @@ import java.time.format.DateTimeFormatter
 fun RemindersScreen(
     repository: CatholicDataRepository,
     onBack: () -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    focusNotice: com.example.data.notices.NoticeType? = null,
 ) {
     val insets = AppEdgeToEdge()
     AppBackHandler { onBack() }
@@ -300,6 +301,37 @@ fun RemindersScreen(
         }
     }
 
+    // Entering from a tracked devotion places its own notice first, without
+    // creating another setting or losing access to the remaining notices.
+    val noticeContent: @Composable () -> Unit = {
+        NoticeSettingsSection(
+            lang = lang,
+            onFirstEnable = {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotificationPermission()) {
+                    notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+            },
+            onSaved = { toast = it },
+            focusType = focusNotice
+        )
+    }
+    if (appIsLandscapePhone() && focusNotice != null) {
+        AppPageLayout(kind = AppPageKind.Hub, header = {
+            AppDetailHeader(title = title, assetPath = "heroes/lumen/angelus.jpg", titleTag = "reminders_title")
+        }) { header ->
+            LazyColumn(Modifier.fillMaxSize().testTag("reminders_screen"),
+                contentPadding = PaddingValues(bottom = insets.calculateBottomPadding() + 24.dp)) {
+                item("reminders_header") { header() }
+                item("notices") { noticeContent() }
+                item("notice_feedback") {
+                    com.example.ui.components.SaveFailureNotice("reminders", lang)
+                    toast?.let { Text(it, style = styles.footnote, color = p.textSecondary) }
+                }
+            }
+        }
+        LaunchedEffect(toast) { if (toast != null) { delay(2600); toast = null } }
+        return
+    }
     if (appIsLandscapePhone()) {
         val twoColumns = appWindowSize().width >= 891.dp
         AppPageLayout(
@@ -365,6 +397,7 @@ fun RemindersScreen(
                     )
                 }
             }
+            if (focusNotice != null) item(key = "notices") { noticeContent() }
 
             item(key = "reminder_write_status") {
                 com.example.ui.components.SaveFailureNotice("reminders",lang)
@@ -495,17 +528,7 @@ fun RemindersScreen(
             }
 
             // Liturgical notices (T-032): Tiempo litúrgico · Fiestas · Recordatorios, all OFF until turned on.
-            item(key = "notices") {
-                NoticeSettingsSection(
-                    lang = lang,
-                    onFirstEnable = {
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !hasNotificationPermission()) {
-                            notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        }
-                    },
-                    onSaved = { toast = it }
-                )
-            }
+            if (focusNotice == null) item(key = "notices") { noticeContent() }
 
             item(key = "novena") {
                 Column(

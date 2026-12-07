@@ -1960,9 +1960,9 @@
     },
     "first_friday_saturday": {
       "title": {
-        "es": "Una devoción mensual",
-        "en": "A monthly devotion",
-        "pt": "Uma devoção mensal"
+        "es": "Mañana, tu devoción mensual",
+        "en": "Tomorrow, your monthly devotion",
+        "pt": "Amanhã, sua devoção mensal"
       },
       "body": {
         "es": "Mañana puedes dedicar un momento a tu devoción mensual. Prepara con calma tu encuentro de oración.",

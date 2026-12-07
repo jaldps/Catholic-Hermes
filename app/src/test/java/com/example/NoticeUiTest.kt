@@ -15,6 +15,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -174,5 +175,16 @@ class NoticeUiTest {
         waitFor("spiritual_life_screen")
         compose.onNodeWithTag("practice_first_fridays").performScrollTo().performClick()
         waitFor("first_fridays_title")
+    }
+
+    @Test fun monthlyDevotionSettingsOpensWithItsNoticeInView() {
+        launch(AppDestination.FIRST_FRIDAYS)
+        waitFor("first_month_list")
+        compose.onNodeWithTag("first_month_list").performScrollToNode(hasTestTag("first_fridays_reminders"))
+        compose.onNodeWithTag("first_fridays_reminders", useUnmergedTree = true)
+            .performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("notice_row_first_friday_saturday")
+        compose.onNodeWithTag("notice_row_first_friday_saturday", useUnmergedTree = true)
+            .assertIsDisplayed()
     }
 }

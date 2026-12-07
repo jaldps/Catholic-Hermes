@@ -61,6 +61,14 @@ import com.example.data.models.AppLanguage
 import com.example.data.prefs.UserPreferences
 import com.example.data.prefs.UserPreferencesStore
 import com.example.data.persistence.PersonalDataCommands
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import com.example.data.practices.FirstMonthPractice
+import com.example.data.practices.FirstMonthSeries
+import com.example.data.practices.FirstMonthSeriesCodec
+import com.example.ui.screens.LocalFirstMonthDateProvider
+import java.time.LocalDate
+import java.time.YearMonth
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.AppDestination
 import com.example.ui.MainApp
@@ -218,7 +226,8 @@ class FullAppScreenshotTest {
                         dockIconTint = dockTint
                     ) {
                         // Holds looping ornament still so Compose can become idle.
-                        CompositionLocalProvider(LocalInspectionMode provides true) {
+                        CompositionLocalProvider(LocalInspectionMode provides true,
+                            LocalFirstMonthDateProvider provides { shotDate ?: LocalDate.now() }) {
                             key(currentDestination) {
                                 MainApp(
                                     repository = repository,
@@ -305,6 +314,97 @@ class FullAppScreenshotTest {
                 file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
                 println("WROTE ${file.absolutePath}")
                 bitmap.recycle()
+                // Synthetic monthly series only, never the owner's records.
+                if (destination == AppDestination.FIRST_FRIDAYS && only?.contains("first_fridays") == true &&
+                    System.getProperty("shots.details") == "true") {
+                    val date = requireNotNull(shotDate) { "Monthly fixtures require -Pshots.date=2026-12-06" }
+                    val month = YearMonth.from(date)
+                    val list = compose.onNodeWithTag("first_month_list")
+                    fun click(tag: String) {
+                        list.performScrollToNode(hasTestTag(tag))
+                        compose.onNodeWithTag(tag, useUnmergedTree = true).performSemanticsAction(SemanticsActions.OnClick)
+                        compose.waitForIdle()
+                    }
+                    fun shot(label: String, dialog: Boolean = false) {
+                        val image = capture()
+                        if (dialog) compose.runOnIdle {
+                            val activeDialog = checkNotNull(org.robolectric.shadows.ShadowDialog.getLatestDialog())
+                            check(activeDialog.isShowing)
+                            val window = checkNotNull(activeDialog.window)
+                            val decor = window.decorView
+                            check(decor.width > 0 && decor.height > 0)
+                            Canvas(image).apply {
+                                drawColor(android.graphics.Color.argb(96, 0, 0, 0))
+                                translate((image.width - decor.width) / 2f, (image.height - decor.height) / 2f)
+                                decor.draw(this)
+                            }
+                        }
+                        val target = File(outputDir, file.nameWithoutExtension + "_" + label + ".png")
+                        target.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                        image.recycle()
+                        println("WROTE ${target.absolutePath}")
+                    }
+                    for (practice in FirstMonthPractice.entries) {
+                        val isFriday = practice == FirstMonthPractice.FIRST_FRIDAYS
+                        click(if (isFriday) "first_month_friday_tab" else "first_month_saturday_tab")
+                        for (state in listOf("initial", "active", "broken", "complete", "corrupt")) {
+                            val first = when (state) {
+                                "active" -> month.minusMonths(1)
+                                "complete" -> month.minusMonths(practice.requiredMonths.toLong() - 1)
+                                else -> month.minusMonths(2)
+                            }
+                            val count = when (state) {
+                                "active" -> 1
+                                "complete" -> practice.requiredMonths
+                                else -> 0
+                            }
+                            val raw = when (state) {
+                                "initial" -> null
+                                "corrupt" -> "invalid_fixture"
+                                else -> FirstMonthSeriesCodec.encode(practice,
+                                    FirstMonthSeries(practice.dateIn(first), (0 until count).map { first.plusMonths(it.toLong()) }.toSet()))
+                            }
+                            val prefKey = stringPreferencesKey(FirstMonthSeriesCodec.key(practice))
+                            kotlinx.coroutines.runBlocking {
+                                store.backupDataStore.edit { prefs -> if (raw == null) prefs.remove(prefKey) else prefs[prefKey] = raw }
+                            }
+                            val expectedTag = when (state) {
+                                "initial" -> "first_month_start_${practice.name}"
+                                "active" -> "first_month_mark_${practice.name}"
+                                "corrupt" -> "first_month_corrupt"
+                                else -> "first_month_restart_${practice.name}"
+                            }
+                            compose.waitUntil(30_000) {
+                                compose.onAllNodesWithTag(expectedTag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+                            }
+                            list.performScrollToIndex(0)
+                            compose.waitForIdle()
+                            // Wait for the precise state rather than capturing a previous series with the same action.
+                            if (state != "corrupt") {
+                                val expectedCount = if (state == "initial") 0 else count
+                                compose.waitUntil(30_000) {
+                                    val nodes = compose.onAllNodesWithTag("first_month_progress_${practice.name}", useUnmergedTree = true).fetchSemanticsNodes()
+                                    nodes.any { it.config[SemanticsProperties.Text].any { text -> text.text.startsWith("$expectedCount ") } }
+                                }
+                            }
+                            shot("${practice.name.lowercase()}_$state")
+                            if (state == "initial") {
+                                list.performScrollToNode(hasTestTag("first_month_source_0"))
+                                compose.waitForIdle()
+                                shot("${practice.name.lowercase()}_sources")
+                                list.performScrollToIndex(0)
+                            }
+                            if (state == "active") {
+                                click("first_month_restart_${practice.name}")
+                                shot("${practice.name.lowercase()}_dialog", dialog = true)
+                                compose.onNodeWithTag("first_month_restart_dialog_dismiss", useUnmergedTree = true)
+                                    .performSemanticsAction(SemanticsActions.OnClick)
+                                compose.waitForIdle()
+                            }
+                        }
+                        list.performScrollToIndex(0)
+                    }
+                }
                 if (scrollDp > 0 && destination in listOf(AppDestination.HOME, AppDestination.PRAYERS, AppDestination.BIBLE, AppDestination.CATECHISM, AppDestination.PLANS)) {
                     compose.onRoot().performTouchInput {
                         val start = Offset(centerX, height * 0.72f)

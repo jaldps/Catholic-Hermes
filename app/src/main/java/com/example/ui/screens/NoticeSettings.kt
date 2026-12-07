@@ -140,7 +140,8 @@ private fun example(type: NoticeType, settings: NoticeSettings, lang: AppLanguag
 internal fun NoticeSettingsSection(
     lang: AppLanguage,
     onFirstEnable: () -> Unit,
-    onSaved: (String) -> Unit
+    onSaved: (String) -> Unit,
+    focusType: NoticeType? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -176,9 +177,10 @@ internal fun NoticeSettingsSection(
     }
 
     Column(Modifier.fillMaxWidth().testTag("notice_settings")) {
-        NoticeGroup.entries.forEach { group ->
+        val groups = NoticeGroup.entries.sortedBy { if (it == focusType?.group) 0 else 1 }
+        groups.forEach { group ->
             AppSectionHeader(groupTitle(group, lang))
-            val types = NoticeType.entries.filter { it.group == group }
+            val types = NoticeType.entries.filter { it.group == group }.sortedBy { if (it == focusType) 0 else 1 }
             Column(Modifier.testTag("notice_group_${group.name.lowercase()}")) {
                 types.forEachIndexed { i, type ->
                     val pref = settings?.pref(type)
