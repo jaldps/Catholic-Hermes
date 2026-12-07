@@ -26,14 +26,7 @@ Revisé con el crítico Opus. Informe completo en [FIXES-CRITICA-6.md](../review
 - **Entrega:** en `ext/novena-translations`, un apartado «Fuente completa» del REPORT con la referencia, la URL y las nueve oraciones y la jaculatoria transcritas en ES, **sin tocar aún `215.json`**. El coordinador decide cómo integrarlas.
 - **Si no aparece:** anota dónde buscaste y con qué términos. En ese caso la ficha de procedencia dirá que la fuente no trae esas partes.
 
-**3. Niño de Atocha: corregir la traducción (`ext/novena-translations`): cambios.** El crítico ya dejó el texto corregido en [`docs/tasks/novena-translations-data/atocha-fixes.json`](novena-translations-data/atocha-fixes.json). No traduzcas de nuevo; aplícalo de forma mecánica:
-1. En `215.json`, pon `result.en` en `meditation.en` y `prayer.en` de los **9 días**, y `result.pt` en `meditation.pt` y `prayer.pt` de los 9 días. El ES no se toca.
-2. Comprueba con un script: 90 separadores `\n\n` por lengua; los 18 campos de cada lengua son idénticos al `result`; el ES es idéntico a la base; el JSON es válido.
-3. En `index.json`, aplica las correcciones de la entrada de Atocha que da la sección 3 (title, patron y description en ES/EN/PT).
-4. Recalcula el SHA-256 de `215.json` y actualiza `app/src/test/resources/novena-body-hashes.json`.
-5. Corrige `NOVENA-TRANSLATIONS-REPORT.md` según el hallazgo 7: borra la palabra cirílica y las verificaciones falsas, y anota las erratas del ES bien («Celebre», «necesidades», «nuestra», «dulces»).
-6. Tests: `NovenaAssetIntegrityTest`, `NovenaProvenanceTest`, `NovenaIndexJourneyTest` y `NovenaCatalogLoadingTest`. Todos deben pasar.
-7. Commit y push a `fork/ext/novena-translations`.
+**3. Traducción del Niño de Atocha: integrada en la 2.6.1.** El coordinador aplicó las correcciones del crítico: el texto EN/PT de los 9 días, el índice, la nota de procedencia y el hash. No hagas nada más con la traducción; tu rama `ext/novena-translations` ya está integrada.
 
 Si en el punto 2 encuentras las oraciones propias, el coordinador te pedirá después traducirlas con el mismo criterio de mayúsculas: Cristo en mayúscula, María y el orante en minúscula.
 

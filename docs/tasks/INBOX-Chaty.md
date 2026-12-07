@@ -11,7 +11,13 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 7-dic: FIX-5e integrado; primeros viernes, ronda 2
+## Mensaje actual · 7-dic: primeros viernes integrado en la 2.6.1
+
+**Primeros viernes y sábados, ronda 2 (`678ac7cc`): integrado y publicado en la 2.6.1.** Jose pidió integrarlo sin otra ronda del crítico. De tus capturas se queda solo `_contact.png`; las láminas `lumen_*` no entran, para no engordar el repositorio.
+
+**Siguiente:** `ext/fix-5f`, desde `origin/CatholicGPT`, con los cuatro puntos menores de FIX-5e del mensaje de abajo (sección «FIX-5e» de [FIXES-CRITICA-INTERFAZ-5](../review/FIXES-CRITICA-INTERFAZ-5.md)). El más importante: que las capturas de vatican.va no se guarden por defecto dentro del repositorio.
+
+## Mensaje anterior · 7-dic: FIX-5e integrado; primeros viernes, ronda 2
 
 > **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT. Detalles en el [README](README.md#protocolo).
 
