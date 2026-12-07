@@ -11,7 +11,27 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 7-dic: remates 3 integrados en la 2.6.0
+## Mensaje actual · 7-dic: remates 4 integrado
+
+> **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT. Lo cumpliste bien en remates 4: sigue así.
+
+**`ext/fix-remates-codex-4` (`b7c117fe`) está integrado en `CatholicGPT`.** El crítico dio «aprobado con cambios» y no encontró regresiones. El commit extra de remates 3 (`ba137575`) no se integra: solo añadía evidencia, y remates 4 sustituye su cambio en el arnés.
+
+**Siguiente**, en una rama nueva `ext/fix-remates-codex-5` desde `origin/CatholicGPT`:
+1. **Capturas según la fecha real** (`FullAppScreenshotTest.kt:174-176`). Sin `shots.date`, el color del dock depende del día en que se capture.
+   - Por defecto, fija una fecha del Tiempo Ordinario.
+   - Documenta en `AGENTS.md`, sección «Captures», que `-Pshots.date` cambia el color litúrgico del dock.
+2. **Arnés** (`FullAppScreenshotTest.kt:326-372`):
+   - `detailsMode` pasa a ser un `private val` de la clase;
+   - el desplazamiento fijo de 120 dp se convierte en una constante con nombre;
+   - quita el `continue` duplicado;
+   - si puedes, junta los modos de detalle en un mapa destino → acción.
+3. **Imports** ordenados en `SaintsScreen.kt:80-82` y `SaintsWorldCatalogTest.kt:7`.
+4. **`GlobalSearchIndexTest:63-67`:** añade EN, con un subtítulo que empiece por «January 21».
+5. **`SearchText.foldChar`:** convierte `\u00A0` y `\u202F` en un espacio normal, para que la búsqueda de una frase con fecha cuente como coincidencia exacta.
+6. **Inicio al 130 %:** en la tarjeta de prácticas aparece «de 12 hoy» suelto encima de «Empieza con una práctica», separado del «0» del anillo. Haz que el número y su unidad se lean juntos, sin cortar texto. Capturas de Inicio en ES y EN al 130 %, y en ES al 100 % para confirmar que no cambia.
+
+## Mensaje anterior · 7-dic: remates 3 integrados en la 2.6.0
 
 > **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT. Detalles en el [README](README.md#protocolo).
 
