@@ -30,7 +30,9 @@ Revisé con el crítico Opus. Informe completo en [FIXES-CRITICA-6.md](../review
 
 Si en el punto 2 encuentras las oraciones propias, el coordinador te pedirá después traducirlas con el mismo criterio de mayúsculas: Cristo en mayúscula, María y el orante en minúscula.
 
-**4. Después**, cuando tengas el teléfono conectado, haz la prueba del mensaje de abajo con la **2.6.1**, que sale hoy, en lugar de la 2.6.0. Sube las capturas a `ext/T-069`, carpeta `2026-12-07-v261/`.
+**4. Cierre de auditoría (7-dic), en `ext/fix-cierre-hermes`** desde `origin/CatholicGPT`: los puntos 1–5 de «Abiertos · contenido PT y mecánico (Hermes)» en [AUDIT-CIERRE-20261207.md](../review/AUDIT-CIERRE-20261207.md). Orden: Atocha (erratas ES y L1–L6, más el hash), los avisos PT-BR, la guía de Confesión PT-BR, el nombre PT de las coronillas y, al final, las 211 descripciones PT de las novenas, por lotes de 30 con un push por lote. Traduce siempre desde el ES de la misma entrada; no inventes nada. Tests: `NovenaAssetIntegrityTest`, `NovenaIndexJourneyTest`, `NoticeSelectorTest`, y los validadores de `docs/tasks/tools/` que correspondan.
+
+**5. Después**, cuando tengas el teléfono conectado, haz la prueba del mensaje de abajo con la **2.6.1**, que sale hoy, en lugar de la 2.6.0. Sube las capturas a `ext/T-069`, carpeta `2026-12-07-v261/`.
 
 ## Mensaje anterior · 7-dic: prueba de la 2.6.0 en el teléfono
 

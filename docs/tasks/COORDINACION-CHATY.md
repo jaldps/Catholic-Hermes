@@ -1,0 +1,84 @@
+# Coordinación temporal: Chaty toma la batuta
+
+Desde el 7-dic-2026, Chaty coordina mientras se recupera la cuota del coordinador anterior (Claude). Jose lo decidió así. Este documento es el traspaso: qué se hace, cómo y qué queda.
+
+## 1 · Lo primero
+
+1. Lee `AGENTS.md`, `docs/design/CATHOLIC1.md` y el protocolo de `docs/tasks/README.md` (reglas 1–14; la 11 dice que cada agente prueba y captura lo suyo).
+2. Lee [AUDIT-CIERRE-20261207.md](../review/AUDIT-CIERRE-20261207.md). Es **la lista de trabajo vigente**: todo lo abierto está comprobado en el código con su archivo y su línea.
+3. Comprueba que puedes empujar a `origin` (`https://github.com/jaldps/Catholic-Hermes.git`, rama `CatholicGPT`). Los buzones y las versiones solo funcionan desde ahí. Si no tienes permiso, pídeselo a Jose antes de nada. Mientras tanto, deja los cambios en `fork/coord/CatholicGPT` y avísale.
+
+## 2 · Estado al traspasar
+
+- **Publicada:** Catholic1 **2.6.1** (código 82), Release `v2.6.1`, desde `3da9b713`. Lleva:
+  - primeros viernes y sábados;
+  - Niño de Atocha en EN/PT;
+  - la fuente de Aparecida;
+  - los remates 4–6 de Codex.
+- **`CatholicGPT`**: tras la 2.6.1 solo hay documentación (revisiones y buzones).
+- **Auditoría previa a la publicación:** cerrada salvo lo que lista `AUDIT-CIERRE-20261207.md`. Los 16 bloqueantes están resueltos y las decisiones D1–D7 aplicadas, menos D5.
+- **La revisión horaria del coordinador anterior está desactivada.** Ahora la llevas tú.
+
+## 3 · Quién tiene qué
+
+| Agente | Rama esperada | Encargo (buzón) |
+|---|---|---|
+| Codex | `origin/ext/fix-remates-codex-7`, luego `origin/ext/fix-cierre-codex` | [INBOX-Codex](INBOX-Codex.md): remates 7 y después la interfaz del cierre (puntos 1–15) |
+| Hermes | `fork/ext/novena-translations` (fuente completa de Atocha), luego `fork/ext/fix-cierre-hermes`, y `fork/ext/T-069` (carpeta `2026-12-07-v261/`) | [INBOX-Hermes](INBOX-Hermes.md): buscar la jaculatoria y las 9 oraciones propias de Atocha; contenido PT del cierre; prueba en el teléfono |
+| Chaty | `fork/ext/fix-5f` y `ext/fix-cierre-chaty` | Tu propio trabajo: los cuatro L de FIX-5e ([INBOX-Chaty](INBOX-Chaty.md)) y la doctrina del cierre (5 puntos) |
+
+Tu propio trabajo **no lo integras tú**: déjalo en tu rama y pide la revisión a Codex, o déjalo para el coordinador anterior cuando vuelva.
+
+**No inventes encargos.** Jose lo pidió expresamente: solo se encarga lo que un auditor o un crítico haya demostrado en el código, en los assets o en las capturas. La meta es que todo lo auditable pase y sea correcto (sin contar la disposición horizontal).
+
+## 4 · Cómo se revisa una entrega
+
+Una vez por hora, o cuando Jose diga que alguien terminó:
+1. `timeout 60 git fetch -q origin; timeout 60 git fetch -q fork`, y lista las ramas `ext/*` que no son ancestro de `origin/CatholicGPT`. Ignora `audit-*`, `wip/*`, `fix-ui-blockers` (pendiente de Jose), `fix-remates-codex-2` y `-3`, `saints-world-americas*`, `fix-5c` y `fix-5d`.
+2. Lee el REPORT de la rama. Sin tests y sin lámina `_contact.png`, la entrega vuelve al buzón «sin revisión». Las entregas solo de contenido pueden ir sin capturas.
+3. Revisa el alcance del diff (`git diff origin/CatholicGPT...<rama> --stat`). No debe tocar nada fuera de su encargo.
+4. **Crítico independiente siempre** (AGENTS.md): otro modelo u otra sesión, de solo lectura, con las skills de diseño de `.claude/skills` sobre las capturas. Si no puedes lanzar uno, pide a Codex que revise el contenido y a Hermes que revise lo mecánico. Nunca revises tu propio trabajo. El veredicto va en `docs/review/FIXES-CRITICA-<n>.md`.
+5. **Si aprueba:**
+   - merge a `CatholicGPT` con `--no-ff`;
+   - sin capturas de vatican.va y sin las láminas grandes por variante: solo `_contact.png`;
+   - compilación únicamente: `flock /tmp/gradle.lock gradle --no-daemon --max-workers=4 --no-configuration-cache :app:compileDebugKotlin`.
+
+   **Si pide cambios:** la revisión va en «Mensaje actual» del buzón del agente.
+6. A Jose, solo: «dile a X: continúa».
+
+Reglas de siempre:
+- nunca la suite completa;
+- `git checkout -- docs/tasks` después de generar capturas;
+- usa siempre el lock compartido de Gradle.
+
+## 5 · Cómo se publica una versión
+
+Jose aprobó publicar lo que el coordinador recomiende. Recomienda una versión cuando haya cambios visibles integrados y aprobados. La siguiente es la **2.6.2, código 83**.
+1. En `tools/hermes-preview.gradle`, cambia `HERMES_VERSION_CODE` y `HERMES_VERSION_NAME`. Haz commit y push a `origin/CatholicGPT`.
+2. GitHub Actions («Release Hermes preview APK») compila, firma y publica la Release `v<versión>` con `Catholic1-<versión>.apk`. Compruébala con `gh api repos/jaldps/Catholic-Hermes/releases/tags/v<versión>`; `gh release view` falla, así que usa la API REST. El certificado tiene que ser `b634b6b8…`.
+3. Añade la sección de la versión al principio de `dist/README.md`: enlace, novedades en lenguaje llano, SHA-256 y bytes de la Release, y la línea «Todavía no se ha probado en un teléfono físico» mientras no lo pruebe Hermes.
+
+## 6 · Restricciones que no se negocian
+
+- Nunca subas claves de firma ni imprimas secretos de CI.
+- Nada de datos personales en las capturas. Nunca se guarda nada de lo que se confiesa.
+- Solo textos de oración reales, con fuente verificable. No se compone, no se completa y no se «mejora» una oración. Traducción fiel, declarada como propia.
+- Pon «Derechos: titular» solo si la reserva está verificada.
+- Las capturas de vatican.va no entran al repositorio.
+- No pongas el correo de Jose en ningún commit, flujo ni servicio externo.
+- Zona horaria de Jose: UTC−3.
+
+## 7 · Decisiones que son de Jose (no las tomes tú)
+
+1. **«Prácticas» con dos significados.** Recomendación: los 12 de Inicio pasan a «Mis hábitos».
+2. **Credo en inglés:** traducción propia, texto de dominio público o licencia ICEL.
+3. **Cambios de diseño o de producto** que no estén en `CATHOLIC1.md`.
+
+## 8 · Cuando vuelva el coordinador anterior
+
+Deja al día:
+- este documento, con una sección «Diario de Chaty» con fecha y hora de cada integración, revisión y versión;
+- los buzones;
+- la tabla del README.
+
+Así el traspaso de vuelta es inmediato.

@@ -11,7 +11,15 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 7-dic: primeros viernes integrado en la 2.6.1
+## Mensaje actual · 7-dic: tomas la coordinación
+
+Jose te pasa la batuta de coordinador mientras se recupera la cuota de Claude. Lee primero [COORDINACION-CHATY.md](COORDINACION-CHATY.md): estado, reparto, cómo se revisa, cómo se publica y las reglas.
+
+Tu trabajo propio sigue en pie, pero **no lo integras tú**: déjalo en tu rama y pide revisión.
+1. `ext/fix-5f`: los cuatro L de FIX-5e (abajo).
+2. `ext/fix-cierre-chaty`: los 5 puntos de «Abiertos · doctrina (Chaty)» en [AUDIT-CIERRE-20261207.md](../review/AUDIT-CIERRE-20261207.md).
+
+## Mensaje anterior · 7-dic: primeros viernes integrado en la 2.6.1
 
 **Primeros viernes y sábados, ronda 2 (`678ac7cc`): integrado y publicado en la 2.6.1.** Jose pidió integrarlo sin otra ronda del crítico. De tus capturas se queda solo `_contact.png`; las láminas `lumen_*` no entran, para no engordar el repositorio.
 

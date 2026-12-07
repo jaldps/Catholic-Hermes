@@ -26,6 +26,8 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 Capturas: Inicio al 100 % y al 200 % en ES y PT, de día y de noche, más Orar y Hábitos con `-Pshots.date=2026-12-06`.
 
+**Después, en `ext/fix-cierre-codex`** desde `origin/CatholicGPT`: los puntos 1–14 de «Abiertos · interfaz (Codex)» en [AUDIT-CIERRE-20261207.md](../review/AUDIT-CIERRE-20261207.md). Tres auditores los comprobaron en el código de la 2.6.1; cada uno lleva su archivo y su línea. El punto 15 (sección 4) va al final, en el mismo encargo, si lo anterior queda limpio. Un commit por punto; capturas de cada pantalla tocada, de día y de noche, en ES y PT y al 130 %. Si un punto choca con remates 7, gana el que ya esté integrado en `origin/CatholicGPT`.
+
 ## Mensaje anterior · 7-dic: remates 5 integrado
 
 > **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT.
