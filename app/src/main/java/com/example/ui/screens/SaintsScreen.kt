@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import coil.compose.AsyncImage
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
@@ -582,7 +583,7 @@ private fun SaintDetail(
             }
         }
         if (imagePath != null && !hideContentImageInWide) item(key = "content_image") {
-            Box(Modifier.fillMaxWidth().padding(horizontal = gutter).clip(design.shapes.card).testTag("saint_content_image_card")) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = gutter).clip(design.shapes.card).background(palette.sunken).testTag("saint_content_image_card")) {
                 AsyncImage(
                     model = "file:///android_asset/$imagePath",
                     contentDescription = tr(language, "Imagen de ", "Image of ", "Imagem de ") + saintTitle,
