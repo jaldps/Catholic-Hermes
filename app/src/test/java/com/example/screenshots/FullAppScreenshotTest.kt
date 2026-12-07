@@ -75,8 +75,11 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import java.time.LocalDate
+import java.time.ZoneId
 
-private const val DEFAULT_CAPTURE_DATE = "2026-10-18"
+private const val DEFAULT_CAPTURE_DATE = "2026-10-25"
+private const val CAPTURE_HOUR = 8
 private val profileDockClearance = 120.dp
 
 /**
@@ -170,9 +173,10 @@ class FullAppScreenshotTest {
         var renderApp by mutableStateOf(false)
         var currentDestination by mutableStateOf(destinations.first())
         // -Pshots.date pins the repository’s liturgical day for the calendar, Home readings and dock tint.
-        val shotDate = java.time.LocalDate.parse(
+        val shotDate = LocalDate.parse(
             System.getProperty("shots.date")?.takeIf { it.isNotBlank() } ?: DEFAULT_CAPTURE_DATE
         )
+        val shotTime = shotDate.atTime(CAPTURE_HOUR, 0).atZone(ZoneId.systemDefault())
         com.example.ui.screens.saintsStartMonthForTests = shotDate.monthValue
         val date = com.example.data.liturgy.CalendarDate(shotDate.year, shotDate.monthValue, shotDate.dayOfMonth)
         val repository = CatholicDataRepository(context, dateProvider = { date }).apply { setLanguage(language) }
@@ -227,7 +231,10 @@ class FullAppScreenshotTest {
                         liturgicalColorHex = liturgicalColorHex
                     ) {
                         // Holds looping ornament still so Compose can become idle.
-                        CompositionLocalProvider(LocalInspectionMode provides true) {
+                        CompositionLocalProvider(
+                            LocalInspectionMode provides true,
+                            com.example.ui.screens.LocalLifecycleClockNowForTests provides shotTime
+                        ) {
                             key(currentDestination) {
                                 MainApp(
                                     repository = repository,
@@ -255,7 +262,7 @@ class FullAppScreenshotTest {
                 compose.waitForIdle()
                 compose.runOnUiThread {
                     currentDestination = if (!landscape && destination == AppDestination.BOOKMARKS &&
-                        System.getProperty("shots.details") == "true")
+                        detailsMode == "true")
                         AppDestination.BIBLE else destination
                     renderApp = true
                 }
@@ -350,13 +357,25 @@ class FullAppScreenshotTest {
                     }
                     if (detailsMode == "remates") {
                         when (destination) {
-                            AppDestination.HOME -> detail("practices") {
+                            AppDestination.HOME -> {
                                 val list = compose.onNodeWithTag("home_screen")
-                                list.performScrollToNode(hasTestTag("home_fidelity_card"))
-                                val count = compose.onNodeWithTag("home_fidelity_count", useUnmergedTree = true)
-                                val total = compose.onNodeWithTag("home_fidelity_total", useUnmergedTree = true)
-                                count.assertIsDisplayed()
-                                total.assertIsDisplayed()
+                                detail("practices") {
+                                    list.performScrollToNode(hasTestTag("home_fidelity_card"))
+                                    compose.onNodeWithTag("home_fidelity_count", useUnmergedTree = true).assertIsDisplayed()
+                                    compose.onNodeWithTag("home_fidelity_total", useUnmergedTree = true).assertIsDisplayed()
+                                }
+                                if (prefs.fontSizeScale == 1f) {
+                                    detail("liturgical_today") {
+                                        list.performScrollToNode(hasTestTag("daily_mass_card"))
+                                        compose.onNodeWithTag("daily_mass_card").performScrollTo().assertIsDisplayed()
+                                    }
+                                    detail("saint_today") {
+                                        list.performScrollToNode(hasTestTag("today_more_toggle"))
+                                        compose.onNodeWithTag("today_more_toggle").performScrollTo().performClick()
+                                        list.performScrollToNode(hasTestTag("saint_of_the_day_card"))
+                                        compose.onNodeWithTag("saint_of_the_day_card").performScrollTo().assertIsDisplayed()
+                                    }
+                                }
                             }
                             AppDestination.MORE -> detail("profile") {
                                 val tag = "settings_welcome_profile"

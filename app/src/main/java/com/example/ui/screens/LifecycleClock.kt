@@ -8,9 +8,13 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
 import java.time.ZonedDateTime
 
+/** An optional fixed instant scoped to the screenshot composition. */
+internal val LocalLifecycleClockNowForTests = staticCompositionLocalOf<ZonedDateTime?> { null }
+
 /** Refreshes minute/hour/day boundaries and immediately after returning to the app. */
 @Composable
 internal fun rememberLifecycleClock(now: () -> ZonedDateTime = { ZonedDateTime.now() }): ZonedDateTime {
+    LocalLifecycleClockNowForTests.current?.let { return it }
     var value by remember { mutableStateOf(now()) }
     val latestNow by rememberUpdatedState(now)
     val lifecycle = LocalLifecycleOwner.current.lifecycle
