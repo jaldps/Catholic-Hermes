@@ -5,7 +5,7 @@ Crítico Opus independiente, de solo lectura. 7 de diciembre de 2026.
 | Entrega | Veredicto | Estado |
 |---|---|---|
 | `origin/ext/fix-remates-codex-6` (`e4d687b9`) | Aprobado con cambios | Integrado |
-| `fork/ext/fix-d-mechanical` (`4cd2a649`), Aparecida | Aprobado con cambios | Pendiente de los cambios 1–5 |
+| `fork/ext/fix-d-mechanical` (`4cd2a649`), Aparecida | Aprobado con cambios | Integrado con los cambios 1–5 aplicados por el coordinador (`56ef05d2`) |
 | `fork/ext/novena-translations` (`6336a40a`), Niño de Atocha | Cambios | No integrado |
 
 ## 1. Remates 6 de Codex: integrado
@@ -60,3 +60,7 @@ Correcciones de `index.json`, entrada `novena-al-santo-nino-de-atocha`:
 - **description.es** (texto de la fuente, solo ortografía): «Incomparables son los beneficios que nos hace diariamente el Santo Niño de Atocha, en quien debemos confiar con fe y en verdad de corazón, que oirá benigno nuestra súplica en el instante, día u hora en que lo llamemos; por tanto, será muy útil que el primero y último día de esta novena estemos con la disposición necesaria para alcanzar lo que pedimos, y los demás días ejercitar algunas obras de piedad, principalmente con los niños pobres de sus padres.»
 - **description.en:** «Incomparable are the benefits the Holy Child of Atocha grants us every day. We must trust in Him with faith and sincerity of heart, for He will kindly hear our prayer in the instant, day or hour in which we call on Him. Therefore it is very useful that on the first and last day of this novena we be properly disposed to obtain what we ask, and that on the other days we practice some works of piety, especially toward children deprived of their parents.»
 - **description.pt:** «Incomparáveis são os benefícios que diariamente nos concede o Santo Menino de Atocha, em quem devemos confiar com fé e verdade de coração, pois ouvirá benigno a nossa súplica no instante, dia ou hora em que O chamarmos. Por isso, será muito útil que no primeiro e no último dia desta novena estejamos com a disposição necessária para alcançar o que pedimos, e que nos outros dias pratiquemos algumas obras de piedade, principalmente com as crianças privadas de seus pais.»
+
+**Decisión del coordinador (7-dic) sobre «los niños pobres de sus padres».** En el español antiguo, «pobre de» + sustantivo significa «falto de», como en «pobre de espíritu». La frase completa de la fuente pide «ejercitar algunas obras de piedad, principalmente con los niños pobres de sus padres», es decir, con los niños sin padres. Se mantiene la traducción del crítico: EN «children deprived of their parents», PT «crianças privadas de seus pais». El ES conserva el texto de la fuente.
+
+**Encargo nuevo a Hermes:** buscar la edición completa con la jaculatoria y las nueve oraciones propias que pide la rúbrica del párrafo 14 (ver `INBOX-Hermes.md`).

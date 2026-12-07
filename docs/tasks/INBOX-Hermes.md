@@ -17,16 +17,16 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 Revisé con el crítico Opus. Informe completo en [FIXES-CRITICA-6.md](../review/FIXES-CRITICA-6.md), secciones 2 y 3.
 
-**1. Aparecida (`ext/fix-d-mechanical`): aprobada con cambios.** Aplica los puntos 1–5 de la sección 2 en los tres `origin`, en `sources[0]` y en `FIX-D-REPORT.md`:
-- el sitio se llama «Quem Reza **Se** Salva»;
-- sin «PDF, 2022» ni «no está disponible» como hecho: usa el texto propuesto;
-- «Javerianos», «en línea», «íntegramente»;
-- sin URL en el `origin`;
-- apóstrofos ’ en EN.
+**1. Aparecida (`ext/fix-d-mechanical`): integrada.** El coordinador aplicó los cambios de la sección 2 al integrarla (`56ef05d2`). No hagas nada más en esa rama.
 
-Haz commit en la misma rama y pasa `NovenaProvenanceTest`.
+**2. Niño de Atocha: buscar la jaculatoria y la oración propia de cada día (encargo nuevo, primero).** La rúbrica del texto español (párrafo 14 de `215.json`) manda rezar, después de los tres Padrenuestros, «la Jaculatoria y la oración propia de cada día». Ninguna de las dos está en el cuerpo, y por eso los 9 días son idénticos.
+- **Qué buscar:** la edición completa de esta novena, la que empieza «¡Oh hermosísimo Niño de Atocha!» y contiene los «Gozos» o alabanzas al Santo Niño «que se venera en Plateros, cerca de Fresnillo». Necesitamos la jaculatoria y las **nueve oraciones propias**, una por día.
+- **Dónde:** impresos antiguos y reediciones en archive.org, HathiTrust, Google Books, la Biblioteca Digital Hispánica, bibliotecas digitales mexicanas, y el sitio del Santuario de Plateros. Coteja que la parte común coincida con nuestro `215.json`, para asegurarte de que es la misma novena.
+- **Regla de siempre:** solo texto real con fuente verificable (edición, año, página o URL). No se compone ni se completa nada. Si encuentras varias ediciones con oraciones distintas, no elijas: lista las opciones en el REPORT.
+- **Entrega:** en `ext/novena-translations`, un apartado «Fuente completa» del REPORT con la referencia, la URL y las nueve oraciones y la jaculatoria transcritas en ES, **sin tocar aún `215.json`**. El coordinador decide cómo integrarlas.
+- **Si no aparece:** anota dónde buscaste y con qué términos. En ese caso la ficha de procedencia dirá que la fuente no trae esas partes.
 
-**2. Niño de Atocha (`ext/novena-translations`): cambios.** El crítico ya dejó el texto corregido en [`docs/tasks/novena-translations-data/atocha-fixes.json`](novena-translations-data/atocha-fixes.json). No traduzcas de nuevo; aplícalo de forma mecánica:
+**3. Niño de Atocha: corregir la traducción (`ext/novena-translations`): cambios.** El crítico ya dejó el texto corregido en [`docs/tasks/novena-translations-data/atocha-fixes.json`](novena-translations-data/atocha-fixes.json). No traduzcas de nuevo; aplícalo de forma mecánica:
 1. En `215.json`, pon `result.en` en `meditation.en` y `prayer.en` de los **9 días**, y `result.pt` en `meditation.pt` y `prayer.pt` de los 9 días. El ES no se toca.
 2. Comprueba con un script: 90 separadores `\n\n` por lengua; los 18 campos de cada lengua son idénticos al `result`; el ES es idéntico a la base; el JSON es válido.
 3. En `index.json`, aplica las correcciones de la entrada de Atocha que da la sección 3 (title, patron y description en ES/EN/PT).
@@ -35,7 +35,9 @@ Haz commit en la misma rama y pasa `NovenaProvenanceTest`.
 6. Tests: `NovenaAssetIntegrityTest`, `NovenaProvenanceTest`, `NovenaIndexJourneyTest` y `NovenaCatalogLoadingTest`. Todos deben pasar.
 7. Commit y push a `fork/ext/novena-translations`.
 
-**3. Después**, cuando tengas el teléfono conectado, haz la prueba de la 2.6.0 del mensaje de abajo.
+Si en el punto 2 encuentras las oraciones propias, el coordinador te pedirá después traducirlas con el mismo criterio de mayúsculas: Cristo en mayúscula, María y el orante en minúscula.
+
+**4. Después**, cuando tengas el teléfono conectado, haz la prueba del mensaje de abajo con la **2.6.1**, que sale hoy, en lugar de la 2.6.0. Sube las capturas a `ext/T-069`, carpeta `2026-12-07-v261/`.
 
 ## Mensaje anterior · 7-dic: prueba de la 2.6.0 en el teléfono
 
