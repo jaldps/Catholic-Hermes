@@ -66,7 +66,7 @@ internal fun homePrayerTitle(slot: HomePrayerSlot, date: CalendarDate, language:
         AppLanguage.PT -> pt
     }
     return when (slot) {
-        HomePrayerSlot.MORNING_RITUAL -> pick("Ritual de la mañana", "Morning Ritual", "Ritual da Manhã")
+        HomePrayerSlot.MORNING_RITUAL -> pick("Ritual de la mañana", "Morning ritual", "Ritual da manhã")
         HomePrayerSlot.ANGELUS_MORNING, HomePrayerSlot.ANGELUS_NOON, HomePrayerSlot.ANGELUS_EVENING ->
             SeasonalMarianPrayer.forDate(date).title.get(language)
         HomePrayerSlot.CHAPLET -> pick("Coronilla de la Misericordia", "Divine Mercy Chaplet", "Coroa da Misericórdia")

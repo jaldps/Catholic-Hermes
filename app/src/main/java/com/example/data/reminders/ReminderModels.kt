@@ -111,8 +111,8 @@ object ReminderCatalog {
         ),
         DevotionReminder(
             id = "night_prayer",
-            titleEs = "Oración de la noche", titleEn = "Night prayer", titlePt = "Oração da noite",
-            bodyEs = "Es hora de la oración de la noche.", bodyEn = "Time for night prayer.", bodyPt = "Hora da oração da noite.",
+            titleEs = "Ritual de la noche", titleEn = "Night ritual", titlePt = "Ritual da noite",
+            bodyEs = "Es hora del ritual de la noche.", bodyEn = "Time for the night ritual.", bodyPt = "Hora do ritual da noite.",
             defaultHour = 21, defaultMinute = 30,
         ),
         DevotionReminder(
