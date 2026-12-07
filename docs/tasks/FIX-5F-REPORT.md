@@ -41,7 +41,18 @@ Sintaxis correcta. `C1_FIXTURE_ONLY=1` sin ruta ni indicadores de captura produj
 
 ## Validación Android
 
-Ejecución 54482 bajo el bloqueo compartido y registro de daemon independiente (un trabajador): `:app:assembleDebug :app:testDebugUnitTest --tests com.example.CatechismStyleResultTest --tests com.example.AppLogTest --tests com.example.CatechismReaderLogicTest --tests com.example.CatechismReferenceLinksTest --tests com.example.CatechismCoverageTest --tests com.example.CatechismStructureCatalogTest`. Resultados pendientes de incorporar. No se ejecuta la suite completa. La corrección del mapeo de diagnóstico no altera la interfaz ni la estrategia de respaldo; no se presentan capturas de páginas oficiales como evidencia de interfaz.
+Ejecución 54482 bajo el bloqueo compartido y registro de daemon independiente (un trabajador): `:app:assembleDebug :app:testDebugUnitTest --tests com.example.CatechismStyleResultTest --tests com.example.AppLogTest --tests com.example.CatechismReaderLogicTest --tests com.example.CatechismReferenceLinksTest --tests com.example.CatechismCoverageTest --tests com.example.CatechismStructureCatalogTest`. **BUILD SUCCESSFUL**, 49 tareas (17 ejecutadas, 32 al día), 10 min 59 s. XML nuevos de las seis clases: **33/33 aprobadas, cero fallos, errores u omitidas**.
+
+| Clase | Aprobadas |
+|---|---:|
+| CatechismStyleResultTest | 5/5 |
+| AppLogTest | 5/5 |
+| CatechismReaderLogicTest | 6/6 |
+| CatechismReferenceLinksTest | 3/3 |
+| CatechismCoverageTest | 4/4 |
+| CatechismStructureCatalogTest | 10/10 |
+
+No se ejecutó la suite completa. La corrección del mapeo de diagnóstico no altera la interfaz ni la estrategia de respaldo; no corresponde una nueva lámina de interfaz por regla 11. No se presentan capturas de páginas oficiales como evidencia de interfaz. `git diff --check` correcto.
 
 ## Entrega
 
