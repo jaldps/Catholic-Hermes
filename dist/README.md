@@ -2,6 +2,16 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.6.1
+
+[Descargar Catholic1 2.6.1](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.6.1/Catholic1-2.6.1.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **Primeros viernes y sábados.** En Mi camino → Prácticas, lleva tu propio registro de los nueve primeros viernes y de los cinco primeros sábados, con avisos opcionales y sus fuentes. No guarda nada de la confesión. La serie entra en la copia de seguridad; si está dañada, la copia se hace igual y te avisa.
+- **Novena del Niño de Atocha** en inglés y portugués, con traducción revisada. La descripción en español vuelve al texto de la fuente.
+- **Novena de Aparecida:** la ficha de la fuente cita ahora la copia en línea de *Quem Reza Se Salva*.
+- **Retoques:** «0 de 12» cabe en el anillo de Mis prácticas con letra grande, y las fechas de los santos del Calendario general en la búsqueda no se parten.
+- SHA-256 `468b985b117c64418723081f03f41f615544bee8d0eec2b7043805bcaa3a74d9`, 156156223 bytes. Todavía no se ha probado en un teléfono físico.
+
 ## Catholic1 2.6.0
 
 [Descargar Catholic1 2.6.0](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.6.0/Catholic1-2.6.0.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
