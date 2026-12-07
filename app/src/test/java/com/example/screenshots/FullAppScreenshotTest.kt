@@ -67,7 +67,6 @@ import com.example.data.practices.FirstMonthPractice
 import com.example.data.practices.FirstMonthSeries
 import com.example.data.practices.FirstMonthSeriesCodec
 import com.example.ui.screens.LocalFirstMonthDateProvider
-import java.time.LocalDate
 import java.time.YearMonth
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.AppDestination
