@@ -409,6 +409,11 @@ class FullAppScreenshotTest {
                             }
                             shot("${practice.name.lowercase()}_$state")
                             if (state == "initial") {
+                                list.performScrollToKey("promise")
+                                compose.waitForIdle()
+                                compose.onNodeWithText(com.example.ui.screens.firstMonthCaution(practice, language))
+                                    .assertIsDisplayed()
+                                shot("${practice.name.lowercase()}_caution")
                                 // Items 10 and 11 are the sources header and group.
                                 // Keep a semantic assertion so a future layout change
                                 // cannot silently capture the wrong section.

@@ -46,8 +46,13 @@ Alcance: los cinco puntos «Abiertos · doctrina (Chaty)» de
   y dos aserciones de textos en `FirstFridaysScreenTest`.
 - Ampliada la captura de detalle de `STUDY_MARY_JESUS` para
   mostrar el acceso mensual de Fátima y Sagrado Corazón.
-- Compilación y tests dirigidos: **pendientes de resultado**. No se
-  considera una entrega aprobada; no se ejecuta la suite completa.
+- Primera ejecución dirigida (commit 4744b351): assembleDebug correcto,
+  50/51 tests aprobados, 1 fallo. Las cinco regresiones nuevas y las
+  cinco pruebas de FirstFridaysScreenTest pasaron. El único fallo,
+  ReligiousOrdersDataTest.ordersCoverMenAndWomen, esperaba OC; la base
+  oficial 5d2b1d6c ya contiene O.Carm. (auditoría cerrada). Se actualiza
+  únicamente la expectativa del test; no se cambia el catálogo.
+  Repetición pendiente. No se ejecuta la suite completa.
 - Lámina `_contact.png`: pendiente de generar y revisar sobre esta rama.
 
 ## Revisión
