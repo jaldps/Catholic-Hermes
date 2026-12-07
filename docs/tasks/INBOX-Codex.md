@@ -11,7 +11,22 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 7-dic: remates 5 integrado
+## Mensaje actual · 7-dic: remates 6 integrado
+
+> **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT.
+
+**`ext/fix-remates-codex-6` (`e4d687b9`) está integrado.** El crítico lo aprobó con cambios. Informe en [FIXES-CRITICA-6.md](../review/FIXES-CRITICA-6.md), sección 1.
+
+**Siguiente**, en una rama nueva `ext/fix-remates-codex-7` desde `origin/CatholicGPT`:
+1. **Mis prácticas a 200 % (M).** Con `extraLargeLabels`, apila la tarjeta: anillo centrado arriba y texto a ancho completo debajo, con el `Spacer` de 18 dp. Ninguna palabra se parte («Empiez/a», «práctic/a»).
+2. **Subtítulos partidos (M).** El subtítulo de `AppListRow` en «Tentaciones y victorias» parte «Tentacione/s» a 200 %. Corrígelo en el kit (por ejemplo, `LineBreak.Paragraph` sin guiones forzados) o apilando, y comprueba que no cambia nada al 100 %.
+3. **Reloj de las capturas (L).** Pasa por el mismo reloj `RosaryMysterySchedule.today()`, `FidelityCalendar.kt:211,587`, `HabitsAndVirtuesScreen.kt:296` y `DoctrineQuestions.kt:164`. Si alguno no puede, documenta en `AGENTS.md` qué pantallas siguen la fecha fija.
+4. **Santo del día en domingo (L).** El título genérico «Santo del Día de Hoy» pasa a minúsculas de frase en ES/EN/PT y no repite la cabecera.
+5. **Informe (L).** Corrige la frase del margen lateral en el REPORT de remates 6: solo cambió el `Spacer`.
+
+Capturas: Inicio al 100 % y al 200 % en ES y PT, de día y de noche, más Orar y Hábitos con `-Pshots.date=2026-12-06`.
+
+## Mensaje anterior · 7-dic: remates 5 integrado
 
 > **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT.
 

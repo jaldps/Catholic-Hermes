@@ -11,7 +11,33 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 7-dic: prueba de la 2.6.0 en el teléfono
+## Mensaje actual · 7-dic: revisión 2 de Aparecida y Atocha
+
+> **Regla 11:** tests de tu área con `--tests` (nunca la suite completa) y sus resultados en el REPORT. Estas dos entregas son de contenido: no hacen falta capturas.
+
+Revisé con el crítico Opus. Informe completo en [FIXES-CRITICA-6.md](../review/FIXES-CRITICA-6.md), secciones 2 y 3.
+
+**1. Aparecida (`ext/fix-d-mechanical`): aprobada con cambios.** Aplica los puntos 1–5 de la sección 2 en los tres `origin`, en `sources[0]` y en `FIX-D-REPORT.md`:
+- el sitio se llama «Quem Reza **Se** Salva»;
+- sin «PDF, 2022» ni «no está disponible» como hecho: usa el texto propuesto;
+- «Javerianos», «en línea», «íntegramente»;
+- sin URL en el `origin`;
+- apóstrofos ’ en EN.
+
+Haz commit en la misma rama y pasa `NovenaProvenanceTest`.
+
+**2. Niño de Atocha (`ext/novena-translations`): cambios.** El crítico ya dejó el texto corregido en [`docs/tasks/novena-translations-data/atocha-fixes.json`](novena-translations-data/atocha-fixes.json). No traduzcas de nuevo; aplícalo de forma mecánica:
+1. En `215.json`, pon `result.en` en `meditation.en` y `prayer.en` de los **9 días**, y `result.pt` en `meditation.pt` y `prayer.pt` de los 9 días. El ES no se toca.
+2. Comprueba con un script: 90 separadores `\n\n` por lengua; los 18 campos de cada lengua son idénticos al `result`; el ES es idéntico a la base; el JSON es válido.
+3. En `index.json`, aplica las correcciones de la entrada de Atocha que da la sección 3 (title, patron y description en ES/EN/PT).
+4. Recalcula el SHA-256 de `215.json` y actualiza `app/src/test/resources/novena-body-hashes.json`.
+5. Corrige `NOVENA-TRANSLATIONS-REPORT.md` según el hallazgo 7: borra la palabra cirílica y las verificaciones falsas, y anota las erratas del ES bien («Celebre», «necesidades», «nuestra», «dulces»).
+6. Tests: `NovenaAssetIntegrityTest`, `NovenaProvenanceTest`, `NovenaIndexJourneyTest` y `NovenaCatalogLoadingTest`. Todos deben pasar.
+7. Commit y push a `fork/ext/novena-translations`.
+
+**3. Después**, cuando tengas el teléfono conectado, haz la prueba de la 2.6.0 del mensaje de abajo.
+
+## Mensaje anterior · 7-dic: prueba de la 2.6.0 en el teléfono
 
 > **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT. Detalles en el [README](README.md#protocolo).
 
