@@ -1094,7 +1094,7 @@ private fun SummaryPage(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 StatTile(
-                    value = "$keptToday/${DailyRule.size}",
+                    value = lang.pick3("$keptToday de ${DailyRule.size}", "$keptToday of ${DailyRule.size}", "$keptToday de ${DailyRule.size}"),
                     label = lang.pick3("Hoy", "Today", "Hoje"),
                     modifier = Modifier.weight(1f).semantics { stateDescription = lang.pick3("Hoy: $keptToday de ${DailyRule.size} prácticas realizadas", "Today: $keptToday of ${DailyRule.size} practices completed", "Hoje: $keptToday de ${DailyRule.size} práticas realizadas") }
                 )

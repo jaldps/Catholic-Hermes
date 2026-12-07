@@ -113,8 +113,7 @@ object WidgetContent {
     fun path(progress: PathProgress, language: AppLanguage): PathWidgetState {
         val title = pick(language, "Mi camino", "My path", "Meu caminho")
         val habits = progress.habits?.let { h ->
-            if (h.pending == 0 && h.total > 0) pick(language, "Hábitos de hoy: todo hecho", "Today's habits: all done", "Hábitos de hoje: tudo feito")
-            else pick(language, "Hábitos de hoy: ${h.done} de ${h.total}", "Today's habits: ${h.done} of ${h.total}", "Hábitos de hoje: ${h.done} de ${h.total}")
+            pick(language, "Hábitos de hoy: ${h.done} de ${h.total}", "Today's habits: ${h.done} of ${h.total}", "Hábitos de hoje: ${h.done} de ${h.total}")
         } ?: pick(language, "Hábitos de hoy", "Today's habits", "Hábitos de hoje")
         val compactHabits = progress.habits?.let { h ->
             pick(language, "${h.done} de ${h.total} hábitos", "${h.done} of ${h.total} habits", "${h.done} de ${h.total} hábitos")

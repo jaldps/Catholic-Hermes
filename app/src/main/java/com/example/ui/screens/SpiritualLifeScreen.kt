@@ -460,7 +460,7 @@ private fun SpiritualHub(
     val practices = listOf(
         Practice(language.pick("Vía Crucis", "Stations of the Cross", "Via-Sacra"), LumenGlyphs.cross, PAGE_STATIONS,
             language.pick("Las estaciones, con meditación y oración", "The stations, with meditation and prayer", "As estações, com meditação e oração")),
-        Practice(language.pick("Preguntas de fe", "Faith quiz", "Quiz da fé"), Icons.Outlined.Quiz, PAGE_QUIZ,
+        Practice(language.pick("Preguntas de fe", "Faith quiz", "Perguntas de fé"), Icons.Outlined.Quiz, PAGE_QUIZ,
             language.pick("Preguntas para repasar la fe", "Questions to review the faith", "Perguntas para rever a fé")),
         Practice(language.pick("Canto gregoriano", "Gregorian chant", "Canto gregoriano"), Icons.Outlined.MusicNote, PAGE_CHANT,
             language.pick("Cantos para escuchar", "Chants to listen to", "Cantos para ouvir"))
@@ -1100,7 +1100,7 @@ private fun QuizPage(
     val dock = appDockInset()
     val listState = rememberLazyListState()
     val scoreText = language.pick("$score puntos", "$score points", "$score pontos")
-    val title = language.pick("Preguntas de fe", "Faith quiz", "Quiz da fé")
+    val title = language.pick("Preguntas de fe", "Faith quiz", "Perguntas de fé")
 
     val question = questions.getOrNull(index.coerceIn(0, (questions.size - 1).coerceAtLeast(0)))
     // New question: back to the top. Answered: bring the verdict and the

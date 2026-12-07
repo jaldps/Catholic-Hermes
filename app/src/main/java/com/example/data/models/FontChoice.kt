@@ -8,9 +8,9 @@ enum class FontChoice(val id: String, val familyName: String) {
     EB_GARAMOND("EB_GARAMOND", "EB Garamond");
 
     fun label(language: AppLanguage): String = if (this != IDENTITY_DEFAULT) familyName else when (language) {
-        AppLanguage.ES -> "Según el estilo"
-        AppLanguage.EN -> "Identity default"
-        AppLanguage.PT -> "Padrão do estilo"
+        AppLanguage.ES -> "Predeterminada"
+        AppLanguage.EN -> "Default"
+        AppLanguage.PT -> "Padrão"
     }
 
     companion object {
