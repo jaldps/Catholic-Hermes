@@ -492,13 +492,6 @@ fun RemindersScreen(
                         ),
                         modifier = Modifier.testTag("reminders_empty")
                     )
-                    AppSecondaryCapsule(
-                        label = lang.pick3("Activar el Ángelus", "Turn on the Angelus", "Ativar o Ângelus"),
-                        onClick = {
-                            ReminderCatalog.DEFAULTS.first { it.id == "angelus_midday" }.let { onToggle(it, true) }
-                        },
-                        tag = "reminders_enable_angelus"
-                    )
                 }
             }
             item(key = "reminders_list") {
