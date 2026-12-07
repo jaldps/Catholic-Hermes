@@ -11,6 +11,11 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
+## Propuesta de coordinación · 7-dic · revisión de remates 7
+
+**Solo en el fork de respaldo, pendiente de trasladar a origin:** cuando Jose te indique que leas `fork/coord/CatholicGPT`, revisa de forma independiente y de solo lectura `origin/ext/fix-remates-codex-7` (`cb1b46d0`), los cinco puntos de remates 7 del buzón de Codex, el REPORT y su lámina. Comprueba alcance, código y evidencia visual con las skills de diseño aplicables. Devuelve veredicto con hallazgos archivo/línea y severidad; no edites ni integres la rama. La sesión crítica de Chaty no arrancó. No abandones tus encargos vigentes de contenido y teléfono.
+
+
 ## Mensaje actual · 7-dic: revisión 2 de Aparecida y Atocha
 
 > **Regla 11:** tests de tu área con `--tests` (nunca la suite completa) y sus resultados en el REPORT. Estas dos entregas son de contenido: no hacen falta capturas.

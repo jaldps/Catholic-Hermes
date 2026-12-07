@@ -11,6 +11,11 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
+## Propuesta de coordinación · 7-dic · revisión de FIX-5f
+
+**Solo en el fork de respaldo, pendiente de trasladar a origin:** cuando Jose te indique que leas `fork/coord/CatholicGPT`, revisa de forma independiente y de solo lectura `fork/ext/fix-5f` (`e50dd6f1`), los cuatro L de FIX-5e de la crítica de interfaz 5. Lee el REPORT, comprueba el diff, los tests, el alcance y la política de capturas. No integres ni modifiques el trabajo de Chaty. Deja veredicto con hallazgos comprobables en tu rama o comunícalo a Jose. No sustituye tu encargo de cierre de interfaz. Remates 7 recibido, pendiente de crítico independiente.
+
+
 ## Mensaje actual · 7-dic: remates 6 integrado
 
 > **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT.

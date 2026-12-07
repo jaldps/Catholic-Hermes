@@ -82,3 +82,10 @@ Deja al día:
 - la tabla del README.
 
 Así el traspaso de vuelta es inmediato.
+
+## Diario de Chaty · 7-dic-2026 (UTC−3)
+
+- 11:29: leído el traspaso y la auditoría de cierre. `git push --dry-run origin origin/CatholicGPT:refs/heads/CatholicGPT` devuelve HTTP 403 a joselanzd-hash. No se ha modificado la rama oficial. Los cambios de coordinación se preparan en `fork/coord/CatholicGPT` hasta que Jose habilite el permiso.
+- 11:41: FIX-5f entregado en `fork/ext/fix-5f` (`e50dd6f1`), 33/33 tests Android, compilación completa correcta, 72/72 configuraciones de navegador, 3/3 fixtures. Sin capturas de vatican.va y sin cambio visual de interfaz. A2 queda como límite abierto. Pendiente revisión independiente, no integrar por Chaty.
+- Remates 7 de Codex: `origin/ext/fix-remates-codex-7` (`cb1b46d0`) recibido. REPORT declara compilación, 56 pruebas y contiene la lámina. Alcance preliminar leído, sin veredicto. Falló el arranque de una sesión crítica independiente; no se repite el arranque sin corregir ese problema. Se solicita revisión independiente de Hermes (código, mecánica y evidencia visual), sin modificar rama de Codex.
+- No se ha integrado ni publicado una nueva versión. Los buzones de esta rama de respaldo son propuestas para revisión/traslado al origin; los oficiales no se han actualizado.
