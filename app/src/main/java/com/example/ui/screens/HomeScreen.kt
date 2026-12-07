@@ -844,16 +844,19 @@ private fun FidelityCard(
                 .testTag("home_fidelity_open_habits")
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp).testTag("home_habit_tracker_card")) {
-                // With large text only the figure stays inside the ring; "de 12" moves beside it.
                 AppProgressRing(progress = done.toFloat() / total, size = 112.dp, stroke = 9.dp) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(points?.toString() ?: "…", style = if (largeLabels) styles.title1 else styles.largeTitle, color = palette.textPrimary, maxLines = 1, modifier = Modifier.testTag("home_fidelity_count"))
-                        if (!largeLabels) Text(strings("de $total", "of $total", "de $total"), style = styles.caption, color = palette.textSecondary)
+                        Text(
+                            strings("de $total", "of $total", "de $total"),
+                            style = styles.caption,
+                            color = palette.textSecondary,
+                            modifier = Modifier.testTag("home_fidelity_total")
+                        )
                     }
                 }
                 Spacer(Modifier.width(18.dp))
                 Column(Modifier.weight(1f)) {
-                    if (largeLabels) Text(strings("de $total hoy", "of $total today", "de $total hoje"), style = styles.subhead, color = palette.textSecondary)
                     if (cheer.isNotEmpty()) Text(cheer, style = styles.title3, color = palette.textPrimary, modifier = Modifier.testTag("home_fidelity_cheer"))
                     Spacer(Modifier.height(4.dp))
                     Text(strings("Oración y caridad, a tu ritmo", "Prayer and charity, at your pace", "Oração e caridade, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
