@@ -64,7 +64,7 @@ class GlobalSearchIndexTest {
         val saints = build().search("Calungsod").group(SearchType.SAINT)
         val pedro = saints?.results?.firstOrNull { it.id == "w_pedro_calungsod" }
         assertNotNull("Pedro Calungsod should be found among the saints; got ${saints?.results?.map { it.id }}", pedro)
-        assertTrue(pedro!!.subtitle.orEmpty().startsWith("Filipinas"))
+        assertEquals("Filipinas y Guam · 2\u00A0de\u00A0abril", pedro!!.subtitle)
         assertEquals(com.example.data.search.SearchTarget.Saint("w_pedro_calungsod"), pedro.target)
     }
 

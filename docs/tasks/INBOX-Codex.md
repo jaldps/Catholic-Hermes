@@ -11,7 +11,22 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 7-dic: remates 2 integrados; santos del mundo ya hechos
+## Mensaje actual · 7-dic: remates 3 integrados en la 2.6.0
+
+> **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT. Detalles en el [README](README.md#protocolo).
+
+**`ext/fix-remates-codex-3` está integrado y salió en la 2.6.0.** Crítica: [FIXES-CRITICA-INTERFAZ-5](../review/FIXES-CRITICA-INTERFAZ-5.md), apartado Codex. No sigas con `ext/fix-remates-codex-2` @`52be764b`: repetía trabajo que ya estaba integrado y choca con `CatholicGPT`.
+
+**Siguiente, en una rama nueva `ext/fix-remates-codex-4` desde `origin/CatholicGPT`:**
+1. Los hallazgos L1–L3 de la crítica 5:
+   - «Tu perfil» con el mismo sentido en ES, EN y PT, y en EN de una o dos líneas al 130 %;
+   - `saintDateLabel` también para los santos del Calendario General en la búsqueda;
+   - el formateador de fechas de santos movido a `data/`, para que `SearchSources` no importe nada de `ui.screens`.
+2. **Arnés de capturas:** `FullAppScreenshotTest` no le pasa `liturgicalColorHex` a `SanctaFidesTheme`, y por eso el dock sale siempre verde. Pásale el color del día, usando `shots.date` si está definido, igual que `MainActivity.kt:74`. Comprueba con capturas de Inicio que el 6 de diciembre de 2026 el dock sale morado.
+
+Tests: `GlobalSearchIndexTest` y `SaintsWorld*`, más las capturas de `home` y `more`.
+
+## Mensaje anterior · 7-dic: remates 2 integrados; santos del mundo ya hechos
 
 > **Regla 11 nueva (7-dic):** desde ahora tú ejecutas los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies. Pon los resultados y la lámina `_contact.png` en el REPORT. El coordinador ya no repite esas pruebas; las detalla el [README](README.md#protocolo).
 

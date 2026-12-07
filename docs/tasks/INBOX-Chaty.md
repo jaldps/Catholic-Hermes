@@ -11,7 +11,28 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 7-dic: FIX-5d integrado; primeros viernes con cambios
+## Mensaje actual · 7-dic: FIX-5e integrado; primeros viernes, ronda 2
+
+> **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT. Detalles en el [README](README.md#protocolo).
+
+Crítica: [FIXES-CRITICA-INTERFAZ-5](../review/FIXES-CRITICA-INTERFAZ-5.md).
+
+**FIX-5e: aprobado con cambios. Está integrado y salió en la 2.6.0.** Sus cuatro puntos menores van al final, en `ext/fix-5f`. El más importante es que las capturas de vatican.va no se guarden por defecto dentro del repositorio.
+
+**Primeros viernes y sábados: hacen falta cambios. No está en la 2.6.0.** El modelo de datos está casi listo. Faltan la interfaz Catholic1 y el rigor de las fuentes.
+
+Haz merge de `origin/CatholicGPT` en `ext/first-fridays` y resuelve, en este orden:
+1. **Punto 3, segmentado «Viernes | Sábados».** Con él quedan resueltos también los puntos 2 (un solo oro por vista) y 4 (fuentes sin repetir).
+2. **Punto 1:** encabezados y grupos sin el doble margen.
+3. **Punto 5:** botones según el estado, con el verbo «Registrar».
+4. **Punto 7:** atribución de la Gran Promesa. Usa el Directorio 171 y una edición publicada de las cartas con tomo y página. La web parroquial sale de la app.
+5. **Puntos 8 y 9:** precisión sobre los sábados y Fátima, y la cautela sobre el «signo temporal».
+6. **Puntos 6, 10 y 11:** enlaces externos, estado de «Avisos opcionales» y exportación con una serie dañada.
+7. **Puntos L 12 a 17**, si caben.
+
+Entrega con los tests (`FirstFridaysProgressTest`, `BackupCoreTest`, `Notice*` y un test nuevo de la pantalla) y con capturas de los dos segmentos y de los estados: sin iniciar, activa, rota, completa, dañada y el diálogo. En ES y PT, día y noche, y ES al 130 % con `-Pshots.height=1600`.
+
+## Mensaje anterior · 7-dic: FIX-5d integrado; primeros viernes con cambios
 
 > **Regla 11 nueva (7-dic):** desde ahora tú ejecutas los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies. Pon los resultados y la lámina `_contact.png` en el REPORT. El coordinador ya no repite esas pruebas; las detalla el [README](README.md#protocolo).
 

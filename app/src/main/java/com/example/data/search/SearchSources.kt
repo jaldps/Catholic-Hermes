@@ -14,6 +14,7 @@ import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.ReadingPlanLinks
 import com.example.data.repository.ReadingPlansCatalog
 import com.example.data.repository.SaintsCatalog
+import com.example.ui.screens.worldSaintSubtitle
 import java.time.Month
 import java.time.format.TextStyle
 import java.util.Locale
@@ -66,10 +67,7 @@ object SearchSources {
         }
         // Saints of the world, after the General Roman Calendar, with their country as the subtitle.
         for (w in SaintsCatalog.default.world) {
-            val month = Month.of(w.month).getDisplayName(TextStyle.FULL, locale)
-            val date = if (language == AppLanguage.EN) "$month ${w.day}" else "${w.day} de $month"
-            add(SearchType.SAINT, w.key, w.name.get(language),
-                join(w.country.get(language), date).replace("\n", " · "),
+            add(SearchType.SAINT, w.key, w.name.get(language), worldSaintSubtitle(w, language),
                 join(w.profile.bio.get(language), w.observance.get(language), w.profile.patronages.get(language).joinToString(", ")),
                 SearchTarget.Saint(w.key))
         }
