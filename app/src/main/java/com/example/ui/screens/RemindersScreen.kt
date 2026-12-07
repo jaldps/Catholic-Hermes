@@ -204,7 +204,7 @@ fun RemindersScreen(
     fun hasCalendarPermissions(): Boolean =
         ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_CALENDAR) == PackageManager.PERMISSION_GRANTED
-    val notificationGranted = remember(permissionTick) { hasNotificationPermission() && ReminderScheduler.notificationsAvailable(context) }
+    val notificationGranted = remember(permissionTick) { reminderNotificationsAllowed(context) }
     val exactAlarmGranted = remember(permissionTick) { hasExactAlarmPermission() }
 
     fun timeOf(r: DevotionReminder): Pair<Int, Int> {
@@ -280,17 +280,9 @@ fun RemindersScreen(
         readFailure -> lang.pick3("Recordatorios no disponibles", "Reminders unavailable", "Lembretes indisponíveis")
         enabledCount == null -> null
         enabledCount == 0 -> lang.pick3("Ningún recordatorio programado", "No reminders scheduled", "Nenhum lembrete agendado")
-        !notificationGranted -> lang.pick3(
-            if (enabledCount == 1) "1 programado · activa las notificaciones" else "$enabledCount programados · activa las notificaciones",
-            if (enabledCount == 1) "1 scheduled · turn on notifications" else "$enabledCount scheduled · turn on notifications",
-            if (enabledCount == 1) "1 agendado · ative as notificações" else "$enabledCount agendados · ative as notificações"
-        )
+        !notificationGranted -> reminderCountLabel(enabledCount, false, lang) + " · " + reminderPermissionHint(lang)
         else -> {
-            val active = lang.pick3(
-                if (enabledCount == 1) "1 activo" else "$enabledCount activos",
-                "$enabledCount on",
-                if (enabledCount == 1) "1 ativo" else "$enabledCount ativos"
-            )
+            val active = reminderCountLabel(enabledCount, true, lang)
             if (next != null) {
                 val (r, t) = next
                 "$active · " + lang.pick3("Próximo: ", "Next: ", "Próximo: ") +
@@ -1151,6 +1143,24 @@ private fun WheelColumn(
 }
 
 // ------------------------------------------------------------------ helpers
+
+/** Same runtime permission and app/channel checks for every reminder summary. */
+internal fun reminderNotificationsAllowed(context: Context): Boolean =
+    (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) &&
+        ReminderScheduler.notificationsAvailable(context)
+
+internal fun reminderCountLabel(count: Int, notificationGranted: Boolean, language: AppLanguage): String =
+    if (notificationGranted) language.pick3(
+        if (count == 1) "1 activo" else "$count activos", "$count on",
+        if (count == 1) "1 ativo" else "$count ativos"
+    ) else language.pick3(
+        if (count == 1) "1 programado" else "$count programados", "$count scheduled",
+        if (count == 1) "1 agendado" else "$count agendados"
+    )
+
+internal fun reminderPermissionHint(language: AppLanguage): String =
+    language.pick3("Activa las notificaciones", "Turn on notifications", "Ative as notificações")
 
 /** The shared device-aware clock formatter, including notice settings and time pickers. */
 internal fun clock(hour: Int, minute: Int, is24h: Boolean, lang: AppLanguage): String =

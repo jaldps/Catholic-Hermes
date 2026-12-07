@@ -395,6 +395,16 @@ fun HabitsAndVirtuesScreen(
     val falls by temptationStore.fellCounts.collectAsState(initial = emptyMap())
     val reminderStore = remember(app) { ReminderStore(app) }
     val reminderPrefs by reminderStore.reminders.collectAsState(initial = null)
+    val reminderReadFailure by reminderStore.readFailure.collectAsState()
+    var reminderNotificationsGranted by remember(context) { mutableStateOf(reminderNotificationsAllowed(context)) }
+    val reminderLifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(context, reminderLifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) reminderNotificationsGranted = reminderNotificationsAllowed(context)
+        }
+        reminderLifecycle.addObserver(observer)
+        onDispose { reminderLifecycle.removeObserver(observer) }
+    }
 
     val keptIds = remember(todayCompletions) {
         todayCompletions?.map { it.habitId }?.filter { it in DailyRule.ids }?.toSet() ?: emptySet()
@@ -500,7 +510,7 @@ fun HabitsAndVirtuesScreen(
         }
     }
 
-    val activeReminders = reminderPrefs?.values?.count { it.enabled }
+    val activeReminders = if (reminderReadFailure) null else reminderPrefs?.values?.count { it.enabled }
 
     Box(
         modifier
@@ -531,6 +541,7 @@ fun HabitsAndVirtuesScreen(
                     keptIds = keptIds,
                     ruleCounts = ruleCounts,
                     activeReminders = activeReminders,
+                    reminderNotificationsGranted = reminderNotificationsGranted,
                     onToggle = { id -> toggle(id, id in keptIds) },
                     onOpen = { open(it) },
                     onOpenSummary = { page = HabitsPage.SUMMARY },
@@ -638,6 +649,7 @@ private fun HabitsRoot(
     keptIds: Set<String>,
     ruleCounts: Map<String, Int>,
     activeReminders: Int?,
+    reminderNotificationsGranted: Boolean,
     onToggle: (String) -> Unit,
     onOpen: (DailyHabitAction) -> Unit,
     onOpenSummary: () -> Unit,
@@ -790,13 +802,9 @@ private fun HabitsRoot(
                 AppListRow(
                     title = lang.pick3("Recordatorios", "Reminders", "Lembretes"),
                     leadingIcon = Icons.Outlined.Notifications,
-                    trailingText = activeReminders?.let {
-                        lang.pick3(
-                            if (it == 1) "1 activo" else "$it activos",
-                            "$it on",
-                            if (it == 1) "1 ativo" else "$it ativos"
-                        )
-                    },
+                    subtitle = if (!reminderNotificationsGranted && (activeReminders ?: 0) > 0)
+                        reminderPermissionHint(lang) else null,
+                    trailingText = activeReminders?.let { reminderCountLabel(it, reminderNotificationsGranted, lang) },
                     onClick = onOpenReminders,
                     modifier = Modifier.testTag("open_reminders")
                 )
