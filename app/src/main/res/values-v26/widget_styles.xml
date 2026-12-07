@@ -2,7 +2,7 @@
 <!-- API 26+: font resources resolve when the launcher inflates the layout with the app's resources. -->
 <resources>
     <style name="Catholic1WidgetTitle">
-        <item name="android:fontFamily">@font/plusjakarta_bold</item>
+        <item name="android:fontFamily">@font/inter_bold</item>
         <item name="android:textStyle">normal</item>
         <item name="android:textColor">@color/widget_ink</item>
         <item name="android:includeFontPadding">false</item>

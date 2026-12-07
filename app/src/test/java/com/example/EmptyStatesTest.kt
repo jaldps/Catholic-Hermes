@@ -152,6 +152,8 @@ class EmptyStatesTest {
                 }
             }
         }
+        waitFor("saints_screen")
+        compose.onNodeWithTag("saints_screen").performScrollToIndex(0)
         waitFor("saints_search")
         // The tag sits on the wrapper Row; the editable node is its BasicTextField child.
         compose.onNodeWithTag("saints_search").onChildren().filter(hasSetTextAction())[0]

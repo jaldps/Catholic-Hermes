@@ -131,7 +131,11 @@ class FullAppScreenshotTest {
         TimeZone.setDefault(zone)
     }
 
-    @After fun restoreTimeZone() { TimeZone.setDefault(previousTimeZone) }
+    @After fun restoreTimeZone() {
+        TimeZone.setDefault(previousTimeZone)
+        com.example.ui.screens.saintsStartDateForTests = null
+        com.example.ui.screens.saintsStartMonthForTests = null
+    }
 
 
     private val outputDir = File(System.getProperty("fixOne.shotsOutput", "build/screenshots/app")).also { it.mkdirs() }
@@ -185,6 +189,7 @@ class FullAppScreenshotTest {
         )
         val shotTime = shotDate.atTime(CAPTURE_HOUR, 0).atZone(ZoneId.systemDefault())
         com.example.ui.screens.saintsStartMonthForTests = shotDate.monthValue
+        com.example.ui.screens.saintsStartDateForTests = shotDate
         val date = com.example.data.liturgy.CalendarDate(shotDate.year, shotDate.monthValue, shotDate.dayOfMonth)
         val repository = CatholicDataRepository(context, dateProvider = { date }).apply { setLanguage(language) }
         val liturgicalColorHex = runCatching {

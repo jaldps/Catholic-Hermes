@@ -38,6 +38,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -157,6 +158,16 @@ private class SaintsFilters(query: String, month: Int, monthBeforeSearch: Int, p
 @androidx.annotation.VisibleForTesting
 internal var saintsStartMonthForTests: Int? = null
 
+@androidx.annotation.VisibleForTesting
+internal var saintsStartDateForTests: java.time.LocalDate? = null
+
+/** Anchor to today's fixed celebration, or the nearest later day in the month.
+ * If the month has ended its celebrations, retain the last one rather than an empty screen. */
+internal fun saintsDayAnchor(entries: List<GeneralCelebration>, today: java.time.LocalDate): Int? {
+    val days = entries.filter { it.month == today.monthValue }.map { it.day }
+    return days.firstOrNull { it >= today.dayOfMonth } ?: days.lastOrNull()
+}
+
 /**
  * The list opens on the current month, or on the month of the saint it was opened for, so
  * that saint's row is in view; a saint of the world opens the world list.
@@ -166,7 +177,7 @@ private fun rememberSaintsFilters(key: String, openedFor: SaintPage? = null): Sa
     val general = openedFor != null && openedFor.world == null
     val month = when {
         general -> openedFor!!.profile?.month?.takeIf { it in 1..12 } ?: 0
-        else -> saintsStartMonthForTests ?: java.time.LocalDate.now().monthValue
+        else -> saintsStartMonthForTests ?: (saintsStartDateForTests ?: java.time.LocalDate.now()).monthValue
     }
     SaintsFilters("", month, month, profilesOnly = false, world = openedFor?.world != null, region = SaintsFilters.ALL_REGIONS)
 }
@@ -290,7 +301,8 @@ private fun LazyListScope.saintsListItems(
     onOpen: (String) -> Unit,
     monthChips: Boolean,
     gutter: androidx.compose.ui.unit.Dp,
-    cardGap: androidx.compose.ui.unit.Dp
+    cardGap: androidx.compose.ui.unit.Dp,
+    dayAnchor: Int? = null
 ) {
     val searching = visible.searching
     val regions = worldRegionOrder.filter { r -> world.any { it.region == r } }
@@ -377,7 +389,11 @@ private fun LazyListScope.saintsListItems(
         // One month chosen: the month chip already names it, so no heading repeats it (N3).
         val single = filters.month != 0
         generalVisible.groupBy { it.month }.forEach { (m, entries) ->
-            group("month_$m", if (single) null else saintMonthName(m, language), "saints_month_header_$m", entries.map { generalRow(it) })
+            if (single && dayAnchor != null) {
+                val (earlier, current) = entries.partition { it.day < dayAnchor }
+                if (earlier.isNotEmpty()) group("month_${m}_earlier", null, "", earlier.map { generalRow(it) })
+                if (current.isNotEmpty()) group("month_$m", null, "", current.map { generalRow(it) })
+            } else group("month_$m", if (single) null else saintMonthName(m, language), "saints_month_header_$m", entries.map { generalRow(it) })
         }
     }
 }
@@ -686,7 +702,8 @@ fun SaintsScreenBase(
         AppBackHandler { back() }
         SaintDetail(selected, currentLanguage, { back() }, modifier, ttsManager)
     } else {
-        SaintsList(filters, profiles, world, all, currentLanguage, { selectedKey = it }, modifier)
+        SaintsList(filters, profiles, world, all, currentLanguage, { selectedKey = it }, modifier,
+            startAtToday = initialKey == null && (saintsStartMonthForTests == null || saintsStartDateForTests != null))
     }
 }
 
@@ -715,17 +732,27 @@ private fun SaintsList(
     onOpen: (String) -> Unit,
     modifier: Modifier,
     /** The saint shown in the detail pane of a two-pane layout; its row is marked selected. */
-    selectedRowKey: String? = null
+    selectedRowKey: String? = null,
+    startAtToday: Boolean = false
 ) {
     AppEdgeToEdge()
     val design = LocalAppDesign.current
     val searching = filters.query.isNotBlank()
     val visible = rememberSaintsVisible(filters, language, all, profiles, world)
+    val today = remember { saintsStartDateForTests ?: java.time.LocalDate.now() }
+    val anchor = if (startAtToday && !searching && !filters.world && filters.month == today.monthValue)
+        saintsDayAnchor(visible.general, today) else null
+    // Keep chronological order and access to earlier days. Splitting the current
+    // month's group gives the lazy list a stable item at today's celebration.
+    val initialIndex = if (anchor != null) 3 + (if (world.isNotEmpty()) 1 else 0) +
+        (if (visible.general.any { it.day < anchor }) 1 else 0) else 0
+    val listState = rememberLazyListState(initialFirstVisibleItemIndex = initialIndex)
 
     LazyColumn(
         // The header reaches the top edge; scroll-to and keyboard focus stop
         // above the floating dock, where rows can be tapped.
         modifier = modifier.fillMaxSize().padding(bottom = appDockInset()).testTag("saints_screen"),
+        state = listState,
         contentPadding = PaddingValues(bottom = 32.dp)
     ) {
         item(key = "title") {
@@ -747,7 +774,8 @@ private fun SaintsList(
         }
         saintsListItems(
             filters, language, visible, profiles, world, selectedRowKey, markSelection = selectedRowKey != null,
-            onOpen = onOpen, monthChips = true, gutter = design.spacing.gutter, cardGap = design.spacing.cardGap
+            onOpen = onOpen, monthChips = true, gutter = design.spacing.gutter, cardGap = design.spacing.cardGap,
+            dayAnchor = anchor
         )
     }
 }
