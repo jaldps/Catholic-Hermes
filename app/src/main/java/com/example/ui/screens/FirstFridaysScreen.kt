@@ -349,7 +349,8 @@ internal fun FirstFridaysScreen(
     confirmation?.let { name ->
         val target = FirstMonthPractice.valueOf(name)
         val targetStatus = snapshot[target].status(target, today)
-        val destructive = target in snapshot.invalidPractices || targetStatus == FirstMonthSeriesStatus.ACTIVE
+        val destructive = target in snapshot.invalidPractices || targetStatus == FirstMonthSeriesStatus.ACTIVE ||
+            targetStatus == FirstMonthSeriesStatus.CLOCK_BEFORE_START
         AppDialog(onDismiss = { confirmation = null },
             title = t("¿Empezar otra serie?", "Start another series?", "Começar outra série?"),
             tag = "first_month_restart_dialog") {
