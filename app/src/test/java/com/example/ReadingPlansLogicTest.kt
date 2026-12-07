@@ -137,6 +137,15 @@ class ReadingPlansLogicTest {
         assertEquals("CEC 8", ReadingPlanLinks.catechismLabel(8..8, AppLanguage.ES))
     }
 
+    @Test fun crossChapterPlanTargetsKeepTheConvertedEndChapter() {
+        val target = ReadingPlanLinks.bibleTarget("joh 18:1-19:42", "es.lbl")!!
+        assertEquals(18, target.chapter)
+        assertEquals(19, target.endChapter)
+        assertTrue(target.continuesInAnotherChapter)
+        assertTrue(ReadingPlanLinks.bibleTarget("psa 119:89-176", "bundled-es")!!.continuesInAnotherChapter.not())
+        assertTrue(ReadingPlanLinks.bibleTarget("isa 7:10-14; 8:10", "es.lbl")!!.continuesInAnotherChapter)
+    }
+
     @Test fun psalm23InTheBundledSpanishEditionIsTheShepherdAndPsalm51TheMiserere() {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val provider = BibleTextProvider(app, BibleEditionCatalog(app))

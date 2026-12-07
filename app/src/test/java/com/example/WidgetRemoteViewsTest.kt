@@ -84,7 +84,7 @@ class WidgetRemoteViewsTest {
         assertEquals(View.GONE, view.findViewById<TextView>(R.id.widget_path_empty).visibility)
         // Nothing in progress: a calm line instead of empty rows.
         val idle = inflate(MyPathWidget.views(app, WidgetContent.path(PathProgress(HabitsToday(7, 7, emptyList()), null, null, null, null, null, false, null), AppLanguage.PT)))
-        assertEquals("Hábitos de hoje: tudo feito", idle.findViewById<TextView>(R.id.widget_habits).text.toString())
+        assertEquals("Hábitos de hoje: 7 de 7", idle.findViewById<TextView>(R.id.widget_habits).text.toString())
         assertEquals(View.GONE, idle.findViewById<TextView>(R.id.widget_novena).visibility)
         assertEquals(View.VISIBLE, idle.findViewById<TextView>(R.id.widget_path_empty).visibility)
     }

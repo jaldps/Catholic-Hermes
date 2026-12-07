@@ -161,7 +161,7 @@ class EmptyStatesTest {
         gone("list_empty")
     }
 
-    @Test fun remindersEmptyShowsAndAngelusButtonTurnsAReminderOn() {
+    @Test fun remindersEmptyUsesOnlyTheAngelusRowToTurnAReminderOn() {
         val store = ReminderStore(app)
         runBlocking { ReminderCatalog.DEFAULTS.forEach { store.setEnabled(it.id, false) } }
         val repo = CatholicDataRepository(app).apply { setLanguage(AppLanguage.ES) }.also { repository = it }
@@ -170,8 +170,16 @@ class EmptyStatesTest {
                 CompositionLocalProvider(LocalInspectionMode provides true) { RemindersScreen(repo) }
             }
         }
+        waitFor("reminders_screen")
+        compose.onNodeWithTag("reminders_screen").performScrollToKey("reminders_empty")
         waitFor("reminders_empty")
-        compose.onNodeWithTag("reminders_enable_angelus", useUnmergedTree = true).performClick()
+        compose.onNodeWithTag("reminders_enable_angelus", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("reminders_screen").performScrollToKey("reminders_list")
+        compose.onNodeWithTag("reminders_list", useUnmergedTree = true)
+            .assertExists()
+        val target = compose.onNodeWithTag("reminder_switch_angelus_midday", useUnmergedTree = true)
+        compose.onNodeWithTag("reminders_screen").performScrollToNode(hasTestTag("reminder_switch_angelus_midday"))
+        target.performClick()
         gone("reminders_empty")
     }
 

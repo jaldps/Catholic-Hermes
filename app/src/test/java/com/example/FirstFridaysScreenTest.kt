@@ -139,6 +139,18 @@ class FirstFridaysScreenTest {
         node("first_month_mark_${saturday.name}").assertDoesNotExist()
     }
 
+    @Test fun futureClockSeriesCanBeReplacedAfterConfirmation() {
+        launch(seed(friday, YearMonth.of(2027, 1), 0))
+        reveal("first_month_restart_${friday.name}")
+        node("first_month_mark_${friday.name}").assertDoesNotExist()
+        assertEquals(FirstMonthSeriesStatus.CLOCK_BEFORE_START, state(friday).status(friday, today))
+        click("first_month_restart_${friday.name}")
+        waitFor("first_month_restart_dialog")
+        node("first_month_restart_dialog_confirm").performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitUntil(15_000) { state(friday).startedOn == today }
+        assertEquals(FirstMonthSeriesStatus.ACTIVE, state(friday).status(friday, today))
+    }
+
     @Test fun damagedSeriesCanBeReplacedByExplicitCurrentMonth() {
         launch(friday to "invalid")
         reveal("first_month_corrupt")
