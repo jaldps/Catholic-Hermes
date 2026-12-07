@@ -16,6 +16,7 @@ object SearchText {
         if (c < '\u0080') return if (c in 'A'..'Z') (c + 32) else c
         return folded.getOrPut(c) {
             when (c) {
+                '\u00A0', '\u202F' -> ' '
                 '–', '—', '‑' -> '-'
                 '’', '‘', '´' -> '\''
                 '“', '”', '«', '»' -> '"'

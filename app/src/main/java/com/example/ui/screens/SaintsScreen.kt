@@ -54,6 +54,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.data.liturgy.GeneralCelebration
 import com.example.data.liturgy.GeneralRomanSanctoral
+import com.example.data.liturgy.saintDateLabel
+import com.example.data.liturgy.saintMonthName
+import com.example.data.liturgy.worldSaintSubtitle
 import com.example.data.models.AppLanguage
 import com.example.data.models.SaintProfile
 import com.example.data.models.LocalizedText
@@ -77,9 +80,6 @@ import com.example.ui.design.AppWindowClass
 import com.example.ui.design.appIsTwoPane
 import com.example.ui.design.appIsLandscapePhone
 import com.example.ui.design.appWindowClass
-import com.example.data.liturgy.saintDateLabel
-import com.example.data.liturgy.saintMonthName
-import com.example.data.liturgy.worldSaintSubtitle
 import com.example.ui.design.AppChip
 import com.example.ui.design.AppDivider
 import com.example.ui.design.AppEmptyState

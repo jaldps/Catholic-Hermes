@@ -76,6 +76,9 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 
+private const val DEFAULT_CAPTURE_DATE = "2026-10-18"
+private val profileDockClearance = 120.dp
+
 /**
  * Renders the whole app — chrome, tab bar and every destination — exactly as
  * MainActivity composes it, at a phone's real viewport, in each identity and
@@ -124,7 +127,8 @@ class FullAppScreenshotTest {
     private val outputDir = File(System.getProperty("fixOne.shotsOutput", "build/screenshots/app")).also { it.mkdirs() }
     private val context get() = ApplicationProvider.getApplicationContext<android.app.Application>()
 
-    private val fixReview = System.getProperty("shots.details") == "fix-one" ||
+    private val detailsMode = System.getProperty("shots.details")
+    private val fixReview = detailsMode == "fix-one" ||
         System.getProperty("fixOne.shots") == "true"
     private val only: Set<String>? = System.getProperty("shots.only")
         ?.split(',')?.map { it.trim().lowercase() }?.filter { it.isNotEmpty() }?.toSet()
@@ -165,12 +169,13 @@ class FullAppScreenshotTest {
 
         var renderApp by mutableStateOf(false)
         var currentDestination by mutableStateOf(destinations.first())
-        // -Pshots.date=2026-12-08 renders Home and the calendar on that day (e.g. a day with «También hoy»).
-        val shotDate = System.getProperty("shots.date")?.takeIf { it.isNotBlank() }?.let { java.time.LocalDate.parse(it) }
-        com.example.ui.screens.saintsStartMonthForTests = shotDate?.monthValue
-        val repository = (if (shotDate == null) CatholicDataRepository(context)
-            else CatholicDataRepository(context, dateProvider = { com.example.data.liturgy.CalendarDate(shotDate.year, shotDate.monthValue, shotDate.dayOfMonth) }))
-            .apply { setLanguage(language) }
+        // -Pshots.date pins the repository’s liturgical day for the calendar, Home readings and dock tint.
+        val shotDate = java.time.LocalDate.parse(
+            System.getProperty("shots.date")?.takeIf { it.isNotBlank() } ?: DEFAULT_CAPTURE_DATE
+        )
+        com.example.ui.screens.saintsStartMonthForTests = shotDate.monthValue
+        val date = com.example.data.liturgy.CalendarDate(shotDate.year, shotDate.monthValue, shotDate.dayOfMonth)
+        val repository = CatholicDataRepository(context, dateProvider = { date }).apply { setLanguage(language) }
         val liturgicalColorHex = runCatching {
             repository.getLiturgicalDay(repository.currentDate.value, includeText = false).liturgicalColorHex
         }.getOrNull()
@@ -323,7 +328,6 @@ class FullAppScreenshotTest {
                         compose.activity.window, compose.activity.window.decorView).isAppearanceLightStatusBars
                     println("WROTE ${scrollFile.absolutePath}; light status glyphs = $lightGlyphs")
                 }
-                val detailsMode = System.getProperty("shots.details")
                 if (fixReview || detailsMode == "true" || detailsMode == "remates") {
                     fun detail(name: String, includeDialog: Boolean = false, navigate: () -> Unit) {
                         navigate()
@@ -346,6 +350,14 @@ class FullAppScreenshotTest {
                     }
                     if (detailsMode == "remates") {
                         when (destination) {
+                            AppDestination.HOME -> detail("practices") {
+                                val list = compose.onNodeWithTag("home_screen")
+                                list.performScrollToNode(hasTestTag("home_fidelity_card"))
+                                val count = compose.onNodeWithTag("home_fidelity_count", useUnmergedTree = true)
+                                val total = compose.onNodeWithTag("home_fidelity_total", useUnmergedTree = true)
+                                count.assertIsDisplayed()
+                                total.assertIsDisplayed()
+                            }
                             AppDestination.MORE -> detail("profile") {
                                 val tag = "settings_welcome_profile"
                                 val list = compose.onNodeWithTag("more_screen")
@@ -353,7 +365,7 @@ class FullAppScreenshotTest {
                                 compose.onNodeWithTag(tag).performScrollTo()
                                 if (prefs.fontSizeScale > 1f) {
                                     list.performSemanticsAction(SemanticsActions.ScrollBy) { scroll ->
-                                        scroll(0f, with(compose.density) { 120.dp.toPx() })
+                                        scroll(0f, with(compose.density) { profileDockClearance.toPx() })
                                     }
                                 }
                                 compose.onNodeWithTag(tag).assertIsDisplayed()
@@ -368,9 +380,7 @@ class FullAppScreenshotTest {
                             }
                             else -> Unit
                         }
-                        continue
-                    }
-                    if (fixReview) {
+                    } else if (fixReview) {
                         when (destination) {
                             AppDestination.MORE -> {
                                 val list = compose.onNodeWithTag("more_screen")
@@ -426,9 +436,7 @@ class FullAppScreenshotTest {
                             }
                             else -> Unit
                         }
-                        continue
-                    }
-                    when (destination) {
+                    } else when (destination) {
                         AppDestination.LICENSES -> detail("reader") {
                             compose.onNodeWithTag("license_plus_jakarta").performClick()
                         }

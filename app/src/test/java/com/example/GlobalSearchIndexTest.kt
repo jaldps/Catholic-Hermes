@@ -66,6 +66,21 @@ class GlobalSearchIndexTest {
         assertTrue(agnes.subtitle.orEmpty().startsWith("21\u00A0de\u00A0enero · "))
     }
 
+    @Test fun englishGeneralCalendarSaintsKeepTheirDatesTogetherInSearch() {
+        val index = build(AppLanguage.EN)
+        val agnes = index.search("Agnes").group(SearchType.SAINT)!!.results.first { it.id == "agnes_of_rome_virgin" }
+        assertTrue(agnes.subtitle.orEmpty().startsWith("January\u00A021 · "))
+    }
+
+    @Test fun phraseWithNonBreakingSpacesMatchesTheExactFoldedDate() {
+        val source = "21\u00A0de\u202Fenero"
+        val folded = SearchText.fold(source)
+        assertEquals("21 de enero", folded)
+        assertEquals(source.length, folded.length)
+        assertTrue(SearchText.containsWordFolded(source, "21 de enero"))
+        assertEquals(listOf("21", "de", "enero"), SearchText.tokens(folded))
+    }
+
     @Test fun saintsOfTheWorldAreSaintsWithTheirCountry() {
         val saints = build().search("Calungsod").group(SearchType.SAINT)
         val pedro = saints?.results?.firstOrNull { it.id == "w_pedro_calungsod" }
