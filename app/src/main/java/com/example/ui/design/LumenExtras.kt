@@ -474,8 +474,11 @@ fun AppSwitch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, modifier:
     val design = LocalAppDesign.current
     val p = design.palette
     val feedback = rememberGlassFeedback()
-    val track by animateColorAsState(if (checked) p.success else p.textPrimary.copy(alpha = if (design.isDark) 0.20f else 0.14f),
+    // Catholic1's brand/action roles keep the track distinguishable from both day and night surfaces.
+    val track by animateColorAsState(if (checked) (if (design.isDark) p.action else p.brand) else p.sunken,
         tween(design.motion.fastMillis), label = "switch")
+    val thumb by animateColorAsState(if (checked) (if (design.isDark) p.onAction else p.onBrand) else p.textSecondary,
+        tween(design.motion.fastMillis), label = "switch_thumb")
     val knob by animateDpAsState(if (checked) 20.dp else 0.dp,
         if (design.reduceMotion) androidx.compose.animation.core.snap() else androidx.compose.animation.core.spring(dampingRatio = 0.7f, stiffness = 520f),
         label = "knob")
@@ -488,14 +491,13 @@ fun AppSwitch(checked: Boolean, onCheckedChange: ((Boolean) -> Unit)?, modifier:
         .tag(tag), contentAlignment = Alignment.Center) {
         Box(Modifier.size(width = 51.dp, height = 31.dp)
             .clip(capsule).background(track)
-            .border(if (design.highContrast) 1.5.dp else 1.dp,
-                if (design.opaqueMaterial()) Brush.verticalGradient(listOf(p.hairline, p.hairline))
-                else Brush.verticalGradient(listOf(Color.Black.copy(alpha = if (design.isDark) 0.30f else 0.10f), Color.White.copy(alpha = if (design.isDark) 0.14f else 0.55f))),
+            .border(if (design.highContrast) 2.dp else 1.5.dp,
+                if (checked) (if (design.isDark) p.action else p.brand) else p.textSecondary,
                 capsule)
             .padding(2.dp)) {
             Box(Modifier.offset(x = knob).size(27.dp)
                 .softShadow(CircleShape, Color.Black.copy(alpha = 0.20f), 6.dp, 2.dp)
-                .background(Brush.verticalGradient(listOf(Color.White, Color(0xFFF1F3F8))), CircleShape))
+                .background(thumb, CircleShape))
         }
     }
 }
