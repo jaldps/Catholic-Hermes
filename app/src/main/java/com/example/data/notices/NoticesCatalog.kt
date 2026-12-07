@@ -44,9 +44,9 @@ class NoticesCatalog(private val open: () -> InputStream) {
     companion object {
         /** The destinations a notice may open (T-035 list); MY_PATH is used by the widget only. */
         val ACTIONS = setOf("HOME", "BIBLE", "CATECHISM", "ROSARY", "PRAYERS", "SAINTS", "SPIRITUAL_LIFE",
-            "CONFESSION", "PLANS", "HABITS_VIRTUES")
+            "CONFESSION", "PLANS", "HABITS_VIRTUES", "FIRST_FRIDAYS")
         val REMINDER_KEYS = setOf("sunday_mass", "holy_day_of_obligation", "novena_day", "plan_day",
-            "rosary_evening", "examen_night", "confession_gentle")
+            "rosary_evening", "examen_night", "confession_gentle", "first_friday_saturday")
         private val PLACEHOLDERS = mapOf("novena_day" to listOf("{{novena}}", "{{day}}"), "plan_day" to listOf("{{plan}}", "{{day}}"))
 
         @Volatile private var assets: AssetManager? = null

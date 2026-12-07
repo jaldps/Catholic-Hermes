@@ -79,6 +79,7 @@ internal fun noticeTitle(type: NoticeType, lang: AppLanguage): String = when (ty
     NoticeType.ROSARY_EVENING -> lang.pick3("Rosario de la tarde", "Evening Rosary", "Terço da tarde")
     NoticeType.EXAMEN_NIGHT -> lang.pick3("Examen de la noche", "Night examination", "Exame da noite")
     NoticeType.CONFESSION_GENTLE -> lang.pick3("Un gesto de vuelta", "A gesture of return", "Um gesto de volta")
+    NoticeType.FIRST_FRIDAY_SATURDAY -> lang.pick3("Primeros viernes y sábados", "First Fridays and Saturdays", "Primeiras sextas-feiras e primeiros sábados")
 }
 
 internal fun noticeCadence(type: NoticeType, lang: AppLanguage): String = when (type) {
@@ -93,6 +94,7 @@ internal fun noticeCadence(type: NoticeType, lang: AppLanguage): String = when (
     NoticeType.PLAN_DAY -> lang.pick3("Cada día, si hay un plan en curso", "Daily, while a plan is in progress", "Cada dia, se houver um plano em curso")
     NoticeType.ROSARY_EVENING, NoticeType.EXAMEN_NIGHT -> lang.pick3("Cada día", "Every day", "Todos os dias")
     NoticeType.CONFESSION_GENTLE -> lang.pick3("Una vez al mes, el primer sábado", "Once a month, on the first Saturday", "Uma vez por mês, no primeiro sábado")
+    NoticeType.FIRST_FRIDAY_SATURDAY -> lang.pick3("La víspera, si tienes una serie en curso", "The evening before, while a series is in progress", "Na véspera, se houver uma série em andamento")
 }
 
 private fun groupTitle(group: NoticeGroup, lang: AppLanguage) = when (group) {
@@ -138,7 +140,8 @@ private fun example(type: NoticeType, settings: NoticeSettings, lang: AppLanguag
 internal fun NoticeSettingsSection(
     lang: AppLanguage,
     onFirstEnable: () -> Unit,
-    onSaved: (String) -> Unit
+    onSaved: (String) -> Unit,
+    focusType: NoticeType? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -174,9 +177,10 @@ internal fun NoticeSettingsSection(
     }
 
     Column(Modifier.fillMaxWidth().testTag("notice_settings")) {
-        NoticeGroup.entries.forEach { group ->
+        val groups = NoticeGroup.entries.sortedBy { if (it == focusType?.group) 0 else 1 }
+        groups.forEach { group ->
             AppSectionHeader(groupTitle(group, lang))
-            val types = NoticeType.entries.filter { it.group == group }
+            val types = NoticeType.entries.filter { it.group == group }.sortedBy { if (it == focusType) 0 else 1 }
             Column(Modifier.testTag("notice_group_${group.name.lowercase()}")) {
                 types.forEachIndexed { i, type ->
                     val pref = settings?.pref(type)

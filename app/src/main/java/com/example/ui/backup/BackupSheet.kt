@@ -179,6 +179,8 @@ private fun errorMessage(reason:BackupError,l:AppLanguage):String = when(reason)
     BackupError.TOO_LARGE->l.backup("La copia supera el límite de 32 MB y no se puede abrir en esta versión.","The backup exceeds the 32 MB limit and cannot be opened in this version.","A cópia excede o limite de 32 MB e não pode ser aberta nesta versão.")
     BackupError.PASSWORD_REQUIRED->l.backup("Escribe la contraseña de la copia.","Enter the backup password.","Digite a senha da cópia.")
     BackupError.STORAGE->l.backup("No se pudo acceder a los archivos o guardar los cambios. Comprueba el espacio disponible y vuelve a intentarlo.","Files could not be accessed or changes saved. Check available space and try again.","Não foi possível acessar os arquivos ou salvar as alterações. Verifique o espaço disponível e tente novamente.")
+    BackupError.FIRST_FRIDAYS_DAMAGED->l.backup("No se creó la copia: el registro de primeros viernes está dañado. Reinicia esa serie o restaura una copia válida antes de exportar.","The backup was not created: the first Fridays record is damaged. Restart that series or restore a valid backup before exporting.","A cópia não foi criada: o registro das primeiras sextas-feiras está danificado. Reinicie essa série ou restaure uma cópia válida antes de exportar.")
+    BackupError.FIRST_SATURDAYS_DAMAGED->l.backup("No se creó la copia: el registro de primeros sábados está dañado. Reinicia esa serie o restaura una copia válida antes de exportar.","The backup was not created: the first Saturdays record is damaged. Restart that series or restore a valid backup before exporting.","A cópia não foi criada: o registro dos primeiros sábados está danificado. Reinicie essa série ou restaure uma cópia válida antes de exportar.")
 }
 
 @Composable

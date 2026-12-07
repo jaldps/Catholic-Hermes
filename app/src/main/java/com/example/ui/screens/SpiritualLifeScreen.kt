@@ -251,7 +251,8 @@ fun SpiritualLifeScreen(
     initialTab: Int = 0,
     modifier: Modifier = Modifier,
     onOpenConfession: () -> Unit = {},
-    focus: SpiritualFocus = SpiritualFocus.ALL
+    focus: SpiritualFocus = SpiritualFocus.ALL,
+    onOpenFirstFridays: (() -> Unit)? = null
 ) {
     AppEdgeToEdge()
     val design = LocalAppDesign.current
@@ -372,6 +373,7 @@ fun SpiritualLifeScreen(
                     language = currentLanguage,
                     onOpenPage = { page = it },
                     onOpenConfession = onOpenConfession,
+                    onOpenFirstFridays = onOpenFirstFridays,
                     onToggleAnswered = { entry ->
                         scope.launch { dao.updateJournalEntry(entry.copy(isAnswered = !entry.isAnswered)) }
                     },
@@ -445,6 +447,7 @@ private fun SpiritualHub(
     language: AppLanguage,
     onOpenPage: (Int) -> Unit,
     onOpenConfession: () -> Unit,
+    onOpenFirstFridays: (() -> Unit)?,
     onToggleAnswered: (JournalEntryEntity) -> Unit,
     onRequestDelete: (JournalEntryEntity) -> Unit,
     onCompose: (prompt: String?, category: String?) -> Unit
@@ -502,6 +505,13 @@ private fun SpiritualHub(
                                     modifier = Modifier.testTag("practice_${practice.page}")
                                 )
                             }
+                            if (onOpenFirstFridays != null) AppListRow(
+                                title = firstFridaysTitle(language),
+                                subtitle = language.pick("Seguimiento mensual", "Monthly tracking", "Acompanhamento mensal"),
+                                leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.PILGRIMAGE).first,
+                                onClick = onOpenFirstFridays,
+                                modifier = Modifier.testTag("practice_first_fridays")
+                            )
                             AppListRow(
                                 title = language.pick("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
                                 subtitle = language.pick("Calendario y registro", "Calendar and record", "Calendário e registro"),
@@ -547,6 +557,13 @@ private fun SpiritualHub(
                                     modifier = Modifier.testTag("practice_${practice.page}")
                                 )
                             }
+                            if (onOpenFirstFridays != null) AppListRow(
+                                title = firstFridaysTitle(language),
+                                subtitle = language.pick("Seguimiento mensual", "Monthly tracking", "Acompanhamento mensal"),
+                                leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.PILGRIMAGE).first,
+                                onClick = onOpenFirstFridays,
+                                modifier = Modifier.testTag("practice_first_fridays")
+                            )
                         }
                     }
                 }

@@ -13,7 +13,7 @@ import pathlib
 
 LANGS = ("es", "en", "pt")
 ACCIONES = {"HOME", "BIBLE", "CATECHISM", "ROSARY", "PRAYERS", "SAINTS",
-            "SPIRITUAL_LIFE", "CONFESSION", "PLANS", "HABITS_VIRTUES"}
+            "SPIRITUAL_LIFE", "CONFESSION", "PLANS", "HABITS_VIRTUES", "FIRST_FRIDAYS"}
 SEASONES = {"ADVENT", "CHRISTMAS", "ORDINARY_TIME", "LENT", "HOLY_WEEK", "TRIDUUM", "EASTER"}
 CELEBRACIONES = {
     "ash_wednesday", "palm_sunday", "holy_thursday_evening", "good_friday", "easter_sunday",
@@ -31,7 +31,7 @@ CELEBRACIONES = {
     "stephen_the_first_martyr", "john_apostle", "holy_innocents_martyrs",
 }
 RECORDATORIOS = {"sunday_mass", "holy_day_of_obligation", "novena_day", "plan_day",
-                 "rosary_evening", "examen_night", "confession_gentle"}
+                 "rosary_evening", "examen_night", "confession_gentle", "first_friday_saturday"}
 MARCADORES = {"novena_day": {"{{novena}}", "{{day}}"}, "plan_day": {"{{plan}}", "{{day}}"}}
 PROHIBIDO = re.compile(r"https?://|www\.|\bTODO\b|\blorem\b|¡{2,}|!{2,}|[A-Z]{4,}")
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")

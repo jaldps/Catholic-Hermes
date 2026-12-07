@@ -14,6 +14,8 @@ import com.example.data.notices.NoticeType
 import com.example.data.persistence.PersonalDataCommands
 import com.example.data.reminders.ReminderBootReceiver
 import com.example.data.reminders.ReminderScheduler
+import com.example.data.prefs.UserPreferencesStore
+import com.example.data.practices.FirstMonthPractice
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -92,6 +94,36 @@ class NoticeSchedulingTest {
         store.setEnabled(NoticeType.ROSARY_EVENING, false)
         assertEquals(3, NoticeScheduler.scheduleEnabled(app, store, tuesday()))
         assertNull(noticeAlarms().firstOrNull { typeOf(it) == "rosary_evening" })
+    }
+
+    @Test fun firstMonthNoticeSchedulesOneAlarmAtSevenOnlyForAnActiveSeries() = runBlocking {
+        val prefs = UserPreferencesStore(app)
+        val type = NoticeType.FIRST_FRIDAY_SATURDAY
+        val friday = FirstMonthPractice.FIRST_FRIDAYS
+        val saturday = FirstMonthPractice.FIRST_SATURDAYS
+        val now = Calendar.getInstance().apply { clear(); set(2026, Calendar.DECEMBER, 1, 12, 0, 0) }
+        val start = java.time.LocalDate.of(2026, 12, 1)
+        prefs.restartFirstMonthSeries(friday, start)
+        prefs.restartFirstMonthSeries(saturday, start)
+        assertEquals(0, NoticeScheduler.scheduleEnabled(app, store, now))
+        store.setEnabled(type, true)
+        assertEquals(1, NoticeScheduler.scheduleEnabled(app, store, now))
+        val alarm = noticeAlarms().single()
+        assertEquals(type.id, typeOf(alarm))
+        Calendar.getInstance().apply { timeInMillis = alarm.triggerAtTime }.let {
+            assertEquals(3, it.get(Calendar.DAY_OF_MONTH))
+            assertEquals(Calendar.DECEMBER, it.get(Calendar.MONTH))
+            assertEquals(19, it.get(Calendar.HOUR_OF_DAY))
+            assertEquals(0, it.get(Calendar.MINUTE))
+        }
+        val afterEve = Calendar.getInstance().apply { clear(); set(2026, Calendar.DECEMBER, 3, 19, 1, 0) }
+        assertEquals(1, NoticeScheduler.scheduleEnabled(app, store, afterEve))
+        Calendar.getInstance().apply { timeInMillis = noticeAlarms().single().triggerAtTime }.let {
+            assertEquals(4, it.get(Calendar.DAY_OF_MONTH))
+        }
+        val january = Calendar.getInstance().apply { clear(); set(2027, Calendar.JANUARY, 1, 12, 0, 0) }
+        assertEquals(0, NoticeScheduler.scheduleEnabled(app, store, january))
+        assertTrue(noticeAlarms().isEmpty())
     }
 
     @Test fun bootReschedulesTheEnabledNotices() {

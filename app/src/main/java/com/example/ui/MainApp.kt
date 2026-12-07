@@ -102,6 +102,8 @@ import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 import com.example.ui.design.appDockInset
 import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 
 enum class AppDestination(
     val titleEs: String,
@@ -128,6 +130,7 @@ enum class AppDestination(
     SAINTS("Santos", "Saints", "Santos", AppIconSlot.SAINTS, "nav_saints"),
     STUDY_ORDERS("Órdenes y oficios", "Orders & Offices", "Ordens e ofícios", AppIconSlot.ORDERS, "nav_study_orders"),
     SPIRITUAL_LIFE("Vida espiritual", "Spiritual Life", "Vida espiritual", AppIconSlot.JOURNAL, "nav_spiritual"),
+    FIRST_FRIDAYS("Primeros viernes y sábados", "First Fridays and Saturdays", "Primeiras sextas-feiras e primeiros sábados", AppIconSlot.PATH, "nav_first_fridays"),
     CONFESSION("Confesión", "Confession", "Confissão", AppIconSlot.CONFESSION, "nav_confession"),
     PLANS("Planes de lectura", "Reading plans", "Planos de leitura", AppIconSlot.PLANS, "nav_plans"),
     SEARCH("Buscar", "Search", "Buscar", AppIconSlot.SEARCH, "nav_search"),
@@ -488,6 +491,23 @@ fun MainApp(
         com.example.data.notices.NoticeStore(updateContext.applicationContext)
     }
     val noticeSettings by noticeStore.settings.collectAsState(initial = null)
+    // Reconcile after any progress write, including backup restore and commands
+    // that finish after the person leaves the tracking screen.
+    LaunchedEffect(preferencesStore, noticeStore) {
+        preferencesStore.firstMonthSeries.distinctUntilChanged().collect {
+            try {
+                if (noticeStore.settings.first().pref(com.example.data.notices.NoticeType.FIRST_FRIDAY_SATURDAY).enabled)
+                    kotlinx.coroutines.withTimeout(10_000) {
+                        com.example.data.notices.NoticeScheduler.scheduleEnabled(updateContext.applicationContext, noticeStore)
+                    }
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                if (e !is kotlinx.coroutines.TimeoutCancellationException) throw e
+                com.example.data.diagnostics.AppLog.failure(com.example.data.diagnostics.LogEvent.REMINDER_SCHEDULE, e)
+            } catch (e: Exception) {
+                com.example.data.diagnostics.AppLog.failure(com.example.data.diagnostics.LogEvent.REMINDER_SCHEDULE, e)
+            }
+        }
+    }
     val updateSupported = remember { com.example.data.update.AppUpdater.isSupported(updateContext) }
     val updateAvailable by com.example.data.update.AppUpdater.available.collectAsState()
     LaunchedEffect(Unit) { com.example.data.update.AppUpdater.onLaunch(updateContext) }
@@ -901,11 +921,16 @@ fun MainApp(
                                     currentLanguage = currentLanguage,
                                     initialTab = if (shown == MyPathSection.PRACTICES) spiritualLifeInitialTab else 0,
                                     focus = if (shown == MyPathSection.PRACTICES) SpiritualFocus.PRACTICES else SpiritualFocus.JOURNAL,
-                                    onOpenConfession = { go(AppDestination.CONFESSION) }
+                                    onOpenConfession = { go(AppDestination.CONFESSION) },
+                                    onOpenFirstFridays = { go(AppDestination.FIRST_FRIDAYS) }
                                 )
                             }
                         }
                     }
+
+                    AppDestination.FIRST_FRIDAYS -> com.example.ui.screens.FirstFridaysScreen(
+                        preferencesStore, currentLanguage, noticeSettings, onOpenReminders = { go(AppDestination.REMINDERS) }
+                    )
 
                     AppDestination.BIBLE -> BibleScreen(
                         repository = repository,
@@ -1005,7 +1030,8 @@ fun MainApp(
                         showTabs = false,
                         onOpenBible = onOpenBible,
                         onOpenCatechism = onOpenCatechism,
-                        onOpenPrayer = onOpenPrayer
+                        onOpenPrayer = onOpenPrayer,
+                        onOpenFirstFridays = { go(AppDestination.FIRST_FRIDAYS) }
                     )
 
                     AppDestination.STUDY_HISTORY -> DoctrineAndHistoryScreen(
@@ -1086,7 +1112,9 @@ fun MainApp(
 
                     AppDestination.REMINDERS -> RemindersScreen(
                         repository = repository,
-                        onBack = { pop() }
+                        onBack = { pop() },
+                        focusNotice = if (stack.lastOrNull() == AppDestination.FIRST_FRIDAYS)
+                            com.example.data.notices.NoticeType.FIRST_FRIDAY_SATURDAY else null
                     )
 
                     AppDestination.BEGINNER -> com.example.ui.screens.BeginnerJourneyScreen(

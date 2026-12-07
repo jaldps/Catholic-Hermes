@@ -15,6 +15,10 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -157,5 +161,39 @@ class NoticeUiTest {
         // The «Mi camino» widget opens the hub.
         compose.runOnUiThread { openId = NoticeScheduler.openId("widget_path", "MY_PATH") }
         waitFor("my_path_screen")
+    }
+
+    @Test fun monthlyDevotionNoticeOpensTheSameTrackingDestination() {
+        openId = NoticeScheduler.openId(NoticeType.FIRST_FRIDAY_SATURDAY.id, "FIRST_FRIDAYS")
+        launch(AppDestination.HOME)
+        waitFor("first_fridays_title")
+        waitFor("first_month_FIRST_FRIDAYS")
+    }
+
+    @Test fun monthlyDevotionTrackingIsReachableFromMyPathPractices() {
+        launch(AppDestination.MY_PATH)
+        waitFor("my_path_screen")
+        compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_section_practices"))
+        compose.onNodeWithTag("my_path_section_practices").performClick()
+        waitFor("spiritual_life_screen")
+        compose.onNodeWithTag("practice_first_fridays").performScrollTo().performClick()
+        waitFor("first_fridays_title")
+    }
+
+    @Test fun monthlyDevotionSettingsOpensWithItsNoticeInView() {
+        launch(AppDestination.FIRST_FRIDAYS)
+        waitFor("first_month_list")
+        compose.onNodeWithTag("first_month_list").performScrollToNode(hasTestTag("first_fridays_reminders"))
+        val insideRow = hasAnyAncestor(hasTestTag("first_fridays_reminders"))
+        compose.waitUntil(15_000) {
+            compose.onAllNodes(hasText("Desactivado", substring = true) and insideRow, useUnmergedTree = true)
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+        // AppListRow tags its container; its inner Row owns the accessible click.
+        compose.onNode(hasClickAction() and insideRow, useUnmergedTree = true)
+            .performSemanticsAction(SemanticsActions.OnClick)
+        waitFor("notice_row_first_friday_saturday")
+        compose.onNodeWithTag("notice_row_first_friday_saturday", useUnmergedTree = true)
+            .assertIsDisplayed()
     }
 }

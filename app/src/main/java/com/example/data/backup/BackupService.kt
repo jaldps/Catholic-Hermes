@@ -30,7 +30,8 @@ class BackupService(
     private val database: SanctaFidesDatabase,
     private val preferences: BackupPreferenceStorage,
     journalFile: File = File(context.noBackupFilesDir,"pending-personal-restore.json"),
-    private val codec: BackupCodec = BackupCodec()
+    private val codec: BackupCodec = BackupCodec(),
+    private val today: () -> java.time.LocalDate = java.time.LocalDate::now
 ) {
     companion object {
         fun create(context: Context, store: UserPreferencesStore) = BackupService(context,
@@ -74,7 +75,21 @@ class BackupService(
     /** Never silently export defaults after a failed DataStore read. */
     suspend fun snapshot(): BackupData = coordinated {
         recoverInternal()
-        database.withTransaction { portableRows(preferences.snapshot()).also(BackupValidation::validate) }
+        database.withTransaction {
+            val groups = preferences.snapshot()
+            // Export errors concern the local record, not the validity of an imported file.
+            // Never omit a damaged record silently or allow a partial backup to replace it.
+            groups.filter { it.name == "settings" }.flatMap { it.entries }.forEach { pref ->
+                val practice = com.example.data.practices.FirstMonthSeriesCodec.practiceForKey(pref.key) ?: return@forEach
+                if (pref.type != "STRING" || pref.value?.let { com.example.data.practices.FirstMonthSeriesCodec.decode(practice, it) } == null) {
+                    throw BackupException(when (practice) {
+                        com.example.data.practices.FirstMonthPractice.FIRST_FRIDAYS -> BackupError.FIRST_FRIDAYS_DAMAGED
+                        com.example.data.practices.FirstMonthPractice.FIRST_SATURDAYS -> BackupError.FIRST_SATURDAYS_DAMAGED
+                    })
+                }
+            }
+            portableRows(groups).also(BackupValidation::validate)
+        }
     }
 
     suspend fun export(password: CharArray): ByteArray = try {
@@ -129,7 +144,7 @@ class BackupService(
         val marker = prepareJournal(oldPreferences)
         try {
             database.withTransaction {
-                val data = if (mode == RestoreMode.MERGE) BackupMerge.combine(portableRows(oldPreferences),prepared.data)
+                val data = if (mode == RestoreMode.MERGE) BackupMerge.combine(portableRows(oldPreferences),prepared.data,today())
                     else BackupMerge.canonicalDays(prepared.data)
                 if (mode == RestoreMode.REPLACE) clearRows()
                 writeRows(data)
