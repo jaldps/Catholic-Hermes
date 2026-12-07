@@ -982,7 +982,7 @@ object PrayerAndNovenaData {
                 "O Blood and Water, which gushed forth from the Heart of Jesus as a fountain of mercy for us, I trust in You.",
                 "Ó Sangue e Água, que jorrastes do Coração de Jesus como fonte de misericórdia para nós, em Ti confio."
             ),
-            whenToPray = LocalizedText("Oración opcional al comenzar la Corona de la Divina Misericordia.", "Optional prayer at the beginning of the Divine Mercy Chaplet", "Oração opcional no início da Coroa da Divina Misericórdia."),
+            whenToPray = LocalizedText("Oración opcional al comenzar la Corona de la Divina Misericordia.", "Optional prayer at the beginning of the Divine Mercy Chaplet", "Oração opcional no início do Terço da Divina Misericórdia."),
             thematicTags = listOf("mercy", "trust")
         ),
         VaticanPrayer(
@@ -995,7 +995,7 @@ object PrayerAndNovenaData {
                 "Eternal God, in whom mercy is endless and the treasury of compassion inexhaustible, look kindly upon us and increase Your mercy in us, that in difficult moments we might not despair nor become despondent, but with great confidence submit ourselves to Your holy will, which is Love and Mercy itself.",
                 "Deus eterno, em quem a misericórdia é infinita e o tesouro da compaixão inesgotável, olhai-nos com bondade e aumentai a vossa misericórdia em nós, para que nos momentos difíceis não desesperemos nem nos desanimemos, mas com grande confiança nos submetamos à vossa santa vontade, que é Amor e Misericórdia mesma."
             ),
-            whenToPray = LocalizedText("Oración al final de la Corona de la Divina Misericordia.", "Prayer at the end of the Divine Mercy Chaplet", "Oração no final da Coroa da Divina Misericórdia."),
+            whenToPray = LocalizedText("Oración al final de la Corona de la Divina Misericordia.", "Prayer at the end of the Divine Mercy Chaplet", "Oração no final do Terço da Divina Misericórdia."),
             thematicTags = listOf("mercy", "trust")
         ),
         VaticanPrayer(
@@ -1021,7 +1021,7 @@ object PrayerAndNovenaData {
                 "Holy God, Holy Mighty One, Holy Immortal One, have mercy on us and on the whole world.",
                 "Deus Santo, Deus Forte, Deus Imortal, tende piedade de nós e do mundo inteiro."
             ),
-            whenToPray = LocalizedText("Se reza tres veces al final de la Corona de la Divina Misericordia.", "Recited three times at the end of the Divine Mercy Chaplet", "É rezada três vezes ao final da Coroa da Divina Misericórdia."),
+            whenToPray = LocalizedText("Se reza tres veces al final de la Corona de la Divina Misericordia.", "Recited three times at the end of the Divine Mercy Chaplet", "É rezada três vezes ao final do Terço da Divina Misericórdia."),
             thematicTags = listOf("mercy", "faith")
         ),
         VaticanPrayer(
@@ -1190,7 +1190,7 @@ object PrayerAndNovenaData {
                 "Eternal Father, I offer you the Body and Blood, Soul and Divinity of Your Dearly Beloved Son, Our Lord, Jesus Christ, in atonement for our sins and those of the whole world.",
                 "Pai Eterno, ofereço-Te o Corpo e o Sangue, a Alma e a Divindade do Teu Filho muito amado, Senhor nosso Jesus Cristo, em expiação dos nossos pecados e dos do mundo inteiro."
             ),
-            whenToPray = LocalizedText("Se reza al comienzo de cada decena en la Corona de la Divina Misericordia.", "Recited at the start of each decade in the Divine Mercy Chaplet", "É rezada no início de cada dezena na Coroa da Divina Misericórdia."),
+            whenToPray = LocalizedText("Se reza al comienzo de cada decena en la Corona de la Divina Misericordia.", "Recited at the start of each decade in the Divine Mercy Chaplet", "É rezada no início de cada dezena do Terço da Divina Misericórdia."),
             thematicTags = listOf("mercy", "forgiveness")
         ),
     )

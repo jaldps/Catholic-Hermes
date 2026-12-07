@@ -1696,14 +1696,14 @@
   "id": "novena-al-santo-nino-de-atocha",
   "status": "traditional",
   "origin": {
-   "es": "Devoción popular surgida en México, en Plateros (Fresnillo, Zacatecas), a partir de la devoción madrileña a Nuestra Señora de Atocha; texto de autor desconocido. EN y PT: traducción propia y fiel del texto español. La rúbrica pide una jaculatoria y una oración propia para cada día que no figuran en el texto disponible; por eso los nueve días repiten las mismas oraciones.",
+   "es": "Devoción popular surgida en México, en Plateros (Fresnillo, Zacatecas), a partir de la devoción madrileña a Nuestra Señora de Atocha; texto de autor desconocido. EN y PT: traducción propia y fiel del texto español. La rúbrica pide una jaculatoria y una oración propia para cada día que no figuran en el texto disponible; por eso los nueve días repiten las mismas oraciones. Se corrigen erratas evidentes de transcripción.",
    "en": "Popular devotion that arose in Mexico, at Plateros (Fresnillo, Zacatecas), from the Madrid devotion to Our Lady of Atocha; text by an unknown author. EN and PT: our own faithful translation of the Spanish text. The rubric calls for an aspiration and a proper prayer for each day that are not in the available text; for that reason the nine days repeat the same prayers.",
    "pt": "Devoção popular surgida no México, em Plateros (Fresnillo, Zacatecas), a partir da devoção madrilena a Nossa Senhora de Atocha; texto de autor desconhecido. EN e PT: tradução própria e fiel do texto espanhol. A rubrica pede uma jaculatória e uma oração própria para cada dia que não constam do texto disponível; por isso os nove dias repetem as mesmas orações."
   },
   "history": {
-   "es": "La devoción nace de Nuestra Señora de Atocha, venerada en Madrid desde la Edad Media. Una leyenda piadosa cuenta que, durante la dominación musulmana, un niño con una cesta y una calabaza de agua llevaba alimento a prisioneros cristianos; la gente lo identificó con el Niño Jesús que la imagen de la Virgen lleva en brazos. En México, mineros españoles llevaron la advocación a Plateros (Zacatecas), donde existe un santuario muy visitado. La novena invita a la confianza y a obras de misericordia, especialmente con niños pobres. La leyenda no tiene documentación histórica.",
-   "en": "The devotion comes from Our Lady of Atocha, venerated in Madrid since the Middle Ages. A pious legend says that, under Muslim rule, a child with a basket and a gourd of water brought food to Christian prisoners; people identified him with the Child Jesus whom the Virgin's image holds. In Mexico, Spanish miners brought the devotion to Plateros (Zacatecas), where a much-visited shrine stands. The novena invites trust and works of mercy, especially with poor children. The legend has no historical documentation.",
-   "pt": "A devoção nasce de Nossa Senhora de Atocha, venerada em Madri desde a Idade Média. Uma lenda piedosa conta que, durante o domínio muçulmano, um menino com uma cesta e uma cabaça de água levava alimento a prisioneiros cristãos; o povo o identificou com o Menino Jesus que a imagem da Virgem leva nos braços. No México, mineiros espanhóis levaram a devoção a Plateros (Zacatecas), onde há um santuário muito visitado. A novena convida à confiança e às obras de misericórdia, especialmente com crianças pobres. A lenda não tem documentação histórica."
+   "es": "La devoción nace de Nuestra Señora de Atocha, venerada en Madrid desde la Edad Media. Una leyenda piadosa cuenta que, durante la dominación musulmana, un niño con una cesta y una calabaza de agua llevaba alimento a prisioneros cristianos; la gente lo identificó con el Niño Jesús que la imagen de la Virgen lleva en brazos. En México, mineros españoles llevaron la advocación a Plateros (Zacatecas), donde existe un santuario muy visitado. La novena invita a la confianza y a obras de misericordia, especialmente con niños sin padres. La leyenda no tiene documentación histórica.",
+   "en": "The devotion comes from Our Lady of Atocha, venerated in Madrid since the Middle Ages. A pious legend says that, under Muslim rule, a child with a basket and a gourd of water brought food to Christian prisoners; people identified him with the Child Jesus whom the Virgin's image holds. In Mexico, Spanish miners brought the devotion to Plateros (Zacatecas), where a much-visited shrine stands. The novena invites trust and works of mercy, especially with children deprived of their parents. The legend has no historical documentation.",
+   "pt": "A devoção nasce de Nossa Senhora de Atocha, venerada em Madri desde a Idade Média. Uma lenda piedosa conta que, durante o domínio muçulmano, um menino com uma cesta e uma cabaça de água levava alimento a prisioneiros cristãos; o povo o identificou com o Menino Jesus que a imagem da Virgem leva nos braços. No México, mineiros espanhóis levaram a devoção a Plateros (Zacatecas), onde há um santuário muito visitado. A novena convida à confiança e às obras de misericórdia, especialmente com crianças privadas de seus pais. A lenda não tem documentação histórica."
   },
   "approval": {
    "es": "",
@@ -1714,8 +1714,8 @@
    "kind": "TRADITIONAL",
    "text": {
     "es": "Según la tradición popular, el Santo Niño de Atocha atiende con bondad a quien lo invoca con fe.",
-    "en": "According to popular tradition, the Holy Child of Atocha graciously attends to those who call on him with faith.",
-    "pt": "Segundo a tradição popular, o Santo Menino de Atocha atende com bondade quem o invoca com fé."
+    "en": "According to popular tradition, the Holy Child of Atocha graciously attends to those who call on Him with faith.",
+    "pt": "Segundo a tradição popular, o Santo Menino de Atocha atende com bondade quem O invoca com fé."
    },
    "attribution": {
     "es": "Tradición popular de los fieles; no se atribuye a una revelación aprobada.",
