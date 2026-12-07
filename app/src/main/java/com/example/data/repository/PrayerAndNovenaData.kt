@@ -299,7 +299,7 @@ object PrayerAndNovenaData {
     val divineMercySequence: List<DivineMercyStep> = listOf(
         DivineMercyStep(
             stepIndex = 1,
-            title = LocalizedText("Oración de las 3:00 PM (Hora de la Misericordia)", "3:00 PM Prayer (The Hour of Mercy)", "Oração das Três Horas (Hora da Misericórdia)"),
+            title = LocalizedText("Oración de la Hora de la Misericordia", "Prayer for the Hour of Mercy", "Oração da Hora da Misericórdia"),
             leaderText = LocalizedText(
                 "Expiraste, Jesús, pero la fuente de vida brotó para las almas y el mar de misericordia se abrió para el mundo entero. ¡Oh fuente de vida, insondable Misericordia Divina, abarca el mundo entero y derrámate sobre nosotros!",
                 "You expired, Jesus, but the source of life gushed forth for souls, and the ocean of mercy opened up for the whole world. O Fount of Life, unfathomable Divine Mercy, envelop the whole world and empty Yourself out upon us.",

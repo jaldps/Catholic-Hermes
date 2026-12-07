@@ -440,7 +440,8 @@ internal fun ParishDetail(
     val styles = LocalAppTextStyles.current
     val p = design.palette
     AppInlineTitle(parish.name)
-    fun hours(text: String) = TextFormat.times(text, language)
+    val is24Hour = com.example.ui.components.rememberClock24Hour()
+    fun hours(text: String) = TextFormat.times(text, language, is24Hour)
 
     ReaderPage(
         title = parish.name,

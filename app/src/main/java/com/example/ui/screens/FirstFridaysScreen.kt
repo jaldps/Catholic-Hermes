@@ -139,6 +139,7 @@ internal fun FirstFridaysScreen(
     val design = LocalAppDesign.current
     val palette = design.palette
     val uri = LocalUriHandler.current
+    val is24Hour = com.example.ui.components.rememberClock24Hour()
     fun t(es: String, en: String, pt: String) = language.firstMonthText(es, en, pt)
     val locale = remember(language) { Locale.forLanguageTag(t("es-ES", "en-US", "pt-BR")) }
     val dateFormat = remember(locale) { DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale) }
@@ -304,7 +305,8 @@ internal fun FirstFridaysScreen(
                     false -> t("Desactivado", "Off", "Desativado")
                     null -> t("Estado no disponible", "Status unavailable", "Estado indisponível")
                 }
-                val time = pref?.let { String.format(Locale.ROOT, "%02d:%02d", it.hour, it.minute) } ?: "19:00"
+                val time = clock(pref?.hour ?: NoticeType.FIRST_FRIDAY_SATURDAY.defaultHour,
+                    pref?.minute ?: NoticeType.FIRST_FRIDAY_SATURDAY.defaultMinute, is24Hour, language)
                 AppListGroup {
                     AppListRow(title = t("Avisos opcionales", "Optional reminders", "Avisos opcionais"),
                         subtitle = "$label · " + t("Víspera, $time", "Eve, $time", "Véspera, $time"),

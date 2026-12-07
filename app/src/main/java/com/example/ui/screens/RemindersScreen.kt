@@ -8,7 +8,6 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
-import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -123,7 +122,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.LocalTime
-import java.time.format.DateTimeFormatter
 
 /**
  * Prayer reminders, iOS Settings grade: the Angelus art at the top, one
@@ -155,7 +153,7 @@ fun RemindersScreen(
     val app = context.applicationContext
     val scope = rememberCoroutineScope()
     val languageCode = lang.code
-    val is24h = remember(context) { DateFormat.is24HourFormat(context) }
+    val is24h = com.example.ui.components.rememberClock24Hour()
 
     val store = remember(app) { ReminderStore(app) }
     val prefs by store.reminders.collectAsState(initial = null)
@@ -1154,10 +1152,9 @@ private fun WheelColumn(
 
 // ------------------------------------------------------------------ helpers
 
-/** "6:00" / "06:00" in 24 h, "6:00 AM" in 12 h. */
+/** The shared device-aware clock formatter, including notice settings and time pickers. */
 internal fun clock(hour: Int, minute: Int, is24h: Boolean, lang: AppLanguage): String =
-    LocalTime.of(hour.coerceIn(0, 23), minute.coerceIn(0, 59))
-        .format(DateTimeFormatter.ofPattern(if (is24h) "H:mm" else "h:mm a", calendarLocale(lang)))
+    com.example.ui.components.TextFormat.clock(hour, minute, lang, is24h)
 
 /** The next enabled reminder to ring from now, with its time. */
 private fun nextReminder(prefs: Map<String, ReminderPref>): Pair<DevotionReminder, LocalTime>? {

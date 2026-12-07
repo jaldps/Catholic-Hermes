@@ -162,9 +162,14 @@ data class DailyHabit(
     val subtitlePt: String,
     val action: DailyHabitAction
 ) {
-    fun title(language: AppLanguage): String = if (action == DailyHabitAction.ANGELUS)
-        com.example.data.liturgy.SeasonalMarianPrayer.forDate(com.example.data.liturgy.LiturgicalCalendar.today()).title.get(language)
+    fun title(language: AppLanguage, is24Hour: Boolean? = null): String {
+        val title = if (action == DailyHabitAction.ANGELUS)
+            com.example.data.liturgy.SeasonalMarianPrayer.forDate(com.example.data.liturgy.LiturgicalCalendar.today()).title.get(language)
         else language.pick3(titleEs, titleEn, titlePt)
+        return if (action == DailyHabitAction.CHAPLET && is24Hour != null)
+            "$title · " + com.example.ui.components.TextFormat.clock(15, 0, language, is24Hour)
+        else title
+    }
     fun subtitle(language: AppLanguage): String = language.pick3(subtitleEs, subtitleEn, subtitlePt)
 }
 
@@ -201,13 +206,13 @@ object DailyRule {
         ),
         DailyHabit(
             id = "daily_angelus", group = 1,
-            titleEs = "Ángelus 6h · 12h · 18h", titleEn = "Angelus 6am · 12pm · 6pm", titlePt = "Ângelus 6h · 12h · 18h",
+            titleEs = "Ángelus", titleEn = "Angelus", titlePt = "Angelus",
             subtitleEs = "El Ángelus de la mañana, el mediodía y la tarde", subtitleEn = "The Angelus morning, midday and evening", subtitlePt = "O Angelus da manhã, do meio-dia e da tarde",
             action = DailyHabitAction.ANGELUS
         ),
         DailyHabit(
             id = "daily_chaplet", group = 1,
-            titleEs = "Coronilla 15:00", titleEn = "Divine Mercy Chaplet 3:00 PM", titlePt = "Coronilha 15:00",
+            titleEs = "Coronilla", titleEn = "Divine Mercy Chaplet", titlePt = "Coronilha",
             subtitleEs = "Coronilla de la Divina Misericordia", subtitleEn = "Chaplet of Divine Mercy", subtitlePt = "Coronilha da Divina Misericórdia",
             action = DailyHabitAction.CHAPLET
         ),
@@ -919,7 +924,7 @@ private fun RuleRow(
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
-    val title = habit.title(lang)
+    val title = habit.title(lang, com.example.ui.components.rememberClock24Hour())
     val view = LocalView.current
     val state = lang.pick3(
         if (checked) "Cumplido hoy" else "Pendiente hoy",
@@ -1147,7 +1152,7 @@ private fun SummaryPage(
                     habits.forEachIndexed { i, habit ->
                         val days = daysPerHabit[habit.id] ?: 0
                         PracticeMonthRow(
-                            title = habit.title(lang),
+                            title = habit.title(lang, com.example.ui.components.rememberClock24Hour()),
                             days = days,
                             elapsed = elapsed,
                             lang = lang,
