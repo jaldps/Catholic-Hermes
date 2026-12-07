@@ -64,6 +64,8 @@ class GlobalSearchIndexTest {
         val index = build()
         val agnes = index.search("Inés").group(SearchType.SAINT)!!.results.first { it.id == "agnes_of_rome_virgin" }
         assertTrue(agnes.subtitle.orEmpty().startsWith("21\u00A0de\u00A0enero · "))
+        val dateMatches = index.search("21 de enero").ids(SearchType.SAINT)
+        assertTrue(agnes.id in dateMatches)
     }
 
     @Test fun englishGeneralCalendarSaintsKeepTheirDatesTogetherInSearch() {

@@ -114,6 +114,7 @@ import com.example.ui.design.DevotionalGlyphs
 import com.example.ui.design.lumenLiturgicalColor
 import com.example.ui.design.rememberFirstAsset
 import com.example.ui.theme.LocalAppDesign
+import com.example.ui.theme.LocalAppFontScale
 import com.example.ui.theme.LocalAppTextStyles
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
@@ -810,7 +811,14 @@ private fun FidelityCard(
     val design = LocalAppDesign.current
     val palette = design.palette
     val styles = LocalAppTextStyles.current
-    val largeLabels = styles.body.fontSize.value * LocalDensity.current.fontScale > 22f
+    val systemFontScale = LocalDensity.current.fontScale
+    val largeLabels = styles.body.fontSize.value * systemFontScale > 22f
+    val extraLargeLabels = LocalAppFontScale.current * systemFontScale >= 2f
+    val countStyle = when {
+        extraLargeLabels -> styles.title2
+        largeLabels -> styles.title1
+        else -> styles.largeTitle
+    }
 
     fun strings(es: String, en: String, pt: String) = when (currentLanguage) {
         AppLanguage.ES -> es
@@ -846,7 +854,7 @@ private fun FidelityCard(
             Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp).testTag("home_habit_tracker_card")) {
                 AppProgressRing(progress = done.toFloat() / total, size = 112.dp, stroke = 9.dp) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(points?.toString() ?: "…", style = if (largeLabels) styles.title1 else styles.largeTitle, color = palette.textPrimary, maxLines = 1, modifier = Modifier.testTag("home_fidelity_count"))
+                        Text(points?.toString() ?: "…", style = countStyle, color = palette.textPrimary, maxLines = 1, modifier = Modifier.testTag("home_fidelity_count"))
                         Text(
                             strings("de $total", "of $total", "de $total"),
                             style = styles.caption,
@@ -855,7 +863,7 @@ private fun FidelityCard(
                         )
                     }
                 }
-                Spacer(Modifier.width(18.dp))
+                Spacer(Modifier.width(if (extraLargeLabels) 8.dp else 18.dp))
                 Column(Modifier.weight(1f)) {
                     if (cheer.isNotEmpty()) Text(cheer, style = styles.title3, color = palette.textPrimary, modifier = Modifier.testTag("home_fidelity_cheer"))
                     Spacer(Modifier.height(4.dp))
