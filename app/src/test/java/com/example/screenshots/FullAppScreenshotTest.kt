@@ -321,7 +321,10 @@ class FullAppScreenshotTest {
                     val month = YearMonth.from(date)
                     val list = compose.onNodeWithTag("first_month_list")
                     fun click(tag: String) {
-                        list.performScrollToNode(hasTestTag(tag))
+                        // The tabs and progress actions are in the leading items.
+                        // Direct indexing avoids the unbounded native Robolectric
+                        // idle/scroll loop observed with performScrollToNode.
+                        list.performScrollToIndex(0)
                         compose.onNodeWithTag(tag, useUnmergedTree = true).performSemanticsAction(SemanticsActions.OnClick)
                         compose.waitForIdle()
                     }
@@ -389,8 +392,12 @@ class FullAppScreenshotTest {
                             }
                             shot("${practice.name.lowercase()}_$state")
                             if (state == "initial") {
-                                list.performScrollToNode(hasTestTag("first_month_source_0"))
+                                // Items 10 and 11 are the sources header and group.
+                                // Keep a semantic assertion so a future layout change
+                                // cannot silently capture the wrong section.
+                                list.performScrollToIndex(10)
                                 compose.waitForIdle()
+                                compose.onNodeWithTag("first_month_source_0", useUnmergedTree = true).assertIsDisplayed()
                                 shot("${practice.name.lowercase()}_sources")
                                 list.performScrollToIndex(0)
                             }
