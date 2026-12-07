@@ -68,7 +68,8 @@ class ReadingPlansCatalog(private val open: (String) -> InputStream) {
 /** Where a plan reading opens in the Bible reader, in the numbering of the edition being read. */
 data class PlanBibleTarget(
     val bookId: String, val chapter: Int, val verse: Int?,
-    val endChapter: Int = chapter
+    val endChapter: Int = chapter,
+    val endVerse: Int? = null
 ) {
     val continuesInAnotherChapter: Boolean get() = endChapter > chapter
 }
@@ -79,9 +80,22 @@ object ReadingPlanLinks {
     /** Plans cite psalms in Hebrew numbering; the reader of a Vulgate-numbered edition needs the converted chapter. */
     fun bibleTarget(raw: String, editionId: String?): PlanBibleTarget? {
         val reference = ScriptureReference.parse(raw) ?: return null
-        val converted = numberingOnly.convert(reference, PsalmNumberingMap.numberingOf(editionId))
+        val numbering = PsalmNumberingMap.numberingOf(editionId)
+        // These whole Hebrew psalms share one Vulgate chapter. The bundled English
+        // text omits the superscription of Psalm 9; other Vulgate editions retain it.
+        if (numbering == com.example.data.liturgy.PsalmNumbering.VULGATE && reference.bookId == "psa" &&
+            reference.ranges.size == 1 && reference.verseStart == null && reference.chapter == reference.endChapter) {
+            val englishBundled = editionId == "bundled-en"
+            when (reference.chapter) {
+                9 -> return PlanBibleTarget("psa", 9, 1, endVerse = if (englishBundled) 20 else 21)
+                10 -> return PlanBibleTarget("psa", 9, if (englishBundled) 21 else 22, endVerse = if (englishBundled) 38 else 39)
+                114 -> return PlanBibleTarget("psa", 113, 1, endVerse = 8)
+                115 -> return PlanBibleTarget("psa", 113, 9, endVerse = 26)
+            }
+        }
+        val converted = numberingOnly.convert(reference, numbering)
         return PlanBibleTarget(converted.bookId, converted.chapter, converted.verseStart,
-            converted.ranges.maxOf { it.endChapter })
+            converted.ranges.maxOf { it.endChapter }, converted.verseEnd)
     }
 
     /** A localised Catechism reference. Single paragraphs omit the range. */
