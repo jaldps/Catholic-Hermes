@@ -61,6 +61,10 @@ Los XML de cada ronda quedan archivados en TEMP. [Lámina de evidencia](FIX-CIER
 
 ## Límites y revisión
 
+### Crítico independiente · 7-dic, segunda revisión
+
+El subagente worker-9 revisó `1ba8df05` de solo lectura, sin ejecutar Gradle ni modificar archivos. Veredicto: no aprobada todavía para publicación. Hallazgo M: `currentLesson` calculaba `firstVisibleItemIndex+1`, por lo que saltar a una lectura podía señalar la siguiente. En `dc980388` se usa el índice real del primer ítem visible; si un salto se limita por el final de la lista se conserva la selección explícita mientras permanezca su posición visible, y se retira al desplazar. Se añaden dos pruebas de selección de las cuatro lecturas y regreso al inicio al 130% y 200%, con fuente API simulada y Vaticano no disponible. Pendientes de ejecución. No se afirma TTS real. El crítico también solicita evidencia interna de los recorridos ya documentados, horarios parroquiales con fixture y plan bíblico. Jose ha aplazado expresamente la prueba en teléfono físico, no las verificaciones de software.
+
 ### Seguimiento de la evidencia restante · 7-dic
 
 - Primer recorrido dirigido `shots.details=closure-interface` (sesión 86156): compiló los tests; Inicio nocturno mostró el contador «0 de 12» y el horario localizado. El desplazamiento hacia «Más para hoy» quedó bloqueado dentro de `performScrollToNode` (confirmado mediante volcado de hilos de la JVM de tests). Se canceló esa ejecución propia sin afectar otros agentes; el mutex quedó libre. No se cuentan esas dos PNG duplicadas ni esta sesión cancelada como una ronda aprobada.
