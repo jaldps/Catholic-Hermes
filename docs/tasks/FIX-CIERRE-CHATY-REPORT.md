@@ -100,3 +100,7 @@ Alcance: los cinco puntos «Abiertos · doctrina (Chaty)» de
 Trabajo propio de Chaty: queda en su rama, sin autoaprobación ni
 integración. El contenido de Hermes y las correcciones de interfaz de
 Codex se mantienen fuera del alcance de este diff.
+# Seguimiento del crítico independiente · 7-dic
+
+El crítico de la sesión separada worker-9 revisó `dafbb1ee` y dio «aprobado con cambio menor»: tres preguntas restantes de Consagrados presuponían oración comunitaria, domingo en comunidad o personas confiadas en comunidad. En `c4a8eda6` se reformulan en ES/EN/PT según la vocación y obligaciones del estado de vida, sin cambiar índices, IDs ni el resto de la doctrina. Pendiente revalidar catálogo y capturas relevantes tras combinar ramas. El crítico no ejecutó Gradle ni verificó fuentes online. La prueba física queda aplazada por decisión de Jose.
+
