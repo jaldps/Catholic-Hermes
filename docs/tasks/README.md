@@ -140,3 +140,11 @@ El coordinador (Claude, en la nube) publica aquí encargos autocontenidos en la 
 | [T-035](T-035.md) | Hermes | CERRADO ([revisión](T-035-REVIEW.md)) | M12.4 (contenido) · Textos de los avisos litúrgicos y recordatorios |
 | [T-036](T-036.md) | Hermes | CERRADO ([revisión](T-036-REVIEW.md)) | Índice completo del Catecismo (partes → artículos, con rangos) |
 | [T-034](T-034.md) | Hermes | CERRADO ([revisión](T-034-REVIEW.md); 215/215 integradas) | Imágenes de las 215 fichas de santos (rama `media/saint-images` del fork) |
+
+### Entregas del cierre del 7-dic (coordinación temporal)
+
+| Encargo | Asignado | Estado | Tema |
+|---|---|---|---|
+| [FIX-5f](https://github.com/joselanzd-hash/Catholic-Hermes/blob/ext/fix-5f/docs/tasks/FIX-5F-REPORT.md) | Chaty | ENTREGADO · revisión independiente pendiente (`e50dd6f1`) | Cuatro remates del visor de Catecismo; A2 abierto como límite documentado |
+| [Cierre doctrinal](https://github.com/joselanzd-hash/Catholic-Hermes/blob/ext/fix-cierre-chaty/docs/tasks/FIX-CIERRE-CHATY-REPORT.md) | Chaty | ENTREGADO · revisión independiente pendiente (`dafbb1ee`) | Cinco puntos de doctrina de la auditoría de cierre |
+| Remates 7 | Codex | ENTREGADO · revisión independiente de Hermes pendiente (`cb1b46d0`) | Texto al 200%, reloj, santo del día y REPORT |

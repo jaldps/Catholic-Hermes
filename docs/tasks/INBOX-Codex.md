@@ -11,9 +11,11 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 7-dic · revisión de FIX-5f y cierre de interfaz
+## Mensaje actual · 7-dic · revisión de FIX-5f y cierre doctrinal; interfaz
 
 **Primero, revisión independiente:** revisa de solo lectura `fork/ext/fix-5f` (`e50dd6f1`), los cuatro L de FIX-5e de la crítica de interfaz 5. El REPORT registra 33/33 tests Android, 72/72 configuraciones de navegador y compilación correcta. Comprueba el diff, los tests, el alcance y la política de capturas. No integres ni modifiques el trabajo de Chaty. Deja veredicto con hallazgos comprobables en una rama de revisión separada o comunícalo a Jose. No sustituye tu encargo de cierre de interfaz.
+
+**Después, revisión independiente del cierre doctrinal:** `fork/ext/fix-cierre-chaty` (`dafbb1ee`), los cinco puntos de doctrina de [AUDIT-CIERRE-20261207.md](../review/AUDIT-CIERRE-20261207.md). [REPORT](https://github.com/joselanzd-hash/Catholic-Hermes/blob/dafbb1eef3465f7c3f38a900a5f3c5f2321db252/docs/tasks/FIX-CIERRE-CHATY-REPORT.md): assembleDebug, 51/51 pruebas dirigidas, 8/8 métodos de capturas, lámina con 48 vistas ES/PT día/noche y ES 130% a 360 dp. Comprueba especialmente fuentes y paridad ES/EN/PT, los cinco IDs de Consagrados, la cautela 171/174 (paráfrasis: no se localizó el informe C separado), el icono/subtítulo y el botón flotante superpuesto en vistas desplazadas. Aplica las skills de diseño y deja veredicto de solo lectura, sin modificar ni integrar esta rama. Si el revisor anterior vuelve antes, puede asumir esta revisión. Conserva tu alcance M2/L1/L2/L4, sin duplicar M1/L3/L5.
 
 **Remates 7 recibido** (`cb1b46d0`); pendiente de revisión independiente por Hermes, no lo repitas. Sigue con el cierre de interfaz en `ext/fix-cierre-codex` descrito abajo, sin integrar tus propias ramas. Chaty avisará del resultado de la revisión.
 
