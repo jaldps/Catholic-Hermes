@@ -141,7 +141,7 @@ object DevotionsAndHistoryData {
 
                 SaintOfTheDay(
                     id = "saint_day_${month}_$day",
-                    name = LocalizedText("Santo del Día de Hoy ($dayStr)", "Saint of Today ($dayStr)", "Santo do Dia de Hoje ($dayStr)"),
+                    name = LocalizedText("Del Martirologio Romano", "From the Roman Martyrology", "Do Martirológio Romano"),
                     feastDate = dayStr,
                     title = LocalizedText("Conmemoración del Santoral Católico", "Catholic Sanctoral Feast", "Comemoração do Santoral Católico"),
                     patronages = LocalizedText("La Iglesia universal y los devotos de hoy.", "The universal Church and faithful.", "A Igreja universal e os fiéis."),

@@ -293,6 +293,7 @@ fun millisUntilNextDay(now: LocalDateTime): Long =
  */
 @Composable
 internal fun rememberToday(): LocalDate {
+    LocalLifecycleClockNowForTests.current?.let { return it.toLocalDate() }
     var today by remember { mutableStateOf(LocalDate.now()) }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {

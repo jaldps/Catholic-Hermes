@@ -92,7 +92,6 @@ import com.example.ui.design.lumenPress
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 import java.text.Normalizer
-import java.util.Calendar
 
 // -----------------------------------------------------------------------------
 // 101 Questions: search, question of the day, itineraries, themes, the answer
@@ -160,8 +159,9 @@ internal fun QuestionsRoot(
     val lastReadQuestion by store.lastReadQuestion.collectAsState(initial = null)
 
     val themes = remember(questions) { questionThemes(questions) }
-    val dayIndex = remember(questions) {
-        if (questions.isEmpty()) -1 else Calendar.getInstance().get(Calendar.DAY_OF_YEAR) % questions.size
+    val dayOfYear = rememberLifecycleClock().dayOfYear
+    val dayIndex = remember(questions, dayOfYear) {
+        if (questions.isEmpty()) -1 else dayOfYear % questions.size
     }
 
     val folded = remember(query) { doctrineFold(query.trim()) }

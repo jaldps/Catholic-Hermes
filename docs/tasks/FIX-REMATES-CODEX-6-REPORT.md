@@ -31,4 +31,4 @@ flock /tmp/gradle.lock gradle --no-daemon --max-workers=1 --no-configuration-cac
 
 Las capturas normales se generaron en ES y PT con `appleLight` y `appleDark`. También se comprobó ES al 130 % y el 6 de diciembre en ES con `-Pshots.date=2026-12-06`.
 
-- En el primer panel a 360 × 780 dp y 200 %, el total rozaba el trazo. A esa escala el contador usa `title2` y el margen lateral de la tarjeta se redujo para dar más ancho al texto contiguo. La segunda compilación y captura confirmaron que «0 de 12» queda dentro del anillo. En esa vista estrecha, el texto contiguo todavía parte palabras largas. [Lámina de revisión](fix-remates-codex-6-shots/_contact.png).
+- En el primer panel a 360 × 780 dp y 200 %, el total rozaba el trazo. A esa escala el contador usa `title2` y el espacio entre el anillo y el texto se redujo de 18 a 8 dp. La segunda compilación y captura confirmaron que «0 de 12» queda dentro del anillo. En esa vista estrecha, el texto contiguo todavía parte palabras largas. [Lámina de revisión](fix-remates-codex-6-shots/_contact.png).

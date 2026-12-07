@@ -483,6 +483,10 @@ class FullAppScreenshotTest {
                                     }
                                 }
                             }
+                            AppDestination.HABITS_VIRTUES -> detail("fidelity_date") {
+                                compose.onNodeWithTag("tab_habits_rule").performScrollToNode(hasTestTag("fidelity_calendar"))
+                                compose.onNodeWithTag("fidelity_calendar").performScrollTo().assertIsDisplayed()
+                            }
                             AppDestination.MORE -> detail("profile") {
                                 val tag = "settings_welcome_profile"
                                 val list = compose.onNodeWithTag("more_screen")

@@ -20,6 +20,7 @@ import com.example.ui.design.AppIcons
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppSheet
 import com.example.ui.design.AppTextButton
+import com.example.ui.design.appTextScale
 import com.example.ui.theme.LocalAppDesign
 import java.time.LocalDate
 
@@ -31,7 +32,7 @@ internal fun WeeklyMercy(language: AppLanguage, today: LocalDate, onOpenCatechis
     val title = work.title.get(language)
     AppListRow(
         heading, subtitle = title,
-        leadingIcon = AppIcons.pair(AppIconSlot.PRACTICES).first,
+        leadingIcon = if (appTextScale() >= 2f) null else AppIcons.pair(AppIconSlot.PRACTICES).first,
         modifier = Modifier.testTag("home_weekly_mercy"),
         onClick = { show = true }
     )
