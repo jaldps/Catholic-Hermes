@@ -274,7 +274,10 @@ internal fun FirstFridaysScreen(
                                         AppSecondaryButton(t("Empezar otra serie", "Start another series", "Começar outra série"), { askRestart() },
                                             enabled = !saving, modifier = Modifier.fillMaxWidth().testTag("first_month_restart_${practice.name}"))
                                     }
-                                    FirstMonthSeriesStatus.CLOCK_BEFORE_START -> Unit
+                                    FirstMonthSeriesStatus.CLOCK_BEFORE_START -> {
+                                        AppSecondaryButton(t("Empezar de nuevo", "Start again", "Recomeçar"), { askRestart() },
+                                            enabled = !saving, destructive = true, modifier = Modifier.fillMaxWidth().testTag("first_month_restart_${practice.name}"))
+                                    }
                                 }
                             }
                             if (dateChanged) Text(t("La fecha ha cambiado. Comprueba la fecha y elige de nuevo.", "The date has changed. Check the date and choose again.", "A data mudou. Confira a data e escolha novamente."),
@@ -304,7 +307,7 @@ internal fun FirstFridaysScreen(
                 val time = pref?.let { String.format(Locale.ROOT, "%02d:%02d", it.hour, it.minute) } ?: "19:00"
                 AppListGroup {
                     AppListRow(title = t("Avisos opcionales", "Optional reminders", "Avisos opcionais"),
-                        subtitle = "$label · " + t("La víspera, a las $time", "The evening before, at $time", "Na véspera, às $time"),
+                        subtitle = "$label · " + t("Víspera, $time", "Eve, $time", "Véspera, $time"),
                         leadingIcon = AppIcons.pair(AppIconSlot.REMINDERS).first,
                         onClick = onOpenReminders, modifier = Modifier.testTag("first_fridays_reminders"))
                 }
@@ -335,7 +338,7 @@ internal fun FirstFridaysScreen(
                 AppListGroup {
                     content.sources.distinctBy { it.second }.forEachIndexed { index, (label, url) ->
                         AppTextButton(label, onClick = { runCatching { uri.openUri(url) } },
-                            modifier = Modifier.fillMaxWidth().testTag("first_month_source_$index"),
+                            modifier = Modifier.testTag("first_month_source_$index"),
                             trailingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
                             externalDestinationDescription = t("Se abre en el navegador", "Opens in the browser", "Abre no navegador"))
                     }
