@@ -702,11 +702,10 @@ private fun HabitsRoot(
     ) {
         item(key = "habit_save_notice") { saveNotice() }
         item(key = "header") {
-            AppHeroHeader(
+            AppDetailHeader(
                 assetPath = "heroes/lumen/habits.jpg",
                 title = title,
                 eyebrow = longDate(today, lang),
-                height = 260.dp,
                 titleTag = "habits_title"
             ) {
                 AppGlassIconButton(

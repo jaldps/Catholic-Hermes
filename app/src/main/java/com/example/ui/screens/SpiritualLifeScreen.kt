@@ -540,7 +540,7 @@ private fun SpiritualHub(
                         SpiritualFocus.ALL -> language.pick("Vida espiritual", "Spiritual life", "Vida espiritual")
                     },
                     assetPath = hero,
-                    root = true
+                    root = focus == SpiritualFocus.ALL
                 )
             }
             if (showPractices) item(key = "life_practices") {
@@ -1110,7 +1110,7 @@ private fun QuizPage(
 
     LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = dock + 24.dp)) {
         item(key = "quiz_header") {
-            AppLargeTitleHeader(title = title) {
+            AppDetailHeader(title = title, assetPath = "heroes/lumen/spiritual.jpg") {
                 if (questions.isNotEmpty()) {
                     Box(
                         Modifier
