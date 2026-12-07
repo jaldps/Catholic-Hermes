@@ -31,7 +31,8 @@ Alcance: los cinco puntos «Abiertos · doctrina (Chaty)» de
    menciona textos exactos del informe C, pero ese informe separado no
    se localizó en los documentos versionados; se emplean paráfrasis
    fieles de la fuente primaria, no citas literales inventadas.
-   L3: icono y «Seguimiento mensual» en ambas fichas de devoción.
+   L3: icono de calendario del kit compartido (`PILGRIMAGE`) y
+   «Seguimiento mensual» en ambas fichas de devoción.
    L5: rótulos EN sin marca (EN) para los enlaces ingleses de viernes,
    textos inicial, serie interrumpida y cambio de día conforme al cierre.
    No se alteran las acciones ni las series ni los puntos M2/L1/L2/L4
@@ -52,8 +53,47 @@ Alcance: los cinco puntos «Abiertos · doctrina (Chaty)» de
   ReligiousOrdersDataTest.ordersCoverMenAndWomen, esperaba OC; la base
   oficial 5d2b1d6c ya contiene O.Carm. (auditoría cerrada). Se actualiza
   únicamente la expectativa del test; no se cambia el catálogo.
-  Repetición pendiente. No se ejecuta la suite completa.
-- Lámina `_contact.png`: pendiente de generar y revisar sobre esta rama.
+  Repetición en `b56deb5b` (sesión 64121): BUILD SUCCESSFUL,
+  `assembleDebug` al día y 51/51 tests dirigidos (0 fallos, 0 errores,
+  0 omitidos): ConfessionCatalogTest 3, DoctrineClosureTest 5,
+  DoctrineFormatTest 17, FirstFridaysScreenTest 5, NoticeSelectorTest 13,
+  OrdersCatalogTest 5, ReligiousOrdersDataTest 3. XML conservados en
+  `%TEMP%/chaty-cierre-verified-tests`. No se ejecuta la suite completa.
+- Comando de pruebas: `:app:assembleDebug :app:testDebugUnitTest`
+  con `--tests com.example.<clase>` para cada una de las siete clases
+  anteriores; bloqueo compartido `Global\CatholicHermesGradle`, registro
+  de daemon separado, `--no-daemon --max-workers=1 --no-configuration-cache`.
+- Capturas ES, día/noche: 2/2 métodos de `FullAppScreenshotTest`,
+  BUILD SUCCESSFUL, 0 fallos/errores/omitidos, fecha de revisión
+  2026-12-06; `-Pshots.only=first_fridays,study_mary_jesus`
+  `-Pshots.details=true -Pshots.lang=es -Pshots.date=2026-12-06`.
+  En las capturas desplazadas al inicio de un ítem, el botón flotante
+  de retroceso se superpone parcialmente al encabezado o al icono.
+  Se documenta para el crítico; no se cambia la navegación compartida.
+- Capturas PT día/noche y ES al 130% (411 x 1600 dp y 360 x 1600 dp):
+  tres ejecuciones BUILD SUCCESSFUL, 2/2 métodos cada una. Total de
+  las cuatro ejecuciones de capturas: **8/8**, 0 fallos/errores/omitidos.
+  Comando común: `:app:testDebugUnitTest --tests com.example.screenshots.FullAppScreenshotTest.appleLight --tests com.example.screenshots.FullAppScreenshotTest.appleDark`
+  con los argumentos de la captura ES anterior; para PT `-Pshots.lang=pt`,
+  para 130% `-Pshots.lang=es -Pshots.scale=1.3 -Pshots.height=1600`
+  y, en la variante estrecha, `-Pshots.width=360`. XML por variante
+  conservados junto con los tests de contenido en el directorio temporal.
+- [Lámina general](FIX-CIERRE-CHATY-shots/_contact.png): 48 capturas
+  seleccionadas por nombre, fecha de modificación y dimensiones, 8 vistas
+  por cada una de las seis variantes requeridas. Incluye los dos accesos
+  mensuales, cautelas/fuentes de viernes y sábados y estados inicial e
+  interrumpido de ambas prácticas. Dimensiones de origen 822 x 1782 px
+  (ES/PT 100%) y 720 x 3200 px (ES 130%); lienzo 2026 x 4623 px.
+  Se revisó la composición completa reducida y muestras a tamaño original,
+  no los 48 PNG individualmente. Se conserva únicamente la lámina;
+  capturas de detalle en `app/build/screenshots/app` (no versionadas).
+  Los textos nuevos de las cautelas son legibles en las muestras; el
+  icono mensual y subtítulo aparecen en ambas fichas. La alineación de
+  enlaces y el subtítulo de avisos quedan en el alcance de Codex.
+- Los otros cuatro puntos son cambios de datos/textos, cubiertos por
+  los validadores y las regresiones ES/EN/PT. Los rótulos EN se verifican
+  con `DoctrineClosureTest`, no mediante una captura adicional en inglés.
+  Datos sintéticos; sin capturas de vatican.va ni de teléfono físico.
 
 ## Revisión
 
