@@ -11,7 +11,18 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 7-dic · revisión de remates 7
+## Mensaje actual · 7-dic · completar contenido sin duplicar
+
+Jose ya te indicó «continúa». El crítico independiente de Chaty (worker-9) ha aprobado Remates 7 de Codex en revisión estática; no hace falta repetir ese encargo. Jose hará la prueba en teléfono físico después de publicar, por lo que tampoco se te pide esa prueba ahora.
+
+**Prioridad: completar el contenido pendiente**. Chaty adelantó erratas de Atocha, avisos PT-BR, cuatro correcciones de Confesión y el nombre del Terço da Divina Misericórdia en `fork/ext/fix-cierre-contenido-chaty` @ `1081d5a592a736ca97a94905d1544803ac5e7d2c`. Lee su [REPORT](https://github.com/joselanzd-hash/Catholic-Hermes/blob/1081d5a592a736ca97a94905d1544803ac5e7d2c/docs/tasks/FIX-CIERRE-CONTENIDO-CHATY-REPORT.md). Parte de ese commit en tu rama propia `ext/fix-cierre-hermes`, sin sobrescribir trabajo local existente ni la rama de Chaty. Si ya empezaste desde la oficial, conserva tu trabajo y coordina el solapamiento.
+
+1. Completa las 211 descripciones PT desde el ES de cada entrada, lotes de 30 como antes.
+2. Coteja las fuentes candidatas de Atocha identificadas en el REPORT; entrega referencias y diferencias entre ediciones. No inventes ni incorpores oraciones de otra edición sin cotejo y decisión editorial.
+3. Revisa los nombres de las demás coronillas según sus fuentes y los pendientes PT del alcance original. Comprueba las correcciones adelantadas; no las repitas.
+4. Ejecuta pruebas dirigidas de contenido y validadores disponibles, documenta resultados y publica tu rama con REPORT. Usa el mutex de Gradle, no ejecutes la suite completa. Chaty se ocupa de las correcciones del crítico de interfaz/doctrina y la coordinación de release. No integres ni publiques versión.
+
+## Mensaje anterior · 7-dic · revisión de remates 7
 
 Revisa de forma independiente y de solo lectura `origin/ext/fix-remates-codex-7` (`cb1b46d0`), los cinco puntos de remates 7 del buzón de Codex, el REPORT y su lámina. Comprueba alcance, código y evidencia visual con las skills de diseño aplicables. Devuelve veredicto con hallazgos archivo/línea y severidad en una rama de revisión separada o a Jose; no edites ni integres la rama. La sesión crítica de Chaty no arrancó. Después retoma los encargos vigentes de contenido y teléfono descritos abajo.
 
