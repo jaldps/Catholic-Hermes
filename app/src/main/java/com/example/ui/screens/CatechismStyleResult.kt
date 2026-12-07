@@ -27,8 +27,13 @@ internal fun applyCatechismStyleResult(
         return true
     }
     setBaseDarkening(night)
-    val reason = CatechismStyleFailure.entries.firstOrNull { it.name == result?.reason }
-        ?: CatechismStyleFailure.SCRIPT_ERROR
+    // TIMEOUT is owned by the native deadline, never by the page's callback.
+    val reason = when (result?.reason) {
+        "NO_PARAGRAPHS" -> CatechismStyleFailure.NO_PARAGRAPHS
+        "SELECTOR_EMPTY" -> CatechismStyleFailure.SELECTOR_EMPTY
+        "TEXT_HIDDEN" -> CatechismStyleFailure.TEXT_HIDDEN
+        else -> CatechismStyleFailure.SCRIPT_ERROR
+    }
     logFailure(reason)
     return false
 }

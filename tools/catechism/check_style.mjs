@@ -1,10 +1,14 @@
 // Run from the repository: npm install --no-save playwright; npx playwright install chromium
 // node tools/catechism/check_style.mjs
 // Optional: C1_PLAYWRIGHT_MODULE (absolute module path), C1_BROWSER_PATH (existing Chromium),
-// C1_SHOTS (output directory). Captures official-page evidence, never saves the source HTML or extracted paragraph text.
-// C1_NO_SCREENSHOTS=1 records only numeric/boolean measurements.
-import { readFile, mkdir, writeFile } from 'node:fs/promises';
-import { resolve, dirname, join } from 'node:path';
+// C1_SHOTS (output directory outside the repository; defaults to a new temporary directory).
+// C1_SCREENSHOTS=1 explicitly enables local screenshots; default is metrics only.
+// C1_NO_SCREENSHOTS=1 still disables screenshots even if explicitly enabled.
+// Never saves source HTML or extracted paragraph text. Never commit official-page screenshots.
+import { readFile, mkdir, mkdtemp, realpath, writeFile } from 'node:fs/promises';
+import { resolve, dirname, join, relative, isAbsolute, sep } from 'node:path';
+import { tmpdir } from 'node:os';
+import assert from 'node:assert/strict';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
@@ -17,11 +21,29 @@ const [js, css, catalog, design] = await Promise.all([
   readFile(join(assets, 'source-pages.json'), 'utf8').then(JSON.parse),
   readFile(join(root, 'app/src/main/java/com/example/ui/theme/DesignSystem.kt'), 'utf8'),
 ]);
-const incompatible = /:(?:is|where|has)\s*\(|\b(?:margin-inline|margin-block|inset)(?:-[\w-]+)?\s*:|@layer\b/i;
-if (incompatible.test(css.replace(/\/\*[\s\S]*?\*\//g, ''))) throw new Error('CSS_COMPATIBILITY');
-const capture = process.env.C1_NO_SCREENSHOTS !== '1';
-const shots = resolve(process.env.C1_SHOTS || join(root, 'docs/tasks/FIX-5C-shots'));
+const incompatible = /:(?:is|where|has)\s*\(|(?<![\w-])(?:margin-inline|margin-block|inset)(?:-[\w-]+)?\s*:|@layer\b/i;
+const incompatibleCss = sheet => incompatible.test(sheet.replace(/\/\*[\s\S]*?\*\//g, ''));
+if (incompatibleCss(css)) throw new Error('CSS_COMPATIBILITY');
+for (const sheet of ['a:is(b) {}', 'a:where(b) {}', 'a:has(b) {}', 'a { margin-inline: 0 }',
+  'a { margin-block-start: 0 }', 'a { inset: 0 }', 'a { inset-inline-end: 0 }', '@layer base {}']) {
+  assert.equal(incompatibleCss(sheet), true, 'Expected incompatible CSS: ' + sheet);
+}
+for (const sheet of ['a { --c1-inset: 0 }', 'a { --margin-inline: 0 }',
+  '/* inset: 0 */ a { margin-left: 0 }', 'a { padding: 0 }']) {
+  assert.equal(incompatibleCss(sheet), false, 'Expected compatible CSS: ' + sheet);
+}
+const capture = process.env.C1_SCREENSHOTS === '1' && process.env.C1_NO_SCREENSHOTS !== '1';
+const shots = process.env.C1_SHOTS ? resolve(process.env.C1_SHOTS) :
+  await mkdtemp(join(tmpdir(), 'c1-catechism-'));
+const withinRepo = (base, path) => {
+  const rel = relative(base, path);
+  return rel === '' || (!isAbsolute(rel) && rel !== '..' && !rel.startsWith('..' + sep));
+};
+// Check both the spelling and the resolved path (including symlinks/junctions).
+if (withinRepo(root, shots)) throw new Error('C1_SHOTS must be outside the repository');
 await mkdir(shots, { recursive: true });
+if (withinRepo(await realpath(root), await realpath(shots))) throw new Error('C1_SHOTS must be outside the repository');
+console.log('Evidence:', shots, capture ? '(screenshots enabled)' : '(metrics only)');
 
 function palette(name) {
   const text = design.split(`private val Catholic1${name} = AppPalette(`)[1]?.split('\n    )')[0];
@@ -102,7 +124,8 @@ async function footerEvidence(page) {
   });
 }
 // CSS pixels, not screenshot pixels; document zoom in this harness is not Android textZoom.
-// Only measurable, loaded, single-image cells without text enter the gap sample.
+// Only measurable, loaded, single-image cells without text, rowSpan=1 and
+// starting within the first 400 CSS pixels enter the header gap sample.
 async function layoutEvidence(page, scale) {
   return page.evaluate(zoom => {
     const px = value => +((value / zoom).toFixed(2));
@@ -110,8 +133,12 @@ async function layoutEvidence(page, scale) {
       const r = el.getBoundingClientRect();
       return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility === 'visible';
     };
-    const cells = Array.from(document.querySelectorAll('td')).filter(td =>
+    const imageOnlyCells = Array.from(document.querySelectorAll('td')).filter(td =>
       !td.querySelector('table, td') && td.querySelector('img') && !td.innerText.trim() && visible(td));
+    const cells = imageOnlyCells.filter(td => {
+      const top = (td.getBoundingClientRect().top + window.scrollY) / zoom;
+      return td.rowSpan === 1 && top >= 0 && top < 400;
+    });
     const sampled = cells.flatMap(td => {
       const images = Array.from(td.querySelectorAll('img')).filter(visible);
       if (images.length !== 1 || !images[0].complete || !images[0].naturalWidth) return [];
@@ -146,6 +173,7 @@ async function layoutEvidence(page, scale) {
       looseCellText.set(td, (looseCellText.get(td) || 0) + n.textContent.trim().length);
     }
     return {
+      imageOnlyCells: imageOnlyCells.length, excludedOutsideHeaderOrRowspan: imageOnlyCells.length - cells.length,
       imageCells: cells.length, sampled: sampled.length, unsampled: cells.length - sampled.length,
       vertical: stats(vertical), horizontal: stats(horizontal), horizontalCells: stats(horizontalCells),
       overflow: px(Math.max(0, document.documentElement.scrollWidth - document.documentElement.clientWidth)),

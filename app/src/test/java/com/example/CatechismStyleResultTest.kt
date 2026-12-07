@@ -43,4 +43,19 @@ class CatechismStyleResultTest {
             assertEquals(listOf(CatechismStyleFailure.SCRIPT_ERROR), failures)
         }
     }
+
+    @Test fun pageCannotReportNativeTimeout() {
+        for (raw in listOf(
+            """{"ok":false,"reason":"TIMEOUT"}""",
+            "\"{\\\"ok\\\":false,\\\"reason\\\":\\\"TIMEOUT\\\"}\""
+        )) {
+            for (night in listOf(false, true)) {
+                var dark = !night
+                val failures = mutableListOf<CatechismStyleFailure>()
+                assertFalse(applyCatechismStyleResult(raw, night, { dark = it }, { failures.add(it) }))
+                assertEquals(night, dark)
+                assertEquals(listOf(CatechismStyleFailure.SCRIPT_ERROR), failures)
+            }
+        }
+    }
 }
