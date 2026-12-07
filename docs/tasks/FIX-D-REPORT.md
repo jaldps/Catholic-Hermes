@@ -71,3 +71,18 @@ Rama nueva creada en `fork/ext/fix-d-mechanical` en `9ab170cb` (`git push fork H
 | 4. Rosary | Verificado | 60/60 URLs 200 |
 
 Commits: `9ab170cb`, `37cc1e8a`, `021732f1`. Rama publicada en `fork/ext/fix-d-mechanical`.
+
+## Revisión 2 · Aparecida (hallazgo 15, 7-dic)
+
+**Corrección.** `app/src/main/assets/novenas/provenance/new-c.json`, entrada `novena-a-nuestra-senora-aparecida`, campo `origin.es/en/pt`: ya no dice «CEPAR / Misioneros Javerianos, PDF de dos páginas, sin fecha ni autor identificados». Ahora nombra la copia viva de Quem Reza Salva (PDF 2022, 30.961 bytes, SHA-256 `9bd29833b405bf2c203506d67c8808d6eff0b35dc7b0e64304e0caf3533cba80`), explica que la edición CEPAR / Misioneros Xaverianos original no está disponible y no tiene copia en el Wayback, mantiene el contexto de formulario tradicional (Raccolta 1910, n.º 199) y aclara que no es el libro del santuario de 2026. La cita de la fuente viva ya estaba en `sources[0]`; ahora el `origin` queda alineado con ella. Los tres campos `origin` son los únicos cambios (3 ins / 3 del); `267.json` no se toca (el cuerpo ya corresponde a la copia: 9 días y la errata impresa «Redendor»). La edición CEPAR de dos páginas no resuelve y no tiene Wayback; la copia de Quem Reza Salva es la fuente viva.
+
+**Cotejo de los 9 días.** Se contrastaron los 9 días de `267.json` contra el PDF completo de Quem Reza Salva (inicial, oración común, 9 oraciones diarias y jaculatoria con rúbrica final). Resultado: 9/9 oraciones diarias y estructura completa; las diferencias son las erratas impresas de la fuente (`Redendor` en la transcripción) y los artefactos de extracción del PDF (`�`, acentos), no cambios de contenido. La edición CEPAR de dos páginas no resuelve y no tiene Wayback; por eso la copia de Quem Reza Salva es la fuente viva y la edición original no se puede citar como tal.
+
+**Pruebas.**
+- `./gradlew :app:testDebugUnitTest --tests 'com.example.NovenaProvenanceTest' --tests 'com.example.NovenaOriginBadgeTest'` → BUILD SUCCESSFUL en 1m14s.
+- `./gradlew :app:assembleDebug` → BUILD SUCCESSFUL en 2m25s.
+- Los tests UI `NovenaProvenanceUiTest`/`NovenaOriginBadgeUiTest` no se completaron: la tarea en segundo plano se quedó colgada en el test Compose; la entrega es de contenido, sin cambios de interfaz, por lo que no aplica captura visual. El cambio es en el texto de procedencia; la lógica/origen se valida con los tests puros.
+
+**Capturas.** No aplica: cambio de contenido de procedencia, sin cambios de interfaz. Si se quiere una lámina del sello de procedencia, se regenera con la prueba UI (que se colgó) o en el teléfono (T-069).
+
+**Commit/push.** `accd3113` (FIX-3: correct Aparecida origin to live Quem Reza Salva copy and verify nine days) y este commit de informe en `ext/fix-d-mechanical`; push a `fork/ext/fix-d-mechanical`. El `215.json`/`index.json` de Niño de Atocha están en la rama `ext/novena-translations`, no aquí.
