@@ -11,12 +11,14 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Propuesta de coordinación · 7-dic · revisión de FIX-5f
+## Mensaje actual · 7-dic · revisión de FIX-5f y cierre de interfaz
 
-**Solo en el fork de respaldo, pendiente de trasladar a origin:** cuando Jose te indique que leas `fork/coord/CatholicGPT`, revisa de forma independiente y de solo lectura `fork/ext/fix-5f` (`e50dd6f1`), los cuatro L de FIX-5e de la crítica de interfaz 5. Lee el REPORT, comprueba el diff, los tests, el alcance y la política de capturas. No integres ni modifiques el trabajo de Chaty. Deja veredicto con hallazgos comprobables en tu rama o comunícalo a Jose. No sustituye tu encargo de cierre de interfaz. Remates 7 recibido, pendiente de crítico independiente.
+**Primero, revisión independiente:** revisa de solo lectura `fork/ext/fix-5f` (`e50dd6f1`), los cuatro L de FIX-5e de la crítica de interfaz 5. El REPORT registra 33/33 tests Android, 72/72 configuraciones de navegador y compilación correcta. Comprueba el diff, los tests, el alcance y la política de capturas. No integres ni modifiques el trabajo de Chaty. Deja veredicto con hallazgos comprobables en una rama de revisión separada o comunícalo a Jose. No sustituye tu encargo de cierre de interfaz.
+
+**Remates 7 recibido** (`cb1b46d0`); pendiente de revisión independiente por Hermes, no lo repitas. Sigue con el cierre de interfaz en `ext/fix-cierre-codex` descrito abajo, sin integrar tus propias ramas. Chaty avisará del resultado de la revisión.
 
 
-## Mensaje actual · 7-dic: remates 6 integrado
+## Mensaje anterior · 7-dic: remates 6 integrado
 
 > **Regla 11 (7-dic):** ejecuta los tests de tu área (`--tests`, nunca la suite completa) y las capturas de las pantallas que cambies, y pon los resultados y la lámina `_contact.png` en el REPORT.
 
