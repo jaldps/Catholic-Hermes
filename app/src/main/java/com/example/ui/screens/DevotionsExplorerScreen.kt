@@ -435,7 +435,8 @@ private fun DevotionPage(
             AppListGroup {
                 AppListRow(
                     title = firstFridaysTitle(language),
-                    subtitle = language.tr("Seguimiento personal", "Personal tracking", "Acompanhamento pessoal"),
+                    subtitle = language.tr("Seguimiento mensual", "Monthly tracking", "Acompanhamento mensal"),
+                    leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.PILGRIMAGE).first,
                     onClick = nav.openFirstFridays,
                     modifier = Modifier.testTag("devotion_first_fridays")
                 )

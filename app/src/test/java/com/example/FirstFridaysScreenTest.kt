@@ -93,6 +93,7 @@ class FirstFridaysScreenTest {
         reveal("first_month_start_${friday.name}")
         // The clickable capsule merges its Text child in the accessible tree.
         compose.onNodeWithTag("first_month_start_${friday.name}").assertTextContains("Empezar en enero")
+        node("first_month_state_${friday.name}").assertTextEquals("Todavía no has empezado.")
         node("first_month_progress_${friday.name}").assertContentDescriptionEquals("0 de 9 meses registrados")
         click("first_month_saturday_tab")
         reveal("first_month_start_${saturday.name}")
@@ -128,6 +129,7 @@ class FirstFridaysScreenTest {
     @Test fun brokenAndCompleteSeriesOfferOnlyAnotherSeries() {
         launch(seed(friday, YearMonth.of(2026, 10), 0), seed(saturday, YearMonth.of(2026, 8), 5))
         reveal("first_month_restart_${friday.name}")
+        node("first_month_state_${friday.name}").assertTextContains("puedes empezar otra serie", substring = true)
         node("first_month_mark_${friday.name}").assertDoesNotExist()
         click("first_month_restart_${friday.name}")
         waitFor("first_month_restart_dialog")

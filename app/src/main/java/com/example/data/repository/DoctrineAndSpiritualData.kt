@@ -85,7 +85,7 @@ object DoctrineAndSpiritualData {
                 "Guards marital fidelity, bodily modesty, and the virtue of chastity according to one's state of life.",
                 "Guarda a santidade do matrimônio e a pureza do coração e do corpo segundo o estado de vida."
             ),
-            sinsForbidden = LocalizedText("Adulterio, fornicación, pornografía, masturbación, relaciones fuera del matrimonio y vestimenta provocadora.", "Adultery, fornication, pornography, lustful actions, and impure relations outside sacramental marriage.", "Adultério, pornografia e fornicação."),
+            sinsForbidden = LocalizedText("Lujuria, masturbación, fornicación, pornografía, prostitución, violación, adulterio, poligamia e incesto.", "Lust, masturbation, fornication, pornography, prostitution, rape, adultery, polygamy, and incest.", "Luxúria, masturbação, fornicação, pornografia, prostituição, estupro, adultério, poligamia e incesto."),
             virtuesCommanded = LocalizedText("Castidad cristiana, pudor, fidelidad conyugal y autodominio.", "Chastity, modesty, self-mastery, and true spousal love.", "Castidade, modéstia e fidelidade.")
         ),
         CommandmentExploration(
