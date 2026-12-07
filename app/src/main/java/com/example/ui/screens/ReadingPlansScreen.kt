@@ -104,6 +104,7 @@ fun ReadingPlansRoute(
         progress = progress,
         todayEpochDay = date.toEpochDay(),
         bibleLabel = { raw -> repository.studyScriptureLabel(raw, language, edition) },
+        bibleContinues = { raw -> ReadingPlanLinks.bibleTarget(raw, edition)?.continuesInAnotherChapter == true },
         onStart = { id -> save { store.setPlanStart(id, date.toEpochDay()) } },
         onToggleDone = { id, day, done -> save { store.setPlanDayDone(id, day, done) } },
         onRebase = { id, total -> save { store.rebasePlan(id, date.toEpochDay(), total) } },
@@ -133,7 +134,8 @@ fun ReadingPlansScreen(
     onExitContext: (() -> Unit)? = null,
     /** Where the cross-references of a day's Bible readings come from; without it the readings offer none. */
     repository: CatholicDataRepository? = null,
-    onOpenCrossReference: (VerseRef) -> Unit = {}
+    onOpenCrossReference: (VerseRef) -> Unit = {},
+    bibleContinues: (String) -> Boolean = { raw -> ReadingPlanLinks.bibleTarget(raw, null)?.continuesInAnotherChapter == true }
 ) {
     AppEdgeToEdge()
     fun tr(es: String, en: String, pt: String) = when (language) { AppLanguage.ES -> es; AppLanguage.EN -> en; AppLanguage.PT -> pt }
@@ -275,7 +277,8 @@ fun ReadingPlansScreen(
                 onRebase = { onRebase(selected.id, selected.totalDays) },
                 onRestart = { onRestart(selected.id) },
                 onOpenBibleReading = onOpenBibleReading, onOpenCatechism = onOpenCatechism,
-                repository = repository, onOpenCrossReference = onOpenCrossReference
+                repository = repository, onOpenCrossReference = onOpenCrossReference,
+                bibleContinues = bibleContinues
             )
         }
     }
@@ -297,7 +300,8 @@ private fun PlanDetail(
     onOpenBibleReading: (String) -> Unit,
     onOpenCatechism: (Int) -> Unit,
     repository: CatholicDataRepository?,
-    onOpenCrossReference: (VerseRef) -> Unit
+    onOpenCrossReference: (VerseRef) -> Unit,
+    bibleContinues: (String) -> Boolean
 ) {
     fun tr(es: String, en: String, pt: String) = when (language) { AppLanguage.ES -> es; AppLanguage.EN -> en; AppLanguage.PT -> pt }
     val design = LocalAppDesign.current
@@ -386,7 +390,10 @@ private fun PlanDetail(
                             leadingIcon = if (isDone) doneIcon else AppIcons.pair(AppIconSlot.CATECHISM).first,
                             onClick = { onOpenCatechism(paragraphs.first) }, modifier = Modifier.testTag("plan_reading_0"))
                     } else day.readings.forEachIndexed { index, raw ->
-                        AppListRow(bibleLabel(raw), subtitle = readMark,
+                        val continuation = if (bibleContinues(raw)) tr(
+                            "Continúa en el capítulo siguiente", "Continues in the next chapter", "Continua no próximo capítulo"
+                        ) else null
+                        AppListRow(bibleLabel(raw), subtitle = listOfNotNull(readMark, continuation).joinToString(" · ").ifBlank { null },
                             leadingIcon = if (isDone) doneIcon else AppIcons.pair(AppIconSlot.BIBLE).first,
                             onClick = { onOpenBibleReading(raw) }, modifier = Modifier.testTag("plan_reading_$index"))
                     }

@@ -66,7 +66,12 @@ class ReadingPlansCatalog(private val open: (String) -> InputStream) {
 }
 
 /** Where a plan reading opens in the Bible reader, in the numbering of the edition being read. */
-data class PlanBibleTarget(val bookId: String, val chapter: Int, val verse: Int?)
+data class PlanBibleTarget(
+    val bookId: String, val chapter: Int, val verse: Int?,
+    val endChapter: Int = chapter
+) {
+    val continuesInAnotherChapter: Boolean get() = endChapter > chapter
+}
 
 object ReadingPlanLinks {
     private val numberingOnly = ScriptureResolver({ _, _ -> null }) { _, _, _ -> emptyList() }
@@ -75,7 +80,8 @@ object ReadingPlanLinks {
     fun bibleTarget(raw: String, editionId: String?): PlanBibleTarget? {
         val reference = ScriptureReference.parse(raw) ?: return null
         val converted = numberingOnly.convert(reference, PsalmNumberingMap.numberingOf(editionId))
-        return PlanBibleTarget(converted.bookId, converted.chapter, converted.verseStart)
+        return PlanBibleTarget(converted.bookId, converted.chapter, converted.verseStart,
+            converted.ranges.maxOf { it.endChapter })
     }
 
     /** A localised Catechism reference. Single paragraphs omit the range. */
