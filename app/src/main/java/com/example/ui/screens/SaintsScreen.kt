@@ -746,7 +746,14 @@ private fun SaintsList(
     // month's group gives the lazy list a stable item at today's celebration.
     val initialIndex = if (anchor != null) 3 + (if (world.isNotEmpty()) 1 else 0) +
         (if (visible.general.any { it.day < anchor }) 1 else 0) else 0
-    val listState = rememberLazyListState(initialFirstVisibleItemIndex = initialIndex)
+    // The global back control floats above the edge-to-edge list. Leave the
+    // anchored celebration below it, retaining access to the preceding dates.
+    val backClearance = com.example.ui.design.appSafeInsets().top + 64.dp
+    val clearancePx = with(androidx.compose.ui.platform.LocalDensity.current) { backClearance.roundToPx() }
+    val listState = rememberLazyListState(
+        initialFirstVisibleItemIndex = initialIndex,
+        initialFirstVisibleItemScrollOffset = if (anchor != null) -clearancePx else 0
+    )
 
     LazyColumn(
         // The header reaches the top edge; scroll-to and keyboard focus stop

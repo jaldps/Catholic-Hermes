@@ -321,6 +321,19 @@ class FullAppScreenshotTest {
                         }
                     }
                 }
+                if (destination == AppDestination.SAINTS && !landscape) {
+                    val celebrations = com.example.ui.screens.saintCelebrations()
+                    val anchor = com.example.ui.screens.saintsDayAnchor(celebrations, shotDate)
+                    val entry = celebrations.firstOrNull { it.month == shotDate.monthValue && it.day == anchor }
+                    if (entry != null) {
+                        val row = compose.onNodeWithTag("saint_row_${entry.key}", useUnmergedTree = true)
+                        row.assertIsDisplayed()
+                        val back = compose.onNodeWithTag("nav_back", useUnmergedTree = true)
+                        check(row.getUnclippedBoundsInRoot().top >= back.getUnclippedBoundsInRoot().bottom + 8.dp) {
+                            "Today's saint is obscured by the floating back control"
+                        }
+                    }
+                }
                 val bitmap = capture()
                 val name = destination.name.lowercase()
                 val suffix = (if (language == AppLanguage.EN) "" else "_${language.code}") +
