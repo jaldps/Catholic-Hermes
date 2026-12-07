@@ -1156,7 +1156,7 @@ fun MainApp(
                                 ),
                                 MoreEntry(
                                     title = when (currentLanguage) { AppLanguage.ES -> "Tu perfil"; AppLanguage.EN -> "Your profile"; AppLanguage.PT -> "Seu perfil" },
-                                    subtitle = when (currentLanguage) { AppLanguage.ES -> "Cómo vienes y tu tiempo para hoy"; AppLanguage.EN -> "Where you are in your faith and the time you have today"; AppLanguage.PT -> "Seu momento de fé e seu tempo para hoje" },
+                                    subtitle = when (currentLanguage) { AppLanguage.ES -> "Tu camino de fe y tu tiempo para hoy"; AppLanguage.EN -> "Your faith journey and time today"; AppLanguage.PT -> "Seu caminho de fé e seu tempo para hoje" },
                                     value = if (journey.welcomed) com.example.ui.screens.journeyProfileShort(currentLanguage, journey.profile) else null,
                                     iconSlot = AppIconSlot.MORE, tag = "settings_welcome_profile",
                                     onOpen = { showJourneyChoice = true }, icon = Icons.Outlined.Tune

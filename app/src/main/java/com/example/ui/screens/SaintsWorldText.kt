@@ -3,7 +3,6 @@ package com.example.ui.screens
 import com.example.data.models.AppLanguage
 import com.example.data.models.WorldCanonization
 import com.example.data.models.WorldRegion
-import com.example.data.models.WorldSaint
 
 /** Region chips in their display order; «Otras» only appears when a file uses an unknown region. */
 internal val worldRegionOrder = listOf(
@@ -41,11 +40,6 @@ internal fun popeName(pope: String, language: AppLanguage): String =
 /** «Canonización: papa León XIV, 2025» — the same wording for one saint or a group of martyrs. */
 internal fun canonizationLine(c: WorldCanonization, language: AppLanguage): String =
     pick(language, "Canonización: papa ", "Canonization: Pope ", "Canonização: papa ") + popeName(c.pope, language) + ", " + c.year
-
-/** «Venezuela · 26 de octubre», the subtitle of a world saint in lists and search. */
-internal fun worldSaintSubtitle(saint: WorldSaint, language: AppLanguage): String =
-    listOf(saint.country.get(language).trim(), saintDateLabel(saint.month, saint.day, language))
-        .filter { it.isNotEmpty() }.joinToString(" · ")
 
 private fun pick(language: AppLanguage, es: String, en: String, pt: String) = when (language) {
     AppLanguage.ES -> es

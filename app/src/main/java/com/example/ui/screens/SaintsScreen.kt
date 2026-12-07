@@ -77,6 +77,9 @@ import com.example.ui.design.AppWindowClass
 import com.example.ui.design.appIsTwoPane
 import com.example.ui.design.appIsLandscapePhone
 import com.example.ui.design.appWindowClass
+import com.example.data.liturgy.saintDateLabel
+import com.example.data.liturgy.saintMonthName
+import com.example.data.liturgy.worldSaintSubtitle
 import com.example.ui.design.AppChip
 import com.example.ui.design.AppDivider
 import com.example.ui.design.AppEmptyState
@@ -92,21 +95,6 @@ import com.example.ui.design.AppSectionHeader
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 import java.text.Normalizer
-
-private val monthsEs = listOf("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
-private val monthsEn = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
-private val monthsPt = listOf("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro")
-
-internal fun saintMonthName(month: Int, language: AppLanguage): String {
-    val name = when (language) { AppLanguage.ES -> monthsEs; AppLanguage.EN -> monthsEn; AppLanguage.PT -> monthsPt }[month - 1]
-    return name.replaceFirstChar { it.uppercase() }
-}
-
-internal fun saintDateLabel(month: Int, day: Int, language: AppLanguage): String = when (language) {
-    AppLanguage.ES -> "$day\u00A0de\u00A0${monthsEs[month - 1]}"
-    AppLanguage.EN -> "${monthsEn[month - 1]}\u00A0$day"
-    AppLanguage.PT -> "$day\u00A0de\u00A0${monthsPt[month - 1]}"
-}
 
 private fun fold(s: String): String =
     Normalizer.normalize(s, Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").lowercase()

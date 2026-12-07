@@ -5,6 +5,8 @@ import com.example.data.liturgy.GeneralRomanSanctoral
 import com.example.data.liturgy.PsalmNumberingMap
 import com.example.data.liturgy.ScriptureReference
 import com.example.data.liturgy.ScriptureResolver
+import com.example.data.liturgy.saintDateLabel
+import com.example.data.liturgy.worldSaintSubtitle
 import com.example.data.models.AppLanguage
 import com.example.data.repository.BibleData
 import com.example.data.repository.CatechismLabels
@@ -14,10 +16,6 @@ import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.ReadingPlanLinks
 import com.example.data.repository.ReadingPlansCatalog
 import com.example.data.repository.SaintsCatalog
-import com.example.ui.screens.worldSaintSubtitle
-import java.time.Month
-import java.time.format.TextStyle
-import java.util.Locale
 
 /**
  * Builds the [SearchIndex] from the catalogs the app already holds. It reads metadata and text that is
@@ -55,12 +53,10 @@ object SearchSources {
 
         // Saints of the General Roman Calendar that have an editorial profile.
         val profiles = SaintsCatalog.default.byKey
-        val locale = Locale.forLanguageTag(language.code)
         for (c in GeneralRomanSanctoral.fixed.filter { !it.isLordFeast }.sortedWith(compareBy({ it.month }, { it.day }, { it.rank.ordinal }))) {
             // Only celebrations with a profile have a page to open.
             val profile = profiles[c.key] ?: continue
-            val month = Month.of(c.month).getDisplayName(TextStyle.FULL, locale)
-            val date = if (language == AppLanguage.EN) "$month ${c.day}" else "${c.day} de $month"
+            val date = saintDateLabel(c.month, c.day, language)
             add(SearchType.SAINT, c.key, c.title.get(language), "$date · ${c.rank.displayName.get(language)}",
                 join(profile.bio.get(language), profile.patronages.get(language).joinToString(", ")),
                 SearchTarget.Saint(c.key))
