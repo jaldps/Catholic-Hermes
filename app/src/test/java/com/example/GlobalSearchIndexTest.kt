@@ -60,6 +60,12 @@ class GlobalSearchIndexTest {
         find("confesion", SearchType.SECTION, "confession")
     }
 
+    @Test fun generalCalendarSaintsKeepTheirDatesTogetherInSearch() {
+        val index = build()
+        val agnes = index.search("Inés").group(SearchType.SAINT)!!.results.first { it.id == "agnes_of_rome_virgin" }
+        assertTrue(agnes.subtitle.orEmpty().startsWith("21\u00A0de\u00A0enero · "))
+    }
+
     @Test fun saintsOfTheWorldAreSaintsWithTheirCountry() {
         val saints = build().search("Calungsod").group(SearchType.SAINT)
         val pedro = saints?.results?.firstOrNull { it.id == "w_pedro_calungsod" }

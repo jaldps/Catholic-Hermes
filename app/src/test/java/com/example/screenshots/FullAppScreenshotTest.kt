@@ -171,6 +171,9 @@ class FullAppScreenshotTest {
         val repository = (if (shotDate == null) CatholicDataRepository(context)
             else CatholicDataRepository(context, dateProvider = { com.example.data.liturgy.CalendarDate(shotDate.year, shotDate.monthValue, shotDate.dayOfMonth) }))
             .apply { setLanguage(language) }
+        val liturgicalColorHex = runCatching {
+            repository.getLiturgicalDay(repository.currentDate.value, includeText = false).liturgicalColorHex
+        }.getOrNull()
         val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java)
             .allowMainThreadQueries()
             .build()
@@ -215,7 +218,8 @@ class FullAppScreenshotTest {
                         fontFamilyChoice = prefs.fontFamilyChoice,
                         fontScale = prefs.fontSizeScale,
                         reduceTransparency = prefs.reduceTransparency,
-                        dockIconTint = dockTint
+                        dockIconTint = dockTint,
+                        liturgicalColorHex = liturgicalColorHex
                     ) {
                         // Holds looping ornament still so Compose can become idle.
                         CompositionLocalProvider(LocalInspectionMode provides true) {
@@ -319,7 +323,8 @@ class FullAppScreenshotTest {
                         compose.activity.window, compose.activity.window.decorView).isAppearanceLightStatusBars
                     println("WROTE ${scrollFile.absolutePath}; light status glyphs = $lightGlyphs")
                 }
-                if (fixReview || System.getProperty("shots.details") == "true") {
+                val detailsMode = System.getProperty("shots.details")
+                if (fixReview || detailsMode == "true" || detailsMode == "remates") {
                     fun detail(name: String, includeDialog: Boolean = false, navigate: () -> Unit) {
                         navigate()
                         compose.waitForIdle()
@@ -338,6 +343,32 @@ class FullAppScreenshotTest {
                         detailFile.outputStream().use { image.compress(Bitmap.CompressFormat.PNG, 100, it) }
                         image.recycle()
                         println("WROTE ${detailFile.absolutePath}")
+                    }
+                    if (detailsMode == "remates") {
+                        when (destination) {
+                            AppDestination.MORE -> detail("profile") {
+                                val tag = "settings_welcome_profile"
+                                val list = compose.onNodeWithTag("more_screen")
+                                list.performScrollToNode(hasTestTag(tag))
+                                compose.onNodeWithTag(tag).performScrollTo()
+                                if (prefs.fontSizeScale > 1f) {
+                                    list.performSemanticsAction(SemanticsActions.ScrollBy) { scroll ->
+                                        scroll(0f, with(compose.density) { 120.dp.toPx() })
+                                    }
+                                }
+                                compose.onNodeWithTag(tag).assertIsDisplayed()
+                            }
+                            AppDestination.SEARCH -> detail("world_result") {
+                                val tag = "search_result_saint_w_pedro_calungsod"
+                                compose.onNodeWithTag("search_field").performTextInput("Calungsod")
+                                compose.waitUntil(30_000) {
+                                    compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+                                }
+                                compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
+                            }
+                            else -> Unit
+                        }
+                        continue
                     }
                     if (fixReview) {
                         when (destination) {

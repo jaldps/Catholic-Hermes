@@ -4,7 +4,7 @@ import com.example.data.models.AppLanguage
 import com.example.data.models.WorldRegion
 import com.example.data.repository.SaintsCatalog
 import com.example.ui.screens.canonizationLine
-import com.example.ui.screens.worldSaintSubtitle
+import com.example.data.liturgy.worldSaintSubtitle
 import org.junit.Assert.*
 import org.junit.Test
 import java.io.File
