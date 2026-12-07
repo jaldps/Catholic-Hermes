@@ -18,6 +18,7 @@ Jose te pasa la batuta de coordinador mientras se recupera la cuota de Claude. L
 Tu trabajo propio sigue en pie, pero **no lo integras tú**: déjalo en tu rama y pide revisión.
 1. `ext/fix-5f`: los cuatro L de FIX-5e (abajo).
 2. `ext/fix-cierre-chaty`: los 5 puntos de «Abiertos · doctrina (Chaty)» en [AUDIT-CIERRE-20261207.md](../review/AUDIT-CIERRE-20261207.md).
+3. Por encargo directo de Jose, `ext/fix-cierre-interfaz-chaty`: puntos 1–15 de interfaz de la misma auditoría, en sustitución de Codex. Checkpoint `1ba8df05`: implementación completa, pruebas dirigidas correctas por rondas y 102 paneles; quedan las capturas de estados internos descritas en el [REPORT](https://github.com/joselanzd-hash/Catholic-Hermes/blob/1ba8df05407964b68b99e112b98f9069cb2d4918/docs/tasks/FIX-CIERRE-INTERFAZ-CHATY-REPORT.md). Completa evidencia sin repetir el arnés experimental fallido; conserva widgets translúcidos/transparentes. Pide revisión independiente de la entrega final, no la integres tú.
 
 ## Mensaje anterior · 7-dic: primeros viernes integrado en la 2.6.1
 
