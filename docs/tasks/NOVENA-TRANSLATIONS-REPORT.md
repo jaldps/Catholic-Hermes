@@ -1,0 +1,86 @@
+# Niño de Atocha — traducción EN/PT y correcciones de contenido
+
+## 1. Entrega por partes (rama `ext/novena-translations`, desde `origin/CatholicGPT`)
+
+| Parte | Commit | Contenido | Push |
+|---|---|---|---|
+| 1 | `6ede4099` | `215.json` días 1–3 EN/PT + `index.json` (título, patrón y descripción) | `fork/ext/novena-translations` |
+| 2 | `84d5e263` | `215.json` días 4–6 EN/PT | `fork/ext/novena-translations` |
+| 3 | `7f56e0b0` | `215.json` días 7–9 EN/PT (traducción completa de los 9 días) | `fork/ext/novena-translations` |
+
+El `215.json` final completo es el commit `7f56e0b0` (SHA-256 `713a2854cfc4111e3b2c18ed1e9f2f57cdade3e77c173ab7dcc41b1d67b7f9e7`, 550.220 bytes). El `index.json` final aporta los 7 campos cambiados de la entrada `novena-al-santo-nino-de-atocha` (`title.en/pt`, `patron.en/pt`, `description.es/en/pt`); el resto de las 262 entradas no cambia.
+
+**Nota de traducción para `provenance/p4.json`** (el coordinador la añade):
+
+> EN y PT: traducción propia y fiel del texto español de la edición cotejada.
+
+## 2. Lo que se tradujo y cómo
+
+- `215.json` es el cuerpo de la novena: 9 días, 91 párrafos por día. Los 9 días comparten el mismo texto común (ver punto 5), por eso EN y PT son idénticos entre días: la traducción es fiel al ES y no se ha inventado contenido.
+- `meditation`, `prayer` e `intentionGuidance`: `intentionGuidance` está vacío en los 9 días en ES, así que no había nada que traducir.
+- `theme.es` = «Día N», `theme.en` = «Day N», `theme.pt` = «Dia N» (corregido; antes decía «Day N» en PT).
+- Oraciones comunes: el texto de la señal de la cruz y las demás oraciones se mantuvieron fieles; en EN/PT se respetó la formulación oficial de la app donde aplica (el ES original usa «y del Hijo, y del Espíritu» y no se tocó el ES).
+- Las 18 apariciones de cada frase corregida (9 días × `meditation`/`prayer`) se verificaron: `Implore Him` 18, `Suiplica-Lhe` 18, `Thou sawest` 18, `cristãos` 18; las antiguas 0.
+
+## 3. Erratas reales del ES (anotadas, no corregidas en ES)
+
+El ES es el texto de origen y se dejó intacto. Todos los días 1–9 comparten el mismo texto común, así que la ubicación es «días 1–9 (texto común)».
+
+- «conñado» por «confiado» — «…llego conñado en que Tú eres el insondable piélago de bondade…» (Acto de contrición).
+- «por tod los méritos» por «por todos los méritos».
+- «Celebtre» por «Celebremos» (sección ALABANZAS).
+- «Avemarias» sin tilde por «Avemarías».
+- «necesdades» por «necessidades» (si aparece en el cuerpo; el punto 17 dice «necesidades»).
+- «mas» por «más» y «dia» por «día» si aparecen en el cuerpo.
+- Falsos positivos descartados: «Adórente los Ángeles» (correcto), «Extremaunción» (no es errata del cuerpo), «miestra» (forma poética/archiческая, correcta). «limpiar»→«limpiar» no es cambio. Las erratas del índice viejo («sera», «fé») no se trasladan: la descripción de `index.json` se reescribió.
+
+## 4. Correcciones de la revisión (nuevo texto EN/PT)
+
+| Revisión | Nuevo texto (verificado) |
+|---|---|
+| grillos → grilletes | EN «shackles» 2, PT «grilhões» 2; «dogs»/«cães» 0 |
+| PRAYER TO HER → HIS | EN «PRAYER TO HIS» 1; «PRAYER TO HER» 0 |
+| Alcanza de tu Hijo → Obtain from | EN «Obtain from» 2 |
+| Suplícale → Implore Him | EN «Implore Him» 18; PT «Suiplica-Lhe» 18; «I beg Her»/«Rogo-a» 0 |
+| Sagrario → Tabernacle | EN «Tabernacle» 1 |
+| apolillada → moth-eaten | EN «moth-eaten» 1 |
+| A Jesús, Pastor divino → ... | EN «Divine Shepherd» 1; «A divine Jesus» 0 |
+| ALABANZAS → PRAISES | EN «PRAISES» 2; «ALABANZAS» 0 |
+| Jaculatoria sin traducir | EN «Ejaculatory» 1; «Jaculatoria» 0 |
+| Trono delicadísimo… | EN «Throne» 1 |
+| con lo que sabes necesito → since | EN «since» 1 |
+| como que Tú eres el Autor de miestra vida → since…our life | EN «our life» 1 |
+| Enodado Menino → amado Menino | PT «amado Menino»; «Enodado Menino» 0 |
+| Obtendoremos → Obteremos | PT «Obteremos o socorro» 1; «Obtendoremos» 0 |
+| Touhapoderoso / consolas / auxília | PT 0 |
+| tuviste / falabas / Jardín / cediendo / juicio / cristianos | PT «tiveste» 2, «Jardim» 1, «cedendo» 2, «juízo» 1, «cristãos» 18; «tuviste»/«Jardín»/«juicio»/«cristianos»/«falabas» 0 |
+| Santísima → Santíssima | PT «Santíssima» 7; «Santísima» 0 |
+| Sugere-lhe → Suplica-lhe | PT «Suplica» 2; «Sugere-lhe» 0 |
+| rendição → resignação | PT «resignação» 1; «rendição» 0 |
+| AS NOVENAS AVE-MARIAS → NOVE | PT «NOVE AVE» 1; «AS NOVENAS AVE» 0 |
+| Com pena, Senhora → Compadece-te | PT «Compadece-te» 2; «Com pena» 0 |
+| lançado → pregado | PT «lançado» 0; el sentido se mantiene (la antigua palabra desaparece) |
+| Às ignorantes… / para te louvando / aquela leite | PT 0 |
+| Thou hadst seeing → Thou sawest | EN «Thou sawest» 18; «Thou hadst seeing» 0 |
+
+Las dos frases de contexto que cambiaron de persona/género son las que la revisión señalaba: «Suplícale» (par. 9) pasa a «Implore Him» / «Suiplica-Lhe», y «Rogo-a»/«I beg Her» desaparecen. En el par. 17 el ES dice «tuviste viéndole clavado»; el EN pasa a «Thou sawest Him nailed» y el PT mantiene «vendo-o clavado».
+
+## 5. Aviso importante: los 9 días son idénticos en ES
+
+El `215.json` original contiene el mismo texto común de 9.808 caracteres en los 9 días (`meditation.es` y `prayer.es` idénticos, 91 párrafos), y `intentionGuidance`/`scripture` están vacíos en todos. La traducción es fiel a ese ES, por eso EN/PT también son idénticos entre días (9.933 / 9.547 caracteres). Si el coordinador espera 9 meditaciones o intenciones distintas, hay que corregir el ES con una fuente; no se ha inventado contenido. La descripción del índice dice «Nueve días», pero el cuerpo aporta el mismo texto repetido.
+
+## 6. Pruebas y commit
+
+- `./gradlew :app:testDebugUnitTest --tests 'com.example.NovenaAssetIntegrityTest' --tests 'com.example.NovenaProvenanceTest' --tests 'com.example.NovenaIndexJourneyTest' --tests 'com.example.NovenaCatalogLoadingTest'` → 7 tests, 6 pasan y **1 falla por el hash del cuerpo**, que es del coordinador:
+  - `NovenaAssetIntegrityTest > everyPrayerBodyStillMatchesThePreservedCorpus FAILED`: `215.json` expected `6a71689a6e7889ab6211052dd80b1d794922e43473f588eb35de6c9024f8b2eb` but was `713a2854cfc4111e3b2c18ed1e9f2f57cdade3e77c173ab7dcc41b1d67b7f9e7`.
+  - El coordinador actualiza `app/src/test/resources/novena-body-hashes.json` a `713a2854...`.
+- `./gradlew :app:assembleDebug` → BUILD SUCCESSFUL (18 s).
+- `NovenaProvenanceTest`, `NovenaIndexJourneyTest` y `NovenaCatalogLoadingTest` pasan.
+- No hay capturas: el cambio es de contenido, no de interfaz. Las capturas de pantalla del teléfono son T-069 (Catholic1 2.6.0), pendientes de tener el dispositivo.
+
+## 7. Actualizaciones del coordinador
+
+1. `novena-body-hashes.json`: `215.json` → `713a2854cfc4111e3b2c18ed1e9f2f57cdade3e77c173ab7dcc41b1d67b7f9e7`.
+2. `provenance/p4.json`: añadir la nota «EN y PT: traducción propia y fiel del texto español de la edición cotejada».
+3. `index.json`: la entrada de Atocha ya está actualizada en esta rama (`6ede4099`); la entrada `222` (Aguinaldos) no se tocó porque el encargo la asigna a Codex en `ext/fix-a-content`, no a esta rama.
+4. El `215.json` final es el commit `7f56e0b0`; si se quiere rehacer por partes en el remoto, los commits `6ede4099`/`84d5e263`/`7f56e0b0` ya están en `fork/ext/novena-translations`.
