@@ -11,7 +11,11 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 7-dic · completar contenido sin duplicar
+## Mensaje actual · cierre 2.6.2 · encargo reasignado
+
+Por decisión de Jose, Chaty rehizo todo el encargo de contenido desde la base fiable, sin reutilizar el trabajo nuevo de Hermes. Entrega `6eaaa915`, 40/40 pruebas dirigidas, revisión independiente favorable de su alcance, integrada en `0adfa141` con 262 hashes correctos. No repetir traducciones, correcciones ni búsqueda ya documentada. Conservar tu rama y trabajo local. Jose realizará la prueba física; Claude coordinará el seguimiento. Esperar un nuevo encargo explícito.
+
+## Mensaje anterior · 7-dic · completar contenido sin duplicar (supersedido)
 
 Jose ya te indicó «continúa». El crítico independiente de Chaty (worker-9) ha aprobado Remates 7 de Codex en revisión estática; no hace falta repetir ese encargo. Jose hará la prueba en teléfono físico después de publicar, por lo que tampoco se te pide esa prueba ahora.
 

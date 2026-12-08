@@ -1,5 +1,13 @@
 # Coordinación temporal: Chaty toma la batuta
 
+## Traspaso vigente a Claude · cierre 2.6.2
+
+Jose comunica que realizó la revisión y vio todo bien, autoriza publicar 2.6.2 (83) y deja al coordinador Claude la revisión crítica y validación dirigida del árbol integrado como seguimiento posterior. Esta autorización sustituye las instrucciones de integración anteriores para esta entrega. No se afirma una ejecución integrada de tests ni una aprobación independiente del candidato completo.
+
+El candidato `0adfa141` integra FIX-5f `e50dd6f1`, doctrina `5737945b`, Remates 7 `cb1b46d0`, interfaz `e0d37762` y contenido `6eaaa915`. Interfaz: 13/13 (Misa 7, planes 5, contraste 1), sesión 36042; contenido: 40/40 antes de integrar. Los 262 hashes SHA-256 de cuerpos de novena coinciden en el árbol integrado. Dos conflictos resueltos conservando Terço, horario configurable y defaultHour=15.
+
+Claude: revisar los once caminos compartidos y la resolución de conflictos, reforzar evidencia de salto limitado por fin de lista, desplazamiento manual, cambio de fuente y cabecera real de Misa, y estados internos de planes, primeros viernes y horarios parroquiales. Ejecutar pruebas dirigidas del conjunto integrado bajo el mutex compartido, nunca la suite completa. Documentar cualquier defecto y corregirlo en una entrega posterior; verificar el resultado del workflow, APK firmado, versión, hash y bytes antes de declarar publicada la release. Jose se reserva la prueba física; no hay evidencia física documentada aquí. La edición exacta de Atocha y sus oraciones propias siguen sin verificarse; no inventarlas. Los validadores Python no se ejecutaron por falta de Python en el host.
+
 Desde el 7-dic-2026, Chaty coordina mientras se recupera la cuota del coordinador anterior (Claude). Jose lo decidió así. Este documento es el traspaso: qué se hace, cómo y qué queda.
 
 ## 1 · Lo primero
