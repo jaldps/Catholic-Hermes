@@ -17,7 +17,7 @@ class ReligiousOrdersDataTest {
         assertTrue("orders >= 35", orders.size >= 35)
         assertTrue(
             "all named male orders present",
-            listOf("ofm", "sj", "op", "osb", "oc", "osa", "ocso", "sdb", "cssr",
+            listOf("ofm", "sj", "op", "osb", "o.carm.", "osa", "ocso", "sdb", "cssr",
                 "ofmcap", "ocist", "ocart", "cp", "mi", "fms", "omi", "svd", "cmf", "cssp", "ssp")
                 .all { abbr -> orders.any { it.abbreviation.equals(abbr, ignoreCase = true) } }
         )

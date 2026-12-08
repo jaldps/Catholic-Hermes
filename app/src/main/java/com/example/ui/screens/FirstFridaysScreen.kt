@@ -48,6 +48,17 @@ private fun AppLanguage.firstMonthText(es: String, en: String, pt: String) = whe
     AppLanguage.PT -> pt
 }
 
+internal fun firstMonthCaution(practice: FirstMonthPractice, language: AppLanguage): String =
+    if (practice == FirstMonthPractice.FIRST_FRIDAYS) language.firstMonthText(
+        "El Directorio 171 advierte contra la vana credulidad: esta práctica no sustituye la fe vivida según el Evangelio ni la participación en la Misa dominical, que tiene primacía. El n. 174 recuerda que no debe darse un valor excesivo al signo temporal.",
+        "Directory 171 warns against vain credulity: this practice does not replace faith lived according to the Gospel or participation in Sunday Mass, which takes precedence. No. 174 reminds us not to overvalue the temporal sign.",
+        "O Diretório 171 alerta contra a vã credulidade: esta prática não substitui a fé vivida segundo o Evangelho nem a participação na Missa dominical, que tem primazia. O n. 174 recorda que não se deve dar valor excessivo ao sinal temporal."
+    ) else language.firstMonthText(
+        "El Directorio 174 advierte contra dar un valor excesivo al signo temporal. La Comunión se vive en el contexto de la celebración eucarística; esta devoción es una ocasión para vivir el misterio pascual con María.",
+        "Directory 174 warns against overvaluing the temporal sign. Communion belongs within the context of the Eucharistic celebration; this devotion is an opportunity to live the Paschal Mystery with Mary.",
+        "O Diretório 174 adverte contra dar valor excessivo ao sinal temporal. A Comunhão é vivida no contexto da celebração eucarística; esta devoção é uma ocasião para viver o mistério pascal com Maria."
+    )
+
 internal data class FirstMonthContent(
     val title: String, val definition: String, val conditions: List<String>,
     val promise: String, val sources: List<Pair<String, String>>,
@@ -76,10 +87,10 @@ internal fun firstMonthContent(practice: FirstMonthPractice, lang: AppLanguage):
                 "Directory 171 recalls the Great Promise communicated to Saint Margaret Mary Alacoque. Letter LXXXVII to Mother de Saumaise (May 1688, editorial dating) speaks of the grace of final repentance and Christ's help at death. It is private revelation, not an automatic guarantee of salvation.",
                 "O Diretório 171 recorda a Grande Promessa comunicada a santa Margarida Maria Alacoque. A carta LXXXVII à madre de Saumaise (maio de 1688, datação editorial) fala da graça do arrependimento final e do auxílio de Cristo na morte. É revelação privada, não uma garantia automática de salvação."),
             listOf(
-                t("Directorio sobre la piedad popular, 171", "Directory on Popular Piety, 171", "Diretório sobre a Piedade Popular, 171 (em inglês)") to directory,
+                t("Directorio sobre la piedad popular, 171 y 174", "Directory on Popular Piety, 171 and 174", "Diretório sobre a Piedade Popular, 171 e 174 (em inglês)") to directory,
                 t("Carta LXXXVII · Gauthey, 1915, t. II, pp. 397–398 (FR)", "Letter LXXXVII · Gauthey, 1915, vol. II, pp. 397–398 (FR)", "Carta LXXXVII · Gauthey, 1915, t. II, pp. 397–398 (FR)") to "https://archive.org/details/vieetoeuvre02alac",
-                "Miserentissimus Redemptor (EN)" to "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19280508_miserentissimus-redemptor.html",
-                "Haurietis Aquas (EN)" to "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_15051956_haurietis-aquas.html",
+                t("Miserentissimus Redemptor (EN)", "Miserentissimus Redemptor", "Miserentissimus Redemptor (EN)") to "https://www.vatican.va/content/pius-xi/en/encyclicals/documents/hf_p-xi_enc_19280508_miserentissimus-redemptor.html",
+                t("Haurietis Aquas (EN)", "Haurietis Aquas", "Haurietis Aquas (EN)") to "https://www.vatican.va/content/pius-xii/en/encyclicals/documents/hf_p-xii_enc_15051956_haurietis-aquas.html",
                 t("CEC 1385 · Preparación para comulgar", "CCC 1385 · Preparation for Communion", "CIC 1385 · Preparação para comungar") to
                     t("https://www.vatican.va/archive/catechism_sp/p2s2c1a3_sp.html", "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_one/article_3/vi_the_paschal_banquet.index.html", "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1210-1419_po.html"),
                 privateRevelation
@@ -237,11 +248,11 @@ internal fun FirstFridaysScreen(
                                     })
                                 val waitingForFirst = status == FirstMonthSeriesStatus.ACTIVE && count == 0 && pending != null && pending > today
                                 val stateText = when (status) {
-                                    FirstMonthSeriesStatus.NOT_STARTED -> t("Todavía no has iniciado el seguimiento.", "You have not started tracking yet.", "Você ainda não iniciou o acompanhamento.")
+                                    FirstMonthSeriesStatus.NOT_STARTED -> t("Todavía no has empezado.", "You haven't started yet.", "Você ainda não começou.")
                                     FirstMonthSeriesStatus.ACTIVE -> if (waitingForFirst)
                                         t("Inicio programado.", "Start scheduled.", "Início programado.")
                                     else t("Serie en curso.", "Series in progress.", "Série em andamento.")
-                                    FirstMonthSeriesStatus.BROKEN -> t("Ha quedado un mes sin registrar. Si lo deseas, puedes comenzar otra serie.", "A month was left unrecorded. You can begin another series whenever you wish.", "Um mês ficou sem registro. Se desejar, você pode começar outra série.")
+                                    FirstMonthSeriesStatus.BROKEN -> t("Ha quedado un mes sin registrar. Si lo deseas, puedes empezar otra serie.", "A month was left unrecorded. You can start another series if you wish.", "Um mês ficou sem registro. Se desejar, você pode começar outra série.")
                                     FirstMonthSeriesStatus.COMPLETE -> t("Has registrado todos los meses de la serie.", "You have recorded every month in the series.", "Você registrou todos os meses da série.")
                                     FirstMonthSeriesStatus.CLOCK_BEFORE_START -> t("La fecha del dispositivo es anterior al inicio guardado. Comprueba el reloj.", "The device date is before the saved start. Check the clock.", "A data do dispositivo é anterior ao início salvo. Confira o relógio.")
                                 }
@@ -277,7 +288,7 @@ internal fun FirstFridaysScreen(
                                     FirstMonthSeriesStatus.CLOCK_BEFORE_START -> Unit
                                 }
                             }
-                            if (dateChanged) Text(t("La fecha ha cambiado. Comprueba la fecha y elige de nuevo.", "The date has changed. Check the date and choose again.", "A data mudou. Confira a data e escolha novamente."),
+                            if (dateChanged) Text(t("Ha cambiado el día; las fechas se han actualizado.", "The day has changed; the dates have been updated.", "O dia mudou; as datas foram atualizadas."),
                                 style = styles.footnote, color = palette.textSecondary, modifier = Modifier.testTag("first_month_date_changed").semantics { liveRegion = LiveRegionMode.Polite })
                             if (failed) Text(t("No se guardó el cambio. Vuelve a elegir la acción.", "The change was not saved. Choose the action again.", "A alteração não foi salva. Escolha a ação novamente."),
                                 style = styles.body, color = palette.textPrimary, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
@@ -324,9 +335,7 @@ internal fun FirstFridaysScreen(
             item("promise") {
                 Column(Modifier.padding(horizontal = design.spacing.gutter), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text(content.promise, style = styles.body, color = palette.textPrimary)
-                    Text(t("El Directorio advierte que no debe darse un valor excesivo al signo temporal: la fecha sirve a la devoción, no sustituye la conversión ni la participación viva en la Eucaristía.",
-                        "The Directory warns against overvaluing the temporal sign: the date serves the devotion; it does not replace conversion or living participation in the Eucharist.",
-                        "O Diretório adverte contra a valorização excessiva do sinal temporal: a data serve à devoção, não substitui a conversão nem a participação viva na Eucaristia."),
+                    Text(firstMonthCaution(practice, language),
                         style = styles.body, color = palette.textPrimary)
                 }
             }

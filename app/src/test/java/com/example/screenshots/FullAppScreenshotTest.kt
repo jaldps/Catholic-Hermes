@@ -35,6 +35,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToKey
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.assertIsDisplayed
@@ -407,6 +409,11 @@ class FullAppScreenshotTest {
                             }
                             shot("${practice.name.lowercase()}_$state")
                             if (state == "initial") {
+                                list.performScrollToKey("promise")
+                                compose.waitForIdle()
+                                compose.onNodeWithText(com.example.ui.screens.firstMonthCaution(practice, language))
+                                    .assertIsDisplayed()
+                                shot("${practice.name.lowercase()}_caution")
                                 // Items 10 and 11 are the sources header and group.
                                 // Keep a semantic assertion so a future layout change
                                 // cannot silently capture the wrong section.
@@ -649,6 +656,28 @@ class FullAppScreenshotTest {
                                 compose.onNodeWithTag("study_continue_button").performClick(); settle()
                             }
                             detail("lesson_scroll") { swipeUp(500) }
+                        }
+                        AppDestination.STUDY_MARY_JESUS -> if (!landscape) {
+                            val list = compose.onNodeWithTag("devotions_explorer_screen")
+                            fun openMonthly(id: String) {
+                                list.performScrollToKey("d_$id")
+                                compose.waitForIdle()
+                                compose.onNode(hasAnyAncestor(hasTestTag("devotion_card_$id")) and hasClickAction(), useUnmergedTree = true)
+                                    .performSemanticsAction(SemanticsActions.OnClick)
+                                compose.waitUntil(30_000) {
+                                    compose.onAllNodesWithTag("devotion_detail_$id").fetchSemanticsNodes().isNotEmpty()
+                                }
+                                compose.onNodeWithTag("devotion_detail_$id").performScrollToKey("first_fridays")
+                                compose.waitForIdle()
+                                compose.onNodeWithTag("devotion_first_fridays", useUnmergedTree = true).assertIsDisplayed()
+                            }
+                            detail("fatima_monthly") { openMonthly("fatima") }
+                            compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+                            compose.waitForIdle()
+                            list.performScrollToKey("controls")
+                            compose.onNodeWithText(if (language == AppLanguage.EN) "Christ" else "Cristo").performClick()
+                            compose.waitForIdle()
+                            detail("sacred_heart_monthly") { openMonthly("sacred_heart_jesus") }
                         }
                         AppDestination.CATECHISM -> {
                             detail("viewer_offline") {
