@@ -39,7 +39,7 @@ Always use the shared Gradle lock.
 **Captures:** use `screenshots.FullAppScreenshotTest`, with renders in `app/build/screenshots/app`.
 - Narrow a run with `-Pshots.only=home,bible,rosary,prayers,more` and `-Pshots.lang=es|pt`.
 - `appleLight` and `appleDark` now render Catholic1 by day and by night.
-- Captures default to October 25, 2026 (Ordinary Time), at 08:00 in the screenshot timezone. Use `-Pshots.date=2026-12-06` to set the date for the Home clock and the liturgical calendar, including the Advent violet dock.
+- Captures default to October 25, 2026 (Ordinary Time), at 08:00 in the screenshot timezone. Use `-Pshots.date=2026-12-06` to set the date for Home, the liturgical calendar, the dock, the Rosary mystery, Habits and its calendars, and the daily Doctrine question.
 - Restore regenerated tracked PNGs with `git checkout -- docs/tasks`.
 
 Read `docs/review/catholicgpt/README.md` and `VALIDATION.md` for current evidence and limitations. Earlier review reports and the original briefing describe previous iterations; do not treat historical ratings or build results as current validation. Do not claim live website comparison or real-device verification without evidence.

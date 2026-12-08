@@ -97,16 +97,18 @@ fun FidelityCalendar(
     counts: Map<String, Int>,
     currentLanguage: AppLanguage,
     modifier: Modifier = Modifier,
-    initialMonth: YearMonth = YearMonth.now(),
+    initialMonth: YearMonth? = null,
     dailyGoal: Int? = null,
     framed: Boolean = true,
     legacyDayTagPrefix: String? = null,
 ) {
     val lang = currentLanguage
+    val today = rememberToday()
     CalendarFrame(framed = framed, modifier = modifier.testTag("fidelity_calendar")) {
         MonthCalendar(
             language = lang,
-            initialMonth = initialMonth,
+            initialMonth = initialMonth ?: YearMonth.from(today),
+            today = today,
             tagPrefix = "fidelity",
             legacyDayTagPrefix = legacyDayTagPrefix,
             footerTag = "fidelity_month_total",
@@ -117,7 +119,7 @@ fun FidelityCalendar(
                     (counts[FidelityStore.dateKey(month.atDay(it))] ?: 0) > 0
                 }
                 if (dailyGoal != null) {
-                    val possible = dailyGoal * elapsedDays(month)
+                    val possible = dailyGoal * elapsedDays(month, today)
                     lang.pick3(
                         "$total de $possible prácticas · ${daysLabel(activeDays, lang)}",
                         "$total of $possible practices · ${daysLabel(activeDays, lang)}",
@@ -139,7 +141,7 @@ fun FidelityCalendar(
                 } else {
                     lang.pick3("$count prácticas", "$count practices", "$count práticas")
                 }
-                "${dayName(date, lang)} · $kept · " + lang.pick3(
+                "${dayName(date, lang, today)} · $kept · " + lang.pick3(
                     "$cumulative en el mes", "$cumulative this month", "$cumulative no mês"
                 )
             },
@@ -196,6 +198,7 @@ internal fun CalendarFrame(framed: Boolean, modifier: Modifier, content: @Compos
 internal fun MonthCalendar(
     language: AppLanguage,
     initialMonth: YearMonth,
+    today: LocalDate,
     tagPrefix: String,
     footerTag: String,
     footerText: (YearMonth) -> String,
@@ -208,7 +211,6 @@ internal fun MonthCalendar(
     val p = design.palette
     val styles = LocalAppTextStyles.current
     val locale = calendarLocale(language)
-    val today = LocalDate.now()
     val currentMonth = YearMonth.from(today)
 
     var month by remember(initialMonth) { mutableStateOf(initialMonth) }
@@ -583,8 +585,8 @@ internal fun daysLabel(days: Int, lang: AppLanguage): String = when (lang) {
 }
 
 /** "Martes 4" / "Tuesday 4" / "Terça 4"; "Hoy" for today. */
-internal fun dayName(date: LocalDate, lang: AppLanguage): String {
-    if (date == LocalDate.now()) return lang.pick3("Hoy", "Today", "Hoje")
+internal fun dayName(date: LocalDate, lang: AppLanguage, today: LocalDate): String {
+    if (date == today) return lang.pick3("Hoy", "Today", "Hoje")
     val locale = calendarLocale(lang)
     val name = date.dayOfWeek.getDisplayName(TextStyle.FULL, locale)
         .substringBefore('-')

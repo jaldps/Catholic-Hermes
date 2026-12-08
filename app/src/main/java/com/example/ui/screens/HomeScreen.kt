@@ -851,7 +851,7 @@ private fun FidelityCard(
                 .clickable(onClickLabel = openLabel, role = Role.Button, onClick = onOpenHabits)
                 .testTag("home_fidelity_open_habits")
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(vertical = 4.dp).testTag("home_habit_tracker_card")) {
+            val ring: @Composable () -> Unit = {
                 AppProgressRing(progress = done.toFloat() / total, size = 112.dp, stroke = 9.dp) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
                         Text(points?.toString() ?: "…", style = countStyle, color = palette.textPrimary, maxLines = 1, modifier = Modifier.testTag("home_fidelity_count"))
@@ -863,17 +863,30 @@ private fun FidelityCard(
                         )
                     }
                 }
-                Spacer(Modifier.width(if (extraLargeLabels) 8.dp else 18.dp))
-                Column(Modifier.weight(1f)) {
-                    if (cheer.isNotEmpty()) Text(cheer, style = styles.title3, color = palette.textPrimary, modifier = Modifier.testTag("home_fidelity_cheer"))
-                    Spacer(Modifier.height(4.dp))
-                    Text(strings("Oración y caridad, a tu ritmo", "Prayer and charity, at your pace", "Oração e caridade, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
-                    Spacer(Modifier.height(10.dp))
-                    // The link repeats the block's own action: silent for TalkBack.
-                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clearAndSetSemantics {}) {
-                        Text(strings("Ver mis hábitos", "See my habits", "Ver meus hábitos"), style = styles.subhead.copy(fontWeight = FontWeight.SemiBold), color = palette.textPrimary)
-                        Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = palette.textSecondary, modifier = Modifier.size(20.dp))
-                    }
+            }
+            val message: @Composable () -> Unit = {
+                if (cheer.isNotEmpty()) Text(cheer, style = styles.title3, color = palette.textPrimary, modifier = Modifier.testTag("home_fidelity_cheer"))
+                Spacer(Modifier.height(4.dp))
+                Text(strings("Oración y caridad, a tu ritmo", "Prayer and charity, at your pace", "Oração e caridade, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
+                Spacer(Modifier.height(10.dp))
+                // The link repeats the block's own action: silent for TalkBack.
+                Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.clearAndSetSemantics {}) {
+                    Text(strings("Ver mis hábitos", "See my habits", "Ver meus hábitos"), style = styles.subhead.copy(fontWeight = FontWeight.SemiBold), color = palette.textPrimary)
+                    Icon(Icons.AutoMirrored.Outlined.KeyboardArrowRight, contentDescription = null, tint = palette.textSecondary, modifier = Modifier.size(20.dp))
+                }
+            }
+            val layout = Modifier.padding(vertical = 4.dp).testTag("home_habit_tracker_card")
+            if (extraLargeLabels) {
+                Column(layout.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
+                    ring()
+                    Spacer(Modifier.height(18.dp))
+                    Column(Modifier.fillMaxWidth()) { message() }
+                }
+            } else {
+                Row(layout, verticalAlignment = Alignment.CenterVertically) {
+                    ring()
+                    Spacer(Modifier.width(18.dp))
+                    Column(Modifier.weight(1f)) { message() }
                 }
             }
         }
@@ -881,7 +894,7 @@ private fun FidelityCard(
         AppListRow(
             title = strings("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
             subtitle = if (largeLabels) strings("Ayuda y oración", "Help and prayer", "Ajuda e oração") else strings("Registra una caída o una victoria", "Record a fall or a victory", "Registre uma queda ou uma vitória"),
-            leadingIcon = AppIcons.pair(AppIconSlot.TEMPTATIONS).first,
+            leadingIcon = if (extraLargeLabels) null else AppIcons.pair(AppIconSlot.TEMPTATIONS).first,
             onClick = onOpenTemptations,
             modifier = Modifier.testTag("home_open_temptations")
         )

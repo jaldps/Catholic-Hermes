@@ -54,11 +54,12 @@ fun TemptationCalendar(
     counts: Map<String, Int>,
     currentLanguage: AppLanguage,
     modifier: Modifier = Modifier,
-    initialMonth: YearMonth = YearMonth.now(),
+    initialMonth: YearMonth? = null,
     fellCounts: Map<String, Int>? = null,
     framed: Boolean = true,
 ) {
     val lang = currentLanguage
+    val today = rememberToday()
     var showFalls by remember { mutableStateOf(false) }
     val active = if (showFalls && fellCounts != null) fellCounts else counts
     val falls = showFalls && fellCounts != null
@@ -78,7 +79,8 @@ fun TemptationCalendar(
             }
             MonthCalendar(
                 language = lang,
-                initialMonth = initialMonth,
+                initialMonth = initialMonth ?: YearMonth.from(today),
+                today = today,
                 tagPrefix = "temptation",
                 footerTag = "temptation_month_total",
                 footerText = { month ->
@@ -90,7 +92,7 @@ fun TemptationCalendar(
                     val count = active[TemptationStore.dateKey(date)] ?: 0
                     val cumulative = TemptationStore.cumulativeForMonth(active, YearMonth.from(date))[date.dayOfMonth] ?: 0
                     val dayPart = temptationCountLabel(count, falls, lang)
-                    "${dayName(date, lang)} · $dayPart · " +
+                    "${dayName(date, lang, today)} · $dayPart · " +
                         lang.pick3("$cumulative en el mes", "$cumulative this month", "$cumulative no mês")
                 },
                 dayDescription = { date ->

@@ -345,7 +345,8 @@ class CatholicDataRepository(
         bibleProvider?.searchFolded(foldedTokens, language, limit, editionId) ?: emptyList()
 
     // Rosary & Divine Mercy
-    fun getTodayRosaryMystery(): RosaryMystery = getRosaryMystery(RosaryMysterySchedule.today())
+    fun getTodayRosaryMystery(): RosaryMystery =
+        getRosaryMystery(RosaryMysterySchedule.typeFor(calendarFor(dateProvider()).get(Calendar.DAY_OF_WEEK)))
 
     fun getRosaryMystery(type: RosaryMysteryType): RosaryMystery {
         return when (type) {
@@ -545,7 +546,7 @@ class CatholicDataRepository(
      * bundled entry's English name is matched against the list (significant
      * name tokens) — the first entry is used when nothing matches. A
      * "bundled match" is a curated bundled entry (not the generic
-     * "Saint of Today" fallback, id `saint_day_*`) whose name matches the
+     * martyrology fallback, id `saint_day_*`) whose name matches the
      * selected saint.
      *
      * English text comes from the feed: name -> name, era -> title
