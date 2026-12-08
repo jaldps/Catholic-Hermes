@@ -41,9 +41,15 @@ internal fun todayObservances(date: CalendarDate, context: NoticeContext, langua
             ))
         }
         penanceOn(date, rules, context.fridayPenance)?.let { penance ->
-            val title = if (penance == PenanceDay.ABSTINENCE)
-                LocalizedText("Hoy · Abstinencia de carne", "Today · Abstinence from meat", "Hoje · Abstinência de carne").get(language)
-            else penance.today.get(language)
+            val title = when (penance) {
+                PenanceDay.FAST_AND_ABSTINENCE -> LocalizedText(
+                    "Hoy · Ayuno y abstinencia de carne", "Today · Fast and abstain from meat", "Hoje · Jejum e abstinência de carne"
+                ).get(language)
+                PenanceDay.ABSTINENCE -> LocalizedText(
+                    "Hoy · Abstinencia de carne", "Today · Abstinence from meat", "Hoje · Abstinência de carne"
+                ).get(language)
+                PenanceDay.LOCAL_PENANCE -> penance.today.get(language)
+            }
             add(TodayObservance(title, occasion = day.title.get(language).takeIf { day.isFastDay },
                 guidance = penance.requirements.get(language), destination = "HOME"))
         }

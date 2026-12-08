@@ -329,6 +329,15 @@ fun HomeScreen(
     }
     val gutter = design.spacing.gutter
 
+    val observances = remember(prayerDate, calendarRules, obligationDays, obligationFollowTransfer, fridayPenance, currentLanguage) {
+        todayObservances(
+            prayerDate,
+            NoticeContext(rules = calendarRules, obligationDays = obligationDays,
+                obligationFollowTransfer = obligationFollowTransfer, fridayPenance = fridayPenance),
+            currentLanguage
+        )
+    }
+
     LazyColumn(
         state = listState,
         modifier = modifier
@@ -366,14 +375,8 @@ fun HomeScreen(
             }
         }
 
-        val observances = todayObservances(
-            prayerDate,
-            NoticeContext(rules = calendarRules, obligationDays = obligationDays,
-                obligationFollowTransfer = obligationFollowTransfer, fridayPenance = fridayPenance),
-            currentLanguage
-        )
         if (observances.isNotEmpty()) item(key = "today_observances") {
-            Column(Modifier.padding(horizontal = gutter).testTag("home_today_observances"),
+            Column(Modifier.testTag("home_today_observances"),
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 observances.forEach { notice ->
                     com.example.ui.design.AppBanner(
