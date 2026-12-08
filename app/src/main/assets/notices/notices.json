@@ -140,7 +140,7 @@
           "body": {
             "es": "Empieza el año pidiéndole a María que te acompañe en lo que viene.",
             "en": "Begin the year asking Mary to accompany you in what lies ahead.",
-            "pt": "Começa o ano pedindo a Maria que te acompanhe no que vem."
+            "pt": "Comece o ano pedindo a Maria que acompanhe você no que vem."
           },
           "action": "SAINTS"
         },
@@ -618,7 +618,7 @@
         "body": {
           "es": "Bendecimos las palmas: Hosanna al Hijo de David. Comienza la Semana Santa.",
           "en": "We bless the palms: Hosanna to the Son of David. Holy Week begins.",
-          "pt": "Benzeimos as palmas: Hosana ao Filho de David. Começa a Semana Santa."
+          "pt": "Benzemos as palmas: Hosana ao Filho de Davi. Começa a Semana Santa."
         },
         "action": "BIBLE"
       }
@@ -829,7 +829,7 @@
         "title": {
           "es": "Corpus Christi",
           "en": "Body of Christ",
-          "pt": "Corpo de Deus"
+          "pt": "Corpus Christi"
         },
         "body": {
           "es": "Hoy adoramos a Cristo presente en la Eucaristía, alimento de la vida eterna.",
@@ -861,7 +861,7 @@
         "body": {
           "es": "Mira el corazón de Jesús: herido por amor y lleno de misericordia.",
           "en": "Look at the heart of Jesus: wounded by love and full of mercy.",
-          "pt": "Olha o coração de Jesus: ferido por amor e cheio de misericórdia."
+          "pt": "Olhe para o coração de Jesus: ferido por amor e cheio de misericórdia."
         },
         "action": "PRAYERS"
       }
@@ -969,7 +969,7 @@
         "body": {
           "es": "En el Jordán, Jesús se bautiza y el Padre le llama Hijo amado. Cierra la Navidad.",
           "en": "In the Jordan, Jesus is baptized and the Father calls him beloved Son. Christmastide closes.",
-          "pt": "No Jordão, Jesus é batizado e o Pai chama-Lhe Filho amado. Fecha-se o Natal."
+          "pt": "No Jordão, Jesus é batizado e o Pai o chama de Filho amado. Encerra-se o Tempo do Natal."
         },
         "action": "BIBLE"
       }
@@ -1482,7 +1482,7 @@
         "body": {
           "es": "Bartolomé siguió a Jesús hasta el martirio. Sé testigo donde estés.",
           "en": "Bartholomew followed Jesus to martyrdom. Be a witness wherever you are.",
-          "pt": "Bartolomeu seguiu Jesus até ao martírio. Sê testemunha onde estás."
+          "pt": "Bartolomeu seguiu Jesus até o martírio. Seja testemunha onde você está."
         },
         "action": "SAINTS"
       }
@@ -1644,7 +1644,7 @@
         "body": {
           "es": "Judas Tadeo es patrono de las causas difíciles. Ora por tus peticiones.",
           "en": "Jude Thaddeus is patron of difficult causes. Pray for your petitions.",
-          "pt": "Judas Tadeu é padroeiro das causas difíceis. Reze pelas tuas petições."
+          "pt": "Judas Tadeu é padroeiro das causas difíceis. Reze por suas intenções."
         },
         "action": "SAINTS"
       }
@@ -1876,7 +1876,7 @@
       "body": {
         "es": "Mañana es domingo. Prepara tu corazón y reserva un rato para la eucaristía.",
         "en": "Tomorrow is Sunday. Prepare your heart and set aside a moment for the Eucharist.",
-        "pt": "Amanhã é domingo. Prepare o coração e reserva um momento para a eucaristia."
+        "pt": "Amanhã é domingo. Prepare o coração e reserve um momento para a Eucaristia."
       },
       "action": "HOME"
     },
@@ -1954,7 +1954,7 @@
       "body": {
         "es": "Si lo deseas, la confesión es una puerta abierta. Aquí tienes una guía sencilla.",
         "en": "If you wish, confession is an open door. Here is a simple guide.",
-        "pt": "Se desejas, a confissão é uma porta aberta. Aqui tens uma guia simples."
+        "pt": "Se você desejar, a confissão é uma porta aberta. Aqui você encontra um guia simples."
       },
       "action": "CONFESSION"
     },

@@ -212,8 +212,8 @@ object DailyRule {
         ),
         DailyHabit(
             id = "daily_chaplet", group = 1,
-            titleEs = "Coronilla", titleEn = "Divine Mercy Chaplet", titlePt = "Coronilha",
-            subtitleEs = "Coronilla de la Divina Misericordia", subtitleEn = "Chaplet of Divine Mercy", subtitlePt = "Coronilha da Divina Misericórdia",
+            titleEs = "Coronilla", titleEn = "Divine Mercy Chaplet", titlePt = "Terço",
+            subtitleEs = "Coronilla de la Divina Misericordia", subtitleEn = "Chaplet of Divine Mercy", subtitlePt = "Terço da Divina Misericórdia",
             action = DailyHabitAction.CHAPLET
         ),
         DailyHabit(
@@ -814,7 +814,7 @@ private fun HabitsRoot(
                 text = lang.pick3(
                     "Ángelus, Coronilla, oración de la mañana y de la noche.",
                     "Angelus, Chaplet, morning and night prayer.",
-                    "Angelus, Coronilha, oração da manhã e da noite."
+                    "Angelus, Terço da Divina Misericórdia, oração da manhã e da noite."
                 ),
                 style = styles.footnote,
                 color = p.textSecondary,

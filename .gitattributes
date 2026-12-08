@@ -1,0 +1,2 @@
+# Preserve the byte-exact novena bodies used by the integrity manifest.
+app/src/main/assets/novenas/[0-9][0-9][0-9].json text eol=lf

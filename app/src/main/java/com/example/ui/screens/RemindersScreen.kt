@@ -1182,6 +1182,6 @@ private fun nextReminder(prefs: Map<String, ReminderPref>): Pair<DevotionReminde
 private fun shortTitle(r: DevotionReminder, languageCode: String): String =
     if (r.id == "coronilla") when (languageCode) {
         "en" -> "Chaplet"
-        "pt" -> "Coronilha"
+        "pt" -> "Terço da Divina Misericórdia"
         else -> "Coronilla"
     } else r.title(languageCode)

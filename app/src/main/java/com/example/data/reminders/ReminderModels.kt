@@ -99,8 +99,8 @@ object ReminderCatalog {
         ),
         DevotionReminder(
             id = "coronilla",
-            titleEs = "Coronilla de la Divina Misericordia", titleEn = "Divine Mercy Chaplet", titlePt = "Coronilha da Divina Misericórdia",
-            bodyEs = "Es hora de la Coronilla.", bodyEn = "Time for the Chaplet of Divine Mercy.", bodyPt = "Hora da Coronilha.",
+            titleEs = "Coronilla de la Divina Misericordia", titleEn = "Divine Mercy Chaplet", titlePt = "Terço da Divina Misericórdia",
+            bodyEs = "Es hora de la Coronilla.", bodyEn = "Time for the Chaplet of Divine Mercy.", bodyPt = "Hora do Terço da Divina Misericórdia.",
             defaultHour = 15, defaultMinute = 0,
         ),
         DevotionReminder(
