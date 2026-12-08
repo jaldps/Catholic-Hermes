@@ -150,6 +150,7 @@ internal fun FirstFridaysScreen(
     val design = LocalAppDesign.current
     val palette = design.palette
     val uri = LocalUriHandler.current
+    val is24Hour = com.example.ui.components.rememberClock24Hour()
     fun t(es: String, en: String, pt: String) = language.firstMonthText(es, en, pt)
     val locale = remember(language) { Locale.forLanguageTag(t("es-ES", "en-US", "pt-BR")) }
     val dateFormat = remember(locale) { DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(locale) }
@@ -285,7 +286,10 @@ internal fun FirstFridaysScreen(
                                         AppSecondaryButton(t("Empezar otra serie", "Start another series", "Começar outra série"), { askRestart() },
                                             enabled = !saving, modifier = Modifier.fillMaxWidth().testTag("first_month_restart_${practice.name}"))
                                     }
-                                    FirstMonthSeriesStatus.CLOCK_BEFORE_START -> Unit
+                                    FirstMonthSeriesStatus.CLOCK_BEFORE_START -> {
+                                        AppSecondaryButton(t("Empezar de nuevo", "Start again", "Recomeçar"), { askRestart() },
+                                            enabled = !saving, destructive = true, modifier = Modifier.fillMaxWidth().testTag("first_month_restart_${practice.name}"))
+                                    }
                                 }
                             }
                             if (dateChanged) Text(t("Ha cambiado el día; las fechas se han actualizado.", "The day has changed; the dates have been updated.", "O dia mudou; as datas foram atualizadas."),
@@ -312,10 +316,11 @@ internal fun FirstFridaysScreen(
                     false -> t("Desactivado", "Off", "Desativado")
                     null -> t("Estado no disponible", "Status unavailable", "Estado indisponível")
                 }
-                val time = pref?.let { String.format(Locale.ROOT, "%02d:%02d", it.hour, it.minute) } ?: "19:00"
+                val time = clock(pref?.hour ?: NoticeType.FIRST_FRIDAY_SATURDAY.defaultHour,
+                    pref?.minute ?: NoticeType.FIRST_FRIDAY_SATURDAY.defaultMinute, is24Hour, language)
                 AppListGroup {
                     AppListRow(title = t("Avisos opcionales", "Optional reminders", "Avisos opcionais"),
-                        subtitle = "$label · " + t("La víspera, a las $time", "The evening before, at $time", "Na véspera, às $time"),
+                        subtitle = "$label · " + t("Víspera, $time", "Eve, $time", "Véspera, $time"),
                         leadingIcon = AppIcons.pair(AppIconSlot.REMINDERS).first,
                         onClick = onOpenReminders, modifier = Modifier.testTag("first_fridays_reminders"))
                 }
@@ -344,7 +349,7 @@ internal fun FirstFridaysScreen(
                 AppListGroup {
                     content.sources.distinctBy { it.second }.forEachIndexed { index, (label, url) ->
                         AppTextButton(label, onClick = { runCatching { uri.openUri(url) } },
-                            modifier = Modifier.fillMaxWidth().testTag("first_month_source_$index"),
+                            modifier = Modifier.testTag("first_month_source_$index"),
                             trailingIcon = Icons.AutoMirrored.Outlined.OpenInNew,
                             externalDestinationDescription = t("Se abre en el navegador", "Opens in the browser", "Abre no navegador"))
                     }
@@ -355,7 +360,8 @@ internal fun FirstFridaysScreen(
     confirmation?.let { name ->
         val target = FirstMonthPractice.valueOf(name)
         val targetStatus = snapshot[target].status(target, today)
-        val destructive = target in snapshot.invalidPractices || targetStatus == FirstMonthSeriesStatus.ACTIVE
+        val destructive = target in snapshot.invalidPractices || targetStatus == FirstMonthSeriesStatus.ACTIVE ||
+            targetStatus == FirstMonthSeriesStatus.CLOCK_BEFORE_START
         AppDialog(onDismiss = { confirmation = null },
             title = t("¿Empezar otra serie?", "Start another series?", "Começar outra série?"),
             tag = "first_month_restart_dialog") {

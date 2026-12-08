@@ -50,7 +50,7 @@ import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Headphones
-import androidx.compose.material.icons.outlined.IosShare
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.LocalFireDepartment
 import androidx.compose.material.icons.outlined.LocalFlorist
 import androidx.compose.material.icons.outlined.NotificationsNone
@@ -1398,7 +1398,7 @@ internal fun PrayerDetailView(
             Box(Modifier.fillMaxWidth().padding(top = 32.dp), contentAlignment = Alignment.Center) {
                 AppActionBar(Modifier.widthIn(min = 220.dp)) {
                     AppActionBarItem(
-                        icon = Icons.Outlined.IosShare,
+                        icon = Icons.Outlined.Share,
                         contentDescription = currentLanguage.pick("Compartir", "Share", "Compartilhar"),
                         onClick = {
                             sharePrayerText(context, title, listOfNotNull(leader, response).joinToString("\n\n"))
@@ -1451,7 +1451,7 @@ internal fun PrayerDetailView(
         listeningStops = true,
         listenTag = "play_prayer_audio_${prayer.id}",
         start = {
-            AppActionBarItem(Icons.Outlined.IosShare,
+            AppActionBarItem(Icons.Outlined.Share,
                 currentLanguage.pick("Compartir", "Share", "Compartilhar"),
                 onClick = { sharePrayerText(context, title, listOfNotNull(leader, response).joinToString("\n\n")) },
                 tag = "share_prayer_${prayer.id}")
@@ -2313,7 +2313,7 @@ internal fun NovenaOverviewView(
                 titleTag = "novena_title"
             ) {
                 AppGlassIconButton(
-                    icon = Icons.Outlined.IosShare,
+                    icon = Icons.Outlined.Share,
                     contentDescription = currentLanguage.pick("Compartir", "Share", "Compartilhar"),
                     onClick = { sharePrayerText(context, title, listOf(title, description).filter { it.isNotBlank() }.joinToString("\n\n")) },
                     onImage = true,
@@ -2761,7 +2761,7 @@ private fun NovenaDayView(
                 Spacer(Modifier.height(18.dp))
                 AppSecondaryCapsule(
                     label = currentLanguage.pick("Compartir", "Share", "Compartilhar"),
-                    icon = Icons.Outlined.IosShare,
+                    icon = Icons.Outlined.Share,
                     onClick = { sharePrayerText(context, "${novena.title.get(currentLanguage)} · $dayLabel", prayerText) },
                     tag = "share_novena_day"
                 )
@@ -2795,7 +2795,7 @@ private fun NovenaDayView(
         listeningStops = true,
         listenTag = "novena_listen_button",
         start = {
-            AppActionBarItem(Icons.Outlined.IosShare,
+            AppActionBarItem(Icons.Outlined.Share,
                 currentLanguage.pick("Compartir", "Share", "Compartilhar"),
                 onClick = { sharePrayerText(context, "${novena.title.get(currentLanguage)} · $dayLabel", prayerText) },
                 tag = "share_novena_day")

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Widget text styles. Below API 26 RemoteViews cannot load font resources, so the system sans stands in;
-     values-v26 swaps in Plus Jakarta Sans (titles) and Inter (UI), both bundled in res/font. -->
+     values-v26 swaps in Inter (titles and UI), both bundled in res/font. -->
 <resources>
     <style name="Catholic1WidgetTitle">
         <item name="android:fontFamily">sans-serif</item>

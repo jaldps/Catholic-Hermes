@@ -2162,10 +2162,10 @@ internal fun DailyMissalView(
     val p = design.palette
     val styles = LocalAppTextStyles.current
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
 
     val isoToday = "%04d-%02d-%02d".format(java.util.Locale.ROOT, date.year, date.month, date.day)
+    val scope = rememberCoroutineScope()
     val localDate = java.time.LocalDate.of(date.year, date.month, date.day)
     val store = LocalPreferencesStore.current
     var previewPreference by rememberSaveable { mutableStateOf(MassReadingPreference.VATICAN) }
@@ -2260,18 +2260,60 @@ internal fun DailyMissalView(
 
     // Item indices are fixed so the jump chips can scroll to a lesson.
     val serviceGuidance = com.example.data.liturgy.LiturgicalServiceGuidance.forDate(date)
-    val lessonsStart = headerItems + 2 + if (serviceGuidance != null) 1 else 0
-    val currentLesson by remember(lessons) {
+    val lessonsStart = headerItems + 1 + if (serviceGuidance != null) 1 else 0
+    // A short final reading may not reach the top because the list ends.
+    // Keep that explicit selection only while its clamped scroll position holds.
+    val showMassBar = !loading && lessons.isNotEmpty() && (speech.available || lessons.size > 1)
+    val bottomInset = appDockInset()
+    val density = LocalDensity.current
+    var massBarHeight by remember(bottomInset) { mutableStateOf(bottomInset + 88.dp) }
+    fun lessonVisible(index: Int): Boolean {
+        val layout = listState.layoutInfo
+        val obscured = if (showMassBar) with(density) { massBarHeight.roundToPx() } else 0
+        return layout.visibleItemsInfo.any {
+            it.key == "lesson_$index" && it.offset + it.size > layout.viewportStartOffset &&
+                it.offset < layout.viewportEndOffset - obscured
+        }
+    }
+    var clampedJump by remember(owner, preference, sourced, lessonsStart, loading) { mutableStateOf<Triple<Int, Int, Int>?>(null) }
+    var requestedJump by remember(owner, preference, sourced, lessonsStart, loading) { mutableStateOf<Pair<Int, Int>?>(null) }
+    val reduceMotion = design.reduceMotion
+    LaunchedEffect(owner, preference, sourced, lessonsStart, loading, requestedJump) {
+        val request = requestedJump ?: return@LaunchedEffect
+        val i = request.first
+        clampedJump = null
+        val target = lessonsStart + i
+        if (reduceMotion) listState.scrollToItem(target) else listState.animateScrollToItem(target)
+        if (listState.firstVisibleItemIndex != target && lessonVisible(i)) {
+            clampedJump = Triple(i, listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset)
+        }
+    }
+    LaunchedEffect(owner, preference, sourced, lessonsStart, loading, clampedJump, massBarHeight, density) {
+        val anchor = clampedJump ?: return@LaunchedEffect
+        snapshotFlow { listState.firstVisibleItemIndex == anchor.second &&
+            listState.firstVisibleItemScrollOffset == anchor.third && lessonVisible(anchor.first) }
+            .collect { valid ->
+                if (!valid && clampedJump == anchor) clampedJump = null
+            }
+    }
+    val currentLesson by remember(owner, preference, sourced, lessonsStart, loading, massBarHeight, density) {
         derivedStateOf {
             val first = listState.firstVisibleItemIndex
-            lessons.indices.lastOrNull { lessonsStart + it <= first + 1 } ?: 0
+            val anchor = clampedJump
+            if (anchor != null && first == anchor.second &&
+                listState.firstVisibleItemScrollOffset == anchor.third && lessonVisible(anchor.first)) anchor.first
+            else lessons.indices.lastOrNull { lessonsStart + it <= first } ?: 0
         }
     }
 
+    val massPadding = if (showMassBar) object : PaddingValues by contentPadding {
+        override fun calculateBottomPadding() = maxOf(contentPadding.calculateBottomPadding(), massBarHeight + 32.dp)
+    } else contentPadding
+    Box(Modifier.fillMaxSize()) {
     LazyColumn(
         state = listState,
         modifier = Modifier.fillMaxSize().testTag("daily_missal_screen"),
-        contentPadding = contentPadding
+        contentPadding = massPadding
     ) {
         header()
         serviceGuidance?.let { guidance ->
@@ -2371,53 +2413,6 @@ internal fun DailyMissalView(
                 }
             }
         }
-        item(key = "mass_controls") {
-            Column(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 8.dp)) {
-                if (lessons.isNotEmpty() && !loading) {
-                    if (speech.available) {
-                        // The view's one gold action (CATHOLIC1.md §1.2): listening to the readings.
-                        Box(Modifier.padding(horizontal = design.spacing.gutter)) {
-                            AppPrimaryCapsule(
-                                label = if (listening) currentLanguage.pick("Pausar", "Pause", "Pausar")
-                                else currentLanguage.pick("Escuchar las lecturas", "Listen to the readings", "Ouvir as leituras"),
-                                onClick = {
-                                    if (listening) speech.pause()
-                                    else speech.play(
-                                        owner,
-                                        speechSegments,
-                                        if (speech.owner == owner) speech.index ?: 0 else 0,
-                                        currentLanguage.pick("Lecturas de la Misa", "Mass readings", "Leituras da Missa")
-                                    )
-                                },
-                                icon = if (listening) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                                fillWidth = false,
-                                tag = "missal_listen_button"
-                            )
-                        }
-                        Spacer(Modifier.height(14.dp))
-                    }
-                    if (lessons.size > 1) {
-                        Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)) {
-                            AppMenuChip(
-                                label = currentLanguage.pick("Ir a la lectura", "Jump to reading", "Ir à leitura") + " · " + shortLabels.getOrElse(currentLesson) { "" },
-                                icon = Icons.Outlined.AutoStories,
-                                tag = "missal_jump_picker",
-                                items = shortLabels.mapIndexed { i, label ->
-                                    AppMenuItem(
-                                        label = label,
-                                        icon = Icons.Outlined.AutoStories,
-                                        selected = i == currentLesson,
-                                        tag = "missal_jump_$i",
-                                        onClick = { scope.launch { listState.animateScrollToItem(lessonsStart + i) } }
-                                    )
-                                }
-                            )
-                        }
-                    }
-                }
-            }
-        }
-
         if (loading) {
             item(key = "mass_loading") { MissalSkeleton(currentLanguage) }
         } else if (lessons.isEmpty()) {
@@ -2588,6 +2583,52 @@ internal fun DailyMissalView(
                 )
             }
         }
+    }
+    if (showMassBar) {
+        val jumpLabel = currentLanguage.pick("Ir a la lectura", "Jump to reading", "Ir à leitura")
+        com.example.ui.design.AppReadingBar(
+            textLabel = "",
+            onText = null,
+            modifier = Modifier.align(Alignment.BottomCenter)
+                .testTag("missal_reading_bar")
+                .onSizeChanged { massBarHeight = with(density) { it.height.toDp() } }
+                .padding(bottom = bottomInset + 12.dp),
+            onListen = if (speech.available) ({
+                if (listening) speech.pause()
+                else speech.play(
+                    owner,
+                    speechSegments,
+                    if (speech.owner == owner) speech.index ?: 0 else 0,
+                    currentLanguage.pick("Lecturas de la Misa", "Mass readings", "Leituras da Missa")
+                )
+            }) else null,
+            listening = listening,
+            listenLabel = currentLanguage.pick("Escuchar las lecturas", "Listen to the readings", "Ouvir as leituras"),
+            pauseLabel = currentLanguage.pick("Pausar", "Pause", "Pausar"),
+            listenTag = "missal_listen_button",
+            center = {
+                Box(Modifier.weight(1f).padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
+                    if (lessons.size > 1) AppMenuChip(
+                        label = shortLabels.getOrElse(currentLesson) { jumpLabel },
+                        icon = Icons.Outlined.AutoStories,
+                        spokenLabel = "$jumpLabel · ${shortLabels.getOrElse(currentLesson) { "" }}",
+                        tag = "missal_jump_picker",
+                        items = shortLabels.mapIndexed { i, label ->
+                            AppMenuItem(
+                                label = label,
+                                icon = Icons.Outlined.AutoStories,
+                                selected = i == currentLesson,
+                                tag = "missal_jump_$i",
+                                onClick = {
+                                    requestedJump = i to ((requestedJump?.second ?: 0) + 1)
+                                }
+                            )
+                        }
+                    ) else Text(shortLabels.first(), style = styles.subhead, color = p.textPrimary)
+                }
+            }
+        )
+    }
     }
 }
 

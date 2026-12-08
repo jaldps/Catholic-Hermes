@@ -13,32 +13,34 @@ object TextFormat {
     private val timeRange = Regex("""(\d(?:\s?[AP]M)?)\s+-\s+(\d)""")
     private val leadingOrdinal = Regex("""^\s*\d+\s*(?:°|º|ª|st|nd|rd|th)?\s*[:.]\s*""")
 
-    /** One clock time: "7:00 AM" in English, "7:00" on the 24-hour clock elsewhere. */
-    fun clock(hour: Int, minute: Int, language: AppLanguage): String {
-        val mm = minute.toString().padStart(2, '0')
-        return if (language == AppLanguage.EN) {
-            val h12 = when (val h = hour % 12) { 0 -> 12; else -> h }
-            "$h12:$mm ${if (hour < 12) "AM" else "PM"}"
-        } else {
-            "$hour:$mm"
-        }
-    }
+    /** The device chooses 12/24 hours; the app language chooses the localized day period. */
+    fun clock(hour: Int, minute: Int, language: AppLanguage, is24Hour: Boolean): String =
+        java.time.LocalTime.of(hour.coerceIn(0, 23), minute.coerceIn(0, 59)).format(
+            java.time.format.DateTimeFormatter.ofPattern(
+                if (is24Hour) "H:mm" else "h:mm a",
+                java.util.Locale.forLanguageTag(when (language) {
+                    AppLanguage.ES -> "es-ES"
+                    AppLanguage.EN -> "en-US"
+                    AppLanguage.PT -> "pt-BR"
+                })
+            )
+        )
 
     /**
-     * Every clock time inside [text] restated in [language]'s convention, with
+     * Every clock time inside [text] restated in the selected device convention, with
      * no leading zero, and spans between them closed up with an en dash.
      */
-    fun times(text: String, language: AppLanguage): String {
-        val restated = clock.replace(text) { m ->
+    fun times(text: String, language: AppLanguage, is24Hour: Boolean): String {
+        val compact = timeRange.replace(text) { "${it.groupValues[1]}–${it.groupValues[2]}" }
+        return clock.replace(compact) { m ->
             var hour = m.groupValues[1].toInt()
             val minute = m.groupValues[2].toInt()
             when (m.groupValues[3].lowercase()) {
                 "p" -> if (hour < 12) hour += 12
                 "a" -> if (hour == 12) hour = 0
             }
-            if (hour > 23 || minute > 59) m.value else clock(hour, minute, language)
+            if (hour > 23 || minute > 59) m.value else clock(hour, minute, language, is24Hour)
         }
-        return timeRange.replace(restated) { "${it.groupValues[1]}–${it.groupValues[2]}" }
     }
 
     /** Scripture and number ranges with an en dash: "Mt 5:1–12", "1054–1517". */

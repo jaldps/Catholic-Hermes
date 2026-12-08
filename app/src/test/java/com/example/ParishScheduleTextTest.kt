@@ -36,11 +36,15 @@ class ParishScheduleTextTest {
 
     @Test
     fun timesFollowTheReadersClock() {
-        assertEquals("7:00 AM, 5:30 PM", TextFormat.times("07:00, 17:30", AppLanguage.EN))
-        assertEquals("7:00, 17:30", TextFormat.times("07:00, 17:30", AppLanguage.ES))
-        assertEquals("16:00–17:00", TextFormat.times("4:00 PM - 5:00 PM", AppLanguage.PT))
-        assertEquals("10:30 AM–1:00 PM", TextFormat.times("10:30 - 13:00", AppLanguage.EN))
-        assertEquals("12:00 PM", TextFormat.clock(12, 0, AppLanguage.EN))
+        assertEquals("7:00 AM, 5:30 PM", TextFormat.times("07:00, 17:30", AppLanguage.EN, false))
+        assertEquals("7:00, 17:30", TextFormat.times("07:00, 17:30", AppLanguage.ES, true))
+        assertEquals("16:00–17:00", TextFormat.times("4:00 PM - 5:00 PM", AppLanguage.PT, true))
+        assertEquals("10:30 AM–1:00 PM", TextFormat.times("10:30 - 13:00", AppLanguage.EN, false))
+        assertEquals("12:00 PM", TextFormat.clock(12, 0, AppLanguage.EN, false))
+        assertEquals("17:30", TextFormat.clock(17, 30, AppLanguage.EN, true))
+        assertEquals("12:00 AM", TextFormat.clock(0, 0, AppLanguage.EN, false))
+        assertTrue(TextFormat.clock(15, 0, AppLanguage.ES, false).startsWith("3:00"))
+        assertTrue(TextFormat.clock(15, 0, AppLanguage.PT, false).startsWith("3:00"))
     }
 
     @Test

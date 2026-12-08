@@ -162,9 +162,14 @@ data class DailyHabit(
     val subtitlePt: String,
     val action: DailyHabitAction
 ) {
-    fun title(language: AppLanguage): String = if (action == DailyHabitAction.ANGELUS)
-        com.example.data.liturgy.SeasonalMarianPrayer.forDate(com.example.data.liturgy.LiturgicalCalendar.today()).title.get(language)
+    fun title(language: AppLanguage, is24Hour: Boolean? = null): String {
+        val title = if (action == DailyHabitAction.ANGELUS)
+            com.example.data.liturgy.SeasonalMarianPrayer.forDate(com.example.data.liturgy.LiturgicalCalendar.today()).title.get(language)
         else language.pick3(titleEs, titleEn, titlePt)
+        return if (action == DailyHabitAction.CHAPLET && is24Hour != null)
+            "$title · " + com.example.ui.components.TextFormat.clock(15, 0, language, is24Hour)
+        else title
+    }
     fun subtitle(language: AppLanguage): String = language.pick3(subtitleEs, subtitleEn, subtitlePt)
 }
 
@@ -201,13 +206,13 @@ object DailyRule {
         ),
         DailyHabit(
             id = "daily_angelus", group = 1,
-            titleEs = "Ángelus 6h · 12h · 18h", titleEn = "Angelus 6am · 12pm · 6pm", titlePt = "Ângelus 6h · 12h · 18h",
+            titleEs = "Ángelus", titleEn = "Angelus", titlePt = "Angelus",
             subtitleEs = "El Ángelus de la mañana, el mediodía y la tarde", subtitleEn = "The Angelus morning, midday and evening", subtitlePt = "O Angelus da manhã, do meio-dia e da tarde",
             action = DailyHabitAction.ANGELUS
         ),
         DailyHabit(
             id = "daily_chaplet", group = 1,
-            titleEs = "Coronilla 15:00", titleEn = "Divine Mercy Chaplet 3:00 PM", titlePt = "Coronilha 15:00",
+            titleEs = "Coronilla", titleEn = "Divine Mercy Chaplet", titlePt = "Coronilha",
             subtitleEs = "Coronilla de la Divina Misericordia", subtitleEn = "Chaplet of Divine Mercy", subtitlePt = "Coronilha da Divina Misericórdia",
             action = DailyHabitAction.CHAPLET
         ),
@@ -391,6 +396,16 @@ fun HabitsAndVirtuesScreen(
     val falls by temptationStore.fellCounts.collectAsState(initial = emptyMap())
     val reminderStore = remember(app) { ReminderStore(app) }
     val reminderPrefs by reminderStore.reminders.collectAsState(initial = null)
+    val reminderReadFailure by reminderStore.readFailure.collectAsState()
+    var reminderNotificationsGranted by remember(context) { mutableStateOf(reminderNotificationsAllowed(context)) }
+    val reminderLifecycle = LocalLifecycleOwner.current.lifecycle
+    DisposableEffect(context, reminderLifecycle) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) reminderNotificationsGranted = reminderNotificationsAllowed(context)
+        }
+        reminderLifecycle.addObserver(observer)
+        onDispose { reminderLifecycle.removeObserver(observer) }
+    }
 
     val keptIds = remember(todayCompletions) {
         todayCompletions?.map { it.habitId }?.filter { it in DailyRule.ids }?.toSet() ?: emptySet()
@@ -496,7 +511,7 @@ fun HabitsAndVirtuesScreen(
         }
     }
 
-    val activeReminders = reminderPrefs?.values?.count { it.enabled }
+    val activeReminders = if (reminderReadFailure) null else reminderPrefs?.values?.count { it.enabled }
 
     Box(
         modifier
@@ -527,6 +542,7 @@ fun HabitsAndVirtuesScreen(
                     keptIds = keptIds,
                     ruleCounts = ruleCounts,
                     activeReminders = activeReminders,
+                    reminderNotificationsGranted = reminderNotificationsGranted,
                     onToggle = { id -> toggle(id, id in keptIds) },
                     onOpen = { open(it) },
                     onOpenSummary = { page = HabitsPage.SUMMARY },
@@ -634,6 +650,7 @@ private fun HabitsRoot(
     keptIds: Set<String>,
     ruleCounts: Map<String, Int>,
     activeReminders: Int?,
+    reminderNotificationsGranted: Boolean,
     onToggle: (String) -> Unit,
     onOpen: (DailyHabitAction) -> Unit,
     onOpenSummary: () -> Unit,
@@ -703,11 +720,10 @@ private fun HabitsRoot(
     ) {
         item(key = "habit_save_notice") { saveNotice() }
         item(key = "header") {
-            AppHeroHeader(
+            AppDetailHeader(
                 assetPath = "heroes/lumen/habits.jpg",
                 title = title,
                 eyebrow = longDate(today, lang),
-                height = 260.dp,
                 titleTag = "habits_title"
             ) {
                 AppGlassIconButton(
@@ -787,13 +803,9 @@ private fun HabitsRoot(
                 AppListRow(
                     title = lang.pick3("Recordatorios", "Reminders", "Lembretes"),
                     leadingIcon = Icons.Outlined.Notifications,
-                    trailingText = activeReminders?.let {
-                        lang.pick3(
-                            if (it == 1) "1 activo" else "$it activos",
-                            "$it on",
-                            if (it == 1) "1 ativo" else "$it ativos"
-                        )
-                    },
+                    subtitle = if (!reminderNotificationsGranted && (activeReminders ?: 0) > 0)
+                        reminderPermissionHint(lang) else null,
+                    trailingText = activeReminders?.let { reminderCountLabel(it, reminderNotificationsGranted, lang) },
                     onClick = onOpenReminders,
                     modifier = Modifier.testTag("open_reminders")
                 )
@@ -921,7 +933,7 @@ private fun RuleRow(
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
-    val title = habit.title(lang)
+    val title = habit.title(lang, com.example.ui.components.rememberClock24Hour())
     val view = LocalView.current
     val state = lang.pick3(
         if (checked) "Cumplido hoy" else "Pendiente hoy",
@@ -1096,7 +1108,7 @@ private fun SummaryPage(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 StatTile(
-                    value = "$keptToday/${DailyRule.size}",
+                    value = lang.pick3("$keptToday de ${DailyRule.size}", "$keptToday of ${DailyRule.size}", "$keptToday de ${DailyRule.size}"),
                     label = lang.pick3("Hoy", "Today", "Hoje"),
                     modifier = Modifier.weight(1f).semantics { stateDescription = lang.pick3("Hoy: $keptToday de ${DailyRule.size} prácticas realizadas", "Today: $keptToday of ${DailyRule.size} practices completed", "Hoje: $keptToday de ${DailyRule.size} práticas realizadas") }
                 )
@@ -1149,7 +1161,7 @@ private fun SummaryPage(
                     habits.forEachIndexed { i, habit ->
                         val days = daysPerHabit[habit.id] ?: 0
                         PracticeMonthRow(
-                            title = habit.title(lang),
+                            title = habit.title(lang, com.example.ui.components.rememberClock24Hour()),
                             days = days,
                             elapsed = elapsed,
                             lang = lang,

@@ -139,6 +139,15 @@ class NoticeSchedulingTest {
         assertEquals(setOf("examen_night", "feast_day"), noticeAlarms().map { typeOf(it) }.toSet())
     }
 
+    @Test fun unreadableMonthlySeriesDoesNotCancelOtherNotices() = runBlocking {
+        store.setEnabled(NoticeType.SUNDAY_MASS, true)
+        store.setEnabled(NoticeType.ROSARY_EVENING, true)
+        store.setEnabled(NoticeType.FIRST_FRIDAY_SATURDAY, true)
+        assertEquals(2, NoticeScheduler.scheduleEnabled(app, store, tuesday(),
+            com.example.data.notices.NoticesCatalog.default) { throw java.io.IOException("fixture") })
+        assertEquals(setOf("sunday_mass", "rosary_evening"), noticeAlarms().map { typeOf(it) }.toSet())
+    }
+
     @Test fun firingPostsTodaysTextAndItsTapOpensTheDestination() = runBlocking {
         shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         store.setEnabled(NoticeType.SUNDAY_MASS, true)

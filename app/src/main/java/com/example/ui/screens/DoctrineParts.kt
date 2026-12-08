@@ -32,7 +32,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.ArrowBackIos
-import androidx.compose.material.icons.outlined.IosShare
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.Stop
 import androidx.compose.material.icons.outlined.VolumeUp
 import androidx.compose.material3.Icon
@@ -698,7 +698,7 @@ internal fun ReaderActionRow(
         )
         if (shareText != null && shareTag != null) {
             AppGlassIconButton(
-                icon = Icons.Outlined.IosShare,
+                icon = Icons.Outlined.Share,
                 contentDescription = language.tr("Compartir", "Share", "Partilhar"),
                 onClick = { sharePlainText(context, shareText) },
                 tag = shareTag

@@ -99,7 +99,10 @@ internal fun OrdersRoot(
                 itemsIndexed(shownOrders, key = { _, o -> "o_${o.id}" }, contentType = { _, _ -> "order" }) { i, order ->
                     LeadRow(
                         title = order.name.get(language),
-                        subtitle = orderMeta(order.abbreviation, order.foundationYear),
+                        subtitle = listOfNotNull(
+                            order.kind?.takeIf { it == "prelature" }?.let { kindLabel(it, language) },
+                            orderMeta(order.abbreviation, order.foundationYear)
+                        ).joinToString(" · ").ifBlank { null },
                         leading = { EmblemPlate(order.id, 44.dp, abbreviation = order.abbreviation) },
                         leadingWidth = 44.dp,
                         position = groupPosition(i, orders.size),

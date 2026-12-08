@@ -266,7 +266,7 @@ fun MyPathHub(
                 )
                 AppListRow(
                     title = tr("Prácticas", "Practices", "Práticas"),
-                    subtitle = tr("Vía Crucis, preguntas de fe y canto gregoriano", "Stations of the Cross, faith quiz and Gregorian chant", "Via-Sacra, quiz da fé e canto gregoriano"),
+                    subtitle = tr("Vía Crucis, preguntas de fe y canto gregoriano", "Stations of the Cross, faith quiz and Gregorian chant", "Via-Sacra, perguntas de fé e canto gregoriano"),
                     leadingIcon = AppIcons.pair(AppIconSlot.PRACTICES).first,
                     onClick = { onOpenSection(MyPathSection.PRACTICES) },
                     modifier = Modifier.testTag("my_path_section_practices")

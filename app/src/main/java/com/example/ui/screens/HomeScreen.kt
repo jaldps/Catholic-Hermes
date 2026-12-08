@@ -32,7 +32,7 @@ import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.ui.draw.clip
 import androidx.compose.material.icons.outlined.Church
 import androidx.compose.material.icons.outlined.ExpandMore
-import androidx.compose.material.icons.outlined.IosShare
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.NightsStay
 import androidx.compose.material.icons.outlined.NotificationsNone
@@ -281,6 +281,7 @@ fun HomeScreen(
     val prayerMoment = homePrayerMoment(now.hour, morningRitualOpened)
     val prayerDate = remember(todayDate) { com.example.data.liturgy.CalendarDate(now.year, now.monthValue, now.dayOfMonth) }
 
+    val is24Hour = com.example.ui.components.rememberClock24Hour()
     @Composable
     fun DailyPrayerRow(slot: HomePrayerSlot, caption: String, testTag: String, pendingToday: Boolean = false) {
         val icon = when (slot) {
@@ -299,7 +300,7 @@ fun HomeScreen(
             title = homePrayerTitle(slot, prayerDate, currentLanguage),
             // The morning ritual still due after the 06:00 Angelus shows no (past) hour.
             subtitle = if (pendingToday) strings("Pendiente hoy", "Still today", "Pendente hoje")
-            else "$caption · ${TextFormat.clock(slot.clockHour, 0, currentLanguage)}",
+            else "$caption · ${TextFormat.clock(slot.clockHour, 0, currentLanguage, is24Hour)}",
             leadingIcon = icon,
             onClick = onClick,
             modifier = Modifier.testTag(testTag)
@@ -625,7 +626,7 @@ fun HomeScreen(
                         tag = "home_daily_question_read"
                     )
                     AppGlassIconButton(
-                        icon = Icons.Outlined.IosShare,
+                        icon = Icons.Outlined.Share,
                         contentDescription = strings("Compartir", "Share", "Partilhar"),
                         onClick = shareDailyQuestion,
                         tag = "home_daily_question_share"

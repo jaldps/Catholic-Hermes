@@ -35,6 +35,7 @@ import com.example.data.prefs.UserPreferencesStore
 import com.example.data.repository.CatechismStructureCatalog
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.PlanProgress
+import com.example.data.repository.PlanBibleTarget
 import com.example.data.repository.PlanProgressMath
 import com.example.data.repository.ReadingPlan
 import com.example.data.repository.ReadingPlanLinks
@@ -104,6 +105,7 @@ fun ReadingPlansRoute(
         progress = progress,
         todayEpochDay = date.toEpochDay(),
         bibleLabel = { raw -> repository.studyScriptureLabel(raw, language, edition) },
+        bibleTarget = { raw -> ReadingPlanLinks.bibleTarget(raw, edition) },
         onStart = { id -> save { store.setPlanStart(id, date.toEpochDay()) } },
         onToggleDone = { id, day, done -> save { store.setPlanDayDone(id, day, done) } },
         onRebase = { id, total -> save { store.rebasePlan(id, date.toEpochDay(), total) } },
@@ -133,7 +135,8 @@ fun ReadingPlansScreen(
     onExitContext: (() -> Unit)? = null,
     /** Where the cross-references of a day's Bible readings come from; without it the readings offer none. */
     repository: CatholicDataRepository? = null,
-    onOpenCrossReference: (VerseRef) -> Unit = {}
+    onOpenCrossReference: (VerseRef) -> Unit = {},
+    bibleTarget: (String) -> PlanBibleTarget? = { raw -> ReadingPlanLinks.bibleTarget(raw, null) }
 ) {
     AppEdgeToEdge()
     fun tr(es: String, en: String, pt: String) = when (language) { AppLanguage.ES -> es; AppLanguage.EN -> en; AppLanguage.PT -> pt }
@@ -211,7 +214,7 @@ fun ReadingPlansScreen(
                     onRebase = { onRebase(chosen.id, chosen.totalDays) },
                     onRestart = { onRestart(chosen.id) },
                     onOpenBibleReading = onOpenBibleReading, onOpenCatechism = onOpenCatechism,
-                    repository = repository, onOpenCrossReference = onOpenCrossReference
+                    repository = repository, onOpenCrossReference = onOpenCrossReference, bibleTarget = bibleTarget
                 ) else AppEmptyState(tr("Elige un plan de la lista", "Choose a plan from the list", "Escolha um plano da lista"))
             }
         )
@@ -275,7 +278,8 @@ fun ReadingPlansScreen(
                 onRebase = { onRebase(selected.id, selected.totalDays) },
                 onRestart = { onRestart(selected.id) },
                 onOpenBibleReading = onOpenBibleReading, onOpenCatechism = onOpenCatechism,
-                repository = repository, onOpenCrossReference = onOpenCrossReference
+                repository = repository, onOpenCrossReference = onOpenCrossReference,
+                bibleTarget = bibleTarget
             )
         }
     }
@@ -297,7 +301,8 @@ private fun PlanDetail(
     onOpenBibleReading: (String) -> Unit,
     onOpenCatechism: (Int) -> Unit,
     repository: CatholicDataRepository?,
-    onOpenCrossReference: (VerseRef) -> Unit
+    onOpenCrossReference: (VerseRef) -> Unit,
+    bibleTarget: (String) -> PlanBibleTarget?
 ) {
     fun tr(es: String, en: String, pt: String) = when (language) { AppLanguage.ES -> es; AppLanguage.EN -> en; AppLanguage.PT -> pt }
     val design = LocalAppDesign.current
@@ -314,8 +319,15 @@ private fun PlanDetail(
     var confirmRestart by rememberSaveable(plan.id) { mutableStateOf(false) }
     val day = plan.day(viewDay)
     val isDone = viewDay in state.done
-    val chips = rememberLazyListState(initialFirstVisibleItemIndex = (viewDay - 1).coerceAtLeast(0))
-    LaunchedEffect(viewDay) { chips.animateScrollToItem((viewDay - 1).coerceAtLeast(0)) }
+    // Index 0 is the Today chip; the numbered days start at index 1.
+    val chips = rememberLazyListState(initialFirstVisibleItemIndex = viewDay)
+    LaunchedEffect(viewDay, design.reduceMotion) {
+        // Do not animate an already visible selection (including direct chip taps).
+        if (chips.layoutInfo.visibleItemsInfo.none { it.key == viewDay }) {
+            if (design.reduceMotion) chips.scrollToItem(viewDay)
+            else chips.animateScrollToItem(viewDay)
+        }
+    }
     val catechismStructure = remember { CatechismStructureCatalog.default.structure }
     // The reading whose cross-references are open, by position in the day.
     var xrefIndex by rememberSaveable(plan.id, viewDay) { mutableStateOf<Int?>(null) }
@@ -386,7 +398,15 @@ private fun PlanDetail(
                             leadingIcon = if (isDone) doneIcon else AppIcons.pair(AppIconSlot.CATECHISM).first,
                             onClick = { onOpenCatechism(paragraphs.first) }, modifier = Modifier.testTag("plan_reading_0"))
                     } else day.readings.forEachIndexed { index, raw ->
-                        AppListRow(bibleLabel(raw), subtitle = readMark,
+                        val target = bibleTarget(raw)
+                        val continuation = if (target?.continuesInAnotherChapter == true) tr(
+                            "Continúa en el capítulo siguiente", "Continues in the next chapter", "Continua no próximo capítulo"
+                        ) else null
+                        val portion = if (target != null && !target.continuesInAnotherChapter && target.verse != null && target.endVerse != null) {
+                            val range = "${target.chapter}:${target.verse}–${target.endVerse}"
+                            tr("Leer $range", "Read $range", "Ler $range")
+                        } else null
+                        AppListRow(bibleLabel(raw), subtitle = listOfNotNull(readMark, continuation, portion).joinToString(" · ").ifBlank { null },
                             leadingIcon = if (isDone) doneIcon else AppIcons.pair(AppIconSlot.BIBLE).first,
                             onClick = { onOpenBibleReading(raw) }, modifier = Modifier.testTag("plan_reading_$index"))
                     }

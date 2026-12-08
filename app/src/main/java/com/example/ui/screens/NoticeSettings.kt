@@ -2,7 +2,6 @@ package com.example.ui.screens
 
 import com.example.ui.design.AppDivider
 import androidx.compose.ui.layout.layout
-import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.selection.selectable
@@ -150,7 +149,7 @@ internal fun NoticeSettingsSection(
     val app = context.applicationContext
     val store = remember(app) { NoticeStore(app) }
     val settings by store.settings.collectAsState(initial = null)
-    val is24h = remember(context) { DateFormat.is24HourFormat(context) }
+    val is24h = com.example.ui.components.rememberClock24Hour()
     var sheetFor by remember { mutableStateOf<NoticeType?>(null) }
     var obligationSheet by remember { mutableStateOf(false) }
     var enableFastingWhenSaved by remember { mutableStateOf(false) }

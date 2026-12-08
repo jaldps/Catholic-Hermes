@@ -100,7 +100,7 @@ object ReminderCatalog {
         DevotionReminder(
             id = "coronilla",
             titleEs = "Coronilla de la Divina Misericordia", titleEn = "Divine Mercy Chaplet", titlePt = "Coronilha da Divina Misericórdia",
-            bodyEs = "Es hora de la Coronilla (3 pm).", bodyEn = "Time for the Chaplet of Divine Mercy (3 pm).", bodyPt = "Hora da Coronilha (15h).",
+            bodyEs = "Es hora de la Coronilla.", bodyEn = "Time for the Chaplet of Divine Mercy.", bodyPt = "Hora da Coronilha.",
             defaultHour = 15, defaultMinute = 0,
         ),
         DevotionReminder(
@@ -111,8 +111,8 @@ object ReminderCatalog {
         ),
         DevotionReminder(
             id = "night_prayer",
-            titleEs = "Oración de la noche", titleEn = "Night prayer", titlePt = "Oração da noite",
-            bodyEs = "Es hora de la oración de la noche.", bodyEn = "Time for night prayer.", bodyPt = "Hora da oração da noite.",
+            titleEs = "Ritual de la noche", titleEn = "Night ritual", titlePt = "Ritual da noite",
+            bodyEs = "Es hora del ritual de la noche.", bodyEn = "Time for the night ritual.", bodyPt = "Hora do ritual da noite.",
             defaultHour = 21, defaultMinute = 30,
         ),
         DevotionReminder(

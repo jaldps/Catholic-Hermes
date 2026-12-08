@@ -13,6 +13,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.assertContentDescriptionContains
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.assertIsDisplayed
@@ -57,13 +59,13 @@ class MassVaticanSourceTest {
     private fun feed() = javaClass.classLoader!!.getResourceAsStream("vaticangospel_es.rss.xml")!!
         .bufferedReader().use { it.readText() }
 
-    private fun launch(rules: CalendarRules, loader: ReadingsLoader, api: MassApiLoader? = null) {
+    private fun launch(rules: CalendarRules, loader: ReadingsLoader, api: MassApiLoader? = null, fontScale: Float = 1f) {
         val repo = CatholicDataRepository(ApplicationProvider.getApplicationContext<Application>())
             .apply { applyPersistedLanguage(AppLanguage.ES) }.also { repository = it }
         val date = CalendarDate(2026, 5, 17)
         repo.applyCalendarRules(rules)
         compose.setContent {
-            SanctaFidesTheme(designLanguage = "LUMEN", darkModeSetting = "LIGHT", reduceMotion = true) {
+            SanctaFidesTheme(designLanguage = "LUMEN", darkModeSetting = "LIGHT", reduceMotion = true, fontScale = fontScale) {
                 CompositionLocalProvider(LocalInspectionMode provides true, LocalReadingsLoader provides loader, LocalMassApiLoader provides api) {
                     DailyMissalView(
                         header = {},
@@ -115,7 +117,7 @@ class MassVaticanSourceTest {
     }
 
     @Test fun unavailableApiShowsVaticanFallbackWithoutChangingPreference() {
-        launch(CalendarRules(), ok) { _, _ -> null }
+        launch(CalendarRules(), ok, api = { _, _ -> null })
         val mass = compose.onNodeWithTag("daily_missal_screen")
         mass.performScrollToNode(hasTestTag("mass_source_selector"))
         compose.onNodeWithTag("mass_source_selector").performClick()
@@ -141,4 +143,28 @@ class MassVaticanSourceTest {
         await { compose.onAllNodesWithText("Filipenses 1, 18-26", substring = true).fetchSemanticsNodes().isNotEmpty() }
         assertTrue(compose.onAllNodesWithTag("mass_local_note").fetchSemanticsNodes().isEmpty())
     }
+
+    private fun verifyJumpSelection(scale: Float) {
+        launch(CalendarRules(), { _, _ -> ReadingsResult.Failure("fixture: Vatican unavailable") }, alternate, scale)
+        await { compose.onAllNodesWithTag("missal_jump_picker").fetchSemanticsNodes().isNotEmpty() }
+        val picker = compose.onNodeWithTag("missal_jump_picker")
+        val labels = listOf("1.ª lectura", "Salmo", "2.ª lectura", "Evangelio")
+        val citations = listOf("Hch 1, 1-11", "Sal 46, 2-3", "Ef 1, 17-23", "Mt 28, 16-20")
+        // Move forward and back, including the short final reading (scroll can clamp).
+        for (i in listOf(1, 2, 3, 0)) {
+            picker.performClick()
+            compose.onNodeWithTag("missal_jump_$i").performClick()
+            compose.waitForIdle()
+            picker.assertTextContains(labels[i])
+                .assertContentDescriptionContains("Ir a la lectura · ${labels[i]}")
+            compose.onNodeWithText(citations[i], useUnmergedTree = true).assertIsDisplayed()
+            picker.performClick()
+            compose.onNodeWithTag("missal_jump_$i").assertIsSelected().performClick()
+            compose.waitForIdle()
+        }
+    }
+
+    @Test fun jumpPickerKeepsTheChosenLessonAtLargeText() = verifyJumpSelection(1.3f)
+
+    @Test fun jumpPickerKeepsTheChosenLessonAtMaximumText() = verifyJumpSelection(2f)
 }

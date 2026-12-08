@@ -8,7 +8,6 @@ import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
 import android.provider.Settings
-import android.text.format.DateFormat
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
@@ -123,7 +122,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.time.LocalDate
 import java.time.LocalTime
-import java.time.format.DateTimeFormatter
 
 /**
  * Prayer reminders, iOS Settings grade: the Angelus art at the top, one
@@ -155,7 +153,7 @@ fun RemindersScreen(
     val app = context.applicationContext
     val scope = rememberCoroutineScope()
     val languageCode = lang.code
-    val is24h = remember(context) { DateFormat.is24HourFormat(context) }
+    val is24h = com.example.ui.components.rememberClock24Hour()
 
     val store = remember(app) { ReminderStore(app) }
     val prefs by store.reminders.collectAsState(initial = null)
@@ -206,7 +204,7 @@ fun RemindersScreen(
     fun hasCalendarPermissions(): Boolean =
         ContextCompat.checkSelfPermission(context, Manifest.permission.READ_CALENDAR) == PackageManager.PERMISSION_GRANTED &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_CALENDAR) == PackageManager.PERMISSION_GRANTED
-    val notificationGranted = remember(permissionTick) { hasNotificationPermission() && ReminderScheduler.notificationsAvailable(context) }
+    val notificationGranted = remember(permissionTick) { reminderNotificationsAllowed(context) }
     val exactAlarmGranted = remember(permissionTick) { hasExactAlarmPermission() }
 
     fun timeOf(r: DevotionReminder): Pair<Int, Int> {
@@ -282,17 +280,9 @@ fun RemindersScreen(
         readFailure -> lang.pick3("Recordatorios no disponibles", "Reminders unavailable", "Lembretes indisponíveis")
         enabledCount == null -> null
         enabledCount == 0 -> lang.pick3("Ningún recordatorio programado", "No reminders scheduled", "Nenhum lembrete agendado")
-        !notificationGranted -> lang.pick3(
-            if (enabledCount == 1) "1 programado · activa las notificaciones" else "$enabledCount programados · activa las notificaciones",
-            if (enabledCount == 1) "1 scheduled · turn on notifications" else "$enabledCount scheduled · turn on notifications",
-            if (enabledCount == 1) "1 agendado · ative as notificações" else "$enabledCount agendados · ative as notificações"
-        )
+        !notificationGranted -> reminderCountLabel(enabledCount, false, lang) + " · " + reminderPermissionHint(lang)
         else -> {
-            val active = lang.pick3(
-                if (enabledCount == 1) "1 activo" else "$enabledCount activos",
-                "$enabledCount on",
-                if (enabledCount == 1) "1 ativo" else "$enabledCount ativos"
-            )
+            val active = reminderCountLabel(enabledCount, true, lang)
             if (next != null) {
                 val (r, t) = next
                 "$active · " + lang.pick3("Próximo: ", "Next: ", "Próximo: ") +
@@ -491,13 +481,6 @@ fun RemindersScreen(
                             "Escolha uma hora para rezar e avisaremos você."
                         ),
                         modifier = Modifier.testTag("reminders_empty")
-                    )
-                    AppSecondaryCapsule(
-                        label = lang.pick3("Activar el Ángelus", "Turn on the Angelus", "Ativar o Ângelus"),
-                        onClick = {
-                            ReminderCatalog.DEFAULTS.first { it.id == "angelus_midday" }.let { onToggle(it, true) }
-                        },
-                        tag = "reminders_enable_angelus"
                     )
                 }
             }
@@ -1161,10 +1144,27 @@ private fun WheelColumn(
 
 // ------------------------------------------------------------------ helpers
 
-/** "6:00" / "06:00" in 24 h, "6:00 AM" in 12 h. */
+/** Same runtime permission and app/channel checks for every reminder summary. */
+internal fun reminderNotificationsAllowed(context: Context): Boolean =
+    (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED) &&
+        ReminderScheduler.notificationsAvailable(context)
+
+internal fun reminderCountLabel(count: Int, notificationGranted: Boolean, language: AppLanguage): String =
+    if (notificationGranted) language.pick3(
+        if (count == 1) "1 activo" else "$count activos", "$count on",
+        if (count == 1) "1 ativo" else "$count ativos"
+    ) else language.pick3(
+        if (count == 1) "1 programado" else "$count programados", "$count scheduled",
+        if (count == 1) "1 agendado" else "$count agendados"
+    )
+
+internal fun reminderPermissionHint(language: AppLanguage): String =
+    language.pick3("Activa las notificaciones", "Turn on notifications", "Ative as notificações")
+
+/** The shared device-aware clock formatter, including notice settings and time pickers. */
 internal fun clock(hour: Int, minute: Int, is24h: Boolean, lang: AppLanguage): String =
-    LocalTime.of(hour.coerceIn(0, 23), minute.coerceIn(0, 59))
-        .format(DateTimeFormatter.ofPattern(if (is24h) "H:mm" else "h:mm a", calendarLocale(lang)))
+    com.example.ui.components.TextFormat.clock(hour, minute, lang, is24h)
 
 /** The next enabled reminder to ring from now, with its time. */
 private fun nextReminder(prefs: Map<String, ReminderPref>): Pair<DevotionReminder, LocalTime>? {

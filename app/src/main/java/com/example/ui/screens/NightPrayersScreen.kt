@@ -346,7 +346,7 @@ internal fun LazyListScope.morningRitual(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 Icon(Icons.Outlined.WbTwilight, null, tint = design.palette.accent, modifier = Modifier.size(24.dp))
-                Text(language.pick("Ritual de la mañana", "Morning Ritual", "Ritual da Manhã"),
+                Text(language.pick("Ritual de la mañana", "Morning ritual", "Ritual da manhã"),
                     style = styles.headline, color = design.palette.textPrimary, modifier = Modifier.weight(1f))
                 Icon(Icons.Outlined.KeyboardArrowDown, null, tint = design.palette.textSecondary,
                     modifier = Modifier.size(24.dp).graphicsLayer { rotationZ = if (expanded) 180f else 0f })

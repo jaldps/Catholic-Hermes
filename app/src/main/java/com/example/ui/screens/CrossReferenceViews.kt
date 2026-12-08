@@ -24,7 +24,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Headphones
 import androidx.compose.material.icons.outlined.Hub
-import androidx.compose.material.icons.outlined.IosShare
+import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -151,7 +151,7 @@ fun VerseSheet(
                 clipboard.setText(AnnotatedString("«$text» — $cite"))
                 copied = true
             }
-            SheetAction(Icons.Outlined.IosShare, currentLanguage.say("Compartir", "Share", "Partilhar"), "verse_share") {
+            SheetAction(Icons.Outlined.Share, currentLanguage.say("Compartir", "Share", "Partilhar"), "verse_share") {
                 runCatching {
                     val send = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"

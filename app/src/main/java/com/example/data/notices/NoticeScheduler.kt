@@ -98,6 +98,14 @@ object NoticeScheduler {
         store: NoticeStore = NoticeStore(context.applicationContext),
         now: Calendar = Calendar.getInstance(),
         catalog: NoticesCatalog = NoticesCatalog.default
+    ): Int = scheduleEnabled(context, store, now, catalog, ::monthlySeries)
+
+    internal suspend fun scheduleEnabled(
+        context: Context,
+        store: NoticeStore,
+        now: Calendar,
+        catalog: NoticesCatalog,
+        readMonthlySeries: suspend (Context) -> Map<FirstMonthPractice, FirstMonthSeries>
     ): Int = reconciliation.withLock {
         val app = context.applicationContext
         val settings = store.settings.first()
@@ -107,7 +115,13 @@ object NoticeScheduler {
             .getOrDefault(com.example.data.liturgy.CalendarRules()) else com.example.data.liturgy.CalendarRules()
         val noticeContext = NoticeContext(rules, settings.obligationDays, obligationFollowTransfer = settings.obligationFollowTransfer,
             fridayPenance = settings.fridayPenance,
-            firstMonthSeries = if (settings.pref(NoticeType.FIRST_FRIDAY_SATURDAY).enabled) monthlySeries(app) else emptyMap())
+            firstMonthSeries = if (settings.pref(NoticeType.FIRST_FRIDAY_SATURDAY).enabled) {
+                runCatching { readMonthlySeries(app) }.getOrElse { error ->
+                    if (error is kotlinx.coroutines.CancellationException) throw error
+                    AppLog.failure(LogEvent.REMINDER_SCHEDULE, error)
+                    emptyMap()
+                }
+            } else emptyMap())
         var scheduled = 0
         for (type in NoticeType.entries) {
             val pref = settings.pref(type)

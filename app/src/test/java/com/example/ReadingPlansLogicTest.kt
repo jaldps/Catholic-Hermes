@@ -137,6 +137,36 @@ class ReadingPlansLogicTest {
         assertEquals("CEC 8", ReadingPlanLinks.catechismLabel(8..8, AppLanguage.ES))
     }
 
+    @Test fun crossChapterPlanTargetsKeepTheConvertedEndChapter() {
+        val target = ReadingPlanLinks.bibleTarget("joh 18:1-19:42", "es.lbl")!!
+        assertEquals(18, target.chapter)
+        assertEquals(19, target.endChapter)
+        assertTrue(target.continuesInAnotherChapter)
+        assertTrue(ReadingPlanLinks.bibleTarget("psa 119:89-176", "bundled-es")!!.continuesInAnotherChapter.not())
+        assertTrue(ReadingPlanLinks.bibleTarget("isa 7:10-14; 8:10", "es.lbl")!!.continuesInAnotherChapter)
+    }
+
+    @Test fun auditedPsalmDaysPreserveThePortionInTheChosenEdition() {
+        val plan = ReadingPlansCatalog.default.load()!!.first()
+        fun target(day: Int, edition: String) = ReadingPlanLinks.bibleTarget(plan.day(day)!!.readings.last(), edition)!!
+        for (edition in listOf("bundled-es", "bundled-en", "bundled-pt", "en.drbcr")) {
+            assertEquals(114, target(233, edition).chapter)
+            assertEquals(115, target(233, edition).endChapter)
+            assertEquals(146, target(296, edition).chapter)
+            assertEquals(147, target(296, edition).endChapter)
+            val boundary = if (edition == "bundled-en") 20 else 21
+            assertEquals(boundary, target(17, edition).endVerse)
+            assertEquals(boundary + 1, target(19, edition).verse)
+            assertEquals(8, target(229, edition).endVerse)
+            assertEquals(9, target(230, edition).verse)
+            assertEquals(88, target(238, edition).endVerse)
+            assertEquals(89, target(240, edition).verse)
+            assertEquals(176, target(240, edition).endVerse)
+        }
+        assertEquals(10, target(19, "es.lbl").chapter)
+        assertNull(target(19, "es.lbl").verse)
+    }
+
     @Test fun psalm23InTheBundledSpanishEditionIsTheShepherdAndPsalm51TheMiserere() {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val provider = BibleTextProvider(app, BibleEditionCatalog(app))

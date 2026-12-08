@@ -133,7 +133,11 @@ class FullAppScreenshotTest {
         TimeZone.setDefault(zone)
     }
 
-    @After fun restoreTimeZone() { TimeZone.setDefault(previousTimeZone) }
+    @After fun restoreTimeZone() {
+        TimeZone.setDefault(previousTimeZone)
+        com.example.ui.screens.saintsStartDateForTests = null
+        com.example.ui.screens.saintsStartMonthForTests = null
+    }
 
 
     private val outputDir = File(System.getProperty("fixOne.shotsOutput", "build/screenshots/app")).also { it.mkdirs() }
@@ -187,6 +191,7 @@ class FullAppScreenshotTest {
         )
         val shotTime = shotDate.atTime(CAPTURE_HOUR, 0).atZone(ZoneId.systemDefault())
         com.example.ui.screens.saintsStartMonthForTests = shotDate.monthValue
+        com.example.ui.screens.saintsStartDateForTests = shotDate
         val date = com.example.data.liturgy.CalendarDate(shotDate.year, shotDate.monthValue, shotDate.dayOfMonth)
         val repository = CatholicDataRepository(context, dateProvider = { date }).apply { setLanguage(language) }
         val liturgicalColorHex = runCatching {
@@ -315,6 +320,19 @@ class FullAppScreenshotTest {
                         if (landscape) {
                             androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications()
                             view.draw(Canvas(it)) // Warm recorded decorative layers before the final native frame.
+                        }
+                    }
+                }
+                if (destination == AppDestination.SAINTS && !landscape) {
+                    val celebrations = com.example.ui.screens.saintCelebrations()
+                    val anchor = com.example.ui.screens.saintsDayAnchor(celebrations, shotDate)
+                    val entry = celebrations.firstOrNull { it.month == shotDate.monthValue && it.day == anchor }
+                    if (entry != null) {
+                        val row = compose.onNodeWithTag("saint_row_${entry.key}", useUnmergedTree = true)
+                        row.assertIsDisplayed()
+                        val back = compose.onNodeWithTag("nav_back", useUnmergedTree = true)
+                        check(row.getUnclippedBoundsInRoot().top >= back.getUnclippedBoundsInRoot().bottom + 8.dp) {
+                            "Today's saint is obscured by the floating back control"
                         }
                     }
                 }

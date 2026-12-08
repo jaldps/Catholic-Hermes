@@ -20,7 +20,7 @@
     <string name="widget_clock_prayer_now">Agora: %1$s</string>
     <string name="widget_clock_prayer_preview">Agora: Ângelus</string>
     <string name="widget_clock_weather_setup">Adicionar clima</string>
-    <string name="widget_clock_weather_unavailable">Clima indisponível</string>
+    <string name="widget_clock_weather_unavailable">Sem dados</string>
     <string name="widget_clock_weather_unavailable_desc">Clima indisponível em %1$s. Toque para trocar a cidade.</string>
     <string name="widget_clock_weather_desc">%1$s: %2$s, %3$d %4$s. Toque para trocar a cidade.</string>
     <string name="widget_clock_temperature">%1$s %2$d%3$s</string>
