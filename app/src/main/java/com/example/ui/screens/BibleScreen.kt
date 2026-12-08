@@ -2162,10 +2162,10 @@ internal fun DailyMissalView(
     val p = design.palette
     val styles = LocalAppTextStyles.current
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
 
     val isoToday = "%04d-%02d-%02d".format(java.util.Locale.ROOT, date.year, date.month, date.day)
+    val scope = rememberCoroutineScope()
     val localDate = java.time.LocalDate.of(date.year, date.month, date.day)
     val store = LocalPreferencesStore.current
     var previewPreference by rememberSaveable { mutableStateOf(MassReadingPreference.VATICAN) }
@@ -2263,28 +2263,49 @@ internal fun DailyMissalView(
     val lessonsStart = headerItems + 1 + if (serviceGuidance != null) 1 else 0
     // A short final reading may not reach the top because the list ends.
     // Keep that explicit selection only while its clamped scroll position holds.
-    var clampedJump by remember(lessons, lessonsStart) { mutableStateOf<Triple<Int, Int, Int>?>(null) }
-    LaunchedEffect(clampedJump) {
-        val anchor = clampedJump ?: return@LaunchedEffect
-        snapshotFlow { listState.firstVisibleItemIndex to listState.firstVisibleItemScrollOffset }
-            .collect { position ->
-                if (position != (anchor.second to anchor.third)) clampedJump = null
-            }
-    }
-    val currentLesson by remember(lessons, lessonsStart) {
-        derivedStateOf {
-            val first = listState.firstVisibleItemIndex
-            val anchor = clampedJump
-            if (anchor != null && first == anchor.second &&
-                listState.firstVisibleItemScrollOffset == anchor.third) anchor.first
-            else lessons.indices.lastOrNull { lessonsStart + it <= first } ?: 0
-        }
-    }
-
     val showMassBar = !loading && lessons.isNotEmpty() && (speech.available || lessons.size > 1)
     val bottomInset = appDockInset()
     val density = LocalDensity.current
     var massBarHeight by remember(bottomInset) { mutableStateOf(bottomInset + 88.dp) }
+    fun lessonVisible(index: Int): Boolean {
+        val layout = listState.layoutInfo
+        val obscured = if (showMassBar) with(density) { massBarHeight.roundToPx() } else 0
+        return layout.visibleItemsInfo.any {
+            it.key == "lesson_$index" && it.offset + it.size > layout.viewportStartOffset &&
+                it.offset < layout.viewportEndOffset - obscured
+        }
+    }
+    var clampedJump by remember(owner, preference, sourced, lessonsStart, loading) { mutableStateOf<Triple<Int, Int, Int>?>(null) }
+    var requestedJump by remember(owner, preference, sourced, lessonsStart, loading) { mutableStateOf<Pair<Int, Int>?>(null) }
+    val reduceMotion = design.reduceMotion
+    LaunchedEffect(owner, preference, sourced, lessonsStart, loading, requestedJump) {
+        val request = requestedJump ?: return@LaunchedEffect
+        val i = request.first
+        clampedJump = null
+        val target = lessonsStart + i
+        if (reduceMotion) listState.scrollToItem(target) else listState.animateScrollToItem(target)
+        if (listState.firstVisibleItemIndex != target && lessonVisible(i)) {
+            clampedJump = Triple(i, listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset)
+        }
+    }
+    LaunchedEffect(owner, preference, sourced, lessonsStart, loading, clampedJump, massBarHeight, density) {
+        val anchor = clampedJump ?: return@LaunchedEffect
+        snapshotFlow { listState.firstVisibleItemIndex == anchor.second &&
+            listState.firstVisibleItemScrollOffset == anchor.third && lessonVisible(anchor.first) }
+            .collect { valid ->
+                if (!valid && clampedJump == anchor) clampedJump = null
+            }
+    }
+    val currentLesson by remember(owner, preference, sourced, lessonsStart, loading, massBarHeight, density) {
+        derivedStateOf {
+            val first = listState.firstVisibleItemIndex
+            val anchor = clampedJump
+            if (anchor != null && first == anchor.second &&
+                listState.firstVisibleItemScrollOffset == anchor.third && lessonVisible(anchor.first)) anchor.first
+            else lessons.indices.lastOrNull { lessonsStart + it <= first } ?: 0
+        }
+    }
+
     val massPadding = if (showMassBar) object : PaddingValues by contentPadding {
         override fun calculateBottomPadding() = maxOf(contentPadding.calculateBottomPadding(), massBarHeight + 32.dp)
     } else contentPadding
@@ -2599,15 +2620,7 @@ internal fun DailyMissalView(
                                 selected = i == currentLesson,
                                 tag = "missal_jump_$i",
                                 onClick = {
-                                    scope.launch {
-                                        clampedJump = null
-                                        val target = lessonsStart + i
-                                        listState.animateScrollToItem(target)
-                                        if (listState.firstVisibleItemIndex != target &&
-                                            listState.layoutInfo.visibleItemsInfo.any { it.index == target }) {
-                                            clampedJump = Triple(i, listState.firstVisibleItemIndex, listState.firstVisibleItemScrollOffset)
-                                        }
-                                    }
+                                    requestedJump = i to ((requestedJump?.second ?: 0) + 1)
                                 }
                             )
                         }

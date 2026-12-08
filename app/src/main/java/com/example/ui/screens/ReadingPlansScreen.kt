@@ -319,8 +319,15 @@ private fun PlanDetail(
     var confirmRestart by rememberSaveable(plan.id) { mutableStateOf(false) }
     val day = plan.day(viewDay)
     val isDone = viewDay in state.done
-    val chips = rememberLazyListState(initialFirstVisibleItemIndex = (viewDay - 1).coerceAtLeast(0))
-    LaunchedEffect(viewDay) { chips.animateScrollToItem((viewDay - 1).coerceAtLeast(0)) }
+    // Index 0 is the Today chip; the numbered days start at index 1.
+    val chips = rememberLazyListState(initialFirstVisibleItemIndex = viewDay)
+    LaunchedEffect(viewDay, design.reduceMotion) {
+        // Do not animate an already visible selection (including direct chip taps).
+        if (chips.layoutInfo.visibleItemsInfo.none { it.key == viewDay }) {
+            if (design.reduceMotion) chips.scrollToItem(viewDay)
+            else chips.animateScrollToItem(viewDay)
+        }
+    }
     val catechismStructure = remember { CatechismStructureCatalog.default.structure }
     // The reading whose cross-references are open, by position in the day.
     var xrefIndex by rememberSaveable(plan.id, viewDay) { mutableStateOf<Int?>(null) }

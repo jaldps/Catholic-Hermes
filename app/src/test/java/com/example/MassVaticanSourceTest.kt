@@ -149,6 +149,7 @@ class MassVaticanSourceTest {
         await { compose.onAllNodesWithTag("missal_jump_picker").fetchSemanticsNodes().isNotEmpty() }
         val picker = compose.onNodeWithTag("missal_jump_picker")
         val labels = listOf("1.ª lectura", "Salmo", "2.ª lectura", "Evangelio")
+        val citations = listOf("Hch 1, 1-11", "Sal 46, 2-3", "Ef 1, 17-23", "Mt 28, 16-20")
         // Move forward and back, including the short final reading (scroll can clamp).
         for (i in listOf(1, 2, 3, 0)) {
             picker.performClick()
@@ -156,6 +157,7 @@ class MassVaticanSourceTest {
             compose.waitForIdle()
             picker.assertTextContains(labels[i])
                 .assertContentDescriptionContains("Ir a la lectura · ${labels[i]}")
+            compose.onNodeWithText(citations[i], useUnmergedTree = true).assertIsDisplayed()
             picker.performClick()
             compose.onNodeWithTag("missal_jump_$i").assertIsSelected().performClick()
             compose.waitForIdle()
