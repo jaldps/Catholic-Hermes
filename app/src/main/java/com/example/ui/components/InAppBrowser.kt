@@ -40,7 +40,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,28 +73,13 @@ import com.example.ui.theme.LocalAppTextStyles
  * [readerMode] keeps the legibility pass old Vatican pages need (larger
  * type, wrapped tables). Embeds that lay themselves out — a map — pass false.
  */
+@SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun InAppBrowserDialog(
     url: String,
     onDismiss: () -> Unit,
     currentLanguage: AppLanguage = AppLanguage.ES,
     readerMode: Boolean = true
-) {
-    InAppBrowser(url, onDismiss, currentLanguage, Modifier.fillMaxSize(), readerMode, modal = true)
-}
-
-@SuppressLint("SetJavaScriptEnabled")
-@Composable
-internal fun InAppBrowser(
-    url: String,
-    onDismiss: () -> Unit,
-    currentLanguage: AppLanguage,
-    modifier: Modifier,
-    readerMode: Boolean = false,
-    modal: Boolean = false,
-    title: String? = null,
-    onUserNavigate: ((source: String?, target: Uri) -> Boolean)? = null,
-    headerContent: (@Composable () -> Unit)? = null
 ) {
     fun pick(es: String, en: String, pt: String) = when (currentLanguage) {
         AppLanguage.ES -> es
@@ -107,7 +91,6 @@ internal fun InAppBrowser(
     val p = design.palette
     val context = LocalContext.current
 
-    val navigate by rememberUpdatedState(onUserNavigate)
     var webView by remember { mutableStateOf<WebView?>(null) }
     var pageTitle by remember { mutableStateOf("") }
     var currentUrl by remember { mutableStateOf(url) }
@@ -130,9 +113,21 @@ internal fun InAppBrowser(
         }
     }
 
-    val content: @Composable () -> Unit = {
+    Dialog(
+        // Back walks the page's own history first, then closes.
+        onDismissRequest = {
+            val view = webView
+            if (view != null && view.canGoBack() && !failed) view.goBack() else onDismiss()
+        },
+        properties = DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
+            dismissOnClickOutside = false
+        )
+    ) {
         Column(
-            modifier
+            Modifier
+                .fillMaxSize()
                 .lumenCanvas()
                 .testTag("in_app_browser")
         ) {
@@ -141,7 +136,7 @@ internal fun InAppBrowser(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .then(if (modal) Modifier.statusBarsPadding() else Modifier)
+                        .statusBarsPadding()
                         .padding(horizontal = design.spacing.gutter - 6.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -156,7 +151,7 @@ internal fun InAppBrowser(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = title ?: pageTitle.ifBlank {
+                            text = pageTitle.ifBlank {
                                 if (loading) pick("Cargando…", "Loading…", "Carregando…") else host
                             },
                             style = styles.subhead.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold),
@@ -194,7 +189,6 @@ internal fun InAppBrowser(
                         tag = "in_app_browser_external"
                     )
                 }
-                headerContent?.invoke()
                 // Hairline progress while loading; the separator at rest.
                 Box(Modifier.fillMaxWidth().height(2.dp)) {
                     FadeVisibility(
@@ -215,22 +209,8 @@ internal fun InAppBrowser(
             }
 
             // -------------------------------------------------------- page
-            Box(Modifier.fillMaxWidth().weight(1f).then(if (modal) Modifier.navigationBarsPadding() else Modifier)) {
+            Box(Modifier.fillMaxWidth().weight(1f).navigationBarsPadding()) {
                 AndroidView(
-                    update = { view ->
-                        if (view.tag != url) {
-                            view.tag = url
-                            progress = 0
-                            if (WebNavigationPolicy.destination(url) == WebNavigationPolicy.Destination.EMBEDDED) {
-                                view.loadUrl(url)
-                            } else {
-                                view.stopLoading()
-                                blocked = true
-                                failed = true
-                                loading = false
-                            }
-                        }
-                    },
                     factory = { ctx ->
                         WebView(ctx).apply {
                             setBackgroundColor(p.canvas.toArgb())
@@ -252,8 +232,7 @@ internal fun InAppBrowser(
                             webViewClient = object : WebViewClient() {
                                 override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean {
                                     return when (WebNavigationPolicy.destination(request.url.toString(), request.hasGesture(), request.isForMainFrame)) {
-                                        WebNavigationPolicy.Destination.EMBEDDED ->
-                                            request.isForMainFrame && request.hasGesture() && navigate?.invoke(view?.url, request.url) == true
+                                        WebNavigationPolicy.Destination.EMBEDDED -> false
                                         WebNavigationPolicy.Destination.EXTERNAL -> {
                                             runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, request.url).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                             true
@@ -313,15 +292,8 @@ internal fun InAppBrowser(
                                     }
                                 }
                             }
-                            if (WebNavigationPolicy.destination(url) == WebNavigationPolicy.Destination.EMBEDDED) {
-                                tag = url
-                                loadUrl(url)
-                            } else {
-                                tag = url
-                                blocked = true
-                                failed = true
-                                loading = false
-                            }
+                            if (WebNavigationPolicy.destination(url) == WebNavigationPolicy.Destination.EMBEDDED) loadUrl(url)
+                            else { blocked = true; failed = true; loading = false }
                             webView = this
                         }
                     },
@@ -392,24 +364,6 @@ internal fun InAppBrowser(
                 }
             }
         }
-    }
-
-    if (modal) {
-        Dialog(
-            // Back walks the page's own history first, then closes.
-            onDismissRequest = {
-                val view = webView
-                if (view != null && view.canGoBack() && !failed) view.goBack() else onDismiss()
-            },
-            properties = DialogProperties(
-                usePlatformDefaultWidth = false,
-                decorFitsSystemWindows = false,
-                dismissOnClickOutside = false
-            ),
-            content = content
-        )
-    } else {
-        content()
     }
 }
 

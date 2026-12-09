@@ -18,14 +18,11 @@ import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
-internal const val ParishUserAgent = "Catholic1-Android (https://github.com/jaldps/Catholic-Hermes)"
-
 /** A place name resolved to coordinates. */
 data class GeocodedPlace(
     val displayName: String,
     val latitude: Double,
-    val longitude: Double,
-    val approximate: Boolean = false
+    val longitude: Double
 )
 
 sealed interface ParishLookupResult {
@@ -45,7 +42,7 @@ class ParishFinder(
 ) {
 
     companion object {
-        private const val USER_AGENT = ParishUserAgent
+        private const val USER_AGENT = "Catholic1 (Catholic companion app; github.com/jaldps/Catholic-Hermes)"
 
         // Several mirrors run the same API; a busy one answers 429 or drops the
         // connection, so the next is tried in turn.

@@ -149,25 +149,6 @@ class ParishDirectory(
         return result
     }
 
-    /** Preserve the official local directory shipped in 2.6.6 as a separate source. */
-    internal suspend fun officialCanoas(place: GeocodedPlace, now: Instant): List<ParishVisit> {
-        val nearby = place.approximate &&
-            kotlin.math.abs(place.latitude - Canoas.latitude) <= 0.026 &&
-            kotlin.math.abs(place.longitude - Canoas.longitude) <= 0.030
-        if (!place.isCanoas() && !nearby) return emptyList()
-        return withTimeoutOrNull(8_000L) {
-            try {
-                val html = client.awaitText(canoasDirectoryRequest(), 512 * 1024)
-                    ?: return@withTimeoutOrNull emptyList()
-                parseCanoasDirectory(html, now.atZone(ZoneId.of("America/Sao_Paulo")).dayOfWeek)
-            } catch (e: CancellationException) {
-                throw e
-            } catch (_: Exception) {
-                emptyList()
-            }
-        }.orEmpty()
-    }
-
     suspend fun find(place: GeocodedPlace, radiusKm: Int = 10, osmOnly: Boolean = false): ParishLookupResult {
         if (place.latitude !in -90.0..90.0 || place.longitude !in -180.0..180.0 || radiusKm !in 1..25)
             return ParishLookupResult.Failure("invalid location")
