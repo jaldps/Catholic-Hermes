@@ -33,7 +33,10 @@ class ParishFinderTest {
     private fun client(fastHost: String?) = OkHttpClient.Builder()
         .addInterceptor { chain ->
             val host = chain.request().url.host
-            if (host != fastHost) Thread.sleep(120_000)
+            if (host != fastHost) {
+                while (!chain.call().isCanceled()) Thread.sleep(10)
+                throw java.io.IOException("Cancelled test call")
+            }
             Response.Builder()
                 .request(chain.request())
                 .protocol(Protocol.HTTP_1_1)
@@ -60,5 +63,28 @@ class ParishFinderTest {
         assertTrue("expected success, got $result", result is ParishLookupResult.Success)
         assertEquals("Parroquia de San José", (result as ParishLookupResult.Success).parishes.first().name)
         assertTrue("took ${seconds}s; the mirrors must be asked at once", seconds < 5)
+    }
+
+    @Test
+    fun osmOnlyIdentifiesExplicitCatholicChurchesAndDoesNotInventMassTimes() {
+        val body = """
+            {"elements":[
+              {"type":"relation","id":1,"center":{"lat":19.43,"lon":-99.13},
+               "tags":{"name":"Catholic church","denomination":"roman_catholic","religion":"christian",
+                       "mass_times":"Su 10:00","service_times":"Fr 18:00","opening_hours":"Mo-Su 08:00-20:00"}},
+              {"type":"node","id":2,"lat":19.43,"lon":-99.13,
+               "tags":{"name":"Unknown denomination","religion":"christian"}},
+              {"type":"node","id":3,"lat":19.43,"lon":-99.13,
+               "tags":{"name":"Old Catholic church","denomination":"old_catholic"}},
+              {"type":"way","id":4,"center":{"lat":19.44,"lon":-99.13},
+               "tags":{"name":"Catholic chapel","denomination":"catholic","service_times":"Su 09:00","opening_hours":"24/7"}}
+            ]}
+        """.trimIndent()
+        val rows = ParishFinder().parseOverpass(body, 19.43, -99.13)
+        assertEquals(listOf("osm_relation_1", "osm_way_4"), rows.map { it.id })
+        assertEquals("Su 10:00", rows[0].massTimes)
+        assertEquals("Fr 18:00", rows[0].generalServices)
+        assertEquals("", rows[1].massTimes)
+        assertEquals("Su 09:00", rows[1].generalServices)
     }
 }

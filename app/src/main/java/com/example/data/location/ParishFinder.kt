@@ -1,22 +1,15 @@
 package com.example.data.location
 
-import com.example.data.models.NearbyParish
+import com.example.data.network.awaitText
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.selects.select
-import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
-import okhttp3.Call
-import okhttp3.Callback
 import okhttp3.FormBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
-import okhttp3.Response
-import java.io.IOException
-import kotlin.coroutines.resume
-import kotlin.coroutines.resumeWithException
 import org.json.JSONObject
 import java.util.concurrent.TimeUnit
 import kotlin.math.asin
@@ -33,7 +26,7 @@ data class GeocodedPlace(
 )
 
 sealed interface ParishLookupResult {
-    data class Success(val parishes: List<NearbyParish>) : ParishLookupResult
+    data class Success(val parishes: List<DirectoryParish>) : ParishLookupResult
     data class Empty(val searchedRadiusKm: Int) : ParishLookupResult
     data class Failure(val reason: String) : ParishLookupResult
 }
@@ -41,27 +34,27 @@ sealed interface ParishLookupResult {
 /**
  * Finds Catholic churches near a coordinate from OpenStreetMap.
  *
- * Overpass and Nominatim are used rather than Google Places because they need
- * no API key and no billing account, so the feature works in a build anyone can
- * compile. Both are community-run: the client identifies itself, keeps the
- * radius modest and accepts a slow reply instead of hammering them.
+ * Overpass is the fallback to the Catholic schedule directory.
+ * Community-run endpoints: bounded, explicitly requested lookups only.
  */
 class ParishFinder(
     private val client: OkHttpClient = defaultClient()
 ) {
 
     companion object {
-        private const val USER_AGENT = "SanctaFides/1.0 (Catholic companion app)"
+        private const val USER_AGENT = "Catholic1 (Catholic companion app; github.com/jaldps/Catholic-Hermes)"
 
         // Several mirrors run the same API; a busy one answers 429 or drops the
         // connection, so the next is tried in turn.
         private val OVERPASS_ENDPOINTS = listOf(
             "https://overpass-api.de/api/interpreter",
-            "https://overpass.kumi.systems/api/interpreter",
             "https://overpass.private.coffee/api/interpreter"
         )
-
-        private const val NOMINATIM = "https://nominatim.openstreetmap.org/search"
+        // Explicitly Catholic denominations only; do not infer from a church name.
+        private val CATHOLIC_DENOMINATIONS = setOf("catholic", "roman_catholic", "latin_catholic",
+            "eastern_catholic", "greek_catholic", "ukrainian_greek_catholic", "maronite",
+            "melkite", "syro_malabar", "syro_malankara", "chaldean", "coptic_catholic",
+            "armenian_catholic", "syriac_catholic")
 
         /** Seconds before the whole lookup gives up, mirrors tried and all. */
         private const val OVERALL_TIMEOUT_MS = 20_000L
@@ -77,42 +70,11 @@ class ParishFinder(
             .build()
     }
 
-    /** Resolves a typed "city, region, country" to coordinates. */
-    suspend fun geocode(query: String): GeocodedPlace? = withContext(Dispatchers.IO) {
-        if (query.isBlank()) return@withContext null
-        withTimeoutOrNull(OVERALL_TIMEOUT_MS) { geocodeInner(query) }
-    }
-
-    private suspend fun geocodeInner(query: String): GeocodedPlace? {
-        val url = "$NOMINATIM?q=${encode(query)}&format=json&limit=1"
-        val request = Request.Builder()
-            .url(url)
-            .header("User-Agent", USER_AGENT)
-            .build()
-        return runCatchingNonCancel {
-            client.newCall(request).await().use { response ->
-                if (!response.isSuccessful) return@use null
-                val body = response.body?.string().orEmpty()
-                val array = org.json.JSONArray(body)
-                if (array.length() == 0) return@use null
-                val first = array.getJSONObject(0)
-                GeocodedPlace(
-                    displayName = first.optString("display_name"),
-                    latitude = first.optString("lat").toDoubleOrNull() ?: return@use null,
-                    longitude = first.optString("lon").toDoubleOrNull() ?: return@use null
-                )
-            }
-        }
-    }
-
     /**
      * Catholic churches within [radiusKm] of a point, nearest first.
      *
-     * The query asks for `religion=christian` and filters denomination in code
-     * rather than in the query, because a great many churches in OSM carry no
-     * denomination tag at all; excluding them server-side would hide most
-     * parishes in much of the world. Anything explicitly tagged as another
-     * denomination is dropped.
+     * Query explicit Catholic denomination tags on nodes, ways and relations.
+     * Missing denomination is not enough to advertise a Catholic parish.
      */
     suspend fun findNearby(
         latitude: Double,
@@ -128,14 +90,14 @@ class ParishFinder(
         longitude: Double,
         radiusKm: Int
     ): ParishLookupResult {
+        if (latitude !in -90.0..90.0 || longitude !in -180.0..180.0 || radiusKm !in 1..25)
+            return ParishLookupResult.Failure("invalid location")
         val radiusMeters = radiusKm * 1000
+        val denominations = CATHOLIC_DENOMINATIONS.joinToString("|")
         val query = """
             [out:json][timeout:20];
-            (
-              node["amenity"="place_of_worship"]["religion"="christian"](around:$radiusMeters,$latitude,$longitude);
-              way["amenity"="place_of_worship"]["religion"="christian"](around:$radiusMeters,$latitude,$longitude);
-            );
-            out center tags 120;
+            nwr["amenity"="place_of_worship"]["denomination"~"^($denominations)$"](around:$radiusMeters,$latitude,$longitude);
+            out center 120;
         """.trimIndent()
 
         // All mirrors are asked at once and the first usable answer wins. Asked
@@ -146,18 +108,22 @@ class ParishFinder(
                 async { askMirror(endpoint, query, latitude, longitude, radiusKm) }
             }.toMutableList()
             var lastFailure: ParishLookupResult = ParishLookupResult.Failure("unreachable")
+            var empty: ParishLookupResult.Empty? = null
             while (attempts.isNotEmpty()) {
                 val (finished, outcome) = select {
                     attempts.forEach { attempt -> attempt.onAwait { attempt to it } }
                 }
                 attempts.remove(finished)
-                if (outcome !is ParishLookupResult.Failure) {
-                    attempts.forEach { it.cancel() }
-                    return@coroutineScope outcome
+                when (outcome) {
+                    is ParishLookupResult.Success -> {
+                        attempts.forEach { it.cancel() }
+                        return@coroutineScope outcome
+                    }
+                    is ParishLookupResult.Empty -> empty = outcome
+                    is ParishLookupResult.Failure -> lastFailure = outcome
                 }
-                lastFailure = outcome
             }
-            lastFailure
+            empty ?: lastFailure
         }
     }
 
@@ -173,37 +139,30 @@ class ParishFinder(
             .header("User-Agent", USER_AGENT)
             .post(FormBody.Builder().add("data", query).build())
             .build()
-        val body = try {
-            client.newCall(request).await().use { response ->
-                if (!response.isSuccessful) return ParishLookupResult.Failure("HTTP ${response.code}")
-                response.body?.string() ?: return ParishLookupResult.Failure("empty response")
-            }
-        } catch (e: IOException) {
-            return ParishLookupResult.Failure(e.message ?: "network error")
-        }
-        val parsed = runCatching { parseOverpass(body, latitude, longitude) }.getOrNull()
+        val body = client.awaitText(request) ?: return ParishLookupResult.Failure("network or HTTP error")
+        val parsed = runCatching { parseOverpass(body, latitude, longitude).filter { it.distanceKm <= radiusKm } }.getOrNull()
             ?: return ParishLookupResult.Failure("malformed response")
         return if (parsed.isEmpty()) ParishLookupResult.Empty(radiusKm)
         else ParishLookupResult.Success(parsed)
     }
 
-    private fun parseOverpass(
+    internal fun parseOverpass(
         body: String,
         fromLat: Double,
         fromLon: Double
-    ): List<NearbyParish> {
-        val elements = JSONObject(body).optJSONArray("elements") ?: return emptyList()
-        val results = mutableListOf<Pair<Double, NearbyParish>>()
+    ): List<DirectoryParish> {
+        val response = JSONObject(body)
+        require(response.text("remark").isBlank()) { "incomplete Overpass response" }
+        val elements = response.getJSONArray("elements")
+        val results = mutableListOf<DirectoryParish>()
 
         for (i in 0 until elements.length()) {
             val element = elements.optJSONObject(i) ?: continue
             val tags = element.optJSONObject("tags") ?: continue
 
-            val denomination = tags.optString("denomination").lowercase()
-            val isCatholic = denomination.isEmpty() ||
-                denomination.contains("catholic") ||
-                denomination.contains("roman")
-            if (!isCatholic) continue
+            val denomination = tags.text("denomination").lowercase()
+            if (denomination !in CATHOLIC_DENOMINATIONS ||
+                tags.text("religion").let { it.isNotBlank() && it != "christian" }) continue
 
             val lat = element.optDouble("lat").takeIf { !it.isNaN() }
                 ?: element.optJSONObject("center")?.optDouble("lat")?.takeIf { !it.isNaN() }
@@ -212,51 +171,46 @@ class ParishFinder(
                 ?: element.optJSONObject("center")?.optDouble("lon")?.takeIf { !it.isNaN() }
                 ?: continue
 
-            val name = tags.optString("name").ifBlank { continue }
+            if (lat !in -90.0..90.0 || lon !in -180.0..180.0) continue
+            val name = tags.text("name").ifBlank { continue }
+            val type = element.text("type")
+            val id = element.optLong("id")
+            if (type !in setOf("node", "way", "relation") || id <= 0L) continue
             val distanceKm = haversineKm(fromLat, fromLon, lat, lon)
 
-            results += distanceKm to NearbyParish(
-                id = "osm_${element.optString("type")}_${element.optLong("id")}",
+            results += DirectoryParish(
+                id = "osm_${type}_$id",
                 name = name,
-                diocese = tags.optString("diocese").ifBlank {
-                    tags.optString("operator").ifBlank { "" }
-                },
                 address = buildAddress(tags),
-                country = tags.optString("addr:country"),
-                stateOrRegion = tags.optString("addr:state"),
-                city = tags.optString("addr:city"),
+                country = tags.text("addr:country"),
+                region = tags.text("addr:state"),
+                city = tags.text("addr:city"),
                 latitude = lat,
                 longitude = lon,
-                distanceDisplay = formatDistance(distanceKm),
-                // OSM rarely records Mass times. Showing an empty string is
-                // honest; inventing a schedule would send someone to a locked
-                // church.
-                sundayMasses = tags.optString("service_times"),
-                weekdayMasses = "",
-                confessionTimes = "",
-                adorationTimes = "",
-                contactPhone = tags.optString("phone").ifBlank { tags.optString("contact:phone") },
-                isPerpetualAdoration = false
+                distanceKm = distanceKm,
+                // service_times is worship in general, not Sunday Mass.
+                massTimes = tags.text("mass_times"),
+                generalServices = tags.text("service_times"),
+                confessionTimes = tags.text("confession_times"),
+                adorationTimes = tags.text("adoration_times"),
+                phone = tags.text("phone").ifBlank { tags.text("contact:phone") },
+                website = tags.text("website").ifBlank { tags.text("contact:website") },
+                source = ParishSource.OSM,
+                sourceUrl = "https://www.openstreetmap.org/$type/$id"
             )
         }
-        return results.sortedBy { it.first }.map { it.second }
+        return results.distinctBy { it.id }.sortedBy { it.distanceKm }
     }
 
     private fun buildAddress(tags: JSONObject): String {
-        val street = tags.optString("addr:street")
-        val number = tags.optString("addr:housenumber")
-        val city = tags.optString("addr:city")
-        val postcode = tags.optString("addr:postcode")
+        val street = tags.text("addr:street")
+        val number = tags.text("addr:housenumber")
+        val city = tags.text("addr:city")
+        val postcode = tags.text("addr:postcode")
         return listOf(
             listOf(street, number).filter { it.isNotBlank() }.joinToString(" "),
             listOf(postcode, city).filter { it.isNotBlank() }.joinToString(" ")
         ).filter { it.isNotBlank() }.joinToString(", ")
-    }
-
-    private fun formatDistance(km: Double): String = when {
-        km < 1.0 -> "${(km * 1000).toInt()} m"
-        km < 10.0 -> String.format("%.1f km", km)
-        else -> "${km.toInt()} km"
     }
 
     /** Great-circle distance in kilometres. */
@@ -266,32 +220,6 @@ class ParishFinder(
         val dLon = Math.toRadians(lon2 - lon1)
         val a = sin(dLat / 2).pow(2) +
             cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) * sin(dLon / 2).pow(2)
-        return 2 * earthRadiusKm * asin(sqrt(a))
-    }
-
-    private fun encode(value: String): String =
-        java.net.URLEncoder.encode(value, "UTF-8")
-
-    /**
-     * Runs the call asynchronously and cancels it if the coroutine is cancelled.
-     * A blocking execute() cannot be interrupted by withTimeoutOrNull, which only
-     * cancels at suspension points — that is what let the search hang.
-     */
-    private suspend fun Call.await(): Response = suspendCancellableCoroutine { cont ->
-        cont.invokeOnCancellation { cancel() }
-        enqueue(object : Callback {
-            override fun onResponse(call: Call, response: Response) = cont.resume(response)
-            override fun onFailure(call: Call, e: IOException) {
-                if (!cont.isCancelled) cont.resumeWithException(e)
-            }
-        })
-    }
-
-    private inline fun <T> runCatchingNonCancel(block: () -> T?): T? = try {
-        block()
-    } catch (e: kotlinx.coroutines.CancellationException) {
-        throw e
-    } catch (e: Exception) {
-        null
+        return 2 * earthRadiusKm * asin(sqrt(a.coerceIn(0.0, 1.0)))
     }
 }
