@@ -192,7 +192,8 @@ class WidgetShotTest {
                 obligationDays: Set<String> = emptySet()
             ): View {
                 val view = ClockWidget.views(
-                    viewContext, 1, language, date, 4, selectedCity, conditions, transparent, compact, hour,
+                    viewContext, 1, language, date, 4, selectedCity, conditions, transparent,
+                    if (compact) ClockWidget.Size.COMPACT else ClockWidget.Size.TALL, hour,
                     obligationDays = obligationDays
                 ).apply(viewContext, FrameLayout(viewContext))
                 val dateView = view.findViewById<TextView>(R.id.widget_clock_date)
@@ -211,12 +212,14 @@ class WidgetShotTest {
                 }
                 view.findViewById<TextClock>(R.id.widget_clock_time).text = time
                 val massToday = date == sunday || (date == LocalDate.of(2026, 12, 8) && "immaculate_conception" in obligationDays)
-                assertEquals(if (massToday) View.VISIBLE else View.GONE,
-                    view.findViewById<View>(R.id.widget_clock_mass).visibility)
-                val (habits, mass) = when (language) {
-                    AppLanguage.ES -> "Hábitos 4/12" to "Misa hoy"
-                    AppLanguage.EN -> "Habits 4/12" to "Mass today"
-                    AppLanguage.PT -> "Hábitos 4/12" to "Missa hoje"
+                val banner = view.findViewById<TextView>(R.id.widget_clock_observance)
+                val inline = view.findViewById<TextView>(R.id.widget_clock_observance_inline)
+                assertEquals(if (massToday && !compact) View.VISIBLE else View.GONE, banner.visibility)
+                assertEquals(if (massToday && compact) View.VISIBLE else View.GONE, inline.visibility)
+                val (habits, sundayMass) = when (language) {
+                    AppLanguage.ES -> "Hábitos 4/12" to "Misa dominical"
+                    AppLanguage.EN -> "Habits 4/12" to "Sunday Mass"
+                    AppLanguage.PT -> "Hábitos 4/12" to "Missa dominical"
                 }
                 assertEquals(habits, view.findViewById<TextView>(R.id.widget_clock_habits).text.toString())
                 assertEquals("🙂", view.findViewById<TextView>(R.id.widget_clock_habit_face).text.toString())
@@ -225,7 +228,7 @@ class WidgetShotTest {
                 assertTrue(prayer.text.toString().contains(com.example.ui.screens.homePrayerTitle(
                     com.example.ui.screens.homePrayerMoment(hour, false).now,
                     CalendarDate(date.year, date.monthValue, date.dayOfMonth), language)))
-                if (massToday) assertEquals(mass, view.findViewById<TextView>(R.id.widget_clock_mass_label).text.toString())
+                if (date == sunday) assertTrue((if (compact) inline else banner).text.toString().contains(sundayMass))
                 return view
             }
             // A widget hosted by a launcher in English still displays the current app language.

@@ -3,6 +3,8 @@ package com.example.data.news
 import androidx.compose.runtime.compositionLocalOf
 import com.example.data.liturgy.BibleReferenceQuery
 import com.example.data.liturgy.FoundationRef
+import com.example.data.liturgy.PsalmNumbering
+import com.example.data.liturgy.PsalmNumberingMap
 import com.example.data.liturgy.ScriptureRange
 import com.example.data.liturgy.ScriptureReference
 import com.example.data.liturgy.parseFoundation
@@ -52,8 +54,8 @@ private val books by lazy { BibleData.catholicCanonBooks }
 private val bookQuery by lazy { BibleReferenceQuery(books) }
 private val referenceParts = Regex("""^(.+?)\s*(\d{1,3})\s*[:,]\s*(.+)$""")
 private val qualifiers = Regex("""\([^()]*\)""")
-private val versePartSuffix = Regex("""(?<=\d)[a-f]+(?=\s*(?:[.,;:\-–—]|\by\b|$))""", RegexOption.IGNORE_CASE)
-private val spanishConjunction = Regex("""\s+y\s+""", RegexOption.IGNORE_CASE)
+private val versePartSuffix = Regex("""(?<=\d)[a-f]+(?=\s*(?:[.,;:\-–—]|\b[ey]\b|$))""", RegexOption.IGNORE_CASE)
+private val verseConjunction = Regex("""\s+[ey]\s+""", RegexOption.IGNORE_CASE)
 private val spanishChapterSpan = Regex("""\s+[—–]\s+(\d{1,3})\s*,\s*(?=\d)""")
 private val leadingCf = Regex("""^cf\.\s*""", RegexOption.IGNORE_CASE)
 private val ceeAliases = mapOf(
@@ -65,7 +67,11 @@ private val ceeAliases = mapOf(
 )
 
 /** Use whole verses for the bundled reader only. Keep verse-part notation strict when comparing sources. */
-internal fun massCitationReference(citation: String, wholeVerses: Boolean = false): ScriptureReference? {
+internal fun massCitationReference(
+    citation: String,
+    wholeVerses: Boolean = false,
+    platensePsalmNumbering: Boolean = wholeVerses
+): ScriptureReference? {
     val clean = citation.replace(qualifiers, "").trim().let { if (wholeVerses) it.replace(leadingCf, "") else it }
     val match = referenceParts.matchEntire(clean) ?: return null
     val bookLabel = match.groupValues[1].trim()
@@ -77,13 +83,54 @@ internal fun massCitationReference(citation: String, wholeVerses: Boolean = fals
         val read = if (wholeVerses) segment.replace(versePartSuffix, "") else segment
         val withChapter = if (index == 0) "${match.groupValues[2]}:$read"
         else read.trim().replaceFirst(Regex("""^(\d{1,3})\s*,\s*"""), "$1:")
-        withChapter.replace(spanishConjunction, ",").replace(spanishChapterSpan, "-$1:")
+        withChapter.replace(verseConjunction, ",").replace(spanishChapterSpan, "-$1:")
             .replace(Regex("""\s+"""), "").replace('–', '-').replace('—', '-').replace('.', ',')
     }.joinToString(";")
     val reference = ScriptureReference.parse("$bookId $normalized") ?: return null
     val chapterCount = books.first { it.id == bookId }.chaptersCount
     if (reference.ranges.any { it.verseStart == null || it.endChapter > chapterCount }) return null
-    return if (wholeVerses) bundledSpanishPsalmNumbering(reference) else reference
+    return if (platensePsalmNumbering) bundledSpanishPsalmNumbering(reference) else reference
+}
+
+private val dualPsalmChapter = Regex("""\b(\d{1,3})\s*\((\d{1,3})\)""")
+
+/** Opens the Bible at the first cited verse, or the chapter when edition numbering differs. */
+internal fun massBibleLocation(
+    sourced: SourcedMassSection,
+    language: AppLanguage,
+    editionId: String?
+): ScriptureReference? {
+    val (section, origin) = sourced
+    val citation = section.citation.ifBlank { section.heading }
+    val editionNumbering = PsalmNumberingMap.numberingOf(editionId)
+    val sourceNumbering = if (origin != MassReadingOrigin.INCLUDED && language == AppLanguage.EN)
+        PsalmNumbering.HEBREW else PsalmNumbering.VULGATE
+    val reference = massCitationReference(
+        citation, wholeVerses = true,
+        platensePsalmNumbering = origin == MassReadingOrigin.API && language == AppLanguage.ES &&
+            editionNumbering == PsalmNumbering.VULGATE
+    ) ?: bookQuery.parse(citation.replace(qualifiers, "").trim())
+        ?: parseFoundation("${section.heading} ${section.citation}", language, books)
+            .filterIsInstance<FoundationRef.BibleRef>().distinctBy { it.reference }.singleOrNull()?.reference
+        ?: return null
+    if (reference.bookId != "psa") return reference
+    val dual = dualPsalmChapter.find(citation)?.destructured
+    val (primary, alternate) = dual?.let { (first, second) -> first.toInt() to second.toInt() } ?: (0 to 0)
+    val chapter = reference.chapter
+    val dualNumbering = when {
+        primary != chapter || primary == alternate -> null
+        primary in PsalmNumberingMap.hebrewToVulgate(alternate) -> PsalmNumbering.VULGATE
+        alternate in PsalmNumberingMap.hebrewToVulgate(primary) -> PsalmNumbering.HEBREW
+        else -> null
+    }
+    if ((dualNumbering ?: sourceNumbering) == editionNumbering) return reference
+    val editionChapter = when {
+        dualNumbering != null -> alternate
+        editionNumbering == PsalmNumbering.VULGATE -> PsalmNumberingMap.hebrewToVulgate(chapter).singleOrNull()
+        else -> (1..150).singleOrNull { chapter in PsalmNumberingMap.hebrewToVulgate(it) }
+    } ?: return null
+    // Verse indices (including superscriptions) are not interchangeable between psalters.
+    return ScriptureReference("psa", editionChapter)
 }
 
 private fun bundledSpanishPsalmNumbering(reference: ScriptureReference): ScriptureReference {
