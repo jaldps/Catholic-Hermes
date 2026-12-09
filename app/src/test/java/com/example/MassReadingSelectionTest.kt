@@ -5,6 +5,8 @@ import com.example.data.news.MassReadingOrigin
 import com.example.data.news.MassReadingPreference
 import com.example.data.news.MassSection
 import com.example.data.news.differentMassGospels
+import com.example.data.news.SourcedMassSection
+import com.example.data.news.massBibleLocation
 import com.example.data.news.hasCoreMassReadings
 import com.example.data.news.massCitationReference
 import com.example.data.news.selectMassReadings
@@ -75,6 +77,29 @@ class MassReadingSelectionTest {
         assertTrue(differentMassGospels(vatican, otherBook, AppLanguage.ES))
         assertTrue(differentMassGospels(vatican, otherVerses, AppLanguage.ES))
         assertFalse(differentMassGospels(vatican, emptyList(), AppLanguage.ES))
+    }
+
+    @Test fun bibleLinksOpenTheFirstCitedVerseEvenWhenTheMassTextIsMissing() {
+        fun link(citation: String, language: AppLanguage) =
+            massBibleLocation(SourcedMassSection(MassSection("Reading", citation, ""), MassReadingOrigin.API),
+                language, "bundled-${language.code}")
+        assertEquals(13, link("Is 52, 13 — 53, 12", AppLanguage.ES)?.verseStart)
+        assertEquals("1co", link("1 Corinthians 13:1–13", AppLanguage.EN)?.bookId)
+        assertEquals("joh", link("Jo 15,9-17", AppLanguage.PT)?.bookId)
+        assertEquals("job", link("Jó 38,1.12-21", AppLanguage.PT)?.bookId)
+        assertEquals("jos", link("Jos 5,9a.10-12", AppLanguage.PT)?.bookId)
+        assertNull(link("Sequência de Pentecostes", AppLanguage.PT))
+    }
+
+    @Test fun bibleLinksRespectTheSourceAndEditionPsalmNumbering() {
+        fun link(citation: String, language: AppLanguage, edition: String, origin: MassReadingOrigin = MassReadingOrigin.API) =
+            massBibleLocation(SourcedMassSection(MassSection("Salmo", citation, ""), origin), language, edition)
+        assertEquals(84, link("Psalm 85:9–10,11", AppLanguage.EN, "bundled-en")?.chapter)
+        assertNull(link("Psalm 85:9–10,11", AppLanguage.EN, "bundled-en")?.verseStart)
+        assertEquals(9, link("Sal 84, 9abc y 10 (R.: 8)", AppLanguage.ES, "bundled-es")?.verseStart)
+        assertEquals(25, link("Sl 24(25),4bc-5ab.8-9", AppLanguage.PT, "hebrew-edition")?.chapter)
+        assertEquals(21, link("Sl 21", AppLanguage.PT, "bundled-pt")?.chapter)
+        assertEquals(71, link("Psalm 71", AppLanguage.EN, "bundled-en", MassReadingOrigin.INCLUDED)?.chapter)
     }
 
     @Test fun sundayRequiresSecondReadingAndCitationsDoNotInventVerseParts() {

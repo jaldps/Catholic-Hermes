@@ -61,6 +61,26 @@
                 android:textSize="11sp" />
         </LinearLayout>
 
+        <TextView
+            android:id="@+id/widget_clock_observance_inline"
+            android:layout_width="104dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/widget_clock_pill"
+            android:gravity="center"
+            android:fontFamily="sans-serif-medium"
+            android:includeFontPadding="false"
+            android:paddingHorizontal="4dp"
+            android:maxLines="4"
+            android:ellipsize="end"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="9sp"
+            android:autoSizeMaxTextSize="12sp"
+            android:autoSizeStepGranularity="1sp"
+            android:textColor="#FFFFDE9D"
+            android:textSize="11sp"
+            android:visibility="gone" />
+
         <LinearLayout
             android:id="@+id/widget_clock_sunday_action"
             android:layout_width="wrap_content"

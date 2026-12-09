@@ -1566,5 +1566,58 @@
       "en": "Transcription of the Portuguese prayer and original Spanish and English translations; advertising and promotional claims are omitted.",
       "pt": "Transcrição da oração portuguesa e traduções próprias para espanhol e inglês; omitem-se publicidade e afirmações promocionais."
     }
+  },
+  {
+    "id": "jesus_impossible_request",
+    "title": {
+      "es": "Oración a Jesús por una causa imposible",
+      "en": "Prayer for an Impossible Request",
+      "pt": "Oração a Jesus por uma causa impossível"
+    },
+    "latinTitle": null,
+    "category": "INTERCESSION",
+    "leaderText": {
+      "es": "Señor Jesucristo,\n\nTú que miraste lo estéril, lo quebrantado y lo que parecía no tener esperanza, y con Tu palabra les diste vida,\nhoy me presento ante Ti con una petición que parece demasiado grande para las manos humanas.\n\nLo que Te pido parece imposible.\nEl camino está cerrado. Las circunstancias están en mi contra.\nLa gente dice que no se puede lograr.\nIncluso mi propio corazón a veces susurra: «Es demasiado tarde».\n\nPero Tú eres el Dios para quien nada es imposible.\n\nAbriste el Mar Rojo.\nResucitaste a los muertos.\nConvertiste el agua en vino y multiplicaste unos pocos panes hasta hacerlos abundantes.\nTomaste una cruz destinada a la muerte y la convertiste en la puerta de la vida eterna.\n\nPor eso, hoy pongo ante Ti esta petición imposible.\nNo porque yo sea digno, sino porque Tú eres bueno.\nNo porque mi fe sea perfecta, sino porque Tú eres fiel.\n\nJesús, si es Tu voluntad, haz lo que solo Tú puedes hacer.\n\nMueve la montaña.\nAbre la puerta que nadie más puede abrir.\nProvee donde no hay recursos.\nSana lo que parece incurable.\nRestaura lo que se ha perdido.\nAbre un camino donde no lo hay.\n\nY si Tu respuesta es diferente de lo que estoy pidiendo,\nconcédeme la gracia de seguir confiando en Ti.\n\nDame una paz que no dependa del resultado.\nDame fortaleza para esperar y valentía para seguir caminando contigo.\n\nMadre María, que creíste que para Dios nada es imposible, ruega por mí.\n\nSan José, protector de las causas imposibles, intercede por mí.\n\nTodos los santos que confiaron en Dios cuando todo parecía perdido, acompáñenme.\n\nSeñor, pongo esta petición en Tus manos.\nEntrego el resultado a Tu voluntad.\n\nElijo creer que ya estás obrando,\nincluso en el silencio,\nincluso en la espera.\n\nJesús, en Ti confío.\n\nAmén.",
+      "en": "Lord Jesus Christ,\nYou who looked at the barren, the broken, and the hopeless and spoke life into them,\nI come before You with a request that feels too big for human hands.\nWhat I am asking seems impossible.\nThe path is closed. The odds are against me.\nPeople say it cannot be done.\nEven my own heart sometimes whispers, “It is too late.”\nBut You are the God for whom nothing is impossible.\nYou opened the Red Sea.\nYou raised the dead.\nYou turned water into wine and a few loaves into abundance.\nYou took a cross meant for death and turned it into the door of eternal life.\nSo I bring this impossible request to You.\nNot because I am worthy, but because You are good.\nNot because I have perfect faith, but because You are faithful.\nJesus, if it is Your will, do what only You can do.\nMove the mountain.\nOpen the door no one else can open.\nProvide where there is no provision.\nHeal what is beyond healing.\nRestore what is lost.\nMake a way where there is no way.\nAnd if Your answer is different from what I am asking,\ngive me the grace to trust You still.\nGive me peace that does not depend on the outcome.\nGive me strength to wait, and courage to keep walking with You.\nMother Mary, who believed that nothing is impossible with God,\npray for me.\nSt. Joseph, protector of the impossible,\nintercede for me.\nAll you saints who trusted God when everything looked hopeless,\nstand with me.\nLord, I place this request in Your hands.\nI surrender the outcome to You.\nI choose to believe that You are already at work,\neven in the silence, even in the waiting.\nJesus, I trust in You.\nAmen.",
+      "pt": "Senhor Jesus Cristo,\n\nTu que olhaste para o que era estéril, para o que estava ferido e para o que parecia sem esperança, e com Tua palavra lhes deste vida,\nhoje me apresento diante de Ti com um pedido que parece grande demais para mãos humanas.\n\nO que Te peço parece impossível.\nO caminho está fechado. As circunstâncias estão contra mim.\nAs pessoas dizem que não dá para conseguir.\nAté meu próprio coração às vezes sussurra: «É tarde demais».\n\nMas Tu és o Deus para quem nada é impossível.\n\nAbriste o Mar Vermelho.\nRessuscitaste os mortos.\nTransformaste a água em vinho e multiplicaste poucos pães até que houvesse em abundância.\nTomaste uma cruz destinada à morte e a transformaste na porta da vida eterna.\n\nPor isso, hoje coloco diante de Ti este pedido impossível.\nNão porque eu seja digno, mas porque Tu és bom.\nNão porque minha fé seja perfeita, mas porque Tu és fiel.\n\nJesus, se for da Tua vontade, faz o que só Tu podes fazer.\n\nMove a montanha.\nAbre a porta que ninguém mais pode abrir.\nProvê onde não há recursos.\nCura o que parece incurável.\nRestaura o que se perdeu.\nAbre um caminho onde não há caminho.\n\nE se Tua resposta for diferente do que estou pedindo,\nconcede-me a graça de continuar confiando em Ti.\n\nDá-me uma paz que não dependa do resultado.\nDá-me força para esperar e coragem para continuar caminhando Contigo.\n\nMãe Maria, que acreditaste que para Deus nada é impossível, roga por mim.\n\nSão José, protetor das causas impossíveis, intercede por mim.\n\nTodos os santos que confiaram em Deus quando tudo parecia perdido, acompanhem-me.\n\nSenhor, coloco este pedido em Tuas mãos.\nEntrego o resultado à Tua vontade.\n\nEscolho acreditar que já estás agindo,\nmesmo no silêncio,\nmesmo na espera.\n\nJesus, eu confio em Ti.\n\nAmém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Cuando una petición parezca imposible y quieras confiarla a Jesús.",
+      "en": "When a request seems impossible and you want to entrust it to Jesus.",
+      "pt": "Quando um pedido parecer impossível e você quiser confiá-lo a Jesus."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "impossible",
+      "faith",
+      "peace"
+    ],
+    "history": {
+      "es": "Oración devocional a Jesucristo. El texto recuerda el paso del Mar Rojo, los signos de Jesús y su cruz. La persona pone su petición en manos del Señor y pide paz, fortaleza y confianza para acoger su respuesta. La oración también pide la intercesión de María, san José y los santos.",
+      "en": "A devotional prayer to Jesus Christ. The text recalls the crossing of the Red Sea, the signs of Jesus and his cross. The person praying places the request in the Lord’s hands and asks for peace, strength and trust to receive his answer. The prayer also asks Mary, St. Joseph and the saints to intercede.",
+      "pt": "Oração devocional a Jesus Cristo. O texto recorda a travessia do Mar Vermelho, os sinais de Jesus e sua cruz. Quem reza coloca seu pedido nas mãos do Senhor e pede paz, força e confiança para acolher sua resposta. A oração também pede a intercessão de Maria, São José e dos santos."
+    },
+    "instructions": {
+      "es": "Puedes presentar tu intención al leer «hoy pongo ante Ti esta petición imposible». Tómate un momento para nombrar la causa que te preocupa y continúa con la oración, poniendo su desenlace en manos de Jesús.",
+      "en": "You can name your intention as you read “I bring this impossible request to You.” Take a moment to bring to mind what concerns you, then continue the prayer by placing the outcome in Jesus’ hands.",
+      "pt": "Você pode apresentar sua intenção ao ler «hoje coloco diante de Ti este pedido impossível». Reserve um momento para mencionar a causa que lhe preocupa e continue a oração, entregando seu desfecho nas mãos de Jesus."
+    },
+    "source": {
+      "es": "Textos en español e inglés facilitados por el usuario.",
+      "en": "Spanish and English texts provided by the user.",
+      "pt": "Textos em espanhol e inglês fornecidos pelo usuário."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Textos recibidos en español e inglés, con traducción al portugués de Brasil.",
+      "en": "Spanish and English texts as supplied, with a Brazilian Portuguese translation.",
+      "pt": "Textos recebidos em espanhol e inglês, com tradução para o português do Brasil."
+    }
   }
 ]

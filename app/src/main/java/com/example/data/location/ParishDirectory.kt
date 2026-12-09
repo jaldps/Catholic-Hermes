@@ -128,19 +128,44 @@ class ParishDirectory(
         val qualifiers = parts.drop(1)
         val countryCode = qualifiers.lastOrNull()?.let { qualifier ->
             Locale.getISOCountries().singleOrNull { code ->
-                normalize(qualifier) in countryNames(code)
+                normalize(qualifier) == normalize(code) ||
+                    (qualifiers.size > 1 && normalize(qualifier) in countryNames(code))
             }
         }
-        val url = "https://geocoding-api.open-meteo.com/v1/search".toHttpUrl().newBuilder()
+        val baseUrl = "https://geocoding-api.open-meteo.com/v1/search".toHttpUrl().newBuilder()
             .addQueryParameter("name", name)
             .addQueryParameter("language", language.code)
             .addQueryParameter("count", if (qualifiers.isEmpty()) "20" else "100")
-            .apply { if (countryCode != null) addQueryParameter("countryCode", countryCode) }
             .build()
+        val url = if (countryCode == null) baseUrl else baseUrl.newBuilder()
+            .addQueryParameter("countryCode", countryCode).build()
         val body = fetch(url.toString()) ?: return CityLookupResult.Failure
-        val result = parseCities(body, parts.drop(1))
+        var result = parseCities(body, qualifiers)
+        // A qualifier can be both a country and a region (e.g. Georgia).
+        if (countryCode != null && result == CityLookupResult.Empty) {
+            result = fetch(baseUrl.toString())?.let { parseCities(it, qualifiers) } ?: CityLookupResult.Failure
+        }
         if (result is CityLookupResult.Success) store(cityCache, key, result)
         return result
+    }
+
+    /** Preserve the official local directory shipped in 2.6.6 as a separate source. */
+    internal suspend fun officialCanoas(place: GeocodedPlace, now: Instant): List<ParishVisit> {
+        val nearby = place.approximate &&
+            kotlin.math.abs(place.latitude - Canoas.latitude) <= 0.026 &&
+            kotlin.math.abs(place.longitude - Canoas.longitude) <= 0.030
+        if (!place.isCanoas() && !nearby) return emptyList()
+        return withTimeoutOrNull(8_000L) {
+            try {
+                val html = client.awaitText(canoasDirectoryRequest(), 512 * 1024)
+                    ?: return@withTimeoutOrNull emptyList()
+                parseCanoasDirectory(html, now.atZone(ZoneId.of("America/Sao_Paulo")).dayOfWeek)
+            } catch (e: CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                emptyList()
+            }
+        }.orEmpty()
     }
 
     suspend fun find(place: GeocodedPlace, radiusKm: Int = 10, osmOnly: Boolean = false): ParishLookupResult {

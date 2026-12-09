@@ -192,7 +192,8 @@ class WidgetShotTest {
                 obligationDays: Set<String> = emptySet()
             ): View {
                 val view = ClockWidget.views(
-                    viewContext, 1, language, date, 4, selectedCity, conditions, transparent, compact, hour,
+                    viewContext, 1, language, date, 4, selectedCity, conditions, transparent,
+                    if (compact) ClockWidget.Size.COMPACT else ClockWidget.Size.STANDARD, hour,
                     obligationDays = obligationDays
                 ).apply(viewContext, FrameLayout(viewContext))
                 val dateView = view.findViewById<TextView>(R.id.widget_clock_date)

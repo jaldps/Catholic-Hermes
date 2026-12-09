@@ -21,7 +21,7 @@ internal object WebNavigationPolicy {
         if (destination(url) != Destination.EMBEDDED) return false
         val uri = Uri.parse(url)
         val host = uri.host.orEmpty().lowercase(Locale.ROOT)
-        return host == "maps.google.com" || (host == "www.google.com" && uri.path.orEmpty().startsWith("/maps"))
+        return host == "masstimes.org" || host == "maps.google.com" || (host == "www.google.com" && uri.path.orEmpty().startsWith("/maps"))
     }
 
     fun configure(settings: WebSettings, url: String) {

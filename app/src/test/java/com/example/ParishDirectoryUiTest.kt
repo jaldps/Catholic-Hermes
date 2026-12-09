@@ -5,7 +5,6 @@ import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.platform.LocalInspectionMode
-import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.example.data.location.ParishDirectory
@@ -23,8 +22,6 @@ import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.time.ZonedDateTime
-import java.io.File
-import android.graphics.Bitmap
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -79,9 +76,6 @@ class ParishDirectoryUiTest {
         compose.onNodeWithText("Celebración de la Palabra (no Misa)", substring = true).assertIsDisplayed()
         compose.onNodeWithText("07:00").assertDoesNotExist()
         assertNull(shadowOf(compose.activity).nextStartedActivity)
-        val file = File("build/screenshots/parish-native/mass-results.png")
-        file.parentFile?.mkdirs()
-        file.outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     @Test fun networkFailureLeavesAnInAppMessageAndRetry() {

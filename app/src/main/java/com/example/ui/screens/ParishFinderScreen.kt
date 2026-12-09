@@ -24,6 +24,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
+import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -48,6 +49,9 @@ import com.example.data.location.DirectoryService
 import com.example.data.location.GeocodedPlace
 import com.example.data.location.ParishDirectory
 import com.example.data.location.ParishAvailability
+import com.example.data.location.ParishPoint
+import com.example.data.location.ParishVisit
+import com.example.data.location.parishNameKey
 import com.example.data.location.ParishLookupResult
 import com.example.data.location.ParishServiceKind
 import com.example.data.location.ParishSource
@@ -72,6 +76,8 @@ import com.example.ui.design.rememberFirstAsset
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
@@ -95,7 +101,12 @@ private sealed interface ParishSearchState {
     data object Idle : ParishSearchState
     data class Loading(val place: String) : ParishSearchState
     data class ChooseCity(val cities: List<GeocodedPlace>) : ParishSearchState
-    data class Located(val place: GeocodedPlace, val result: ParishLookupResult, val osmOnly: Boolean) : ParishSearchState
+    data class Located(
+        val place: GeocodedPlace,
+        val result: ParishLookupResult,
+        val osmOnly: Boolean,
+        val officialVisits: List<ParishVisit> = emptyList()
+    ) : ParishSearchState
     data class CityError(val network: Boolean) : ParishSearchState
     data object LocationUnavailable : ParishSearchState
 }
@@ -143,15 +154,25 @@ internal fun ParishFinderContent(currentLanguage: AppLanguage) {
     var state by remember { mutableStateOf<ParishSearchState>(ParishSearchState.Idle) }
     var request by remember { mutableStateOf<Job?>(null) }
     var waitingPermission by remember { mutableStateOf(false) }
+    var showMap by remember { mutableStateOf(false) }
+    var selectedOfficial by remember { mutableStateOf<ParishVisit?>(null) }
     val gutter = Modifier.padding(horizontal = design.spacing.gutter)
 
     fun tr(es: String, en: String, pt: String) = currentLanguage.parishText(es, en, pt)
 
     suspend fun lookup(place: GeocodedPlace, osmOnly: Boolean = false) {
         state = ParishSearchState.Loading(place.displayName)
-        val result = directory.find(place, osmOnly = osmOnly)
+        val (result, official) = coroutineScope {
+            val official = async { directory.officialCanoas(place, now) }
+            directory.find(place, osmOnly = osmOnly) to official.await()
+        }
         currentCoroutineContext().ensureActive()
-        state = ParishSearchState.Located(place, result, osmOnly)
+        val global = (result as? ParishLookupResult.Success)?.parishes.orEmpty()
+        val visits = official.map { visit ->
+            val match = global.singleOrNull { parishNameKey(it.name) == parishNameKey(visit.name) }
+            visit.copy(position = visit.position ?: match?.let { ParishPoint(it.latitude, it.longitude) })
+        }
+        state = ParishSearchState.Located(place, result, osmOnly, visits)
     }
 
     fun startPlace(place: GeocodedPlace, osmOnly: Boolean = false) {
@@ -194,7 +215,7 @@ internal fun ParishFinderContent(currentLanguage: AppLanguage) {
             val fix = location.currentApproximateLocation()
             currentCoroutineContext().ensureActive()
             if (fix == null) state = ParishSearchState.LocationUnavailable
-            else lookup(GeocodedPlace(label, round(fix.latitude * 100) / 100, round(fix.longitude * 100) / 100))
+            else lookup(GeocodedPlace(label, round(fix.latitude * 100) / 100, round(fix.longitude * 100) / 100, approximate = true))
         }
     }
 
@@ -204,6 +225,14 @@ internal fun ParishFinderContent(currentLanguage: AppLanguage) {
             if (granted) startNear() else state = ParishSearchState.LocationUnavailable
         }
     }
+    fun requestNear() {
+        focus.clearFocus()
+        if (location.hasApproximatePermission()) startNear()
+        else {
+            waitingPermission = true
+            permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+        }
+    }
     val busy = state is ParishSearchState.Loading
     val listState = rememberLazyListState()
     LaunchedEffect(state, filter) {
@@ -211,6 +240,28 @@ internal fun ParishFinderContent(currentLanguage: AppLanguage) {
             listState.scrollToItem(3)
         }
     }
+
+    if (showMap) {
+        val located = state as? ParishSearchState.Located
+        val global = (located?.result as? ParishLookupResult.Success)?.parishes.orEmpty()
+        val local = located?.officialVisits.orEmpty()
+        val officialNames = local.filter { it.position != null }.map { parishNameKey(it.name) }.toSet()
+        val visits = local + global.filter { parishNameKey(it.name) !in officialNames }
+            .map { it.toMapVisit(now) }
+        ParishMapDialog(
+            center = located?.place,
+            visits = visits,
+            language = currentLanguage,
+            fromDevice = located?.place?.approximate == true,
+            locating = busy,
+            status = if (busy) tr("Buscando parroquias…", "Finding parishes…", "Buscando paróquias…") else null,
+            onLocate = { showMap = false; requestNear() },
+            initialQuery = placeQuery,
+            onSearch = { showMap = false; placeQuery = it; startCity() },
+            onDismiss = { showMap = false }
+        )
+    }
+    selectedOfficial?.let { ParishVisitDialog(it, currentLanguage) { selectedOfficial = null } }
 
     LazyColumn(
         Modifier.fillMaxSize().testTag("parish_finder_screen"),
@@ -248,18 +299,15 @@ internal fun ParishFinderContent(currentLanguage: AppLanguage) {
                 )
                 AppSecondaryButton(
                     label = tr("Parroquias cerca de mí", "Parishes near me", "Paróquias perto de mim"),
-                    onClick = {
-                        focus.clearFocus()
-                        if (location.hasApproximatePermission()) startNear()
-                        else {
-                            waitingPermission = true
-                            permission.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
-                        }
-                    },
+                    onClick = { requestNear() },
                     enabled = !busy && !waitingPermission,
                     leadingIcon = AppIcons.pair(AppIconSlot.PARISH).first,
                     modifier = gutter.fillMaxWidth().testTag("gps_nearby_maps_button")
                 )
+                AppTextButton(tr("Ver mapa de parroquias", "See parish map", "Ver mapa de paróquias"),
+                    onClick = { focus.clearFocus(); showMap = true },
+                    modifier = gutter.testTag("parish_open_map"),
+                    trailingIcon = Icons.Outlined.Map)
                 Text(tr("Escribe la ciudad; puedes añadir región y país completos separados por comas. La búsqueda comparte la ciudad o ubicación aproximada con los proveedores de datos.", "Enter a city; you can add the full region and country separated by commas. The search shares the city or approximate location with data providers.", "Digite a cidade; pode incluir região e país por extenso, separados por vírgulas. A busca compartilha a cidade ou localização aproximada com os provedores de dados."),
                     color = p.textSecondary, style = styles.footnote, modifier = gutter)
             }
@@ -332,6 +380,23 @@ internal fun ParishFinderContent(currentLanguage: AppLanguage) {
                         style = styles.footnote, color = p.textSecondary, modifier = gutter)
                     AppTextButton(tr("Cambiar ciudad o filtro", "Change city or filter", "Alterar cidade ou filtro"),
                         { scope.launch { listState.scrollToItem(1) } }, gutter)
+                    AppTextButton(tr("Ver mapa", "See map", "Ver mapa"), { showMap = true },
+                        gutter.testTag("parish_results_map"), trailingIcon = Icons.Outlined.Map)
+                }
+                if (current.officialVisits.isNotEmpty() && filter in setOf(ParishFilter.ALL, ParishFilter.MASS)) {
+                    item("official_canoas_header") {
+                        AppSectionHeader("Arquidiocese de Porto Alegre",
+                            tr("Horarios de su directorio oficial", "Schedules from its official directory", "Horários de seu diretório oficial"))
+                    }
+                    items(current.officialVisits, key = { "official_" + it.id }) { visit ->
+                        AppListGroup {
+                            AppListRow(title = visit.name,
+                                subtitle = listOf(parishTimeLabel(visit, currentLanguage), visit.address)
+                                    .filter(String::isNotBlank).joinToString("\n"),
+                                leadingIcon = AppIcons.pair(AppIconSlot.PARISH).first,
+                                onClick = { selectedOfficial = visit })
+                        }
+                    }
                 }
                 when (val result = current.result) {
                     is ParishLookupResult.Success -> {
@@ -547,4 +612,45 @@ private fun Context.openExternalParishLink(url: String) {
     if (uri.scheme !in setOf("https", "http") || uri.host.isNullOrBlank()) return
     runCatching { startActivity(Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE)) }
         .onFailure { Toast.makeText(this, url, Toast.LENGTH_LONG).show() }
+}
+
+private fun DirectoryParish.toMapVisit(now: Instant): ParishVisit = ParishVisit(
+    id = id,
+    name = name,
+    address = listOf(address, city, region, country).filter(String::isNotBlank).distinct().joinToString(", "),
+    phone = phone,
+    position = ParishPoint(latitude, longitude),
+    masses = today(ParishServiceKind.MASS, now).filter { it.wordCelebration.isBlank() }.map { it.start },
+    publishedServices = generalServices.ifBlank { null },
+    sourceUrl = sourceUrl,
+    massSchedule = massTimes.ifBlank { null }
+)
+
+internal fun parishTimeLabel(visit: ParishVisit, language: AppLanguage): String = when {
+    visit.masses.isNotEmpty() -> language.parishText("Horario habitual de Misa hoy", "Usual Mass times today", "Horário habitual de Missa hoje") +
+        " · " + visit.masses.joinToString(" · ") { it.format(DateTimeFormatter.ofPattern("HH:mm")) }
+    visit.massSchedule != null -> language.parishText("Horario de Misa publicado", "Published Mass schedule", "Horário de Missa publicado") + " · " + visit.massSchedule
+    visit.publishedServices != null -> language.parishText("Horario de culto", "Worship times", "Horários de culto") + " · " + visit.publishedServices
+    else -> language.parishText("Sin horario de Misa confirmado para hoy", "No confirmed Mass time today", "Sem horário de Missa confirmado para hoje")
+}
+
+internal fun openParishLink(context: Context, url: String): Boolean = runCatching {
+    val uri = Uri.parse(url)
+    if (uri.scheme == "tel") context.startActivity(Intent(Intent.ACTION_DIAL, uri))
+    else {
+        require(uri.scheme in setOf("https", "http") && !uri.host.isNullOrBlank())
+        context.startActivity(Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE))
+    }
+}.isSuccess
+
+internal fun openParishDirections(context: Context, visit: ParishVisit): Boolean {
+    val place = visit.position
+    val destination = if (place == null) listOf(visit.name, visit.address).filter(String::isNotBlank).joinToString(", ")
+        else "${place.latitude},${place.longitude}"
+    val uri = Uri.parse("https://www.google.com/maps/dir/").buildUpon()
+        .appendQueryParameter("api", "1").appendQueryParameter("destination", destination).build()
+    val browser = Intent(Intent.ACTION_VIEW, uri)
+    return listOf(Intent(browser).setPackage("com.google.android.apps.maps"), browser).any { intent ->
+        runCatching { context.startActivity(intent) }.isSuccess
+    }
 }

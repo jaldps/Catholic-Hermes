@@ -2,6 +2,9 @@ package com.example
 
 import com.example.data.location.ParishFinder
 import com.example.data.location.ParishLookupResult
+import com.example.data.location.parseCanoasDirectory
+import java.time.DayOfWeek
+import java.time.LocalTime
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -45,6 +48,29 @@ class ParishFinderTest {
                 .build()
         }
         .build()
+
+    @Test
+    fun canoasSchedulesUseOnlyRegularTimesAtTheParish() {
+        val html = """
+            <h6>Paróquia Nossa Senhora Aparecida</h6>
+            <p>Rua Sessenta e dois, 50 - Guajuviras</p>
+            <p><a href="tel:555134681319">+5551 3468-1319</a></p>
+            <p><strong>Hor&aacute;rio de Missa</strong></p>
+            <p>Quarta-feira: 19h</p><p>Domingo: 10h</p>
+            <p>Primeira quarta-feira do mês: 20h</p>
+            <p>Comunidade</p><p>Quarta-feira: 17h</p>
+            <hr />
+            <h6>Paróquia Nossa Senhora da Conceição</h6>
+            <p>Rua Engenheiro Rebouças, 131</p>
+            <p>Horário de Missa</p>
+            <p>Terça a sábado: 18h30</p><p>Domingo: 10h</p>
+        """.trimIndent()
+        val results = parseCanoasDirectory(html, DayOfWeek.WEDNESDAY)
+        assertEquals(listOf(listOf(LocalTime.of(19, 0)), listOf(LocalTime.of(18, 30))), results.map { it.masses })
+        assertEquals("555134681319", results[0].phone)
+        assertEquals("Canoas", results[0].address.substringAfterLast(", ").substringBefore(" – "))
+        assertTrue(results[0].position != null)
+    }
 
     @Test
     fun aHangingNetworkEndsInFailureNotAnEndlessSpinner() = runBlocking {

@@ -142,6 +142,8 @@ import com.example.data.models.Testament
 import com.example.data.news.ReadingsResult
 import com.example.data.news.LocalMassApiLoader
 import com.example.data.news.MassReadingOrigin
+import com.example.data.news.SourcedMassSection
+import com.example.data.news.massBibleLocation
 import com.example.data.news.MassReadingPreference
 import com.example.data.news.MassReadingsApi
 import com.example.data.news.MassReadingsProvider
@@ -500,6 +502,7 @@ fun BibleScreen(
     val plansStore = LocalPreferencesStore.current
     val plansState = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
     var returnToPlans by rememberSaveable { mutableStateOf(false) }
+    var returnToMissal by rememberSaveable { mutableStateOf(false) }
     // The Catechism inside Leer: the paragraph a plan opened it at, whether Back returns to that plan,
     // and whether the reader returns to the Catechism (a citation followed from it).
     var catechismParagraph by rememberSaveable { mutableStateOf<Int?>(null) }
@@ -515,6 +518,7 @@ fun BibleScreen(
     val openBook: (BibleBook, Int, Int?, Int?) -> Unit = { book, chapter, focus, scroll ->
         studyResumeLesson = null
         returnToPlans = false
+        returnToMissal = false
         returnToCatechism = false
         trail = ""
         selectedBookId = book.id
@@ -689,6 +693,10 @@ fun BibleScreen(
                             returnToCatechism = false
                             selectedBookId = null
                             selectedMainTab = LeerCatechismTab
+                        } else if (returnToMissal) {
+                            returnToMissal = false
+                            selectedBookId = null
+                            selectedMainTab = 1
                         } else if (returnToPlans) {
                             returnToPlans = false
                             selectedBookId = null
@@ -708,17 +716,27 @@ fun BibleScreen(
                     label = "bible_segment"
                 ) { segment ->
                     when (segment) {
-                        1 -> DailyMissalView(
-                            header = header,
-                            reading = dailyContent?.takeIf { it.date == currentDate && it.language == currentLanguage && it.rules == calendarRules }?.reading ?: repository.emptyMassReading(currentDate),
-                            date = currentDate,
-                            calendarMatches = repository.vaticanCalendarMatches(currentDate, calendarRules),
-                            currentLanguage = currentLanguage,
-                            speech = speech,
-                            contentPadding = listBottom,
-                            resolvePassage = { repository.massPassage(it, currentLanguage) },
-                            headerItems = BibleHeaderItems
-                        )
+                        1 -> plansState.SaveableStateProvider("daily_missal") {
+                            DailyMissalView(
+                                header = header,
+                                reading = dailyContent?.takeIf { it.date == currentDate && it.language == currentLanguage && it.rules == calendarRules }?.reading ?: repository.emptyMassReading(currentDate),
+                                date = currentDate,
+                                calendarMatches = repository.vaticanCalendarMatches(currentDate, calendarRules),
+                                currentLanguage = currentLanguage,
+                                speech = speech,
+                                contentPadding = listBottom,
+                                resolvePassage = { repository.massPassage(it, currentLanguage) },
+                                headerItems = BibleHeaderItems,
+                                bibleEditionId = resolvedEdition,
+                                onOpenBible = { reference ->
+                                    BibleData.catholicCanonBooks.firstOrNull { it.id == reference.bookId }?.let { target ->
+                                        speech.stop()
+                                        openBook(target, reference.chapter, reference.verseStart, null)
+                                        returnToMissal = true
+                                    }
+                                }
+                            )
+                        }
 
                         3 -> if (dao != null && ttsManager != null) {
                             ScriptureStudyScreen(
@@ -2156,7 +2174,9 @@ internal fun DailyMissalView(
     speech: SpeechQueue,
     contentPadding: PaddingValues,
     resolvePassage: ((String) -> String?)? = null,
-    headerItems: Int = 0
+    headerItems: Int = 0,
+    bibleEditionId: String? = null,
+    onOpenBible: ((com.example.data.liturgy.ScriptureReference) -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -2223,6 +2243,12 @@ internal fun DailyMissalView(
     }
     val offline = !loading && !usesApi && !usesVatican
     val lessons = sourced.map { it.section }
+    val readInBible = currentLanguage.pick("Leer en la Biblia", "Read in the Bible", "Ler na Bíblia")
+    fun bibleAction(section: SourcedMassSection): (() -> Unit)? {
+        val open = onOpenBible ?: return null
+        val target = massBibleLocation(section, currentLanguage, bibleEditionId) ?: return null
+        return { open(target) }
+    }
     val provider = api?.provider
     val providerName = provider?.label(currentLanguage)
     val vaticanPage = vatican?.link ?: VaticanGospelFetcher.pageUrl(currentLanguage, localDate)
@@ -2431,6 +2457,9 @@ internal fun DailyMissalView(
             lessons.forEachIndexed { i, lesson ->
                 item(key = "lesson_$i") {
                     val fromApi = sourced[i].origin == MassReadingOrigin.API
+                    val openBible = remember(sourced[i], currentLanguage, bibleEditionId, onOpenBible) {
+                        bibleAction(sourced[i])
+                    }
                     MissalLesson(
                         shortLabel = shortLabels[i],
                         lesson = lesson,
@@ -2443,7 +2472,9 @@ internal fun DailyMissalView(
                         missingText = if (fromApi && lesson.text.isBlank()) currentLanguage.pick(
                             "Lee el texto en la fuente", "Read the text at the source", "Leia o texto na fonte"
                         ) else null,
-                        openSource = if (fromApi) api?.link?.let { url -> { openPage(url) } } else null
+                        openSource = if (fromApi) api?.link?.let { url -> { openPage(url) } } else null,
+                        bibleLabel = readInBible,
+                        openBible = openBible
                     )
                 }
             }
@@ -2531,7 +2562,9 @@ internal fun DailyMissalView(
                         rubric = rubric,
                         accent = p.accent,
                         beingRead = false,
-                        sheetWidth = sheetWidth
+                        sheetWidth = sheetWidth,
+                        bibleLabel = readInBible,
+                        openBible = bibleAction(SourcedMassSection(lesson, MassReadingOrigin.INCLUDED))
                     )
                 }
             }
@@ -2700,7 +2733,9 @@ private fun MissalLesson(
     nowLabel: String = "",
     extraSource: String? = null,
     missingText: String? = null,
-    openSource: (() -> Unit)? = null
+    openSource: (() -> Unit)? = null,
+    bibleLabel: String,
+    openBible: (() -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -2719,6 +2754,7 @@ private fun MissalLesson(
                 Spacer(Modifier.height(4.dp))
                 Text(lesson.heading, style = styles.footnote, color = p.textSecondary)
             }
+            if (openBible != null) AppTextButton(bibleLabel, openBible)
             if (lesson.text.isNotBlank()) {
                 Spacer(Modifier.height(14.dp))
                 Row(Modifier.semantics {

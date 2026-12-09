@@ -78,10 +78,17 @@ object AppWidgets {
         id: Int,
         fullHeightDp: Int,
         render: (compact: Boolean) -> RemoteViews
+    ): RemoteViews = sizedViews(manager, id, { it in 1 until fullHeightDp }, render)
+
+    internal fun <Size> sizedViews(
+        manager: AppWidgetManager,
+        id: Int,
+        classify: (heightDp: Int) -> Size,
+        render: (Size) -> RemoteViews
     ): RemoteViews {
         val sizes = manager.getAppWidgetOptions(id)
-        val portrait = sizes.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT) in 1 until fullHeightDp
-        val landscape = sizes.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT) in 1 until fullHeightDp
+        val portrait = classify(sizes.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT))
+        val landscape = classify(sizes.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT))
         val views = render(portrait)
         return if (portrait == landscape) views else RemoteViews(render(landscape), views)
     }
