@@ -5,6 +5,7 @@ import android.view.View
 import android.widget.FrameLayout
 import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
+import com.example.data.liturgy.CalendarRules
 import com.example.data.models.AppLanguage
 import com.example.widget.ClockCity
 import com.example.widget.ClockConditions
@@ -20,13 +21,26 @@ import java.time.LocalDate
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class ClockWidgetReviewTest {
-    @Test fun bothClockLayoutsShowTheObservanceAtTheAvailableHeight() {
+    @Test fun massPillFollowsSelectedObligations() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val tuesday = LocalDate.of(2026, 12, 8)
+        fun visible(date: LocalDate, days: Set<String>) =
+            ClockWidget.views(app, 1, AppLanguage.ES, date, 0, null, null,
+                rules = CalendarRules(), obligationDays = days)
+                .apply(app, FrameLayout(app)).findViewById<View>(R.id.widget_clock_mass).visibility
+        assertEquals(View.VISIBLE, visible(tuesday, setOf("immaculate_conception")))
+        assertEquals(View.GONE, visible(tuesday, emptySet()))
+        assertEquals(View.GONE, visible(tuesday.plusDays(1), setOf("immaculate_conception")))
+        assertEquals(View.VISIBLE, visible(LocalDate.of(2026, 12, 6), emptySet()))
+    }
+
+    @Test fun observancesClockShowsTheNoticeAtTheAvailableHeight() {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val feast = LocalDate.of(2026, 12, 8)
         val selected = setOf("immaculate_conception")
-        for (height in listOf(110, 168, 204)) {
+        for (height in listOf(110, 152, 204)) {
             val view = ClockWidget.views(app, 1, AppLanguage.ES, feast, 0, null, null,
-                size = ClockWidget.clockSize(height), obligationDays = selected).apply(app, FrameLayout(app))
+                size = ClockWidget.clockSize(height), obligationDays = selected, showObservances = true).apply(app, FrameLayout(app))
             val banner = view.findViewById<TextView>(R.id.widget_clock_observance)
             val inline = view.findViewById<TextView>(R.id.widget_clock_observance_inline)
             val notice = if (height == 110) inline else banner
@@ -45,7 +59,7 @@ class ClockWidgetReviewTest {
         val feast = LocalDate.of(2026, 12, 8)
         fun widget(date: LocalDate) =
             ClockWidget.views(app, 1, AppLanguage.ES, date, 0, null, null,
-                size = ClockWidget.Size.STANDARD).apply(app, FrameLayout(app))
+                size = ClockWidget.Size.STANDARD, showObservances = true).apply(app, FrameLayout(app))
         fun observance(view: View) = view.findViewById<TextView>(R.id.widget_clock_observance)
 
         assertTrue(observance(widget(feast)).text.toString().contains("Consulta el precepto local"))

@@ -142,6 +142,7 @@ import com.example.data.models.Testament
 import com.example.data.news.ReadingsResult
 import com.example.data.news.LocalMassApiLoader
 import com.example.data.news.MassReadingOrigin
+import com.example.data.news.SourcedMassSection
 import com.example.data.news.massBibleLocation
 import com.example.data.news.MassReadingPreference
 import com.example.data.news.MassReadingsApi
@@ -2242,6 +2243,12 @@ internal fun DailyMissalView(
     }
     val offline = !loading && !usesApi && !usesVatican
     val lessons = sourced.map { it.section }
+    val readInBible = currentLanguage.pick("Leer en la Biblia", "Read in the Bible", "Ler na Bíblia")
+    fun bibleAction(section: SourcedMassSection): (() -> Unit)? {
+        val open = onOpenBible ?: return null
+        val target = massBibleLocation(section, currentLanguage, bibleEditionId) ?: return null
+        return { open(target) }
+    }
     val provider = api?.provider
     val providerName = provider?.label(currentLanguage)
     val vaticanPage = vatican?.link ?: VaticanGospelFetcher.pageUrl(currentLanguage, localDate)
@@ -2450,9 +2457,9 @@ internal fun DailyMissalView(
             lessons.forEachIndexed { i, lesson ->
                 item(key = "lesson_$i") {
                     val fromApi = sourced[i].origin == MassReadingOrigin.API
-                    val bibleLocation = if (onOpenBible != null) remember(sourced[i], currentLanguage, bibleEditionId) {
-                        massBibleLocation(sourced[i], currentLanguage, bibleEditionId)
-                    } else null
+                    val openBible = remember(sourced[i], currentLanguage, bibleEditionId, onOpenBible) {
+                        bibleAction(sourced[i])
+                    }
                     MissalLesson(
                         shortLabel = shortLabels[i],
                         lesson = lesson,
@@ -2466,8 +2473,8 @@ internal fun DailyMissalView(
                             "Lee el texto en la fuente", "Read the text at the source", "Leia o texto na fonte"
                         ) else null,
                         openSource = if (fromApi) api?.link?.let { url -> { openPage(url) } } else null,
-                        bibleLabel = currentLanguage.pick("Leer en la Biblia", "Read in the Bible", "Ler na Bíblia"),
-                        openBible = bibleLocation?.let { target -> onOpenBible?.let { open -> { open(target) } } }
+                        bibleLabel = readInBible,
+                        openBible = openBible
                     )
                 }
             }
@@ -2555,7 +2562,9 @@ internal fun DailyMissalView(
                         rubric = rubric,
                         accent = p.accent,
                         beingRead = false,
-                        sheetWidth = sheetWidth
+                        sheetWidth = sheetWidth,
+                        bibleLabel = readInBible,
+                        openBible = bibleAction(SourcedMassSection(lesson, MassReadingOrigin.INCLUDED))
                     )
                 }
             }

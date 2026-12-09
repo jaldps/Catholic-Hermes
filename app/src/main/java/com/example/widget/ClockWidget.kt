@@ -17,6 +17,7 @@ import com.example.data.liturgy.CalendarRules
 import com.example.data.models.AppLanguage
 import com.example.data.notices.FridayPenance
 import com.example.data.notices.NoticeContext
+import com.example.data.notices.ObligationDays
 import com.example.data.notices.todayObservances
 import com.example.data.reminders.ReminderScheduler
 import com.example.ui.screens.DailyRule
@@ -25,6 +26,7 @@ import com.example.ui.screens.homePrayerMoment
 import com.example.ui.screens.homePrayerTitle
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
+import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -39,6 +41,7 @@ open class ClockWidget : AppWidgetProvider() {
         val app = context.applicationContext
         AppWidgets.runAsync(this) {
             val provider = ComponentName(app, javaClass)
+            val showObservances = this is ObservancesClockWidget
             val ids = appWidgetIds.filter { manager.getAppWidgetInfo(it)?.provider == provider }
             if (ids.isEmpty()) return@runAsync
             val settings = AppWidgets.settings(app)
@@ -51,6 +54,7 @@ open class ClockWidget : AppWidgetProvider() {
                         views(app, id, settings.language, date, kept, weather.city(id), weather.conditions(id),
                             transparent = weather.hasTransparentBackground(id), size = size,
                             rules = settings.rules, obligationDays = settings.obligationDays,
+                            showObservances = showObservances,
                             followTransfer = settings.followTransfer, fridayPenance = settings.fridayPenance)
                     }
                 )
@@ -94,8 +98,8 @@ open class ClockWidget : AppWidgetProvider() {
 
         internal fun clockSize(heightDp: Int): Size = when (heightDp) {
             in 1 until PRAYER_HEIGHT_DP -> Size.COMPACT
-            in PRAYER_HEIGHT_DP until OBSERVANCES_HEIGHT_DP -> Size.STANDARD
-            else -> Size.TALL
+            in OBSERVANCES_HEIGHT_DP..Int.MAX_VALUE -> Size.TALL
+            else -> Size.STANDARD
         }
 
         // The same current slot and destinations as Home. The morning ritual's log only affects the next slot.
@@ -121,6 +125,7 @@ open class ClockWidget : AppWidgetProvider() {
             hour: Int = LocalTime.now().hour,
             rules: CalendarRules = CalendarRules(),
             obligationDays: Set<String> = emptySet(),
+            showObservances: Boolean = false,
             followTransfer: Boolean = false,
             fridayPenance: FridayPenance = FridayPenance.OFF
         ): RemoteViews {
@@ -134,10 +139,12 @@ open class ClockWidget : AppWidgetProvider() {
             val slot = homePrayerMoment(hour, morningRitualOpenedToday = false).now
             val liturgicalDate = CalendarDate(date.year, date.monthValue, date.dayOfMonth)
             val prayerTitle = homePrayerTitle(slot, liturgicalDate, language)
-            val observances = todayObservances(liturgicalDate, NoticeContext(
+            val observances = if (showObservances) todayObservances(liturgicalDate, NoticeContext(
                 rules = rules, obligationDays = obligationDays, obligationFollowTransfer = followTransfer,
                 fridayPenance = fridayPenance
-            ), language)
+            ), language) else emptyList()
+            val massToday = !showObservances && (date.dayOfWeek == DayOfWeek.SUNDAY ||
+                ObligationDays.on(liturgicalDate, rules, obligationDays, followTransfer) != null)
             val inlineNotice = size == Size.COMPACT
             val showPrayer = size == Size.TALL || (size == Size.STANDARD && observances.isEmpty())
             val (weatherLabel, weatherDescription) = when {
@@ -194,6 +201,11 @@ open class ClockWidget : AppWidgetProvider() {
                     setViewVisibility(noticeView, if (show) View.VISIBLE else View.GONE)
                     setOnClickPendingIntent(noticeView, openObservance)
                 }
+                setViewVisibility(R.id.widget_clock_mass, if (massToday) View.VISIBLE else View.GONE)
+                setTextViewText(R.id.widget_clock_mass_label, strings.getString(R.string.widget_clock_mass))
+                setContentDescription(R.id.widget_clock_sunday_action, if (massToday) strings.getString(R.string.widget_clock_mass) else null)
+                setOnClickPendingIntent(R.id.widget_clock_sunday_action,
+                    if (massToday) AppWidgets.openIntent(context, "widget_clock_mass", "BIBLE") else null)
             }
         }
 
