@@ -289,7 +289,7 @@
   },
   {
     "file": "072.json",
-    "sha256": "5409031d82da5683e624ece985649631dca3f17732a8676e68beb51f720a5c03"
+    "sha256": "4fff47b265d1079ba2e6a1dd6423c755ea27d00ebb78fbd5f3df72517660b2db"
   },
   {
     "file": "073.json",
@@ -1046,5 +1046,13 @@
   {
     "file": "276.json",
     "sha256": "01beb812babda9f95cace424e5d25f708df6a5d2702de57ef134d652adc5a3b3"
+  },
+  {
+    "file": "277.json",
+    "sha256": "21e4174bf808090be300d1331b30f17a597927a3732bb3845935bb4ca5308f35"
+  },
+  {
+    "file": "278.json",
+    "sha256": "7d31d56f4a83872de18677712e99632581080e4c43580ee1ba3a0f5db828c98d"
   }
 ]
