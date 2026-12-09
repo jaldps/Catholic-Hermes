@@ -73,13 +73,25 @@ import com.example.ui.theme.LocalAppTextStyles
  * [readerMode] keeps the legibility pass old Vatican pages need (larger
  * type, wrapped tables). Embeds that lay themselves out — a map — pass false.
  */
-@SuppressLint("SetJavaScriptEnabled")
 @Composable
 fun InAppBrowserDialog(
     url: String,
     onDismiss: () -> Unit,
     currentLanguage: AppLanguage = AppLanguage.ES,
     readerMode: Boolean = true
+) {
+    InAppBrowser(url, onDismiss, currentLanguage, Modifier.fillMaxSize(), readerMode, modal = true)
+}
+
+@SuppressLint("SetJavaScriptEnabled")
+@Composable
+internal fun InAppBrowser(
+    url: String,
+    onDismiss: () -> Unit,
+    currentLanguage: AppLanguage,
+    modifier: Modifier,
+    readerMode: Boolean = false,
+    modal: Boolean = false
 ) {
     fun pick(es: String, en: String, pt: String) = when (currentLanguage) {
         AppLanguage.ES -> es
@@ -113,21 +125,9 @@ fun InAppBrowserDialog(
         }
     }
 
-    Dialog(
-        // Back walks the page's own history first, then closes.
-        onDismissRequest = {
-            val view = webView
-            if (view != null && view.canGoBack() && !failed) view.goBack() else onDismiss()
-        },
-        properties = DialogProperties(
-            usePlatformDefaultWidth = false,
-            decorFitsSystemWindows = false,
-            dismissOnClickOutside = false
-        )
-    ) {
+    val content: @Composable () -> Unit = {
         Column(
-            Modifier
-                .fillMaxSize()
+            modifier
                 .lumenCanvas()
                 .testTag("in_app_browser")
         ) {
@@ -136,7 +136,7 @@ fun InAppBrowserDialog(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .statusBarsPadding()
+                        .then(if (modal) Modifier.statusBarsPadding() else Modifier)
                         .padding(horizontal = design.spacing.gutter - 6.dp, vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -209,7 +209,7 @@ fun InAppBrowserDialog(
             }
 
             // -------------------------------------------------------- page
-            Box(Modifier.fillMaxWidth().weight(1f).navigationBarsPadding()) {
+            Box(Modifier.fillMaxWidth().weight(1f).then(if (modal) Modifier.navigationBarsPadding() else Modifier)) {
                 AndroidView(
                     factory = { ctx ->
                         WebView(ctx).apply {
@@ -364,6 +364,24 @@ fun InAppBrowserDialog(
                 }
             }
         }
+    }
+
+    if (modal) {
+        Dialog(
+            // Back walks the page's own history first, then closes.
+            onDismissRequest = {
+                val view = webView
+                if (view != null && view.canGoBack() && !failed) view.goBack() else onDismiss()
+            },
+            properties = DialogProperties(
+                usePlatformDefaultWidth = false,
+                decorFitsSystemWindows = false,
+                dismissOnClickOutside = false
+            ),
+            content = content
+        )
+    } else {
+        content()
     }
 }
 

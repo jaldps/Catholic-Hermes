@@ -33,6 +33,9 @@ class WebNavigationPolicyTest {
         val view = WebView(ApplicationProvider.getApplicationContext<Application>())
         WebNavigationPolicy.configure(view.settings, "https://www.google.com/maps/search/church")
         assertTrue(view.settings.javaScriptEnabled)
+        WebNavigationPolicy.configure(view.settings, "https://masstimes.org/map?lat=40.4168&lng=-3.7038")
+        assertTrue(view.settings.javaScriptEnabled)
+        assertTrue(view.settings.domStorageEnabled)
         WebNavigationPolicy.configure(view.settings, "https://www.vatican.va/archive/")
         assertFalse(view.settings.javaScriptEnabled)
         assertFalse(view.settings.domStorageEnabled)
@@ -40,6 +43,7 @@ class WebNavigationPolicyTest {
         assertFalse(view.settings.allowContentAccess)
         assertEquals(WebSettings.MIXED_CONTENT_NEVER_ALLOW, view.settings.mixedContentMode)
         assertFalse(WebNavigationPolicy.javascriptAllowed("https://maps.google.com.evil.test/maps"))
+        assertFalse(WebNavigationPolicy.javascriptAllowed("https://masstimes.org.evil.test/map"))
         view.destroy()
     }
 }
