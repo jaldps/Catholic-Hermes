@@ -1,11 +1,16 @@
 package com.example
 
 import android.app.Application
+import android.net.Uri
 import android.webkit.WebSettings
 import android.webkit.WebView
 import androidx.test.core.app.ApplicationProvider
 import com.example.ui.components.WebNavigationPolicy
 import com.example.ui.components.WebNavigationPolicy.Destination.*
+import com.example.ui.components.massTimesMapUrl
+import com.example.ui.components.massTimesNearestFirst
+import com.example.ui.components.massTimesParishDirections
+import com.example.data.location.GeocodedPlace
 import org.junit.Assert.*
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,6 +34,34 @@ class WebNavigationPolicyTest {
             assertEquals(EXTERNAL, WebNavigationPolicy.destination(uri, true, true))
         }
     }
+    @Test fun parishMapOpensAtTheSelectedPlaceAndKeepsDistanceSortingSeparate() {
+        val location = GeocodedPlace("São Paulo, Brasil", -23.55, -46.63)
+        val plain = massTimesMapUrl(location)
+        val map = Uri.parse(massTimesNearestFirst(plain))
+        assertEquals("masstimes.org", map.host)
+        assertEquals("/map", map.path)
+        assertEquals("-23.55", map.getQueryParameter("lat"))
+        assertEquals("-46.63", map.getQueryParameter("lng"))
+        assertEquals("São Paulo, Brasil", map.getQueryParameter("SearchQueryTerm"))
+        assertEquals("true", map.getQueryParameter("sortDistance"))
+        assertNull(Uri.parse(plain).getQueryParameter("sortDistance"))
+    }
+
+    @Test fun parishAddressLinksBecomeGoogleDirectionsOnlyFromTheOfficialMap() {
+        val map = "https://masstimes.org/map?lat=40.41&lng=-3.70"
+        val address = "Parroquia de Santa Cruz, Calle de Atocha 6, Madrid"
+        val link = Uri.parse("https://www.google.com/maps/search/?api=1").buildUpon()
+            .appendQueryParameter("query", address).build()
+        val route = requireNotNull(massTimesParishDirections(map, link))
+        assertEquals("www.google.com", route.host)
+        assertEquals("/maps/dir/", route.path)
+        assertEquals(address, route.getQueryParameter("destination"))
+        assertNull(route.getQueryParameter("origin"))
+        assertNull(massTimesParishDirections("https://masstimes.org.example/map", link))
+        assertNull(massTimesParishDirections(map, Uri.parse("https://www.google.com.example/maps/search/?query=Madrid")))
+        assertNull(massTimesParishDirections(map, Uri.parse("https://www.google.com/maps/search/?query=")))
+    }
+
     @Test fun scriptsAreLimitedToTheSupportedMapOriginAndRevokedAfterNavigation() {
         val view = WebView(ApplicationProvider.getApplicationContext<Application>())
         WebNavigationPolicy.configure(view.settings, "https://www.google.com/maps/search/church")

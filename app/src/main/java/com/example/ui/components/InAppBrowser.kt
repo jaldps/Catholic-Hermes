@@ -40,6 +40,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -91,7 +92,10 @@ internal fun InAppBrowser(
     currentLanguage: AppLanguage,
     modifier: Modifier,
     readerMode: Boolean = false,
-    modal: Boolean = false
+    modal: Boolean = false,
+    title: String? = null,
+    onUserNavigate: ((source: String?, target: Uri) -> Boolean)? = null,
+    headerContent: (@Composable () -> Unit)? = null
 ) {
     fun pick(es: String, en: String, pt: String) = when (currentLanguage) {
         AppLanguage.ES -> es
@@ -103,6 +107,7 @@ internal fun InAppBrowser(
     val p = design.palette
     val context = LocalContext.current
 
+    val navigate by rememberUpdatedState(onUserNavigate)
     var webView by remember { mutableStateOf<WebView?>(null) }
     var pageTitle by remember { mutableStateOf("") }
     var currentUrl by remember { mutableStateOf(url) }
@@ -151,7 +156,7 @@ internal fun InAppBrowser(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = pageTitle.ifBlank {
+                            text = title ?: pageTitle.ifBlank {
                                 if (loading) pick("Cargando…", "Loading…", "Carregando…") else host
                             },
                             style = styles.subhead.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold),
@@ -189,6 +194,7 @@ internal fun InAppBrowser(
                         tag = "in_app_browser_external"
                     )
                 }
+                headerContent?.invoke()
                 // Hairline progress while loading; the separator at rest.
                 Box(Modifier.fillMaxWidth().height(2.dp)) {
                     FadeVisibility(
@@ -211,6 +217,20 @@ internal fun InAppBrowser(
             // -------------------------------------------------------- page
             Box(Modifier.fillMaxWidth().weight(1f).then(if (modal) Modifier.navigationBarsPadding() else Modifier)) {
                 AndroidView(
+                    update = { view ->
+                        if (view.tag != url) {
+                            view.tag = url
+                            progress = 0
+                            if (WebNavigationPolicy.destination(url) == WebNavigationPolicy.Destination.EMBEDDED) {
+                                view.loadUrl(url)
+                            } else {
+                                view.stopLoading()
+                                blocked = true
+                                failed = true
+                                loading = false
+                            }
+                        }
+                    },
                     factory = { ctx ->
                         WebView(ctx).apply {
                             setBackgroundColor(p.canvas.toArgb())
@@ -232,7 +252,8 @@ internal fun InAppBrowser(
                             webViewClient = object : WebViewClient() {
                                 override fun shouldOverrideUrlLoading(view: WebView?, request: WebResourceRequest): Boolean {
                                     return when (WebNavigationPolicy.destination(request.url.toString(), request.hasGesture(), request.isForMainFrame)) {
-                                        WebNavigationPolicy.Destination.EMBEDDED -> false
+                                        WebNavigationPolicy.Destination.EMBEDDED ->
+                                            request.isForMainFrame && request.hasGesture() && navigate?.invoke(view?.url, request.url) == true
                                         WebNavigationPolicy.Destination.EXTERNAL -> {
                                             runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, request.url).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                                             true
@@ -292,8 +313,15 @@ internal fun InAppBrowser(
                                     }
                                 }
                             }
-                            if (WebNavigationPolicy.destination(url) == WebNavigationPolicy.Destination.EMBEDDED) loadUrl(url)
-                            else { blocked = true; failed = true; loading = false }
+                            if (WebNavigationPolicy.destination(url) == WebNavigationPolicy.Destination.EMBEDDED) {
+                                tag = url
+                                loadUrl(url)
+                            } else {
+                                tag = url
+                                blocked = true
+                                failed = true
+                                loading = false
+                            }
                             webView = this
                         }
                     },

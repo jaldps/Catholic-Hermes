@@ -15,6 +15,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
+import androidx.compose.material.icons.outlined.Map
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -35,11 +36,13 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
-import com.example.data.location.GeocodedPlace
 import com.example.data.location.ParishFinder
 import com.example.data.models.AppLanguage
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.components.InAppBrowser
+import com.example.ui.components.MassTimesHome
+import com.example.ui.components.massTimesMapUrl
+import com.example.ui.components.openMassTimesParishDirections
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
@@ -55,15 +58,6 @@ import com.example.ui.design.appDockInset
 import com.example.ui.design.rememberFirstAsset
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
-
-private const val MassTimesHome = "https://masstimes.org/"
-
-private fun massTimesUrl(place: GeocodedPlace): String = Uri.parse(MassTimesHome).buildUpon()
-    .appendPath("map")
-    .appendQueryParameter("lat", place.latitude.toString())
-    .appendQueryParameter("lng", place.longitude.toString())
-    .appendQueryParameter("SearchQueryTerm", place.displayName)
-    .build().toString()
 
 @Composable
 fun ParishFinderScreen(
@@ -87,6 +81,7 @@ fun ParishFinderScreen(
     var resultUrl by rememberSaveable { mutableStateOf<String?>(null) }
     var lookupFailed by rememberSaveable { mutableStateOf(false) }
     var mapsFailed by remember { mutableStateOf(false) }
+    var showParishMap by rememberSaveable { mutableStateOf(false) }
 
     fun strings(es: String, en: String, pt: String) = currentLanguage.pick3(es, en, pt)
 
@@ -115,7 +110,7 @@ fun ParishFinderScreen(
         if (place == null) {
             lookupFailed = true
         } else {
-            resultUrl = massTimesUrl(place)
+            resultUrl = massTimesMapUrl(place)
         }
     }
 
@@ -128,6 +123,16 @@ fun ParishFinderScreen(
         mapsFailed = listOf(googleApp, googleWeb).none { intent ->
             runCatching { context.startActivity(intent) }.isSuccess
         }
+    }
+
+    if (showParishMap) {
+        ParishMapDialog(
+            city = placeQuery.trim(),
+            initialUrl = resultUrl?.takeUnless { it == MassTimesHome },
+            finder = finder,
+            language = currentLanguage,
+            onDismiss = { showParishMap = false }
+        )
     }
 
     LazyColumn(
@@ -236,7 +241,8 @@ fun ParishFinderScreen(
                                     url = url,
                                     onDismiss = ::closeMass,
                                     currentLanguage = currentLanguage,
-                                    modifier = Modifier.fillMaxWidth().height(resultHeight)
+                                    modifier = Modifier.fillMaxWidth().height(resultHeight),
+                                    onUserNavigate = { source, link -> openMassTimesParishDirections(context, source, link) }
                                 )
                             }
                         }
@@ -245,9 +251,21 @@ fun ParishFinderScreen(
 
                 Spacer(Modifier.height(design.spacing.sectionGap))
                 AppGroupedRow(
+                    title = strings("Ver mapa de parroquias", "See parish map", "Ver mapa de paróquias"),
+                    subtitle = strings("Explorar en MassTimes", "Explore on MassTimes", "Explorar no MassTimes"),
+                    position = GroupPosition.First,
+                    modifier = Modifier.padding(horizontal = design.spacing.gutter),
+                    leadingIcon = Icons.Outlined.Map,
+                    onClick = {
+                        focus.clearFocus()
+                        showParishMap = true
+                    },
+                    tag = "parish_open_map"
+                )
+                AppGroupedRow(
                     title = strings("Parroquias cerca de mí", "Parishes near me", "Paróquias perto de mim"),
                     subtitle = strings("Abrir Google Maps", "Open Google Maps", "Abrir o Google Maps"),
-                    position = GroupPosition.Single,
+                    position = GroupPosition.Last,
                     modifier = Modifier.padding(horizontal = design.spacing.gutter),
                     leadingIcon = AppIcons.pair(AppIconSlot.PARISH).first,
                     onClick = ::openMaps,
