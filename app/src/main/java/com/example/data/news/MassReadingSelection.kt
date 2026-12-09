@@ -58,7 +58,9 @@ private val versePartSuffix = Regex("""(?<=\d)[a-f]+(?=\s*(?:[.,;:\-–—]|\b[e
 private val verseConjunction = Regex("""\s+[ey]\s+""", RegexOption.IGNORE_CASE)
 private val spanishChapterSpan = Regex("""\s+[—–]\s+(\d{1,3})\s*,\s*(?=\d)""")
 private val leadingCf = Regex("""^cf\.\s*""", RegexOption.IGNORE_CASE)
-private val ceeAliases = mapOf(
+// Keep the accents in these aliases: Portuguese Jo (João) and Jó are different books.
+private val lectionaryAliases = mapOf(
+    "jo" to "joh", "jó" to "job", "jos" to "jos",
     "1re" to "1ki", "2re" to "2ki", "1cron" to "1ch", "2cron" to "2ch", "1cro" to "1ch", "2cro" to "2ch",
     "1mac" to "1ma", "2mac" to "2ma", "prov" to "pro", "cant" to "sng", "ct" to "sng",
     "1tes" to "1th", "2tes" to "2th", "1ts" to "1th", "2ts" to "2th",
@@ -75,7 +77,7 @@ internal fun massCitationReference(
     val clean = citation.replace(qualifiers, "").trim().let { if (wholeVerses) it.replace(leadingCf, "") else it }
     val match = referenceParts.matchEntire(clean) ?: return null
     val bookLabel = match.groupValues[1].trim()
-    val bookId = ceeAliases[bookLabel.lowercase(Locale.ROOT).replace(Regex("""[.\s]+"""), "")]
+    val bookId = lectionaryAliases[bookLabel.lowercase(Locale.ROOT).replace(Regex("""[.\s]+"""), "")]
         ?: bookQuery.parse("$bookLabel ${match.groupValues[2]}")?.bookId
         ?: return null
     val segments = match.groupValues[3].split(';')

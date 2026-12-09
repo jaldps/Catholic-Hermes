@@ -86,6 +86,8 @@ class MassReadingSelectionTest {
         assertEquals(13, link("Is 52, 13 — 53, 12", AppLanguage.ES)?.verseStart)
         assertEquals("1co", link("1 Corinthians 13:1–13", AppLanguage.EN)?.bookId)
         assertEquals("joh", link("Jo 15,9-17", AppLanguage.PT)?.bookId)
+        assertEquals("job", link("Jó 38,1.12-21", AppLanguage.PT)?.bookId)
+        assertEquals("jos", link("Jos 5,9a.10-12", AppLanguage.PT)?.bookId)
         assertNull(link("Sequência de Pentecostes", AppLanguage.PT))
     }
 
