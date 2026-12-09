@@ -16,6 +16,9 @@ import com.example.data.liturgy.CalendarDate
 import com.example.data.liturgy.CalendarRules
 import com.example.data.models.AppLanguage
 import com.example.data.notices.ObligationDays
+import com.example.data.notices.FridayPenance
+import com.example.data.notices.NoticeContext
+import com.example.data.notices.todayObservances
 import com.example.data.reminders.ReminderScheduler
 import com.example.ui.screens.DailyRule
 import com.example.ui.screens.HomePrayerSlot
@@ -31,11 +34,14 @@ import java.time.format.FormatStyle
 import java.util.Locale
 import kotlin.math.roundToInt
 
-class ClockWidget : AppWidgetProvider() {
+class ObservancesClockWidget : ClockWidget()
+
+open class ClockWidget : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, appWidgetIds: IntArray) {
         val app = context.applicationContext
         AppWidgets.runAsync(this) {
-            val provider = ComponentName(app, ClockWidget::class.java)
+            val provider = ComponentName(app, javaClass)
+            val showObservances = this is ObservancesClockWidget
             val ids = appWidgetIds.filter { manager.getAppWidgetInfo(it)?.provider == provider }
             if (ids.isEmpty()) return@runAsync
             val settings = AppWidgets.settings(app)
@@ -44,10 +50,12 @@ class ClockWidget : AppWidgetProvider() {
             val weather = ClockWeather(app)
             fun draw(id: Int, date: LocalDate, kept: Int, settings: AppWidgets.Settings) {
                 manager.updateAppWidget(
-                    id, AppWidgets.sizedViews(manager, id, PRAYER_HEIGHT_DP) { compact ->
+                    id, AppWidgets.sizedViews(manager, id, if (showObservances) OBSERVANCES_HEIGHT_DP else PRAYER_HEIGHT_DP) { compact ->
                         views(app, id, settings.language, date, kept, weather.city(id), weather.conditions(id),
                             transparent = weather.hasTransparentBackground(id), compact = compact,
-                            rules = settings.rules, obligationDays = settings.obligationDays)
+                            rules = settings.rules, obligationDays = settings.obligationDays,
+                            showObservances = showObservances,
+                            followTransfer = settings.followTransfer, fridayPenance = settings.fridayPenance)
                     }
                 )
             }
@@ -78,12 +86,13 @@ class ClockWidget : AppWidgetProvider() {
     }
 
     override fun onDisabled(context: Context) {
-        AppWidgets.cancelClockPrayer(context)
+        AppWidgets.scheduleClockPrayer(context)
         if (!AppWidgets.hasAny(context)) AppWidgets.cancelMidnight(context)
     }
 
     companion object {
         internal const val PRAYER_HEIGHT_DP = 148
+        private const val OBSERVANCES_HEIGHT_DP = 186
 
         // The same current slot and destinations as Home. The morning ritual's log only affects the next slot.
         internal fun prayerReminderId(slot: HomePrayerSlot): String = when (slot) {
@@ -107,7 +116,10 @@ class ClockWidget : AppWidgetProvider() {
             compact: Boolean = false,
             hour: Int = LocalTime.now().hour,
             rules: CalendarRules = CalendarRules(),
-            obligationDays: Set<String> = emptySet()
+            obligationDays: Set<String> = emptySet(),
+            showObservances: Boolean = false,
+            followTransfer: Boolean = false,
+            fridayPenance: FridayPenance = FridayPenance.OFF
         ): RemoteViews {
             val strings = context.clockWidgetLanguage(language)
             val locale = strings.resources.configuration.locales[0]
@@ -119,8 +131,12 @@ class ClockWidget : AppWidgetProvider() {
             val slot = homePrayerMoment(hour, morningRitualOpenedToday = false).now
             val liturgicalDate = CalendarDate(date.year, date.monthValue, date.dayOfMonth)
             val prayerTitle = homePrayerTitle(slot, liturgicalDate, language)
-            val massToday = date.dayOfWeek == DayOfWeek.SUNDAY ||
-                ObligationDays.on(liturgicalDate, rules, obligationDays) != null
+            val massToday = !showObservances && (date.dayOfWeek == DayOfWeek.SUNDAY ||
+                ObligationDays.on(liturgicalDate, rules, obligationDays, followTransfer) != null)
+            val observances = if (showObservances) todayObservances(liturgicalDate, NoticeContext(
+                rules = rules, obligationDays = obligationDays, obligationFollowTransfer = followTransfer,
+                fridayPenance = fridayPenance
+            ), language) else emptyList()
             val (weatherLabel, weatherDescription) = when {
                 city == null -> strings.getString(R.string.widget_clock_weather_setup).let { it to it }
                 conditions == null -> {
@@ -165,6 +181,12 @@ class ClockWidget : AppWidgetProvider() {
                 setViewVisibility(R.id.widget_clock_prayer, if (compact) View.GONE else View.VISIBLE)
                 setTextViewText(R.id.widget_clock_prayer, strings.getString(R.string.widget_clock_prayer_now, prayerTitle))
                 setOnClickPendingIntent(R.id.widget_clock_prayer, ReminderScheduler.contentIntent(context, prayerReminderId(slot)))
+                val observanceLabel = observances.joinToString("\n") { it.compactLabel }
+                setTextViewText(R.id.widget_clock_observance, observanceLabel)
+                setViewVisibility(R.id.widget_clock_observance, if (observances.isEmpty()) View.GONE else View.VISIBLE)
+                setOnClickPendingIntent(R.id.widget_clock_observance, observances.firstOrNull()?.let {
+                    AppWidgets.openIntent(context, "widget_clock_observance", it.destination)
+                })
                 setViewVisibility(R.id.widget_clock_mass, if (massToday) View.VISIBLE else View.GONE)
                 setTextViewText(R.id.widget_clock_mass_label, strings.getString(R.string.widget_clock_mass))
                 setContentDescription(R.id.widget_clock_sunday_action, if (massToday) strings.getString(R.string.widget_clock_mass) else null)

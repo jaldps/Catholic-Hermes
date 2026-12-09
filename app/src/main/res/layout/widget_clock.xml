@@ -144,6 +144,26 @@
         android:textColor="#FFFFDE9D"
         android:textSize="13sp" />
 
+    <TextView
+        android:id="@+id/widget_clock_observance"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/widget_clock_pill"
+        android:gravity="center"
+        android:fontFamily="sans-serif-medium"
+        android:includeFontPadding="false"
+        android:paddingHorizontal="8dp"
+        android:maxLines="3"
+        android:ellipsize="end"
+        android:autoSizeTextType="uniform"
+        android:autoSizeMinTextSize="10sp"
+        android:autoSizeMaxTextSize="13sp"
+        android:autoSizeStepGranularity="1sp"
+        android:textColor="#FFFFDE9D"
+        android:textSize="12sp"
+        android:visibility="gone" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="48dp"

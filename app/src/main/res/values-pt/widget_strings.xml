@@ -54,4 +54,6 @@
     <string name="widget_clock_location_confirm">Toque na cidade para confirmar.</string>
     <string name="widget_clock_location_unavailable">Não foi possível detectar sua cidade. Você pode buscá-la pelo nome.</string>
     <string name="widget_clock_location_denied">A permissão de localização está desativada. Você pode buscar sua cidade pelo nome.</string>
+    <string name="widget_observances_clock_label">Relógio e preceitos</string>
+    <string name="widget_observances_clock_description">Hora, clima, oração, hábitos e observâncias católicas de hoje</string>
 </resources>

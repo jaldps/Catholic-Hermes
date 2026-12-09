@@ -785,6 +785,8 @@ fun MainApp(
                         onOpenSaint = { key -> go(AppDestination.SAINTS); saintsInitialKey = key },
                         liturgicalDay = todayLiturgy,
                         fridayPenance = noticeSettings?.fridayPenance ?: com.example.data.notices.FridayPenance.OFF,
+                        obligationDays = noticeSettings?.obligationDays.orEmpty(),
+                        obligationFollowTransfer = noticeSettings?.obligationFollowTransfer == true,
                         dao = dao,
                         catholicQuestions = repository.catholicQuestions,
                         onOpenQuestions = { index ->

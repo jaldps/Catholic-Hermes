@@ -10,6 +10,7 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
@@ -55,7 +56,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import com.example.data.liturgy.CalendarRules
 import com.example.data.notices.FridayPenance
-import com.example.data.notices.penanceOn
+import com.example.data.notices.NoticeContext
+import com.example.data.notices.todayObservances
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
@@ -182,6 +184,8 @@ fun HomeScreen(
     // compiling; the fidelity card is the only thing gated on it.
     dao: SanctaFidesDao? = null,
     fridayPenance: FridayPenance = FridayPenance.OFF,
+    obligationDays: Set<String> = emptySet(),
+    obligationFollowTransfer: Boolean = false,
     liturgicalDay: LiturgicalCalendarDay = PilgrimageAndHabitsData.upcomingLiturgicalDays.first(),
     onOpenReminders: () -> Unit = {},
     /** The magnifier in the header: opens the global search. */
@@ -326,6 +330,15 @@ fun HomeScreen(
     }
     val gutter = design.spacing.gutter
 
+    val observances = remember(prayerDate, calendarRules, obligationDays, obligationFollowTransfer, fridayPenance, currentLanguage) {
+        todayObservances(
+            prayerDate,
+            NoticeContext(rules = calendarRules, obligationDays = obligationDays,
+                obligationFollowTransfer = obligationFollowTransfer, fridayPenance = fridayPenance),
+            currentLanguage
+        )
+    }
+
     LazyColumn(
         state = listState,
         modifier = modifier
@@ -361,6 +374,24 @@ fun HomeScreen(
                     tag = "home_reminders_button"
                 )
             }
+        }
+
+        if (observances.isNotEmpty()) item(key = "today_observances") {
+            Column(Modifier.testTag("home_today_observances"),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                observances.forEach { notice ->
+                    com.example.ui.design.AppBanner(
+                        title = notice.title,
+                        body = listOfNotNull(notice.occasion, notice.guidance).joinToString("\n").ifBlank { null },
+                        onClick = when (notice.destination) {
+                            "BIBLE" -> onNavigateToMissal
+                            "REMINDERS" -> onOpenReminders
+                            else -> null
+                        }
+                    )
+                }
+            }
+            Spacer(Modifier.height(ClusterGap))
         }
 
         // Owner, 30-nov: «Mis prácticas» first, with a counter that invites the day's practice.
@@ -406,7 +437,6 @@ fun HomeScreen(
             val ferial = rankText.equals("Feria", true) || rankText.equals("Weekday", true) ||
                 rankText.equals("Féria", true) || rankText.equals("Domingo", true) || rankText.equals("Sunday", true)
             val weekLabel = liturgicalWeek(celebration, currentLanguage)
-            val penance = remember(prayerDate, calendarRules, fridayPenance) { penanceOn(prayerDate, calendarRules, fridayPenance) }
             val detail = (if (ferial && weekLabel != null) weekLabel else celebration).trim().ifBlank { seasonName }
             AppSeasonCard(
                 season = seasonName,
@@ -416,11 +446,6 @@ fun HomeScreen(
                 tag = "liturgical_calendar_widget",
                 modifier = Modifier.padding(horizontal = gutter)
             )
-            if (penance != null) {
-                Text("${penance.today.get(currentLanguage)} · ${penance.requirements.get(currentLanguage)}",
-                    style = styles.footnote, color = palette.textSecondary,
-                    modifier = Modifier.padding(horizontal = gutter).padding(top = 8.dp).testTag("home_fasting_today"))
-            }
             Spacer(Modifier.height(8.dp))
             AppListGroup(Modifier.testTag("daily_mass_card")) {
                 AppListRow(

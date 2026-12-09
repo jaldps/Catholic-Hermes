@@ -56,13 +56,14 @@ class ClockWidgetSetupActivity : ComponentActivity() {
 
     private fun resultIntent() = Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)
 
-    private fun isBound() = id != AppWidgetManager.INVALID_APPWIDGET_ID &&
-        AppWidgetManager.getInstance(this).getAppWidgetInfo(id)?.provider == ComponentName(this, ClockWidget::class.java)
+    private fun clockProvider(): ComponentName? =
+        AppWidgetManager.getInstance(this).getAppWidgetInfo(id)?.provider
+            ?.takeIf { provider -> AppWidgets.clockProviders.any { ComponentName(this, it) == provider } }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setResult(RESULT_CANCELED, resultIntent())
-        if (!isBound()) {
+        if (clockProvider() == null) {
             finish()
             return
         }
@@ -73,9 +74,9 @@ class ClockWidgetSetupActivity : ComponentActivity() {
             val language by produceState(AppLanguage.fromCode("")) { value = AppWidgets.settings(this@ClockWidgetSetupActivity).language }
             SanctaFidesTheme(designLanguage = DesignLanguage.CATHOLIC1.id) {
                 WeatherSetup(language, weather) { city, transparent ->
-                    if (isBound()) {
+                    clockProvider()?.let { provider ->
                         weather.saveConfiguration(id, city, transparent)
-                        sendBroadcast(Intent(this, ClockWidget::class.java).apply {
+                        sendBroadcast(Intent().setComponent(provider).apply {
                             action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
                             putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, intArrayOf(id))
                         })

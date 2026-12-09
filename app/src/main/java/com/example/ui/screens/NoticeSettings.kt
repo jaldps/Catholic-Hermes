@@ -200,7 +200,7 @@ internal fun NoticeSettingsSection(
                         clickLabel = lang.pick3("Configurar aviso", "Configure notice", "Configurar aviso"),
                         onOpen = {
                             if (settings?.available != true) return@NoticeRow
-                            if (type == NoticeType.HOLY_DAY_OF_OBLIGATION && pref?.enabled == true) {
+                            if (type == NoticeType.HOLY_DAY_OF_OBLIGATION) {
                                 obligationSheet = true
                             } else {
                                 enableFastingWhenSaved = false
@@ -320,11 +320,11 @@ internal fun NoticeSettingsSection(
             Text(
                 lang.pick3(
                     "Qué días son de precepto lo decide la conferencia episcopal de cada país, y puede trasladarlos al domingo. " +
-                        "Marca solo los que se guardan donde vives; el aviso llega la víspera. Los domingos ya tienen su aviso.",
+                        "Marca solo los que se guardan donde vives. Si activas el aviso, llegará la víspera. Los domingos tienen su propio aviso.",
                     "Each bishops' conference decides which days are of obligation, and may move them to Sunday. " +
-                        "Tick only those kept where you live; the notice comes the evening before. Sundays already have their own notice.",
+                        "Select the days kept where you live. If enabled, the reminder arrives the evening before. Sundays have their own reminder.",
                     "Cada conferência episcopal decide quais dias são de preceito, e pode transferi-los para o domingo. " +
-                        "Marque só os que se guardam onde vive; o aviso chega na véspera. Os domingos já têm o seu aviso."
+                        "Marque só os dias observados onde você vive. Se ativado, o lembrete chega na véspera. Os domingos têm o próprio lembrete."
                 ),
                 style = styles.subhead, color = p.textSecondary,
                 modifier = Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp).testTag("obligation_note")
@@ -366,6 +366,13 @@ internal fun NoticeSettingsSection(
                         reschedule({ store.setObligationDays(days, follow) }, lang.pick3("Días de precepto guardados.", "Holy days saved.", "Dias de preceito guardados."))
                     },
                     tag = "obligation_save"
+                )
+                com.example.ui.design.AppTextButton(
+                    label = lang.pick3("Hora del aviso", "Reminder time", "Hora do lembrete"),
+                    onClick = {
+                        obligationSheet = false
+                        sheetFor = NoticeType.HOLY_DAY_OF_OBLIGATION
+                    }
                 )
                 Spacer(Modifier.height(4.dp))
             }

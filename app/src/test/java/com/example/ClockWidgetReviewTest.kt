@@ -3,6 +3,7 @@ package com.example
 import android.app.Application
 import android.view.View
 import android.widget.FrameLayout
+import android.widget.TextView
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.liturgy.CalendarRules
 import com.example.data.models.AppLanguage
@@ -31,6 +32,24 @@ class ClockWidgetReviewTest {
         assertEquals(View.GONE, visible(tuesday, emptySet()))
         assertEquals(View.GONE, visible(tuesday.plusDays(1), setOf("immaculate_conception")))
         assertEquals(View.VISIBLE, visible(LocalDate.of(2026, 12, 6), emptySet()))
+    }
+
+    @Test fun observancesClockDistinguishesLocalPreceptAndFasting() {
+        val app = ApplicationProvider.getApplicationContext<Application>()
+        val feast = LocalDate.of(2026, 12, 8)
+        fun widget(date: LocalDate, selected: Set<String> = emptySet(), enhanced: Boolean = true) =
+            ClockWidget.views(app, 1, AppLanguage.ES, date, 0, null, null,
+                obligationDays = selected, showObservances = enhanced).apply(app, FrameLayout(app))
+        fun observance(view: View) = view.findViewById<TextView>(R.id.widget_clock_observance)
+
+        val selected = widget(feast, setOf("immaculate_conception"))
+        assertTrue(observance(selected).text.toString().contains("Misa de precepto"))
+        assertTrue(observance(selected).text.toString().contains("Inmaculada Concepción"))
+        assertEquals(View.GONE, selected.findViewById<View>(R.id.widget_clock_mass).visibility)
+        assertTrue(observance(widget(feast)).text.toString().contains("Consulta el precepto local"))
+        assertTrue(observance(widget(LocalDate.of(2026, 4, 3))).text.toString().contains("Ayuno y abstinencia"))
+        assertEquals(View.GONE, observance(widget(feast.plusDays(1))).visibility)
+        assertEquals(View.GONE, observance(widget(feast, enhanced = false)).visibility)
     }
 
     @Test fun weatherDataValidationAndAge() {

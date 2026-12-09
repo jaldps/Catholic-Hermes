@@ -59,10 +59,12 @@ object AppWidgets {
     const val ACTION_MIDNIGHT = "com.example.action.WIDGETS_MIDNIGHT"
     const val ACTION_CLOCK_PRAYER = "com.example.action.WIDGET_CLOCK_PRAYER"
 
+    internal val clockProviders = listOf(ClockWidget::class.java, ObservancesClockWidget::class.java)
+
     private val providers = listOf(
         LiturgicalDayWidget::class.java, MyPathWidget::class.java, PracticesWidget::class.java,
-        ClockWidget::class.java, TemptationsWidget::class.java
-    )
+        TemptationsWidget::class.java
+    ) + clockProviders
 
     private fun ids(context: Context, provider: Class<*>): IntArray = runCatching {
         AppWidgetManager.getInstance(context).getAppWidgetIds(ComponentName(context, provider))
@@ -136,7 +138,10 @@ object AppWidgets {
 
     // No exact-alarm permission or wakeup: refresh at the next prayer boundary when Android permits.
     fun scheduleClockPrayer(context: Context) {
-        if (ids(context, ClockWidget::class.java).isEmpty()) return
+        if (clockProviders.all { ids(context, it).isEmpty() }) {
+            cancelClockPrayer(context)
+            return
+        }
         val alarms = context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
         alarms.set(AlarmManager.RTC, nextClockPrayer(), clockPrayerIntent(context))
     }
@@ -147,26 +152,34 @@ object AppWidgets {
     }
 
     fun refreshClockPrayer(context: Context) {
-        val clockIds = ids(context, ClockWidget::class.java)
-        if (clockIds.isEmpty()) return
-        context.sendBroadcast(Intent(context, ClockWidget::class.java).apply {
-            action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
-            putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, clockIds)
-        })
+        for (provider in clockProviders) {
+            val clockIds = ids(context, provider)
+            if (clockIds.isEmpty()) continue
+            context.sendBroadcast(Intent(context, provider).apply {
+                action = AppWidgetManager.ACTION_APPWIDGET_UPDATE
+                putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, clockIds)
+            })
+        }
     }
 
     /** A tap opens the app on [destination] through MainActivity's reminder intent, like a notice. */
     fun openIntent(context: Context, source: String, destination: String): PendingIntent =
         ReminderScheduler.contentIntent(context, NoticeScheduler.openId(source, destination))
 
-    data class Settings(val language: AppLanguage, val rules: CalendarRules, val obligationDays: Set<String> = emptySet())
+    data class Settings(
+        val language: AppLanguage,
+        val rules: CalendarRules,
+        val obligationDays: Set<String> = emptySet(),
+        val followTransfer: Boolean = false,
+        val fridayPenance: com.example.data.notices.FridayPenance = com.example.data.notices.FridayPenance.OFF
+    )
 
     suspend fun settings(context: Context): Settings = runCatching {
         val prefs = UserPreferencesStore(context.applicationContext).preferences.first()
-        val days = runCatching {
-            NoticeStore(context.applicationContext).settings.first().obligationDays
-        }.getOrDefault(emptySet())
-        Settings(prefs.language, prefs.calendarRules, days)
+        val notices = runCatching { NoticeStore(context.applicationContext).settings.first() }.getOrNull()
+        Settings(prefs.language, prefs.calendarRules, notices?.obligationDays.orEmpty(),
+            notices?.obligationFollowTransfer == true,
+            notices?.fridayPenance ?: com.example.data.notices.FridayPenance.OFF)
     }.getOrElse { Settings(AppLanguage.fromCode(""), CalendarRules()) }
 
     /**
@@ -187,7 +200,7 @@ object AppWidgets {
                 store.preferences.map { it.language to it.calendarRules },
                 ReminderStore(app).novena,
                 temptations.counts,
-                NoticeStore(app).settings.map { it.obligationDays }
+                NoticeStore(app).settings.map { Triple(it.obligationDays, it.obligationFollowTransfer, it.fridayPenance) }
             ) { preferences, novena, victories, days -> listOf(preferences, novena, victories, days) }
         ) { a, b, c, d, e -> listOf(a, b, c, d, e) }
         return scope.launch(Dispatchers.IO) {
