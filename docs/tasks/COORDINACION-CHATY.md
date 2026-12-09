@@ -1,6 +1,12 @@
 # Coordinación temporal: Chaty toma la batuta
 
-## Traspaso vigente a Claude · cierre 2.6.2
+## Traspaso vigente a Claude · publicación 2.6.7 (9-dic-2026)
+
+Catholic1 2.6.7 (88) publicada a las 17:28:58 BRT, desde `faf2f0fec343fc35f9bbc7892bc60b4d8b4428dc`. Workflow oficial exitoso y 15/15 pruebas dirigidas del árbol definitivo. La evaluación física de Jose sigue pendiente. La implementación de parroquias de Codex en 2.6.5/2.6.6 fue descartada por indicación expresa de Jose; no reintegrarla. Se preservan las funciones de 2.6.4 (preceptos, reloj, Biblia y oraciones). La búsqueda usa Ember, GeoNames/Open-Meteo y OSM; no navegador incrustado ni mapa raster de Codex. No utilizar MassTimes.org sin autorización y clave.
+
+**Leer primero:** [Informe y encargo vigente de parroquias](PARISH-GLOBAL-DIRECTORY-HANDOFF.md), con APK, hashes, resultados, fuentes, decisiones y seguimiento. Esta actualización prevalece sobre los estados históricos de release, ramas y asignaciones de parroquias que siguen abajo. No confundir la publicación para evaluación con una revisión física o una auditoría completa. Los asuntos previos de doctrina, contenido e interfaz no se cierran por esta entrega.
+
+## Traspaso anterior a Claude · cierre 2.6.2
 
 Jose comunica que realizó la revisión y vio todo bien, autoriza publicar 2.6.2 (83) y deja al coordinador Claude la revisión crítica y validación dirigida del árbol integrado como seguimiento posterior. Esta autorización sustituye las instrucciones de integración anteriores para esta entrega. No se afirma una ejecución integrada de tests ni una aprobación independiente del candidato completo.
 

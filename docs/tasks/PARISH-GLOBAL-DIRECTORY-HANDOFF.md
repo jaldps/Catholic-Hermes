@@ -4,7 +4,38 @@
 
 Jose confirmó que la implementación de parroquias de Codex en 2.6.5/2.6.6 no debe reutilizarse y pidió publicar la APK para evaluarla. El commit 7e3cb853 restaura nuestra implementación global: frente a v2.6.4, los únicos seis archivos diferentes bajo app son ParishDirectory.kt, ParishFinder.kt, ParishFinderScreen.kt y sus tres clases de prueba. Se conservan reloj, preceptos, Biblia y oraciones de v2.6.4. Se eliminan el mapa raster, el directorio específico de Canoas y los cambios de navegador de Codex. Los mapas externos se abren solo por acción explícita para obtener indicaciones. Las etiquetas previas no se mueven. Nueva versión 2.6.7, código 88, mismo paquete y firma Hermes Preview.
 
-La sesión 41050 compiló correctamente el intento de integración anterior (29/29 pruebas), pero ese resultado no certifica el árbol restaurado. El crítico aprobó la restauración selectiva en lectura. Se entrega por solicitud expresa de Jose para evaluación, con compilación y verificación de firma en el workflow oficial y validación dirigida del árbol restaurado aparte. No afirmar prueba física ni cobertura completa. El apartado histórico de revisión del mapa queda supersedido por la eliminación de ese mapa.
+La sesión 41050 compiló correctamente el intento de integración anterior (29/29 pruebas), pero ese resultado no certifica el árbol restaurado. El crítico aprobó la restauración selectiva en lectura. La entrega se publicó por solicitud expresa de Jose para evaluación. El apartado histórico de revisión del mapa queda supersedido por la eliminación de ese mapa.
+
+## Publicación confirmada · 9 de diciembre de 2026
+
+- Release: [v2.6.7](https://github.com/jaldps/Catholic-Hermes/releases/tag/v2.6.7), publicada a las 17:28:58 BRT (20:28:58 UTC).
+- Commit oficial y etiqueta: `faf2f0fec343fc35f9bbc7892bc60b4d8b4428dc`. Rama `CatholicGPT`, actualizada sin reescribir historial. Las etiquetas 2.6.5 y 2.6.6 permanecen intactas.
+- [Workflow 48396960139](https://github.com/jaldps/Catholic-Hermes/actions/runs/48396960139): `completed`, `success`, mismo commit.
+- [Catholic1-2.6.7.apk](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.6.7/Catholic1-2.6.7.apk): 156293310 bytes; versión 2.6.7, código 88, paquete `com.aistudio.sanctafides.qvmrpx.hermespreview`.
+- SHA-256 APK: `29196677a206d2d9944be872c7cfecd9d33a578a3398016a32c47105fd004e3d`.
+- SHA-256 certificado: `b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9`.
+- Evidencia: metadatos de GitHub Releases, digest del asset, resultado del workflow oficial y referencias remotas comprobados. No se ha descargado y vuelto a verificar independientemente el binario ni probado en teléfono físico.
+
+## Validación definitiva
+
+Gradle 9.3.1, Java 21, SDK Android 36.1, mutex compartido `Global\\CatholicHermesGradle`. Sesión 50347 sobre `faf2f0fe`: BUILD SUCCESSFUL en 8m 15s, 15/15 pruebas, cero fallos, errores o saltos. XML archivados en `%TEMP%\\chaty-parish-267` del host. No se ejecutó la suite completa.
+
+| Clase | Resultado |
+|---|---:|
+| ParishDirectoryTest | 6/6 |
+| ParishDirectoryUiTest | 2/2 |
+| ParishFinderTest | 3/3 |
+| ParishScheduleTextTest | 4/4 |
+
+Estas pruebas cubren selección de ciudad, zona horaria de la parroquia, recurrencias simples, excepción de Celebración de la Palabra, respaldo de OSM, caché, errores de red, búsqueda y resultados nativos sin navegador. La aprobación estática del crítico no equivale a inspección visual de la APK; la captura de Robolectric había fallado por tiempo de espera de redibujado y fue separada del test funcional.
+
+## Encargo vigente para Claude
+
+1. Tomar `origin/CatholicGPT` y `v2.6.7` como base; consultar primero las referencias y el último release. No reintegrar las ramas de parroquias de Codex ni recuperar sus mapas o fuentes locales codificadas. No repetir las traducciones de novenas o las correcciones ya integradas.
+2. Recoger la evaluación de Jose en teléfono: ciudad manual y homónimos, horarios de Misa del día, ubicación aproximada opcional, direcciones externas, ausencia de datos y reintento. Comprobar visualmente ES/EN/PT, día/noche, 100/130/200% de fuente. Si desea volver a tener un mapa general interno, tratarlo como mejora separada; 2.6.7 lo sustituye por lista nativa.
+3. Mantener las fuentes y sus atribuciones, horarios publicados literales, distinción entre Misa y culto genérico, zonas horarias y estado de verificación. Investigar cobertura incompleta, alias regionales/abreviaturas y cancelación ante búsquedas rápidas; no inventar horarios de solemnidades o parroquias. No asumir que la disponibilidad de una API pública garantiza cobertura total o estabilidad permanente.
+4. MassTimes.org queda pendiente de autorización escrita y clave legítima protegida fuera del APK; no usar claves de ejemplo. Antes de cualquier incorporación, comprobar también condiciones de uso de todos los proveedores.
+5. Conservar firma y paquete. Cualquier corrección futura debe usar número y código nuevos comprobados, pruebas dirigidas bajo mutex y revisión independiente. Registrar resultados reales y no afirmar prueba física hasta obtenerla. Jose pidió esta publicación para evaluar; no es una certificación exhaustiva de calidad.
 
 ## Fuentes
 
@@ -27,4 +58,4 @@ El crítico comprobó el diff de ambos padres y no identificó incompatibilidad 
 - Conservar alias católicos explícitos de la 2.6.6 (incluidos `católica`, `catholic_roman` y `syro_malabar_catholic`), `service_times:mass` y fuentes de horarios sin convertir el culto genérico en Misa.
 - Revisar mapa ES/EN/PT, día/noche, texto ampliado, pan/zoom, errores de teselas y marcadores. No confundir pruebas de lista con validación visual del mapa.
 
-La validación final se inició en la sesión Gradle 41050 para fb39b7df, con pruebas dirigidas de parroquias, widget, selección de lecturas y política web. No se ha certificado el resultado del merge ni se ha probado en un teléfono físico. Confirmar los resultados, cerrar los puntos de revisión y comprobar la última etiqueta publicada antes de crear una versión posterior. No declarar cobertura universal ni horarios confirmados de fiestas especiales. No se ha modificado la firma ni el identificador de producción. No publicar este candidato con el número de una versión existente.
+La sesión 41050 para fb39b7df terminó con 29/29 pruebas. Ese intento fue descartado por decisión de Jose; no procede cerrar los hallazgos propios del mapa eliminado ni usar ese resultado como validación del código publicado. Las pruebas definitivas de 2.6.7 figuran arriba.
