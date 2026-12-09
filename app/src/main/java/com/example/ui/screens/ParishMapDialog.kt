@@ -1,144 +1,155 @@
 package com.example.ui.screens
 
-import android.Manifest
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.MyLocation
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.example.data.location.DeviceLocationProvider
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.example.data.location.GeocodedPlace
-import com.example.data.location.ParishFinder
+import com.example.data.location.ParishVisit
 import com.example.data.models.AppLanguage
-import com.example.ui.components.InAppBrowser
-import com.example.ui.components.massTimesMapUrl
-import com.example.ui.components.massTimesNearestFirst
-import com.example.ui.components.openMassTimesParishDirections
+import com.example.ui.design.AppDialog
+import com.example.ui.design.AppGlassIconButton
+import com.example.ui.design.AppPrimaryButton
+import com.example.ui.design.AppSearchBar
 import com.example.ui.design.AppTextButton
+import com.example.ui.design.lumenCanvas
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
-import kotlinx.coroutines.launch
-import kotlin.math.roundToInt
 
 @Composable
 internal fun ParishMapDialog(
-    city: String,
-    initialUrl: String?,
-    finder: ParishFinder,
+    center: GeocodedPlace?,
+    visits: List<ParishVisit>,
     language: AppLanguage,
+    fromDevice: Boolean,
+    locating: Boolean,
+    status: String?,
+    onLocate: () -> Unit,
+    initialQuery: String,
+    onSearch: (String) -> Unit,
     onDismiss: () -> Unit
 ) {
+    val design = LocalAppDesign.current
+    val styles = LocalAppTextStyles.current
+    val p = design.palette
+    var selected by remember(center) { mutableStateOf<ParishVisit?>(null) }
+    var mapQuery by rememberSaveable { mutableStateOf(initialQuery) }
+    fun str(es: String, en: String, pt: String) = language.pick3(es, en, pt)
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
+    ) {
+        Column(
+            Modifier.fillMaxSize().lumenCanvas().statusBarsPadding().navigationBarsPadding()
+                .padding(horizontal = design.spacing.gutter, vertical = 10.dp).testTag("parish_map_dialog"),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                AppGlassIconButton(Icons.Rounded.Close, str("Cerrar mapa", "Close map", "Fechar mapa"), onDismiss)
+                Text(
+                    str("Mapa de parroquias", "Parish map", "Mapa de paróquias"), style = styles.title2,
+                    color = p.textPrimary, modifier = Modifier.weight(1f).semantics { heading() }
+                )
+            }
+            AppTextButton(
+                label = if (locating) str("Buscando tu ubicación…", "Finding your location…", "Buscando sua localização…")
+                    else str("Usar mi ubicación", "Use my location", "Usar minha localização"),
+                onClick = onLocate, enabled = !locating, trailingIcon = Icons.Outlined.MyLocation,
+                modifier = Modifier.testTag("parish_map_location")
+            )
+            if (center == null) {
+                AppSearchBar(
+                    value = mapQuery,
+                    onValueChange = { mapQuery = it },
+                    placeholder = str("Ciudad o dirección", "City or address", "Cidade ou endereço"),
+                    onSubmit = onSearch,
+                    tag = "parish_map_city"
+                )
+                Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Text(
+                        status ?: str("Busca una ciudad o usa tu ubicación.", "Search for a city or use your location.", "Busque uma cidade ou use sua localização."),
+                        style = styles.body, color = p.textSecondary
+                    )
+                }
+            } else {
+                Text(center.displayName, style = styles.footnote, color = p.textSecondary)
+                ParishRasterMap(
+                    center, visits, fromDevice, selected?.id, language,
+                    onSelect = { selected = it },
+                    modifier = Modifier.weight(1f).fillMaxWidth()
+                )
+                val message = status ?: str(
+                    "Toca una parroquia para ver la ficha y cómo llegar.",
+                    "Tap a parish for details and directions.",
+                    "Toque em uma paróquia para ver os detalhes e como chegar."
+                )
+                Text(message, style = styles.footnote, color = p.textSecondary,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
+            }
+        }
+    }
+    selected?.let { ParishVisitDialog(it, language) { selected = null } }
+}
+
+@Composable
+internal fun ParishVisitDialog(visit: ParishVisit, language: AppLanguage, onDismiss: () -> Unit) {
     val context = LocalContext.current
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
-    val scope = rememberCoroutineScope()
-    val device = remember(context) { DeviceLocationProvider(context) }
-    val fallbackUrl = initialUrl ?: massTimesMapUrl()
-    var cityNotFound by remember(city, initialUrl) { mutableStateOf(false) }
-    val cityUrl by produceState(fallbackUrl, city, initialUrl) {
-        value = fallbackUrl
-        if (initialUrl == null && city.isNotBlank()) {
-            val place = finder.geocode(city)
-            if (place == null) cityNotFound = true
-            else value = massTimesMapUrl(place)
+    var error by remember(visit.id) { mutableStateOf(false) }
+    fun str(es: String, en: String, pt: String) = language.pick3(es, en, pt)
+
+    AppDialog(
+        onDismiss = onDismiss, title = visit.name, tag = "parish_visit_details",
+        footer = {
+            AppPrimaryButton(str("Cómo llegar", "Directions", "Como chegar"), { error = !openParishDirections(context, visit) })
         }
-    }
-
-    var locationUrl by remember { mutableStateOf<String?>(null) }
-    var locating by remember { mutableStateOf(false) }
-    var locationMessage by remember { mutableStateOf<String?>(null) }
-    val approximateLocation = language.pick3("Mi ubicación aproximada", "My approximate location", "Minha localização aproximada")
-
-    fun centerOnDevice() {
-        if (locating) return
-        locating = true
-        locationMessage = null
-        scope.launch {
-            val fix = device.currentApproximateLocation()
-            if (fix == null) {
-                locationMessage = language.pick3(
-                    "No pudimos ubicarte. Activa la ubicación o busca una ciudad.",
-                    "We couldn’t locate you. Turn on location or search for a city.",
-                    "Não conseguimos localizar você. Ative a localização ou busque uma cidade."
-                )
-            } else {
-                // The app may already hold fine permission for another feature.
-                val latitude = (fix.latitude * 100).roundToInt() / 100.0
-                val longitude = (fix.longitude * 100).roundToInt() / 100.0
-                locationUrl = massTimesMapUrl(GeocodedPlace(approximateLocation, latitude, longitude))
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(parishTimeLabel(visit, language), style = styles.headline, color = design.palette.textPrimary)
+            if (visit.address.isNotBlank()) Text(visit.address, style = styles.body, color = design.palette.textSecondary)
+            if (visit.phone.isNotBlank()) {
+                val number = visit.phone.filter { it.isDigit() || it == '+' }
+                AppTextButton(str("Llamar a la parroquia", "Call the parish", "Ligar para a paróquia"),
+                    { error = !openParishLink(context, "tel:$number") })
             }
-            locating = false
-        }
-    }
-
-    val requestLocation = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (granted) centerOnDevice()
-        else locationMessage = language.pick3(
-            "Puedes seguir buscando por ciudad.",
-            "You can still search by city.",
-            "Você pode continuar buscando por cidade."
-        )
-    }
-
-    val url = massTimesNearestFirst(locationUrl ?: cityUrl)
-    val help = when {
-        locationMessage != null -> locationMessage.orEmpty()
-        cityNotFound && locationUrl == null -> language.pick3(
-            "No encontramos esa ciudad. Busca en el mapa o usa tu ubicación.",
-            "We couldn’t find that city. Search on the map or use your location.",
-            "Não encontramos essa cidade. Busque no mapa ou use sua localização."
-        )
-        else -> language.pick3(
-            "Abre una parroquia y toca su dirección para ver cómo llegar.",
-            "Open a parish and tap its address for directions.",
-            "Abra uma paróquia e toque no endereço para ver como chegar."
-        )
-    }
-    InAppBrowser(
-        url = url,
-        onDismiss = onDismiss,
-        currentLanguage = language,
-        modifier = Modifier.fillMaxSize().testTag("parish_map_dialog"),
-        modal = true,
-        title = language.pick3("Mapa de parroquias", "Parish map", "Mapa de paróquias"),
-        onUserNavigate = { source, link -> openMassTimesParishDirections(context, source, link) },
-        headerContent = {
-            Column(Modifier.padding(horizontal = design.spacing.gutter, vertical = 4.dp)) {
+            val source = visit.sourceUrl?.takeIf { it.startsWith("https://") || it.startsWith("http://") }
+            if (source != null) {
                 AppTextButton(
-                    label = if (locating) language.pick3("Buscando tu ubicación…", "Finding your location…", "Buscando sua localização…")
-                        else language.pick3("Usar mi ubicación", "Use my location", "Usar minha localização"),
-                    onClick = {
-                        if (device.hasApproximatePermission()) centerOnDevice()
-                        else requestLocation.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
-                    },
-                    enabled = !locating,
-                    modifier = Modifier.testTag("parish_map_location"),
-                    trailingIcon = Icons.Outlined.MyLocation
-                )
-                Text(
-                    help,
-                    style = styles.footnote,
-                    color = design.palette.textSecondary,
-                    modifier = Modifier.padding(bottom = 6.dp).semantics { liveRegion = LiveRegionMode.Polite }
+                    str("Consultar fuente", "See source", "Consultar fonte"),
+                    { error = !openParishLink(context, source) }, trailingIcon = Icons.AutoMirrored.Outlined.OpenInNew
                 )
             }
+            if (error) Text(str("No se pudo abrir el enlace.", "Could not open the link.", "Não foi possível abrir o link."),
+                style = styles.footnote, color = design.palette.textSecondary)
         }
-    )
+    }
 }

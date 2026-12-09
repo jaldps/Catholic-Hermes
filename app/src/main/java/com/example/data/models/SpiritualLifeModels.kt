@@ -44,7 +44,10 @@ data class NearbyParish(
     val confessionTimes: String,
     val adorationTimes: String,
     val contactPhone: String,
-    val isPerpetualAdoration: Boolean = false
+    val isPerpetualAdoration: Boolean = false,
+    val website: String = "",
+    val publishedServices: String = "",
+    val publishedMassTimes: String = ""
 )
 
 data class ViaCrucisStation(

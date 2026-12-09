@@ -25,6 +25,8 @@ import kotlin.math.pow
 import kotlin.math.sin
 import kotlin.math.sqrt
 
+internal const val ParishUserAgent = "Catholic1-Android (https://github.com/jaldps/Catholic-Hermes)"
+
 /** A place name resolved to coordinates. */
 data class GeocodedPlace(
     val displayName: String,
@@ -51,13 +53,11 @@ class ParishFinder(
 ) {
 
     companion object {
-        private const val USER_AGENT = "SanctaFides/1.0 (Catholic companion app)"
-
         // Several mirrors run the same API; a busy one answers 429 or drops the
         // connection, so the next is tried in turn.
         private val OVERPASS_ENDPOINTS = listOf(
             "https://overpass-api.de/api/interpreter",
-            "https://overpass.kumi.systems/api/interpreter",
+            "https://lz4.overpass-api.de/api/interpreter",
             "https://overpass.private.coffee/api/interpreter"
         )
 
@@ -87,7 +87,7 @@ class ParishFinder(
         val url = "$NOMINATIM?q=${encode(query)}&format=json&limit=1"
         val request = Request.Builder()
             .url(url)
-            .header("User-Agent", USER_AGENT)
+            .header("User-Agent", ParishUserAgent)
             .build()
         return runCatchingNonCancel {
             client.newCall(request).await().use { response ->
@@ -105,15 +105,19 @@ class ParishFinder(
         }
     }
 
-    /**
-     * Catholic churches within [radiusKm] of a point, nearest first.
-     *
-     * The query asks for `religion=christian` and filters denomination in code
-     * rather than in the query, because a great many churches in OSM carry no
-     * denomination tag at all; excluding them server-side would hide most
-     * parishes in much of the world. Anything explicitly tagged as another
-     * denomination is dropped.
-     */
+    internal suspend fun canoasParishes(): List<ParishVisit>? = withContext(Dispatchers.IO) {
+        runCatchingNonCancel {
+            client.newCall(canoasDirectoryRequest()).await().use { reply ->
+                if (!reply.isSuccessful) return@use null
+                val body = reply.body ?: return@use null
+                val source = body.source()
+                if (source.request(512 * 1024L + 1)) return@use null
+                parseCanoasDirectory(source.buffer.readUtf8(), canoasToday()).takeIf { it.isNotEmpty() }
+            }
+        }
+    }
+
+    /** Catholic churches within [radiusKm] of a point, nearest first. */
     suspend fun findNearby(
         latitude: Double,
         longitude: Double,
@@ -130,12 +134,11 @@ class ParishFinder(
     ): ParishLookupResult {
         val radiusMeters = radiusKm * 1000
         val query = """
-            [out:json][timeout:20];
+            [out:json][timeout:10];
             (
-              node["amenity"="place_of_worship"]["religion"="christian"](around:$radiusMeters,$latitude,$longitude);
-              way["amenity"="place_of_worship"]["religion"="christian"](around:$radiusMeters,$latitude,$longitude);
+              nwr["amenity"="place_of_worship"]["denomination"~"(^|[;_ ])(catholic|catolica|católica)($|[;_ ])",i](around:$radiusMeters,$latitude,$longitude);
             );
-            out center tags 120;
+            out tags center 100;
         """.trimIndent()
 
         // All mirrors are asked at once and the first usable answer wins. Asked
@@ -170,7 +173,7 @@ class ParishFinder(
     ): ParishLookupResult {
         val request = Request.Builder()
             .url(endpoint)
-            .header("User-Agent", USER_AGENT)
+            .header("User-Agent", ParishUserAgent)
             .post(FormBody.Builder().add("data", query).build())
             .build()
         val body = try {
@@ -192,7 +195,13 @@ class ParishFinder(
         fromLat: Double,
         fromLon: Double
     ): List<NearbyParish> {
-        val elements = JSONObject(body).optJSONArray("elements") ?: return emptyList()
+        val payload = JSONObject(body)
+        require(payload.optString("remark").isBlank()) { "incomplete Overpass response" }
+        val elements = payload.getJSONArray("elements")
+        val catholicDenominations = setOf(
+            "catholic", "roman_catholic", "catholic_roman", "greek_catholic", "eastern_catholic",
+            "ukrainian_greek_catholic", "syro_malabar_catholic", "malankara_catholic", "catolica", "roman_catholic_church"
+        )
         val results = mutableListOf<Pair<Double, NearbyParish>>()
 
         for (i in 0 until elements.length()) {
@@ -200,10 +209,8 @@ class ParishFinder(
             val tags = element.optJSONObject("tags") ?: continue
 
             val denomination = tags.optString("denomination").lowercase()
-            val isCatholic = denomination.isEmpty() ||
-                denomination.contains("catholic") ||
-                denomination.contains("roman")
-            if (!isCatholic) continue
+            val denominations = foldParishText(denomination).split(';').map { it.trim().replace(' ', '_') }
+            if (denominations.none { it in catholicDenominations }) continue
 
             val lat = element.optDouble("lat").takeIf { !it.isNaN() }
                 ?: element.optJSONObject("center")?.optDouble("lat")?.takeIf { !it.isNaN() }
@@ -228,18 +235,21 @@ class ParishFinder(
                 latitude = lat,
                 longitude = lon,
                 distanceDisplay = formatDistance(distanceKm),
-                // OSM rarely records Mass times. Showing an empty string is
-                // honest; inventing a schedule would send someone to a locked
-                // church.
-                sundayMasses = tags.optString("service_times"),
+                sundayMasses = "",
                 weekdayMasses = "",
                 confessionTimes = "",
                 adorationTimes = "",
                 contactPhone = tags.optString("phone").ifBlank { tags.optString("contact:phone") },
-                isPerpetualAdoration = false
+                website = tags.optString("service_times:url").ifBlank {
+                    tags.optString("website").ifBlank { tags.optString("contact:website") }
+                },
+                publishedServices = tags.optString("service_times").takeUnless { it == "none" }.orEmpty(),
+                publishedMassTimes = tags.optString("service_times:mass").ifBlank { tags.optString("mass_times") }
             )
         }
-        return results.sortedBy { it.first }.map { it.second }
+        return results.sortedBy { it.first }.map { it.second }.distinctBy {
+            Triple(parishNameKey(it.name), (it.latitude * 2500).toInt(), (it.longitude * 2500).toInt())
+        }
     }
 
     private fun buildAddress(tags: JSONObject): String {
