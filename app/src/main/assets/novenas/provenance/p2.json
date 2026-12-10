@@ -3384,9 +3384,9 @@
     "id": "novena-a-san-pedro-calungsod",
     "status": "modern",
     "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
+      "es": "Forma abreviada procedente de CatholicNovenaApp.com (importación 27-10-2026, 6bf6913e). La Basílica Menor del Santo Niño de Cebú ofrece un testigo completo en inglés de la misma familia devocional; autoría no identificada. Reserva expresa de derechos del sitio: Basílica Menor del Santo Niño de Cebú. La guía enlaza la edición, no reproduce sus particulares.",
+      "en": "Abridged form from CatholicNovenaApp.com (imported 27 October 2026, 6bf6913e). The Basilica Minore del Santo Niño de Cebu offers a complete English witness of the same devotional family; authorship unidentified. Website rights reserved by the Basilica Minore del Santo Niño de Cebu. The guide links to the edition, without reproducing its daily petitions.",
+      "pt": "Forma abreviada de CatholicNovenaApp.com (importação de 27/10/2026, 6bf6913e). A Basílica Menor do Santo Niño de Cebu oferece um testemunho completo em inglês da mesma família devocional; autoria não identificada. Direitos do site reservados à Basílica Menor do Santo Niño de Cebu. O guia aponta para a edição, sem reproduzir as súplicas próprias."
     },
     "history": {
       "es": "Pedro Calungsod nació hacia 1654 en las Visayas (Filipinas); el lugar exacto se discute. Joven catequista, en 1668 acompañó al jesuita beato Diego Luis de San Vitores en la misión de las islas Marianas. Se distinguió por su servicio como catequista y ayudante. Fue martirizado el 2 de abril de 1672 en Tumon (Guam), cuando, según las crónicas, prefirió permanecer junto al misionero en lugar de huir; murió con el padre Diego Luis. Fue beatificado el 5 de marzo de 2000 por Juan Pablo II y canonizado el 21 de octubre de 2012 por Benedicto XVI. Es modelo para los jóvenes, los catequistas y los monaguillos. Su memoria es el 2 de abril. La novena pide por la juventud filipina y por los trabajadores migrantes.",
@@ -3427,13 +3427,15 @@
       "pt": ""
     },
     "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "La oración de intercesión no garantiza resultados ni sustituye el cuidado de la salud. La fidelidad cristiana no exige buscar el peligro.",
+      "en": "Intercessory prayer does not guarantee outcomes or replace health care. Christian fidelity does not require seeking danger.",
+      "pt": "A oração de intercessão não garante resultados nem substitui os cuidados de saúde. A fidelidade cristã não exige buscar o perigo."
     },
     "sources": [
       "Benedicto XVI, canonización de Pedro Calungsod, 21-10-2012",
-      "Martyrologium Romanum (2004), 2 apr."
+      "Martyrologium Romanum (2004), 2 apr.",
+      "https://catholicnovenaapp.com/novenas/st-pedro-calungsod-novena/",
+      "https://santoninodecebubasilica.org/pray/9-days-novena-to-st-pedro-calungsod/"
     ]
   },
   {

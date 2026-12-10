@@ -2706,6 +2706,38 @@ internal fun NovenaDayView(
             }
             }
         }
+        // An explicitly marked abridged edition can point to its complete external witness.
+        // Keep that option before the local prayer, and the editorial credit at the end.
+        if ("external_complete_edition_en" in novena.tags && editorialSource != null) {
+            item(key = "complete_edition_link") {
+                Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+                    AppCard(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth()) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(currentLanguage.pick("El texto de la app está abreviado.", "The text in the app is abridged.", "O texto do aplicativo está abreviado."),
+                                style = styles.callout, color = p.textPrimary)
+                            val uriHandler = LocalUriHandler.current
+                            var browserFailed by remember(editorialSource) { mutableStateOf(false) }
+                            AppSecondaryCapsule(
+                                label = currentLanguage.pick("Leer edición completa (en inglés)", "Read the complete edition (English)", "Ler edição completa (em inglês)"),
+                                onClick = { browserFailed = runCatching { uriHandler.openUri(editorialSource) }.isFailure },
+                                modifier = Modifier.semantics {
+                                    stateDescription = currentLanguage.pick("Se abre en el navegador", "Opens in browser", "Abre no navegador")
+                                },
+                                icon = Icons.AutoMirrored.Outlined.OpenInNew,
+                                fillWidth = true,
+                                tag = "novena_complete_external_edition"
+                            )
+                            if (browserFailed) Text(
+                                currentLanguage.pick("No se pudo abrir el navegador.", "Could not open the browser.", "Não foi possível abrir o navegador."),
+                                style = styles.footnote, color = p.textSecondary,
+                                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.height(14.dp))
+            }
+        }
         if (theme != null) {
             item(key = "theme") {
                 Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {

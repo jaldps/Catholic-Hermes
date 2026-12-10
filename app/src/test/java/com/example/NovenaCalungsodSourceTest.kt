@@ -1,0 +1,37 @@
+package com.example
+
+import com.example.data.repository.NovenaCatalog
+import org.junit.Assert.*
+import org.junit.Test
+
+class NovenaCalungsodSourceTest {
+    @Test fun completeWitnessIsLinkedOnEveryDayWithoutClaimingRestoration() {
+        val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
+        val novena = catalog.preload("novena-a-san-pedro-calungsod")
+        val source = "https://santoninodecebubasilica.org/pray/9-days-novena-to-st-pedro-calungsod/"
+        assertEquals((1..9).toList(), novena.days.map { it.dayNumber })
+        assertTrue("external_complete_edition_en" in novena.tags)
+        assertTrue(novena.description.es.contains("Forma abreviada"))
+        assertTrue(novena.description.en.contains("Abridged form"))
+        assertTrue(novena.description.pt.contains("Forma abreviada"))
+        assertEquals(9, novena.days.map { it.theme.es }.distinct().size)
+        assertEquals(9, novena.days.map { it.theme.en }.distinct().size)
+        assertEquals(9, novena.days.map { it.theme.pt }.distinct().size)
+        assertEquals(1, novena.days.map { it.prayer.es }.distinct().size)
+        assertEquals(1, novena.days.map { it.prayer.en }.distinct().size)
+        assertEquals(1, novena.days.map { it.prayer.pt }.distinct().size)
+        novena.days.forEach { day ->
+            assertEquals(day.prayer, day.meditation)
+            assertEquals(source, day.editorialSourceUrl)
+            assertTrue(day.editorialNote.es.isNotBlank() && day.editorialNote.en.isNotBlank() && day.editorialNote.pt.isNotBlank())
+            assertFalse(day.prayer.es.contains(source))
+            assertFalse(day.prayer.en.contains(source))
+            assertFalse(day.prayer.pt.contains(source))
+        }
+        assertEquals("La paz", novena.days[4].theme.es)
+        assertTrue(novena.days[4].editorialNote.es.contains("2012"))
+        assertTrue(novena.days[7].editorialNote.es.contains("coma"))
+        assertTrue(novena.provenance!!.origin.es.contains("6bf6913e"))
+        assertTrue(source in novena.provenance!!.sources)
+    }
+}
