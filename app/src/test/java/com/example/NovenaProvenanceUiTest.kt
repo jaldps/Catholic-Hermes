@@ -87,6 +87,26 @@ class NovenaProvenanceUiTest {
         compose.onNodeWithTag("novena_pastoral_note").assertExists()
     }
 
+    @Test fun suspendedEditionHasHistoryButNoPrayerActions() {
+        val n = novena(PromiseKind.NONE, "", "").copy(tags = listOf("editorial_suspended"))
+        render("LUMEN", n)
+        compose.onNodeWithTag("novena_detail_fixture").performScrollToNode(hasTestTag("novena_editorial_suspended"))
+        compose.onNodeWithTag("novena_editorial_suspended").assertExists()
+        compose.onNodeWithText("Registro histórico: 0 de 2 días. No se ha borrado tu progreso.").assertExists()
+        compose.onNodeWithTag("novena_start_button").assertDoesNotExist()
+        compose.onNodeWithTag("novena_language_notice").assertDoesNotExist()
+        compose.runOnIdle {
+            val view = compose.activity.window.decorView
+            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(Canvas(bitmap))
+                val file = File("build/screenshots/novena-editorial/suspended-es-130.png")
+                file.parentFile!!.mkdirs()
+                file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            } finally { bitmap.recycle() }
+        }
+    }
+
     @Test fun mercyNovenaOpensGuideWithNineIntentionsAndDecree() {
         val id = "novena-a-la-divina-misericordia"
         render("CATHOLIC1", novena(PromiseKind.SOURCED, "", "").copy(id = id))

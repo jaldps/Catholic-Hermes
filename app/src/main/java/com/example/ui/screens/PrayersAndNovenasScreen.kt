@@ -359,6 +359,7 @@ fun PrayersAndNovenasScreen(
     val startedOn = remember(persistedProgress) { persistedProgress.filter { it.startDate > 0L }.associate { it.novenaId to it.startDate } }
     val daysPrayed = remember(persistedProgress, daySnapshot, imported) { novenaDaysPrayed(persistedProgress, daySnapshot, legacyExtras) }
     fun toggleNovenaDay(novena: Novena, day: Int) {
+        if (novena.editoriallySuspended()) return
         val target = dao ?: return
         val id = novena.id
         val required = novena.dayNumbers().toSet()
@@ -369,6 +370,7 @@ fun PrayersAndNovenasScreen(
         }
     }
     fun resetNovena(novena: Novena) {
+        if (novena.editoriallySuspended()) return
         val target = dao ?: return
         val id = novena.id
         PersonalDataCommands.submit("novena:$id") {
@@ -391,7 +393,7 @@ fun PrayersAndNovenasScreen(
             val id = novenaId
             when {
                 id == null || novenas.none { it.id == id } -> PrayersRoute.NovenaIndex
-                novenaReaderDay > 0 -> PrayersRoute.NovenaDay(id, novenaReaderDay)
+                novenaReaderDay > 0 && novenas.none { it.id == id && it.editoriallySuspended() } -> PrayersRoute.NovenaDay(id, novenaReaderDay)
                 else -> PrayersRoute.NovenaOverview(id)
             }
         }
@@ -1755,9 +1757,9 @@ private fun NovenaIndexView(
     // Drawn from the whole catalogue: what someone is praying never hides
     // behind a search that is still typed in.
     val begun = novenas.filter { daysPrayed[it.id].orEmpty().isNotEmpty() }
-    val inProgress = begun.filterNot { isNovenaFinished(it, daysPrayed[it.id].orEmpty()) }
+    val inProgress = begun.filterNot { it.editoriallySuspended() || isNovenaFinished(it, daysPrayed[it.id].orEmpty()) }
         .sortedByDescending { startedOn[it.id] ?: 0L }
-    val finished = begun.filter { isNovenaFinished(it, daysPrayed[it.id].orEmpty()) }
+    val finished = begun.filter { !it.editoriallySuspended() && isNovenaFinished(it, daysPrayed[it.id].orEmpty()) }
         .sortedByDescending { startedOn[it.id] ?: 0L }
     var showAllFinished by rememberSaveable { mutableStateOf(false) }
 
@@ -1790,12 +1792,12 @@ private fun NovenaIndexView(
                 novena.description.get(currentLanguage)
             ).any { it.contains(searchQuery, ignoreCase = true) } ||
                 // A body that cannot be read (novenas 270 and 272 ship `scripture` as an object) only drops out of the text search.
-                runCatching {
+                (!novena.editoriallySuspended() && runCatching {
                     novena.days.any {
                         it.prayer.get(currentLanguage).contains(searchQuery, ignoreCase = true) ||
                             it.meditation.get(currentLanguage).contains(searchQuery, ignoreCase = true)
                     }
-                }.getOrDefault(false) }
+                }.getOrDefault(false)) }
             val matchesTag = selectedTag == null || novena.tags.contains(selectedTag)
             val matchesKind = when (kind) {
                 NovenaKind.ALL -> true
@@ -2069,6 +2071,7 @@ private fun splitNovenaTitle(title: String, language: AppLanguage): SplitTitle {
 }
 
 private fun novenaProgressLabel(novena: Novena, prayed: Set<Int>, language: AppLanguage): String {
+    if (novena.editoriallySuspended()) return language.pick("Suspendida", "Suspended", "Suspensa")
     val total = novena.days.size
     return when {
         prayed.isEmpty() -> language.pick("$total días", "$total days", "$total dias")
@@ -2088,7 +2091,7 @@ private fun NovenaCard(
     aspectRatio: Float = 0.8f
 ) {
     val split = splitNovenaTitle(novena.title.get(currentLanguage), currentLanguage)
-    val finished = isNovenaFinished(novena, prayed)
+    val finished = !novena.editoriallySuspended() && isNovenaFinished(novena, prayed)
     val label = novenaProgressLabel(novena, prayed, currentLanguage)
     val origin = novenaOriginBadgeLabel(novena.provenance?.status, currentLanguage)
     RemoteArtCard(
@@ -2097,7 +2100,7 @@ private fun NovenaCard(
         meta = label,
         imageUrl = novena.imageUrl,
         fallbackAsset = rememberFirstAsset(novenaFallbackArt(novena), ArtLily),
-        progress = if (prayed.isNotEmpty() && !finished) prayed.size.toFloat() / novena.days.size.coerceAtLeast(1) else null,
+        progress = if (!novena.editoriallySuspended() && prayed.isNotEmpty() && !finished) prayed.size.toFloat() / novena.days.size.coerceAtLeast(1) else null,
         done = finished,
         aspectRatio = aspectRatio,
         onClick = onOpen,
@@ -2280,6 +2283,10 @@ internal fun NovenaOverviewView(
     var confirmReset by remember { mutableStateOf(false) }
     val title = novena.title.get(currentLanguage)
     AppInlineTitle(title)
+    if (novena.editoriallySuspended()) {
+        SuspendedNovenaNotice(novena, currentLanguage, daysPrayed, bottomPadding)
+        return
+    }
     val days = remember(novena, currentLanguage) { novena.availableDays(currentLanguage) }
     val prayedCount = days.count { it.dayNumber in daysPrayed }
     val total = days.size
@@ -2460,7 +2467,29 @@ internal fun NovenaOverviewView(
     }
 }
 
-private fun Novena.availableDays(language: AppLanguage) = days.filter { it.prayer.get(language).isNotBlank() }
+internal fun Novena.editoriallySuspended() = "editorial_suspended" in tags
+private fun Novena.availableDays(language: AppLanguage) = if (editoriallySuspended()) emptyList() else days.filter { it.prayer.get(language).isNotBlank() }
+
+@Composable
+private fun SuspendedNovenaNotice(novena: Novena, language: AppLanguage, prayed: Set<Int>, bottomPadding: Dp = 24.dp) {
+    val total = novena.dayNumbers().size
+    val count = novena.dayNumbers().count { it in prayed }
+    val design = LocalAppDesign.current
+    val styles = LocalAppTextStyles.current
+    val status = language.pick("Edición no disponible", "Edition unavailable", "Edição indisponível")
+    LazyColumn(Modifier.fillMaxSize().testTag("novena_detail_${novena.id}"), contentPadding = PaddingValues(bottom = bottomPadding)) {
+        item(key = "hero") {
+            AppDetailHeader(title = novena.title.get(language), meta = status, titleTag = "novena_title")
+        }
+        item(key = "suspended") {
+            Column(Modifier.fillMaxWidth().padding(design.spacing.gutter).testTag("novena_editorial_suspended")) {
+                Text(novena.description.get(language), style = styles.callout, color = design.palette.textPrimary)
+                Spacer(Modifier.height(12.dp))
+                Text(language.pick("Registro histórico: $count de $total días. No se ha borrado tu progreso.", "Historical record: $count of $total days. Your progress has not been erased.", "Registro histórico: $count de $total dias. Seu progresso não foi apagado."), style = styles.footnote, color = design.palette.textSecondary)
+            }
+        }
+    }
+}
 
 @Composable
 private fun NovenaLanguageNotice(novena: Novena, language: AppLanguage, allDaysMissing: Boolean) {
@@ -2568,6 +2597,11 @@ private fun NovenaDayView(
     val context = LocalContext.current
     var showReading by remember { mutableStateOf(false) }
     AppHideTabBar()
+    if (novena.editoriallySuspended()) {
+        AppInlineTitle(novena.title.get(currentLanguage))
+        SuspendedNovenaNotice(novena, currentLanguage, daysPrayed)
+        return
+    }
 
     val days = remember(novena, currentLanguage) { novena.availableDays(currentLanguage) }
     val dayData = days.firstOrNull { it.dayNumber == activeDay }

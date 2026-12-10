@@ -58,6 +58,7 @@ object MyPathSummaryMath {
     /** Novenas begun and not finished, the most recently started first. */
     fun novenasInProgress(novenas: List<Novena>, daysPrayed: Map<String, Set<Int>>, startedOn: Map<String, Long>): List<NovenaInProgress> =
         novenas.mapNotNull { novena ->
+            if (novena.editoriallySuspended()) return@mapNotNull null
             val required = novena.dayNumbers()
             val prayed = daysPrayed[novena.id].orEmpty()
             if (required.isEmpty() || prayed.none { it in required }) return@mapNotNull null

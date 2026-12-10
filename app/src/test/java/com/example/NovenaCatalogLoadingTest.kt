@@ -30,7 +30,7 @@ class NovenaCatalogLoadingTest {
     @Test fun everyNovenaBodyOpens() {
         val catalog=NovenaCatalog { name -> NovenaCatalogLoadingTest::class.java.classLoader!!.getResourceAsStream(name)!! }
         val failures=catalog.allNovenas.mapNotNull { n ->
-            runCatching { catalog.preload(n.id).days.also { d -> assertTrue(n.id, d.isNotEmpty() && d.all { it.prayer.es.isNotBlank() }) } }
+            runCatching { catalog.preload(n.id).days.also { d -> assertTrue(n.id, d.isNotEmpty() && d.all { if ("editorial_suspended" in n.tags) it.prayer.es.isBlank() && it.prayer.en.isBlank() && it.prayer.pt.isBlank() else it.prayer.es.isNotBlank() }) } }
                 .exceptionOrNull()?.let { "${n.id}: ${it::class.simpleName}" }
         }
         assertEquals(emptyList<String>(),failures)
