@@ -11,7 +11,11 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 9-dic: auditoría de novenas — tanda 02
+## Mensaje actual · 9-dic: auditoría de novenas — tanda 03
+
+Tandas 01–03 examinadas (30/264); [informe 03](NOVENA-AUDIT-TANDA-03.md), [tracker](NOVENA-AUDIT-TRACKER.csv). Confirmadas las nueve particulares ausentes en 003 PT, orden 001, revisión doctrinal 005 y rúbrica ambigua 010; varias formas repetidas son válidas. Atribuciones y derechos registrados (Chiara Badano exige comprobar permisos). Siguiente tanda 04. Jose indicó acumular resultados y no modificar cuerpos ni publicar APK durante la investigación.
+
+## Mensaje anterior · 9-dic: auditoría de novenas — tanda 02
 
 Jose indicó que Chaty continúe por tandas de diez y **registre todo antes de implementar al final**, incluidas las atribuciones. Tandas 01 y 02 examinadas (20/264); ver [informe 02](NOVENA-AUDIT-TANDA-02.md), [informe 01](NOVENA-AUDIT-HANDOFF.md) y [tracker](NOVENA-AUDIT-TRACKER.csv). Sigue por tanda 03; no edites cuerpos ni publiques APK durante la fase de auditoría. Conserva los hallazgos, bloqueos de fuente y derechos, y las especificaciones por día para la fase de corrección.
 
