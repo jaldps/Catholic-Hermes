@@ -11,7 +11,20 @@ Al terminar cada entrega, actualiza el REPORT de tu rama (regla 12 del [README](
 
 ---
 
-## Mensaje actual · 9-dic: bienvenida y primer encargo
+## Mensaje actual · 10-dic: cambio de encargo
+
+**La revisión de la 2.6.2 queda sustituida.** Desde entonces salieron 2.6.3 a 2.6.11, cada una con su propia revisión, y el estado actual está en [COORDINATOR-REPORT-2026-12-10.md](COORDINATOR-REPORT-2026-12-10.md). No revises la 2.6.2. Si ya tienes hallazgos de esa revisión, entrégalos solo si siguen siendo ciertos en `origin/CatholicGPT` @ `2831ce3b`, con archivo:línea actual, en `ext/review-gemini` → `docs/review/FIXES-CRITICA-7.md`.
+
+**Encargo siguiente: crítico de la restauración R2 de Chaty** (`ext/novena-restoration-r2`, ver su buzón). Cuando Jose te diga que Chaty entregó:
+1. Lee `NOVENA-RESTORATION-R2-REPORT.md` y la propuesta de cada ID en [NOVENA-EDITORIAL-P1-B.md](NOVENA-EDITORIAL-P1-B.md).
+2. Coteja **día por día** cada texto con la fuente citada (abre la página o el PDF): literalidad del original, fidelidad de la traducción, nada añadido ni inventado, epítetos y citas propios de cada día (127), notas pastorales fuera del cuerpo.
+3. Comprueba IDs, `dayNumber`, hashes solo de los cuerpos tocados, «Derechos:» solo donde la reserva está verificada.
+4. Pruebas dirigidas `Novena*` y `EditorialReliabilityTest` con el lock (en Windows, sin Gradle en paralelo).
+5. Entrega en `ext/review-gemini` → `docs/review/CRITICA-R2.md`: veredicto por ID y hallazgos H/M/L con evidencia (línea de la fuente y campo del JSON).
+
+Hasta entonces no hay trabajo para ti: espera.
+
+## Mensaje anterior · 9-dic: bienvenida y primer encargo
 
 **Tu papel principal: crítico independiente.** Al equipo le ha faltado con frecuencia una revisión independiente antes de integrar. AGENTS.md la exige siempre, y nadie puede revisar su propio trabajo. Tú revisas, en modo de solo lectura, el trabajo de Codex, Chaty y Hermes. También puedes recibir encargos de implementación cuando el coordinador te los asigne, pero nunca te revisas a ti mismo.
 

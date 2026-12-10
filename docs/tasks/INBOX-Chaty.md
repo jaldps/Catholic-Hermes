@@ -1,6 +1,31 @@
 # Buzón de Chaty
 
-## Mensaje actual · revisión editorial antes de corregir
+## Mensaje actual · 10-dic: restauración R2 (cinco novenas con propuesta ya documentada)
+
+Base: `origin/CatholicGPT` @ `2831ce3b` (2.6.11 más el informe de traspaso). Rama: `ext/novena-restoration-r2`. No repitas 053/113/126/139/275 ni el Rosario/Home de 2.6.11.
+
+**Encargo.** Restaurar los particulares ausentes de estas cinco entradas, siguiendo la propuesta ya escrita en [NOVENA-EDITORIAL-P1-B.md](NOVENA-EDITORIAL-P1-B.md) y la regla de fidelidad del 10-12-2026 de [EDITORIAL-RULES-1.8.md](../content/EDITORIAL-RULES-1.8.md) §2 (cuerpo histórico intacto, ortografía modernizada, fuente al final de D1, notas pastorales separadas en `editorialNote`):
+
+| ID | Alcance | Fuente elegida en P1-B |
+|---|---|---|
+| 096 San Juan Bosco | ES: nueve particulares entre inicial y petición | familia salesiana (EWTN D1–9 + Salesianos Paraguay 2017); la oración final se atribuye solo a ella al Rector Mayor. EN/PT quedan como otra edición |
+| 122 San Pedro Calungsod | ES/EN/PT: nueve particulares y la continuación omitida del común | Basílica del Santo Niño de Cebú (EN original; ES/PT traducción propia declarada) |
+| 127 San Pier Giorgio Frassati | EN y ES: nueve bienaventuranzas, citas y epítetos propios de cada día | edición Deeter (PDF EN y ES 2025). PT queda como está hasta que haya texto autorizado. «Derechos: Associazione Pier Giorgio Frassati» |
+| 132 San Sebastián | PT: títulos, lecturas, reflexión e invocación propias por día | Paróquia São Sebastião, Afonso Cláudio. No mezclar con el testigo de paroquiass |
+| 210 Sagrado Corazón | PT: nueve meditaciones | Christo Nihil Praeponere, 02-06-2021 (no atribuir autoría al P. Paulo Ricardo) |
+
+**Reglas.**
+- Nada de memoria: cada día sale de la fuente citada; si una fuente no tiene un día, se deja como está y se anota.
+- No resolver por cuenta propia las ambigüedades que P1-B marca para el editor (096 «Ave María y Dios te Salve»; 127 prefacio y letanía ES). Se conserva el texto de la fuente y se anota en el REPORT.
+- «Derechos: titular» solo donde la reserva está verificada (hoy, 127). Jose ya declaró tener los permisos.
+- Conserva IDs, `dayNumber` y progreso; regenera solo los hashes de los cuerpos tocados; LF en los cuerpos; no toques los siete assets con CRLF.
+- 215 Atocha queda fuera: sigue sin edición verificada de la jaculatoria y las oraciones propias.
+
+**Validación:** pruebas dirigidas de novenas (`Novena*`, `EditorialReliabilityTest`) con el lock; captura del final de un día de 127 y de 132 PT. Sin suite completa.
+
+**Entrega:** un commit por novena en `ext/novena-restoration-r2` y `docs/tasks/NOVENA-RESTORATION-R2-REPORT.md` con fuente, cotejo y lo que quedó sin resolver por ID. Después la revisa Gemini (crítico) y la integra el coordinador; no publiques versión.
+
+## Mensaje anterior · revisión editorial antes de corregir
 
 Jose pide completar literalidad, permisos y decisiones editoriales antes de modificar código. Declara tener los permisos y solicita lista de obras que los requieran y contactos. Preferir formas completas históricamente antecedentes y de uso acreditado; no confundir variantes legítimas con abreviaciones. Ver [protocolo](NOVENA-EDITORIAL-PROTOCOLO.md), [matriz editorial](NOVENA-EDITORIAL-TRACKER.csv), [contactos](NOVENA-EDITORIAL-PERMISOS.md), [P1-A](NOVENA-EDITORIAL-P1-A.md), [P1-B](NOVENA-EDITORIAL-P1-B.md), [derechos A](NOVENA-EDITORIAL-DERECHOS-A.md). Investigación parcial: 11 decisiones propuestas sobre omisiones y variantes, 15 fichas con ronda específica de derechos, y revisión pastoral prioritaria de 143/232. Ninguna ficha promovida a cotejo integral certificado. Continuar por lotes restantes y resolver fuentes, traducciones y decisiones, sin editar activos/código ni distribuir APK. La declaración del propietario no equivale a inspección documental; no enviar correos sin instrucción. Mantener tracker estructural intacto y registrar resultados individualmente.
 
@@ -8,7 +33,7 @@ Jose pide completar literalidad, permisos y decisiones editoriales antes de modi
 
 Consultar [cierre y prioridades de corrección](NOVENA-AUDIT-CIERRE.md). Confirmadas 264/264 entradas examinadas y 3224 jornadas: 9672 campos prayer posibles, 9648 no vacíos y 24 vacíos (solo EN/PT de 277 y 278). No quedan tandas estructurales pendientes. La fase de corrección, cotejo literal, derechos y pruebas del lector/audio no se considera ejecutada; conservar los hallazgos y seguir el protocolo de coordinación antes de integrar cambios. Sin nueva APK.
 
-## Mensaje actual · 9-dic: auditoría de novenas — avance acumulado
+## Mensaje anterior · 9-dic: auditoría de novenas — avance acumulado
 
 Jose pide continuar las 27 tandas sin pedir confirmación por ronda. Examinadas 264/264, pendientes 0. Tandas completas: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27. Nuevos informes: [NOVENA-AUDIT-TANDA-14.md](NOVENA-AUDIT-TANDA-14.md), [NOVENA-AUDIT-TANDA-15.md](NOVENA-AUDIT-TANDA-15.md), [NOVENA-AUDIT-TANDA-20.md](NOVENA-AUDIT-TANDA-20.md), [NOVENA-AUDIT-TANDA-21.md](NOVENA-AUDIT-TANDA-21.md), [NOVENA-AUDIT-TANDA-25.md](NOVENA-AUDIT-TANDA-25.md), [NOVENA-AUDIT-TANDA-26.md](NOVENA-AUDIT-TANDA-26.md), [NOVENA-AUDIT-TANDA-27.md](NOVENA-AUDIT-TANDA-27.md). [Tracker](NOVENA-AUDIT-TRACKER.csv). Cotejo estructural, atribuciones y fuentes; literalidad, licencias y revisión de aplicación pendientes. No editar assets ni publicar APK hasta fase posterior.
 
