@@ -1,0 +1,25 @@
+# Fase 4 — decisiones sobre las dos entradas suspendidas
+
+Fecha: 10-12-2026. Propuesta editorial para revisión independiente y decisión del coordinador; no activación ni publicación. Los IDs, cuerpos vacíos y jornadas históricas de 143 y 232 permanecen intactos.
+
+## 143 — Santa Brígida de Suecia
+
+La suspensión de la forma de quince oraciones no se levanta por editar aisladamente las frases problemáticas. La advertencia del Santo Oficio del 28-01-1954 se refiere a las promesas atribuidas a la devoción; el Catecismo 597 impide imputar colectivamente la responsabilidad de la muerte de Cristo al pueblo judío. La forma de quince oraciones presenta además una duración ritual distinta de nueve días.
+
+**Alternativa material:** [Raccolta 1910, n. 394 I, PDF p. 158](https://homemcatolico.com/wp-content/uploads/2024/02/The-Raccolta-1910.pdf#page=158), traducción histórica de Ambrose St John. Se ha leído la página renderizada: una oración dirigida a la santa por la unidad de los cristianos, tres invocaciones, Pater, Ave, Gloria. El encabezado bibliográfico histórico llama a la santa «Queen of Sweden»; no se traslada ese título al catálogo, pues fue esposa y madre perteneciente a la nobleza sueca, no reina reinante. Se conserva la oración, no la indicación antigua de 300 días de indulgencia. No se incorpora el apartado II, dedicado a santa Catalina. La fuente es una reproducción digital moderna de la edición histórica, no fotografía del ejemplar original.
+
+El fichero [143-raccolta-alternative.json](novena-restoration-r2-candidates/143-raccolta-alternative.json) contiene las nueve jornadas de esta variante ES/EN/PT, con una oración común fiel al testigo. EN histórico, ES/PT traducciones propias. La repetición durante nueve días y la indicación para presentar una intención son decisiones editoriales explícitas; no se inventan nueve particulares. Se mantienen las notas separadas. El candidato no se ha incorporado al catálogo. Antes de reactivar, verificar procedencia bibliográfica, traducciones, adecuación al ecumenismo católico y aceptación del cambio de familia. Véase [Unitatis redintegratio, 3–4](https://www.vatican.va/content/vatican-ii/es/decrees/documents/vat-ii_decree_19641121_unitatis-redintegratio.html) y [catequesis de Benedicto XVI, 27-10-2010](https://www.vatican.va/content/benedict-xvi/en/audiences/2010/documents/hf_ben-xvi_aud_20101027.html). No se presenta la variante como aprobación de las quince oraciones ni de sus promesas.
+
+## 232 — Liberación de maldiciones ancestrales
+
+**Propuesta de resolución editorial:** exclusión estable de esta familia de 144 jornadas, conservando ID y datos históricos de progreso. No convertirla en una novena de nueve días bajo el mismo ID, ni reintroducir su premisa con cambios cosméticos.
+
+La [nota doctrinal de la Comisión Episcopal para la Doctrina de la Fe de la CEE](https://www.conferenciaepiscopal.es/nota-doctrinal-sanacion-intergeneracional/), fechada el 1-11-2024 y publicada el 26-11-2024, §§ III A–F y conclusión, distingue responsabilidad personal, pecado original y efectos de la historia familiar; considera incompatible con la doctrina del bautismo la transmisión hereditaria de pecados personales y desaconseja las prácticas de sanación intergeneracional. Ello no niega la posibilidad de orar por los enfermos o difuntos, ni las consecuencias reales de la violencia, educación y sufrimiento en una familia. La aplicación no debe diagnosticar maldiciones, atribuir síntomas físicos o psíquicos a pecados de antepasados ni inducir a sustituir cuidados de salud.
+
+Alternativas ya existentes en el catálogo, **sin equipararlas con 232**: 002 (Divina Misericordia), 007 (Sagrada Familia), 212 (Espíritu Santo). Su revisión editorial individual sigue abierta. Para una eventual nueva devoción, usar una fuente legítima sobre reconciliación y oración familiar con un ID independiente, sin reintroducir 232. Las personas pueden orar por sus difuntos y pedir ayuda pastoral y sanitaria sin asumir una culpa heredada.
+
+Se propone aceptar la exclusión documentada como resolución individual, no como restauración incompleta permanente. La decisión final requiere revisión competente y ratificación del coordinador. No se afirma que la CEE haya examinado Catholic1 ni prohibido específicamente este texto importado.
+
+## Control
+
+143: 9 jornadas candidatas, 27 campos prayer completos, 1 texto distinto por idioma, 3 invocaciones y 3 oraciones comunes por jornada. En el activo se mantienen 9 jornadas vacías. 232: 144 jornadas vacías conservadas. Ningún cambio en el catálogo, manifiesto, disponibilidad, fechas o progreso persistido. Crítica independiente pendiente.
