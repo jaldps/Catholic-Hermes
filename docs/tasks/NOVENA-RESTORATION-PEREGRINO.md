@@ -1,0 +1,24 @@
+# 126 — San Peregrino Laziosi: restauración histórica
+
+## Decisión
+La versión anterior ES repetía una oración común los nueve días; EN tenía siete textos distintos (D3=D5=D9); PT tenía ocho (D3=D5). Se elige un único ciclo histórico servita en vez de inventar las partes perdidas o mezclar ediciones. El resultado contiene las nueve oraciones particulares completas, los comunes y el final de una misma obra; **es una selección pastoral del ciclo de oraciones, no una edición íntegra de las meditaciones del libro**.
+
+## Fuente primaria
+Antonio Urbano de Cárdenas y Gonzales, *Novenario sagrado al Tobías de la Catholica Iglesia, al más peregrino Santo, y entre todos los Santos peregrino, a el S. Peregrino Lasioso de Forli*, Tercera Orden de Siervos de María de Sevilla, imprenta de Florencio Joseph de Blas, 1752. Licencias históricas de abril de 1752. Ejemplar de la Universidad de Sevilla: https://idus.us.es/bitstreams/fc7bf0dc-cdd3-4b00-80af-f6793e1f7e7b/download. PDF de 42 páginas conservado aquí como 126-sevilla-1752.pdf, 2714938 bytes, SHA256 67DD53593034E3C6A8E3868FB6B64BEB3C3B15971470CE95F77D1F8A58B8BFEC. Texto histórico de dominio público por antigüedad; no se reproduce una edición moderna. No se transfiere la licencia histórica al producto actual ni se afirma aprobación eclesiástica moderna.
+
+Páginas PDF (numeración desde 1): portada 3; licencias 11–14; preparativos y contrición 17–19; particular D1 21; común mariano, tres avemarías, invocaciones y común al santo 22–24; D2 26; D3 29; D4 31; D5 33; D6 35; D7 36; D8 38; D9 y antífona/colecta latina 40. Extracción del texto con PDFBox; imágenes de comprobación generadas localmente. Se cotejaron visualmente las páginas 22–24 y 40; las restantes se transcribieron y normalizaron a partir del texto extraído, quedando pendiente un segundo cotejo visual completo de variantes. No presentar como edición crítica literal.
+
+## Estructura y traducción
+En cada D1–D9: rúbrica Corona Dolorosa (el original no imprime su texto allí), señal de cruz, acto de contrición, oración particular de ese día, oración común a María de los Dolores, rúbrica tres avemarías, tres invocaciones con sus respuestas, oración común al santo, intención, antífona, versículo/respuesta, colecta y señal de cruz. Las rúbricas de la Corona y las avemarías no se sustituyen por textos inventados. El marcador de intención, las señales de cruz explícitas y encabezados modernos son editoriales. Se desarrolla la abreviatura latina Ut digni etc. con la respuesta tradicional. Traducción propia del latín y traducciones EN/PT a partir de la selección histórica ES. Se moderniza ortografía y puntuación sin afirmar transcripción diplomática.
+
+## Discernimiento doctrinal
+Se excluyen las meditaciones históricas que describen penitencias extremas o relacionan dolencia con insuficiencia de fe; no se atribuye la enfermedad a culpa personal ni se propone mortificación dañina. Se evita llamar divino al santo en D1, y las tres invocaciones a María dicen veneración en vez de adoración. La invocación al santo y los relatos hagiográficos se entienden como intercesión, no poder autónomo ni resultado garantizado; las peticiones son condicionadas al bien espiritual. CEC 956, 971, 1508–1509, 2111. La oración no sustituye los cuidados médicos. Toda penitencia ha de ser prudente. La nota trilingüe 126-provenance.json explica selección, omisiones y traducción.
+
+## Otras fuentes examinadas, no incorporadas
+La edición servita institucional https://servidimaria.net/sitoosm/en/textsosm/praiseof/07.pdf presenta copyright de la Curia Generalizia y esquemas distintos; no se copia. La edición Cremona 1765 (Google Books 6SG67xVbKOQC) no pudo recuperarse completa: HTML accesible, PDF 429. No se usa la traducción moderna de Miles Christi. Los formularios modernos EN de Intercede y el testimonio ES de 2017 muestran las lagunas del texto anterior pero no acreditan licencia de reproducción. La declaración de permisos de Jose no es certificación individual de esas ediciones. No se copia una obra moderna de web.
+
+## Pruebas estáticas
+126.json: 269453 bytes, SHA256 5EEC17CF0760BB30A37C20B8635BCA906AFCD25AE06062083FA9CC9B49B9D880. JSON reparseado con UTF-8 estricto; nueve jornadas, 9/9/9 oraciones distintas ES/EN/PT, prayer=meditation por día e idioma; theme, scripture, intentionGuidance y dayNumber idénticos al original. Se reemplazan los 54 valores prayer/meditation de 27 pares día/idioma, no otros campos. Sin compilación, Gradle, git ni cambios en repo. Para integración usar 126.json y 126-provenance.json; las imágenes, herramientas y extracción local son materiales de trabajo, no assets de la app.
+
+## Límite
+La selección no reproduce las meditaciones ni la Corona completa. El ciclo de oraciones particulares sí contiene los nueve días. Queda el cotejo visual restante de la transcripción y revisión editorial/doctrinal final.

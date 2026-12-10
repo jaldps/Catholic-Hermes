@@ -13,6 +13,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
 import com.example.data.models.*
 import com.example.ui.screens.NovenaOverviewView
+import com.example.ui.screens.NovenaDayView
 import com.example.ui.theme.SanctaFidesTheme
 import org.junit.Rule
 import org.junit.Test
@@ -85,6 +86,30 @@ class NovenaProvenanceUiTest {
         compose.onNodeWithTag("novena_commercial_warning").assertExists()
         list.performScrollToNode(hasTestTag("novena_pastoral_note"))
         compose.onNodeWithTag("novena_pastoral_note").assertExists()
+    }
+
+    @Test fun dayEditorialNoteIsSeparateFromPrayerAndNarration() {
+        val base = novena(PromiseKind.NONE, "", "")
+        val fixture = base.copy(days = listOf(base.days.first().copy(
+            prayer = lt("Oración histórica."), meditation = lt("Oración histórica."),
+            editorialNote = LocalizedText("Ortografía modernizada.", "", ""),
+            editorialSourceUrl = "https://idus.us.es/bitstreams/fc7bf0dc-cdd3-4b00-80af-f6793e1f7e7b/download"
+        )))
+        var narrated = ""
+        compose.setContent {
+            SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "LIGHT", reduceMotion = true, fontScale = 1.3f) {
+                Box(Modifier.fillMaxSize()) {
+                    NovenaDayView(fixture, AppLanguage.ES, 1, {}, emptySet(), null,
+                        { text, _ -> narrated = text }, {}, {})
+                }
+            }
+        }
+        val reader = compose.onNodeWithTag("novena_day_reader")
+        reader.performScrollToNode(hasTestTag("novena_day_editorial_note"))
+        compose.onNodeWithText("Ortografía modernizada.").assertExists()
+        compose.onNodeWithTag("novena_day_editorial_source").assertExists()
+        compose.onNodeWithTag("novena_listen_button").performClick()
+        compose.runOnIdle { org.junit.Assert.assertEquals("Oración histórica.", narrated) }
     }
 
     @Test fun suspendedEditionHasHistoryButNoPrayerActions() {

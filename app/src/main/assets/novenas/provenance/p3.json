@@ -172,11 +172,11 @@
   },
   {
     "id": "novena-a-san-peregrino",
-    "status": "traditional",
+    "status": "historical",
     "origin": {
-      "es": "Devoción a un santo canonizado (1726); texto de la novena de autor y fecha desconocidos.",
-      "en": "Devotion to a canonized saint (1726); the novena text itself is of unknown author and date.",
-      "pt": "Devoção a um santo canonizado (1726); texto da novena de autor e data desconhecidos."
+      "es": "Ciclo devocional del Novenario sagrado a S. Peregrino Lasioso de Forlí, de Antonio Urbano de Cárdenas y Gonzales, Tercera Orden de Siervos de María, Sevilla, 1752, imprenta de Florencio Joseph de Blas. Ejemplar de la Universidad de Sevilla: https://idus.us.es/bitstreams/fc7bf0dc-cdd3-4b00-80af-f6793e1f7e7b/download. Transcripción con ortografía y puntuación modernizadas del prólogo al lector, modo y práctica (incluidas confesión, comunión y Corona Dolorosa), acto de contrición, nueve meditaciones con sus pausas y oraciones propias, oraciones comunes, antífona y colecta. Se conservan expresiones y relatos históricos; traducción de las oraciones latinas. Las tres Avemarías se desarrollan según la rúbrica, con señal de la cruz y marcador digital de petición. Notas editoriales y pastorales separadas del cuerpo, sin prometer curación ni invitar a imitar prácticas dañinas. No es edición facsimilar del libro ni aprobación eclesiástica de esta transcripción.",
+      "en": "Devotional cycle of Novenario sagrado a S. Peregrino Lasioso de Forlí by Antonio Urbano de Cárdenas y Gonzales, Third Order of the Servants of Mary, Seville, 1752, printed by Florencio Joseph de Blas. University of Seville copy: https://idus.us.es/bitstreams/fc7bf0dc-cdd3-4b00-80af-f6793e1f7e7b/download. New English translation of the historical Spanish and Latin, including the prologue, method and practice (confession, communion and Crown of Sorrows), act of contrition, nine meditations with pauses and distinct prayers, common prayers, antiphon and collect. Historical expressions and accounts retained. Three Hail Marys expanded as prescribed, with the sign of the cross and digital petition marker. Separate editorial and pastoral notes clarify that healing is not guaranteed and harmful practices are not to be imitated. Not a facsimile edition of the book or ecclesiastical approval of this translation.",
+      "pt": "Ciclo devocional do Novenario sagrado a S. Peregrino Lasioso de Forlí, de Antonio Urbano de Cárdenas y Gonzales, Ordem Terceira dos Servos de Maria, Sevilha, 1752, impresso por Florencio Joseph de Blas. Exemplar da Universidade de Sevilha: https://idus.us.es/bitstreams/fc7bf0dc-cdd3-4b00-80af-f6793e1f7e7b/download. Nova tradução portuguesa do espanhol histórico e do latim, incluindo prólogo, modo e prática (confissão, comunhão e Coroa Dolorosa), ato de contrição, nove meditações com pausas e orações próprias, orações comuns, antífona e coleta. Conservam-se expressões e relatos históricos. Desenvolvem-se as três Ave-Marias conforme a rubrica, com o sinal da cruz e marcador digital de pedido. Notas editoriais e pastorais separadas esclarecem que não há garantia de cura nem convite a imitar práticas nocivas. Não é edição fac-similar do livro nem aprovação eclesiástica desta tradução."
     },
     "history": {
       "es": "Pellegrino Laziosi nació en Forlì (Italia) hacia 1260. Tras una juventud agitada, se convirtió y entró en la Orden de los Siervos de María (servitas), donde vivió con gran penitencia y sirvió como sacerdote hasta su muerte en 1345. La tradición cuenta que, a punto de serle amputada una pierna cancerosa, tuvo una visión de Cristo crucificado y la herida apareció curada; por eso se le invoca como patrono de los enfermos de cáncer y de quienes sufren enfermedades graves. Fue canonizado por Benedicto XIII en 1726. Su fiesta, entre los servitas, es el 1 de mayo. Esta novena pide su intercesión por los enfermos y por la fortaleza de quienes los acompañan.",
@@ -217,13 +217,20 @@
       "pt": ""
     },
     "pastoralNote": {
-      "es": "El texto de la novena afirma que el Señor «promete curar». La Iglesia enseña que podemos pedir la salud con confianza, pero sin garantía de resultado: Dios actúa según su sabiduría (CEC 2735, 1508-1509). La oración acompaña, y no sustituye, la atención médica. A quien padece una enfermedad grave le ayudan el sacramento de la Unción de los enfermos (CEC 1499-1532) y el acompañamiento de su sacerdote.",
-      "en": "The novena text states that the Lord \"promises to heal\". The Church teaches that we may ask for health with confidence, but with no guarantee of outcome: God acts according to his wisdom (CCC 2735, 1508-1509). Prayer accompanies, and does not replace, medical care. The sacrament of the Anointing of the Sick (CCC 1499-1532) and the support of one\u0027s priest help those with serious illness.",
-      "pt": "O texto da novena afirma que o Senhor «promete curar». A Igreja ensina que podemos pedir a saúde com confiança, mas sem garantia de resultado: Deus age segundo sua sabedoria (CIC 2735, 1508-1509). A oração acompanha, e não substitui, o cuidado médico. A quem sofre uma doença grave ajudam o sacramento da Unção dos Enfermos (CIC 1499-1532) e o acompanhamento de seu sacerdote."
+      "es": "Pedir la salud no garantiza una curación (CEC 1508–1509, 2735). La oración acompaña y no sustituye la atención médica. Las penitencias históricas no son instrucciones para hacerse daño.",
+      "en": "Prayer for health does not guarantee healing (CCC 1508–1509, 2735). Prayer accompanies rather than replaces medical care. Historical penances are not instructions for self-harm.",
+      "pt": "Pedir a saúde não garante a cura (CIC 1508–1509, 2735). A oração acompanha e não substitui o cuidado médico. Penitências históricas não são instruções para causar dano a si mesmo."
     },
     "sources": [
-      "Martirologio Romano (2004), 1 de mayo",
-      "Orden de los Siervos de María, sitio oficial"
+      {
+        "Length": 37
+      },
+      {
+        "Length": 44
+      },
+      {
+        "Length": 75
+      }
     ]
   },
   {
@@ -920,9 +927,9 @@
     "id": "novena-a-santa-ana",
     "status": "traditional",
     "origin": {
-      "es": "Devoción tradicional a la madre de María; texto de la novena de autor y fecha desconocidos.",
-      "en": "Traditional devotion to the mother of Mary; the novena text itself is of unknown author and date.",
-      "pt": "Devoção tradicional à mãe de Maria; texto da novena de autor e data desconhecidos."
+      "es": "Traducción propia de Prayer and song-book in honor of good mother St. Anne, Saint Augustine Church, Newark, 1919, pp. 1–26, con instrucciones e invocaciones previas. Conserva las nueve oraciones, prácticas y jaculatorias; notas pastorales separadas. EN/PT conservan otra forma de nueve días.",
+      "en": "The Spanish form uses the complete daily novena from the 1919 Newark prayer and song book, with separate pastoral notes. English and Portuguese retain their prior nine-day form.",
+      "pt": "A forma espanhola usa a novena diária completa do livro de orações de Newark, 1919, com notas pastorais separadas. EN/PT conservam a forma anterior de nove dias."
     },
     "history": {
       "es": "La Biblia no menciona a los padres de la Virgen María. Sus nombres, Joaquín y Ana, proceden del Protoevangelio de Santiago, un escrito apócrifo del siglo II que la Iglesia no considera inspirado, pero cuya tradición se recibió con respeto. El culto a santa Ana se documenta en Oriente desde el siglo VI y llegó a Occidente en la Edad Media, con gran difusión en los siglos XIV y XV. Como abuela de Jesús, es patrona de las madres, las abuelas y las familias. La liturgia celebra a los santos Joaquín y Ana el 26 de julio, y la novena se reza en los días anteriores a esta fiesta.",
@@ -963,14 +970,29 @@
       "pt": ""
     },
     "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "Las invocaciones históricas expresan intercesión subordinada a Cristo, no poder divino propio de los santos (CEC 956, 969–970). La presentación de María en el templo pertenece a la tradición devocional. Las prácticas son prudentes y la Comunión requiere las debidas disposiciones (CEC 1385). Las notas separadas aclaran el lenguaje histórico de humildad, penitencia y confianza y distinguen adoración de Dios de veneración de María y Ana.",
+      "en": "Historical invocations express intercession subordinate to Christ, not divine power of the saints. The presentation of Mary is devotional tradition. Communion requires proper dispositions; penance must be prudent. Separate notes clarify historical expressions of humility and trust.",
+      "pt": "As invocações históricas exprimem intercessão subordinada a Cristo, não poder divino próprio dos santos. A apresentação de Maria é tradição devocional. A Comunhão exige as devidas disposições e a penitência deve ser prudente. Notas separadas esclarecem expressões históricas de humildade e confiança."
     },
     "sources": [
-      "Calendario Romano General, 26 de julio",
-      "Protoevangelio de Santiago (apócrifo, siglo II)",
-      "Catecismo de la Iglesia Católica, 488-489"
+      {
+        "Length": 38
+      },
+      {
+        "Length": 47
+      },
+      {
+        "Length": 41
+      },
+      {
+        "Length": 50
+      },
+      {
+        "Length": 81
+      },
+      {
+        "Length": 62
+      }
     ]
   },
   {

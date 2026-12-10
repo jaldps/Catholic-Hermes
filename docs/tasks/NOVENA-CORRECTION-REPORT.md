@@ -1,5 +1,7 @@
 # Corrección editorial y pastoral — candidato Catholic1 2.6.9
 
+**Estado histórico:** la publicación automática de 2.6.9 falló al resolver el plugin Foojay de Gradle en GitHub Actions (run 48458627509). El candidato posterior 2.6.10 y el nuevo criterio de fidelidad del propietario se documentan en [NOVENA-RESTORATION-4-REPORT.md](NOVENA-RESTORATION-4-REPORT.md). En ese candidato se restauran 053, 113, 126 y 139, y se revierte la reformulación de 275 en favor de una nota externa al cuerpo. Los estados de este informe describen exclusivamente el lote de 2.6.9.
+
 Base: 2.6.8 y auditoría de 264 devociones (27 tandas). Decisión del propietario: no condicionar una entrega incremental al cotejo palabra por palabra ni a la confirmación de cada contacto de permisos; preferir ediciones históricas completas identificables y la práctica católica. Los permisos declarados por el propietario no equivalen a inspección de licencias. No se han inventado oraciones particulares ni se ha afirmado una aprobación eclesiástica nueva.
 
 ## Cambios efectivos

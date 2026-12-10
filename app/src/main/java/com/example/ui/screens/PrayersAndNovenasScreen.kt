@@ -2580,7 +2580,7 @@ private fun NovenaProvenanceSections(provenance: NovenaProvenance, language: App
 // ============================================================ novena day
 
 @Composable
-private fun NovenaDayView(
+internal fun NovenaDayView(
     novena: Novena,
     currentLanguage: AppLanguage,
     activeDay: Int,
@@ -2618,6 +2618,12 @@ private fun NovenaDayView(
         return
     }
     val prayerText = dayData.prayer.get(currentLanguage)
+    val editorialNote = dayData.editorialNote.get(currentLanguage).trim()
+    val editorialSource = dayData.editorialSourceUrl?.takeIf { editorialNote.isNotEmpty() && it.startsWith("https://") }
+    val editorialLabel = currentLanguage.pick("Nota editorial y pastoral", "Editorial and pastoral note", "Nota editorial e pastoral")
+    val sharedPrayer = if (editorialNote.isEmpty()) prayerText else listOfNotNull(
+        prayerText, "$editorialLabel\n\n$editorialNote", editorialSource
+    ).joinToString("\n\n")
     // The source stores each day's prayer in both fields: the meditation is
     // shown only when it says something the prayer does not.
     val meditation = dayData.meditation.get(currentLanguage).takeUnless { it.trim() == prayerText.trim() }.orEmpty()
@@ -2748,6 +2754,39 @@ private fun NovenaDayView(
                 PrayerReadingText(para, highlighted = false)
             }
         }
+        if (editorialNote.isNotEmpty()) item(key = "day_editorial_note") {
+            Spacer(Modifier.height(design.spacing.cardGap))
+            Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+                AppCard(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth().testTag("novena_day_editorial_note")) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(editorialLabel, style = styles.headline, color = p.textPrimary,
+                            modifier = Modifier.semantics { heading() })
+                        SelectionContainer {
+                            Text(editorialNote, style = styles.callout, color = p.textPrimary)
+                        }
+                        if (editorialSource != null) {
+                            val uriHandler = LocalUriHandler.current
+                            var browserFailed by remember(editorialSource) { mutableStateOf(false) }
+                            AppSecondaryCapsule(
+                                label = currentLanguage.pick("Consultar la fuente", "View the source", "Consultar a fonte"),
+                                onClick = { browserFailed = runCatching { uriHandler.openUri(editorialSource) }.isFailure },
+                                modifier = Modifier.semantics {
+                                    stateDescription = currentLanguage.pick("Se abre en el navegador", "Opens in browser", "Abre no navegador")
+                                },
+                                icon = Icons.AutoMirrored.Outlined.OpenInNew,
+                                fillWidth = true,
+                                tag = "novena_day_editorial_source"
+                            )
+                            if (browserFailed) Text(
+                                currentLanguage.pick("No se pudo abrir el navegador.", "Could not open the browser.", "Não foi possível abrir o navegador."),
+                                style = styles.footnote, color = p.textSecondary,
+                                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                            )
+                        }
+                    }
+                }
+            }
+        }
         item(key = "complete") {
             Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
             Column(
@@ -2796,7 +2835,7 @@ private fun NovenaDayView(
                 AppSecondaryCapsule(
                     label = currentLanguage.pick("Compartir", "Share", "Compartilhar"),
                     icon = Icons.Outlined.Share,
-                    onClick = { sharePrayerText(context, "${novena.title.get(currentLanguage)} · $dayLabel", prayerText) },
+                    onClick = { sharePrayerText(context, "${novena.title.get(currentLanguage)} · $dayLabel", sharedPrayer) },
                     tag = "share_novena_day"
                 )
                 }
@@ -2831,7 +2870,7 @@ private fun NovenaDayView(
         start = {
             AppActionBarItem(Icons.Outlined.Share,
                 currentLanguage.pick("Compartir", "Share", "Compartilhar"),
-                onClick = { sharePrayerText(context, "${novena.title.get(currentLanguage)} · $dayLabel", prayerText) },
+                onClick = { sharePrayerText(context, "${novena.title.get(currentLanguage)} · $dayLabel", sharedPrayer) },
                 tag = "share_novena_day")
         },
         third = { ReadingBookmarkButton(ReadingReference.Novena(novena.id, dayData.dayNumber), listenTitle, listenTitle, currentLanguage) }

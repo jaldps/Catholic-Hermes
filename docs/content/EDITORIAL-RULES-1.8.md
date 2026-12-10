@@ -26,6 +26,8 @@ Obligatorias para todo contenido nuevo o reescrito (santos, órdenes, cargos, de
 - No copiar íntegros textos con derechos (traducciones litúrgicas oficiales modernas —ICEL, misales nacionales—, libros de editoriales, webs comerciales). Usar traducción propia de un original de dominio público o redacción propia, y marcar «traducción/adaptación propia» cuando corresponda.
 - Explicaciones, biografías, guías: siempre redacción original.
 
+- **Regla del propietario (10‑12‑2026): fidelidad del cuerpo devocional.** Modernizar la ortografía de los impresos históricos sin reescribir su sentido ni suprimir meditaciones por su registro espiritual. Las traducciones propias deben respetar el contenido de su testigo. Las aclaraciones doctrinales, históricas o pastorales se separan del texto de la oración: al final del primer día, identificar la modernización/traducción y enlazar el original; al final de las jornadas pertinentes, explicar el contexto y la práctica católica prudente. Utilizar `editorialNote` y `editorialSourceUrl` de la jornada; no incorporar las notas a `prayer` ni a `meditation`. Si hay una limitación material en la reproducción, identificarla sin presentar la edición como literal. No se equipara una nota pastoral con una nueva aprobación eclesiástica.
+
 ## 3. Trilingüe ES / EN / PT
 
 - Los tres idiomas completos y naturales, no calcos. Mismo contenido sustancial en los tres.

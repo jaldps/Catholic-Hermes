@@ -3036,9 +3036,9 @@
     "id": "novena-a-san-antonio-de-padua",
     "status": "modern",
     "origin": {
-      "es": "Novena moderna de autor desconocido; san Antonio de Padua (hacia 1195–1231).",
-      "en": "Modern novena, author unknown; St. Anthony of Padua (c. 1195–1231).",
-      "pt": "Novena moderna de autor desconhecido; santo Antônio de Pádua (c. 1195–1231)."
+      "es": "Forma biográfica completa de nueve días, traducida del formulario portugués ya conservado en la app (testigo: Milícia da Imaculada, Livro Trezena de Santo Antônio e Via Sacra). No es la edición española anterior ni una traducción oficial.",
+      "en": "Complete nine-day biographical form, translated from the Portuguese form already in the app (witness: Milícia da Imaculada, Livro Trezena de Santo Antônio e Via Sacra). This replaces the incomplete English form; not an official translation.",
+      "pt": "Forma biográfica de nove dias já conservada no aplicativo, com testemunho da Milícia da Imaculada, Livro Trezena de Santo Antônio e Via Sacra. Formulação histórica do dia 9 preservada, com esclarecimento de Mt 5,8–9 em nota separada; fórmulas comuns desenvolvidas."
     },
     "history": {
       "es": "Fernando de Bulhões nació en Lisboa hacia 1195, fue canónigo agustino y, tras ver el martirio de los franciscanos en Marruecos, ingresó en la Orden de los Hermanos Menores en 1220 con el nombre de Antonio. Fue un gran predicador y maestro de teología, y murió cerca de Padua el 13 de junio de 1231. Fue canonizado al año siguiente, en 1232, y Pío XII lo proclamó Doctor de la Iglesia en 1946. Se lo invoca por los objetos perdidos según una tradición popular posterior, y se lo asocia a la caridad hacia los pobres. Su memoria es el 13 de junio.",
@@ -3079,14 +3079,26 @@
       "pt": ""
     },
     "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "La intercesión de san Antonio depende de Dios. El responsorio y el Acordaos expresan confianza, no garantía de milagros ni de hallar objetos. Los relatos históricos de penitencia no son instrucciones de dañarse.",
+      "en": "The intercession of St Anthony depends on God. The responsory and Memorare express trust, not guaranteed miracles or recovery of objects. Historical penance accounts are not instructions to cause harm.",
+      "pt": "A intercessão de santo Antônio depende de Deus. O responsório e o Lembrai-vos expressam confiança, não garantia de milagres ou de encontrar objetos. Relatos históricos de penitência não são instruções para causar dano."
     },
     "sources": [
-      "Calendario Romano General: 13 de junio",
-      "Vida primera de san Antonio (Assidua, c. 1232)",
-      "Orden de Hermanos Menores"
+      {
+        "Length": 38
+      },
+      {
+        "Length": 46
+      },
+      {
+        "Length": 25
+      },
+      {
+        "Length": 106
+      },
+      {
+        "Length": 6
+      }
     ]
   },
   {

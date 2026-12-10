@@ -2883,9 +2883,9 @@
     "id": "novena-a-san-martin-de-porres",
     "status": "modern",
     "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
+      "es": "Forma completa de las nueve virtudes de san Martín, traducción propia de la variante inglesa preexistente; familia atestiguada en Catholic Truth Society, Manila, 1963 (la edición local indica tres Avemarías, no diez). No se atribuye a E. Pérez Hermida.",
+      "en": "Complete nine-day virtues form already in the app; related family attested in Catholic Truth Society, Manila, 1963. The local form retains three Hail Marys, not ten; common prayers written out.",
+      "pt": "Forma completa de nove dias sobre as virtudes, já existente no aplicativo; família atestada pela Catholic Truth Society, Manila, 1963. Conservam-se as três Ave-Marias da forma local, não dez; orações comuns desenvolvidas."
     },
     "history": {
       "es": "Martín de Porres nació el 9 de diciembre de 1579 en Lima, hijo de un noble español, Juan de Porres, y de Ana Velázquez, mujer panameña libre de ascendencia africana. De joven fue aprendiz de barbero y curandero; en 1603 entró en el convento dominico del Rosario como donado y, hacia 1610, profesó como hermano lego. Atendió la enfermería con cuidado de todos, sin distinción de raza ni condición, fundó un asilo para niños pobres y repartía limosnas. Murió el 3 de noviembre de 1639. Fue beatificado en 1837 y canonizado el 6 de mayo de 1962 por Juan XXIII. Su memoria es el 3 de noviembre. La novena pide por la fraternidad entre las razas y por los enfermos.",
@@ -2926,13 +2926,23 @@
       "pt": ""
     },
     "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "La caridad de san Martín afirma la dignidad de toda persona, sin distinción de raza. Los relatos de penitencia y curación son devocionales, no instrucciones de dañarse ni promesas médicas.",
+      "en": "The charity of St Martin affirms the dignity of every person without racial distinction. Accounts of penance and healing are devotional, not instructions to harm oneself or medical promises.",
+      "pt": "A caridade de são Martinho afirma a dignidade de toda pessoa, sem distinção de raça. Relatos de penitência e cura são devocionais, não instruções para causar dano nem promessas médicas."
     },
     "sources": [
-      "Calendario Romano General, 3 nov.",
-      "Orden de Predicadores (dominicos), vida de san Martín de Porres"
+      {
+        "Length": 33
+      },
+      {
+        "Length": 63
+      },
+      {
+        "Length": 44
+      },
+      {
+        "Length": 88
+      }
     ]
   },
   {

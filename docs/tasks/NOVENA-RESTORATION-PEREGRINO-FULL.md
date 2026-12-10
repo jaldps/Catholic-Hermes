@@ -1,0 +1,28 @@
+# 126 — restauración histórica, Sevilla 1752
+
+## Fuente y alcance
+Edición de Antonio Urbano de Cárdenas y Gonzales, Novenario sagrado a S. Peregrino Lasioso de Forlí, Tercera Orden de Siervos de María, Sevilla, 1752, Florencio Joseph de Blas. Original digital de la Universidad de Sevilla: https://idus.us.es/bitstreams/fc7bf0dc-cdd3-4b00-80af-f6793e1f7e7b/download. Fuente directa: ../restore-2026-12-09-B/126-sevilla-1752.pdf y su OCR 126-sevilla-1752.txt (líneas 300–1030, PDF 15–40, páginas impresas 1–24 y prólogo previo). Se trabaja con OCR local ya obtenido; no he vuelto a inspeccionar cada página del facsímil. El OCR es defectuoso en algunos vocablos del impreso antiguo; he normalizado las grafías y separado los renglones, reconstruyendo lecturas por contexto (p. ej. «Anda, alma», «prognóstico», «baldones», «Doblose»). Requiere última colación visual si se exige exactitud diplomática. No se importó texto moderno de páginas web.
+
+Se restaura el ciclo devocional: prólogo al lector en D1; modo/práctica completo (incluidas confesión y comunión, memoria de dolores, Corona Dolorosa, postura, cruz) en las nueve jornadas; acto de contrición; meditación propia de cada día y su pausa contemplativa; oración particular; oración común a María; tres Avemarías completas (ya expandidas en el cuerpo de repo, respetadas); tres invocaciones y respuestas; oración común al santo; marcador digital de petición; rúbrica de conclusión; antífona, V/R y colecta; cruz final. Se excluyen dedicatoria, censuras, licencias y portada (paratextos administrativos, no cuerpo de la novena). No se presenta como facsímil integral de todas las hojas del libro. El prólogo y las fórmulas latinas citadas permanecen en su sitio; la antífona y colecta se traducen. EN/PT traducciones nuevas de las secciones añadidas y ajustes puntuales a las anteriores, que ya traducían esta misma edición. No se mezclaron ediciones.
+
+| Día | Meditación | OCR local (líneas) |
+|---|---|---|
+| 1 | Prontitud a los divinos llamamientos | 418–469 |
+| 2 | Conformidad con la voluntad divina | 571–606 |
+| 3 | Perfecta humildad | 623–673 |
+| 4 | Amor a Dios | 692–732 |
+| 5 | Caridad con los pobres | 748–787 |
+| 6 | Celo del bien del prójimo | 804–845 |
+| 7 | Fe y confianza en Dios | 861–889 |
+| 8 | Penitencia | 904–940 |
+| 9 | Paciencia | 955–996 |
+
+Prólogo OCR 300–358; modo 362–392; contrición 393–417; oración D1 470–487; comunes 492–568; cierre 1010–1030. Se restituye «Celestial y divino Peregrino» D1 y «Adorámoste» en las tres invocaciones de cada día; D2 «culto» se traduce en EN/PT. Se moderniza «Criador» a «Creador». La traducción de tetigit eam de la antífona explicita su referente contextual, la llaga, en lugar de «le tocó». Se respeta la singular alternancia histórica de tuteo/voseo y los giros de la oración, sin reescribirlos. No se ha verificado carácter a carácter el texto latino del prólogo; se reconstruyen las citas con ortografía latina usual.
+
+## Notas y pastoral
+Siguiendo la indicación del coordinador, se añaden propiedades opcionales editorialNote (LocalizedText, D1/7/8/9) y editorialSourceUrl (D1, enlace original), en lugar de anexar las notas al cuerpo que se reza o sintetiza por TTS. En las tres lenguas: D1 nota editorial de edición/modernización, nota doctrinal sobre divino/adoración histórica, lenguaje milagroso del prólogo, disposiciones sacramentales y salud; D7 nota de no garantía de curación ni culpa por enfermedad/discapacidad; D8 relato histórico de mortificaciones íntegro en sustancia, incluidas las prácticas narradas sin añadir técnicas, advertencia expresa de no imitarlas, no dañar el cuerpo, prudencia y acompañamiento; D9 explicación del relato de sufrimiento y sanación, atención médica compatible y no omitir tratamiento. «Pon estas penitencias de Peregrino» se conserva en ES y traduce como presentar las penitencias del santo en la súplica, no realizar actos dañinos. No se omiten las meditaciones ni se convierten los relatos en instrucciones. El texto histórico contiene aseveraciones retóricas sobre curaciones y sufrimiento que no son afirmaciones actuales ni garantías; se preservan con contextualización separada. No se afirma aprobación eclesiástica de la nueva transcripción/traducciones.
+
+## Archivos y pruebas
+126.json (462588 bytes), 126-provenance.json (descriptor trilingüe), REPORT.md. Los auxiliares 126-es-blocks.json, 126-en-blocks.json, 126-pt-blocks.json contienen bloques de elaboración; no integrar como assets. Fuente de estructura y tres AM desarrolladas: app/src/main/assets/novenas/126.json, leído en solo lectura; SHA256 3F57D858E83DEFB98EDD5A815F4B7BCC40FAA9FD2F5F250620362DC5A51841C0. No se escribió repo, git ni Gradle.
+
+Candidato SHA256 F9EC170CB5FAAA81591028645F7070AA2676735A651B5032EDF105DA4F85C31B. UTF-8 sin BOM. Comprobaciones ejecutadas con PowerShell: 1..9 exactos; 9/9/9 únicos; 27/27 pares prayer/meditation idénticos; 54 valores textuales modificados (9 x 3 x 2); cada cuerpo contiene exactamente tres Avemarías completas, tres «Adorámoste»/equivalente, un marcador de petición y las meditaciones, títulos, pausas y modo respectivos. Prólogo sólo D1; las notas y URL no están dentro de prayer/meditation. Notas D1/7/8/9 en los tres idiomas y fuente D1 únicamente. DayNumber/theme/scripture/intentionGuidance no cambiaron. Identidad y numeración no cambian; el índice y progreso no se modificaron. Tests de UI, render, TTS, contador y APK no ejecutados por mí; la interfaz nueva debe reconocer los campos separados. El coordinador informa que su prueba focal de UI ha pasado. Cotejo del OCR, no certificación de literalidad facsimilar.
