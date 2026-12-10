@@ -231,9 +231,9 @@
     "id": "novena-a-san-pier-giorgio-frassati",
     "status": "modern",
     "origin": {
-      "es": "Devoción a un santo canonizado (2025); texto de la novena de autor y fecha desconocidos.",
-      "en": "Devotion to a canonized saint (2025); the novena text itself is of unknown author and date.",
-      "pt": "Devoção a um santo canonizado (2025); texto da novena de autor e data desconhecidos."
+      "es": "Formulario de las bienaventuranzas, testigo portugués de Pier Giorgio Frassati – Brasil (12-10-2010, actualizado 08-01-2011). El sitio permite utilizar su material con indicación de fuente. Traducción propia ES/EN del testigo PT, no edición de FrassatiUSA. Familia de la novena del P. Timothy Deeter; FrassatiUSA acredita derechos a Associazione Pier Giorgio Frassati. No se acredita el autor/traductor de la edición brasileña ni autorización independiente de todas las traducciones o ediciones de terceros. No se afirma un nuevo imprimatur.",
+      "en": "Beatitudes form, Portuguese witness from Pier Giorgio Frassati – Brasil (12 October 2010, updated 8 January 2011). The site permits use of its material with attribution. New ES/EN translations from that PT witness, not the FrassatiUSA editions. Family of Fr. Timothy Deeter\u0027s novena; FrassatiUSA credits rights to Associazione Pier Giorgio Frassati. The Brazilian edition\u0027s author/translator and separate authorization of all translations or third-party editions are not established. No new imprimatur is claimed.",
+      "pt": "Formulário das bem-aventuranças, testemunho português de Pier Giorgio Frassati – Brasil (12/10/2010, atualizado em 08/01/2011). O site permite utilizar seu material com indicação da fonte. Traduções próprias ES/EN do testemunho PT, não as edições da FrassatiUSA. Família da novena do Pe. Timothy Deeter; a FrassatiUSA credita direitos à Associazione Pier Giorgio Frassati. Não se identifica o autor/tradutor da edição brasileira nem se comprova autorização separada de todas as traduções ou edições de terceiros. Não se atribui novo imprimatur."
     },
     "history": {
       "es": "Pier Giorgio Frassati nació en Turín en 1901, en una familia acomodada. Joven alegre, alpinista y estudiante de ingeniería minera, participó en la Acción Católica, en la Federación Universitaria Católica y en las Conferencias de San Vicente de Paúl, y atendió a pobres y enfermos en secreto. Murió el 4 de julio de 1925, con 24 años, de poliomielitis fulminante, contraída probablemente en sus visitas a los necesitados. Fue beatificado por san Juan Pablo II en 1990 y canonizado por el papa León XIV el 7 de septiembre de 2025. Su memoria es el 4 de julio. La novena lo propone como modelo para los jóvenes y estudiantes: «Verso l\u0027alto», hacia lo alto.",
@@ -274,13 +274,16 @@
       "pt": ""
     },
     "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
+      "es": "Las expresiones de renuncia, caridad y paciencia del testigo se conservan. No exigen dañar la salud, anular la dignidad personal, silenciar abusos ni buscar el peligro.",
+      "en": "The witness\u0027s language of renunciation, charity and patience is retained. It does not require harming health, erasing personal dignity, concealing abuse or seeking danger.",
+      "pt": "Conservam-se as expressões de renúncia, caridade e paciência do testemunho. Não exigem prejudicar a saúde, anular a dignidade pessoal, silenciar abusos nem buscar o perigo."
     },
     "sources": [
       "Dicasterio para las Causas de los Santos, canonización del 7 de septiembre de 2025",
-      "Martirologio Romano, 4 de julio"
+      "Martirologio Romano, 4 de julio",
+      "https://www.piergiorgio.com.br/?p=167",
+      "https://www.piergiorgio.com.br/?page_id=520",
+      "https://www.frassatiusa.org/novena-prayers"
     ]
   },
   {
