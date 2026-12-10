@@ -11,7 +11,11 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 9-dic: auditoría de novenas — tanda 05
+## Mensaje actual · 9-dic: auditoría de novenas — tanda 06
+
+Tandas 01–06 examinadas (60/264); [informe 06](NOVENA-AUDIT-TANDA-06.md), [tracker](NOVENA-AUDIT-TRACKER.csv). 032 omite súplica concepción ES/EN/PT; 033 D4=D5 en los tres idiomas, recuperada D4 de The Catholic Crusade; 037 orden ES y omisiones comunes PT; 039 respuestas de letanía; 040 atribución Pío XII y 039 Mercier; 034/036/041 variantes. Siguiente tanda 07. Mantener investigación documental, no modificar cuerpos ni publicar APK hasta implementación solicitada por Jose.
+
+## Mensaje anterior · 9-dic: auditoría de novenas — tanda 05
 
 Tandas 01–05 examinadas (50/264); [informe 05](NOVENA-AUDIT-TANDA-05.md), [tracker](NOVENA-AUDIT-TRACKER.csv). 025 pierde dos párrafos comunes en ES/EN/PT; 026 omite primera invocación ES/PT. 024 atribución Celeiro (1998), 027 obispo Ricken, 029 folleto oficial Knock 2025; 028/030 variantes extensas institucionales sin demostrar pérdida de importación en forma breve. Siguiente tanda 06. Mantener investigación documental y no modificar cuerpos ni publicar APK hasta fase de implementación solicitada por Jose.
 
