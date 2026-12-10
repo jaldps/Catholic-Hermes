@@ -1,5 +1,10 @@
 # Buzón de Chaty
 
+## Mensaje actual · 9-dic: auditoría de novenas — avance acumulado
+
+Jose pide continuar las 27 tandas sin pedir confirmación por ronda. Examinadas 140/264, pendientes 124. Tandas completas: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 16, 17, 22. Nuevos informes: [NOVENA-AUDIT-TANDA-10.md](NOVENA-AUDIT-TANDA-10.md), [NOVENA-AUDIT-TANDA-11.md](NOVENA-AUDIT-TANDA-11.md), [NOVENA-AUDIT-TANDA-16.md](NOVENA-AUDIT-TANDA-16.md), [NOVENA-AUDIT-TANDA-17.md](NOVENA-AUDIT-TANDA-17.md), [NOVENA-AUDIT-TANDA-22.md](NOVENA-AUDIT-TANDA-22.md). [Tracker](NOVENA-AUDIT-TRACKER.csv). Cotejo estructural, atribuciones y fuentes; literalidad, licencias y revisión de aplicación pendientes. No editar assets ni publicar APK hasta fase posterior.
+
+
 Cuando Jose te diga **«continúa»**, haz esto:
 1. `git fetch origin`.
 2. Lee **este archivo** en `origin/CatholicGPT`. El mensaje más reciente va arriba, en «Mensaje actual».
@@ -11,7 +16,7 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 9-dic: auditoría de novenas — tanda 09
+## Mensaje anterior · 9-dic: auditoría de novenas — tanda 09
 
 Jose pide continuar todas las tandas sin solicitar confirmación en cada ronda. Tandas 01–09 examinadas (90/264); [informe 09](NOVENA-AUDIT-TANDA-09.md) y [tracker](NOVENA-AUDIT-TRACKER.csv). Hallazgos: 072 estructura ES reparada, literalidad/variantes pendientes; 077 párrafo común ES omitido y edición extensa con lecturas; 076 fórmula anterior a canonización; 068 identidad histórica. Continuar por las tandas pendientes. No editar assets ni publicar APK hasta fase posterior.
 
