@@ -46,3 +46,7 @@ Véase [informe R2](NOVENA-RESTORATION-R2-REPORT.md): expedientes de cinco entra
 ## Inicio de Fase 2 (10-12-2026)
 
 Jose autoriza continuar con la Fase 2 en paralelo a los pendientes de cierre de R2. El estado inicial anterior es histórico: en la copia de trabajo ya hay candidatos 096/127/132/210 y enlace de 122. Se crea la matriz de 792 combinaciones ID/idioma, se recuperan 110 referencias de 28 fichas con serialización defectuosa y se restauran los pasajes EN de 047 y 054 desde las traducciones paralelas locales. Véanse [informe de Fase 2, lote 01](NOVENA-PHASE2-REPORT.md), [matriz de fuentes](NOVENA-PHASE2-SOURCE-MATRIX.csv) y [recuperación de procedencias](NOVENA-PHASE2-PROVENANCE-RECOVERY.csv). Pendientes la crítica y pruebas Android, el cierre de R2 y los demás cotejos individuales. No se publica APK ni se certifica el catálogo entero.
+
+## Hito de cobertura lingüística activa (lote 04)
+
+Sobre R2 8013ea14 se corrigen referencias y atribución documental de 217 y se completan las traducciones EN/PT de 277 y 278, conservando íntegros sus cuerpos ES y sus jornadas. Los 262 contenidos activos, con 3071 jornadas, disponen de los 9213 campos de oración en las tres lenguas; las dos suspensiones se mantienen. Esto cierra la ausencia de oraciones por idioma en el catálogo activo, no la revisión de calidad lingüística ni el cotejo integral. 18 pruebas focalizadas aprobadas y 264 hashes exactos. Detalles, fuentes y límites en el informe Fase 2, lote 04. Crítica independiente de este lote pendiente; integración y APK corresponden al coordinador.
