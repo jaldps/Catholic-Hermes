@@ -1920,9 +1920,9 @@
     "id": "novena-a-san-juan-bosco",
     "status": "modern",
     "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
+      "es": "Forma breve de nueve días, traducción propia de la oración inglesa preexistente. Testigo de la familia: EWTN; autor y edición impresa no identificados. No es la edición salesiana extensa anterior; no se acredita autorización nueva del texto subyacente.",
+      "en": "Short repeated nine-day form already present in the catalogue, attested by EWTN. Author and exact printed edition unidentified. No new permission for the underlying text is established.",
+      "pt": "Forma breve repetida durante nove dias, já presente no catálogo; testemunho da família: EWTN. Autor e edição impressa não identificados. Não se comprova uma nova autorização do texto subjacente."
     },
     "history": {
       "es": "Juan Bosco nació el 16 de agosto de 1815 en Castelnuovo d\u0027Asti (Piamonte), de familia campesina, y quedó huérfano de padre a los dos años. Ordenado sacerdote en 1841 en Turín, reunió a jóvenes obreros y abandonados en el oratorio de Valdocco y les ofreció escuela, taller, juego y vida cristiana, con el método llamado Sistema Preventivo, basado en la razón, la religión y el amor. Fundó la Sociedad de San Francisco de Sales (salesianos, aprobada en 1869) y, con María Mazzarello, las Hijas de María Auxiliadora (1872). Murió el 31 de enero de 1888. Fue canonizado por Pío XI el 1 de abril de 1934 y Juan Pablo II lo proclamó Padre y Maestro de la juventud en 1988. Su memoria es el 31 de enero.",
@@ -1969,7 +1969,8 @@
     },
     "sources": [
       "Calendario Romano General, 31 ene.",
-      "Juan Pablo II, Iuvenum Patris (1988)"
+      "Juan Pablo II, Iuvenum Patris (1988)",
+      "https://www.ewtn.com/catholicism/devotions/novena-in-honor-of-st-john-bosco-289"
     ]
   },
   {
