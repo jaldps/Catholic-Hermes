@@ -42,3 +42,7 @@ El proyecto no termina en un informe: termina al estar implementado, revisado y 
 ## Primera ejecución
 
 Véase [informe R2](NOVENA-RESTORATION-R2-REPORT.md): expedientes de cinco entradas, nuevas fuentes para 215 y dos alternativas separadas. Fase 1 abierta: ningún activo restaurado integrado en esta primera entrega.
+
+## Inicio de Fase 2 (10-12-2026)
+
+Jose autoriza continuar con la Fase 2 en paralelo a los pendientes de cierre de R2. El estado inicial anterior es histórico: en la copia de trabajo ya hay candidatos 096/127/132/210 y enlace de 122. Se crea la matriz de 792 combinaciones ID/idioma, se recuperan 110 referencias de 28 fichas con serialización defectuosa y se restauran los pasajes EN de 047 y 054 desde las traducciones paralelas locales. Véanse [informe de Fase 2, lote 01](NOVENA-PHASE2-REPORT.md), [matriz de fuentes](NOVENA-PHASE2-SOURCE-MATRIX.csv) y [recuperación de procedencias](NOVENA-PHASE2-PROVENANCE-RECOVERY.csv). Pendientes la crítica y pruebas Android, el cierre de R2 y los demás cotejos individuales. No se publica APK ni se certifica el catálogo entero.

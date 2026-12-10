@@ -1,0 +1,64 @@
+package com.example
+
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.*
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import com.example.data.models.AppLanguage
+import com.example.data.repository.NovenaCatalog
+import com.example.ui.screens.NovenaDayView
+import com.example.ui.theme.SanctaFidesTheme
+import org.junit.Assert.assertEquals
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+@RunWith(RobolectricTestRunner::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w320dp-h640dp-xhdpi")
+class NovenaR2ReaderCaptureTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Test fun frassatiPortugueseEnd() = captureEnd("novena-a-san-pier-giorgio-frassati", "frassati")
+    @Test fun cartayaPortugueseEnd() = captureEnd("novena-a-san-sebastian", "cartaya")
+
+    private fun captureEnd(id: String, name: String) {
+        val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }.preload(id)
+        var narrated = ""
+        compose.setContent {
+            SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "LIGHT", reduceMotion = true, fontScale = 1.3f) {
+                Box(Modifier.fillMaxSize()) {
+                    NovenaDayView(n, AppLanguage.PT, 1, {}, emptySet(), null, { text, _ -> narrated = text }, {}, {})
+                }
+            }
+        }
+        val reader = compose.onNodeWithTag("novena_day_reader")
+        reader.performScrollToNode(hasTestTag("novena_day_editorial_note"))
+        compose.onNodeWithTag("novena_day_editorial_note").assertExists()
+        capture("$name-note-pt-130")
+        reader.performScrollToNode(hasTestTag("complete_novena_day_button"))
+        compose.onNodeWithTag("complete_novena_day_button").assertIsDisplayed()
+        capture("$name-end-pt-130")
+        compose.onNodeWithTag("novena_listen_button").performClick()
+        compose.runOnIdle { assertEquals(n.days.first().prayer.pt, narrated) }
+    }
+
+    private fun capture(name: String) = compose.runOnIdle {
+        val view = compose.activity.window.decorView
+        val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        try {
+            view.draw(Canvas(bitmap))
+            val file = File("build/screenshots/novena-r2/$name.png")
+            file.parentFile!!.mkdirs()
+            file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        } finally { bitmap.recycle() }
+    }
+}
