@@ -50,3 +50,7 @@ Jose autoriza continuar con la Fase 2 en paralelo a los pendientes de cierre de 
 ## Hito de cobertura lingüística activa (lote 04)
 
 Sobre R2 8013ea14 se corrigen referencias y atribución documental de 217 y se completan las traducciones EN/PT de 277 y 278, conservando íntegros sus cuerpos ES y sus jornadas. Los 262 contenidos activos, con 3071 jornadas, disponen de los 9213 campos de oración en las tres lenguas; las dos suspensiones se mantienen. Esto cierra la ausencia de oraciones por idioma en el catálogo activo, no la revisión de calidad lingüística ni el cotejo integral. 18 pruebas focalizadas aprobadas y 264 hashes exactos. Detalles, fuentes y límites en el informe Fase 2, lote 04. Crítica independiente de este lote pendiente; integración y APK corresponden al coordinador.
+
+## Inicio de Fase 3 en paralelo (lote 05)
+
+No se cierra Fase 2: siguen pendientes las restauraciones, decisiones de variante, atribuciones no verificadas y cotejos por ID. En la misma ronda se comienza a resolver erratas lingüísticas contrastables, 113 EN D8 y 127 PT D2, y se documentan las 18 lecturas diarias de 103/201 en tres idiomas. Se añade regresión sobre autoría, fuentes y erratas. La cobertura activa sigue completa; no implica que todas las traducciones sean definitivamente fieles. Fase 4 podrá avanzar igualmente por casos con evidencia suficiente; se conserva el objetivo de cierre de todas las fases con revisión independiente y entrega del coordinador.
