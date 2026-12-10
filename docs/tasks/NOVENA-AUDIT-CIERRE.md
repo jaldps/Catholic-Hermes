@@ -24,3 +24,5 @@
 - Sin cambios de assets, hashes, código, versión, firma o APK. Sin Gradle, pruebas físicas ni publicación.
 
 Validación final: 264 IDs únicos, 3224 jornadas, 9648 valores prayer no vacíos, recuentos únicos por idioma concordantes, referencias a informes presentes en todas las filas. 27 tandas.
+
+Recuento explícito posterior, sobre la misma base de contenido: 9672 campos prayer posibles (3224 × 3); 9648 no vacíos (ES 3224, EN 3212, PT 3212) y 24 vacíos. Los únicos vacíos son EN/PT de 277.json (3 días por idioma) y 278.json (9 días por idioma), deliberadamente solo en español. El recuento original de valores no vacíos era correcto; no equivale a traducciones o textos únicos certificados. Las 264 filas siguen en estado examinada.

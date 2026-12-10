@@ -1,0 +1,51 @@
+# Registro inicial de derechos y contactos — 09/12/2026
+
+Jose declara disponer de permisos. Se trabaja bajo esa declaración; no se han inspeccionado licencias individuales ni enviado consultas. No es un dictamen jurídico ni una lista exhaustiva de los titulares de las 264 fichas. El contacto puede ser un intermediario institucional. No atribuir derechos a un sitio por la mera publicación de una oración antigua. Una reserva general del sitio no establece automáticamente titularidad de todo su contenido.
+
+## Reservas o titulares expresos identificados
+
+| ID / obra | Titular o edición que requiere atención | Contacto y fuente |
+|---|---|---|
+| 127 Pier Giorgio Frassati | Rev. Timothy Deeter; © Associazione Pier Giorgio Frassati; imprimatur 1994 | info@piergiorgiofrassati.org; https://www.frassatiusa.org/novena-prayers — informe P1-B |
+| 269 Coromoto; 271 Señor de los Milagros; 272 Divino Niño | EWTN Inc., reserva de publicación registrada; autor original desconocido | viewer@ewtn.com; https://www.ewtn.com/es/faqs; info@ewtn.es para derivación en España. Ver DERECHOS-A por edición y terceros. |
+| 270 Suyapa | Conferencia Episcopal de Honduras, edición Jubileo 2025, reserva registrada | ceh@unicah.edu / honduras.confepiscopal@gmail.com; https://www.conferenciaepiscopaldehonduras.com/servicios-nacionales |
+| 274 Santa Eduviges | Biblioteca Católica, reserva expresa, texto moderno Redação MBC | contato@bibliotecacatolica.com.br; https://clube.bibliotecacatolica.com.br/termos-e-condicoes |
+| 002 Divina Misericordia | Diario de santa Faustina: ediciones de Marian Fathers; política específica para apps, incluso gratuitas. Determinar traducción utilizada. | https://shrineofdivinemercy.org/house/copyright (formulario de permisos); +1 413 298 3931 |
+| 110 Montfort | Original antiguo; traducción inglesa de The Secret of Mary © Montfort Missionaries 1987 | https://www.montfort.org.uk/Writings/SM.php; https://www.montfort.org.uk/ (derivación editorial). Confirmar si coincide la edición instalada. |
+| 232 oración de liberación | Adorers of the Precious Blood, libro ©2007; licencia no comercial condicionada, no asumir traducción/adaptación cubierta | https://www.preciousbloodinternational.com/prayerbook2008.pdf, pp. 2–3, 100. Véase informe pastoral; NO dar por apta por tener permiso. |
+| 072 y otras que utilicen citas ELPDD | Fundación Palabra de Vida / Editorial Verbo Divino, edición bíblica con reserva expresa | evd@verbodivino.es; https://www.verbodivino.es/Contacto; ver DERECHOS-A para distinguir las citas de las oraciones. |
+
+## Ediciones modernas, traducciones y compilaciones por confirmar
+
+| ID / obra | Motivo de consulta | Contacto institucional |
+|---|---|---|
+| 097 Juan Damasceno; 140 Ángela de Mérici; otros con colectas | ICEL, traducciones litúrgicas inglesas modernas; identificar versión exacta antes de atribuir | https://www.icelweb.org/ (Copyright policies); no atribuir a ICEL originales latinos ni textos ES/PT |
+| 153 Edith Stein | Poema original 1937, traducción Waltraut Stein en The Hidden Life, ICS 1992; comprobar edición alemana e inglesa | https://www.icspublications.org/pages/contactus; +1 800 832 8489 |
+| 113 Martín de Porres | E. Pérez Hermida / Secretariado de Palencia | https://www.dominicoshispania.org/secretariado-san-martin-de-porres/; +34 979 74 27 37; psmporres@archimadrid.es (testigo parroquial) |
+| 126 Peregrino | Edición servita original por identificar | https://servidimaria.net/sitoosm/en/contacts.html; leonard@servite.com.au (ministerio de Peregrino, posible derivación: https://stperegrineministryau.org/novena-to-st-peregrine/) |
+| 096 Juan Bosco | Familia salesiana y oración final de Pascual Chávez; EWTN testigo completo | https://salesianos.org.py/presencias/casa-inspectorial/; https://www.sdb.org/en/Departments/Communication/Team |
+| 122 San Pedro Calungsod | Basílica Minore del Santo Niño de Cebú, edición institucional | bmsn.decebu@gmail.com; bmsnmediacenter@gmail.com; https://santoninodecebubasilica.org/contact-us/ |
+| 132 Sebastián | Parroquia Afonso Cláudio, edición PT, autor y Biblia por confirmar | saosebastiao.ac@aves.org.br; informe P1-B |
+| 210 Sagrado Corazón (PT) | Edición revisada Christo Nihil Praeponere (2021); original no atribuido | https://padrepauloricardo.org/contato.html; informe P1-B |
+| 146 Catalina Drexel | Sisters of the Blessed Sacrament, compilación atribuida | https://www.katharinedrexel.org/contact-us/ |
+| 138 Águeda; 054 Claret; 075 Francisco de Sales; 098 Juan de Dios | Missionary Society of St Columban, publicaciones/testigos modernos; reserva del sitio, autoría exacta por comprobar | mission@columban.org; https://columban.org/contact-us |
+| 050 y 067 | Pray More Novenas / Deddens Media LLC, términos del sitio; distinguir autores ajenos | https://www.praymorenovenas.com/terms-of-service; https://www.praymorenovenas.com/faqs (enlace de contacto) |
+| 086, 175, 241 | USCCB publicaciones/testigos; distinguir oraciones de traducción bíblica NAB | https://www.usccb.org/contact-us (Divine Worship); nabperm@usccb.org únicamente si se usa NAB |
+| 238 Novena de Guadalupe, 9 meses | Oración compuesta por cardenal Burke para campaña 2024 | https://novena.cardinalburke.com/about; https://guadalupeshrine.org/our-lady-of-guadalupe-novena-and-consecration/; solicitar remisión al responsable editorial |
+| 265 Altagracia | Guía Pastoral 2021, publicación colectiva | guiamensual.vipastoral@gmail.com; créditos PDF p.2; informe DERECHOS-A |
+| 266 Chiquinquirá | Dominicos de Colombia / editor del folleto; citas papales adicionales | https://opcolombia.org/; segreteria.lev@spc.va; editoriale.lev@spc.va (LEV para citas papales) |
+| 267 Aparecida | Copia Quem Reza Se Salva 2022, traducción y adaptación por identificar | https://quemrezasesalva.com.br/contato |
+| 268 Luján | IVE adaptación 2021 de texto histórico; original completo aún no localizado | prov.lujan@ive.org; https://ive.org/contacto/ |
+| 273 San Pancracio | Devocionario.com, permiso parcial web/impreso no comercial, no APK/traducción/audio explícitos | correo@devocionario.com; https://www.devocionario.com/info/acerca.html |
+| 275 San Benito de Palermo | iPray, publicación moderna | rosary@ipray.eu |
+| 276 | José Gregorio Hernández, publicación de referencia | https://josegregorio.org/; informe DERECHOS-A |
+
+Otros testigos EWTN en tracker: 213, 041, 096, 099, 117, 143, 212. Solo incluirlos en solicitud EWTN si la edición elegida efectivamente depende de un texto del que pueda autorizar los derechos. 130 fichas citan catholicnovenaapp.com (Intercede): revisar atribuciones originales y, cuando corresponda, derechos de selección/traducción propios de Devoted Coders. https://catholicnovenaapp.com/tos/ y opción Send Feedback en app. No son 130 infracciones ni 130 licencias requeridas demostradas. La matriz de testigos permite priorizar esta investigación.
+
+## Qué documentar del permiso existente
+
+Titular, título/edición, versión completa, idioma, territorio, plazo, reproducción digital y offline, distribución en tiendas, gratuidad/monetización, traducción, corrección/adaptación, narración local y grabación/distribución de audio, créditos y materiales de terceros. Si original de dominio público, identificar ejemplar y comprobar que la traducción/edición usada no tiene derechos vigentes. No exigir por duplicado licencias que el propietario ya posee; asociarlas a cada edición. No confundir permiso con aprobación pastoral.
+
+## Pendiente
+
+El registro es una primera lista priorizada. Completar identificación de autores/titulares y alcance por ficha/idioma; incorporar las decisiones del lote P1-B, las fichas de DERECHOS-A y la revisión pastoral. Las fuentes secundarias de 053, 139, 189, 128 y otras deben conducir al editor original, no convertirse automáticamente en titulares. Atribuciones, relaciones entre ediciones y permisos documentados siguen abiertos donde así conste en los informes.

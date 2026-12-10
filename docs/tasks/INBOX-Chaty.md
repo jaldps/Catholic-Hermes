@@ -1,5 +1,13 @@
 # Buzón de Chaty
 
+## Mensaje actual · revisión editorial antes de corregir
+
+Jose pide completar literalidad, permisos y decisiones editoriales antes de modificar código. Declara tener los permisos y solicita lista de obras que los requieran y contactos. Preferir formas completas históricamente antecedentes y de uso acreditado; no confundir variantes legítimas con abreviaciones. Ver [protocolo](NOVENA-EDITORIAL-PROTOCOLO.md), [matriz editorial](NOVENA-EDITORIAL-TRACKER.csv), [contactos](NOVENA-EDITORIAL-PERMISOS.md), [P1-A](NOVENA-EDITORIAL-P1-A.md), [P1-B](NOVENA-EDITORIAL-P1-B.md), [derechos A](NOVENA-EDITORIAL-DERECHOS-A.md). Investigación parcial: 11 decisiones propuestas sobre omisiones y variantes, 15 fichas con ronda específica de derechos, y revisión pastoral prioritaria de 143/232. Ninguna ficha promovida a cotejo integral certificado. Continuar por lotes restantes y resolver fuentes, traducciones y decisiones, sin editar activos/código ni distribuir APK. La declaración del propietario no equivale a inspección documental; no enviar correos sin instrucción. Mantener tracker estructural intacto y registrar resultados individualmente.
+
+## Cierre documental · auditoría de novenas
+
+Consultar [cierre y prioridades de corrección](NOVENA-AUDIT-CIERRE.md). Confirmadas 264/264 entradas examinadas y 3224 jornadas: 9672 campos prayer posibles, 9648 no vacíos y 24 vacíos (solo EN/PT de 277 y 278). No quedan tandas estructurales pendientes. La fase de corrección, cotejo literal, derechos y pruebas del lector/audio no se considera ejecutada; conservar los hallazgos y seguir el protocolo de coordinación antes de integrar cambios. Sin nueva APK.
+
 ## Mensaje actual · 9-dic: auditoría de novenas — avance acumulado
 
 Jose pide continuar las 27 tandas sin pedir confirmación por ronda. Examinadas 264/264, pendientes 0. Tandas completas: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27. Nuevos informes: [NOVENA-AUDIT-TANDA-14.md](NOVENA-AUDIT-TANDA-14.md), [NOVENA-AUDIT-TANDA-15.md](NOVENA-AUDIT-TANDA-15.md), [NOVENA-AUDIT-TANDA-20.md](NOVENA-AUDIT-TANDA-20.md), [NOVENA-AUDIT-TANDA-21.md](NOVENA-AUDIT-TANDA-21.md), [NOVENA-AUDIT-TANDA-25.md](NOVENA-AUDIT-TANDA-25.md), [NOVENA-AUDIT-TANDA-26.md](NOVENA-AUDIT-TANDA-26.md), [NOVENA-AUDIT-TANDA-27.md](NOVENA-AUDIT-TANDA-27.md). [Tracker](NOVENA-AUDIT-TRACKER.csv). Cotejo estructural, atribuciones y fuentes; literalidad, licencias y revisión de aplicación pendientes. No editar assets ni publicar APK hasta fase posterior.
