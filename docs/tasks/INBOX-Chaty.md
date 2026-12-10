@@ -11,7 +11,11 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 9-dic: auditoría de novenas — tanda 06
+## Mensaje actual · 9-dic: auditoría de novenas — tanda 07
+
+Tandas 01–07 examinadas (70/264); [informe 07](NOVENA-AUDIT-TANDA-07.md), [tracker](NOVENA-AUDIT-TRACKER.csv). 047 y 054 omiten párrafo común EN, 051 tres ciclos PN/AM/Gloria respecto de Raccolta 1910 (versión abreviada ya en compendio), 044 atribución adaptación Juan Pablo II, 046 oración moderna Nicholas Hutchinson FSC, 050 particulares Pray More Novenas, 052 fuente Oratorio de San José. Siguiente tanda 08. Mantener investigación documental, no modificar cuerpos ni publicar APK hasta implementación solicitada por Jose.
+
+## Mensaje anterior · 9-dic: auditoría de novenas — tanda 06
 
 Tandas 01–06 examinadas (60/264); [informe 06](NOVENA-AUDIT-TANDA-06.md), [tracker](NOVENA-AUDIT-TRACKER.csv). 032 omite súplica concepción ES/EN/PT; 033 D4=D5 en los tres idiomas, recuperada D4 de The Catholic Crusade; 037 orden ES y omisiones comunes PT; 039 respuestas de letanía; 040 atribución Pío XII y 039 Mercier; 034/036/041 variantes. Siguiente tanda 07. Mantener investigación documental, no modificar cuerpos ni publicar APK hasta implementación solicitada por Jose.
 
