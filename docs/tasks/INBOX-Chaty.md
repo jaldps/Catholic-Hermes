@@ -11,7 +11,11 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 9-dic: auditoría de novenas — tanda 04
+## Mensaje actual · 9-dic: auditoría de novenas — tanda 05
+
+Tandas 01–05 examinadas (50/264); [informe 05](NOVENA-AUDIT-TANDA-05.md), [tracker](NOVENA-AUDIT-TRACKER.csv). 025 pierde dos párrafos comunes en ES/EN/PT; 026 omite primera invocación ES/PT. 024 atribución Celeiro (1998), 027 obispo Ricken, 029 folleto oficial Knock 2025; 028/030 variantes extensas institucionales sin demostrar pérdida de importación en forma breve. Siguiente tanda 06. Mantener investigación documental y no modificar cuerpos ni publicar APK hasta fase de implementación solicitada por Jose.
+
+## Mensaje anterior · 9-dic: auditoría de novenas — tanda 04
 
 Tandas 01–04 examinadas (40/264); [informe 04](NOVENA-AUDIT-TANDA-04.md), [tracker](NOVENA-AUDIT-TRACKER.csv). 015 PT pierde nueve meditaciones; 017 recuperada edición histórica de Hammer OFM (1909), extracto breve ya en compendio fuente, decidir edición íntegra y/o variante. Orden y erratas 011/016; atribución 012 y variantes de Dolores/Mártires Canadienses. Siguiente tanda 05. Mantener investigación documental y no modificar cuerpos ni publicar APK hasta fase de implementación solicitada por Jose.
 
