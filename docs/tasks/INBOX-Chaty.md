@@ -11,7 +11,11 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 9-dic: auditoría de novenas — tanda 08
+## Mensaje actual · 9-dic: auditoría de novenas — tanda 09
+
+Jose pide continuar todas las tandas sin solicitar confirmación en cada ronda. Tandas 01–09 examinadas (90/264); [informe 09](NOVENA-AUDIT-TANDA-09.md) y [tracker](NOVENA-AUDIT-TRACKER.csv). Hallazgos: 072 estructura ES reparada, literalidad/variantes pendientes; 077 párrafo común ES omitido y edición extensa con lecturas; 076 fórmula anterior a canonización; 068 identidad histórica. Continuar por las tandas pendientes. No editar assets ni publicar APK hasta fase posterior.
+
+## Mensaje anterior · 9-dic: auditoría de novenas — tanda 08
 
 Tandas 01–08 examinadas (80/264); [informe 08](NOVENA-AUDIT-TANDA-08.md), [tracker](NOVENA-AUDIT-TRACKER.csv). 062 omisión común ES/EN/PT, 061 edición extensa con nueve meditaciones e imprimatur de 2016, 059/066 Hammer 1909 (066 preparatoria abreviada), 063 cierre triple en variante, 064 fuente Annaya, 065 colecta episcopaliana coincidente. Siguiente tanda 09. Mantener investigación documental, no modificar cuerpos ni publicar APK hasta implementación solicitada por Jose.
 
