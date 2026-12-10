@@ -1,0 +1,3 @@
+# Candidatos alternativos R2 — no integrar automáticamente
+
+Estos JSON están en documentación, fuera de app/src/main/assets y no forman parte del catálogo Android. No son restauraciones de las ediciones asignadas en R2 ni han recibido aprobación independiente. 096-short: traducción ES de la forma breve local EN/PT, no de los nueve particulares salesianos. 132-cartaya-pt: traducción propia del impreso histórico de Francisco de Paula Cartaya y Barco, familia diferente de Afonso Cláudio. Preservados para revisión del coordinador. Consultar los informes R2 y fuentes A/B para procedencia, SHA-256, comprobaciones y límites. No cambiar índice, hashes de producción ni versión sin adopción expresa y revisión.

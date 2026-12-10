@@ -1,0 +1,44 @@
+# Catholic1 — Novenas: fidelidad y excelencia integral
+
+**Mandato:** Jose, 10-12-2026. Proyecto formal de restauración y verificación editorial, no mera auditoría. Base publicada: Catholic1 2.6.11 (92), tag v2.6.11, commit 84d974f24836da8df0ee7924b3579f043bfcc94c. Base de coordinación actual: origin/CatholicGPT @ 8f116b712867bb95a05a71bad284e2ebfcb2d1f2. Primera entrega: ext/novena-restoration-r2, según INBOX-Chaty.md. Coordinador integra después de crítica independiente de Gemini; no publicar R2 por cuenta propia.
+
+## Objetivo y alcance
+
+Resolver individualmente las 264 entradas del inventario histórico (3224 jornadas, 9672 campos prayer potenciales), incluidas las dos suspensiones y las dos entradas solo ES. La cobertura estructural de 27 tandas ya está completa. No confundir cobertura de auditoría, restauración, cotejo y verificación final. La meta es que cada edición activa sea auténtica, íntegra conforme a su testigo, doctrinalmente prudente, correctamente traducida y funcional; no una certificación oficial de la Iglesia ni garantía de infalibilidad. Las variantes auténticas y las repeticiones rituales son válidas. No inventar textos ni unificar ediciones por conveniencia.
+
+## Criterio vinculante
+
+Aplicar EDITORIAL-RULES-1.8.md §2 (regla del dueño 10-12-2026): cuerpo histórico íntegro, ortografía modernizada, traducciones fieles; fuente al final de D1 y aclaraciones pastorales separadas en editorialNote/editorialSourceUrl. No modificar prayer/meditation por razones de estilo pastoral. Distinguir original, testigo, compilación, variante, traducción y derechos; no declarar permisos inspeccionados ni aprobación eclesiástica que no consten. Cotejo automatizado de textos comunes y manual donde la discrepancia sea material, sin exigir edición filológica exhaustiva o contacto como puerta universal de publicación. Respetar derechos de los textos y traducciones: si la fuente de una restauración protegida no está disponible para reproducción, mantener el bloqueo concreto o usar un testigo legítimo con autorización suficiente. No inventar huecos de una edición moderna. Preservar IDs, dayNumber, progreso, otras lenguas válidas y el orden ritual.
+
+## Fases y entregables
+
+| Fase | Alcance | Cierre verificable |
+| --- | --- | --- |
+| 1 — Restauraciones prioritarias | 096 ES, 122 EN/ES/PT, 127 EN/ES, 132 PT, 210 PT (R2), después 215 Atocha cuando se disponga de testigo íntegro | Expediente por ID, candidato fiel, notas separadas, pruebas y revisión; cada bloqueo explícito, no aprobado por silencio |
+| 2 — Fuentes y omisiones | Resto de 264 según NOVENA-AUDIT-TRACKER.csv y NOVENA-EDITORIAL-TRACKER.csv, incluyendo 072/277/278 y omisiones comunes | Edición y matriz de bloques por idioma, restauraciones y variantes documentadas |
+| 3 — Calidad lingüística | Ortografía, fidelidad semántica, terminología católica y citas, ES/EN/PT | Traducciones contrastadas, lenguas deliberadamente no disponibles documentadas o resueltas; no convertir variantes legítimas en errores |
+| 4 — Doctrina y pastoral | Atribuciones, promesas, indulgencias, contexto histórico y suspensiones 143/232 | Notas externas, revisión competente de ambigüedades materiales, sustitución legítima o resolución documentada de las suspendidas |
+| 5 — Función y protección | Lector, orden, audio, repeticiones, contadores, calendario, progreso; manifiestos y comprobaciones de regresión | Pruebas dirigidas, invariantes de catálogo, controles de cambios sobre cuerpos aprobados, comprobaciones de lector y hardware cuando procedan |
+| 6 — Cierre y publicación | Revisión independiente, integración, APK final y expediente de cierre | 264 decisiones documentadas, todos los defectos conocidos resueltos o excepciones explícitamente justificadas, APK firmada y publicada verificada, informe al coordinador |
+
+## Procedimiento por lote
+
+1. Inventario y expediente por ID/idioma: fuente exacta y fecha, edición/autor/titular si se conoce, bloque faltante y evidencia, correspondencia de días y oraciones comunes, variantes y límites. Fuente de auditoría no equivale a fuente final.
+2. Recuperar el texto de una fuente utilizable, sin reconstrucción de memoria. Conservar la edición cuando pueda restaurarse; si se cambia, explicitar la variante. Las aclaraciones y el enlace se mantienen fuera de la voz de oración.
+3. Preparar cambios mínimos en una rama de trabajo y registrar procedencia final y hashes solo de los cuerpos corregidos. Mantener el registro histórico y el estado individual por idioma; distinguir examinado, cotejo parcial, restaurado, revisado y verificado.
+4. Validación estática de días, IDs, idioma no afectado, secuencia, integridad y notas; pruebas dirigidas con lock de Gradle. Evitar suite completa. Capturas del lector cuando proceda.
+5. Crítico independiente en modo lectura; registrar hallazgos y corregir antes de entregar. Coordinador integra según buzón. Publicar versiones incrementales solo con autorización y verificación del workflow, firma, tag y asset; la numeración se fija al publicar, no se reserva 2.7.0 de antemano.
+
+## R2 — primera entrega operativa
+
+El buzón oficial del 10-12 ordena 096 ES (familia salesiana), 122 EN/ES/PT (Basílica del Santo Niño de Cebú), 127 EN/ES (Deeter; titular identificado; PT sin cambio), 132 PT (Afonso Cláudio) y 210 PT (Christo Nihil Praeponere 2021). Mantener 215 fuera de R2, no del proyecto: la jaculatoria y oraciones propias requieren testigo fiable. Conservar las dudas de la rúbrica de 096, truncamiento y títulos de 122, prefacio y letanía de 127. No declarar que una reproducción incompleta o una corrección parcial es definitiva. Los agentes trabajan en staging; integrador mantiene un commit por novena. Informe NOVENA-RESTORATION-R2-REPORT.md; Gemini recibe el candidato y coordina la integración. No se modifica tools/hermes-preview.gradle en R2.
+
+## Estado inicial y condición de salida
+
+Base: 264 fichas examinadas; 236 sin cambios en lotes previos, 21 con corrección parcial, 5 restauradas con notas, 2 suspendidas. Estado leído de NOVENA-EDITORIAL-TRACKER.csv, no certificado actualizado por idioma. La auditoría previa y los informes de 2.6.10/2.6.11 son evidencia reutilizable. La matriz del proyecto se actualiza por ID a medida que se demuestra una resolución; no promover 264 filas por un único test. Mantener en pendientes las limitaciones materiales incluso si el coordinador publica otros lotes.
+
+El proyecto no termina en un informe: termina al estar implementado, revisado y publicado el catálogo de referencia. Después, mantenimiento puntual, nuevos contenidos sometidos al mismo criterio y controles de regresión. Una verificación editorial interna no equivale a aprobación eclesiástica; el catálogo debe declarar excepciones y procedencia con precisión.
+
+## Primera ejecución
+
+Véase [informe R2](NOVENA-RESTORATION-R2-REPORT.md): expedientes de cinco entradas, nuevas fuentes para 215 y dos alternativas separadas. Fase 1 abierta: ningún activo restaurado integrado en esta primera entrega.
