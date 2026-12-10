@@ -625,6 +625,7 @@ fun AppSupportingPaneLayout(
     endActions: (@Composable ColumnScope.() -> Unit)? = null,
     supportingFooter: (@Composable RowScope.() -> Unit)? = null,
     mainFooter: (@Composable RowScope.() -> Unit)? = null,
+    minimumMainWidth: Dp = 220.dp,
     main: @Composable () -> Unit
 ) {
     val landscape = appIsLandscapePhone()
@@ -664,7 +665,8 @@ fun AppSupportingPaneLayout(
         val split = landscape && showSupportingPane
         val width = constraints.maxWidth
         val height = constraints.maxHeight
-        val panelWidth = if (split) supportingWidth.resolve(width.toDp()).roundToPx().coerceAtMost(width - 220.dp.roundToPx()) else 0
+        val panelWidth = if (split) supportingWidth.resolve(width.toDp()).roundToPx()
+            .coerceAtMost((width - minimumMainWidth.roundToPx()).coerceAtLeast(0)) else 0
         val measurePanelWidth = if (split) panelWidth else supportingWidth.resolve(width.toDp()).roundToPx().coerceAtMost(width)
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val actionsTop = if (landscape) (safe.top + 4.dp).roundToPx() else 0

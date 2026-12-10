@@ -102,6 +102,14 @@ class RosaryInteractionTest(private val identity: DesignLanguage) {
         // Switching devotions preserves the Rosary's position independently.
         compose.runOnIdle { entry.intValue = 0 }
         compose.onNodeWithTag("current_prayer_title").assertTextEquals("Apostles' Creed")
+        compose.onNodeWithTag("rosary_restart_button").assertIsEnabled().performClick()
+        compose.onNodeWithTag("current_prayer_title").assertTextEquals("Sign of the Cross")
+        compose.onNodeWithTag("rosary_restart_button").assertIsNotEnabled()
+        compose.runOnIdle { entry.intValue = 1 }
+        compose.onNodeWithTag("current_prayer_title").assertTextEquals("Opening prayer")
+        compose.onNodeWithTag("rosary_restart_button").assertIsEnabled().performClick()
+        compose.onNodeWithTag("current_prayer_title").assertTextEquals("Sign of the Cross")
+        compose.onNodeWithTag("rosary_restart_button").assertIsNotEnabled()
     }
 
     @Test
@@ -121,9 +129,7 @@ class RosaryInteractionTest(private val identity: DesignLanguage) {
         compose.onNodeWithTag("next_bead_button").assertIsDisplayed().assertIsEnabled()
         // Labeled transport controls stay visible with their spoken labels and
         // retain a >=48dp target even with 200% reading text.
-        for (label in listOf("Anterior", "Siguiente")) {
-            compose.onNodeWithTag(if (label == "Anterior") "prev_bead_button" else "next_bead_button")
-                .assertIsDisplayed()
+        for (label in listOf("Anterior", "Siguiente", "Escuchar", "Opciones de oración")) {
             compose.onNodeWithContentDescription(label)
                 .assertIsDisplayed()
                 .assertWidthIsAtLeast(48.dp)
@@ -132,6 +138,7 @@ class RosaryInteractionTest(private val identity: DesignLanguage) {
         // The current prayer's title is never clipped away at large type.
         compose.onNodeWithTag("current_prayer_title").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("next_bead_button").performClick()
+        compose.onNodeWithTag("rosary_restart_button").assertIsDisplayed().assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
         compose.onNodeWithTag("prev_bead_button").assertIsDisplayed().assertIsEnabled().performClick()
         compose.onNodeWithTag("prev_bead_button").assertIsNotEnabled()
     }

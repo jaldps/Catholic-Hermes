@@ -43,7 +43,13 @@ private val Context.preferencesDataStore: DataStore<Preferences> by preferencesD
     name = "sancta_fides_preferences"
 )
 
-internal enum class RosaryLargeBeadFeedback { LONG, COUNTED }
+internal enum class RosaryLargeBeadFeedback { LONG, COUNTED;
+    companion object {
+        val Default = COUNTED
+        fun fromStored(value: String?): RosaryLargeBeadFeedback =
+            entries.firstOrNull { it.name == value } ?: Default
+    }
+}
 
 /**
  * Every user-facing preference, persisted with DataStore so it survives process
@@ -185,11 +191,7 @@ class UserPreferencesStore(
     }
 
     internal val rosaryLargeBeadFeedback: Flow<RosaryLargeBeadFeedback> = snapshots.map { snapshot ->
-        if (snapshot.data[Keys.ROSARY_LARGE_BEAD_FEEDBACK] == RosaryLargeBeadFeedback.COUNTED.name) {
-            RosaryLargeBeadFeedback.COUNTED
-        } else {
-            RosaryLargeBeadFeedback.LONG
-        }
+        RosaryLargeBeadFeedback.fromStored(snapshot.data[Keys.ROSARY_LARGE_BEAD_FEEDBACK])
     }
 
     internal suspend fun setRosaryLargeBeadFeedback(mode: RosaryLargeBeadFeedback) {

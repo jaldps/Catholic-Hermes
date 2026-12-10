@@ -113,6 +113,14 @@ class HomePrayerMomentNavigationTest {
         compose.waitForIdle()
     }
 
+    @Test fun nearbyParishesInChurchTodayOpensTheExistingFinder() {
+        start(13)
+        tapHomeRow("home_nearby_parishes")
+        compose.onNodeWithTag("parish_finder_screen").assertIsDisplayed()
+        back()
+        compose.onNodeWithTag("home_screen").assertExists()
+    }
+
     @Test fun angelusRowOpensTheSeasonalPrayerReaderEveryTime() {
         start(13)
         val today = LocalDate.now()

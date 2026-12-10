@@ -5,6 +5,7 @@ import androidx.activity.compose.setContent
 import androidx.compose.ui.test.*
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.unit.dp
 import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.models.AppLanguage
@@ -75,6 +76,26 @@ class RosaryInsetsMainAppTest {
             cut ?: "none", panel.width / density, bead.left / density, text.left / density, text.width / density,
             next.left / density, next.right / density, next.width / density, next.height / density, next.center.y / density
         )
+    }
+
+    @Test fun narrowLandscapeWithCutoutKeepsAllFiveTransportTargetsAccessible() {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val resource = LandscapeRealAppFixture(context, AppLanguage.ES).also { fixture = it }
+        landscapeViewport(compose, compose.activity, 600, 360)
+        RosarySessionStore.save(context, RosarySession.opening(0).copy(rosaryStep = 1), RosaryMysteryType.JOYFUL)
+        compose.runOnUiThread {
+            compose.activity.setContent { resource.Content(AppDestination.ROSARY, DesignLanguage.CATHOLIC1, dark = false) }
+        }
+        compose.waitForIdle()
+        compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, 360, cutout = "left", navbar = "right") }
+        compose.waitForIdle()
+        val labels = listOf("Volver al inicio", "Anterior", "Escuchar", "Siguiente", "Opciones de oración")
+        labels.forEach { label ->
+            compose.onNodeWithContentDescription(label).assertIsDisplayed()
+                .assertWidthIsAtLeast(48.dp).assertHeightIsAtLeast(48.dp)
+        }
+        val bounds = labels.map { compose.onNodeWithContentDescription(it).getUnclippedBoundsInRoot() }
+        assertTrue(bounds.zipWithNext().all { (left, right) -> left.right <= right.left })
     }
 
     @Test fun noDoubleLateralInsetInTheRealFrame() {

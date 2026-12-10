@@ -108,6 +108,15 @@ class ChapletFlowTest {
         walk("siete-dolores-corona")
     }
 
+    @Test fun restartingAnotherChapletKeepsTheSelectedDevotion() {
+        launch(); openCatalog(); pick("siete-dolores-corona")
+        compose.onNodeWithTag("next_chaplet_step_button").performClick()
+        compose.onNodeWithTag("rosary_restart_button").assertIsEnabled().performClick()
+        val total = ChapletPlan(chapletFileCatalog.get("siete-dolores-corona")!!).stepCount
+        compose.onNodeWithTag("chaplet_step_counter", useUnmergedTree = true).assertTextEquals("Step 1 of $total")
+        compose.onNodeWithTag("rosary_restart_button").assertIsNotEnabled()
+    }
+
     @Test fun saintAnnesChapletHasNoStringAndAsksForAnIntentionFirst() {
         launch(); openCatalog(); pick("santa-ana-coronilla")
         compose.onNodeWithTag("chaplet_variables_sheet").assertExists()

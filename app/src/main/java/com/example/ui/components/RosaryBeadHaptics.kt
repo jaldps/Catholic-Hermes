@@ -15,15 +15,22 @@ import com.example.data.prefs.RosaryLargeBeadFeedback
 internal object RosaryBeadHaptics {
     private const val LONG_MS = 145L
     private const val GAP_MS = 180L
+    private const val SHORT_MS = 24L
+
+    /** A second prayer on a shared bead still acknowledges the advance, without
+     * replaying a large bead's entire numbered pattern. */
+    internal fun feedbackFor(previousStep: Int, previousBead: Int, step: Int, bead: Int, kind: BeadKind?): Boolean? {
+        if (previousStep == step && previousBead == bead) return null
+        return kind == BeadKind.LARGE && previousBead != bead
+    }
 
     fun play(view: View, isLargeBead: Boolean, groupNumber: Int, mode: RosaryLargeBeadFeedback) {
         if (!view.isHapticFeedbackEnabled) return
-        if (!isLargeBead) {
-            view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)
-            return
-        }
         val context = view.context
         if (Settings.System.getInt(context.contentResolver, Settings.System.HAPTIC_FEEDBACK_ENABLED, 1) == 0) return
+        // Some devices do not implement the keyboard-tap effect. Fall back to
+        // a short touch vibration rather than losing feedback on those beads.
+        if (!isLargeBead && view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP)) return
 
         @Suppress("DEPRECATION")
         val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -33,7 +40,7 @@ internal object RosaryBeadHaptics {
         }
         if (vibrator == null || !vibrator.hasVibrator()) return
 
-        val timings = pattern(mode, groupNumber)
+        val timings = if (isLargeBead) pattern(mode, groupNumber) else longArrayOf(0L, SHORT_MS)
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             vibrator.vibrate(
                 VibrationEffect.createWaveform(timings, -1),

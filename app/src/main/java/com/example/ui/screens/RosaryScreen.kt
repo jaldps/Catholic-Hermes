@@ -42,6 +42,7 @@ import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.KeyboardArrowDown
 import androidx.compose.material.icons.rounded.Pause
 import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material3.Icon
@@ -1047,7 +1048,7 @@ fun RosaryScreen(
     val view = LocalView.current
     val context = LocalContext.current
     val preferences = LocalPreferencesStore.current ?: remember(context) { UserPreferencesStore(context.applicationContext) }
-    val largeFeedback by preferences.rosaryLargeBeadFeedback.collectAsState(initial = RosaryLargeBeadFeedback.LONG)
+    val largeFeedback by preferences.rosaryLargeBeadFeedback.collectAsState(initial = RosaryLargeBeadFeedback.Default)
     val scope = rememberCoroutineScope()
     val activity = remember(context) {
         generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }
@@ -1155,20 +1156,26 @@ fun RosaryScreen(
 
     var lastFeedbackDevotion by rememberSaveable { mutableStateOf<String?>(null) }
     var lastFeedbackBead by rememberSaveable { mutableIntStateOf(-1) }
+    var lastFeedbackStep by rememberSaveable { mutableIntStateOf(-1) }
     val choosingChaplet = sheet == RosarySheet.CHAPLETS || sheet == RosarySheet.VARIABLES
-    LaunchedEffect(devotionKey, step.bead, choosingChaplet) {
-        if (choosingChaplet) return@LaunchedEffect
-        // Mark the first bead on entry. Resuming mid-prayer or rotating does not replay feedback.
-        val shouldVibrate = if (lastFeedbackDevotion == devotionKey) lastFeedbackBead != step.bead else index == 0
-        lastFeedbackDevotion = devotionKey
-        lastFeedbackBead = step.bead
-        if (!shouldVibrate) return@LaunchedEffect
-        val bead = guide.beads.getOrNull(step.bead) ?: return@LaunchedEffect
-        val large = bead.kind == BeadKind.LARGE
+    fun playBeadFeedback(large: Boolean, beadIndex: Int = step.bead) {
         val group = if (large && spec.isOther) {
-            guide.beads.take(step.bead + 1).count { it.kind == BeadKind.LARGE && !it.dimmed }
+            guide.beads.take(beadIndex + 1).count { it.kind == BeadKind.LARGE && !it.dimmed }
         } else step.section
         RosaryBeadHaptics.play(view, large, group, largeFeedback)
+    }
+    LaunchedEffect(devotionKey, index, step.bead, choosingChaplet) {
+        if (choosingChaplet) return@LaunchedEffect
+        // Several prayers share the opening cross, a large bead or the final medal.
+        // Acknowledge every step, but count the mystery only on entering a large bead.
+        val kind = guide.beads.getOrNull(step.bead)?.kind
+        val feedback = if (lastFeedbackDevotion == devotionKey) {
+            RosaryBeadHaptics.feedbackFor(lastFeedbackStep, lastFeedbackBead, index, step.bead, kind)
+        } else if (index == 0) kind == BeadKind.LARGE else null
+        lastFeedbackDevotion = devotionKey
+        lastFeedbackBead = step.bead
+        lastFeedbackStep = index
+        if (feedback != null) playBeadFeedback(feedback)
     }
 
     fun narrate(s: GuideStep) {
@@ -1248,13 +1255,17 @@ fun RosaryScreen(
 
     val prayerKey = "$devotionKey/$index"
     val contentScroll = rememberScrollState()
+    fun restart() {
+        if (narration.isSpeaking) narration.dispatch(NarrationEvent.ScreenLeft)
+        go(0)
+    }
     val readingAnchor = rememberSaveable(prayerKey, key = "rosary_text_anchor", saver = RosaryTextAnchor.Saver) { RosaryTextAnchor() }
     var prayerStartPx by remember { mutableStateOf(0) }
     var previousContent by remember { mutableStateOf<String?>(null) }
     val landscape = appWindowClass() == AppWindowClass.LandscapePhone
     val compactBarPx = with(LocalDensity.current) { (statusBarHeight() + 52.dp + 8.dp).roundToPx() }
     LaunchedEffect(prayerKey) {
-        if (landscape || previousContent != devotionKey) {
+        if (index == 0 || landscape || previousContent != devotionKey) {
             contentScroll.scrollTo(0)
         } else if (prayerStartPx > 0 && contentScroll.value > (prayerStartPx - compactBarPx).coerceAtLeast(0)) {
             // Stay in the reader if the previous prayer needed the scarce vertical space.
@@ -1313,7 +1324,11 @@ fun RosaryScreen(
     val reelAndCount: @Composable () -> Unit = {
         if (guide.beads.isNotEmpty()) BeadReel(
             beads = guide.beads.map { it.kind }, activeBead = step.bead,
-            onSelectBead = { bead -> guide.stepForBead(bead, index)?.let { go(it) } },
+            onSelectBead = { bead ->
+                val target = guide.stepForBead(bead, index)
+                if (target != null) go(target)
+                else if (bead == step.bead) playBeadFeedback(guide.beads[bead].kind == BeadKind.LARGE)
+            },
             subStepCount = stepsOnBead.size, subStepIndex = stepsOnBead.indexOf(index).coerceAtLeast(0),
             style = beadStyle, flat = true, height = 48.dp, gestureHaptics = false,
             modifier = Modifier.testTag(spec.reelTag).semantics {
@@ -1345,6 +1360,7 @@ fun RosaryScreen(
             CatholicRosaryTransport(
                 lang, spec, narration.isSpeaking, index > 0, index < guide.steps.lastIndex,
                 onPrevious = { go(index - 1) }, onNext = { go(index + 1) },
+                onRestart = { restart() },
                 onAudio = { view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP); toggleNarration() },
                 onOptions = { sheet = RosarySheet.OPTIONS }
             )
@@ -1356,6 +1372,8 @@ fun RosaryScreen(
         modifier = modifier.testTag("rosary_screen"),
         supportingSide = AppPaneSide.Start,
         supportingWidth = AppPaneWidth(0.32f, 256.dp, 340.dp),
+        // Five 48dp touch targets, four gaps and the horizontal padding.
+        minimumMainWidth = 272.dp,
         supporting = {
             if (landscape) LandscapeRosaryContext(
                 lang, title, subtitle, spec,
@@ -1429,7 +1447,11 @@ fun RosaryScreen(
             onToggleInstructions = { dispatch(RosaryEvent.ToggleInstructions) },
             onReading = { sheet = RosarySheet.READING },
             onOpenCatalogue = { sheet = RosarySheet.CHAPLETS },
-            onGo = { target -> go(target); sheet = null },
+            onGo = { target ->
+                if (target == index) playBeadFeedback(guide.beads.getOrNull(step.bead)?.kind == BeadKind.LARGE)
+                else go(target)
+                sheet = null
+            },
             onDismiss = { sheet = null }
         )
         RosarySheet.MYSTERY -> {
@@ -2011,17 +2033,20 @@ private fun MysteryReflection(reflection: RosaryMysteryReflection, lang: AppLang
 
 // --------------------------------------------------------------- transport
 
-/** The only primary action is Next; the same three slots align their labels. */
+/** Restart and options flank the three transport actions. Next remains primary. */
 @Composable
 private fun CatholicRosaryTransport(
     lang: AppLanguage, spec: DevotionSpec, playing: Boolean, canPrevious: Boolean, canNext: Boolean,
-    onPrevious: () -> Unit, onNext: () -> Unit, onAudio: () -> Unit, onOptions: () -> Unit
+    onPrevious: () -> Unit, onNext: () -> Unit, onAudio: () -> Unit, onOptions: () -> Unit,
+    onRestart: () -> Unit
 ) {
     val palette = LocalAppDesign.current.palette
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 3.dp)) {
-        val showLabels = maxWidth >= 350.dp && !com.example.ui.design.appLargeText()
+        val showLabels = maxWidth >= 420.dp && !com.example.ui.design.appLargeText()
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp),
             verticalAlignment = Alignment.CenterVertically) {
+            CatholicTransportKey(Icons.Rounded.RestartAlt, lang.pick("Volver al inicio", "Restart", "Voltar ao início"),
+                "rosary_restart_button", canPrevious, false, false, onRestart, Modifier.size(48.dp))
             CatholicTransportKey(Icons.Rounded.SkipPrevious, lang.pick("Anterior", "Back", "Anterior"),
                 spec.prevTag, canPrevious, false, showLabels, onPrevious, Modifier.weight(1f))
             CatholicTransportKey(if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,

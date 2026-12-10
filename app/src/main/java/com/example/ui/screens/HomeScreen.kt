@@ -454,6 +454,12 @@ fun HomeScreen(
                     leadingIcon = AppIcons.pair(AppIconSlot.MASS).first,
                     onClick = onNavigateToMissal
                 )
+                AppListRow(
+                    title = strings("Parroquias cerca de ti", "Parishes near you", "Paróquias perto de você"),
+                    leadingIcon = AppIcons.pair(AppIconSlot.PARISH).first,
+                    onClick = onNavigateToChurches,
+                    modifier = Modifier.testTag("home_nearby_parishes")
+                )
             }
             Spacer(Modifier.height(ClusterGap))
         }
