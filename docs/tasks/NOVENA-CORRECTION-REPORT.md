@@ -32,3 +32,10 @@ Quedan asimismo contadores/calendarios especiales 226, 235, 237, otras omisiones
 ## Validación de la entrega
 
 El estado de compilación, pruebas dirigidas, crítica independiente y publicación se registra con resultados efectivamente obtenidos. No se afirma disponibilidad de APK 2.6.9 hasta comprobar su asset oficial.
+
+### Resultado del candidato 427316a9
+
+- Revisión independiente de cuerpos: favorable estática; 22 cuerpos y hashes, contadores y conservación de bloques. Revisión independiente de UI/rutas: favorable estática; suspensión y progreso sin bypass identificado. No son aprobaciones eclesiásticas ni cotejo de facsímiles completo.
+- Gradle dirigido: primera ejecución compiló y 12/13 pruebas pasaron; fallo byte-exacto por CRLF del checkout en siete cuerpos sin cambios semánticos. Normalizados localmente según .gitattributes; los 264 hashes coinciden byte por byte.
+- Repetición: assembleDebug y 13/13 tests, 0 fallos, 0 errores, BUILD SUCCESSFUL. Test de UI de aviso suspendido ES LUMEN fuente 130% pasó; captura de fixture, sin fondo del contenedor real, no certifica contraste ni variantes PT/EN/día/noche. No instalación física ni voz real probada.
+- El propietario autoriza una publicación práctica sin condicionar al cotejo exhaustivo o contactos; permanecen los defectos no resueltos enumerados arriba.
