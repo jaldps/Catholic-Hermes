@@ -54,3 +54,5 @@ Sobre R2 8013ea14 se corrigen referencias y atribución documental de 217 y se c
 ## Inicio de Fase 3 en paralelo (lote 05)
 
 No se cierra Fase 2: siguen pendientes las restauraciones, decisiones de variante, atribuciones no verificadas y cotejos por ID. En la misma ronda se comienza a resolver erratas lingüísticas contrastables, 113 EN D8 y 127 PT D2, y se documentan las 18 lecturas diarias de 103/201 en tres idiomas. Se añade regresión sobre autoría, fuentes y erratas. La cobertura activa sigue completa; no implica que todas las traducciones sean definitivamente fieles. Fase 4 podrá avanzar igualmente por casos con evidencia suficiente; se conserva el objetivo de cierre de todas las fases con revisión independiente y entrega del coordinador.
+
+Lote 06: siete novenas, 81 campos de oración corregidos (18 restituciones de Santa Elena ES/PT), 36 pruebas focalizadas aprobadas, 264 hashes íntegros y cobertura activa trilingüe conservada. Se acreditan nuevas fuentes de variantes 035/043/104 sin alterar esos cuerpos. Véase informe Fase 2, lote 06. La crítica independiente sigue pendiente; no se declara cierre de Fases 2/3 ni publicación.
