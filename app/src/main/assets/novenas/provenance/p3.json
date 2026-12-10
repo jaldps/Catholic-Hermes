@@ -533,7 +533,7 @@
     "origin": {
       "es": "Devoción antigua a un mártir romano; texto de la novena de autor y fecha desconocidos.",
       "en": "Ancient devotion to a Roman martyr; the novena text itself is of unknown author and date.",
-      "pt": "Devoção antiga a um mártir romano; texto da novena de autor e data desconhecidos."
+      "pt": "Edição histórica, tradução própria de Francisco de Paula Cartaya y Barco, Novena del glorioso mártir San Sebastián, abogado contra la peste, Sevilha, século XVIII, pp. 3–13. Forma distinta da paroquial brasileira antes existente. ES/EN conservam as formas breves anteriores. Não se atribui a licença histórica à tradução."
     },
     "history": {
       "es": "Sebastián fue un mártir de Roma, sepultado en la Vía Apia, donde se levantó la basílica de San Sebastián extramuros. San Ambrosio lo recuerda como originario de Milán. La «Pasión» posterior, de carácter legendario, lo presenta como oficial del ejército de Diocleciano que animaba a los cristianos presos; condenado a morir asaeteado, sobrevivió y fue después golpeado hasta la muerte, hacia el año 288 según esa tradición. Su figura atravesada por flechas es muy frecuente en el arte. Fue invocado contra la peste y es patrono de soldados y deportistas. Su memoria es el 20 de enero. La novena pide fortaleza en la fe y en las pruebas.",
@@ -576,12 +576,16 @@
     "pastoralNote": {
       "es": "",
       "en": "",
-      "pt": ""
+      "pt": "A linguagem histórica sobre doença e culpa não estabelece culpa pessoal por adoecer (Jo 9,1–3). A intercessão não garante cura nem substitui assistência médica; as práticas penitenciais não devem lesionar o corpo."
     },
     "sources": [
       "Calendario Romano General, 20 de enero",
       "San Ambrosio, Comentario al Salmo 118, 20,44",
-      "Martirologio Romano (2004), 20 de enero"
+      "Martirologio Romano (2004), 20 de enero",
+      "https://www.paroquiasaosebastiao.org.br/site/novena-de-sao-sebastiao/",
+      "https://familiaemcristo.com.br/novena-a-sao-sebastiao/",
+      "https://idus.us.es/items/3bb179bd-e034-44d2-a160-d1f0d9cf1206",
+      "https://idus.us.es/server/api/core/bitstreams/a46c43c1-90b0-4f76-8c02-56d385d27ed2/content"
     ]
   },
   {
