@@ -11,7 +11,11 @@ Al terminar cada entrega, actualiza el `T-0NN-REPORT.md` de tu rama (regla 12). 
 
 ---
 
-## Mensaje actual · 9-dic: auditoría integral de novenas (encargo de Jose)
+## Mensaje actual · 9-dic: auditoría de novenas — tanda 02
+
+Jose indicó que Chaty continúe por tandas de diez y **registre todo antes de implementar al final**, incluidas las atribuciones. Tandas 01 y 02 examinadas (20/264); ver [informe 02](NOVENA-AUDIT-TANDA-02.md), [informe 01](NOVENA-AUDIT-HANDOFF.md) y [tracker](NOVENA-AUDIT-TRACKER.csv). Sigue por tanda 03; no edites cuerpos ni publiques APK durante la fase de auditoría. Conserva los hallazgos, bloqueos de fuente y derechos, y las especificaciones por día para la fase de corrección.
+
+## Mensaje anterior · 9-dic: auditoría integral de novenas (encargo de Jose)
 
 Jose pidió investigar y continuar por grupos de diez tras el problema de San Expedito. Lee primero [NOVENA-AUDIT-HANDOFF.md](NOVENA-AUDIT-HANDOFF.md) y el [tracker de 264 entradas](NOVENA-AUDIT-TRACKER.csv). La tanda 01 tiene cuatro omisiones graves confirmadas (Antonio, Martín de Porres, Peregrino, Santa Ana), un error de orden confirmado (Rita) y otras variantes/erratas. No están corregidas aún. Cierra el cotejo y las decisiones de edición/derechos de la tanda 01, registra las correcciones y las pruebas dirigidas, pide revisión independiente y continúa por la tanda 02. No reescribas novenas válidas de texto repetido; no inventes ni resumas el original. Mantén IDs/progreso, fuentes y paridad de idiomas. Actualiza el tracker y REPORT por cada tanda. Coordina con los trabajos anteriores de este buzón (se conservan abajo). No hay autorización implícita para publicar nuevas APK en esta entrega de investigación.
 
