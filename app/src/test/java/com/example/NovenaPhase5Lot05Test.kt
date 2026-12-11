@@ -66,6 +66,29 @@ class NovenaPhase5Lot05Test {
         }
     }
 
+    @Test fun embeddedSpanishRubricsRejectAlreadyWrittenFormulasInsideTheirParagraph() {
+        val n = catalog.preload("novena-de-alguinaldos")
+        val lang = AppLanguage.ES
+        for (day in n.days) {
+            val p = paragraphs(day.prayer.es)
+            val blocks = novenaCountBlocks(n.id, lang, p)
+            assertEquals(3, blocks.size)
+            for (block in blocks) {
+                for (formula in listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)) {
+                    val written = commonPrayerText(formula, lang)
+                    val modified = p.toMutableList()
+                    val original = p[block.paragraph]
+                    modified[block.paragraph] = original.substringBeforeLast('\n') + "\n" +
+                        written.uppercase().replace(",", ";") + "\n" + original.substringAfterLast('\n')
+                    val raw = modified.joinToString("\n\n")
+                    assertTrue("D${day.dayNumber} ${block.paragraph} $formula",
+                        novenaCountBlocks(n.id, lang, paragraphs(raw)).isEmpty())
+                    assertEquals(raw, novenaNarrationText(n.id, lang, raw))
+                }
+            }
+        }
+    }
+
     @Test fun distinctAngelAndChristmasGroupsFailClosedWhenReordered() {
         val goodSuccess = catalog.preload("novena-a-nuestra-senora-del-buen-suceso")
         val christmas = catalog.preload("novena-de-alguinaldos")

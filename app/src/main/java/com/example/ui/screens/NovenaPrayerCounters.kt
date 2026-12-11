@@ -210,6 +210,11 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
                 abbreviated(listOf(NovenaCountBlock(hits.single(), listOf(pn) + threeHail + gl))) else emptyList()
         }
         "novena-de-alguinaldos" -> if (language == AppLanguage.ES) {
+            // The source embeds each rubric at the end of a prayer paragraph.
+            // Reject already-developed formulas even when they are in that
+            // same paragraph, rather than immediately adjacent to it.
+            fun words(value: String) = value.lowercase().split(Regex("[^\\p{L}]+")).filter(String::isNotEmpty)
+            val formulaOpenings = cycle.map { words(it).take(6) }
             val groups = aguinaldosSpanishRubrics.zip(listOf(threeGlory, repeated(9, hail), listOf(pn, am, gl)))
                 .map { (rubric, steps) ->
                     val hits = paragraphs.indices.filter { paragraphs[it].endsWith("\n$rubric") }
@@ -224,7 +229,11 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
                 groups.map { paragraphs.getOrNull(it.paragraph - 1) } == before &&
                 groups.map { paragraphs.getOrNull(it.paragraph + 1) } == after &&
                 groups.zip(aguinaldosSpanishRubrics).all { (block, rubric) ->
-                    paragraphs[block.paragraph].removeSuffix("\n$rubric").isNotBlank()
+                    val body = paragraphs[block.paragraph].removeSuffix("\n$rubric")
+                    val tokens = words(body)
+                    body.isNotBlank() && formulaOpenings.none { opening ->
+                        tokens.windowed(opening.size).any { it == opening }
+                    }
                 }) abbreviated(groups) else emptyList()
         } else {
             val a = exact(tr("", "(Say the Glory Be three times.)", "(Rezar três vezes o Glória ao Pai.)"), threeGlory)
