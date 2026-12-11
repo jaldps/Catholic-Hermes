@@ -1,0 +1,40 @@
+INFORME 015 - Novena a Nossa Senhora do Carmo (PT) - consulta 2026-12-11
+
+1. RESULTADO
+(a) Restitución de la familia vigente (Peregrinus/MBC: nueve meditaciones + cierre + letanía): BLOQUEADA. No se halló fuente sin reserva expresa ni edición antigua accesible. No se entrega candidato de restitución.
+(b) Alternativa pedida por el dueño: entregado 015-candidate.json como VARIANTE (no restitución), de otra familia, con transcripción fiel del PT. Sin activar. La variante de 1747 (Noronha) NO se usó.
+
+2. BLOQUEO DE LA FAMILIA VIGENTE (qué se comprobó)
+Testigos con reserva expresa (solo para localizar, no copiados):
+- peregrinusfidei.com.br/p/novena-nossa-senhora-do-carmo.html: pie "© 2026 Peregrinus Fidei"; sin autor/libro/año/edición. Estructura: oración inicial "Sacratíssima Senhora...", jaculatória "Mãe e Senhora dos carmelitas / Olhai para nossas almas aflitas".
+- bibliotecacatolica.com.br/blog/novenas/novena-a-nossa-senhora-do-carmo/: "Redação MBC", 06-07-2026; pie "Todos direitos reservados à Biblioteca Católica". Sin fuente, imprimatur ni edición. Estructura: oración preparatoria, 3 PN/AM/Gloria, jaculatória, 9 días (meditación + ladainha + oferecimento/Oremus), ladainha completa, coleta final.
+- scitoviasdomini.com.br/nossa-senhora-do-carmo-historia-e-devocao/: MISMA familia (D1 "Consideremos como desde o princípio da Santa Igreja, Maria Santíssima se reconheceu nossa advogada e nossa Mãe"; 9 meditaciones + ladainha + Oremus). Pie "Scito Vias Domini © 2026". Sin fuente. Testigo nuevo, también con © expreso: descartado como fuente.
+Búsqueda del origen antiguo, sin éxito:
+- archive.org FTS (be-api.us.archive.org/fts) con 6 frases de la familia ("Mãe e Senhora dos carmelitas", "Sacratíssima Senhora, Mãe de Deus... advogada e Mãe", "singular título... Santíssima Virgem e Mãe Maria", etc.): 0 resultados. advancedsearch de archive.org por título novena/carmo: 0.
+- Google Books API: cuota agotada. Alternativa que sí respondió: feed www.google.com/books/feeds/volumes (búsqueda difusa, no de frase exacta; ruido alto). Aparecen solo fichas de catálogo SIN vista previa (ids con "CAAJ"): "Novena de Nossa Senhora do Monte do Carmo... offerecida ao publico no anno de 1758" (Typ. José Ignacio da Costa, 74 p.; XknyHAAACAAJ), "Novena de Nossa Senhora do Monte do Carmo" (1914, 63 p.; 8ecRjwEACAAJ), "Novena da Beatissima Virgem Maria do Monte Carmelo... Real Irmandade de N. S. do Carmo da Cidade de Braga" (1902, 157 p.; yszsGwAACAAJ), Boaga 1988, van Balen 1979. Ninguno con texto visible: no pude comprobar si contienen la familia. Son pistas para pedir en BNP/BNDigital/Hemeroteca; no lo pude hacer (no contactar a terceros; BNDigital/Hathi/Hemeroteca no consultados con texto accesible). Hathi (Cloudflare) y Hemeroteca Digital: no probados en esta sesión por falta de resultado indexable.
+- Otros PT hallados, familias distintas: Carmelo de Aveiro (carmelitas.pt, PDF 38 p., 9 días con Escritura y meditaciones de autores carmelitas con cita de obra, sin ladainha, sin aviso © visible; las citas son de autores del s. XX: no la propongo), fatima.org.br (sin © ni fuente, oración breve por día), nordestetridentino (novena única, no 9 meditaciones), Nossa Matriz Unaí (© parroquia).
+Conclusión: el origen impreso de la familia no se pudo localizar; todos los testigos con texto completo tienen © expreso.
+
+3. VARIANTE PROPUESTA (otra familia): "Novena a Nossa Senhora do Carmo", Associação Civil Irmandade Nossa Senhora do Carmo (Uberlândia-MG)
+- URL PDF: https://irmandadedocarmo.org/wp-content/uploads/2024/07/novena-a-nossa-senhora-do-carmo.pdf (4 págs.; metadatos: Word, 06-07-2024). Página web de la novena: https://irmandadedocarmo.org/2015/07/06/novena-de-nossa-senhora-do-carmo/ (post de 2015, "Atualizado e corrigido em 2023"); la página enlaza el PDF y no reproduce el texto.
+- Derechos: el PDF no trae ©, "direitos reservados" ni licencia (solo cabecera con nombre, dirección y correo de contacto de la asociación); el pie del sitio dice "2026 Irmandade Nossa Senhora do Carmo" sin ©. Consultado 2026-12-11. No afirmo dominio público.
+- Entidad: asociación civil laica de apoyo a la misa tridentina (padre José do Prado Leles); sin vínculo declarado con la Orden carmelita; el sitio nombra a un prelado local sin diócesis. Reputación: aceptable pero no institucional carmelita; pesar.
+- Autor/edición/imprimatur: NO declarados. Es una familia tradicional (la misma que la oración "Virgen del Carmen... nubecilla" del cuerpo ES, que EWTN atribuye al texto español): cotejo ES del cuerpo vigente (D1 "figurada en aquella nubecilla... copiosas lluvias") con PT D1 ("em figura... nuvenzinha... chuva de graças"), correspondencia temática, no literal.
+- Contenido: Oración preparatoria (solo para el primer día), Oración para todos los días (con Salve Rainha), una oración propia por cada día 1-9 (Elías y la nubecilla; Hijos de los Profetas; visita de María al Carmelo; Pentecostés y primer templo; Honorio III; escapulario; alianza de paz; Simón Stock; promesa sabatina), 3 Ave Marías, cierre "Seja por todos bendita..." y "Nossa Senhora do Carmo, rogai por nós". NO tiene meditaciones tipo MBC ni ladainha: por tanto no restituye lo omitido, solo da texto propio de cada día.
+- Transcripción: pdftotext -raw del PDF; solo se unieron saltos de línea y los guiones de fin de línea de "escutai-me" y "Dignai-vos". Rúbricas conservadas: "(declara-se o favor desejado)", "Ave Maria... (3x)". Encabezados "ORAÇÃO DO <DÍA>" añadidos como rótulo editorial (en la fuente: "Primeiro dia", etc.).
+- Dudas de fidelidad en la fuente, NO corregidas: D9 "Pontífice João XXIII" (la tradición del privilegio sabatino cita a Juan XXII; posible errata del PDF); D9 "larguezas materiais" (¿"maternais"?); D5 "Papa Honório III" con sintaxis dudosa; D4 "prega-los" (grafía tal cual). Revisar con persona de confianza antes de activar. El texto de la preparatoria dice "Deus eterno, Pai, Filho e Espírito Santo".
+- Traducción: ninguna; PT original. Ningún otro idioma modificado.
+
+4. DIFF POR DÍA FRENTE AL VIGENTE (solo PT; es/en intactos)
+- Todos los días 1-9: meditation.pt y prayer.pt reemplazados por la variante (el vigente era el mismo bloque Peregrinus en los 9 días; se retira entero, no se mezcla con la variante). Día 1 añade la oración preparatoria; días 2-9 llevan Oración para todos los días + oración propia del día.
+- editorialNote.pt (9 días): reemplazada por nota que declara variante, fuente y límites. editorialSourceUrls.pt -> URL del PDF. editorialSourceUrl (raíz) sin cambio (apunta a EWTN ES).
+- Se pierde del vigente PT (si se activara la variante): oración "Sacratíssima Senhora", jaculatória, Oremus latino/PT. Si se prefiere conservar, es decisión de producto: son familias distintas y no se mezclaron.
+- Formato: 2 espacios, LF, UTF-8, final con salto de línea (el vigente es minificado; solo cambia el formato).
+
+5. NO COMPROBADO
+Origen antiguo de ninguna de las dos familias; contenido de las fichas 1758/1902/1914 (sin vista previa); Hathi, BNDigital, Hemeroteca Digital; revisión eclesiástica. No hay verificación en dispositivo.
+
+6. PASO SIGUIENTE POSIBLE (decisión del dueño, no ejecutado)
+Consultar en BNP/BNDigital las ediciones 1758/1902/1914 por si traen la familia MBC y ladainha, o pedir permiso a Biblioteca Católica / Peregrinus Fidei.
+
+SHA-256 de 015-candidate.json: 2587b6ebfe4c2f35a054287e25d7e09199b3d5811577897f97fa4c079f97bb52

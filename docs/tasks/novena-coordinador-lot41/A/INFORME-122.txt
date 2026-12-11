@@ -1,0 +1,43 @@
+INFORME 122 (lote 41) - consulta 2026-12-11
+Insumo: in/122.json (R2, base 20d86f54). Salida: out/122/122-candidate.json. Nada modificado en el repositorio.
+
+0. AVISO SOBRE LA IDENTIDAD DE LA NOVENA
+La 122 no es una novena del Santo Nino. El cuerpo vigente y la pagina de la Basilica (santoninodecebubasilica.org/pray/9-days-novena-to-st-pedro-calungsod/) son la novena de NUEVE DIAS A SAN PEDRO CALUNGSOD, que la Basilica Minore del Santo Nino de Cebu publica en su sitio. El encargo habla de "Santo Nino"; se interpreto como la edicion de la Basilica. Conviene revisar el titulo/slug de la 122 si dice Santo Nino.
+
+1. TESTIGOS Y DERECHOS
+A) Sitio de la Basilica (pagina de la novena). Pie: "(c) 2026 Basilica Minore del Sto. Nino de Cebu. All Rights Reserved." Reserva EXPRESA -> NO usado como fuente. Solo para localizar. (Verificado en el HTML; no hay enlace a PDF en la pagina.)
+B) Folleto PDF de 2 paginas del Saint Michael Center for the Blessed Virgin Mary (Honolulu), "Saint Pedro Calungsod, April 2nd":
+   https://saintmichaelusa.org/wp-content/uploads/2021/04/0402-Saint-Pedro-Calungsod-2p-LETTER-20251229.pdf
+   Creado 2025-12-29 (InDesign). Texto y render revisados (paginas 1 y 2). El PDF NO muestra aviso de derechos (ni (c), ni "all rights reserved"). Contiene: Oracion a San Pedro Calungsod con "young migrant" y su continuacion, Oracion de la novena (Opening Prayer), Closing Prayer, y las 9 peticiones diarias con su texto. No atribuye autoria ni cita a la Basilica. El pie de la pagina web hermana (saintmichaelusa.org/0402pedrocalungsod/) dice "(c) 2025. Saint Michael Center for the Blessed Virgin Mary": reserva de la web, no del PDF. Segun la regla del dueno solo cuenta la reserva expresa sobre la propia fuente: el PDF se usa, citado como "sin aviso de derechos visible en el PDF (consulta 2026-12-11)". No afirmo dominio publico. RIESGO A DECIDIR POR EL DUENO: el texto del folleto coincide con el de la Basilica (con (c) expreso) y el folleto no declara permiso; el anfitrion del PDF lleva (c) en su web.
+C) Otros: catholicnovenaapp.com (fuente de la forma abreviada vigente; sin las peticiones, pie "(c) 2017-2026 Intercede"); praymorenovenas.com (pie "Copyright (c) 2010-2026 All Rights Reserved", sin el texto completo) -> descartado. Inquirer: 403. Scribd (Manila, "Blessed Pedro Calungsod: Novena and Devotional Prayers", Nihil Obstat/Imprimatur 2012): bloqueado por desafio JS; no leido. archive.org: sin resultados. Blog (Buenaventura 2013): "(c) Keith Buenaventura", no usado.
+
+2. QUE SE RESTAURO (EN, tomado del PDF B sin alterar)
+- "young migrant" en la oracion inicial y su CONTINUACION ("and intercede for us before the throne of Mercy and Grace ... here on earth." + Amen) tras la rubrica de intencion.
+- Las NUEVE peticiones diarias (encabezado + texto de la peticion): D1 Knowing the Faith, D2 Living the Faith, D3 Proclaiming the Faith, D4 Being Poor in Spirit, D5 Promoting Faith, D6 Praying Always, D7 Being a True Friend, D8 Leaving Sin Behind, D9 Dying for the Faith. Los temas editoriales anteriores (p.ej. "Sharing the faith", "Peace") se sustituyen por los titulos de la fuente (hallazgo M1 de la critica).
+- Rubrica "Spend a few minutes in meditative prayer" y el CLOSING PRAYER completo, en los nueve dias (regla: oraciones comunes en los 9 dias).
+- Orden por dia: signo de la cruz; oracion a San Pedro (+continuacion); oracion de la novena; peticion del dia; Padre nuestro/Ave Maria/Gloria (vigentes); rubrica; oracion final; "pray for us"; signo de la cruz. "meditation" y "prayer" siguen siendo identicos, como en el vigente.
+- Las "nine petitions" omitidas: son 9 (una por dia); restauradas las 9.
+- Notas editoriales reescritas (D1 con procedencia completa; D2-D9 cortas; D8 con el aviso del truncamiento); editorialSourceUrl = URL del PDF (antes: URL de la Basilica).
+
+3. CONSERVADO DEL VIGENTE (variante, no se toco)
+Signos de la cruz, Amen, rubrica "(mention request here...)", los cinco parrafos de la oracion de la novena con "You/Your" en mayuscula, "bitter Passion, and", "living witnesses" (el PDF imprime "strive to believing witnesses", errata evidente; no se adopto), Our Father/Hail Mary/Glory Be, "Saint Pedro Calungsod, pray for us!". Comprobado por script: los 27 parrafos vigentes (9 dias x 3 idiomas) aparecen intactos salvo el parrafo "San Pedro Calungsod, estudiante, catequista..." al que solo se inserto "young migrant / joven migrante / jovem migrante". Diferencias de redaccion respecto al PDF en la oracion inicial ("through adversity... when you shed" vs "in time of adversity... in shedding") quedan como variante vigente.
+
+4. TRADUCCIONES
+- HEREDADAS (ES/PT del vigente, traductor no identificado, traducciones de CatholicNovenaApp): oracion inicial a San Pedro, oracion de la novena (5 parrafos), Padre nuestro/Ave Maria/Gloria, invocacion final, signos de la cruz.
+- NUEVAS (mias, del ingles del PDF B, declaradas propias en la nota del dia 1 y no autorizadas): todos los temas ES/PT, las nueve peticiones diarias, la continuacion, la oracion final, las rubricas y el encabezado "Peticion/Suplica". Registro: ES con "tu", PT con "vos", como el heredado. Pendiente de revision por hablante nativo y critico (no revisadas por terceros).
+
+5. QUE COMPROBE Y QUE NO
+Comprobado: HTML de la Basilica y su pie; texto, estructura y render del PDF (incl. el truncamiento de D8); EN construido por script a partir del texto extraido del PDF (pdftotext -raw), parrafos D1-D9 y closing sin retoque; numero de parrafos identico en ES/EN/PT en cada dia; JSON valido, 2 espacios, LF, mismos campos por dia.
+No comprobado: cotejo palabra por palabra contra la Basilica (no se copio de ella); calidad/autoria/aprobacion eclesiastica de la novena; origen del PDF (no consta que SMC tenga permiso); contenido del Scribd de Manila; lectura nativa de ES/PT. El vigente era JSON compacto de una linea; el candidato usa 2 espacios por indicacion del brief.
+
+6. DEFECTO DEL TESTIGO B Y PENDIENTE
+D8: el propio PDF se corta en la peticion: "...Join us now as we pray for the conversion of hardened sinners," y sigue directamente con la rubrica (confirmado en el render). El candidato lo reproduce hasta ahi (acaba en coma, igual en ES/PT) y NO lo completa desde la Basilica por su (c) expreso. Bloqueo concreto: falta un testigo sin reserva para el final de la peticion del dia 8. Habria que conseguir ese tramo de otra fuente (p.ej. el folleto de Manila 2012 si su texto es de la misma familia, o un libro/parroquia sin aviso) o decidir si se deja tal cual.
+
+7. ALTERNATIVA (instruccion posterior del coordinador)
+El caso no es "todos los testigos con (c)": el PDF B no lleva aviso. Por tanto el candidato principal es la restitucion de la misma familia. No se genero candidato alterno separado. Alternativa de familia distinta SOLO como pista, sin activar y sin leer: "Blessed Pedro Calungsod: Novena and Devotional Prayers" (Arquidiocesis de Manila, 2012, Nihil Obstat F. Genaro Diwa / Imprimatur Mons. Tagle, 63 pp.), copia en https://www.scribd.com/document/108685673/Novena-Pedro-Calungsod (bloqueada por JS; es subida de usuario; habria que verificar derechos). Si el dueno rechaza el PDF B por el (c) del sitio SMC, este es el siguiente testigo a conseguir (fuera de Scribd, p.ej. un PDF de la propia arquidiocesis); hasta entonces el bloqueo es: sin fuente reutilizable para el texto completo. Se mantendria la forma abreviada vigente.
+
+8. DIFF POR DIA FRENTE AL VIGENTE (los tres idiomas)
+D1-D9 comun: + "young migrant", + continuacion y Amen, + encabezado de peticion y texto de la peticion, + rubrica de meditacion, + Closing Prayer; tema = titulo de la fuente; nota reescrita; editorialSourceUrl cambia al PDF.
+Parrafos nuevos por dia (EN): D1 2, D2 2, D3 2, D4 2, D5 1, D6 1, D7 1, D8 2 (el 2o truncado), D9 3.
+
+SHA-256 de 122-candidate.json: 60ba7b975b343ff757840567dde045fdd468b997efb3c87c828512d404701a52

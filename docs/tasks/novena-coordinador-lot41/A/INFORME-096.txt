@@ -1,0 +1,46 @@
+INFORME 096 - Novena a San Juan Bosco (familia salesiana, ES)  -  lote 41  -  consulta: 2026-12-11
+
+1. RESULTADO
+Candidato ES con los NUEVE particulares restaurados: out/096/096-candidate.json. Solo cambia ES (meditation y prayer, que ya eran idénticos, y editorialNote ES D1-D9, más editorialSourceUrls.es en D1). EN y PT intactos (verificado campo a campo; son otra familia, forma breve inglesa; no se mezclan).
+No hay bloqueo total: existe un testigo sin © expreso (devocionario.com), con condiciones que el dueño debe valorar (ver 3).
+
+2. FUENTE USADA
+Devocionario Católico (Jaime Gea Ortigas), "San Juan Bosco, 2. Novena": https://www.devocionario.com/santos/bosco_2.html (HTML, 9 días, "Día primero ... noveno").
+Folleto tríptico del mismo sitio, PDF 2 páginas: https://www.devocionario.com/pdf/bosco.pdf (sha256 10d182d6601a046108535378fa842a87c8ceddb1477ab3dea27cd881cf6c7c9d). Rotulado "Ejemplar gratuito para uso privado". Mismo texto de los nueve días (cotejado por lectura, no byte a byte).
+Edición impresa original / autor: NO identificados (ninguna web la cita; EWTN dice "Escrito por Desconocido"; devocionario.com anota "Fuente" sin libro; catholic.net dice "Fuente: devocionario.com").
+
+3. DERECHOS (qué dice cada testigo)
+- devocionario.com: ni la página de la novena ni el PDF llevan © ni "todos los derechos reservados". Pie de página: enlace "Copyright" -> https://www.devocionario.com/info/acerca.html#P1. Ahí: "se pueden reproducir textos específicos de este sitio (oraciones, novenas) en otras páginas web o medios impresos con la condición expresa de que se cite la fuente [www.devocionario.com]"; uso solo espiritual, "prohibida su utilización con fines comerciales"; y que la SELECCIÓN de textos constituye una compilación protegida, sin permitir reproducir secciones o partes extensas del sitio sin consentimiento. Dice que la mayor parte de los textos se reproduce "bajo el convencimiento de que pertenecen al dominio público" (afirmación del sitio, no verificada por mí; yo no afirmo dominio público). Lectura: no es reserva expresa sobre esta novena, pero hay condición de atribución (citar www.devocionario.com) y de no uso comercial. DECISIÓN DEL DUEÑO: si la app es comercial o va a mostrar la novena sin atribución, la condición no se cumple. Sin aviso de © sobre el texto en esas páginas (consulta 2026-12-11).
+- EWTN ES (https://www.ewtn.com/es/oracion/novena-a-san-juan-bosco): pie "© 2026 EWTN Inc. Todos los derechos reservados." -> DESCALIFICADO como fuente; solo usado para localizar y cotejar. (ACI Prensa /recurso/1046..1054 redirige hoy a esa misma página EWTN.)
+- Catholic.net (es.catholic.net/op/articulos/64221): "© 2026 Catholic.net Inc. ... Todos los derechos reservados" -> descalificado (solo cotejo).
+- reinadelcielo.org/novena-a-san-juan-bosco: "copyright 2013 todos los derechos reservados" -> descalificado.
+- Salesianos Paraguay (https://salesianos.org.py/2017/01/iniciamos-la-novena-san-juan-bosco.html): HOY 404 (verificado, redirige www -> sin www y devuelve "Page Not Found"). Snapshot en web.archive.org (20260609075703) existe según la API de disponibilidad, pero el proxy de este entorno bloquea web.archive.org. NO pude leer el texto ni su aviso de derechos. No lo cito como testigo verificado.
+- fandom (devocionario.fandom.com) 403; rosary.ipray.eu, catolia.com, sercatolico.es, boletin.salesianos.es: no cargaron (sin respuesta del proxy). Sin comprobar.
+
+4. COTEJO
+- Los nueve particulares de devocionario.com coinciden palabra por palabra con los de EWTN ES (comparación automática, texto normalizado en espacios): D2-D9 idénticos; D1 idéntico salvo que EWTN añade "Amén." final y devocionario no. Se usó el de devocionario (sin Amén). Conservada ortografía de la fuente ("sobretodo", "Infalible", "Así sea" en D9).
+- Catholic.net y reinadelcielo.org tienen el mismo texto de los nueve (cotejo de los primeros días por lectura; Catholic.net D1-D9 en el listado). Confirma familia única.
+- Primeras líneas coinciden con las citadas en CRITICA-R2-G1 H1 (D1 "Por el amor ardiente...", D2 "ternísimo ... María Auxiliadora", D3 "filial ... Santa Iglesia", D4 "grande ... Juventud", D5 "Tú que a fin de continuar", D6 "Tú que a fin de obtener", D7 "amaste con amor inefable", D8 "predilección ... pureza", D9 "compasivo hacia las humanas desventuras").
+- NO comprobado: que devocionario.com transcriba una edición impresa concreta; fecha y autoría de la novena; ortografía frente a un impreso.
+
+5. DIFF POR DÍA FRENTE AL VIGENTE (R2, sha256 cc6dc215...2d56)
+Cada día N (1-9), ES, en meditation y prayer: se inserta, entre el tercer párrafo de «Oración inicial» y «Oración para obtener una gracia», el bloque «Oración para el [primer|segundo|tercer|cuarto|quinto|sexto|séptimo|octavo|noveno] día» + el particular. Restauración (no variante). Nada eliminado: inicial, gracia, rúbrica y «Oración a Don Bosco» intactos. El rótulo «Oración para el X día» es el de EWTN (genérico); devocionario usa «Día primero...». Decisión menor.
+Notas ES: D1 y D2-D9 reescritas porque decían «faltan las nueve» / «falta la oración propia de este día» (ya falso). Se conserva la frase pastoral final de cada nota. Se quitó de la nota D1 la mención «no se han acreditado autoría ni permiso...»; el dueño decide si quiere mantener una cautela. editorialSourceUrls.es (D1): de EWTN -> devocionario.com/santos/bosco_2.html (el vigente enlazaba a un sitio con © expreso).
+Formato: JSON con 2 espacios, LF, UTF-8 sin escapes, \n final, según el brief. OJO: el vigente está compacto (una línea, sin salto final); el candidato cambia el formato, no el contenido.
+
+6. RÚBRICA «Avemaría, Dios te Salve» (documental, sin deducir)
+Cómo la imprime cada testigo:
+- EWTN ES (© , solo localización): al final de «Oración para obtener una gracia», idéntica en los 9 días: "Se reza un Padrenuestro, Avemaría, Dios te Salve y Gloria." (la rúbrica del vigente es EWTN literal). EWTN no imprime rúbrica tras el particular del día; solo esa.
+- devocionario.com novena (HTML y PDF tríptico): tras cada uno de los nueve particulares: "Padrenuestro, avemaría y gloria." (sin Salve, sin "Dios te salve").
+- Catholic.net: igual, "Padrenuestro, avemaría y gloria." tras cada día. reinadelcielo.org: "Padrenuestro, avemaría y gloria. Terminar con las oraciones finales."
+- devocionario.com, "Oración a San Juan Bosco" (bosco_1.html, otra oración): "Padrenuestro…, Dios te salve…, Gloria…" -> aquí "Dios te salve" ocupa el lugar del Avemaría (incipit tradicional «Dios te salve, María»).
+- Lo que NO consta en ningún testigo: una Salve (Dios te salve, Reina y Madre) explícita ni que «Avemaría» y «Dios te Salve» sean dos oraciones distintas. «Dios te salve» puede ser el comienzo del Avemaría o el de la Salve; ningún testigo lo aclara. Cantidades: ninguna fuente da número de Avemarías.
+- Propuesta: mantener la rúbrica del vigente literal (el candidato la conserva) y presentar al dueño la alternativa sin ambigüedad ya documentada en tres testigos: "Padrenuestro, avemaría y gloria." Eso sería enmienda, no se aplica.
+
+7. ALTERNATIVA (instrucción nueva del dueño)
+Los testigos de la familia vigente con © expreso: EWTN, Catholic.net, reinadelcielo.org. Hay uno sin © expreso (devocionario.com, condicionado, §3), así que no hay bloqueo; no entrego variante activada. Otra familia localizada, SIN evaluar ni adoptar: folleto escaneado «Novena a San Juan Bosco» (17 pp., PDF alojado en jimcontent.com; metadatos: escaneado 2014; editor/fecha/derechos no identificados; novena distinta con relato por día, «Súplicas» y «Oración final»; OCR defectuoso). Sin edición verificable -> no apto como alternativa todavía. Si el dueño rechaza la condición de devocionario.com (uso comercial/atribución), el bloqueo concreto es: no hay testigo ES completo sin condición/©; la alternativa es esa familia distinta, pendiente de identificar edición.
+
+8. NO HECHO
+No leí Salesianos Paraguay. No miré libros impresos antiguos (archive.org/Google Books) más allá de una búsqueda sin resultado. No contacté a nadie. No toqué /home/user/catholic-hermes.
+
+SHA-256 de out/096/096-candidate.json: 5c651fefe3660a78d7d0a8062ea75835cc2c3b115669442759ee688fa826ae97

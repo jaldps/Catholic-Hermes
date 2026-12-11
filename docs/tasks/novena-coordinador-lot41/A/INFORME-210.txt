@@ -1,0 +1,48 @@
+INFORME 210 PT - Novena ao Sagrado Coração de Jesus (restituição das oito meditações omitidas)
+Fecha de consulta: 2026-12-11. Base: in/210.json (R2, base 20d86f54). Nada modificado en el repositorio.
+
+1. RESULTADO
+Candidato PT completo: out/210/210-candidate.json. Se restituyen las ocho meditaciones propias (días 2-9) que el cuerpo vigente sustituía por la del día 1 repetida. Bloqueo de derechos: NINGUNO (ver 4). Por eso no se entrega alternativa (la instrucción nueva del coordinador solo aplica si todos los testigos tienen © expreso; aquí no es el caso). No se sustituye por Vilariño.
+
+2. FUENTE Y EDICIÓN (distinción pedida)
+a) Edición CNP: «Novena em honra ao Sagrado Coração de Jesus», Equipe Christo Nihil Praeponere (sitio del Padre Paulo Ricardo), 02-06-2021.
+   https://padrepauloricardo.org/blog/novena-em-honra-ao-sagrado-coracao-de-jesus
+   Declara textualmente: el texto «se encontra disponível em inúmeros sítios da internet e foi apenas revisado para esta publicação». Autor firmante: «Equipe Christo Nihil Praeponere», no el Padre Paulo Ricardo. Estructura: oración inicial, meditación propia por día, oración final común. Añade recomendación de la letanía (Enchr. Indulg., conc. 22).
+b) Oremus: https://oremus.com.br/novena-ao-sagrado-coracao-de-jesus/ (meta article:published_time 2025-04-15). Misma serie y mismo orden. Sin firma de autor ni fuente.
+c) Com Fé Brasil: https://blog.comfebrasil.com.br/novena-ao-sagrado-coracao-de-jesus/ ; cierra con «Fonte: site padre Paulo Ricardo» (cadena de copia: CNP -> otros).
+d) Así, la serie vigente («familia CNP/Oremus») es: texto tradicional difundido, revisado y publicado por CNP; Oremus y Com Fé lo reproducen idéntico. Autor y origen original NO identificados: busqué en archive.org (API FTS) frases de los títulos («Fornalha abrasadíssima de caridade», «Sarça de penetrantes espinhos», «Sarza de penetrantes espinas», «Fornalla abrasadísima»): 0 resultados; «Penhor de vida eterna» solo dio un catecismo no relacionado. Búsquedas web en PT y ES sin hallar edición impresa anterior. No afirmo autoría ni fecha original.
+e) No es la edición de Vilariño 1923 (otra familia, no tocada).
+
+3. QUÉ COMPROBÉ DE VERDAD
+- Descargué el HTML de las tres páginas (curl) y extraje el texto. Las 9 meditaciones «Pondera, alma minha…» del candidato son verbatim idénticas en CNP, Oremus y Com Fé (9/9 en los tres), con una sola diferencia tipográfica: D8 «inspirações...» (CNP, tres puntos) vs «inspirações…» (Oremus, Com Fé); el candidato conserva los tres puntos de CNP.
+- Los nueve títulos vienen de CNP (Oremus los repite).
+- Oración inicial, V/R, oración final: ya coinciden con el vigente (el vigente D1 las trae igual; comprobado contra CNP/Oremus).
+- NO comprobé: edición impresa original; que CNP/Oremus sean copia unos de otros (solo el orden de fechas y la «Fonte» de Com Fé); páginas vía Wayback; testigos Canção Nova o santuário (búsqueda sin resultados que contengan los títulos; no hallé página Canção Nova con esta serie).
+- Nota técnica: WebFetch resume y no da texto literal; el texto salió de curl.
+
+4. DERECHOS
+- padrepauloricardo.org (página y pie): sin aviso de derechos visible (consulta 2026-12-11). Solo «Copyright 2026 Fonticons, Inc.» en un comentario HTML (biblioteca de iconos, irrelevante).
+- oremus.com.br: sin aviso © ni «direitos reservados» visible en el HTML de la página (consulta 2026-12-11).
+- blog.comfebrasil.com.br: sin aviso visible en el cuerpo (solo clases CSS «copyright_section»; no leí un pie textual).
+- Contraste: cristorei.pt (otro testigo localizado, sin esta serie) trae «© Santuário de Cristo Rei 2026 … Todos os direitos reservados»; NO se usó.
+- Ninguna reserva expresa en los testigos usados. No afirmo dominio público: «sin aviso de derechos visible en X (2026-12-11)». El texto lo declara CNP como difundido en muchos sitios.
+
+5. QUÉ SE RESTAURÓ (diff frente al vigente, solo PT)
+- D1: meditation.pt y prayer.pt: se antepone el título «Coração de Jesus, Templo da Santíssima Trindade» (de CNP) a los dos párrafos ya presentes (sin otro cambio).
+- D2-D9: meditation.pt y prayer.pt: se reemplaza el párrafo repetido del día 1 (los dos párrafos «Pondera…/Considera, pois…») por título + meditación propia del día:
+  D2 Artífice do Santíssimo Sacramento; D3 Sarça de penetrantes espinhos; D4 Fornalha abrasadíssima de caridade; D5 Paraíso de delícias celestiais; D6 Tesouro riquíssimo de graças; D7 Abismo de imensa piedade; D8 Atrativo dos nossos corações; D9 Penhor de vida eterna.
+- Se conserva todo lo demás de cada día (oración inicial, «(mencione o pedido aqui…)», Pai-nosso/Ave-Maria/Glória, V/R, oración final, Amém). Categoría: restauración (no variante); la oración común va en los nueve días.
+- editorialNote.pt D1: reescrita (ya no dice «faltam oito meditações»; declara edición CNP/Oremus, que no se atribuye autoría al Pe. Paulo Ricardo, que Vilariño es otra edición, que el autor original no está identificado y mantiene la advertencia CIC 478/sin garantía). Notas D2-D9: sin cambio.
+- ES y EN: sin ninguna modificación (verificado por comparación campo a campo en los 9 días). No se tradujo nada: la serie ya es PT original.
+- editorialSourceUrls.pt: sin cambio (URL CNP).
+- Los campos meditation y prayer PT quedan idénticos entre sí, como en el vigente.
+
+6. DUDAS / RIESGOS
+- «Dia IX»: CNP dice «Reza-se a oração abaixo» (los demás: «Reza-se a última oração, no final»); el vigente no trae esa rúbrica y no se añadió.
+- «Reza-se a última oração, no final» omitida como en el vigente (la oración ya está en el cuerpo).
+- Los títulos se añadieron dentro del texto (el campo theme sigue «Dia N»); decisión de producto: si no se desean, quitar la línea de título.
+- ES/EN siguen siendo otra familia (ES local Vilariño-like, EN Efficacious Novena): el usuario verá devociones distintas por idioma, como ya señaló la crítica (M4); no abordado aquí por instrucción.
+- Pendientes de la crítica G1 (D7 «vos peço», D8 «mutuamente», notas repetidas) pertenecen a la variante Vilariño, que este candidato ya no usa en PT; no aplican.
+- Formato: el vigente está en JSON compacto; el candidato va con 2 espacios y LF, como pide el brief (el contenido es igual salvo lo indicado).
+
+SHA-256 de 210-candidate.json: 338fea0167644fbe365c0ced95e6a851fed6a5e46b7aecc9e2a453de8827f8db

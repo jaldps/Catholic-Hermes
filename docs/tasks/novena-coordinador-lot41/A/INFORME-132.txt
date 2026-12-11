@@ -1,0 +1,43 @@
+INFORME 132 (Novena a São Sebastião) PT - lote 41
+Consulta web: 2026-12-11. Nada modificado en /home/user/catholic-hermes. Solo out/132/.
+
+1. FAMILIA VIGENTE: Paróquia São Sebastião, Afonso Cláudio (ES, Brasil)
+- Página: https://www.paroquiasaosebastiao.org.br/site/novena-de-sao-sebastiao/ (HTML, sin PDF ni diócesis nombrada en la página; la nota vigente decía «edición testigo»).
+- Aviso de derechos del sitio: pie «Paroquia São Sebastião - Direitos reservados © | PASCOM Região Serrana». Reserva EXPRESA. Por regla del dueño NO se usa como fuente de texto; solo para localizar y para cotejar diferencias.
+- Edición/versión bíblica: la página NO indica edición ni versión bíblica. Las citas (Is 44,6b; Sl 101,2; Eclo 16,25b; Tg 2,1/3,18; Sl 18,2-3; Is 43,1b; 2Cor 1,3-4; Lc 3,14; At 4,32.34; Sl 92,13-16; 1Pd 1,22-23; Sl 136,1.25; Rm 8,18; Ap 2,10) son paráfrasis/citas sin sigla de traducción; no puedo afirmar si es Bíblia de Jerusalém, CNBB, etc. Queda como duda abierta, no inventada.
+- Otros testigos hallados: tercodoshomensspsp.com.br (pie «©2009 - ©2026»: reserva expresa), familiaemcristo.com.br («Todos os Direitos Reservados»: expresa), paroquiass.com.br (Parauapebas, es OTRA novena; «Copyright ©»).
+
+2. TESTIGO SIN RESERVA VISIBLE USADO PARA EL CANDIDATO (restitución)
+- Pocket Terço: https://pocketterco.com.br/terco/novena-a-sao-sebastiao-inicia-em-11-de-janeiro . Nueve días completos (Leitura bíblica, O exemplo de São Sebastião, Oração do dia, Oração final, invocación). Indica «(fonte: www.paroquiasaosebastiao.org.br)». Comprobado en el HTML bruto: ningún ©, «direitos reservados» ni licencia de contenido (solo licencia Font Awesome del CSS). Sin aviso de derechos visible en esa página (consulta 2026-12-11).
+- ADVERTENCIA PARA EL DUEÑO: es una copia atribuida de una fuente que SÍ tiene reserva expresa. La regla vigente (ausencia de aviso no descalifica) permite usarla; el riesgo residual es de titularidad del texto original (parroquia). Decisión del dueño. Si prefiere evitarlo, usar la variante del punto 4.
+- Cotejo: las 9 jornadas de Pocket Terço contra la página parroquial: coinciden salvo erratas corregidas en la copia (p. ej. «Is» por «ls» en Is 44,6b y Is 43,1b, «íntegro», «memória», «Is» etc.). Los textos se transcribieron del testigo Pocket Terço, sin corregir otras erratas de origen (p. ej. «mina força» Sl 18,2, «coma glória» Rm 8,18, «não pensou das vezes» D5, «paroquias» en el título D6, «ultimo»). Dejadas tal cual por fidelidad; posible enmienda ortográfica a decidir.
+- No verifiqué: autoría/edición impresa original (posible subsidio de la Pastoral/Paulus; no comprobado), ni versión bíblica.
+
+3. CANDIDATO PRINCIPAL: 132-candidate.json (PT restituido; ES/EN intactos)
+- Formato: JSON con indent 2 y LF (como pide el brief). OJO: el vigente es JSON compacto sin sangrado; el diff de bytes es total, no el de contenido.
+- Por día (D1-D9), campos PT: theme «Dia N» -> «Dia N – <título del día del testigo>»; prayer y meditation (el vigente las tenía idénticas; se mantiene esa convención) con: apertura vigente, «Leitura bíblica» (restaurada), «O exemplo de São Sebastião», «Oração do dia» propia, marcador «(mencione o pedido aqui…)», «Oração final» común con «fazer o pedido», Pai-Nosso/Ave-Maria/Glória, invocación propia del día, cierre «Em nome do Pai…». 
+- Restauración: D1 gana la Leitura bíblica (omitida); D2-D9 reciben leitura, exemplo, oração do dia, invocación propios (8 jornadas) en lugar de la copia repetida de D1. La Oração final común queda en los nueve días.
+- Textos de andamiaje no presentes en Pocket Terço, tomados del cuerpo vigente (que los traía de la página parroquial): «(mencione o pedido aqui…)», línea «fazer o pedido» y el cierre «Em nome do Pai… Amém». Pocket Terço trae «(fazer o pedido)» en la oración final; es rúbrica de interfaz, no texto litúrgico. Decisión del coordinador.
+- Enmienda segura en D1: «memoria» -> «memória» (acento; así en el testigo).
+- editorialNote PT: D1 reescrita (identifica la parroquia y a Pocket Terço, sin aviso visible, edición bíblica no indicada; conserva la nota sobre Cartaya y la aclaración pastoral). D2-D9: solo la nota pastoral (se quitó «Faltam as leituras…», ya falsa). Las notas pastorales no se suavizan.
+- editorialSourceUrls: sin cambios (D1 conserva el enlace a la parroquia como atribución; el testigo textual es Pocket Terço). Decidir si añadir su URL.
+- ES/EN: NO tocados. Siguen siendo la forma breve (otra familia), por lo que ES/EN y PT seguirán divergiendo (ver critica H2). No se tradujo nada.
+- No se usó Cartaya.
+
+4. ALTERNATIVA / VARIANTE (no restitución, no activar): 132-variant-pt-martires-candidate.json
+- Por la instrucción del dueño (testigos con © expreso): propuesta como alternativa libre de la reserva.
+- Fuente: «Novena em honra do mártir São Sebastião, 11 a 19 de janeiro», PDF de 10 pp., Paróquia dos Mártires (Lisboa; meditações do Cón. Armando Duarte, Basílica dos Mártires, Festa do Batismo do Senhor de 2021). https://paroquiadosmartires.pt/wp-content/uploads/2026/01/novena-martir-sao-sebastiao.pdf (autor del PDF en metadatos: Armando Duarte; creado 2026-01-09). Sin ©, «direitos reservados» ni copyright en el PDF (pdftotext completo; consulta 2026-12-11). No comprobé el aviso del sitio paroquiadosmartires.pt.
+- Familia distinta (PT de Portugal, ortografía como el original: «Amem», «gémeos»). Contiene: orações comuns (sinal da cruz, Espírito Santo, ato de contrição, oração a São Sebastião), ladainha, y 9 meditações con propósito. No tiene lecturas bíblicas por día ni «oração do dia» propia: NO sustituye las jornadas de Afonso Cláudio. No se mezcla con ellas.
+- Todas las oraciones comunes y la ladainha van en prayer de los 9 días; la meditación del día va en meditation. Texto transcrito del PDF (líneas unidas, guion de fin de línea respetado); erratas del original conservadas («Aproveitemos o exemplo de do mártir», «protetor conta a peste»). Un salto de página de D6 pudo partir un párrafo (no determinable).
+- ES/EN intactos. Sin traducciones. D1 note PT lo declara VARIANTE.
+- Cartaya sigue documentada aparte.
+
+5. DUDAS / NO COMPROBADO
+- Edición impresa y versión bíblica de Afonso Cláudio: no identificadas.
+- Titularidad real del texto de Pocket Terço (copia de fuente con ©).
+- Fidelidad contra original impreso: ninguna; el cotejo es sitio parroquial vs. copia.
+- Navegador/Playwright no usado; todo vía curl/WebFetch y lectura de HTML bruto.
+
+6. SHA-256
+132-candidate.json: bb594687b25865df3362e9eb28cda2582a0e7a3cbfaf2dbf510ec494f8e82f5a
+132-variant-pt-martires-candidate.json: 02e28344b9f2c46153afbfa6e4204bee57b456a232294adf50bc676c4b89a27a
