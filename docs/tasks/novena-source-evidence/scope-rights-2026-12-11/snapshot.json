@@ -1,0 +1,12 @@
+{
+    "head":  "ad338e714f1c904db4a152dbfd13fac6763effc0",
+    "base_commit":  "ca706bcd4753e9dd6a5528fcd63a3a0d86a589d5",
+    "correction_commit":  "427316a9303c68d751095d596191ab85bcc380f4",
+    "matrix_sha256":  "7519b789e2352b4c366b18048f0bf1a29fa8560d22faf09fface5344e3e9d133",
+    "rows":  792,
+    "scope_rows":  60,
+    "scope_days":  675,
+    "affected":  44,
+    "untouched":  16,
+    "later_changed_rows":  0
+}
