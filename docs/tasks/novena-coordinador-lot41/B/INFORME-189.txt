@@ -1,0 +1,56 @@
+INFORME 189 EN/PT (Santa Rita de Cascia) - LOT41
+Fecha de consulta: 2026-12-11. Insumo: in/189.json (R2, base 20d86f54). Nada modificado fuera de out/189/.
+
+1. FAMILIA IDENTIFICADA POR EL CUERPO VIGENTE
+EN: oracion inicial "O Holy Patroness of those in need..." (thee/thou) + un parrafo diario "Glorious St Rita, you ... We pray especially for" + rubrica "(mention request here...)" + "Relying then upon thy merits..." + "We honor thy perfect union..." + "Pray for us, O holy Saint Rita...". Es la familia que circula como "St Rita novena" (daily prayers D1-D9 + Concluding Prayer). Testigo vigente: Intercede (https://catholicnovenaapp.com/novenas/st-rita-novena/, pie "(c) 2017-2026 Intercede", (c) EXPRESO: solo para localizar y comparar).
+PT: oracion "A ti, o Rita, mais do que a todas as outras mulheres..." + "Peca a intercessao de Santa Rita..." + "(mencione o pedido aqui...)" + "Santa Rita, <tema>: O admiravel Santa Rita de Cassia..." + "Deus Pai de bondade..." + "Reza-se 1 Pai Nosso...". Familia brasileira "Novena a Santa Rita de Cassia" (Tema por dia: alegria dos pais na velhice / amante da oracao / fiel ao esposo / um coracao de mae / amante da vida religiosa / profunda penitente / obediente aos superiores / amante do Crucificado / padroeira das causas impossiveis). Testigo vigente: Intercede PT (https://catholicnovenaapp.com/pt/novenas/novena-a-santa-rita/, (c) expreso, solo para comparar).
+ES: no tocado.
+
+2. OMISIONES CONFIRMADAS (diff vigente vs familia)
+EN D4, D8, D9: faltaba el parrafo "Glorious St Rita, ..." propio del dia (el cuerpo saltaba de la oracion inicial a "(mention request here...)").
+PT D5: faltaba el parrafo de "Santa Rita, amante da vida religiosa" (el dia 5 tenia solo la oracion comun).
+D1-D3, D5-D7 EN y D1-D4, D6-D9 PT: completos, sin cambios.
+
+3. TESTIGOS SIN RESERVA EXPRESA (leidos de verdad)
+EN
+ E1. PDF de una pagina "ST. RITA OF CASCIA  MAY 13 - MAY 21  Feast Day: MAY 22": https://irp.cdn-website.com/4af99d44/files/uploaded/NOVENA_St%20Rita.pdf . Metadatos: Word para Microsoft 365, creado 12-feb-2022 (el campo autor de los metadatos nombra a una persona privada; no se transcribe). No identifica parroquia ni editor; el alojamiento es de un sitio Duda no identificado. Texto completo: oracion inicial + DAILY PRAYERS D1-D9 + CONCLUDING PRAYER. pdftotext: 0 apariciones de "copyright", "(c)" o "rights reserved". -> SIN aviso de derechos visible en el PDF (consultado 2026-12-11). Es la fuente usada.
+   Variantes menores de E1 frente al vigente en parrafos NO tocados: "thou could obtain... thou ask" (vigente "couldst... askest"), "whose hope" (vigente "hopes"), "Savior" (vigente "Saviour"), "gave" (vigente "gavest"). El vigente sigue Intercede en esos puntos; no se cambio nada.
+ E2. Entrada de blog "Nine prayers for a novena to St Rita of Cascia..." (prayers4reparation, 3-feb-2012): https://prayers4reparation.wordpress.com/2012/02/03/nine-prayers-for-a-novena-to-st-rita-of-cascia-patron-of-hopeless-causes-family-problems-and-things-despaired-of/ . Sin (c) en el texto de la pagina. Los textos de D4, D8 y D9 coinciden con E1 salvo: D9 "favour" (E1 "favor"). Muestra que la familia circulaba desde 2012; no identifica autor ni edicion de origen.
+ E3 (solo referencia, no usado): catholicconnect.in (pie "(c) 2026 CATHOLIC CONNECT"; (c) expreso), EWTN (formas distintas), Hozana/CTS ("A Book of Novenas", otra familia).
+ Origen impreso/autor de los parrafos "Glorious St Rita": NO identificado. Busque por frases exactas con el buscador; no hay edicion anterior a 2012 localizada.
+PT
+ P1. PDF "Novena a Santa Rita de Cassia em familia" (2020, 19 pags., Word 2013, creado 13-may-2020): https://www.paroquiasaojoaobatista.org/phocadownload/outros/novena-santa-rita-2020/novena-santa-rita-em-familia.pdf . Dia 5 (17/05/2020) "Tema: Santa Rita, amante da vida religiosa." Sin (c) ni "direitos reservados" en el texto del PDF (0 hallazgos). Editor: el dominio es de una parroquia (el PDF no se firma).
+ P2. Blog "Santuario das Rosas de Santa Rita": http://santuariodasrosasdesantarita.blogspot.com/p/reze-novena-santa-rita-de-cassia.html . Quinto dia, mismo texto que P1 salvo la ortografia. Sin (c) visible.
+ Otros con el mismo texto del dia 5: pvdeus.com.br, catolicismoromano.com.br (pie "(c) Copyright 2026", expreso), santaritavicosa.com.br ((c) expreso, todos los derechos reservados), comorezar.com.br ((c) expreso), liturgiadashoras.online ((c) para otros contenidos), santaritalondrina.app.ofertorio.com ((c) expreso), pocketterco.com.br (texto parafraseado, no coincide). Solo como cotejo de que el texto es comun; no usados como fuente.
+ Texto del dia 5, comun a P1/P2 y a los demas testigos: "O admiravel Santa Rita de Cassia, nutriste como ninguem um amor total a vida consagrada e religiosa. Mostra a muitos jovens de hoje o caminho para descobrir o verdadeiro amor desinteressado e total a Deus e aos irmaos. Intercede para que surjam muitas e santas vocacoes sacerdotais e religiosas."
+ Diferencia con Intercede PT: Intercede dice "Intercede por muitas e santas vocacoes..." + "Amem."; los testigos sin reserva dicen "Intercede para que surjam muitas...". Se usa la lectura de P1/P2 (no la de Intercede).
+ Origen/autor de los textos del dia: no identificado (aparecen en 2020 en una novena parroquial en familia y en muchos sitios; edicion original no localizada).
+
+4. QUE SE RESTAURO (restauracion de parrafos propios de dia)
+EN D4: "Glorious St Rita, you brokered peace between your husband's family and the family of his murderer. We ask you to intercede anywhere in our lives where there is discord and hatred, and for all families affected by animosity. We pray especially for" (E1, = E2). Colocado tras la oracion inicial y antes de "(mention request here...)", como D1-D3 y D5-D7.
+EN D8: "Glorious St Rita, you were famed for your compassion and wisdom and many people came to ask your help. Intercede for us that we can be open to others. We pray especially for" (E1 = E2).
+EN D9: "Glorious St Rita, you are the saint of things despaired of. I pray that you intercede for me in this thing which seems impossible. I promise to use this favor, when granted, to better my life, to proclaim God's mercy, and make you widely known and loved for the glory of God the Father. Amen." (E1; ortografia "favor" como E1; E2 trae "favour"). OJO: E1 y E2 terminan en "Amen." sin "We pray especially for"; Intercede (c) anade "We pray especially for" antes de la rubrica. No se anadio, por fidelidad a los testigos sin reserva. Si el dueno prefiere uniformidad con D1-D8, sustituir "Amen." por "We pray especially for": decision editorial, no aplicada.
+PT D5: "Santa Rita, amante da vida religiosa: O admiravel Santa Rita de Cassia, nutriste como ninguem um amor total a vida consagrada e religiosa. Mostra a muitos jovens de hoje o caminho para descobrir o verdadeiro amor desinteressado e total a Deus e aos irmaos. Intercede para que surjam muitas e santas vocacoes sacerdotais e religiosas. Amem." Insertado tras "(mencione o pedido aqui...)" y antes de "Deus Pai de bondade...", igual que los demas dias.
+  Dos ajustes estructurales, declarados: (a) el prefijo "Santa Rita, amante da vida religiosa:" es la linea "Tema:" de P1/P2 con el mismo formato "Santa Rita, <tema>:" que usa el vigente en los otros 8 dias; (b) el "Amem." final lo llevan los otros 8 dias del vigente y no aparece en P1/P2. Texto de la oracion sin otro cambio (acentos normales; "aos irmaos" tal cual).
+Traduccion: ninguna; no se tradujo nada. ES, y los dias/idiomas no citados, intactos. Ningun parrafo vigente eliminado.
+
+5. NOTAS EDITORIALES (provenance solamente)
+EN D1: sustituida la frase "The linked modern witness contains daily petitions absent here on days 4, 8 and 9. Authorship and reuse permission remain unverified." por la declaracion de la restauracion, citando E1, E2 y que Intercede solo sirvio para localizar. EN D4/D8/D9: "The distinct daily petition is absent in the local form; see the witness linked on day 1." -> "The daily petition of this day is restored from a witness without a visible rights notice (see day 1)."
+PT D1: frase del "testemunho moderno... ausente no dia 5" sustituida por declaracion de restauracion con P1 y P2. PT D5: "esta ausente na forma local; consulte..." -> "foi restaurada (ver dia 1)".
+Las notas pastorales existentes (incluidas "not a call to harm oneself", "forgiveness does not require returning to danger", etc.) se conservan integras.
+
+6. REVISION PASTORAL (aparte; nada eliminado ni suavizado)
+- D4 EN (paz con la familia del asesino del esposo): contenido sano; las notas vigentes ya cubren seguridad. Sugerencia opcional, no aplicada: anadir "Reconciliation does not require remaining in contact with someone who endangers you."
+- D8 EN: sin dificultad pastoral.
+- D9 EN: contiene una promesa ("I promise to use this favor, when granted, to better my life, to proclaim God's mercy...") que podria leerse como pacto/condicion con garantia. La nota vigente "Intercession does not guarantee a specific outcome" ya lo matiza; se podria anadir "The promise is an expression of gratitude, not a condition or a bargain." (sugerencia, no aplicada).
+- PT D5 (vocaciones): ninguna dificultad; nota existente suficiente. La oracion comun del cuerpo ("severas penitencias, flagelaciones") sigue intacta en EN D1-D9 y con su nota.
+- Dato historico: las notas ya advierten que no es incitacion al sufrimiento. Algunos relatos modernos sobre el matrimonio de Rita son discutidos por la historiografia; el cuerpo vigente mantiene el relato devocional.
+
+7. DIFF POR DIA frente a in/189.json
+D1: editorialNote.en y .pt reescritas (provenance). D4: +1 parrafo en meditation.en y prayer.en, editorialNote.en. D5: +1 parrafo en meditation.pt y prayer.pt, editorialNote.pt. D8: igual que D4. D9: igual que D4 (+ "Amen."). D2, D3, D6, D7: sin cambios. Verificado campo a campo.
+Formato: 2 espacios, LF, UTF-8, salto final (el vigente es minificado; solo cambia el formato).
+
+8. NO COMPROBADO
+Titular real de los textos diarios (EN y PT) y su edicion de origen; que E1 sea de una parroquia (no se declara); parroquia/firma del PDF P1; revision eclesiastica; verificacion en dispositivo. Intercede PT/EN solo leida para localizar/comparar. Dominio publico: NO afirmado para ninguna fuente.
+
+SHA-256 de 189-candidate.json: 565b63565186e1e40241c7940c871d21843cc83cd87038f45e84797aa997eed6

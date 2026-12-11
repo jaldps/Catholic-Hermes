@@ -1,0 +1,44 @@
+INFORME 195 EN (Santa Teresita) - LOT41
+Fecha de consulta: 2026-12-11. Insumo: in/195.json (R2, base 20d86f54). Nada modificado fuera de out/195/.
+
+1. QUE FALTABA
+Primera invocacion de la segunda oracion (la que el Carmelo usa en la novena de la fiesta; la Sociedad de la Pequena Flor la titula "Feast Day Novena Prayer for Peace"). Tras la oracion de la rosa ("...imitate your 'Little Way' each day. Amen.") el cuerpo EN pasaba directo a "As we approach and celebrate your feast day...". Faltaban dos lineas:
+  "St. Therese, Flower of fervor and love, please intercede for us."
+  "Fill our hearts with your pure love of God."
+
+2. TESTIGOS Y DERECHOS (todos leidos de verdad, texto completo de la oracion)
+a) Society of the Little Flower, https://ca.littleflower.org/prayers-sharing/prayers-to-st-therese/ y https://www.littleflower.org/prayers/prayers-to-st-therese/ : texto identico; pie "©2026 Society of the Little Flower. All rights reserved." -> (c) EXPRESO, solo para localizar.
+b) Center for Carmelite Studies (Catholic University of America), https://carmelitestudies.catholic.edu/uncategorized/feast-day-novena-prayer/ : texto identico, titulo "Feast Day Novena Prayer"; pie "Copyright (c) 2026 Center for Carmelite Studies. All rights reserved." -> (c) EXPRESO, solo para localizar. (Es el testigo carmelita; confirma que es oracion "used by the Carmelites".)
+c) Carmel of St. Joseph (stlouiscarmel.com): pie "Copyright (c) 2026 Discalced Carmelite Nuns" -> expreso; descartado (la pagina de fetch devolvio 404 en el cuerpo, solo se uso el buscador como indicio).
+d) Boletin parroquial "Parishes of Roscrea, Bournea, Kyle & Knock", 20-oct-2024, http://www.stcronanscluster.ie/files/10.20.24.pdf (PDF de Word 2016, creado 17-oct-2024), seccion "Feast Day Novena Prayer for Peace" (texto completo de la oracion, sin atribucion de autor ni edicion). Busque "copyright", "(c)" y "rights reserved" en todo el PDF con pdftotext: 0 resultados. -> SIN aviso de derechos visible en ese PDF (consultado 2026-12-11). No afirmo dominio publico ni que la parroquia sea titular: es una reproduccion sin atribucion de un texto cuyo titular original (probablemente la provincia carmelita) no pude confirmar.
+   >> FUENTE USADA PARA LA RESTAURACION: (d). El texto de (a), (b) y (d) coincide palabra por palabra en las dos lineas restauradas.
+e) Booklet 2022 de la Sociedad, https://www.littleflower.org/wp-content/uploads/2022/07/2022StThereseFeastDayPrayerBookletsmall.pdf, Dia 1: variante en primera persona singular ("St. Therese, Flower of fervor and love, fill my heart with your pure love of God. ... make me more aware..."). Sin aviso de (c) en el texto extraido del PDF (sin pie legal visible), pero es OTRA redaccion (singular), no la del cuerpo (plural). No se uso.
+f) Catholics Striving For Holiness (catholicsstrivingforholiness.org): copia del mismo texto; pie "Copyright (c) 2026 All rights reserved." generico del tema WordPress. Solo testigo adicional de "gardens".
+g) Catholic Company: (c) expreso. Descartado.
+h) Otros revisados sin el texto: praymorenovenas.com, hozana.org, ICS Publications, covenantcatholic.org, novenaprayer.com, irp.cdn-website.com (PDF), Hozana: sin el pasaje. sttheresesf.org (PDF Sioux Falls, S3): 403, no leido; thecatholictelegraph.com: 403, no leido.
+
+3. EDICION ANTIGUA / DOMINIO PUBLICO (hipotesis del encargo)
+La oracion NO es un texto de "Story of a Soul" (trad. Taylor 1912/1922). No verifique el texto completo de esas ediciones, pero la busqueda de texto completo de archive.org (be-api fts, frase "flower of fervor") solo devolvio libros no relacionados (Louis Colin 1962, Lenten sermons 1897) y dos copias modernas del mismo texto; ningun texto teresiano anterior. Es una oracion de devocion moderna y no hay edicion historica identificada. No hay alternativa de dominio publico para esta oracion; no se activa ninguna. No se necesita variante aparte, porque hay un testigo (d) sin reserva expresa.
+
+4. QUE SE RESTAURO (restauracion de texto comun reiterado)
+En los 9 dias, en meditation.en y prayer.en (identicos en el vigente), insertadas tras "...each day. Amen." las dos lineas anteriores, cada una como parrafo (separado por linea en blanco, como el resto del cuerpo). Ortografia "St. Therese" sin acento, como el cuerpo (el sitio de la Sociedad usa "St. Therese" con tilde; el boletin y Carmelo sin tilde).
+editorialNote.en (9 dias): la frase "It has not been restored because reuse rights are unverified." sustituida por declaracion de la restauracion, citando el boletin y que (a)/(b) solo se usaron para localizar. editorialSourceUrls / editorialSourceUrl sin cambio.
+es y pt intactos. Ningun parrafo vigente eliminado ni alterado.
+
+5. DIFF POR DIA frente a in/195.json
+Dias 1-9: +2 parrafos en meditation.en, +2 en prayer.en, nota editorial EN reescrita. Nada mas (verificado por comparacion automatica campo a campo).
+Formato: 2 espacios, LF, UTF-8, salto final (el vigente es minificado; solo cambia el formato).
+
+6. GARDEN / GARDENS
+Cuerpo vigente: "pick for me a rose from the heavenly garden" (Intercede, https://catholicnovenaapp.com/novenas/st-therese-of-lisieux-novena/).
+Plural "heavenly gardens": Sociedad (a), boletin (d) [es la misma "My Novena Rose Prayer"], Catholics Striving (f), y el booklet 2022 Dia 3 ("from the heavenly gardens"). Sin ninguna ocurrencia singular entre los testigos del Carmelo/Sociedad que vi. La edicion de Intercede es la unica con singular.
+DECISION: NO cambie el vigente (el testigo del cuerpo es Intercede; el plural es de otra edicion; es variante textual, no error probado). Recomiendo al dueno elegir "gardens" si quiere alinearse con la edicion de la Sociedad, que es la titular de la oracion de la rosa. Cambio de 1 palabra en 9 dias x 2 campos; no aplicado.
+Otra diferencia no aplicada: las fuentes traen la rubrica "(mention in silence here)" entre "Little Flower of Jesus, bring our petitions" y "before God, our Father." El vigente dice "bring our petitions before God, our Father." sin rubrica. Tambien "(mention in silence here)" frente a "(mention request here...)" en la oracion de la rosa. Rubricas, no texto de oracion; no tocadas.
+
+7. NO COMPROBADO
+Titular real del texto (provincia carmelita / Sociedad); que el boletin copie de la Carmelita o de la Sociedad; texto completo de Taylor; PDF de Sioux Falls (403); verificacion en dispositivo; revision eclesiastica.
+
+8. NOTA PASTORAL (aparte)
+Nada que suavizar. La nota editorial vigente ya aclara que las rosas son imagineria devocional, no garantia de signo.
+
+SHA-256 de 195-candidate.json: 2f30db2cbbeafe273c5a1a421bc02f7e27b1d558c48906996a23e9dadda63a60

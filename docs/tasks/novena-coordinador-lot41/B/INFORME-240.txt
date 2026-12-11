@@ -1,0 +1,41 @@
+INFORME 240 - Novena del Santo Manto de San José (30 días), ES/EN/PT
+Fecha de consulta: 2026-12-11. Base: in/240.json (R2, sha256 b9b5eef0...41d2). Nada se modificó en el repositorio.
+
+1. RESULTADO
+Restaurado en las 30 jornadas (campos prayer y meditation, que en el vigente son idénticos entre sí y entre días): (a) la rúbrica «IV.» y su frase de apertura «O Sublime Patriarch St. Joseph, because of your perfect obedience to God, you may intercede for us.»; (b) las dos súplicas «For your seven sorrows, intercede for us. / For your seven joys, console us.». Los siete dolores y gozos no son un texto aparte: son esas dos líneas de la sección IV. Número y orden de jornadas intactos (30, dayNumber 1-30). theme, scripture, intentionGuidance, editorialNote y editorialSourceUrl sin cambios.
+Estado: ES/EN/PT. EN = restauración (texto con testigos). ES y PT = traducción PROPIA y declarada de esas líneas; no copiada de ninguna web.
+
+2. LOCALIZACIÓN EXACTA Y EDICIÓN
+El vigente tenía la sección IV sin numerar (solo «For your holy life… hear our prayer», tras el III) y sin la apertura ni los dolores/gozos. Se comparó frase por frase con el testigo plural (ver 3): no falta nada más; el resto coincide.
+Testigos, sin reserva expresa en el documento:
+ A. Archive.org, ítem «various-catholic-prayers», «VARIOUS CATHOLIC PRAYERS (Approved by the Catholic Church)», autor del PDF «jobert abiva», subido 2023-05-07, 665 pp. Sección «NOVENA TO SAINT JOSEPH'S HOLY CLOAK», PRAYERS IV: pág. impresa 410-411 (PDF pág. 410). URL https://archive.org/details/various-catholic-prayers ; texto https://archive.org/download/various-catholic-prayers/VARIOUS%20CATHOLIC%20PRAYERS_djvu.txt . Texto en plural, coincide con el vigente (incl. «a pure and charitable heart»). Compilación anónima de subida comunitaria; sin aviso ©/«all rights reserved» en todo el OCR (buscado). El ítem añade «Father» a «St. Joseph» (no adoptado). Es una edición moderna, no una impresión antigua.
+ B. Divine Mercy for America, «Saint Joseph's Holy Cloak Novena – Daily Prayers», PDF 6 pp., sec. 4 en p. 3: https://divinemercyforamerica.org/wp-content/uploads/holy-cloak-novena-c.pdf (sha256 ca01f4e7...5df). Singular («me»). PDF: «Permission granted to print, make copies, and share.» (p. 6). OJO: el pie del sitio dice «© 2026 Divine Mercy for America. All rights reserved.»; el PDF lleva permiso expreso propio, distinto al aviso del sitio.
+ C. Parroquia St Timothy (Archdiocese of Toronto), «30 DAY NOVENA OF THE HOLY CLOAK», PDF 6 pp. (Word, 2021-10-11), PRAYERS (IV): https://sttimothyto.archtoronto.org/siteassets/media/files/novena-prayers-of-the-holy-cloak-st.-joesph.pdf (sha256 7603ea89...2017). Singular. Sin aviso de derechos en el PDF; el sitio de la archidiócesis dice «©2020 Archdiocese of Toronto. All rights reserved.».
+ Otros (solo cotejo, no fuente): Intercede/catholicnovenaapp.com «© 2017-2026 Intercede» y blessedjoseph.com «© 2026 To Thee O Blessed Joseph» (©expreso: descartados); traditionalcatholicprayers.com, blessedjoseph.blogspot.com (thee/thy, singular; solo cotejo); Novena Regina (©; remite a B).
+Edición original/autor: NO identificados. La práctica italiana «Sacro Manto» (30 días por los 30 años de Jesús, José y María) es anterior; una página dice aprobada por el arzobispo de Lanciano el 22-8-1882 (digilander, 410 Gone: no verificable por mí). No hallé impreso antiguo con este texto inglés: FTS de archive.org para «sublime patriarch»+«perfect obedience to God» devuelve solo el ítem A; Google Books/Hathi no accesibles (ver OMISIONES). Cotejo italiano (preghiamo.org, e-book gratuito, sin aviso ©; mobi sha256 no calculado, 28 KB): estructura distinta (la sec. VI italiana «Per i tuoi dolori… Per le tue allegrezze» y la VII = V inglesa); confirma que dolores/alegrías pertenecen a la tradición italiana, pero NO es la misma edición y no se usó para el texto.
+
+3. DERECHOS
+Regla del dueño aplicada: ninguno de los testigos usados (A, B-PDF, C-PDF) lleva reserva expresa en el documento del que se toma el texto. Afirmo solo «sin aviso de derechos visible en A (consulta 2026-12-11)»; no digo dominio público. B tiene permiso expreso en el PDF, aunque el sitio reserve. Los testigos con © expreso (Intercede, blessedjoseph.com) se usaron únicamente para localizar. Como hay testigos sin ©, no se activa la regla de ALTERNATIVA: no se entrega variante. Cada línea añadida es breve y casi literal en A, B y C.
+Riesgo residual: el texto de fondo de la novena (ya presente en el vigente) tiene origen moderno desconocido; el sitio de B y el de C reservan derechos en sus webs. El plural «us» coincide con el de Intercede porque es la forma ya vigente.
+
+4. COTEJO REALIZADO (qué comprobé y qué no)
+Comprobé: descarga y lectura completa de A (OCR), B y C; cotejo frase por frase de A contra el cuerpo vigente (solo faltaban la apertura IV y las dos líneas); diferencias A/B/C: B/C singular («me»); B dice «a holy acceptance of suffering» donde A y el vigente dicen «a pure and charitable heart» (el italiano apoya «un cuore puro e caritatevole»): variante, no se cambia; B «Eternal Father, who are in Heaven». El vigente ya usa el plural en toda la sección («hear our prayer»); por eso la apertura y las dos líneas se dieron en plural, como A.
+No comprobé: edición original; derechos del compilador de A; que la subida A sea fiel a un impreso; páginas web caídas (digilander 410, rcdck.org 406 desde este entorno, aleteia 404, knightsoftheholyeucharist 403, veritatemincaritate reset). No contacté a terceros.
+Nota: el OCR de A contiene errores menores («Save US», «ll.»); se usó con la lectura del PDF y el cotejo con B/C.
+
+5. TRADUCCIONES (propias)
+ES: «IV. Oh sublime Patriarca San José, por tu perfecta obediencia a Dios, puedes interceder por nosotros.» / «Por tus siete dolores, intercede por nosotros. Por tus siete gozos, consuélanos.» (registro «tú» del vigente ES).
+PT: «IV. Ó sublime Patriarca São José, por causa da vossa perfeita obediência a Deus, podeis interceder por nós.» / «Pelas vossas sete dores, intercedei por nós. Pelas vossas sete alegrias, consolai-nos.» (registro «vós» del vigente PT).
+La frase inglesa «you may intercede for us» es literal y algo torpe; se tradujo literal, sin mejorar. Revisión por hablante nativo recomendada.
+
+6. DIFF FRENTE AL VIGENTE (idéntico en los 30 días, en prayer y meditation, ES/EN/PT: 180 sustituciones)
+ + párrafo «IV. …» (apertura) antes de «For your holy life…»
+ + párrafo «For your seven sorrows… / seven joys…» entre «For your most sweet name…» y «From all harm…»
+ Sin otras diferencias (verificado por comparación JSON: solo cambian prayer y meditation).
+
+7. DUDAS / ACCIÓN PARA EL DUEÑO
+ - editorialNote del día 1 (ES/EN/PT) dice que no hay edición verificada y que no se importan pasajes modernos: quedó obsoleta. No se tocó; propongo reescribirla citando A y B/C.
+ - El vigente es JSON compacto de una línea; el candidato sigue la consigna del brief (2 espacios, LF, ensure_ascii=False). Contenido JSON equivalente salvo lo restaurado.
+ - Rúbricas numeradas I-VI siguen en el vigente; «Prayers» sin cambios.
+
+SHA-256 de 240-candidate.json: 56331bfff9cde9f16e900a24ae0257f566c21ebc0c78a02d6b2673966bb05303
