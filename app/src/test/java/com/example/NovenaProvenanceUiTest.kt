@@ -43,6 +43,22 @@ class NovenaProvenanceUiTest {
         )
     )
 
+    @Test fun titlelessPortraitSheetDelegatesItsCloseAction() {
+        val open = androidx.compose.runtime.mutableStateOf(true)
+        compose.setContent {
+            SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "LIGHT", reduceMotion = true, fontScale = 1.3f) {
+                if (open.value) com.example.ui.design.AppSheet(onDismiss = { open.value = false }, tag = "delegated_sheet") {
+                    com.example.ui.components.LumenSheetHeader("Contexto", "Cerrar", { open.value = false }, "delegated_close")
+                    androidx.compose.material3.Text("Contenido")
+                }
+            }
+        }
+        compose.onNodeWithTag("delegated_sheet").assertIsDisplayed()
+        compose.onNodeWithTag("sheet_close").assertDoesNotExist()
+        compose.onNodeWithTag("delegated_close").assertIsDisplayed().performClick()
+        compose.onNodeWithTag("delegated_sheet").assertDoesNotExist()
+    }
+
     private fun render(identity: String, n: Novena, language: AppLanguage = AppLanguage.ES) {
         compose.setContent {
             SanctaFidesTheme(designLanguage = identity, darkModeSetting = "LIGHT", reduceMotion = true, fontScale = 1.3f) {
@@ -144,7 +160,7 @@ class NovenaProvenanceUiTest {
         compose.onNodeWithTag("novena_listen_button").performClick()
         compose.onNodeWithTag("novena_context_before_audio").assertExists()
         compose.runOnIdle { org.junit.Assert.assertEquals("", narrated) }
-        compose.onNodeWithTag("sheet_close").performClick()
+        compose.onNodeWithTag("sheet_close").assertIsDisplayed().performClick()
         compose.onNodeWithTag("novena_context_before_audio").assertDoesNotExist()
         compose.runOnIdle { org.junit.Assert.assertEquals("", narrated) }
         compose.onNodeWithTag("novena_listen_button").performClick()

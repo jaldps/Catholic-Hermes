@@ -197,6 +197,53 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
                 listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
                     .map { commonPrayerText(it, language) }, expected = 3)
         }
+        "novena-a-san-benito-de-nursia" -> if (language == AppLanguage.ES) {
+            val ave = commonPrayerText(CommonPrayer.HAIL_MARY, language)
+            val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
+                .map { commonPrayerText(it, language) }
+            val first = written("San Benito, ruega por nosotros.", threeHail, List(3) { ave })
+            val finalAnchors = paragraphs.indices.filter {
+                paragraphs[it].startsWith("¡Oh glorioso San Benito, que desde el cielo eres padre piadoso") &&
+                    paragraphs.getOrNull(it - 1) == "Oración final para todos los días"
+            }
+            val last = writtenGroups(finalAnchors, listOf(pn, am, gl), cycle, 1)
+            if (first.size == 1 && last.size == 1 &&
+                first.single().writtenParagraphs.last() + 2 == last.single().paragraph &&
+                paragraphs.count { it == ave } == 4 &&
+                paragraphs.count { it == cycle[0] } == 1 &&
+                paragraphs.count { it == cycle[2] } == 1) first + last else emptyList()
+        } else emptyList()
+        "novena-a-san-francisco-de-asis" -> if (language == AppLanguage.EN) {
+            val formula = commonPrayerText(CommonPrayer.GLORY_BE, language)
+            val hits = paragraphs.indices.filter { paragraphs[it] == formula }
+            val openings = listOf("Glorious Saint Francis, who voluntarily renounced",
+                "O glorious Saint Francis, who during the whole course",
+                "O glorious Saint Francis, who, loving above all things")
+            if (hits.size == 3 && hits.zipWithNext().all { (a,b) -> b == a + 2 } &&
+                hits.zip(openings).all { (i,opening) -> paragraphs.getOrNull(i - 1)?.startsWith(opening) == true })
+                listOf(NovenaCountBlock(hits.first() - 1, threeGlory, hits)) else emptyList()
+        } else emptyList()
+        "novena-a-santa-teresita-del-nino-jesus" -> when (language) {
+            AppLanguage.ES -> {
+                val ave = commonPrayerText(CommonPrayer.HAIL_MARY, language)
+                val groups = written("(menciona tu petición aquí…)", threeHail, List(3) { ave })
+                if (groups.size == 1 && paragraphs.count { it == ave } == 3 &&
+                    paragraphs.getOrNull(groups.single().writtenParagraphs.last() + 1) == "Oración Final") groups else emptyList()
+            }
+            // This is only the one explicit common cycle in the local mixed
+            // edition, not the distinct twenty-four-Glory Rosas devotion.
+            AppLanguage.PT -> abbreviated(exact("Pai-Nosso e Ave-Maria e Glória ao Pai.", listOf(pn, am, gl)))
+            AppLanguage.EN -> emptyList()
+        }
+        "novena-por-las-almas-del-purgatorio" -> if (language != AppLanguage.ES) {
+            val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY).map { commonPrayerText(it, language) }
+            val heading = tr("", "Prayer", "Oração")
+            val hits = paragraphs.indices.filter { paragraphs[it] == heading }.map { it + 1 }
+            val blocks = writtenGroups(hits, listOf(pn, am), cycle, 1)
+            if (blocks.size == 1 && cycle.all { formula -> paragraphs.count { it == formula } == 1 } &&
+                paragraphs.getOrNull(blocks.single().writtenParagraphs.last() + 1)?.startsWith(
+                    tr("", "On Thy spouses have compassion,", "Tende compaixão de vossas esposas,")) == true) blocks else emptyList()
+        } else emptyList()
         "novena-a-nuestra-senora-de-la-esperanza", "novena-a-san-gerardo-mayela" -> when (language) {
             AppLanguage.ES -> exact("Dios te salve, María. (3 veces)", threeHail)
             AppLanguage.PT -> exact("Ave-Maria (3 vezes)", threeHail)

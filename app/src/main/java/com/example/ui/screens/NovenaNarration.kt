@@ -79,7 +79,8 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
             edits[i - 1] = am
             edits[i] = gl
         }
-        "novena-al-corazon-sagrado-de-jesus", "novena-a-la-beata-chiara-badano" -> for (block in blocks) {
+        "novena-al-corazon-sagrado-de-jesus", "novena-a-la-beata-chiara-badano",
+        "novena-a-santa-teresita-del-nino-jesus" -> for (block in blocks) {
             edits[block.paragraph] = commonSteps(block) ?: return text
         }
         "novena-a-nuestra-senora-de-la-paz" -> {

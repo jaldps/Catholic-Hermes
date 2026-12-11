@@ -695,7 +695,10 @@ fun AppSheet(
                                 textAlign = if (compact) TextAlign.Start else TextAlign.Center,
                                 modifier = (if (compact) Modifier else Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 8.dp)).semantics { heading() })
                         }
-                        AppGlassIconButton(Icons.Outlined.Close, close, onDismiss, tag = "sheet_close")
+                        // A titleless portrait sheet delegates its header (and
+                        // close action) to its content, as before.
+                        if (compact || title != null) AppGlassIconButton(Icons.Outlined.Close, close, onDismiss, tag = "sheet_close")
+                        else Spacer(Modifier.size(0.dp))
                         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = if (compact) 0.dp else 8.dp)) {
                             content()
                             Spacer(Modifier.height(if (compact || footer != null) 16.dp else navInset + 16.dp))
@@ -718,7 +721,7 @@ fun AppSheet(
                         val closeButton = nodes[2].measure(loose.copy(maxWidth = 44.dp.roundToPx(), maxHeight = 44.dp.roundToPx()))
                         val handle = nodes[0].measure(loose.copy(minWidth = w, maxHeight = if (compact) 0 else constraints.maxHeight))
                         val trailing = if (inHeader) foot.width else closeButton.width
-                        val portraitHeaderInset = closeButton.width + 12.dp.roundToPx()
+                        val portraitHeaderInset = if (title != null) closeButton.width + 12.dp.roundToPx() else 0
                         val heading = nodes[1].measure(loose.copy(maxWidth = if (compact) (w - trailing - 40.dp.roundToPx()).coerceAtLeast(0) else (w - 2 * portraitHeaderInset).coerceAtLeast(0),
                             maxHeight = if (compact) header else if (title == null) 0 else constraints.maxHeight))
                         val portraitHeaderHeight = maxOf(heading.height, closeButton.height)
@@ -732,8 +735,10 @@ fun AppSheet(
                                 if (!inHeader) closeButton.placeRelative(w - closeButton.width - 12.dp.roundToPx(), (header - closeButton.height) / 2)
                             } else {
                                 handle.placeRelative(0, 0)
-                                if (title != null) heading.placeRelative((w - heading.width) / 2, handle.height + (portraitHeaderHeight - heading.height) / 2)
-                                closeButton.placeRelative((w - portraitHeaderInset).coerceAtLeast(0), handle.height + (portraitHeaderHeight - closeButton.height) / 2)
+                                if (title != null) {
+                                    heading.placeRelative((w - heading.width) / 2, handle.height + (portraitHeaderHeight - heading.height) / 2)
+                                    closeButton.placeRelative((w - portraitHeaderInset).coerceAtLeast(0), handle.height + (portraitHeaderHeight - closeButton.height) / 2)
+                                }
                             }
                             body.placeRelative(0, headingHeight)
                             if (footer != null) foot.placeRelative(if (inHeader) w - foot.width else 0, if (inHeader) (header - foot.height) / 2 else h - footerHeight)

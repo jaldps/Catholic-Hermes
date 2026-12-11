@@ -84,3 +84,7 @@ Fase 1: 215 estructurado (edccb7d9) y todavía no activo, 210 con crítica parci
 ## Continuación — lote 14 y secuencias del lector
 
 003 PT: nueve propias del impreso Vilariño 1923 recuperadas con dos lectores; 005: notas previas D4/D9, cuerpos intactos, decisión de recitación pendiente. 43 devociones con algún contador (seis nuevas secuencias). Matriz 792 filas, 581 pendientes de cotejo de fuente; ninguna verificada integralmente. Suite 22640: 115/116, fallo único al cerrar aviso previo a audio. Corregida colocación del botón en la hoja vertical, regresión en curso (95343). No se publica ni se declara fase cerrada. Los siete archivos ajenos siguen excluidos.
+
+## Continuación — calendario y lotes 15–16
+
+Commits db03e3de y 018ab1f5 publicados en ext/novena-restoration-r2; sesión 95343, 25/25 pruebas focalizadas, incluida cancelación de aviso que falló en 22640. No es nueva ejecución de las 116 anteriores. Correcciones de recordatorio D9, fecha inicial tras deshacer y propiedad de eventos de calendario. Lotes 15–16: 055/074/195/213/243, 63 campos prayer modificados, 077 solo notas; tres alternativas históricas separadas. Matriz 792 filas, 570 pendientes de cotejo, todas no certificadas. Candidata 195 PT 1926 no activa por derechos/pastoral. Continúa fase 5 con cuatro reglas de contador adicionales y regresión de hoja sin título; 23/23 pruebas focalizadas aprobadas en sesión 13314, 47 IDs con alguna regla. Fases 1–6 abiertas; no se reserva versión ni publica APK sin coordinador.
