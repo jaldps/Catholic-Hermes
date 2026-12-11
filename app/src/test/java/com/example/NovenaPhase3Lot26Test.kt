@@ -1,7 +1,9 @@
 package com.example
 
 import com.example.data.models.AppLanguage
+import com.example.data.models.LocalizedText
 import com.example.data.repository.NovenaCatalog
+import com.example.ui.screens.novenaCompleteEdition
 import com.example.ui.screens.novenaNarrationText
 import java.security.MessageDigest
 import org.junit.Assert.*
@@ -69,5 +71,29 @@ class NovenaPhase3Lot26Test {
         assertTrue(d.editorialNote.es.contains("nueve peticiones"))
         assertTrue(d.editorialNote.en.contains("not literal source titles"))
         assertTrue(d.editorialNote.pt.contains("não são incorporados"))
+    }
+
+    @Test fun ritaCompleteWitnessIsAvailableOnlyForTheFourDocumentedGaps() {
+        val n = catalog.preload("novena-a-santa-rita")
+        val expected = mapOf(AppLanguage.EN to setOf(4, 8, 9), AppLanguage.PT to setOf(5))
+        for (lang in AppLanguage.entries) {
+            for (day in 0..10) {
+                val edition = novenaCompleteEdition(n, lang, day)
+                if (day in expected[lang].orEmpty()) {
+                    assertNotNull(edition)
+                    assertEquals(lang, edition!!.language)
+                    assertEquals(n.days.first().editorialSourceFor(lang), edition.url)
+                } else assertNull(edition)
+            }
+        }
+        val withoutSource = n.copy(days = n.days.map {
+            if (it.dayNumber == 1) it.copy(editorialSourceUrls = LocalizedText("", "", "")) else it
+        })
+        val blankDay = n.copy(days = n.days.map {
+            if (it.dayNumber == 5) it.copy(prayer = it.prayer.copy(pt = "")) else it
+        })
+        assertNull(novenaCompleteEdition(withoutSource, AppLanguage.EN, 4))
+        assertNull(novenaCompleteEdition(withoutSource, AppLanguage.PT, 5))
+        assertNull(novenaCompleteEdition(blankDay, AppLanguage.PT, 5))
     }
 }

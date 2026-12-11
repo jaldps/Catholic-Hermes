@@ -75,3 +75,5 @@ El CSV de 32 filas conserva su valor de snapshot; se añaden tres combinaciones 
 | 132 PT | ocho propias | Paróquia São Sebastião de Afonso Cláudio https://www.paroquiasaosebastiao.org.br/site/novena-de-sao-sebastiao/; acreditar autor/edición y permiso. |
 | 210 PT | ocho meditaciones | CNP 2021 https://padrepauloricardo.org/blog/novena-em-honra-ao-sagrado-coracao-de-jesus y Oremus; no atribuir automáticamente autoría o titularidad. |
 35 combinaciones, 16 IDs. Ningún permiso nuevo inspeccionado, ninguna consulta enviada. 274 candidato 1869 documentado bibliográficamente, distinto de edición moderna reservada y sin activación. Ver evidencia G1 y grupo A.
+
+Lote 29: [cola operativa consolidada de 35 combinaciones](novena-source-evidence/lot29-2026-12-11/acciones-35.csv), validada contra la matriz y conservando las 32 filas del snapshot precedente; se incluyen las vías de contacto de 096 ES, 132 PT y 210 PT. No son 35 licencias demostradas como necesarias ni todas las ediciones pendientes. Se mantienen los estados documentales y no se ha contactado a titulares o intermediarios.

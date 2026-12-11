@@ -1,0 +1,7 @@
+# 274 — comprobación bibliográfica directa (11-12-2026, lote 29)
+
+La Biblioteca Histórica Marqués de Valdecilla de la Universidad Complutense de Madrid, en su página [El libro científico polaco y la colección de Polonica. Más información](https://biblioteca.ucm.es/historica/el-libro-cientifico-polaco-mas-informacion), lista expresamente la obra de Antonio de Paredes, Aguascalientes, 1869, reimpresión por Higinio Aleriano, signatura **BH FG 3549**, en la sección de impresos relativos a Polonia. Comprobación directa de la página HTML. El registro de [Google Play Books](https://play.google.com/store/books/details/Antonio_de_Paredes_S_I_Novena_a_la_gloriosa_santa?id=LXWQW2PNjKEC) confirma autor atribuido y fecha de edición, y corresponde al identificador del facsímil usado en el informe oficial.
+
+Esto corrobora la identificación bibliográfica del testigo, no el año de composición, ni una licencia eclesiástica, ni la fidelidad de cada línea de la transcripción. No se ha vuelto a inspeccionar directamente la totalidad de las imágenes del impreso; la laguna de pp. 16–17, la rúbrica ambigua y la presentación del prólogo permanecen abiertas. La segunda fuente académica localizada (Bibliotheca Nostra 4/2017, p. 134) no se utiliza como prueba visual porque el servicio de captura del PDF no pudo acceder a esa página. No se confunde el catálogo bibliográfico con una autorización de reproducción.
+
+El candidato histórico anotado y el activo moderno 274 permanecen sin modificación. No se activan variantes ni se declara cotejo integral.

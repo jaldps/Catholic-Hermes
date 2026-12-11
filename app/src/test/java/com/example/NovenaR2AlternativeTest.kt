@@ -3,6 +3,8 @@ package com.example
 import com.example.data.models.AppLanguage
 import com.example.data.repository.NovenaCatalog
 import com.example.ui.screens.CommonPrayer
+import com.example.ui.screens.NovenaCompleteEdition
+import com.example.ui.screens.label
 import com.example.ui.screens.commonPrayerText
 import com.example.ui.screens.novenaCompleteEdition
 import com.example.ui.screens.novenaCountBlocks
@@ -46,6 +48,19 @@ class NovenaR2AlternativeTest {
     private fun paragraphs(raw: String) = raw.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
     private fun sha(raw: String) = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
         .joinToString("") { "%02x".format(it.toInt() and 255) }
+
+    @Test fun completeEditionLabelsIdentifySourceLanguageInEveryReaderLanguage() {
+        val expected = listOf(
+            listOf("Leer edición completa (en español)", "Read the complete edition (Spanish)", "Ler edição completa (em espanhol)"),
+            listOf("Leer edición completa (en inglés)", "Read the complete edition (English)", "Ler edição completa (em inglês)"),
+            listOf("Leer edición completa (en portugués)", "Read the complete edition (Portuguese)", "Ler edição completa (em português)")
+        )
+        AppLanguage.entries.forEachIndexed { sourceIndex, source ->
+            AppLanguage.entries.forEachIndexed { readerIndex, reader ->
+                assertEquals(expected[sourceIndex][readerIndex], NovenaCompleteEdition("https://example.org", source).label(reader))
+            }
+        }
+    }
 
     @Test fun originalFamiliesAreRecoveredExactlyWithoutClaimingCompleteRestoration() {
         val cases = listOf(

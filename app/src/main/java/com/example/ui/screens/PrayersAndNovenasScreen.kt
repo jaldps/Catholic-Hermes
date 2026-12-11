@@ -2818,9 +2818,7 @@ internal fun NovenaDayView(
                             val uriHandler = LocalUriHandler.current
                             var browserFailed by remember(completeEdition.url) { mutableStateOf(false) }
                             AppSecondaryCapsule(
-                                label = if (completeEdition.language == AppLanguage.ES)
-                                    currentLanguage.pick("Leer edición completa (en español)", "Read the complete edition (Spanish)", "Ler edição completa (em espanhol)")
-                                else currentLanguage.pick("Leer edición completa (en inglés)", "Read the complete edition (English)", "Ler edição completa (em inglês)"),
+                                label = completeEdition.label(currentLanguage),
                                 onClick = { browserFailed = runCatching { uriHandler.openUri(completeEdition.url) }.isFailure },
                                 modifier = Modifier.semantics {
                                     stateDescription = currentLanguage.pick("Se abre en el navegador", "Opens in browser", "Abre no navegador")

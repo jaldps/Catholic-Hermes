@@ -5,6 +5,12 @@ import com.example.data.models.Novena
 
 internal data class NovenaCompleteEdition(val url: String, val language: AppLanguage)
 
+internal fun NovenaCompleteEdition.label(readerLanguage: AppLanguage): String = when (language) {
+    AppLanguage.ES -> readerLanguage.pick3("Leer edición completa (en español)", "Read the complete edition (Spanish)", "Ler edição completa (em espanhol)")
+    AppLanguage.EN -> readerLanguage.pick3("Leer edición completa (en inglés)", "Read the complete edition (English)", "Ler edição completa (em inglês)")
+    AppLanguage.PT -> readerLanguage.pick3("Leer edición completa (en portugués)", "Read the complete edition (Portuguese)", "Ler edição completa (em português)")
+}
+
 /** A complete-edition link must match the specific abridged witness, not just any source note. */
 internal fun novenaCompleteEdition(novena: Novena, language: AppLanguage, day: Int): NovenaCompleteEdition? {
     val (url, sourceLanguage) = when (novena.id) {
@@ -31,6 +37,17 @@ internal fun novenaCompleteEdition(novena: Novena, language: AppLanguage, day: I
         "novena-al-corazon-sagrado-de-jesus" -> {
             if (language != AppLanguage.PT) return null
             "https://padrepauloricardo.org/blog/novena-em-honra-ao-sagrado-coracao-de-jesus" to AppLanguage.PT
+        }
+        "novena-a-santa-rita" -> when (language) {
+            AppLanguage.EN -> {
+                if (day !in setOf(4, 8, 9)) return null
+                "https://catholicnovenaapp.com/novenas/st-rita-novena/" to AppLanguage.EN
+            }
+            AppLanguage.PT -> {
+                if (day != 5) return null
+                "https://catholicnovenaapp.com/pt/novenas/novena-a-santa-rita/" to AppLanguage.PT
+            }
+            AppLanguage.ES -> return null
         }
         else -> return null
     }
