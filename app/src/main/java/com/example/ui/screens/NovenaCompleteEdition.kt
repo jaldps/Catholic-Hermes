@@ -14,6 +14,8 @@ internal fun novenaCompleteEdition(novena: Novena, language: AppLanguage, day: I
         }
         "novena-a-maria-reina-de-los-apostoles" ->
             "https://catholicnovenaapp.com/novenas/mary-queen-of-the-apostles-novena/" to AppLanguage.EN
+        "novena-a-santa-cristina-la-admirable" ->
+            "https://catholicnovenaapp.com/es/novenas/novena-a-santa-cristina-la-admirable/" to AppLanguage.ES
         "novena-a-san-judas-tadeo" -> {
             if (language != AppLanguage.ES) return null
             "https://www.ewtn.com/es/oracion/novena-a-san-judas-tadeo" to AppLanguage.ES

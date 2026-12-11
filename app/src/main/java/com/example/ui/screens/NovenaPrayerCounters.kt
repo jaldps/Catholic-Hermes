@@ -99,6 +99,20 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
         .map { commonPrayerText(it, language) }
     return when (id) {
+        "novena-a-maria-reina-de-los-apostoles" -> if (paragraphs.size == 13 &&
+            paragraphs[2] == tr("(menciona tu petición aquí…)", "(mention request here…)", "(mencione o pedido aqui…)") &&
+            paragraphs[6] == tr("Amén.", "Amen.", "Amém.") &&
+            paragraphs[10] == tr("María, Reina de los Apóstoles, ruega por nosotros.", "Mary, Queen of the Apostles, pray for us.", "Maria, Rainha dos Apóstolos, rogai por nós.") &&
+            cycle.all { f -> paragraphs.count { it == f } == 1 }) {
+            writtenGroups(listOf(6), listOf(pn, am, gl), cycle, 1)
+        } else emptyList()
+        "novena-a-santa-cristina-la-admirable" -> if (paragraphs.size == 12 &&
+            paragraphs[3] == tr("(menciona tu petición aquí…)", "(mention request here…)", "(mencione o pedido aqui…)") &&
+            paragraphs[5].startsWith(tr("Oh gloriosa Santa Cristina", "O glorious Saint Christina", "Ó gloriosa Santa Cristina")) &&
+            paragraphs[9] == tr("Santa Cristina la Admirable, ruega por nosotros.", "St Christina the Astonishing, pray for us.", "Santa Cristina, a Admirável, rogai por nós.") &&
+            cycle.all { f -> paragraphs.count { it == f } == 1 }) {
+            writtenGroups(listOf(5), listOf(pn, am, gl), cycle, 1)
+        } else emptyList()
         "novena-a-la-virgen-de-la-caridad-de-cobre" -> if (language != AppLanguage.ES &&
             paragraphs.size == 18 && paragraphs[8] == tr("", "Memorare", "Lembrai-vos") &&
             paragraphs[11] == tr("", "Amen.", "Amém.") &&

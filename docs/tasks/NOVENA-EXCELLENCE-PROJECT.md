@@ -93,3 +93,6 @@ Commits db03e3de y 018ab1f5 publicados en ext/novena-restoration-r2; sesión 953
 ## Continuación — lote 17 y copias de seguridad
 
 011/016/039: restituciones acotadas con crítica textual favorable, precisiones y límites en informe Fase 2. 50 IDs con alguna regla ritual. Se normalizan padres huérfanos y completitud de copias por metadatos del catálogo, conservando historia y fechas desconocidas. Sesión 43369: 61/61 pruebas dirigidas, integridad incluida. Matriz 792 combinaciones, 563 pendientes de cotejo, ninguna certificada integralmente. Derechos, Rosario completo, revisión competente e integración/publicación coordinadas pendientes. Fases 1–6 siguen abiertas.
+
+
+## Continuación — lote 18. 015 PT incompleta documentada; 025 y 151 fórmulas comunes restituidas; 202 bloqueo concreto de derechos, cuerpo intacto. 556 combinaciones pendientes de cotejo de fuente, 792 no certificadas integralmente. 52 IDs con reglas. Suite 47389: 153/153 en 35 clases. No GO de publicación.
