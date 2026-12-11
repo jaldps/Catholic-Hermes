@@ -10,3 +10,6 @@ Respuesta a `NOVENA-COORDINATOR-REQUEST-LOT36.md` (rama de Chaty). Candidatos so
 
 Informes y SHA-256 por novena en `INFORME-<id>.txt`. Formato: se conservó el del cuerpo vigente (JSON compacto) para minimizar el diff; `editorialNote` enmendada donde la frase anterior quedó falsa.
 SHA-256: 071 `844633d09fa794531eadca6eb5eda99eb442f411f320c545161d97906cfcd979` · 135 `8a93a23a8368cce4b3139619795ebe1debe401c239303b482806827544ad6c12` · 161 `6e0b087261667cb6f1ce321323c9ba334c5494f156b5aa3ac1ea773412996451`
+
+## Decisión del propietario (11-12-2026)
+El «© 2025» del pie del sitio del Saint Michael Center no basta como reserva expresa sobre sus folletos PDF (que no llevan aviso). Las frases restituidas en 071 y 135 **se mantienen**; deja de ser una decisión pendiente. Se sigue sin afirmar dominio público: se cita la fuente. 161 conserva su pendiente de origen (edición francesa no hallada).
