@@ -96,7 +96,27 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     val threeFather = repeated(3, father)
     val threeGlory = repeated(3, glory)
     val threeInvocation = repeated(3, invocation)
+    val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
+        .map { commonPrayerText(it, language) }
     return when (id) {
+        "novena-a-la-virgen-de-la-caridad-de-cobre" -> if (language != AppLanguage.ES &&
+            paragraphs.size == 18 && paragraphs[8] == tr("", "Memorare", "Lembrai-vos") &&
+            paragraphs[11] == tr("", "Amen.", "Amém.") &&
+            paragraphs[15] == tr("", "Our Lady of Charity, pray for us!", "Nossa Senhora da Caridade, rogai por nós!") &&
+            cycle.all { f -> paragraphs.count { it == f } == 1 }) {
+            writtenGroups(listOf(11), listOf(pn, am, gl), cycle, 1)
+        } else emptyList()
+        "novena-a-la-virgen-del-rosario" -> if (language == AppLanguage.ES && paragraphs.size == 26 &&
+            paragraphs[7] == "Súplica a la Virgen" && paragraphs[9] == "(menciona tu petición aquí…)" &&
+            paragraphs[19] == "Consagración a la Virgen" && cycle.all { f -> paragraphs.count { it == f } == 3 }) {
+            writtenGroups(listOf(9), threeFather + threeHail + threeGlory, cycle.flatMap { f -> List(3) { f } }, 1)
+        } else emptyList()
+        "novena-a-nuestra-senora-de-walsingham" -> if (paragraphs.size == 58 &&
+            paragraphs[2].startsWith(tr("Espíritu Santo, alma de mi alma", "Holy Spirit, soul of my soul", "Espírito Santo, alma da minha alma")) &&
+            paragraphs[7] == tr("Letanía de Nuestra Señora de Walsingham", "Litany of Our Lady of Walsingham", "Ladainha de Nossa Senhora de Walsingham") &&
+            cycle.all { f -> paragraphs.count { it == f } == 1 }) {
+            writtenGroups(listOf(2), listOf(pn, am, gl), cycle, 1)
+        } else emptyList()
         "novena-a-nuestra-senora-del-buen-suceso" -> {
             val groups = exact(tr("Reza un Padre nuestro, un Dios te salve, María y un Gloria al Padre",
                 "Pray one Our Father, one Hail Mary, and one Glory Be",

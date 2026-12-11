@@ -1,6 +1,9 @@
 package com.example.data.backup
 
 import com.example.data.local.*
+import com.example.data.diagnostics.AppLog
+import com.example.data.diagnostics.LogEvent
+import com.example.data.repository.NovenaCatalog
 import java.security.MessageDigest
 
 /** Conservative/idempotent union. No counter is blindly added to a copy of itself. */
@@ -18,22 +21,37 @@ internal object BackupMerge {
         return map.values.toList()
     }
 
-    /** Old bitmasks (days 1–31) become portable completion rows; dates remain unknown, never invented. */
-    fun canonicalDays(data: BackupData): BackupData {
+    /** Old bitmasks (days 1–31) and orphan days become portable rows, without inventing dates. */
+    fun canonicalDays(data: BackupData, catalog: NovenaCatalog = NovenaCatalog.default): BackupData {
+        // Validate before deduplicating or shifting; do not hide damaged local records.
+        BackupValidation.validateNovenaRows(data)
         val days = data.novenaDays.associateByTo(linkedMapOf()) { it.novenaId to it.dayNumber }
         data.novenaProgress.forEach { progress ->
             (1..31).filter { progress.currentDay and (1 shl (it-1)) != 0 }.forEach { day ->
                 days.putIfAbsent(progress.novenaId to day, NovenaDayCompletionEntity(progress.novenaId,day,0L))
+                if (days.size > BackupValidation.MAX_ROWS) throw BackupException(BackupError.INVALID_FILE)
             }
         }
         val grouped = days.values.groupBy { it.novenaId }
-        val masks = days.values.filter { it.dayNumber <= 31 }.groupBy { it.novenaId }.mapValues { (_,rows) ->
-            rows.fold(0) { value,d -> value or (1 shl (d.dayNumber-1)) }
+        val parents = data.novenaProgress.associateByTo(linkedMapOf()) { it.novenaId }
+        for (id in grouped.keys) {
+            parents.putIfAbsent(id, NovenaProgressEntity(id,0,"",0L,0L,false))
+            if (parents.size > BackupValidation.MAX_ROWS) throw BackupException(BackupError.INVALID_FILE)
         }
-        return data.copy(novenaDays = days.values.toList(), novenaProgress = data.novenaProgress.map { p ->
-            val mask = grouped[p.novenaId].orEmpty().filter { it.dayNumber <= 31 }
-                .fold(0) { value, d -> value or (1 shl (d.dayNumber-1)) }
-            p.copy(currentDay=mask)
+        val required = if (parents.isEmpty()) emptyMap() else try {
+            catalog.requiredDayNumbers
+        } catch (error: Exception) {
+            // A broken or unavailable catalog must not prevent a personal-data backup.
+            AppLog.failure(LogEvent.NOVENA_CATALOG, error)
+            emptyMap()
+        }
+        return data.copy(novenaDays = days.values.toList(), novenaProgress = parents.values.map { p ->
+            val completed = grouped[p.novenaId].orEmpty().mapTo(hashSetOf()) { it.dayNumber }
+            val mask = completed.filter { it in 1..31 }
+                .fold(0) { value, day -> value or (1 shl (day-1)) }
+            val expected = required[p.novenaId]?.takeIf { it.isNotEmpty() }
+            // Unknown IDs retain their historical flag; suspended known IDs retain all history.
+            p.copy(currentDay=mask, isCompleted=expected?.all { it in completed } ?: p.isCompleted)
         })
     }
 

@@ -82,12 +82,23 @@ class NovenaCatalog(private val open: (String) -> InputStream) {
         return result
     }
 
-    val allNovenas: List<Novena> by lazy {
+    private val metadata: List<NovenaMetadata> by lazy {
         val entries = open("index.json").bufferedReader().use { metadataAdapter.fromJson(it.readText()) } ?: error("Novena index missing")
         require(entries.map { it.id }.distinct().size == entries.size)
+        entries.forEach { entry ->
+            require(entry.dayNumbers.distinct().size == entry.dayNumbers.size && entry.dayNumbers.all { it > 0 })
+        }
+        entries
+    }
+
+    /** History uses the full index, including suspended editions; no prayer or provenance files are needed. */
+    internal val requiredDayNumbers: Map<String, List<Int>> by lazy {
+        metadata.associate { it.id to it.dayNumbers }
+    }
+
+    val allNovenas: List<Novena> by lazy {
         val provenance = loadProvenance()
-        entries.map { metadata ->
-            require(metadata.dayNumbers.distinct().size == metadata.dayNumbers.size && metadata.dayNumbers.all { it > 0 })
+        metadata.map { metadata ->
             Novena(metadata.id,metadata.title,metadata.patron,metadata.category,metadata.description,
                 metadata.miraculousHistory,metadata.promises,
                 CatalogDays(metadata.dayNumbers) { loadBody(metadata) },metadata.imageUrl,metadata.tags,provenance[metadata.id])

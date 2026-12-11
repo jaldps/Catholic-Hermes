@@ -64,3 +64,12 @@ Sesión 95343 BUILD SUCCESSFUL 11m56s, salida 0: 25/25 pruebas (AtomicPersonalPr
 055 ES: tres AM y ciclo final escrito; 074 EN: tres Glorias separados por invocaciones; 195 ES: tres AM escritas y PT: un ciclo abreviado (no 24 Glorias); 243 EN/PT: PN/AM escritos tras propia. Total 47 IDs con alguna regla. Sin duplicar las fórmulas escritas. AppSheet vertical con título conserva cierre visible; sin título mantiene comportamiento anterior para no duplicar cabecera/cierre propio. No se afirma que toda hoja sin título tenga botón nativo.
 
 Sesión 13314, BUILD SUCCESSFUL 10m33s, salida 0: 23/23 (NovenaAssetIntegrityTest 1, NovenaNarrationTest 7, NovenaPhase3Lot15And16Test 4, NovenaPrayerCountersTest 9, NovenaProvenanceUiTest 2). Cero fallos, errores y omitidas; prueba de cierre delegado y de aviso previo aprobadas. No suite amplia ni hardware. Fases abiertas.
+
+
+## Lote 09 — secuencias escritas y coherencia de copias (11-12-2026)
+
+Añadidos 011 EN/PT (un ciclo tras Memorare), 016 ES (tres grupos escritos tras petición) y 039 ES/EN/PT (un ciclo antes de letanía). Anclas por estructura exacta, recuento de fórmulas y rechazo de extra Gloria; narración no duplica lo escrito. 016 EN/PT queda guía, sin contador de Rosario completo. Total 50 IDs con alguna regla revisada, no cobertura total de rúbricas.
+
+BackupMerge.canonicalDays valida claves, días y límites antes de asociar; expande bitmask heredado sin inventar fechas, crea padres de completitudes huérfanas con fecha cero, recalcula isCompleted por todos los días del índice cuando el ID es conocido, incluyendo historia suspendida. Conserva semántica de IDs desconocidos y unión conservadora/idempotente; sin cambiar esquema. NovenaCatalog comparte metadatos lazy del índice sin cargar cuerpos ni procedencia. Si falla índice se registra NOVENA_CATALOG y se mantiene bandera histórica. Límite de 100000 tras expansión y padres; pruebas adicionales de ese límite y fallback aún convenientes. Crítica de worker-7 sobre parche y pruebas.
+
+Sesión 43369: BUILD SUCCESSFUL en 10m57s, 61 pruebas, 0 fallos/errores/omitidas: BackupCoreTest 24, GlobalSearchIndexTest 14, NovenaAssetIntegrityTest 1, NovenaCatalogLoadingTest 2, NovenaIndexJourneyTest 1, NovenaNarrationTest 7, NovenaPhase3Lot17Test 3, NovenaPrayerCountersTest 9. KSP emitió excepción AWT secundaria sin impedir compilación ni pruebas; no se interpreta como fallo de suite. No demuestra hardware, persistencia duradera de contadores ni sincronización física.

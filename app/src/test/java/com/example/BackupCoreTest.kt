@@ -14,6 +14,7 @@ import com.example.data.practices.FirstMonthSeries
 import com.example.data.practices.FirstMonthSeriesCodec
 import com.example.data.models.AppLanguage
 import com.example.data.reminders.ReminderStore
+import com.example.data.repository.NovenaCatalog
 import com.example.data.temptation.TemptationStore
 import com.example.data.models.RosaryMysteryType
 import com.example.ui.screens.RosarySessionStore
@@ -356,6 +357,120 @@ class BackupCoreTest {
         target.service.apply(prepared,RestoreMode.REPLACE)
         assertEquals(setOf(1,32,54),target.dao.novenaDays().map { it.dayNumber }.toSet())
         assertTrue(target.dao.novenaDays().all { it.completedAt==0L })
+    }
+
+    @Test fun orphanNovenaDaysAcquireParentsWithoutInventingDatesInPreviewAndRestore() = runBlocking {
+        val source = device("source"); val target = device("target")
+        val known = "novena-del-rosario-de-54-dias"
+        val unknown = "future-novena"
+        val completions = listOf(
+            NovenaDayCompletionEntity(known,54,123L),
+            NovenaDayCompletionEntity(unknown,275,456L),
+            NovenaDayCompletionEntity(unknown,2,0L)
+        )
+        // A valid historical file can contain completions without a parent.
+        val raw = source.service.snapshot().copy(novenaProgress=emptyList(),novenaDays=completions)
+        val prepared = target.service.preview(BackupCodec().encrypt(raw,password.toCharArray()),password.toCharArray())
+        assertEquals(2,prepared.summary.activeNovenas)
+        assertEquals(2,prepared.summary.novenas)
+        assertEquals(completions.toSet(),prepared.data.novenaDays.toSet())
+        val parents = prepared.data.novenaProgress.associateBy { it.novenaId }
+        assertEquals(NovenaProgressEntity(known,0,"",0L,0L,false),parents[known])
+        assertEquals(NovenaProgressEntity(unknown,2,"",0L,0L,false),parents[unknown])
+        target.service.apply(prepared,RestoreMode.REPLACE)
+        assertEquals(parents,target.dao.novenaProgress().associateBy { it.novenaId })
+        assertEquals(completions.toSet(),target.dao.novenaDays().toSet())
+        target.service.apply(prepared,RestoreMode.MERGE)
+        assertEquals(parents,target.dao.novenaProgress().associateBy { it.novenaId })
+        assertEquals(completions.toSet(),target.dao.novenaDays().toSet())
+    }
+
+    @Test fun complementaryNovenaBackupsRecalculateCompletionWithoutLosingHistory() = runBlocking {
+        val source = device("source"); val target = device("target")
+        val id = "novena-del-rosario-de-54-dias"
+        source.dao.putNovenaProgress(listOf(NovenaProgressEntity(id,0,"Incoming intention",200L,600L,false)))
+        target.dao.putNovenaProgress(listOf(NovenaProgressEntity(id,0,"Local intention",100L,500L,false)))
+        source.dao.putNovenaDays((27..54).map { NovenaDayCompletionEntity(id,it,2000L+it) })
+        target.dao.putNovenaDays((1..27).map { NovenaDayCompletionEntity(id,it,1000L+it) })
+        assertFalse(source.service.snapshot().novenaProgress.single().isCompleted)
+        assertFalse(target.service.snapshot().novenaProgress.single().isCompleted)
+        val prepared = target.service.preview(source.service.export(password.toCharArray()),password.toCharArray())
+        target.service.apply(prepared,RestoreMode.MERGE)
+        val once = stable(target.service.snapshot())
+        val parent = target.dao.novenaProgress().single()
+        assertTrue(parent.isCompleted)
+        assertEquals(Int.MAX_VALUE,parent.currentDay)
+        assertEquals(100L,parent.startDate)
+        assertEquals(600L,parent.lastUpdated)
+        assertEquals("Local intention\n\nIncoming intention",parent.personalIntention)
+        assertEquals((1..54).toSet(),once.novenaDays.map { it.dayNumber }.toSet())
+        assertEquals(1027L,once.novenaDays.single { it.dayNumber==27 }.completedAt)
+        assertEquals(0,PreparedBackup(once).summary.activeNovenas)
+        target.service.apply(prepared,RestoreMode.MERGE)
+        assertEquals(once,stable(target.service.snapshot()))
+    }
+
+    @Test fun canonicalCompletionUsesOnlyIndexDayNumbersIncludingSuspendedHistory() = runBlocking {
+        val source = device("source")
+        val opened = mutableListOf<String>()
+        val catalog = NovenaCatalog { file ->
+            opened += file
+            check(file=="index.json") { "Backup must never open prayer or provenance files" }
+            source.context.assets.open("novenas/index.json")
+        }
+        val triduum = "triduo-a-san-expedito"
+        val long = "novena-de-9-meses-de-la-anunciacion"
+        val suspended = "novena-de-liberacion-de-maldiciones-ancestrales"
+        val incomplete = "novena-a-cristo-rey"
+        val unknown = "future-novena"
+        val parents = listOf(
+            NovenaProgressEntity(triduum,7,"Legacy",0L,0L,false),
+            NovenaProgressEntity(long,0,"Long",123L,456L,false),
+            NovenaProgressEntity(suspended,0,"Historical",0L,789L,false),
+            NovenaProgressEntity(incomplete,0,"Incomplete",10L,20L,true),
+            NovenaProgressEntity(unknown,1,"Unknown",0L,0L,true)
+        )
+        val days = (1..275).map { NovenaDayCompletionEntity(long,it,it.toLong()) } +
+            (1..144).map { NovenaDayCompletionEntity(suspended,it,0L) } +
+            ((1..8).toList()+54).map { NovenaDayCompletionEntity(incomplete,it,0L) } +
+            NovenaDayCompletionEntity(unknown,999,12L)
+        val raw = source.service.snapshot().copy(novenaProgress=parents,novenaDays=days)
+        val result = BackupMerge.canonicalDays(raw,catalog)
+        val byId = result.novenaProgress.associateBy { it.novenaId }
+        assertEquals(listOf("index.json"),opened)
+        assertEquals(0,catalog.cachedBodyCount())
+        assertTrue(byId.getValue(triduum).isCompleted)
+        assertTrue(byId.getValue(long).isCompleted)
+        assertTrue(byId.getValue(suspended).isCompleted)
+        // Having nine rows is not sufficient if required day 9 is absent.
+        assertFalse(byId.getValue(incomplete).isCompleted)
+        assertTrue(byId.getValue(unknown).isCompleted)
+        assertEquals(parents.last(),byId.getValue(unknown))
+        assertEquals(parents[2].copy(currentDay=Int.MAX_VALUE,isCompleted=true),byId.getValue(suspended))
+        assertTrue(result.novenaDays.containsAll(days))
+        assertEquals(setOf(1,2,3),result.novenaDays.filter { it.novenaId==triduum }.map { it.dayNumber }.toSet())
+        assertTrue(result.novenaDays.filter { it.novenaId==triduum }.all { it.completedAt==0L })
+        assertEquals(result,BackupMerge.canonicalDays(result,catalog))
+        assertEquals(listOf("index.json"),opened)
+    }
+
+    @Test fun canonicalizationRejectsInvalidDaysAndDuplicateKeysBeforeNormalization() = runBlocking {
+        val source = device("source")
+        val raw = source.service.snapshot()
+        val id = "future-novena"
+        for (invalidDay in listOf(0,-1,10_001)) {
+            expect(BackupError.INVALID_FILE) {
+                BackupMerge.canonicalDays(raw.copy(novenaDays=listOf(NovenaDayCompletionEntity(id,invalidDay,0L))))
+            }
+        }
+        val day = NovenaDayCompletionEntity(id,54,0L)
+        expect(BackupError.INVALID_FILE) {
+            BackupMerge.canonicalDays(raw.copy(novenaDays=listOf(day,day.copy(completedAt=123L))))
+        }
+        val parent = NovenaProgressEntity(id,0,"",0L,0L,false)
+        expect(BackupError.INVALID_FILE) {
+            BackupMerge.canonicalDays(raw.copy(novenaProgress=listOf(parent,parent.copy(personalIntention="Other"))))
+        }
     }
 
     @Test fun formatAndWorkFactorAreBoundedBeforeKeyDerivationAndMetadataIsAuthenticated() = runBlocking {
