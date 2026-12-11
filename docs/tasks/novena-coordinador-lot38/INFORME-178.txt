@@ -1,0 +1,37 @@
+INFORME 178 - Novena a Santa Margarita de Castello (LOT38)
+Fecha de consulta: 2026-12-11. Base R2 611f2bb0. Solo lectura; nada modificado en /home/user/catholic-hermes.
+
+RESULTADO: BLOQUEO CONCRETO. No se entrega candidato (178-candidate.json no existe): no hay testigo de la familia instalada sin reserva expresa, y reconstruir la invocacion estaria prohibido.
+
+1. Que falta (vigente in/178.json)
+Los 9 dias (campos meditation y prayer, es/en/pt) empiezan por la formula trinitaria + Amen + "In particular I ask for the following intention / (mention request here...)". Falta la invocacion inicial a la santa que antecede a esa formula.
+Contenido de la invocacion segun el testigo Intercede (solo resumen y fragmento de <125 caracteres; NO se transcribe ni se usa como fuente): se dirige a la santa («O Saint Margaret, who lived life's trials with patience and trust ...»), alude a que convirtio sus discapacidades en camino de salvacion propia y ajena, y pide que interceda para reconocer la voluntad de Dios en toda circunstancia y tener fuerza para aceptarla. Los cuerpos vigentes si conservan los parrafos comunes posteriores (O God who illumined..., Padre nuestro, Ave Maria, Gloria, invocacion final).
+
+2. Testigos hallados y descartados
+a) catholicnovenaapp.com/novenas/st-margaret-of-castello-novena/ (Intercede). Localizacion: intro de cada dia. Pie: «© 2017-2026 Intercede - The Catholic Novena App». Reserva expresa: descalificado como fuente. Autor/edicion: no constan.
+b) devotionsite.com/n/2976/ST-MARGARET-OF-CASTELLO-NOVENA- . Contiene la misma familia textual (confirmado: «In particular I ask for the following intention» y «O God, who illumined the heart of St Margaret» en la intro de cada dia, y la invocacion con «recognise God's will in every circumstance of my life», ortografia britanica). Pie: «2026 All Rights Reserved» (sitio vinculado a Holy Ghost Cathedral, Enugu; sin autor del texto ni edicion). «All rights reserved» es reserva expresa: descalificado. Es ademas un agregador sin edicion identificada, y parece copia de Intercede (no comprobado el sentido de la copia).
+c) littlemargaret.org/novena/ (Little Margaret Guild, «Copyright © 2018 Little Margaret Guild»; ademas «© 2026 Saint Margaret of Castello»). Es otra familia: Dia 1 «in embracing your life just as it was, you gave us an example of resignation to the will of God», colecta «O God, by whose will the blessed virgin, Margaret, was blind from birth...», cierre «Jesus, Mary, Joseph, glorify...». No contiene «In particular I ask» ni «illumined». (c) expreso y texto no identico: no restituye.
+d) praymorenovenas.com/margaret-of-castello-novena : otra redaccion («Dear God, thank You for the gift of life...»), «Copyright © 2010-2026 ... All Rights Reserved». Descartado.
+e) maryourhelp.org/novena-to-blessed-margaret-of-castello.html : familia Dominica/Guild; «Copyright © Mary Our Help. All rights reserved». Descartado.
+f) Sin leer por bloqueo/redireccion: op.org/?p=12065 (404), soul-candy.info/?p=9510 (403). sacredheartlawrence.org/?p=4604 se leyo: solo colecta y oracion del Calendario General OP, sin novena ni «In particular».
+
+3. Busquedas de testigo sin reserva (resultado: ninguno)
+- WebSearch con frases de la invocacion, de la colecta «illumined the heart...Thy Divine light» y de la formula «In particular I ask...»: solo aparecen Intercede y devotionsite.
+- API de texto completo de archive.org (be-api.us.archive.org/fts): 0 resultados para «illumined the heart of St Margaret» y «Margaret of Castello» + «lived life's trials»; la frase «In particular I ask for the following intention» devolvio respuesta vacia (no concluyente).
+- saintmichaelusa.org: busqueda interna sin resultados para Margaret of Castello; no hay folleto PDF SMC de esta santa hallado. Parroquias/libros: no aparece ninguno con la familia instalada. No se pudo consultar HathiTrust ni Google Books (no intentado en este lote; limites ya documentados en OMISIONES.md). Que no haya hallazgo no prueba que no exista.
+Ademas, la propia invocacion no parece anterior a la app Intercede (2017); la familia no tiene origen historico comprobado.
+
+4. Alternativa distinta con cotejo verificable (NO activada, NO restituye el pasaje)
+Novena dominica «Novena to Bl. Margaret of Castello» (PDF, 6 pp., Mission of Jesus): https://missionofjesus.com/moj2/wp-content/uploads/2020/04/Novena-to-Bl.-Margaret-of-Castello.pdf . Creado con InDesign el 2020-04-13. Verificado con pdftotext: sin ©, sin «rights», sin imprimatur en el texto (consulta 2026-12-11; ausencia de aviso no prueba derecho). Dia 1: «O Blessed Margaret of Castello, in embracing your life just as it was, you gave us an example of resignation to the will of God ... Obtain for me the grace to recognize the will of God in all that may happen to me...» + «Let us pray... O God by whose will the blessed virgin, Margaret, was blind from birth ...» + «Jesus, Mary, Joseph, glorify your servant...» + PN/AM/Gloria. Es el mismo texto que la familia del Little Margaret Guild (coincide en los pasajes comparados; no cotejado dia a dia en 9 dias). Tematicamente cumple lo que describia la omision (aceptar/discernir la voluntad de Dios en las pruebas), pero es una oracion DISTINTA: seria variante (reemplazo de familia), no restauracion, y mezclaria dos novenas. Autor/titular: no constan en el PDF (el sitio Mission of Jesus no se reviso). Traducciones ES/PT: no existen en el PDF; habria que traducirlas fielmente y declararlas como propias. Decision del dueno/critic: no aplicada.
+Alternativa litúrgica menor: colecta del Calendario General OP «O God, by whose will the blessed virgin Margaret was blind from birth...» (sacredheartlawrence.org/?p=4604, sin aviso de derechos visible; traduccion inglesa sin edicion declarada).
+
+5. Diferencias por dia/idioma
+Sin candidato no hay diff. El vigente es identico en estructura los 9 dias (formula inicial sin antecedente) en ES/EN/PT; no se detectaron diferencias por dia en lo leido (revisado dia 1; no se hizo comparacion exhaustiva de los 9). Los textos ES/PT vigentes no tienen aun invocacion; traduccion propia posible solo si aparece un testigo EN reutilizable.
+
+6. Que se comprobo de verdad y que no
+Comprobado: pies de derechos de a, b, c, d, e (via WebFetch, resumen del modelo; no HTML crudo); texto del PDF de Mission of Jesus (pdftotext). No comprobado: edicion/autor original, permiso de Intercede/devotionsite, contenido de los dias 2-9 de alternativas, verificacion en dispositivo.
+
+7. Siguiente paso posible (decision humana)
+(i) pedir permiso a Intercede para citar la invocacion; (ii) aprobar la variante dominica (Mission of Jesus / OP) con traduccion propia; (iii) mantener la nota editorial actual de omision.
+
+SHA-256 del candidato: no aplica (no hay candidato).

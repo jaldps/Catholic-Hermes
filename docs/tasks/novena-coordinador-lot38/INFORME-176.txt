@@ -1,0 +1,39 @@
+INFORME 176 - Novena a Santa Liduvina (Lydwine de Schiedam)   Consulta: 2026-12-11
+Base: R2 611f2bb0, in/176.json (sha256 ae15156e...a45). Nada modificado fuera de out/176/.
+
+1. RESULTADO
+Hay un antecedente SIN reserva expresa y anterior a Intercede, pero NO restituye la frase exacta de Intercede: es otra redacción de la misma súplica. El candidato lo incorpora como VARIANTE (no restauración literal) y está marcado para decisión del dueño. Si el dueño exige la redacción exacta de Intercede, el bloqueo sigue en pie.
+
+2. LOCALIZACIÓN DEL PASAJE (solo testigo, NO usado como fuente)
+catholicnovenaapp.com/novenas/st-lydwine-novena/, oración del Día 1, 2.ª frase tras la apertura: «help us bear our small sufferings with fortitude, calling to mind your greater ones» (cita corta del WebFetch). Pie: «© 2017-2026 Intercede - The Catholic Novena App»; sin autor. Reserva expresa: no se usó.
+Espejos con aviso: catholicdoors.com/prayers/novenas/p04077.htm («Copyright © Catholic Doors Ministry»), devotionsite.com/n/2975 («2026 All Rights Reserved»): descartados.
+
+3. FUENTE DEL CANDIDATO
+- Texto: «Prayer to Saint Lydwine» (oración suelta, no novena), en la entrada «Feast Day of Saint Lydwine Schiedam», 14 abril 2015, 05:08, blog «Imitating Christ's Humility / Soul of a Passionist» (Blogger), http://sacrocordejesu7.blogspot.com/2015/04/feast-day-of-saint-lydwine-schiedam.html (leída vista móvil ?m=1 y vista escritorio).
+- Pasaje: 2.ª frase de la oración: «Intercede on our behalf and help us through our small sufferings that cannot be compared to yours.»
+- Misma oración, sin reserva, en https://jesusreignsmarianmovement.faith/web/calendar.php?id=26503&s=0 (sin fecha ni aviso) y https://saintoftheday.com/?p=192 («© 2026 Saint of the Day» solo del sitio; cita como «Source:» el blog anterior). Con esas dos copias la lectura coincide salvo errores menores.
+- Autor/titular: no consta (blog personal anónimo; la oración se publica sin autor). Edición: ninguna impresa localizada.
+- Derechos: sin aviso de derechos visible en la página del blog (consulta 2026-12-11; busqué ©, copyright, rights reserved, permission en el HTML de ambas vistas: 0 resultados). No afirmo dominio público.
+- Cronología: el blog (2015) es anterior al © 2017 de Intercede, y el texto de Intercede parece versión pulida de esta oración (mismas frases, más fluida: «deep sorrow and pain» vs «deep sorrow and confusions»; «persevere in sufferings»; «graciously» vs «like how she did kindly»). Es inferencia mía por cotejo; no pude demostrar quién copió a quién ni encontré fecha de Intercede (Wayback CDX sin capturas; FTS de archive.org: 0 hallazgos de las frases).
+- Debilidad: fuente no institucional, aficionada, de buena fe pero sin reputación católica acreditada, y de transcripción con erratas. Por eso la entrego como variante a decidir, no como restauración.
+
+4. QUÉ SE COMPROBÓ Y QUÉ NO
+Comprobado: texto del blog (móvil), texto de saintoftheday y de jesusreigns, ausencia de aviso en el blog, cuerpo vigente (9 días idénticos; campo meditation = prayer en los 9 días y en 3 idiomas).
+No comprobado: autoría original; si hay edición impresa anterior (Google Books/Hathi no accesibles; FTS archive.org 0 hallazgos; Gutenberg/archive «Saints for the Sick» sin la frase); la vista escritorio fue buscada solo por avisos; quién copió a quién; estado real de derechos. Ningún texto reconstruido de memoria. No se contactó a terceros.
+Descartado por ser obra distinta: EWTN «Prayer to Saint Liduina» (autor desconocido, oración breve sin la idea de pequeños sufrimientos); Huysmans; Noser «Joy in Suffering» (sobre Teresa).
+
+5. QUÉ SE HIZO
+Se insertó UN párrafo nuevo, tras el 1.er párrafo de invocación («...todos tus sufrimientos.») y antes de «Concédenos la gracia de confiar...», en prayer y en meditation (idénticos en el vigente), en los 9 días y 3 idiomas. Resto del cuerpo intacto (verificado por código: solo cambian prayer y meditation, +1 párrafo cada uno).
+EN (copia fiel del blog): «Intercede on our behalf and help us through our small sufferings that cannot be compared to yours.»
+ES (traducción PROPIA, nueva): «Intercede por nosotros y ayúdanos en nuestros pequeños sufrimientos, que no pueden compararse con los tuyos.»
+PT (traducción PROPIA, nueva; tratamiento «vós» como el cuerpo): «Intercedei por nós e ajudai-nos nos nossos pequenos sofrimentos, que não podem ser comparados aos vossos.»
+Alcance de traducciones nuevas: solo esas 2 frases (ES, PT) x 9 días x 2 campos.
+Diferencias por día/idioma: ninguna entre días (idéntico en los 9); no hay diferencias de contenido entre idiomas salvo la traducción.
+
+6. DUDAS / NOTAS PASTORALES (aparte)
+- Mezcla de recensiones: el resto del texto es la redacción Intercede; la frase añadida es la de 2015. Doctrinalmente neutra, pero el estilo difiere ligeramente.
+- Si se acepta, actualizar editorialNote (hoy dice «no se incorpora sin testigo reutilizable») y editorialSourceUrl para citar el blog 2015 como procedencia de la frase; no lo toqué para no alterar metadatos.
+- Alternativa si se rechaza el blog: pedir origen del pasaje al titular de Intercede (no contactado) o quedarse sin la frase.
+- Formato: el vigente es JSON compacto con \n final; el candidato sigue la regla del brief (2 espacios, LF, \n final). Misma versión compacta: sha256 bf28a426d7638b8171fbece693d14869a3c515209055ccceec79c0bdd53a19fb (no entregada como archivo).
+
+SHA-256 del candidato (176-candidate.json): c0258b9bf837d457e89b13565cfcae41bba4486a2fe6f563548cff78640daa4b

@@ -1,0 +1,45 @@
+INFORME 200 - Novena a Santo Tomás Becket (LOT38, base R2 611f2bb0)
+Fecha de consulta: 2026-12-11. No se modificó nada en /home/user/catholic-hermes.
+
+1. RESULTADO
+Candidato: 200-candidate.json (2 espacios, LF; sin BOM). El vigente está serializado compacto en una línea, así que se entrega además 200-candidate.min.json (mismo contenido, mismo formato que el vigente). Se recupera la súplica «We pray for the living and the dead: (Names) confident that you who now stand before God's Holy Throne will intercede for us and draw us closer to Christ.» en los 9 días, en meditation y prayer (en el vigente ambos campos son idénticos), en ES/EN/PT.
+
+2. FUENTE Y LOCALIZACIÓN EXACTA
+- Folleto PDF del Saint Michael Center for the Blessed Virgin Mary (Honolulu): «1229 St Thomas Becket 2p», fecha 20251128.
+  LETTER: https://saintmichaelusa.org/wp-content/uploads/2025/11/1229-St-Thomas-Becket-2p-LETTER-20251128.pdf
+  SHA-256 7dd62c00016946b0e203c965ecbad97007552e4e6201bb3eb13e81b009fe3396 (1.761.060 bytes)
+  A4: https://saintmichaelusa.org/wp-content/uploads/2025/11/1229-St-Thomas-Becket-2p-A4-20251128.pdf
+  SHA-256 df41e77dae0219f7f430b10b4350a197be11440dd2c641b141c81608f56cd333 (1.913.022 bytes)
+  Los enlaces salen de la propia página https://saintmichaelusa.org/1229-st-thomas-becket/ (sección de descargas).
+- Página 1, columna derecha, bajo «Prayer to Saint Thomas Becket, Martyr, Archbishop of Canterbury»: entre «please hear and accept my prayers for: (Names)» y «St Thomas pray for us that in Him, and With Him, we may live and move and have our being. Amen. / Composed by a Poor Clare Cloistered Nun». Texto del PDF (LETTER, extraído con pdftotext y comprobado a ojo contra el render de la p. 1): «We pray for the living and the dead: / (Names) / confident that you who now stand before Gods Holy Throne will intercede for us and draw us closer to Christ.» Mismo texto en A4 (comparación de palabras: LETTER y A4 solo difieren en un enlace de la p. 2 y saltos de línea).
+- Edición/atribución: folleto de difusión del SMC, 2025, sin editor personal; la atribución del texto es la del propio folleto y la web: «Composed by a Poor Clare Cloistered Nun» (anónima). Es una oración devocional moderna, sin aprobación eclesiástica ni edición anterior localizada. No busqué edición histórica (archive.org/Hathi) del texto: no comprobado si existe una anterior.
+
+3. DERECHOS: PDF vs SITIO
+- PDF (ambas versiones): pdftotext sobre las 2 páginas no contiene «©», «copyright», «all rights reserved» ni «derechos reservados» (la única coincidencia de «rights» es «usurping Church rights», texto de la biografía). Metadatos del documento: Creator Adobe InDesign CC 13.0, Producer Adobe PDF Library 15.0, creado 2025-11-28; sin autor, título, ni campo de derechos. El XMP contiene además un bloque de metadatos de una ilustración embebida (botón «subscribe», Illustrator 2022) ajeno al texto; no es aviso de derechos sobre el folleto. Conclusión: sin aviso de derechos visible en el PDF (consulta 2026-12-11). No se afirma dominio público ni permiso.
+- Sitio (página 1229-st-thomas-becket): pie «© 2025. Saint Michael Center for the Blessed Virgin Mary», genérico de sitio. Criterio del propietario ya decidido: ese © de pie de sitio no basta como reserva sobre un folleto PDF sin aviso. Se cita la fuente y se sigue. Riesgo residual: el centro podría reclamar derechos; no se contactó a nadie.
+- Las otras oraciones del folleto (p. 1 «Prayer of St Thomas a Becket»; p. 2 colectas) no se usan en el candidato.
+
+4. COLECTA DISTINTA (NO MEZCLADA)
+- p. 2, «Thomas Becket Intercession Prayer»: «O God, for the sake of whose Church the glorious Bishop Thomas fell, grant, we beseech Thee, that all who implore his aid, may obtain the good fruit of their petition. Through our Lord Jesus Christ, who lives and reigns with Thee in the unity of the Holy Spirit, forever and ever. Amen.» Es traducción inglesa de la colecta tradicional («Deus, pro cuius Ecclesia gloriosus Pontifex Thomas gladiis impiorum occubuit»), en inglés arcaizante; el folleto no declara origen de la traducción. No comprobé su procedencia (p. ej. Missal antiguo) ni el texto latino en esta consulta. No se incorpora.
+- p. 2 hay además otras dos oraciones: «Intercession Prayer» (Almighty God, you granted your martyr...) y «Intercession Prayer» (Father, you confirm the true faith with the crown of martyrdom...), y «COLLECT PRAYER» (O God, who gave the Martyr Saint Thomas Becket the courage to give up his life for the sake of justice...), esta última la colecta del Misal Romano actual en traducción inglesa (ICEL); la traducción litúrgica tiene sus propios titulares: no verificado. Ninguna se incorpora. Son elementos distintos de la súplica pedida.
+
+5. TRADUCCIONES
+- EN: texto del PDF. Únicos cambios: «Gods» pasa a «God's» (apóstrofo; erratum evidente, también en la web) y el cuerpo vigente ya normaliza «With» a «with». Se conserva el «to living according» erróneo del vigente (compartido con la fuente) porque no se toca.
+- ES y PT: traducción propia, no oficial, del EN (registro «tú» en ES y «vós» en PT, coherente con los párrafos vigentes). «(Names)» se vierte «(nombres)» / «(nomes)». «The living and the dead» = «los vivos y los difuntos» / «os vivos e os defuntos». Ninguna web se copió. Alcance: las traducciones no tienen testigo; el PDF solo existe en inglés. No comprobé si SMC publica versión ES/PT de esta oración.
+
+6. DIFERENCIAS POR DÍA / IDIOMA FRENTE AL VIGENTE
+- Los 9 días: idéntica inserción, tras la línea de la petición «(mention request here…)» / «(menciona tu petición aquí…)» / «(mencione o pedido aqui…)», en meditation y prayer. Resto de párrafos intactos (verificado en la construcción: cada ancla aparece una sola vez por campo). No hay variación por día en la fuente: el folleto no es novena de nueve días; la estructura diaria es del cuerpo vigente (misma oración los 9 días, ya así en el vigente).
+- Restauración (EN). El vigente EN omitía además la frase «...and draw us closer to Christ», ahora presente dentro del párrafo restituido.
+- Enmienda adicional (no del texto de oración): editorialNote del día 1 (es/en/pt) reescrita porque decía «No se incorpora sin fuente reutilizable» y «contiene una súplica común adicional, con variante de rúbrica»; ahora declara la restitución, la traducción propia y que la colecta no se mezcla. Revísese o descártese según criterio editorial.
+- Ningún otro campo (theme, scripture, intentionGuidance, dayNumber) cambia. Ninguna rúbrica se eliminó.
+
+7. QUÉ COMPROBÉ Y QUÉ NO
+Comprobado: descarga real de ambos PDF; texto y metadatos; ausencia de aviso de derechos en el PDF; localización p. 1; render visual de p. 1 (la súplica y la atribución aparecen tal cual); JSON válido; compatible con el vigente (re-serialización compacta del vigente reproduce byte a byte el original).
+No comprobado: titularidad real de derechos; si existe testigo más antiguo del texto; origen de la traducción de la colecta; versiones ES/PT; contenido de la web actual más allá de lo devuelto por WebFetch (resumen, no verbatim: por eso el texto se tomó del PDF).
+
+8. DUDAS
+- La oración «We pray for the living and the dead» está inserta en una oración devocional moderna anónima con un © de sitio genérico: riesgo bajo, pero no nulo.
+- Rúbrica: el vigente conserva la petición única; el PDF tiene dos «(Names)» (petición y vivos/difuntos). Se mantuvo ambos.
+
+SHA-256 de 200-candidate.json (2 espacios): c3ef4bf653f5ab02555428566c6ae079e35f707cb5ed33573940966f920200b3
+SHA-256 de 200-candidate.min.json (compacto): b70906f82ac0378549e3d120d1ec59710100b2f14362613408cd78abeacb6274
