@@ -27,8 +27,17 @@ class NovenaPhase3Lot15And16Test {
 
     @Test fun francisHasThreeWrittenGloriasInTheirHistoricalPlaces() {
         val n = read("novena-a-san-francisco-de-asis")
-        unchanged(n, AppLanguage.ES, "3a89b5c32a64dde30e92be61f55125342cb558e2d610f55575b50ae43a1f8878")
-        unchanged(n, AppLanguage.PT, "f6905a18b763c04335cfc5224b878cbf23ce49715d547b889303eb860fc9be00")
+        val esCycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
+            .joinToString("\n\n") { commonPrayerText(it, AppLanguage.ES) }
+        val ptCycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
+            .flatMap { formula -> List(3) { commonPrayerText(formula, AppLanguage.PT) } }.joinToString("\n\n")
+        // Lot 22 develops only the rubrics and corrects two witnessed PT words.
+        // Reverse those specific changes to check the previously protected bodies.
+        assertEquals("3a89b5c32a64dde30e92be61f55125342cb558e2d610f55575b50ae43a1f8878",
+            digest(n.days.map { it.prayer.es.replace(esCycle, "Padrenuestro, Avemaría y Gloria") }))
+        assertEquals("f6905a18b763c04335cfc5224b878cbf23ce49715d547b889303eb860fc9be00",
+            digest(n.days.map { it.prayer.pt.replace(ptCycle, "Rezar 3 Pai-Nossos, 3 Ave-Marias, 3 Glórias ao Pai.")
+                .replace("Absorvei, Senhor", "Absolvei, Senhor").replace("desafeiçoai-me", "desfeiçoai-me") }))
         val gl = commonPrayerText(CommonPrayer.GLORY_BE, AppLanguage.EN)
         for (day in n.days) {
             val p = paragraphs(day.prayer.en)
@@ -126,8 +135,20 @@ class NovenaPhase3Lot15And16Test {
         unchanged(gabriel, AppLanguage.PT, "fe29b42ee046de272b033a71c9d736ad98969bd001281bdd72fbf9be5690da73")
         assertTrue(gabriel.days.all { it.editorialNote.es.contains("segundo párrafo") })
         val fatima = read("novena-al-inmaculado-corazon-de-maria")
-        unchanged(fatima, AppLanguage.EN, "14aab5f12f2e5111499d2c629dd55369a025860e9f744229339d860fad8d0439")
-        unchanged(fatima, AppLanguage.PT, "4583db520a36c98d9705803124e77d7c32ecbf776a48a5102436f8681bc81993")
+        val enCycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
+            .joinToString("\n\n") { commonPrayerText(it, AppLanguage.EN) }
+        assertEquals("14aab5f12f2e5111499d2c629dd55369a025860e9f744229339d860fad8d0439",
+            digest(fatima.days.map { it.prayer.en.replace(enCycle, "Our Father\n\nHail Mary\n\nGlory Be") }))
+        val ptAve = commonPrayerText(CommonPrayer.HAIL_MARY, AppLanguage.PT)
+        assertEquals("4583db520a36c98d9705803124e77d7c32ecbf776a48a5102436f8681bc81993",
+            digest(fatima.days.map {
+                val p = it.prayer.pt.split("\n\n")
+                assertEquals(17, p.size)
+                assertEquals(List(3) { ptAve }, p.subList(7, 10))
+                assertEquals(ptAve, p[11])
+                (p.take(2) + (p[2] + " (pede-se a graça).") + p.subList(4, 7) +
+                    "Três Ave-Marias." + p[3] + (p[10] + " Ave-Maria.") + p.drop(12)).joinToString("\n\n")
+            }))
         val ave = commonPrayerText(CommonPrayer.HAIL_MARY, AppLanguage.ES)
         for (day in fatima.days) {
             val p = paragraphs(day.prayer.es)

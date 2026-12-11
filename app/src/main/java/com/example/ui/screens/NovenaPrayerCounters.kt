@@ -252,13 +252,22 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
         }
         "novena-a-la-virgen-de-los-dolores" ->
             if (language == AppLanguage.ES) exact("Rezar tres avemarías.", threeHail) else emptyList()
-        "novena-a-la-virgen-del-carmen" -> if (language == AppLanguage.ES) {
-            val hits = paragraphs.indices.filter {
-                paragraphs[it].endsWith("(rezar tres avemarías)") &&
-                    paragraphs.getOrNull(it - 1) == "ORACIÓN INICIAL PARA TODOS LOS DÍAS"
+        "novena-a-la-virgen-del-carmen" -> when (language) {
+            AppLanguage.ES -> {
+                val hits = paragraphs.indices.filter {
+                    paragraphs[it].endsWith("(rezar tres avemarías)") &&
+                        paragraphs.getOrNull(it - 1) == "ORACIÓN INICIAL PARA TODOS LOS DÍAS"
+                }
+                writtenGroups(hits, threeHail, List(3) { commonPrayerText(CommonPrayer.HAIL_MARY, language) }, 1)
             }
-            writtenGroups(hits, threeHail, List(3) { commonPrayerText(CommonPrayer.HAIL_MARY, language) }, 1)
-        } else emptyList()
+            AppLanguage.EN -> if (paragraphs.size == 16 &&
+                paragraphs[7] == "(mention request here…)" &&
+                paragraphs[13] == "Our Lady of Mount Carmel, pray for us!" &&
+                cycle.all { f -> paragraphs.count { it == f } == 1 }) {
+                writtenGroups(listOf(9), listOf(pn, am, gl), cycle, 1)
+            } else emptyList()
+            AppLanguage.PT -> emptyList()
+        }
         "novena-a-padre-pio" -> when (language) {
             AppLanguage.ES, AppLanguage.EN -> written(
                 tr("Amén. Reza el Gloria tres veces.", "Amen. Pray the Glory Be three times.", ""),
@@ -283,16 +292,33 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
                 paragraphs.count { it == cycle[0] } == 1 &&
                 paragraphs.count { it == cycle[2] } == 1) first + last else emptyList()
         } else emptyList()
-        "novena-a-san-francisco-de-asis" -> if (language == AppLanguage.EN) {
-            val formula = commonPrayerText(CommonPrayer.GLORY_BE, language)
-            val hits = paragraphs.indices.filter { paragraphs[it] == formula }
-            val openings = listOf("Glorious Saint Francis, who voluntarily renounced",
-                "O glorious Saint Francis, who during the whole course",
-                "O glorious Saint Francis, who, loving above all things")
-            if (hits.size == 3 && hits.zipWithNext().all { (a,b) -> b == a + 2 } &&
-                hits.zip(openings).all { (i,opening) -> paragraphs.getOrNull(i - 1)?.startsWith(opening) == true })
-                listOf(NovenaCountBlock(hits.first() - 1, threeGlory, hits)) else emptyList()
-        } else emptyList()
+        "novena-a-san-francisco-de-asis" -> when (language) {
+            AppLanguage.EN -> {
+                val formula = commonPrayerText(CommonPrayer.GLORY_BE, language)
+                val hits = paragraphs.indices.filter { paragraphs[it] == formula }
+                val openings = listOf("Glorious Saint Francis, who voluntarily renounced",
+                    "O glorious Saint Francis, who during the whole course",
+                    "O glorious Saint Francis, who, loving above all things")
+                if (hits.size == 3 && hits.zipWithNext().all { (a,b) -> b == a + 2 } &&
+                    hits.zip(openings).all { (i,opening) -> paragraphs.getOrNull(i - 1)?.startsWith(opening) == true })
+                    listOf(NovenaCountBlock(hits.first() - 1, threeGlory, hits)) else emptyList()
+            }
+            AppLanguage.ES -> if (paragraphs.size == 13 &&
+                paragraphs[4] == "(menciona tu petición aquí…)" &&
+                paragraphs[5] == "Oración Final" &&
+                paragraphs[7] == "Padre mío San Francisco, ruega y bendice a tus hijos y devotos. Amén." &&
+                cycle.all { f -> paragraphs.count { it == f } == 1 }) {
+                writtenGroups(listOf(7), listOf(pn, am, gl), cycle, 1)
+            } else emptyList()
+            AppLanguage.PT -> if (paragraphs.size == 39 &&
+                paragraphs[2].startsWith("Absorvei, Senhor,") &&
+                paragraphs[17] == "Bênção de São Francisco" &&
+                paragraphs[27] == "(mencione o pedido aqui…)" &&
+                cycle.all { f -> paragraphs.count { it == f } == 3 }) {
+                writtenGroups(listOf(27), threeFather + threeHail + threeGlory,
+                    cycle.flatMap { formula -> List(3) { formula } }, 1)
+            } else emptyList()
+        }
         "novena-a-santa-teresita-del-nino-jesus" -> when (language) {
             AppLanguage.ES -> {
                 val ave = commonPrayerText(CommonPrayer.HAIL_MARY, language)
@@ -377,8 +403,25 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
         }
         "novena-al-inmaculado-corazon-de-maria" -> when (language) {
             AppLanguage.ES -> exact("Para alcanzarlas, rezar cinco Avemarías al Inmaculado Corazón de María.", repeated(5, hail))
-            AppLanguage.PT -> exact("Três Ave-Marias.", threeHail)
-            AppLanguage.EN -> emptyList()
+            AppLanguage.PT -> {
+                val ave = cycle[1]
+                if (paragraphs.size == 17 &&
+                    paragraphs[3] == "(mencione o pedido aqui…)" &&
+                    paragraphs[6].startsWith("Abri as vossas mãos generosas,") &&
+                    paragraphs[10].endsWith(" Amém.") &&
+                    paragraphs[12].startsWith("Oh! Imaculado Coração de Maria,") &&
+                    paragraphs.count { it == ave } == 4) {
+                    val first = writtenGroups(listOf(6), threeHail, List(3) { ave }, 1)
+                    val last = writtenGroups(listOf(10), listOf(am), listOf(ave), 1)
+                    if (first.size == 1 && last.size == 1) first + last else emptyList()
+                } else emptyList()
+            }
+            AppLanguage.EN -> if (paragraphs.size == 12 &&
+                paragraphs[4] == "(mention request here…)" &&
+                paragraphs[6].startsWith("Help all of us, Holy Mother,") &&
+                cycle.all { f -> paragraphs.count { it == f } == 1 }) {
+                writtenGroups(listOf(6), listOf(pn, am, gl), cycle, 1)
+            } else emptyList()
         }
         "novena-al-nino-jesus-de-praga" ->
             if (language == AppLanguage.PT) exact("Em união com Jesus, rezar um pai-nosso a Deus e, em seguida, três ave-marias pedindo a intercessão de Nossa Senhora junto a Seu Filho, o Menino Jesus.", listOf(pn) + threeHail) else emptyList()
@@ -435,7 +478,21 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
                 val hits = paragraphs.indices.filter { paragraphs[it].lines().map(String::trim) == listOf("Our Father", "Hail Mary", "Glory Be") }
                 if (hits.size == 3) hits.map { NovenaCountBlock(it, listOf(pn, am, gl)) } else emptyList()
             }
-            AppLanguage.ES -> emptyList()
+            AppLanguage.ES -> {
+                // These two formulas use the existing local Spanish punctuation,
+                // not the distinct Rosary edition or the multiline Portuguese form.
+                val fatherText = "Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén."
+                val hailText = "Dios te salve, María, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén."
+                if (paragraphs.size == 22 && paragraphs[15] == "(menciona tu petición aquí…)" &&
+                    paragraphs[14].startsWith("¡Oh Padre Eterno!") &&
+                    paragraphs[17].startsWith("Antífona.") &&
+                    paragraphs.count { it == fatherText } == 3 &&
+                    paragraphs.count { it == hailText } == 3) {
+                    written("Tres Padrenuestros y tres Avemarías, en reverencia de las tres insignias de la Pasión con que se mostró el divino Corazón a Santa Margarita de Alacoque.",
+                        List(3) { listOf(pn, am) }.flatten(),
+                        List(3) { listOf(fatherText, hailText) }.flatten())
+                } else emptyList()
+            }
         }
         "novena-a-san-judas-tadeo" -> if (language == AppLanguage.ES) {
             val a = exact("¡Oh Apóstol Bendito con confianza te invocamos! (decir 3 veces)", repeated(3, invocation))

@@ -51,7 +51,8 @@ class NovenaR2AlternativeTest {
             assertEquals(3, Regex("Pai nosso que estais nos céus").findAll(p).count())
             assertEquals(3, Regex("Ave Maria, cheia de graça").findAll(p).count())
             assertEquals(1, Regex("mencione o pedido aqui").findAll(p).count())
-            assertTrue(d.editorialNote.es.isBlank() && d.editorialNote.en.isBlank())
+            assertTrue(d.editorialNote.es.contains("Reposición parcial"))
+            assertTrue(d.editorialNote.en.contains("National Centre for Padre Pio"))
         }
         assertTrue(n.days.first().editorialNote.pt.contains("Vilariño"))
         assertTrue(n.days[2].editorialNote.pt.contains("reticências"))

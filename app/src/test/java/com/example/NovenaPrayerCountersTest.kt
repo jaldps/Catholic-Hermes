@@ -37,6 +37,7 @@ class NovenaPrayerCountersTest {
         verify("novena-a-san-sebastian", AppLanguage.EN, listOf(3))
         verify("novena-al-corazon-sagrado-de-jesus", AppLanguage.PT, listOf(6))
         verify("novena-al-corazon-sagrado-de-jesus", AppLanguage.EN, listOf(3, 3, 3))
+        verify("novena-al-corazon-sagrado-de-jesus", AppLanguage.ES, listOf(6))
         verify("novena-a-san-judas-tadeo", AppLanguage.ES, listOf(3, 3))
         verify("novena-a-san-judas-tadeo", AppLanguage.EN, emptyList())
     }
@@ -75,7 +76,7 @@ class NovenaPrayerCountersTest {
             "novena-a-santa-bernardita" to List(3) { three },
             "novena-a-santa-gianna-beretta-molla" to List(3) { three },
             "novena-a-santa-juana-de-arco" to List(3) { three },
-            "novena-al-inmaculado-corazon-de-maria" to listOf(listOf(5), none, three),
+            "novena-al-inmaculado-corazon-de-maria" to listOf(listOf(5), three, listOf(3, 1)),
             "novena-al-nino-jesus-de-praga" to listOf(none, none, listOf(4)),
             "novena-de-abandono" to List(3) { listOf(10) },
             "novena-del-santo-manto-de-san-jose" to List(3) { List(8) { 3 } },

@@ -83,3 +83,8 @@ Añadidos 176, 178, 047, 054, 154, 096 (6 IDs adicionales) y ampliación de 132 
 
 
 Verificación final del recorrido: sesión 72117, BUILD SUCCESSFUL en 7m42s, 2/2 pruebas NovenaRosaryGuideJourneyTest, sin fallos, errores ni omitidas. Se desplazó el botón por encima del dock antes de pulsarlo, sin cambiar código de producción tras 29929. Quedan acreditadas la entrada al Rosario guiado y la vuelta al día pendiente EN, y al marcador PT conservando día y progreso. 29929 acreditó las otras 45/47 pruebas; son dos ejecuciones diferenciadas, no una suite nueva de 47/47. Total 58 IDs con alguna regla ritual; no implica cobertura total ni prueba física. Fases abiertas, sin GO de publicación.
+
+
+## Lote 12 — ampliación de seis combinaciones y crítica de enlaces (11-12-2026)
+
+015 EN un ciclo, 074 ES un ciclo y PT 3 PN + 3 AM + 3 Gloria, 210 ES tres pares en orden histórico con variante verbal de fórmulas local, 213 EN un ciclo y PT 3+1 AM separadas por la propia. Todas escritas; anclas y cardinalidad exactas, rechazo de cambios de orden o fórmula extra, TTS conserva texto escrito sin duplicar. 58 IDs con alguna regla (nuevos idiomas de IDs existentes). 055 PT no se amplía por identidad no resuelta. Sesión 59317 BUILD SUCCESSFUL 13m39s, 44/44 en 13 clases, incluidas integridad y ambos recorridos de Rosario. Crítica independiente: las nuevas notas activan CTA/compartir con URL escalar de otra edición en seis IDs. Se requiere resolver por idioma, y aviso previo de identidad en PT055. No se confunde el éxito de prueba textual con resolución de ese defecto. Sin prueba física, ni publicación.

@@ -106,3 +106,8 @@ Cotejo ampliado II: 139 IDs adicionales, 408 combinaciones investigadas y 5688 f
 
 
 Verificación final del recorrido: sesión 72117, BUILD SUCCESSFUL en 7m42s, 2/2 pruebas NovenaRosaryGuideJourneyTest, sin fallos, errores ni omitidas. Se desplazó el botón por encima del dock antes de pulsarlo, sin cambiar código de producción tras 29929. Quedan acreditadas la entrada al Rosario guiado y la vuelta al día pendiente EN, y al marcador PT conservando día y progreso. 29929 acreditó las otras 45/47 pruebas; son dos ejecuciones diferenciadas, no una suite nueva de 47/47. Total 58 IDs con alguna regla ritual; no implica cobertura total ni prueba física. Fases abiertas, sin GO de publicación.
+
+
+## Continuación — lote 22, verificación y crítica
+
+Seis prioridades integradas; 54 cuerpos y sus meditaciones corregidos/restituidos con evidencia, 108 cuerpos intactos, crítica independiente de 162 pares. Se mantienen variantes válidas, bloqueo de 055 PT por identidad, omisión moderna 195 EN y reservas de derechos/pastoral. 264 hashes correctos; 32 pendientes iniciales (24 excluidas y 8 restantes), 792 no certificadas. 58 IDs con alguna regla ritual. Sesión 59317 BUILD SUCCESSFUL, 44/44 en 13 clases. La crítica detecta enlaces de otra edición activados por nuevas notas y aviso tardío 055 PT; no se declara GO, se continúa con corrección localizada. Evidencia de 024/106/222/233/235/277/278 y 100/114 archivada para siguientes disposiciones; no confundirla con restauración ya activa. Fases 1–6 abiertas; rama oficial sin integrar y sin APK nuevo.
