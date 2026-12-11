@@ -50,8 +50,19 @@ internal object BackupMerge {
             val mask = completed.filter { it in 1..31 }
                 .fold(0) { value, day -> value or (1 shl (day-1)) }
             val expected = required[p.novenaId]?.takeIf { it.isNotEmpty() }
-            // Unknown IDs retain their historical flag; suspended known IDs retain all history.
-            p.copy(currentDay=mask, isCompleted=expected?.all { it in completed } ?: p.isCompleted)
+            // A legacy aggregate can survive even though its 31-bit mask cannot
+            // represent the rest of a long novena. Preserve that flag only for
+            // the fully represented prefix, with no explicit later-day rows.
+            // Never manufacture days 32+ or timestamps from an aggregate flag.
+            val legacyLongCompletion = p.isCompleted && expected != null &&
+                expected.any { it > 31 } &&
+                expected.filter { it <= 31 }.all { it in completed } &&
+                completed.none { it > 31 }
+            // Unknown IDs retain their flag; explicit longer histories are evaluated
+            // against the catalog, including suspended known IDs.
+            p.copy(currentDay=mask, isCompleted=expected?.let {
+                it.all { day -> day in completed } || legacyLongCompletion
+            } ?: p.isCompleted)
         })
     }
 

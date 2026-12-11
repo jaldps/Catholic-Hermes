@@ -471,6 +471,42 @@ class BackupCoreTest {
         assertEquals(NovenaDayCompletionEntity(id, 1, 0L), result.novenaDays.single())
     }
 
+    @Test fun legacyLongCompletionSurvivesPreviewReplaceMergeAndExportWithoutInventingDays() = runBlocking {
+        val source = device("source"); val target = device("target")
+        val id = "novena-del-rosario-de-54-dias"
+        val parent = NovenaProgressEntity(id, Int.MAX_VALUE, "Historical intention", 123L, 456L, true)
+        val raw = source.service.snapshot().copy(databaseVersion=3,
+            novenaProgress=listOf(parent),novenaDays=emptyList())
+        val prepared = target.service.preview(BackupCodec().encrypt(raw,password.toCharArray()),password.toCharArray())
+        assertEquals(parent,prepared.data.novenaProgress.single())
+        assertEquals((1..31).toSet(),prepared.data.novenaDays.map { it.dayNumber }.toSet())
+        assertTrue(prepared.data.novenaDays.all { it.completedAt == 0L })
+        target.service.apply(prepared,RestoreMode.REPLACE)
+        assertEquals(parent,target.dao.novenaProgress().single())
+        assertEquals(prepared.data.novenaDays.toSet(),target.dao.novenaDays().toSet())
+        val once = stable(target.service.snapshot())
+        assertEquals(parent,once.novenaProgress.single())
+        target.service.apply(prepared,RestoreMode.MERGE)
+        assertEquals(once,stable(target.service.snapshot()))
+        val reexported = source.service.preview(target.service.export(password.toCharArray()),password.toCharArray())
+        assertEquals(parent,reexported.data.novenaProgress.single())
+        assertEquals(prepared.data.novenaDays.toSet(),reexported.data.novenaDays.toSet())
+    }
+
+    @Test fun incompleteLegacyMaskAndExplicitIncompleteLongRowsDoNotCertifyCompletion() = runBlocking {
+        val source=device("source")
+        val id="novena-del-rosario-de-54-dias"
+        val parent=NovenaProgressEntity(id,Int.MAX_VALUE,"",123L,456L,true)
+        val raw=source.service.snapshot().copy(novenaProgress=listOf(parent),novenaDays=emptyList())
+        val partialMask=raw.copy(novenaProgress=listOf(parent.copy(currentDay=1)))
+        assertFalse(BackupMerge.canonicalDays(partialMask).novenaProgress.single().isCompleted)
+        val explicit=raw.copy(novenaDays=listOf(NovenaDayCompletionEntity(id,54,1000L)))
+        val normalized=BackupMerge.canonicalDays(explicit)
+        assertFalse(normalized.novenaProgress.single().isCompleted)
+        assertEquals((1..31).toSet()+54,normalized.novenaDays.map { it.dayNumber }.toSet())
+        assertEquals(1000L,normalized.novenaDays.single { it.dayNumber==54 }.completedAt)
+    }
+
     @Test fun canonicalDaysRejectsOverflowAfterExpandingMasksOrCreatingParents() = runBlocking {
         val source = device("source")
         val raw = source.service.snapshot()

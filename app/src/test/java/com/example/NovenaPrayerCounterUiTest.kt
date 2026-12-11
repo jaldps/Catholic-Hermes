@@ -83,6 +83,9 @@ class NovenaPrayerCounterUiTest {
         compose.onNodeWithTag(counter + "_undo").performClick()
         compose.onNodeWithTag(counter + "_value").assertTextEquals("3 / 4")
         compose.onNodeWithTag("novena_listen_button").assertIsDisplayed().performClick()
+        compose.onNodeWithTag("novena_context_before_audio").assertExists()
+        compose.runOnIdle { assertEquals("", narrated) }
+        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
         compose.runOnIdle {
             assertEquals(novenaNarrationText(n.id, language, n.days.first().prayer.pt), narrated)
             assertNotEquals(n.days.first().prayer.pt, narrated)

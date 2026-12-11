@@ -55,5 +55,10 @@ class NovenaEditorialLanguageUiTest {
         compose.runOnIdle { assertEquals("", narrated) }
         compose.onNodeWithTag("sheet_close").assertIsDisplayed().performClick()
         compose.runOnIdle { assertEquals("", narrated) }
+        compose.onNodeWithTag("novena_context_before_audio").assertDoesNotExist()
+        compose.onNodeWithTag("novena_listen_button").performClick()
+        compose.onNodeWithTag("novena_context_before_audio").assertExists()
+        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
+        compose.runOnIdle { assertEquals(n.days.first().prayer.pt, narrated) }
     }
 }

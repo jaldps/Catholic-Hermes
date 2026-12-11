@@ -96,7 +96,7 @@ interface SanctaFidesDao {
             currentDay = days.filter { it in 1..31 }.fold(0) { mask, d -> mask or (1 shl (d-1)) },
             startDate = when {
                 days.isEmpty() -> 0L
-                !hadDays -> now
+                !hadDays -> previous?.startDate?.takeIf { it > 0L } ?: now
                 else -> previous?.startDate?.takeIf { it > 0L } ?: 0L
             },
             lastUpdated = now, isCompleted = required.isNotEmpty() && required.all { it in days }

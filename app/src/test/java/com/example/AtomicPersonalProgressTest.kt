@@ -87,6 +87,17 @@ class AtomicPersonalProgressTest {
             assertEquals(0L,dao.novenaDaysOnce("long").first {it.dayNumber==32}.completedAt)
         }finally{db.close()}
     }
+    @Test fun firstRecordedDayPreservesRestoredStartDateEvenWithoutPriorRows()=runBlocking {
+        val db=database()
+        try {
+            val dao=db.dao()
+            dao.saveNovenaProgress(NovenaProgressEntity("restored",0,"Keep intention",123L,456L,false))
+            dao.setNovenaDay("restored",1,true,(1..9).toSet())
+            assertEquals(123L,dao.getNovenaProgress("restored")!!.startDate)
+            assertEquals("Keep intention",dao.getNovenaProgress("restored")!!.personalIntention)
+            assertEquals(setOf(1),dao.novenaDaysOnce("restored").map { it.dayNumber }.toSet())
+        }finally{db.close()}
+    }
     @Test fun concurrentHabitRequestsCannotDuplicateAHabitDate()=runBlocking {
         val db=database()
         try {

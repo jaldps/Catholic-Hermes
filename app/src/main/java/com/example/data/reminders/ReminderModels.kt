@@ -69,7 +69,11 @@ data class NovenaState(
 ) {
     /** 1-based day number today, clamped to 1..9. */
     fun dayNumber(todayEpochDay: Long): Int =
-        ((todayEpochDay - startEpochDay + 1).toInt()).coerceIn(1, 9)
+        (elapsedDays(todayEpochDay) + 1).coerceAtMost(9)
+
+    /** Calendar days that have passed; this is not a prayer completion count. */
+    fun elapsedDays(todayEpochDay: Long): Int =
+        (todayEpochDay - startEpochDay).coerceIn(0L, 9L).toInt()
 
     /** The period ends after day 9, not when day 9 begins. */
     fun isComplete(todayEpochDay: Long): Boolean =

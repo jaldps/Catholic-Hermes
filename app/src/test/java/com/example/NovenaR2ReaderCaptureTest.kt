@@ -59,6 +59,13 @@ class NovenaR2ReaderCaptureTest {
         compose.onNodeWithTag("complete_novena_day_button").performClick()
         compose.runOnIdle { assertEquals(emptySet<Int>(), prayed.value) }
         compose.onNodeWithTag("novena_listen_button").performClick()
+        if (n.days.first().requiresEditorialContext(AppLanguage.PT)) {
+            compose.onNodeWithTag("novena_context_before_audio").assertExists()
+            compose.runOnIdle { assertEquals("", narrated) }
+            compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
+        } else {
+            compose.onNodeWithTag("novena_context_before_audio").assertDoesNotExist()
+        }
         compose.runOnIdle { assertEquals(n.days.first().prayer.pt, narrated) }
     }
 

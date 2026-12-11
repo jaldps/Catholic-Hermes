@@ -43,7 +43,6 @@ import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.NotificationsOff
 import androidx.compose.material.icons.outlined.AlarmOff
-import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -871,7 +870,7 @@ private fun PermissionRow(
 }
 
 @Composable
-private fun ActiveNovena(novena: NovenaState, lang: AppLanguage, onFinish: () -> Unit) {
+internal fun ActiveNovena(novena: NovenaState, lang: AppLanguage, onFinish: () -> Unit) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
@@ -881,6 +880,7 @@ private fun ActiveNovena(novena: NovenaState, lang: AppLanguage, onFinish: () ->
     val dayLabel = lang.pick3("Día $day de 9", "Day $day of 9", "Dia $day de 9")
     val periodEnded = lang.pick3("Período concluido", "Period ended", "Período concluído")
     val notStarted = todayEpoch < novena.startEpochDay
+    val elapsed = novena.elapsedDays(todayEpoch)
     val status = when {
         complete -> periodEnded
         notStarted -> lang.pick3("Aún no iniciado", "Not started yet", "Ainda não iniciado")
@@ -898,20 +898,27 @@ private fun ActiveNovena(novena: NovenaState, lang: AppLanguage, onFinish: () ->
         Spacer(Modifier.height(4.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (complete) {
-                Icon(Icons.Outlined.Check, null, tint = p.success, modifier = Modifier.size(16.dp))
+                Icon(Icons.Outlined.CalendarMonth, null, tint = p.textSecondary, modifier = Modifier.size(16.dp))
                 Spacer(Modifier.width(4.dp))
             }
             Text(
-                    text = status,
+                text = status,
                 style = styles.subhead,
                 color = p.textSecondary,
-                    modifier = Modifier.semantics { stateDescription = status }
+                modifier = Modifier.semantics { stateDescription = status }
             )
         }
         Spacer(Modifier.height(14.dp))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        val elapsedLabel = lang.pick3(
+            "$elapsed de 9 días transcurridos",
+            "$elapsed of 9 days elapsed",
+            "$elapsed de 9 dias decorridos"
+        )
+        Row(Modifier.fillMaxWidth().testTag("novena_elapsed_days").semantics {
+            contentDescription = elapsedLabel
+        }, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             repeat(9) { i ->
-                val done = complete || i < day - 1
+                val elapsedDate = i < elapsed
                 val isToday = !complete && !notStarted && i == day - 1
                 Box(
                     Modifier
@@ -920,14 +927,21 @@ private fun ActiveNovena(novena: NovenaState, lang: AppLanguage, onFinish: () ->
                         .clip(RoundedCornerShape(percent = 50))
                         .background(
                             when {
-                                done -> p.success
-                                isToday -> p.success.copy(alpha = 0.45f)
+                                elapsedDate -> p.textSecondary.copy(alpha = 0.65f)
+                                isToday -> p.action
                                 else -> p.textPrimary.copy(alpha = if (design.isDark) 0.12f else 0.08f)
                             }
                         )
                 )
             }
         }
+        Spacer(Modifier.height(8.dp))
+        Text(
+            lang.pick3("El calendario no registra si has rezado.",
+                "The calendar does not record whether you prayed.",
+                "O calendário não registra se você rezou."),
+            style = styles.footnote, color = p.textSecondary
+        )
         Spacer(Modifier.height(18.dp))
         AppSecondaryCapsule(
             label = lang.pick3("Terminar novena", "Finish novena", "Encerrar novena"),

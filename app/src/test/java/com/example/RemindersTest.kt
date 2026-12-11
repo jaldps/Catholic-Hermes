@@ -39,6 +39,11 @@ class RemindersTest {
     fun novenaRemainsActiveThroughDayNineAndEndsOnDayTen() {
         val start = LocalDate.of(2026, 11, 12).toEpochDay()
         val novena = NovenaState("San Judas", start)
+        assertEquals(0, novena.elapsedDays(start - 1))
+        assertEquals(0, novena.elapsedDays(start))
+        assertEquals(8, novena.elapsedDays(start + 8))
+        assertEquals(9, novena.elapsedDays(start + 9))
+        assertEquals(9, novena.elapsedDays(start + 30))
         assertFalse(novena.isActive(start - 1))
         assertEquals(8, novena.dayNumber(start + 7))
         assertTrue(novena.isActive(start + 7))
