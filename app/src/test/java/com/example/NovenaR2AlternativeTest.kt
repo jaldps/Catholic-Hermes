@@ -100,6 +100,35 @@ class NovenaR2AlternativeTest {
         }
     }
 
+    @Test fun boscoShortFormNotesKeepContextWithoutRepeatingTheAudit() {
+        val n = catalog.preload("novena-a-san-juan-bosco")
+        val hashes = mapOf(
+            AppLanguage.EN to "bd581d612ded132bf436cceea510ff10c411a961465bba46799d55c4d7514e0d",
+            AppLanguage.PT to "0221f1c4e1909085f14daa3c9d62a806f2a8a8158a5fa72c71265543f136fe00"
+        )
+        val first = n.days.first()
+        assertTrue(first.editorialNote.en.contains("section 2 with nine invocations"))
+        assertTrue(first.editorialNote.pt.contains("seção 2 com nove invocações"))
+        assertTrue(first.editorialNote.pt.contains("EWTN, em inglês"))
+        assertTrue(first.editorialNote.en.contains("reuse rights remain unidentified"))
+        assertTrue(first.editorialNote.pt.contains("direitos não identificados"))
+        for (d in n.days) {
+            for ((lang, hash) in hashes) {
+                assertEquals(hash, sha(d.prayer.get(lang)))
+                assertEquals(d.prayer, d.meditation)
+                val note = d.editorialNote.get(lang)
+                if (d.dayNumber > 1) {
+                    assertTrue(note.length < 220)
+                    assertFalse(note.contains("Intercede"))
+                    assertFalse(note.contains("Il Giovane"))
+                    assertTrue(note.contains(if (lang == AppLanguage.EN) "accepting abuse or refusing appropriate help" else "aceitar abusos ou recusar ajuda adequada"))
+                }
+                assertFalse(novenaNarrationText(n.id, lang, d.prayer.get(lang)).contains(note))
+                assertNull(novenaCompleteEdition(n, lang, d.dayNumber))
+            }
+        }
+    }
+
     @Test fun portugueseCommonPrayersExpandOnceAndOnlyAtReviewedPositions() {
         val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
             .map { commonPrayerText(it, AppLanguage.PT) }
