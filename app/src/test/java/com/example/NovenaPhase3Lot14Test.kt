@@ -36,7 +36,7 @@ class NovenaPhase3Lot14Test {
             assertEquals(day.prayer, day.meditation)
             assertTrue(day.editorialNoteBeforePrayer)
             assertTrue(day.editorialNote.pt.contains("único Redentor"))
-            assertTrue(day.editorialNote.es.isEmpty() && day.editorialNote.en.isEmpty())
+            assertTrue(day.editorialNote.es.isNotEmpty() && day.editorialNote.en.isNotEmpty())
             val block = novenaCountBlocks(n.id, AppLanguage.PT, p).single()
             assertEquals(14, block.paragraph)
             assertEquals(3, block.steps.size)

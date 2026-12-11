@@ -76,3 +76,10 @@ Sesión 43369: BUILD SUCCESSFUL en 10m57s, 61 pruebas, 0 fallos/errores/omitidas
 
 
 ## Lote 10 — Reina de los Apóstoles y Cristina. Dos reglas escritas adicionales (52 IDs); un PN/AM/Gloria en su posición local, rechazo de fórmulas extra o permutadas, sin duplicación de audio. Enlace extenso ES para 151; 025 EN conservado. 47389: 153/153 pruebas en 35 clases, BUILD SUCCESSFUL. No comprobación física.
+
+
+## Lote 11 — reglas de recitación y recorrido Rosario
+Añadidos 176, 178, 047, 054, 154, 096 (6 IDs adicionales) y ampliación de 132 ES/EN sin alterar PT. Total previsto 58 IDs (52 previos + 6). Cada grupo escrito exige fórmulas canónicas completas y orden, cardinalidad, anclas del testigo; no se desarrolla audio adicional. 184 continúa con su forma breve sin contador nuevo. 016 EN/PT ofrece acceso contextual al Rosario guiado ya existente, en la rúbrica exacta; confirma inicio, primera decena, repetición 2–5 y cierre. No sustituye el cuerpo, no marca progreso automáticamente, no crea cuenta ficticia, no reinicia sesión ajena. Texto instruye elegir misterios del día y reiniciar una sesión previa si corresponde, como alternativa a seguir instrucciones de la guía. MainApp conserva clave y contexto de novena al regresar, incluyendo enlace profundo de marcador. Tests preparados para EN navegación normal y PT marcador D5 con D2 ya completado, y regreso al origen, además de anclas. Aún pendiente resultado Gradle 29929; sin GO físico.
+
+
+Verificación final del recorrido: sesión 72117, BUILD SUCCESSFUL en 7m42s, 2/2 pruebas NovenaRosaryGuideJourneyTest, sin fallos, errores ni omitidas. Se desplazó el botón por encima del dock antes de pulsarlo, sin cambiar código de producción tras 29929. Quedan acreditadas la entrada al Rosario guiado y la vuelta al día pendiente EN, y al marcador PT conservando día y progreso. 29929 acreditó las otras 45/47 pruebas; son dos ejecuciones diferenciadas, no una suite nueva de 47/47. Total 58 IDs con alguna regla ritual; no implica cobertura total ni prueba física. Fases abiertas, sin GO de publicación.

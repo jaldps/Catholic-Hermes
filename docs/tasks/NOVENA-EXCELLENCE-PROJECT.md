@@ -96,3 +96,13 @@ Commits db03e3de y 018ab1f5 publicados en ext/novena-restoration-r2; sesión 953
 
 
 ## Continuación — lote 18. 015 PT incompleta documentada; 025 y 151 fórmulas comunes restituidas; 202 bloqueo concreto de derechos, cuerpo intacto. 556 combinaciones pendientes de cotejo de fuente, 792 no certificadas integralmente. 52 IDs con reglas. Suite 47389: 153/153 en 35 clases. No GO de publicación.
+
+
+## Continuación — lotes 19–21 y cotejo ordinario I
+11 fichas intervenidas; 167 cláusula del testigo 1880 y nota de indulgencia histórica; 176/178 ciclos y omisiones modernas documentadas; 184 contexto sin adoptar alternativa; 037/047/054/154 y 003/096/132 cotejos exactos con restituciones delimitadas. 30 fichas más, 810 comparaciones frente a testigos modernos, 729 exactas, 81 pares completos de comparación digital; 100/114/106 requieren revisión. 442 pendientes de fuente (frente a 556 después del lote 18), 792 no certificadas. Integridad estática verificada. Recorrido Rosario 016 EN/PT preparado en app y 58 IDs previstos con reglas; Gradle 29929 en curso, no afirmar éxito aún. No autorización oficial ni APK nuevo.
+
+
+Cotejo ampliado II: 139 IDs adicionales, 408 combinaciones investigadas y 5688 filas día/idioma; 5605 comparaciones, 5288 exactas, 367 nuevas combinaciones exactas y 33 con discrepancias, 8 no resueltas. Integración de evidencia y matriz 21144 exit 0, 42 pendientes de cotejo inicial (21 de los siete archivos ajenos, 3 de 012, 10 altas de seis fichas, 8 sin testigo inequívoco); 792 no certificadas integralmente. Evidencia individual reproducible y revisión de discrepancias archivadas, sin modificación de cuerpos. Suite de lotes 19–21/recorrido Rosario 29929: 45/47, dos timeouts de recorrido tras pulsación del botón; reintento dirigido 72117 tras asegurar visibilidad por encima del dock.
+
+
+Verificación final del recorrido: sesión 72117, BUILD SUCCESSFUL en 7m42s, 2/2 pruebas NovenaRosaryGuideJourneyTest, sin fallos, errores ni omitidas. Se desplazó el botón por encima del dock antes de pulsarlo, sin cambiar código de producción tras 29929. Quedan acreditadas la entrada al Rosario guiado y la vuelta al día pendiente EN, y al marcador PT conservando día y progreso. 29929 acreditó las otras 45/47 pruebas; son dos ejecuciones diferenciadas, no una suite nueva de 47/47. Total 58 IDs con alguna regla ritual; no implica cobertura total ni prueba física. Fases abiertas, sin GO de publicación.

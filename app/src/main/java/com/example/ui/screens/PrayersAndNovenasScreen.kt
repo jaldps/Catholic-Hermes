@@ -285,7 +285,8 @@ fun PrayersAndNovenasScreen(
     /** Optional day when a saved reading location opens this novena. */
     initialNovenaDay: Int? = null,
     /** Back from the prayer or novena opened by a deep link leaves to the caller rather than the list. */
-    onExitContext: (() -> Unit)? = null
+    onExitContext: (() -> Unit)? = null,
+    onOpenNovenaRosary: (() -> Unit)? = null
 ) {
     val insets = AppEdgeToEdge()
     val scope = rememberCoroutineScope()
@@ -646,7 +647,8 @@ fun PrayersAndNovenasScreen(
                         currentlySpeaking = currentlySpeaking,
                         onListen = { text, title -> ttsManager.speakSingle(text, title = title) },
                         onStop = { ttsManager.stop() },
-                        onToggleDay = { toggleNovenaDay(novena, it) }
+                        onToggleDay = { toggleNovenaDay(novena, it) },
+                        onOpenRosary = onOpenNovenaRosary
                     )
                     }
                 }
@@ -2589,7 +2591,8 @@ internal fun NovenaDayView(
     currentlySpeaking: String?,
     onListen: (text: String, title: String) -> Unit,
     onStop: () -> Unit,
-    onToggleDay: (Int) -> Unit
+    onToggleDay: (Int) -> Unit,
+    onOpenRosary: (() -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
@@ -2672,6 +2675,26 @@ internal fun NovenaDayView(
         writtenIndices[i]?.let { (index, step) ->
             NovenaWrittenStepControl(countBlocks[index], index + 1, step, repetitionCounts.getOrElse(index) { 0 }, currentLanguage) { count ->
                 repetitionCounts = repetitionCounts.copyOf(countBlocks.size).apply { this[index] = count }
+            }
+        }
+    }
+    val rosaryAnchor = remember(novena.id, currentLanguage, prayerText) {
+        novenaRosaryGuideAnchor(novena.id, currentLanguage, paragraphs)
+    }
+    val rosaryAction: @Composable (Int) -> Unit = { index ->
+        if (index == rosaryAnchor && onOpenRosary != null) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(currentLanguage.pick(
+                    "El Rosario guiado permite rezar las cinco decenas en lugar de seguir las instrucciones de abajo. Elige los misterios de hoy y, si hay una sesión anterior, reiníciala cuando corresponda. Al volver, registra la jornada manualmente.",
+                    "Use the guided Rosary to pray all five decades instead of following the instructions below. Choose today's mysteries and restart any previous session if appropriate. Mark the novena day manually on return.",
+                    "Use o Rosário guiado para rezar as cinco dezenas em vez de seguir as instruções abaixo. Escolha os mistérios de hoje e reinicie a sessão anterior, se for o caso. Ao voltar, marque a jornada manualmente."
+                ), style = styles.callout, color = p.textSecondary)
+                AppSecondaryCapsule(
+                    label = currentLanguage.pick("Abrir Rosario guiado", "Open guided Rosary", "Abrir Rosário guiado"),
+                    onClick = { if (speaking) onStop(); onOpenRosary() },
+                    fillWidth = true,
+                    tag = "novena_open_guided_rosary"
+                )
             }
         }
     }
@@ -2859,6 +2882,7 @@ internal fun NovenaDayView(
                         paragraphs.forEachIndexed { i, text ->
                             PrayerReadingText(text, highlighted = false, measured = true, readingMeasure = measure)
                             paragraphCounter(i)
+                            rosaryAction(i)
                         }
                     }
                 }
@@ -2868,6 +2892,7 @@ internal fun NovenaDayView(
             Column(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PrayerReadingText(para, highlighted = false)
                 paragraphCounter(i)
+                rosaryAction(i)
             }
         }
         if (!noteBeforePrayer) dayEditorialNoteItem()

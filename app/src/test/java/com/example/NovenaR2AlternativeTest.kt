@@ -97,7 +97,8 @@ class NovenaR2AlternativeTest {
             val positions = sections.map { p.indexOf(it) }
             assertTrue("Day ${d.dayNumber}: $positions", positions.all { it >= 0 } && positions.zipWithNext().all { it.first < it.second })
             assertFalse(p.contains("https://"))
-            assertTrue(d.editorialNote.es.isBlank() && d.editorialNote.en.isBlank())
+            assertTrue(d.editorialNote.es.isNotBlank() && d.editorialNote.en.isNotBlank())
+            assertTrue(d.editorialNoteBeforePrayer)
             if (d.editorialNote.pt.isNotBlank()) assertFalse(p.contains(d.editorialNote.pt))
         }
         assertTrue(n.days.first().editorialNote.pt.contains("Cartaya"))

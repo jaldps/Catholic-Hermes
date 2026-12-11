@@ -99,6 +99,42 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
         .map { commonPrayerText(it, language) }
     return when (id) {
+        "novena-a-san-alberto-magno" -> if (language != AppLanguage.EN && paragraphs.size == 16 &&
+            paragraphs[9] == tr("(menciona tu petición aquí…)", "", "(mencione o pedido aqui…)") &&
+            paragraphs[13] == tr("¡San Alberto Magno, ruega por nosotros!", "", "Santo Alberto Magno, rogai por nós!") &&
+            cycle.all { f -> paragraphs.count { it == f } == 1 }) {
+            writtenGroups(listOf(9), listOf(pn, am, gl), cycle, 1)
+        } else emptyList()
+        "novena-a-san-antonio-maria-claret" -> if (language != AppLanguage.EN && paragraphs.size == 15 &&
+            paragraphs[3].contains(tr("(menciona tu petición aquí…)", "", "(mencione o pedido aqui…)")) &&
+            paragraphs[8] == tr("Amén.", "", "Amém.") &&
+            paragraphs[12] == tr("San Antonio María Claret, ¡ruega por nosotros!", "", "Santo Antônio Maria Claret, rogai por nós!") &&
+            cycle.all { f -> paragraphs.count { it == f } == 1 }) {
+            writtenGroups(listOf(8), listOf(pn, am, gl), cycle, 1)
+        } else emptyList()
+        "novena-a-santa-elena" -> if (language == AppLanguage.EN && paragraphs.size == 22 &&
+            paragraphs[10] == "Amen." && paragraphs[14] == "Glorious Saint Helena, we admire your faithful life." &&
+            cycle.all { f -> paragraphs.count { it == f } == 1 }) {
+            writtenGroups(listOf(10), listOf(pn, am, gl), cycle, 1)
+        } else emptyList()
+        "novena-a-san-juan-bosco" -> if (language != AppLanguage.ES && paragraphs.size == 11 &&
+            paragraphs[3] == tr("", "(mention request here…)", "(mencione o pedido aqui…)") &&
+            paragraphs[5] == tr("", "Saint John Bosco, pray for us!", "São João Bosco, rogai por nós!") &&
+            cycle.all { f -> paragraphs.count { it == f } == 1 }) {
+            writtenGroups(listOf(5), listOf(pn, am, gl), cycle, 1)
+        } else emptyList()
+        "novena-a-santa-liduvina", "novena-a-santa-margarita-de-castello" -> {
+            val marker = tr("(menciona tu petición aquí…)", "(mention request here…)", "(mencione o pedido aqui…)")
+            val liduvina = id == "novena-a-santa-liduvina"
+            val last = if (liduvina) tr("¡Santa Liduvina, cuya vida estuvo llena de intensos sufrimientos por los pobres pecadores, ruega por nosotros!",
+                "Saint Lydwine, whose life was filled with intense sufferings for poor sinners, pray for us!",
+                "Santa Ludovina, cuja vida foi repleta de intensos sofrimentos pelos pobres pecadores, rogai por nós!")
+            else tr("¡Santa Margarita de Castello, ruega por nosotros!", "St Margaret of Castello, pray for us!", "Santa Margarida de Castello, rogai por nós!")
+            if (paragraphs.size == 14 && paragraphs[if (liduvina) 6 else 3] == marker &&
+                paragraphs[7] == tr("Amén.", "Amen.", "Amém.") && paragraphs[11] == last &&
+                cycle.all { f -> paragraphs.count { it == f } == 1 })
+                writtenGroups(listOf(7), listOf(pn, am, gl), cycle, 1) else emptyList()
+        }
         "novena-a-maria-reina-de-los-apostoles" -> if (paragraphs.size == 13 &&
             paragraphs[2] == tr("(menciona tu petición aquí…)", "(mention request here…)", "(mencione o pedido aqui…)") &&
             paragraphs[6] == tr("Amén.", "Amen.", "Amém.") &&
@@ -383,6 +419,12 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             if (language == AppLanguage.PT) {
                 written("Rezar-se-ão cinco Pais-Nossos e cinco Ave-Marias em reverência às cinco chagas de nosso Salvador, para que, por elas, intercedendo o glorioso senhor São Sebastião, Sua Majestade nos livre das enfermidades da alma e do corpo.",
                     List(5) { listOf(pn, am) }.flatten(), List(5) { listOf(writtenFather.get(language), writtenHail.get(language)) }.flatten())
+            } else if (paragraphs.size == 12 &&
+                paragraphs[4].contains(tr("(menciona tu petición aquí…)", "(mention request here…)", "")) &&
+                paragraphs[5] == tr("Amén.", "Amen.", "") &&
+                paragraphs[9] == tr("¡San Sebastián, ruega por nosotros!", "St Sebastian, pray for us!", "") &&
+                cycle.all { f -> paragraphs.count { it == f } == 1 }) {
+                writtenGroups(listOf(5), listOf(pn, am, gl), cycle, 1)
             } else emptyList()
         "novena-al-corazon-sagrado-de-jesus" -> when (language) {
             AppLanguage.PT -> {

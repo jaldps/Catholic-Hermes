@@ -1,0 +1,18 @@
+﻿{
+    "started_utc":  "2026-12-11T06:03:25.1183143Z",
+    "started_utc_basis":  "script timestamp or first evidence file creation time",
+    "finished_utc":  "2026-12-11T06:06:42.5413943Z",
+    "matrix_start_sha256":  "fef07ae7dc8750aeab8cc31c567f1d44bca59d99db83d772519c575eb98169a2",
+    "matrix_end_sha256":  "0158d9251a60ad2aba661efc3c56034022bc7a3eca08f3b4a06ca7eada260a13",
+    "matrix_global_unchanged":  false,
+    "selected_fields_verified":  true,
+    "selected_full_rows_verified":  false,
+    "sitemap_url":  "https://catholicnovenaapp.com/sitemap.xml",
+    "sitemap_sha256":  "f2e74a2e09665415679726d098ec732b588578d32642b75c20a054669c9a5614",
+    "ids":  30,
+    "pages":  90,
+    "days":  810,
+    "base_hashes_verified":  true,
+    "normalization":  "HTML entities decoded, NFC, whitespace collapsed; exact case/punctuation preserved",
+    "rights":  "not certified"
+}

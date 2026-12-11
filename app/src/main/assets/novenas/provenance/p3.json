@@ -572,7 +572,10 @@
       "https://www.paroquiasaosebastiao.org.br/site/novena-de-sao-sebastiao/",
       "https://familiaemcristo.com.br/novena-a-sao-sebastiao/",
       "https://idus.us.es/items/3bb179bd-e034-44d2-a160-d1f0d9cf1206",
-      "https://idus.us.es/server/api/core/bitstreams/a46c43c1-90b0-4f76-8c02-56d385d27ed2/content"
+      "https://idus.us.es/server/api/core/bitstreams/a46c43c1-90b0-4f76-8c02-56d385d27ed2/content",
+      "https://catholicnovenaapp.com/es/novenas/novena-a-san-sebastian/",
+      "https://catholicnovenaapp.com/novenas/st-sebastian-novena/",
+      "https://thecatholichandbook.com/st-sebastian-novena/"
     ]
   },
   {
@@ -1835,7 +1838,10 @@
       "San Ambrosio, Sobre la muerte de Teodosio, 40-49",
       "https://catholicnovenaapp.com/novenas/st-helena-novena/",
       "https://catholicnovenaapp.com/pt/novenas/novena-a-santa-helena/",
-      "https://parroquiasantaelena.org/oraciones/a-los-santos/oracion-a-santa-elena-patrona-de-la-parroquia/"
+      "https://parroquiasantaelena.org/oraciones/a-los-santos/oracion-a-santa-elena-patrona-de-la-parroquia/",
+      "https://churchofsthelena.com/our-patron-saint",
+      "https://www.catholicdoors.com/prayers/novenas/p03866.htm",
+      "https://www.newadvent.org/fathers/25023.htm"
     ]
   },
   {
@@ -2575,7 +2581,13 @@
     "sources": [
       "Calendario Romano General, 17 de noviembre",
       "Martirologio Romano (2004), 17 de noviembre",
-      "Pablo VI, Indulgentiarum doctrina (1967); Enchiridion Indulgentiarum (1999)"
+      "Pablo VI, Indulgentiarum doctrina (1967); Enchiridion Indulgentiarum (1999)",
+      "https://archive.org/download/theraccoltaorcol00unknuoft/page/n358.jpg",
+      "https://archive.org/download/theraccoltaorcol00unknuoft/page/n359.jpg",
+      "https://www.vatican.va/content/paul-vi/es/apost_constitutions/documents/hf_p-vi_apc_01011967_indulgentiarum-doctrina.html",
+      "https://archive.org/download/raccoltaorcolle00stjgoog/page/n313.jpg",
+      "https://www.liturgialatina.org/raccolta/eliz.htm",
+      "https://books.google.com/books?id=QSnjSDyqS-YC\u0026pg=PA332"
     ]
   },
   {
@@ -3087,7 +3099,11 @@
     },
     "sources": [
       "Martirologio Romano (2004), 14 de abril",
-      "Tomás de Kempis, Vida de santa Liduvina de Schiedam"
+      "Tomás de Kempis, Vida de santa Liduvina de Schiedam",
+      "https://catholicnovenaapp.com/novenas/st-lydwine-novena/",
+      "https://catholicnovenaapp.com/es/novenas/novena-a-santa-liduvina/",
+      "https://catholicnovenaapp.com/pt/novenas/novena-a-santa-ludovina/",
+      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html"
     ]
   },
   {
@@ -3200,7 +3216,11 @@
     },
     "sources": [
       "Martirologio Romano, 13 de abril",
-      "Dicasterio para las Causas de los Santos, canonización equipolente (24 de abril de 2021)"
+      "Dicasterio para las Causas de los Santos, canonización equipolente (24 de abril de 2021)",
+      "https://catholicnovenaapp.com/novenas/st-margaret-of-castello-novena/",
+      "https://catholicnovenaapp.com/es/novenas/novena-a-santa-margarita-de-castello/",
+      "https://catholicnovenaapp.com/pt/novenas/novena-a-santa-margarida-de-castello/",
+      "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2021/04/24/210424b.html"
     ]
   },
   {
@@ -3540,7 +3560,12 @@
     "sources": [
       "Calendario Romano General, 25 de mayo",
       "Martirologio Romano (2004), 25 de mayo",
-      "Catecismo de la Iglesia Católica, 67"
+      "Catecismo de la Iglesia Católica, 67",
+      "https://archive.org/download/thelifeofstmarym00fabruoft/page/n541.jpg",
+      "https://archive.org/download/thelifeofstmarym00fabruoft/page/n542.jpg",
+      "https://archive.org/download/thelifeofstmarym00fabruoft/page/n543.jpg",
+      "https://archive.org/download/thelifeofstmarym00fabruoft/page/n339.jpg",
+      "https://www.vatican.va/archive/catechism_sp/p1s2c1p5_sp.html"
     ]
   }
 ]
