@@ -66,3 +66,9 @@ Lote 09: 026, 037, 066 y 214; 72 campos prayer corregidos (63 con restituciones 
 Lote 10: 051, 092 y 121; 46 campos prayer corregidos, tres ciclos históricos de Avellino, súplica y colecta ES de San José, tres versos de la Lorica. 53 pruebas dirigidas aprobadas, 264 hashes coincidentes. Los 613 estados aún pendientes de cotejo no son certificados. Continúa el mandato de completar las seis fases, con sus bloqueos y verificaciones reales; no se declara cierre por lotes parciales.
 
 Lote 11: 032, 162, 206, 207, 208, 092 y 025; 120 campos prayer modificados y aviso de forma abreviada en 025 sin cambiar su oración. Recuperación de invocaciones, separación de créditos/contactos y desarrollo de repetición EN de Miguel Pro, erratas PT de San José. 63 pruebas dirigidas aprobadas; 264 hashes. Se mantienen pendientes los cotejos integrales, la revisión independiente y la publicación coordinada.
+
+Fase 1 (215): [transcripción histórica ES de Atocha](NOVENA-215-ATOCHA-TRANSCRIPTION.md), commit 7c233649, nueve particulares y comunes del testigo Vanegas Arroyo. Candidato no activo, pendiente crítica del facsímil, orden ritual, traducciones y aprobación de variante.
+
+Fase 4: [resoluciones propuestas para 143/232](NOVENA-PHASE4-SUSPENSIONS.md), commit ea4f468c. Alternativa histórica de unidad cristiana para Brígida y exclusión documentada de maldiciones ancestrales, ambas aún suspendidas hasta decisión del coordinador. No se pierden jornadas ni IDs.
+
+Fase 5, lote 01: [informe funcional](NOVENA-PHASE5-REPORT.md), nueve devociones con contadores acotados a sus rúbricas, enlaces a tres ediciones extensas, 21/21 pruebas dirigidas. Restan audio, persistencia, calendario, otras rúbricas, capturas y revisión independiente. 598 de 792 combinaciones en estado pendiente de cotejo de fuente; ninguna certificada integralmente.

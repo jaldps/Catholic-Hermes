@@ -1,0 +1,29 @@
+package com.example.ui.screens
+
+import com.example.data.models.AppLanguage
+import com.example.data.models.Novena
+
+internal data class NovenaCompleteEdition(val url: String, val language: AppLanguage)
+
+/** A complete-edition link must match the specific abridged witness, not just any source note. */
+internal fun novenaCompleteEdition(novena: Novena, language: AppLanguage, day: Int): NovenaCompleteEdition? {
+    val (url, sourceLanguage) = when (novena.id) {
+        "novena-a-san-pedro-calungsod" -> {
+            if ("external_complete_edition_en" !in novena.tags) return null
+            "https://santoninodecebubasilica.org/pray/9-days-novena-to-st-pedro-calungsod/" to AppLanguage.EN
+        }
+        "novena-a-maria-reina-de-los-apostoles" ->
+            "https://catholicnovenaapp.com/novenas/mary-queen-of-the-apostles-novena/" to AppLanguage.EN
+        "novena-a-san-judas-tadeo" -> {
+            if (language != AppLanguage.ES) return null
+            "https://www.ewtn.com/es/oracion/novena-a-san-judas-tadeo" to AppLanguage.ES
+        }
+        else -> return null
+    }
+    val current = novena.days.firstOrNull { it.dayNumber == day } ?: return null
+    if (current.prayer.get(language).isBlank()) return null
+    val note = novena.days.firstOrNull {
+        it.dayNumber == 1 && it.editorialSourceUrl == url && it.editorialNote.get(language).isNotBlank()
+    } ?: return null
+    return NovenaCompleteEdition(note.editorialSourceUrl!!, sourceLanguage)
+}

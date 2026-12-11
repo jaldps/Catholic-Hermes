@@ -3,14 +3,17 @@ package com.example
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.example.data.models.AppLanguage
 import com.example.data.repository.NovenaCatalog
 import com.example.ui.screens.NovenaDayView
+import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.SanctaFidesTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -33,10 +36,13 @@ class NovenaR2ReaderCaptureTest {
     private fun captureEnd(id: String, name: String) {
         val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }.preload(id)
         var narrated = ""
+        val prayed = mutableStateOf(emptySet<Int>())
         compose.setContent {
             SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "LIGHT", reduceMotion = true, fontScale = 1.3f) {
-                Box(Modifier.fillMaxSize()) {
-                    NovenaDayView(n, AppLanguage.PT, 1, {}, emptySet(), null, { text, _ -> narrated = text }, {}, {})
+                Box(Modifier.fillMaxSize().background(LocalAppDesign.current.palette.canvas)) {
+                    NovenaDayView(n, AppLanguage.PT, 1, {}, prayed.value, null, { text, _ -> narrated = text }, {}, {
+                        prayed.value = if (it in prayed.value) prayed.value - it else prayed.value + it
+                    })
                 }
             }
         }
@@ -47,6 +53,11 @@ class NovenaR2ReaderCaptureTest {
         reader.performScrollToNode(hasTestTag("complete_novena_day_button"))
         compose.onNodeWithTag("complete_novena_day_button").assertIsDisplayed()
         capture("$name-end-pt-130")
+        compose.onNodeWithTag("complete_novena_day_button").performClick()
+        compose.runOnIdle { assertEquals(setOf(1), prayed.value) }
+        reader.performScrollToNode(hasTestTag("complete_novena_day_button"))
+        compose.onNodeWithTag("complete_novena_day_button").performClick()
+        compose.runOnIdle { assertEquals(emptySet<Int>(), prayed.value) }
         compose.onNodeWithTag("novena_listen_button").performClick()
         compose.runOnIdle { assertEquals(n.days.first().prayer.pt, narrated) }
     }

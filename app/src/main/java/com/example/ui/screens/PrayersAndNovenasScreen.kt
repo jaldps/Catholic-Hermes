@@ -2637,6 +2637,18 @@ internal fun NovenaDayView(
     val listenTitle = "$dayLabel · ${splitNovenaTitle(novena.title.get(currentLanguage), currentLanguage).subject}"
     AppInlineTitle(listenTitle)
     val paragraphs = remember(prayerText) { prayerText.split(Regex("\\n\\s*\\n")).map { it.trim() }.filter { it.isNotEmpty() } }
+    val countBlocks = remember(novena.id, currentLanguage, prayerText) {
+        novenaCountBlocks(novena.id, currentLanguage, paragraphs)
+    }
+    val blockIndices = remember(countBlocks) { countBlocks.withIndex().associate { it.value.paragraph to it.index } }
+    // Repetitions are a voluntary aid, independent of persisted day completion.
+    // Keep them across scrolling and configuration changes within the current day.
+    var repetitionCounts by rememberSaveable(novena.id, currentLanguage.code, activeDay, prayerText.hashCode()) {
+        mutableStateOf(IntArray(countBlocks.size))
+    }
+    val completeEdition = remember(novena, currentLanguage, activeDay) {
+        novenaCompleteEdition(novena, currentLanguage, activeDay)
+    }
     val window = appWindowSize()
     val portrait = window.height >= window.width
     val dockInset = appDockInset()
@@ -2708,7 +2720,7 @@ internal fun NovenaDayView(
         }
         // An explicitly marked abridged edition can point to its complete external witness.
         // Keep that option before the local prayer, and the editorial credit at the end.
-        if ("external_complete_edition_en" in novena.tags && editorialSource != null) {
+        if (completeEdition != null) {
             item(key = "complete_edition_link") {
                 Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
                     AppCard(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth()) {
@@ -2716,10 +2728,12 @@ internal fun NovenaDayView(
                             Text(currentLanguage.pick("El texto de la app está abreviado.", "The text in the app is abridged.", "O texto do aplicativo está abreviado."),
                                 style = styles.callout, color = p.textPrimary)
                             val uriHandler = LocalUriHandler.current
-                            var browserFailed by remember(editorialSource) { mutableStateOf(false) }
+                            var browserFailed by remember(completeEdition.url) { mutableStateOf(false) }
                             AppSecondaryCapsule(
-                                label = currentLanguage.pick("Leer edición completa (en inglés)", "Read the complete edition (English)", "Ler edição completa (em inglês)"),
-                                onClick = { browserFailed = runCatching { uriHandler.openUri(editorialSource) }.isFailure },
+                                label = if (completeEdition.language == AppLanguage.ES)
+                                    currentLanguage.pick("Leer edición completa (en español)", "Read the complete edition (Spanish)", "Ler edição completa (em espanhol)")
+                                else currentLanguage.pick("Leer edición completa (en inglés)", "Read the complete edition (English)", "Ler edição completa (em inglês)"),
+                                onClick = { browserFailed = runCatching { uriHandler.openUri(completeEdition.url) }.isFailure },
                                 modifier = Modifier.semantics {
                                     stateDescription = currentLanguage.pick("Se abre en el navegador", "Opens in browser", "Abre no navegador")
                                 },
@@ -2776,14 +2790,26 @@ internal fun NovenaDayView(
             AppCard(Modifier.widthIn(max = sheetWidth)) {
                 SelectionContainer {
                     Column(verticalArrangement = Arrangement.spacedBy(design.spacing.cardGap)) {
-                        paragraphs.forEach { PrayerReadingText(it, highlighted = false, measured = true, readingMeasure = measure) }
+                        paragraphs.forEachIndexed { i, text ->
+                            PrayerReadingText(text, highlighted = false, measured = true, readingMeasure = measure)
+                            blockIndices[i]?.let { blockIndex ->
+                                NovenaCountControl(countBlocks[blockIndex], repetitionCounts.getOrElse(blockIndex) { 0 }, currentLanguage) { count ->
+                                    repetitionCounts = repetitionCounts.copyOf(countBlocks.size).apply { this[blockIndex] = count }
+                                }
+                            }
+                        }
                     }
                 }
             }
             }
-        } else itemsIndexed(paragraphs, key = { i, _ -> "para_$i" }) { _, para ->
-            Box(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp)) {
+        } else itemsIndexed(paragraphs, key = { i, _ -> "para_$i" }) { i, para ->
+            Column(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PrayerReadingText(para, highlighted = false)
+                blockIndices[i]?.let { blockIndex ->
+                    NovenaCountControl(countBlocks[blockIndex], repetitionCounts.getOrElse(blockIndex) { 0 }, currentLanguage) { count ->
+                        repetitionCounts = repetitionCounts.copyOf(countBlocks.size).apply { this[blockIndex] = count }
+                    }
+                }
             }
         }
         if (editorialNote.isNotEmpty()) item(key = "day_editorial_note") {
