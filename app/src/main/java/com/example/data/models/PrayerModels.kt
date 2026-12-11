@@ -53,8 +53,23 @@ data class NovenaDay(
     val editorialNote: LocalizedText = LocalizedText("", "", ""),
     val editorialSourceUrl: String? = null,
     // Opt in when understanding the historical wording requires context before reading.
-    val editorialNoteBeforePrayer: Boolean = false
-)
+    val editorialNoteBeforePrayer: Boolean = false,
+    // Null keeps the legacy shared source. An explicit blank suppresses it
+    // for a language whose edition has no corresponding link.
+    val editorialSourceUrls: LocalizedText? = null,
+    // Null keeps the legacy shared context policy.
+    val editorialNoteBeforePrayerLanguages: List<String>? = null
+) {
+    fun editorialSourceFor(language: AppLanguage): String? {
+        if (editorialNote.get(language).isBlank()) return null
+        val url = if (editorialSourceUrls != null) editorialSourceUrls.get(language) else editorialSourceUrl
+        return url?.trim()?.takeIf { it.startsWith("https://") && it.length > 8 }
+    }
+
+    fun requiresEditorialContext(language: AppLanguage): Boolean =
+        editorialNote.get(language).isNotBlank() &&
+            (editorialNoteBeforePrayerLanguages?.contains(language.code) ?: editorialNoteBeforePrayer)
+}
 
 data class Novena(
     val id: String,

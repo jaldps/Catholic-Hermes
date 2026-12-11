@@ -2622,8 +2622,8 @@ internal fun NovenaDayView(
     }
     val prayerText = dayData.prayer.get(currentLanguage)
     val editorialNote = dayData.editorialNote.get(currentLanguage).trim()
-    val editorialSource = dayData.editorialSourceUrl?.takeIf { editorialNote.isNotEmpty() && it.startsWith("https://") }
-    val noteBeforePrayer = dayData.editorialNoteBeforePrayer && editorialNote.isNotEmpty()
+    val editorialSource = dayData.editorialSourceFor(currentLanguage)
+    val noteBeforePrayer = dayData.requiresEditorialContext(currentLanguage)
     val editorialLabel = if (noteBeforePrayer)
         currentLanguage.pick("Antes de rezar · nota editorial y pastoral", "Before praying · editorial and pastoral note", "Antes de rezar · nota editorial e pastoral")
         else currentLanguage.pick("Nota editorial y pastoral", "Editorial and pastoral note", "Nota editorial e pastoral")

@@ -24,8 +24,9 @@ internal fun novenaCompleteEdition(novena: Novena, language: AppLanguage, day: I
     }
     val current = novena.days.firstOrNull { it.dayNumber == day } ?: return null
     if (current.prayer.get(language).isBlank()) return null
-    val note = novena.days.firstOrNull {
-        it.dayNumber == 1 && it.editorialSourceUrl == url && it.editorialNote.get(language).isNotBlank()
-    } ?: return null
-    return NovenaCompleteEdition(note.editorialSourceUrl!!, sourceLanguage)
+    val hasMatchingNote = novena.days.any {
+        it.dayNumber == 1 && it.editorialSourceFor(language) == url
+    }
+    if (!hasMatchingNote) return null
+    return NovenaCompleteEdition(url, sourceLanguage)
 }

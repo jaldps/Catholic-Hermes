@@ -454,6 +454,38 @@ class BackupCoreTest {
         assertEquals(listOf("index.json"),opened)
     }
 
+    @Test fun canonicalDaysPreservesHistoricalFlagWhenIndexIsUnavailable() = runBlocking {
+        val source = device("source")
+        val opened = mutableListOf<String>()
+        val unavailable = NovenaCatalog { file ->
+            opened += file
+            error("fixture missing index")
+        }
+        val id = "novena-a-cristo-rey"
+        val parent = NovenaProgressEntity(id, 1, "Intention", 0L, 10L, true)
+        val raw = source.service.snapshot().copy(novenaProgress = listOf(parent), novenaDays = emptyList())
+        val result = BackupMerge.canonicalDays(raw, unavailable)
+        assertEquals(listOf("index.json"), opened)
+        assertEquals(0, unavailable.cachedBodyCount())
+        assertEquals(parent, result.novenaProgress.single())
+        assertEquals(NovenaDayCompletionEntity(id, 1, 0L), result.novenaDays.single())
+    }
+
+    @Test fun canonicalDaysRejectsOverflowAfterExpandingMasksOrCreatingParents() = runBlocking {
+        val source = device("source")
+        val raw = source.service.snapshot()
+        val unavailable = NovenaCatalog { error("catalog should not be reached") }
+        val manyDays = (1..100_000).map { NovenaDayCompletionEntity("legacy-$it", 1, 0L) }
+        expect(BackupError.INVALID_FILE) {
+            BackupMerge.canonicalDays(raw.copy(novenaDays = manyDays,
+                novenaProgress = listOf(NovenaProgressEntity("overflow", 1, "", 0L, 0L, false))), unavailable)
+        }
+        expect(BackupError.INVALID_FILE) {
+            BackupMerge.canonicalDays(raw.copy(novenaDays = manyDays,
+                novenaProgress = listOf(NovenaProgressEntity("overflow", 0, "", 0L, 0L, false))), unavailable)
+        }
+    }
+
     @Test fun canonicalizationRejectsInvalidDaysAndDuplicateKeysBeforeNormalization() = runBlocking {
         val source = device("source")
         val raw = source.service.snapshot()

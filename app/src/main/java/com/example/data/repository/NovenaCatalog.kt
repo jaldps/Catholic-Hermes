@@ -112,7 +112,7 @@ class NovenaCatalog(private val open: (String) -> InputStream) {
             ?: error("Novena body missing")
         require(days.map { it.dayNumber } == metadata.dayNumbers)
         fun LocalizedText.cost() = (es.length+en.length+pt.length)*2
-        val cost=days.sumOf { it.theme.cost()+it.meditation.cost()+it.prayer.cost()+it.intentionGuidance.cost()+it.editorialNote.cost()+it.scripture.length*2+(it.editorialSourceUrl?.length ?: 0)*2 }
+        val cost=days.sumOf { it.theme.cost()+it.meditation.cost()+it.prayer.cost()+it.intentionGuidance.cost()+it.editorialNote.cost()+it.scripture.length*2+(it.editorialSourceUrl?.length ?: 0)*2+(it.editorialSourceUrls?.cost() ?: 0)+(it.editorialNoteBeforePrayerLanguages?.sumOf { code -> code.length * 2 } ?: 0) }
         bodies[metadata.id]=Cached(days,cost);cachedBytes+=cost
         // An oversized single body remains usable; it never causes all bodies to be retained.
         while (cachedBytes>cacheBudget && bodies.size>1) {
