@@ -3196,62 +3196,65 @@
     ]
   },
   {
-    "id": "novena-del-santo-manto-de-san-jose",
-    "status": "modern",
-    "origin": {
-      "es": "Autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Author and date unknown; modern devotional composition.",
-      "pt": "Autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "San José es presentado en el Evangelio como el «hombre justo» a quien Dios confió a María y al Niño (Mt 1,18-25). Esta novena de 30 días ofrece a san José un «manto» espiritual de oraciones, que representa los treinta años aproximados de vida de Jesús junto a él, según una tradición piadosa. Es de autor y origen desconocidos, de composición moderna. Incluye ofrenda, letanías y compromisos del devoto. San José es patrono de la Iglesia universal (Pío IX, 1870) y su solemnidad es el 19 de marzo. Es devoción privada sin aprobación específica.",
-      "en": "St. Joseph is presented in the Gospel as the \"righteous man\" to whom God entrusted Mary and the Child (Matthew 1:18-25). This 30-day novena offers St. Joseph a spiritual \"cloak\" of prayers, representing the roughly thirty years of Jesus\u0027 life with him, according to pious tradition. It is of unknown authorship and origin, a modern composition. It includes an offering, litanies and commitments by the devotee. St. Joseph is patron of the universal Church (Pius IX, 1870) and his solemnity is March 19. It is private devotion without specific approval.",
-      "pt": "São José é apresentado no Evangelho como o \"homem justo\" a quem Deus confiou Maria e o Menino (Mt 1,18-25). Esta novena de 30 dias oferece a são José um \"manto\" espiritual de orações, que representa os cerca de trinta anos de vida de Jesus com ele, segundo uma tradição piedosa. É de autor e origem desconhecidos, de composição moderna. Inclui oferta, ladainhas e compromissos do devoto. São José é padroeiro da Igreja universal (Pio IX, 1870) e sua solenidade é 19 de março. É devoção privada sem aprovação específica."
-    },
-    "approval": {
-      "es": "Solemnidad de san José el 19 de marzo en el Calendario Romano General.",
-      "en": "Solemnity of St. Joseph on March 19 in the General Roman Calendar.",
-      "pt": "Solenidade de são José em 19 de março no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Las «promesas» que el texto pone en boca del devoto (honrar a san José toda la vida, difundir su devoción) son propósitos piadosos, no votos. Conviene formularlas con prudencia, según las propias fuerzas y con consejo del confesor (CEC 2101-2103).",
-      "en": "The \"promises\" the text places on the devotee\u0027s lips (honoring St. Joseph all one\u0027s life, spreading his devotion) are pious resolutions, not vows. They should be made prudently, according to one\u0027s strength and with a confessor\u0027s advice (CCC 2101-2103).",
-      "pt": "As \"promessas\" que o texto coloca nos lábios do devoto (honrar são José a vida inteira, difundir sua devoção) são propósitos piedosos, não votos. Convém formulá-las com prudência, conforme as próprias forças e com o conselho do confessor (CIC 2101-2103)."
-    },
-    "sources": [
-      "Mt 1,18-25",
-      "Catecismo de la Iglesia Católica, 2101-2103",
-      "Calendario Romano General, 19 de marzo",
-      "https://rcdck.org/2021/03/08/what-is-the-holy-cloak-of-st-joseph/"
-    ]
+      "id":  "novena-del-santo-manto-de-san-jose",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Autor y fecha originales desconocidos. Sección IV y súplicas de los siete dolores y gozos restituidas según testigos modernos de la misma tradición, en la forma plural local. Las líneas nuevas en ES/PT son traducciones propias.",
+                     "en":  "Original author and date unknown. Section IV and the petitions of the seven sorrows and joys restored from modern witnesses of the same tradition, retaining the local plural form. The new ES/PT lines are our own translations.",
+                     "pt":  "Autor e data originais desconhecidos. Seção IV e súplicas das sete dores e alegrias restituídas segundo testemunhos modernos da mesma tradição, mantendo a forma plural local. As novas linhas em ES/PT são traduções próprias."
+                 },
+      "history":  {
+                      "es":  "San José es presentado en el Evangelio como el «hombre justo» a quien Dios confió a María y al Niño (Mt 1,18-25). Esta novena de 30 días ofrece a san José un «manto» espiritual de oraciones, que representa los treinta años aproximados de vida de Jesús junto a él, según una tradición piadosa. Es de autor y origen desconocidos, de composición moderna. Incluye ofrenda, letanías y compromisos del devoto. San José es patrono de la Iglesia universal (Pío IX, 1870) y su solemnidad es el 19 de marzo. Es devoción privada sin aprobación específica.",
+                      "en":  "St. Joseph is presented in the Gospel as the \"righteous man\" to whom God entrusted Mary and the Child (Matthew 1:18-25). This 30-day novena offers St. Joseph a spiritual \"cloak\" of prayers, representing the roughly thirty years of Jesus\u0027 life with him, according to pious tradition. It is of unknown authorship and origin, a modern composition. It includes an offering, litanies and commitments by the devotee. St. Joseph is patron of the universal Church (Pius IX, 1870) and his solemnity is March 19. It is private devotion without specific approval.",
+                      "pt":  "São José é apresentado no Evangelho como o \"homem justo\" a quem Deus confiou Maria e o Menino (Mt 1,18-25). Esta novena de 30 dias oferece a são José um \"manto\" espiritual de orações, que representa os cerca de trinta anos de vida de Jesus com ele, segundo uma tradição piedosa. É de autor e origem desconhecidos, de composição moderna. Inclui oferta, ladainhas e compromissos do devoto. São José é padroeiro da Igreja universal (Pio IX, 1870) e sua solenidade é 19 de março. É devoção privada sem aprovação específica."
+                  },
+      "approval":  {
+                       "es":  "Solemnidad de san José el 19 de marzo en el Calendario Romano General.",
+                       "en":  "Solemnity of St. Joseph on March 19 in the General Roman Calendar.",
+                       "pt":  "Solenidade de são José em 19 de março no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Las «promesas» que el texto pone en boca del devoto (honrar a san José toda la vida, difundir su devoción) son propósitos piadosos, no votos. Conviene formularlas con prudencia, según las propias fuerzas y con consejo del confesor (CEC 2101-2103).",
+                           "en":  "The \"promises\" the text places on the devotee\u0027s lips (honoring St. Joseph all one\u0027s life, spreading his devotion) are pious resolutions, not vows. They should be made prudently, according to one\u0027s strength and with a confessor\u0027s advice (CCC 2101-2103).",
+                           "pt":  "As \"promessas\" que o texto coloca nos lábios do devoto (honrar são José a vida inteira, difundir sua devoção) são propósitos piedosos, não votos. Convém formulá-las com prudência, conforme as próprias forças e com o conselho do confessor (CIC 2101-2103)."
+                       },
+      "sources":  [
+                      "Mt 1,18-25",
+                      "Catecismo de la Iglesia Católica, 2101-2103",
+                      "Calendario Romano General, 19 de marzo",
+                      "https://rcdck.org/2021/03/08/what-is-the-holy-cloak-of-st-joseph/",
+                      "https://archive.org/details/various-catholic-prayers",
+                      "https://divinemercyforamerica.org/wp-content/uploads/holy-cloak-novena-c.pdf",
+                      "https://sttimothyto.archtoronto.org/siteassets/media/files/novena-prayers-of-the-holy-cloak-st.-joesph.pdf"
+                  ]
   },
   {
     "id": "novena-por-el-respeto-a-la-vida",
