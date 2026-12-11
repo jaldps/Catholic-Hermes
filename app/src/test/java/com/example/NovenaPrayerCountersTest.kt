@@ -47,6 +47,66 @@ class NovenaPrayerCountersTest {
         }
     }
 
+    @Test fun additionalRubricsRespectEveryDayAndLanguage() {
+        // These are the counts of the locally attested rubrics, not a claim
+        // that the devotional edition itself has been completely restored.
+        val three = listOf(3)
+        val twoTriples = listOf(3, 3)
+        val none = emptyList<Int>()
+        val variants = mapOf(
+            "novena-a-la-inmaculada-concepcion" to listOf(none, none, three),
+            "novena-a-la-medalla-milagrosa" to List(3) { twoTriples },
+            "novena-a-la-virgen-de-los-dolores" to listOf(three, none, none),
+            "novena-a-nuestra-senora-de-la-esperanza" to listOf(three, none, three),
+            "novena-a-nuestra-senora-de-la-paz" to List(3) { twoTriples },
+            "novena-a-nuestra-senora-del-perpetuo-socorro" to listOf(none, none, three),
+            "novena-a-san-expedito" to listOf(none, three, three),
+            "novena-a-san-felipe-neri" to List(3) { three },
+            "novena-a-san-gerardo-mayela" to listOf(three, none, three),
+            "novena-a-san-juan-de-dios" to listOf(three, none, three),
+            "novena-a-san-luis-maria-de-montfort" to listOf(three, none, three),
+            "novena-a-san-maximiliano-kolbe" to listOf(three, none, three),
+            "novena-a-san-miguel-arcangel" to listOf(listOf(5), none, none),
+            "novena-a-san-peregrino" to List(3) { three },
+            "novena-a-san-roque" to List(3) { three },
+            "novena-a-santa-bernardita" to listOf(three, none, three),
+            "novena-a-santa-gianna-beretta-molla" to List(3) { three },
+            "novena-a-santa-juana-de-arco" to listOf(three, none, three),
+            "novena-al-inmaculado-corazon-de-maria" to listOf(listOf(5), none, three),
+            "novena-al-nino-jesus-de-praga" to listOf(none, none, listOf(4)),
+            "novena-de-abandono" to List(3) { listOf(10) },
+            "novena-del-santo-manto-de-san-jose" to List(3) { List(8) { 3 } },
+            "novena-por-el-respeto-a-la-vida" to List(3) { three },
+            "novena-a-sao-benedito" to List(3) { three }
+        )
+        for ((id, counts) in variants) {
+            listOf(AppLanguage.ES, AppLanguage.EN, AppLanguage.PT).forEachIndexed { i, language ->
+                verify(id, language, counts[i])
+            }
+        }
+    }
+
+    @Test fun additionalCountersKeepRitualOrderAndRejectBrokenSequences() {
+        fun blocks(id: String, language: AppLanguage) = novenaCountBlocks(id, language,
+            catalog.preload(id).days.first().prayer.get(language).split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty))
+        assertEquals(listOf("Padre nuestro", "Avemaría", "Avemaría", "Avemaría", "Gloria"),
+            blocks("novena-a-san-miguel-arcangel", AppLanguage.ES).single().steps)
+        assertEquals(listOf("Pai-Nosso", "Ave-Maria", "Ave-Maria", "Ave-Maria"),
+            blocks("novena-al-nino-jesus-de-praga", AppLanguage.PT).single().steps)
+        assertEquals(listOf(List(3) { "Our Father" }, List(3) { "Hail Mary" }),
+            blocks("novena-a-nuestra-senora-de-la-paz", AppLanguage.EN).map { it.steps })
+        val response = "R. Pray for us who have recourse to thee. (3 times)"
+        val verse = "V. O Mary, conceived without sin,"
+        assertTrue(novenaCountBlocks("novena-a-la-medalla-milagrosa", AppLanguage.EN,
+            listOf(verse, response, "Other text", response)).isEmpty())
+        assertTrue(novenaCountBlocks("novena-a-la-medalla-milagrosa", AppLanguage.EN,
+            listOf(verse, response)).isEmpty())
+        assertTrue(novenaCountBlocks("novena-a-nuestra-senora-de-la-paz", AppLanguage.EN,
+            listOf("Hail Mary (3 times)", "Our Father (3 times)")).isEmpty())
+        assertTrue(novenaCountBlocks("novena-a-san-felipe-neri", AppLanguage.EN,
+            List(2) { "St Philip Neri, Pray for us (repeat 3 times)" }).isEmpty())
+    }
+
     @Test fun unknownOrChangedRubricsAreNotGuessed() {
         assertTrue(novenaCountBlocks("unreviewed", AppLanguage.EN, listOf("Ten Hail Marys", "John 3:16")).isEmpty())
         assertTrue(novenaCountBlocks("novena-a-nuestra-senora-de-lourdes", AppLanguage.ES,
