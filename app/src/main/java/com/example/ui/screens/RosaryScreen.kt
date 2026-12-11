@@ -320,6 +320,18 @@ private fun gloryBe(lang: AppLanguage) = Said(
     )
 )
 
+/** Reuse the Rosary's existing formulas without duplicating their translations. */
+internal enum class CommonPrayer { OUR_FATHER, HAIL_MARY, GLORY_BE }
+
+internal fun commonPrayerText(prayer: CommonPrayer, language: AppLanguage): String {
+    val said = when (prayer) {
+        CommonPrayer.OUR_FATHER -> ourFather(language)
+        CommonPrayer.HAIL_MARY -> hailMary(language)
+        CommonPrayer.GLORY_BE -> gloryBe(language)
+    }
+    return listOf(said.leader, said.response).filter(String::isNotBlank).joinToString(" ")
+}
+
 private fun fatimaPrayer(lang: AppLanguage) = Said(
     lang.pick(
         "Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, especialmente a las más necesitadas de tu misericordia.",

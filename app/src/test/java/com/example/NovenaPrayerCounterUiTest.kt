@@ -15,6 +15,7 @@ import com.example.data.models.AppLanguage
 import com.example.data.repository.NovenaCatalog
 import com.example.ui.screens.NovenaDayView
 import com.example.ui.screens.novenaCountBlocks
+import com.example.ui.screens.novenaNarrationText
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.SanctaFidesTheme
 import org.junit.Assert.*
@@ -32,7 +33,7 @@ import java.io.File
 class NovenaPrayerCounterUiTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
-    @Test fun lourdesCounterIsManualBoundedAndDoesNotCompleteTheDayOrChangeAudio() {
+    @Test fun lourdesCounterIsManualBoundedAndDoesNotCompleteTheDayOrShortenAudio() {
         val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
             .preload("novena-a-nuestra-senora-de-lourdes")
         val language = AppLanguage.PT
@@ -82,7 +83,10 @@ class NovenaPrayerCounterUiTest {
         compose.onNodeWithTag(counter + "_undo").performClick()
         compose.onNodeWithTag(counter + "_value").assertTextEquals("3 / 4")
         compose.onNodeWithTag("novena_listen_button").assertIsDisplayed().performClick()
-        compose.runOnIdle { assertEquals(n.days.first().prayer.pt, narrated) }
+        compose.runOnIdle {
+            assertEquals(novenaNarrationText(n.id, language, n.days.first().prayer.pt), narrated)
+            assertNotEquals(n.days.first().prayer.pt, narrated)
+        }
         reveal("complete_novena_day_button")
         compose.onNodeWithTag("complete_novena_day_button").performClick()
         compose.runOnIdle {

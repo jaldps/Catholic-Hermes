@@ -2637,6 +2637,9 @@ internal fun NovenaDayView(
     val listenTitle = "$dayLabel · ${splitNovenaTitle(novena.title.get(currentLanguage), currentLanguage).subject}"
     AppInlineTitle(listenTitle)
     val paragraphs = remember(prayerText) { prayerText.split(Regex("\\n\\s*\\n")).map { it.trim() }.filter { it.isNotEmpty() } }
+    val narrationText = remember(novena.id, currentLanguage, prayerText) {
+        withoutCatechismUrls(novenaNarrationText(novena.id, currentLanguage, prayerText))
+    }
     val countBlocks = remember(novena.id, currentLanguage, prayerText) {
         novenaCountBlocks(novena.id, currentLanguage, paragraphs)
     }
@@ -2700,7 +2703,7 @@ internal fun NovenaDayView(
                     icon = if (speaking) Icons.Filled.Stop else Icons.Outlined.Headphones,
                     contentDescription = if (speaking) currentLanguage.pick("Detener", "Stop", "Parar")
                     else currentLanguage.pick("Escuchar", "Listen", "Ouvir"),
-                    onClick = { if (speaking) onStop() else onListen(withoutCatechismUrls(prayerText), listenTitle) },
+                    onClick = { if (speaking) onStop() else onListen(narrationText, listenTitle) },
                     onImage = true,
                     tag = "novena_listen_button"
                 )
@@ -2930,7 +2933,7 @@ internal fun NovenaDayView(
         onText = { showReading = true },
         textTag = "novena_text_settings",
         modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp),
-        onListen = { if (speaking) onStop() else onListen(withoutCatechismUrls(prayerText), listenTitle) },
+        onListen = { if (speaking) onStop() else onListen(narrationText, listenTitle) },
         listening = speaking,
         listenLabel = currentLanguage.pick("Escuchar", "Listen", "Ouvir"),
         pauseLabel = currentLanguage.pick("Detener", "Stop", "Parar"),
