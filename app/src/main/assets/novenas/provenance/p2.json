@@ -2181,62 +2181,63 @@
     ]
   },
   {
-    "id": "novena-a-san-juan-diego",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Juan Diego Cuauhtlatoatzin, indígena nahua nacido hacia 1474 en Cuautitlán, se convirtió al cristianismo hacia 1524. Según el Nican Mopohua, relato en náhuatl de las apariciones atribuido tradicionalmente a Antonio Valeriano, el 9 de diciembre de 1531 la Virgen de Guadalupe se le apareció en el cerro del Tepeyac y le encargó llevar al obispo fray Juan de Zumárraga el deseo de un templo. Murió en 1548. Fue beatificado el 6 de mayo de 1990 y canonizado el 31 de julio de 2002 por Juan Pablo II en la Basílica de Guadalupe. Su memoria es el 9 de diciembre. Benedicto XIV aprobó en 1754 la fiesta y el patronato de la Virgen de Guadalupe sobre la Nueva España. La novena pide por los pueblos indígenas.",
-      "en": "Juan Diego Cuauhtlatoatzin, a Nahua Indian born around 1474 in Cuautitlán, became a Christian around 1524. According to the Nican Mopohua, the Nahuatl account of the apparitions traditionally attributed to Antonio Valeriano, on 9 December 1531 Our Lady of Guadalupe appeared to him on Tepeyac hill and charged him to bring to Bishop Fray Juan de Zumárraga her wish for a church. He died in 1548. He was beatified on 6 May 1990 and canonized on 31 July 2002 by John Paul II at the Basilica of Guadalupe. His memorial is 9 December. Benedict XIV approved in 1754 the feast and the patronage of Our Lady of Guadalupe over New Spain. The novena prays for indigenous peoples.",
-      "pt": "Juan Diego Cuauhtlatoatzin, indígena nahua nascido por volta de 1474 em Cuautitlán, converteu-se ao cristianismo por volta de 1524. Segundo o Nican Mopohua, relato em náuatle das aparições atribuído tradicionalmente a Antonio Valeriano, em 9 de dezembro de 1531 Nossa Senhora de Guadalupe lhe apareceu no morro do Tepeyac e o encarregou de levar ao bispo frei Juan de Zumárraga o desejo de um templo. Morreu em 1548. Foi beatificado em 6 de maio de 1990 e canonizado em 31 de julho de 2002 por João Paulo II na Basílica de Guadalupe. Sua memória é 9 de dezembro. Bento XIV aprovou em 1754 a festa e o patronato de Nossa Senhora de Guadalupe sobre a Nova Espanha. A novena reza pelos povos indígenas."
-    },
-    "approval": {
-      "es": "Beatificado el 6-5-1990 y canonizado el 31-7-2002 (Juan Pablo II); memoria libre el 9 de diciembre.",
-      "en": "Beatified on 6 May 1990 and canonized on 31 July 2002 (John Paul II); optional memorial on 9 December.",
-      "pt": "Beatificado em 6-5-1990 e canonizado em 31-7-2002 (João Paulo II); memória facultativa em 9 de dezembro."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Las apariciones son revelación privada y no obligan a creer (CEC 67); lo central es la fe en Cristo, a quien Juan Diego y María conducen.",
-      "en": "Apparitions are private revelation and do not oblige belief (CCC 67); what is central is faith in Christ, to whom Juan Diego and Mary lead.",
-      "pt": "As aparições são revelação privada e não obrigam a crer (CIC 67); o central é a fé em Cristo, a quem Juan Diego e Maria conduzem."
-    },
-    "sources": [
-      "Nican Mopohua (relato náhuatl, s. XVI)",
-      "Juan Pablo II, canonización de Juan Diego, 31-7-2002",
-      "Calendario litúrgico de México, 9 dic.",
-      "https://saintmichaelusa.org/wp-content/uploads/2024/08/1209-St-Juan-Diego-2p-SMC-8.5-x-11-R1R-20240725.pdf"
-    ]
+      "id":  "novena-a-san-juan-diego",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Forma común de Intercede, con la súplica omitida restituida del folleto Saint Michael Center (2024, p. 1), atestiguada también en una tarjeta devocional anónima. Autor y fecha original desconocidos; ES/PT del pasaje restituido son traducciones propias.",
+                     "en":  "Repeated Intercede form with the missing petition restored from the Saint Michael Center leaflet (2024, p. 1), also attested in an anonymous devotional prayer card. Original author and date unknown; the restored passage in Spanish and Portuguese is our own translation.",
+                     "pt":  "Forma comum da Intercede, com a súplica omitida restituída do folheto Saint Michael Center (2024, p. 1), também atestada em cartão devocional anônimo. Autor e data original desconhecidos; as versões ES/PT do trecho restituído são traduções próprias."
+                 },
+      "history":  {
+                      "es":  "Juan Diego Cuauhtlatoatzin, indígena nahua nacido hacia 1474 en Cuautitlán, se convirtió al cristianismo hacia 1524. Según el Nican Mopohua, relato en náhuatl de las apariciones atribuido tradicionalmente a Antonio Valeriano, el 9 de diciembre de 1531 la Virgen de Guadalupe se le apareció en el cerro del Tepeyac y le encargó llevar al obispo fray Juan de Zumárraga el deseo de un templo. Murió en 1548. Fue beatificado el 6 de mayo de 1990 y canonizado el 31 de julio de 2002 por Juan Pablo II en la Basílica de Guadalupe. Su memoria es el 9 de diciembre. Benedicto XIV aprobó en 1754 la fiesta y el patronato de la Virgen de Guadalupe sobre la Nueva España. La novena pide por los pueblos indígenas.",
+                      "en":  "Juan Diego Cuauhtlatoatzin, a Nahua Indian born around 1474 in Cuautitlán, became a Christian around 1524. According to the Nican Mopohua, the Nahuatl account of the apparitions traditionally attributed to Antonio Valeriano, on 9 December 1531 Our Lady of Guadalupe appeared to him on Tepeyac hill and charged him to bring to Bishop Fray Juan de Zumárraga her wish for a church. He died in 1548. He was beatified on 6 May 1990 and canonized on 31 July 2002 by John Paul II at the Basilica of Guadalupe. His memorial is 9 December. Benedict XIV approved in 1754 the feast and the patronage of Our Lady of Guadalupe over New Spain. The novena prays for indigenous peoples.",
+                      "pt":  "Juan Diego Cuauhtlatoatzin, indígena nahua nascido por volta de 1474 em Cuautitlán, converteu-se ao cristianismo por volta de 1524. Segundo o Nican Mopohua, relato em náuatle das aparições atribuído tradicionalmente a Antonio Valeriano, em 9 de dezembro de 1531 Nossa Senhora de Guadalupe lhe apareceu no morro do Tepeyac e o encarregou de levar ao bispo frei Juan de Zumárraga o desejo de um templo. Morreu em 1548. Foi beatificado em 6 de maio de 1990 e canonizado em 31 de julho de 2002 por João Paulo II na Basílica de Guadalupe. Sua memória é 9 de dezembro. Bento XIV aprovou em 1754 a festa e o patronato de Nossa Senhora de Guadalupe sobre a Nova Espanha. A novena reza pelos povos indígenas."
+                  },
+      "approval":  {
+                       "es":  "Beatificado el 6-5-1990 y canonizado el 31-7-2002 (Juan Pablo II); memoria libre el 9 de diciembre.",
+                       "en":  "Beatified on 6 May 1990 and canonized on 31 July 2002 (John Paul II); optional memorial on 9 December.",
+                       "pt":  "Beatificado em 6-5-1990 e canonizado em 31-7-2002 (João Paulo II); memória facultativa em 9 de dezembro."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Las apariciones son revelación privada y no obligan a creer (CEC 67); lo central es la fe en Cristo, a quien Juan Diego y María conducen.",
+                           "en":  "Apparitions are private revelation and do not oblige belief (CCC 67); what is central is faith in Christ, to whom Juan Diego and Mary lead.",
+                           "pt":  "As aparições são revelação privada e não obrigam a crer (CIC 67); o central é a fé em Cristo, a quem Juan Diego e Maria conduzem."
+                       },
+      "sources":  [
+                      "Nican Mopohua (relato náhuatl, s. XVI)",
+                      "Juan Pablo II, canonización de Juan Diego, 31-7-2002",
+                      "Calendario litúrgico de México, 9 dic.",
+                      "https://saintmichaelusa.org/wp-content/uploads/2024/08/1209-St-Juan-Diego-2p-SMC-8.5-x-11-R1R-20240725.pdf",
+                      "https://catholiccompany.com/prayer-to-st-juan-diego-our-lady-guadalupe-prayer-card-i20742"
+                  ]
   },
   {
     "id": "novena-a-san-juan-maria-vianney",
@@ -2996,61 +2997,62 @@
     ]
   },
   {
-    "id": "novena-a-san-martin-de-tours",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Martín nació hacia 316-317 en Sabaria (Panonia), hijo de un oficial romano, y fue soldado. Según su biógrafo Sulpicio Severo (Vida de san Martín), siendo catecúmeno en Amiens partió su capa para cubrir a un pobre y esa noche vio en sueños a Cristo con la mitad de la capa. Se bautizó, dejó el ejército, fue discípulo de Hilario de Poitiers y fundó hacia 361 el monasterio de Ligugé, el primero de las Galias. En 371 fue elegido obispo de Tours, desde donde evangelizó el campo. Murió el 8 de noviembre de 397 en Candes y fue sepultado el 11 de noviembre, día de su memoria. Es patrono de Francia y de los soldados. La novena puede rezarse del 2 al 10 de noviembre.",
-      "en": "Martin was born around 316-317 at Sabaria (Pannonia), son of a Roman officer, and became a soldier. According to his biographer Sulpicius Severus (Life of St Martin), as a catechumen at Amiens he cut his cloak to cover a poor man and that night saw in a dream Christ wearing half the cloak. He was baptized, left the army, became a disciple of Hilary of Poitiers and around 361 founded the monastery of Ligugé, the first in Gaul. In 371 he was elected bishop of Tours, from where he evangelized the countryside. He died on 8 November 397 at Candes and was buried on 11 November, the day of his memorial. He is patron of France and of soldiers. The novena may be prayed from 2 to 10 November.",
-      "pt": "Martinho nasceu por volta de 316-317 em Sabária (Panônia), filho de um oficial romano, e foi soldado. Segundo seu biógrafo Sulpício Severo (Vida de são Martinho), sendo catecúmeno em Amiens, partiu sua capa para cobrir um pobre e naquela noite viu em sonho Cristo com a metade da capa. Foi batizado, deixou o exército, foi discípulo de Hilário de Poitiers e fundou por volta de 361 o mosteiro de Ligugé, o primeiro das Gálias. Em 371 foi eleito bispo de Tours, de onde evangelizou o campo. Morreu em 8 de novembro de 397 em Candes e foi sepultado em 11 de novembro, dia de sua memória. É padroeiro da França e dos soldados. A novena pode ser rezada de 2 a 10 de novembro."
-    },
-    "approval": {
-      "es": "Memoria en el Calendario Romano General el 11 de noviembre.",
-      "en": "Memorial in the General Roman Calendar on 11 November.",
-      "pt": "Memória no Calendário Romano Geral em 11 de novembro."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Sulpicio Severo, Vita Sancti Martini",
-      "Calendario Romano General, 11 nov.",
-      "https://saintmichaelusa.org/wp-content/uploads/2024/09/1111-St-Martin-Tours-2p-SMC-8.5-x-11-R1R-20240716.pdf"
-    ]
+      "id":  "novena-a-san-martin-de-tours",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Forma común de Intercede, con un ciclo de tres oraciones y la súplica final restituida del folleto Saint Michael Center (2024, p. 1). Se conserva la redacción vigente y se declara la restitución; hay variantes de una oración española anónima atestiguada por EWTN. ES/PT de la súplica nueva son traducciones propias.",
+                     "en":  "Repeated Intercede form with one cycle of three prayers and the final petition restored from the Saint Michael Center leaflet (2024, p. 1). The existing wording is retained and the restoration identified; EWTN attests a variant of an anonymous Spanish prayer. Spanish and Portuguese of the new petition are our own translations.",
+                     "pt":  "Forma comum da Intercede, com um ciclo de três orações e a súplica final restituída do folheto Saint Michael Center (2024, p. 1). Conserva-se a redação vigente e declara-se a restituição; a EWTN atesta variante de oração espanhola anônima. ES/PT da nova súplica são traduções próprias."
+                 },
+      "history":  {
+                      "es":  "Martín nació hacia 316-317 en Sabaria (Panonia), hijo de un oficial romano, y fue soldado. Según su biógrafo Sulpicio Severo (Vida de san Martín), siendo catecúmeno en Amiens partió su capa para cubrir a un pobre y esa noche vio en sueños a Cristo con la mitad de la capa. Se bautizó, dejó el ejército, fue discípulo de Hilario de Poitiers y fundó hacia 361 el monasterio de Ligugé, el primero de las Galias. En 371 fue elegido obispo de Tours, desde donde evangelizó el campo. Murió el 8 de noviembre de 397 en Candes y fue sepultado el 11 de noviembre, día de su memoria. Es patrono de Francia y de los soldados. La novena puede rezarse del 2 al 10 de noviembre.",
+                      "en":  "Martin was born around 316-317 at Sabaria (Pannonia), son of a Roman officer, and became a soldier. According to his biographer Sulpicius Severus (Life of St Martin), as a catechumen at Amiens he cut his cloak to cover a poor man and that night saw in a dream Christ wearing half the cloak. He was baptized, left the army, became a disciple of Hilary of Poitiers and around 361 founded the monastery of Ligugé, the first in Gaul. In 371 he was elected bishop of Tours, from where he evangelized the countryside. He died on 8 November 397 at Candes and was buried on 11 November, the day of his memorial. He is patron of France and of soldiers. The novena may be prayed from 2 to 10 November.",
+                      "pt":  "Martinho nasceu por volta de 316-317 em Sabária (Panônia), filho de um oficial romano, e foi soldado. Segundo seu biógrafo Sulpício Severo (Vida de são Martinho), sendo catecúmeno em Amiens, partiu sua capa para cobrir um pobre e naquela noite viu em sonho Cristo com a metade da capa. Foi batizado, deixou o exército, foi discípulo de Hilário de Poitiers e fundou por volta de 361 o mosteiro de Ligugé, o primeiro das Gálias. Em 371 foi eleito bispo de Tours, de onde evangelizou o campo. Morreu em 8 de novembro de 397 em Candes e foi sepultado em 11 de novembro, dia de sua memória. É padroeiro da França e dos soldados. A novena pode ser rezada de 2 a 10 de novembro."
+                  },
+      "approval":  {
+                       "es":  "Memoria en el Calendario Romano General el 11 de noviembre.",
+                       "en":  "Memorial in the General Roman Calendar on 11 November.",
+                       "pt":  "Memória no Calendário Romano Geral em 11 de novembro."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Sulpicio Severo, Vita Sancti Martini",
+                      "Calendario Romano General, 11 nov.",
+                      "https://saintmichaelusa.org/wp-content/uploads/2024/09/1111-St-Martin-Tours-2p-SMC-8.5-x-11-R1R-20240716.pdf",
+                      "https://www.ewtn.com/es/oracion/oracion-a-san-martin-de-tours"
+                  ]
   },
   {
     "id": "novena-a-san-mateo",

@@ -66,7 +66,8 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
             if (paragraphs.getOrNull(block.paragraph + 1) == body) return text
             edits[block.paragraph] = repeatPrayer(body, block.steps.size)
         }
-        "novena-a-san-andres-avelino", "novena-a-cristo-rey" -> for (block in blocks) {
+        "novena-a-san-andres-avelino", "novena-a-cristo-rey",
+        "novena-a-san-juan-diego", "novena-a-san-martin-de-tours" -> for (block in blocks) {
             val i = block.paragraph
             edits[i - 2] = pn
             edits[i - 1] = am

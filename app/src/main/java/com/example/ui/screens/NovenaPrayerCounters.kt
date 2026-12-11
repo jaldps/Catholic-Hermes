@@ -516,6 +516,26 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             val hits = paragraphs.windowed(3).mapIndexedNotNull { i, p -> if (p == sequence) i + 2 else null }
             if (hits.size == 3) hits.map { NovenaCountBlock(it, listOf(pn, am, gl)) } else emptyList()
         }
+        "novena-a-san-juan-diego", "novena-a-san-martin-de-tours" -> {
+            val sequence = listOf(
+                tr("Padre nuestro.", "Our Father", "Pai-Nosso."),
+                tr("Dios te salve, María.", "Hail Mary", "Ave-Maria."),
+                tr("Gloria al Padre.", "Glory Be", "Glória ao Pai.")
+            )
+            val diego = id == "novena-a-san-juan-diego"
+            val start = if (diego) 10 else 11
+            val next = if (diego) tr("¡San Juan Diego, ruega por nosotros!", "St Juan Diego, pray for us!", "São Juan Diego, rogai por nós!")
+                else tr("Oración final", "Concluding Prayer", "Oração final")
+            val previous = if (diego) tr("Amén.", "Amen.", "Amém.")
+                else tr("(menciona tu petición aquí…)", "(mention request here…)", "(mencione o pedido aqui…)")
+            if (paragraphs.size == (if (diego) 16 else 23) &&
+                paragraphs.subList(start, start + 3) == sequence &&
+                paragraphs[start - 1] == previous && paragraphs[start + 3] == next &&
+                sequence.all { label -> paragraphs.count { it == label } == 1 } &&
+                cycle.none { it in paragraphs })
+                abbreviated(listOf(NovenaCountBlock(start + 2, listOf(pn, am, gl)))) { start }
+            else emptyList()
+        }
         "novena-a-nuestra-senora-de-lourdes" -> when (language) {
             AppLanguage.ES -> exact("Tres Avemarías y un Gloria. Pedir la gracia que se desea obtener con esta novena.", repeated(3, hail) + gl)
             AppLanguage.PT -> exact("Três Ave-Marias e um Glória. Pedir a graça que se deseja obter com esta novena.", repeated(3, hail) + gl)
