@@ -1,6 +1,6 @@
 # 215 — Santo Niño de Atocha: transcripción histórica ES
 
-**Estado:** transcripción de trabajo completa de la edición histórica española; candidata a cotejo independiente, no incorporada a los activos ni aprobada para distribución. Faltan cotejo de lecturas dudosas, traducciones EN/PT, decisión del coordinador sobre esta familia y evaluación doctrinal.
+**Estado:** transcripción de trabajo completa de la edición histórica española, cotejada visualmente por un segundo lector (26 imágenes, 10-12-2026; GO documental con ajustes, no GO de activación). [Traducción EN](NOVENA-215-ATOCHA-TRANSLATION-EN.md) y [traducción PT](NOVENA-215-ATOCHA-TRANSLATION-PT.md) preparadas. No incorporada a los activos ni aprobada para distribución. Falta resolver el orden ritual, revisar traducciones y decidir la familia con el coordinador.
 
 **Testigo único:** *Interesante novena para todo católico, dedicada al portentosísimo Niño de Nuestra Señora de Atocha*. México, Imprenta de Antonio Vanegas Arroyo, calle de Santa Teresa núm. 1; sin año ni autor explícitos (ca. 1898–1908, estimación de la dirección de imprenta, no fecha declarada). [Facsímil COLSAN](https://biblio.colsan.edu.mx/coleccion_VAyP/col_vayp/z_lib_fc/i_novena.pdf). SHA-256 del PDF consultado: F973D316A077384BE6125CF1FB1B31FD634B692CD24B892B73E95C7A7B477A04. 26 imágenes: cubierta, pp. 1–24, contracubierta. Se ha leído visualmente todo el impreso, no se ha combinado con el OCR de otro ejemplar. Páginas referidas a numeración impresa.
 
@@ -12,7 +12,9 @@
 - Jesús es el Hijo eterno de Dios hecho hombre, no una divinidad distinta que intercede ante otra divinidad. Las fórmulas que llaman «Padre» al Niño, o lo presentan ante «Su Divina Majestad», necesitan distinguir paternidad metafórica, la persona del Hijo y la del Padre. María es criatura, no diosa; «divinos ojos» y «divina bondad» son expresiones poéticas, no atribuciones de naturaleza divina.
 - La promesa de «premio seguro de salvación» de la introducción no es doctrina católica. Una novena no garantiza salvación, curaciones ni resultados temporales. El texto histórico del reverso sobre indulgencias de 200 días por palabra no puede presentarse como concesión actualmente vigente.
 - Los relatos de enfermedad, heridas y delirios no justifican omitir cuidados médicos ni atribuir enfermedad mental a demonios. Buscar asistencia sanitaria apropiada. La misericordia divina y el arrepentimiento no eliminan automáticamente las obligaciones de justicia, reparación ni responsabilidad penal.
-- D1 cambia María Esparza a Maximiana; D4 dice «tu angustiado esposo» al dirigirse al Niño; D6 combina viaje prenatal con doce años de edad. No se armonizan. Se requiere revisión de estas dificultades y una edición explícitamente identificada antes de publicar. El p. 4 tiene letras junto al pliegue parcialmente ocultas; se restituyen las terminaciones gramaticales evidentes, pendientes de cotejo de otro ejemplar. La secuencia y las rúbricas comunes se documentan, no se presupone una nueva ordenación de audio.
+- D1 cambia María Esparza a Maximiana; D4 dice «tu angustiado esposo» al dirigirse al Niño; D6 combina viaje prenatal con doce años de edad. No se armonizan. El segundo lector confirmó las terminaciones gramaticales del pliegue de p. 4 mediante la franja izquierda de la imagen siguiente (colsan-6). La secuencia y las rúbricas comunes se documentan, no se presupone una nueva ordenación de audio.
+- La identificación de María Magdalena con la pecadora de Lc 7 es una tradición, no un dato establecido por los Evangelios. La Encarnación se refiere a la Anunciación; José es padre legal de Jesús, no padre biológico. El relato de D4 sobre extremaunción alude al sacramento de la Unción de los Enfermos, administrado por un sacerdote, no a una garantía de curación. La salvación de D3 no se equipara a la liberación carcelaria ni prescinde del arrepentimiento. María intercede, no concede gracias independientemente de Dios.
+- Para una edición de uso devocional, el contexto sobre los delirios atribuidos al demonio en la oración común de p. 8 debe ser accesible cada día, no solo en la introducción. Mantener estas aclaraciones fuera del cuerpo.
 
 ## Cubierta
 
@@ -230,7 +232,7 @@ En la celestial milicia.
 
 ### Octavo milagro
 
-Doña Juliana Fodina, padeció un grave dolor de costado, que la tuvo postrada por algunos días, la cual vivía en la ciudad de Jerez. Cuántos remedios se le aplicaban, eran inútiles, pues la enfermedad avanzaba rápidamente. Mirándose en tal situación, invocó al Santo Niño de Atocha, por cuyo motivo, en pocos días, se vio restablecida, durando después de este suceso, largos años. Juliana, agradecida al Santo Niño, hace pública su gratitud.
+Doña Juliana Fodina, padeció un grave dolor de costado, que la tuvo postrada por algunos días, la cual vivía en la ciudad de Jerez. Cuantos remedios se le aplicaban, eran inútiles, pues la enfermedad avanzaba rápidamente. Mirándose en tal situación, invocó al Santo Niño de Atocha, por cuyo motivo, en pocos días, se vio restablecida, durando después de este suceso, largos años. Juliana, agradecida al Santo Niño, hace pública su gratitud.
 
 ### Oración
 
@@ -259,7 +261,7 @@ Graciosísimo Niño de Atocha, concluyo la presente novena, con el gozo más gra
 
 ## Oración a María Santísima de Atocha para las nueve Ave Marías de cada día (p. 24)
 
-Purísima Virgen María, Reina del cielo y de la tierra, yo te ofrezco estas nueve Ave Marías, diariamente, para que te dignes concederme cuántos pedimentos te hago en esta novena. Así lo espero de tu divina bondad, y por mediación tuya y de tu Santo Niño, Su Divina Majestad perdone todos mis yerros, haciendo que tenga yo una conversión perfecta, para ser digno de acercarme a su majestuoso trono, y cantar en coro, con los ángeles, su gloria y mi eterna bienaventuranza.
+Purísima Virgen María, Reina del cielo y de la tierra, yo te ofrezco estas nueve Ave Marías, diariamente, para que te dignes concederme cuantos pedimentos te hago en esta novena. Así lo espero de tu divina bondad, y por mediación tuya y de tu Santo Niño, Su Divina Majestad perdone todos mis yerros, haciendo que tenga yo una conversión perfecta, para ser digno de acercarme a su majestuoso trono, y cantar en coro, con los ángeles, su gloria y mi eterna bienaventuranza.
 
 Amén.
 
@@ -275,7 +277,7 @@ MÉXICO. IMPRENTA DE ANTONIO VANEGAS ARROYO, Calle de Santa Teresa núm. 1.
 |---|---|---|
 | Introducción y modo de practicar | 1–2 | Transcrito |
 | Contrición | 2–3 | Transcrito |
-| Oración común mariana | 4–5 | Transcrito; letras del pliegue por cotejar |
+| Oración común mariana | 4–5 | Transcrito; terminaciones del pliegue confirmadas por segundo lector |
 | Día 1: jaculatoria, relato, oración | 5–7 | Transcrito |
 | Segunda oración común | 8 | Transcrito |
 | Día 2 | 8–11 | Transcrito |
@@ -289,6 +291,10 @@ MÉXICO. IMPRENTA DE ANTONIO VANEGAS ARROYO, Calle de Santa Teresa núm. 1.
 | Oración mariana de las nueve Avemarías | 24 | Transcrito |
 | Contracubierta | s. p. | Transcrito; indulgencia histórica |
 
-La rúbrica de p. 5 prescribe tres Padrenuestros y tres Avemarías, jaculatoria y relato cada día. La de p. 7 añade petición, nueve Avemarías y ofrecimiento, seguida de la oración común de p. 8. Los propios desde D3 mencionan también Gloria Patri, sin precisar repetición; D2–D6 explicitan petición, mientras D7–D9 no repiten esa indicación. La oración de p. 24 se refiere a las nueve Avemarías de cada día. No se ha inventado un número de Glorias ni se ha resuelto si el ofrecimiento de p. 24 precede o sigue a la oración de p. 8. Antes de implementar contadores, conservar estos datos y resolver editorialmente la disposición. Las fórmulas comunes no se expanden aquí: el folleto remite a ellas por nombre.
+La rúbrica de p. 5 prescribe tres Padrenuestros y tres Avemarías, jaculatoria y relato cada día. La de p. 7 añade petición, nueve Avemarías y ofrecimiento «con la siguiente Oración para todos los días» de p. 8. D3 (p. 12) menciona expresamente un Gloria Patri; D4–D9 lo mencionan sin repetir cantidad explícita. No se extrapola a D1–D2. D2–D6 explicitan petición, mientras D7–D9 no repiten esa indicación. La oración de p. 24 se refiere a las nueve Avemarías de cada día. No se ha inventado otro número de Glorias ni se ha resuelto si la oración de p. 24 precede o sigue a la de p. 8. Antes de implementar contadores, conservar estos datos y resolver editorialmente la disposición. Las fórmulas comunes no se expanden aquí: el folleto remite a ellas por nombre.
 
-Se conserva «Sagrado Familia», «rosada interior», «tu angustiado esposo», «la besó», «encarnando», el cambio María/Maximiana y la cronología de D6. Se regularizan erratas de impresión transparentes (p. 13 «jaculatorria», p. 15 «acediaba», p. 16 «vsneración», p. 24 «eu»). «Calixto Aguirre» aparece en el noveno relato como autor de una reseña en forma de novena; ello no prueba autoría de esta edición sin contraste adicional. Se requiere segunda lectura independiente, traducción de todos los bloques ES/EN/PT y revisión doctrinal antes de activar esta familia. No reemplaza el 215 del catálogo.
+Se conserva «Sagrado Familia», «rosada interior», «tu angustiado esposo», «la besó», «encarnando», el cambio María/Maximiana y la cronología de D6. Se regularizan erratas de impresión transparentes (p. 9 «testimsnio», p. 11 «acoje[n]»/«delicuentes», p. 13 «jaculatorria»/«Extramaunción», p. 15 «acediaba», p. 16 «vsneración», p. 24 «eu») y la tilde de los relativos «Cuantos/cuántos» de pp. 21/24 conforme a la ortografía actual (sin tilde). «Calixto Aguirre» aparece en el noveno relato como autor de una reseña en forma de novena; ello no prueba autoría de esta edición sin contraste adicional. El crítico independiente confirma nueve jaculatorias de ocho versos, nueve relatos, nueve oraciones propias, contrición y tres oraciones comunes sin omisión sustantiva. Falta otro ejemplar para cotejo bibliográfico y una decisión editorial de activación; no hay aprobación eclesiástica formal. No reemplaza el 215 del catálogo.
+
+## Segunda lectura de las traducciones
+
+El mismo segundo lector cotejó íntegramente EN y PT contra la transcripción ES: no encontró omisiones de bloques; verificó nombres, fechas, 9×8 versos y propias, cuatro bloques comunes, introducciones y rúbricas. GO documental con ajustes, no GO de activación. Se aplican aclaraciones de Magdalena, Unción, Encarnación, paternidad legal de José, salud mental, salvación e intercesión mariana en ambos idiomas; ajustes de sentido y naturalidad en D1, D3–D5, D6 y D9. Se documentan los antecedentes ambiguos en D4 EN y el vocabulario minero provisional. Restan decisión de orden, formulación de notas visibles diarias y aprobación del coordinador. No se reconstruye una secuencia ni se cambia el cuerpo activo.
