@@ -105,7 +105,7 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     val threeInvocation = repeated(3, invocation)
     val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
         .map { commonPrayerText(it, language) }
-    return when (id) {
+    val existing = when (id) {
         "novena-a-santa-brigida-de-suecia" -> {
             // The recovered fifteen-prayer form has one Our Father and Hail
             // Mary before each proper prayer, not fifteen cycles at the end.
@@ -708,6 +708,14 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             listOf(NovenaCountBlock(start + 2, listOf(pn, am, gl)))
         } ?: emptyList()
     }
+    // Preserve the independent, already implemented invocation in its ritual
+    // position. Add a common cycle only for the exact additional reviewed form.
+    val supplemental = reviewedSupplementalCycle(id, language, paragraphs) ?: return existing
+    val expected = if (supplemental.invocationParagraph < 0) emptyList()
+        else listOf(NovenaCountBlock(supplemental.invocationParagraph, threeInvocation))
+    if (existing != expected) return existing
+    return (existing + NovenaCountBlock(supplemental.rule.start + 2, listOf(pn, am, gl)))
+        .sortedBy { it.paragraph }
 }
 
 // Exact full local formulas shared by the restored Peregrine, Sebastian,

@@ -50,6 +50,24 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
         val body = value.replace(suffix, "").trim()
         return body.takeIf { it != value && it.isNotBlank() }
     }
+    // Supplemental cycles are only developed if the counter accepted the
+    // exact body AND its independent legacy invocation (if any).
+    val supplemental = reviewedSupplementalCycle(id, language, paragraphs)
+    val supplementalEnd = supplemental?.rule?.start?.plus(2)?.takeIf { end ->
+        blocks.any { it.paragraph == end && it.steps == listOf(
+            tr("Padre nuestro", "Our Father", "Pai-Nosso"),
+            tr("Avemaría", "Hail Mary", "Ave-Maria"),
+            tr("Gloria", "Glory Be", "Glória")) }
+    }
+    if (supplementalEnd != null) {
+        edits[supplementalEnd - 2] = pn
+        edits[supplementalEnd - 1] = am
+        edits[supplementalEnd] = gl
+    }
+    val legacyBlocks = blocks.filterNot { it.paragraph == supplementalEnd }
+    if (legacyBlocks.isEmpty() && supplementalEnd != null) {
+        return paragraphs.mapIndexed { i, paragraph -> edits[i] ?: paragraph }.joinToString("\n\n")
+    }
     when (id) {
         "novena-a-la-medalla-milagrosa" -> for (block in blocks) {
             val i = block.paragraph
@@ -61,7 +79,7 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
         "novena-a-san-felipe-neri", "novena-a-san-juan-de-dios",
         "novena-a-san-luis-maria-de-montfort", "novena-a-san-roque",
         "novena-a-santa-bernardita", "novena-a-san-judas-tadeo",
-        "novena-de-abandono" -> for (block in blocks) {
+        "novena-de-abandono" -> for (block in legacyBlocks) {
             val body = invocationBody(paragraphs[block.paragraph]) ?: return text
             if (paragraphs.getOrNull(block.paragraph + 1) == body) return text
             edits[block.paragraph] = repeatPrayer(body, block.steps.size)

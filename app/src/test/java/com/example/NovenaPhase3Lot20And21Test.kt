@@ -29,7 +29,17 @@ class NovenaPhase3Lot20And21Test {
                 val p = paragraphs(raw)
                 assertEquals(d.prayer, d.meditation)
                 if (lang !in languages) {
-                    if (id != "novena-a-san-sebastian") assertTrue(novenaCountBlocks(id, lang, p).isEmpty())
+                    // Lot 42 reviewed the literal common-prayer labels in these
+                    // complementary languages, not the written-out formulas.
+                    val supplemental = id in setOf("novena-a-san-alberto-magno", "novena-a-san-antonio-maria-claret", "novena-a-santa-elena")
+                    if (supplemental) {
+                        val block = novenaCountBlocks(id, lang, p).single()
+                        assertTrue(block.writtenParagraphs.isEmpty())
+                        assertEquals(3, block.steps.size)
+                        assertNotEquals(raw, novenaNarrationText(id, lang, raw))
+                    } else if (id != "novena-a-san-sebastian") {
+                        assertTrue(novenaCountBlocks(id, lang, p).isEmpty())
+                    }
                     continue
                 }
                 val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)

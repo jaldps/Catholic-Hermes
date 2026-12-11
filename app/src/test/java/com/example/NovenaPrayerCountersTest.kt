@@ -39,7 +39,7 @@ class NovenaPrayerCountersTest {
         verify("novena-al-corazon-sagrado-de-jesus", AppLanguage.EN, listOf(3, 3, 3))
         verify("novena-al-corazon-sagrado-de-jesus", AppLanguage.ES, listOf(6))
         verify("novena-a-san-judas-tadeo", AppLanguage.ES, listOf(3, 3))
-        verify("novena-a-san-judas-tadeo", AppLanguage.EN, emptyList())
+        verify("novena-a-san-judas-tadeo", AppLanguage.EN, listOf(3))
     }
 
     @Test fun longDevotionsRetainTheirOwnCounts() {
@@ -65,10 +65,10 @@ class NovenaPrayerCountersTest {
             "novena-a-nuestra-senora-de-la-paz" to List(3) { twoTriples },
             "novena-a-nuestra-senora-del-perpetuo-socorro" to listOf(three, three, listOf(1, 3)),
             "novena-a-san-expedito" to listOf(none, three, three),
-            "novena-a-san-felipe-neri" to List(3) { three },
+            "novena-a-san-felipe-neri" to List(3) { twoTriples },
             "novena-a-san-gerardo-mayela" to List(3) { three },
-            "novena-a-san-juan-de-dios" to List(3) { three },
-            "novena-a-san-luis-maria-de-montfort" to List(3) { three },
+            "novena-a-san-juan-de-dios" to List(3) { twoTriples },
+            "novena-a-san-luis-maria-de-montfort" to List(3) { twoTriples },
             "novena-a-san-maximiliano-kolbe" to List(3) { three },
             "novena-a-san-miguel-arcangel" to listOf(listOf(5), none, none),
             "novena-a-san-peregrino" to List(3) { three },

@@ -7,6 +7,7 @@ import com.example.ui.screens.commonPrayerText
 import com.example.ui.screens.hasReviewedClosingCycle
 import com.example.ui.screens.novenaCountBlocks
 import com.example.ui.screens.novenaNarrationText
+import com.example.ui.screens.reviewedSupplementalCycle
 import com.squareup.moshi.Moshi
 import org.junit.Assert.*
 import org.junit.Test
@@ -29,6 +30,7 @@ class NovenaExactCycleCoverageTest {
             Moshi.Builder().build().adapter(List::class.java).fromJson(it.readText())!!
         }
         var pairs = 0
+        val unexpanded = mutableSetOf<String>()
         for (entry in entries) {
             val m = entry as Map<*, *>
             val file = m["bodyFile"] as String
@@ -62,9 +64,56 @@ class NovenaExactCycleCoverageTest {
                 if (cycles == 0) continue
                 pairs++
                 println("EXACT_CYCLE,$file,$id,${lang.code},$days,$cycles,$counted,$narratedDays")
+                if (cycles != counted || days != narratedDays) unexpanded += "$file|${lang.code}"
             }
         }
         assertEquals(71, pairs)
+        assertEquals(setOf("060.json|es", "060.json|en", "060.json|pt", "238.json|en", "238.json|pt"), unexpanded)
+    }
+
+    @Test fun supplementalCyclesPreservePreviouslyReviewedInvocationsInPlace() {
+        val ids = listOf("novena-a-san-alberto-magno", "novena-a-san-antonio-maria-claret",
+            "novena-a-san-felipe-neri", "novena-a-san-juan-de-dios", "novena-a-san-judas-tadeo",
+            "novena-a-san-luis-maria-de-montfort", "novena-a-santa-elena")
+        var checked = 0
+        var mixed = 0
+        for (id in ids) for (lang in AppLanguage.entries) for (d in catalog.preload(id).days) {
+            val raw = d.prayer.get(lang)
+            val p = paragraphs(raw)
+            val extra = reviewedSupplementalCycle(id, lang, p) ?: continue
+            val start = extra.rule.start
+            val invocation = extra.invocationParagraph
+            val full = formulas(lang)
+            val key = "$id ${lang.code} D${d.dayNumber}"
+            val blocks = novenaCountBlocks(id, lang, p)
+            assertEquals(key, if (invocation >= 0) listOf(invocation, start + 2).sorted() else listOf(start + 2),
+                blocks.map { it.paragraph })
+            assertTrue(key, blocks.all { it.steps.size == 3 && it.writtenParagraphs.isEmpty() })
+            val expected = p.flatMapIndexed { i, paragraph -> when {
+                i == start -> full
+                i in start + 1..start + 2 -> emptyList()
+                i == invocation -> List(3) { paragraph.substringBeforeLast(" (") }
+                else -> listOf(paragraph)
+            } }
+            assertEquals(key, expected, paragraphs(novenaNarrationText(id, lang, raw)))
+            full.forEach { f -> assertEquals(key, 1, expected.count { it == f }) }
+            for (changed in listOf(
+                p.toMutableList().apply { set(start + 1, p[start + 1] + "?") },
+                p.toMutableList().apply { set(2, p[2] + "?") },
+                p.toMutableList().apply { add(start, full.first()) },
+                p.toMutableList().apply { set(2, labels(lang).first()) }
+            )) {
+                assertNull(key, reviewedSupplementalCycle(id, lang, changed))
+                val rejected = novenaCountBlocks(id, lang, changed)
+                assertEquals(key, if (invocation >= 0) 1 else 0, rejected.size)
+                val audio = paragraphs(novenaNarrationText(id, lang, changed.joinToString("\n\n")))
+                assertEquals(key, changed.count { it == full.first() }, audio.count { it == full.first() })
+            }
+            checked++
+            if (invocation >= 0) mixed++
+        }
+        assertEquals(126, checked)
+        assertEquals(81, mixed)
     }
 
     @Test fun becketRestorationPreservesAllReviewedBodiesAndRitual() {

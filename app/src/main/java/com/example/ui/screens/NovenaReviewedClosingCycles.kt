@@ -194,6 +194,10 @@ private fun reviewedCycle(id: String, language: AppLanguage): ReviewedClosingCyc
 
 internal fun reviewedClosingCycleStart(id: String, language: AppLanguage, paragraphs: List<String>): Int? {
     val rule = reviewedCycle(id, language) ?: return null
+    return validatedClosingCycleStart(rule, language, paragraphs)
+}
+
+internal fun validatedClosingCycleStart(rule: ReviewedClosingCycle, language: AppLanguage, paragraphs: List<String>): Int? {
     val labels = when (language) {
         AppLanguage.ES -> listOf("Padre nuestro.", "Dios te salve, María.", "Gloria al Padre.")
         AppLanguage.EN -> listOf("Our Father", "Hail Mary", "Glory Be")
