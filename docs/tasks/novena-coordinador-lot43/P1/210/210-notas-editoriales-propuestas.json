@@ -1,0 +1,26 @@
+{
+  "base": "prev/A/210-candidate.json (sha256 338fea0167644fbe365c0ced95e6a851fed6a5e46b7aecc9e2a453de8827f8db)",
+  "estado": "PROPUESTA editorial separada. No aplicada. Requiere revisión competente (moral/pastoral) antes de adoptar. No elimina ni suaviza texto de la novena.",
+  "notas": {
+    "N0": {
+      "dias": [1],
+      "pt": "As meditações usam linguagem de exortação ao arrependimento e ao amor («alma minha», «tíbia», «pobre de ti»). São convites espirituais, não acusações nem condições para ser amado por Deus. Se esta linguagem pesar, reze apenas a oração inicial e a final, e fale com um sacerdote ou um acompanhante de confiança."
+    },
+    "N2": {
+      "dias": [2],
+      "pt": "A frase atribuída a «uma serva sua» refere-se a uma revelação privada não identificada nesta edição; não é doutrina de fé nem obriga os fiéis."
+    },
+    "N3": {
+      "dias": [3],
+      "pt": "«Mortificar-se» designa aqui a renúncia ascética livre e moderada, a serviço do amor (CIC 2015). Não inclui causar-se dano, procurar ou suportar maus-tratos, nem recusar tratamento médico, e o sofrimento não se procura por si mesmo. Quem vive dor, doença ou abuso não é «tíbio» por desejar alívio. [Conferir números do Catecismo antes de adotar.]"
+    },
+    "N8": {
+      "dias": [8],
+      "pt": "A «suavíssima violência» é imagem mística da atração da graça: Deus convida sem forçar, e a resposta é livre (CIC 2002; 1730-1742). Não sentir devoção não é prova de falta de fé nem de culpa pessoal. [Conferir números do Catecismo antes de adotar.]"
+    },
+    "N9": {
+      "dias": [9],
+      "pt": "O Batismo é necessário para a salvação, mas Deus não está preso aos seus sacramentos: a Igreja reconhece o batismo de desejo e de sangue e confia à misericórdia de Deus os que morrem sem batismo (CIC 1257, 1259-1261). A vida eterna é dom de Deus; esta novena não garante resultados nem salvação por si mesma. [Conferir números do Catecismo antes de adotar.]"
+    }
+  }
+}

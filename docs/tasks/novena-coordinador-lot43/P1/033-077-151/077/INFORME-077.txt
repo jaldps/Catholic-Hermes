@@ -1,0 +1,33 @@
+INFORME 077 - San Gabriel Arcangel - Candidato: parrafo omitido de los 9 dias
+Fecha: 2026-12-11. Base: in/077.json (R2), SHA-256 68067e71cde8348e3645ba5f7cdb5c2140a335cee4fe20e95d76cbb869a63363.
+Candidato: 077/077-candidate.json (2 espacios, LF). Nota de formato: el vigente usa ' para el apostrofo (serializador Gson/Android) y minificado; el candidato usa UTF-8 con apostrofos literales; semanticamente igual al parsear.
+
+1. HALLAZGO PREVIO IMPORTANTE (derechos)
+La base vigente ES/EN/PT procede de Intercede (catholicnovenaapp.com). Su pie es "(c) 2017-2026 Intercede - ..." (verificado hoy en el HTML de las 3 paginas). La regla del dueno cuenta (c) como reserva expresa. Por tanto Intercede NO sirve como fuente del parrafo que falta (aunque lo contenga en los 9 dias y 3 idiomas: grep hoy = 9/9/9). La critica B lo trato como "(c) de sitio, no descalificante": discrepa de la regla. El texto ya vigente derivado de Intercede es una cuestion del coordinador, no de este candidato.
+
+2. QUE SE RESTAURA (en los 9 dias; meditation = prayer)
+ES (restauracion): tras "...y obedientes a nuestro Buen Pastor." (Oracion a San Gabriel Arcangel): "Aconsejanos en las confusiones, ayudanos en las luchas contra el demonio, impulsanos a venerar el Nombre de Jesus e intercede por nosotros hasta el encuentro luminoso con el Senor en la gloria eterna. Amen." (con tildes en el JSON).
+EN (restauracion de la peticion final, VARIANTE verbal): tras "(mention request here...)": "Through your earnest love for the Son of God-Made-Man and for His blessed Mother, I beg of you, intercede for me that my request may be granted, if it be God's holy Will." Intercede omite "-Made-Man"; se usa la forma de Crusade.
+PT: TRADUCCION PROPIA de esta aplicacion a partir del EN de Crusade: "Pelo vosso ardente amor ao Filho de Deus feito Homem e a Sua Santissima Mae, suplico-vos, intercedei por mim para que o meu pedido seja atendido, se for da santa vontade de Deus." (Intercede PT dice "ao Filho de Deus"; no se copia). "blessed Mother" -> "Santissima Mae" por coherencia con el cuerpo PT vigente.
+Notas editoriales (9 dias, 3 idiomas) reescritas: ya no dicen "no se incorpora sin autorizacion"; citan testigos y alcance.
+
+3. FUENTES Y ATRIBUCION (ejecutado hoy)
+ES: (a) Boletin "Guia y Consejo" n. 526, 1-6-2003, parroquia San Gabriel Arcangel de Villa Luro, Buenos Aires: https://sangabrielarcangel.com/boletines/2003/526(1%20Junio%202003).pdf (HTTP 200, PDF 4 pp., descargado y leido con pdftotext). Cabecera p.1: "ORACIONES compuestas por Mons. Osvaldo Santagada". Texto "A SAN GABRIEL ARCANGEL: Bendito angel Gabriel mensajero de Dios Padre... y obedientes a nuestro Buen Pastor. Aconsejanos en las confusiones... en la gloria eterna. AMEN." con "Imprimatur: card. A. Quarracino 8.VIII.93". Pie: parroco Mons. Dr. Osvaldo D. Santagada; "Boletin gratuito". Sin aviso de derechos en el texto del PDF (grep (c)/derechos/copyright: solo la palabra "reservas" en otra oracion). Metadatos PDF: Word 2010, creado 27-4-2012 (fecha de publicacion digital, no de composicion). 
+(b) Novena de la parroquia San Martin de Porres: http://www.parroquiasanmartin.com/novenaasangabrielarcangel.html (HTTP 200): mismo texto de la oracion, incluido el parrafo; sin aviso de derechos visible. Su cuerpo coincide con el ES vigente (oracion final, invocaciones).
+ATRIBUCION REAL: Mons. Osvaldo D. Santagada (parroco de esa parroquia) como compositor, segun la cabecera del boletin; el imprimatur 8.VIII.93 (card. Quarracino) acota el texto a 1993 o antes. LIMITE: la cabecera cubre "las oraciones" del numero; no se comprobo individualmente cada oracion de la novena (solo la Oracion a San Gabriel esta impresa en el boletin). "Senor Jesus, nuestro unico Salvador..." y "Oracion a la Santisima Virgen Maria" NO aparecen en el boletin leido: su autoria sigue sin probar. El enlace Intercede vigente no menciona a Santagada (grep hoy: 0). Dos WebSearch con nombre y frases no dieron otra fuente.
+EN: The Catholic Crusade, "Prayer to St. Gabriel the Archangel": https://thecatholiccrusade.com/prayer-to-st-gabriel-the-archangel/ (HTTP 200). Sin (c)/"all rights reserved" en el HTML (0 coincidencias). Dice "This prayer can be found in our book ... (Amazon)"; no declara autor de la oracion. Mismo texto de las tres primeras secciones que el cuerpo EN (con leves diferencias: "more like your own" vs "like your own"; no tocadas). La pagina no es la fuente del resto del cuerpo EN vigente (que es Intercede).
+Busqueda de fuente historica EN: FTS archive.org con 3 frases: solo copias modernas (libros prestados, pdf de Rosicrucian), ninguna anterior a 1950 comprobada. No hay edicion con titular.
+
+4. DIFF POR DIA (identico los 9 dias)
+meditation y prayer: ES +1 parrafo; EN +1 parrafo; PT +1 parrafo. editorialNote: reescrita (3 idiomas). Sin cambios en theme, scripture, intentionGuidance, editorialSourceUrl.
+
+5. PROPUESTA DE ENLACE (sin cambiar en el candidato)
+editorialSourceUrl vigente (Intercede ES, (c) expreso, mismo enlace para 3 idiomas) deberia sustituirse; es un unico String por dia. Opciones veraces: ES -> boletin Villa Luro o PSM; EN -> Crusade. Un solo campo no permite por idioma; decision de producto: elegir PSM (ES) y citar Crusade en la nota EN (ya citado por nombre).
+
+6. HALLAZGO ADICIONAL
+La novena de San Martin de Porres trae por dia una lectura (Dia 2 Hebreos 2,9-11.14-18; D3 Lc 1,5-25; D4 Lc 1,26-28; D5 Lc 1,39-55; D6 Lc 2,1-21; D7 Lc 2,22-35; D8 Lc 2,36-40; D9 Lc 2,41-52; D1 sin lectura listada) y una "Practica". Es la "version extensa" que las notas decian no identificada. No se incorpora (otro encargo, autoria de lecturas/practicas no verificada). Citada la estructura, no transcrita.
+
+7. LIMITES
+Sin permiso individual de ninguna web. EN/PT del parrafo: no son restitucion de Intercede, sino variante Crusade. No comprobado en imprenta. Traduccion PT no revisada por hablante.
+
+SHA-256 del candidato 077-candidate.json: 0aca44d714319c20264dbbb4c998a2139b62d42b76dc4bc713cca4322aa9fd5d

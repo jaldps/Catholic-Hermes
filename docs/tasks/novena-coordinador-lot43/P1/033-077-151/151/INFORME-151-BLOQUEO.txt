@@ -1,0 +1,27 @@
+INFORME 151 - Santa Cristina la Admirable - BLOQUEO (sin candidato)
+Fecha: 2026-12-11. Base: in/151.json SHA-256 c153a912dc8c8640f3dccdc659d9f93579394a4bb6eb7c41a6c1b2315e2a6267. No se entrega JSON: no hay fuente legitimamente reutilizable.
+
+1. LO COMPROBADO (ejecutado)
+Las tres paginas Intercede (ES /es/novenas/novena-a-santa-cristina-la-admirable/, EN /novenas/st-christina-the-astonishing-novena/, PT /pt/novenas/novena-a-santa-cristina-a-admiravel/; HTTP 200) traen la invocacion antes del Padrenuestro en los 9 dias: grep ES 9, PT 9; EN: "Dear Saint Christina" 9 (cuenta separada). Texto ES: "Querida Santa Cristina, admirable en tu vida y en tus obras, intercede por mi ante el trono de Dios. Alcanzame estas gracias, y especialmente la gracia de una santa muerte, la perseverancia en la fe y la liberacion de las almas del Purgatorio que me son mas queridas." EN (con thy): "Dear Saint Christina, astonishing in thy life and in thy works, intercede for me before the throne of God. Obtain for me these graces, and especially the grace of a holy death, perseverance in faith, and the deliverance of the souls in Purgatory most dear to me." PT: "Querida Santa Cristina, admiravel na vossa vida e nas vossas obras, intercedei por mim diante do trono de Deus. Alcancai-me estas gracias e, especialmente, a graca de uma santa morte, a perseveranca na fe e a libertacao das almas do Purgatorio que me sao mais queridas."
+Pie de las tres: "(c) 2017-2026 Intercede - ..." = reserva expresa segun la regla del dueno. La critica B lo llamo "(c) de sitio sin reserva expresa": no coincide con la regla; aqui se aplica la regla.
+
+2. BUSQUEDA DE TESTIGO SIN RESERVA (ejecutada, sin exito)
+- FTS archive.org: "Dear Saint Christina"; "astonishing in thy life and in thy works"; "Christina the Astonishing" + "the grace of a holy death"; frases ES "oh gloriosa Santa Cristina": 0 resultados cada una.
+- WebSearch (ES, EN, extendida): la unica pagina con el texto es Intercede. PrayMore Novenas (otra novena, (c) 2010-2026 All Rights Reserved) y Saintspedia (oracion y novena distintas; no contiene la frase; fuente de imagenes CC BY-SA): sin la invocacion.
+- Catholic Crusade, busqueda interna: sin novena a Cristina con ese texto (pagina de resultados leida, sin enlaces).
+- Las otras dos oraciones del cuerpo ("O God, who didst grant to Thy servant Saint Christina..." y "O glorious Saint Christina...") tampoco tienen autor ni edicion identificados.
+No hay autor, editor ni fecha de la invocacion.
+
+3. ALTERNATIVA DISTINTA (no activada)
+Saintspedia "Prayer to Saint Christina the Astonishing for the Departed" y su novena de nueve dias (https://www.saintspedia.com/en/saints/saint-christina-the-astonishing/ -> paginas enlazadas): son TEXTOS DISTINTOS, no restituyen la invocacion; sus paginas de oracion/novena no se leyeron integras ni se comprobaron derechos. Solo pista.
+
+4. TRADUCCION PROPIA
+Seria posible una traduccion propia (declarada) a partir de un testigo, pero el unico testigo tiene (c) expreso: la regla impide usarlo como fuente. NO se entrega traduccion.
+
+5. ENLACE
+Vigente: Intercede ES para los 3 idiomas, nota sobre "forma comun abreviada". Veraz: la nota ya dice que falta la invocacion; el enlace a Intercede es correcto como consulta pero Intercede tiene (c) expreso: recomendar mantener "solo consulta" y que el texto no se incorpore. Matrix dice "fuente ES pendiente"; ya hay ES en el propio enlace (con (c)).
+
+6. ACCION POSIBLE (decision del coordinador/dueno, no ejecutada)
+Pedir permiso a Intercede (no se contacto a nadie). Hasta entonces el cuerpo se queda como esta.
+
+SHA-256 (sin candidato; base vigente): c153a912dc8c8640f3dccdc659d9f93579394a4bb6eb7c41a6c1b2315e2a6267

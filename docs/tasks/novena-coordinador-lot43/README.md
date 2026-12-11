@@ -1,0 +1,18 @@
+# LOT43 — entrega parcial: Prioridad 1 (fases 1/2: fuentes y ediciones)
+
+Respuesta a `NOVENA-COORDINATOR-REQUEST-LOT43.md`. Candidatos e informes sin activar; base R2 vigente cde400f6. Cada informe separa pruebas ejecutadas de citadas. Correcciones a mis entregas anteriores (A/B/C de LOT41) señaladas con ⚠.
+
+| Frente | Resultado | Notas / decisiones |
+|---|---|---|
+| 122 | El corte del D8 era una **errata de la fuente** (coma pegada a la rúbrica); no falta texto. D8 cerrado con punto (DevotionsCatholic, sin aviso visible). 9 peticiones cotejadas con la Basílica (© expreso, solo cotejo). Tres enmiendas de traducción (ES D5 «no tomaste represalias»; PT mayúsculas «Vossos…»; notas D1/D8). Manila 2012 no legible | Propuestas sin aplicar: referencias de `scripture`, título D5 Faith/Peace, «our/your joy», «cutlass/cutelo» |
+| 096 | Sin testigo reputado y sin condición. Devocionario.com: uso no comercial + cita `www.devocionario.com`. Rúbrica «Dios te Salve» sin resolver por documento; seis sitios dicen «Padrenuestro, avemaría y gloria» | Candidato = A con cita en la forma pedida. Pista: «Novena a Don Bosco Santo» (1938) en Google Books, sin texto |
+| 132 | Edición primaria y versión bíblica **no localizadas**. Pocket Terço confirmado copia fiel; erratas vienen del original. ⚠ Parauapebas sí es la misma novena. Original con «Direitos reservados ©»: la atribución de Pocket Terço no le da permiso; el cuerpo vigente ya contiene texto de esa página. Variante Mártires: omisión real corregida (cierre «Pai Nosso V/R/» de la ladainha) | Variante separada, no intercambiar familias |
+| 210 | ⚠ **CNP prohíbe copiar** (Termos de uso §5.5): usar Oremus como fuente de registro, CNP solo cotejo (corrige LOT41-A). Ningún día impone daño; 5 notas editoriales propuestas (días 1, 2, 3, 8, 9) en `210-notas-editoriales-propuestas.json`, **citas del Catecismo sin verificar** | Revisión competente antes de adoptar |
+| 240 | Riesgos nuevos: frase atribuida a Santa Teresa infla su testimonio (*Vida* 6, cotejado en traducción inglesa de ccel.org); «Only you can help us» puede leerse como desaconsejar ayuda humana; notas propuestas | Sin quitar ni suavizar texto |
+| 015, 161, 176, 178 | **Sin testigo nuevo reutilizable.** ⚠ 161: el cuerpo no traduce línea a línea el francés (párrs. 1, 2, 5 difieren); la frase omitida viene de Intercede/stgen (© expreso). 176: la frase exacta es redacción de Intercede. 178: la invocación solo existe en Intercede | Bloqueos de red: Gallica, HathiTrust, BNDigital (Cloudflare), Google Books (captcha/429), Wayback. Pasos concretos para otra red al final de cada informe |
+| 033 | Candidato con D4 Larkin (EN verbatim Catholic Crusade; ES/PT propias). Traductor/edición del Larkin no hallados | |
+| 077 | Candidato con el párrafo omitido ×9 días. Atribución verificada solo para la Oración a San Gabriel (boletín parroquial Villa Luro nº 526, 1-6-2003, Mons. Osvaldo Santagada, imprimatur card. Quarracino 8.VIII.93); las otras dos oraciones sin autoría probada | |
+| 151 | **Bloqueo**: único testigo Intercede (©) | |
+| 025/104/189/195 | ⚠ Intercede © expreso: la crítica de LOT41-B lo trataba como aceptable. ⚠ 104: EWTN EN **sí** trae las nueve lecturas. Alternativa ES sin aviso: PDF Heraldos 2022 (variante). 195 ES: nota inexacta (Catholic.net trae los nueve propios con permiso público condicionado). 025: nota D2–D9 repite un párrafo | **Las críticas de 189 y 195 se escribieron de memoria sin recotejo final: revisar antes de adoptar** |
+
+Archivos en `P1/`. SHA-256 de candidatos en cada informe (033 `ebd8c072…c24b3`, 077 `0aca44d7…9fd5d`, 122 `440ddb64…1e7d`, 096 `785b310e…b2d3`).

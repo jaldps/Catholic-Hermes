@@ -1,0 +1,29 @@
+INFORME BIBLIOGRAFICO 176 - Oracion a Santa Liduvina/St Lydwine (ES/EN/PT) - consulta 2026-12-11
+Pasaje bloqueado: "Intercede on our behalf and help us bear our small sufferings with fortitude, calling to mind your greater ones." (Intercede, Dia 1-9, 2.a linea tras "O Glorious Saint Lydwine, Christ chose you to suffer terrible chronic pain...").
+No se reentrega la variante 2015 ya registrada en prev/ (blog sacrocordejesu7, 14-04-2015).
+
+1. RESULTADO
+- La frase exacta de Intercede NO existe en ninguna otra fuente hallada (busquedas exactas web y archive.org: 0). Es redaccion propia de Intercede (© 2017-2026, expreso).
+- Hallazgo nuevo: la FAMILIA ANTERIOR de la oracion ("O Glorious Saint Lydwine of Schiedam, you were chosen by Christ to suffer immense pain for poor sinners ... Intercede on our behalf and help us through our small sufferings that cannot be compared to yours. Grant us the grace to trust completely in Jesus even during times of deep sorrow and confusions ... like how she did kindly for you. May we be given the grace to persevere in sufferings until the Lord calls us home to enjoy the Glory of Heaven.") aparece, identica, en tres testigos con regimen de derechos distinto (leidos y cotejados en esta sesion):
+  (1) Catholic Doors Ministry, "Novena to Saint Lydwine De Schiedam (Patroness of Sickness)", catholicdoors.com/prayers/novenas/p04077.htm: © expreso "Copyright © Catholic Doors Ministry". Estructura: 9 dias, misma oracion cada dia, "Say 3 Our Father/Hail Mary/Glory Be", cierre "Saint Lydwine, whose life was filled with intense sufferings for poor sinners, pray for us!" Sin fecha ni autor; la pagina es de la serie p0xxxx (antigua) pero NO se pudo fechar (Wayback bloqueado).
+  (2) Columban Fathers (US), "Prayer to St. Lydwine", columban.org/prayers/prayer-st-lydwine, fechada 14-04-2023; pie "All rights reserved" (reserva expresa). Texto igual salvo cierre ("calls us to enjoy the Glory of Heaven").
+  (3) Blog "Soul of a Passionist", 14-04-2015 (ya en prev/): sin aviso de derechos visible; "Source" citada por Saint of the Day.
+  Saint of the Day (saintoftheday.com/?p=192) copia el blog (cita "Source: sacrocordejesu7.blogspot.com"); © 2026 expreso.
+- Cadena de derivacion (inferencia fundada en cotejo textual): Catholic Doors/blog 2015 -> Intercede (reescribe: "terrible chronic pain", "help us bear our small sufferings with fortitude, calling to mind your greater ones", "deep sorrow and pain", "graciously", y anade "pray especially for the grace we ask in this novena" + intencion + PN/AM/GP).
+- Estado del cuerpo vigente: contiene "Christ chose you to suffer terrible chronic pain..." y OMITE la linea "small sufferings". Por tanto la omision es de la redaccion Intercede. Restitucion fiel exige texto Intercede (© expreso, no reutilizable). Alternativa verificable: la linea de la familia anterior ("Intercede on our behalf and help us through our small sufferings that cannot be compared to yours.") como VARIANTE de otra redaccion, con cotejo en (1)-(3); condicion de derechos: el unico testigo sin aviso visible es el blog 2015 (nombre del blog "Soul of a Passionist"; el texto no se atribuye a autor). No inferir permiso individual.
+
+2. EDICION HISTORICA: NO LOCALIZADA
+- Origen de la oracion (autor/impreso previo a 2015): no hallado. Las vidas de Liduvina (Thomas a Kempis, 1912 Burns & Oates, archive.org stlydwineofschied00thomuoft/schiedamvirgin00kempuoft; Huysmans 1923/1911; Meuffels 1925) NO contienen esta oracion (FTS "bear our small sufferings", "small sufferings with fortitude", "calling to mind your greater ones": 0; "Lydwine" 3867 hits, ninguno la oracion en los extractos inspeccionados).
+- "Saints for the Sick" (archive.org/details/SaintsForTheSick; PDF 3,8 MB): PDF solo imagen, sin capa de texto (pdftotext vacio): NO comprobado si trae oracion; sin OCR local (no hay tesseract).
+- Delpher (KB, API jsru/delpher results): accesible; busqueda "Lidwina gebed" (57 registros de libros) solo catalogo; no se recupero texto de oraciones. Candidato neerlandes: "Maagd van Schiedam" (M. J. A. J. Ans, 1890, Utrecht UL objects.library.uu.nl/download/1874-320046/pdf): no leido en esta sesion.
+- Europeana (Lidwina OR Ludovina OR Liduina; 552 registros): museos/imagenes (Catharijneconvent: estampa "Gebed. God, die de H. Maagd Liduina tot een offer hebt gemaakt..." RMCC StCC_dp762, de B. Kuhlen): oracion neerlandesa distinta (colecta), no la nuestra.
+- archive.org: "Lydwine novena", "bear our small sufferings": 0.
+- Bloqueados: Hathi, Gallica, BNDigital (Cloudflare, ver informe 015), saintoftheday.com por curl (403), op.org.
+
+3. COMPARACION TEXTUAL (EN)
+ Familia anterior (Catholic Doors/Columban/blog): "chosen by Christ to suffer immense pain" | "Intercede... through our small sufferings that cannot be compared to yours" | "deep sorrow and confusions" | "like how she did kindly for you" | "persevere in sufferings until the Lord calls us home".
+ Intercede/cuerpo: "Christ chose you to suffer terrible chronic pain" | (cuerpo omite) "help us bear our small sufferings with fortitude, calling to mind your greater ones" | "deep sorrow and pain" | "as she graciously did for you" | "persevere ... pray especially for the grace we ask in this novena".
+ Rasgos: estructura de 4 peticiones en ambas; Intercede conserva la progresion pero mejora la gramatica.
+
+4. NO COMPROBADO
+Fecha real de Catholic Doors; si la familia viene de un folleto de la Orden de los Pasionistas ("Soul of a Passionist" es un blog personal; su nombre no prueba origen); Saints for the Sick; Maagd van Schiedam 1890.

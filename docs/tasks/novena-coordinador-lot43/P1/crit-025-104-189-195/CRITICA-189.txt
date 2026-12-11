@@ -1,0 +1,28 @@
+CRITICA 189 - Santa Rita de Casia (ES/EN/PT; 9 dias)
+Consulta: 2026-12-11. Base in/189.json SHA-256 51467dfdf3fa99b277ca51a1790df7b8146f7dd6f0044f1dbb4ebdf1e16db768. prev/B 189-candidate (565b6356...) sigue siendo PARCIAL; no se completa aqui.
+
+0. DERECHOS
+Intercede (catholicnovenaapp.com, "(c) 2017-2026 Intercede") = reserva expresa por la regla del dueno: solo localiza/compara. El marco del cuerpo ES y PT (y la base EN) deriva de ese sitio. La critica B lo trato como "(c) de sitio no descalificante": contradice la regla.
+E1 EN PDF https://irp.cdn-website.com/4af99d44/files/uploaded/NOVENA_St%20Rita.pdf (2022): sin (c) visible. E2 blog prayers4reparation (2012): sin (c) visible. P1 PT PDF https://www.paroquiasaojoaobatista.org/phocadownload/outros/novena-santa-rita-2020/novena-santa-rita-em-familia.pdf: sin (c) visible. P2 PT blog http://santuariodasrosasdesantarita.blogspot.com/p/reze-novena-santa-rita-de-cassia.html: sin (c) visible. Recoletos ES https://www.agustinosrecoletos.com/wp-content/uploads/2016/09/5608doc_santa_rita_novena_esp.pdf (2009): sin (c) hallado. "Sin aviso visible" no es licencia ni permiso individual.
+
+1. ES
+Cuerpo = Intercede ES con la rubrica "Padre Nuestro, Ave Maria y Gloria." expandida a oraciones completas (x4). 9 dias identicos; editorialNote ES vacia. Intercede ES no trae texto propio por dia: no hay omision ES contra ese testigo. Alternativas (otra familia, no restauracion): Recoletos 2009 (9 pp., reflexion diaria sobre carta de Juan Pablo II, intercesiones, oracion final) y EWTN/ACI ES (c) expreso, solo localizar. Propuesta: nota ES que declare la procedencia (Intercede, (c)) y el desarrollo de rubricas; enlace solo si el dueno acepta Recoletos como variante.
+
+2. EN
+Comparacion con Intercede (cmp2): cuerpo == Intercede salvo D4, D8 y D9 donde falta el parrafo "Glorious St Rita ..." (D4/D8 los restituye prev/B desde E1; D9 tambien omitido).
+Frente a E1: D1 E1 "hope have been frustrated" vs cuerpo "hopes"; D3 cuerpo con coma serial "fathers and guardians" vs E1 "fathers, and guardians"; D5 E1 "deserve May we humbly ask his will" vs cuerpo "deserve. May we humbly ask His will". E1 cierra cada dia con "We pray especially for [add your intention]. Amen."; el cuerpo termina "We pray especially for" y luego la rubrica "(mention request here...)".
+Frase D9: E1 "I promise to use this favor when granted, to better my life ... Amen." (sin coma tras "favor"); E2 "favour, when granted, ... Amen."; Intercede "favour, when granted ... the glory of God the Father. We pray especially for" + rubrica. prev/B D9 inserta "favor, when granted," (coma ausente en E1, acorde a E2/Intercede) y cierra "Amen." antes de la rubrica: estructura incomoda. Opciones: A literal E1; B variante prev/B; C armonizada "We pray especially for" (formula de E1 D1-D8, no de D9: armonizacion editorial, decision del dueno). Apostrofo: D4 de prev/B usa curvo, coherente con el cuerpo.
+Enlaces: en -> E1 (y E2 para la frase D9), nunca Intercede.
+
+3. PT
+El marco del cuerpo ("A ti, o Rita ...", "Peca a intercessao de Santa Rita ...", "Deus Pai de bondade ...", "Reza-se 1 Pai Nosso; 1 Ave-Maria e 1 Gloria ao Pai.") aparece SOLO en Intercede PT (9/9): P1/P2 dan solo los parrafos tematicos diarios. Ese marco no tiene testigo sin reserva.
+P1 vs cuerpo (diferencias de palabra): D1 cuerpo "a sempre mais amar e proteger ... lares e comunidades" / P1 "sempre mais amar a todos os idosos ... lares e em nossas comunidades"; D2 puntuacion y "DEUS," -> "Deus;"; D3 "ou" -> "e" x2 ("na alegria e na tristeza, na saude e na doenca" / P1 "ou ... ou"); D4 una coma; D6 comas; D7 "por ver" / P1 "vendo", "de quem" / "que", P1 omite "nao" y "mais que"; D8 cuerpo "nem" / P1 "ou" y el cuerpo OMITE la clausula final "que, nada mais tendo a oferecer, deu-nos Sua propria vida." (en P1 y P2); D9 mayusculas. D5 restituido por prev/B (parcial).
+Omitido: lecturas evangelicas diarias de P1 (Jo 15,1-8; 15,9-17; 15,12-17; 15,18-21; 14,15-21; 15,26-16,4; 16,5-11; 16,12-15; 16,16-20), "Oracao a Santa Rita", "Consagracao da Casa" y "Oracao Final" por dia. P1 es novena familiar 2020 (pandemia); texto biblico segun traduccion cuyos derechos no se verificaron. No se incorporan.
+Rubrica: P2 "Rezar 1 Pai Nosso; 10 Ave-Marias e 1 Gloria ao Pai" vs cuerpo "1 Ave-Maria"; P1 sin cantidad. Diferencia a decidir. P2 D1 con texto danado: no usar.
+Enlaces: pt -> P1 (dias tematicos y lecturas), P2 como segundo testigo.
+
+4. NOTAS
+Las notas de prev/B citan URLs de PDF/blog dentro del texto: preferible editorialSourceUrls por idioma {en:E1, pt:P1}; ES sin enlace verificado como fuente del cuerpo.
+
+5. NO COMPROBADO
+Traduccion/edicion de P1; cantidad correcta de Ave Marias; origen original del texto Intercede; permisos individuales de E1/P1/P2.

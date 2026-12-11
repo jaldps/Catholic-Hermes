@@ -1,0 +1,30 @@
+INFORME 033 - Nuestra Senora de la Paz - Candidato D4 (Larkin / Catholic Crusade)
+Fecha: 2026-12-11. Base: in/033.json (R2), SHA-256 45a42ae4154c6596bafb853fedd0b8108c5fbc0870f205b8a18a65932d59d642.
+Nada modificado fuera de out/. Candidato independiente: 033/033-candidate.json (2 espacios, LF, UTF-8).
+
+1. QUE SE RESTAURA (restauracion, no variante)
+Dia 4, meditation y prayer, en los tres idiomas: el parrafo propio erroneo (repeticion de la propia del D5, "Glorious and incomparable Virgin...") se sustituye por la propia del D4 ("O great Queen of Peace, it is through the love of your blessed Heart..."). El resto del dia (oraciones comunes, Ave Augustissima, PN/AM, jaculatorias) queda intacto. editorialNote D4 reescrita (3 idiomas); editorialSourceUrl D4 pasa de Larkin a Crusade (ver 5). Nada mas cambia (comprobado por comparacion campo a campo: solo D4 meditation, prayer, editorialNote, editorialSourceUrl).
+
+2. FUENTES (descargadas y leidas hoy; ejecutado, no citado)
+a) EN: The Catholic Crusade, "Novena to Our Lady Queen of Peace", https://thecatholiccrusade.com/novena-to-mary-queen-of-peace/ (HTTP 200). Dia 4 verbatim: "O great Queen of Peace, it is through the love of your blessed Heart that the God of love and peace was given to humankind; it is through you that all schisms and heresies which divide the true fold of your beloved Son are suppressed; it is through you that peace fills the hearts of people of good will-those who renounce themselves to live according to the law of God. Oh, make this sweet  peace reign in the Church of Christ and in our souls! Amen." (en la fuente hay doble espacio en "sweet  peace"; el candidato lo normaliza a uno; la raya larga es la de la fuente).
+   Derechos: sin (c), sin "all rights reserved", sin licencia en el HTML ni en el texto de la pagina (grep de (c)/&copy;/copyright/rights/reprint/permission: solo el aviso del plugin jQuery cookie). Sin aviso de derechos visible en esa pagina (consulta 2026-12-11). No hay licencia de reutilizacion expresa: se registra como condicion "sin aviso, sin permiso explicito"; NO se infiere permiso individual. La pagina no declara autor ni edicion de origen.
+b) EN arcaico: sing-prayer.org, transcripcion de Fr. Francis Larkin, SS.CC., "Prayers and Devotions in Honor of the Sacred Heart of Jesus and the Immaculate Heart of Mary", item 59 "Novena to Our Lady Queen of Peace* (June 30-July 8)", "Fourth Day": mismo texto con thee/thy, "mankind", "men of good will". Pie del sitio: "(c) 2026 Those Who Sing Well, Pray Twice - St. Augustine" (aviso de sitio; el libro de Larkin no se identifica). Edicion/ano del libro NO identificados: busque en archive.org (advancedsearch y FTS con dos frases: 0 resultados) y WebSearch; sin hallazgo. Por eso Larkin se cita como testigo del texto, no como fuente del candidato.
+c) Cotejo Larkin D4 vs Crusade D4: identico en contenido; difieren thee/thy->you/your, mankind->humankind, "men of good will"->"people of good will". No hay clausula omitida.
+
+3. IDIOMAS
+EN: texto de Crusade, verbatim (salvo doble espacio).
+ES y PT: TRADUCCION PROPIA de esta aplicacion a partir del EN de Crusade; no existe en ninguna fuente hallada una version ES/PT publicada del D4 (WebSearch ES con dos frases: sin resultados; no se encontro traductor ni edicion). Declarado asi en la nota de cada idioma. Registro: ES tu/tu, PT vos/vosso (como el resto del cuerpo: "apresentai-nos a vosso Filho").
+ ES: "Oh gran Reina de la Paz, por el amor de tu bendito Corazon fue dado a la humanidad el Dios de amor y de paz; por ti son suprimidos todos los cismas y herejias que dividen el verdadero rebano de tu amado Hijo; por ti la paz llena los corazones de las personas de buena voluntad, de quienes renuncian a si mismos para vivir segun la ley de Dios. Oh, haz reinar esta dulce paz en la Iglesia de Cristo y en nuestras almas! Amen."
+ PT: ver candidato (traduccion paralela, "vos"). Dudas de traduccion: "fold" = rebano/rebanho (aprisco literal); "renounce themselves" = renuncian a si mismos (Mt 16,24).
+
+4. NOTA PASTORAL
+El pasaje "schisms and heresies ... are suppressed" es lenguaje historico preconciliar. Se conserva integro (no se suaviza) y la nota D4 mantiene la precision ya vigente: busqueda de la unidad con caridad, dialogo y libertad religiosa, sin hostilidad ni coaccion (UR 4; DH 2). Referencias citadas del cuerpo vigente, no reverificadas hoy en el Vaticano.
+
+5. ENLACE (propuesta veraz)
+Vigente: solo D4 -> Larkin (pagina de >100 000 caracteres, sin ancla, EN arcaico, edicion no identificada). Candidato: D4 -> Crusade (es de donde sale el texto). Alternativa: dejar Larkin y anadir Crusade en la nota. editorialSourceUrl es un String unico por dia (no por idioma), asi que ES/PT reciben un enlace EN; la nota ya advierte traduccion propia. Los otros 8 dias no tienen enlace aunque Crusade cubre los nueve (propuesta: anadir enlace Crusade a los nueve, solo si hay nota ese dia; D2, D5, D6, D9 no tienen nota).
+DECISION DE PRODUCTO/DUENO: cambiar o no la URL de Larkin a Crusade.
+
+6. LIMITES
+- No se comprobo en imprenta ningun libro. - Crusade: sin permiso individual; condicion: ausencia de aviso. - No verifico nada fuera de las dos paginas citadas. - El cuerpo de los otros ocho dias sigue la forma Crusade (comprobado por B, no repetido hoy salvo D4/D5).
+
+SHA-256 del candidato 033-candidate.json: ebd8c072e7e13003fe141a0677eaf987340fee79baf46dc880d22de509fc24b3

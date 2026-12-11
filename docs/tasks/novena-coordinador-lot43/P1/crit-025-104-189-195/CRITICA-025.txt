@@ -1,0 +1,35 @@
+CRITICA 025 - Maria, Reina de los Apostoles (ES/EN/PT, 9 dias)
+Consulta: 2026-12-11. Base: in/025.json (R2) SHA-256 (ver README). Nada modificado fuera de out/. No se entrega candidato.
+
+1. TESTIGOS (descargados y leidos hoy = EJECUTADO)
+T1 Intercede EN https://catholicnovenaapp.com/novenas/mary-queen-of-the-apostles-novena/ ; ES /es/novenas/novena-a-maria-reina-de-los-apostoles/ ; PT /pt/novenas/novena-a-maria-rainha-dos-apostolos/ (3 x HTTP 200). Pie de las tres: "(c) 2017-2026 Intercede - ..." = reserva expresa segun la regla del dueno. Sin autor ni edicion. Solo para localizar/comparar.
+T2 Famiglia Paolina, "Novena to Mary, Queen of the Apostles" https://famigliapaolina.net/preghierapaolina/le-preghiere/pauline-novenas/novena-to-mary-queen-of-the-apostles/?lang=en (HTTP 200): OTRA novena (antifona "Hail, Mother of the Church, Teacher and Queen of the Apostles" + versiculos biblicos). Pie "Preghiera Paolina (c) 2021" = expreso. No es la misma novena; no restituye nada. Solo existencia.
+T3 Univ. de Dayton (IMRI) "Novena to Queen of Apostles": la URL de la busqueda (udsecure.udayton.edu/imri/mary/n/novena-to-queen-of-apostles.php) da 404 vivo (leido). Existe instantanea en Wayback (2025-02-09) segun la API de disponibilidad, pero web.archive.org esta BLOQUEADO por la politica de salida: NO leido. Pista, no testigo.
+Busquedas sin hallazgo (ejecutadas): WebSearch EN/ES con las frases de los dos parrafos: unica pagina = Intercede. Ningun testigo sin reserva expresa.
+=> Consecuencia: los TRES parrafos propios del cuerpo ("You who nurtured the early Church...", "Grant us the gift of faith...", "May we follow your example...") y los dos ausentes proceden del mismo testigo con (c) expreso. El problema de derechos afecta al cuerpo vigente, no solo a los parrafos omitidos. Decision del coordinador/dueno.
+
+2. MATRIZ DIA x IDIOMA (comparacion parrafo a parrafo, normalizada NFC/espacios; script cmp2.py)
+Los 9 dias del cuerpo son IDENTICOS entre si en cada idioma y los 9 del testigo tambien (W15 parrafos/dia vs B13 en EN/ES/PT).
+| Dia | EN | ES | PT |
+| 1-9 | faltan 2 parrafos del testigo | idem | idem |
+Los 3 parrafos "Our Father / Hail Mary / Glory Be" del testigo son rubricas de una linea; el cuerpo las desarrolla (texto completo de las 3 oraciones). Es expansion declarada en la nota ("formulas del Rosario local"), no omision.
+
+3. DIFERENCIAS EXACTAS (omision; mismo texto los 9 dias)
+Orden en el testigo (EN D1): Padre/Hijo/Espiritu - Amen - (mention request here...) - [P1] - "You who nurtured..." - "Grant us..." - [P2] - "May we follow..." - Amen - PN/AM/Gloria - "Mary, Queen of the Apostles, pray for us." - cierre.
+P1 EN: "O Mary, Queen of the Apostles, you who were present with the Apostles in prayer at Pentecost, intercede for us before your Son, that we may be filled with the gifts of the Holy Spirit."
+P1 ES (Intercede): "Oh María, Reina de los Apóstoles, tú que estuviste presente en oración con los Apóstoles en Pentecostés, intercede por nosotros ante tu Hijo, para que seamos llenos de los dones del Espíritu Santo."
+P1 PT (Intercede): "Ó Maria, Rainha dos Apóstolos, vós que estivestes presente com os Apóstolos em oração no Pentecostes, intercedei por nós junto ao vosso Filho, para que sejamos repletos dos dons do Espírito Santo."
+P2 EN: "O Mary, Queen of the Apostles, we entrust our prayers and petitions to your loving care, knowing that you intercede for us before your Son."
+P2 ES: "Oh María, Reina de los Apóstoles, encomendamos nuestras oraciones y peticiones a tu amoroso cuidado, sabiendo que intercedes por nosotros ante tu Hijo."
+P2 PT: "Ó Maria, Rainha dos Apóstolos, confiamos as nossas orações e súplicas ao vosso cuidado amoroso, sabendo que intercedeis por nós junto ao vosso Filho."
+Posicion: P1 va tras "(mention request...)" y antes de "You who nurtured"; P2 va entre "Grant us the gift of faith..." y "May we follow...".
+Las ES/PT de Intercede son versiones del propio sitio: el cuerpo ES/PT NO las toma de otra fuente. Traducciones propias del coordinador a partir de EN solo serian posibles si EN tuviera testigo sin reserva: no lo hay. NO restaurar.
+
+4. DEFECTO MATERIAL EN NOTAS (exacto, verificado en el JSON)
+editorialNote D2-D9 (8 dias, 3 idiomas, identicas entre si): el 2.o y 3.er parrafo son IDENTICOS (parrafo repetido). ES: "Se desarrollan una vez las tres oraciones comunes con las formulas del Rosario local. Los dos parrafos modernos ausentes siguen sin autorizacion verificable; esta edicion no los incorpora. Es una forma comun repetida, no nueve propias distintas." aparece 2 veces; EN "The three named prayers are written out once each ... This is a recurring common form." 2 veces; PT "Desenvolvem-se uma vez cada as tres oracoes ... Trata-se de uma forma comum repetida." 2 veces. D1 (2 parrafos) no esta duplicada. Correccion: dejar un solo parrafo en D2-D9. Ademas el 1.er parrafo (todos los dias) dice "El testigo enlazado conserva dos parrafos que faltan en los tres idiomas ... Se puede consultar la forma completa publicada en ingles": aviso correcto pero el enlace es una pagina con (c) expreso.
+
+5. ENLACE
+Vigente: editorialSourceUrl EN (T1 EN) en los 9 dias, unico String, mismo enlace ES/PT. Veraz y mejor: dejarlo como "consulta" (no como fuente de texto) o usar por idioma las paginas hermanas ES/PT (existen, 200), pero el campo no admite por idioma salvo editorialSourceUrls (mapa es/en/pt, ya usado en 189/195). Propuesta: migrar a editorialSourceUrls {es: .../es/novenas/novena-a-maria-reina-de-los-apostoles/, en: ..., pt: .../pt/novenas/novena-a-maria-rainha-dos-apostolos/}. Declarar en la nota que son enlaces de consulta con (c) expreso.
+
+6. NO COMPROBADO
+Autor/edicion del texto; fecha; si existe novena tradicional con nueve propias (no se hallo); Wayback de Dayton (bloqueado); revision eclesiastica.
