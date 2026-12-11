@@ -36,11 +36,18 @@ class RemindersTest {
     }
 
     @Test
-    fun novenaCountsUpAndCompletesOnDayNine() {
-        val today = LocalDate.now().toEpochDay()
-        val novena = NovenaState("San Judas", today - 8)
-        assertEquals(9, novena.dayNumber(today))
-        assertTrue(novena.isComplete(today))
+    fun novenaRemainsActiveThroughDayNineAndEndsOnDayTen() {
+        val start = LocalDate.of(2026, 11, 12).toEpochDay()
+        val novena = NovenaState("San Judas", start)
+        assertFalse(novena.isActive(start - 1))
+        assertEquals(8, novena.dayNumber(start + 7))
+        assertTrue(novena.isActive(start + 7))
+        assertEquals(9, novena.dayNumber(start + 8))
+        assertTrue(novena.isActive(start + 8))
+        assertFalse(novena.isComplete(start + 8))
+        assertEquals(9, novena.dayNumber(start + 9))
+        assertFalse(novena.isActive(start + 9))
+        assertTrue(novena.isComplete(start + 9))
     }
 
     @Test

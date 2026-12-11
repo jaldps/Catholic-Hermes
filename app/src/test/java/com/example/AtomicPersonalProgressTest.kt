@@ -55,6 +55,38 @@ class AtomicPersonalProgressTest {
             assertEquals(53,dao.novenaDaysOnce("long").size)
         }finally{PersonalDataCommands.awaitIdle();db.close()}
     }
+    @Test fun undoLastDayClearsStartDateAndNextMarkBeginsANewPeriod()=runBlocking {
+        val db=database()
+        try {
+            val dao=db.dao()
+            dao.saveNovenaProgress(NovenaProgressEntity("long",1,"Keep intention",123,456,false))
+            dao.importLegacyNovenaDays(emptyMap())
+            val required=(1..54).toSet()
+            dao.setNovenaDay("long",1,false,required)
+            assertTrue(dao.novenaDaysOnce("long").isEmpty())
+            assertEquals(0L,dao.getNovenaProgress("long")!!.startDate)
+            dao.setNovenaDay("long",1,false,required)
+            assertEquals(0L,dao.getNovenaProgress("long")!!.startDate)
+            dao.setNovenaDay("long",32,true,required)
+            val restarted=dao.getNovenaProgress("long")!!
+            assertTrue(restarted.startDate>123L)
+            assertEquals("Keep intention",restarted.personalIntention)
+            assertEquals(setOf(32),dao.novenaDaysOnce("long").map {it.dayNumber}.toSet())
+            dao.setNovenaDay("long",54,true,required)
+            dao.setNovenaDay("long",32,false,required)
+            assertEquals(restarted.startDate,dao.getNovenaProgress("long")!!.startDate)
+        }finally{db.close()}
+    }
+    @Test fun editingImportedDaysDoesNotInventAnUnknownStartDate()=runBlocking {
+        val db=database()
+        try {
+            val dao=db.dao()
+            dao.importLegacyNovenaDays(mapOf("long" to setOf(32)))
+            dao.setNovenaDay("long",54,true,(1..54).toSet())
+            assertEquals(0L,dao.getNovenaProgress("long")!!.startDate)
+            assertEquals(0L,dao.novenaDaysOnce("long").first {it.dayNumber==32}.completedAt)
+        }finally{db.close()}
+    }
     @Test fun concurrentHabitRequestsCannotDuplicateAHabitDate()=runBlocking {
         val db=database()
         try {

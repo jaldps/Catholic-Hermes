@@ -120,7 +120,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.withTimeout
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.time.LocalDate
 import java.time.LocalTime
 
 /**
@@ -876,10 +875,17 @@ private fun ActiveNovena(novena: NovenaState, lang: AppLanguage, onFinish: () ->
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
-    val todayEpoch = LocalDate.now().toEpochDay()
+    val todayEpoch = rememberToday().toEpochDay()
     val day = novena.dayNumber(todayEpoch)
     val complete = novena.isComplete(todayEpoch)
     val dayLabel = lang.pick3("Día $day de 9", "Day $day of 9", "Dia $day de 9")
+    val periodEnded = lang.pick3("Período concluido", "Period ended", "Período concluído")
+    val notStarted = todayEpoch < novena.startEpochDay
+    val status = when {
+        complete -> periodEnded
+        notStarted -> lang.pick3("Aún no iniciado", "Not started yet", "Ainda não iniciado")
+        else -> dayLabel
+    }
     Column(
         Modifier
             .padding(horizontal = design.spacing.gutter)
@@ -896,17 +902,17 @@ private fun ActiveNovena(novena: NovenaState, lang: AppLanguage, onFinish: () ->
                 Spacer(Modifier.width(4.dp))
             }
             Text(
-                text = if (complete) lang.pick3("Completada", "Completed", "Concluída") else dayLabel,
+                    text = status,
                 style = styles.subhead,
                 color = p.textSecondary,
-                modifier = Modifier.semantics { stateDescription = dayLabel }
+                    modifier = Modifier.semantics { stateDescription = status }
             )
         }
         Spacer(Modifier.height(14.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             repeat(9) { i ->
                 val done = complete || i < day - 1
-                val isToday = !complete && i == day - 1
+                val isToday = !complete && !notStarted && i == day - 1
                 Box(
                     Modifier
                         .weight(1f)

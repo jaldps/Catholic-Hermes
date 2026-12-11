@@ -165,7 +165,8 @@ object NoticeScheduler {
         val notices = NoticesCatalog.default.load() ?: return
         val prefs = runCatching { UserPreferencesStore(app).preferences.first() }.getOrNull()
         val language = prefs?.language ?: AppLanguage.fromCode("")
-        val progress = if (type == NoticeType.NOVENA_DAY || type == NoticeType.PLAN_DAY) NoticeProgress.load(app) else null
+        val progress = if (type == NoticeType.NOVENA_DAY || type == NoticeType.PLAN_DAY)
+            NoticeProgress.load(app, today = java.time.LocalDate.ofEpochDay(today.toEpochDay())) else null
         val noticeContext = NoticeContext(prefs?.calendarRules ?: com.example.data.liturgy.CalendarRules(), settings.obligationDays,
             progress?.novenaNotice, progress?.planNotice, settings.obligationFollowTransfer, settings.fridayPenance,
             if (type == NoticeType.FIRST_FRIDAY_SATURDAY) monthlySeries(app) else emptyMap())

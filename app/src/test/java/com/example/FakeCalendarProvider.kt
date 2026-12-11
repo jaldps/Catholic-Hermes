@@ -14,6 +14,7 @@ import org.robolectric.shadows.ShadowContentResolver
 /** A contract-level SQLite provider: selections/projections are executed, not guessed by tests. */
 class FakeCalendarProvider:ContentProvider() {
     lateinit var database:SQLiteDatabase
+    var beforeEventUpdate: (() -> Unit)? = null
     override fun onCreate():Boolean {
         database=SQLiteDatabase.create(null)
         database.execSQL("CREATE TABLE calendars (_id INTEGER PRIMARY KEY, calendar_displayName TEXT, account_name TEXT, calendar_access_level INTEGER)")
@@ -33,6 +34,9 @@ class FakeCalendarProvider:ContentProvider() {
     }
     override fun insert(uri:Uri,values:ContentValues?):Uri = ContentUris.withAppendedId(uri,database.insertOrThrow(uri.pathSegments.first(),null,requireNotNull(values)))
     override fun update(uri:Uri,values:ContentValues?,selection:String?,selectionArgs:Array<out String>?):Int {
+        if (uri.pathSegments.first()=="events") {
+            beforeEventUpdate?.let { hook -> beforeEventUpdate=null; hook() }
+        }
         val (sql,args)=where(uri,selection,selectionArgs)
         return database.update(uri.pathSegments.first(),requireNotNull(values),sql,args)
     }

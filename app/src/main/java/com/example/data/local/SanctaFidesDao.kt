@@ -94,7 +94,11 @@ interface SanctaFidesDao {
         val now = System.currentTimeMillis()
         saveNovenaProgress((previous ?: NovenaProgressEntity(id,0,"",now,now,false)).copy(
             currentDay = days.filter { it in 1..31 }.fold(0) { mask, d -> mask or (1 shl (d-1)) },
-            startDate = previous?.startDate?.takeIf { it > 0L } ?: if (!hadDays) now else 0L,
+            startDate = when {
+                days.isEmpty() -> 0L
+                !hadDays -> now
+                else -> previous?.startDate?.takeIf { it > 0L } ?: 0L
+            },
             lastUpdated = now, isCompleted = required.isNotEmpty() && required.all { it in days }
         ))
     }

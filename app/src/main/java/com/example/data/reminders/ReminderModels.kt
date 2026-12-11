@@ -60,9 +60,8 @@ data class ReminderPref(
 )
 
 /**
- * Active novena. [startEpochDay] is [java.time.LocalDate.toEpochDay] of day 1,
- * so the current day is derived from the calendar date — never stored — and
- * the novena can never drift out of sync with "today".
+ * Free-text novena calendar. [startEpochDay] is the local epoch day of day 1.
+ * Elapsed dates do not certify that the prayers were actually said.
  */
 data class NovenaState(
     val name: String,
@@ -72,8 +71,12 @@ data class NovenaState(
     fun dayNumber(todayEpochDay: Long): Int =
         ((todayEpochDay - startEpochDay + 1).toInt()).coerceIn(1, 9)
 
+    /** The period ends after day 9, not when day 9 begins. */
     fun isComplete(todayEpochDay: Long): Boolean =
-        todayEpochDay - startEpochDay >= 8
+        todayEpochDay - startEpochDay >= 9
+
+    fun isActive(todayEpochDay: Long): Boolean =
+        todayEpochDay >= startEpochDay && !isComplete(todayEpochDay)
 }
 
 /** The devotional moments the app can remind about, with sane defaults. */
