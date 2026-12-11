@@ -72,6 +72,13 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
             edits[i - 1] = am
             edits[i] = gl
         }
+        "novena-de-la-presentacion-de-la-virgen-maria" -> {
+            for (block in blocks.dropLast(1)) edits[block.paragraph] = am
+            val i = blocks.last().paragraph
+            edits[i - 2] = pn
+            edits[i - 1] = am
+            edits[i] = gl
+        }
         "novena-al-corazon-sagrado-de-jesus", "novena-a-la-beata-chiara-badano" -> for (block in blocks) {
             edits[block.paragraph] = commonSteps(block) ?: return text
         }
@@ -149,7 +156,9 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
         "novena-a-nuestra-senora-del-perpetuo-socorro", "novena-a-san-gerardo-mayela",
         "novena-a-san-maximiliano-kolbe", "novena-a-san-miguel-arcangel",
         "novena-a-santa-gianna-beretta-molla", "novena-a-santa-juana-de-arco",
-        "novena-por-el-respeto-a-la-vida" -> for (block in blocks) {
+        "novena-por-el-respeto-a-la-vida", "novena-a-nuestra-senora-del-buen-suceso",
+        "novena-a-santa-teresa-de-avila", "novena-al-espiritu-santo-pentecostes",
+        "novena-al-santo-rostro-de-jesus", "novena-de-alguinaldos" -> for (block in blocks) {
             edits[block.paragraph] = commonSteps(block) ?: return text
         }
         "novena-a-san-expedito", "novena-al-inmaculado-corazon-de-maria",

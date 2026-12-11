@@ -77,11 +77,92 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     }
     fun written(anchor: String, steps: List<String>, prayers: List<String>, expected: Int = 1) =
         writtenGroups(paragraphs.indices.filter { paragraphs[it] == anchor }, steps, prayers, expected)
+    // A short rubric must not add recitations if a later edition develops it
+    // immediately before or after the anchor. Match full-formula openings,
+    // not a bare label or unrelated prayer elsewhere in the same day.
+    fun abbreviated(groups: List<NovenaCountBlock>, start: (NovenaCountBlock) -> Int = { it.paragraph }): List<NovenaCountBlock> {
+        fun words(text: String) = text.lowercase().split(Regex("[^\\p{L}]+")).filter(String::isNotEmpty)
+        val prefixes = listOf(
+            words(commonPrayerText(CommonPrayer.OUR_FATHER, language)).take(6),
+            words(commonPrayerText(CommonPrayer.HAIL_MARY, language)).take(5),
+            words(commonPrayerText(CommonPrayer.GLORY_BE, language)).take(3))
+        fun formula(index: Int): Boolean {
+            val value = paragraphs.getOrNull(index)?.let(::words) ?: return false
+            return prefixes.any { value.size > it.size && value.take(it.size) == it }
+        }
+        return if (groups.any { formula(start(it) - 1) || formula(it.paragraph + 1) }) emptyList() else groups
+    }
     val threeHail = repeated(3, hail)
     val threeFather = repeated(3, father)
     val threeGlory = repeated(3, glory)
     val threeInvocation = repeated(3, invocation)
     return when (id) {
+        "novena-a-nuestra-senora-del-buen-suceso" -> {
+            val groups = exact(tr("Reza un Padre nuestro, un Dios te salve, María y un Gloria al Padre",
+                "Pray one Our Father, one Hail Mary, and one Glory Be",
+                "Reze um Pai-Nosso, uma Ave-Maria e um Glória ao Pai"), listOf(pn, am, gl), 3)
+            val angels = listOf(
+                tr("San Miguel, ruega por nosotros.", "Saint Michael, pray for us.", "São Miguel, rogai por nós."),
+                tr("San Gabriel, ruega por nosotros.", "Saint Gabriel, pray for us.", "São Gabriel, rogai por nós."),
+                tr("San Rafael, ruega por nosotros.", "Saint Raphael, pray for us.", "São Rafael, rogai por nós."))
+            if (groups.map { paragraphs.getOrNull(it.paragraph + 1) } == angels) abbreviated(groups) else emptyList()
+        }
+        "novena-a-santa-teresa-de-avila" -> if (language != AppLanguage.ES) {
+            val groups = exact(tr("", "Say one Our Father, Hail Mary and Glory be.",
+                "Reze um Pai-Nosso, uma Ave-Maria e um Glória ao Pai."), listOf(pn, am, gl))
+            val verse = tr("", "V. St. Teresa, pray for us:", "V. Santa Teresa, rogai por nós.")
+            if (groups.size == 1 && paragraphs.getOrNull(groups.single().paragraph + 1) == verse)
+                abbreviated(groups) else emptyList()
+        } else emptyList()
+        "novena-al-espiritu-santo-pentecostes" -> if (language == AppLanguage.EN) {
+            val lines = listOf("Our Father and Hail Mary ONCE.", "Glory be to the Father SEVEN TIMES.")
+            val hits = paragraphs.indices.filter { paragraphs[it].lines().map(String::trim) == lines }
+            if (hits.size == 1 && paragraphs.getOrNull(hits.single() + 1)?.startsWith(
+                    "O Lord Jesus Christ Who, before ascending into heaven did promise to send the Holy Spirit") == true)
+                abbreviated(listOf(NovenaCountBlock(hits.single(), listOf(pn, am) + repeated(7, glory)))) else emptyList()
+        } else emptyList()
+        "novena-al-santo-rostro-de-jesus" -> {
+            val lines = listOf(tr("Padre nuestro.", "Our Father", "Pai-Nosso."),
+                tr("Dios te salve, María. (3 veces)", "Hail Mary x3", "Ave-Maria. (3 vezes)"),
+                tr("Gloria al Padre.", "Glory Be", "Glória ao Pai."))
+            val hits = paragraphs.indices.filter { paragraphs[it].lines().map(String::trim) == lines }
+            val invocation = tr("Oh Rostro ensangrentado, oh Rostro divino, sea para Ti toda adoración.",
+                "O Bleeding Face, O Face Divine, be every adoration Thine.",
+                "Ó Face ensanguentada, ó Face divina, a Vós toda adoração.")
+            if (hits.size == 1 && paragraphs.getOrNull(hits.single() + 1)?.lines()?.map(String::trim) == List(3) { invocation })
+                abbreviated(listOf(NovenaCountBlock(hits.single(), listOf(pn) + threeHail + gl))) else emptyList()
+        }
+        "novena-de-alguinaldos" -> if (language != AppLanguage.ES) {
+            val a = exact(tr("", "(Say the Glory Be three times.)", "(Rezar três vezes o Glória ao Pai.)"), threeGlory)
+            val b = exact(tr("", "(Say the Hail Mary nine times.)", "(Rezar nove vezes a Ave-Maria.)"), repeated(9, hail))
+            val c = exact(tr("", "(Say the Our Father, Hail Mary and Glory Be.)",
+                "(Rezar um Pai-Nosso, uma Ave-Maria e um Glória ao Pai.)"), listOf(pn, am, gl))
+            val groups = a + b + c
+            val following = listOf(tr("", "Meditation for the day", "Consideração do dia"),
+                tr("", "Prayer to Saint Joseph", "Oração a São José"), tr("", "Songs of Joy", "Alegrias"))
+            if (groups.size == 3 && groups.zipWithNext().all { (x, y) -> x.paragraph < y.paragraph } &&
+                groups.map { paragraphs.getOrNull(it.paragraph + 1) } == following) abbreviated(groups) else emptyList()
+        } else emptyList()
+        "novena-de-la-presentacion-de-la-virgen-maria" -> {
+            val groups = exact(tr("Reza ahora un Avemaría.", "Pray one Hail Mary now.", "Reze agora uma Ave-Maria."), listOf(am), 3)
+            val sequence = listOf(tr("Padre nuestro.", "Our Father", "Pai-Nosso."),
+                tr("Dios te salve, María.", "Hail Mary", "Ave-Maria."),
+                tr("Gloria al Padre.", "Glory Be", "Glória ao Pai."))
+            val hits = paragraphs.windowed(3).mapIndexedNotNull { i, p -> if (p == sequence) i + 2 else null }
+            val intention = tr("(menciona tu petición aquí…)", "(mention request here…)", "(mencione o pedido aqui…)")
+            val opening = tr("¡Oh gran Virgen y Madre querida!", "O great Virgin and dear Mother!", "Ó grande Virgem e querida Mãe!")
+            val finalInvocation = tr("¡Santísima Madre, ruega por nosotros!", "Blessed Mother, pray for us!", "Santíssima Mãe, rogai por nós!")
+            if (groups.size == 3 && hits.size == 1 &&
+                groups.zipWithNext().all { (a, b) -> b.paragraph == a.paragraph + 2 } &&
+                groups.all { paragraphs.getOrNull(it.paragraph - 1)?.startsWith(opening) == true } &&
+                paragraphs.getOrNull(groups.last().paragraph + 1) == intention &&
+                hits.single() == groups.last().paragraph + 4 &&
+                paragraphs.getOrNull(hits.single() + 1) == finalInvocation) {
+                abbreviated(groups + NovenaCountBlock(hits.single(), listOf(pn, am, gl))) {
+                    if (it.paragraph == hits.single()) it.paragraph - 2 else it.paragraph
+                }
+            } else emptyList()
+        }
         "novena-a-cristo-rey", "novena-a-la-beata-chiara-badano" -> {
             val sequence = listOf(tr("Padre nuestro.", "Our Father", "Pai-Nosso."),
                 tr("Dios te salve, María.", "Hail Mary", "Ave-Maria."),

@@ -2620,10 +2620,11 @@ internal fun NovenaDayView(
     val prayerText = dayData.prayer.get(currentLanguage)
     val editorialNote = dayData.editorialNote.get(currentLanguage).trim()
     val editorialSource = dayData.editorialSourceUrl?.takeIf { editorialNote.isNotEmpty() && it.startsWith("https://") }
-    val editorialLabel = currentLanguage.pick("Nota editorial y pastoral", "Editorial and pastoral note", "Nota editorial e pastoral")
-    val sharedPrayer = if (editorialNote.isEmpty()) prayerText else listOfNotNull(
-        prayerText, "$editorialLabel\n\n$editorialNote", editorialSource
-    ).joinToString("\n\n")
+    val noteBeforePrayer = dayData.editorialNoteBeforePrayer && editorialNote.isNotEmpty()
+    val editorialLabel = if (noteBeforePrayer)
+        currentLanguage.pick("Antes de rezar · nota editorial y pastoral", "Before praying · editorial and pastoral note", "Antes de rezar · nota editorial e pastoral")
+        else currentLanguage.pick("Nota editorial y pastoral", "Editorial and pastoral note", "Nota editorial e pastoral")
+    val sharedPrayer = novenaSharedPrayerText(prayerText, editorialLabel, editorialNote, editorialSource, noteBeforePrayer)
     // The source stores each day's prayer in both fields: the meditation is
     // shown only when it says something the prayer does not.
     val meditation = dayData.meditation.get(currentLanguage).takeUnless { it.trim() == prayerText.trim() }.orEmpty()
@@ -2639,6 +2640,12 @@ internal fun NovenaDayView(
     val paragraphs = remember(prayerText) { prayerText.split(Regex("\\n\\s*\\n")).map { it.trim() }.filter { it.isNotEmpty() } }
     val narrationText = remember(novena.id, currentLanguage, prayerText) {
         withoutCatechismUrls(novenaNarrationText(novena.id, currentLanguage, prayerText))
+    }
+    var showContextBeforeAudio by remember(novena.id, activeDay, currentLanguage, prayerText, editorialNote) { mutableStateOf(false) }
+    val listenAction: () -> Unit = {
+        if (speaking) onStop()
+        else if (noteBeforePrayer) showContextBeforeAudio = true
+        else onListen(narrationText, listenTitle)
     }
     val countBlocks = remember(novena.id, currentLanguage, prayerText) {
         novenaCountBlocks(novena.id, currentLanguage, paragraphs)
@@ -2677,6 +2684,42 @@ internal fun NovenaDayView(
     val measure = appReadingMeasure(currentLanguage)
     val sheetWidth = measure + design.spacing.cardPadding * 2
 
+    fun LazyListScope.dayEditorialNoteItem() {
+        if (editorialNote.isNotEmpty()) item(key = "day_editorial_note") {
+            Spacer(Modifier.height(design.spacing.cardGap))
+            Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+                AppCard(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth().testTag("novena_day_editorial_note")) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(editorialLabel, style = styles.headline, color = p.textPrimary,
+                            modifier = Modifier.semantics { heading() })
+                        SelectionContainer {
+                            Text(editorialNote, style = styles.callout, color = p.textPrimary)
+                        }
+                        if (editorialSource != null && editorialSource != completeEdition?.url) {
+                            val uriHandler = LocalUriHandler.current
+                            var browserFailed by remember(editorialSource) { mutableStateOf(false) }
+                            AppSecondaryCapsule(
+                                label = currentLanguage.pick("Consultar la fuente", "View the source", "Consultar a fonte"),
+                                onClick = { browserFailed = runCatching { uriHandler.openUri(editorialSource) }.isFailure },
+                                modifier = Modifier.semantics {
+                                    stateDescription = currentLanguage.pick("Se abre en el navegador", "Opens in browser", "Abre no navegador")
+                                },
+                                icon = Icons.AutoMirrored.Outlined.OpenInNew,
+                                fillWidth = true,
+                                tag = "novena_day_editorial_source"
+                            )
+                            if (browserFailed) Text(
+                                currentLanguage.pick("No se pudo abrir el navegador.", "Could not open the browser.", "Não foi possível abrir o navegador."),
+                                style = styles.footnote, color = p.textSecondary,
+                                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
         Modifier
@@ -2703,7 +2746,7 @@ internal fun NovenaDayView(
                     icon = if (speaking) Icons.Filled.Stop else Icons.Outlined.Headphones,
                     contentDescription = if (speaking) currentLanguage.pick("Detener", "Stop", "Parar")
                     else currentLanguage.pick("Escuchar", "Listen", "Ouvir"),
-                    onClick = { if (speaking) onStop() else onListen(narrationText, listenTitle) },
+                    onClick = listenAction,
                     onImage = true,
                     tag = "novena_listen_button"
                 )
@@ -2774,6 +2817,7 @@ internal fun NovenaDayView(
                 Spacer(Modifier.height(14.dp))
             }
         }
+        if (noteBeforePrayer) dayEditorialNoteItem()
         if (theme != null) {
             item(key = "theme") {
                 Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
@@ -2826,39 +2870,7 @@ internal fun NovenaDayView(
                 paragraphCounter(i)
             }
         }
-        if (editorialNote.isNotEmpty()) item(key = "day_editorial_note") {
-            Spacer(Modifier.height(design.spacing.cardGap))
-            Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
-                AppCard(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth().testTag("novena_day_editorial_note")) {
-                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(editorialLabel, style = styles.headline, color = p.textPrimary,
-                            modifier = Modifier.semantics { heading() })
-                        SelectionContainer {
-                            Text(editorialNote, style = styles.callout, color = p.textPrimary)
-                        }
-                        if (editorialSource != null && editorialSource != completeEdition?.url) {
-                            val uriHandler = LocalUriHandler.current
-                            var browserFailed by remember(editorialSource) { mutableStateOf(false) }
-                            AppSecondaryCapsule(
-                                label = currentLanguage.pick("Consultar la fuente", "View the source", "Consultar a fonte"),
-                                onClick = { browserFailed = runCatching { uriHandler.openUri(editorialSource) }.isFailure },
-                                modifier = Modifier.semantics {
-                                    stateDescription = currentLanguage.pick("Se abre en el navegador", "Opens in browser", "Abre no navegador")
-                                },
-                                icon = Icons.AutoMirrored.Outlined.OpenInNew,
-                                fillWidth = true,
-                                tag = "novena_day_editorial_source"
-                            )
-                            if (browserFailed) Text(
-                                currentLanguage.pick("No se pudo abrir el navegador.", "Could not open the browser.", "Não foi possível abrir o navegador."),
-                                style = styles.footnote, color = p.textSecondary,
-                                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite }
-                            )
-                        }
-                    }
-                }
-            }
-        }
+        if (!noteBeforePrayer) dayEditorialNoteItem()
         item(key = "complete") {
             Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
             Column(
@@ -2933,7 +2945,7 @@ internal fun NovenaDayView(
         onText = { showReading = true },
         textTag = "novena_text_settings",
         modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp),
-        onListen = { if (speaking) onStop() else onListen(narrationText, listenTitle) },
+        onListen = listenAction,
         listening = speaking,
         listenLabel = currentLanguage.pick("Escuchar", "Listen", "Ouvir"),
         pauseLabel = currentLanguage.pick("Detener", "Stop", "Parar"),
@@ -2949,7 +2961,32 @@ internal fun NovenaDayView(
     )
     }
 
+    if (showContextBeforeAudio && noteBeforePrayer) {
+        AppSheet(onDismiss = { showContextBeforeAudio = false }, title = editorialLabel,
+            tag = "novena_context_before_audio", footer = {
+                AppSecondaryCapsule(
+                    label = currentLanguage.pick("Escuchar texto", "Listen to text", "Ouvir texto"),
+                    onClick = {
+                        showContextBeforeAudio = false
+                        onListen(narrationText, listenTitle)
+                    },
+                    modifier = Modifier.padding(horizontal = design.spacing.gutter),
+                    fillWidth = true, tag = "novena_context_listen"
+                )
+            }) {
+            Text(editorialNote, style = styles.callout, color = p.textPrimary,
+                modifier = Modifier.padding(horizontal = design.spacing.gutter))
+        }
+    }
     if (showReading) PrayerReadingSheet(currentLanguage) { showReading = false }
+}
+
+/** Sharing preserves the historical body, with any required context before it. */
+internal fun novenaSharedPrayerText(prayer: String, label: String, note: String, source: String?, beforePrayer: Boolean): String {
+    if (note.isBlank()) return prayer
+    val editorial = "$label\n\n$note"
+    val parts = if (beforePrayer) listOfNotNull(editorial, source, prayer) else listOfNotNull(prayer, editorial, source)
+    return parts.joinToString("\n\n")
 }
 
 /** Every day of the novena as a numbered circle; scrolls for 30–275-day novenas. */

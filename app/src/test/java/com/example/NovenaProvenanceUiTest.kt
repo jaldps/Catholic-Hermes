@@ -112,6 +112,46 @@ class NovenaProvenanceUiTest {
         compose.runOnIdle { org.junit.Assert.assertEquals("Oración histórica.", narrated) }
     }
 
+    @Test fun requiredContextIsShownBeforePrayerAndAudioCanBeCancelled() {
+        val base = novena(PromiseKind.NONE, "", "")
+        val fixture = base.copy(days = listOf(base.days.first().copy(
+            prayer = lt("Oración histórica."), meditation = lt("Oración histórica."),
+            editorialNote = lt("Contexto pastoral necesario."),
+            editorialSourceUrl = "https://www.vatican.va/",
+            editorialNoteBeforePrayer = true
+        )))
+        var narrated = ""
+        compose.setContent {
+            SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "LIGHT", reduceMotion = true, fontScale = 1.3f) {
+                Box(Modifier.fillMaxSize()) {
+                    NovenaDayView(fixture, AppLanguage.ES, 1, {}, emptySet(), null,
+                        { text, _ -> narrated = text }, {}, {})
+                }
+            }
+        }
+        val reader = compose.onNodeWithTag("novena_day_reader")
+        reader.performScrollToNode(hasTestTag("novena_day_editorial_note"))
+        compose.onNodeWithText("Antes de rezar · nota editorial y pastoral").assertExists()
+        compose.onAllNodesWithTag("novena_day_editorial_note").assertCountEquals(1)
+        val noteScroll = reader.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+        reader.performScrollToNode(hasText("Oración histórica."))
+        val prayer = compose.onNodeWithText("Oración histórica.").fetchSemanticsNode().positionInRoot.y
+        // The note precedes the body in the lazy list; the fixture fits both
+        // short blocks on the same screen at this test size.
+        val noteNodes = compose.onAllNodesWithText("Contexto pastoral necesario.").fetchSemanticsNodes()
+        if (noteNodes.isNotEmpty()) org.junit.Assert.assertTrue(noteNodes.single().positionInRoot.y < prayer)
+        else org.junit.Assert.assertTrue(reader.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value() > noteScroll)
+        compose.onNodeWithTag("novena_listen_button").performClick()
+        compose.onNodeWithTag("novena_context_before_audio").assertExists()
+        compose.runOnIdle { org.junit.Assert.assertEquals("", narrated) }
+        compose.onNodeWithTag("sheet_close").performClick()
+        compose.onNodeWithTag("novena_context_before_audio").assertDoesNotExist()
+        compose.runOnIdle { org.junit.Assert.assertEquals("", narrated) }
+        compose.onNodeWithTag("novena_listen_button").performClick()
+        compose.onNodeWithTag("novena_context_listen").performClick()
+        compose.runOnIdle { org.junit.Assert.assertEquals("Oración histórica.", narrated) }
+    }
+
     @Test fun suspendedEditionHasHistoryButNoPrayerActions() {
         val n = novena(PromiseKind.NONE, "", "").copy(tags = listOf("editorial_suspended"))
         render("LUMEN", n)

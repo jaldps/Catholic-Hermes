@@ -718,9 +718,11 @@ fun AppSheet(
                         val closeButton = nodes[2].measure(loose.copy(maxWidth = 44.dp.roundToPx(), maxHeight = 44.dp.roundToPx()))
                         val handle = nodes[0].measure(loose.copy(minWidth = w, maxHeight = if (compact) 0 else constraints.maxHeight))
                         val trailing = if (inHeader) foot.width else closeButton.width
-                        val heading = nodes[1].measure(loose.copy(maxWidth = if (compact) (w - trailing - 40.dp.roundToPx()).coerceAtLeast(0) else w,
+                        val portraitHeaderInset = closeButton.width + 12.dp.roundToPx()
+                        val heading = nodes[1].measure(loose.copy(maxWidth = if (compact) (w - trailing - 40.dp.roundToPx()).coerceAtLeast(0) else (w - 2 * portraitHeaderInset).coerceAtLeast(0),
                             maxHeight = if (compact) header else if (title == null) 0 else constraints.maxHeight))
-                        val headingHeight = if (compact) header else handle.height + heading.height
+                        val portraitHeaderHeight = maxOf(heading.height, closeButton.height)
+                        val headingHeight = if (compact) header else handle.height + portraitHeaderHeight
                         val footerHeight = if (footer != null && !inHeader) if (compact) header else foot.height else 0
                         val body = nodes[3].measure(loose.copy(minWidth = w, maxHeight = (constraints.maxHeight - headingHeight - footerHeight).coerceAtLeast(0)))
                         val h = if (compact) constraints.maxHeight else constraints.constrainHeight(headingHeight + body.height + footerHeight)
@@ -728,7 +730,11 @@ fun AppSheet(
                             if (compact) {
                                 heading.placeRelative(20.dp.roundToPx(), header - 12.dp.roundToPx() - heading.height)
                                 if (!inHeader) closeButton.placeRelative(w - closeButton.width - 12.dp.roundToPx(), (header - closeButton.height) / 2)
-                            } else { handle.placeRelative(0, 0); if (title != null) heading.placeRelative(0, handle.height) }
+                            } else {
+                                handle.placeRelative(0, 0)
+                                if (title != null) heading.placeRelative((w - heading.width) / 2, handle.height + (portraitHeaderHeight - heading.height) / 2)
+                                closeButton.placeRelative((w - portraitHeaderInset).coerceAtLeast(0), handle.height + (portraitHeaderHeight - closeButton.height) / 2)
+                            }
                             body.placeRelative(0, headingHeight)
                             if (footer != null) foot.placeRelative(if (inHeader) w - foot.width else 0, if (inHeader) (header - foot.height) / 2 else h - footerHeight)
                         }

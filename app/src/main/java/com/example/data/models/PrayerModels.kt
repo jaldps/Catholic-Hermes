@@ -51,7 +51,9 @@ data class NovenaDay(
     val intentionGuidance: LocalizedText,
     // Historical text stays in prayer; editorial context is never narrated as prayer.
     val editorialNote: LocalizedText = LocalizedText("", "", ""),
-    val editorialSourceUrl: String? = null
+    val editorialSourceUrl: String? = null,
+    // Opt in when understanding the historical wording requires context before reading.
+    val editorialNoteBeforePrayer: Boolean = false
 )
 
 data class Novena(
