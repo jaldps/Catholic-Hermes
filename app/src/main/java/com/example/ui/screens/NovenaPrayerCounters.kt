@@ -47,6 +47,13 @@ internal fun novenaCounterSaver(identity: String, blocks: List<NovenaCountBlock>
     restore = { restoreNovenaCounts(it, identity, blocks) }
 )
 
+// Exact embedded Spanish rubrics in the 1956 Aguinaldos witness.
+internal val aguinaldosSpanishRubrics = listOf(
+    "(Se reza tres veces el Gloria Patri).",
+    "(Nueve veces el Avemaría).",
+    "(Padrenuestro, Avemaría y Gloria)."
+)
+
 private val father = LocalizedText("Padre nuestro", "Our Father", "Pai-Nosso")
 private val hail = LocalizedText("Avemaría", "Hail Mary", "Ave-Maria")
 private val glory = LocalizedText("Gloria", "Glory Be", "Glória")
@@ -202,7 +209,24 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             if (hits.size == 1 && paragraphs.getOrNull(hits.single() + 1)?.lines()?.map(String::trim) == List(3) { invocation })
                 abbreviated(listOf(NovenaCountBlock(hits.single(), listOf(pn) + threeHail + gl))) else emptyList()
         }
-        "novena-de-alguinaldos" -> if (language != AppLanguage.ES) {
+        "novena-de-alguinaldos" -> if (language == AppLanguage.ES) {
+            val groups = aguinaldosSpanishRubrics.zip(listOf(threeGlory, repeated(9, hail), listOf(pn, am, gl)))
+                .map { (rubric, steps) ->
+                    val hits = paragraphs.indices.filter { paragraphs[it].endsWith("\n$rubric") }
+                    if (hits.size != 1 || paragraphs.sumOf { Regex(Regex.escape(rubric)).findAll(it).count() } != 1)
+                        return emptyList()
+                    NovenaCountBlock(hits.single(), steps)
+                }
+            val before = listOf("Oración para todos los días", "Oración a la Santísima Virgen", "Oración a san José")
+            val after = listOf("Consideración del día", "Oración a san José", "Gozos")
+            if (groups.first().paragraph == 1 &&
+                groups.zipWithNext().all { (a, b) -> a.paragraph < b.paragraph } &&
+                groups.map { paragraphs.getOrNull(it.paragraph - 1) } == before &&
+                groups.map { paragraphs.getOrNull(it.paragraph + 1) } == after &&
+                groups.zip(aguinaldosSpanishRubrics).all { (block, rubric) ->
+                    paragraphs[block.paragraph].removeSuffix("\n$rubric").isNotBlank()
+                }) abbreviated(groups) else emptyList()
+        } else {
             val a = exact(tr("", "(Say the Glory Be three times.)", "(Rezar três vezes o Glória ao Pai.)"), threeGlory)
             val b = exact(tr("", "(Say the Hail Mary nine times.)", "(Rezar nove vezes a Ave-Maria.)"), repeated(9, hail))
             val c = exact(tr("", "(Say the Our Father, Hail Mary and Glory Be.)",
@@ -212,7 +236,7 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
                 tr("", "Prayer to Saint Joseph", "Oração a São José"), tr("", "Songs of Joy", "Alegrias"))
             if (groups.size == 3 && groups.zipWithNext().all { (x, y) -> x.paragraph < y.paragraph } &&
                 groups.map { paragraphs.getOrNull(it.paragraph + 1) } == following) abbreviated(groups) else emptyList()
-        } else emptyList()
+        }
         "novena-de-la-presentacion-de-la-virgen-maria" -> {
             val groups = exact(tr("Reza ahora un Avemaría.", "Pray one Hail Mary now.", "Reze agora uma Ave-Maria."), listOf(am), 3)
             val sequence = listOf(tr("Padre nuestro.", "Our Father", "Pai-Nosso."),

@@ -21,7 +21,7 @@ class NovenaPhase5Lot05Test {
             Triple("novena-a-santa-teresa-de-avila", enPt, listOf("FHG")),
             Triple("novena-al-espiritu-santo-pentecostes", setOf(AppLanguage.EN), listOf("FHGGGGGGG")),
             Triple("novena-al-santo-rostro-de-jesus", all, listOf("FHHHG")),
-            Triple("novena-de-alguinaldos", enPt, listOf("GGG", "HHHHHHHHH", "FHG")),
+            Triple("novena-de-alguinaldos", all, listOf("GGG", "HHHHHHHHH", "FHG")),
             Triple("novena-de-la-presentacion-de-la-virgen-maria", all, listOf("H", "H", "H", "FHG"))
         )
         for ((id, languages, expectedGroups) in specs) {
@@ -47,6 +47,8 @@ class NovenaPhase5Lot05Test {
                     assertTrue(context, block.writtenParagraphs.isEmpty())
                     if (id == "novena-de-la-presentacion-de-la-virgen-maria" && index == blocks.lastIndex) {
                         words.forEachIndexed { offset, text -> edits[block.paragraph - 2 + offset] = text }
+                    } else if (id == "novena-de-alguinaldos" && language == AppLanguage.ES) {
+                        edits[block.paragraph] = p[block.paragraph].substringBeforeLast('\n') + "\n\n" + words.joinToString("\n\n")
                     } else edits[block.paragraph] = words.joinToString("\n\n")
                     val duplicated = p.toMutableList().apply { add(block.paragraph + 1, words.first()) }.joinToString("\n\n")
                     assertEquals(context, duplicated, novenaNarrationText(id, language, duplicated))

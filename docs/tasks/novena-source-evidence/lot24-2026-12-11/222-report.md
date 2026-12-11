@@ -1,0 +1,64 @@
+# 222 Aguinaldos — cotejo lingüístico completo ES/EN/PT
+
+11-XII-2026. HEAD de inicio `fcdac0f95f056eebfe154c91c8a5c96a0175d496`. Solo lectura del repo; candidato separado en este directorio. No Gradle. El objeto de comparación es la forma de 1956 ya identificada, no una novena navideña genérica ni la edición de 1843.
+
+## Procedencia y alcance
+
+El base activo coincide byte a byte con el blob de `11c9307c` (`222-remates-base.json`). El commit `3b05d579` de 6-XII-2026 introduce la restauración de los nueve días, las traducciones EN/PT y la provenance correspondiente, y su blob está en `222-fix1-base.json` (SHA-256 `171ffb1ab5433d63d2c3546ad3fa47e9dc4b42d574cfbf37a157eece38f7f14e`). Entre esos dos blobs el texto ES queda intacto; en EN/PT los nueve cuerpos solo difieren por el encabezado Gozos→Songs of Joy/Alegrias. El informe `docs/tasks/FIX-A-CONTENT-REPORT.md:5–10` declara expresamente traducciones propias desde transcripciones de 1956; `docs/tasks/NOVENA-TRANSLATIONS-HERMES.md:9` atribuye la tarea a Codex en `ext/fix-a-content`; `docs/tasks/FIX-REMATES-CODEX-REPORT.md:11,44` documenta encabezados localizados. `provenance/p4.json`, entrada `novena-de-alguinaldos`, identifica revisión Madre María Ignacia (Bertilda Samper Acosta), Hojas de Cultura Popular Colombiana n.º72, Bogotá, diciembre de 1956, traducciones propias y las fuentes. Es evidencia documental de procedencia del trabajo local, no identificación de traductor humano individual, certificado de licencia, ni aprobación de exactitud teológica.
+
+Referencia: auditoría anterior `../digital-close-worker9/comparison.csv`, 54 segmentos ES exactos con [transcripción AngelGuard de la edición 1956](https://angelguard.app/es/oraciones/novena-de-aguinaldos) y sus correcciones declaradas; cada hash se recomputó y coincide con el base actual. [Ficha de biblioteca](https://www.bibliotecadigitaldebogota.gov.co/resources/2092684/), [Cervantes](https://www.cervantesvirtual.com/obra/novena-de-aguinaldo-868626/); no se obtuvo el facsímil íntegro. No se descargó otra vez la transcripción ni se copiaron textos externos. La comparación EN/PT es semántica, manual contra el ES atestiguado; los hashes prueban estructura y preservación, no equivalencia semántica automática.
+
+## Consideraciones: lectura íntegra y diagnóstico
+
+Se leyó cada una de las 27 consideraciones. Los nueve propios son distintos en cada lengua, las cinco secciones comunes idénticas dentro de cada lengua. Los 18 propios traducidos contienen todas las unidades argumentales del español; no hay una consideración omitida o sustituida. Diferencias de división de frases, pronombres y registro no son faltantes. Las siguientes observaciones describen los loci, no pretenden corregir la teología histórica por traducción.
+
+| Día / fecha | Unidades presentes en ES, EN, PT | Diferencias / decisión |
+|---|---|---|
+| D1 / 16-XII | Verbo eterno, morada increada, genealogía sin antepasados; nueva morada por misericordia, pecado de Adán, obediencia, infancia, crecimiento, sufrimiento y redención | EN/PT reordenan la negación de que faltase felicidad a la morada eterna, pero retienen ambos miembros; EN innocent ignorance vs ES ignorancia inconsciente es interpretación del contraste con ignorancia sistemática, PT conserva inconsciente. No insertar ni alterar. |
+| D2 / 17-XII | Nazaret, oración nocturna, Gabriel, consentimiento libre/fiat, júbilo de ángeles, silencio de María, Verbo hecho carne y alabanza de generaciones | PT pasa algunas negaciones a afirmativas equivalentes; EN/PT reformulan «no era ya sólo el Verbo» como identidad del Niño, Verbo eterno; no pérdida de divinidad. Human likeness/aparência humana refleja expresión ES, no negación de humanidad real. |
+| D3 / 18-XII | Alma y cuerpo, gracia y ciencia beatífica, conocimiento infuso, infirmidades, memoria/entendimiento/voluntad, cuerpo pequeño, sufrimiento, sangre y Penitencia | EN infirmities vs ES enfermedades es opción razonable, PT literal; EN new source of holiness vs elemento de santidad es paráfrasis. «Adorarlos» refleja ES, no añadido de traducción. Contexto de adoración a la persona del Verbo, no alma/cuerpo aislados, y conocimiento humano de Cristo requieren crítica pastoral, no truncar propio. |
+| D4 / 19-XII | Sumisión en seno materno, debilidad y humildad, oración por el estado aceptado, sacrificio y renuncia a vanagloria | EN/PT desarrollan sintaxis; no pérdida. Lenguaje de anonadamiento/consumirse es espiritual, no desprecio de dignidad, autolesión ni sumisión a abusos; preservar testigo, precisar contexto si el coordinador lo estima. |
+| D5 / 20-XII | Vida de María, expectativa del rostro, infancia/juventud/madurez, besos y contemplación, modelo cristiano, presencia de Cristo, gracia y comunión eucarística | ES «durante su sueño o despierto» alude a Jesús; EN asleep or awake podía predicarse de María, PT dormindo ou acordado también ambiguo. Candidato explicita sujeto en ambas traducciones (aclaración mínima de sentido; no adición devocional). |
+| D6 / 21-XII | Nazaret, profecía Belén, censo de Augusto, linaje de David, penoso viaje, Providencia, dependencia y fidelidad | EN/PT conservan incluso la corrección fidelidad de transcripción. No omisión. La formulación sobre obediencia ciega a Dios no autoriza obediencia humana acrítica. |
+| D7 / 22-XII | Viaje, humildad del Creador ante censo, pregunta retórica, anhelo del mundo y de José/María/Padre/Espíritu, preparación interior | EN «Is it strange» omite negación de «¿No es extraño?», cambia orientación retórica; candidato añade not. PT correcta. «Adorablemente impaciente» es antropomorfismo del testigo. |
+| D8 / 23-XII | Hospedaje rechazado, paz, aflicción de José, humillaciones, examen de conciencia, atardecer del 24 y estrellas | EN/PT retienen imagen de puerta, pero omiten el sustantivo ruido; candidato lo restituye en ambas. La fecha interna 24-XII en D8 viene del propio histórico; no corregir por calendario. |
+| D9 / 24-XII | Gruta, asno/buey, frío, pesebre eucarístico, oración de María, medianoche, nacimiento, José, ángeles, pastores, estrella y Magos, devoción permanente y virtudes | EN/PT omiten agente explícito «por los hombres» al comienzo, candidato lo recupera. Cronología de cuatro mil años y narración meditativa de medianoche/animales son rasgos del testigo, no datos históricos certificados. |
+
+## Comunes, gozos y conclusión
+
+Los cinco bloques comunes se cotejan completos una vez por lengua y se verifica por hash su repetición exacta D1–9 (no se deduce omisión por repetición). Oración inicial: amor del Padre, don del Hijo, encarnación y pesebre, gratitud, ofrenda de virtudes, méritos/lágrimas, disposición de corazones, cuna interior, Amén. EN/PT preservan todas las cláusulas; diferencias de puntuación y léxico salud/remedio→salvation/healing o salvação/remédio legítimas. María: elección, virtudes/humildad, preparación de almas, recogimiento y ternura, ver/amar/adorar al Hijo eternamente; ambas completas, nueve AM. José: esposo/padre putativo, gratitud/dones, deseo de ver y recibir sacramentalmente, visión celeste, Amén y ciclo PN-AM-Gloria; ambas completas. Cierre Niño Jesús: destinatario Margarita, cita tradicional de infancia, confianza y miseria, vida santa y eternidad, petición de gracia, entrega y esperanza de respuesta, Amén; completas, sin signación ni contrición añadidas. La gracia con puntos suspensivos permanece en tres lenguas; no se convierte sin decisión en marcador interactivo. La nota pastoral de provenance ya subordina promesa devocional a voluntad/sabiduría de Dios; no garantiza resultados ni transfiere indulgencia de novena pública a privada.
+
+| Gozo (orden) | Correspondencia EN/PT |
+|---|---|
+| Inicio dulce Jesús | dos versos, estribillo completo |
+| 1 Sabiduría | ocho versos; EN «The prudence that makes / The truly wise!» pierde objeto de makes; candidato «People truly wise!» restituye sentido; PT conserva |
+| 2 Adonaí | Moisés, mandatos, rescate y brazo fuerte, completo |
+| 3 raíz de Jesé | Jesé/Jesse/Jessé, nardo, lirio y flor, completo |
+| 4 llave de David | puerta, desterrado y cárcel del pecado, completo |
+| 5 luz de Oriente | sol, tinieblas, sonrisa, completo |
+| 6 espejo sin mancha | Santo de los santos, imagen, culpas y amparo, completo |
+| 7 Rey/Emmanuel | Israel, pastor, oveja arisca y cordero manso, completo |
+| 8 cielos y rocío | Dios humanado, estrella y flor, completo |
+| 9 María y José | brazos y sagrario de amor, completo; traducción libre del giro arcaico «Do su Niño vean» |
+| 10 débil/doliente | auxilio, consuelo, luz, amigo/hermano, completo |
+| 11 ojos y manos | mirada, besos, postración, brazos, llanto, completo; PT une dos versos en una línea y desdobla otros para mantener estructura |
+| 12 ven Salvador | dos versos finales y estribillo, completos |
+
+Cada cuerpo: dos versos iniciales, once estrofas de ocho líneas, una de dos, **13 estribillos** (inicial + doce), total 27 cuerpos con 351 estribillos. El verso de Sabiduría EN es único cambio en los gozos del candidato, nueve ocurrencias. La separación ES integra estribillo con estrofa, EN/PT lo separan por párrafo; no falta estribillo ni se añade uno. No se exige rima equivalente en traducciones prosaicas.
+
+## Rúbricas y apoyo funcional
+
+Todas las 27 jornadas/lenguas contienen una vez cada instrucción, en mismo lugar: 3 Glorias después de común, 9 AM después de Virgen, 1 PN + 1 AM + 1 Gloria después de José (15 rezos: 1 PN, 10 AM, 4 Glorias). ES tiene las tres líneas al final del párrafo precedente, no separadas por doble salto; EN/PT son párrafos autónomos. `ritual.csv` registra los índices para cada día. En EN/PT los índices 0-based son 2/9/12, 2/10/13 o 2/11/14 según número de párrafos de la consideración. `NovenaPrayerCounters.kt:205–215` reconoce expresamente EN/PT, exige las tres rúbricas y orden y encabezados siguientes; `NovenaNarration.kt:162–164` desarrolla esos bloques con fórmulas comunes; `NovenaPhase5Lot05Test.kt:24,27–63,67–82` prueba los tres grupos GGG/9H/FHG, sin duplicación ni ancla alterada y audio expandido, y exige ES excluido. Ningún cambio del candidato altera las rúbricas, anclas ni cantidad de párrafos. No se ejecutaron pruebas.
+
+**Brecha concreta ES:** no se cuentan ni desarrollan las tres rúbricas en audio, por exclusión explícita, pese a que están acreditadas. El texto ES permanece completo para recitación manual. Solución futura mínima sugerida: mantener cuerpo ES exacto (54 hashes atestiguados); reconocer tres sufijos exactos de párrafo `(Se reza tres veces el Gloria Patri).`, `(Nueve veces el Avemaría).`, `(Padrenuestro, Avemaría y Gloria).`, junto con los encabezados siguientes, e implementar expansión de sufijo que conserve oración precedente, o separar las tres rúbricas por párrafo mediante modificación exclusivamente tipográfica revisada. No sustituir todo el párrafo ES por fórmula, pues se perdería oración común/María/José en audio. Exigir tests de orden, duplicación, texto íntegro de audio y compartición, y actualizar expectativa ES de Lot05. No incluí cambios de código ni del cuerpo ES en este candidato: una decisión funcional distinta y su prueba deben coordinarse aparte.
+
+## Candidato y validación
+
+`222.json` en este staging: ocho reglas de corrección (nueve ocurrencias de gozo EN y siete cambios puntuales de consideración EN/PT; 16 operaciones). Ninguna oración, estrofa, rúbrica, consideración o texto externo moderno agregado. `changes.csv` identifica cada locus y hashes de fragmento; `sections.csv` 162 filas por día/lengua/sección, con hashes base/candidato, y 54 hashes del testigo español anterior; `ritual.csv` 27 filas. `Audit-222.ps1` comprueba el hash base, anclas exactas y reversión, las seis secciones en orden, 9 propias únicas/lengua, comunes repetidos, 12 estrofas/13 estribillos, rúbricas y párrafos, preservación de todos los campos no prayer, ES literal y roundtrip JSON. La primera prueba detectó mi transcripción incorrecta de la rúbrica ES de tres Glorias; corregí el literal del verificador, no el activo, y repetí PASS.
+
+| Archivo | SHA-256 |
+|---|---|
+| Base activo | `ff2aac98c61ee0e3f18b35fed7d192388f39d07276c2e3468ae85021c3952a84` |
+| Candidato | `4dca72986f2d90085476cb0b92eb5c04f0534fe01096f63b48da9d7d5d45e46e` |
+
+Se conservan las 27 meditaciones vacías, deliberadas porque la consideración está dentro de prayer. No imponer paridad literal de campos que tienen función distinta en esta edición. Todas las jornadas completas y metadata intacta. Si se aplica el candidato, actualizar manifiesto de hashes y prueba específica de preservación de ES/segmentos, no una afirmación genérica de aprobación. Reproducción desde este directorio: `& ([scriptblock]::Create((Get-Content './Audit-222.ps1' -Raw -Encoding UTF8)))`. Revisión semántica completa manual; no prueba formal de traducción ni aprobación pastoral, ni cotejo directo con facsímil. Ninguna modificación del repo, Gradle o aplicación del candidato.

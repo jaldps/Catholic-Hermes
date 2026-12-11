@@ -1,0 +1,10 @@
+{
+    "base_sha256":  "ff2aac98c61ee0e3f18b35fed7d192388f39d07276c2e3468ae85021c3952a84",
+    "candidate_sha256":  "4dca72986f2d90085476cb0b92eb5c04f0534fe01096f63b48da9d7d5d45e46e",
+    "sections":  162,
+    "ritual_rows":  27,
+    "edits":  16,
+    "es_source_exact":  54,
+    "meditations_preserved_empty":  27,
+    "status":  "staging-only"
+}

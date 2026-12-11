@@ -159,8 +159,19 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
         "novena-a-santa-gianna-beretta-molla", "novena-a-santa-juana-de-arco",
         "novena-por-el-respeto-a-la-vida", "novena-a-nuestra-senora-del-buen-suceso",
         "novena-a-santa-teresa-de-avila", "novena-al-espiritu-santo-pentecostes",
-        "novena-al-santo-rostro-de-jesus", "novena-de-alguinaldos" -> for (block in blocks) {
+        "novena-al-santo-rostro-de-jesus" -> for (block in blocks) {
             edits[block.paragraph] = commonSteps(block) ?: return text
+        }
+        "novena-de-alguinaldos" -> for ((index, block) in blocks.withIndex()) {
+            val words = commonSteps(block) ?: return text
+            if (language == AppLanguage.ES) {
+                val suffix = "\n" + (aguinaldosSpanishRubrics.getOrNull(index) ?: return text)
+                val paragraph = paragraphs[block.paragraph]
+                if (!paragraph.endsWith(suffix)) return text
+                val body = paragraph.removeSuffix(suffix)
+                if (body.isBlank()) return text
+                edits[block.paragraph] = body + "\n\n" + words
+            } else edits[block.paragraph] = words
         }
         "novena-a-san-expedito", "novena-al-inmaculado-corazon-de-maria",
         "novena-al-nino-jesus-de-praga", "novena-del-santo-manto-de-san-jose" -> for (block in blocks) {
