@@ -1759,62 +1759,64 @@
     ]
   },
   {
-    "id": "novena-a-nuestra-senora-de-la-buena-salud",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción tradicional de Vailankanni (Tamil Nadu, India); tradiciones de los siglos XVI–XVII; texto de la novena de autor desconocido.",
-      "en": "Traditional devotion of Velankanni (Tamil Nadu, India); traditions of the sixteenth-seventeenth centuries; novena text of unknown author.",
-      "pt": "Devoção tradicional de Velankanni (Tâmil Nadu, Índia); tradições dos séculos XVI–XVII; texto da novena de autor desconhecido."
-    },
-    "history": {
-      "es": "Según la tradición, en el siglo XVI la Virgen con el Niño se apareció en Vailankanni a un pastorcillo que llevaba leche, y después a un muchacho cojo que vendía suero de leche, a quien curó. En el siglo XVII, comerciantes portugueses salvados de una tempestad levantaron allí una capilla en acción de gracias. Hoy es una basílica visitada por millones de peregrinos de distintas religiones, y su fiesta se celebra el 8 de septiembre, natividad de María, con novena previa desde el 29 de agosto. La devoción es antigua y aprobada; no consta una declaración formal sobre las apariciones.",
-      "en": "According to tradition, in the sixteenth century Our Lady with the Child appeared at Velankanni to a shepherd boy carrying milk, and afterwards to a lame boy selling buttermilk, whom she healed. In the seventeenth century, Portuguese merchants saved from a storm built a chapel there in thanksgiving. Today it is a basilica visited by millions of pilgrims of different religions, and its feast is kept on 8 September, the Nativity of Mary, with a novena beginning on 29 August. The devotion is ancient and approved; no formal declaration on the apparitions is on record.",
-      "pt": "Segundo a tradição, no século XVI a Virgem com o Menino apareceu em Velankanni a um pastorzinho que levava leite e depois a um rapaz coxo que vendia soro de leite, a quem curou. No século XVII, comerciantes portugueses salvos de uma tempestade ergueram ali uma capela em ação de graças. Hoje é uma basílica visitada por milhões de peregrinos de diversas religiões, e sua festa é celebrada em 8 de setembro, natividade de Maria, com novena a partir de 29 de agosto. A devoção é antiga e aprovada; não consta declaração formal sobre as aparições."
-    },
-    "approval": {
-      "es": "Santuario elevado a basílica menor por Juan XXIII en 1962; no consta declaración formal sobre las apariciones.",
-      "en": "Shrine raised to a minor basilica by John XXIII in 1962; no formal declaration on the apparitions is on record.",
-      "pt": "Santuário elevado a basílica menor por João XXIII em 1962; não consta declaração formal sobre as aparições."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Se puede rezar por la salud con confianza, sin garantizar curaciones, y sin dejar la atención médica (CEC 1500–1501).",
-      "en": "One may pray for health with confidence, without guaranteeing cures and without abandoning medical care (CCC 1500–1501).",
-      "pt": "Pode-se rezar pela saúde com confiança, sem garantir curas e sem abandonar o cuidado médico (CIC 1500–1501)."
-    },
-    "sources": [
-      "Basílica de Nuestra Señora de la Buena Salud, Vailankanni",
-      "Conferencia Episcopal de la India (CBCI)",
-      "CEC 1500–1501",
-      "https://saintmichaelusa.org/goodhealth/"
-    ]
+      "id":  "novena-a-nuestra-senora-de-la-buena-salud",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción tradicional de Vailankanni (Tamil Nadu, India); tradiciones de los siglos XVI–XVII; texto de la novena de autor desconocido. La oración común tiene un antecedente en The Daily Companion (1862, p. 77). Se recupera el pasaje omitido en inglés con una adaptación propia de ese impreso, corroborada por el folleto de Saint Michael Center de 2025 (p. 2). No se incorporan las nueve Avemarías de la variante histórica.",
+                     "en":  "Traditional devotion of Velankanni (Tamil Nadu, India); traditions of the sixteenth-seventeenth centuries; novena text of unknown author. The common prayer has a historical witness in The Daily Companion (1862, p. 77). The missing English petition is restored in our own modernized rendering of that edition, corroborated by the Saint Michael Center leaflet (2025, p. 2). The nine Hail Marys of the historical variant are not imported.",
+                     "pt":  "Devoção tradicional de Velankanni (Tâmil Nadu, Índia); tradições dos séculos XVI–XVII; texto da novena de autor desconhecido. A oração comum tem um testemunho histórico em The Daily Companion (1862, p. 77). O trecho omitido em inglês foi restituído com uma adaptação própria dessa edição, corroborada pelo folheto do Saint Michael Center de 2025 (p. 2). Não se acrescentam as nove Ave-Marias da variante histórica."
+                 },
+      "history":  {
+                      "es":  "Según la tradición, en el siglo XVI la Virgen con el Niño se apareció en Vailankanni a un pastorcillo que llevaba leche, y después a un muchacho cojo que vendía suero de leche, a quien curó. En el siglo XVII, comerciantes portugueses salvados de una tempestad levantaron allí una capilla en acción de gracias. Hoy es una basílica visitada por millones de peregrinos de distintas religiones, y su fiesta se celebra el 8 de septiembre, natividad de María, con novena previa desde el 29 de agosto. La devoción es antigua y aprobada; no consta una declaración formal sobre las apariciones.",
+                      "en":  "According to tradition, in the sixteenth century Our Lady with the Child appeared at Velankanni to a shepherd boy carrying milk, and afterwards to a lame boy selling buttermilk, whom she healed. In the seventeenth century, Portuguese merchants saved from a storm built a chapel there in thanksgiving. Today it is a basilica visited by millions of pilgrims of different religions, and its feast is kept on 8 September, the Nativity of Mary, with a novena beginning on 29 August. The devotion is ancient and approved; no formal declaration on the apparitions is on record.",
+                      "pt":  "Segundo a tradição, no século XVI a Virgem com o Menino apareceu em Velankanni a um pastorzinho que levava leite e depois a um rapaz coxo que vendia soro de leite, a quem curou. No século XVII, comerciantes portugueses salvos de uma tempestade ergueram ali uma capela em ação de graças. Hoje é uma basílica visitada por milhões de peregrinos de diversas religiões, e sua festa é celebrada em 8 de setembro, natividade de Maria, com novena a partir de 29 de agosto. A devoção é antiga e aprovada; não consta declaração formal sobre as aparições."
+                  },
+      "approval":  {
+                       "es":  "Santuario elevado a basílica menor por Juan XXIII en 1962; no consta declaración formal sobre las apariciones.",
+                       "en":  "Shrine raised to a minor basilica by John XXIII in 1962; no formal declaration on the apparitions is on record.",
+                       "pt":  "Santuário elevado a basílica menor por João XXIII em 1962; não consta declaração formal sobre as aparições."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Se puede rezar por la salud con confianza, sin garantizar curaciones, y sin dejar la atención médica (CEC 1500–1501).",
+                           "en":  "One may pray for health with confidence, without guaranteeing cures and without abandoning medical care (CCC 1500–1501).",
+                           "pt":  "Pode-se rezar pela saúde com confiança, sem garantir curas e sem abandonar o cuidado médico (CIC 1500–1501)."
+                       },
+      "sources":  [
+                      "Basílica de Nuestra Señora de la Buena Salud, Vailankanni",
+                      "Conferencia Episcopal de la India (CBCI)",
+                      "CEC 1500–1501",
+                      "https://saintmichaelusa.org/goodhealth/",
+                      "https://upload.wikimedia.org/wikipedia/commons/c/c8/The_Daily_Companion_of_the_sisters_of_mercy_of_St._Joseph%27s_convent%2C_Brighton_%28IA_TheDailyCompanion%29.pdf#page=82",
+                      "https://saintmichaelusa.org/wp-content/uploads/2025/02/NOVENAS-FOR-THE-SICK-4p-A4-WEB-SMC-R1R-20250205.pdf#page=2"
+                  ]
   },
   {
     "id": "novena-a-nuestra-senora-de-la-esperanza",

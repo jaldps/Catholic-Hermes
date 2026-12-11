@@ -588,6 +588,19 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
                 abbreviated(listOf(NovenaCountBlock(start + 2, listOf(pn, am, gl)))) { start }
             else emptyList()
         }
+        "novena-a-nuestra-senora-de-la-buena-salud" -> {
+            // Lot 39: the local form has one cycle after the written invocation.
+            // Do not import the nine Hail Marys of the historical variant.
+            val digest = tr(
+                "f2b2e5703e585c7fa38db413021abc110eeea4e6988c993b8b17e41c490d558a",
+                "c5e7d506ade249e48151107852fd6d6a4e0c248cf0483904fd8162d216ec3833",
+                "9d61dbf8e4ba1cff1f9da881f4f7a31b4a7988623d1a50e367d9ad7060a36b35")
+            val actual = MessageDigest.getInstance("SHA-256")
+                .digest(paragraphs.joinToString("\n\n").toByteArray(Charsets.UTF_8))
+                .joinToString("") { "%02x".format(it.toInt() and 255) }
+            if (actual == digest) listOf(NovenaCountBlock(20, listOf(pn, am, gl)))
+            else emptyList()
+        }
         "novena-a-nuestra-senora-de-lourdes" -> when (language) {
             AppLanguage.ES -> exact("Tres Avemarías y un Gloria. Pedir la gracia que se desea obtener con esta novena.", repeated(3, hail) + gl)
             AppLanguage.PT -> exact("Três Ave-Marias e um Glória. Pedir a graça que se deseja obter com esta novena.", repeated(3, hail) + gl)

@@ -73,7 +73,8 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
         "novena-a-los-santos-cosme-y-damian", "novena-a-los-santos-felipe-y-santiago",
         "novena-a-los-santos-inocentes", "novena-a-maria-auxiliadora",
         "novena-a-nuestra-senora-de-champion", "novena-a-nuestra-senora-de-czestochowa",
-        "novena-a-san-esteban", "novena-a-san-vicente-ferrer" -> for (block in blocks) {
+        "novena-a-san-esteban", "novena-a-san-vicente-ferrer",
+        "novena-a-nuestra-senora-de-la-buena-salud" -> for (block in blocks) {
             val i = block.paragraph
             edits[i - 2] = pn
             edits[i - 1] = am
