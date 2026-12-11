@@ -4,6 +4,8 @@ import com.example.data.models.AppLanguage
 import com.example.data.repository.NovenaCatalog
 import com.example.ui.screens.novenaCountBlocks
 import com.example.ui.screens.novenaCompleteEdition
+import com.example.ui.screens.novenaCounterIdentity
+import com.example.ui.screens.restoreNovenaCounts
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -57,21 +59,21 @@ class NovenaPrayerCountersTest {
             "novena-a-la-inmaculada-concepcion" to listOf(none, none, three),
             "novena-a-la-medalla-milagrosa" to List(3) { twoTriples },
             "novena-a-la-virgen-de-los-dolores" to listOf(three, none, none),
-            "novena-a-nuestra-senora-de-la-esperanza" to listOf(three, none, three),
+            "novena-a-nuestra-senora-de-la-esperanza" to List(3) { three },
             "novena-a-nuestra-senora-de-la-paz" to List(3) { twoTriples },
-            "novena-a-nuestra-senora-del-perpetuo-socorro" to listOf(none, none, three),
+            "novena-a-nuestra-senora-del-perpetuo-socorro" to listOf(three, three, listOf(1, 3)),
             "novena-a-san-expedito" to listOf(none, three, three),
             "novena-a-san-felipe-neri" to List(3) { three },
-            "novena-a-san-gerardo-mayela" to listOf(three, none, three),
-            "novena-a-san-juan-de-dios" to listOf(three, none, three),
-            "novena-a-san-luis-maria-de-montfort" to listOf(three, none, three),
-            "novena-a-san-maximiliano-kolbe" to listOf(three, none, three),
+            "novena-a-san-gerardo-mayela" to List(3) { three },
+            "novena-a-san-juan-de-dios" to List(3) { three },
+            "novena-a-san-luis-maria-de-montfort" to List(3) { three },
+            "novena-a-san-maximiliano-kolbe" to List(3) { three },
             "novena-a-san-miguel-arcangel" to listOf(listOf(5), none, none),
             "novena-a-san-peregrino" to List(3) { three },
             "novena-a-san-roque" to List(3) { three },
-            "novena-a-santa-bernardita" to listOf(three, none, three),
+            "novena-a-santa-bernardita" to List(3) { three },
             "novena-a-santa-gianna-beretta-molla" to List(3) { three },
-            "novena-a-santa-juana-de-arco" to listOf(three, none, three),
+            "novena-a-santa-juana-de-arco" to List(3) { three },
             "novena-al-inmaculado-corazon-de-maria" to listOf(listOf(5), none, three),
             "novena-al-nino-jesus-de-praga" to listOf(none, none, listOf(4)),
             "novena-de-abandono" to List(3) { listOf(10) },
@@ -84,6 +86,40 @@ class NovenaPrayerCountersTest {
                 verify(id, language, counts[i])
             }
         }
+    }
+
+    @Test fun writtenPrayersHaveAControlAtEachExactParagraph() {
+        val editions = listOf("novena-a-san-sebastian" to listOf(AppLanguage.PT),
+            "novena-al-corazon-sagrado-de-jesus" to listOf(AppLanguage.PT),
+            "novena-a-san-peregrino" to AppLanguage.entries,
+            "novena-a-sao-benedito" to AppLanguage.entries)
+        for ((id, languages) in editions) for (language in languages) for (day in catalog.preload(id).days) {
+            val paragraphs = day.prayer.get(language).split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
+            val block = novenaCountBlocks(id, language, paragraphs).single()
+            assertEquals((block.paragraph + 1..block.paragraph + block.steps.size).toList(), block.writtenParagraphs)
+            val truncated = paragraphs.toMutableList().apply { this[block.paragraph + 1] = this[block.paragraph + 1].substringBefore('\n') }
+            assertTrue(novenaCountBlocks(id, language, truncated).isEmpty())
+            val extra = paragraphs.toMutableList().apply { add(block.writtenParagraphs.last() + 1, this[block.writtenParagraphs.last()]) }
+            assertTrue(novenaCountBlocks(id, language, extra).isEmpty())
+        }
+    }
+
+    @Test fun restoredCountsRequireMatchingEditionDayLanguageAndBounds() {
+        val id = "novena-a-nuestra-senora-de-lourdes"
+        val language = AppLanguage.PT
+        val text = catalog.preload(id).days.first().prayer.pt
+        val paragraphs = text.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
+        val blocks = novenaCountBlocks(id, language, paragraphs)
+        val identity = novenaCounterIdentity(id, language, 1, text, blocks)
+        val saved = listOf(identity, "3")
+        assertArrayEquals(intArrayOf(3), restoreNovenaCounts(saved, identity, blocks))
+        assertNull(restoreNovenaCounts(listOf(identity, "5"), identity, blocks))
+        assertNull(restoreNovenaCounts(listOf(identity, "-1"), identity, blocks))
+        assertNull(restoreNovenaCounts(listOf(identity), identity, blocks))
+        assertNull(restoreNovenaCounts(saved, novenaCounterIdentity(id, language, 2, text, blocks), blocks))
+        assertNull(restoreNovenaCounts(saved, novenaCounterIdentity(id, AppLanguage.EN, 1, text, blocks), blocks))
+        assertNull(restoreNovenaCounts(saved, novenaCounterIdentity(id, language, 1, text + "!", blocks), blocks))
+        assertNull(restoreNovenaCounts(saved, novenaCounterIdentity(id, language, 1, text, emptyList()), blocks))
     }
 
     @Test fun additionalCountersKeepRitualOrderAndRejectBrokenSequences() {

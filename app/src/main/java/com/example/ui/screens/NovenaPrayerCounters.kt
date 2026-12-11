@@ -5,11 +5,15 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.saveable.Saver
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
 import com.example.data.models.LocalizedText
@@ -17,9 +21,31 @@ import com.example.ui.design.AppProgressBar
 import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
+import java.security.MessageDigest
 
 /** A manual aid for a reviewed rubric, not a replacement or expansion of the prayer text. */
-internal data class NovenaCountBlock(val paragraph: Int, val steps: List<String>)
+internal data class NovenaCountBlock(
+    val paragraph: Int,
+    val steps: List<String>,
+    val writtenParagraphs: List<Int> = emptyList()
+)
+
+/** Include the actual text and rubric structure, not just a process-local hashCode. */
+internal fun novenaCounterIdentity(id: String, language: AppLanguage, day: Int, text: String, blocks: List<NovenaCountBlock>): String =
+    MessageDigest.getInstance("SHA-256").digest(listOf(id, language.code, day.toString(), text, blocks.toString())
+        .joinToString("\u0000").toByteArray(Charsets.UTF_8)).joinToString("") { "%02x".format(it.toInt() and 255) }
+
+internal fun restoreNovenaCounts(saved: List<String>, identity: String, blocks: List<NovenaCountBlock>): IntArray? {
+    if (saved.firstOrNull() != identity || saved.size != blocks.size + 1) return null
+    return IntArray(blocks.size) { i ->
+        saved[i + 1].toIntOrNull()?.takeIf { it in 0..blocks[i].steps.size } ?: return null
+    }
+}
+
+internal fun novenaCounterSaver(identity: String, blocks: List<NovenaCountBlock>) = Saver<IntArray, ArrayList<String>>(
+    save = { counts -> arrayListOf(identity).apply { counts.forEach { add(it.toString()) } } },
+    restore = { restoreNovenaCounts(it, identity, blocks) }
+)
 
 private val father = LocalizedText("Padre nuestro", "Our Father", "Pai-Nosso")
 private val hail = LocalizedText("Avemaría", "Hail Mary", "Ave-Maria")
@@ -43,6 +69,12 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
         val hits = paragraphs.indices.filter { paragraphs[it] == anchor }
         return if (hits.size == expected) hits.map { NovenaCountBlock(it, steps) } else emptyList()
     }
+    fun written(anchor: String, steps: List<String>, prayers: List<String>): List<NovenaCountBlock> {
+        val i = paragraphs.indices.filter { paragraphs[it] == anchor }.singleOrNull() ?: return emptyList()
+        if (steps.size != prayers.size || paragraphs.drop(i + 1).take(prayers.size) != prayers) return emptyList()
+        if (paragraphs.getOrNull(i + prayers.size + 1) in prayers) return emptyList()
+        return listOf(NovenaCountBlock(i, steps, (i + 1..i + prayers.size).toList()))
+    }
     val threeHail = repeated(3, hail)
     val threeFather = repeated(3, father)
     val threeGlory = repeated(3, glory)
@@ -61,15 +93,22 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
         "novena-a-nuestra-senora-de-la-esperanza", "novena-a-san-gerardo-mayela" -> when (language) {
             AppLanguage.ES -> exact("Dios te salve, María. (3 veces)", threeHail)
             AppLanguage.PT -> exact("Ave-Maria (3 vezes)", threeHail)
-            AppLanguage.EN -> emptyList()
+            AppLanguage.EN -> exact("Hail Mary x3", threeHail)
         }
         "novena-a-nuestra-senora-de-la-paz" -> {
             val first = exact(tr("Padre nuestro (3 veces)", "Our Father (3 times)", "Pai-Nosso (3 vezes)"), threeFather)
             val second = exact(tr("Dios te salve, María (3 veces)", "Hail Mary (3 times)", "Ave-Maria (3 vezes)"), threeHail)
             if (first.size == 1 && second.size == 1 && first.single().paragraph < second.single().paragraph) first + second else emptyList()
         }
-        "novena-a-nuestra-senora-del-perpetuo-socorro" ->
-            if (language == AppLanguage.PT) exact("Ave Maria 3x", threeHail) else emptyList()
+        "novena-a-nuestra-senora-del-perpetuo-socorro" -> when (language) {
+            AppLanguage.ES -> exact("(Dios te salve, María, tres veces)", threeHail)
+            AppLanguage.EN -> exact("(Hail Mary three times)", threeHail)
+            AppLanguage.PT -> {
+                val a = exact("Pai Nosso 1x", listOf(pn))
+                val b = exact("Ave Maria 3x", threeHail)
+                if (a.size == 1 && b.size == 1 && a.single().paragraph < b.single().paragraph) a + b else emptyList()
+            }
+        }
         "novena-a-san-expedito" -> when (language) {
             AppLanguage.EN -> exact("(Now pray three Our Fathers in honor of the Most Holy Trinity.)", threeFather)
             AppLanguage.PT -> exact("(Agora reze três Pai-Nossos em honra da Santíssima Trindade.)", threeFather)
@@ -80,37 +119,37 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
         "novena-a-san-juan-de-dios" -> when (language) {
             AppLanguage.ES -> exact("San Juan de Dios, patrono de los enfermos y amado de Jesús y de María, ruégales por mí y alcánzame lo que pido. (3 veces)", threeInvocation)
             AppLanguage.PT -> exact("São João de Deus, padroeiro dos Doentes e amado de Jesus e de Maria, rogai a Eles por mim e alcançai-me o que peço. (3 vezes)", threeInvocation)
-            AppLanguage.EN -> emptyList()
+            AppLanguage.EN -> exact("Saint John of God, patron of the Sick and beloved of Jesus and Mary, pray to Them for me and obtain my request. (repeat this three times)", threeInvocation)
         }
         "novena-a-san-luis-maria-de-montfort" -> when (language) {
             AppLanguage.ES -> exact("San Luis María de Montfort, ruega por nosotros. (3 veces)", threeInvocation)
             AppLanguage.PT -> exact("São Luís de Montfort, rogai por nós. (3 vezes)", threeInvocation)
-            AppLanguage.EN -> emptyList()
+            AppLanguage.EN -> exact("St. Louis de Montfort… pray for us (x3)", threeInvocation)
         }
         "novena-a-san-maximiliano-kolbe" -> when (language) {
             AppLanguage.ES -> exact("Dios te salve, María. (3 veces)", threeHail)
             AppLanguage.PT -> exact("Ave-Maria (3 vezes).", threeHail)
-            AppLanguage.EN -> emptyList()
+            AppLanguage.EN -> exact("Hail Mary x3", threeHail)
         }
         "novena-a-san-miguel-arcangel" ->
             if (language == AppLanguage.ES) exact("Rezar un Padrenuestro, tres Avemarías y Gloria.", listOf(pn) + threeHail + gl) else emptyList()
-        "novena-a-san-peregrino" -> exact(
+        "novena-a-san-peregrino" -> written(
             tr("Ahora se rezarán tres Avemarías en memoria de las lágrimas que vertió esta soberana Reina, y después se dirá:",
                 "Now pray three Hail Marys in memory of the tears shed by this sovereign Queen, and then say:",
-                "Agora rezem-se três Ave-Marias em memória das lágrimas derramadas por esta soberana Rainha, e depois diga-se:"), threeHail)
+                "Agora rezem-se três Ave-Marias em memória das lágrimas derramadas por esta soberana Rainha, e depois diga-se:"), threeHail, List(3) { writtenHail.get(language) })
         "novena-a-san-roque" -> exact(
             tr("San Roque, ruega por nosotros. (3 veces)", "St. Rocco, pray for us – 3 times.", "São Roque, rogai por nós (3 vezes)."), threeInvocation)
         "novena-a-santa-bernardita" -> when (language) {
             AppLanguage.ES -> exact("Oh María, sin pecado concebida, ruega por nosotros que recurrimos a ti. (3 veces)", threeInvocation)
             AppLanguage.PT -> exact("Ó Maria concebida sem pecado, rogai por nós que recorremos a vós. (3 vezes)", threeInvocation)
-            AppLanguage.EN -> emptyList()
+            AppLanguage.EN -> exact("O Mary conceived without sin, pray for us who have recourse to Thee. (Repeat three times)", threeInvocation)
         }
         "novena-a-santa-gianna-beretta-molla" -> exact(
             tr("Dios te salve, María (3 veces)… Amén.", "3 Hail Marys… Amen.", "Ave-Maria (3 vezes)… Amém."), threeHail)
         "novena-a-santa-juana-de-arco" -> when (language) {
             AppLanguage.ES -> exact("Dios te salve, María. (3 veces)", threeHail)
             AppLanguage.PT -> exact("Ave-Maria. (3 vezes)", threeHail)
-            AppLanguage.EN -> emptyList()
+            AppLanguage.EN -> exact("Hail Mary x3", threeHail)
         }
         "novena-al-inmaculado-corazon-de-maria" -> when (language) {
             AppLanguage.ES -> exact("Para alcanzarlas, rezar cinco Avemarías al Inmaculado Corazón de María.", repeated(5, hail))
@@ -132,10 +171,10 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
         }
         "novena-por-el-respeto-a-la-vida" -> exact(
             tr("Dios te salve, María. (3 veces)", "3 Hail Marys", "Ave-Maria. (3 vezes)"), threeHail)
-        "novena-a-sao-benedito" -> exact(
+        "novena-a-sao-benedito" -> written(
             tr("Ofrecemos tres Padres Nuestros a la Santísima Trinidad para alcanzar por medio de San Benito la gracia especial que pedimos en esta Novena.",
                 "We offer three Our Fathers to the Most Holy Trinity to obtain, through Saint Benedict, the special grace we ask in this Novena.",
-                "Oferecemos três Pais-Nossos à Santíssima Trindade para alcançar, por meio de São Benedito, a graça especial que pedimos nesta Novena."), threeFather)
+                "Oferecemos três Pais-Nossos à Santíssima Trindade para alcançar, por meio de São Benedito, a graça especial que pedimos nesta Novena."), threeFather, List(3) { writtenFather.get(language) })
         "novena-a-san-andres-avelino" -> {
             val sequence = listOf(
                 tr("Padre nuestro.", "Our Father", "Pai-Nosso."),
@@ -154,15 +193,13 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             if (language == AppLanguage.PT) exact("Rezar três Ave-Marias.", repeated(3, hail)) else emptyList()
         "novena-a-san-sebastian" ->
             if (language == AppLanguage.PT) {
-                val hits = paragraphs.indices.filter { paragraphs[it].startsWith("Rezar-se-ão cinco Pais-Nossos e cinco Ave-Marias em reverência às cinco chagas") }
-                val i = hits.singleOrNull()
-                if (i != null && writtenPortuguesePairs(paragraphs, i, 5)) listOf(NovenaCountBlock(i, List(5) { listOf(pn, am) }.flatten())) else emptyList()
+                written("Rezar-se-ão cinco Pais-Nossos e cinco Ave-Marias em reverência às cinco chagas de nosso Salvador, para que, por elas, intercedendo o glorioso senhor São Sebastião, Sua Majestade nos livre das enfermidades da alma e do corpo.",
+                    List(5) { listOf(pn, am) }.flatten(), List(5) { listOf(writtenFather.get(language), writtenHail.get(language)) }.flatten())
             } else emptyList()
         "novena-al-corazon-sagrado-de-jesus" -> when (language) {
             AppLanguage.PT -> {
-                val hits = paragraphs.indices.filter { paragraphs[it].startsWith("Três Pais-Nossos e três Ave-Marias, em reverência às três insígnias") }
-                val i = hits.singleOrNull()
-                if (i != null && writtenPortuguesePairs(paragraphs, i, 3)) listOf(NovenaCountBlock(i, List(3) { listOf(pn, am) }.flatten())) else emptyList()
+                written("Três Pais-Nossos e três Ave-Marias, em reverência às três insígnias da Paixão com que se mostrou o divino Coração a santa Margarida de Alacoque.",
+                    List(3) { listOf(pn, am) }.flatten(), List(3) { listOf(writtenFather.get(language), writtenHail.get(language)) }.flatten())
             }
             AppLanguage.EN -> {
                 val hits = paragraphs.indices.filter { paragraphs[it].lines().map(String::trim) == listOf("Our Father", "Hail Mary", "Glory Be") }
@@ -173,7 +210,7 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
         "novena-a-san-judas-tadeo" -> if (language == AppLanguage.ES) {
             val a = exact("¡Oh Apóstol Bendito con confianza te invocamos! (decir 3 veces)", repeated(3, invocation))
             val b = exact("¡Oh San Judas, esperanza del desesperado, ayúdame en mi aflicción! (decir 3 veces)", repeated(3, invocation))
-            if (a.size == 1 && b.size == 1) (a + b).sortedBy { it.paragraph } else emptyList()
+            if (a.size == 1 && b.size == 1 && a.single().paragraph < b.single().paragraph) a + b else emptyList()
         } else emptyList()
         "novena-de-la-cuaresma-de-san-miguel" -> {
             val a = exact(tr("Sagrado Corazón de Jesús, ten piedad de nosotros. (3 veces)", "Sacred Heart of Jesus, have mercy on us. (x3)", "Sagrado Coração de Jesus, tende piedade de nós. (3 vezes)"), repeated(3, invocation))
@@ -184,11 +221,11 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
                 tr("San Rafael,", "St Raphael", "São Rafael,"),
                 tr("tu Ángel de la Guarda.", "Your Guardian Angel", "o seu Anjo da Guarda.")
             )
-            val i = paragraphs.indexOf(anchor)
+            val i = paragraphs.indices.filter { paragraphs[it] == anchor }.singleOrNull() ?: -1
             val b = if (i >= 0 && paragraphs.drop(i + 1).take(4) == angels) {
                 listOf(NovenaCountBlock(i + 4, angels.map { "$pn · ${it.trimEnd(',', '.')}" }))
             } else emptyList()
-            a + b
+            if (a.size == 1 && b.size == 1 && a.single().paragraph < b.single().paragraph) a + b else emptyList()
         }
         "novena-de-navidad-de-san-andres" -> exact(
             tr("(Ten en cuenta que, tradicionalmente, esta oración se repetía 15 veces al día durante el Adviento.)",
@@ -198,15 +235,18 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
         )
         "novena-del-rosario-de-54-dias" -> {
             val intro = tr("El Ave María (3 veces)", "The Hail Mary x3", "A Ave-Maria (3 vezes)")
-            val initial = paragraphs.indices.filter { paragraphs[it].lineSequence().first() == intro }
+            val initial = paragraphs.indices.filter { paragraphs[it].lines().map(String::trim) == listOf(intro) + writtenHail.get(language).lines() }
             val decade = listOf(
                 tr("Padre Nuestro", "Our Father", "Pai-Nosso"),
                 tr("Diez Ave Marías", "Ten Hail Marys", "Dez Ave-Marias"),
                 tr("Gloria", "Glory Be", "Glória ao Pai"),
                 tr("Oración de Fátima", "Fatima Prayer", "Oração de Fátima")
             )
-            val hits = paragraphs.indices.filter { paragraphs[it].lines().take(4).map(String::trim) == decade }
-            if (initial.size != 1 || hits.size != 5) emptyList()
+            val localFatima = tr("Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, especialmente a las más necesitadas de tu misericordia.",
+                "Oh my Jesus, forgive us our sins, save us from the fires of hell, and lead all souls to Heaven, especially those in most need of Thy mercy.",
+                "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno; levai as almas todas para o céu e socorrei principalmente as que mais precisarem.")
+            val hits = paragraphs.indices.filter { paragraphs[it].lines().map(String::trim) == decade + localFatima }
+            if (initial.size != 1 || hits.size != 5 || initial.single() >= hits.first()) emptyList()
             else listOf(NovenaCountBlock(initial.single(), repeated(3, hail))) +
                 hits.map { NovenaCountBlock(it, listOf(pn) + repeated(10, hail) + gl + fatima.get(language)) }
         }
@@ -214,15 +254,43 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     }
 }
 
-private fun writtenPortuguesePairs(paragraphs: List<String>, anchor: Int, count: Int): Boolean {
-    val written = paragraphs.drop(anchor + 1).take(count * 2)
-    return written.size == count * 2 && written.withIndex().all { (i, text) ->
-        text.startsWith(if (i % 2 == 0) "Pai nosso que estais nos céus," else "Ave Maria, cheia de graça,")
-    }
+// Exact full local formulas shared by the restored Peregrine, Sebastian,
+// Sacred Heart and Benedict the Moor editions. Keep their punctuation and lines.
+private val writtenHail = LocalizedText(
+    "Dios te salve, María, llena eres de gracia,\nel Señor es contigo.\nBendita tú eres entre todas las mujeres,\ny bendito es el fruto de tu vientre, Jesús.\nSanta María, Madre de Dios,\nruega por nosotros, pecadores,\nahora y en la hora de nuestra muerte.\nAmén.",
+    "Hail Mary, full of grace, the Lord is with thee.\nBlessed art thou among women, and blessed is the fruit of thy womb, Jesus.\nHoly Mary, Mother of God, pray for us sinners now, and at the hour of our death, Amen.",
+    "Ave Maria, cheia de graça, o Senhor é convosco,\nbendita sois vós entre as mulheres,\ne bendito é o fruto do vosso ventre, Jesus.\nSanta Maria, Mãe de Deus,\nrogai por nós, pecadores,\nagora e na hora da nossa morte.\nAmém."
+)
+private val writtenFather = LocalizedText(
+    "Padre nuestro, que estás en el cielo,\nsantificado sea tu nombre;\nvenga a nosotros tu reino;\nhágase tu voluntad en la tierra como en el cielo.\nDanos hoy nuestro pan de cada día;\nperdona nuestras ofensas,\ncomo también nosotros perdonamos a los que nos ofenden;\nno nos dejes caer en tentación,\ny líbranos del mal.\nAmén.",
+    "Our Father, Who art in Heaven,\nHallowed be Thy Name.\nThy Kingdom come,\nThy will be done, on earth as it is in Heaven.\nGive us this day our daily bread,\nand forgive us our trespasses,\nas we forgive those who trespass against us.\nAnd lead us not into temptation,\nbut deliver us from evil,\nAmen.",
+    "Pai nosso que estais nos céus,\nsantificado seja o vosso nome;\nvenha a nós o vosso reino;\nseja feita a vossa vontade\nassim na terra como no céu.\nO pão nosso de cada dia nos dai hoje;\nperdoai-nos as nossas ofensas\nassim como nós perdoamos a quem nos tem ofendido;\ne não nos deixeis cair em tentação,\nmas livrai-nos do mal.\nAmém."
+)
+
+/** One action alongside each already-written prayer; no extra recitation implied. */
+@Composable
+internal fun NovenaWrittenStepControl(block: NovenaCountBlock, ordinal: Int, step: Int, count: Int, language: AppLanguage, onChange: (Int) -> Unit) {
+    val completed = count.coerceIn(0, block.steps.size)
+    val tag = "novena_counter_${block.paragraph}_step_$step"
+    val name = block.steps[step]
+    val position = "${step + 1} / ${block.steps.size}"
+    fun tr(es: String, en: String, pt: String) = LocalizedText(es, en, pt).get(language)
+    val recorded = step < completed
+    val label = if (recorded) tr("Rezado: $name · $position", "Prayed: $name · $position", "Rezado: $name · $position")
+        else tr("Registrar: $name · $position", "Count: $name · $position", "Registrar: $name · $position")
+    AppSecondaryCapsule(
+        label = label, onClick = { if (recorded) onChange(completed - 1) else onChange(completed + 1) },
+        enabled = step == completed || step == completed - 1, fillWidth = true, tag = tag,
+        modifier = Modifier.semantics {
+            stateDescription = tr("Grupo $ordinal: $completed de ${block.steps.size}; ${if (recorded) "deshacer último" else "registrar"}",
+                "Group $ordinal: $completed of ${block.steps.size}; ${if (recorded) "undo last" else "count"}",
+                "Grupo $ordinal: $completed de ${block.steps.size}; ${if (recorded) "desfazer último" else "registrar"}")
+        }
+    )
 }
 
 @Composable
-internal fun NovenaCountControl(block: NovenaCountBlock, count: Int, language: AppLanguage, onChange: (Int) -> Unit) {
+internal fun NovenaCountControl(block: NovenaCountBlock, count: Int, language: AppLanguage, ordinal: Int = 1, onChange: (Int) -> Unit) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val total = block.steps.size
@@ -230,22 +298,27 @@ internal fun NovenaCountControl(block: NovenaCountBlock, count: Int, language: A
     val completed = count.coerceIn(0, total)
     fun tr(es: String, en: String, pt: String) = LocalizedText(es, en, pt).get(language)
     Column(Modifier.fillMaxWidth().testTag(tag), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(tr("Contador de oración", "Prayer counter", "Contador de oração"),
+        Text(tr("Contador de oración · $ordinal", "Prayer counter · $ordinal", "Contador de oração · $ordinal"),
             color = design.palette.textSecondary, style = styles.footnote)
-        Text("$completed / $total", Modifier.testTag("${tag}_value").semantics { liveRegion = LiveRegionMode.Polite },
+        Text("$completed / $total", Modifier.testTag("${tag}_value").semantics {
+            liveRegion = LiveRegionMode.Polite
+            stateDescription = tr("Grupo $ordinal: $completed de $total", "Group $ordinal: $completed of $total", "Grupo $ordinal: $completed de $total")
+        },
             color = design.palette.textPrimary, style = styles.headline)
-        AppProgressBar(completed.toFloat() / total)
+        AppProgressBar(completed.toFloat() / total, Modifier.semantics { progressBarRangeInfo = ProgressBarRangeInfo(completed.toFloat(), 0f..total.toFloat()) })
         val next = block.steps.getOrNull(completed)
         AppSecondaryCapsule(
             label = if (next == null) tr("Completado", "Completed", "Concluído")
-                else tr("Registrar: $next", "Count: $next", "Registrar: $next"),
+                else tr("Registrar: $next · ${completed + 1}", "Count: $next · ${completed + 1}", "Registrar: $next · ${completed + 1}"),
             onClick = { onChange((completed + 1).coerceAtMost(total)) },
-            enabled = next != null, fillWidth = true, tag = "${tag}_add"
+            enabled = next != null, fillWidth = true, tag = "${tag}_add",
+            modifier = Modifier.semantics { stateDescription = tr("Grupo $ordinal", "Group $ordinal", "Grupo $ordinal") }
         )
         if (completed > 0) AppSecondaryCapsule(
             label = tr("Deshacer última", "Undo last", "Desfazer última"),
             onClick = { onChange(completed - 1) },
-            fillWidth = true, tag = "${tag}_undo"
+            fillWidth = true, tag = "${tag}_undo",
+            modifier = Modifier.semantics { stateDescription = tr("Grupo $ordinal", "Group $ordinal", "Grupo $ordinal") }
         )
     }
 }

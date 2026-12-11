@@ -61,7 +61,7 @@ class NovenaCalungsodSourceUiTest {
             } finally { bitmap.recycle() }
         }
         reader.performScrollToNode(hasTestTag("novena_day_editorial_note"))
-        compose.onNodeWithTag("novena_day_editorial_source").assertExists()
+        compose.onNodeWithTag("novena_day_editorial_source").assertDoesNotExist()
         compose.onNodeWithTag("novena_listen_button").performClick()
         compose.runOnIdle { assertEquals(n.days[4].prayer.es, narrated) }
     }

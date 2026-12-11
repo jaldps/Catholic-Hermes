@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.StateRestorationTester
 import com.example.data.models.AppLanguage
 import com.example.data.repository.NovenaCatalog
 import com.example.ui.screens.NovenaDayView
@@ -43,7 +44,8 @@ class NovenaPrayerCounterUiTest {
                 .split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
             return "novena_counter_${novenaCountBlocks(n.id, language, paragraphs).single().paragraph}"
         }
-        compose.setContent {
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent {
             SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "LIGHT", reduceMotion = true, fontScale = 1.3f) {
                 Box(Modifier.fillMaxSize().background(LocalAppDesign.current.palette.canvas)) {
                     NovenaDayView(n, language, day.value, { day.value = it }, completed.value, null,
@@ -65,6 +67,9 @@ class NovenaPrayerCounterUiTest {
             reveal(counter + "_add")
             compose.onNodeWithTag(counter + "_add").performClick()
         }
+        compose.onNodeWithTag(counter + "_value").assertTextEquals("3 / 4")
+        restoration.emulateSavedInstanceStateRestore()
+        reveal(counter + "_add")
         compose.onNodeWithTag(counter + "_value").assertTextEquals("3 / 4")
         reveal(counter + "_undo")
         reader.performTouchInput { swipeUp(startY = height * 0.72f, endY = height * 0.36f) }

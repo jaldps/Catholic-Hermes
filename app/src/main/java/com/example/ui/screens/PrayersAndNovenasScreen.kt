@@ -2640,11 +2640,30 @@ internal fun NovenaDayView(
     val countBlocks = remember(novena.id, currentLanguage, prayerText) {
         novenaCountBlocks(novena.id, currentLanguage, paragraphs)
     }
-    val blockIndices = remember(countBlocks) { countBlocks.withIndex().associate { it.value.paragraph to it.index } }
+    val blockIndices = remember(countBlocks) { countBlocks.withIndex().filter { it.value.writtenParagraphs.isEmpty() }.associate { it.value.paragraph to it.index } }
+    val writtenIndices = remember(countBlocks) {
+        countBlocks.flatMapIndexed { index, block -> block.writtenParagraphs.mapIndexed { step, paragraph -> paragraph to (index to step) } }.toMap()
+    }
     // Repetitions are a voluntary aid, independent of persisted day completion.
     // Keep them across scrolling and configuration changes within the current day.
-    var repetitionCounts by rememberSaveable(novena.id, currentLanguage.code, activeDay, prayerText.hashCode()) {
+    val counterIdentity = remember(novena.id, currentLanguage, activeDay, prayerText, countBlocks) {
+        novenaCounterIdentity(novena.id, currentLanguage, activeDay, prayerText, countBlocks)
+    }
+    val counterSaver = remember(counterIdentity) { novenaCounterSaver(counterIdentity, countBlocks) }
+    var repetitionCounts by rememberSaveable(counterIdentity, stateSaver = counterSaver) {
         mutableStateOf(IntArray(countBlocks.size))
+    }
+    val paragraphCounter: @Composable (Int) -> Unit = { i ->
+        blockIndices[i]?.let { index ->
+            NovenaCountControl(countBlocks[index], repetitionCounts.getOrElse(index) { 0 }, currentLanguage, ordinal = index + 1) { count ->
+                repetitionCounts = repetitionCounts.copyOf(countBlocks.size).apply { this[index] = count }
+            }
+        }
+        writtenIndices[i]?.let { (index, step) ->
+            NovenaWrittenStepControl(countBlocks[index], index + 1, step, repetitionCounts.getOrElse(index) { 0 }, currentLanguage) { count ->
+                repetitionCounts = repetitionCounts.copyOf(countBlocks.size).apply { this[index] = count }
+            }
+        }
     }
     val completeEdition = remember(novena, currentLanguage, activeDay) {
         novenaCompleteEdition(novena, currentLanguage, activeDay)
@@ -2792,11 +2811,7 @@ internal fun NovenaDayView(
                     Column(verticalArrangement = Arrangement.spacedBy(design.spacing.cardGap)) {
                         paragraphs.forEachIndexed { i, text ->
                             PrayerReadingText(text, highlighted = false, measured = true, readingMeasure = measure)
-                            blockIndices[i]?.let { blockIndex ->
-                                NovenaCountControl(countBlocks[blockIndex], repetitionCounts.getOrElse(blockIndex) { 0 }, currentLanguage) { count ->
-                                    repetitionCounts = repetitionCounts.copyOf(countBlocks.size).apply { this[blockIndex] = count }
-                                }
-                            }
+                            paragraphCounter(i)
                         }
                     }
                 }
@@ -2805,11 +2820,7 @@ internal fun NovenaDayView(
         } else itemsIndexed(paragraphs, key = { i, _ -> "para_$i" }) { i, para ->
             Column(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PrayerReadingText(para, highlighted = false)
-                blockIndices[i]?.let { blockIndex ->
-                    NovenaCountControl(countBlocks[blockIndex], repetitionCounts.getOrElse(blockIndex) { 0 }, currentLanguage) { count ->
-                        repetitionCounts = repetitionCounts.copyOf(countBlocks.size).apply { this[blockIndex] = count }
-                    }
-                }
+                paragraphCounter(i)
             }
         }
         if (editorialNote.isNotEmpty()) item(key = "day_editorial_note") {
@@ -2822,7 +2833,7 @@ internal fun NovenaDayView(
                         SelectionContainer {
                             Text(editorialNote, style = styles.callout, color = p.textPrimary)
                         }
-                        if (editorialSource != null) {
+                        if (editorialSource != null && editorialSource != completeEdition?.url) {
                             val uriHandler = LocalUriHandler.current
                             var browserFailed by remember(editorialSource) { mutableStateOf(false) }
                             AppSecondaryCapsule(
