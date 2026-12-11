@@ -106,6 +106,38 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
         .map { commonPrayerText(it, language) }
     return when (id) {
+        "novena-a-santa-brigida-de-suecia" -> {
+            // The recovered fifteen-prayer form has one Our Father and Hail
+            // Mary before each proper prayer, not fifteen cycles at the end.
+            val positions = listOf(3, 11, 14, 18, 22, 26, 30, 34, 37, 41, 44, 47, 50, 54, 57)
+            val headings = when (language) {
+                AppLanguage.ES -> listOf("Primera", "Segunda", "Tercera", "Cuarta", "Quinta", "Sexta",
+                    "Séptima", "Octava", "Novena", "Décima", "Undécima", "Duodécima",
+                    "Decimotercera", "Decimocuarta", "Decimoquinta").map { "$it oración" }
+                AppLanguage.EN -> listOf("First", "Second", "Third", "Fourth", "Fifth", "Sixth",
+                    "Seventh", "Eighth", "Ninth", "Tenth", "Eleventh", "Twelfth",
+                    "Thirteenth", "Fourteenth", "Fifteenth").map { "$it Prayer" }
+                AppLanguage.PT -> listOf("Primeira", "Segunda", "Terceira", "Quarta", "Quinta", "Sexta",
+                    "Sétima", "Oitava", "Nona", "Décima", "Décima Primeira", "Décima Segunda",
+                    "Décima Terceira", "Décima Quarta", "Décima Quinta").map { "$it Oração" }
+            }
+            val rubric = tr("Padre nuestro. Dios te salve, María.", "Our Father - Hail Mary", "Pai-Nosso. Ave-Maria.")
+            if (paragraphs.size != 65 || paragraphs[32] != tr("(menciona tu petición aquí…)",
+                    "(mention request here…)", "(mencione o pedido aqui…)") ||
+                paragraphs[61] != tr("Conclusión", "Conclusion", "Conclusão") ||
+                positions.map { paragraphs[it - 1] } != headings ||
+                paragraphs.indices.filter { paragraphs[it] == rubric } != positions) emptyList()
+            else {
+                // Reject already written formulas even when joined to prose.
+                fun words(s: String) = s.lowercase().split(Regex("[^\\p{L}]+")).filter(String::isNotEmpty)
+                val prefixes = cycle.take(2).map { words(it).take(6) }
+                val embedded = paragraphs.indices.filterNot { it in positions }.any { i ->
+                    val tokens = words(paragraphs[i])
+                    prefixes.any { prefix -> tokens.windowed(prefix.size).any { it == prefix } }
+                }
+                if (embedded) emptyList() else abbreviated(exact(rubric, listOf(pn, am), positions.size))
+            }
+        }
         "novena-a-san-alberto-magno" -> if (language != AppLanguage.EN && paragraphs.size == 16 &&
             paragraphs[9] == tr("(menciona tu petición aquí…)", "", "(mencione o pedido aqui…)") &&
             paragraphs[13] == tr("¡San Alberto Magno, ruega por nosotros!", "", "Santo Alberto Magno, rogai por nós!") &&

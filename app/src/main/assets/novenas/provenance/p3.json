@@ -1157,67 +1157,69 @@
     ]
   },
   {
-    "id": "novena-a-santa-brigida-de-suecia",
-    "status": "pastoral_review",
-    "origin": {
-      "es": "Devoción a una santa canonizada (1391); texto de la novena de autor desconocido.",
-      "en": "Devotion to a canonized saint (1391); the novena text is of unknown authorship.",
-      "pt": "Devoção a uma santa canonizada (1391); texto da novena de autor desconhecido."
-    },
-    "history": {
-      "es": "Brígida (Birgitta) nació hacia 1303 en Suecia, en una familia noble. Casada con Ulf Gudmarsson, tuvo ocho hijos, entre ellos santa Catalina de Suecia. Viuda, se entregó a la oración y a la penitencia; escribió las «Revelaciones», fruto de experiencias místicas, y fundó en Vadstena la Orden del Santísimo Salvador (brigidinas), aprobada por Urbano V en 1370. Se trasladó a Roma, desde donde exhortó a los papas a regresar de Aviñón, y peregrinó a Tierra Santa. Murió en Roma el 23 de julio de 1373 y fue canonizada por Bonifacio IX en 1391. Juan Pablo II la declaró copatrona de Europa en 1999. Sus revelaciones son revelación privada, que no obliga a creer (CEC 67). Decisión 2026-12-09: se suspende la edición de las quince oraciones en el lector por atribución colectiva impropia, sin imputar esto a la santa ni a toda la tradición. El Monitum de 1954 se refiere a promesas no acreditadas, no es prohibición general de las oraciones. ID y progreso histórico preservados.",
-      "en": "Bridget (Birgitta) was born around 1303 in Sweden into a noble family. Married to Ulf Gudmarsson, she had eight children, among them Saint Catherine of Sweden. Widowed, she devoted herself to prayer and penance; she wrote the \"Revelations\", fruit of mystical experiences, and founded at Vadstena the Order of the Most Holy Savior (Bridgettines), approved by Urban V in 1370. She moved to Rome, from where she urged the popes to return from Avignon, and made a pilgrimage to the Holy Land. She died in Rome on 23 July 1373 and was canonized by Boniface IX in 1391. John Paul II declared her co-patroness of Europe in 1999. Her revelations are private revelation, which no one is obliged to believe (CCC 67). Decision 2026-12-09: the edition is suspended for improper collective attributions; this is not a judgment on the saint or the entire tradition. The 1954 Monitum concerns unverified promises. Historical ID and progress preserved.",
-      "pt": "Brígida (Birgitta) nasceu por volta de 1303 na Suécia, numa família nobre. Casada com Ulf Gudmarsson, teve oito filhos, entre eles santa Catarina da Suécia. Viúva, entregou-se à oração e à penitência; escreveu as «Revelações», fruto de experiências místicas, e fundou em Vadstena a Ordem do Santíssimo Salvador (brigitinas), aprovada por Urbano V em 1370. Mudou-se para Roma, de onde exortou os papas a voltarem de Avinhão, e peregrinou à Terra Santa. Morreu em Roma em 23 de julho de 1373 e foi canonizada por Bonifácio IX em 1391. João Paulo II a declarou copadroeira da Europa em 1999. Suas revelações são revelação privada, que não obriga a crer (CIC 67). Decisão 2026-12-09: edição suspensa por atribuições coletivas impróprias, sem juízo contra a santa ou toda a tradição. O Monitum de 1954 trata de promessas não comprovadas. ID e progresso preservados."
-    },
-    "approval": {
-      "es": "Canonizada en 1391 (Bonifacio IX); copatrona de Europa desde 1999 (Juan Pablo II). Memoria libre el 23 de julio en el Calendario Romano General; fiesta en Europa.",
-      "en": "Canonized in 1391 (Boniface IX); co-patroness of Europe since 1999 (John Paul II). Optional memorial on 23 July in the General Roman Calendar; feast in Europe.",
-      "pt": "Canonizada em 1391 (Bonifácio IX); copadroeira da Europa desde 1999 (João Paulo II). Memória facultativa em 23 de julho no Calendário Romano Geral; festa na Europa."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Edición suspendida por revisión pastoral de las atribuciones colectivas en las oraciones de la Pasión (Catecismo 597–598). No afecta a la veneración de la santa. Se conserva el progreso registrado.",
-      "en": "Edition suspended for pastoral review of collective attributions in the Passion prayers (Catechism 597–598). This does not affect veneration of the saint. Recorded progress is preserved.",
-      "pt": "Edição suspensa para revisão pastoral das atribuições coletivas nas orações da Paixão (Catecismo 597–598). Isso não afeta a veneração da santa. O progresso registrado é preservado."
-    },
-    "sources": [
-      "Juan Pablo II, Carta apostólica Spes aedificandi (1 de octubre de 1999)",
-      "Calendario Romano General, 23 de julio",
-      "Catecismo de la Iglesia Católica, 67",
-      "Vatican II, Nostra aetate 4; https://press.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_sp.html",
-      "AAS 46 (1954) p.64, Monitum 28-I-1954; https://www.vatican.va/archive/aas/documents/AAS-46-1954-ocr.pdf#page=64",
-      "Catecismo 597–598; https://www.vatican.va/archive/catechism_sp/p122a4p2_sp.html",
-      "Nostra aetate 4; https://www.vatican.va/content/vatican/it/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate.html",
-      "AAS 46 (1954) p.64; https://www.vatican.va/archive/aas/documents/AAS-46-1954-ocr.pdf#page=64",
-      "https://archive.org/details/fifteenosotherpr00caxtuoft"
-    ]
+      "id":  "novena-a-santa-brigida-de-suecia",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Quince oraciones de la Pasión, de atribución tradicional a santa Brígida. Se recupera la forma trilingüe importada anterior a la suspensión (blob 5c432cb8); edición exacta, traductores y permisos sin identificar. El testigo de Caxton documenta la tradición, no la literalidad de estas traducciones.",
+                     "en":  "Fifteen Passion prayers traditionally attributed to Saint Bridget. The previously imported trilingual form is restored (blob 5c432cb8); exact edition, translators and permissions are unidentified. The Caxton witness documents the tradition, not the precise wording of these translations.",
+                     "pt":  "Quinze orações da Paixão tradicionalmente atribuídas a santa Brígida. Recupera-se a forma trilíngue importada anterior à suspensão (blob 5c432cb8); edição exata, tradutores e permissões não identificados. O testemunho de Caxton documenta a tradição, não a literalidade destas traduções."
+                 },
+      "history":  {
+                      "es":  "Brígida (Birgitta) nació hacia 1303 en Suecia, en una familia noble. Casada con Ulf Gudmarsson, tuvo ocho hijos, entre ellos santa Catalina de Suecia. Viuda, se entregó a la oración y a la penitencia; escribió las «Revelaciones», fruto de experiencias místicas, y fundó en Vadstena la Orden del Santísimo Salvador (brigidinas), aprobada por Urbano V en 1370. Se trasladó a Roma, desde donde exhortó a los papas a regresar de Aviñón, y peregrinó a Tierra Santa. Murió en Roma el 23 de julio de 1373 y fue canonizada por Bonifacio IX en 1391. Juan Pablo II la declaró copatrona de Europa en 1999. Sus revelaciones son revelación privada, que no obliga a creer (CEC 67). El 11-12-2026 se recupera el formulario previo, conservando identidad y progreso; se mantiene contexto doctrinal antes de cada jornada.",
+                      "en":  "Bridget (Birgitta) was born around 1303 in Sweden into a noble family. Married to Ulf Gudmarsson, she had eight children, among them Saint Catherine of Sweden. Widowed, she devoted herself to prayer and penance; she wrote the \"Revelations\", fruit of mystical experiences, and founded at Vadstena the Order of the Most Holy Savior (Bridgettines), approved by Urban V in 1370. She moved to Rome, from where she urged the popes to return from Avignon, and made a pilgrimage to the Holy Land. She died in Rome on 23 July 1373 and was canonized by Boniface IX in 1391. John Paul II declared her co-patroness of Europe in 1999. Her revelations are private revelation, which no one is obliged to believe (CCC 67). On 11 December 2026 the previous form is restored, preserving identity and progress, with doctrinal context before each day.",
+                      "pt":  "Brígida (Birgitta) nasceu por volta de 1303 na Suécia, numa família nobre. Casada com Ulf Gudmarsson, teve oito filhos, entre eles santa Catarina da Suécia. Viúva, entregou-se à oração e à penitência; escreveu as «Revelações», fruto de experiências místicas, e fundou em Vadstena a Ordem do Santíssimo Salvador (brigitinas), aprovada por Urbano V em 1370. Mudou-se para Roma, de onde exortou os papas a voltarem de Avinhão, e peregrinou à Terra Santa. Morreu em Roma em 23 de julho de 1373 e foi canonizada por Bonifácio IX em 1391. João Paulo II a declarou copadroeira da Europa em 1999. Suas revelações são revelação privada, que não obriga a crer (CIC 67). Em 11/12/2026 recupera-se o formulário anterior, conservando identidade e progresso, com contexto doutrinal antes de cada dia."
+                  },
+      "approval":  {
+                       "es":  "Canonizada en 1391 (Bonifacio IX); copatrona de Europa desde 1999 (Juan Pablo II). Memoria libre el 23 de julio en el Calendario Romano General; fiesta en Europa.",
+                       "en":  "Canonized in 1391 (Boniface IX); co-patroness of Europe since 1999 (John Paul II). Optional memorial on 23 July in the General Roman Calendar; feast in Europe.",
+                       "pt":  "Canonizada em 1391 (Bonifácio IX); copadroeira da Europa desde 1999 (João Paulo II). Memória facultativa em 23 de julho no Calendário Romano Geral; festa na Europa."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Estas oraciones de la Pasión contienen expresiones históricas que no se deben interpretar como acusación colectiva contra el pueblo judío. La Iglesia enseña que la Pasión de Cristo no puede imputarse indistintamente a todos los judíos de entonces ni a los de hoy y rechaza el antisemitismo (Nostra aetate 4; CEC 597–598). Los pecadores de todos los pueblos somos llamados a reconocer nuestra responsabilidad y a buscar la reconciliación. Las expresiones del formulario se conservan por fidelidad textual.",
+                           "en":  "These Passion prayers contain historical expressions that must not be understood as a collective accusation against the Jewish people. The Church teaches that the Passion of Christ cannot be imputed indiscriminately to all Jews of that time or to Jews today, and rejects antisemitism (Nostra aetate 4; CCC 597–598). Sinners of every people are called to acknowledge our responsibility and seek reconciliation. The wording of the form is retained for textual fidelity.",
+                           "pt":  "Estas orações da Paixão contêm expressões históricas que não devem ser entendidas como acusação coletiva contra o povo judeu. A Igreja ensina que a Paixão de Cristo não pode ser imputada indistintamente a todos os judeus daquela época nem aos de hoje e rejeita o antissemitismo (Nostra aetate 4; CIC 597–598). Os pecadores de todos os povos são chamados a reconhecer nossa responsabilidade e buscar a reconciliação. Conserva-se a redação do formulário por fidelidade textual."
+                       },
+      "sources":  [
+                      "Juan Pablo II, Carta apostólica Spes aedificandi (1 de octubre de 1999)",
+                      "Calendario Romano General, 23 de julio",
+                      "Catecismo de la Iglesia Católica, 67",
+                      "Vatican II, Nostra aetate 4; https://press.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_sp.html",
+                      "AAS 46 (1954) p.64, Monitum 28-I-1954; https://www.vatican.va/archive/aas/documents/AAS-46-1954-ocr.pdf#page=64",
+                      "Catecismo 597–598; https://www.vatican.va/archive/catechism_sp/p122a4p2_sp.html",
+                      "Nostra aetate 4; https://www.vatican.va/content/vatican/it/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate.html",
+                      "AAS 46 (1954) p.64; https://www.vatican.va/archive/aas/documents/AAS-46-1954-ocr.pdf#page=64",
+                      "https://archive.org/details/fifteenosotherpr00caxtuoft",
+                      "https://www.christianunity.va/content/unitacristiani/en/commissione-per-i-rapporti-religiosi-con-l-ebraismo/nostra-aetate-n--4/en.html",
+                      "https://www.vatican.va/content/dam/wss/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+                  ]
   },
   {
     "id": "novena-a-santa-catalina-de-alejandria",

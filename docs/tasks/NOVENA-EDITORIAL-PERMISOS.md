@@ -61,3 +61,7 @@ Snapshot ad338e71, matriz SHA 7519b789e2352b4c366b18048f0bf1a29fa8560d22faf09ffa
 ## Cola de 32 omisiones y fuentes nuevas (11-12-2026)
 
 Recibido el informe del coordinador 38b25de2. Véase [registro de acciones por idioma](novena-source-evidence/omissions-coordinator-2026-12-11/README.md) y su CSV: 32 filas, 13 IDs, 30 del informe más Santa Rita EN/PT. Cascia Hall y Milícia da Imaculada son contactos de remisión editorial, no titulares acreditados. Sin permiso documental inspeccionado ni solicitud enviada; los estados de omisión permanecen. Las variantes 030/135 no se cuentan como restituciones de pasajes faltantes.
+
+
+## Grupo A: dos nuevas pistas concretas (11-12-2026)
+270: Suyapa Medios, https://www.suyapamedios.hn/virgendesuyapa, reserva general ©2026; PDF 2026 sin aviso según agente. Verificar editor y permiso de texto, traducción bíblica y reproducción offline, sin atribuir automáticamente titularidad. 272: posible obra de Eliécer Sálesman (2020), ISBN 978-9945-018-22-6, Ediciones Paulinas 14.ª ed. 2025; identidad del blog con esa edición pendiente. Contactos de remisión: apostolado@sdbcob.org, comunicaciones@ninojesus20dejulio.org. No se envía solicitud ni se declara permiso. Véase novena-source-evidence/groupA-review-2026-12-11/README.md.

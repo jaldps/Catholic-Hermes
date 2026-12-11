@@ -65,8 +65,8 @@ class NovenaPhase2Lot04Test {
     @Test fun everyActiveNovenaHasAllThreePrayerLanguagesWithoutUnsuspendingHistoricalEntries() {
         val entries = catalog.allNovenas
         val active = entries.filterNot { "editorial_suspended" in it.tags }
-        assertEquals(262, active.size)
-        assertEquals(3071, active.sumOf { it.days.size })
+        assertEquals(263, active.size)
+        assertEquals(3080, active.sumOf { it.days.size })
         for (entry in entries) {
             val loaded = catalog.preload(entry.id)
             val suspended = "editorial_suspended" in loaded.tags
