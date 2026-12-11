@@ -82,6 +82,15 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     val threeGlory = repeated(3, glory)
     val threeInvocation = repeated(3, invocation)
     return when (id) {
+        "novena-a-cristo-rey", "novena-a-la-beata-chiara-badano" -> {
+            val sequence = listOf(tr("Padre nuestro.", "Our Father", "Pai-Nosso."),
+                tr("Dios te salve, María.", "Hail Mary", "Ave-Maria."),
+                tr("Gloria al Padre.", "Glory Be", "Glória ao Pai."))
+            val hits = if (id == "novena-a-cristo-rey") {
+                paragraphs.windowed(3).mapIndexedNotNull { i, p -> if (p == sequence) i + 2 else null }
+            } else paragraphs.indices.filter { paragraphs[it].lines().map(String::trim) == sequence }
+            if (hits.size == 1) listOf(NovenaCountBlock(hits.single(), listOf(pn, am, gl))) else emptyList()
+        }
         "novena-a-la-inmaculada-concepcion" ->
             if (language == AppLanguage.PT) exact("Rezar três Ave-Marias.", threeHail) else emptyList()
         "novena-a-la-medalla-milagrosa" -> {

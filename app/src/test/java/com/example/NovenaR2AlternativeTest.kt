@@ -55,6 +55,9 @@ class NovenaR2AlternativeTest {
         }
         assertTrue(n.days.first().editorialNote.pt.contains("Vilariño"))
         assertTrue(n.days[2].editorialNote.pt.contains("reticências"))
+        assertTrue(n.days[2].prayer.pt.contains("se for para maior glória de Deus, vosso culto e bem da minha alma. Amém."))
+        assertFalse(n.days[2].prayer.pt.contains("glória de Deus…"))
+        assertTrue(n.days.all { it.editorialNote.pt.contains("Verbo") })
         assertTrue(n.days[6].editorialNote.pt.contains("não são uma citação bíblica"))
         assertTrue(n.days.first().editorialSourceUrl.orEmpty().startsWith("https://archive.org/"))
     }
