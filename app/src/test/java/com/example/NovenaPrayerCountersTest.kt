@@ -32,10 +32,10 @@ class NovenaPrayerCountersTest {
         verify("novena-a-nuestra-senora-de-lourdes", AppLanguage.PT, listOf(4))
         verify("novena-a-nuestra-senora-de-lourdes", AppLanguage.EN, emptyList())
         verify("novena-a-nuestra-senora-de-las-gracias", AppLanguage.PT, listOf(3))
-        verify("novena-a-san-sebastian", AppLanguage.PT, listOf(10))
+        verify("novena-a-san-sebastian", AppLanguage.PT, listOf(3))
         verify("novena-a-san-sebastian", AppLanguage.ES, listOf(3))
         verify("novena-a-san-sebastian", AppLanguage.EN, listOf(3))
-        verify("novena-al-corazon-sagrado-de-jesus", AppLanguage.PT, listOf(6))
+        verify("novena-al-corazon-sagrado-de-jesus", AppLanguage.PT, listOf(3))
         verify("novena-al-corazon-sagrado-de-jesus", AppLanguage.EN, listOf(3, 3, 3))
         verify("novena-al-corazon-sagrado-de-jesus", AppLanguage.ES, listOf(6))
         verify("novena-a-san-judas-tadeo", AppLanguage.ES, listOf(3, 3))
@@ -91,9 +91,7 @@ class NovenaPrayerCountersTest {
     }
 
     @Test fun writtenPrayersHaveAControlAtEachExactParagraph() {
-        val editions = listOf("novena-a-san-sebastian" to listOf(AppLanguage.PT),
-            "novena-al-corazon-sagrado-de-jesus" to listOf(AppLanguage.PT),
-            "novena-a-san-peregrino" to AppLanguage.entries,
+        val editions = listOf("novena-a-san-peregrino" to AppLanguage.entries,
             "novena-a-sao-benedito" to AppLanguage.entries)
         for ((id, languages) in editions) for (language in languages) for (day in catalog.preload(id).days) {
             val paragraphs = day.prayer.get(language).split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)

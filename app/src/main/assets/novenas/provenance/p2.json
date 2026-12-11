@@ -1951,64 +1951,66 @@
     ]
   },
   {
-    "id": "novena-a-san-juan-bosco",
-    "status": "modern",
-    "origin": {
-      "es": "Forma breve de nueve días, traducción propia de la oración inglesa preexistente. Testigo de la familia: EWTN; autor y edición impresa no identificados. No es la edición salesiana extensa anterior; no se acredita autorización nueva del texto subyacente.",
-      "en": "Short repeated nine-day form already present in the catalogue, attested by EWTN. Author and exact printed edition unidentified. No new permission for the underlying text is established.",
-      "pt": "Forma breve repetida durante nove dias, já presente no catálogo; testemunho da família: EWTN. Autor e edição impressa não identificados. Não se comprova uma nova autorização do texto subjacente."
-    },
-    "history": {
-      "es": "Juan Bosco nació el 16 de agosto de 1815 en Castelnuovo d\u0027Asti (Piamonte), de familia campesina, y quedó huérfano de padre a los dos años. Ordenado sacerdote en 1841 en Turín, reunió a jóvenes obreros y abandonados en el oratorio de Valdocco y les ofreció escuela, taller, juego y vida cristiana, con el método llamado Sistema Preventivo, basado en la razón, la religión y el amor. Fundó la Sociedad de San Francisco de Sales (salesianos, aprobada en 1869) y, con María Mazzarello, las Hijas de María Auxiliadora (1872). Murió el 31 de enero de 1888. Fue canonizado por Pío XI el 1 de abril de 1934 y Juan Pablo II lo proclamó Padre y Maestro de la juventud en 1988. Su memoria es el 31 de enero.",
-      "en": "John Bosco was born on 16 August 1815 at Castelnuovo d\u0027Asti (Piedmont) to a peasant family and lost his father at the age of two. Ordained a priest in 1841 in Turin, he gathered young workers and abandoned boys in the Valdocco oratory and offered them school, workshops, play and Christian life, with the method called the Preventive System, based on reason, religion and loving-kindness. He founded the Society of St Francis de Sales (Salesians, approved 1869) and, with Mary Mazzarello, the Daughters of Mary Help of Christians (1872). He died on 31 January 1888. He was canonized by Pius XI on 1 April 1934 and John Paul II proclaimed him Father and Teacher of Youth in 1988. His memorial is 31 January.",
-      "pt": "João Bosco nasceu em 16 de agosto de 1815 em Castelnuovo d\u0027Asti (Piemonte), de família camponesa, e ficou órfão de pai aos dois anos. Ordenado sacerdote em 1841 em Turim, reuniu jovens operários e abandonados no oratório de Valdocco e lhes ofereceu escola, oficinas, jogo e vida cristã, com o método chamado Sistema Preventivo, baseado na razão, na religião e na amorevolezza. Fundou a Sociedade de São Francisco de Sales (salesianos, aprovada em 1869) e, com Maria Mazzarello, as Filhas de Maria Auxiliadora (1872). Morreu em 31 de janeiro de 1888. Foi canonizado por Pio XI em 1.º de abril de 1934 e João Paulo II o proclamou Pai e Mestre da juventude em 1988. Sua memória é 31 de janeiro."
-    },
-    "approval": {
-      "es": "Memoria en el Calendario Romano General el 31 de enero; canonizado el 1-4-1934 (Pío XI).",
-      "en": "Memorial in the General Roman Calendar on 31 January; canonized on 1 April 1934 (Pius XI).",
-      "pt": "Memória no Calendário Romano Geral em 31 de janeiro; canonizado em 1-4-1934 (Pio XI)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Calendario Romano General, 31 ene.",
-      "Juan Pablo II, Iuvenum Patris (1988)",
-      "https://www.ewtn.com/catholicism/devotions/novena-in-honor-of-st-john-bosco-289",
-      "https://catholicnovenaapp.com/novenas/st-john-bosco-novena/",
-      "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-joao-bosco/",
-      "https://www.donboscoland.it/it/page/il-giovane-provveduto"
-    ]
+      "id":  "novena-a-san-juan-bosco",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Forma salesiana española abreviada recuperada del catálogo anterior. Testigos EWTN ES y Salesianos Paraguay (2017); faltan las nueve propias. Autoría de la compilación y derechos de reproducción no acreditados.",
+                     "en":  "Short repeated nine-day form already present in the catalogue, attested by EWTN. Author and exact printed edition unidentified. No new permission for the underlying text is established.",
+                     "pt":  "Forma breve repetida durante nove dias, já presente no catálogo; testemunho da família: EWTN. Autor e edição impressa não identificados. Não se comprova uma nova autorização do texto subjacente."
+                 },
+      "history":  {
+                      "es":  "Juan Bosco nació el 16 de agosto de 1815 en Castelnuovo d\u0027Asti (Piamonte), de familia campesina, y quedó huérfano de padre a los dos años. Ordenado sacerdote en 1841 en Turín, reunió a jóvenes obreros y abandonados en el oratorio de Valdocco y les ofreció escuela, taller, juego y vida cristiana, con el método llamado Sistema Preventivo, basado en la razón, la religión y el amor. Fundó la Sociedad de San Francisco de Sales (salesianos, aprobada en 1869) y, con María Mazzarello, las Hijas de María Auxiliadora (1872). Murió el 31 de enero de 1888. Fue canonizado por Pío XI el 1 de abril de 1934 y Juan Pablo II lo proclamó Padre y Maestro de la juventud en 1988. Su memoria es el 31 de enero.",
+                      "en":  "John Bosco was born on 16 August 1815 at Castelnuovo d\u0027Asti (Piedmont) to a peasant family and lost his father at the age of two. Ordained a priest in 1841 in Turin, he gathered young workers and abandoned boys in the Valdocco oratory and offered them school, workshops, play and Christian life, with the method called the Preventive System, based on reason, religion and loving-kindness. He founded the Society of St Francis de Sales (Salesians, approved 1869) and, with Mary Mazzarello, the Daughters of Mary Help of Christians (1872). He died on 31 January 1888. He was canonized by Pius XI on 1 April 1934 and John Paul II proclaimed him Father and Teacher of Youth in 1988. His memorial is 31 January.",
+                      "pt":  "João Bosco nasceu em 16 de agosto de 1815 em Castelnuovo d\u0027Asti (Piemonte), de família camponesa, e ficou órfão de pai aos dois anos. Ordenado sacerdote em 1841 em Turim, reuniu jovens operários e abandonados no oratório de Valdocco e lhes ofereceu escola, oficinas, jogo e vida cristã, com o método chamado Sistema Preventivo, baseado na razão, na religião e na amorevolezza. Fundou a Sociedade de São Francisco de Sales (salesianos, aprovada em 1869) e, com Maria Mazzarello, as Filhas de Maria Auxiliadora (1872). Morreu em 31 de janeiro de 1888. Foi canonizado por Pio XI em 1.º de abril de 1934 e João Paulo II o proclamou Pai e Mestre da juventude em 1988. Sua memória é 31 de janeiro."
+                  },
+      "approval":  {
+                       "es":  "Memoria en el Calendario Romano General el 31 de enero; canonizado el 1-4-1934 (Pío XI).",
+                       "en":  "Memorial in the General Roman Calendar on 31 January; canonized on 1 April 1934 (Pius XI).",
+                       "pt":  "Memória no Calendário Romano Geral em 31 de janeiro; canonizado em 1-4-1934 (Pio XI)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Calendario Romano General, 31 ene.",
+                      "Juan Pablo II, Iuvenum Patris (1988)",
+                      "https://www.ewtn.com/catholicism/devotions/novena-in-honor-of-st-john-bosco-289",
+                      "https://catholicnovenaapp.com/novenas/st-john-bosco-novena/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-joao-bosco/",
+                      "https://www.donboscoland.it/it/page/il-giovane-provveduto",
+                      "https://www.ewtn.com/es/oracion/novena-a-san-juan-bosco",
+                      "https://www.salesianos.org.py/2017/01/iniciamos-la-novena-san-juan-bosco.html"
+                  ]
   },
   {
     "id": "novena-a-san-juan-damasceno",

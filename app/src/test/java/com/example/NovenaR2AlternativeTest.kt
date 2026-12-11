@@ -1,6 +1,13 @@
 package com.example
 
+import com.example.data.models.AppLanguage
 import com.example.data.repository.NovenaCatalog
+import com.example.ui.screens.CommonPrayer
+import com.example.ui.screens.commonPrayerText
+import com.example.ui.screens.novenaCompleteEdition
+import com.example.ui.screens.novenaCountBlocks
+import com.example.ui.screens.novenaNarrationText
+import java.security.MessageDigest
 import org.junit.Assert.*
 import org.junit.Test
 
@@ -36,74 +43,73 @@ class NovenaR2AlternativeTest {
         assertEquals("https://www.piergiorgio.com.br/?p=167", n.days.first().editorialSourceUrl)
     }
 
-    @Test fun vilariñoPortugueseVariantKeepsNineParticularsAndOrderedCommonPrayers() {
-        val n = catalog.preload("novena-al-corazon-sagrado-de-jesus")
-        assertTrue(n.title.pt.contains("1923"))
-        assertEquals((1..9).toList(), n.days.map { it.dayNumber })
-        assertEquals(9, n.days.map { it.prayer.pt }.distinct().size)
-        assertEquals(1, n.days.map { it.prayer.en }.distinct().size)
-        n.days.forEach { d ->
-            val p = d.prayer.pt
-            assertEquals(d.prayer, d.meditation)
-            val sections = listOf("Ato de contrição", "Oração para começar todos os dias", "Oração particular do dia", "Três Pais-Nossos", "Oração de todos os dias ao Pai eterno", "Oração final para todos os dias", "Antífona.")
-            val positions = sections.map { p.indexOf(it) }
-            assertTrue("Day ${d.dayNumber}: $positions", positions.all { it >= 0 } && positions.zipWithNext().all { it.first < it.second })
-            assertEquals(3, Regex("Pai nosso que estais nos céus").findAll(p).count())
-            assertEquals(3, Regex("Ave Maria, cheia de graça").findAll(p).count())
-            assertEquals(1, Regex("mencione o pedido aqui").findAll(p).count())
-            assertTrue(d.editorialNote.es.contains("Reposición parcial"))
-            assertTrue(d.editorialNote.en.contains("National Centre for Padre Pio"))
+    private fun paragraphs(raw: String) = raw.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
+    private fun sha(raw: String) = MessageDigest.getInstance("SHA-256").digest(raw.toByteArray(Charsets.UTF_8))
+        .joinToString("") { "%02x".format(it.toInt() and 255) }
+
+    @Test fun originalFamiliesAreRecoveredExactlyWithoutClaimingCompleteRestoration() {
+        val cases = listOf(
+            Triple("novena-a-san-juan-bosco", AppLanguage.ES, "004a9b0ac101ae77fe2b6d47e9bbdcaaab3aae1c4ba3ae7a719d17dcbe614717"),
+            Triple("novena-a-san-sebastian", AppLanguage.PT, "2e4cf4cbe6dcbcd7d9fbfd5b7fe2e49b2bb99eb6ce5c3d71044bc8934ac6208b"),
+            Triple("novena-al-corazon-sagrado-de-jesus", AppLanguage.PT, "be17902e365b96acc78a1709b5edb1ff27e3e9fea3c0cab92758b3ece5fedf91")
+        )
+        for ((id, language, hash) in cases) {
+            val n = catalog.preload(id)
+            assertEquals((1..9).toList(), n.days.map { it.dayNumber })
+            assertEquals(1, n.days.map { it.prayer.get(language) }.distinct().size)
+            assertTrue(n.description.get(language).contains("faltan") || n.description.get(language).contains("faltam"))
+            assertTrue(n.days.first().editorialNote.get(language).contains("abreviada"))
+            for (d in n.days) {
+                assertEquals(hash, sha(d.prayer.get(language)))
+                assertEquals(d.prayer, d.meditation)
+                assertEquals(language, novenaCompleteEdition(n, language, d.dayNumber)?.language)
+                assertEquals(n.days.first().editorialSourceFor(language), novenaCompleteEdition(n, language, d.dayNumber)?.url)
+                for (other in AppLanguage.entries.filter { it != language }) {
+                    assertNull(novenaCompleteEdition(n, other, d.dayNumber))
+                }
+            }
+            assertNull(novenaCompleteEdition(n, language, 10))
         }
-        assertTrue(n.days.first().editorialNote.pt.contains("Vilariño"))
-        assertTrue(n.days[2].editorialNote.pt.contains("reticências"))
-        assertTrue(n.days[2].prayer.pt.contains("se for para maior glória de Deus, vosso culto e bem da minha alma. Amém."))
-        assertFalse(n.days[2].prayer.pt.contains("glória de Deus…"))
-        assertTrue(n.days.all { it.editorialNote.pt.contains("Verbo") })
-        assertTrue(n.days[6].editorialNote.pt.contains("não são uma citação bíblica"))
-        assertTrue(n.days.first().editorialSourceUrl.orEmpty().startsWith("https://archive.org/"))
     }
 
-    @Test fun boscoShortFormIsExplicitlyIdentifiedAndRetainsNineDays() {
+    @Test fun boscoAmbiguousSpanishRubricIsNeverExpanded() {
         val n = catalog.preload("novena-a-san-juan-bosco")
-        assertTrue(n.title.es.contains("breve"))
-        assertEquals((1..9).toList(), n.days.map { it.dayNumber })
-        assertEquals(1, n.days.map { it.prayer.es }.distinct().size)
-        assertEquals(1, n.days.map { it.prayer.en }.distinct().size)
-        assertEquals(1, n.days.map { it.prayer.pt }.distinct().size)
-        n.days.forEach { d ->
-            assertEquals(d.prayer, d.meditation)
-            assertTrue(d.prayer.es.contains("en mi necesidad de ayuda especial"))
-            assertTrue(d.prayer.es.contains("María Auxiliadora"))
-            assertEquals(1, Regex("menciona tu petición aquí").findAll(d.prayer.es).count())
+        assertTrue(n.title.es.contains("salesiana"))
+        assertTrue(n.days.first().editorialNote.es.contains("Dios te Salve"))
+        for (d in n.days) {
+            assertTrue(d.prayer.es.contains("Se reza un Padrenuestro, Avemaría, Dios te Salve y Gloria."))
+            assertTrue(novenaCountBlocks(n.id, AppLanguage.ES, paragraphs(d.prayer.es)).isEmpty())
+            assertEquals(d.prayer.es, novenaNarrationText(n.id, AppLanguage.ES, d.prayer.es))
+            assertEquals(1, n.days.map { it.prayer.en }.distinct().size)
+            assertEquals(1, n.days.map { it.prayer.pt }.distinct().size)
         }
-        assertTrue(n.days.first().editorialNote.es.contains("Distinta", ignoreCase = true))
-        assertEquals("https://www.ewtn.com/catholicism/devotions/novena-in-honor-of-st-john-bosco-289", n.days.first().editorialSourceUrl)
-        assertTrue(n.days.drop(1).all { it.editorialSourceUrl == null })
     }
 
-    @Test fun cartayaPortugueseCyclePreservesNineParticularsAndPrescribedPrayers() {
-        val n = catalog.preload("novena-a-san-sebastian")
-        assertTrue(n.title.pt.contains("século XVIII"))
-        assertEquals((1..9).toList(), n.days.map { it.dayNumber })
-        assertEquals(9, n.days.map { it.prayer.pt }.distinct().size)
-        assertEquals(1, n.days.map { it.prayer.es }.distinct().size)
-        assertEquals(1, n.days.map { it.prayer.en }.distinct().size)
-        n.days.forEach { d ->
-            val p = d.prayer.pt
-            assertEquals(d.prayer, d.meditation)
-            assertEquals(5, Regex("Pai nosso que estais nos céus").findAll(p).count())
-            assertEquals(5, Regex("Ave Maria, cheia de graça").findAll(p).count())
-            assertEquals(1, Regex("mencione o pedido aqui").findAll(p).count())
-            val sections = listOf("Ato de contrição", "Oração para todos os dias", "Rezar-se-ão cinco", "Oração particular do dia", "Oração com que se hão de concluir")
-            val positions = sections.map { p.indexOf(it) }
-            assertTrue("Day ${d.dayNumber}: $positions", positions.all { it >= 0 } && positions.zipWithNext().all { it.first < it.second })
-            assertFalse(p.contains("https://"))
-            assertTrue(d.editorialNote.es.isNotBlank() && d.editorialNote.en.isNotBlank())
-            assertTrue(d.editorialNoteBeforePrayer)
-            if (d.editorialNote.pt.isNotBlank()) assertFalse(p.contains(d.editorialNote.pt))
+    @Test fun portugueseCommonPrayersExpandOnceAndOnlyAtReviewedPositions() {
+        val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
+            .map { commonPrayerText(it, AppLanguage.PT) }
+        for ((id, at) in listOf("novena-a-san-sebastian" to 11, "novena-al-corazon-sagrado-de-jesus" to 7)) {
+            val n = catalog.preload(id)
+            for (d in n.days) {
+                val raw = d.prayer.pt
+                val p = paragraphs(raw)
+                val block = novenaCountBlocks(id, AppLanguage.PT, p).single()
+                assertEquals(at, block.paragraph)
+                assertEquals(3, block.steps.size)
+                assertTrue(block.writtenParagraphs.isEmpty())
+                val expanded = p.take(at) + cycle + p.drop(at + 1)
+                assertEquals(expanded, paragraphs(novenaNarrationText(id, AppLanguage.PT, raw)))
+                for (formula in cycle) {
+                    val extra = p.toMutableList().apply { add(at + 1, formula) }
+                    assertTrue(novenaCountBlocks(id, AppLanguage.PT, extra).isEmpty())
+                    val embedded = p.toMutableList().apply { this[at - 1] = formula }
+                    assertTrue(novenaCountBlocks(id, AppLanguage.PT, embedded).isEmpty())
+                }
+                val moved = p.toMutableList().apply { add(at - 1, removeAt(at)) }
+                assertTrue(novenaCountBlocks(id, AppLanguage.PT, moved).isEmpty())
+                if (id.endsWith("san-sebastian")) assertTrue(d.requiresEditorialContext(AppLanguage.PT))
+                else assertTrue(d.editorialNote.pt.contains("Verbo"))
+            }
         }
-        assertTrue(n.days.first().editorialNote.pt.contains("Cartaya"))
-        assertTrue(n.days.first().editorialSourceUrl.orEmpty().startsWith("https://idus.us.es/"))
-        assertTrue(n.days.drop(1).all { it.editorialSourceUrl == null })
     }
 }

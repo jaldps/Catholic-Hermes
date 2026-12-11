@@ -517,68 +517,68 @@
     ]
   },
   {
-    "id": "novena-a-san-sebastian",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción antigua a un mártir romano; texto de la novena de autor y fecha desconocidos.",
-      "en": "Ancient devotion to a Roman martyr; the novena text itself is of unknown author and date.",
-      "pt": "Edição histórica, tradução própria de Francisco de Paula Cartaya y Barco, Novena del glorioso mártir San Sebastián, abogado contra la peste, Sevilha, século XVIII, pp. 3–13. Forma distinta da paroquial brasileira antes existente. ES/EN conservam as formas breves anteriores. Não se atribui a licença histórica à tradução."
-    },
-    "history": {
-      "es": "Sebastián fue un mártir de Roma, sepultado en la Vía Apia, donde se levantó la basílica de San Sebastián extramuros. San Ambrosio lo recuerda como originario de Milán. La «Pasión» posterior, de carácter legendario, lo presenta como oficial del ejército de Diocleciano que animaba a los cristianos presos; condenado a morir asaeteado, sobrevivió y fue después golpeado hasta la muerte, hacia el año 288 según esa tradición. Su figura atravesada por flechas es muy frecuente en el arte. Fue invocado contra la peste y es patrono de soldados y deportistas. Su memoria es el 20 de enero. La novena pide fortaleza en la fe y en las pruebas.",
-      "en": "Sebastian was a martyr of Rome, buried on the Via Appia, where the basilica of San Sebastiano fuori le mura was built. Saint Ambrose recalls him as a native of Milan. The later \"Passion\", of legendary character, presents him as an officer in Diocletian\u0027s army who encouraged imprisoned Christians; condemned to be shot with arrows, he survived and was then clubbed to death, around AD 288 according to that tradition. His image pierced by arrows is very common in art. He was invoked against plague and is patron of soldiers and athletes. His memorial is 20 January. The novena asks for strength in the faith and in trials.",
-      "pt": "Sebastião foi um mártir de Roma, sepultado na Via Ápia, onde se ergueu a basílica de São Sebastião extramuros. Santo Ambrósio o recorda como originário de Milão. A «Paixão» posterior, de caráter lendário, apresenta-o como oficial do exército de Diocleciano que animava os cristãos presos; condenado a morrer flechado, sobreviveu e foi depois golpeado até a morte, por volta do ano 288 segundo essa tradição. Sua figura atravessada por flechas é muito frequente na arte. Foi invocado contra a peste e é padroeiro dos soldados e dos esportistas. Sua memória é 20 de janeiro. A novena pede fortaleza na fé e nas provações."
-    },
-    "approval": {
-      "es": "Memoria libre el 20 de enero en el Calendario Romano General.",
-      "en": "Optional memorial on 20 January in the General Roman Calendar.",
-      "pt": "Memória facultativa em 20 de janeiro no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": "A linguagem histórica sobre doença e culpa não estabelece culpa pessoal por adoecer (Jo 9,1–3). A intercessão não garante cura nem substitui assistência médica; as práticas penitenciais não devem lesionar o corpo."
-    },
-    "sources": [
-      "Calendario Romano General, 20 de enero",
-      "San Ambrosio, Comentario al Salmo 118, 20,44",
-      "Martirologio Romano (2004), 20 de enero",
-      "https://www.paroquiasaosebastiao.org.br/site/novena-de-sao-sebastiao/",
-      "https://familiaemcristo.com.br/novena-a-sao-sebastiao/",
-      "https://idus.us.es/items/3bb179bd-e034-44d2-a160-d1f0d9cf1206",
-      "https://idus.us.es/server/api/core/bitstreams/a46c43c1-90b0-4f76-8c02-56d385d27ed2/content",
-      "https://catholicnovenaapp.com/es/novenas/novena-a-san-sebastian/",
-      "https://catholicnovenaapp.com/novenas/st-sebastian-novena/",
-      "https://thecatholichandbook.com/st-sebastian-novena/"
-    ]
+      "id":  "novena-a-san-sebastian",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción antigua a un mártir romano; texto de la novena de autor y fecha desconocidos.",
+                     "en":  "Ancient devotion to a Roman martyr; the novena text itself is of unknown author and date.",
+                     "pt":  "Forma paroquial brasileira recuperada do catálogo anterior, atestada pela Paróquia São Sebastião, Afonso Cláudio; exemplo e oração do primeiro dia repetidos. Direitos e edição integral pendentes. Cartaya (século XVIII) permanece alternativa histórica, não fonte do corpo ativo."
+                 },
+      "history":  {
+                      "es":  "Sebastián fue un mártir de Roma, sepultado en la Vía Apia, donde se levantó la basílica de San Sebastián extramuros. San Ambrosio lo recuerda como originario de Milán. La «Pasión» posterior, de carácter legendario, lo presenta como oficial del ejército de Diocleciano que animaba a los cristianos presos; condenado a morir asaeteado, sobrevivió y fue después golpeado hasta la muerte, hacia el año 288 según esa tradición. Su figura atravesada por flechas es muy frecuente en el arte. Fue invocado contra la peste y es patrono de soldados y deportistas. Su memoria es el 20 de enero. La novena pide fortaleza en la fe y en las pruebas.",
+                      "en":  "Sebastian was a martyr of Rome, buried on the Via Appia, where the basilica of San Sebastiano fuori le mura was built. Saint Ambrose recalls him as a native of Milan. The later \"Passion\", of legendary character, presents him as an officer in Diocletian\u0027s army who encouraged imprisoned Christians; condemned to be shot with arrows, he survived and was then clubbed to death, around AD 288 according to that tradition. His image pierced by arrows is very common in art. He was invoked against plague and is patron of soldiers and athletes. His memorial is 20 January. The novena asks for strength in the faith and in trials.",
+                      "pt":  "Sebastião foi um mártir de Roma, sepultado na Via Ápia, onde se ergueu a basílica de São Sebastião extramuros. Santo Ambrósio o recorda como originário de Milão. A «Paixão» posterior, de caráter lendário, apresenta-o como oficial do exército de Diocleciano que animava os cristãos presos; condenado a morrer flechado, sobreviveu e foi depois golpeado até a morte, por volta do ano 288 segundo essa tradição. Sua figura atravessada por flechas é muito frequente na arte. Foi invocado contra a peste e é padroeiro dos soldados e dos esportistas. Sua memória é 20 de janeiro. A novena pede fortaleza na fé e nas provações."
+                  },
+      "approval":  {
+                       "es":  "Memoria libre el 20 de enero en el Calendario Romano General.",
+                       "en":  "Optional memorial on 20 January in the General Roman Calendar.",
+                       "pt":  "Memória facultativa em 20 de janeiro no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  "A linguagem histórica sobre doença e culpa não estabelece culpa pessoal por adoecer (Jo 9,1–3). A intercessão não garante cura nem substitui assistência médica; as práticas penitenciais não devem lesionar o corpo."
+                       },
+      "sources":  [
+                      "Calendario Romano General, 20 de enero",
+                      "San Ambrosio, Comentario al Salmo 118, 20,44",
+                      "Martirologio Romano (2004), 20 de enero",
+                      "https://www.paroquiasaosebastiao.org.br/site/novena-de-sao-sebastiao/",
+                      "https://familiaemcristo.com.br/novena-a-sao-sebastiao/",
+                      "https://idus.us.es/items/3bb179bd-e034-44d2-a160-d1f0d9cf1206",
+                      "https://idus.us.es/server/api/core/bitstreams/a46c43c1-90b0-4f76-8c02-56d385d27ed2/content",
+                      "https://catholicnovenaapp.com/es/novenas/novena-a-san-sebastian/",
+                      "https://catholicnovenaapp.com/novenas/st-sebastian-novena/",
+                      "https://thecatholichandbook.com/st-sebastian-novena/"
+                  ]
   },
   {
     "id": "novena-a-san-valentin",

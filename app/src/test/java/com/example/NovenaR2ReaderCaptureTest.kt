@@ -13,6 +13,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.example.data.models.AppLanguage
 import com.example.data.repository.NovenaCatalog
 import com.example.ui.screens.NovenaDayView
+import com.example.ui.screens.novenaNarrationText
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.SanctaFidesTheme
 import org.junit.Assert.assertEquals
@@ -31,7 +32,7 @@ class NovenaR2ReaderCaptureTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test fun frassatiPortugueseEnd() = captureEnd("novena-a-san-pier-giorgio-frassati", "frassati")
-    @Test fun cartayaPortugueseEnd() = captureEnd("novena-a-san-sebastian", "cartaya")
+    @Test fun sebastianPortugueseEnd() = captureEnd("novena-a-san-sebastian", "sebastian-parish")
 
     private fun captureEnd(id: String, name: String) {
         val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }.preload(id)
@@ -66,7 +67,7 @@ class NovenaR2ReaderCaptureTest {
         } else {
             compose.onNodeWithTag("novena_context_before_audio").assertDoesNotExist()
         }
-        compose.runOnIdle { assertEquals(n.days.first().prayer.pt, narrated) }
+        compose.runOnIdle { assertEquals(novenaNarrationText(n.id, AppLanguage.PT, n.days.first().prayer.pt), narrated) }
     }
 
     private fun capture(name: String) = compose.runOnIdle {

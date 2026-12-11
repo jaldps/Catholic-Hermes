@@ -20,6 +20,18 @@ internal fun novenaCompleteEdition(novena: Novena, language: AppLanguage, day: I
             if (language != AppLanguage.ES) return null
             "https://www.ewtn.com/es/oracion/novena-a-san-judas-tadeo" to AppLanguage.ES
         }
+        "novena-a-san-juan-bosco" -> {
+            if (language != AppLanguage.ES) return null
+            "https://www.ewtn.com/es/oracion/novena-a-san-juan-bosco" to AppLanguage.ES
+        }
+        "novena-a-san-sebastian" -> {
+            if (language != AppLanguage.PT) return null
+            "https://www.paroquiasaosebastiao.org.br/site/novena-de-sao-sebastiao/" to AppLanguage.PT
+        }
+        "novena-al-corazon-sagrado-de-jesus" -> {
+            if (language != AppLanguage.PT) return null
+            "https://padrepauloricardo.org/blog/novena-em-honra-ao-sagrado-coracao-de-jesus" to AppLanguage.PT
+        }
         else -> return null
     }
     val current = novena.days.firstOrNull { it.dayNumber == day } ?: return null

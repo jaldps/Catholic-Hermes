@@ -525,8 +525,11 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             if (language == AppLanguage.PT) exact("Rezar três Ave-Marias.", repeated(3, hail)) else emptyList()
         "novena-a-san-sebastian" ->
             if (language == AppLanguage.PT) {
-                written("Rezar-se-ão cinco Pais-Nossos e cinco Ave-Marias em reverência às cinco chagas de nosso Salvador, para que, por elas, intercedendo o glorioso senhor São Sebastião, Sua Majestade nos livre das enfermidades da alma e do corpo.",
-                    List(5) { listOf(pn, am) }.flatten(), List(5) { listOf(writtenFather.get(language), writtenHail.get(language)) }.flatten())
+                val rubric = "Pai Nosso, Ave Maria e Glória ao Pai."
+                if (paragraphs.size == 15 && paragraphs[6] == "(mencione o pedido aqui…)" &&
+                    paragraphs[9] == "fazer o pedido" && paragraphs[10] == ". Por Cristo nosso Senhor. Amém." &&
+                    paragraphs[11] == rubric && paragraphs[12] == "São Sebastião, confessor da fé, rogai por nós.")
+                    abbreviated(exact(rubric, listOf(pn, am, gl))) else emptyList()
             } else if (paragraphs.size == 12 &&
                 paragraphs[4].contains(tr("(menciona tu petición aquí…)", "(mention request here…)", "")) &&
                 paragraphs[5] == tr("Amén.", "Amen.", "") &&
@@ -536,8 +539,12 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             } else emptyList()
         "novena-al-corazon-sagrado-de-jesus" -> when (language) {
             AppLanguage.PT -> {
-                written("Três Pais-Nossos e três Ave-Marias, em reverência às três insígnias da Paixão com que se mostrou o divino Coração a santa Margarida de Alacoque.",
-                    List(3) { listOf(pn, am) }.flatten(), List(3) { listOf(writtenFather.get(language), writtenHail.get(language)) }.flatten())
+                val rubric = "Pai-nosso, Ave-Maria e Glória."
+                if (paragraphs.size == 14 && paragraphs[4] == "(mencione o pedido aqui…)" &&
+                    paragraphs[7] == rubric &&
+                    paragraphs[8] == "V. Jesus, manso e humilde de coração,\n R. Fazei o nosso coração semelhante ao vosso." &&
+                    paragraphs[11] == "V. Doce Coração de Jesus,\n R. fazei que eu vos ame cada vez mais!")
+                    abbreviated(exact(rubric, listOf(pn, am, gl))) else emptyList()
             }
             AppLanguage.EN -> {
                 val hits = paragraphs.indices.filter { paragraphs[it].lines().map(String::trim) == listOf("Our Father", "Hail Mary", "Glory Be") }

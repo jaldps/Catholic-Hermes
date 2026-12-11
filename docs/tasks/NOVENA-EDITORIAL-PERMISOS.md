@@ -65,3 +65,13 @@ Recibido el informe del coordinador 38b25de2. Véase [registro de acciones por i
 
 ## Grupo A: dos nuevas pistas concretas (11-12-2026)
 270: Suyapa Medios, https://www.suyapamedios.hn/virgendesuyapa, reserva general ©2026; PDF 2026 sin aviso según agente. Verificar editor y permiso de texto, traducción bíblica y reproducción offline, sin atribuir automáticamente titularidad. 272: posible obra de Eliécer Sálesman (2020), ISBN 978-9945-018-22-6, Ediciones Paulinas 14.ª ed. 2025; identidad del blog con esa edición pendiente. Contactos de remisión: apostolado@sdbcob.org, comunicaciones@ninojesus20dejulio.org. No se envía solicitud ni se declara permiso. Véase novena-source-evidence/groupA-review-2026-12-11/README.md.
+
+
+## Ampliación del registro a 35 omisiones (11-12-2026)
+El CSV de 32 filas conserva su valor de snapshot; se añaden tres combinaciones por recuperación de familia (no tres restituciones completas).
+| ID/idioma | Omisión | Fuente/testigo y vía editorial, sin atribuir titularidad |
+|---|---|---|
+| 096 ES | nueve propias | EWTN ES https://www.ewtn.com/es/oracion/novena-a-san-juan-bosco y Salesianos Paraguay, publicación 2017; acreditar edición y derechos de propias. |
+| 132 PT | ocho propias | Paróquia São Sebastião de Afonso Cláudio https://www.paroquiasaosebastiao.org.br/site/novena-de-sao-sebastiao/; acreditar autor/edición y permiso. |
+| 210 PT | ocho meditaciones | CNP 2021 https://padrepauloricardo.org/blog/novena-em-honra-ao-sagrado-coracao-de-jesus y Oremus; no atribuir automáticamente autoría o titularidad. |
+35 combinaciones, 16 IDs. Ningún permiso nuevo inspeccionado, ninguna consulta enviada. 274 candidato 1869 documentado bibliográficamente, distinto de edición moderna reservada y sin activación. Ver evidencia G1 y grupo A.

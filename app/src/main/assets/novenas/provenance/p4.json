@@ -1451,67 +1451,69 @@
     ]
   },
   {
-    "id": "novena-al-corazon-sagrado-de-jesus",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción al Sagrado Corazón (siglo XVII, Paray-le-Monial); el texto de la novena es de autor desconocido y se difunde asociado al padre Pío por tradición, sin fuente documental.",
-      "en": "Devotion to the Sacred Heart (17th century, Paray-le-Monial); the novena text is by an unknown author and is circulated in association with Padre Pio by tradition, without documentary source.",
-      "pt": "Edição histórica portuguesa: tradução própria de Remigio Vilariño, S.J., Devocionario completo, 5.ª edição, Bilbao, 1923, pp. 349–354. Forma distinta do ciclo de meditações PT anterior; mesma família da forma espanhola abreviada existente. Não se atribui o imprimatur de 1923 à tradução."
-    },
-    "history": {
-      "es": "La devoción al Corazón de Jesús, símbolo de su amor, tiene raíces patrísticas y medievales (el costado abierto, Jn 19,34). Se difundió tras las apariciones a santa Margarita María Alacoque en Paray-le-Monial (1673-1675), canonizada en 1920. Pío IX extendió la fiesta a toda la Iglesia en 1856 y Pío XII le dedicó la encíclica Haurietis aquas (1956). Hoy es solemnidad, el viernes posterior al segundo domingo después de Pentecostés. La novena repite las palabras de Jesús sobre pedir al Padre en su nombre (Jn 16,23-24), con actos de confianza.",
-      "en": "Devotion to the Heart of Jesus, a symbol of his love, has patristic and medieval roots (the pierced side, John 19:34). It spread after the apparitions to St. Margaret Mary Alacoque at Paray-le-Monial (1673-1675); she was canonized in 1920. Pius IX extended the feast to the whole Church in 1856 and Pius XII devoted the encyclical Haurietis Aquas to it (1956). Today it is a solemnity, on the Friday after the second Sunday after Pentecost. The novena repeats Jesus\u0027 words about asking the Father in his name (John 16:23-24), with acts of trust.",
-      "pt": "A devoção ao Coração de Jesus, símbolo do seu amor, tem raízes patrísticas e medievais (o lado aberto, Jo 19,34). Difundiu-se após as aparições a santa Margarida Maria Alacoque em Paray-le-Monial (1673-1675), canonizada em 1920. Pio IX estendeu a festa a toda a Igreja em 1856 e Pio XII dedicou-lhe a encíclica Haurietis aquas (1956). Hoje é solenidade, na sexta-feira depois do segundo domingo depois de Pentecostes. A edição portuguesa histórica contém nove orações particulares de reparação ao Coração de Jesus."
-    },
-    "approval": {
-      "es": "Solemnidad del Sagrado Corazón de Jesús en el Calendario Romano General (viernes posterior al segundo domingo después de Pentecostés).",
-      "en": "Solemnity of the Sacred Heart of Jesus in the General Roman Calendar (Friday after the second Sunday after Pentecost).",
-      "pt": "Solenidade do Sagrado Coração de Jesus no Calendário Romano Geral (sexta-feira depois do segundo domingo depois de Pentecostes)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": "A adoração ao Coração de Jesus dirige-se à pessoa divina do Verbo encarnado (CIC 478); a frase atribuída ao Pai eterno no sétimo dia não é uma citação bíblica nem garantia de obtenção de graças."
-    },
-    "sources": [
-      "Pío XII, encíclica Haurietis aquas (1956)",
-      "Calendario Romano General",
-      "Catecismo de la Iglesia Católica, 478",
-      "https://archive.org/details/el-caballero-cristiano-devocionario_compress",
-      "https://archive.org/stream/el-caballero-cristiano-devocionario_compress/Devocionario%20Completo%20-%20P.%20Remigio%20Vilari%C3%B1o_djvu.txt",
-      "https://archive.org/details/el-caballero-cristiano-devocionario_compress/page/n349/mode/1up",
-      "https://edicionescatolicas.org/devocionario/novena-al-sagrado-corazon/",
-      "https://www.padrepio.org/pray/efficacious-novena/",
-      "https://www.sacredhc.ca/sacred-heart-novena"
-    ]
+      "id":  "novena-al-corazon-sagrado-de-jesus",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción al Sagrado Corazón (siglo XVII, Paray-le-Monial); el texto de la novena es de autor desconocido y se difunde asociado al padre Pío por tradición, sin fuente documental.",
+                     "en":  "Devotion to the Sacred Heart (17th century, Paray-le-Monial); the novena text is by an unknown author and is circulated in association with Padre Pio by tradition, without documentary source.",
+                     "pt":  "Série meditativa portuguesa recuperada do catálogo anterior, atestada por Christo Nihil Praeponere (02-06-2021) e Oremus. O primeiro dia repete-se; faltam oito meditações. Não se atribui autoria ao padre Paulo Ricardo. A tradução de Vilariño 1923 permanece alternativa histórica distinta."
+                 },
+      "history":  {
+                      "es":  "La devoción al Corazón de Jesús, símbolo de su amor, tiene raíces patrísticas y medievales (el costado abierto, Jn 19,34). Se difundió tras las apariciones a santa Margarita María Alacoque en Paray-le-Monial (1673-1675), canonizada en 1920. Pío IX extendió la fiesta a toda la Iglesia en 1856 y Pío XII le dedicó la encíclica Haurietis aquas (1956). Hoy es solemnidad, el viernes posterior al segundo domingo después de Pentecostés. La novena repite las palabras de Jesús sobre pedir al Padre en su nombre (Jn 16,23-24), con actos de confianza.",
+                      "en":  "Devotion to the Heart of Jesus, a symbol of his love, has patristic and medieval roots (the pierced side, John 19:34). It spread after the apparitions to St. Margaret Mary Alacoque at Paray-le-Monial (1673-1675); she was canonized in 1920. Pius IX extended the feast to the whole Church in 1856 and Pius XII devoted the encyclical Haurietis Aquas to it (1956). Today it is a solemnity, on the Friday after the second Sunday after Pentecost. The novena repeats Jesus\u0027 words about asking the Father in his name (John 16:23-24), with acts of trust.",
+                      "pt":  "A devoção ao Coração de Jesus, símbolo do seu amor, tem raízes patrísticas e medievais (o lado aberto, Jo 19,34). Difundiu-se após as aparições a santa Margarida Maria Alacoque em Paray-le-Monial (1673-1675), canonizada em 1920. Pio IX estendeu a festa a toda a Igreja em 1856 e Pio XII dedicou-lhe a encíclica Haurietis aquas (1956). Hoje é solenidade, na sexta-feira depois do segundo domingo depois de Pentecostes. A forma portuguesa abreviada repete a primeira meditação sobre o Coração de Jesus e a Trindade."
+                  },
+      "approval":  {
+                       "es":  "Solemnidad del Sagrado Corazón de Jesús en el Calendario Romano General (viernes posterior al segundo domingo después de Pentecostés).",
+                       "en":  "Solemnity of the Sacred Heart of Jesus in the General Roman Calendar (Friday after the second Sunday after Pentecost).",
+                       "pt":  "Solenidade do Sagrado Coração de Jesus no Calendário Romano Geral (sexta-feira depois do segundo domingo depois de Pentecostes)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  "A adoração ao Coração de Jesus dirige-se à pessoa divina do Verbo encarnado (CIC 478). A súplica está subordinada à vontade de Deus, sem garantia de resultado temporal."
+                       },
+      "sources":  [
+                      "Pío XII, encíclica Haurietis aquas (1956)",
+                      "Calendario Romano General",
+                      "Catecismo de la Iglesia Católica, 478",
+                      "https://archive.org/details/el-caballero-cristiano-devocionario_compress",
+                      "https://archive.org/stream/el-caballero-cristiano-devocionario_compress/Devocionario%20Completo%20-%20P.%20Remigio%20Vilari%C3%B1o_djvu.txt",
+                      "https://archive.org/details/el-caballero-cristiano-devocionario_compress/page/n349/mode/1up",
+                      "https://edicionescatolicas.org/devocionario/novena-al-sagrado-corazon/",
+                      "https://www.padrepio.org/pray/efficacious-novena/",
+                      "https://www.sacredhc.ca/sacred-heart-novena",
+                      "https://padrepauloricardo.org/blog/novena-em-honra-ao-sagrado-coracao-de-jesus",
+                      "https://oremus.com.br/novena-ao-sagrado-coracao-de-jesus/"
+                  ]
   },
   {
     "id": "novena-al-divino-nino-rey",

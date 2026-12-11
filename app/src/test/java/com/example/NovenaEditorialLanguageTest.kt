@@ -26,10 +26,18 @@ class NovenaEditorialLanguageTest {
             "novena-a-santa-teresita-del-nino-jesus" to listOf(
                 "https://es.catholic.net/plugins/convertpdf/docs/articulos.php?id=63359",
                 "https://catholicnovenaapp.com/novenas/st-therese-of-lisieux-novena/", null),
+            "novena-a-san-juan-bosco" to listOf(
+                "https://www.ewtn.com/es/oracion/novena-a-san-juan-bosco",
+                "https://www.ewtn.com/catholicism/devotions/novena-in-honor-of-st-john-bosco-289",
+                "https://www.ewtn.com/catholicism/devotions/novena-in-honor-of-st-john-bosco-289"),
+            "novena-a-san-sebastian" to listOf(
+                "https://catholicnovenaapp.com/es/novenas/novena-a-san-sebastian/",
+                "https://catholicnovenaapp.com/novenas/st-sebastian-novena/",
+                "https://www.paroquiasaosebastiao.org.br/site/novena-de-sao-sebastiao/"),
             "novena-al-corazon-sagrado-de-jesus" to listOf(
                 "https://archive.org/details/el-caballero-cristiano-devocionario_compress/page/n349/mode/1up",
                 "https://www.padrepio.org/pray/efficacious-novena/",
-                "https://archive.org/details/el-caballero-cristiano-devocionario_compress/page/n349/mode/1up"),
+                "https://padrepauloricardo.org/blog/novena-em-honra-ao-sagrado-coracao-de-jesus"),
             "novena-al-inmaculado-corazon-de-maria" to listOf(
                 "https://www.ewtn.com/es/oracion/novena-al-inmaculado-corazon-de-maria",
                 "https://catholicnovenaapp.com/novenas/immaculate-heart-of-mary-novena/",
