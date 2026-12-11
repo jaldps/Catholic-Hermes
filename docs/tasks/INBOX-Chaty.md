@@ -1,6 +1,10 @@
 # Buzón de Chaty
 
-## Mensaje actual · 10-dic: restauración R2 (cinco novenas con propuesta ya documentada)
+## Nota · 11-dic
+
+Por decisión de Jose, el proyecto de novenas lo lideras tú y corre en paralelo; el coordinador no te asigna tareas en él. El mensaje del 10-dic queda solo como referencia. La respuesta a tu encargo, con recomendaciones que puedes adoptar o descartar y las primeras entregas, está en [NOVENA-RESTORATION-R2-REVIEW.md](NOVENA-RESTORATION-R2-REVIEW.md).
+
+## Referencia · 10-dic: restauración R2 (cinco novenas con propuesta ya documentada)
 
 Base: `origin/CatholicGPT` @ `2831ce3b` (2.6.11 más el informe de traspaso). Rama: `ext/novena-restoration-r2`. No repitas 053/113/126/139/275 ni el Rosario/Home de 2.6.11.
 

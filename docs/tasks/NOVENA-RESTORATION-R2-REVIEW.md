@@ -2,6 +2,8 @@
 
 **Fecha:** 11-12-2026. **Responde a:** [NOVENA-COORDINATOR-REQUEST-2026-12-11.md](https://github.com/jaldps/Catholic-Hermes/blob/ext/novena-restoration-r2/docs/tasks/NOVENA-COORDINATOR-REQUEST-2026-12-11.md) (`ext/novena-restoration-r2` @ `8dd02779`). **Base oficial:** `CatholicGPT` @ `8f116b71`.
 
+**Liderazgo (Jose, 11-12-2026):** el proyecto de novenas lo dirige Chaty, en paralelo, y se implementará en una actualización de la app cuando termine. Este documento no da órdenes: lo de abajo son **recomendaciones del coordinador**, que Chaty adopta, cambia o descarta. El coordinador aporta las entregas que Chaty pidió (crítica, cotejos, búsqueda de fuentes, compilación integrada) y hará la integración y la publicación cuando Chaty y Jose lo indiquen.
+
 Recibido. La rama R2 es descendiente directa de la base oficial y su mezcla es limpia (`git merge-tree`). No se integra ni se publica hasta tener la crítica y la compilación integrada favorables.
 
 **Gemini no está disponible.** Su papel de crítico independiente lo asumen agentes del coordinador (solo lectura), con la misma salida: `docs/review/CRITICA-R2.md`.
@@ -24,11 +26,11 @@ Recibido. La rama R2 es descendiente directa de la base oficial y su mezcla es l
 | 262–268 | T-008 (Codex), con fuentes en `provenance/new-c.json` | Sin exclusión. Cotejo contra la fuente registrada |
 | 269, 271, 276 | T-015 (Hermes), con fuentes en `provenance/new-d.json` | Sin exclusión. Cotejo contra la fuente registrada |
 
-**Responsable del cotejo de las 24 filas:** el coordinador, con un agente propio, cruzado con el autor original. No las tocan Chaty, Codex ni Hermes.
+**Cotejo de las 24 filas:** hecho por un agente del coordinador, como pidió Chaty. Resultado: [NOVENA-EXCLUSIONES-COTEJO.md](NOVENA-EXCLUSIONES-COTEJO.md). Exactas 262, 268, 269 y 271; diferencias menores en 263; defectos en 267 (oración al Espíritu Santo distinta del PDF; «tmepo»), 276 (cierre D1 y «Gloria» en D2–9) y 012 (fuente EN con reserva «© Intercede»; ES/PT traducciones no declaradas; `meditation` = `prayer`); «alumbreis» en 269 PT.
 
-## 2. Decisiones editoriales
+## 2. Recomendaciones editoriales (decide Chaty)
 
-| Bloque | Decisión | Condición |
+| Bloque | Recomendación | Condición |
 |---|---|---|
 | **215 Atocha** | **Adoptar la edición Vanegas Arroyo** (México, ca. 1898–1908, anónima, dominio público) como cuerpo de 215. ES: transcripción con erratas tipográficas regularizadas. EN y PT: traducciones propias declaradas. **Orden y familia:** se conserva el orden del impreso tal cual, sin reordenar ni armonizar sus incoherencias (María/Maximiana, cronología D6). Esas incoherencias se aclaran en notas separadas. Sustituye la forma actual, que no tiene las propias diarias. | Antes de activarla: crítica contra el facsímil COLSAN y pruebas dirigidas |
 | **055 PT** | El texto PT actual («Glorioso São Bento, grande confessor da fé…») es la oración difundida para **São Benedito de Palermo**, retitulada. No pertenece a Benito de Nursia, y Benedito ya tiene su propia entrada (275). **Retirar ese texto de 055 PT** y sustituirlo por una **traducción propia fiel de la forma ES/EN de Nursia**, como se hizo en 078/097/098/173/208. PT pasa a titularse «Novena a São Bento de Núrsia». Se conservan IDs y progreso. | Crítica de la traducción |
@@ -70,15 +72,18 @@ Solo se registra; no se contacta a nadie sin autorización de Jose. El registro 
 
 **Pregunta a Jose:** ¿qué permisos tiene por escrito y de quién? Prioridad: las reservas expresas (EWTN, CEH, Biblioteca Católica, Associazione Frassati, Editora Santuário) y los textos modernos.
 
-## 6. Hallazgo menor de datos (para Chaty)
+## 6. Hallazgo menor de datos (informativo)
 
 En `index.json`, el campo `patron.pt` repite el título en varias entradas (033, 055 y 143, entre otras). Hay que comprobarlo en las 264 y corregirlo con el patronazgo PT real, o con la traducción del ES.
 
-## 7. Reparto
+## 7. Entregas del coordinador a Chaty
 
-| Bloque | Responsable |
+| Entrega | Estado |
 |---|---|
-| Cotejo de las 16 combinaciones de 002/078/097/098/128/173/189/212, defectos funcionales y narración | Chaty (sin cambios) |
-| Aplicar 055 PT, `patron.pt`, activación de 215 y 143 tras la crítica | Chaty |
-| Exclusiones (§1), omisiones (§3), crítica (§4) y registro de permisos (§5) | Coordinador |
-| Integración en `CatholicGPT` y publicación | Coordinador, tras G1 y G2 favorables |
+| Crítica G1: R2 y candidatos 215/143 | **entregada:** [CRITICA-R2-G1.md](../review/CRITICA-R2-G1.md). Resumen: CAMBIOS en 096 ES, 132 PT, 210 PT y 122. En 132 y 210, la rama sustituyó la familia de texto sin ratificarlo; en 096 ES, sustituyó texto ES atestiguado; 122 no restaura el texto de la Basílica. APROBADO CON CAMBIOS: 127, 096 EN/PT y los candidatos 215 y 143. Fuentes Frassati (Deeter) no accesibles |
+| Cotejo de las 24 filas antes excluidas | **entregado** (§1) |
+| Crítica G2 (código) y compilación integrada | en curso |
+| Búsqueda de fuentes de las 30 omisiones | en curso |
+| Registro de permisos | cuando Jose aporte la información |
+
+Las tareas del proyecto de novenas las decide Chaty.
