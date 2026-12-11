@@ -1,0 +1,73 @@
+package com.example
+
+import com.example.data.models.AppLanguage
+import com.example.data.repository.NovenaCatalog
+import com.example.ui.screens.novenaNarrationText
+import java.security.MessageDigest
+import org.junit.Assert.*
+import org.junit.Test
+
+class NovenaPhase3Lot26Test {
+    private val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
+
+    @Test fun bothNovenaBodiesStayIntactInAllLanguages() {
+        val cases = mapOf(
+            "novena-a-san-pedro-calungsod" to listOf(
+                "f60645b67ed0adef2a0ffd42cf68167ca073881ad297505a43b5d6f8d4c8d8c0",
+                "50bb79061b38a84bd4fb22d1c85f35bb68c2c61c827437c80fbc130dcd5f1dba",
+                "18e95b5f1264ce0364362a6ed03e35d9790fa9a079cdf4ac9feeab9c7a0adb41"),
+            "novena-a-santa-rita" to listOf(
+                "8c3dbc4a0fe8a50e80a4eedd0d2cb2a9d920422b9b766be9fa456e93ddb8bd38",
+                "b71c91bfb61117863462fa52220288011aee2cf7501a770f92306199ebd9bd54",
+                "71debf4e480c050398e70007a21f2e892bd686c8e2469a9f8326ee6e03317d3f")
+        )
+        for ((id, expected) in cases) {
+            val n = catalog.preload(id)
+            assertEquals((1..9).toList(), n.days.map { it.dayNumber })
+            AppLanguage.entries.forEachIndexed { i, lang ->
+                val body = n.days.joinToString("\n---\n") { it.prayer.get(lang) }
+                val hash = MessageDigest.getInstance("SHA-256").digest(body.toByteArray(Charsets.UTF_8))
+                    .joinToString("") { "%02x".format(it.toInt() and 255) }
+                assertEquals("$id $lang", expected[i], hash)
+                n.days.forEach { day ->
+                    assertEquals(day.prayer, day.meditation)
+                    val note = day.editorialNote.get(lang)
+                    if (note.isNotBlank()) {
+                        assertFalse(novenaNarrationText(id, lang, day.prayer.get(lang)).contains(note))
+                    }
+                }
+            }
+        }
+    }
+
+    @Test fun ritaContextIsLocalizedAndDoesNotHideTheFourOmissions() {
+        val n = catalog.preload("novena-a-santa-rita")
+        for (d in n.days) {
+            assertTrue(d.requiresEditorialContext(AppLanguage.EN))
+            assertTrue(d.requiresEditorialContext(AppLanguage.PT))
+            assertFalse(d.requiresEditorialContext(AppLanguage.ES))
+            assertTrue(d.editorialNote.es.isBlank())
+            assertNull(d.editorialSourceFor(AppLanguage.ES))
+            assertEquals(if (d.dayNumber == 1) "https://catholicnovenaapp.com/novenas/st-rita-novena/" else null,
+                d.editorialSourceFor(AppLanguage.EN))
+            assertEquals(if (d.dayNumber == 1) "https://catholicnovenaapp.com/pt/novenas/novena-a-santa-rita/" else null,
+                d.editorialSourceFor(AppLanguage.PT))
+            assertTrue(d.editorialNote.en.contains("Amoris laetitia 241"))
+            assertTrue(d.editorialNote.pt.contains("Amoris laetitia 241"))
+        }
+        for (day in listOf(4, 8, 9)) assertTrue(n.days[day-1].editorialNote.en.contains("daily petition is absent"))
+        assertTrue(n.days[4].editorialNote.pt.contains("vocações"))
+        assertTrue(n.days[1].editorialNote.en.contains("forgiveness does not require returning to danger"))
+        assertTrue(n.days[2].editorialNote.en.contains("Never interpret"))
+    }
+
+    @Test fun calungsodDistinguishesImportedTranslationAndEditorialTopicsFromRestoration() {
+        val d = catalog.preload("novena-a-san-pedro-calungsod").days.first()
+        assertTrue(d.editorialNote.es.contains("traductor"))
+        assertTrue(d.editorialNote.en.contains("translators"))
+        assertTrue(d.editorialNote.pt.contains("tradutor"))
+        assertTrue(d.editorialNote.es.contains("nueve peticiones"))
+        assertTrue(d.editorialNote.en.contains("not literal source titles"))
+        assertTrue(d.editorialNote.pt.contains("não são incorporados"))
+    }
+}
