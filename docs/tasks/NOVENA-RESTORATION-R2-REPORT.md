@@ -1,5 +1,9 @@
 # Restauración R2 — informe de primera ejecución (10-12-2026)
 
+## Mensaje actual para el coordinador · 11-12-2026
+
+Jose pide que el coordinador colabore activamente en el proyecto integral. El encargo y reparto de responsabilidades están en [NOVENA-COORDINATOR-REQUEST-2026-12-11.md](NOVENA-COORDINATOR-REQUEST-2026-12-11.md). La rama contiene los lotes 23–25 y la revisión de alcance de 60 filas (`3b055e27`); solicitar crítica independiente, resolver exclusiones y decisiones editoriales, y gestionar evidencia de permisos. Chaty continúa el cotejo residual de 16 idiomas y las regresiones funcionales. No se solicita un merge automático ni publicación.
+
 **Proyecto:** [Novenas: fidelidad y excelencia integral](NOVENA-EXCELLENCE-PROJECT.md).
 **Base:** origin/CatholicGPT 8f116b712867bb95a05a71bad284e2ebfcb2d1f2 (2.6.11, más instrucciones de coordinación). **Rama:** ext/novena-restoration-r2.
 **Estado:** R2 abierto. Las secciones de primera ejecución que siguen son el registro histórico de la investigación inicial, no el estado actual del código. Véase la actualización al final para los candidatos ya integrados en la rama de revisión, las restauraciones aún incompletas y la validación. No es una revisión aprobada por Gemini ni una publicación APK.
