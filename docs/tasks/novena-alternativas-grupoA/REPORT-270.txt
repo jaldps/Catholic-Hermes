@@ -1,0 +1,104 @@
+INFORME - Candidata de novena 270 "Novena a la Virgen de Suyapa" (Catholic1)
+===========================================================================
+Archivos (todos en /tmp/claude-0/-home-user-catholic-hermes/0a2ceb61-34d3-5c52-ab6a-712dd2b52688/scratchpad/suyapa/):
+  270-candidate.json  candidata (9 días, es/en/pt)
+  INFORME.txt         este informe
+  n.pdf, n.txt        fuente (sin modificar)
+No se editó, cambió de rama, compiló ni confirmó nada en /home/user/catholic-hermes; la 270 actual se leyó solo con `git show origin/CatholicGPT:...`.
+Los scripts de generación están en .../scratchpad/suyapa_scripts/ (es_build.py, es_fixes.py, en_data.py, pt_data.py, assemble.py).
+
+1. FUENTE
+---------
+- Título: "Novena a la Virgen de Suyapa - 279 aniversario de hallazgo - ¡Donde María está, renace la paz!". Marca en el pie: SUYAPAMEDIOS (suyapamedios.hn). Presentación firmada por Mons. José Vicente Nácher Tatay CM, Arzobispo de Tegucigalpa (2026).
+- PDF de 22 páginas, texto extraíble, fotos en cada página. Sin aviso de derechos, sin créditos de imagen, sin indicar qué traducción bíblica usa.
+- Paginación: 1 portada; 2 Presentación; 3 Oraciones Iniciales; 4-5 Día 1; 6-7 Día 2; 8-9 Día 3; 10-11 Día 4; 12-13 Día 5; 14-15 Día 6; 16-17 Día 7 (ver aviso de orden más abajo); 18-19 Día 8; 20-21 Día 9; 22 Oraciones Marianas.
+- Las 22 páginas se revisaron una por una sobre la imagen (Read con pages), no solo sobre el texto extraído.
+
+2. ESTRUCTURA IMPRESA DE CADA DÍA Y DE LA CANDIDATA
+----------------------------------------------------
+Cada día impreso tiene: banner "Día N" + intención; rúbrica "Realizar las oraciones iniciales de la página 3"; lectura bíblica con título (Palabra de Dios / Palabra del Señor); extracto de "Mater Populi fidelis - SS. León XIV"; "Reflexionemos:" (2 párrafos); "Peticiones:" con el subtítulo "Virgen de Suyapa, Ruega por nosotros" (2 oraciones, 3 el día 9, 1 párrafo el día 4); rúbrica final "Padre Nuestro, Ave María, Gloria."
+Convención de la 270 actual: theme = "Día N", scripture/meditation/intentionGuidance vacíos, todo el texto en `prayer` con títulos de sección en líneas propias separadas por línea en blanco. Se mantuvo, con una diferencia pedida: `theme` lleva el título/intención impresos del día (p. ej. "Por nuestros hermanos enfermos"), sin "Día N". scripture, meditation e intentionGuidance quedan en "" (la referencia bíblica va dentro de `prayer`, como título de la lectura; si la app muestra `scripture`, se puede rellenar con la referencia).
+Orden dentro de `prayer` de cada día:
+  Oraciones Iniciales (señal de la cruz) > Acto de Contrición > Oración Preparatoria > Amén. > título de la lectura (referencia + título impreso) > lectura > Palabra de Dios/del Señor > Mater Populi fidelis - SS. León XIV + extracto > Reflexionemos: + 2 párrafos > Peticiones: > "Virgen de Suyapa, Ruega por nosotros" + oraciones > "Padre Nuestro, Ave María, Gloria."
+Día 9 añade al final: Oraciones Marianas (Oración a Santa María de Suyapa; Bajo tu amparo).
+Longitud: 3.8-4.9 mil caracteres por día y por idioma, como la 270 actual.
+
+3. LECTURA DE LAS RÚBRICAS
+--------------------------
+a) "Realizar las oraciones iniciales de la página 3" figura en los 9 días: las oraciones iniciales (señal de la cruz, Acto de Contrición, Oración Preparatoria) se rezan TODOS los días y se repiten completas en cada día, antes de la lectura. La rúbrica en sí no se copia (la referencia a "página 3" no tiene sentido en la app; el texto ya está incluido).
+b) "Padre Nuestro, Ave María, Gloria." solo está impreso como rúbrica (sin texto): se copia tal cual como línea final de cada día. No se añadieron los textos de esas oraciones (no están en el folleto).
+c) "Virgen de Suyapa, Ruega por nosotros" se imprime como subtítulo bajo "Peticiones:". Lo leo como la respuesta que se dice tras cada petición; se deja como línea propia antes de las peticiones, tal cual está impreso.
+d) Oraciones Marianas (p. 22): se imprimen una sola vez al final, sin rúbrica que diga cuándo rezarlas. Lectura estricta: no hay indicación de que sean diarias, así que NO se repiten en cada día; se dejan solo al final del día 9, donde las coloca el orden impreso. Alternativa (decisión del titular): añadirlas como cierre de los 9 días (un cambio de una línea en assemble.py).
+e) No hay rúbrica de despedida, bendición ni respuesta a la lectura ("Te alabamos, Señor", etc.): no se añadió nada.
+f) La Presentación del Arzobispo NO está en los días (no es oración diaria). Si se quiere usar, podría ir como texto introductorio de la novena, no de un día; contiene el lema "Donde está María, renace la paz".
+
+AVISO DE ORDEN (importante): en el PDF, la página 16 (Reflexionemos + Peticiones sobre "Jesús perdido y hallado en el templo") aparece ANTES del banner del Día 7 (p. 17: Lc 2,41-49 + extracto), y el Día 6 ya tiene su reflexión y peticiones en la p. 15. Es una inversión de páginas del folleto. He asignado la p. 16 al Día 7 (su contenido trata Lc 2,41-49 y el Día 7 impreso no trae reflexión propia); si no, el Día 6 tendría dos reflexiones y el Día 7 ninguna. Es una inferencia editorial: confirmar con la edición original. El texto no se alteró, solo se reubicó.
+
+4. LISTA COMPLETA DE CORRECCIONES (ES)
+--------------------------------------
+Solo defectos de extracción y erratas evidentes de la imprenta, comprobados contra la imagen de la página. Verificación adicional: comparación palabra a palabra del ES de la candidata contra n.txt; lo único del original que no pasa a la candidata son cabeceras repetidas ("NOVENA A LA VIRGEN DE SUYAPA"), portada, Presentación, banners "Día N" y la rúbrica de la página 3.
+
+A. Defectos de extracción (glifos de la tipografía de títulos salen como caracteres de control U+001C..U+001F; el cuerpo del texto sale limpio):
+  1. "Espítu Santo" > "Espíritu Santo" (p. 3, señal de la cruz) [par "ri"].
+  2. "Contcción" > "Contrición" (p. 3, título) [par "ri"].
+  3. "Preparatoa" > "Preparatoria" (p. 3, título) [par "ri"].
+  4. "Peciones:" > "Peticiones:" (9 títulos, días 1 a 9) [par "ti"].
+  5. "Lc 1, 3945: ¿Cómo es que ene a mí la Madre de mi Señor?" > "Lc 1, 39-45: ¿Cómo es que viene a mí la Madre de mi Señor?" (día 4) [par "vi" y guion].
+  6. Guiones de rango perdidos en los títulos de lectura: "Mq 5, 13" > "5, 1-3" (d3); "Lc 2, 612" > "6-12" (d5); "Lc: 2, 2235" > "Lc 2, 22-35" (d6; además se quita el ":" impreso tras "Lc"); "Lc 2, 4149" > "41-49" (d7); "Ap 12, 19" > "12, 1-9" (d8); "Gal 4, 47" > "4, 4-7" (d9).
+  7. "Mater Populi fidelis  SS. León XIV" > "Mater Populi fidelis - SS. León XIV" (9 veces; guion perdido).
+  8. Ligaduras tipográficas (ﬁ, ﬂ) de la extracción convertidas a letras sueltas "fi"/"fl" (48 apariciones en el texto de los días).
+  9. Espacios múltiples producidos por la justificación (4, en el Acto de Contrición) reducidos a uno; saltos de línea de la maquetación unidos en párrafos.
+
+B. Erratas de imprenta corregidas (todas visibles en la imagen):
+ 10. Día 2, lectura: "La jóven está embarazada" > "La joven".
+ 11. Día 2, lectura: "Dios-connosotros" > "Dios-con-nosotros".
+ 12. Día 3, lectura: "El se mantendrá a pie firme" > "Él se mantendrá".
+ 13. Día 4, lectura: "Dichosa tú por haber creído ... Señor!»" > "¡Dichosa tú ..." (falta el "¡" de apertura; el "!»" final sí está impreso).
+ 14. Día 7, lectura: "así había de serAl terminar" > "así había de ser. Al terminar" (palabras pegadas; el punto y el espacio se añaden en el fin del v. 42).
+ 15. Día 7, extracto MPF: "«se pone“en medio”" > "«se pone “en medio”" (solo el espacio; ver C.6).
+ 16. Día 6, última petición: "unido en tu amor" > "unido en tu amor." (falta el punto final).
+ 17. Oración a Santa María de Suyapa: "en tí, Madre de Suyapa" > "en ti".
+
+C. Normalizaciones propias (títulos y rúbricas, sin tocar el texto de las oraciones):
+  1. "Palabra De Dios." (días 1, 2, 8, 9) > "Palabra de Dios."; días 3 "Palabra de Dios." y 4-7 "Palabra del Señor." tal como están.
+  2. "Amén" (Oración Preparatoria) pasa a párrafo propio "Amén." (en la imagen va en línea aparte y sin punto).
+  3. Títulos y subtítulos escritos con su ortografía normal ("Oración Preparatoria", "Peticiones:", "Reflexionemos:").
+
+D. Cosas impresas que NO se tocaron (para que el titular decida), por no ser extracción ni errata inequívoca:
+  1. Oración Preparatoria TRUNCADA en la impresión: "... un humilde labrador, que dormía bajo las estrellas, Guíanos por el camino de la reconciliación y condúcenos a Jesús." Hay coma y mayúscula en medio de la frase: faltan los párrafos que sí tiene la 270 actual ("En su lecho de tierra apareciste... Siendo Reina del Cielo... cúbrenos con tu manto de amor... Padre que te escogió, Hijo que de ti nació, Espíritu Santo que te cubrió"). No se completó nada. EN/PT reproducen la coma tal cual.
+  2. "Enmanuel" en el título del día 2 frente a "Emmanuel" en el cuerpo (EN/PT: "Emmanuel"/"Emanuel" en todas partes).
+  3. Comillas abiertas y sin cerrar: día 2 lectura («¡Oigan, herederos de David!... sin cierre) y día 7 extracto MPF («se pone “en medio”... madre. sin cierre); ambas quedan igual en EN/PT. La lectura del día 1 termina en «talón»» sin punto final y con comillas encadenadas de forma irregular; en EN/PT las citas internas de las lecturas se cerraron con criterio de traducción.
+  4. Lecturas incompletas respecto de la cita del título: Lc 2,6-12 imprime hasta el v. 11 (día 5); Lc 2,22-35 imprime solo los vv. 22-25 aprox. (día 6); Lc 2,41-49 imprime hasta el v. 46 (día 7); Ap 12,1-9 salta del v. 3 a los vv. 5-6 (día 8; faltan el v. 4 y los vv. 7-9); Gal 4,4-7 incluye un v. 8 que el título no cita (día 9); Is 7,14 imprime Is 7,13-16 (día 2). Impreso como está.
+  5. Mezcla de registros/traducciones bíblicas dentro del folleto ("Yavé", "ustedes" y a la vez "sois/conocíais" en Gal 4); "Ti" con mayúscula; "; Y la mujer dio a luz" (día 8) con mayúscula tras punto y coma; petición del día 4 impresa como un solo párrafo con dos oraciones.
+  6. Extractos de Mater Populi fidelis: cortes sin puntos suspensivos; el del día 5 acaba en frase suelta ("Precisamente porque Cristo tiene un poder infinitamente supremo.").
+
+5. TRADUCCIONES (EN y PT)
+-------------------------
+- Traducciones propias del español impreso (el español manda). Las citas bíblicas (lecturas y citas dentro de reflexiones/extractos) están traducidas del español tal como está impreso, NO tomadas de ninguna Biblia inglesa o portuguesa aprobada; conviene declararlo así si la app muestra procedencia. "Yavé" > "Yahweh" (EN) / "Javé" (PT), como el original.
+- Referencias bíblicas adaptadas al uso de cada idioma (Gen 3:15, Isa 7:14, Mic 5:1-3, Luke ..., Rev 12:1-9, Gal 4:4-7; Gn, Is, Mq, Lc, Ap, Gl en PT; "Acts 4:12", "At 4,12"; "1 Cor 3:9", "1 Cor 3,9").
+- "Morenita" se deja como título devocional ("Morenita of Suyapa"); "Mediadora" > "Mediatrix"/"Medianeira"; "Corredentora" > "Co-redemptrix"/"Corredentora" (PT: "Corredentora"). "SS. León XIV" > "His Holiness Leo XIV" / "Sua Santidade Leão XIV".
+- PT: ortografía brasileña, trato de "tu" a Dios y a María (como el "Tú" del original), "vocês" donde el original dice "ustedes". Recomendable revisión por hablante nativo de EN y PT antes de publicar. Las rúbricas "Our Father, Hail Mary, Glory Be." y "Pai-Nosso, Ave-Maria, Glória." son traducción de la rúbrica.
+
+6. COMPARACIÓN CON LA 270 ACTUAL (texto de la CEH)
+--------------------------------------------------
+- La 270 actual: theme "Día N"; cada día = oraciones iniciales + evangelio mariano (Lc 1,39-45; Lc 2,6-12; Lc 2,22-35; Lc 2,41-49; Is 7,10-17; Lc 2,22-35 con Ap 12; Gal 4,4-7; Jn 2,1-11, etc.) + catequesis y mensajes del Papa Francisco (incluye el mensaje del Jubileo 2025) + preces ("Que la santa Madre de Dios interceda por nosotros") + letanías lauretanas el día 9. Son entre 3.700 y 4.800 caracteres por día.
+- La candidata: el folleto de Suyapa Medios/Arquidiócesis 2026 es otra obra: 9 intenciones propias, lecturas distintas (Gn 3,15; Is 7,14; Mq 5,1-3; Lc 1,39-45; Lc 2,6-12; Lc 2,22-35; Lc 2,41-49; Ap 12,1-9; Gal 4,4-7), extractos de Mater Populi fidelis, reflexión y peticiones por la unidad y la reconciliación, sin letanías. Solo coinciden las oraciones iniciales (Acto de Contrición y Oración Preparatoria, esta última aquí truncada).
+- Las dos obras no son intercambiables ni combinables sin decisión de contenido: no se tomó nada de la 270 actual.
+- La 270 actual usa los mismos 9 días y los mismos campos; la candidata se puede sustituir sin cambio de esquema.
+
+7. NOTAS PASTORALES Y LEGALES (solo informe)
+--------------------------------------------
+1. Derechos: el PDF no trae aviso de derechos ni licencia. Texto de autoría de la Arquidiócesis de Tegucigalpa / Suyapa Medios (reflexiones, peticiones, intenciones). Antes de publicar en la app hace falta permiso escrito del titular. Las fotos del PDF no se usan. Las traducciones bíblicas subyacentes ("Yavé" suena a Biblia Latinoamericana; "sois/conocíais" en Gal 4 suena a Biblia de Jerusalén, sin que el folleto lo diga) tienen sus propios derechos: no verificado.
+2. Edición con erratas visibles (oración preparatoria truncada, página 16 fuera de orden, lecturas parciales). Conviene pedir a la Arquidiócesis la versión definitiva o una fe de erratas antes de dar el texto como oficial.
+3. Mater Populi fidelis: el folleto atribuye los extractos a "SS. León XIV"; según mi conocimiento (no consta en el folleto) el documento es una Nota doctrinal del Dicasterio para la Doctrina de la Fe aprobada por el Papa (nov. 2025). No se verificaron los extractos contra el texto oficial (no se consultó la web); se reprodujeron como están, y la atribución impresa también.
+4. Tono: cinco de los nueve extractos (días 3, 4, 6, 8, 9) son aclaraciones doctrinales sobre los títulos "Corredentora" y "Mediadora de todas las gracias", poco devocionales dentro de una novena; el folleto es así.
+5. Día 8: la intención "Por los jóvenes perdidos en drogas" puede resultar estigmatizante en la interfaz; se conserva por fidelidad. Día 6 es una intención local (Arzobispo de Tegucigalpa) y el día 1 usa "hondureños".
+6. "Yavé/Yahweh": la norma litúrgica católica (2008) pide no pronunciar el nombre en textos litúrgicos; aquí es texto devocional y se respetó el original, pero puede interesar cambiarlo por "Señor/Lord/Senhor".
+7. Inferencia no impresa: la asignación de la p. 16 al Día 7 (ver sección 3).
+8. No hay rúbrica de cuándo rezar la novena. El folleto no da fechas (dato general ajeno al folleto: la fiesta de la Virgen de Suyapa es el 3 de febrero).
+
+8. VALIDACIÓN
+-------------
+- JSON válido (UTF-8, ensure_ascii=false), 9 días (dayNumber 1-9), campos del esquema de la 270 actual: dayNumber, theme{es,en,pt}, scripture, meditation, prayer{es,en,pt}, intentionGuidance. prayer y theme no vacíos en es/en/pt en los 9 días.
+- Mismo número de párrafos de lectura/extracto/reflexión/peticiones en ES/EN/PT (comprobado por script).
+- Sin caracteres de control, ligaduras ni espacios dobles en la candidata.
