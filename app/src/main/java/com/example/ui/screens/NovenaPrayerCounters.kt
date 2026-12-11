@@ -69,12 +69,14 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
         val hits = paragraphs.indices.filter { paragraphs[it] == anchor }
         return if (hits.size == expected) hits.map { NovenaCountBlock(it, steps) } else emptyList()
     }
-    fun written(anchor: String, steps: List<String>, prayers: List<String>): List<NovenaCountBlock> {
-        val i = paragraphs.indices.filter { paragraphs[it] == anchor }.singleOrNull() ?: return emptyList()
-        if (steps.size != prayers.size || paragraphs.drop(i + 1).take(prayers.size) != prayers) return emptyList()
-        if (paragraphs.getOrNull(i + prayers.size + 1) in prayers) return emptyList()
-        return listOf(NovenaCountBlock(i, steps, (i + 1..i + prayers.size).toList()))
+    fun writtenGroups(hits: List<Int>, steps: List<String>, prayers: List<String>, expected: Int): List<NovenaCountBlock> {
+        if (hits.size != expected || steps.size != prayers.size || prayers.isEmpty()) return emptyList()
+        if (hits.any { i -> paragraphs.drop(i + 1).take(prayers.size) != prayers ||
+                paragraphs.getOrNull(i + prayers.size + 1) in prayers }) return emptyList()
+        return hits.map { i -> NovenaCountBlock(i, steps, (i + 1..i + prayers.size).toList()) }
     }
+    fun written(anchor: String, steps: List<String>, prayers: List<String>, expected: Int = 1) =
+        writtenGroups(paragraphs.indices.filter { paragraphs[it] == anchor }, steps, prayers, expected)
     val threeHail = repeated(3, hail)
     val threeFather = repeated(3, father)
     val threeGlory = repeated(3, glory)
@@ -90,6 +92,21 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
         }
         "novena-a-la-virgen-de-los-dolores" ->
             if (language == AppLanguage.ES) exact("Rezar tres avemarías.", threeHail) else emptyList()
+        "novena-a-la-virgen-del-carmen" -> if (language == AppLanguage.ES) {
+            val hits = paragraphs.indices.filter {
+                paragraphs[it].endsWith("(rezar tres avemarías)") &&
+                    paragraphs.getOrNull(it - 1) == "ORACIÓN INICIAL PARA TODOS LOS DÍAS"
+            }
+            writtenGroups(hits, threeHail, List(3) { commonPrayerText(CommonPrayer.HAIL_MARY, language) }, 1)
+        } else emptyList()
+        "novena-a-padre-pio" -> when (language) {
+            AppLanguage.ES, AppLanguage.EN -> written(
+                tr("Amén. Reza el Gloria tres veces.", "Amen. Pray the Glory Be three times.", ""),
+                threeGlory, List(3) { commonPrayerText(CommonPrayer.GLORY_BE, language) })
+            AppLanguage.PT -> written("Pai-nosso, Ave-Maria e Glória.", listOf(pn, am, gl),
+                listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
+                    .map { commonPrayerText(it, language) }, expected = 3)
+        }
         "novena-a-nuestra-senora-de-la-esperanza", "novena-a-san-gerardo-mayela" -> when (language) {
             AppLanguage.ES -> exact("Dios te salve, María. (3 veces)", threeHail)
             AppLanguage.PT -> exact("Ave-Maria (3 vezes)", threeHail)

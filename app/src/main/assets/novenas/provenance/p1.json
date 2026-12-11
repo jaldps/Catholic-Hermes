@@ -913,7 +913,10 @@
     "sources": [
       "Calendario Romano General: 16 de julio",
       "Orden del Carmen: historia del escapulario",
-      "CEC 1667–1672"
+      "CEC 1667–1672",
+      "https://www.ewtn.com/es/oracion/novena-a-la-virgen-del-carmen",
+      "https://www.peregrinusfidei.com.br/p/novena-nossa-senhora-do-carmo.html",
+      "Catholic1: fórmulas comunes ya existentes (RosaryScreen.kt y PrayerAndNovenaData.kt, salve_regina)."
     ]
   },
   {
@@ -2646,7 +2649,11 @@
     "sources": [
       "Calendario Romano General: 23 de septiembre",
       "Juan Pablo II, canonización (16-06-2002)",
-      "Capuchinos de San Giovanni Rotondo"
+      "Capuchinos de San Giovanni Rotondo",
+      "https://www.capuchinfranciscan.co.za/seraphic-mass-assoc/",
+      "https://www.padrepio.org/pray/efficacious-novena/",
+      "https://misericordia.com.br/novena-a-sao-padre-pio/",
+      "Catholic1: fórmulas comunes (RosaryScreen.kt, PrayerAndNovenaData.kt, salve_regina)."
     ]
   },
   {
