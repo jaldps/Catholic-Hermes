@@ -691,7 +691,9 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             else listOf(NovenaCountBlock(initial.single(), repeated(3, hail))) +
                 hits.map { NovenaCountBlock(it, listOf(pn) + repeated(10, hail) + gl + fatima.get(language)) }
         }
-        else -> emptyList()
+        else -> reviewedClosingCycleStart(id, language, paragraphs)?.let { start ->
+            listOf(NovenaCountBlock(start + 2, listOf(pn, am, gl)))
+        } ?: emptyList()
     }
 }
 

@@ -190,7 +190,15 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
             val retainRubric = id != "novena-del-santo-manto-de-san-jose" || block == blocks.first()
             edits[i] = if (retainRubric) paragraphs[i] + "\n\n" + words else words
         }
-        else -> return text
+        else -> {
+            // The counter has already verified the entire approved local body.
+            // Do not infer an expansion for any unreviewed ID/language.
+            if (!hasReviewedClosingCycle(id, language)) return text
+            val i = blocks.singleOrNull()?.paragraph ?: return text
+            edits[i - 2] = pn
+            edits[i - 1] = am
+            edits[i] = gl
+        }
     }
     return paragraphs.mapIndexed { i, paragraph -> edits[i] ?: paragraph }
         .filter(String::isNotEmpty).joinToString("\n\n")

@@ -1,0 +1,95 @@
+package com.example
+
+import com.example.data.models.AppLanguage
+import com.example.data.repository.NovenaCatalog
+import com.example.ui.screens.CommonPrayer
+import com.example.ui.screens.commonPrayerText
+import com.example.ui.screens.hasReviewedClosingCycle
+import com.example.ui.screens.novenaCountBlocks
+import com.example.ui.screens.novenaCounterIdentity
+import com.example.ui.screens.novenaNarrationText
+import com.example.ui.screens.restoreNovenaCounts
+import org.junit.Assert.*
+import org.junit.Test
+
+class NovenaReviewedClosingCyclesTest {
+    private val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
+    private fun paragraphs(text: String) = text.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
+    private fun labels(lang: AppLanguage) = when (lang) {
+        AppLanguage.ES -> listOf("Padre nuestro.", "Dios te salve, María.", "Gloria al Padre.")
+        AppLanguage.EN -> listOf("Our Father", "Hail Mary", "Glory Be")
+        AppLanguage.PT -> listOf("Pai-Nosso.", "Ave-Maria.", "Glória ao Pai.")
+    }
+
+    @Test fun allReviewedDaysReciteExactlyOneCycleWithoutChangingOtherParagraphs() {
+        var pairs = 0
+        var days = 0
+        var ids = 0
+        var excludedLanguages = 0
+        for (entry in catalog.allNovenas) {
+            val approved = AppLanguage.entries.filter { hasReviewedClosingCycle(entry.id, it) }
+            if (approved.isEmpty()) continue
+            ids++
+            val n = catalog.preload(entry.id)
+            assertEquals((1..9).toList(), n.days.map { it.dayNumber })
+            for (lang in AppLanguage.entries) {
+                if (lang !in approved) {
+                    excludedLanguages++
+                    for (d in n.days) {
+                        val raw = d.prayer.get(lang)
+                        assertTrue(n.id, novenaCountBlocks(n.id, lang, paragraphs(raw)).isEmpty())
+                        assertEquals(n.id, raw, novenaNarrationText(n.id, lang, raw))
+                    }
+                    continue
+                }
+                pairs++
+                val names = labels(lang)
+                val formulas = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
+                    .map { commonPrayerText(it, lang) }
+                for (d in n.days) {
+                    val key = "${n.id} ${lang.code} D${d.dayNumber}"
+                    val raw = d.prayer.get(lang)
+                    val p = paragraphs(raw)
+                    val start = p.indices.single { p.drop(it).take(3) == names }
+                    val blocks = novenaCountBlocks(n.id, lang, p)
+                    assertEquals(key, 1, blocks.size)
+                    assertEquals(key, start + 2, blocks.single().paragraph)
+                    assertEquals(key, 3, blocks.single().steps.size)
+                    assertTrue(key, blocks.single().writtenParagraphs.isEmpty())
+                    val audio = paragraphs(novenaNarrationText(n.id, lang, raw))
+                    assertEquals(key, p.take(start) + formulas + p.drop(start + 3), audio)
+                    formulas.forEach { assertEquals(key, 1, audio.count { f -> f == it }) }
+                    if (d.editorialNote.get(lang).isNotBlank()) {
+                        assertFalse(key, audio.contains(d.editorialNote.get(lang)))
+                    }
+                    days++
+                    if (d.dayNumber != 1) continue
+                    val identity = novenaCounterIdentity(n.id, lang, d.dayNumber, raw, blocks)
+                    assertArrayEquals(intArrayOf(2), restoreNovenaCounts(listOf(identity, "2"), identity, blocks))
+                    for (changed in listOf(
+                        p.toMutableList().apply { set(start + 1, names[1] + "?") },
+                        p.toMutableList().apply { set(lastIndex, p.last() + "?") },
+                        p.toMutableList().apply { add(start, formulas.first()) },
+                        p.toMutableList().apply { set(2, names.first()) },
+                        p.toMutableList().apply { set(2, formulas.first()) },
+                        p.toMutableList().apply { set(2, p[2] + " " + formulas[1]) },
+                        p.toMutableList().apply { set(2, p[2] + "?") }
+                    )) {
+                        val text = changed.joinToString("\n\n")
+                        val rejected = novenaCountBlocks(n.id, lang, changed)
+                        assertTrue(key, rejected.isEmpty())
+                        assertEquals(key, text, novenaNarrationText(n.id, lang, text))
+                        val nextIdentity = novenaCounterIdentity(n.id, lang, d.dayNumber, text, rejected)
+                        assertNull(key, restoreNovenaCounts(listOf(identity, "2"), nextIdentity, rejected))
+                    }
+                    assertTrue(key, novenaCountBlocks("unreviewed-id", lang, p).isEmpty())
+                    assertEquals(key, raw, novenaNarrationText("unreviewed-id", lang, raw))
+                }
+            }
+        }
+        assertEquals(59, ids)
+        assertEquals(170, pairs)
+        assertEquals(1530, days)
+        assertEquals(7, excludedLanguages)
+    }
+}

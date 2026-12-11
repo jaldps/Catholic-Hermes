@@ -105,3 +105,7 @@ Verificación final del recorrido: sesión 72117, BUILD SUCCESSFUL en 7m42s, 2/2
 ## Protección adicional 222 ES — lote residual
 
 Guardia fail-closed para fórmula desarrollada dentro del mismo párrafo antes de la rúbrica: compara las primeras seis palabras de cada fórmula canónica sin distinguir mayúsculas o signos. No modifica cuerpo histórico ni promete reconocer cualquier variante. 81 escenarios sintéticos y regresiones reales. Sesión 51176 exit 0: 22/22 pruebas en cinco clases (NovenaPhase5Lot05Test, NovenaPhase3Lot24Test, NovenaPrayerCountersTest, NovenaNarrationTest, NovenaAssetIntegrityTest), 0 fallos/errores/omitidas. Sin prueba física. Ver residual-2026-12-11.
+
+## Lote 38 — cobertura ritual ampliada
+
+170 pares ID/idioma en 59 IDs, 1530 jornadas/idioma con contador y audio de un PN/AM/Gloria, tabla de huellas de cuerpo revisado y rechazo de alteraciones. 115 pares residuales de la cola anterior (113 otros contextos, 2 parciales), no exhaustiva. 24/24 pruebas dirigidas en siete clases, assembleDebug, sesión 36918 exit 0 (2m48s), XML 63498. Matriz y activos intactos, 23 omisiones + 14 enlaces. Encargo 176/178/200 al coordinador sincronizado 329f041e, recepción pendiente. [Evidencia](novena-source-evidence/lot38-2026-12-11/README.md). 68% provisional, seis fases abiertas; sin prueba física ni publicación oficial.
