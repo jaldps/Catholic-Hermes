@@ -22,4 +22,10 @@ Se propone aceptar la exclusión documentada como resolución individual, no com
 
 ## Control
 
-143: 9 jornadas candidatas, 27 campos prayer completos, 1 texto distinto por idioma, 3 invocaciones y 3 oraciones comunes por jornada. En el activo se mantienen 9 jornadas vacías. 232: 144 jornadas vacías conservadas. Ningún cambio en el catálogo, manifiesto, disponibilidad, fechas o progreso persistido. Crítica independiente pendiente.
+143: 9 jornadas candidatas, 27 campos prayer completos, 1 texto distinto por idioma, 3 invocaciones y 3 oraciones comunes por jornada. En el activo se mantienen 9 jornadas vacías. 232: 144 jornadas vacías conservadas. Ningún cambio en el catálogo, manifiesto, disponibilidad, fechas o progreso persistido. Crítica independiente documental favorable; decisión de activación o exclusión reservada al coordinador.
+
+## Segunda lectura independiente y correcciones
+
+143: cotejada la página 158 del testigo digital y las traducciones. Se desarrollan las tres oraciones comunes mediante las fórmulas tradicionales ya presentes en el rosario de la aplicación, y se incorpora en cada jornada una nota separada de contexto ecuménico (la expresión histórica no juzga la fe de los cristianos separados). Candidato completo, sin activar. SHA-256: FDC296E2C037FE53B0A2C8DA8D00F5D7C710675E283E70C2FF8F322580C93ACB.
+
+232: segunda lectura favorable a la exclusión estable documentada, conforme a la nota doctrinal CEE citada; no se atribuye a la CEE un veto nominal a la aplicación. Ratificación competente y del coordinador pendiente.
