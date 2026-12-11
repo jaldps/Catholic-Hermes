@@ -536,6 +536,58 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
                 abbreviated(listOf(NovenaCountBlock(start + 2, listOf(pn, am, gl)))) { start }
             else emptyList()
         }
+        "novena-a-la-preciosa-sangre", "novena-a-la-santa-cruz",
+        "novena-a-la-virgen-de-los-desamparados", "novena-a-los-martires-ingleses",
+        "novena-a-los-santos-cosme-y-damian", "novena-a-los-santos-felipe-y-santiago",
+        "novena-a-los-santos-inocentes", "novena-a-maria-auxiliadora",
+        "novena-a-nuestra-senora-de-champion", "novena-a-nuestra-senora-de-czestochowa",
+        "novena-a-san-esteban", "novena-a-san-vicente-ferrer" -> {
+            // Reviewed single closing cycle, not an inference from a saint's name.
+            // All nine days of each listed language have these exact anchors.
+            if (id == "novena-a-la-virgen-de-los-desamparados" && language == AppLanguage.ES) return emptyList()
+            val sign = tr("En el nombre del Padre, y del Hijo, y del Espíritu Santo.", "In the Name of the Father, and of the Son, and of the Holy Spirit.", "Em nome do Pai, do Filho e do Espírito Santo.")
+            val amen = tr("Amén.", "Amen.", "Amém.")
+            val intention = tr("(menciona tu petición aquí…)", "(mention request here…)", "(mencione o pedido aqui…)")
+            val sequence = listOf(tr("Padre nuestro.", "Our Father", "Pai-Nosso."),
+                tr("Dios te salve, María.", "Hail Mary", "Ave-Maria."),
+                tr("Gloria al Padre.", if (id == "novena-a-la-preciosa-sangre") "Glory be" else "Glory Be", "Glória ao Pai."))
+            val start = when (id) {
+                "novena-a-la-preciosa-sangre" -> 13
+                "novena-a-la-santa-cruz", "novena-a-san-esteban" -> 7
+                "novena-a-la-virgen-de-los-desamparados" -> 22
+                "novena-a-los-martires-ingleses", "novena-a-los-santos-cosme-y-damian" -> 11
+                "novena-a-los-santos-felipe-y-santiago", "novena-a-los-santos-inocentes" -> 12
+                "novena-a-maria-auxiliadora" -> 17
+                "novena-a-nuestra-senora-de-champion" -> 9
+                "novena-a-nuestra-senora-de-czestochowa" -> 23
+                else -> 10 // Vincent Ferrer: after the newly restored invocation.
+            }
+            val tail = when (id) {
+                "novena-a-la-preciosa-sangre" -> listOf(tr("Jesús crucificado, ten misericordia de mí.", "Jesus, Crucified, have mercy on me.", "Jesus Crucificado, tende piedade de mim."))
+                "novena-a-la-santa-cruz", "novena-a-san-vicente-ferrer" -> emptyList()
+                "novena-a-la-virgen-de-los-desamparados" -> listOf(tr("", "Our Lady of the Forsaken, pray for us!", "Nossa Senhora dos Desamparados, rogai por nós!"))
+                "novena-a-los-martires-ingleses" -> listOf(tr("¡Santos Mártires Ingleses, rogad por nosotros!", "Holy English Martyrs, pray for us!", "Santos Mártires Ingleses, rogai por nós!"))
+                "novena-a-los-santos-cosme-y-damian" -> listOf(tr("¡Santos Cosme y Damián, rogad por nosotros!", "Sts Cosmas and Damian, pray for us!", "Santos Cosme e Damião, rogai por nós!"))
+                "novena-a-los-santos-felipe-y-santiago" -> listOf(tr("¡Santos Felipe y Santiago, rogad por nosotros!", "Saints Philip and James, pray for us!", "Santos Filipe e Tiago, rogai por nós!"))
+                "novena-a-los-santos-inocentes" -> listOf(tr("¡Santos Inocentes, rogad por nosotros!", "Holy Innocents, pray for us!", "Santos Inocentes, rogai por nós!"))
+                "novena-a-maria-auxiliadora" -> listOf(tr("María Auxiliadora de los Cristianos, ¡ruega por nosotros!", "Mary, Help of Christians, pray for us!", "Maria Auxílio dos Cristãos, rogai por nós!"))
+                "novena-a-nuestra-senora-de-champion" -> listOf(tr("¡Nuestra Señora de Champion, ruega por nosotros!", "Our Lady of Champion, pray for us!", "Nossa Senhora de Champion, rogai por nós!"))
+                "novena-a-nuestra-senora-de-czestochowa" -> listOf(tr("Nuestra Señora de Czestochowa, ruega por nosotros.", "Our Lady of Czestochowa, pray for us!", "Nossa Senhora de Czestochowa, rogai por nós!"))
+                else -> List(3) { tr("San Esteban, ruega por nosotros.", "Saint Stephen, Pray for us.", "Santo Estêvão, rogai por nós.") }
+            } + listOf(sign, amen)
+            val previous = paragraphs.getOrNull(start - 1)
+            val previousMatches = when (id) {
+                "novena-a-los-santos-felipe-y-santiago", "novena-a-maria-auxiliadora" -> previous == intention
+                "novena-a-san-vicente-ferrer" -> previous == tr("San Vicente Ferrer, ruega por nosotros.", "St. Vincent Ferrer, pray for us.", "São Vicente Ferrer, rogai por nós.")
+                else -> previous?.endsWith(amen) == true
+            }
+            if (paragraphs.size == start + 3 + tail.size && paragraphs.take(2) == listOf(sign, amen) &&
+                paragraphs.subList(start, start + 3) == sequence && paragraphs.drop(start + 3) == tail &&
+                previousMatches && sequence.all { label -> paragraphs.count { it == label } == 1 } &&
+                cycle.none { it in paragraphs })
+                abbreviated(listOf(NovenaCountBlock(start + 2, listOf(pn, am, gl)))) { start }
+            else emptyList()
+        }
         "novena-a-nuestra-senora-de-lourdes" -> when (language) {
             AppLanguage.ES -> exact("Tres Avemarías y un Gloria. Pedir la gracia que se desea obtener con esta novena.", repeated(3, hail) + gl)
             AppLanguage.PT -> exact("Três Ave-Marias e um Glória. Pedir a graça que se deseja obter com esta novena.", repeated(3, hail) + gl)

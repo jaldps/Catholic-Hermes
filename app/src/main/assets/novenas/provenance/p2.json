@@ -510,63 +510,64 @@
     ]
   },
   {
-    "id": "novena-a-san-esteban",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Esteban fue uno de los siete diáconos elegidos por la comunidad de Jerusalén para el servicio de las mesas (Hch 6,1-6). Lleno de gracia y del Espíritu, predicó con valentía; acusado ante el Sanedrín, pronunció un largo discurso (Hch 7) y, al contemplar «los cielos abiertos», fue apedreado fuera de la ciudad, rezando: «Señor Jesús, recibe mi espíritu» y «no les tengas en cuenta este pecado» (Hch 7,55-60). Saulo, el futuro Pablo, aprobaba su muerte. Es el protomártir, primer mártir cristiano conocido. La Iglesia celebra su fiesta el 26 de diciembre, al día siguiente de la Navidad, como signo de que el nacimiento del Señor conduce al testimonio. Esta novena puede comenzar el 17 de diciembre.",
-      "en": "Stephen was one of the seven deacons chosen by the Jerusalem community to serve at tables (Acts 6:1-6). Full of grace and of the Spirit, he preached boldly; accused before the Sanhedrin, he gave a long speech (Acts 7) and, seeing \"the heavens opened\", was stoned outside the city, praying: \"Lord Jesus, receive my spirit\" and \"Lord, do not hold this sin against them\" (Acts 7:55-60). Saul, the future Paul, approved of his death. He is the protomartyr, the first known Christian martyr. The Church celebrates his feast on 26 December, the day after Christmas, as a sign that the Lord\u0027s birth leads to witness. This novena may begin on 17 December.",
-      "pt": "Estêvão foi um dos sete diáconos escolhidos pela comunidade de Jerusalém para o serviço das mesas (At 6,1-6). Cheio de graça e do Espírito, pregou com coragem; acusado diante do Sinédrio, pronunciou um longo discurso (At 7) e, ao contemplar «os céus abertos», foi apedrejado fora da cidade, rezando: «Senhor Jesus, recebe o meu espírito» e «não lhes imputes este pecado» (At 7,55-60). Saulo, o futuro Paulo, aprovava sua morte. É o protomártir, primeiro mártir cristão conhecido. A Igreja celebra sua festa em 26 de dezembro, no dia seguinte ao Natal, como sinal de que o nascimento do Senhor conduz ao testemunho. Esta novena pode começar em 17 de dezembro."
-    },
-    "approval": {
-      "es": "Fiesta el 26 de diciembre en el Calendario Romano General.",
-      "en": "Feast on 26 December in the General Roman Calendar.",
-      "pt": "Festa em 26 de dezembro no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Hechos de los Apóstoles 6-7",
-      "Calendario Romano General, 26 dic.",
-      "https://columban.org/prayers/prayer-st-stephen",
-      "https://ssparish.org/about-us",
-      "https://saintmichaelusa.org/1226-st-stephen/"
-    ]
+      "id":  "novena-a-san-esteban",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Forma común de autor desconocido, con la súplica de perseverancia y vida eterna restituida según el folleto Saint Michael Center (2025, p. 1). ES/PT del pasaje nuevo son traducciones propias.",
+                     "en":  "Repeated form of unknown authorship with the petition for perseverance and eternal life restored from the Saint Michael Center leaflet (2025, p. 1). Spanish and Portuguese of the restored passage are our own translations.",
+                     "pt":  "Forma comum de autoria desconhecida, com a súplica de perseverança e vida eterna restituída do folheto Saint Michael Center (2025, p. 1). ES/PT do trecho novo são traduções próprias."
+                 },
+      "history":  {
+                      "es":  "Esteban fue uno de los siete diáconos elegidos por la comunidad de Jerusalén para el servicio de las mesas (Hch 6,1-6). Lleno de gracia y del Espíritu, predicó con valentía; acusado ante el Sanedrín, pronunció un largo discurso (Hch 7) y, al contemplar «los cielos abiertos», fue apedreado fuera de la ciudad, rezando: «Señor Jesús, recibe mi espíritu» y «no les tengas en cuenta este pecado» (Hch 7,55-60). Saulo, el futuro Pablo, aprobaba su muerte. Es el protomártir, primer mártir cristiano conocido. La Iglesia celebra su fiesta el 26 de diciembre, al día siguiente de la Navidad, como signo de que el nacimiento del Señor conduce al testimonio. Esta novena puede comenzar el 17 de diciembre.",
+                      "en":  "Stephen was one of the seven deacons chosen by the Jerusalem community to serve at tables (Acts 6:1-6). Full of grace and of the Spirit, he preached boldly; accused before the Sanhedrin, he gave a long speech (Acts 7) and, seeing \"the heavens opened\", was stoned outside the city, praying: \"Lord Jesus, receive my spirit\" and \"Lord, do not hold this sin against them\" (Acts 7:55-60). Saul, the future Paul, approved of his death. He is the protomartyr, the first known Christian martyr. The Church celebrates his feast on 26 December, the day after Christmas, as a sign that the Lord\u0027s birth leads to witness. This novena may begin on 17 December.",
+                      "pt":  "Estêvão foi um dos sete diáconos escolhidos pela comunidade de Jerusalém para o serviço das mesas (At 6,1-6). Cheio de graça e do Espírito, pregou com coragem; acusado diante do Sinédrio, pronunciou um longo discurso (At 7) e, ao contemplar «os céus abertos», foi apedrejado fora da cidade, rezando: «Senhor Jesus, recebe o meu espírito» e «não lhes imputes este pecado» (At 7,55-60). Saulo, o futuro Paulo, aprovava sua morte. É o protomártir, primeiro mártir cristão conhecido. A Igreja celebra sua festa em 26 de dezembro, no dia seguinte ao Natal, como sinal de que o nascimento do Senhor conduz ao testemunho. Esta novena pode começar em 17 de dezembro."
+                  },
+      "approval":  {
+                       "es":  "Fiesta el 26 de diciembre en el Calendario Romano General.",
+                       "en":  "Feast on 26 December in the General Roman Calendar.",
+                       "pt":  "Festa em 26 de dezembro no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Hechos de los Apóstoles 6-7",
+                      "Calendario Romano General, 26 dic.",
+                      "https://columban.org/prayers/prayer-st-stephen",
+                      "https://ssparish.org/about-us",
+                      "https://saintmichaelusa.org/1226-st-stephen/",
+                      "https://saintmichaelusa.org/wp-content/uploads/2025/11/1226-St-Stephen-2p-LETTER-20251127.pdf"
+                  ]
   },
   {
     "id": "novena-a-san-expedito",

@@ -699,63 +699,64 @@
     ]
   },
   {
-    "id": "novena-a-san-vicente-ferrer",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción a un santo canonizado (1455); texto de la novena de autor y fecha desconocidos.",
-      "en": "Devotion to a canonized saint (1455); the novena text itself is of unknown author and date.",
-      "pt": "Devoção a um santo canonizado (1455); texto da novena de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "Vicente Ferrer nació en Valencia en 1350 e ingresó en la Orden de Predicadores. Teólogo y predicador, recorrió durante años España, Francia, Italia y otros países llamando a la conversión y a la preparación para el juicio final, con gran fruto pastoral. Intervino en el Compromiso de Caspe (1412) y en el Cisma de Occidente, en el que apoyó primero al papa de Aviñón y luego procuró la unidad de la Iglesia. Murió en Vannes (Bretaña) el 5 de abril de 1419 y fue canonizado por Calixto III en 1455. Su fiesta es el 5 de abril. Es patrono de Valencia y su novena se reza por la conversión y por quienes predican la Palabra.",
-      "en": "Vincent Ferrer was born in Valencia in 1350 and joined the Order of Preachers. A theologian and preacher, he traveled for years through Spain, France, Italy and other countries calling people to conversion and to readiness for the last judgment, with great pastoral fruit. He took part in the Compromise of Caspe (1412) and in the Western Schism, in which he first supported the Avignon pope and later worked for the unity of the Church. He died at Vannes, Brittany, on 5 April 1419 and was canonized by Callixtus III in 1455. His feast is 5 April. He is patron of Valencia, and his novena is prayed for conversion and for those who preach the Word.",
-      "pt": "Vicente Ferrer nasceu em Valência em 1350 e ingressou na Ordem dos Pregadores. Teólogo e pregador, percorreu durante anos Espanha, França, Itália e outros países chamando à conversão e à preparação para o juízo final, com grande fruto pastoral. Participou do Compromisso de Caspe (1412) e do Cisma do Ocidente, no qual apoiou primeiro o papa de Avinhão e depois procurou a unidade da Igreja. Morreu em Vannes (Bretanha) em 5 de abril de 1419 e foi canonizado por Calisto III em 1455. Sua festa é 5 de abril. É padroeiro de Valência e sua novena é rezada pela conversão e por quem prega a Palavra."
-    },
-    "approval": {
-      "es": "Canonizado por Calixto III en 1455. Memoria libre el 5 de abril en el Calendario Romano General.",
-      "en": "Canonized by Callixtus III in 1455. Optional memorial on 5 April in the General Roman Calendar.",
-      "pt": "Canonizado por Calisto III em 1455. Memória facultativa em 5 de abril no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Martirologio Romano (2004), 5 de abril",
-      "Orden de Predicadores, sitio oficial",
-      "https://columban.org/prayers/prayer-st-vincent-ferrer-0",
-      "https://saintmichaelusa.org/0405-st-vincent-ferrer/",
-      "https://archive.org/download/theraccoltaorcol00unknuoft/page/n343.jpg"
-    ]
+      "id":  "novena-a-san-vicente-ferrer",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Forma común de autor desconocido, con súplica de intercesión, invocación y un Padrenuestro, Avemaría y Gloria restituidos del folleto Saint Michael Center (2026, p. 1). ES/PT de la súplica son traducciones propias. La Raccolta de 1910, n. 364, contiene otra oración y no se mezcla.",
+                     "en":  "Repeated form of unknown authorship with the petition, invocation and one Our Father, Hail Mary and Glory Be restored from the Saint Michael Center leaflet (2026, p. 1). Spanish and Portuguese of the petition are our own translations. The 1910 Raccolta, no. 364, contains a distinct prayer and is not merged.",
+                     "pt":  "Forma comum de autoria desconhecida, com súplica, invocação e um Pai-Nosso, Ave-Maria e Glória restituídos do folheto Saint Michael Center (2026, p. 1). ES/PT da súplica são traduções próprias. A Raccolta de 1910, n. 364, contém outra oração e não se mistura."
+                 },
+      "history":  {
+                      "es":  "Vicente Ferrer nació en Valencia en 1350 e ingresó en la Orden de Predicadores. Teólogo y predicador, recorrió durante años España, Francia, Italia y otros países llamando a la conversión y a la preparación para el juicio final, con gran fruto pastoral. Intervino en el Compromiso de Caspe (1412) y en el Cisma de Occidente, en el que apoyó primero al papa de Aviñón y luego procuró la unidad de la Iglesia. Murió en Vannes (Bretaña) el 5 de abril de 1419 y fue canonizado por Calixto III en 1455. Su fiesta es el 5 de abril. Es patrono de Valencia y su novena se reza por la conversión y por quienes predican la Palabra.",
+                      "en":  "Vincent Ferrer was born in Valencia in 1350 and joined the Order of Preachers. A theologian and preacher, he traveled for years through Spain, France, Italy and other countries calling people to conversion and to readiness for the last judgment, with great pastoral fruit. He took part in the Compromise of Caspe (1412) and in the Western Schism, in which he first supported the Avignon pope and later worked for the unity of the Church. He died at Vannes, Brittany, on 5 April 1419 and was canonized by Callixtus III in 1455. His feast is 5 April. He is patron of Valencia, and his novena is prayed for conversion and for those who preach the Word.",
+                      "pt":  "Vicente Ferrer nasceu em Valência em 1350 e ingressou na Ordem dos Pregadores. Teólogo e pregador, percorreu durante anos Espanha, França, Itália e outros países chamando à conversão e à preparação para o juízo final, com grande fruto pastoral. Participou do Compromisso de Caspe (1412) e do Cisma do Ocidente, no qual apoiou primeiro o papa de Avinhão e depois procurou a unidade da Igreja. Morreu em Vannes (Bretanha) em 5 de abril de 1419 e foi canonizado por Calisto III em 1455. Sua festa é 5 de abril. É padroeiro de Valência e sua novena é rezada pela conversão e por quem prega a Palavra."
+                  },
+      "approval":  {
+                       "es":  "Canonizado por Calixto III en 1455. Memoria libre el 5 de abril en el Calendario Romano General.",
+                       "en":  "Canonized by Callixtus III in 1455. Optional memorial on 5 April in the General Roman Calendar.",
+                       "pt":  "Canonizado por Calisto III em 1455. Memória facultativa em 5 de abril no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Martirologio Romano (2004), 5 de abril",
+                      "Orden de Predicadores, sitio oficial",
+                      "https://columban.org/prayers/prayer-st-vincent-ferrer-0",
+                      "https://saintmichaelusa.org/0405-st-vincent-ferrer/",
+                      "https://archive.org/download/theraccoltaorcol00unknuoft/page/n343.jpg",
+                      "https://saintmichaelusa.org/wp-content/uploads/2021/04/0405-St.-Vincent-Ferrer-2p-LETTER-R1R-20260107.pdf"
+                  ]
   },
   {
     "id": "novena-a-santa-abigail",
