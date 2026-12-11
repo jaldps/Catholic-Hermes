@@ -858,61 +858,62 @@
     ]
   },
   {
-    "id": "novena-a-santo-tomas-becket",
-    "status": "modern",
-    "origin": {
-      "es": "Autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Author and date unknown; modern devotional composition.",
-      "pt": "Autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Tomás Becket nació en Londres hacia 1118. Fue canciller del rey Enrique II y, en 1162, arzobispo de Canterbury. Defendió la libertad de la Iglesia frente a las pretensiones del rey (Constituciones de Clarendon, 1164) y tuvo que exiliarse en Francia. Al volver a Inglaterra fue asesinado en su catedral por cuatro caballeros el 29 de diciembre de 1170. Fue canonizado por Alejandro III en 1173 y su sepulcro se convirtió en uno de los grandes lugares de peregrinación de Europa. Su memoria libre es el 29 de diciembre. La novena es un texto devocional moderno.",
-      "en": "Thomas Becket was born in London around 1118. He was chancellor to King Henry II and, in 1162, Archbishop of Canterbury. He defended the Church\u0027s freedom against the king\u0027s claims (Constitutions of Clarendon, 1164) and had to go into exile in France. On returning to England he was murdered in his cathedral by four knights on December 29, 1170. He was canonized by Alexander III in 1173 and his tomb became one of Europe\u0027s great pilgrimage sites. His optional memorial is December 29. The novena is a modern devotional text.",
-      "pt": "Tomás Becket nasceu em Londres por volta de 1118. Foi chanceler do rei Henrique II e, em 1162, arcebispo de Cantuária. Defendeu a liberdade da Igreja diante das pretensões do rei (Constituições de Clarendon, 1164) e precisou exilar-se na França. Ao voltar à Inglaterra, foi assassinado em sua catedral por quatro cavaleiros em 29 de dezembro de 1170. Foi canonizado por Alexandre III em 1173 e seu túmulo tornou-se um dos grandes lugares de peregrinação da Europa. Sua memória facultativa é 29 de dezembro. A novena é um texto devocional moderno."
-    },
-    "approval": {
-      "es": "Memoria libre de santo Tomás Becket el 29 de diciembre en el Calendario Romano General; canonizado en 1173.",
-      "en": "Optional memorial of St. Thomas Becket on December 29 in the General Roman Calendar; canonized in 1173.",
-      "pt": "Memória facultativa de são Tomás Becket em 29 de dezembro no Calendário Romano Geral; canonizado em 1173."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Martirologio Romano (2004), 29 de diciembre",
-      "Calendario Romano General",
-      "https://saintmichaelusa.org/1229-st-thomas-becket/"
-    ]
+      "id":  "novena-a-santo-tomas-becket",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Oración devocional moderna atribuida por el folleto Saint Michael Center (2025, p. 1) a una religiosa clarisa de clausura no identificada; fecha original desconocida. Solo la súplica restituida en ES/PT es traducción propia, no oficial.",
+                     "en":  "Modern devotional prayer attributed by the Saint Michael Center leaflet (2025, p. 1) to an unnamed cloistered Poor Clare nun; original date unknown. Only the restored petition in ES/PT is our own unofficial translation.",
+                     "pt":  "Oração devocional moderna atribuída pelo folheto Saint Michael Center (2025, p. 1) a uma religiosa clarissa de clausura não identificada; data original desconhecida. Apenas a súplica restituída em ES/PT é tradução própria, não oficial."
+                 },
+      "history":  {
+                      "es":  "Tomás Becket nació en Londres hacia 1118. Fue canciller del rey Enrique II y, en 1162, arzobispo de Canterbury. Defendió la libertad de la Iglesia frente a las pretensiones del rey (Constituciones de Clarendon, 1164) y tuvo que exiliarse en Francia. Al volver a Inglaterra fue asesinado en su catedral por cuatro caballeros el 29 de diciembre de 1170. Fue canonizado por Alejandro III en 1173 y su sepulcro se convirtió en uno de los grandes lugares de peregrinación de Europa. Su memoria libre es el 29 de diciembre. La novena es un texto devocional moderno.",
+                      "en":  "Thomas Becket was born in London around 1118. He was chancellor to King Henry II and, in 1162, Archbishop of Canterbury. He defended the Church\u0027s freedom against the king\u0027s claims (Constitutions of Clarendon, 1164) and had to go into exile in France. On returning to England he was murdered in his cathedral by four knights on December 29, 1170. He was canonized by Alexander III in 1173 and his tomb became one of Europe\u0027s great pilgrimage sites. His optional memorial is December 29. The novena is a modern devotional text.",
+                      "pt":  "Tomás Becket nasceu em Londres por volta de 1118. Foi chanceler do rei Henrique II e, em 1162, arcebispo de Cantuária. Defendeu a liberdade da Igreja diante das pretensões do rei (Constituições de Clarendon, 1164) e precisou exilar-se na França. Ao voltar à Inglaterra, foi assassinado em sua catedral por quatro cavaleiros em 29 de dezembro de 1170. Foi canonizado por Alexandre III em 1173 e seu túmulo tornou-se um dos grandes lugares de peregrinação da Europa. Sua memória facultativa é 29 de dezembro. A novena é um texto devocional moderno."
+                  },
+      "approval":  {
+                       "es":  "Memoria libre de santo Tomás Becket el 29 de diciembre en el Calendario Romano General; canonizado en 1173.",
+                       "en":  "Optional memorial of St. Thomas Becket on December 29 in the General Roman Calendar; canonized in 1173.",
+                       "pt":  "Memória facultativa de são Tomás Becket em 29 de dezembro no Calendário Romano Geral; canonizado em 1173."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La intercesión se pide conforme a la voluntad de Dios. La oración por la salud no garantiza curaciones ni sustituye la atención médica; la fidelidad a Cristo no exige buscar daño ni permanecer en peligro.",
+                           "en":  "Intercession is sought according to God’s will. Prayer for health does not guarantee healing or replace medical care; fidelity to Christ does not require seeking harm or remaining in danger.",
+                           "pt":  "A intercessão é pedida conforme a vontade de Deus. A oração pela saúde não garante a cura nem substitui os cuidados médicos; a fidelidade a Cristo não exige buscar dano nem permanecer em perigo."
+                       },
+      "sources":  [
+                      "Martirologio Romano (2004), 29 de diciembre",
+                      "Calendario Romano General",
+                      "https://saintmichaelusa.org/1229-st-thomas-becket/",
+                      "https://saintmichaelusa.org/wp-content/uploads/2025/11/1229-St-Thomas-Becket-2p-LETTER-20251128.pdf"
+                  ]
   },
   {
     "id": "novena-a-santo-tomas-de-aquino",
