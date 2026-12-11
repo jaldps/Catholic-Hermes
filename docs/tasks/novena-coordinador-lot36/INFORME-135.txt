@@ -1,0 +1,56 @@
+INFORME 135 - Novena a San Vicente Ferrer (hueco: súplica de intercesión)
+Consulta de fuentes: 2026-12-11
+
+RESULTADO: CANDIDATO LISTO. Se restaura la súplica en EN (fuente), y ES/PT (traducción propia).
+Hay UNA salvedad de derechos que el dueño debe decidir (ver "Aviso de derechos").
+
+1. FUENTE USADA
+- Saint Michael Center for the Blessed Virgin Mary (Honolulu), folleto PDF de 2 páginas «0405 St. Vincent Ferrer», edición LETTER (R1R, 7-1-2026) y A4 (13-1-2026). Ambas variantes traen el mismo texto del hueco.
+  PDF: https://saintmichaelusa.org/wp-content/uploads/2021/04/0405-St.-Vincent-Ferrer-2p-LETTER-R1R-20260107.pdf
+  PDF A4: https://saintmichaelusa.org/wp-content/uploads/2021/04/0405-St.-Vincent-Ferrer-2p-A4-20260113.pdf
+  Página: https://saintmichaelusa.org/vincent-ferrer/  (misma oración; también /0405-st-vincent-ferrer/)
+- Ubicación: página 1, sección «St. Vincent Ferrer Novena», segunda parte. Texto EN literal:
+  "Glorious Saint Vincent Ferrer, let not our hope and confidence in your protection be deceived. Intercede for us before the throne of God. Watch over our eternal welfare. If our trials and tribulations in this world multiply, may they serve to give us spiritual joy and happiness. If God will only grant us the grace of ever increasing patience to the end that we may save our souls. Amen."
+- La oración completa del folleto coincide con el cuerpo vigente (inicio «O Saint Vincent Ferrer, our guardian...», «inexhaustible fountain of grace», «even more effective now that you are in heaven...», intención personal, cierre). Solo el hueco difiere.
+
+2. AVISO DE DERECHOS
+- PDF (ambas ediciones, extraído con pdftotext): sin ©, «all rights reserved» ni «copyright» en ningún punto. Solo datos de contacto del Centro. Sin aviso de derechos visible en el PDF (consulta 2026-12-11).
+- Sitio web (saintmichaelusa.org): pie genérico de plantilla «© 2025. Saint Michael Center for the Blessed Virgin Mary.» Sin «all rights reserved». Es el © de todo el sitio, no una reserva específica del folleto ni de la oración.
+- DECISIÓN PARA EL DUEÑO: el © del pie del sitio es un © expreso a nivel de sitio. Lo traté como NO aplicable al PDF (que carece de aviso) y a la oración (una súplica de una frase en una devoción tradicional anónima). Si el dueño considera que el © del pie basta para descalificar, la fuente cae y el estado vuelve a bloqueo (ver §6).
+- No afirmo «dominio público». Solo: sin aviso de derechos visible en el PDF.
+
+3. FUENTES DESCARTADAS
+- columban.org (Columban): «All rights reserved». Solo para localizar. No copiado.
+- novenaprayer.com: «All Rights Reserved to Novena Prayer»: texto con el hueco, pero descalificado. No usado.
+- catholicculture.org: © Trinity Communications; ni siquiera contiene la súplica.
+- praymorenovenas.com: © 2010-2026 All Rights Reserved; no contiene la frase.
+- PDFs de Mother Cabrini Academy y svf.newsite.2020 (Novena a San Vicente): otras oraciones (Raccolta 522/523), sin la súplica.
+- Búsquedas archive.org full-text «eternal welfare»+«Vincent Ferrer»: 0 resultados. Google Books API: cuota agotada (429); el feed Atom devolvió 1 volumen (MqKb0gEACAAJ), sin fragmento: no verificado, no usado. No se halló libro antiguo con esta redacción.
+
+4. QUÉ SE RESTAURÓ (diff por día frente al vigente)
+Días 1 a 9 idénticos entre sí; en cada uno, campos meditation y prayer (es/en/pt):
+ Tras «...no permitas que nuestra esperanza y confianza en tu protección queden defraudadas.» se añade, en el MISMO párrafo (como en la fuente):
+  ES: «Intercede por nosotros ante el trono de Dios. Vela por nuestro bienestar eterno.»  (traducción propia, fiel)
+  EN: «Intercede for us before the throne of God. Watch over our eternal welfare.»  (literal de la fuente)
+  PT: «Intercedei por nós diante do trono de Deus. Velai pelo nosso bem-estar eterno.»  (traducción propia, tratamiento «vós» como el resto del cuerpo PT)
+ editorialNote (es/en/pt) reescrita en los 9 días: ya no dice que la súplica falta; declara la fuente, la traducción propia, y mantiene la mención de la Raccolta (no fusionada) y la cautela sobre favores.
+ editorialSourceUrl (día 1): columban.org -> https://saintmichaelusa.org/vincent-ferrer/
+ Nada más cambia (theme, scripture, intentionGuidance, demás párrafos intactos). Formato del candidato: 2 espacios, LF, UTF-8 sin escapar (el vigente era compacto en una línea; el reformateo es solo de espacios).
+
+5. DUDAS / VARIANTES NO ALTERADAS
+- Cierre: la fuente dice «If God will only grant us the grace of ever increasing patience»; el vigente (EN) «May God grant us the grace of ever increasing patience». Variante de redacción; no se tocó (conservar párrafo vigente). Igual «Amen» sin punto en el EN vigente.
+- La fuente tiene el error «with and inexhaustible» y «our eternal Father» con comas; el vigente ya lo tiene normalizado. Sin cambio.
+- «Watch over our eternal welfare»: traduje «bienestar eterno» / «bem-estar eterno». Alternativa válida: «bien eterno» (la nota anterior del cuerpo vigente decía «bien eterno»); el dueño puede preferirla.
+- No se verificó ningún libro impreso antiguo con esta frase; la fuente es un folleto de 2026, de transmisión moderna. No se comprobó autoría original de la oración.
+- La Raccolta 1910 n.º 364 (p. 324) NO se incorporó (otra plegaria). Solo mencionada en la nota, como antes.
+
+6. SI EL DUEÑO RECHAZA EL © DEL SITIO (bloqueo + alternativa)
+ Bloqueo: los únicos testigos completos con la súplica son Columban (©/ARR), novenaprayer.com (ARR) y el sitio/PDF de Saint Michael Center (© de pie de sitio; PDF sin aviso).
+ Alternativa sin activar: dejar el cuerpo vigente (sin la frase) y conservar la nota actual; o la oración Raccolta 1910 n.º 364 como variante aparte (archive.org/details/theraccoltaorcol00unknuoft), cotejable con el texto djvu de la edición impresa en la fuente, como oración distinta, no restitución.
+
+7. QUÉ COMPROBÉ Y QUÉ NO
+ Comprobé: texto del PDF (2 ediciones) y de la página, con descarga y extracción propias; ausencia de ©/ARR en los PDFs; © de pie de sitio; coincidencia de la oración con el vigente; que el candidato difiere del vigente solo en los campos listados (script de comparación).
+ No comprobé: edición impresa antigua; vigencia de permisos del Centro; autoría; nada de dispositivo ni sitio en vivo más allá de la descarga. Traducciones ES/PT sin revisión por hablante nativo externo. No contacté a terceros.
+
+SHA-256 de 135-candidate.json:
+8a93a23a8368cce4b3139619795ebe1debe401c239303b482806827544ad6c12

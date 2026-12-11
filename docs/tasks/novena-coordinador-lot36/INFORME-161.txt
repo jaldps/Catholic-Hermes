@@ -1,0 +1,101 @@
+INFORME 161 - Novena a Santa Genoveva (consulta 2026-12-11)
+
+1. RESULTADO
+Candidato entregado: 161-candidate.json. Se restaura, en los 9 días, la súplica inicial
+por París, la patria y los fieles, como párrafo nuevo justo tras la primera línea
+vigente (traducción propia ES/EN/PT del francés; ver 4).
+
+2. FUENTE Y ORIGEN
+Texto francés: «Prière des Parisiens à leur sainte patronne, chaque 3 janvier».
+ a) Hozana (https://hozana.org/saints/sainte-genevieve; WebFetch). Contiene las tres líneas
+    del hueco, en ese orden, con «Sainte Geneviève,» antes de «Vous qui par les veilles…» y
+    la línea «Vous qui guérissiez les aveugles et chassiez les…» después. Sin aviso de
+    derechos visible en la página ni autor del texto (pie: «Association Hozana», Lyon;
+    «actualizado 25/02/2026»). Lista tres fuentes (dioceseauxarmees.fr/saint-du-jour/26/11/…,
+    unjourdeplusaparis.com, nominis.cef.fr). dioceseauxarmees.fr: HTTP 502 al consultarlo; no
+    verificado que ahí esté la oración. El HTML crudo de Hozana no trae el texto (se
+    renderiza por JS), así que la lectura es la del WebFetch, que no permite citar
+    íntegro; el texto completo lo cotejé con (b).
+ b) Testigo con texto completo y más antiguo hallado: blog «Sur les Pas des Saints»,
+    entrada «3 janvier 2008 - Sainte Geneviève»
+    (https://surlespasdessaints.over-blog.com/article-15249145.html; curl, texto extraído
+    del HTML). Dentro de una neuvaine 3-11 enero, bajo «PRIERE A SAINTE GENEVIEVE»:
+    «Sainte Geneviève, vous qui par les veilles, les pénitences et la prière, assuriez la
+    protection de Lutèce, intercédez auprès de Dieu pour Paris, pour notre Patrie, pour les
+    foyers chrétiens et les âmes consacrées. Vous qui guérissiez les aveugles et chassiez les
+    démons, obtenez-nous la lumière de Dieu et rendez-nous plus forts dans les tentations. Vous
+    qui aviez d'abord le souci des pauvres, protégez les malades, les isolés, les chômeurs.
+    Vous qui résistiez aux armées et encouragiez les assiégés, donnez-nous le sens de la
+    vérité et de la justice. Vous qui à travers les siècles n'avez jamais cessé de veiller sur
+    Paris, aidez-nous à garder la grandeur et le rayonnement de notre capitale. Que votre
+    exemple soit pour nous un encouragement à toujours chercher Dieu et à le servir en nos
+    frères. Amen.»  Aviso de derechos: ninguno visible del blog (solo los del pie de la
+    plataforma Overblog, CGU); sin autor del texto. Es un blog personal, NO una edición;
+    solo prueba que el texto circulaba en 2008 y fija el texto completo.
+ c) No logré el origen más antiguo/edición con titular: Gallica
+    (bpt6k65230531, journal paroissial de Saint-Étienne-du-Mont) devuelve bloqueo
+    Cloudflare; FTS de archive.org (be-api) sin resultados para «assuriez la protection de
+    Lutèce» ni «guérissiez les aveugles et chassiez les démons»; HathiTrust y Google Books
+    no probados (brief: sin repetir búsquedas generales); pressbooks.pub (neuvaine haïtienne):
+    403; eglise-chaillot.com PDF: 404. saintetiennedumont.fr: «© 2026 Saint-Étienne-du-Mont.
+    Tous droits réservés.» y no contiene la oración (solo pie general del sitio; no es
+    reserva sobre este texto concreto, pero tampoco sirve de fuente).
+ Edición/páginas: no identificadas. Autor y titular del texto: sin determinar. NO afirmo
+ dominio público. Redacción: «sin aviso de derechos visible en Hozana ni en el blog
+ (consultados 2026-12-11)».
+
+3. RESERVAS
+ - stgen.info: © expreso (St. Genevieve Catholic Church); no usado como fuente.
+   Su traducción EN no se copió; la mía es independiente y literal del francés.
+ - dioceseparis.fr (oración diocesana): © expreso y es otra oración; no usada.
+ - Riesgo residual: la oración tiene autor/titular desconocido; la reserva no se ha
+   podido descartar más allá de la ausencia de aviso. Decisión del dueño.
+
+4. TRADUCCIÓN (propia, declarada)
+ Francés: «Intercédez auprès de Dieu pour Paris, pour notre Patrie, / Pour les foyers
+ chrétiens et les âmes consacrées.»
+ ES: «Intercede ante Dios por París, por nuestra Patria, por los hogares cristianos y las
+     almas consagradas.»
+ EN: «Intercede with God for Paris, for our Homeland, for Christian homes and consecrated
+     souls.»
+ PT: «Intercedei junto de Deus por Paris, pela nossa Pátria, pelos lares cristãos e pelas
+     almas consagradas.»
+ Tratamiento: ES «tú», EN «you», PT «vós» (el vigente usa esas formas, no el «vous» ES).
+ «Lutèce» ya figura como «París» en el cuerpo vigente; no se tocó.
+
+5. QUÉ SE RESTAURÓ / TIPO
+ Restauración: la súplica (solo líneas 2-3 del francés; la línea 1 ya estaba).
+ VARIANTES conservadas sin cambio (no se «corrigen» hacia el francés): el cuerpo dice
+ «curaste a los enfermos y diste de comer a los hambrientos» (fr.: «guérissiez les aveugles
+ et chassiez les démons»), «guardar las enseñanzas de nuestro Señor Jesucristo» (fr.:
+ «la grandeur et le rayonnement de notre capitale»), «tú que te preocupabas…», y omite
+ «d'abord» y «Lutèce». Son diferencias de edición (la forma de Intercede es una versión
+ libre); se anotan, no se tocan. «Germanus of Auxerre» intacto.
+
+6. DIFF FRENTE AL VIGENTE (idéntico en los 9 días)
+ - meditation.es/en/pt y prayer.es/en/pt: tras el primer párrafo «Santa Genoveva, tú
+   aseguraste…» (EN «Saint Genevieve, you ensured…»; PT «Santa Genoveva, vós garantistes…»)
+   se inserta un párrafo (\n\n) con la súplica del punto 4.
+ - editorialNote.es/en/pt: la frase «No se repone sin fuente reutilizable.» / «It is not
+   restored without a reusable source.» / «Não se repõe sem fonte reutilizável.» queda
+   obsoleta y se sustituye por una declaración de la restauración y de que las demás líneas
+   difieren del francés. Es enmienda mía; si el dueño prefiere dejar la nota intacta,
+   revertirla es trivial (script scripts/b161.py).
+ - Sin cambios: theme, scripture, intentionGuidance, editorialSourceUrl (apunta a la
+   biografía de dioceseparis.fr, referencia, no texto), editorialNoteBeforePrayer, resto de
+   párrafos, letanía.
+ Formato: se mantiene el del vigente (JSON compacto, una línea, UTF-8 sin escapar, LF final);
+ no 2 espacios, para no producir un diff de formato. 
+
+7. COMPROBADO / NO COMPROBADO
+ Comprobado: texto francés completo en el blog 2008 (leído); las tres líneas y su contexto
+ en Hozana (por WebFetch); aviso de derechos ausentes en ambos; © en stgen.info y
+ dioceseparis.fr (según OMISIONES); cuerpo de 9 días idéntico entre sí; 54 reemplazos
+ + 27 notas aplicados con aserciones de unicidad.
+ No comprobado: edición original/fecha; titular; que Hozana esté libre de reserva en sus
+ CGU (no leídas); contenido de dioceseauxarmees.fr; Gallica/Hathi/Google Books.
+ Dudas: (1) riesgo de titular desconocido; (2) enmienda de editorialNote; (3) ES «Patria»
+ con mayúscula como en el original francés.
+
+SHA-256 de 161-candidate.json:
+6e0b087261667cb6f1ce321323c9ba334c5494f156b5aa3ac1ea773412996451

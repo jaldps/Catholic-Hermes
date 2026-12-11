@@ -1,0 +1,43 @@
+INFORME 071 - Novena a San Esteban protomartir (LOT36)
+
+RESULTADO: candidato fiel con la suplica restituida en los 9 dias, ES/EN/PT.
+
+FUENTE
+- Folleto PDF "St Stephen, December 26th", Saint Michael Center for the Blessed Virgin Mary (Honolulu), 2 pp., Letter, creado 27-11-2025.
+- URL: https://saintmichaelusa.org/wp-content/uploads/2025/11/1226-St-Stephen-2p-LETTER-20251127.pdf (variante A4 en el mismo directorio, -A4-).
+- Pagina de origen: https://saintmichaelusa.org/1226-st-stephen/
+- Pagina 1, columna derecha, bloque "Prayer to Saint Stephen, the First Martyr". Es el mismo texto de la novena vigente con la suplica incluida. Texto exacto:
+  "Vouch safe to recommend it to our Lord Jesus. Cease not to intercede for me until my request is granted. Above all, obtain for me the grace to one day meet God face to face, and with you and Mary and all the angels and saints praise Him through all eternity."
+  (a continuacion: "O most powerful Saint Stephen, Deacon and martyr, do not let me lose my soul ...")
+- Derechos: el PDF (descargado y leido con pdftotext/pdfinfo) no contiene aviso de copyright ni "all rights reserved", ni en texto ni en metadatos. La pagina web lleva pie "(c) 2025 Saint Michael Center for the Blessed Virgin Mary" (leido via WebFetch, resumen; no comprobado a mano en el HTML). Criterio aplicado como en la fila 114: sin aviso de derechos visible en el PDF (consulta 11-12-2026); no se afirma dominio publico. Autor original desconocido.
+- Columban (columban.org/prayers/prayer-st-stephen, "All rights reserved"): NO usado como fuente ni como texto; solo mencionado como localizador previo.
+
+LO QUE COMPROBE
+- Descargue y lei el PDF completo (200, 1.5 MB, 2 pp.). El bloque citado arriba esta verificado literalmente.
+- Los 9 dias del cuerpo vigente: meditation y prayer identicos entre si; el ancla (peticion + "Digname/Vouchsafe/Dignai-vos...") aparece exactamente una vez por idioma y campo; theme, scripture e intentionGuidance sin cambios.
+NO COMPROBE
+- Baltimore / libros antiguos (archive.org): no localice por busqueda un testigo; la busqueda web no relaciona este texto con Baltimore. No hay antecedente historico nuevo. Origen y antiguedad del texto siguen sin establecer.
+- No consulte el PDF A4 ni la hoja web completa mas alla del bloque; no valide en dispositivo.
+- Catholic Novena App tiene el mismo texto (testigo moderno); solo localizacion, derechos no revisados.
+
+QUE SE RESTAURO (restauracion de texto comun reiterado, en los 9 dias, meditation y prayer)
+- EN: parrafo nuevo tras "Vouchsafe to recommend it to our Lord Jesus.": texto del folleto, literal salvo el salto de parrafo (el folleto lo une a la frase anterior; se separa por coherencia con el cuerpo vigente, que ya separa cada frase). Incluye la clausula final "and with you and Mary and all the angels and saints praise Him through all eternity", mas larga que el hueco indicado.
+- ES (traduccion propia, declarada): "No dejes de interceder por mi hasta que mi peticion sea concedida. Sobre todo, alcanzame la gracia de encontrarme algun dia cara a cara con Dios y de alabarlo, contigo, con Maria y con todos los angeles y santos, por toda la eternidad."
+- PT (traduccion propia, tratamiento "vos" como el cuerpo vigente): "Nao deixeis de interceder por mim ate que o meu pedido seja atendido. Sobretudo, alcancai-me a graca de um dia encontrar Deus face a face e de louva-lo, convosco, com Maria e com todos os anjos e santos, por toda a eternidade." (con acentos en el JSON)
+- Cuerpo vigente conservado: todos los demas parrafos intactos, incluidas las diferencias menores con el folleto (vigente "needs"/"Deacon and Martyr" vs folleto "need"/"Deacon and martyr"; son variantes, no se tocan).
+
+DIFF POR DIA frente al vigente (identico en dias 1-9)
+- meditation.es/en/pt y prayer.es/en/pt: +1 parrafo tras la peticion (arriba).
+- editorialNote (es/en/pt): reescrita porque la anterior decia que la suplica "no se incorpora"; ahora declara la restauracion, la fuente y la traduccion propia. Es enmienda propuesta; el dueno puede preferir conservar la nota anterior.
+- editorialSourceUrl: columban.org -> URL del PDF SMC (no usar Columban como fuente).
+- Nada mas cambia.
+
+FORMATO
+- El vigente esta en una sola linea compacta con LF final; se conserva ese formato (diff minimo) en lugar de sangria de 2 espacios. Si se exige 2 espacios, es reserializacion sin cambio de contenido.
+
+DUDAS
+- Si la web SMC "(c) 2025" cuenta como reserva expresa que alcance al PDF: decision del dueno; el PDF no lleva aviso.
+- El folleto une la suplica a la frase de la peticion; aqui va como parrafo propio.
+
+ARCHIVO: out/071/071-candidate.json
+SHA-256 del candidato: 844633d09fa794531eadca6eb5eda99eb442f411f320c545161d97906cfcd979
