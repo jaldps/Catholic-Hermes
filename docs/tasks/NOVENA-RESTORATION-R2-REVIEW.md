@@ -82,7 +82,7 @@ En `index.json`, el campo `patron.pt` repite el título en varias entradas (033,
 |---|---|
 | Crítica G1: R2 y candidatos 215/143 | **entregada:** [CRITICA-R2-G1.md](../review/CRITICA-R2-G1.md). Resumen: CAMBIOS en 096 ES, 132 PT, 210 PT y 122. En 132 y 210, la rama sustituyó la familia de texto sin ratificarlo; en 096 ES, sustituyó texto ES atestiguado; 122 no restaura el texto de la Basílica. APROBADO CON CAMBIOS: 127, 096 EN/PT y los candidatos 215 y 143. Fuentes Frassati (Deeter) no accesibles |
 | Cotejo de las 24 filas antes excluidas | **entregado** (§1) |
-| Crítica G2 (código) y compilación integrada | en curso |
+| Crítica G2 (código) y compilación integrada | **entregada:** [CRITICA-R2-G2.md](../review/CRITICA-R2-G2.md). APROBADO CON CAMBIOS. `assembleDebug` correcto; 193 casos en 45 clases, con 4 fallos. Dos son de la rama: `NovenaPrayerCounterUiTest` y `NovenaR2ReaderCaptureTest.cartayaPortugueseEnd`, porque con nota previa «Escuchar» abre primero la hoja de contexto. Dos son preexistentes: `AppNavigationTest` `bible_canon_filter`. M2: `BackupMerge.canonicalDays` puede perder `isCompleted` de novenas de más de 31 días en copias antiguas. L1–L3: `startDate` en el DAO; los nueve puntos de Recordatorios; el cambio en `AppSheet` afecta a todas las hojas, así que conviene probar las pruebas Landscape |
 | Búsqueda de fuentes de las 30 omisiones | en curso |
 | Registro de permisos | cuando Jose aporte la información |
 
