@@ -1,0 +1,206 @@
+INFORME NOVENA 015 (Novena a Nossa Senhora do Carmo, PT) - Catholic1
+Fecha: 2026-12-11. Solo lectura sobre /home/user/catholic-hermes (sin edit/checkout/commit/build). Todo el trabajo en
+/tmp/claude-0/-home-user-catholic-hermes/0a2ceb61-34d3-5c52-ab6a-712dd2b52688/scratchpad/c015/
+(descargas en c015/src/, tratadas como no confiables; Python con -I).
+
+=====================================================================
+0. RESULTADO EN UNA FRASE
+=====================================================================
+(a) NO se halló edición histórica ni institucional de la MISMA familia textual que Peregrinus/MBC (oración
+«Sacratíssima Senhora…» + 9 meditaciones «Consideremos como…» + letanía). (b) SÍ se halló una variante portuguesa
+antigua, completa y de dominio público, DISTINTA: «Novena da Amabilíssima Senhora do Monte Carmelo», D. Joana Tereza de
+Noronha e Nápoles, Lisboa, Of. de Pedro Ferreira, 1747 (BNP, https://purl.pt/39662). Se transcribió íntegra y se dejó
+como candidato APARTE: c015/015-PT-candidate.json. No sustituye la familia Peregrinus/MBC ni se debe mezclar con ella.
+
+=====================================================================
+1. LA FUENTE ENCONTRADA (variante 1747)
+=====================================================================
+- Título impreso: «NOVENA DA AMABILISSIMA SENHORA DE MONTE CARMELO, Composta por D. JOANNA THEREZA DE NORONHA, E NAPOLES.
+  LISBOA: Na Offic. de Pedro Ferreira, Impressor da Augustissima Rainha N.S. Com todas as licenças necessarias. An. 1747.»
+  Título de cabeza de texto (p. 5): «NOVENA DE NOSSA SENHORA DO MONTE DO CARMO».
+- Autora: D. Joana Teresa de Noronha e Nápoles (autoría impresa en la portada; no se investigó más su biografía).
+- Ejemplar: BNP, cota R. 28079//12 P. (digitalizado «r-28079-12-p»), 1 vol., 11 cm. Registro PORBASE 3116312
+  (https://porbase.bnportugal.gov.pt/ipac20/ipac.jsp?&profile=porbase&uri=full=3100024~!3116312~!0).
+  Biblioteca Nacional Digital: https://purl.pt/39662 (PDF directo: https://purl.pt/39662/2/, 24 imágenes, 7 769 318 bytes,
+  sha256 4338aab4e7ba487d6222e0ef25ee019267c3faedc8754c634cf955bb40293563; copia local c015/src/bnp/napoles1747.pdf).
+- Páginas con texto: impresas 5 a 15 (imágenes 9 a 19 del PDF): D1 pp. 5-8, D2 pp. 8-9, D3 pp. 9-10, D4 pp. 10-11, D5 pp. 11-12,
+  D6 p. 12, D7 p. 13, D8 p. 14, D9 p. 15 + «FIM». Sin prólogo, sin letanía, sin coleta, sin Pai-Nosso impreso.
+- DERECHOS: la ficha purl.pt/39662 dice «Cópia pública» y no trae aviso de derechos ni condiciones de reutilización; el PDF
+  lleva xmpRights:Marked=False; la obra es de 1747 (dominio público por antigüedad). La web institucional de la BNP muestra
+  en su pie una insignia «Licença Creative Commons By 4.0» (pie de página de bnportugal.gov.pt; no se puede asegurar que
+  alcance a las digitalizaciones). Conclusión: «sin aviso de reserva»; citar BNP/purl.pt/39662 y cota R. 28079//12 P.
+- LIMITACIONES DEL EJEMPLAR: la copia digitalizada es un montaje de tiras de texto pegadas sobre hojas en blanco (se ven los
+  bordes recortados en pp. 6, 8, 9, 12, 13, 15). Los márgenes izquierdos de varias tiras están cortados («caltes» por
+  «…cretastes» en p. 6). No hay forma de saber si el impreso completo traía algo más (por ejemplo, la rúbrica de los días 3-9).
+  Transcripción hecha a ojo sobre las imágenes ampliadas (sin OCR: pdftotext no devuelve texto; no hay tesseract).
+
+=====================================================================
+2. TEXTO PT (modernizado) Y DECISIONES DE ESTRUCTURA
+=====================================================================
+Estructura real del impreso (D1): [oración propia dirigida a Dios «Senhor, Deus meu…»] -> «Tres Ave Marias, e huma Salve Rainha»
+-> [«Soberana Senhora, Mãe e formosura do Carmelo; figurada nuvem…» Amém] -> «ORAÇÃO: Ó Rainha poderosa…».
+D2: oración propia («Ó Belíssima flor…») + rúbrica impresa «O mais como no primeiro dia.»
+D3 a D9: solo la oración propia de cada día; el impreso (en esta copia) no repite la rúbrica.
+En el candidato: D1 = oración propia + bloque común; D2-D9 = oración propia + «O mais como no primeiro dia.» + el mismo
+bloque común (Três Ave-Marias e uma Salve Rainha / «Soberana Senhora…» / ORAÇÃO «Ó Rainha poderosa…»). DECISIÓN
+INTERPRETATIVA: se toma «o mais» = todo lo que sigue a la oración propia del día 1 (incluida «Soberana Senhora…», que es
+genérica del Carmelo). Si se prefiere la lectura mínima (solo AM+Salve y la ORAÇÃO final), basta quitar ese párrafo de
+los días 2-9. La rúbrica solo está impresa en D2; en D3-D9 es inferencia por analogía (anotada en editorialNote).
+Salve Rainha: el impreso solo dice «huma Salve Rainha»; no se transcribe el texto (ya existe en el app).
+Familia: no hay Acto de contrição, señal de la cruz, jaculatoria, Latín, letanía ni meditaciones «Consideremos».
+
+LISTA DE MODERNIZACIONES / ENMIENDAS (cada una aplicada en el candidato)
+Grafía: Deos->Deus; Máy->Mãe; Carmello->Carmelo; fermosissima->formosíssima; lyrios->lírios; virginaes->virginais;
+Leaõ->Leão; Cordeirinho igual; provocaõ->provocam; petiçoens->petições; gloria->glória; sejaes->sejais;
+providencia->providência; Redenção igual; valle->vale; lagrimas->lágrimas; florecendo->florescendo; Gloria->Glória; Amen->Amém;
+«ORAC,AM»->ORAÇÃO; Escapulario->Escapulário; Simaõ Estoch->Simão Estoch (el apellido se conserva como impreso, no se cambió a «Stock»);
+descanço->descanso; Avò->Avó; floreça->floresça; coraçoens->corações; devoçaõ->devoção; thesouro->tesouro; Pontifice->Pontífice;
+creaturas->criaturas; apparecestes->aparecestes; anticipando->antecipando; obsequios->obséquios; meyo->meio; Demonios->Demônios;
+Conversaõ->Conversão; Levainos->Levai-nos; tambem->também; Purgatorio->Purgatório; vòs->vós; militaõ->militam;
+protecçaõ->proteção; innumeraveis->inumeráveis; prodigios->prodígios; Jacob->Jacó; Jozé->José; diviza->divisa;
+reprobos->réprobos; louvarvos->louvar-vos; Porcissaõ->Procissão (errata evidente de imprenta); singularissimo->singularíssimo;
+consolaçaõ->consolação; salvaçaõ->salvação; verefique->verifique (errata evidente); Patria->Pátria; seculos->séculos;
+«q» (abreviatura, D2)->«que».
+Gramática/interpretación (a revisar por el lector): «mãço» (D1, «de Leão irado mãço Cordeirinho») -> «manso» (lectura probable;
+impreso «mãço»); «levantàraõ / adoràraõ» (D4, con acento grave) -> «levantaram / adoraram»; «passàdo» (D9) -> «passado».
+Puntuación: se añadió coma tras «Senhor» («Não vos lembreis, Senhor, da ira»); «fazei, que chova»: se respeta la coma impresa.
+Se respetan arcaísmos: «lhe assistis» (D6, impreso «lhe»), «dizeres era sinal» (D9), «haveis particularizar» (D4, sin «de»),
+«Ó Quantas são» (D5), «diferençou» (D7).
+ES/EN: traducciones propias fieles a este PT (las ES/EN actuales del archivo son OTRAS ediciones: EWTN e Intercede). Si el
+proyecto solo quiere restituir el PT, se usan únicamente los campos pt del candidato.
+Nada de la familia Peregrinus/MBC se copió ni parafraseó.
+
+=====================================================================
+3. COMPARACIÓN BLOQUE A BLOQUE
+=====================================================================
+Leyenda: 015 actual PT = /app/src/main/assets/novenas/015.json de origin/ext/novena-restoration-r2 (los 9 días repiten el mismo
+cuerpo; meditation == prayer). PF = peregrinus (página leída con WebFetch, solo estructura, sin reproducir). MBC = Minha Biblioteca
+Católica (WebFetch, solo estructura). RF = reginafidei.com.br; SVD = scitoviasdomini.com.br (ver §4). 1747 = fuente hallada.
+
+Bloque                            | 015 actual PT                       | PF / MBC / RF / SVD                         | 1747 (BNP)
+----------------------------------|-------------------------------------|---------------------------------------------|---------------------------
+Señal de la cruz inicial/final    | Sí («Em nome do Pai…»)              | Sí (PF)                                     | No
+Acto de contrição                 | No                                  | No (oración preparatoria)                   | No
+Oración preparatoria diaria       | «Sacratíssima Senhora, Mãe de Deus, | Sí; «Oração preparatória para todos os      | No (cada día arranca con su
+                                  | à qual Nosso Senhor desde a Sua     | dias» abre con «Sacratíssima Senhora, Mãe   | oración propia)
+                                  | cruz…», «Vossa é a instituição…»    | de Deus» (SVD, RF, MBC, PF)                 |
+Jaculatória                       | V. Mãe e Senhora dos carmelitas /   | Sí (MBC, RF, SVD «Jaculatória»; PF: mismo   | No
+                                  | R. Olhai para nossas almas aflitas  | par V/R)                                    |
+3 Pai-Nossos, Ave-Marias, Glórias | Rúbrica «Reza-se três Pai-Nossos,   | PF: Pai-Nosso, 3 Ave-Marias, Glória         | 3 Ave-Marias + 1 Salve Rainha
+                                  | Ave-Marias e Glórias ao Pai»        |                                             | (rúbrica)
+Pedido                            | «(mencione o pedido aqui…)»          | n/d                                         | No
+Meditação diaria D1..D9           | AUSENTE                             | 9 propias «Consideremos como…» (MBC: D1      | No hay meditaciones; una
+                                  |                                     | «…desde o princípio da Santa Igreja»; D2     | oración propia breve por día
+                                  |                                     | «…aqueles santos varões»; D3 «…é provável o  | (D1 Providencia/Pastora; D2 vara
+                                  |                                     | que comumente se conta»; D4 «…dado o exemplo | y Emerenciana; D3 aparición al
+                                  |                                     | da primeira igreja»; D5 «…sofrem contra-    | Pontífice; D4 altar en vida mortal;
+                                  |                                     | dições as coisas de Deus»; D6 «…para maior   | D5 maravillas del escapulario; D6
+                                  |                                     | estabilidade»; D7 «…para cúmulo da proteção»;| esperanza y purgatorio; D7 Órdenes
+                                  |                                     | D8 «…a Ordem do Carmo, estimulada»; D9 «No   | y Jacob/José; D8 imagen de piedra;
+                                  |                                     | último dia da novena…»)                     | D9 señal de salvación)
+Oferecimento V/R + Coleta         | V. Ora pro nobis, Sancta Dei Génitrix/ | Sí (MBC «Oferecimento»; RF «Oremos»; PF)    | No
+(latín y PT)                      | R. Ut digni…; Oremus: Deus, qui…;   |                                             |
+                                  | V. Rogai por nós…; Oremus PT        |                                             |
+Letanía de Nossa Senhora          | AUSENTE                             | MBC/RF/SVD: «Ladainha de Nossa Senhora» cada| No
+                                  |                                     | día (PF: enlace a otra página)              |
+Oración final / de cierre         | «Em nome do Pai…» (cierre)           | MBC: «Oração final da ladainha»; PF: oración | ORAÇÃO «Ó Rainha poderosa…»
+                                  |                                     | final de protección y santidad              | (común a todos los días)
+Escapulario / S. Simón Stock      | «Vós mesma o destes ao Bem-aventurado| D6 (revelación del escapulario) y D7        | Sí: promesas a São Simão Estoch
+                                  | Simão carmelita»                    | (purgatorio) como meditaciones              | (ORAÇÃO común), D3 aparición al
+                                  |                                     |                                             | Pontífice
+Nota: las diferencias con PF (cantidad y orden de las oraciones) ya constaban en la nota editorial actual; no se pudo ver el
+texto íntegro por la restricción de reproducción de WebFetch.
+
+FAMILIA: el 015 actual PT, PF, MBC, RF y SVD son UNA familia (oración «Sacratíssima Senhora…» + jaculatória «Mãe e Senhora dos
+carmelitas» + meditaciones «Consideremos…» + oferecimento/coleta + ladainha). La variante 1747 NO pertenece a ella: no comparte
+ninguna frase con el 015 actual (se compararon las tiras visibles: «Soberana Senhora, Mãe e formosura do Carmelo» vs «Sacratíssima
+Senhora, Mãe de Deus…»; sin jaculatória; sin coleta latina; sin meditación; sin letanía).
+Familia ES/EN actual (comprobada de paso): la ES del archivo coincide con la familia carmelita descalza española, ya con testigos
+históricos de visión completa en Google Books: «Novena de nuestra Señora del Carmen según se practica en el Convento de los RR. PP.
+Carmelitas Descalzos» (1778, id -z6wFuvcBEwC: «ORACION SEGUNDA para todos los nueve días: Oh Virgen María, Madre de Dios, y de los
+pecadores, especial Protectora de los que visten tu Sagrado Escapulario…»); «Novenario y septenario de la Sacratísima Virgen del
+Carmen» (1800, id RHViPfsT9MAC, «Oración tercera»: «Virgen del Carmen… nubecita… Elías»); «Novenario de la Sacratísima Vírgen del
+Carmen» (1830, id _nlHpHWqAIYC); «Novena de la Inmaculada Virgen María Santísima del Monte Carmelo» (1841, id LlMS4MtnLMAC); «Novena a
+… María Santísima del Carmen como se practicaba en los Conventos de Carmelitas Descalzos» (1849, id N0gTHHd-ObwC) y «Novena a la
+gloriosísima Madre de Dios… del Carmelo» (Orense 1850, minerva.usc.gal/bitstreams/ae1aab1b-04a0-4ef6-9c64-8f0bc669efe0/download,
+con letanía latina). Solo se vieron páginas sueltas (capturas en c015/src/gb/); no es el objeto de este informe y no cambia
+el diagnóstico del PT, pero ofrece una vía para documentar la ES.
+
+=====================================================================
+4. ORIGEN/AUTOR DEL TEXTO PEREGRINUS/MBC: NO IDENTIFICADO
+=====================================================================
+Testigos modernos con la misma estructura y todos sin fuente ni autor declarados:
+- peregrinusfidei.com.br/p/novena-nossa-senhora-do-carmo.html: sin autor/libro/edición; pie «© 2026 Peregrinus Fidei» (plantilla
+  «Copyright © 2010», diseño Clemildo Galdino / Jason Morrow). Sin litanía propia (enlaza otra página).
+- bibliotecacatolica.com.br/blog/novenas/novena-a-nossa-senhora-do-carmo/: «Redação MBC», 6-jul-2026, «Todos direitos reservados à
+  Biblioteca Católica @2026»; no identifica la fuente de las meditaciones. (Solo promociona el libro «Nossa Senhora do Carmo: a beleza
+  da espiritualidade carmelita», F.-R. Blot y T. Brandsma, que NO es la fuente.)
+- reginafidei.com.br/novena-a-nossa-senhora-do-carmo-2o-dia/: mismas secciones (Oração Preparatória, Jaculatória, Meditação,
+  Ladainha, Oferecimento, Oremos); «Associação Regina Fidei – 2026 | Todos os direitos Reservados»; sin autor.
+- scitoviasdomini.com.br/nossa-senhora-do-carmo-historia-e-devocao/: texto íntegro de 9 días (oración preparatoria «Sacratíssima
+  Senhora, Mãe de Deus», «Consideremos como…»), «Scito Vias Domini © 2026», sin fuente.
+Cuatro sitios con el mismo texto y ninguna procedencia: casi seguro copian un impreso anterior (probablemente un folleto/devocionário
+católico de los siglos XIX-XX, con calco de la estructura «Preparatória / Jaculatória / Meditação / Ladainha / Oferecimento»), pero
+NO se pudo identificar cuál. Pistas bibliográficas no verificables (sin texto accesible): «Novena de Nossa Senhora do Monte do Carmo
+offerecida ao publico no anno de 1758, novamente reimpressa e accommodada ao melhor uso e intelligencia dos fieis» (Indigno filho da
+mesma senhora; 74 p.; Google Books id XknyHAAACAAJ, sin vista previa; OCLC 38989650) y su edición «Novena de Nossa Senhora do Monte do
+Carmo» 1914 (id 8ecRjwEACAAJ); ambas son candidatas a la familia Peregrinus/MBC, sin confirmación.
+
+=====================================================================
+5. BÚSQUEDAS REALIZADAS (consultas / URLs) Y BLOQUEOS
+=====================================================================
+archive.org
+- advancedsearch (title/subject/language, por, mediatype:texts): title:novena AND title:carmo -> 0; title:escapulario(o) -> solo ES;
+  title:"nossa senhora do carmo" -> 6 (ninguno es novena); title:"Ordem Terceira do Carmo" -> 1 (Elementos de História, 1865); lista de
+  119 títulos novena/devocionario/thesouro/escapulario/mez de maria en PT -> novenas AISF 1948 (CC BY-NC-SA, modernas, no son la fuente),
+  «Ancora de Salvação. Devocionário (1880)» (descargado; «Carmo»/«escapulário» solo en el relato de una anécdota, sin novena),
+  «Flores do Carmelo 1928» (revista carmelita brasileña, 688 KB de texto; solo noticias de novenas, sin el texto).
+- be-api.us.archive.org/fts/v1/search: frases «libré vossa escapulário», «antecipada por nove dias em vossa honra», «furiosos inimigos
+  o mundo o Demônio e a carne», «Sacratíssima Senhora Mãe de Deus nossa advogada…», «Consideremos como desde o princípio da Santa
+  Igreja» (y variantes con ortografía antigua: «principio», «Egreja», «aflictas», «Olhae»), con comillas y con AND: la API trata
+  la frase como OR de términos (ruido) y con comillas/AND devuelve 0. No sirve para frases.
+Google Books
+- API v1: «Quota exceeded». Feed heredado www.google.com/books/feeds/volumes (funciona): ~60 consultas de título y frase; solo
+  metadatos y vista (view_no_pages para todas las novenas de Carmo en PT: Boaga 1988, Silva Costa 1993, 1914, 1758*, 1902 Braga,
+  Jansen 1941, Novo manual OT 1950, Gumbau 1934/39/56, etc.). Búsqueda de texto y output=pdf/text: CAPTCHA («Sorry…», google.com/sorry).
+  El visor nuevo (www.google.com/books/edition/_/ID?gbpv=1&pg=PAn) sí funciona con Playwright: se usó para las páginas ES arriba.
+BNP / PORBASE
+- porbase.bnportugal.gov.pt búsquedas «novena carmo», «novena monte carmelo», «escapulario carmo», «nossa senhora carmo devoção»,
+  «novena senhora monte carmo»: 23 registros, SOLO uno digital relevante (purl.pt/39662). No digitalizados (tienen cota BNP pero sin
+  purl): Caravata, «Novena de Nossa Senhora do Carmo», Lisboa 1790, 80 p. (R. 38914 P.; reg. 282121); «Novena de Nossa Senhora do Carmo»,
+  Lisboa, Impressão Régia 1803, 70 p. (reg. 1274817); Fr. João de S. Angelo, «Novena de Nossa Senhora do Monte do Carmo» (reg. 3780545);
+  Pe. J. E. do Rego, «Manual da veneravel Ordem Terceira e confraria do escapulario…» (reg. 1267968); Real Irmandade de N. S. do Carmo de
+  Braga, Novena da Beatíssima Virgem Maria do Monte Carmelo (1902, reg. 3702812); Uribarren, «Novena de Nossa Senhora do Carmo e
+  explicação dos privilégios do Escapulário do Carmo» (1941/1944, trad. moderna, probablemente con © vigente). Los registros musicales
+  digitalizados (purl.pt/50456, 51565, 55218, 57220) son partituras de «Novena do Carmo», sin el texto de las oraciones.
+BN Brasil (bndigital.bn.gov.br, Hemeroteca): 403 Cloudflare («Just a moment…»). BBM-USP (digital.bbm.usp.br/simple-search): consultas
+«novena», «carmo», «escapulario»: sin ninguna novena del Carmo (solo Lapa, S. Francisco, S. Gonçalo, Mercês). HathiTrust (catálogo y
+API): 403 Cloudflare. worldcat: redirección sin contenido. openlibrary.org/search.json «novena carmo»: 3 obras (Caravata 1790, Devocionário
+e Novena 2003, Campos 2013), sin escaneo.
+Web (WebSearch/WebFetch): frases «Olhai para nossas almas aflitas» + «Mãe e Senhora dos carmelitas», «Vossa é a instituição do santo
+escapulário do Carmo», «Consideremos como a Ordem do Carmo, estimulada», «No último dia da novena da Virgem Santíssima…», y
+variantes ES («Vuestra es la institución del santo escapulario», «Consideremos cómo desde el principio de la Santa Iglesia…»): solo
+devuelven los 4 sitios modernos (§4), novenas distintas (Infovaticana 2026/Mons. González Chaves; PDF seculares.carmelitas.pt; Opus Dei) y
+EWTN/ACI Prensa/Catholic.net (familia ES, sin «Consideremos»). Se abrieron y descartaron: Orense 1850 (ES), Caballeros de la Virgen
+(Colombia, ES), mariologia.org, oficiodivino…/Carmen.pdf, Carmelitas Descalços Seculares PT, docs.google.com «Uma presença amorosa»
+(O'Donnell, estudio, no novena).
+Ediciones institucionales modernas con vista no accesible: Paulus (Silva Lima 1998/2004), Edições Carmelitas (Boaga 1988; Gumbau;
+van Balen 1979), Loyola («Devocionário e novena de N. S. do Carmo»), Canção Nova Portugal. Todas con © vigente presumible; sin texto.
+
+=====================================================================
+6. RECOMENDACIONES
+=====================================================================
+1. Si se acepta una variante aparte y sin pretensión de restituir la familia Peregrinus/MBC, el candidato 1747 es legítimo
+   (BNP, sin aviso de reserva, 1747). Es breve (una oración por día) y de estilo distinto: usarlo como «forma antigua alternativa»
+   o como complemento, no como relleno de «Consideremos…».
+2. Para la familia Peregrinus/MBC siguen pendientes: (i) escribir a Peregrinus Fidei, Minha Biblioteca Católica, Regina Fidei y Scito Vias
+   Domini preguntando por el impreso de origen; (ii) consultar en la BNP los ejemplares R. 38914 P. (1790), Impressão Régia 1803 y reg.
+   3780545 (consulta presencial o reproducción), y la edición «1758/1914» (OCLC 38989650) en bibliotecas de la Ordem do Carmo (Brasil/
+   Portugal); (iii) reintentar HathiTrust y la Hemeroteca de la BN con un navegador con sesión. No se ha afirmado verificación en dispositivo
+   real ni comparación con sitios vivos más allá de lo leído hoy.
+3. Revisión humana: leer una segunda vez las imágenes de c015/src/bnp/im/rd0..rd5.png frente a la transcripción (en particular «mãço/manso»,
+   «lhe assistis», «haveis particularizar», la cola «tastes/caltes» de D1 y la ausencia de la rúbrica en D3-D9).
+
+ARCHIVOS: c015/015-PT-candidate.json (9 días; es/en/pt; campos theme/scripture/meditation/prayer/intentionGuidance + editorialNote +
+editorialSourceUrl(s) con el mismo esquema que el 015 actual, meditation == prayer); c015/py/build.py (generador); c015/src/bnp/ (PDF e
+imágenes ampliadas de la fuente); c015/INFORME.txt.
