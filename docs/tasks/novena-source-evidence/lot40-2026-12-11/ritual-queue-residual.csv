@@ -1,0 +1,6 @@
+"file","id","lang","days","matched_days","cycles","start","size","tail_count","previous","status","sha256"
+"060.json","novena-a-san-brandan","es","9","9","9","11","17","3","other","other_context","79e72986d761fa211391db3e231c4d7cdeb48556b2c2b7d76d4e42e983e9065c"
+"060.json","novena-a-san-brandan","en","9","9","9","11","17","3","other","other_context","79e72986d761fa211391db3e231c4d7cdeb48556b2c2b7d76d4e42e983e9065c"
+"060.json","novena-a-san-brandan","pt","9","9","9","11","17","3","other","other_context","79e72986d761fa211391db3e231c4d7cdeb48556b2c2b7d76d4e42e983e9065c"
+"238.json","novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe","en","275","275","275","7","14","4","other","partial_or_non_nine_days","658992860b470b5e2df423fe62790ff3c306bd45f8fc93c3d80412f2ed3df938"
+"238.json","novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe","pt","275","275","275","7","14","4","other","partial_or_non_nine_days","658992860b470b5e2df423fe62790ff3c306bd45f8fc93c3d80412f2ed3df938"

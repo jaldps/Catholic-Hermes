@@ -87,9 +87,22 @@ class NovenaReviewedClosingCyclesTest {
                 }
             }
         }
-        assertEquals(59, ids)
-        assertEquals(170, pairs)
-        assertEquals(1530, days)
-        assertEquals(7, excludedLanguages)
+        assertEquals(96, ids)
+        assertEquals(277, pairs)
+        assertEquals(2493, days)
+        assertEquals(11, excludedLanguages)
+    }
+
+    @Test fun attributionAndOptionalContextsRemainUnexpanded() {
+        for (id in listOf("novena-a-san-brandan", "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe")) {
+            val n = catalog.preload(id)
+            assertTrue(n.days.isNotEmpty())
+            for (lang in AppLanguage.entries) for (d in n.days) {
+                val raw = d.prayer.get(lang)
+                assertFalse(hasReviewedClosingCycle(id, lang))
+                assertTrue(novenaCountBlocks(id, lang, paragraphs(raw)).isEmpty())
+                assertEquals(raw, novenaNarrationText(id, lang, raw))
+            }
+        }
     }
 }

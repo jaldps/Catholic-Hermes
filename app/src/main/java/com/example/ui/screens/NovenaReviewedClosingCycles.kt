@@ -9,7 +9,7 @@ import java.security.MessageDigest
  * language. A new edition must be reviewed before its audio is expanded.
  * Evidence and generator: docs/tasks/novena-source-evidence/lot38-2026-12-11.
  */
-private data class ReviewedClosingCycle(val start: Int, val bodySha256: String)
+internal data class ReviewedClosingCycle(val start: Int, val bodySha256: String)
 
 private val reviewedClosingCycles = mapOf(
     "novena-a-nuestra-senora-de-la-leche|es" to ReviewedClosingCycle(35, "7fe98a49db98d68870b8abc60c23c466a9a693b397ed481be685002ca460c608"),
@@ -185,10 +185,15 @@ private val reviewedClosingCycles = mapOf(
 )
 
 internal fun hasReviewedClosingCycle(id: String, language: AppLanguage): Boolean =
-    reviewedClosingCycles.containsKey("$id|${language.code}")
+    reviewedCycle(id, language) != null
+
+private fun reviewedCycle(id: String, language: AppLanguage): ReviewedClosingCycle? {
+    val key = "$id|${language.code}"
+    return reviewedClosingCycles[key] ?: reviewedContextCycles[key]
+}
 
 internal fun reviewedClosingCycleStart(id: String, language: AppLanguage, paragraphs: List<String>): Int? {
-    val rule = reviewedClosingCycles["$id|${language.code}"] ?: return null
+    val rule = reviewedCycle(id, language) ?: return null
     val labels = when (language) {
         AppLanguage.ES -> listOf("Padre nuestro.", "Dios te salve, María.", "Gloria al Padre.")
         AppLanguage.EN -> listOf("Our Father", "Hail Mary", "Glory Be")
