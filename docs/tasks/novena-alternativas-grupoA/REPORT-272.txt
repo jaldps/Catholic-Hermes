@@ -1,0 +1,53 @@
+INFORME alt-a3: candidatos de novena 272 y 270
+Fecha de trabajo: 2026-12-11. Repositorio leido solo con `git show origin/CatholicGPT:<ruta>`; nada editado ni compilado.
+Descargas en alt-a3/dl/ (datos no confiables; Python con -I). Constructor y traducciones en alt-a3/tools/.
+
+RESUMEN
+- 272 Divino Nino Jesus del 20 de Julio: candidato completo (9 dias): alt-a3/272-candidate.json (ES fiel con erratas corregidas; EN y PT traducciones propias).
+- 270 Nuestra Senora de Suyapa: NO se pudo extraer el texto. No hay candidato.
+
+=== 272 DIVINO NINO JESUS (blogspot) ===
+URL fuente: https://novenadeldivinoniniojesus.blogspot.com/ ; entrada unica: https://novenadeldivinoniniojesus.blogspot.com/2013/07/credo.html (titulo de entrada "Novena"; titulo interno "NOVENA BIBLICA AL DIVINO NINO JESUS").
+Autor/editor: no se declara persona; perfil Blogger "Novena del Divino Nino Jesus" (blogger.com/profile/11922940488016437782). El texto no firma autor.
+Fecha: publicada 2013-07-07; entrada actualizada 2015-04-21; feed actualizado 2026-07-17.
+Aviso de derechos: SIN AVISO. Se busco copyright, derechos, (c), reserv, license en portada, feed JSON y texto: cero coincidencias. Citar la fuente.
+Metodo: curl al feed alt=json (1 entrada, 66 037 caracteres HTML) -> HTML a texto -> script que separa por dias. Sin OCR. Texto limpio y completo.
+Estructura de la fuente (conservada): Credo; Oracion para todos los dias (Est 13,1s); Oracion a la Santisima Virgen (Acordaos); rubrica "Rezar Padre Nuestro, Ave Maria y Gloria"; por dia: titulo, lectura evangelica, "Ejemplo" (relato del P. Juan del Rizzo), "PRACTICA" y "GOZOS y Oracion Final".
+Decision de forma: la fuente imprime los Gozos y la Oracion al Divino Nino solo en el dia 1; en los dias 2 a 9 pone la remision "GOZOS y Oracion Final". El JSON incluye en cada dia ese texto, copiado del dia 1 de la misma fuente (no inventado). Cada dia repite tambien Credo, oracion para todos los dias y oracion a la Virgen (convencion "texto completo del dia en prayer"). Si prefiere no repetir, es trivial recortarlo.
+Campos: theme "Dia N · titulo"; scripture cita abreviada de la fuente (Lc 1,26s; Lc 1; Lc 2; Lc 2,22s; Mt 2; Lc 2,40s; Mt 25,31; Lc 16,19s; Jn 1); meditation e intentionGuidance vacios; Ejemplo y Practica van dentro de prayer.
+EN/PT: traducciones propias fieles al ES de la fuente (las citas biblicas siguen el ES de la fuente, no una version oficial).
+Validacion: 9 dias, dayNumber 1..9, prayer es/en/pt no vacios (comprobado con python -I).
+
+Correcciones al ES (solo erratas evidentes; lista completa):
+- Tildes/acentos: Amen->Amen(tilde); Jerusalen->Jerusalen(tilde); Tu has dicho, Tu eres, Tu que sabes, Dichosa tu (->tu con tilde); venga a mi, en mi segun, en mi maravillas, Apartaos de mi, piedad de mi, confiad en mi, inmensamente en mi (->mi con tilde); junto a el->junto a el(tilde); "el esta aqui consolado y tu eres"->"el(tilde) esta(tilde)... tu(tilde)"; Donde esta el Rey->Donde(tilde) esta(tilde); "Por que me buscaban?"->"?Por que(tilde) me buscaban?"; "El bajo con", "El les contesto"->El(tilde); esta mandado, esta puesto->esta(tilde); te los confio->confio(tilde); llamaran, atravesara, dejaran, se sentara, contestaran, contestara, encontrareis, hare, Propagare, callare, visitare, Apartare, narrare, proclamare -> futuros con tilde; sabia, tenia, casia(->caia); purpura, esplendidos, ulceras (con tilde); "cuatro anos"->anos(enye); "Y asi"->asi(tilde); Mama->Mama(tilde).
+- Preteritos sin tilde: se turbo, le contesto, mando, coloco, se dedico, propago, agoto, se presento, le llego, Simeon lo tomo, se quedo, termino, les pregunto, Herodes/el rey llamo, se llevo, le grito, le aviso, exclamo, levanto, se arreglo, llego a su nuevo templo.
+- Erratas de letra: "pera tal"->"pero tal"; "Pera a ratos"->"Pero a ratos"; "estaba los Padres"->"estaban"; "hago en ensayo"->"hago el ensayo"; "promesa hecho"->"hecha"; "que o tengo"->"que no tengo"; "a los hombre que"->"hombres"; "del mi vida"->"de mi vida"; "Acuerdate o Nino Santo"->"oh"; "Nino.Cuando"->"Nino. Cuando".
+- Rotulos de seccion: ORACION->ORACION(tilde), SANTISIMA, DIAS, JESUS, ANUNCIACION, VISITACION, PRESENTACION con tilde; "(Est 13, 1s)"->"(Est 13,1s)". Saltos de linea duros de los dias 7 a 9 unidos en parrafos; los versos de los Gozos se agruparon en estrofas de 4 lineas.
+Rarezas dejadas tal cual (revisar): "la esclava de Senor" (dia 1, probable "del Senor"); comillas sin cerrar/abrir en varias citas; "habian unos pastores"; "mareada humana" (dia 5, tal vez "marejada"); "Por el trabajaba" (dia 1); "El" sin tilde como pronombre en mayuscula cuando es ambiguo ("El sera grande"); cifras historicas (1914, 1935, 1937, 1942, 60.000 devotos) no verificadas.
+
+Precauciones pastorales (para notas aparte; no van en el texto):
+1. Los Ejemplos son hagiografia popular con tono transaccional: dia 6 (la senora tacana "perdio 5000 pesos" por no cumplir la promesa; "con Dios no se juega") y dia 9 caso 1 (el hogar que se deshace por no cumplir la limosna prometida). Conviene nota: no es doctrina; los favores no se compran.
+2. Dia 8 (caso 1, curacion de una joven en Italia) y dia 9 (caso 2, benefactora curada): milagros sin comprobacion eclesial; salvedad habitual.
+3. Dia 7 trae Mt 25 completo incluido "malditos... fuego eterno"; es el evangelio, pero fuerte para el tono de la app.
+4. Oracion al Divino Nino: atribuye a Jesus una promesa de la devocion popular (Nino de Praga) "nada os sera negado"; la fuente anade "si te conviene conseguirlo" solo en el dia 2. Salvedad en la ficha, no en el texto.
+5. Contenido local colombiano (Barranquilla, Bogota, 20 de Julio, pesos); no se adapto.
+6. Las oraciones comunes no se atribuyen en la fuente: el Acordaos es tradicional (atribuido a San Bernardo); la "Oracion para todos los dias" parafrasea Est 13 y palabras de Jesus sobre pedir.
+
+Comparacion con el 272 actual de la app:
+- El actual usa otra version: Senal de la cruz, Acto de Contricion, "Oracion para todos los Dias" (Oh Dios, que por amor a nosotros nos ha enviado a tu Divino Hijo...), Palabra de Dios, Reflexion, Proposito, Oracion Comunitaria, Gozos (estrofas "Aqui en tu Santuario con fe y oracion...") y Oracion Final. Misma devocion (Divino Nino, 20 de Julio) pero texto distinto.
+- El candidato es una "novena biblica" con una lectura evangelica distinta por dia, un Ejemplo del P. Juan del Rizzo, una Practica y otros Gozos ("Oh Divino Nino, mi Dios y Senor, tu seras el dueno de mi corazon"). Ambas tienen 9 dias.
+- Origen: coincide con la tradicion salesiana colombiana de folletos populares; no coincide con el texto actual de la app (que parece de otra recension). No encontre evidencia de copia textual de un texto EWTN/CEH reservado; la comprobacion fue por contraste de estructura, no por busqueda literal en la web (no afirmar mas). 
+- Cita sugerida: "Novena biblica al Divino Nino Jesus", blog Novena del Divino Nino Jesus, novenadeldivinoniniojesus.blogspot.com, 7-VII-2013.
+
+=== 270 NUESTRA SENORA DE SUYAPA (Yumpu): NO EXTRAIDO ===
+URL dada: https://www.yumpu.com/es/embed/view/Rl3nugz5qLZJXrHx ; canonica: https://www.yumpu.com/es/document/view/70905429/novena-suyapa-2026 (titulo "Novena Suyapa 2026", 22 paginas, id 70905429).
+Intentos y resultado exacto:
+1. curl a la URL embed: HTTP 200, solo el cascaron del visor (27 KB) con metadatos; sin texto de paginas (se cargan como imagen por script).
+2. curl -L a /es/document/view/70905429/novena-suyapa-2026, a /en/..., /es/document/read/... y .../2: HTTP 202 cuerpo vacio (desafio AWS WAF que exige JavaScript).
+3. /es/document/json/70905429 y /document/json/70905429 (el jsonUrl del visor): HTTP 403 "Request not completed".
+4. /es/document/download/70905429: HTTP 404.
+5. WebFetch a la URL canonica: contenido vacio.
+No se hizo OCR, no se completo de memoria y no se intento evadir el WAF.
+Aviso de derechos: la pagina embed no muestra ninguno (sin coincidencias de copyright/derechos/license en el HTML recibido); el documento no pudo leerse, asi que no se puede afirmar nada sobre avisos dentro de el.
+Hace falta: abrir el documento en un navegador real y copiar el texto, o que el propietario suba el PDF/texto, o un navegador headless con JavaScript.
+Comparacion: el 270.json actual tiene 9 dias y usa mensajes del Papa Francisco ("La esperanza no defrauda"); no se pudo comparar con la novena de Yumpu.
