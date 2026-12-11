@@ -58,62 +58,63 @@
     ]
   },
   {
-    "id": "novena-a-nuestra-senora-de-suyapa",
-    "status": "pastoral_review",
-    "origin": {
-      "es": "Fuente: Conferencia Episcopal de Honduras, «Novena a la Virgen» (https://www.conferenciaepiscopaldehonduras.com/novena-a-la-virgen), consultada el 15-XI-2026. ES: transcripción fiel; EN/PT: traducción fiel. Derechos: Conferencia Episcopal de Honduras («©2026 Conferencia Episcopal de Honduras»). Se reproducen las oraciones iniciales, la reflexión y las peticiones de cada día y los textos del papa Francisco para el Jubileo 2025, conservados tal cual. Las Letanías Lauretanas y el «Bajo tu amparo» finales, que la página pone tras el día 9, se añaden al final de la oración del día 9.",
-      "en": "Source: Conference of Bishops of Honduras, “Novena a la Virgen” (https://www.conferenciaepiscopaldehonduras.com/novena-a-la-virgen), consulted 15 November 2026. ES: faithful transcription; EN/PT: faithful translation. Rights: Conference of Bishops of Honduras (“©2026 Conferencia Episcopal de Honduras”). Reproduced: the opening prayers, each day’s reflection and petitions, and the texts of Pope Francis for the 2025 Jubilee, kept as they are. The Litany of Loreto and the closing “Bajo tu amparo,” which the page places after day 9, are added at the end of day 9’s prayer.",
-      "pt": "Fonte: Conferência Episcopal de Honduras, «Novena a la Virgen» (https://www.conferenciaepiscopaldehonduras.com/novena-a-la-virgen), consultada em 15-XI-2026. ES: transcrição fiel; EN/PT: tradução fiel. Direitos: Conferência Episcopal de Honduras («©2026 Conferencia Episcopal de Honduras»). Reproduzem-se as orações iniciais, a reflexão e as petições de cada dia e os textos do papa Francisco para o Jubileu 2025, conservados tal qual. As Letanias Lauretanas e o «Bajo tu amparo» finais, que a página põe após o dia 9, acrescentam-se no fim da oração do dia 9."
-    },
-    "history": {
-      "es": "Nuestra Señora de Suyapa es una pequeña imagen de la Inmaculada Concepción venerada en la basílica de Suyapa, en Tegucigalpa (Honduras). Según la tradición popular, fue hallada en 1747 por Alejandro Colindres; el relato varía según las fuentes y pertenece a la tradición piadosa. La devoción creció desde entonces hasta convertirse en la principal del país. Su fiesta se celebra el 3 de febrero, aniversario tradicional del hallazgo. La novena sigue la costumbre cristiana de nueve días de oración antes de la fiesta. Revisión 2026-12-09: los bloques ya conservados se reúnen una sola vez en el orden devocional para el lector y la narración; sin incorporar nuevas lecturas de otra edición.",
-      "en": "Our Lady of Suyapa is a small image of the Immaculate Conception venerated in the basilica of Suyapa, in Tegucigalpa (Honduras). According to popular tradition it was found in 1747 by Alejandro Colindres; the account varies among sources and belongs to pious tradition. The devotion has grown since then to become the foremost in the country. Her feast is celebrated on February 3, the traditional anniversary of the finding. The novena follows the Christian custom of nine days of prayer before the feast. Review 2026-12-09: previously retained sections are assembled once in devotional order for reading and narration; no readings from another edition were added.",
-      "pt": "Nossa Senhora de Suyapa é uma pequena imagem da Imaculada Conceição venerada na basílica de Suyapa, em Tegucigalpa (Honduras). Segundo a tradição popular, foi encontrada em 1747 por Alejandro Colindres; o relato varia conforme as fontes e pertence à tradição piedosa. A devoção cresceu desde então até se tornar a principal do país. Sua festa é celebrada em 3 de fevereiro, aniversário tradicional do achado. A novena segue o costume cristão de nove dias de oração antes da festa. Revisão 2026-12-09: os blocos já conservados são reunidos uma única vez na ordem devocional para leitura e narração; não foram acrescentadas leituras de outra edição."
-    },
-    "approval": {
-      "es": "Declarada patrona de Honduras por Pío XI en 1925; fiesta el 3 de febrero.",
-      "en": "Declared patroness of Honduras by Pius XI in 1925; feast on February 3.",
-      "pt": "Declarada padroeira de Honduras por Pio XI em 1925; festa em 3 de fevereiro."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Los textos del papa Francisco se reproducen tal cual, como cita de la fuente, no como formación doctrinal propia de esta app. La intercesión de María depende enteramente de Cristo, único Mediador (CEC 970).",
-      "en": "Pope Francis’s texts are reproduced as they are, as a quotation from the source, not as this app’s own doctrinal formation. Mary’s intercession depends entirely on Christ, the one Mediator (CCC 970).",
-      "pt": "Os textos do papa Francisco reproduzem-se tal qual, como citação da fonte, não como formação doutrinal própria deste aplicativo. A intercessão de Maria depende inteiramente de Cristo, único Mediador (CIC 970)."
-    },
-    "sources": [
-      "Conferencia Episcopal de Honduras, Novena a la Virgen, consultada 15-XI-2026. Derechos: Conferencia Episcopal de Honduras. https://www.conferenciaepiscopaldehonduras.com/novena-a-la-virgen",
-      "Basílica de Nuestra Señora de Suyapa, Tegucigalpa (sitio oficial)",
-      "Francisco, mensaje para el Jubileo 2025 (textos citados en la fuente)",
-      "Catecismo de la Iglesia Católica, 970. https://www.vatican.va/archive/catechism_sp/p123a9p6_sp.html"
-    ]
+      "id":  "novena-a-nuestra-senora-de-suyapa",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Edición compuesta ratificada el 11-12-2026: jornadas de Novena a la Virgen de Suyapa, Suyapa Medios, 2026, 279.º aniversario, con preparatoria extensa atestiguada en la edición de 2025. ES: transcripción del expediente; EN/PT: traducciones propias, no oficiales. Los cierres marianos se repiten los nueve días. No se atribuye la forma compuesta al folleto 2026. Permisos declarados por el propietario del proyecto; documentación individual no inspeccionada.",
+                     "en":  "Composite edition ratified 11 December 2026: daily texts from Novena a la Virgen de Suyapa, Suyapa Medios, 2026, 279th anniversary, with the longer preparatory prayer attested in 2025. Spanish transcription from the dossier; English and Portuguese are our own translations, not official versions. Marian closing prayers recur all nine days. The composite form is not attributed to the 2026 booklet. Permissions declared by the project owner; individual documents not inspected.",
+                     "pt":  "Edição composta ratificada em 11-12-2026: jornadas da Novena a la Virgen de Suyapa, Suyapa Medios, 2026, 279.º aniversário, com preparatória extensa atestada em 2025. ES: transcrição do expediente; EN/PT: traduções próprias, não oficiais. As orações marianas finais repetem-se nos nove dias. A forma composta não é atribuída ao folheto de 2026. Autorizações declaradas pelo titular do projeto; documentos individuais não inspecionados."
+                 },
+      "history":  {
+                      "es":  "Nuestra Señora de Suyapa es una pequeña imagen de la Inmaculada Concepción venerada en la basílica de Suyapa, en Tegucigalpa (Honduras). Según la tradición popular, fue hallada en 1747 por Alejandro Colindres; el relato varía según las fuentes y pertenece a la tradición piadosa. La devoción creció desde entonces hasta convertirse en la principal del país. Su fiesta se celebra el 3 de febrero, aniversario tradicional del hallazgo. La novena sigue la costumbre cristiana de nueve días de oración antes de la fiesta.",
+                      "en":  "Our Lady of Suyapa is a small image of the Immaculate Conception venerated in the basilica of Suyapa, in Tegucigalpa (Honduras). According to popular tradition it was found in 1747 by Alejandro Colindres; the account varies among sources and belongs to pious tradition. The devotion has grown since then to become the foremost in the country. Her feast is celebrated on February 3, the traditional anniversary of the finding. The novena follows the Christian custom of nine days of prayer before the feast.",
+                      "pt":  "Nossa Senhora de Suyapa é uma pequena imagem da Imaculada Conceição venerada na basílica de Suyapa, em Tegucigalpa (Honduras). Segundo a tradição popular, foi encontrada em 1747 por Alejandro Colindres; o relato varia conforme as fontes e pertence à tradição piedosa. A devoção cresceu desde então até se tornar a principal do país. Sua festa é celebrada em 3 de fevereiro, aniversário tradicional do achado. A novena segue o costume cristão de nove dias de oração antes da festa."
+                  },
+      "approval":  {
+                       "es":  "Declarada patrona de Honduras por Pío XI en 1925; fiesta el 3 de febrero.",
+                       "en":  "Declared patroness of Honduras by Pius XI in 1925; feast on February 3.",
+                       "pt":  "Declarada padroeira de Honduras por Pio XI em 1925; festa em 3 de fevereiro."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Mater Populi fidelis es una nota del Dicasterio para la Doctrina de la Fe aprobada por León XIV; el folleto conserva extractos. María intercede subordinada a Cristo (CEC 970). El relato del hallazgo pertenece a la tradición piadosa; no se garantiza un resultado.",
+                           "en":  "Mater Populi fidelis is a note of the Dicastery for the Doctrine of the Faith approved by Leo XIV; the booklet contains extracts. Mary intercedes in dependence on Christ (CCC 970). The finding account belongs to pious tradition; no outcome is guaranteed.",
+                           "pt":  "Mater Populi fidelis é nota do Dicastério para a Doutrina da Fé aprovada por Leão XIV; o folheto contém trechos. Maria intercede subordinada a Cristo (CIC 970). O relato do achado pertence à tradição piedosa; não se garante resultado."
+                       },
+      "sources":  [
+                      "Suyapa Medios, Novena a la Virgen de Suyapa 2026, folleto del 279 aniversario. https://www.yumpu.com/es/document/view/70905429/novena-suyapa-2026",
+                      "Suyapa Medios, publicación de la novena 2025. https://www.suyapamedios.hn/blog/actualidad-4/novena-a-la-virgen-de-suyapa-2025-7534",
+                      "Novena a la Virgen de Suyapa 2025, testigo textual de la oración preparatoria. https://www.studocu.com/latam/document/universidad-pedagogica-nacional-francisco-morazan/lectoescritura/novena-a-la-virgen-de-suyapa-2025-oraciones-y-reflexiones-diarias/129988115",
+                      "Dicasterio para la Doctrina de la Fe, Mater Populi fidelis, 4-11-2025. https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_sp.html",
+                      "Catecismo de la Iglesia Católica, 970. https://www.vatican.va/archive/catechism_sp/p123a9p6_sp.html"
+                  ]
   },
   {
     "id": "novena-al-senor-de-los-milagros",

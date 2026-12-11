@@ -523,6 +523,16 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
         }
         "novena-a-nuestra-senora-de-las-gracias" ->
             if (language == AppLanguage.PT) exact("Rezar três Ave-Marias.", repeated(3, hail)) else emptyList()
+        "novena-a-nuestra-senora-de-suyapa" -> {
+            // The 2026 booklet places one PN/AM/Glory cycle immediately
+            // before the common Marian closing prayers, on all nine days.
+            val rubric = tr("Padre Nuestro, Ave María, Gloria.", "Our Father, Hail Mary, Glory Be.", "Pai-Nosso, Ave-Maria, Glória.")
+            val closing = tr("Oraciones Marianas", "Marian Prayers", "Orações Marianas")
+            val groups = exact(rubric, listOf(pn, am, gl))
+            if (groups.size == 1 && paragraphs.getOrNull(groups.single().paragraph + 1) == closing &&
+                paragraphs.size - groups.single().paragraph == 12 &&
+                cycle.none { it in paragraphs }) abbreviated(groups) else emptyList()
+        }
         "novena-a-san-sebastian" ->
             if (language == AppLanguage.PT) {
                 val rubric = "Pai Nosso, Ave Maria e Glória ao Pai."

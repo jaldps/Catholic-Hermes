@@ -149,3 +149,18 @@ Decisión Jose, 11-12-2026, comunicada por coordinador @e376450a: 143 recupera l
 Lote 27 confirmado 66603: 35/35, diez clases, BUILD SUCCESSFUL 11m13s, assembleDebug correcto. 096 ES / 132 PT / 210 PT: retorno conservador a familias anteriores, 27 pares recuperados exactamente y 54 conservados, alternativas en 6068c072, nueve filas matriz, enlaces diarios por idioma, contadores y narración coherentes con forma abreviada. 35 omisiones documentadas (16 IDs), 476 exactas frente a testigo moderno, 24 excluidas, 792 no certificadas. 264 IDs, 263 activas, 3080 jornadas activas; 232 suspendida. Candidato histórico 274 ecb91c86 revisado y anotado fuera de assets, 27 cotejos y evidencia reproducible; no segunda inspección visual directa. Sesión 82328 assembleDebug alcanzado, pruebas pendientes de resultado final. Sin agentes nuevos por instrucción de Jose. 68% global provisional: no aumentar por reclasificar omisiones, ni por candidato no activo. Ver informe R2; faltan G1 restante/G2/G3, decisiones, permisos, prueba física, GO. No APK publicado.
 
 Validación final lote 28: sesión 82328 exit 0, BUILD SUCCESSFUL 9m36s, assembleDebug correcto; XML: 36/36 pruebas dirigidas, diez clases, cero fallos/errores/omitidas, incluida integridad de activos. Excepción secundaria AWT/KSP no impidió compilación ni pruebas. Sin prueba física ni suite general nueva. Checkpoint de cambios 481e1545 publicado en rama de trabajo, no rama oficial.
+
+## Continuación — lotes 29–34 y criterio de salida de las seis fases
+
+Lotes 29/30: enlaces Rita por idioma y notas Bosco, 35/35 y 29/29 dirigidas; cola de 49 combinaciones (35 omisiones documentadas más 14 vínculos a formas extensas, alcance variable). Lotes 31/32: candidatos 270/272 anotados, Jose ratifica composición Suyapa 2025/2026. Lote 33: segundo testigo histórico 215, 27 notas, encargo al coordinador de nuevas fuentes 015/100/114 (recepción pendiente); no reabrir 270/274 por mera revisión repetida. Lote 34: incorporación efectiva de Suyapa a R2 con 27 cuerpos exactos al candidato, contador y audio de tres oraciones, 29/29 pruebas y assembleDebug, capturas inspeccionadas. [Informe R2](NOVENA-RESTORATION-R2-REPORT.md) y [evidencia](novena-source-evidence/lot34-2026-12-11/README.md). No se altera versión ni rama oficial.
+
+| Fase | Pendiente real de cierre |
+| --- | --- |
+| 1 | Recuperación de particulares en familias 096 ES, 122, 132 PT, 210 PT; 127 revisión final de edición; 215 orden y familia ratificados. |
+| 2 | 35 omisiones y 14 vínculos de alcance variable; 24 combinaciones excluidas, decisiones de familia y evidencia de fuentes/derechos restante; 270 adoptada, 274 laguna y otras variantes pendientes. |
+| 3 | Cotejo lingüístico restante de originales y traducciones, no confundir igualdad frente a testigo moderno con fidelidad interlingüística. Cobertura activa trilingüe ya completa. |
+| 4 | Decisiones competentes sobre pasajes materiales, 143 ya reactivada por Jose y 232 excluida estable con historia intacta; no sustituir la revisión doctrinal por notas genéricas. |
+| 5 | Regresiones dirigidas y recorrido físico; 59 IDs con regla ritual (Suyapa añadida), seis fallos horizontales compartidos G2 por confirmar/resolver, no ejecutar suite completa. |
+| 6 | Crítica e integración coordinadas del árbol final, acreditación individual según riesgos concretos, verificación de APK firmado y publicado. No confundir commit R2 con release. |
+
+Inventario actual: 264 IDs, 263 activos, 3080 jornadas activas, 3224 históricas, 792 combinaciones y 768 disposiciones iniciales; 792 no certificadas y 0 permisos individuales inspeccionados. La estimación global se mantiene en 68% provisional, no es un porcentaje de certificaciones. No se declara ninguna fase cerrada por esta actualización.

@@ -36,6 +36,7 @@ class NovenaR2ReaderCaptureTest {
 
     @Test fun frassatiPortugueseEnd() = captureEnd("novena-a-san-pier-giorgio-frassati", "frassati")
     @Test fun sebastianPortugueseEnd() = captureEnd("novena-a-san-sebastian", "sebastian-parish")
+    @Test fun suyapaPortugueseEnd() = captureEnd("novena-a-nuestra-senora-de-suyapa", "suyapa-composite")
 
     @Test fun ritaFifthDayLinksPortugueseWitnessWithoutRecordingProgress() {
         val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }.preload("novena-a-santa-rita")
