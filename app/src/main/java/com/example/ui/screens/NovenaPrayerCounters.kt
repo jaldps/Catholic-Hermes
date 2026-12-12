@@ -71,6 +71,9 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     val pn = father.get(language)
     val am = hail.get(language)
     val gl = glory.get(language)
+    reviewedEditorialRitual(id, language, paragraphs)?.hailRubric?.let { at ->
+        return listOf(NovenaCountBlock(at, List(3) { am }))
+    }
     // Individually reviewed single-paragraph rubrics are distinct from the
     // three-paragraph closing tables and from the legacy repetition rules.
     (reviewedPackedCycleParagraph(id, language, paragraphs)
@@ -222,13 +225,8 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
                 tr("San Rafael, ruega por nosotros.", "Saint Raphael, pray for us.", "São Rafael, rogai por nós."))
             if (groups.map { paragraphs.getOrNull(it.paragraph + 1) } == angels) abbreviated(groups) else emptyList()
         }
-        "novena-a-santa-teresa-de-avila" -> if (language != AppLanguage.ES) {
-            val groups = exact(tr("", "Say one Our Father, Hail Mary and Glory be.",
-                "Reze um Pai-Nosso, uma Ave-Maria e um Glória ao Pai."), listOf(pn, am, gl))
-            val verse = tr("", "V. St. Teresa, pray for us:", "V. Santa Teresa, rogai por nós.")
-            if (groups.size == 1 && paragraphs.getOrNull(groups.single().paragraph + 1) == verse)
-                abbreviated(groups) else emptyList()
-        } else emptyList()
+        "novena-a-santa-teresa-de-avila", "novena-a-san-rafael-arcangel" ->
+            reviewedCountedRubric(id, language, paragraphs, pn, am, gl)
         "novena-al-espiritu-santo-pentecostes" -> if (language == AppLanguage.EN) {
             val lines = listOf("Our Father and Hail Mary ONCE.", "Glory be to the Father SEVEN TIMES.")
             val hits = paragraphs.indices.filter { paragraphs[it].lines().map(String::trim) == lines }
@@ -314,7 +312,7 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             if (hits.size == 1) listOf(NovenaCountBlock(hits.single(), listOf(pn, am, gl))) else emptyList()
         }
         "novena-a-la-inmaculada-concepcion" ->
-            if (language == AppLanguage.PT) exact("Rezar três Ave-Marias.", threeHail) else emptyList()
+            reviewedCountedRubric(id, language, paragraphs, pn, am, gl)
         "novena-a-la-medalla-milagrosa" -> {
             val verse = tr("V. Oh María, sin pecado concebida,", "V. O Mary, conceived without sin,", "V. Ó Maria concebida sem pecado,")
             val response = tr("R. Ruega por nosotros que recurrimos a ti. (3 veces)", "R. Pray for us who have recourse to thee. (3 times)", "R. Rogai por nós que recorremos a vós. (3 vezes)")
@@ -322,7 +320,7 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             if (blocks.all { paragraphs.getOrNull(it.paragraph - 1) == verse }) blocks else emptyList()
         }
         "novena-a-la-virgen-de-los-dolores" ->
-            if (language == AppLanguage.ES) exact("Rezar tres avemarías.", threeHail) else emptyList()
+            reviewedCountedRubric(id, language, paragraphs, pn, am, gl)
         "novena-a-la-virgen-del-carmen" -> when (language) {
             AppLanguage.ES -> {
                 val hits = paragraphs.indices.filter {
@@ -613,7 +611,7 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             AppLanguage.EN -> emptyList()
         }
         "novena-a-nuestra-senora-de-las-gracias" ->
-            if (language == AppLanguage.PT) exact("Rezar três Ave-Marias.", repeated(3, hail)) else emptyList()
+            reviewedCountedRubric(id, language, paragraphs, pn, am, gl)
         "novena-a-nuestra-senora-de-suyapa" -> {
             // The 2026 booklet places one PN/AM/Glory cycle immediately
             // before the common Marian closing prayers, on all nine days.

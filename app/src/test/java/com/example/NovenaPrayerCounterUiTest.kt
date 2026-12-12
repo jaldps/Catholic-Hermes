@@ -159,6 +159,63 @@ class NovenaPrayerCounterUiTest {
         compose.runOnIdle { assertTrue(completed.value.isEmpty()) }
     }
 
+    @Test fun chiquinquiraDayNineAttributionRemainsReadableAndCounterRestores() {
+        val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
+            .preload("novena-a-nuestra-senora-de-chiquinquira")
+        val lang = AppLanguage.ES
+        val day = mutableStateOf(9)
+        val completed = mutableStateOf(emptySet<Int>())
+        var narrated = ""
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent {
+            SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "LIGHT", reduceMotion = true, fontScale = 1.3f) {
+                Box(Modifier.fillMaxSize().background(LocalAppDesign.current.palette.canvas)) {
+                    NovenaDayView(n, lang, day.value, { day.value = it }, completed.value, null,
+                        { text, _ -> narrated = text }, {}, { completed.value = completed.value + it })
+                }
+            }
+        }
+        val reader = compose.onNodeWithTag("novena_day_reader")
+        val credit = "Beato Juan Pablo II, México, 1979."
+        reader.performScrollToNode(hasText(credit))
+        compose.onNodeWithText(credit).performScrollTo().assertIsDisplayed()
+        reader.performTouchInput { swipeUp(startY = height * 0.75f, endY = height * 0.35f) }
+        compose.waitForIdle()
+        compose.onNodeWithText(credit).assertIsDisplayed()
+        capture("chiquinquira-d9-attribution-es-130")
+        fun reveal(tag: String) {
+            reader.performScrollToNode(hasTestTag(tag))
+            compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
+        }
+        val counter = "novena_counter_19"
+        reveal(counter + "_add")
+        compose.onNodeWithTag(counter + "_value").assertTextEquals("0 / 3")
+        repeat(2) {
+            reveal(counter + "_add")
+            compose.onNodeWithTag(counter + "_add").performClick()
+        }
+        restoration.emulateSavedInstanceStateRestore()
+        reveal(counter + "_add")
+        compose.onNodeWithTag(counter + "_value").assertTextEquals("2 / 3")
+        reader.performTouchInput { swipeUp(startY = height * 0.72f, endY = height * 0.36f) }
+        capture("chiquinquira-d9-counter-es-130")
+        reveal(counter + "_add")
+        compose.onNodeWithTag(counter + "_add").performClick().assertIsNotEnabled()
+        compose.onNodeWithTag(counter + "_value").assertTextEquals("3 / 3")
+        compose.onNodeWithTag("novena_listen_button").performClick()
+        if (n.days.last().requiresEditorialContext(lang)) {
+            compose.onNodeWithTag("novena_context_listen").performClick()
+        }
+        compose.runOnIdle {
+            assertEquals(novenaNarrationText(n.id, lang, n.days.last().prayer.es), narrated)
+            assertFalse(narrated.contains(credit))
+            assertTrue(completed.value.isEmpty())
+            day.value = 8
+        }
+        reveal("novena_counter_16_add")
+        compose.onNodeWithTag("novena_counter_16_value").assertTextEquals("0 / 3")
+    }
+
     private fun capture(name: String) = compose.runOnIdle {
         val view = compose.activity.window.decorView
         val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)

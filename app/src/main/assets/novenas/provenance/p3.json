@@ -928,64 +928,70 @@
     ]
   },
   {
-    "id": "novena-a-santa-ana",
-    "status": "traditional",
-    "origin": {
-      "es": "Traducción propia de Prayer and song-book in honor of good mother St. Anne, Saint Augustine Church, Newark, 1919, pp. 1–26, con instrucciones e invocaciones previas. Conserva las nueve oraciones, prácticas y jaculatorias; notas pastorales separadas. EN/PT conservan otra forma de nueve días.",
-      "en": "The Spanish form uses the complete daily novena from the 1919 Newark prayer and song book, with separate pastoral notes. English and Portuguese retain their prior nine-day form.",
-      "pt": "A forma espanhola usa a novena diária completa do livro de orações de Newark, 1919, com notas pastorais separadas. EN/PT conservam a forma anterior de nove dias."
-    },
-    "history": {
-      "es": "La Biblia no menciona a los padres de la Virgen María. Sus nombres, Joaquín y Ana, proceden del Protoevangelio de Santiago, un escrito apócrifo del siglo II que la Iglesia no considera inspirado, pero cuya tradición se recibió con respeto. El culto a santa Ana se documenta en Oriente desde el siglo VI y llegó a Occidente en la Edad Media, con gran difusión en los siglos XIV y XV. Como abuela de Jesús, es patrona de las madres, las abuelas y las familias. La liturgia celebra a los santos Joaquín y Ana el 26 de julio, y la novena se reza en los días anteriores a esta fiesta.",
-      "en": "The Bible does not mention the parents of the Virgin Mary. Their names, Joachim and Anne, come from the Protoevangelium of James, a second-century apocryphal writing which the Church does not regard as inspired, but whose tradition was received with respect. The cult of Saint Anne is documented in the East from the sixth century and reached the West in the Middle Ages, spreading widely in the fourteenth and fifteenth centuries. As grandmother of Jesus, she is patron of mothers, grandmothers and families. The liturgy celebrates Saints Joachim and Anne on 26 July, and the novena is prayed in the days before this feast.",
-      "pt": "A Bíblia não menciona os pais da Virgem Maria. Seus nomes, Joaquim e Ana, procedem do Protoevangelho de Tiago, um escrito apócrifo do século II que a Igreja não considera inspirado, mas cuja tradição foi recebida com respeito. O culto a santa Ana é documentado no Oriente desde o século VI e chegou ao Ocidente na Idade Média, com grande difusão nos séculos XIV e XV. Como avó de Jesus, é padroeira das mães, das avós e das famílias. A liturgia celebra os santos Joaquim e Ana em 26 de julho, e a novena é rezada nos dias anteriores a essa festa."
-    },
-    "approval": {
-      "es": "Memoria de los santos Joaquín y Ana, 26 de julio, Calendario Romano General.",
-      "en": "Memorial of Saints Joachim and Anne, 26 July, General Roman Calendar.",
-      "pt": "Memória dos santos Joaquim e Ana, 26 de julho, Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Las invocaciones históricas expresan intercesión subordinada a Cristo, no poder divino propio de los santos (CEC 956, 969–970). La presentación de María en el templo pertenece a la tradición devocional. Las prácticas son prudentes y la Comunión requiere las debidas disposiciones (CEC 1385). Las notas separadas aclaran el lenguaje histórico de humildad, penitencia y confianza y distinguen adoración de Dios de veneración de María y Ana.",
-      "en": "Historical invocations express intercession subordinate to Christ, not divine power of the saints. The presentation of Mary is devotional tradition. Communion requires proper dispositions; penance must be prudent. Separate notes clarify historical expressions of humility and trust.",
-      "pt": "As invocações históricas exprimem intercessão subordinada a Cristo, não poder divino próprio dos santos. A apresentação de Maria é tradição devocional. A Comunhão exige as devidas disposições e a penitência deve ser prudente. Notas separadas esclarecem expressões históricas de humildade e confiança."
-    },
-    "sources": [
-      "Calendario Romano General, 26 de julio",
-      "Protoevangelio de Santiago (apócrifo, siglo II)",
-      "Catecismo de la Iglesia Católica, 488-489",
-      "https://archive.org/details/prayersongbookin00unse",
-      "https://archive.org/stream/prayersongbookin00unse/prayersongbookin00unse_djvu.txt",
-      "https://manualistpress.com/novenas/novena-in-honor-of-st-anne/"
-    ]
+      "id":  "novena-a-santa-ana",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Traducción propia de Prayer and song-book in honor of good mother St. Anne, Saint Augustine Church, Newark, 1919, pp. 1–26, con instrucciones e invocaciones previas. Conserva las nueve oraciones, prácticas y jaculatorias; notas pastorales separadas. EN/PT conservan otra forma de nueve días.",
+                     "en":  "The Spanish form uses the complete daily novena from the 1919 Newark prayer and song book, with separate pastoral notes. English and Portuguese retain their prior nine-day form.",
+                     "pt":  "A forma espanhola usa a novena diária completa do livro de orações de Newark, 1919, com notas pastorais separadas. EN/PT conservam a forma anterior de nove dias."
+                 },
+      "history":  {
+                      "es":  "La Biblia no menciona a los padres de la Virgen María. Sus nombres, Joaquín y Ana, proceden del Protoevangelio de Santiago, un escrito apócrifo del siglo II que la Iglesia no considera inspirado, pero cuya tradición se recibió con respeto. El culto a santa Ana se documenta en Oriente desde el siglo VI y llegó a Occidente en la Edad Media, con gran difusión en los siglos XIV y XV. Como abuela de Jesús, es patrona de las madres, las abuelas y las familias. La liturgia celebra a los santos Joaquín y Ana el 26 de julio, y la novena se reza en los días anteriores a esta fiesta.",
+                      "en":  "The Bible does not mention the parents of the Virgin Mary. Their names, Joachim and Anne, come from the Protoevangelium of James, a second-century apocryphal writing which the Church does not regard as inspired, but whose tradition was received with respect. The cult of Saint Anne is documented in the East from the sixth century and reached the West in the Middle Ages, spreading widely in the fourteenth and fifteenth centuries. As grandmother of Jesus, she is patron of mothers, grandmothers and families. The liturgy celebrates Saints Joachim and Anne on 26 July, and the novena is prayed in the days before this feast.",
+                      "pt":  "A Bíblia não menciona os pais da Virgem Maria. Seus nomes, Joaquim e Ana, procedem do Protoevangelho de Tiago, um escrito apócrifo do século II que a Igreja não considera inspirado, mas cuja tradição foi recebida com respeito. O culto a santa Ana é documentado no Oriente desde o século VI e chegou ao Ocidente na Idade Média, com grande difusão nos séculos XIV e XV. Como avó de Jesus, é padroeira das mães, das avós e das famílias. A liturgia celebra os santos Joaquim e Ana em 26 de julho, e a novena é rezada nos dias anteriores a essa festa."
+                  },
+      "approval":  {
+                       "es":  "Memoria de los santos Joaquín y Ana, 26 de julio, Calendario Romano General.",
+                       "en":  "Memorial of Saints Joachim and Anne, 26 July, General Roman Calendar.",
+                       "pt":  "Memória dos santos Joaquim e Ana, 26 de julho, Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Las invocaciones históricas expresan intercesión subordinada a Cristo, no poder divino propio de los santos (CEC 956, 969–970). La presentación de María en el templo pertenece a la tradición devocional. Las prácticas son prudentes y la Comunión requiere las debidas disposiciones (CEC 1385). Las notas separadas aclaran el lenguaje histórico de humildad, penitencia y confianza y distinguen adoración de Dios de veneración de María y Ana.",
+                           "en":  "Saint Anne intercedes for us through Christ; God alone forgives sins and grants salvation. The language of confidence expresses a petition, not a guarantee of pardon, eternal salvation or material success. This devotion does not replace conversion, the sacraments or responsible action. The presentation of Mary in the Temple belongs to devotional tradition, not a biblical account (CCC 2634–2636, 2683, 2735–2741).",
+                           "pt":  "Sant’Ana intercede por nós por meio de Cristo; somente Deus perdoa os pecados e concede a salvação. A linguagem de confiança exprime uma súplica, não uma garantia de perdão, salvação eterna ou êxito material. Esta devoção não substitui a conversão, os sacramentos nem a ação responsável. A apresentação de Maria no Templo pertence à tradição devocional, não a um relato bíblico (CIC 2634–2636, 2683, 2735–2741)."
+                       },
+      "sources":  [
+                      "Calendario Romano General, 26 de julio",
+                      "Protoevangelio de Santiago (apócrifo, siglo II)",
+                      "Catecismo de la Iglesia Católica, 488-489",
+                      "https://archive.org/details/prayersongbookin00unse",
+                      "https://archive.org/stream/prayersongbookin00unse/prayersongbookin00unse_djvu.txt",
+                      "https://manualistpress.com/novenas/novena-in-honor-of-st-anne/",
+                      "https://www.vatican.va/content/catechism/en/part_four/section_one/chapter_two/article_3.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p4s1cap2_2650-2696_po.html",
+                      "https://www.vatican.va/content/catechism/en/part_four/section_one/chapter_one/article_3/iii_prayer_of_intercession.html",
+                      "https://www.vatican.va/content/catechism/en/part_four/section_one/chapter_three/article_2/iii_filial_trust.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p4s1cap1_2566-2649_po.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p4s1cap3_2697-2758_po.html"
+                  ]
   },
   {
     "id": "novena-a-santa-angela-merici",

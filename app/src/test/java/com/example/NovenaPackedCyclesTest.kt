@@ -83,7 +83,11 @@ class NovenaPackedCyclesTest {
                     val blocks = novenaCountBlocks(id, lang, p)
                     assertEquals(key, listOf(NovenaCountBlock(at, names)), blocks)
                     val spoken = parts(novenaNarrationText(id, lang, raw))
-                    assertEquals(key, p.take(at) + formulas + p.drop(at + 1), spoken)
+                    val expected = if (id == "novena-a-san-josemaria-escriva") {
+                        assertEquals(ReviewedEditorialRitual(8, null), reviewedEditorialRitual(id, lang, p))
+                        p.take(8) + p.subList(9, at) + formulas + p.drop(at + 1)
+                    } else p.take(at) + formulas + p.drop(at + 1)
+                    assertEquals(key, expected, spoken)
                     formulas.forEach { assertEquals(key, 1, spoken.count { s -> s == it }) }
                     if (d.editorialNote.get(lang).isNotBlank()) assertFalse(key, spoken.contains(d.editorialNote.get(lang)))
                     val identity = novenaCounterIdentity(id, lang, d.dayNumber, raw, blocks)

@@ -15,6 +15,7 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
     val pn = commonPrayerText(CommonPrayer.OUR_FATHER, language)
     val am = commonPrayerText(CommonPrayer.HAIL_MARY, language)
     val gl = commonPrayerText(CommonPrayer.GLORY_BE, language)
+    val editorial = reviewedEditorialRitual(id, language, paragraphs)
     val edits = mutableMapOf<Int, String>()
     // Reject a newly developed formula next to a previously reviewed rubric.
     // Punctuation and line-break differences must not cause double recitation.
@@ -44,6 +45,20 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
         }
         return formulas.joinToString("\n\n")
     }
+    // Chiquinquirá explicitly prescribes three Hail Marys before the
+    // remaining directions. Do not infer or generate an entire rosary.
+    editorial?.hailRubric?.let { at ->
+        val block = blocks.singleOrNull() ?: return text
+        if (block.paragraph != at || block.steps != List(3) { tr("Avemaría", "Hail Mary", "Ave-Maria") }) return text
+        val remaining = paragraphs[at].substringAfter(". ")
+        return paragraphs.flatMapIndexed { i, paragraph ->
+            when (i) {
+                editorial.attribution -> emptyList()
+                at -> List(3) { am } + remaining
+                else -> listOf(paragraph)
+            }
+        }.joinToString("\n\n")
+    }
     // A packed rubric occupies exactly one paragraph. Keep every other
     // paragraph, including written invocations and intentions, in place.
     (reviewedPackedCycleParagraph(id, language, paragraphs)
@@ -51,8 +66,12 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
         val block = blocks.singleOrNull() ?: return text
         if (block.paragraph != at) return text
         val developed = commonSteps(block) ?: return text
-        return paragraphs.mapIndexed { i, paragraph ->
-            if (i == at) developed else paragraph
+        return paragraphs.mapIndexedNotNull { i, paragraph ->
+            when (i) {
+                editorial?.attribution -> null
+                at -> developed
+                else -> paragraph
+            }
         }.joinToString("\n\n")
     }
     // Suffix removal is only used after the exact rubric/count has matched.
@@ -197,7 +216,7 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
         "novena-a-san-maximiliano-kolbe", "novena-a-san-miguel-arcangel",
         "novena-a-santa-gianna-beretta-molla", "novena-a-santa-juana-de-arco",
         "novena-por-el-respeto-a-la-vida", "novena-a-nuestra-senora-del-buen-suceso",
-        "novena-a-santa-teresa-de-avila", "novena-al-espiritu-santo-pentecostes",
+        "novena-a-santa-teresa-de-avila", "novena-a-san-rafael-arcangel", "novena-al-espiritu-santo-pentecostes",
         "novena-al-santo-rostro-de-jesus" -> for (block in blocks) {
             edits[block.paragraph] = commonSteps(block) ?: return text
         }

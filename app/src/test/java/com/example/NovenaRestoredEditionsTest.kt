@@ -76,7 +76,17 @@ class NovenaRestoredEditionsTest {
         }
         val anne = catalog.preload(ids[3])
         assertEquals("https://archive.org/details/prayersongbookin00unse", anne.days.first().editorialSourceUrl)
-        assertTrue(anne.days.all { it.editorialNote.es.isNotBlank() && it.editorialNote.en.isBlank() && it.editorialNote.pt.isBlank() })
+        assertEquals("https://archive.org/details/prayersongbookin00unse", anne.days.first().editorialSourceFor(com.example.data.models.AppLanguage.ES))
+        assertTrue(anne.days.all { it.editorialNote.es.isNotBlank() })
+        for (day in anne.days) for (lang in listOf(com.example.data.models.AppLanguage.EN, com.example.data.models.AppLanguage.PT)) {
+            val note = day.editorialNote.get(lang)
+            assertTrue(day.requiresEditorialContext(lang))
+            assertTrue(note.contains("2634–2636, 2683, 2735–2741"))
+            assertTrue(day.editorialSourceFor(lang)!!.startsWith("https://www.vatican.va/"))
+            assertFalse(day.prayer.get(lang).contains(note))
+            assertFalse(com.example.ui.screens.novenaNarrationText(anne.id, lang, day.prayer.get(lang)).contains(note))
+            assertEquals(3, com.example.ui.screens.novenaCountBlocks(anne.id, lang, day.prayer.get(lang).split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)).single().steps.size)
+        }
     }
 
     @Test fun benedictRetainsWitnessAndWritesOutPrescribedPrayers() {
