@@ -69,18 +69,18 @@ class NovenaPrayerCountersTest {
             "novena-a-san-gerardo-mayela" to List(3) { three },
             "novena-a-san-juan-de-dios" to List(3) { twoTriples },
             "novena-a-san-luis-maria-de-montfort" to List(3) { twoTriples },
-            "novena-a-san-maximiliano-kolbe" to List(3) { three },
+            "novena-a-san-maximiliano-kolbe" to List(3) { listOf(5) },
             "novena-a-san-miguel-arcangel" to listOf(listOf(5), none, none),
             "novena-a-san-peregrino" to List(3) { three },
             "novena-a-san-roque" to List(3) { three },
             "novena-a-santa-bernardita" to List(3) { three },
             "novena-a-santa-gianna-beretta-molla" to List(3) { three },
-            "novena-a-santa-juana-de-arco" to List(3) { three },
+            "novena-a-santa-juana-de-arco" to List(3) { listOf(5) },
             "novena-al-inmaculado-corazon-de-maria" to listOf(listOf(5), three, listOf(3, 1)),
             "novena-al-nino-jesus-de-praga" to listOf(none, none, listOf(4)),
             "novena-de-abandono" to List(3) { listOf(10) },
             "novena-del-santo-manto-de-san-jose" to List(3) { List(8) { 3 } },
-            "novena-por-el-respeto-a-la-vida" to List(3) { three },
+            "novena-por-el-respeto-a-la-vida" to List(3) { listOf(5) },
             "novena-a-sao-benedito" to List(3) { three }
         )
         for ((id, counts) in variants) {

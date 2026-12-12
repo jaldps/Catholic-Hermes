@@ -15,6 +15,12 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
     val pn = commonPrayerText(CommonPrayer.OUR_FATHER, language)
     val am = commonPrayerText(CommonPrayer.HAIL_MARY, language)
     val gl = commonPrayerText(CommonPrayer.GLORY_BE, language)
+    reviewedFivePrayerCycleStart(id, language, paragraphs)?.let { start ->
+        val block = blocks.singleOrNull() ?: return text
+        if (block.paragraph != start + 2 || block.steps.size != 5) return text
+        return (paragraphs.take(start) + listOf(pn, am, am, am, gl) +
+            paragraphs.drop(start + 3)).joinToString("\n\n")
+    }
     val editorial = reviewedEditorialRitual(id, language, paragraphs)
     val edits = mutableMapOf<Int, String>()
     // Reject a newly developed formula next to a previously reviewed rubric.
@@ -213,9 +219,8 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
         "novena-a-la-inmaculada-concepcion", "novena-a-la-virgen-de-los-dolores",
         "novena-a-nuestra-senora-de-la-esperanza", "novena-a-nuestra-senora-de-las-gracias",
         "novena-a-nuestra-senora-del-perpetuo-socorro", "novena-a-san-gerardo-mayela",
-        "novena-a-san-maximiliano-kolbe", "novena-a-san-miguel-arcangel",
-        "novena-a-santa-gianna-beretta-molla", "novena-a-santa-juana-de-arco",
-        "novena-por-el-respeto-a-la-vida", "novena-a-nuestra-senora-del-buen-suceso",
+        "novena-a-san-miguel-arcangel", "novena-a-santa-gianna-beretta-molla",
+        "novena-a-nuestra-senora-del-buen-suceso",
         "novena-a-santa-teresa-de-avila", "novena-a-san-rafael-arcangel", "novena-al-espiritu-santo-pentecostes",
         "novena-al-santo-rostro-de-jesus", "novena-al-beato-miguel-pro" -> for (block in blocks) {
             edits[block.paragraph] = commonSteps(block) ?: return text

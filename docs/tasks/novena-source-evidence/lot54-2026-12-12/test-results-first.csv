@@ -1,0 +1,6 @@
+"class","tests","failures","errors","skipped","timestamp","xml_sha256"
+"com.example.NovenaFivePrayerCyclesTest","1","0","0","0","2026-12-12T04:47:00.365Z","75c0d64f512eed1cac1bdd65a9828f54e748a9a3b940d400e511329ed8b1ad44"
+"com.example.NovenaPrayerCountersTest","9","0","0","0","2026-12-12T04:47:04.524Z","a96871923b2e9264f34b537ca3e728b3cad4f4075e27146f87cfaeb7504a09bf"
+"com.example.NovenaNarrationTest","7","0","0","0","2026-12-12T04:47:02.217Z","370aacf2454850d82c4f86d7d407d5e23ce2c461fcb59b6e03c04a62f4485412"
+"com.example.NovenaAssetIntegrityTest","1","0","0","0","2026-12-12T04:46:58.734Z","3edd116a9a706cd5468ec1ff09e82ae4fb86d20870fe818774fba67e18b259ee"
+"com.example.NovenaProvenanceTest","3","0","0","0","2026-12-12T04:47:06.672Z","e9c87ee46977c0e181a922feb602bfd1d2cb52373e9590f8cf7b86287108d634"

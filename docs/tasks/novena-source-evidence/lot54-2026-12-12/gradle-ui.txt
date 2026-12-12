@@ -1,0 +1,5 @@
+start_utc=2026-12-12T04:47:19.7953331Z
+end_utc=2026-12-12T04:47:44.0605797Z
+exit_code=0
+command=gradlew.bat :app:testDebugUnitTest --tests com.example.NovenaFivePrayerCycleUiTest --no-configuration-cache --max-workers=1 --console=plain
+xml_count=1

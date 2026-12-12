@@ -71,6 +71,10 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     val pn = father.get(language)
     val am = hail.get(language)
     val gl = glory.get(language)
+    if (hasReviewedFivePrayerCycle(id)) {
+        val start = reviewedFivePrayerCycleStart(id, language, paragraphs) ?: return emptyList()
+        return listOf(NovenaCountBlock(start + 2, listOf(pn, am, am, am, gl)))
+    }
     if (!acceptsAdditionalRubricBody(id, language, paragraphs)) return emptyList()
     if (!acceptsReviewedWrittenBody(id, language, paragraphs)) return emptyList()
     if (!acceptsFurtherReviewedBody(id, language, paragraphs)) return emptyList()
@@ -458,11 +462,6 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             AppLanguage.PT -> exact("São Luís de Montfort, rogai por nós. (3 vezes)", threeInvocation)
             AppLanguage.EN -> exact("St. Louis de Montfort… pray for us (x3)", threeInvocation)
         }
-        "novena-a-san-maximiliano-kolbe" -> when (language) {
-            AppLanguage.ES -> exact("Dios te salve, María. (3 veces)", threeHail)
-            AppLanguage.PT -> exact("Ave-Maria (3 vezes).", threeHail)
-            AppLanguage.EN -> exact("Hail Mary x3", threeHail)
-        }
         "novena-a-san-miguel-arcangel" ->
             if (language == AppLanguage.ES) exact("Rezar un Padrenuestro, tres Avemarías y Gloria.", listOf(pn) + threeHail + gl) else emptyList()
         "novena-a-san-peregrino" -> written(
@@ -478,11 +477,6 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
         }
         "novena-a-santa-gianna-beretta-molla" -> exact(
             tr("Dios te salve, María (3 veces)… Amén.", "3 Hail Marys… Amen.", "Ave-Maria (3 vezes)… Amém."), threeHail)
-        "novena-a-santa-juana-de-arco" -> when (language) {
-            AppLanguage.ES -> exact("Dios te salve, María. (3 veces)", threeHail)
-            AppLanguage.PT -> exact("Ave-Maria. (3 vezes)", threeHail)
-            AppLanguage.EN -> exact("Hail Mary x3", threeHail)
-        }
         "novena-al-inmaculado-corazon-de-maria" -> when (language) {
             AppLanguage.ES -> exact("Para alcanzarlas, rezar cinco Avemarías al Inmaculado Corazón de María.", repeated(5, hail))
             AppLanguage.PT -> {
@@ -518,8 +512,6 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             val later = exact(tr("Gloria al Padre (3 veces).", "Glory Be x3", "Glória ao Pai (3 vezes)"), threeGlory, 7)
             if (opening.size == 1 && later.size == 7 && opening.single().paragraph < later.first().paragraph) opening + later else emptyList()
         }
-        "novena-por-el-respeto-a-la-vida" -> exact(
-            tr("Dios te salve, María. (3 veces)", "3 Hail Marys", "Ave-Maria. (3 vezes)"), threeHail)
         "novena-a-sao-benedito" -> written(
             tr("Ofrecemos tres Padres Nuestros a la Santísima Trinidad para alcanzar por medio de San Benito la gracia especial que pedimos en esta Novena.",
                 "We offer three Our Fathers to the Most Holy Trinity to obtain, through Saint Benedict, the special grace we ask in this Novena.",
