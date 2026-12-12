@@ -322,3 +322,9 @@ Se materializan 54 contextos previos 152/242 y 459 encabezados en 171 jornadas-i
 Lote 70: 261 encabezados literales en 135 jornadas-idioma y corrección de nueve destinos documentales 152 EN. 29 métodos dirigidos aprobados tras conservar y corregir una redeclaración de clase privada. 45 pares fuera con seguimiento específico; 87 lexical-only sin esas intervenciones posteriores. Sin nuevo cómputo ritual. Continúan abiertas las seis fases.
 
 [Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).
+
+## Lote 71 — 2026-12-12
+
+Lote 71: realce de 3159 respuestas escritas de 029/161/182/223 ES/EN/PT, 108 jornadas-idioma, sin recitación nueva. 36 métodos distintos aprobados; 12 XML y 14 capturas de dos intentos. 51 pares fuera con seguimiento específico, 82 lexical-only sin intervenciones posteriores. Se prioriza resolver defectos sustanciales y fuentes pendientes; no multiplicar lotes por presentación.
+
+[Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).

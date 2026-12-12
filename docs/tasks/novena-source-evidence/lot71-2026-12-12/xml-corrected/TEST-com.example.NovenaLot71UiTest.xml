@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot71UiTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T14:54:29.004Z" hostname="JOSE" time="52.871">
+  <properties/>
+  <testcase name="knockResponsesRemainWrittenAndIndependentOfDayCompletion" classname="com.example.NovenaLot71UiTest" time="22.574"/>
+  <testcase name="corpusChristiHorizontalResponseIsNotAHeadingOrNewPrayer" classname="com.example.NovenaLot71UiTest" time="10.331"/>
+  <testcase name="gorettiTwoResponsesInOneParagraphKeepBothLiteralSpans" classname="com.example.NovenaLot71UiTest" time="19.601"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

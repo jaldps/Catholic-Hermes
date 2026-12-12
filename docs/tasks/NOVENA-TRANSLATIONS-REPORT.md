@@ -123,3 +123,9 @@ Lote 69: notas nuevas trilingües independientes de los cuerpos; no se alteran o
 Lote 70: preservación íntegra de cuerpos y notas ES/EN/PT. 261 encabezados literales sin reescritura; enlace inglés 152 corregido. Candidatos 046 y 212 no aplicados; sin nuevas traducciones acreditadas.
 
 [Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).
+
+## Lote 71 — 2026-12-12
+
+Lote 71: se mantienen puntuación, agrupación de respuestas y variantes de los cuerpos ES/EN/PT; no se introducen nuevas traducciones ni correcciones de candidatos reservados.
+
+[Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).

@@ -111,3 +111,9 @@ Lote 69: las notas de 152/242 y los encabezados no cambian permisos, certificaci
 Lote 70: testigo digital parcial 161 y recotejo de folleto 029 ya registrado no prueban derechos de reproducción/traducción; imprimatur de Knock circunscrito al impreso. Corrección del destino catequético 152 no cambia permisos o certificación.
 
 [Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).
+
+## Lote 71 — 2026-12-12
+
+Lote 71: función litúrgica de 223 corroborada y nuevas pistas secundarias de 033; no hay autorización documental nueva ni certificación. Ningún texto incorporado.
+
+[Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).

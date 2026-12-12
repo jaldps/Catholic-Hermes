@@ -337,3 +337,9 @@ Lote 69: protección diaria de salud y fecundidad, encabezados accesibles escrit
 Lote 70: corrección de fuente 152 EN y encabezados de 15 pares residuales; sin modificación de oraciones, meditaciones, intenciones ni ratificaciones. Verificador sucesor encadena 69. Seguimiento 161 parcial y recotejo Knock, sin restitución ni licencia nueva.
 
 [Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).
+
+## Lote 71 — 2026-12-12
+
+Lote 71: respuestas literales diferenciadas sin alterar cuerpo, orden, audio ni progreso. Verificación acumulada de ambos intentos y evidencia por huella; no nuevos permisos ni restituciones.
+
+[Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).

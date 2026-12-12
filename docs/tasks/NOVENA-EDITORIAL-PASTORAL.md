@@ -132,3 +132,9 @@ Lote 69: 54 notas previas, 81 loci de 152/242; no garantizan curación o embaraz
 Lote 70: los nueve días EN 152 enlazan a la sección II, que contiene 2288, sin alterar la nota previa o la oración. Fuente anterior preservada en expediente y procedencia. 182 conserva su nota previa y letanía escrita; el encabezado no ordena nueva recitación.
 
 [Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).
+
+## Lote 71 — 2026-12-12
+
+Lote 71: diferenciación de respuestas escritas; ninguna petición, nota pastoral ni intención se altera. No se confunde énfasis visual con aprobación competente.
+
+[Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).

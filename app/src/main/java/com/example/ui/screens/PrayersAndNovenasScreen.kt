@@ -2665,6 +2665,9 @@ internal fun NovenaDayView(
         reviewedWrittenHeadingParagraphs(novena.id, currentLanguage, paragraphs) +
             reviewedLot70HeadingParagraphs(novena.id, currentLanguage, paragraphs)
     }
+    val writtenRefrainRanges = remember(novena.id, currentLanguage, prayerText) {
+        reviewedWrittenRefrainRanges(novena.id, currentLanguage, paragraphs)
+    }
     val blockIndices = remember(countBlocks) { countBlocks.withIndex().filter { it.value.writtenParagraphs.isEmpty() }.associate { it.value.paragraph to it.index } }
     val writtenIndices = remember(countBlocks) {
         countBlocks.flatMapIndexed { index, block -> block.writtenParagraphs.mapIndexed { step, paragraph -> paragraph to (index to step) } }.toMap()
@@ -2934,7 +2937,8 @@ internal fun NovenaDayView(
                         paragraphs.forEachIndexed { i, text ->
                             segmentHeading(i)
                             PrayerReadingText(text, highlighted = false, measured = true, readingMeasure = measure,
-                                literalResponseSigla = i in writtenResponseParagraphs, sectionHeading = i in writtenHeadingParagraphs)
+                                literalResponseSigla = i in writtenResponseParagraphs, sectionHeading = i in writtenHeadingParagraphs,
+                                literalRefrainRanges = writtenRefrainRanges[i].orEmpty())
                             paragraphCounter(i)
                             rosaryAction(i)
                             segmentNavigation(i)
@@ -2950,7 +2954,7 @@ internal fun NovenaDayView(
                 paragraphs.forEachIndexed { i, para ->
                     segmentHeading(i)
                     PrayerReadingText(para, highlighted = false, literalResponseSigla = i in writtenResponseParagraphs,
-                        sectionHeading = i in writtenHeadingParagraphs)
+                        sectionHeading = i in writtenHeadingParagraphs, literalRefrainRanges = writtenRefrainRanges[i].orEmpty())
                     paragraphCounter(i)
                     segmentNavigation(i)
                 }
@@ -2958,7 +2962,7 @@ internal fun NovenaDayView(
         } else itemsIndexed(paragraphs, key = { i, _ -> "para_$i" }) { i, para ->
             Column(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 PrayerReadingText(para, highlighted = false, literalResponseSigla = i in writtenResponseParagraphs,
-                    sectionHeading = i in writtenHeadingParagraphs)
+                    sectionHeading = i in writtenHeadingParagraphs, literalRefrainRanges = writtenRefrainRanges[i].orEmpty())
                 paragraphCounter(i)
                 rosaryAction(i)
             }
@@ -3169,7 +3173,7 @@ internal fun withoutCatechismUrls(text: String): String = catechismReferenceLink
 
 /** Prayer text in the reader font; a soft glass wash while it is being read aloud. */
 @Composable
-internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Modifier = Modifier, measured: Boolean = false, readingMeasure: Dp? = null, literalResponseSigla: Boolean = false, sectionHeading: Boolean = false) {
+internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Modifier = Modifier, measured: Boolean = false, readingMeasure: Dp? = null, literalResponseSigla: Boolean = false, sectionHeading: Boolean = false, literalRefrainRanges: List<IntRange> = emptyList()) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val p = design.palette
@@ -3189,6 +3193,12 @@ internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Mod
     )
     val linkedReading = buildAnnotatedString {
         append(reading)
+        // Reviewed offsets apply only to the exact literal text, never to transformed text.
+        if (reading.text == text && literalRefrainRanges.all { !it.isEmpty() && it.first >= 0 && it.last < text.length }) {
+            literalRefrainRanges.forEach { range ->
+                addStyle(SpanStyle(fontWeight = FontWeight.SemiBold), range.first, range.last + 1)
+            }
+        }
         var from = 0
         catechismLinks.second.forEach { (label, url) ->
             val at = reading.text.indexOf(label, from)

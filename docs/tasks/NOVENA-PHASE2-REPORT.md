@@ -475,3 +475,9 @@ Lote 69: matriz 792, fixture 264, activos no excluidos 256; seis filas de 152/24
 Lote 70: actualización exacta de tres filas 152, procedencia y fixture, destino de nota EN a sección II del quinto mandamiento (2288). Se conservan 792 filas, 256 activos, 264 fixture, cola 18+14. Nuevo testigo digital parcial 161 (21-XII-2020); recotejo estructural 029 sin traslado.
 
 [Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).
+
+## Lote 71 — 2026-12-12
+
+Lote 71: cotejo de función litúrgica de 223 y pista bibliográfica secundaria de 033, sin adoptar texto ni cambiar la matriz. 18 omisiones y 14 enlaces se mantienen.
+
+[Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).

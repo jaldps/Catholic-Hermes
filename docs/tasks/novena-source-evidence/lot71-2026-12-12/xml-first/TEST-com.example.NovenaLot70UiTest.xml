@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot70UiTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T14:49:54.955Z" hostname="JOSE" time="97.457">
+  <properties/>
+  <testcase name="correctedDymphnaSourceOpensTheExactDestinationWithoutAudioOrCompletion" classname="com.example.NovenaLot70UiTest" time="62.543"/>
+  <testcase name="litanyHeadingIsAccessibleWithoutChangingTheWrittenInvocation" classname="com.example.NovenaLot70UiTest" time="33.982"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

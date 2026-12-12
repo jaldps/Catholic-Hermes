@@ -247,3 +247,9 @@ Lote 69: 459 encabezados literales, 171 jornadas-idioma, 19 pares; guarda exacta
 Lote 70: 261 encabezados en 135 jornadas-idioma, 15 pares. assembleDebug, 29/29 métodos en ocho clases, ocho XML y ocho capturas, 16 marcadores tras fallo inicial de compilación conservado. Guarda integral, narración y botón de fuente comprobados. Inventario 609/611 (6621 jornadas), 550 reservadas, 157 fuera incluido 016 EN/PT; 45 con seguimiento específico, 87 lexical-only sin esas intervenciones. No hardware ni audio audible.
 
 [Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).
+
+## Lote 71 — 2026-12-12
+
+Lote 71: 3159 fragmentos de respuestas escritas en 108 jornadas-idioma (12 pares). Guarda completa por ID/idioma, desplazamiento y rangos exactos. Primer intento 35/36, repetición UI 3/3, 36 métodos distintos en 11 clases, 12 XML, 14 capturas y 12 marcadores. Fallo de comprobación horizontal conservado; no cambio productivo para resolverlo. Cobertura ritual invariable 609/611 (6621), 550 reservadas y 157 fuera. 51 con seguimiento específico, 82 lexical-only sin intervenciones posteriores. Sin validación física.
+
+[Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).
