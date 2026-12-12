@@ -2,7 +2,8 @@
 set -euo pipefail
 base=fee2bfd7cbe6ce079650f4557c3fed9ae70d52f0
 revision=${1:?Pass Git revision}
-asset=${2:?Pass candidate asset file}
+asset=${2:?Pass candidate asset file or directory}
+mode=${3:-238}
 here=$(cd -- "$(dirname -- "$0")" && pwd)
 scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
@@ -22,9 +23,18 @@ while IFS= read -r path; do
         Novena*.kt) git show "$base:$path" > "$scratch/$file" ;;
     esac
 done < <(git ls-tree -r --name-only "$base" "$src")
-cp "$here/Check238.kt" "$scratch/"
+if [[ "$mode" == historical ]]; then
+    cp "$here/CheckHistoricalRituals.kt" "$scratch/"
+else
+    cp "$here/Check238.kt" "$scratch/"
+fi
 "$java_bin" -cp "$lib/*:${ANNOTATIONS_JAR:?}" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler \
     -no-stdlib -no-reflect -classpath "$lib/kotlin-stdlib-2.2.21.jar" -d "$scratch/model.jar" "$scratch/"*.kt
+if [[ "$mode" == historical ]]; then
+    python3 "$here/replay-historical-input.py" "$asset" |
+        "$java_bin" -cp "$scratch/model.jar:$lib/kotlin-stdlib-2.2.21.jar" com.example.ui.screens.CheckHistoricalRitualsKt
+    exit
+fi
 python3 -c 'import base64,json,sys
 for d in json.load(open(sys.argv[1]))["days"]:
     for l,b in d["prayer"].items():

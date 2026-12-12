@@ -1,0 +1,38 @@
+package com.example.ui.screens
+
+import com.example.data.models.AppLanguage
+import java.util.Base64
+
+fun main() {
+    val verified = mutableMapOf<String, Int>()
+    System.`in`.bufferedReader().lineSequence().forEach { line ->
+        val (file, code, day, encoded) = line.split('\t')
+        val lang = AppLanguage.entries.single { it.code == code }
+        val body = String(Base64.getDecoder().decode(encoded), Charsets.UTF_8)
+        val paragraphs = body.split(Regex("\\n\\s*\\n")).map(String::trim)
+        val id = when (file) {
+            "077" -> "novena-a-san-gabriel-arcangel"
+            "176" -> "novena-a-santa-liduvina"
+            "178" -> "novena-a-santa-margarita-de-castello"
+            "195" -> "novena-a-santa-teresita-del-nino-jesus"
+            "213" -> "novena-al-inmaculado-corazon-de-maria"
+            "215" -> "novena-al-santo-nino-de-atocha"
+            "255" -> "novena-al-cristo-negro-de-esquipulas"
+            else -> error("Unexpected case $file")
+        }
+        check(novenaCountBlocks(id, lang, paragraphs).isEmpty()) { "$file-$code-$day created an unrelated counter" }
+        check(novenaNarrationText(id, lang, body) == body) { "$file-$code-$day changed the literal prayer" }
+        if (file == "215") {
+            val gloria = listOf("Gloria al Padre.", "Glory Be.", "Glória ao Pai.")[lang.ordinal]
+            check(paragraphs.count { it == gloria } == if (day.toInt() >= 3) 1 else 0)
+        }
+        if (file == "255" && day == "1") {
+            val full = listOf("tres Ave Marías", "three Hail Marys", "três Ave-Marias")[lang.ordinal]
+            check(paragraphs[7].endsWith("$full."))
+        }
+        verified[file] = verified.getOrDefault(file, 0) + 1
+    }
+    check(verified.values.all { it == 27 })
+    check(verified.keys == setOf("077", "176", "178", "195", "213", "215", "255"))
+    println(verified.toSortedMap())
+}
