@@ -71,6 +71,7 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     val pn = father.get(language)
     val am = hail.get(language)
     val gl = glory.get(language)
+    if (!acceptsAdditionalRubricBody(id, language, paragraphs)) return emptyList()
     reviewedEditorialRitual(id, language, paragraphs)?.hailRubric?.let { at ->
         return listOf(NovenaCountBlock(at, List(3) { am }))
     }
@@ -115,6 +116,16 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
         .map { commonPrayerText(it, language) }
     val existing = when (id) {
+        "novena-a-la-virgen-de-fatima" -> if (language == AppLanguage.PT) {
+            exact("(Reza-se uma dezena de Ave-Marias em saudação a Nossa Senhora de Fátima)", repeated(10, hail))
+                .takeIf { it.map(NovenaCountBlock::paragraph) == listOf(6) } ?: emptyList()
+        } else emptyList()
+        "novena-al-beato-miguel-pro" -> if (language == AppLanguage.EN) {
+            val groups = exact("(Pray the Glory Be here.)", listOf(gl)) +
+                exact("(Pray the Our Father here.)", listOf(pn)) +
+                exact("(Pray the Hail Mary here.)", listOf(am))
+            if (groups.map(NovenaCountBlock::paragraph) == listOf(6, 9, 11)) groups else emptyList()
+        } else emptyList()
         "novena-a-santa-brigida-de-suecia" -> {
             // The recovered fifteen-prayer form has one Our Father and Hail
             // Mary before each proper prayer, not fifteen cycles at the end.

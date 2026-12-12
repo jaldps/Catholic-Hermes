@@ -161,7 +161,7 @@ private val reviewedClosingCycles = mapOf(
     "novena-a-santas-perpetua-y-felicidad|es" to ReviewedClosingCycle(9, "68ff093b11a5be5e00356cdaaa5b4469a43a6d38588334d279282b58d310ca72"),
     "novena-a-santas-perpetua-y-felicidad|pt" to ReviewedClosingCycle(9, "06e8f79767e15cb98d407e8123dd98c15e4b5fba15f67585adeb3ce8b2da7e0d"),
     "novena-a-santo-tomas-becket|es" to ReviewedClosingCycle(12, "63e161bb6e59b75d7e6358a42631057f6e6d5ec131eb41340aad3234ca898d27"),
-    "novena-a-santo-tomas-becket|en" to ReviewedClosingCycle(12, "03ea0ded1373b740dde40c510598da29dec5b2b28276f69bcba2531ab958c200"),
+    "novena-a-santo-tomas-becket|en" to ReviewedClosingCycle(12, "9d59736e1a41b317b2cc37de049fabcc7854b9f32aa32a926274ae6dc153587c"),
     "novena-a-santo-tomas-becket|pt" to ReviewedClosingCycle(12, "596fa7d29e0bf28868486519653ddb4a4f3e6ae3d471a322e73552dace73baa2"),
     "novena-a-santo-tomas-moro|es" to ReviewedClosingCycle(30, "1e7d6c1244ca1f236619b0b87e0d7d1dc09a8627e3bf6deadc706491e59cb935"),
     "novena-a-santo-tomas-moro|en" to ReviewedClosingCycle(30, "c4ce42e2096b00b225f85bc462d190760150fb9ed41416c273956052d82a62db"),

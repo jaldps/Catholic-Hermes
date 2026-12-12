@@ -217,7 +217,7 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
         "novena-a-santa-gianna-beretta-molla", "novena-a-santa-juana-de-arco",
         "novena-por-el-respeto-a-la-vida", "novena-a-nuestra-senora-del-buen-suceso",
         "novena-a-santa-teresa-de-avila", "novena-a-san-rafael-arcangel", "novena-al-espiritu-santo-pentecostes",
-        "novena-al-santo-rostro-de-jesus" -> for (block in blocks) {
+        "novena-al-santo-rostro-de-jesus", "novena-al-beato-miguel-pro" -> for (block in blocks) {
             edits[block.paragraph] = commonSteps(block) ?: return text
         }
         "novena-de-alguinaldos" -> for ((index, block) in blocks.withIndex()) {
@@ -232,7 +232,8 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
             } else edits[block.paragraph] = words
         }
         "novena-a-san-expedito", "novena-al-inmaculado-corazon-de-maria",
-        "novena-al-nino-jesus-de-praga", "novena-del-santo-manto-de-san-jose" -> for (block in blocks) {
+        "novena-al-nino-jesus-de-praga", "novena-del-santo-manto-de-san-jose",
+        "novena-a-la-virgen-de-fatima" -> for (block in blocks) {
             val i = block.paragraph
             val words = commonSteps(block) ?: return text
             // Preserve the stated intention/purpose of longer instructions.

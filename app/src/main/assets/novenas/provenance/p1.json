@@ -529,61 +529,66 @@
     ]
   },
   {
-    "id": "novena-a-la-virgen-de-fatima",
-    "status": "modern",
-    "origin": {
-      "es": "Novena devocional moderna de autor desconocido; apariciones de 1917 en Cova da Iria (Fátima, Portugal).",
-      "en": "Modern devotional novena, author unknown; apparitions of 1917 at Cova da Iria (Fátima, Portugal).",
-      "pt": "Novena devocional moderna de autor desconhecido; aparições de 1917 na Cova da Iria (Fátima, Portugal)."
-    },
-    "history": {
-      "es": "Entre el 13 de mayo y el 13 de octubre de 1917, tres pastorcitos, Lucía dos Santos y sus primos Francisco y Jacinta Marto, refirieron seis apariciones de la Virgen en la Cova da Iria. El mensaje pide oración, penitencia y rezo del Rosario por los pecadores y por la paz. Francisco y Jacinta murieron de niños, en 1919 y 1920, y fueron canonizados en 2017. Lucía, carmelita, murió en 2005. Las apariciones son revelación privada: la Iglesia las reconoce como dignas de fe, pero nadie está obligado a creerlas (CEC 67). La novena se suele rezar antes del 13 de mayo o del 13 de octubre.",
-      "en": "Between 13 May and 13 October 1917, three shepherd children, Lúcia dos Santos and her cousins Francisco and Jacinta Marto, reported six apparitions of Our Lady at the Cova da Iria. The message asks for prayer, penance and the Rosary for sinners and for peace. Francisco and Jacinta died as children, in 1919 and 1920, and were canonized in 2017. Lúcia, a Carmelite, died in 2005. The apparitions are private revelation: the Church recognizes them as worthy of belief, but no one is obliged to believe them (CCC 67). The novena is usually prayed before 13 May or 13 October.",
-      "pt": "Entre 13 de maio e 13 de outubro de 1917, três pastorinhos, Lúcia dos Santos e seus primos Francisco e Jacinta Marto, relataram seis aparições de Nossa Senhora na Cova da Iria. A mensagem pede oração, penitência e o rosário pelos pecadores e pela paz. Francisco e Jacinta morreram ainda crianças, em 1919 e 1920, e foram canonizados em 2017. Lúcia, carmelita, morreu em 2005. As aparições são revelação privada: a Igreja as reconhece como dignas de fé, mas ninguém é obrigado a crer nelas (CIC 67). A novena costuma ser rezada antes de 13 de maio ou de 13 de outubro."
-    },
-    "approval": {
-      "es": "Visiones declaradas «dignas de crédito» y culto autorizado por el obispo de Leiria, José Alves Correia da Silva, el 13-10-1930. Francisco y Jacinta canonizados el 13-05-2017. Memoria facultativa de Nuestra Señora de Fátima (13 de mayo) en el Calendario Romano General.",
-      "en": "Visions declared “worthy of belief” and worship authorized by the Bishop of Leiria, José Alves Correia da Silva, on 13 October 1930. Francisco and Jacinta canonized 13 May 2017. Optional memorial of Our Lady of Fátima (13 May) in the General Roman Calendar.",
-      "pt": "Visões declaradas «dignas de crédito» e culto autorizado pelo bispo de Leiria, José Alves Correia da Silva, em 13-10-1930. Francisco e Jacinta canonizados em 13-05-2017. Memória facultativa de Nossa Senhora de Fátima (13 de maio) no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Obispo de Leiria, decreto del 13-10-1930",
-      "Santuario de Fátima: mensaje y documentos",
-      "CEC 67"
-    ]
+      "id":  "novena-a-la-virgen-de-fatima",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Novena devocional moderna de autor desconocido; apariciones de 1917 en Cova da Iria (Fátima, Portugal).",
+                     "en":  "Modern devotional novena, author unknown; apparitions of 1917 at Cova da Iria (Fátima, Portugal).",
+                     "pt":  "Novena devocional moderna de autor desconhecido; aparições de 1917 na Cova da Iria (Fátima, Portugal)."
+                 },
+      "history":  {
+                      "es":  "Entre el 13 de mayo y el 13 de octubre de 1917, tres pastorcitos, Lucía dos Santos y sus primos Francisco y Jacinta Marto, refirieron seis apariciones de la Virgen en la Cova da Iria. El mensaje pide oración, penitencia y rezo del Rosario por los pecadores y por la paz. Francisco y Jacinta murieron de niños, en 1919 y 1920, y fueron canonizados en 2017. Lucía, carmelita, murió en 2005. Las apariciones son revelación privada: la Iglesia las reconoce como dignas de fe, pero nadie está obligado a creerlas (CEC 67). La novena se suele rezar antes del 13 de mayo o del 13 de octubre.",
+                      "en":  "Between 13 May and 13 October 1917, three shepherd children, Lúcia dos Santos and her cousins Francisco and Jacinta Marto, reported six apparitions of Our Lady at the Cova da Iria. The message asks for prayer, penance and the Rosary for sinners and for peace. Francisco and Jacinta died as children, in 1919 and 1920, and were canonized in 2017. Lúcia, a Carmelite, died in 2005. The apparitions are private revelation: the Church recognizes them as worthy of belief, but no one is obliged to believe them (CCC 67). The novena is usually prayed before 13 May or 13 October.",
+                      "pt":  "Entre 13 de maio e 13 de outubro de 1917, três pastorinhos, Lúcia dos Santos e seus primos Francisco e Jacinta Marto, relataram seis aparições de Nossa Senhora na Cova da Iria. A mensagem pede oração, penitência e o rosário pelos pecadores e pela paz. Francisco e Jacinta morreram ainda crianças, em 1919 e 1920, e foram canonizados em 2017. Lúcia, carmelita, morreu em 2005. As aparições são revelação privada: a Igreja as reconhece como dignas de fé, mas ninguém é obrigado a crer nelas (CIC 67). A novena costuma ser rezada antes de 13 de maio ou de 13 de outubro."
+                  },
+      "approval":  {
+                       "es":  "Visiones declaradas «dignas de crédito» y culto autorizado por el obispo de Leiria, José Alves Correia da Silva, el 13-10-1930. Francisco y Jacinta canonizados el 13-05-2017. Memoria facultativa de Nuestra Señora de Fátima (13 de mayo) en el Calendario Romano General.",
+                       "en":  "Visions declared “worthy of belief” and worship authorized by the Bishop of Leiria, José Alves Correia da Silva, on 13 October 1930. Francisco and Jacinta canonized 13 May 2017. Optional memorial of Our Lady of Fátima (13 May) in the General Roman Calendar.",
+                       "pt":  "Visões declaradas «dignas de crédito» e culto autorizado pelo bispo de Leiria, José Alves Correia da Silva, em 13-10-1930. Francisco e Jacinta canonizados em 13-05-2017. Memória facultativa de Nossa Senhora de Fátima (13 de maio) no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "El mensaje de Fátima es una revelación privada reconocida que orienta hacia Cristo, no una nueva obligación de fe. María intercede; Dios concede la gracia. La oración no garantiza favores, curación ni protección temporal, ni sustituye los cuidados médicos. La penitencia y la mortificación se entienden como conversión y renuncia prudente, nunca como búsqueda de daño o aceptación de abusos. Véanse CEC 67, 1508 y 2735–2741.",
+                           "en":  "The recognised private revelation of Fatima points to Christ; it does not impose a new obligation of faith. Mary intercedes; God grants grace. Prayer does not guarantee favours, healing or temporal protection, or replace medical care. Penance and mortification mean conversion and prudent self-denial, never seeking harm or accepting abuse. See CCC 67, 1508 and 2735–2741.",
+                           "pt":  "A revelação privada reconhecida de Fátima orienta para Cristo, sem impor uma nova obrigação de fé. Maria intercede; Deus concede a graça. A oração não garante favores, cura ou proteção temporal, nem substitui os cuidados médicos. A penitência e a mortificação significam conversão e renúncia prudente, nunca a procura de dano ou a aceitação de abusos. Cf. CIC 67, 1508 e 2735–2741."
+                       },
+      "sources":  [
+                      "Obispo de Leiria, decreto del 13-10-1930",
+                      "Santuario de Fátima: mensaje y documentos",
+                      "CEC 67",
+                      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20000626_message-fatima_sp.html",
+                      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20000626_message-fatima_en.html",
+                      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20000626_message-fatima_po.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p4s1cap3_2697-2758_po.html"
+                  ]
   },
   {
       "id":  "novena-a-la-virgen-de-guadalupe",
