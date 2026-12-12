@@ -1786,61 +1786,66 @@
     ]
   },
   {
-    "id": "novena-a-san-josemaria-escriva",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Josemaría Escrivá de Balaguer nació el 9 de enero de 1902 en Barbastro (Huesca, España) y fue ordenado sacerdote en 1925. El 2 de octubre de 1928 fundó el Opus Dei, para recordar a los cristianos la llamada universal a la santidad en medio del trabajo ordinario y de la vida de familia. Escribió Camino (1939), Santo Rosario, Es Cristo que pasa y Amigos de Dios. Murió el 26 de junio de 1975 en Roma. Fue beatificado por Juan Pablo II el 17 de mayo de 1992 y canonizado el 6 de octubre de 2002. Su memoria libre, el 26 de junio, se celebra en calendarios particulares. La novena pide ayuda para santificar el trabajo diario.",
-      "en": "Josemaría Escrivá de Balaguer was born on 9 January 1902 in Barbastro (Huesca, Spain) and was ordained a priest in 1925. On 2 October 1928 he founded Opus Dei to remind Christians of the universal call to holiness in ordinary work and family life. He wrote The Way (1939), The Holy Rosary, Christ Is Passing By and Friends of God. He died on 26 June 1975 in Rome. He was beatified by John Paul II on 17 May 1992 and canonized on 6 October 2002. His optional memorial on 26 June is kept in particular calendars. The novena asks for help in sanctifying daily work.",
-      "pt": "Josemaria Escrivá de Balaguer nasceu em 9 de janeiro de 1902 em Barbastro (Huesca, Espanha) e foi ordenado sacerdote em 1925. Em 2 de outubro de 1928 fundou o Opus Dei, para lembrar aos cristãos a chamada universal à santidade no meio do trabalho ordinário e da vida de família. Escreveu Caminho (1939), Santo Rosário, É Cristo que passa e Amigos de Deus. Morreu em 26 de junho de 1975 em Roma. Foi beatificado por João Paulo II em 17 de maio de 1992 e canonizado em 6 de outubro de 2002. Sua memória facultativa, em 26 de junho, é celebrada em calendários particulares. A novena pede ajuda para santificar o trabalho diário."
-    },
-    "approval": {
-      "es": "Beatificado el 17-5-1992 y canonizado el 6-10-2002 (Juan Pablo II); memoria libre el 26 de junio en calendarios particulares (no en el Calendario Romano General).",
-      "en": "Beatified on 17 May 1992 and canonized on 6 October 2002 (John Paul II); optional memorial on 26 June in particular calendars (not in the General Roman Calendar).",
-      "pt": "Beatificado em 17-5-1992 e canonizado em 6-10-2002 (João Paulo II); memória facultativa em 26 de junho em calendários particulares (não no Calendário Romano Geral)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Josemaría Escrivá, Camino (1939)",
-      "Juan Pablo II, canonización, 6-10-2002",
-      "Prelatura del Opus Dei: calendario propio, 26 jun."
-    ]
+      "id":  "novena-a-san-josemaria-escriva",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Forma local abreviada y adaptada, relacionada con la Novena del trabajo de Francisco Faus, que reúne textos de san Josemaría y peticiones. No se identifica al adaptador local ni se certifica que las citas sean literales. La edición publicada por el Opus Dei ofrece reflexiones más amplias e intenciones diferenciadas para encontrar trabajo y trabajar bien.",
+                     "en":  "Local abridged and adapted form related to the Novena for Work by Francisco Faus, which combines texts by Saint Josemaría with petitions. The local adapter is unidentified and the quotations are not certified verbatim. The edition published by Opus Dei offers fuller reflections and separate intentions for finding work and doing good work.",
+                     "pt":  "Forma local abreviada e adaptada, relacionada à Novena do Trabalho de Francisco Faus, que reúne textos de São Josemaria e súplicas. O adaptador local não está identificado e não se certifica a literalidade das citações. A edição publicada pelo Opus Dei apresenta reflexões mais amplas e intenções distintas para encontrar trabalho e trabalhar bem."
+                 },
+      "history":  {
+                      "es":  "Josemaría Escrivá de Balaguer nació el 9 de enero de 1902 en Barbastro (Huesca, España) y fue ordenado sacerdote en 1925. El 2 de octubre de 1928 fundó el Opus Dei, para recordar a los cristianos la llamada universal a la santidad en medio del trabajo ordinario y de la vida de familia. Escribió Camino (1939), Santo Rosario, Es Cristo que pasa y Amigos de Dios. Murió el 26 de junio de 1975 en Roma. Fue beatificado por Juan Pablo II el 17 de mayo de 1992 y canonizado el 6 de octubre de 2002. Su memoria libre, el 26 de junio, se celebra en calendarios particulares. La novena pide ayuda para santificar el trabajo diario.",
+                      "en":  "Josemaría Escrivá de Balaguer was born on 9 January 1902 in Barbastro (Huesca, Spain) and was ordained a priest in 1925. On 2 October 1928 he founded Opus Dei to remind Christians of the universal call to holiness in ordinary work and family life. He wrote The Way (1939), The Holy Rosary, Christ Is Passing By and Friends of God. He died on 26 June 1975 in Rome. He was beatified by John Paul II on 17 May 1992 and canonized on 6 October 2002. His optional memorial on 26 June is kept in particular calendars. The novena asks for help in sanctifying daily work.",
+                      "pt":  "Josemaria Escrivá de Balaguer nasceu em 9 de janeiro de 1902 em Barbastro (Huesca, Espanha) e foi ordenado sacerdote em 1925. Em 2 de outubro de 1928 fundou o Opus Dei, para lembrar aos cristãos a chamada universal à santidade no meio do trabalho ordinário e da vida de família. Escreveu Caminho (1939), Santo Rosário, É Cristo que passa e Amigos de Deus. Morreu em 26 de junho de 1975 em Roma. Foi beatificado por João Paulo II em 17 de maio de 1992 e canonizado em 6 de outubro de 2002. Sua memória facultativa, em 26 de junho, é celebrada em calendários particulares. A novena pede ajuda para santificar o trabalho diário."
+                  },
+      "approval":  {
+                       "es":  "Beatificado el 17-5-1992 y canonizado el 6-10-2002 (Juan Pablo II); memoria libre el 26 de junio en calendarios particulares (no en el Calendario Romano General).",
+                       "en":  "Beatified on 17 May 1992 and canonized on 6 October 2002 (John Paul II); optional memorial on 26 June in particular calendars (not in the General Roman Calendar).",
+                       "pt":  "Beatificado em 17-5-1992 e canonizado em 6-10-2002 (João Paulo II); memória facultativa em 26 de junho em calendários particulares (não no Calendário Romano Geral)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La santificación del trabajo se busca por amor a Dios y servicio al prójimo. La novena no garantiza empleo, ascenso o ingresos, ni exige soportar explotación o condiciones inseguras. La metáfora de llegar a puerto (D6) expresa orientación espiritual, no éxito material asegurado.",
+                           "en":  "Sanctifying work means loving God and serving others. This novena does not guarantee employment, promotion or income, or require accepting exploitation or unsafe conditions. The image of reaching harbour (D6) expresses spiritual direction, not assured material success.",
+                           "pt":  "Santificar o trabalho significa amar a Deus e servir ao próximo. A novena não garante emprego, promoção ou renda, nem exige aceitar exploração ou condições inseguras. A imagem de chegar a bom porto (D6) exprime orientação espiritual, não êxito material garantido."
+                       },
+      "sources":  [
+                      "Josemaría Escrivá, Camino (1939)",
+                      "Juan Pablo II, canonización, 6-10-2002",
+                      "Prelatura del Opus Dei: calendario propio, 26 jun.",
+                      "https://opusdei.org/en-ca/article/four-novenas-to-st-josemaria/",
+                      "https://opusdei.org/es/article/buscas-trabajo/",
+                      "https://opusdei.org/pt-br/article/novena-do-trabalho/",
+                      "https://opusdei.org/en-us/article/novena-for-work-7/",
+                      "https://escriva.org/es/forja/749"
+                  ]
   },
   {
     "id": "novena-a-san-juan-apostol",

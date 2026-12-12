@@ -14,8 +14,11 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.example.data.models.AppLanguage
 import com.example.data.repository.NovenaCatalog
 import com.example.ui.screens.NovenaDayView
+import com.example.ui.screens.CommonPrayer
+import com.example.ui.screens.commonPrayerText
 import com.example.ui.theme.SanctaFidesTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -63,6 +66,18 @@ class NovenaCalungsodSourceUiTest {
         reader.performScrollToNode(hasTestTag("novena_day_editorial_note"))
         compose.onNodeWithTag("novena_day_editorial_source").assertDoesNotExist()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.runOnIdle { assertEquals(n.days[4].prayer.es, narrated) }
+        compose.runOnIdle {
+            val raw = n.days[4].prayer.es
+            val labels = listOf("Padre nuestro.", "Dios te salve, María.", "Gloria al Padre.")
+            val paragraphs = raw.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
+            val starts = paragraphs.indices.filter { paragraphs.drop(it).take(3) == labels }
+            assertEquals(1, starts.size)
+            val start = starts.single()
+            val formulas = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
+                .map { commonPrayerText(it, AppLanguage.ES) }
+            val expected = (paragraphs.take(start) + formulas + paragraphs.drop(start + 3)).joinToString("\n\n")
+            assertEquals(expected, narrated)
+            assertFalse(narrated.contains(n.days[4].editorialNote.es))
+        }
     }
 }
