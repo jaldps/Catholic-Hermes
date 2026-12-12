@@ -2743,12 +2743,14 @@ internal fun NovenaDayView(
         }
     }
 
-    Box(Modifier.fillMaxSize()) {
+    // Reserve the actual measured reading bar instead of overlaying interactive prayer controls.
+    Column(Modifier.fillMaxSize()) {
     LazyColumn(
         Modifier
-            .fillMaxSize()
+            .weight(1f)
+            .fillMaxWidth()
             .testTag("novena_day_reader"),
-        contentPadding = PaddingValues(bottom = dockInset + if (portrait) 104.dp else 40.dp)
+        contentPadding = PaddingValues(bottom = if (portrait) 24.dp else dockInset + 40.dp)
     ) {
         item(key = "hero") {
             if (portrait) AppDetailHeader(
@@ -2967,7 +2969,8 @@ internal fun NovenaDayView(
         textLabel = currentLanguage.pick("Texto: tamaño y tipo de letra", "Text: size and font", "Texto: tamanho e tipo de letra"),
         onText = { showReading = true },
         textTag = "novena_text_settings",
-        modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = dockInset + 12.dp),
+        modifier = Modifier.padding(bottom = dockInset + 12.dp),
+        fadeAbove = false,
         onListen = listenAction,
         listening = speaking,
         listenLabel = currentLanguage.pick("Escuchar", "Listen", "Ouvir"),

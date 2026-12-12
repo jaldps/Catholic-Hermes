@@ -443,3 +443,9 @@ Base 0c00276c. 13 pares ordinarios, 117 jornadas: 013 ES, 041 trilingüe, 063/07
 ## Lote 63 (12-XII-2026) — 002, 192, 199
 
 20 loci gramaticales (199 EN en nueve días y 192 ES D2/D9); 41 notas previas día/idioma (002 D1/D7/D8/D9 trilingües, 199 nueve días trilingües, 192 ES D2/D6), 81 cuerpos reconstruidos y cotejados. 002 locuciones y variantes intactas; 192 EN/PT preservados, cuantificador ES reservado. 199 transcripción secundaria de 1913 solo corroboración de una cláusula, sin nueva autorización ni cambio de recensión. assembleDebug; primer intento de compilación de tests falló por when no exhaustivo, corregido en test; reintento 67481: 48/48, 12 XML, 9 marcadores; verificación 1514 exit 0. Matriz 792, fixture 264, 256 activos no excluidos, cola 18+14 y cobertura 580/582 ordinarias, 18/18 especiales intactas. Expediente [lote 63](novena-source-evidence/lot63-2026-12-12/README.md). No crítica independiente, prueba física, integración, publicación ni cierre de fases.
+
+## Lote 66 — entrega consolidada (12-XII-2026)
+
+Matriz 792 filas, SHA-256 d0cfcede8934a0223bf1b00b40c3ab66278aee20903ac62e7e42809c6c740111; seis filas de 182/198 actualizadas por notas, sin cambiar estados de permiso o certificación. 256 activos no excluidos, 264 fixture; cola histórica 18+14 intacta, inventario individual reproducible y seguimiento de 033/210/096 sin adopción de textos.
+
+[Expediente reproducible](novena-source-evidence/lot66-2026-12-12/README.md) · [Entrega y condiciones de revisión](novena-source-evidence/lot66-2026-12-12/review-handoff.md).

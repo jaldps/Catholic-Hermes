@@ -215,3 +215,9 @@ Base 9b4de326. 003 EN, 015 EN, 139 ES y 273 ES/EN/PT: seis pares, 54 jornadas, t
 ## Lote 65 — guardas exactas y conciliación por duración efectiva (12-XII-2026)
 
 015 ES: tres Avemarías ya escritas en los nueve cuerpos, guarda integral, narración intacta y restauración por identidad. 016 EN/PT: enlace al Rosario contextual, no cobertura ritual adicional. Sesión 92192, assembleDebug bajo mutex global, 65/65 métodos en 14 XML originales, tres marcadores y siete capturas simuladas. Verificación acumulada 1836 exit 0. Conciliación: 587/587 pares ordinarios (5283 jornadas), 18/20 especiales (1302 acreditadas; 550 reservadas de 238 EN/PT), 161 fuera del inventario ritual (incluye dos enlaces contextuales). Total 605/607, 6585 jornadas rituales, universo 768 pares no excluidos. 256 activos, 264 fixture, 792 matriz, cola 18+14, permisos y certificación sin cambios. Los CSV históricos se conservan. Véase [expediente reproducible](novena-source-evidence/lot65-2026-12-12/README.md). Sin modificación de activos ni cierre de fase; quedan reservas individuales, revisión independiente, validación física e integración/publicación coordinadas.
+
+## Lote 66 — entrega consolidada (12-XII-2026)
+
+Defecto del dock reproducido en 320dp a 130% y 180%, corregido en NovenaDayView reservando altura real a la barra, no cambiando AppReadingBar compartida. 41349 6/9 y 25112 71/71, 17 clases, 22 XML originales y capturas; verificador 4413 exit 0. 587/587 ordinarios, 18/20 especiales, 6585 jornadas acreditadas y 550 reservadas, 016 EN/PT solo navegación. Pruebas Robolectric y callbacks no equivalen a hardware ni audio audible.
+
+[Expediente reproducible](novena-source-evidence/lot66-2026-12-12/README.md) · [Entrega y condiciones de revisión](novena-source-evidence/lot66-2026-12-12/review-handoff.md).

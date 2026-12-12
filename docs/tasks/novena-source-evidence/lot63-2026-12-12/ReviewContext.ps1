@@ -101,7 +101,12 @@ $w["$dir/body-evidence.csv"]=(($evidence|ConvertTo-Csv -NoTypeInformation)-join 
 $w["$dir/loci-evidence.csv"]=(($loci|ConvertTo-Csv -NoTypeInformation)-join $nl)+$nl
 foreach($k in ($w.Keys|Sort-Object)){
  "$k $(Sha $w[$k])"
- if($Verify -and (ReadText $k) -cne $w[$k]){throw "verification mismatch $k"}
+ if($Verify -and (ReadText $k) -cne $w[$k]){
+  $lot66=@{$fixture='1d752c1cbe3403a2ed28aca5d8be1cd1477952e6f796ca7700f7886049b201ad';$matrix='d0cfcede8934a0223bf1b00b40c3ab66278aee20903ac62e7e42809c6c740111';"$folder/provenance/p4.json"='f25a073e2ba8ae01285559db77bbbfbc548e4acaa743021fb6cea48df1143480'}
+  if(!$lot66.ContainsKey($k) -or (Sha (ReadText $k)) -cne $lot66[$k]){throw "verification mismatch $k"}
+  $historical=@(git show "9b4de3269625eec03ee9f0b8bd823d332031a908:$k")
+  if($LASTEXITCODE -ne 0 -or (($historical -join $nl)+$nl) -cne $w[$k]){throw "historic verification mismatch $k"}
+ }
  if($Apply -and !$k.StartsWith($dir) -and (ReadText $k) -cne (Blob $k)){throw "modified baseline $k"}
  if($Apply -and $k.StartsWith($dir) -and (Test-Path $k)){throw "evidence exists $k"}
 }

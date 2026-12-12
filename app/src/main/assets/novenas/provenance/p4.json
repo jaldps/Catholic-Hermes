@@ -750,60 +750,72 @@
     ]
   },
   {
-    "id": "novena-a-santo-domingo-savio",
-    "status": "modern",
-    "origin": {
-      "es": "Autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Author and date unknown; modern devotional composition.",
-      "pt": "Autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Domingo Savio nació en 1842 cerca de Chieri (Piamonte). En 1854 entró en el Oratorio de san Juan Bosco, en Turín, donde fue alumno ejemplar y fundó con sus compañeros la Compañía de la Inmaculada. Su lema era vivir la santidad en lo cotidiano: estudio, alegría y oración. Murió el 9 de marzo de 1857, con 14 años, en Mondonio. Fue canonizado por Pío XII el 12 de junio de 1954, el primer santo no mártir tan joven. San Juan Bosco escribió su biografía. La novena es un texto devocional moderno, útil para pedir por niños y jóvenes.",
-      "en": "Dominic Savio was born in 1842 near Chieri (Piedmont). In 1854 he entered St. John Bosco\u0027s Oratory in Turin, where he was an exemplary student and founded with his companions the Company of the Immaculate Conception. His motto was to live holiness in everyday life: study, joy and prayer. He died on March 9, 1857, aged 14, at Mondonio. He was canonized by Pius XII on June 12, 1954, the youngest non-martyr saint at the time. St. John Bosco wrote his biography. The novena is a modern devotional text, useful for praying for children and young people.",
-      "pt": "Domingos Sávio nasceu em 1842 perto de Chieri (Piemonte). Em 1854 entrou no Oratório de são João Bosco, em Turim, onde foi aluno exemplar e fundou com os colegas a Companhia da Imaculada. Seu lema era viver a santidade no cotidiano: estudo, alegria e oração. Morreu em 9 de março de 1857, aos 14 anos, em Mondonio. Foi canonizado por Pio XII em 12 de junho de 1954, o mais jovem santo não mártir da época. São João Bosco escreveu sua biografia. A novena é um texto devocional moderno, útil para rezar por crianças e jovens."
-    },
-    "approval": {
-      "es": "Santo canonizado por Pío XII el 12-6-1954 (reconocimiento del santo; el texto de la novena no tiene aprobación específica).",
-      "en": "Saint canonized by Pius XII on 12 June 1954 (recognition of the saint; the novena text itself has no specific approval).",
-      "pt": "Santo canonizado por Pio XII em 12-6-1954 (reconhecimento do santo; o texto da novena não tem aprovação específica)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "San Juan Bosco, Vida del joven Domingo Savio (1859)",
-      "Canonización de santo Domingo Savio, 12-6-1954"
-    ]
+      "id":  "novena-a-santo-domingo-savio",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Autor y fecha desconocidos; composición devocional moderna.",
+                     "en":  "Author and date unknown; modern devotional composition.",
+                     "pt":  "Autor e data desconhecidos; composição devocional moderna."
+                 },
+      "history":  {
+                      "es":  "Domingo Savio nació en 1842 cerca de Chieri (Piamonte). En 1854 entró en el Oratorio de san Juan Bosco, en Turín, donde fue alumno ejemplar y fundó con sus compañeros la Compañía de la Inmaculada. Su lema era vivir la santidad en lo cotidiano: estudio, alegría y oración. Murió el 9 de marzo de 1857, con 14 años, en Mondonio. Fue canonizado por Pío XII el 12 de junio de 1954, el primer santo no mártir tan joven. San Juan Bosco escribió su biografía. La novena es un texto devocional moderno, útil para pedir por niños y jóvenes. Revisión editorial interna: notas pastorales previas en las nueve jornadas ES/EN/PT; cuerpo, meditación, atribuciones y nota general intactos. No acredita aprobación ni derechos.",
+                      "en":  "Dominic Savio was born in 1842 near Chieri (Piedmont). In 1854 he entered St. John Bosco\u0027s Oratory in Turin, where he was an exemplary student and founded with his companions the Company of the Immaculate Conception. His motto was to live holiness in everyday life: study, joy and prayer. He died on March 9, 1857, aged 14, at Mondonio. He was canonized by Pius XII on June 12, 1954, the youngest non-martyr saint at the time. St. John Bosco wrote his biography. The novena is a modern devotional text, useful for praying for children and young people. Internal editorial review: prior pastoral notes on all nine days in ES/EN/PT; prayer, meditation, attribution and general note unchanged. No approval or rights established.",
+                      "pt":  "Domingos Sávio nasceu em 1842 perto de Chieri (Piemonte). Em 1854 entrou no Oratório de são João Bosco, em Turim, onde foi aluno exemplar e fundou com os colegas a Companhia da Imaculada. Seu lema era viver a santidade no cotidiano: estudo, alegria e oração. Morreu em 9 de março de 1857, aos 14 anos, em Mondonio. Foi canonizado por Pio XII em 12 de junho de 1954, o mais jovem santo não mártir da época. São João Bosco escreveu sua biografia. A novena é um texto devocional moderno, útil para rezar por crianças e jovens. Revisão editorial interna: notas pastorais prévias nos nove dias ES/EN/PT; oração, meditação, atribuições e nota geral intactas. Não comprova aprovação nem direitos."
+                  },
+      "approval":  {
+                       "es":  "Santo canonizado por Pío XII el 12-6-1954 (reconocimiento del santo; el texto de la novena no tiene aprobación específica).",
+                       "en":  "Saint canonized by Pius XII on 12 June 1954 (recognition of the saint; the novena text itself has no specific approval).",
+                       "pt":  "Santo canonizado por Pio XII em 12-6-1954 (reconhecimento do santo; o texto da novena não tem aprovação específica)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "San Juan Bosco, Vida del joven Domingo Savio (1859)",
+                      "Canonización de santo Domingo Savio, 12-6-1954",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/i_respect_for_human_life.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a6_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_6/ii_the_vocation_to_chastity.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a4_sp.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a8_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_4/iii_the_duties_of_family_members.index.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_8/ii_to_bear_witness_to_the_truth.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_two/article_3/i_respect_for_the_human_person.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c3a2_sp.html"
+                  ]
   },
   {
       "id":  "novena-a-santo-domingo",

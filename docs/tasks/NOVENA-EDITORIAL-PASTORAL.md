@@ -100,3 +100,9 @@ Dossier de revisión: identificar archivos/hash/ID, edición y páginas, breve d
 ## Validación futura y límites
 
 Auditoría estática de 153 jornadas, 459 valores prayer y 459 meditation idénticos a prayer por día/idioma. Sin editar app, repo, tracker, índice Git, ramas ni publicar. No tests Gradle ni dispositivo ejecutados. Verificar catálogo, badges, rutas de lectura/escucha, deep links, favoritos, progreso persistido, recordatorios y búsqueda antes de nueva release; mantener trazabilidad de IDs y hashes, ajustar pruebas deliberadamente solo después de decisión aprobada. Los tests actuales esperan presencia de 232 y 144 días; no interpretarlos como aprobación doctrinal, adaptar expectativas según decisión del coordinador. Para 143 no contar revisión de sólo 3 párrafos como validación literal completa; elección de edición, traducciones, licencias y examen eclesial siguen pendientes. Para 232 la p.100 se cotejó por extracción, no captura exitosa; nihil obstat y licencia sí se observaron en imágenes de pp.2–3. Ningún contacto remitido. No se ha certificado una edición moderna alternativa aprobada de 143 ni la vigencia o alcance canónico de la edición 232.
+
+## Lote 66 — entrega consolidada (12-XII-2026)
+
+Protección de 182 y 198: 54 notas previas trilingües con pasajes y fuentes exactas; dignidad de víctimas, responsabilidad del agresor, obediencia limitada por justicia, cuidado de vida y salud, ayuda y perdón sin impunidad. Nota general 182 preservada. No se modifica recensión ni se implica aprobación eclesiástica. Diálogo previo y regresiones aprobados; revisión competente independiente pendiente.
+
+[Expediente reproducible](novena-source-evidence/lot66-2026-12-12/README.md) · [Entrega y condiciones de revisión](novena-source-evidence/lot66-2026-12-12/review-handoff.md).

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot66ProtectionTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T12:01:12.282Z" hostname="JOSE" time="2.253">
+  <properties/>
+  <testcase name="allDailyContextsAreSeparateAndPreservePrayerAndNarration" classname="com.example.NovenaLot66ProtectionTest" time="2.243"/>
+  <system-out><![CDATA[LOT66_CONTEXT,182.json,novena-a-santa-maria-goretti,es,9,prior_protection
+LOT66_CONTEXT,182.json,novena-a-santa-maria-goretti,en,9,prior_protection
+LOT66_CONTEXT,182.json,novena-a-santa-maria-goretti,pt,9,prior_protection
+LOT66_CONTEXT,198.json,novena-a-santo-domingo-savio,es,9,prior_protection
+LOT66_CONTEXT,198.json,novena-a-santo-domingo-savio,en,9,prior_protection
+LOT66_CONTEXT,198.json,novena-a-santo-domingo-savio,pt,9,prior_protection
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -305,3 +305,9 @@ Base 9b4de326. 003 EN, 015 EN, 139 ES y 273 ES/EN/PT: seis pares, 54 jornadas, t
 ## Lote 65 — guardas exactas y conciliación por duración efectiva (12-XII-2026)
 
 015 ES: tres Avemarías ya escritas en los nueve cuerpos, guarda integral, narración intacta y restauración por identidad. 016 EN/PT: enlace al Rosario contextual, no cobertura ritual adicional. Sesión 92192, assembleDebug bajo mutex global, 65/65 métodos en 14 XML originales, tres marcadores y siete capturas simuladas. Verificación acumulada 1836 exit 0. Conciliación: 587/587 pares ordinarios (5283 jornadas), 18/20 especiales (1302 acreditadas; 550 reservadas de 238 EN/PT), 161 fuera del inventario ritual (incluye dos enlaces contextuales). Total 605/607, 6585 jornadas rituales, universo 768 pares no excluidos. 256 activos, 264 fixture, 792 matriz, cola 18+14, permisos y certificación sin cambios. Los CSV históricos se conservan. Véase [expediente reproducible](novena-source-evidence/lot65-2026-12-12/README.md). Sin modificación de activos ni cierre de fase; quedan reservas individuales, revisión independiente, validación física e integración/publicación coordinadas.
+
+## Lote 66 — entrega consolidada (12-XII-2026)
+
+Entrega consolidada: lote 65 sincronizado en 1bf5010e9a0da1faefe93386143572770a9c2eb0; lote 66 completa protección 182/198 y regresión del lector. 033 folleto parroquial 2021; 210 serie de junio de 2020, variante anterior a CNP 2021; 096 oración inicial salesiana. No autoría, licencia ni restitución deducidas de esos testigos. Mantener 122, 127, 132, 215, 195, 189 y 161 conforme a sus bloqueos individuales. La revisión interna y los 71 métodos aprobados no son GO de integración ni publicación.
+
+[Expediente reproducible](novena-source-evidence/lot66-2026-12-12/README.md) · [Entrega y condiciones de revisión](novena-source-evidence/lot66-2026-12-12/review-handoff.md).

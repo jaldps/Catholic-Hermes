@@ -3425,61 +3425,73 @@
     ]
   },
   {
-    "id": "novena-a-santa-maria-goretti",
-    "status": "modern",
-    "origin": {
-      "es": "Devoción a una santa canonizada (1950); texto de la novena de autor y fecha desconocidos.",
-      "en": "Devotion to a canonized saint (1950); the novena text itself is of unknown author and date.",
-      "pt": "Devoção a uma santa canonizada (1950); texto da novena de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "María Goretti nació en Corinaldo (Italia) en 1890, en una familia campesina pobre que se trasladó a las marismas pontinas, cerca de Nettuno. Con la muerte del padre, ayudaba a su madre en las tareas de la casa. El 5 de julio de 1902, con once años, fue atacada por Alessandro Serenelli, un joven que vivía con ellos, por defender su pureza; murió al día siguiente tras perdonarlo. Serenelli, ya preso, se arrepintió, y al salir en libertad vivió como fiel hasta su muerte (1970). María fue canonizada por Pío XII el 24 de junio de 1950. Su memoria es el 6 de julio, y se la invoca como modelo de pureza, perdón y fortaleza para los jóvenes.",
-      "en": "Maria Goretti was born at Corinaldo, Italy, in 1890 into a poor peasant family that moved to the Pontine marshes near Nettuno. After her father\u0027s death she helped her mother with household chores. On 5 July 1902, aged eleven, she was attacked by Alessandro Serenelli, a young man who lived with them, for defending her purity; she died the next day after forgiving him. Serenelli, already in prison, repented, and after his release lived as a faithful Catholic until his death (1970). Maria was canonized by Pius XII on 24 June 1950. Her memorial is 6 July, and she is invoked as a model of purity, forgiveness and fortitude for young people.",
-      "pt": "Maria Goretti nasceu em Corinaldo (Itália) em 1890, numa família camponesa pobre que se mudou para os pântanos pontinos, perto de Nettuno. Com a morte do pai, ajudava a mãe nas tarefas da casa. Em 5 de julho de 1902, aos onze anos, foi atacada por Alessandro Serenelli, um jovem que vivia com eles, por defender sua pureza; morreu no dia seguinte, depois de perdoá-lo. Serenelli, já preso, arrependeu-se, e ao sair da prisão viveu como fiel até sua morte (1970). Maria foi canonizada por Pio XII em 24 de junho de 1950. Sua memória é 6 de julho, e é invocada como modelo de pureza, perdão e fortaleza para os jovens."
-    },
-    "approval": {
-      "es": "Canonizada por Pío XII el 24-06-1950. Memoria libre el 6 de julio en el Calendario Romano General.",
-      "en": "Canonized by Pius XII on 24 June 1950. Optional memorial on 6 July in the General Roman Calendar.",
-      "pt": "Canonizada por Pio XII em 24-06-1950. Memória facultativa em 6 de julho no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Santa María Goretti es patrona de la pureza y del perdón. Las víctimas de abuso o violencia sexual no tienen culpa de lo ocurrido y no deben compararse con su martirio: necesitan escucha, protección y, si lo desean, acompañamiento psicológico y espiritual (CEC 2356). Si ha ocurrido o puede ocurrir un abuso, conviene acudir a las autoridades y a los servicios de ayuda.",
-      "en": "Saint Maria Goretti is patroness of purity and forgiveness. Victims of sexual abuse or violence are not to blame for what happened and should not compare themselves with her martyrdom: they need listening, protection and, if they wish, psychological and spiritual accompaniment (CCC 2356). If abuse has occurred or may occur, one should turn to the authorities and to support services.",
-      "pt": "Santa Maria Goretti é padroeira da pureza e do perdão. As vítimas de abuso ou violência sexual não têm culpa do ocorrido e não devem comparar-se com o seu martírio: precisam de escuta, proteção e, se desejarem, acompanhamento psicológico e espiritual (CIC 2356). Se houve ou pode haver abuso, convém recorrer às autoridades e aos serviços de apoio."
-    },
-    "sources": [
-      "Calendario Romano General, 6 de julio",
-      "Martirologio Romano (2004), 6 de julio",
-      "Catecismo de la Iglesia Católica, 2337-2359 (castidad)"
-    ]
+      "id":  "novena-a-santa-maria-goretti",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Devoción a una santa canonizada (1950); texto de la novena de autor y fecha desconocidos.",
+                     "en":  "Devotion to a canonized saint (1950); the novena text itself is of unknown author and date.",
+                     "pt":  "Devoção a uma santa canonizada (1950); texto da novena de autor e data desconhecidos."
+                 },
+      "history":  {
+                      "es":  "María Goretti nació en Corinaldo (Italia) en 1890, en una familia campesina pobre que se trasladó a las marismas pontinas, cerca de Nettuno. Con la muerte del padre, ayudaba a su madre en las tareas de la casa. El 5 de julio de 1902, con once años, fue atacada por Alessandro Serenelli, un joven que vivía con ellos, por defender su pureza; murió al día siguiente tras perdonarlo. Serenelli, ya preso, se arrepintió, y al salir en libertad vivió como fiel hasta su muerte (1970). María fue canonizada por Pío XII el 24 de junio de 1950. Su memoria es el 6 de julio, y se la invoca como modelo de pureza, perdón y fortaleza para los jóvenes. Revisión editorial interna: notas pastorales previas en las nueve jornadas ES/EN/PT; cuerpo, meditación, atribuciones y nota general intactos. No acredita aprobación ni derechos.",
+                      "en":  "Maria Goretti was born at Corinaldo, Italy, in 1890 into a poor peasant family that moved to the Pontine marshes near Nettuno. After her father\u0027s death she helped her mother with household chores. On 5 July 1902, aged eleven, she was attacked by Alessandro Serenelli, a young man who lived with them, for defending her purity; she died the next day after forgiving him. Serenelli, already in prison, repented, and after his release lived as a faithful Catholic until his death (1970). Maria was canonized by Pius XII on 24 June 1950. Her memorial is 6 July, and she is invoked as a model of purity, forgiveness and fortitude for young people. Internal editorial review: prior pastoral notes on all nine days in ES/EN/PT; prayer, meditation, attribution and general note unchanged. No approval or rights established.",
+                      "pt":  "Maria Goretti nasceu em Corinaldo (Itália) em 1890, numa família camponesa pobre que se mudou para os pântanos pontinos, perto de Nettuno. Com a morte do pai, ajudava a mãe nas tarefas da casa. Em 5 de julho de 1902, aos onze anos, foi atacada por Alessandro Serenelli, um jovem que vivia com eles, por defender sua pureza; morreu no dia seguinte, depois de perdoá-lo. Serenelli, já preso, arrependeu-se, e ao sair da prisão viveu como fiel até sua morte (1970). Maria foi canonizada por Pio XII em 24 de junho de 1950. Sua memória é 6 de julho, e é invocada como modelo de pureza, perdão e fortaleza para os jovens. Revisão editorial interna: notas pastorais prévias nos nove dias ES/EN/PT; oração, meditação, atribuições e nota geral intactas. Não comprova aprovação nem direitos."
+                  },
+      "approval":  {
+                       "es":  "Canonizada por Pío XII el 24-06-1950. Memoria libre el 6 de julio en el Calendario Romano General.",
+                       "en":  "Canonized by Pius XII on 24 June 1950. Optional memorial on 6 July in the General Roman Calendar.",
+                       "pt":  "Canonizada por Pio XII em 24-06-1950. Memória facultativa em 6 de julho no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Santa María Goretti es patrona de la pureza y del perdón. Las víctimas de abuso o violencia sexual no tienen culpa de lo ocurrido y no deben compararse con su martirio: necesitan escucha, protección y, si lo desean, acompañamiento psicológico y espiritual (CEC 2356). Si ha ocurrido o puede ocurrir un abuso, conviene acudir a las autoridades y a los servicios de ayuda.",
+                           "en":  "Saint Maria Goretti is patroness of purity and forgiveness. Victims of sexual abuse or violence are not to blame for what happened and should not compare themselves with her martyrdom: they need listening, protection and, if they wish, psychological and spiritual accompaniment (CCC 2356). If abuse has occurred or may occur, one should turn to the authorities and to support services.",
+                           "pt":  "Santa Maria Goretti é padroeira da pureza e do perdão. As vítimas de abuso ou violência sexual não têm culpa do ocorrido e não devem comparar-se com o seu martírio: precisam de escuta, proteção e, se desejarem, acompanhamento psicológico e espiritual (CIC 2356). Se houve ou pode haver abuso, convém recorrer às autoridades e aos serviços de apoio."
+                       },
+      "sources":  [
+                      "Calendario Romano General, 6 de julio",
+                      "Martirologio Romano (2004), 6 de julio",
+                      "Catecismo de la Iglesia Católica, 2337-2359 (castidad)",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/i_respect_for_human_life.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a6_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_6/ii_the_vocation_to_chastity.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a4_sp.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a8_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_4/iii_the_duties_of_family_members.index.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_8/ii_to_bear_witness_to_the_truth.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_two/article_3/i_respect_for_the_human_person.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c3a2_sp.html"
+                  ]
   },
   {
     "id": "novena-a-santa-maria-mackillop",

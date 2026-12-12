@@ -79,3 +79,9 @@ El CSV de 32 filas conserva su valor de snapshot; se añaden tres combinaciones 
 Lote 29: [cola operativa consolidada de 35 combinaciones](novena-source-evidence/lot29-2026-12-11/acciones-35.csv), validada contra la matriz y conservando las 32 filas del snapshot precedente; se incluyen las vías de contacto de 096 ES, 132 PT y 210 PT. No son 35 licencias demostradas como necesarias ni todas las ediciones pendientes. Se mantienen los estados documentales y no se ha contactado a titulares o intermediarios.
 
 Lote 30: [cola ampliada de 49 combinaciones/22 IDs](novena-source-evidence/lot30-2026-12-11/acciones-49.csv), con 35 omisiones y las 14 abreviadas/enlazadas, contrastada contra la matriz actual. La ficha 033 añade National Enthronement Center y CMJ Marian Publishers como vías de identificación del testigo Larkin; se reconfirman los contactos de la Basílica de Cebú y se precisan límites de los enlaces 033/077. Los detalles bibliográficos, URLs de contacto y reservas se documentan en el [informe del lote](novena-source-evidence/lot30-2026-12-11/README.md). No es una relación exhaustiva de permisos, no se declara titularidad de los intermediarios y no se ha enviado solicitud ni inspeccionado permiso documental.
+
+## Lote 66 — entrega consolidada (12-XII-2026)
+
+Nuevos testigos de circulación: folleto parroquial 033 de 2021 adaptado de Larkin, serie 210 PT de 2020, oración inicial salesiana 096. No prueban autoría original ni permiso de reproducción/traducción. Cola 32 y permisos individuales sin cambio; no se contactó con titulares.
+
+[Expediente reproducible](novena-source-evidence/lot66-2026-12-12/README.md) · [Entrega y condiciones de revisión](novena-source-evidence/lot66-2026-12-12/review-handoff.md).
