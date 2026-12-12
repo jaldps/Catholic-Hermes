@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaPhase3Lot26Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-12T06:33:00.021Z" hostname="JOSE" time="2.748">
+  <properties/>
+  <testcase name="ritaContextIsLocalizedAndDoesNotHideTheFourOmissions" classname="com.example.NovenaPhase3Lot26Test" time="2.064"/>
+  <testcase name="calungsodDistinguishesImportedTranslationAndEditorialTopicsFromRestoration" classname="com.example.NovenaPhase3Lot26Test" time="0.184"/>
+  <testcase name="ritaCompleteWitnessIsAvailableOnlyForTheFourDocumentedGaps" classname="com.example.NovenaPhase3Lot26Test" time="0.144"/>
+  <testcase name="bothNovenaBodiesStayIntactInAllLanguages" classname="com.example.NovenaPhase3Lot26Test" time="0.331"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

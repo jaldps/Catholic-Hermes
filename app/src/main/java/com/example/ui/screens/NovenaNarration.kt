@@ -15,6 +15,22 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
     val pn = commonPrayerText(CommonPrayer.OUR_FATHER, language)
     val am = commonPrayerText(CommonPrayer.HAIL_MARY, language)
     val gl = commonPrayerText(CommonPrayer.GLORY_BE, language)
+    if (hasReviewedResidualRitual(id, language)) {
+        val rule = reviewedResidualRitual(id, language, paragraphs) ?: return text
+        val expansions = rule.blocks.associate { block ->
+            block.at to block.steps.map { step ->
+                when (step) {
+                    'F' -> pn
+                    'H' -> am
+                    'G' -> gl
+                    else -> return text
+                }
+            }
+        }
+        return paragraphs.flatMapIndexed { i, paragraph ->
+            expansions[i] ?: listOf(paragraph)
+        }.joinToString("\n\n")
+    }
     if (id == GIANNA_NOVENA_ID) {
         val rule = reviewedGiannaRitual(language, paragraphs) ?: return text
         if (blocks.map { it.paragraph } != rule.gloryAnchors + rule.hailAnchor ||

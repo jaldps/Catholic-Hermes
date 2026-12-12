@@ -64,7 +64,21 @@ class NovenaPhase3Lot14Test {
                 val prayer = day.prayer.get(lang)
                 assertTrue(note.contains("Mater Populi fidelis"))
                 assertTrue(day.editorialSourceUrl.orEmpty().startsWith("https://www.vatican.va/"))
-                assertEquals(prayer, novenaNarrationText(n.id, lang, prayer))
+                // Lot 58 verifies the single local Hail Mary rubric, not a
+                // change to the historical prayer or its separate pastoral note.
+                val body = paragraphs(prayer)
+                assertEquals(16, body.size)
+                assertEquals(when (lang) {
+                    AppLanguage.ES -> "Dios te salve, María. (1 vez)"
+                    AppLanguage.EN -> "Hail Mary x1"
+                    AppLanguage.PT -> "Ave-Maria."
+                }, body[9])
+                val hail = commonPrayerText(CommonPrayer.HAIL_MARY, lang)
+                val expected = body.toMutableList().apply { this[9] = hail }
+                val audio = novenaNarrationText(n.id, lang, prayer)
+                assertEquals(expected.joinToString("\n\n"), audio)
+                assertEquals(1, paragraphs(audio).count { it == hail })
+                assertFalse(audio.contains(note))
                 val shared = novenaSharedPrayerText(prayer, "Context", note, day.editorialSourceUrl, true)
                 assertTrue(shared.startsWith("Context\n\n$note"))
                 assertTrue(shared.endsWith(prayer))

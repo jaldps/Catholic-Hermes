@@ -80,6 +80,19 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     if (!acceptsFurtherReviewedBody(id, language, paragraphs)) return emptyList()
     if (!acceptsRemainingReviewedBody(id, language, paragraphs)) return emptyList()
     if (!acceptsExtendedReviewedBody(id, language, paragraphs)) return emptyList()
+    if (hasReviewedResidualRitual(id, language)) {
+        val ritual = reviewedResidualRitual(id, language, paragraphs) ?: return emptyList()
+        return ritual.blocks.map { block ->
+            NovenaCountBlock(block.at, block.steps.map { step ->
+                when (step) {
+                    'F' -> pn
+                    'H' -> am
+                    'G' -> gl
+                    else -> error("Invalid reviewed residual step")
+                }
+            }, block.written)
+        }
+    }
     reviewedEditorialRitual(id, language, paragraphs)?.hailRubric?.let { at ->
         return listOf(NovenaCountBlock(at, List(3) { am }))
     }

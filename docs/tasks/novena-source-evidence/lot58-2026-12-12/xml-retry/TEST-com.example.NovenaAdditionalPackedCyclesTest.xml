@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaAdditionalPackedCyclesTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T06:32:18.333Z" hostname="JOSE" time="3.89">
+  <properties/>
+  <testcase name="reviewedAdditionalRubricsPreserveAllOtherParagraphsAndBindCounts" classname="com.example.NovenaAdditionalPackedCyclesTest" time="3.842"/>
+  <system-out><![CDATA[ADDITIONAL_PACKED_CYCLE,novena-a-la-virgen-de-guadalupe,en,9
+ADDITIONAL_PACKED_CYCLE,novena-a-la-virgen-de-guadalupe,pt,9
+ADDITIONAL_PACKED_CYCLE,novena-a-santa-rita,pt,9
+ADDITIONAL_PACKED_CYCLE,novena-por-las-elecciones,es,9
+ADDITIONAL_PACKED_CYCLE,novena-por-las-elecciones,en,9
+ADDITIONAL_PACKED_CYCLE,novena-por-las-elecciones,pt,9
+ADDITIONAL_PACKED_CYCLE,novena-a-santa-eduviges,es,9
+ADDITIONAL_PACKED_CYCLE,novena-a-santa-eduviges,en,9
+ADDITIONAL_PACKED_CYCLE,novena-a-santa-eduviges,pt,9
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

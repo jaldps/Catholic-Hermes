@@ -162,6 +162,17 @@ class NovenaAdditionalRubricsTest {
         for ((id, selected) in listOf("novena-a-la-virgen-de-fatima" to pt, "novena-al-beato-miguel-pro" to en)) {
             for (day in catalog.preload(id).days) for (lang in AppLanguage.entries.filter { it != selected }) {
                 val raw = day.prayer.get(lang)
+                if (id == "novena-al-beato-miguel-pro") {
+                    // Lot 58 independently reviewed these exact local rubrics;
+                    // never import the EN repeat-introduction rubric by analogy.
+                    val p = parts(raw)
+                    val formulas = listOf(CommonPrayer.GLORY_BE, CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY)
+                        .map { commonPrayerText(it, lang) }
+                    assertEquals(listOf(6, 9, 11), novenaCountBlocks(id, lang, p).map { it.paragraph })
+                    assertEquals(p.mapIndexed { i, s -> listOf(6, 9, 11).indexOf(i).let { if (it < 0) s else formulas[it] } }.joinToString("\n\n"),
+                        novenaNarrationText(id, lang, raw))
+                    continue
+                }
                 assertTrue(novenaCountBlocks(id, lang, parts(raw)).isEmpty())
                 assertEquals(raw, novenaNarrationText(id, lang, raw))
             }

@@ -1,0 +1,22 @@
+Extracto de la salida recuperada de la sesión 27537 (exit 1).
+El registro original de tiempos y comando es gradle-first.txt; no se generó XML nuevo.
+
+> Task :app:assembleDebug
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:kspDebugUnitTestKotlin
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:compileDebugUnitTestKotlin
+e: NovenaResidualRitualsTest.kt:43:38 Argument type mismatch: actual type is 'List<String>', but 'CharSequence' was expected.
+e: NovenaResidualRitualsTest.kt:45:37 Argument type mismatch: actual type is 'List<String>', but 'CharSequence' was expected.
+e: NovenaResidualRitualsTest.kt:54:41 Argument type mismatch: actual type is 'List<Char>', but 'List<String>' was expected.
+e: NovenaResidualRitualsTest.kt:63:63 Operator '==' cannot be applied to 'String' and 'Char'.
+e: NovenaResidualRitualsTest.kt:119:58 Argument type mismatch: actual type is 'Char', but 'String' was expected.
+> Task :app:compileDebugUnitTestKotlin FAILED
+BUILD FAILED in 8m 29s
+Gradle exit=1 XML=0 markers=0
+
+Las rutas absolutas se abreviaron a nombre de fichero; no se presenta este extracto como log bruto.
+Causa: la resolución de String.zip seleccionaba la sobrecarga de CharSequence.
+Corrección limitada al test: "FHG".toList().zip(...) conserva claves Char y valores String.
+No se cambió producción para superar la compilación.
