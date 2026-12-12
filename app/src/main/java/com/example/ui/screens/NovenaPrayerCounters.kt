@@ -78,6 +78,7 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     if (!acceptsAdditionalRubricBody(id, language, paragraphs)) return emptyList()
     if (!acceptsReviewedWrittenBody(id, language, paragraphs)) return emptyList()
     if (!acceptsFurtherReviewedBody(id, language, paragraphs)) return emptyList()
+    if (!acceptsRemainingReviewedBody(id, language, paragraphs)) return emptyList()
     reviewedEditorialRitual(id, language, paragraphs)?.hailRubric?.let { at ->
         return listOf(NovenaCountBlock(at, List(3) { am }))
     }
