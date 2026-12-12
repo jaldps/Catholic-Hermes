@@ -1,0 +1,5 @@
+start_utc=2026-12-12T17:29:51.4311198Z
+end_utc=2026-12-12T17:32:55.2461454Z
+exit_code=0
+command=gradlew.bat :app:assembleDebug :app:testDebugUnitTest --tests com.example.RosaryNarrationTest --tests com.example.NarrationPlaybackTest --no-configuration-cache --max-workers=1 --console=plain
+xml_count=2

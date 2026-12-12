@@ -1,0 +1,2 @@
+Same generation: late callbacks ignored; current part and finish intact.
+new exit=0

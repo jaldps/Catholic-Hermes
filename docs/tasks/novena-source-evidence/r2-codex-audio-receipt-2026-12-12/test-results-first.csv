@@ -1,0 +1,3 @@
+"class","tests","failures","errors","skipped","timestamp","xml_sha256"
+"com.example.RosaryNarrationTest","19","0","0","0","2026-12-12T17:32:54.216Z","d078576055b3a8424a59e92bc779d6e9603574652b0a7e2a59ea2114ed1afb64"
+"com.example.NarrationPlaybackTest","10","0","0","0","2026-12-12T17:32:47.250Z","3aeb9b563c86f777e24f6fc1d5aae57046d4e5a0f5c76cc676ad5eff97e7501f"

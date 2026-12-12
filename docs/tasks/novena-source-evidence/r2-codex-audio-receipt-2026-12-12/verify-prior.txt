@@ -1,0 +1,7 @@
+app/src/main/assets/novenas/210.json 69250b0545b9d013bfdca9d67f76e580a1eed65c1f1080d6f6773039bb3665b5
+app/src/main/assets/novenas/provenance/p4.json 37c8b08aabce2b61d2300539ae7760d1788d9e1323e15e015f030bf9061364a5
+app/src/test/resources/novena-body-hashes.json 42edc71f8c757b4023fe59e4901179f037325f2924b70bd6ade8216f59dac6a6
+docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv dffaaf4bfad8a63941ddd2edfaf126d991f54e8bf347ce6e7d0d0b9f8182a452
+docs/tasks/novena-source-evidence/r2-receipt-reconciliation-2026-12-12/210-body-evidence.csv 262a97aef58f4abe78e52fa9d28c14b977eb452831ce58eabb6235e63b6d5f93
+210 PT D1 source restriction clarified; 27 prayer and meditation fields unchanged, 3 matrix hashes updated, no rights or reserve change.
+R2 receipt reconciliation verified: 210 PT D1 and provenance clarified, 27 prayer/meditation pairs unchanged, five methods in three XML; 256 assets, 264 historical fixture, 792 rows, 609/611 ritual pairs, 18+14 documentary reserves preserved.

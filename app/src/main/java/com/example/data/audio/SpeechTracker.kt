@@ -51,16 +51,25 @@ internal class SpeechTracker {
 
     /** [id] completed normally. */
     fun onDone(id: String) {
+        finish(id)
+    }
+
+    /** Mixed-engine playback owns the end of the queue itself. */
+    fun retirePart(id: String) {
+        partOf.remove(id)
+    }
+
+    private fun finish(id: String): Boolean {
+        if (partOf.remove(id) == null) return false
         if (id == lastId) clear()
+        return true
     }
 
     /**
      * [id] failed. Only the last part's failure ends the recitation; a failed
      * middle chunk is skipped by the engine and the queue plays on.
      */
-    fun onError(id: String) {
-        if (id == lastId) clear()
-    }
+    fun onError(id: String): Boolean = finish(id)
 
     /** Everything cancelled: late callbacks for it will find nothing. */
     fun stop() = clear()

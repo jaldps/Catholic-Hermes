@@ -1,0 +1,4 @@
+Exception in thread "main" java.lang.IllegalStateException: Late onStart restored: leader
+	at com.example.data.audio.C_speech_replayKt.main(C-speech-replay.kt:14)
+	at com.example.data.audio.C_speech_replayKt.main(C-speech-replay.kt)
+base exit=1
