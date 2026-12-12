@@ -111,3 +111,9 @@ Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales indepe
 Lote 68: candidato 046 ES/PT de concordancia y orden de la frase, 18 jornadas-idioma, reversible y no aplicado. Los cuerpos actuales coinciden con el testigo moderno; no se confunde adaptación con cotejo literal. No aplicar 212 sin ratificación. Las notas y roles 024/255 no reescriben los textos históricos.
 
 [Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).
+
+## Lote 69 — 12-XII-2026
+
+Lote 69: notas nuevas trilingües independientes de los cuerpos; no se alteran ortografía, traducciones, variantes históricas ni 046/212. La semántica de encabezado conserva el texto literal y las variantes diarias.
+
+[Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).

@@ -1689,60 +1689,66 @@
     ]
   },
   {
-    "id": "novena-a-santa-dimpna",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción medieval de Gheel (Bélgica); la «Vida» más antigua es del siglo XIII; texto de la novena de autor desconocido.",
-      "en": "Medieval devotion at Gheel (Belgium); the oldest \"Life\" dates from the thirteenth century; the novena text is of unknown authorship.",
-      "pt": "Devoção medieval de Gheel (Bélgica); a «Vida» mais antiga é do século XIII; texto da novena de autor desconhecido."
-    },
-    "history": {
-      "es": "La tradición recoge que Dimpna era una joven princesa irlandesa, de probable origen pagano, que tras la muerte de su madre huyó de su padre, trastornado, que la perseguía con intención de casarse con ella. Con su confesor, el sacerdote Gerebernus, se refugió en Gheel (Flandes), donde ambos fueron asesinados. Su «Vida» fue escrita en el siglo XIII por el canónigo Pedro de Cambrai y no se puede verificar históricamente. Sus restos se veneran en Gheel, donde desde la Edad Media los enfermos mentales fueron acogidos por familias, una forma de atención comunitaria que aún perdura. La tradición la invoca como patrona de los enfermos mentales y de las víctimas de abuso. Su fiesta es el 15 de mayo.",
-      "en": "Tradition holds that Dymphna was a young Irish princess, probably of pagan origin, who after her mother\u0027s death fled from her father, deranged, who pursued her intending to marry her. With her confessor, the priest Gerebernus, she took refuge at Gheel (Flanders), where both were murdered. Her \"Life\" was written in the thirteenth century by the canon Peter of Cambrai and cannot be verified historically. Her relics are venerated at Gheel, where from the Middle Ages the mentally ill were taken in by families, a form of community care that still endures. Tradition invokes her as patron of those with mental illness and of victims of abuse. Her feast is 15 May.",
-      "pt": "A tradição recolhe que Dimpna era uma jovem princesa irlandesa, provavelmente de origem pagã, que após a morte da mãe fugiu do pai, perturbado, que a perseguia com a intenção de casar-se com ela. Com seu confessor, o sacerdote Gerebernus, refugiou-se em Gheel (Flandres), onde ambos foram assassinados. Sua «Vida» foi escrita no século XIII pelo cônego Pedro de Cambrai e não pode ser verificada historicamente. Seus restos são venerados em Gheel, onde desde a Idade Média os doentes mentais foram acolhidos por famílias, uma forma de atenção comunitária que ainda perdura. A tradição a invoca como padroeira dos doentes mentais e das vítimas de abuso. Sua festa é 15 de maio."
-    },
-    "approval": {
-      "es": "Memoria el 15 de mayo en el Martirologio Romano; no figura en el Calendario Romano General.",
-      "en": "Memorial 15 May in the Roman Martyrology; not in the General Roman Calendar.",
-      "pt": "Memória em 15 de maio no Martirológio Romano; não consta do Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "La salud mental requiere atención profesional. La oración y la intercesión de los santos son un apoyo, no un tratamiento (CEC 2288-2289). Quien sufre depresión, ansiedad u otros trastornos, o ha sufrido abuso, debe buscar ayuda médica y psicológica y el acompañamiento de un sacerdote; si hay riesgo de autolesión, acudir de inmediato a los servicios de urgencia.",
-      "en": "Mental health requires professional care. Prayer and the intercession of the saints are a support, not a treatment (CCC 2288-2289). Anyone suffering depression, anxiety or other disorders, or who has suffered abuse, should seek medical and psychological help and the support of a priest; if there is a risk of self-harm, go at once to emergency services.",
-      "pt": "A saúde mental requer atenção profissional. A oração e a intercessão dos santos são um apoio, não um tratamento (CIC 2288-2289). Quem sofre depressão, ansiedade ou outros transtornos, ou sofreu abuso, deve buscar ajuda médica e psicológica e o acompanhamento de um sacerdote; se houver risco de autolesão, recorrer de imediato aos serviços de urgência."
-    },
-    "sources": [
-      "Pedro de Cambrai, Vita Sanctae Dympnae (siglo XIII)",
-      "Martirologio Romano (2004), 15 de mayo"
-    ]
+      "id":  "novena-a-santa-dimpna",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción medieval de Gheel (Bélgica); la «Vida» más antigua es del siglo XIII; texto de la novena de autor desconocido.",
+                     "en":  "Medieval devotion at Gheel (Belgium); the oldest \"Life\" dates from the thirteenth century; the novena text is of unknown authorship.",
+                     "pt":  "Devoção medieval de Gheel (Bélgica); a «Vida» mais antiga é do século XIII; texto da novena de autor desconhecido."
+                 },
+      "history":  {
+                      "es":  "La tradición recoge que Dimpna era una joven princesa irlandesa, de probable origen pagano, que tras la muerte de su madre huyó de su padre, trastornado, que la perseguía con intención de casarse con ella. Con su confesor, el sacerdote Gerebernus, se refugió en Gheel (Flandes), donde ambos fueron asesinados. Su «Vida» fue escrita en el siglo XIII por el canónigo Pedro de Cambrai y no se puede verificar históricamente. Sus restos se veneran en Gheel, donde desde la Edad Media los enfermos mentales fueron acogidos por familias, una forma de atención comunitaria que aún perdura. La tradición la invoca como patrona de los enfermos mentales y de las víctimas de abuso. Su fiesta es el 15 de mayo. Lote 69: contexto previo diario para la petición de alivio y curación, conservando cuerpo y nota general; no acredita derechos ni aprobación.",
+                      "en":  "Tradition holds that Dymphna was a young Irish princess, probably of pagan origin, who after her mother\u0027s death fled from her father, deranged, who pursued her intending to marry her. With her confessor, the priest Gerebernus, she took refuge at Gheel (Flanders), where both were murdered. Her \"Life\" was written in the thirteenth century by the canon Peter of Cambrai and cannot be verified historically. Her relics are venerated at Gheel, where from the Middle Ages the mentally ill were taken in by families, a form of community care that still endures. Tradition invokes her as patron of those with mental illness and of victims of abuse. Her feast is 15 May. Lot 69: daily prior context for the petition for relief and healing, preserving body and general note; no rights or approval established.",
+                      "pt":  "A tradição recolhe que Dimpna era uma jovem princesa irlandesa, provavelmente de origem pagã, que após a morte da mãe fugiu do pai, perturbado, que a perseguia com a intenção de casar-se com ela. Com seu confessor, o sacerdote Gerebernus, refugiou-se em Gheel (Flandres), onde ambos foram assassinados. Sua «Vida» foi escrita no século XIII pelo cônego Pedro de Cambrai e não pode ser verificada historicamente. Seus restos são venerados em Gheel, onde desde a Idade Média os doentes mentais foram acolhidos por famílias, uma forma de atenção comunitária que ainda perdura. A tradição a invoca como padroeira dos doentes mentais e das vítimas de abuso. Sua festa é 15 de maio. Lote 69: contexto prévio diário para o pedido de alívio e cura, preservando o corpo e a nota geral; não comprova direitos nem aprovação."
+                  },
+      "approval":  {
+                       "es":  "Memoria el 15 de mayo en el Martirologio Romano; no figura en el Calendario Romano General.",
+                       "en":  "Memorial 15 May in the Roman Martyrology; not in the General Roman Calendar.",
+                       "pt":  "Memória em 15 de maio no Martirológio Romano; não consta do Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La salud mental requiere atención profesional. La oración y la intercesión de los santos son un apoyo, no un tratamiento (CEC 2288-2289). Quien sufre depresión, ansiedad u otros trastornos, o ha sufrido abuso, debe buscar ayuda médica y psicológica y el acompañamiento de un sacerdote; si hay riesgo de autolesión, acudir de inmediato a los servicios de urgencia.",
+                           "en":  "Mental health requires professional care. Prayer and the intercession of the saints are a support, not a treatment (CCC 2288-2289). Anyone suffering depression, anxiety or other disorders, or who has suffered abuse, should seek medical and psychological help and the support of a priest; if there is a risk of self-harm, go at once to emergency services.",
+                           "pt":  "A saúde mental requer atenção profissional. A oração e a intercessão dos santos são um apoio, não um tratamento (CIC 2288-2289). Quem sofre depressão, ansiedade ou outros transtornos, ou sofreu abuso, deve buscar ajuda médica e psicológica e o acompanhamento de um sacerdote; se houver risco de autolesão, recorrer de imediato aos serviços de urgência."
+                       },
+      "sources":  [
+                      "Pedro de Cambrai, Vita Sanctae Dympnae (siglo XIII)",
+                      "Martirologio Romano (2004), 15 de mayo",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/i_respect_for_human_life.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html"
+                  ]
   },
   {
     "id": "novena-a-santa-edith-stein",

@@ -235,3 +235,9 @@ Arte 016 PT: archivo controlado inexistente, alternativa empaquetada decodificab
 Lote 68: 003 ES nueve jornadas con registro escrito y narración literal; 162 párrafos de roles escritos en 99 jornadas-idioma. 591/591 ordinarios, 18/20 especiales, 609/611 total, 6621 jornadas, 550 reservadas, 157 fuera. 24/24 y 37/37 métodos dirigidos distintos; la captura inicial de 255 no muestra la respuesta objetivo, se conserva. Repetición visual 3/3 (ya incluidos), respuesta completa sobre el dock a 180%, inspeccionada. 23 XML y 28 capturas; no validación física.
 
 [Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).
+
+## Lote 69 — 12-XII-2026
+
+Lote 69: 459 encabezados literales, 171 jornadas-idioma, 19 pares; guarda exacta y semántica Heading. assembleDebug y 41/41 métodos en 15 clases; repetición dirigida 3/3 (uno nuevo, 42 distintos), 16 XML y 25 capturas por intento. Esquipulas EN D1/PT D9 comprobados en landscape; lector PT 320dp/180% sobre dock. Sin hardware, TalkBack ni audio audible. 591/591 ordinarios, 18/20 especiales, 6621 jornadas, 550 reservadas, 157 fuera sin cambios.
+
+[Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).

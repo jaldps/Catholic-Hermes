@@ -310,3 +310,9 @@ Las seis fases permanecen abiertas según sus criterios originales. El cribado d
 Lote 68: 003 ES registra la Avemaría escrita sin duplicación; 33 contextos pastorales de 024/255; legibilidad de 162 roles escritos en 99 jornadas-idioma. 046 candidato reversible no aplicado. Inventario 591/591 ordinarios, 18/20 especiales, 6621 jornadas acreditadas, 157 fuera de contadores. Se mantienen los criterios de las seis fases y los bloqueos documentales.
 
 [Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).
+
+## Lote 69 — 12-XII-2026
+
+Se materializan 54 contextos previos 152/242 y 459 encabezados en 171 jornadas-idioma, con 42 métodos distintos dirigidos y cadena acumulada. 30 de los 157 pares fuera del inventario tienen evidencia específica posterior al cribado 67; 102 lexical_scan_only sin estas intervenciones, no revisión exhaustiva. Las seis fases siguen abiertas según sus criterios originales.
+
+[Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).

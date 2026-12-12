@@ -99,3 +99,9 @@ Identificación bibliográfica y circulación de 122/033/195/161 no acreditan li
 Lote 68: sin nuevo permiso, certificación, ni restitución de fuente moderna. Contextos 024/255 separados; 046 propuesta lingüística no aplicada por decisión editorial y tratamiento de derechos pendientes. Se conserva la cola 18+14 y las reservas.
 
 [Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).
+
+## Lote 69 — 12-XII-2026
+
+Lote 69: las notas de 152/242 y los encabezados no cambian permisos, certificación, texto fuente o identidad. Nuevas reproducciones dependientes no resuelven titularidad. Reservas 18+14 y candidato 046 permanecen.
+
+[Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).

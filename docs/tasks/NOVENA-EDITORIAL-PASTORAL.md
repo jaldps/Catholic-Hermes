@@ -120,3 +120,9 @@ Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales indepe
 Lote 68: 024 D3/D7, 6 notas específicas anexadas conservando el contexto original; 255, 27 notas previas de protección de salud, dignidad y lenguaje penitencial histórico. Cuerpos y atribuciones intactos; 33 notas, 87 loci. Revisión competente pendiente.
 
 [Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).
+
+## Lote 69 — 12-XII-2026
+
+Lote 69: 54 notas previas, 81 loci de 152/242; no garantizan curación o embarazo ni imputan falta de fe, mantienen dignidad y atención legítima. Referencias oficiales contrastadas; corrección pendiente del destino EN de 152 al numeral 2288 (sección II). No equivale a aprobación competente.
+
+[Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).

@@ -2661,6 +2661,9 @@ internal fun NovenaDayView(
     val writtenResponseParagraphs = remember(novena.id, currentLanguage, prayerText) {
         reviewedWrittenResponseParagraphs(novena.id, currentLanguage, paragraphs)
     }
+    val writtenHeadingParagraphs = remember(novena.id, currentLanguage, prayerText) {
+        reviewedWrittenHeadingParagraphs(novena.id, currentLanguage, paragraphs)
+    }
     val blockIndices = remember(countBlocks) { countBlocks.withIndex().filter { it.value.writtenParagraphs.isEmpty() }.associate { it.value.paragraph to it.index } }
     val writtenIndices = remember(countBlocks) {
         countBlocks.flatMapIndexed { index, block -> block.writtenParagraphs.mapIndexed { step, paragraph -> paragraph to (index to step) } }.toMap()
@@ -2930,7 +2933,7 @@ internal fun NovenaDayView(
                         paragraphs.forEachIndexed { i, text ->
                             segmentHeading(i)
                             PrayerReadingText(text, highlighted = false, measured = true, readingMeasure = measure,
-                                literalResponseSigla = i in writtenResponseParagraphs)
+                                literalResponseSigla = i in writtenResponseParagraphs, sectionHeading = i in writtenHeadingParagraphs)
                             paragraphCounter(i)
                             rosaryAction(i)
                             segmentNavigation(i)
@@ -2945,14 +2948,16 @@ internal fun NovenaDayView(
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 paragraphs.forEachIndexed { i, para ->
                     segmentHeading(i)
-                    PrayerReadingText(para, highlighted = false, literalResponseSigla = i in writtenResponseParagraphs)
+                    PrayerReadingText(para, highlighted = false, literalResponseSigla = i in writtenResponseParagraphs,
+                        sectionHeading = i in writtenHeadingParagraphs)
                     paragraphCounter(i)
                     segmentNavigation(i)
                 }
             }
         } else itemsIndexed(paragraphs, key = { i, _ -> "para_$i" }) { i, para ->
             Column(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PrayerReadingText(para, highlighted = false, literalResponseSigla = i in writtenResponseParagraphs)
+                PrayerReadingText(para, highlighted = false, literalResponseSigla = i in writtenResponseParagraphs,
+                    sectionHeading = i in writtenHeadingParagraphs)
                 paragraphCounter(i)
                 rosaryAction(i)
             }
@@ -3163,7 +3168,7 @@ internal fun withoutCatechismUrls(text: String): String = catechismReferenceLink
 
 /** Prayer text in the reader font; a soft glass wash while it is being read aloud. */
 @Composable
-internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Modifier = Modifier, measured: Boolean = false, readingMeasure: Dp? = null, literalResponseSigla: Boolean = false) {
+internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Modifier = Modifier, measured: Boolean = false, readingMeasure: Dp? = null, literalResponseSigla: Boolean = false, sectionHeading: Boolean = false) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val p = design.palette
@@ -3194,9 +3199,10 @@ internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Mod
     }
     Text(
         text = linkedReading,
-        style = styles.reading,
+        style = if (sectionHeading) styles.reading.copy(fontWeight = FontWeight.SemiBold) else styles.reading,
         color = p.textPrimary,
         modifier = modifier
+            .then(if (sectionHeading) Modifier.semantics { heading() } else Modifier)
             .then(if (measured) Modifier.widthIn(max = readingMeasure ?: appReadingMeasure()) else Modifier)
             .fillMaxWidth()
             .clip(RoundedCornerShape(12.dp))

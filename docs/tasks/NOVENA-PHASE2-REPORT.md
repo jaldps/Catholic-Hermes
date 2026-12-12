@@ -463,3 +463,9 @@ Nuevas pistas 122/033/195/161, sin adoptar texto; la matriz y los 32 casos pendi
 Lote 68: 243 EN/PT mantiene siete versículos y seis respuestas del testigo de 1907; otras recensiones no justifican insertar una séptima. Matriz 792, 256 activos no excluidos y fixture 264; solo seis filas modificadas por contexto 024/255, no por restitución. Cola 18 omisiones +14 enlaces intacta.
 
 [Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).
+
+## Lote 69 — 12-XII-2026
+
+Lote 69: matriz 792, fixture 264, activos no excluidos 256; seis filas de 152/242 cambian exclusivamente por contexto, no restitución. Seguimiento de 025/151/176/178 identifica reproducciones dependientes del proveedor moderno. Cola 18+14 intacta. La referencia inglesa 2288 de 152 requiere corrección de destino a sección II, detectada al cotejar la página oficial.
+
+[Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).

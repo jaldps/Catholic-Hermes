@@ -16,12 +16,18 @@ function HistoricalText($path){
   'docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv'=@('fa0d3205942e60d794260da5fb1133deef0d48f9e30941f0f46dc7a0bd36d294','d0cfcede8934a0223bf1b00b40c3ab66278aee20903ac62e7e42809c6c740111')
   'app/src/main/assets/novenas/024.json'=@('846e35bd701ff6cf43d54805c5705b3faad01b74ac144728d07eb4f7c83d062e','720fc57cd180a73b08acb2f1b148c77eff4523fbb64f60c2b4cb4039461023c5')
   'app/src/main/assets/novenas/255.json'=@('4e8100a5bcdb37271127a68cfdf1cb8982783acf635319de34baff0043dba1e2','1c7c01b96c345035f1680767822c0baecf2446f957fde299d6fb6d583d5a8d24')
+  'app/src/main/assets/novenas/152.json'=@('4c61ffa26fb108721463a5977e50fefa9dd33381d21d9ae690c850d1d0516204','ed98d2161bd4386daf9fc3a5033459dc796fd3448e9939afdf346f962fe2eed0')
+  'app/src/main/assets/novenas/242.json'=@('d8cace3604433843fe288c95b935fee03dbf980f2d5f0120769ec8b1d2bfdcb4','fa693a60032362e9de9f9a849001e32f12f4cdf94efb44c04af64eb61d60c65a')
  }
- if($transitions.ContainsKey($path) -and (Sha $current) -ceq $transitions[$path][0]){
+ $accepted=@()
+ if($transitions.ContainsKey($path)){$accepted+= $transitions[$path][0]}
+ if($path -eq 'docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv'){$accepted+='861d6324c86c2ed254c8c31cccedce2c33a24327dad730d0bfe473ecca1503a8'}
+ if($transitions.ContainsKey($path) -and (Sha $current) -cin $accepted){
   [Console]::OutputEncoding=$u;$OutputEncoding=$u
   $old=@(git show "e608dbed6fe4f245a02a85bb22b338acda7da8e4:$path")
   if($LASTEXITCODE -ne 0){throw "historic blob $path"}
   $text=($old -join $nl)+$nl
+  if($path -in @('app/src/main/assets/novenas/152.json','app/src/main/assets/novenas/242.json')){$text=$old -join $nl}
   if((Sha $text) -cne $transitions[$path][1]){throw "historic hash $path"}
   return $text
  }

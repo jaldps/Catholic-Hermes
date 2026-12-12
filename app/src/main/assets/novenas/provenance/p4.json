@@ -3344,61 +3344,64 @@
     ]
   },
   {
-    "id": "novena-por-la-fertilidad-para-concebir-un-bebe",
-    "status": "modern",
-    "origin": {
-      "es": "Autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Author and date unknown; modern devotional composition.",
-      "pt": "Autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "La Escritura muestra a Dios atendiendo a mujeres que sufrían la esterilidad, como Sara, Ana (madre de Samuel) e Isabel (Gn 21,1-2; 1 Sam 1,10-20; Lc 1,5-25). Esta novena, de composición moderna y autor desconocido, invoca a varios santos (entre ellos san Gerardo Majella, santa Coleta y san Rafael) para pedir el don de un hijo. La Iglesia enseña que el hijo es un don y no un derecho (CEC 2378) y que la esterilidad física no es un mal absoluto (CEC 2379). No tiene aprobación específica y no promete resultados.",
-      "en": "Scripture shows God hearing women who suffered from infertility, such as Sarah, Hannah and Elizabeth (Genesis 21:1-2; 1 Samuel 1:10-20; Luke 1:5-25). This novena, of modern composition and unknown authorship, invokes several saints (among them St. Gerard Majella, St. Colette and St. Raphael) to ask for the gift of a child. The Church teaches that a child is a gift and not a right (CCC 2378) and that physical infertility is not an absolute evil (CCC 2379). It has no specific approval and promises no results.",
-      "pt": "A Escritura mostra Deus atendendo mulheres que sofriam de esterilidade, como Sara, Ana e Isabel (Gn 21,1-2; 1Sm 1,10-20; Lc 1,5-25). Esta novena, de composição moderna e autor desconhecido, invoca vários santos (entre eles são Geraldo Majela, santa Coleta e são Rafael) para pedir o dom de um filho. A Igreja ensina que o filho é dom e não direito (CIC 2378) e que a esterilidade física não é um mal absoluto (CIC 2379). Não tem aprovação específica e não promete resultados."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "La infertilidad es una prueba dolorosa. Rezar es bueno, pero conviene acompañarlo de atención médica legítima y de acompañamiento espiritual. La Iglesia enseña que las técnicas que sustituyen el acto conyugal o separan fecundación y unión conyugal son ilícitas (CEC 2376-2377), pero anima a la medicina que ayuda al acto conyugal a ser fecundo. Si el hijo no llega, la fecundidad espiritual, el servicio y la adopción son caminos de generosidad (CEC 2379). No presente la espera como falta de fe; si hay tristeza profunda, acuda también a un profesional.",
-      "en": "Infertility is a painful trial. Prayer is good, but should be accompanied by legitimate medical care and spiritual accompaniment. The Church teaches that techniques that replace the conjugal act or separate fertilization from conjugal union are unlawful (CCC 2376-2377), but encourages medicine that helps the conjugal act be fruitful. If a child does not come, spiritual fruitfulness, service and adoption are paths of generosity (CCC 2379). Do not present the waiting as lack of faith; if sadness is deep, also seek a professional.",
-      "pt": "A infertilidade é uma provação dolorosa. Rezar é bom, mas convém acompanhar com atendimento médico legítimo e acompanhamento espiritual. A Igreja ensina que as técnicas que substituem o ato conjugal ou separam fecundação e união conjugal são ilícitas (CIC 2376-2377), mas incentiva a medicina que ajuda o ato conjugal a ser fecundo. Se o filho não vem, a fecundidade espiritual, o serviço e a adoção são caminhos de generosidade (CIC 2379). Não apresente a espera como falta de fé; se a tristeza for profunda, procure também um profissional."
-    },
-    "sources": [
-      "Catecismo de la Iglesia Católica, 2373-2379",
-      "Gn 21,1-2; 1 Sam 1; Lc 1,5-25",
-      "Congregación para la Doctrina de la Fe, Donum vitae (1987)"
-    ]
+      "id":  "novena-por-la-fertilidad-para-concebir-un-bebe",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Autor y fecha desconocidos; composición devocional moderna.",
+                     "en":  "Author and date unknown; modern devotional composition.",
+                     "pt":  "Autor e data desconhecidos; composição devocional moderna."
+                 },
+      "history":  {
+                      "es":  "La Escritura muestra a Dios atendiendo a mujeres que sufrían la esterilidad, como Sara, Ana (madre de Samuel) e Isabel (Gn 21,1-2; 1 Sam 1,10-20; Lc 1,5-25). Esta novena, de composición moderna y autor desconocido, invoca a varios santos (entre ellos san Gerardo Majella, santa Coleta y san Rafael) para pedir el don de un hijo. La Iglesia enseña que el hijo es un don y no un derecho (CEC 2378) y que la esterilidad física no es un mal absoluto (CEC 2379). No tiene aprobación específica y no promete resultados. Lote 69: contexto previo diario para las peticiones de fecundidad, conservando cuerpo y nota general; no acredita derechos ni aprobación.",
+                      "en":  "Scripture shows God hearing women who suffered from infertility, such as Sarah, Hannah and Elizabeth (Genesis 21:1-2; 1 Samuel 1:10-20; Luke 1:5-25). This novena, of modern composition and unknown authorship, invokes several saints (among them St. Gerard Majella, St. Colette and St. Raphael) to ask for the gift of a child. The Church teaches that a child is a gift and not a right (CCC 2378) and that physical infertility is not an absolute evil (CCC 2379). It has no specific approval and promises no results. Lot 69: daily prior context for petitions for fertility, preserving body and general note; no rights or approval established.",
+                      "pt":  "A Escritura mostra Deus atendendo mulheres que sofriam de esterilidade, como Sara, Ana e Isabel (Gn 21,1-2; 1Sm 1,10-20; Lc 1,5-25). Esta novena, de composição moderna e autor desconhecido, invoca vários santos (entre eles são Geraldo Majela, santa Coleta e são Rafael) para pedir o dom de um filho. A Igreja ensina que o filho é dom e não direito (CIC 2378) e que a esterilidade física não é um mal absoluto (CIC 2379). Não tem aprovação específica e não promete resultados. Lote 69: contexto prévio diário para os pedidos de fecundidade, preservando o corpo e a nota geral; não comprova direitos nem aprovação."
+                  },
+      "approval":  {
+                       "es":  "",
+                       "en":  "",
+                       "pt":  ""
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La infertilidad es una prueba dolorosa. Rezar es bueno, pero conviene acompañarlo de atención médica legítima y de acompañamiento espiritual. La Iglesia enseña que las técnicas que sustituyen el acto conyugal o separan fecundación y unión conyugal son ilícitas (CEC 2376-2377), pero anima a la medicina que ayuda al acto conyugal a ser fecundo. Si el hijo no llega, la fecundidad espiritual, el servicio y la adopción son caminos de generosidad (CEC 2379). No presente la espera como falta de fe; si hay tristeza profunda, acuda también a un profesional.",
+                           "en":  "Infertility is a painful trial. Prayer is good, but should be accompanied by legitimate medical care and spiritual accompaniment. The Church teaches that techniques that replace the conjugal act or separate fertilization from conjugal union are unlawful (CCC 2376-2377), but encourages medicine that helps the conjugal act be fruitful. If a child does not come, spiritual fruitfulness, service and adoption are paths of generosity (CCC 2379). Do not present the waiting as lack of faith; if sadness is deep, also seek a professional.",
+                           "pt":  "A infertilidade é uma provação dolorosa. Rezar é bom, mas convém acompanhar com atendimento médico legítimo e acompanhamento espiritual. A Igreja ensina que as técnicas que substituem o ato conjugal ou separam fecundação e união conjugal são ilícitas (CIC 2376-2377), mas incentiva a medicina que ajuda o ato conjugal a ser fecundo. Se o filho não vem, a fecundidade espiritual, o serviço e a adoção são caminhos de generosidade (CIC 2379). Não apresente a espera como falta de fé; se a tristeza for profunda, procure também um profissional."
+                       },
+      "sources":  [
+                      "Catecismo de la Iglesia Católica, 2373-2379",
+                      "Gn 21,1-2; 1 Sam 1; Lc 1,5-25",
+                      "Congregación para la Doctrina de la Fe, Donum vitae (1987)",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a6_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_6/iii_the_love_of_husband_and_wife.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"
+                  ]
   },
   {
     "id": "novena-por-las-almas-del-purgatorio",
