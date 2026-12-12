@@ -105,3 +105,9 @@ Lote 68: sin nuevo permiso, certificación, ni restitución de fuente moderna. C
 Lote 69: las notas de 152/242 y los encabezados no cambian permisos, certificación, texto fuente o identidad. Nuevas reproducciones dependientes no resuelven titularidad. Reservas 18+14 y candidato 046 permanecen.
 
 [Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).
+
+## Lote 70 — 2026-12-12
+
+Lote 70: testigo digital parcial 161 y recotejo de folleto 029 ya registrado no prueban derechos de reproducción/traducción; imprimatur de Knock circunscrito al impreso. Corrección del destino catequético 152 no cambia permisos o certificación.
+
+[Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).

@@ -85,7 +85,8 @@ foreach($k in ($w.Keys|Sort-Object)){
  "$k $(Sha $w[$k])"
  if($Verify -and (ReadText $k) -cne $w[$k]){
   $lot69=@{$fixture='201be5677db98b5332d2ee0da9a76bfe10135accad534af163a7b2b5a1ada68b';$matrix='861d6324c86c2ed254c8c31cccedce2c33a24327dad730d0bfe473ecca1503a8'}
-  if(!$lot69.ContainsKey($k) -or (Sha (ReadText $k)) -cne $lot69[$k]){throw "verification mismatch $k"}
+  $lot70=@{$fixture='e90f44d32a953c8b879d1c016479684dc77653f710d94e7a06099474148b3e40';$matrix='e5d15c8b70c5f3c86b19f5d9bf0682a1e16824bc6f7b381eaeabb5cf0ff1390d'}
+  if(!$lot69.ContainsKey($k) -or (Sha (ReadText $k)) -cnotin @($lot69[$k],$lot70[$k])){throw "verification mismatch $k"}
   $historical=@(git show "b2d5dd1a2e9e361e8bf72fca6475e043841e9687:$k")
   if($LASTEXITCODE -ne 0 -or (($historical -join $nl)+$nl) -cne $w[$k]){throw "historic verification mismatch $k"}
  }

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot70Test" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T14:34:51.676Z" hostname="JOSE" time="1.125">
+  <properties/>
+  <testcase name="furtherWrittenHeadingsAreLiteralAndFailClosed" classname="com.example.NovenaLot70Test" time="1.069"/>
+  <testcase name="dymphnaEnglishSourceTargetsTheCitedArticleSection" classname="com.example.NovenaLot70Test" time="0.052"/>
+  <system-out><![CDATA[LOT70_HEADING,009.json,novena-a-la-virgen-de-fatima,es,9,written_heading
+LOT70_HEADING,010.json,novena-a-la-virgen-de-guadalupe,es,9,written_heading
+LOT70_HEADING,011.json,novena-a-la-virgen-de-la-caridad-de-cobre,es,9,written_heading
+LOT70_HEADING,059.json,novena-a-san-blas,es,9,written_heading
+LOT70_HEADING,059.json,novena-a-san-blas,en,9,written_heading
+LOT70_HEADING,059.json,novena-a-san-blas,pt,9,written_heading
+LOT70_HEADING,070.json,novena-a-san-enrique-ii,es,9,written_heading
+LOT70_HEADING,070.json,novena-a-san-enrique-ii,en,9,written_heading
+LOT70_HEADING,070.json,novena-a-san-enrique-ii,pt,9,written_heading
+LOT70_HEADING,096.json,novena-a-san-juan-bosco,es,9,written_heading
+LOT70_HEADING,118.json,novena-a-san-miguel-arcangel,pt,9,written_heading
+LOT70_HEADING,182.json,novena-a-santa-maria-goretti,es,9,written_heading
+LOT70_HEADING,182.json,novena-a-santa-maria-goretti,en,9,written_heading
+LOT70_HEADING,182.json,novena-a-santa-maria-goretti,pt,9,written_heading
+LOT70_HEADING,204.json,novena-al-apostol-santiago-el-mayor,es,9,written_heading
+LOT70_REFERENCE,152.json,novena-a-santa-dimpna,en,9,source_destination
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

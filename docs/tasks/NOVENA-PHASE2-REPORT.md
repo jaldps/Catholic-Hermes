@@ -469,3 +469,9 @@ Lote 68: 243 EN/PT mantiene siete versículos y seis respuestas del testigo de 1
 Lote 69: matriz 792, fixture 264, activos no excluidos 256; seis filas de 152/242 cambian exclusivamente por contexto, no restitución. Seguimiento de 025/151/176/178 identifica reproducciones dependientes del proveedor moderno. Cola 18+14 intacta. La referencia inglesa 2288 de 152 requiere corrección de destino a sección II, detectada al cotejar la página oficial.
 
 [Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).
+
+## Lote 70 — 2026-12-12
+
+Lote 70: actualización exacta de tres filas 152, procedencia y fixture, destino de nota EN a sección II del quinto mandamiento (2288). Se conservan 792 filas, 256 activos, 264 fixture, cola 18+14. Nuevo testigo digital parcial 161 (21-XII-2020); recotejo estructural 029 sin traslado.
+
+[Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).

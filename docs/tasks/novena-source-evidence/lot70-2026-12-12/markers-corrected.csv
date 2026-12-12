@@ -1,0 +1,17 @@
+marker,file,id,lang,days,kind
+LOT70_HEADING,009.json,novena-a-la-virgen-de-fatima,es,9,written_heading
+LOT70_HEADING,010.json,novena-a-la-virgen-de-guadalupe,es,9,written_heading
+LOT70_HEADING,011.json,novena-a-la-virgen-de-la-caridad-de-cobre,es,9,written_heading
+LOT70_HEADING,059.json,novena-a-san-blas,es,9,written_heading
+LOT70_HEADING,059.json,novena-a-san-blas,en,9,written_heading
+LOT70_HEADING,059.json,novena-a-san-blas,pt,9,written_heading
+LOT70_HEADING,070.json,novena-a-san-enrique-ii,es,9,written_heading
+LOT70_HEADING,070.json,novena-a-san-enrique-ii,en,9,written_heading
+LOT70_HEADING,070.json,novena-a-san-enrique-ii,pt,9,written_heading
+LOT70_HEADING,096.json,novena-a-san-juan-bosco,es,9,written_heading
+LOT70_HEADING,118.json,novena-a-san-miguel-arcangel,pt,9,written_heading
+LOT70_HEADING,182.json,novena-a-santa-maria-goretti,es,9,written_heading
+LOT70_HEADING,182.json,novena-a-santa-maria-goretti,en,9,written_heading
+LOT70_HEADING,182.json,novena-a-santa-maria-goretti,pt,9,written_heading
+LOT70_HEADING,204.json,novena-al-apostol-santiago-el-mayor,es,9,written_heading
+LOT70_REFERENCE,152.json,novena-a-santa-dimpna,en,9,source_destination

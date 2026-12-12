@@ -1,0 +1,49 @@
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :app:kspDebugKotlin
+> Task :app:compileDebugKotlin
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot69Headings.kt:6:20 Redeclaration:
+data class ReviewedHeadingRule : Any
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:8:42 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:9:45 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:10:55 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:11:31 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:12:31 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:13:31 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:14:37 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:15:37 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:16:37 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:17:37 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:18:42 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:19:42 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:20:42 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:21:42 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:22:49 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:27:54 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+e: file:///C:/Users/lanzj/Documents/Catholic-Hermes-work/repo/app/src/main/java/com/example/ui/screens/NovenaLot70Headings.kt:28:17 Cannot access 'data class ReviewedHeadingRule : Any': it is private in file.
+
+> Task :app:compileDebugKotlin FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileDebugKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 39s
+8 actionable tasks: 2 executed, 6 up-to-date
+Gradle exit=1 XML=0 markers=0

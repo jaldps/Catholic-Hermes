@@ -67,3 +67,9 @@ Lote 68: se conservan 143 activo por decisión y 232 suspendido con 144 jornadas
 Lote 69: 152/242 contextualizadas sin cambiar cuerpo ni nota general. 143 sigue activo por decisión; 232 suspendido, 144 jornadas conservadas. Revisión competente pendiente.
 
 [Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).
+
+## Lote 70 — 2026-12-12
+
+Lote 70: referencia 152 EN corregida; ninguna decisión de suspensión o rehabilitación nueva. 143 activo ratificado y 232 suspendido (144 jornadas históricas). Revisión competente pendiente.
+
+[Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).

@@ -2662,7 +2662,8 @@ internal fun NovenaDayView(
         reviewedWrittenResponseParagraphs(novena.id, currentLanguage, paragraphs)
     }
     val writtenHeadingParagraphs = remember(novena.id, currentLanguage, prayerText) {
-        reviewedWrittenHeadingParagraphs(novena.id, currentLanguage, paragraphs)
+        reviewedWrittenHeadingParagraphs(novena.id, currentLanguage, paragraphs) +
+            reviewedLot70HeadingParagraphs(novena.id, currentLanguage, paragraphs)
     }
     val blockIndices = remember(countBlocks) { countBlocks.withIndex().filter { it.value.writtenParagraphs.isEmpty() }.associate { it.value.paragraph to it.index } }
     val writtenIndices = remember(countBlocks) {

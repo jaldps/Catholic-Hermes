@@ -22,6 +22,8 @@ function HistoricalText($path){
  $accepted=@()
  if($transitions.ContainsKey($path)){$accepted+= $transitions[$path][0]}
  if($path -eq 'docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv'){$accepted+='861d6324c86c2ed254c8c31cccedce2c33a24327dad730d0bfe473ecca1503a8'}
+ if($path -eq 'docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv'){$accepted+='e5d15c8b70c5f3c86b19f5d9bf0682a1e16824bc6f7b381eaeabb5cf0ff1390d'}
+ if($path -eq 'app/src/main/assets/novenas/152.json'){$accepted+='22920ff796f4c6b94c4b955432ce0bfd7596ef1163f736342b6356e3822eeebd'}
  if($transitions.ContainsKey($path) -and (Sha $current) -cin $accepted){
   [Console]::OutputEncoding=$u;$OutputEncoding=$u
   $old=@(git show "e608dbed6fe4f245a02a85bb22b338acda7da8e4:$path")

@@ -331,3 +331,9 @@ Lote 68: continúan los bloqueos de fuentes, derechos, variantes y decisión de 
 Lote 69: protección diaria de salud y fecundidad, encabezados accesibles escritos, regresión vertical/horizontal y evidencia reconstruible; inventario ritual permanece 609/611, 6621 jornadas. Sin nuevos textos de oración, permisos o restituciones; reservas y ratificaciones siguen pendientes.
 
 [Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).
+
+## Lote 70 — 2026-12-12
+
+Lote 70: corrección de fuente 152 EN y encabezados de 15 pares residuales; sin modificación de oraciones, meditaciones, intenciones ni ratificaciones. Verificador sucesor encadena 69. Seguimiento 161 parcial y recotejo Knock, sin restitución ni licencia nueva.
+
+[Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).

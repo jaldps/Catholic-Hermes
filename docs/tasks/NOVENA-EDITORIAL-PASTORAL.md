@@ -126,3 +126,9 @@ Lote 68: 024 D3/D7, 6 notas específicas anexadas conservando el contexto origin
 Lote 69: 54 notas previas, 81 loci de 152/242; no garantizan curación o embarazo ni imputan falta de fe, mantienen dignidad y atención legítima. Referencias oficiales contrastadas; corrección pendiente del destino EN de 152 al numeral 2288 (sección II). No equivale a aprobación competente.
 
 [Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).
+
+## Lote 70 — 2026-12-12
+
+Lote 70: los nueve días EN 152 enlazan a la sección II, que contiene 2288, sin alterar la nota previa o la oración. Fuente anterior preservada en expediente y procedencia. 182 conserva su nota previa y letanía escrita; el encabezado no ordena nueva recitación.
+
+[Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).

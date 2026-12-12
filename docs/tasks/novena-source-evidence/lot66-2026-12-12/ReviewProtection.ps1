@@ -98,7 +98,8 @@ foreach($k in ($w.Keys|Sort-Object)){
  if($Verify -and (ReadText $k) -cne $w[$k]){
   $lot68=@{$fixture='43fc8316c90872b42ce140f1305e2d64715b82d2422796d8af38617ea4fb52d1';$matrix='fa0d3205942e60d794260da5fb1133deef0d48f9e30941f0f46dc7a0bd36d294'}
   $lot69=@{$fixture='201be5677db98b5332d2ee0da9a76bfe10135accad534af163a7b2b5a1ada68b';$matrix='861d6324c86c2ed254c8c31cccedce2c33a24327dad730d0bfe473ecca1503a8';"$folder/provenance/p3.json"='89486b9a3286a407082538ac8f1f56909c2635b8cdc23ce03edb8f2508e9431b';"$folder/provenance/p4.json"='fa85b6ce8a8f92242e0e75c29753648b8fe0c0cf13ea5658bbba39b04ee206d0'}
-  if((!$lot68.ContainsKey($k) -and !$lot69.ContainsKey($k)) -or (Sha (ReadText $k)) -notin @($lot68[$k],$lot69[$k])){throw "verification mismatch $k"}
+  $lot70=@{$fixture='e90f44d32a953c8b879d1c016479684dc77653f710d94e7a06099474148b3e40';$matrix='e5d15c8b70c5f3c86b19f5d9bf0682a1e16824bc6f7b381eaeabb5cf0ff1390d';"$folder/provenance/p3.json"='c673fe14ff6bdd8a0dd7ee6eeeedbcd7aa31b962854bf41dfdbef02899222a9a'}
+  if((!$lot68.ContainsKey($k) -and !$lot69.ContainsKey($k) -and !$lot70.ContainsKey($k)) -or (Sha (ReadText $k)) -notin @($lot68[$k],$lot69[$k],$lot70[$k])){throw "verification mismatch $k"}
   $historical=@(git show "e608dbed6fe4f245a02a85bb22b338acda7da8e4:$k")
   if($LASTEXITCODE -ne 0 -or (($historical -join $nl)+$nl) -cne $w[$k]){throw "historic verification mismatch $k"}
  }

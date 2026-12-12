@@ -241,3 +241,9 @@ Lote 68: 003 ES nueve jornadas con registro escrito y narración literal; 162 p�
 Lote 69: 459 encabezados literales, 171 jornadas-idioma, 19 pares; guarda exacta y semántica Heading. assembleDebug y 41/41 métodos en 15 clases; repetición dirigida 3/3 (uno nuevo, 42 distintos), 16 XML y 25 capturas por intento. Esquipulas EN D1/PT D9 comprobados en landscape; lector PT 320dp/180% sobre dock. Sin hardware, TalkBack ni audio audible. 591/591 ordinarios, 18/20 especiales, 6621 jornadas, 550 reservadas, 157 fuera sin cambios.
 
 [Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).
+
+## Lote 70 — 2026-12-12
+
+Lote 70: 261 encabezados en 135 jornadas-idioma, 15 pares. assembleDebug, 29/29 métodos en ocho clases, ocho XML y ocho capturas, 16 marcadores tras fallo inicial de compilación conservado. Guarda integral, narración y botón de fuente comprobados. Inventario 609/611 (6621 jornadas), 550 reservadas, 157 fuera incluido 016 EN/PT; 45 con seguimiento específico, 87 lexical-only sin esas intervenciones. No hardware ni audio audible.
+
+[Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).

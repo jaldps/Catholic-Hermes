@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot69UiTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T14:34:03.417Z" hostname="JOSE" time="47.425">
+  <properties/>
+  <testcase name="landscapeHeadingsFollowDayAndLanguageWithoutChangingResponseRoles" classname="com.example.NovenaLot69UiTest" time="26.357"/>
+  <testcase name="dymphnaContextDoesNotChangePrayerOrCompleteDay" classname="com.example.NovenaLot69UiTest" time="10.818"/>
+  <testcase name="fertilityContextAndWrittenHeadingAtLargeText" classname="com.example.NovenaLot69UiTest" time="9.866"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

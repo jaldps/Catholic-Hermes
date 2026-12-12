@@ -316,3 +316,9 @@ Lote 68: 003 ES registra la Avemaría escrita sin duplicación; 33 contextos pas
 Se materializan 54 contextos previos 152/242 y 459 encabezados en 171 jornadas-idioma, con 42 métodos distintos dirigidos y cadena acumulada. 30 de los 157 pares fuera del inventario tienen evidencia específica posterior al cribado 67; 102 lexical_scan_only sin estas intervenciones, no revisión exhaustiva. Las seis fases siguen abiertas según sus criterios originales.
 
 [Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).
+
+## Lote 70 — 2026-12-12
+
+Lote 70: 261 encabezados literales en 135 jornadas-idioma y corrección de nueve destinos documentales 152 EN. 29 métodos dirigidos aprobados tras conservar y corregir una redeclaración de clase privada. 45 pares fuera con seguimiento específico; 87 lexical-only sin esas intervenciones posteriores. Sin nuevo cómputo ritual. Continúan abiertas las seis fases.
+
+[Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).

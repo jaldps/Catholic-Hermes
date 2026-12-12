@@ -19,6 +19,7 @@ foreach($k in $hashes.Keys){
  $accepted=@($hashes[$k])
  if($k -eq 'docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv'){$accepted+=@('a9ec76f053978912bba62a623d734c01d7f20d6e536c8794ba9e29871921e986','39c73fb561d90bd03320c8d3fa7e8452e0b13129ad95bff15d1e5144057b4e33','d0cfcede8934a0223bf1b00b40c3ab66278aee20903ac62e7e42809c6c740111','fa0d3205942e60d794260da5fb1133deef0d48f9e30941f0f46dc7a0bd36d294')}
  if($k -eq 'docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv'){$accepted+='861d6324c86c2ed254c8c31cccedce2c33a24327dad730d0bfe473ecca1503a8'}
+ if($k -eq 'docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv'){$accepted+='e5d15c8b70c5f3c86b19f5d9bf0682a1e16824bc6f7b381eaeabb5cf0ff1390d'}
  if((Hash $k) -notin $accepted){throw "hash $k"}
 }
 $a=ReadText $asset|ConvertFrom-Json
