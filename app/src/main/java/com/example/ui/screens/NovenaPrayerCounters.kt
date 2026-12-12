@@ -68,6 +68,13 @@ private val prayer = LocalizedText("Oración", "Prayer", "Oração")
  */
 internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: List<String>): List<NovenaCountBlock> {
     fun tr(es: String, en: String, pt: String) = LocalizedText(es, en, pt).get(language)
+    if (id == KNOTS_NOVENA_ID) {
+        if (!acceptsKnotsRosaryBody(id, language, paragraphs)) return emptyList()
+        fun decade(n: Int) = tr("Decena $n", "Decade $n", "Mistério $n do Terço")
+        // Both blocks are manual records. Neither implies the other or the daily prayer.
+        return listOf(NovenaCountBlock(4, (1..3).map(::decade)),
+            NovenaCountBlock(6, (4..5).map(::decade)))
+    }
     val pn = father.get(language)
     val am = hail.get(language)
     val gl = glory.get(language)
@@ -805,7 +812,8 @@ internal fun NovenaWrittenStepControl(block: NovenaCountBlock, ordinal: Int, ste
 }
 
 @Composable
-internal fun NovenaCountControl(block: NovenaCountBlock, count: Int, language: AppLanguage, ordinal: Int = 1, onChange: (Int) -> Unit) {
+internal fun NovenaCountControl(block: NovenaCountBlock, count: Int, language: AppLanguage, ordinal: Int = 1,
+    showStepOrdinal: Boolean = true, onChange: (Int) -> Unit) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val total = block.steps.size
@@ -821,10 +829,12 @@ internal fun NovenaCountControl(block: NovenaCountBlock, count: Int, language: A
         },
             color = design.palette.textPrimary, style = styles.headline)
         AppProgressBar(completed.toFloat() / total, Modifier.semantics { progressBarRangeInfo = ProgressBarRangeInfo(completed.toFloat(), 0f..total.toFloat()) })
-        val next = block.steps.getOrNull(completed)
+        val next = block.steps.getOrNull(completed)?.let {
+            if (showStepOrdinal) "$it · ${completed + 1}" else it
+        }
         AppSecondaryCapsule(
             label = if (next == null) tr("Completado", "Completed", "Concluído")
-                else tr("Registrar: $next · ${completed + 1}", "Count: $next · ${completed + 1}", "Registrar: $next · ${completed + 1}"),
+                else tr("Registrar: $next", "Count: $next", "Registrar: $next"),
             onClick = { onChange((completed + 1).coerceAtMost(total)) },
             enabled = next != null, fillWidth = true, tag = "${tag}_add",
             modifier = Modifier.semantics { stateDescription = tr("Grupo $ordinal", "Group $ordinal", "Grupo $ordinal") }

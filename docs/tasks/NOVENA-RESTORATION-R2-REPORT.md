@@ -311,3 +311,11 @@ Base 9b4de326. 003 EN, 015 EN, 139 ES y 273 ES/EN/PT: seis pares, 54 jornadas, t
 Entrega consolidada: lote 65 sincronizado en 1bf5010e9a0da1faefe93386143572770a9c2eb0; lote 66 completa protección 182/198 y regresión del lector. 033 folleto parroquial 2021; 210 serie de junio de 2020, variante anterior a CNP 2021; 096 oración inicial salesiana. No autoría, licencia ni restitución deducidas de esos testigos. Mantener 122, 127, 132, 215, 195, 189 y 161 conforme a sus bloqueos individuales. La revisión interna y los 71 métodos aprobados no son GO de integración ni publicación.
 
 [Expediente reproducible](novena-source-evidence/lot66-2026-12-12/README.md) · [Entrega y condiciones de revisión](novena-source-evidence/lot66-2026-12-12/review-handoff.md).
+
+## Lote 67 — Rosario segmentado, investigación y conciliación (12-XII-2026)
+
+Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales independientes de tres y dos decenas alrededor de la oración propia, navegación contextual, narración literal y restauración por identidad. No se altera oración, meditación, nota, intención ni activo. 90997 exit 0: assembleDebug y 7/7; 24142 exit 0: 98/98 adicionales. Total 105/105 métodos, 27 clases/XML originales, 25 capturas. Verificador acumulado 89070 exit 0; contextualización de 191 indicios 62301 exit 0. 590/590 ordinarios (5310 jornadas), 18/20 especiales (1302 acreditadas, 550 reservadas), 608/610 rituales (6612), 158 fuera del inventario incluidos 016 EN/PT solo navegación. Universo 768; 256 activos no excluidos, 264 fixture, 792 matriz, 18 omisiones +14 enlaces, permisos y certificación intactos.
+
+Nuevas localizaciones bibliográficas de 122 (Mapúa y Cebu Normal University), 033 (colección Notre Dame indexada), testigo de segunda oración de 195 EN (The Far East, 27-IX-2022) y variante francesa de 161. No se obtiene folio D8 ni edición/permiso suficiente; no hay nueva restitución. Mantener reservas de 096/122/127/132/210/215, 033, 195, 189, 161.
+
+[Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).

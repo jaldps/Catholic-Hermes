@@ -8,6 +8,9 @@ import com.example.data.models.LocalizedText
  * text, sharing and progress remain untouched. Unknown variants fail closed.
  */
 internal fun novenaNarrationText(id: String, language: AppLanguage, text: String): String {
+    // The local edition only supplies two Rosary rubrics, not the mysteries
+    // or their spoken formulas. The manual decade counters never expand audio.
+    if (id == KNOTS_NOVENA_ID) return text
     val paragraphs = text.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
     val blocks = novenaCountBlocks(id, language, paragraphs)
     if (id == divineChildRitualId) {

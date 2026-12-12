@@ -8,7 +8,10 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -2581,6 +2584,7 @@ private fun NovenaProvenanceSections(provenance: NovenaProvenance, language: App
 
 // ============================================================ novena day
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun NovenaDayView(
     novena: Novena,
@@ -2653,6 +2657,7 @@ internal fun NovenaDayView(
     val countBlocks = remember(novena.id, currentLanguage, prayerText) {
         novenaCountBlocks(novena.id, currentLanguage, paragraphs)
     }
+    val segmentedRosary = novena.id == KNOTS_NOVENA_ID && countBlocks.map { it.paragraph } == listOf(4, 6)
     val blockIndices = remember(countBlocks) { countBlocks.withIndex().filter { it.value.writtenParagraphs.isEmpty() }.associate { it.value.paragraph to it.index } }
     val writtenIndices = remember(countBlocks) {
         countBlocks.flatMapIndexed { index, block -> block.writtenParagraphs.mapIndexed { step, paragraph -> paragraph to (index to step) } }.toMap()
@@ -2668,7 +2673,8 @@ internal fun NovenaDayView(
     }
     val paragraphCounter: @Composable (Int) -> Unit = { i ->
         blockIndices[i]?.let { index ->
-            NovenaCountControl(countBlocks[index], repetitionCounts.getOrElse(index) { 0 }, currentLanguage, ordinal = index + 1) { count ->
+            NovenaCountControl(countBlocks[index], repetitionCounts.getOrElse(index) { 0 }, currentLanguage,
+                ordinal = index + 1, showStepOrdinal = !segmentedRosary) { count ->
                 repetitionCounts = repetitionCounts.copyOf(countBlocks.size).apply { this[index] = count }
             }
         }
@@ -2706,6 +2712,45 @@ internal fun NovenaDayView(
     val dockInset = appDockInset()
     val measure = appReadingMeasure(currentLanguage)
     val sheetWidth = measure + design.spacing.cardPadding * 2
+    // The three destinations are within this one reading sheet. These actions
+    // move the viewport only: they do not record a decade, a prayer, or a day.
+    val segmentAnchors = remember(counterIdentity) { if (segmentedRosary) List(3) { BringIntoViewRequester() } else emptyList() }
+    val segmentScope = rememberCoroutineScope()
+    val segmentHeading: @Composable (Int) -> Unit = { index ->
+        if (segmentedRosary && index in 4..6) {
+            val label = when (index) {
+                4 -> currentLanguage.pick("Rosario · decenas 1–3", "Rosary · decades 1–3", "Terço · mistérios 1–3")
+                5 -> currentLanguage.pick("Oración propia del día", "Prayer for this day", "Oração própria do dia")
+                else -> currentLanguage.pick("Rosario · decenas 4–5", "Rosary · decades 4–5", "Terço · mistérios 4–5")
+            }
+            Text(label, style = styles.headline, color = p.textPrimary,
+                modifier = Modifier.bringIntoViewRequester(segmentAnchors[index - 4])
+                    .testTag("novena_segment_heading_$index").semantics { heading() })
+            if (index != 5) Text(currentLanguage.pick(
+                "Registro voluntario de las decenas ya rezadas.",
+                "Optional record of decades already prayed.",
+                "Registro facultativo dos mistérios já rezados."
+            ), style = styles.callout, color = p.textSecondary)
+        }
+    }
+    val segmentNavigation: @Composable (Int) -> Unit = { index ->
+        if (segmentedRosary && index in 4..6) {
+            val go: (Int) -> Unit = { target ->
+                segmentScope.launch { segmentAnchors[target - 4].bringIntoView() }
+            }
+            if (index == 5) AppSecondaryCapsule(
+                label = currentLanguage.pick("Volver a las primeras tres decenas", "Return to the first three decades", "Voltar aos três primeiros mistérios"),
+                onClick = { go(4) }, fillWidth = true, tag = "novena_segment_5_to_4")
+            AppSecondaryCapsule(
+                label = when (index) {
+                    4 -> currentLanguage.pick("Ir a la oración propia", "Go to the daily prayer", "Ir à oração própria")
+                    5 -> currentLanguage.pick("Ir a las últimas dos decenas", "Go to the last two decades", "Ir aos dois últimos mistérios")
+                    else -> currentLanguage.pick("Volver a la oración propia", "Return to the daily prayer", "Voltar à oração própria")
+                },
+                onClick = { go(if (index == 5) 6 else 5) }, fillWidth = true,
+                tag = "novena_segment_${index}_to_${if (index == 5) 6 else 5}")
+        }
+    }
 
     fun LazyListScope.dayEditorialNoteItem() {
         if (editorialNote.isNotEmpty()) item(key = "day_editorial_note") {
@@ -2880,13 +2925,26 @@ internal fun NovenaDayView(
                 SelectionContainer {
                     Column(verticalArrangement = Arrangement.spacedBy(design.spacing.cardGap)) {
                         paragraphs.forEachIndexed { i, text ->
+                            segmentHeading(i)
                             PrayerReadingText(text, highlighted = false, measured = true, readingMeasure = measure)
                             paragraphCounter(i)
                             rosaryAction(i)
+                            segmentNavigation(i)
                         }
                     }
                 }
             }
+            }
+        } else if (segmentedRosary) item(key = "reading_sheet") {
+            // Keep all three contextual destinations composed in landscape too.
+            Column(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                paragraphs.forEachIndexed { i, para ->
+                    segmentHeading(i)
+                    PrayerReadingText(para, highlighted = false)
+                    paragraphCounter(i)
+                    segmentNavigation(i)
+                }
             }
         } else itemsIndexed(paragraphs, key = { i, _ -> "para_$i" }) { i, para ->
             Column(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -2958,7 +3016,7 @@ internal fun NovenaDayView(
                 AppRemoteImage(
                     imageUrl = novena.imageUrl,
                     fallbackAssetPath = rememberFirstAsset(novenaFallbackArt(novena), ArtLily),
-                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(design.shapes.card),
+                    modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(design.shapes.card).testTag("novena_day_art"),
                     alignment = BiasAlignment(0f, -0.4f)
                 )
             }

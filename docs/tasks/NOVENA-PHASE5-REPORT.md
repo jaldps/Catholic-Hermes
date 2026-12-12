@@ -221,3 +221,11 @@ Base 9b4de326. 003 EN, 015 EN, 139 ES y 273 ES/EN/PT: seis pares, 54 jornadas, t
 Defecto del dock reproducido en 320dp a 130% y 180%, corregido en NovenaDayView reservando altura real a la barra, no cambiando AppReadingBar compartida. 41349 6/9 y 25112 71/71, 17 clases, 22 XML originales y capturas; verificador 4413 exit 0. 587/587 ordinarios, 18/20 especiales, 6585 jornadas acreditadas y 550 reservadas, 016 EN/PT solo navegación. Pruebas Robolectric y callbacks no equivalen a hardware ni audio audible.
 
 [Expediente reproducible](novena-source-evidence/lot66-2026-12-12/README.md) · [Entrega y condiciones de revisión](novena-source-evidence/lot66-2026-12-12/review-handoff.md).
+
+## Lote 67 — Rosario segmentado, investigación y conciliación (12-XII-2026)
+
+Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales independientes de tres y dos decenas alrededor de la oración propia, navegación contextual, narración literal y restauración por identidad. No se altera oración, meditación, nota, intención ni activo. 90997 exit 0: assembleDebug y 7/7; 24142 exit 0: 98/98 adicionales. Total 105/105 métodos, 27 clases/XML originales, 25 capturas. Verificador acumulado 89070 exit 0; contextualización de 191 indicios 62301 exit 0. 590/590 ordinarios (5310 jornadas), 18/20 especiales (1302 acreditadas, 550 reservadas), 608/610 rituales (6612), 158 fuera del inventario incluidos 016 EN/PT solo navegación. Universo 768; 256 activos no excluidos, 264 fixture, 792 matriz, 18 omisiones +14 enlaces, permisos y certificación intactos.
+
+Arte 016 PT: archivo controlado inexistente, alternativa empaquetada decodificable; captura inicial 1 color y posterior 160 colores cuantizados. No hay prueba de defecto persistente ni cambio del componente compartido. No se afirma disponibilidad remota, validación física o audio audible. 146 pares contrastados, 191 indicios; 123 pares solo cribados, 12 reservas/suspensión, 2 especiales reservados. Regresiones G2, familias históricas, lector, destinos, Rosario, progreso, respaldo e intenciones aprobadas.
+
+[Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).

@@ -97,3 +97,11 @@ Base fcd5005b. Divino Niño Jesús del 20 de Julio: 36 oraciones comunitarias/fi
 182/198: 54 notas ES/EN/PT cotejadas con los pasajes y fuentes doctrinales, sin cambios de oración, meditación, intención ni otras variantes. 212 ES/EN conserva candidato de 20 erratas previamente condicionado a ratificación; no se adopta sin esa decisión. No se extrapola el orden EN a ES.
 
 [Expediente reproducible](novena-source-evidence/lot66-2026-12-12/README.md) · [Entrega y condiciones de revisión](novena-source-evidence/lot66-2026-12-12/review-handoff.md).
+
+## Lote 67 — Rosario segmentado, investigación y conciliación (12-XII-2026)
+
+Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales independientes de tres y dos decenas alrededor de la oración propia, navegación contextual, narración literal y restauración por identidad. No se altera oración, meditación, nota, intención ni activo. 90997 exit 0: assembleDebug y 7/7; 24142 exit 0: 98/98 adicionales. Total 105/105 métodos, 27 clases/XML originales, 25 capturas. Verificador acumulado 89070 exit 0; contextualización de 191 indicios 62301 exit 0. 590/590 ordinarios (5310 jornadas), 18/20 especiales (1302 acreditadas, 550 reservadas), 608/610 rituales (6612), 158 fuera del inventario incluidos 016 EN/PT solo navegación. Universo 768; 256 activos no excluidos, 264 fixture, 792 matriz, 18 omisiones +14 enlaces, permisos y certificación intactos.
+
+024 variantes ES/EN/PT examinadas individualmente, PT mistérios do Terço no se interpreta como otro Rosario. No se traducen ni reescriben las fórmulas; 212 candidato condicionado no aplicado. Sin cierre lingüístico.
+
+[Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).

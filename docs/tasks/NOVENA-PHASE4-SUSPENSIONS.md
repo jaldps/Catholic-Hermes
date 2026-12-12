@@ -47,3 +47,11 @@ Supera la propuesta previa de suspensión de 143: NOVENA-143-REACTIVACION.md, or
 Sin cambio de las decisiones rectoras sobre 143 y 232. 232 permanece suspendido con 144 jornadas, ID e historial preservados; no se activa la alternativa histórica de 143 por analogía. La protección pastoral nueva de 182/198 es separada y no altera estas decisiones.
 
 [Expediente reproducible](novena-source-evidence/lot66-2026-12-12/README.md) · [Entrega y condiciones de revisión](novena-source-evidence/lot66-2026-12-12/review-handoff.md).
+
+## Lote 67 — Rosario segmentado, investigación y conciliación (12-XII-2026)
+
+Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales independientes de tres y dos decenas alrededor de la oración propia, navegación contextual, narración literal y restauración por identidad. No se altera oración, meditación, nota, intención ni activo. 90997 exit 0: assembleDebug y 7/7; 24142 exit 0: 98/98 adicionales. Total 105/105 métodos, 27 clases/XML originales, 25 capturas. Verificador acumulado 89070 exit 0; contextualización de 191 indicios 62301 exit 0. 590/590 ordinarios (5310 jornadas), 18/20 especiales (1302 acreditadas, 550 reservadas), 608/610 rituales (6612), 158 fuera del inventario incluidos 016 EN/PT solo navegación. Universo 768; 256 activos no excluidos, 264 fixture, 792 matriz, 18 omisiones +14 enlaces, permisos y certificación intactos.
+
+143 activo conforme a decisión vigente y 232 suspendido con 144 jornadas e historial intactos. No se reabren alternativas por analogía; no se declara revisión competente ni certificación.
+
+[Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).

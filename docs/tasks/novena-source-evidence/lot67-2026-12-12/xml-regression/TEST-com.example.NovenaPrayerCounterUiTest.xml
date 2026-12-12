@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaPrayerCounterUiTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T12:54:32.802Z" hostname="JOSE" time="41.425">
+  <properties/>
+  <testcase name="chiquinquiraDayNineAttributionRemainsReadableAndCounterRestores" classname="com.example.NovenaPrayerCounterUiTest" time="20.237"/>
+  <testcase name="guadalupePackedCounterRestoresAndContextPrecedesAudio" classname="com.example.NovenaPrayerCounterUiTest" time="11.514"/>
+  <testcase name="lourdesCounterIsManualBoundedAndDoesNotCompleteTheDayOrShortenAudio" classname="com.example.NovenaPrayerCounterUiTest" time="9.367"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

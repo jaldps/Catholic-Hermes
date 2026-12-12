@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot67ArtTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T12:48:43.569Z" hostname="JOSE" time="67.765">
+  <properties/>
+  <testcase name="bundledMaryArtAppearsInPortugueseRosaryReaderWhenTheRequestedImageFails" classname="com.example.NovenaLot67ArtTest" time="66.774"/>
+  <system-out><![CDATA[LOT67_ART initial_colors=1 settled_colors=160
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

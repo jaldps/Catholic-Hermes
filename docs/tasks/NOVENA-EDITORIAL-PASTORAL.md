@@ -106,3 +106,11 @@ Auditoría estática de 153 jornadas, 459 valores prayer y 459 meditation idént
 Protección de 182 y 198: 54 notas previas trilingües con pasajes y fuentes exactas; dignidad de víctimas, responsabilidad del agresor, obediencia limitada por justicia, cuidado de vida y salud, ayuda y perdón sin impunidad. Nota general 182 preservada. No se modifica recensión ni se implica aprobación eclesiástica. Diálogo previo y regresiones aprobados; revisión competente independiente pendiente.
 
 [Expediente reproducible](novena-source-evidence/lot66-2026-12-12/README.md) · [Entrega y condiciones de revisión](novena-source-evidence/lot66-2026-12-12/review-handoff.md).
+
+## Lote 67 — Rosario segmentado, investigación y conciliación (12-XII-2026)
+
+Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales independientes de tres y dos decenas alrededor de la oración propia, navegación contextual, narración literal y restauración por identidad. No se altera oración, meditación, nota, intención ni activo. 90997 exit 0: assembleDebug y 7/7; 24142 exit 0: 98/98 adicionales. Total 105/105 métodos, 27 clases/XML originales, 25 capturas. Verificador acumulado 89070 exit 0; contextualización de 191 indicios 62301 exit 0. 590/590 ordinarios (5310 jornadas), 18/20 especiales (1302 acreditadas, 550 reservadas), 608/610 rituales (6612), 158 fuera del inventario incluidos 016 EN/PT solo navegación. Universo 768; 256 activos no excluidos, 264 fixture, 792 matriz, 18 omisiones +14 enlaces, permisos y certificación intactos.
+
+024 conserva las notas previas originales y no promete resultados. El expediente siguiente examinará D3 perdón y D7 renuncia, y la protección previa de 255; 121 requiere juicio contextual, no extrapolación automática. Este lote no suma notas nuevas.
+
+[Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).

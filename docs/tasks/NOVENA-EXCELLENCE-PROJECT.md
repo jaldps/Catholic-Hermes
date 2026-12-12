@@ -296,3 +296,11 @@ Base 9b4de326. 003 EN, 015 EN, 139 ES y 273 ES/EN/PT: seis pares, 54 jornadas, t
 Lote 66: 54 notas pastorales previas de 182/198, cuerpos intactos; corrección reproducida del solapamiento lector/dock. 41349: 6/9, tres fallos conservados; 25112: assembleDebug y 71/71 métodos, 17 clases; 4413: verificador acumulado exit 0, 22 XML originales, seis marcadores. 32 reservas documentales individualizadas, 163 pares residuales y 2871 huellas. Sin nueva cobertura ritual: 605/607, 6585 jornadas, 550 reservadas. Nuevos testigos de 033, 210 y 096 sin restitución. Seis fases abiertas. Véase entrega consolidada.
 
 [Expediente reproducible](novena-source-evidence/lot66-2026-12-12/README.md) · [Entrega y condiciones de revisión](novena-source-evidence/lot66-2026-12-12/review-handoff.md).
+
+## Lote 67 — Rosario segmentado, investigación y conciliación (12-XII-2026)
+
+Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales independientes de tres y dos decenas alrededor de la oración propia, navegación contextual, narración literal y restauración por identidad. No se altera oración, meditación, nota, intención ni activo. 90997 exit 0: assembleDebug y 7/7; 24142 exit 0: 98/98 adicionales. Total 105/105 métodos, 27 clases/XML originales, 25 capturas. Verificador acumulado 89070 exit 0; contextualización de 191 indicios 62301 exit 0. 590/590 ordinarios (5310 jornadas), 18/20 especiales (1302 acreditadas, 550 reservadas), 608/610 rituales (6612), 158 fuera del inventario incluidos 016 EN/PT solo navegación. Universo 768; 256 activos no excluidos, 264 fixture, 792 matriz, 18 omisiones +14 enlaces, permisos y certificación intactos.
+
+Las seis fases permanecen abiertas según sus criterios originales. El cribado de 146 pares y 1515 cuerpos, con 191 indicios examinados contextualmente, no acredita agotamiento manual ni integral. Próximo candidato 003 ES, respuestas delimitadas y contextualización previa 024/255. No se sustituyen decisiones ni crítica independiente.
+
+[Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).

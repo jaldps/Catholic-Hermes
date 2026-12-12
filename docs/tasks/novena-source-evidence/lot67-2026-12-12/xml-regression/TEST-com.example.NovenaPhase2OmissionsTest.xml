@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaPhase2OmissionsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-12T12:54:30.928Z" hostname="JOSE" time="0.893">
+  <properties/>
+  <testcase name="magdaleneLitanyHasItsVersicleBeforeItsResponse" classname="com.example.NovenaPhase2OmissionsTest" time="0.687"/>
+  <testcase name="cabriniClosingInvocationCompletesTheDependentClause" classname="com.example.NovenaPhase2OmissionsTest" time="0.071"/>
+  <testcase name="jamesRetainsTwoFamiliesAndRestoresEachMissingPetition" classname="com.example.NovenaPhase2OmissionsTest" time="0.028"/>
+  <testcase name="louisOpeningAndLitanyResponsesAreReadableInAllLanguages" classname="com.example.NovenaPhase2OmissionsTest" time="0.02"/>
+  <testcase name="historicalBorromeoIntercessionReturnsInAllThreeLanguages" classname="com.example.NovenaPhase2OmissionsTest" time="0.021"/>
+  <testcase name="elizabethAndJulianaIntercessionsPrecedeTheExistingIntention" classname="com.example.NovenaPhase2OmissionsTest" time="0.022"/>
+  <testcase name="claretIntercessionAndIntentionAreRestoredInAllNineEnglishDays" classname="com.example.NovenaPhase2OmissionsTest" time="0.02"/>
+  <testcase name="albertMarianPetitionIsRestoredInAllNineEnglishDays" classname="com.example.NovenaPhase2OmissionsTest" time="0.019"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

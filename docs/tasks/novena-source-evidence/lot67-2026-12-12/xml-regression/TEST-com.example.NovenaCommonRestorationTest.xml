@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaCommonRestorationTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T12:52:19.593Z" hostname="JOSE" time="0.745">
+  <properties/>
+  <testcase name="bothFormsExpandExactlyOneCycleAndRejectChangedOrDuplicatedLabels" classname="com.example.NovenaCommonRestorationTest" time="0.692"/>
+  <testcase name="restoredFormsPreserveTheReviewedBodiesAndDays" classname="com.example.NovenaCommonRestorationTest" time="0.048"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
