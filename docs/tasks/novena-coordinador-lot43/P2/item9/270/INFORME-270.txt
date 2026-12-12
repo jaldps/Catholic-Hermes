@@ -1,0 +1,21 @@
+NOVENA 270 - Nuestra Señora de Suyapa (novena-a-nuestra-senora-de-suyapa)  [LOT43 ítem 9]
+Nada se modificó en el repositorio. Todo son PROPUESTAS.
+
+1. FUENTES
+ - PDF "Novena Suyapa 2026" (Suyapa Medios, 279 aniversario, 22 pp., presentación de Mons. José Vicente Nácher Tatay). Sin aviso de derechos visible (consulta 2026); permisos declarados por el propietario, documentación individual NO inspeccionada: no inferir permiso individual de una copia sin marca.
+ - Composite adoptado por Jose (ratificado 11-12-2026): días 2026 + preparatoria extensa 2025 ("Tan pequeña que cabes...") + oraciones marianas los 9 días. Preservado; verificado por diff que R2 270 = candidato + esas adiciones.
+ - Textos oficiales del Vaticano (Mater Populi fidelis, DDF, 4-XI-2025) descargados ejecutando curl el 12-12-2026: _en.html, _sp.html, _po.html (200 OK; sin aviso © visible en el texto extraído). Guardados en w9/mpf/.
+
+2. TABLA
+| # | Día / idioma | Clase | Texto actual | Propuesto | Evidencia |
+| 1 | 5 / ES,EN,PT | E (fragmento) | termina "Precisamente porque Cristo tiene un poder infinitamente supremo." | "..., Él puede promover a sus hermanos para hacerles capaces de una verdadera cooperación en la realización de sus designios." EN oficial: "he can elevate his brothers and sisters to make them capable of a genuine cooperation in the accomplishment of his plans." PT oficial: "Ele pode promover os seus irmãos e torná-los capazes de uma verdadeira cooperação na realização dos seus desígnios." | MPF ¶28; el folleto también termina ahí; enmienda que se aparta del folleto: decisión de Jose |
+| 2 | 7 / ES,EN,PT | E (cita sin cerrar) | "«se pone “en medio”, o sea hace de mediadora no como una persona extraña, sino en su papel de madre." | "..., sino en su papel de madre, consciente de que como tal puede —más bien “tiene el derecho de”— hacer presente al Hijo las necesidades de los hombres»." EN: "She knows that, as such, she can point out to her Son the needs of mankind.”" | MPF ¶38 |
+| 3 | 2 (¶13), 3 (¶22), 4 (¶22), 5 (¶28), 6 (¶33), 7 (¶38), 8 (¶55), 9 (¶67) / EN,PT | V/mejora | traducción propia del español | sustituir por el texto oficial EN/PT del Vaticano (alineado en w9/mpf/aligned.json); el ES de R2 ya coincide con el oficial en cada párrafo | verificado por difflib |
+| 4 | 4 / EN | V | R2 EN no nombra "Co-redemptrix" | el EN oficial del ¶22 lo nombra explícitamente: usar oficial si se sustituye | MPF en |
+| 5 | 8 / EN | V | "The fact is that only God, the Triune God, justifies. Only God raises us..." (oficial) | idem | |
+| 6 | Atribución, 2-9 / ES,EN,PT | R | "SS. León XIV / His Holiness Leo XIV / Sua Santidade Leão XIV" | "Dicasterio para la Doctrina de la Fe, Nota doctrinal Mater Populi fidelis (4-XI-2025), aprobada por el Papa León XIV" | procedencia ya cita DDF |
+| 7 | Citas bíblicas / EN,PT | V | traducidas del folleto ES (Yavé/Yahweh/Javé) | declararlo (ya consta "traducciones propias, no oficiales"); no hay biblia EN/PT oficial usada | procedencia |
+| 8 | 1, 4 / EN,PT | ok | "catracha y trigueña" -> "Honduran and brown-skinned" / "hondurenha e morena" | fieles | leído |
+| 9 | ES | V | erratas del folleto ya corregidas (informe previo INFORME.txt) y "Tan pequeña que cabes…" (2025) vs PDF "Tan pequeña, tu imagen, que cabes…" | preservar (decisión de Jose) | diff |
+3. Verificado ejecutando: curl a vatican.va, difflib de párrafos, diff R2/candidato. Solo citado: ausencia de © en PDF (visual), permiso individual.
+4. Revisión competente: el pasaje "Co-redemptrix" no debe suavizarse; si se usa el texto oficial queda como está en el documento.

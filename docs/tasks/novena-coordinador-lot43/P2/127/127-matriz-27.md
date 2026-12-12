@@ -1,0 +1,35 @@
+# 127 · Frassati — matriz diaria (9 días × 3 idiomas = 27 registros)
+
+Base: R2 5eae56ef, `127.json` sha256 `3a40ce56…5f1c`. PT se coteja con el testigo brasileño (https://www.piergiorgio.com.br/?p=167, descargado 12-12-2026, diff ejecutado); ES y EN se cotejan con el PT R2 por pasaje (bienaventuranza, cita, oración, petición), lectura humana más comprobación mecánica de numerales y estructura de párrafos. Referencias Mt 5,3–12: correctas y en orden en los tres idiomas y en el campo `scripture`.
+
+Estados: OK / OK-regularizado / OK-con-observación / CORREGIR. Correcciones C1–C8: ver INFORME-127.txt y 127-correcciones.json.
+
+| Registro | Ref. | Tema | Contra | Estado | Sev. | Diferencias | Corr. | Disposición |
+|---|---|---|---|---|---|---|---|---|
+| 127-D1-PT | Mt 5,3 | Pobreza de espírito | testigo brasileño p=167 (consulta 12-12-2026) | OK-regularizado | baja | «Beato»→«São» (x2); «Bem aventurado os»→«Bem-aventurados os»; +«(Mt 5,3)» editorial; «me Ele me»→«Ele me»; +«:» tras «segura». | — | Mantener. Todas las diferencias están declaradas en la nota D1/R2. |
+| 127-D1-ES | Mt 5,3 | Pobreza de espíritu | PT R2 (5eae56ef) | OK | baja | Sin omisiones ni añadidos; 4 párrafos paralelos. Mt 5,3 correcto. | — | Mantener. |
+| 127-D1-EN | Mt 5,3 | Poverty of spirit | PT R2 (5eae56ef) | OK-con-observación | baja | Fiel. «is made up of them» literal del PT «é deles que é feito» (giro brasileño, declarado en nota). | — | Mantener (declarado). |
+| 127-D2-PT | Mt 5,4 | Consolo dos aflitos | testigo brasileño p=167 (consulta 12-12-2026) | OK-regularizado | baja | «Beato»→«São» (x2); +«[vida]» entre corchetes (testigo omite sustantivo); «necessário»→«necessária»; «renuncia»→«renúncia»; «culminada»→«cumulada» (enmienda conjetural, declarada); +«(Mt 5,4)». Crux: «emergir na dor» (testigo literal, conservado). | C1 (crux) | Mantener PT; marcar el crux «emergir/imergir» para revisión competente. |
+| 127-D2-ES | Mt 5,4 | Consuelo de los afligidos | PT R2 (5eae56ef) | CORREGIR | media | «Ayúdame a salir del dolor presente» vs PT «emergir na dor presente»: cambia la preposición y el sentido. Resto fiel (incl. [vida] y «cumulada»→«llenarse»). | C1 | Aplicar C1 o dejar con nota de crux; revisión competente. |
+| 127-D2-EN | Mt 5,4 | Comfort for those who mourn | PT R2 (5eae56ef) | CORREGIR | media | «emerge from my present sorrow» vs PT «emergir na dor»: preposición invertida. «Comforter» y resto fiel. | C1 | Aplicar C1 o dejar con nota de crux; revisión competente. |
+| 127-D3-PT | Mt 5,5 | Mansidão | testigo brasileño p=167 (consulta 12-12-2026) | OK-regularizado | baja | «Beato»→«São» (x2); «semina»→«semeia»; ortografía de «Bem-aventurados»; +«(Mt 5,5)». | — | Mantener. |
+| 127-D3-ES | Mt 5,5 | Mansedumbre | PT R2 (5eae56ef) | OK | baja | Fiel. Se pierden mayúsculas de «Verdadeira Paz» y «Seu Reino» (tipográfico, sin efecto de sentido). | — | Mantener. |
+| 127-D3-EN | Mt 5,5 | Meekness | PT R2 (5eae56ef) | OK-con-observación | baja | Fiel; «true qualities» por «legítimas características». | C7 (opcional) | Mantener o aplicar C7. |
+| 127-D4-PT | Mt 5,6 | Fome e sede de justiça | testigo brasileño p=167 (consulta 12-12-2026) | OK-regularizado | baja | «Beato»→«São» (x2); «Bem-aventurados»; +«(Mt 5,6)». Texto y «(fazer o pedido)» idénticos. | — | Mantener. |
+| 127-D4-ES | Mt 5,6 | Hambre y sed de justicia | PT R2 (5eae56ef) | OK | baja | Fiel; «abandono» literal; «(haz tu petición)» correcto. | — | Mantener. |
+| 127-D4-EN | Mt 5,6 | Hunger and thirst for righteousness | PT R2 (5eae56ef) | OK-con-observación | baja | Fiel; «path of surrender» por «estrada do abandono» (matiz; abandono=entrega confiada). | — | Mantener. |
+| 127-D5-PT | Mt 5,7 | Misericórdia | testigo brasileño p=167 (consulta 12-12-2026) | OK-con-observación | baja | «Beato»→«São» (x2); «apostolo»→«apóstolo»; «seriamos cristão e tão pouco»→«seríamos cristãos e tampouco»; «afim»→«a fim»; +«(Mt 5,7)». Cita anidada con «» dentro de «». | C5 | Cambiar comillas internas a “ ” (ver C5). |
+| 127-D5-ES | Mt 5,7 | Misericordia | PT R2 (5eae56ef) | OK-con-observación | baja | Fiel. Cita anidada «…«…»…» ambigua. | C5 | Aplicar C5. |
+| 127-D5-EN | Mt 5,7 | Mercy | PT R2 (5eae56ef) | OK-con-observación | baja | Fiel. Cita anidada con comillas rectas simples dentro de «»; «those I hold dear» por «que eu quero bem» aceptable. | C5 | Aplicar C5. |
+| 127-D6-PT | Mt 5,8 | Pureza de coração | testigo brasileño p=167 (consulta 12-12-2026) | OK-regularizado | baja | «Beato»→«São» (x2); «Bem-aventurados»; +«(Mt 5,8)». Resto idéntico. | — | Mantener. |
+| 127-D6-ES | Mt 5,8 | Pureza de corazón | PT R2 (5eae56ef) | OK-con-observación | baja | Fiel. «limpios de corazón» donde PT dice «puros» (lectura bíblica estándar ES; tema y oración dicen «pureza»). | C8 (opcional) | Mantener; C8 solo si se quiere paralelismo estricto con el PT. |
+| 127-D6-EN | Mt 5,8 | Purity of heart | PT R2 (5eae56ef) | OK | baja | Fiel; «pure of heart» coincide con PT. | — | Mantener. |
+| 127-D7-PT | Mt 5,9 | Promoção da paz | testigo brasileño p=167 (consulta 12-12-2026) | OK-regularizado | baja | «Beato»→«São» (x2); «bem estar»→«bem-estar»; «afim»→«a fim»; +«(Mt 5,9)». | — | Mantener. |
+| 127-D7-ES | Mt 5,9 | Trabajar por la paz | PT R2 (5eae56ef) | OK | baja | Fiel; «Te expreso» por «Eu te faço» aceptable; «encontraste» unifica tú/você. | — | Mantener. |
+| 127-D7-EN | Mt 5,9 | Peacemaking | PT R2 (5eae56ef) | OK-con-observación | baja | Fiel; «you found peace in the well-being you found in work» repetitivo. | C6 | Aplicar C6. |
+| 127-D8-PT | Mt 5,10 | Perseguidos por causa da justiça | testigo brasileño p=167 (consulta 12-12-2026) | OK-regularizado | baja | «Bem aventurado»/«Beato»→«São»; «pra»→«para»; «continua»→«contínua»; «perseveram»→«perseverar»; +«(Mt 5,10)». | — | Mantener. |
+| 127-D8-ES | Mt 5,10 | Perseguidos por la justicia | PT R2 (5eae56ef) | OK | baja | Fiel; «Reino de Dios» conservado como testigo. Cita: «fingir que se vive» sigue al testigo; el original italiano no comprobado aquí. | — | Mantener; contrastar cita con la carta (no ejecutado). |
+| 127-D8-EN | Mt 5,10 | Persecuted for righteousness | PT R2 (5eae56ef) | OK-con-observación | baja | Fiel. Nota EN: «foregoing» debe ser «forgoing». | C4 | Aplicar C4. |
+| 127-D9-PT | Mt 5,11-12 | Perseguidos por Cristo | testigo brasileño p=167 (consulta 12-12-2026) | OK-con-observación | media | «Beato»→«São» (x2); «causo»→«causa»; +«(Mt 5,11-12)»; la cita de Pier Giorgio, de UN párrafo en el testigo, se parte en dos (R2); la nota afirma «dos párrafos del testigo» y «comillas que faltan» (no coincide con la página consultada). | C2 | Mantener texto; corregir la nota (C2). |
+| 127-D9-ES | Mt 5,11-12 | Perseguidos por Cristo | PT R2 (5eae56ef) | OK-con-observación | media | Texto fiel; registro «vosotros» en la bienaventuranza (el PT usa «vós») frente a «tú» en las oraciones. Nota editorial inexacta (ver PT). | C2 | Corregir nota (C2); el «vosotros» se mantiene por fidelidad al PT. |
+| 127-D9-EN | Mt 5,11-12 | Persecuted for Christ | PT R2 (5eae56ef) | OK-con-observación | media | Texto fiel. Nota EN inexacta (ver PT). | C2 | Corregir nota (C2). |

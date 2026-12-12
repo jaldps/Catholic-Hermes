@@ -1,0 +1,12 @@
+LOT43 item 12 - ejecucion 2026-12-12
+Comando: python3 -I /tmp/claude-0/-home-user-catholic-hermes/0a2ceb61-34d3-5c52-ab6a-712dd2b52688/scratchpad/lot43b/out/matrix/build_matrix.py > run-stdout.json
+Entradas leidas (solo lectura): r2/docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv, r2/app/src/main/assets/novenas/*.json y provenance/*.json,
+ w/r2b/docs/tasks (git archive origin/ext/novena-restoration-r2 = 5eae56ef), w/git/docs/tasks (git show origin/CatholicGPT), lot43/prev, lot43/out.
+Ningun archivo activo modificado; ninguna descarga web; sin contacto con terceros.
+e5d15c8b70c5f3c86b19f5d9bf0682a1e16824bc6f7b381eaeabb5cf0ff1390d  NOVENA-PHASE2-SOURCE-MATRIX.csv
+48e44190bbf10efa1c20198edd637a053f02488571d8bd70d61a5a527a67f8aa  build_matrix.py
+29b617c814b214979e6d1810017c56cb1902c5b1177aebbac19c8d58d6ec015d  matriz-evidencia-792.csv
+5860b867d6fc9ce278e0a08ac415478a524eb171438e39411a60ca1fdd4c1361  discrepancias.csv
+e4d9815736bc8766975da36c16b71bd90824b01f2679d08a210ec2e804a7c02c  totales.json
+e0e87ee176f8824634ed6d836a7557d5497c238b28bf6d81f9e8a5867511b403  run-stdout.json
+5a3be7dec581a05bf381e37ece3b48e4e082f1cad68936712cb35180dc1a23f8  INFORME-MATRIZ-LOT43-12.md

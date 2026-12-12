@@ -1,0 +1,317 @@
+LOT43 ITEM 11(a) - 232 "Novena de liberacion de maldiciones ancestrales" (SUSPENDIDA)
+Propuesta de resolucion documentada. NO activa nada, NO altera historia, IDs ni progreso.
+Fecha de lectura de las fuentes: 2026-12-12. Base R2 = 5eae56ef (copia en r2/).
+Alcance: evidencia, disposicion propuesta y casos de juicio competente. No es aprobacion
+ni censura eclesial. No se contacto a autoridades ni titulares.
+
+Convencion: LEIDO = descargue y lei el texto (extractos y SHA-256 en evidence/ y
+MANIFEST-SHA256.txt). CITADO = lo afirma otra fuente que si lei; no lo abri.
+
+======================================================================
+1. QUE CONTIENE 232 (hechos comprobados)
+======================================================================
+
+1.1 Estado en R2 (5eae56ef)
+- r2/app/src/main/assets/novenas/232.json: 144 jornadas, TODAS con theme, meditation, prayer
+  e intentionGuidance vacios en es/en/pt ("scripture" vacio). El cuerpo esta vaciado, no
+  borrado (dayNumbers 1..144 se conservan en index.json).
+- index.json: id "novena-de-liberacion-de-maldiciones-ancestrales"; patron "Oracion por las
+  familias · revision pastoral pendiente"; promises vacio; miraculousHistory vacio;
+  descripcion ES/EN/PT = "Edicion retirada del uso devocional por la premisa de maldiciones
+  heredadas..." (ver hallazgo 232-H1 sobre su redaccion).
+- provenance/p4.json (id idem): status "pastoral_review"; promise.kind NONE; approval vacio;
+  origin "Texto de autor desconocido, importado de fuentes devocionales modernas; incluye 144
+  dias"; history y pastoralNote trilingues; sources = CEC 405, 1032, 1673, 2111, 2116-2117;
+  Ez 18,20; Jn 9,2-3; Gal 3,13; CDF Instruccion 14-9-2000; Adorers of the Precious Blood
+  2007 p.100; nota CEE 2024.
+- Matriz R2 (NOVENA-PHASE2-SOURCE-MATRIX.csv, filas 232 es/en/pt): "suspendida", 144 jornadas,
+  0 unicos ... "reserva_o_titular_identificado".
+
+1.2 Cuerpo historico (recuperable de git, no esta en R2)
+- Ultimo cuerpo completo: commit b0ea49e4 (padre de 427316a9, que lo vacio).
+  Extraido a w/232-b0ea49e4.json; SHA-256 2b0531726e9815eff25ba68ef3543e21451c2acb80431b152f5d176396b35a82.
+- Estructura comprobada con script: 144 jornadas; theme = "Dia N / Day N / Dia N" (144
+  distintos); meditation y prayer son IDENTICOS entre si y entre las 144 jornadas (1 texto
+  unico por idioma); scripture vacio; intentionGuidance vacio.
+- Texto EN de cada jornada (ES/PT son traducciones, ver 1.4): signo de la cruz; "Eternal
+  Father, You are the Only Immortal God ... I offer You the pains of His scourging at the
+  pillar, His Wounds and Blood for all Your people who are living under the weight of the
+  curse due to the sins of their ancestors and their disobedience for breaking the covenant
+  they made with You. May You set us free through the scourging of Your Son, heal us through
+  His Wounds and save us through His Precious Blood. (mention request here...) Amen. Precious
+  Blood of Jesus Christ - release us from curses. Holy Wounds of Jesus Christ - heal our
+  wounds. By Your scourging - seal us. Amen. Our Father / Hail Mary / Glory Be. signo de la cruz".
+  ES: "...que vive bajo el peso de la maldicion a causa de los pecados de sus antepasados y de
+  su desobediencia al romper la alianza que hicieron contigo ... Preciosisima Sangre de
+  Jesucristo, libranos de las maldiciones ... Por tu flagelacion, sellanos". PT equivalente
+  ("sob o peso da maldicao por causa dos pecados dos seus antepassados").
+
+1.3 Procedencia (LEIDA)
+(a) Padre Pio Press, "Prayer for Release from Ancestral Curses", 1-8-2026
+    https://padrepiopress.com/2026/08/01/prayer-for-release-from-ancestral-curses/
+    Titulo de seccion "THE MYSTICAL PRAYERS Of Our Lord Jesus Christ". Pie de pagina:
+    "(c) Padre Pio Press 2026" (reserva expresa del sitio; no se usa como fuente de texto).
+(b) Fuente anterior y aguas arriba: Adorers of the Precious Blood, "Precious Blood of Jesus
+    Daily Devotional", 2007, PDF https://www.preciousbloodinternational.com/prayerbook2008.pdf
+    (PDF de 160 pp, creado 22-4-2008). Pag. impresa 100: "Prayer for Release from Ancestral
+    Curses (8 July 1998)", capitulo "The Mystical Prayers" (indice p.97).
+(c) Lo que el libro dice de si mismo (LEIDO, extractos en evidence/precious-blood-*):
+    - p.10: la devocion "as given by Our Lord and Our Lady and a multitude of angels and
+      saints to a nearly illiterate Nigerian teenage boy, Barnabas Nwoye, in the village of
+      Olo, Enugu State, Nigeria, from 1995-2003". Es decir, atribuye el texto a locuciones
+      privadas. Precede la oracion un preambulo en primera persona atribuido a Cristo con
+      PROMESAS: "All who are under curses and constantly say this prayer shall be free from
+      their curses. Any family that is suffering from the curse of sins made by their
+      forefathers and makes a 144 day novena through this prayer, will be freed. ..."
+      El cuerpo R2 NO contiene ese preambulo ni la promesa (promise NONE, coherente con
+      la regla de no avalar promesas), pero SI reproduce la oracion de 144 dias.
+    - p.2: "NIHIL OBSTAT: Rev. Fr. Stephen Obiukwu, Censor Deputatus, Chairman, Doctrine and
+      Faith Committee, Archdiocese of Onitsha, 1 July 1999". p.3: "Compiled entirely from
+      Church-approved sources." (autoafirmacion no verificada).
+    - p.3 licencia: "(c) 2007 by the Adorers of the Precious Blood. All rights reserved.
+      Permission is granted ... for the copying and distribution of the prayers in this book
+      under the following conditions: No additions, deletions or changes are to be made to
+      the text in any way and the copies may not be sold for profit."
+- Aprobacion eclesial: NO encontre ningun juicio de la Iglesia (ni aprobacion ni condena)
+  sobre las locuciones atribuidas a Nwoye. Una busqueda web (2026-12-12) no devolvio
+  comunicado de la diocesis de Enugu sobre el. El nihil obstat de 1999 es de un censor
+  diocesano de OTRA archidiocesis (Onitsha), de fecha 1999 (anterior a 2003, fin de las
+  supuestas locuciones), y un nihil obstat NO es aprobacion de una revelacion privada.
+  Resultado: "sin aprobacion eclesiastica especifica comprobada", no "reprobada".
+
+1.4 Diferencias entre el texto de la app y el testigo (comparacion ejecutada por script,
+    EN app b0ea49e4 jornada 1 vs PDF p.100, tras normalizar espacios)
+- anade el signo de la cruz inicial y final y "Amen";
+- anade "living" ("who are living under the weight"); el testigo dice "who are under the weight";
+- mayusculas ("Only", "Love", "Wounds", "Blood") y guiones largos en lugar de medios;
+- anade "(mention request here...)" tras la peticion;
+- anade "Our Father / Hail Mary / Glory Be" tras las jaculatorias.
+- ES y PT: traducciones sin traductor identificado (no comparadas con ningun original ES/PT).
+Consecuencia para licencia (condicion publica del PDF): la copia de la app NO cumple
+"no additions, deletions or changes" (anade, quita el preambulo, cambia). Es un PERMISO PUBLICO
+CONDICIONADO (no comercial, sin cambios), no un permiso individual a la app. No se infiere
+permiso para la app. Cualquier reactivacion exigiria resolver esto (ver opciones).
+
+======================================================================
+2. QUE DICE EL MAGISTERIO (todo LEIDO salvo indicacion)
+======================================================================
+Cada cita con numero y URL; extractos literales en evidence/.
+
+2.1 Pecado original y responsabilidad personal
+- CEC 404-405 (https://www.vatican.va/archive/catechism_sp/p1s2c1p7_sp.html). 405: "Aunque
+  propio de cada uno ..., el pecado original no tiene, en ningun descendiente de Adan, un
+  caracter de falta personal. ... las consecuencias para la naturaleza, debilitada e inclinada
+  al mal, persisten en el hombre y lo llaman al combate espiritual."
+  NOTA: 405 NO dice por si solo que "la culpa de los antepasados no se transmite"; dice que
+  el pecado original no es falta personal y que el Bautismo lo borra. La frase de la app
+  (pastoralNote/history 232) es una inferencia razonable pero mas fuerte que la letra de 405.
+  Mejor apoyo literal: CEC 1263 (https://www.vatican.va/archive/catechism_sp/p2s2c1a1_sp.html):
+  "en los que han sido regenerados no permanece nada que les impida entrar en el Reino de Dios,
+  ni el pecado de Adan, ni el pecado personal, ni las consecuencias del pecado, la mas grave de
+  las cuales es la separacion de Dios", y CEC 1264 (permanecen consecuencias temporales: sufrimiento,
+  enfermedad, muerte, concupiscencia).
+- Nota doctrinal de la Comision Episcopal para la Doctrina de la Fe de la CEE, "Su misericordia
+  se extiende de generacion en generacion (Lc 1,50)", Madrid 1-11-2024, aprobada por la
+  Comision Permanente 26-27 sept. 2024, publicada 26-11-2024
+  https://www.conferenciaepiscopal.es/nota-doctrinal-sanacion-intergeneracional/
+  - III.A: "El pecado es siempre personal ... El unico pecado que se transmite de generacion en
+    generacion es el pecado original" (cita Reconciliatio et paenitentia 16 y Trento DH 1512).
+  - III.B: Ex 20,5; 34,7; Nm 14,18; Dt 5,9 leidos como mal ejemplo, no culpa transmitida; Jr
+    31,29-33; Ez 18,20; Jn 9,2-3.
+  - III.C: la comunion de los santos es "solamente de bienes positivos"; "No se contempla en
+    ningun caso la transmision de las consecuencias de los pecados de los difuntos ... a los
+    vivos"; si cabe intercesion mutua vivos-difuntos.
+  - III.D: Bautismo y CEC 1263; "No cabe, pues, sostener una transmision intergeneracional del
+    pecado sin contradecir la doctrina catolica sobre el bautismo."
+  - III.E: "misas de sanacion o de liberacion" no estan en el Ritual Romano; "desnaturaliza y
+    distorsiona gravemente la celebracion eucaristica".
+  - III.F: remite a la Instruccion CDF 2000; permiso del Obispo, vigilancia del Ordinario.
+    (Cita "art. 8 §1" para la prohibicion en la Eucaristia; el texto exacto esta en art. 8 §3
+    y art. 7 §1: error de remision menor en la nota, no afecta a la doctrina.)
+  - Conclusion: "a nadie puede imputarsele pecados ajenos ni se le debe hacer responsable de
+    los pecados de generaciones anteriores"; Ez 18,20; Jr 31,29-30; Rm 5,15.19; Tit 3,5-7.
+  - Nota 3: reconoce la repercusion real de alcoholismo, violencia, abusos en la historia
+    familiar y la utilidad de terapia psicologica seria; critica la "sanacion intergeneracional"
+    por abordarlo de forma "poco tecnica e incluso magica".
+  - Alcance: es nota de una COMISION episcopal NACIONAL (Espana) aprobada por la Comision
+    Permanente. No es magisterio universal ni de la Santa Sede. No examina Catholic1, ni este
+    texto, ni la devocion del Preciosisima Sangre/Nwoye. Es "aviso doctrinal", no decreto.
+  - La nota (II) cita, SIN que yo los haya leido: Conferencia Episcopal Francesa, Comision
+    doctrinal, "Sur la guerison des racines familiales par l'eucharistie" (19-1-2007); carta
+    pastoral del obispo de Suwon Paul Choi Deog-ki (2-11-2007); Conferencia Episcopal Polaca,
+    Comision de Doctrina de la Fe, "Pecado generacional y sanacion intergeneracional.
+    Problemas teologicos y pastorales" (5-10-2015). Busque en web: confirme que el documento
+    polaco existe como "Grzech pokoleniowy i uzdrowienie pokoleniowe..." (2015) por fragmentos
+    secundarios; el frances no lo localice. CITADOS, no verificados.
+
+2.2 Oraciones de sanacion y de liberacion (disciplina)
+- CDF, Instruccion sobre las oraciones para obtener de Dios la curacion (Ardens felicitatis),
+  Roma 14-9-2000, firmada Ratzinger/Bertone, aprobada por Juan Pablo II
+  https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_20001123_istruzione_sp.html
+  (publicada 23-11-2000 segun la URL; en el texto: "14 de septiembre de 2000, Fiesta de la
+  Exaltacion de la Cruz"). Literal:
+  - Art. 1: "Los fieles son libres de elevar oraciones a Dios para obtener la curacion." Si es
+    en la Iglesia/lugar sagrado conviene que las guie un sacerdote o diacono.
+  - Art. 2: son liturgicas si estan en libros liturgicos aprobados; si no, no son liturgicas.
+  - Art. 5 §1: las no liturgicas son encuentros de oracion o lectura de la Palabra, "sin
+    menoscabo de la vigilancia del Ordinario del lugar (can. 839 §2)"; §2 evitar confusion con
+    las liturgicas; §3 evitar "histerismo ... artificiosidad ... teatralidad o sensacionalismo".
+  - Art. 7 §1: en la Eucaristia, Sacramentos y Liturgia de las Horas "no se deben introducir
+    oraciones de curacion, liturgicas o no liturgicas".
+  - Art. 8 §1: el exorcistado en estrecha dependencia del Obispo, can. 1172, carta CDF 29-9-1985
+    y Rituale Romanum; §2 "Las oraciones de exorcismo ... deben permanecer distintas de las
+    oraciones usadas en las celebraciones de curacion"; §3 prohibido introducirlas en Misa,
+    Sacramentos o Liturgia de las Horas. (Nota al pie 32: Rituale Romanum, "De exorcismis et
+    supplicationibus quibusdam", editio typica, Praenotanda 13-19: CITADO, no lei el Ritual.)
+  - Parte doctrinal I.1: la enfermedad "sigue siendo un mal" (aunque puede ser medio de union
+    con Cristo); I.1 cita Job y Jn 9: "no es verdad que todo sufrimiento sea consecuencia de
+    la culpa y tenga caracter de castigo". Util contra la premisa "enfermedad/dano = herencia de
+    culpa".
+  - La Instruccion NO habla de maldiciones generacionales; regula el cauce de la oracion de
+    curacion. Un texto de oracion PRIVADA por la sanacion de la familia, rezado sin liturgia, esta
+    en el campo del art. 1 y 5 (libertad de oracion, vigilancia del Ordinario).
+- CDF, Carta a los Ordinarios "Inde ab aliquot annis", 29-9-1985 (AAS 77 (1985) 1169-1170)
+  https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_con_cfaith_doc_19850924_exorcism_sp.html
+  (la pagina titula "24 septiembre 1985" y el texto firma "29 de septiembre de 1985"; la URL dice
+  19850924: discrepancia interna de vatican.va, usar 29-9-1985 + AAS). Literal: 1) can. 1172;
+  2) "no es licito a los fieles cristianos utilizar la formula de exorcismo contra Satanas y los
+  angeles apostatas, contenida en el Ritual ... Leon XIII"; 3) velar por que "personas sin la
+  debida autorizacion" no dirijan reuniones donde se oren "oraciones que directamente
+  interpelen a los demonios o traten de conocer la identidad de los mismos". Y: estas normas
+  "de ningun modo debe[n] disuadir a los fieles de rezar para que, como Jesus nos enseno, sean
+  libres del maligno (cf. Mt 6,13)".
+  -> El texto de 232 NO interpela demonios ni usa formula de exorcismo; pide a Dios/Preciosa
+     Sangre. No cae en los puntos 2-3 de 1985; sigue siendo una "oracion de liberacion" en
+     sentido amplio. Esto debe pesar a favor de no calificarlo como exorcismo.
+- CEC 1673 (https://www.vatican.va/archive/catechism_sp/p2s2c4a1_sp.html): define el exorcismo
+  ("cuando la Iglesia pide publicamente y con autoridad, en nombre de Jesucristo, que una persona o
+  un objeto sea protegido contra las asechanzas del Maligno ..."); el solemne solo por sacerdote
+  con permiso del obispo; "Muy distinto es el caso de las enfermedades, sobre todo psiquicas, cuyo
+  cuidado pertenece a la ciencia medica"; asegurarse de que no es enfermedad (can. 1172).
+  CEC 1667-1672: sacramentales (signos, oracion de la Iglesia, bendiciones).
+- CIC can. 1172 (LEIDO, https://www.vatican.va/archive/cod-iuris-canonici/esp/documents/cic_libro4_cann1166-1172_sp.html)
+  §1 sin licencia peculiar y expresa del Ordinario nadie puede realizar legitimamente exorcismos
+  sobre posesos; §2 solo a presbitero piadoso, docto, prudente. Can. 1167 §2: ritos y formulas de
+  sacramentales "aprobados por la autoridad de la Iglesia"; §1: solo la Sede Apostolica instituye
+  sacramentales nuevos.
+- CEC 2111 (superstition: atribuir eficacia "a la sola materialidad de las oraciones o de los
+  signos sacramentales, prescindiendo de las disposiciones interiores" es caer en la
+  supersticion), 2116 (adivinacion), 2117 (magia/hechiceria "aunque sea para procurar la salud";
+  amuletos; "no legitima ... la invocacion de las potencias malignas"). Leidos. APLICACION:
+  el texto no es adivinacion ni hechiceria; el riesgo es de 2111 (eficacia mecanica por
+  repeticion, 144 dias) y de la promesa del preambulo original ("will be freed") que la app
+  ya no incluye.
+- CEC 1032 (LEIDO, p123a12): oracion y sufragios por los difuntos; 2 M 12,46. Es el cauce
+  magisterial legitimo para "orar por la familia y los difuntos".
+- Ritual de exorcismos: Rituale Romanum, "De exorcismis et supplicationibus quibusdam" (ed.
+  tipica 1999, retocada 2004). CITADO (nota 32 de la Instruccion y nota CEE). NO LEIDO: no esta
+  en vatican.va ni lo localice en texto completo. Su parte de "Supplicationes in peculiaribus
+  adiunctis" es el unico marco oficial de oraciones de liberacion fuera del gran exorcismo;
+  requiere consulta a texto oficial y a canonista/liturgista antes de proponer reutilizarlo.
+
+2.3 Gal 3,13 y la palabra "maldicion"
+- La Escritura y la liturgia usan "maldicion" en sentido de Gn 3 / Ley (Gal 3,13: Cristo "se hizo
+  maldicion por nosotros"). Ejemplo en el propio catalogo: 005, las 9 jornadas, antifona "Tu
+  Natividad ... destruyendo la maldicion, nos dio la bendicion" (antifona del Magnificat de las II
+  Visperas del 8 de septiembre, "solvens maledictionem"; CITADO por cantica.be y NLM, no por
+  vatican.va). Por tanto la PALABRA "maldicion" no es el problema; lo es la tesis de una
+  "maldicion" que pesa sobre descendientes por pecados concretos de antepasados (CEE III.A-D).
+
+======================================================================
+3. HALLAZGOS SOBRE 232 (dia/idioma)
+======================================================================
+232-H1  Todas las jornadas 1-144, ES/EN/PT, y descripcion en index.json/provenance p4 (ES/EN/PT):
+        "El Catecismo 405 ... la culpa de los antepasados no se transmite" excede la letra de 405
+        (ver 2.1). Propuesta: citar 404-405 + 1263-1264 + nota CEE III.A-D, y decir "la nota
+        doctrinal de una comision episcopal (Espana, 2024)", no "la Iglesia" ni "el Magisterio".
+232-H2  provenance p4 history ES/EN/PT: "en casos graves, el exorcismo bajo el obispo (CEC 1673)"
+        puede leerse como remedio para "heridas familiares". CEC 1673 se refiere al Maligno y
+        distingue expresamente la enfermedad psiquica. Propuesta: reescribir sin sugerir
+        exorcismo como remedio de heridas familiares; remitir a sacramentos, oracion por los
+        difuntos (CEC 1032) y atencion sanitaria/psicologica.
+232-H3  Jornadas 1-144 EN/ES/PT: el texto historico afirma la premisa ("pueblo que vive bajo el
+        peso de la maldicion a causa de los pecados de sus antepasados"; "libranos de las
+        maldiciones"): contradice CEE III.A-D y CEC 1263. Una nota externa no corrige la oracion.
+232-H4  Jornadas 1-144: el texto de la app difiere del testigo (anade "living", cruz, Padre
+        Nuestro, etc.; omite el preambulo con la promesa) y excede la licencia publica
+        condicionada del libro (sin cambios, sin venta). Registro; no es juicio de fondo.
+232-H5  Las 144 jornadas son 144 repeticiones del mismo texto: la unica estructura diaria es
+        el contador. Riesgo CEC 2111 si se presenta como "novena de 144 dias que libera".
+232-H6  No hay aprobacion eclesial especifica comprobada del texto ni de las locuciones
+        atribuidas a Nwoye; nihil obstat 1999 de censor diocesano de Onitsha (no de Enugu).
+
+======================================================================
+4. OPCIONES (pros, contras, requisitos)
+======================================================================
+OPCION A - Mantener suspendida (cuerpo vacio, ID/progreso/jornadas historicas intactos,
+          descripcion y nota corregidas segun H1-H2). RECOMENDADA como estado por defecto.
+  Pros: coherente con la nota CEE 2024 y CEC 1263; no exige alterar un texto con licencia
+        "sin cambios"; no pierde progreso; reversible; ya vigente (cero cambio de producto).
+  Contras: el usuario con progreso ve una devocion retirada; la retirada es decision editorial
+        propia, no una orden de la Iglesia (la CEE no la nombra). Riesgo de sobrerreaccion si el
+        texto tuviera lectura ortodoxa plausible (ver C).
+  Requiere: decision del coordinador/dueño. Mejora documental, no de producto: corregir H1-H2.
+
+OPCION B - Version con nota (restaurar el texto y anteponer/anexar nota doctrinal).
+  Pros: preserva integridad textual (regla del dueño: no suavizar; notas aparte); da acceso
+        al usuario; deja claro el desacuerdo con la premisa.
+  Contras (decisivos): la oracion misma enuncia la premisa y pide "liberacion de maldiciones";
+        una nota no impide rezar 144 dias creyendo en ella; choca con la guia doctrinal de la CEE
+        (dice que la practica "puede causar un gran dano moral y espiritual"); anadir una nota
+        puede leerse como aval ("version aprobada con aviso"); la licencia publica exige
+        copiar sin cambios y sin venta: las traducciones ES/PT y la nota no estan cubiertas.
+  Requiere: juicio competente (ver 5), identificar titular (Adorers of the Precious Blood /
+        Association of the Precious Blood, Tallahassee) y valorar si procede pedir permiso
+        individual (NO se ha contactado a nadie), y reintroducir el preambulo con la promesa
+        solo como texto historico atribuido (integridad) con nota separada que no la avale.
+  No recomendada salvo dictamen competente favorable.
+
+OPCION C - Reemplazo por una oracion aprobada.
+  C1 Mismo ID: contradice la regla "no inventar" y la identidad de la devocion; engaña al
+     usuario con progreso de 144 dias. No recomendado.
+  C2 Nuevo ID independiente con texto aprobado y verificable, sin sustituir 232 (como ya
+     propone la Fase 4 de R2): candidatos que YO PUDE VERIFICAR que existen como cauces
+     magisteriales, NO como textos listos: (i) Padre Nuestro "libranos del mal" (Mt 6,13,
+     respaldado expresamente por la carta CDF 1985); (ii) oracion y sufragios por los difuntos
+     (CEC 1032; textos del Misal/Liturgia de las Horas por los difuntos: no los lei aqui);
+     (iii) los actuales 002, 007, 212 del catalogo (ya propuestos en Fase 4; revision individual
+     abierta). Los textos exactos con fuente deben localizarse en un lote aparte (misal/liturgia
+     de las horas oficiales). No recomiendo ningun texto concreto sin leerlo.
+  Pros: ofrece alternativa pastoral real a quien llega buscando "liberacion"; sin tocar 232.
+  Contras: requiere nueva investigacion de fuentes y permisos; riesgo de que el usuario perciba
+        sustitucion; el "Ritual de exorcismos" no es apto para uso privado (CDF 1985 punto 2).
+  Requiere: lote nuevo con texto, derechos y nota; revision competente de la seleccion.
+
+RECOMENDACION: A ahora (con correcciones documentales H1-H2) + C2 como linea futura
+independiente. Descartar B y C1 mientras no haya dictamen competente. Esto es una propuesta
+editorial, no una decision doctrinal.
+
+======================================================================
+5. QUE REQUIERE JUICIO COMPETENTE (no resuelto por esta revision)
+======================================================================
+1. Si una oracion PRIVADA con la premisa "maldicion por pecados de antepasados" es
+   incompatible con la doctrina, o admite lectura ortodoxa (solidaridad en el pecado/Gal 3,13/
+   consecuencias sociales del pecado): teologo dogmatico/Comision de doctrina del obispo
+   competente. La nota CEE no juzga este texto.
+2. Estatus de las "Mystical Prayers"/locuciones de B. Nwoye: Ordinario del lugar (Enugu) o Dicasterio
+   para la Doctrina de la Fe. No hay juicio localizado.
+3. Si procede pedir permiso al titular para cualquier reutilizacion, y su alcance (comercial,
+   traducciones, cambios).
+4. Si los pasajes de nuestra descripcion pueden citar la nota CEE como guia valida fuera de
+   Espana (competencia territorial: CEE solo vincula/orienta en España).
+5. Seleccion y traduccion de textos de liberacion/sufragio del Ritual y la liturgia
+   (liturgista, canonista; verificar edicion y traduccion aprobada por la Conferencia
+   episcopal del idioma).
+6. Cualquier uso del Rituale "De exorcismis" (reservado, can. 1172; CDF 1985).
+
+======================================================================
+6. LIMITES / NO COMPROBADO
+======================================================================
+- Gal 3,13 y Ez 18,20 se citan como los traen la nota CEE y provenance; no los cotejé en una edicion biblica.
+- No lei el Ritual de exorcismos, ni los documentos frances, coreano y polaco que cita la CEE.
+- No consulte la edicion impresa del libro de 2007; solo el PDF 2008 (aviso de derechos y
+  "permission is granted" son del PDF; el sitio de Padre Pio Press tiene su (c) propio).
+- La nota CEE es lectura de la pagina web (version HTML, no el PDF oficial); texto citado
+  de ella tomado del HTML; las remisiones a numerales son de la propia nota.
+- No hay ninguna evidencia sobre uso o aprobacion de este texto por otra conferencia.
+- Nada de lo anterior es aprobacion ni condena eclesial.

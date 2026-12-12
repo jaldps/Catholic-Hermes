@@ -1,0 +1,75 @@
+INFORME 127 · Novena a San Pier Giorgio Frassati (LOT43, prioridad 2, ítem 8)
+Base: R2 5eae56ef, app/src/main/assets/novenas/127.json (sha256 3a40ce56c26c2c5e98baa9ac1438c21b0dfc06702c96b3b2315d147198d65f1c). Nada modificado en /home/user/catholic-hermes.
+Entregables en out/127/: INFORME-127.txt, 127-matriz-27.md, 127-matriz-27.csv, 127-correcciones.json (antes/después exactos), 127-candidate.json (R2 + C1-C6 aplicadas; no activado).
+
+1. RESUMEN
+- PT: los nueve días coinciden con el testigo brasileño; todas las diferencias son regularizaciones ortográficas, la actualización Beato→São (pedida por el dueño) y las referencias Mt añadidas, todas ya declaradas. Una nota inexacta (D9) y una enmienda conjetural declarada (D2 «cumulada»).
+- ES/EN: estructura paralela al PT en los 9 días (mismos párrafos, mismos numerales, sin omisiones ni añadidos de contenido). Un hallazgo de sentido (D2 «emergir na dor», media), tres de nota/procedencia (media) y varios menores de estilo (baja).
+- Referencias de bienaventuranzas: Mt 5,3 / 5,4 / 5,5 / 5,6 / 5,7 / 5,8 / 5,9 / 5,10 / 5,11-12 en D1-D9, iguales en PT/ES/EN y en el campo scripture; cada texto corresponde a su versículo. (Mt 5,4 aflitos y 5,5 mansos siguen el orden griego; la Nova Vulgata/Vulgata los intercambia: no es error.)
+- Patronazgo, memoria y arte: ver §5.
+- Ninguna aprobación eclesial; ninguna atribución de traducciones a Deeter.
+
+2. QUÉ SE EJECUTÓ Y QUÉ SE CITA
+Ejecutado:
+ a) Descarga de https://www.piergiorgio.com.br/?p=167 el 12-12-2026 (HTTP 200, 100 444 B) y extracción de los nueve días; diff palabra a palabra (difflib) PT R2 vs testigo tras normalizar comillas: lista completa en §3.
+ b) Lectura de los 18 cuerpos ES/EN contra el PT por pasaje; comprobación mecánica de nº de párrafos, de signos de cierre por párrafo y de numerales (idénticos en 27 cuerpos).
+ c) WebFetch de https://www.piergiorgio.com.br/?page_id=520 (Quem somos): bajo «Reprodução dos textos»: «Pedimos que ao ser utilizado nosso material seja informada a fonte.» Sin ©; la página carga un plugin «Copy Protected» (aviso técnico, no reserva expresa).
+ d) HEAD/GET de la imagen del índice: ver §5. Comprobado que existe y su contenido.
+ e) Comprobación de que meditation==prayer en 27/27 cuerpos y que la UI deduplica (PrayersAndNovenasScreen.kt:2627-2629): no hay texto doble en pantalla.
+ f) Búsqueda en app/src (Grep) de "Frassati": solo saints-world-americas.json, p3.json y un test sintético (HomeTextTest.kt:47, entrada «b. Pier Giorgio Frassati», sin efecto en el dato).
+Citado, NO comprobado por mí:
+ - FrassatiUSA (https://www.frassatiusa.org/novena-prayers): HTTP 403 (Cloudflare «Just a moment»); no se intentó eludirlo. Todo lo que se dice de su atribución a Deeter y de sus derechos procede del documento R2 NOVENA-RESTORATION-R2-FRASSATI-BR.md y de la ficha p3.json.
+ - Canonización 7-9-2025: consta en saints-world-americas.json (fuente vatican.va homilía 20250907) y en el encargo; no se abrió vatican.va.
+ - Cartas originales de Frassati: no consultadas.
+ - Que el testigo de 2010/2011 sea idéntico al texto de hoy: la página actual muestra 2026 en su archivo y 2 comentarios spam de 2025; es una copia viva, no una versión archivada de 2010/2011.
+ - Nota del dueño en R2 menciona el testigo como «12-10-2010, actualizado 08-01-2011»: no verificado en el HTML descargado (sin fecha visible en el texto extraído).
+
+3. PT vs TESTIGO (diff ejecutado, por día)
+D1: Bem aventurado os→Bem-aventurados os; +«(Mt 5,3)»; segura→segura: ; Beato→São x2; «que me Ele me»→«que Ele me».
+D2: +(Mt 5,4); +[vida] (el testigo dice «a nossa seja cristã»); necessário→necessária; renuncia→renúncia; Beato→São x2; culminada→cumulada.
+D3: +(Mt 5,5); semina→semeia; Beato→São x2.
+D4: +(Mt 5,6); Beato→São x2. Sin otras diferencias.
+D5: +(Mt 5,7); apostolo→apóstolo; seriamos cristão→seríamos cristãos; tão pouco→tampouco; afim→a fim; Beato→São x2.
+D6: +(Mt 5,8); Beato→São x2.
+D7: +(Mt 5,9); bem estar→bem-estar; afim→a fim; Beato→São x2.
+D8: +(Mt 5,10); pra→para; continua→contínua; perseveram→perseverar; Bem aventurado/Beato→São x2.
+D9: +(Mt 5,11-12); causo→causa; Beato→São x2; la cita de Pier Giorgio (un solo párrafo en el testigo) se parte en dos.
+Conclusión: ningún pasaje del testigo falta ni sobra; las ocho clases de cambios están declaradas salvo la partición de D9, mal descrita (C2).
+Observación de forma: el testigo usa “ ” y el PT R2 « » (convención de la app); D5 cita anidada (C5).
+
+4. HALLAZGOS Y CORRECCIONES (texto exacto en 127-correcciones.json; todas aplican a meditation Y prayer, campos idénticos, salvo las de editorialNote). Aplicadas en 127-candidate.json: C1-C6.
+C1 [media] D2 ES/EN, crux. PT (testigo): «Ajudai-me a emergir na dor presente de tal maneira que minha alma possa se esvaziar e ser cumulada da paz do Senhor.» R2 ES «salir del dolor», EN «emerge from my present sorrow» invierten la preposición del testigo («na dor» = en/in). Antes ES: «Ayúdame a salir del dolor presente de tal manera» → después «Ayúdame a emerger en el dolor presente de tal manera». Antes EN: «Help me to emerge from my present sorrow so that» → «Help me to emerge in my present sorrow so that». Reserva: «emergir na dor» es raro y podría ser errata de «imergir» (sumergirse); no puedo comprobarlo sin otro testigo. Disposición: aplicar la lectura literal y añadir una frase al editorialNote de D2 que señale el crux, o dejarlo a revisión competente; no decidir por conjetura.
+C2 [media] D9 editorialNote ES/EN/PT. El testigo trae la cita en un único párrafo y la comilla de cierre sí está (vãs”.). Antes ES: «Se conserva íntegra la cita de dos párrafos del testigo, cerrando las comillas que faltan en la página.» → «El testigo presenta la cita de Pier Giorgio en un solo párrafo; aquí se divide en dos por legibilidad, sin cambiar palabras.» (EN y PT en el JSON.) Si la edición de 2010 sí omitía las comillas, hay que documentarlo con una copia archivada; no comprobado.
+C3 [media] D1 editorialNote ES/EN/PT y p3.json origin: «Se reconoce la relación con la novena del P. Timothy Deeter» afirma una relación que ninguna fuente consultada prueba (la página brasileña no menciona a Deeter; FrassatiUSA no se pudo abrir). Antes→después en el JSON (ES/EN/PT). En p3.json (no incluido en el candidato) origin.es: «Familia de la novena del P. Timothy Deeter; FrassatiUSA acredita…» → «FrassatiUSA publica una novena de estructura similar (atribuida allí al P. Timothy Deeter; derivación no comprobada); FrassatiUSA acredita…»; origin.en: «Family of Fr. Timothy Deeter's novena; FrassatiUSA credits…» → «FrassatiUSA publishes a novena of similar structure (credited there to Fr. Timothy Deeter; derivation not verified); FrassatiUSA credits…»; origin.pt: «Família da novena do Pe. Timothy Deeter; a FrassatiUSA credita…» → «A FrassatiUSA publica uma novena de estrutura semelhante (ali creditada ao Pe. Timothy Deeter; derivação não comprovada); a FrassatiUSA credita…». Esto mantiene la atribución de las traducciones como propias y no las pone a nombre de Deeter.
+C4 [baja] D8 editorialNote EN: «or foregoing protection» → «or forgoing protection». Además el EN de las notas usa ortografía británica («regularisations», «canonisation») y el cuerpo la americana («center», «honorable»): unificar a US (no aplicado, mecánico).
+C5 [baja] D5 cita anidada (PT/ES/EN, meditation y prayer): comillas internas «…» dentro de «…» (PT/ES) y '…' rectas (EN) → “ ”. Exacto en el JSON.
+C6 [baja] D7 EN: «you found peace in the well-being you found in work» → «you found peace by finding well-being in work».
+Opcionales no aplicados: C7 D3 EN «have the true qualities of a child of God» → «have the genuine characteristics of a child of God» (PT «legítimas características»); C8 D6 ES «limpios de corazón» → «puros de corazón» (PT «puros»; «limpios» es lectura bíblica habitual; no necesario).
+Observaciones sin cambio propuesto:
+ - EN D1 «is made up of them» literal y rígido; declarado como giro brasileño en la nota. Mantener.
+ - EN usa « » en el texto inglés; convención inglesa “ ”. Es decisión global de la app (otras novenas EN), no propia de 127.
+ - Campo scripture no localizado («Mt 5,3» también en EN, mientras el cuerpo EN dice «Matthew 5:3»). Revisar con el equipo de UI; no es defecto de contenido.
+ - D9 ES «vosotros» (injurien/os… vuestra) frente a «tú» en las oraciones: fiel al «vós» del PT; mantener.
+ - D8 cita «fingir que se vive / pretend to live»: el original italiano (carta de Frassati a Isidoro Bonini, 1925) lo recuerdo como «non è vivere ma vivacchiare» (de memoria, NO comprobado aquí). Si se confirma, la fidelidad al testigo brasileño se mantiene pero la nota debería avisar de que es una paráfrasis. Remitir a revisión competente; no tocar el texto.
+ - Las «palabras de Pier Giorgio» no se contrastaron con sus escritos (lo dice la nota; correcto).
+
+5. PATRONAZGO, MEMORIA Y ARTE
+Santidad: todos los textos usan São/San/Saint; el título del índice usa «San/St/São». Las únicas apariciones de «Beato/beato/Blessed» en el cuerpo están en editorialNote (título bibliográfico «Novena ao Beato…» y la explicación del cambio); ninguna en las oraciones ni en el índice (título/descripción/patrón). La nota del cuerpo cita el cambio y la fecha 7-9-2025 correctamente. Solo el nombre del archivo de la imagen conserva «blessed» (ver abajo).
+Patronazgo (index.json): «Santo patrón de los estudiantes, los jóvenes católicos, los montañistas, los grupos juveniles, la Acción Católica, los terciarios dominicos y la Jornada Mundial de la Juventud» (EN y PT equivalentes y paralelos). Hallazgo [media]: no hay fuente en el repo para esa lista; la ficha de santo de la propia app (saints-world-americas.json, key w_pier_giorgio_frassati) tiene patronages vacío en los tres idiomas y cita solo vatican.va (homilía 7-9-2025) y causesanti.va. Es la lista tradicional/popular que viene del texto importado; no pude comprobar un decreto. Disposición: o bien poblar patronages con fuente, o bien reformular como «invocado especialmente por jóvenes y estudiantes…»/«se le encomiendan…», evitando afirmar patronazgo formal de los terciarios dominicos y de la JMJ sin verificar (no verificado). La premisa Acción Católica/montañistas/estudiantes/jóvenes es consistente con la biografía de la app (Turín 1901, montañismo, Acción Católica, San Vicente de Paúl).
+Memoria: provenance p3.json history («Su memoria es el 4 de julio») y saints-world-americas.json (month 7, day 4, observance «Memoria litúrgica indicada por el Dicasterio de las Causas de los Santos; no es una memoria universal.») coinciden: 4 de julio, fecha de su muerte en 1925. Comprobado solo dentro del repo; el Dicasterio (causesanti.va) no se abrió. Matiz: no figura como memoria obligatoria en el Calendario Romano General; el matiz «no universal» ya está en la app. Disposición: mantener.
+Arte: index imageUrl = https://catholicnovenaapp.com/assets/images/blessed-pier-giorgio-frassati-novena.png. Ejecutado 12-12-2026: HTTP 200 image/png, 45 329 B, 300×300 px, sha256 5604a6ca…c0c2; es un retrato fotográfico antiguo en blanco y negro, sin texto ni rótulo (por tanto sin «Beato» visible). Variante renombrada «saint-pier-giorgio-frassati-novena.png» en el mismo host: HTTP 404. Hallazgos: (i) el nombre «blessed-» es del archivo remoto del tercero; no debe renombrarse en el índice porque la URL con «saint-» no existe; si se quiere nombre «saint», hay que alojar una copia propia con autorización. (ii) 300×300 px ampliados a una cabecera de 176 dp: riesgo de pixelado (no capturado aquí). (iii) Derechos de la foto y del alojamiento en catholicnovenaapp.com no comprobados (sin aviso visible, no se infiere permiso). (iv) Otras 4 novenas del índice usan «blessed-» (Badano, Seelos, McGivney, Casey): coherentes con ser beatos; Frassati es la única ya canonizada.
+
+6. DERECHOS Y LICENCIA DEL TESTIGO (condiciones, no solo ausencia de ©)
+Sitio piergiorgio.com.br: sin © ni «todos os direitos reservados» en las páginas consultadas; condición expresa pública: citar la fuente al usar el material («Quem somos», «Reprodução dos textos»). No se declara licencia de traducción ni de redistribución; la página lleva plugin «Copy Protected» (aviso técnico). Esto es permiso público condicionado a atribución, no permiso individual, y no extiende a ediciones de terceros. R2 cumple la atribución en editorialNote D1 y en provenance. Las traducciones ES/EN son derivadas propias del PT, cuyo alcance de licencia no está establecido en la página: queda como riesgo documentado. No se ha contactado a nadie.
+
+7. DUDAS ABIERTAS PARA REVISIÓN COMPETENTE
+ 1) Crux D2 «emergir na dor» (C1) y enmienda «cumulada» (declarada).
+ 2) Veracidad de las citas atribuidas a Frassati (D1-D9): no verificadas; D8 posible paráfrasis.
+ 3) Lista de patronazgos del índice.
+ 4) Derechos de la imagen y de las traducciones derivadas.
+ 5) Coincidencia accidental con la edición de FrassatiUSA: no comprobada (403). Las traducciones ES/EN siguen el PT, con vocabulario habitual del género; sin comparación textual ejecutada.
+
+8. NO HECHO
+ No se ejecutó Gradle, test ni captura; el candidato es solo JSON válido (carga con json, 9 días, formato byte-compatible con el vigente: una línea, ' para apóstrofos, LF final). Diff vs vigente: 19 campos de texto (C1 4, C2 3, C3 3, C4 1, C5 6, C6 2); detalle en 127-correcciones.json.
+
+SHA-256 de 127-candidate.json: cde77835df9f2565207f57c62455204dfddf9ab1b894639819a55d79bb7a8f6c

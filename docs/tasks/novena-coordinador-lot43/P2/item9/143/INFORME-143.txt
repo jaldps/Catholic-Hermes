@@ -1,0 +1,31 @@
+NOVENA 143 - Santa Brígida de Suecia (novena-a-santa-brigida-de-suecia)  [LOT43 ítem 9]
+Estado: reactivada por decisión de Jose (se preserva; no se reabre). Nota pastoral separada (docs/tasks/NOVENA-143-REACTIVACION.md).
+Nada se modificó en el repositorio. Todo lo siguiente son PROPUESTAS.
+
+1. TESTIGO CONTRASTADO
+ - archive.org id fifteenosotherpr00caxtuoft: "The fifteen O's and other prayers", Caxton c.1490, facsímil fotolitográfico de Stephen Apling (Griffith & Farran, Londres, 1869). Es un testigo en inglés medio; no es el "Quindecim orationes" latino.
+ - Verificado ejecutando/leyendo: OCR (w9/caxton.txt) + lectura visual de las páginas p10-p23 (1.ª, 2.ª, 5.ª-7.ª, 13.ª, 15.ª, conclusión, "A devout prayer").
+ - R2 143.json (leído completo ES/EN/PT): 15 oraciones + conclusión idénticas los 9 días (theme "Día N"; prayer == meditation).
+ - Conclusión de fondo: el texto de R2 NO es traducción del facsímil Caxton; es la redacción moderna latina de las "Quince oraciones" (la procedencia ya lo declara). Por eso las diferencias con Caxton son VARIANTES de tradición, no errores. No se propone alinear con Caxton.
+
+2. TABLA DE HALLAZGOS
+Clase: E = enmienda (error material), V = variante (no tocar), R = registro/procedencia, C = común reiterado.
+| # | Día / idioma | Clase | Texto actual | Propuesto | Evidencia |
+| 1 | 1-9 / EN, 1.ª oración | E | "Thou was" | "Thou wast" | gramática; verificado por regex sobre EN (5 apariciones: oraciones 1, 6, 9, 10, 12) |
+| 2 | 1-9 / EN, 6.ª, 9.ª, 10.ª, 12.ª | E | "Thou was" | "Thou wast" | idem |
+| 3 | 1-9 / EN, 5.ª | E | "Thou experienced" | "Thou didst experience" | gramática |
+| 4 | 1-9 / EN, 5.ª | E | "Thou displayed" | "Thou didst display" | gramática |
+| 5 | 1-9 / EN, 7.ª | E | "Who ... said from the Cross" | "Who ... saidst from the Cross" (o "didst say") | concordancia con "Thou" |
+| 6 | 1-9 / EN, 5.ª | E | `“This day, thou shalt be with Me in Paradise.” I beg of Thee` (fragmento, punto) | coma tras la cita, como en ES | ES/PT ya llevan coma |
+| 7 | 1-9 / ES,EN,PT (tras 7.ª) | V/editorial | "(menciona tu petición aquí…)" | conservar; no figura en Caxton: es rúbrica editorial | Caxton p15-16 |
+| 8 | 1-9 / 1.ª-3.ª, 7.ª, 15.ª | V | "tres jueces", "Creador del cielo y de la tierra", "concupiscencia de la carne y el ardor…", petición "recibas mi alma… agonía" | NO tocar | Caxton difiere ("defence and protection ... under the wynges of thy blessid passion", "master of all the world", "thirst of all fleshly love and lust", 15.ª con petición "wound my heart…"): tradición distinta |
+| 9 | 1-9 / Credo, "A devout prayer" de Caxton | V | ausentes en R2 | no añadir (no forman parte de las 15) | Caxton |
+| 10 | Registro p3.json + index / ES | R | "Santo patrón de Europa" | "Copatrona de Europa, patrona de Suecia" (PT ya dice "Copadroeira") | Brígida es copatrona (1999); datos de memoria, SOLO CITADO |
+| 11 | Registro EN | R | "Patron saint of Europe" | "Co-patroness of Europe" | idem |
+| 12 | Registro sources | R | Nostra aetate y AAS repetidos | deduplicar; añadir "Caxton c.1490 / facsímil Apling 1869, archive.org fifteenosotherpr00caxtuoft" como testigo comparado | verificado en p3.json |
+Biografía (c.1303, Ulf Gudmarsson, 8 hijos, Urbano V 1370, † 23-VII-1373, canonizada 1391 Bonifacio IX, copatrona 1999): SOLO CITADO de memoria; no verificado contra fuente.
+
+3. ES/PT frente a EN: leídos completos; consistentes salvo lo anterior. No hallé inversiones de sentido.
+4. Decisión de Jose preservada: texto íntegro; no se suspende por su lengua; nota pastoral separada (sin promesas).
+5. Verificado ejecutando: OCR + diff, lectura visual de páginas, regex EN. Solo citado: biografía, "copatrona 1999".
+6. Casos para revisión competente: ninguno nuevo; la cuestión de las "promesas" ya está tratada en la nota pastoral.

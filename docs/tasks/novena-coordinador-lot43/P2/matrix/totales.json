@@ -1,0 +1,147 @@
+{
+  "filas": 792,
+  "respaldo_principal": {
+    "R2_solo_mencion_narrativa_en_informe_de_trabajo": 318,
+    "R3_solo_igualdad_hash_por_dia": 267,
+    "R1_registro_estructurado_o_entrega_por_fila": 193,
+    "R4_solo_ficha_auditoria_preliminar": 14
+  },
+  "cotejo_nivel": {
+    "EXTERNO_POR_DIA_IGUALDAD_HASH_NORMALIZADO+sin_informe_por_fila": 267,
+    "SOLO_AUDITORIA_ESTRUCTURAL_SIN_COTEJO_LITERAL": 204,
+    "EXTERNO_POR_DIA_IGUALDAD_HASH_NORMALIZADO+solo_mencion_narrativa": 161,
+    "EXTERNO_SOLO_PASAJE": 55,
+    "EXTERNO_POR_DIA_PARCIAL_O_CON_DIFERENCIAS+informe_fila": 53,
+    "EXTERNO_POR_DIA_IGUALDAD_HASH_NORMALIZADO+informe_fila": 34,
+    "AFIRMADO_EN_MATRIZ_SIN_REGISTRO_LOCALIZADO": 13,
+    "EXTERNO_POR_DIA_REGISTRO_EXACTO_OBSOLETO_EL_CUERPO_CAMBIO": 5
+  },
+  "testigo_nivel": {
+    "PAGINA_VERIFICADA_URL_IDIOMA_TITULO": 490,
+    "SOLO_URL_EN_MATRIZ_SIN_VERIFICACION": 261,
+    "REGISTRO_POR_DIA_OTRA_FUENTE": 22,
+    "NINGUNO": 11,
+    "PAGINA_NO_VERIFICADA_REVISION_MANUAL": 8
+  },
+  "interling_nivel": {
+    "SIN_EVIDENCIA_DE_FIDELIDAD_INTERLINGUISTICA": 720,
+    "TRADUCCION_PROPIA_DECLARADA_SIN_CRITICA_LOCALIZADA": 62,
+    "CRITICA_DE_TRADUCCION_DOCUMENTADA_EN_ESTADO_MATRIZ": 10
+  },
+  "revision_integral": {
+    "no_certificada": 792
+  },
+  "permiso_individual": {
+    "ninguno_inspeccionado": 792
+  },
+  "testigo_es_Intercede": {
+    "si": 592,
+    "no": 200
+  },
+  "indicio_cuerpo_derivado_de_Intercede": {
+    "coincidencia_exacta_con_pagina_Intercede_todos_los_dias": 466,
+    "solo_imageUrl_del_index_en_catholicnovenaapp": 275,
+    "sin_indicio": 48,
+    "origen_registrado_en_matriz": 3
+  },
+  "testigo_circular_con_origen": {
+    "si": 592,
+    "no": 200
+  },
+  "mx_afirma_cotejo_exacto": {
+    "si": 478,
+    "no": 314
+  },
+  "mx_estado_trabajo": {
+    "cotejo_exacto_testigo_moderno_pendiente_derechos": 476,
+    "omision_restaurada_local_pendiente_revision": 61,
+    "omision_restaurada_critica_favorable": 33,
+    "variante_documentada_pendiente_cotejo_integral": 32,
+    "pendiente_cotejo_fuente": 24,
+    "orden_lector_corregido_pendiente_cotejo_edicion": 21,
+    "correccion_puntual_alcance_documentado_pendiente_critica": 18,
+    "omision_documentada_pendiente_fuente_reutilizable": 18,
+    "errata_corregida_pendiente_critica": 14,
+    "enlace_completo_texto_local_abreviado": 14,
+    "restauracion_previa_limites_documentados": 13,
+    "atribuciones_y_referencias_documentadas_pendiente_critica": 12,
+    "variante_y_erratas_documentadas_pendiente_critica": 8,
+    "orden_y_erratas_corregidos_pendiente_critica": 6,
+    "variante_documentada_pendiente_decision": 6,
+    "traduccion_local_completa_pendiente_critica": 6,
+    "traduccion_historica_critica_documental_favorable": 4,
+    "contexto_doctrinal_documentado_pendiente_decision": 3,
+    "adaptacion_postcanonizacion_pendiente_critica": 3,
+    "candidato_r2_pendiente_aprobacion": 3,
+    "bloqueo_derechos_expresos_pendiente_decision": 3,
+    "referencias_y_atribucion_corregidas_pendiente_critica": 3,
+    "suspendida": 3,
+    "edicion_compuesta_ratificada_pendiente_validacion_integral": 3,
+    "correccion_historica_alcance_documentado_pendiente_critica": 2,
+    "repeticion_explicita_pendiente_critica": 1,
+    "transcripcion_historica_critica_documental_favorable": 1,
+    "promesa_no_documentada_retirada_pendiente_decision": 1
+  },
+  "mx_cotejo_previo": {
+    "pendiente": 765,
+    "parcial": 23,
+    "sin_texto": 4
+  },
+  "permiso_publico_documentado": 26,
+  "revision_parcial_registrada": 92,
+  "discrepancias_por_codigo": {
+    "D09_testigo_Intercede_con_reserva_expresa_matriz_dice_identificacion_pendiente": 549,
+    "D04_cotejo_previo_pendiente_con_registro_por_dia": 518,
+    "D13_hallazgo_unico_por_ID_estados_distintos_por_lengua": 51,
+    "D09_testigo_Intercede_con_reserva_expresa_matriz_dice_contacto_o_edicion_candidata": 43,
+    "D15_informe_citado_ausente_del_export_r2": 28,
+    "D05_matriz_afirma_exacto_sin_registro_por_dia": 13,
+    "D18_condicion_de_licencia_conocida_no_representable_en_matriz": 11,
+    "D14_hallazgo_estructura_correcta_pero_parrafos_difieren_entre_lenguas": 6,
+    "D16_registro_exacto_obsoleto_el_cuerpo_cambio_despues": 5,
+    "D17_exacto_referido_a_estado_previo_del_cuerpo_segun_texto_matriz": 4,
+    "D08_registro_exacto_completo_matriz_no_lo_refleja": 4,
+    "D20_estado_restaurada_critica_favorable_con_omision_pendiente_en_su_propio_texto": 2
+  },
+  "ids_con_entregas_coordinador": [
+    "012",
+    "015",
+    "025",
+    "033",
+    "071",
+    "077",
+    "096",
+    "100",
+    "104",
+    "114",
+    "122",
+    "132",
+    "135",
+    "151",
+    "161",
+    "176",
+    "178",
+    "189",
+    "195",
+    "200",
+    "210",
+    "240",
+    "269",
+    "270",
+    "271",
+    "272",
+    "274"
+  ],
+  "filas_con_entrega_coordinador": 73,
+  "cotejo_exacto_completo_por_dia_filas": 462,
+  "cotejo_exacto_completo_sin_informe_fila": 267,
+  "cotejo_exacto_completo_solo_mencion": 161,
+  "cotejo_exacto_completo_con_informe_fila": 34,
+  "ids_con_ficha_tanda": 264,
+  "docs_narrativos_escaneados": 198,
+  "dias_exactos_vigentes_hoy": 6119,
+  "dias_exactos_obsoletos": 38,
+  "filas_exactas_completas_y_vigentes_hoy": 457,
+  "dias_registro_externo_total": 6795,
+  "dias_exactos_registro_externo": 6256
+}
