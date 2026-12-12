@@ -2648,11 +2648,19 @@ internal fun NovenaDayView(
     val narrationText = remember(novena.id, currentLanguage, prayerText) {
         withoutCatechismUrls(novenaNarrationText(novena.id, currentLanguage, prayerText))
     }
+    val optionalNarration = remember(novena.id, currentLanguage, prayerText) {
+        reviewedOptionalNovenaNarration(novena.id, currentLanguage, prayerText)?.let(::withoutCatechismUrls)
+    }
+    var showOptionalAudio by remember(novena.id, activeDay, currentLanguage, prayerText) { mutableStateOf(false) }
     var showContextBeforeAudio by remember(novena.id, activeDay, currentLanguage, prayerText, editorialNote) { mutableStateOf(false) }
+    val listenConfirmed: () -> Unit = {
+        if (optionalNarration == null) onListen(narrationText, listenTitle)
+        else showOptionalAudio = true
+    }
     val listenAction: () -> Unit = {
         if (speaking) onStop()
         else if (noteBeforePrayer) showContextBeforeAudio = true
-        else onListen(narrationText, listenTitle)
+        else listenConfirmed()
     }
     val countBlocks = remember(novena.id, currentLanguage, prayerText) {
         novenaCountBlocks(novena.id, currentLanguage, paragraphs)
@@ -3066,7 +3074,7 @@ internal fun NovenaDayView(
                     label = currentLanguage.pick("Escuchar texto", "Listen to text", "Ouvir texto"),
                     onClick = {
                         showContextBeforeAudio = false
-                        onListen(narrationText, listenTitle)
+                        listenConfirmed()
                     },
                     modifier = Modifier.padding(horizontal = design.spacing.gutter),
                     fillWidth = true, tag = "novena_context_listen"
@@ -3074,6 +3082,26 @@ internal fun NovenaDayView(
             }) {
             Text(editorialNote, style = styles.callout, color = p.textPrimary,
                 modifier = Modifier.padding(horizontal = design.spacing.gutter))
+        }
+    }
+    if (showOptionalAudio && optionalNarration != null) {
+        AppSheet(
+            onDismiss = { showOptionalAudio = false },
+            title = currentLanguage.pick("Oraciones opcionales", "Optional prayers", "Orações opcionais"),
+            tag = "novena_optional_audio"
+        ) {
+            Column(Modifier.padding(horizontal = design.spacing.gutter), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                AppSecondaryCapsule(
+                    label = currentLanguage.pick("Escuchar texto completo", "Listen to complete text", "Ouvir o texto completo"),
+                    onClick = { showOptionalAudio = false; onListen(narrationText, listenTitle) },
+                    fillWidth = true, tag = "novena_optional_audio_full"
+                )
+                AppSecondaryCapsule(
+                    label = currentLanguage.pick("Escuchar sin las oraciones opcionales", "Listen without the optional prayers", "Ouvir sem as orações opcionais"),
+                    onClick = { showOptionalAudio = false; onListen(optionalNarration, listenTitle) },
+                    fillWidth = true, tag = "novena_optional_audio_skip"
+                )
+            }
         }
     }
     if (showReading) PrayerReadingSheet(currentLanguage) { showReading = false }
