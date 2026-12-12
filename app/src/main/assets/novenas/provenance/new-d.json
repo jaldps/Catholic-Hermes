@@ -104,16 +104,18 @@
                                   "pt":  ""
                               },
       "pastoralNote":  {
-                           "es":  "Mater Populi fidelis es una nota del Dicasterio para la Doctrina de la Fe aprobada por León XIV; el folleto conserva extractos. María intercede subordinada a Cristo (CEC 970). El relato del hallazgo pertenece a la tradición piadosa; no se garantiza un resultado.",
-                           "en":  "Mater Populi fidelis is a note of the Dicastery for the Doctrine of the Faith approved by Leo XIV; the booklet contains extracts. Mary intercedes in dependence on Christ (CCC 970). The finding account belongs to pious tradition; no outcome is guaranteed.",
-                           "pt":  "Mater Populi fidelis é nota do Dicastério para a Doutrina da Fé aprovada por Leão XIV; o folheto contém trechos. Maria intercede subordinada a Cristo (CIC 970). O relato do achado pertence à tradição piedosa; não se garante resultado."
+                           "es":  "Mater Populi fidelis es una nota del Dicasterio para la Doctrina de la Fe aprobada por León XIV; el folleto conserva extractos. María intercede subordinada a Cristo (CEC 970). El relato del hallazgo pertenece a la tradición piadosa; no se garantiza un resultado. D4, D5 y D7: aclaraciones separadas de los nn. 22, 28 y 38 de Mater Populi fidelis; se preservan literalmente los extractos del folleto y la edición ratificada.",
+                           "en":  "Mater Populi fidelis is a note of the Dicastery for the Doctrine of the Faith approved by Leo XIV; the booklet contains extracts. Mary intercedes in dependence on Christ (CCC 970). The finding account belongs to pious tradition; no outcome is guaranteed. D4, D5 and D7: separate clarifications of nos. 22, 28 and 38 of Mater Populi fidelis; the booklet excerpts and ratified edition remain verbatim.",
+                           "pt":  "Mater Populi fidelis é nota do Dicastério para a Doutrina da Fé aprovada por Leão XIV; o folheto contém trechos. Maria intercede subordinada a Cristo (CIC 970). O relato do achado pertence à tradição piedosa; não se garante resultado. D4, D5 e D7: esclarecimentos separados dos nn. 22, 28 e 38 de Mater Populi fidelis; preservam-se literalmente os trechos do folheto e a edição ratificada."
                        },
       "sources":  [
                       "Suyapa Medios, Novena a la Virgen de Suyapa 2026, folleto del 279 aniversario. https://www.yumpu.com/es/document/view/70905429/novena-suyapa-2026",
                       "Suyapa Medios, publicación de la novena 2025. https://www.suyapamedios.hn/blog/actualidad-4/novena-a-la-virgen-de-suyapa-2025-7534",
                       "Novena a la Virgen de Suyapa 2025, testigo textual de la oración preparatoria. https://www.studocu.com/latam/document/universidad-pedagogica-nacional-francisco-morazan/lectoescritura/novena-a-la-virgen-de-suyapa-2025-oraciones-y-reflexiones-diarias/129988115",
                       "Dicasterio para la Doctrina de la Fe, Mater Populi fidelis, 4-11-2025. https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_sp.html",
-                      "Catecismo de la Iglesia Católica, 970. https://www.vatican.va/archive/catechism_sp/p123a9p6_sp.html"
+                      "Catecismo de la Iglesia Católica, 970. https://www.vatican.va/archive/catechism_sp/p123a9p6_sp.html",
+                      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_en.html",
+                      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_po.html"
                   ]
   },
   {
