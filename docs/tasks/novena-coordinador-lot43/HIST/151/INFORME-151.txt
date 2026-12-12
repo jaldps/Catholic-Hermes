@@ -1,0 +1,36 @@
+INFORME 151 - Novena a Santa Cristina la Admirable - candidato trilingue (LOT43d, 12-12-2026)
+
+1. CUERPO VIGENTE Y PROCEDENCIA (R2 c153a912...6267)
+ Forma abreviada: cruz, 2 oraciones modernas (Oh Dios que concediste... / Oh gloriosa Santa Cristina...), marcador de peticion, PN, AM, Gloria, invocacion; igual los 9 dias; ES/EN/PT 1/1/1 unicos. Origen: catholicnovenaapp.com/Intercede (editorialSourceUrl). La matriz R2 lo marca enlace_completo_texto_local_abreviado: «Suplica moderna ausente, autor y permiso pendientes».
+
+2. EDICION HISTORICA ENCONTRADA (testigos, no impreso)
+ A) Miles Christi, «NOVENA EN HONOR A SANTA CRISTINA LA ADMIRABLE» (blog, entrada de nov. 2020) https://wwwmileschristi.blogspot.com/2020/11/novena-en-honor-santa-cristina-la-admirable.html - texto integro: acto de contricion; oracion para todos los dias; 9 relatos con fecha (15-23 de julio) y 9 oraciones; oracion final; V/R; oracion; rubricas (Estacion mayor, Credo, PN y AM por los que estan en pecado mortal). Ortografia modernizada, varias erratas de tecleo. Consulta 12-12-2026, HTTP 200.
+ B) Apostolado de la Piedad Popular, «NOVENA A SANTA CRISTINA LA ADMIRABLE VIRGEN Abogada de las Almas Benditas del Purgatorio y los pecadores arrepentidos, compuesta por el Rvdo. Padre Joseph Tercero, de la Compania de Jesus, Año 1726» (blog, 10-03-2018) https://apostoladopiedadpopular.blogspot.com/2018/03/novena-santa-cristina-la-admirable.html - solo oracion para todos los dias, 9 oraciones del dia, rubrica de D1 («Siete Padres nuestros, Aves Marias y Glorias, un Credo a la Santisima Trinidad y una Salve por las Animas del Purgatorio», V/R, oracion). Ortografia mas antigua («Mundo», «fé», «á», «Joseph»).
+ Relacion: las nueve oraciones del dia son palabra por palabra las mismas (con «fu Majestad» y «palios», «moletas», «beleces»... compartidos): comparten antecedente; la coincidencia NO es corroboracion independiente ni derecho.
+ No son el impreso: ni edicion, ni imprenta, ni paginas, ni aprobaciones (licencias, imprimatur) se transmiten.
+
+3. VIDA DE 1726 vs AUTORIA DEL NOVENARIO
+ - El prologo del novenario (Miles Christi) dice: «El Padre Dimas Serpi OFM en su libro intitulado Tratado del Purgatorio, al cap. 17, y el Padre Jose Tercero de la Sagrada Compania de Jesus, en el que escribio e imprimio en la Ciudad de la Puebla, el año de 1726 de la Vida y Prodigios de Santa Cristina Virgen la Admirable, expresionan [...], y dejando en sus doctas plumas tan debidos elogios, desea solo la devocion de quien este Novenario escribe...». Tercero y Serpi son fuentes citadas; el autor del novenario habla de si mismo en tercera persona. 
+ - Conclusiones: (i) terminus post quem 1726 (por la cita); (ii) la Vida y Prodigios de 1726 es de Tercero (segun el propio texto; no localizada); (iii) el novenario NO esta atribuido a Tercero por su propio texto; los rotulos «compuesta por Tercero, 1726» de los blogs son una atribucion posterior no verificable; (iv) autor, lugar y fecha del novenario: sin identificar. Prueba ejecutada: lectura del prologo. Citado: que la edicion de la Vida fuese de Puebla.
+ - Relato del cuerpo: sigue la tradicion hagiografica (Vita de Tomas de Cantimpre, c.1232, de la que viene el vuelo, el olfato, el Mosa, los hornos) con detalles propios: «Castillo de Leon/Laon», convento de Santa Catalina, Beatriz, Ibeta. Cantimpre no se ha consultado aqui; lo dicho es conocimiento general, no comprobado.
+ - Miles Christi: es el rotulo del blog («MILES CHRISTI RESISTENS») que alberga la transcripcion; no se ha comprobado vinculo con una institucion de nombre igual ni con una edicion impresa suya. Se cita como testigo web, no como editor.
+
+4. BUSQUEDA DE EDICION HISTORICA COMPLETA (resultado: no hallada)
+ Google Books API: 429 cuota; archive.org advancedsearch: 2 resultados no pertinentes; bdh.bne.es: 403; busquedas web («novenario Santa Cristina Puebla 1726», «Vida y prodigios de Santa Cristina Tercero», Biblioteca Nacional de Mexico, catalogo novohispano, Medina): ninguna ficha ni facsimil. Un resumen de busqueda cita un articulo de SciELO (Gertrudis la Magna en la Nueva España) que dice que circularon impresos devotos sobre Cristina en Madrid, Murcia, Mexico, Puebla, Lima en el siglo XVIII; no leido. No se identifico ninguna ficha de «Novenario de Santa Cristina».
+
+5. DERECHOS
+ Sin aviso de derechos visible en ambos blogs (12-12-2026). Sin licencia ni permiso individual ni publico. No se afirma dominio publico: texto antiguo de autor no identificado; la modernizacion ortografica del blog podria tener su propia autoria. No hay reserva expresa, asi que cumple el umbral del dueño para citar y seguir, con la salvedad anterior.
+
+6. TRANSCRIPCION Y TRADUCCION
+ ES: texto del testigo A tras 15 correcciones tipograficas (CHANGES); prologo omitido (resumido en la nota D1); las nueve oraciones cotejadas contra B. EN y PT: traduccion propia del ES (Coordinador/asistente), sin revision nativa; EN en registro moderno, comunes en el registro del cuerpo vigente; PT «tu» para la santa, «Vos» para Dios. Nombres: San Trudon = Sint-Truiden, Haebania = Hainaut (en la traduccion), Lieja = Liege, Mosa/Meuse; «Castillo de Leon» se traduce «Leon [Laon]» solo en el D9.
+
+7. DIFF POR DIA FRENTE A R2
+ Todos los dias: R2 (cruz, 2 oraciones modernas, PN/AM/Gloria, invocacion, cruz; ~313 palabras ES) -> candidato (~1 200 palabras ES D1; el relato del dia y la oracion cambian cada dia). Retirado: las 3 oraciones modernas. Conservado: 9/12 parrafos por idioma (cruces, marcador, PN, AM, Gloria, invocacion). D1-D5 llevan Estacion mayor; D6-D9 no (el testigo no la imprime), pero llevan PN+AM tras «pecado mortal».
+
+8. DUDAS
+ (a) «Estacion mayor» seis vs siete (B) y D6-D9; (b) «Santa Catalina» vs «Catarina»; (c) «Leon» vs «Laon»; (d) si el texto modernizado de Miles Christi conserva las rubricas originales; (e) mantener o no la cruz inicial de R2 ademas de «Por la senal»; (f) indulgencias: «Estacion mayor... muchas Indulgencias concedidas» es referencia historica, no concesion vigente: no se afirma.
+ Tambien: este cuerpo reemplaza una oracion tradicional de 3 parrafos por un novenario de ~12 500 palabras por idioma sumando los 9 dias (por día se repiten los comunes); la carga de lectura es grande.
+
+9. SHA-256
+ 151-candidate.json  0a168c0b98d698c66c1a46626a6fb1a1c380cc6e7b9215e6d634b9998a8d7b21
+ 151-base-r2.json    c153a912dc8c8640f3dccdc659d9f93579394a4bb6eb7c41a6c1b2315e2a6267

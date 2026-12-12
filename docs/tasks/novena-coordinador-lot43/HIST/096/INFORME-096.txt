@@ -1,0 +1,39 @@
+INFORME 096 - Novena a San Juan Bosco - candidato trilingue (LOT43d, 12-12-2026)
+
+1. FUENTE ELEGIDA
+ Titulo: «Novena a San Juan Bosco». Editor: Caballeros de la Virgen (Tocancipa, Colombia, segun la pagina principal del sitio). Formato: PDF 1080x1920 pt, 14 paginas.
+ URL: https://caballerosdelavirgen.org/wp-content/uploads/2025/01/NOVENA-A-SAN-JUAN-BOSCO.pdf  (consulta 12-12-2026, HTTP 200, 23 774 288 bytes, SHA-256 bc686516d0da58d26cd4e1ef509e18a14f0fcc7dadea271fc503515d0769c129).
+ Fecha: metadato de creacion 14-01-2025 (Adobe Illustrator 28.7); Last-Modified HTTP 22-01-2025. Autor del texto: no indicado. Editor responsable: Caballeros de la Virgen (redes en p.14).
+ Paginas: p.1 portada; p.2 oracion para todos los dias; pp.3-11 dias 1-9 (Reflexion + Oracion); p.12 oracion final para todos los dias; p.13 consagracion; p.14 redes sociales/donacion.
+ Aviso de derechos: ninguno en el PDF (texto extraido y pp.3 y 14 renderizadas) ni localizado en la pagina principal del sitio. NO es reserva expresa; tampoco es permiso. Condiciones de licencia: no hay. Permiso publico: no encontrado. Permiso individual: ninguno (no se contacto). La eleccion procede de la decision editorial de Jose/Chaty (R2 ya enlazaba este PDF); no se infiere licencia.
+ Identidad: es una novena moderna de una asociacion laical; no es el ciclo salesiano de nueve particulares (Eucaristia, Auxiliadora, Iglesia y Papa...) ni una novena de Don Bosco. No se atribuye a Don Bosco ninguna novena postuma. Las citas de Don Bosco dentro de las reflexiones (D1 sueno de los 9 anos, D4, D5, D6, D8) las da el impreso sin referencia; no se han verificado en fuentes salesianas.
+ Relacion con otras familias: la reflexion del D9 reutiliza ideas del texto «Oracion para obtener una gracia» salesiano (privaciones, enfermedades, calumnias, persecuciones): sugiere dependencia, no verificada.
+
+2. RUBRICA AMBIGUA «Avemaria, Dios te Salve» - RESUELTA POR DOCUMENTO
+ - El PDF elegido prescribe «Padre Nuestro, Ave Maria y Gloria» (p.2): tres oraciones, nada mas.
+ - EWTN ES (novena-a-san-juan-bosco), rubrica literal: «Se reza un Padrenuestro, Avemaria, Dios te Salve y Gloria.» en cada dia; no hay texto de una oracion distinta; EWTN EN/PT (testigo de R2) prescriben un Our Father, Hail Mary y Glory Be.
+ - Il Giovane Provveduto (ed. 1951, §2): sin Pater/Ave/Salve en la rubrica, solo Deus in adiutorium y Gloria tras cada particular (WebFetch resumido; citado).
+ - Ninguna fuente examinada prescribe la Salve Regina ni otra «Dios te salve» distinta. «Dios te salve, Maria» es la formula espanola tradicional del Avemaria, de modo que la rubrica de EWTN ES nombra dos veces la misma oracion (lectura propia; no certificada por la fuente).
+ - Resolucion aplicada: PN + AM + Gloria, una vez cada una, en su posicion; la rubrica antigua desaparece con la familia que la contenia.
+
+3. QUE SE COMPROBO DE VERDAD Y QUE NO
+ Comprobado: descarga y lectura integra del PDF; ausencia de ©/derechos en su texto; transcripcion ES == PDF (0 diferencias de palabras); aspecto de p.3 y p.14; estructura JSON; ida y vuelta del script; Il Giovane Provveduto 1847 (PDF donboscosanto.eu): indice sin novena a Bosco; EWTN ES rubrica (resumen).
+ Citado/no comprobado: todo lo del archivo salesiano, Smithsonian ref589 (403), donbosco.press (reserva expresa, de R2), 1940/1951 (resumen WebFetch), contenido/fecha del ejemplar Vidal.
+ Smithsonian: americanhistory.si.edu/collections/archival-item/sova-nmah-ac-0712-ref589 -> 403; si.edu/object/archives/components/sova-nmah-ac-0712-ref589 -> 403; sova.si.edu/record/NMAH.AC.0712/ref589 -> 403 «Smithsonian site temporarily unavailable». La busqueda web solo confirmo que la coleccion Vidal (1592-1992, NMAH Archives Center) guarda oraciones y novenas en la serie 5.1 y que ref591 es otra pieza («Oracion a Juan de la Conquista»); ref589 no se pudo leer.
+
+4. TRADUCCIONES
+ EN y PT: traduccion propia del ES por el Coordinador (asistente), no oficial ni de editor alguno; sin revision de hablante nativo. EN en registro moderno («you»); las oraciones comunes PN/AM/Gloria conservan el registro del cuerpo vigente («thee/thy»); PT usa «tu» para el santo y el registro del cuerpo vigente en las comunes («vos»). Citas atribuidas a Don Bosco traducidas del ES del impreso, no de fuente salesiana.
+
+5. DIFF POR DIA FRENTE A R2 (identico en los 9 dias salvo D9)
+ R2 ES: oracion inicial salesiana (3 «Te damos gracias»), «Oracion para obtener una gracia», rubrica, «Oracion a Don Bosco», todo repetido 9 dias; R2 EN/PT: forma breve repetida 9 dias.
+ Candidato: comunes + reflexion y oracion propias del dia (9 distintas) + oracion final; D9 anade la consagracion. Parrafos de R2 conservados verbatim en D1: ES 5/37, EN 8/11, PT 8/11 (cruces, marcador, PN/AM/Gloria; en ES las comunes se toman de la forma comun del catalogo). Texto por dia D1: ES 583 palabras (antes 507), EN 609 (253), PT 563 (232).
+ Cada parrafo retirado esta enumerado en CHANGES y se recupera con el script.
+
+6. DUDAS
+ - ¿Sustituir tambien EN/PT? Lo hice para que las tres lenguas sean una sola familia y para no depender de EWTN/Intercede; si Chaty prefiere conservar la forma breve EN/PT, bastaria reutilizar R2 en esos dos campos (candidato B no generado).
+ - Uso de «tu/vos» mezclado del original: conservado.
+ - Consagracion solo en D9 (decision propia).
+
+7. SHA-256
+ 096-candidate.json  a91dc2dc33365189947966600c5ab2ee93730de6fcfcfd73884c394580bd2ae3
+ 096-base-r2.json    1610ca6cb1a6209df1fd37498c95ad62dfa7a72863b5be2eedfe7a733208275f

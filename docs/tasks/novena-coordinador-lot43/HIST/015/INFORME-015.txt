@@ -1,0 +1,46 @@
+Base: copia R2 en r2/ (cuerpo vigente app/src/main/assets/novenas/015.json). Nada se escribió fuera de out/015/ salvo material de trabajo en el scratchpad. No se modificó /home/user/catholic-hermes, ni R2, ni Gradle, ni se contactó a nadie.
+Archivos en out/015/: 015-candidate.json (candidato completo, 9 días, es/en/pt), 015-r2-original.json (copia exacta del vigente), apply_revert_015.py (python3 -I, check|apply|revert --target <ruta>/015.json).
+
+INFORME 015 - Novena a la Virgen del Carmen / Nossa Senhora do Carmo (fecha de trabajo 2026-12-12)
+
+RESULT
+Candidato trilingüe completo, ACTIVABLE por decisión de Chaty: sustituye la familia vigente por la novena histórica de D. Joana Tereza de Noronha e Nápoles, «Novena da Amabilissima Senhora de Monte Carmelo», Lisboa, Of. de Pedro Ferreira, 1747, BNP R. 28079//12 P., https://purl.pt/39662, nueve días propios distintos en PT, con traducciones propias ES/EN. Es el candidato Noronha 1747 del coordinador (lot33/lot41) ya anotado en R2 (015-noronha-1747-annotated.json, SHA-256 5e0c09bb...), empaquetado con script reversible y verificado de nuevo contra el facsímil. El contenido del candidato es idéntico, byte a byte tras parsear, al anotado de R2; lo nuevo es la verificación independiente, el empaquetado, la tabla de pérdidas y la decisión recomendada.
+
+Qué omitía el vigente (R2, SHA-256 5ab2f464...):
+- PT: el MISMO bloque abreviado de la familia Peregrinus/MBC repetido en los 9 días (prayer_distintos=1); faltaban las nueve meditaciones y la letanía de esa familia, cuyo origen impreso no se localizó y cuyos testigos completos llevan reserva expresa (© / «todos os direitos reservados»).
+- ES: nueve propias de la familia EWTN/carmelitas descalzos, con comunes desarrollados; EN: otra edición de nueve propias. Las tres lenguas eran de tres familias distintas.
+El candidato resuelve la omisión PT materialmente y unifica las tres lenguas en UNA edición histórica completa.
+
+CHANGES (frente a R2, por día 1-9)
+- meditation y prayer (es/en/pt) reemplazados por la propia de cada día de Noronha 1747 + bloque común impreso («Três Ave-Marias e uma Salve Rainha» / «Soberana Senhora, Mãe e formosura do Carmelo...» / «ORAÇÃO: Ó Rainha poderosa...»). Rúbrica impresa «O mais como no primeiro dia.» solo en D2; en D3-D9 el bloque común se ofrece sin presentarla como impresa (decisión interpretativa heredada del coordinador, declarada en la nota).
+- editorialNote (es/en/pt) y editorialSourceUrl/Urls -> https://purl.pt/39662; editorialNoteBeforePrayer=true (clave ya usada por 003, 135 y 240 en R2).
+- Días: D1 Providencia/Pastora del Carmelo; D2 vara y santa Emerenciana; D3 aparición al Pontífice; D4 altar en vida mortal; D5 maravillas del escapulario; D6 esperanza y purgatorio; D7 Órdenes, Jacob/José; D8 imagen de piedra; D9 señal de salvación (según el informe del coordinador; D1, D4, D5 y D9 comprobados por mí contra imagen).
+PÉRDIDAS si se activa (decisión de producto, no mezcladas): ES EWTN (acto de contrición, oración inicial «Oh Virgen María, Madre de Dios y Madre también de los pecadores...», nueve propias EWTN); EN nueve propias vigentes; PT «Sacratíssima Senhora...», jaculatória, Oremus latín/PT y señal de la cruz de apertura/cierre. La señal de la cruz y el marcador de petición NO existen en el impreso de 1747 y no se añadieron.
+Las traducciones ES/EN son propias (del PT modernizado), no de una edición. Revisión por muestreo: leí ES D1, EN D2 y PT D4/D5 contra el PT; no hice relectura completa ES/EN.
+
+VALIDATION
+Ejecutado hoy (no citado):
+- Descargué https://purl.pt/39662/2/ (HTTP 200, 7 769 318 bytes): SHA-256 4338aab4e7ba487d6222e0ef25ee019267c3faedc8754c634cf955bb40293563, igual al registrado por el coordinador; 24 páginas-imagen, Creator Adobe Acrobat 21.5, sin capa de texto.
+- Ficha purl.pt/39662 (HTTP 200, leída hoy): «Novena da ... Senhora do Monte Carmelo / Joana Tereza de Noronha e Napoles. - Lisboa : Na Offic. de Pedro Ferreira 1747. - 1 vol. ; 11 cm. Cota do exemplar digitalizado: r-28079-12-p. Cópia pública». Sin aviso de derechos ni condiciones de reutilización en esa ficha. Registro de la web institucional con CC BY 4.0 (citado del informe previo; NO consta que alcance a las digitalizaciones). Sin reserva expresa visible; no se afirma dominio público de la digitalización ni permiso individual; la obra es de 1747.
+- Rasterizado e inspección visual de las imágenes 10 (D1, «...Redenção do Mundo. Ela foi a formosíssima Pastora... mãço Cordeirinho... Três Ave Marias, e huma Salve Rainha»), 15 (D5, «Ó Quantas são, prodigiosa Senhora... Levainos também») y 19 (D9, «...dizeres era sinal de salvação... FIM»): coinciden con el PT del candidato salvo la modernización ortográfica declarada. NO leí las 11 imágenes completas ni revisé D2, D3, D6, D7 y D8 contra imagen en esta ronda (sí el coordinador, citado).
+- Ejemplar: montaje de tiras recortadas sobre hojas en blanco; algunas lecturas inciertas («mãço/manso», cola «tastes/caltes» de D1, «lhe assistis», «haveis particularizar»). No se afirma integridad material.
+- Estructura y formato: días=9 dayNumbers=[1, 2, 3, 4, 5, 6, 7, 8, 9]
+claves por día: iguales entre días ; campos extra frente a R2: ['editorialNoteBeforePrayer']
+es/en/pt no vacíos en meditation, prayer y editorialNote: True
+meditation == prayer en todos los días: True
+texto distinto entre días (prayer, es/en/pt): {'es': 9, 'en': 9, 'pt': 9}
+campos que cambian frente a R2 por día: [(1, ['editorialNote', 'editorialNoteBeforePrayer', 'editorialSourceUrl', 'editorialSourceUrls', 'meditation', 'prayer']), (2, ['editorialNote', 'editorialNoteBeforePrayer', 'editorialSourceUrl', 'editorialSourceUrls', 'meditation', 'prayer']), (3, ['editorialNote', 'editorialNoteBeforePrayer', 'editorialSourceUrl', 'editorialSourceUrls', 'meditation', 'prayer']), (4, ['editorialNote', 'editorialNoteBeforePrayer', 'editorialSourceUrl', 'editorialSourceUrls', 'meditation', 'prayer']), (5, ['editorialNote', 'editorialNoteBeforePrayer', 'editorialSourceUrl', 'editorialSourceUrls', 'meditation', 'prayer']), (6, ['editorialNote', 'editorialNoteBeforePrayer', 'editorialSourceUrl', 'editorialSourceUrls', 'meditation', 'prayer']), (7, ['editorialNote', 'editorialNoteBeforePrayer', 'editorialSourceUrl', 'editorialSourceUrls', 'meditation', 'prayer']), (8, ['editorialNote', 'editorialNoteBeforePrayer', 'editorialSourceUrl', 'editorialSourceUrls', 'meditation', 'prayer']), (9, ['editorialNote', 'editorialNoteBeforePrayer', 'editorialSourceUrl', 'editorialSourceUrls', 'meditation', 'prayer'])]
+script: apply -> "applied; sha256 d44a7e5ef35f003a95abfa6ceb17a784684b5b160f774436cdf20ebac7d63cb5" ; apply otra vez -> "already applied (no change)" ; revert -> "reverted; sha256 5ab2f464af4c604828cc18297f08970feea55c0ee893bcdcf777e339bea8d95f" ; revertido == R2 byte a byte: True
+- Hashes:   r2 original: 5ab2f464af4c604828cc18297f08970feea55c0ee893bcdcf777e339bea8d95f
+  candidato (2 espacios, LF): f2c9cb922ec534a48de22f1cc5e622a0b25c72ca921e65631c8d20c1217c0bcb
+  script: 5f4610453e8254d006ec6e0c8218e697e84326fe88e403f5f2b7e0bed26a3574
+
+BLOCKERS / DECISIONES
+1. Decisión editorial (delegada): activar el candidato sustituye tres familias por una; el índice (título ES «Novena a la Virgen del Carmen», EN «Our Lady of Mt. Carmel Novena», PT «...Escapulário») sigue válido. Es una novena breve (una oración por día), no meditaciones largas.
+2. Revisión humana de la transcripción PT completa contra las 11 imágenes (rastro: purl.pt/39662/2/, imágenes 9-19) y de ES/EN completos.
+3. Alcance de «o mais como no primeiro dia» para D3-D9 (interpretación declarada en la nota).
+4. Sin validación en dispositivo ni revisión eclesiástica; ninguna aprobación se afirma.
+5. Alternativa si Chaty prefiere conservar las familias ES/EN: aplicar solo los campos pt del candidato (los campos pt de este candidato son autónomos); no probado como script distinto.
+
+
+SHA-256 de 015-candidate.json: f2c9cb922ec534a48de22f1cc5e622a0b25c72ca921e65631c8d20c1217c0bcb

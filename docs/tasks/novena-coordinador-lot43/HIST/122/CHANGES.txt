@@ -1,0 +1,10 @@
+122 - CAMBIOS frente a R2: 36 campos-día (9 días x meditation, prayer, editorialNote, editorialSourceUrl)
+Campos tocados: meditation, prayer (identicos entre si, como en R2), editorialNote (3 idiomas), editorialSourceUrl. Sin cambios: theme, scripture, intentionGuidance, editorialNoteBeforePrayer(+Languages), dayNumber, y el resto de parrafos.
+
+A. RESTAURACION (omision acreditada en el folleto SMC), todos los dias D1-D9, ES/EN/PT:
+  A1. Tras "(mention request here...)" se insertan dos parrafos: "and intercede for us before the throne of Mercy and Grace so that, as we experience the help of Heaven, we may be encouraged to live and proclaim the Gospel here on earth." + "Amen."  (ES "y intercede por nosotros ante el trono de la Misericordia y de la Gracia..."; PT "e intercedei por nós diante do trono da Misericórdia e da Graça...").
+  A2. Antes de "Saint Pedro Calungsod, pray for us!" (tras la rubrica de pausa meditativa) se insertan "Closing Prayer" (ES "Oración final", PT "Oração final") y el texto de la Oracion final (Almighty and ever-living God, you are glorified in your saints ... join San Pedro in praising your Name forever in heaven. Amen.).
+  Posicion verificada: indice 4-5 y n-5..n-4 de la lista de parrafos; el script lo exige.
+B. NOTAS/PROCEDENCIA: D1 EN/ES/PT reescrita (procedencia SMC, aviso de derechos del PDF vs. sitio, sin licencia afirmada, Basilica solo para localizar, variantes no aplicadas, traducciones propias, autoria no declarada). D2,D3,D4,D6,D7: se sustituye la frase "Full opening continuation and closing in the linked edition" por "restaurada del folleto SMC (ver dia 1)". D5,D8,D9: se anade esa frase al final conservando integra la nota pastoral.
+C. editorialSourceUrl (9 dias): de la pagina de la Basilica (reserva expresa) a la URL del PDF SMC. La Basilica se sigue citando en la nota solo como cotejo.
+Reversion: python3 -I apply_122.py revert 122.json devuelve exactamente R2 (verificado, sha f606c78e...).

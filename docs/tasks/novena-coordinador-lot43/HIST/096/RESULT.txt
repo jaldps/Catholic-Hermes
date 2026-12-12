@@ -1,0 +1,10 @@
+RESULT 096 (novena-a-san-juan-bosco) - LOT43d, 12-12-2026, base R2 body SHA-256 1610ca6c...275f
+
+Entrega: ACTIVO CANDIDATO trilingue completo (9 dias) con la edicion elegida «Novena a San Juan Bosco», Caballeros de la Virgen
+(PDF de 14 pp., localizado y descargado; 23 774 288 bytes; SHA-256 bc686516d0da58d26cd4e1ef509e18a14f0fcc7dadea271fc503515d0769c129).
+- ES: transcripcion fiel (comprobada palabra por palabra contra el texto del PDF: 21/21 bloques sin diferencias).
+- EN y PT: traduccion PROPIA (declarada) a partir del ES.
+- Script reversible: out/096/apply_revert_096.py (viaje de ida y vuelta probado: byte-identico a R2).
+- No se atribuye a Don Bosco ninguna novena postuma. La rubrica ambigua queda resuelta por documento (ver INFORME).
+Decision que corresponde a Chaty: ver BLOCKERS (derechos del PDF no acreditados; sustituye la forma abreviada anterior).
+Candidato: out/096/096-candidate.json  SHA-256 a91dc2dc33365189947966600c5ab2ee93730de6fcfcfd73884c394580bd2ae3

@@ -1,0 +1,13 @@
+189 - VALIDACION
+EJECUTADO hoy (2026-12-12), con descarga propia:
+ - E1 PDF (sha256 925a1a4f...ffca, 148300 bytes): pdftotext; 0 hallazgos de copyright/(c)/reserved; las tres peticiones EN estan contenidas literalmente en pdftotext -raw (script); D9 imprime "favor when granted," y termina "Amen." sin "We pray especially for".
+ - E2 blog 2012 (sha256 75f77ec1...ab1a): sin (c) visible en el texto de la entrada; D9 "favour, when granted,".
+ - P1 PDF (sha256 4f260ff0...fb, 178716 bytes, 19 pags.): sin (c)/direitos reservados; D5 y D8 cotejados; metadatos: autor de archivo nombra a una persona privada (no se transcribe).
+ - P2 blog (sha256 be8ac883...bcac): sin (c) visible; contiene "Rezar 1 Pai Nosso; 10 Ave-Marias e 1 Gloria ao Pai".
+ - Texto PT D5 coincide con P1 salvo "DEUS" (mayuscula de P1); y con P2.
+ - Diffs PT vigente vs P1/P2 por script (tokenizado), resultados en CHANGES C.
+ - Round-trip del serializador: R2 189.json byte a byte. apply -> cmp candidato OK; revert -> cmp R2 OK.
+ - Busqueda web del origen del texto "Glorious St Rita" y "Rita, alegria dos pais na velhice": sin edicion anterior a 2012 localizada; Recanto das Letras 403; santaritadacascia.org y covenantcatholic.org leidas sin hallar el texto (covenantcatholic: (c) expreso).
+CITADO, NO COMPROBADO: titular y edicion original de los parrafos diarios EN y PT; permisos de E1/E2/P1/P2 (sin aviso visible no es licencia ni permiso individual); que E1 sea parroquial; aprobacion eclesiastica; lectura nativa PT/EN; cual es la cantidad original de Ave-Marias.
+Sin Gradle ni tests (prohibido).
+SHA-256: 189-candidate.json c973ae9fe2473e2a0b6d3463c8a7735e6a85581064d5c28289f4bd3bdca58c0a

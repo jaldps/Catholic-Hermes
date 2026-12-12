@@ -1,0 +1,46 @@
+Base: copia R2 en r2/ (cuerpo vigente app/src/main/assets/novenas/025.json). Nada se escribió fuera de out/025/ salvo material de trabajo en el scratchpad. No se modificó /home/user/catholic-hermes, ni R2, ni Gradle, ni se contactó a nadie.
+Archivos en out/025/: 025-candidate.json (candidato completo, 9 días, es/en/pt), 025-r2-original.json (copia exacta del vigente), apply_revert_025.py (python3 -I, check|apply|revert --target <ruta>/025.json).
+
+INFORME 025 - María, Reina de los Apóstoles / Pentecostés (fecha de trabajo 2026-12-12)
+
+RESULT
+Candidato trilingüe completo y ACTIVABLE por decisión de Chaty: alternativa HISTÓRICA completa de preparación a Pentecostés, en lugar de la forma moderna abreviada (la misma oración repetida nueve días, con dos párrafos ausentes en los tres testigos modernos y autor/permiso sin identificar). Fuente: «Ten days' preparation for the Festival of Pentecost, by Father Felix, S. J. (Translated from a French Manuscript)», en «The Sodalist's Friend» («containing a collection of meditations and prayers compiled and translated from approved sources, for the use of members and leaders of confraternities», SS. C. J. M., dedicado a los «Children of Mary», «published with the approbation of the Rt. Rev. Bishop of Philadelphia» según la portada), Philadelphia, Peter F. Cunningham, 1861, pp. 67-93 (días 1-9: pp. 67-90). Escaneo NYPL en archive.org: https://archive.org/details/socialistsfriend00phil (el catálogo de archive.org titula la obra «The Socialist's friend»; la portada impresa dice «The Sodalist's Friend», comprobado en imagen). El elemento declara «NOT_IN_COPYRIGHT» (metadato de archive.org, citado). Autor: el P. Félix, S.J. (el impreso no da más datos; no investigué su identidad); el texto es una traducción de un «manuscrito francés», no de un libro publicado identificado.
+Qué omitía el vigente (R2, SHA-256 43b56b7e...): una sola oración (Cenáculo/Apóstoles, tomada de catholicnovenaapp.com), la misma los 9 días (prayer_distintos=1 por idioma), sin las dos invocaciones del testigo moderno completo. El candidato da NUEVE meditaciones propias distintas, de ~4 000 caracteres por día e idioma.
+
+Estructura de cada día en la fuente (se conserva): estrofa latina de la secuencia «Veni Sancte Spiritus» con su versión inglesa en verso; Meditación en tres puntos; Examen (con tema); Reforma; Aspiración. D1 invita explícitamente a imitar a los discípulos y a María en el Cenáculo; D5 pide un avemaría diaria a la Inmaculada Concepción; D9 trata los dones de fortaleza, piedad y temor y ofrece una aspiración alternativa a la Virgen. Temas del examen: recogimiento, afectos desordenados, indolencia, respeto humano, inconstancia, obstinación, tibieza, presunción.
+
+CHANGES (frente a R2, cada día 1-9)
+- meditation y prayer (es/en/pt): texto nuevo = señal de la cruz + Amén + marcador de petición (párrafos vigentes de R2, sin cambio) + día de Félix + Padre nuestro, Avemaría, Gloria (párrafos vigentes) + señal de la cruz final. SE RETIRA de R2: el párrafo modernos «Tú que alimentaste a la Iglesia naciente...» (tres párrafos propios) y la invocación «María, Reina de los Apóstoles, ruega por nosotros» (no figura en Félix).
+- editorialNote (es/en/pt): D1 con fuente, edición, páginas, límites y traducciones; D2-D9 una línea con el número de día; D8 añade precisión pastoral (docilidad como «señal de predestinación» y «reprobación final» son expresiones de su época; CEC 1861). editorialSourceUrl -> https://archive.org/details/socialistsfriend00phil.
+- Transcripción EN: del OCR de archive.org con corrección manual de errores evidentes (p. ej. «Grod/Grhost»->God/Ghost, «chancre»->change, «withont», citas latinas; comillas normalizadas; guiones de salto de línea unidos). Estrofas latinas normalizadas a latín litúrgico (impreso: «anima», «raduim», «sestu»), la estrofa EN del impreso se conserva. Citas bíblicas con la numeración del impreso (Vulgata: «Ps. 72», «3 Kings 19», «Ps. 142»); no se convirtieron.
+- ES/PT: traducción propia desde el inglés y, para las estrofas, desde el latín (ES tú / PT vós; PT «tu» para la propia alma). Las citas latinas del impreso se conservan en latín. «Reformation» se traduce «Reforma» y «Aspiration» «Aspiración/Aspiração» (literal).
+- D9: el impreso repite como cabecera la estrofa del D1 («Veni Sancte Spiritus»...); se conserva tal cual, con «radium» corregido (impreso «raduim»). Observación, no enmienda.
+
+VALIDATION
+Ejecutado hoy (no citado):
+- Descargué el PDF (21 631 944 bytes, SHA-256 aaff7e3be6f36feec28dd04c48d2b89d332a9978a7ebbd873185176d2e0d03f9, 448 págs.) y el texto OCR; los días 1-10 y sus páginas (PDF 77-100) localizados con pdftotext.
+- Inspección visual de: portada (PDF 11); p. 71 (PDF 81: fin de D2, aspiraciones, inicio de D3); p. 77 (PDF 87: fin de D4, inicio de D5); p. 88 (PDF 98: inicio de D9). Hallazgos: comillas del impreso «Lord that I may see!» sin coma (corregido en el candidato tras la inspección); D2 rotula «Aspirations» en plural (aplicado); D4 termina «holy Spirit.»; estrofa de D3 impresa «Dulcis hospes anima» (normalizada a «animæ» en la cabecera latina); D9 cabecera repetida del D1.
+- NO verifiqué contra imagen el resto de las páginas (aprox. 20 de 24 págs. de los días 1-9). El EN depende del OCR corregido a mano; pueden quedar errores de OCR no vistos (hice un barrido de palabras raras y corregí los hallados).
+- ES/PT: leídos al escribirlos; sin segunda lectura; sin revisor humano.
+- Estructura y formato: días=9 dayNumbers=[1, 2, 3, 4, 5, 6, 7, 8, 9]
+claves por día: iguales entre días ; campos extra frente a R2: []
+es/en/pt no vacíos en meditation, prayer y editorialNote: True
+meditation == prayer en todos los días: True
+texto distinto entre días (prayer, es/en/pt): {'es': 9, 'en': 9, 'pt': 9}
+campos que cambian frente a R2 por día: [(1, ['editorialNote', 'editorialSourceUrl', 'meditation', 'prayer']), (2, ['editorialNote', 'editorialSourceUrl', 'meditation', 'prayer']), (3, ['editorialNote', 'editorialSourceUrl', 'meditation', 'prayer']), (4, ['editorialNote', 'editorialSourceUrl', 'meditation', 'prayer']), (5, ['editorialNote', 'editorialSourceUrl', 'meditation', 'prayer']), (6, ['editorialNote', 'editorialSourceUrl', 'meditation', 'prayer']), (7, ['editorialNote', 'editorialSourceUrl', 'meditation', 'prayer']), (8, ['editorialNote', 'editorialSourceUrl', 'meditation', 'prayer']), (9, ['editorialNote', 'editorialSourceUrl', 'meditation', 'prayer'])]
+script: apply -> "applied; sha256 ff135a34cdd91a8dfb0d22ba3dd771d270dcee1294e8334df31798597c155e4e" ; apply otra vez -> "already applied (no change)" ; revert -> "reverted; sha256 43b56b7eb56be9c828fb88c520e89f40fbeaff29658ac993376459118a50f3ac" ; revertido == R2 byte a byte: True
+- Hashes:   r2 original: 43b56b7eb56be9c828fb88c520e89f40fbeaff29658ac993376459118a50f3ac
+  candidato (2 espacios, LF): 2bbfe2c318709fb3c7623baf8f5ef16af253264dfebd37da9e3a574184909b01
+  script: 15916ee1b5a78af35ff5f534b7e33519be4886a7f02ca755e8175389738b78aa
+
+Derechos y condiciones: obra de 1861 (EE. UU.); sin aviso de reserva visible en las páginas inspeccionadas (portada: «Entered according to Act of Congress, in the year 1860, by Peter F. Cunningham» = registro de 1860, no reserva vigente). Escaneo NYPL/Google/archive.org: no inspeccioné condiciones de uso del archivo; no se afirma dominio público ni permiso individual.
+
+BLOCKERS / DECISIONES
+1. DÍA 10: la fuente es de DIEZ días («Ten days' preparation»); el cuerpo de la app admite 9. Se dan días 1-9; el día 10 (reforma y aspiración con la Virgen y el Cenáculo) queda fuera: texto OCR sin corregir en out/025/day10-source-OCR-EN.txt para decisión de Chaty/Jose (p. ej. añadirlo a D9 o a una víspera). No lo traduje.
+2. IDENTIDAD: el índice titula la novena «Novena a María, Reina de los Apóstoles» (patrón: consuelo, oración fecunda, conversión, efusión del Espíritu Santo). El candidato es una preparación a Pentecostés al Espíritu Santo con referencias a María y al Cenáculo en D1, D5, D9 y D10. Propuesta (NO aplicada; index.json fuera de alcance): conservar «María, Reina de los Apóstoles» solo si Chaty decide que el marco mariano del Cenáculo basta; o retitular a «Novena al Espíritu Santo (preparación de Pentecostés)» / «Novena to the Holy Spirit (Preparation for Pentecost)» / «Novena ao Espírito Santo (preparação para o Pentecostes)». Decisión editorial delegada, no mía.
+3. Estilo: texto ascético decimonónico, largo (~4 000 caracteres por día) y con lenguaje severo (infierno, reprobación); se conserva íntegro; revisar si la lectura es práctica en móvil.
+4. Revisión humana de la transcripción EN completa y de las traducciones ES/PT; sin validación en dispositivo ni aprobación eclesiástica (la portada cita aprobación del obispo de Filadelfia; no es una aprobación a mi cargo).
+5. Alternativa más corta (no preparada): forma de Leo XIII para la novena de Pentecostés (Veni Creator con letanías o Rosario) citada en «Our Favorite Novenas» (Benziger 1897; datos de imprimatur y páginas anotados en una lectura previa, no reverificados hoy), solo instrucción y oraciones comunes, sin nueve propias; no preparada porque la edición de Félix es completa.
+
+
+SHA-256 de 025-candidate.json: 2bbfe2c318709fb3c7623baf8f5ef16af253264dfebd37da9e3a574184909b01

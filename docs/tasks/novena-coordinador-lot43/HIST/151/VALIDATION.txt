@@ -1,0 +1,9 @@
+VALIDATION 151
+EJECUTADO (esta sesion):
+- curl 200 de wwwmileschristi.blogspot.com (nov. 2020) y apostoladopiedadpopular.blogspot.com (10-03-2018); extraccion de texto; busqueda de «©/copyright/derechos reservados/todos los derechos»: ninguno en ambos cuerpos de pagina (el pie de Blogger no tiene reserva). laverdadcatolica9.wordpress.com: HTTP 429, no leido.
+- Comparacion palabra a palabra de las 9 oraciones del dia (Apostolado vs candidato ES): ratio 1,0 en D1-D7, D8 «fu/su», D9 «Catarina/Catalina» (la diferencia grande que aparece en D9 es el pie del blog). Prueba de que ambos comparten la fuente.
+- Estructura JSON: 9 dias, mismas claves y orden que R2, scripture/theme/intentionGuidance identicos, meditation==prayer, marcador de peticion en 27/27, cruz inicial y final de R2 intactas, razon de longitudes EN/ES y PT/ES 0,8-1,3, formato compacto+LF como R2.
+- Script apply/revert: check/apply/apply(rechaza)/revert, byte-identico a R2.
+- Busquedas: Google Books API (429 cuota diaria), archive.org advancedsearch («cristina AND admirable»: 2 resultados irrelevantes), bdh.bne.es (403), busquedas web de «Vida y prodigios de Santa Cristina» Puebla 1726 / Tercero / novenario novohispano: sin ficha ni facsimil.
+CITADO, NO COMPROBADO: que Tercero publicase en Puebla en 1726 la Vida (lo dicen el prologo del novenario y los blogs); Dimas Serpi, Tratado del Purgatorio cap. 17 (citado por el texto); cultos novohispanos (articulo SciELO sobre Gertrudis la Magna menciona impresos sobre Cristina en Madrid, Murcia, Mexico, Puebla, Lima: lo dice el resumen de busqueda, no lo lei).
+NO EJECUTADO: Gradle, lector (contadores PN/AM/Gloria, rubricas de «seis», «siete», Credo), audio, capturas, revision competente, cotejo EN/PT por hablante nativo, cotejo contra impreso.

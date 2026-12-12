@@ -1,0 +1,15 @@
+CHANGES 151 frente a R2 (solo cuerpo 151.json; index/provenance/matriz/fixtures NO tocados)
+
+Estructura diaria (9 dias x ES/EN/PT; meditation == prayer):
+ 1 cruz inicial (conservada) 2 «Por la senal de la Santa Cruz...» (testigo) 3 Acto de contricion 4 Oracion para todos los dias 5 marcador de peticion (conservado; el testigo pide aqui «el especial favor que en esta Novena te pido»)
+ 6 «Dia N - fecha» + relato del dia (15-23 de julio)  7 solo D1-D5: rubrica «Rezar la Estacion mayor (seis Padrenuestros y Avemarias gloriados)» + PN/AM/Gloria (conservados, una vez)
+ 8 Oracion del dia  9 rubrica del Credo a la Trinidad (D1 breve; D2-D9 con «Las demas oraciones se rezaran todos los dias»; el Credo no se desarrolla)
+ 10 Oracion final para todos los dias, V/R, «Omnipotente Dios», rubrica «Un Padre nuestro y Ave Maria por los que estan en pecado mortal» (+ PN y AM escritos en D6-D9, donde no hay Estacion)
+ 11 invocacion «Santa Cristina la Admirable, ruega por nosotros.» (conservada) 12 cruz final (conservada).
+Expansion de comunes: el testigo imprime acto de contricion, oracion para todos los dias, oracion final y V/R solo el D1 y manda repetirlos («Por la senal... Acto de contricion», «las demas oraciones se rezaran todos los dias»): se escriben en los nueve dias (texto comun reiterado, no variante).
+Retirado (recuperable con el script): las 3 oraciones modernas de R2 (D1-D9 identicas): «Oh Dios, que concediste a tu sierva Santa Cristina...», «y aprendamos a soportar...», «Oh gloriosa Santa Cristina, que despues de contemplar...» (origen = Intercede/catholicnovenaapp, sin autor ni permiso acreditados). Conservados verbatim 9 de 12 parrafos de R2 en cada idioma.
+No adoptado: variante del testigo de 2018, D1 «Siete Padres nuestros, Aves Marias y Glorias, un Credo y una Salve».
+Notas: D1 con identidad, derechos, rubricas y cautela pastoral; D2-D9 nota comun (lenguaje de epoca en la oracion final, visiones hagiograficas) + D5 autolesion + D6 Estacion no impresa D6-D9. editorialSourceUrl (9 dias) = blog Miles Christi (antes Intercede).
+Correcciones tipograficas al ES (todas las del conjunto aplicado, ver build/corrections151.json): hermanasm>hermanas, Augustismo>Augustisimo, mudno>mundo, queaba>quedaba, delicdas>delicadas, pecos>pechos, coio>como, «fu Majestad»>«su», ombre>hombre, «sus sus»>«sus», duplicado «con tal silencio», «que que», «Cirujano,,», quedandos con sus soldada>quedandose con su soldada, «frete,»>«frente,».
+Conservado tal cual (dudosos, no enmendados): «palios» (probable «pasos»), «moletas» (molestas), «beleces» (veletas), «Almas Santos», «el articulo dolor», Haebania (Henao), «Castillo de Leon» (el D8 dice Laon), Santa Catalina (2018: Catarina), «tormenta»/«Dueño».
+Omitido del cuerpo (va en la nota): el prologo de «quien este Novenario escribe» (parrafos 1-4 del blog, con erratas ilegibles).

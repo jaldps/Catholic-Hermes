@@ -1,0 +1,46 @@
+Base: copia R2 en r2/ (cuerpo vigente app/src/main/assets/novenas/033.json). Nada se escribió fuera de out/033/ salvo material de trabajo en el scratchpad. No se modificó /home/user/catholic-hermes, ni R2, ni Gradle, ni se contactó a nadie.
+Archivos en out/033/: 033-candidate.json (candidato completo, 9 días, es/en/pt), 033-r2-original.json (copia exacta del vigente), apply_revert_033.py (python3 -I, check|apply|revert --target <ruta>/033.json).
+
+INFORME 033 - Novena a Nuestra Señora de la Paz (fecha de trabajo 2026-12-12)
+
+RESULT
+Candidato trilingüe completo (R2 + D4 restaurado desde fuente histórica identificada). A diferencia del candidato P1 (que tomó el D4 de The Catholic Crusade, página sin autor ni edición), este D4 se toma de un impreso del siglo XIX con imprimatur: «Neuvaine à Notre-Dame de Paix de Picpus», en R. P. Wandrille Lattelais (Picpus), «Marie et l'enfant de Marie ou Nouveau manuel des Enfants de Marie», nouvelle édition, Paris, Vic & Amat, 1899, imprimatur del cardenal Richard, París, 9-XII-1898, pp. 350-351. El manual atribuye el pasaje al «vénér. Jean Eudes»; esa atribución NO se comprobó en sus obras.
+Además aporta testigo histórico para D7 y D8 (mismo manual, pp. 349-350, «Louanges à Notre-Dame de Paix»).
+
+Qué omitía el vigente (R2, SHA-256 45a42ae4...): el D4 repetía por error la propia del D5 («Gloriosa e incomparable Virgen...») en las tres lenguas (prayer_distintos=8).
+
+CHANGES (frente a R2)
+- D4 meditation y prayer (es/en/pt): el párrafo propio (repetición del D5) se sustituye por el pasaje francés de 1899, traducción propia ES/EN/PT desde el francés: «Oh Reina de la paz, por tu Corazón bendito fue dado a la tierra el Dios de amor y de paz; por ti son aniquilados los cismas y las herejías que desgarran la túnica de tu amado Hijo; por tu mediación la paz inunda los corazones de buena voluntad, es decir, los que renuncian a su propia voluntad para no guiarse sino por la voluntad divina. ¡Oh, haz reinar esta dulce paz en la Iglesia y en nuestras almas!». Texto francés comprobado en imagen (pp. 350-351 = imágenes 390-391 del PDF): «O Reine de la paix, c'est par votre Cœur béni que le Dieu d'amour et de paix a été donné à la terre; c'est par vous que les schismes et les hérésies, qui déchirent la robe de votre Fils bien-aimé, sont anéantis; c'est par votre entremise que la paix inonde les cœurs de bonne volonté, c'est-à-dire ceux qui renoncent à leur volonté propre pour ne se conduire que par la volonté divine. Oh ! faites régner cette douce paix dans l'Eglise et dans nos âmes.»
+- La versión inglesa de Larkin/Crusade difiere en palabras («suppressed», «divide the true fold», «live according to the law of God»): es una redacción distinta, NO se usa; el francés trae «anéantis», «déchirent la robe de votre Fils» y «renoncent à leur volonté propre». No se añade el Amén de la versión inglesa (el francés no lo trae).
+- D4 editorialNote (es/en/pt) y editorialSourceUrl: nueva nota de restauración con fuente, edición, páginas, traducción propia y la nota pastoral vigente (cismas y herejías: lenguaje histórico íntegro; unidad con caridad, diálogo y libertad religiosa, UR 4, DH 2). URL: https://archive.org/download/missae-propriae-insignis-ecclesiae-claro/Marie_et_l_enfant_de_Marie_ou_nouveau_ma.pdf (el elemento archive.org se titula «part 5», sin autor; es un lote de digitalizaciones de Google Books).
+- D7 y D8: se AÑADE a la nota vigente una frase con el testigo histórico y editorialSourceUrl (mismo PDF). El texto de D7/D8 no cambia.
+- No cambia nada más (comprobado campo a campo: solo D4 meditation, prayer, editorialNote, editorialSourceUrl; D7 y D8 editorialNote, editorialSourceUrl).
+
+Hallazgos de procedencia (comprobados hoy)
+- «Ave Augustissima»: testigo histórico en The Raccolta (1880, https://archive.org/details/raccoltaorcolle00stjgoog, «Prayer "Ave Augustissima" for peace») y en el Little Manual of the Sacred Heart (Nueva York, 1887, «Prayer to Our Lady for Peace», con indulgencia de 300 días, Pío IX, 23-IX-1846; no es el texto de la novena sino la oración común). Citado el hallazgo de texto; no comparé palabra a palabra con la versión del cuerpo.
+- D3: el «Formulaire de prières ... Filles de la Charité» (Paris, Le Clere, 1865, p. 810, «Prière à la très-sainte Vierge pour obtenir la paix», «O Marie conçue sans péché, auguste Reine de la paix, obtenez-nous de votre cher Fils la paix qu'il a laissée en héritage à ses disciples...») es una versión PARALELA, no idéntica, del D3 del cuerpo. Solo se anota; no se sustituye nada.
+- Los otros días (D1, D2, D5, D6, D9) no los hallé en el manual de 1899: D1 es la antífona/colecta «Da pacem, Domine... / Deus a quo sancta desideria» que el manual imprime en latín y francés (p. 351, comprobado en el texto OCR, no en imagen); D2 coincide en tema con el versículo «Fiat pax in virtute tua»... No afirmo procedencia histórica para D5, D6 y D9; siguen sin fuente anterior a los sitios modernos. «Histoire de Notre-Dame de Paix de Picpus» (citada en el manual como obra de la Superiora general) no se localizó.
+- «Notice historique sur la statue miraculeuse de Notre-Dame de Paix» (F. J. Hilarion, Picpus, 1837, Gallica/BnF, bpt6k6466035w): leída (texto completo descargado); contiene historia y milagros, no el texto de la novena; no sirve como fuente de D4.
+
+VALIDATION
+- Estructura y formato: días=9 dayNumbers=[1, 2, 3, 4, 5, 6, 7, 8, 9]
+claves por día: DISTINTAS ; campos extra frente a R2: []
+es/en/pt no vacíos en meditation, prayer y editorialNote: True
+meditation == prayer en todos los días: True
+texto distinto entre días (prayer, es/en/pt): {'es': 9, 'en': 9, 'pt': 9}
+campos que cambian frente a R2 por día: [(1, []), (2, []), (3, []), (4, ['editorialNote', 'editorialSourceUrl', 'meditation', 'prayer']), (5, []), (6, []), (7, ['editorialNote', 'editorialSourceUrl']), (8, ['editorialNote', 'editorialSourceUrl']), (9, [])]
+script: apply -> "applied; sha256 5b297f7a24b7b21a754a5dc2f198437b7acddee237d76fbde65bebcb195192e3" ; apply otra vez -> "already applied (no change)" ; revert -> "reverted; sha256 45a42ae4154c6596bafb853fedd0b8108c5fbc0870f205b8a18a65932d59d642" ; revertido == R2 byte a byte: True
+- Descargas y lectura hoy: PDF archive.org Marie_et_l_enfant_de_Marie_ou_nouveau_ma.pdf, 692 pp., SHA-256 e450fbe809b341825a0187980a6f4d4034e2110900950616e5de0eda2bc6dd24; texto OCR de la misma obra; The Raccolta 1878 y 1880; Little Manual 1887; Gallica 1837 (OCR). Páginas 390-391 del PDF inspeccionadas como imagen.
+- Derechos: obra de 1899 (Francia); el escaneo es de Google Books. La portada de la copia contiene las condiciones de uso de Google Books: «No utilizar los archivos con fines comerciales... uso personal», condición propia del escaneo, NO del texto; no se infiere permiso individual; no se afirma dominio público. Sin reserva expresa del texto. La copia citada en archive.org está en un lote comunitario («part 5», sin licencia indicada). Registrar como «sin aviso de reserva del texto; condición no comercial de Google sobre el archivo» (no se copiaron imágenes).
+- Hashes:   r2 original: 45a42ae4154c6596bafb853fedd0b8108c5fbc0870f205b8a18a65932d59d642
+  candidato (2 espacios, LF): 25808b5ceed6b1bfa48ec0bebb0be154dbfe7b2ddfd3f7f5d872bf5f4bb26b2c
+  script: 1e34ed27162428c7d9ae3a59059dbe5b89c6356fb83042e90dfeb0f67f4c0bee
+
+BLOCKERS / DECISIONES
+1. D4 en inglés: el D4 EN del candidato es mía traducción del francés, no el inglés de Larkin/Crusade; si Chaty prefiere el inglés de Crusade (P1, 033-candidate.json SHA ebd8c072...), solo cambia el campo en. Recomendación: francés 1899 (edición identificable, con imprimatur).
+2. No se verificó la atribución a Jean Eudes ni la «Histoire de Notre-Dame de Paix de Picpus». D5, D6, D9 sin fuente histórica.
+3. editorialSourceUrl es un String único (no por idioma): ES/EN/PT enlazan un PDF francés; la nota lo declara.
+4. Revisión competente de ES/PT del D4 (traducción propia) y de la nota pastoral; sin validación en dispositivo.
+
+
+SHA-256 de 033-candidate.json: 25808b5ceed6b1bfa48ec0bebb0be154dbfe7b2ddfd3f7f5d872bf5f4bb26b2c

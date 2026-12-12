@@ -1,0 +1,10 @@
+VALIDATION 096
+EJECUTADO (esta sesion, 12-12-2026):
+- Descarga del PDF (HTTP 200) y pdftotext/pdfinfo: 14 paginas, creado 14-01-2025 (metadatos), Last-Modified 22-01-2025; buscadas en el texto las cadenas ©/derechos/copyright/reserv: ninguna. Renderizadas las paginas 3 y 14: sin aviso de derechos (p.14 solo redes sociales y donacion).
+- Pagina principal caballerosdelavirgen.org: sin aviso de derechos localizado en el texto (busqueda de «derechos/©/reserv/propiedad/politica»).
+- Transcripcion ES vs texto del PDF: comparacion de secuencias de palabras, 21 bloques, 0 diferencias.
+- JSON: 9 dias, mismas claves y orden que R2, scripture/theme/intentionGuidance idénticos, meditation==prayer, marcador de peticion en 27/27 textos, cruces inicial/final conservadas, razon de longitudes EN/ES y PT/ES entre 0,8 y 1,3 por dia, formato compacto + LF final como R2.
+- Script apply/revert: check/apply/apply(rechaza)/revert; resultado byte-identico a R2.
+- EWTN ES (WebFetch, resumen de modelo pequeno, no integral): rubrica «Se reza un Padrenuestro, Avemaria, Dios te Salve y Gloria.» en los 9 dias; sin aviso de derechos en el contenido recuperado.
+CITADO, NO EJECUTADO POR MI: Il Giovane Provveduto 1940/1951 (donboscoland.it; WebFetch resumido: §2 sin Pater/Ave/Salve en las rubricas, solo Deus in adiutorium y Gloria; ed. 1951 con «Proprieta riservata alla Societa Editrice Internazionale»); donbosco.press con reserva expresa y salesianos.org.py (R2 SOURCES-A).
+NO EJECUTADO: Gradle, lector, contadores PN/AM/Gloria, audio, capturas, revision doctrinal competente, comparacion linguistica por hablante nativo EN/PT.

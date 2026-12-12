@@ -1,0 +1,11 @@
+122 - VALIDACION
+EJECUTADO hoy (2026-12-12):
+ - Descarga del PDF SMC (sha256 3c238358...ac8e53, 2 pags., InDesign, 29-12-2025; 968380 bytes); pdftotext: 0 apariciones de copyright/(c)/reserved/permission en el PDF. Texto EN de A1 y A2 contenido literalmente en pdftotext -raw (comprobacion por script, espacios normalizados).
+ - Descarga de olmcchurch.org.hk (sha256 561284b7...c608): reproduce la Oracion final, cita la Basilica como fuente; NO es testigo independiente. Pie del sitio (c) 2026 de la parroquia: reserva general del sitio.
+ - Round-trip del serializador: R2 122.json == dump(load(R2)) byte a byte (formato Gson de R2: minificado, ', LF final).
+ - apply -> cmp con 122-candidate.json OK; revert -> cmp con R2 OK (apply_122.py, python3 -I).
+ - Estructura: 9 dias, mismas claves que R2, meditation==prayer en todos los dias/idiomas; solo cambian los 4 campos declarados.
+ - Busqueda web (WebSearch) de otros testigos de la Oracion final y de "young migrant": solo Basilica, SMC y OLMC (derivada); Scribd de usuario (no abierto).
+CITADO, NO COMPROBADO: texto integro del folleto Manila 2012 (Scribd/pdfcoffee/yumpu bloqueados en mis intentos previos y hoy no reintentados); Inquirer (HTTP 403) y Misyon (406) no legibles; que SMC tenga permiso de la Basilica o del titular; aprobaciones eclesiasticas; lectura nativa ES/PT.
+No se ejecuto Gradle ni tests de app (prohibido).
+SHA-256: 122-candidate.json f3128afeca34b53fb64ecd8418f8443deefb774c058000c2fbfdffcf79bbca93

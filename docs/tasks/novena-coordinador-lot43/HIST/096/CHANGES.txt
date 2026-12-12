@@ -1,0 +1,12 @@
+CHANGES 096 frente a R2 (solo el cuerpo 096.json; index/provenance/matriz/fixtures NO tocados)
+
+Estructura diaria (los 9 dias, ES/EN/PT; meditation == prayer como en el resto del catalogo):
+ 1 cruz inicial (conservada)  2 Oracion para todos los dias (PDF p.2)  3 marcador de peticion (conservado)
+ 4 Padrenuestro, Avemaria, Gloria (conservados/desarrollados una vez en su posicion) + invocacion del PDF «San Juan Bosco, ruega por nosotros y por todos los jovenes del mundo.»
+ 5 Reflexion del dia  6 Oracion del dia (PDF pp.3-11)  7 Oracion final para todos los dias (p.12)
+ 8 solo dia 9: Consagracion a San Juan Bosco (p.13; el impreso no da rubrica de frecuencia)  9 cruz final (conservada)
+Retirado (recuperable con el script): ES: oracion inicial salesiana «Te damos gracias...», «Oracion para obtener una gracia», la rubrica «Se reza un Padrenuestro, Avemaria, Dios te Salve y Gloria», «Oracion a Don Bosco» (Chavez 2012-15); EN/PT: la forma breve (peticion «Saint John Bosco, father and teacher of youth...» y su invocacion).
+Conservado verbatim: cruces inicial/final, marcador de peticion, PN/AM/Gloria (EN/PT del cuerpo vigente; ES de la forma comun del catalogo, 151).
+Metadatos: notas editoriales D1-D9 reescritas (D1 con procedencia, derechos, traduccion propia, rubrica y cautela pastoral; D7 combate espiritual; D8 pureza; D9 consagracion); editorialSourceUrls = PDF en los tres idiomas (antes EWTN para EN/PT).
+Correccion unica en la transcripcion ES: comilla de apertura de «No con golpes...» (ausente en el impreso; el cierre si esta).
+Conservado tal cual el impreso (erratas/gramatica, no enmendadas): «cuanto os pido» (con tilde), «habian algunos», voseo mezclado («dadme», «Haced que experimente vuestra proteccion»).

@@ -1,0 +1,11 @@
+189 Santa Rita de Casia - RESULT (consulta 2026-12-12). Base: R2 189.json sha256 51467dfdf3fa99b277ca51a1790df7b8146f7dd6f0044f1dbb4ebdf1e16db768. Nada escrito en el repositorio.
+
+Entrega: 189-candidate.json (sha256 c973ae9fe2473e2a0b6d3463c8a7735e6a85581064d5c28289f4bd3bdca58c0a), apply_189.py (apply/revert/verify), CHANGES, VALIDATION, BLOCKERS.
+Fórmula acreditada preservada: oración inicial, "Relying then upon thy merits...", "We honor thy perfect union...", "Pray for us, O holy Saint Rita...", y todo el marco PT/ES, intactos; no se elimina ni suaviza nada.
+Resuelto materialmente (testigos sin reserva expresa, leidos hoy): 
+ - EN D4, D8, D9: restaurado el parrafo "Glorious St Rita, ..." propio del dia (PDF E1; D4/D8 tambien en blog E2 2012).
+ - PT D5: restaurada la suplica de vocaciones "Santa Rita, amante da vida religiosa" (PDF parroquial P1 2020 y blog P2; P2 con grafia corrupta solo en D1, no usado ahi).
+ - PT D8: recuperada la clausula final omitida "que, nada mais tendo a oferecer, deu-nos Sua propria vida" (P1 y P2 coinciden).
+ - Corregida la coma no declarada de mi candidato anterior: D9 ahora es literal de E1, "favor when granted," (sin coma tras "favor"). La coma "favor, when granted," era de E2 ("favour, when granted,"), con grafia britanica y no del PDF usado.
+ - Notas: enlaces por idioma en editorialSourceUrls (en: E1, pt: P1); desaparece el enlace a Intercede (c expreso). 
+Recension y cantidades (documentado, sin cambio de texto): ver CHANGES seccion C. Una o diez Ave Marias: P2 dice "1 Pai Nosso; 10 Ave-Marias e 1 Gloria ao Pai"; P1 "Pai Nosso... Ave Maria... Gloria ao Pai." sin numero; la familia EN (E2) "Our Father, Hail Mary, Glory Be"; Intercede PT "1 Ave-Maria". Se mantiene 1 (vigente): tiene mas testigos y 10 solo aparece en un blog con texto danado en D1. No es verificable cual fue la recension original; decision editorial abierta.

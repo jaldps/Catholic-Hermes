@@ -1,0 +1,9 @@
+RESULT 151 (novena-a-santa-cristina-la-admirable) - LOT43d, 12-12-2026, base R2 body SHA-256 c153a912...6267
+
+Entrega: ACTIVO CANDIDATO trilingue completo (9 dias): el novenario historico completo (acto de contricion, oracion para todos los dias, relato y oracion propios de cada dia, oracion final, V/R, oracion «Omnipotente Dios», rubricas) transcrito del blog Miles Christi (2020) y cotejado con Apostolado de la Piedad Popular (2018).
+- Identidad: novenario posterior a 1726 de AUTOR NO IDENTIFICADO. Los dos blogs lo rotulan «compuesto por el P. Jose Tercero, SJ, Puebla 1726»; el prologo del propio texto trata a Tercero (autor de la Vida y Prodigios de 1726) en tercera persona y a «quien este Novenario escribe» como otra persona. La vida de 1726 NO prueba la autoria del novenario.
+- ES: transcripcion con 15 correcciones tipograficas listadas; las nueve oraciones del dia coinciden palabra por palabra entre ambos blogs (salvo «fu»/«su» y «Catarina»/«Catalina»); no son testigos independientes (comparten erratas).
+- EN y PT: traduccion PROPIA (declarada).
+- Script reversible: out/151/apply_revert_151.py (ida y vuelta byte-identico).
+- NO se encontro el impreso original ni facsimil (BDH, Google Books, archive.org, Medina/BNM/UNAM novohispano): ver BLOCKERS.
+Candidato: out/151/151-candidate.json  SHA-256 0a168c0b98d698c66c1a46626a6fb1a1c380cc6e7b9215e6d634b9998a8d7b21
