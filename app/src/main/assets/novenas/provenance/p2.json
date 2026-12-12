@@ -2836,62 +2836,69 @@
     ]
   },
   {
-    "id": "novena-a-san-luis-rey-de-francia",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Luis IX nació el 25 de abril de 1214 en Poissy y fue rey de Francia de 1226 a 1270, siendo regente su madre, Blanca de Castilla, durante su minoría. Gobernó con justicia, reformó la administración, construyó la Santa Capilla de París (consagrada en 1248) para conservar la corona de espinas, atendió a los pobres y a los enfermos, y se unió a la Orden Franciscana Seglar. Encabezó dos cruzadas, la séptima (1248-1254), en la que fue prisionero en Egipto, y la octava, durante la cual murió de enfermedad en Túnez el 25 de agosto de 1270. Fue canonizado por Bonifacio VIII el 11 de agosto de 1297. Su memoria libre es el 25 de agosto. La novena pide por los gobernantes y por Francia.",
-      "en": "Louis IX was born on 25 April 1214 at Poissy and was King of France from 1226 to 1270, his mother Blanche of Castile acting as regent during his minority. He governed with justice, reformed the administration, built the Sainte-Chapelle in Paris (consecrated 1248) to keep the crown of thorns, cared for the poor and the sick, and joined the Secular Franciscan Order. He led two crusades, the seventh (1248-1254), in which he was a prisoner in Egypt, and the eighth, during which he died of illness at Tunis on 25 August 1270. He was canonized by Boniface VIII on 11 August 1297. His optional memorial is 25 August. The novena prays for rulers and for France.",
-      "pt": "Luís IX nasceu em 25 de abril de 1214 em Poissy e foi rei da França de 1226 a 1270, sendo regente sua mãe, Branca de Castela, durante sua menoridade. Governou com justiça, reformou a administração, construiu a Santa Capela de Paris (consagrada em 1248) para guardar a coroa de espinhos, atendeu pobres e doentes e uniu-se à Ordem Franciscana Secular. Chefiou duas cruzadas, a sétima (1248-1254), na qual foi prisioneiro no Egito, e a oitava, durante a qual morreu de doença em Túnis em 25 de agosto de 1270. Foi canonizado por Bonifácio VIII em 11 de agosto de 1297. Sua memória facultativa é 25 de agosto. A novena reza pelos governantes e pela França."
-    },
-    "approval": {
-      "es": "Memoria libre el 25 de agosto en el Calendario Romano General; canonizado el 11-8-1297 (Bonifacio VIII).",
-      "en": "Optional memorial on 25 August in the General Roman Calendar; canonized on 11 August 1297 (Boniface VIII).",
-      "pt": "Memória facultativa em 25 de agosto no Calendário Romano Geral; canonizado em 11-8-1297 (Bonifácio VIII)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Jean de Joinville, Vida de san Luis (s. XIV)",
-      "Calendario Romano General, 25 ago.",
-      "CatholicNovenaApp, St Louis King of France Novena (testigo de la forma adaptada); autor y edición impresa desconocidos.",
-      "https://catholicnovenaapp.com/novenas/st-louis-king-of-france-novena/"
-    ]
+      "id":  "novena-a-san-luis-rey-de-francia",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Texto de autor y fecha desconocidos; composición devocional moderna.",
+                     "en":  "Text of unknown author and date; modern devotional composition.",
+                     "pt":  "Texto de autor e data desconhecidos; composição devocional moderna."
+                 },
+      "history":  {
+                      "es":  "Luis IX nació el 25 de abril de 1214 en Poissy y fue rey de Francia de 1226 a 1270, siendo regente su madre, Blanca de Castilla, durante su minoría. Gobernó con justicia, reformó la administración, construyó la Santa Capilla de París (consagrada en 1248) para conservar la corona de espinas, atendió a los pobres y a los enfermos, y se unió a la Orden Franciscana Seglar. Encabezó dos cruzadas, la séptima (1248-1254), en la que fue prisionero en Egipto, y la octava, durante la cual murió de enfermedad en Túnez el 25 de agosto de 1270. Fue canonizado por Bonifacio VIII el 11 de agosto de 1297. Su memoria libre es el 25 de agosto. La novena pide por los gobernantes y por Francia.",
+                      "en":  "Louis IX was born on 25 April 1214 at Poissy and was King of France from 1226 to 1270, his mother Blanche of Castile acting as regent during his minority. He governed with justice, reformed the administration, built the Sainte-Chapelle in Paris (consecrated 1248) to keep the crown of thorns, cared for the poor and the sick, and joined the Secular Franciscan Order. He led two crusades, the seventh (1248-1254), in which he was a prisoner in Egypt, and the eighth, during which he died of illness at Tunis on 25 August 1270. He was canonized by Boniface VIII on 11 August 1297. His optional memorial is 25 August. The novena prays for rulers and for France.",
+                      "pt":  "Luís IX nasceu em 25 de abril de 1214 em Poissy e foi rei da França de 1226 a 1270, sendo regente sua mãe, Branca de Castela, durante sua menoridade. Governou com justiça, reformou a administração, construiu a Santa Capela de Paris (consagrada em 1248) para guardar a coroa de espinhos, atendeu pobres e doentes e uniu-se à Ordem Franciscana Secular. Chefiou duas cruzadas, a sétima (1248-1254), na qual foi prisioneiro no Egito, e a oitava, durante a qual morreu de doença em Túnis em 25 de agosto de 1270. Foi canonizado por Bonifácio VIII em 11 de agosto de 1297. Sua memória facultativa é 25 de agosto. A novena reza pelos governantes e pela França."
+                  },
+      "approval":  {
+                       "es":  "Memoria libre el 25 de agosto en el Calendario Romano General; canonizado el 11-8-1297 (Bonifacio VIII).",
+                       "en":  "Optional memorial on 25 August in the General Roman Calendar; canonized on 11 August 1297 (Boniface VIII).",
+                       "pt":  "Memória facultativa em 25 de agosto no Calendário Romano Geral; canonizado em 11-8-1297 (Bonifácio VIII)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La letanía conserva títulos de una época histórica, también referencias a las cruzadas. No son invitaciones a hostilidad, violencia, discriminación o conversión forzada. La Iglesia pide respeto hacia los musulmanes y hacia toda persona. Solo Dios salva y concede la gracia; la intercesión del santo no garantiza curación ni sustituye la atención médica. La mortificación cristiana no autoriza causar daño corporal. Cf. Nostra aetate 3–5; CEC 956, 1508–1509, 2106, 2288, 2634–2636.",
+                           "en":  "The litany preserves titles from a historical period, including references to the Crusades. They are not invitations to hostility, violence, discrimination or forced conversion. The Church calls for respect towards Muslims and every person. God alone saves and grants grace; the saint\u0027s intercession does not guarantee healing or replace medical care. Christian mortification does not authorise bodily harm. Cf. Nostra aetate 3–5; CCC 956, 1508–1509, 2106, 2288, 2634–2636.",
+                           "pt":  "A ladainha conserva títulos de uma época histórica, incluindo referências às cruzadas. Não são convites à hostilidade, violência, discriminação ou conversão forçada. A Igreja pede respeito pelos muçulmanos e por toda pessoa. Só Deus salva e concede a graça; a intercessão do santo não garante a cura nem substitui os cuidados médicos. A mortificação cristã não autoriza causar dano corporal. Cf. Nostra aetate 3–5; CIC 956, 1508–1509, 2106, 2288, 2634–2636."
+                       },
+      "sources":  [
+                      "Jean de Joinville, Vida de san Luis (s. XIV)",
+                      "Calendario Romano General, 25 ago.",
+                      "CatholicNovenaApp, St Louis King of France Novena (testigo de la forma adaptada); autor y edición impresa desconocidos.",
+                      "https://catholicnovenaapp.com/novenas/st-louis-king-of-france-novena/",
+                      "https://www.vatican.va/content/dam/wss/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_sp.html",
+                      "https://press.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_en.html",
+                      "https://www.vatican.va/content/dam/wss/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_po.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_one/article_1/ii_him_only_shall_you_serve.index.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.html",
+                      "https://www.vatican.va/content/catechism/en/part_four/section_one/chapter_one/article_3/iii_prayer_of_intercession.html"
+                  ]
   },
   {
     "id": "novena-a-san-luis-y-santa-celia-martin",

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaVariantCyclesTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T04:06:09.250Z" hostname="JOSE" time="0.981">
+  <properties/>
+  <testcase name="everyReviewedVariantKeepsTheOriginalSequenceAndIsBoundToItsBody" classname="com.example.NovenaVariantCyclesTest" time="0.976"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

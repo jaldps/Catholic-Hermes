@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaRestoredEditionsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-12T04:06:03.072Z" hostname="JOSE" time="0.945">
+  <properties/>
+  <testcase name="restoredCyclesHaveNineDistinctDaysInEveryLanguage" classname="com.example.NovenaRestoredEditionsTest" time="0.685"/>
+  <testcase name="historicalNotesAndOriginalLinkAreSeparateFromDevotionalText" classname="com.example.NovenaRestoredEditionsTest" time="0.146"/>
+  <testcase name="martinAndPeregrinoWriteOutThreeHailMarys" classname="com.example.NovenaRestoredEditionsTest" time="0.046"/>
+  <testcase name="peregrinoAndAnaIdentifyHistoricalForms" classname="com.example.NovenaRestoredEditionsTest" time="0.023"/>
+  <testcase name="benedictRetainsWitnessAndWritesOutPrescribedPrayers" classname="com.example.NovenaRestoredEditionsTest" time="0.019"/>
+  <testcase name="antonioRetainsTraditionalSections" classname="com.example.NovenaRestoredEditionsTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaNarrationTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-12T04:05:53.916Z" hostname="JOSE" time="1.664">
+  <properties/>
+  <testcase name="invocationAndVerseResponseKeepExactCardinality" classname="com.example.NovenaNarrationTest" time="0.809"/>
+  <testcase name="lourdesKeepsPetitionAfterPrayersAndLeavesUnknownTextUntouched" classname="com.example.NovenaNarrationTest" time="0.053"/>
+  <testcase name="everySupportedDayExpandsOnlyReviewedRubrics" classname="com.example.NovenaNarrationTest" time="0.537"/>
+  <testcase name="newlyWrittenCommonPrayersDoNotGetExpandedTwice" classname="com.example.NovenaNarrationTest" time="0.022"/>
+  <testcase name="adventRepeatsOnlyTheActualPrayerFifteenTimes" classname="com.example.NovenaNarrationTest" time="0.038"/>
+  <testcase name="rosaryRetainsLocalAveAndFatimaAndAllFiveMysteries" classname="com.example.NovenaNarrationTest" time="0.168"/>
+  <testcase name="peaceRepeatsTheExistingFormulaThreeNotFourTimes" classname="com.example.NovenaNarrationTest" time="0.027"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
