@@ -1,0 +1,7 @@
+# C · Reproducción de un callback terminal duplicado
+
+El lector llama a `speakSingle`. Android entrega callbacks al gestor en el hilo principal. La guarda de generación ya descarta callbacks de sesiones anteriores. Quedaban pendientes los de un trozo ya terminado de la **misma** sesión. La reproducción registra tres trozos, finaliza los dos primeros y envía un inicio atrasado tras comenzar el tercero. La base vuelve a mostrar «leader» y la corrección conserva «response». En una lectura de voz única y varios trozos, la misma guarda también evita convertir el error duplicado de un trozo retirado en un aviso nuevo.
+
+El candidato retira las entradas al terminar o fallar. La cola mixta retira sus entradas sin finalizar toda la narración durante la pausa antes de la respuesta. Se mantiene la parada por cambio de ruta, día e idioma, la pausa con reanudación y la escritura de cumplimiento exclusivamente por el control explícito. El ejemplo usa texto de prueba para aislar el gestor de cualquier novena, voz o cuerpo particular.
+
+La reproducción se ejecutó contra los dos `SpeechTracker.kt` con el compilador Kotlin 2.2.21. [Base](C-base.txt) · [Candidato](C-new.txt) · [Programa](C-speech-replay.kt). Compilar el programa junto con el archivo del tracker de la revisión a probar y ejecutar `com.example.data.audio.C_speech_replayKt`. Se añaden dos casos a `com.example.RosaryNarrationTest`. Sigue pendiente ejecutar esa clase y `com.example.NarrationPlaybackTest` bajo el mutex de Chaty.
