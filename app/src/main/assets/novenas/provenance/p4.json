@@ -1874,63 +1874,67 @@
     ]
   },
   {
-    "id": "novena-al-santo-rostro-de-jesus",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción de reparación surgida en el Carmelo de Tours (Francia) hacia 1843-1847 a partir de las comunicaciones de sor María de San Pedro; texto de autor desconocido.",
-      "en": "Devotion of reparation that arose in the Carmel of Tours (France) around 1843-1847 from the communications of Sister Marie of St. Peter; text by an unknown author.",
-      "pt": "Devoção de reparação surgida no Carmelo de Tours (França) por volta de 1843-1847 a partir das comunicações da irmã Maria de São Pedro; texto de autor desconhecido."
-    },
-    "history": {
-      "es": "Sor María de San Pedro (Perrine Eluère, 1816-1848), carmelita de Tours, refirió que el Señor le pidió reparar las blasfemias y la profanación del día santo. Su mensaje fue difundido por el seglar León Dupont, el «santo hombre de Tours», quien mantuvo una lámpara ante una imagen del Santo Rostro desde 1851. La devoción pide consolar el Rostro de Cristo, sufriente en su Pasión (Is 53,3), y reparar la blasfemia y el ateísmo. Es una revelación privada: no obliga a creer (CEC 67), pero la Iglesia permite rezar con ella si ayuda a vivir el Evangelio.",
-      "en": "Sister Marie of St. Peter (Perrine Eluère, 1816-1848), a Carmelite of Tours, reported that the Lord asked her to make reparation for blasphemy and the profanation of the Lord\u0027s day. Her message was spread by the layman Léon Dupont, the \"Holy Man of Tours,\" who kept a lamp burning before an image of the Holy Face from 1851. The devotion asks to console Christ\u0027s Face, suffering in his Passion (Isaiah 53:3), and to make reparation for blasphemy and atheism. It is a private revelation: belief is not required (CCC 67), but the Church allows praying with it if it helps live the Gospel.",
-      "pt": "A irmã Maria de São Pedro (Perrine Eluère, 1816-1848), carmelita de Tours, relatou que o Senhor lhe pediu reparar as blasfêmias e a profanação do dia santo. Sua mensagem foi difundida pelo leigo Leão Dupont, o \"santo homem de Tours\", que manteve uma lâmpada acesa diante de uma imagem da Santa Face desde 1851. A devoção pede consolar o Rosto de Cristo, sofredor em sua Paixão (Is 53,3), e reparar a blasfêmia e o ateísmo. É uma revelação privada: não obriga a crer (CIC 67), mas a Igreja permite rezar com ela se ajuda a viver o Evangelho."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "TRADITIONAL",
-      "text": {
-        "es": "Se atribuye a sor María de San Pedro que el Señor prometió gracias especiales a quienes honren su Santo Rostro en espíritu de reparación.",
-        "en": "It is attributed to Sister Marie of St. Peter that the Lord promised special graces to those who honor his Holy Face in a spirit of reparation.",
-        "pt": "Atribui-se à irmã Maria de São Pedro que o Senhor prometeu graças especiais a quem honrar sua Santa Face em espírito de reparação."
-      },
-      "attribution": {
-        "es": "Comunicaciones privadas de sor María de San Pedro, transmitidas en el Carmelo de Tours.",
-        "en": "Private communications of Sister Marie of St. Peter, passed down in the Carmel of Tours.",
-        "pt": "Comunicações privadas da irmã Maria de São Pedro, transmitidas no Carmelo de Tours."
-      },
-      "source": {
-        "es": "Sin fuente documental verificable (revelación privada).",
-        "en": "No verifiable documentary source (private revelation).",
-        "pt": "Sem fonte documental verificável (revelação privada)."
-      },
-      "conditions": {
-        "es": "Revelación privada: no obliga a creer (CEC 67). Exige arrepentimiento, reparación, confesión y comunión; las gracias dependen de la voluntad de Dios.",
-        "en": "Private revelation: belief is not required (CCC 67). It calls for repentance, reparation, confession and communion; graces depend on God\u0027s will.",
-        "pt": "Revelação privada: não obriga a crer (CIC 67). Exige arrependimento, reparação, confissão e comunhão; as graças dependem da vontade de Deus."
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Carmelo de Tours, escritos de sor María de San Pedro",
-      "Catecismo de la Iglesia Católica, 67, 2300",
-      "Is 53,2-5",
-      "https://holyface.org.uk/holy-face-devotion/holy-face-novena/",
-      "https://www.poorclaresofjoliet.org/holy-face-devotion"
-    ]
+      "id":  "novena-al-santo-rostro-de-jesus",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción de reparación surgida en el Carmelo de Tours (Francia) hacia 1843-1847 a partir de las comunicaciones de sor María de San Pedro; texto de autor desconocido.",
+                     "en":  "Devotion of reparation that arose in the Carmel of Tours (France) around 1843-1847 from the communications of Sister Marie of St. Peter; text by an unknown author.",
+                     "pt":  "Devoção de reparação surgida no Carmelo de Tours (França) por volta de 1843-1847 a partir das comunicações da irmã Maria de São Pedro; texto de autor desconhecido."
+                 },
+      "history":  {
+                      "es":  "Sor María de San Pedro (Perrine Eluère, 1816-1848), carmelita de Tours, refirió que el Señor le pidió reparar las blasfemias y la profanación del día santo. Su mensaje fue difundido por el seglar León Dupont, el «santo hombre de Tours», quien mantuvo una lámpara ante una imagen del Santo Rostro desde 1851. La devoción pide consolar el Rostro de Cristo, sufriente en su Pasión (Is 53,3), y reparar la blasfemia y el ateísmo. Es una revelación privada: no obliga a creer (CEC 67), pero la Iglesia permite rezar con ella si ayuda a vivir el Evangelio.",
+                      "en":  "Sister Marie of St. Peter (Perrine Eluère, 1816-1848), a Carmelite of Tours, reported that the Lord asked her to make reparation for blasphemy and the profanation of the Lord\u0027s day. Her message was spread by the layman Léon Dupont, the \"Holy Man of Tours,\" who kept a lamp burning before an image of the Holy Face from 1851. The devotion asks to console Christ\u0027s Face, suffering in his Passion (Isaiah 53:3), and to make reparation for blasphemy and atheism. It is a private revelation: belief is not required (CCC 67), but the Church allows praying with it if it helps live the Gospel.",
+                      "pt":  "A irmã Maria de São Pedro (Perrine Eluère, 1816-1848), carmelita de Tours, relatou que o Senhor lhe pediu reparar as blasfêmias e a profanação do dia santo. Sua mensagem foi difundida pelo leigo Leão Dupont, o \"santo homem de Tours\", que manteve uma lâmpada acesa diante de uma imagem da Santa Face desde 1851. A devoção pede consolar o Rosto de Cristo, sofredor em sua Paixão (Is 53,3), e reparar a blasfêmia e o ateísmo. É uma revelação privada: não obriga a crer (CIC 67), mas a Igreja permite rezar com ela se ajuda a viver o Evangelho."
+                  },
+      "approval":  {
+                       "es":  "",
+                       "en":  "",
+                       "pt":  ""
+                   },
+      "promise":  {
+                      "kind":  "TRADITIONAL",
+                      "text":  {
+                                   "es":  "Se atribuye a sor María de San Pedro que el Señor prometió gracias especiales a quienes honren su Santo Rostro en espíritu de reparación.",
+                                   "en":  "It is attributed to Sister Marie of St. Peter that the Lord promised special graces to those who honor his Holy Face in a spirit of reparation.",
+                                   "pt":  "Atribui-se à irmã Maria de São Pedro que o Senhor prometeu graças especiais a quem honrar sua Santa Face em espírito de reparação."
+                               },
+                      "attribution":  {
+                                          "es":  "Comunicaciones privadas de sor María de San Pedro, transmitidas en el Carmelo de Tours.",
+                                          "en":  "Private communications of Sister Marie of St. Peter, passed down in the Carmel of Tours.",
+                                          "pt":  "Comunicações privadas da irmã Maria de São Pedro, transmitidas no Carmelo de Tours."
+                                      },
+                      "source":  {
+                                     "es":  "Sin fuente documental verificable (revelación privada).",
+                                     "en":  "No verifiable documentary source (private revelation).",
+                                     "pt":  "Sem fonte documental verificável (revelação privada)."
+                                 },
+                      "conditions":  {
+                                         "es":  "Revelación privada: no obliga a creer (CEC 67). Exige arrepentimiento, reparación, confesión y comunión; las gracias dependen de la voluntad de Dios.",
+                                         "en":  "Private revelation: belief is not required (CCC 67). It calls for repentance, reparation, confession and communion; graces depend on God\u0027s will.",
+                                         "pt":  "Revelação privada: não obriga a crer (CIC 67). Exige arrependimento, reparação, confissão e comunhão; as graças dependem da vontade de Deus."
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La cita inicial se atribuye a la beata María Pierina De Micheli. Es un testimonio de revelación privada, no una nueva obligación de fe ni una garantía de que se conceda el favor pedido. La reparación es una respuesta libre de amor a Cristo; no exige buscar dolor, dañar el cuerpo, aceptar abusos ni abandonar cuidados necesarios. La gracia procede de Dios. Cf. CEC 67, 2735–2741.",
+                           "en":  "The opening quotation is attributed to Blessed Maria Pierina De Micheli. It is a reported private revelation, not a new obligation of faith or a guarantee that a particular request will be granted. Reparation is a free response of love to Christ; it does not require seeking pain, bodily harm, accepting abuse or abandoning necessary care. Grace comes from God. Cf. CCC 67, 2735–2741.",
+                           "pt":  "A citação inicial é atribuída à beata Maria Pierina De Micheli. Trata-se de um testemunho de revelação privada, não de uma nova obrigação de fé nem de garantia de que o pedido concreto será concedido. A reparação é uma resposta livre de amor a Cristo; não exige procurar dor, causar dano corporal, aceitar abusos nem abandonar cuidados necessários. A graça vem de Deus. Cf. CIC 67, 2735–2741."
+                       },
+      "sources":  [
+                      "Carmelo de Tours, escritos de sor María de San Pedro",
+                      "Catecismo de la Iglesia Católica, 67, 2300",
+                      "Is 53,2-5",
+                      "https://holyface.org.uk/holy-face-devotion/holy-face-novena/",
+                      "https://www.poorclaresofjoliet.org/holy-face-devotion",
+                      "https://www.vatican.va/archive/catechism_sp/p4s1c3a2_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_four/section_one/chapter_three/article_2/iii_filial_trust.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p4s1cap3_2697-2758_po.html",
+                      "https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_1/iii_christ_jesus_mediator_and_fullness_of_all_revelation.index.html"
+                  ]
   },
   {
     "id": "novena-de-30-dias-a-san-jose",
