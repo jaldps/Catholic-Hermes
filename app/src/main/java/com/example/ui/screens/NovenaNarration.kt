@@ -19,8 +19,9 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
     }
     // These exact-body rules distinguish written controls from missing audio
     // formulas. Only their explicit edits run, even in a mixed sequence.
-    if (hasReviewedSequence(id, language)) {
-        val rule = reviewedSequence(id, language, paragraphs) ?: return text
+    if (hasReviewedSequence(id, language) || hasLot61Sequence(id, language)) {
+        val rule = (if (hasReviewedSequence(id, language)) reviewedSequence(id, language, paragraphs)
+            else lot61Sequence(id, language, paragraphs)) ?: return text
         if (blocks.isEmpty()) return text
         if (rule.edits.isEmpty() && rule.responses.isEmpty()) return text
         val edits = mutableMapOf<Int, List<String>>()

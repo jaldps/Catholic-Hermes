@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaCountedRubricsTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T09:43:02.282Z" hostname="JOSE" time="3.21">
+  <properties/>
+  <testcase name="unresolvedSharedQuantifierDoesNotGenerateUnattestedOrder" classname="com.example.NovenaCountedRubricsTest" time="2.263"/>
+  <testcase name="sixReviewedRubricsExpandInPlaceAndRejectAlteredBodies" classname="com.example.NovenaCountedRubricsTest" time="0.914"/>
+  <system-out><![CDATA[COUNTED_RUBRIC,novena-a-la-inmaculada-concepcion,pt,9
+COUNTED_RUBRIC,novena-a-la-virgen-de-los-dolores,es,9
+COUNTED_RUBRIC,novena-a-nuestra-senora-de-las-gracias,pt,9
+COUNTED_RUBRIC,novena-a-san-rafael-arcangel,es,9
+COUNTED_RUBRIC,novena-a-santa-teresa-de-avila,en,9
+COUNTED_RUBRIC,novena-a-santa-teresa-de-avila,pt,9
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

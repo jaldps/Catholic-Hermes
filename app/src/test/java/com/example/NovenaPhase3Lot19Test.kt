@@ -40,7 +40,21 @@ class NovenaPhase3Lot19Test {
             assertTrue(d.editorialNoteBeforePrayer)
             assertTrue(d.editorialNote.get(lang).isNotBlank())
             assertEquals(d.prayer, d.meditation)
-            assertEquals(emptyList<Any>(), novenaCountBlocks(n.id, lang, p))
+            // Lot 40 accredited the exact existing single cycle, not a longer
+            // modern recension. Keep the pastoral context and test its actual
+            // ritual structure instead of the pre-lot-40 absence of a control.
+            val block = novenaCountBlocks(n.id, lang, p).single()
+            assertEquals(17, block.paragraph)
+            assertEquals(3, block.steps.size)
+            assertTrue(block.writtenParagraphs.isEmpty())
+            val formulas = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
+                .map { commonPrayerText(it, lang) }
+            assertEquals(p.take(15) + formulas + p.drop(18),
+                paragraphs(novenaNarrationText(n.id, lang, d.prayer.get(lang))))
+            val changed = p.toMutableList().apply { this[0] += "?" }
+            assertTrue(novenaCountBlocks(n.id, lang, changed).isEmpty())
+            val altered = changed.joinToString("\n\n")
+            assertEquals(altered, novenaNarrationText(n.id, lang, altered))
         }
     }
 
