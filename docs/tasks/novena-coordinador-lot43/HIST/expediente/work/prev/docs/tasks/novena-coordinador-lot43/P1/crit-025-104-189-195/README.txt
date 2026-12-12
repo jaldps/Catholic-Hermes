@@ -1,0 +1,5 @@
+crit-025-104-189-195 - Critica item 6 (consulta 2026-12-11). Contiene critica y evidencia, NO candidatos. Los candidatos parciales de prev/B (189, 195) no se completan aqui.
+Archivos: CRITICA-025.txt, CRITICA-104.txt, CRITICA-189.txt, CRITICA-195.txt; 104-ES-lecturas-Heraldos2022.json y 195-ES-nueve-propias-catholic.net.json (extractos de evidencia).
+SHA-256 base (in/): 025 43b56b7eb56be9c828fb88c520e89f40fbeaff29658ac993376459118a50f3ac; 104 05c8f7d077b85b08873b5384fdb978e8080a67ed1b76512c88c49b37806556c9; 189 51467dfdf3fa99b277ca51a1790df7b8146f7dd6f0044f1dbb4ebdf1e16db768; 195 2888a1e2bdfd2d26bab77b08dd6aec8b9343c742f2b67cea0bd8848f041135f5.
+EJECUTADO (descargado/leido hoy): Intercede ES/EN/PT; EWTN 104 ES/EN; Heraldos PDF 2022; Catholic.net 15500, 63359 y /op/copyright/; E1, P1, P2, Recoletos, Roscrea, littleflower.org; boletin San Gabriel; archive.org LPV djvu; distantreader 1954 (OCR).
+CITADO sin verificar: Manualist 1929; Ovando 1802; "O devoto" 1926; Vanderbilt 1925; Claretian 1966 (solo hit FTS); Wayback (bloqueado); udayton (404).

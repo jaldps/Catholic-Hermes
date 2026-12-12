@@ -1,0 +1,52 @@
+archivo,idioma,en_cola_original_32,en_lista_actual_32,estado_actual_R2,pertenece
+015.json,pt,1,1,omision_documentada_pendiente_fuente_reutilizable,ambas
+025.json,en,0,1,enlace_completo_texto_local_abreviado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+025.json,es,0,1,enlace_completo_texto_local_abreviado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+025.json,pt,0,1,enlace_completo_texto_local_abreviado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+030.json,en,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+033.json,en,0,1,enlace_completo_texto_local_abreviado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+033.json,es,0,1,enlace_completo_texto_local_abreviado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+033.json,pt,0,1,enlace_completo_texto_local_abreviado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+071.json,en,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+071.json,es,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+071.json,pt,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+077.json,en,0,1,omision_documentada_pendiente_fuente_reutilizable,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+077.json,es,0,1,enlace_completo_texto_local_abreviado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+077.json,pt,0,1,omision_documentada_pendiente_fuente_reutilizable,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+096.json,es,0,1,omision_documentada_pendiente_fuente_reutilizable,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+100.json,en,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+100.json,es,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+100.json,pt,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+104.json,es,0,1,enlace_completo_texto_local_abreviado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+114.json,en,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+114.json,es,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+114.json,pt,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+122.json,en,0,1,enlace_completo_texto_local_ampliado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+122.json,es,0,1,enlace_completo_texto_local_ampliado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+122.json,pt,0,1,enlace_completo_texto_local_ampliado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+132.json,pt,0,1,traduccion_historica_critica_documental_favorable,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+135.json,en,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+135.json,es,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+135.json,pt,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+151.json,en,0,1,enlace_completo_texto_local_abreviado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+151.json,es,0,1,enlace_completo_texto_local_abreviado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+151.json,pt,0,1,enlace_completo_texto_local_abreviado,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+161.json,en,1,1,omision_restaurada_local_pendiente_revision,ambas
+161.json,es,1,1,omision_restaurada_local_pendiente_revision,ambas
+161.json,pt,1,1,omision_restaurada_local_pendiente_revision,ambas
+176.json,en,1,1,omision_documentada_pendiente_fuente_reutilizable,ambas
+176.json,es,1,1,omision_documentada_pendiente_fuente_reutilizable,ambas
+176.json,pt,1,1,omision_documentada_pendiente_fuente_reutilizable,ambas
+178.json,en,1,1,omision_documentada_pendiente_fuente_reutilizable,ambas
+178.json,es,1,1,omision_documentada_pendiente_fuente_reutilizable,ambas
+178.json,pt,1,1,omision_documentada_pendiente_fuente_reutilizable,ambas
+189.json,en,1,1,omision_documentada_pendiente_fuente_reutilizable,ambas
+189.json,pt,1,1,omision_documentada_pendiente_fuente_reutilizable,ambas
+195.json,en,1,1,omision_documentada_pendiente_fuente_reutilizable,ambas
+200.json,en,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+200.json,es,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+200.json,pt,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+210.json,pt,0,1,traduccion_historica_critica_documental_favorable,solo lista actual (alta posterior: enlace/omision documentada despues de lot47)
+240.json,en,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+240.json,es,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"
+240.json,pt,1,0,omision_restaurada_local_pendiente_revision,"solo cola original (salio de la lista: restitucion local ya integrada en R2, pendiente revision)"

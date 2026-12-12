@@ -1,0 +1,25 @@
+CRITICA 195 - Santa Teresita del Nino Jesus (ES/EN/PT; 9 dias)
+Consulta: 2026-12-11. Base in/195.json SHA-256 2888a1e2bdfd2d26bab77b08dd6aec8b9343c742f2b67cea0bd8848f041135f5. prev/B 195-candidate (2f30db2c...) sigue PARCIAL.
+
+0. DERECHOS
+Intercede = (c) expreso (solo localiza). Catholic.net (es.catholic.net/op/copyright/, leido): otorga uso libre/reproduccion con condiciones (integridad, autor, fuente, enlace a Catholic.net) y el pie de pagina dice "(c) 2026 Todos los derechos reservados": permiso PUBLICO condicionado, no individual. Roscrea (stcronanscluster.ie 10.20.24.pdf): sin (c)/derechos visibles, sin autor. LPV (archive.org novena-santa-teresinha-lpv): sin licencia, subida por particular; texto declara "extraida de um antigo devocionario".
+
+1. ES - nueve propios OMITIDOS (hallazgo)
+La nota del cuerpo dice "Faltan los nueve propios espanoles; no se han incorporado sin edicion antigua o autorizacion". Es inexacto: el testigo que cita el propio cuerpo, https://es.catholic.net/op/articulos/63359/cat/1170/novena-a-santa-teresita-del-nino-jesus.html ("Por: n/a | Fuente: devocionario.com"), trae NUEVE propios ("Dia primero ... noveno: Oracion. Florecita de Jesus! Por ...") y "Peticion. Tres Avemarias, jaculatoria y oracion final de todos los dias." Extraidos en 195-ES-nueve-propias-catholic.net.json (evidencia; no es candidato). Cuerpo ES vs Intercede: el cuerpo anade 3 Avemarias y la tilde "cual tu" (Catholic.net "cual tu"). Propuesta: la restauracion es posible bajo condiciones de Catholic.net (integridad, fuente, enlace); la edicion/autor original (devocionario.com) no esta identificada; decision del dueno. No se emite candidato.
+
+2. EN
+Cuerpo = Intercede salvo omision de las dos primeras lineas de la segunda oracion: "St. Therese, Flower of fervor and love, please intercede for us. / Fill our hearts with your pure love of God." prev/B las restituye desde Roscrea (sin autor/(c)). 
+garden/gardens (comprobado): littleflower.org y Roscrea dicen "heavenly gardens" (plural) en la oracion de la rosa; el cuerpo (Intercede) "heavenly garden". En la oracion del Feast Day todos dicen "tends His garden" (singular): la variante solo afecta a la oracion de la rosa. Variante, no error demostrable.
+Rubricas: Sociedad/boletin "(mention in silence here)" (en la rosa y entre "bring our petitions" y "before God, our Father"); el cuerpo "(mention request here...)" en la rosa y ninguna en la segunda.
+Enlaces: en -> Roscrea + littleflower.org para la variante.
+
+3. PT
+Cuerpo = Intercede PT salvo defecto de rubrica: Intercede tiene "... Vos peco <em>fazer o pedido</em>, se for conforme ..." (rubrica en cursiva dentro de la frase); el cuerpo la parte en tres parrafos "Pelos meritos ... Vos peco" / "fazer o pedido" / ", se for conforme a Vossa Santissima vontade ..." (parrafo huerfano que empieza con coma y rubrica mostrada como oracion). Reparable (unir o marcar rubrica) sin cambiar palabras.
+Nota PT cita "O devoto de Santa Teresinha (Sao Paulo, 1926, pp. 5-6)" con nueve meditaciones y oraciones: NO verificado.
+Testigo PT hallado: archive.org novena-santa-teresinha-lpv (Livraria Pequena Via, 2022-09-23), djvu https://archive.org/download/novena-santa-teresinha-lpv/NOVENA_SANTA%20TERESINHA_LPV_djvu.txt: nueve dias "Meditacao / Oracao"; "Fonte: https://padrepauloricardo.org" (pagina no localizada; respuesta SPA sin contenido). La D1 Oracao coincide con la oracion repetida del cuerpo PT ("O S. Teresinha, flor purissima do Carmelo ..."); falta en el cuerpo la meditacao D1 y las de D2-D9. Derechos: sin licencia declarada, subida de particular; no es permiso. Un candidato de 1925 (Vanderbilt/Rodrigues, "Edicao commemorativo do anno santo") solo aparecio como resultado de busqueda; no examinado.
+
+4. NOTAS Y ENLACES
+editorialSourceUrls propuesto {es: Catholic.net 63359, en: Roscrea (+littleflower.org), pt: archive.org LPV (con aviso de procedencia incierta)}. Nota ES: sustituir "faltan los nueve propios..." por la descripcion veraz.
+
+5. NO COMPROBADO
+Autor/edicion originales de los nueve propios ES; "1926 O devoto"; rubricas de las ediciones antiguas; permiso individual de cualquier testigo.

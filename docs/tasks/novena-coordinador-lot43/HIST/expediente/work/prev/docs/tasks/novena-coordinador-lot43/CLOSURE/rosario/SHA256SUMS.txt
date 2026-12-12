@@ -1,0 +1,6 @@
+500061e7e2545829757ba96d3164fdc7f9a02e641ee8d66d45cc6070c6678994  01-rosary-voices-first-screen.patch
+9aeaa453641e5bec4cf9c52498bb85fcd24a3b5930924c721268f461dce7104a  02-foundations-banner-title-below.patch
+9bc9b7e9ee0a6593b728ab2da67afab48dc7ce8cc8c2fcc9ec622e5ea9a2762e  03-foundations-header-wrappers-share-banner.patch
+6bd615ee742813bce76cc3e40e62637e071cf68b1a8381a75835a8ed96990494  04-modal-appearance-single-geometry.patch
+943ccaafcef2b987c0847b2fedf37d2b30a069ae915111492260205b3e587a47  05-modal-footer-single-geometry.patch
+14118a8d713798451dd0a71494204661175619735c53249c311ae31fa9e12673  ALL-IN-ORDER.patch

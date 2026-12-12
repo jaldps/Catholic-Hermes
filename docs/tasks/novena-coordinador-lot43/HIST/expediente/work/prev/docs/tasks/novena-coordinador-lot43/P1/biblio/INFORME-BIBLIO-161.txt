@@ -1,0 +1,38 @@
+INFORME BIBLIOGRAFICO 161 - Priere des Parisiens a sainte Genevieve (ES/EN/PT) - consulta 2026-12-11
+Pasaje bloqueado: segunda frase de la invocacion inicial tras "Saint Genevieve, you ensured the protection of Paris through penance and prayer." (suplica de intercesion por Paris, la patria y los fieles).
+
+1. RESULTADO
+a) CORRECCION a OMISIONES.md: el texto EN/ES/PT del cuerpo NO es "traduccion linea a linea" del frances de Hozana/Aleteia. Cotejo ejecutado (ver 3). Es otra familia textual, derivada de una version francesa o de una reelaboracion distinta. Por tanto el frances de Hozana/Aleteia NO restituye la frase omitida; seria una VARIANTE.
+b) Frase omitida, TEXTO EXACTO de la familia del cuerpo (testigos EN, ambos con © expreso en su sitio: solo localizacion, no se copia al candidato):
+   - Intercede (catholicnovenaapp.com/novenas/st-genevieve-novena/, Dia 1): "Please intercede before God for us, for our country, for the devoted Christian hearts."
+   - St. Genevieve Catholic Church (stgen.info/wp/prayer-to-saint-genevieve/): "...intercede near God for us, for our country, for the devoted Christian hearts." con la apertura fundida: "you who by the days before, penance and prayer, ensured the protection of Paris" ("days before" = mala lectura de "veilles").
+   - Intercede FR (/fr/neuvaines/neuvaine-a-sainte-genevieve/) es retraduccion del ingles de Intercede ("pour les coeurs chretiens fideles"), no el original.
+c) Origen impreso/titular: NO LOCALIZADO. La version francesa de la familia "Priere des Parisiens" mas antigua con fecha comprobada en esta sesion: Aleteia FR, 03-01-2018 (fr.aleteia.org/2018/01/03/priere-sainte-genevieve-paris/; pie "© 2025 Aleteia", sin atribucion de autor ni de la oracion); Hozana (hozana.org/saints/sainte-genevieve; sin aviso de derechos visible en la pagina descargada 2026-12-11; titula "Priere des parisiens a leur sainte patronne, chaque 3 janvier"; sin autor). El contenido ("les chomeurs") es posterior a los anos 1970-80 (inferencia). No hay titular verificable.
+
+2. VARIANTE CON COTEJO VERIFICABLE (no activar; no es restitucion)
+Francais (Hozana/Aleteia): "Sainte Genevieve, Vous qui par les veilles, les penitences et la priere assuriez la protection de Lutece, Intercedez aupres de Dieu pour Paris, pour notre Patrie, Pour les foyers chretiens et les ames consacrees."
+Version inglesa de Hozana (hozana.org/en/saints/saint-genevieve, sin aviso visible): "...intercede with God for Paris, for our country, for Christian homes and consecrated souls."
+Si el dueño prefiere cerrar la laguna con el original frances, la linea seria: EN "Intercede with God for Paris, for our country, for Christian homes and consecrated souls." (traduccion de Hozana EN, a citar) / ES y PT: traduccion propia declarada. Pero rompe la coherencia con los otros parrafos del cuerpo (que son de la familia "heals the sick and feeds the hungry", no de la francesa); decision de producto.
+
+3. COTEJO PARRAFO A PARRAFO (FR Aleteia/Hozana vs EN del cuerpo = familia stgen/Intercede)
+ P1 FR "veilles, penitences, priere... assuriez la protection de Lutece, intercedez pour Paris, notre Patrie, foyers chretiens, ames consacrees" | EN "you ensured the protection of Paris through penance and prayer" + (omitida) "intercede for us, for our country, for the devoted Christian hearts": DIFIERE (Paris/nos; foyers+ames consacrees/devoted Christian hearts; sin vigilias).
+ P2 FR "guerissiez les aveugles et chassiez les demons ... plus forts dans les tentations" | EN "cured the sick and fed the hungry ... reject temptation": DIFIERE (aveugles/demons vs sick/hungry).
+ P3 FR "souci des pauvres: malades, isoles, chomeurs" | EN "concern of the poor: sick, abandoned, unemployed": casi (isoles/abandoned).
+ P4 FR "resistiez aux armees... sens de la verite et de la justice" | EN "resisted the armies... direction for truth and justice": coincide.
+ P5 FR "a travers les siecles... garder la grandeur et le rayonnement de notre capitale" | EN "never ceased taking care of your people, help us to keep the teachings of our Lord Jesus Christ": DIFIERE (sentido distinto).
+ P6 FR "exemple... chercher Dieu... Le servir en nos freres" | EN igual: coincide.
+Conclusion: la familia EN conserva P3/P4/P6 del texto parisino y reescribe P1/P2/P5; plausible adaptacion editorial anglo (Intercede) o version francesa intermedia no hallada.
+
+4. LETANIA (tambien en el cuerpo)
+La letania FR se halla en guerisonetdelivrance.com/pages/prieres/litanies/page-34.html (sin ©; 4516 caracteres leidos) con invocaciones "qui guerissiez les malades", "qui chassiez les demons", "qui veillez sur Paris" y colecta "Repandez sur nous, Seigneur, l'esprit d'intelligence et d'amour dont vous avez rempli votre servante Genevieve" (= colecta de la fiesta del 3 de enero, texto liturgico, citado tambien en el Livret du pelerin 2020, Saint-Germain-des-Pres). Es familia litanica francesa distinta de la EN del cuerpo ("who knew about hostility and abandonment"); no cotejada linea a linea.
+
+5. BUSQUEDAS EJECUTADAS
+- archive.org FTS: "protection de Lutece", "assuriez la protection" (12 hits, todos ficcion), "Intercedez aupres de Dieu pour Paris", "foyers chretiens et les ames consacrees", "Priere des Parisiens a leur sainte patronne" (28 hits de "priere des Parisiens" en 1615/1838/1852: historia, no esta oracion): 0 atestaciones antiguas.
+- Google Books feed: "protection de Lutece" + Genevieve; "les isoles, les chomeurs" Genevieve (1 hit: Coutin 1995, no verificado); "ames consacrees" "foyers chretiens": sin pasaje visible (fichas sin vista previa).
+- BnF catalogue SRU (catalogue.bnf.fr/api/SRU, accesible): 0 registros para "Sainte Genevieve priere des Parisiens" (busqueda de titulo, no texto).
+- Europeana API: 0 resultados "Santa Genoveva oracao".
+- Gallica: BLOQUEADO (403 Cloudflare, SRU y Chrome headless). HathiTrust: BLOQUEADO (desafio Cloudflare). Pressbooks (saintspatronshaiti, neuvaine y litanies Ste Genevieve): 403. imagessaintes.canalblog.com: desafio CrowdSec. leblogdumesnil: sin respuesta. op.org y saintoftheday.com: 403 Cloudflare. Wayback availability y CDX: error/bloqueo.
+- Diocese de Paris (dioceseparis.fr/priere-a-sainte-genevieve.html; "© Diocese de Paris"): oracion diocesana de 2020, DISTINTA (no contiene Lutece/chomeurs); descartada como fuente. Livret du pelerin 2020 (eglise-saintgermaindespres.fr PDF): sin esta oracion.
+
+6. NO COMPROBADO
+Autor/parroquia/impreso original de la "Priere des Parisiens"; si existe version impresa anterior a 2018 (p. ej. estampa de Saint-Etienne-du-Mont); si la version de stgen.info procede de una traduccion directa de un frances no localizado. Siguiente paso concreto: consulta en Gallica/Retronews (Paris-Notre-Dame, La Croix, bulletins de Saint-Etienne-du-Mont) desde red no bloqueada, buscando "assuriez la protection de Lutece".

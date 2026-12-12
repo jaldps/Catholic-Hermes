@@ -1,0 +1,22 @@
+NOVENA 274 - Santa Eduviges (novena-a-santa-eduviges)  [LOT43 ítem 9]
+Nada se modificó en el repositorio. Todo son PROPUESTAS.
+
+1. ESTADO
+ - R2 274.json activo = meditaciones modernas de Biblioteca Católica (transcripción PT; traducción ES/EN). Su procedencia dice "Todos direitos reservados à Biblioteca Católica, @2026": reserva EXPRESA. Hallazgo de derechos: con la regla del brief ese texto queda descalificado salvo permiso documentado (el régimen de permisos declarados por el propietario no consta para esta fuente; verificar). SOLO LEÍDO en la procedencia.
+ - Alternativa verificable (NO activada): candidato facsímil Paredes 1869, Aguascalientes (reimpr. Higinio Aleriano), Google Books LXWQW2PNjKEC. Candidato: scratchpad/eduviges/274-candidate.json, SHA-256 25c36ee6c41c808aaeb6e389370b9c7107e62cdbfc76b2d68f052ddbb836390e (idéntico al de docs/tasks/novena-alternativas-grupoA). Sin aviso de derechos en el facsímil; no prueba dominio público.
+ - Laguna pp.16-17: RECONFIRMADA visualmente en esta sesión (captura pages2/v15.png): p.16 termina "...Pídote pues Santa mía para bien de mi alma" (espacio en blanco debajo) y p.17 empieza "eficaces auxilios de tu gracia, y la gracia que por tu intercesión...". Falta texto en medio. NO se inventa. Marcador conservado: ES "[… laguna del original …]", EN "[… gap in the original …]", PT "[… lacuna do original …]". La ambigüedad del "Gloria" (Gloria Patri) sigue sin resolver.
+
+2. TABLA (candidato, comparado con facsímil y entre idiomas; día 1 leído completo ES/EN/PT)
+| # | Día / idioma | Clase | Texto | Propuesto | Evidencia |
+| 1 | 1-9 / ES, EN, PT | V (restauración) | marcador de laguna entre "para bien de mi alma" y "eficaces auxilios de tu gracia" | conservar tal cual en los tres idiomas; no completar | v15.png |
+| 2 | 1-9 / ES | V | modernizaciones del candidato: "oíste", "he oído", "pídote", "a esta acude" (facsímil "á ésta acude"), "dádiva" etc. | ok, ortografía; no altera sentido | cotejo visual p.16 |
+| 3 | 1-9 / ES | E potencial (lectura dudosa) | "le conviene" (facsímil "le conviene"), "os quiero", "mas duro", "empedirán" | "empedirán" -> "impedirán" solo si Jose lo ratifica; el resto mantener tal cual | informe previo §5E; no verificado de nuevo en esta sesión salvo "le conviene" |
+| 4 | 1 / EN | V | "obtain for me the remedy that is fitting for him" | mantener: refleja "le conviene" ambiguo (a él/ella); decisión de redacción | |
+| 5 | 1 / PT | V | "ouvi a tua oração" | mantener (1.ª persona del pretérito, cita de la Santa) | |
+| 6 | 1-9 / EN,PT | ok | rúbricas ("Three Our Fathers...", "Aqui se faz o pedido...") | fieles al ES | leído |
+| 7 | Registro / R2 activo | R | "Todos direitos reservados... @2026" | decisión de Jose: permiso documentado o reemplazo por candidato facsímil | procedencia |
+| 8 | Registro | R | fecha de fiesta (16/17 octubre) y datos biográficos (padre Bertoldo IV de Andechs-Merania, 7 hijos) | verificar; informe previo §7; CITADO | |
+Daños de glifos (informe previo §6) y estructura a,b,c,d,e + Oración breve todos los días: CITADO del informe previo.
+
+3. Verificado ejecutando: sha256 del candidato; lectura del JSON ES/EN/PT día 1; inspección visual de la captura de la laguna. Solo citado: días 2-9 del candidato frente a páginas v*.png (de la sesión previa), listas de lecturas dudosas, biografía.
+4. Casos para revisión competente: ninguno de aprobación; la laguna se queda como laguna.

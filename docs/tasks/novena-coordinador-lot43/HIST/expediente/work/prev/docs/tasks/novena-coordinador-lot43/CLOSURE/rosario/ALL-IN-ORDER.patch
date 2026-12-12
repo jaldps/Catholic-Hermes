@@ -1,0 +1,193 @@
+--- a/app/src/test/java/com/example/RosaryLandscapeSheetTest.kt
++++ b/app/src/test/java/com/example/RosaryLandscapeSheetTest.kt
+@@ -27,7 +27,9 @@
+ class RosaryLandscapeSheetTest {
+     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+     private var voice: LiturgicalTtsManager? = null
++    private var heightDp = 411
+     @After fun close() { voice?.release() }
++    private fun settle() { compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, heightDp) }; compose.waitForIdle() }
+     private fun launch() {
+         val repo = CatholicDataRepository(compose.activity)
+         val audio = LiturgicalTtsManager(compose.activity).also { voice = it }
+@@ -35,15 +37,53 @@
+         compose.setContent { SanctaFidesTheme(reduceMotion = true) {
+             CompositionLocalProvider(LocalInspectionMode provides true) { RosaryScreen(repo, audio, AppLanguage.ES) }
+         } }
+-        compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, 411) }; compose.waitForIdle()
++        settle()
++    }
++    /**
++     * Measures, in dp and in window coordinates, that the three voice rows sit wholly inside the
++     * scrollable column that holds them, on the first screen and without scrolling. assertIsDisplayed()
++     * alone also passes for a row that is only partly visible, so it cannot guard this.
++     */
++    private fun assertVoicesFitTheFirstScreen(width: Int, height: Int) {
++        val d = compose.density.density
++        val tol = 1f / d + 0.01f
++        fun androidx.compose.ui.geometry.Rect.inDp() = androidx.compose.ui.geometry.Rect(left / d, top / d, right / d, bottom / d)
++        val picker = compose.onNodeWithTag("rosary_voice_mode_picker").fetchSemanticsNode().boundsInRoot.inDp()
++        val viewports = compose.onAllNodes(hasAnyAncestor(hasTestTag("rosary_options_sheet")) and SemanticsMatcher("vertical viewport") {
++            it.config.contains(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) &&
++                it.config.contains(SemanticsProperties.VerticalScrollAxisRange)
++        }, useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot.inDp() }
++            .filter { it.left <= picker.left + tol && it.right >= picker.right - tol }
++        assertTrue("a scroll viewport must hold the voice picker $picker; found $viewports", viewports.isNotEmpty())
++        val viewport = viewports.minByOrNull { it.height }!!
++        assertTrue("viewport inside the ${width}x$height window: $viewport", viewport.top >= -tol && viewport.bottom <= height + tol)
++        assertTrue("picker inside viewport without scrolling: picker=$picker viewport=$viewport",
++            picker.top >= viewport.top - tol && picker.bottom <= viewport.bottom + tol)
++        val rows = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
++            .fetchSemanticsNodes().map { it.boundsInRoot.inDp() }
++        assertEquals(3, rows.size)
++        rows.forEachIndexed { i, r ->
++            assertTrue("row $i is at least 44 dp tall: $r", r.height >= 44f - tol)
++            assertTrue("row $i is fully inside the viewport: row=$r viewport=$viewport", r.top >= viewport.top - tol && r.bottom <= viewport.bottom + tol)
++            assertTrue("row $i is inside the picker: row=$r picker=$picker", r.left >= picker.left - tol && r.right <= picker.right + tol)
++        }
++        assertTrue("rows are stacked vertically in order: $rows", rows[0].bottom <= rows[1].top + tol && rows[1].bottom <= rows[2].top + tol)
++        // Decision recorded in the code: voices come first; the vibration block follows them in the same column.
++        val feedback = compose.onNodeWithTag("rosary_large_bead_feedback").fetchSemanticsNode().boundsInRoot.inDp()
++        assertTrue("vibration follows the voices: feedback=$feedback picker=$picker", feedback.top >= picker.bottom - tol)
++        java.io.File("build/audit/rosary_voices_${width}x$height.json").apply {
++            parentFile!!.mkdirs()
++            writeText("{\"width\":$width,\"height\":$height,\"viewport\":\"$viewport\",\"picker\":\"$picker\",\"rows\":\"$rows\"}")
++        }
+     }
+     @Test fun optionsAreWideAndVoicesAreThreeAccessibleVerticalRows() {
+         launch()
+         compose.onNodeWithTag("rosary_options_button").performClick()
+-        compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, 411) }; compose.waitForIdle()
++        settle()
+         val box = compose.onNodeWithTag("rosary_options_sheet").getUnclippedBoundsInRoot()
+         assertEquals(891f * .66f, (box.right - box.left).value, 1f)
+         compose.onNodeWithTag("rosary_voice_mode_picker").assertIsDisplayed()
++        assertVoicesFitTheFirstScreen(891, 411)
+         val rows = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).fetchSemanticsNodes()
+         assertEquals(3, rows.size)
+         rows.forEach { assertTrue(it.size.height / compose.density.density >= 44f) }
+@@ -65,6 +105,17 @@
+         compose.onNodeWithTag("rosary_options_sheet").assertDoesNotExist()
+         compose.onNodeWithTag("next_bead_button").assertIsDisplayed()
+     }
++    @Test @Config(qualifiers = "w800dp-h360dp-land-xhdpi") fun voicesStayOnTheFirstScreenAt800x360() {
++        heightDp = 360
++        launch()
++        compose.onNodeWithTag("rosary_options_button").performClick()
++        settle()
++        compose.onNodeWithTag("rosary_voice_mode_picker").assertIsDisplayed()
++        assertVoicesFitTheFirstScreen(800, 360)
++        compose.onNodeWithTag("rosary_large_bead_feedback").performScrollTo().assertIsDisplayed()
++        compose.onNodeWithTag("sheet_close").performClick()
++        compose.onNodeWithTag("rosary_options_sheet").assertDoesNotExist()
++    }
+     @Test fun mysteriesStayNormalAndTheFullMysteryUsesTheWideSheet() {
+         launch()
+         compose.onNodeWithTag("rosary_mystery_picker").performScrollTo().performClick()
+--- a/app/src/test/java/com/example/LandscapeFoundationsTest.kt
++++ b/app/src/test/java/com/example/LandscapeFoundationsTest.kt
+@@ -124,8 +124,12 @@
+         val bounds = compose.onNodeWithTag("plain_header").fetchSemanticsNode().boundsInRoot
+         val title = compose.onNodeWithTag("plain_title").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+         assertEquals(176f, Catholic1BannerHeight.value, 0.01f)
+-        assertTrue("title belongs below the shared 176 dp brand banner", (title.top - bounds.top) / compose.density.density >= 176f)
++        val gap = (title.top - bounds.top) / compose.density.density
++        assertTrue("title belongs below the shared 176 dp brand banner: gap=$gap dp", gap >= 176f)
++        // No empty strip between banner and title: the block's own 2 dp top padding is all that may separate them.
++        assertTrue("title follows the banner without a spare strip: gap=$gap dp", gap <= 176f + 8f)
+         assertTrue("title stays inside the header", title.bottom <= bounds.bottom)
++        assertTrue("header ends within the title block's 12 dp bottom padding", (bounds.bottom - title.bottom) / compose.density.density <= 12f + 4f)
+         compose.onNodeWithContentDescription("Catholic1").assertIsDisplayed()
+         compose.onNodeWithText("Orar").assertIsDisplayed()
+     }
+--- a/app/src/test/java/com/example/LandscapeFoundationsTest.kt
++++ b/app/src/test/java/com/example/LandscapeFoundationsTest.kt
+@@ -133,4 +133,38 @@
+         compose.onNodeWithContentDescription("Catholic1").assertIsDisplayed()
+         compose.onNodeWithText("Orar").assertIsDisplayed()
+     }
++
++    /** CATHOLIC1.md §5.1: one banner height for every header wrapper; largeTitle on a root, title1 below it. */
++    @Test @Config(qualifiers = "w411dp-h891dp-xhdpi") fun everyHeaderWrapperSharesTheCatholic1BannerAndRanksItsTitle() {
++        compose.setContent { SanctaFidesTheme(reduceMotion = true) {
++            val frame = androidx.compose.runtime.remember { ScreenFrame().apply {
++                edgeToEdge = true; insets = PaddingValues(top = 24.dp)
++            } }
++            androidx.compose.runtime.CompositionLocalProvider(LocalScreenFrame provides frame) {
++                Column {
++                    AppHeroHeader("heroes/lumen/prayers_lily.jpg", "Orar", modifier = Modifier.testTag("hero_header"), titleTag = "hero_title")
++                    AppDetailHeader("Padre Nuestro", modifier = Modifier.testTag("detail_header"),
++                        assetPath = "heroes/lumen/prayers_lily.jpg", titleTag = "detail_title")
++                    AppLargeTitleHeader("Leer", modifier = Modifier.testTag("large_header"), titleTag = "large_title")
++                }
++            }
++        } }
++        compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, 891) }
++        compose.waitForIdle()
++        val d = compose.density.density
++        listOf("hero", "detail", "large").forEach { name ->
++            val header = compose.onNodeWithTag("${name}_header").fetchSemanticsNode().boundsInRoot
++            val title = compose.onNodeWithTag("${name}_title").fetchSemanticsNode().boundsInRoot
++            val gap = (title.top - header.top) / d
++            assertTrue("$name: title sits just below the 176 dp banner, gap=$gap dp", gap >= 176f && gap <= 176f + 8f)
++            assertTrue("$name: title stays inside its header", title.bottom <= header.bottom)
++        }
++        val hero = compose.onNodeWithTag("hero_title").fetchSemanticsNode().boundsInRoot.height
++        val detail = compose.onNodeWithTag("detail_title").fetchSemanticsNode().boundsInRoot.height
++        val large = compose.onNodeWithTag("large_title").fetchSemanticsNode().boundsInRoot.height
++        assertEquals("a section root takes the same rank through either wrapper", hero, large, 1f)
++        assertTrue("largeTitle (root) is taller than title1 (below a root): $hero vs $detail", hero > detail)
++        // The logotype marks a section root only: the hero and the large-title header carry it, the detail header does not.
++        assertEquals(2, compose.onAllNodesWithContentDescription("Catholic1").fetchSemanticsNodes().size)
++    }
+ }
+--- a/app/src/test/java/com/example/LandscapeModalTest.kt
++++ b/app/src/test/java/com/example/LandscapeModalTest.kt
+@@ -79,10 +79,13 @@
+     }
+     @Test fun realAppearanceIsLateralWithAndWithoutKeyboard() {
+         prepare()
++        var rendersCatholic1: Boolean? = null
+         val store = UserPreferencesStore(ApplicationProvider.getApplicationContext<Application>())
+         val prefs = runBlocking { store.preferences.first() }.copy(designLanguage = identity.id, language = AppLanguage.ES, darkModeSetting = "LIGHT", fontSizeScale = 1f)
+         compose.setContent { SanctaFidesTheme(designLanguage = identity.id, darkModeSetting = "LIGHT", reduceMotion = true) {
+             CompositionLocalProvider(LocalInspectionMode provides true, LocalPreferencesStore provides store) {
++                val design = com.example.ui.theme.LocalAppDesign.current
++                SideEffect { rendersCatholic1 = design.isCatholic1 }
+                 Box(Modifier.fillMaxSize()) {
+                     backdrop!!.Content(com.example.ui.AppDestination.PRAYERS, identity)
+                     GuiCustomizerModal(store, prefs, AppLanguage.ES) {}
+@@ -94,6 +97,12 @@
+             val b = bounds("gui_customizer_sheet")
+             assertEquals((width * .5f).coerceIn(360f, 480f), b.width, 1f)
+             assertEquals(width - 8f, b.right, 1f)
++            // One sheet geometry for every stored id: it never bleeds past the 32 dp top or 24 dp bottom margins.
++            assertTrue("stored id ${identity.id} must render the Catholic1 design", rendersCatholic1 == true)
++            if (!ime) {
++                assertTrue("sheet top >= 32 dp: $b", b.top >= 32f - 1f)
++                assertTrue("sheet bottom <= ${height - 24f} dp: $b", b.bottom <= height - 24f + 1f)
++            }
+             if (ime) assertTrue(b.bottom <= height * .44f)
+             compose.onNodeWithTag("sheet_close").assertIsDisplayed().assertHasClickAction()
+             if (!ime) auditSheetVerticalGap("gui_customizer_sheet")
+--- a/app/src/test/java/com/example/LandscapeModalTest.kt
++++ b/app/src/test/java/com/example/LandscapeModalTest.kt
+@@ -112,7 +112,10 @@
+     @Test fun sheetFooterMovesToTheHeaderAndFocusedFieldIsAboveTheKeyboard() {
+         prepare()
+         var query by mutableStateOf("")
++        var rendersCatholic1: Boolean? = null
+         compose.setContent { SanctaFidesTheme(designLanguage = identity.id, darkModeSetting = "LIGHT", reduceMotion = true) {
++            val design = com.example.ui.theme.LocalAppDesign.current
++            SideEffect { rendersCatholic1 = design.isCatholic1 }
+             Box(Modifier.fillMaxSize()) {
+                 backdrop!!.Content(com.example.ui.AppDestination.PRAYERS, identity)
+                 AppSheet({}, title = "Buscar oraciones", tag = "modal_sheet", footer = {
+@@ -126,6 +129,7 @@
+         inset()
+         val actionBefore = bounds("modal_action")
+         val expected = androidx.compose.ui.geometry.Rect(width * .5f - 8f, 32f, width - 8f, height - 24f)
++        assertTrue("stored id ${identity.id} must render the Catholic1 design", rendersCatholic1 == true)
+         assertFalse("SHEET_GEOMETRY: ${bounds("modal_sheet")} vs $expected", LandscapeAuditRules.wrongSheet(bounds("modal_sheet"), expected))
+         compose.onNode(hasSetTextAction()).performTextInput("Padre")
+         inset(true)

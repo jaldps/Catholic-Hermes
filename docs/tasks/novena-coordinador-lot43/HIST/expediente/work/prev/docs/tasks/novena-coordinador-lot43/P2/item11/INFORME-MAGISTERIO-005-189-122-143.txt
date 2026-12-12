@@ -1,0 +1,155 @@
+LOT43 ITEM 11(b) - Revision de 005, 189, 122 y 143 contra documentos magisteriales
+Base R2 5eae56ef (cuerpos en r2/app/src/main/assets/novenas/NNN.json, provenance p1-p4).
+Fecha de lectura de fuentes: 2026-12-12. Registro completo por dia/idioma: HALLAZGOS-ITEM11.csv
+(37 filas, ids 232-*, 005-*, 189-*, 122-*, 143-*). Extractos literales y hashes: evidence/ y
+MANIFEST-SHA256.txt. NO es aprobacion eclesial; no se modifico ningun cuerpo; no se contacto a nadie.
+
+Convencion: LEIDO = abri y lei el texto; CITADO = lo afirma otra fuente leida; NO VERIFICADO.
+Leido para este informe (URL vatican.va salvo indicacion):
+ - Mater Populi fidelis, DDF, 4-11-2025, nn. 17-27, 53, 67-68 (ES)
+   https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_sp.html
+ - CEC 491-493, 597-598, 632-633, 969, 1037, 2258, 2270, 2383 (ES, vatican.va/archive/catechism_sp/)
+ - Nostra aetate 4 (ES) https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_sp.html
+ - Santo Oficio, Monitum 28-1-1954, AAS 46 (1954) 64 (PDF OCR, pagina 64 del PDF)
+   https://www.vatican.va/archive/aas/documents/AAS-46-1954-ocr.pdf
+ - Juan Pablo II, Spes aedificandi, 1-10-1999 (ES)
+ - Benedicto XVI, homilia de canonizacion 21-10-2012 (EN)
+ - CIC can. 1153, Amoris laetitia 241-242, Instruccion CDF 14-9-2000 (parte I.1)
+
+======================================================================
+005 NOVENA A LA NATIVIDAD DE LA VIRGEN MARIA (ES/EN/PT, 9 dias)
+======================================================================
+Estructura: oracion inicial + una consideracion propia por dia + Ave + antifona/colecta; sin
+promesas (promise NONE); origen "autor desconocido" (provenance p1); sin aprobacion especifica.
+
+005-M1 Dia 4, ES/EN/PT: "Corredentora de las almas" / "Co-redemptress of souls" / "Corredentora
+  das almas". MPF n.22: "es siempre inoportuno el uso del titulo de Corredentora para definir la
+  cooperacion de Maria. Este titulo corre el riesgo de oscurecer la unica mediacion salvifica
+  de Cristo"; contexto nn.17-21 (voto Ratzinger 21-2-1996: "Negativo..."; Francisco "no hay
+  co-redentores con Cristo"). MPF ensalza a Maria como "primera y maxima colaboradora"
+  (n.22). Limite de competencia: la nota no ordena retirar textos devocionales antiguos;
+  no hay norma que obligue a editar. Disposicion: conservar el texto (regla de integridad),
+  nota separada de D4 en tres idiomas con MPF 22; decision de si mantener la oracion tal cual:
+  mariologo/DDF/obispo.
+005-M2 Dia 9 ES/EN/PT: "Mediadora ... tesorera de todas las gracias" / "Mediatrix ...
+  treasurer of all the graces" / "Medianeira ... tesoureira". MPF 24-27: "Mediadora" exige
+  "especial prudencia" y se entiende en sentido subordinado; 53: "Ninguna persona humana, ni
+  siquiera ... la Santisima Virgen, puede actuar como dispensadora universal de la gracia";
+  67-68: el titulo "Mediadora de todas las gracias" tiene limites. Contrapunto: CEC 969 (LG
+  62) invoca a Maria con "Mediadora". El texto dice "tesorera", no "dispensadora": queda
+  mas cerca de lo admitido, pero la expresion "de todas las gracias que se nos conceden" roza
+  MPF 53/67. Disposicion: nota breve separada en D9; no alterar.
+005-M3 Dia 8: "limbo" = limbus patrum (CEC 633 "seno de Abraham"); posible confusion con
+  limbo de los ninos. Nota opcional.
+005-M4 Dia 7: Redentor repararia "la perdida de los angeles rebeldes": opinion teologica
+  tradicional; no localice magisterio que la defina. Marcar como opinion.
+005-M5 Dia 5: "alma nunca manchada por el pecado": conforme con CEC 491-493 (Inmaculada
+  Concepcion; Pio IX 1854). Sin accion.
+005-L1 Dia 3 PT: "vê nele a fonte do Seu Sangue Imaculado" referente erroneo (ES/EN bien).
+  Enmienda segura (lote linguistico).
+005-C1 Antifona comun "destruyendo la maldicion" (9 dias): es la antifona del Magnificat de
+  las II Visperas del 8-IX ("solvens maledictionem"); CITADO por cantica.be y NLM, no por
+  vatican.va. Interesa para 232: la palabra "maldicion" no es el problema.
+005-I1 index.json: patronazgo "Malta, Cuba, Filipinas, Kerala" ES/EN no verificado; PT = titulo.
+
+======================================================================
+189 NOVENA BREVE A SANTA RITA DE CASIA (ES/EN/PT, 9 dias)
+======================================================================
+Estructura real (leida): ES = el MISMO texto los 9 dias (acto de contricion, oracion de
+introduccion, cuatro grupos PN/AM/Gloria, peticion, V/R, oracion final); EN = oracion comun +
+un parrafo "Glorious St Rita" distinto por dia (faltan parrafos propios en D4, D8, D9, ya
+registrado por la critica 025/104/189/195) ; PT = invocacion propia distinta por dia ("Santa Rita,
+...") tras un texto inicial comun (estructura PT no auditada a fondo aqui; ver LOT43 item 6). Sin promesas.
+Documentos magisteriales pertinentes: CIC 1153 y CEC 2383 (separacion legitima), Amoris
+laetitia 241-242, CEC 2258/2270, Instruccion CDF 2000 I.1 (sufrimiento "sigue siendo un mal").
+No hay documento magisterial que trate de Santa Rita o de esta novena. La canonizacion (Leon
+XIII, 1900) y la memoria (22-V) provienen de provenance p4; no los lei en fuente primaria.
+
+189-S1 EN D2 (y PT D3, D4; ES comun): matrimonio dificil / "no escape" / "pray for all those
+  fleeing from or experiencing domestic violence". CIC 1153 §1: si un conyuge "pone en grave
+  peligro espiritual o corporal al otro o a la prole ... proporciona al otro un motivo legitimo
+  para separarse" (con autorizacion del Ordinario o, si hay peligro por demora, por autoridad
+  propia); CEC 2383; AL 241: "hay casos donde la separacion es inevitable... moralmente
+  necesaria". El texto no dice lo contrario, pero tampoco lo afirma. Disposicion: nota
+  separada breve ("nadie debe permanecer en peligro; la separacion es legitima cuando hay
+  violencia"); no corregir el texto. Juicio competente: pastoral de violencia domestica.
+189-S2 EN comun y D3: "the sacrifice of thy children rather than see them grievously offend God";
+  "wanted the best for your sons even if it meant their death". Tradicion hagiografica;
+  historicidad no verificada (no lei fuente de Cascia ni Acta). CEC 2258: la vida humana es
+  sagrada. Disposicion: nota "tradicion piadosa; la oracion no pide la muerte de nadie".
+189-S3 PT D8: "um caminho para amar também o sofrimento"; PT D6: penitencia como "forma
+  misteriosa de amar secretamente a Deus". Instruccion CDF 2000 I.1: la enfermedad es "un mal"
+  aunque pueda ser medio de union con Cristo; Salvifici doloris (citado por la Instruccion, no
+  leido). Disposicion: nota separada que distinga aceptar el sufrimiento inevitable de
+  buscarlo; no alterar.
+189-S4 EN comun: "thrice daily bloody scourgings". Admirar no es imitar; CEC 2015 no lo abri.
+189-C1 ES: colecta final "...el sello de tu caridad y Pasion": no cotejada con el Misal.
+189-I1 index.json patronazgos populares ("abusos", "heridas") no verificados.
+
+======================================================================
+122 NOVENA A SAN PEDRO CALUNGSOD (ES/EN/PT, 9 dias; forma abreviada)
+======================================================================
+Estructura: un unico texto de 9 dias (solo cambia el tema); el testigo completo (Basilica del
+Santo Nino de Cebu, EN) tiene reserva expresa y solo se enlaza (ver LOT43 item 1).
+Documento magisterial pertinente: homilia de canonizacion de Benedicto XVI (21-10-2012), LEIDA.
+122-C1 Confirmados en la homilia: nacio hacia 1654 en las Visayas; en 1668 acompaño al P.
+  Diego Luis de San Vitores a las Marianas; murio el 2 de abril de 1672; pudo huir y eligio
+  quedarse junto al P. Diego; canonizado el 21-10-2012. El texto de la novena es compatible.
+  NO verifique la fecha de beatificacion (5-3-2000) ni "Tumon" de provenance (no estan en la
+  homilia).
+122-S1 "proves ... follow You even up to death": no se detecta enseñanza erronea; la nota
+  pastoral vigente aclara que no se busca el peligro. Sin accion.
+122-I1 Patronazgos del index (juventud filipina, catecumenos, monaguillos, OFW, Guam, Cebuanos...):
+  no encontre decreto; busqueda web solo muestra listas de sitios y que en 2012 el CBCP hablo de
+  posibilidad ("may be declared"). Rotular como "invocado como". Verificar con CBCP/Santa Sede
+  (no contactados).
+122-I2 PT del campo patron = solo titulo; igualar.
+No hay otro punto magisterial: 122 es el caso de menor riesgo del lote.
+
+======================================================================
+143 NOVENA A SANTA BRIGIDA DE SUECIA (quince oraciones; 9 dias)
+======================================================================
+Se respeta la decision del dueño (11-12-2026): 143 reactivada con el texto exacto previo; no se
+reabre ni se propone sustitucion. Hallazgos nuevos o concretados:
+143-J1/J2/J3 Oracion 3 (ES "los judios clavaron tus sagradas manos y pies"; EN "the Jews nailed";
+  PT "os judeus pregaram"; ademas "satisfy their rage") y Oracion 9 ("insultado y ultrajado por
+  los judios"), jornadas 1-9. NA 4: lo ocurrido en la Pasion "no puede ser imputado ni
+  indistintamente a todos los judios que entonces vivian, ni a los judios de hoy"; CEC 597:
+  "no se puede atribuir la responsabilidad del proceso al conjunto de los judios de Jerusalen";
+  CEC 598: los pecadores son autores de las penas del Redentor. La nota pastoral vigente (p3.json
+  pastoralNote) ya cita NA 4 y CEC 597-598: SUFICIENTE respecto a la decision, pero
+  recomiendo verificar que se muestre al rezar las Oraciones 3 y 9, no solo en D1.
+143-E1 Oracion 5 (ES "la gran multitud de reprobos que se condenarian ... pecadores desdichados
+  y perdidos sin esperanza"; EN "reprobates ... hopelessly lost"; PT "réprobos ... desesperados"):
+  CEC 1037: "Dios no predestina a nadie a ir al infierno". El texto habla de la prevision
+  de Cristo, no de decreto; compatible solo con explicacion. La nota vigente NO lo cubre.
+  Propuesta: nota separada ES/EN/PT; no alterar. Juicio dogmatico.
+143-P1 Promesas: Monitum del Santo Oficio, 28-1-1954 (AAS 46 (1954) p.64), LEIDO en el PDF
+  de vatican.va: ante el opusculo "Secretum felicitatis - Quindecim orationes a Domino S.
+  Birgittae in ecclesia S. Pauli, Romae, revelatae", "cum ... asseratur S. Birgittae quasdam
+  promissiones a Deo fuisse factas, de quarum origine supernaturali nullo modo constat,
+  caveant Ordinarii locorum ne licentiam concedant edendi vel denuo imprimendi opuscula vel
+  scripta quae praedictas promissiones continent". Es una advertencia a Ordinarios sobre las
+  PROMESAS, no una prohibicion de las oraciones. El cuerpo R2 no contiene promesas (revisado
+  en EN). Conforme.
+143-P2 index.json ES/EN: "Santo patron de Europa": Spes aedificandi (1-10-1999) proclama a
+  Brigida COPATRONA de Europa con Catalina de Siena y Teresa Benedicta de la Cruz. Corregir
+  ES/EN (PT ya dice "Copadroeira"). Suecia/viudas/buena muerte: no verificados.
+143-P3 provenance.approval: "memoria libre 23-VII en el Calendario Romano General; fiesta en
+  Europa": NO VERIFICADO por mi; no afirmar.
+143-P4 Oracion 11: lenguaje de "ira y justa indignacion": tono salmico; sin norma leida.
+143-X1 Las Revelaciones son revelacion privada (CEC 67, citado en provenance): sin cambio.
+Limite: la decision de mantener las expresiones se apoya en fidelidad textual; si la nota
+pastoral basta es juicio competente (DDF/Comision para los Judios).
+
+======================================================================
+LIMITES GENERALES
+======================================================================
+- MPF es una nota doctrinal del DDF aprobada por el Papa, SOBRE titulos marianos; no manda retirar
+  textos devocionales ni dicta sobre cada novena. La aplicacion a 005 es analogica.
+- No lei el Misal, Liturgia de las Horas, ni el Martirologio; datos de memoria/calendario son
+  de provenance, sin verificar salvo lo indicado.
+- Los patronazgos del index.json son metadatos populares, no actos de la Santa Sede, salvo
+  la copatrona de Europa de Brigida.
+- No se ejecuto comparacion con originales historicos (ese es el item 9).
+- Nada aqui es aprobacion eclesial ni sustituye juicio del Ordinario.

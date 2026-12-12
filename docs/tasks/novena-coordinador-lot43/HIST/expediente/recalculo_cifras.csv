@@ -1,0 +1,42 @@
+medida,recalculado,declarado,coincide,nota
+entradas index.json,264,264,SI,
+ids unicos,264,264,SI,
+cuerpos NNN.json,264,264,SI,
+bodyFile index == cuerpos,1,1,SI,
+jornadas (suma dayNumbers index),3224,3224,SI,
+jornadas (suma days[] de cuerpos),3224,3224,SI,
+index.dayNumbers == cuerpo.days[].dayNumber (discrepancias),0,0,SI,
+filas matriz,792,792,SI,
+pares archivo-idioma unicos en matriz,792,792,SI,
+suma jornadas por fila matriz,9672,9672,SI,cada fila cuenta las jornadas del archivo: 3224 x 3 idiomas
+entry-index.sha256_matriz != hash real del cuerpo,0,0,SI,
+matriz.sha256_candidato != hash real del cuerpo (filas),0,0,SI,
+archivos excluidos (alcance != R2),8,8,SI,"012.json,262.json,263.json,267.json,268.json,269.json,271.json,276.json"
+activos en alcance R2,256,256,SI,
+pares en alcance (256x3),768,768,SI,
+pares excluidos,24,24,SI,
+pares en inventario ritual (lot68 duration-coverage),611,611,SI,
+  verificados,609,609,SI,
+  reservados,2,2,SI,238.json/en; 238.json/pt
+  jornadas acreditadas (suma actual_days verificados),6621,6621,SI,
+  jornadas reservadas (suma actual_days reservados),550,550,SI,
+  suma recorded_days verificados,6621,6621,SI,campo recorded vs actual
+  ordinarios pares,591,591,SI,
+  ordinarios verificados,591,591,SI,
+  ordinarios jornadas,5319,5319,SI,
+  especiales pares,20,20,SI,
+  especiales verificados,18,18,SI,
+  especiales jornadas acreditadas,1302,1302,SI,
+pares fuera de contadores (outside-counter-inventory),157,157,SI,
+  interseccion inventario/fuera,0,0,SI,
+  union inventario+fuera == pares en alcance,1,1,SI,dif: []
+  pares de inventario fuera de alcance,0,0,SI,
+  pares de alcance sin clasificar,0,0,SI,
+  fuera de contadores: jornadas,2285,,n/a,solo informativo
+  fuera de contadores con estado contextual_link_verified,2,2,SI,"016.json/en,016.json/pt"
+238: jornadas por idioma (matriz),es=275;en=275;pt=275,es=275;en=275;pt=275,SI,
+238 en el inventario ritual,es:no;en:reserved/275;pt:reserved/275,es:no;en:reserved/275;pt:reserved/275,SI,
+550 = 275 x 2,550,550,SI,
+jornadas-idioma en alcance (suma matriz),9456,,n/a,verificadas+reservadas+fuera = 9456
+archivos con before!=after (union de 4 CSV de owner-decisions),13,13,SI,"046.json,055.json,096.json,104.json,122.json,132.json,161.json,210.json,212.json,215.json,222.json,238.json,265.json"
+pares VERIFICADOS en el inventario con cuerpo cambiado (changed_prayers>0) tras lot68,8,,n/a,122/es; 122/en; 122/pt; 132/pt; 210/pt; 212/en; 222/en; 222/pt

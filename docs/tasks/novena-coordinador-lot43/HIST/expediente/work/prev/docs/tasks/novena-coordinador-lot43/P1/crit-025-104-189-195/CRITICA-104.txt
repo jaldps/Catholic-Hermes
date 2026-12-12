@@ -1,0 +1,44 @@
+CRITICA 104 - San Judas Tadeo (ES larga / EN-PT breve; 9 dias)
+Consulta: 2026-12-11. Base in/104.json SHA-256 05c8f7d077b85b08873b5384fdb978e8080a67ed1b76512c88c49b37806556c9. Sin candidato (no se convierte ningun parcial en completo).
+
+1. ESTADO DEL CUERPO
+ES (los 9 dias identicos, 52 parrafos): senal de la cruz, acto de contricion, oracion a San Judas, "Oracion Final", letania completa, 3x jaculatoria, peticiones, Cordero de Dios, oracion a Dios. EN y PT (9 dias identicos, 19 y 17 parrafos): forma breve. Los 9 dias NO tienen lectura propia: scripture vacio, editorialNote solo en D1 (D2-D9 sin nota y sin enlace).
+Comparacion ejecutada con la pagina de Intercede: ES del cuerpo == Intercede ES, 52/52 parrafos por dia, 9/9 dias; EN y PT del cuerpo == Intercede salvo UN parrafo por dia (ver 3). Es decir, el cuerpo ES/EN/PT deriva de una pagina con "(c) 2017-2026 Intercede" (reserva expresa por la regla del dueno); el cuerpo no es copia de EWTN.
+
+2. TESTIGOS (ejecutado)
+T1 EWTN ES https://www.ewtn.com/es/oracion/novena-a-san-judas-tadeo (200): edicion extensa; 9 lecturas "Primer Dia: Vocacion de San Judas / Segundo: Amor / Tercer: Celo / Cuarto: Fe / Quinto: Fortaleza / Sexto: Humildad / Septimo: Mansedumbre / Octavo: Sabiduria / Noveno: Poder". Pie "(c) 2026 EWTN Inc. Todos los derechos reservados." = EXPRESO: solo localiza (no se usa su texto).
+T2 EWTN EN https://www.ewtn.com/pray/novena-to-saint-jude-thaddeus (200): TAMBIEN trae las 9 lecturas ("First Day: Vocation of Saint Jude" ... ). Pie "(c) 2026 EWTN Inc. All Rights Reserved." CORRECCION a la critica B: esta pagina EWTN EN NO es "forma breve sin lecturas". La nota D1 del cuerpo debe nombrar la URL exacta de EWTN que atestigua la forma breve.
+T3 Heraldos del Evangelio - Caballeros de la Virgen (Quito), "Novena a San Judas Tadeo", PDF 31 pp. https://prensalibre.com/wp-content/uploads/2024/10/NOVENA-A-SAN-JUDAS-TADEO-1.pdf (200, descargado, pdftotext). Creado con InDesign 17.4, 17-oct-2022; novena "del 19 al 27 de octubre". Busqueda de (c)/copyright/derechos/reservados en todo el texto: 0 avisos (la unica palabra "reservada" es del texto de Judas). => SIN aviso de derechos visible (consulta 2026-12-11). No es dominio publico afirmado; no hay licencia; no hay permiso individual. Es el testigo ES sin reserva expresa que contiene las 9 lecturas (ver 3).
+T4 es.catholic.net/op/articulos/15500 "Novena a San Judas Tadeo" (200): "Por: Arquidiocesis Primada de Mexico | Fuente: laverdadcatolica.org". OTRA edicion (otras lecturas, p. ej. p. ej. Mt 4,19 y Jn 14,21-23). Fuente original laverdadcatolica.org: pie "(c) La Verdad Catolica. Todos los Derechos Reservados" = expreso (leido). Catholic.net publica terminos propios (http://es.catholic.net/op/copyright/, leidos) que "otorgan el derecho de utilizar libremente ... reproducirlos y difundirlos" con condiciones (integridad, autor, fuente, enlace a Catholic.net), pero a la vez dicen reproducir textos "bajo el convencimiento" de derecho del remitente. Conflicto: permiso publico de Catholic.net vs (c) expreso del origen. NO usar como fuente; registrar.
+T5 Intercede ES/EN/PT https://catholicnovenaapp.com/{es/novenas/novena-a-san-judas-tadeo, novenas/st-jude-novena, pt/novenas/novena-a-sao-judas-tadeu}/ (200): sin lecturas. (c) expreso.
+T6 Pistas EN no leidas por completo: archive.org "St. Jude novena prayer book" Claretian Missionaries 1966 (id stjudenovenapray00clar_0; FTS devuelve la frase "Make use, I implore you, of that particular privilege") y la edicion 1954 con imprimatur Stritch (Chicago, 10-5-1954; texto en distantreader.org/stacks/pamphlets/txt/005459468.txt, 200, leido) que trae la oracion con "thee" ("make use, I implore thee, of that particular privilege accorded to thee..."). Derechos de ambas: NO comprobados (edicion con imprimatur y copyright probable); sin afirmar dominio publico. No se comprobo si traen las 9 lecturas.
+
+3. LECTURAS D2-D9 (y D1) - DIFERENCIAS EXACTAS
+Omision confirmada en los 3 idiomas. ES: alternativa sin reserva expresa = T3 (Heraldos 2022). EN y PT: no se localizo ningun testigo sin reserva expresa con las lecturas (FTS archive.org con 3 frases: 0; WebSearch EN: solo EWTN, praymorenovenas (no examinado), Catholic Church Times (no leido), Dominican Shrine (otra novena)).
+T3 NO es identica a T1: es la misma familia con redaccion revisada. Diferencias palabra a palabra (T1 EWTN = solo localizacion; T3 = texto que se usaria):
+ (Diferencias T1 EWTN ES -> T3 Heraldos, comparadas palabra a palabra en la sesion; lista de las halladas, no garantizada exhaustiva en puntuacion/tildes.)
+ D1: solo cambia el formato de la cita biblica (T3 "Hch 27, 31"). Cita tal cual en T3; no se corrige.
+ D4: T1 "penosa vida del apostolado" / T3 "gloriosa vida del apostolado"; T3 omite "aunque".
+ D5: T1 "pelear" / T3 "luchar"; T1 "defender la misma" / T3 "defenderla".
+ D6: T1 "al humilde ama" / T3 "lo ama"; T1 "humillare" / T3 "humille".
+ D7 (la mas distinta): "alargale" -> "dale"; "Toda esa doctrina" -> "Esta ensenanza"; "admitiendo gustoso" -> "aceptando gozoso"; "dulces" -> "pacificos"; "tierra de los corazones" -> "tierra".
+ D8: T3 anade "Romana" y omite "el Pontifice de Roma".
+ D9: T3 omite el parrafo "Innumerables son los devotos ..." y la clausula "Persia que le habian tocado en suerte".
+ D2, D3: sin diferencias de contenido registradas en esta pasada (no se afirma identidad exacta de puntuacion).
+ En T1 la rubrica de oracion incluye "Gloria al Padre ..." tras la lectura; T3 no la trae en las lecturas.
+Conclusion: usar T3 sin mezclar seria una VARIANTE (edicion Heraldos 2022), no restitucion del texto EWTN. Si se quiere la familia EWTN, no hay testigo sin reserva con ese texto exacto. El texto de T3 (9 lecturas) esta extraido en 104-ES-lecturas-Heraldos2022.json (solo evidencia; sin las rubricas "Rezar la oracion preparatoria", "Hacer la peticion...").
+Estructura propia de T3 que el cuerpo no tiene: "Oracion final para cada dia" ("Glorioso San Judas Tadeo, por los sublimes privilegios con que fuiste adornado... Amen.") y acto de contricion en voseo ("Por ser Vos quien sois ... os amo ... me pesa ... haberos ofendido ... podeis castigarme"), frente al cuerpo en tuteo ("Por ser Tu quien eres"). T3 NO trae la letania del cuerpo. => la forma del cuerpo ES (Intercede/EWTN) y la de T3 son ediciones distintas; fusionarlas crearia una tercera.
+Orden previsto en T3: contricion, oracion a Judas, oracion final; luego por dia: lectura, "Hacer la peticion que se desea obtener", PN-AM-Gloria, "Oh San Judas, esperanza del desesperado, ayudame en mi afliccion!".
+
+4. PARRAFO CENTRAL EN/PT (restitucion propia del cuerpo)
+Cuerpo EN: "Make use, I implore you, of that special privilege granted to you to bring visible and prompt help when almost all hope of help is lost..." Intercede EN (dice, ejecutado): "Intercede with God for me that He bring visible and speedy help where help is almost despaired of. Come to my assistance in this great need..." PT: cuerpo "Fazei uso, eu vos suplico, desse privilégio especial..."; Intercede PT usa la formula "intercede" analoga a la EN (no citada literalmente aqui). La nota D1 declara traduccion/modernizacion propia de la oracion espanola + concordancia con Manualist 1929. Verificable: la formula clasica "Make use, I implore you/thee, of that particular privilege" esta en impresos de 1954 (leido) y 1966 (FTS), y la oracion ES del cuerpo la contiene ("haz uso, te ruego, de ese privilegio especial"). Nota: el cuerpo dice "special privilege"; los impresos de 1954/1966 "particular privilege". Texto propio, declarado en la nota.
+
+5. NOTA D1 (exactitud)
+- Enlace D1 = EWTN ES, edicion extensa: la pagina lleva (c) expreso; solo consulta. - Las nueve lecturas tambien las publica EWTN EN. - Ovando 1802 y la nota de Manualist 1929 (pp. 19-21): no verificados hoy.
+
+6. ENLACES (propuesta)
+D1-D9 (no solo D1): editorialSourceUrls {es: T3 (Heraldos, sin reserva visible; variante) o T1 como consulta con aviso "(c) expreso", en: EWTN EN solo consulta, pt: sin enlace veraz (no hay testigo PT con lecturas)}. D2-D9 hoy no tienen nota: el enlace del dia 1 no aparece en D2-D9 (el app muestra el enlace solo con nota), por lo que las lecturas omitidas del dia N nunca se senalan. Proponer una nota breve D2-D9 que indique "lectura del dia N omitida; ver D1".
+No enlazar T4 como fuente ni como alternativa (conflicto de derechos).
+
+7. NO COMPROBADO
+Edicion/ano originales de la familia EWTN/Heraldos; si Heraldos tiene permiso; Ovando 1802; derechos de las impresiones 1954/1966; EN/PT lecturas en cualquier testigo sin reserva.

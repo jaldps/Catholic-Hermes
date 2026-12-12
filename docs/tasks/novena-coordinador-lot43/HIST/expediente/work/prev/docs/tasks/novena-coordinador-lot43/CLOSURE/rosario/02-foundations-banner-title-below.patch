@@ -1,0 +1,16 @@
+--- a/app/src/test/java/com/example/LandscapeFoundationsTest.kt
++++ b/app/src/test/java/com/example/LandscapeFoundationsTest.kt
+@@ -124,8 +124,12 @@
+         val bounds = compose.onNodeWithTag("plain_header").fetchSemanticsNode().boundsInRoot
+         val title = compose.onNodeWithTag("plain_title").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+         assertEquals(176f, Catholic1BannerHeight.value, 0.01f)
+-        assertTrue("title belongs below the shared 176 dp brand banner", (title.top - bounds.top) / compose.density.density >= 176f)
++        val gap = (title.top - bounds.top) / compose.density.density
++        assertTrue("title belongs below the shared 176 dp brand banner: gap=$gap dp", gap >= 176f)
++        // No empty strip between banner and title: the block's own 2 dp top padding is all that may separate them.
++        assertTrue("title follows the banner without a spare strip: gap=$gap dp", gap <= 176f + 8f)
+         assertTrue("title stays inside the header", title.bottom <= bounds.bottom)
++        assertTrue("header ends within the title block's 12 dp bottom padding", (bounds.bottom - title.bottom) / compose.density.density <= 12f + 4f)
+         compose.onNodeWithContentDescription("Catholic1").assertIsDisplayed()
+         compose.onNodeWithText("Orar").assertIsDisplayed()
+     }

@@ -1,0 +1,78 @@
+INFORME 122 (LOT43, item 1) - San Pedro Calungsod - consulta 2026-12-11
+Insumo: prev/A/122-candidate.json (A, sha256 60ba7b97...701a52) y su INFORME-122. Base vigente R2 en in/122.json. Salida: out/122/122-candidate.json (revisado). Nada modificado en el repositorio. No se contactó a nadie.
+
+0. RESULTADO EN UNA LINEA
+El "tramo final cortado" del D8 NO es un corte del texto: el folleto SMC (y la página de la Basílica, solo cotejo) imprimen la petición terminada en coma y siguen con la rúbrica del Padrenuestro; no hay texto perdido tras la coma. Un segundo testigo de la misma familia, sin aviso de derechos visible, imprime la frase completa y cerrada con punto: "...Join us now as we pray for the conversion of hardened sinners." Se cerró la frase con punto en EN/ES/PT. No se encontró copia legible del folleto de Manila 2012 (ver §3).
+
+1. PRUEBAS EJECUTADAS (hoy) Y PRUEBAS SOLO CITADAS
+Ejecutadas:
+ - Descarga y lectura del PDF SMC (sha256 3c238358...e53; pdftotext -raw y -layout). En -layout se ve que la línea del D8 es "conversion of hardened sinners, Pray Our Father; Hail Mary & Glory be…": la coma y la rúbrica comparten línea; en los otros ocho días la petición acaba en punto y la rúbrica va en línea propia. Es decir, SMC fusionó la rúbrica con la última línea del D8 y dejó la coma.
+ - Descarga de la página de la Basílica (sha256 1258f209...507, solo localización/cotejo, © expreso): imprime lo mismo, "...hardened sinners," y a continuación "Pray Our Father; Hail Mary & Glory be…". Por tanto el defecto de puntuación está en la familia SMC/Basílica, no es una página cortada.
+ - Descarga y extracción de texto de http://www.devotionscatholic.com/NovenaFolders/Saints/NovenaPrayer-PedroCalungsod.htm (HTTP 200, 47066 bytes, sha256 6e3a31b8...a42; cabecera Last-Modified: Sun, 22 Mar 2020 18:44:29 GMT, generador FrontPage 5.0). Contiene los nueve días con petición completa. D8 acaba: "...With pure hearts may we share your joy in contemplating the face of God in eternity. Join us now as we pray for the conversion of hardened sinners." seguido directamente de "Our Father...". Ver §2.
+ - Cotejo palabra por palabra (difflib sobre palabras) de las nueve peticiones EN del candidato A contra (a) la Basílica y (b) DevotionsCatholic. Resultados en §2.
+ - Cotejo de la Oración final EN contra la Basílica: una única diferencia (ver §2).
+ - Búsqueda en archive.org (advancedsearch, texto y metadatos): 0 resultados para "Pedro Calungsod"+novena y para "hardened sinners"+Calungsod.
+Solo citadas (no verificadas por mí): que el folleto de Manila 2012 sea de la misma familia y tenga traductor P. Ildebrando Jesus Alino Leyson (Arquidiócesis de Cebú): lo dicen los resultados del buscador sobre la copia de Scribd (documento 108685673, "90% found this document useful"), que no pude abrir. La frase "O virtuous catechist" figura según esos resultados en su Día 1, lo que coincide con la familia. Nihil Obstat "Rev. Fr. Genaro O. [Diwa]" y Imprimatur de Manila: citados por el buscador sobre una copia en Yumpu ("pedro calungsod.pmd - Catholic Media Network") y por la entrega A; yumpu devolvió HTTP 202 vacío y Scribd el mensaje "A required part of this site couldn't load" (desafío JS). pdfcoffee.com ("Novena Pedro Calungsod") devuelve 403. No se leyeron.
+
+2. COTEJO DE LAS NUEVE PETICIONES Y DEL CIERRE
+2.1 Candidato A (PDF SMC) vs Basílica (© solo cotejo): idénticas las nueve peticiones (1.622 palabras en total; D9 289), salvo una diferencia de grafía de apóstrofo en D4 y D5 ("God’s" vs "God's"). Oración final: idéntica salvo "astray" (candidato) vs "a stray" (Basílica; errata evidente, no adoptada). Es decir, las nueve peticiones y el cierre del candidato son los del texto de la familia SMC/Basílica sin alteración de palabras.
+2.2 Candidato A vs DevotionsCatholic (testigo sin ©): misma familia, las nueve peticiones coinciden en estructura y casi todo el texto. Diferencias (todas variantes, ninguna sustituye contenido; el candidato conserva la lectura SMC):
+ D1: SMC "one of his trusted companions" / DC "as one his trusted companions" (DC omite "of"; errata DC); SMC "the priests and the catechists" / DC "the priests, and". DC "Diego Lu?s" (carácter perdido por codificación windows-1252; no cuenta).
+ D2: puntuación únicamente ("preaching; yet" / "preaching, yet").
+ D3: SMC "Help those whom our Lord has called to the priesthood or to the religious to be generous" / DC "Help those whom our Lord and called to the priesthood or the religious life to be generous". DC completa "religious life" (SMC elide "life"); "and called" en DC parece errata de "has called". Las traducciones ES/PT del candidato ya dicen "vida religiosa" (completan el sentido); esto queda ahora respaldado por DC. Sin enmienda al EN.
+ D4: puntuación; DC "lasts for eternity" / SMC "lasts for all eternity".
+ D5: título: SMC "Promoting Faith" / DC "Promoting Peace". La Basílica también dice "Promoting Faith" (cotejo). El cuerpo de la petición trata de la paz; el tema editorial previo del vigente era "Peace". SMC "These show your love for peace" / DC "All these show your love for peace".
+ D6: DC "while some your companions" (omite "of"; errata); "everyday" / "every day".
+ D7: sin diferencias de contenido (puntuación y "Blessed Diego Lu?s").
+ D8: SMC/Basílica "we share our joy" / DC "we share your joy"; final: SMC/Basílica coma, DC punto (clave).
+ D9: sin diferencias de contenido.
+ Epígrafes bíblicos: DC antepone a cada petición uno o dos versículos (2 Pe 3,18 y Heb 13,9; Sant 2,26 y Lc 11,28; Mt 28,19-20; Mt 5,3; Mt 5,9; Mt 26,41; Eclo 6,17 y Jn 15,13; 2 Cor 5,20; Lc 21,16-17 y Mt 5,10), en una versión inglesa de estilo Jerusalén (no identificada, posible reserva propia). SMC/Basílica no los traen. NO se incorporan; ver propuesta E5 (solo referencias).
+ DC no trae la "Closing Prayer" ni la oración inicial "student, catechist, young migrant"; trae otra oración inicial ("Opening Prayer" = la oración de la novena, y "Daily Prayer": "O Saint Pedro Calungsod, exalted son of the Visayas..."). Esa "Daily Prayer" es distinta de la del candidato ("San Pedro Calungsod, student, catechist..."). No se restituye porque el vigente y SMC/Basílica usan otra; queda como variante registrada.
+ Conclusión del cotejo: las nueve peticiones son de la misma familia en tres testigos independientes entre sí por forma (SMC, Basílica, DC); el cierre (Closing Prayer) solo tiene dos testigos (SMC sin aviso; Basílica ©), ambos idénticos; no hay tercer testigo sin reserva para él.
+
+3. BUSQUEDA DEL FOLLETO MANILA 2012 Y OTRAS COPIAS (resultado)
+ - Scribd 108685673 y 408807048, 573123547, 648055364, 590947601, 785719701: hallados por buscador; abrir devuelve desafío JS. Bloqueo comprobado por curl (HTTP 200, 3038 bytes de página de error de JS). Sin lectura.
+ - pdfcoffee.com: 403. yumpu: 202 vacío. archive.org: sin ítem. web.archive.org: bloqueado por política de salida del entorno ("Blocked by egress policy"); no se intentó eludir.
+ - cmartyrs.rcav.org (PDF 2 págs.): artículo sobre el santo, sin novena.
+ - Sitio de la propia Arquidiócesis de Manila: no localizado en el buscador un PDF del folleto.
+ Por tanto la copia del folleto de Manila sigue sin leerse. No es necesaria para cerrar el D8 (§0), pero sí serviría para: (i) corroborar el cierre y la oración inicial "young migrant", (ii) confirmar traductor (Leyson) y aprobaciones, (iii) decidir "our joy"/"your joy" y el título del D5.
+
+4. DERECHOS: ALCANCE DE AUTORIZACION EXPRESA POR TESTIGO
+ - SMC PDF "0402-Saint-Pedro-Calungsod-2p-LETTER-20251229.pdf": sin aviso de derechos visible en el PDF (consulta 2026-12-11). Autorización expresa: ninguna. Pie del sitio SMC: "(c) 2025. Saint Michael Center for the Blessed Virgin Mary" (reserva del sitio, no del PDF). No atribuye autoría ni cita a la Basílica.
+ - DevotionsCatholic (página de la novena y portada): sin aviso de derechos ni de uso visible (consulta 2026-12-11; ningún "©", "copyright", "reserved" ni "permission" en la página, en la portada ni en la lista de novenas). Autorización expresa: ninguna. Titular/autor: no identificado; fecha servidor 2020-03-22. No se infiere permiso individual.
+ - Basílica Menor del Santo Niño de Cebú: "© 2026 Basilica Minore del Sto. Niño de Cebu. All Rights Reserved." Solo cotejo, no copiado.
+ - Scribd/Manila 2012: sin leer; derechos desconocidos (subida de usuario).
+ Riesgo a decidir por el dueño (sin cambios respecto a A): el PDF SMC coincide con la Basílica (© expreso) y no declara permiso. Es permiso público: ninguno; permiso individual: ninguno.
+
+5. VERIFICACION DE TRADUCCIONES ES/PT DEL CANDIDATO A (revision lingüistica fiel del EN)
+Método: lectura contrastiva de los 9 días x 2 idiomas (peticiones, continuación, oración final, rúbricas) contra el EN del candidato; cotejo del EN con Basílica/DC (§2). Son traducciones propias declaradas, sin revisión externa.
+ Resultado: fieles en contenido. No se hallaron omisiones ni adiciones doctrinales. Enmiendas y observaciones:
+ E1 (aplicada, los 3 idiomas) D8 final: la frase termina en punto. EN "conversion of hardened sinners." / ES "conversión de los pecadores endurecidos." / PT "conversão dos pecadores endurecidos." Base: DC; SMC y Basílica imprimen coma por fusión con la rúbrica (§1).
+ E2 (aplicada, ES D5) "no respondiste con violencia aunque te era fácil vencer" -> "no tomaste represalias aunque te era fácil vencer". Motivo: EN "did not retaliate"; "con violencia" era añadido interpretativo. PT ya decía "não retaliastes".
+ E3 (aplicada, PT Oración final, 9 días) Mayúscula reverencial para el pronombre posesivo de Dios, como en los párrafos heredados ("Vossa Paixão", "Vosso sofrimento", "Vós"): "nos Vossos santos", "do Vosso santo mártir", "a Vossa Igreja peregrina", "a Vossa paz", "no Vosso Reino", "o Vosso Nome", "como aos Vossos santos". El cuerpo nuevo mezclaba minúscula con "Vós"/"Vos" en la misma oración. Cambio puramente ortográfico, sin efecto de sentido.
+ E4 (nota editorial D1/D8, 3 idiomas, aplicada) Se elimina la afirmación de que el folleto "se interrumpe"; se reemplaza por la descripción comprobada (coma + rúbrica fusionadas) y por el testigo DC para el punto final. Se añade a la nota D1 que las nueve peticiones y el cierre se cotejaron palabra por palabra con la Basílica sin copiarla.
+ Propuestas NO aplicadas (decisión del dueño o lingüística):
+ E5 Epígrafes bíblicos de DC como referencias en el campo "scripture" (hoy vacío), sin el texto inglés: D1 2 Pe 3,18; Heb 13,9. D2 Sant 2,26; Lc 11,28. D3 Mt 28,19-20. D4 Mt 5,3. D5 Mt 5,9. D6 Mt 26,41. D7 Eclo 6,17; Jn 15,13. D8 2 Cor 5,20. D9 Lc 21,16-17; Mt 5,10. Fuente: solo DC (un testigo, sin aviso). No aparecen en SMC ni Basílica: variante, no restitución. Las referencias son hechos bibliográficos; el texto inglés de DC no se copió.
+ E6 D5 título: "Promoting Faith" (SMC y Basílica) frente a "Promoting Peace" (DC y tema previo "Peace" del vigente). El candidato mantiene la lectura SMC/Basílica porque el título coincide en dos testigos y es la familia fuente; ES "Promover la fe" / PT "Promover a fé" siguen el EN. Si el dueño prefiere coherencia con el cuerpo, usar "Promover la paz" / "Promover a paz" / "Promoting Peace" (respaldado por DC). No aplicado.
+ E7 D8 "share our joy" (SMC/Basílica) vs "share your joy" (DC): conservado "our/nuestro/nossa". Variante.
+ E8 Léxico D9: EN "sharp cutlass"; ES "afilado machete"; PT "afiado cutelo". "Cutelo" es "cleaver"; "machete" es neutro; "cutlass" (sable corto) se vierte mejor en PT como "catana" o "alfanje" y en ES como "alfanje" o "sable". Sin enmienda hasta decidir; es léxico, no fidelidad doctrinal.
+ E9 Pretérito/imperfecto D3: EN "you already shared" (indefinido); ES "compartías" y PT "partilháveis" (imperfecto). Aceptable por valor habitual, pero literal sería "compartiste" / "partilhastes". Sin enmienda.
+ E10 Ortografía PT mixta (heredada): "demónio", "partilhar", "quotidianas", "até à morte" (PT-PT) junto a "recepção", "até a morte" (variante brasileña) y "Dedique alguns minutos" (3.ª persona en la rúbrica, mientras el resto usa "vós"). Es del vigente en parte (p. ej. "até a" en el párrafo heredado "...seguir-Vos até a morte"). No se unifica sin criterio editorial del dueño (PT-PT o PT-BR).
+ E11 Rúbrica "Dedica unos minutos a la oración meditativa." (tú, ES) y PT "Dedique..." (você): registro de rúbrica al lector, aceptable. Sin cambio.
+ Observación EN (no es enmienda): el candidato imprime "Saint Pedro Calungsod, pray for us!" (cierre) mientras el cuerpo usa "San Pedro Calungsod"; es variante de SMC, no tocada.
+
+6. DIFF PRECISO CANDIDATO A -> REVISADO (96 líneas del JSON cambian)
+ Cuerpo (meditation y prayer son idénticos; se cambian ambos):
+  D8 EN/ES/PT: ver E1 (3 idiomas x 2 campos).
+  D5 ES: ver E2 (1 x 2 campos).
+  D1-D9 PT Oración final: ver E3 (2 campos x 9 días).
+ Notas: D1 y D8 (EN/ES/PT): ver E4.
+ No cambian: theme, scripture, intentionGuidance, editorialSourceUrl, ningún otro día. Verificado por script: todas las demás cadenas son idénticas a A; formato JSON 2 espacios, LF, "\n" final, mismos campos.
+
+7. QUE NO SE COMPROBO
+ - Origen y autoría de la novena (traductor Leyson solo citado). Aprobaciones eclesiásticas (Nihil Obstat/Imprimatur Manila 2012) no vistas.
+ - Que SMC o DC tengan permiso del titular.
+ - Cotejo del cierre (Closing Prayer) con un tercer testigo sin reserva.
+ - Lectura nativa ES/PT.
+
+SHA-256 de out/122/122-candidate.json: 440ddb64c796491a13093c0e6835b32cd310f8146f8a435264ca0cc13efc1e7d

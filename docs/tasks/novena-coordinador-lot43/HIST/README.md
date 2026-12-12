@@ -21,3 +21,6 @@ Cada carpeta: `<id>-candidate.json`, original R2, script, informes (RESULT/CHANG
 
 ## Pendiente (frente 3)
 Dossier fases I–VI, 18 omisiones/14 enlaces, transiciones 264/792/256/768.
+
+## Frente 3 — `expediente/`
+`INFORME-EXPEDIENTE.md` + 12 CSV + scripts (`run_all.sh`, `SHA256SUMS.txt`). 32 claves omisiones/enlaces (18+14) sin doble conteo con la cola lot47 (solo 13 coinciden; unión 51). 27 filas abiertas; 16 con candidato HIST (no acredita derechos); sin candidato: 178×3 y 195 EN (Codex). 074 y 274 con candidato listo (Lasance 1914; Paredes 1869); 272 bloqueado (EWTN ©). Cifras 264/3224/792/768/609/611/6621/550 recalculadas coinciden; «256 activos» = 255 activas + 232 suspendida; 8 pares con crédito lot68 obsoleto (122×3, 132 PT, 210 PT, 212 EN, 222 EN/PT). 16 criterios formales abiertos.

@@ -1,0 +1,23 @@
+NOVENA 222 - Novena de Aguinaldos (novena-de-alguinaldos)  [LOT43 ítem 9]
+Nada se modificó en el repositorio. Todo son PROPUESTAS.
+
+1. IDENTIFICACIÓN Y FUENTE
+ - Es la Novena de Aguinaldos colombiana (Fray Fernando de Jesús Larrea, versión de la Madre María Ignacia / Bertilda Samper Acosta; Hojas de Cultura Popular Colombiana n.º 72, 1956). Según angelguard.app, las consideraciones actuales son nueve nuevas (2 de Grou, 7 de Faber) y el "Acordaos" traducido del francés; aprobada en 1919 por el arzobispo Herrera Restrepo según la CEC: TODO ESTO SOLO CITADO (fuentes secundarias).
+ - Provenance (p4.json): "dominio público según la ficha de la BVMC"; cita Enchiridion Indulgentiarum conc. 22.
+ - Testigos primarios (bibliotecadigitaldebogota.gov.co/resources/2092684; cervantesvirtual.com/obra/novena-de-aguinaldo-868626): HTTP 403 a curl y WebFetch. NO leídos; no se eludió el bloqueo. Bloqueo concreto: sin lectura del facsímil no se puede afirmar fidelidad ni derechos.
+ - Testigos secundarios leídos y comparados por ejecución: angelguard.app (w9/ag/75a335.html.txt) y rosal.app (w9/ag/0cfaaa.html.txt).
+
+2. TABLA
+| # | Día / idioma | Clase | Texto actual | Propuesto | Evidencia |
+| 1 | Registro | R | "dominio público según la ficha de la BVMC" | "ficha de la BVMC citada, no consultada (403 el 12-12-2026); sin aviso de derechos verificado" | no se pudo leer |
+| 2 | Registro | R | Enchiridion conc. 22 | marcar "citado, no verificado" | |
+| 3 | Registro | R | sin atribución de consideraciones | añadir atribución Grou/Faber como "según angelguard.app" | cita secundaria |
+| 4 | 1-9 / ES | V | consideraciones | coinciden 98-99% con angelguard (las diferencias son texto de navegación); con rosal difieren en 4 puntos: "permanecía" (rosal "permanente"), "condonada" (rosal "condenada"), d.5 "de la infancia en los encantos / por manera que el alma / como Dios y como hombre", d.6 "fidelidad inviolable" (rosal "felicidad") | mantener lecturas de R2; coincidir con angelguard no es verificación independiente. Contrastar con el facsímil cuando sea accesible |
+| 5 | 1-9 / ES | C | Oración para todos los días, a la Virgen, a San José, Gozos (0.986), Acordaos | coinciden con angelguard | verificado por difflib |
+| 6 | 1 / EN | E | "It was because, in his infinite mercy, he longed ... His eternal home lacked nothing" | "It was not because his eternal home lacked anything of his infinite happiness, but because in his infinite mercy he longed for the redemption..." | ES: "No era porque en su mansión eterna faltase algo a su infinita felicidad, sino porque su misericordia infinita anhelaba la redención"; EN pierde la negación y el nexo causal |
+| 7 | 1 / PT | E | "Nada faltava... Em sua misericórdia infinita, ele desejava..." | "Não era porque na sua mansão eterna faltasse algo à sua infinita felicidade, mas porque a sua misericórdia infinita ansiava a redenção..." | mismo defecto |
+| 8 | (día de la infancia) / EN | E | "innocent ignorance of infancy" | "unconscious ignorance" (ES "ignorancia inconsciente"; PT "inconsciente") | |
+| 9 | Gozos / EN | E | "Like holy water!" | "like a holy watering" / "like sacred rain" (ES "Como riego santo") | |
+| 10 | Días 5 y 9 / EN,PT | ok | | | fieles al ES |
+3. Verificado ejecutando: difflib contra dos transcripciones secundarias; lectura completa de ES/EN/PT en los puntos citados. Solo citado: facsímil BVMC/Biblioteca Digital Bogotá, ficha de derechos, aprobación 1919, Enchiridion, atribución a Grou/Faber.
+4. Alternativa verificable sin activar: obtener el facsímil desde un navegador del propietario (el bloqueo es del proxy) y repetir el diff; o contrastar con la edición CEC.

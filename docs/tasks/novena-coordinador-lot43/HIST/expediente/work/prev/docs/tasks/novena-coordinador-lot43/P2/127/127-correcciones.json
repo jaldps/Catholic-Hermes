@@ -1,0 +1,185 @@
+{
+  "base": "5eae56ef r2 app/src/main/assets/novenas/127.json sha256 3a40ce56c26c2c5e98baa9ac1438c21b0dfc06702c96b3b2315d147198d65f1c",
+  "corrections": [
+    {
+      "id": "C1",
+      "day": 2,
+      "fields": [
+        "meditation",
+        "prayer"
+      ],
+      "lang": "es",
+      "before": "Ayúdame a salir del dolor presente de tal manera",
+      "after": "Ayúdame a emerger en el dolor presente de tal manera",
+      "severity": "media",
+      "why": "PT: «Ajudai-me a emergir na dor presente»; ES cambia la preposición (en→del) y con ello el sentido (emerger dentro del dolor / salir de él)."
+    },
+    {
+      "id": "C1",
+      "day": 2,
+      "fields": [
+        "meditation",
+        "prayer"
+      ],
+      "lang": "en",
+      "before": "Help me to emerge from my present sorrow so that",
+      "after": "Help me to emerge in my present sorrow so that",
+      "severity": "media",
+      "why": "Idem; EN «from» invierte la preposición del PT («na dor»). Lectura dudosa del testigo (¿«emergir» por «imergir»?): ver crux en el informe."
+    },
+    {
+      "id": "C2",
+      "day": 9,
+      "fields": [
+        "editorialNote"
+      ],
+      "lang": "es",
+      "before": "Se conserva íntegra la cita de dos párrafos del testigo, cerrando las comillas que faltan en la página.",
+      "after": "El testigo presenta la cita de Pier Giorgio en un solo párrafo; aquí se divide en dos por legibilidad, sin cambiar palabras.",
+      "severity": "media",
+      "why": "El testigo (consulta 12-12-2026) tiene un solo párrafo y la comilla de cierre sí está presente."
+    },
+    {
+      "id": "C2",
+      "day": 9,
+      "fields": [
+        "editorialNote"
+      ],
+      "lang": "en",
+      "before": "Both paragraphs of the quotation in the witness are retained, with the closing quotation mark missing on the page supplied.",
+      "after": "The witness gives Pier Giorgio's quotation as a single paragraph; it is split into two here for readability, with no change of words.",
+      "severity": "media",
+      "why": "Idem."
+    },
+    {
+      "id": "C2",
+      "day": 9,
+      "fields": [
+        "editorialNote"
+      ],
+      "lang": "pt",
+      "before": "Conservam-se os dois parágrafos da citação do testemunho, fechando as aspas ausentes na página.",
+      "after": "O testemunho apresenta a citação de Pier Giorgio num único parágrafo; divide-se aqui em dois por legibilidade, sem alterar palavras.",
+      "severity": "media",
+      "why": "Idem."
+    },
+    {
+      "id": "C3",
+      "day": 1,
+      "fields": [
+        "editorialNote"
+      ],
+      "lang": "es",
+      "before": "Se reconoce la relación con la novena del P. Timothy Deeter, sin identificar ambas ediciones ni confirmar el origen de todas las palabras atribuidas al santo.",
+      "after": "FrassatiUSA publica una novena de estructura similar, atribuida allí al P. Timothy Deeter; no se ha comprobado que la edición brasileña derive de ella ni sea idéntica, ni se confirma el origen de todas las palabras atribuidas al santo.",
+      "severity": "media",
+      "why": "La relación Deeter–testigo brasileño no está probada en ninguna fuente consultada; se atribuye a FrassatiUSA, no se afirma."
+    },
+    {
+      "id": "C3",
+      "day": 1,
+      "fields": [
+        "editorialNote"
+      ],
+      "lang": "en",
+      "before": "The form is related to Fr Timothy Deeter's novena, but the editions are not identified as identical and not all sayings attributed to the saint have verified original references.",
+      "after": "FrassatiUSA publishes a novena of similar structure, credited there to Fr Timothy Deeter; it has not been verified that the Brazilian form derives from it or is identical to it, and not all sayings attributed to the saint have verified original references.",
+      "severity": "media",
+      "why": "Idem."
+    },
+    {
+      "id": "C3",
+      "day": 1,
+      "fields": [
+        "editorialNote"
+      ],
+      "lang": "pt",
+      "before": "Reconhece-se a relação com a novena do Pe. Timothy Deeter, sem identificar as edições como idênticas nem confirmar a origem de todas as palavras atribuídas ao santo.",
+      "after": "A FrassatiUSA publica uma novena de estrutura semelhante, ali creditada ao Pe. Timothy Deeter; não se comprovou que o formulário brasileiro derive dela nem seja idêntico a ela, nem se confirma a origem de todas as palavras atribuídas ao santo.",
+      "severity": "media",
+      "why": "Idem."
+    },
+    {
+      "id": "C4",
+      "day": 8,
+      "fields": [
+        "editorialNote"
+      ],
+      "lang": "en",
+      "before": "or foregoing protection",
+      "after": "or forgoing protection",
+      "severity": "baja",
+      "why": "«forego» (anteceder) ≠ «forgo» (renunciar)."
+    },
+    {
+      "id": "C5",
+      "day": 5,
+      "fields": [
+        "meditation",
+        "prayer"
+      ],
+      "lang": "pt",
+      "before": "S. Paulo disse «A caridade de Cristo nos inflama» e sem",
+      "after": "S. Paulo disse “A caridade de Cristo nos inflama” e sem",
+      "severity": "baja",
+      "why": "Citas anidadas con el mismo signo «» (ambiguo); el testigo usa comillas inglesas internas."
+    },
+    {
+      "id": "C5",
+      "day": 5,
+      "fields": [
+        "meditation",
+        "prayer"
+      ],
+      "lang": "es",
+      "before": "san Pablo dijo: «La caridad de Cristo nos inflama», y sin",
+      "after": "san Pablo dijo: “La caridad de Cristo nos inflama”, y sin",
+      "severity": "baja",
+      "why": "Idem (convención española: «…“…”…»)."
+    },
+    {
+      "id": "C5",
+      "day": 5,
+      "fields": [
+        "meditation",
+        "prayer"
+      ],
+      "lang": "en",
+      "before": "Saint Paul said, 'The charity of Christ sets us aflame,' and without",
+      "after": "Saint Paul said, “The charity of Christ sets us aflame,” and without",
+      "severity": "baja",
+      "why": "Idem; comillas rectas simples → tipográficas."
+    },
+    {
+      "id": "C6",
+      "day": 7,
+      "fields": [
+        "meditation",
+        "prayer"
+      ],
+      "lang": "en",
+      "before": "you found peace in the well-being you found in work",
+      "after": "you found peace by finding well-being in work",
+      "severity": "baja",
+      "why": "Repetición torpe de «found»; el PT dice «encontrou a paz encontrando o bem-estar»."
+    }
+  ],
+  "optional_not_applied": [
+    {
+      "id": "C7",
+      "day": 3,
+      "lang": "en",
+      "before": "have the true qualities of a child of God",
+      "after": "have the genuine characteristics of a child of God",
+      "why": "PT «legítimas características»; «true qualities» pierde «características». Opcional."
+    },
+    {
+      "id": "C8",
+      "day": 6,
+      "lang": "es",
+      "before": "Bienaventurados los limpios de corazón",
+      "after": "Bienaventurados los puros de corazón",
+      "why": "PT «puros de coração»; «limpios» es la lectura bíblica habitual en ES; opcional y no necesaria (tema y oración dicen «pureza»). Afecta también a «solo los limpios de corazón» en la oración."
+    }
+  ]
+}

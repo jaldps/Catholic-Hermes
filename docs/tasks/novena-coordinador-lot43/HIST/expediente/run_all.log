@@ -1,0 +1,89 @@
+filas 32 Counter({'omision': 18, 'enlace': 14}) ids 15 claves unicas 32
+en cola original acciones-32: 13 de 32
+estado R2: Counter({'omision_documentada_pendiente_fuente_reutilizable': 13, 'enlace_completo_texto_local_abreviado': 11, 'enlace_completo_texto_local_ampliado': 3, 'omision_restaurada_local_pendiente_revision': 3, 'traduccion_historica_critica_documental_favorable': 2})
+cruce {('BLOQUEO', 'retained'): 10, ('RESTITUIBLE_YA', 'retained'): 8, ('VARIANTE', 'retained'): 6, ('RESTITUIBLE_YA', 'partial_nine_petitions'): 3, ('BLOQUEO', 'historical_replacement'): 1, ('VARIANTE', 'clause_restored'): 3, ('RESTITUIBLE_YA', 'historical_replacement'): 1}
+cohortes: cola original 32 lista actual 32 interseccion 13 union 51
+015 HIST 9 54/54 0/54 indent2+LF compacto+LF f2c9cb922e
+015 R2doc 9 54/54 0/54 otro(328nl) compacto+LF 5e0c09bba3
+025 HIST 9 54/54 0/54 indent2+LF otro(1nl) 2bbfe2c318
+033 HIST 9 54/54 48/54 indent2+LF compacto+LF 25808b5cee
+033 P1@58ffb453..fbb91ce7 9 54/54 48/54 indent2+LF compacto+LF ebd8c072e7
+077 P1@58ffb453..fbb91ce7 9 54/54 0/54 indent2+LF compacto+LF 0aca44d714
+077 R2doc 9 54/54 36/54 otro(0nl) compacto+LF 6fa8481eae
+096 HIST 9 54/54 0/54 compacto+LF compacto+LF a91dc2dc33
+096 P1@58ffb453..fbb91ce7 9 54/54 36/54 indent2+LF compacto+LF 785b310e29
+096 R2doc 9 54/54 0/54 otro(1nl) compacto+LF c880f17b87
+104 P1@58ffb453..fbb91ce7 0 0/0 0/0 otro(0nl) compacto+LF 36b3daefe0
+122 HIST 9 54/54 0/54 otro(1nl) otro(1nl) f3128afeca
+122 P1@58ffb453..fbb91ce7 9 54/54 0/54 indent2+LF otro(1nl) 440ddb64c7
+132 R2doc 9 54/54 18/54 otro(256nl) compacto+LF c18e0f5e59
+132 P1@58ffb453..fbb91ce7 9 54/54 36/54 indent2+LF compacto+LF 11b1c40510
+151 HIST 9 54/54 0/54 compacto+LF compacto+LF 0a168c0b98
+161 R2doc 9 54/54 0/54 compacto+LF compacto+LF 6e0b087261
+176 R2doc 9 54/54 0/54 indent2+LF compacto+LF c0258b9bf8
+189 HIST 9 54/54 44/54 otro(1nl) otro(1nl) c973ae9fe2
+195 P1@58ffb453..fbb91ce7 0 0/0 0/0 indent2_sinLF compacto+LF f6b8b203b9
+210 P1@58ffb453..fbb91ce7 0 0/0 0/0 otro(26nl) compacto+LF 490a2f8563
+074 074-es-lasance-alternative.json 81 45 36 meditation.es:D1,2,3,4,5,6,7,8,9; meditation.pt:D1,2,3,4,5,6,7,8,9; prayer.es:D1,2,3,4,5,6,7,8,9; prayer.pt:D1,2,3,4,5,6,7,8,9
+213 213-es-lings-alternative.json 81 27 54 meditation.en:D1,2,3,4,5,6,7,8,9; meditation.es:D1,2,3,4,5,6,7,8,9; meditation.pt:D1,2,3,4,5,6,7,8,9; prayer.en:D1,2,3,4,5,6,7,8,9; prayer.es:D1,2,3,4,5,6,7,8,9; prayer.pt:D1,2,3,4,5,6,7,8,9
+270 270-suyapa-2026-with-2025-preparatory.json 54 54 0 
+270 270-suyapa-2026-annotated.json 54 27 27 prayer.en:D1,2,3,4,5,6,7,8,9; prayer.es:D1,2,3,4,5,6,7,8,9; prayer.pt:D1,2,3,4,5,6,7,8,9
+272 272-divino-nino-biblical-annotated.json 81 0 81 prayer.en:D1,2,3,4,5,6,7,8,9; prayer.es:D1,2,3,4,5,6,7,8,9; prayer.pt:D1,2,3,4,5,6,7,8,9; scripture.en:D1,2,3,4,5,6,7,8,9; scripture.es:D1,2,3,4,5,6,7,8,9; scripture.pt:D1,2,3,4,5,6,7,8,9; theme.en:D1
+274 274-paredes-1869-page-transition.json 54 0 54 prayer.en:D1,2,3,4,5,6,7,8,9; prayer.es:D1,2,3,4,5,6,7,8,9; prayer.pt:D1,2,3,4,5,6,7,8,9; theme.en:D1,2,3,4,5,6,7,8,9; theme.es:D1,2,3,4,5,6,7,8,9; theme.pt:D1,2,3,4,5,6,7,8,9
+274 274-paredes-1869-annotated.json 54 0 54 prayer.en:D1,2,3,4,5,6,7,8,9; prayer.es:D1,2,3,4,5,6,7,8,9; prayer.pt:D1,2,3,4,5,6,7,8,9; theme.en:D1,2,3,4,5,6,7,8,9; theme.es:D1,2,3,4,5,6,7,8,9; theme.pt:D1,2,3,4,5,6,7,8,9
+SI   entradas index.json = 264 | declarado 264 | 
+SI   ids unicos = 264 | declarado 264 | 
+SI   cuerpos NNN.json = 264 | declarado 264 | 
+SI   bodyFile index == cuerpos = 1 | declarado 1 | 
+SI   jornadas (suma dayNumbers index) = 3224 | declarado 3224 | 
+SI   jornadas (suma days[] de cuerpos) = 3224 | declarado 3224 | 
+SI   index.dayNumbers == cuerpo.days[].dayNumber (discrepancias) = 0 | declarado 0 | 
+SI   filas matriz = 792 | declarado 792 | 
+SI   pares archivo-idioma unicos en matriz = 792 | declarado 792 | 
+SI   suma jornadas por fila matriz = 9672 | declarado 9672 | cada fila cuenta las jornadas del archivo: 3224 x 3 idiomas
+SI   entry-index.sha256_matriz != hash real del cuerpo = 0 | declarado 0 | 
+SI   matriz.sha256_candidato != hash real del cuerpo (filas) = 0 | declarado 0 | 
+SI   archivos excluidos (alcance != R2) = 8 | declarado 8 | 012.json,262.json,263.json,267.json,268.json,269.json,271.json,276.json
+SI   activos en alcance R2 = 256 | declarado 256 | 
+SI   pares en alcance (256x3) = 768 | declarado 768 | 
+SI   pares excluidos = 24 | declarado 24 | 
+SI   pares en inventario ritual (lot68 duration-coverage) = 611 | declarado 611 | 
+SI     verificados = 609 | declarado 609 | 
+SI     reservados = 2 | declarado 2 | 238.json/en; 238.json/pt
+SI     jornadas acreditadas (suma actual_days verificados) = 6621 | declarado 6621 | 
+SI     jornadas reservadas (suma actual_days reservados) = 550 | declarado 550 | 
+SI     suma recorded_days verificados = 6621 | declarado 6621 | campo recorded vs actual
+SI     ordinarios pares = 591 | declarado 591 | 
+SI     ordinarios verificados = 591 | declarado 591 | 
+SI     ordinarios jornadas = 5319 | declarado 5319 | 
+SI     especiales pares = 20 | declarado 20 | 
+SI     especiales verificados = 18 | declarado 18 | 
+SI     especiales jornadas acreditadas = 1302 | declarado 1302 | 
+SI   pares fuera de contadores (outside-counter-inventory) = 157 | declarado 157 | 
+SI     interseccion inventario/fuera = 0 | declarado 0 | 
+SI     union inventario+fuera == pares en alcance = 1 | declarado 1 | dif: []
+SI     pares de inventario fuera de alcance = 0 | declarado 0 | 
+SI     pares de alcance sin clasificar = 0 | declarado 0 | 
+n/a    fuera de contadores: jornadas = 2285 | declarado  | solo informativo
+SI     fuera de contadores con estado contextual_link_verified = 2 | declarado 2 | 016.json/en,016.json/pt
+SI   238: jornadas por idioma (matriz) = es=275;en=275;pt=275 | declarado es=275;en=275;pt=275 | 
+SI   238 en el inventario ritual = es:no;en:reserved/275;pt:reserved/275 | declarado es:no;en:reserved/275;pt:reserved/275 | 
+SI   550 = 275 x 2 = 550 | declarado 550 | 
+n/a  jornadas-idioma en alcance (suma matriz) = 9456 | declarado  | verificadas+reservadas+fuera = 9456
+SI   archivos con before!=after (union de 4 CSV de owner-decisions) = 13 | declarado 13 | 046.json,055.json,096.json,104.json,122.json,132.json,161.json,210.json,212.json,215.json,
+n/a  pares VERIFICADOS en el inventario con cuerpo cambiado (changed_prayers>0) tras lot68 = 8 | declarado  | 122/es; 122/en; 122/pt; 132/pt; 210/pt; 212/en; 222/en; 222/pt
+Counter({('especiales', '18/20'): 35, ('especiales', '18/18'): 29, ('pares_rituales', '609/611'): 16, ('ordinarios', '591/591'): 15, ('jornadas_acreditadas', '6621'): 14, ('ordinarios', '590/590'): 10, ('especiales', '12/12'): 10, ('pares_rituales', '591/591'): 4, ('pares_rituales', '587/587'): 3, ('ordinarios', '587/587'): 2, ('jornadas_acreditadas', '6585'): 1, ('pares_rituales', '390/392'): 1, ('pares_rituales', '430/432'): 1, ('pares_rituales', '502/504'): 1, ('inventario_586_588', '586/588'): 1, ('pares_rituales', '608/610'): 1})
+K01 DISCREPANCIA_DE_ETIQUETA | «256 activos no excluidos»: composicion del alcance R2 por estado de c => R2/activo=255; R2/suspendida=1
+K02 OK | hash «after» del ultimo CSV de deltas == hash actual del cuerpo (13 ar => 13 archivos; discrepancias=[]
+K03 CONSISTENTE_CON_LIMITE | matriz 792: permiso_documental_previo / verificado_integral => permiso={'no_inspeccionado': 792}; integral={'no_certificado': 792}
+K04 ABIERTO | pares en alcance cuyo estado_<lang> contiene «pendiente» (o suspendida => 701/768
+K05 INFORMATIVO | pares con reserva_documental_<lang> no vacia (entry-index) vs cohorte  => 32 pares; interseccion con las 32=32; solo en reserva_documental=[]; solo en 18+14=0
+K06 OK | disposiciones de las 32 filas (README/phase-closeout: 2 sustituciones, => {'retained': 24, 'partial_nine_petitions': 3, 'historical_replacement': 2, 'clause_restored': 3}
+K07 OK | origen de las 32: omisiones (original+posterior) y enlaces => omisiones=18 (13+5); enlaces=14
+K08 OK | XML conservados => 42 XML; 28 clases
+K09 OK | ejecuciones/fallos sumando todos los XML => 116 ejecuciones; 11 fallos/errores
+K10 OK | ultima ejecucion por clase: metodos aprobados / fallos => 76 aprobados; 0 fallos en ultima ejecucion
+K11 OK | capturas PNG conservadas => 9 PNG
+K12 INFORMATIVO | new-rules.json: reglas nuevas (238 ES/EN/PT, ancla A=6, codigos FHG) => 5 entradas: [('132', 'pt'), ('210', 'pt'), ('238', 'en'), ('238', 'es'), ('238', 'pt')]
+dominio publico lineas 73 Counter({'POSIBLE_AFIRMACION': 37, 'NEGADA/CAUTELA': 36})
+5 propuestas; 16 criterios; pend 701 crit_pend 80 pr 20
