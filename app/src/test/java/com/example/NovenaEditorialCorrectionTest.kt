@@ -4,8 +4,9 @@ import com.example.data.repository.NovenaCatalog
 import org.junit.Assert.*
 import org.junit.Test
 
+// Exact former-family expectations; current bodies are covered separately.
 class NovenaEditorialCorrectionTest {
-    private val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
+    private val catalog = historicalR2Catalog(javaClass.classLoader!!)
 
     @Test fun historicalRafaelHasNineDistinctSpanishDays() {
         val n = catalog.preload("novena-a-san-rafael-arcangel")

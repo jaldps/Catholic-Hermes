@@ -1650,64 +1650,65 @@
     ]
   },
   {
-    "id": "novena-a-santa-cristina-la-admirable",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción a una mística flamenca del siglo XIII; texto de la novena de autor y fecha desconocidos.",
-      "en": "Devotion to a thirteenth-century Flemish mystic; the novena text itself is of unknown author and date.",
-      "pt": "Devoção a uma mística flamenga do século XIII; texto da novena de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "Cristina nació hacia 1150 en Brustem, cerca de Saint-Trond (actual Bélgica), y quedó huérfana. Su vida se conoce por la biografía escrita por el dominico Tomás de Cantimpré poco después de su muerte (1224). Según ese relato, tras una grave enfermedad pareció morir y, al despertar en su funeral, comenzó a vivir una existencia de penitencia extrema y fenómenos extraordinarios, entregada a la oración por las almas del purgatorio. Estos relatos extraordinarios son datos de la hagiografía y no se proponen para imitación. Es venerada por los fieles, y la tradición popular la invoca por quienes sufren trastornos mentales. Su fiesta se celebra el 24 de julio.",
-      "en": "Christina was born around 1150 at Brustem near Saint-Trond (present-day Belgium) and was orphaned. Her life is known from the biography written by the Dominican Thomas of Cantimpré soon after her death (1224). According to that account, after a serious illness she seemed to die and, on waking at her funeral, began a life of extreme penance and extraordinary phenomena, devoted to prayer for the souls in purgatory. These extraordinary accounts belong to hagiography and are not proposed for imitation. She is venerated by the faithful, and popular tradition invokes her for those suffering mental disorders. Her feast is 24 July.",
-      "pt": "Cristina nasceu por volta de 1150 em Brustem, perto de Saint-Trond (atual Bélgica), e ficou órfã. Sua vida é conhecida pela biografia escrita pelo dominicano Tomás de Cantimpré pouco depois de sua morte (1224). Segundo esse relato, após uma doença grave pareceu morrer e, ao despertar em seu funeral, começou uma existência de penitência extrema e fenômenos extraordinários, dedicada à oração pelas almas do purgatório. Esses relatos extraordinários pertencem à hagiografia e não são propostos para imitação. É venerada pelos fiéis, e a tradição popular a invoca por quem sofre transtornos mentais. Sua festa é 24 de julho."
-    },
-    "approval": {
-      "es": "Culto local en Sint-Truiden (Bélgica), con memoria tradicional el 24 de julio; nunca fue canonizada formalmente y no figura en el Calendario Romano General.",
-      "en": "Local cult at Sint-Truiden (Belgium), with a traditional memorial on 24 July; she was never formally canonized and is not in the General Roman Calendar.",
-      "pt": "Culto local em Sint-Truiden (Bélgica), com memória tradicional em 24 de julho; nunca foi canonizada formalmente e não consta do Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Ante una enfermedad mental, la oración acompaña, pero no sustituye, el tratamiento profesional (CEC 2288-2289). Los fenómenos narrados por la hagiografía no deben tomarse como criterio de santidad ni de diagnóstico.",
-      "en": "In mental illness, prayer accompanies but does not replace professional treatment (CCC 2288-2289). The phenomena recounted by hagiography must not be taken as a criterion of holiness or diagnosis.",
-      "pt": "Diante de uma doença mental, a oração acompanha, mas não substitui, o tratamento profissional (CIC 2288-2289). Os fenômenos narrados pela hagiografia não devem ser tomados como critério de santidade nem de diagnóstico."
-    },
-    "sources": [
-      "Tomás de Cantimpré, Vita Christinae Mirabilis (c. 1232)",
-      "Culto local de Sint-Truiden (Bélgica), 24 de julio",
-      "https://catholicnovenaapp.com/es/novenas/novena-a-santa-cristina-la-admirable/",
-      "https://catholicnovenaapp.com/novenas/st-christina-the-astonishing-novena/",
-      "https://catholicnovenaapp.com/pt/novenas/novena-a-santa-cristina-a-admiravel/",
-      "CEC 1030–1032; 2288–2289"
-    ]
+      "id":  "novena-a-santa-cristina-la-admirable",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Formulario editorial independiente con método general de novena de José Mach, Áncora de salvación (1897, pp. 183–185), y súplicas propias inspiradas en la Escritura. No es una transcripción de una novena antigua dedicada a esta advocación ni de la edición moderna anterior. La oración no garantiza resultados ni sustituye cuidados médicos. La penitencia no exige lesionarse, buscar sufrimiento o adelantar la muerte. La oración por los difuntos no garantiza liberaciones; los relatos hagiográficos no son diagnóstico médico. CEC 1030–1032, 2288–2289. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Independent editorial form with the general novena method of José Mach, Áncora de salvación (1897, pp. 183–185), and original petitions inspired by Scripture. It is not a transcription of an ancient novena dedicated to this devotion or of the previous modern edition. Prayer does not guarantee results or replace medical care. Penance does not require self-injury, seeking suffering or hastening death. Prayer for the departed does not guarantee release; hagiographic accounts are not medical diagnoses. CCC 1030–1032, 2288–2289. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Formulário editorial independente com o método geral de novena de José Mach, Áncora de salvación (1897, pp. 183–185), e súplicas próprias inspiradas na Escritura. Não é transcrição de uma novena antiga dedicada a esta devoção nem da edição moderna anterior. A oração não garante resultados nem substitui cuidados médicos. A penitência não exige ferir-se, buscar sofrimento ou antecipar a morte. A oração pelos falecidos não garante libertações; relatos hagiográficos não são diagnóstico médico. CIC 1030–1032, 2288–2289. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
+                 },
+      "history":  {
+                      "es":  "Cristina nació hacia 1150 en Brustem, cerca de Saint-Trond (actual Bélgica), y quedó huérfana. Su vida se conoce por la biografía escrita por el dominico Tomás de Cantimpré poco después de su muerte (1224). Según ese relato, tras una grave enfermedad pareció morir y, al despertar en su funeral, comenzó a vivir una existencia de penitencia extrema y fenómenos extraordinarios, entregada a la oración por las almas del purgatorio. Estos relatos extraordinarios son datos de la hagiografía y no se proponen para imitación. Es venerada por los fieles, y la tradición popular la invoca por quienes sufren trastornos mentales. Su fiesta se celebra el 24 de julio. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Christina was born around 1150 at Brustem near Saint-Trond (present-day Belgium) and was orphaned. Her life is known from the biography written by the Dominican Thomas of Cantimpré soon after her death (1224). According to that account, after a serious illness she seemed to die and, on waking at her funeral, began a life of extreme penance and extraordinary phenomena, devoted to prayer for the souls in purgatory. These extraordinary accounts belong to hagiography and are not proposed for imitation. She is venerated by the faithful, and popular tradition invokes her for those suffering mental disorders. Her feast is 24 July. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Cristina nasceu por volta de 1150 em Brustem, perto de Saint-Trond (atual Bélgica), e ficou órfã. Sua vida é conhecida pela biografia escrita pelo dominicano Tomás de Cantimpré pouco depois de sua morte (1224). Segundo esse relato, após uma doença grave pareceu morrer e, ao despertar em seu funeral, começou uma existência de penitência extrema e fenômenos extraordinários, dedicada à oração pelas almas do purgatório. Esses relatos extraordinários pertencem à hagiografia e não são propostos para imitação. É venerada pelos fiéis, e a tradição popular a invoca por quem sofre transtornos mentais. Sua festa é 24 de julho. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Culto local en Sint-Truiden (Bélgica), con memoria tradicional el 24 de julio; nunca fue canonizada formalmente y no figura en el Calendario Romano General. La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Local cult at Sint-Truiden (Belgium), with a traditional memorial on 24 July; she was never formally canonized and is not in the General Roman Calendar. Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Culto local em Sint-Truiden (Bélgica), com memória tradicional em 24 de julho; nunca foi canonizada formalmente e não consta do Calendário Romano Geral. A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Ante una enfermedad mental, la oración acompaña, pero no sustituye, el tratamiento profesional (CEC 2288-2289). Los fenómenos narrados por la hagiografía no deben tomarse como criterio de santidad ni de diagnóstico. Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "In mental illness, prayer accompanies but does not replace professional treatment (CCC 2288-2289). The phenomena recounted by hagiography must not be taken as a criterion of holiness or diagnosis. Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Diante de uma doença mental, a oração acompanha, mas não substitui, o tratamento profissional (CIC 2288-2289). Os fenômenos narrados pela hagiografia não devem ser tomados como critério de santidade nem de diagnóstico. Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Tomás de Cantimpré, Vita Christinae Mirabilis (c. 1232)",
+                      "Culto local de Sint-Truiden (Bélgica), 24 de julio",
+                      "https://catholicnovenaapp.com/es/novenas/novena-a-santa-cristina-la-admirable/",
+                      "https://catholicnovenaapp.com/novenas/st-christina-the-astonishing-novena/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-a-santa-cristina-a-admiravel/",
+                      "CEC 1030–1032; 2288–2289",
+                      "https://buscador.adabi.org.mx/vufind/Record/1084901/Holdings"
+                  ]
   },
   {
       "id":  "novena-a-santa-dimpna",
@@ -2254,21 +2255,21 @@
   },
   {
       "id":  "novena-a-santa-genoveva",
-      "status":  "traditional",
+      "status":  "pastoral_review",
       "origin":  {
-                     "es":  "Devoción a una santa del siglo V; texto de la novena de autor y fecha desconocidos.",
-                     "en":  "Devotion to a fifth-century saint; the novena text itself is of unknown author and date.",
-                     "pt":  "Devoção a uma santa do século V; texto da novena de autor e data desconhecidos."
+                     "es":  "Formulario editorial independiente con método general de novena de José Mach, Áncora de salvación (1897, pp. 183–185), y súplicas propias inspiradas en la Escritura. No es una transcripción de una novena antigua dedicada a esta advocación ni de la edición moderna anterior. La oración no garantiza resultados ni sustituye cuidados médicos. La penitencia no exige lesionarse, buscar sufrimiento o adelantar la muerte. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Independent editorial form with the general novena method of José Mach, Áncora de salvación (1897, pp. 183–185), and original petitions inspired by Scripture. It is not a transcription of an ancient novena dedicated to this devotion or of the previous modern edition. Prayer does not guarantee results or replace medical care. Penance does not require self-injury, seeking suffering or hastening death. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Formulário editorial independente com o método geral de novena de José Mach, Áncora de salvación (1897, pp. 183–185), e súplicas próprias inspiradas na Escritura. Não é transcrição de uma novena antiga dedicada a esta devoção nem da edição moderna anterior. A oração não garante resultados nem substitui cuidados médicos. A penitência não exige ferir-se, buscar sofrimento ou antecipar a morte. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
                  },
       "history":  {
-                      "es":  "Genoveva nació hacia el 420 en Nanterre, cerca de París. Según su «Vida», escrita hacia 520, san Germán de Auxerre la bendijo de niña y ella se consagró a Dios. Vivió en París con gran austeridad, ayudó a los pobres y a los cautivos y cuando, en el 451, la ciudad temía la llegada de Atila, animó a los parisinos a confiar en la oración y en la penitencia en lugar de huir; la ciudad no fue atacada. Se atribuye a su intervención y a su caridad el abastecimiento de París durante un asedio. Murió hacia el 502. Es patrona de París, y su memoria es el 3 de enero.",
-                      "en":  "Genevieve was born around 420 at Nanterre, near Paris. According to her \"Life\", written around 520, Saint Germanus of Auxerre blessed her as a child and she consecrated herself to God. She lived in Paris in great austerity, helped the poor and captives and, when in 451 the city feared the arrival of Attila, she encouraged the Parisians to trust in prayer and penance rather than flee; the city was not attacked. Her intervention and charity are credited with bringing food to Paris during a siege. She died around 502. She is patroness of Paris, and her memorial is 3 January.",
-                      "pt":  "Genoveva nasceu por volta de 420 em Nanterre, perto de Paris. Segundo sua «Vida», escrita por volta de 520, são Germano de Auxerre a abençoou ainda criança e ela se consagrou a Deus. Viveu em Paris com grande austeridade, ajudou os pobres e os cativos e, quando em 451 a cidade temia a chegada de Átila, animou os parisienses a confiarem na oração e na penitência em vez de fugir; a cidade não foi atacada. Atribuem-se à sua intervenção e caridade o abastecimento de Paris durante um cerco. Morreu por volta de 502. É padroeira de Paris, e sua memória é 3 de janeiro."
+                      "es":  "Genoveva nació hacia el 420 en Nanterre, cerca de París. Según su «Vida», escrita hacia 520, san Germán de Auxerre la bendijo de niña y ella se consagró a Dios. Vivió en París con gran austeridad, ayudó a los pobres y a los cautivos y cuando, en el 451, la ciudad temía la llegada de Atila, animó a los parisinos a confiar en la oración y en la penitencia en lugar de huir; la ciudad no fue atacada. Se atribuye a su intervención y a su caridad el abastecimiento de París durante un asedio. Murió hacia el 502. Es patrona de París, y su memoria es el 3 de enero. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Genevieve was born around 420 at Nanterre, near Paris. According to her \"Life\", written around 520, Saint Germanus of Auxerre blessed her as a child and she consecrated herself to God. She lived in Paris in great austerity, helped the poor and captives and, when in 451 the city feared the arrival of Attila, she encouraged the Parisians to trust in prayer and penance rather than flee; the city was not attacked. Her intervention and charity are credited with bringing food to Paris during a siege. She died around 502. She is patroness of Paris, and her memorial is 3 January. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Genoveva nasceu por volta de 420 em Nanterre, perto de Paris. Segundo sua «Vida», escrita por volta de 520, são Germano de Auxerre a abençoou ainda criança e ela se consagrou a Deus. Viveu em Paris com grande austeridade, ajudou os pobres e os cativos e, quando em 451 a cidade temia a chegada de Átila, animou os parisienses a confiarem na oração e na penitência em vez de fugir; a cidade não foi atacada. Atribuem-se à sua intervenção e caridade o abastecimento de Paris durante um cerco. Morreu por volta de 502. É padroeira de Paris, e sua memória é 3 de janeiro. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
                   },
       "approval":  {
-                       "es":  "Memoria el 3 de enero en el Martirologio Romano; no figura en el Calendario Romano General.",
-                       "en":  "Memorial 3 January in the Roman Martyrology; not in the General Roman Calendar.",
-                       "pt":  "Memória em 3 de janeiro no Martirológio Romano; não consta do Calendário Romano Geral."
+                       "es":  "Memoria el 3 de enero en el Martirologio Romano; no figura en el Calendario Romano General. La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Memorial 3 January in the Roman Martyrology; not in the General Roman Calendar. Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Memória em 3 de janeiro no Martirológio Romano; não consta do Calendário Romano Geral. A informação histórica não certifica aprovação eclesiástica desta adaptação."
                    },
       "promise":  {
                       "kind":  "NONE",
@@ -2299,9 +2300,9 @@
                                   "pt":  ""
                               },
       "pastoralNote":  {
-                           "es":  "",
-                           "en":  "",
-                           "pt":  ""
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
                        },
       "sources":  [
                       "Vita Genovefae virginis Parisiensis (c. 520)",
@@ -2309,7 +2310,8 @@
                       "https://dioceseparis.fr/sainte-genevieve-vers-423-vers-510.html",
                       "https://dioceseoflucena.org/readmore.cfm?pasaID=3184",
                       "https://stgen.info/wp/prayer-to-saint-genevieve/",
-                      "https://lacatholics.org/saints-intercession-amidst-wildfires/"
+                      "https://lacatholics.org/saints-intercession-amidst-wildfires/",
+                      "https://buscador.adabi.org.mx/vufind/Record/1084901/Holdings"
                   ]
   },
   {
@@ -3127,64 +3129,65 @@
     ]
   },
   {
-    "id": "novena-a-santa-liduvina",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción a una santa venerada desde el siglo XV; texto de la novena de autor y fecha desconocidos.",
-      "en": "Devotion to a saint venerated since the fifteenth century; the novena text itself is of unknown author and date.",
-      "pt": "Devoção a uma santa venerada desde o século XV; texto da novena de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "Liduvina nació en Schiedam (Holanda) en 1380. A los quince años, mientras patinaba sobre hielo, sufrió una caída que le fracturó una costilla y desencadenó una enfermedad de gran sufrimiento que duró casi cuarenta años, hasta su muerte el 14 de abril de 1433. Vivió esa prueba con paciencia, ofreciéndola por los pecadores, y se la recuerda por su caridad y su vida eucarística. Su primera biografía fue escrita en 1433 por Juan Brugman, y más tarde Tomás de Kempis la narró. Su culto fue confirmado por León XIII en 1890. Es patrona de los enfermos crónicos y de Schiedam. Su fiesta es el 14 de abril.",
-      "en": "Lidwina was born in Schiedam (Holland) in 1380. At fifteen, while ice-skating, she suffered a fall that broke a rib and triggered an illness of great suffering that lasted nearly forty years, until her death on 14 April 1433. She lived this trial with patience, offering it for sinners, and is remembered for her charity and Eucharistic life. Her first biography was written in 1433 by John Brugman, and later Thomas à Kempis retold it. Her cult was confirmed by Leo XIII in 1890. She is patroness of the chronically ill and of Schiedam. Her feast is 14 April.",
-      "pt": "Liduvina nasceu em Schiedam (Holanda) em 1380. Aos quinze anos, enquanto patinava no gelo, sofreu uma queda que lhe fraturou uma costela e desencadeou uma doença de grande sofrimento que durou quase quarenta anos, até sua morte em 14 de abril de 1433. Viveu essa prova com paciência, oferecendo-a pelos pecadores, e é lembrada por sua caridade e sua vida eucarística. Sua primeira biografia foi escrita em 1433 por João Brugman, e mais tarde Tomás de Kempis a narrou. Seu culto foi confirmado por Leão XIII em 1890. É padroeira dos doentes crônicos e de Schiedam. Sua festa é 14 de abril."
-    },
-    "approval": {
-      "es": "Culto confirmado por León XIII en 1890. Memoria el 14 de abril en el Martirologio Romano; no figura en el Calendario Romano General.",
-      "en": "Cult confirmed by Leo XIII in 1890. Memorial 14 April in the Roman Martyrology; not in the General Roman Calendar.",
-      "pt": "Culto confirmado por Leão XIII em 1890. Memória em 14 de abril no Martirológio Romano; não consta do Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Martirologio Romano (2004), 14 de abril",
-      "Tomás de Kempis, Vida de santa Liduvina de Schiedam",
-      "https://catholicnovenaapp.com/novenas/st-lydwine-novena/",
-      "https://catholicnovenaapp.com/es/novenas/novena-a-santa-liduvina/",
-      "https://catholicnovenaapp.com/pt/novenas/novena-a-santa-ludovina/",
-      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html"
-    ]
+      "id":  "novena-a-santa-liduvina",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Formulario editorial de Catholic1 para nueve jornadas. Repite la súplica que J.-K. Huysmans atribuye a santa Liduvina en Sainte Lydwine de Schiedam, en el pasaje sobre los estigmas. Traducción propia del francés. Es una oración a Dios transmitida en un relato hagiográfico. Los signos pertenecen a ese relato. La oración puede acompañar la búsqueda de cuidados médicos y de alivio para el sufrimiento. Marco propio de Catholic1; las fórmulas tradicionales se ofrecen escritas. No se atribuye el marco al impreso ni se afirma aprobación de esta adaptación. La oración no garantiza resultados ni sustituye cuidados médicos. La penitencia no exige lesionarse, buscar sufrimiento o adelantar la muerte. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Catholic1’s nine-day form repeats the petition that J.-K. Huysmans attributes to St Lidwina in Sainte Lydwine de Schiedam, in the passage on the stigmata. A new translation from French. This prayer to God is handed down in a saint’s life. The signs belong to that account. Those who pray can also seek medical care and relief from suffering. Catholic1ʼs own frame; traditional formulas are written out. The frame is not attributed to the print and no approval of this adaptation is claimed. Prayer does not guarantee results or replace medical care. Penance does not require self-injury, seeking suffering or hastening death. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Formulário editorial de Catholic1 para nove dias. Repete a súplica que J.-K. Huysmans atribui a Santa Liduvina em Sainte Lydwine de Schiedam, no trecho sobre os estigmas. Tradução própria do francês. É uma oração a Deus transmitida num relato hagiográfico. Os sinais pertencem a esse relato. Quem reza pode também buscar cuidados médicos e alívio para o sofrimento. Moldura própria do Catholic1; as fórmulas tradicionais são escritas por extenso. Não se atribui a moldura ao impresso nem se afirma aprovação desta adaptação. A oração não garante resultados nem substitui cuidados médicos. A penitência não exige ferir-se, buscar sofrimento ou antecipar a morte. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
+                 },
+      "history":  {
+                      "es":  "Liduvina nació en Schiedam (Holanda) en 1380. A los quince años, mientras patinaba sobre hielo, sufrió una caída que le fracturó una costilla y desencadenó una enfermedad de gran sufrimiento que duró casi cuarenta años, hasta su muerte el 14 de abril de 1433. Vivió esa prueba con paciencia, ofreciéndola por los pecadores, y se la recuerda por su caridad y su vida eucarística. Su primera biografía fue escrita en 1433 por Juan Brugman, y más tarde Tomás de Kempis la narró. Su culto fue confirmado por León XIII en 1890. Es patrona de los enfermos crónicos y de Schiedam. Su fiesta es el 14 de abril. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Lidwina was born in Schiedam (Holland) in 1380. At fifteen, while ice-skating, she suffered a fall that broke a rib and triggered an illness of great suffering that lasted nearly forty years, until her death on 14 April 1433. She lived this trial with patience, offering it for sinners, and is remembered for her charity and Eucharistic life. Her first biography was written in 1433 by John Brugman, and later Thomas à Kempis retold it. Her cult was confirmed by Leo XIII in 1890. She is patroness of the chronically ill and of Schiedam. Her feast is 14 April. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Liduvina nasceu em Schiedam (Holanda) em 1380. Aos quinze anos, enquanto patinava no gelo, sofreu uma queda que lhe fraturou uma costela e desencadeou uma doença de grande sofrimento que durou quase quarenta anos, até sua morte em 14 de abril de 1433. Viveu essa prova com paciência, oferecendo-a pelos pecadores, e é lembrada por sua caridade e sua vida eucarística. Sua primeira biografia foi escrita em 1433 por João Brugman, e mais tarde Tomás de Kempis a narrou. Seu culto foi confirmado por Leão XIII em 1890. É padroeira dos doentes crônicos e de Schiedam. Sua festa é 14 de abril. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Culto confirmado por León XIII en 1890. Memoria el 14 de abril en el Martirologio Romano; no figura en el Calendario Romano General. La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Cult confirmed by Leo XIII in 1890. Memorial 14 April in the Roman Martyrology; not in the General Roman Calendar. Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Culto confirmado por Leão XIII em 1890. Memória em 14 de abril no Martirológio Romano; não consta do Calendário Romano Geral. A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Martirologio Romano (2004), 14 de abril",
+                      "Tomás de Kempis, Vida de santa Liduvina de Schiedam",
+                      "https://catholicnovenaapp.com/novenas/st-lydwine-novena/",
+                      "https://catholicnovenaapp.com/es/novenas/novena-a-santa-liduvina/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-a-santa-ludovina/",
+                      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html",
+                      "https://archive.org/details/saintelydwinedes00huys_0"
+                  ]
   },
   {
     "id": "novena-a-santa-lucia",
@@ -3244,64 +3247,65 @@
     ]
   },
   {
-    "id": "novena-a-santa-margarita-de-castello",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción a una santa cuyo culto fue extendido a toda la Iglesia (2021); texto de la novena de autor y fecha desconocidos.",
-      "en": "Devotion to a saint whose cult was extended to the whole Church (2021); the novena text itself is of unknown author and date.",
-      "pt": "Devoção a uma santa cujo culto foi estendido a toda a Igreja (2021); texto da novena de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "Margarita nació en Metola (Italia) hacia 1287, ciega de nacimiento y con otras dificultades físicas. Sus padres la dejaron en Città di Castello, donde fue acogida por familias pobres y por las terciarias dominicas, y vivió con gran caridad, oración y cuidado de los pobres. Murió el 13 de abril de 1320. Fue beatificada en 1609 por Pablo V. El 24 de abril de 2021 el papa Francisco extendió su culto a toda la Iglesia y la inscribió entre los santos. Su fiesta es el 13 de abril. Es invocada como patrona de las personas ciegas o con discapacidad y de quienes defienden la dignidad de toda vida humana.",
-      "en": "Margaret was born at Metola, Italy, around 1287, blind from birth and with other physical difficulties. Her parents left her at Città di Castello, where she was taken in by poor families and by the Dominican tertiaries, and lived with great charity, prayer and care of the poor. She died on 13 April 1320. She was beatified in 1609 by Paul V. On 24 April 2021 Pope Francis extended her cult to the whole Church and inscribed her among the saints. Her feast is 13 April. She is invoked as patroness of blind people and people with disabilities and of those who defend the dignity of all human life.",
-      "pt": "Margarida nasceu em Metola (Itália) por volta de 1287, cega de nascença e com outras dificuldades físicas. Seus pais a deixaram em Città di Castello, onde foi acolhida por famílias pobres e pelas terciárias dominicanas, e viveu com grande caridade, oração e cuidado dos pobres. Morreu em 13 de abril de 1320. Foi beatificada em 1609 por Paulo V. Em 24 de abril de 2021 o papa Francisco estendeu seu culto a toda a Igreja e a inscreveu entre os santos. Sua festa é 13 de abril. É invocada como padroeira das pessoas cegas ou com deficiência e de quem defende a dignidade de toda vida humana."
-    },
-    "approval": {
-      "es": "Beatificada en 1609; culto extendido a toda la Iglesia por el papa Francisco el 24-04-2021. Memoria el 13 de abril (Martirologio Romano).",
-      "en": "Beatified in 1609; cult extended to the whole Church by Pope Francis on 24 April 2021. Memorial 13 April (Roman Martyrology).",
-      "pt": "Beatificada em 1609; culto estendido a toda a Igreja pelo papa Francisco em 24-04-2021. Memória em 13 de abril (Martirológio Romano)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Martirologio Romano, 13 de abril",
-      "Dicasterio para las Causas de los Santos, canonización equipolente (24 de abril de 2021)",
-      "https://catholicnovenaapp.com/novenas/st-margaret-of-castello-novena/",
-      "https://catholicnovenaapp.com/es/novenas/novena-a-santa-margarita-de-castello/",
-      "https://catholicnovenaapp.com/pt/novenas/novena-a-santa-margarida-de-castello/",
-      "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2021/04/24/210424b.html"
-    ]
+      "id":  "novena-a-santa-margarita-de-castello",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Formulario editorial de Catholic1 para nueve jornadas con la misma colecta histórica del Breviario dominicano de 1909, tomo I, p. 1084, 13 de abril. Traducción propia del latín. Se conserva el título histórico «beata» del impreso. La imagen de la luz interior expresa la vida de fe. La ceguera no disminuye la dignidad de nadie ni es condición para acercarse a Dios. El impreso abrevia la conclusión como «Per.»; se escribe la conclusión breve para este formulario. Marco propio de Catholic1; las fórmulas tradicionales se ofrecen escritas. No se atribuye el marco al impreso ni se afirma aprobación de esta adaptación. La oración no garantiza resultados ni sustituye cuidados médicos. La penitencia no exige lesionarse, buscar sufrimiento o adelantar la muerte. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Catholic1’s nine-day form repeats the historical collect from the Dominican Breviary of 1909, vol. I, p. 1084, 13 April. A new translation from Latin. It retains the printed historical title “Blessed.” Inner light here conveys the life of faith. Blindness does not diminish anyone’s dignity or determine access to God. The book abbreviates the conclusion as “Per.”; this form supplies the brief conclusion. Catholic1ʼs own frame; traditional formulas are written out. The frame is not attributed to the print and no approval of this adaptation is claimed. Prayer does not guarantee results or replace medical care. Penance does not require self-injury, seeking suffering or hastening death. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Formulário editorial de Catholic1 para nove dias com a mesma coleta histórica do Breviário dominicano de 1909, tomo I, p. 1084, 13 de abril. Tradução própria do latim. Conserva-se o título histórico «beata» do impresso. A luz interior exprime a vida de fé. A cegueira não diminui a dignidade de ninguém nem é condição para se aproximar de Deus. O impresso abrevia a conclusão como «Per.»; este formulário escreve a conclusão breve. Moldura própria do Catholic1; as fórmulas tradicionais são escritas por extenso. Não se atribui a moldura ao impresso nem se afirma aprovação desta adaptação. A oração não garante resultados nem substitui cuidados médicos. A penitência não exige ferir-se, buscar sofrimento ou antecipar a morte. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
+                 },
+      "history":  {
+                      "es":  "Margarita nació en Metola (Italia) hacia 1287, ciega de nacimiento y con otras dificultades físicas. Sus padres la dejaron en Città di Castello, donde fue acogida por familias pobres y por las terciarias dominicas, y vivió con gran caridad, oración y cuidado de los pobres. Murió el 13 de abril de 1320. Fue beatificada en 1609 por Pablo V. El 24 de abril de 2021 el papa Francisco extendió su culto a toda la Iglesia y la inscribió entre los santos. Su fiesta es el 13 de abril. Es invocada como patrona de las personas ciegas o con discapacidad y de quienes defienden la dignidad de toda vida humana. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Margaret was born at Metola, Italy, around 1287, blind from birth and with other physical difficulties. Her parents left her at Città di Castello, where she was taken in by poor families and by the Dominican tertiaries, and lived with great charity, prayer and care of the poor. She died on 13 April 1320. She was beatified in 1609 by Paul V. On 24 April 2021 Pope Francis extended her cult to the whole Church and inscribed her among the saints. Her feast is 13 April. She is invoked as patroness of blind people and people with disabilities and of those who defend the dignity of all human life. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Margarida nasceu em Metola (Itália) por volta de 1287, cega de nascença e com outras dificuldades físicas. Seus pais a deixaram em Città di Castello, onde foi acolhida por famílias pobres e pelas terciárias dominicanas, e viveu com grande caridade, oração e cuidado dos pobres. Morreu em 13 de abril de 1320. Foi beatificada em 1609 por Paulo V. Em 24 de abril de 2021 o papa Francisco estendeu seu culto a toda a Igreja e a inscreveu entre os santos. Sua festa é 13 de abril. É invocada como padroeira das pessoas cegas ou com deficiência e de quem defende a dignidade de toda vida humana. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Beatificada en 1609; culto extendido a toda la Iglesia por el papa Francisco el 24-04-2021. Memoria el 13 de abril (Martirologio Romano). La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Beatified in 1609; cult extended to the whole Church by Pope Francis on 24 April 2021. Memorial 13 April (Roman Martyrology). Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Beatificada em 1609; culto estendido a toda a Igreja pelo papa Francisco em 24-04-2021. Memória em 13 de abril (Martirológio Romano). A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Martirologio Romano, 13 de abril",
+                      "Dicasterio para las Causas de los Santos, canonización equipolente (24 de abril de 2021)",
+                      "https://catholicnovenaapp.com/novenas/st-margaret-of-castello-novena/",
+                      "https://catholicnovenaapp.com/es/novenas/novena-a-santa-margarita-de-castello/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-a-santa-margarida-de-castello/",
+                      "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2021/04/24/210424b.html",
+                      "https://archive.org/details/BrevariumIuxtaRitumSacriOrdinisPraedicatorum"
+                  ]
   },
   {
     "id": "novena-a-santa-margarita-de-cortona",

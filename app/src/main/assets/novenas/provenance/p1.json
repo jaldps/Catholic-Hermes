@@ -904,68 +904,69 @@
     ]
   },
   {
-    "id": "novena-a-la-virgen-del-carmen",
-    "status": "traditional",
-    "origin": {
-      "es": "Tradición carmelita; texto de esta novena de autor desconocido. La devoción nace en el Carmelo del siglo XIII.",
-      "en": "Carmelite tradition; author of this novena text unknown. The devotion arises in the thirteenth-century Carmel.",
-      "pt": "Tradição carmelita; autor do texto desta novena desconhecido. A devoção nasce no Carmelo do século XIII."
-    },
-    "history": {
-      "es": "Los primeros carmelitas se establecieron en el monte Carmelo, en Tierra Santa, hacia el siglo XII, en torno a la memoria del profeta Elías (1 Re 18). Al pasar a Europa, se encomendaron a María como Madre y Hermana. La tradición cuenta que en 1251 la Virgen entregó el escapulario a san Simón Stock en Aylesford (Inglaterra); los documentos más antiguos que lo recogen son bastante posteriores. El escapulario del Carmen es un sacramental que expresa consagración a María. La memoria litúrgica de Nuestra Señora del Monte Carmelo es el 16 de julio, y la novena la precede.",
-      "en": "The first Carmelites settled on Mount Carmel in the Holy Land around the twelfth century, around the memory of the prophet Elijah (1 Kings 18). On moving to Europe, they entrusted themselves to Mary as Mother and Sister. Tradition says that in 1251 Our Lady gave the scapular to St. Simon Stock at Aylesford (England); the oldest documents that record this are considerably later. The Carmelite scapular is a sacramental that expresses consecration to Mary. The liturgical memorial of Our Lady of Mount Carmel is 16 July, and the novena precedes it.",
-      "pt": "Os primeiros carmelitas se estabeleceram no monte Carmelo, na Terra Santa, por volta do século XII, em torno da memória do profeta Elias (1Rs 18). Ao passar para a Europa, confiaram-se a Maria como Mãe e Irmã. A tradição conta que em 1251 Nossa Senhora entregou o escapulário a são Simão Stock em Aylesford (Inglaterra); os documentos mais antigos que o registram são bastante posteriores. O escapulário do Carmo é um sacramental que exprime consagração a Maria. A memória litúrgica de Nossa Senhora do Monte Carmelo é em 16 de julho, e a novena a precede."
-    },
-    "approval": {
-      "es": "Memoria facultativa de Nuestra Señora del Monte Carmelo (16 de julio) en el Calendario Romano General.",
-      "en": "Optional memorial of Our Lady of Mount Carmel (16 July) in the General Roman Calendar.",
-      "pt": "Memória facultativa de Nossa Senhora do Monte Carmelo (16 de julho) no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "TRADITIONAL",
-      "text": {
-        "es": "Según la tradición, quien muere llevando el escapulario con fe no sufrirá el fuego eterno, y la Virgen lo ayudará tras la muerte (privilegio sabatino).",
-        "en": "According to tradition, whoever dies wearing the scapular with faith will not suffer eternal fire, and Our Lady will help them after death (Sabbatine privilege).",
-        "pt": "Segundo a tradição, quem morre usando o escapulário com fé não sofrerá o fogo eterno, e a Virgem o ajudará depois da morte (privilégio sabatino)."
-      },
-      "attribution": {
-        "es": "Atribuida tradicionalmente a la Virgen en la visión de san Simón Stock (1251).",
-        "en": "Traditionally attributed to Our Lady in the vision of St. Simon Stock (1251).",
-        "pt": "Atribuída tradicionalmente à Virgem na visão de são Simão Stock (1251)."
-      },
-      "source": {
-        "es": "Sin fuente documental verificable; la autenticidad de la bula sabatina (Juan XXII, 1322) es discutida por los historiadores.",
-        "en": "No verifiable documentary source; the authenticity of the Sabbatine bull (John XXII, 1322) is disputed by historians.",
-        "pt": "Sem fonte documental verificável; a autenticidade da bula sabatina (João XXII, 1322) é discutida pelos historiadores."
-      },
-      "conditions": {
-        "es": "Es un signo de consagración, no una garantía automática: requiere fe, vida cristiana y la imposición por un sacerdote. La salvación depende de la gracia de Dios (CEC 1257, 2111).",
-        "en": "It is a sign of consecration, not an automatic guarantee: it requires faith, a Christian life and imposition by a priest. Salvation depends on God\u0027s grace (CCC 1257, 2111).",
-        "pt": "É um sinal de consagração, não uma garantia automática: requer fé, vida cristã e a imposição por um sacerdote. A salvação depende da graça de Deus (CIC 1257, 2111)."
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Calendario Romano General: 16 de julio",
-      "Orden del Carmen: historia del escapulario",
-      "CEC 1667–1672",
-      "https://www.ewtn.com/es/oracion/novena-a-la-virgen-del-carmen",
-      "https://www.peregrinusfidei.com.br/p/novena-nossa-senhora-do-carmo.html",
-      "Catholic1: fórmulas comunes ya existentes (RosaryScreen.kt y PrayerAndNovenaData.kt, salve_regina).",
-      "https://bibliotecacatolica.com.br/blog/novenas/novena-a-nossa-senhora-do-carmo/",
-      "https://www.vatican.va/content/john-paul-ii/en/messages/pont_messages/2001/documents/hf_jp-ii_mes_20010326_ordine-carmelo.html",
-      "https://press.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html",
-      "https://catholicnovenaapp.com/novenas/our-lady-of-mt-carmel-novena/"
-    ]
+      "id":  "novena-a-la-virgen-del-carmen",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Variante histórica portuguesa atribuida en portada a D. Joana Tereza de Noronha e Nápoles, Lisboa, Pedro Ferreira, 1747 (Biblioteca Nacional de Portugal, R. 28079//12 P.). Transcripción modernizada según el expediente del facsímil; ES/EN son traducciones propias. La copia conservada tiene tiras recortadas y algunas lecturas inciertas; no se afirma integridad material absoluta. La rúbrica «Lo demás, como el primer día» consta en D2. Los bloques comunes se ofrecen cada día; en D3–9 no se presenta esa rúbrica como impresa. El escapulario es un sacramental, no una garantía automática de salvación. La gracia procede de Cristo; la devoción invita a la conversión, la oración y la caridad. Las expresiones históricas sobre otras órdenes o los réprobos no justifican desprecio ni coacción (CEC 1667–1670, 2106). Marco propio de Catholic1; las fórmulas tradicionales se ofrecen escritas. No se atribuye el marco al impreso ni se afirma aprobación de esta adaptación. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Historical Portuguese variant attributed on the title page to D. Joana Tereza de Noronha e Nápoles, Lisbon, Pedro Ferreira, 1747 (National Library of Portugal, R. 28079//12 P.). Modernized transcription from the facsimile dossier; ES/EN are our own translations. The surviving copy has cut strips and some uncertain readings; absolute material completeness is not claimed. The rubric «The rest as on the first day» appears on D2. Common prayers are supplied every day; on D3–9 the rubric is not presented as printed. The scapular is a sacramental, not an automatic guarantee of salvation. Grace comes from Christ; devotion invites conversion, prayer and charity. Historical expressions about other orders or the reprobate do not justify contempt or coercion (CCC 1667–1670, 2106). Catholic1ʼs own frame; traditional formulas are written out. The frame is not attributed to the print and no approval of this adaptation is claimed. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Variante histórica portuguesa atribuída na folha de rosto a D. Joana Tereza de Noronha e Nápoles, Lisboa, Pedro Ferreira, 1747 (Biblioteca Nacional de Portugal, R. 28079//12 P.). Transcrição modernizada conforme o expediente do fac-símile; ES/EN são traduções próprias. O exemplar conservado tem tiras recortadas e algumas leituras incertas; não se afirma integridade material absoluta. A rubrica «O mais como no primeiro dia» consta no D2. As orações comuns são oferecidas todos os dias; no D3–9 essa rubrica não é apresentada como impressa. O escapulário é um sacramental, não garantia automática de salvação. A graça procede de Cristo; a devoção convida à conversão, à oração e à caridade. Expressões históricas sobre outras ordens ou os réprobos não justificam desprezo nem coação (CIC 1667–1670, 2106). Moldura própria do Catholic1; as fórmulas tradicionais são escritas por extenso. Não se atribui a moldura ao impresso nem se afirma aprovação desta adaptação. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
+                 },
+      "history":  {
+                      "es":  "Los primeros carmelitas se establecieron en el monte Carmelo, en Tierra Santa, hacia el siglo XII, en torno a la memoria del profeta Elías (1 Re 18). Al pasar a Europa, se encomendaron a María como Madre y Hermana. La tradición cuenta que en 1251 la Virgen entregó el escapulario a san Simón Stock en Aylesford (Inglaterra); los documentos más antiguos que lo recogen son bastante posteriores. El escapulario del Carmen es un sacramental que expresa consagración a María. La memoria litúrgica de Nuestra Señora del Monte Carmelo es el 16 de julio, y la novena la precede. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "The first Carmelites settled on Mount Carmel in the Holy Land around the twelfth century, around the memory of the prophet Elijah (1 Kings 18). On moving to Europe, they entrusted themselves to Mary as Mother and Sister. Tradition says that in 1251 Our Lady gave the scapular to St. Simon Stock at Aylesford (England); the oldest documents that record this are considerably later. The Carmelite scapular is a sacramental that expresses consecration to Mary. The liturgical memorial of Our Lady of Mount Carmel is 16 July, and the novena precedes it. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Os primeiros carmelitas se estabeleceram no monte Carmelo, na Terra Santa, por volta do século XII, em torno da memória do profeta Elias (1Rs 18). Ao passar para a Europa, confiaram-se a Maria como Mãe e Irmã. A tradição conta que em 1251 Nossa Senhora entregou o escapulário a são Simão Stock em Aylesford (Inglaterra); os documentos mais antigos que o registram são bastante posteriores. O escapulário do Carmo é um sacramental que exprime consagração a Maria. A memória litúrgica de Nossa Senhora do Monte Carmelo é em 16 de julho, e a novena a precede. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Memoria facultativa de Nuestra Señora del Monte Carmelo (16 de julio) en el Calendario Romano General. La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Optional memorial of Our Lady of Mount Carmel (16 July) in the General Roman Calendar. Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Memória facultativa de Nossa Senhora do Monte Carmelo (16 de julho) no Calendário Romano Geral. A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Calendario Romano General: 16 de julio",
+                      "Orden del Carmen: historia del escapulario",
+                      "CEC 1667–1672",
+                      "https://www.ewtn.com/es/oracion/novena-a-la-virgen-del-carmen",
+                      "https://www.peregrinusfidei.com.br/p/novena-nossa-senhora-do-carmo.html",
+                      "Catholic1: fórmulas comunes ya existentes (RosaryScreen.kt y PrayerAndNovenaData.kt, salve_regina).",
+                      "https://bibliotecacatolica.com.br/blog/novenas/novena-a-nossa-senhora-do-carmo/",
+                      "https://www.vatican.va/content/john-paul-ii/en/messages/pont_messages/2001/documents/hf_jp-ii_mes_20010326_ordine-carmelo.html",
+                      "https://press.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html",
+                      "https://catholicnovenaapp.com/novenas/our-lady-of-mt-carmel-novena/",
+                      "https://purl.pt/39662"
+                  ]
   },
   {
     "id": "novena-a-la-virgen-del-rosario",
@@ -1504,64 +1505,65 @@
                   ]
   },
   {
-    "id": "novena-a-maria-reina-de-los-apostoles",
-    "status": "traditional",
-    "origin": {
-      "es": "Novena de raíz bíblica (Hch 1,14); texto concreto de autor desconocido; título vinculado a la Sociedad del Apostolado Católico (Pallotinos, 1835).",
-      "en": "Novena of biblical root (Acts 1:14); specific text of unknown author; title linked to the Society of the Catholic Apostolate (Pallottines, 1835).",
-      "pt": "Novena de raiz bíblica (At 1,14); texto específico de autor desconhecido; título ligado à Sociedade do Apostolado Católico (Palotinos, 1835)."
-    },
-    "history": {
-      "es": "Tras la Ascensión los apóstoles «perseveraban unánimes en la oración, junto con María» (Hch 1,14), esperando al Espíritu Santo: es el modelo de toda novena. El título «Reina de los Apóstoles» honra a María como la que acompañó y sostuvo a la Iglesia naciente en el Cenáculo. San Vicente Pallotti (1795–1850) lo tomó como patrona de la Sociedad del Apostolado Católico, fundada en 1835. La novena se reza entre la Ascensión y Pentecostés y pide una oración fecunda, conversión y una nueva efusión del Espíritu Santo.",
-      "en": "After the Ascension the apostles “devoted themselves with one accord to prayer, together with Mary” (Acts 1:14), awaiting the Holy Spirit: this is the model of every novena. The title “Queen of the Apostles” honors Mary as the one who accompanied and sustained the nascent Church in the Upper Room. St. Vincent Pallotti (1795–1850) took her as patroness of the Society of the Catholic Apostolate, founded in 1835. The novena is prayed between the Ascension and Pentecost and asks for fruitful prayer, conversion and a new outpouring of the Holy Spirit.",
-      "pt": "Depois da Ascensão os apóstolos «perseveravam unânimes na oração, junto com Maria» (At 1,14), esperando o Espírito Santo: é o modelo de toda novena. O título «Rainha dos Apóstolos» honra Maria como aquela que acompanhou e sustentou a Igreja nascente no Cenáculo. São Vicente Pallotti (1795–1850) a tomou como padroeira da Sociedade do Apostolado Católico, fundada em 1835. A novena é rezada entre a Ascensão e Pentecostes e pede uma oração fecunda, conversão e uma nova efusão do Espírito Santo."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Hch 1,12-14",
-      "Sociedad del Apostolado Católico (Pallotinos)",
-      "CEC 2623, 726",
-      "https://catholicnovenaapp.com/novenas/mary-queen-of-the-apostles-novena/",
-      "https://catholicnovenaapp.com/es/novenas/novena-a-maria-reina-de-los-apostoles/",
-      "https://catholicnovenaapp.com/pt/novenas/novena-a-maria-rainha-dos-apostolos/"
-    ]
+      "id":  "novena-a-maria-reina-de-los-apostoles",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Alternativa histórica completa a la forma moderna abreviada. Texto: «Ten days\u0027 preparation for the Festival of Pentecost, by Father Felix, S. J. (Translated from a French Manuscript)», en «The Sodalist\u0027s Friend», Filadelfia, Peter F. Cunningham, 1861, con aprobación del obispo de Filadelfia según su portada, pp. 67-90 (escaneo de archive.org, NYPL). La fuente tiene diez días; aquí se dan los nueve primeros (día 10 no incluido). Cada día parte de una estrofa de la secuencia «Veni Sancte Spiritus»; el día 9 repite, tal como está impresa, la estrofa del día 1. Transcripción inglesa con correcciones de errores evidentes de OCR; traducciones ES/PT propias del inglés y del latín. Se conservan las fórmulas comunes ya existentes (señal de la cruz, petición, Padre nuestro, Avemaría, Gloria); no se incorpora el texto moderno que reemplaza. Lenguaje ascético del siglo XIX, conservado íntegro; la referencia central es la acción del Espíritu Santo y su misericordia (CEC 1830-1831). Marco propio de Catholic1; las fórmulas tradicionales se ofrecen escritas. No se atribuye el marco al impreso ni se afirma aprobación de esta adaptación. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación. El consejo espiritual respeta la conciencia, libertad y confidencialidad; ninguna persona puede exigir sumisión indiscriminada. La enfermedad no prueba culpa moral ni permite juzgar la salvación de otros.",
+                     "en":  "Complete historical alternative to the abbreviated modern form. Text: «Ten days\u0027 preparation for the Festival of Pentecost, by Father Felix, S. J. (Translated from a French Manuscript)», in «The Sodalist\u0027s Friend», Philadelphia, Peter F. Cunningham, 1861, with the approbation of the Bishop of Philadelphia per its title page, pp. 67-90 (archive.org scan, NYPL). The source has ten days; the first nine are given here (day 10 not included). Each day starts from a stanza of the sequence «Veni Sancte Spiritus»; day 9 repeats, as printed, the stanza of day 1. English transcription with corrections of evident OCR errors; ES/PT translations are our own, from the English and the Latin. The existing common formulas (sign of the cross, petition, Our Father, Hail Mary, Glory Be) are kept; the modern text it replaces is not incorporated. Nineteenth-century ascetical language, kept intact; the central reference is the action of the Holy Spirit and his mercy (CCC 1830-1831). Catholic1ʼs own frame; traditional formulas are written out. The frame is not attributed to the print and no approval of this adaptation is claimed. The form and its translations require independent competent and territorial review before publication. Spiritual counsel respects conscience, freedom and confidentiality; no one may demand indiscriminate submission. Illness is not evidence of moral guilt and cannot determine another personʼs salvation.",
+                     "pt":  "Alternativa histórica completa à forma moderna abreviada. Texto: «Ten days\u0027 preparation for the Festival of Pentecost, by Father Felix, S. J. (Translated from a French Manuscript)», em «The Sodalist\u0027s Friend», Filadélfia, Peter F. Cunningham, 1861, com aprovação do bispo de Filadélfia segundo a folha de rosto, pp. 67-90 (digitalização do archive.org, NYPL). A fonte tem dez dias; aqui se dão os nove primeiros (dia 10 não incluído). Cada dia parte de uma estrofe da sequência «Veni Sancte Spiritus»; o dia 9 repete, como está impresso, a estrofe do dia 1. Transcrição inglesa com correções de erros evidentes de OCR; traduções ES/PT próprias, do inglês e do latim. Conservam-se as fórmulas comuns já existentes (sinal da cruz, pedido, Pai-Nosso, Ave-Maria, Glória); não se incorpora o texto moderno substituído. Linguagem ascética do século XIX, conservada íntegra; a referência central é a ação do Espírito Santo e a sua misericórdia (CIC 1830-1831). Moldura própria do Catholic1; as fórmulas tradicionais são escritas por extenso. Não se atribui a moldura ao impresso nem se afirma aprovação desta adaptação. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação. O aconselhamento espiritual respeita consciência, liberdade e confidencialidade; ninguém pode exigir submissão indiscriminada. A doença não prova culpa moral nem permite julgar a salvação alheia."
+                 },
+      "history":  {
+                      "es":  "Tras la Ascensión los apóstoles «perseveraban unánimes en la oración, junto con María» (Hch 1,14), esperando al Espíritu Santo: es el modelo de toda novena. El título «Reina de los Apóstoles» honra a María como la que acompañó y sostuvo a la Iglesia naciente en el Cenáculo. San Vicente Pallotti (1795–1850) lo tomó como patrona de la Sociedad del Apostolado Católico, fundada en 1835. La novena se reza entre la Ascensión y Pentecostés y pide una oración fecunda, conversión y una nueva efusión del Espíritu Santo. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "After the Ascension the apostles “devoted themselves with one accord to prayer, together with Mary” (Acts 1:14), awaiting the Holy Spirit: this is the model of every novena. The title “Queen of the Apostles” honors Mary as the one who accompanied and sustained the nascent Church in the Upper Room. St. Vincent Pallotti (1795–1850) took her as patroness of the Society of the Catholic Apostolate, founded in 1835. The novena is prayed between the Ascension and Pentecost and asks for fruitful prayer, conversion and a new outpouring of the Holy Spirit. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Depois da Ascensão os apóstolos «perseveravam unânimes na oração, junto com Maria» (At 1,14), esperando o Espírito Santo: é o modelo de toda novena. O título «Rainha dos Apóstolos» honra Maria como aquela que acompanhou e sustentou a Igreja nascente no Cenáculo. São Vicente Pallotti (1795–1850) a tomou como padroeira da Sociedade do Apostolado Católico, fundada em 1835. A novena é rezada entre a Ascensão e Pentecostes e pede uma oração fecunda, conversão e uma nova efusão do Espírito Santo. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Hch 1,12-14",
+                      "Sociedad del Apostolado Católico (Pallotinos)",
+                      "CEC 2623, 726",
+                      "https://catholicnovenaapp.com/novenas/mary-queen-of-the-apostles-novena/",
+                      "https://catholicnovenaapp.com/es/novenas/novena-a-maria-reina-de-los-apostoles/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-a-maria-rainha-dos-apostolos/",
+                      "https://archive.org/details/socialistsfriend00phil"
+                  ]
   },
   {
     "id": "novena-a-maria-reina",
@@ -1971,21 +1973,21 @@
   },
   {
       "id":  "novena-a-nuestra-senora-de-la-paz",
-      "status":  "modern",
+      "status":  "pastoral_review",
       "origin":  {
-                     "es":  "Texto devocional moderno de autor desconocido; título tradicional recogido en las Letanías Lauretanas desde 1917.",
-                     "en":  "Modern devotional text, author unknown; traditional title in the Litany of Loreto since 1917.",
-                     "pt":  "Texto devocional moderno de autor desconhecido; título tradicional nas Ladainhas Lauretanas desde 1917."
+                     "es":  "Formulario editorial independiente con método general de novena de José Mach, Áncora de salvación (1897, pp. 183–185), y súplicas propias inspiradas en la Escritura. No es una transcripción de una novena antigua dedicada a esta advocación ni de la edición moderna anterior. Día 4: oración del testimonio de Picpus de 1899; no se atribuyen las otras súplicas al impreso. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Independent editorial form with the general novena method of José Mach, Áncora de salvación (1897, pp. 183–185), and original petitions inspired by Scripture. It is not a transcription of an ancient novena dedicated to this devotion or of the previous modern edition. Day 4: prayer from the 1899 Picpus witness; the other petitions are not attributed to the print. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Formulário editorial independente com o método geral de novena de José Mach, Áncora de salvación (1897, pp. 183–185), e súplicas próprias inspiradas na Escritura. Não é transcrição de uma novena antiga dedicada a esta devoção nem da edição moderna anterior. Dia 4: oração do testemunho de Picpus de 1899; as demais súplicas não são atribuídas ao impresso. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
                  },
       "history":  {
-                      "es":  "«Reina de la Paz» es un título tradicional de María. Benedicto XV lo añadió a las Letanías Lauretanas en 1917, durante la Primera Guerra Mundial, pidiendo a la Virgen la paz. Nuestra Señora de la Paz es patrona de El Salvador, y es también advocación de la Congregación de los Sagrados Corazones de Jesús y de María (Padres de Picpus), presentes en Hawái. La paz verdadera es don de Cristo (Jn 14,27), y se construye con justicia y reconciliación. La novena pide la paz en el corazón, en la familia y en el mundo.",
-                      "en":  "“Queen of Peace” is a traditional title of Mary. Benedict XV added it to the Litany of Loreto in 1917, during the First World War, asking the Virgin for peace. Our Lady of Peace is patroness of El Salvador and is also an advocation of the Congregation of the Sacred Hearts of Jesus and Mary (Picpus Fathers), present in Hawaii. True peace is a gift of Christ (John 14:27) and is built with justice and reconciliation. The novena asks for peace in the heart, in the family and in the world.",
-                      "pt":  "«Rainha da Paz» é um título tradicional de Maria. Bento XV o acrescentou às Ladainhas Lauretanas em 1917, durante a Primeira Guerra Mundial, pedindo à Virgem a paz. Nossa Senhora da Paz é padroeira de El Salvador e é também advocação da Congregação dos Sagrados Corações de Jesus e Maria (Padres de Picpus), presentes no Havaí. A verdadeira paz é dom de Cristo (Jo 14,27) e se constrói com justiça e reconciliação. A novena pede a paz no coração, na família e no mundo."
+                      "es":  "«Reina de la Paz» es un título tradicional de María. Benedicto XV lo añadió a las Letanías Lauretanas en 1917, durante la Primera Guerra Mundial, pidiendo a la Virgen la paz. Nuestra Señora de la Paz es patrona de El Salvador, y es también advocación de la Congregación de los Sagrados Corazones de Jesús y de María (Padres de Picpus), presentes en Hawái. La paz verdadera es don de Cristo (Jn 14,27), y se construye con justicia y reconciliación. La novena pide la paz en el corazón, en la familia y en el mundo. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "“Queen of Peace” is a traditional title of Mary. Benedict XV added it to the Litany of Loreto in 1917, during the First World War, asking the Virgin for peace. Our Lady of Peace is patroness of El Salvador and is also an advocation of the Congregation of the Sacred Hearts of Jesus and Mary (Picpus Fathers), present in Hawaii. True peace is a gift of Christ (John 14:27) and is built with justice and reconciliation. The novena asks for peace in the heart, in the family and in the world. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "«Rainha da Paz» é um título tradicional de Maria. Bento XV o acrescentou às Ladainhas Lauretanas em 1917, durante a Primeira Guerra Mundial, pedindo à Virgem a paz. Nossa Senhora da Paz é padroeira de El Salvador e é também advocação da Congregação dos Sagrados Corações de Jesus e Maria (Padres de Picpus), presentes no Havaí. A verdadeira paz é dom de Cristo (Jo 14,27) e se constrói com justiça e reconciliação. A novena pede a paz no coração, na família e no mundo. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
                   },
       "approval":  {
-                       "es":  "",
-                       "en":  "",
-                       "pt":  ""
+                       "es":  "La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "A informação histórica não certifica aprovação eclesiástica desta adaptação."
                    },
       "promise":  {
                       "kind":  "NONE",
@@ -2016,9 +2018,9 @@
                                   "pt":  ""
                               },
       "pastoralNote":  {
-                           "es":  "",
-                           "en":  "",
-                           "pt":  ""
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
                        },
       "sources":  [
                       "Benedicto XV: invocación «Regina pacis» (1917)",
@@ -2029,7 +2031,8 @@
                       "https://preces-latinae.org/thesaurus/BVM/AveAugustissima.html",
                       "https://www.vatican.va/content/benedict-xv/it/letters/1917/documents/hf_ben-xv_let_19170505_regina-pacis.html",
                       "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_sp.html",
-                      "https://archive.org/download/missae-propriae-insignis-ecclesiae-claro/Marie_et_l_enfant_de_Marie_ou_nouveau_ma.pdf"
+                      "https://archive.org/download/missae-propriae-insignis-ecclesiae-claro/Marie_et_l_enfant_de_Marie_ou_nouveau_ma.pdf",
+                      "https://buscador.adabi.org.mx/vufind/Record/1084901/Holdings"
                   ]
   },
   {
@@ -3284,21 +3287,21 @@
   },
   {
       "id":  "novena-a-san-benito-de-nursia",
-      "status":  "modern",
+      "status":  "pastoral_review",
       "origin":  {
-                     "es":  "Novena moderna de autor desconocido; san Benito de Nursia (hacia 480–547).",
-                     "en":  "Modern novena, author unknown; St. Benedict of Nursia (c. 480–547).",
-                     "pt":  "São Bento de Núrsia: tradução própria das comuns da forma espanhola já instalada, corroborada por Sercatolico; nove próprias ausentes. A forma anterior portuguesa apresentava identidade conflitante com São Benedito de Palermo e permanece no histórico Git."
+                     "es":  "Restauración histórica (sustituye a la forma moderna anterior). Texto español: «Piadosa y devota novena al Lucero de Roma, grande sol del Occidente y patriarca san Benito, abad del Monte Casino», Barcelona, imprenta y librería de Vicente Torras y José Corominas, 1850 (ejemplar de la Biblioteca de la Abadía de Montserrat, digitalizado por Google, id Cv484Qbr79AC; hay 34 páginas), cotejado con la edición de Cuenca, imprenta de Francisco Gómez, 1842 (BIDICAM, Biblioteca Pública del Estado Fermín Caballero, RS-1(72), https://patrimoniodigital.castillalamancha.es/bidicam/es/consulta/registro.do?id=11259; licencia CC BY 4.0 indicada por BIDICAM). La edición de 1842 atribuye la novena al P. Tomás García de Villanueva, mínimo (la de 1756 consta con su nombre en Google Libros); la de 1850 no nombra autor: el nombre de Claret solo aparece en un aviso de indulgencias (p. 14). El «compuesta por san Antonio María Claret» de la página del Monasterio del Socorro (2024) es atribución editorial, no consta en 1850. Se ha modernizado ortografía y puntuación y se conserva el tratamiento mixto vos/tú del original. Las indulgencias «de días» de 1850 (80 y 40 días) son avisos históricos, no concesión vigente. Latín traducido (ES/EN/PT) y traducciones EN/PT propias, no versiones oficiales. La atribución a Esteban III, la visión de santa Gertrudis y las cinco gracias son tradición citada por la edición, no doctrina ni revelación aprobada; la petición de una buena muerte se confía a la misericordia de Dios, no a un resultado asegurado. No se incluyen la introducción biográfica (pp. 3-14), las deprecaciones del 21 de marzo (pp. 29-30) ni el ejercicio mensual (pp. 31-34). Marco propio de Catholic1; las fórmulas tradicionales se ofrecen escritas. No se atribuye el marco al impreso ni se afirma aprobación de esta adaptación. La oración no garantiza resultados ni sustituye cuidados médicos. La penitencia no exige lesionarse, buscar sufrimiento o adelantar la muerte. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Historical restoration (replaces the earlier modern form). Spanish text: “Piadosa y devota novena al Lucero de Roma, grande sol del Occidente y patriarca san Benito, abad del Monte Casino”, Barcelona, Vicente Torras and José Corominas, 1850 (copy of the Library of Montserrat Abbey, digitised by Google, id Cv484Qbr79AC, 34 pages), collated with the Cuenca edition by Francisco Gómez, 1842 (BIDICAM, Biblioteca Pública del Estado Fermín Caballero, RS-1(72), https://patrimoniodigital.castillalamancha.es/bidicam/es/consulta/registro.do?id=11259; CC BY 4.0 licence stated by BIDICAM). The 1842 edition attributes the novena to Fr Tomás García de Villanueva, Minim; the 1850 edition names no author: Claret\u0027s name appears only in a notice of indulgences (p. 14). The “composed by Saint Anthony Mary Claret” on the Monasterio del Socorro page (2024) is an editorial attribution not found in 1850. Spelling and punctuation modernised; the original mix of vos/tú address is kept. English and Portuguese are our own translations (including the Latin), not official versions. The 1850 “days of indulgence” are historical notices, not a current grant. The attribution to Stephen III, the vision of Saint Gertrude and the five graces are tradition cited by the edition, not doctrine or an approved revelation; the prayer for a good death is entrusted to God\u0027s mercy, not to an assured outcome. Not included: the biographical introduction (pp. 3-14), the 21 March deprecations (pp. 29-30) and the monthly exercise (pp. 31-34). Catholic1ʼs own frame; traditional formulas are written out. The frame is not attributed to the print and no approval of this adaptation is claimed. Prayer does not guarantee results or replace medical care. Penance does not require self-injury, seeking suffering or hastening death. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "São Bento de Núrsia, não São Benedito de Palermo. Restauração histórica (substitui a forma moderna anterior). Texto espanhol: «Piadosa y devota novena al Lucero de Roma, grande sol del Occidente y patriarca san Benito, abad del Monte Casino», Barcelona, Vicente Torras e José Corominas, 1850 (exemplar da Biblioteca da Abadia de Montserrat, digitalizado pelo Google, id Cv484Qbr79AC), cotejado com a edição de Cuenca, Francisco Gómez, 1842 (BIDICAM, Biblioteca Pública del Estado Fermín Caballero, RS-1(72), https://patrimoniodigital.castillalamancha.es/bidicam/es/consulta/registro.do?id=11259; licença CC BY 4.0 indicada pela BIDICAM). A edição de 1842 atribui a novena a Fr. Tomás García de Villanueva, mínimo; a de 1850 não nomeia autor: o nome de Claret aparece só num aviso de indulgências (p. 14). O «composta por Santo Antônio Maria Claret» da página do Monasterio del Socorro (2024) é atribuição editorial, ausente em 1850. Tradução própria do espanhol e do latim, não versão oficial. As indulgências «de dias» de 1850 são avisos históricos, não concessão vigente. A atribuição a Estêvão III, a visão de Santa Gertrudes e as cinco graças são tradição citada pela edição, não doutrina nem revelação aprovada; o pedido de boa morte confia-se à misericórdia de Deus, não a um resultado assegurado. Moldura própria do Catholic1; as fórmulas tradicionais são escritas por extenso. Não se atribui a moldura ao impresso nem se afirma aprovação desta adaptação. A oração não garante resultados nem substitui cuidados médicos. A penitência não exige ferir-se, buscar sofrimento ou antecipar a morte. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
                  },
       "history":  {
-                      "es":  "Benito nació en Nursia (Umbría) hacia el 480. Dejó los estudios en Roma para vivir como eremita en Subiaco y luego fundó Montecassino (hacia 529), donde escribió su Regla, base del monacato occidental. Su vida se conoce por los Diálogos de san Gregorio Magno (libro II). La Regla pide una vida de oración, trabajo y obediencia; el lema «ora et labora» es posterior. Murió hacia el 547. Pablo VI lo proclamó patrono de Europa en 1964. Su fiesta es el 11 de julio. La novena pide paz y estabilidad.",
-                      "en":  "Benedict was born at Nursia (Umbria) around 480. He left his studies in Rome to live as a hermit at Subiaco and then founded Monte Cassino (around 529), where he wrote his Rule, the basis of Western monasticism. His life is known from the Dialogues of St. Gregory the Great (Book II). The Rule asks for a life of prayer, work and obedience; the motto “ora et labora” is later. He died around 547. Paul VI proclaimed him patron of Europe in 1964. His feast is 11 July. The novena asks for peace and stability.",
-                      "pt":  "Bento nasceu em Núrsia (Úmbria) por volta de 480. Deixou os estudos em Roma para viver como eremita em Subiaco e depois fundou Monte Cassino (por volta de 529), onde escreveu sua Regra, base do monaquismo ocidental. Sua vida é conhecida pelos Diálogos de são Gregório Magno (livro II). A Regra pede uma vida de oração, trabalho e obediência; o lema «ora et labora» é posterior. Morreu por volta de 547. Paulo VI o proclamou padroeiro da Europa em 1964. Sua festa é em 11 de julho. A novena pede paz e estabilidade."
+                      "es":  "Benito nació en Nursia (Umbría) hacia el 480. Dejó los estudios en Roma para vivir como eremita en Subiaco y luego fundó Montecassino (hacia 529), donde escribió su Regla, base del monacato occidental. Su vida se conoce por los Diálogos de san Gregorio Magno (libro II). La Regla pide una vida de oración, trabajo y obediencia; el lema «ora et labora» es posterior. Murió hacia el 547. Pablo VI lo proclamó patrono de Europa en 1964. Su fiesta es el 11 de julio. La novena pide paz y estabilidad. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Benedict was born at Nursia (Umbria) around 480. He left his studies in Rome to live as a hermit at Subiaco and then founded Monte Cassino (around 529), where he wrote his Rule, the basis of Western monasticism. His life is known from the Dialogues of St. Gregory the Great (Book II). The Rule asks for a life of prayer, work and obedience; the motto “ora et labora” is later. He died around 547. Paul VI proclaimed him patron of Europe in 1964. His feast is 11 July. The novena asks for peace and stability. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Bento nasceu em Núrsia (Úmbria) por volta de 480. Deixou os estudos em Roma para viver como eremita em Subiaco e depois fundou Monte Cassino (por volta de 529), onde escreveu sua Regra, base do monaquismo ocidental. Sua vida é conhecida pelos Diálogos de são Gregório Magno (livro II). A Regra pede uma vida de oração, trabalho e obediência; o lema «ora et labora» é posterior. Morreu por volta de 547. Paulo VI o proclamou padroeiro da Europa em 1964. Sua festa é em 11 de julho. A novena pede paz e estabilidade. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
                   },
       "approval":  {
-                       "es":  "Patrono de Europa proclamado por Pablo VI (1964); fiesta de san Benito, abad (11 de julio), en el Calendario Romano General.",
-                       "en":  "Patron of Europe proclaimed by Paul VI (1964); feast of St. Benedict, abbot (11 July), in the General Roman Calendar.",
-                       "pt":  "Padroeiro da Europa proclamado por Paulo VI (1964); festa de são Bento, abade (11 de julho), no Calendário Romano Geral."
+                       "es":  "Patrono de Europa proclamado por Pablo VI (1964); fiesta de san Benito, abad (11 de julio), en el Calendario Romano General. La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Patron of Europe proclaimed by Paul VI (1964); feast of St. Benedict, abbot (11 July), in the General Roman Calendar. Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Padroeiro da Europa proclamado por Paulo VI (1964); festa de são Bento, abade (11 de julho), no Calendário Romano Geral. A informação histórica não certifica aprovação eclesiástica desta adaptação."
                    },
       "promise":  {
                       "kind":  "NONE",
@@ -3329,9 +3332,9 @@
                                   "pt":  ""
                               },
       "pastoralNote":  {
-                           "es":  "",
-                           "en":  "",
-                           "pt":  ""
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
                        },
       "sources":  [
                       "San Gregorio Magno, Diálogos II",
@@ -3346,7 +3349,9 @@
                       "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-benedito/",
                       "https://arquidiocesebh.org.br/para-sua-fe/o-santo-do-dia/sao-benedito/",
                       "https://sercatolico.es/devocionario/devociones-varias/estampas-de-santos-y-santas/san-benito-abad/novena-san-benito-abad/novena-19/",
-                      "https://monasteriodelsocorro.com/2024/07/01/novena-a-san-benito-abad-introduccion/"
+                      "https://monasteriodelsocorro.com/2024/07/01/novena-a-san-benito-abad-introduccion/",
+                      "https://books.google.es/books?id=Cv484Qbr79AC",
+                      "https://patrimoniodigital.castillalamancha.es/bidicam/es/consulta/registro.do?id=11259"
                   ]
   },
   {

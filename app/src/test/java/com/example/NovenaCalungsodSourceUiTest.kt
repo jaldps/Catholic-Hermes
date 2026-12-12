@@ -33,7 +33,7 @@ import java.io.File
 class NovenaCalungsodSourceUiTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
-    @Test fun fifthDayOpensCompleteExternalEditionAndKeepsNotesSeparate() {
+    @Test fun fifthDayOpensSourceAndKeepsNotesSeparate() {
         val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }.preload("novena-a-san-pedro-calungsod")
         var opened = ""
         var narrated = ""
@@ -50,9 +50,9 @@ class NovenaCalungsodSourceUiTest {
             }
         }
         val reader = compose.onNodeWithTag("novena_day_reader")
-        reader.performScrollToNode(hasTestTag("novena_complete_external_edition"))
-        compose.onNodeWithTag("novena_complete_external_edition").assertIsDisplayed().performClick()
-        compose.runOnIdle { assertEquals(n.days[4].editorialSourceUrl, opened) }
+        reader.performScrollToNode(hasTestTag("novena_day_editorial_source"))
+        compose.onNodeWithTag("novena_day_editorial_source").assertIsDisplayed().performClick()
+        compose.runOnIdle { assertEquals(n.days[4].editorialSourceFor(AppLanguage.ES), opened) }
         compose.runOnIdle {
             val view = compose.activity.window.decorView
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
@@ -64,20 +64,16 @@ class NovenaCalungsodSourceUiTest {
             } finally { bitmap.recycle() }
         }
         reader.performScrollToNode(hasTestTag("novena_day_editorial_note"))
-        compose.onNodeWithTag("novena_day_editorial_source").assertDoesNotExist()
+        compose.onNodeWithTag("novena_complete_external_edition").assertDoesNotExist()
         compose.onNodeWithTag("novena_listen_button").performClick()
         compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
         compose.runOnIdle {
             val raw = n.days[4].prayer.es
-            val labels = listOf("Padre nuestro.", "Dios te salve, María.", "Gloria al Padre.")
             val paragraphs = raw.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
-            val starts = paragraphs.indices.filter { paragraphs.drop(it).take(3) == labels }
-            assertEquals(1, starts.size)
-            val start = starts.single()
             val formulas = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
                 .map { commonPrayerText(it, AppLanguage.ES) }
-            val expected = (paragraphs.take(start) + formulas + paragraphs.drop(start + 3)).joinToString("\n\n")
-            assertEquals(expected, narrated)
+            formulas.forEach { formula -> assertEquals(1, paragraphs.count { it == formula }) }
+            assertEquals(raw, narrated)
             assertFalse(narrated.contains(n.days[4].editorialNote.es))
         }
     }

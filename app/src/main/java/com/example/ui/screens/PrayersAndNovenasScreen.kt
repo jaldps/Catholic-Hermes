@@ -2781,6 +2781,17 @@ internal fun NovenaDayView(
                         SelectionContainer {
                             Text(editorialNote, style = styles.callout, color = p.textPrimary)
                         }
+                    }
+                }
+            }
+        }
+    }
+
+    fun LazyListScope.dayEditorialSourceItem() {
+        if (editorialNote.isNotEmpty() && editorialSource != null && editorialSource != completeEdition?.url) {
+            item(key = "day_editorial_source") {
+                Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter, vertical = 8.dp), contentAlignment = Alignment.TopCenter) {
+                    Column(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth()) {
                         if (editorialSource != null && editorialSource != completeEdition?.url) {
                             val uriHandler = LocalUriHandler.current
                             var browserFailed by remember(editorialSource) { mutableStateOf(false) }
@@ -2903,7 +2914,7 @@ internal fun NovenaDayView(
                 Spacer(Modifier.height(14.dp))
             }
         }
-        if (noteBeforePrayer) dayEditorialNoteItem()
+        if (noteBeforePrayer) { dayEditorialNoteItem(); dayEditorialSourceItem() }
         if (theme != null) {
             item(key = "theme") {
                 Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
@@ -2975,7 +2986,7 @@ internal fun NovenaDayView(
                 rosaryAction(i)
             }
         }
-        if (!noteBeforePrayer) dayEditorialNoteItem()
+        if (!noteBeforePrayer) { dayEditorialNoteItem(); dayEditorialSourceItem() }
         item(key = "complete") {
             Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
             Column(

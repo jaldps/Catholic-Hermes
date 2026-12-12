@@ -6,8 +6,9 @@ import com.example.data.repository.NovenaCatalog
 import org.junit.Assert.*
 import org.junit.Test
 
+// Exact former-family expectations; current bodies are covered separately.
 class NovenaEditorialLanguageTest {
-    private val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
+    private val catalog = historicalR2Catalog(javaClass.classLoader!!)
 
     @Test fun localizedLinksMatchTheWitnessAndNeverFallBackToAnotherEdition() {
         val cases = listOf(

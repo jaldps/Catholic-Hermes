@@ -70,18 +70,18 @@ class NovenaReaderDockRegressionTest {
                 }
             }
         }
-        for(i in 0..2) {
-            val tag="novena_counter_5_step_$i"
+        for(i in 0..3) {
+            val tag="novena_counter_1_step_$i"
             val node=reveal(tag,"lot66-dock-carmen-step$i")
             node.assertIsEnabled().performTouchInput { click(center) }
             node.assertTextContains("Rezado:",substring=true)
         }
         restore.emulateSavedInstanceStateRestore()
-        reveal("novena_counter_5_step_2","lot66-dock-carmen-restored").assertTextContains("Rezado:",substring=true)
+        reveal("novena_counter_1_step_3","lot66-dock-carmen-restored").assertTextContains("Rezado:",substring=true)
             .performTouchInput { click(center) }
-        reveal("novena_counter_5_step_2","lot66-dock-carmen-undo").assertTextContains("Registrar:",substring=true)
+        reveal("novena_counter_1_step_3","lot66-dock-carmen-undo").assertTextContains("Registrar:",substring=true)
         compose.runOnIdle{assertEquals(setOf(9),completed.value);day.value=2}
-        reveal("novena_counter_5_step_0","lot66-dock-carmen-d2").assertTextContains("Registrar:",substring=true)
+        reveal("novena_counter_2_step_0","lot66-dock-carmen-d2").assertTextContains("Registrar:",substring=true)
     }
 
     @Test fun rosaryLinkAndCompletionClearReadingBarAtLargeText() {

@@ -11,8 +11,9 @@ import org.junit.Assert.*
 import org.junit.Test
 import java.security.MessageDigest
 
+// Exact former-family expectations; current bodies are covered separately.
 class NovenaPhase3Lot15And16Test {
-    private val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
+    private val catalog = historicalR2Catalog(javaClass.classLoader!!)
     private fun paragraphs(text: String) = text.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
     private fun digest(texts: List<String>): String = MessageDigest.getInstance("SHA-256")
         .digest(texts.joinToString("\u0000").toByteArray(Charsets.UTF_8))

@@ -90,8 +90,8 @@ class NovenaCalungsodRouteCaptureTest {
         compose.onNodeWithTag("novena_day_strip").performScrollToNode(hasTestTag("novena_day_pill_5"))
         compose.onNodeWithTag("novena_day_pill_5").assertIsSelected()
         capture("calungsod-route-d5-header-es-130")
-        compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_complete_external_edition"))
-        compose.revealAboveDock("novena_complete_external_edition").assertIsDisplayed().assertHasClickAction()
+        compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_source"))
+        compose.revealAboveDock("novena_day_editorial_source").assertIsDisplayed().assertHasClickAction()
         capture("calungsod-route-d5-source-es-130")
         assertEquals(setOf(2), runBlocking { database.dao().novenaDaysOnce(id).map { it.dayNumber }.toSet() })
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }

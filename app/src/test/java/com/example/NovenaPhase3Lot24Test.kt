@@ -7,8 +7,9 @@ import org.junit.Assert.*
 import org.junit.Test
 import java.security.MessageDigest
 
+// Exact former-family expectations; current bodies are covered separately.
 class NovenaPhase3Lot24Test {
-    private val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
+    private val catalog = historicalR2Catalog(javaClass.classLoader!!)
 
     @Test fun aguinaldosPreservesSpanishWitnessAndDistinctConsiderations() {
         val n = catalog.preload("novena-de-alguinaldos")

@@ -4,9 +4,10 @@ import com.example.data.repository.NovenaCatalog
 import org.junit.Assert.*
 import org.junit.Test
 
+// Exact former-family expectations; current bodies are covered separately.
 class NovenaCalungsodSourceTest {
     @Test fun completeWitnessIsLinkedOnEveryDayWithoutClaimingRestoration() {
-        val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
+        val catalog = historicalR2Catalog(javaClass.classLoader!!)
         val novena = catalog.preload("novena-a-san-pedro-calungsod")
         val source = "https://santoninodecebubasilica.org/pray/9-days-novena-to-st-pedro-calungsod/"
         assertEquals((1..9).toList(), novena.days.map { it.dayNumber })

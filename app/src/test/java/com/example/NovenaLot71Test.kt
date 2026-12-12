@@ -6,8 +6,9 @@ import com.example.ui.screens.*
 import org.junit.Assert.*
 import org.junit.Test
 
+// Exact former-family expectations; current bodies are covered separately.
 class NovenaLot71Test {
-    private val catalog=NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
+    private val catalog=historicalR2Catalog(javaClass.classLoader!!)
     private fun parts(raw:String)=raw.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
     @Test fun writtenResponsesRemainLiteralAndGuardedInEveryDayAndLanguage() {
         val cases=mapOf("029.json" to "novena-a-nuestra-senora-de-knock","161.json" to "novena-a-santa-genoveva","182.json" to "novena-a-santa-maria-goretti","223.json" to "novena-de-corpus-christi")

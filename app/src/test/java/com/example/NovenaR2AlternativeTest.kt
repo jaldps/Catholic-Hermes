@@ -14,8 +14,9 @@ import org.junit.Assert.*
 import org.junit.Test
 
 /** Alternate editions have explicit identities; legitimate repeated prayers are not treated as omissions. */
+// Exact former-family expectations; current bodies are covered separately.
 class NovenaR2AlternativeTest {
-    private val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
+    private val catalog = historicalR2Catalog(javaClass.classLoader!!)
 
     @Test fun frassatiHistoricalAdaptationHasNineParticularsAndNineWrittenPrayers() {
         val n = catalog.preload("novena-a-san-pier-giorgio-frassati")

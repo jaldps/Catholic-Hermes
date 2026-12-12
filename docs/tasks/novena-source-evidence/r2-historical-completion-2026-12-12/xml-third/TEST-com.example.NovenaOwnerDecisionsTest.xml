@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaOwnerDecisionsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-12T22:32:58.753Z" hostname="JOSE" time="2.197">
+  <properties/>
+  <testcase name="ratifiedGrammaticalCorrectionsKeepTheExistingLanguageStructure" classname="com.example.NovenaOwnerDecisionsTest" time="1.759"/>
+  <testcase name="altagraciaOffersWrittenCanticleWithoutCountingOrEmbeddingMusic" classname="com.example.NovenaOwnerDecisionsTest" time="0.075"/>
+  <testcase name="atochaHasNineHistoricalProperDaysAndCommonClosingInTheRatifiedOrder" classname="com.example.NovenaOwnerDecisionsTest" time="0.07"/>
+  <testcase name="genevieveRestoresParishClauseInAllLanguagesWithoutChangingLitany" classname="com.example.NovenaOwnerDecisionsTest" time="0.286"/>
+  <system-out><![CDATA[R2_OWNER,215,es/en/pt,27,historical_body
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

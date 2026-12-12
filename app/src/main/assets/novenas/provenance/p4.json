@@ -231,62 +231,64 @@
     ]
   },
   {
-    "id": "novena-a-santa-rita",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción popular nacida en Cascia (Italia) tras la muerte de santa Rita (1457); el texto actual es de autor desconocido.",
-      "en": "Popular devotion born in Cascia (Italy) after the death of St. Rita (1457); the present text is by an unknown author.",
-      "pt": "Devoção popular nascida em Cascia (Itália) após a morte de santa Rita (1457); o texto atual é de autor desconhecido."
-    },
-    "history": {
-      "es": "Rita Lotti nació hacia 1381 en Roccaporena (Umbría). Casada y madre de dos hijos, enviudó cuando su marido fue asesinado; según la tradición, perdonó a los culpables. Ingresó en el monasterio agustino de Cascia, donde vivió unos cuarenta años y, según la tradición, recibió en la frente una herida como de espina de la corona de Cristo. Murió el 22 de mayo de 1457. Fue beatificada en 1627 y canonizada por León XIII el 24 de mayo de 1900. Se la invoca en situaciones difíciles; ese título popular no implica resultados garantizados. Revisión 2026-12-09: se conserva la forma breve autónoma y se restablecen cuatro grupos íntegros Padre Nuestro/Avemaría/Gloria tras cada invocación, con un único lugar de petición; testigo https://sercatolico.es/devocionario/devociones-varias/estampas-de-santos-y-santas/santa-rita-de-casia/novena-breve-santa-rita-de-casia/novena-breve-a-santa-rita/. No se atribuye a la forma breve la antigüedad de otra edición.",
-      "en": "Rita Lotti was born around 1381 in Roccaporena (Umbria). Married and the mother of two sons, she was widowed when her husband was murdered; tradition says she forgave those responsible. She entered the Augustinian monastery of Cascia, where she lived some forty years and, according to tradition, received on her forehead a wound like a thorn from Christ\u0027s crown. She died on May 22, 1457. She was beatified in 1627 and canonized by Leo XIII on May 24, 1900. She is invoked in hard situations; that popular title does not imply guaranteed results. Review 2026-12-09: the Spanish short form preserves all four recitation groups. English and Portuguese forms remain distinct.",
-      "pt": "Rita Lotti nasceu por volta de 1381 em Roccaporena (Úmbria). Casada e mãe de dois filhos, enviuvou quando o marido foi assassinado; segundo a tradição, perdoou os culpados. Ingressou no mosteiro agostiniano de Cascia, onde viveu cerca de quarenta anos e, segundo a tradição, recebeu na fronte uma ferida como de espinho da coroa de Cristo. Morreu em 22 de maio de 1457. Foi beatificada em 1627 e canonizada por Leão XIII em 24 de maio de 1900. É invocada em situações difíceis; esse título popular não implica resultados garantidos. Revisão 2026-12-09: a forma breve espanhola conserva os quatro grupos de orações. As formas EN/PT permanecem distintas."
-    },
-    "approval": {
-      "es": "Memoria libre de santa Rita de Casia el 22 de mayo en el Calendario Romano General; canonizada en 1900.",
-      "en": "Optional memorial of St. Rita of Cascia on May 22 in the General Roman Calendar; canonized in 1900.",
-      "pt": "Memória facultativa de santa Rita de Cássia em 22 de maio no Calendário Romano Geral; canonizada em 1900."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Martirologio Romano (2004), 22 de mayo",
-      "Calendario Romano General",
-      "Santuario de Santa Rita, Cascia (sitio oficial)",
-      "https://sercatolico.es/devocionario/devociones-varias/estampas-de-santos-y-santas/santa-rita-de-casia/novena-breve-santa-rita-de-casia/novena-breve-a-santa-rita/"
-    ]
+      "id":  "novena-a-santa-rita",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Novena histórica de Santa Rita de Casia (Puebla, 1782), nueve días propios y cierre. Adaptación de Puebla, 1782 (Wellcome b29295981, PDM): oraciones comunes del primer día, propios D2–9 cotejados en imágenes IIIF 25–37 y conclusión de imagen 38. ES modernizado, EN/PT traducciones propias. Se conserva la estructura «Todo como el primero, y esta oración». Se escriben 22 avemarías cada día; el noveno añade Credo por la conversión y padrenuestro y avemaría por los difuntos. No es edición diplomática: se omiten rúbricas de mortificación, duplicación latina y noticias históricas de indulgencias. D5 conserva una súplica vocacional editorial adicional, distinta del propio sobre concordia. D4 tiene transición sintáctica abrupta en el ejemplar, conservada sin conjetura. Los coros angélicos se nombran según el impreso; las imágenes de Rita como ángel y los relatos extraordinarios son lenguaje hagiográfico, no cambio de naturaleza humana. Mérito e intercesión dependen de la gracia de Dios. No hay garantía de resultados ni exigencia de daño, aislamiento, ayuno peligroso, tolerancia de violencia o renuncia a cuidados. La reconciliación no sustituye protección y justicia. La buena muerte es el fin natural de la vida. «Beata» refleja la época. Revisión independiente competente y territorial pendiente.",
+                     "en":  "Historical novena of Saint Rita of Cascia (Puebla, 1782), nine distinct days and conclusion. Adaptation of Puebla, 1782 (Wellcome b29295981, PDM): first-day common prayers, D2–9 propers checked in IIIF images 25–37, and conclusion in image 38. Modernized Spanish and original EN/PT translations. The structure “Everything as on the first day, and this prayer” is retained. Each day contains 22 written Hail Marys; day nine adds a Creed for conversion and an Our Father and Hail Mary for the departed. Not a diplomatic edition: mortification rubrics, duplicated Latin and historical indulgence notices are omitted. D5 includes an additional original vocational petition distinct from the proper on concord. The abrupt syntactic transition in D4 is retained without conjecture. Angelic choirs follow the print; imagery of Rita as an angel and extraordinary accounts are hagiographic, not a change in human nature. Merit and intercession depend on Godʼs grace. No outcome is guaranteed, nor is self-harm, isolation, dangerous fasting, tolerating abuse or foregoing care required. Reconciliation does not replace protection and justice. A good death means the natural end of life. “Blessed” reflects the period. Independent competent and territorial review remains.",
+                     "pt":  "Novena histórica de Santa Rita de Cássia (Puebla, 1782), nove dias próprios e conclusão. Adaptação de Puebla, 1782 (Wellcome b29295981, PDM): orações comuns do primeiro dia, próprias D2–9 cotejadas nas imagens IIIF 25–37 e conclusão da imagem 38. ES modernizado, EN/PT traduções próprias. Conserva-se a estrutura «Tudo como no primeiro, e esta oração». Escrevem-se 22 ave-marias por dia; no nono acrescentam-se Credo pela conversão e pai-nosso e ave-maria pelos falecidos. Não é edição diplomática: omitem-se rubricas de mortificação, duplicação latina e notícias históricas de indulgências. D5 inclui súplica vocacional editorial adicional, distinta da própria sobre concórdia. A transição sintática abrupta de D4 conserva-se sem conjectura. Os coros angélicos seguem o impresso; imagens de Rita como anjo e relatos extraordinários são linguagem hagiográfica, não mudança de natureza humana. Mérito e intercessão dependem da graça de Deus. Não há garantia de resultados nem exigência de ferir-se, isolamento, jejum perigoso, tolerância à violência ou abandono dos cuidados. Reconciliação não substitui proteção e justiça. A boa morte refere-se ao fim natural da vida. «Beata» reflete a época. Revisão independente competente e territorial pendente."
+                 },
+      "history":  {
+                      "es":  "Rita Lotti nació hacia 1381 en Roccaporena (Umbría). Casada y madre de dos hijos, enviudó cuando su marido fue asesinado; según la tradición, perdonó a los culpables. Ingresó en el monasterio agustino de Cascia, donde vivió unos cuarenta años y, según la tradición, recibió en la frente una herida como de espina de la corona de Cristo. Murió el 22 de mayo de 1457. Fue beatificada en 1627 y canonizada por León XIII el 24 de mayo de 1900. Se la invoca en situaciones difíciles; ese título popular no implica resultados garantizados. Revisión 2026-12-09: se conserva la forma breve autónoma y se restablecen cuatro grupos íntegros Padre Nuestro/Avemaría/Gloria tras cada invocación, con un único lugar de petición; testigo https://sercatolico.es/devocionario/devociones-varias/estampas-de-santos-y-santas/santa-rita-de-casia/novena-breve-santa-rita-de-casia/novena-breve-a-santa-rita/. No se atribuye a la forma breve la antigüedad de otra edición. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Rita Lotti was born around 1381 in Roccaporena (Umbria). Married and the mother of two sons, she was widowed when her husband was murdered; tradition says she forgave those responsible. She entered the Augustinian monastery of Cascia, where she lived some forty years and, according to tradition, received on her forehead a wound like a thorn from Christ\u0027s crown. She died on May 22, 1457. She was beatified in 1627 and canonized by Leo XIII on May 24, 1900. She is invoked in hard situations; that popular title does not imply guaranteed results. Review 2026-12-09: the Spanish short form preserves all four recitation groups. English and Portuguese forms remain distinct. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Rita Lotti nasceu por volta de 1381 em Roccaporena (Úmbria). Casada e mãe de dois filhos, enviuvou quando o marido foi assassinado; segundo a tradição, perdoou os culpados. Ingressou no mosteiro agostiniano de Cascia, onde viveu cerca de quarenta anos e, segundo a tradição, recebeu na fronte uma ferida como de espinho da coroa de Cristo. Morreu em 22 de maio de 1457. Foi beatificada em 1627 e canonizada por Leão XIII em 24 de maio de 1900. É invocada em situações difíceis; esse título popular não implica resultados garantidos. Revisão 2026-12-09: a forma breve espanhola conserva os quatro grupos de orações. As formas EN/PT permanecem distintas. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Memoria libre de santa Rita de Casia el 22 de mayo en el Calendario Romano General; canonizada en 1900. La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Optional memorial of St. Rita of Cascia on May 22 in the General Roman Calendar; canonized in 1900. Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Memória facultativa de santa Rita de Cássia em 22 de maio no Calendário Romano Geral; canonizada em 1900. A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Martirologio Romano (2004), 22 de mayo",
+                      "Calendario Romano General",
+                      "Santuario de Santa Rita, Cascia (sitio oficial)",
+                      "https://sercatolico.es/devocionario/devociones-varias/estampas-de-santos-y-santas/santa-rita-de-casia/novena-breve-santa-rita-de-casia/novena-breve-a-santa-rita/",
+                      "https://wellcomecollection.org/works/qdvcbqym",
+                      "https://iiif.wellcomecollection.org/presentation/b29295981"
+                  ]
   },
   {
       "id":  "novena-a-santa-rosa-de-lima",
@@ -580,43 +582,43 @@
   },
   {
       "id":  "novena-a-santa-teresita-del-nino-jesus",
-      "status":  "modern",
+      "status":  "pastoral_review",
       "origin":  {
-                     "es":  "Devoción surgida tras la muerte de santa Teresita (1897) y difundida con su canonización (1925); el texto concreto es de autor desconocido.",
-                     "en":  "Devotion that arose after St. Thérèse\u0027s death (1897) and spread with her canonization (1925); the specific text is by an unknown author.",
-                     "pt":  "Devoção surgida após a morte de santa Teresinha (1897) e difundida com sua canonização (1925); o texto concreto é de autor desconhecido."
+                     "es":  "Formulario editorial de Catholic1 para nueve jornadas con la misma oración de santa Teresa del Niño Jesús, escrita el 16 de julio de 1895. Traducción propia del manuscrito Pri 07 del Carmel de Lisieux. La oración está dirigida a Jesús. La mención de las hermanas y el examen al caer la tarde proceden de la vida en el Carmelo. La jaculatoria de las rosas y la segunda oración de la forma breve anterior pertenecen a expedientes distintos y no se reproducen aquí. Marco propio de Catholic1; las fórmulas tradicionales se ofrecen escritas. No se atribuye el marco al impreso ni se afirma aprobación de esta adaptación. La oración no garantiza resultados ni sustituye cuidados médicos. La penitencia no exige lesionarse, buscar sufrimiento o adelantar la muerte. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Catholic1’s nine-day form repeats a prayer by St Thérèse of the Child Jesus, written on 16 July 1895. A new translation from the Pri 07 manuscript held by the Carmel of Lisieux. The prayer is addressed to Jesus. The sisters and the evening examination reflect life in Carmel. The rose petition and the second prayer of the earlier short form belong to separate source records and are not reproduced here. Catholic1ʼs own frame; traditional formulas are written out. The frame is not attributed to the print and no approval of this adaptation is claimed. Prayer does not guarantee results or replace medical care. Penance does not require self-injury, seeking suffering or hastening death. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Formulário editorial de Catholic1 para nove dias com a mesma oração de Santa Teresinha do Menino Jesus, de 16 de julho de 1895. Tradução própria do manuscrito Pri 07 do Carmelo de Lisieux. A oração dirige-se a Jesus. As irmãs e o exame da noite remetem à vida carmelita. A súplica das rosas e a segunda oração da forma breve anterior pertencem a outros testemunhos e não são reproduzidas aqui. Moldura própria do Catholic1; as fórmulas tradicionais são escritas por extenso. Não se atribui a moldura ao impresso nem se afirma aprovação desta adaptação. A oração não garante resultados nem substitui cuidados médicos. A penitência não exige ferir-se, buscar sofrimento ou antecipar a morte. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
                  },
       "history":  {
-                      "es":  "Teresa Martin nació en Alençon (Francia) en 1873 e ingresó a los 15 años en el Carmelo de Lisieux. Su «caminito» de confianza y amor está en Historia de un alma. Murió de tuberculosis el 30 de septiembre de 1897, con 24 años. Fue canonizada por Pío XI en 1925; en 1927 fue declarada, con san Francisco Javier, patrona de las misiones, y en 1997 san Juan Pablo II la proclamó doctora de la Iglesia. Su memoria es el 1 de octubre. En sus últimas conversaciones prometió seguir haciendo el bien desde el cielo.",
-                      "en":  "Thérèse Martin was born in Alençon, France, in 1873 and entered the Carmel of Lisieux at 15. Her \"little way\" of trust and love is set out in Story of a Soul. She died of tuberculosis on September 30, 1897, aged 24. She was canonized by Pius XI in 1925; in 1927 she was named, with St. Francis Xavier, patroness of the missions, and in 1997 St. John Paul II proclaimed her a Doctor of the Church. Her memorial is October 1. In her last conversations she promised to keep doing good from heaven.",
-                      "pt":  "Teresa Martin nasceu em Alençon (França) em 1873 e entrou aos 15 anos no Carmelo de Lisieux. Seu \"caminho pequeno\" de confiança e amor está em História de uma alma. Morreu de tuberculose em 30 de setembro de 1897, aos 24 anos. Foi canonizada por Pio XI em 1925; em 1927 foi declarada, com são Francisco Xavier, padroeira das missões, e em 1997 são João Paulo II a proclamou doutora da Igreja. Sua memória é 1º de outubro. Em suas últimas conversas prometeu continuar fazendo o bem do céu."
+                      "es":  "Teresa Martin nació en Alençon (Francia) en 1873 e ingresó a los 15 años en el Carmelo de Lisieux. Su «caminito» de confianza y amor está en Historia de un alma. Murió de tuberculosis el 30 de septiembre de 1897, con 24 años. Fue canonizada por Pío XI en 1925; en 1927 fue declarada, con san Francisco Javier, patrona de las misiones, y en 1997 san Juan Pablo II la proclamó doctora de la Iglesia. Su memoria es el 1 de octubre. En sus últimas conversaciones prometió seguir haciendo el bien desde el cielo. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Thérèse Martin was born in Alençon, France, in 1873 and entered the Carmel of Lisieux at 15. Her \"little way\" of trust and love is set out in Story of a Soul. She died of tuberculosis on September 30, 1897, aged 24. She was canonized by Pius XI in 1925; in 1927 she was named, with St. Francis Xavier, patroness of the missions, and in 1997 St. John Paul II proclaimed her a Doctor of the Church. Her memorial is October 1. In her last conversations she promised to keep doing good from heaven. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Teresa Martin nasceu em Alençon (França) em 1873 e entrou aos 15 anos no Carmelo de Lisieux. Seu \"caminho pequeno\" de confiança e amor está em História de uma alma. Morreu de tuberculose em 30 de setembro de 1897, aos 24 anos. Foi canonizada por Pio XI em 1925; em 1927 foi declarada, com são Francisco Xavier, padroeira das missões, e em 1997 são João Paulo II a proclamou doutora da Igreja. Sua memória é 1º de outubro. Em suas últimas conversas prometeu continuar fazendo o bem do céu. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
                   },
       "approval":  {
-                       "es":  "Memoria de santa Teresa del Niño Jesús el 1 de octubre en el Calendario Romano General; doctora de la Iglesia desde 1997.",
-                       "en":  "Memorial of St. Thérèse of the Child Jesus on October 1 in the General Roman Calendar; Doctor of the Church since 1997.",
-                       "pt":  "Memória de santa Teresa do Menino Jesus em 1º de outubro no Calendário Romano Geral; doutora da Igreja desde 1997."
+                       "es":  "Memoria de santa Teresa del Niño Jesús el 1 de octubre en el Calendario Romano General; doctora de la Iglesia desde 1997. La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Memorial of St. Thérèse of the Child Jesus on October 1 in the General Roman Calendar; Doctor of the Church since 1997. Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Memória de santa Teresa do Menino Jesus em 1º de outubro no Calendário Romano Geral; doutora da Igreja desde 1997. A informação histórica não certifica aprovação eclesiástica desta adaptação."
                    },
       "promise":  {
-                      "kind":  "SOURCED",
+                      "kind":  "NONE",
                       "text":  {
-                                   "es":  "La santa anunció que no dejaría de hacer el bien después de su muerte («quiero pasar mi cielo haciendo el bien sobre la tierra») y que haría caer «una lluvia de rosas».",
-                                   "en":  "The saint announced that she would keep doing good after her death (\"I want to spend my heaven doing good on earth\") and would let fall \"a shower of roses.\"",
-                                   "pt":  "A santa anunciou que não deixaria de fazer o bem depois de sua morte (\"quero passar meu céu fazendo o bem sobre a terra\") e que faria cair \"uma chuva de rosas\"."
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
                                },
                       "attribution":  {
-                                          "es":  "Palabras de santa Teresita en sus últimas conversaciones (junio-julio de 1897).",
-                                          "en":  "Words of St. Thérèse in her last conversations (June-July 1897).",
-                                          "pt":  "Palavras de santa Teresinha em suas últimas conversas (junho-julho de 1897)."
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
                                       },
                       "source":  {
-                                     "es":  "Santa Teresa del Niño Jesús, Últimas conversaciones, «Cuaderno amarillo» (9-6-1897 y 17-7-1897).",
-                                     "en":  "St. Thérèse of Lisieux, Last Conversations, “Yellow Notebook” (9 June and 17 July 1897).",
-                                     "pt":  "Santa Teresinha do Menino Jesus, Últimos colóquios, «Caderno amarelo» (9-6-1897 e 17-7-1897)."
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
                                  },
                       "conditions":  {
-                                         "es":  "Es una promesa de intercesión de la santa, no una garantía de resultados; Dios actúa según su voluntad. Las «rosas» recibidas como señal son una costumbre popular sin valor doctrinal.",
-                                         "en":  "It is a promise of the saint\u0027s intercession, not a guarantee of results; God acts according to his will. Receiving \"roses\" as a sign is a popular custom with no doctrinal value.",
-                                         "pt":  "É uma promessa de intercessão da santa, não uma garantia de resultados; Deus age segundo a sua vontade. Receber \"rosas\" como sinal é um costume popular sem valor doutrinal."
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
                                      }
                   },
       "commercialAdditions":  {
@@ -625,9 +627,9 @@
                                   "pt":  ""
                               },
       "pastoralNote":  {
-                           "es":  "",
-                           "en":  "",
-                           "pt":  ""
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
                        },
       "sources":  [
                       "Santa Teresa del Niño Jesús, Historia de un alma; Últimas conversaciones",
@@ -640,7 +642,8 @@
                       "https://catholicnovenaapp.com/novenas/st-therese-of-lisieux-novena/",
                       "https://ca.littleflower.org/prayers-sharing/prayers-to-st-therese/",
                       "https://carmelitestudies.catholic.edu/uncategorized/feast-day-novena-prayer/",
-                      "https://www.catholic.edu/copyright-trademark"
+                      "https://www.catholic.edu/copyright-trademark",
+                      "https://archives.carmeldelisieux.fr/archive/priere-a-jesus-au-tabernacle/"
                   ]
   },
   {
@@ -1660,71 +1663,71 @@
     ]
   },
   {
-    "id": "novena-al-inmaculado-corazon-de-maria",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción promovida por san Juan Eudes (siglo XVII) y difundida tras Fátima (1917); el texto de la novena es de autor desconocido.",
-      "en": "Devotion promoted by St. John Eudes (17th century) and spread after Fatima (1917); the novena text is by an unknown author.",
-      "pt": "Devoção promovida por são João Eudes (século XVII) e difundida após Fátima (1917); o texto da novena é de autor desconhecido."
-    },
-    "history": {
-      "es": "La devoción al Corazón de María brota de la reflexión de la Iglesia sobre su vida junto a su Hijo (Lc 2,19.51). San Juan Eudes (1601-1680) promovió su culto litúrgico. En Fátima (1917), la Virgen pidió la devoción a su Corazón Inmaculado; las apariciones fueron reconocidas por el obispo de Leiria en 1930. Pío XII consagró el mundo a su Corazón Inmaculado el 31 de octubre de 1942. Hoy se celebra la memoria el sábado posterior a la solemnidad del Sagrado Corazón. La novena es un texto sencillo de confianza y consuelo.",
-      "en": "Devotion to Mary\u0027s Heart springs from the Church\u0027s reflection on her life with her Son (Luke 2:19, 51). St. John Eudes (1601-1680) promoted its liturgical cult. At Fatima (1917), Our Lady asked for devotion to her Immaculate Heart; the apparitions were recognized by the Bishop of Leiria in 1930. Pius XII consecrated the world to her Immaculate Heart on October 31, 1942. Today the memorial is kept on the Saturday after the solemnity of the Sacred Heart. The novena is a simple text of trust and consolation.",
-      "pt": "A devoção ao Coração de Maria brota da reflexão da Igreja sobre sua vida junto ao Filho (Lc 2,19.51). São João Eudes (1601-1680) promoveu seu culto litúrgico. Em Fátima (1917), a Virgem pediu a devoção ao seu Coração Imaculado; as aparições foram reconhecidas pelo bispo de Leiria em 1930. Pio XII consagrou o mundo ao seu Coração Imaculado em 31 de outubro de 1942. Hoje a memória é celebrada no sábado seguinte à solenidade do Sagrado Coração. A novena é um texto simples de confiança e consolo."
-    },
-    "approval": {
-      "es": "Memoria del Inmaculado Corazón de María (sábado posterior al Sagrado Corazón) en el Calendario Romano General; apariciones de Fátima reconocidas por el obispo de Leiria en 1930.",
-      "en": "Memorial of the Immaculate Heart of Mary (Saturday after the Sacred Heart) in the General Roman Calendar; Fatima apparitions recognized by the Bishop of Leiria in 1930.",
-      "pt": "Memória do Imaculado Coração de Maria (sábado depois do Sagrado Coração) no Calendário Romano Geral; aparições de Fátima reconhecidas pelo bispo de Leiria em 1930."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Calendario Romano General",
-      "Pío XII, consagración del mundo al Inmaculado Corazón de María (31-10-1942)",
-      "Santuario de Fátima (sitio oficial)",
-      "https://www.ewtn.com/es/oracion/novena-al-inmaculado-corazon-de-maria",
-      "A. A. Lings (comp.), Our Favorite Novenas, pp.199–201, copyright/imprimatur 1897, ejemplar reimpreso despues de 1906; alternativa distinta de Fatima.",
-      "https://archive.org/details/ourfavoritenoven0000revd/page/n206/mode/1up",
-      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_sp.html",
-      "https://adw.org/catholic-prayer/novena-prayer-to-the-immaculate-heart-of-mary/",
-      "https://amm.org/pray-with-us/special-prayers/novena-prayer-immaculate-heart-mary/",
-      "https://catholicnovenaapp.com/novenas/immaculate-heart-of-mary-novena/",
-      "https://catholicnovenaapp.com/pt/novenas/novena-ao-imaculado-coracao-de-maria/",
-      "https://www.tercodoshomensspsp.com.br/liturgia/novenas/Novena--Imaculado-Coracao-de-Maria",
-      "https://pocketterco.com.br/terco/novena-ao-imaculado-coracao-de-maria"
-    ]
+      "id":  "novena-al-inmaculado-corazon-de-maria",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Forma histórica de Our Favorite Novenas (A. A. Lings, comp.), pp. 199–201. Se presenta la misma oración y la misma alabanza durante nueve días, con cruz y petición como marco de Catholic1. Traducción propia. La expresión histórica inglesa de homenaje significa veneración al aplicarse a María. La adoración corresponde solo a Dios y la intercesión de María depende de Cristo (Catecismo 971). Las imágenes de la muerte no son una predicción. La sección de indulgencias históricas y la letanía aparte quedan fuera de este formulario. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Historical form from Our Favorite Novenas (A. A. Lings, ed.), pp. 199–201. Catholic1 repeats the same prayer and praise over nine days, with the sign of the cross and an intention prompt. Read the historical word “worshipped” as veneration when applied to Mary. Adoration belongs to God alone and Mary’s intercession depends on Christ (Catechism 971). The images of death are not a prediction. The historical indulgences and the separate litany are outside this form. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Forma histórica de Our Favorite Novenas (A. A. Lings, comp.), pp. 199–201. Catholic1 apresenta a mesma oração e o mesmo louvor durante nove dias, com sinal da cruz e indicação da intenção. Tradução própria. Ao referir-se a Maria, o antigo termo inglês de homenagem exprime veneração. Só Deus recebe adoração, e a intercessão de Maria depende de Cristo (Catecismo 971). As imagens da morte não são uma previsão. As indulgências históricas e a ladainha separada não fazem parte deste formulário. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
+                 },
+      "history":  {
+                      "es":  "La devoción al Corazón de María brota de la reflexión de la Iglesia sobre su vida junto a su Hijo (Lc 2,19.51). San Juan Eudes (1601-1680) promovió su culto litúrgico. En Fátima (1917), la Virgen pidió la devoción a su Corazón Inmaculado; las apariciones fueron reconocidas por el obispo de Leiria en 1930. Pío XII consagró el mundo a su Corazón Inmaculado el 31 de octubre de 1942. Hoy se celebra la memoria el sábado posterior a la solemnidad del Sagrado Corazón. La novena es un texto sencillo de confianza y consuelo. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Devotion to Mary\u0027s Heart springs from the Church\u0027s reflection on her life with her Son (Luke 2:19, 51). St. John Eudes (1601-1680) promoted its liturgical cult. At Fatima (1917), Our Lady asked for devotion to her Immaculate Heart; the apparitions were recognized by the Bishop of Leiria in 1930. Pius XII consecrated the world to her Immaculate Heart on October 31, 1942. Today the memorial is kept on the Saturday after the solemnity of the Sacred Heart. The novena is a simple text of trust and consolation. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "A devoção ao Coração de Maria brota da reflexão da Igreja sobre sua vida junto ao Filho (Lc 2,19.51). São João Eudes (1601-1680) promoveu seu culto litúrgico. Em Fátima (1917), a Virgem pediu a devoção ao seu Coração Imaculado; as aparições foram reconhecidas pelo bispo de Leiria em 1930. Pio XII consagrou o mundo ao seu Coração Imaculado em 31 de outubro de 1942. Hoje a memória é celebrada no sábado seguinte à solenidade do Sagrado Coração. A novena é um texto simples de confiança e consolo. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Memoria del Inmaculado Corazón de María (sábado posterior al Sagrado Corazón) en el Calendario Romano General; apariciones de Fátima reconocidas por el obispo de Leiria en 1930. La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Memorial of the Immaculate Heart of Mary (Saturday after the Sacred Heart) in the General Roman Calendar; Fatima apparitions recognized by the Bishop of Leiria in 1930. Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Memória do Imaculado Coração de Maria (sábado depois do Sagrado Coração) no Calendário Romano Geral; aparições de Fátima reconhecidas pelo bispo de Leiria em 1930. A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Calendario Romano General",
+                      "Pío XII, consagración del mundo al Inmaculado Corazón de María (31-10-1942)",
+                      "Santuario de Fátima (sitio oficial)",
+                      "https://www.ewtn.com/es/oracion/novena-al-inmaculado-corazon-de-maria",
+                      "A. A. Lings (comp.), Our Favorite Novenas, pp.199–201, copyright/imprimatur 1897, ejemplar reimpreso despues de 1906; alternativa distinta de Fatima.",
+                      "https://archive.org/details/ourfavoritenoven0000revd/page/n206/mode/1up",
+                      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_sp.html",
+                      "https://adw.org/catholic-prayer/novena-prayer-to-the-immaculate-heart-of-mary/",
+                      "https://amm.org/pray-with-us/special-prayers/novena-prayer-immaculate-heart-mary/",
+                      "https://catholicnovenaapp.com/novenas/immaculate-heart-of-mary-novena/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-ao-imaculado-coracao-de-maria/",
+                      "https://www.tercodoshomensspsp.com.br/liturgia/novenas/Novena--Imaculado-Coracao-de-Maria",
+                      "https://pocketterco.com.br/terco/novena-ao-imaculado-coracao-de-maria"
+                  ]
   },
   {
     "id": "novena-al-nino-jesus-de-praga",

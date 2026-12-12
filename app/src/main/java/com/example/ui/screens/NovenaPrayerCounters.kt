@@ -67,6 +67,7 @@ private val prayer = LocalizedText("Oración", "Prayer", "Oração")
  * Anchors use the same paragraph indices as the reader.
  */
 internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: List<String>): List<NovenaCountBlock> {
+    adoptedHistoricalBlocks(id, language, paragraphs)?.let { return it }
     fun tr(es: String, en: String, pt: String) = LocalizedText(es, en, pt).get(language)
     if (id == KNOTS_NOVENA_ID) {
         if (!acceptsKnotsRosaryBody(id, language, paragraphs)) return emptyList()

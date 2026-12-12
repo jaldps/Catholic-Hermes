@@ -6,8 +6,9 @@ import com.example.ui.screens.*
 import org.junit.Assert.*
 import org.junit.Test
 
+// Exact former-family expectations; current bodies are covered separately.
 class NovenaAdditionalPackedCyclesTest {
-    private val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
+    private val catalog = historicalR2Catalog(javaClass.classLoader!!)
     private fun parts(text: String) = text.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
     private val all = AppLanguage.entries.toList()
     private val cases = mapOf(

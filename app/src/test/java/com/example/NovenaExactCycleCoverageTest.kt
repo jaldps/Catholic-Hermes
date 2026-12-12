@@ -13,9 +13,10 @@ import org.junit.Assert.*
 import org.junit.Test
 
 /** Coverage inventory, not a certificate for other rubrics or source integrity. */
+// Exact former-family expectations; current bodies are covered separately.
 class NovenaExactCycleCoverageTest {
     private val loader = javaClass.classLoader!!
-    private val catalog = NovenaCatalog { loader.getResourceAsStream(it)!! }
+    private val catalog = historicalR2Catalog(loader)
     private fun paragraphs(s: String) = s.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
     private fun labels(lang: AppLanguage) = when (lang) {
         AppLanguage.ES -> listOf("Padre nuestro.", "Dios te salve, María.", "Gloria al Padre.")
@@ -26,7 +27,7 @@ class NovenaExactCycleCoverageTest {
         .map { commonPrayerText(it, lang) }
     @Test fun inventoryExactTriplesOutsideReviewedTables() {
         val excluded = setOf("012.json", "232.json", "262.json", "263.json", "267.json", "268.json", "269.json", "271.json", "276.json")
-        val entries = loader.getResourceAsStream("index.json")!!.bufferedReader().use {
+        val entries = historicalR2Resource(loader, "index.json").bufferedReader().use {
             Moshi.Builder().build().adapter(List::class.java).fromJson(it.readText())!!
         }
         var pairs = 0

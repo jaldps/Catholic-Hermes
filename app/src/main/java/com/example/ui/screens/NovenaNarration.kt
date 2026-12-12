@@ -12,6 +12,7 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
     // or their spoken formulas. The manual decade counters never expand audio.
     if (id == KNOTS_NOVENA_ID) return text
     val paragraphs = text.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
+    if (adoptedHistoricalBlocks(id, language, paragraphs) != null) return text
     val blocks = novenaCountBlocks(id, language, paragraphs)
     if (id == divineChildRitualId) {
         val at = reviewedDivineChildCycle(id, language, paragraphs) ?: return text

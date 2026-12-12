@@ -60,10 +60,10 @@ class NovenaR2ReaderCaptureTest {
             }
         }
         val reader = compose.onNodeWithTag("novena_day_reader")
-        reader.performScrollToNode(hasTestTag("novena_complete_external_edition"))
-        compose.onNodeWithText("Ler edição completa (em português)").assertIsDisplayed()
+        reader.performScrollToNode(hasTestTag("novena_day_editorial_source"))
+        compose.onNodeWithTag("novena_day_editorial_source").assertIsDisplayed()
         capture("rita-external-d5-pt-130")
-        compose.onNodeWithTag("novena_complete_external_edition").performClick()
+        compose.onNodeWithTag("novena_day_editorial_source").performClick()
         compose.runOnIdle {
             assertEquals(n.days.first().editorialSourceFor(AppLanguage.PT), opened)
             assertEquals(emptySet<Int>(), prayed.value)
