@@ -1,0 +1,4 @@
+"class","tests","failures","errors","skipped","timestamp","xml_sha256"
+"com.example.NovenaR2ReceiptReconciliationTest","1","0","0","0","2026-12-12T17:27:19.922Z","8679ef55f058360eeabeeea877cabd754c134ac5e4d805e6767d6a98bf9fb2f5"
+"com.example.NovenaAssetIntegrityTest","1","0","0","0","2026-12-12T17:27:17.087Z","ff2975d75fd20eb86440addabcd743101ede918484bbd0929b65aa61e40e0191"
+"com.example.NovenaProvenanceTest","3","0","0","0","2026-12-12T17:27:18.179Z","93704f79057961facdbbfa0d3315054952a458cc3d4fe27a4a7a7192b3baba48"
