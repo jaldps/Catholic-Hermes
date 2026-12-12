@@ -1,0 +1,5 @@
+app/src/main/assets/novenas/index.json 6cb2a990026f288b4ef1de69364ebd6808e4ead946ee4b24f202e3b6270442a3
+docs/tasks/novena-source-evidence/r2-codex-final-reception-2026-12-12/catalog-evidence.csv cccf7aeaa5fb66108ebcd7c2c1ccb219f5f623070a4c126ae921003148d80209
+Nine metadata fields only; 264 identities and all other index fields unchanged; exact semantic reversal.
+Reception index: 264 entries, 3224 historical days, 792 matrix rows, 256 scoped hashes, 768 functional rows, 85 Codex indications, 32 documentary reserves, 609/611 ritual pairs, 6621 credited days, 550 reserved. Historical index hash deltas: 210 and 270 only. Eight protected hashes and H flags unchanged.
+Final receipt: 4 exact candidate code/test blobs, 8 original XML; baseline 6 methods/2 reproduced failures, candidate 19/19, Memorare 1/1 at baseline, catalog 3/3. Two screenshots and two geometry CSV verified. No new ritual credit, rights or formal publication.

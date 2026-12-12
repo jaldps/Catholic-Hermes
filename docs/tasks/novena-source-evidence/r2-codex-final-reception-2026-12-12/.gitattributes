@@ -1,0 +1,7 @@
+*.xml -text
+*.csv text eol=lf
+*.ps1 text eol=lf
+*.txt text eol=lf
+*.png -text
+C-f651485e.md -text
+captures-candidate/captures.csv -text

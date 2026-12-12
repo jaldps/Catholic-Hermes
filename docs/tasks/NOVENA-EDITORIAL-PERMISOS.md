@@ -131,3 +131,9 @@ Revisión auxiliar de 32 reservas actuales: se conservan 18 omisiones pendientes
 Coordinador 85d3ddd y Codex ff130845 recibidos por GitHub. [Expediente reproducible](novena-source-evidence/r2-p2-integration-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-p2-integration-2026-12-12/review-handoff.md).
 
 P2 distingue licencia pública, reserva e inspección individual; no extrapolar copyright a página individual no inspeccionada ni convertir igualdad en permiso. Ningún derecho nuevo acreditado. D09/D18 documentados en informe de Coordinador.
+
+## R2 — recepción final A–E (12-XII-2026)
+
+210 PT conserva la precisión sobre restricciones de reproducción de CNP (§§5.5 y 5.9), Oremus como testigo y ausencia de permiso; ocho meditaciones pendientes. Las nuevas consultas de 055 PT/096 ES y el impreso 255 D1 no constituyen autorización. Ninguna nueva licencia ni certificación; las 18 omisiones y 14 enlaces conservan sus requisitos concretos, sin extrapolar permisos.
+
+[Expediente de recepción](novena-source-evidence/r2-codex-final-reception-2026-12-12/README.md) · [Seis fases y reservas](novena-source-evidence/r2-codex-final-reception-2026-12-12/phase-closeout.md).

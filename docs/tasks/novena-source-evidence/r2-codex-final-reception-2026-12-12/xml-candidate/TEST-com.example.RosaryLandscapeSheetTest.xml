@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.RosaryLandscapeSheetTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T17:54:07.114Z" hostname="JOSE" time="15.204">
+  <properties/>
+  <testcase name="portraitOptionsKeepTheirOrdinaryScrollingBody" classname="com.example.RosaryLandscapeSheetTest" time="12.623"/>
+  <testcase name="optionsAreWideAndVoicesAreThreeAccessibleVerticalRows" classname="com.example.RosaryLandscapeSheetTest" time="0.546"/>
+  <testcase name="mysteriesStayNormalAndTheFullMysteryUsesTheWideSheet" classname="com.example.RosaryLandscapeSheetTest" time="0.396"/>
+  <testcase name="optionsViewportAt800x360WithLargeTextAndLegacyTheme" classname="com.example.RosaryLandscapeSheetTest" time="0.835"/>
+  <testcase name="optionsViewportAt891x411" classname="com.example.RosaryLandscapeSheetTest" time="0.449"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -274,3 +274,9 @@ Codex 157 pares/2285 jornadas, 82 lexical-only. 238 ES selector de audio opciona
 ## Consolidación pastoral LOT43 P2 — 12-XII-2026
 
 126/138/141/160/190/221/275: 132 decisiones ES/EN/PT (120 notas nuevas y 12 avisos existentes antes de oración); 267 contextos previos acumulados desde lote 71 y nueve precisiones documentales. Cuerpos, intenciones, orden, derechos y reservas intactos; 21 filas de matriz. 8/8 métodos, cinco XML, assembleDebug y verificador sucesor aprobados. 609/611 pares, 6621 jornadas acreditadas, 550 reservadas; sin incremento. Seis fases abiertas, pendientes materiales y externos individualizados. [Expediente reproducible](novena-source-evidence/r2-p2-pastoral-closure-2026-12-12/README.md).
+
+## R2 — recepción final A–E (12-XII-2026)
+
+Recepción D/C de Codex `6bb1b99d`: baseline reproduce dos fallos de tres scrolls; candidato acotado a las dos hojas horizontales del Rosario, 19/19 métodos y dos capturas de diálogo inspeccionadas (891×411 y 800×360 a 130%); Acordaos D10 1/1 sobre código previo. Audio de callbacks 29/29 ya acreditado en `ca64b9eb`, sin repetir. Catálogo 3/3 y assembleDebug. 609/611 y 6621 jornadas sin aumento; 238 EN/PT 550 reservadas, 157 fuera del inventario incluidos dos enlaces contextuales 016. Sin validación física, audio audible ni equivalencia con TalkBack físico.
+
+[Expediente de recepción](novena-source-evidence/r2-codex-final-reception-2026-12-12/README.md) · [Seis fases y reservas](novena-source-evidence/r2-codex-final-reception-2026-12-12/phase-closeout.md).

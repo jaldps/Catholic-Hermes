@@ -505,3 +505,9 @@ Matriz 792 filas: 15 actualizadas por activos y 24 por D05/D17, D16, D08, D20; e
 ## R2 — recotejo D05/D16/D17 (12-XII-2026)
 
 Base 9e235bdc. Recuperados los registros diarios de doce pares (108 jornadas), cotejo directo de 213 EN (9) y reconciliación del registro D16 (45). 162 jornadas-idioma de 18 pares: 33 exactas actuales; 129 diferencias locales reconstruidas exactamente hasta el cuerpo previo cuyo hash coincide con el testigo digital. Se corrigen 18 filas de la matriz y se distingue en 16 el cotejo con diferencias locales documentadas; no se altera el cuerpo, la meditación, procedencia, fixture, derechos ni cobertura ritual. Ver expediente docs/tasks/novena-source-evidence/r2-documentary-reconciliation-2026-12-12/README.md. Quedan las 18 omisiones + 14 enlaces, variantes y crítica competente; no se declara el cierre de fase ni agotamiento interno. La observación de 213 procede de consulta real; la igualdad de testigo moderno no implica edición original ni permiso.
+
+## R2 — recepción final A–E (12-XII-2026)
+
+Se conserva el recotejo de 162 jornadas, la matriz de 792 filas y las 18+14 reservas sin cambios. Las nuevas vías 055 PT/096 ES no aportaron impreso reutilizable de la recensión; inspección directa de 255 D1 confirma cantidad y ubicación de rúbrica, no orden interno. 56 IDs estructurales y 29 indicios numéricos de Codex contrastados con matriz/hash y expediente, no 85 defectos. 210 PT conserva la precisión de términos CNP y testigo Oremus, no permiso. Índice sucesor de 264 entradas con requisitos exactos por ID/idioma, sin nueva restitución.
+
+[Expediente de recepción](novena-source-evidence/r2-codex-final-reception-2026-12-12/README.md) · [Seis fases y reservas](novena-source-evidence/r2-codex-final-reception-2026-12-12/phase-closeout.md).

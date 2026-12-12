@@ -93,3 +93,9 @@ Lote 71: sin cambios pastorales o de suspensión. 143 permanece activo y 232 sus
 Coordinador 85d3ddd y Codex ff130845 recibidos por GitHub. [Expediente reproducible](novena-source-evidence/r2-p2-integration-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-p2-integration-2026-12-12/review-handoff.md).
 
 143 continúa activo con aclaración CEC 1037 y nota antijudía; enlace histórico D1 preservado. 232 sigue suspendido (144 jornadas históricas). Sin levantar decisiones rectoras.
+
+## R2 — recepción final A–E (12-XII-2026)
+
+La recepción final de Codex y las nueve precisiones de catálogo no modifican las decisiones rectoras. 143 activa y 232 suspendida (144 jornadas, 432 jornadas-idioma); comprobación en el índice sucesor, sin reactivación ni sustitución. Revisión competente y ratificaciones reservadas donde correspondan.
+
+[Expediente de recepción](novena-source-evidence/r2-codex-final-reception-2026-12-12/README.md) · [Seis fases y reservas](novena-source-evidence/r2-codex-final-reception-2026-12-12/phase-closeout.md).

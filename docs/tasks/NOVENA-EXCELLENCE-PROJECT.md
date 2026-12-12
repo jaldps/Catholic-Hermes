@@ -358,3 +358,9 @@ Base 9e235bdc. Recuperados los registros diarios de doce pares (108 jornadas), c
 ## R2 — precisión doctrinal y de patronazgos (12-XII-2026)
 
 Base 01dfd3bf. Por decisión de Jose, continuidad personal sin delegación. 270: nueve aclaraciones previas D4/D5/D7 ES/EN/PT sobre nn. 22, 28 y 38 de Mater Populi fidelis, con los 27 cuerpos ratificados intactos. 005/122/143: nueve campos del índice distinguen intenciones de oración y copatronazgo de Europa. 005 PT D3 conserva la lectura del testigo; no se aplica una corrección conjetural. Ocho métodos dirigidos aprobados en dos ejecuciones, cinco XML y verificador acumulado. Sin cambio de cobertura ritual, reservas, permisos ni estados. [Expediente reproducible](novena-source-evidence/r2-citation-clarity-2026-12-12/README.md).
+
+## R2 — recepción final A–E (12-XII-2026)
+
+Recepción de la segunda entrega Codex A–E (`6bb1b99d`), sobre `ca64b9eb`: corrección Rosario horizontal, regresión Acordaos D10, nueve intenciones de catálogo 146/150/234 y conciliación 56+29 indicios. 19/19 + 1/1 + 3/3 métodos, dos assembleDebug, ocho XML originales incluidos los dos fallos de baseline. Se conserva la recepción anterior de audio (29/29) y las decisiones LOT43 P1/P2. El expediente sucesor reconcilia 264 entradas, 3224 jornadas históricas, 792 filas, 768 pares, 256 activos comprobados. Trabajo material identificado en las entregas y nuevas vías resuelto o reservado individualmente; no se declara crítica integral, ni cierre formal ni publicación.
+
+[Expediente de recepción](novena-source-evidence/r2-codex-final-reception-2026-12-12/README.md) · [Seis fases y reservas](novena-source-evidence/r2-codex-final-reception-2026-12-12/phase-closeout.md).

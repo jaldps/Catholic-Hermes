@@ -1,0 +1,5 @@
+start_utc=2026-12-12T17:36:37.5920354Z
+end_utc=2026-12-12T17:38:40.2997740Z
+exit_code=1
+command=gradlew.bat :app:testDebugUnitTest --tests com.example.RosaryLandscapeSheetTest --tests com.example.NovenaMemorareLastDayTest --no-configuration-cache --max-workers=1 --console=plain
+xml_count=2

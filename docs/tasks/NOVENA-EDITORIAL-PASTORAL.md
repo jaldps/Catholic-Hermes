@@ -159,3 +159,9 @@ Coordinador 85d3ddd y Codex ff130845 recibidos por GitHub. [Expediente reproduci
 ## Consolidación pastoral LOT43 P2 — 12-XII-2026
 
 126/138/141/160/190/221/275: 132 decisiones ES/EN/PT (120 notas nuevas y 12 avisos existentes antes de oración); 267 contextos previos acumulados desde lote 71 y nueve precisiones documentales. Cuerpos, intenciones, orden, derechos y reservas intactos; 21 filas de matriz. 8/8 métodos, cinco XML, assembleDebug y verificador sucesor aprobados. 609/611 pares, 6621 jornadas acreditadas, 550 reservadas; sin incremento. Seis fases abiertas, pendientes materiales y externos individualizados. [Expediente reproducible](novena-source-evidence/r2-p2-pastoral-closure-2026-12-12/README.md).
+
+## R2 — recepción final A–E (12-XII-2026)
+
+146/150/234: nueve campos de intención del catálogo, contrastados con las oraciones y descripciones propias; no declarar patronazgo sin fundamento ni promesa de resultado. Se añaden a los nueve anteriores de 005/122/143, sin cambio de cuerpo ni crédito ritual. Se mantienen 270, contexto antijudío y CEC 1037 de 143 y suspensión 232. No equivale a crítica doctrinal independiente.
+
+[Expediente de recepción](novena-source-evidence/r2-codex-final-reception-2026-12-12/README.md) · [Seis fases y reservas](novena-source-evidence/r2-codex-final-reception-2026-12-12/phase-closeout.md).

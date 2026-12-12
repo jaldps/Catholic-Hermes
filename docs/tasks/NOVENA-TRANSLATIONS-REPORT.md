@@ -143,3 +143,9 @@ Las notas nuevas trilingües 034/157 se redactan separadamente a partir de fuent
 Coordinador 85d3ddd y Codex ff130845 recibidos por GitHub. [Expediente reproducible](novena-source-evidence/r2-p2-integration-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-p2-integration-2026-12-12/review-handoff.md).
 
 127: relación con Deeter no demostrada, crux PT D2 sin conjetura, comillas D9 precisadas. No sustitución integral del candidato ni alteración de oraciones. 046 ES/PT, 212 y 215 reservadas. Las diferencias estructurales/numéricas P2 son indicios, no errores probados.
+
+## R2 — recepción final A–E (12-XII-2026)
+
+B de Codex `6bb1b99d`: 56 IDs estructurales y 29 señales numéricas conciliadas con matriz/hash; nueve metadatos de intención 146/150/234 aplicados sin alterar textos de oración ni traducciones. 222 D1 EN/PT conserva ambas ideas causales, propuesta alternativa reservada; símil EN D1–9 requiere decisión sobre traducción propia en la estrofa, no se impone la sustitución. Se mantienen 005 PT D3, 127, 243 EN/PT y candidatos 046/212/215. No se certifica traducción integral.
+
+[Expediente de recepción](novena-source-evidence/r2-codex-final-reception-2026-12-12/README.md) · [Seis fases y reservas](novena-source-evidence/r2-codex-final-reception-2026-12-12/phase-closeout.md).
