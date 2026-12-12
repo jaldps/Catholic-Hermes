@@ -78,17 +78,17 @@ class NovenaExtendedReviewedBodiesTest {
                         anchors.forEach { add(it,listOf(fn,hn),listOf(f,h)) }
                     }
                     "210.json" -> if (es) {
-                        assertEquals(key,22,p.size)
+                        assertEquals(key,23,p.size)
                         val localFather = "Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén."
                         val localHail = "Dios te salve, María, llena eres de gracia, el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén."
                         assertEquals(key, List(3){listOf(localFather,localHail)}.flatten(), p.subList(8,14))
                         assertEquals(key,(8..13).toList(),p.indices.filter { p[it] in listOf(localFather,localHail) })
                         expected += NovenaCountBlock(7,List(3){listOf(fn,hn)}.flatten(),(8..13).toList())
                     } else {
-                        assertEquals(key,19,p.size)
-                        val anchors = listOf(4,8,12)
-                        assertEquals(key,anchors,p.indices.filter { p[it].lines().map(String::trim)==listOf("Our Father","Hail Mary","Glory Be") })
-                        anchors.forEach { add(it,listOf(fn,hn,gn),listOf(f,h,g)) }
+                        assertEquals(key,23,p.size)
+                        assertEquals(key,List(3){listOf(f,h)}.flatten(),p.subList(8,14))
+                        assertEquals(key,(8..13).toList(),p.indices.filter { p[it] in listOf(f,h) })
+                        expected += NovenaCountBlock(7,List(3){listOf(fn,hn)}.flatten(),(8..13).toList())
                     }
                     "222.json" -> {
                         val size = when(day.dayNumber) {1 -> 26; 5 -> 28; else -> 27}
@@ -158,7 +158,7 @@ class NovenaExtendedReviewedBodiesTest {
                 val blocks=novenaCountBlocks(c.id,lang,p)
                 assertEquals(key,expected,blocks)
                 val audio=novenaNarrationText(c.id,lang,raw)
-                if (c.file=="210.json" && es) assertEquals(key,raw,audio)
+                if (c.file=="210.json") assertEquals(key,raw,audio)
                 else assertEquals(key,p.flatMapIndexed { i,v -> edits[i]?:listOf(v) },parts(audio))
                 if(c.file=="239.json"){
                     val local=p[10].lines().drop(1).joinToString("\n"){it.trim()}
@@ -207,7 +207,7 @@ class NovenaExtendedReviewedBodiesTest {
                 if(c.days==9) ordinaryDays++ else specialDays++
             }
             println(listOf("EXTENDED_GUARD",c.file,c.id,lang.code,c.days.toString(),
-                if(c.file=="210.json" && es) "written_guard" else "legacy_guard").joinToString(","))
+                if(c.file=="210.json") "written_guard" else "legacy_guard").joinToString(","))
         }
         assertEquals(81,ordinaryDays)
         assertEquals(468,specialDays)

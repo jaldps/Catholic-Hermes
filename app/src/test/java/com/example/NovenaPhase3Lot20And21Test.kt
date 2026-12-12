@@ -19,7 +19,7 @@ class NovenaPhase3Lot20And21Test {
             Triple("novena-a-san-antonio-maria-claret", listOf(AppLanguage.ES, AppLanguage.PT), 9),
             Triple("novena-a-santa-elena", listOf(AppLanguage.EN), 11),
             Triple("novena-a-san-juan-bosco", listOf(AppLanguage.EN, AppLanguage.PT), 6),
-            Triple("novena-a-san-sebastian", listOf(AppLanguage.ES, AppLanguage.EN), 6)
+            Triple("novena-a-san-sebastian", listOf(AppLanguage.ES, AppLanguage.EN), 7)
         )
         for ((id, languages, first) in cases) {
             val n = catalog.preload(id)
@@ -42,11 +42,15 @@ class NovenaPhase3Lot20And21Test {
                     }
                     continue
                 }
-                val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
+                val historical = id == "novena-a-san-sebastian"
+                val cycle = (if (historical) listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY)
+                    else listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE))
                     .map { commonPrayerText(it, lang) }
-                assertEquals("$id $lang day ${d.dayNumber}", listOf(first, first+1, first+2), novenaCountBlocks(id, lang, p).single().writtenParagraphs)
-                assertEquals(cycle, p.subList(first, first+3))
-                assertTrue(cycle.all { f -> p.count { it == f } == 1 })
+                val repetitions = if (historical) 5 else 1
+                val written = List(repetitions) { cycle }.flatten()
+                assertEquals("$id $lang day ${d.dayNumber}", (first until first+written.size).toList(), novenaCountBlocks(id, lang, p).single().writtenParagraphs)
+                assertEquals(written, p.subList(first, first+written.size))
+                assertTrue(cycle.all { f -> p.count { it == f } == repetitions })
                 assertEquals(raw, novenaNarrationText(id, lang, raw))
                 assertTrue(novenaCountBlocks(id, lang, p + cycle.last()).isEmpty())
                 val reordered = p.toMutableList().apply {

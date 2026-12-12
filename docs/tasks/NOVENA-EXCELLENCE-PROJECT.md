@@ -370,3 +370,9 @@ Recepción de la segunda entrega Codex A–E (`6bb1b99d`), sobre `ca64b9eb`: cor
 Base 86ce7ff5. Trece activos modificados y 127 ratificada en procedencia/matriz; restituciones parciales 055/122/161, alternativas históricas PT 132/210 y trilingüe 215, correcciones 046/212/222, referencias 096/104, Magníficat 265 y nueva obligación editorial de los tres nombres de 238. Se distinguen las 825 jornadas-idioma de control manual de 238 del inventario histórico 609/611 y 6621 jornadas. Dos assembleDebug y 76 métodos finales aprobados en 28 clases; 42 XML con los once fallos iniciales conservados. Las 32 reservas históricas quedan conciliadas; no se atribuyen permisos nuevos ni cierre formal. Se explicitan las traducciones históricas todavía no materializadas, los textos no recuperados y requisitos externos.
 
 [Expediente sucesor](novena-source-evidence/r2-owner-decisions-2026-12-12/README.md) · [Seis fases](novena-source-evidence/r2-owner-decisions-2026-12-12/phase-closeout.md).
+
+## R2 — ediciones históricas ES/EN de 132 y 210 (12-XII-2026)
+
+En ejecución de la nueva delegación editorial de Jose, Cartaya (siglo XVIII) y Vilariño (1923) pasan a una misma familia en ES/EN/PT. 36 cuerpos diarios ES/EN y 16 precisiones pastorales nuevas, con oraciones PT preservadas; dos assembleDebug, 39 métodos distintos aprobados, 44 ejecuciones, 15 XML. Índice 264, matriz 792, 256 hashes y 768 pares; sin doble crédito ritual. Se mantienen 143 activa, 232 suspendida y las ocho protecciones. Nuevos encargos a Codex y Coordinador publicados en d25b3fea; recepción parcial aún no integrada en este corte. 127: nueva evidencia de derechos, no se declara sustitución. No se declara cierre interno global.
+
+[Expediente y verificador](novena-source-evidence/r2-owner-historical-translations-2026-12-12/README.md) · [Seis fases](novena-source-evidence/r2-owner-historical-translations-2026-12-12/phase-closeout.md).

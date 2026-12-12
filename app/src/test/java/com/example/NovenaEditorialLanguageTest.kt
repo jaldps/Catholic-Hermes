@@ -31,12 +31,12 @@ class NovenaEditorialLanguageTest {
                 "https://www.ewtn.com/catholicism/devotions/novena-in-honor-of-st-john-bosco-289",
                 "https://www.ewtn.com/catholicism/devotions/novena-in-honor-of-st-john-bosco-289"),
             "novena-a-san-sebastian" to listOf(
-                "https://catholicnovenaapp.com/es/novenas/novena-a-san-sebastian/",
-                "https://catholicnovenaapp.com/novenas/st-sebastian-novena/",
+                "https://idus.us.es/items/3bb179bd-e034-44d2-a160-d1f0d9cf1206",
+                "https://idus.us.es/items/3bb179bd-e034-44d2-a160-d1f0d9cf1206",
                 "https://idus.us.es/items/3bb179bd-e034-44d2-a160-d1f0d9cf1206"),
             "novena-al-corazon-sagrado-de-jesus" to listOf(
                 "https://archive.org/details/el-caballero-cristiano-devocionario_compress/page/n349/mode/1up",
-                "https://www.padrepio.org/pray/efficacious-novena/",
+                "https://archive.org/details/el-caballero-cristiano-devocionario_compress/page/n349/mode/1up",
                 "https://archive.org/details/el-caballero-cristiano-devocionario_compress/page/n349/mode/1up"),
             "novena-al-inmaculado-corazon-de-maria" to listOf(
                 "https://www.ewtn.com/es/oracion/novena-al-inmaculado-corazon-de-maria",
@@ -48,7 +48,8 @@ class NovenaEditorialLanguageTest {
             for (d in n.days) {
                 AppLanguage.entries.forEachIndexed { i, lang ->
                     val daily = (id == "novena-a-la-virgen-del-carmen" && lang == AppLanguage.PT) ||
-                        (id == "novena-al-inmaculado-corazon-de-maria" && lang == AppLanguage.ES)
+                        (id == "novena-al-inmaculado-corazon-de-maria" && lang == AppLanguage.ES) ||
+                        (id in setOf("novena-a-san-sebastian", "novena-al-corazon-sagrado-de-jesus") && lang != AppLanguage.PT)
                     val expected = if (d.dayNumber == 1 || daily) urls[i] else null
                     assertEquals("$id ${d.dayNumber} $lang", expected, d.editorialSourceFor(lang))
                 }

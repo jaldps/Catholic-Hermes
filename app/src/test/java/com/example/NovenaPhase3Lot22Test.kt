@@ -72,7 +72,7 @@ class NovenaPhase3Lot22Test {
         assertTrue(n.days[3].editorialNote.pt.contains("Corredentora/Medianeira"))
     }
 
-    @Test fun sacredHeartRestoresOnlyWitnessedCommonBlocksAndKeepsThreeEnglishIntentions() {
+    @Test fun sacredHeartHistoricalEditionRestoresWitnessedCommonBlocksAndOneIntention() {
         val n = catalog.preload("novena-al-corazon-sagrado-de-jesus")
         val propers = mutableSetOf<String>()
         for (d in n.days) {
@@ -82,17 +82,17 @@ class NovenaPhase3Lot22Test {
             assertEquals(List(3) { listOf("Padre nuestro", "Avemaría") }.flatten(), block.steps)
             assertEquals(3, p.count { it.startsWith("Padre nuestro, que estás en el cielo,") })
             assertEquals(3, p.count { it.startsWith("Dios te salve, María, llena eres de gracia,") })
-            assertEquals("(menciona tu petición aquí…)", p[15])
-            assertTrue(p[17].startsWith("Antífona."))
-            assertTrue(p[18].contains("R. Y hallaréis paz"))
-            assertTrue(p[19].startsWith("Oración. Señor nuestro Jesucristo,"))
+            assertEquals("(menciona tu petición aquí…)", p[17])
+            assertTrue(p[20].startsWith("Antífona."))
+            assertTrue(p[21].contains("R. Y hallaréis paz"))
+            assertTrue(p[22].startsWith("Oración. Señor nuestro Jesucristo,"))
             propers.add(p[6])
             assertEquals(d.prayer.es, novenaNarrationText(n.id, AppLanguage.ES, d.prayer.es))
             assertTrue(novenaCountBlocks(n.id, AppLanguage.ES, p + p[8]).isEmpty())
             val moved = p.toMutableList().apply { this[8] = p[9]; this[9] = p[8] }
             assertTrue(novenaCountBlocks(n.id, AppLanguage.ES, moved).isEmpty())
-            assertEquals(3, Regex("mention request here").findAll(d.prayer.en).count())
-            assertTrue(d.editorialNote.es.contains("Reposición parcial"))
+            assertEquals(1, Regex("mention request here").findAll(d.prayer.en).count())
+            assertTrue(d.editorialNote.es.contains("Verbo encarnado"))
         }
         assertEquals(9, propers.size)
     }

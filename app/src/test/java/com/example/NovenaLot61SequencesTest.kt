@@ -44,7 +44,7 @@ class NovenaLot61SequencesTest {
                 val first = parts(n.days.first().prayer.get(lang))
                 val kind = when {
                     c.file == "082.json" -> "new_explicit"
-                    c.file == "210.json" || (c.file == "132.json" && lang == pt) -> "historical_written_guard"
+                    c.file == "210.json" || c.file == "132.json" -> "historical_written_guard"
                     else -> "written_guard"
                 }
                 for (d in n.days) {
@@ -78,16 +78,23 @@ class NovenaLot61SequencesTest {
                             assertEquals(key,listOf('F','H','G').map{formulas.getValue(it)},p.subList(6,9))
                             listOf(written(5,"FHG"))
                         }
-                        "132.json" -> if(lang==pt) {
+                        "132.json" -> {
                             assertEquals(key,if(d.dayNumber==7)22 else 21,p.size)
-                            assertTrue(key,p[6].startsWith("Rezar-se-ão cinco Pais-Nossos e cinco Ave-Marias"))
-                            assertEquals(key,5,p.subList(7,17).count { it.startsWith("Pai nosso que estais nos céus,") })
-                            assertEquals(key,5,p.subList(7,17).count { it.startsWith("Ave Maria, cheia de graça,") })
+                            val rubric = when(lang) {
+                                es -> "Se rezarán cinco Padres nuestros y cinco Aves Marías"
+                                en -> "Five Our Fathers and five Hail Marys"
+                                else -> "Rezar-se-ão cinco Pais-Nossos e cinco Ave-Marias"
+                            }
+                            assertTrue(key,p[6].startsWith(rubric))
+                            val pair = if(lang==pt) {
+                                assertTrue(key,p[7].startsWith("Pai nosso que estais nos céus,"))
+                                assertTrue(key,p[8].startsWith("Ave Maria, cheia de graça,"))
+                                first.subList(7,9)
+                            } else listOf(formulas.getValue('F'),formulas.getValue('H'))
+                            assertEquals(key,List(5){pair}.flatten(),p.subList(7,17))
+                            assertEquals(key,5,p.count{it==pair[0]})
+                            assertEquals(key,5,p.count{it==pair[1]})
                             listOf(written(6,"FHFHFHFHFH"))
-                        } else {
-                            assertEquals(key,12,p.size)
-                            assertEquals(key,listOf('F','H','G').map{formulas.getValue(it)},p.subList(6,9))
-                            listOf(written(5,"FHG"))
                         }
                         "176.json","178.json" -> {
                             assertEquals(key,14,p.size)
