@@ -1,0 +1,15 @@
+# Índice consolidado para el cierre R2 — 12-XII-2026
+
+Base verificada y sincronizada: 0f534f56cce43bbe7b059c5293310fc1366eb15b. No es un veredicto de cierre: es la vista individual y reproducible exigida por la fase VI, con el estado real de cada entrada y las excepciones que aún deben resolverse o ratificarse.
+
+- `entry-index.csv`: 264 entradas históricas, con 3224 jornadas; los estados documentales y las acciones de las tres lenguas provienen de las 792 filas de la matriz, sin promover su clasificación. Distingue 256 activos dentro de R2 y ocho fuera de alcance. Contiene los estados de catálogo, decisiones rectoras, reservas documentales concretas y disposición funcional por lengua, incluyendo los 157 pares de Codex. No sustituye el expediente de procedencia ni el original de la matriz.
+- `source-decisions.md` y `local-observations.csv`: 25 observaciones locales ancladas a SHA de activo, con nuevos contrastes documentales de Guadalupe, San Juan de la Cruz y Abandono; se descarta el indicio numérico 126 PT y se precisa la rúbrica 255 D1. No se concede permiso ni se modifica la edición a partir de semejanza.
+- `BuildCloseoutIndex.ps1 -Verify`: comprueba cinco insumos con hash fijado, claves, ámbitos y las dos salidas byte a byte. `-Apply` solo sobre la base exacta y staging vacío. Ejecutar desde raíz mediante ScriptBlock UTF-8. El intento inicial 13094 rechazó el estado especial contextual_link_verified de 016 PT. Se ajustó la unión para reconocer explícitamente y exclusivamente los dos enlaces de 016 EN/PT, sin acreditarlos como contadores. Nueva comprobación 15669 exit 0.
+
+## Condiciones de salida que el índice NO sustituye
+
+I: familias, propios y autorización concretos de 096/122/132/210/215; 127 conserva sus límites. II: 18 omisiones y 14 enlaces; 18 pares D05/D16/D17 recotejados en 0f534f56, pero no se declara cotejo integral. III: contrastar los demás indicios materiales de estructura y traducción; 046 y 212 quedan reservados. IV: 267 decisiones de contexto previo acumuladas y nueve precisiones de 127, conservar 143 activa y 232 suspendida; quedan crítica competente y ambigüedades materiales. V: 609/611 pares rituales y 6621 jornadas acreditadas, 550 reservadas 238 EN/PT; los 157 fuera del inventario no equivalen a 157 defectos. Se mantienen los requisitos específicos de Codex, 265 y el Rosario horizontal P3.13 del Coordinador. VI: este índice es una base de revisión, no las 264 decisiones finales ratificadas; faltan agotamiento interno, revisión independiente, actuaciones externas, hardware, integración y publicación verificada de APK.
+
+No se ejecuta Gradle para un índice documental sin cambios en código, activos, procedencia, fixture ni matriz. Preservar evidencias y los ocho activos excluidos. No se declara permiso, certificación, audio audible, ni prueba física.
+
+Aplicación y verificación byte a byte: sesión 62914, exit 0. SHA-256 entry-index.csv: fb9549e8b68f8782349e66e9f0608f0c9428db4fd1c83f4099bde88e39942466; local-observations.csv: 7d2b4d1dae2863f0722ab761ccfc460f3baf32a47c3d57d40cbf804d401e7bbd.
