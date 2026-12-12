@@ -84,6 +84,7 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     if (!acceptsFurtherReviewedBody(id, language, paragraphs)) return emptyList()
     if (!acceptsRemainingReviewedBody(id, language, paragraphs)) return emptyList()
     if (!acceptsExtendedReviewedBody(id, language, paragraphs)) return emptyList()
+    if (!acceptsLot65WrittenBody(id, language, paragraphs)) return emptyList()
     if (hasReviewedSequence(id, language) || hasLot61Sequence(id, language) || hasLot62Sequence(id, language) || hasLot64Sequence(id, language)) {
         val rule = (when {
             hasReviewedSequence(id, language) -> reviewedSequence(id, language, paragraphs)

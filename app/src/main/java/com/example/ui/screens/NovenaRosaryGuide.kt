@@ -5,6 +5,7 @@ import com.example.data.models.AppLanguage
 /** A contextual link, not a new recitation or automatic completion of the novena. */
 internal fun novenaRosaryGuideAnchor(id: String, language: AppLanguage, paragraphs: List<String>): Int? {
     if (id != "novena-a-la-virgen-del-rosario" || paragraphs.size != 31) return null
+    if (!acceptsLot65RosaryBody(id, language, paragraphs)) return null
     val (rubric, heading, repeat) = when (language) {
         AppLanguage.ES -> return null
         AppLanguage.EN -> Triple("(Now pray the Rosary.)", "The Holy Rosary", "Repeat for decades 2 through 5.")
