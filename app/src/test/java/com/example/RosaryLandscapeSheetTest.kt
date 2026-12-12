@@ -20,6 +20,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import java.io.File
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -27,15 +28,17 @@ import org.robolectric.annotation.GraphicsMode
 class RosaryLandscapeSheetTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private var voice: LiturgicalTtsManager? = null
-    @After fun close() { voice?.release() }
-    private fun launch() {
-        val repo = CatholicDataRepository(compose.activity)
+    private var repository: CatholicDataRepository? = null
+    @After fun close() { voice?.release(); repository?.close() }
+    private fun launch(width: Int = 891, height: Int = 411, scale: Float = 1f, identity: String = "CATHOLIC1") {
+        landscapeViewport(compose, compose.activity, width, height)
+        val repo = CatholicDataRepository(compose.activity).also { repository = it }
         val audio = LiturgicalTtsManager(compose.activity).also { voice = it }
         compose.activity.getSharedPreferences("unfinished_prayer_session", 0).edit().clear().putInt("rosary_step", 10).apply()
-        compose.setContent { SanctaFidesTheme(reduceMotion = true) {
+        compose.setContent { SanctaFidesTheme(designLanguage = identity, fontScale = scale, reduceMotion = true) {
             CompositionLocalProvider(LocalInspectionMode provides true) { RosaryScreen(repo, audio, AppLanguage.ES) }
         } }
-        compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, 411) }; compose.waitForIdle()
+        compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, height) }; compose.waitForIdle()
     }
     @Test fun optionsAreWideAndVoicesAreThreeAccessibleVerticalRows() {
         launch()
@@ -65,6 +68,65 @@ class RosaryLandscapeSheetTest {
         compose.onNodeWithTag("rosary_options_sheet").assertDoesNotExist()
         compose.onNodeWithTag("next_bead_button").assertIsDisplayed()
     }
+    @Test fun optionsViewportAt891x411() = checkIndependentColumns(891, 411, 1f, "CATHOLIC1")
+
+    @Test fun optionsViewportAt800x360WithLargeTextAndLegacyTheme() =
+        checkIndependentColumns(800, 360, 1.3f, "SANCTUARY")
+
+    @Test fun portraitOptionsKeepTheirOrdinaryScrollingBody() {
+        launch(411, 891)
+        compose.onNodeWithTag("rosary_options_button").performClick()
+        compose.onNodeWithTag("rosary_options_voice_viewport").assertDoesNotExist()
+        compose.onNodeWithTag("rosary_voice_mode_picker").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("sheet_close").performClick()
+        compose.onNodeWithTag("next_bead_button").assertIsDisplayed()
+    }
+
+    private fun checkIndependentColumns(width: Int, height: Int, scale: Float, identity: String) {
+        launch(width, height, scale, identity)
+        val title = compose.onNodeWithTag("current_prayer_title").fetchSemanticsNode().config[SemanticsProperties.Text]
+        compose.onNodeWithTag("rosary_options_button").performClick()
+        compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, height) }
+        compose.waitForIdle()
+
+        val panel = compose.onNodeWithTag("rosary_options_sheet").getUnclippedBoundsInRoot()
+        val scrollable = hasAnyAncestor(hasTestTag("rosary_options_sheet")) and
+            SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)
+        compose.onAllNodes(scrollable, useUnmergedTree = true).assertCountEquals(2)
+
+        val viewport = compose.onNodeWithTag("rosary_options_voice_viewport", useUnmergedTree = true)
+            .getUnclippedBoundsInRoot()
+        val picker = compose.onNodeWithTag("rosary_voice_mode_picker", useUnmergedTree = true)
+            .getUnclippedBoundsInRoot()
+        assertTrue(picker.left >= viewport.left && picker.right <= viewport.right)
+        assertTrue(picker.top >= viewport.top && picker.bottom <= viewport.bottom)
+        assertEquals(panel.top.value + 56f, viewport.top.value, 1f)
+        assertEquals(panel.bottom.value, viewport.bottom.value, 1f)
+
+        val options = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
+        options.assertCountEquals(3)
+        repeat(3) { options[it].assertHasClickAction().assertIsDisplayed() }
+        run {
+            val dir = File("build/screenshots/novena-r2-final")
+            val label = "rosary_options_${width}x${height}_s$scale"
+            fun coords(rect: androidx.compose.ui.unit.DpRect) =
+                listOf(rect.left.value, rect.top.value, rect.right.value, rect.bottom.value)
+            dir.mkdirs()
+            File(dir, "$label.csv").writeText(
+                "element,left_dp,top_dp,right_dp,bottom_dp\n" +
+                    listOf("panel" to panel, "viewport" to viewport, "picker" to picker).joinToString("\n", postfix = "\n") { (tag, rect) ->
+                        "$tag,${coords(rect).joinToString(",")}"
+                    }
+            )
+            landscapeCapture(compose, compose.activity, width, height, File(dir, "$label.png"))
+        }
+        options[2].performClick().assertIsSelected()
+        compose.onNodeWithTag("rosary_reading_settings").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("sheet_close").performClick()
+        compose.onNodeWithTag("current_prayer_title")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Text, title))
+    }
+
     @Test fun mysteriesStayNormalAndTheFullMysteryUsesTheWideSheet() {
         launch()
         compose.onNodeWithTag("rosary_mystery_picker").performScrollTo().performClick()

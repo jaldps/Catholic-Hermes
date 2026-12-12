@@ -623,6 +623,7 @@ fun AppSheet(
     wide: Boolean = false,
     footer: (@Composable RowScope.() -> Unit)? = null,
     secure: Boolean = false,
+    contentOwnsScroll: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) {
     val design = LocalAppDesign.current
@@ -699,9 +700,15 @@ fun AppSheet(
                         // close action) to its content, as before.
                         if (compact || title != null) AppGlassIconButton(Icons.Outlined.Close, close, onDismiss, tag = "sheet_close")
                         else Spacer(Modifier.size(0.dp))
-                        Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(top = if (compact) 0.dp else 8.dp)) {
+                        val independentColumns = compact && contentOwnsScroll
+                        val bodyModifier = if (independentColumns) Modifier.fillMaxSize()
+                            else Modifier.fillMaxWidth().verticalScroll(rememberScrollState())
+                                .padding(top = if (compact) 0.dp else 8.dp)
+                        Column(bodyModifier) {
                             content()
-                            Spacer(Modifier.height(if (compact || footer != null) 16.dp else navInset + 16.dp))
+                            if (!independentColumns) {
+                                Spacer(Modifier.height(if (compact || footer != null) 16.dp else navInset + 16.dp))
+                            }
                         }
                         Row(Modifier.fillMaxWidth().then(if (compact) Modifier.padding(horizontal = 16.dp)
                             else if (footer != null) Modifier.padding(bottom = navInset) else Modifier),
