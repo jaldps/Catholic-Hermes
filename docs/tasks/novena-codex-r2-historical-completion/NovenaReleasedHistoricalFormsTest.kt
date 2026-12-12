@@ -15,6 +15,7 @@ class NovenaReleasedHistoricalFormsTest {
     private val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
     private val selected = mapOf(
         "novena-a-san-gabriel-arcangel" to listOf("bendito arcángel Gabriel", "blessed archangel Gabriel", "bendito arcanjo Gabriel"),
+        "novena-a-san-judas-tadeo" to listOf("eterno objeto de la bondad", "eternal object of God", "objeto eterno da bondade"),
         "novena-a-santa-liduvina" to listOf("Tu gracia me basta", "Your grace is enough", "Vossa graça me basta"),
         "novena-a-santa-margarita-de-castello" to listOf("bienaventurada Margarita", "Blessed Margaret", "bem-aventurada Margarida"),
         "novena-a-santa-teresita-del-nino-jesus" to listOf("prisión del sagrario", "prison of the tabernacle", "prisão do sacrário"),

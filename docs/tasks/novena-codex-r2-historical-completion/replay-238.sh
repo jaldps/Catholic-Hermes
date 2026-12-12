@@ -23,16 +23,16 @@ while IFS= read -r path; do
         Novena*.kt) git show "$base:$path" > "$scratch/$file" ;;
     esac
 done < <(git ls-tree -r --name-only "$base" "$src")
-if [[ "$mode" == historical ]]; then
+if [[ "$mode" == historical || "$mode" == atocha ]]; then
     cp "$here/CheckHistoricalRituals.kt" "$scratch/"
 else
     cp "$here/Check238.kt" "$scratch/"
 fi
 "$java_bin" -cp "$lib/*:${ANNOTATIONS_JAR:?}" org.jetbrains.kotlin.cli.jvm.K2JVMCompiler \
     -no-stdlib -no-reflect -classpath "$lib/kotlin-stdlib-2.2.21.jar" -d "$scratch/model.jar" "$scratch/"*.kt
-if [[ "$mode" == historical ]]; then
+if [[ "$mode" == historical || "$mode" == atocha ]]; then
     python3 "$here/replay-historical-input.py" "$asset" |
-        "$java_bin" -cp "$scratch/model.jar:$lib/kotlin-stdlib-2.2.21.jar" com.example.ui.screens.CheckHistoricalRitualsKt
+        "$java_bin" -cp "$scratch/model.jar:$lib/kotlin-stdlib-2.2.21.jar" com.example.ui.screens.CheckHistoricalRitualsKt "$mode"
     exit
 fi
 python3 -c 'import base64,json,sys

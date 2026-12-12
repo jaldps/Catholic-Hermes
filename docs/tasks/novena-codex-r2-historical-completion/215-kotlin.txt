@@ -1,0 +1,9 @@
+Exception in thread "main" java.lang.IllegalStateException: 215-es-3 missing the one explicit doxology
+	at com.example.ui.screens.CheckHistoricalRitualsKt.main(CheckHistoricalRituals.kt:30)
+Traceback (most recent call last):
+  File "/tmp/r2hist/docs/replay-historical-input.py", line 16, in <module>
+    print(file, code, day["dayNumber"], base64.b64encode(text.encode()).decode(), sep="\t")
+BrokenPipeError: [Errno 32] Broken pipe
+base exit=1
+{077=27, 104=27, 176=27, 178=27, 195=27, 213=27, 215=27, 255=27}
+candidate exit=0
