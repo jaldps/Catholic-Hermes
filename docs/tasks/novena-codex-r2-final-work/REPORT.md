@@ -18,10 +18,10 @@ El diff de cada commit se aplica respecto a su padre. Los toques de C y D ocurre
 
 ## VALIDATION
 
-- [C · base y candidato](C.md) con el mismo programa y compilador Kotlin 2.2.21. Base exit 1 por callback del fragmento anterior. Candidato exit 0 con fragmento activo intacto y final correcto. Los tests Compose y del gestor completo quedan pendientes.
+- [C · base y candidato](C.md) con el mismo programa y compilador Kotlin 2.2.21. Base exit 1 por callback del fragmento anterior. Candidato exit 0 con fragmento activo intacto y final correcto. Chaty integró esta corrección en `ca64b9eb` y registró `assembleDebug` y 29/29 métodos en `RosaryNarrationTest` y `NarrationPlaybackTest`. El test Compose de 237 sigue pendiente.
 - [B · comprobador editorial](B-validation.txt). Tres anclas de reemplazo en 222, más nueve en el índice, todas presentes y reversibles en memoria. No ratifica decisiones editoriales.
 - [D · restricciones y arnés](D.md). Los tamaños publicados son calculados. Los rectángulos, interacciones, foco y capturas de Android quedan por ejecutar y conservar con el mutex de Chaty.
-- [E · regeneración](E-validation.txt). 264 cuerpos/fixture/procedencias, 3.224 jornadas y 792 filas en los dos cortes. El salto de 01dfd3bf a la base renueva solo el hash de 270. Se conservan 609/611, 6.621 jornadas, 550 reservadas y 18 omisiones más 14 enlaces. Se verificó `git diff --check` en los commits candidatos.
+- [E · regeneración](E-validation.txt). 264 cuerpos/fixture/procedencias, 3.224 jornadas y 792 filas en los dos cortes. El salto de 01dfd3bf a la base renueva solo el hash de 270. Se conservan 609/611, 6.621 jornadas, 550 reservadas y 18 omisiones más 14 enlaces. Se verificó `git diff --check` en los commits candidatos. Sobre la nueva R2 `ca64b9eb`, el índice incorpora los deltas 210/270 y las anclas B siguen vigentes. Los diffs de app de D y de la prueba nueva de 237 son aplicables en esa revisión.
 
 ## BLOCKERS
 
