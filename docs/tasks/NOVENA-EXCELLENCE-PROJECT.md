@@ -344,3 +344,8 @@ Validación ejecutada: sesión 16991 exit 0, assembleDebug y 19/19 métodos en 8
 Coordinador 85d3ddd y Codex ff130845 recibidos por GitHub. [Expediente reproducible](novena-source-evidence/r2-p2-integration-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-p2-integration-2026-12-12/review-handoff.md).
 
 Siete novenas intervenidas desde lote 71: 135 contextos previos y 9 precisiones documentales, cuerpos preservados. Candidato 238 ES de Codex integrado con selección explícita de audio, sin nueva cobertura ritual. No se declara agotamiento interno; restantes materiales y externos en entrega.
+
+
+## Consolidación pastoral LOT43 P2 — 12-XII-2026
+
+126/138/141/160/190/221/275: 132 decisiones ES/EN/PT (120 notas nuevas y 12 avisos existentes antes de oración); 267 contextos previos acumulados desde lote 71 y nueve precisiones documentales. Cuerpos, intenciones, orden, derechos y reservas intactos; 21 filas de matriz. 8/8 métodos, cinco XML, assembleDebug y verificador sucesor aprobados. 609/611 pares, 6621 jornadas acreditadas, 550 reservadas; sin incremento. Seis fases abiertas, pendientes materiales y externos individualizados. [Expediente reproducible](novena-source-evidence/r2-p2-pastoral-closure-2026-12-12/README.md).

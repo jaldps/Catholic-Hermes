@@ -1,0 +1,5 @@
+start_utc=2026-12-12T16:22:57.6703193Z
+end_utc=2026-12-12T16:24:18.0645927Z
+exit_code=0
+command=gradlew.bat :app:assembleDebug :app:testDebugUnitTest --tests com.example.NovenaR2P2PastoralClosureTest --tests com.example.NovenaAssetIntegrityTest --tests com.example.NovenaProvenanceTest --tests com.example.NovenaRemainingReviewedBodiesTest --tests com.example.NovenaReviewedWrittenBodiesTest --no-configuration-cache --max-workers=1 --console=plain
+xml_count=5

@@ -289,60 +289,66 @@
     ]
   },
   {
-    "id": "novena-a-santa-rosa-de-lima",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción surgida en Lima tras la muerte de santa Rosa (1617); texto de autor desconocido.",
-      "en": "Devotion that arose in Lima after the death of St. Rose (1617); text by an unknown author.",
-      "pt": "Devoção surgida em Lima após a morte de santa Rosa (1617); texto de autor desconhecido."
-    },
-    "history": {
-      "es": "Isabel Flores de Oliva nació en Lima en 1586 y fue llamada Rosa. Terciaria dominica, vivió en oración y penitencia en una pequeña ermita en el huerto de su casa, mientras sostenía a su familia con labores de costura y bordado y atendía a enfermos y necesitados. Murió el 24 de agosto de 1617. Fue canonizada por Clemente X en 1671 y es la primera santa nacida en América; es patrona de Lima, del Perú y de América Latina. Su ejemplo ayuda a rezar por la pureza de corazón; la novena es un texto devocional sin autoría conocida.",
-      "en": "Isabel Flores de Oliva was born in Lima in 1586 and was called Rose. A Dominican tertiary, she lived in prayer and penance in a small hermitage in her family\u0027s garden while supporting her family with sewing and embroidery and caring for the sick and the needy. She died on August 24, 1617. She was canonized by Clement X in 1671 and is the first saint born in the Americas; she is patroness of Lima, Peru and Latin America. Her example helps one pray for purity of heart; the novena is a devotional text of unknown authorship.",
-      "pt": "Isabel Flores de Oliva nasceu em Lima em 1586 e foi chamada Rosa. Terciária dominicana, viveu em oração e penitência numa pequena ermida no jardim de sua casa, enquanto sustentava a família com costura e bordado e cuidava de doentes e necessitados. Morreu em 24 de agosto de 1617. Foi canonizada por Clemente X em 1671 e é a primeira santa nascida nas Américas; é padroeira de Lima, do Peru e da América Latina. Seu exemplo ajuda a rezar pela pureza de coração; a novena é um texto devocional de autoria desconhecida."
-    },
-    "approval": {
-      "es": "Memoria libre de santa Rosa de Lima el 23 de agosto en el Calendario Romano General; canonizada en 1671.",
-      "en": "Optional memorial of St. Rose of Lima on August 23 in the General Roman Calendar; canonized in 1671.",
-      "pt": "Memória facultativa de santa Rosa de Lima em 23 de agosto no Calendário Romano Geral; canonizada em 1671."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Martirologio Romano (2004), 23 de agosto",
-      "Calendario Romano General"
-    ]
+      "id":  "novena-a-santa-rosa-de-lima",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción surgida en Lima tras la muerte de santa Rosa (1617); texto de autor desconocido.",
+                     "en":  "Devotion that arose in Lima after the death of St. Rose (1617); text by an unknown author.",
+                     "pt":  "Devoção surgida em Lima após a morte de santa Rosa (1617); texto de autor desconhecido."
+                 },
+      "history":  {
+                      "es":  "Isabel Flores de Oliva nació en Lima en 1586 y fue llamada Rosa. Terciaria dominica, vivió en oración y penitencia en una pequeña ermita en el huerto de su casa, mientras sostenía a su familia con labores de costura y bordado y atendía a enfermos y necesitados. Murió el 24 de agosto de 1617. Fue canonizada por Clemente X en 1671 y es la primera santa nacida en América; es patrona de Lima, del Perú y de América Latina. Su ejemplo ayuda a rezar por la pureza de corazón; la novena es un texto devocional sin autoría conocida.",
+                      "en":  "Isabel Flores de Oliva was born in Lima in 1586 and was called Rose. A Dominican tertiary, she lived in prayer and penance in a small hermitage in her family\u0027s garden while supporting her family with sewing and embroidery and caring for the sick and the needy. She died on August 24, 1617. She was canonized by Clement X in 1671 and is the first saint born in the Americas; she is patroness of Lima, Peru and Latin America. Her example helps one pray for purity of heart; the novena is a devotional text of unknown authorship.",
+                      "pt":  "Isabel Flores de Oliva nasceu em Lima em 1586 e foi chamada Rosa. Terciária dominicana, viveu em oração e penitência numa pequena ermida no jardim de sua casa, enquanto sustentava a família com costura e bordado e cuidava de doentes e necessitados. Morreu em 24 de agosto de 1617. Foi canonizada por Clemente X em 1671 e é a primeira santa nascida nas Américas; é padroeira de Lima, do Peru e da América Latina. Seu exemplo ajuda a rezar pela pureza de coração; a novena é um texto devocional de autoria desconhecida."
+                  },
+      "approval":  {
+                       "es":  "Memoria libre de santa Rosa de Lima el 23 de agosto en el Calendario Romano General; canonizada en 1671.",
+                       "en":  "Optional memorial of St. Rose of Lima on August 23 in the General Roman Calendar; canonized in 1671.",
+                       "pt":  "Memória facultativa de santa Rosa de Lima em 23 de agosto no Calendário Romano Geral; canonizada em 1671."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Martirologio Romano (2004), 23 de agosto",
+                      "Calendario Romano General",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p2s2c2a4_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_4/v_the_many_forms_of_penance_in_christian_life.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html"
+                  ]
   },
   {
     "id": "novena-a-santa-rosa-filipina-duchesne",
@@ -2128,61 +2134,76 @@
     ]
   },
   {
-    "id": "novena-de-abandono",
-    "status": "modern",
-    "origin": {
-      "es": "Basada en escritos de don Dolindo Ruotolo (Nápoles, 1882-1970); novena difundida desde finales del siglo XX, forma actual de autor desconocido.",
-      "en": "Based on writings of Don Dolindo Ruotolo (Naples, 1882-1970); novena circulated since the late 20th century, current form by an unknown author.",
-      "pt": "Baseada em escritos de dom Dolindo Ruotolo (Nápoles, 1882-1970); novena difundida desde o fim do século XX, forma atual de autor desconhecido."
-    },
-    "history": {
-      "es": "Dolindo Ruotolo nació en Nápoles en 1882 y fue sacerdote y autor de comentarios bíblicos y escritos espirituales. Vivió largas enfermedades y pruebas con grande confianza. Sus escritos recogen locuciones interiores que atribuía a Jesús, entre ellas la invitación a abandonarse: «¡Oh Jesús, me abandono en Ti, ocúpate Tú de todo!». La Surrender Novena toma esas frases y las reparte en nueve días. Murió en 1970; es Siervo de Dios y su causa de beatificación está abierta en la archidiócesis de Nápoles. Es una revelación privada, que no obliga a creer (CEC 67).",
-      "en": "Dolindo Ruotolo was born in Naples in 1882 and was a priest and author of biblical commentaries and spiritual writings. He lived long illnesses and trials with great trust. His writings record interior locutions he attributed to Jesus, among them the invitation to surrender: \"O Jesus, I surrender myself to You, take care of everything!\" The Surrender Novena takes those phrases and spreads them over nine days. He died in 1970; he is a Servant of God and his cause for beatification is open in the Archdiocese of Naples. It is a private revelation, belief in which is not required (CCC 67).",
-      "pt": "Dolindo Ruotolo nasceu em Nápoles em 1882 e foi sacerdote e autor de comentários bíblicos e escritos espirituais. Viveu longas enfermidades e provações com grande confiança. Seus escritos registram locuções interiores que atribuía a Jesus, entre elas o convite ao abandono: \"Ó Jesus, eu me abandono em Vós, cuidai Vós de tudo!\". A Novena do Abandono toma essas frases e as distribui em nove dias. Morreu em 1970; é Servo de Deus e sua causa de beatificação está aberta na arquidiocese de Nápoles. É uma revelação privada, que não obriga a crer (CIC 67)."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "TRADITIONAL",
-      "text": {
-        "es": "En el texto, Jesús «promete» ocuparse de todo y obrar «milagros silenciosos» a quien se abandona con confianza.",
-        "en": "In the text, Jesus \"promises\" to take care of everything and to work \"silent miracles\" for those who surrender with trust.",
-        "pt": "No texto, Jesus \"promete\" cuidar de tudo e operar \"milagres silenciosos\" por quem se abandona com confiança."
-      },
-      "attribution": {
-        "es": "Locuciones interiores atribuidas por don Dolindo Ruotolo a Jesús.",
-        "en": "Interior locutions attributed by Don Dolindo Ruotolo to Jesus.",
-        "pt": "Locuções interiores atribuídas por dom Dolindo Ruotolo a Jesus."
-      },
-      "source": {
-        "es": "Escritos de don Dolindo Ruotolo; sin edición crítica verificable a la que remitir.",
-        "en": "Writings of Don Dolindo Ruotolo; no verifiable critical edition to cite.",
-        "pt": "Escritos de dom Dolindo Ruotolo; sem edição crítica verificável a que remeter."
-      },
-      "conditions": {
-        "es": "Revelación privada: no obliga (CEC 67). Abandonarse no es pasividad: implica pedir, aceptar la voluntad de Dios (Mt 6,10) y hacer lo que corresponde. Dios no está obligado por fórmulas (CEC 2111).",
-        "en": "Private revelation: not binding (CCC 67). Surrender is not passivity: it means asking, accepting God\u0027s will (Matthew 6:10) and doing what is due. God is not bound by formulas (CCC 2111).",
-        "pt": "Revelação privada: não obriga (CIC 67). Abandonar-se não é passividade: implica pedir, aceitar a vontade de Deus (Mt 6,10) e fazer o que cabe. Deus não está obrigado por fórmulas (CIC 2111)."
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "El abandono confiado es una actitud cristiana (Mt 6,25-34; CEC 305), pero no sustituye al cuidado médico, a la prudencia ni a los deberes de cada día. Si la angustia o la depresión son intensas, conviene acudir también a un profesional de salud y a un sacerdote.",
-      "en": "Trusting surrender is a Christian attitude (Matthew 6:25-34; CCC 305), but it does not replace medical care, prudence or daily duties. If anxiety or depression are intense, also see a health professional and a priest.",
-      "pt": "O abandono confiante é uma atitude cristã (Mt 6,25-34; CIC 305), mas não substitui o cuidado médico, a prudência nem os deveres de cada dia. Se a angústia ou a depressão forem intensas, convém procurar também um profissional de saúde e um sacerdote."
-    },
-    "sources": [
-      "Escritos de don Dolindo Ruotolo (Nápoles)",
-      "Catecismo de la Iglesia Católica, 67, 305, 2734-2737",
-      "Mt 6,25-34"
-    ]
+      "id":  "novena-de-abandono",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Basada en escritos de don Dolindo Ruotolo (Nápoles, 1882-1970); novena difundida desde finales del siglo XX, forma actual de autor desconocido.",
+                     "en":  "Based on writings of Don Dolindo Ruotolo (Naples, 1882-1970); novena circulated since the late 20th century, current form by an unknown author.",
+                     "pt":  "Baseada em escritos de dom Dolindo Ruotolo (Nápoles, 1882-1970); novena difundida desde o fim do século XX, forma atual de autor desconhecido."
+                 },
+      "history":  {
+                      "es":  "Dolindo Ruotolo nació en Nápoles en 1882 y fue sacerdote y autor de comentarios bíblicos y escritos espirituales. Vivió largas enfermedades y pruebas con grande confianza. Sus escritos recogen locuciones interiores que atribuía a Jesús, entre ellas la invitación a abandonarse: «¡Oh Jesús, me abandono en Ti, ocúpate Tú de todo!». La Surrender Novena toma esas frases y las reparte en nueve días. Murió en 1970; es Siervo de Dios y su causa de beatificación está abierta en la archidiócesis de Nápoles. Es una revelación privada, que no obliga a creer (CEC 67).",
+                      "en":  "Dolindo Ruotolo was born in Naples in 1882 and was a priest and author of biblical commentaries and spiritual writings. He lived long illnesses and trials with great trust. His writings record interior locutions he attributed to Jesus, among them the invitation to surrender: \"O Jesus, I surrender myself to You, take care of everything!\" The Surrender Novena takes those phrases and spreads them over nine days. He died in 1970; he is a Servant of God and his cause for beatification is open in the Archdiocese of Naples. It is a private revelation, belief in which is not required (CCC 67).",
+                      "pt":  "Dolindo Ruotolo nasceu em Nápoles em 1882 e foi sacerdote e autor de comentários bíblicos e escritos espirituais. Viveu longas enfermidades e provações com grande confiança. Seus escritos registram locuções interiores que atribuía a Jesus, entre elas o convite ao abandono: \"Ó Jesus, eu me abandono em Vós, cuidai Vós de tudo!\". A Novena do Abandono toma essas frases e as distribui em nove dias. Morreu em 1970; é Servo de Deus e sua causa de beatificação está aberta na arquidiocese de Nápoles. É uma revelação privada, que não obriga a crer (CIC 67)."
+                  },
+      "approval":  {
+                       "es":  "",
+                       "en":  "",
+                       "pt":  ""
+                   },
+      "promise":  {
+                      "kind":  "TRADITIONAL",
+                      "text":  {
+                                   "es":  "En el texto, Jesús «promete» ocuparse de todo y obrar «milagros silenciosos» a quien se abandona con confianza.",
+                                   "en":  "In the text, Jesus \"promises\" to take care of everything and to work \"silent miracles\" for those who surrender with trust.",
+                                   "pt":  "No texto, Jesus \"promete\" cuidar de tudo e operar \"milagres silenciosos\" por quem se abandona com confiança."
+                               },
+                      "attribution":  {
+                                          "es":  "Locuciones interiores atribuidas por don Dolindo Ruotolo a Jesús.",
+                                          "en":  "Interior locutions attributed by Don Dolindo Ruotolo to Jesus.",
+                                          "pt":  "Locuções interiores atribuídas por dom Dolindo Ruotolo a Jesus."
+                                      },
+                      "source":  {
+                                     "es":  "Escritos de don Dolindo Ruotolo; sin edición crítica verificable a la que remitir.",
+                                     "en":  "Writings of Don Dolindo Ruotolo; no verifiable critical edition to cite.",
+                                     "pt":  "Escritos de dom Dolindo Ruotolo; sem edição crítica verificável a que remeter."
+                                 },
+                      "conditions":  {
+                                         "es":  "Revelación privada: no obliga (CEC 67). Abandonarse no es pasividad: implica pedir, aceptar la voluntad de Dios (Mt 6,10) y hacer lo que corresponde. Dios no está obligado por fórmulas (CEC 2111).",
+                                         "en":  "Private revelation: not binding (CCC 67). Surrender is not passivity: it means asking, accepting God\u0027s will (Matthew 6:10) and doing what is due. God is not bound by formulas (CCC 2111).",
+                                         "pt":  "Revelação privada: não obriga (CIC 67). Abandonar-se não é passividade: implica pedir, aceitar a vontade de Deus (Mt 6,10) e fazer o que cabe. Deus não está obrigado por fórmulas (CIC 2111)."
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "El abandono confiado es una actitud cristiana (Mt 6,25-34; CEC 305), pero no sustituye al cuidado médico, a la prudencia ni a los deberes de cada día. Si la angustia o la depresión son intensas, conviene acudir también a un profesional de salud y a un sacerdote.",
+                           "en":  "Trusting surrender is a Christian attitude (Matthew 6:25-34; CCC 305), but it does not replace medical care, prudence or daily duties. If anxiety or depression are intense, also see a health professional and a priest.",
+                           "pt":  "O abandono confiante é uma atitude cristã (Mt 6,25-34; CIC 305), mas não substitui o cuidado médico, a prudência nem os deveres de cada dia. Se a angústia ou a depressão forem intensas, convém procurar também um profissional de saúde e um sacerdote."
+                       },
+      "sources":  [
+                      "Escritos de don Dolindo Ruotolo (Nápoles)",
+                      "Catecismo de la Iglesia Católica, 67, 305, 2734-2737",
+                      "Mt 6,25-34",
+                      "https://www.vatican.va/archive/catechism_sp/p1s2c1p4_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_one/article_1/paragraph_4_the_creator.index.html",
+                      "https://www.vatican.va/content/dam/wss/archive/cathechism_po/index_new/p1s2c1_198-421_po.html",
+                      "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html",
+                      "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p1s1c2_50-141_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c1a1_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_one/article_1/iii_you_shall_have_no_other_gods_before_me.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap1_2083-2195_po.html"
+                  ]
   },
   {
     "id": "novena-de-alguinaldos",

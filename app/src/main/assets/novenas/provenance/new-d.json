@@ -360,61 +360,70 @@
     ]
   },
   {
-    "id": "novena-a-sao-benedito",
-    "status": "pastoral_review",
-    "origin": {
-      "es": "Fuente: iPray, «Novena San Benito de Palermo (26 de marzo - 3 de abril)» (https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm), consultada el 15-XI-2026. ES: transcripción fiel; EN/PT: traducción fiel. Sin aviso de derechos hallado en la página. Se reproducen el acto de contrición, la oración preparatoria, la lectura de cada día (relato hagiográfico del texto antiguo, no verificado como hecho histórico) y las oraciones finales con la antífona.",
-      "en": "Source: iPray, “Novena San Benito de Palermo (26 de marzo - 3 de abril)” (https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm), consulted 15 November 2026. ES: faithful transcription; EN/PT: faithful translation. No rights notice found on the page. Reproduced: the act of contrition, the preparatory prayer, each day’s reading (a hagiographical account from the ancient text, not verified as historical fact) and the concluding prayers with the antiphon.",
-      "pt": "Fonte: iPray, «Novena San Benito de Palermo (26 de março - 3 de abril)» (https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm), consultada em 15-XI-2026. ES: transcrição fiel; EN/PT: tradução fiel. Sem aviso de direitos encontrado na página. Reproduzem-se o ato de contrição, a oração preparatória, a leitura de cada dia (relato hagiográfico do texto antigo, não verificado como fato histórico) e as orações finais com a antífona."
-    },
-    "history": {
-      "es": "San Benito de Palermo (Benedetto Manasseri, «el Moro») nació en 1526 en San Fratello, Sicilia, hijo de padres africanos esclavizados; según su biografía, fue liberado siendo joven. Tras vivir entre ermitaños se unió a los franciscanos observantes en Palermo, donde fue cocinero y, por obediencia, superior del convento. Murió el 4 de abril de 1589. Fue beatificado en 1743 y canonizado en 1807. Es muy venerado en Brasil y en América por las comunidades afrodescendientes. Los relatos de milagros son tradición piadosa. Revisión 2026-12-10: se conserva la formulación del testigo en D1; nota separada sobre igual dignidad y rechazo de prejuicios raciales. Lectura diaria en su orden devocional y tres Padrenuestros desarrollados.",
-      "en": "Saint Benedict of Palermo (Benedetto Manasseri, “the Moor”) was born in 1526 in San Fratello, Sicily, the son of enslaved African parents; according to his biography, he was freed as a young man. After living among hermits he joined the Franciscan Observants in Palermo, where he was cook and, in obedience, superior of the convent. He died on 4 April 1589. He was beatified in 1743 and canonized in 1807. He is widely venerated in Brazil and the Americas by communities of African descent. Accounts of miracles are pious tradition. Review 2026-12-10: Day 1 source wording retained; a separate note affirms equal dignity and rejects racial prejudice. Daily reading in devotional order and three Our Fathers written out.",
-      "pt": "São Benedito de Palermo (Benedetto Manasseri, “o Mouro”) nasceu em 1526 em San Fratello, na Sicília, filho de pais africanos escravizados; segundo sua biografia, foi libertado ainda jovem. Depois de viver entre eremitas, uniu-se aos franciscanos observantes em Palermo, onde foi cozinheiro e, por obediência, superior do convento. Morreu em 4 de abril de 1589. Foi beatificado em 1743 e canonizado em 1807. É muito venerado no Brasil e na América pelas comunidades afrodescendentes. Os relatos de milagres são tradição piedosa. Revisão 2026-12-10: conserva-se a formulação do testemunho no dia 1; nota separada afirma a igual dignidade e rejeita o preconceito racial. Leitura diária na ordem devocional e três Pais-Nossos desenvolvidos."
-    },
-    "approval": {
-      "es": "Canonizado por Pío VII el 24 de mayo de 1807; su memoria figura en el Martirologio Romano el 4 de abril.",
-      "en": "Canonized by Pius VII on 24 May 1807; his memorial appears in the Roman Martyrology on 4 April.",
-      "pt": "Canonizado por Pio VII em 24 de maio de 1807; sua memória consta do Martirológio Romano em 4 de abril."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Las lecturas son relatos hagiográficos del texto antiguo: se conservan como afirmación de esa fuente, no como hechos verificados. Las prácticas ascéticas que describe (ayunos, mortificaciones) son propias de la vida del santo y no se proponen como práctica para quien reza; la penitencia cristiana nunca debe dañar la salud y se acompaña con el confesor.",
-      "en": "The readings are hagiographical accounts from the ancient text: they are kept as that source’s assertion, not as verified facts. The ascetical practices it describes (fasting, mortifications) belong to the saint’s life and are not proposed as a practice for the one who prays; Christian penance must never harm health and is accompanied with a confessor.",
-      "pt": "As leituras são relatos hagiográficos do texto antigo: conservam-se como afirmação dessa fonte, não como fatos verificados. As práticas ascéticas que descreve (jejuns, mortificações) são próprias da vida do santo e não se propõem como prática para quem reza; a penitência cristã nunca deve ferir a saúde e acompanha-se com o confessor."
-    },
-    "sources": [
-      "iPray, Novena San Benito de Palermo (26 de marzo - 3 de abril), consultada 15-XI-2026. https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm",
-      "Martirologio Romano (2004), 4 de abril",
-      "Orden de Frailes Menores: biografía de san Benito de Palermo"
-    ]
+      "id":  "novena-a-sao-benedito",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Fuente: iPray, «Novena San Benito de Palermo (26 de marzo - 3 de abril)» (https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm), consultada el 15-XI-2026. ES: transcripción fiel; EN/PT: traducción fiel. Sin aviso de derechos hallado en la página. Se reproducen el acto de contrición, la oración preparatoria, la lectura de cada día (relato hagiográfico del texto antiguo, no verificado como hecho histórico) y las oraciones finales con la antífona.",
+                     "en":  "Source: iPray, “Novena San Benito de Palermo (26 de marzo - 3 de abril)” (https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm), consulted 15 November 2026. ES: faithful transcription; EN/PT: faithful translation. No rights notice found on the page. Reproduced: the act of contrition, the preparatory prayer, each day’s reading (a hagiographical account from the ancient text, not verified as historical fact) and the concluding prayers with the antiphon.",
+                     "pt":  "Fonte: iPray, «Novena San Benito de Palermo (26 de março - 3 de abril)» (https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm), consultada em 15-XI-2026. ES: transcrição fiel; EN/PT: tradução fiel. Sem aviso de direitos encontrado na página. Reproduzem-se o ato de contrição, a oração preparatória, a leitura de cada dia (relato hagiográfico do texto antigo, não verificado como fato histórico) e as orações finais com a antífona."
+                 },
+      "history":  {
+                      "es":  "San Benito de Palermo (Benedetto Manasseri, «el Moro») nació en 1526 en San Fratello, Sicilia, hijo de padres africanos esclavizados; según su biografía, fue liberado siendo joven. Tras vivir entre ermitaños se unió a los franciscanos observantes en Palermo, donde fue cocinero y, por obediencia, superior del convento. Murió el 4 de abril de 1589. Fue beatificado en 1743 y canonizado en 1807. Es muy venerado en Brasil y en América por las comunidades afrodescendientes. Los relatos de milagros son tradición piadosa. Revisión 2026-12-10: se conserva la formulación del testigo en D1; nota separada sobre igual dignidad y rechazo de prejuicios raciales. Lectura diaria en su orden devocional y tres Padrenuestros desarrollados.",
+                      "en":  "Saint Benedict of Palermo (Benedetto Manasseri, “the Moor”) was born in 1526 in San Fratello, Sicily, the son of enslaved African parents; according to his biography, he was freed as a young man. After living among hermits he joined the Franciscan Observants in Palermo, where he was cook and, in obedience, superior of the convent. He died on 4 April 1589. He was beatified in 1743 and canonized in 1807. He is widely venerated in Brazil and the Americas by communities of African descent. Accounts of miracles are pious tradition. Review 2026-12-10: Day 1 source wording retained; a separate note affirms equal dignity and rejects racial prejudice. Daily reading in devotional order and three Our Fathers written out.",
+                      "pt":  "São Benedito de Palermo (Benedetto Manasseri, “o Mouro”) nasceu em 1526 em San Fratello, na Sicília, filho de pais africanos escravizados; segundo sua biografia, foi libertado ainda jovem. Depois de viver entre eremitas, uniu-se aos franciscanos observantes em Palermo, onde foi cozinheiro e, por obediência, superior do convento. Morreu em 4 de abril de 1589. Foi beatificado em 1743 e canonizado em 1807. É muito venerado no Brasil e na América pelas comunidades afrodescendentes. Os relatos de milagres são tradição piedosa. Revisão 2026-12-10: conserva-se a formulação do testemunho no dia 1; nota separada afirma a igual dignidade e rejeita o preconceito racial. Leitura diária na ordem devocional e três Pais-Nossos desenvolvidos."
+                  },
+      "approval":  {
+                       "es":  "Canonizado por Pío VII el 24 de mayo de 1807; su memoria figura en el Martirologio Romano el 4 de abril.",
+                       "en":  "Canonized by Pius VII on 24 May 1807; his memorial appears in the Roman Martyrology on 4 April.",
+                       "pt":  "Canonizado por Pio VII em 24 de maio de 1807; sua memória consta do Martirológio Romano em 4 de abril."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Las lecturas son relatos hagiográficos del texto antiguo: se conservan como afirmación de esa fuente, no como hechos verificados. Las prácticas ascéticas que describe (ayunos, mortificaciones) son propias de la vida del santo y no se proponen como práctica para quien reza; la penitencia cristiana nunca debe dañar la salud y se acompaña con el confesor.",
+                           "en":  "The readings are hagiographical accounts from the ancient text: they are kept as that source’s assertion, not as verified facts. The ascetical practices it describes (fasting, mortifications) belong to the saint’s life and are not proposed as a practice for the one who prays; Christian penance must never harm health and is accompanied with a confessor.",
+                           "pt":  "As leituras são relatos hagiográficos do texto antigo: conservam-se como afirmação dessa fonte, não como fatos verificados. As práticas ascéticas que descreve (jejuns, mortificações) são próprias da vida do santo e não se propõem como prática para quem reza; a penitência cristã nunca deve ferir a saúde e acompanha-se com o confessor."
+                       },
+      "sources":  [
+                      "iPray, Novena San Benito de Palermo (26 de marzo - 3 de abril), consultada 15-XI-2026. https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm",
+                      "Martirologio Romano (2004), 4 de abril",
+                      "Orden de Frailes Menores: biografía de san Benito de Palermo",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c2a3_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_two/article_3/ii_equality_and_differences_among_men.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap2_1877-1948_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c1a1_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_one/article_1/iii_you_shall_have_no_other_gods_before_me.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap1_2083-2195_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"
+                  ]
   },
   {
     "id": "novena-a-san-jose-gregorio-hernandez",

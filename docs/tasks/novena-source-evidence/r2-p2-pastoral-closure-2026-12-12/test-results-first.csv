@@ -1,0 +1,6 @@
+"class","tests","failures","errors","skipped","timestamp","xml_sha256"
+"com.example.NovenaR2P2PastoralClosureTest","1","0","0","0","2026-12-12T16:24:12.700Z","90cf3aecf9a692dce08c99641d19e45abd28b0c434ec84bbca3258187e03f0f6"
+"com.example.NovenaAssetIntegrityTest","1","0","0","0","2026-12-12T16:24:09.946Z","b09daf8fa4729609ceb9a6314242faa0a1409cf7c7f32c31f2ddf4ed69ec88f9"
+"com.example.NovenaProvenanceTest","3","0","0","0","2026-12-12T16:24:11.214Z","04e2419b0d7392e570fa3f8f1badeca8797375514fde41a496528e1ac8e95d1f"
+"com.example.NovenaRemainingReviewedBodiesTest","1","0","0","0","2026-12-12T16:24:14.178Z","9bae1bd572d697c65760bcbb32229eefa331136fc190b2b13ce9438ebad04d98"
+"com.example.NovenaReviewedWrittenBodiesTest","2","0","0","0","2026-12-12T16:24:16.177Z","4e36c83eccf4a178abafd1e1ade20a32d31f68eba4adffac6604feb91aeaa5ba"
