@@ -13,6 +13,7 @@ import com.example.ui.AppDestination
 import com.example.ui.screens.*
 import com.example.ui.theme.DesignLanguage
 import org.junit.*
+import org.junit.Assert.assertEquals
 import org.junit.runner.RunWith
 import org.robolectric.ParameterizedRobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -47,9 +48,15 @@ class RosaryLandscapeScreenshotTest(private val identity: DesignLanguage, privat
             landscapeViewport(compose, compose.activity, w, h)
             RosarySessionStore.save(context, RosarySession.opening(0).copy(rosaryStep = rIndex, mercyStep = mIndex,
                 instructionsOn = System.getProperty("shots.ime") == "guide", mysterySelection = MysterySelection.Picked(RosaryMysteryType.JOYFUL)), RosaryMysteryType.JOYFUL)
-            compose.runOnUiThread { compose.activity.setContent { resource.Content(AppDestination.ROSARY, identity, scale, dark, System.getProperty("shots.opaque") == "true") } }; compose.waitForIdle()
+            val destination = if (devotion == 1) AppDestination.PRAYERS else AppDestination.ROSARY
+            compose.runOnUiThread { compose.activity.setContent { resource.Content(destination, identity, scale, dark, System.getProperty("shots.opaque") == "true") } }; compose.waitForIdle()
             compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, h, cutout = cut, navbar = nav) }; compose.waitForIdle()
-            if (devotion == 1) compose.onNodeWithText(when(lang) { AppLanguage.ES -> "Coronilla"; AppLanguage.EN -> "Chaplet"; AppLanguage.PT -> "Coroinha" }).performClick()
+            // Catholic1 exposes the chaplet as a separate guided-prayer entry.
+            if (devotion == 1) {
+                compose.onNodeWithTag("open_chaplet_row").performScrollTo().assertIsDisplayed().performClick()
+                compose.onNodeWithTag("rosary_screen").assertExists()
+                assertEquals(Devotion.MERCY, compose.runOnIdle { RosarySessionStore.load(context)?.devotion })
+            }
             val state = System.getProperty("shots.ime")
             when (state) {
                 "options" -> compose.onNodeWithTag("rosary_options_button").performClick()

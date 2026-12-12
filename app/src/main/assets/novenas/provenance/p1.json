@@ -586,61 +586,70 @@
     ]
   },
   {
-    "id": "novena-a-la-virgen-de-guadalupe",
-    "status": "traditional",
-    "origin": {
-      "es": "Novena devocional tradicional; autor y fecha de este texto desconocidos. Apariciones de 1531 en el Tepeyac (México).",
-      "en": "Traditional devotional novena; author and date of this text unknown. Apparitions of 1531 at Tepeyac (Mexico).",
-      "pt": "Novena devocional tradicional; autor e data deste texto desconhecidos. Aparições de 1531 no Tepeyac (México)."
-    },
-    "history": {
-      "es": "Según el relato del Nican Mopohua, entre el 9 y el 12 de diciembre de 1531 la Virgen se apareció en el cerro del Tepeyac, junto a la actual Ciudad de México, al indígena Juan Diego Cuauhtlatoatzin, y le pidió que se construyera allí un templo. La imagen quedó impresa en su tilma, que se venera en la Basílica de Guadalupe. Benedicto XIV aprobó en 1754 el patronazgo sobre la Nueva España y el oficio litúrgico propio; Juan Pablo II canonizó a Juan Diego el 31 de julio de 2002. La fiesta del 12 de diciembre se celebra en toda América. La novena se reza para prepararla.",
-      "en": "According to the account known as the Nican Mopohua, between 9 and 12 December 1531 Our Lady appeared on the hill of Tepeyac, near present-day Mexico City, to the indigenous man Juan Diego Cuauhtlatoatzin and asked that a church be built there. Her image remained imprinted on his tilma, which is venerated in the Basilica of Guadalupe. Benedict XIV approved in 1754 her patronage over New Spain and a proper liturgical office; John Paul II canonized Juan Diego on 31 July 2002. The 12 December feast is kept throughout the Americas. The novena is prayed to prepare for it.",
-      "pt": "Segundo o relato conhecido como Nican Mopohua, entre 9 e 12 de dezembro de 1531 Nossa Senhora apareceu no morro do Tepeyac, junto à atual Cidade do México, ao indígena Juan Diego Cuauhtlatoatzin e pediu que ali se construísse um templo. A imagem ficou impressa em sua tilma, venerada na Basílica de Guadalupe. Bento XIV aprovou em 1754 o patronato sobre a Nova Espanha e o ofício litúrgico próprio; João Paulo II canonizou Juan Diego em 31 de julho de 2002. A festa de 12 de dezembro é celebrada em toda a América. A novena é rezada para prepará-la."
-    },
-    "approval": {
-      "es": "Culto y oficio propio aprobados por Benedicto XIV (1754); Juan Diego canonizado el 31-07-2002; fiesta del 12 de diciembre en los calendarios de América. Es tradición y devoción mariana, no obligatoria para la fe.",
-      "en": "Cult and proper office approved by Benedict XIV (1754); Juan Diego canonized 31 July 2002; 12 December feast in the calendars of the Americas. It is a Marian tradition and devotion, not binding on faith.",
-      "pt": "Culto e ofício próprio aprovados por Bento XIV (1754); Juan Diego canonizado em 31-07-2002; festa de 12 de dezembro nos calendários da América. É tradição e devoção mariana, não obrigatória para a fé."
-    },
-    "promise": {
-      "kind": "SOURCED",
-      "text": {
-        "es": "En el relato de las apariciones, María se presenta como madre compasiva que quiere escuchar el llanto y las penas de quienes la invocan y remediar sus miserias y dolores.",
-        "en": "In the account of the apparitions, Mary presents herself as a compassionate mother who wishes to hear the weeping and sorrows of those who call on her and to remedy their miseries and pains.",
-        "pt": "No relato das aparições, Maria se apresenta como mãe compassiva que deseja ouvir o pranto e as dores de quem a invoca e remediar suas misérias e sofrimentos."
-      },
-      "attribution": {
-        "es": "La Virgen María a san Juan Diego, según el Nican Mopohua.",
-        "en": "The Virgin Mary to St. Juan Diego, according to the Nican Mopohua.",
-        "pt": "A Virgem Maria a são Juan Diego, segundo o Nican Mopohua."
-      },
-      "source": {
-        "es": "Nican Mopohua (relato náhuatl del siglo XVI, atribuido a Antonio Valeriano; impreso en 1649 en el Huei tlamahuiçoltica).",
-        "en": "Nican Mopohua (sixteenth-century Nahuatl account attributed to Antonio Valeriano; printed in 1649 in the Huei tlamahuiçoltica).",
-        "pt": "Nican Mopohua (relato náuatle do século XVI, atribuído a Antonio Valeriano; impresso em 1649 no Huei tlamahuiçoltica)."
-      },
-      "conditions": {
-        "es": "Fe y confianza en Dios, conversión de vida. María intercede; Dios no queda obligado por una fórmula y la oración no es magia (CEC 2111).",
-        "en": "Faith and trust in God, conversion of life. Mary intercedes; God is not bound by a formula and prayer is not magic (CCC 2111).",
-        "pt": "Fé e confiança em Deus, conversão de vida. Maria intercede; Deus não fica obrigado por uma fórmula e a oração não é magia (CIC 2111)."
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Nican Mopohua (siglo XVI; ed. 1649)",
-      "Benedicto XIV, aprobación del patronato (1754)",
-      "Juan Pablo II, canonización de Juan Diego (31-07-2002)"
-    ]
+      "id":  "novena-a-la-virgen-de-guadalupe",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Novena devocional tradicional; autor y fecha de este texto desconocidos. Apariciones de 1531 en el Tepeyac (México).",
+                     "en":  "Traditional devotional novena; author and date of this text unknown. Apparitions of 1531 at Tepeyac (Mexico).",
+                     "pt":  "Novena devocional tradicional; autor e data deste texto desconhecidos. Aparições de 1531 no Tepeyac (México)."
+                 },
+      "history":  {
+                      "es":  "Según el relato del Nican Mopohua, entre el 9 y el 12 de diciembre de 1531 la Virgen se apareció en el cerro del Tepeyac, junto a la actual Ciudad de México, al indígena Juan Diego Cuauhtlatoatzin, y le pidió que se construyera allí un templo. La imagen quedó impresa en su tilma, que se venera en la Basílica de Guadalupe. Benedicto XIV aprobó en 1754 el patronazgo sobre la Nueva España y el oficio litúrgico propio; Juan Pablo II canonizó a Juan Diego el 31 de julio de 2002. La fiesta del 12 de diciembre se celebra en toda América. La novena se reza para prepararla.",
+                      "en":  "According to the account known as the Nican Mopohua, between 9 and 12 December 1531 Our Lady appeared on the hill of Tepeyac, near present-day Mexico City, to the indigenous man Juan Diego Cuauhtlatoatzin and asked that a church be built there. Her image remained imprinted on his tilma, which is venerated in the Basilica of Guadalupe. Benedict XIV approved in 1754 her patronage over New Spain and a proper liturgical office; John Paul II canonized Juan Diego on 31 July 2002. The 12 December feast is kept throughout the Americas. The novena is prayed to prepare for it.",
+                      "pt":  "Segundo o relato conhecido como Nican Mopohua, entre 9 e 12 de dezembro de 1531 Nossa Senhora apareceu no morro do Tepeyac, junto à atual Cidade do México, ao indígena Juan Diego Cuauhtlatoatzin e pediu que ali se construísse um templo. A imagem ficou impressa em sua tilma, venerada na Basílica de Guadalupe. Bento XIV aprovou em 1754 o patronato sobre a Nova Espanha e o ofício litúrgico próprio; João Paulo II canonizou Juan Diego em 31 de julho de 2002. A festa de 12 de dezembro é celebrada em toda a América. A novena é rezada para prepará-la."
+                  },
+      "approval":  {
+                       "es":  "Culto y oficio propio aprobados por Benedicto XIV (1754); Juan Diego canonizado el 31-07-2002; fiesta del 12 de diciembre en los calendarios de América. Es tradición y devoción mariana, no obligatoria para la fe.",
+                       "en":  "Cult and proper office approved by Benedict XIV (1754); Juan Diego canonized 31 July 2002; 12 December feast in the calendars of the Americas. It is a Marian tradition and devotion, not binding on faith.",
+                       "pt":  "Culto e ofício próprio aprovados por Bento XIV (1754); Juan Diego canonizado em 31-07-2002; festa de 12 de dezembro nos calendários da América. É tradição e devoção mariana, não obrigatória para a fé."
+                   },
+      "promise":  {
+                      "kind":  "SOURCED",
+                      "text":  {
+                                   "es":  "En el relato de las apariciones, María se presenta como madre compasiva que quiere escuchar el llanto y las penas de quienes la invocan y remediar sus miserias y dolores.",
+                                   "en":  "In the account of the apparitions, Mary presents herself as a compassionate mother who wishes to hear the weeping and sorrows of those who call on her and to remedy their miseries and pains.",
+                                   "pt":  "No relato das aparições, Maria se apresenta como mãe compassiva que deseja ouvir o pranto e as dores de quem a invoca e remediar suas misérias e sofrimentos."
+                               },
+                      "attribution":  {
+                                          "es":  "La Virgen María a san Juan Diego, según el Nican Mopohua.",
+                                          "en":  "The Virgin Mary to St. Juan Diego, according to the Nican Mopohua.",
+                                          "pt":  "A Virgem Maria a são Juan Diego, segundo o Nican Mopohua."
+                                      },
+                      "source":  {
+                                     "es":  "Nican Mopohua (relato náhuatl del siglo XVI, atribuido a Antonio Valeriano; impreso en 1649 en el Huei tlamahuiçoltica).",
+                                     "en":  "Nican Mopohua (sixteenth-century Nahuatl account attributed to Antonio Valeriano; printed in 1649 in the Huei tlamahuiçoltica).",
+                                     "pt":  "Nican Mopohua (relato náuatle do século XVI, atribuído a Antonio Valeriano; impresso em 1649 no Huei tlamahuiçoltica)."
+                                 },
+                      "conditions":  {
+                                         "es":  "Fe y confianza en Dios, conversión de vida. María intercede; Dios no queda obligado por una fórmula y la oración no es magia (CEC 2111).",
+                                         "en":  "Faith and trust in God, conversion of life. Mary intercedes; God is not bound by a formula and prayer is not magic (CCC 2111).",
+                                         "pt":  "Fé e confiança em Deus, conversão de vida. Maria intercede; Deus não fica obrigado por uma fórmula e a oração não é magia (CIC 2111)."
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La entrega devocional a María expresa confianza en su intercesión, siempre dependiente de la única mediación de Cristo. No implica renunciar a la libertad, a la responsabilidad personal ni al cuidado de la salud. Dios acoge nuestras peticiones según su voluntad: la devoción no garantiza curación, ausencia de sufrimiento ni un favor concreto. Buscar atención médica, psicológica o protección ante el peligro es compatible con esta oración (CEC 970, 2288, 2735–2741).",
+                           "en":  "Mary\u0027s maternal protection is an expression of trust in her intercession, entirely dependent on Christ\u0027s unique mediation. It does not promise immunity from illness or misfortune or make human action unnecessary. God receives our petitions according to his will; this devotion does not guarantee healing or a particular favor. Seeking medical or psychological care and protection from danger remains compatible with prayer (CCC 970, 2288, 2735–2741).",
+                           "pt":  "A proteção maternal de Maria exprime confiança na sua intercessão, inteiramente dependente da mediação única de Cristo. Não promete imunidade contra doença ou desgraça nem torna desnecessária a ação humana. Deus acolhe as nossas súplicas segundo a sua vontade; esta devoção não garante cura nem um favor concreto. Procurar cuidados médicos ou psicológicos e proteção diante do perigo é compatível com a oração (CIC 970, 2288, 2735–2741)."
+                       },
+      "sources":  [
+                      "Nican Mopohua (siglo XVI; ed. 1649)",
+                      "Benedicto XIV, aprobación del patronato (1754)",
+                      "Juan Pablo II, canonización de Juan Diego (31-07-2002)",
+                      "https://www.vatican.va/archive/catechism_sp/p123a9p6_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_three/article_9/paragraph_6_mary_-_mother_of_christ%2C_mother_of_the_church.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p1s2cap3_683-1065_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p4s1c3a2_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_four/section_one/chapter_three/article_2/iii_filial_trust.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p4s1cap3_2697-2758_po.html",
+                      "https://press.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"
+                  ]
   },
   {
     "id": "novena-a-la-virgen-de-la-caridad-de-cobre",

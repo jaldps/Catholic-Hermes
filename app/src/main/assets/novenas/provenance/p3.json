@@ -228,63 +228,63 @@
     ]
   },
   {
-    "id": "novena-a-san-pier-giorgio-frassati",
-    "status": "modern",
-    "origin": {
-      "es": "Formulario de las bienaventuranzas, testigo portugués de Pier Giorgio Frassati – Brasil (12-10-2010, actualizado 08-01-2011). El sitio permite utilizar su material con indicación de fuente. Traducción propia ES/EN del testigo PT, no edición de FrassatiUSA. Familia de la novena del P. Timothy Deeter; FrassatiUSA acredita derechos a Associazione Pier Giorgio Frassati. No se acredita el autor/traductor de la edición brasileña ni autorización independiente de todas las traducciones o ediciones de terceros. No se afirma un nuevo imprimatur.",
-      "en": "Beatitudes form, Portuguese witness from Pier Giorgio Frassati – Brasil (12 October 2010, updated 8 January 2011). The site permits use of its material with attribution. New ES/EN translations from that PT witness, not the FrassatiUSA editions. Family of Fr. Timothy Deeter\u0027s novena; FrassatiUSA credits rights to Associazione Pier Giorgio Frassati. The Brazilian edition\u0027s author/translator and separate authorization of all translations or third-party editions are not established. No new imprimatur is claimed.",
-      "pt": "Formulário das bem-aventuranças, testemunho português de Pier Giorgio Frassati – Brasil (12/10/2010, atualizado em 08/01/2011). O site permite utilizar seu material com indicação da fonte. Traduções próprias ES/EN do testemunho PT, não as edições da FrassatiUSA. Família da novena do Pe. Timothy Deeter; a FrassatiUSA credita direitos à Associazione Pier Giorgio Frassati. Não se identifica o autor/tradutor da edição brasileira nem se comprova autorização separada de todas as traduções ou edições de terceiros. Não se atribui novo imprimatur."
-    },
-    "history": {
-      "es": "Pier Giorgio Frassati nació en Turín en 1901, en una familia acomodada. Joven alegre, alpinista y estudiante de ingeniería minera, participó en la Acción Católica, en la Federación Universitaria Católica y en las Conferencias de San Vicente de Paúl, y atendió a pobres y enfermos en secreto. Murió el 4 de julio de 1925, con 24 años, de poliomielitis fulminante, contraída probablemente en sus visitas a los necesitados. Fue beatificado por san Juan Pablo II en 1990 y canonizado por el papa León XIV el 7 de septiembre de 2025. Su memoria es el 4 de julio. La novena lo propone como modelo para los jóvenes y estudiantes: «Verso l\u0027alto», hacia lo alto.",
-      "en": "Pier Giorgio Frassati was born in Turin in 1901 into a well-off family. A cheerful young man, mountaineer and mining engineering student, he took part in Catholic Action, the Catholic University Federation and the Saint Vincent de Paul Conferences, and served the poor and sick in secret. He died on 4 July 1925, aged 24, of fulminant polio, probably contracted while visiting those in need. He was beatified by Saint John Paul II in 1990 and canonized by Pope Leo XIV on 7 September 2025. His memorial is 4 July. The novena proposes him as a model for young people and students: \"Verso l\u0027alto\", toward the heights.",
-      "pt": "Pier Giorgio Frassati nasceu em Turim em 1901, em uma família abastada. Jovem alegre, alpinista e estudante de engenharia de minas, participou da Ação Católica, da Federação Universitária Católica e das Conferências de São Vicente de Paulo, e atendia pobres e doentes em segredo. Morreu em 4 de julho de 1925, aos 24 anos, de poliomielite fulminante, provavelmente contraída em suas visitas aos necessitados. Foi beatificado por São João Paulo II em 1990 e canonizado pelo papa Leão XIV em 7 de setembro de 2025. Sua memória é 4 de julho. A novena o propõe como modelo para jovens e estudantes: «Verso l\u0027alto», rumo ao alto."
-    },
-    "approval": {
-      "es": "Beatificado por Juan Pablo II (20-05-1990); canonizado por León XIV el 07-09-2025. Memoria el 4 de julio (Martirologio Romano).",
-      "en": "Beatified by John Paul II (20 May 1990); canonized by Leo XIV on 7 September 2025. Memorial 4 July (Roman Martyrology).",
-      "pt": "Beatificado por João Paulo II (20-05-1990); canonizado por Leão XIV em 07-09-2025. Memória em 4 de julho (Martirológio Romano)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Las expresiones de renuncia, caridad y paciencia del testigo se conservan. No exigen dañar la salud, anular la dignidad personal, silenciar abusos ni buscar el peligro.",
-      "en": "The witness\u0027s language of renunciation, charity and patience is retained. It does not require harming health, erasing personal dignity, concealing abuse or seeking danger.",
-      "pt": "Conservam-se as expressões de renúncia, caridade e paciência do testemunho. Não exigem prejudicar a saúde, anular a dignidade pessoal, silenciar abusos nem buscar o perigo."
-    },
-    "sources": [
-      "Dicasterio para las Causas de los Santos, canonización del 7 de septiembre de 2025",
-      "Martirologio Romano, 4 de julio",
-      "https://www.piergiorgio.com.br/?p=167",
-      "https://www.piergiorgio.com.br/?page_id=520",
-      "https://www.frassatiusa.org/novena-prayers"
-    ]
+      "id":  "novena-a-san-pier-giorgio-frassati",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Formulario de las bienaventuranzas, testigo portugués de Pier Giorgio Frassati – Brasil (12-10-2010, actualizado 08-01-2011). El sitio solicita citar la fuente al utilizar su material; no explicita el alcance de reproducción, traducción o redistribución y muestra un aviso técnico de protección de copia. Traducción propia ES/EN del testigo PT, no edición de FrassatiUSA. Familia de la novena del P. Timothy Deeter; FrassatiUSA acredita derechos a Associazione Pier Giorgio Frassati. No se acredita el autor/traductor de la edición brasileña ni autorización independiente de todas las traducciones o ediciones de terceros. No se afirma un nuevo imprimatur.",
+                     "en":  "Beatitudes form, Portuguese witness from Pier Giorgio Frassati – Brasil (12 October 2010, updated 8 January 2011). The site asks users to credit its material; it does not specify the scope of reproduction, translation or redistribution and displays a technical copy-protection notice. New ES/EN translations from that PT witness, not the FrassatiUSA editions. Family of Fr. Timothy Deeter\u0027s novena; FrassatiUSA credits rights to Associazione Pier Giorgio Frassati. The Brazilian edition\u0027s author/translator and separate authorization of all translations or third-party editions are not established. No new imprimatur is claimed.",
+                     "pt":  "Formulário das bem-aventuranças, testemunho português de Pier Giorgio Frassati – Brasil (12/10/2010, atualizado em 08/01/2011). O site solicita a indicação da fonte ao usar seu material; não explicita o alcance de reprodução, tradução ou redistribuição e exibe um aviso técnico de proteção contra cópia. Traduções próprias ES/EN do testemunho PT, não as edições da FrassatiUSA. Família da novena do Pe. Timothy Deeter; a FrassatiUSA credita direitos à Associazione Pier Giorgio Frassati. Não se identifica o autor/tradutor da edição brasileira nem se comprova autorização separada de todas as traduções ou edições de terceiros. Não se atribui novo imprimatur."
+                 },
+      "history":  {
+                      "es":  "Pier Giorgio Frassati nació en Turín en 1901, en una familia acomodada. Joven alegre, alpinista y estudiante de ingeniería minera, participó en la Acción Católica, en la Federación Universitaria Católica y en las Conferencias de San Vicente de Paúl, y atendió a pobres y enfermos en secreto. Murió el 4 de julio de 1925, con 24 años, de poliomielitis fulminante, contraída probablemente en sus visitas a los necesitados. Fue beatificado por san Juan Pablo II en 1990 y canonizado por el papa León XIV el 7 de septiembre de 2025. Su memoria es el 4 de julio. La novena lo propone como modelo para los jóvenes y estudiantes: «Verso l\u0027alto», hacia lo alto.",
+                      "en":  "Pier Giorgio Frassati was born in Turin in 1901 into a well-off family. A cheerful young man, mountaineer and mining engineering student, he took part in Catholic Action, the Catholic University Federation and the Saint Vincent de Paul Conferences, and served the poor and sick in secret. He died on 4 July 1925, aged 24, of fulminant polio, probably contracted while visiting those in need. He was beatified by Saint John Paul II in 1990 and canonized by Pope Leo XIV on 7 September 2025. His memorial is 4 July. The novena proposes him as a model for young people and students: \"Verso l\u0027alto\", toward the heights.",
+                      "pt":  "Pier Giorgio Frassati nasceu em Turim em 1901, em uma família abastada. Jovem alegre, alpinista e estudante de engenharia de minas, participou da Ação Católica, da Federação Universitária Católica e das Conferências de São Vicente de Paulo, e atendia pobres e doentes em segredo. Morreu em 4 de julho de 1925, aos 24 anos, de poliomielite fulminante, provavelmente contraída em suas visitas aos necessitados. Foi beatificado por São João Paulo II em 1990 e canonizado pelo papa Leão XIV em 7 de setembro de 2025. Sua memória é 4 de julho. A novena o propõe como modelo para jovens e estudantes: «Verso l\u0027alto», rumo ao alto."
+                  },
+      "approval":  {
+                       "es":  "Beatificado por Juan Pablo II (20-05-1990); canonizado por León XIV el 07-09-2025. Memoria el 4 de julio (Martirologio Romano).",
+                       "en":  "Beatified by John Paul II (20 May 1990); canonized by Leo XIV on 7 September 2025. Memorial 4 July (Roman Martyrology).",
+                       "pt":  "Beatificado por João Paulo II (20-05-1990); canonizado por Leão XIV em 07-09-2025. Memória em 4 de julho (Martirológio Romano)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Las expresiones de renuncia, caridad y paciencia del testigo se conservan. No exigen dañar la salud, anular la dignidad personal, silenciar abusos ni buscar el peligro.",
+                           "en":  "The witness\u0027s language of renunciation, charity and patience is retained. It does not require harming health, erasing personal dignity, concealing abuse or seeking danger.",
+                           "pt":  "Conservam-se as expressões de renúncia, caridade e paciência do testemunho. Não exigem prejudicar a saúde, anular a dignidade pessoal, silenciar abusos nem buscar o perigo."
+                       },
+      "sources":  [
+                      "Dicasterio para las Causas de los Santos, canonización del 7 de septiembre de 2025",
+                      "Martirologio Romano, 4 de julio",
+                      "https://www.piergiorgio.com.br/?p=167",
+                      "https://www.piergiorgio.com.br/?page_id=520",
+                      "https://www.frassatiusa.org/novena-prayers"
+                  ]
   },
   {
     "id": "novena-a-san-rafael-arcangel",

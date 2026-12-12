@@ -46,7 +46,8 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
     }
     // A packed rubric occupies exactly one paragraph. Keep every other
     // paragraph, including written invocations and intentions, in place.
-    reviewedPackedCycleParagraph(id, language, paragraphs)?.let { at ->
+    (reviewedPackedCycleParagraph(id, language, paragraphs)
+        ?: reviewedAdditionalPackedCycleParagraph(id, language, paragraphs))?.let { at ->
         val block = blocks.singleOrNull() ?: return text
         if (block.paragraph != at) return text
         val developed = commonSteps(block) ?: return text

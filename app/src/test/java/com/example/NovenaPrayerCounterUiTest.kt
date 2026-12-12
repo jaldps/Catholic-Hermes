@@ -101,6 +101,64 @@ class NovenaPrayerCounterUiTest {
         compose.runOnIdle { assertEquals(setOf(1), completed.value) }
     }
 
+    @Test fun guadalupePackedCounterRestoresAndContextPrecedesAudio() {
+        val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
+            .preload("novena-a-la-virgen-de-guadalupe")
+        val language = AppLanguage.PT
+        val day = mutableStateOf(1)
+        val completed = mutableStateOf(emptySet<Int>())
+        var narrated = ""
+        fun tag(number: Int): String {
+            val paragraphs = n.days.first { it.dayNumber == number }.prayer.get(language)
+                .split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
+            return "novena_counter_${novenaCountBlocks(n.id, language, paragraphs).single().paragraph}"
+        }
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent {
+            SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "LIGHT", reduceMotion = true, fontScale = 1.3f) {
+                Box(Modifier.fillMaxSize().background(LocalAppDesign.current.palette.canvas)) {
+                    NovenaDayView(n, language, day.value, { day.value = it }, completed.value, null,
+                        { text, _ -> narrated = text }, {}, {
+                            completed.value = if (it in completed.value) completed.value - it else completed.value + it
+                        })
+                }
+            }
+        }
+        val reader = compose.onNodeWithTag("novena_day_reader")
+        val counter = tag(1)
+        fun reveal(node: String) {
+            reader.performScrollToNode(hasTestTag(node))
+            compose.onNodeWithTag(node).performScrollTo().assertIsDisplayed()
+        }
+        reveal(counter + "_add")
+        compose.onNodeWithTag(counter + "_value").assertTextEquals("0 / 3")
+        repeat(2) {
+            reveal(counter + "_add")
+            compose.onNodeWithTag(counter + "_add").performClick()
+        }
+        restoration.emulateSavedInstanceStateRestore()
+        reveal(counter + "_add")
+        compose.onNodeWithTag(counter + "_value").assertTextEquals("2 / 3")
+        capture("guadalupe-counter-pt-130")
+        compose.onNodeWithTag(counter + "_add").performClick().assertIsNotEnabled()
+        compose.onNodeWithTag(counter + "_value").assertTextEquals("3 / 3")
+        compose.runOnIdle { assertTrue(completed.value.isEmpty()) }
+        compose.onNodeWithTag("novena_listen_button").assertIsDisplayed().performClick()
+        compose.onNodeWithTag("novena_context_before_audio").assertExists()
+        compose.runOnIdle { assertEquals("", narrated) }
+        capture("guadalupe-context-pt-130")
+        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
+        compose.runOnIdle {
+            assertEquals(novenaNarrationText(n.id, language, n.days.first().prayer.pt), narrated)
+            assertNotEquals(n.days.first().prayer.pt, narrated)
+            assertTrue(completed.value.isEmpty())
+            day.value = 2
+        }
+        reveal(tag(2) + "_add")
+        compose.onNodeWithTag(tag(2) + "_value").assertTextEquals("0 / 3")
+        compose.runOnIdle { assertTrue(completed.value.isEmpty()) }
+    }
+
     private fun capture(name: String) = compose.runOnIdle {
         val view = compose.activity.window.decorView
         val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)

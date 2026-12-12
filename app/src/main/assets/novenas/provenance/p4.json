@@ -570,67 +570,69 @@
     ]
   },
   {
-    "id": "novena-a-santa-teresita-del-nino-jesus",
-    "status": "modern",
-    "origin": {
-      "es": "Devoción surgida tras la muerte de santa Teresita (1897) y difundida con su canonización (1925); el texto concreto es de autor desconocido.",
-      "en": "Devotion that arose after St. Thérèse\u0027s death (1897) and spread with her canonization (1925); the specific text is by an unknown author.",
-      "pt": "Devoção surgida após a morte de santa Teresinha (1897) e difundida com sua canonização (1925); o texto concreto é de autor desconhecido."
-    },
-    "history": {
-      "es": "Teresa Martin nació en Alençon (Francia) en 1873 e ingresó a los 15 años en el Carmelo de Lisieux. Su «caminito» de confianza y amor está en Historia de un alma. Murió de tuberculosis el 30 de septiembre de 1897, con 24 años. Fue canonizada por Pío XI en 1925; en 1927 fue declarada, con san Francisco Javier, patrona de las misiones, y en 1997 san Juan Pablo II la proclamó doctora de la Iglesia. Su memoria es el 1 de octubre. En sus últimas conversaciones prometió seguir haciendo el bien desde el cielo.",
-      "en": "Thérèse Martin was born in Alençon, France, in 1873 and entered the Carmel of Lisieux at 15. Her \"little way\" of trust and love is set out in Story of a Soul. She died of tuberculosis on September 30, 1897, aged 24. She was canonized by Pius XI in 1925; in 1927 she was named, with St. Francis Xavier, patroness of the missions, and in 1997 St. John Paul II proclaimed her a Doctor of the Church. Her memorial is October 1. In her last conversations she promised to keep doing good from heaven.",
-      "pt": "Teresa Martin nasceu em Alençon (França) em 1873 e entrou aos 15 anos no Carmelo de Lisieux. Seu \"caminho pequeno\" de confiança e amor está em História de uma alma. Morreu de tuberculose em 30 de setembro de 1897, aos 24 anos. Foi canonizada por Pio XI em 1925; em 1927 foi declarada, com são Francisco Xavier, padroeira das missões, e em 1997 são João Paulo II a proclamou doutora da Igreja. Sua memória é 1º de outubro. Em suas últimas conversas prometeu continuar fazendo o bem do céu."
-    },
-    "approval": {
-      "es": "Memoria de santa Teresa del Niño Jesús el 1 de octubre en el Calendario Romano General; doctora de la Iglesia desde 1997.",
-      "en": "Memorial of St. Thérèse of the Child Jesus on October 1 in the General Roman Calendar; Doctor of the Church since 1997.",
-      "pt": "Memória de santa Teresa do Menino Jesus em 1º de outubro no Calendário Romano Geral; doutora da Igreja desde 1997."
-    },
-    "promise": {
-      "kind": "SOURCED",
-      "text": {
-        "es": "La santa anunció que no dejaría de hacer el bien después de su muerte («quiero pasar mi cielo haciendo el bien sobre la tierra») y que haría caer «una lluvia de rosas».",
-        "en": "The saint announced that she would keep doing good after her death (\"I want to spend my heaven doing good on earth\") and would let fall \"a shower of roses.\"",
-        "pt": "A santa anunciou que não deixaria de fazer o bem depois de sua morte (\"quero passar meu céu fazendo o bem sobre a terra\") e que faria cair \"uma chuva de rosas\"."
-      },
-      "attribution": {
-        "es": "Palabras de santa Teresita en sus últimas conversaciones (junio-julio de 1897).",
-        "en": "Words of St. Thérèse in her last conversations (June-July 1897).",
-        "pt": "Palavras de santa Teresinha em suas últimas conversas (junho-julho de 1897)."
-      },
-      "source": {
-        "es": "Santa Teresa del Niño Jesús, Últimas conversaciones, «Cuaderno amarillo» (9-6-1897 y 17-7-1897).",
-        "en": "St. Thérèse of Lisieux, Last Conversations, “Yellow Notebook” (9 June and 17 July 1897).",
-        "pt": "Santa Teresinha do Menino Jesus, Últimos colóquios, «Caderno amarelo» (9-6-1897 e 17-7-1897)."
-      },
-      "conditions": {
-        "es": "Es una promesa de intercesión de la santa, no una garantía de resultados; Dios actúa según su voluntad. Las «rosas» recibidas como señal son una costumbre popular sin valor doctrinal.",
-        "en": "It is a promise of the saint\u0027s intercession, not a guarantee of results; God acts according to his will. Receiving \"roses\" as a sign is a popular custom with no doctrinal value.",
-        "pt": "É uma promessa de intercessão da santa, não uma garantia de resultados; Deus age segundo a sua vontade. Receber \"rosas\" como sinal é um costume popular sem valor doutrinal."
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Santa Teresa del Niño Jesús, Historia de un alma; Últimas conversaciones",
-      "Calendario Romano General, 1 de octubre",
-      "Juan Pablo II, carta apostólica Divini Amoris Scientia (1997)",
-      "https://es.catholic.net/plugins/convertpdf/docs/articulos.php?id=63359",
-      "O devoto de Santa Teresinha do Menino Jesus, Sao Paulo, 1926, pp.5–17; candidato PT separado, no activo; derechos y pastoral pendientes.",
-      "https://drive.google.com/file/d/1UqupNUIGcqBl1oxM8YoKXRxJ2V0_ZPuh/view",
-      "https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/20231015-santateresa-delbambinogesu.html",
-      "https://catholicnovenaapp.com/novenas/st-therese-of-lisieux-novena/",
-      "https://ca.littleflower.org/prayers-sharing/prayers-to-st-therese/"
-    ]
+      "id":  "novena-a-santa-teresita-del-nino-jesus",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Devoción surgida tras la muerte de santa Teresita (1897) y difundida con su canonización (1925); el texto concreto es de autor desconocido.",
+                     "en":  "Devotion that arose after St. Thérèse\u0027s death (1897) and spread with her canonization (1925); the specific text is by an unknown author.",
+                     "pt":  "Devoção surgida após a morte de santa Teresinha (1897) e difundida com sua canonização (1925); o texto concreto é de autor desconhecido."
+                 },
+      "history":  {
+                      "es":  "Teresa Martin nació en Alençon (Francia) en 1873 e ingresó a los 15 años en el Carmelo de Lisieux. Su «caminito» de confianza y amor está en Historia de un alma. Murió de tuberculosis el 30 de septiembre de 1897, con 24 años. Fue canonizada por Pío XI en 1925; en 1927 fue declarada, con san Francisco Javier, patrona de las misiones, y en 1997 san Juan Pablo II la proclamó doctora de la Iglesia. Su memoria es el 1 de octubre. En sus últimas conversaciones prometió seguir haciendo el bien desde el cielo.",
+                      "en":  "Thérèse Martin was born in Alençon, France, in 1873 and entered the Carmel of Lisieux at 15. Her \"little way\" of trust and love is set out in Story of a Soul. She died of tuberculosis on September 30, 1897, aged 24. She was canonized by Pius XI in 1925; in 1927 she was named, with St. Francis Xavier, patroness of the missions, and in 1997 St. John Paul II proclaimed her a Doctor of the Church. Her memorial is October 1. In her last conversations she promised to keep doing good from heaven.",
+                      "pt":  "Teresa Martin nasceu em Alençon (França) em 1873 e entrou aos 15 anos no Carmelo de Lisieux. Seu \"caminho pequeno\" de confiança e amor está em História de uma alma. Morreu de tuberculose em 30 de setembro de 1897, aos 24 anos. Foi canonizada por Pio XI em 1925; em 1927 foi declarada, com são Francisco Xavier, padroeira das missões, e em 1997 são João Paulo II a proclamou doutora da Igreja. Sua memória é 1º de outubro. Em suas últimas conversas prometeu continuar fazendo o bem do céu."
+                  },
+      "approval":  {
+                       "es":  "Memoria de santa Teresa del Niño Jesús el 1 de octubre en el Calendario Romano General; doctora de la Iglesia desde 1997.",
+                       "en":  "Memorial of St. Thérèse of the Child Jesus on October 1 in the General Roman Calendar; Doctor of the Church since 1997.",
+                       "pt":  "Memória de santa Teresa do Menino Jesus em 1º de outubro no Calendário Romano Geral; doutora da Igreja desde 1997."
+                   },
+      "promise":  {
+                      "kind":  "SOURCED",
+                      "text":  {
+                                   "es":  "La santa anunció que no dejaría de hacer el bien después de su muerte («quiero pasar mi cielo haciendo el bien sobre la tierra») y que haría caer «una lluvia de rosas».",
+                                   "en":  "The saint announced that she would keep doing good after her death (\"I want to spend my heaven doing good on earth\") and would let fall \"a shower of roses.\"",
+                                   "pt":  "A santa anunciou que não deixaria de fazer o bem depois de sua morte (\"quero passar meu céu fazendo o bem sobre a terra\") e que faria cair \"uma chuva de rosas\"."
+                               },
+                      "attribution":  {
+                                          "es":  "Palabras de santa Teresita en sus últimas conversaciones (junio-julio de 1897).",
+                                          "en":  "Words of St. Thérèse in her last conversations (June-July 1897).",
+                                          "pt":  "Palavras de santa Teresinha em suas últimas conversas (junho-julho de 1897)."
+                                      },
+                      "source":  {
+                                     "es":  "Santa Teresa del Niño Jesús, Últimas conversaciones, «Cuaderno amarillo» (9-6-1897 y 17-7-1897).",
+                                     "en":  "St. Thérèse of Lisieux, Last Conversations, “Yellow Notebook” (9 June and 17 July 1897).",
+                                     "pt":  "Santa Teresinha do Menino Jesus, Últimos colóquios, «Caderno amarelo» (9-6-1897 e 17-7-1897)."
+                                 },
+                      "conditions":  {
+                                         "es":  "Es una promesa de intercesión de la santa, no una garantía de resultados; Dios actúa según su voluntad. Las «rosas» recibidas como señal son una costumbre popular sin valor doctrinal.",
+                                         "en":  "It is a promise of the saint\u0027s intercession, not a guarantee of results; God acts according to his will. Receiving \"roses\" as a sign is a popular custom with no doctrinal value.",
+                                         "pt":  "É uma promessa de intercessão da santa, não uma garantia de resultados; Deus age segundo a sua vontade. Receber \"rosas\" como sinal é um costume popular sem valor doutrinal."
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Santa Teresa del Niño Jesús, Historia de un alma; Últimas conversaciones",
+                      "Calendario Romano General, 1 de octubre",
+                      "Juan Pablo II, carta apostólica Divini Amoris Scientia (1997)",
+                      "https://es.catholic.net/plugins/convertpdf/docs/articulos.php?id=63359",
+                      "O devoto de Santa Teresinha do Menino Jesus, Sao Paulo, 1926, pp.5–17; candidato PT separado, no activo; derechos y pastoral pendientes.",
+                      "https://drive.google.com/file/d/1UqupNUIGcqBl1oxM8YoKXRxJ2V0_ZPuh/view",
+                      "https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/20231015-santateresa-delbambinogesu.html",
+                      "https://catholicnovenaapp.com/novenas/st-therese-of-lisieux-novena/",
+                      "https://ca.littleflower.org/prayers-sharing/prayers-to-st-therese/",
+                      "https://carmelitestudies.catholic.edu/uncategorized/feast-day-novena-prayer/",
+                      "https://www.catholic.edu/copyright-trademark"
+                  ]
   },
   {
     "id": "novena-a-santa-veronica-giuliani",
