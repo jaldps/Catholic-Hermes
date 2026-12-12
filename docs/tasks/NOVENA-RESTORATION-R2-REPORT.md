@@ -343,3 +343,12 @@ Lote 70: corrección de fuente 152 EN y encabezados de 15 pares residuales; sin 
 Lote 71: respuestas literales diferenciadas sin alterar cuerpo, orden, audio ni progreso. Verificación acumulada de ambos intentos y evidencia por huella; no nuevos permisos ni restituciones.
 
 [Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).
+
+
+## Consolidación R2 posterior al lote 71 — 12-XII-2026
+
+034 La Salette D1–3, D6–9 y 157 Filomena D1–9, ES/EN/PT: 48 contextos previos y 57 loci, notas externas y cuerpos preservados. Dos entradas de procedencia, dos hashes fixture, seis filas de matriz. Se incorporan como evidencia auxiliar (no entregas oficiales de Codex o Coordinador) una revisión documental diferencial de cinco vías sin nuevos candidatos y un cribado funcional con dos propuestas aún no integradas, 002 EN/PT y 255 D1 trilingüe. No duplicar los frentes activos. Cobertura 591/591 ordinarios, 18/20 especiales (1302; 550 reservadas), 609/611, 6621 jornadas, 157 fuera del inventario. 256 activos no excluidos, 264 fixture, 792 matriz, 768 pares, 18+14 reservas. Sin integración oficial ni release.
+
+[Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).
+
+Validación ejecutada: sesión 16991 exit 0, assembleDebug y 19/19 métodos en 8 clases, 8 XML, 6 marcadores, 3 capturas inspeccionadas (320dp, 130%, claro y oscuro con alto contraste). La captura de Filomena EN requiere desplazamiento para el resto de la nota; no se acredita visibilidad simultánea de todo el texto. La excepción secundaria AWT/KSP no impidió compilación ni pruebas. Verificador sucesor 55973 exit 0. No dispositivo físico ni audio audible.

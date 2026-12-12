@@ -253,3 +253,12 @@ Lote 70: 261 encabezados en 135 jornadas-idioma, 15 pares. assembleDebug, 29/29 
 Lote 71: 3159 fragmentos de respuestas escritas en 108 jornadas-idioma (12 pares). Guarda completa por ID/idioma, desplazamiento y rangos exactos. Primer intento 35/36, repetición UI 3/3, 36 métodos distintos en 11 clases, 12 XML, 14 capturas y 12 marcadores. Fallo de comprobación horizontal conservado; no cambio productivo para resolverlo. Cobertura ritual invariable 609/611 (6621), 550 reservadas y 157 fuera. 51 con seguimiento específico, 82 lexical-only sin intervenciones posteriores. Sin validación física.
 
 [Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).
+
+
+## Consolidación R2 posterior al lote 71 — 12-XII-2026
+
+Cadena VerifyLot71.ps1 exit 0 antes de transición de hashes; cobertura sin modificación: 591/591 ordinarios (5319), 18/20 especiales (1302 acreditadas, 550 reservadas), 609/611 pares, 6621 jornadas, 157 fuera incluidos 016 EN/PT solo navegación. Contextualizaciones 034/157 no son nueva cobertura. Dos candidatos funcionales auxiliares, 002 EN/PT y 255 D1 ES/EN/PT, se remiten a Codex real sin aplicar ni acreditar; mantener reservas de 192 ES,010 ES,096 ES,255 D2–9 y demás casos exactos. No reabrir arte ni duplicar Rosario horizontal del Coordinador.
+
+[Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).
+
+Validación ejecutada: sesión 16991 exit 0, assembleDebug y 19/19 métodos en 8 clases, 8 XML, 6 marcadores, 3 capturas inspeccionadas (320dp, 130%, claro y oscuro con alto contraste). La captura de Filomena EN requiere desplazamiento para el resto de la nota; no se acredita visibilidad simultánea de todo el texto. La excepción secundaria AWT/KSP no impidió compilación ni pruebas. Verificador sucesor 55973 exit 0. No dispositivo físico ni audio audible.

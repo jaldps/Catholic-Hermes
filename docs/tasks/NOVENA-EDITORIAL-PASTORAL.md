@@ -138,3 +138,12 @@ Lote 70: los nueve días EN 152 enlazan a la sección II, que contiene 2288, sin
 Lote 71: diferenciación de respuestas escritas; ninguna petición, nota pastoral ni intención se altera. No se confunde énfasis visual con aprobación competente.
 
 [Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).
+
+
+## Consolidación R2 posterior al lote 71 — 12-XII-2026
+
+034: 21 aclaraciones por loci concretos sobre petición, gracia, imágenes punitivas e intercesión subordinada a Cristo (CEC 2735–2741, 2007–2011, 311–314, 2288, 970; Mater Populi fidelis, nn.24–29,45–47). 157: 27 contextos previos sobre confianza en la petición, tradición devocional y cuidado ante aflicción o enfermedad (CEC 67,2735–2741,1508–1509,2288). No se cambia el texto devocional ni se declara aprobación doctrinal de edición. El inventario pastoral del Coordinador continúa; no se sustituye por autorrevisión.
+
+[Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).
+
+Validación ejecutada: sesión 16991 exit 0, assembleDebug y 19/19 métodos en 8 clases, 8 XML, 6 marcadores, 3 capturas inspeccionadas (320dp, 130%, claro y oscuro con alto contraste). La captura de Filomena EN requiere desplazamiento para el resto de la nota; no se acredita visibilidad simultánea de todo el texto. La excepción secundaria AWT/KSP no impidió compilación ni pruebas. Verificador sucesor 55973 exit 0. No dispositivo físico ni audio audible.

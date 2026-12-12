@@ -2032,61 +2032,76 @@
     ]
   },
   {
-    "id": "novena-a-nuestra-senora-de-la-salette",
-    "status": "modern",
-    "origin": {
-      "es": "Novena moderna de autor desconocido; aparición del 19 de septiembre de 1846 en La Salette (Francia).",
-      "en": "Modern novena, author unknown; apparition of 19 September 1846 at La Salette (France).",
-      "pt": "Novena moderna de autor desconhecido; aparição de 19 de setembro de 1846 em La Salette (França)."
-    },
-    "history": {
-      "es": "El 19 de septiembre de 1846, dos jóvenes pastores, Mélanie Calvat y Maximin Giraud, refirieron ver en los Alpes franceses a una Señora que lloraba y les habló de la conversión, la oración, el respeto del domingo y el nombre de Dios. El obispo de Grenoble, Philibert de Bruillard, declaró el 19 de septiembre de 1851 que la aparición tenía «todos los caracteres de la verdad». Se fundó un santuario y la Congregación de los Misioneros de Nuestra Señora de La Salette. Los «secretos» publicados luego por Mélanie han sido objeto de reservas de la Santa Sede.",
-      "en": "On 19 September 1846 two young shepherds, Mélanie Calvat and Maximin Giraud, reported seeing in the French Alps a Lady who wept and spoke to them of conversion, prayer, respect for Sunday and the name of God. The Bishop of Grenoble, Philibert de Bruillard, declared on 19 September 1851 that the apparition bore “all the characteristics of truth.” A shrine was founded, as well as the Congregation of the Missionaries of Our Lady of La Salette. The “secrets” later published by Mélanie have been the object of reservations from the Holy See.",
-      "pt": "Em 19 de setembro de 1846, dois jovens pastores, Mélanie Calvat e Maximin Giraud, relataram ver nos Alpes franceses uma Senhora que chorava e lhes falou de conversão, oração, respeito ao domingo e ao nome de Deus. O bispo de Grenoble, Philibert de Bruillard, declarou em 19 de setembro de 1851 que a aparição tinha «todas as características da verdade». Fundou-se um santuário e a Congregação dos Missionários de Nossa Senhora de La Salette. Os «segredos» publicados depois por Mélanie foram objeto de reservas da Santa Sé."
-    },
-    "approval": {
-      "es": "Apariciones reconocidas por el obispo de Grenoble, Philibert de Bruillard, el 19-09-1851. Es revelación privada (CEC 67).",
-      "en": "Apparitions recognized by the Bishop of Grenoble, Philibert de Bruillard, on 19 September 1851. This is private revelation (CCC 67).",
-      "pt": "Aparições reconhecidas pelo bispo de Grenoble, Philibert de Bruillard, em 19-09-1851. É revelação privada (CIC 67)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Obispo de Grenoble, juicio del 19-09-1851",
-      "Santuario de Nuestra Señora de La Salette",
-      "CEC 67"
-    ]
+      "id":  "novena-a-nuestra-senora-de-la-salette",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Novena moderna de autor desconocido; aparición del 19 de septiembre de 1846 en La Salette (Francia).",
+                     "en":  "Modern novena, author unknown; apparition of 19 September 1846 at La Salette (France).",
+                     "pt":  "Novena moderna de autor desconhecido; aparição de 19 de setembro de 1846 em La Salette (França)."
+                 },
+      "history":  {
+                      "es":  "El 19 de septiembre de 1846, dos jóvenes pastores, Mélanie Calvat y Maximin Giraud, refirieron ver en los Alpes franceses a una Señora que lloraba y les habló de la conversión, la oración, el respeto del domingo y el nombre de Dios. El obispo de Grenoble, Philibert de Bruillard, declaró el 19 de septiembre de 1851 que la aparición tenía «todos los caracteres de la verdad». Se fundó un santuario y la Congregación de los Misioneros de Nuestra Señora de La Salette. Los «secretos» publicados luego por Mélanie han sido objeto de reservas de la Santa Sede. R2: aclaraciones previas localizadas en D1–3, D6–9 sobre petición, gracia, imágenes punitivas e intercesión mariana; texto y estado documental preservados.",
+                      "en":  "On 19 September 1846 two young shepherds, Mélanie Calvat and Maximin Giraud, reported seeing in the French Alps a Lady who wept and spoke to them of conversion, prayer, respect for Sunday and the name of God. The Bishop of Grenoble, Philibert de Bruillard, declared on 19 September 1851 that the apparition bore “all the characteristics of truth.” A shrine was founded, as well as the Congregation of the Missionaries of Our Lady of La Salette. The “secrets” later published by Mélanie have been the object of reservations from the Holy See. R2: targeted prior context on D1–3, D6–9 on petition, grace, punitive images and Marian intercession; text and documentary status preserved.",
+                      "pt":  "Em 19 de setembro de 1846, dois jovens pastores, Mélanie Calvat e Maximin Giraud, relataram ver nos Alpes franceses uma Senhora que chorava e lhes falou de conversão, oração, respeito ao domingo e ao nome de Deus. O bispo de Grenoble, Philibert de Bruillard, declarou em 19 de setembro de 1851 que a aparição tinha «todas as características da verdade». Fundou-se um santuário e a Congregação dos Missionários de Nossa Senhora de La Salette. Os «segredos» publicados depois por Mélanie foram objeto de reservas da Santa Sé. R2: esclarecimentos prévios localizados nos D1–3, D6–9 sobre pedido, graça, imagens punitivas e intercessão mariana; texto e estado documental preservados."
+                  },
+      "approval":  {
+                       "es":  "Apariciones reconocidas por el obispo de Grenoble, Philibert de Bruillard, el 19-09-1851. Es revelación privada (CEC 67).",
+                       "en":  "Apparitions recognized by the Bishop of Grenoble, Philibert de Bruillard, on 19 September 1851. This is private revelation (CCC 67).",
+                       "pt":  "Aparições reconhecidas pelo bispo de Grenoble, Philibert de Bruillard, em 19-09-1851. É revelação privada (CIC 67)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Obispo de Grenoble, juicio del 19-09-1851",
+                      "Santuario de Nuestra Señora de La Salette",
+                      "CEC 67",
+                      "https://www.vatican.va/archive/catechism_sp/p4s1c3a2_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_four/section_one/chapter_three/article_2/iii_filial_trust.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p4s1cap3_2697-2758_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c3a2_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_three/article_2/iii_merit.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap3_1949-2051_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_one/article_1/paragraph_4_the_creator.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p1s2c1_198-421_po.html",
+                      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_sp.html",
+                      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_en.html",
+                      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_po.html"
+                  ]
   },
   {
     "id": "novena-a-nuestra-senora-de-las-gracias",

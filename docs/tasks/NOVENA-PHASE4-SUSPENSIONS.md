@@ -79,3 +79,10 @@ Lote 70: referencia 152 EN corregida; ninguna decisión de suspensión o rehabil
 Lote 71: sin cambios pastorales o de suspensión. 143 permanece activo y 232 suspendido con sus 144 jornadas históricas.
 
 [Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).
+
+
+## Consolidación R2 posterior al lote 71 — 12-XII-2026
+
+143 continúa activo por decisión ratificada y 232 suspendido (144 jornadas históricas). Se contextualizan 034/157 sin cambiar estatuto de devoción o atribución. 212/215/238/265/046 mantienen sus reservas. Ninguna nota implica certificación eclesial. Pendiente recepción de la revisión competente y de las investigaciones LOT43 P2.
+
+[Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).

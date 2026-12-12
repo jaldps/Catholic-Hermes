@@ -1988,60 +1988,72 @@
     ]
   },
   {
-    "id": "novena-a-santa-filomena",
-    "status": "pastoral_review",
-    "origin": {
-      "es": "Devoción a una santa cuyo culto litúrgico fue retirado en 1961; texto de la novena de autor y fecha desconocidos.",
-      "en": "Devotion to a saint whose liturgical cult was withdrawn in 1961; the novena text itself is of unknown author and date.",
-      "pt": "Devoção a uma santa cujo culto litúrgico foi retirado em 1961; texto da novena de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "En 1802, en las catacumbas de Priscila (Roma), se halló un sepulcro con una inscripción y símbolos que se leyeron como «Paz a ti, Filumena». Los restos fueron trasladados a Mugnano del Cardinale (Italia) en 1805, y la devoción creció gracias a relatos de curaciones y a revelaciones privadas atribuidas a una religiosa. Gregorio XVI autorizó el culto en 1837. En 1961 la Sagrada Congregación de Ritos retiró su fiesta de todos los calendarios litúrgicos, porque no hay datos históricos sobre su vida o martirio. La Iglesia no prohíbe la oración privada, pero la devoción debe centrarse en Cristo y en lo que realmente se sabe.",
-      "en": "In 1802, in the catacombs of Priscilla (Rome), a tomb was found with an inscription and symbols read as \"Peace to you, Filumena\". The remains were moved to Mugnano del Cardinale (Italy) in 1805, and the devotion grew through accounts of healings and private revelations attributed to a religious sister. Gregory XVI authorized the cult in 1837. In 1961 the Sacred Congregation of Rites removed her feast from all liturgical calendars, since there are no historical data on her life or martyrdom. The Church does not forbid private prayer, but the devotion should center on Christ and on what is actually known.",
-      "pt": "Em 1802, nas catacumbas de Priscila (Roma), foi encontrado um sepulcro com uma inscrição e símbolos lidos como «Paz a ti, Filumena». Os restos foram trasladados para Mugnano del Cardinale (Itália) em 1805, e a devoção cresceu graças a relatos de curas e a revelações privadas atribuídas a uma religiosa. Gregório XVI autorizou o culto em 1837. Em 1961 a Sagrada Congregação dos Ritos retirou sua festa de todos os calendários litúrgicos, porque não há dados históricos sobre sua vida ou martírio. A Igreja não proíbe a oração privada, mas a devoção deve centrar-se em Cristo e no que realmente se sabe."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Los datos sobre la vida de santa Filomena provienen de revelaciones privadas, no de fuentes históricas, y la Iglesia retiró su culto litúrgico en 1961. La devoción privada no está prohibida, pero conviene rezar sin atribuirle como hechos históricos los relatos conocidos y sin esperar milagros garantizados: la revelación privada no obliga (CEC 67) y Dios no está atado por fórmulas (CEC 2111). Se puede orar con provecho dirigiéndose a Cristo y pidiendo también la intercesión de los santos que la Iglesia celebra en su liturgia.",
-      "en": "The data about Saint Philomena\u0027s life come from private revelations, not historical sources, and the Church withdrew her liturgical cult in 1961. Private devotion is not forbidden, but one should pray without presenting the known accounts as historical fact and without expecting guaranteed miracles: private revelation is not binding (CCC 67) and God is not bound by formulas (CCC 2111). One can pray fruitfully by turning to Christ and also asking the intercession of the saints whom the Church celebrates in her liturgy.",
-      "pt": "Os dados sobre a vida de santa Filomena provêm de revelações privadas, não de fontes históricas, e a Igreja retirou seu culto litúrgico em 1961. A devoção privada não é proibida, mas convém rezar sem atribuir como fatos históricos os relatos conhecidos e sem esperar milagres garantidos: a revelação privada não obriga (CIC 67) e Deus não está preso a fórmulas (CIC 2111). Pode-se orar com proveito dirigindo-se a Cristo e pedindo também a intercessão dos santos que a Igreja celebra na liturgia."
-    },
-    "sources": [
-      "Sagrada Congregación de Ritos, revisión del calendario (1961)",
-      "Martirologio Romano (2004): sin memoria de santa Filomena"
-    ]
+      "id":  "novena-a-santa-filomena",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Devoción a una santa cuyo culto litúrgico fue retirado en 1961; texto de la novena de autor y fecha desconocidos.",
+                     "en":  "Devotion to a saint whose liturgical cult was withdrawn in 1961; the novena text itself is of unknown author and date.",
+                     "pt":  "Devoção a uma santa cujo culto litúrgico foi retirado em 1961; texto da novena de autor e data desconhecidos."
+                 },
+      "history":  {
+                      "es":  "En 1802, en las catacumbas de Priscila (Roma), se halló un sepulcro con una inscripción y símbolos que se leyeron como «Paz a ti, Filumena». Los restos fueron trasladados a Mugnano del Cardinale (Italia) en 1805, y la devoción creció gracias a relatos de curaciones y a revelaciones privadas atribuidas a una religiosa. Gregorio XVI autorizó el culto en 1837. En 1961 la Sagrada Congregación de Ritos retiró su fiesta de todos los calendarios litúrgicos, porque no hay datos históricos sobre su vida o martirio. La Iglesia no prohíbe la oración privada, pero la devoción debe centrarse en Cristo y en lo que realmente se sabe. R2: contexto previo diario para la petición de resultado garantizado; D2, D7 y D8 distinguen confianza, seguridad y cuidado de la salud. Se conserva nota general, texto y estado documental.",
+                      "en":  "In 1802, in the catacombs of Priscilla (Rome), a tomb was found with an inscription and symbols read as \"Peace to you, Filumena\". The remains were moved to Mugnano del Cardinale (Italy) in 1805, and the devotion grew through accounts of healings and private revelations attributed to a religious sister. Gregory XVI authorized the cult in 1837. In 1961 the Sacred Congregation of Rites removed her feast from all liturgical calendars, since there are no historical data on her life or martyrdom. The Church does not forbid private prayer, but the devotion should center on Christ and on what is actually known. R2: daily prior context for the petition expressed as a guaranteed outcome; D2, D7 and D8 distinguish trust, safety and health care. General note, text and documentary status preserved.",
+                      "pt":  "Em 1802, nas catacumbas de Priscila (Roma), foi encontrado um sepulcro com uma inscrição e símbolos lidos como «Paz a ti, Filumena». Os restos foram trasladados para Mugnano del Cardinale (Itália) em 1805, e a devoção cresceu graças a relatos de curas e a revelações privadas atribuídas a uma religiosa. Gregório XVI autorizou o culto em 1837. Em 1961 a Sagrada Congregação dos Ritos retirou sua festa de todos os calendários litúrgicos, porque não há dados históricos sobre sua vida ou martírio. A Igreja não proíbe a oração privada, mas a devoção deve centrar-se em Cristo e no que realmente se sabe. R2: contexto prévio diário para o pedido expresso como resultado garantido; D2, D7 e D8 distinguem confiança, segurança e cuidados de saúde. Nota geral, texto e estado documental preservados."
+                  },
+      "approval":  {
+                       "es":  "",
+                       "en":  "",
+                       "pt":  ""
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Los datos sobre la vida de santa Filomena provienen de revelaciones privadas, no de fuentes históricas, y la Iglesia retiró su culto litúrgico en 1961. La devoción privada no está prohibida, pero conviene rezar sin atribuirle como hechos históricos los relatos conocidos y sin esperar milagros garantizados: la revelación privada no obliga (CEC 67) y Dios no está atado por fórmulas (CEC 2111). Se puede orar con provecho dirigiéndose a Cristo y pidiendo también la intercesión de los santos que la Iglesia celebra en su liturgia.",
+                           "en":  "The data about Saint Philomena\u0027s life come from private revelations, not historical sources, and the Church withdrew her liturgical cult in 1961. Private devotion is not forbidden, but one should pray without presenting the known accounts as historical fact and without expecting guaranteed miracles: private revelation is not binding (CCC 67) and God is not bound by formulas (CCC 2111). One can pray fruitfully by turning to Christ and also asking the intercession of the saints whom the Church celebrates in her liturgy.",
+                           "pt":  "Os dados sobre a vida de santa Filomena provêm de revelações privadas, não de fontes históricas, e a Igreja retirou seu culto litúrgico em 1961. A devoção privada não é proibida, mas convém rezar sem atribuir como fatos históricos os relatos conhecidos e sem esperar milagres garantidos: a revelação privada não obriga (CIC 67) e Deus não está preso a fórmulas (CIC 2111). Pode-se orar com proveito dirigindo-se a Cristo e pedindo também a intercessão dos santos que a Igreja celebra na liturgia."
+                       },
+      "sources":  [
+                      "Sagrada Congregación de Ritos, revisión del calendario (1961)",
+                      "Martirologio Romano (2004): sin memoria de santa Filomena",
+                      "https://www.vatican.va/archive/catechism_sp/p4s1c3a2_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_four/section_one/chapter_three/article_2/iii_filial_trust.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p4s1cap3_2697-2758_po.html",
+                      "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html",
+                      "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p1s1c2_50-141_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html"
+                  ]
   },
   {
     "id": "novena-a-santa-francisca-javier-cabrini",

@@ -328,3 +328,12 @@ Lote 70: 261 encabezados literales en 135 jornadas-idioma y corrección de nueve
 Lote 71: realce de 3159 respuestas escritas de 029/161/182/223 ES/EN/PT, 108 jornadas-idioma, sin recitación nueva. 36 métodos distintos aprobados; 12 XML y 14 capturas de dos intentos. 51 pares fuera con seguimiento específico, 82 lexical-only sin intervenciones posteriores. Se prioriza resolver defectos sustanciales y fuentes pendientes; no multiplicar lotes por presentación.
 
 [Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).
+
+
+## Consolidación R2 posterior al lote 71 — 12-XII-2026
+
+Se abandona la división marginal por lotes. Encargos GitHub 376a53c8 a Codex (función residual) y Coordinador (documental/LOT43), sin duplicar las siete revisiones P2 ni sustituir revisión competente. Chaty aplica 48 notas previas 034/157, 57 loci exactos, sin alterar cuerpos, meditaciones, intenciones o derechos. La cadena acumulada 71 fue verificada sobre su base antes de la transición. El expediente de consolidación distingue las seis fases y sus condiciones de salida, no declara agotamiento interno por esta actualización.
+
+[Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).
+
+Validación ejecutada: sesión 16991 exit 0, assembleDebug y 19/19 métodos en 8 clases, 8 XML, 6 marcadores, 3 capturas inspeccionadas (320dp, 130%, claro y oscuro con alto contraste). La captura de Filomena EN requiere desplazamiento para el resto de la nota; no se acredita visibilidad simultánea de todo el texto. La excepción secundaria AWT/KSP no impidió compilación ni pruebas. Verificador sucesor 55973 exit 0. No dispositivo físico ni audio audible.

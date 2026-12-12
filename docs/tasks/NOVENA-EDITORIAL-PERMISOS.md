@@ -117,3 +117,10 @@ Lote 70: testigo digital parcial 161 y recotejo de folleto 029 ya registrado no 
 Lote 71: función litúrgica de 223 corroborada y nuevas pistas secundarias de 033; no hay autorización documental nueva ni certificación. Ningún texto incorporado.
 
 [Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).
+
+
+## Consolidación R2 posterior al lote 71 — 12-XII-2026
+
+Revisión auxiliar de 32 reservas actuales: se conservan 18 omisiones pendientes de fuente reutilizable y 14 enlaces con texto local abreviado. De las 32 omisiones originales, 19 restituidas localmente pendientes de revisión y 13 retenidas, cinco omisiones posteriores. Nuevas pistas de 122/033/195/189/161 sin identidad, recensión e integridad y derechos simultáneamente acreditados. No nuevas restituciones, autorización ni permiso individual inspeccionado. Notas 034/157 no cambian derechos de los cuerpos.
+
+[Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).

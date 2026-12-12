@@ -129,3 +129,10 @@ Lote 70: preservación íntegra de cuerpos y notas ES/EN/PT. 261 encabezados lit
 Lote 71: se mantienen puntuación, agrupación de respuestas y variantes de los cuerpos ES/EN/PT; no se introducen nuevas traducciones ni correcciones de candidatos reservados.
 
 [Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).
+
+
+## Consolidación R2 posterior al lote 71 — 12-XII-2026
+
+Las notas nuevas trilingües 034/157 se redactan separadamente a partir de fuentes doctrinales oficiales por lengua. 54 pares prayer/meditation y campos de intención permanecen semánticamente idénticos; 48 notas, 57 loci. No cambiar fórmulas, variantes ni atribuciones por analogía. 046 ES/PT y 212 candidatas no ratificadas; 127 y 143/215/222/270/274 en revisión LOT43 P2 del Coordinador.
+
+[Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).
