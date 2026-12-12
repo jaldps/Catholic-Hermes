@@ -28,10 +28,50 @@ private val lot61Sequences = mapOf(
     "novena-a-sao-benedito|pt" to ReviewedSequence(setOf("1c1dd4934dae79712b7e655b6aa22aba26a301cd4a04b28d2e4e26afefe44513", "22456f949eb522e59d8bdbee3105e375090e76348be0f8296b84f0020df55fd2", "55c306737279eabf6ab3153d6d80514a6a2a6a4c4430f52e6d0451193efdc1b6", "5d3cac582cb5bb1f51fd5724399b84b2e663223120578f669587980cc0c2b4ad", "7ef02748db7d4877c77d72076d50548efbf9e874ea9397c519760354d6b7a7bb", "94da34f41ffcedcaf57b54a5ac45834ec49e8da19e4b8f1504ed10c6c8e1b68e", "c9e48c8090a8bcde9d99f61ec97722e228ddedcabeb76a68d972d597f54d4495", "d8e836b99370e937fc9e092494815eea87346bdacb85695c608e5ed5b6254d67", "ef9b9e34342b88a66e94faf7799ceb09baded38cc430e894fb7bbfe4ff888a49"), listOf(SequenceBlock(-13, "FFF", listOf(-12, -11, -10))), listOf(), emptyList()),
 )
 
+// Only the doxology is unambiguously named and placed in these historical bodies.
+// The mixed opening group and the nine closing Ave Marias are kept as rubrics.
+private const val atochaId = "novena-al-santo-nino-de-atocha"
+private val atochaGloryFromEnd = mapOf(
+    "es" to mapOf(
+        "92c45305bbb4abe161208e6c75efb371a0e00ad83005aed6bbfbc43065f31f5e" to 7,
+        "a779d5c06af6ae9b38b8924a416e8cb76c1c3398c496a57b57f15c0f57b20595" to 7,
+        "e7af0f7a9f3768dfd38792457f50af4490c74e848d75c4837a8483c55a6e7439" to 7,
+        "54f8e76e0d35c12042b26521e69f4c8e658125a897fdf98fe116f987ae2e9794" to 8,
+        "56138bbc1ac76f67fc08ec024af1c939879e789ded79d31fb0e6c2123e320481" to 8,
+        "c8062e3ea90cdd37bf68e735afe4fe775fdeb195fc850e0285f951c1117ff973" to 8,
+        "faaace931a11cd9849a31ab7b369ded0812cc2790be9ddc1d0ea1ef25b714b9c" to 8,
+    ),
+    "en" to mapOf(
+        "4d1e77e1105104133bff979d385b5d828345ee42d8fea8ebeb4e0189bab93975" to 7,
+        "5b08560907fee9c9943297c54de3619928498423e1bf3a12e1b6e49385a154dd" to 7,
+        "f7cb457ab2644e79c0c86a291c952f75fd16c38ab6f0c278fcbf6b54dee49bed" to 7,
+        "1a3701b0948609517cb45374797964c0b1cf04a79f27459657e33280564d30ae" to 8,
+        "22c5dad1d0890c1937b262678d2326abbc798b54a00355bd8a63fa6fc5ad7acc" to 8,
+        "cdecfd37d4da12053e917fff595577fdf45b25cf74849853fe51a6a57ce7c4b8" to 8,
+        "e14883193d4007dcf2ac770bde4a6c939c044063a7e217a52014e1fe2c6f4cf3" to 8,
+    ),
+    "pt" to mapOf(
+        "0938a12f71184264236521c8cb6a9aff792620a870b95b9fa133f4045cb6cfc9" to 7,
+        "ce148079b532a739aed882fdb08c1911727a0f0396fdcba9482aff8980fdae9f" to 7,
+        "eefd51ba8b70aadd0498804928dabdc212d3ba4153b7ce64dc26d67a6c67eb76" to 7,
+        "04fa52fedabccd164229ca4d63c9dce632df8e62fbbfc74a8337dba945fc6fc1" to 8,
+        "59f85a3d443b6ff02ddea6c0fc480003368a7d06fbc9d783abfdaab41a9812c1" to 8,
+        "8186913cb46200d7c98a92d245a16b3f294301557e96c12d17187ffad5628348" to 8,
+        "8a0a8bd0881c777024e37e818891d4cf72b0deac77fdc87a72f0ccb211b61fb4" to 8,
+    ),
+)
+
 internal fun hasLot61Sequence(id: String, language: AppLanguage): Boolean =
-    lot61Sequences.containsKey(id + "|" + language.code)
+    id == atochaId || lot61Sequences.containsKey(id + "|" + language.code)
 
 internal fun lot61Sequence(id: String, language: AppLanguage, paragraphs: List<String>): ReviewedSequence? {
+    if (id == atochaId) {
+        val hash = reviewedBodyFingerprint(paragraphs)
+        val fromEnd = atochaGloryFromEnd[language.code]?.get(hash) ?: return null
+        val at = paragraphs.size - fromEnd
+        return ReviewedSequence(setOf(hash), listOf(SequenceBlock(at, "G", emptyList())),
+            listOf(SequenceEdit(at, "G")), emptyList())
+    }
     val rule = lot61Sequences[id + "|" + language.code]?.takeIf { reviewedBodyFingerprint(paragraphs) in it.hashes } ?: return null
     fun resolve(i: Int) = if (i < 0) paragraphs.size + i else i
     return rule.copy(blocks = rule.blocks.map { it.copy(at = resolve(it.at), written = it.written.map(::resolve)) })

@@ -2,6 +2,8 @@ package com.example
 
 import com.example.data.models.AppLanguage
 import com.example.data.repository.NovenaCatalog
+import com.example.ui.screens.CommonPrayer
+import com.example.ui.screens.commonPrayerText
 import com.example.ui.screens.novenaCountBlocks
 import com.example.ui.screens.novenaNarrationText
 import org.junit.Assert.*
@@ -36,8 +38,21 @@ class NovenaOwnerDecisionsTest {
                 assertEquals(if (d.dayNumber >= 3) 1 else 0, p.count { it == gloria[i] })
                 assertEquals(raw, d.meditation.get(l))
                 assertTrue(d.requiresEditorialContext(l))
-                assertEquals(raw, novenaNarrationText(n.id, l, raw))
-                assertTrue(novenaCountBlocks(n.id,l,p).isEmpty())
+                val audio = novenaNarrationText(n.id, l, raw)
+                val blocks = novenaCountBlocks(n.id, l, p)
+                if (d.dayNumber <= 2) {
+                    assertEquals(raw, audio)
+                    assertTrue(blocks.isEmpty())
+                } else {
+                    val anchor = p.indexOf(gloria[i])
+                    assertEquals(anchor, blocks.single().paragraph)
+                    assertEquals(1, blocks.single().steps.size)
+                    val full = commonPrayerText(CommonPrayer.GLORY_BE, l)
+                    assertEquals(p.mapIndexed { ix, text -> if (ix == anchor) full else text }, parts(audio))
+                    val changed = p.toMutableList().apply { this[anchor] += "?" }
+                    assertTrue(novenaCountBlocks(n.id, l, changed).isEmpty())
+                    assertEquals(changed.joinToString("\n\n"), novenaNarrationText(n.id, l, changed.joinToString("\n\n")))
+                }
             }
         }
         println("R2_OWNER,215,es/en/pt,27,historical_body")
