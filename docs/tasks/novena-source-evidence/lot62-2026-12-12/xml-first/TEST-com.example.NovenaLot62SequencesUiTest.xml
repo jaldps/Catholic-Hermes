@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot62SequencesUiTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T10:03:22.430Z" hostname="JOSE" time="23.039">
+  <properties/>
+  <testcase name="splitFormulaEndpointsKeepOneOrderedCycleAndIndependentHails" classname="com.example.NovenaLot62SequencesUiTest" time="16.639"/>
+  <testcase name="optionalChapletDoesNotBecomeFourthRequiredStep" classname="com.example.NovenaLot62SequencesUiTest" time="6.156"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

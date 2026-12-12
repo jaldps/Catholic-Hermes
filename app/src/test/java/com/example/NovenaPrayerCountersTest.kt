@@ -64,7 +64,8 @@ class NovenaPrayerCountersTest {
             "novena-a-nuestra-senora-de-la-esperanza" to List(3) { three },
             "novena-a-nuestra-senora-de-la-paz" to List(3) { twoTriples },
             "novena-a-nuestra-senora-del-perpetuo-socorro" to listOf(three, three, listOf(1, 3)),
-            "novena-a-san-expedito" to listOf(none, three, three),
+            // ES: three independent written formulas around the conclusion.
+            "novena-a-san-expedito" to listOf(listOf(1, 1, 1), three, three),
             "novena-a-san-felipe-neri" to List(3) { twoTriples },
             "novena-a-san-gerardo-mayela" to List(3) { three },
             "novena-a-san-juan-de-dios" to List(3) { twoTriples },

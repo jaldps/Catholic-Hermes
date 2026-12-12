@@ -19,9 +19,12 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
     }
     // These exact-body rules distinguish written controls from missing audio
     // formulas. Only their explicit edits run, even in a mixed sequence.
-    if (hasReviewedSequence(id, language) || hasLot61Sequence(id, language)) {
-        val rule = (if (hasReviewedSequence(id, language)) reviewedSequence(id, language, paragraphs)
-            else lot61Sequence(id, language, paragraphs)) ?: return text
+    if (hasReviewedSequence(id, language) || hasLot61Sequence(id, language) || hasLot62Sequence(id, language)) {
+        val rule = (when {
+            hasReviewedSequence(id, language) -> reviewedSequence(id, language, paragraphs)
+            hasLot61Sequence(id, language) -> lot61Sequence(id, language, paragraphs)
+            else -> lot62Sequence(id, language, paragraphs)
+        }) ?: return text
         if (blocks.isEmpty()) return text
         if (rule.edits.isEmpty() && rule.responses.isEmpty()) return text
         val edits = mutableMapOf<Int, List<String>>()
@@ -34,6 +37,18 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
                     else -> return text
                 }
                 commonPrayerText(prayer, language)
+            }
+            // John Paul II: only the three common prayers are prescribed here.
+            // The last line is a local, expressly optional chaplet instruction.
+            // Keep it verbatim and do not add any chaplet steps.
+            if (id == "novena-a-san-juan-pablo-ii" && hasLot62Sequence(id, language) && edit.at == 8) {
+                val optional = when (language) {
+                    AppLanguage.ES -> " (Opcional) Coronilla de la Divina Misericordia"
+                    AppLanguage.EN -> " (Optional) Divine Mercy Chaplet"
+                    AppLanguage.PT -> " (Opcional) Terço da Divina Misericórdia"
+                }
+                if (paragraphs[edit.at].substringAfterLast('\n') != optional) return text
+                edits[edit.at] = edits.getValue(edit.at) + optional
             }
         }
         for (group in rule.responses) {

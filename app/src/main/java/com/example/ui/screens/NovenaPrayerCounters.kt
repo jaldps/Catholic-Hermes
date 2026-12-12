@@ -84,9 +84,12 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     if (!acceptsFurtherReviewedBody(id, language, paragraphs)) return emptyList()
     if (!acceptsRemainingReviewedBody(id, language, paragraphs)) return emptyList()
     if (!acceptsExtendedReviewedBody(id, language, paragraphs)) return emptyList()
-    if (hasReviewedSequence(id, language) || hasLot61Sequence(id, language)) {
-        val rule = (if (hasReviewedSequence(id, language)) reviewedSequence(id, language, paragraphs)
-            else lot61Sequence(id, language, paragraphs)) ?: return emptyList()
+    if (hasReviewedSequence(id, language) || hasLot61Sequence(id, language) || hasLot62Sequence(id, language)) {
+        val rule = (when {
+            hasReviewedSequence(id, language) -> reviewedSequence(id, language, paragraphs)
+            hasLot61Sequence(id, language) -> lot61Sequence(id, language, paragraphs)
+            else -> lot62Sequence(id, language, paragraphs)
+        }) ?: return emptyList()
         return rule.blocks.map { block ->
             val response = rule.responses.singleOrNull { it.anchor == block.at }
             NovenaCountBlock(block.at, block.codes.map { step ->

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot62SequencesTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T10:07:31.199Z" hostname="JOSE" time="1.46">
+  <properties/>
+  <testcase name="exactEndpointsAndOptionalInstructionOnEveryReviewedDay" classname="com.example.NovenaLot62SequencesTest" time="1.454"/>
+  <system-out><![CDATA[LOT62_SEQUENCE,013.json,novena-a-la-virgen-de-los-desamparados,es,9,written_guard
+LOT62_SEQUENCE,041.json,novena-a-nuestra-senora-del-buen-remedio,es,9,written_guard
+LOT62_SEQUENCE,041.json,novena-a-nuestra-senora-del-buen-remedio,en,9,written_guard
+LOT62_SEQUENCE,041.json,novena-a-nuestra-senora-del-buen-remedio,pt,9,written_guard
+LOT62_SEQUENCE,063.json,novena-a-san-cayetano,es,9,written_guard
+LOT62_SEQUENCE,072.json,novena-a-san-expedito,es,9,written_guard
+LOT62_SEQUENCE,078.json,novena-a-san-gabriel-de-la-dolorosa,es,9,written_guard
+LOT62_SEQUENCE,088.json,novena-a-san-jose-de-cupertino,es,9,written_guard
+LOT62_SEQUENCE,103.json,novena-a-san-juan-pablo-ii,es,9,new_explicit
+LOT62_SEQUENCE,103.json,novena-a-san-juan-pablo-ii,en,9,new_explicit
+LOT62_SEQUENCE,103.json,novena-a-san-juan-pablo-ii,pt,9,new_explicit
+LOT62_SEQUENCE,125.json,novena-a-san-pedro-y-san-pablo,es,9,written_guard
+LOT62_SEQUENCE,133.json,novena-a-san-valentin,es,9,written_guard
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
