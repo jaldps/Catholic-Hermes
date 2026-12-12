@@ -97,14 +97,15 @@ class NovenaReviewedClosingCyclesTest {
                 }
             }
         }
-        assertEquals(97, ids)
-        assertEquals(285, pairs)
-        assertEquals(2565, days)
+        assertEquals(98, ids)
+        assertEquals(288, pairs)
+        assertEquals(2592, days)
         assertEquals(6, excludedLanguages)
     }
 
     @Test fun attributionAndOptionalContextsRemainUnexpanded() {
-        for (id in listOf("novena-a-san-brandan", "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe")) {
+        // Brendan's legacy body with the embedded source credit is covered separately.
+        for (id in listOf("novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe")) {
             val n = catalog.preload(id)
             assertTrue(n.days.isNotEmpty())
             for (lang in AppLanguage.entries) for (d in n.days) {

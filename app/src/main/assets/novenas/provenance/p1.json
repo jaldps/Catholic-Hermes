@@ -3525,61 +3525,61 @@
     ]
   },
   {
-    "id": "novena-a-san-brandan",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción irlandesa tradicional; san Brandán (hacia 484–577); texto de la novena de autor desconocido.",
-      "en": "Traditional Irish devotion; St. Brendan (c. 484–577); novena text of unknown author.",
-      "pt": "Devoção irlandesa tradicional; são Brandão (c. 484–577); texto da novena de autor desconhecido."
-    },
-    "history": {
-      "es": "Brandán nació hacia 484 en el sudoeste de Irlanda y fue abad de Clonfert, que fundó hacia 560. Es una de las grandes figuras del monacato irlandés. La Navigatio Sancti Brendani, un relato de los siglos VIII–X sobre su viaje por el océano en busca de la «tierra de promisión de los santos», es una obra literaria y espiritual, y los historiadores no la consideran una crónica. Murió hacia 577. Su memoria es el 16 de mayo. La novena lo propone como patrono de quienes navegan y viajan.",
-      "en": "Brendan was born around 484 in southwestern Ireland and was abbot of Clonfert, which he founded around 560. He is one of the great figures of Irish monasticism. The Navigatio Sancti Brendani, an account from the eighth to tenth centuries of his voyage over the ocean in search of the “promised land of the saints,” is a literary and spiritual work, and historians do not regard it as a chronicle. He died around 577. His memorial is 16 May. The novena proposes him as patron of those who sail and travel.",
-      "pt": "Brandão nasceu por volta de 484 no sudoeste da Irlanda e foi abade de Clonfert, que fundou por volta de 560. É uma das grandes figuras do monaquismo irlandês. A Navigatio Sancti Brendani, relato dos séculos VIII–X sobre sua viagem pelo oceano em busca da «terra prometida dos santos», é uma obra literária e espiritual, e os historiadores não a consideram uma crônica. Morreu por volta de 577. Sua memória é em 16 de maio. A novena o propõe como padroeiro de quem navega e viaja."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Martirologio Romano (2004), 16 de mayo",
-      "Navigatio Sancti Brendani (siglos VIII–X)",
-      "Diócesis de Kerry y de Clonfert"
-    ]
+      "id":  "novena-a-san-brandan",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción irlandesa tradicional; san Brandán (hacia 484–577); texto de la novena de autor desconocido. El testigo digital atribuye esta oración de autor desconocido a St Anthony’s Treasury (1916); no se ha localizado ni cotejado el impreso original. La atribución literal se conserva en la nota diaria, no como oración.",
+                     "en":  "Traditional Irish devotion; St. Brendan (c. 484–577); novena text of unknown author. The digital witness attributes this prayer of unknown authorship to St Anthony’s Treasury (1916); the original printed edition has not been located or collated. The literal attribution is retained in the daily note, not as a prayer.",
+                     "pt":  "Devoção irlandesa tradicional; são Brandão (c. 484–577); texto da novena de autor desconhecido. O testemunho digital atribui esta oração de autor desconhecido a St Anthony’s Treasury (1916); o impresso original não foi localizado nem cotejado. A atribuição literal é conservada na nota diária, não como oração."
+                 },
+      "history":  {
+                      "es":  "Brandán nació hacia 484 en el sudoeste de Irlanda y fue abad de Clonfert, que fundó hacia 560. Es una de las grandes figuras del monacato irlandés. La Navigatio Sancti Brendani, un relato de los siglos VIII–X sobre su viaje por el océano en busca de la «tierra de promisión de los santos», es una obra literaria y espiritual, y los historiadores no la consideran una crónica. Murió hacia 577. Su memoria es el 16 de mayo. La novena lo propone como patrono de quienes navegan y viajan.",
+                      "en":  "Brendan was born around 484 in southwestern Ireland and was abbot of Clonfert, which he founded around 560. He is one of the great figures of Irish monasticism. The Navigatio Sancti Brendani, an account from the eighth to tenth centuries of his voyage over the ocean in search of the “promised land of the saints,” is a literary and spiritual work, and historians do not regard it as a chronicle. He died around 577. His memorial is 16 May. The novena proposes him as patron of those who sail and travel.",
+                      "pt":  "Brandão nasceu por volta de 484 no sudoeste da Irlanda e foi abade de Clonfert, que fundou por volta de 560. É uma das grandes figuras do monaquismo irlandês. A Navigatio Sancti Brendani, relato dos séculos VIII–X sobre sua viagem pelo oceano em busca da «terra prometida dos santos», é uma obra literária e espiritual, e os historiadores não a consideram uma crônica. Morreu por volta de 577. Sua memória é em 16 de maio. A novena o propõe como padroeiro de quem navega e viaja."
+                  },
+      "approval":  {
+                       "es":  "",
+                       "en":  "",
+                       "pt":  ""
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Martirologio Romano (2004), 16 de mayo",
+                      "Navigatio Sancti Brendani (siglos VIII–X)",
+                      "Diócesis de Kerry y de Clonfert"
+                  ]
   },
   {
     "id": "novena-a-san-carlo-acutis",

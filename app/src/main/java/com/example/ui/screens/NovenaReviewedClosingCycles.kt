@@ -189,7 +189,7 @@ internal fun hasReviewedClosingCycle(id: String, language: AppLanguage): Boolean
 
 private fun reviewedCycle(id: String, language: AppLanguage): ReviewedClosingCycle? {
     val key = "$id|${language.code}"
-    return reviewedClosingCycles[key] ?: reviewedContextCycles[key]
+    return reviewedClosingCycles[key] ?: reviewedContextCycles[key] ?: reviewedAttributionCycles[key]
 }
 
 internal fun reviewedClosingCycleStart(id: String, language: AppLanguage, paragraphs: List<String>): Int? {

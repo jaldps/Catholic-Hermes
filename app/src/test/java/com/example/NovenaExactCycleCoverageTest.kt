@@ -67,8 +67,8 @@ class NovenaExactCycleCoverageTest {
                 if (cycles != counted || days != narratedDays) unexpanded += "$file|${lang.code}"
             }
         }
-        assertEquals(71, pairs)
-        assertEquals(setOf("060.json|es", "060.json|en", "060.json|pt", "238.json|en", "238.json|pt"), unexpanded)
+        assertEquals(68, pairs)
+        assertEquals(setOf("238.json|en", "238.json|pt"), unexpanded)
     }
 
     @Test fun supplementalCyclesPreservePreviouslyReviewedInvocationsInPlace() {
