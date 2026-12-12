@@ -54,6 +54,10 @@ class NovenaHolyCloakRestorationTest {
             assertEquals(key, expected, audio)
             assertEquals(key, 24, audio.count { it == glory } - p.count { it == glory })
             assertEquals(key, 1, audio.count { it == sorrows.getValue(lang) })
+            assertTrue(key, d.requiresEditorialContext(lang))
+            val note = d.editorialNote.get(lang)
+            assertTrue(key, note.contains("2683") && note.contains("2735–2741"))
+            assertFalse(key, audio.contains(note))
             if (d.dayNumber == 1) {
                 assertTrue(key, d.editorialSourceFor(lang)?.contains("divinemercyforamerica.org") == true)
                 assertFalse(key, audio.contains(d.editorialNote.get(lang)))

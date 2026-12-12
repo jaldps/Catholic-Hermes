@@ -44,6 +44,16 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
         }
         return formulas.joinToString("\n\n")
     }
+    // A packed rubric occupies exactly one paragraph. Keep every other
+    // paragraph, including written invocations and intentions, in place.
+    reviewedPackedCycleParagraph(id, language, paragraphs)?.let { at ->
+        val block = blocks.singleOrNull() ?: return text
+        if (block.paragraph != at) return text
+        val developed = commonSteps(block) ?: return text
+        return paragraphs.mapIndexed { i, paragraph ->
+            if (i == at) developed else paragraph
+        }.joinToString("\n\n")
+    }
     // Suffix removal is only used after the exact rubric/count has matched.
     fun invocationBody(value: String): String? {
         val suffix = Regex(" (?:\\((?:3 veces|3 vezes|3 times|repeat 3 times|repeat this three times|x3|Repeat three times|decir 3 veces|10 veces|10 times|10 vezes)\\)\\.?|– 3 times\\.)$")

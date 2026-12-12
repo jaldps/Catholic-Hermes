@@ -76,5 +76,9 @@ class NovenaPhase3Lot27Test {
         assertTrue(n.days[0].editorialNote.pt.contains("alternância de tratamento"))
         assertTrue(n.days[1].editorialNote.pt.contains("cumulada"))
         assertTrue(n.days.all { it.prayer == it.meditation })
+        assertEquals("Santo padroeiro dos estudantes, dos jovens católicos, dos montanhistas, dos grupos de jovens, da Ação Católica, dos terceiros dominicanos e da Jornada Mundial da Juventude", n.patron.pt)
+        for (lang in AppLanguage.entries) {
+            assertEquals(9, n.days.map { it.prayer.get(lang) }.distinct().size)
+        }
     }
 }

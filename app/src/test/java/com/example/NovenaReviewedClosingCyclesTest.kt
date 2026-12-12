@@ -44,6 +44,22 @@ class NovenaReviewedClosingCyclesTest {
             assertEquals((1..9).toList(), n.days.map { it.dayNumber })
             for (lang in AppLanguage.entries) {
                 if (lang !in approved) {
+                    // Lot 47 independently validates the Spanish packed rubric
+                    // of this same ID. Do not classify it as an unreviewed language.
+                    if (n.id == "novena-de-la-gracia-a-san-francisco-javier" && lang == AppLanguage.ES) {
+                        for (d in n.days) {
+                            val raw = d.prayer.get(lang)
+                            val p = paragraphs(raw)
+                            val at = p.indices.single { p[it] == "Un Padrenuestro, Avemaría y Gloria." }
+                            val blocks = novenaCountBlocks(n.id, lang, p)
+                            assertEquals(at, blocks.single().paragraph)
+                            assertEquals(3, blocks.single().steps.size)
+                            val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
+                                .map { commonPrayerText(it, lang) }
+                            assertEquals(p.take(at) + cycle + p.drop(at + 1), paragraphs(novenaNarrationText(n.id, lang, raw)))
+                        }
+                        continue
+                    }
                     excludedLanguages++
                     for (d in n.days) {
                         val raw = d.prayer.get(lang)
@@ -100,7 +116,7 @@ class NovenaReviewedClosingCyclesTest {
         assertEquals(98, ids)
         assertEquals(288, pairs)
         assertEquals(2592, days)
-        assertEquals(6, excludedLanguages)
+        assertEquals(5, excludedLanguages)
     }
 
     @Test fun attributionAndOptionalContextsRemainUnexpanded() {

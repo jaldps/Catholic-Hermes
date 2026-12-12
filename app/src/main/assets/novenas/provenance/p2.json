@@ -869,66 +869,71 @@
     ]
   },
   {
-    "id": "novena-a-san-gabriel-arcangel",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Gabriel («Dios es mi fortaleza») es uno de los tres arcángeles nombrados en la Biblia. En el Antiguo Testamento explica a Daniel las visiones (Dn 8,16; 9,21-23); en el Evangelio anuncia a Zacarías el nacimiento de Juan el Bautista (Lc 1,11-20) y a María la concepción de Jesús (Lc 1,26-38). Por eso la iconografía lo pinta con el lirio de la Anunciación y la tradición lo invoca como mensajero. La Iglesia celebra a Gabriel con Miguel y Rafael el 29 de septiembre, fiesta en el Calendario Romano General. Esta novena se centra en el misterio de la Anunciación y en la devoción a la Virgen María, que respondió «hágase en mí según tu palabra».",
-      "en": "Gabriel (\"God is my strength\") is one of the three archangels named in the Bible. In the Old Testament he explains visions to Daniel (Dan 8:16; 9:21-23); in the Gospel he announces to Zechariah the birth of John the Baptist (Luke 1:11-20) and to Mary the conception of Jesus (Luke 1:26-38). For this reason iconography paints him with the lily of the Annunciation and tradition invokes him as a messenger. The Church celebrates Gabriel with Michael and Raphael on 29 September, a feast in the General Roman Calendar. This novena centres on the mystery of the Annunciation and devotion to the Virgin Mary, who answered \"let it be done to me according to your word\".",
-      "pt": "Gabriel («Deus é minha fortaleza») é um dos três arcanjos nomeados na Bíblia. No Antigo Testamento explica a Daniel as visões (Dn 8,16; 9,21-23); no Evangelho anuncia a Zacarias o nascimento de João Batista (Lc 1,11-20) e a Maria a concepção de Jesus (Lc 1,26-38). Por isso a iconografia o pinta com o lírio da Anunciação e a tradição o invoca como mensageiro. A Igreja celebra Gabriel com Miguel e Rafael em 29 de setembro, festa no Calendário Romano Geral. Esta novena se centra no mistério da Anunciação e na devoção à Virgem Maria, que respondeu «faça-se em mim segundo a tua palavra»."
-    },
-    "approval": {
-      "es": "Fiesta el 29 de septiembre (santos arcángeles Miguel, Gabriel y Rafael) en el Calendario Romano General.",
-      "en": "Feast on 29 September (Sts Michael, Gabriel and Raphael, archangels) in the General Roman Calendar.",
-      "pt": "Festa em 29 de setembro (santos arcanjos Miguel, Gabriel e Rafael) no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Daniel 8-9; Lucas 1",
-      "Calendario Romano General, 29 sept.",
-      "CEC 328-336 (los ángeles)",
-      "https://catholicnovenaapp.com/es/novenas/novena-a-san-gabriel-arcangel/",
-      "F. X. Lasance (comp.), Prayer-Book for Religious, 1914, p.585; alternativa historica independiente.",
-      "https://archive.org/download/prayerbookreligi00lasauoft/page/n596.jpg",
-      "A. A. Lings, Our Favorite Novenas, p.424; testigo relacionado, no identico.",
-      "https://archive.org/download/ourfavoritenoven0000revd/page/n431.jpg"
-    ]
+      "id":  "novena-a-san-gabriel-arcangel",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Composición moderna de diversas oraciones. Según el expediente P1, solo la pieza titulada «Oración a San Gabriel Arcángel» de la forma española se atribuye a Mons. Osvaldo D. Santagada (boletín Guía y Consejo 526, 1-6-2003, imprimatur de A. Quarracino 8.VIII.1993); no se acredita esa autoría o aprobación para la compilación ni para las otras oraciones. EN/PT pertenecen a otra forma de autor desconocido, con una súplica común ausente.",
+                     "en":  "Modern compilation of prayers. The P1 dossier identifies Mons. Osvaldo D. Santagada only as author of the Spanish prayer headed ‘Prayer to St Gabriel the Archangel’ (Guía y Consejo 526, 1 June 2003; A. Quarracino imprimatur, 8 August 1993). This attribution and approval do not extend to the compilation or the other prayers. EN/PT follow a distinct form of unknown authorship, with one common petition absent.",
+                     "pt":  "Compilação moderna de orações. Segundo o dossiê P1, somente a oração intitulada «Oração a São Gabriel Arcanjo» da forma espanhola é atribuída a Mons. Osvaldo D. Santagada (Guía y Consejo 526, 1/6/2003, imprimatur de A. Quarracino, 8/8/1993); a autoria e a aprovação não se estendem à compilação nem às outras orações. EN/PT seguem outra forma, de autor desconhecido, com uma súplica comum ausente."
+                 },
+      "history":  {
+                      "es":  "Gabriel («Dios es mi fortaleza») es uno de los tres arcángeles nombrados en la Biblia. En el Antiguo Testamento explica a Daniel las visiones (Dn 8,16; 9,21-23); en el Evangelio anuncia a Zacarías el nacimiento de Juan el Bautista (Lc 1,11-20) y a María la concepción de Jesús (Lc 1,26-38). Por eso la iconografía lo pinta con el lirio de la Anunciación y la tradición lo invoca como mensajero. La Iglesia celebra a Gabriel con Miguel y Rafael el 29 de septiembre, fiesta en el Calendario Romano General. Esta novena se centra en el misterio de la Anunciación y en la devoción a la Virgen María, que respondió «hágase en mí según tu palabra».",
+                      "en":  "Gabriel (\"God is my strength\") is one of the three archangels named in the Bible. In the Old Testament he explains visions to Daniel (Dan 8:16; 9:21-23); in the Gospel he announces to Zechariah the birth of John the Baptist (Luke 1:11-20) and to Mary the conception of Jesus (Luke 1:26-38). For this reason iconography paints him with the lily of the Annunciation and tradition invokes him as a messenger. The Church celebrates Gabriel with Michael and Raphael on 29 September, a feast in the General Roman Calendar. This novena centres on the mystery of the Annunciation and devotion to the Virgin Mary, who answered \"let it be done to me according to your word\".",
+                      "pt":  "Gabriel («Deus é minha fortaleza») é um dos três arcanjos nomeados na Bíblia. No Antigo Testamento explica a Daniel as visões (Dn 8,16; 9,21-23); no Evangelho anuncia a Zacarias o nascimento de João Batista (Lc 1,11-20) e a Maria a concepção de Jesus (Lc 1,26-38). Por isso a iconografia o pinta com o lírio da Anunciação e a tradição o invoca como mensageiro. A Igreja celebra Gabriel com Miguel e Rafael em 29 de setembro, festa no Calendário Romano Geral. Esta novena se centra no mistério da Anunciação e na devoção à Virgem Maria, que respondeu «faça-se em mim segundo a tua palavra»."
+                  },
+      "approval":  {
+                       "es":  "Fiesta el 29 de septiembre (santos arcángeles Miguel, Gabriel y Rafael) en el Calendario Romano General.",
+                       "en":  "Feast on 29 September (Sts Michael, Gabriel and Raphael, archangels) in the General Roman Calendar.",
+                       "pt":  "Festa em 29 de setembro (santos arcanjos Miguel, Gabriel e Rafael) no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Daniel 8-9; Lucas 1",
+                      "Calendario Romano General, 29 sept.",
+                      "CEC 328-336 (los ángeles)",
+                      "https://catholicnovenaapp.com/es/novenas/novena-a-san-gabriel-arcangel/",
+                      "F. X. Lasance (comp.), Prayer-Book for Religious, 1914, p.585; alternativa historica independiente.",
+                      "https://archive.org/download/prayerbookreligi00lasauoft/page/n596.jpg",
+                      "A. A. Lings, Our Favorite Novenas, p.424; testigo relacionado, no identico.",
+                      "https://archive.org/download/ourfavoritenoven0000revd/page/n431.jpg",
+                      "https://sangabrielarcangel.com/boletines/2003/526(1%20Junio%202003).pdf",
+                      "https://www.parroquiasanmartin.com/novenaasangabrielarcangel.html",
+                      "https://catholicnovenaapp.com/novenas/st-gabriel-archangel-novena/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-gabriel-arcanjo/",
+                      "https://thecatholiccrusade.com/prayer-to-st-gabriel-the-archangel/"
+                  ]
   },
   {
     "id": "novena-a-san-gabriel-de-la-dolorosa",

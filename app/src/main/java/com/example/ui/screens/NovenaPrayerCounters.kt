@@ -71,6 +71,11 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     val pn = father.get(language)
     val am = hail.get(language)
     val gl = glory.get(language)
+    // Individually reviewed single-paragraph rubrics are distinct from the
+    // three-paragraph closing tables and from the legacy repetition rules.
+    reviewedPackedCycleParagraph(id, language, paragraphs)?.let { at ->
+        return listOf(NovenaCountBlock(at, listOf(pn, am, gl)))
+    }
     fun repeated(count: Int, name: LocalizedText) = List(count) { name.get(language) }
     fun exact(anchor: String, steps: List<String>, expected: Int = 1): List<NovenaCountBlock> {
         val hits = paragraphs.indices.filter { paragraphs[it] == anchor }
