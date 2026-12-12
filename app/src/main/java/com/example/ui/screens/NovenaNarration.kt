@@ -10,6 +10,38 @@ import com.example.data.models.LocalizedText
 internal fun novenaNarrationText(id: String, language: AppLanguage, text: String): String {
     val paragraphs = text.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
     val blocks = novenaCountBlocks(id, language, paragraphs)
+    // These exact-body rules distinguish written controls from missing audio
+    // formulas. Only their explicit edits run, even in a mixed sequence.
+    if (hasReviewedSequence(id, language)) {
+        val rule = reviewedSequence(id, language, paragraphs) ?: return text
+        if (blocks.isEmpty()) return text
+        if (rule.edits.isEmpty() && rule.responses.isEmpty()) return text
+        val edits = mutableMapOf<Int, List<String>>()
+        for (edit in rule.edits) {
+            edits[edit.at] = edit.codes.map { code ->
+                val prayer = when (code) {
+                    'F' -> CommonPrayer.OUR_FATHER
+                    'H' -> CommonPrayer.HAIL_MARY
+                    'G' -> CommonPrayer.GLORY_BE
+                    else -> return text
+                }
+                commonPrayerText(prayer, language)
+            }
+        }
+        for (group in rule.responses) {
+            val anchor = paragraphs[group.anchor]
+            if (!anchor.endsWith(group.suffix)) return text
+            val invocation = anchor.removeSuffix(group.suffix)
+            // In Cecilia the response to Mary is already written. In the
+            // Holy Name litany the anchor itself needs its response.
+            if (group.alreadyWritten) edits[group.anchor] = listOf(invocation)
+            for (i in group.first..group.last) {
+                val local = if (i == group.anchor) invocation else paragraphs[i]
+                edits[i] = listOf(local, group.response)
+            }
+        }
+        return paragraphs.flatMapIndexed { i, p -> edits[i] ?: listOf(p) }.joinToString("\n\n")
+    }
     if (blocks.isEmpty() || blocks.any { it.writtenParagraphs.isNotEmpty() }) return text
     fun tr(es: String, en: String, pt: String) = LocalizedText(es, en, pt).get(language)
     val pn = commonPrayerText(CommonPrayer.OUR_FATHER, language)

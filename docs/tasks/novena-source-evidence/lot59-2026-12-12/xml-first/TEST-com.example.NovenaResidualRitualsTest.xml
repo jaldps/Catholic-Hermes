@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaResidualRitualsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T07:04:15.103Z" hostname="JOSE" time="3.424">
+  <properties/>
+  <testcase name="exactLocalRitualsPreserveWrittenPrayersAndRejectAlterations" classname="com.example.NovenaResidualRitualsTest" time="3.41"/>
+  <system-out><![CDATA[RESIDUAL_RITUAL,005.json,novena-a-la-natividad-de-la-virgen-maria,es,9,new_explicit
+RESIDUAL_RITUAL,005.json,novena-a-la-natividad-de-la-virgen-maria,en,9,new_explicit
+RESIDUAL_RITUAL,005.json,novena-a-la-natividad-de-la-virgen-maria,pt,9,new_explicit
+RESIDUAL_RITUAL,208.json,novena-al-beato-miguel-pro,es,9,new_explicit
+RESIDUAL_RITUAL,208.json,novena-al-beato-miguel-pro,pt,9,new_explicit
+RESIDUAL_RITUAL,189.json,novena-a-santa-rita,es,9,written_guard
+RESIDUAL_RITUAL,231.json,novena-de-las-tres-avemarias,es,9,written_guard
+RESIDUAL_RITUAL,231.json,novena-de-las-tres-avemarias,en,9,written_guard
+RESIDUAL_RITUAL,231.json,novena-de-las-tres-avemarias,pt,9,written_guard
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

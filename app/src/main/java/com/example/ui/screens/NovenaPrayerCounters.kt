@@ -80,6 +80,21 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     if (!acceptsFurtherReviewedBody(id, language, paragraphs)) return emptyList()
     if (!acceptsRemainingReviewedBody(id, language, paragraphs)) return emptyList()
     if (!acceptsExtendedReviewedBody(id, language, paragraphs)) return emptyList()
+    if (hasReviewedSequence(id, language)) {
+        val rule = reviewedSequence(id, language, paragraphs) ?: return emptyList()
+        return rule.blocks.map { block ->
+            val response = rule.responses.singleOrNull { it.anchor == block.at }
+            NovenaCountBlock(block.at, block.codes.map { step ->
+                when (step) {
+                    'F' -> pn
+                    'H' -> am
+                    'G' -> gl
+                    'R' -> response?.response ?: error("Missing reviewed response")
+                    else -> error("Invalid reviewed sequence step")
+                }
+            }, block.written)
+        }
+    }
     if (hasReviewedResidualRitual(id, language)) {
         val ritual = reviewedResidualRitual(id, language, paragraphs) ?: return emptyList()
         return ritual.blocks.map { block ->
