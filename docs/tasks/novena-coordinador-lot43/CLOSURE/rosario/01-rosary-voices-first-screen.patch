@@ -1,0 +1,86 @@
+--- a/app/src/test/java/com/example/RosaryLandscapeSheetTest.kt
++++ b/app/src/test/java/com/example/RosaryLandscapeSheetTest.kt
+@@ -27,7 +27,9 @@
+ class RosaryLandscapeSheetTest {
+     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+     private var voice: LiturgicalTtsManager? = null
++    private var heightDp = 411
+     @After fun close() { voice?.release() }
++    private fun settle() { compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, heightDp) }; compose.waitForIdle() }
+     private fun launch() {
+         val repo = CatholicDataRepository(compose.activity)
+         val audio = LiturgicalTtsManager(compose.activity).also { voice = it }
+@@ -35,15 +37,53 @@
+         compose.setContent { SanctaFidesTheme(reduceMotion = true) {
+             CompositionLocalProvider(LocalInspectionMode provides true) { RosaryScreen(repo, audio, AppLanguage.ES) }
+         } }
+-        compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, 411) }; compose.waitForIdle()
++        settle()
++    }
++    /**
++     * Measures, in dp and in window coordinates, that the three voice rows sit wholly inside the
++     * scrollable column that holds them, on the first screen and without scrolling. assertIsDisplayed()
++     * alone also passes for a row that is only partly visible, so it cannot guard this.
++     */
++    private fun assertVoicesFitTheFirstScreen(width: Int, height: Int) {
++        val d = compose.density.density
++        val tol = 1f / d + 0.01f
++        fun androidx.compose.ui.geometry.Rect.inDp() = androidx.compose.ui.geometry.Rect(left / d, top / d, right / d, bottom / d)
++        val picker = compose.onNodeWithTag("rosary_voice_mode_picker").fetchSemanticsNode().boundsInRoot.inDp()
++        val viewports = compose.onAllNodes(hasAnyAncestor(hasTestTag("rosary_options_sheet")) and SemanticsMatcher("vertical viewport") {
++            it.config.contains(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) &&
++                it.config.contains(SemanticsProperties.VerticalScrollAxisRange)
++        }, useUnmergedTree = true).fetchSemanticsNodes().map { it.boundsInRoot.inDp() }
++            .filter { it.left <= picker.left + tol && it.right >= picker.right - tol }
++        assertTrue("a scroll viewport must hold the voice picker $picker; found $viewports", viewports.isNotEmpty())
++        val viewport = viewports.minByOrNull { it.height }!!
++        assertTrue("viewport inside the ${width}x$height window: $viewport", viewport.top >= -tol && viewport.bottom <= height + tol)
++        assertTrue("picker inside viewport without scrolling: picker=$picker viewport=$viewport",
++            picker.top >= viewport.top - tol && picker.bottom <= viewport.bottom + tol)
++        val rows = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))
++            .fetchSemanticsNodes().map { it.boundsInRoot.inDp() }
++        assertEquals(3, rows.size)
++        rows.forEachIndexed { i, r ->
++            assertTrue("row $i is at least 44 dp tall: $r", r.height >= 44f - tol)
++            assertTrue("row $i is fully inside the viewport: row=$r viewport=$viewport", r.top >= viewport.top - tol && r.bottom <= viewport.bottom + tol)
++            assertTrue("row $i is inside the picker: row=$r picker=$picker", r.left >= picker.left - tol && r.right <= picker.right + tol)
++        }
++        assertTrue("rows are stacked vertically in order: $rows", rows[0].bottom <= rows[1].top + tol && rows[1].bottom <= rows[2].top + tol)
++        // Decision recorded in the code: voices come first; the vibration block follows them in the same column.
++        val feedback = compose.onNodeWithTag("rosary_large_bead_feedback").fetchSemanticsNode().boundsInRoot.inDp()
++        assertTrue("vibration follows the voices: feedback=$feedback picker=$picker", feedback.top >= picker.bottom - tol)
++        java.io.File("build/audit/rosary_voices_${width}x$height.json").apply {
++            parentFile!!.mkdirs()
++            writeText("{\"width\":$width,\"height\":$height,\"viewport\":\"$viewport\",\"picker\":\"$picker\",\"rows\":\"$rows\"}")
++        }
+     }
+     @Test fun optionsAreWideAndVoicesAreThreeAccessibleVerticalRows() {
+         launch()
+         compose.onNodeWithTag("rosary_options_button").performClick()
+-        compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, 411) }; compose.waitForIdle()
++        settle()
+         val box = compose.onNodeWithTag("rosary_options_sheet").getUnclippedBoundsInRoot()
+         assertEquals(891f * .66f, (box.right - box.left).value, 1f)
+         compose.onNodeWithTag("rosary_voice_mode_picker").assertIsDisplayed()
++        assertVoicesFitTheFirstScreen(891, 411)
+         val rows = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).fetchSemanticsNodes()
+         assertEquals(3, rows.size)
+         rows.forEach { assertTrue(it.size.height / compose.density.density >= 44f) }
+@@ -65,6 +105,17 @@
+         compose.onNodeWithTag("rosary_options_sheet").assertDoesNotExist()
+         compose.onNodeWithTag("next_bead_button").assertIsDisplayed()
+     }
++    @Test @Config(qualifiers = "w800dp-h360dp-land-xhdpi") fun voicesStayOnTheFirstScreenAt800x360() {
++        heightDp = 360
++        launch()
++        compose.onNodeWithTag("rosary_options_button").performClick()
++        settle()
++        compose.onNodeWithTag("rosary_voice_mode_picker").assertIsDisplayed()
++        assertVoicesFitTheFirstScreen(800, 360)
++        compose.onNodeWithTag("rosary_large_bead_feedback").performScrollTo().assertIsDisplayed()
++        compose.onNodeWithTag("sheet_close").performClick()
++        compose.onNodeWithTag("rosary_options_sheet").assertDoesNotExist()
++    }
+     @Test fun mysteriesStayNormalAndTheFullMysteryUsesTheWideSheet() {
+         launch()
+         compose.onNodeWithTag("rosary_mystery_picker").performScrollTo().performClick()

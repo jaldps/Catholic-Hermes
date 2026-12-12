@@ -1,0 +1,41 @@
+--- a/app/src/test/java/com/example/LandscapeFoundationsTest.kt
++++ b/app/src/test/java/com/example/LandscapeFoundationsTest.kt
+@@ -133,4 +133,38 @@
+         compose.onNodeWithContentDescription("Catholic1").assertIsDisplayed()
+         compose.onNodeWithText("Orar").assertIsDisplayed()
+     }
++
++    /** CATHOLIC1.md §5.1: one banner height for every header wrapper; largeTitle on a root, title1 below it. */
++    @Test @Config(qualifiers = "w411dp-h891dp-xhdpi") fun everyHeaderWrapperSharesTheCatholic1BannerAndRanksItsTitle() {
++        compose.setContent { SanctaFidesTheme(reduceMotion = true) {
++            val frame = androidx.compose.runtime.remember { ScreenFrame().apply {
++                edgeToEdge = true; insets = PaddingValues(top = 24.dp)
++            } }
++            androidx.compose.runtime.CompositionLocalProvider(LocalScreenFrame provides frame) {
++                Column {
++                    AppHeroHeader("heroes/lumen/prayers_lily.jpg", "Orar", modifier = Modifier.testTag("hero_header"), titleTag = "hero_title")
++                    AppDetailHeader("Padre Nuestro", modifier = Modifier.testTag("detail_header"),
++                        assetPath = "heroes/lumen/prayers_lily.jpg", titleTag = "detail_title")
++                    AppLargeTitleHeader("Leer", modifier = Modifier.testTag("large_header"), titleTag = "large_title")
++                }
++            }
++        } }
++        compose.runOnUiThread { LandscapeInsetsHarness.dispatch(compose.activity, 891) }
++        compose.waitForIdle()
++        val d = compose.density.density
++        listOf("hero", "detail", "large").forEach { name ->
++            val header = compose.onNodeWithTag("${name}_header").fetchSemanticsNode().boundsInRoot
++            val title = compose.onNodeWithTag("${name}_title").fetchSemanticsNode().boundsInRoot
++            val gap = (title.top - header.top) / d
++            assertTrue("$name: title sits just below the 176 dp banner, gap=$gap dp", gap >= 176f && gap <= 176f + 8f)
++            assertTrue("$name: title stays inside its header", title.bottom <= header.bottom)
++        }
++        val hero = compose.onNodeWithTag("hero_title").fetchSemanticsNode().boundsInRoot.height
++        val detail = compose.onNodeWithTag("detail_title").fetchSemanticsNode().boundsInRoot.height
++        val large = compose.onNodeWithTag("large_title").fetchSemanticsNode().boundsInRoot.height
++        assertEquals("a section root takes the same rank through either wrapper", hero, large, 1f)
++        assertTrue("largeTitle (root) is taller than title1 (below a root): $hero vs $detail", hero > detail)
++        // The logotype marks a section root only: the hero and the large-title header carry it, the detail header does not.
++        assertEquals(2, compose.onAllNodesWithContentDescription("Catholic1").fetchSemanticsNodes().size)
++    }
+ }

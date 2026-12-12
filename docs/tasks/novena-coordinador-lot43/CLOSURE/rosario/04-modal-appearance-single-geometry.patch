@@ -1,0 +1,29 @@
+--- a/app/src/test/java/com/example/LandscapeModalTest.kt
++++ b/app/src/test/java/com/example/LandscapeModalTest.kt
+@@ -79,10 +79,13 @@
+     }
+     @Test fun realAppearanceIsLateralWithAndWithoutKeyboard() {
+         prepare()
++        var rendersCatholic1: Boolean? = null
+         val store = UserPreferencesStore(ApplicationProvider.getApplicationContext<Application>())
+         val prefs = runBlocking { store.preferences.first() }.copy(designLanguage = identity.id, language = AppLanguage.ES, darkModeSetting = "LIGHT", fontSizeScale = 1f)
+         compose.setContent { SanctaFidesTheme(designLanguage = identity.id, darkModeSetting = "LIGHT", reduceMotion = true) {
+             CompositionLocalProvider(LocalInspectionMode provides true, LocalPreferencesStore provides store) {
++                val design = com.example.ui.theme.LocalAppDesign.current
++                SideEffect { rendersCatholic1 = design.isCatholic1 }
+                 Box(Modifier.fillMaxSize()) {
+                     backdrop!!.Content(com.example.ui.AppDestination.PRAYERS, identity)
+                     GuiCustomizerModal(store, prefs, AppLanguage.ES) {}
+@@ -94,6 +97,12 @@
+             val b = bounds("gui_customizer_sheet")
+             assertEquals((width * .5f).coerceIn(360f, 480f), b.width, 1f)
+             assertEquals(width - 8f, b.right, 1f)
++            // One sheet geometry for every stored id: it never bleeds past the 32 dp top or 24 dp bottom margins.
++            assertTrue("stored id ${identity.id} must render the Catholic1 design", rendersCatholic1 == true)
++            if (!ime) {
++                assertTrue("sheet top >= 32 dp: $b", b.top >= 32f - 1f)
++                assertTrue("sheet bottom <= ${height - 24f} dp: $b", b.bottom <= height - 24f + 1f)
++            }
+             if (ime) assertTrue(b.bottom <= height * .44f)
+             compose.onNodeWithTag("sheet_close").assertIsDisplayed().assertHasClickAction()
+             if (!ime) auditSheetVerticalGap("gui_customizer_sheet")

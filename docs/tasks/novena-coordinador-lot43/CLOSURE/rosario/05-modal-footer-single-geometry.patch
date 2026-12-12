@@ -1,0 +1,21 @@
+--- a/app/src/test/java/com/example/LandscapeModalTest.kt
++++ b/app/src/test/java/com/example/LandscapeModalTest.kt
+@@ -112,7 +112,10 @@
+     @Test fun sheetFooterMovesToTheHeaderAndFocusedFieldIsAboveTheKeyboard() {
+         prepare()
+         var query by mutableStateOf("")
++        var rendersCatholic1: Boolean? = null
+         compose.setContent { SanctaFidesTheme(designLanguage = identity.id, darkModeSetting = "LIGHT", reduceMotion = true) {
++            val design = com.example.ui.theme.LocalAppDesign.current
++            SideEffect { rendersCatholic1 = design.isCatholic1 }
+             Box(Modifier.fillMaxSize()) {
+                 backdrop!!.Content(com.example.ui.AppDestination.PRAYERS, identity)
+                 AppSheet({}, title = "Buscar oraciones", tag = "modal_sheet", footer = {
+@@ -126,6 +129,7 @@
+         inset()
+         val actionBefore = bounds("modal_action")
+         val expected = androidx.compose.ui.geometry.Rect(width * .5f - 8f, 32f, width - 8f, height - 24f)
++        assertTrue("stored id ${identity.id} must render the Catholic1 design", rendersCatholic1 == true)
+         assertFalse("SHEET_GEOMETRY: ${bounds("modal_sheet")} vs $expected", LandscapeAuditRules.wrongSheet(bounds("modal_sheet"), expected))
+         compose.onNode(hasSetTextAction()).performTextInput("Padre")
+         inset(true)
