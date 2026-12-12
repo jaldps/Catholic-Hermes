@@ -376,3 +376,13 @@ Base 86ce7ff5. Trece activos modificados y 127 ratificada en procedencia/matriz;
 En ejecución de la nueva delegación editorial de Jose, Cartaya (siglo XVIII) y Vilariño (1923) pasan a una misma familia en ES/EN/PT. 36 cuerpos diarios ES/EN y 16 precisiones pastorales nuevas, con oraciones PT preservadas; dos assembleDebug, 39 métodos distintos aprobados, 44 ejecuciones, 15 XML. Índice 264, matriz 792, 256 hashes y 768 pares; sin doble crédito ritual. Se mantienen 143 activa, 232 suspendida y las ocho protecciones. Nuevos encargos a Codex y Coordinador publicados en d25b3fea; recepción parcial aún no integrada en este corte. 127: nueva evidencia de derechos, no se declara sustitución. No se declara cierre interno global.
 
 [Expediente y verificador](novena-source-evidence/r2-owner-historical-translations-2026-12-12/README.md) · [Seis fases](novena-source-evidence/r2-owner-historical-translations-2026-12-12/phase-closeout.md).
+
+### Corte sucesor — fórmulas completas de Guadalupe (238) y alternativa Frassati
+
+Tras b16ffb17 se recibe el cuerpo exacto de Codex para 238: 825 jornadas-idioma con Padre Nuestro, Avemaría y Gloria escritos y obligatorios por decisión local, conservando los 11 párrafos originales y sin duplicar narración. Seis clases dirigidas, 13 métodos aprobados, assembleDebug satisfactorio, seis XML y tres marcadores. Inventario comparable: 611/611 pares, 7171 jornadas-idioma (609/611 y 6621 previos + EN/PT 550; ES 275 separado). Sin crédito por mera navegación ni certificación documental. Los derechos de la oración moderna siguen pendientes.
+
+Expediente: novena-source-evidence/r2-codex-238-written-2026-12-12/README.md; índice sucesor de 264 entradas y 792 filas de matriz; verificador del corte.
+
+127: candidato completo ES/EN/PT (27 reflexiones propias, oración histórica de 1839, método general de Mach 1897, tres ciclos escritos), no activo. Véase novena-source-evidence/r2-frassati-historical-candidate-2026-12-12/README.md. No se confunde una adaptación editorial con una edición histórica dedicada a Frassati.
+
+Codex entrega final c2c6de1955daf5b5bd8684b4534c976e3d0f8d99: seis candidatos trilingües 077/104/176/178/195/213, propuesta 215 (Gloria explícito D3–9) y comprobación 255 sin orden supuesto; pendientes de recepción/validación, no se cuentan como activos restaurados. Coordinador fbb91ce7a9a0334a367eea17935907e2dfe93752: tabla de 32 reservas y propuestas Rosario/Catholic1 sobre corte previo, sujetas a conciliación. No consta aún una entrega posterior de las nuevas tareas documentales. El proyecto no se declara internamente cerrado; tampoco se autorizan contactos, hardware, versión, firma, publicación ni integración oficial.

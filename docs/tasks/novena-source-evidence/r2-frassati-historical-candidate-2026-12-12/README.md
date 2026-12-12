@@ -1,0 +1,5 @@
+# 127 — alternativa editorial trilingüe, no instalada
+
+Fuentes y 27 reflexiones originales: source-and-reflections.json. Método general de José Mach (1897, pp. 183–185), oración genérica al santo patrono de The Family Prayer-Book (1839, pp. 157–158) adaptada al nombre, traducción propia ES/PT, nueve bienaventuranzas. No se atribuye el formulario histórico a Frassati ni se copia la novena moderna de Deeter. El texto moderno brasileño sigue instalado hasta validar la sustitución. El PDF diocesano italiano identifica derechos de terceros; la ausencia de aviso en otro sitio no acredita permiso.
+
+BuildFrassatiCandidate.ps1 produce 127-candidate.json (SHA256 dfedad41c27033656277a1ed45bb5c0e852f4fc9e956de174186c31f8ebd1a8f). Nueve días por lengua, tres ciclos F/H/G completos escritos, oración común y petición. El orden alternado es decisión editorial local. Verificación estática de 27 cuerpos no vacíos y diferenciados por día. Falta crítica independiente, ajuste de controles por huella, transiciones de pruebas de la familia anterior, procedencia, matriz, fixture y compilación dirigida. No se acredita cobertura ritual de este candidato.

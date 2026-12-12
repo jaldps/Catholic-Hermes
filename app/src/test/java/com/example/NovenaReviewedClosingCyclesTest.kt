@@ -138,7 +138,7 @@ class NovenaReviewedClosingCyclesTest {
         assertEquals(1, excludedLanguages)
     }
 
-    @Test fun guadalupeRequiredNamedPrayersRemainUnexpandedInAudio() {
+    @Test fun guadalupeRequiredWrittenPrayersRemainLiteralInAudio() {
         // Brendan's legacy body with the embedded source credit is covered separately.
         for (id in listOf("novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe")) {
             val n = catalog.preload(id)
@@ -150,7 +150,7 @@ class NovenaReviewedClosingCyclesTest {
                 assertEquals(1, blocks.size)
                 assertEquals(6, blocks.single().paragraph)
                 assertEquals(3, blocks.single().steps.size)
-                assertTrue(blocks.single().writtenParagraphs.isEmpty())
+                assertEquals(listOf(7, 8, 9), blocks.single().writtenParagraphs)
                 assertEquals(raw, novenaNarrationText(id, lang, raw))
             }
         }
