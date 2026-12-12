@@ -71,3 +71,16 @@ el inventario.
   rama conserva las excepciones protegidas y la historia de 143/232.
 
 Ad maiorem Dei gloriam.
+
+## Compatibilidad con la R2 recibida durante el trabajo
+
+Al finalizar, `b16ffb1739ecc264b2016691caf0db1c365a7cb9` ya contenía Cartaya
+y Vilariño. Se comprobó la aplicación conjunta de los cinco archivos
+operativos en un índice aislado. La aplicación directa del diff detecta
+el contexto cambiado de `NovenaLot61Sequences.kt`; la aplicación de tres
+vías termina limpia y conserva ambos frentes. La fusión verificada de
+ese archivo tiene blob Git `dc2b3e096a6983fdd1c324eae043698ddb25ca3f`.
+Desde la rama de integración, Chaty puede usar el diferencial acotado
+`git diff fee2bfd7 ext/novena-codex-r2-historical-completion -- app/src | git apply --index --3way`
+después de traer las referencias y comprobar el árbol limpio. El árbol
+compartido y R2 quedaron fuera de esta prueba.
