@@ -36,7 +36,7 @@ class NovenaOptionalPrayerUiTest {
         } finally { bitmap.recycle() }
     }
 
-    @Test fun namedPrayersRemainInAudioWithoutAnOmissionOption() {
+    @Test fun writtenPrayersRemainInAudioWithoutAnOmissionOption() {
         val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
             .preload("novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe")
         val language = mutableStateOf(AppLanguage.ES)
@@ -56,6 +56,9 @@ class NovenaOptionalPrayerUiTest {
             compose.runOnIdle { language.value = lang }
             compose.onNodeWithTag("novena_listen_button").performClick()
             if (n.days.first().requiresEditorialContext(lang)) {
+                compose.onNodeWithTag("sheet_close").performClick()
+                compose.runOnIdle { assertNull(speaking.value); assertEquals(0, completions) }
+                compose.onNodeWithTag("novena_listen_button").performClick()
                 compose.onNodeWithTag("novena_context_listen").performClick()
             }
             compose.onNodeWithTag("novena_optional_audio").assertDoesNotExist()
@@ -63,7 +66,7 @@ class NovenaOptionalPrayerUiTest {
                 assertEquals(n.days.first().prayer.get(lang), narrated)
                 assertEquals(0, completions)
             }
-            capture("r2-owner-238-${lang.code}-named-prayers")
+            capture("r2-owner-238-${lang.code}-written-prayers")
             compose.onNodeWithTag("novena_listen_button").performClick()
             compose.runOnIdle { assertEquals(index + 1, stops); assertNull(speaking.value) }
         }

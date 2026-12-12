@@ -5,9 +5,9 @@ import com.example.data.models.AppLanguage
 // Lot 61: exact local bodies, including previously unguarded written cycles.
 private val lot61Sequences = mapOf(
     "novena-a-san-benito-de-nursia|pt" to ReviewedSequence(setOf("f0d309a78f28f900712b9884558ad8e8768f314475adc1cab8697727128db614"), listOf(SequenceBlock(5, "HHH", listOf(6, 7, 8)), SequenceBlock(10, "FHG", listOf(11, 12, 13))), emptyList(), emptyList()),
-    "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe|pt" to ReviewedSequence(setOf("1c24f6cf4ac8818cbd13d54633928b885a983d45edae111d90ceb53c05bcf0bd"), listOf(SequenceBlock(6, "FHG", listOf())), emptyList(), emptyList()),
-    "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe|en" to ReviewedSequence(setOf("97011189181133a5b22407b7c474aec45fdddfc52e68f77aaedbaa154778b2a6"), listOf(SequenceBlock(6, "FHG", listOf())), emptyList(), emptyList()),
-    "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe|es" to ReviewedSequence(setOf("367a30189beca2bbbeb4e4977c2080dacdf97e7066a0716ed82f8e59e2061538"), listOf(SequenceBlock(6, "FHG", listOf())), emptyList(), emptyList()),
+    "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe|pt" to ReviewedSequence(setOf("43d1c152657cac700fdf40886c251faf8a1d05d257b1e7c36e1fd384fe9047e5"), listOf(SequenceBlock(6, "FHG", listOf(7, 8, 9))), emptyList(), emptyList()),
+    "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe|en" to ReviewedSequence(setOf("e26e652f7bbfd79657a2eb9498ae0972fe1c719cf67dc55d27a83ab203fe5096"), listOf(SequenceBlock(6, "FHG", listOf(7, 8, 9))), emptyList(), emptyList()),
+    "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe|es" to ReviewedSequence(setOf("6b0850bec21e98768b18c955697b43b67e9689018012a5f56eb696cb67ed67e5"), listOf(SequenceBlock(6, "FHG", listOf(7, 8, 9))), emptyList(), emptyList()),
     "novena-a-san-ignacio-de-loyola|en" to ReviewedSequence(setOf("d31424dca4f39cab32853ba664a07d65d8e9ea91e36243f393dcf2ca5171e0f0"), listOf(SequenceBlock(2, "F", listOf())), listOf(SequenceEdit(2, "F")), emptyList()),
     "novena-a-san-ignacio-de-loyola|pt" to ReviewedSequence(setOf("51db61621e61980232089f026e5bced2ab91800dadb707767e5414671bbae1ce"), listOf(SequenceBlock(2, "F", listOf())), listOf(SequenceEdit(2, "F")), emptyList()),
     "novena-a-san-juan-bosco|en" to ReviewedSequence(setOf("bd581d612ded132bf436cceea510ff10c411a961465bba46799d55c4d7514e0d"), listOf(SequenceBlock(5, "FHG", listOf(6, 7, 8))), listOf(), emptyList()),
