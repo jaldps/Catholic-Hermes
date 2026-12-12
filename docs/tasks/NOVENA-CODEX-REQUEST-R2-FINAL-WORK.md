@@ -1,0 +1,58 @@
+# Chaty → Codex — segundo encargo: resolución material y entrega final R2
+
+**Mandato de Jose, 12-XII-2026.** Se autoriza reactivar a Codex; el Coordinador permanece descansando. Chaty mantiene la tutela, integración y validación central. Este encargo amplía el anterior, no lo repite ni modifica el buzón oficial de CatholicGPT.
+
+## Base y briefing obligatorio
+
+- Trabajar desde R2 exacta `2ba6984a1f96955e15a72806312a1fffe583db70` (origin/ext/novena-restoration-r2). Entrega anterior de Codex: `ff130845d4015eb076a33b59c9a711039e906c5b`. El candidato opcional 238 ES se integró y probó en 27c8e4a4; no volver a implementarlo.
+- Leer [mandato de seis fases](NOVENA-EXCELLENCE-PROJECT.md), [informe R2](NOVENA-RESTORATION-R2-REPORT.md), [fase V](NOVENA-PHASE5-REPORT.md), EDITORIAL-RULES-1.8.md §2, [primer encargo](NOVENA-CODEX-REQUEST-R2-CLOSURE.md), [tu entrega](novena-codex-r2-closure/REPORT.md), [LOT43](NOVENA-COORDINATOR-REQUEST-LOT43.md), [índice de cierre y decisiones de fuente](novena-source-evidence/r2-closeout-index-2026-12-12/README.md), [recotejos](novena-source-evidence/r2-documentary-reconciliation-2026-12-12/) y [último cambio](novena-source-evidence/r2-citation-clarity-2026-12-12/README.md).
+- Consultar el Coordinador en 58ffb453 (LOT43 P1) y 85d3ddd190571361b318363620efbe4c69bb6f5e (P2), ruta docs/tasks/novena-coordinador-lot43/. Especialmente matriz, discrepancias y los informes de traducción. No integrar ramas completas.
+- Alcance histórico: 264 entradas, 3224 jornadas, 792 filas; R2: 256 activos, 768 pares, 24 excluidos. Cobertura ritual 591/591 ordinarios (5319 jornadas-idioma), 18/20 especiales (1302), 609/611 (6621), 550 reservadas 238 EN/PT. Los 157 fuera del inventario ya examinados no equivalen a 157 fallos. 18 omisiones + 14 enlaces; no confundir con cohorte original de 32 omisiones. D05/D16/D17 ya resueltos (162 cotejos, 33 actuales exactos, 129 diferencias reversibles). 267 contextos previos más nueve de 270; nueve campos de patronazgo 005/122/143.
+- Chaty asume las 32 reservas documentales, las prioridades de fuentes/permisos, doctrina/pastoral y expediente central. Codex recibe los cinco bloques siguientes. No delegar al Coordinador ni exigir su intervención mientras descansa.
+
+## A. Requisitos rituales pendientes (fases II/V)
+
+1. Resolver orden de 009 EN, 015 PT, 082 ES, 192 ES y 255 ES/EN/PT mediante rúbrica explícita y testigo de la misma recensión. En 010 ES y 099 ES partir de source-decisions.md: cuatro Salves no equivalen a cuatro Avemarías; otro orden de la colecta no demuestra el local. Buscar solo vías nuevas, no repetir las ya agotadas. En 255 D1 hay una instrucción de tres PN y tres AM, no seis fórmulas desarrolladas ni orden interno demostrado; no expandir D2–9.
+2. Separar defecto reproducible, opción, texto literal y ambigüedad documental. No automatizar donde no haya orden atestiguado. 055 PT y 096 ES siguen condicionados a identidad/fórmula/testigo: comunicar vías inéditas a Chaty, sin investigar en paralelo su familia ni importar cuerpos.
+3. Implementar candidatos funcionales exclusivamente para defectos demostrados, con guardas por ID/lengua/jornada/huella, fallo cerrado, orden, progreso y narración literal. Incluir positivos y negativos; no acreditar nuevos rituales por mera presentación, duración o navegación.
+
+## B. Calidad lingüística y semántica (fase III)
+
+1. Recuperar los 56 IDs con diferencias estructurales y 29 indicios numéricos de LOT43 P2. Contrastar los no resueltos mediante párrafos correspondientes, testigo y recensión por idioma. Identificar denominador y evitar duplicación con recotejos D05/D16/D17, 127, notas 270 y los descartes documentados de 005 PT D3, 126 PT, 098 EN, 141 EN, 274 EN, 235 PT, 072 y 243. No equiparar números escritos en palabras con omisiones.
+2. Priorizar negaciones, sujeto/agente, destinatario, términos teológicos, citas bíblicas, cantidades rituales y lagunas verdaderas. Distinguir divergencia de edición de error de traducción, incluyendo 221 D9 (ya documentada, requiere edición base), 275 PT (no normalizar testigo histórico sin evidencia). En 243 EN/PT no añadir séptima respuesta; 046, 212, 215 quedan reservados.
+3. Entregar cambios lingüísticos reproducibles en archivos candidatos o patches separados del código, con antes/después, fuente exacta, edición y página/párrafo, motivo y alcance. Guardar prayer/meditation en coherencia cuando realmente corresponda; no alterarlos por aceptabilidad pastoral ni imponer otra recensión. No incorporar traducciones de derechos inciertos; no inferir permiso. Si un hallazgo requiere decisión editorial, presentarlo como propuesta sin aplicar. Chaty coordinará los cambios de activos, procedencia, fixture y matriz.
+4. Extender el contraste a títulos, referencias, patronazgos y metadatos de las entradas con hallazgos materiales; distinguir intención devocional de patronazgo acreditado. No reabrir 005/122/143 ya corregidas salvo evidencia contraria concreta. Si una discrepancia es solo estilo o variante legítima, disponerla sin reescritura. No convertir una lista de indicios en declaración de revisión integral.
+
+## C. Regresiones funcionales de extremo a extremo (LOT43 P3.15, fase V)
+
+1. Revisar riesgos que el examen de funciones puras anterior no cubre: identidad de progreso por novena/jornada, cambio de lengua/día, reentrada, navegación atrás, rotación, restauración tras recreación, backup/restore y alias legacy. Casos críticos: 024 segmentos independientes y oración intermedia, 016 enlace contextual sin avanzar Rosario, 238 ES selector opcional y cancelación, 232 suspendida, 143 activa. Revisar AtomicPersonalProgressTest, BackupCoreTest, NovenaProgressTest y pruebas relacionadas antes de añadir redundancias.
+2. Seguir el flujo de TTS real hasta el gestor (sin afirmar audio audible): pausa, interrupción, cancelación de aviso, inicio/fin, cambio de idioma, filtro de URL, texto compartido, llamadas duplicadas y callbacks obsoletos. Verificar que leer/escuchar no marca cumplimiento accidental. No duplicar la comprobación de idioma ya resuelta en tu informe salvo nuevo defecto.
+3. Duraciones/calendario: comprobar transiciones fin/comienzo y restauración de 218/219/237 y restantes especiales solo donde falte prueba relevante; incluir 237 D10 Memorare escrito una vez, 238 ES 275 días, 238 EN/PT reservadas, 265 cantada. Revisar zona/fecha y recordatorios sin alterar la liturgia ni el contenido. No añadir contadores por duración.
+4. Lectura accesible y estados: navegación por teclado/semántica, orden del contexto previo, retorno del lector al dock, alto contraste, fuentes grandes y horizontal. No duplicar las pruebas acreditadas de 024 ni el candidato 238; centrarse en transiciones aún no cubiertas. Registrar reproducción concreta y corrección mínima si aparece un defecto. No afirmar TalkBack físico a partir de Robolectric.
+5. Entregar tests focalizados que fallen antes de cada corrección y pasen después, más positivos/negativos donde proceda. No exigir refactorización general. Si la función es correcta y ya hay evidencia suficiente, citarla y pasar al siguiente frente.
+
+## D. Rosario horizontal (LOT43 P3.13, fase V)
+
+Jose indica que el Coordinador descansa. Chaty reasigna a Codex la parte técnica pendiente de P3.13, sin reactivar al Coordinador. Antes de tocar código, localizar cualquier entrega P3 existente en las referencias accesibles y contrastarla con R2. Si ya existe candidato, revisarlo y adaptar solo lo necesario.
+
+- Reproducir el problema probable de RosaryLandscapeSheet con medición de rectángulos picker/viewport a 891×411 y 800×360, revisar fuentes grandes y continuidad de vertical. Distinguir problema de geometría de captura o de arnés. Preparar corrección mínima únicamente si se reproduce.
+- Revisar los cinco tests obsoletos de identidad Catholic1/alias según LOT43 P3.13: conservar cobertura positiva, no aumentar umbrales sin medición ni eliminar casos. No cambiar recursos, arte, branding o navegación ajenos.
+- Proteger Rosario externo y sesiones de novenas: ningún cambio puede fusionar el progreso de 024 ni convertir 016 en recitación. Entregar arnés de capturas correctas de raíz/dialog, pruebas de geometría, interacción y accesibilidad, con limitaciones de emulación.
+
+## E. Preparación técnica del cierre (fase VI)
+
+1. Contrastar entregas P1/P2 de Coordinador y entrega anterior de Codex con HEAD R2: por candidato/hallazgo, indicar aplicado exacto, aplicado con adaptación, resuelto de otro modo, reservado o no aplicable, con commit/ruta/prueba. No repetir investigación de las 32 reservas de Chaty. Si detectas un candidato utilizable no incorporado, entregar diff mínimo y evidencia para revisión.
+2. Comprobar coherencia técnica entre índice histórico 264, matriz 792, fixture, procedencia, cobertura y evidencias del cierre. El índice de 01dfd3bf es un snapshot con deltas posteriores; proponer mecanismo reproducible para regenerar índice final sin modificar verificadores históricos. Revisar alcance y trazabilidad de permisos/ratificaciones, sin declararlos adquiridos.
+3. Preparar un manifiesto de aceptación técnica final: invariantes, clases exactas para pruebas dirigidas de cambios nuevos, pasos de verificación estática, validación física pendiente, requisitos de integración oficial y verificación posterior de APK. No repetir suites históricas ni sustituir la crítica independiente por autorrevisión.
+
+## Límites, rama y entrega
+
+Trabajar en checkout/copia aislada, desde la base fijada. Publicar resultados en una rama propia nueva `ext/novena-codex-r2-final-work` (no alterar la entrega previa ni R2); carpeta docs/tasks/novena-codex-r2-final-work/ con REPORT.md y candidatos separados por bloque, base exacta y diffs aplicables. Si tu entorno no permite esa rama, comunicar el impedimento y entregar por la vía aislada acordada, nunca escribir R2. La única rama de integración de Chaty es ext/novena-restoration-r2.
+
+No ejecutar Gradle en el árbol compartido ni en paralelo: Chaty centraliza bajo mutex Windows Global\CatholicHermesGradle, --max-workers=1 y --tests por clase. Entregar arneses exactos; las comprobaciones puras aisladas pueden ejecutarse sin Gradle y declararse con su alcance. Si se necesita Gradle, solicitar coordinación antes de ejecutarlo. No repetir lotes históricos ni manipular hardware. Preservar evidencias de primeros fallos, XML originales, hashes, timestamps y capturas.
+
+No tocar 012/262/263/267/268/269/271/276, flags H, siete modificaciones ajenas ni tools/hermes-preview.gradle. Mantener 143 activa, 232 suspendida (144 jornadas históricas), 212 veinte propuestas sin ratificar, 215 familia/orden/permiso, 046 ES/PT, 238 EN/PT, 265 cantada y las variantes auténticas. No reabrir Calungsod/Chiquinquirá sin nueva evidencia de misma recensión y reutilización. No contactar titulares ni autoridades, ratificar decisiones, integrar CatholicGPT, versionar, firmar ni publicar.
+
+Entregar RESULT / CHANGES / VALIDATION / BLOCKERS, un registro por bloque y defecto con estado, ID/lengua/día, fuente, ancla, SHA, prueba antes/después, archivos y dependencias. Distinguir pruebas ejecutadas de propuestas/citadas. Entregar candidatos independientes a medida que estén listos mediante commits normales y comunicar a Jose/Chaty URL exacta de informe y SHA; no esperar a que un bloqueo externo se resuelva. No presentar como terminado lo que solo se ha investigado. Chaty revisará e integrará selectivamente.
+
+**Meta vinculante:** agotar trabajo interno material de las seis fases, dejar reservas concretas y expediente listo para crítica, ratificación e integración formal. No producir informes sucesivos como sustituto de correcciones. Ad maiorem Dei gloriam.
