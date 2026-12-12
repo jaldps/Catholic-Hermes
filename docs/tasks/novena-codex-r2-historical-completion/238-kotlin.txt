@@ -1,0 +1,9 @@
+Exception in thread "main" java.lang.IllegalStateException: es/1: expected written controls, got []
+	at com.example.ui.screens.Check238Kt.main(Check238.kt:15)
+	at com.example.ui.screens.Check238Kt.main(Check238.kt)
+Traceback (most recent call last):
+  File "<string>", line 4, in <module>
+BrokenPipeError: [Errno 32] Broken pipe
+base exit=1
+825 guarded written cycles and literal narrations, with mutation, wrong ID and count restoration checks
+candidate exit=0

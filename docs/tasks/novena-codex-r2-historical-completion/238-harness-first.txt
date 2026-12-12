@@ -1,0 +1,8 @@
+/tmp/tmp.N4kkKPcCbi/Check238.kt:18:24: error: unresolved reference 'CommonPrayer'.
+        val formulas = CommonPrayer.entries.map { commonPrayerText(it, lang) }
+                       ^^^^^^^^^^^^
+/tmp/tmp.N4kkKPcCbi/Check238.kt:18:51: error: unresolved reference 'commonPrayerText'.
+        val formulas = CommonPrayer.entries.map { commonPrayerText(it, lang) }
+                                                  ^^^^^^^^^^^^^^^^
+/tmp/tmp.N4kkKPcCbi/Check238.kt:18:68: error: unresolved reference 'it'.
+        val formulas = CommonPrayer.entries.map { commonPrayerText(it, lang) }

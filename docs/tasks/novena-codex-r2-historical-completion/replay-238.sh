@@ -10,7 +10,7 @@ src=app/src/main/java/com/example/ui/screens
 lib=${KOTLIN_LIB:?Pass Kotlin 2.2.21 compiler library directory}
 java_bin=${JAVA_BIN:-java}
 git show "$base:app/src/main/java/com/example/data/models/Language.kt" > "$scratch/Language.kt"
-git show "$base:$src/RosaryScreen.kt" | awk 'BEGIN{print "package com.example.ui.screens\nimport com.example.data.models.AppLanguage"} NR>=160&&NR<=164 || NR>=270&&NR<=333' > "$scratch/Common.kt"
+git show "$base:$src/RosaryScreen.kt" | awk 'BEGIN{print "package com.example.ui.screens\nimport com.example.data.models.AppLanguage"} NR>=160&&NR<=165 || NR>=271&&NR<=334' > "$scratch/Common.kt"
 while IFS= read -r path; do
     file=${path##*/}
     case "$file" in
