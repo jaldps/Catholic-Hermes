@@ -19,11 +19,12 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
     }
     // These exact-body rules distinguish written controls from missing audio
     // formulas. Only their explicit edits run, even in a mixed sequence.
-    if (hasReviewedSequence(id, language) || hasLot61Sequence(id, language) || hasLot62Sequence(id, language)) {
+    if (hasReviewedSequence(id, language) || hasLot61Sequence(id, language) || hasLot62Sequence(id, language) || hasLot64Sequence(id, language)) {
         val rule = (when {
             hasReviewedSequence(id, language) -> reviewedSequence(id, language, paragraphs)
             hasLot61Sequence(id, language) -> lot61Sequence(id, language, paragraphs)
-            else -> lot62Sequence(id, language, paragraphs)
+            hasLot62Sequence(id, language) -> lot62Sequence(id, language, paragraphs)
+            else -> lot64Sequence(id, language, paragraphs)
         }) ?: return text
         if (blocks.isEmpty()) return text
         if (rule.edits.isEmpty() && rule.responses.isEmpty()) return text
@@ -37,6 +38,18 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
                     else -> return text
                 }
                 commonPrayerText(prayer, language)
+            }
+            // Each Trinity invocation is already written. Develop only its
+            // exact, locally attested final three-prayer rubric.
+            if (id == "novena-a-san-pancracio" && hasLot64Sequence(id, language)) {
+                val suffix = when (language) {
+                    AppLanguage.ES -> " Padrenuestro, Avemaría, Gloria."
+                    AppLanguage.EN -> " Our Father, Hail Mary, Glory Be."
+                    AppLanguage.PT -> " Pai-Nosso, Ave-Maria, Glória."
+                }
+                val original = paragraphs[edit.at]
+                if (edit.at !in 4..6 || !original.endsWith(suffix)) return text
+                edits[edit.at] = listOf(original.removeSuffix(suffix)) + edits.getValue(edit.at)
             }
             // John Paul II: only the three common prayers are prescribed here.
             // The last line is a local, expressly optional chaplet instruction.
