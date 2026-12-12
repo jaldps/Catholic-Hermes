@@ -1,0 +1,4 @@
+marker,id,lang,days,kind
+R2_OWNER,238,es,275,required_named_manual_only
+R2_OWNER,238,en,275,required_named_manual_only
+R2_OWNER,238,pt,275,required_named_manual_only

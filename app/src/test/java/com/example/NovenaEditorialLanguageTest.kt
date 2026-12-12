@@ -18,7 +18,7 @@ class NovenaEditorialLanguageTest {
             "novena-a-san-benito-de-nursia" to listOf(
                 "https://www.ewtn.com/es/oracion/novena-a-san-benito-2022",
                 "https://catholicnovenaapp.com/novenas/st-benedict-novena/",
-                "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-benedito/"),
+                "https://sercatolico.es/devocionario/devociones-varias/estampas-de-santos-y-santas/san-benito-abad/novena-san-benito-abad/novena-19/"),
             "novena-a-san-francisco-de-asis" to listOf(
                 "https://catholicnovenaapp.com/es/novenas/novena-a-san-francisco-de-asis/",
                 "https://archive.org/download/prayerbookreligi00lasauoft/page/n1043.jpg",
@@ -27,17 +27,17 @@ class NovenaEditorialLanguageTest {
                 "https://es.catholic.net/plugins/convertpdf/docs/articulos.php?id=63359",
                 "https://catholicnovenaapp.com/novenas/st-therese-of-lisieux-novena/", null),
             "novena-a-san-juan-bosco" to listOf(
-                "https://www.ewtn.com/es/oracion/novena-a-san-juan-bosco",
+                "https://caballerosdelavirgen.org/wp-content/uploads/2025/01/NOVENA-A-SAN-JUAN-BOSCO.pdf",
                 "https://www.ewtn.com/catholicism/devotions/novena-in-honor-of-st-john-bosco-289",
                 "https://www.ewtn.com/catholicism/devotions/novena-in-honor-of-st-john-bosco-289"),
             "novena-a-san-sebastian" to listOf(
                 "https://catholicnovenaapp.com/es/novenas/novena-a-san-sebastian/",
                 "https://catholicnovenaapp.com/novenas/st-sebastian-novena/",
-                "https://www.paroquiasaosebastiao.org.br/site/novena-de-sao-sebastiao/"),
+                "https://idus.us.es/items/3bb179bd-e034-44d2-a160-d1f0d9cf1206"),
             "novena-al-corazon-sagrado-de-jesus" to listOf(
                 "https://archive.org/details/el-caballero-cristiano-devocionario_compress/page/n349/mode/1up",
                 "https://www.padrepio.org/pray/efficacious-novena/",
-                "https://padrepauloricardo.org/blog/novena-em-honra-ao-sagrado-coracao-de-jesus"),
+                "https://archive.org/details/el-caballero-cristiano-devocionario_compress/page/n349/mode/1up"),
             "novena-al-inmaculado-corazon-de-maria" to listOf(
                 "https://www.ewtn.com/es/oracion/novena-al-inmaculado-corazon-de-maria",
                 "https://catholicnovenaapp.com/novenas/immaculate-heart-of-mary-novena/",

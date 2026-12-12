@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaOptionalPrayerTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T20:18:16.784Z" hostname="JOSE" time="1.346">
+  <properties/>
+  <testcase name="ratifiedNamedPrayersAreNeverSkippedOrExpandedAndAreManuallyCounted" classname="com.example.NovenaOptionalPrayerTest" time="1.34"/>
+  <system-out><![CDATA[R2_OWNER,238,es,275,required_named_manual_only
+R2_OWNER,238,en,275,required_named_manual_only
+R2_OWNER,238,pt,275,required_named_manual_only
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

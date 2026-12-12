@@ -102,8 +102,8 @@ class NovenaPhase3Lot22Test {
         val therese = catalog.preload("novena-a-santa-teresita-del-nino-jesus")
         for (d in benedict.days) {
             assertTrue(d.editorialNote.pt.contains("São Benedito de Palermo"))
-            assertTrue(d.prayer.pt.contains("Pai-Nosso e Ave-Maria e Glória ao Pai."))
-            assertTrue(novenaCountBlocks(benedict.id, AppLanguage.PT, paragraphs(d.prayer.pt)).isEmpty())
+            assertTrue(d.editorialNote.pt.contains("faltam as nove próprias"))
+            assertEquals(listOf(3,3), novenaCountBlocks(benedict.id, AppLanguage.PT, paragraphs(d.prayer.pt)).map { it.steps.size })
         }
         for (d in therese.days) assertTrue(d.editorialNote.en.contains("has not been restored"))
     }

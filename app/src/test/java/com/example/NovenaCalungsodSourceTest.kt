@@ -11,15 +11,15 @@ class NovenaCalungsodSourceTest {
         val source = "https://santoninodecebubasilica.org/pray/9-days-novena-to-st-pedro-calungsod/"
         assertEquals((1..9).toList(), novena.days.map { it.dayNumber })
         assertTrue("external_complete_edition_en" in novena.tags)
-        assertTrue(novena.description.es.contains("Forma abreviada"))
-        assertTrue(novena.description.en.contains("Abridged form"))
-        assertTrue(novena.description.pt.contains("Forma abreviada"))
+        assertTrue(novena.description.es.contains("Forma ampliada"))
+        assertTrue(novena.description.en.contains("Expanded form"))
+        assertTrue(novena.description.pt.contains("Forma ampliada"))
         assertEquals(9, novena.days.map { it.theme.es }.distinct().size)
         assertEquals(9, novena.days.map { it.theme.en }.distinct().size)
         assertEquals(9, novena.days.map { it.theme.pt }.distinct().size)
-        assertEquals(1, novena.days.map { it.prayer.es }.distinct().size)
-        assertEquals(1, novena.days.map { it.prayer.en }.distinct().size)
-        assertEquals(1, novena.days.map { it.prayer.pt }.distinct().size)
+        assertEquals(9, novena.days.map { it.prayer.es }.distinct().size)
+        assertEquals(9, novena.days.map { it.prayer.en }.distinct().size)
+        assertEquals(9, novena.days.map { it.prayer.pt }.distinct().size)
         novena.days.forEach { day ->
             assertEquals(day.prayer, day.meditation)
             assertEquals(source, day.editorialSourceUrl)
@@ -31,7 +31,7 @@ class NovenaCalungsodSourceTest {
         assertEquals("La paz", novena.days[4].theme.es)
         assertTrue(novena.days[4].editorialNote.es.contains("2012"))
         assertTrue(novena.days[7].editorialNote.es.contains("coma"))
-        assertTrue(novena.provenance!!.origin.es.contains("6bf6913e"))
+        assertTrue(novena.provenance!!.origin.es.contains("Jose"))
         assertTrue(source in novena.provenance!!.sources)
     }
 }

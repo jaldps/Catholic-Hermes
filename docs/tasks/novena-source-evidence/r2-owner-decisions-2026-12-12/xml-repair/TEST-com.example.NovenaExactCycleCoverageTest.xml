@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaExactCycleCoverageTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T20:13:51.323Z" hostname="JOSE" time="1.936">
+  <properties/>
+  <testcase name="supplementalCyclesPreservePreviouslyReviewedInvocationsInPlace" classname="com.example.NovenaExactCycleCoverageTest" time="1.053"/>
+  <testcase name="inventoryExactTriplesOutsideReviewedTables" classname="com.example.NovenaExactCycleCoverageTest" time="0.855"/>
+  <testcase name="becketRestorationPreservesAllReviewedBodiesAndRitual" classname="com.example.NovenaExactCycleCoverageTest" time="0.024"/>
+  <system-out><![CDATA[EXACT_CYCLE,000.json,novena-a-cristo-rey,es,9,9,9,9
+EXACT_CYCLE,000.json,novena-a-cristo-rey,en,9,9,9,9
+EXACT_CYCLE,000.json,novena-a-cristo-rey,pt,9,9,9,9
+EXACT_CYCLE,006.json,novena-a-la-preciosa-sangre,es,9,9,9,9
+EXACT_CYCLE,006.json,novena-a-la-preciosa-sangre,pt,9,9,9,9
+EXACT_CYCLE,008.json,novena-a-la-santa-cruz,es,9,9,9,9
+EXACT_CYCLE,008.json,novena-a-la-santa-cruz,en,9,9,9,9
+EXACT_CYCLE,008.json,novena-a-la-santa-cruz,pt,9,9,9,9
+EXACT_CYCLE,013.json,novena-a-la-virgen-de-los-desamparados,en,9,9,9,9
+EXACT_CYCLE,013.json,novena-a-la-virgen-de-los-desamparados,pt,9,9,9,9
+EXACT_CYCLE,019.json,novena-a-los-martires-ingleses,es,9,9,9,9
+EXACT_CYCLE,019.json,novena-a-los-martires-ingleses,en,9,9,9,9
+EXACT_CYCLE,019.json,novena-a-los-martires-ingleses,pt,9,9,9,9
+EXACT_CYCLE,020.json,novena-a-los-santos-cosme-y-damian,es,9,9,9,9
+EXACT_CYCLE,020.json,novena-a-los-santos-cosme-y-damian,en,9,9,9,9
+EXACT_CYCLE,020.json,novena-a-los-santos-cosme-y-damian,pt,9,9,9,9
+EXACT_CYCLE,021.json,novena-a-los-santos-felipe-y-santiago,es,9,9,9,9
+EXACT_CYCLE,021.json,novena-a-los-santos-felipe-y-santiago,en,9,9,9,9
+EXACT_CYCLE,021.json,novena-a-los-santos-felipe-y-santiago,pt,9,9,9,9
+EXACT_CYCLE,022.json,novena-a-los-santos-inocentes,es,9,9,9,9
+EXACT_CYCLE,022.json,novena-a-los-santos-inocentes,en,9,9,9,9
+EXACT_CYCLE,022.json,novena-a-los-santos-inocentes,pt,9,9,9,9
+EXACT_CYCLE,023.json,novena-a-maria-auxiliadora,es,9,9,9,9
+EXACT_CYCLE,023.json,novena-a-maria-auxiliadora,en,9,9,9,9
+EXACT_CYCLE,023.json,novena-a-maria-auxiliadora,pt,9,9,9,9
+EXACT_CYCLE,027.json,novena-a-nuestra-senora-de-champion,es,9,9,9,9
+EXACT_CYCLE,027.json,novena-a-nuestra-senora-de-champion,en,9,9,9,9
+EXACT_CYCLE,027.json,novena-a-nuestra-senora-de-champion,pt,9,9,9,9
+EXACT_CYCLE,028.json,novena-a-nuestra-senora-de-czestochowa,es,9,9,9,9
+EXACT_CYCLE,028.json,novena-a-nuestra-senora-de-czestochowa,en,9,9,9,9
+EXACT_CYCLE,028.json,novena-a-nuestra-senora-de-czestochowa,pt,9,9,9,9
+EXACT_CYCLE,030.json,novena-a-nuestra-senora-de-la-buena-salud,es,9,9,9,9
+EXACT_CYCLE,030.json,novena-a-nuestra-senora-de-la-buena-salud,en,9,9,9,9
+EXACT_CYCLE,030.json,novena-a-nuestra-senora-de-la-buena-salud,pt,9,9,9,9
+EXACT_CYCLE,047.json,novena-a-san-alberto-magno,en,9,9,9,9
+EXACT_CYCLE,051.json,novena-a-san-andres-avelino,es,9,27,27,9
+EXACT_CYCLE,051.json,novena-a-san-andres-avelino,en,9,27,27,9
+EXACT_CYCLE,051.json,novena-a-san-andres-avelino,pt,9,27,27,9
+EXACT_CYCLE,054.json,novena-a-san-antonio-maria-claret,en,9,9,9,9
+EXACT_CYCLE,071.json,novena-a-san-esteban,es,9,9,9,9
+EXACT_CYCLE,071.json,novena-a-san-esteban,en,9,9,9,9
+EXACT_CYCLE,071.json,novena-a-san-esteban,pt,9,9,9,9
+EXACT_CYCLE,073.json,novena-a-san-felipe-neri,es,9,9,9,9
+EXACT_CYCLE,073.json,novena-a-san-felipe-neri,en,9,9,9,9
+EXACT_CYCLE,073.json,novena-a-san-felipe-neri,pt,9,9,9,9
+EXACT_CYCLE,098.json,novena-a-san-juan-de-dios,es,9,9,9,9
+EXACT_CYCLE,098.json,novena-a-san-juan-de-dios,en,9,9,9,9
+EXACT_CYCLE,098.json,novena-a-san-juan-de-dios,pt,9,9,9,9
+EXACT_CYCLE,100.json,novena-a-san-juan-diego,es,9,9,9,9
+EXACT_CYCLE,100.json,novena-a-san-juan-diego,en,9,9,9,9
+EXACT_CYCLE,100.json,novena-a-san-juan-diego,pt,9,9,9,9
+EXACT_CYCLE,104.json,novena-a-san-judas-tadeo,en,9,9,9,9
+EXACT_CYCLE,110.json,novena-a-san-luis-maria-de-montfort,es,9,9,9,9
+EXACT_CYCLE,110.json,novena-a-san-luis-maria-de-montfort,en,9,9,9,9
+EXACT_CYCLE,110.json,novena-a-san-luis-maria-de-montfort,pt,9,9,9,9
+EXACT_CYCLE,114.json,novena-a-san-martin-de-tours,es,9,9,9,9
+EXACT_CYCLE,114.json,novena-a-san-martin-de-tours,en,9,9,9,9
+EXACT_CYCLE,114.json,novena-a-san-martin-de-tours,pt,9,9,9,9
+EXACT_CYCLE,135.json,novena-a-san-vicente-ferrer,es,9,9,9,9
+EXACT_CYCLE,135.json,novena-a-san-vicente-ferrer,en,9,9,9,9
+EXACT_CYCLE,135.json,novena-a-san-vicente-ferrer,pt,9,9,9,9
+EXACT_CYCLE,154.json,novena-a-santa-elena,es,9,9,9,9
+EXACT_CYCLE,154.json,novena-a-santa-elena,pt,9,9,9,9
+EXACT_CYCLE,229.json,novena-de-la-presentacion-de-la-virgen-maria,es,9,9,9,9
+EXACT_CYCLE,229.json,novena-de-la-presentacion-de-la-virgen-maria,en,9,9,9,9
+EXACT_CYCLE,229.json,novena-de-la-presentacion-de-la-virgen-maria,pt,9,9,9,9
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

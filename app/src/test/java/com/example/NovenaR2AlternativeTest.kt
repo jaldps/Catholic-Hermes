@@ -64,9 +64,7 @@ class NovenaR2AlternativeTest {
 
     @Test fun originalFamiliesAreRecoveredExactlyWithoutClaimingCompleteRestoration() {
         val cases = listOf(
-            Triple("novena-a-san-juan-bosco", AppLanguage.ES, "004a9b0ac101ae77fe2b6d47e9bbdcaaab3aae1c4ba3ae7a719d17dcbe614717"),
-            Triple("novena-a-san-sebastian", AppLanguage.PT, "2e4cf4cbe6dcbcd7d9fbfd5b7fe2e49b2bb99eb6ce5c3d71044bc8934ac6208b"),
-            Triple("novena-al-corazon-sagrado-de-jesus", AppLanguage.PT, "be17902e365b96acc78a1709b5edb1ff27e3e9fea3c0cab92758b3ece5fedf91")
+            Triple("novena-a-san-juan-bosco", AppLanguage.ES, "004a9b0ac101ae77fe2b6d47e9bbdcaaab3aae1c4ba3ae7a719d17dcbe614717")
         )
         for ((id, language, hash) in cases) {
             val n = catalog.preload(id)
@@ -77,8 +75,8 @@ class NovenaR2AlternativeTest {
             for (d in n.days) {
                 assertEquals(hash, sha(d.prayer.get(language)))
                 assertEquals(d.prayer, d.meditation)
-                assertEquals(language, novenaCompleteEdition(n, language, d.dayNumber)?.language)
-                assertEquals(n.days.first().editorialSourceFor(language), novenaCompleteEdition(n, language, d.dayNumber)?.url)
+                assertNull(novenaCompleteEdition(n, language, d.dayNumber))
+                assertEquals("https://caballerosdelavirgen.org/wp-content/uploads/2025/01/NOVENA-A-SAN-JUAN-BOSCO.pdf", n.days.first().editorialSourceFor(language))
                 for (other in AppLanguage.entries.filter { it != language }) {
                     assertNull(novenaCompleteEdition(n, other, d.dayNumber))
                 }
@@ -129,21 +127,21 @@ class NovenaR2AlternativeTest {
         }
     }
 
-    @Test fun portugueseCommonPrayersExpandOnceAndOnlyAtReviewedPositions() {
-        val cycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
-            .map { commonPrayerText(it, AppLanguage.PT) }
-        for ((id, at) in listOf("novena-a-san-sebastian" to 11, "novena-al-corazon-sagrado-de-jesus" to 7)) {
+    @Test fun portugueseHistoricalEditionsPreserveAllWrittenCyclesAndFailClosed() {
+        for ((id, at, count) in listOf(Triple("novena-a-san-sebastian", 6, 10), Triple("novena-al-corazon-sagrado-de-jesus", 7, 6))) {
             val n = catalog.preload(id)
+            assertEquals(9, n.days.map { it.prayer.pt }.distinct().size)
+            assertNull(novenaCompleteEdition(n, AppLanguage.PT, 1))
             for (d in n.days) {
                 val raw = d.prayer.pt
                 val p = paragraphs(raw)
                 val block = novenaCountBlocks(id, AppLanguage.PT, p).single()
                 assertEquals(at, block.paragraph)
-                assertEquals(3, block.steps.size)
-                assertTrue(block.writtenParagraphs.isEmpty())
-                val expanded = p.take(at) + cycle + p.drop(at + 1)
-                assertEquals(expanded, paragraphs(novenaNarrationText(id, AppLanguage.PT, raw)))
-                for (formula in cycle) {
+                assertEquals(count, block.steps.size)
+                assertEquals((at+1..at+count).toList(), block.writtenParagraphs)
+                assertEquals(List(count/2) { listOf("Pai-Nosso", "Ave-Maria") }.flatten(), block.steps)
+                assertEquals(raw, novenaNarrationText(id, AppLanguage.PT, raw))
+                for (formula in p.subList(at+1,at+count+1)) {
                     val extra = p.toMutableList().apply { add(at + 1, formula) }
                     assertTrue(novenaCountBlocks(id, AppLanguage.PT, extra).isEmpty())
                     val embedded = p.toMutableList().apply { this[at - 1] = formula }

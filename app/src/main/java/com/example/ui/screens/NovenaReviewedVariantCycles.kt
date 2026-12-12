@@ -6,6 +6,9 @@ import com.example.data.models.AppLanguage
 private data class VariantCycle(val start: Int, val labels: List<String>, val bodySha256s: Set<String>)
 
 private val reviewedVariantCycles = mapOf(
+    "novena-a-san-pedro-calungsod|pt" to VariantCycle(-7, listOf("Pai-Nosso.", "Ave-Maria.", "Glória ao Pai."), setOf("1dc47f865bb85b4b86d3f921f841f4f9bd10d6ac229e2aadf6fd2974f544d3a2", "3fbfa26f0c41099196a846b19ff5f371d368026f2092f59f01311bc8e7100fc1", "5229460bd83f3ecd2c70221901a262368a50bb21fe48a8d36df9c6cd6b0f4523", "b185d3573ea311341cc320e694e138d274701d83a163ab2abda78384583fbba7", "bc5bd83ab494c59209bcf86652b83bb68c2d8bfe39a0092d3934b4a45bb3b85f", "bdf1664446cb2f1abd9acb577274aad84ec4110c873a13c1e93f6c16617ff8a3", "d6458f4f81b7378f536a1b6f1f073a8b0236c3d524f0132cbdbf88050ee7aadd", "e2d20f6054937e04d1d6b51fd701d5866b4f1b4da9e6c6c44febd9bd140b4193", "e34c96d653570ab59e6402f473bbf6878f21b3b79e02e9ceb84ca6c6c725a76b")),
+    "novena-a-san-pedro-calungsod|en" to VariantCycle(-7, listOf("Our Father", "Hail Mary", "Glory Be"), setOf("07bbf35ab588e9a96b05a529c012caca75e175ff7a426ba344c0e5090f6d9416", "1fbb96f116cb829fd581e74b5fb364a3a4623adb8e5927750fb7b3212ddb6a58", "46cc20f1edae796042eda7685ecd4e51534afc99af028a30b8ff4bfd23d9a173", "52294e39792ec18ad0fbdc040b0b4447b338b6b19b7b5935819112165e981ed7", "6ebca6751d855fe3544bd151d61f2d55ce162f5088280ec2cd3981b328b8dec5", "7b3f52380f2489306bb834483e9f610550d446b36a0a8cebcdba8adec6cbe6ad", "b875ab518f6d618883b82589d8b9b4de52a883c4715ee917b731f503b5f8db1f", "d085665b49c8b8965000f0079086b6c5720d5cfb7479f0e09c213277442967d8", "ecd86881c5b0af1bbbc047103a7fbec5d4a4ae6280dd8ae5cdfa88a07921a7ea")),
+    "novena-a-san-pedro-calungsod|es" to VariantCycle(-7, listOf("Padre nuestro.", "Dios te salve, María.", "Gloria al Padre."), setOf("29f69a894b9fc31e68ded74350dd052858c6518408c83bcb0b370ba1c6aa2eca", "58f0321fa136938bf06be6cf95c074117c8aee276109277e8e62651c218f6f05", "65294725ead9d34829f70c86af8ff6b5bcff53e8476ea3d29e043deec07c0884", "665721329b8a903a9e267f29f1374d1b446d2d77c0600bb5444ac2083b486dc3", "7d4f8b7c5bf402bb7f8607d166a4609daf937da5a413bf4f2007d77fc557fbd9", "951f90e44898c4b0668fd4e1e807d064f45083958994c10331e752e840adb4c3", "b3223494b2406ee96f6a8cbedeca1b54c7037526d3db3b9ee2daf277e9c55e0f", "b9aad85aa6d53463647b27ffac7818a0d01e8c036744c3e22b374f2b7f295c9b", "d8b5a6189d170717d8a97c4a3396bed5b683b6d49f625f60c59b0951ebaf18a6")),
     "novena-a-san-isidro-labrador|es" to VariantCycle(14, listOf("Padre Nuestro", "Dios te salve, María", "Gloria al Padre"), setOf(
             "6fa81058bab7af3905aa021c6200db103779f5b7d8e63d31c147e54088164837"
     )),
@@ -53,6 +56,7 @@ internal fun hasReviewedVariantCycle(id: String, language: AppLanguage): Boolean
 
 internal fun reviewedVariantCycleStart(id: String, language: AppLanguage, paragraphs: List<String>): Int? {
     val rule = reviewedVariantCycles["$id|${language.code}"] ?: return null
-    if (!hasExactUniqueCycleLabels(rule.start, rule.labels, paragraphs)) return null
-    return rule.start.takeIf { reviewedBodyFingerprint(paragraphs) in rule.bodySha256s }
+    val start = if (rule.start < 0) paragraphs.size + rule.start else rule.start
+    if (start < 0 || !hasExactUniqueCycleLabels(start, rule.labels, paragraphs)) return null
+    return start.takeIf { reviewedBodyFingerprint(paragraphs) in rule.bodySha256s }
 }

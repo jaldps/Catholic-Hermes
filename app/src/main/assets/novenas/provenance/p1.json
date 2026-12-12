@@ -3282,69 +3282,71 @@
     ]
   },
   {
-    "id": "novena-a-san-benito-de-nursia",
-    "status": "modern",
-    "origin": {
-      "es": "Novena moderna de autor desconocido; san Benito de Nursia (hacia 480–547).",
-      "en": "Modern novena, author unknown; St. Benedict of Nursia (c. 480–547).",
-      "pt": "Novena moderna de autor desconhecido; são Bento de Núrsia (c. 480–547)."
-    },
-    "history": {
-      "es": "Benito nació en Nursia (Umbría) hacia el 480. Dejó los estudios en Roma para vivir como eremita en Subiaco y luego fundó Montecassino (hacia 529), donde escribió su Regla, base del monacato occidental. Su vida se conoce por los Diálogos de san Gregorio Magno (libro II). La Regla pide una vida de oración, trabajo y obediencia; el lema «ora et labora» es posterior. Murió hacia el 547. Pablo VI lo proclamó patrono de Europa en 1964. Su fiesta es el 11 de julio. La novena pide paz y estabilidad.",
-      "en": "Benedict was born at Nursia (Umbria) around 480. He left his studies in Rome to live as a hermit at Subiaco and then founded Monte Cassino (around 529), where he wrote his Rule, the basis of Western monasticism. His life is known from the Dialogues of St. Gregory the Great (Book II). The Rule asks for a life of prayer, work and obedience; the motto “ora et labora” is later. He died around 547. Paul VI proclaimed him patron of Europe in 1964. His feast is 11 July. The novena asks for peace and stability.",
-      "pt": "Bento nasceu em Núrsia (Úmbria) por volta de 480. Deixou os estudos em Roma para viver como eremita em Subiaco e depois fundou Monte Cassino (por volta de 529), onde escreveu sua Regra, base do monaquismo ocidental. Sua vida é conhecida pelos Diálogos de são Gregório Magno (livro II). A Regra pede uma vida de oração, trabalho e obediência; o lema «ora et labora» é posterior. Morreu por volta de 547. Paulo VI o proclamou padroeiro da Europa em 1964. Sua festa é em 11 de julho. A novena pede paz e estabilidade."
-    },
-    "approval": {
-      "es": "Patrono de Europa proclamado por Pablo VI (1964); fiesta de san Benito, abad (11 de julio), en el Calendario Romano General.",
-      "en": "Patron of Europe proclaimed by Paul VI (1964); feast of St. Benedict, abbot (11 July), in the General Roman Calendar.",
-      "pt": "Padroeiro da Europa proclamado por Paulo VI (1964); festa de são Bento, abade (11 de julho), no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "San Gregorio Magno, Diálogos II",
-      "Regla de san Benito",
-      "Pablo VI, Pacis nuntius (24-10-1964)",
-      "https://www.ewtn.com/es/oracion/novena-a-san-benito-2022",
-      "https://colegiosanbenito.org/noticias/novena-san-benito/",
-      "F. X. Lasance (comp.), Prayer-Book for Religious, 1914, pp.1030–1031; variante distinta, no incorporada.",
-      "https://archive.org/download/prayerbookreligi00lasauoft/page/n1041.jpg",
-      "https://catholicnovenaapp.com/novenas/st-benedict-novena/",
-      "https://www.ewtn.com/catholicism/library/jubilee-medal-of-st-benedict-5415",
-      "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-benedito/",
-      "https://arquidiocesebh.org.br/para-sua-fe/o-santo-do-dia/sao-benedito/"
-    ]
+      "id":  "novena-a-san-benito-de-nursia",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Novena moderna de autor desconocido; san Benito de Nursia (hacia 480–547).",
+                     "en":  "Modern novena, author unknown; St. Benedict of Nursia (c. 480–547).",
+                     "pt":  "São Bento de Núrsia: tradução própria das comuns da forma espanhola já instalada, corroborada por Sercatolico; nove próprias ausentes. A forma anterior portuguesa apresentava identidade conflitante com São Benedito de Palermo e permanece no histórico Git."
+                 },
+      "history":  {
+                      "es":  "Benito nació en Nursia (Umbría) hacia el 480. Dejó los estudios en Roma para vivir como eremita en Subiaco y luego fundó Montecassino (hacia 529), donde escribió su Regla, base del monacato occidental. Su vida se conoce por los Diálogos de san Gregorio Magno (libro II). La Regla pide una vida de oración, trabajo y obediencia; el lema «ora et labora» es posterior. Murió hacia el 547. Pablo VI lo proclamó patrono de Europa en 1964. Su fiesta es el 11 de julio. La novena pide paz y estabilidad.",
+                      "en":  "Benedict was born at Nursia (Umbria) around 480. He left his studies in Rome to live as a hermit at Subiaco and then founded Monte Cassino (around 529), where he wrote his Rule, the basis of Western monasticism. His life is known from the Dialogues of St. Gregory the Great (Book II). The Rule asks for a life of prayer, work and obedience; the motto “ora et labora” is later. He died around 547. Paul VI proclaimed him patron of Europe in 1964. His feast is 11 July. The novena asks for peace and stability.",
+                      "pt":  "Bento nasceu em Núrsia (Úmbria) por volta de 480. Deixou os estudos em Roma para viver como eremita em Subiaco e depois fundou Monte Cassino (por volta de 529), onde escreveu sua Regra, base do monaquismo ocidental. Sua vida é conhecida pelos Diálogos de são Gregório Magno (livro II). A Regra pede uma vida de oração, trabalho e obediência; o lema «ora et labora» é posterior. Morreu por volta de 547. Paulo VI o proclamou padroeiro da Europa em 1964. Sua festa é em 11 de julho. A novena pede paz e estabilidade."
+                  },
+      "approval":  {
+                       "es":  "Patrono de Europa proclamado por Pablo VI (1964); fiesta de san Benito, abad (11 de julio), en el Calendario Romano General.",
+                       "en":  "Patron of Europe proclaimed by Paul VI (1964); feast of St. Benedict, abbot (11 July), in the General Roman Calendar.",
+                       "pt":  "Padroeiro da Europa proclamado por Paulo VI (1964); festa de são Bento, abade (11 de julho), no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "San Gregorio Magno, Diálogos II",
+                      "Regla de san Benito",
+                      "Pablo VI, Pacis nuntius (24-10-1964)",
+                      "https://www.ewtn.com/es/oracion/novena-a-san-benito-2022",
+                      "https://colegiosanbenito.org/noticias/novena-san-benito/",
+                      "F. X. Lasance (comp.), Prayer-Book for Religious, 1914, pp.1030–1031; variante distinta, no incorporada.",
+                      "https://archive.org/download/prayerbookreligi00lasauoft/page/n1041.jpg",
+                      "https://catholicnovenaapp.com/novenas/st-benedict-novena/",
+                      "https://www.ewtn.com/catholicism/library/jubilee-medal-of-st-benedict-5415",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-benedito/",
+                      "https://arquidiocesebh.org.br/para-sua-fe/o-santo-do-dia/sao-benedito/",
+                      "https://sercatolico.es/devocionario/devociones-varias/estampas-de-santos-y-santas/san-benito-abad/novena-san-benito-abad/novena-19/",
+                      "https://monasteriodelsocorro.com/2024/07/01/novena-a-san-benito-abad-introduccion/"
+                  ]
   },
   {
     "id": "novena-a-san-benito-jose-labre",

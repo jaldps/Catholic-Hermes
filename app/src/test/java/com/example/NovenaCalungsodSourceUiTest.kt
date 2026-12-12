@@ -66,6 +66,7 @@ class NovenaCalungsodSourceUiTest {
         reader.performScrollToNode(hasTestTag("novena_day_editorial_note"))
         compose.onNodeWithTag("novena_day_editorial_source").assertDoesNotExist()
         compose.onNodeWithTag("novena_listen_button").performClick()
+        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
         compose.runOnIdle {
             val raw = n.days[4].prayer.es
             val labels = listOf("Padre nuestro.", "Dios te salve, María.", "Gloria al Padre.")

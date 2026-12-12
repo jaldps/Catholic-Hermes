@@ -48,7 +48,7 @@ class NovenaEditorialLanguageUiTest {
         reader.performScrollToNode(hasTestTag("novena_day_editorial_source"))
         compose.onNodeWithTag("novena_day_editorial_source").assertIsDisplayed().performClick()
         compose.runOnIdle {
-            assertEquals("https://catholicnovenaapp.com/pt/novenas/novena-a-sao-benedito/", opened)
+            assertEquals("https://sercatolico.es/devocionario/devociones-varias/estampas-de-santos-y-santas/san-benito-abad/novena-san-benito-abad/novena-19/", opened)
         }
         compose.onNodeWithTag("novena_listen_button").performClick()
         compose.onNodeWithTag("novena_context_before_audio").assertExists()

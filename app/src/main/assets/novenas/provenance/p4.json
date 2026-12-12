@@ -1485,12 +1485,12 @@
       "origin":  {
                      "es":  "Devoción al Sagrado Corazón (siglo XVII, Paray-le-Monial); el texto de la novena es de autor desconocido y se difunde asociado al padre Pío por tradición, sin fuente documental.",
                      "en":  "Devotion to the Sacred Heart (17th century, Paray-le-Monial); the novena text is by an unknown author and is circulated in association with Padre Pio by tradition, without documentary source.",
-                     "pt":  "Série meditativa portuguesa recuperada do catálogo anterior, atestada por Christo Nihil Praeponere (02-06-2021) e Oremus. O primeiro dia repete-se; faltam oito meditações. Não se atribui autoria ao padre Paulo Ricardo. A tradução de Vilariño 1923 permanece alternativa histórica distinta. Christo Nihil Praeponere é testemunho de cotejo e consulta, com reserva expressa nos Termos de Uso (§§ 5.5 e 5.9); Oremus é testemunho corroborante, não prova de licença. Autor e edição histórica de origem não identificados; sem autorização comprovada para incorporar as oito meditações."
+                     "pt":  "Edição histórica portuguesa: tradução própria de Remigio Vilariño, S.J., Devocionario completo, 5.ª edição, Bilbao, 1923, pp. 349–354. Forma distinta do ciclo de meditações PT anterior; mesma família da forma espanhola abreviada existente. Não se atribui o imprimatur de 1923 à tradução."
                  },
       "history":  {
                       "es":  "La devoción al Corazón de Jesús, símbolo de su amor, tiene raíces patrísticas y medievales (el costado abierto, Jn 19,34). Se difundió tras las apariciones a santa Margarita María Alacoque en Paray-le-Monial (1673-1675), canonizada en 1920. Pío IX extendió la fiesta a toda la Iglesia en 1856 y Pío XII le dedicó la encíclica Haurietis aquas (1956). Hoy es solemnidad, el viernes posterior al segundo domingo después de Pentecostés. La novena repite las palabras de Jesús sobre pedir al Padre en su nombre (Jn 16,23-24), con actos de confianza.",
                       "en":  "Devotion to the Heart of Jesus, a symbol of his love, has patristic and medieval roots (the pierced side, John 19:34). It spread after the apparitions to St. Margaret Mary Alacoque at Paray-le-Monial (1673-1675); she was canonized in 1920. Pius IX extended the feast to the whole Church in 1856 and Pius XII devoted the encyclical Haurietis Aquas to it (1956). Today it is a solemnity, on the Friday after the second Sunday after Pentecost. The novena repeats Jesus\u0027 words about asking the Father in his name (John 16:23-24), with acts of trust.",
-                      "pt":  "A devoção ao Coração de Jesus, símbolo do seu amor, tem raízes patrísticas e medievais (o lado aberto, Jo 19,34). Difundiu-se após as aparições a santa Margarida Maria Alacoque em Paray-le-Monial (1673-1675), canonizada em 1920. Pio IX estendeu a festa a toda a Igreja em 1856 e Pio XII dedicou-lhe a encíclica Haurietis aquas (1956). Hoje é solenidade, na sexta-feira depois do segundo domingo depois de Pentecostes. A forma portuguesa abreviada repete a primeira meditação sobre o Coração de Jesus e a Trindade."
+                      "pt":  "A devoção ao Coração de Jesus, símbolo do seu amor, tem raízes patrísticas e medievais (o lado aberto, Jo 19,34). Difundiu-se após as aparições a santa Margarida Maria Alacoque em Paray-le-Monial (1673-1675), canonizada em 1920. Pio IX estendeu a festa a toda a Igreja em 1856 e Pio XII dedicou-lhe a encíclica Haurietis aquas (1956). Hoje é solenidade, na sexta-feira depois do segundo domingo depois de Pentecostes. A edição histórica portuguesa contém nove orações particulares e três pares de Pai-Nosso e Ave-Maria, com antífona, versículo e oração final."
                   },
       "approval":  {
                        "es":  "Solemnidad del Sagrado Corazón de Jesús en el Calendario Romano General (viernes posterior al segundo domingo después de Pentecostés).",
@@ -1787,60 +1787,61 @@
     ]
   },
   {
-    "id": "novena-al-santo-nino-de-atocha",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción popular surgida en México, en Plateros (Fresnillo, Zacatecas), a partir de la devoción madrileña a Nuestra Señora de Atocha; texto de autor desconocido. EN y PT: traducción propia y fiel del texto español. La rúbrica pide una jaculatoria y una oración propia para cada día que no figuran en el texto disponible; por eso los nueve días repiten las mismas oraciones. Se corrigen erratas evidentes de transcripción.",
-      "en": "Popular devotion that arose in Mexico, at Plateros (Fresnillo, Zacatecas), from the Madrid devotion to Our Lady of Atocha; text by an unknown author. EN and PT: our own faithful translation of the Spanish text. The rubric calls for an aspiration and a proper prayer for each day that are not in the available text; for that reason the nine days repeat the same prayers.",
-      "pt": "Devoção popular surgida no México, em Plateros (Fresnillo, Zacatecas), a partir da devoção madrilena a Nossa Senhora de Atocha; texto de autor desconhecido. EN e PT: tradução própria e fiel do texto espanhol. A rubrica pede uma jaculatória e uma oração própria para cada dia que não constam do texto disponível; por isso os nove dias repetem as mesmas orações."
-    },
-    "history": {
-      "es": "La devoción nace de Nuestra Señora de Atocha, venerada en Madrid desde la Edad Media. Una leyenda piadosa cuenta que, durante la dominación musulmana, un niño con una cesta y una calabaza de agua llevaba alimento a prisioneros cristianos; la gente lo identificó con el Niño Jesús que la imagen de la Virgen lleva en brazos. En México, mineros españoles llevaron la advocación a Plateros (Zacatecas), donde existe un santuario muy visitado. La novena invita a la confianza y a obras de misericordia, especialmente con niños sin padres. La leyenda no tiene documentación histórica.",
-      "en": "The devotion comes from Our Lady of Atocha, venerated in Madrid since the Middle Ages. A pious legend says that, under Muslim rule, a child with a basket and a gourd of water brought food to Christian prisoners; people identified him with the Child Jesus whom the Virgin\u0027s image holds. In Mexico, Spanish miners brought the devotion to Plateros (Zacatecas), where a much-visited shrine stands. The novena invites trust and works of mercy, especially with children deprived of their parents. The legend has no historical documentation.",
-      "pt": "A devoção nasce de Nossa Senhora de Atocha, venerada em Madri desde a Idade Média. Uma lenda piedosa conta que, durante o domínio muçulmano, um menino com uma cesta e uma cabaça de água levava alimento a prisioneiros cristãos; o povo o identificou com o Menino Jesus que a imagem da Virgem leva nos braços. No México, mineiros espanhóis levaram a devoção a Plateros (Zacatecas), onde há um santuário muito visitado. A novena convida à confiança e às obras de misericórdia, especialmente com crianças privadas de seus pais. A lenda não tem documentação histórica."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "TRADITIONAL",
-      "text": {
-        "es": "Según la tradición popular, el Santo Niño de Atocha atiende con bondad a quien lo invoca con fe.",
-        "en": "According to popular tradition, the Holy Child of Atocha graciously attends to those who call on Him with faith.",
-        "pt": "Segundo a tradição popular, o Santo Menino de Atocha atende com bondade quem O invoca com fé."
-      },
-      "attribution": {
-        "es": "Tradición popular de los fieles; no se atribuye a una revelación aprobada.",
-        "en": "Popular tradition of the faithful; not attributed to an approved revelation.",
-        "pt": "Tradição popular dos fiéis; não é atribuída a uma revelação aprovada."
-      },
-      "source": {
-        "es": "Sin fuente documental verificable.",
-        "en": "No verifiable documentary source.",
-        "pt": "Sem fonte documental verificável."
-      },
-      "conditions": {
-        "es": "El texto pide estar bien dispuesto al comenzar y terminar la novena (confesión y comunión) y ejercitar obras de piedad, sobre todo con niños pobres. Dios no está obligado por fórmulas (CEC 2111) y escucha según su voluntad.",
-        "en": "The text asks to be well disposed at the beginning and end of the novena (confession and communion) and to practice works of piety, especially with poor children. God is not bound by formulas (CCC 2111) and answers according to his will.",
-        "pt": "O texto pede estar bem disposto no início e no fim da novena (confissão e comunhão) e praticar obras de piedade, sobretudo com crianças pobres. Deus não está obrigado por fórmulas (CIC 2111) e atende segundo a sua vontade."
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Santuario del Santo Niño de Atocha, Plateros (sitio oficial)",
-      "Catecismo de la Iglesia Católica, 2111, 2734-2737"
-    ]
+      "id":  "novena-al-santo-nino-de-atocha",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Impreso Vanegas Arroyo, México, ca.1898–1908 (estimación); ES transcripción cotejada, nueve propias y comunes.",
+                     "en":  "Vanegas Arroyo historical print, Mexico, ca.1898–1908 (estimated); reviewed own translation from Spanish.",
+                     "pt":  "Impresso histórico Vanegas Arroyo, México, c.1898–1908 (estimativa); tradução própria cotejada do espanhol."
+                 },
+      "history":  {
+                      "es":  "Devoción mexicana. Se adopta la edición histórica Vanegas Arroyo, íntegra en sus nueve propios y comunes; los relatos son de piedad popular, no hechos evangélicos ni milagros certificados.",
+                      "en":  "Mexican devotion. The historical Vanegas Arroyo edition is adopted, with nine proper and common prayers; accounts belong to popular piety, not verified miracles or Gospel narratives.",
+                      "pt":  "Devoção mexicana. Adota-se a edição histórica Vanegas Arroyo, com nove próprias e comuns; os relatos pertencem à piedade popular, não são milagres certificados nem narrativas evangélicas."
+                  },
+      "approval":  {
+                       "es":  "",
+                       "en":  "",
+                       "pt":  ""
+                   },
+      "promise":  {
+                      "kind":  "TRADITIONAL",
+                      "text":  {
+                                   "es":  "Según la tradición popular, el Santo Niño de Atocha atiende con bondad a quien lo invoca con fe.",
+                                   "en":  "According to popular tradition, the Holy Child of Atocha graciously attends to those who call on Him with faith.",
+                                   "pt":  "Segundo a tradição popular, o Santo Menino de Atocha atende com bondade quem O invoca com fé."
+                               },
+                      "attribution":  {
+                                          "es":  "Tradición popular de los fieles; no se atribuye a una revelación aprobada.",
+                                          "en":  "Popular tradition of the faithful; not attributed to an approved revelation.",
+                                          "pt":  "Tradição popular dos fiéis; não é atribuída a uma revelação aprovada."
+                                      },
+                      "source":  {
+                                     "es":  "Sin fuente documental verificable.",
+                                     "en":  "No verifiable documentary source.",
+                                     "pt":  "Sem fonte documental verificável."
+                                 },
+                      "conditions":  {
+                                         "es":  "El texto pide estar bien dispuesto al comenzar y terminar la novena (confesión y comunión) y ejercitar obras de piedad, sobre todo con niños pobres. Dios no está obligado por fórmulas (CEC 2111) y escucha según su voluntad.",
+                                         "en":  "The text asks to be well disposed at the beginning and end of the novena (confession and communion) and to practice works of piety, especially with poor children. God is not bound by formulas (CCC 2111) and answers according to his will.",
+                                         "pt":  "O texto pede estar bem disposto no início e no fim da novena (confissão e comunhão) e praticar obras de piedade, sobretudo com crianças pobres. Deus não está obrigado por fórmulas (CIC 2111) e atende segundo a sua vontade."
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Santuario del Santo Niño de Atocha, Plateros (sitio oficial)",
+                      "Catecismo de la Iglesia Católica, 2111, 2734-2737",
+                      "https://biblio.colsan.edu.mx/coleccion_VAyP/col_vayp/z_lib_fc/i_novena.pdf"
+                  ]
   },
   {
     "id": "novena-al-santo-nombre-de-jesus",
@@ -3130,61 +3131,66 @@
     ]
   },
   {
-    "id": "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe",
-    "status": "modern",
-    "origin": {
-      "es": "Novena promovida por el cardenal Raymond L. Burke desde el Santuario de Nuestra Señora de Guadalupe en La Crosse (Wisconsin); la edición de nueve meses se rezó del 12 de marzo al 12 de diciembre de 2024.",
-      "en": "Novena promoted by Cardinal Raymond L. Burke from the Shrine of Our Lady of Guadalupe in La Crosse (Wisconsin); the nine-month edition was prayed from March 12 to December 12, 2024.",
-      "pt": "Novena promovida pelo cardeal Raymond L. Burke a partir do Santuário de Nossa Senhora de Guadalupe em La Crosse (Wisconsin); a edição de nove meses foi rezada de 12 de março a 12 de dezembro de 2024."
-    },
-    "history": {
-      "es": "Nuestra Señora de Guadalupe se apareció en diciembre de 1531 a san Juan Diego en el Tepeyac (México); su imagen se venera en la basílica de Ciudad de México. Juan Diego fue canonizado por san Juan Pablo II en 2002. El cardenal Raymond Leo Burke, estadounidense, anunció en febrero de 2024 una novena de nueve meses, del 12 de marzo al 12 de diciembre, para rezar por la Iglesia y la conversión del mundo, con oraciones compuestas por él y un acto de consagración. Esta versión sigue ese texto. La fecha tradicional de la fiesta es el 12 de diciembre.",
-      "en": "Our Lady of Guadalupe appeared in December 1531 to St. Juan Diego at Tepeyac (Mexico); her image is venerated in the basilica in Mexico City. Juan Diego was canonized by St. John Paul II in 2002. Cardinal Raymond Leo Burke, an American, announced in February 2024 a nine-month novena, from March 12 to December 12, to pray for the Church and the conversion of the world, with prayers composed by him and an act of consecration. This version follows that text. The traditional feast is December 12.",
-      "pt": "Nossa Senhora de Guadalupe apareceu em dezembro de 1531 a são Juan Diego no Tepeyac (México); sua imagem é venerada na basílica da Cidade do México. Juan Diego foi canonizado por são João Paulo II em 2002. O cardeal Raymond Leo Burke, americano, anunciou em fevereiro de 2024 uma novena de nove meses, de 12 de março a 12 de dezembro, para rezar pela Igreja e pela conversão do mundo, com orações compostas por ele e um ato de consagração. Esta versão segue esse texto. A data tradicional da festa é 12 de dezembro."
-    },
-    "approval": {
-      "es": "Culto a Nuestra Señora de Guadalupe aprobado por la Santa Sede (con Misa y oficio propios); Juan Diego canonizado el 31-7-2002. La novena es una iniciativa del cardenal Burke sin aprobación pontificia específica.",
-      "en": "Cult of Our Lady of Guadalupe approved by the Holy See (with proper Mass and office); Juan Diego canonized on 31 July 2002. The novena is an initiative of Cardinal Burke without specific papal approval.",
-      "pt": "Culto a Nossa Senhora de Guadalupe aprovado pela Santa Sé (com Missa e ofício próprios); Juan Diego canonizado em 31-7-2002. A novena é iniciativa do cardeal Burke sem aprovação pontifícia específica."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Santuario de Nuestra Señora de Guadalupe (La Crosse), anuncio de la novena, febrero de 2024",
-      "Catholic News Agency, 27-2-2024",
-      "Canonización de san Juan Diego, 31-7-2002"
-    ]
+      "id":  "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Novena promovida por el cardenal Raymond L. Burke desde el Santuario de Nuestra Señora de Guadalupe en La Crosse (Wisconsin); la edición de nueve meses se rezó del 12 de marzo al 12 de diciembre de 2024.",
+                     "en":  "Novena promoted by Cardinal Raymond L. Burke from the Shrine of Our Lady of Guadalupe in La Crosse (Wisconsin); the nine-month edition was prayed from March 12 to December 12, 2024.",
+                     "pt":  "Novena promovida pelo cardeal Raymond L. Burke a partir do Santuário de Nossa Senhora de Guadalupe em La Crosse (Wisconsin); a edição de nove meses foi rezada de 12 de março a 12 de dezembro de 2024."
+                 },
+      "history":  {
+                      "es":  "Nuestra Señora de Guadalupe se apareció en diciembre de 1531 a san Juan Diego en el Tepeyac (México); su imagen se venera en la basílica de Ciudad de México. Juan Diego fue canonizado por san Juan Pablo II en 2002. El cardenal Raymond Leo Burke, estadounidense, anunció en febrero de 2024 una novena de nueve meses, del 12 de marzo al 12 de diciembre, para rezar por la Iglesia y la conversión del mundo, con oraciones compuestas por él y un acto de consagración. Esta versión sigue ese texto. La fecha tradicional de la fiesta es el 12 de diciembre.",
+                      "en":  "Our Lady of Guadalupe appeared in December 1531 to St. Juan Diego at Tepeyac (Mexico); her image is venerated in the basilica in Mexico City. Juan Diego was canonized by St. John Paul II in 2002. Cardinal Raymond Leo Burke, an American, announced in February 2024 a nine-month novena, from March 12 to December 12, to pray for the Church and the conversion of the world, with prayers composed by him and an act of consecration. This version follows that text. The traditional feast is December 12.",
+                      "pt":  "Nossa Senhora de Guadalupe apareceu em dezembro de 1531 a são Juan Diego no Tepeyac (México); sua imagem é venerada na basílica da Cidade do México. Juan Diego foi canonizado por são João Paulo II em 2002. O cardeal Raymond Leo Burke, americano, anunciou em fevereiro de 2024 uma novena de nove meses, de 12 de março a 12 de dezembro, para rezar pela Igreja e pela conversão do mundo, com orações compostas por ele e um ato de consagração. Esta versão segue esse texto. A data tradicional da festa é 12 de dezembro."
+                  },
+      "approval":  {
+                       "es":  "Culto a Nuestra Señora de Guadalupe aprobado por la Santa Sede (con Misa y oficio propios); Juan Diego canonizado el 31-7-2002. La novena es una iniciativa del cardenal Burke sin aprobación pontificia específica.",
+                       "en":  "Cult of Our Lady of Guadalupe approved by the Holy See (with proper Mass and office); Juan Diego canonized on 31 July 2002. The novena is an initiative of Cardinal Burke without specific papal approval.",
+                       "pt":  "Culto a Nossa Senhora de Guadalupe aprovado pela Santa Sé (com Missa e ofício próprios); Juan Diego canonizado em 31-7-2002. A novena é iniciativa do cardeal Burke sem aprovação pontifícia específica."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Santuario de Nuestra Señora de Guadalupe (La Crosse), anuncio de la novena, febrero de 2024",
+                      "Catholic News Agency, 27-2-2024",
+                      "Canonización de san Juan Diego, 31-7-2002",
+                      "https://catholicnovenaapp.com/novenas/cardinal-burke-our-lady-of-guadalupe-novena/",
+                      "https://guadalupeshrine.org/post/multiple-novena-translations/",
+                      "https://guadalupeshrine.org/wp-content/uploads/2024/03/Spanish_Estampa-de-la-Novena-de-Nuestra-Senora-de-Guadalupe-2024.pdf",
+                      "https://guadalupeshrine.org/wp-content/uploads/2024/03/English_Cardinal-Burke-Novena-Prayer-Card-2024.pdf",
+                      "https://guadalupeshrine.org/wp-content/uploads/2024/03/Portuguese_Cartao-de-oracao-da-Novena-de-Nossa-Senhora-de-Guadalupe-2024.pdf"
+                  ]
   },
   {
     "id": "novena-del-rosario-de-54-dias",

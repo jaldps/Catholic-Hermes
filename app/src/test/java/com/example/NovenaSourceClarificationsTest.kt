@@ -35,8 +35,10 @@ class NovenaSourceClarificationsTest {
                 assertTrue(day.editorialSourceFor(lang)!!.contains("santoninodecebubasilica.org"))
             }
         }
-        assertTrue(days[7].editorialNote.es.contains("variante de pronombre"))
-        assertTrue(days[7].editorialNote.en.contains("pronoun variant"))
-        assertTrue(days[7].editorialNote.pt.contains("variante de pronome"))
+        assertTrue(days[7].editorialNote.es.contains("Se conserva el pronombre"))
+        assertTrue(days[7].editorialNote.en.contains("The supplied pronoun is retained"))
+        assertTrue(days[7].editorialNote.pt.contains("Conserva-se o pronome"))
+        assertTrue(days[7].prayer.en.contains("our joy"))
+        assertFalse(days[7].prayer.en.contains("your joy"))
     }
 }

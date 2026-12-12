@@ -2026,7 +2026,8 @@
                       "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-joao-bosco/",
                       "https://www.donboscoland.it/it/page/il-giovane-provveduto",
                       "https://www.ewtn.com/es/oracion/novena-a-san-juan-bosco",
-                      "https://www.salesianos.org.py/2017/01/iniciamos-la-novena-san-juan-bosco.html"
+                      "https://www.salesianos.org.py/2017/01/iniciamos-la-novena-san-juan-bosco.html",
+                      "https://caballerosdelavirgen.org/wp-content/uploads/2025/01/NOVENA-A-SAN-JUAN-BOSCO.pdf"
                   ]
   },
   {
@@ -2445,71 +2446,73 @@
     ]
   },
   {
-    "id": "novena-a-san-judas-tadeo",
-    "status": "traditional",
-    "origin": {
-      "es": "Práctica novenal tradicional; el texto concreto es de autor y fecha desconocidos.",
-      "en": "Traditional novena practice; the specific text is of unknown author and date.",
-      "pt": "Prática novenária tradicional; o texto concreto é de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "Judas Tadeo es uno de los Doce apóstoles (Lc 6,16; Hch 1,13; en Mt 10,3 y Mc 3,18 aparece como Tadeo). En la última cena le preguntó a Jesús por qué se manifestaría a los discípulos y no al mundo (Jn 14,22). La tradición le atribuye la Carta de Judas y una misión evangelizadora en Siria o Persia, donde habría sido martirizado junto a Simón; esos datos no son seguros. Por su nombre, parecido al de Judas Iscariote, fue poco invocado durante siglos, y la piedad popular lo ha convertido después en intercesor de las causas difíciles. Su fiesta, con Simón, es el 28 de octubre en el Calendario Romano General. La novena pide esperanza en las situaciones que parecen sin salida.",
-      "en": "Jude Thaddaeus is one of the Twelve apostles (Luke 6:16; Acts 1:13; in Matt 10:3 and Mark 3:18 he appears as Thaddaeus). At the Last Supper he asked Jesus why he would show himself to the disciples and not to the world (John 14:22). Tradition attributes to him the Letter of Jude and a mission in Syria or Persia, where he is said to have been martyred with Simon; these details are not certain. Because his name resembles that of Judas Iscariot, he was little invoked for centuries, and popular piety has since made him an intercessor for difficult causes. His feast, with Simon, is 28 October in the General Roman Calendar. The novena asks for hope in situations that seem hopeless.",
-      "pt": "Judas Tadeu é um dos Doze apóstolos (Lc 6,16; At 1,13; em Mt 10,3 e Mc 3,18 aparece como Tadeu). Na última ceia perguntou a Jesus por que se manifestaria aos discípulos e não ao mundo (Jo 14,22). A tradição lhe atribui a Carta de Judas e uma missão na Síria ou na Pérsia, onde teria sido martirizado com Simão; esses dados não são seguros. Por seu nome, parecido com o de Judas Iscariotes, foi pouco invocado durante séculos, e a piedade popular o tornou depois intercessor das causas difíceis. Sua festa, com Simão, é 28 de outubro no Calendário Romano Geral. A novena pede esperança nas situações que parecem sem saída."
-    },
-    "approval": {
-      "es": "Fiesta de los santos Simón y Judas, apóstoles, el 28 de octubre en el Calendario Romano General.",
-      "en": "Feast of Sts Simon and Jude, apostles, on 28 October in the General Roman Calendar.",
-      "pt": "Festa dos santos Simão e Judas, apóstolos, em 28 de outubro no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Las «causas imposibles» se encomiendan a Dios con esperanza (Lc 1,37), pero sin exigir un resultado ni fijar plazos: la oración no es magia (CEC 2111) y se acepta la voluntad de Dios (CEC 2610-2611).",
-      "en": "\"Impossible causes\" are entrusted to God in hope (Luke 1:37), but without demanding a result or setting deadlines: prayer is not magic (CCC 2111) and God\u0027s will is accepted (CCC 2610-2611).",
-      "pt": "As «causas impossíveis» são confiadas a Deus com esperança (Lc 1,37), mas sem exigir resultado nem fixar prazos: a oração não é magia (CIC 2111) e aceita-se a vontade de Deus (CIC 2610-2611)."
-    },
-    "sources": [
-      "Lucas 6,16; Juan 14,22; Hechos 1,13; Carta de Judas",
-      "Calendario Romano General, 28 oct.",
-      "https://manualistpress.com/novenas/novena-to-st-jude-thaddeus-chicago-1929/",
-      "https://archive.org/details/lifeofstjudethad00marc",
-      "https://www.oratoiresaintjude.org/English/novena.htm",
-      "https://www.ewtn.com/catholicism/devotions/novena-to-st-jude--desperate-situations-and-hopeless-cases-305",
-      "https://catholicnovenaapp.com/novenas/st-jude-novena/",
-      "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-judas-tadeu/",
-      "https://catholicnovenaapp.com/es/novenas/novena-a-san-judas-tadeo/",
-      "https://www.ewtn.com/es/oracion/novena-a-san-judas-tadeo",
-      "https://upload.wikimedia.org/wikipedia/commons/1/12/Novena_del_glorioso_apostol_Sr._S._Judas_Thadeo_..._%28IA_b29300411%29.pdf",
-      "Fr. Antonio Ovando, O.P., Novena del glorioso apostol Sr. S. Judas Thadeo, reimpresa en Mexico, 1802 (edicion distinta; portada y muestra facsimilar, no integrada).",
-      "https://www.aciprensa.com/recurso/1299/primer-dia-de-la-novena-a-san-judas-tadeo"
-    ]
+      "id":  "novena-a-san-judas-tadeo",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Práctica novenal tradicional; el texto concreto es de autor y fecha desconocidos.",
+                     "en":  "Traditional novena practice; the specific text is of unknown author and date.",
+                     "pt":  "Prática novenária tradicional; o texto concreto é de autor e data desconhecidos."
+                 },
+      "history":  {
+                      "es":  "Judas Tadeo es uno de los Doce apóstoles (Lc 6,16; Hch 1,13; en Mt 10,3 y Mc 3,18 aparece como Tadeo). En la última cena le preguntó a Jesús por qué se manifestaría a los discípulos y no al mundo (Jn 14,22). La tradición le atribuye la Carta de Judas y una misión evangelizadora en Siria o Persia, donde habría sido martirizado junto a Simón; esos datos no son seguros. Por su nombre, parecido al de Judas Iscariote, fue poco invocado durante siglos, y la piedad popular lo ha convertido después en intercesor de las causas difíciles. Su fiesta, con Simón, es el 28 de octubre en el Calendario Romano General. La novena pide esperanza en las situaciones que parecen sin salida.",
+                      "en":  "Jude Thaddaeus is one of the Twelve apostles (Luke 6:16; Acts 1:13; in Matt 10:3 and Mark 3:18 he appears as Thaddaeus). At the Last Supper he asked Jesus why he would show himself to the disciples and not to the world (John 14:22). Tradition attributes to him the Letter of Jude and a mission in Syria or Persia, where he is said to have been martyred with Simon; these details are not certain. Because his name resembles that of Judas Iscariot, he was little invoked for centuries, and popular piety has since made him an intercessor for difficult causes. His feast, with Simon, is 28 October in the General Roman Calendar. The novena asks for hope in situations that seem hopeless.",
+                      "pt":  "Judas Tadeu é um dos Doze apóstolos (Lc 6,16; At 1,13; em Mt 10,3 e Mc 3,18 aparece como Tadeu). Na última ceia perguntou a Jesus por que se manifestaria aos discípulos e não ao mundo (Jo 14,22). A tradição lhe atribui a Carta de Judas e uma missão na Síria ou na Pérsia, onde teria sido martirizado com Simão; esses dados não são seguros. Por seu nome, parecido com o de Judas Iscariotes, foi pouco invocado durante séculos, e a piedade popular o tornou depois intercessor das causas difíceis. Sua festa, com Simão, é 28 de outubro no Calendário Romano Geral. A novena pede esperança nas situações que parecem sem saída."
+                  },
+      "approval":  {
+                       "es":  "Fiesta de los santos Simón y Judas, apóstoles, el 28 de octubre en el Calendario Romano General.",
+                       "en":  "Feast of Sts Simon and Jude, apostles, on 28 October in the General Roman Calendar.",
+                       "pt":  "Festa dos santos Simão e Judas, apóstolos, em 28 de outubro no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Las «causas imposibles» se encomiendan a Dios con esperanza (Lc 1,37), pero sin exigir un resultado ni fijar plazos: la oración no es magia (CEC 2111) y se acepta la voluntad de Dios (CEC 2610-2611).",
+                           "en":  "\"Impossible causes\" are entrusted to God in hope (Luke 1:37), but without demanding a result or setting deadlines: prayer is not magic (CCC 2111) and God\u0027s will is accepted (CCC 2610-2611).",
+                           "pt":  "As «causas impossíveis» são confiadas a Deus com esperança (Lc 1,37), mas sem exigir resultado nem fixar prazos: a oração não é magia (CIC 2111) e aceita-se a vontade de Deus (CIC 2610-2611)."
+                       },
+      "sources":  [
+                      "Lucas 6,16; Juan 14,22; Hechos 1,13; Carta de Judas",
+                      "Calendario Romano General, 28 oct.",
+                      "https://manualistpress.com/novenas/novena-to-st-jude-thaddeus-chicago-1929/",
+                      "https://archive.org/details/lifeofstjudethad00marc",
+                      "https://www.oratoiresaintjude.org/English/novena.htm",
+                      "https://www.ewtn.com/catholicism/devotions/novena-to-st-jude--desperate-situations-and-hopeless-cases-305",
+                      "https://catholicnovenaapp.com/novenas/st-jude-novena/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-judas-tadeu/",
+                      "https://catholicnovenaapp.com/es/novenas/novena-a-san-judas-tadeo/",
+                      "https://www.ewtn.com/es/oracion/novena-a-san-judas-tadeo",
+                      "https://upload.wikimedia.org/wikipedia/commons/1/12/Novena_del_glorioso_apostol_Sr._S._Judas_Thadeo_..._%28IA_b29300411%29.pdf",
+                      "Fr. Antonio Ovando, O.P., Novena del glorioso apostol Sr. S. Judas Thadeo, reimpresa en Mexico, 1802 (edicion distinta; portada y muestra facsimilar, no integrada).",
+                      "https://www.aciprensa.com/recurso/1299/primer-dia-de-la-novena-a-san-judas-tadeo",
+                      "https://www.sanjudastadeo.org/",
+                      "https://www.sanjudastadeo.org/st-jude-novena.html"
+                  ]
   },
   {
     "id": "novena-a-san-justino-martir",
@@ -3485,62 +3488,62 @@
     ]
   },
   {
-    "id": "novena-a-san-pedro-calungsod",
-    "status": "modern",
-    "origin": {
-      "es": "Forma abreviada procedente de CatholicNovenaApp.com (importación 27-10-2026, 6bf6913e). La Basílica Menor del Santo Niño de Cebú ofrece un testigo completo en inglés de la misma familia devocional; autoría no identificada. Reserva expresa de derechos del sitio: Basílica Menor del Santo Niño de Cebú. La guía enlaza la edición, no reproduce sus particulares.",
-      "en": "Abridged form from CatholicNovenaApp.com (imported 27 October 2026, 6bf6913e). The Basilica Minore del Santo Niño de Cebu offers a complete English witness of the same devotional family; authorship unidentified. Website rights reserved by the Basilica Minore del Santo Niño de Cebu. The guide links to the edition, without reproducing its daily petitions.",
-      "pt": "Forma abreviada de CatholicNovenaApp.com (importação de 27/10/2026, 6bf6913e). A Basílica Menor do Santo Niño de Cebu oferece um testemunho completo em inglês da mesma família devocional; autoria não identificada. Direitos do site reservados à Basílica Menor do Santo Niño de Cebu. O guia aponta para a edição, sem reproduzir as súplicas próprias."
-    },
-    "history": {
-      "es": "Pedro Calungsod nació hacia 1654 en las Visayas (Filipinas); el lugar exacto se discute. Joven catequista, en 1668 acompañó al jesuita beato Diego Luis de San Vitores en la misión de las islas Marianas. Se distinguió por su servicio como catequista y ayudante. Fue martirizado el 2 de abril de 1672 en Tumon (Guam), cuando, según las crónicas, prefirió permanecer junto al misionero en lugar de huir; murió con el padre Diego Luis. Fue beatificado el 5 de marzo de 2000 por Juan Pablo II y canonizado el 21 de octubre de 2012 por Benedicto XVI. Es modelo para los jóvenes, los catequistas y los monaguillos. Su memoria es el 2 de abril. La novena pide por la juventud filipina y por los trabajadores migrantes.",
-      "en": "Pedro Calungsod was born around 1654 in the Visayas (Philippines); the exact place is disputed. A young catechist, in 1668 he accompanied the Jesuit Blessed Diego Luis de San Vitores on the mission to the Mariana Islands. He distinguished himself as catechist and assistant. He was martyred on 2 April 1672 at Tumon (Guam) when, according to the accounts, he chose to stay beside the missionary rather than flee; he died with Fr Diego Luis. He was beatified on 5 March 2000 by John Paul II and canonized on 21 October 2012 by Benedict XVI. He is a model for young people, catechists and altar servers. His memorial is 2 April. The novena prays for Filipino youth and for migrant workers.",
-      "pt": "Pedro Calungsod nasceu por volta de 1654 nas Visayas (Filipinas); o lugar exato é discutido. Jovem catequista, em 1668 acompanhou o jesuíta beato Diego Luis de San Vitores na missão das ilhas Marianas. Destacou-se como catequista e auxiliar. Foi martirizado em 2 de abril de 1672 em Tumon (Guam), quando, segundo os relatos, preferiu permanecer ao lado do missionário em vez de fugir; morreu com o padre Diego Luis. Foi beatificado em 5 de março de 2000 por João Paulo II e canonizado em 21 de outubro de 2012 por Bento XVI. É modelo para jovens, catequistas e coroinhas. Sua memória é 2 de abril. A novena reza pela juventude filipina e pelos trabalhadores migrantes."
-    },
-    "approval": {
-      "es": "Beatificado el 5-3-2000 (Juan Pablo II) y canonizado el 21-10-2012 (Benedicto XVI).",
-      "en": "Beatified on 5 March 2000 (John Paul II) and canonized on 21 October 2012 (Benedict XVI).",
-      "pt": "Beatificado em 5-3-2000 (João Paulo II) e canonizado em 21-10-2012 (Bento XVI)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "La oración de intercesión no garantiza resultados ni sustituye el cuidado de la salud. La fidelidad cristiana no exige buscar el peligro.",
-      "en": "Intercessory prayer does not guarantee outcomes or replace health care. Christian fidelity does not require seeking danger.",
-      "pt": "A oração de intercessão não garante resultados nem substitui os cuidados de saúde. A fidelidade cristã não exige buscar o perigo."
-    },
-    "sources": [
-      "Benedicto XVI, canonización de Pedro Calungsod, 21-10-2012",
-      "Martyrologium Romanum (2004), 2 apr.",
-      "https://catholicnovenaapp.com/novenas/st-pedro-calungsod-novena/",
-      "https://santoninodecebubasilica.org/pray/9-days-novena-to-st-pedro-calungsod/"
-    ]
+      "id":  "novena-a-san-pedro-calungsod",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Las nueve peticiones proceden del texto inglés aportado por Jose, cotejado con la Basílica del Santo Niño de Cebú; ES/PT son traducciones propias de esas peticiones. Se conserva la forma común local, con un Padrenuestro, Avemaría y Gloria y pausa meditativa. La continuación de la primera oración y la oración final completas de la página no se han incorporado: quedan en el enlace. No se acredita licencia de terceros ni edición íntegra.",
+                     "en":  "The nine petitions are from the English text supplied by Jose, compared with the Santo Niño Basilica of Cebu; ES/PT are own translations of these petitions. The installed common form is retained, with one Our Father, Hail Mary and Glory Be and a meditative pause. The full continuation of the opening prayer and the closing prayer on the website have not been imported; follow the link. No third-party licence or complete edition is claimed.",
+                     "pt":  "As nove súplicas provêm do texto inglês fornecido por Jose, cotejado com a Basílica do Santo Niño de Cebu; ES/PT são traduções próprias dessas súplicas. Conserva-se a forma comum local, com um Pai-Nosso, Ave-Maria e Glória ao Pai e pausa meditativa. A continuação completa da oração inicial e a oração final da página não foram incorporadas; consultar o link. Não se afirma licença de terceiros nem edição integral."
+                 },
+      "history":  {
+                      "es":  "Pedro Calungsod nació hacia 1654 en las Visayas (Filipinas); el lugar exacto se discute. Joven catequista, en 1668 acompañó al jesuita beato Diego Luis de San Vitores en la misión de las islas Marianas. Se distinguió por su servicio como catequista y ayudante. Fue martirizado el 2 de abril de 1672 en Tumon (Guam), cuando, según las crónicas, prefirió permanecer junto al misionero en lugar de huir; murió con el padre Diego Luis. Fue beatificado el 5 de marzo de 2000 por Juan Pablo II y canonizado el 21 de octubre de 2012 por Benedicto XVI. Es modelo para los jóvenes, los catequistas y los monaguillos. Su memoria es el 2 de abril. La novena pide por la juventud filipina y por los trabajadores migrantes.",
+                      "en":  "Pedro Calungsod was born around 1654 in the Visayas (Philippines); the exact place is disputed. A young catechist, in 1668 he accompanied the Jesuit Blessed Diego Luis de San Vitores on the mission to the Mariana Islands. He distinguished himself as catechist and assistant. He was martyred on 2 April 1672 at Tumon (Guam) when, according to the accounts, he chose to stay beside the missionary rather than flee; he died with Fr Diego Luis. He was beatified on 5 March 2000 by John Paul II and canonized on 21 October 2012 by Benedict XVI. He is a model for young people, catechists and altar servers. His memorial is 2 April. The novena prays for Filipino youth and for migrant workers.",
+                      "pt":  "Pedro Calungsod nasceu por volta de 1654 nas Visayas (Filipinas); o lugar exato é discutido. Jovem catequista, em 1668 acompanhou o jesuíta beato Diego Luis de San Vitores na missão das ilhas Marianas. Destacou-se como catequista e auxiliar. Foi martirizado em 2 de abril de 1672 em Tumon (Guam), quando, segundo os relatos, preferiu permanecer ao lado do missionário em vez de fugir; morreu com o padre Diego Luis. Foi beatificado em 5 de março de 2000 por João Paulo II e canonizado em 21 de outubro de 2012 por Bento XVI. É modelo para jovens, catequistas e coroinhas. Sua memória é 2 de abril. A novena reza pela juventude filipina e pelos trabalhadores migrantes."
+                  },
+      "approval":  {
+                       "es":  "Beatificado el 5-3-2000 (Juan Pablo II) y canonizado el 21-10-2012 (Benedicto XVI).",
+                       "en":  "Beatified on 5 March 2000 (John Paul II) and canonized on 21 October 2012 (Benedict XVI).",
+                       "pt":  "Beatificado em 5-3-2000 (João Paulo II) e canonizado em 21-10-2012 (Bento XVI)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La oración de intercesión no garantiza resultados ni sustituye el cuidado de la salud. La fidelidad cristiana no exige buscar el peligro.",
+                           "en":  "Intercessory prayer does not guarantee outcomes or replace health care. Christian fidelity does not require seeking danger.",
+                           "pt":  "A oração de intercessão não garante resultados nem substitui os cuidados de saúde. A fidelidade cristã não exige buscar o perigo."
+                       },
+      "sources":  [
+                      "Benedicto XVI, canonización de Pedro Calungsod, 21-10-2012",
+                      "Martyrologium Romanum (2004), 2 apr.",
+                      "https://catholicnovenaapp.com/novenas/st-pedro-calungsod-novena/",
+                      "https://santoninodecebubasilica.org/pray/9-days-novena-to-st-pedro-calungsod/"
+                  ]
   },
   {
     "id": "triduo-a-san-expedito",

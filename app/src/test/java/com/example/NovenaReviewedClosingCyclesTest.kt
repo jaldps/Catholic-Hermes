@@ -60,6 +60,25 @@ class NovenaReviewedClosingCyclesTest {
                         }
                         continue
                     }
+                    val independentlyReviewed = mapOf(
+                        "novena-a-san-gabriel-de-la-dolorosa" to listOf(8,18,26,29),
+                        "novena-a-san-pedro-y-san-pablo" to listOf(5,15,23,26),
+                        "novena-a-san-valentin" to listOf(6,16,24,27),
+                        "novena-a-santa-ana" to listOf(-9,-8,-7)
+                    )[n.id]
+                    if (independentlyReviewed != null && lang == AppLanguage.ES) {
+                        for (d in n.days) {
+                            val raw = d.prayer.es
+                            val p = paragraphs(raw)
+                            val block = novenaCountBlocks(n.id, lang, p).single()
+                            val indices = independentlyReviewed.map { if (it < 0) p.size + it else it }
+                            assertEquals(indices.first(), block.paragraph)
+                            assertEquals(listOf("Padre nuestro", "Avemaría", "Gloria").take(indices.size - 1), block.steps)
+                            assertEquals(indices.drop(1), block.writtenParagraphs)
+                            assertEquals(raw, novenaNarrationText(n.id, lang, raw))
+                        }
+                        continue
+                    }
                     excludedLanguages++
                     for (d in n.days) {
                         val raw = d.prayer.get(lang)
@@ -116,10 +135,10 @@ class NovenaReviewedClosingCyclesTest {
         assertEquals(98, ids)
         assertEquals(288, pairs)
         assertEquals(2592, days)
-        assertEquals(5, excludedLanguages)
+        assertEquals(1, excludedLanguages)
     }
 
-    @Test fun attributionAndOptionalContextsRemainUnexpanded() {
+    @Test fun guadalupeRequiredNamedPrayersRemainUnexpandedInAudio() {
         // Brendan's legacy body with the embedded source credit is covered separately.
         for (id in listOf("novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe")) {
             val n = catalog.preload(id)
@@ -127,7 +146,11 @@ class NovenaReviewedClosingCyclesTest {
             for (lang in AppLanguage.entries) for (d in n.days) {
                 val raw = d.prayer.get(lang)
                 assertFalse(hasReviewedClosingCycle(id, lang))
-                assertTrue(novenaCountBlocks(id, lang, paragraphs(raw)).isEmpty())
+                val blocks = novenaCountBlocks(id, lang, paragraphs(raw))
+                assertEquals(1, blocks.size)
+                assertEquals(6, blocks.single().paragraph)
+                assertEquals(3, blocks.single().steps.size)
+                assertTrue(blocks.single().writtenParagraphs.isEmpty())
                 assertEquals(raw, novenaNarrationText(id, lang, raw))
             }
         }

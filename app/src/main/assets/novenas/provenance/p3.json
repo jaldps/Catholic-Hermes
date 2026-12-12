@@ -237,9 +237,9 @@
       "id":  "novena-a-san-pier-giorgio-frassati",
       "status":  "modern",
       "origin":  {
-                     "es":  "Formulario de las bienaventuranzas, testigo portugués de Pier Giorgio Frassati – Brasil (12-10-2010, actualizado 08-01-2011). El sitio solicita citar la fuente al utilizar su material; no explicita el alcance de reproducción, traducción o redistribución y muestra un aviso técnico de protección de copia. Traducción propia ES/EN del testigo PT, no edición de FrassatiUSA. Semejanza con el formulario del P. Timothy Deeter señalado en el expediente; no se ha demostrado la filiación textual; FrassatiUSA acredita derechos a Associazione Pier Giorgio Frassati. No se acredita el autor/traductor de la edición brasileña ni autorización independiente de todas las traducciones o ediciones de terceros. No se afirma un nuevo imprimatur.",
-                     "en":  "Beatitudes form, Portuguese witness from Pier Giorgio Frassati – Brasil (12 October 2010, updated 8 January 2011). The site asks users to credit its material; it does not specify the scope of reproduction, translation or redistribution and displays a technical copy-protection notice. New ES/EN translations from that PT witness, not the FrassatiUSA editions. Similarity to the Fr Timothy Deeter form identified in the dossier; textual descent has not been established; FrassatiUSA credits rights to Associazione Pier Giorgio Frassati. The Brazilian edition\u0027s author/translator and separate authorization of all translations or third-party editions are not established. No new imprimatur is claimed.",
-                     "pt":  "Formulário das bem-aventuranças, testemunho português de Pier Giorgio Frassati – Brasil (12/10/2010, atualizado em 08/01/2011). O site solicita a indicação da fonte ao usar seu material; não explicita o alcance de reprodução, tradução ou redistribuição e exibe um aviso técnico de proteção contra cópia. Traduções próprias ES/EN do testemunho PT, não as edições da FrassatiUSA. Semelhança com o formulário do Pe. Timothy Deeter indicado no dossiê; não se demonstrou a filiação textual; a FrassatiUSA credita direitos à Associazione Pier Giorgio Frassati. Não se identifica o autor/tradutor da edição brasileira nem se comprova autorização separada de todas as traduções ou edições de terceiros. Não se atribui novo imprimatur."
+                     "es":  "Formulario brasileño de las bienaventuranzas, Pier Giorgio Frassati – Brasil (12-X-2010, actualizado 8-I-2011); traducciones propias ES/EN. Jose ratificó esta base y la atribución; no se afirma filiación con Deeter ni licencia de terceros.",
+                     "en":  "Brazilian Beatitudes form, Pier Giorgio Frassati – Brasil (12 Oct 2010, updated 8 Jan 2011); own ES/EN translations. Jose approved this source and attribution; no claim of descent from Deeter or third-party licence.",
+                     "pt":  "Formulário brasileiro das bem-aventuranças, Pier Giorgio Frassati – Brasil (12/10/2010, atualizado 08/01/2011); traduções próprias ES/EN. Jose ratificou esta base e a atribuição; não se afirma filiação a Deeter nem licença de terceiros."
                  },
       "history":  {
                       "es":  "Pier Giorgio Frassati nació en Turín en 1901, en una familia acomodada. Joven alegre, alpinista y estudiante de ingeniería minera, participó en la Acción Católica, en la Federación Universitaria Católica y en las Conferencias de San Vicente de Paúl, y atendió a pobres y enfermos en secreto. Murió el 4 de julio de 1925, con 24 años, de poliomielitis fulminante, contraída probablemente en sus visitas a los necesitados. Fue beatificado por san Juan Pablo II en 1990 y canonizado por el papa León XIV el 7 de septiembre de 2025. Su memoria es el 4 de julio. La novena lo propone como modelo para los jóvenes y estudiantes: «Verso l\u0027alto», hacia lo alto.",
@@ -528,7 +528,7 @@
       "origin":  {
                      "es":  "Devoción antigua a un mártir romano; texto de la novena de autor y fecha desconocidos.",
                      "en":  "Ancient devotion to a Roman martyr; the novena text itself is of unknown author and date.",
-                     "pt":  "Forma paroquial brasileira recuperada do catálogo anterior, atestada pela Paróquia São Sebastião, Afonso Cláudio; exemplo e oração do primeiro dia repetidos. Direitos e edição integral pendentes. Cartaya (século XVIII) permanece alternativa histórica, não fonte do corpo ativo."
+                     "pt":  "Alternativa histórica, tradução própria de Francisco de Paula Cartaya y Barco, Novena del glorioso mártir San Sebastián, abogado contra la peste, Sevilha, século XVIII, pp. 3–13. Forma distinta da paroquial brasileira antes existente. ES/EN conservam as formas breves anteriores. Não se atribui a licença histórica à tradução."
                  },
       "history":  {
                       "es":  "Sebastián fue un mártir de Roma, sepultado en la Vía Apia, donde se levantó la basílica de San Sebastián extramuros. San Ambrosio lo recuerda como originario de Milán. La «Pasión» posterior, de carácter legendario, lo presenta como oficial del ejército de Diocleciano que animaba a los cristianos presos; condenado a morir asaeteado, sobrevivió y fue después golpeado hasta la muerte, hacia el año 288 según esa tradición. Su figura atravesada por flechas es muy frecuente en el arte. Fue invocado contra la peste y es patrono de soldados y deportistas. Su memoria es el 20 de enero. La novena pide fortaleza en la fe y en las pruebas.",
@@ -2252,64 +2252,64 @@
                   ]
   },
   {
-    "id": "novena-a-santa-genoveva",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción a una santa del siglo V; texto de la novena de autor y fecha desconocidos.",
-      "en": "Devotion to a fifth-century saint; the novena text itself is of unknown author and date.",
-      "pt": "Devoção a uma santa do século V; texto da novena de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "Genoveva nació hacia el 420 en Nanterre, cerca de París. Según su «Vida», escrita hacia 520, san Germán de Auxerre la bendijo de niña y ella se consagró a Dios. Vivió en París con gran austeridad, ayudó a los pobres y a los cautivos y cuando, en el 451, la ciudad temía la llegada de Atila, animó a los parisinos a confiar en la oración y en la penitencia en lugar de huir; la ciudad no fue atacada. Se atribuye a su intervención y a su caridad el abastecimiento de París durante un asedio. Murió hacia el 502. Es patrona de París, y su memoria es el 3 de enero.",
-      "en": "Genevieve was born around 420 at Nanterre, near Paris. According to her \"Life\", written around 520, Saint Germanus of Auxerre blessed her as a child and she consecrated herself to God. She lived in Paris in great austerity, helped the poor and captives and, when in 451 the city feared the arrival of Attila, she encouraged the Parisians to trust in prayer and penance rather than flee; the city was not attacked. Her intervention and charity are credited with bringing food to Paris during a siege. She died around 502. She is patroness of Paris, and her memorial is 3 January.",
-      "pt": "Genoveva nasceu por volta de 420 em Nanterre, perto de Paris. Segundo sua «Vida», escrita por volta de 520, são Germano de Auxerre a abençoou ainda criança e ela se consagrou a Deus. Viveu em Paris com grande austeridade, ajudou os pobres e os cativos e, quando em 451 a cidade temia a chegada de Átila, animou os parisienses a confiarem na oração e na penitência em vez de fugir; a cidade não foi atacada. Atribuem-se à sua intervenção e caridade o abastecimento de Paris durante um cerco. Morreu por volta de 502. É padroeira de Paris, e sua memória é 3 de janeiro."
-    },
-    "approval": {
-      "es": "Memoria el 3 de enero en el Martirologio Romano; no figura en el Calendario Romano General.",
-      "en": "Memorial 3 January in the Roman Martyrology; not in the General Roman Calendar.",
-      "pt": "Memória em 3 de janeiro no Martirológio Romano; não consta do Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Vita Genovefae virginis Parisiensis (c. 520)",
-      "Martirologio Romano (2004), 3 de enero",
-      "https://dioceseparis.fr/sainte-genevieve-vers-423-vers-510.html",
-      "https://dioceseoflucena.org/readmore.cfm?pasaID=3184",
-      "https://stgen.info/wp/prayer-to-saint-genevieve/",
-      "https://lacatholics.org/saints-intercession-amidst-wildfires/"
-    ]
+      "id":  "novena-a-santa-genoveva",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción a una santa del siglo V; texto de la novena de autor y fecha desconocidos.",
+                     "en":  "Devotion to a fifth-century saint; the novena text itself is of unknown author and date.",
+                     "pt":  "Devoção a uma santa do século V; texto da novena de autor e data desconhecidos."
+                 },
+      "history":  {
+                      "es":  "Genoveva nació hacia el 420 en Nanterre, cerca de París. Según su «Vida», escrita hacia 520, san Germán de Auxerre la bendijo de niña y ella se consagró a Dios. Vivió en París con gran austeridad, ayudó a los pobres y a los cautivos y cuando, en el 451, la ciudad temía la llegada de Atila, animó a los parisinos a confiar en la oración y en la penitencia en lugar de huir; la ciudad no fue atacada. Se atribuye a su intervención y a su caridad el abastecimiento de París durante un asedio. Murió hacia el 502. Es patrona de París, y su memoria es el 3 de enero.",
+                      "en":  "Genevieve was born around 420 at Nanterre, near Paris. According to her \"Life\", written around 520, Saint Germanus of Auxerre blessed her as a child and she consecrated herself to God. She lived in Paris in great austerity, helped the poor and captives and, when in 451 the city feared the arrival of Attila, she encouraged the Parisians to trust in prayer and penance rather than flee; the city was not attacked. Her intervention and charity are credited with bringing food to Paris during a siege. She died around 502. She is patroness of Paris, and her memorial is 3 January.",
+                      "pt":  "Genoveva nasceu por volta de 420 em Nanterre, perto de Paris. Segundo sua «Vida», escrita por volta de 520, são Germano de Auxerre a abençoou ainda criança e ela se consagrou a Deus. Viveu em Paris com grande austeridade, ajudou os pobres e os cativos e, quando em 451 a cidade temia a chegada de Átila, animou os parisienses a confiarem na oração e na penitência em vez de fugir; a cidade não foi atacada. Atribuem-se à sua intervenção e caridade o abastecimento de Paris durante um cerco. Morreu por volta de 502. É padroeira de Paris, e sua memória é 3 de janeiro."
+                  },
+      "approval":  {
+                       "es":  "Memoria el 3 de enero en el Martirologio Romano; no figura en el Calendario Romano General.",
+                       "en":  "Memorial 3 January in the Roman Martyrology; not in the General Roman Calendar.",
+                       "pt":  "Memória em 3 de janeiro no Martirológio Romano; não consta do Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Vita Genovefae virginis Parisiensis (c. 520)",
+                      "Martirologio Romano (2004), 3 de enero",
+                      "https://dioceseparis.fr/sainte-genevieve-vers-423-vers-510.html",
+                      "https://dioceseoflucena.org/readmore.cfm?pasaID=3184",
+                      "https://stgen.info/wp/prayer-to-saint-genevieve/",
+                      "https://lacatholics.org/saints-intercession-amidst-wildfires/"
+                  ]
   },
   {
       "id":  "novena-a-santa-germana-cousin",

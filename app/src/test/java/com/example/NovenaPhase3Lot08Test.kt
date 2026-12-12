@@ -68,6 +68,7 @@ class NovenaPhase3Lot08Test {
         assertTrue(first.editorialNote.es.contains("está abreviada"))
         assertTrue(first.editorialNote.es.contains("No se han incorporado"))
         assertTrue(first.editorialNote.es.contains("Antonio Ovando"))
-        assertEquals("https://www.ewtn.com/es/oracion/novena-a-san-judas-tadeo", first.editorialSourceUrl)
+        assertEquals("https://www.sanjudastadeo.org/", first.editorialSourceFor(com.example.data.models.AppLanguage.ES))
+        assertEquals("https://www.sanjudastadeo.org/st-jude-novena.html", first.editorialSourceFor(com.example.data.models.AppLanguage.EN))
     }
 }

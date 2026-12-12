@@ -61,7 +61,7 @@ private val furtherReviewedBodies = mapOf(
         "83ee2e930bb09803b1b9d129d435ade0481cc5d18972c527d3281e89c8e2223d",
     ),
     "novena-al-espiritu-santo-pentecostes|en" to setOf(
-        "f35073cb91c876d7b72efc09f206778baae0899d5e12d362fa12f79a42698491",
+        "2421afccdc28a2d93a119eeb578d2838c140032a069342b4432433fe5e85afbe",
         "e9fe165fe6fa2dbf69ad686b892d10c221f4e5e8d294a1394c55e4e443871372",
         "72b51366971185e40e33dcc327da7897bfd140a907efdd19122af8062a86564f",
         "173d0dad5dd930f7f12ca25e744f2a47c27aa0355b21a930a994f37b9b3c99b8",

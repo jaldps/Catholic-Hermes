@@ -36,7 +36,7 @@ class NovenaOptionalPrayerUiTest {
         } finally { bitmap.recycle() }
     }
 
-    @Test fun choiceIsExplicitAndChangingLanguageClearsIt() {
+    @Test fun namedPrayersRemainInAudioWithoutAnOmissionOption() {
         val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
             .preload("novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe")
         val language = mutableStateOf(AppLanguage.ES)
@@ -52,36 +52,20 @@ class NovenaOptionalPrayerUiTest {
                 )
             }
         }
-        fun openChoice() {
+        for ((index, lang) in AppLanguage.entries.withIndex()) {
+            compose.runOnIdle { language.value = lang }
             compose.onNodeWithTag("novena_listen_button").performClick()
-            if (n.days.first().requiresEditorialContext(AppLanguage.ES)) {
+            if (n.days.first().requiresEditorialContext(lang)) {
                 compose.onNodeWithTag("novena_context_listen").performClick()
             }
+            compose.onNodeWithTag("novena_optional_audio").assertDoesNotExist()
+            compose.runOnIdle {
+                assertEquals(n.days.first().prayer.get(lang), narrated)
+                assertEquals(0, completions)
+            }
+            capture("r2-owner-238-${lang.code}-named-prayers")
+            compose.onNodeWithTag("novena_listen_button").performClick()
+            compose.runOnIdle { assertEquals(index + 1, stops); assertNull(speaking.value) }
         }
-        openChoice()
-        compose.onNodeWithTag("novena_optional_audio").assertExists()
-        compose.runOnIdle { assertEquals("", narrated) }
-        capture("r2-optional-238-es-choice")
-        compose.onNodeWithTag("sheet_close").performClick()
-        compose.runOnIdle { assertEquals("", narrated); assertNull(speaking.value); assertEquals(0, completions) }
-        openChoice()
-        compose.onNodeWithTag("novena_optional_audio_skip").performClick()
-        compose.runOnIdle {
-            assertFalse(narrated.contains("Estas oraciones finales"))
-            assertFalse(narrated.contains("santificado sea tu nombre"))
-            assertTrue(narrated.contains("menciona tu petición"))
-            assertEquals(0, completions)
-        }
-        compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.runOnIdle { assertEquals(1, stops); assertNull(speaking.value) }
-        openChoice()
-        compose.onNodeWithTag("novena_optional_audio_full").performClick()
-        compose.runOnIdle { assertEquals(n.days.first().prayer.es, narrated) }
-        compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.runOnIdle { assertEquals(2, stops) }
-        openChoice()
-        compose.runOnIdle { language.value = AppLanguage.EN }
-        compose.onNodeWithTag("novena_optional_audio").assertDoesNotExist()
-        compose.runOnIdle { assertEquals(0, completions) }
     }
 }

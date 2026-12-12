@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaExactCycleCoverageTest" tests="3" skipped="0" failures="1" errors="0" timestamp="2026-12-12T19:59:27.870Z" hostname="JOSE" time="1.344">
+  <properties/>
+  <testcase name="supplementalCyclesPreservePreviouslyReviewedInvocationsInPlace" classname="com.example.NovenaExactCycleCoverageTest" time="0.83"/>
+  <testcase name="inventoryExactTriplesOutsideReviewedTables" classname="com.example.NovenaExactCycleCoverageTest" time="0.476">
+    <failure message="com.squareup.moshi.JsonDataException: Non-null value 'pt' was null at $.days[4].editorialNote.pt" type="com.squareup.moshi.JsonDataException">com.squareup.moshi.JsonDataException: Non-null value 'pt' was null at $.days[4].editorialNote.pt
+	at com.squareup.moshi.internal.Util.unexpectedNull(Util.java:674)
+	at com.squareup.moshi.kotlin.reflect.KotlinJsonAdapter.fromJson(KotlinJsonAdapter.kt:89)
+	at com.squareup.moshi.internal.NullSafeJsonAdapter.fromJson(NullSafeJsonAdapter.java:41)
+	at com.squareup.moshi.kotlin.reflect.KotlinJsonAdapter.fromJson(KotlinJsonAdapter.kt:86)
+	at com.squareup.moshi.internal.NullSafeJsonAdapter.fromJson(NullSafeJsonAdapter.java:41)
+	at com.squareup.moshi.CollectionJsonAdapter.fromJson(CollectionJsonAdapter.java:81)
+	at com.squareup.moshi.CollectionJsonAdapter$2.fromJson(CollectionJsonAdapter.java:55)
+	at com.squareup.moshi.internal.NullSafeJsonAdapter.fromJson(NullSafeJsonAdapter.java:41)
+	at com.squareup.moshi.kotlin.reflect.KotlinJsonAdapter.fromJson(KotlinJsonAdapter.kt:86)
+	at com.squareup.moshi.internal.NullSafeJsonAdapter.fromJson(NullSafeJsonAdapter.java:41)
+	at com.squareup.moshi.JsonAdapter.fromJson(JsonAdapter.java:70)
+	at com.example.data.repository.NovenaCatalog.loadBody(NovenaCatalog.kt:111)
+	at com.example.data.repository.NovenaCatalog.allNovenas_delegate$lambda$12$lambda$11$lambda$10(NovenaCatalog.kt:104)
+	at com.example.data.repository.CatalogDays.snapshot(NovenaCatalog.kt:130)
+	at com.example.data.repository.NovenaCatalog.preload(NovenaCatalog.kt:124)
+	at com.example.NovenaExactCycleCoverageTest.inventoryExactTriplesOutsideReviewedTables(NovenaExactCycleCoverageTest.kt:39)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:63)
+	at org.junit.runners.ParentRunner$4.run(ParentRunner.java:331)
+	at org.junit.runners.ParentRunner$1.schedule(ParentRunner.java:79)
+	at org.junit.runners.ParentRunner.runChildren(ParentRunner.java:329)
+	at org.junit.runners.ParentRunner.access$100(ParentRunner.java:66)
+	at org.junit.runners.ParentRunner$2.evaluate(ParentRunner.java:293)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.junit.runners.ParentRunner.run(ParentRunner.java:413)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:137)
+	at org.junit.runner.JUnitCore.run(JUnitCore.java:115)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.runRequest(JUnitTestExecutor.java:175)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:84)
+	at org.gradle.api.internal.tasks.testing.junit.JUnitTestExecutor.accept(JUnitTestExecutor.java:47)
+	at org.gradle.api.internal.tasks.testing.junit.AbstractJUnitTestDefinitionProcessor.processTestDefinition(AbstractJUnitTestDefinitionProcessor.java:65)
+	at org.gradle.api.internal.tasks.testing.SuiteTestDefinitionProcessor.processTestDefinition(SuiteTestDefinitionProcessor.java:54)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.gradle.internal.dispatch.MethodInvocation.invokeOn(MethodInvocation.java:77)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:28)
+	at org.gradle.internal.dispatch.ReflectionDispatch.dispatch(ReflectionDispatch.java:19)
+	at org.gradle.internal.dispatch.ContextClassLoaderDispatch.dispatch(ContextClassLoaderDispatch.java:33)
+	at org.gradle.internal.dispatch.ProxyDispatchAdapter$DispatchingInvocationHandler.invoke(ProxyDispatchAdapter.java:88)
+	at jdk.proxy1/jdk.proxy1.$Proxy4.processTestDefinition(Unknown Source)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker$2.run(TestWorker.java:178)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.executeAndMaintainThreadName(TestWorker.java:126)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:103)
+	at org.gradle.api.internal.tasks.testing.worker.TestWorker.execute(TestWorker.java:63)
+	at org.gradle.process.internal.worker.child.ActionExecutionWorker.execute(ActionExecutionWorker.java:56)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:122)
+	at org.gradle.process.internal.worker.child.SystemApplicationClassLoaderWorker.call(SystemApplicationClassLoaderWorker.java:72)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
+	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
+</failure>
+  </testcase>
+  <testcase name="becketRestorationPreservesAllReviewedBodiesAndRitual" classname="com.example.NovenaExactCycleCoverageTest" time="0.034"/>
+  <system-out><![CDATA[EXACT_CYCLE,000.json,novena-a-cristo-rey,es,9,9,9,9
+EXACT_CYCLE,000.json,novena-a-cristo-rey,en,9,9,9,9
+EXACT_CYCLE,000.json,novena-a-cristo-rey,pt,9,9,9,9
+EXACT_CYCLE,006.json,novena-a-la-preciosa-sangre,es,9,9,9,9
+EXACT_CYCLE,006.json,novena-a-la-preciosa-sangre,pt,9,9,9,9
+EXACT_CYCLE,008.json,novena-a-la-santa-cruz,es,9,9,9,9
+EXACT_CYCLE,008.json,novena-a-la-santa-cruz,en,9,9,9,9
+EXACT_CYCLE,008.json,novena-a-la-santa-cruz,pt,9,9,9,9
+EXACT_CYCLE,013.json,novena-a-la-virgen-de-los-desamparados,en,9,9,9,9
+EXACT_CYCLE,013.json,novena-a-la-virgen-de-los-desamparados,pt,9,9,9,9
+EXACT_CYCLE,019.json,novena-a-los-martires-ingleses,es,9,9,9,9
+EXACT_CYCLE,019.json,novena-a-los-martires-ingleses,en,9,9,9,9
+EXACT_CYCLE,019.json,novena-a-los-martires-ingleses,pt,9,9,9,9
+EXACT_CYCLE,020.json,novena-a-los-santos-cosme-y-damian,es,9,9,9,9
+EXACT_CYCLE,020.json,novena-a-los-santos-cosme-y-damian,en,9,9,9,9
+EXACT_CYCLE,020.json,novena-a-los-santos-cosme-y-damian,pt,9,9,9,9
+EXACT_CYCLE,021.json,novena-a-los-santos-felipe-y-santiago,es,9,9,9,9
+EXACT_CYCLE,021.json,novena-a-los-santos-felipe-y-santiago,en,9,9,9,9
+EXACT_CYCLE,021.json,novena-a-los-santos-felipe-y-santiago,pt,9,9,9,9
+EXACT_CYCLE,022.json,novena-a-los-santos-inocentes,es,9,9,9,9
+EXACT_CYCLE,022.json,novena-a-los-santos-inocentes,en,9,9,9,9
+EXACT_CYCLE,022.json,novena-a-los-santos-inocentes,pt,9,9,9,9
+EXACT_CYCLE,023.json,novena-a-maria-auxiliadora,es,9,9,9,9
+EXACT_CYCLE,023.json,novena-a-maria-auxiliadora,en,9,9,9,9
+EXACT_CYCLE,023.json,novena-a-maria-auxiliadora,pt,9,9,9,9
+EXACT_CYCLE,027.json,novena-a-nuestra-senora-de-champion,es,9,9,9,9
+EXACT_CYCLE,027.json,novena-a-nuestra-senora-de-champion,en,9,9,9,9
+EXACT_CYCLE,027.json,novena-a-nuestra-senora-de-champion,pt,9,9,9,9
+EXACT_CYCLE,028.json,novena-a-nuestra-senora-de-czestochowa,es,9,9,9,9
+EXACT_CYCLE,028.json,novena-a-nuestra-senora-de-czestochowa,en,9,9,9,9
+EXACT_CYCLE,028.json,novena-a-nuestra-senora-de-czestochowa,pt,9,9,9,9
+EXACT_CYCLE,030.json,novena-a-nuestra-senora-de-la-buena-salud,es,9,9,9,9
+EXACT_CYCLE,030.json,novena-a-nuestra-senora-de-la-buena-salud,en,9,9,9,9
+EXACT_CYCLE,030.json,novena-a-nuestra-senora-de-la-buena-salud,pt,9,9,9,9
+EXACT_CYCLE,047.json,novena-a-san-alberto-magno,en,9,9,9,9
+EXACT_CYCLE,051.json,novena-a-san-andres-avelino,es,9,27,27,9
+EXACT_CYCLE,051.json,novena-a-san-andres-avelino,en,9,27,27,9
+EXACT_CYCLE,051.json,novena-a-san-andres-avelino,pt,9,27,27,9
+EXACT_CYCLE,054.json,novena-a-san-antonio-maria-claret,en,9,9,9,9
+EXACT_CYCLE,071.json,novena-a-san-esteban,es,9,9,9,9
+EXACT_CYCLE,071.json,novena-a-san-esteban,en,9,9,9,9
+EXACT_CYCLE,071.json,novena-a-san-esteban,pt,9,9,9,9
+EXACT_CYCLE,073.json,novena-a-san-felipe-neri,es,9,9,9,9
+EXACT_CYCLE,073.json,novena-a-san-felipe-neri,en,9,9,9,9
+EXACT_CYCLE,073.json,novena-a-san-felipe-neri,pt,9,9,9,9
+EXACT_CYCLE,098.json,novena-a-san-juan-de-dios,es,9,9,9,9
+EXACT_CYCLE,098.json,novena-a-san-juan-de-dios,en,9,9,9,9
+EXACT_CYCLE,098.json,novena-a-san-juan-de-dios,pt,9,9,9,9
+EXACT_CYCLE,100.json,novena-a-san-juan-diego,es,9,9,9,9
+EXACT_CYCLE,100.json,novena-a-san-juan-diego,en,9,9,9,9
+EXACT_CYCLE,100.json,novena-a-san-juan-diego,pt,9,9,9,9
+EXACT_CYCLE,104.json,novena-a-san-judas-tadeo,en,9,9,9,9
+EXACT_CYCLE,110.json,novena-a-san-luis-maria-de-montfort,es,9,9,9,9
+EXACT_CYCLE,110.json,novena-a-san-luis-maria-de-montfort,en,9,9,9,9
+EXACT_CYCLE,110.json,novena-a-san-luis-maria-de-montfort,pt,9,9,9,9
+EXACT_CYCLE,114.json,novena-a-san-martin-de-tours,es,9,9,9,9
+EXACT_CYCLE,114.json,novena-a-san-martin-de-tours,en,9,9,9,9
+EXACT_CYCLE,114.json,novena-a-san-martin-de-tours,pt,9,9,9,9
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

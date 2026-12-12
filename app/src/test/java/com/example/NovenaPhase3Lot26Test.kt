@@ -15,9 +15,9 @@ class NovenaPhase3Lot26Test {
     @Test fun bothNovenaBodiesStayIntactInAllLanguages() {
         val cases = mapOf(
             "novena-a-san-pedro-calungsod" to listOf(
-                "f60645b67ed0adef2a0ffd42cf68167ca073881ad297505a43b5d6f8d4c8d8c0",
-                "50bb79061b38a84bd4fb22d1c85f35bb68c2c61c827437c80fbc130dcd5f1dba",
-                "18e95b5f1264ce0364362a6ed03e35d9790fa9a079cdf4ac9feeab9c7a0adb41"),
+                "0a407c21d786fd18f65c537df692605291196a3b2bf3ef67fdc5feb4fea0ff3c",
+                "99b97db4387daad3ea28f92013dcf2e4fa5b41aee09a1eff7eba5adadabe3f71",
+                "96155cc7031a68abf1d93a92330ac4b4ed874a835c11e9679072221113a6abe2"),
             "novena-a-santa-rita" to listOf(
                 "8c3dbc4a0fe8a50e80a4eedd0d2cb2a9d920422b9b766be9fa456e93ddb8bd38",
                 "b71c91bfb61117863462fa52220288011aee2cf7501a770f92306199ebd9bd54",
@@ -65,12 +65,12 @@ class NovenaPhase3Lot26Test {
 
     @Test fun calungsodDistinguishesImportedTranslationAndEditorialTopicsFromRestoration() {
         val d = catalog.preload("novena-a-san-pedro-calungsod").days.first()
-        assertTrue(d.editorialNote.es.contains("traductor"))
-        assertTrue(d.editorialNote.en.contains("translators"))
-        assertTrue(d.editorialNote.pt.contains("tradutor"))
+        assertTrue(d.editorialNote.es.contains("traducciones propias"))
+        assertTrue(d.editorialNote.en.contains("own translations"))
+        assertTrue(d.editorialNote.pt.contains("traduções próprias"))
         assertTrue(d.editorialNote.es.contains("nueve peticiones"))
-        assertTrue(d.editorialNote.en.contains("not literal source titles"))
-        assertTrue(d.editorialNote.pt.contains("não são incorporados"))
+        assertTrue(d.editorialNote.en.contains("have not been imported"))
+        assertTrue(d.editorialNote.pt.contains("não foram incorporadas"))
     }
 
     @Test fun ritaCompleteWitnessIsAvailableOnlyForTheFourDocumentedGaps() {

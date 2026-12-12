@@ -92,7 +92,10 @@ class NovenaPhase3Lot15And16Test {
     @Test fun benedictAndThereseRestoreOnlyTheAttestedCommonPrayers() {
         val benedict = read("novena-a-san-benito-de-nursia")
         unchanged(benedict, AppLanguage.EN, "03eb8c96bd399414816f36a3e2cebfa6508b8a40d395c8df17a5112cfcdd62f5")
-        unchanged(benedict, AppLanguage.PT, "b6591ebde0aaa2eb5825dea642bba56688477481c1999236802838b846a34670")
+        for (day in benedict.days) {
+            assertTrue(day.editorialNote.pt.contains("São Bento de Núrsia"))
+            assertEquals(listOf(3,3), novenaCountBlocks(benedict.id, AppLanguage.PT, paragraphs(day.prayer.pt)).map { it.steps.size })
+        }
         val therese = read("novena-a-santa-teresita-del-nino-jesus")
         unchanged(therese, AppLanguage.EN, "bac0408f6b67366f1a71774a2da721876c1fd9c7df311755ac962e8c536c3b18")
         unchanged(therese, AppLanguage.PT, "429d7176a6e49de52d9e61f032ed2d0653597ce8851ba1afcc9d43dc9e40536e")

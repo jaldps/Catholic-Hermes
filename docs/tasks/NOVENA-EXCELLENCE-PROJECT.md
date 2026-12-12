@@ -364,3 +364,9 @@ Base 01dfd3bf. Por decisión de Jose, continuidad personal sin delegación. 270:
 Recepción de la segunda entrega Codex A–E (`6bb1b99d`), sobre `ca64b9eb`: corrección Rosario horizontal, regresión Acordaos D10, nueve intenciones de catálogo 146/150/234 y conciliación 56+29 indicios. 19/19 + 1/1 + 3/3 métodos, dos assembleDebug, ocho XML originales incluidos los dos fallos de baseline. Se conserva la recepción anterior de audio (29/29) y las decisiones LOT43 P1/P2. El expediente sucesor reconcilia 264 entradas, 3224 jornadas históricas, 792 filas, 768 pares, 256 activos comprobados. Trabajo material identificado en las entregas y nuevas vías resuelto o reservado individualmente; no se declara crítica integral, ni cierre formal ni publicación.
 
 [Expediente de recepción](novena-source-evidence/r2-codex-final-reception-2026-12-12/README.md) · [Seis fases y reservas](novena-source-evidence/r2-codex-final-reception-2026-12-12/phase-closeout.md).
+
+## R2 — materialización de ratificaciones de Jose (12-XII-2026)
+
+Base 86ce7ff5. Trece activos modificados y 127 ratificada en procedencia/matriz; restituciones parciales 055/122/161, alternativas históricas PT 132/210 y trilingüe 215, correcciones 046/212/222, referencias 096/104, Magníficat 265 y nueva obligación editorial de los tres nombres de 238. Se distinguen las 825 jornadas-idioma de control manual de 238 del inventario histórico 609/611 y 6621 jornadas. Dos assembleDebug y 76 métodos finales aprobados en 28 clases; 42 XML con los once fallos iniciales conservados. Las 32 reservas históricas quedan conciliadas; no se atribuyen permisos nuevos ni cierre formal. Se explicitan las traducciones históricas todavía no materializadas, los textos no recuperados y requisitos externos.
+
+[Expediente sucesor](novena-source-evidence/r2-owner-decisions-2026-12-12/README.md) · [Seis fases](novena-source-evidence/r2-owner-decisions-2026-12-12/phase-closeout.md).

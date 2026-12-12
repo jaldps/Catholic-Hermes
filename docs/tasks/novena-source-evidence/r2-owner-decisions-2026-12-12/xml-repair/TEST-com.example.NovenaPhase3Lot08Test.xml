@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaPhase3Lot08Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-12T20:15:37.747Z" hostname="JOSE" time="0.793">
+  <properties/>
+  <testcase name="expeditusRetainsReadingsAndPraisesWithTransparentPastoralNotes" classname="com.example.NovenaPhase3Lot08Test" time="0.667"/>
+  <testcase name="judeLinksFullSpanishEditionWithoutClaimingHistoricAlternativeIsSameText" classname="com.example.NovenaPhase3Lot08Test" time="0.072"/>
+  <testcase name="maryHelpOfChristiansKeepsTheCommonFormAndCorrectRegister" classname="com.example.NovenaPhase3Lot08Test" time="0.025"/>
+  <testcase name="fatimaPetitionReflectsTheCanonisationWithoutLosingTheLitany" classname="com.example.NovenaPhase3Lot08Test" time="0.023"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

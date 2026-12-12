@@ -15,6 +15,7 @@ class NovenaLot61SequencesTest {
     private fun parts(text: String) = text.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
     private data class Case(val file: String, val id: String, val langs: List<AppLanguage>)
     private val cases = listOf(
+        Case("055.json", "novena-a-san-benito-de-nursia", listOf(pt)),
         Case("082.json", "novena-a-san-ignacio-de-loyola", listOf(en,pt)),
         Case("096.json", "novena-a-san-juan-bosco", listOf(en,pt)),
         Case("132.json", "novena-a-san-sebastian", all),
@@ -43,7 +44,7 @@ class NovenaLot61SequencesTest {
                 val first = parts(n.days.first().prayer.get(lang))
                 val kind = when {
                     c.file == "082.json" -> "new_explicit"
-                    c.file == "210.json" || (c.file == "132.json" && lang == pt) -> "legacy_guard"
+                    c.file == "210.json" || (c.file == "132.json" && lang == pt) -> "historical_written_guard"
                     else -> "written_guard"
                 }
                 for (d in n.days) {
@@ -62,6 +63,12 @@ class NovenaLot61SequencesTest {
                         return NovenaCountBlock(at,codes.map{nameMap.getValue(it)})
                     }
                     val expected = when(c.file) {
+                        "055.json" -> {
+                            assertEquals(key,16,p.size)
+                            assertEquals(key,List(3){formulas.getValue('H')},p.subList(6,9))
+                            assertEquals(key,"FHG".map{formulas.getValue(it)},p.subList(11,14))
+                            listOf(written(5,"HHH"),written(10,"FHG"))
+                        }
                         "082.json" -> {
                             assertEquals(key,12,p.size)
                             listOf(expand(2,"F",if(lang==en)"Our Father…" else "Pai-Nosso…"))
@@ -72,8 +79,11 @@ class NovenaLot61SequencesTest {
                             listOf(written(5,"FHG"))
                         }
                         "132.json" -> if(lang==pt) {
-                            assertEquals(key,15,p.size)
-                            listOf(expand(11,"FHG","Pai Nosso, Ave Maria e Glória ao Pai."))
+                            assertEquals(key,if(d.dayNumber==7)22 else 21,p.size)
+                            assertTrue(key,p[6].startsWith("Rezar-se-ão cinco Pais-Nossos e cinco Ave-Marias"))
+                            assertEquals(key,5,p.subList(7,17).count { it.startsWith("Pai nosso que estais nos céus,") })
+                            assertEquals(key,5,p.subList(7,17).count { it.startsWith("Ave Maria, cheia de graça,") })
+                            listOf(written(6,"FHFHFHFHFH"))
                         } else {
                             assertEquals(key,12,p.size)
                             assertEquals(key,listOf('F','H','G').map{formulas.getValue(it)},p.subList(6,9))
@@ -85,8 +95,10 @@ class NovenaLot61SequencesTest {
                             listOf(written(7,"FHG"))
                         }
                         "210.json" -> {
-                            assertEquals(key,14,p.size)
-                            listOf(expand(7,"FHG","Pai-nosso, Ave-Maria e Glória."))
+                            assertTrue(key,p[7].startsWith("Três Pais-Nossos e três Ave-Marias"))
+                            assertEquals(key,3,p.subList(8,14).count { it.startsWith("Pai nosso que estais nos céus,") })
+                            assertEquals(key,3,p.subList(8,14).count { it.startsWith("Ave Maria, cheia de graça,") })
+                            listOf(written(7,"FHFHFH"))
                         }
                         "234.json" -> {
                             assertEquals(key,if(lang==en)43 else 42,p.size)
@@ -156,15 +168,14 @@ class NovenaLot61SequencesTest {
                 println(listOf("LOT61_SEQUENCE",c.file,c.id,lang.code,9,kind).joinToString(","))
             }
         }
-        assertEquals(162,total)
+        assertEquals(171,total)
     }
 
     @Test fun reservedSharedQuantifierAndIdentityDoNotBecomeRituals() {
         for((id,lang) in listOf(
             "novena-a-san-juan-bosco" to es,
             "novena-a-san-ignacio-de-loyola" to es,
-            "novena-a-san-juan-de-la-cruz" to es,
-            "novena-a-san-benito-de-nursia" to pt
+            "novena-a-san-juan-de-la-cruz" to es
         )) for(d in catalog.preload(id).days) {
             val raw=d.prayer.get(lang)
             assertTrue(novenaCountBlocks(id,lang,parts(raw)).isEmpty())
