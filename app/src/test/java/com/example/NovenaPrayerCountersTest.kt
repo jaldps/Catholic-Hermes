@@ -74,7 +74,7 @@ class NovenaPrayerCountersTest {
             "novena-a-san-peregrino" to List(3) { three },
             "novena-a-san-roque" to List(3) { three },
             "novena-a-santa-bernardita" to List(3) { three },
-            "novena-a-santa-gianna-beretta-molla" to List(3) { three },
+            "novena-a-santa-gianna-beretta-molla" to List(3) { listOf(1, 1, 3) },
             "novena-a-santa-juana-de-arco" to List(3) { listOf(5) },
             "novena-al-inmaculado-corazon-de-maria" to listOf(listOf(5), three, listOf(3, 1)),
             "novena-al-nino-jesus-de-praga" to listOf(none, none, listOf(4)),

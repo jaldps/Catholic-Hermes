@@ -476,8 +476,10 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
             AppLanguage.PT -> exact("Ó Maria concebida sem pecado, rogai por nós que recorremos a vós. (3 vezes)", threeInvocation)
             AppLanguage.EN -> exact("O Mary conceived without sin, pray for us who have recourse to Thee. (Repeat three times)", threeInvocation)
         }
-        "novena-a-santa-gianna-beretta-molla" -> exact(
-            tr("Dios te salve, María (3 veces)… Amén.", "3 Hail Marys… Amen.", "Ave-Maria (3 vezes)… Amém."), threeHail)
+        GIANNA_NOVENA_ID -> reviewedGiannaRitual(language, paragraphs)?.let { rule ->
+            rule.gloryAnchors.map { NovenaCountBlock(it, listOf(gl)) } +
+                NovenaCountBlock(rule.hailAnchor, threeHail)
+        } ?: emptyList()
         "novena-al-inmaculado-corazon-de-maria" -> when (language) {
             AppLanguage.ES -> exact("Para alcanzarlas, rezar cinco Avemarías al Inmaculado Corazón de María.", repeated(5, hail))
             AppLanguage.PT -> {

@@ -15,6 +15,19 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
     val pn = commonPrayerText(CommonPrayer.OUR_FATHER, language)
     val am = commonPrayerText(CommonPrayer.HAIL_MARY, language)
     val gl = commonPrayerText(CommonPrayer.GLORY_BE, language)
+    if (id == GIANNA_NOVENA_ID) {
+        val rule = reviewedGiannaRitual(language, paragraphs) ?: return text
+        if (blocks.map { it.paragraph } != rule.gloryAnchors + rule.hailAnchor ||
+            blocks.map { it.steps.size } != listOf(1, 1, 3)) return text
+        val localGlory = rule.writtenGlory.map { paragraphs[it] }
+        return paragraphs.flatMapIndexed { i, paragraph ->
+            when (i) {
+                in rule.gloryAnchors -> localGlory
+                rule.hailAnchor -> List(3) { am }
+                else -> listOf(paragraph)
+            }
+        }.joinToString("\n\n")
+    }
     reviewedFivePrayerCycleStart(id, language, paragraphs)?.let { start ->
         val block = blocks.singleOrNull() ?: return text
         if (block.paragraph != start + 2 || block.steps.size != 5) return text
@@ -219,7 +232,7 @@ internal fun novenaNarrationText(id: String, language: AppLanguage, text: String
         "novena-a-la-inmaculada-concepcion", "novena-a-la-virgen-de-los-dolores",
         "novena-a-nuestra-senora-de-la-esperanza", "novena-a-nuestra-senora-de-las-gracias",
         "novena-a-nuestra-senora-del-perpetuo-socorro", "novena-a-san-gerardo-mayela",
-        "novena-a-san-miguel-arcangel", "novena-a-santa-gianna-beretta-molla",
+        "novena-a-san-miguel-arcangel",
         "novena-a-nuestra-senora-del-buen-suceso",
         "novena-a-santa-teresa-de-avila", "novena-a-san-rafael-arcangel", "novena-al-espiritu-santo-pentecostes",
         "novena-al-santo-rostro-de-jesus", "novena-al-beato-miguel-pro" -> for (block in blocks) {

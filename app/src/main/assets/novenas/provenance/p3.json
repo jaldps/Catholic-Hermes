@@ -2382,61 +2382,68 @@
     ]
   },
   {
-    "id": "novena-a-santa-gianna-beretta-molla",
-    "status": "modern",
-    "origin": {
-      "es": "Devoción a una santa canonizada (2004); texto de la novena de autor y fecha desconocidos.",
-      "en": "Devotion to a canonized saint (2004); the novena text itself is of unknown author and date.",
-      "pt": "Devoção a uma santa canonizada (2004); texto da novena de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "Gianna Beretta nació en Magenta (Milán) en 1922 y se licenció en Medicina y Cirugía, especializándose en pediatría. Se casó en 1955 con Pietro Molla y tuvo tres hijos. En 1961, esperando a su cuarta hija, le diagnosticaron un tumor en el útero; entre las opciones, escogió la que protegía la vida de la niña. Gianna Emanuela nació el 21 de abril de 1962, y Gianna murió el 28 de abril, a los 39 años. Fue beatificada en 1994 y canonizada por Juan Pablo II el 16 de mayo de 2004. Se la invoca como patrona de las madres, los médicos y los niños por nacer. Su memoria es el 28 de abril.",
-      "en": "Gianna Beretta was born at Magenta (Milan) in 1922 and earned a degree in Medicine and Surgery, specializing in pediatrics. She married Pietro Molla in 1955 and had three children. In 1961, expecting her fourth child, she was diagnosed with a tumor of the uterus; among the options, she chose the one that protected her daughter\u0027s life. Gianna Emanuela was born on 21 April 1962, and Gianna died on 28 April, aged 39. She was beatified in 1994 and canonized by John Paul II on 16 May 2004. She is invoked as patron of mothers, physicians and unborn children. Her memorial is 28 April.",
-      "pt": "Gianna Beretta nasceu em Magenta (Milão) em 1922 e formou-se em Medicina e Cirurgia, especializando-se em pediatria. Casou-se em 1955 com Pietro Molla e teve três filhos. Em 1961, esperando a quarta filha, foi diagnosticada com um tumor no útero; entre as opções, escolheu a que protegia a vida da menina. Gianna Emanuela nasceu em 21 de abril de 1962, e Gianna morreu em 28 de abril, aos 39 anos. Foi beatificada em 1994 e canonizada por João Paulo II em 16 de maio de 2004. É invocada como padroeira das mães, dos médicos e dos nascituros. Sua memória é 28 de abril."
-    },
-    "approval": {
-      "es": "Canonizada por Juan Pablo II el 16-05-2004. Memoria el 28 de abril (Martirologio Romano).",
-      "en": "Canonized by John Paul II on 16 May 2004. Memorial 28 April (Roman Martyrology).",
-      "pt": "Canonizada por João Paulo II em 16-05-2004. Memória em 28 de abril (Martirológio Romano)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Martirologio Romano (2004), 28 de abril",
-      "Catecismo de la Iglesia Católica, 2270-2275",
-      "Santuario de santa Gianna Beretta Molla, sitio oficial"
-    ]
+      "id":  "novena-a-santa-gianna-beretta-molla",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Devoción a una santa canonizada (2004); texto de la novena de autor y fecha desconocidos.",
+                     "en":  "Devotion to a canonized saint (2004); the novena text itself is of unknown author and date.",
+                     "pt":  "Devoção a uma santa canonizada (2004); texto da novena de autor e data desconhecidos."
+                 },
+      "history":  {
+                      "es":  "Gianna Beretta nació en Magenta (Milán) en 1922 y se licenció en Medicina y Cirugía, especializándose en pediatría. Se casó en 1955 con Pietro Molla y tuvo tres hijos. En 1961, esperando a su cuarta hija, le diagnosticaron un tumor en el útero; entre las opciones, escogió la que protegía la vida de la niña. Gianna Emanuela nació el 21 de abril de 1962, y Gianna murió el 28 de abril, a los 39 años. Fue beatificada en 1994 y canonizada por Juan Pablo II el 16 de mayo de 2004. Se la invoca como patrona de las madres, los médicos y los niños por nacer. Su memoria es el 28 de abril.",
+                      "en":  "Gianna Beretta was born at Magenta (Milan) in 1922 and earned a degree in Medicine and Surgery, specializing in pediatrics. She married Pietro Molla in 1955 and had three children. In 1961, expecting her fourth child, she was diagnosed with a tumor of the uterus; among the options, she chose the one that protected her daughter\u0027s life. Gianna Emanuela was born on 21 April 1962, and Gianna died on 28 April, aged 39. She was beatified in 1994 and canonized by John Paul II on 16 May 2004. She is invoked as patron of mothers, physicians and unborn children. Her memorial is 28 April.",
+                      "pt":  "Gianna Beretta nasceu em Magenta (Milão) em 1922 e formou-se em Medicina e Cirurgia, especializando-se em pediatria. Casou-se em 1955 com Pietro Molla e teve três filhos. Em 1961, esperando a quarta filha, foi diagnosticada com um tumor no útero; entre as opções, escolheu a que protegia a vida da menina. Gianna Emanuela nasceu em 21 de abril de 1962, e Gianna morreu em 28 de abril, aos 39 anos. Foi beatificada em 1994 e canonizada por João Paulo II em 16 de maio de 2004. É invocada como padroeira das mães, dos médicos e dos nascituros. Sua memória é 28 de abril."
+                  },
+      "approval":  {
+                       "es":  "Canonizada por Juan Pablo II el 16-05-2004. Memoria el 28 de abril (Martirologio Romano).",
+                       "en":  "Canonized by John Paul II on 16 May 2004. Memorial 28 April (Roman Martyrology).",
+                       "pt":  "Canonizada por João Paulo II em 16-05-2004. Memória em 28 de abril (Martirológio Romano)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La decisión personal de santa Gianna durante su embarazo no impone a todas las madres el deber de renunciar a su vida o a la atención médica. Su biografía recuerda que se sometió a una operación y que se intentó salvar a madre e hija. La vida y la salud de ambas merecen cuidado. Ante una urgencia, busca atención sanitaria sin demora. La oración acompaña, no sustituye, la atención médica ni el discernimiento moral de cada caso. Cf. CEC 2274–2275, 2288.",
+                           "en":  "Saint Gianna\u0027s personal decision during her pregnancy does not impose on all mothers a duty to give up their lives or medical care. Her biography recalls that she underwent surgery and that efforts were made to save both mother and daughter. The life and health of both deserve care. In a medical emergency, seek medical attention without delay. Prayer accompanies, rather than replaces, medical care and moral discernment in each case. Cf. CCC 2274–2275, 2288.",
+                           "pt":  "A decisão pessoal de santa Gianna durante a gravidez não impõe a todas as mães o dever de renunciar à própria vida ou aos cuidados médicos. Sua biografia recorda que ela foi submetida a uma cirurgia e que se tentou salvar mãe e filha. A vida e a saúde de ambas merecem cuidado. Em caso de urgência, procure atendimento médico sem demora. A oração acompanha, não substitui, os cuidados médicos nem o discernimento moral de cada caso. Cf. CIC 2274–2275, 2288."
+                       },
+      "sources":  [
+                      "Martirologio Romano (2004), 28 de abril",
+                      "Catecismo de la Iglesia Católica, 2270-2275",
+                      "Santuario de santa Gianna Beretta Molla, sitio oficial",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/news_services/liturgy/saints/ns_lit_doc_20040516_beretta-molla_en.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/i_respect_for_human_life.index.html",
+                      "https://www.santuariosantagianna.it/wp-content/uploads/2014/01/inglese.pdf#page=3",
+                      "https://www.stgiannashrine.org/connect-support/st-gianna-prayers"
+                  ]
   },
   {
     "id": "novena-a-santa-ines",
