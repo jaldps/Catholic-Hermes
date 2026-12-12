@@ -1,0 +1,191 @@
+diff --git a/app/src/main/java/com/example/ui/screens/PrayersAndNovenasScreen.kt b/app/src/main/java/com/example/ui/screens/PrayersAndNovenasScreen.kt
+--- a/app/src/main/java/com/example/ui/screens/PrayersAndNovenasScreen.kt
++++ b/app/src/main/java/com/example/ui/screens/PrayersAndNovenasScreen.kt
+@@ -2648,11 +2648,19 @@
+     val narrationText = remember(novena.id, currentLanguage, prayerText) {
+         withoutCatechismUrls(novenaNarrationText(novena.id, currentLanguage, prayerText))
+     }
++    val optionalNarration = remember(novena.id, currentLanguage, prayerText) {
++        reviewedOptionalNovenaNarration(novena.id, currentLanguage, prayerText)?.let(::withoutCatechismUrls)
++    }
++    var showOptionalAudio by remember(novena.id, activeDay, currentLanguage, prayerText) { mutableStateOf(false) }
+     var showContextBeforeAudio by remember(novena.id, activeDay, currentLanguage, prayerText, editorialNote) { mutableStateOf(false) }
++    val listenConfirmed: () -> Unit = {
++        if (optionalNarration == null) onListen(narrationText, listenTitle)
++        else showOptionalAudio = true
++    }
+     val listenAction: () -> Unit = {
+         if (speaking) onStop()
+         else if (noteBeforePrayer) showContextBeforeAudio = true
+-        else onListen(narrationText, listenTitle)
++        else listenConfirmed()
+     }
+     val countBlocks = remember(novena.id, currentLanguage, prayerText) {
+         novenaCountBlocks(novena.id, currentLanguage, paragraphs)
+@@ -3066,7 +3074,7 @@
+                     label = currentLanguage.pick("Escuchar texto", "Listen to text", "Ouvir texto"),
+                     onClick = {
+                         showContextBeforeAudio = false
+-                        onListen(narrationText, listenTitle)
++                        listenConfirmed()
+                     },
+                     modifier = Modifier.padding(horizontal = design.spacing.gutter),
+                     fillWidth = true, tag = "novena_context_listen"
+@@ -3074,6 +3082,26 @@
+             }) {
+             Text(editorialNote, style = styles.callout, color = p.textPrimary,
+                 modifier = Modifier.padding(horizontal = design.spacing.gutter))
++        }
++    }
++    if (showOptionalAudio && optionalNarration != null) {
++        AppSheet(
++            onDismiss = { showOptionalAudio = false },
++            title = currentLanguage.pick("Oraciones opcionales", "Optional prayers", "Orações opcionais"),
++            tag = "novena_optional_audio"
++        ) {
++            Column(Modifier.padding(horizontal = design.spacing.gutter), verticalArrangement = Arrangement.spacedBy(8.dp)) {
++                AppSecondaryCapsule(
++                    label = currentLanguage.pick("Escuchar texto completo", "Listen to complete text", "Ouvir o texto completo"),
++                    onClick = { showOptionalAudio = false; onListen(narrationText, listenTitle) },
++                    fillWidth = true, tag = "novena_optional_audio_full"
++                )
++                AppSecondaryCapsule(
++                    label = currentLanguage.pick("Escuchar sin las oraciones opcionales", "Listen without the optional prayers", "Ouvir sem as orações opcionais"),
++                    onClick = { showOptionalAudio = false; onListen(optionalNarration, listenTitle) },
++                    fillWidth = true, tag = "novena_optional_audio_skip"
++                )
++            }
+         }
+     }
+     if (showReading) PrayerReadingSheet(currentLanguage) { showReading = false }
+diff --git a/app/src/main/java/com/example/ui/screens/NovenaOptionalPrayer.kt b/app/src/main/java/com/example/ui/screens/NovenaOptionalPrayer.kt
+new file mode 100644
+--- /dev/null
++++ b/app/src/main/java/com/example/ui/screens/NovenaOptionalPrayer.kt
+@@ -0,0 +1,20 @@
++package com.example.ui.screens
++
++import com.example.data.models.AppLanguage
++
++/**
++ * 238 ES already prints these three prayers as optional. Preserve the stored
++ * body and full narration. Only offer an explicit alternative on this witness.
++ */
++internal fun reviewedOptionalNovenaNarration(id: String, language: AppLanguage, text: String): String? {
++    if (id != "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe" || language != AppLanguage.ES) return null
++    val separator = Regex("\\n\\s*\\n")
++    val paragraphs = text.split(separator).map(String::trim)
++    if (paragraphs.size != 32 ||
++        paragraphs[6] != "(Estas oraciones finales son opcionales pero tradicionales en las novenas.)" ||
++        reviewedBodyFingerprint(paragraphs) != "75d29959e5c7ca91bf5f869afa11fbeef0ee42d12d8507a1c812cf326e023ce7"
++    ) return null
++
++    val boundaries = separator.findAll(text).toList()
++    return text.substring(0, boundaries[5].range.first) + text.substring(boundaries[27].range.first)
++}
+diff --git a/app/src/test/java/com/example/NovenaOptionalPrayerTest.kt b/app/src/test/java/com/example/NovenaOptionalPrayerTest.kt
+new file mode 100644
+--- /dev/null
++++ b/app/src/test/java/com/example/NovenaOptionalPrayerTest.kt
+@@ -0,0 +1,33 @@
++package com.example
++
++import com.example.data.models.AppLanguage
++import com.example.data.repository.NovenaCatalog
++import com.example.ui.screens.novenaCountBlocks
++import com.example.ui.screens.novenaNarrationText
++import com.example.ui.screens.reviewedOptionalNovenaNarration
++import org.junit.Assert.*
++import org.junit.Test
++
++class NovenaOptionalPrayerTest {
++    private val id = "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe"
++    private val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
++
++    @Test fun onlyExplicitlyRequestedAudioOmitsTheOptionalClosingPrayers() {
++        val days = catalog.preload(id).days
++        assertEquals((1..275).toList(), days.map { it.dayNumber })
++        for (day in days) {
++            val body = day.prayer.es
++            val paragraphs = body.split(Regex("\\n\\s*\\n"))
++            assertEquals(body, novenaNarrationText(id, AppLanguage.ES, body))
++            assertTrue(novenaCountBlocks(id, AppLanguage.ES, paragraphs.map(String::trim)).isEmpty())
++            val short = reviewedOptionalNovenaNarration(id, AppLanguage.ES, body)
++            assertEquals((paragraphs.take(6) + paragraphs.drop(28)).joinToString("\n\n"), short)
++            assertTrue(short!!.contains("Cardenal Raymond Leo Burke"))
++            assertTrue(short.contains("menciona tu petición"))
++            assertNull(reviewedOptionalNovenaNarration("unknown", AppLanguage.ES, body))
++            assertNull(reviewedOptionalNovenaNarration(id, AppLanguage.ES, body + "…"))
++            assertNull(reviewedOptionalNovenaNarration(id, AppLanguage.EN, day.prayer.en))
++            assertNull(reviewedOptionalNovenaNarration(id, AppLanguage.PT, day.prayer.pt))
++        }
++    }
++}
+diff --git a/app/src/test/java/com/example/NovenaOptionalPrayerUiTest.kt b/app/src/test/java/com/example/NovenaOptionalPrayerUiTest.kt
+new file mode 100644
+--- /dev/null
++++ b/app/src/test/java/com/example/NovenaOptionalPrayerUiTest.kt
+@@ -0,0 +1,63 @@
++package com.example
++
++import androidx.activity.ComponentActivity
++import androidx.compose.runtime.mutableStateOf
++import androidx.compose.ui.test.*
++import androidx.compose.ui.test.junit4.createAndroidComposeRule
++import com.example.data.models.AppLanguage
++import com.example.data.repository.NovenaCatalog
++import com.example.ui.screens.NovenaDayView
++import com.example.ui.theme.SanctaFidesTheme
++import org.junit.Assert.*
++import org.junit.Rule
++import org.junit.Test
++import org.junit.runner.RunWith
++import org.robolectric.RobolectricTestRunner
++import org.robolectric.annotation.Config
++import org.robolectric.annotation.GraphicsMode
++
++@RunWith(RobolectricTestRunner::class)
++@GraphicsMode(GraphicsMode.Mode.NATIVE)
++@Config(sdk = [34], qualifiers = "w360dp-h740dp-xhdpi")
++class NovenaOptionalPrayerUiTest {
++    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
++
++    @Test fun choiceIsExplicitAndChangingLanguageClearsIt() {
++        val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
++            .preload("novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe")
++        val language = mutableStateOf(AppLanguage.ES)
++        var narrated = ""
++        var completions = 0
++        compose.setContent {
++            SanctaFidesTheme(designLanguage = "CATHOLIC1", reduceMotion = true) {
++                NovenaDayView(
++                    n, language.value, 1, {}, setOf(9), null,
++                    { text, _ -> narrated = text }, {}, { completions++ }
++                )
++            }
++        }
++        fun openChoice() {
++            compose.onNodeWithTag("novena_listen_button").performClick()
++            if (n.days.first().requiresEditorialContext(AppLanguage.ES)) {
++                compose.onNodeWithTag("novena_context_listen").performClick()
++            }
++        }
++        openChoice()
++        compose.onNodeWithTag("novena_optional_audio").assertExists()
++        compose.runOnIdle { assertEquals("", narrated) }
++        compose.onNodeWithTag("novena_optional_audio_skip").performClick()
++        compose.runOnIdle {
++            assertFalse(narrated.contains("Estas oraciones finales"))
++            assertFalse(narrated.contains("santificado sea tu nombre"))
++            assertTrue(narrated.contains("menciona tu petición"))
++            assertEquals(0, completions)
++        }
++        openChoice()
++        compose.onNodeWithTag("novena_optional_audio_full").performClick()
++        compose.runOnIdle { assertEquals(n.days.first().prayer.es, narrated) }
++        openChoice()
++        compose.runOnIdle { language.value = AppLanguage.EN }
++        compose.onNodeWithTag("novena_optional_audio").assertDoesNotExist()
++        compose.runOnIdle { assertEquals(0, completions) }
++    }
++}
