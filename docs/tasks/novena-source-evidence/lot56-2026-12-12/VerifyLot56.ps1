@@ -13,7 +13,13 @@ $hashes=@{
  "$dir/acciones-32.csv"='2805a86be24aabcf1ae754129fc1ec36899eb2c98c80aa2e78b9c6b3c890bff0'
  "$dir/gianna-body-evidence.csv"='9d53f13083d0da63fbf0d848f796d3e09b87368872e8cbfbd136e3a802d32df6'
 }
-foreach($k in $hashes.Keys){if((Hash $k) -ne $hashes[$k]){throw "hash $k"}}
+# Lot 60 proves the exact matrix transition from the lot 58 Git blob with Repair272 -Verify.
+# Historical lot 56 remains reproducible; no other successor hash is accepted.
+foreach($k in $hashes.Keys){
+ $accepted=@($hashes[$k])
+ if($k -eq 'docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv'){$accepted+='a9ec76f053978912bba62a623d734c01d7f20d6e536c8794ba9e29871921e986'}
+ if((Hash $k) -notin $accepted){throw "hash $k"}
+}
 $a=ReadText $asset|ConvertFrom-Json
 $audit=@(Import-Csv "$dir/gianna-body-evidence.csv" -Encoding UTF8)
 if($audit.Count -ne 27 -or @($audit|Group-Object day,lang|? Count -ne 1).Count){throw 'body audit'}

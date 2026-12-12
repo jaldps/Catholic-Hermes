@@ -174,62 +174,76 @@
     ]
   },
   {
-    "id": "novena-al-divino-nino-jesus-del-20-de-julio",
-    "status": "pastoral_review",
-    "origin": {
-      "es": "Fuente: EWTN, «Novena al Divino Niño 2022» (https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022), consultada el 15-XI-2026. ES: transcripción fiel; EN/PT: traducción fiel. Derechos: EWTN Inc. («© 2026 EWTN Inc. Todos los derechos reservados.»). Se reproduce la Palabra de Dios, la reflexión, el propósito, la oración comunitaria, los gozos y la oración final de cada día. Fuente alternativa no utilizada: el PDF del santuario (irp.cdn-website.com), para no mezclar dos textos. Día 1: se corrige una errata de la fuente. La cita corresponde a 1 Jn 4,9.",
-      "en": "Source: EWTN, “Novena al Divino Niño 2022” (https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022), consulted 15 November 2026. ES: faithful transcription; EN/PT: faithful translation. Rights: EWTN Inc. (“© 2026 EWTN Inc. Todos los derechos reservados.”). Reproduced: the Word of God, the reflection, the resolution, the community prayer, the praises and the final prayer of each day. Alternative source not used: the sanctuary PDF (irp.cdn-website.com), so as not to mix two texts. Day 1 corrects a misprint in the source. The passage is 1 John 4:9.",
-      "pt": "Fonte: EWTN, «Novena al Divino Niño 2022» (https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022), consultada em 15-XI-2026. ES: transcrição fiel; EN/PT: tradução fiel. Direitos: EWTN Inc. («© 2026 EWTN Inc. Todos los derechos reservados.»). Reproduzem-se a Palavra de Deus, a reflexão, o propósito, a oração comunitária, os louvores e a oração final de cada dia. Fonte alternativa não utilizada: o PDF do santuário (irp.cdn-website.com), para não misturar dois textos. Dia 1: correção de uma errata da fonte. O trecho é 1 Jo 4,9."
-    },
-    "history": {
-      "es": "La devoción al Divino Niño Jesús del 20 de Julio nació en Bogotá en el siglo XX, en torno a la labor pastoral del sacerdote salesiano italiano Juan del Rizzo, quien a mediados de los años treinta promovió la veneración de una imagen del Niño Jesús en el barrio 20 de Julio y la construcción del templo. Según las fuentes populares, las fechas de los primeros años varían entre 1934 y 1935. Hoy es uno de los santuarios más concurridos de Colombia, sobre todo los domingos. Esta novena es distinta de la del Niño Jesús de Praga y de la del Divino Niño Rey, ya existentes en la aplicación. Revisión 2026-12-09: los bloques ya conservados se reúnen una sola vez en el orden devocional para el lector y la narración; sin incorporar nuevas lecturas de otra edición.",
-      "en": "Devotion to the Divino Niño Jesús of the 20 de Julio arose in Bogotá in the twentieth century around the pastoral work of the Italian Salesian priest Juan del Rizzo, who in the mid-1930s promoted veneration of an image of the Child Jesus in the 20 de Julio neighborhood and the building of the church. According to popular sources, the dates of the early years vary between 1934 and 1935. Today it is one of the busiest shrines in Colombia, especially on Sundays. This novena is distinct from those of the Infant Jesus of Prague and of the Divine Infant King, already in the app. Review 2026-12-09: previously retained sections are assembled once in devotional order for reading and narration; no readings from another edition were added.",
-      "pt": "A devoção ao Divino Menino Jesus do 20 de Julho nasceu em Bogotá no século XX, em torno do trabalho pastoral do sacerdote salesiano italiano Juan del Rizzo, que em meados dos anos 1930 promoveu a veneração de uma imagem do Menino Jesus no bairro 20 de Julho e a construção do templo. Segundo fontes populares, as datas dos primeiros anos variam entre 1934 e 1935. Hoje é um dos santuários mais frequentados da Colômbia, sobretudo aos domingos. Esta novena é distinta das do Menino Jesus de Praga e do Divino Menino Rei, já existentes no aplicativo. Revisão 2026-12-09: os blocos já conservados são reunidos uma única vez na ordem devocional para leitura e narração; não foram acrescentadas leituras de outra edição."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Las peticiones de salud y favores son súplicas; no garantizan resultados. La oración no sustituye la atención médica ni el esfuerzo responsable.",
-      "en": "Petitions for health and favors are supplications; they do not guarantee results. Prayer does not replace medical care or responsible effort.",
-      "pt": "Os pedidos de saúde e favores são súplicas; não garantem resultados. A oração não substitui os cuidados médicos nem o esforço responsável."
-    },
-    "sources": [
-      "EWTN, Novena al Divino Niño 2022, consultada 15-XI-2026. Derechos: EWTN Inc. https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022",
-      "Fuente alternativa no utilizada: PDF Novena al Divino Niño. https://irp.cdn-website.com/a8fb6873/files/uploaded/Novena_al_Divino_Ni%C3%B1o.pdf",
-      "Santuario del Divino Niño Jesús del 20 de Julio, Bogotá: historia del santuario",
-      "Catecismo de la Iglesia Católica, 526-530 (misterios de la infancia de Cristo)"
-    ]
+      "id":  "novena-al-divino-nino-jesus-del-20-de-julio",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Fuente: EWTN, «Novena al Divino Niño 2022» (https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022), consultada el 15-XI-2026. ES: transcripción revisada; EN/PT: traducciones parcialmente cotejadas. Derechos: EWTN Inc. («© 2026 EWTN Inc. Todos los derechos reservados.»). Se reproduce la Palabra de Dios, la reflexión, el propósito, la oración comunitaria, los gozos y la oración final de cada día. Fuente alternativa no utilizada: el PDF del santuario (irp.cdn-website.com), para no mezclar dos textos. Día 1: se corrige una errata de la fuente. La cita corresponde a 1 Jn 4,9. Revisión interna 12-XII-2026: se corrigen 36 bloques no traducidos y 14 reflexiones desplazadas EN/PT a partir del español local; D3 espaciado, D6 cierre corroborado por otra página de la misma editorial, D7 Mt 18,1-4; dos erratas PT D6. Notas pastorales previas en D4, D5, D8 y D9. No se cambia de recensión ni se acredita autorización de publicación.",
+                     "en":  "Source: EWTN, “Novena al Divino Niño 2022” (https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022), consulted 15 November 2026. ES: reviewed transcription; EN/PT: partially checked translations. Rights: EWTN Inc. (“© 2026 EWTN Inc. Todos los derechos reservados.”). Reproduced: the Word of God, the reflection, the resolution, the community prayer, the praises and the final prayer of each day. Alternative source not used: the sanctuary PDF (irp.cdn-website.com), so as not to mix two texts. Day 1 corrects a misprint in the source. The passage is 1 John 4:9. Internal review 12 December 2026: 36 untranslated blocks and 14 displaced EN/PT reflections corrected from the local Spanish text; D3 spacing, D6 ending corroborated by another page of the same publisher, D7 Mt 18:1-4; two PT errors in D6. Separate prior pastoral notes on D4, D5, D8 and D9. No change of recension or evidence of permission to publish.",
+                     "pt":  "Fonte: EWTN, «Novena al Divino Niño 2022» (https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022), consultada em 15-XI-2026. ES: transcrição revista; EN/PT: traduções parcialmente cotejadas. Direitos: EWTN Inc. («© 2026 EWTN Inc. Todos los derechos reservados.»). Reproduzem-se a Palavra de Deus, a reflexão, o propósito, a oração comunitária, os louvores e a oração final de cada dia. Fonte alternativa não utilizada: o PDF do santuário (irp.cdn-website.com), para não misturar dois textos. Dia 1: correção de uma errata da fonte. O trecho é 1 Jo 4,9. Revisão interna 12-XII-2026: corrigidos 36 blocos não traduzidos e 14 reflexões deslocadas EN/PT a partir do espanhol local; D3 espaçamento, D6 conclusão corroborada por outra página da mesma editora, D7 Mt 18,1-4; duas erratas PT D6. Notas pastorais prévias em D4, D5, D8 e D9. Não se muda de recensão nem se comprova autorização de publicação."
+                 },
+      "history":  {
+                      "es":  "La devoción al Divino Niño Jesús del 20 de Julio nació en Bogotá en el siglo XX, en torno a la labor pastoral del sacerdote salesiano italiano Juan del Rizzo, quien a mediados de los años treinta promovió la veneración de una imagen del Niño Jesús en el barrio 20 de Julio y la construcción del templo. Según las fuentes populares, las fechas de los primeros años varían entre 1934 y 1935. Hoy es uno de los santuarios más concurridos de Colombia, sobre todo los domingos. Esta novena es distinta de la del Niño Jesús de Praga y de la del Divino Niño Rey, ya existentes en la aplicación. Revisión 2026-12-09: los bloques ya conservados se reúnen una sola vez en el orden devocional para el lector y la narración; sin incorporar nuevas lecturas de otra edición.",
+                      "en":  "Devotion to the Divino Niño Jesús of the 20 de Julio arose in Bogotá in the twentieth century around the pastoral work of the Italian Salesian priest Juan del Rizzo, who in the mid-1930s promoted veneration of an image of the Child Jesus in the 20 de Julio neighborhood and the building of the church. According to popular sources, the dates of the early years vary between 1934 and 1935. Today it is one of the busiest shrines in Colombia, especially on Sundays. This novena is distinct from those of the Infant Jesus of Prague and of the Divine Infant King, already in the app. Review 2026-12-09: previously retained sections are assembled once in devotional order for reading and narration; no readings from another edition were added.",
+                      "pt":  "A devoção ao Divino Menino Jesus do 20 de Julho nasceu em Bogotá no século XX, em torno do trabalho pastoral do sacerdote salesiano italiano Juan del Rizzo, que em meados dos anos 1930 promoveu a veneração de uma imagem do Menino Jesus no bairro 20 de Julho e a construção do templo. Segundo fontes populares, as datas dos primeiros anos variam entre 1934 e 1935. Hoje é um dos santuários mais frequentados da Colômbia, sobretudo aos domingos. Esta novena é distinta das do Menino Jesus de Praga e do Divino Menino Rei, já existentes no aplicativo. Revisão 2026-12-09: os blocos já conservados são reunidos uma única vez na ordem devocional para leitura e narração; não foram acrescentadas leituras de outra edição."
+                  },
+      "approval":  {
+                       "es":  "",
+                       "en":  "",
+                       "pt":  ""
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Las peticiones de salud y favores son súplicas; no garantizan resultados. La oración no sustituye la atención médica ni el esfuerzo responsable.",
+                           "en":  "Petitions for health and favors are supplications; they do not guarantee results. Prayer does not replace medical care or responsible effort.",
+                           "pt":  "Os pedidos de saúde e favores são súplicas; não garantem resultados. A oração não substitui os cuidados médicos nem o esforço responsável."
+                       },
+      "sources":  [
+                      "EWTN, Novena al Divino Niño 2022, consultada 15-XI-2026. Derechos: EWTN Inc. https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022",
+                      "Fuente alternativa no utilizada: PDF Novena al Divino Niño. https://irp.cdn-website.com/a8fb6873/files/uploaded/Novena_al_Divino_Ni%C3%B1o.pdf",
+                      "Santuario del Divino Niño Jesús del 20 de Julio, Bogotá: historia del santuario",
+                      "Catecismo de la Iglesia Católica, 526-530 (misterios de la infancia de Cristo)",
+                      "https://www.ewtn.com/es/catolicismo/devociones/divino-nino-jesus-15220",
+                      "https://bible.usccb.org/bible/matthew/18",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c1a8_sp.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c3a2_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_three/article_2/ii_grace.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap3_1949-2051_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a4_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_4/iii_the_duties_of_family_members.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.html",
+                      "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_one/article_2/iii_christian_beatitude.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap1_1699-1876_po.html"
+                  ]
   },
   {
     "id": "novena-a-san-pancracio",

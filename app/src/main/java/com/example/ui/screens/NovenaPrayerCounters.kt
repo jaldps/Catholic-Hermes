@@ -71,6 +71,10 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     val pn = father.get(language)
     val am = hail.get(language)
     val gl = glory.get(language)
+    if (id == divineChildRitualId) {
+        val at = reviewedDivineChildCycle(id, language, paragraphs) ?: return emptyList()
+        return listOf(NovenaCountBlock(at, listOf(pn, am, gl)))
+    }
     if (hasReviewedFivePrayerCycle(id)) {
         val start = reviewedFivePrayerCycleStart(id, language, paragraphs) ?: return emptyList()
         return listOf(NovenaCountBlock(start + 2, listOf(pn, am, am, am, gl)))

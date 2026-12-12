@@ -10,6 +10,13 @@ import com.example.data.models.LocalizedText
 internal fun novenaNarrationText(id: String, language: AppLanguage, text: String): String {
     val paragraphs = text.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
     val blocks = novenaCountBlocks(id, language, paragraphs)
+    if (id == divineChildRitualId) {
+        val at = reviewedDivineChildCycle(id, language, paragraphs) ?: return text
+        if (blocks.size != 1 || blocks.single().paragraph != at) return text
+        val formulas = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
+            .map { commonPrayerText(it, language) }
+        return (paragraphs.take(at) + formulas + paragraphs[at].substringAfterLast('\n')).joinToString("\n\n")
+    }
     // These exact-body rules distinguish written controls from missing audio
     // formulas. Only their explicit edits run, even in a mixed sequence.
     if (hasReviewedSequence(id, language)) {
