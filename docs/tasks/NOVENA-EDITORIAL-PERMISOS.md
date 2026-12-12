@@ -93,3 +93,9 @@ Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales indepe
 Identificación bibliográfica y circulación de 122/033/195/161 no acreditan licencia ni aprobación. No se cambia ninguna fila de matriz ni se contacta con titulares.
 
 [Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).
+
+## Lote 68 — 12-XII-2026
+
+Lote 68: sin nuevo permiso, certificación, ni restitución de fuente moderna. Contextos 024/255 separados; 046 propuesta lingüística no aplicada por decisión editorial y tratamiento de derechos pendientes. Se conserva la cola 18+14 y las reservas.
+
+[Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).

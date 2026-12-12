@@ -55,3 +55,9 @@ Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales indepe
 143 activo conforme a decisión vigente y 232 suspendido con 144 jornadas e historial intactos. No se reabren alternativas por analogía; no se declara revisión competente ni certificación.
 
 [Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).
+
+## Lote 68 — 12-XII-2026
+
+Lote 68: se conservan 143 activo por decisión y 232 suspendido con 144 jornadas. 33 contextos previos 024/255, sin alterar suspensión, cuerpo o promesas históricas. No implica aprobación competente.
+
+[Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).

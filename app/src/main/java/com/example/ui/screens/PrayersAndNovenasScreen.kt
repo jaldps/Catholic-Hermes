@@ -2658,6 +2658,9 @@ internal fun NovenaDayView(
         novenaCountBlocks(novena.id, currentLanguage, paragraphs)
     }
     val segmentedRosary = novena.id == KNOTS_NOVENA_ID && countBlocks.map { it.paragraph } == listOf(4, 6)
+    val writtenResponseParagraphs = remember(novena.id, currentLanguage, prayerText) {
+        reviewedWrittenResponseParagraphs(novena.id, currentLanguage, paragraphs)
+    }
     val blockIndices = remember(countBlocks) { countBlocks.withIndex().filter { it.value.writtenParagraphs.isEmpty() }.associate { it.value.paragraph to it.index } }
     val writtenIndices = remember(countBlocks) {
         countBlocks.flatMapIndexed { index, block -> block.writtenParagraphs.mapIndexed { step, paragraph -> paragraph to (index to step) } }.toMap()
@@ -2926,7 +2929,8 @@ internal fun NovenaDayView(
                     Column(verticalArrangement = Arrangement.spacedBy(design.spacing.cardGap)) {
                         paragraphs.forEachIndexed { i, text ->
                             segmentHeading(i)
-                            PrayerReadingText(text, highlighted = false, measured = true, readingMeasure = measure)
+                            PrayerReadingText(text, highlighted = false, measured = true, readingMeasure = measure,
+                                literalResponseSigla = i in writtenResponseParagraphs)
                             paragraphCounter(i)
                             rosaryAction(i)
                             segmentNavigation(i)
@@ -2941,14 +2945,14 @@ internal fun NovenaDayView(
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 paragraphs.forEachIndexed { i, para ->
                     segmentHeading(i)
-                    PrayerReadingText(para, highlighted = false)
+                    PrayerReadingText(para, highlighted = false, literalResponseSigla = i in writtenResponseParagraphs)
                     paragraphCounter(i)
                     segmentNavigation(i)
                 }
             }
         } else itemsIndexed(paragraphs, key = { i, _ -> "para_$i" }) { i, para ->
             Column(Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PrayerReadingText(para, highlighted = false)
+                PrayerReadingText(para, highlighted = false, literalResponseSigla = i in writtenResponseParagraphs)
                 paragraphCounter(i)
                 rosaryAction(i)
             }
@@ -3159,7 +3163,7 @@ internal fun withoutCatechismUrls(text: String): String = catechismReferenceLink
 
 /** Prayer text in the reader font; a soft glass wash while it is being read aloud. */
 @Composable
-internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Modifier = Modifier, measured: Boolean = false, readingMeasure: Dp? = null) {
+internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Modifier = Modifier, measured: Boolean = false, readingMeasure: Dp? = null, literalResponseSigla: Boolean = false) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val p = design.palette
@@ -3169,7 +3173,9 @@ internal fun PrayerReadingText(text: String, highlighted: Boolean, modifier: Mod
     // A line that is only an official Catechism URL is not shown or read aloud: the reference
     // line just above it ("CEC 2697") becomes the link. No links from devotional prose.
     val catechismLinks = remember(text) { catechismReferenceLinks(text) }
-    val reading = withLiturgicalSigla(catechismLinks.first, if (measured) rubricSigil() else prayerQuietSigil())
+    val sigilStyle = if (measured) rubricSigil() else prayerQuietSigil()
+    val reading = if (literalResponseSigla) withLiteralResponseSigla(catechismLinks.first, sigilStyle)
+        else withLiturgicalSigla(catechismLinks.first, sigilStyle)
     val linkStyle = TextLinkStyles(
         style = SpanStyle(color = p.textSecondary, textDecoration = TextDecoration.Underline),
         focusedStyle = SpanStyle(color = p.textPrimary, textDecoration = TextDecoration.Underline),
@@ -3281,6 +3287,15 @@ internal fun withLiturgicalSigla(text: String, rubric: SpanStyle): AnnotatedStri
         }
         append(text.substring(last))
     }
+
+/** Emphasize reviewed written roles without replacing a single character. */
+internal fun withLiteralResponseSigla(text: String, style: SpanStyle): AnnotatedString = buildAnnotatedString {
+    append(text)
+    Regex("(?m)^[ \\t]*([VR](?:\\.|/))(?=\\s|$)").findAll(text).forEach { match ->
+        val range = match.groups[1]!!.range
+        addStyle(style, range.first, range.last + 1)
+    }
+}
 
 private fun AppLanguage.pick(es: String, en: String, pt: String): String = when (this) {
     AppLanguage.ES -> es

@@ -95,7 +95,12 @@ $w[$fixture]=$f2;$w[$matrix]=$m2
 $w["$dir/body-evidence.csv"]=(($evidence|ConvertTo-Csv -NoTypeInformation)-join $nl)+$nl
 foreach($k in ($w.Keys|Sort-Object)){
  "$k $(Sha $w[$k])"
- if($Verify -and (ReadText $k) -cne $w[$k]){throw "verification mismatch $k"}
+ if($Verify -and (ReadText $k) -cne $w[$k]){
+  $lot68=@{$fixture='43fc8316c90872b42ce140f1305e2d64715b82d2422796d8af38617ea4fb52d1';$matrix='fa0d3205942e60d794260da5fb1133deef0d48f9e30941f0f46dc7a0bd36d294'}
+  if(!$lot68.ContainsKey($k) -or (Sha (ReadText $k)) -cne $lot68[$k]){throw "verification mismatch $k"}
+  $historical=@(git show "e608dbed6fe4f245a02a85bb22b338acda7da8e4:$k")
+  if($LASTEXITCODE -ne 0 -or (($historical -join $nl)+$nl) -cne $w[$k]){throw "historic verification mismatch $k"}
+ }
  if(!$Verify -and !$k.StartsWith($dir) -and (ReadText $k) -cne (Blob $k)){throw "modified baseline $k"}
  if($Apply -and $k.StartsWith($dir) -and (Test-Path $k)){throw "evidence exists $k"}
 }

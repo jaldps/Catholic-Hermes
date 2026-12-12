@@ -1,59 +1,69 @@
 [
   {
-    "id": "novena-al-cristo-negro-de-esquipulas",
-    "status": "historical",
-    "origin": {
-      "es": "Novena del milagroso SS. Christo de Esquipulas, México, reimpresa por Felipe de Zúñiga y Ontiveros, 1791; autor no identificado en esta edición. Wellcome Collection, b33ek3ts, facsímil b29296110, imágenes IIIF 42–55 (PDF 43–56), sección de la novena. ES: transcripción del impreso; EN/PT: traducciones propias fieles (Catholic Hermes, 2026), no versiones oficiales.",
-      "en": "Novena del milagroso SS. Christo de Esquipulas, Mexico, reprinted by Felipe de Zúñiga y Ontiveros, 1791; author unidentified in this edition. Wellcome Collection, b33ek3ts, facsimile b29296110, IIIF images 42–55 (PDF 43–56), novena section. ES: transcription of the print; EN/PT: faithful original translations (Catholic Hermes, 2026), not official versions.",
-      "pt": "Novena del milagroso SS. Christo de Esquipulas, México, reimpressa por Felipe de Zúñiga y Ontiveros, 1791; autor não identificado nesta edição. Wellcome Collection, b33ek3ts, fac-símile b29296110, imagens IIIF 42–55 (PDF 43–56), seção da novena. ES: transcrição do impresso; EN/PT: traduções próprias fiéis (Catholic Hermes, 2026), sem caráter oficial."
-    },
-    "history": {
-      "es": "Esta novena histórica de nueve días se documenta en una reimpresión mexicana de 1791. Conserva las consideraciones sobre el cuerpo de Cristo, el soneto, las canciones y las oraciones comunes. No es una composición nueva ni se presenta como el formulario actual de la Basílica. El impreso contiene lenguaje barroco e imágenes del sufrimiento, así como expresiones coloniales sobre pueblos indígenas. Se conservan como testimonio histórico, sin atribuir inferioridad moral a una etnia o color de piel. Los relatos de sudor y curaciones no se han verificado como milagros reconocidos ni conceden un derecho automático a sanar. La oración acompaña, no reemplaza, los sacramentos ni la atención sanitaria. La autoría del soneto no se da por demostrada. Revisión 2026-12-09: los bloques ya conservados se reúnen una sola vez en el orden devocional para el lector y la narración; sin incorporar nuevas lecturas de otra edición.",
-      "en": "This historical nine-day novena is documented in a Mexican reprint of 1791. It retains the considerations about Christ’s body, the sonnet, songs and common prayers. It is not a new composition or presented as the Basilica’s current formula. The print contains Baroque language and images of suffering, together with colonial expressions about Indigenous peoples. These are retained as historical testimony, without attributing moral inferiority to an ethnicity or skin colour. Accounts of sweating and cures have not been verified as recognised miracles and confer no automatic right to healing. Prayer accompanies, rather than replaces, the sacraments or healthcare. The sonnet’s authorship is not treated as established. Review 2026-12-09: previously retained sections are assembled once in devotional order for reading and narration; no readings from another edition were added.",
-      "pt": "Esta novena histórica de nove dias está documentada numa reimpressão mexicana de 1791. Conserva as considerações sobre o corpo de Cristo, o soneto, os cantos e as orações comuns. Não é composição nova nem se apresenta como formulário atual da Basílica. O impresso contém linguagem barroca e imagens do sofrimento, além de expressões coloniais sobre povos indígenas. São conservadas como testemunho histórico, sem atribuir inferioridade moral a etnia ou cor da pele. Os relatos de suor e curas não foram verificados como milagres reconhecidos e não conferem direito automático à cura. A oração acompanha, sem substituir, os sacramentos e o atendimento de saúde. A autoria do soneto não é dada como demonstrada. Revisão 2026-12-09: os blocos já conservados são reunidos uma única vez na ordem devocional para leitura e narração; não foram acrescentadas leituras de outra edição."
-    },
-    "approval": {
-      "es": "No se ha verificado una aprobación actual de este formulario histórico ni indulgencias vigentes propias del texto. La catalogación como dominio público permite su reutilización; no equivale a una aprobación eclesiástica.",
-      "en": "No current approval of this historical formula or current indulgence specific to its text has been verified. Public-domain cataloguing permits reuse; it is not ecclesiastical approval.",
-      "pt": "Não foi verificada aprovação atual deste formulário histórico nem indulgências vigentes próprias do texto. A catalogação em domínio público permite reutilização; não equivale a aprovação eclesiástica."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Wellcome Collection, b33ek3ts; México: Felipe de Zúñiga y Ontiveros, 1791; Public Domain Mark.",
-      "Facsímil y manifiesto IIIF: https://iiif.wellcomecollection.org/presentation/b29296110",
-      "PDF: https://iiif.wellcomecollection.org/pdf/b29296110 ; sección de novena, PDF 43–56 (IIIF 42–55)."
-    ]
+      "id":  "novena-al-cristo-negro-de-esquipulas",
+      "status":  "historical",
+      "origin":  {
+                     "es":  "Novena del milagroso SS. Christo de Esquipulas, México, reimpresa por Felipe de Zúñiga y Ontiveros, 1791; autor no identificado en esta edición. Wellcome Collection, b33ek3ts, facsímil b29296110, imágenes IIIF 42–55 (PDF 43–56), sección de la novena. ES: transcripción del impreso; EN/PT: traducciones propias fieles (Catholic Hermes, 2026), no versiones oficiales.",
+                     "en":  "Novena del milagroso SS. Christo de Esquipulas, Mexico, reprinted by Felipe de Zúñiga y Ontiveros, 1791; author unidentified in this edition. Wellcome Collection, b33ek3ts, facsimile b29296110, IIIF images 42–55 (PDF 43–56), novena section. ES: transcription of the print; EN/PT: faithful original translations (Catholic Hermes, 2026), not official versions.",
+                     "pt":  "Novena del milagroso SS. Christo de Esquipulas, México, reimpressa por Felipe de Zúñiga y Ontiveros, 1791; autor não identificado nesta edição. Wellcome Collection, b33ek3ts, fac-símile b29296110, imagens IIIF 42–55 (PDF 43–56), seção da novena. ES: transcrição do impresso; EN/PT: traduções próprias fiéis (Catholic Hermes, 2026), sem caráter oficial."
+                 },
+      "history":  {
+                      "es":  "Esta novena histórica de nueve días se documenta en una reimpresión mexicana de 1791. Conserva las consideraciones sobre el cuerpo de Cristo, el soneto, las canciones y las oraciones comunes. No es una composición nueva ni se presenta como el formulario actual de la Basílica. El impreso contiene lenguaje barroco e imágenes del sufrimiento, así como expresiones coloniales sobre pueblos indígenas. Se conservan como testimonio histórico, sin atribuir inferioridad moral a una etnia o color de piel. Los relatos de sudor y curaciones no se han verificado como milagros reconocidos ni conceden un derecho automático a sanar. La oración acompaña, no reemplaza, los sacramentos ni la atención sanitaria. La autoría del soneto no se da por demostrada. Revisión 2026-12-09: los bloques ya conservados se reúnen una sola vez en el orden devocional para el lector y la narración; sin incorporar nuevas lecturas de otra edición. Lote 68: la contextualización pastoral histórica se refuerza antes de la oración de cada jornada; cuerpo, meditación, fuente y nota general intactos. No acredita derechos ni aprobación.",
+                      "en":  "This historical nine-day novena is documented in a Mexican reprint of 1791. It retains the considerations about Christ’s body, the sonnet, songs and common prayers. It is not a new composition or presented as the Basilica’s current formula. The print contains Baroque language and images of suffering, together with colonial expressions about Indigenous peoples. These are retained as historical testimony, without attributing moral inferiority to an ethnicity or skin colour. Accounts of sweating and cures have not been verified as recognised miracles and confer no automatic right to healing. Prayer accompanies, rather than replaces, the sacraments or healthcare. The sonnet’s authorship is not treated as established. Review 2026-12-09: previously retained sections are assembled once in devotional order for reading and narration; no readings from another edition were added. Lot 68: historical pastoral context is reinforced before each day\u0027s prayer; body, meditation, source and general note unchanged. No rights or approval established.",
+                      "pt":  "Esta novena histórica de nove dias está documentada numa reimpressão mexicana de 1791. Conserva as considerações sobre o corpo de Cristo, o soneto, os cantos e as orações comuns. Não é composição nova nem se apresenta como formulário atual da Basílica. O impresso contém linguagem barroca e imagens do sofrimento, além de expressões coloniais sobre povos indígenas. São conservadas como testemunho histórico, sem atribuir inferioridade moral a etnia ou cor da pele. Os relatos de suor e curas não foram verificados como milagres reconhecidos e não conferem direito automático à cura. A oração acompanha, sem substituir, os sacramentos e o atendimento de saúde. A autoria do soneto não é dada como demonstrada. Revisão 2026-12-09: os blocos já conservados são reunidos uma única vez na ordem devocional para leitura e narração; não foram acrescentadas leituras de outra edição. Lote 68: reforço do contexto pastoral histórico antes da oração de cada dia; corpo, meditação, fonte e nota geral intactos. Não comprova direitos nem aprovação."
+                  },
+      "approval":  {
+                       "es":  "No se ha verificado una aprobación actual de este formulario histórico ni indulgencias vigentes propias del texto. La catalogación como dominio público permite su reutilización; no equivale a una aprobación eclesiástica.",
+                       "en":  "No current approval of this historical formula or current indulgence specific to its text has been verified. Public-domain cataloguing permits reuse; it is not ecclesiastical approval.",
+                       "pt":  "Não foi verificada aprovação atual deste formulário histórico nem indulgências vigentes próprias do texto. A catalogação em domínio público permite reutilização; não equivale a aprovação eclesiástica."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Wellcome Collection, b33ek3ts; México: Felipe de Zúñiga y Ontiveros, 1791; Public Domain Mark.",
+                      "Facsímil y manifiesto IIIF: https://iiif.wellcomecollection.org/presentation/b29296110",
+                      "PDF: https://iiif.wellcomecollection.org/pdf/b29296110 ; sección de novena, PDF 43–56 (IIIF 42–55).",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/i_respect_for_human_life.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c2a3_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_two/article_3/ii_equality_and_differences_among_men.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap2_1877-1948_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.html"
+                  ]
   }
 ]

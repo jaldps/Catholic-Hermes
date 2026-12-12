@@ -14,6 +14,12 @@ if($Write){
 $id='novena-a-maria-desatanudos'
 $asset="$base/024.json"
 $assetHash=(Get-FileHash $asset).Hash.ToLowerInvariant()
+if($assetHash -ceq '846e35bd701ff6cf43d54805c5705b3faad01b74ac144728d07eb4f7c83d062e'){
+ [Console]::OutputEncoding=$u;$OutputEncoding=$u
+ $old=@(git show "e608dbed6fe4f245a02a85bb22b338acda7da8e4:$asset")
+ if($LASTEXITCODE -ne 0){throw 'historical asset'}
+ $assetHash=Sha (($old -join $nl)+$nl)
+}
 if($assetHash -cne '720fc57cd180a73b08acb2f1b148c77eff4523fbb64f60c2b4cb4039461023c5'){throw '024 asset changed'}
 $oldPath='docs/tasks/novena-source-evidence/lot66-2026-12-12/residual-day-hashes.csv'
 if((Get-FileHash $oldPath).Hash.ToLowerInvariant() -cne 'ec63fc732ddee6e573c9407e1b6891ea58527c0019e41ad56568a2d02c927bdb'){throw 'historical scan changed'}

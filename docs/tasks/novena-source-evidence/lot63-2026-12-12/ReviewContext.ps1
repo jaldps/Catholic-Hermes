@@ -103,7 +103,8 @@ foreach($k in ($w.Keys|Sort-Object)){
  "$k $(Sha $w[$k])"
  if($Verify -and (ReadText $k) -cne $w[$k]){
   $lot66=@{$fixture='1d752c1cbe3403a2ed28aca5d8be1cd1477952e6f796ca7700f7886049b201ad';$matrix='d0cfcede8934a0223bf1b00b40c3ab66278aee20903ac62e7e42809c6c740111';"$folder/provenance/p4.json"='f25a073e2ba8ae01285559db77bbbfbc548e4acaa743021fb6cea48df1143480'}
-  if(!$lot66.ContainsKey($k) -or (Sha (ReadText $k)) -cne $lot66[$k]){throw "verification mismatch $k"}
+  $lot68=@{$fixture='43fc8316c90872b42ce140f1305e2d64715b82d2422796d8af38617ea4fb52d1';$matrix='fa0d3205942e60d794260da5fb1133deef0d48f9e30941f0f46dc7a0bd36d294';"$folder/provenance/p1.json"='dc47902b5d2455cb7288f40be48a64fbb4b9a528f5d5b75b5451acad95cdde27'}
+  if((!$lot66.ContainsKey($k) -and !$lot68.ContainsKey($k)) -or (Sha (ReadText $k)) -notin @($lot66[$k],$lot68[$k])){throw "verification mismatch $k"}
   $historical=@(git show "9b4de3269625eec03ee9f0b8bd823d332031a908:$k")
   if($LASTEXITCODE -ne 0 -or (($historical -join $nl)+$nl) -cne $w[$k]){throw "historic verification mismatch $k"}
  }

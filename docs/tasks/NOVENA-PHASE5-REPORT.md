@@ -229,3 +229,9 @@ Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales indepe
 Arte 016 PT: archivo controlado inexistente, alternativa empaquetada decodificable; captura inicial 1 color y posterior 160 colores cuantizados. No hay prueba de defecto persistente ni cambio del componente compartido. No se afirma disponibilidad remota, validación física o audio audible. 146 pares contrastados, 191 indicios; 123 pares solo cribados, 12 reservas/suspensión, 2 especiales reservados. Regresiones G2, familias históricas, lector, destinos, Rosario, progreso, respaldo e intenciones aprobadas.
 
 [Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).
+
+## Lote 68 — 12-XII-2026
+
+Lote 68: 003 ES nueve jornadas con registro escrito y narración literal; 162 párrafos de roles escritos en 99 jornadas-idioma. 591/591 ordinarios, 18/20 especiales, 609/611 total, 6621 jornadas, 550 reservadas, 157 fuera. 24/24 y 37/37 métodos dirigidos distintos; la captura inicial de 255 no muestra la respuesta objetivo, se conserva. Repetición visual 3/3 (ya incluidos), respuesta completa sobre el dock a 180%, inspeccionada. 23 XML y 28 capturas; no validación física.
+
+[Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).

@@ -78,6 +78,11 @@ internal fun novenaCountBlocks(id: String, language: AppLanguage, paragraphs: Li
     val pn = father.get(language)
     val am = hail.get(language)
     val gl = glory.get(language)
+    // The Spanish Immaculate Conception body already includes one complete Hail Mary.
+    if (id == IMMACULATE_WRITTEN_ID && language == AppLanguage.ES) {
+        if (!acceptsImmaculateWrittenBody(id, language, paragraphs)) return emptyList()
+        return listOf(NovenaCountBlock(5, listOf(am), listOf(6)))
+    }
     if (id == divineChildRitualId) {
         val at = reviewedDivineChildCycle(id, language, paragraphs) ?: return emptyList()
         return listOf(NovenaCountBlock(at, listOf(pn, am, gl)))

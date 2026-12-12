@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaIndexJourneyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:28:33.134Z" hostname="JOSE" time="31.315">
+  <properties/>
+  <testcase name="catalogBrowseDoesNotLoadBodiesAndSelectedPrayerOpens" classname="com.example.NovenaIndexJourneyTest" time="30.531"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

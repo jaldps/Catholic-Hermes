@@ -58,7 +58,7 @@ class NovenaPrayerCountersTest {
         val twoTriples = listOf(3, 3)
         val none = emptyList<Int>()
         val variants = mapOf(
-            "novena-a-la-inmaculada-concepcion" to listOf(none, listOf(1), three),
+            "novena-a-la-inmaculada-concepcion" to listOf(listOf(1), listOf(1), three),
             "novena-a-la-medalla-milagrosa" to List(3) { twoTriples },
             "novena-a-la-virgen-de-los-dolores" to listOf(three, none, none),
             "novena-a-nuestra-senora-de-la-esperanza" to List(3) { three },

@@ -304,3 +304,9 @@ Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales indepe
 Las seis fases permanecen abiertas según sus criterios originales. El cribado de 146 pares y 1515 cuerpos, con 191 indicios examinados contextualmente, no acredita agotamiento manual ni integral. Próximo candidato 003 ES, respuestas delimitadas y contextualización previa 024/255. No se sustituyen decisiones ni crítica independiente.
 
 [Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).
+
+## Lote 68 — 12-XII-2026
+
+Lote 68: 003 ES registra la Avemaría escrita sin duplicación; 33 contextos pastorales de 024/255; legibilidad de 162 roles escritos en 99 jornadas-idioma. 046 candidato reversible no aplicado. Inventario 591/591 ordinarios, 18/20 especiales, 6621 jornadas acreditadas, 157 fuera de contadores. Se mantienen los criterios de las seis fases y los bloqueos documentales.
+
+[Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).

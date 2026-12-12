@@ -319,3 +319,9 @@ Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales indepe
 Nuevas localizaciones bibliográficas de 122 (Mapúa y Cebu Normal University), 033 (colección Notre Dame indexada), testigo de segunda oración de 195 EN (The Far East, 27-IX-2022) y variante francesa de 161. No se obtiene folio D8 ni edición/permiso suficiente; no hay nueva restitución. Mantener reservas de 096/122/127/132/210/215, 033, 195, 189, 161.
 
 [Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).
+
+## Lote 68 — 12-XII-2026
+
+Lote 68: continúan los bloqueos de fuentes, derechos, variantes y decisión de familia de la entrega 67. Se implementan 003 ES escrito, notas previas 024/255 y legibilidad de roles sin nuevas fórmulas. 046 propuesta ES/PT no aplicada; 243 preserva su recensión EN/PT. 609/611 pares rituales, 6621 jornadas. No hay aprobación de integración ni publicación.
+
+[Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).

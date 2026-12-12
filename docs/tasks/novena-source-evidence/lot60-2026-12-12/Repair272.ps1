@@ -135,7 +135,8 @@ foreach($k in ($w.Keys|Sort-Object)){
   $successor=@{$fixture='667f7875a41da770ca3d7784f327e8ce67350cc0f06742df863aff9e85dc0fdc';$matrix='39c73fb561d90bd03320c8d3fa7e8452e0b13129ad95bff15d1e5144057b4e33'}
   # Lot 66 reconstructs its successor from the committed lot 64 base.
   $lot66=@{$fixture='1d752c1cbe3403a2ed28aca5d8be1cd1477952e6f796ca7700f7886049b201ad';$matrix='d0cfcede8934a0223bf1b00b40c3ab66278aee20903ac62e7e42809c6c740111'}
-  if(!$successor.ContainsKey($k) -or (Sha (ReadText $k)) -notin @($successor[$k],$lot66[$k])){throw "verification mismatch $k"}
+  $lot68=@{$fixture='43fc8316c90872b42ce140f1305e2d64715b82d2422796d8af38617ea4fb52d1';$matrix='fa0d3205942e60d794260da5fb1133deef0d48f9e30941f0f46dc7a0bd36d294'}
+  if(!$successor.ContainsKey($k) -or (Sha (ReadText $k)) -notin @($successor[$k],$lot66[$k],$lot68[$k])){throw "verification mismatch $k"}
   $historic=@(git show "0101343998679f48cc6eb316333cd130db5c90c0:$k")
   if($LASTEXITCODE -ne 0 -or (($historic -join $nl)+$nl) -cne $w[$k]){throw "historic verification mismatch $k"}
  }

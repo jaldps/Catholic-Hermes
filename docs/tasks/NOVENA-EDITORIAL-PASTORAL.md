@@ -114,3 +114,9 @@ Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales indepe
 024 conserva las notas previas originales y no promete resultados. El expediente siguiente examinará D3 perdón y D7 renuncia, y la protección previa de 255; 121 requiere juicio contextual, no extrapolación automática. Este lote no suma notas nuevas.
 
 [Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).
+
+## Lote 68 — 12-XII-2026
+
+Lote 68: 024 D3/D7, 6 notas específicas anexadas conservando el contexto original; 255, 27 notas previas de protección de salud, dignidad y lenguaje penitencial histórico. Cuerpos y atribuciones intactos; 33 notas, 87 loci. Revisión competente pendiente.
+
+[Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).

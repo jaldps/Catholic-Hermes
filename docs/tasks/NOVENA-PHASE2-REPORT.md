@@ -457,3 +457,9 @@ Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales indepe
 Nuevas pistas 122/033/195/161, sin adoptar texto; la matriz y los 32 casos pendientes no cambian. Se preservan testimonios 033, 210 PT y 096 ES del lote 66.
 
 [Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).
+
+## Lote 68 — 12-XII-2026
+
+Lote 68: 243 EN/PT mantiene siete versículos y seis respuestas del testigo de 1907; otras recensiones no justifican insertar una séptima. Matriz 792, 256 activos no excluidos y fixture 264; solo seis filas modificadas por contexto 024/255, no por restitución. Cola 18 omisiones +14 enlaces intacta.
+
+[Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).

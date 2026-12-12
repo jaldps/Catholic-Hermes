@@ -1434,66 +1434,74 @@
     ]
   },
   {
-    "id": "novena-a-maria-desatanudos",
-    "status": "modern",
-    "origin": {
-      "es": "Devoción moderna a una pintura de hacia 1700 (Augsburgo); texto de la novena de autor desconocido.",
-      "en": "Modern devotion to a painting of around 1700 (Augsburg); novena text of unknown author.",
-      "pt": "Devoção moderna a uma pintura de por volta de 1700 (Augsburgo); texto da novena de autor desconhecido."
-    },
-    "history": {
-      "es": "«María que desata los nudos» es una pintura barroca de hacia 1700, obra de Johann Georg Melchior Schmidtner, conservada en la iglesia de San Pedro am Perlach, en Augsburgo (Alemania). Se inspira en san Ireneo de Lyon, que escribió que «el nudo de la desobediencia de Eva fue desatado por la obediencia de María» (Contra las herejías III,22,4). La devoción se difundió desde los años ochenta, sobre todo en Argentina y Brasil, y el papa Francisco la conoció en Augsburgo. No es una aparición: es devoción a una imagen que expresa la fe en la intercesión de María.",
-      "en": "“Mary Undoer of Knots” is a Baroque painting of around 1700 by Johann Georg Melchior Schmidtner, kept in the church of St. Peter am Perlach in Augsburg (Germany). It is inspired by St. Irenaeus of Lyon, who wrote that “the knot of Eve\u0027s disobedience was loosed by Mary\u0027s obedience” (Against Heresies III,22,4). The devotion spread from the 1980s, especially in Argentina and Brazil, and Pope Francis came to know it in Augsburg. It is not an apparition: it is devotion to an image expressing faith in Mary\u0027s intercession.",
-      "pt": "«Maria que desata os nós» é uma pintura barroca de por volta de 1700, de Johann Georg Melchior Schmidtner, conservada na igreja de São Pedro am Perlach, em Augsburgo (Alemanha). Inspira-se em santo Irineu de Lyon, que escreveu que «o nó da desobediência de Eva foi desatado pela obediência de Maria» (Contra as heresias III,22,4). A devoção se difundiu a partir dos anos 1980, sobretudo na Argentina e no Brasil, e o papa Francisco a conheceu em Augsburgo. Não é uma aparição: é devoção a uma imagem que exprime a fé na intercessão de Maria."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "El título «Novena infalible» o «que nunca falla» es un añadido popular: no forma parte de la devoción ni tiene aprobación eclesial. Ninguna novena produce resultados garantizados.",
-      "en": "The label “Unfailing Novena” is a popular addition: it is not part of the devotion and has no ecclesial approval. No novena produces guaranteed results.",
-      "pt": "O título «Novena infalível» ou «que nunca falha» é um acréscimo popular: não faz parte da devoção nem tem aprovação eclesial. Nenhuma novena produz resultados garantidos."
-    },
-    "pastoralNote": {
-      "es": "Los «nudos» pueden ser problemas reales (familiares, laborales, de conciencia). La oración los confía a Dios, pero no sustituye la reconciliación, el sacramento de la penitencia ni la ayuda profesional. Dios responde según su sabiduría (CEC 2735).",
-      "en": "The “knots” can be real problems (family, work, conscience). Prayer entrusts them to God but does not replace reconciliation, the sacrament of penance or professional help. God answers according to his wisdom (CCC 2735).",
-      "pt": "Os «nós» podem ser problemas reais (familiares, de trabalho, de consciência). A oração os confia a Deus, mas não substitui a reconciliação, o sacramento da penitência nem a ajuda profissional. Deus responde segundo sua sabedoria (CIC 2735)."
-    },
-    "sources": [
-      "San Ireneo de Lyon, Adversus haereses III,22,4",
-      "Iglesia de San Pedro am Perlach (Augsburgo)",
-      "CEC 494, 969",
-      "https://www.arquibogota.org.co/centro-de-informacion/articulos/que-es-y-como-se-reza-la-novena-maria-desatanudos",
-      "https://www.mariequidefaitlesnoeuds.com/en/how-should-we-pray/",
-      "https://www.theholyrosary.org/maryundoerknots.html",
-      "https://catholicnovenaapp.com/novenas/mary-undoer-of-knots-novena/",
-      "https://catholicnovenaapp.com/pt/novenas/novena-a-nossa-senhora-desatadora-dos-nos/"
-    ]
+      "id":  "novena-a-maria-desatanudos",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Devoción moderna a una pintura de hacia 1700 (Augsburgo); texto de la novena de autor desconocido.",
+                     "en":  "Modern devotion to a painting of around 1700 (Augsburg); novena text of unknown author.",
+                     "pt":  "Devoção moderna a uma pintura de por volta de 1700 (Augsburgo); texto da novena de autor desconhecido."
+                 },
+      "history":  {
+                      "es":  "«María que desata los nudos» es una pintura barroca de hacia 1700, obra de Johann Georg Melchior Schmidtner, conservada en la iglesia de San Pedro am Perlach, en Augsburgo (Alemania). Se inspira en san Ireneo de Lyon, que escribió que «el nudo de la desobediencia de Eva fue desatado por la obediencia de María» (Contra las herejías III,22,4). La devoción se difundió desde los años ochenta, sobre todo en Argentina y Brasil, y el papa Francisco la conoció en Augsburgo. No es una aparición: es devoción a una imagen que expresa la fe en la intercesión de María. Lote 68: contexto previo específico del perdón (D3) y la petición de liberación (D7), sin alterar cuerpos, atribución ni nota anterior. No acredita derechos ni aprobación.",
+                      "en":  "“Mary Undoer of Knots” is a Baroque painting of around 1700 by Johann Georg Melchior Schmidtner, kept in the church of St. Peter am Perlach in Augsburg (Germany). It is inspired by St. Irenaeus of Lyon, who wrote that “the knot of Eve\u0027s disobedience was loosed by Mary\u0027s obedience” (Against Heresies III,22,4). The devotion spread from the 1980s, especially in Argentina and Brazil, and Pope Francis came to know it in Augsburg. It is not an apparition: it is devotion to an image expressing faith in Mary\u0027s intercession. Lot 68: specific prior context for forgiveness (D3) and the prayer for deliverance (D7), without changing bodies, attribution or the earlier note. No rights or approval established.",
+                      "pt":  "«Maria que desata os nós» é uma pintura barroca de por volta de 1700, de Johann Georg Melchior Schmidtner, conservada na igreja de São Pedro am Perlach, em Augsburgo (Alemanha). Inspira-se em santo Irineu de Lyon, que escreveu que «o nó da desobediência de Eva foi desatado pela obediência de Maria» (Contra as heresias III,22,4). A devoção se difundiu a partir dos anos 1980, sobretudo na Argentina e no Brasil, e o papa Francisco a conheceu em Augsburgo. Não é uma aparição: é devoção a uma imagem que exprime a fé na intercessão de Maria. Lote 68: contexto prévio específico do perdão (D3) e do pedido de libertação (D7), sem alterar corpos, atribuição ou nota anterior. Não comprova direitos nem aprovação."
+                  },
+      "approval":  {
+                       "es":  "",
+                       "en":  "",
+                       "pt":  ""
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "El título «Novena infalible» o «que nunca falla» es un añadido popular: no forma parte de la devoción ni tiene aprobación eclesial. Ninguna novena produce resultados garantizados.",
+                                  "en":  "The label “Unfailing Novena” is a popular addition: it is not part of the devotion and has no ecclesial approval. No novena produces guaranteed results.",
+                                  "pt":  "O título «Novena infalível» ou «que nunca falha» é um acréscimo popular: não faz parte da devoção nem tem aprovação eclesial. Nenhuma novena produz resultados garantidos."
+                              },
+      "pastoralNote":  {
+                           "es":  "Los «nudos» pueden ser problemas reales (familiares, laborales, de conciencia). La oración los confía a Dios, pero no sustituye la reconciliación, el sacramento de la penitencia ni la ayuda profesional. Dios responde según su sabiduría (CEC 2735).",
+                           "en":  "The “knots” can be real problems (family, work, conscience). Prayer entrusts them to God but does not replace reconciliation, the sacrament of penance or professional help. God answers according to his wisdom (CCC 2735).",
+                           "pt":  "Os «nós» podem ser problemas reais (familiares, de trabalho, de consciência). A oração os confia a Deus, mas não substitui a reconciliação, o sacramento da penitência nem a ajuda profissional. Deus responde segundo sua sabedoria (CIC 2735)."
+                       },
+      "sources":  [
+                      "San Ireneo de Lyon, Adversus haereses III,22,4",
+                      "Iglesia de San Pedro am Perlach (Augsburgo)",
+                      "CEC 494, 969",
+                      "https://www.arquibogota.org.co/centro-de-informacion/articulos/que-es-y-como-se-reza-la-novena-maria-desatanudos",
+                      "https://www.mariequidefaitlesnoeuds.com/en/how-should-we-pray/",
+                      "https://www.theholyrosary.org/maryundoerknots.html",
+                      "https://catholicnovenaapp.com/novenas/mary-undoer-of-knots-novena/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-a-nossa-senhora-desatadora-dos-nos/",
+                      "https://www.vatican.va/content/francesco/es/encyclicals/documents/papa-francesco_20201003_enciclica-fratelli-tutti.html",
+                      "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20201003_enciclica-fratelli-tutti.html",
+                      "https://www.vatican.va/content/francesco/pt/encyclicals/documents/papa-francesco_20201003_enciclica-fratelli-tutti.html",
+                      "https://www.vatican.va/archive/catechism_sp/p2s2c4a1_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_four/article_1/other_liturgical_celebrations.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap4_1667-1690_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p4s2a3_sp.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p4s2_2759-2865_po.html"
+                  ]
   },
   {
     "id": "novena-a-maria-reina-de-los-apostoles",

@@ -105,3 +105,9 @@ Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales indepe
 024 variantes ES/EN/PT examinadas individualmente, PT mistérios do Terço no se interpreta como otro Rosario. No se traducen ni reescriben las fórmulas; 212 candidato condicionado no aplicado. Sin cierre lingüístico.
 
 [Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).
+
+## Lote 68 — 12-XII-2026
+
+Lote 68: candidato 046 ES/PT de concordancia y orden de la frase, 18 jornadas-idioma, reversible y no aplicado. Los cuerpos actuales coinciden con el testigo moderno; no se confunde adaptación con cotejo literal. No aplicar 212 sin ratificación. Las notas y roles 024/255 no reescriben los textos históricos.
+
+[Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot63ContextUiTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:29:07.291Z" hostname="JOSE" time="103.575">
+  <properties/>
+  <testcase name="mercyPriorContextAndNarrationPreserveHistory" classname="com.example.NovenaLot63ContextUiTest" time="63.769"/>
+  <testcase name="teresaSpanishGateDoesNotAffectPortugueseReading" classname="com.example.NovenaLot63ContextUiTest" time="38.955"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

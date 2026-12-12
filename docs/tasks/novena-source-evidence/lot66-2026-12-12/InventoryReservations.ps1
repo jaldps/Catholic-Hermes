@@ -10,7 +10,24 @@ $qpath="$root/lot56-2026-12-12/acciones-32.csv"
 if((Hash $qpath) -ne '2805a86be24aabcf1ae754129fc1ec36899eb2c98c80aa2e78b9c6b3c890bff0'){throw 'historic queue'}
 $q=@(Import-Csv $qpath -Encoding UTF8)
 if($q.Count -ne 32 -or @($q|Group-Object archivo,idioma|? Count -ne 1).Count -or @($q|? estado -eq 'omision_documentada_pendiente_fuente_reutilizable').Count -ne 18 -or @($q|? estado -eq 'enlace_completo_texto_local_abreviado').Count -ne 14){throw 'queue'}
-$matrix=@(Import-Csv 'docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv' -Encoding UTF8)
+function HistoricalText($path){
+ $current=ReadText $path
+ $transitions=@{
+  'docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv'=@('fa0d3205942e60d794260da5fb1133deef0d48f9e30941f0f46dc7a0bd36d294','d0cfcede8934a0223bf1b00b40c3ab66278aee20903ac62e7e42809c6c740111')
+  'app/src/main/assets/novenas/024.json'=@('846e35bd701ff6cf43d54805c5705b3faad01b74ac144728d07eb4f7c83d062e','720fc57cd180a73b08acb2f1b148c77eff4523fbb64f60c2b4cb4039461023c5')
+  'app/src/main/assets/novenas/255.json'=@('4e8100a5bcdb37271127a68cfdf1cb8982783acf635319de34baff0043dba1e2','1c7c01b96c345035f1680767822c0baecf2446f957fde299d6fb6d583d5a8d24')
+ }
+ if($transitions.ContainsKey($path) -and (Sha $current) -ceq $transitions[$path][0]){
+  [Console]::OutputEncoding=$u;$OutputEncoding=$u
+  $old=@(git show "e608dbed6fe4f245a02a85bb22b338acda7da8e4:$path")
+  if($LASTEXITCODE -ne 0){throw "historic blob $path"}
+  $text=($old -join $nl)+$nl
+  if((Sha $text) -cne $transitions[$path][1]){throw "historic hash $path"}
+  return $text
+ }
+ $current
+}
+$matrix=@((HistoricalText 'docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv')|ConvertFrom-Csv)
 $excluded=@('012.json','262.json','263.json','267.json','268.json','269.json','271.json','276.json')
 $doc=@()
 foreach($r in $q|Sort-Object archivo,idioma){
@@ -63,7 +80,7 @@ $rx='(?i)(?:\b(?:rez[aáe]|rezar|reze|reza-se|recite|say|pray|repeat|repetir|rec
 $out=@();$dayEvidence=@()
 foreach($g in $pairs|Group-Object file|Sort-Object Name){
  if($g.Name -in $excluded){throw 'excluded'}
- $raw=ReadText "$assets/$($g.Name)";$a=$raw|ConvertFrom-Json
+ $raw=HistoricalText "$assets/$($g.Name)";$a=$raw|ConvertFrom-Json
  foreach($r in $g.Group|Sort-Object lang){
   $k="$($r.file)|$($r.lang)";$l=$r.lang
   $m=@($matrix|?{$_.archivo -eq $r.file -and $_.idioma -eq $l})
