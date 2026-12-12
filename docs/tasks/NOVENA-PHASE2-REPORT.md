@@ -488,3 +488,10 @@ Lote 71: cotejo de función litúrgica de 223 y pista bibliográfica secundaria 
 La revisión documental auxiliar concilia las 32 omisiones históricas con las 32 reservas actuales, sin confundirlas: 19 restituidas localmente pendientes de revisión, 13 retenidas, 5 omisiones posteriores y 14 enlaces. Tabla individual de evidencia y requisitos; cinco vías diferenciales sin candidato. El Coordinador real continúa LOT43 y no se duplicará su matriz general. Las 792 filas, 768 no excluidas y estados de derechos/certificación permanecen; seis filas 034/157 cambian solo hash, fuentes y nota de acción.
 
 [Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).
+
+
+## Integración de entregas reales LOT43 P2 y Codex — 12-XII-2026
+
+Coordinador 85d3ddd y Codex ff130845 recibidos por GitHub. [Expediente reproducible](novena-source-evidence/r2-p2-integration-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-p2-integration-2026-12-12/review-handoff.md).
+
+Matriz 792 filas: 15 actualizadas por activos y 24 por D05/D17, D16, D08, D20; estado_trabajo histórico conservado y alcance actual aclarado. Cola 18+14 sin duplicar 055/195 parcialmente restituidas. No certificación integral.

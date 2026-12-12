@@ -58,60 +58,66 @@
     ]
   },
   {
-    "id": "novena-a-san-cayetano",
-    "status": "traditional",
-    "origin": {
-      "es": "Práctica novenal tradicional; el texto concreto es de autor y fecha desconocidos.",
-      "en": "Traditional novena practice; the specific text is of unknown author and date.",
-      "pt": "Prática novenária tradicional; o texto concreto é de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "Cayetano de Thiene nació en Vicenza hacia 1480, estudió derecho y fue sacerdote en Roma. En 1524 fundó con otros compañeros los Clérigos Regulares (teatinos) para renovar la vida sacerdotal, y en Nápoles promovió montes de piedad, préstamos sin intereses para los pobres, como alternativa a la usura. Murió en 1547 y fue canonizado en 1671. Su memoria es el 7 de agosto. En Argentina y otros países de América se le venera como patrono del pan y del trabajo: ese día multitudes visitan sus santuarios, entre ellos el de Liniers, en Buenos Aires. La novena prepara esa fiesta con oración por quienes buscan empleo y por la solidaridad con los necesitados.",
-      "en": "Cajetan of Thiene was born in Vicenza around 1480, studied law and became a priest in Rome. In 1524 he and several companions founded the Theatines, clerics regular who sought to renew priestly life, and in Naples he promoted the montes de piedad, interest-free loans for the poor as an alternative to usury. He died in 1547 and was canonized in 1671. His memorial is 7 August. In Argentina and other American countries he is venerated as patron of bread and work: on that day crowds visit his shrines, among them the one in Liniers, Buenos Aires. The novena prepares for the feast with prayer for those seeking employment and for solidarity with the needy.",
-      "pt": "Caetano de Thiene nasceu em Vicenza por volta de 1480, estudou direito e foi sacerdote em Roma. Em 1524 fundou com companheiros os Clérigos Regulares (teatinos) para renovar a vida sacerdotal e, em Nápoles, promoveu os montes de piedade, empréstimos sem juros aos pobres como alternativa à usura. Morreu em 1547 e foi canonizado em 1671. Sua memória é 7 de agosto. Na Argentina e em outros países da América é venerado como padroeiro do pão e do trabalho: nesse dia multidões visitam seus santuários, entre eles o de Liniers, em Buenos Aires. A novena prepara a festa com oração por quem procura emprego e pela solidariedade com os necessitados."
-    },
-    "approval": {
-      "es": "Memoria libre en el Calendario Romano General el 7 de agosto; canonizado en 1671 (Clemente X).",
-      "en": "Optional memorial in the General Roman Calendar on 7 August; canonized in 1671 (Clement X).",
-      "pt": "Memória facultativa no Calendário Romano Geral em 7 de agosto; canonizado em 1671 (Clemente X)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Calendario Romano General, 7 ago.",
-      "Martyrologium Romanum (2004), 7 aug."
-    ]
+      "id":  "novena-a-san-cayetano",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Práctica novenal tradicional; el texto concreto es de autor y fecha desconocidos.",
+                     "en":  "Traditional novena practice; the specific text is of unknown author and date.",
+                     "pt":  "Prática novenária tradicional; o texto concreto é de autor e data desconhecidos."
+                 },
+      "history":  {
+                      "es":  "Cayetano de Thiene nació en Vicenza hacia 1480, estudió derecho y fue sacerdote en Roma. En 1524 fundó con otros compañeros los Clérigos Regulares (teatinos) para renovar la vida sacerdotal, y en Nápoles promovió montes de piedad, préstamos sin intereses para los pobres, como alternativa a la usura. Murió en 1547 y fue canonizado en 1671. Su memoria es el 7 de agosto. En Argentina y otros países de América se le venera como patrono del pan y del trabajo: ese día multitudes visitan sus santuarios, entre ellos el de Liniers, en Buenos Aires. La novena prepara esa fiesta con oración por quienes buscan empleo y por la solidaridad con los necesitados.",
+                      "en":  "Cajetan of Thiene was born in Vicenza around 1480, studied law and became a priest in Rome. In 1524 he and several companions founded the Theatines, clerics regular who sought to renew priestly life, and in Naples he promoted the montes de piedad, interest-free loans for the poor as an alternative to usury. He died in 1547 and was canonized in 1671. His memorial is 7 August. In Argentina and other American countries he is venerated as patron of bread and work: on that day crowds visit his shrines, among them the one in Liniers, Buenos Aires. The novena prepares for the feast with prayer for those seeking employment and for solidarity with the needy.",
+                      "pt":  "Caetano de Thiene nasceu em Vicenza por volta de 1480, estudou direito e foi sacerdote em Roma. Em 1524 fundou com companheiros os Clérigos Regulares (teatinos) para renovar a vida sacerdotal e, em Nápoles, promoveu os montes de piedade, empréstimos sem juros aos pobres como alternativa à usura. Morreu em 1547 e foi canonizado em 1671. Sua memória é 7 de agosto. Na Argentina e em outros países da América é venerado como padroeiro do pão e do trabalho: nesse dia multidões visitam seus santuários, entre eles o de Liniers, em Buenos Aires. A novena prepara a festa com oração por quem procura emprego e pela solidariedade com os necessitados."
+                  },
+      "approval":  {
+                       "es":  "Memoria libre en el Calendario Romano General el 7 de agosto; canonizado en 1671 (Clemente X).",
+                       "en":  "Optional memorial in the General Roman Calendar on 7 August; canonized in 1671 (Clement X).",
+                       "pt":  "Memória facultativa no Calendário Romano Geral em 7 de agosto; canonizado em 1671 (Clemente X)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Calendario Romano General, 7 ago.",
+                      "Martyrologium Romanum (2004), 7 aug.",
+                      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"
+                  ]
   },
   {
     "id": "novena-a-san-charbel",
@@ -2080,60 +2086,69 @@
     ]
   },
   {
-    "id": "novena-a-san-juan-de-dios",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "João Cidade nació el 8 de marzo de 1495 en Montemor-o-Novo (Portugal). Fue soldado y pastor y, hacia 1538, tras escuchar un sermón de san Juan de Ávila en Granada, vivió una crisis que lo llevó a ser internado como loco; recobrado, se dedicó a servir a los pobres y enfermos. Fundó en Granada un hospital donde acogía a todos sin distinción, y sus compañeros formaron después la Orden Hospitalaria de San Juan de Dios (aprobada en 1572). Murió el 8 de marzo de 1550, fue canonizado en 1690 y es patrono de los hospitales, los enfermos y las enfermeras. Su memoria es el 8 de marzo. La novena reza por los enfermos y por quienes los cuidan. Revisión 2026-12-09: restituido en EN el párrafo omitido mediante traducción propia fiel del mismo pasaje ya conservado en la edición paralela de la app; no es una nueva oración ni traducción oficial.",
-      "en": "João Cidade was born on 8 March 1495 in Montemor-o-Novo (Portugal). He was a soldier and shepherd and, around 1538, after hearing a sermon by St John of Avila in Granada, went through a crisis that led to his being confined as insane; recovered, he devoted himself to serving the poor and the sick. He founded a hospital in Granada where he received all without distinction, and his companions later formed the Hospitaller Order of St John of God (approved in 1572). He died on 8 March 1550, was canonized in 1690 and is patron of hospitals, the sick and nurses. His memorial is 8 March. The novena prays for the sick and for those who care for them. Review 2026-12-09: the omitted EN paragraph was restored by an original faithful translation of the same passage already retained in the parallel app edition; no new prayer or official translation is claimed.",
-      "pt": "João Cidade nasceu em 8 de março de 1495 em Montemor-o-Novo (Portugal). Foi soldado e pastor e, por volta de 1538, depois de ouvir um sermão de são João de Ávila em Granada, viveu uma crise que o levou a ser internado como louco; recuperado, dedicou-se a servir os pobres e doentes. Fundou em Granada um hospital onde acolhia todos sem distinção, e seus companheiros formaram depois a Ordem Hospitaleira de São João de Deus (aprovada em 1572). Morreu em 8 de março de 1550, foi canonizado em 1690 e é padroeiro dos hospitais, dos doentes e dos enfermeiros. Sua memória é 8 de março. A novena reza pelos doentes e por quem cuida deles. Revisão 2026-12-09: restaurado em EN o parágrafo omitido mediante tradução própria fiel do mesmo trecho já conservado na edição paralela do aplicativo; não se afirma nova oração nem tradução oficial."
-    },
-    "approval": {
-      "es": "Memoria libre el 8 de marzo en el Calendario Romano General; canonizado en 1690 (Alejandro VIII).",
-      "en": "Optional memorial on 8 March in the General Roman Calendar; canonized in 1690 (Alexander VIII).",
-      "pt": "Memória facultativa em 8 de março no Calendário Romano Geral; canonizado em 1690 (Alexandre VIII)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "La oración por los enfermos, incluidos quienes viven una enfermedad mental, acompaña la atención médica y el cuidado humano, no los sustituye (CEC 1500-1501, 2447).",
-      "en": "Prayer for the sick, including those living with mental illness, accompanies medical attention and human care and does not replace them (CCC 1500-1501, 2447).",
-      "pt": "A oração pelos doentes, inclusive os que vivem uma doença mental, acompanha a atenção médica e o cuidado humano e não os substitui (CIC 1500-1501, 2447)."
-    },
-    "sources": [
-      "Martyrologium Romanum (2004), 8 mar.",
-      "Orden Hospitalaria de San Juan de Dios, historia del fundador"
-    ]
+      "id":  "novena-a-san-juan-de-dios",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Texto de autor y fecha desconocidos; composición devocional moderna.",
+                     "en":  "Text of unknown author and date; modern devotional composition.",
+                     "pt":  "Texto de autor e data desconhecidos; composição devocional moderna."
+                 },
+      "history":  {
+                      "es":  "João Cidade nació el 8 de marzo de 1495 en Montemor-o-Novo (Portugal). Fue soldado y pastor y, hacia 1538, tras escuchar un sermón de san Juan de Ávila en Granada, vivió una crisis que lo llevó a ser internado como loco; recobrado, se dedicó a servir a los pobres y enfermos. Fundó en Granada un hospital donde acogía a todos sin distinción, y sus compañeros formaron después la Orden Hospitalaria de San Juan de Dios (aprobada en 1572). Murió el 8 de marzo de 1550, fue canonizado en 1690 y es patrono de los hospitales, los enfermos y las enfermeras. Su memoria es el 8 de marzo. La novena reza por los enfermos y por quienes los cuidan. Revisión 2026-12-09: restituido en EN el párrafo omitido mediante traducción propia fiel del mismo pasaje ya conservado en la edición paralela de la app; no es una nueva oración ni traducción oficial.",
+                      "en":  "João Cidade was born on 8 March 1495 in Montemor-o-Novo (Portugal). He was a soldier and shepherd and, around 1538, after hearing a sermon by St John of Avila in Granada, went through a crisis that led to his being confined as insane; recovered, he devoted himself to serving the poor and the sick. He founded a hospital in Granada where he received all without distinction, and his companions later formed the Hospitaller Order of St John of God (approved in 1572). He died on 8 March 1550, was canonized in 1690 and is patron of hospitals, the sick and nurses. His memorial is 8 March. The novena prays for the sick and for those who care for them. Review 2026-12-09: the omitted EN paragraph was restored by an original faithful translation of the same passage already retained in the parallel app edition; no new prayer or official translation is claimed.",
+                      "pt":  "João Cidade nasceu em 8 de março de 1495 em Montemor-o-Novo (Portugal). Foi soldado e pastor e, por volta de 1538, depois de ouvir um sermão de são João de Ávila em Granada, viveu uma crise que o levou a ser internado como louco; recuperado, dedicou-se a servir os pobres e doentes. Fundou em Granada um hospital onde acolhia todos sem distinção, e seus companheiros formaram depois a Ordem Hospitaleira de São João de Deus (aprovada em 1572). Morreu em 8 de março de 1550, foi canonizado em 1690 e é padroeiro dos hospitais, dos doentes e dos enfermeiros. Sua memória é 8 de março. A novena reza pelos doentes e por quem cuida deles. Revisão 2026-12-09: restaurado em EN o parágrafo omitido mediante tradução própria fiel do mesmo trecho já conservado na edição paralela do aplicativo; não se afirma nova oração nem tradução oficial."
+                  },
+      "approval":  {
+                       "es":  "Memoria libre el 8 de marzo en el Calendario Romano General; canonizado en 1690 (Alejandro VIII).",
+                       "en":  "Optional memorial on 8 March in the General Roman Calendar; canonized in 1690 (Alexander VIII).",
+                       "pt":  "Memória facultativa em 8 de março no Calendário Romano Geral; canonizado em 1690 (Alexandre VIII)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La oración por los enfermos, incluidos quienes viven una enfermedad mental, acompaña la atención médica y el cuidado humano, no los sustituye (CEC 1500-1501, 2447).",
+                           "en":  "Prayer for the sick, including those living with mental illness, accompanies medical attention and human care and does not replace them (CCC 1500-1501, 2447).",
+                           "pt":  "A oração pelos doentes, inclusive os que vivem uma doença mental, acompanha a atenção médica e o cuidado humano e não os substitui (CIC 1500-1501, 2447)."
+                       },
+      "sources":  [
+                      "Martyrologium Romanum (2004), 8 mar.",
+                      "Orden Hospitalaria de San Juan de Dios, historia del fundador",
+                      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c3a2_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_three/article_2/iii_merit.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap3_1949-2051_po.html"
+                  ]
   },
   {
     "id": "novena-a-san-juan-de-la-cruz",

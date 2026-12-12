@@ -136,3 +136,10 @@ Lote 71: se mantienen puntuación, agrupación de respuestas y variantes de los 
 Las notas nuevas trilingües 034/157 se redactan separadamente a partir de fuentes doctrinales oficiales por lengua. 54 pares prayer/meditation y campos de intención permanecen semánticamente idénticos; 48 notas, 57 loci. No cambiar fórmulas, variantes ni atribuciones por analogía. 046 ES/PT y 212 candidatas no ratificadas; 127 y 143/215/222/270/274 en revisión LOT43 P2 del Coordinador.
 
 [Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).
+
+
+## Integración de entregas reales LOT43 P2 y Codex — 12-XII-2026
+
+Coordinador 85d3ddd y Codex ff130845 recibidos por GitHub. [Expediente reproducible](novena-source-evidence/r2-p2-integration-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-p2-integration-2026-12-12/review-handoff.md).
+
+127: relación con Deeter no demostrada, crux PT D2 sin conjetura, comillas D9 precisadas. No sustitución integral del candidato ni alteración de oraciones. 046 ES/PT, 212 y 215 reservadas. Las diferencias estructurales/numéricas P2 son indicios, no errores probados.

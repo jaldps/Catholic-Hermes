@@ -352,3 +352,10 @@ Lote 71: respuestas literales diferenciadas sin alterar cuerpo, orden, audio ni 
 [Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).
 
 Validación ejecutada: sesión 16991 exit 0, assembleDebug y 19/19 métodos en 8 clases, 8 XML, 6 marcadores, 3 capturas inspeccionadas (320dp, 130%, claro y oscuro con alto contraste). La captura de Filomena EN requiere desplazamiento para el resto de la nota; no se acredita visibilidad simultánea de todo el texto. La excepción secundaria AWT/KSP no impidió compilación ni pruebas. Verificador sucesor 55973 exit 0. No dispositivo físico ni audio audible.
+
+
+## Integración de entregas reales LOT43 P2 y Codex — 12-XII-2026
+
+Coordinador 85d3ddd y Codex ff130845 recibidos por GitHub. [Expediente reproducible](novena-source-evidence/r2-p2-integration-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-p2-integration-2026-12-12/review-handoff.md).
+
+063/098/162/143: 87 contextos previos; 127: nueve precisiones documentales. 39 filas de matriz ajustadas, 15 de ellas ligadas a activos. Codex 157 pares examinados; 238 ES opción audible simulada para 275 jornadas. 50 métodos finales aprobados en 16 clases; primera expectativa de 143 corregida, XML preservados. 609/611, 6621 jornadas, 550 reservadas, sin incremento.

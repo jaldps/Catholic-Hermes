@@ -86,3 +86,10 @@ Lote 71: sin cambios pastorales o de suspensión. 143 permanece activo y 232 sus
 143 continúa activo por decisión ratificada y 232 suspendido (144 jornadas históricas). Se contextualizan 034/157 sin cambiar estatuto de devoción o atribución. 212/215/238/265/046 mantienen sus reservas. Ninguna nota implica certificación eclesial. Pendiente recepción de la revisión competente y de las investigaciones LOT43 P2.
 
 [Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).
+
+
+## Integración de entregas reales LOT43 P2 y Codex — 12-XII-2026
+
+Coordinador 85d3ddd y Codex ff130845 recibidos por GitHub. [Expediente reproducible](novena-source-evidence/r2-p2-integration-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-p2-integration-2026-12-12/review-handoff.md).
+
+143 continúa activo con aclaración CEC 1037 y nota antijudía; enlace histórico D1 preservado. 232 sigue suspendido (144 jornadas históricas). Sin levantar decisiones rectoras.

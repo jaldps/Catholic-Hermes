@@ -262,3 +262,10 @@ Cadena VerifyLot71.ps1 exit 0 antes de transición de hashes; cobertura sin modi
 [Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).
 
 Validación ejecutada: sesión 16991 exit 0, assembleDebug y 19/19 métodos en 8 clases, 8 XML, 6 marcadores, 3 capturas inspeccionadas (320dp, 130%, claro y oscuro con alto contraste). La captura de Filomena EN requiere desplazamiento para el resto de la nota; no se acredita visibilidad simultánea de todo el texto. La excepción secundaria AWT/KSP no impidió compilación ni pruebas. Verificador sucesor 55973 exit 0. No dispositivo físico ni audio audible.
+
+
+## Integración de entregas reales LOT43 P2 y Codex — 12-XII-2026
+
+Coordinador 85d3ddd y Codex ff130845 recibidos por GitHub. [Expediente reproducible](novena-source-evidence/r2-p2-integration-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-p2-integration-2026-12-12/review-handoff.md).
+
+Codex 157 pares/2285 jornadas, 82 lexical-only. 238 ES selector de audio opcional en 275 días, EN/PT reservadas. No nuevos contadores ni repetición de 002/255 sin prueba de necesidad/orden. 50 métodos finales, 17 XML; captura fondo no prueba visual del diálogo. 609/611, 6621 jornadas.

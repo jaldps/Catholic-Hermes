@@ -231,9 +231,9 @@
       "id":  "novena-a-san-pier-giorgio-frassati",
       "status":  "modern",
       "origin":  {
-                     "es":  "Formulario de las bienaventuranzas, testigo portugués de Pier Giorgio Frassati – Brasil (12-10-2010, actualizado 08-01-2011). El sitio solicita citar la fuente al utilizar su material; no explicita el alcance de reproducción, traducción o redistribución y muestra un aviso técnico de protección de copia. Traducción propia ES/EN del testigo PT, no edición de FrassatiUSA. Familia de la novena del P. Timothy Deeter; FrassatiUSA acredita derechos a Associazione Pier Giorgio Frassati. No se acredita el autor/traductor de la edición brasileña ni autorización independiente de todas las traducciones o ediciones de terceros. No se afirma un nuevo imprimatur.",
-                     "en":  "Beatitudes form, Portuguese witness from Pier Giorgio Frassati – Brasil (12 October 2010, updated 8 January 2011). The site asks users to credit its material; it does not specify the scope of reproduction, translation or redistribution and displays a technical copy-protection notice. New ES/EN translations from that PT witness, not the FrassatiUSA editions. Family of Fr. Timothy Deeter\u0027s novena; FrassatiUSA credits rights to Associazione Pier Giorgio Frassati. The Brazilian edition\u0027s author/translator and separate authorization of all translations or third-party editions are not established. No new imprimatur is claimed.",
-                     "pt":  "Formulário das bem-aventuranças, testemunho português de Pier Giorgio Frassati – Brasil (12/10/2010, atualizado em 08/01/2011). O site solicita a indicação da fonte ao usar seu material; não explicita o alcance de reprodução, tradução ou redistribuição e exibe um aviso técnico de proteção contra cópia. Traduções próprias ES/EN do testemunho PT, não as edições da FrassatiUSA. Família da novena do Pe. Timothy Deeter; a FrassatiUSA credita direitos à Associazione Pier Giorgio Frassati. Não se identifica o autor/tradutor da edição brasileira nem se comprova autorização separada de todas as traduções ou edições de terceiros. Não se atribui novo imprimatur."
+                     "es":  "Formulario de las bienaventuranzas, testigo portugués de Pier Giorgio Frassati – Brasil (12-10-2010, actualizado 08-01-2011). El sitio solicita citar la fuente al utilizar su material; no explicita el alcance de reproducción, traducción o redistribución y muestra un aviso técnico de protección de copia. Traducción propia ES/EN del testigo PT, no edición de FrassatiUSA. Semejanza con el formulario del P. Timothy Deeter señalado en el expediente; no se ha demostrado la filiación textual; FrassatiUSA acredita derechos a Associazione Pier Giorgio Frassati. No se acredita el autor/traductor de la edición brasileña ni autorización independiente de todas las traducciones o ediciones de terceros. No se afirma un nuevo imprimatur.",
+                     "en":  "Beatitudes form, Portuguese witness from Pier Giorgio Frassati – Brasil (12 October 2010, updated 8 January 2011). The site asks users to credit its material; it does not specify the scope of reproduction, translation or redistribution and displays a technical copy-protection notice. New ES/EN translations from that PT witness, not the FrassatiUSA editions. Similarity to the Fr Timothy Deeter form identified in the dossier; textual descent has not been established; FrassatiUSA credits rights to Associazione Pier Giorgio Frassati. The Brazilian edition\u0027s author/translator and separate authorization of all translations or third-party editions are not established. No new imprimatur is claimed.",
+                     "pt":  "Formulário das bem-aventuranças, testemunho português de Pier Giorgio Frassati – Brasil (12/10/2010, atualizado em 08/01/2011). O site solicita a indicação da fonte ao usar seu material; não explicita o alcance de reprodução, tradução ou redistribuição e exibe um aviso técnico de proteção contra cópia. Traduções próprias ES/EN do testemunho PT, não as edições da FrassatiUSA. Semelhança com o formulário do Pe. Timothy Deeter indicado no dossiê; não se demonstrou a filiação textual; a FrassatiUSA credita direitos à Associazione Pier Giorgio Frassati. Não se identifica o autor/tradutor da edição brasileira nem se comprova autorização separada de todas as traduções ou edições de terceiros. Não se atribui novo imprimatur."
                  },
       "history":  {
                       "es":  "Pier Giorgio Frassati nació en Turín en 1901, en una familia acomodada. Joven alegre, alpinista y estudiante de ingeniería minera, participó en la Acción Católica, en la Federación Universitaria Católica y en las Conferencias de San Vicente de Paúl, y atendió a pobres y enfermos en secreto. Murió el 4 de julio de 1925, con 24 años, de poliomielitis fulminante, contraída probablemente en sus visitas a los necesitados. Fue beatificado por san Juan Pablo II en 1990 y canonizado por el papa León XIV el 7 de septiembre de 2025. Su memoria es el 4 de julio. La novena lo propone como modelo para los jóvenes y estudiantes: «Verso l\u0027alto», hacia lo alto.",
@@ -1225,7 +1225,10 @@
                       "AAS 46 (1954) p.64; https://www.vatican.va/archive/aas/documents/AAS-46-1954-ocr.pdf#page=64",
                       "https://archive.org/details/fifteenosotherpr00caxtuoft",
                       "https://www.christianunity.va/content/unitacristiani/en/commissione-per-i-rapporti-religiosi-con-l-ebraismo/nostra-aetate-n--4/en.html",
-                      "https://www.vatican.va/content/dam/wss/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html"
+                      "https://www.vatican.va/content/dam/wss/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html",
+                      "https://www.vatican.va/archive/catechism_sp/p123a12_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_three/article_12/iv_hell.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p1s2cap3_683-1065_po.html"
                   ]
   },
   {
@@ -2286,62 +2289,65 @@
     ]
   },
   {
-    "id": "novena-a-santa-germana-cousin",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción a una santa canonizada (1867); texto de la novena de autor y fecha desconocidos.",
-      "en": "Devotion to a canonized saint (1867); the novena text itself is of unknown author and date.",
-      "pt": "Devoção a uma santa canonizada (1867); texto da novena de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "Germana Cousin nació hacia 1579 en Pibrac, cerca de Toulouse (Francia), en una familia campesina. Con una mano paralizada y enferma de escrófula, perdió pronto a su madre y fue maltratada por su madrastra, que la mantenía apartada de la casa y le encomendó cuidar el rebaño. Se distinguió por su piedad, su asistencia diaria a Misa y su generosidad con los más pobres. Murió hacia 1601, a los 22 años, y su cuerpo se encontró incorrupto décadas después. Fue canonizada por Pío IX en 1867. Su fiesta es el 15 de junio. La novena la invoca por los niños maltratados, los pastores y las personas con discapacidad.",
-      "en": "Germaine Cousin was born around 1579 at Pibrac near Toulouse (France) into a peasant family. With a paralyzed hand and suffering from scrofula, she lost her mother early and was mistreated by her stepmother, who kept her apart from the house and put her in charge of the flock. She was noted for her piety, her daily attendance at Mass and her generosity to the poorest. She died around 1601, aged 22, and her body was found incorrupt decades later. She was canonized by Pius IX in 1867. Her feast is 15 June. The novena invokes her for abused children, shepherds and people with disabilities.",
-      "pt": "Germana Cousin nasceu por volta de 1579 em Pibrac, perto de Toulouse (França), numa família camponesa. Com uma mão paralisada e doente de escrófula, perdeu cedo a mãe e foi maltratada pela madrasta, que a mantinha afastada da casa e lhe confiou o cuidado do rebanho. Distinguiu-se por sua piedade, sua participação diária na Missa e sua generosidade com os mais pobres. Morreu por volta de 1601, aos 22 anos, e seu corpo foi encontrado incorrupto décadas depois. Foi canonizada por Pio IX em 1867. Sua festa é 15 de junho. A novena a invoca pelas crianças maltratadas, pelos pastores e pelas pessoas com deficiência."
-    },
-    "approval": {
-      "es": "Canonizada por Pío IX en 1867. Memoria el 15 de junio en el Martirologio Romano; no figura en el Calendario Romano General.",
-      "en": "Canonized by Pius IX in 1867. Memorial 15 June in the Roman Martyrology; not in the General Roman Calendar.",
-      "pt": "Canonizada por Pio IX em 1867. Memória em 15 de junho no Martirológio Romano; não consta do Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Martirologio Romano (2004), 15 de junio",
-      "Santuario de santa Germana, Pibrac, sitio oficial",
-      "https://catholicnovenaapp.com/novenas/st-germaine-cousin-novena/",
-      "National Council of Catholic Women, Women Healing the Wounds (2015), prayer to St Germaine; related witness identified."
-    ]
+      "id":  "novena-a-santa-germana-cousin",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción a una santa canonizada (1867); texto de la novena de autor y fecha desconocidos.",
+                     "en":  "Devotion to a canonized saint (1867); the novena text itself is of unknown author and date.",
+                     "pt":  "Devoção a uma santa canonizada (1867); texto da novena de autor e data desconhecidos."
+                 },
+      "history":  {
+                      "es":  "Germana Cousin nació hacia 1579 en Pibrac, cerca de Toulouse (Francia), en una familia campesina. Con una mano paralizada y enferma de escrófula, perdió pronto a su madre y fue maltratada por su madrastra, que la mantenía apartada de la casa y le encomendó cuidar el rebaño. Se distinguió por su piedad, su asistencia diaria a Misa y su generosidad con los más pobres. Murió hacia 1601, a los 22 años, y su cuerpo se encontró incorrupto décadas después. Fue canonizada por Pío IX en 1867. Su fiesta es el 15 de junio. La novena la invoca por los niños maltratados, los pastores y las personas con discapacidad.",
+                      "en":  "Germaine Cousin was born around 1579 at Pibrac near Toulouse (France) into a peasant family. With a paralyzed hand and suffering from scrofula, she lost her mother early and was mistreated by her stepmother, who kept her apart from the house and put her in charge of the flock. She was noted for her piety, her daily attendance at Mass and her generosity to the poorest. She died around 1601, aged 22, and her body was found incorrupt decades later. She was canonized by Pius IX in 1867. Her feast is 15 June. The novena invokes her for abused children, shepherds and people with disabilities.",
+                      "pt":  "Germana Cousin nasceu por volta de 1579 em Pibrac, perto de Toulouse (França), numa família camponesa. Com uma mão paralisada e doente de escrófula, perdeu cedo a mãe e foi maltratada pela madrasta, que a mantinha afastada da casa e lhe confiou o cuidado do rebanho. Distinguiu-se por sua piedade, sua participação diária na Missa e sua generosidade com os mais pobres. Morreu por volta de 1601, aos 22 anos, e seu corpo foi encontrado incorrupto décadas depois. Foi canonizada por Pio IX em 1867. Sua festa é 15 de junho. A novena a invoca pelas crianças maltratadas, pelos pastores e pelas pessoas com deficiência."
+                  },
+      "approval":  {
+                       "es":  "Canonizada por Pío IX en 1867. Memoria el 15 de junio en el Martirologio Romano; no figura en el Calendario Romano General.",
+                       "en":  "Canonized by Pius IX in 1867. Memorial 15 June in the Roman Martyrology; not in the General Roman Calendar.",
+                       "pt":  "Canonizada por Pio IX em 1867. Memória em 15 de junho no Martirológio Romano; não consta do Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Martirologio Romano (2004), 15 de junio",
+                      "Santuario de santa Germana, Pibrac, sitio oficial",
+                      "https://catholicnovenaapp.com/novenas/st-germaine-cousin-novena/",
+                      "National Council of Catholic Women, Women Healing the Wounds (2015), prayer to St Germaine; related witness identified.",
+                      "https://www.vatican.va/content/francesco/es/apost_exhortations/documents/papa-francesco_esortazione-ap_20160319_amoris-laetitia.html",
+                      "https://www.vatican.va/content/francesco/en/apost_exhortations/documents/papa-francesco_esortazione-ap_20160319_amoris-laetitia.html",
+                      "https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/papa-francesco_esortazione-ap_20160319_amoris-laetitia.html"
+                  ]
   },
   {
     "id": "novena-a-santa-gertrudis-la-magna",

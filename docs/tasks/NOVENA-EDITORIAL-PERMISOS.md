@@ -124,3 +124,10 @@ Lote 71: función litúrgica de 223 corroborada y nuevas pistas secundarias de 0
 Revisión auxiliar de 32 reservas actuales: se conservan 18 omisiones pendientes de fuente reutilizable y 14 enlaces con texto local abreviado. De las 32 omisiones originales, 19 restituidas localmente pendientes de revisión y 13 retenidas, cinco omisiones posteriores. Nuevas pistas de 122/033/195/189/161 sin identidad, recensión e integridad y derechos simultáneamente acreditados. No nuevas restituciones, autorización ni permiso individual inspeccionado. Notas 034/157 no cambian derechos de los cuerpos.
 
 [Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).
+
+
+## Integración de entregas reales LOT43 P2 y Codex — 12-XII-2026
+
+Coordinador 85d3ddd y Codex ff130845 recibidos por GitHub. [Expediente reproducible](novena-source-evidence/r2-p2-integration-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-p2-integration-2026-12-12/review-handoff.md).
+
+P2 distingue licencia pública, reserva e inspección individual; no extrapolar copyright a página individual no inspeccionada ni convertir igualdad en permiso. Ningún derecho nuevo acreditado. D09/D18 documentados en informe de Coordinador.

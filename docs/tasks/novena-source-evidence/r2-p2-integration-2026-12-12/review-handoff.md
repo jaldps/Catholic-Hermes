@@ -1,0 +1,16 @@
+# R2 — condiciones de salida actualizadas
+
+La meta y las seis fases vinculantes siguen en [proyecto](../../NOVENA-EXCELLENCE-PROJECT.md). Esta integración no declara agotamiento interno ni cierre formal.
+
+| Fase | Resultado incorporado | Pendiente y condición de salida |
+| --- | --- | --- |
+| I Restauraciones | Expedientes anteriores y revisión 127, sin sustituir familia ni oración. | 096/122/132/210/215: testigo, orden, reutilización/decisión, contrastar nuevas vías documentales sin repetir búsquedas. 215 reservado. |
+| II Fuentes y omisiones | Matriz 792, 39 filas actualizadas en esta intervención, evidencia P2 vinculada; cola 18+14, originales 19 restituidos localmente pendientes de revisión y 13 retenidos. | D05/D16/D17 recotejo dirigido o evidencia localizada; D20 055/195 propias ausentes; licencias públicas y reservas no equivalen a permiso. 24 combinaciones excluidas por alcance. P3 documental del Coordinador; no importar candidatos sin suficiencia. |
+| III Lenguas | 127: atribución, crux D2 y precisión de comillas; conservar traducciones. Revisión de P2 de 143/215/222/270/274 sin reemplazar testigo ni recensión. | Diferencias materiales pendientes de evaluación (56 IDs con distinta estructura y 29 discrepancias numéricas son indicios, no errores); 046 ES/PT y veinte 212 sin ratificación; 215 reservado. Revisión competente y derechos. |
+| IV Pastoral | 034/157/063/098/162/143: 135 notas previas acumuladas; contexto separado de recitación. 143 activo; 232 suspendido, 144 días históricos. | Resolver por evidencia los hallazgos sustantivos restantes del inventario P2, sin duplicar notas ni neutralizar textos doctrinales por iniciativa propia. Revisión competente y decisiones rectoras. |
+| V Función | 157 pares examinados por Codex; candidato audio opcional 238 ES integrado; 6621 jornadas de cobertura ritual sin incremento. | 010 ES localización/orden, 009 EN,015 PT,082 ES,099 ES,192 ES,255 tres idiomas orden atestiguado; 055 PT identidad; 096 ES fórmula/testimonio; 238 EN/PT reservadas y 265 cantado. Rosario horizontal P3.13 del Coordinador. Validación física/sonora externa, crítica independiente. |
+| VI Consolidación | Evidencia acumulada inalterada, transición reproducible, verificador sucesor, matriz y entregas por SHA. | Integrar nuevas entregas justificadas, agotar correcciones internas viables y completar expediente final. Ratificaciones, crítica independiente, permisos, integración oficial CatholicGPT, versionado, firma, publicación y verificación APK posteriores. |
+
+No se autorizan acciones externas ni se levantan reservas. Los ocho activos protegidos 012/262/263/267/268/269/271/276, flags H y siete modificaciones ajenas se preservan. Calungsod/Chiquinquirá no se reabren sin evidencia nueva de misma recensión. 243 EN/PT no añade séptima respuesta. Ninguna fase se declara cerrada a partir del cribado, una prueba simulada, un hash coincidente o este checkpoint.
+
+Canal de trabajo: encargos ya publicados 376a53c8; no duplicarlos. Recepciones actuales 85d3ddd y ff130845; conservar sus informes originales y distinguir la revisión auxiliar de las entregas reales. Las siete investigaciones P2 entregadas son un inventario/contraste documental, no aprobación eclesial.
