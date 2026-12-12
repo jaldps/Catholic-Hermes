@@ -17,7 +17,7 @@ $hashes=@{
 # Historical lot 56 remains reproducible; no other successor hash is accepted.
 foreach($k in $hashes.Keys){
  $accepted=@($hashes[$k])
- if($k -eq 'docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv'){$accepted+='a9ec76f053978912bba62a623d734c01d7f20d6e536c8794ba9e29871921e986'}
+ if($k -eq 'docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv'){$accepted+=@('a9ec76f053978912bba62a623d734c01d7f20d6e536c8794ba9e29871921e986','39c73fb561d90bd03320c8d3fa7e8452e0b13129ad95bff15d1e5144057b4e33')}
  if((Hash $k) -notin $accepted){throw "hash $k"}
 }
 $a=ReadText $asset|ConvertFrom-Json

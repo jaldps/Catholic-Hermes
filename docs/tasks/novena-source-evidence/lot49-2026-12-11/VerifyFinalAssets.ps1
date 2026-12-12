@@ -34,8 +34,16 @@ foreach($name in 'editorial-rituals.csv','counted-rubrics.csv'){
  foreach($g in ($rows|Group-Object file)){
   $raw=ReadText "$base/$($g.Name)"
   $body=$raw|ConvertFrom-Json
+  $assetHash=Sha $raw
+  if($g.Name -eq '192.json' -and $assetHash -eq '0701327fa04539c31e200af88eed961a5b4a93593ad8fb28b48976b7cea4e777'){
+   # Lot63 changes ES only. Retain the original asset evidence and verify live EN/PT bodies below.
+   if(@($g.Group|Where-Object lang -eq 'es').Count){throw '192 unexpected ES evidence'}
+   $old=@(git show "16c0b6670b2e4430fe6667d2b1810d0366ede5ce:$base/192.json") -join ([string][char]10)
+   if($LASTEXITCODE -ne 0){throw '192 baseline'}
+   $assetHash=Sha $old
+  }
   foreach($r in $g.Group){
-   if((Sha $raw) -ne $r.asset_sha256){throw 'reviewed asset'}
+   if($assetHash -ne $r.asset_sha256){throw 'reviewed asset'}
    $d=$body.days|Where-Object dayNumber -eq ([int]$r.day)
    $p=@($d.prayer.($r.lang) -split '\n\s*\n'|ForEach-Object {$_.Trim()}|Where-Object {$_})
    if((Sha ($p -join ([string][char]10+[char]10))) -ne $r.body_sha256){throw "reviewed body $($g.Name) $($r.lang) D$($r.day)"}

@@ -19,6 +19,16 @@ $lines=@('package com.example.ui.screens','','import com.example.data.models.App
 $rows=@()
 foreach($s in $spec){
  $f=$s.file+'.json';$l=$s.lang;$raw=ReadText "$base/$f"
+ # Lot 63 changes only Spanish wording/context of 192. Reproduce historical
+ # evidence from the exact original blob and verify the live EN/PT bodies.
+ if($f -eq '192.json' -and (Sha $raw) -ceq '0701327fa04539c31e200af88eed961a5b4a93593ad8fb28b48976b7cea4e777'){
+  $live=$raw|ConvertFrom-Json
+  $historic=@(git show "16c0b6670b2e4430fe6667d2b1810d0366ede5ce:$base/$f")
+  if($LASTEXITCODE -ne 0){throw 'historical 192'}
+  $raw=$historic -join $nl
+  $old=$raw|ConvertFrom-Json
+  foreach($d in $old.days){$now=$live.days[$d.dayNumber-1];if($now.dayNumber -ne $d.dayNumber -or $now.prayer.$l -cne $d.prayer.$l -or $now.meditation.$l -cne $d.meditation.$l -or $now.intentionGuidance.$l -cne $d.intentionGuidance.$l){throw '192 live language changed'}}
+ }
  if((Sha $raw) -cne $s.sha){throw "baseline $f"}
  if($prior|Where-Object {$_.file -eq $f -and $_.lang -eq $l}){throw "duplicate $f $l"}
  $a=$raw|ConvertFrom-Json

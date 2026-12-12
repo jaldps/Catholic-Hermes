@@ -1,0 +1,58 @@
+[
+  {
+    "file": "199",
+    "lang": "en",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "at": 10,
+    "from": "Benefactor, implore for me",
+    "to": "Benefactor, to implore for me"
+  },
+  {
+    "file": "199",
+    "lang": "en",
+    "days": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "at": 12,
+    "from": "and were most tenderly loved",
+    "to": "and wert most tenderly loved"
+  },
+  {
+    "file": "192",
+    "lang": "es",
+    "days": [
+      2
+    ],
+    "at": 5,
+    "from": "por toda las criaturas",
+    "to": "por todas las criaturas"
+  },
+  {
+    "file": "192",
+    "lang": "es",
+    "days": [
+      9
+    ],
+    "at": 6,
+    "from": "pidáis por mi a vuestro esposo",
+    "to": "pidáis por mí a vuestro esposo"
+  }
+]

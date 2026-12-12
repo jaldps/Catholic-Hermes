@@ -401,60 +401,63 @@
     ]
   },
   {
-    "id": "novena-a-santa-teresa-de-avila",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción antigua a santa Teresa (†1582); texto de autor desconocido.",
-      "en": "Long-standing devotion to St. Teresa (d. 1582); text by an unknown author.",
-      "pt": "Devoção antiga a santa Teresa (†1582); texto de autor desconhecido."
-    },
-    "history": {
-      "es": "Teresa de Cepeda y Ahumada nació en Ávila en 1515. Carmelita, tras años de lucha interior vivió experiencias de oración profunda que narra en el Libro de la Vida. Emprendió la reforma del Carmelo con la fundación de San José de Ávila (1562) y, con san Juan de la Cruz, dio origen a los Carmelitas Descalzos. Escribió Camino de perfección y Las moradas del castillo interior. Murió en Alba de Tormes en 1582. Fue canonizada por Gregorio XV en 1622 y proclamada doctora de la Iglesia por Pablo VI en 1970. Su memoria es el 15 de octubre.",
-      "en": "Teresa de Cepeda y Ahumada was born in Avila in 1515. A Carmelite, after years of inner struggle she experienced deep prayer, which she recounts in the Book of Her Life. She undertook the reform of Carmel by founding San José in Avila (1562) and, with St. John of the Cross, gave rise to the Discalced Carmelites. She wrote The Way of Perfection and The Interior Castle. She died in Alba de Tormes in 1582. She was canonized by Gregory XV in 1622 and declared a Doctor of the Church by Paul VI in 1970. Her memorial is October 15.",
-      "pt": "Teresa de Cepeda y Ahumada nasceu em Ávila em 1515. Carmelita, depois de anos de luta interior viveu experiências de oração profunda, que narra no Livro da Vida. Empreendeu a reforma do Carmelo com a fundação de São José de Ávila (1562) e, com são João da Cruz, deu origem aos Carmelitas Descalços. Escreveu Caminho de Perfeição e Castelo Interior (As Moradas). Morreu em Alba de Tormes em 1582. Foi canonizada por Gregório XV em 1622 e proclamada doutora da Igreja por Paulo VI em 1970. Sua memória é 15 de outubro."
-    },
-    "approval": {
-      "es": "Memoria de santa Teresa de Jesús el 15 de octubre en el Calendario Romano General; doctora de la Iglesia desde 1970.",
-      "en": "Memorial of St. Teresa of Jesus on October 15 in the General Roman Calendar; Doctor of the Church since 1970.",
-      "pt": "Memória de santa Teresa de Jesus em 15 de outubro no Calendário Romano Geral; doutora da Igreja desde 1970."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Santa Teresa de Jesús, Libro de la Vida; Camino de perfección; Las moradas",
-      "Calendario Romano General, 15 de octubre"
-    ]
+      "id":  "novena-a-santa-teresa-de-avila",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción antigua a santa Teresa (†1582); texto de autor desconocido.",
+                     "en":  "Long-standing devotion to St. Teresa (d. 1582); text by an unknown author.",
+                     "pt":  "Devoção antiga a santa Teresa (†1582); texto de autor desconhecido."
+                 },
+      "history":  {
+                      "es":  "Teresa de Cepeda y Ahumada nació en Ávila en 1515. Carmelita, tras años de lucha interior vivió experiencias de oración profunda que narra en el Libro de la Vida. Emprendió la reforma del Carmelo con la fundación de San José de Ávila (1562) y, con san Juan de la Cruz, dio origen a los Carmelitas Descalzos. Escribió Camino de perfección y Las moradas del castillo interior. Murió en Alba de Tormes en 1582. Fue canonizada por Gregorio XV en 1622 y proclamada doctora de la Iglesia por Pablo VI en 1970. Su memoria es el 15 de octubre. Revisión interna 12-XII-2026: concordancia D2 y tilde D9; notas previas ES D2 y D6. Se conserva la rúbrica de cuantificador compartido, sin extrapolar EN/PT.",
+                      "en":  "Teresa de Cepeda y Ahumada was born in Avila in 1515. A Carmelite, after years of inner struggle she experienced deep prayer, which she recounts in the Book of Her Life. She undertook the reform of Carmel by founding San José in Avila (1562) and, with St. John of the Cross, gave rise to the Discalced Carmelites. She wrote The Way of Perfection and The Interior Castle. She died in Alba de Tormes in 1582. She was canonized by Gregory XV in 1622 and declared a Doctor of the Church by Paul VI in 1970. Her memorial is October 15. Internal review 12 December 2026: Spanish agreement D2 and accent D9, Spanish-only prior notes D2 and D6. No changes to the EN text or ritual.",
+                      "pt":  "Teresa de Cepeda y Ahumada nasceu em Ávila em 1515. Carmelita, depois de anos de luta interior viveu experiências de oração profunda, que narra no Livro da Vida. Empreendeu a reforma do Carmelo com a fundação de São José de Ávila (1562) e, com são João da Cruz, deu origem aos Carmelitas Descalços. Escreveu Caminho de Perfeição e Castelo Interior (As Moradas). Morreu em Alba de Tormes em 1582. Foi canonizada por Gregório XV em 1622 e proclamada doutora da Igreja por Paulo VI em 1970. Sua memória é 15 de outubro. Revisão interna 12-XII-2026: concordância ES D2 e acento D9, notas prévias apenas ES D2 e D6. Texto e rito PT intactos."
+                  },
+      "approval":  {
+                       "es":  "Memoria de santa Teresa de Jesús el 15 de octubre en el Calendario Romano General; doctora de la Iglesia desde 1970.",
+                       "en":  "Memorial of St. Teresa of Jesus on October 15 in the General Roman Calendar; Doctor of the Church since 1970.",
+                       "pt":  "Memória de santa Teresa de Jesus em 15 de outubro no Calendário Romano Geral; doutora da Igreja desde 1970."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Santa Teresa de Jesús, Libro de la Vida; Camino de perfección; Las moradas",
+                      "Calendario Romano General, 15 de octubre",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c1_sp.html",
+                      "https://www.vatican.va/archive/catechism_sp/p123a9p5_sp.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c3a2_sp.html"
+                  ]
   },
   {
     "id": "novena-a-santa-teresa-de-calcuta",
@@ -803,61 +806,66 @@
     ]
   },
   {
-    "id": "novena-a-santo-domingo",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción antigua a santo Domingo (†1221); texto de autor desconocido.",
-      "en": "Long-standing devotion to St. Dominic (d. 1221); text by an unknown author.",
-      "pt": "Devoção antiga a são Domingos (†1221); texto de autor desconhecido."
-    },
-    "history": {
-      "es": "Domingo de Guzmán nació hacia 1170 en Caleruega (Burgos). Canónigo de Osma, predicó en el sur de Francia a los albigenses con pobreza y estudio, y fundó la Orden de Predicadores, aprobada por Honorio III en 1216. Murió en Bolonia el 6 de agosto de 1221 y fue canonizado por Gregorio IX en 1234. La tradición dominica le atribuye la difusión del Rosario, aunque los historiadores no pueden documentarlo. Su memoria es el 8 de agosto. Se le invoca por la predicación y la defensa de la verdad; la novena no incluye promesas.",
-      "en": "Dominic de Guzmán was born around 1170 in Caleruega (Burgos). A canon of Osma, he preached to the Albigensians in southern France in poverty and study, and founded the Order of Preachers, approved by Honorius III in 1216. He died in Bologna on August 6, 1221, and was canonized by Gregory IX in 1234. Dominican tradition credits him with spreading the Rosary, although historians cannot document it. His memorial is August 8. He is invoked for preaching and the defense of truth; the novena contains no promises.",
-      "pt": "Domingos de Gusmão nasceu por volta de 1170 em Caleruega (Burgos). Cônego de Osma, pregou aos albigenses no sul da França com pobreza e estudo, e fundou a Ordem dos Pregadores, aprovada por Honório III em 1216. Morreu em Bolonha em 6 de agosto de 1221 e foi canonizado por Gregório IX em 1234. A tradição dominicana lhe atribui a difusão do Rosário, embora os historiadores não consigam documentá-lo. Sua memória é 8 de agosto. É invocado pela pregação e pela defesa da verdade; a novena não inclui promessas."
-    },
-    "approval": {
-      "es": "Memoria de santo Domingo de Guzmán el 8 de agosto en el Calendario Romano General.",
-      "en": "Memorial of St. Dominic on August 8 in the General Roman Calendar.",
-      "pt": "Memória de são Domingos de Gusmão em 8 de agosto no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Martirologio Romano (2004), 8 de agosto",
-      "Calendario Romano General",
-      "Orden de Predicadores (sitio oficial)"
-    ]
+      "id":  "novena-a-santo-domingo",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción antigua a santo Domingo (†1221); texto de autor desconocido.",
+                     "en":  "Long-standing devotion to St. Dominic (d. 1221); text by an unknown author.",
+                     "pt":  "Devoção antiga a são Domingos (†1221); texto de autor desconhecido."
+                 },
+      "history":  {
+                      "es":  "Domingo de Guzmán nació hacia 1170 en Caleruega (Burgos). Canónigo de Osma, predicó en el sur de Francia a los albigenses con pobreza y estudio, y fundó la Orden de Predicadores, aprobada por Honorio III en 1216. Murió en Bolonia el 6 de agosto de 1221 y fue canonizado por Gregorio IX en 1234. La tradición dominica le atribuye la difusión del Rosario, aunque los historiadores no pueden documentarlo. Su memoria es el 8 de agosto. Se le invoca por la predicación y la defensa de la verdad; la novena no incluye promesas. Revisión interna 12-XII-2026: dos correcciones gramaticales EN en los nueve días y nota previa trilingüe sobre Providencia y mal moral. La transcripción secundaria atribuida a 1913 corrobora una cláusula, no la identidad de toda la recensión.",
+                      "en":  "Dominic de Guzmán was born around 1170 in Caleruega (Burgos). A canon of Osma, he preached to the Albigensians in southern France in poverty and study, and founded the Order of Preachers, approved by Honorius III in 1216. He died in Bologna on August 6, 1221, and was canonized by Gregory IX in 1234. Dominican tradition credits him with spreading the Rosary, although historians cannot document it. His memorial is August 8. He is invoked for preaching and the defense of truth; the novena contains no promises. Internal review 12 December 2026: two grammatical corrections in all nine EN days and separate prior context on Providence and moral evil. A secondary transcription attributed to 1913 corroborates one clause, not the identity of the entire recension.",
+                      "pt":  "Domingos de Gusmão nasceu por volta de 1170 em Caleruega (Burgos). Cônego de Osma, pregou aos albigenses no sul da França com pobreza e estudo, e fundou a Ordem dos Pregadores, aprovada por Honório III em 1216. Morreu em Bolonha em 6 de agosto de 1221 e foi canonizado por Gregório IX em 1234. A tradição dominicana lhe atribui a difusão do Rosário, embora os historiadores não consigam documentá-lo. Sua memória é 8 de agosto. É invocado pela pregação e pela defesa da verdade; a novena não inclui promessas. Revisão interna 12-XII-2026: duas correções gramaticais EN nos nove dias e nota prévia trilíngue sobre Providência e mal moral. Uma transcrição secundária atribuída a 1913 corrobora uma cláusula, não a identidade de toda a recensão."
+                  },
+      "approval":  {
+                       "es":  "Memoria de santo Domingo de Guzmán el 8 de agosto en el Calendario Romano General.",
+                       "en":  "Memorial of St. Dominic on August 8 in the General Roman Calendar.",
+                       "pt":  "Memória de são Domingos de Gusmão em 8 de agosto no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Martirologio Romano (2004), 8 de agosto",
+                      "Calendario Romano General",
+                      "Orden de Predicadores (sitio oficial)",
+                      "https://www.vatican.va/archive/catechism_sp/p1s2c1p4_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_one/article_1/paragraph_4_the_creator.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p1s2c1_198-421_po.html",
+                      "https://manualistpress.com/prayers/novena-to-st-dominic-dominican-manual-1913/",
+                      "https://ascensionpress.com/pages/novena-to-st-dominic"
+                  ]
   },
   {
       "id":  "novena-a-santo-tomas-becket",

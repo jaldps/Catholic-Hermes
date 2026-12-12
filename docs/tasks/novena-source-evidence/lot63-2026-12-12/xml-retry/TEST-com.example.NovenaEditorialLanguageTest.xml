@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaEditorialLanguageTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T10:23:22.438Z" hostname="JOSE" time="0.839">
+  <properties/>
+  <testcase name="benedictPortugueseContextIsRequiredWithoutChangingOtherLanguages" classname="com.example.NovenaEditorialLanguageTest" time="0.737"/>
+  <testcase name="oldAssetsRetainLegacyBehaviorAndExplicitBlanksSuppressLinks" classname="com.example.NovenaEditorialLanguageTest" time="0.039"/>
+  <testcase name="localizedLinksMatchTheWitnessAndNeverFallBackToAnotherEdition" classname="com.example.NovenaEditorialLanguageTest" time="0.059"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
