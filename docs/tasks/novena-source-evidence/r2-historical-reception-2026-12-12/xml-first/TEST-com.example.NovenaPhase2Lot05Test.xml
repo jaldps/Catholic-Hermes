@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaPhase2Lot05Test" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T21:39:29.904Z" hostname="JOSE" time="1.029">
+  <properties/>
+  <testcase name="verifiedParallelLanguageErrataAreCorrected" classname="com.example.NovenaPhase2Lot05Test" time="0.945"/>
+  <testcase name="aquinasReadingsCreditAugustineAndIdentifyPrimaryPassagesWithoutOverclaiming" classname="com.example.NovenaPhase2Lot05Test" time="0.045"/>
+  <testcase name="johnPaulReadingsDistinguishVerifiedSourcesFromUnverifiedAttributions" classname="com.example.NovenaPhase2Lot05Test" time="0.03"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -77,14 +77,14 @@ class NovenaPhase3Lot13Test {
         }
     }
 
-    @Test fun peaceDuplicateIsNotFalselyMarkedRestored() {
+    @Test fun peaceDayFourRestoredFromHistoricalWitness() {
         val n = catalog.preload("novena-a-nuestra-senora-de-la-paz")
-        assertEquals(n.days[3].prayer, n.days[4].prayer)
+        assertNotEquals(n.days[3].prayer, n.days[4].prayer)
         for (language in AppLanguage.entries) {
-            assertEquals(8, n.days.map { it.prayer.get(language) }.distinct().size)
+            assertEquals(9, n.days.map { it.prayer.get(language) }.distinct().size)
             assertTrue(n.days[3].editorialNote.get(language).isNotBlank())
         }
-        assertTrue(n.days[3].editorialNote.es.contains("no se ha incorporado"))
-        assertTrue(n.days[3].editorialSourceUrl.orEmpty().startsWith("https://www.sing-prayer.org/"))
+        assertTrue(n.days[3].editorialNote.es.contains("1899"))
+        assertTrue(n.days[3].editorialSourceUrl.orEmpty().startsWith("https://archive.org/"))
     }
 }

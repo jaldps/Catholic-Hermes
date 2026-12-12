@@ -52,17 +52,17 @@ class NovenaR2P2ContextTest {
         assertEquals(87, checked)
     }
 
-    @Test fun frassatiKeepsDifficultReadingButDisclosesSourceLimits() {
+    @Test fun frassatiReplacementDisclosesSourceLimits() {
         val n = catalog.preload("novena-a-san-pier-giorgio-frassati")
         for (lang in AppLanguage.entries) {
             val d1 = n.days[0].editorialNote.get(lang)
             val d2 = n.days[1].editorialNote.get(lang)
             val d9 = n.days[8].editorialNote.get(lang)
-            assertTrue(d1.contains("Timothy Deeter"))
-            assertTrue(d2.contains("emergir na dor presente"))
-            assertTrue(d2.contains("imergir"))
-            assertTrue(d9.contains("2026"))
-            assertFalse(n.days[1].requiresEditorialContext(lang))
+            assertTrue(d1.contains("Deeter"))
+            assertTrue(d2.contains("1839"))
+            assertTrue(d2.contains("1897"))
+            assertTrue(d9.contains("1839"))
+            assertTrue(n.days[1].requiresEditorialContext(lang))
             println("R2_P2_CONTEXT,novena-a-san-pier-giorgio-frassati,${lang.code},3,documentary")
         }
     }

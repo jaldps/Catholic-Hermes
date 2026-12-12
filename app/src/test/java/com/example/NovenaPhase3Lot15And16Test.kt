@@ -133,17 +133,20 @@ class NovenaPhase3Lot15And16Test {
 
     @Test fun gabrielNotesAndFatimaRubricDoNotInventTheMissingModernTexts() {
         val gabriel = read("novena-a-san-gabriel-arcangel")
-        unchanged(gabriel, AppLanguage.ES, "247c78415c7d93a81b6f1aad179d0fc0c6b964d1a7ad3f003219fc2b2b47adc2")
-        unchanged(gabriel, AppLanguage.EN, "5b7546058ba133b504333d311ae3c94260a6ed2a337677313e26df3f779857e7")
-        unchanged(gabriel, AppLanguage.PT, "fe29b42ee046de272b033a71c9d736ad98969bd001281bdd72fbf9be5690da73")
-        assertTrue(gabriel.days.all { it.editorialNote.es.contains("segundo párrafo") })
-        for (day in gabriel.days) {
-            assertTrue(day.editorialNote.es.contains("no el conjunto"))
-            assertTrue(day.editorialNote.en.contains("has not been restored"))
-            assertTrue(day.editorialNote.pt.contains("não foi restituída"))
-            assertEquals("https://catholicnovenaapp.com/es/novenas/novena-a-san-gabriel-arcangel/", day.editorialSourceFor(AppLanguage.ES))
-            assertEquals("https://catholicnovenaapp.com/novenas/st-gabriel-archangel-novena/", day.editorialSourceFor(AppLanguage.EN))
-            assertEquals("https://catholicnovenaapp.com/pt/novenas/novena-a-sao-gabriel-arcanjo/", day.editorialSourceFor(AppLanguage.PT))
+        for (lang in AppLanguage.entries) {
+            assertEquals(1, gabriel.days.map { it.prayer.get(lang) }.distinct().size)
+            for (day in gabriel.days) {
+                val raw = day.prayer.get(lang)
+                val p = paragraphs(raw)
+                assertEquals(6, p.size)
+                assertTrue(p[3].contains("Gabriel"))
+                assertEquals(raw, day.meditation.get(lang))
+                assertTrue(day.editorialNote.get(lang).contains("Lasance"))
+                assertTrue(day.editorialNote.get(lang).contains("585"))
+                assertEquals("https://archive.org/download/prayerbookreligi00lasauoft/page/n596.jpg", day.editorialSourceFor(lang))
+                assertTrue(novenaCountBlocks(gabriel.id, lang, p).isEmpty())
+                assertEquals(raw, novenaNarrationText(gabriel.id, lang, raw))
+            }
         }
         val fatima = read("novena-al-inmaculado-corazon-de-maria")
         val enCycle = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)

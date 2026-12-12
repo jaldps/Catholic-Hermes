@@ -36,12 +36,12 @@ class NovenaLot48EditorialTest {
         assertTrue(note.contains(url))
     }
 
-    @Test fun frassatiAttributionRequestIsNotTreatedAsRedistributionLicense() {
+    @Test fun frassatiIndependentAdaptationDoesNotClaimModernLicense() {
         val n = catalog.preload("novena-a-san-pier-giorgio-frassati")
         val origin = n.provenance!!.origin
-        assertTrue(origin.es.contains("no explicita el alcance"))
-        assertTrue(origin.en.contains("does not specify the scope"))
-        assertTrue(origin.pt.contains("não explicita o alcance"))
+        assertTrue(origin.es.contains("1839"))
+        assertTrue(origin.en.contains("does not reproduce the modern text"))
+        assertTrue(origin.pt.contains("Não é uma novena histórica"))
         assertEquals(9, n.days.size)
     }
 }

@@ -69,12 +69,12 @@ class NovenaPhase3Lot27Test {
         }
     }
 
-    @Test fun frassatiEditorialNotesDescribeBibleTranslationAndErrata() {
+    @Test fun frassatiEditorialNotesIdentifyIndependentSource() {
         val n = catalog.preload("novena-a-san-pier-giorgio-frassati")
-        assertTrue(n.days[0].editorialNote.en.contains("not quoted from an identified Bible edition"))
-        assertTrue(n.days[0].editorialNote.es.contains("indicaciones editoriales"))
-        assertTrue(n.days[0].editorialNote.pt.contains("alternância de tratamento"))
-        assertTrue(n.days[1].editorialNote.pt.contains("cumulada"))
+        assertTrue(n.days[0].editorialNote.en.contains("original reflections on the Beatitudes"))
+        assertTrue(n.days[0].editorialNote.es.contains("reflexiones originales"))
+        assertTrue(n.days[0].editorialNote.pt.contains("reflexões originais"))
+        assertTrue(n.days[1].editorialNote.pt.contains("1839"))
         assertTrue(n.days.all { it.prayer == it.meditation })
         assertEquals("Santo padroeiro dos estudantes, dos jovens católicos, dos montanhistas, dos grupos de jovens, da Ação Católica, dos terceiros dominicanos e da Jornada Mundial da Juventude", n.patron.pt)
         for (lang in AppLanguage.entries) {

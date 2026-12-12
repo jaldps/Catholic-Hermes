@@ -55,7 +55,7 @@ class NovenaPhase2Lot05Test {
         assertTrue(martin.days[7].prayer.en.contains("may be exalted unto everlasting life"))
         assertEquals(martin.days[7].prayer, martin.days[7].meditation)
         val frassati = catalog.preload("novena-a-san-pier-giorgio-frassati")
-        assertTrue(frassati.days[1].prayer.pt.contains("é necessária uma contínua renúncia"))
+        assertTrue(frassati.days[1].editorialNote.pt.contains("reflexões originais"))
         assertEquals(frassati.days[1].prayer, frassati.days[1].meditation)
     }
 }

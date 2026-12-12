@@ -60,7 +60,6 @@ class NovenaLot68Test {
         data class Case(val file:String,val id:String,val langs:List<AppLanguage>,val anchors:Map<Int,List<String>>)
         val all = AppLanguage.entries
         val cases = listOf(
-            Case("077.json","novena-a-san-gabriel-arcangel",listOf(AppLanguage.ES),mapOf(47 to listOf("V."),48 to listOf("R."),52 to listOf("V."),53 to listOf("R."))),
             Case("121.json","novena-a-san-patricio",all,mapOf(7 to listOf("V.","R."))),
             Case("148.json","novena-a-santa-clara-de-asis",listOf(AppLanguage.PT),mapOf(6 to listOf("V."),7 to listOf("R."))),
             Case("185.json","novena-a-santa-maria-magdalena",all,mapOf(24 to listOf("V."),25 to listOf("R."))),
@@ -96,8 +95,8 @@ class NovenaLot68Test {
                 println("LOT68_READING,"+c.file+","+c.id+","+lang.code+",9,literal_roles")
             }
         }
-        assertEquals(99,days)
-        assertEquals(162,paragraphs)
+        assertEquals(90,days)
+        assertEquals(126,paragraphs)
         val prose="A V. within prose; R. is also inline."
         assertEquals(prose,withLiteralResponseSigla(prose,style).text)
         assertTrue(withLiteralResponseSigla(prose,style).spanStyles.isEmpty())

@@ -1970,66 +1970,67 @@
     ]
   },
   {
-    "id": "novena-a-nuestra-senora-de-la-paz",
-    "status": "modern",
-    "origin": {
-      "es": "Texto devocional moderno de autor desconocido; título tradicional recogido en las Letanías Lauretanas desde 1917.",
-      "en": "Modern devotional text, author unknown; traditional title in the Litany of Loreto since 1917.",
-      "pt": "Texto devocional moderno de autor desconhecido; título tradicional nas Ladainhas Lauretanas desde 1917."
-    },
-    "history": {
-      "es": "«Reina de la Paz» es un título tradicional de María. Benedicto XV lo añadió a las Letanías Lauretanas en 1917, durante la Primera Guerra Mundial, pidiendo a la Virgen la paz. Nuestra Señora de la Paz es patrona de El Salvador, y es también advocación de la Congregación de los Sagrados Corazones de Jesús y de María (Padres de Picpus), presentes en Hawái. La paz verdadera es don de Cristo (Jn 14,27), y se construye con justicia y reconciliación. La novena pide la paz en el corazón, en la familia y en el mundo.",
-      "en": "“Queen of Peace” is a traditional title of Mary. Benedict XV added it to the Litany of Loreto in 1917, during the First World War, asking the Virgin for peace. Our Lady of Peace is patroness of El Salvador and is also an advocation of the Congregation of the Sacred Hearts of Jesus and Mary (Picpus Fathers), present in Hawaii. True peace is a gift of Christ (John 14:27) and is built with justice and reconciliation. The novena asks for peace in the heart, in the family and in the world.",
-      "pt": "«Rainha da Paz» é um título tradicional de Maria. Bento XV o acrescentou às Ladainhas Lauretanas em 1917, durante a Primeira Guerra Mundial, pedindo à Virgem a paz. Nossa Senhora da Paz é padroeira de El Salvador e é também advocação da Congregação dos Sagrados Corações de Jesus e Maria (Padres de Picpus), presentes no Havaí. A verdadeira paz é dom de Cristo (Jo 14,27) e se constrói com justiça e reconciliação. A novena pede a paz no coração, na família e no mundo."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Benedicto XV: invocación «Regina pacis» (1917)",
-      "Congregación de los Sagrados Corazones (Picpus)",
-      "CEC 2302–2317",
-      "https://www.sing-prayer.org/devotions-for-the-sacred-heart-of-jesus/prayers-and-devotions-in-honor-of-the-sacred-heart-of-jesus-and-the-immaculate-heart-of-mary-fr-francis-larkin",
-      "https://thecatholiccrusade.com/novena-to-mary-queen-of-peace/",
-      "https://preces-latinae.org/thesaurus/BVM/AveAugustissima.html",
-      "https://www.vatican.va/content/benedict-xv/it/letters/1917/documents/hf_ben-xv_let_19170505_regina-pacis.html",
-      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_sp.html"
-    ]
+      "id":  "novena-a-nuestra-senora-de-la-paz",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Texto devocional moderno de autor desconocido; título tradicional recogido en las Letanías Lauretanas desde 1917.",
+                     "en":  "Modern devotional text, author unknown; traditional title in the Litany of Loreto since 1917.",
+                     "pt":  "Texto devocional moderno de autor desconhecido; título tradicional nas Ladainhas Lauretanas desde 1917."
+                 },
+      "history":  {
+                      "es":  "«Reina de la Paz» es un título tradicional de María. Benedicto XV lo añadió a las Letanías Lauretanas en 1917, durante la Primera Guerra Mundial, pidiendo a la Virgen la paz. Nuestra Señora de la Paz es patrona de El Salvador, y es también advocación de la Congregación de los Sagrados Corazones de Jesús y de María (Padres de Picpus), presentes en Hawái. La paz verdadera es don de Cristo (Jn 14,27), y se construye con justicia y reconciliación. La novena pide la paz en el corazón, en la familia y en el mundo.",
+                      "en":  "“Queen of Peace” is a traditional title of Mary. Benedict XV added it to the Litany of Loreto in 1917, during the First World War, asking the Virgin for peace. Our Lady of Peace is patroness of El Salvador and is also an advocation of the Congregation of the Sacred Hearts of Jesus and Mary (Picpus Fathers), present in Hawaii. True peace is a gift of Christ (John 14:27) and is built with justice and reconciliation. The novena asks for peace in the heart, in the family and in the world.",
+                      "pt":  "«Rainha da Paz» é um título tradicional de Maria. Bento XV o acrescentou às Ladainhas Lauretanas em 1917, durante a Primeira Guerra Mundial, pedindo à Virgem a paz. Nossa Senhora da Paz é padroeira de El Salvador e é também advocação da Congregação dos Sagrados Corações de Jesus e Maria (Padres de Picpus), presentes no Havaí. A verdadeira paz é dom de Cristo (Jo 14,27) e se constrói com justiça e reconciliação. A novena pede a paz no coração, na família e no mundo."
+                  },
+      "approval":  {
+                       "es":  "",
+                       "en":  "",
+                       "pt":  ""
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Benedicto XV: invocación «Regina pacis» (1917)",
+                      "Congregación de los Sagrados Corazones (Picpus)",
+                      "CEC 2302–2317",
+                      "https://www.sing-prayer.org/devotions-for-the-sacred-heart-of-jesus/prayers-and-devotions-in-honor-of-the-sacred-heart-of-jesus-and-the-immaculate-heart-of-mary-fr-francis-larkin",
+                      "https://thecatholiccrusade.com/novena-to-mary-queen-of-peace/",
+                      "https://preces-latinae.org/thesaurus/BVM/AveAugustissima.html",
+                      "https://www.vatican.va/content/benedict-xv/it/letters/1917/documents/hf_ben-xv_let_19170505_regina-pacis.html",
+                      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_sp.html",
+                      "https://archive.org/download/missae-propriae-insignis-ecclesiae-claro/Marie_et_l_enfant_de_Marie_ou_nouveau_ma.pdf"
+                  ]
   },
   {
       "id":  "novena-a-nuestra-senora-de-la-salette",

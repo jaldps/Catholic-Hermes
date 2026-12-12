@@ -17,32 +17,29 @@ import org.junit.Test
 class NovenaR2AlternativeTest {
     private val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
 
-    @Test fun frassatiBrazilianEditionRetainsNineParticularsAndSaintInvocations() {
+    @Test fun frassatiHistoricalAdaptationHasNineParticularsAndNineWrittenPrayers() {
         val n = catalog.preload("novena-a-san-pier-giorgio-frassati")
         assertEquals((1..9).toList(), n.days.map { it.dayNumber })
-        assertEquals(9, n.days.map { it.prayer.es }.distinct().size)
-        assertEquals(9, n.days.map { it.prayer.en }.distinct().size)
-        assertEquals(9, n.days.map { it.prayer.pt }.distinct().size)
-        val titles = listOf("San Pier Giorgio", "Saint Pier Giorgio", "São Pier Giorgio")
-        val sections = listOf(listOf("Jesús dijo", "Pier Giorgio responde", "Oremos:"), listOf("Jesus said", "Pier Giorgio replies", "Let us pray:"), listOf("Jesus disse", "Pier Giorgio responde", "Oremos:"))
-        n.days.forEach { d ->
-            assertEquals(d.prayer, d.meditation)
-            val texts = listOf(d.prayer.es, d.prayer.en, d.prayer.pt)
-            texts.indices.forEach { i ->
-                val p = texts[i]
-                assertEquals(2, Regex(titles[i]).findAll(p).count())
-                assertFalse(Regex("(?:Beato|Bienaventurado|Blessed|Bem-aventurado) Pier Giorgio").containsMatchIn(p))
-                val headings = if (d.dayNumber == 9)
-                    sections[i].take(2) + listOf("Oración:", "Prayer:", "Oração:")[i]
-                else sections[i]
-                val positions = headings.map { p.indexOf(it) }
-                assertTrue(positions.all { it >= 0 } && positions.zipWithNext().all { it.first < it.second })
-                assertFalse(p.contains("https://"))
+        for (lang in AppLanguage.entries) {
+            assertEquals(9, n.days.map { it.prayer.get(lang) }.distinct().size)
+            for (d in n.days) {
+                val raw = d.prayer.get(lang)
+                val p = paragraphs(raw)
+                assertEquals(13, p.size)
+                assertEquals(raw, d.meditation.get(lang))
+                assertEquals(List(3) { CommonPrayer.entries.map { commonPrayerText(it, lang) } }.flatten(), p.subList(2, 11))
+                val block = novenaCountBlocks(n.id, lang, p).single()
+                assertEquals(9, block.steps.size)
+                assertEquals((2..10).toList(), block.writtenParagraphs)
+                assertEquals(raw, novenaNarrationText(n.id, lang, raw))
+                val changed = p.toMutableList().apply { set(0, p[0] + "?") }
+                assertTrue(novenaCountBlocks(n.id, lang, changed).isEmpty())
+                assertEquals(changed.joinToString("\n\n"), novenaNarrationText(n.id, lang, changed.joinToString("\n\n")))
+                assertTrue(d.editorialNote.get(lang).contains("1839"))
+                assertTrue(d.requiresEditorialContext(lang))
+                assertEquals("https://archive.org/details/TheFamilyPrayerBookContaining", d.editorialSourceFor(lang))
             }
         }
-        assertTrue(n.days.first().editorialNote.pt.contains("Novena ao Beato Pier Giorgio Frassati"))
-        assertTrue(n.days.first().editorialNote.en.contains("7 September 2025"))
-        assertEquals("https://www.piergiorgio.com.br/?p=167", n.days.first().editorialSourceUrl)
     }
 
     private fun paragraphs(raw: String) = raw.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
