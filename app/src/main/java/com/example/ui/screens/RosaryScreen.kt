@@ -2367,7 +2367,9 @@ private fun OptionsSheet(
     ) {
         if (landscape) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                RosarySheetColumn(Modifier.weight(1f)) { settings(); voices() }
+                // Keep the three recitation modes visible when the short landscape sheet opens.
+                // The remaining settings stay reachable in the same scrollable column.
+                RosarySheetColumn(Modifier.weight(1f)) { voices(); settings() }
                 RosarySheetColumn(Modifier.weight(1f)) { parts() }
             }
         } else {

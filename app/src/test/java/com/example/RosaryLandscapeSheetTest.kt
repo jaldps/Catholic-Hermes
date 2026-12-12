@@ -5,6 +5,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import com.example.data.audio.LiturgicalTtsManager
@@ -46,8 +47,20 @@ class RosaryLandscapeSheetTest {
         val rows = compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton)).fetchSemanticsNodes()
         assertEquals(3, rows.size)
         rows.forEach { assertTrue(it.size.height / compose.density.density >= 44f) }
+        repeat(3) { i ->
+            compose.onAllNodes(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.RadioButton))[i]
+                .assertIsDisplayed().assertHasClickAction()
+        }
         compose.onNodeWithText("Respuesta").performClick()
         compose.runOnIdle { assertEquals(RecitationVoiceMode.FEMALE, voice!!.voiceMode.value) }
+        compose.onNodeWithTag("rosary_large_bead_feedback").performScrollTo().assertIsDisplayed()
+        val instructions = compose.onNodeWithTag("prayer_instructions_toggle").performScrollTo().assertIsDisplayed()
+        val before = instructions.fetchSemanticsNode().config[SemanticsProperties.ToggleableState]
+        instructions.performTouchInput { click() }
+        instructions.assert(SemanticsMatcher.expectValue(SemanticsProperties.ToggleableState,
+            if (before == ToggleableState.On) ToggleableState.Off else ToggleableState.On))
+        compose.onNodeWithTag("rosary_reading_settings").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("other_chaplets_segment").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("sheet_close").performClick()
         compose.onNodeWithTag("rosary_options_sheet").assertDoesNotExist()
         compose.onNodeWithTag("next_bead_button").assertIsDisplayed()
