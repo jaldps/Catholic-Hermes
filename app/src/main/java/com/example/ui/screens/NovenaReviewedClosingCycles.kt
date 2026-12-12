@@ -185,7 +185,7 @@ private val reviewedClosingCycles = mapOf(
 )
 
 internal fun hasReviewedClosingCycle(id: String, language: AppLanguage): Boolean =
-    reviewedCycle(id, language) != null
+    reviewedCycle(id, language) != null || hasReviewedVariantCycle(id, language)
 
 private fun reviewedCycle(id: String, language: AppLanguage): ReviewedClosingCycle? {
     val key = "$id|${language.code}"
@@ -193,7 +193,7 @@ private fun reviewedCycle(id: String, language: AppLanguage): ReviewedClosingCyc
 }
 
 internal fun reviewedClosingCycleStart(id: String, language: AppLanguage, paragraphs: List<String>): Int? {
-    val rule = reviewedCycle(id, language) ?: return null
+    val rule = reviewedCycle(id, language) ?: return reviewedVariantCycleStart(id, language, paragraphs)
     return validatedClosingCycleStart(rule, language, paragraphs)
 }
 
@@ -203,10 +203,15 @@ internal fun validatedClosingCycleStart(rule: ReviewedClosingCycle, language: Ap
         AppLanguage.EN -> listOf("Our Father", "Hail Mary", "Glory Be")
         AppLanguage.PT -> listOf("Pai-Nosso.", "Ave-Maria.", "Glória ao Pai.")
     }
-    if (paragraphs.drop(rule.start).take(3) != labels ||
-        labels.any { label -> paragraphs.count { it == label } != 1 }) return null
-    val sha = MessageDigest.getInstance("SHA-256")
+    if (!hasExactUniqueCycleLabels(rule.start, labels, paragraphs)) return null
+    return rule.start.takeIf { reviewedBodyFingerprint(paragraphs) == rule.bodySha256 }
+}
+
+internal fun hasExactUniqueCycleLabels(start: Int, labels: List<String>, paragraphs: List<String>): Boolean =
+    paragraphs.drop(start).take(3) == labels &&
+        labels.all { label -> paragraphs.count { it == label } == 1 }
+
+internal fun reviewedBodyFingerprint(paragraphs: List<String>): String =
+    MessageDigest.getInstance("SHA-256")
         .digest(paragraphs.joinToString("\n\n").toByteArray(Charsets.UTF_8))
         .joinToString("") { "%02x".format(it.toInt() and 255) }
-    return rule.start.takeIf { sha == rule.bodySha256 }
-}

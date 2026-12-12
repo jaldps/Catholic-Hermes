@@ -15,7 +15,17 @@ import org.junit.Test
 class NovenaReviewedClosingCyclesTest {
     private val catalog = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
     private fun paragraphs(text: String) = text.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
-    private fun labels(lang: AppLanguage) = when (lang) {
+    private fun labels(id: String, lang: AppLanguage) = when ("$id|${lang.code}") {
+        "novena-a-san-isidro-labrador|es" -> listOf("Padre Nuestro", "Dios te salve, María", "Gloria al Padre")
+        "novena-a-san-luis-rey-de-francia|es" -> listOf("Padre nuestro.", "Ave María.", "Gloria al Padre.")
+        "novena-a-san-joaquin-y-santa-ana|en", "novena-a-san-pedro-y-san-pablo|en",
+        "novena-de-los-santos-reyes-magos|en" -> listOf("Our Father", "Hail Mary", "Glory be")
+        "novena-a-santa-ana|en" -> listOf("Our Father", "Hail Mary", "Glory be to the Father")
+        "novena-a-santa-ana|pt", "novena-a-santa-lucia|pt" -> listOf("Pai-Nosso", "Ave-Maria", "Glória ao Pai")
+        else -> standardLabels(lang)
+    }
+
+    private fun standardLabels(lang: AppLanguage) = when (lang) {
         AppLanguage.ES -> listOf("Padre nuestro.", "Dios te salve, María.", "Gloria al Padre.")
         AppLanguage.EN -> listOf("Our Father", "Hail Mary", "Glory Be")
         AppLanguage.PT -> listOf("Pai-Nosso.", "Ave-Maria.", "Glória ao Pai.")
@@ -43,7 +53,7 @@ class NovenaReviewedClosingCyclesTest {
                     continue
                 }
                 pairs++
-                val names = labels(lang)
+                val names = labels(n.id, lang)
                 val formulas = listOf(CommonPrayer.OUR_FATHER, CommonPrayer.HAIL_MARY, CommonPrayer.GLORY_BE)
                     .map { commonPrayerText(it, lang) }
                 for (d in n.days) {
@@ -87,10 +97,10 @@ class NovenaReviewedClosingCyclesTest {
                 }
             }
         }
-        assertEquals(96, ids)
-        assertEquals(277, pairs)
-        assertEquals(2493, days)
-        assertEquals(11, excludedLanguages)
+        assertEquals(97, ids)
+        assertEquals(285, pairs)
+        assertEquals(2565, days)
+        assertEquals(6, excludedLanguages)
     }
 
     @Test fun attributionAndOptionalContextsRemainUnexpanded() {
