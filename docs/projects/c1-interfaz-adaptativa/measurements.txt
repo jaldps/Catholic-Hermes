@@ -1,0 +1,11 @@
+inicio [{'visible': 571, 'full': 571}, {'visible': 338, 'full': 340}]
+inicio compacto {'visible': 287, 'full': 292}
+novena [{'visible': 401, 'full': 403}, {'visible': 268, 'full': 268}]
+novena compacto {'visible': 247, 'full': 286}
+novena texto de lectura 130% a 320/800 [{'visible': 401, 'full': 735}, {'visible': 247, 'full': 421}]
+rosario [{'visible': 299, 'full': 299}, {'visible': 213, 'full': 213}]
+rosario compacto {'visible': 196, 'full': 196}
+rosario texto de lectura 130% a 320/800 [{'visible': 375, 'full': 522}, {'visible': 206, 'full': 291}]
+coronilla [{'visible': 174, 'full': 174}, {'visible': 142, 'full': 142}]
+coronilla compacto {'visible': 127, 'full': 127}
+coronilla texto de lectura 130% a 320/800 [{'visible': 289, 'full': 289}, {'visible': 171, 'full': 171}]
