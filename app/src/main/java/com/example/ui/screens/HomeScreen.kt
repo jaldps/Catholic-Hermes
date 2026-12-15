@@ -133,7 +133,7 @@ private val SectionLead = 22.dp
 /** Gap between sibling cards in one cluster. */
 private val ClusterGap = 12.dp
 /** Each item carries its own gutter, so two columns would sit 2 gutters apart; pull them to ~16 dp. */
-private val HomeColumnOverlap = (-8).dp
+private val HomeColumnOverlap = (-16).dp
 
 /**
  * The app's front door (Hoy): a misted sacred-art hero with the date and
@@ -395,6 +395,25 @@ fun HomeScreen(
             Column(Modifier.testTag("home_today_observances"),
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 observances.forEach { notice ->
+                    if (homeLandscape) {
+                        // Landscape phone: one-line title and note, so the first screen of the column keeps its first step in view.
+                        AppGlassSurface(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = gutter),
+                            onClick = when (notice.destination) {
+                                "BIBLE" -> onNavigateToMissal
+                                "REMINDERS" -> onOpenReminders
+                                else -> null
+                            },
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
+                        ) {
+                            Column {
+                                Text(notice.title, style = styles.headline, color = palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                listOfNotNull(notice.occasion, notice.guidance).joinToString(" · ").takeIf { it.isNotBlank() }?.let {
+                                    Text(it, style = styles.footnote, color = palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                            }
+                        }
+                    } else
                     com.example.ui.design.AppBanner(
                         title = notice.title,
                         body = listOfNotNull(notice.occasion, notice.guidance).joinToString("\n").ifBlank { null },
@@ -433,11 +452,11 @@ fun HomeScreen(
     }
     val homeInv: LazyListScope.() -> Unit = {
         if (!journey.completed) item(key = "today_invitation") {
-            AppCard(Modifier.padding(horizontal = gutter).testTag("today_next_action")) {
-                Text(strings("Comienza aquí", "Start here", "Comece aqui"), style = styles.title2, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
-                Spacer(Modifier.height(6.dp))
-                Text(strings("${journey.minutes} min · Un paso sencillo, a tu ritmo", "${journey.minutes} min · One simple step, at your pace", "${journey.minutes} min · Um passo simples, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
-                Spacer(Modifier.height(16.dp))
+            val invBody: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
+                Text(strings("Comienza aquí", "Start here", "Comece aqui"), style = if (homeLandscape) styles.headline else styles.title2, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
+                Spacer(Modifier.height(if (homeLandscape) 4.dp else 6.dp))
+                Text(strings("${journey.minutes} min · Un paso sencillo, a tu ritmo", "${journey.minutes} min · One simple step, at your pace", "${journey.minutes} min · Um passo simples, no seu ritmo"), style = if (homeLandscape) styles.footnote else styles.callout, color = palette.textSecondary, maxLines = if (homeLandscape) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis)
+                Spacer(Modifier.height(if (homeLandscape) 10.dp else 16.dp))
                 AppPrimaryCapsule(strings("Dar un primer paso", "Take a first step", "Dar um primeiro passo"), onClick = onOpenBeginner, tag = "today_begin")
                 if (!welcomed) {
                     Spacer(Modifier.height(8.dp))
@@ -447,6 +466,9 @@ fun HomeScreen(
                     }
                 }
             }
+            if (homeLandscape) AppGlassSurface(Modifier.fillMaxWidth().padding(horizontal = gutter).testTag("today_next_action"),
+                contentPadding = PaddingValues(16.dp)) { Column { invBody() } }
+            else AppCard(Modifier.padding(horizontal = gutter).testTag("today_next_action")) { invBody() }
             Spacer(Modifier.height(ClusterGap))
         }
     }
@@ -456,6 +478,25 @@ fun HomeScreen(
             AppSectionHeader(title = strings("Hoy en la Iglesia", "Today in the Church", "Hoje na Igreja"), modifier = Modifier.testTag("home_church_today_heading"))
             if (!homeLandscape) { SeasonCard()
             Spacer(Modifier.height(8.dp)) }
+            if (homeLandscape) {
+                // Landscape phone: the Gospel's real first line under its reference; Parroquias has its own card below.
+                val gospelLine = remember(dailyReading, currentLanguage) {
+                    firstLineOf(cleanScripture(dailyReading.gospelText.get(currentLanguage), currentLanguage)).takeIf { it.isNotBlank() }
+                }
+                AppGlassSurface(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = gutter).testTag("daily_mass_card"),
+                    onClick = onNavigateToMissal,
+                    contentPadding = PaddingValues(16.dp)
+                ) {
+                    Column {
+                        CardHeader(strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"), gospelRef)
+                        if (gospelLine != null) {
+                            Spacer(Modifier.height(6.dp))
+                            Text(gospelLine, style = styles.reading, color = palette.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        }
+                    }
+                }
+            } else
             AppListGroup(Modifier.testTag("daily_mass_card")) {
                 AppListRow(
                     title = strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"),
@@ -489,7 +530,7 @@ fun HomeScreen(
             }
         }
     }
-    val homeMore: LazyListScope.() -> Unit = {
+    val homeVerse: LazyListScope.() -> Unit = {
         // Verse of the day: a quiet pull quote in the reader face.
         item {
             val verseText = remember(verseOfTheDay, currentLanguage) {
@@ -548,6 +589,8 @@ fun HomeScreen(
             }
         }
 
+    }
+    val homeSaint: LazyListScope.() -> Unit = {
         // Saint of the day.
         item {
             val rawSaintName = saintOfTheDay.name.get(currentLanguage).trim()
@@ -642,6 +685,8 @@ fun HomeScreen(
             }
         }
 
+    }
+    val homeQuestion: LazyListScope.() -> Unit = {
         // Question of the day.
         if (dailyQuestion != null && dailyAnswerFirstLine != null) item {
             Spacer(Modifier.height(SectionLead))
@@ -681,6 +726,21 @@ fun HomeScreen(
         }
 
     }
+    val homeMore: LazyListScope.() -> Unit = { homeVerse(); homeSaint(); homeQuestion() }
+    val homeParish: LazyListScope.() -> Unit = {
+        // Landscape phone only: Parroquias as its own card, after «Mis prácticas».
+        item(key = "home_parishes_card") {
+            AppListGroup {
+                AppListRow(
+                    title = strings("Parroquias cerca de ti", "Parishes near you", "Paróquias perto de você"),
+                    leadingIcon = AppIcons.pair(AppIconSlot.PARISH).first,
+                    onClick = onNavigateToChurches,
+                    modifier = Modifier.testTag("home_nearby_parishes")
+                )
+            }
+            Spacer(Modifier.height(ClusterGap))
+        }
+    }
     val homeSeason: LazyListScope.() -> Unit = {
         item(key = "home_season_line") { SeasonCard(); Spacer(Modifier.height(ClusterGap)) }
     }
@@ -692,11 +752,11 @@ fun HomeScreen(
         ) {
             LazyColumn(state = listState, modifier = Modifier.weight(0.46f).fillMaxHeight().testTag("home_column_start"),
                 contentPadding = PaddingValues(bottom = 24.dp)) {
-                homeHero(); homeObs(); homeInv(); homeSeason(); homePm(); homeFy()
+                homeHero(); homeObs(); homeInv(); homeSeason(); homePm(); homeFy(); homeVerse()
             }
             LazyColumn(modifier = Modifier.weight(0.54f).fillMaxHeight().testTag("home_column_end"),
                 contentPadding = PaddingValues(top = 24.dp, bottom = 24.dp)) {
-                homeChurch(); if (dao != null) homePrac(); homeMore()
+                homeChurch(); homeSaint(); if (dao != null) homePrac(); homeParish(); homeQuestion()
             }
         }
     } else

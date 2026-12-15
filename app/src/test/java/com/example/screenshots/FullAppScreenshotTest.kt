@@ -215,6 +215,13 @@ class FullAppScreenshotTest {
                 reminders.setEnabled("night_prayer", true)
             }
         }
+        // Optional: open the Rosary at a given step (env SHOTS_ROSARY_STEP=10 or -Dshots.rosaryStep; 10 is the first decade's announcement).
+        (System.getProperty("shots.rosaryStep") ?: System.getenv("SHOTS_ROSARY_STEP"))?.toIntOrNull()?.let { rosaryStep ->
+            com.example.ui.screens.RosarySessionStore.save(context, com.example.ui.screens.RosarySession(
+                mysterySelection = com.example.ui.screens.MysterySelection.Picked(com.example.data.models.RosaryMysteryType.JOYFUL),
+                rosaryStep = rosaryStep, instructionsOn = true
+            ), com.example.data.models.RosaryMysteryType.JOYFUL)
+        }
         val prefs = UserPreferences(
             language = language,
             designLanguage = identity.id,

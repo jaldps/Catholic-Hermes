@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.systemGestures
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -422,7 +423,7 @@ private fun ourFatherName(lang: AppLanguage) = lang.pick("Padre Nuestro", "Our F
 private fun hailMaryName(lang: AppLanguage) = lang.pick("Ave María", "Hail Mary", "Ave-Maria")
 private fun gloryBeName(lang: AppLanguage) = lang.pick("Gloria", "Glory Be", "Glória ao Pai")
 
-private fun openingTitle(lang: AppLanguage) = lang.pick("Inicio", "Opening", "Início")
+private fun openingTitle(lang: AppLanguage) = lang.pick("Comienzo", "Opening", "Abertura")
 private fun closingTitle(lang: AppLanguage) = lang.pick("Conclusión", "Closing", "Conclusão")
 private fun decadeTitle(lang: AppLanguage, n: Int) = lang.pick("Década $n", "Decade $n", "Dezena $n")
 
@@ -1265,6 +1266,8 @@ fun RosaryScreen(
     var prayerStartPx by remember { mutableStateOf(0) }
     var previousContent by remember { mutableStateOf<String?>(null) }
     val landscape = appWindowClass() == AppWindowClass.LandscapePhone
+    // Catholic1 landscape phone (Propuesta B): a 40 dp vertical bead strip beside the prayer card; the horizontal reel is not drawn.
+    val c1l = landscape && design.isCatholic1
     val compactBarPx = with(LocalDensity.current) { (statusBarHeight() + 52.dp + 8.dp).roundToPx() }
     LaunchedEffect(prayerKey) {
         if (index == 0 || landscape || previousContent != devotionKey) {
@@ -1316,7 +1319,7 @@ fun RosaryScreen(
                 ArtThumb(artPath, Modifier.fillMaxSize()
                     .then(if (labelInDecade) Modifier.testTag("mystery_hero_photo") else Modifier),
                     topPortrait = true)
-                if (onDetails != null) Box(Modifier.align(Alignment.BottomEnd).padding(4.dp)
+                if (onDetails != null && !c1l) Box(Modifier.align(Alignment.BottomEnd).padding(4.dp)
                     .size(20.dp).background(p.canvasTop, CircleShape), contentAlignment = Alignment.Center) {
                     Icon(Icons.Rounded.ChevronRight, null, tint = p.textPrimary, modifier = Modifier.size(14.dp))
                 }
@@ -1324,7 +1327,7 @@ fun RosaryScreen(
         }
     }
     val reelAndCount: @Composable () -> Unit = {
-        if (guide.beads.isNotEmpty()) BeadReel(
+        if (guide.beads.isNotEmpty() && !c1l) BeadReel(
             beads = guide.beads.map { it.kind }, activeBead = step.bead,
             onSelectBead = { bead ->
                 val target = guide.stepForBead(bead, index)
@@ -1343,7 +1346,7 @@ fun RosaryScreen(
             }
         )
         Row(
-            Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
+            Modifier.fillMaxWidth().padding(horizontal = if (c1l) 0.dp else design.spacing.gutter)
                 .heightIn(min = 24.dp).testTag("page_dots").semantics {
                     progressBarRangeInfo = ProgressBarRangeInfo((index + 1).toFloat(), 1f..guide.steps.size.toFloat())
                 },
@@ -1364,7 +1367,8 @@ fun RosaryScreen(
                 onPrevious = { go(index - 1) }, onNext = { go(index + 1) },
                 onRestart = { restart() },
                 onAudio = { view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP); toggleNarration() },
-                onOptions = { sheet = RosarySheet.OPTIONS }
+                onOptions = { sheet = RosarySheet.OPTIONS },
+                nextHeight = if (c1l) 56.dp else 48.dp
             )
         }
     }
@@ -1388,11 +1392,47 @@ fun RosaryScreen(
     ) {
         Column(Modifier.fillMaxSize()) {
             if (landscape) {
-                Box(Modifier.weight(1f).fillMaxWidth()) {
-                    LandscapeRosaryPrayer(step, prayerKey, lang, count, currentlySpeaking,
-                        { dispatch(RosaryEvent.SkipOptional) }, contentScroll, readingAnchor, instructionsOn,
-                        artPath = artPath,
-                        footer = if (showsMercyPromise) ({ MercyHourPromise(lang, Modifier.padding(top = 24.dp, end = 12.dp)) }) else null)
+                Row(Modifier.weight(1f).fillMaxWidth()) {
+                    Box(Modifier.weight(1f).fillMaxHeight()) {
+                        LandscapeRosaryPrayer(step, prayerKey, lang, count, currentlySpeaking,
+                            { dispatch(RosaryEvent.SkipOptional) }, contentScroll, readingAnchor, instructionsOn,
+                            artPath = artPath,
+                            footer = if (showsMercyPromise) ({ MercyHourPromise(lang, Modifier.padding(top = 24.dp, end = 12.dp)) }) else null)
+                    }
+                    if (c1l && guide.beads.isNotEmpty()) {
+                        // The current decade's beads, top to bottom (opening and closing: their own beads).
+                        val stripBeads = remember(guide, step.section) {
+                            guide.steps.filter { it.section == step.section }.map { it.bead }.distinct().sorted()
+                        }
+                        val at = stripBeads.indexOf(step.bead).coerceAtLeast(0)
+                        Box(Modifier.width(40.dp).fillMaxHeight()
+                            .padding(top = appSafeInsets().top + 4.dp, bottom = 16.dp, end = 8.dp)) {
+                            BeadReel(
+                                beads = stripBeads.map { guide.beads[it].kind }, activeBead = at,
+                                onSelectBead = { local ->
+                                    val bead = stripBeads[local]
+                                    val target = guide.stepForBead(bead, index)
+                                    if (target != null) go(target)
+                                    else if (bead == step.bead) playBeadFeedback(guide.beads[bead].kind == BeadKind.LARGE)
+                                },
+                                subStepCount = stepsOnBead.size, subStepIndex = stepsOnBead.indexOf(index).coerceAtLeast(0),
+                                style = BeadStyle(stripBeads.map { beadStyle.color(it) },
+                                    stripBeads.indices.filter { stripBeads[it] in beadStyle.dimmed }.toSet()),
+                                orientation = androidx.compose.foundation.gestures.Orientation.Vertical,
+                                flat = true, gestureHaptics = false,
+                                modifier = Modifier.testTag(spec.reelTag).semantics {
+                                    contentDescription = lang.pick("Cuentas de esta década", "This decade's beads", "Contas desta dezena") +
+                                        ": " + lang.pick("cuenta ${at + 1} de ${stripBeads.size}", "bead ${at + 1} of ${stripBeads.size}", "conta ${at + 1} de ${stripBeads.size}") +
+                                        listOfNotNull(where, step.name, count).joinToString(", ", prefix = ", ")
+                                    stateDescription = stepText
+                                    customActions = listOf(
+                                        CustomAccessibilityAction(previousLabel) { if (index > 0) { go(index - 1); true } else false },
+                                        CustomAccessibilityAction(nextLabel) { if (index < guide.steps.lastIndex) { go(index + 1); true } else false }
+                                    )
+                                }
+                            )
+                        }
+                    }
                 }
             } else {
                 Box(Modifier.weight(1f).fillMaxWidth().testTag("prayer_reading_viewport")
@@ -1623,12 +1663,12 @@ private fun LandscapeRosaryContext(
                 }
                 if (mysterySet != null && onPickMysteries != null) {
                     LandscapePrayerPill(mysterySet, "rosary_mystery_picker", onPickMysteries,
-                        modifier = Modifier.padding(horizontal = 12.dp).semantics {
+                        modifier = Modifier.semantics {
                             contentDescription = lang.pick("Cambiar misterios", "Change mysteries", "Mudar mistérios") + " · " + mysterySet
                         })
                 }
                 reelAndCount()
-                if (meditation != null) Box(Modifier.padding(start = 12.dp, end = 4.dp, top = 12.dp, bottom = 12.dp)) { meditation() }
+                if (meditation != null) Box(Modifier.padding(start = 0.dp, end = 4.dp, top = 12.dp, bottom = 12.dp)) { meditation() }
             }
             RosaryScrollHint(scroll.canScrollForward, 16.dp, "rosary_context_hint")
         }
@@ -1710,15 +1750,16 @@ private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguag
             }
         }
     }
-    if (nightCard) {
+    if (design.isCatholic1) {
+        // Same card geometry by day and by night, so the title never shifts: the night surface carries the washed art, the day one the plain surface.
         val shape = RoundedCornerShape(20.dp)
-        Box(Modifier.fillMaxSize().padding(start = 12.dp, end = 20.dp, top = safe.top + 4.dp, bottom = 8.dp)
-            .clip(shape).background(Color(0xFF1B2A40)).testTag("prayer_text_art")) {
-            if (artPath != null) {
+        Box(Modifier.fillMaxSize().padding(start = 12.dp, end = 8.dp, top = safe.top + 4.dp, bottom = 16.dp)
+            .clip(shape).background(if (nightCard) Color(0xFF1B2A40) else p.canvasTop).testTag("prayer_text_art")) {
+            if (nightCard && artPath != null) {
                 // A tiny bitmap keeps the art a soft wash even where blur is unsupported.
                 val bitmap = rememberAssetBitmap(artPath, 20)
                 if (bitmap != null) Image(bitmap, null, contentScale = ContentScale.Crop, filterQuality = androidx.compose.ui.graphics.FilterQuality.Low,
-                    modifier = Modifier.matchParentSize().blur(30.dp).alpha(0.24f).clearAndSetSemantics {})
+                    modifier = Modifier.matchParentSize().blur(30.dp).alpha(0.15f).clearAndSetSemantics {})
                 // Text side stays calm: the wash fades out behind the prayer's first lines.
                 Box(Modifier.matchParentSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(
                     0f to Color(0xFF1B2A40).copy(alpha = 0.85f), 0.55f to Color(0xFF1B2A40).copy(alpha = 0.35f), 1f to Color.Transparent)))
@@ -2085,7 +2126,7 @@ private fun MysteryReflection(reflection: RosaryMysteryReflection, lang: AppLang
 private fun CatholicRosaryTransport(
     lang: AppLanguage, spec: DevotionSpec, playing: Boolean, canPrevious: Boolean, canNext: Boolean,
     onPrevious: () -> Unit, onNext: () -> Unit, onAudio: () -> Unit, onOptions: () -> Unit,
-    onRestart: () -> Unit
+    onRestart: () -> Unit, nextHeight: Dp = 48.dp
 ) {
     val palette = LocalAppDesign.current.palette
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 3.dp)) {
@@ -2104,7 +2145,7 @@ private fun CatholicRosaryTransport(
                         else lang.pick("En silencio", "Silent", "Em silêncio")
                 })
             CatholicTransportKey(Icons.Rounded.SkipNext, lang.pick("Siguiente", "Next", "Seguinte"),
-                spec.nextTag, canNext, true, showLabels, onNext, Modifier.weight(1f))
+                spec.nextTag, canNext, true, showLabels, onNext, Modifier.weight(1f).heightIn(min = nextHeight))
             Box(Modifier.size(48.dp).lumenPress(onOptions)
                 .testTag("rosary_options_button").semantics {
                     contentDescription = lang.pick("Opciones de oración", "Prayer options", "Opções de oração")
