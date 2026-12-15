@@ -18,7 +18,7 @@ This supersedes the phone parts of `LANDSCAPE.md` where they conflict; it change
    - `AppHeroHeader`, `AppDetailHeader` and `AppLargeTitleHeader` draw no banner art in landscape phone. The title row starts directly under the status inset: `title1` for roots, `title2` for details.
    - Header actions (search, notifications) sit at the trailing end of the title row.
 3. **Status bar.** Glyphs sit over the canvas: dark glyphs by day, light by night. Nothing scrolls under the status strip; it is canvas-coloured.
-4. **Width.** The page uses the full width beside the rail. The 680 dp cap is removed. Two-column screens split at about 46/54, with a 20 dp gutter and 16 dp between the columns.
+4. **Width.** The page uses the full width beside the rail. The 680 dp cap is removed. Two-column screens split at about 46/54, with a 20 dp gutter and a visual gap of 24 dp between the columns (one shared value on every screen).
 5. **Night prayer surface.** The card that holds the prayer text is navy `#1B2A40`, lighter than the canvas `#0E1A2B`. Behind it sits the devotion image, blurred (30 dp) at 30 % opacity. It is never ivory.
 
 ## L1 · Screens (two columns, each scrolls on its own)
