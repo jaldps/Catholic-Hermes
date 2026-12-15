@@ -651,7 +651,7 @@ class FullAppScreenshotTest {
                                 settle()
                             }
                             detail("root_end") { swipeUp(500); swipeUp(500); swipeUp(500); swipeUp(500); swipeUp(500); swipeUp(500) }
-                            detail("formation_links") { compose.onNodeWithTag("bible_book_directory").performScrollToNode(hasTestTag("bible_plans_entry")); settle() }
+                            detail("formation_links") { compose.onNodeWithTag(if (landscape) "bible_directory_side" else "bible_book_directory").performScrollToNode(hasTestTag("bible_plans_entry")); settle() }
                             detail("catechism_entry") { compose.onNodeWithTag("bible_catechism_entry").performClick(); settle() }
                             back()
                             compose.onNodeWithTag("bible_book_directory").performScrollToIndex(0); settle()

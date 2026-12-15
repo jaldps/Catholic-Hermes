@@ -507,7 +507,9 @@ fun CrossReferenceStudy(
     verse: Int?,
     currentLanguage: AppLanguage,
     onFollow: (VerseRef) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Landscape phone: the narrow 286 dp panel gives the list more of the height. */
+    compact: Boolean = false
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -544,7 +546,7 @@ fun CrossReferenceStudy(
             )
             return@Column
         }
-        AppGlassSurface(Modifier.fillMaxWidth().weight(0.56f), lifted = false) {
+        AppGlassSurface(Modifier.fillMaxWidth().weight(if (compact) 0.4f else 0.56f), lifted = false) {
             BibleArcsPanel(
                 line = line,
                 allConnections = { repository.allCrossReferences(currentLanguage, minVotes = 15, editionId = edition) },
@@ -558,7 +560,7 @@ fun CrossReferenceStudy(
             )
         }
         Spacer(Modifier.height(12.dp))
-        Box(Modifier.weight(0.44f).fillMaxWidth()) {
+        Box(Modifier.weight(if (compact) 0.6f else 0.44f).fillMaxWidth()) {
             if (verse == null) {
                 Text(
                     text = currentLanguage.say(
