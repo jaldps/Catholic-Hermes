@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -197,48 +199,52 @@ fun MoreScreen(
     val modeFallback = if (design.isDark) pick("Oscuro", "Dark", "Escuro") else pick("Claro", "Light", "Claro")
 
     if (appIsLandscapePhone()) {
-        val groups = listOf(
-            pick("Descubre", "Discover", "Descubra") to discover,
+        // Landscape phone (LANDSCAPE-B L1): search, beginner, Descubre tiles in 3 columns and Ajustes on the left;
+        // Leer más, Iglesia cerca de ti and any other group on the right. Each column scrolls on its own.
+        com.example.ui.design.AppFullWidth()
+        AppEdgeToEdge()
+        val safeBottom = com.example.ui.design.appSafeInsets().bottom
+        val rightGroups = listOf(
             pick("Leer más", "Read more", "Ler mais") to readMore,
-            pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você") to churchToday,
-            pick("Ajustes", "Settings", "Ajustes") to (settings + information)
+            pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você") to churchToday
         ).filter { it.second.isNotEmpty() } + leftovers.map { it.title to it.entries }
-        val twoColumns = appWindowSize().width >= 891.dp
-        AppPageLayout(
-            kind = AppPageKind.Hub,
-            header = {
-                AppHeroHeader(heroAsset, AppDestination.MORE.title(currentLanguage), height = 120.dp,
-                    titleTag = "more_title", modifier = Modifier.testTag("more_hero_photo"))
-            },
-            supporting = {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    if (search != null) Box(Modifier.weight(1f).testTag("more_search_landscape")) {
+        Column(Modifier.fillMaxSize().testTag("more_screen")) {
+            AppHeroHeader(heroAsset, AppDestination.MORE.title(currentLanguage), height = 120.dp,
+                titleTag = "more_title", modifier = Modifier.testTag("more_hero_photo"))
+            Row(Modifier.weight(1f).fillMaxWidth()) {
+                Column(Modifier.weight(0.54f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = safeBottom + 16.dp)) {
+                    if (search != null) Box(Modifier.testTag("more_search_landscape")) {
                         EntryGroup(listOf(search), currentLanguage, modeFallback)
                     }
-                    if (showBeginner) Box(Modifier.weight(1f).testTag("explore_start_here")) {
-                        EntryGroup(listOf(beginnerEntry), currentLanguage, modeFallback)
-                    }
-                }
-            },
-            content = {
-                LazyVerticalGrid(
-                    columns = if (twoColumns) GridCells.Fixed(2) else GridCells.Fixed(1),
-                    modifier = Modifier.fillMaxSize().testTag("more_sections_grid"),
-                    contentPadding = PaddingValues(horizontal = design.spacing.gutter, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    groups.forEachIndexed { i, (title, entries) ->
-                        item(key = "group_$i") {
-                            Column {
-                                AppSectionHeader(title)
-                                EntryGroup(entries, currentLanguage, modeFallback)
-                            }
+                    if (showBeginner) {
+                        Spacer(Modifier.height(8.dp))
+                        Box(Modifier.testTag("explore_start_here")) {
+                            EntryGroup(listOf(beginnerEntry), currentLanguage, modeFallback)
                         }
                     }
+                    AppSectionHeader(pick("Descubre", "Discover", "Descubra"))
+                    AppGrid(discover, columns = 3, spacing = 8.dp, minCell = 88.dp) { entry, m ->
+                        val info = studyCardInfo(entry.tag, currentLanguage)
+                        AppCategoryTile(
+                            label = info?.title ?: entry.title,
+                            icon = entry.icon ?: AppIcons.pair(entry.iconSlot).first,
+                            onClick = entry.onOpen,
+                            modifier = m,
+                            tag = entry.tag
+                        )
+                    }
+                }
+                Column(Modifier.weight(0.46f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = safeBottom + 16.dp)
+                    .testTag("more_sections_grid")) {
+                    rightGroups.forEachIndexed { i, (title, entries) ->
+                        AppSectionHeader(title)
+                        EntryGroup(entries, currentLanguage, modeFallback)
+                    }
+                    AppSectionHeader(pick("Ajustes", "Settings", "Ajustes"))
+                    EntryGroup(settings + information, currentLanguage, modeFallback)
                 }
             }
-        )
+        }
         if (showCredits) {
             ImageCreditsSheet(currentLanguage = currentLanguage, onDismiss = { showCredits = false })
         }

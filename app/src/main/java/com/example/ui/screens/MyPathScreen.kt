@@ -1,6 +1,17 @@
 package com.example.ui.screens
 
 import com.example.ui.AppDestination
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.RadioButtonUnchecked
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -122,6 +133,129 @@ fun MyPathHub(
     val title = AppDestination.MY_PATH.title(language)
 
     val landscape = appIsLandscapePhone()
+    if (landscape) {
+        // Landscape phone (LANDSCAPE-B L1): Hábitos on the left, the sections on the right, each scrolling on its own.
+        com.example.ui.design.AppFullWidth()
+        AppEdgeToEdge()
+        val styles = com.example.ui.theme.LocalAppTextStyles.current
+        val pal = design.palette
+        val counts = remember(allCompletions) { DailyRule.countsFrom(allCompletions) }
+        val locale = remember(language) { java.util.Locale.forLanguageTag(tr("es", "en", "pt")) }
+        val safeBottom = com.example.ui.design.appSafeInsets().bottom
+        Column(Modifier.fillMaxSize().testTag("my_path_screen")) {
+            AppHeroHeader(assetPath = art, title = title, titleTag = "my_path_title")
+            Row(
+                Modifier.weight(1f).fillMaxWidth()
+            ) {
+                Column(Modifier.weight(0.46f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = safeBottom + 16.dp)) {
+                    AppSectionHeader(tr("Hoy en mi camino", "Today on my path", "Hoje no meu caminho"), modifier = Modifier.testTag("my_path_today_header"))
+                    Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).testTag("my_path_today")) {
+                        AppCard(Modifier.fillMaxWidth(), featured = true) {
+                            AppListRow(
+                                title = tr("Hábitos", "Habits", "Hábitos"),
+                                subtitle = buildList {
+                                    if (habits != null) {
+                                        add(if (habits.pending == 0)
+                                            tr("Todo hecho. Gracias a Dios.", "All done. Thanks be to God.", "Tudo feito. Graças a Deus.")
+                                        else tr("${habits.done} hechos · ${habits.pending} pendientes", "${habits.done} done · ${habits.pending} to go", "${habits.done} feitos · ${habits.pending} pendentes"))
+                                    }
+                                    if (streak > 0) add(tr(
+                                        if (streak == 1) "1 día seguido" else "$streak días seguidos",
+                                        if (streak == 1) "1 day in a row" else "$streak days in a row",
+                                        if (streak == 1) "1 dia seguido" else "$streak dias seguidos"))
+                                }.joinToString(" · "),
+                                leadingIcon = AppIcons.pair(AppIconSlot.HABITS).first,
+                                onClick = { onOpenSection(MyPathSection.HABITS) },
+                                modifier = Modifier.testTag("my_path_today_habits")
+                            )
+                            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).testTag("my_path_week"),
+                                horizontalArrangement = Arrangement.SpaceBetween) {
+                                (6 downTo 0).map { today.minusDays(it.toLong()) }.forEach { day ->
+                                    val kept = (counts[com.example.data.fidelity.FidelityStore.dateKey(day)] ?: 0) > 0
+                                    val label = day.dayOfWeek.getDisplayName(java.time.format.TextStyle.NARROW, locale)
+                                    val full = day.dayOfWeek.getDisplayName(java.time.format.TextStyle.FULL, locale)
+                                    Column(Modifier.weight(1f).semantics(mergeDescendants = true) {
+                                        contentDescription = full + ", " + if (kept) tr("practicado", "kept", "praticado") else tr("sin registro", "not kept", "sem registro")
+                                    }, horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Text(label.uppercase(locale), style = styles.caption, color = if (day == today) pal.textPrimary else pal.textSecondary)
+                                        Spacer(Modifier.height(4.dp))
+                                        Box(Modifier.size(14.dp).clip(CircleShape)
+                                            .then(if (kept) Modifier.background(pal.accent) else Modifier.border(1.5.dp, pal.separator, CircleShape)))
+                                    }
+                                }
+                            }
+                            Spacer(Modifier.height(6.dp))
+                            val pending = habits?.pendingIds.orEmpty()
+                            DailyRule.habits.filter { it.id in pending }.take(4).forEach { habit ->
+                                AppListRow(
+                                    title = habit.title(language),
+                                    leadingIcon = Icons.Outlined.RadioButtonUnchecked,
+                                    onClick = { onOpenSection(MyPathSection.HABITS) },
+                                    modifier = Modifier.testTag("my_path_habit_${habit.id}")
+                                )
+                            }
+                            plansNow.forEach { now ->
+                                AppListRow(
+                                    title = now.plan.title.get(language),
+                                    subtitle = tr("Día ${now.day} de ${now.plan.totalDays} · ${now.percent} %", "Day ${now.day} of ${now.plan.totalDays} · ${now.percent}%", "Dia ${now.day} de ${now.plan.totalDays} · ${now.percent} %"),
+                                    leadingIcon = AppIcons.pair(AppIconSlot.PLANS).first,
+                                    onClick = { onOpenPlan(now.plan.id) },
+                                    modifier = Modifier.testTag("my_path_today_plan_${now.plan.id}")
+                                )
+                            }
+                            novenasNow.take(2).forEach { now ->
+                                AppListRow(
+                                    title = now.novena.title.get(language),
+                                    subtitle = tr("Novena · día ${now.nextDay} de ${now.total}", "Novena · day ${now.nextDay} of ${now.total}", "Novena · dia ${now.nextDay} de ${now.total}"),
+                                    leadingIcon = AppIcons.pair(AppIconSlot.ROSARY).first,
+                                    onClick = { onOpenNovena(now.novena.id) },
+                                    modifier = Modifier.testTag("my_path_today_novena_${now.novena.id}")
+                                )
+                            }
+                        }
+                    }
+                }
+                Column(Modifier.weight(0.54f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = safeBottom + 16.dp)) {
+                    AppSectionHeader(tr("Secciones", "Sections", "Seções"))
+                    AppListGroup(Modifier.testTag("my_path_sections")) {
+                        AppListRow(
+                            title = tr("Diario", "Journal", "Diário"),
+                            subtitle = tr("Intenciones, gratitud y gracias recibidas", "Intentions, gratitude and graces received", "Intenções, gratidão e graças recebidas"),
+                            leadingIcon = AppIcons.pair(AppIconSlot.JOURNAL).first,
+                            onClick = { onOpenSection(MyPathSection.DIARY) },
+                            modifier = Modifier.testTag("my_path_section_diary")
+                        )
+                        AppListRow(
+                            title = tr("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias"),
+                            subtitle = tr("Ayuda en el momento y tu registro privado", "Help in the moment and your private record", "Ajuda na hora e seu registro privado"),
+                            leadingIcon = AppIcons.pair(AppIconSlot.TEMPTATIONS).first,
+                            onClick = { onOpenSection(MyPathSection.TEMPTATIONS) },
+                            modifier = Modifier.testTag("my_path_section_temptations")
+                        )
+                        AppListRow(
+                            title = tr("Prácticas", "Practices", "Práticas"),
+                            subtitle = tr("Vía Crucis, preguntas de fe y canto gregoriano", "Stations of the Cross, faith quiz and Gregorian chant", "Via-Sacra, perguntas de fé e canto gregoriano"),
+                            leadingIcon = AppIcons.pair(AppIconSlot.PRACTICES).first,
+                            onClick = { onOpenSection(MyPathSection.PRACTICES) },
+                            modifier = Modifier.testTag("my_path_section_practices")
+                        )
+                        if (onOpenBookmarks != null) ReadingBookmarksEntry(language, onOpenBookmarks, "my_path_bookmarks", bookmarkSubtitle)
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    AppListGroup {
+                        AppListRow(
+                            title = tr("Confesión", "Confession", "Confissão"),
+                            subtitle = tr("Examen de conciencia y guía del sacramento", "Examination of conscience and guide to the sacrament", "Exame de consciência e guia do sacramento"),
+                            leadingIcon = AppIcons.pair(AppIconSlot.CONFESSION).first,
+                            onClick = onOpenConfession,
+                            modifier = Modifier.testTag("my_path_confession_entry")
+                        )
+                    }
+                }
+            }
+        }
+        return
+    }
     AppPageLayout(
         kind = AppPageKind.Today,
         header = {
@@ -129,65 +263,7 @@ fun MyPathHub(
                 AppHeroHeader(assetPath = art, title = title, titleTag = "my_path_title")
             }
         },
-        supporting = if (landscape) {
-            {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    Column(Modifier.weight(1f)) {
-                        AppSectionHeader(tr("Hoy en mi camino", "Today on my path", "Hoje no meu caminho"), modifier = Modifier.testTag("my_path_today_header"))
-                        AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("my_path_today"), featured = true) {
-                            AppListRow(
-                                title = tr("Hábitos", "Habits", "Hábitos"),
-                                subtitle = if (habits != null) tr("${habits.done} hechos · ${habits.pending} pendientes", "${habits.done} done · ${habits.pending} to go", "${habits.done} feitos · ${habits.pending} pendentes") else streak.toString(),
-                                leadingIcon = AppIcons.pair(AppIconSlot.HABITS).first,
-                                onClick = { onOpenSection(MyPathSection.HABITS) },
-                                modifier = Modifier.testTag("my_path_today_habits")
-                            )
-                            plansNow.take(1).forEach { now ->
-                                AppListRow(title = now.plan.title.get(language),
-                                    subtitle = tr("Día ${now.day} de ${now.plan.totalDays}", "Day ${now.day} of ${now.plan.totalDays}", "Dia ${now.day} de ${now.plan.totalDays}"),
-                                    leadingIcon = AppIcons.pair(AppIconSlot.PLANS).first,
-                                    onClick = { onOpenPlan(now.plan.id) },
-                                    modifier = Modifier.testTag("my_path_today_plan_${now.plan.id}"))
-                            }
-                            novenasNow.take(1).forEach { now ->
-                                AppListRow(title = now.novena.title.get(language),
-                                    subtitle = tr("Novena · día ${now.nextDay} de ${now.total}", "Novena · day ${now.nextDay} of ${now.total}", "Novena · dia ${now.nextDay} de ${now.total}"),
-                                    leadingIcon = AppIcons.pair(AppIconSlot.ROSARY).first,
-                                    onClick = { onOpenNovena(now.novena.id) },
-                                    modifier = Modifier.testTag("my_path_today_novena_${now.novena.id}"))
-                            }
-                        }
-                    }
-                    Column(Modifier.weight(1f)) {
-                        AppSectionHeader(tr("Secciones", "Sections", "Seções"))
-                        AppListGroup(Modifier.testTag("my_path_sections")) {
-                            listOf(
-                                MyPathSection.DIARY to AppIcons.pair(AppIconSlot.JOURNAL).first,
-                                MyPathSection.TEMPTATIONS to AppIcons.pair(AppIconSlot.TEMPTATIONS).first,
-                                MyPathSection.PRACTICES to AppIcons.pair(AppIconSlot.PRACTICES).first
-                            ).forEach { (section, icon) ->
-                                AppListRow(title = when (section) {
-                                    MyPathSection.DIARY -> tr("Diario", "Journal", "Diário")
-                                    MyPathSection.TEMPTATIONS -> tr("Tentaciones y victorias", "Temptations and victories", "Tentações e vitórias")
-                                    else -> tr("Prácticas", "Practices", "Práticas")
-                                }, leadingIcon = icon, onClick = { onOpenSection(section) },
-                                    modifier = Modifier.testTag("my_path_section_${section.name.lowercase()}"))
-                            }
-                            if (onOpenBookmarks != null) ReadingBookmarksEntry(language, onOpenBookmarks, "my_path_bookmarks", bookmarkSubtitle)
-                        }
-                        Spacer(Modifier.height(12.dp))
-                        AppListGroup {
-                            AppListRow(title = tr("Confesión", "Confession", "Confissão"),
-                                subtitle = tr("Examen de conciencia y guía del sacramento", "Examination and guide", "Exame e guia"),
-                                leadingIcon = AppIcons.pair(AppIconSlot.CONFESSION).first, onClick = onOpenConfession,
-                                modifier = Modifier.testTag("my_path_confession_entry"))
-                        }
-                    }
-                }
-            }
-        } else null,
         content = { _ ->
-            if (landscape) Box(Modifier.fillMaxSize()) else
             LazyColumn(
         Modifier.fillMaxSize().testTag("my_path_screen"),
         contentPadding = PaddingValues(bottom = insets.calculateBottomPadding() + 24.dp)
