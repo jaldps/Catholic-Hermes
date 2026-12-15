@@ -312,7 +312,7 @@ internal fun buildChapletGuide(
     val labels = plan.sectionStarts.indices.map { i ->
         val n = i + (if (plan.hasOpening) 0 else 1)
         when {
-            plan.hasOpening && i == 0 -> lang.pick("Inicio", "Opening", "Início")
+            plan.hasOpening && i == 0 -> lang.pick("Comienzo", "Opening", "Abertura")
             parts <= 1 -> chaplet.title.get(lang)
             else -> lang.pick("Parte $n de $parts", "Part $n of $parts", "Parte $n de $parts")
         }
