@@ -231,6 +231,13 @@ object LumenKit : AppKit {
                                             val child = measurable.measure(constraints.copy(minHeight = constraints.minHeight + bars, maxHeight = constraints.maxHeight + bars))
                                             layout(constraints.maxWidth, constraints.maxHeight) { child.placeRelative(0, -top) }
                                         } else Modifier)
+                                    .then(if (compact && opaque) Modifier.alphaMask {
+                                        // Landscape phone: scrolling content softens over its last 12 dp instead of being cut flat.
+                                        val h = size.height
+                                        Brush.verticalGradient(
+                                            0f to Color.Black, ((h - 12.dp.toPx()) / h).coerceIn(0f, 1f) to Color.Black,
+                                            1f to Color.Black.copy(alpha = 0f), startY = 0f, endY = h)
+                                    } else Modifier)
                                     .then(if (opaque) Modifier else Modifier.alphaMask {
                                         val h = size.height
                                         val fadeBottom = if (dockShown) (bottom + if (live) 0.dp else 26.dp).toPx() else 0f
@@ -774,12 +781,18 @@ object LumenKit : AppKit {
         val symbol = rememberAssetBitmap("brand/logo_symbol_light.png", 112)
         val reduce = design.reduceTransparency || design.highContrast
         val dp = LocalDensity.current.density
+        // One wave: the clip's edge swings 7 dp between w-8 and w-1 (w = 80 dp + inset, the content reserve).
+        fun wave(w: Float, h: Float, inset: Float) = androidx.compose.ui.graphics.Path().apply {
+            moveTo(w - 8f * dp - inset, 0f)
+            cubicTo(w - 0.5f * dp - inset, h * 0.30f, w - 8.5f * dp - inset, h * 0.68f, w - 1f * dp - inset, h)
+        }
         val waveShape = remember(dp) {
             androidx.compose.foundation.shape.GenericShape { size, _ ->
+                val w = size.width; val h = size.height
                 moveTo(0f, 0f)
-                lineTo(size.width - 6f * dp, 0f)
-                cubicTo(size.width - 0.5f * dp, size.height * 0.30f, size.width - 2f * dp, size.height * 0.65f, size.width - 4f * dp, size.height)
-                lineTo(0f, size.height)
+                lineTo(w - 8f * dp, 0f)
+                cubicTo(w - 0.5f * dp, h * 0.30f, w - 8.5f * dp, h * 0.68f, w - 1f * dp, h)
+                lineTo(0f, h)
                 close()
             }
         }
@@ -787,18 +800,14 @@ object LumenKit : AppKit {
             if (background != null && !reduce) androidx.compose.foundation.Image(background, null,
                 contentScale = androidx.compose.ui.layout.ContentScale.Crop, alpha = 0.35f, modifier = Modifier.matchParentSize())
             androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
-                val path = androidx.compose.ui.graphics.Path().apply {
-                    val w = size.width
-                    moveTo(w - 6.75.dp.toPx(), 0f)
-                    cubicTo(w - 1.25.dp.toPx(), size.height * 0.30f, w - 2.75.dp.toPx(), size.height * 0.65f, w - 4.75.dp.toPx(), size.height)
-                }
+                val path = wave(size.width, size.height, 0.75.dp.toPx())
                 drawPath(path, gold, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5.dp.toPx(),
                     cap = androidx.compose.ui.graphics.StrokeCap.Round))
             }
-            Column(Modifier.matchParentSize().padding(start = startInset, end = 6.dp).padding(top = topInset + 8.dp, bottom = bottomInset + 8.dp),
+            Column(Modifier.matchParentSize().padding(start = startInset + 3.dp, end = 9.dp).padding(top = topInset + 8.dp, bottom = bottomInset + 8.dp),
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 if (readerMode) {
-                    if (onBack != null) Box(Modifier.size(44.dp).clip(CircleShape).background(ivory)
+                    if (onBack != null) Box(Modifier.size(48.dp).clip(CircleShape).background(ivory)
                         .lumenPress(onBack, role = Role.Button, shape = CircleShape)
                         .semantics { contentDescription = backLabel }.testTag("nav_back"),
                         contentAlignment = Alignment.Center) {
@@ -810,7 +819,7 @@ object LumenKit : AppKit {
                 } else {
                     if (symbol != null) androidx.compose.foundation.Image(symbol, null, Modifier.size(28.dp))
                     Spacer(Modifier.height(6.dp))
-                    Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 4.dp).testTag("navigation_rail").verticalScroll(rememberScrollState()),
+                    Column(Modifier.weight(1f).fillMaxWidth().testTag("navigation_rail").verticalScroll(rememberScrollState()),
                         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)) {
                         navItems.forEachIndexed { index, item ->
                             val active = index == selectedNavIndex
@@ -820,11 +829,12 @@ object LumenKit : AppKit {
                                 .then(if (active) Modifier.background(if (night) gold else ivory, pill) else Modifier)
                                 .lumenPress({ onNavSelected(index) }, role = Role.Tab, shape = pill)
                                 .semantics { selected = active }.testTag(item.tag)
-                                .padding(horizontal = 2.dp, vertical = 5.dp),
+                                .padding(horizontal = 1.dp, vertical = 5.dp),
                                 horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
                                 Icon(if (active) item.selectedIcon else item.icon, null, tint = tint, modifier = Modifier.size(22.dp))
-                                Text(item.label, style = styles.navLabel.copy(fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
-                                    color = tint, textAlign = TextAlign.Center, maxLines = 2)
+                                Text(item.label, style = styles.navLabel.copy(fontSize = styles.navLabel.fontSize * 0.94f, fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
+                                    color = tint, textAlign = TextAlign.Center, maxLines = 2, softWrap = true,
+                                    overflow = TextOverflow.Visible, modifier = Modifier.fillMaxWidth())
                             }
                         }
                     }
