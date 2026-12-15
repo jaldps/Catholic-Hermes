@@ -79,6 +79,8 @@ import com.example.ui.design.AppListRow
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.design.lumenGlass
 import com.example.ui.design.lumenPress
+import com.example.ui.design.appContentSurface
+import androidx.compose.ui.text.style.TextOverflow
 import com.example.ui.design.rememberAssetBitmap
 import com.example.ui.design.rememberFirstAsset
 import com.example.ui.design.rememberHeroMeta
@@ -208,11 +210,12 @@ fun MoreScreen(
             pick("Leer más", "Read more", "Ler mais") to readMore,
             pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você") to churchToday
         ).filter { it.second.isNotEmpty() } + leftovers.map { it.title to it.entries }
-        Column(Modifier.fillMaxSize().testTag("more_screen")) {
+        Column(Modifier.fillMaxSize().testTag("more_screen_landscape")) {
             AppHeroHeader(heroAsset, AppDestination.MORE.title(currentLanguage), height = 120.dp,
                 titleTag = "more_title", modifier = Modifier.testTag("more_hero_photo"))
             Row(Modifier.weight(1f).fillMaxWidth()) {
-                Column(Modifier.weight(0.54f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = safeBottom + 16.dp)) {
+                Column(Modifier.weight(0.46f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(start = 8.dp, top = 10.dp, bottom = safeBottom + 16.dp)) {
+                  LandscapeGutter {
                     if (search != null) Box(Modifier.testTag("more_search_landscape")) {
                         EntryGroup(listOf(search), currentLanguage, modeFallback)
                     }
@@ -225,7 +228,7 @@ fun MoreScreen(
                     AppSectionHeader(pick("Descubre", "Discover", "Descubra"))
                     AppGrid(discover, columns = 3, spacing = 8.dp, minCell = 88.dp) { entry, m ->
                         val info = studyCardInfo(entry.tag, currentLanguage)
-                        AppCategoryTile(
+                        LandscapeTile(
                             label = info?.title ?: entry.title,
                             icon = entry.icon ?: AppIcons.pair(entry.iconSlot).first,
                             onClick = entry.onOpen,
@@ -233,15 +236,18 @@ fun MoreScreen(
                             tag = entry.tag
                         )
                     }
+                  }
                 }
-                Column(Modifier.weight(0.46f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = safeBottom + 16.dp)
-                    .testTag("more_sections_grid")) {
+                Column(Modifier.weight(0.54f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(end = 8.dp, bottom = safeBottom + 16.dp)
+                    .testTag("more_screen")) {
+                  LandscapeGutter(Modifier.testTag("more_sections_grid")) {
                     rightGroups.forEachIndexed { i, (title, entries) ->
                         AppSectionHeader(title)
                         EntryGroup(entries, currentLanguage, modeFallback)
                     }
                     AppSectionHeader(pick("Ajustes", "Settings", "Ajustes"))
                     EntryGroup(settings + information, currentLanguage, modeFallback)
+                  }
                 }
             }
         }
@@ -343,6 +349,33 @@ fun MoreScreen(
 
     if (showCredits) {
         ImageCreditsSheet(currentLanguage = currentLanguage, onDismiss = { showCredits = false })
+    }
+}
+
+/** Landscape phone Discover tile: the glyph sits on a tinted circle so tiles stay distinct at night. */
+@Composable
+private fun LandscapeTile(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit, modifier: Modifier, tag: String) {
+    val design = LocalAppDesign.current
+    val styles = LocalAppTextStyles.current
+    val p = design.palette
+    val shape = design.shapes.listGroup
+    Box(
+        modifier.heightIn(min = 92.dp)
+            .lumenPress(onClick, 0.96f, shape = shape)
+            .appContentSurface(shape)
+            .clip(shape)
+            .testTag(tag)
+            .padding(horizontal = 6.dp, vertical = 10.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            Box(Modifier.size(40.dp).clip(androidx.compose.foundation.shape.CircleShape).background(p.accent.copy(alpha = 0.18f)),
+                contentAlignment = Alignment.Center) {
+                Icon(icon, null, tint = p.textPrimary, modifier = Modifier.size(24.dp))
+            }
+            Spacer(Modifier.height(8.dp))
+            Text(label, style = styles.caption, color = p.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+        }
     }
 }
 

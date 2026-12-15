@@ -335,7 +335,9 @@ private fun TrackOverviewView(
         }
 
         item(key = "study_track_head") {
-            Column(Modifier.padding(horizontal = design.spacing.gutter).padding(top = 20.dp)) {
+            // Landscape phone: the description holds to about 70 characters a line.
+            Column(Modifier.then(if (com.example.ui.design.appIsLandscapePhone()) Modifier.widthIn(max = 560.dp + design.spacing.gutter * 2) else Modifier)
+                .padding(horizontal = design.spacing.gutter).padding(top = 20.dp)) {
                 Text(track.description.get(currentLanguage), style = styles.callout, color = p.textSecondary)
                 Spacer(Modifier.height(12.dp))
                 Row(verticalAlignment = Alignment.CenterVertically) {

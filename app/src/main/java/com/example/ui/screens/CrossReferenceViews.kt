@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import android.content.Intent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -509,7 +510,9 @@ fun CrossReferenceStudy(
     onFollow: (VerseRef) -> Unit,
     modifier: Modifier = Modifier,
     /** Landscape phone: the narrow 286 dp panel gives the list more of the height. */
-    compact: Boolean = false
+    compact: Boolean = false,
+    /** Landscape phone: what the book is (chapter 1), which no longer sits above the reading column. */
+    summary: String? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -546,15 +549,29 @@ fun CrossReferenceStudy(
             )
             return@Column
         }
+        val label = if (verse != null) citation(book, chapterNumber, verse, currentLanguage)
+        else "${book.name.get(currentLanguage)} $chapterNumber · " + currentLanguage.say(
+            "toca un versículo", "tap a verse", "toque um versículo"
+        )
         AppGlassSurface(Modifier.fillMaxWidth().weight(if (compact) 0.4f else 0.56f), lifted = false) {
-            BibleArcsPanel(
+            if (compact) Column(Modifier.fillMaxSize()) {
+                // Landscape phone: the title sits above the arcs, never over them.
+                Text(label, style = styles.subhead.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), color = p.textPrimary,
+                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 8.dp))
+                BibleArcsPanel(
+                    line = line,
+                    allConnections = { repository.allCrossReferences(currentLanguage, minVotes = 15, editionId = edition) },
+                    focus = focus,
+                    focusLabel = null,
+                    bookLabel = { shortBookName(it, currentLanguage) },
+                    modifier = Modifier.fillMaxWidth().weight(1f).padding(start = 4.dp, end = 4.dp, top = 8.dp, bottom = 4.dp)
+                )
+            } else BibleArcsPanel(
                 line = line,
                 allConnections = { repository.allCrossReferences(currentLanguage, minVotes = 15, editionId = edition) },
                 focus = focus,
-                focusLabel = if (verse != null) citation(book, chapterNumber, verse, currentLanguage)
-                else "${book.name.get(currentLanguage)} $chapterNumber · " + currentLanguage.say(
-                    "toca un versículo", "tap a verse", "toque um versículo"
-                ),
+                focusLabel = label,
                 bookLabel = { shortBookName(it, currentLanguage) },
                 modifier = Modifier.fillMaxSize().padding(4.dp)
             )
@@ -562,16 +579,22 @@ fun CrossReferenceStudy(
         Spacer(Modifier.height(12.dp))
         Box(Modifier.weight(if (compact) 0.6f else 0.44f).fillMaxWidth()) {
             if (verse == null) {
+              Column(Modifier.fillMaxSize().then(if (compact) Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier)) {
+                if (compact && !summary.isNullOrBlank()) Text(
+                    summary, style = styles.footnote, color = p.textSecondary,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp).testTag("bible_book_summary")
+                )
                 Text(
                     text = currentLanguage.say(
                         "Cada arco une dos pasajes que se iluminan entre sí: en oro y tinta el Antiguo y el Nuevo Testamento. Toca un versículo a la izquierda para seguir sus conexiones.",
                         "Each arc joins two passages that shed light on each other, the Old and New Testaments in their own inks. Tap a verse on the left to follow its connections.",
                         "Cada arco une duas passagens que se iluminam mutuamente, o Antigo e o Novo Testamento em suas tintas. Toque um versículo à esquerda para seguir suas conexões."
                     ),
-                    style = styles.callout,
+                    style = if (compact) styles.footnote else styles.callout,
                     color = p.textSecondary,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
                 )
+              }
             } else if (references.isEmpty()) {
                 AppEmptyState(
                     title = currentLanguage.say("Sin referencias", "No references", "Sem referências"),

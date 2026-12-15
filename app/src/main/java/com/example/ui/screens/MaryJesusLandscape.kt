@@ -32,6 +32,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -46,6 +47,7 @@ import com.example.data.models.AppLanguage
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.DevotionImageCredits
 import com.example.ui.design.AppBackHandler
+import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEmptyState
 import com.example.ui.design.AppFullWidth
 import com.example.ui.design.AppListGroup
@@ -104,11 +106,15 @@ internal fun MaryJesusLandscape(
 
     AppBackHandler(enabled = shown != null) { onBackToGrid() }
 
+    val statusTop = com.example.ui.design.statusBarHeight()
     Row(Modifier.fillMaxSize().testTag("devotions_explorer_screen")) {
-        Column(Modifier.width(280.dp).fillMaxHeight().verticalScroll(rememberScrollState())
+        Column(Modifier.width(296.dp).fillMaxHeight().verticalScroll(rememberScrollState())
             .padding(bottom = safeBottom + 16.dp)) {
-            RootHeader(spec)
-            Column(Modifier.padding(horizontal = design.spacing.gutter)) {
+            // A detail screen: title2, left edge shared with the segment, search and list below it.
+            Box(Modifier.testTag("doctrine_hero_photo")) {
+                AppDetailHeader(title = spec.title, eyebrow = spec.eyebrow, root = false, titleTag = "doctrine_title")
+            }
+            LandscapeGutter(Modifier.padding(start = 8.dp)) {
                 AppSegmentedTabs(
                     options = listOf(
                         language.tr("María", "Mary", "Maria"),
@@ -122,7 +128,7 @@ internal fun MaryJesusLandscape(
                 AppSearchField(
                     value = query,
                     onValueChange = { query = it },
-                    placeholder = language.tr("Nombre, país o santuario", "Name, country or shrine", "Nome, país ou santuário"),
+                    placeholder = language.tr("Buscar", "Search", "Buscar"),
                     modifier = Modifier.fillMaxWidth().testTag("devotions_search")
                 )
                 Spacer(Modifier.height(10.dp))
@@ -156,7 +162,7 @@ internal fun MaryJesusLandscape(
             } else LazyVerticalGrid(
                 columns = GridCells.Fixed(4),
                 modifier = Modifier.fillMaxSize().testTag("devotions_image_grid"),
-                contentPadding = PaddingValues(start = 16.dp, end = design.spacing.gutter, top = 12.dp, bottom = safeBottom + 16.dp),
+                contentPadding = PaddingValues(start = 12.dp, end = design.spacing.gutter, top = statusTop + 4.dp, bottom = safeBottom + 16.dp),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
@@ -183,4 +189,30 @@ internal fun MaryJesusLandscape(
             }
         }
     }
+}
+
+/**
+ * Landscape phone: the shared 24 dp visual gap between two columns. Inside, the gutter is 12 dp, so a column's inner
+ * edge sits 12 dp from the divider (12 + 12 = 24); [modifier] adds the outer 8 dp that keeps the outer edge at 20 dp.
+ */
+@Composable
+internal fun LandscapeGutter(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val design = LocalAppDesign.current
+    androidx.compose.runtime.CompositionLocalProvider(
+        LocalAppDesign provides design.copy(spacing = design.spacing.copy(gutter = 12.dp))
+    ) { Column(modifier) { content() } }
+}
+
+/**
+ * Landscape phone: closes the seam between two side-by-side panes to the shared 24 dp. Each pane keeps its own 20 dp
+ * gutters (40 dp between the two contents); this measures the pane 8 dp wider and lets the extra overlap the neighbour's
+ * empty gutter, so the contents end up 24 dp apart while the outer edges stay put.
+ */
+internal fun Modifier.landscapeSeam(trailing: Boolean): Modifier = this.layout { measurable, c ->
+    val extra = 8.dp.roundToPx()
+    val placeable = measurable.measure(c.copy(
+        minWidth = if (c.hasBoundedWidth) c.minWidth + extra else c.minWidth,
+        maxWidth = if (c.hasBoundedWidth) c.maxWidth + extra else c.maxWidth))
+    val w = (placeable.width - extra).coerceAtLeast(0)
+    layout(w, placeable.height) { placeable.place(if (trailing) -extra else 0, 0) }
 }

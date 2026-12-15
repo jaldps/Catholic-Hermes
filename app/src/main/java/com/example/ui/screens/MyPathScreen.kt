@@ -142,14 +142,15 @@ fun MyPathHub(
         val counts = remember(allCompletions) { DailyRule.countsFrom(allCompletions) }
         val locale = remember(language) { java.util.Locale.forLanguageTag(tr("es", "en", "pt")) }
         val safeBottom = com.example.ui.design.appSafeInsets().bottom
-        Column(Modifier.fillMaxSize().testTag("my_path_screen")) {
+        Column(Modifier.fillMaxSize().testTag("my_path_screen_landscape")) {
             AppHeroHeader(assetPath = art, title = title, titleTag = "my_path_title")
             Row(
                 Modifier.weight(1f).fillMaxWidth()
             ) {
-                Column(Modifier.weight(0.46f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = safeBottom + 16.dp)) {
+                Column(Modifier.weight(0.46f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(start = 8.dp, bottom = safeBottom + 16.dp)) {
+                    LandscapeGutter {
                     AppSectionHeader(tr("Hoy en mi camino", "Today on my path", "Hoje no meu caminho"), modifier = Modifier.testTag("my_path_today_header"))
-                    Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).testTag("my_path_today")) {
+                    Box(Modifier.fillMaxWidth().padding(horizontal = com.example.ui.theme.LocalAppDesign.current.spacing.gutter).testTag("my_path_today")) {
                         AppCard(Modifier.fillMaxWidth(), featured = true) {
                             AppListRow(
                                 title = tr("Hábitos", "Habits", "Hábitos"),
@@ -157,7 +158,7 @@ fun MyPathHub(
                                     if (habits != null) {
                                         add(if (habits.pending == 0)
                                             tr("Todo hecho. Gracias a Dios.", "All done. Thanks be to God.", "Tudo feito. Graças a Deus.")
-                                        else tr("${habits.done} hechos · ${habits.pending} pendientes", "${habits.done} done · ${habits.pending} to go", "${habits.done} feitos · ${habits.pending} pendentes"))
+                                        else tr("${habits.done}\u00A0hechos · ${habits.pending}\u00A0pendientes", "${habits.done}\u00A0done · ${habits.pending}\u00A0to\u00A0go", "${habits.done}\u00A0feitos · ${habits.pending}\u00A0pendentes"))
                                     }
                                     if (streak > 0) add(tr(
                                         if (streak == 1) "1 día seguido" else "$streak días seguidos",
@@ -180,7 +181,7 @@ fun MyPathHub(
                                         Text(label.uppercase(locale), style = styles.caption, color = if (day == today) pal.textPrimary else pal.textSecondary)
                                         Spacer(Modifier.height(4.dp))
                                         Box(Modifier.size(14.dp).clip(CircleShape)
-                                            .then(if (kept) Modifier.background(pal.accent) else Modifier.border(1.5.dp, pal.separator, CircleShape)))
+                                            .then(if (kept) Modifier.background(pal.accent) else Modifier.border(1.5.dp, pal.textSecondary.copy(alpha = 0.6f), CircleShape)))
                                     }
                                 }
                             }
@@ -214,8 +215,10 @@ fun MyPathHub(
                             }
                         }
                     }
+                    }
                 }
-                Column(Modifier.weight(0.54f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(bottom = safeBottom + 16.dp)) {
+                Column(Modifier.weight(0.54f).fillMaxHeight().testTag("my_path_screen").verticalScroll(rememberScrollState()).padding(end = 8.dp, bottom = safeBottom + 16.dp)) {
+                    LandscapeGutter {
                     AppSectionHeader(tr("Secciones", "Sections", "Seções"))
                     AppListGroup(Modifier.testTag("my_path_sections")) {
                         AppListRow(
@@ -250,6 +253,7 @@ fun MyPathHub(
                             onClick = onOpenConfession,
                             modifier = Modifier.testTag("my_path_confession_entry")
                         )
+                    }
                     }
                 }
             }

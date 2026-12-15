@@ -766,7 +766,7 @@ class FullAppScreenshotTest {
                             }
                         }
                         // «Más para hoy» open on the saint of the day and «También hoy» (pass -Pshots.date for a day with world saints).
-                        AppDestination.HOME -> detail("saint_today") {
+                        AppDestination.HOME -> if (!landscape) detail("saint_today") {
                             compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("today_more_toggle"))
                             compose.onNodeWithTag("today_more_toggle").performClick(); compose.waitForIdle()
                             val target = if (compose.onAllNodesWithTag("home_also_today", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() ||
