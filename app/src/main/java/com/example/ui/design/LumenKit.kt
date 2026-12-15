@@ -141,7 +141,9 @@ object LumenKit : AppKit {
         // of the bar's height.
         val compact = appIsLandscapePhone()
         val safe = appSafeInsets()
-        val rail = appUsesNavigationRail() && (!compact || !chrome.dockHidden)
+        // Landscape phone, Catholic1: the "spine" stays on readers too (back + symbol only).
+        val spine = compact && design.isCatholic1
+        val rail = appUsesNavigationRail() && (!compact || spine || !chrome.dockHidden)
         val railInset = if (rail) (if (compact) { if (design.isSanctuary) 76.dp else 80.dp } else railReserve(design.isSanctuary)) else 0.dp
 
         // Scroll-edge behaviour: at rest the bar is invisible and the large
@@ -194,7 +196,7 @@ object LumenKit : AppKit {
                     val bottom = if (rail || chrome.dockHidden) navInset else padding.calculateBottomPadding().coerceAtLeast(navInset)
                     if (chrome.dockInset != bottom) chrome.dockInset = bottom
                     val inner = PaddingValues(
-                        top = statusTop + if (effectiveBack != null) BarRow else 8.dp,
+                        top = statusTop + if (effectiveBack != null && !spine) BarRow else 8.dp,
                         bottom = bottom, start = safe.start, end = safe.end
                     )
                     Box(Modifier.fillMaxSize()) {
@@ -390,7 +392,7 @@ object LumenKit : AppKit {
                                 .padding(horizontal = design.spacing.gutter - 4.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            if (effectiveBack != null && overrides.panelClaims == 0) {
+                            if (effectiveBack != null && overrides.panelClaims == 0 && !spine) {
                                 AppGlassIconButton(
                                     icon = Icons.AutoMirrored.Outlined.ArrowBackIos,
                                     contentDescription = backLabel ?: "Back",
@@ -412,7 +414,13 @@ object LumenKit : AppKit {
                             )
                         }
 
-                        if (rail) Box(Modifier.align(Alignment.CenterStart).padding(start = safe.start)) {
+                        if (rail && spine) {
+                            val readerMode = chrome.dockHidden || effectiveBack != null
+                            Box(Modifier.align(Alignment.CenterStart)) {
+                                CatholicSpine(navItems, selectedNavIndex, onNavSelected, statusTop, safe.start, safe.bottom, readerMode,
+                                    if (overrides.panelClaims == 0) effectiveBack else null, backLabel ?: "Back")
+                            }
+                        } else if (rail) Box(Modifier.align(Alignment.CenterStart).padding(start = safe.start)) {
                             if (compact) CompactRail(navItems, selectedNavIndex, onNavSelected, statusTop, navInset)
                             else Rail(navItems, selectedNavIndex, onNavSelected, statusTop, navInset)
                         }
@@ -747,6 +755,81 @@ object LumenKit : AppKit {
                 }
             }
             Box(Modifier.width(1.dp).fillMaxHeight().background(p.hairline))
+        }
+    }
+
+    /** Landscape-phone Catholic1 spine (LANDSCAPE-B.md L0): navy, banner art, gold wave edge. */
+    @Composable
+    private fun CatholicSpine(
+        navItems: List<AppNavItem>, selectedNavIndex: Int, onNavSelected: (Int) -> Unit,
+        topInset: Dp, startInset: Dp, bottomInset: Dp, readerMode: Boolean, onBack: (() -> Unit)?, backLabel: String
+    ) {
+        val design = LocalAppDesign.current
+        val styles = LocalAppTextStyles.current
+        val night = design.isDark
+        val navy = Color(0xFF10345C)
+        val ivory = Color(0xFFF4EDE0)
+        val gold = Color(0xFFE3B65A)
+        val background = rememberAssetBitmap("brand/banner_background.webp", 540)
+        val symbol = rememberAssetBitmap("brand/logo_symbol_light.png", 112)
+        val reduce = design.reduceTransparency || design.highContrast
+        val dp = LocalDensity.current.density
+        val waveShape = remember(dp) {
+            androidx.compose.foundation.shape.GenericShape { size, _ ->
+                moveTo(0f, 0f)
+                lineTo(size.width - 6f * dp, 0f)
+                cubicTo(size.width - 0.5f * dp, size.height * 0.30f, size.width - 2f * dp, size.height * 0.65f, size.width - 4f * dp, size.height)
+                lineTo(0f, size.height)
+                close()
+            }
+        }
+        Box(Modifier.width(80.dp + startInset).fillMaxHeight().clip(waveShape).background(navy)) {
+            if (background != null && !reduce) androidx.compose.foundation.Image(background, null,
+                contentScale = androidx.compose.ui.layout.ContentScale.Crop, alpha = 0.35f, modifier = Modifier.matchParentSize())
+            androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
+                val path = androidx.compose.ui.graphics.Path().apply {
+                    val w = size.width
+                    moveTo(w - 6.75.dp.toPx(), 0f)
+                    cubicTo(w - 1.25.dp.toPx(), size.height * 0.30f, w - 2.75.dp.toPx(), size.height * 0.65f, w - 4.75.dp.toPx(), size.height)
+                }
+                drawPath(path, gold, style = androidx.compose.ui.graphics.drawscope.Stroke(width = 1.5.dp.toPx(),
+                    cap = androidx.compose.ui.graphics.StrokeCap.Round))
+            }
+            Column(Modifier.matchParentSize().padding(start = startInset, end = 6.dp).padding(top = topInset + 8.dp, bottom = bottomInset + 8.dp),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                if (readerMode) {
+                    if (onBack != null) Box(Modifier.size(44.dp).clip(CircleShape).background(ivory)
+                        .lumenPress(onBack, role = Role.Button, shape = CircleShape)
+                        .semantics { contentDescription = backLabel }.testTag("nav_back"),
+                        contentAlignment = Alignment.Center) {
+                        Icon(Icons.AutoMirrored.Outlined.ArrowBackIos, null, tint = navy,
+                            modifier = Modifier.size(20.dp).offset(x = 3.dp))
+                    }
+                    Spacer(Modifier.weight(1f).testTag("navigation_rail"))
+                    if (symbol != null) androidx.compose.foundation.Image(symbol, null, Modifier.size(28.dp))
+                } else {
+                    if (symbol != null) androidx.compose.foundation.Image(symbol, null, Modifier.size(28.dp))
+                    Spacer(Modifier.height(6.dp))
+                    Column(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 4.dp).testTag("navigation_rail").verticalScroll(rememberScrollState()),
+                        horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically)) {
+                        navItems.forEachIndexed { index, item ->
+                            val active = index == selectedNavIndex
+                            val tint = if (active) navy else ivory.copy(alpha = 0.72f)
+                            val pill = RoundedCornerShape(16.dp)
+                            Column(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(pill)
+                                .then(if (active) Modifier.background(if (night) gold else ivory, pill) else Modifier)
+                                .lumenPress({ onNavSelected(index) }, role = Role.Tab, shape = pill)
+                                .semantics { selected = active }.testTag(item.tag)
+                                .padding(horizontal = 2.dp, vertical = 5.dp),
+                                horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
+                                Icon(if (active) item.selectedIcon else item.icon, null, tint = tint, modifier = Modifier.size(22.dp))
+                                Text(item.label, style = styles.navLabel.copy(fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium),
+                                    color = tint, textAlign = TextAlign.Center, maxLines = 2)
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 

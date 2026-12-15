@@ -406,6 +406,11 @@ private fun AppHeaderFrame(
         }
         else -> Unit
     }
+    if (appIsLandscapePhone() && LocalAppDesign.current.isCatholic1) {
+        Catholic1LandscapeTitle(title, root, edgeToEdge, modifier, eyebrow, meta, metaIcon, titleTag,
+            eyebrowAction, eyebrowTag, eyebrowActionLabel, titleLeading, actions)
+        return
+    }
     if (appHasCompactHeight() && LocalAppDesign.current.isSanctuary && (assetPath != null || imageUrl != null)) {
         // A compact folio is a title on paper; a framed painting cannot fit in the band.
         AppHeaderFrame(title, root, if (LocalListArtStrip.current) false else edgeToEdge, modifier,
@@ -583,6 +588,53 @@ internal fun catholic1WavePath(w: Float, h: Float, close: Boolean): androidx.com
 
 private val Catholic1WaveShape = androidx.compose.foundation.shape.GenericShape { size, _ ->
     addPath(catholic1WavePath(size.width, size.height, close = true))
+}
+
+/** Landscape phone, Catholic1 (LANDSCAPE-B.md L0): no banner art; the title row sits under the status inset. */
+@Composable
+private fun Catholic1LandscapeTitle(
+    title: String, root: Boolean, edgeToEdge: Boolean, modifier: Modifier,
+    eyebrow: String?, meta: String?, metaIcon: ImageVector?, titleTag: String?,
+    eyebrowAction: (() -> Unit)?, eyebrowTag: String?, eyebrowActionLabel: String?,
+    titleLeading: (@Composable () -> Unit)?, actions: @Composable RowScope.() -> Unit
+) {
+    val design = LocalAppDesign.current
+    val styles = LocalAppTextStyles.current
+    val p = design.palette
+    val statusTop = statusBarHeight()
+    val contentTop = if (edgeToEdge) 0.dp else (LocalScreenFrame.current?.insets?.calculateTopPadding() ?: 0.dp)
+    AppStatusBarClaim(lightGlyphs = design.isDark, coversStatusBar = false, measured = true)
+    Row(
+        modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter)
+            .padding(top = (statusTop - contentTop).coerceAtLeast(0.dp) + 4.dp, bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        titleLeading?.invoke()
+        Column(Modifier.weight(1f)) {
+            if (eyebrow != null) {
+                if (eyebrowAction != null) {
+                    Row(Modifier.heightIn(min = 48.dp).semantics {
+                        if (eyebrowActionLabel != null) onClick(label = eyebrowActionLabel, action = null)
+                    }.lumenPress(eyebrowAction).tagged(eyebrowTag), verticalAlignment = Alignment.CenterVertically) {
+                        Text(eyebrow, style = styles.subhead.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Medium), color = p.accent,
+                            modifier = Modifier.weight(1f, fill = false))
+                        AppChevron(Modifier.padding(start = 4.dp), tint = p.accent)
+                    }
+                } else Text(eyebrow, style = styles.subhead, color = p.textSecondary, maxLines = appMaxLines(2), overflow = TextOverflow.Ellipsis)
+            }
+            Text(title, style = if (root) styles.title1 else styles.title2, color = p.textPrimary,
+                modifier = Modifier.semantics { heading() }.tagged(titleTag))
+            if (meta != null) Row(Modifier.padding(top = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (metaIcon != null) {
+                    Icon(metaIcon, null, tint = p.textSecondary, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(8.dp))
+                }
+                Text(meta, style = styles.subhead, color = p.textSecondary)
+            }
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically, content = actions)
+    }
 }
 
 /**
