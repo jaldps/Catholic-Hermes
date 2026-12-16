@@ -2,19 +2,19 @@
   {
     "prayerId": "laudes",
     "history": {
-      "es": "Esta ficha contiene una selección devocional inspirada en Laudes, no el oficio litúrgico completo. Reúne la invocación inicial, una estrofa sobre el amanecer, material del salmo invitatorio, fragmentos del Benedictus y el padrenuestro. Laudes es la oración matutina de la Iglesia: santifica el comienzo del día y recuerda la resurrección del Señor. Aquí faltan la salmodia y los textos propios del calendario. Además, el número del salmo necesita distinguir la numeración hebrea de la grecolatina. No se ha localizado una edición que documente el himno y la oración conclusiva de esta selección.",
-      "en": "This entry contains a devotional selection inspired by Lauds, rather than the complete liturgical office. It combines the opening invocation, a verse about daybreak, material from the invitatory psalm, portions of the Benedictus, and the Lord’s Prayer. Lauds is the Church’s morning prayer: it sanctifies the beginning of the day and recalls the Lord’s resurrection. This selection lacks the appointed psalmody and calendar texts. The psalm number also requires a distinction between Hebrew and Greek-Latin numbering. No edition documenting this selection’s hymn and concluding prayer has been identified.",
-      "pt": "Esta ficha contém uma seleção devocional inspirada nas Laudes, não o ofício litúrgico completo. Reúne a invocação inicial, uma estrofe sobre o amanhecer, elementos do salmo invitatório, trechos do Benedictus e o pai-nosso. As Laudes são a oração da manhã da Igreja: santificam o começo do dia e recordam a ressurreição do Senhor. Aqui faltam a salmodia e os textos próprios do calendário. A numeração do salmo também exige distinguir a tradição hebraica da greco-latina. Não foi localizada uma edição que documente o hino e a oração conclusiva desta seleção."
+      "es": "Laudes es la oración de la mañana de la Iglesia: santifica el comienzo del día y recuerda la resurrección del Señor. La Ordenación General de la Liturgia de las Horas describe su estructura: invocación inicial, himno, salmodia, lectura breve, cántico de Zacarías, preces, padrenuestro, oración conclusiva y bendición. Esta ficha ofrece esa estructura con los textos fijos completos y señala dónde van los textos propios del día.",
+      "en": "Lauds is the Church's morning prayer: it sanctifies the beginning of the day and recalls the Lord's resurrection. The General Instruction of the Liturgy of the Hours describes its structure: opening invocation, hymn, psalmody, short reading, Canticle of Zechariah, intercessions, Our Father, concluding prayer and blessing. This entry gives that structure with the fixed texts in full and shows where the proper texts of the day belong.",
+      "pt": "As Laudes são a oração da manhã da Igreja: santificam o começo do dia e recordam a ressurreição do Senhor. A Instrução Geral da Liturgia das Horas descreve sua estrutura: invocação inicial, hino, salmodia, leitura breve, cântico de Zacarias, preces, pai-nosso, oração conclusiva e bênção. Esta ficha oferece essa estrutura com os textos fixos completos e indica onde vão os textos próprios do dia."
     },
     "instructions": {
-      "es": "Úsala para la oración personal al comenzar el día, sentado o de pie según tus posibilidades. En grupo, una persona puede decir V/ y las demás R/; la división restante de la app no es una rúbrica litúrgica. Para celebrar Laudes propiamente, sigue un libro o recurso autorizado con los textos del día.",
-      "en": "Use it for personal prayer at the beginning of the day, sitting or standing as circumstances allow. In a group, one person may say V/ and the others R/; the app’s remaining division is not a liturgical rubric. To celebrate Lauds itself, follow an authorized book or resource containing the appointed daily texts.",
-      "pt": "Use-a na oração pessoal ao começar o dia, sentado ou em pé, conforme suas possibilidades. Em grupo, uma pessoa pode dizer V/ e as demais R/; a divisão restante do aplicativo não constitui rubrica litúrgica. Para celebrar propriamente as Laudes, siga um livro ou recurso autorizado com os textos do dia."
+      "es": "Úsala como guía para rezar Laudes al comenzar el día. Toma del libro de la Liturgia de las Horas, o de un recurso autorizado, el himno, los salmos, la lectura, las preces y la oración del día. En grupo, una persona dice V/ y las demás R/.",
+      "en": "Use it as a guide to pray Lauds at the start of the day. Take the hymn, psalms, reading, intercessions and prayer of the day from the Liturgy of the Hours or an authorized resource. In a group, one person says V/ and the others R/.",
+      "pt": "Use-a como roteiro para rezar as Laudes ao começar o dia. Tome do livro da Liturgia das Horas, ou de um recurso autorizado, o hino, os salmos, a leitura, as preces e a oração do dia. Em grupo, uma pessoa diz V/ e as demais R/."
     },
     "source": {
-      "es": "Ordenación General de la Liturgia de las Horas, 37–50; Sal 94(95),1–7; Lc 1,68–79. Estos lugares explican los elementos, no documentan una edición de la selección completa.",
-      "en": "General Instruction of the Liturgy of the Hours, 37–50; Ps 95(94):1–7; Luke 1:68–79. These references explain the elements, rather than document an edition of this complete selection.",
-      "pt": "Instrução Geral sobre a Liturgia das Horas, 37–50; Sl 94(95),1–7; Lc 1,68–79. Essas referências explicam os elementos, mas não documentam uma edição da seleção completa."
+      "es": "Ordenación General de la Liturgia de las Horas, 34–54 (estructura de Laudes); Lc 1,68-79 (Benedictus); Compendio del Catecismo, apéndice A (Padre nuestro).",
+      "en": "General Instruction of the Liturgy of the Hours, 34–54 (structure of Lauds); Luke 1:68-79 (Benedictus); Compendium of the Catechism, Appendix A (Our Father).",
+      "pt": "Instrução Geral da Liturgia das Horas, 34–54 (estrutura das Laudes); Lc 1,68-79 (Benedictus); Compêndio do Catecismo, apêndice A (Pai-nosso)."
     },
     "approval": {
       "es": "",
@@ -23,9 +23,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Selección ya existente; procedencia y derechos de sus adaptaciones pendientes de cotejo. No es una transcripción del oficio aprobado.",
-      "en": "Existing selection; the provenance and rights of its adaptations require checking. It is not a transcription of the approved office.",
-      "pt": "Seleção já existente; a procedência e os direitos de suas adaptações precisam ser conferidos. Não é transcrição do ofício aprovado."
+      "es": "Guía de la estructura de Laudes, sin textos inventados ni abreviados. Las partes que cambian cada día (himno, salmos, lectura, preces y oración) se indican y deben tomarse del libro de la Liturgia de las Horas, cuyas traducciones tienen derechos. Benedictus y Padre nuestro van completos.",
+      "en": "Guide to the structure of Lauds, with no invented or abridged texts. The parts that change each day (hymn, psalms, reading, intercessions and prayer) are indicated and should be taken from the Liturgy of the Hours, whose translations are under copyright. The Benedictus and the Our Father are given in full.",
+      "pt": "Roteiro da estrutura das Laudes, sem textos inventados nem abreviados. As partes que mudam a cada dia (hino, salmos, leitura, preces e oração) são indicadas e devem ser tomadas do livro da Liturgia das Horas, cujas traduções têm direitos. Benedictus e Pai-nosso vão completos."
     }
   },
   {
@@ -52,9 +52,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Original latino medieval; las traducciones ya existentes requieren identificación editorial.",
-      "en": "Medieval Latin original; the existing translations require identification of their editions.",
-      "pt": "Original latino medieval; as traduções já existentes precisam de identificação editorial."
+      "es": "Traducción literal y completa de la antífona latina, hecha para la app (incluye «hermosa entre todas» y «salve, oh la más bella», que faltaban). No es una versión litúrgica oficial.",
+      "en": "Complete literal translation of the Latin antiphon, made for the app (it includes “lovely beyond all others” and “farewell, most beautiful”, which were missing). It is not an official liturgical version.",
+      "pt": "Tradução literal e completa da antífona latina, feita para o app (inclui «bela entre todas» e «salve, ó toda formosa», que faltavam). Não é uma versão litúrgica oficial."
     }
   },
   {
@@ -94,14 +94,14 @@
       "pt": "Sob a vossa proteção é uma antiga súplica dirigida a Maria como Mãe de Deus. Um testemunho grego foi preservado no papiro P.Ryl. III 470, da Biblioteca John Rylands. Sua datação paleográfica é discutida: as propostas antigas dos séculos III–IV não devem ser apresentadas como uma data definitivamente comprovada. A oração passou a diferentes tradições cristãs e continua exprimindo confiança filial na intercessão de Maria. O pedido de proteção dirige-se à mãe do Salvador, sem substituir Cristo como fonte da salvação nem impor ao fiel uma revelação privada."
     },
     "instructions": {
-      "es": "Reza despacio la súplica mariana, especialmente cuando necesites amparo o al terminar otra oración. La invocación posterior «Ruega por nosotros» es un añadido devocional que puede decirse en grupo. No requiere una postura exclusiva ni un número fijo de repeticiones. Ante un peligro real, acompaña la oración con medidas prácticas de protección.",
-      "en": "Pray the Marian petition slowly, particularly when seeking protection or concluding another prayer. The following request to pray for us is a devotional addition that can be used in a group. No exclusive posture or fixed number of repetitions is required. When facing actual danger, accompany prayer with practical protective steps.",
-      "pt": "Reze devagar a súplica mariana, sobretudo quando precisar de amparo ou ao concluir outra oração. A invocação seguinte, pedindo que Maria rogue por nós, é um acréscimo devocional que pode ser usado em grupo. Não há postura exclusiva nem número fixo de repetições. Diante de perigo real, acompanhe a oração com medidas práticas de proteção."
+      "es": "Reza despacio la súplica mariana, especialmente cuando necesites amparo o al terminar otra oración. No requiere una postura exclusiva ni un número fijo de repeticiones. Ante un peligro real, acompaña la oración con medidas prácticas de protección.",
+      "en": "Pray this Marian plea slowly, especially when you need protection or at the end of another prayer. It requires no particular posture or fixed number of repetitions. In real danger, accompany the prayer with practical measures of protection.",
+      "pt": "Reze devagar a súplica mariana, especialmente quando precisar de amparo ou ao terminar outra oração. Não exige postura exclusiva nem número fixo de repetições. Diante de um perigo real, acompanhe a oração com medidas práticas de proteção."
     },
     "source": {
-      "es": "Papiro P.Ryl. III 470; Roger Pearse, revisión bibliográfica sobre su datación, 24 de agosto de 2023; Enchiridion Indulgentiarum, 1999, concesión 17.",
-      "en": "Papyrus P.Ryl. III 470; Roger Pearse, bibliographical review of its dating, August 24, 2023; Enchiridion Indulgentiarum, 1999, concession 17.",
-      "pt": "Papiro P.Ryl. III 470; Roger Pearse, revisão bibliográfica de sua datação, 24 de agosto de 2023; Enchiridion Indulgentiarum, 1999, concessão 17."
+      "es": "Compendio del Catecismo de la Iglesia Católica, apéndice A (Libreria Editrice Vaticana, 2005), Bajo tu protección.",
+      "en": "Compendium of the Catechism of the Catholic Church, Appendix A (Libreria Editrice Vaticana, 2005), Under Your Protection.",
+      "pt": "Tradução tradicional da antífona latina Sub tuum praesidium, na forma usada no Brasil."
     },
     "approval": {
       "es": "El Enchiridion de 1999 incluye Sub tuum praesidium entre las invocaciones marianas legítimamente aprobadas.",
@@ -110,9 +110,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Original griego antiguo, con tradición latina; no se certifica la procedencia editorial de las traducciones actuales.",
-      "en": "Ancient Greek original with a Latin tradition; the editorial provenance of the current translations is not certified.",
-      "pt": "Original grego antigo, com tradição latina; não se certifica a procedência editorial das traduções atuais."
+      "es": "Español e inglés según el Compendio del Catecismo (© Libreria Editrice Vaticana); portugués en la forma tradicional usada en Brasil. Se quitó la respuesta añadida, que no forma parte de la antífona.",
+      "en": "Spanish and English as in the Compendium of the Catechism (© Libreria Editrice Vaticana); Portuguese in the traditional form used in Brazil. The added response, which is not part of the antiphon, was removed.",
+      "pt": "Espanhol e inglês conforme o Compêndio do Catecismo (© Libreria Editrice Vaticana); português na forma tradicional usada no Brasil. Retirou-se a resposta acrescentada, que não faz parte da antífona."
     }
   },
   {
@@ -277,9 +277,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Antífona latina tradicional; versión y respuesta ya existentes en la app, sin edición de traducción identificada.",
-      "en": "Traditional Latin antiphon; existing app version and response without an identified translation edition.",
-      "pt": "Antífona latina tradicional; versão e resposta já existentes no aplicativo, sem edição de tradução identificada."
+      "es": "Antífona latina tradicional en traducción fiel. La respuesta es el versículo propio que la acompaña: «Panem de caelo praestitisti eis. Omne delectamentum in se habentem».",
+      "en": "Traditional Latin antiphon in faithful translation. The response is the versicle that belongs with it: “Panem de caelo praestitisti eis. Omne delectamentum in se habentem.”",
+      "pt": "Antífona latina tradicional em tradução fiel. A resposta é o versículo próprio que a acompanha: «Panem de caelo praestitisti eis. Omne delectamentum in se habentem»."
     }
   },
   {
@@ -423,9 +423,9 @@
   {
     "prayerId": "st_jude_thaddeus",
     "history": {
-      "es": "La devoción a san Judas Tadeo se dirige al apóstol y no a Judas Iscariote. La oración invoca su amistad con Jesús y su intercesión en circunstancias que parecen no tener salida. Los santuarios dedicados al santo conservan esta tradición de esperanza, aunque no se ha localizado una edición que corresponda exactamente a la abreviación de la app. Tampoco se ha verificado un autor para ella. El patronazgo popular de las causas difíciles no convierte al santo en una alternativa a Dios ni obliga a obtener un resultado concreto. Los añadidos de cadena son ajenos a esta confianza cristiana.",
-      "en": "Devotion to Saint Jude Thaddeus addresses the apostle, not Judas Iscariot. The prayer invokes his friendship with Jesus and his intercession in circumstances that appear hopeless. Shrines dedicated to the saint preserve this tradition of hope, although no edition corresponding exactly to the app’s abridgment has been located. Its author has not been verified either. Popular patronage of difficult causes does not make the saint an alternative to God or require a particular outcome. Chain-message additions do not belong to this Christian trust or establish conditions for receiving help.",
-      "pt": "A devoção a são Judas Tadeu dirige-se ao apóstolo, não a Judas Iscariotes. A oração invoca sua amizade com Jesus e sua intercessão em situações que parecem sem saída. Os santuários dedicados ao santo conservam essa tradição de esperança, embora não tenha sido localizada uma edição correspondente exatamente à abreviação do aplicativo. Sua autoria também não foi verificada. O patronato popular das causas difíceis não transforma o santo em alternativa a Deus nem exige um resultado específico. Acréscimos de corrente são estranhos a essa confiança cristã e não estabelecem condições para receber ajuda."
+      "es": "La devoción a san Judas Tadeo se dirige al apóstol y no a Judas Iscariote. La oración invoca su amistad con Jesús y su intercesión en circunstancias que parecen no tener salida. Los santuarios dedicados al santo conservan y difunden esta oración tradicional. El patronazgo popular de las causas difíciles no convierte al santo en una alternativa a Dios ni obliga a obtener un resultado concreto. Los añadidos de cadena son ajenos a esta confianza cristiana.",
+      "en": "Devotion to Saint Jude Thaddeus is directed to the apostle, not to Judas Iscariot. The prayer invokes his friendship with Jesus and his intercession in circumstances that seem to have no way out. The shrines dedicated to the saint keep and spread this traditional prayer. His popular patronage of difficult causes does not make the saint an alternative to God, nor does it oblige any particular outcome. Chain-letter additions are foreign to this Christian trust.",
+      "pt": "A devoção a São Judas Tadeu dirige-se ao apóstolo e não a Judas Iscariotes. A oração invoca sua amizade com Jesus e sua intercessão em circunstâncias que parecem não ter saída. Os santuários dedicados ao santo conservam e difundem esta oração tradicional. O patrocínio popular das causas difíceis não faz do santo uma alternativa a Deus nem obriga a um resultado concreto. Os acréscimos de corrente são alheios a esta confiança cristã."
     },
     "instructions": {
       "es": "Presenta tu necesidad y pide a Dios, por intercesión del apóstol, luz para reconocer los pasos que sí puedes dar. Puedes alternar las dos partes en grupo o rezarlas personalmente. No hay en esta ficha una obligación de publicar agradecimientos, reenviar mensajes o cumplir una cantidad determinada de repeticiones para ser escuchado.",
@@ -433,9 +433,9 @@
       "pt": "Apresente sua necessidade e peça a Deus, pela intercessão do apóstolo, luz para reconhecer os passos que você pode dar. É possível alternar as duas partes em grupo ou rezá-las pessoalmente. Esta ficha não estabelece obrigação de divulgar agradecimentos, encaminhar mensagens ou cumprir uma quantidade determinada de repetições para ser ouvido."
     },
     "source": {
-      "es": "Lc 6,16; Santuario Nacional de San Judas de los Claretianos, tradición de oración al patrono de la esperanza; Diócesis de Saint Petersburg, Prayer to St. Jude. No se verificó la edición de la abreviación.",
-      "en": "Luke 6:16; Claretian National Shrine of Saint Jude, prayer tradition honoring the patron of hope; Diocese of Saint Petersburg, Prayer to St. Jude. The abridgment’s edition was not verified.",
-      "pt": "Lc 6,16; Santuário Nacional de São Judas dos Claretianos, tradição de oração ao padroeiro da esperança; Diocese de Saint Petersburg, Prayer to St. Jude. Não se verificou a edição da abreviação."
+      "es": "Oración tradicional a san Judas Tadeo, difundida por los santuarios del santo (forma inglesa recogida por EWTN, Novena to St. Jude).",
+      "en": "Traditional prayer to Saint Jude Thaddeus, spread by the saint's shrines (English form as given by EWTN, Novena to St. Jude).",
+      "pt": "Oração tradicional a São Judas Tadeu, difundida pelos santuários do santo (forma inglesa recolhida pela EWTN, Novena to St. Jude)."
     },
     "approval": {
       "es": "",
@@ -444,9 +444,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Fórmula abreviada ya existente; autor, fecha y edición de traducción no identificados.",
-      "en": "Existing abridged formula; author, date, and translation edition unidentified.",
-      "pt": "Fórmula abreviada já existente; autor, data e edição de tradução não identificados."
+      "es": "Se sustituyó la versión abreviada por la oración tradicional completa. Inglés en su forma difundida; español y portugués son traducciones fieles de ella. Es una oración devocional, no un texto litúrgico.",
+      "en": "The abridged version was replaced with the complete traditional prayer. English in its widely used form; Spanish and Portuguese are faithful translations of it. It is a devotional prayer, not a liturgical text.",
+      "pt": "A versão abreviada foi substituída pela oração tradicional completa. Inglês na forma difundida; espanhol e português são traduções fiéis dela. É uma oração devocional, não um texto litúrgico."
     }
   },
   {
@@ -515,9 +515,9 @@
       "pt": "A invocação principal é conhecida pela Medalha Milagrosa. A capela da rue du Bac a relaciona ao relato de Catarina Labouré em 1830; não foi examinado aqui um decreto de reconhecimento dessas aparições. Essa tradição devocional deve ser distinguida do dogma da Imaculada Conceição, proclamado por Pio IX em 1854. O dogma refere-se a Maria, preservada do pecado original desde sua concepção pela graça de Cristo, não à concepção virginal de Jesus. A resposta acrescentada pelo aplicativo é outra súplica mariana, e não parte da inscrição presente na medalha."
     },
     "instructions": {
-      "es": "Reza la invocación como una petición de intercesión, especialmente al recordar la Inmaculada Concepción. Puedes añadir tu intención y un momento de silencio. No necesitas llevar una medalla para pronunciarla ni atribuir un poder automático al objeto. La segunda parte de la app puede acompañar la oración personal, sin presentarse como inscripción original.",
-      "en": "Pray the invocation as a request for intercession, especially when remembering the Immaculate Conception. You may add your intention and a moment of silence. Wearing a medal is not required to say it, and the object should not be assigned automatic power. The app’s second part may accompany personal prayer without being presented as the original inscription.",
-      "pt": "Reze a invocação como pedido de intercessão, sobretudo ao recordar a Imaculada Conceição. Você pode acrescentar sua intenção e um momento de silêncio. Não é necessário usar uma medalha para pronunciá-la, nem atribuir poder automático ao objeto. A segunda parte do aplicativo pode acompanhar a oração pessoal sem ser apresentada como inscrição original."
+      "es": "Reza la invocación como una petición de intercesión, especialmente al recordar la Inmaculada Concepción. Puedes añadir tu intención y un momento de silencio. No necesitas llevar una medalla para pronunciarla ni atribuir un poder automático al objeto.",
+      "en": "Pray the invocation as a request for intercession, especially when remembering the Immaculate Conception. You may add your intention and a moment of silence. You do not need to wear a medal to say it, nor attribute any automatic power to the object.",
+      "pt": "Reze a invocação como pedido de intercessão, especialmente ao recordar a Imaculada Conceição. Você pode acrescentar sua intenção e um momento de silêncio. Não é preciso usar uma medalha para pronunciá-la nem atribuir poder automático ao objeto."
     },
     "source": {
       "es": "Capilla de Nuestra Señora de la Medalla Milagrosa, París, «The apparitions and the Miraculous Medal», inscripción y explicación del dogma; la respuesta añadida carece de edición identificada.",
@@ -531,9 +531,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Invocación de la medalla, con respuesta adicional de la app; no se ha verificado la edición de sus traducciones.",
-      "en": "Invocation from the medal with an additional app response; the editions of its translations have not been verified.",
-      "pt": "Invocação da medalha, com resposta adicional do aplicativo; não se verificou a edição de suas traduções."
+      "es": "Inscripción de la Medalla Milagrosa, sin añadidos. Se quitó la respuesta que la app había agregado.",
+      "en": "Inscription of the Miraculous Medal, without additions. The response the app had added was removed.",
+      "pt": "Inscrição da Medalha Milagrosa, sem acréscimos. Retirou-se a resposta que o app tinha acrescentado."
     }
   },
   {

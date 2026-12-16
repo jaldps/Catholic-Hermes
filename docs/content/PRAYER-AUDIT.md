@@ -1,0 +1,130 @@
+# Auditoría de oraciones · fase 1
+
+Revisión palabra por palabra de las 98 oraciones del catálogo (68 en `PrayerAndNovenaData.kt` y 30 en `assets/prayers/extra.json`), con sus fichas y textos de reemplazo.
+
+## Criterio
+
+- **Español e inglés:** texto del *Compendio del Catecismo de la Iglesia Católica*, apéndice A (Libreria Editrice Vaticana, 2005), cuando la oración está allí.
+- **Portugués:** palabras del Compendio en portugués, con ortografía de Brasil (norma de la app), o la forma tradicional usada en Brasil.
+- **Sin texto oficial:** traducción literal del original latino o la forma tradicional más difundida, indicada como tal en la ficha.
+- **No se copiaron** traducciones litúrgicas modernas con derechos (ICEL, misales y Liturgia de las Horas de las conferencias episcopales).
+- No se inventó ninguna oración ni se atribuyó a nadie sin fuente.
+
+## Resumen
+
+- Corregidas: 23
+- Correctas: 56 (de ellas, 10 solo con el título latino corregido)
+- Pendientes de decisión: 19 (sin fuente oficial o con derechos dudosos; no se tocaron sus textos)
+
+## Pendientes para la fase 2
+
+Las marcadas como «Pendiente» en la tabla no tienen un texto oficial verificable. Quitarlas o sustituirlas es una decisión editorial, así que no se cambiaron aquí.
+
+Además, la fila «Selección abreviada» de la pantalla de Laudes (`PrayersAndNovenasScreen.kt`) debe pasar a decir «Guía de Laudes» cuando se fusione el PR #1, que toca ese archivo.
+
+## Tabla
+
+| Oración | id | Resultado | Qué se hizo | Fuente |
+|---|---|---|---|---|
+| El Credo de los Apóstoles | `creed` | Corregida | PT: «na vida eterna» sin «e», forma de Brasil. | Compendio (ES); forma brasileña (PT) |
+| El Ángelus del Señor | `angelus` | Corregida | ES al texto del Compendio («obra y gracia», «Verbo de Dios», oración final). PT: la oración final era la del misal brasileño (con derechos); se puso la tradicional. Se añadió el Gloria final. | Compendio (ES, EN, PT) |
+| Laudes · guía de la oración de la mañana | `laudes` | Corregida | Tenía un himno y un salmo parafraseados y una oración final sin fuente. Ahora es una guía de la estructura de Laudes con los textos fijos completos. | Ordenación General de la Liturgia de las Horas; Lc 1,68-79 |
+| El Acordaos (Memorare) | `memorare` | Corregida | ES y PT al texto del Compendio (antes, versiones distintas). | Compendio |
+| Alma de Cristo (Anima Christi) | `anima_christi` | Corregida | ES al Compendio; EN a la versión rimada del Compendio; PT al Compendio. | Compendio |
+| Ofrecimiento de las Obras del Día | `morning_offering` | Corregida | Estaba cortado con «…» y era una oración distinta en cada idioma. Ahora es el ofrecimiento completo del Apostolado de la Oración en los tres. | Apostolado de la Oración (EN); traducción fiel (ES, PT) |
+| Acto de Contrición (Examen de Conciencia) | `act_of_contrition` | Corregida | ES estaba abreviado (faltaba «Ayudado de tu divina gracia»); PT al Compendio. | Compendio |
+| Padre Nuestro | `our_father` | Corregida | ES: sobraba una «y» antes de «no nos dejes». PT: «O pão nosso de cada dia nos dai hoje». | Compendio (ES); forma brasileña (PT) |
+| Gloria al Padre | `glory_be` | Corregida | PT decía «por todos os séculos dos séculos», que no es la fórmula. | Compendio; forma brasileña (PT) |
+| Oración de Fátima | `fatima_prayer` | Corregida | Se quitó una respuesta que no es parte de la jaculatoria y un título en latín erróneo; texto igual al de la guía del Rosario. | Forma usual en cada idioma |
+| Reina del Cielo | `regina_caeli` | Corregida | EN y PT tenían incompleta la tercera antífona («Rejoice and be glad», «Exultai e alegrai-vos»). | Compendio (ES); forma tradicional (EN, PT) |
+| Ave, Reina de los Cielos | `ave_regina_caelorum` | Corregida | Las tres versiones eran paráfrasis y omitían dos versos. Ahora, traducción literal completa del latín. | Antífona latina; traducción literal |
+| Bajo tu amparo | `sub_tuum_praesidium` | Corregida | ES al Compendio; EN «from all dangers»; PT forma tradicional; se quitó una respuesta añadida. | Compendio (ES, EN) |
+| Acto de Fe | `act_of_faith` | Corregida | Las tres eran textos no oficiales. Ahora, el Compendio. | Compendio |
+| Acto de Esperanza | `act_of_hope` | Corregida | Igual que el acto de fe. | Compendio |
+| Acto de Caridad | `act_of_charity` | Corregida | Igual que el acto de fe. | Compendio |
+| Acción de Gracias antes de las Comidas | `grace_before_meals` | Corregida | Se quitó el inicio del Padre nuestro puesto como respuesta. | Benedic, Domine (tradicional) |
+| Acción de Gracias después de las Comidas | `grace_after_meals` | Corregida | Tenía un añadido («especialmente por esta comida») y una respuesta ajena. Ahora, traducción literal del latín. | Agimus tibi gratias (tradicional) |
+| Descanso Eterno | `eternal_rest` | Corregida | ES y PT a la forma usual; la respuesta era una paráfrasis del versículo «Fidelium animae». | Compendio; versículo tradicional |
+| Oh sagrado convite | `o_sacrum_convivium` | Corregida | La respuesta era solo media frase; ahora versículo y respuesta completos. | Antífona latina tradicional |
+| Oración de Jesús | `jesus_prayer` | Corregida | Se quitó un Gloria al Padre añadido como respuesta. | Fórmula tradicional |
+| Oración a San Judas Tadeo | `st_jude_thaddeus` | Corregida | Era una versión muy abreviada. Ahora, la oración tradicional completa. | Oración tradicional (EN); traducción fiel (ES, PT) |
+| Oración a la Inmaculada Concepción | `immaculate_conception` | Corregida | Se quitó una respuesta inventada por la app. | Inscripción de la Medalla Milagrosa |
+| Oración a San Antonio | `st_anthony` | Pendiente | Texto sin edición identificada; no es una oración tradicional conocida. Título latino corregido. | Texto actual sin edición identificada. Para distinguirlo del responsorio histórico: Si quaeris miracula, tradi… |
+| Oración de la Noche | `evening_prayer` | Pendiente | Composición sin fuente; habría que sustituirla por una oración aprobada (p. ej., de Completas) o quitarla. Título latino corregido. | Devocionarios tradicionales; Liturgia de las Horas (Completas). |
+| Quédate conmigo, Señor | `stay_with_me_lord` | Pendiente | Atribución a san Pío y edición sin verificar. | Oración de san Pío de Pietrelcina después de la comunión; edición no identificada. |
+| Oración de Navidad | `christmas_prayer` | Pendiente | Traducción tradicional de la colecta; edición no identificada. Título latino corregido. | Misal Romano, Misa de la Noche de Navidad (colecta: Deus, qui hanc sacratissimam noctem…). |
+| Oración de Apertura de la Divina Misericordia | `divine_mercy_opening_prayer` | Pendiente | Traducciones modernas del Diario de santa Faustina; los derechos de esas traducciones no están verificados. Título latino corregido. | Santa Faustina, Diario, 84, 186–187 y 1319; USCCB, Chaplet of Divine Mercy; Padres Marianos, All-Occasion Pray… |
+| Oración de Cierre de la Divina Misericordia | `divine_mercy_closing_prayer` | Pendiente | Igual que la anterior. Título latino corregido. | Santa Faustina, Diario, 950; Padres Marianos, The Chaplet of Divine Mercy, sección Optional Concluding Prayer. |
+| Oración de Pascua | `easter_prayer` | Pendiente | Traducción tradicional de la colecta; edición no identificada. Título latino corregido. | Misal Romano, Misa del Domingo de Pascua (colecta: Deus, qui hodierna die…). |
+| Dios Santo | `holy_god` | Pendiente | Igual que la anterior. Título latino corregido. | Santa Faustina, Diario, 476; Padres Marianos, The Chaplet of Divine Mercy, invocación conclusiva; para el Tris… |
+| Oración de Cuaresma | `lenten_prayer` | Pendiente | Origen no identificado; no es del Misal. Título latino corregido. | Texto de origen no identificado; no se atribuye al Misal Romano. |
+| Oración por los Difuntos | `prayer_for_the_dead` | Pendiente | Traducción de la colecta sin edición identificada. Título latino corregido. | Bonaventure Hammer, General Catholic Devotions, 1909, oraciones tras la Letanía de Todos los Santos; colecta F… |
+| Oración a San Patricio | `prayer_to_st_patrick` | Pendiente | Invocación sin fuente; no es la Coraza de san Patricio. Título latino corregido. | Texto actual sin fuente externa identificada. Para distinguir géneros: Confesión de Patricio; Lorica de atribu… |
+| Oración a Santa Rita | `prayer_to_st_rita` | Pendiente | Fórmula devocional de autor y edición no verificados. Título latino corregido. | St. Rita of Cascia, página «Novenas to St. Rita», primera novena, testimonio del formulario difundido; autor, … |
+| Oración a Santa Teresita | `prayer_to_st_therese` | Pendiente | Fórmula devocional de autor y edición no verificados. Título latino corregido. | Society of the Little Flower, «Prayers to St. Thérèse», sección My Novena Rose Prayer; no se verificó la prime… |
+| Oración de la Armadura de Dios | `armor_of_god` | Pendiente | Paráfrasis orante de Ef 6, sin autor ni edición. Título latino corregido. | Ef 6,10–18, fundamento de las imágenes; autor y edición de la adaptación orante actual no identificados. |
+| Padre Eterno | `eternal_father` | Pendiente | Igual que la anterior. Título latino corregido. | Santa Faustina, Diario, 474–476; Padres Marianos, The Chaplet of Divine Mercy, relato e instrucciones de la de… |
+| Súplica a la Inmaculada (Pío XII) | `immaculate_conception_supplication` | Pendiente | Versión abreviada de una estampa (oración de Pío XII de 1954); falta el texto íntegro. | Versión abreviada según la estampa en portugués, con ortografía corregida; traducciones propias al español e i… |
+| Conversación con Jesucristo | `conversation_with_jesus_christ` | Pendiente | Transcripción de una estampa; sin fuente eclesial. | Transcripción portuguesa y traducciones propias al español e inglés; se omite el compromiso de impresión y dis… |
+| Oración a San Expedito | `saint_expeditus_urgent_causes` | Pendiente | Transcripción de una estampa; sin fuente eclesial. | Transcripción de la oración portuguesa y traducciones propias al español e inglés; se omiten publicidad y afir… |
+| Oración a Jesús por una causa imposible | `jesus_impossible_request` | Pendiente | Texto recibido sin fuente. | Textos recibidos en español e inglés, con traducción al portugués de Brasil. |
+| Oración a San Miguel Arcángel | `st_michael` | Correcta | Sin cambios. | Preces leoninas (León XIII, 1884-1886); Inter Oecumenici (1964, §48 j); Regina Caeli de Juan Pablo II (24-4-19… |
+| Ave María | `hail_mary` | Correcta | Sin cambios. | Lc 1,28 y 1,42; Breviario Romano (1568); Enciclopedia Católica (Hail Mary). |
+| Salve | `salve_regina` | Correcta | Sin cambios. | Compendio del Catecismo, apéndice A; Liturgia de las Horas, Completas (antífona mariana); Enciclopedia Católic… |
+| Madre amorosa del Redentor | `alma_missionum` | Correcta | Sin cambios. | Santa Sede, Maria Santissima Madre di Dio, primi Vespri e Te Deum, 31 de diciembre de 2017, p. 50, latín de Al… |
+| Comunión Espiritual | `act_of_spiritual_communion` | Correcta | Sin cambios. | Redentoristas, Provincia de Baltimore, «An act of spiritual Communion», 6 de mayo de 2020; Enchiridion Indulge… |
+| Oración por la Paz de San Francisco | `peace_prayer` | Correcta | Sin cambios. | La Clochette, 1912, publicación anónima; Jack Wintz, OFM, «A Look at the Peace Prayer of St. Francis», Francis… |
+| Ven, Espíritu Santo | `come_holy_spirit` | Correcta | Sin cambios. | Misal Romano, secuencia de Pentecostés (Veni Sancte Spiritus). |
+| Ven, Espíritu Creador | `veni_creator_spiritus` | Correcta | Sin cambios. | The Raccolta, 1910, n.º 35, pp. 27–28, texto latino; Hugh Henry, Veni Creator Spiritus, The Catholic Encyclope… |
+| Ángel de Dios | `guardian_angel` | Correcta | Sin cambios. | Compendio del Catecismo, apéndice A, Ángel de Dios (Ángele Dei). |
+| Adoro te devote | `adoro_te_devote` | Correcta | Sin cambios. | The Raccolta, 1910, n.º 106, pp. 86–88, texto latino; The Catholic Encyclopedia, 1907, Adoro Te Devote; Enchir… |
+| Tantum ergo | `tantum_ergo` | Correcta | Sin cambios. | Santo Tomás de Aquino, Pange lingua eucarístico, estrofas finales; Enchiridion Indulgentiarum, 1999, concesión… |
+| Alabado sea Dios | `laudes_divinas` | Correcta | Sin cambios. | Preces Latinae, Laudes Divinae, serie latina completa; The Raccolta, 1910, n.º 426, p. 369, forma histórica má… |
+| Consagración al Sagrado Corazón de Jesús | `sacred_heart_consecration` | Correcta | Sin cambios. | León XIII, Annum sacrum, 25 de mayo de 1899, contexto de la consagración; Enchiridion Indulgentiarum, cuarta e… |
+| Oración a San José | `st_joseph` | Correcta | Sin cambios. | León XIII, Quamquam pluries, 15 de agosto de 1889; The Raccolta, 1910, n.º 308, p. 281; Enchiridion Indulgenti… |
+| Toma, Señor, y recibe (Suscipe) | `suscipe_prayer` | Correcta | Sin cambios. | San Ignacio de Loyola, Ejercicios espirituales, 230–234; Santa Cruz de Madrid, material EELoyola, cita de 234;… |
+| Signarse (Signo de la Cruz) | `signarse` | Correcta | Sin cambios. | Mt 28,19; Misal Romano. |
+| Persignarse | `persignarse` | Correcta | Sin cambios. | Nm 6,24-26; Misal Romano (bendición). |
+| Bendita sea tu pureza | `bendita_sea_tu_pureza` | Correcta | Sin cambios. | Diócesis de Jaén, «Carta del Obispo: ¡Bendita sea tu pureza!», 7 de diciembre de 2018. Testimonio del uso devo… |
+| Credo Niceno-Constantinopolitano | `nicene_creed` | Correcta | Sin cambios. | Compendio del Catecismo, Símbolo niceno-constantinopolitano. |
+| Ven, ven, Emmanuel (Antífonas del Adviento) | `advent_antiphons` | Correcta | Sin cambios. | Antiphonae majores, texto latino en compilación de Adam McCune, con referencia a Patrologia Latina 78, pp. 732… |
+| Cántico de Simeón | `canticle_of_simeon` | Correcta | Texto sin cambios; se corrigió el título latino, que era la primera línea entera o una retrotraducción. | Lc 2,29-32; Liturgia de las Horas, Completas. |
+| Cántico de Zacarías | `canticle_of_zechariah` | Correcta | Texto sin cambios; se corrigió el título latino, que era la primera línea entera o una retrotraducción. | Lc 1,68-79; Liturgia de las Horas, Laudes. |
+| Corona de San Miguel Arcángel | `chaplet_of_st_michael` | Correcta | Texto sin cambios; se corrigió el título latino, que era la primera línea entera o una retrotraducción. | The Raccolta, Burns & Oates/Benziger, 1910, n.º 291, Angelical Crown, pp. 261–263. |
+| Yo pecador (Confiteor) | `confiteor` | Correcta | Texto sin cambios; se corrigió el título latino, que era la primera línea entera o una retrotraducción. | Misal Romano, Ordinario de la Misa, acto penitencial; Ordenación General del Misal Romano, 51; USCCB, Newslett… |
+| Letanía de Loreto | `litany_of_loreto` | Correcta | Texto sin cambios; se corrigió el título latino, que era la primera línea entera o una retrotraducción. | The Raccolta, 1910, n.º 189, pp. 168–170; Santa Sede, Santo Rosario, Letanía lauretana; Congregación para el C… |
+| Letanía del Sagrado Corazón | `litany_of_the_sacred_heart` | Correcta | Texto sin cambios; se corrigió el título latino, que era la primera línea entera o una retrotraducción. | Bonaventure Hammer, General Catholic Devotions, 1909, Litany of the Sacred Heart of Jesus; Project Gutenberg 3… |
+| Magnificat | `magnificat` | Correcta | Texto sin cambios; se corrigió el título latino, que era la primera línea entera o una retrotraducción. | Lc 1,46-55; Liturgia de las Horas, Vísperas. |
+| Oración ante el Crucifijo | `prayer_before_crucifix` | Correcta | Texto sin cambios; se corrigió el título latino, que era la primera línea entera o una retrotraducción. | Enchiridion Indulgentiarum, cuarta edición, 1999, concesión 8, texto En ego, o bone et dulcissime Iesu; Sal 22… |
+| Señal de la Cruz | `sign_of_the_cross` | Correcta | Texto sin cambios; se corrigió el título latino, que era la primera línea entera o una retrotraducción. | Mt 28,19; Liturgia de las Horas y Misal Romano. |
+| Te Deum | `te_deum` | Correcta | Texto sin cambios; se corrigió el título latino, que era la primera línea entera o una retrotraducción. | The Catholic Encyclopedia, «Te Deum», discusión de la autoría y de los testimonios; Enchiridion Indulgentiarum… |
+| Letanía de San José | `litany_of_st_joseph` | Correcta | Sin cambios. | Traducción propia del formulario latino tradicional con las invocaciones de 2021, cotejada con la edición ingl… |
+| Letanía del Santísimo Nombre de Jesús | `litany_of_the_holy_name` | Correcta | Sin cambios. | Traducción propia y fiel del formulario latino de dominio público, según la Raccolta de 1910. Catholic Hermes,… |
+| Letanía de la Preciosísima Sangre | `litany_of_the_precious_blood` | Correcta | Sin cambios. | Traducción propia del formulario latino tradicional, sin copiar una traducción litúrgica moderna. Catholic Her… |
+| Salve, estrella del mar | `ave_maris_stella` | Correcta | Sin cambios. | Traducción propia del himno latino de dominio público, en siete estrofas, sin pretensión de versión métrica of… |
+| Estaba la Madre dolorosa | `stabat_mater` | Correcta | Sin cambios. | Traducción propia y completa de la forma latina de dominio público de la Raccolta de 1910; no es una traducció… |
+| Todo tuyo · fórmula montfortiana breve | `montfort_short_consecration` | Correcta | Sin cambios. | Traducción propia de la fórmula latina montfortiana documentada, de origen anterior al siglo XX. Catholic Herm… |
+| Oración de Santo Tomás antes del estudio | `thomas_before_study` | Correcta | Sin cambios. | Traducción propia y fiel del texto latino tradicional de dominio público. Catholic Hermes, 2026. No se copió l… |
+| Acción de gracias de Santo Tomás | `thomas_after_communion` | Correcta | Sin cambios. | Traducción propia del formulario latino tradicional de dominio público. Catholic Hermes, 2026. No es una tradu… |
+| Preparación para la Comunión · atribuida a San Ambrosio | `ambrose_before_mass` | Correcta | Sin cambios. | Traducción propia completa del formulario latino tradicional de dominio público. Catholic Hermes, 2026. No se … |
+| Nada te turbe | `nada_te_turbe` | Correcta | Sin cambios. | Estrofa española tradicional de dominio público; se conserva íntegra. Las versiones inglesa y portuguesa son t… |
+| Cántico de las criaturas | `canticle_of_creatures` | Correcta | Sin cambios. | Traducción propia completa del original umbro medieval de dominio público (Catholic Hermes, 2026). |
+| Oración cuaresmal atribuida a san Efrén | `ephrem_lenten_prayer` | Correcta | Sin cambios. | Traducción propia del original griego antiguo de dominio público (Catholic Hermes, 2026), sin la variante entr… |
+| Oración por el Papa | `oremus_pro_pontifice` | Correcta | Sin cambios. | Traducción propia del original antiguo de dominio público (Catholic Hermes, 2026); no es una traducción litúrg… |
+| Invocación de la medalla de San Benito | `benedict_medal_prayer` | Correcta | Sin cambios. | Traducción propia del original antiguo de dominio público (Catholic Hermes, 2026); no es una traducción litúrg… |
+| Ángel de Dios · latín | `angele_dei_latin` | Correcta | Sin cambios. | Original latino de dominio público, conservado deliberadamente en las tres interfaces; explicaciones traducida… |
+| Salve · latín | `salve_regina_latin` | Correcta | Sin cambios. | Original latino de dominio público, conservado deliberadamente en las tres interfaces; explicaciones traducida… |
+| Alma de Cristo · latín | `anima_christi_latin` | Correcta | Sin cambios. | Original latino de dominio público, conservado deliberadamente en las tres interfaces; explicaciones traducida… |
+| Bendición de la mesa · latín | `benedic_domine_latin` | Correcta | Sin cambios. | Original latino de dominio público, conservado deliberadamente en las tres interfaces; explicaciones traducida… |
+| Al comenzar una tarea | `actiones_nostras` | Correcta | Sin cambios. | Traducción propia del original antiguo de dominio público (Catholic Hermes, 2026); no es una traducción litúrg… |
+| Visita, Señor, este hogar | `visita_quaesumus` | Correcta | Sin cambios. | Traducción propia del original antiguo de dominio público (Catholic Hermes, 2026); no es una traducción litúrg… |
+| Antes de una reunión · Adsumus | `adsumus_full` | Correcta | Sin cambios. | Traducción propia del original latino antiguo de dominio público (Catholic Hermes, 2026); no es una traducción… |
+| Oh Víctima salvadora | `o_salutaris_hostia` | Correcta | Sin cambios. | Traducción propia del original latino antiguo de dominio público (Catholic Hermes, 2026); no es una traducción… |
+| Pan de los ángeles | `panis_angelicus` | Correcta | Sin cambios. | Traducción propia del original latino antiguo de dominio público (Catholic Hermes, 2026); no es una traducción… |
+| Hiere mi alma con tu amor | `transfige_dulcissime` | Correcta | Sin cambios. | Traducción propia del original latino antiguo de dominio público (Catholic Hermes, 2026); no es una traducción… |
+| Para estudiar con recta intención | `concede_mihi_short` | Correcta | Sin cambios. | Traducción propia del original latino antiguo de dominio público (Catholic Hermes, 2026); no es una traducción… |
+| Súplica a Nuestra Señora de la Medalla Milagrosa | `miraculous_medal_supplication` | Correcta | Sin cambios. | Transcripción de la estampa en portugués y traducciones propias al español e inglés. Las repeticiones y la inv… |
+
+## Nota sobre el Rosario
+
+Las guías del Rosario y de la Coronilla de la Misericordia (`RosaryScreen.kt`) ya usaban textos completos. Los campos con «…» de `RosaryDecade` en `PrayerAndNovenaData.kt` no se muestran en la app.
