@@ -601,10 +601,17 @@ class FullAppScreenshotTest {
                         AppDestination.LICENSES -> detail("reader") {
                             compose.onNodeWithTag("license_plus_jakarta").performClick()
                         }
-                        AppDestination.MORE -> detail("licenses_entry") {
-                            // Landscape: the right column is a plain scroll container (no lazy index), so scroll the row itself.
-                            if (landscape) compose.onNodeWithTag("settings_licenses").performScrollTo()
-                            else compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("settings_licenses"))
+                        AppDestination.MORE -> {
+                            detail("licenses_entry") {
+                                // Landscape: the right column is a plain scroll container (no lazy index), so scroll the row itself.
+                                if (landscape) compose.onNodeWithTag("settings_licenses").performScrollTo()
+                                else compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("settings_licenses"))
+                            }
+                            // The closing dedication under the version line.
+                            detail("footer") {
+                                if (landscape) compose.onNodeWithTag("more_invocation").performScrollTo()
+                                else compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("more_version"))
+                            }
                         }
                         AppDestination.HABITS_VIRTUES -> if (landscape) detail("checklist") {
                             compose.onNodeWithTag("app_page_panel").performSemanticsAction(SemanticsActions.ScrollBy) { scroll ->

@@ -249,6 +249,7 @@ fun MoreScreen(
                     }
                     AppSectionHeader(pick("Ajustes", "Settings", "Ajustes"))
                     EntryGroup(settings + information, currentLanguage, modeFallback)
+                    MoreFooter(currentLanguage, Modifier.padding(vertical = 20.dp))
                   }
                 }
             }
@@ -336,16 +337,7 @@ fun MoreScreen(
             EntryGroup(settings + information, currentLanguage, modeFallback)
         }
         item(key = "more_footer") {
-            Text(
-                text = "Catholic1 · ${pick("Versión", "Version", "Versão")} ${BuildConfig.VERSION_NAME}",
-                style = styles.footnote,
-                color = p.textSecondary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = design.spacing.gutter, vertical = 20.dp)
-                    .testTag("more_version")
-            )
+            MoreFooter(currentLanguage, Modifier.padding(horizontal = design.spacing.gutter, vertical = 20.dp))
         }
     }
 
@@ -671,5 +663,54 @@ private fun EntryRow(
                     .background(p.separator)
             )
         }
+    }
+}
+
+
+/**
+ * Version line, then the closing dedication (owner, December 2026): a Latin motto and the
+ * Miraculous Medal invocation in the app language, set in EB Garamond true italics.
+ */
+@Composable
+private fun MoreFooter(language: AppLanguage, modifier: Modifier = Modifier) {
+    val design = LocalAppDesign.current
+    val p = design.palette
+    val styles = LocalAppTextStyles.current
+    val serifItalic = styles.footnote.copy(
+        fontFamily = com.example.ui.theme.AppFonts.EbGaramond,
+        fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
+        fontSize = styles.footnote.fontSize * 1.15f,
+        lineHeight = styles.footnote.fontSize * 1.6f
+    )
+    val invocation = when (language) {
+        AppLanguage.ES -> "Oh María sin pecado concebida, ruega por nosotros que recurrimos a Vos."
+        AppLanguage.EN -> "O Mary, conceived without sin, pray for us who have recourse to thee."
+        AppLanguage.PT -> "Ó Maria concebida sem pecado, rogai por nós que recorremos a vós."
+    }
+    val version = when (language) { AppLanguage.ES -> "Versión"; AppLanguage.EN -> "Version"; AppLanguage.PT -> "Versão" }
+    Column(modifier.fillMaxWidth(), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+        Text(
+            text = "Catholic1 · $version ${BuildConfig.VERSION_NAME}",
+            style = styles.footnote,
+            color = p.textSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().testTag("more_version")
+        )
+        Spacer(Modifier.height(12.dp))
+        Text(
+            text = "Ad maiorem Dei gloriam.\nDeo gratias! 🙏✝️",
+            style = serifItalic,
+            color = p.accent,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().testTag("more_dedication")
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = invocation,
+            style = serifItalic,
+            color = p.textSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).testTag("more_invocation")
+        )
     }
 }
