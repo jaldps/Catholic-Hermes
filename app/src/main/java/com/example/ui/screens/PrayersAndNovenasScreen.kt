@@ -1348,7 +1348,7 @@ internal fun PrayerDetailView(
     val styles = LocalAppTextStyles.current
     val p = design.palette
     val context = LocalContext.current
-    var showReading by remember { mutableStateOf(false) }
+    var showReading by rememberSaveable { mutableStateOf(false) }
     val title = prayer.title.get(currentLanguage)
     AppInlineTitle(title)
     val leader = prayer.leaderText.get(currentLanguage)
@@ -2620,7 +2620,7 @@ internal fun NovenaDayView(
     val styles = LocalAppTextStyles.current
     val p = design.palette
     val context = LocalContext.current
-    var showReading by remember { mutableStateOf(false) }
+    var showReading by rememberSaveable { mutableStateOf(false) }
     AppHideTabBar()
     if (novena.editoriallySuspended()) {
         AppInlineTitle(novena.title.get(currentLanguage))

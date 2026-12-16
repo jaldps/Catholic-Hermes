@@ -80,16 +80,20 @@ internal fun HistoryRoot(
     repository: CatholicDataRepository,
     language: AppLanguage,
     nav: DoctrineNav,
-    spec: RootSpec
+    spec: RootSpec,
+    headerItem: (@Composable () -> Unit)? = null,
+    onSelect: ((String) -> Unit)? = null
 ) {
     val state = rememberLazyListState()
     val items = remember(repository) { timelineItems(repository) }
+    // Beside a detail pane (landscape phone) a row also tells the pane which entry to show.
+    val open: (String) -> Unit = { key -> nav.open(key); onSelect?.invoke(key) }
     LazyColumn(
         state = state,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = LocalBottomPad.current)
     ) {
-        item(key = "hero", contentType = "hero") { RootHeader(spec) }
+        item(key = "hero", contentType = "hero") { if (headerItem != null) headerItem() else RootHeader(spec) }
         item(key = "timeline_heading") {
             SectionHeader(language.tr("Cronología", "Timeline", "Cronologia"), topGap = 8.dp)
         }
@@ -104,7 +108,7 @@ internal fun HistoryRoot(
                 is TimelineItem.Epoch -> {
                     val epoch = repository.churchHistoryEpochs[item.dataIndex]
                     TimelineRow(first, last, nodeY = 30.dp, node = { EpochNode() }) {
-                        EpochCard(epoch, language) { nav.open("epoch:${item.dataIndex}") }
+                        EpochCard(epoch, language) { open("epoch:${item.dataIndex}") }
                     }
                 }
                 is TimelineItem.Schism -> {
@@ -115,7 +119,7 @@ internal fun HistoryRoot(
                             title = schism.title.get(language),
                             language = language,
                             tag = "schism_row_${schism.id}"
-                        ) { nav.open("schism:${item.dataIndex}") }
+                        ) { open("schism:${item.dataIndex}") }
                     }
                 }
             }

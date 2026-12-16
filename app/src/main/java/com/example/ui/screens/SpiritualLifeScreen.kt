@@ -1405,6 +1405,7 @@ private fun StationsPage(
     val pager = rememberPagerState { stations.size }
     val scope = rememberCoroutineScope()
     val current = pager.currentPage.coerceIn(stations.indices)
+    val landscape = com.example.ui.design.appIsLandscapePhone()
 
     Box(Modifier.fillMaxSize()) {
         HorizontalPager(
@@ -1418,11 +1419,18 @@ private fun StationsPage(
                 label = label,
                 hero = hero,
                 language = language,
-                bottomPadding = dock + 140.dp
+                bottomPadding = if (landscape) dock + 24.dp else dock + 140.dp,
+                landscape = landscape
             )
         }
         Box(
-            Modifier
+            if (landscape) {
+                // Landscape phone: the controls sit at the foot of the station's image, so no veil covers the text.
+                Modifier
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth(0.46f)
+                    .padding(bottom = dock + 20.dp)
+            } else Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
                 .background(Brush.verticalGradient(listOf(Color.Transparent, p.canvasBottom.copy(alpha = 0.94f))))
@@ -1452,7 +1460,8 @@ private fun StationPage(
     label: String,
     hero: String?,
     language: AppLanguage,
-    bottomPadding: androidx.compose.ui.unit.Dp
+    bottomPadding: androidx.compose.ui.unit.Dp,
+    landscape: Boolean = false
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -1467,48 +1476,88 @@ private fun StationPage(
         "Station ${TextFormat.roman(station.stationNumber)} of ${TextFormat.roman(total)}",
         "Estação ${TextFormat.roman(station.stationNumber)} de ${TextFormat.roman(total)}"
     )
+    val stationArt = rememberFirstAsset(
+        "heroes/viacrucis/station_%02d.jpg".format(station.stationNumber),
+        *listOfNotNull(hero).toTypedArray()
+    )
+    if (landscape) {
+        // Landscape phone: the landscape header draws no art, so the station's image gets the left column (with the
+        // controls at its foot) and the text scrolls on its own on the right.
+        val statusTop = com.example.ui.design.statusBarHeight()
+        val art = com.example.ui.design.rememberAssetBitmap(stationArt, 720)
+        Row(Modifier.fillMaxSize().testTag("via_crucis_station_landscape")) {
+            Box(
+                Modifier.weight(0.46f).fillMaxHeight()
+                    .padding(start = design.spacing.gutter, end = 12.dp, top = statusTop + 8.dp, bottom = 12.dp)
+                    .clip(design.shapes.card)
+                    .background(p.separator)
+            ) {
+                if (art != null) androidx.compose.foundation.Image(
+                    bitmap = art,
+                    contentDescription = null,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    alignment = Alignment.TopCenter,
+                    modifier = Modifier.matchParentSize()
+                )
+            }
+            LazyColumn(Modifier.weight(0.54f).fillMaxHeight(), contentPadding = PaddingValues(bottom = bottomPadding)) {
+                item {
+                    AppDetailHeader(
+                        title = stationDisplayTitle(station.title.get(language)),
+                        eyebrow = label
+                    )
+                }
+                item { StationText(station, total, language, roman, progress) }
+            }
+        }
+        return
+    }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = bottomPadding)) {
         item {
             AppDetailHeader(
                 title = stationDisplayTitle(station.title.get(language)),
-                assetPath = rememberFirstAsset(
-                    "heroes/viacrucis/station_%02d.jpg".format(station.stationNumber),
-                    *listOfNotNull(hero).toTypedArray()
-                ),
+                assetPath = stationArt,
                 eyebrow = label,
                 imageHeight = 200.dp
             )
         }
-        item {
-            Column(Modifier.padding(horizontal = design.spacing.gutter)) {
-                Text(roman, style = styles.footnote, color = p.textSecondary)
+        item { StationText(station, total, language, roman, progress) }
+    }
+}
+
+/** The station's numbering, Scripture, meditation and prayer: the same in both orientations. */
+@Composable
+private fun StationText(station: ViaCrucisStation, total: Int, language: AppLanguage, roman: String, progress: String) {
+    val design = LocalAppDesign.current
+    val p = design.palette
+    val styles = LocalAppTextStyles.current
+    Column(Modifier.padding(horizontal = design.spacing.gutter)) {
+        Text(roman, style = styles.footnote, color = p.textSecondary)
+        Spacer(Modifier.height(8.dp))
+        Box(Modifier.semantics { stateDescription = progress }) {
+            AppProgressBar(station.stationNumber.toFloat() / total, height = 2.dp)
+        }
+        Spacer(Modifier.height(design.spacing.sectionGap))
+        Column(
+            Modifier.widthIn(max = design.spacing.readingMaxWidth),
+            verticalArrangement = Arrangement.spacedBy(22.dp)
+        ) {
+            Text(
+                station.scripture.get(language),
+                style = styles.reading.copy(fontStyle = FontStyle.Italic),
+                color = p.textSecondary
+            )
+            Text(station.meditation.get(language), style = styles.reading, color = p.textPrimary)
+        }
+        Spacer(Modifier.height(design.spacing.sectionGap - 4.dp))
+        AppGlassSurface(
+            Modifier.fillMaxWidth(),
+            contentPadding = PaddingValues(design.spacing.cardPadding)
+        ) {
+            Column {
+                Text(language.pick("Oración", "Prayer", "Oração"), style = styles.eyebrow, color = p.textSecondary)
                 Spacer(Modifier.height(8.dp))
-                Box(Modifier.semantics { stateDescription = progress }) {
-                    AppProgressBar(station.stationNumber.toFloat() / total, height = 2.dp)
-                }
-                Spacer(Modifier.height(design.spacing.sectionGap))
-                Column(
-                    Modifier.widthIn(max = design.spacing.readingMaxWidth),
-                    verticalArrangement = Arrangement.spacedBy(22.dp)
-                ) {
-                    Text(
-                        station.scripture.get(language),
-                        style = styles.reading.copy(fontStyle = FontStyle.Italic),
-                        color = p.textSecondary
-                    )
-                    Text(station.meditation.get(language), style = styles.reading, color = p.textPrimary)
-                }
-                Spacer(Modifier.height(design.spacing.sectionGap - 4.dp))
-                AppGlassSurface(
-                    Modifier.fillMaxWidth(),
-                    contentPadding = PaddingValues(design.spacing.cardPadding)
-                ) {
-                    Column {
-                        Text(language.pick("Oración", "Prayer", "Oração"), style = styles.eyebrow, color = p.textSecondary)
-                        Spacer(Modifier.height(8.dp))
-                        Text(station.prayer.get(language), style = styles.reading, color = p.textPrimary)
-                    }
-                }
+                Text(station.prayer.get(language), style = styles.reading, color = p.textPrimary)
             }
         }
     }
