@@ -2550,8 +2550,8 @@
     "category": "MORNING_NIGHT",
     "leaderText": {
       "es": "Salva nos, Domine, vigilantes, custodi nos dormientes; ut vigilemus cum Christo, et requiescamus in pace.\n\nSálvanos, Señor, despiertos, protégenos mientras dormimos, para que velemos con Cristo y descansemos en paz.",
-      "en": "Salva nos, Domine, vigilantes, custodi nos dormientes; ut vigilemus cum Christo, et requiescamus in pace.\n\nSave us, Lord, while we are awake; protect us while we sleep; that we may keep watch with Christ and rest with him in peace.",
-      "pt": "Salva nos, Domine, vigilantes, custodi nos dormientes; ut vigilemus cum Christo, et requiescamus in pace.\n\nSalvai-nos, Senhor, acordados, guardai-nos dormindo, para que vigiemos com Cristo e repousemos em paz."
+      "en": "Salva nos, Domine, vigilantes, custodi nos dormientes; ut vigilemus cum Christo, et requiescamus in pace.\n\nProtect us, Lord, as we stay awake; watch over us as we sleep, that awake, we may keep watch with Christ, and asleep, rest in his peace.",
+      "pt": "Salva nos, Domine, vigilantes, custodi nos dormientes; ut vigilemus cum Christo, et requiescamus in pace.\n\nSalvai-nos, Senhor, quando velamos, guardai-nos também quando dormimos! Nossa mente vigie com o Cristo, nosso corpo repouse em sua paz!"
     },
     "responseText": null,
     "whenToPray": {
@@ -2577,7 +2577,7 @@
     },
     "source": {
       "es": "Liturgia de las Horas, Completas, antífona del cántico de Simeón.",
-      "en": "Liturgy of the Hours, Compline, antiphon of the Canticle of Simeon.",
+      "en": "Liturgy of the Hours, Night Prayer, antiphon of the Canticle of Simeon.",
       "pt": "Liturgia das Horas, Completas, antífona do cântico de Simeão."
     },
     "approval": {
@@ -2587,9 +2587,274 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Original latino de dominio público, seguido de una traducción propia y literal (Catholic Hermes, 2026). No es traducción litúrgica oficial: para este texto no hay una versión oficial de uso común.",
-      "en": "Public-domain Latin original followed by our own literal translation (Catholic Hermes, 2026). It is not an official liturgical translation: no official version of this text is in common use.",
-      "pt": "Original latino de domínio público, seguido de tradução própria e literal (Catholic Hermes, 2026). Não é tradução litúrgica oficial: não há versão oficial deste texto de uso comum."
+      "es": "Original latino seguido de la antífona de la Liturgia de las Horas en español.",
+      "en": "Latin original followed by the antiphon as in the English Liturgy of the Hours.",
+      "pt": "Original latino seguido da antífona da Liturgia das Horas em português."
+    }
+  },
+  {
+    "id": "guadalupe_jpii",
+    "title": {
+      "es": "Oración a la Virgen de Guadalupe (san Juan Pablo II)",
+      "en": "Prayer to Our Lady of Guadalupe (St John Paul II)",
+      "pt": "Oração a Nossa Senhora de Guadalupe (São João Paulo II)"
+    },
+    "latinTitle": null,
+    "category": "MARIAN",
+    "leaderText": {
+      "es": "¡Oh Virgen Inmaculada, Madre del verdadero Dios y Madre de la Iglesia! Tú, que desde este lugar manifiestas tu clemencia y tu compasión a todos los que solicitan tu amparo; escucha la oración que con filial confianza te dirigimos, y preséntala ante tu Hijo Jesús, único Redentor nuestro.\n\nMadre de misericordia, Maestra del sacrificio escondido y silencioso, a Ti, que sales al encuentro de nosotros, los pecadores, te consagramos en este día todo nuestro ser y todo nuestro amor. Te consagramos también nuestra vida, nuestros trabajos, nuestras alegrías, nuestras enfermedades y nuestros dolores.\n\nDa la paz, la justicia y la prosperidad a nuestros pueblos; ya que todo lo que tenemos y somos lo ponemos bajo tu cuidado, Señora y Madre nuestra.\n\nQueremos ser totalmente tuyos y recorrer contigo el camino de una plena fidelidad a Jesucristo en su Iglesia: no nos sueltes de tu mano amorosa.\n\nVirgen de Guadalupe, Madre de las Américas, te pedimos por todos los obispos, para que conduzcan a los fieles por senderos de intensa vida cristiana, de amor y de humilde servicio a Dios y a las almas.\n\nContempla esta inmensa mies, e intercede para que el Señor infunda hambre de santidad en todo el Pueblo de Dios, y otorgue abundantes vocaciones de sacerdotes y religiosos, fuertes en la fe y celosos dispensadores de los misterios de Dios.\n\nConcede a nuestros hogares la gracia de amar y de respetar la vida que comienza, con el mismo amor con el que concebiste en tu seno la vida del Hijo de Dios. Virgen Santa María, Madre del Amor Hermoso, protege a nuestras familias, para que estén siempre muy unidas, y bendice la educación de nuestros hijos.\n\nEsperanza nuestra, míranos con compasión, enséñanos a ir continuamente a Jesús y, si caemos, ayúdanos a levantarnos, a volver a Él, mediante la confesión de nuestras culpas y pecados en el sacramento de la penitencia, que trae sosiego al alma.\n\nTe suplicamos que nos concedas un amor muy grande a todos los santos sacramentos, que son como las huellas que tu Hijo nos dejó en la tierra.\n\nAsí, Madre Santísima, con la paz de Dios en la conciencia, con nuestros corazones libres de mal y de odios, podremos llevar a todos la verdadera alegría y la verdadera paz, que vienen de tu Hijo, nuestro Señor Jesucristo, que con Dios Padre y con el Espíritu Santo, vive y reina por los siglos de los siglos.\n\nAmén.",
+      "en": "O Immaculate Virgin, Mother of the true God and Mother of the Church! You, who from this place reveal your clemency and your pity to all those who ask for your protection, hear the prayer that we address to you with filial trust, and present it to your Son Jesus, our sole Redeemer.\n\nMother of Mercy, Teacher of hidden and silent sacrifice, to you, who come to meet us sinners, we dedicate on this day all our being and all our love. We also dedicate to you our life, our work, our joys, our infirmities and our sorrows.\n\nGrant peace, justice and prosperity to our peoples; for we entrust to your care all that we have and all that we are, our Lady and Mother.\n\nWe wish to be entirely yours and to walk with you along the way of complete faithfulness to Jesus Christ in His Church; hold us always with your loving hand.\n\nVirgin of Guadalupe, Mother of the Americas, we pray to you for all the Bishops, that they may lead the faithful along paths of intense Christian life, of love and humble service of God and souls.\n\nContemplate this immense harvest, and intercede with the Lord that He may instill a hunger for holiness in the whole people of God, and grant abundant vocations of priests and religious, strong in the faith and zealous dispensers of God’s mysteries.\n\nGrant to our homes the grace of loving and respecting life in its beginnings, with the same love with which you conceived in your womb the life of the Son of God. Blessed Virgin Mary, protect our families, so that they may always be united, and bless the upbringing of our children.\n\nOur hope, look upon us with compassion, teach us to go continually to Jesus and, if we fall, help us to rise again, to return to Him, by means of the confession of our faults and sins in the Sacrament of Penance, which gives peace to the soul.\n\nWe beg you to grant us a great love for all the holy Sacraments, which are, as it were, the signs that your Son left us on earth.\n\nThus, Most Holy Mother, with the peace of God in our conscience, with our hearts free from evil and hatred, we will be able to bring to all true joy and true peace, which come to us from your son, our Lord Jesus Christ, who with God the Father and the Holy Spirit, lives and reigns for ever and ever.\n\nAmen.",
+      "pt": "Ó Virgem Imaculada, Mãe do verdadeiro Deus e Mãe da Igreja! Vós, que, deste lugar, manifestais a vossa clemência e a vossa compaixão por todos os que imploram o vosso amparo: ouvi a oração que com filial confiança Vos dirigimos e apresentai-a ao vosso Filho Jesus, único Redentor nosso.\n\nMãe de misericórdia, Mestra do sacrifício escondido e silencioso, a Vós, que vindes ao encontro de nós todos, pecadores, consagramos, neste dia, todo o nosso ser e todo o nosso amor. Consagramo-Vos também a nossa vida, os nossos trabalhos, as nossas alegrias, as nossas doenças e os nossos sofrimentos.\n\nDai a paz, a justiça e a prosperidade aos nossos povos, já que tudo o que nós temos e o que somos o deixamos ao vosso cuidado, Mãe e Senhora nossa.\n\nQueremos ser totalmente vossos e convosco desejamos percorrer o caminho de uma fidelidade plena a Jesus Cristo na sua Igreja: não nos deixeis desprender da vossa mão amorosa.\n\nVirgem de Guadalupe, Mãe das Américas, pedimo-Vos por todos os Bispos, a fim de que eles conduzam os fiéis por veredas de intensa vida cristã, de amor e de humilde serviço a Deus e às almas.\n\nContemplai esta seara imensa e intercedei por que o Senhor infunda fome de santidade em todo o Povo de Deus e conceda abundantes vocações de sacerdotes e religiosos, fortes na fé e zelosos dispensadores dos mistérios de Deus.\n\nConcedei aos nossos lares a graça de amarem e respeitarem a vida nascente, com o mesmo amor com que Vós em vosso seio concebestes a vida do Filho de Deus. Virgem Santa Maria, Mãe do Amor Formoso, protegei as nossas famílias, para que elas estejam sempre muito unidas, e abençoai a educação dos nossos filhos.\n\nEsperança nossa, olhai-nos com compaixão, ensinai-nos a ir continuamente para Jesus e, se cairmos, ajudai-nos a levantarmo-nos e a voltarmos para Ele, mediante a confissão das nossas culpas e dos nossos pecados no sacramento da Penitência, que traz sossego à alma.\n\nSuplicamo-Vos que nos concedais um amor muito grande a todos os santos Sacramentos, que são como que as marcas que o Vosso Filho nos deixou na terra.\n\nAssim, nossa Mãe Santíssima, com a paz de Deus na consciência, com os nossos corações livres do mal e de ódios, poderemos levar a todos a alegria verdadeira e a verdadeira paz, as quais vêm do Vosso Filho, Nosso Senhor Jesus Cristo, que, com Deus Pai e com o Espírito Santo, vive e reina pelos séculos dos séculos.\n\nÁmen."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "El 12 de diciembre, fiesta de la Virgen de Guadalupe, patrona de América, y para pedir por la familia, los pueblos y las vocaciones.",
+      "en": "On 12 December, feast of Our Lady of Guadalupe, patroness of the Americas, and to pray for families, nations and vocations.",
+      "pt": "No dia 12 de dezembro, festa de Nossa Senhora de Guadalupe, padroeira da América, e para rezar pela família, pelos povos e pelas vocações."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "marian",
+      "family",
+      "peace"
+    ],
+    "history": {
+      "es": "En diciembre de 1531 la Virgen se apareció en el cerro del Tepeyac, cerca de la Ciudad de México, al indígena san Juan Diego, y dejó su imagen impresa en su tilma. Desde entonces la Virgen de Guadalupe es la gran devoción de México y de toda América. San Juan Pablo II rezó esta oración en la basílica de Guadalupe el 27 de enero de 1979, en el primer viaje de su pontificado. En ella consagra a María la vida de los pueblos, pide por los obispos, las vocaciones, las familias y los hijos, y por la gracia de la confesión.",
+      "en": "In December 1531 Our Lady appeared on Tepeyac hill, near Mexico City, to the indigenous St Juan Diego, and left her image imprinted on his cloak. Since then Our Lady of Guadalupe has been the great devotion of Mexico and of all the Americas. St John Paul II prayed this prayer at the basilica of Guadalupe on 27 January 1979, on the first journey of his pontificate. In it he consecrates the life of the peoples to Mary, and prays for bishops, vocations, families and children, and for the grace of confession.",
+      "pt": "Em dezembro de 1531 Nossa Senhora apareceu no monte Tepeyac, perto da Cidade do México, ao indígena São João Diego, e deixou a sua imagem impressa no seu manto. Desde então Nossa Senhora de Guadalupe é a grande devoção do México e de toda a América. São João Paulo II rezou esta oração na basílica de Guadalupe a 27 de janeiro de 1979, na primeira viagem do seu pontificado. Nela consagra a Maria a vida dos povos e pede pelos bispos, pelas vocações, pelas famílias e pelos filhos, e pela graça da confissão."
+    },
+    "instructions": {
+      "es": "Rézala ante una imagen de la Virgen de Guadalupe, sobre todo el 12 de diciembre o durante la novena que la precede. En familia, pueden repartirse los párrafos y decir juntos el último. Si es larga para un día cualquiera, el párrafo que pide por las familias se puede rezar solo.",
+      "en": "Pray it before an image of Our Lady of Guadalupe, especially on 12 December or during the novena before it. As a family, you can share out the paragraphs and say the last one together. If it is long for an ordinary day, the paragraph for families can be prayed on its own.",
+      "pt": "Reza-a diante de uma imagem de Nossa Senhora de Guadalupe, sobretudo a 12 de dezembro ou durante a novena que a precede. Em família, podem repartir os parágrafos e dizer juntos o último. Se for longa para um dia qualquer, o parágrafo pelas famílias pode rezar-se sozinho."
+    },
+    "source": {
+      "es": "San Juan Pablo II, oración a la Virgen de Guadalupe, México, enero de 1979; texto de vatican.va.",
+      "en": "St John Paul II, prayer to Our Lady of Guadalupe, Mexico, January 1979; English text from the USCCB.",
+      "pt": "São João Paulo II, oração a Nossa Senhora de Guadalupe, México, janeiro de 1979; texto de vatican.va."
+    },
+    "approval": {
+      "es": "Oración compuesta por san Juan Pablo II.",
+      "en": "Prayer composed by St John Paul II.",
+      "pt": "Oração composta por São João Paulo II."
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Texto de vatican.va, con dos erratas evidentes del original corregidas.",
+      "en": "Text as published by the U.S. Conference of Catholic Bishops; it omits the title Mother of Fair Love found in other languages.",
+      "pt": "Texto de vatican.va, na versão portuguesa publicada pela Santa Sé."
+    }
+  },
+  {
+    "id": "veni_sancte_spiritus_sequence",
+    "title": {
+      "es": "Secuencia de Pentecostés (Veni, Sancte Spiritus)",
+      "en": "Pentecost Sequence (Veni, Sancte Spiritus)",
+      "pt": "Sequência de Pentecostes (Veni, Sancte Spiritus)"
+    },
+    "latinTitle": "Veni, Sancte Spiritus",
+    "category": "HOLY_SPIRIT",
+    "leaderText": {
+      "es": "Ven, Espíritu divino,\nmanda tu luz desde el cielo.\nPadre amoroso del pobre;\ndon, en tus dones espléndido;\nluz que penetra las almas;\nfuente del mayor consuelo.\n\nVen, dulce huésped del alma,\ndescanso de nuestro esfuerzo,\ntregua en el duro trabajo,\nbrisa en las horas de fuego,\ngozo que enjuga las lágrimas\ny reconforta en los duelos.\n\nEntra hasta el fondo del alma,\ndivina luz, y enriquécenos.\nMira el vacío del hombre,\nsi tú le faltas por dentro;\nmira el poder del pecado,\ncuando no envías tu aliento.\n\nRiega la tierra en sequía,\nsana el corazón enfermo,\nlava las manchas, infunde\ncalor de vida en el hielo,\ndoma el espíritu indómito,\nguía al que tuerce el sendero.\n\nReparte tus siete dones,\nsegún la fe de tus siervos;\npor tu bondad y tu gracia,\ndale al esfuerzo su mérito;\nsalva al que busca salvarse\ny danos tu gozo eterno.",
+      "en": "Come, Holy Spirit, come!\nAnd from your celestial home\nshed a ray of light divine!\nCome, Father of the poor!\nCome, source of all our store!\nCome, within our bosoms shine.\n\nYou, of comforters the best;\nyou, the soul’s most welcome guest;\nsweet refreshment here below;\nin our labor, rest most sweet;\ngrateful coolness in the heat;\nsolace in the midst of woe.\n\nO most blessed Light divine,\nshine within these hearts of yours,\nand our inmost being fill!\nWhere you are not, we have naught,\nnothing good in deed or thought,\nnothing free from taint of ill.\n\nHeal our wounds, our strength renew;\non our dryness pour your dew;\nwash the stains of guilt away:\nbend the stubborn heart and will;\nmelt the frozen, warm the chill;\nguide the steps that go astray.\n\nOn the faithful, who adore\nand confess you, evermore\nin your sevenfold gift descend;\ngive them virtue’s sure reward;\ngive them your salvation, Lord;\ngive them joys that never end.\nAmen. Alleluia.",
+      "pt": "Vinde, Santo Espírito,\ne do céu mandai\nluminoso raio.\n\nVinde, pai dos pobres,\ndoador dos dons,\nluz dos corações.\n\nGrande defensor,\nem nós habitais\ne nos confortais.\n\nNa fadiga, pouso,\nno ardor, brandura\ne na dor, ternura.\n\nÓ luz venturosa,\nque vossos clarões\nencham os corações.\n\nSem vosso poder,\nem qualquer vivente\nnada há de inocente.\n\nLavai o impuro\ne regai o seco,\ncurai o enfermo.\n\nDobrai a dureza,\naquecei o frio,\nlivrai do desvio.\n\nAos vossos fiéis\nque oram com vibrantes sons,\ndai os sete dons.\n\nDai virtude e prêmio\ne no fim dos dias\neterna alegria.\n\nAmém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "En la misa de Pentecostés, durante la semana anterior como novena al Espíritu Santo y antes de una decisión importante.",
+      "en": "At Mass on Pentecost, during the week before it as a novena to the Holy Spirit, and before an important decision.",
+      "pt": "Na missa de Pentecostes, durante a semana anterior como novena ao Espírito Santo e antes de uma decisão importante."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "holy_spirit",
+      "liturgical",
+      "faith"
+    ],
+    "history": {
+      "es": "Esta secuencia latina, llamada a veces «secuencia de oro», se atribuye a Esteban Langton, arzobispo de Canterbury (hacia 1200), y algunos la atribuyen al papa Inocencio III. El Concilio de Trento conservó solo cuatro secuencias en el Misal, y esta es una de ellas. Hoy es obligatoria en la misa de Pentecostés y se canta antes del Aleluya. Llama al Espíritu Santo padre de los pobres, huésped del alma y descanso en el trabajo, y le pide sus siete dones. Cada idioma tiene su versión litúrgica propia, rimada, que no es una traducción literal.",
+      "en": "This Latin sequence, sometimes called the “golden sequence”, is attributed to Stephen Langton, archbishop of Canterbury (around 1200), and by some to Pope Innocent III. The Council of Trent kept only four sequences in the Missal, and this is one of them. Today it is required at Mass on Pentecost and is sung before the Alleluia. It calls the Holy Spirit father of the poor, guest of the soul and rest in our labor, and asks for his seven gifts. Each language has its own rhymed liturgical version, which is not a literal translation.",
+      "pt": "Esta sequência latina, chamada às vezes «sequência de ouro», atribui-se a Estêvão Langton, arcebispo de Cantuária (por volta de 1200), e alguns a atribuem ao papa Inocêncio III. O Concílio de Trento conservou só quatro sequências no Missal, e esta é uma delas. Hoje é obrigatória na missa de Pentecostes e canta-se antes do Aleluia. Chama ao Espírito Santo pai dos pobres, hóspede da alma e descanso na fadiga, e pede-lhe os seus sete dons. Cada idioma tem a sua versão litúrgica própria, rimada, que não é uma tradução literal."
+    },
+    "instructions": {
+      "es": "En la misa de Pentecostés se canta o se recita después de la segunda lectura. En casa puedes rezarla cada día de la semana anterior a Pentecostés, o una sola estrofa antes de estudiar, trabajar o decidir algo. Léela despacio, una estrofa cada vez.",
+      "en": "At Mass on Pentecost it is sung or recited after the second reading. At home you can pray it each day of the week before Pentecost, or a single stanza before studying, working or making a decision. Read it slowly, one stanza at a time.",
+      "pt": "Na missa de Pentecostes canta-se ou recita-se depois da segunda leitura. Em casa podes rezá-la cada dia da semana anterior ao Pentecostes, ou uma só estrofe antes de estudar, trabalhar ou decidir algo. Lê-a devagar, uma estrofe de cada vez."
+    },
+    "source": {
+      "es": "Misal Romano, secuencia de la misa del día de Pentecostés; versión del Leccionario en español.",
+      "en": "Roman Missal, sequence of the Mass of Pentecost Sunday; Lectionary for Mass (USA).",
+      "pt": "Missal Romano, sequência da missa do dia de Pentecostes; versão publicada pelo Opus Dei no Brasil."
+    },
+    "approval": {
+      "es": "Secuencia litúrgica obligatoria en Pentecostés.",
+      "en": "Liturgical sequence required on Pentecost.",
+      "pt": "Sequência litúrgica obrigatória no Pentecostes."
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Texto litúrgico en español cotejado; sin «Amén» final, como en el Leccionario.",
+      "en": "Lectionary text checked stanza by stanza; one source reads “thoughts” in the sixth stanza.",
+      "pt": "Versão litúrgica cotejada com a publicação do Opus Dei no Brasil. No Brasil também se canta muito outra versão, «Espírito de Deus, enviai dos céus um raio de luz»."
+    }
+  },
+  {
+    "id": "thomas_more_good_humor",
+    "title": {
+      "es": "Oración del buen humor (santo Tomás Moro)",
+      "en": "Prayer for good humour (St Thomas More)",
+      "pt": "Oração do bom humor (São Tomás Moro)"
+    },
+    "latinTitle": null,
+    "category": "BASIC",
+    "leaderText": {
+      "es": "Concédeme, Señor, una buena digestión, y también algo que digerir. Concédeme la salud del cuerpo, con el buen humor necesario para mantenerla. Dame, Señor, un alma santa que sepa aprovechar lo que es bueno y puro, para que no se asuste ante el mal, sino que encuentre el modo de poner las cosas de nuevo en orden. Concédeme un alma que no conozca el aburrimiento, las murmuraciones, los suspiros y los lamentos, y no permitas que sufra excesivamente por ese ser tan dominante que se llama “Yo”. Dame, Señor, el sentido del humor. Concédeme la gracia de comprender las bromas, para que conozca en la vida un poco de alegría y pueda comunicársela a los demás. Así sea.",
+      "en": "Grant me, O Lord, good digestion, and also something to digest. Grant me a healthy body, and the necessary good humour to maintain it. Grant me a simple soul that knows to treasure all that is good and that doesn't frighten easily at the sight of evil, but rather finds the means to put things back in their place. Give me a soul that knows not boredom, grumbling, sighs and laments, nor excess of stress, because of that obstructing thing called ‘I’. Grant me, O Lord, a sense of good humour. Allow me the grace to be able to take a joke and to discover in life a bit of joy, and to be able to share it with others.",
+      "pt": "Senhor, dai-me uma boa digestão e qualquer coisa também para digerir. Dai-me a saúde do corpo e o bom humor necessário para a manter. Dai-me, Senhor, uma alma simples que saiba aprender com tudo o que é bom e não se assuste à vista do mal, antes encontre sempre o modo de colocar cada coisa no seu lugar. Dai-me uma alma que não conheça o tédio, os resmungos, os suspiros, os lamentos, e não permitais que me preocupe excessivamente com esta coisa demasiado embaraçante que se chama «eu». Dai-me, Senhor, o sentido do bom humor. Concedei-me a graça de compreender uma brincadeira para descobrir na vida um pouco de alegria e partilhá-la também com os outros. Amen."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Por la mañana, en días de cansancio o mal humor, y cuando cuesta tomarse las cosas con calma.",
+      "en": "In the morning, on tired or irritable days, and when it is hard to take things calmly.",
+      "pt": "De manhã, em dias de cansaço ou mau humor, e quando custa levar as coisas com calma."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "peace",
+      "daily_routine",
+      "trust"
+    ],
+    "history": {
+      "es": "Esta oración se atribuye a santo Tomás Moro (1478-1535), canciller de Inglaterra y mártir, conocido por su buen humor incluso camino del cadalso. Su autoría no está documentada en sus escritos, pero se difundió mucho con su nombre. El papa Francisco contó que la rezaba cada día desde hacía casi cuarenta años, y la incluyó en una nota de su discurso a la Curia romana del 22 de diciembre de 2014. Pide salud, sencillez y la gracia de no tomarse demasiado en serio a uno mismo.",
+      "en": "This prayer is attributed to St Thomas More (1478-1535), Lord Chancellor of England and martyr, known for his good humour even on his way to the scaffold. His authorship is not documented in his writings, but it spread widely under his name. Pope Francis said he had prayed it every day for almost forty years, and included it in a note to his address to the Roman Curia of 22 December 2014. It asks for health, simplicity and the grace not to take oneself too seriously.",
+      "pt": "Esta oração atribui-se a São Tomás Moro (1478-1535), chanceler de Inglaterra e mártir, conhecido pelo seu bom humor até a caminho do cadafalso. A sua autoria não está documentada nos seus escritos, mas difundiu-se muito com o seu nome. O papa Francisco contou que a rezava todos os dias havia quase quarenta anos, e incluiu-a numa nota do seu discurso à Cúria romana de 22 de dezembro de 2014. Pede saúde, simplicidade e a graça de não se levar demasiado a sério."
+    },
+    "instructions": {
+      "es": "Rézala por la mañana, antes de empezar el día, o cuando notes que el cansancio te pone de mal humor. Puedes llevarla escrita en el teléfono o la cartera. Rézala con una sonrisa: es una oración hecha para eso.",
+      "en": "Pray it in the morning, before starting the day, or when you notice that tiredness is making you irritable. You can keep it on your phone or in your wallet. Pray it with a smile: it is a prayer made for that.",
+      "pt": "Reza-a de manhã, antes de começar o dia, ou quando notares que o cansaço te põe de mau humor. Podes levá-la escrita no telemóvel ou na carteira. Reza-a com um sorriso: é uma oração feita para isso."
+    },
+    "source": {
+      "es": "Atribuida a santo Tomás Moro; texto citado por Francisco, discurso a la Curia romana, 22 de diciembre de 2014, nota 14 (vatican.va).",
+      "en": "Attributed to St Thomas More; text quoted by Francis, address to the Roman Curia, 22 December 2014, note 14 (vatican.va).",
+      "pt": "Atribuída a São Tomás Moro; texto citado por Francisco, discurso à Cúria romana, 22 de dezembro de 2014, nota 14 (vatican.va)."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Oración tradicional atribuida a santo Tomás Moro; texto tal como lo publica la Santa Sede en español.",
+      "en": "Traditional prayer attributed to St Thomas More; text as published by the Holy See in English.",
+      "pt": "Oração tradicional atribuída a São Tomás Moro; texto tal como o publica a Santa Sé em português."
+    }
+  },
+  {
+    "id": "lumen_fidei_mary",
+    "title": {
+      "es": "«¡Madre, ayuda nuestra fe!» (Papa Francisco)",
+      "en": "“Mother, help our faith!” (Pope Francis)",
+      "pt": "«Ajudai, ó Mãe, a nossa fé» (Papa Francisco)"
+    },
+    "latinTitle": null,
+    "category": "MARIAN",
+    "leaderText": {
+      "es": "¡Madre, ayuda nuestra fe!\nAbre nuestro oído a la Palabra, para que reconozcamos la voz de Dios y su llamada.\nAviva en nosotros el deseo de seguir sus pasos, saliendo de nuestra tierra y confiando en su promesa.\nAyúdanos a dejarnos tocar por su amor, para que podamos tocarlo en la fe.\nAyúdanos a fiarnos plenamente de él, a creer en su amor, sobre todo en los momentos de tribulación y de cruz, cuando nuestra fe es llamada a crecer y a madurar.\nSiembra en nuestra fe la alegría del Resucitado.\nRecuérdanos que quien cree no está nunca solo.\nEnséñanos a mirar con los ojos de Jesús, para que él sea luz en nuestro camino.\nY que esta luz de la fe crezca continuamente en nosotros, hasta que llegue el día sin ocaso, que es el mismo Cristo, tu Hijo, nuestro Señor.",
+      "en": "Mother, help our faith!\nOpen our ears to hear God’s word and to recognize his voice and call.\nAwaken in us a desire to follow in his footsteps, to go forth from our own land and to receive his promise.\nHelp us to be touched by his love, that we may touch him in faith.\nHelp us to entrust ourselves fully to him and to believe in his love, especially at times of trial, beneath the shadow of the cross, when our faith is called to mature.\nSow in our faith the joy of the Risen One.\nRemind us that those who believe are never alone.\nTeach us to see all things with the eyes of Jesus, that he may be light for our path.\nAnd may this light of faith always increase in us, until the dawn of that undying day which is Christ himself, your Son, our Lord!",
+      "pt": "Ajudai, ó Mãe, a nossa fé.\nAbri o nosso ouvido à Palavra, para reconhecermos a voz de Deus e a sua chamada.\nDespertai em nós o desejo de seguir os seus passos, saindo da nossa terra e acolhendo a sua promessa.\nAjudai-nos a deixar-nos tocar pelo seu amor, para podermos tocá-Lo com a fé.\nAjudai-nos a confiar-nos plenamente a Ele, a crer no seu amor, sobretudo nos momentos de tribulação e cruz, quando a nossa fé é chamada a amadurecer.\nSemeai, na nossa fé, a alegria do Ressuscitado.\nRecordai-nos que quem crê nunca está sozinho.\nEnsinai-nos a ver com os olhos de Jesus, para que Ele seja luz no nosso caminho.\nE que esta luz da fé cresça sempre em nós até chegar aquele dia sem ocaso que é o próprio Cristo, vosso Filho, nosso Senhor."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Cuando la fe se debilita, en momentos de duda o de prueba, y para pedir por quien se ha alejado de Dios.",
+      "en": "When faith grows weak, in times of doubt or trial, and to pray for someone who has drifted from God.",
+      "pt": "Quando a fé enfraquece, em momentos de dúvida ou de provação, e para rezar por quem se afastou de Deus."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "faith",
+      "marian",
+      "trust"
+    ],
+    "history": {
+      "es": "El papa Francisco cerró con esta oración a María su primera encíclica, Lumen fidei (La luz de la fe), publicada el 29 de junio de 2013. La encíclica había sido preparada en gran parte por Benedicto XVI, y Francisco la completó. La oración presenta a María como modelo de fe: la que escuchó la Palabra, se fió de Dios y estuvo junto a la cruz. Le pide que abra nuestro oído a Dios, que nos sostenga en la prueba y que nos recuerde que quien cree nunca está solo.",
+      "en": "Pope Francis closed his first encyclical, Lumen fidei (The Light of Faith), published on 29 June 2013, with this prayer to Mary. The encyclical had been largely prepared by Benedict XVI, and Francis completed it. The prayer presents Mary as a model of faith: the one who heard the Word, trusted God and stood by the cross. It asks her to open our ears to God, to sustain us in trial and to remind us that those who believe are never alone.",
+      "pt": "O papa Francisco encerrou com esta oração a Maria a sua primeira encíclica, Lumen fidei (A luz da fé), publicada a 29 de junho de 2013. A encíclica tinha sido preparada em grande parte por Bento XVI, e Francisco completou-a. A oração apresenta Maria como modelo de fé: aquela que escutou a Palavra, confiou em Deus e esteve junto à cruz. Pede-lhe que abra o nosso ouvido a Deus, que nos sustente na provação e que nos recorde que quem crê nunca está sozinho."
+    },
+    "instructions": {
+      "es": "Rézala despacio, una línea cada vez, dejando un momento de silencio entre ellas. Si estás pasando una prueba, detente en la línea que pide fiarse de Dios en la cruz. También puedes rezarla por otra persona, pensando en ella al decir «nuestra fe».",
+      "en": "Pray it slowly, one line at a time, with a moment of silence between them. If you are going through a trial, stay with the line asking to trust God at the cross. You can also pray it for someone else, thinking of them when you say “our faith”.",
+      "pt": "Reza-a devagar, uma linha de cada vez, deixando um momento de silêncio entre elas. Se estás a passar uma provação, detém-te na linha que pede confiar em Deus na cruz. Também podes rezá-la por outra pessoa, pensando nela ao dizer «a nossa fé»."
+    },
+    "source": {
+      "es": "Francisco, encíclica Lumen fidei (29 de junio de 2013), n. 60; texto de vatican.va.",
+      "en": "Francis, encyclical Lumen fidei (29 June 2013), no. 60; text from vatican.va.",
+      "pt": "Francisco, encíclica Lumen fidei (29 de junho de 2013), n. 60; texto de vatican.va."
+    },
+    "approval": {
+      "es": "Oración del papa Francisco en una encíclica.",
+      "en": "Prayer of Pope Francis in an encyclical.",
+      "pt": "Oração do papa Francisco numa encíclica."
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Texto publicado por la Santa Sede.",
+      "en": "Text published by the Holy See.",
+      "pt": "Texto publicado pela Santa Sé."
+    }
+  },
+  {
+    "id": "spe_salvi_star_of_hope",
+    "title": {
+      "es": "«Estrella del mar» (Benedicto XVI, Spe salvi)",
+      "en": "“Star of the Sea” (Benedict XVI, Spe salvi)",
+      "pt": "«Estrela do mar» (Bento XVI, Spe salvi)"
+    },
+    "latinTitle": null,
+    "category": "MARIAN",
+    "leaderText": {
+      "es": "Santa María, Madre de Dios, Madre nuestra, enséñanos a creer, esperar y amar contigo. Indícanos el camino hacia su reino. Estrella del mar, brilla sobre nosotros y guíanos en nuestro camino.",
+      "en": "Holy Mary, Mother of God, our Mother, teach us to believe, to hope, to love with you. Show us the way to his Kingdom! Star of the Sea, shine upon us and guide us on our way!",
+      "pt": "Santa Maria, Mãe de Deus, Mãe nossa, ensinai-nos a crer, esperar e amar convosco. Indicai-nos o caminho para o seu reino! Estrela do mar, brilhai sobre nós e guiai-nos no nosso caminho!"
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "En momentos de desánimo o incertidumbre, para pedir esperanza, y al empezar un viaje o una etapa nueva.",
+      "en": "In times of discouragement or uncertainty, to ask for hope, and at the start of a journey or a new stage of life.",
+      "pt": "Em momentos de desânimo ou incerteza, para pedir esperança, e ao começar uma viagem ou uma nova etapa."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "marian",
+      "faith",
+      "trust"
+    ],
+    "history": {
+      "es": "Benedicto XVI terminó su encíclica sobre la esperanza, Spe salvi (Salvados en esperanza), del 30 de noviembre de 2007, con una meditación sobre María como «estrella de la esperanza». Retoma el antiguo himno Ave maris stella, que llama a María estrella del mar: como los marineros se orientaban por las estrellas, nosotros nos orientamos por las personas que vivieron bien, y sobre todo por María. Esta breve oración final pide aprender con ella a creer, esperar y amar.",
+      "en": "Benedict XVI ended his encyclical on hope, Spe salvi (Saved in Hope), of 30 November 2007, with a meditation on Mary as “star of hope”. He takes up the ancient hymn Ave maris stella, which calls Mary star of the sea: just as sailors steered by the stars, we find our way by people who have lived well, and above all by Mary. This short closing prayer asks to learn with her to believe, to hope and to love.",
+      "pt": "Bento XVI terminou a sua encíclica sobre a esperança, Spe salvi (Salvos na esperança), de 30 de novembro de 2007, com uma meditação sobre Maria como «estrela da esperança». Retoma o antigo hino Ave maris stella, que chama a Maria estrela do mar: como os marinheiros se orientavam pelas estrelas, nós orientamo-nos pelas pessoas que viveram bem, e sobretudo por Maria. Esta breve oração final pede aprender com ela a crer, esperar e amar."
+    },
+    "instructions": {
+      "es": "Es breve: puedes rezarla de memoria cuando te sientas perdido o sin rumbo, o al final del día. Combina bien con un Avemaría o con el himno Ave maris stella. Dila despacio, deteniéndote en las tres palabras: creer, esperar y amar.",
+      "en": "It is short: you can pray it by heart when you feel lost or without direction, or at the end of the day. It goes well with a Hail Mary or the hymn Ave maris stella. Say it slowly, pausing on the three words: believe, hope and love.",
+      "pt": "É breve: podes rezá-la de cor quando te sentires perdido ou sem rumo, ou no fim do dia. Combina bem com uma Ave-Maria ou com o hino Ave maris stella. Diz devagar, detendo-te nas três palavras: crer, esperar e amar."
+    },
+    "source": {
+      "es": "Benedicto XVI, encíclica Spe salvi (30 de noviembre de 2007), n. 50; texto de vatican.va.",
+      "en": "Benedict XVI, encyclical Spe salvi (30 November 2007), no. 50; text from vatican.va.",
+      "pt": "Bento XVI, encíclica Spe salvi (30 de novembro de 2007), n. 50; texto de vatican.va."
+    },
+    "approval": {
+      "es": "Oración de Benedicto XVI en una encíclica.",
+      "en": "Prayer of Benedict XVI in an encyclical.",
+      "pt": "Oração de Bento XVI numa encíclica."
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Texto publicado por la Santa Sede.",
+      "en": "Text published by the Holy See.",
+      "pt": "Texto publicado pela Santa Sé."
     }
   }
 ]

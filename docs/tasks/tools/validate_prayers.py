@@ -17,7 +17,7 @@ KINDS = {"SOURCED", "ECCLESIAL_GRANT", "TRADITIONAL", "NONE"}
 CATEGORIES = {"BASIC", "MORNING_NIGHT", "MARIAN", "EUCHARISTIC", "HOLY_SPIRIT", "PROTECTION", "INTERCESSION", "ANGELUS"}
 DETAIL_KEYS = ["history", "instructions", "source", "approval", "promise", "textNote"]
 EXTRA_KEYS = ["id", "title", "latinTitle", "category", "leaderText", "responseText", "whenToPray", "indulgenceNote", "thematicTags"]
-BANNED = [r"nunca falla", r"never fails", r"nunca falha", r"publ[ií]cala", r"publish (this|it)", r"comp[aá]rtela", r"share (this|it) with",
+BANNED = [r"nunca falla", r"never fails", r"nunca falha", r"publ[ií]cala", r"publish (this|it)", r"comp[aá]rtela", r"share (this|it) with (\d|\w+ (people|friends|persons)|everyone|all)",
           r"garantizad", r"guaranteed", r"garantid", r"https?://", r"conc\.\s*\d+\s*§"]
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 errors, warns = [], []

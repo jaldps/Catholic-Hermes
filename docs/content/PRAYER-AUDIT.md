@@ -197,13 +197,21 @@ Cada ficha guarda su fuente en `source`. «Traducción propia» significa traduc
 | `st_blaise_blessing` | Bendición de san Blas | Bendicional, bendición de las gargantas. | Fórmula del ritual; la redacción puede variar según la edición nacional |
 | `itinerarium_travel` | Oración para un viaje (Itinerarium) | Breviario Romano, Itinerarium clericorum, antífona. | Latín original; traducción propia en ES, EN y PT |
 | `thanksgiving_collect` | Oración de acción de gracias | Colecta tradicional «Deus, cuius misericordiae», Misa de acción de gracias. | Latín original; traducción propia en ES, EN y PT |
-| `salva_nos_compline` | «Sálvanos, Señor, despiertos» | Liturgia de las Horas, Completas, antífona del cántico de Simeón. | Latín original; ES de la Liturgia de las Horas; EN y PT traducción propia |
+| `salva_nos_compline` | «Sálvanos, Señor, despiertos» | Liturgia de las Horas, Completas, antífona del cántico de Simeón. | Latín original y antífona de la Liturgia de las Horas en ES, EN y PT; EN y PT cotejados |
+| `guadalupe_jpii` | Oración a la Virgen de Guadalupe (san Juan Pablo II) | San Juan Pablo II, México, enero de 1979. | ES y PT cotejados con vatican.va (dos erratas del original corregidas en ES); EN cotejado con el texto de la USCCB |
+| `veni_sancte_spiritus_sequence` | Secuencia de Pentecostés | Misal Romano, misa del día de Pentecostés. | ES cotejado; EN cotejado estrofa por estrofa; PT cotejado con la versión publicada por el Opus Dei en Brasil |
+| `thomas_more_good_humor` | Oración del buen humor (santo Tomás Moro) | Atribuida a santo Tomás Moro; citada por Francisco, discurso a la Curia, 22 de diciembre de 2014, nota 14. | ES, EN y PT cotejados con vatican.va |
+| `lumen_fidei_mary` | «¡Madre, ayuda nuestra fe!» | Francisco, Lumen fidei (2013), n. 60. | ES, EN y PT cotejados con vatican.va |
+| `spe_salvi_star_of_hope` | «Estrella del mar» | Benedicto XVI, Spe salvi (2007), n. 50. | ES, EN y PT cotejados con vatican.va |
 
 ## Pendientes de la tercera tanda
 
 - Súplica íntegra de Pío XII a la Inmaculada (1954): no se encontró el texto completo publicado en los tres idiomas; se mantiene la versión abreviada.
 - Lorica de san Patricio íntegra: las traducciones difieren mucho entre sí y no hay una versión de referencia en cada idioma.
-- Oración de san Juan Pablo II a la Virgen de Guadalupe: no se pudo cotejar el texto completo.
+- Oración de san Juan Pablo II en Lourdes (2004): no se pudo leer el texto completo en los tres idiomas.
+- Oración de los esposos (Tobías 8,5-7) y oraciones propias de la Virgen del Carmen: hay muchas versiones distintas y no se encontró una de referencia en cada idioma.
+
+El validador (`validate_prayers.py`) bloqueaba la frase «share it with others» de la oración de Tomás Moro. El patrón ahora solo detecta cadenas del tipo «compártela con 10 personas».
 
 ## Las 19 oraciones sin fuente oficial
 
