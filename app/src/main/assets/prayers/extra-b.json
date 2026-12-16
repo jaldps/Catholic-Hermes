@@ -2909,5 +2909,111 @@
       "en": "Text as published by the Holy See in English.",
       "pt": "Texto publicado pela Santa Sé em português."
     }
+  },
+  {
+    "id": "tobit_spouses_prayer",
+    "title": {
+      "es": "Oración de los esposos (Tobías y Sara)",
+      "en": "Prayer of the spouses (Tobiah and Sarah)",
+      "pt": "Oração dos esposos (Tobias e Sara)"
+    },
+    "latinTitle": null,
+    "category": "INTERCESSION",
+    "leaderText": {
+      "es": "Bendito seas, Dios de nuestros padres,\ny bendito sea tu nombre\npor todas las generaciones, para siempre.\nQue te bendigan los cielos\ny toda tu creación por todos los siglos.\n\nTú creaste a Adán,\ny le diste a Eva, su mujer,\ncomo ayuda y apoyo;\ny de los dos nació el linaje humano.\nTú dijiste: «No es bueno que el hombre esté solo;\nhagámosle una ayuda semejante a él».\n\nY ahora, no por lujuria tomo a esta hermana mía,\nsino con recta intención.\nDígnate tener misericordia de mí y de ella,\ny concédenos llegar juntos a la vejez.\n\nAmén, amén.",
+      "en": "Blessed are you, God of our fathers,\nand blessed is your name\nfor all generations, for ever.\nLet the heavens and all your creation\nbless you for ever.\n\nYou made Adam,\nand you gave him his wife Eve\nas a helper and support;\nand from the two of them the human race was born.\nYou said: “It is not good for the man to be alone;\nlet us make him a helper like himself.”\n\nAnd now, not out of lust do I take this sister of mine,\nbut in truth.\nGrant mercy to me and to her,\nand let us grow old together.\n\nAmen, amen.",
+      "pt": "Bendito sejas, Deus de nossos pais,\ne bendito seja o teu nome\npor todas as gerações, para sempre.\nBendigam-te os céus\ne toda a tua criação por todos os séculos.\n\nTu criaste Adão\ne lhe deste Eva, sua mulher,\ncomo ajuda e apoio;\ne dos dois nasceu a descendência humana.\nTu disseste: «Não é bom que o homem esteja só;\nfaçamos-lhe uma ajuda semelhante a ele».\n\nE agora, não é por luxúria que tomo esta minha irmã,\nmas com reta intenção.\nDigna-te ter misericórdia de mim e dela,\ne concede-nos envelhecer juntos.\n\nAmém, amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "En la boda, en los aniversarios y cuando los esposos quieren rezar juntos por su matrimonio.",
+      "en": "At a wedding, on anniversaries, and whenever a husband and wife want to pray together for their marriage.",
+      "pt": "No casamento, nos aniversários e quando os esposos querem rezar juntos pelo seu matrimônio."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "family",
+      "praise",
+      "trust"
+    ],
+    "history": {
+      "es": "Es la oración que Tobías y Sara rezan juntos en su noche de bodas, en el libro de Tobías (8,5-8). Sara había perdido a siete maridos, y los dos se levantan para pedir a Dios misericordia y protección antes de unirse. Tobías bendice a Dios, recuerda que creó a Adán y a Eva para que no estuvieran solos, y le pide envejecer junto a su esposa. La Iglesia propone este pasaje como una de las lecturas del Antiguo Testamento para la misa de matrimonio. Es una de las pocas oraciones de esposos que recoge la Biblia.",
+      "en": "This is the prayer that Tobiah and Sarah pray together on their wedding night, in the Book of Tobit (8:5-8). Sarah had lost seven husbands, and the two of them rise to ask God for mercy and protection before they come together. Tobiah blesses God, recalls that he made Adam and Eve so that they would not be alone, and asks to grow old with his wife. The Church proposes this passage as one of the Old Testament readings for the Mass of marriage. It is one of the few prayers of spouses found in the Bible.",
+      "pt": "É a oração que Tobias e Sara rezam juntos na sua noite de núpcias, no livro de Tobias (8,5-8). Sara tinha perdido sete maridos, e os dois levantam-se para pedir a Deus misericórdia e proteção antes de se unirem. Tobias bendiz a Deus, recorda que criou Adão e Eva para que não estivessem sozinhos, e pede-lhe envelhecer junto da sua esposa. A Igreja propõe esta passagem como uma das leituras do Antigo Testamento para a missa de matrimônio. É uma das poucas orações de esposos que a Bíblia recolhe."
+    },
+    "instructions": {
+      "es": "Recen juntos, de pie o de rodillas, como Tobías y Sara. Uno puede decir la oración y los dos responder juntos «Amén, amén». La esposa puede decir «tomo a este hermano mío» y «de mí y de él».",
+      "en": "Pray it together, standing or kneeling, as Tobiah and Sarah did. One of you can say the prayer and both answer together “Amen, amen”. The wife can say “I take this brother of mine” and “to me and to him”.",
+      "pt": "Rezem juntos, de pé ou de joelhos, como Tobias e Sara. Um pode dizer a oração e os dois responder juntos «Amém, amém». A esposa pode dizer «tomo este meu irmão» e «de mim e dele»."
+    },
+    "source": {
+      "es": "Libro de Tobías 8,5-8; Leccionario, misa de matrimonio, lecturas del Antiguo Testamento.",
+      "en": "Book of Tobit 8:5-8; Lectionary, Mass for the celebration of marriage, Old Testament readings.",
+      "pt": "Livro de Tobias 8,5-8; Lecionário, missa de matrimônio, leituras do Antigo Testamento."
+    },
+    "approval": {
+      "es": "Texto bíblico.",
+      "en": "Biblical text.",
+      "pt": "Texto bíblico."
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Traducción fiel del texto griego que siguen las Biblias católicas actuales (Catholic Hermes, 2026).",
+      "en": "Faithful translation of the Greek text followed by current Catholic Bibles (Catholic Hermes, 2026).",
+      "pt": "Tradução fiel do texto grego que seguem as Bíblias católicas atuais (Catholic Hermes, 2026)."
+    }
+  },
+  {
+    "id": "our_lady_of_carmel_simon_stock",
+    "title": {
+      "es": "Oración a la Virgen del Carmen (san Simón Stock)",
+      "en": "Prayer to Our Lady of Mount Carmel (St Simon Stock)",
+      "pt": "Oração a Nossa Senhora do Carmo (São Simão Stock)"
+    },
+    "latinTitle": null,
+    "category": "MARIAN",
+    "leaderText": {
+      "es": "¡Oh Bellísima Flor del Carmelo, fructífera viña, resplandor del cielo, Madre singular del Hijo de Dios, Virgen siempre pura!\nMadre Santísima, después de habernos traído el Hijo de Dios, permanecisteis intacta y sin mancha ninguna. ¡Oh bienaventurada siempre Virgen, asistidme en esta necesidad!\n¡Oh Estrella del Mar, auxiliadme y protegedme! ¡Oh María, sin pecado concebida, rogad por nosotros que recurrimos a vos!\n¡Madre y ornamento del Carmelo, rogad por nosotros! ¡Virgen, Flor del Carmelo, rogad por nosotros! ¡Patrona de los que visten el santo escapulario, rogad por nosotros!\n¡San José, fiel amigo del Sagrado Corazón, rogad por nosotros! ¡San José, castísimo esposo de María Santísima, rogad por nosotros! ¡San José, nuestro gran protector, rogad por nosotros!\n¡Dulce Corazón de María, sed nuestra salvación! Amén.",
+      "en": "O most beautiful Flower of Carmel, fruitful vine, splendour of heaven, singular Mother of the Son of God, Virgin ever pure!\nMost holy Mother, after bringing us the Son of God, you remained untouched and without any stain. O ever-blessed Virgin, help me in this need!\nO Star of the Sea, help me and protect me! O Mary, conceived without sin, pray for us who have recourse to you!\nMother and adornment of Carmel, pray for us! Virgin, Flower of Carmel, pray for us! Patroness of those who wear the holy scapular, pray for us!\nSaint Joseph, faithful friend of the Sacred Heart, pray for us! Saint Joseph, most chaste spouse of Most Holy Mary, pray for us! Saint Joseph, our great protector, pray for us!\nSweet Heart of Mary, be our salvation! Amen.",
+      "pt": "Ó belíssima Flor do Carmelo, vinha fecunda, esplendor do céu, Mãe singular do Filho de Deus, Virgem sempre pura!\nMãe Santíssima, depois de nos terdes trazido o Filho de Deus, permanecestes intacta e sem mancha alguma. Ó bem-aventurada sempre Virgem, assisti-me nesta necessidade!\nÓ Estrela do Mar, socorrei-me e protegei-me! Ó Maria concebida sem pecado, rogai por nós que recorremos a vós!\nMãe e ornamento do Carmelo, rogai por nós! Virgem, Flor do Carmelo, rogai por nós! Padroeira dos que usam o santo escapulário, rogai por nós!\nSão José, fiel amigo do Sagrado Coração, rogai por nós! São José, castíssimo esposo de Maria Santíssima, rogai por nós! São José, nosso grande protetor, rogai por nós!\nDoce Coração de Maria, sede a nossa salvação! Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "El 16 de julio, fiesta de la Virgen del Carmen, en su novena, al recibir o renovar el escapulario y en una necesidad urgente.",
+      "en": "On 16 July, feast of Our Lady of Mount Carmel, during her novena, when receiving or renewing the scapular, and in an urgent need.",
+      "pt": "No dia 16 de julho, festa de Nossa Senhora do Carmo, na sua novena, ao receber ou renovar o escapulário e numa necessidade urgente."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "marian",
+      "protection",
+      "trust"
+    ],
+    "history": {
+      "es": "San Simón Stock fue un carmelita inglés del siglo XIII, prior general de la Orden en años difíciles. Según la tradición carmelita, la Virgen se le apareció y le entregó el escapulario como signo de su protección. La devoción popular le atribuye esta oración, que llama a María flor, viña y resplandor del Carmelo y le pide ayuda en la necesidad. Con el tiempo se le sumaron las invocaciones a la patrona del escapulario y a san José. El 16 de julio es la fiesta de la Virgen del Carmen, patrona de Chile y de la gente del mar.",
+      "en": "St Simon Stock was a thirteenth-century English Carmelite and prior general of the Order in difficult years. According to Carmelite tradition, Our Lady appeared to him and gave him the scapular as a sign of her protection. Popular devotion attributes this prayer to him; it calls Mary the flower, vine and splendour of Carmel and asks her help in need. Over time the invocations to the patroness of the scapular and to St Joseph were added. 16 July is the feast of Our Lady of Mount Carmel, patroness of Chile and of seafarers.",
+      "pt": "São Simão Stock foi um carmelita inglês do século XIII, prior geral da Ordem em anos difíceis. Segundo a tradição carmelita, Nossa Senhora apareceu-lhe e entregou-lhe o escapulário como sinal da sua proteção. A devoção popular atribui-lhe esta oração, que chama a Maria flor, vinha e esplendor do Carmelo e lhe pede ajuda na necessidade. Com o tempo juntaram-se as invocações à padroeira do escapulário e a São José. O dia 16 de julho é a festa de Nossa Senhora do Carmo, padroeira do Chile e da gente do mar."
+    },
+    "instructions": {
+      "es": "Presenta tu necesidad concreta al decir «asistidme en esta necesidad». En grupo, una persona puede decir cada invocación y todos responder «rogad por nosotros». Se reza mucho durante los nueve días antes del 16 de julio.",
+      "en": "Name your particular need when you say “help me in this need”. In a group, one person can say each invocation and everyone answer “pray for us”. It is often prayed during the nine days before 16 July.",
+      "pt": "Apresenta a tua necessidade concreta ao dizer «assisti-me nesta necessidade». Em grupo, uma pessoa pode dizer cada invocação e todos responder «rogai por nós». Reza-se muito durante os nove dias antes de 16 de julho."
+    },
+    "source": {
+      "es": "Oración tradicional atribuida a san Simón Stock; texto en español publicado por ACI Prensa (EWTN).",
+      "en": "Traditional prayer attributed to St Simon Stock; Spanish text published by ACI Prensa (EWTN).",
+      "pt": "Oração tradicional atribuída a São Simão Stock; texto em espanhol publicado pela ACI Prensa (EWTN)."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Texto tal como lo publica ACI Prensa.",
+      "en": "Faithful translation of the Spanish text published by ACI Prensa (Catholic Hermes, 2026).",
+      "pt": "Tradução fiel do texto em espanhol publicado pela ACI Prensa (Catholic Hermes, 2026)."
+    }
   }
 ]
