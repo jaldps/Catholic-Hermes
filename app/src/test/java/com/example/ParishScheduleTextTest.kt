@@ -48,8 +48,9 @@ class ParishScheduleTextTest {
     }
 
     @Test
-    fun referencesTakeAnEnDash() {
-        assertEquals("Matthew 5:1–12", TextFormat.ranges("Matthew 5:1-12"))
+    fun referencesFollowTheHouseStyle() {
+        assertEquals("Matthew 5:1-12", TextFormat.ranges("Matthew 5:1–12"))
+        assertEquals("San Mateo 22,34-40", TextFormat.ranges("San Mateo 22, 34–40"))
         assertEquals("You shall not kill", TextFormat.withoutOrdinal("5th: You shall not kill"))
         assertEquals("No matarás", TextFormat.withoutOrdinal("5°: No matarás"))
         assertEquals("IX", TextFormat.roman(9))

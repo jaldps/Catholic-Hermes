@@ -77,7 +77,7 @@ class ScriptureResolver(
     fun display(reference: ScriptureReference, language: AppLanguage, editionNumbering: PsalmNumbering? = null): String {
         val converted = convert(reference, editionNumbering)
         val name = bookName(reference.bookId, language) ?: reference.bookId.uppercase()
-        val separator = if (language == AppLanguage.EN) ":" else ", "
+        val separator = if (language == AppLanguage.EN) ":" else ","
         val ranges = reference.ranges.zip(converted.ranges).joinToString("; ") { (range, target) ->
             val verses = when {
                 range.verseStart == null -> ""

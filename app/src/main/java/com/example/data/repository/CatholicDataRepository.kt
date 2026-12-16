@@ -998,7 +998,7 @@ class CatholicDataRepository(
         val sep = if (language == AppLanguage.EN) ":" else ","
         val start = "${ref.target.chapter}$sep${ref.target.verse}"
         val end = ref.end?.let { e ->
-            if (e.chapter == ref.target.chapter) "\u2013${e.verse}" else "\u2013${e.chapter}$sep${e.verse}"
+            if (e.chapter == ref.target.chapter) "-${e.verse}" else "\u2013${e.chapter}$sep${e.verse}"
         } ?: ""
         return "$book $start$end"
     }

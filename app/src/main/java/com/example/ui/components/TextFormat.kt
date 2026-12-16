@@ -9,7 +9,8 @@ import com.example.data.models.AppLanguage
 object TextFormat {
 
     private val clock = Regex("""\b(\d{1,2}):(\d{2})(?:\s*([AaPp])\.?\s?[Mm]\.?)?(?![\d])""")
-    private val numericRange = Regex("""(\d)\s*-\s*(\d)""")
+    private val numericRange = Regex("""(\d)\s*[-–]\s*(\d)""")
+    private val verseComma = Regex("""(\d),\s+(\d)""")
     private val timeRange = Regex("""(\d(?:\s?[AP]M)?)\s+-\s+(\d)""")
     private val leadingOrdinal = Regex("""^\s*\d+\s*(?:°|º|ª|st|nd|rd|th)?\s*[:.]\s*""")
 
@@ -43,9 +44,11 @@ object TextFormat {
         }
     }
 
-    /** Scripture and number ranges with an en dash: "Mt 5:1–12", "1054–1517". */
+    /** Scripture citations in the house style: "Mt 22,34-40", "Mt 5:1-12". */
     fun ranges(text: String): String =
-        numericRange.replace(text) { "${it.groupValues[1]}–${it.groupValues[2]}" }
+        // Scripture citations, one house style (owner, December 2026): "Mt 22,34-40",
+        // comma without a space and a plain hyphen for the verse range.
+        verseComma.replace(numericRange.replace(text) { "${it.groupValues[1]}-${it.groupValues[2]}" }) { "${it.groupValues[1]},${it.groupValues[2]}" }
 
     /** "1st: You shall not kill" → "You shall not kill" (the list numbers it). */
     fun withoutOrdinal(text: String): String = text.replaceFirst(leadingOrdinal, "")

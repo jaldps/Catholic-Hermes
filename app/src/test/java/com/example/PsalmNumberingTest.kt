@@ -44,12 +44,12 @@ class PsalmNumberingTest {
     @Test fun convertAndLabel() {
         fun label(raw: String, n: PsalmNumbering?) = resolver.display(raw, AppLanguage.ES, n)
         assertEquals("Sal 22 (21)", label("psa 22", PsalmNumbering.VULGATE))
-        assertEquals("Sal 23, 1-6 (22)", label("psa 23:1-6", PsalmNumbering.VULGATE))
+        assertEquals("Sal 23,1-6 (22)", label("psa 23:1-6", PsalmNumbering.VULGATE))
         assertEquals("Sal 116 (114-115)", label("psa 116", PsalmNumbering.VULGATE))
         assertEquals("Sal 22", label("psa 22", PsalmNumbering.HEBREW))
         assertEquals("Sal 22", label("psa 22", null))
         assertEquals("Sal 5", label("psa 5", PsalmNumbering.VULGATE))
-        assertEquals("Sal 3, 4", resolver.display("mat 3:4", AppLanguage.ES, PsalmNumbering.VULGATE).replace("Sal", "Sal"))
+        assertEquals("Sal 3,4", resolver.display("mat 3:4", AppLanguage.ES, PsalmNumbering.VULGATE).replace("Sal", "Sal"))
         assertEquals("v114 v115", resolver.passage("psa 116", AppLanguage.EN, PsalmNumbering.VULGATE))
         assertEquals("v22", resolver.passage("psa 23", AppLanguage.EN, PsalmNumbering.VULGATE))
         assertEquals("v23", resolver.passage("psa 23", AppLanguage.EN, null))
@@ -130,7 +130,7 @@ class PsalmNumberingTest {
         val lesson = CatholicBibleCourseData.track.lessons.first { it.id == "bible_3_genre_context" }
         assertEquals(listOf("psa 23:1-6"), lesson.scriptureReferences)
         assertTrue(repo.studyScriptureText(lesson, AppLanguage.ES).contains("Yahvé es mi pastor"))
-        assertTrue(repo.studyScriptureText(lesson, AppLanguage.ES).contains("23, 1-6 (22)"))
+        assertTrue(repo.studyScriptureText(lesson, AppLanguage.ES).contains("23,1-6 (22)"))
         assertTrue(repo.studyScriptureText(lesson, AppLanguage.EN, "es.lbl").isNotEmpty())
     }
 
