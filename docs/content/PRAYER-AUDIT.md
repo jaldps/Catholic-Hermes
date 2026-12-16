@@ -189,6 +189,21 @@ Cada ficha guarda su fuente en `source`. «Traducción propia» significa traduc
 | `san_damiano_prayer` | Oración ante el Crucifijo de San Damián (san Francisco) | San Francisco de Asís, Oración ante el Crucifijo (c. 1205), en sus Escritos. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
 | `prayer_for_generosity` | Oración por la generosidad | Oración tradicional atribuida a san Ignacio de Loyola; no consta en sus escritos. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
 | `litany_of_humility` | Letanía de la humildad | Atribuida al cardenal Rafael Merry del Val (siglo XX); forma tradicional difundida. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `aparecida_consecration` | Consagración a Nuestra Señora Aparecida | Acto tradicional del Santuario de Aparecida, rezado por Francisco el 24 de julio de 2013; texto de vatican.va. | ES, EN y PT cotejados con vatican.va |
+| `holy_family_prayer` | Oración a la Sagrada Familia (Papa Francisco) | Francisco, Amoris laetitia (2016), oración final. | EN cotejado (texto de Amoris laetitia); ES y PT cotejados con la versión de 2013 de vatican.va salvo la cuarta estrofa |
+| `st_andrew_christmas_novena` | Oración de Navidad de San Andrés | Tradicional, origen desconocido; ediciones con imprimátur desde 1897. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `st_joseph_worker_pius_x` | Oración de san José obrero (san Pío X) | San Pío X (1906). | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `breathe_in_me_holy_spirit` | «Respira en mí, oh Espíritu Santo» | Tradicional, atribuida a san Agustín (no consta en sus obras). | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `st_blaise_blessing` | Bendición de san Blas | Bendicional, bendición de las gargantas. | Fórmula del ritual; la redacción puede variar según la edición nacional |
+| `itinerarium_travel` | Oración para un viaje (Itinerarium) | Breviario Romano, Itinerarium clericorum, antífona. | Latín original; traducción propia en ES, EN y PT |
+| `thanksgiving_collect` | Oración de acción de gracias | Colecta tradicional «Deus, cuius misericordiae», Misa de acción de gracias. | Latín original; traducción propia en ES, EN y PT |
+| `salva_nos_compline` | «Sálvanos, Señor, despiertos» | Liturgia de las Horas, Completas, antífona del cántico de Simeón. | Latín original; ES de la Liturgia de las Horas; EN y PT traducción propia |
+
+## Pendientes de la tercera tanda
+
+- Súplica íntegra de Pío XII a la Inmaculada (1954): no se encontró el texto completo publicado en los tres idiomas; se mantiene la versión abreviada.
+- Lorica de san Patricio íntegra: las traducciones difieren mucho entre sí y no hay una versión de referencia en cada idioma.
+- Oración de san Juan Pablo II a la Virgen de Guadalupe: no se pudo cotejar el texto completo.
 
 ## Las 19 oraciones sin fuente oficial
 

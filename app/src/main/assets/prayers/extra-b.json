@@ -2114,5 +2114,482 @@
       "en": "Widely used traditional prayer; wording may vary slightly between regions and prayer books.",
       "pt": "Oração tradicional de amplo uso; a redação pode variar ligeiramente entre regiões e livros de orações."
     }
+  },
+  {
+    "id": "aparecida_consecration",
+    "title": {
+      "es": "Consagración a Nuestra Señora Aparecida",
+      "en": "Act of Consecration to Our Lady of Aparecida",
+      "pt": "Ato de consagração a Nossa Senhora Aparecida"
+    },
+    "latinTitle": null,
+    "category": "MARIAN",
+    "leaderText": {
+      "es": "María Santísima, por los méritos de Nuestro Señor Jesucristo, en vuestra amada imagen de Aparecida, difundís innumerables beneficios por todo Brasil. Yo, aun indigno de formar parte del número de vuestros hijos e hijas, pero lleno del deseo de participar en los beneficios de vuestra misericordia, postrado a vuestros pies, os consagro mi entendimiento, para que pueda siempre pensar en el amor que merecéis; os consagro mi lengua para que siempre os pueda alabar y difundir vuestra devoción; os consagro mi corazón, para que, después de Dios, os ame sobre todas las cosas. Recibidme, Reina incomparable, Vos, a quien Cristo crucificado nos dio por Madre, en el número bendito de vuestros hijos e hijas; acogedme bajo vuestra protección; socorredme en todas mis necesidades, espirituales y temporales, sobre todo en la hora de mi muerte. Bendecidme, celestial cooperadora, y a través de vuestra poderosa intercesión, fortalecedme en mi debilidad, a fin de que, sirviéndoos fielmente en esta vida, pueda alabaros, amaros y daros gracias en los cielos, por toda la eternidad. ¡Así sea!",
+      "en": "Mary Most Holy by the merits of Our Lord Jesus Christ, in your beloved image of Aparecida, spread infinite favours over all Brazil. I, unworthy to be counted among your sons and daughters but full of desire to share in the blessings of your mercy, lie prostrate at your feet. To you I consecrate my intentions, that they may ever dwell on the love that you merit; to you I consecrate my tongue that it may ever praise you and spread your devotion; to you I consecrate my heart, that, after God, I may love you above all things. Receive me, incomparable Queen, you whom Christ Crucified gave to us as Mother, and count me among your blessed sons and daughters; take me under your protection; come to my aid in all my needs, both spiritual and temporal, and above all at the hour of my death. Bless me, heavenly helper, and through your powerful intercession, give me strength in my weakness, so that, by serving you faithfully in this life, I may praise you, love you and give you thanks in heaven, for all eternity. Let it be!",
+      "pt": "Ó Maria Santíssima, pelos méritos de Nosso Senhor Jesus Cristo, em vossa querida imagem de Aparecida, espalhais inúmeros benefícios sobre todo o Brasil. Eu, embora indigno de pertencer ao número de vossos filhos e filhas, mas cheio do desejo de participar dos benefícios de vossa misericórdia, prostrado a vossos pés, consagro-vos o meu entendimento, para que sempre pense no amor que mereceis; consagro-vos a minha língua para que sempre vos louve e propague a vossa devoção; consagro-vos o meu coração, para que, depois de Deus, vos ame sobre todas as coisas. Recebei-me, ó Rainha incomparável, vós que o Cristo crucificado nos deu por Mãe, no ditoso número de vossos filhos e filhas; acolhei-me debaixo de vossa proteção; socorrei-me em todas as minhas necessidades, espirituais e temporais, sobretudo na hora de minha morte. Abençoai-me, ó celestial cooperadora, e com vossa poderosa intercessão, fortalecei-me em minha fraqueza, a fim de que, servindo-vos fielmente nesta vida, possa louvar-vos, amar-vos e dar-vos graças no céu, por toda eternidade. Assim seja!"
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "El 12 de octubre, solemnidad de Nuestra Señora Aparecida, patrona de Brasil, y al visitar su santuario.",
+      "en": "On 12 October, solemnity of Our Lady of Aparecida, patroness of Brazil, and when visiting her shrine.",
+      "pt": "No dia 12 de outubro, solenidade de Nossa Senhora Aparecida, padroeira do Brasil, e ao visitar o seu santuário."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "marian",
+      "family",
+      "protection"
+    ],
+    "history": {
+      "es": "En 1717 tres pescadores sacaron del río Paraíba, en São Paulo, una pequeña imagen de barro de la Inmaculada Concepción, primero el cuerpo y luego la cabeza, y después obtuvieron una pesca abundante. La devoción creció hasta que Pío XI la declaró patrona de Brasil en 1930. Esta consagración tradicional se reza en el Santuario Nacional de Aparecida. El papa Francisco la rezó allí el 24 de julio de 2013, durante la Jornada Mundial de la Juventud, y la Santa Sede publicó su texto en varios idiomas.",
+      "en": "In 1717 three fishermen drew from the Paraíba river in São Paulo a small clay image of the Immaculate Conception, first the body and then the head, and afterwards caught an abundant haul of fish. The devotion grew until Pius XI declared her patroness of Brazil in 1930. This traditional consecration is prayed at the National Shrine of Aparecida. Pope Francis prayed it there on 24 July 2013, during World Youth Day, and the Holy See published its text in several languages.",
+      "pt": "Em 1717 três pescadores retiraram do rio Paraíba, em São Paulo, uma pequena imagem de barro da Imaculada Conceição, primeiro o corpo e depois a cabeça, e em seguida obtiveram uma pesca abundante. A devoção cresceu até que Pio XI a declarou padroeira do Brasil em 1930. Esta consagração tradicional reza-se no Santuário Nacional de Aparecida. O papa Francisco rezou-a ali a 24 de julho de 2013, durante a Jornada Mundial da Juventude, e a Santa Sé publicou o seu texto em vários idiomas."
+    },
+    "instructions": {
+      "es": "Rézala ante una imagen de la Virgen, de pie o de rodillas, después de un Avemaría. Muchas familias la rezan juntas el 12 de octubre o al empezar un viaje. Puedes renovarla cada mañana como entrega del día a María.",
+      "en": "Pray it before an image of Our Lady, standing or kneeling, after a Hail Mary. Many families pray it together on 12 October or at the start of a journey. You can renew it each morning as a way of entrusting the day to Mary.",
+      "pt": "Reza-a diante de uma imagem de Nossa Senhora, de pé ou de joelhos, depois de uma Ave-Maria. Muitas famílias rezam-na juntas a 12 de outubro ou ao começar uma viagem. Podes renová-la cada manhã como entrega do dia a Maria."
+    },
+    "source": {
+      "es": "Acto de consagración tradicional del Santuario de Aparecida, rezado por Francisco el 24 de julio de 2013; texto de vatican.va.",
+      "en": "Traditional act of consecration of the Aparecida shrine, prayed by Francis on 24 July 2013; text from vatican.va.",
+      "pt": "Ato de consagração tradicional do Santuário de Aparecida, rezado por Francisco a 24 de julho de 2013; texto de vatican.va."
+    },
+    "approval": {
+      "es": "Oración tradicional del Santuario Nacional de Aparecida.",
+      "en": "Traditional prayer of the National Shrine of Aparecida.",
+      "pt": "Oração tradicional do Santuário Nacional de Aparecida."
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Texto publicado por la Santa Sede en cada idioma; las traducciones difieren entre sí en algunas expresiones.",
+      "en": "Text published by the Holy See in each language; the translations differ slightly in some phrases.",
+      "pt": "Texto publicado pela Santa Sé em cada idioma; as traduções diferem entre si em algumas expressões."
+    }
+  },
+  {
+    "id": "holy_family_prayer",
+    "title": {
+      "es": "Oración a la Sagrada Familia (Papa Francisco)",
+      "en": "Prayer to the Holy Family (Pope Francis)",
+      "pt": "Oração à Sagrada Família (Papa Francisco)"
+    },
+    "latinTitle": null,
+    "category": "INTERCESSION",
+    "leaderText": {
+      "es": "Jesús, María y José,\nen vosotros contemplamos\nel esplendor del verdadero amor,\na vosotros, confiados, nos dirigimos.\n\nSanta Familia de Nazaret,\nhaz también de nuestras familias\nlugar de comunión y cenáculo de oración,\nauténticas escuelas del Evangelio\ny pequeñas Iglesias domésticas.\n\nSanta Familia de Nazaret,\nque nunca más haya en las familias\nepisodios de violencia, de cerrazón y división;\nque quien haya sido herido o escandalizado\nsea pronto consolado y curado.\n\nSanta Familia de Nazaret,\nhaz tomar conciencia a todos\ndel carácter sagrado e inviolable de la familia,\nde su belleza en el proyecto de Dios.\n\nJesús, María y José,\nescuchad, acoged nuestra súplica.\nAmén.",
+      "en": "Jesus, Mary and Joseph,\nin you we contemplate\nthe splendor of true love;\nto you we turn with trust.\n\nHoly Family of Nazareth,\ngrant that our families too\nmay be places of communion and prayer,\nauthentic schools of the Gospel\nand small domestic churches.\n\nHoly Family of Nazareth,\nmay families never again experience\nviolence, rejection and division;\nmay all who have been hurt or scandalized\nfind ready comfort and healing.\n\nHoly Family of Nazareth,\nmake us once more mindful\nof the sacredness and inviolability of the family,\nand its beauty in God’s plan.\n\nJesus, Mary and Joseph,\ngraciously hear our prayer.\nAmen.",
+      "pt": "Jesus, Maria e José,\nem Vós, contemplamos\no esplendor do verdadeiro amor,\na Vós, com confiança, nos dirigimos.\n\nSagrada Família de Nazaré,\ntornai também as nossas famílias\nlugares de comunhão e cenáculos de oração,\nescolas autênticas do Evangelho\ne pequenas Igrejas domésticas.\n\nSagrada Família de Nazaré,\nque nunca mais se faça, nas famílias,\nexperiência de violência, egoísmo e divisão:\nquem ficou ferido ou escandalizado\ndepressa conheça consolação e cura.\n\nSagrada Família de Nazaré,\nfazei que todos nos tornemos conscientes\ndo carácter sagrado e inviolável da família,\nda sua beleza no projecto de Deus.\n\nJesus, Maria e José,\nescutai, atendei a nossa súplica.\nAmen."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Por la propia familia, por los esposos, en la fiesta de la Sagrada Familia (domingo después de Navidad) y cuando hay conflictos en casa.",
+      "en": "For your own family, for married couples, on the feast of the Holy Family (Sunday after Christmas), and when there is conflict at home.",
+      "pt": "Pela própria família, pelos esposos, na festa da Sagrada Família (domingo depois do Natal) e quando há conflitos em casa."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "family",
+      "peace",
+      "christmas"
+    ],
+    "history": {
+      "es": "El papa Francisco compuso esta oración en 2013 para pedir por el Sínodo de los Obispos sobre la familia, y la rezó en el Ángelus del 29 de diciembre de ese año, fiesta de la Sagrada Familia. En 2016 la colocó, adaptada y sin la mención al Sínodo, al final de la exhortación apostólica Amoris laetitia, sobre el amor en la familia. Pide que cada hogar sea lugar de comunión y oración, que no haya violencia ni división, y que quienes han sido heridos encuentren consuelo. Es una de las oraciones por la familia más rezadas hoy.",
+      "en": "Pope Francis composed this prayer in 2013 to pray for the Synod of Bishops on the family, and prayed it at the Angelus of 29 December that year, feast of the Holy Family. In 2016 he placed it, adapted and without the reference to the Synod, at the end of the apostolic exhortation Amoris laetitia, on love in the family. It asks that every home be a place of communion and prayer, that there be no violence or division, and that those who have been hurt find comfort. It is one of the most prayed prayers for the family today.",
+      "pt": "O papa Francisco compôs esta oração em 2013 para rezar pelo Sínodo dos Bispos sobre a família, e rezou-a no Ângelus de 29 de dezembro desse ano, festa da Sagrada Família. Em 2016 colocou-a, adaptada e sem a menção ao Sínodo, no fim da exortação apostólica Amoris laetitia, sobre o amor na família. Pede que cada lar seja lugar de comunhão e oração, que não haja violência nem divisão, e que quem foi ferido encontre consolo. É uma das orações pela família mais rezadas hoje."
+    },
+    "instructions": {
+      "es": "Rézala en familia, por ejemplo antes de la cena del domingo, repartiendo las estrofas entre los miembros de la casa. Todos dicen juntos la primera y la última. Si hay un conflicto en casa, rézala en silencio por las personas implicadas.",
+      "en": "Pray it as a family, for example before Sunday dinner, sharing the stanzas among the members of the household. Everyone says the first and last together. If there is a conflict at home, pray it silently for those involved.",
+      "pt": "Reza-a em família, por exemplo antes do jantar de domingo, repartindo as estrofes entre os membros da casa. Todos dizem juntos a primeira e a última. Se houver um conflito em casa, reza-a em silêncio pelas pessoas envolvidas."
+    },
+    "source": {
+      "es": "Francisco, Amoris laetitia (2016), oración final; versión de 2013 en vatican.va.",
+      "en": "Francis, Amoris laetitia (2016), closing prayer; 2013 version on vatican.va.",
+      "pt": "Francisco, Amoris laetitia (2016), oração final; versão de 2013 em vatican.va."
+    },
+    "approval": {
+      "es": "Oración compuesta por el papa Francisco.",
+      "en": "Prayer composed by Pope Francis.",
+      "pt": "Oração composta pelo papa Francisco."
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Texto de Amoris laetitia. Las estrofas coinciden con la versión de 2013 de vatican.va salvo la cuarta, sin la mención al Sínodo, que no se pudo cotejar.",
+      "en": "Text of Amoris laetitia, as published in English by the Catholic Health Association.",
+      "pt": "Texto de Amoris laetitia. As estrofes coincidem com a versão de 2013 de vatican.va, exceto a quarta, sem a menção ao Sínodo, que não foi cotejada."
+    }
+  },
+  {
+    "id": "st_andrew_christmas_novena",
+    "title": {
+      "es": "Oración de Navidad de San Andrés («Salve y bendita sea la hora»)",
+      "en": "St Andrew Christmas Novena (“Hail and blessed be the hour”)",
+      "pt": "Novena de Natal de Santo André («Ave e bendita seja a hora»)"
+    },
+    "latinTitle": null,
+    "category": "BASIC",
+    "leaderText": {
+      "es": "Salve y bendita sea la hora y el momento en que el Hijo de Dios nació de la purísima Virgen María, a medianoche, en Belén, en un frío penetrante. En esa hora, dígnate, oh Dios mío, escuchar mi oración y conceder mis deseos, por los méritos de nuestro Salvador Jesucristo y de su bendita Madre. Amén.",
+      "en": "Hail and blessed be the hour and moment in which the Son of God was born of the most pure Virgin Mary, at midnight, in Bethlehem, in piercing cold. In that hour, vouchsafe, O my God, to hear my prayer and grant my desires, through the merits of Our Saviour Jesus Christ, and of His blessed Mother. Amen.",
+      "pt": "Ave e bendita seja a hora e o momento em que o Filho de Deus nasceu da puríssima Virgem Maria, à meia-noite, em Belém, num frio penetrante. Nessa hora, dignai-vos, ó meu Deus, ouvir a minha oração e atender aos meus desejos, pelos méritos de nosso Salvador Jesus Cristo e de sua bendita Mãe. Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Cada día desde la fiesta de san Andrés (30 de noviembre) hasta Navidad, para pedir una gracia.",
+      "en": "Every day from the feast of St Andrew (30 November) until Christmas, to ask for a grace.",
+      "pt": "Todos os dias desde a festa de Santo André (30 de novembro) até o Natal, para pedir uma graça."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "christmas",
+      "advent",
+      "trust"
+    ],
+    "history": {
+      "es": "Esta oración, llamada «novena de san Andrés» aunque no es una novena de nueve días, se reza desde la fiesta del apóstol, el 30 de noviembre, hasta el 24 de diciembre. Su origen es desconocido; se difundió en Irlanda y en los países de habla inglesa en el siglo XIX, y lleva imprimátur en ediciones de 1897. Une la petición de una gracia con la contemplación del nacimiento de Jesús en la noche fría de Belén. Así el Adviento entero se convierte en espera orante de la Navidad.",
+      "en": "This prayer, called the “St Andrew novena” though it is not a nine-day novena, is prayed from the apostle's feast, 30 November, until 24 December. Its origin is unknown; it spread in Ireland and the English-speaking world in the 19th century, and bears an imprimatur in editions from 1897. It joins the request for a grace with contemplation of Jesus' birth in the cold night of Bethlehem. In this way the whole of Advent becomes a prayerful waiting for Christmas.",
+      "pt": "Esta oração, chamada «novena de Santo André» embora não seja uma novena de nove dias, reza-se desde a festa do apóstolo, a 30 de novembro, até 24 de dezembro. A sua origem é desconhecida; difundiu-se na Irlanda e nos países de língua inglesa no século XIX, e tem imprimátur em edições de 1897. Une o pedido de uma graça com a contemplação do nascimento de Jesus na noite fria de Belém. Assim todo o Advento se torna uma espera orante do Natal."
+    },
+    "instructions": {
+      "es": "La costumbre es rezarla quince veces al día, en uno o varios momentos, desde el 30 de noviembre hasta el 24 de diciembre. Si empiezas más tarde, puedes rezarla igualmente hasta Navidad. Al decir «conceder mis deseos», nombra en silencio la gracia que pides.",
+      "en": "The custom is to pray it fifteen times a day, at one or several times, from 30 November to 24 December. If you start later, you can still pray it until Christmas. At “grant my desires”, silently name the grace you are asking for.",
+      "pt": "O costume é rezá-la quinze vezes por dia, de uma só vez ou em vários momentos, de 30 de novembro a 24 de dezembro. Se começares mais tarde, podes rezá-la igualmente até o Natal. Ao dizer «atender aos meus desejos», nomeia em silêncio a graça que pedes."
+    },
+    "source": {
+      "es": "Oración tradicional de origen desconocido; ediciones con imprimátur desde 1897.",
+      "en": "Traditional prayer of unknown origin; editions with imprimatur from 1897.",
+      "pt": "Oração tradicional de origem desconhecida; edições com imprimátur desde 1897."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Oración tradicional de amplio uso; la redacción puede variar ligeramente entre regiones y libros de oraciones.",
+      "en": "Widely used traditional prayer; wording may vary slightly between regions and prayer books.",
+      "pt": "Oração tradicional de amplo uso; a redação pode variar ligeiramente entre regiões e livros de orações."
+    }
+  },
+  {
+    "id": "st_joseph_worker_pius_x",
+    "title": {
+      "es": "Oración de san José obrero (san Pío X)",
+      "en": "Prayer to St Joseph the Worker (St Pius X)",
+      "pt": "Oração a São José Operário (São Pio X)"
+    },
+    "latinTitle": null,
+    "category": "INTERCESSION",
+    "leaderText": {
+      "es": "Glorioso san José, modelo de todos los que se consagran al trabajo, obtenme la gracia de trabajar con espíritu de penitencia en expiación de mis numerosos pecados; de trabajar a conciencia, poniendo el culto del deber por encima de mis inclinaciones; de trabajar con reconocimiento y alegría, mirando como un honor emplear y desarrollar, por medio del trabajo, los dones recibidos de Dios; de trabajar con orden, paz, moderación y paciencia, sin retroceder jamás ante el cansancio y las dificultades; de trabajar sobre todo con pureza de intención y con desprendimiento de mí mismo, teniendo sin cesar ante los ojos la muerte y la cuenta que tendré que rendir del tiempo perdido, de los talentos inutilizados, del bien omitido y de las vanas complacencias en el éxito, tan funestas a la obra de Dios. Todo por Jesús, todo por María, todo a imitación tuya, ¡oh patriarca san José! Tal será mi lema en la vida y en la muerte. Amén.",
+      "en": "Glorious Saint Joseph, model of all those who are devoted to labor, obtain for me the grace to work in a spirit of penance for the expiation of my many sins; to work conscientiously, putting the call of duty above my natural inclinations; to work with thankfulness and joy, considering it an honor to employ and develop by means of labor the gifts received from God; to work with order, peace, moderation and patience, without ever shrinking from weariness and trials; to work above all with purity of intention, and with detachment from self, having always death before my eyes and the account which I must render of time lost, of talents wasted, of good omitted, of vain complacency in success, so fatal to the work of God. All for Jesus, all through Mary, all after your example, O Patriarch Saint Joseph. Such shall be my watchword in life and in death. Amen.",
+      "pt": "Glorioso São José, modelo de todos os que se dedicam ao trabalho, obtende-me a graça de trabalhar com espírito de penitência, em expiação dos meus numerosos pecados; de trabalhar conscienciosamente, pondo o culto do dever acima das minhas inclinações; de trabalhar com reconhecimento e alegria, considerando uma honra empregar e desenvolver, pelo trabalho, os dons recebidos de Deus; de trabalhar com ordem, paz, moderação e paciência, sem nunca recuar diante do cansaço e das dificuldades; de trabalhar sobretudo com pureza de intenção e com desapego de mim mesmo, tendo sempre diante dos olhos a morte e a conta que terei de dar do tempo perdido, dos talentos desperdiçados, do bem omitido e das vãs complacências no sucesso, tão funestas à obra de Deus. Tudo por Jesus, tudo por Maria, tudo à vossa imitação, ó patriarca São José! Este será o meu lema na vida e na morte. Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Al empezar la jornada laboral, el 1 de mayo (san José obrero) y cuando el trabajo cansa o desanima.",
+      "en": "At the start of the working day, on 1 May (St Joseph the Worker) and when work is tiring or discouraging.",
+      "pt": "No começo do dia de trabalho, a 1 de maio (São José Operário) e quando o trabalho cansa ou desanima."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "work",
+      "daily_routine",
+      "trust"
+    ],
+    "history": {
+      "es": "San Pío X (papa de 1903 a 1914) compuso esta oración y la enriqueció con indulgencia en 1906. Presenta a san José, el carpintero de Nazaret, como modelo de quien trabaja con honradez, constancia y humildad. Pío XII instituyó en 1955 la memoria de san José obrero el 1 de mayo, y desde entonces esta oración se reza mucho ese día. Ve el trabajo como un modo de desarrollar los dones de Dios y de santificarse, y pide trabajar sin vanidad por el éxito.",
+      "en": "St Pius X (pope from 1903 to 1914) composed this prayer and granted it an indulgence in 1906. It presents St Joseph, the carpenter of Nazareth, as a model for those who work with honesty, perseverance and humility. Pius XII instituted the memorial of St Joseph the Worker on 1 May in 1955, and since then this prayer has been widely prayed that day. It sees work as a way of developing God's gifts and growing in holiness, and asks to work without vanity about success.",
+      "pt": "São Pio X (papa de 1903 a 1914) compôs esta oração e enriqueceu-a com indulgência em 1906. Apresenta São José, o carpinteiro de Nazaré, como modelo de quem trabalha com honradez, constância e humildade. Pio XII instituiu em 1955 a memória de São José Operário a 1 de maio, e desde então esta oração reza-se muito nesse dia. Vê o trabalho como um modo de desenvolver os dons de Deus e de santificar-se, e pede para trabalhar sem vaidade pelo sucesso."
+    },
+    "instructions": {
+      "es": "Rézala al llegar al trabajo o antes de empezar la tarea del día. Si es larga para cada día, elige una de las frases que empiezan por «de trabajar» y repítela durante la jornada. La frase final, «Todo por Jesús, todo por María», sirve como jaculatoria.",
+      "en": "Pray it when you arrive at work or before you begin the day's task. If it is long for every day, choose one of the phrases beginning “to work” and repeat it during the day. The final phrase, “All for Jesus, all through Mary”, serves as a short aspiration.",
+      "pt": "Reza-a ao chegar ao trabalho ou antes de começar a tarefa do dia. Se for longa para todos os dias, escolhe uma das frases que começam por «de trabalhar» e repete-a durante o dia. A frase final, «Tudo por Jesus, tudo por Maria», serve como jaculatória."
+    },
+    "source": {
+      "es": "San Pío X, oración a san José modelo de los trabajadores (1906).",
+      "en": "St Pius X, prayer to St Joseph, model of workers (1906).",
+      "pt": "São Pio X, oração a São José modelo dos trabalhadores (1906)."
+    },
+    "approval": {
+      "es": "Indulgenciada por san Pío X (1906).",
+      "en": "Indulgenced by St Pius X (1906).",
+      "pt": "Indulgenciada por São Pio X (1906)."
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Oración tradicional de amplio uso; la redacción puede variar ligeramente entre regiones y libros de oraciones.",
+      "en": "Widely used traditional prayer; wording may vary slightly between regions and prayer books.",
+      "pt": "Oração tradicional de amplo uso; a redação pode variar ligeiramente entre regiões e livros de orações."
+    }
+  },
+  {
+    "id": "breathe_in_me_holy_spirit",
+    "title": {
+      "es": "«Respira en mí, oh Espíritu Santo»",
+      "en": "“Breathe in me, O Holy Spirit”",
+      "pt": "«Respira em mim, ó Espírito Santo»"
+    },
+    "latinTitle": null,
+    "category": "HOLY_SPIRIT",
+    "leaderText": {
+      "es": "Respira en mí, oh Espíritu Santo, para que mis pensamientos sean santos. Actúa en mí, oh Espíritu Santo, para que mi trabajo también sea santo. Atrae mi corazón, oh Espíritu Santo, para que solo ame lo que es santo. Fortaléceme, oh Espíritu Santo, para que defienda todo lo que es santo. Guárdame, pues, oh Espíritu Santo, para que yo siempre sea santo. Amén.",
+      "en": "Breathe in me, O Holy Spirit, that my thoughts may all be holy. Act in me, O Holy Spirit, that my work, too, may be holy. Draw my heart, O Holy Spirit, that I love but what is holy. Strengthen me, O Holy Spirit, to defend all that is holy. Guard me, then, O Holy Spirit, that I always may be holy. Amen.",
+      "pt": "Respira em mim, ó Espírito Santo, para que os meus pensamentos sejam santos. Age em mim, ó Espírito Santo, para que também o meu trabalho seja santo. Atrai o meu coração, ó Espírito Santo, para que eu ame só o que é santo. Fortalece-me, ó Espírito Santo, para que eu defenda tudo o que é santo. Guarda-me, pois, ó Espírito Santo, para que eu sempre seja santo. Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Por la mañana, antes de la confirmación, y al empezar un trabajo o un estudio.",
+      "en": "In the morning, before confirmation, and at the start of work or study.",
+      "pt": "De manhã, antes da crisma, e ao começar um trabalho ou um estudo."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "holy_spirit",
+      "morning",
+      "work"
+    ],
+    "history": {
+      "es": "Esta oración se atribuye tradicionalmente a san Agustín de Hipona (354-430), aunque no se encuentra en sus obras conocidas. Su estructura de cinco peticiones, cada una terminada en la palabra «santo», la hace fácil de recordar. Es muy usada en la preparación para la confirmación y en grupos de jóvenes y de oración. Pide al Espíritu Santo que santifique los pensamientos, el trabajo, el amor y la fidelidad de quien reza, y que lo guarde siempre.",
+      "en": "This prayer is traditionally attributed to St Augustine of Hippo (354-430), though it is not found in his known works. Its structure of five requests, each ending with the word “holy”, makes it easy to remember. It is widely used in preparation for confirmation and in youth and prayer groups. It asks the Holy Spirit to sanctify the thoughts, work, love and faithfulness of the one who prays, and to guard them always.",
+      "pt": "Esta oração atribui-se tradicionalmente a Santo Agostinho de Hipona (354-430), embora não se encontre nas suas obras conhecidas. A sua estrutura de cinco pedidos, cada um terminado na palavra «santo», torna-a fácil de recordar. É muito usada na preparação para a crisma e em grupos de jovens e de oração. Pede ao Espírito Santo que santifique os pensamentos, o trabalho, o amor e a fidelidade de quem reza, e que o guarde sempre."
+    },
+    "instructions": {
+      "es": "Rézala despacio, con una respiración tranquila entre cada frase. Puedes aprenderla de memoria y decirla cada mañana. En grupo, quien guía dice cada frase y todos la repiten.",
+      "en": "Pray it slowly, with a calm breath between each phrase. You can learn it by heart and say it every morning. In a group, the leader says each phrase and everyone repeats it.",
+      "pt": "Reza-a devagar, com uma respiração tranquila entre cada frase. Podes aprendê-la de cor e dizê-la todas as manhãs. Em grupo, quem guia diz cada frase e todos a repetem."
+    },
+    "source": {
+      "es": "Oración tradicional atribuida a san Agustín; no consta en sus obras.",
+      "en": "Traditional prayer attributed to St Augustine; not found in his works.",
+      "pt": "Oração tradicional atribuída a Santo Agostinho; não consta nas suas obras."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Oración tradicional de amplio uso; la redacción puede variar ligeramente entre regiones y libros de oraciones.",
+      "en": "Widely used traditional prayer; wording may vary slightly between regions and prayer books.",
+      "pt": "Oração tradicional de amplo uso; a redação pode variar ligeiramente entre regiões e livros de orações."
+    }
+  },
+  {
+    "id": "st_blaise_blessing",
+    "title": {
+      "es": "Bendición de san Blas (garganta)",
+      "en": "Blessing of St Blaise (throats)",
+      "pt": "Bênção de São Brás (garganta)"
+    },
+    "latinTitle": null,
+    "category": "PROTECTION",
+    "leaderText": {
+      "es": "Por intercesión de san Blas, obispo y mártir, te libre Dios del mal de garganta y de cualquier otro mal. En el nombre del Padre, y del Hijo, y del Espíritu Santo.\nR/ Amén.",
+      "en": "Through the intercession of Saint Blaise, bishop and martyr, may God deliver you from every disease of the throat and from every other illness. In the name of the Father, and of the Son, and of the Holy Spirit.\nR. Amen.",
+      "pt": "Por intercessão de São Brás, bispo e mártir, Deus te livre dos males da garganta e de qualquer outra doença. Em nome do Pai e do Filho e do Espírito Santo.\nR/ Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "El 3 de febrero, fiesta de san Blas, y por la salud de la garganta.",
+      "en": "On 3 February, feast of St Blaise, and for the health of the throat.",
+      "pt": "No dia 3 de fevereiro, festa de São Brás, e pela saúde da garganta."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "health",
+      "protection",
+      "liturgical"
+    ],
+    "history": {
+      "es": "San Blas fue obispo de Sebaste, en Armenia, y murió mártir hacia el año 316. Según la tradición, salvó a un niño que se ahogaba con una espina de pescado, y por eso se le invoca contra los males de garganta. El 3 de febrero, un día después de la Presentación del Señor, el sacerdote o diácono bendice las gargantas de los fieles con dos velas cruzadas. El Bendicional de la Iglesia recoge esta fórmula. También puede darla un laico, sin cruzar las velas y sin hacer la señal de la cruz sobre la persona.",
+      "en": "St Blaise was bishop of Sebaste in Armenia and died a martyr around the year 316. According to tradition he saved a child choking on a fish bone, and so he is invoked against throat ailments. On 3 February, the day after the Presentation of the Lord, the priest or deacon blesses the faithful's throats with two crossed candles. The Church's Book of Blessings contains this formula. A lay minister may also give it, without crossing the candles over the person or making the sign of the cross.",
+      "pt": "São Brás foi bispo de Sebaste, na Armênia, e morreu mártir por volta do ano 316. Segundo a tradição, salvou um menino que se engasgava com uma espinha de peixe, e por isso é invocado contra os males da garganta. A 3 de fevereiro, um dia depois da Apresentação do Senhor, o sacerdote ou diácono abençoa as gargantas dos fiéis com duas velas cruzadas. O Ritual de Bênçãos da Igreja recolhe esta fórmula. Também um leigo pode dá-la, sem cruzar as velas sobre a pessoa nem fazer o sinal da cruz."
+    },
+    "instructions": {
+      "es": "En la parroquia, el ministro pone las velas cruzadas junto a la garganta de cada persona mientras dice la fórmula, y cada uno responde «Amén». En casa, un padre o una madre puede decirla sobre sus hijos como oración, cambiando «te libre» por «nos libre» si la reza por todos.",
+      "en": "In the parish, the minister holds the crossed candles to each person's throat while saying the formula, and each answers “Amen”. At home, a parent can say it over the children as a prayer, saying “us” instead of “you” when praying it for everyone.",
+      "pt": "Na paróquia, o ministro coloca as velas cruzadas junto à garganta de cada pessoa enquanto diz a fórmula, e cada um responde «Amém». Em casa, um pai ou uma mãe pode dizê-la sobre os filhos como oração, dizendo «nos livre» em vez de «te livre» se a rezar por todos."
+    },
+    "source": {
+      "es": "Bendicional (Ritual de Bendiciones), bendición de las gargantas el día de san Blas.",
+      "en": "Book of Blessings, blessing of throats on the feast of St Blaise.",
+      "pt": "Ritual de Bênçãos, bênção das gargantas no dia de São Brás."
+    },
+    "approval": {
+      "es": "Fórmula del ritual de bendiciones de la Iglesia.",
+      "en": "Formula of the Church's Book of Blessings.",
+      "pt": "Fórmula do Ritual de Bênçãos da Igreja."
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Fórmula del Bendicional; la redacción exacta puede variar según la edición de cada país.",
+      "en": "Book of Blessings formula; exact wording may vary by national edition.",
+      "pt": "Fórmula do Ritual de Bênçãos; a redação exata pode variar segundo a edição de cada país."
+    }
+  },
+  {
+    "id": "itinerarium_travel",
+    "title": {
+      "es": "Oración para un viaje (Itinerarium)",
+      "en": "Prayer for a journey (Itinerarium)",
+      "pt": "Oração para uma viagem (Itinerarium)"
+    },
+    "latinTitle": "Itinerarium",
+    "category": "PROTECTION",
+    "leaderText": {
+      "es": "In viam pacis et prosperitatis dirigat nos omnipotens et misericors Dominus. Et angelus Raphael comitetur nobiscum in via, ut cum pace, salute et gaudio revertamur ad propria.\n\nQue el Señor todopoderoso y misericordioso nos guíe por el camino de la paz y la prosperidad. Y que el ángel Rafael nos acompañe en el camino, para que volvamos a casa con paz, salud y alegría.",
+      "en": "In viam pacis et prosperitatis dirigat nos omnipotens et misericors Dominus. Et angelus Raphael comitetur nobiscum in via, ut cum pace, salute et gaudio revertamur ad propria.\n\nMay the almighty and merciful Lord direct us in the way of peace and prosperity. And may the angel Raphael accompany us on the way, so that we may return home in peace, health and joy.",
+      "pt": "In viam pacis et prosperitatis dirigat nos omnipotens et misericors Dominus. Et angelus Raphael comitetur nobiscum in via, ut cum pace, salute et gaudio revertamur ad propria.\n\nQue o Senhor todo-poderoso e misericordioso nos guie no caminho da paz e da prosperidade. E que o anjo Rafael nos acompanhe no caminho, para que voltemos para casa com paz, saúde e alegria."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Antes de salir de viaje, al empezar un trayecto largo en coche o al despedir a quien parte.",
+      "en": "Before setting out on a journey, at the start of a long drive, or when seeing someone off.",
+      "pt": "Antes de sair de viagem, ao começar um trajeto longo de carro ou ao despedir-se de quem parte."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "protection",
+      "angels",
+      "family"
+    ],
+    "history": {
+      "es": "El Itinerarium es la oración que el Breviario Romano tradicional proponía a los clérigos antes de emprender un viaje. Comienza con esta antífona, que recuerda al arcángel Rafael, el compañero de viaje de Tobías en la Biblia (Tob 5-12), y continúa con el Benedictus y varias oraciones. La antífona sola se ha convertido en una bendición breve para cualquier viajero. Pide paz en el camino, la compañía del ángel y el regreso a casa con salud y alegría.",
+      "en": "The Itinerarium is the prayer the traditional Roman Breviary proposed to clergy before setting out on a journey. It begins with this antiphon, which recalls the archangel Raphael, Tobias's travel companion in the Bible (Tob 5-12), and continues with the Benedictus and several prayers. The antiphon alone has become a short blessing for any traveller. It asks for peace on the road, the angel's company and a return home in health and joy.",
+      "pt": "O Itinerarium é a oração que o Breviário Romano tradicional propunha aos clérigos antes de empreender uma viagem. Começa com esta antífona, que recorda o arcanjo Rafael, o companheiro de viagem de Tobias na Bíblia (Tb 5-12), e continua com o Benedictus e várias orações. A antífona sozinha tornou-se uma bênção breve para qualquer viajante. Pede paz no caminho, a companhia do anjo e o regresso a casa com saúde e alegria."
+    },
+    "instructions": {
+      "es": "Rézala antes de salir, solo o con quienes viajan contigo, y haz la señal de la cruz. Si alguien de la familia se va de viaje, pueden rezarla juntos en la puerta de casa. En latín o en tu idioma, basta una vez.",
+      "en": "Pray it before leaving, alone or with those travelling with you, and make the sign of the cross. If a family member is going away, you can pray it together at the front door. In Latin or in your language, once is enough.",
+      "pt": "Reza-a antes de sair, sozinho ou com quem viaja contigo, e faz o sinal da cruz. Se alguém da família vai viajar, podem rezá-la juntos à porta de casa. Em latim ou no teu idioma, basta uma vez."
+    },
+    "source": {
+      "es": "Breviario Romano, Itinerarium clericorum, antífona inicial.",
+      "en": "Roman Breviary, Itinerarium clericorum, opening antiphon.",
+      "pt": "Breviário Romano, Itinerarium clericorum, antífona inicial."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Original latino de dominio público, seguido de una traducción propia y literal (Catholic Hermes, 2026). No es traducción litúrgica oficial: para este texto no hay una versión oficial de uso común.",
+      "en": "Public-domain Latin original followed by our own literal translation (Catholic Hermes, 2026). It is not an official liturgical translation: no official version of this text is in common use.",
+      "pt": "Original latino de domínio público, seguido de tradução própria e literal (Catholic Hermes, 2026). Não é tradução litúrgica oficial: não há versão oficial deste texto de uso comum."
+    }
+  },
+  {
+    "id": "thanksgiving_collect",
+    "title": {
+      "es": "Oración de acción de gracias (colecta del Te Deum)",
+      "en": "Prayer of thanksgiving (Te Deum collect)",
+      "pt": "Oração de ação de graças (coleta do Te Deum)"
+    },
+    "latinTitle": "Deus, cuius misericordiae",
+    "category": "BASIC",
+    "leaderText": {
+      "es": "Deus, cuius misericordiae non est numerus, et bonitatis infinitus est thesaurus: piissimae maiestati tuae pro collatis donis gratias agimus, tuam semper clementiam exorantes; ut qui petentibus postulata concedis, eosdem non deserens, ad praemia futura disponas. Per Christum Dominum nostrum. Amen.\n\nOh Dios, cuya misericordia no tiene número y cuya bondad es un tesoro infinito: damos gracias a tu piadosísima majestad por los dones recibidos, y suplicamos siempre tu clemencia, para que tú, que concedes lo que te piden, no abandones a quienes te lo pidieron y los prepares para los premios futuros. Por Cristo nuestro Señor. Amén.",
+      "en": "Deus, cuius misericordiae non est numerus, et bonitatis infinitus est thesaurus: piissimae maiestati tuae pro collatis donis gratias agimus, tuam semper clementiam exorantes; ut qui petentibus postulata concedis, eosdem non deserens, ad praemia futura disponas. Per Christum Dominum nostrum. Amen.\n\nO God, whose mercy is without number and whose goodness is an infinite treasure: we give thanks to your most gracious majesty for the gifts we have received, always imploring your clemency, that you, who grant what is asked of you, may not forsake those who asked, but prepare them for the rewards to come. Through Christ our Lord. Amen.",
+      "pt": "Deus, cuius misericordiae non est numerus, et bonitatis infinitus est thesaurus: piissimae maiestati tuae pro collatis donis gratias agimus, tuam semper clementiam exorantes; ut qui petentibus postulata concedis, eosdem non deserens, ad praemia futura disponas. Per Christum Dominum nostrum. Amen.\n\nÓ Deus, cuja misericórdia não tem número e cuja bondade é um tesouro infinito: damos graças à vossa piedosíssima majestade pelos dons recebidos, implorando sempre a vossa clemência, para que vós, que concedeis o que vos pedem, não abandoneis os que vo-lo pediram e os prepareis para os prêmios futuros. Por Cristo, nosso Senhor. Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Para dar gracias por una gracia recibida, al terminar el año o tras una buena noticia.",
+      "en": "To give thanks for a grace received, at the end of the year, or after good news.",
+      "pt": "Para dar graças por uma graça recebida, no fim do ano ou depois de uma boa notícia."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "praise",
+      "trust",
+      "liturgical"
+    ],
+    "history": {
+      "es": "Esta antigua colecta romana se rezaba tradicionalmente después del canto del Te Deum, en las celebraciones de acción de gracias, y aparece en el Misal como oración de la Misa de acción de gracias. Reconoce que la misericordia de Dios no se puede contar y le da gracias por los dones recibidos. Además pide algo hermoso: que Dios, que ya concedió lo que se le pidió, no abandone después a quienes lo recibieron. Es la oración de la Iglesia para decir gracias.",
+      "en": "This ancient Roman collect was traditionally prayed after the singing of the Te Deum at thanksgiving celebrations, and it appears in the Missal as the prayer of the Mass of thanksgiving. It acknowledges that God's mercy cannot be counted and thanks him for the gifts received. It also asks something beautiful: that God, having granted what was asked, not abandon afterwards those who received it. It is the Church's prayer for saying thank you.",
+      "pt": "Esta antiga coleta romana rezava-se tradicionalmente depois do canto do Te Deum, nas celebrações de ação de graças, e aparece no Missal como oração da Missa de ação de graças. Reconhece que a misericórdia de Deus não se pode contar e dá-lhe graças pelos dons recebidos. Além disso pede algo belo: que Deus, que já concedeu o que lhe foi pedido, não abandone depois quem o recebeu. É a oração da Igreja para dizer obrigado."
+    },
+    "instructions": {
+      "es": "Antes de rezarla, recuerda en silencio el don concreto por el que das gracias. Puede rezarse después del Te Deum, al final de una novena que terminó bien o el último día del año. Dila una vez, despacio.",
+      "en": "Before praying it, silently recall the specific gift you are thankful for. It can be prayed after the Te Deum, at the end of a novena that ended well, or on the last day of the year. Say it once, slowly.",
+      "pt": "Antes de rezá-la, recorda em silêncio o dom concreto pelo qual dás graças. Pode rezar-se depois do Te Deum, no fim de uma novena que terminou bem ou no último dia do ano. Diz uma vez, devagar."
+    },
+    "source": {
+      "es": "Colecta tradicional «Deus, cuius misericordiae», Misal Romano, Misa de acción de gracias.",
+      "en": "Traditional collect “Deus, cuius misericordiae”, Roman Missal, Mass of thanksgiving.",
+      "pt": "Coleta tradicional «Deus, cuius misericordiae», Missal Romano, Missa de ação de graças."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Original latino de dominio público, seguido de una traducción propia y literal (Catholic Hermes, 2026). No es traducción litúrgica oficial: para este texto no hay una versión oficial de uso común.",
+      "en": "Public-domain Latin original followed by our own literal translation (Catholic Hermes, 2026). It is not an official liturgical translation: no official version of this text is in common use.",
+      "pt": "Original latino de domínio público, seguido de tradução própria e literal (Catholic Hermes, 2026). Não é tradução litúrgica oficial: não há versão oficial deste texto de uso comum."
+    }
+  },
+  {
+    "id": "salva_nos_compline",
+    "title": {
+      "es": "«Sálvanos, Señor, despiertos» (antífona de Completas)",
+      "en": "“Protect us, Lord, as we stay awake” (Compline antiphon)",
+      "pt": "«Salvai-nos, Senhor, acordados» (antífona das Completas)"
+    },
+    "latinTitle": "Salva nos, Domine",
+    "category": "MORNING_NIGHT",
+    "leaderText": {
+      "es": "Salva nos, Domine, vigilantes, custodi nos dormientes; ut vigilemus cum Christo, et requiescamus in pace.\n\nSálvanos, Señor, despiertos, protégenos mientras dormimos, para que velemos con Cristo y descansemos en paz.",
+      "en": "Salva nos, Domine, vigilantes, custodi nos dormientes; ut vigilemus cum Christo, et requiescamus in pace.\n\nSave us, Lord, while we are awake; protect us while we sleep; that we may keep watch with Christ and rest with him in peace.",
+      "pt": "Salva nos, Domine, vigilantes, custodi nos dormientes; ut vigilemus cum Christo, et requiescamus in pace.\n\nSalvai-nos, Senhor, acordados, guardai-nos dormindo, para que vigiemos com Cristo e repousemos em paz."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Antes de dormir, sobre todo cuando cuesta conciliar el sueño o hay preocupaciones.",
+      "en": "Before sleep, especially when it is hard to fall asleep or you are worried.",
+      "pt": "Antes de dormir, sobretudo quando custa adormecer ou há preocupações."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "evening",
+      "peace",
+      "protection"
+    ],
+    "history": {
+      "es": "Esta antífona acompaña el cántico de Simeón (Lc 2,29-32) en Completas, la última oración de la Iglesia antes del descanso nocturno, al menos desde la Edad Media. Pide a Dios dos cosas: protección mientras estamos despiertos y mientras dormimos. Así el sueño se vive como un acto de confianza, no como una pérdida de control. Es una de las oraciones más breves y serenas para terminar el día y entregar a Dios las preocupaciones antes de dormir.",
+      "en": "This antiphon accompanies the Canticle of Simeon (Lk 2:29-32) at Compline, the Church's last prayer before night rest, at least since the Middle Ages. It asks God for two things: protection while we are awake and while we sleep. In this way sleep becomes an act of trust rather than a loss of control. It is one of the shortest and most peaceful prayers for ending the day and handing worries over to God before sleep.",
+      "pt": "Esta antífona acompanha o cântico de Simeão (Lc 2,29-32) nas Completas, a última oração da Igreja antes do repouso noturno, pelo menos desde a Idade Média. Pede a Deus duas coisas: proteção enquanto estamos acordados e enquanto dormimos. Assim o sono vive-se como um ato de confiança, e não como uma perda de controle. É uma das orações mais breves e serenas para terminar o dia e entregar a Deus as preocupações antes de dormir."
+    },
+    "instructions": {
+      "es": "Dila ya acostado, con la luz apagada, una o varias veces, despacio. Puedes rezarla antes y después del cántico de Simeón, como hace la Iglesia. Si te despiertas de noche con preocupación, repítela.",
+      "en": "Say it once you are in bed with the light off, once or several times, slowly. You can pray it before and after the Canticle of Simeon, as the Church does. If you wake at night worried, repeat it.",
+      "pt": "Diz já deitado, com a luz apagada, uma ou várias vezes, devagar. Podes rezá-la antes e depois do cântico de Simeão, como faz a Igreja. Se acordares de noite preocupado, repete-a."
+    },
+    "source": {
+      "es": "Liturgia de las Horas, Completas, antífona del cántico de Simeón.",
+      "en": "Liturgy of the Hours, Compline, antiphon of the Canticle of Simeon.",
+      "pt": "Liturgia das Horas, Completas, antífona do cântico de Simeão."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Original latino de dominio público, seguido de una traducción propia y literal (Catholic Hermes, 2026). No es traducción litúrgica oficial: para este texto no hay una versión oficial de uso común.",
+      "en": "Public-domain Latin original followed by our own literal translation (Catholic Hermes, 2026). It is not an official liturgical translation: no official version of this text is in common use.",
+      "pt": "Original latino de domínio público, seguido de tradução própria e literal (Catholic Hermes, 2026). Não é tradução litúrgica oficial: não há versão oficial deste texto de uso comum."
+    }
   }
 ]
