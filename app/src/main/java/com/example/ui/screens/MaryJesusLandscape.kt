@@ -181,8 +181,15 @@ internal fun MaryJesusLandscape(
                                 modifier = Modifier.fillMaxSize()
                             )
                         }
-                        Text(t.title, style = styles.caption, color = p.textPrimary, maxLines = 3,
-                            overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Start,
+                        // Ellipsis is added by hand so no space ever precedes it.
+                        var caption by remember(t.title) { mutableStateOf(t.title) }
+                        Text(caption, style = styles.caption, color = p.textPrimary, maxLines = 3,
+                            overflow = TextOverflow.Clip, textAlign = TextAlign.Start,
+                            onTextLayout = { r ->
+                                if (r.hasVisualOverflow && caption == t.title && r.lineCount >= 3) {
+                                    caption = t.title.substring(0, r.getLineEnd(2, visibleEnd = true)).trimEnd(' ', ',', ';', '.', '-') + "\u2026"
+                                }
+                            },
                             modifier = Modifier.padding(top = 4.dp, bottom = 2.dp))
                     }
                 }

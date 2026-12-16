@@ -482,9 +482,12 @@ private fun SpiritualHub(
                 )
                 Row(
                     Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 12.dp),
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    if (showJournal) Column(Modifier.weight(1f)) {
+                    val both = showJournal && showPractices
+                    // One section alone is capped at 560 dp and left-aligned; two share the width with the 24 dp seam.
+                    val paneMod = if (both) Modifier.weight(1f) else Modifier.widthIn(max = 576.dp)
+                    if (showJournal) Column(paneMod.padding(start = 8.dp, end = if (both) 0.dp else 8.dp)) {
+                      com.example.ui.screens.LandscapeGutter {
                         AppSectionHeader(language.pick("Diario", "Journal", "Diário"), null)
                         if (entries.isNullOrEmpty()) {
                             Box(Modifier.testTag("journal_landscape_list")) { JournalEmptyCard(language, onCompose) }
@@ -498,8 +501,10 @@ private fun SpiritualHub(
                                 )
                             }
                         }
+                      }
                     }
-                    if (showPractices) Column(Modifier.weight(1f)) {
+                    if (showPractices) Column(paneMod.padding(start = if (both) 0.dp else 8.dp, end = 8.dp)) {
+                      com.example.ui.screens.LandscapeGutter {
                         AppSectionHeader(language.pick("Prácticas", "Practices", "Práticas"), null)
                         AppListGroup(Modifier.testTag("practices_landscape_list")) {
                             practices.forEach { practice ->
@@ -525,6 +530,7 @@ private fun SpiritualHub(
                                 modifier = Modifier.testTag("open_temptation_landscape")
                             )
                         }
+                      }
                     }
                 }
         }

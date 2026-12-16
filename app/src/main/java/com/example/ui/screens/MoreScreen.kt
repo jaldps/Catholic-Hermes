@@ -239,7 +239,8 @@ fun MoreScreen(
                     }
                   }
                 }
-                Column(Modifier.weight(0.54f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(end = 8.dp, bottom = safeBottom + 16.dp)
+                val rightScroll = rememberScrollState()
+                Column(Modifier.weight(0.54f).fillMaxHeight().landscapeTopFade(false, rightScroll.canScrollBackward).verticalScroll(rightScroll).padding(end = 8.dp, bottom = safeBottom + 16.dp)
                     .testTag("more_screen")) {
                   LandscapeGutter(Modifier.testTag("more_sections_grid")) {
                     rightGroups.forEachIndexed { i, (title, entries) ->
@@ -370,10 +371,7 @@ private fun LandscapeTile(label: String, icon: androidx.compose.ui.graphics.vect
         contentAlignment = Alignment.TopCenter
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Box(Modifier.size(40.dp).clip(androidx.compose.foundation.shape.CircleShape).background(p.accent.copy(alpha = 0.18f)),
-                contentAlignment = Alignment.Center) {
-                Icon(icon, null, tint = p.textPrimary, modifier = Modifier.size(24.dp))
-            }
+            AppIconWell(icon)
             Spacer(Modifier.height(8.dp))
             Text(label, style = styles.caption, color = p.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
         }
@@ -645,13 +643,7 @@ private fun EntryRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (design.isSanctuary) Icon(icon, contentDescription = null, tint = p.textPrimary, modifier = Modifier.size(GlyphSize))
-            else if (design.isCatholic1 && design.isDark && com.example.ui.design.appIsLandscapePhone()) {
-                // The sunken well matches the card at night: keep the same 48 dp chip, tinted from the accent.
-                Box(Modifier.size(48.dp).background(p.accent.copy(alpha = 0.18f), androidx.compose.foundation.shape.RoundedCornerShape(16.dp)),
-                    contentAlignment = Alignment.Center) {
-                    Icon(icon, null, tint = p.textPrimary, modifier = Modifier.size(24.dp))
-                }
-            } else AppIconWell(icon)
+            else AppIconWell(icon)
             Spacer(Modifier.width(if (design.isSanctuary) GlyphGap else 14.dp))
             // With very large text a trailing value leaves the title a few letters of width: the value joins the second line.
             val stacked = !value.isNullOrBlank() && styles.body.fontSize.value * LocalDensity.current.fontScale > 22f

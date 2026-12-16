@@ -158,12 +158,16 @@ fun MyPathHub(
                                     if (habits != null) {
                                         add(if (habits.pending == 0)
                                             tr("Todo hecho. Gracias a Dios.", "All done. Thanks be to God.", "Tudo feito. Graças a Deus.")
-                                        else tr("${habits.done}\u00A0hechos\n${habits.pending}\u00A0pendientes", "${habits.done}\u00A0done\n${habits.pending}\u00A0to\u00A0go", "${habits.done}\u00A0feitos\n${habits.pending}\u00A0pendentes"))
+                                        else tr(
+                                            "${habits.done}\u00A0${if (habits.done == 1) "hecho" else "hechos"}\n${habits.pending}\u00A0${if (habits.pending == 1) "pendiente" else "pendientes"}",
+                                            "${habits.done}\u00A0done\n${habits.pending}\u00A0to\u00A0go",
+                                            "${habits.done}\u00A0${if (habits.done == 1) "feito" else "feitos"}\n${habits.pending}\u00A0${if (habits.pending == 1) "pendente" else "pendentes"}"))
                                     }
-                                    if (streak > 0) add(tr(
+                                    add(if (streak > 0) tr(
                                         if (streak == 1) "1 día seguido" else "$streak días seguidos",
                                         if (streak == 1) "1 day in a row" else "$streak days in a row",
-                                        if (streak == 1) "1 dia seguido" else "$streak dias seguidos"))
+                                        if (streak == 1) "1 dia seguido" else "$streak dias seguidos")
+                                    else tr("Empieza hoy, a tu ritmo.", "Begin today, at your own pace.", "Comece hoje, no seu ritmo."))
                                 }.joinToString("\n"),
                                 leadingIcon = AppIcons.pair(AppIconSlot.HABITS).first,
                                 onClick = { onOpenSection(MyPathSection.HABITS) },
