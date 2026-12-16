@@ -91,6 +91,7 @@ import com.example.data.repository.CatholicDataRepository
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppReadingBar
+import com.example.ui.design.appIsLandscapePhone
 import com.example.ui.design.appReadingMeasure
 import com.example.ui.design.appWindowSize
 import com.example.ui.design.appDockInset
@@ -388,7 +389,7 @@ private fun ComplineView(
     val styles = LocalAppTextStyles.current
     val p = design.palette
     val title = currentLanguage.pick("Devocional", "Devotional", "Devocional")
-    var showReading by remember { mutableStateOf(false) }
+    var showReading by rememberSaveable { mutableStateOf(false) }
 
     var selectedMarianAntiphonIndex by rememberSaveable { mutableIntStateOf(seasonalAntiphon) }
     // Held per part, so scrolling a part out of the lazy window keeps its Latin open.
@@ -445,7 +446,7 @@ private fun ComplineView(
         }
         item(key = "listen") {
             Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
-            Column(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth()) {
+            Column(Modifier.then(if (portrait || appIsLandscapePhone()) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth()) {
                 Text(
                     text = compline.selectionNote.get(currentLanguage),
                     style = styles.footnote,
@@ -592,11 +593,11 @@ private fun ComplineView(
                     number = 8,
                     caption = currentLanguage.pick("Antífona mariana final", "Final Marian antiphon", "Antífona mariana final"),
                     reference = currentAntiphon.seasonTag.get(currentLanguage),
-                    sheetWidth = if (portrait) sheetWidth else null,
+                    sheetWidth = if (portrait || appIsLandscapePhone()) sheetWidth else null,
                     trailing = null
                 )
                 Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
-                Box(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth()) {
+                Box(Modifier.then(if (portrait || appIsLandscapePhone()) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth()) {
                     AppMenuChip(
                         label = currentAntiphon.titleLatin,
                         icon = Icons.Outlined.NightsStay,
@@ -721,7 +722,7 @@ private fun OfficePart(
     val design = LocalAppDesign.current
     val window = appWindowSize()
     val portrait = window.height >= window.width
-    PartHeading(number, caption, reference, sheetWidth = if (portrait) sheetWidth else null) {
+    PartHeading(number, caption, reference, sheetWidth = if (portrait || appIsLandscapePhone()) sheetWidth else null) {
         LatinToggle(showing = latinShown, currentLanguage = currentLanguage, onToggle = onToggleLatin)
     }
     val readingBody: @Composable ColumnScope.() -> Unit = {
@@ -740,6 +741,11 @@ private fun OfficePart(
     if (portrait) Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
         AppCard(Modifier.widthIn(max = sheetWidth)) {
             SelectionContainer { Column(content = readingBody) }
+        }
+    } else if (appIsLandscapePhone()) {
+        // Landscape phone: the prayer keeps the same reading measure as in portrait instead of running the whole width.
+        Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+            Column(Modifier.widthIn(max = sheetWidth).fillMaxWidth(), content = readingBody)
         }
     } else Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), content = readingBody)
 }
@@ -933,7 +939,7 @@ private fun GuidedOfficeView(
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
     val p = design.palette
-    var showReading by remember { mutableStateOf(false) }
+    var showReading by rememberSaveable { mutableStateOf(false) }
     val index = selectedIndex.coerceIn(0, (steps.size - 1).coerceAtLeast(0))
     val step = steps.getOrNull(index)
     val total = steps.size
@@ -976,7 +982,7 @@ private fun GuidedOfficeView(
                 modifier = Modifier.padding(horizontal = design.spacing.gutter)
             )
             Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
-            Column(Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth()) {
+            Column(Modifier.then(if (portrait || appIsLandscapePhone()) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth()) {
                 Text(intro, style = styles.subhead, color = p.textSecondary)
                 Spacer(Modifier.height(20.dp))
                 AppProgressBar(
@@ -1023,10 +1029,12 @@ private fun GuidedOfficeView(
                 }
                 if (portrait) Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
                     AppCard(Modifier.widthIn(max = sheetWidth)) { stageBody() }
-                } else AppGlassSurface(
-                    Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter),
-                    contentPadding = PaddingValues(design.spacing.cardPadding)
-                ) { stageBody() }
+                } else Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
+                    AppGlassSurface(
+                        Modifier.then(if (appIsLandscapePhone()) Modifier.widthIn(max = sheetWidth) else Modifier).fillMaxWidth(),
+                        contentPadding = PaddingValues(design.spacing.cardPadding)
+                    ) { stageBody() }
+                }
                 if (!portrait) {
                     Spacer(Modifier.height(22.dp))
                     Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
@@ -1070,7 +1078,7 @@ private fun GuidedOfficeView(
                             icon = Icons.Filled.Check,
                             fillWidth = true,
                             tag = "${rootTag}_done",
-                            modifier = Modifier.then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier)
+                            modifier = Modifier.then(if (portrait || appIsLandscapePhone()) Modifier.widthIn(max = sheetWidth) else Modifier)
                                 .semantics { stateDescription = doneLabel }
                         )
                     } else if (portrait) {
@@ -1099,7 +1107,7 @@ private fun GuidedOfficeView(
                 Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {
                 AppGlassSurface(
                     Modifier
-                        .then(if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier)
+                        .then(if (portrait || appIsLandscapePhone()) Modifier.widthIn(max = sheetWidth) else Modifier)
                         .fillMaxWidth()
                         .testTag("${rootTag}_complete"),
                     contentPadding = PaddingValues(horizontal = 24.dp, vertical = 28.dp)

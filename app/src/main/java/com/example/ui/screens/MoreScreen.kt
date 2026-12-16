@@ -38,6 +38,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -167,7 +168,7 @@ fun MoreScreen(
         .map { s -> s.copy(entries = s.entries.filter { it.tag !in known }) }
         .filter { it.entries.isNotEmpty() }
 
-    var showCredits by remember { mutableStateOf(false) }
+    var showCredits by rememberSaveable { mutableStateOf(false) }
     val creditCount = remember { ImageCredits.count(context) }
     val beginnerEntry = MoreEntry(
         title = pick("Primeros pasos", "First steps", "Primeiros passos"),

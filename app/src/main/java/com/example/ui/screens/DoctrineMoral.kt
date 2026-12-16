@@ -51,7 +51,7 @@ import com.example.ui.theme.LocalAppTextStyles
 // and the Didache.
 // -----------------------------------------------------------------------------
 
-private fun gravityTitles(language: AppLanguage) = listOf(
+internal fun gravityTitles(language: AppLanguage) = listOf(
     language.tr("Pecado venial y pecado mortal", "Venial and mortal sin", "Pecado venial e pecado mortal"),
     language.tr("Las tres condiciones del pecado mortal", "The three conditions of mortal sin", "As três condições do pecado mortal"),
     language.tr("Cómo prepararse para la confesión", "Preparing for confession", "Como preparar-se para a confissão")
@@ -62,17 +62,21 @@ internal fun MoralDoctrineRoot(
     repository: CatholicDataRepository,
     language: AppLanguage,
     nav: DoctrineNav,
-    spec: RootSpec
+    spec: RootSpec,
+    headerItem: (@Composable () -> Unit)? = null,
+    onSelect: ((String) -> Unit)? = null
 ) {
     val state = rememberLazyListState()
     val styles = LocalAppTextStyles.current
     val design = LocalAppDesign.current
+    // Beside a detail pane (landscape phone) a row also tells the pane which entry to show.
+    val open: (String) -> Unit = { key -> nav.open(key); onSelect?.invoke(key) }
     LazyColumn(
         state = state,
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = LocalBottomPad.current)
     ) {
-        item(key = "hero", contentType = "hero") { RootHeader(spec) }
+        item(key = "hero", contentType = "hero") { if (headerItem != null) headerItem() else RootHeader(spec) }
 
         item(key = "commandments") {
             SectionHeader(language.tr("Los Diez Mandamientos", "The Ten Commandments", "Os Dez Mandamentos"), topGap = 4.dp)
@@ -83,7 +87,7 @@ internal fun MoralDoctrineRoot(
                         title = TextFormat.withoutOrdinal(cmd.title.get(language)),
                         subtitle = citation,
                         leading = { NumeralCircle(TextFormat.roman(cmd.number)) },
-                        onClick = { nav.open("cmd:$i") },
+                        onClick = { open("cmd:$i") },
                         tag = "commandment_row_${cmd.number}"
                     )
                 }
@@ -97,7 +101,7 @@ internal fun MoralDoctrineRoot(
                     LeadRow(
                         title = TextFormat.withoutOrdinal(prc.title.get(language)),
                         leading = { NumeralCircle(TextFormat.roman(prc.number)) },
-                        onClick = { nav.open("prc:$i") },
+                        onClick = { open("prc:$i") },
                         tag = "precept_row_${prc.number}"
                     )
                 }
@@ -117,7 +121,7 @@ internal fun MoralDoctrineRoot(
                         ),
                         leading = { AppIconWell(AppIcons.pair(AppIconSlot.TEMPTATIONS).first, size = 48.dp) },
                         leadingWidth = 48.dp,
-                        onClick = { nav.open("vice:$i") },
+                        onClick = { open("vice:$i") },
                         tag = "vice_row_$i"
                     )
                 }
@@ -132,7 +136,7 @@ internal fun MoralDoctrineRoot(
                         title = title,
                         leading = { AppIconWell(AppIcons.pair(AppIconSlot.CONFESSION).first, size = 48.dp) },
                         leadingWidth = 48.dp,
-                        onClick = { nav.open("grav:$i") },
+                        onClick = { open("grav:$i") },
                         tag = "sin_row_$i"
                     )
                 }
@@ -142,7 +146,7 @@ internal fun MoralDoctrineRoot(
         item(key = "didache") {
             SectionHeader(language.tr("Didaché", "Didache", "Didaqué"))
             val intro = repository.didacheIntro.get(language)
-            GlassCard(onClick = { nav.open("didache_toc:0") }, modifier = Modifier.testTag("didache_card")) {
+            GlassCard(onClick = { open("didache_toc:0") }, modifier = Modifier.testTag("didache_card")) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
                         Text(

@@ -20,7 +20,7 @@ Revisión palabra por palabra de las 98 oraciones del catálogo (68 en `PrayerAn
 
 Las marcadas como «Pendiente» en la tabla no tienen un texto oficial verificable. Quitarlas o sustituirlas es una decisión editorial, así que no se cambiaron aquí.
 
-Además, la fila «Selección abreviada» de la pantalla de Laudes (`PrayersAndNovenasScreen.kt`) debe pasar a decir «Guía de Laudes» cuando se fusione el PR #1, que toca ese archivo.
+Además, la fila «Selección abreviada» de la pantalla de Laudes (`PrayersAndNovenasScreen.kt`) ahora dice «Guía de Laudes» («Guide to Lauds», «Guia de Laudes»), cambiado tras fusionar el PR #1.
 
 ## Tabla
 

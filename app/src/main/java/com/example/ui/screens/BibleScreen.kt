@@ -603,7 +603,7 @@ fun BibleScreen(
     val resolvedEdition = repository.resolvedEditionId(activeEdition, currentLanguage)
     val editionLabel = repository.bibleEditions?.edition(resolvedEdition)?.let { "${it.name} · ${editionLanguageName(it.language, currentLanguage)}" }
         ?: when(currentLanguage) { AppLanguage.ES -> "Biblia Platense · Español"; AppLanguage.EN -> "Douay-Rheims-Challoner · English"; AppLanguage.PT -> "Matos Soares · Português" }
-    var chooserOpen by remember { mutableStateOf(false) }
+    var chooserOpen by rememberSaveable { mutableStateOf(false) }
     val defaults by repository.bibleDefaultEditions.collectAsState()
     val openChooser = remember { { chooserOpen = true } }
     if (chooserOpen) {
@@ -1350,8 +1350,8 @@ private fun ReaderHost(
     }
     val verses = chapter.data
     var verseForSheet by remember { mutableStateOf<BibleVerse?>(null) }
-    var showChapters by remember { mutableStateOf(false) }
-    var showText by remember { mutableStateOf(false) }
+    var showChapters by rememberSaveable { mutableStateOf(false) }
+    var showText by rememberSaveable { mutableStateOf(false) }
 
     AppHideTabBar(true)
     AppInlineTitle("${book.shortName(currentLanguage)} $chapterNumber")

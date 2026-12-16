@@ -942,7 +942,7 @@ private fun MorningPrayersPage(
             PrayerSectionHeader(currentLanguage.pick("Laudes", "Lauds", "Laudes"))
             com.example.ui.design.AppListGroup {
                 if (laudes != null) com.example.ui.design.AppListRow(
-                    currentLanguage.pick("Selección abreviada", "Abridged selection", "Seleção abreviada"),
+                    currentLanguage.pick("Guía de Laudes", "Guide to Lauds", "Guia de Laudes"),
                     subtitle = currentLanguage.pick("Para rezar al amanecer", "To pray at daybreak", "Para rezar ao amanhecer"),
                     leadingIcon = Icons.Outlined.WbSunny,
                     onClick = onOpenLaudes,
@@ -1348,7 +1348,7 @@ internal fun PrayerDetailView(
     val styles = LocalAppTextStyles.current
     val p = design.palette
     val context = LocalContext.current
-    var showReading by remember { mutableStateOf(false) }
+    var showReading by rememberSaveable { mutableStateOf(false) }
     val title = prayer.title.get(currentLanguage)
     AppInlineTitle(title)
     val leader = prayer.leaderText.get(currentLanguage)
@@ -1818,7 +1818,7 @@ private fun NovenaIndexView(
     val filtered = searchResult.orEmpty()
 
     val filtering = searchQuery.isNotBlank() || selectedTag != null || kind != NovenaKind.ALL || origin != NovenaOrigin.ALL
-    val perRow = novenaCardsPerRow()
+    val grid = novenaGridSpec()
 
     LazyColumn(Modifier.fillMaxSize().testTag("novena_index"), contentPadding = PaddingValues(bottom = bottomPadding)) {
         header()
@@ -1981,15 +1981,15 @@ private fun NovenaIndexView(
                 }
             }
         } else {
-            // Equal-size cards, two per row (one with large text or on a very narrow phone, where a half-width card
-            // would break its title mid-word); each row is one lazy item.
+            // Equal-size cards, as many per row as [novenaGridSpec] allows (two in portrait, one with large text or on a
+            // very narrow phone, 3 to 5 on a landscape phone); each row is one lazy item.
             items(
-                items = filtered.chunked(perRow),
+                items = filtered.chunked(grid.perRow),
                 key = { group -> "row_" + group.first().id + "_" + group.last().id }
             ) { pair ->
                 NovenaCardRow(
                     novenas = pair,
-                    perRow = perRow,
+                    grid = grid,
                     currentLanguage = currentLanguage,
                     daysPrayed = daysPrayed,
                     onOpen = onOpenNovena,
@@ -2012,17 +2012,34 @@ private fun NovenaGrid(
         modifier.fillMaxWidth().padding(horizontal = LocalAppDesign.current.spacing.gutter),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        val perRow = novenaCardsPerRow()
-        novenas.chunked(perRow).forEach { NovenaCardRow(it, currentLanguage, daysPrayed, onOpen, perRow = perRow) }
+        val grid = novenaGridSpec()
+        novenas.chunked(grid.perRow).forEach { NovenaCardRow(it, currentLanguage, daysPrayed, onOpen, grid = grid) }
     }
 }
 
-/** Two cards per row, but one when large text or a very narrow phone would leave each title a sliver of width. */
-@Composable
-private fun novenaCardsPerRow(): Int =
-    if (com.example.ui.design.appLargeText() || LocalConfiguration.current.screenWidthDp < 340) 1 else 2
+/** How many novena cards share a row, and the art ratio each card keeps as its minimum height. */
+private data class NovenaGridSpec(val perRow: Int, val aspectRatio: Float)
 
-/** Two equal-height cards per row; with large text both grow to the taller one. */
+/**
+ * Portrait: two cards per row, but one when large text or a very narrow phone would leave each title a sliver of
+ * width. Landscape phone: the list spans the whole width beside the rail, so two portrait cards would each be taller
+ * than the screen; the row takes as many cards as fit at about the portrait card width (3 to 5), with a slightly
+ * shorter art ratio, and large text gets wide cards two or three to a row.
+ */
+@Composable
+private fun novenaGridSpec(): NovenaGridSpec {
+    val largeText = com.example.ui.design.appLargeText()
+    val width = LocalConfiguration.current.screenWidthDp
+    if (com.example.ui.design.appIsLandscapePhone()) {
+        // The rail, the safe insets and the gutters take about 128 dp of the window.
+        val available = (width - 128).coerceAtLeast(320)
+        return if (largeText) NovenaGridSpec((available / 300).coerceIn(2, 3), 1.5f)
+        else NovenaGridSpec((available / 170).coerceIn(3, 5), 0.9f)
+    }
+    return if (largeText || width < 340) NovenaGridSpec(1, 1.5f) else NovenaGridSpec(2, 0.8f)
+}
+
+/** Equal-height cards in a row; with large text they all grow to the tallest one. */
 @Composable
 private fun NovenaCardRow(
     novenas: List<Novena>,
@@ -2030,7 +2047,7 @@ private fun NovenaCardRow(
     daysPrayed: Map<String, Set<Int>>,
     onOpen: (Novena) -> Unit,
     modifier: Modifier = Modifier,
-    perRow: Int = 2
+    grid: NovenaGridSpec = NovenaGridSpec(2, 0.8f)
 ) {
     Row(
         modifier.fillMaxWidth().height(IntrinsicSize.Max),
@@ -2042,11 +2059,12 @@ private fun NovenaCardRow(
                 currentLanguage = currentLanguage,
                 prayed = daysPrayed[novena.id].orEmpty(),
                 onOpen = { onOpen(novena) },
-                aspectRatio = if (perRow == 1) 1.5f else 0.8f,
+                aspectRatio = grid.aspectRatio,
                 modifier = Modifier.weight(1f).fillMaxHeight()
             )
         }
-        if (perRow > 1 && novenas.size == 1) Spacer(Modifier.weight(1f))
+        // A short last row keeps every card the same width as the full rows above it.
+        repeat((grid.perRow - novenas.size).coerceAtLeast(0)) { Spacer(Modifier.weight(1f)) }
     }
 }
 
@@ -2602,7 +2620,7 @@ internal fun NovenaDayView(
     val styles = LocalAppTextStyles.current
     val p = design.palette
     val context = LocalContext.current
-    var showReading by remember { mutableStateOf(false) }
+    var showReading by rememberSaveable { mutableStateOf(false) }
     AppHideTabBar()
     if (novena.editoriallySuspended()) {
         AppInlineTitle(novena.title.get(currentLanguage))
