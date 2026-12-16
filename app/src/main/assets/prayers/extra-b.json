@@ -2909,5 +2909,165 @@
       "en": "Text as published by the Holy See in English.",
       "pt": "Texto publicado pela Santa Sé em português."
     }
+  },
+  {
+    "id": "tobit_spouses_prayer",
+    "title": {
+      "es": "Oración de los esposos (Tobías y Sara)",
+      "en": "Prayer of the spouses (Tobiah and Sarah)",
+      "pt": "Oração dos esposos (Tobias e Sara)"
+    },
+    "latinTitle": null,
+    "category": "INTERCESSION",
+    "leaderText": {
+      "es": "Bendito seas, Dios de nuestros padres,\ny bendito sea tu nombre\npor todas las generaciones, para siempre.\nQue te bendigan los cielos\ny toda tu creación por todos los siglos.\n\nTú creaste a Adán,\ny le diste a Eva, su mujer,\ncomo ayuda y apoyo;\ny de los dos nació el linaje humano.\nTú dijiste: «No es bueno que el hombre esté solo;\nhagámosle una ayuda semejante a él».\n\nY ahora, no por lujuria tomo a esta hermana mía,\nsino con recta intención.\nDígnate tener misericordia de mí y de ella,\ny concédenos llegar juntos a la vejez.\n\nAmén, amén.",
+      "en": "Blessed are you, God of our fathers,\nand blessed is your name\nfor all generations, for ever.\nLet the heavens and all your creation\nbless you for ever.\n\nYou made Adam,\nand you gave him his wife Eve\nas a helper and support;\nand from the two of them the human race was born.\nYou said: “It is not good for the man to be alone;\nlet us make him a helper like himself.”\n\nAnd now, not out of lust do I take this sister of mine,\nbut in truth.\nGrant mercy to me and to her,\nand let us grow old together.\n\nAmen, amen.",
+      "pt": "Bendito sejas, Deus de nossos pais,\ne bendito seja o teu nome\npor todas as gerações, para sempre.\nBendigam-te os céus\ne toda a tua criação por todos os séculos.\n\nTu criaste Adão\ne lhe deste Eva, sua mulher,\ncomo ajuda e apoio;\ne dos dois nasceu a descendência humana.\nTu disseste: «Não é bom que o homem esteja só;\nfaçamos-lhe uma ajuda semelhante a ele».\n\nE agora, não é por luxúria que tomo esta minha irmã,\nmas com reta intenção.\nDigna-te ter misericórdia de mim e dela,\ne concede-nos envelhecer juntos.\n\nAmém, amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "En la boda, en los aniversarios y cuando los esposos quieren rezar juntos por su matrimonio.",
+      "en": "At a wedding, on anniversaries, and whenever a husband and wife want to pray together for their marriage.",
+      "pt": "No casamento, nos aniversários e quando os esposos querem rezar juntos pelo seu matrimônio."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "family",
+      "praise",
+      "trust"
+    ],
+    "history": {
+      "es": "Es la oración que Tobías y Sara rezan juntos en su noche de bodas, en el libro de Tobías (8,5-8). Sara había perdido a siete maridos, y los dos se levantan para pedir a Dios misericordia y protección antes de unirse. Tobías bendice a Dios, recuerda que creó a Adán y a Eva para que no estuvieran solos, y le pide envejecer junto a su esposa. La Iglesia propone este pasaje como una de las lecturas del Antiguo Testamento para la misa de matrimonio. Es una de las pocas oraciones de esposos que recoge la Biblia.",
+      "en": "This is the prayer that Tobiah and Sarah pray together on their wedding night, in the Book of Tobit (8:5-8). Sarah had lost seven husbands, and the two of them rise to ask God for mercy and protection before they come together. Tobiah blesses God, recalls that he made Adam and Eve so that they would not be alone, and asks to grow old with his wife. The Church proposes this passage as one of the Old Testament readings for the Mass of marriage. It is one of the few prayers of spouses found in the Bible.",
+      "pt": "É a oração que Tobias e Sara rezam juntos na sua noite de núpcias, no livro de Tobias (8,5-8). Sara tinha perdido sete maridos, e os dois levantam-se para pedir a Deus misericórdia e proteção antes de se unirem. Tobias bendiz a Deus, recorda que criou Adão e Eva para que não estivessem sozinhos, e pede-lhe envelhecer junto da sua esposa. A Igreja propõe esta passagem como uma das leituras do Antigo Testamento para a missa de matrimônio. É uma das poucas orações de esposos que a Bíblia recolhe."
+    },
+    "instructions": {
+      "es": "Recen juntos, de pie o de rodillas, como Tobías y Sara. Uno puede decir la oración y los dos responder juntos «Amén, amén». La esposa puede decir «tomo a este hermano mío» y «de mí y de él».",
+      "en": "Pray it together, standing or kneeling, as Tobiah and Sarah did. One of you can say the prayer and both answer together “Amen, amen”. The wife can say “I take this brother of mine” and “to me and to him”.",
+      "pt": "Rezem juntos, de pé ou de joelhos, como Tobias e Sara. Um pode dizer a oração e os dois responder juntos «Amém, amém». A esposa pode dizer «tomo este meu irmão» e «de mim e dele»."
+    },
+    "source": {
+      "es": "Libro de Tobías 8,5-8; Leccionario, misa de matrimonio, lecturas del Antiguo Testamento.",
+      "en": "Book of Tobit 8:5-8; Lectionary, Mass for the celebration of marriage, Old Testament readings.",
+      "pt": "Livro de Tobias 8,5-8; Lecionário, missa de matrimônio, leituras do Antigo Testamento."
+    },
+    "approval": {
+      "es": "Texto bíblico.",
+      "en": "Biblical text.",
+      "pt": "Texto bíblico."
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Traducción fiel del texto griego que siguen las Biblias católicas actuales (Catholic Hermes, 2026).",
+      "en": "Faithful translation of the Greek text followed by current Catholic Bibles (Catholic Hermes, 2026).",
+      "pt": "Tradução fiel do texto grego que seguem as Bíblias católicas atuais (Catholic Hermes, 2026)."
+    }
+  },
+  {
+    "id": "our_lady_of_carmel_simon_stock",
+    "title": {
+      "es": "Oración a la Virgen del Carmen (san Simón Stock)",
+      "en": "Prayer to Our Lady of Mount Carmel (St Simon Stock)",
+      "pt": "Oração a Nossa Senhora do Carmo (São Simão Stock)"
+    },
+    "latinTitle": null,
+    "category": "MARIAN",
+    "leaderText": {
+      "es": "¡Oh Bellísima Flor del Carmelo, fructífera viña, resplandor del cielo, Madre singular del Hijo de Dios, Virgen siempre pura!\nMadre Santísima, después de habernos traído el Hijo de Dios, permanecisteis intacta y sin mancha ninguna. ¡Oh bienaventurada siempre Virgen, asistidme en esta necesidad!\n¡Oh Estrella del Mar, auxiliadme y protegedme! ¡Oh María, sin pecado concebida, rogad por nosotros que recurrimos a vos!\n¡Madre y ornamento del Carmelo, rogad por nosotros! ¡Virgen, Flor del Carmelo, rogad por nosotros! ¡Patrona de los que visten el santo escapulario, rogad por nosotros!\n¡San José, fiel amigo del Sagrado Corazón, rogad por nosotros! ¡San José, castísimo esposo de María Santísima, rogad por nosotros! ¡San José, nuestro gran protector, rogad por nosotros!\n¡Dulce Corazón de María, sed nuestra salvación! Amén.",
+      "en": "O most beautiful Flower of Carmel, fruitful vine, splendour of heaven, singular Mother of the Son of God, Virgin ever pure!\nMost holy Mother, after bringing us the Son of God, you remained untouched and without any stain. O ever-blessed Virgin, help me in this need!\nO Star of the Sea, help me and protect me! O Mary, conceived without sin, pray for us who have recourse to you!\nMother and adornment of Carmel, pray for us! Virgin, Flower of Carmel, pray for us! Patroness of those who wear the holy scapular, pray for us!\nSaint Joseph, faithful friend of the Sacred Heart, pray for us! Saint Joseph, most chaste spouse of Most Holy Mary, pray for us! Saint Joseph, our great protector, pray for us!\nSweet Heart of Mary, be our salvation! Amen.",
+      "pt": "Ó belíssima Flor do Carmelo, vinha fecunda, esplendor do céu, Mãe singular do Filho de Deus, Virgem sempre pura!\nMãe Santíssima, depois de nos terdes trazido o Filho de Deus, permanecestes intacta e sem mancha alguma. Ó bem-aventurada sempre Virgem, assisti-me nesta necessidade!\nÓ Estrela do Mar, socorrei-me e protegei-me! Ó Maria concebida sem pecado, rogai por nós que recorremos a vós!\nMãe e ornamento do Carmelo, rogai por nós! Virgem, Flor do Carmelo, rogai por nós! Padroeira dos que usam o santo escapulário, rogai por nós!\nSão José, fiel amigo do Sagrado Coração, rogai por nós! São José, castíssimo esposo de Maria Santíssima, rogai por nós! São José, nosso grande protetor, rogai por nós!\nDoce Coração de Maria, sede a nossa salvação! Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "El 16 de julio, fiesta de la Virgen del Carmen, en su novena, al recibir o renovar el escapulario y en una necesidad urgente.",
+      "en": "On 16 July, feast of Our Lady of Mount Carmel, during her novena, when receiving or renewing the scapular, and in an urgent need.",
+      "pt": "No dia 16 de julho, festa de Nossa Senhora do Carmo, na sua novena, ao receber ou renovar o escapulário e numa necessidade urgente."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "marian",
+      "protection",
+      "trust"
+    ],
+    "history": {
+      "es": "San Simón Stock fue un carmelita inglés del siglo XIII, prior general de la Orden en años difíciles. Según la tradición carmelita, la Virgen se le apareció y le entregó el escapulario como signo de su protección. La devoción popular le atribuye esta oración, que llama a María flor, viña y resplandor del Carmelo y le pide ayuda en la necesidad. Con el tiempo se le sumaron las invocaciones a la patrona del escapulario y a san José. El 16 de julio es la fiesta de la Virgen del Carmen, patrona de Chile y de la gente del mar.",
+      "en": "St Simon Stock was a thirteenth-century English Carmelite and prior general of the Order in difficult years. According to Carmelite tradition, Our Lady appeared to him and gave him the scapular as a sign of her protection. Popular devotion attributes this prayer to him; it calls Mary the flower, vine and splendour of Carmel and asks her help in need. Over time the invocations to the patroness of the scapular and to St Joseph were added. 16 July is the feast of Our Lady of Mount Carmel, patroness of Chile and of seafarers.",
+      "pt": "São Simão Stock foi um carmelita inglês do século XIII, prior geral da Ordem em anos difíceis. Segundo a tradição carmelita, Nossa Senhora apareceu-lhe e entregou-lhe o escapulário como sinal da sua proteção. A devoção popular atribui-lhe esta oração, que chama a Maria flor, vinha e esplendor do Carmelo e lhe pede ajuda na necessidade. Com o tempo juntaram-se as invocações à padroeira do escapulário e a São José. O dia 16 de julho é a festa de Nossa Senhora do Carmo, padroeira do Chile e da gente do mar."
+    },
+    "instructions": {
+      "es": "Presenta tu necesidad concreta al decir «asistidme en esta necesidad». En grupo, una persona puede decir cada invocación y todos responder «rogad por nosotros». Se reza mucho durante los nueve días antes del 16 de julio.",
+      "en": "Name your particular need when you say “help me in this need”. In a group, one person can say each invocation and everyone answer “pray for us”. It is often prayed during the nine days before 16 July.",
+      "pt": "Apresenta a tua necessidade concreta ao dizer «assisti-me nesta necessidade». Em grupo, uma pessoa pode dizer cada invocação e todos responder «rogai por nós». Reza-se muito durante os nove dias antes de 16 de julho."
+    },
+    "source": {
+      "es": "Oración tradicional atribuida a san Simón Stock; texto en español publicado por ACI Prensa (EWTN).",
+      "en": "Traditional prayer attributed to St Simon Stock; Spanish text published by ACI Prensa (EWTN).",
+      "pt": "Oração tradicional atribuída a São Simão Stock; texto em espanhol publicado pela ACI Prensa (EWTN)."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Texto tal como lo publica ACI Prensa.",
+      "en": "Faithful translation of the Spanish text published by ACI Prensa (Catholic Hermes, 2026).",
+      "pt": "Tradução fiel do texto em espanhol publicado pela ACI Prensa (Catholic Hermes, 2026)."
+    }
+  },
+  {
+    "id": "st_patrick_breastplate",
+    "title": {
+      "es": "Coraza de san Patricio (Lorica)",
+      "en": "St Patrick's Breastplate (Lorica)",
+      "pt": "Couraça de São Patrício (Lorica)"
+    },
+    "latinTitle": null,
+    "category": "PROTECTION",
+    "leaderText": {
+      "es": "Me levanto hoy\npor una fuerza poderosa, la invocación de la Trinidad,\npor la fe en las Tres Personas,\npor la confesión de la unidad\ndel Creador de la creación.\n\nMe levanto hoy\npor la fuerza del nacimiento de Cristo y su bautismo,\npor la fuerza de su crucifixión y su sepultura,\npor la fuerza de su resurrección y su ascensión,\npor la fuerza de su venida para el Juicio Final.\n\nMe levanto hoy\npor la fuerza del amor de los querubines,\nen la obediencia de los ángeles,\nen el servicio de los arcángeles,\nen la esperanza de la resurrección para recibir la recompensa,\nen las oraciones de los patriarcas,\nen los anuncios de los profetas,\nen la predicación de los apóstoles,\nen la fe de los confesores,\nen la inocencia de las santas vírgenes,\nen las obras de los justos.\n\nMe levanto hoy\npor la fuerza del cielo:\nluz del sol,\nresplandor de la luna,\nesplendor del fuego,\nrapidez del rayo,\nligereza del viento,\nprofundidad del mar,\nestabilidad de la tierra,\nfirmeza de la roca.\n\nMe levanto hoy\npor la fuerza de Dios que me guía:\nel poder de Dios para sostenerme,\nla sabiduría de Dios para conducirme,\nel ojo de Dios para mirar delante de mí,\nel oído de Dios para escucharme,\nla palabra de Dios para hablar por mí,\nla mano de Dios para guardarme,\nel camino de Dios para abrirse ante mí,\nel escudo de Dios para protegerme,\nel ejército de Dios para salvarme\nde las trampas de los demonios,\nde las tentaciones de los vicios,\nde todo el que me desee mal,\nlejos y cerca,\nsolo o en multitud.\n\nInvoco hoy todas estas fuerzas entre mí y esos males,\ncontra todo poder cruel y despiadado que se oponga a mi cuerpo y a mi alma,\ncontra los conjuros de los falsos profetas,\ncontra las leyes oscuras del paganismo,\ncontra las leyes falsas de los herejes,\ncontra los engaños de la idolatría,\ncontra los hechizos de mujeres, herreros y magos,\ncontra todo saber que corrompe el cuerpo y el alma del hombre.\n\nCristo me proteja hoy\ncontra el veneno, contra el fuego,\ncontra el ahogamiento, contra las heridas,\npara que me llegue abundante recompensa.\n\nCristo conmigo, Cristo delante de mí, Cristo detrás de mí,\nCristo en mí, Cristo debajo de mí, Cristo sobre mí,\nCristo a mi derecha, Cristo a mi izquierda,\nCristo al acostarme, Cristo al sentarme, Cristo al levantarme,\nCristo en el corazón de todo el que piense en mí,\nCristo en la boca de todo el que hable de mí,\nCristo en los ojos de todo el que me vea,\nCristo en los oídos de todo el que me oiga.\n\nMe levanto hoy\npor una fuerza poderosa, la invocación de la Trinidad,\npor la fe en las Tres Personas,\npor la confesión de la unidad\ndel Creador de la creación.\n\nDomini est salus, Domini est salus, Christi est salus.\nSalus tua, Domine, sit semper nobiscum.",
+      "en": "I arise to-day\nThrough a mighty strength, the invocation of the Trinity,\nThrough belief in the threeness,\nThrough confession of the oneness\nOf the Creator of Creation.\n\nI arise to-day\nThrough the strength of Christ's birth with His baptism,\nThrough the strength of His crucifixion with His burial,\nThrough the strength of His resurrection with His ascension,\nThrough the strength of His descent for the judgment of Doom.\n\nI arise to-day\nThrough the strength of the love of Cherubim,\nIn obedience of angels,\nIn the service of archangels,\nIn hope of resurrection to meet with reward,\nIn prayers of patriarchs,\nIn predictions of prophets,\nIn preachings of apostles,\nIn faiths of confessors,\nIn innocence of holy virgins,\nIn deeds of righteous men.\n\nI arise to-day\nThrough the strength of heaven:\nLight of sun,\nRadiance of moon,\nSplendour of fire,\nSpeed of lightning,\nSwiftness of wind,\nDepth of sea,\nStability of earth,\nFirmness of rock.\n\nI arise to-day\nThrough God's strength to pilot me:\nGod's might to uphold me,\nGod's wisdom to guide me,\nGod's eye to look before me,\nGod's ear to hear me,\nGod's word to speak for me,\nGod's hand to guard me,\nGod's way to lie before me,\nGod's shield to protect me,\nGod's host to save me\nFrom snares of devils,\nFrom temptations of vices,\nFrom every one who shall wish me ill,\nAfar and anear,\nAlone and in a multitude.\n\nI summon to-day all these powers between me and those evils,\nAgainst every cruel merciless power that may oppose my body and soul,\nAgainst incantations of false prophets,\nAgainst black laws of pagandom,\nAgainst false laws of heretics,\nAgainst craft of idolatry,\nAgainst spells of women and smiths and wizards,\nAgainst every knowledge that corrupts man's body and soul.\n\nChrist to shield me to-day\nAgainst poison, against burning,\nAgainst drowning, against wounding,\nSo that there may come to me abundance of reward.\n\nChrist with me, Christ before me, Christ behind me,\nChrist in me, Christ beneath me, Christ above me,\nChrist on my right, Christ on my left,\nChrist when I lie down, Christ when I sit down, Christ when I arise,\nChrist in the heart of every man who thinks of me,\nChrist in the mouth of every one who speaks of me,\nChrist in the eye of every one that sees me,\nChrist in every ear that hears me.\n\nI arise to-day\nThrough a mighty strength, the invocation of the Trinity,\nThrough belief in the threeness,\nThrough confession of the oneness\nOf the Creator of Creation.\n\nDomini est salus, Domini est salus, Christi est salus.\nSalus tua, Domine, sit semper nobiscum.",
+      "pt": "Levanto-me hoje\npor uma força poderosa, a invocação da Trindade,\npela fé nas Três Pessoas,\npela confissão da unidade\ndo Criador da criação.\n\nLevanto-me hoje\npela força do nascimento de Cristo e do seu batismo,\npela força da sua crucifixão e da sua sepultura,\npela força da sua ressurreição e da sua ascensão,\npela força da sua vinda para o Juízo Final.\n\nLevanto-me hoje\npela força do amor dos querubins,\nna obediência dos anjos,\nno serviço dos arcanjos,\nna esperança da ressurreição para receber a recompensa,\nnas orações dos patriarcas,\nnos anúncios dos profetas,\nna pregação dos apóstolos,\nna fé dos confessores,\nna inocência das santas virgens,\nnas obras dos justos.\n\nLevanto-me hoje\npela força do céu:\nluz do sol,\nbrilho da lua,\nesplendor do fogo,\nrapidez do relâmpago,\nligeireza do vento,\nprofundeza do mar,\nestabilidade da terra,\nfirmeza da rocha.\n\nLevanto-me hoje\npela força de Deus que me guia:\no poder de Deus para me sustentar,\na sabedoria de Deus para me conduzir,\no olho de Deus para olhar diante de mim,\no ouvido de Deus para me escutar,\na palavra de Deus para falar por mim,\na mão de Deus para me guardar,\no caminho de Deus para se abrir diante de mim,\no escudo de Deus para me proteger,\no exército de Deus para me salvar\ndas armadilhas dos demônios,\ndas tentações dos vícios,\nde todo aquele que me deseje mal,\nlonge e perto,\nsozinho ou na multidão.\n\nInvoco hoje todas estas forças entre mim e esses males,\ncontra todo poder cruel e impiedoso que se oponha ao meu corpo e à minha alma,\ncontra os encantamentos dos falsos profetas,\ncontra as leis sombrias do paganismo,\ncontra as leis falsas dos hereges,\ncontra os enganos da idolatria,\ncontra os feitiços de mulheres, ferreiros e magos,\ncontra todo saber que corrompe o corpo e a alma do homem.\n\nCristo me proteja hoje\ncontra o veneno, contra o fogo,\ncontra o afogamento, contra as feridas,\npara que me venha abundante recompensa.\n\nCristo comigo, Cristo diante de mim, Cristo atrás de mim,\nCristo em mim, Cristo abaixo de mim, Cristo acima de mim,\nCristo à minha direita, Cristo à minha esquerda,\nCristo ao deitar-me, Cristo ao sentar-me, Cristo ao levantar-me,\nCristo no coração de todo aquele que pense em mim,\nCristo na boca de todo aquele que fale de mim,\nCristo nos olhos de todo aquele que me veja,\nCristo nos ouvidos de todo aquele que me ouça.\n\nLevanto-me hoje\npor uma força poderosa, a invocação da Trindade,\npela fé nas Três Pessoas,\npela confissão da unidade\ndo Criador da criação.\n\nDomini est salus, Domini est salus, Christi est salus.\nSalus tua, Domine, sit semper nobiscum."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Por la mañana, al empezar el día; el 17 de marzo, fiesta de san Patricio; antes de un viaje o de un momento difícil, y para pedir protección contra el mal.",
+      "en": "In the morning, at the start of the day; on 17 March, feast of St Patrick; before a journey or a difficult moment, and to ask for protection against evil.",
+      "pt": "De manhã, ao começar o dia; no dia 17 de março, festa de São Patrício; antes de uma viagem ou de um momento difícil, e para pedir proteção contra o mal."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "protection",
+      "spiritual_warfare",
+      "morning",
+      "faith"
+    ],
+    "history": {
+      "es": "La tradición atribuye esta oración a san Patricio, apóstol de Irlanda en el siglo V. Está escrita en irlandés antiguo y se conserva en el Liber Hymnorum, un manuscrito irlandés de hacia el año 1100; los estudiosos la fechan hacia los siglos VII u VIII. Se la llama «lorica», coraza, porque se rezaba como una armadura espiritual, y también «el grito del ciervo»: según la leyenda, mientras Patricio y sus compañeros la rezaban, sus enemigos solo vieron pasar ciervos. Su estrofa más conocida es la de «Cristo conmigo, Cristo delante de mí».",
+      "en": "Tradition attributes this prayer to St Patrick, apostle of Ireland in the fifth century. It is written in Old Irish and is kept in the Liber Hymnorum, an Irish manuscript from around the year 1100; scholars date it to around the seventh or eighth century. It is called a “lorica”, a breastplate, because it was prayed as spiritual armour, and also “the Deer's Cry”: according to legend, while Patrick and his companions prayed it, their enemies saw only deer pass by. Its best-known stanza is the one that begins “Christ with me, Christ before me”.",
+      "pt": "A tradição atribui esta oração a São Patrício, apóstolo da Irlanda no século V. Está escrita em irlandês antigo e conserva-se no Liber Hymnorum, um manuscrito irlandês de por volta do ano 1100; os estudiosos datam-na dos séculos VII ou VIII. Chama-se «lorica», couraça, porque se rezava como uma armadura espiritual, e também «o grito do cervo»: segundo a lenda, enquanto Patrício e os seus companheiros a rezavam, os seus inimigos só viram passar cervos. A sua estrofe mais conhecida é a de «Cristo comigo, Cristo diante de mim»."
+    },
+    "instructions": {
+      "es": "Rézala al empezar el día, de pie si puedes, como quien se pone una armadura. Si no hay tiempo para toda, puedes rezar solo la estrofa de «Cristo conmigo». Las dos líneas finales en latín significan: «Del Señor es la salvación, de Cristo es la salvación; que tu salvación, Señor, esté siempre con nosotros».",
+      "en": "Pray it at the start of the day, standing if you can, like someone putting on armour. If there is no time for all of it, you can pray just the “Christ with me” stanza. The two final lines in Latin mean: “Salvation is the Lord's, salvation is Christ's; may your salvation, Lord, be always with us.”",
+      "pt": "Reza-a ao começar o dia, de pé se puderes, como quem veste uma armadura. Se não houver tempo para toda, podes rezar só a estrofe de «Cristo comigo». As duas linhas finais em latim significam: «Do Senhor é a salvação, de Cristo é a salvação; que a tua salvação, Senhor, esteja sempre conosco»."
+    },
+    "source": {
+      "es": "Atribuida a san Patricio; Liber Hymnorum (siglo XI); traducción inglesa de Kuno Meyer, Selections from Ancient Irish Poetry (1911).",
+      "en": "Attributed to St Patrick; Liber Hymnorum (11th century); English translation by Kuno Meyer, Selections from Ancient Irish Poetry (1911).",
+      "pt": "Atribuída a São Patrício; Liber Hymnorum (século XI); tradução inglesa de Kuno Meyer, Selections from Ancient Irish Poetry (1911)."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Texto íntegro. Traducción fiel de la versión de Kuno Meyer, que sigue de cerca el irlandés antiguo (Catholic Hermes, 2026). Se conservan las dos líneas latinas finales del manuscrito.",
+      "en": "Full text in Kuno Meyer's translation (1911), with the two final Latin lines of the manuscript added.",
+      "pt": "Texto integral. Tradução fiel da versão de Kuno Meyer, que segue de perto o irlandês antigo (Catholic Hermes, 2026). Conservam-se as duas linhas latinas finais do manuscrito."
+    }
   }
 ]
