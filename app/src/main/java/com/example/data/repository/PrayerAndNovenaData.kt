@@ -384,11 +384,7 @@ object PrayerAndNovenaData {
                 "I believe in God, the Father Almighty, Creator of heaven and earth, and in Jesus Christ, His only Son, Our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; He descended into hell; on the third day He rose again from the dead; He ascended into heaven, and is seated at the right hand of God the Father Almighty; from there He will come to judge the living and the dead.",
                 "Creio em Deus Pai Todo-Poderoso, Criador do céu e da terra. E em Jesus Cristo, seu único Filho, nosso Senhor, que foi concebido pelo poder do Espírito Santo, nasceu da Virgem Maria, padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos céus, está sentado à direita de Deus Pai Todo-Poderoso, donde há de vir a julgar os vivos e os mortos."
             ),
-            responseText = LocalizedText(
-                "Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.",
-                "I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.",
-                "Creio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne e na vida eterna. Amém."
-            ),
+            responseText = LocalizedText("Creo en el Espíritu Santo, la santa Iglesia católica, la comunión de los santos, el perdón de los pecados, la resurrección de la carne y la vida eterna. Amén.", "I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.", "Creio no Espírito Santo, na santa Igreja Católica, na comunhão dos santos, na remissão dos pecados, na ressurreição da carne, na vida eterna. Amém."),
             whenToPray = LocalizedText("Al iniciar el Santo Rosario, en el Bautismo y en la Profesión de Fe.", "At the beginning of the Rosary, in Baptism, and daily profession of faith.", "Na abertura do Santo Terço e na profissão diária da fé católica."),
             indulgenceNote = LocalizedText("Indulgencia concedida por la Iglesia al rezarlo devotamente.", "Enriched with a partial indulgence when prayed devoutly.", "Indulgência parcial concedida pela Santa Sé."),
             thematicTags = listOf("faith", "protection", "doctrine")
@@ -398,34 +394,18 @@ object PrayerAndNovenaData {
             title = LocalizedText("El Ángelus del Señor", "The Angelus", "O Angelus"),
             latinTitle = "Angelus Domini",
             category = PrayerCategory.ANGELUS,
-            leaderText = LocalizedText(
-                "V/. El Ángel del Señor anunció a María.\nR/. Y concibió por obra del Espíritu Santo.\n(Dios te salve María...)\n\nV/. He aquí la esclava del Señor.\nR/. Hágase en mí según tu palabra.\n(Dios te salve María...)\n\nV/. Y el Verbo se hizo carne.\nR/. Y habitó entre nosotros.\n(Dios te salve María...)\n\nV/. Ruega por nosotros, Santa Madre de Dios.\nR/. Para que seamos dignos de alcanzar las promesas de Jesucristo.",
-                "V/. The Angel of the Lord declared unto Mary.\nR/. And she conceived of the Holy Spirit.\n(Hail Mary...)\n\nV/. Behold the handmaid of the Lord.\nR/. Be it done unto me according to thy word.\n(Hail Mary...)\n\nV/. And the Word was made flesh.\nR/. And dwelt among us.\n(Hail Mary...)\n\nV/. Pray for us, O Holy Mother of God.\nR/. That we may be made worthy of the promises of Christ.",
-                "V/. O Anjo do Senhor anunciou a Maria.\nR/. E ela concebeu do Espírito Santo.\n(Ave Maria...)\n\nV/. Eis aqui a serva do Senhor.\nR/. Faça-se em mim segundo a vossa palavra.\n(Ave Maria...)\n\nV/. E o Verbo se fez carne.\nR/. E habitou entre nós.\n(Ave Maria...)\n\nV/. Rogai por nós, Santa Mãe de Deus.\nR/. Para que sejamos dignos das promessas de Cristo."
-            ),
-            responseText = LocalizedText(
-                "Oremos: Infunde, Señor, tu gracia en nuestras almas, para que habiendo conocido por el anuncio del Ángel la Encarnación de tu Hijo Jesucristo, seamos conducidos por su Pasión y Cruz a la gloria de la Resurrección. Por el mismo Jesucristo, Nuestro Señor. Amén.",
-                "Let us pray: Pour forth, we beseech Thee, O Lord, Thy grace into our hearts, that we to whom the Incarnation of Christ Thy Son was made known by the message of an angel, may by His Passion and Cross be brought to the glory of His Resurrection. Through the same Christ our Lord. Amen.",
-                "Oremos: Derramai, ó Deus, a vossa graça em nossos corações, para que, conhecendo pela mensagem do anjo a encarnação do vosso Filho, cheguemos, por sua paixão e cruz, à glória da ressurreição. Por Cristo, nosso Senhor. Amém."
-            ),
+            leaderText = LocalizedText("V/. El ángel del Señor anunció a María.\nR/. Y concibió por obra y gracia del Espíritu Santo.\nDios te salve, María…\n\nV/. He aquí la esclava del Señor.\nR/. Hágase en mí según tu palabra.\nDios te salve, María…\n\nV/. Y el Verbo de Dios se hizo carne.\nR/. Y habitó entre nosotros.\nDios te salve, María…\n\nV/. Ruega por nosotros, Santa Madre de Dios.\nR/. Para que seamos dignos de alcanzar las promesas de Jesucristo.", "V/. The Angel of the Lord declared unto Mary.\nR/. And she conceived of the Holy Spirit.\nHail Mary…\n\nV/. Behold the handmaid of the Lord.\nR/. Be it done unto me according to thy word.\nHail Mary…\n\nV/. And the Word was made flesh.\nR/. And dwelt among us.\nHail Mary…\n\nV/. Pray for us, O holy Mother of God.\nR/. That we may be made worthy of the promises of Christ.", "V/. O Anjo do Senhor anunciou a Maria.\nR/. E ela concebeu do Espírito Santo.\nAve Maria…\n\nV/. Eis aqui a serva do Senhor.\nR/. Faça-se em mim segundo a vossa palavra.\nAve Maria…\n\nV/. E o Verbo se fez carne.\nR/. E habitou entre nós.\nAve Maria…\n\nV/. Rogai por nós, Santa Mãe de Deus.\nR/. Para que sejamos dignos das promessas de Cristo."),
+            responseText = LocalizedText("Oremos. Infunde, Señor, tu gracia en nuestras almas, para que, los que hemos conocido, por el anuncio del Ángel, la Encarnación de tu Hijo Jesucristo, lleguemos por los méritos de su Pasión y su Cruz, a la gloria de la Resurrección. Por Jesucristo Nuestro Señor. Amén.\n\nGloria al Padre…", "Let us pray. Pour forth, we beseech thee, O Lord, thy grace into our hearts; that we, to whom the Incarnation of Christ, thy Son, was made known by the message of an angel, may by his Passion and Cross be brought to the glory of his Resurrection. Through the same Christ, our Lord. Amen.\n\nGlory be to the Father…", "Oremos. Infundi, Senhor, a vossa graça em nossas almas, para que nós, que, pela anunciação do Anjo, conhecemos a encarnação de Cristo, vosso Filho, pela sua paixão e morte na cruz, sejamos conduzidos à glória da ressurreição. Pelo mesmo Cristo, Senhor nosso. Amém.\n\nGlória ao Pai…"),
             whenToPray = LocalizedText("A las 6:00 AM, 12:00 PM (mediodía) y 6:00 PM. En tiempo pascual se sustituye por el Regina Caeli.", "Tradition of the Church at 6:00 AM, 12:00 PM, and 6:00 PM. Replaced by Regina Caeli in Easter season.", "Às 6h, 12h e 18h. No tempo pascal é substituído pelo Regina Caeli."),
             thematicTags = listOf("marian", "incarnation", "daily_routine")
         ),
         VaticanPrayer(
             id = "laudes",
-            title = LocalizedText("Oración de la mañana · selección abreviada", "Morning prayer · abridged selection", "Oração da manhã · seleção abreviada"),
+            title = LocalizedText("Laudes · guía de la oración de la mañana", "Lauds · guide to Morning Prayer", "Laudes · roteiro da Oração da Manhã"),
             latinTitle = null,
             category = PrayerCategory.MORNING_NIGHT,
-            leaderText = LocalizedText(
-                "V/. Dios mío, ven en mi ayuda. R/. Señor, date prisa en socorrerme. Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén. Aleluya.\n\nHimno: Canta el gallo ya su aviso, la luz de la aurora viene; Jesús líbranos del sueño de la culpa y del pecado.\n\nSalmo 95: Venid, adoremos a Cristo, el Señor, porque es nuestro. Cantemos al Señor con alegría, aclamemos a la Roca que nos salva.\n\nLectura (Lc 1, 68-70): Bendito sea el Señor, Dios de Israel, porque ha visitado y redimido a su pueblo, suscitando una fuerza de salvación en la casa de David, su siervo, según lo había prometido desde antiguo por boca de sus santos profetas.",
-                "V/. O God, come to my aid. R/. O Lord, make haste to help me. Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen. Alleluia.\n\nHymn: The cock has uttered loud and clear, the dawnlight breaks upon the air; O Lord, awake us from our sin and free us from the night within.\n\nPsalm 95: Come, let us worship Christ the Lord, for he is ours. Sing to the Lord with joy, acclaim the Rock who saves us.\n\nReading (Lk 1:68-70): Blessed be the Lord, the God of Israel, who has visited his people and redeemed them, raising up a power of salvation in the house of David his servant, as he spoke by the mouth of his holy prophets from of old.",
-                "V/. Deus, vinde em nosso auxílio. R/. Senhor, apressai-vos em nos socorrer. Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre, pelos séculos dos séculos. Amém. Aleluia.\n\nHino: Já o galo canta o seu aviso, e a luz da aurora vem; Senhor, livrai-nos do sono da culpa e do pecado.\n\nSalmo 95: Vinde, adoremos a Cristo, o Senhor, porque é nosso. Cantemos ao Senhor com alegria, aclamemos a Rocha que nos salva.\n\nLeitura (Lc 1, 68-70): Bendito seja o Senhor, Deus de Israel, que visitou e redimiu o seu povo, levantando uma força de salvação na casa de Davi, seu servo, como prometera desde os tempos antigos pela boca de seus santos profetas."
-            ),
-            responseText = LocalizedText(
-                "Cántico (Lc 1, 79): Por la entrañable misericordia de nuestro Dios, nos visitará el sol que nace de lo alto, para iluminar a los que habitan en tinieblas y sombras de muerte, y para guiar nuestros pasos por el camino de la paz. Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.\n\nPadrenuestro: Padre nuestro, que estás en el cielo, santificado sea tu nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; y no nos dejes caer en la tentación, y líbranos del mal. Amén.\n\nOremos: Señor, que la gracia de tu Espíritu santo nos llene y nos guíe en este día, para que, caminando en tu luz, te alabemos con todo el corazón. Por Cristo, nuestro Señor. Amén.",
-                "Canticle (Lk 1:79): Through the tender mercy of our God, the dawn from on high will visit us, to give light to those who sit in darkness and in the shadow of death, and to guide our feet into the way of peace. Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.\n\nOur Father: Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth, as it is in heaven. Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.\n\nLet us pray: Lord, let the grace of your Holy Spirit fill us and guide us this day, that, walking in your light, we may praise you with all our hearts. Through Christ our Lord. Amen.",
-                "Cântico (Lc 1, 79): Pela paternal misericórdia do nosso Deus, o sol que nasce do alto nos visitará, para iluminar os que jazem nas trevas e sombras da morte e guiar os nossos passos pelo caminho da paz. Glória ao Pai, ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre, pelos séculos dos séculos. Amém.\n\nPai Nosso: Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia dai-nos hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.\n\nOremos: Senhor, que a graça do Espírito Santo nos encha e nos guie neste dia, para que, caminhando na vossa luz, vos louvemos de todo o coração. Por Cristo, nosso Senhor. Amém."
-            ),
+            leaderText = LocalizedText("V/. Señor, ábreme los labios.\nR/. Y mi boca proclamará tu alabanza.\n\n(Si Laudes es la primera oración del día, se reza aquí el salmo invitatorio. Si no, se comienza así:)\nV/. Dios mío, ven en mi auxilio.\nR/. Señor, date prisa en socorrerme.\nGloria al Padre y al Hijo y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén. Aleluya (fuera de Cuaresma).\n\nHimno: el propio del día, según el libro de la Liturgia de las Horas.\n\nSalmodia: un salmo de la mañana, un cántico del Antiguo Testamento y un salmo de alabanza, con sus antífonas del día.\n\nLectura breve y responsorio breve: los del día.\n\nCántico de Zacarías (Lc 1,68-79), con su antífona:\nBendito el Señor Dios de Israel, porque ha visitado y redimido a su pueblo, y nos ha levantado una fuerza de salvación en la casa de David su siervo, según que habló por boca de sus santos profetas que fueron desde el principio, para salvarnos de nuestros enemigos y de la mano de todos los que nos aborrecen; para hacer misericordia con nuestros padres, y acordarse de su santo pacto, del juramento que hizo a Abraham nuestro padre, que nos había de conceder que, librados de la mano de nuestros enemigos, le sirviésemos sin temor, en santidad y en justicia delante de él, todos los días de nuestra vida. Y tú, niño, profeta del Altísimo serás llamado; porque irás delante de la faz del Señor, para preparar sus caminos; para dar conocimiento de salud a su pueblo, para remisión de sus pecados, por las entrañas de misericordia de nuestro Dios, con que nos visitó desde lo alto el oriente, para dar luz a los que habitan en tinieblas y en sombra de muerte; para encaminar nuestros pies por camino de paz.\nGloria al Padre…", "V/. O Lord, open my lips.\nR/. And my mouth shall proclaim your praise.\n\n(If Lauds is the first prayer of the day, the invitatory psalm is prayed here. Otherwise, begin:)\nV/. O God, come to my assistance.\nR/. O Lord, make haste to help me.\nGlory be to the Father, and to the Son, and to the Holy Spirit, as it was in the beginning, is now, and ever shall be, world without end. Amen. Alleluia (except in Lent).\n\nHymn: the hymn of the day, from the Liturgy of the Hours.\n\nPsalmody: a morning psalm, an Old Testament canticle and a psalm of praise, with the antiphons of the day.\n\nShort reading and short responsory: those of the day.\n\nCanticle of Zechariah (Luke 1:68-79), with its antiphon:\nBlessed be the Lord God of Israel, for he has visited and redeemed his people and has raised up a horn of salvation for us in the house of his servant David, as he spoke by the mouth of his holy prophets from of old, that we should be saved from our enemies and from the hand of all who hate us; to show the mercy promised to our fathers and to remember his holy covenant, the oath that he swore to our father Abraham, to grant us that we, being delivered from the hand of our enemies, might serve him without fear, in holiness and righteousness before him all our days. And you, child, will be called the prophet of the Most High; for you will go before the Lord to prepare his ways, to give knowledge of salvation to his people in the forgiveness of their sins, because of the tender mercy of our God, whereby the sunrise shall visit us from on high to give light to those who sit in darkness and in the shadow of death, to guide our feet into the way of peace.\nGlory be to the Father…", "V/. Abri, Senhor, os meus lábios.\nR/. E a minha boca anunciará o vosso louvor.\n\n(Se as Laudes são a primeira oração do dia, reza-se aqui o salmo invitatório. Se não, começa-se assim:)\nV/. Vinde, ó Deus, em meu auxílio.\nR/. Socorrei-me sem demora.\nGlória ao Pai e ao Filho e ao Espírito Santo. Como era no princípio, agora e sempre. Amém. Aleluia (fora da Quaresma).\n\nHino: o próprio do dia, segundo o livro da Liturgia das Horas.\n\nSalmodia: um salmo da manhã, um cântico do Antigo Testamento e um salmo de louvor, com as antífonas do dia.\n\nLeitura breve e responsório breve: os do dia.\n\nCântico de Zacarias (Lc 1,68-79), com a sua antífona:\nBendito seja o Senhor Deus de Israel, porque visitou e redimiu o seu povo; e nos suscitou uma salvação poderosa na casa de Davi, seu servo, conforme o que dissera pela boca dos seus santos profetas desde a antiguidade: para nos salvar dos nossos inimigos e das mãos de todos os que nos odeiam; para usar de misericórdia com nossos pais e lembrar-se do seu santo concerto; do juramento que jurou a Abraão nosso pai, de nos conceder que, libertados da mão dos nossos inimigos, o servíssemos sem temor, em santidade e justiça perante ele todos os dias da nossa vida. E tu, menino, serás chamado profeta do Altíssimo; porque irás diante da face do Senhor, a preparar os seus caminhos; para dar ao seu povo conhecimento da salvação, na remissão dos seus pecados; pelas entranhas da misericórdia do nosso Deus, com que nos visitou o Oriente do alto; para alumiar aos que estão assentados em trevas e sombra da morte; para guiar os nossos pés no caminho da paz.\nGlória ao Pai…"),
+            responseText = LocalizedText("Preces: las del día.\n\nPadre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu Reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.\n\nOración conclusiva: la propia del día.\n\nV/. El Señor nos bendiga, nos guarde de todo mal y nos lleve a la vida eterna.\nR/. Amén.", "Intercessions: those of the day.\n\nOur Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth, as it is in heaven. Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.\n\nConcluding prayer: the prayer of the day.\n\nV/. May the Lord bless us, protect us from all evil and bring us to everlasting life.\nR/. Amen.", "Preces: as do dia.\n\nPai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu. O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém.\n\nOração conclusiva: a própria do dia.\n\nV/. O Senhor nos abençoe, nos livre de todo o mal e nos conduza à vida eterna.\nR/. Amém."),
             whenToPray = LocalizedText("Para la oración personal al amanecer. Selección devocional inspirada en Laudes; no es el oficio completo ni los textos propios del día de la Liturgia de las Horas.", "For personal prayer at daybreak. A devotional selection inspired by Lauds; this is not the complete office or the appointed texts for today in the Liturgy of the Hours.", "Para a oração pessoal ao amanhecer. Seleção devocional inspirada nas Laudes; não é o ofício completo nem os textos próprios do dia da Liturgia das Horas."),
             thematicTags = listOf("daily_routine", "morning", "office")
         ),
@@ -452,16 +432,8 @@ object PrayerAndNovenaData {
             title = LocalizedText("El Acordaos (Memorare)", "The Memorare", "O Lembrai-vos (Memorare)"),
             latinTitle = "Memorare, O Piissima Virgo Maria",
             category = PrayerCategory.MARIAN,
-            leaderText = LocalizedText(
-                "Acordaos, ¡oh piadosísima Virgen María!, que jamás se ha oído decir que ninguno de los que han acudido a vuestra protección, implorado vuestro auxilio o reclamado vuestro socorro, haya sido desamparado de vos.",
-                "Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thy intercession was left unaided.",
-                "Lembrai-vos, ó puríssima Virgem Maria, que nunca se ouviu dizer que algum daqueles que têm recorrido à vossa proteção, implorado a vossa assistência e reclamado o vosso socorro fosse por vós desamparado."
-            ),
-            responseText = LocalizedText(
-                "Animado por esta confianza, a vos acudo, ¡oh Madre, Virgen de las vírgenes!, y gimiendo bajo el peso de mis pecados, me atrevo a comparecer ante vuestra presencia soberana. ¡Oh Madre de Dios!, no desechéis mis súplicas, antes bien, escuchadlas y acogedlas favorablemente. Amén.",
-                "Inspired by this confidence, I fly unto thee, O Virgin of virgins, my Mother; to thee do I come, before thee I stand, sinful and sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in thy mercy hear and answer me. Amen.",
-                "Animado, pois, de igual confiança, a vós recorro, ó Virgem das virgens, minha Mãe; a vós me acolho e, gemendo sob o peso dos meus pecados, me prostro a vossos pés. Não desprezeis as minhas súplicas, ó Mãe do Filho de Deus humanado, mas ouvi-as propícia e alcançai-me o que vos rogo. Amém."
-            ),
+            leaderText = LocalizedText("Acordaos, oh piadosísima Virgen María, que jamás se ha oído decir que ninguno de los que han acudido a tu protección, implorando tu asistencia y reclamando tu socorro, haya sido abandonado de ti.", "Remember, O most gracious Virgin Mary, that never was it known that anyone who fled to thy protection, implored thy help, or sought thy intercession, was left unaided.", "Lembrai-vos, ó puríssima Virgem Maria, que nunca se ouviu dizer que algum daqueles que tenha recorrido à vossa proteção, implorado a vossa assistência e reclamado o vosso socorro, fosse por vós desamparado."),
+            responseText = LocalizedText("Animado con esta confianza, a ti también acudo, oh Madre, Virgen de las vírgenes, y aunque gimiendo bajo el peso de mis pecados, me atrevo a comparecer ante tu presencia soberana. No deseches mis humildes súplicas, oh Madre del Verbo divino, antes bien, escúchalas y acógelas benignamente. Amén.", "Inspired by this confidence I fly unto thee, O Virgin of virgins, my Mother. To thee do I come, before thee I stand, sinful and sorrowful. O Mother of the Word Incarnate, despise not my petitions, but in thy mercy hear and answer me. Amen.", "Animado eu, pois, de igual confiança, a vós, Virgem entre todas singular, como a Mãe recorro, de vós me valho e, gemendo sob o peso dos meus pecados, me prostro aos vossos pés. Não desprezeis as minhas súplicas, ó Mãe do Filho de Deus humanado, mas dignai-vos de as ouvir propícia e de me alcançar o que vos rogo. Amém."),
             whenToPray = LocalizedText("Atribuida a San Bernardo de Claraval. Oración de máxima confianza para pedir milagros marianos.", "Great prayer of unreserved confidence in Mother Mary in desperate trials.", "Invocação de confiança irrestrita na intercessão da Mãe de Deus."),
             thematicTags = listOf("marian", "miracles", "health", "family", "impossible")
         ),
@@ -470,34 +442,17 @@ object PrayerAndNovenaData {
             title = LocalizedText("Alma de Cristo (Anima Christi)", "Soul of Christ (Anima Christi)", "Alma de Cristo"),
             latinTitle = "Anima Christi, sanctifica me",
             category = PrayerCategory.EUCHARISTIC,
-            leaderText = LocalizedText(
-                "Alma de Cristo, santifícame.\nCuerpo de Cristo, sálvame.\nSangre de Cristo, embriágame.\nAgua del costado de Cristo, lávame.\nPasión de Cristo, confórtame.",
-                "Soul of Christ, sanctify me.\nBody of Christ, save me.\nBlood of Christ, inebriate me.\nWater from the side of Christ, wash me.\nPassion of Christ, strengthen me.",
-                "Alma de Cristo, santificai-me.\nCorpo de Cristo, salvai-me.\nSangue de Cristo, inebriai-me.\nÁgua do lado de Cristo, lavai-me.\nPaixão de Cristo, confortai-me."
-            ),
-            responseText = LocalizedText(
-                "¡Oh, buen Jesús!, óyeme.\nDentro de tus llagas, escóndeme.\nNo permitas que me aparte de ti.\nDel enemigo maligno, defiéndeme.\nEn la hora de mi muerte, llámame.\nY mándame ir a ti, para que con tus santos te alabe por los siglos de los siglos. Amén.",
-                "O good Jesus, hear me.\nWithin Thy wounds hide me.\nSuffer me not to be separated from Thee.\nFrom the malicious enemy defend me.\nIn the hour of my death call me.\nAnd bid me come unto Thee, that with Thy saints I may praise Thee forever and ever. Amen.",
-                "Ó bom Jesus, ouvi-me.\nDentro de vossas chagas, escondei-me.\nNão permitais que me separe de vós.\nDo inimigo maligno defendei-me.\nNa hora da minha morte chamai-me.\nE mandai-me ir para vós, para que vos louve com os vossos santos por todos os séculos dos séculos. Amém."
-            ),
+            leaderText = LocalizedText("Alma de Cristo, santifícame.\nCuerpo de Cristo, sálvame.\nSangre de Cristo, embriágame.\nAgua del costado de Cristo, lávame.\nPasión de Cristo, confórtame.", "Soul of Christ, be my sanctification.\nBody of Christ, be my salvation.\nBlood of Christ, fill all my veins.\nWater of Christ's side, wash out my stains.\nPassion of Christ, my comfort be.", "Alma de Cristo, santificai-me.\nCorpo de Cristo, salvai-me.\nSangue de Cristo, inebriai-me.\nÁgua do lado de Cristo, lavai-me.\nPaixão de Cristo, confortai-me."),
+            responseText = LocalizedText("¡Oh, buen Jesús!, óyeme.\nDentro de tus llagas, escóndeme.\nNo permitas que me aparte de ti.\nDel maligno enemigo, defiéndeme.\nEn la hora de mi muerte, llámame.\nY mándame ir a ti.\nPara que con tus santos te alabe.\nPor los siglos de los siglos. Amén.", "O good Jesus, listen to me.\nIn thy wounds I fain would hide,\nne'er to be parted from thy side.\nGuard me, should the foe assail me.\nCall me when my life shall fail me.\nBid me come to thee above,\nwith thy saints to sing thy love,\nworld without end. Amen.", "Ó bom Jesus, ouvi-me.\nDentro das vossas chagas, escondei-me.\nNão permitais que eu me separe de vós.\nDo inimigo maligno defendei-me.\nNa hora da minha morte, chamai-me.\nMandai-me ir para vós,\npara que vos louve com os vossos santos\npelos séculos dos séculos. Amém."),
             whenToPray = LocalizedText("Especialmente recomendada por San Ignacio de Loyola después de recibir la Sagrada Comunión.", "Beloved post-communion prayer of Thanksgiving popularized by St. Ignatius of Loyola.", "Oração por excelência para depois da Sagrada Comunhão."),
             thematicTags = listOf("eucharist", "health", "forgiveness", "peace")
         ),
         VaticanPrayer(
             id = "morning_offering",
             title = LocalizedText("Ofrecimiento de las Obras del Día", "Morning Offering of Daily Life", "Oferecimento do Dia"),
-            latinTitle = "Oblatio Matutina",
+            latinTitle = null,
             category = PrayerCategory.MORNING_NIGHT,
-            leaderText = LocalizedText(
-                "¡Señor Dios Todopoderoso!, te agradezco por haberme permitido ver la luz de este nuevo día. Te ofrezco mis pensamientos, palabras, obras, alegrías y sufrimientos de esta jornada...",
-                "O Jesus, through the Immaculate Heart of Mary, I offer You my prayers, works, joys, and sufferings of this day...",
-                "Senhor Deus de infinita bondade, ofereço-Vos pelas mãos de Maria Santíssima todos os meus pensamentos, palavras e ações deste novo dia..."
-            ),
-            responseText = LocalizedText(
-                "...en unión con el Santo Sacrificio de la Misa celebrado en todo el mundo, por las intenciones del Santo Padre, por la conversión de los pecadores y la paz en el mundo. Amén.",
-                "...in union with the Holy Sacrifice of the Mass throughout the world, for all the intentions of Your Sacred Heart and the Holy Father. Amen.",
-                "...em união com o Santo Sacrifício da Missa pelo Santo Padre e pela santificação de todas as famílias. Amém."
-            ),
+            leaderText = LocalizedText("Oh Jesús, por medio del Corazón Inmaculado de María, te ofrezco mis oraciones, obras, alegrías y sufrimientos de este día, por todas las intenciones de tu Sagrado Corazón, en unión con el Santo Sacrificio de la Misa en todo el mundo, por la salvación de las almas, la reparación de los pecados, la reunión de todos los cristianos y, en particular, por las intenciones del Santo Padre de este mes. Amén.", "O Jesus, through the Immaculate Heart of Mary, I offer you my prayers, works, joys, and sufferings of this day for all the intentions of your Sacred Heart, in union with the Holy Sacrifice of the Mass throughout the world, for the salvation of souls, the reparation of sins, the reunion of all Christians, and in particular for the intentions of the Holy Father this month. Amen.", "Ó Jesus, pelo Coração Imaculado de Maria, eu vos ofereço as minhas orações, obras, alegrias e sofrimentos deste dia, por todas as intenções do vosso Sagrado Coração, em união com o Santo Sacrifício da Missa celebrado em todo o mundo, pela salvação das almas, pela reparação dos pecados, pela reunião de todos os cristãos e, em particular, pelas intenções do Santo Padre neste mês. Amém."),
             whenToPray = LocalizedText("Al despertar en la mañana antes de comenzar cualquier actividad.", "Upon rising in the morning to dedicate the day to God.", "Ao acordar pela manhã para consagrar o dia a Deus."),
             thematicTags = listOf("daily_routine", "work", "peace")
         ),
@@ -506,16 +461,8 @@ object PrayerAndNovenaData {
             title = LocalizedText("Acto de Contrición (Examen de Conciencia)", "Act of Contrition", "Ato de Contrição"),
             latinTitle = "Actus Contritionis",
             category = PrayerCategory.MORNING_NIGHT,
-            leaderText = LocalizedText(
-                "¡Señor mío Jesucristo, Dios y Hombre verdadero, Creador, Padre y Redentor mío! Por ser Vos quien sois, Bondad infinita, y porque os amo sobre todas las cosas, me pesa de todo corazón haberos ofendido.",
-                "O my God, I am heartily sorry for having offended Thee, and I detest all my sins because of thy just punishments, but most of all because they offend Thee, my God, who art all good and deserving of all my love.",
-                "Meu Deus, eu me arrependo de todo o coração de vos ter ofendido, porque sois infinitamente bom e o pecado vos desagrada."
-            ),
-            responseText = LocalizedText(
-                "También me pesa porque podéis castigarme con las penas del infierno. Propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuere impuesta. Amén.",
-                "I firmly resolve with the help of Thy grace to sin no more and to avoid the near occasion of sin. Amen.",
-                "Prometo firmemente, com a ajuda de vossa graça, não mais pecar e evitar as ocasiões de queda. Amém."
-            ),
+            leaderText = LocalizedText("Señor mío Jesucristo, Dios y hombre verdadero, Creador, Padre y Redentor mío. Por ser tú quien eres, Bondad infinita, y porque te amo sobre todas las cosas, me pesa de todo corazón haberte ofendido.", "O my God, I am heartily sorry for having offended thee, and I detest all my sins because of thy just punishments, but most of all because they offend thee, my God, who art all good and deserving of all my love.", "Meu Deus, porque sois infinitamente bom e vos amo de todo o meu coração, pesa-me de vos ter ofendido e, com o auxílio da vossa divina graça, proponho firmemente emendar-me e nunca mais vos tornar a ofender."),
+            responseText = LocalizedText("También me pesa que puedas castigarme con las penas del infierno. Ayudado de tu divina gracia propongo firmemente nunca más pecar, confesarme y cumplir la penitencia que me fuera impuesta. Amén.", "I firmly resolve with the help of thy grace to sin no more and to avoid the near occasion of sin. Amen.", "Peço e espero o perdão das minhas culpas pela vossa infinita misericórdia. Amém."),
             whenToPray = LocalizedText("Cada noche en el examen de conciencia y durante el Sacramento de la Reconciliación (Confesión).", "During night examination of conscience and the Sacrament of Confession.", "Na oração da noite e no Sacramento da Confissão."),
             thematicTags = listOf("forgiveness", "confession", "daily_routine")
         ),
@@ -525,7 +472,7 @@ object PrayerAndNovenaData {
             latinTitle = "Pater Noster",
             category = PrayerCategory.BASIC,
             leaderText = LocalizedText("Padre nuestro, que estás en el cielo, santificado sea tu Nombre; venga a nosotros tu Reino; hágase tu voluntad en la tierra como en el cielo.", "Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth, as it is in heaven.", "Pai nosso, que estais nos céus, santificado seja o vosso nome; venha a nós o vosso reino; seja feita a vossa vontade, assim na terra como no céu."),
-            responseText = LocalizedText("Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; y no nos dejes caer en la tentación, y líbranos del mal. Amén.", "Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.", "Dai-nos hoje o pão nosso de cada dia; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."),
+            responseText = LocalizedText("Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación, y líbranos del mal. Amén.", "Give us this day our daily bread; and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.", "O pão nosso de cada dia nos dai hoje; perdoai-nos as nossas ofensas, assim como nós perdoamos a quem nos tem ofendido; e não nos deixeis cair em tentação, mas livrai-nos do mal. Amém."),
             whenToPray = LocalizedText("La oración fundamental enseñada por Cristo a sus discípulos. Se reza en la Misa y diariamente.", "The foundational prayer taught by Christ to his disciples. Prayed at Mass and daily.", "A oração fundamental ensinada por Jesus aos discípulos. Rezada na Missa e diariamente."),
             thematicTags = listOf("daily_routine", "faith")
         ),
@@ -544,18 +491,17 @@ object PrayerAndNovenaData {
             title = LocalizedText("Gloria al Padre", "Glory Be", "Glória ao Pai"),
             latinTitle = "Gloria Patri",
             category = PrayerCategory.BASIC,
-            leaderText = LocalizedText("Gloria al Padre, y al Hijo, y al Espíritu Santo.", "Glory be to the Father, and to the Son, and to the Holy Spirit.", "Glória ao Pai, ao Filho e ao Espírito Santo."),
-            responseText = LocalizedText("Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.", "As it was in the beginning, is now, and ever shall be, world without end. Amen.", "Como era no princípio, agora e sempre, por todos os séculos dos séculos. Amém."),
+            leaderText = LocalizedText("Gloria al Padre y al Hijo y al Espíritu Santo.", "Glory be to the Father, and to the Son, and to the Holy Spirit.", "Glória ao Pai e ao Filho e ao Espírito Santo."),
+            responseText = LocalizedText("Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén.", "As it was in the beginning, is now, and ever shall be, world without end. Amen.", "Como era no princípio, agora e sempre. Amém."),
             whenToPray = LocalizedText("Al final de cada decena del Rosario y en la liturgia de las horas.", "At the end of each decade of the Rosary and in the Liturgy of the Hours.", "Ao final de cada dezena do Terço e na Liturgia das Horas."),
             thematicTags = listOf("daily_routine", "faith")
         ),
         VaticanPrayer(
             id = "fatima_prayer",
             title = LocalizedText("Oración de Fátima", "The Fatima Prayer", "A Oração de Fátima"),
-            latinTitle = "Prece do Avé",
+            latinTitle = null,
             category = PrayerCategory.BASIC,
-            leaderText = LocalizedText("¡Oh Jesús mío, perdona nuestras culpas! Líbranos del fuego del infierno. Lleva al cielo a todas las almas, especialmente a las más necesitadas de tu misericordia.", "O my Jesus, forgive us our sins, save us from the fires of hell. Lead all souls to Heaven, especially those who are most in need of thy mercy.", "Ó meu Jesus, perdoai-nos as nossas culpas, livrai-nos do fogo do inferno, e conduzi ao Céu todas as almas, principalmente as que mais precisam da vossa misericórdia."),
-            responseText = LocalizedText("Santa María, Madre de Dios, ruega por nosotros.", "Holy Mary, Mother of God, pray for us.", "Santa Maria, Mãe de Deus, rogai por nós."),
+            leaderText = LocalizedText("Oh Jesús mío, perdona nuestros pecados, líbranos del fuego del infierno, lleva al cielo a todas las almas, especialmente a las más necesitadas de tu misericordia.", "O my Jesus, forgive us our sins, save us from the fires of hell; lead all souls to heaven, especially those most in need of thy mercy.", "Ó meu Jesus, perdoai-nos, livrai-nos do fogo do inferno, levai as almas todas para o céu e socorrei principalmente as que mais precisarem."),
             whenToPray = LocalizedText("Enseñada por la Virgen en Fátima (1917). Se añade tras cada decena del Rosario.", "Taught by Mary at Fatima in 1917. Added after each decade of the Rosary.", "Ensinada por Nossa Senhora em Fátima em 1917. Acrescenta-se após cada dezena do Terço."),
             thematicTags = listOf("marian", "forgiveness", "daily_routine")
         ),
@@ -564,7 +510,7 @@ object PrayerAndNovenaData {
             title = LocalizedText("Reina del Cielo", "Regina Caeli", "Regina Caeli"),
             latinTitle = "Regina Caeli",
             category = PrayerCategory.ANGELUS,
-            leaderText = LocalizedText("V. Reina del cielo, alégrate; aleluya. R. Porque el Señor a quien has merecido llevar; aleluya.\nV. Ha resucitado según su palabra; aleluya. R. Ruega al Señor por nosotros; aleluya.\nV. Gózate y alégrate, Virgen María; aleluya. R. Porque verdaderamente ha resucitado el Señor; aleluya.\nV. Oremos: Oh Dios, que por la resurrección de tu Hijo, nuestro Señor Jesucristo, has llenado el mundo de alegría, concédenos, por intercesión de su Madre, la Virgen María, llegar a alcanzar los gozos eternos. Por nuestro Señor Jesucristo. Amén.", "V. Queen of Heaven, rejoice, alleluia. R. For He whom thou didst merit to bear, alleluia.\nV. He has risen, as He said, alleluia. R. Pray for us to God, alleluia.\nV. Rejoice also, O Virgin Mary, alleluia. R. For the Lord has truly risen, alleluia.\nV. Let us pray: O God, who, through the resurrection of thy Son, our Lord Jesus Christ, hast been pleased to give joy to the world; grant, we beseech thee, that by the intercession of the Virgin Mary, his Mother, we may obtain the joys of everlasting life. Through the same Christ our Lord. Amen.", "V. Rainha do céu, alegrai-vos, aleluia. R. Porque Aquele que merecestes trazer no vosso seio, aleluia.\nV. Ressuscitou como disse, aleluia. R. Rogai por nós a Deus, aleluia.\nV. Exultai, Virgem Maria, aleluia. R. Porque o Senhor ressuscitou verdadeiramente, aleluia.\nV. Oremos: Ó Deus, que pela ressurreição do vosso Filho, nosso Senhor Jesus Cristo, Vos dignastes dar alegria ao mundo, concedei-nos, por intercessão da Virgem Maria, sua Mãe, que alcancemos as alegrias da vida eterna. Por Cristo, nosso Senhor. Amém."),
+            leaderText = LocalizedText("V. Reina del cielo, alégrate; aleluya. R. Porque el Señor a quien has merecido llevar; aleluya.\nV. Ha resucitado según su palabra; aleluya. R. Ruega al Señor por nosotros; aleluya.\nV. Gózate y alégrate, Virgen María; aleluya. R. Porque verdaderamente ha resucitado el Señor; aleluya.\nV. Oremos: Oh Dios, que por la resurrección de tu Hijo, nuestro Señor Jesucristo, has llenado el mundo de alegría, concédenos, por intercesión de su Madre, la Virgen María, llegar a alcanzar los gozos eternos. Por nuestro Señor Jesucristo. Amén.", "V. Queen of Heaven, rejoice, alleluia. R. For He whom thou didst merit to bear, alleluia.\nV. He has risen, as He said, alleluia. R. Pray for us to God, alleluia.\nV. Rejoice and be glad, O Virgin Mary, alleluia. R. For the Lord has truly risen, alleluia.\nV. Let us pray: O God, who, through the resurrection of thy Son, our Lord Jesus Christ, hast been pleased to give joy to the world; grant, we beseech thee, that by the intercession of the Virgin Mary, his Mother, we may obtain the joys of everlasting life. Through the same Christ our Lord. Amen.", "V. Rainha do céu, alegrai-vos, aleluia. R. Porque Aquele que merecestes trazer no vosso seio, aleluia.\nV. Ressuscitou como disse, aleluia. R. Rogai por nós a Deus, aleluia.\nV. Exultai e alegrai-vos, ó Virgem Maria, aleluia. R. Porque o Senhor ressuscitou verdadeiramente, aleluia.\nV. Oremos: Ó Deus, que pela ressurreição do vosso Filho, nosso Senhor Jesus Cristo, Vos dignastes dar alegria ao mundo, concedei-nos, por intercessão da Virgem Maria, sua Mãe, que alcancemos as alegrias da vida eterna. Por Cristo, nosso Senhor. Amém."),
             whenToPray = LocalizedText("De Domingo de Resurrección hasta Pentecostés, sustituye al Ángelus a las 12:00.", "From Easter Sunday to Pentecost, prayed at noon in place of the Angelus.", "Do Domingo da Ressurreição até Pentecostes, rezado ao meio-dia em lugar do Angelus."),
             thematicTags = listOf("marian", "easter", "daily_routine")
         ),
@@ -583,8 +529,8 @@ object PrayerAndNovenaData {
             title = LocalizedText("Ave, Reina de los Cielos", "Ave Regina Caelorum", "Ave Rainha dos Céus"),
             latinTitle = "Ave Regina Caelorum",
             category = PrayerCategory.MARIAN,
-            leaderText = LocalizedText("Ave, Reina de los cielos; Ave, Señora de los ángeles; Ave, raíz, Ave, puerta, por la que el mundo alcanzó la luz.", "Hail, O Queen of Heaven. Hail, O Lady of Angels. Hail, thou root, hail, thou gate, by which the world hath seen the light.", "Ave, Rainha dos céus; Ave, Senhora dos anjos; Ave, raiz, Ave, porta, pela qual o mundo alcançou a luz."),
-            responseText = LocalizedText("Alégrate, Virgen gloriosa, digna de toda alabanza. ¡Oh Virgen María, ruega por nosotros a Cristo!", "Rejoice, O glorious Virgin, worthy of all praise. Intercede for us with Christ the Lord.", "Alegrai-vos, ó Virgem gloriosa, digna de todo louvor. Rogai por nós a Cristo."),
+            leaderText = LocalizedText("Salve, Reina de los cielos; salve, Señora de los ángeles; salve, raíz; salve, puerta, de la que nació la luz para el mundo.", "Hail, O Queen of heaven, hail, O Lady of the angels; hail, root, hail, gate, from whom unto the world a light has arisen.", "Ave, Rainha do céu; ave, Senhora dos anjos; salve, raiz; salve, porta, da qual nasceu para o mundo a luz."),
+            responseText = LocalizedText("Alégrate, Virgen gloriosa, hermosa entre todas; salve, oh la más bella, y ruega por nosotros a Cristo.", "Rejoice, O glorious Virgin, lovely beyond all others; farewell, most beautiful maiden, and pray for us to Christ.", "Alegrai-vos, Virgem gloriosa, bela entre todas; salve, ó toda formosa, e rogai a Cristo por nós."),
             whenToPray = LocalizedText("En la liturgia de las horas, especialmente en tiempo ordinario.", "In the Liturgy of the Hours, especially in Ordinary Time.", "Na Liturgia das Horas, especialmente no Tempo Comum."),
             thematicTags = listOf("marian", "daily_routine")
         ),
@@ -603,8 +549,7 @@ object PrayerAndNovenaData {
             title = LocalizedText("Bajo tu amparo", "Sub Tuum Praesidium", "Sob a Vossa Proteção"),
             latinTitle = "Sub tuum praesidium",
             category = PrayerCategory.MARIAN,
-            leaderText = LocalizedText("Bajo tu amparo nos acogemos, Santa Madre de Dios; no desprecies las súplicas que te dirigimos en nuestras necesidades, antes bien líbranos de todo peligro, ¡oh siempre Virgen, gloriosa y bendita!", "We fly to thy protection, O Holy Mother of God; despise not our petitions in our necessities, but deliver us always from every danger, O glorious and blessed Virgin.", "A vós, ó santa Mãe de Deus, recorremos, em nossa proteção. Não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos sempre de todo perigo, ó Virgem gloriosíssima e bendita."),
-            responseText = LocalizedText("Ruega por nosotros, Santa Madre de Dios, para que seamos dignos de alcanzar las promesas de Cristo. Amén.", "Pray for us, O Holy Mother of God, that we may be made worthy of the promises of Christ. Amen.", "Rogai por nós, Santa Mãe de Deus, para que sejamos dignos das promessas de Cristo. Amém."),
+            leaderText = LocalizedText("Bajo tu amparo nos acogemos, Santa Madre de Dios; no deseches las súplicas que te dirigimos en nuestras necesidades; antes bien, líbranos siempre de todo peligro, ¡oh Virgen gloriosa y bendita!", "We fly to thy protection, O holy Mother of God. Despise not our petitions in our necessities, but deliver us always from all dangers, O glorious and blessed Virgin.", "À vossa proteção recorremos, santa Mãe de Deus; não desprezeis as nossas súplicas em nossas necessidades, mas livrai-nos sempre de todos os perigos, ó Virgem gloriosa e bendita."),
             whenToPray = LocalizedText("La oración mariana más antigua que se conserva, del siglo III.", "The oldest Marian prayer preserved, from the 3rd century.", "A oração mariana mais antiga conservada, do século III."),
             indulgenceNote = LocalizedText("Indulgencia parcial concedida por la Iglesia. San Pío IX la aprobó.", "Enriched with a partial indulgence.", "Indulgência parcial concedida pela Igreja."),
             thematicTags = listOf("marian", "protection", "daily_routine")
@@ -614,8 +559,7 @@ object PrayerAndNovenaData {
             title = LocalizedText("Acto de Fe", "Act of Faith", "Ato de Fé"),
             latinTitle = "Actus Fidei",
             category = PrayerCategory.BASIC,
-            leaderText = LocalizedText("Señor mío Jesucristo, creo firmemente todo lo que has revelado y enseñas por tu santa Iglesia, porque tú lo has dicho y no puedes engañarte ni engañarnos.", "O my God, I firmly believe all that thou hast revealed and that the holy Church proposes to our belief, because thou hast revealed it.", "Meu Senhor e meu Deus, creio firmemente tudo o que revelastes e a Santa Igreja nos propõe a crer, porque Vós o revelastes."),
-            responseText = LocalizedText("Aumenta mi fe, Señor, hazla viva y operante por la caridad. Amén.", "Increase my faith, Lord, make it alive and working through love. Amen.", "Aumentai minha fé, Senhor, tornai-a viva por meio da caridade. Amém."),
+            leaderText = LocalizedText("Señor Dios, creo firmemente y confieso todas y cada una de las verdades que la Santa Iglesia Católica propone, porque tú las revelaste, oh Dios, que eres la eterna Verdad y Sabiduría, que ni se engaña ni nos puede engañar. Quiero vivir y morir en esta fe. Amén.", "O my God, I firmly believe that you are one God in three divine Persons, Father, Son, and Holy Spirit. I believe that your divine Son became man and died for our sins and that he will come to judge the living and the dead. I believe these and all the truths which the Holy Catholic Church teaches because you have revealed them who are eternal truth and wisdom, who can neither deceive nor be deceived. In this faith I intend to live and die. Amen.", "Meu Deus, eu creio tudo o que vós revelastes e a Santa Igreja nos ensina, porque não podeis enganar-vos nem enganar-nos. E, expressamente, creio em vós, único e verdadeiro Deus em três pessoas iguais e distintas: Pai, Filho e Espírito Santo; e creio em Jesus Cristo, Filho de Deus encarnado, morto e ressuscitado por nós, e que a cada um dará, segundo as suas obras, o prêmio ou o castigo eterno. Nesta fé quero viver e morrer. Senhor, aumentai a minha fé. Amém."),
             whenToPray = LocalizedText("Al despertar, en el examen de conciencia y cuando vacila la fe.", "On waking, in conscience examination, and when faith falters.", "Ao despertar, no exame de consciência e quando a fé vacila."),
             thematicTags = listOf("faith", "daily_routine")
         ),
@@ -624,8 +568,7 @@ object PrayerAndNovenaData {
             title = LocalizedText("Acto de Esperanza", "Act of Hope", "Ato de Esperança"),
             latinTitle = "Actus Spei",
             category = PrayerCategory.BASIC,
-            leaderText = LocalizedText("Señor mío Jesucristo, espero con certeza la vida eterna, porque tú, que eres infinitamente poderoso y misericordioso, lo has prometido.", "O my Jesus, I hope with certain hope to attain everlasting life, because thou, who art infinitely powerful and merciful, hast promised it.", "Senhor meu Jesus Cristo, espero com firme confiança alcançar a vida eterna, porque Vós, infinitamente poderoso e misericordioso, o prometestes."),
-            responseText = LocalizedText("No sean defraudadas mis esperanzas. Amén.", "Let not my hopes be in vain. Amen.", "Não sejam frustradas as minhas esperanças. Amém."),
+            leaderText = LocalizedText("Señor Dios mío, espero por tu gracia la remisión de todos mis pecados; y después de esta vida, alcanzar la eterna felicidad, porque tú lo prometiste, que eres infinitamente poderoso, fiel, benigno y lleno de misericordia. Quiero vivir y morir en esta esperanza. Amén.", "O Lord God, I hope by your grace for the pardon of all my sins and after life here to gain eternal happiness because you have promised it who are infinitely powerful, faithful, kind, and merciful. In this hope I intend to live and die. Amen.", "Meu Deus, porque sois onipotente, infinitamente misericordioso e fidelíssimo às vossas promessas, eu espero da vossa bondade que, em atenção aos méritos de Jesus Cristo, nosso Salvador, me dareis a vida eterna e as graças necessárias para a alcançar, como prometestes aos que praticassem as boas obras, que eu me proponho realizar ajudado com o auxílio da vossa divina graça. Senhor, minha esperança, na qual quero viver e morrer: jamais serei confundido. Amém."),
             whenToPray = LocalizedText("En la oración de la mañana, en la tentación y en el dolor.", "In morning prayer, in temptation and in sorrow.", "Na oração da manhã, na tentação e na dor."),
             thematicTags = listOf("faith", "protection")
         ),
@@ -634,8 +577,7 @@ object PrayerAndNovenaData {
             title = LocalizedText("Acto de Caridad", "Act of Charity", "Ato de Caridade"),
             latinTitle = "Actus Caritatis",
             category = PrayerCategory.BASIC,
-            leaderText = LocalizedText("Señor mío Jesucristo, te amo sobre todas las cosas y a mi prójimo como a mí mismo, por amor de ti.", "O my Jesus, I love thee above all things, and my neighbor as myself for the love of thee.", "Senhor meu Jesus, eu Vos amo sobre todas as coisas e amo o meu próximo como a mim mesmo por vosso amor."),
-            responseText = LocalizedText("Concédeme amar a todos como tú nos amas. Amén.", "Grant that I may love all as thou lovest us. Amen.", "Concedei-me que eu ame a todos, como Vós nos amastes. Amém."),
+            leaderText = LocalizedText("Dios mío, te amo sobre todas las cosas y al prójimo por ti, porque tú eres el infinito, sumo y perfecto Bien, digno de todo amor. Quiero vivir y morir en este amor. Amén.", "O Lord God, I love you above all things and I love my neighbor for your sake because you are the highest, infinite and perfect good, worthy of all my love. In this love I intend to live and die. Amen.", "Meu Deus, porque sois infinitamente bom e digno de ser amado sobre todas as coisas, eu vos amo de todo o meu coração, a exemplo de Jesus; e, por vosso amor, amo também o meu próximo como a mim mesmo. Senhor, fazei que eu vos ame cada vez mais. Amém."),
             whenToPray = LocalizedText("Al despertar y cuando se reza por los demás.", "On waking and when praying for others.", "Ao despertar e quando se reza pelos outros."),
             thematicTags = listOf("peace", "family", "daily_routine")
         ),
@@ -694,20 +636,18 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "grace_before_meals",
             title = LocalizedText("Acción de Gracias antes de las Comidas", "Grace Before Meals", "Bênção antes das Refeições"),
-            latinTitle = "Benedictio Mensae",
+            latinTitle = "Benedic, Domine",
             category = PrayerCategory.MORNING_NIGHT,
             leaderText = LocalizedText("Bendice, Señor, a nosotros y a estos alimentos que por tu generosidad vamos a recibir. Por Cristo nuestro Señor. Amén.", "Bless us, O Lord, and these thy gifts which we are about to receive from thy bounty through Christ our Lord. Amen.", "Abençoai, Senhor, a nós e a estes dons que por vossa bondade vamos receber. Por Cristo, nosso Senhor. Amém."),
-            responseText = LocalizedText("Padre nuestro, que estás en el cielo.", "Our Father, who art in heaven.", "Pai nosso, que estais nos céus."),
             whenToPray = LocalizedText("Al comenzar la comida, en familia o en comunidad.", "Before meals, at home or in community.", "Antes das refeições, em casa ou em comunidade."),
             thematicTags = listOf("daily_routine", "family")
         ),
         VaticanPrayer(
             id = "grace_after_meals",
             title = LocalizedText("Acción de Gracias después de las Comidas", "Grace After Meals", "Ação de Graças após as Refeições"),
-            latinTitle = "Gratias",
+            latinTitle = "Agimus tibi gratias",
             category = PrayerCategory.MORNING_NIGHT,
-            leaderText = LocalizedText("Te damos gracias, Dios todopoderoso, por todos tus beneficios, especialmente por esta comida. Por Cristo nuestro Señor. Amén.", "We give thee thanks, almighty God, for all thy benefits, especially for this meal. Through Christ our Lord. Amen.", "Nós Vos agradecemos, Deus Todo-Poderoso, por todos os vossos benefícios, especialmente por esta refeição. Por Cristo, nosso Senhor. Amém."),
-            responseText = LocalizedText("El Señor os bendiga y os guarde en su paz.", "May the Lord bless you and keep you in his peace.", "O Senhor vos abençoe e vos guarde na paz."),
+            leaderText = LocalizedText("Te damos gracias, Dios todopoderoso, por todos tus beneficios, tú que vives y reinas por los siglos de los siglos. Amén.", "We give thee thanks, almighty God, for all thy benefits, who livest and reignest world without end. Amen.", "Nós vos damos graças, Deus todo-poderoso, por todos os vossos benefícios, vós que viveis e reinais pelos séculos dos séculos. Amém."),
             whenToPray = LocalizedText("Al terminar la comida.", "After meals.", "Após as refeições."),
             thematicTags = listOf("daily_routine", "family")
         ),
@@ -716,8 +656,8 @@ object PrayerAndNovenaData {
             title = LocalizedText("Descanso Eterno", "Eternal Rest", "Descanso Eterno"),
             latinTitle = "Requiem Aeternam",
             category = PrayerCategory.INTERCESSION,
-            leaderText = LocalizedText("Concédeles, Señor, el descanso eterno, y brille para ellos la luz perpetua. Descansen en paz. Amén.", "Eternal rest grant unto them, O Lord, and let perpetual light shine upon them. May they rest in peace. Amen.", "Concedei, Senhor, às almas dos fiéis defuntos o descanso eterno, e brilhe para eles a luz perpétua. Descansem em paz. Amém."),
-            responseText = LocalizedText("Señor, por tu misericordia, que todas las almas de los fieles difuntos descansen en paz. Amén.", "Lord, by thy mercy, may all the faithful departed rest in peace. Amen.", "Senhor, por vossa misericórdia, que todas as almas dos fiéis defuntos descansem em paz. Amém."),
+            leaderText = LocalizedText("Dales, Señor, el descanso eterno, y brille para ellos la luz perpetua. Descansen en paz. Amén.", "Eternal rest grant unto them, O Lord, and let perpetual light shine upon them. May they rest in peace. Amen.", "Dai-lhes, Senhor, o eterno descanso, e a luz perpétua os ilumine. Descansem em paz. Amém."),
+            responseText = LocalizedText("Que las almas de los fieles difuntos, por la misericordia de Dios, descansen en paz. Amén.", "May the souls of the faithful departed, through the mercy of God, rest in peace. Amen.", "As almas dos fiéis defuntos, pela misericórdia de Deus, descansem em paz. Amém."),
             whenToPray = LocalizedText("Al rezar por los difuntos y en el mes de noviembre.", "When praying for the dead and especially in November.", "Ao rezar pelos defuntos e especialmente no mês de novembro."),
             indulgenceNote = LocalizedText("Indulgencia parcial por las almas.", "Enriched with a partial indulgence for the holy souls.", "Indulgência parcial pelas almas."),
             thematicTags = listOf("forgiveness", "peace")
@@ -738,7 +678,7 @@ object PrayerAndNovenaData {
             latinTitle = "O sacrum convivium",
             category = PrayerCategory.EUCHARISTIC,
             leaderText = LocalizedText("Oh sagrado convite, en el cual se recibe a Cristo. Se recuerda la memoria de su Pasión, el alma se colma de gracia, y se nos da prenda de la gloria futura. Aleluya.", "O sacred banquet, in which Christ is received. The memory of his Passion is recalled, the soul is filled with grace, and a pledge of future glory is given to us. Alleluia.", "Ó sagrado banquete em que Cristo se dá a nós. Faz-se memória de sua Paixão, a alma se enche de graça e se nos dá o penhor da futura glória. Aleluia."),
-            responseText = LocalizedText("Tú nos diste el Pan del cielo, aleluya.", "Thou givest us the Bread of heaven, alleluia.", "Vós nos destes o Pão do Céu, aleluia."),
+            responseText = LocalizedText("V/. Les diste el pan del cielo (aleluya).\nR/. Que contiene en sí todo deleite (aleluya).", "V/. Thou didst give them bread from heaven (alleluia).\nR/. Containing in itself all sweetness (alleluia).", "V/. Destes-lhes o pão do céu (aleluia).\nR/. Que contém em si todo o deleite (aleluia)."),
             whenToPray = LocalizedText("Oración de acción de gracias después de la Comunión.", "A prayer of thanksgiving after Communion.", "Oração de ação de graças após a Comunhão."),
             thematicTags = listOf("eucharist", "faith")
         ),
@@ -776,10 +716,9 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "jesus_prayer",
             title = LocalizedText("Oración de Jesús", "The Jesus Prayer", "A Oração de Jesus"),
-            latinTitle = "Prex Iesu",
+            latinTitle = null,
             category = PrayerCategory.BASIC,
             leaderText = LocalizedText("Señor Jesucristo, Hijo de Dios, ten piedad de mí, pecador.", "Lord Jesus Christ, Son of God, have mercy on me a sinner.", "Senhor Jesus Cristo, Filho de Deus, tende piedade de mim, pecador."),
-            responseText = LocalizedText("Gloria al Padre, y al Hijo, y al Espíritu Santo. Amén.", "Glory be to the Father, and to the Son, and to the Holy Spirit. Amen.", "Glória ao Pai, ao Filho e ao Espírito Santo. Amém."),
             whenToPray = LocalizedText("Oración continua del corazón, en el caminar, trabajar y descansar.", "A prayer of the heart without ceasing, while walking, working, and resting.", "Oração contínua do coração, ao andar, trabalhar e descansar."),
             thematicTags = listOf("faith", "daily_routine")
         ),
@@ -796,17 +735,17 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "st_jude_thaddeus",
             title = LocalizedText("Oración a San Judas Tadeo", "Prayer to Saint Jude Thaddeus", "Oração a São Judas Tadeu"),
-            latinTitle = "Oremus ad Sanctum Iudam Thaddaeum",
+            latinTitle = null,
             category = PrayerCategory.INTERCESSION,
-            leaderText = LocalizedText("Oh santo apóstol San Judas, fiel siervo y amigo de Jesús, la Iglesia te invoca como patrón de los casos imposibles. Intercede por mí, que necesito tu ayuda. Ruega al Señor que escuche mi oración.", "O holy apostle St Jude, faithful servant and friend of Jesus, the Church invokes thee as patron of desperate causes. Intercede for me, who need thy help. Pray to the Lord to hear my prayer.", "Ó santo apóstolo São Judas, fiel servo e amigo de Jesus, a Igreja vos invoca como patrono das causas impossíveis. Intercedei por mim, que necessito de vosso auxílio. Rogai ao Senhor que ouça minha oração."),
-            responseText = LocalizedText("Oh San Judas, muestra tu amor y socorreme en mi necesidad. Amén.", "O St Jude, show thy love and aid me in my need. Amen.", "Ó São Judas, mostrai vosso amor e socorrei-me na minha necessidade. Amém."),
+            leaderText = LocalizedText("Santísimo apóstol san Judas, fiel siervo y amigo de Jesús, la Iglesia te honra y te invoca universalmente como patrono de los casos difíciles y de las cosas casi desesperadas. Ruega por mí, que me siento tan desamparado y solo. Intercede ante Dios por mí, para que traiga ayuda visible y pronta allí donde la ayuda casi se ha perdido. Ven en mi auxilio en esta gran necesidad, para que reciba el consuelo y la ayuda del cielo en todas mis necesidades, tribulaciones y sufrimientos, en particular (pide aquí la gracia que deseas), y para que alabe a Dios contigo y con todos los santos para siempre.", "Most holy Apostle, Saint Jude, faithful servant and friend of Jesus, the Church honors and invokes you universally as the patron of hopeless cases, of things almost despaired of. Pray for me, I am so helpless and alone. Intercede with God for me that he bring visible and speedy help where help is almost despaired of. Come to my assistance in this great need that I may receive the consolation and help of heaven in all my necessities, tribulations, and sufferings, particularly (here make your request), and that I may praise God with you and all the saints forever.", "Santíssimo apóstolo São Judas, fiel servo e amigo de Jesus, a Igreja vos honra e invoca universalmente como patrono dos casos difíceis e das coisas quase desesperadas. Rogai por mim, que me sinto tão desamparado e só. Intercedei por mim junto de Deus, para que ele traga ajuda visível e rápida onde a ajuda quase se perdeu. Vinde em meu auxílio nesta grande necessidade, para que eu receba a consolação e o auxílio do céu em todas as minhas necessidades, tribulações e sofrimentos, particularmente (faça aqui o seu pedido), e para que eu louve a Deus convosco e com todos os santos para sempre."),
+            responseText = LocalizedText("Te prometo, bienaventurado san Judas, recordar siempre este gran favor que Dios me conceda, honrarte siempre como mi especial y poderoso patrono y fomentar con gratitud la devoción a ti. Amén.", "I promise, O blessed Saint Jude, to be ever mindful of this great favor granted me by God, to always honor you as my special and powerful patron, and to gratefully encourage devotion to you. Amen.", "Prometo-vos, bem-aventurado São Judas, lembrar-me sempre deste grande favor que Deus me conceder, honrar-vos sempre como meu especial e poderoso patrono e promover com gratidão a devoção a vós. Amém."),
             whenToPray = LocalizedText("En casos difíciles y desesperados.", "In difficult and desperate cases.", "Nos casos difíceis e desesperados."),
             thematicTags = listOf("health", "family", "impossible")
         ),
         VaticanPrayer(
             id = "st_anthony",
             title = LocalizedText("Oración a San Antonio", "Prayer to Saint Anthony", "Oração de Santo Antônio"),
-            latinTitle = "Oremus ad Sanctum Antonium",
+            latinTitle = null,
             category = PrayerCategory.INTERCESSION,
             leaderText = LocalizedText("Oh San Antonio de Padua, santo milagroso, intercede por nosotros. Ayúdanos a encontrar lo perdido y a recuperar la gracia de Dios.", "O St Anthony of Padua, glorious wonder-worker, intercede for us. Help us to find what is lost and to recover God's grace.", "Ó Santo Antônio de Padua, glorioso taumaturgo, intercedei por nós. Ajudai-nos a encontrar o que foi perdido e a recuperar a graça de Deus."),
             responseText = LocalizedText("Oh glorioso San Antonio, ruega por nosotros. Amén.", "O glorious St Anthony, pray for us. Amen.", "Ó glorioso Santo Antônio, rogai por nós. Amém."),
@@ -816,7 +755,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "evening_prayer",
             title = LocalizedText("Oración de la Noche", "Evening Prayer", "Oração da Noite"),
-            latinTitle = "Oratio Nocturna",
+            latinTitle = null,
             category = PrayerCategory.MORNING_NIGHT,
             leaderText = LocalizedText("Señor, al terminar este día, te doy gracias por el bien que he hecho y te pido perdón por el mal y por lo bueno que dejé de hacer.", "Lord, at the close of this day I thank thee for the good I have done and ask forgiveness for the evil done and the good omitted.", "Senhor, ao terminar este dia, agradeço-Vos o bem que fiz e peço perdão pelo mal que fiz e pelo bem que deixei de fazer."),
             responseText = LocalizedText("Si no he amado lo suficiente o he faltado en caridad, dame tu gracia para reparar mañana. Guarda a los míos esta noche y a todos los que amo. Amén.", "If I have not loved enough or failed in charity, give me grace to make amends tomorrow. Keep my loved ones tonight and all whom I love. Amen.", "Se não amei bastante, dai-me a graça de reparar amanhã. Guardai os meus queridos esta noite e todos os que amo. Amém."),
@@ -839,7 +778,6 @@ object PrayerAndNovenaData {
             latinTitle = "O Maria sine peccato concepta",
             category = PrayerCategory.MARIAN,
             leaderText = LocalizedText("¡Oh María, concebida sin pecado! Ruega por nosotros que recurrimos a ti.", "O Mary, conceived without sin, pray for us who have recourse to thee.", "Ó Maria, concebida sem pecado, rogai por nós que recorremos a vós."),
-            responseText = LocalizedText("¡Oh María, Madre de nuestro Redentor, ruega por nosotros! Amén.", "O Mary, Mother of our Redeemer, pray for us! Amen.", "Ó Maria, Mãe do nosso Redentor, rogai por nós! Amém."),
             whenToPray = LocalizedText("En la fiesta de la Inmaculada Concepción, el 8 de diciembre.", "On the feast of the Immaculate Conception, December 8.", "Na festa da Imaculada Conceição, 8 de dezembro."),
             thematicTags = listOf("marian", "faith")
         ),
@@ -905,7 +843,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "canticle_of_simeon",
             title = LocalizedText("Cántico de Simeón", "Canticle of Simeon", "Cântico de Simeão"),
-            latinTitle = "Nunc dimittis servum tuum, Domine, secundum verbum tuum in pace, quia viderunt oculi mei",
+            latinTitle = "Nunc dimittis",
             category = PrayerCategory.MORNING_NIGHT,
             leaderText = LocalizedText(
                 "Ahora, Señor, despides a tu siervo en paz, conforme a tu palabra; porque han visto mis ojos tu salvación, la cual has preparado en presencia de todos los pueblos; luz para revelación a los gentiles, y gloria de tu pueblo Israel.",
@@ -918,7 +856,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "canticle_of_zechariah",
             title = LocalizedText("Cántico de Zacarías", "Canticle of Zechariah", "Cântico de Zacarias"),
-            latinTitle = "Benedictus Dominus Deus Israel, quia visitavit et fecit redemptionem plebi suae, et",
+            latinTitle = "Benedictus",
             category = PrayerCategory.MORNING_NIGHT,
             leaderText = LocalizedText(
                 "Bendito el Señor Dios de Israel, porque ha visitado y redimido a su pueblo, y nos ha levantado una fuerza de salvación en la casa de David su siervo, según que habló por boca de sus santos profetas que fueron desde el principio, para salvarnos de nuestros enemigos y de la mano de todos los que nos aborrecen; para hacer misericordia con nuestros padres, y acordarse de su santo pacto, del juramento que hizo a Abraham nuestro padre, que nos había de conceder que, librados de la mano de nuestros enemigos, le sirviésemos sin temor, en santidad y en justicia delante de él, todos los días de nuestra vida. Y tú, niño, profeta del Altísimo serás llamado; porque irás delante de la faz del Señor, para preparar sus caminos; para dar conocimiento de salud a su pueblo, para remisión de sus pecados, por las entrañas de misericordia de nuestro Dios, con que nos visitó desde lo alto el oriente, para dar luz a los que habitan en tinieblas y en sombra de muerte; para encaminar nuestros pies por camino de paz.",
@@ -931,7 +869,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "chaplet_of_st_michael",
             title = LocalizedText("Corona de San Miguel Arcángel", "Chaplet of St. Michael", "Coroa de São Miguel Arcanjo"),
-            latinTitle = "O Deus, veni in auxilium meum;",
+            latinTitle = null,
             category = PrayerCategory.PROTECTION,
             leaderText = LocalizedText(
                 "Oh Dios, ven en mi auxilio;\nSeñor, date prisa en socorrerme.\nGloria al Padre, al Hijo y al Espíritu Santo.\nComo era en el principio, ahora y siempre,\npor los siglos de los siglos. Amén.\n\nSan Miguel Arcángel, defiéndenos en la batalla;\nsé nuestro amparo contra la perversidad y asechanzas del diablo.\nQue Dios lo reprima, te lo rogamos suplicantes;\ny tú, Príncipe de la milicia celestial,\npor el poder de Dios, arroja al infierno a Satanás\ny a los demás espíritus malignos\nque andan dispersos por el mundo\npara la perdición de las almas. Amén.\n\nPor los nueve coros de Ángeles:\n\n1. Por la intercesión de San Miguel y el coro celestial de Ángeles, defiéndanos el Señor. Amén.\n\n2. Por la intercesión de San Miguel y el coro celestial de Arcángeles, defiéndanos el Señor. Amén.\n\n3. Por la intercesión de San Miguel y el coro celestial de Principados, defiéndanos el Señor. Amén.\n\n4. Por la intercesión de San Miguel y el coro celestial de Potestades, defiéndanos el Señor. Amén.\n\n5. Por la intercesión de San Miguel y el coro celestial de Virtudes, defiéndanos el Señor. Amén.\n\n6. Por la intercesión de San Miguel y el coro celestial de Dominaciones, defiéndanos el Señor. Amén.\n\n7. Por la intercesión de San Miguel y el coro celestial de Tronos, defiéndanos el Señor. Amén.\n\n8. Por la intercesión de San Miguel y el coro celestial de Querubines, defiéndanos el Señor. Amén.\n\n9. Por la intercesión de San Miguel y el coro celestial de Serafines, defiéndanos el Señor. Amén.\n\nSan Miguel Arcángel, ruega por nosotros.\nAmén.",
@@ -944,7 +882,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "christmas_prayer",
             title = LocalizedText("Oración de Navidad", "Christmas Prayer", "Oração de Natal"),
-            latinTitle = "Deus, qui hanc sacratissimam noctem veri luminis fecisti illustratione clarescere: da,",
+            latinTitle = "Deus, qui hanc sacratissimam noctem",
             category = PrayerCategory.BASIC,
             leaderText = LocalizedText(
                 "Oh Dios, que has hecho brillar esta noche sacratísima con la iluminación de la verdadera luz: concede, te rogamos, que nosotros, que conocemos en la tierra los misterios de su luz, gocemos también perfectamente de Él en el cielo; que vive y reina contigo en la unidad del Espíritu Santo, Dios, por los siglos de los siglos. Amén.",
@@ -957,7 +895,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "confiteor",
             title = LocalizedText("Yo pecador (Confiteor)", "Confiteor", "Confiteor"),
-            latinTitle = "Confiteor Deo omnipotenti et vobis, fratres, quia peccavi nimis cogitatione, verbo, opere",
+            latinTitle = "Confiteor",
             category = PrayerCategory.BASIC,
             leaderText = LocalizedText(
                 "Me confieso a Dios todopoderoso y a vosotros, hermanos, que he pecado mucho de pensamiento, palabra, obra y omisión, por mi culpa, por mi culpa, por mi grandísima culpa. Por eso ruego a la bienaventurada siempre Virgen María, a los ángeles y santos, y a vosotros, hermanos, que intercedáis por mí ante Dios nuestro Señor.",
@@ -970,7 +908,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "divine_mercy_opening_prayer",
             title = LocalizedText("Oración de Apertura de la Divina Misericordia", "Divine Mercy Opening Prayer", "Oração de Abertura da Divina Misericórdia"),
-            latinTitle = "Exspirasti, Iesu, sed vitae fons erupit animabus, et misericordiae oceanus aperuit toti",
+            latinTitle = null,
             category = PrayerCategory.BASIC,
             leaderText = LocalizedText(
                 "Expiraste, Jesús, pero la fuente de vida brotó para las almas, y el océano de misericordia se abrió para todo el mundo. Oh fuente de vida, insondable Divina Misericordia, envuelve todo el mundo y derrámate sobre nosotros.",
@@ -988,7 +926,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "divine_mercy_closing_prayer",
             title = LocalizedText("Oración de Cierre de la Divina Misericordia", "Divine Mercy Closing Prayer", "Oração de Encerramento da Divina Misericórdia"),
-            latinTitle = "Deus aeternus, in quo misericordia infinita et thesaurus compassionis inexhaustus,",
+            latinTitle = null,
             category = PrayerCategory.BASIC,
             leaderText = LocalizedText(
                 "Dios eterno, en quien la misericordia es infinita y el tesoro de la compasión inagotable, míranos con bondad y aumenta tu misericordia en nosotros, para que en los momentos difíciles no desesperemos ni nos desanimemos, sino que con gran confianza nos sometamos a tu santa voluntad, que es Amor y Misericórdia misma.",
@@ -1001,7 +939,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "easter_prayer",
             title = LocalizedText("Oración de Pascua", "Easter Prayer", "Oração Pascal"),
-            latinTitle = "Deus, qui hodierna die per Unigenitum tuum, aeternitatis nobis aditum, devicta morte,",
+            latinTitle = "Deus, qui hodierna die",
             category = PrayerCategory.BASIC,
             leaderText = LocalizedText(
                 "Oh Dios, que en este día, por tu Unigénito, vencida la muerte, nos has abierto la puerta de la eternidad: lleva a cabo nuestros deseos, que previniendo los inspiras, ayudándolos también. Por el mismo Jesucristo, tu Hijo, nuestro Señor, que vive y reina contigo en la unidad del Espíritu Santo, Dios, por los siglos de los siglos. Amén.",
@@ -1014,7 +952,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "holy_god",
             title = LocalizedText("Dios Santo", "Holy God", "Deus Santo"),
-            latinTitle = "Sancte Deus, Sancte Fortis, Sancte Immortalis, miserere nobis.",
+            latinTitle = "Sancte Deus",
             category = PrayerCategory.BASIC,
             leaderText = LocalizedText(
                 "Dios Santo, Dios fuerte, Dios inmortal, ten misericordia de nosotros y del mundo entero.",
@@ -1027,7 +965,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "lenten_prayer",
             title = LocalizedText("Oración de Cuaresma", "Lenten Prayer", "Oração da Quaresma"),
-            latinTitle = "Omnipotens et misericors Deus, qui nos per observantiam Quadragesimae ad regnum tuum",
+            latinTitle = null,
             category = PrayerCategory.BASIC,
             leaderText = LocalizedText(
                 "Dios omnipotente y misericordioso, que nos introduces en tu reino por la observancia de la Cuaresma, concédenos que por estos santos misterios de Pascua consigamos el perdón de nuestros pecados y nos adhieramos más firmemente a tu voluntad. Por Cristo nuestro Señor. Amén.",
@@ -1040,7 +978,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "litany_of_loreto",
             title = LocalizedText("Letanía de Loreto", "Litany of Loreto", "Ladainha de Loreto"),
-            latinTitle = "Kyrie, eleison.",
+            latinTitle = "Litaniae Lauretanae",
             category = PrayerCategory.MARIAN,
             leaderText = LocalizedText(
                 "Señor, ten piedad.\nCristo, ten piedad.\nSeñor, ten piedad.\nCristo, óyenos.\nCristo, escúchanos benignamente.\nDios Padre celestial, ten piedad de nosotros.\nDios Hijo, Redentor del mundo, ten piedad de nosotros.\nDios Espíritu Santo, ten piedad de nosotros.\nSanta Trinidad, un solo Dios, ten piedad de nosotros.\nSanta María, ruega por nosotros.\nSanta Madre de Dios, ruega por nosotros.\nSanta Virgen de las vírgenes, ruega por nosotros.\nMadre de Cristo, ruega por nosotros.\nMadre de la divina gracia, ruega por nosotros.\nMadre purísima, ruega por nosotros.\nMadre castísima, ruega por nosotros.\nMadre inmaculada, ruega por nosotros.\nMadre inmaculada, ruega por nosotros.\nMadre amable, ruega por nosotros.\nMadre admirable, ruega por nosotros.\nMadre del buen consejo, ruega por nosotros.\nMadre del Creador, ruega por nosotros.\nMadre del Salvador, ruega por nosotros.\nVirgen prudentísima, ruega por nosotros.\nVirgen veneranda, ruega por nosotros.\nVirgen predicanda, ruega por nosotros.\nVirgen poderosa, ruega por nosotros.\nVirgen clemente, ruega por nosotros.\nVirgen fiel, ruega por nosotros.\nEspejo de justicia, ruega por nosotros.\nTrono de la sabiduría, ruega por nosotros.\nCausa de nuestra alegría, ruega por nosotros.\nVaso espiritual, ruega por nosotros.\nVaso honorable, ruega por nosotros.\nVaso insigne de devoción, ruega por nosotros.\nRosa mística, ruega por nosotros.\nTorre de David, ruega por nosotros.\nTorre de marfil, ruega por nosotros.\nCasa de oro, ruega por nosotros.\nArca de la alianza, ruega por nosotros.\nPuerta del cielo, ruega por nosotros.\nEstrella de la mañana, ruega por nosotros.\nSalud de los enfermos, ruega por nosotros.\nRefugio de los pecadores, ruega por nosotros.\nConsoladora de los afligidos, ruega por nosotros.\nAuxilio de los cristianos, ruega por nosotros.\nReina de los Ángeles, ruega por nosotros.\nReina de los Patriarcas, ruega por nosotros.\nReina de los Profetas, ruega por nosotros.\nReina de los Apóstoles, ruega por nosotros.\nReina de los Mártires, ruega por nosotros.\nReina de los Confesores, ruega por nosotros.\nReina de las Vírgenes, ruega por nosotros.\nReina de todos los Santos, ruega por nosotros.\nReina concebida sin pecado original, ruega por nosotros.\nReina asunta al cielo, ruega por nosotros.\nReina del santísimo Rosario, ruega por nosotros.\nReina de la familia, ruega por nosotros.\nReina de la paz, ruega por nosotros.\nCordero de Dios, que quitas los pecados del mundo, ten piedad de nosotros, Señor.\nCordero de Dios, que quitas los pecados del mundo, óyenos, Señor.\nCordero de Dios, que quitas los pecados del mundo, ten piedad de nosotros.\nRuega por nosotros, Santa Madre de Dios.\nPara que seamos dignos de las promesas de Cristo.\nOremos.\nOh Dios, cuyo Unigénito, por su vida, muerte y resurrección, nos ha merecido los premios de la eterna salvación, concédenos, te rogamos, que meditando estos misterios en el santísimo Rosario de la Bienaventurada Virgen María, imitemos lo que contienen y consigamos lo que prometen. Por el mismo Cristo nuestro Señor. Amén.",
@@ -1053,7 +991,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "litany_of_the_sacred_heart",
             title = LocalizedText("Letanía del Sagrado Corazón", "Litany of the Sacred Heart", "Ladainha do Sagrado Coração"),
-            latinTitle = "Kyrie, eleison.",
+            latinTitle = "Litaniae Sacratissimi Cordis Iesu",
             category = PrayerCategory.EUCHARISTIC,
             leaderText = LocalizedText(
                 "Señor, ten piedad.\nCristo, ten piedad.\nSeñor, ten piedad.\nCristo, óyenos.\nCristo, escúchanos benignamente.\nDios Padre celestial, ten piedad de nosotros.\nDios Hijo, Redentor del mundo, ten piedad de nosotros.\nDios Espíritu Santo, ten piedad de nosotros.\nSantísima Trinidad, un solo Dios, ten piedad de nosotros.\nCorazón de Jesús, Hijo del Padre eterno, ten piedad de nosotros.\nCorazón de Jesús, formado por el Espíritu Santo en el seno de la Virgen Madre, ten piedad de nosotros.\nCorazón de Jesús, unido sustancialmente al Verbo de Dios, ten piedad de nosotros.\nCorazón de Jesús, de majestad infinita, ten piedad de nosotros.\nCorazón de Jesús, templo santo de Dios, ten piedad de nosotros.\nCorazón de Jesús, tabernáculo del Altísimo, ten piedad de nosotros.\nCorazón de Jesús, casa de Dios y puerta del cielo, ten piedad de nosotros.\nCorazón de Jesús, horno ardiente de caridad, ten piedad de nosotros.\nCorazón de Jesús, receptáculo de justicia y amor, ten piedad de nosotros.\nCorazón de Jesús, lleno de bondad y amor, ten piedad de nosotros.\nCorazón de Jesús, abismo de todas las virtudes, ten piedad de nosotros.\nCorazón de Jesús, digno de toda alabanza, ten piedad de nosotros.\nCorazón de Jesús, rey y centro de todos los corazones, ten piedad de nosotros.\nCorazón de Jesús, en el que están todos los tesoros de la sabiduría y del conocimiento, ten piedad de nosotros.\nCorazón de Jesús, en el que habita toda la plenitud de la divinidad, ten piedad de nosotros.\nCorazón de Jesús, cuya plenitud es nuestra alegría, ten piedad de nosotros.\nCorazón de Jesús, deseo de las colinas eternas, ten piedad de nosotros.\nCorazón de Jesús, paciente y de mucha misericordia, ten piedad de nosotros.\nCorazón de Jesús, rico para todos los que te invocan, ten piedad de nosotros.\nCorazón de Jesús, fuente de vida y santidad, ten piedad de nosotros.\nCorazón de Jesús, propiciación por nuestros pecados, ten piedad de nosotros.\nCorazón de Jesús, saturado de oprobios, ten piedad de nosotros.\nCorazón de Jesús, triturado por nuestras iniquidades, ten piedad de nosotros.\nCorazón de Jesús, hecho obediente hasta la muerte, ten piedad de nosotros.\nCorazón de Jesús, traspasado por una lanza, ten piedad de nosotros.\nCorazón de Jesús, fuente de toda consolación, ten piedad de nosotros.\nCorazón de Jesús, vida y resurrección nuestra, ten piedad de nosotros.\nCorazón de Jesús, paz y reconciliación nuestra, ten piedad de nosotros.\nCorazón de Jesús, víctima por nuestros pecados, ten piedad de nosotros.\nCorazón de Jesús, salvación de los que en ti esperan, ten piedad de nosotros.\nCorazón de Jesús, esperanza de los que mueren en ti, ten piedad de nosotros.\nCorazón de Jesús, delicia de todos los santos, ten piedad de nosotros.\nCordero de Dios, que quitas los pecados del mundo, ten piedad de nosotros, Señor.\nCordero de Dios, que quitas los pecados del mundo, óyenos, Señor.\nCordero de Dios, que quitas los pecados del mundo, ten piedad de nosotros.\nV. Jesús, manso y humilde de corazón.\nR. Haz nuestros corazones semejantes al tuyo.\nOremos.\nDios todopoderoso y eterno, mira el Corazón de tu Hijo amadísimo y las alabanzas y satisfacciones que te ofrece en nombre de los pecadores, y concede benignamente el perdón a los que piden tu misericordia en el nombre del mismo Hijo tuyo Jesucristo, que vive y reina contigo por los siglos de los siglos. Amén.",
@@ -1066,7 +1004,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "magnificat",
             title = LocalizedText("Magnificat", "Magnificat", "Magnificat"),
-            latinTitle = "Magnificat anima mea Dominum,",
+            latinTitle = "Magnificat",
             category = PrayerCategory.MARIAN,
             leaderText = LocalizedText(
                 "Proclama mi alma la grandeza del Señor,\nse regocija mi espíritu en Dios mi Salvador,\nporque ha mirado la humildad de su esclava.\nDesde ahora me felicitarán todas las generaciones,\nporque el Poderoso ha hecho obras grandes por mí:\nsu nombre es santo,\ny su misericordia llega a sus fieles\nde generación en generación.\nHa desplegado la fuerza de su brazo,\nha dispersado a los soberbios de corazón.\nHa derribado a los potentados de sus tronos\ny ha elevado a los humildes.\nA los hambrientos los ha colmado de bienes\ny a los ricos los ha despedido vacíos.\nHa auxiliado a Israel, su siervo,\nacordándose de la misericordia,\ncomo lo había prometido a nuestros padres,\na Abraham y a su descendencia por siempre.\n\nAmén.",
@@ -1079,7 +1017,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "prayer_before_crucifix",
             title = LocalizedText("Oración ante el Crucifijo", "Prayer Before Crucifix", "Oração diante do Crucifixo"),
-            latinTitle = "Ecce, o bone et dulcissime Iesu, ante conspectum tuum genibus me provolvo, ac maximo",
+            latinTitle = "En ego, o bone et dulcissime Iesu",
             category = PrayerCategory.BASIC,
             leaderText = LocalizedText(
                 "He aquí, oh buen y dulcísimo Jesús, que me postro de rodillas ante tu presencia, y con el más ferviente deseo de mi alma te ruego y te suplico que imprimas en mi corazón vivos sentimientos de fe, esperanza y caridad, con verdadero dolor de mis pecados y firme propósito de enmienda, mientras con profundo afecto y dolor de alma considero dentro de mí mismo y contemplo mentalmente tus cinco preciosísimas llagas, teniendo ante mis ojos lo que ya hace tiempo profetizó David acerca de ti mismo, mi Jesús: 'Han taladrado mis manos y mis pies; han contado todos mis huesos.'",
@@ -1092,7 +1030,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "prayer_for_the_dead",
             title = LocalizedText("Oración por los Difuntos", "Prayer for the Dead", "Oração pelos Mortos"),
-            latinTitle = "Deus, Creator et Redemptor omnium fidelium, animabus famulorum famularumque tuarum",
+            latinTitle = "Fidelium, Deus, omnium Conditor",
             category = PrayerCategory.INTERCESSION,
             leaderText = LocalizedText(
                 "Oh Dios, Creador y Redentor de todos los fieles, concede a las almas de tus siervos difuntos la remisión de todos sus pecados, para que por nuestras devotas súplicas obtengan el perdón que siempre desearon. Tú que vives y reinas por los siglos de los siglos. Amén.",
@@ -1105,7 +1043,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "prayer_to_st_patrick",
             title = LocalizedText("Oración a San Patricio", "Prayer to St. Patrick", "Oração a São Patrício"),
-            latinTitle = "Sancte Patricii, pastor animarum et apostole Hiberniae, ora pro nobis ut simus humiles,",
+            latinTitle = null,
             category = PrayerCategory.INTERCESSION,
             leaderText = LocalizedText(
                 "San Patricio, glorioso y santo pastor, que trabajaste por la salvación de las almas en la tierra de Irlanda, obtén para nosotros la gracia de amar a Dios con todo nuestro corazón y amar a nuestro prójimo como a nosotros mismos. San Patricio, fuiste un humilde, piadoso y manso siervo de Dios. Fuiste pastor de almas y devoto siervo de la Iglesia. Fuiste hombre de oración y ayuno, y hombre de gran caridad. Fuiste hombre de gran fe, y hombre de gran esperanza. Fuiste hombre de gran amor. Ruega por nosotros, para que seamos humildes, piadosos y mansos. Ruega por nosotros, para que seamos pastores de almas. Ruega por nosotros, para que seamos devotos siervos de la Iglesia. Ruega por nosotros, para que seamos hombres y mujeres de oración y ayuno. Ruega por nosotros, para que seamos hombres y mujeres de gran caridad. Ruega por nosotros, para que seamos hombres y mujeres de gran fe. Ruega por nosotros, para que seamos hombres y mujeres de gran esperanza. Ruega por nosotros, para que seamos hombres y mujeres de gran amor. Amén.",
@@ -1118,7 +1056,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "prayer_to_st_rita",
             title = LocalizedText("Oración a Santa Rita", "Prayer to St. Rita", "Oração a Santa Rita"),
-            latinTitle = "O Sancta Rita, advocata causarum desperatarum, quae pro tua liberalitate in concedendis",
+            latinTitle = null,
             category = PrayerCategory.INTERCESSION,
             leaderText = LocalizedText(
                 "Oh Santa Patrona de los necesitados, Santa Rita, cuyas súplicas ante tu Señor Divino son casi irresistibles, que por tu liberalidad en conceder favores has sido llamada la Abogada de los Desesperados e incluso de los Imposibles; Santa Rita, tan humilde, tan pura, tan mortificada, tan paciente y de tan compasivo amor por tu Jesús Crucificado que pudiste obtener de Él todo lo que pedías, por lo cual todos confiadamente recurren a ti, esperando, si no siempre alivio, al menos consuelo; sé propicia a nuestra petición, mostrando tu poder con Dios en favor de tu suplicante; sé liberal con nosotros, como lo has sido en tantos casos maravillosos, para mayor gloria de Dios, para la propagación de tu propia devoción, y para el consuelo de los que confían en ti. Prometemos, si nuestra petición es concedida, glorificarte haciendo conocido tu favor, bendiciendo y cantando tus alabanzas para siempre. Confiando entonces en tus méritos y poder ante el Sagrado Corazón de Jesús, oramos: (aquí menciona tu petición). Obtén para nosotros nuestra petición por los singulares méritos de tu infancia, por tu perfecta unión con la Divina Voluntad, por tus heroicos sufrimientos durante tu vida matrimonial, por el consuelo que experimentaste en la conversión de tu esposo, por el sacrificio de tus hijos antes que verlos ofender gravemente a Dios, por tu milagrosa entrada al convento, por tus severas penitencias y azotamientos sangrientos tres veces al día, por el sufrimiento causado por la herida que recibiste de la espina de tu Salvador Crucificado, por el amor divino que consumió tu corazón, por esa notable devoción al Santísimo Sacramento, en el que solo exististe durante cuatro años, por la felicidad con que partiste de tus pruebas para unirte a tu Divino Esposo, por el perfecto ejemplo que diste a las personas de todo estado de vida. Ruega por nosotros, oh santa Rita, para que seamos hechos dignos de las promesas de Cristo. Amén.",
@@ -1131,7 +1069,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "prayer_to_st_therese",
             title = LocalizedText("Oración a Santa Teresita", "Prayer to St. Therese", "Oração a Santa Teresinha"),
-            latinTitle = "O parva Teresia Infantiae Iesu, quaeso, elige mihi rosam ex hortis caelestibus et mitte",
+            latinTitle = null,
             category = PrayerCategory.INTERCESSION,
             leaderText = LocalizedText(
                 "Oh pequeña Teresa del Niño Jesús, por favor elige para mí una rosa de los jardines celestiales y envíamela como mensaje de amor. Oh pequeña Flor de Jesús, pide a Dios hoy que conceda los favores que ahora pongo con confianza en tus manos. (Menciona tu petición). Santa Teresa, ayúdame a creer siempre como tú creíste en el gran amor de Dios por mí, para que pueda imitar tu 'Pequeño Camino' cada día. Amén.",
@@ -1144,7 +1082,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "sign_of_the_cross",
             title = LocalizedText("Señal de la Cruz", "Sign of the Cross", "Sinal da Cruz"),
-            latinTitle = "In nomine Patris, et Filii, et Spiritus Sancti. Amen.",
+            latinTitle = "Signum Crucis",
             category = PrayerCategory.BASIC,
             leaderText = LocalizedText(
                 "En el nombre del Padre, y del Hijo, y del Espíritu Santo. Amén.",
@@ -1157,7 +1095,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "te_deum",
             title = LocalizedText("Te Deum", "Te Deum", "Te Deum"),
-            latinTitle = "Te Deum laudamus: te Dominum confitemur.",
+            latinTitle = "Te Deum",
             category = PrayerCategory.BASIC,
             leaderText = LocalizedText(
                 "A Ti, Dios, te alabamos; a Ti, Señor, te reconocemos.\nA Ti, eterno Padre, te venera toda la tierra.\nA Ti cantan todos los Ángeles; a Ti los cielos y todas las Potestades;\nA Ti los Querubines y Serafines proclaman sin cesar:\nSanto, Santo, Santo es el Señor Dios de los ejércitos.\nLlenos están los cielos y la tierra de la majestad de tu gloria.\nA Ti te alaba el coro glorioso de los Apóstoles;\nA Ti te ensalza el número laudable de los Profetas;\nA Ti te glorifica el ejército blanco de los Mártires.\nA Ti por todo el orbe la santa Iglesia te confiesa:\nPadre de inmensa majestad;\nTu adorable, verdadero y único Hijo;\nY también el Espíritu Santo Paráclito.\nTú eres el Rey de gloria, oh Cristo.\nTú eres el Hijo sempiterno del Padre.\nTú, para librar al hombre, no desdeñaste el seno de la Virgen.\nTú, vencido el aguijón de la muerte, abriste a los creyentes el reino de los cielos.\nTú estás sentado a la diestra de Dios, en la gloria del Padre.\nCreemos que has de venir como Juez.\nTe rogamos, pues, que socorras a tus siervos, a quienes redimiste con tu preciosa sangre.\nHaz que en la gloria eterna sean contados con tus santos.\n\nSalva a tu pueblo, Señor, y bendice a tu heredad.\nY gobiérnalos, y ensálzalos para siempre.\nCada día te bendecimos;\nY alabamos tu nombre por los siglos de los siglos.\nDígnate, Señor, guardarnos hoy sin pecado.\nTen misericordia de nosotros, Señor, ten misericordia de nosotros.\nDescienda tu misericordia sobre nosotros, Señor, según esperamos en Ti.\nEn Ti, Señor, he esperado; no sea yo confundido para siempre.\n\nAmén.",
@@ -1170,7 +1108,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "armor_of_god",
             title = LocalizedText("Oración de la Armadura de Dios", "Armor of God Prayer", "Oração da Armadura de Deus"),
-            latinTitle = "Deus omnipotens, per virtutem Spiritus Sancti, induc me armatura Dei, ut possim stare",
+            latinTitle = null,
             category = PrayerCategory.PROTECTION,
             leaderText = LocalizedText(
                 "Dios todopoderoso, por el poder del Espíritu Santo, vísteme con la armadura de Dios, para que pueda estar firme contra las asechanzas del diablo. Cíñeme con el cinturón de la verdad. Revísteme con la coraza de la justicia. Calza mis pies con el celo del evangelio de la paz. Toma el escudo de la fe, con el cual pueda apagar todos los dardos encendidos del maligno. Ponme el yelmo de la salvación y la espada del Espíritu, que es la palabra de Dios. Ayúdame a orar en el Espíritu en toda ocasión con toda clase de oraciones y súplicas. Ayúdame a estar alerta y perseverar siempre en oración por todos los santos. Dame fortaleza en el Señor y en su fuerza poderosa, para que pueda estar firme contra principados y potestades, contra los dominadores de este mundo tenebroso y contra las fuerzas espirituales del mal en las regiones celestiales. Por Cristo nuestro Señor. Amén.",
@@ -1183,7 +1121,7 @@ object PrayerAndNovenaData {
         VaticanPrayer(
             id = "eternal_father",
             title = LocalizedText("Padre Eterno", "Eternal Father", "Pai Eterno"),
-            latinTitle = "Aeterne Pater, offero Tibi Corpus et Sanguinem, Animum et Divinitatem dilectissimi Filii",
+            latinTitle = null,
             category = PrayerCategory.BASIC,
             leaderText = LocalizedText(
                 "Padre Eterno, te ofrezco el Cuerpo y la Sangre, Alma y Divinidad de tu Hijo muy amado, nuestro Señor Jesucristo, en expiación de nuestros pecados y los del mundo entero.",

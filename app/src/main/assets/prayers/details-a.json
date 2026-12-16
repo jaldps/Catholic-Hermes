@@ -23,9 +23,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto tradicional de dominio público.",
-      "en": "Traditional text in the public domain.",
-      "pt": "Texto tradicional de domínio público."
+      "es": "Texto tradicional de dominio público. Español según el Compendio del Catecismo; portugués en la forma usual en Brasil.",
+      "en": "Traditional public-domain text. Spanish as in the Compendium of the Catechism; Portuguese in the form used in Brazil.",
+      "pt": "Texto tradicional de domínio público. Espanhol conforme o Compêndio do Catecismo; português na forma usada no Brasil."
     }
   },
   {
@@ -52,9 +52,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto evangélico de dominio público.",
-      "en": "Gospel text in the public domain.",
-      "pt": "Texto evangélico de domínio público."
+      "es": "Texto evangélico de dominio público. Español según el Compendio del Catecismo; portugués en la forma tradicional usada en Brasil.",
+      "en": "Public-domain Gospel text. Spanish as in the Compendium of the Catechism; Portuguese in the traditional form used in Brazil.",
+      "pt": "Texto evangélico de domínio público. Espanhol conforme o Compêndio do Catecismo; português na forma tradicional usada no Brasil."
     }
   },
   {
@@ -110,9 +110,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto litúrgico de dominio público.",
-      "en": "Liturgical text in the public domain.",
-      "pt": "Texto litúrgico de domínio público."
+      "es": "Texto litúrgico de dominio público, según el Compendio del Catecismo; portugués en la forma usada en Brasil.",
+      "en": "Public-domain liturgical text, as in the Compendium of the Catechism; Portuguese in the form used in Brazil.",
+      "pt": "Texto litúrgico de domínio público, conforme o Compêndio do Catecismo; português na forma usada no Brasil."
     }
   },
   {
@@ -215,9 +215,9 @@
       "pt": "Reza-se de joelhos ou de pé, com o coração na presença de Deus, preferivelmente depois do exame de consciência. Na confissão, o penitente diz-o antes de receber a absolvição, ou o sacerdote propõe-o; basta um ato interior de dor, embora as palavras ajudem. Na oração da noite, pode acrescentar-se o propósito concreto para o dia seguinte. Não é uma fórmula mágica: requer sinceridade e propósito de não tornar a ofender a Deus."
     },
     "source": {
-      "es": "Ritual de la Penitencia; catequesis tradicional.",
-      "en": "Rite of Penance; traditional catechesis.",
-      "pt": "Rito da Penitência; catequese tradicional."
+      "es": "Compendio del Catecismo de la Iglesia Católica, apéndice A (Libreria Editrice Vaticana, 2005), Acto de contrición (tradición española).",
+      "en": "Compendium of the Catechism of the Catholic Church, Appendix A (Libreria Editrice Vaticana, 2005), Act of Contrition.",
+      "pt": "Compêndio do Catecismo da Igreja Católica, apêndice A (Libreria Editrice Vaticana, 2005), Ato de contrição."
     },
     "approval": {
       "es": "Concesión parcial del Enchiridion 1999, concesión 9 (examen de conciencia y acto de contrición).",
@@ -226,9 +226,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto tradicional de dominio público.",
-      "en": "Traditional text in the public domain.",
-      "pt": "Texto tradicional de domínio público."
+      "es": "Texto íntegro del Compendio del Catecismo (© Libreria Editrice Vaticana), citado para la oración personal. Texto portugués del Compendio, con ortografía de Brasil.",
+      "en": "Full text from the Compendium of the Catechism (© Libreria Editrice Vaticana), quoted for personal prayer. Portuguese text from the Compendium, in Brazilian spelling.",
+      "pt": "Texto integral do Compêndio do Catecismo (© Libreria Editrice Vaticana), citado para a oração pessoal. Texto português do Compêndio, com ortografia do Brasil."
     }
   },
   {
@@ -244,9 +244,9 @@
       "pt": "Reza-se de pé ou de joelhos, com as mãos unidas, ao começar o dia ou no exame de consciência. Basta dizê-lo devagar, crendo verdadeiramente cada palavra; não é preciso acrescentar outras. Em grupo, uma pessoa introduz e todos dizem em conjunto. Se a fé vacila, pode repetir-se com mais confiança, pedindo a Deus o aumento da fé."
     },
     "source": {
-      "es": "Catecismos y devocionarios tradicionales.",
-      "en": "Traditional catechisms and prayer books.",
-      "pt": "Catecismos e devocionários tradicionais."
+      "es": "Compendio del Catecismo de la Iglesia Católica, apéndice A (Libreria Editrice Vaticana, 2005), Acto de fe.",
+      "en": "Compendium of the Catechism of the Catholic Church, Appendix A (Libreria Editrice Vaticana, 2005), Act of Faith.",
+      "pt": "Compêndio do Catecismo da Igreja Católica, apêndice A (Libreria Editrice Vaticana, 2005), Ato de fé."
     },
     "approval": {
       "es": "Oración de la piedad tradicional recomendada por maestros de vida espiritual.",
@@ -255,9 +255,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto tradicional de dominio público.",
-      "en": "Traditional text in the public domain.",
-      "pt": "Texto tradicional de domínio público."
+      "es": "Texto íntegro del Compendio del Catecismo (© Libreria Editrice Vaticana), citado para la oración personal. Texto portugués del Compendio, con ortografía de Brasil.",
+      "en": "Full text from the Compendium of the Catechism (© Libreria Editrice Vaticana), quoted for personal prayer. Portuguese text from the Compendium, in Brazilian spelling.",
+      "pt": "Texto integral do Compêndio do Catecismo (© Libreria Editrice Vaticana), citado para a oração pessoal. Texto português do Compêndio, com ortografia do Brasil."
     }
   },
   {
@@ -273,9 +273,9 @@
       "pt": "Reza-se de pé ou de joelhos, com as mãos unidas, preferivelmente de manhã ou nos momentos de desânimo. Não é precisa longa meditação: basta pronunciar as palavras com confiança e, se se quiser, acrescentar uma petição concreta. Na doença ou na provação, pode repetir-se como âncora da alma. Em grupo, diz-se em conjunto."
     },
     "source": {
-      "es": "Catecismos y devocionarios tradicionales.",
-      "en": "Traditional catechisms and prayer books.",
-      "pt": "Catecismos e devocionários tradicionais."
+      "es": "Compendio del Catecismo de la Iglesia Católica, apéndice A (Libreria Editrice Vaticana, 2005), Acto de esperanza.",
+      "en": "Compendium of the Catechism of the Catholic Church, Appendix A (Libreria Editrice Vaticana, 2005), Act of Hope.",
+      "pt": "Compêndio do Catecismo da Igreja Católica, apêndice A (Libreria Editrice Vaticana, 2005), Ato de esperança."
     },
     "approval": {
       "es": "Oración de la piedad tradicional.",
@@ -284,9 +284,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto tradicional de dominio público.",
-      "en": "Traditional text in the public domain.",
-      "pt": "Texto tradicional de domínio público."
+      "es": "Texto íntegro del Compendio del Catecismo (© Libreria Editrice Vaticana), citado para la oración personal. Texto portugués del Compendio, con ortografía de Brasil.",
+      "en": "Full text from the Compendium of the Catechism (© Libreria Editrice Vaticana), quoted for personal prayer. Portuguese text from the Compendium, in Brazilian spelling.",
+      "pt": "Texto integral do Compêndio do Catecismo (© Libreria Editrice Vaticana), citado para a oração pessoal. Texto português do Compêndio, com ortografia do Brasil."
     }
   },
   {
@@ -302,9 +302,9 @@
       "pt": "Reza-se de pé ou de joelhos, com as mãos unidas, ao começar o dia ou no exame de consciência. Convém dizê-lo devagar, nomeando Deus e as pessoas concretas por quem se quer. Não bastam as palavras: a caridade manifesta-se nas obras. Em grupo, diz-se em conjunto; em família, pode ser a oração que encerra o dia."
     },
     "source": {
-      "es": "Mt 22,37-39; devocionarios tradicionales.",
-      "en": "Matt 22:37-39; traditional prayer books.",
-      "pt": "Mt 22,37-39; devocionários tradicionais."
+      "es": "Compendio del Catecismo de la Iglesia Católica, apéndice A (Libreria Editrice Vaticana, 2005), Acto de caridad.",
+      "en": "Compendium of the Catechism of the Catholic Church, Appendix A (Libreria Editrice Vaticana, 2005), Act of Love.",
+      "pt": "Compêndio do Catecismo da Igreja Católica, apêndice A (Libreria Editrice Vaticana, 2005), Ato de caridade."
     },
     "approval": {
       "es": "Oración de la piedad tradicional.",
@@ -313,9 +313,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto tradicional de dominio público.",
-      "en": "Traditional text in the public domain.",
-      "pt": "Texto tradicional de domínio público."
+      "es": "Texto íntegro del Compendio del Catecismo (© Libreria Editrice Vaticana), citado para la oración personal. Texto portugués del Compendio, con ortografía de Brasil.",
+      "en": "Full text from the Compendium of the Catechism (© Libreria Editrice Vaticana), quoted for personal prayer. Portuguese text from the Compendium, in Brazilian spelling.",
+      "pt": "Texto integral do Compêndio do Catecismo (© Libreria Editrice Vaticana), citado para a oração pessoal. Texto português do Compêndio, com ortografia do Brasil."
     }
   },
   {
@@ -342,9 +342,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto tradicional de dominio público.",
-      "en": "Traditional text in the public domain.",
-      "pt": "Texto tradicional de domínio público."
+      "es": "Traducción tradicional de la bendición latina Benedic, Domine. Se quitó el inicio del padrenuestro que aparecía como respuesta.",
+      "en": "Traditional translation of the Latin blessing Benedic, Domine. The opening of the Our Father that appeared as a response was removed.",
+      "pt": "Tradução tradicional da bênção latina Benedic, Domine. Retirou-se o início do pai-nosso que aparecia como resposta."
     }
   },
   {
@@ -355,9 +355,9 @@
       "pt": "A ação de graças após as refeições completa a bênção da mesa: agradece-se a Deus os benefícios recebidos, em especial o alimento partilhado. O costume acha-se na tradição judaica e cristã primitiva, e a sua forma fixou-se nos devocionários e na piedade familiar. A Igreja considera-a uma escola de gratidão, que ensina a reconhecer no pão quotidiano a providência do Pai. Reza-se ao terminar a refeição, em família ou em comunidade. A gratidão pelo alimento partilhado une a família e recorda que todo o dom vem de Deus."
     },
     "instructions": {
-      "es": "Se reza de pie o sentado a la mesa, después de comer, con las manos juntas. En familia, uno la dice y los demás responden «Amén»; puede concluir con la bendición «El Señor os bendiga y os guarde en su paz». No hace falta añadir más: basta la gratitud sincera. En comunidad, conviene que todos participen.",
-      "en": "Pray it standing or seated at the table, after eating, with hands joined. In the family, one person says it and the others answer \"Amen\"; it may close with the blessing \"The Lord bless you and keep you in his peace.\" No more is needed: sincere gratitude suffices. In community, all should take part.",
-      "pt": "Reza-se de pé ou sentado à mesa, depois de comer, com as mãos unidas. Em família, uma pessoa diz-a e os outros respondem «Amém»; pode concluir com a bênção «O Senhor vos abençoe e vos guarde na sua paz». Não é preciso acrescentar mais: basta a gratidão sincera. Em comunidade, convém que todos participem."
+      "es": "Se reza de pie o sentado a la mesa, después de comer, con las manos juntas. En familia, uno la dice y los demás responden «Amén». No hace falta añadir más: basta la gratitud sincera. En comunidad, conviene que todos participen.",
+      "en": "It is prayed standing or seated at table after the meal, with hands joined. In a family, one person says it and the others answer “Amen.” Nothing more needs to be added: sincere gratitude is enough. In a community, it is good for everyone to take part.",
+      "pt": "Reza-se de pé ou sentado à mesa, depois de comer, com as mãos postas. Em família, um a diz e os demais respondem «Amém». Não é preciso acrescentar mais: basta a gratidão sincera. Em comunidade, convém que todos participem."
     },
     "source": {
       "es": "Devocionarios tradicionales; bendición de la mesa.",
@@ -371,9 +371,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto tradicional de dominio público.",
-      "en": "Traditional text in the public domain.",
-      "pt": "Texto tradicional de domínio público."
+      "es": "Traducción literal de la oración latina tradicional Agimus tibi gratias, sin añadidos.",
+      "en": "Literal translation of the traditional Latin prayer Agimus tibi gratias, without additions.",
+      "pt": "Tradução literal da oração latina tradicional Agimus tibi gratias, sem acréscimos."
     }
   },
   {
@@ -400,9 +400,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto litúrgico de dominio público.",
-      "en": "Liturgical text in the public domain.",
-      "pt": "Texto litúrgico de domínio público."
+      "es": "Traducción del Réquiem aeternam y del versículo tradicional Fidelium animae per misericordiam Dei requiescant in pace. Español en la forma del Compendio, en plural; portugués en la forma usada en Brasil.",
+      "en": "Translation of the Requiem aeternam and of the traditional versicle Fidelium animae per misericordiam Dei requiescant in pace, as in the Compendium of the Catechism.",
+      "pt": "Tradução do Réquiem aeternam e do versículo tradicional Fidelium animae per misericordiam Dei requiescant in pace. Português na forma usada no Brasil."
     }
   },
   {
@@ -437,9 +437,9 @@
   {
     "prayerId": "morning_offering",
     "history": {
-      "es": "El ofrecimiento de las obras del día es una oración matutina que consagra a Dios el trabajo y los afanes de la jornada. Su forma moderna se difundió ampliamente en los siglos XIX y XX, unida a la devoción al Sagrado Corazón y a la intención del Santo Padre. Une la acción de gracias por el nuevo día con el ofrecimiento de pensamientos, palabras, obras, alegrías y sufrimientos, en unión con la Misa celebrada en todo el mundo. Se reza al levantarse, antes de comenzar cualquier actividad, y es una escuela sencilla de ofrecimiento de la vida cotidiana.",
-      "en": "The morning offering is a prayer that consecrates to God the work and cares of the day. Its modern form spread widely in the 19th and 20th centuries, joined to devotion to the Sacred Heart and to the intention of the Holy Father. It unites thanksgiving for the new day with the offering of thoughts, words, deeds, joys and sufferings, in union with the Mass celebrated throughout the world. It is prayed on rising, before beginning any activity, and is a simple school of offering daily life.",
-      "pt": "O oferecimento do dia é uma oração matutina que consagra a Deus o trabalho e os cuidados da jornada. A sua forma moderna difundiu-se amplamente nos séculos XIX e XX, ligada à devoção ao Sagrado Coração e à intenção do Santo Padre. Une a ação de graças pelo novo dia ao oferecimento de pensamentos, palavras, obras, alegrias e sofrimentos, em união com a Missa celebrada em todo o mundo. Reza-se ao levantar, antes de começar qualquer atividade, e é uma escola simples de oferta da vida quotidiana."
+      "es": "El ofrecimiento de las obras del día es una oración matutina que consagra a Dios el trabajo y los afanes de la jornada. Se difundió en los siglos XIX y XX con el Apostolado de la Oración, unida a la devoción al Sagrado Corazón y a las intenciones del Santo Padre. Ofrece oraciones, obras, alegrías y sufrimientos en unión con la Misa celebrada en todo el mundo. Se reza al levantarse, antes de comenzar cualquier actividad.",
+      "en": "The morning offering consecrates the work and cares of the day to God. It spread in the nineteenth and twentieth centuries through the Apostleship of Prayer, joined to devotion to the Sacred Heart and to the Holy Father's intentions. It offers prayers, works, joys and sufferings in union with the Mass celebrated throughout the world. It is prayed on rising, before beginning any activity.",
+      "pt": "O oferecimento do dia é uma oração matinal que consagra a Deus o trabalho e as preocupações da jornada. Difundiu-se nos séculos XIX e XX com o Apostolado da Oração, unida à devoção ao Sagrado Coração e às intenções do Santo Padre. Oferece orações, obras, alegrias e sofrimentos em união com a Missa celebrada em todo o mundo. Reza-se ao levantar, antes de começar qualquer atividade."
     },
     "instructions": {
       "es": "Se reza de rodillas o de pie, al despertar y antes de comenzar las actividades, con las manos juntas. Basta ofrecer de verdad el día que empieza: no hace falta añadir palabras. En familia, puede rezarse junta; en la escuela o el trabajo, recitarla en silencio. Si se olvida por la mañana, puede ofrecerse más tarde, porque el ofrecimiento vale para toda la jornada.",
@@ -447,9 +447,9 @@
       "pt": "Reza-se de joelhos ou de pé, ao acordar e antes de começar as atividades, com as mãos unidas. Basta oferecer verdadeiramente o dia que começa: não é preciso acrescentar palavras. Em família, pode rezar-se em conjunto; na escola ou no trabalho, recitá-la em silêncio. Se se esquecer de manhã, pode oferecer-se mais tarde, porque o oferecimento vale para toda a jornada."
     },
     "source": {
-      "es": "Devocionarios tradicionales del Apostolado de la Oración.",
-      "en": "Traditional prayer books of the Apostleship of Prayer.",
-      "pt": "Devocionários tradicionais do Apostolado da Oração."
+      "es": "Apostolado de la Oración (hoy Red Mundial de Oración del Papa), ofrecimiento diario tradicional.",
+      "en": "Apostleship of Prayer (now the Pope's Worldwide Prayer Network), traditional daily offering.",
+      "pt": "Apostolado da Oração (hoje Rede Mundial de Oração do Papa), oferecimento diário tradicional."
     },
     "approval": {
       "es": "Oración difundida por el Apostolado de la Oración; recomendada para la vida cotidiana.",
@@ -458,9 +458,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Composición devocional de los siglos XIX-XX; edición no identificada.",
-      "en": "Devotional composition of the 19th-20th centuries; edition not identified.",
-      "pt": "Composição devocional dos séculos XIX-XX; edição não identificada."
+      "es": "Texto inglés tradicional del Apostolado de la Oración, completo. Español y portugués: traducciones fieles de ese texto, porque no se verificó una versión oficial publicada en esos idiomas. La Red Mundial usa hoy además un ofrecimiento nuevo, que no se reproduce.",
+      "en": "Traditional English text of the Apostleship of Prayer, complete. Spanish and Portuguese are faithful translations of it, since no published official version in those languages was verified. The Worldwide Prayer Network today also uses a newer offering, which is not reproduced here.",
+      "pt": "Texto inglês tradicional do Apostolado da Oração, completo. Espanhol e português: traduções fiéis desse texto, porque não se verificou uma versão oficial publicada nessas línguas. A Rede Mundial usa hoje também um oferecimento novo, que não se reproduz."
     }
   },
   {
@@ -505,9 +505,9 @@
       "pt": "Reza-se de pé, às seis da manhã, ao meio-dia e às seis da tarde; no tempo pascal, o «Regina caeli» ocupa o seu lugar. Quem guia diz o verso «V/. O Anjo do Senhor anunciou a Maria» e todos respondem «R/. E ela concebeu do Espírito Santo»; entre verso e verso reza-se uma Ave-Maria. Conclui-se com a oração «Derramai, ó Deus, a vossa graça...». Ao ouvir os sinos, basta parar um momento e recitá-la com devoção."
     },
     "source": {
-      "es": "Lc 1,26-38; Enciclopedia Católica (Angelus); Enchiridion 1999, concesión 17 §2, 2°.",
-      "en": "Luke 1:26-38; Catholic Encyclopedia (Angelus); Enchiridion 1999, grant 17 §2, 2°.",
-      "pt": "Lc 1,26-38; Enciclopédia Católica (Angelus); Enchiridion 1999, concessão 17 §2, 2°."
+      "es": "Compendio del Catecismo de la Iglesia Católica, apéndice A (Libreria Editrice Vaticana, 2005), Ángelus.",
+      "en": "Compendium of the Catechism of the Catholic Church, Appendix A (Libreria Editrice Vaticana, 2005), Angelus.",
+      "pt": "Compêndio do Catecismo da Igreja Católica, apêndice A (Libreria Editrice Vaticana, 2005), Angelus."
     },
     "approval": {
       "es": "Concesión parcial del Enchiridion 1999, concesión 17 §2, 2° (Angelus al alba, mediodía y tarde).",
@@ -516,9 +516,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto litúrgico de dominio público.",
-      "en": "Liturgical text in the public domain.",
-      "pt": "Texto litúrgico de domínio público."
+      "es": "Texto íntegro del Compendio del Catecismo (© Libreria Editrice Vaticana), citado para la oración personal. Texto portugués del Compendio, con ortografía de Brasil.",
+      "en": "Full text from the Compendium of the Catechism (© Libreria Editrice Vaticana), quoted for personal prayer. Portuguese text from the Compendium, in Brazilian spelling.",
+      "pt": "Texto integral do Compêndio do Catecismo (© Libreria Editrice Vaticana), citado para a oração pessoal. Texto português do Compêndio, com ortografia do Brasil."
     }
   },
   {
@@ -545,9 +545,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto litúrgico de dominio público.",
-      "en": "Liturgical text in the public domain.",
-      "pt": "Texto litúrgico de domínio público."
+      "es": "Español según el Compendio del Catecismo; inglés y portugués en su forma tradicional, con la tercera antífona completa («Gózate y alégrate»).",
+      "en": "Spanish as in the Compendium of the Catechism; English and Portuguese in their traditional form, with the third antiphon complete (“Rejoice and be glad”).",
+      "pt": "Espanhol conforme o Compêndio do Catecismo; inglês e português na forma tradicional, com a terceira antífona completa («Exultai e alegrai-vos»)."
     }
   },
   {
@@ -592,9 +592,9 @@
       "pt": "Reza-se de pé ou de joelhos, com as mãos unidas, nos momentos de provação ou necessidade. Não é precisa uma forma especial: basta recorrer a Maria com confiança e dizer a oração devagar. Em grupo, pode rezar-se em conjunto; na doença, é uma prece habitual. A afirmação de que ninguém ficou desamparado é um convite à confiança, não uma garantia mágica."
     },
     "source": {
-      "es": "Ad sanctitatis tuae pedes, dulcissima Virgo Maria (s. XV); Enchiridion Indulgentiarum 1999, concesión 17 §2, 3°.",
-      "en": "Ad sanctitatis tuae pedes, dulcissima Virgo Maria (15th c.); Enchiridion Indulgentiarum 1999, grant 17 §2, 3°.",
-      "pt": "Ad sanctitatis tuae pedes, dulcissima Virgo Maria (séc. XV); Enchiridion Indulgentiarum 1999, concessão 17 §2, 3°."
+      "es": "Compendio del Catecismo de la Iglesia Católica, apéndice A (Libreria Editrice Vaticana, 2005), Acordaos.",
+      "en": "Compendium of the Catechism of the Catholic Church, Appendix A (Libreria Editrice Vaticana, 2005), Memorare.",
+      "pt": "Compêndio do Catecismo da Igreja Católica, apêndice A (Libreria Editrice Vaticana, 2005), Lembrai-vos."
     },
     "approval": {
       "es": "Concesión parcial del Enchiridion 1999, concesión 17 §2, 3° (preces marianas aprobadas).",
@@ -603,9 +603,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto tradicional de dominio público; forma fijada en el siglo XIX.",
-      "en": "Traditional text in the public domain; form fixed in the 19th century.",
-      "pt": "Texto tradicional de domínio público; forma fixada no século XIX."
+      "es": "Texto íntegro del Compendio del Catecismo (© Libreria Editrice Vaticana), citado para la oración personal. Texto portugués del Compendio, con ortografía de Brasil.",
+      "en": "Full text from the Compendium of the Catechism (© Libreria Editrice Vaticana), quoted for personal prayer. Portuguese text from the Compendium, in Brazilian spelling.",
+      "pt": "Texto integral do Compêndio do Catecismo (© Libreria Editrice Vaticana), citado para a oração pessoal. Texto português do Compêndio, com ortografia do Brasil."
     }
   },
   {
@@ -621,9 +621,9 @@
       "pt": "Reza-se de joelhos ou de pé, com as mãos unidas, depois de receber a comunhão ou diante do sacrário. É própria da adoração eucarística e da ação de graças depois da missa. Diz-se devagar, contemplando cada invocação; não é preciso repeti-la muitas vezes. Na comunhão espiritual também pode usar-se como prece de união com Cristo."
     },
     "source": {
-      "es": "Anima Christi (s. XIV); Enciclopedia Católica (Anima Christi); Enchiridion 1999, concesión 8 §2, 2°.",
-      "en": "Anima Christi (14th c.); Catholic Encyclopedia (Anima Christi); Enchiridion 1999, grant 8 §2, 2°.",
-      "pt": "Anima Christi (séc. XIV); Enciclopédia Católica (Anima Christi); Enchiridion 1999, concessão 8 §2, 2°."
+      "es": "Compendio del Catecismo de la Iglesia Católica, apéndice A (Libreria Editrice Vaticana, 2005), Alma de Cristo.",
+      "en": "Compendium of the Catechism of the Catholic Church, Appendix A (Libreria Editrice Vaticana, 2005), Anima Christi.",
+      "pt": "Compêndio do Catecismo da Igreja Católica, apêndice A (Libreria Editrice Vaticana, 2005), Alma de Cristo."
     },
     "approval": {
       "es": "Concesión parcial del Enchiridion 1999, concesión 8 §2, 2° (acción de gracias después de la comunión).",
@@ -632,9 +632,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto tradicional de dominio público.",
-      "en": "Traditional text in the public domain.",
-      "pt": "Texto tradicional de domínio público."
+      "es": "Texto íntegro del Compendio del Catecismo (© Libreria Editrice Vaticana), citado para la oración personal. Texto portugués del Compendio, con ortografía de Brasil.",
+      "en": "Full text from the Compendium of the Catechism (© Libreria Editrice Vaticana), quoted for personal prayer. Portuguese text from the Compendium, in Brazilian spelling.",
+      "pt": "Texto integral do Compêndio do Catecismo (© Libreria Editrice Vaticana), citado para a oração pessoal. Texto português do Compêndio, com ortografia do Brasil."
     }
   },
   {
@@ -674,9 +674,9 @@
       "pt": "A «oração de Fátima» é a jaculatória que, segundo os relatos das aparições de Fátima, Nossa Senhora ensinou aos três pastorinhos a 13 de julho de 1917. Reza-se depois de cada dezena do Terço, e pede perdão, a libertação do inferno e a salvação das almas, em particular as mais necessitadas de misericórdia. O bispo de Leiria publicou o decreto de aprovação em 1930; a revelação privada não obriga, mas a oração difundiu-se pelo mundo como expressão de confiança na misericórdia."
     },
     "instructions": {
-      "es": "Se reza después de cada decena del Rosario, de pie o de rodillas, con las manos juntas. Se dice una vez por decena; puede añadirse la respuesta «Santa María, Madre de Dios, ruega por nosotros». No es una oración mágica ni de cadena: es una petición de misericordia y de salvación.",
-      "en": "Pray it after each decade of the Rosary, standing or kneeling, with hands joined. It is said once per decade; the response \"Holy Mary, Mother of God, pray for us\" may be added. It is not a magic or chain prayer: it is a petition for mercy and salvation.",
-      "pt": "Reza-se depois de cada dezena do Terço, de pé ou de joelhos, com as mãos unidas. Diz-se uma vez por dezena; pode acrescentar-se a resposta «Santa Maria, Mãe de Deus, rogai por nós». Não é uma oração mágica nem de corrente: é uma petição de misericórdia e salvação."
+      "es": "Se reza después de cada decena del Rosario, de pie o de rodillas, con las manos juntas. Se dice una vez por decena. No es una oración mágica ni de cadena: es una petición de misericordia y de salvación.",
+      "en": "It is prayed after each decade of the Rosary, standing or kneeling, with hands joined. It is said once per decade. It is neither a magic formula nor a chain prayer: it is a plea for mercy and salvation.",
+      "pt": "Reza-se depois de cada dezena do Rosário, de pé ou de joelhos, com as mãos postas. Diz-se uma vez por dezena. Não é uma oração mágica nem de corrente: é um pedido de misericórdia e de salvação."
     },
     "source": {
       "es": "Fátima, 13 de julio de 1917; mensajes de Fátima.",
@@ -690,9 +690,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto de la revelación de Fátima; edición no identificada.",
-      "en": "Text of the Fatima revelation; edition not identified.",
-      "pt": "Texto da revelação de Fátima; edição não identificada."
+      "es": "Jaculatoria de Fátima en la forma usual en cada idioma, la misma que usa la guía del Rosario de la app.",
+      "en": "The Fatima prayer in the form usual in each language, the same one used by the app's Rosary guide.",
+      "pt": "Jaculatória de Fátima na forma usual em cada língua, a mesma usada pelo guia do Rosário do app."
     }
   },
   {
@@ -748,9 +748,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto tradicional de dominio público.",
-      "en": "Traditional text in the public domain.",
-      "pt": "Texto tradicional de domínio público."
+      "es": "Fórmula tradicional de la oración de Jesús. Se quitó el Gloria al Padre que aparecía como respuesta, porque no forma parte de la oración.",
+      "en": "Traditional formula of the Jesus Prayer. The Glory Be that appeared as a response was removed, since it is not part of the prayer.",
+      "pt": "Fórmula tradicional da oração de Jesus. Retirou-se o Glória ao Pai que aparecia como resposta, porque não faz parte da oração."
     }
   },
   {
