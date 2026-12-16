@@ -32,6 +32,8 @@ internal data class RawPrayerEntry(
 
 internal val PrayerDetailFiles = listOf("details-a.json", "details-b.json")
 internal const val PrayerExtraFile = "extra.json"
+/** Second extra-prayers file (prayer expansion, phase 2); ids already loaded win. */
+internal val PrayerExtraFiles = listOf(PrayerExtraFile, "extra-b.json")
 internal const val PrayerOverridesFile = "text-overrides.json"
 /** Second overrides file (task T-009, Hermes) so two agents never edit the same file. */
 internal val PrayerOverridesFiles = listOf(PrayerOverridesFile, "text-overrides-b.json")
@@ -85,7 +87,7 @@ class PrayerDetailsCatalog(private val open: (String) -> InputStream) {
             if (!id.isNullOrBlank()) details[id] = e.toDetails(id)
         }
         val extras = ArrayList<VaticanPrayer>()
-        read(PrayerExtraFile)?.forEach { e ->
+        for (f in PrayerExtraFiles) read(f)?.forEach { e ->
             val id = e.id ?: e.prayerId
             if (id.isNullOrBlank() || e.title == null || e.leaderText == null) return@forEach
             if (extras.any { it.id == id }) return@forEach

@@ -128,3 +128,93 @@ Además, la fila «Selección abreviada» de la pantalla de Laudes (`PrayersAndN
 ## Nota sobre el Rosario
 
 Las guías del Rosario y de la Coronilla de la Misericordia (`RosaryScreen.kt`) ya usaban textos completos. Los campos con «…» de `RosaryDecade` en `PrayerAndNovenaData.kt` no se muestran en la app.
+
+
+# Fase 2 · ampliación
+
+## Criterio (actualizado por Jose)
+
+- Las oraciones oficiales y tradicionales se citan completas aunque se publiquen en páginas con copyright; esto prevalece sobre la regla de `M3-ORACIONES-SPEC.md` sobre traducciones litúrgicas modernas.
+- Las oraciones tradicionales sin fuente oficial también tienen su lugar: la Iglesia tiene milenios y muchas oraciones legítimas no tienen autor conocido. Se etiquetan como tradicionales o devocionales, con la procedencia que se conozca.
+- Los salmos no se añaden como oraciones.
+- No se inventan ni se parafrasean textos. Donde existe versión oficial en un idioma, se usa.
+
+## Ángelus en portugués
+
+La oración final del Ángelus en PT vuelve a ser la colecta oficial del Misal Romano en uso en Brasil (4.º domingo de Adviento, «Gratiam tuam»).
+
+## Oraciones nuevas (`extra-b.json`)
+
+Cada ficha guarda su fuente en `source`. «Traducción propia» significa traducción literal del latín hecha para la app y señalada en `textNote`. Lo que no se pudo cotejar en línea va indicado.
+
+| id | Título | Fuente | Verificación |
+|---|---|---|---|
+| `fatima_angel_pardon` | Oración del Ángel de Fátima: «Dios mío, yo creo» | Memorias de la Hermana Lucía, IV Memoria; texto portugués según el Santuario de Fátima (fatima.pt, «Orações de Fátima»). | ES y PT cotejados con fatima.pt; EN traducción señalada |
+| `fatima_angel_trinity` | Oración del Ángel de Fátima a la Santísima Trinidad | Memorias de la Hermana Lucía, IV Memoria; texto portugués según el Santuario de Fátima (fatima.pt, «Orações de Fátima»). | ES y PT cotejados con fatima.pt; EN traducción señalada |
+| `fatima_sacrifice_prayer` | Oración de Fátima al ofrecer un sacrificio | Memorias de la Hermana Lucía, aparición del 13 de julio de 1917; textos inglés y portugués según el Santuario de Fátima (fatima.pt). | EN y PT cotejados con fatima.pt; ES traducción tradicional señalada |
+| `fatima_eucharistic_prayer` | Oración eucarística de Fátima | Memorias de la Hermana Lucía, aparición del 13 de mayo de 1917; texto portugués según el Santuario de Fátima (fatima.pt). | PT cotejado con fatima.pt; ES y EN traducción señalada |
+| `salus_infirmorum_francis` | Oración a María, Salud de los enfermos (Papa Francisco) | Papa Francisco, Oración a la Virgen del Divino Amor, 11 de marzo de 2020 (vatican.va, versión española). | ES, EN y PT cotejados con vatican.va |
+| `gloria_in_excelsis` | Gloria a Dios en el cielo | Misal Romano, Ordinario de la Misa (Conferencia Episcopal Española, 3.ª ed., 2016; texto común con los misales de América Latina). | PT cotejado con hoja litúrgica (CNBB); ES (CEE 2016) y EN (ICEL 2011) sin cotejo en línea |
+| `sanctus_agnus_dei` | Santo y Cordero de Dios | Misal Romano, Ordinario de la Misa (Conferencia Episcopal Española, 3.ª ed., 2016; texto común con los misales de América Latina). | Misal CEE / ICEL / CNBB; sin cotejo en línea |
+| `domine_non_sum_dignus` | Señor, no soy digno | Misal Romano, Ordinario de la Misa (Conferencia Episcopal Española, 3.ª ed., 2016; texto común con los misales de América Latina). | Misal CEE / ICEL / CNBB; sin cotejo en línea |
+| `adoramus_te_christe` | Te adoramos, oh Cristo (Vía Crucis) | Antífona latina de la fiesta de la Exaltación de la Santa Cruz; Vía Crucis del Coliseo (Oficina de las Celebraciones Litúrgicas del Sumo Pontífice). | Latín de dominio público |
+| `victimae_paschali_laudes` | Secuencia de Pascua | Leccionario, domingo de Pascua (Conferencia Episcopal Española). | PT cotejado con hoja litúrgica; ES y EN de los leccionarios, sin cotejo en línea |
+| `ave_verum_corpus` | Salve, verdadero Cuerpo | Himno latino del siglo XIV (manuscrito de Reichenau); texto según el Graduale Romanum y los cantorales usuales. | Latín de dominio público; traducción propia literal |
+| `flos_carmeli` | Flor del Carmelo (Nuestra Señora del Carmen) | Secuencia «Flos Carmeli», primera estrofa, en el Propio de la Orden del Carmen. | Latín de dominio público; traducción propia literal |
+| `attende_domine` | Atiende, Señor (himno de Cuaresma) | Liber Usualis, cantos varios para Cuaresma, «Attende Domine». | Latín de dominio público; traducción propia literal |
+| `ubi_caritas` | Donde hay caridad y amor | Misal Romano, Jueves Santo, Misa de la Cena del Señor (forma tradicional del estribillo, según el Graduale Romanum). | Latín de dominio público; traducción propia literal |
+| `si_quaeris_miracula` | Responsorio de San Antonio: «Si buscas milagros» | Julián de Espira, Officium rhythmicum Sancti Antonii (c. 1235), responsorio «Si quaeris miracula». | Latín de dominio público; traducción propia literal |
+| `tota_pulchra` | Toda hermosa eres, María (Inmaculada) | Antífona «Tota pulchra es», según los cantorales gregorianos (Liber Usualis, Inmaculada Concepción). | Latín de dominio público; traducción propia literal |
+| `te_lucis_ante_terminum` | Himno de Completas: «Antes de que acabe la luz» | Breviario Romano, Completas, himno «Te lucis ante terminum» (forma anterior a 1971). | Latín de dominio público; traducción propia literal |
+| `christus_factus_est` | «Cristo se hizo obediente» (Semana Santa) | Flp 2,8-9; gradual del Jueves Santo y antífona del Triduo en el rito romano. | Latín de dominio público; traducción propia literal |
+| `traditional_aspirations` | Jaculatorias tradicionales | Formas tradicionales en cada idioma; Jn 20,28; Diario de santa Faustina; Medalla Milagrosa (1830). | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `aaronic_blessing` | Bendición de Aarón (Números 6) | Nm 6,24-26, Leccionario de la Misa (CEE), 1 de enero. | Leccionarios CEE / USCCB / CNBB; sin cotejo en línea |
+| `signum_crucis_latin` | Señal de la cruz · latín | Compendio del Catecismo de la Iglesia Católica (2005), apéndice A, texto latino. | Latín de dominio público |
+| `pater_noster_latin` | Padre nuestro · latín | Compendio del Catecismo de la Iglesia Católica (2005), apéndice A, texto latino. | Latín de dominio público |
+| `ave_maria_latin` | Avemaría · latín | Compendio del Catecismo de la Iglesia Católica (2005), apéndice A, texto latino. | Latín de dominio público |
+| `gloria_patri_latin` | Gloria · latín | Compendio del Catecismo de la Iglesia Católica (2005), apéndice A, texto latino. | Latín de dominio público |
+| `symbolum_apostolorum_latin` | Credo de los Apóstoles · latín | Compendio del Catecismo de la Iglesia Católica (2005), apéndice A, texto latino. | Latín de dominio público |
+| `requiem_aeternam_latin` | Dales, Señor, el descanso eterno · latín | Misal Romano, Misa de difuntos, antífona de entrada; Enchiridion Indulgentiarum (1999). | Latín de dominio público |
+| `regina_caeli_latin` | Reina del cielo · latín | Compendio del Catecismo de la Iglesia Católica (2005), apéndice A, texto latino. | Latín de dominio público |
+| `sub_tuum_latin` | Bajo tu amparo · latín | Liturgia de las Horas, antífona mariana final de Completas; Enchiridion Indulgentiarum (1999). | Latín de dominio público |
+| `sancte_michael_latin` | San Miguel Arcángel · latín | Acta Sanctae Sedis (1886), oración de León XIII tras la Misa rezada. | Latín de dominio público |
+| `memorare_latin` | Acordaos · latín | Enchiridion Indulgentiarum (1999), concesión 17, texto latino. | Latín de dominio público |
+| `patris_corde_st_joseph` | Oración a san José (Papa Francisco, Patris corde) | Francisco, carta apostólica Patris corde (8 de diciembre de 2020), oración final; texto de vatican.va. | ES, EN y PT cotejados con vatican.va |
+| `veni_sancte_reple` | Ven, Espíritu Santo, llena los corazones | Antífona de Pentecostés, Sal 104,30 y colecta de la Misa votiva del Espíritu Santo; Enchiridion Indulgentiarum (1999). | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `oh_senora_mia` | Consagración a la Virgen: «Oh Señora mía» | Atribuida a Nicolás Zucchi, S.J. (siglo XVII); indulgenciada por Pío IX (1851). | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `st_gertrude_souls` | Oración por las almas del purgatorio (atribuida a santa Gertrudis) | Oración devocional del siglo XX atribuida popularmente a santa Gertrudis; sin fuente en sus escritos. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `blood_and_water` | Oh Sangre y Agua (Divina Misericordia) | Santa Faustina Kowalska, Diario, 187; traducción difundida en español. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `foucauld_abandonment` | Oración de abandono (san Carlos de Foucauld) | Carlos de Foucauld, meditación de 1896 sobre Lc 23,46; forma difundida por los Hermanitos de Jesús. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `augustine_late_have_i_loved` | «Tarde te amé» (san Agustín) | San Agustín, Confesiones X, 27; texto de la Liturgia de las Horas, Oficio de lectura del 28 de agosto. | Liturgia de las Horas en cada idioma; sin cotejo en línea |
+| `san_damiano_prayer` | Oración ante el Crucifijo de San Damián (san Francisco) | San Francisco de Asís, Oración ante el Crucifijo (c. 1205), en sus Escritos. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `prayer_for_generosity` | Oración por la generosidad | Oración tradicional atribuida a san Ignacio de Loyola; no consta en sus escritos. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `litany_of_humility` | Letanía de la humildad | Atribuida al cardenal Rafael Merry del Val (siglo XX); forma tradicional difundida. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `aparecida_consecration` | Consagración a Nuestra Señora Aparecida | Acto tradicional del Santuario de Aparecida, rezado por Francisco el 24 de julio de 2013; texto de vatican.va. | ES, EN y PT cotejados con vatican.va |
+| `holy_family_prayer` | Oración a la Sagrada Familia (Papa Francisco) | Francisco, Amoris laetitia (2016), oración final. | EN cotejado (texto de Amoris laetitia); ES y PT cotejados con la versión de 2013 de vatican.va salvo la cuarta estrofa |
+| `st_andrew_christmas_novena` | Oración de Navidad de San Andrés | Tradicional, origen desconocido; ediciones con imprimátur desde 1897. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `st_joseph_worker_pius_x` | Oración de san José obrero (san Pío X) | San Pío X (1906). | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `breathe_in_me_holy_spirit` | «Respira en mí, oh Espíritu Santo» | Tradicional, atribuida a san Agustín (no consta en sus obras). | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `st_blaise_blessing` | Bendición de san Blas | Bendicional, bendición de las gargantas. | Fórmula del ritual; la redacción puede variar según la edición nacional |
+| `itinerarium_travel` | Oración para un viaje (Itinerarium) | Breviario Romano, Itinerarium clericorum, antífona. | Latín original; traducción propia en ES, EN y PT |
+| `thanksgiving_collect` | Oración de acción de gracias | Colecta tradicional «Deus, cuius misericordiae», Misa de acción de gracias. | Latín original; traducción propia en ES, EN y PT |
+| `salva_nos_compline` | «Sálvanos, Señor, despiertos» | Liturgia de las Horas, Completas, antífona del cántico de Simeón. | Latín original y antífona de la Liturgia de las Horas en ES, EN y PT; EN y PT cotejados |
+| `guadalupe_jpii` | Oración a la Virgen de Guadalupe (san Juan Pablo II) | San Juan Pablo II, México, enero de 1979. | ES y PT cotejados con vatican.va (dos erratas del original corregidas en ES); EN cotejado con el texto de la USCCB |
+| `veni_sancte_spiritus_sequence` | Secuencia de Pentecostés | Misal Romano, misa del día de Pentecostés. | ES cotejado; EN cotejado estrofa por estrofa; PT cotejado con la versión publicada por el Opus Dei en Brasil |
+| `thomas_more_good_humor` | Oración del buen humor (santo Tomás Moro) | Atribuida a santo Tomás Moro; citada por Francisco, discurso a la Curia, 22 de diciembre de 2014, nota 14. | ES, EN y PT cotejados con vatican.va |
+| `lumen_fidei_mary` | «¡Madre, ayuda nuestra fe!» | Francisco, Lumen fidei (2013), n. 60. | ES, EN y PT cotejados con vatican.va |
+| `spe_salvi_star_of_hope` | «Estrella del mar» | Benedicto XVI, Spe salvi (2007), n. 50. | ES, EN y PT cotejados con vatican.va |
+| `lourdes_jpii` | Oración a la Virgen de Lourdes | San Juan Pablo II, gruta de Lourdes, 14 de agosto de 2004 (vatican.va). | ES, EN y PT cotejados con vatican.va |
+
+## Pendientes de la tercera tanda
+
+- Súplica íntegra de Pío XII a la Inmaculada (1953): la Santa Sede solo la publica en italiano; hay texto íntegro en inglés en Catholic Culture, pero no se encontró una versión íntegra fiable en español ni en portugués. Se mantiene la versión abreviada por ahora.
+- Lorica de san Patricio íntegra: las traducciones difieren mucho entre sí y no hay una versión de referencia en cada idioma.
+- Oración de los esposos (Tobías 8,5-7) y oraciones propias de la Virgen del Carmen: hay muchas versiones distintas y no se encontró una de referencia en cada idioma.
+
+El validador (`validate_prayers.py`) bloqueaba la frase «share it with others» de la oración de Tomás Moro. El patrón ahora solo detecta cadenas del tipo «compártela con 10 personas».
+
+## Las 19 oraciones sin fuente oficial
+
+Se mantienen todas. Su `textNote` ahora las presenta como oración tradicional o devocional, con la procedencia conocida (autor desconocido, atribución, Diario de santa Faustina, colecta del Misal), en lugar de hablar de permisos pendientes.
+
+Queda una cuestión abierta: `immaculate_conception_supplication` sigue siendo una versión abreviada de la súplica de Pío XII (1954). Se puede sustituir por el texto íntegro en una tanda posterior.
