@@ -46,7 +46,7 @@ class NovenaLot66ProtectionUiTest {
         } finally { bitmap.recycle() }
     }
 
-    @Test fun gorettiDailyContextIsAccessibleAndPrecedesNarrationAndSharing() {
+    @Test fun gorettiDailyContextIsAccessibleAsFootnote() {
         val n = catalog.preload("novena-a-santa-maria-goretti")
         val lang = mutableStateOf(AppLanguage.ES)
         val day = mutableStateOf(2)
@@ -66,7 +66,7 @@ class NovenaLot66ProtectionUiTest {
         }
         val reader=compose.onNodeWithTag("novena_day_reader")
         reader.performScrollToNode(hasTestTag("novena_day_editorial_note"))
-        compose.onNodeWithText("Antes de rezar · nota editorial y pastoral",useUnmergedTree=true)
+        compose.onNodeWithText("Nota editorial y pastoral",useUnmergedTree=true)
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.Heading,Unit))
         compose.onNodeWithText(n.days[1].editorialNote.es,useUnmergedTree=true).assertExists()
         reader.performScrollToNode(hasTestTag("novena_day_editorial_source"))
@@ -74,14 +74,9 @@ class NovenaLot66ProtectionUiTest {
         compose.runOnIdle { assertEquals(n.days[1].editorialSourceFor(AppLanguage.ES),opened) }
         reader.performScrollToNode(hasTestTag("novena_day_editorial_note"))
         capture("lot66-goretti-d2-es-130")
+        compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
+        compose.onNode(hasText(n.days[1].editorialNote.es) and hasAnyAncestor(hasTestTag("novena_day_editorial_note")),useUnmergedTree=true).assertExists()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertIsDisplayed()
-        compose.runOnIdle { assertEquals("",narrated) }
-        compose.onNode(hasText(n.days[1].editorialNote.es) and hasAnyAncestor(hasTestTag("novena_context_before_audio")),useUnmergedTree=true).assertExists()
-        compose.onNodeWithTag("sheet_close").performClick()
-        compose.runOnIdle { assertEquals("",narrated) }
-        compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
         compose.runOnIdle {
             assertEquals(n.days[1].prayer.es,narrated)
             assertEquals(setOf(1,9),completed.value)
@@ -89,9 +84,9 @@ class NovenaLot66ProtectionUiTest {
             day.value=8
             narrated=""
         }
+        compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
+        compose.onNode(hasText(n.days[7].editorialNote.pt) and hasAnyAncestor(hasTestTag("novena_day_editorial_note")),useUnmergedTree=true).assertExists()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNode(hasText(n.days[7].editorialNote.pt) and hasAnyAncestor(hasTestTag("novena_context_before_audio")),useUnmergedTree=true).assertExists()
-        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
         compose.runOnIdle {
             assertEquals(n.days[7].prayer.pt,narrated)
             assertEquals(setOf(1,9),completed.value)
@@ -114,9 +109,6 @@ class NovenaLot66ProtectionUiTest {
         compose.onNodeWithText(n.days[8].editorialNote.en,useUnmergedTree=true).assertExists()
         capture("lot66-savio-d9-en-180")
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertIsDisplayed()
-        compose.runOnIdle{assertEquals("",narrated)}
-        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
         compose.runOnIdle{
             assertEquals(n.days[8].prayer.en,narrated)
             assertEquals(0,completions)

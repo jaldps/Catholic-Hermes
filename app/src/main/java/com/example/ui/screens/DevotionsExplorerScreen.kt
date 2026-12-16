@@ -443,13 +443,6 @@ private fun DevotionPage(
             }
             BlockGap(24.dp)
         }
-        if (extras.recognition.isNotBlank()) item(key = "recognition") {
-            NoteCard(
-                language.tr("Reconocimiento eclesial", "Church recognition", "Reconhecimento eclesial"),
-                extras.recognition, Modifier.testTag("devotion_recognition")
-            )
-            BlockGap(28.dp)
-        }
         item(key = "history") {
             SectionHeader(historyLabel, topGap = 0.dp)
             ReadingParagraphs(history)
@@ -464,28 +457,6 @@ private fun DevotionPage(
                 language.tr("Cómo se vive", "How it is lived", "Como se vive"),
                 extras.practice, Modifier.testTag("devotion_practice")
             )
-            BlockGap(28.dp)
-        }
-        if (promises.isNotBlank()) item(key = "promises") {
-            GlassCard {
-                Text(
-                    language.tr("Promesas", "Promises", "Promessas"), style = styles.headline,
-                    color = p.textPrimary, modifier = Modifier.semantics { heading() }
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(promises, style = styles.reading.copy(fontStyle = FontStyle.Italic), color = p.textPrimary)
-                if (extras.promiseSource.isNotBlank()) {
-                    Spacer(Modifier.height(10.dp))
-                    Text(
-                        extras.promiseSource, style = styles.footnote, color = p.textSecondary,
-                        modifier = Modifier.testTag("devotion_promise_source")
-                    )
-                }
-            }
-            Spacer(Modifier.height(12.dp))
-        }
-        if (miracles.isNotBlank()) item(key = "miracles") {
-            NoteCard(miraclesLabel, miracles)
             BlockGap(28.dp)
         }
         if (prayer.isNotBlank()) item(key = "prayer") {
@@ -513,6 +484,36 @@ private fun DevotionPage(
                     tag = "devotion_prayer_listen"
                 )
             }
+        }
+        // Promises, miracles and Church recognition are footnotes: they follow the prayer.
+        if (promises.isNotBlank()) item(key = "promises") {
+            BlockGap(28.dp)
+            GlassCard {
+                Text(
+                    language.tr("Promesas", "Promises", "Promessas"), style = styles.headline,
+                    color = p.textPrimary, modifier = Modifier.semantics { heading() }
+                )
+                Spacer(Modifier.height(8.dp))
+                Text(promises, style = styles.reading.copy(fontStyle = FontStyle.Italic), color = p.textPrimary)
+                if (extras.promiseSource.isNotBlank()) {
+                    Spacer(Modifier.height(10.dp))
+                    Text(
+                        extras.promiseSource, style = styles.footnote, color = p.textSecondary,
+                        modifier = Modifier.testTag("devotion_promise_source")
+                    )
+                }
+            }
+        }
+        if (miracles.isNotBlank()) item(key = "miracles") {
+            BlockGap(28.dp)
+            NoteCard(miraclesLabel, miracles)
+        }
+        if (extras.recognition.isNotBlank()) item(key = "recognition") {
+            BlockGap(28.dp)
+            NoteCard(
+                language.tr("Reconocimiento eclesial", "Church recognition", "Reconhecimento eclesial"),
+                extras.recognition, Modifier.testTag("devotion_recognition")
+            )
         }
         if (extras.sources.isNotEmpty()) item(key = "sources") {
             BlockGap(28.dp)

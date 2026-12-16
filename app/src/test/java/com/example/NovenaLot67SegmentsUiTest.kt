@@ -117,9 +117,6 @@ class NovenaLot67SegmentsUiTest {
         value(6,"2 / 2")
         compose.onNodeWithTag("novena_open_guided_rosary").assertDoesNotExist()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertIsDisplayed()
-        compose.runOnIdle { assertEquals("",narrated) }
-        compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle {
             assertEquals(n.days[0].prayer.es,narrated)
             assertEquals(setOf(9),completed.value)

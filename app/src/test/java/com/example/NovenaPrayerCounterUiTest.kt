@@ -83,9 +83,6 @@ class NovenaPrayerCounterUiTest {
         compose.onNodeWithTag(counter + "_undo").performClick()
         compose.onNodeWithTag(counter + "_value").assertTextEquals("3 / 4")
         compose.onNodeWithTag("novena_listen_button").assertIsDisplayed().performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertExists()
-        compose.runOnIdle { assertEquals("", narrated) }
-        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
         compose.runOnIdle {
             assertEquals(novenaNarrationText(n.id, language, n.days.first().prayer.pt), narrated)
             assertNotEquals(n.days.first().prayer.pt, narrated)
@@ -101,7 +98,7 @@ class NovenaPrayerCounterUiTest {
         compose.runOnIdle { assertEquals(setOf(1), completed.value) }
     }
 
-    @Test fun guadalupePackedCounterRestoresAndContextPrecedesAudio() {
+    @Test fun guadalupePackedCounterRestoresAndAudioStartsDirectly() {
         val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
             .preload("novena-a-la-virgen-de-guadalupe")
         val language = AppLanguage.PT
@@ -144,10 +141,6 @@ class NovenaPrayerCounterUiTest {
         compose.onNodeWithTag(counter + "_value").assertTextEquals("3 / 3")
         compose.runOnIdle { assertTrue(completed.value.isEmpty()) }
         compose.onNodeWithTag("novena_listen_button").assertIsDisplayed().performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertExists()
-        compose.runOnIdle { assertEquals("", narrated) }
-        capture("guadalupe-context-pt-130")
-        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
         compose.runOnIdle {
             assertEquals(novenaNarrationText(n.id, language, n.days.first().prayer.pt), narrated)
             assertNotEquals(n.days.first().prayer.pt, narrated)
@@ -203,9 +196,6 @@ class NovenaPrayerCounterUiTest {
         compose.onNodeWithTag(counter + "_add").performClick().assertIsNotEnabled()
         compose.onNodeWithTag(counter + "_value").assertTextEquals("3 / 3")
         compose.onNodeWithTag("novena_listen_button").performClick()
-        if (n.days.last().requiresEditorialContext(lang)) {
-            compose.onNodeWithTag("novena_context_listen").performClick()
-        }
         compose.runOnIdle {
             assertEquals(novenaNarrationText(n.id, lang, n.days.last().prayer.es), narrated)
             assertFalse(narrated.contains(credit))

@@ -51,22 +51,6 @@ class NovenaHolyFaceContextCaptureTest {
         compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
         compose.onNodeWithTag("novena_day_editorial_note").assertExists()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertIsDisplayed()
-        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().assertHasClickAction()
-        compose.waitForIdle()
-        compose.runOnIdle { assertEquals("", narrated); assertEquals(0, completed) }
-        capture(name)
-        val scroll = compose.onNode(hasAnyAncestor(hasTestTag("novena_context_before_audio")) and hasScrollAction(), useUnmergedTree = true)
-        val range = scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
-        assertTrue("Long note must be scrollable", range.maxValue() > 0f)
-        scroll.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, range.maxValue()) }
-        compose.waitForIdle()
-        val end = scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
-        assertEquals(end.maxValue(), end.value(), 1f)
-        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().assertHasClickAction()
-        capture(name + "-end")
-        compose.runOnIdle { assertEquals("", narrated); assertEquals(0, completed) }
-        compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle {
             assertEquals(novenaNarrationText(n.id, language, d.prayer.get(language)), narrated)
             assertFalse(narrated.contains(d.editorialNote.get(language)))

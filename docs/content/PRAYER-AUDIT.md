@@ -233,3 +233,24 @@ Cada oración tiene ahora sus ocasiones en `app/src/main/assets/prayers/occasion
 Las 156 oraciones están en al menos una ocasión. La pantalla resalta el tiempo litúrgico actual y las fiestas de los próximos 7 días: fechas fijas (`feasts`, MM-DD) y fiestas movibles (`celebrations`, por la clave del calendario litúrgico de la app: Pentecostés, Sagrado Corazón, Divina Misericordia…). Una fiesta fija trasladada por coincidir con un domingo o una solemnidad se resalta en su fecha habitual.
 
 Validador: `python3 docs/tasks/tools/validate_occasions.py` (ids existentes, textos en los tres idiomas, fechas válidas, cobertura de todas las oraciones). Prueba: `PrayerOccasionsCatalogTest`.
+
+## Fase 4
+
+Alcance pedido: las anotaciones, comentarios y promesas van siempre al pie, después de la oración; y la app no muestra textos del proceso editorial. Los textos de las novenas no se revisaron de nuevo.
+
+### Notas al pie
+- Novenas, vista del día: la nota editorial y pastoral, su fuente, el aviso de edición abreviada y la nota pastoral se muestran después de la oración. Se quitó el diálogo que pedía leer la nota antes de escuchar; «Escuchar» lee la oración directamente. Al compartir, la nota va después del texto.
+- Devociones: promesas, milagros y reconocimiento eclesial pasan después de la oración, antes de las fuentes.
+- Detalle de oraciones, ficha de la novena y hoja de información de coronillas ya ponían las notas después del texto; no cambian.
+
+### Textos del proceso que salían en la app
+- Quitados en los tres idiomas: registros de revisión con fecha («Revisión 2026-12-09…», «Revisión interna 12-XII-2026», «Lote 68/69»), identificadores de tareas y arreglos (T-007, FIX-1), hashes, nombres de archivos del código, nombres de agentes y herramientas (Hermes, Codex), «Registro previo», «por decisión editorial de Jose», «para revisión pastoral» y similares.
+- Fichas de devociones que decían «no se incluye…» o «ficha actual sin verificación» se reescribieron como hechos: lo que consta y lo que no consta.
+- Nuevo validador `docs/tasks/tools/validate_no_internal_notes.py`: falla si vuelve a aparecer uno de esos restos en un campo visible. Sobre la rama anterior marcaba 425 casos; ahora 0. Ignora los campos que la app no muestra (`notes` de coronillas, `note` de créditos) y los números de catálogo de Wellcome.
+
+### Coronillas y devociones
+- Validadores de coronillas, oraciones, ocasiones, órdenes y devociones: sin errores nuevos.
+- Corona de San Miguel (Raccolta, inglés): «an suffer us» corregido a «and suffer us», errata de la transcripción.
+- Las 51 oraciones de devociones tienen los tres idiomas y terminan en «Amén».
+- Rosario del Espíritu Santo: la fuente (IVE) abre con un fragmento de la Secuencia de Pentecostés que termina en «…». Por decisión del propietario, ahora se reza la Secuencia completa, con el mismo texto litúrgico de `veni_sancte_spiritus_sequence` (ES, EN, PT). El paso lleva `liturgicalText` y el validador de fidelidad comprueba que coincide palabra por palabra con esa oración. No hay otras coronillas ni devociones con fragmentos de la Secuencia.
+- Ya existía antes de esta fase: el validador de fidelidad de coronillas marca dos pasos de «24 Glorias a Santa Teresita» porque la transcripción guardada es de Hozana y la coronilla sigue el tríptico de la Fundación La Santa Faz.

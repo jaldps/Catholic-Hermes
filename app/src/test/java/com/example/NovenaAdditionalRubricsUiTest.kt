@@ -36,7 +36,7 @@ class NovenaAdditionalRubricsUiTest {
         compose.onNodeWithTag(tag).performScrollTo().assertIsDisplayed()
     }
 
-    @Test fun fatimaDecadeIsManualAndContextPrecedesAudio() {
+    @Test fun fatimaDecadeIsManualAndContextFollowsPrayer() {
         val n = catalog.preload("novena-a-la-virgen-de-fatima")
         val lang = AppLanguage.PT
         val day = mutableStateOf(1)
@@ -69,10 +69,6 @@ class NovenaAdditionalRubricsUiTest {
         compose.onNodeWithTag(counter + "_value").assertTextEquals("9 / 10")
         compose.runOnIdle { assertTrue(completed.value.isEmpty()) }
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertExists()
-        compose.runOnIdle { assertEquals("", narrated) }
-        capture("fatima-context-pt-130")
-        compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle {
             val raw = n.days.first().prayer.pt
             val p = raw.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
@@ -119,9 +115,6 @@ class NovenaAdditionalRubricsUiTest {
         }
         compose.runOnIdle { assertTrue(completed.value.isEmpty()) }
         compose.onNodeWithTag("novena_listen_button").performClick()
-        if (n.days.first().requiresEditorialContext(lang)) {
-            compose.onNodeWithTag("novena_context_listen").performClick()
-        }
         compose.runOnIdle {
             val p = n.days.first().prayer.en.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
             val expected = p.mapIndexed { i, paragraph -> when (i) {

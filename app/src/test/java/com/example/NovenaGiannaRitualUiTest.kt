@@ -38,7 +38,7 @@ class NovenaGiannaRitualUiTest {
         return compose.revealAboveDock(tag).assertIsDisplayed()
     }
 
-    @Test fun threeSeparateCountersRestoreAndContextPrecedesNarration() {
+    @Test fun threeSeparateCountersRestoreAndContextStaysOutOfNarration() {
         val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
             .preload("novena-a-santa-gianna-beretta-molla")
         val lang = AppLanguage.ES
@@ -57,21 +57,6 @@ class NovenaGiannaRitualUiTest {
         compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
         compose.onNodeWithTag("novena_day_editorial_note").assertExists()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertIsDisplayed()
-        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().assertHasClickAction()
-        compose.runOnIdle { assertEquals("", narrated); assertTrue(completed.value.isEmpty()) }
-        capture("gianna-context-d1-es-130", true)
-        val scroll = compose.onNode(hasAnyAncestor(hasTestTag("novena_context_before_audio")) and hasScrollAction(), useUnmergedTree = true)
-        val range = scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
-        assertTrue("Long note must be scrollable", range.maxValue() > 0f)
-        scroll.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, range.maxValue()) }
-        compose.waitForIdle()
-        val end = scroll.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
-        assertEquals(end.maxValue(), end.value(), 1f)
-        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().assertHasClickAction()
-        capture("gianna-context-d1-es-130-end", true)
-        compose.runOnIdle { assertEquals("", narrated); assertTrue(completed.value.isEmpty()) }
-        compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle {
             assertEquals(novenaNarrationText(n.id, lang, n.days.first().prayer.es), narrated)
             assertFalse(narrated.contains(n.days.first().editorialNote.es))

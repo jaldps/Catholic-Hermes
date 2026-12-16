@@ -117,7 +117,7 @@ class NovenaLot68Test {
                     assertTrue(source.startsWith("https://www.vatican.va/"))
                     assertFalse(raw.contains(note))
                     assertEquals(raw,novenaNarrationText(id,lang,raw))
-                    assertEquals("Context\n\n"+note+"\n\n"+source+"\n\n"+raw,novenaSharedPrayerText(raw,"Context",note,source,true))
+                    assertEquals(raw+"\n\nContext\n\n"+note+"\n\n"+source,novenaSharedPrayerText(raw,"Context",note,source))
                     if(file=="024.json") {
                         assertTrue(note.startsWith(n.days.first().editorialNote.get(lang)))
                         assertTrue(note.contains(if(d.dayNumber==3)"2843" else "1673"))

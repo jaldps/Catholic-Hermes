@@ -64,11 +64,6 @@ class NovenaFurtherRitualUiTest {
         reveal(first + "2").performClick()
         reveal(first + "1").assertIsEnabled()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        if (n.days[3].requiresEditorialContext(lang)) {
-            compose.onNodeWithTag("novena_context_before_audio").assertExists()
-            compose.runOnIdle { assertEquals("", narrated) }
-            compose.onNodeWithTag("novena_context_listen").performClick()
-        }
         compose.runOnIdle {
             val p = n.days[3].prayer.es.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
             assertEquals(n.days[3].prayer.es, narrated)
@@ -110,9 +105,6 @@ class NovenaFurtherRitualUiTest {
         reveal(first + "1").assertIsEnabled()
         reveal(second).assertIsEnabled()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        if (n.days.first().requiresEditorialContext(lang)) {
-            compose.onNodeWithTag("novena_context_listen").performClick()
-        }
         compose.runOnIdle {
             assertEquals(n.days.first().prayer.pt, narrated)
             assertTrue(completed.value.isEmpty())

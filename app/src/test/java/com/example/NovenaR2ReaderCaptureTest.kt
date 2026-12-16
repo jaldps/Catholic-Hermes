@@ -38,7 +38,7 @@ class NovenaR2ReaderCaptureTest {
     @Test fun sebastianPortugueseEnd() = captureEnd("novena-a-san-sebastian", "sebastian-parish")
     @Test fun suyapaPortugueseEnd() = captureEnd("novena-a-nuestra-senora-de-suyapa", "suyapa-composite")
 
-    @Test fun anneContextPrecedesListeningAtLargeText() = captureEnd("novena-a-santa-ana", "anne")
+    @Test fun anneContextFollowsPrayerAtLargeText() = captureEnd("novena-a-santa-ana", "anne")
 
     @Test fun ritaFifthDayLinksPortugueseWitnessWithoutRecordingProgress() {
         val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }.preload("novena-a-santa-rita")
@@ -97,13 +97,6 @@ class NovenaR2ReaderCaptureTest {
         compose.onNodeWithTag("complete_novena_day_button").performClick()
         compose.runOnIdle { assertEquals(emptySet<Int>(), prayed.value) }
         compose.onNodeWithTag("novena_listen_button").performClick()
-        if (n.days.first().requiresEditorialContext(AppLanguage.PT)) {
-            compose.onNodeWithTag("novena_context_before_audio").assertExists()
-            compose.runOnIdle { assertEquals("", narrated) }
-            compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
-        } else {
-            compose.onNodeWithTag("novena_context_before_audio").assertDoesNotExist()
-        }
         compose.runOnIdle { assertEquals(novenaNarrationText(n.id, AppLanguage.PT, n.days.first().prayer.pt), narrated) }
     }
 

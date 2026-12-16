@@ -73,7 +73,7 @@ class NovenaLot70Test {
             assertTrue(note.contains("2288"))
             assertFalse(raw.contains(note))
             assertEquals(raw,novenaNarrationText(id,AppLanguage.EN,raw))
-            assertEquals("Context\n\n"+note+"\n\n"+source+"\n\n"+raw,novenaSharedPrayerText(raw,"Context",note,source,true))
+            assertEquals(raw+"\n\nContext\n\n"+note+"\n\n"+source,novenaSharedPrayerText(raw,"Context",note,source))
             assertTrue(novenaCountBlocks(id,AppLanguage.EN,parts(raw)).isEmpty())
         }
         println("LOT70_REFERENCE,152.json,"+id+",en,9,source_destination")

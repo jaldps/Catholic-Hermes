@@ -46,8 +46,8 @@ class NovenaR2P2PastoralClosureTest {
                         }
                         refs.forEach { assertTrue("$key reference $it", note.contains(it)) }
                     }
-                    assertEquals(key, listOfNotNull("Context\n\n"+note,source,raw).joinToString("\n\n"),
-                        novenaSharedPrayerText(raw,"Context",note,source,true))
+                    assertEquals(key, listOfNotNull(raw,"Context\n\n"+note,source).joinToString("\n\n"),
+                        novenaSharedPrayerText(raw,"Context",note,source))
                     checked++
                 }
                 println("R2_P2_CLOSURE,$id,${lang.code},${days.size},prior_protection")

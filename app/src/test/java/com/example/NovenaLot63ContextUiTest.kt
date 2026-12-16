@@ -48,9 +48,6 @@ class NovenaLot63ContextUiTest {
         compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
         compose.onNodeWithTag("novena_day_editorial_note").assertExists()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertIsDisplayed()
-        compose.runOnIdle { assertEquals("",narrated) }
-        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
         compose.runOnIdle {
             assertEquals(n.days[7].prayer.pt,narrated)
             assertFalse(narrated.contains(n.days[7].editorialNote.pt))
@@ -70,7 +67,6 @@ class NovenaLot63ContextUiTest {
             narrated=""
         }
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertDoesNotExist()
         compose.runOnIdle {
             assertEquals(n.days[5].prayer.pt,narrated)
             assertEquals(setOf(1,3,7),completed.value)
@@ -90,9 +86,6 @@ class NovenaLot63ContextUiTest {
             }
         }
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertIsDisplayed()
-        compose.runOnIdle { assertEquals("",narrated) }
-        compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle {
             assertEquals(n.days[5].prayer.es,narrated)
             assertEquals(0,completions)
@@ -100,7 +93,6 @@ class NovenaLot63ContextUiTest {
             narrated=""
         }
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertDoesNotExist()
         compose.runOnIdle {
             assertEquals(novenaNarrationText(n.id,lang.value,n.days[5].prayer.pt),narrated)
             assertFalse(narrated.contains(n.days[5].editorialNote.es))

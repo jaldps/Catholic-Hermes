@@ -47,8 +47,8 @@ class NovenaR2PastoralContextTest {
                     for (ref in refs) assertTrue(key,note.contains(ref))
                     assertTrue(key,source.startsWith("https://www.vatican.va/"))
                     assertFalse(key,raw.contains(note))
-                    assertEquals(key,"Context\n\n"+note+"\n\n"+source+"\n\n"+raw,
-                        novenaSharedPrayerText(raw,"Context",note,source,true))
+                    assertEquals(key,raw+"\n\nContext\n\n"+note+"\n\n"+source,
+                        novenaSharedPrayerText(raw,"Context",note,source))
                     total++
                 }
                 println("R2_CONTEXT,$file,$id,${lang.code},${days.size},prior_protection")

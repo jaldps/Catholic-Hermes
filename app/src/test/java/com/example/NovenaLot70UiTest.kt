@@ -78,7 +78,6 @@ class NovenaLot70UiTest {
         reader.performScrollToNode(hasText(invocation))
         compose.onNodeWithText(invocation,useUnmergedTree=true).assertExists().assert(!SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle{assertEquals(n.days[8].prayer.pt,narrated);assertEquals(0,completions)}
     }
 

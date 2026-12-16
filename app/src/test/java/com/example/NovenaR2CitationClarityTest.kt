@@ -36,8 +36,8 @@ class NovenaR2CitationClarityTest {
                     assertTrue(key, note.contains(title))
                     assertFalse(key, raw.split("\n\n")[16].contains(title))
                 }
-                assertEquals(key, listOf("Context\n\n" + note, source, raw).joinToString("\n\n"),
-                    novenaSharedPrayerText(raw, "Context", note, source, true))
+                assertEquals(key, listOf(raw, "Context\n\n" + note, source).joinToString("\n\n"),
+                    novenaSharedPrayerText(raw, "Context", note, source))
                 checked++
             }
             println("R2_CITATION,270,${lang.code},3,prior_context")

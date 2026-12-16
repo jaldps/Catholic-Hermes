@@ -240,7 +240,7 @@
       "bead": 9,
       "text": {
         "es": "Por la intercesión de san Miguel y del coro celestial de las potestades, dígnese Dios guardar nuestras almas de las astucias y tentaciones del diablo. Amén.",
-        "en": "By the intercession of St. Michael and the Celestial choir of Virtues, may the Lord preserve us from evil, an suffer us not to fall into temptation. Amen.",
+        "en": "By the intercession of St. Michael and the Celestial choir of Virtues, may the Lord preserve us from evil, and suffer us not to fall into temptation. Amen.",
         "pt": "Pela intercessão de são Miguel e do coro celeste das potestades, digne-se Deus guardar nossas almas das astúcias e tentações do diabo. Amém."
       },
       "meditation": {
@@ -456,14 +456,14 @@
   ],
   "sources": [
     {
-      "title": "The Raccolta, 1910, n.º 291, pp. 261–263 (texto de T-007)",
+      "title": "The Raccolta, 1910, n.º 291, pp. 261–263",
       "url": "https://www.catholicdoors.com/prayers/chaplets/chap08.htm"
     }
   ],
   "translation": {
-    "es": "traducción fiel de T-007",
+    "es": "traducción propia fiel",
     "en": "original",
-    "pt": "traducción fiel de T-007"
+    "pt": "tradução própria fiel"
   },
   "rights": null,
   "notes": "Texto inglés original de la Raccolta 1910 n.º 291, ya presente en text-overrides.json (T-007), tomado de los campos leaderText y responseText sin reescribirlo. No se usa la versión de ninguna otra web. Auditoría: la invocación inicial se dice en la medalla (no en la cruz); se quitan los prefijos V/ y R/ del contenido y el bloque final, que mezclaba antífona, versículo y oración en un solo text, se separa en antífona + vr + oración. Fidelidad: texto EN sustituido por el literal de Catholic Doors (chap08). Auditoría del flujo (30-nov-2026): cada salutación va antes de su Padre Nuestro y sus tres Avemarías, como indica la fuente («after each of the following nine salutations»).",

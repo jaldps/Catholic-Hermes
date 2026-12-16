@@ -58,13 +58,9 @@ class NovenaLot69UiTest {
         compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
         compose.onNodeWithText(d.editorialNote.pt,useUnmergedTree=true).assertExists()
         capture("lot69-fertility-pt-context")
+        compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
+        compose.onNode(hasText(d.editorialNote.pt) and hasAnyAncestor(hasTestTag("novena_day_editorial_note")),useUnmergedTree=true).assertExists()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNode(hasText(d.editorialNote.pt) and hasAnyAncestor(hasTestTag("novena_context_before_audio")),useUnmergedTree=true).assertExists()
-        compose.runOnIdle{assertEquals("",narrated)}
-        compose.onNodeWithTag("sheet_close").performClick()
-        compose.runOnIdle{assertEquals("",narrated)}
-        compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle{assertEquals(d.prayer.pt,narrated);assertEquals(0,completed)}
         val p=d.prayer.pt.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
         val heading=p[4]
@@ -97,10 +93,9 @@ class NovenaLot69UiTest {
         compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
         compose.onNodeWithText(d.editorialNote.en,useUnmergedTree=true).assertExists()
         capture("lot69-dymphna-en-context")
+        compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
+        compose.onNode(hasText(d.editorialNote.en) and hasAnyAncestor(hasTestTag("novena_day_editorial_note")),useUnmergedTree=true).assertExists()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNode(hasText(d.editorialNote.en) and hasAnyAncestor(hasTestTag("novena_context_before_audio")),useUnmergedTree=true).assertExists()
-        compose.runOnIdle{assertEquals("",narrated)}
-        compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle{assertEquals(d.prayer.en,narrated);assertEquals(0,completed)}
     }
 

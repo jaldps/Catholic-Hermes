@@ -41,8 +41,8 @@ class NovenaLot66ProtectionTest {
                         assertTrue(key, note.contains("2222–2223"))
                     }
                     notes.add(note)
-                    val shared = novenaSharedPrayerText(raw,"Context",note,source,true)
-                    assertEquals(key, "Context\n\n$note\n\n$source\n\n$raw",shared)
+                    val shared = novenaSharedPrayerText(raw,"Context",note,source)
+                    assertEquals(key, "$raw\n\nContext\n\n$note\n\n$source",shared)
                 }
                 assertEquals(if(file=="182.json")9 else 1,notes.size)
                 println("LOT66_CONTEXT,$file,$id,${lang.code},9,prior_protection")
