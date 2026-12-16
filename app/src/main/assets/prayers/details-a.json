@@ -507,7 +507,7 @@
     "source": {
       "es": "Compendio del Catecismo de la Iglesia Católica, apéndice A (Libreria Editrice Vaticana, 2005), Ángelus.",
       "en": "Compendium of the Catechism of the Catholic Church, Appendix A (Libreria Editrice Vaticana, 2005), Angelus.",
-      "pt": "Compêndio do Catecismo da Igreja Católica, apêndice A (Libreria Editrice Vaticana, 2005), Angelus."
+      "pt": "Compêndio do Catecismo da Igreja Católica, apêndice A (Libreria Editrice Vaticana, 2005), Angelus; oração final do Missal Romano em uso no Brasil (CNBB), coleta do 4.º Domingo do Advento, que é a mesma oração latina «Gratiam tuam»."
     },
     "approval": {
       "es": "Concesión parcial del Enchiridion 1999, concesión 17 §2, 2° (Angelus al alba, mediodía y tarde).",
@@ -516,9 +516,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto íntegro del Compendio del Catecismo (© Libreria Editrice Vaticana), citado para la oración personal. Texto portugués del Compendio, con ortografía de Brasil.",
-      "en": "Full text from the Compendium of the Catechism (© Libreria Editrice Vaticana), quoted for personal prayer. Portuguese text from the Compendium, in Brazilian spelling.",
-      "pt": "Texto integral do Compêndio do Catecismo (© Libreria Editrice Vaticana), citado para a oração pessoal. Texto português do Compêndio, com ortografia do Brasil."
+      "es": "Texto íntegro del Compendio del Catecismo, apéndice A. Es un texto oficial y tradicional de la Iglesia, citado completo para la oración.",
+      "en": "Full text from the Compendium of the Catechism, Appendix A. It is an official, traditional text of the Church, quoted in full for prayer.",
+      "pt": "Versos e Ave-Marias segundo o Compêndio do Catecismo, com ortografia do Brasil. A oração final é a do Missal Romano usado no Brasil, a forma que se reza habitualmente nas paróquias brasileiras."
     }
   },
   {
