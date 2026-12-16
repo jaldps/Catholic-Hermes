@@ -80,6 +80,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInspectionMode
@@ -1420,9 +1421,12 @@ fun RosaryScreen(
                         BoxWithConstraints(Modifier.width(40.dp).fillMaxHeight().clipToBounds()
                             .padding(top = appSafeInsets().top + 4.dp, bottom = 16.dp, end = 8.dp)) {
                             val avail = maxHeight
+                            // The whole decade (diamond + ten) is drawn from the top, spacing scaled to the height; only a long run scrolls.
+                            val fitPitch = minOf(24.dp, avail / stripBeads.size.coerceAtLeast(1))
+                            val fitAll = fitPitch >= 16.dp
                             val hand = minOf(avail / 2, 16.dp + 24.dp * at)
-                            val reelHeight = (avail - hand) * 2
-                            Box(Modifier.requiredHeight(reelHeight).offset(y = hand * 2 - avail)) {
+                            val reelHeight = if (fitAll) fitPitch * stripBeads.size + 8.dp else (avail - hand) * 2
+                            Box(Modifier.requiredHeight(reelHeight).offset(y = if (fitAll) 0.dp else hand * 2 - avail)) {
                             BeadReel(
                                 beads = stripBeads.map { guide.beads[it].kind }, activeBead = at,
                                 onSelectBead = { local ->
@@ -1437,6 +1441,7 @@ fun RosaryScreen(
                                     stripBeads.indices.filter { stripBeads[it] in beadStyle.dimmed }.toSet()),
                                 orientation = androidx.compose.foundation.gestures.Orientation.Vertical,
                                 flat = true, gestureHaptics = false,
+                                pitch = if (fitAll) fitPitch else 24.dp, fitAll = fitAll,
                                 modifier = Modifier.testTag(spec.reelTag).semantics {
                                     contentDescription = lang.pick("Cuentas de esta década", "This decade's beads", "Contas desta dezena") +
                                         ": " + lang.pick("cuenta ${at + 1} de ${stripBeads.size}", "bead ${at + 1} of ${stripBeads.size}", "conta ${at + 1} de ${stripBeads.size}") +
@@ -1762,7 +1767,7 @@ private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguag
     @Composable
     fun Body(modifier: Modifier) {
         Column(modifier) {
-            PrayerTitleRow(step, count, lang, true, onSkip, padded = false)
+            PrayerTitleRow(step, count, lang, true, onSkip, padded = false, compact = true)
             Spacer(Modifier.height(8.dp))
             Box(Modifier.weight(1f).fillMaxWidth().testTag("prayer_reading_viewport")
                 .onGloballyPositioned { readingAnchor.viewport = it.boundsInRoot(); viewportTop = it.positionInParent().y }) {
@@ -1770,7 +1775,8 @@ private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguag
                     Column(Modifier.onSizeChanged { contentHeight = it.height }) {
                         // The meditation and its reference live in the context column in landscape.
                         PrayerBody(step, lang, spoken, instructionsOn = guidance, responseModifier = Modifier.bringIntoViewRequester(responseView),
-                            readingAnchor = readingAnchor, catholicPortrait = true, showMeditation = false)
+                            readingAnchor = readingAnchor, catholicPortrait = true, showMeditation = false,
+                            tightLines = LocalConfiguration.current.screenHeightDp < 400)
                         footer?.invoke()
                     }
                 }
@@ -1796,7 +1802,7 @@ private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguag
                 Box(Modifier.matchParentSize().background(androidx.compose.ui.graphics.Brush.verticalGradient(
                     0f to Color(0xFF1B2A40).copy(alpha = 0.85f), 0.55f to Color(0xFF1B2A40).copy(alpha = 0.35f), 1f to Color.Transparent)))
             }
-            Body(Modifier.fillMaxSize().padding(start = 16.dp, end = 12.dp, top = 8.dp))
+            Body(Modifier.fillMaxSize().padding(start = 16.dp, end = 12.dp, top = 16.dp))
         }
     } else {
         Body(Modifier.fillMaxSize().testTag("prayer_text_art")
@@ -1865,7 +1871,7 @@ private fun MercyHourPromise(lang: AppLanguage, modifier: Modifier = Modifier) {
 
 /** The prayer's name, title2, with its repetition count or a "skip". */
 @Composable
-private fun PrayerTitleRow(step: GuideStep, count: String?, lang: AppLanguage, showName: Boolean, onSkip: () -> Unit, padded: Boolean = true) {
+private fun PrayerTitleRow(step: GuideStep, count: String?, lang: AppLanguage, showName: Boolean, onSkip: () -> Unit, padded: Boolean = true, compact: Boolean = false) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
@@ -1875,7 +1881,7 @@ private fun PrayerTitleRow(step: GuideStep, count: String?, lang: AppLanguage, s
     ) {
         if (showName) Text(
             step.name,
-            style = styles.title2,
+            style = if (compact) styles.title3 else styles.title2,
             color = p.textPrimary,
             modifier = Modifier
                 .weight(1f)
@@ -1982,7 +1988,8 @@ private fun PrayerBody(
     responseModifier: Modifier = Modifier,
     readingAnchor: RosaryTextAnchor? = null,
     catholicPortrait: Boolean = false,
-    showMeditation: Boolean = true
+    showMeditation: Boolean = true,
+    tightLines: Boolean = false
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -1990,7 +1997,7 @@ private fun PrayerBody(
     // A short prayer (the Sign of the Cross, a chaplet decade) is set larger,
     // like a lyric, so the screen is never a few small lines over empty space.
     val short = isShortPrayer(step)
-    val reading = if (short && !catholicPortrait) styles.reading.let { it.copy(fontSize = it.fontSize * 1.12f, lineHeight = it.lineHeight * 1.12f) } else styles.reading
+    val reading = if (short && !catholicPortrait) styles.reading.let { it.copy(fontSize = it.fontSize * 1.12f, lineHeight = it.lineHeight * 1.12f) } else if (tightLines) styles.reading.let { it.copy(fontSize = it.fontSize * 0.94f, lineHeight = it.fontSize * 0.94f * 1.42f) } else styles.reading
     val measure = rememberTextMeasurer()
     val density = LocalDensity.current
     // Set a typographic measure rather than a fixed dp width; it grows with Aa.
