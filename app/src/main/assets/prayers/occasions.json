@@ -1,0 +1,1838 @@
+{
+ "version": 1,
+ "occasions": [
+  {
+   "key": "daily",
+   "group": "need",
+   "title": {
+    "es": "Cada día",
+    "en": "Every day",
+    "pt": "Todos os dias"
+   },
+   "subtitle": {
+    "es": "Las oraciones que todo católico sabe de memoria",
+    "en": "The prayers every Catholic knows by heart",
+    "pt": "As orações que todo católico sabe de cor"
+   },
+   "icon": "daily",
+   "prayers": [
+    "sign_of_the_cross",
+    "our_father",
+    "hail_mary",
+    "glory_be",
+    "creed",
+    "angelus",
+    "signarse",
+    "persignarse",
+    "traditional_aspirations"
+   ]
+  },
+  {
+   "key": "help",
+   "group": "need",
+   "title": {
+    "es": "Pedir ayuda",
+    "en": "Asking for help",
+    "pt": "Pedir ajuda"
+   },
+   "subtitle": {
+    "es": "Para pedir una gracia con confianza",
+    "en": "To ask for a grace with confidence",
+    "pt": "Para pedir uma graça com confiança"
+   },
+   "icon": "help",
+   "prayers": [
+    "our_father",
+    "memorare",
+    "sub_tuum_praesidium",
+    "miraculous_medal_supplication",
+    "conversation_with_jesus_christ",
+    "st_anthony",
+    "st_joseph"
+   ]
+  },
+  {
+   "key": "difficult",
+   "group": "need",
+   "title": {
+    "es": "Casos difíciles y urgentes",
+    "en": "Difficult and urgent cases",
+    "pt": "Casos difíceis e urgentes"
+   },
+   "subtitle": {
+    "es": "Cuando parece que no hay salida",
+    "en": "When there seems to be no way out",
+    "pt": "Quando parece não haver saída"
+   },
+   "icon": "difficult",
+   "prayers": [
+    "st_jude_thaddeus",
+    "prayer_to_st_rita",
+    "saint_expeditus_urgent_causes",
+    "jesus_impossible_request",
+    "memorare"
+   ]
+  },
+  {
+   "key": "thanks",
+   "group": "need",
+   "title": {
+    "es": "Dar gracias",
+    "en": "Giving thanks",
+    "pt": "Dar graças"
+   },
+   "subtitle": {
+    "es": "Para agradecer a Dios lo recibido",
+    "en": "To thank God for what you have received",
+    "pt": "Para agradecer a Deus o que recebeu"
+   },
+   "icon": "thanks",
+   "prayers": [
+    "te_deum",
+    "thanksgiving_collect",
+    "magnificat",
+    "canticle_of_creatures",
+    "gloria_in_excelsis",
+    "laudes_divinas",
+    "grace_after_meals",
+    "glory_be"
+   ]
+  },
+  {
+   "key": "calm",
+   "group": "need",
+   "title": {
+    "es": "Calma y paz interior",
+    "en": "Calm and inner peace",
+    "pt": "Calma e paz interior"
+   },
+   "subtitle": {
+    "es": "Ante la ansiedad, el miedo o la preocupación",
+    "en": "In anxiety, fear or worry",
+    "pt": "Diante da ansiedade, do medo ou da preocupação"
+   },
+   "icon": "calm",
+   "prayers": [
+    "nada_te_turbe",
+    "peace_prayer",
+    "jesus_prayer",
+    "thomas_more_good_humor",
+    "traditional_aspirations",
+    "salva_nos_compline",
+    "divine_mercy_closing_prayer"
+   ]
+  },
+  {
+   "key": "trust",
+   "group": "need",
+   "title": {
+    "es": "Confiar y abandonarse",
+    "en": "Trust and surrender",
+    "pt": "Confiar e entregar-se"
+   },
+   "subtitle": {
+    "es": "Para poner tu vida en manos de Dios",
+    "en": "To place your life in God's hands",
+    "pt": "Para pôr a sua vida nas mãos de Deus"
+   },
+   "icon": "trust",
+   "prayers": [
+    "foucauld_abandonment",
+    "suscipe_prayer",
+    "san_damiano_prayer",
+    "divine_mercy_closing_prayer",
+    "act_of_hope"
+   ]
+  },
+  {
+   "key": "lonely",
+   "group": "need",
+   "title": {
+    "es": "Soledad y tristeza",
+    "en": "Loneliness and sadness",
+    "pt": "Solidão e tristeza"
+   },
+   "subtitle": {
+    "es": "Cuando te sientes solo o desanimado",
+    "en": "When you feel alone or discouraged",
+    "pt": "Quando se sente só ou desanimado"
+   },
+   "icon": "lonely",
+   "prayers": [
+    "conversation_with_jesus_christ",
+    "stay_with_me_lord",
+    "nada_te_turbe",
+    "memorare",
+    "salve_regina"
+   ]
+  },
+  {
+   "key": "hope",
+   "group": "need",
+   "title": {
+    "es": "Esperanza",
+    "en": "Hope",
+    "pt": "Esperança"
+   },
+   "subtitle": {
+    "es": "En tiempos difíciles, para no perder la esperanza",
+    "en": "In hard times, so as not to lose hope",
+    "pt": "Em tempos difíceis, para não perder a esperança"
+   },
+   "icon": "hope",
+   "prayers": [
+    "act_of_hope",
+    "spe_salvi_star_of_hope",
+    "salve_regina",
+    "memorare",
+    "foucauld_abandonment"
+   ]
+  },
+  {
+   "key": "faith",
+   "group": "need",
+   "title": {
+    "es": "Fe y dudas",
+    "en": "Faith and doubt",
+    "pt": "Fé e dúvidas"
+   },
+   "subtitle": {
+    "es": "Para profesar, pedir y fortalecer la fe",
+    "en": "To profess, ask for and strengthen faith",
+    "pt": "Para professar, pedir e fortalecer a fé"
+   },
+   "icon": "faith",
+   "prayers": [
+    "act_of_faith",
+    "creed",
+    "nicene_creed",
+    "lumen_fidei_mary",
+    "fatima_angel_pardon",
+    "augustine_late_have_i_loved"
+   ]
+  },
+  {
+   "key": "work",
+   "group": "need",
+   "title": {
+    "es": "Trabajo",
+    "en": "Work",
+    "pt": "Trabalho"
+   },
+   "subtitle": {
+    "es": "Para ofrecer el trabajo, buscarlo o hacerlo bien",
+    "en": "To offer your work, find it or do it well",
+    "pt": "Para oferecer o trabalho, encontrá-lo ou fazê-lo bem"
+   },
+   "icon": "work",
+   "prayers": [
+    "morning_offering",
+    "actiones_nostras",
+    "st_joseph_worker_pius_x",
+    "st_joseph",
+    "prayer_for_generosity",
+    "breathe_in_me_holy_spirit"
+   ]
+  },
+  {
+   "key": "study",
+   "group": "need",
+   "title": {
+    "es": "Estudios y exámenes",
+    "en": "Study and exams",
+    "pt": "Estudos e provas"
+   },
+   "subtitle": {
+    "es": "Antes de estudiar, de un examen o de aprender algo nuevo",
+    "en": "Before study, an exam or learning something new",
+    "pt": "Antes de estudar, de uma prova ou de aprender algo novo"
+   },
+   "icon": "study",
+   "prayers": [
+    "thomas_before_study",
+    "concede_mihi_short",
+    "come_holy_spirit",
+    "veni_creator_spiritus",
+    "breathe_in_me_holy_spirit"
+   ]
+  },
+  {
+   "key": "decisions",
+   "group": "need",
+   "title": {
+    "es": "Decisiones",
+    "en": "Decisions",
+    "pt": "Decisões"
+   },
+   "subtitle": {
+    "es": "Para pedir luz antes de decidir",
+    "en": "To ask for light before deciding",
+    "pt": "Para pedir luz antes de decidir"
+   },
+   "icon": "decisions",
+   "prayers": [
+    "come_holy_spirit",
+    "veni_sancte_reple",
+    "adsumus_full",
+    "veni_sancte_spiritus_sequence",
+    "san_damiano_prayer",
+    "concede_mihi_short"
+   ]
+  },
+  {
+   "key": "love",
+   "group": "need",
+   "title": {
+    "es": "Amor y matrimonio",
+    "en": "Love and marriage",
+    "pt": "Amor e matrimônio"
+   },
+   "subtitle": {
+    "es": "Por la pareja, los esposos y el amor verdadero",
+    "en": "For couples, spouses and true love",
+    "pt": "Pelo casal, os esposos e o amor verdadeiro"
+   },
+   "icon": "love",
+   "prayers": [
+    "tobit_spouses_prayer",
+    "act_of_charity",
+    "ubi_caritas",
+    "holy_family_prayer",
+    "aaronic_blessing"
+   ]
+  },
+  {
+   "key": "family",
+   "group": "need",
+   "title": {
+    "es": "Familia y hogar",
+    "en": "Family and home",
+    "pt": "Família e lar"
+   },
+   "subtitle": {
+    "es": "Por los tuyos, los hijos y la casa",
+    "en": "For your loved ones, children and home",
+    "pt": "Pelos seus, os filhos e a casa"
+   },
+   "icon": "family",
+   "celebrations": [
+    "holy_family"
+   ],
+   "prayers": [
+    "holy_family_prayer",
+    "st_joseph",
+    "visita_quaesumus",
+    "guardian_angel",
+    "guadalupe_jpii",
+    "aparecida_consecration",
+    "grace_before_meals",
+    "aaronic_blessing"
+   ]
+  },
+  {
+   "key": "health",
+   "group": "need",
+   "title": {
+    "es": "Enfermedad y sanación",
+    "en": "Illness and healing",
+    "pt": "Doença e cura"
+   },
+   "subtitle": {
+    "es": "Por un enfermo o por tu propia salud",
+    "en": "For someone who is ill or for your own health",
+    "pt": "Por um doente ou pela sua própria saúde"
+   },
+   "icon": "health",
+   "prayers": [
+    "salus_infirmorum_francis",
+    "lourdes_jpii",
+    "st_blaise_blessing",
+    "anima_christi",
+    "memorare"
+   ]
+  },
+  {
+   "key": "forgiveness",
+   "group": "need",
+   "title": {
+    "es": "Perdón y confesión",
+    "en": "Forgiveness and confession",
+    "pt": "Perdão e confissão"
+   },
+   "subtitle": {
+    "es": "Para pedir perdón y prepararse a confesar",
+    "en": "To ask forgiveness and prepare for confession",
+    "pt": "Para pedir perdão e preparar-se para a confissão"
+   },
+   "icon": "forgiveness",
+   "prayers": [
+    "act_of_contrition",
+    "confiteor",
+    "prayer_before_crucifix",
+    "jesus_prayer",
+    "holy_god",
+    "augustine_late_have_i_loved",
+    "litany_of_humility",
+    "fatima_angel_pardon"
+   ]
+  },
+  {
+   "key": "protection",
+   "group": "need",
+   "title": {
+    "es": "Protección",
+    "en": "Protection",
+    "pt": "Proteção"
+   },
+   "subtitle": {
+    "es": "Ante un peligro, para ti o para otros",
+    "en": "In danger, for yourself or others",
+    "pt": "Diante de um perigo, para você ou para outros"
+   },
+   "icon": "protection",
+   "prayers": [
+    "st_michael",
+    "st_patrick_breastplate",
+    "guardian_angel",
+    "sub_tuum_praesidium",
+    "benedict_medal_prayer",
+    "armor_of_god",
+    "signarse"
+   ]
+  },
+  {
+   "key": "temptation",
+   "group": "need",
+   "title": {
+    "es": "Tentación y combate espiritual",
+    "en": "Temptation and spiritual combat",
+    "pt": "Tentação e combate espiritual"
+   },
+   "subtitle": {
+    "es": "Para resistir al mal",
+    "en": "To resist evil",
+    "pt": "Para resistir ao mal"
+   },
+   "icon": "temptation",
+   "prayers": [
+    "st_michael",
+    "chaplet_of_st_michael",
+    "armor_of_god",
+    "benedict_medal_prayer",
+    "st_patrick_breastplate"
+   ]
+  },
+  {
+   "key": "dead",
+   "group": "need",
+   "title": {
+    "es": "Difuntos y duelo",
+    "en": "The dead and grief",
+    "pt": "Falecidos e luto"
+   },
+   "subtitle": {
+    "es": "Por quienes han muerto y por quien los llora",
+    "en": "For those who have died and those who mourn",
+    "pt": "Por quem morreu e por quem chora"
+   },
+   "icon": "dead",
+   "feasts": [
+    "11-02"
+   ],
+   "prayers": [
+    "eternal_rest",
+    "prayer_for_the_dead",
+    "st_gertrude_souls",
+    "requiem_aeternam_latin"
+   ]
+  },
+  {
+   "key": "travel",
+   "group": "need",
+   "title": {
+    "es": "Viajes",
+    "en": "Travel",
+    "pt": "Viagens"
+   },
+   "subtitle": {
+    "es": "Antes de salir de viaje",
+    "en": "Before setting out on a journey",
+    "pt": "Antes de sair de viagem"
+   },
+   "icon": "travel",
+   "prayers": [
+    "itinerarium_travel",
+    "guardian_angel",
+    "sub_tuum_praesidium"
+   ]
+  },
+  {
+   "key": "morning",
+   "group": "need",
+   "title": {
+    "es": "Al empezar el día",
+    "en": "Starting the day",
+    "pt": "Ao começar o dia"
+   },
+   "subtitle": {
+    "es": "Para ofrecer a Dios la jornada",
+    "en": "To offer the day to God",
+    "pt": "Para oferecer o dia a Deus"
+   },
+   "icon": "morning",
+   "prayers": [
+    "morning_offering",
+    "laudes",
+    "canticle_of_zechariah",
+    "breathe_in_me_holy_spirit",
+    "st_patrick_breastplate",
+    "oh_senora_mia",
+    "guardian_angel"
+   ]
+  },
+  {
+   "key": "night",
+   "group": "need",
+   "title": {
+    "es": "Antes de dormir",
+    "en": "Before sleep",
+    "pt": "Antes de dormir"
+   },
+   "subtitle": {
+    "es": "Para cerrar el día en paz",
+    "en": "To close the day in peace",
+    "pt": "Para encerrar o dia em paz"
+   },
+   "icon": "night",
+   "prayers": [
+    "evening_prayer",
+    "act_of_contrition",
+    "canticle_of_simeon",
+    "te_lucis_ante_terminum",
+    "salva_nos_compline",
+    "visita_quaesumus",
+    "stay_with_me_lord",
+    "oh_senora_mia"
+   ]
+  },
+  {
+   "key": "meals",
+   "group": "need",
+   "title": {
+    "es": "Bendecir la mesa",
+    "en": "Grace at meals",
+    "pt": "Abençoar a mesa"
+   },
+   "subtitle": {
+    "es": "Antes y después de comer",
+    "en": "Before and after meals",
+    "pt": "Antes e depois de comer"
+   },
+   "icon": "meals",
+   "prayers": [
+    "grace_before_meals",
+    "grace_after_meals",
+    "benedic_domine_latin"
+   ]
+  },
+  {
+   "key": "church",
+   "group": "need",
+   "title": {
+    "es": "La Iglesia y el Papa",
+    "en": "The Church and the Pope",
+    "pt": "A Igreja e o Papa"
+   },
+   "subtitle": {
+    "es": "Por el Papa, las misiones y la Iglesia",
+    "en": "For the Pope, the missions and the Church",
+    "pt": "Pelo Papa, as missões e a Igreja"
+   },
+   "icon": "church",
+   "prayers": [
+    "oremus_pro_pontifice",
+    "alma_missionum",
+    "adsumus_full",
+    "prayer_for_generosity"
+   ]
+  },
+  {
+   "key": "latin",
+   "group": "need",
+   "title": {
+    "es": "Rezar en latín",
+    "en": "Praying in Latin",
+    "pt": "Rezar em latim"
+   },
+   "subtitle": {
+    "es": "Las oraciones de siempre en la lengua de la Iglesia",
+    "en": "The timeless prayers in the Church's language",
+    "pt": "As orações de sempre na língua da Igreja"
+   },
+   "icon": "latin",
+   "prayers": [
+    "signum_crucis_latin",
+    "pater_noster_latin",
+    "ave_maria_latin",
+    "gloria_patri_latin",
+    "symbolum_apostolorum_latin",
+    "salve_regina_latin",
+    "sub_tuum_latin",
+    "memorare_latin",
+    "regina_caeli_latin",
+    "anima_christi_latin",
+    "angele_dei_latin",
+    "sancte_michael_latin",
+    "benedic_domine_latin",
+    "requiem_aeternam_latin"
+   ]
+  },
+  {
+   "key": "mass",
+   "group": "jesus",
+   "title": {
+    "es": "Misa y comunión",
+    "en": "Mass and Communion",
+    "pt": "Missa e comunhão"
+   },
+   "subtitle": {
+    "es": "Antes de Misa y después de comulgar",
+    "en": "Before Mass and after Communion",
+    "pt": "Antes da Missa e depois de comungar"
+   },
+   "icon": "mass",
+   "prayers": [
+    "ambrose_before_mass",
+    "domine_non_sum_dignus",
+    "sanctus_agnus_dei",
+    "thomas_after_communion",
+    "anima_christi",
+    "transfige_dulcissime",
+    "act_of_spiritual_communion"
+   ]
+  },
+  {
+   "key": "adoration",
+   "group": "jesus",
+   "title": {
+    "es": "Adoración al Santísimo",
+    "en": "Eucharistic adoration",
+    "pt": "Adoração ao Santíssimo"
+   },
+   "subtitle": {
+    "es": "Ante el Sagrario o la custodia",
+    "en": "Before the tabernacle or the monstrance",
+    "pt": "Diante do Sacrário ou da custódia"
+   },
+   "icon": "adoration",
+   "celebrations": [
+    "corpus_christi"
+   ],
+   "prayers": [
+    "adoro_te_devote",
+    "tantum_ergo",
+    "o_salutaris_hostia",
+    "panis_angelicus",
+    "o_sacrum_convivium",
+    "ave_verum_corpus",
+    "fatima_eucharistic_prayer",
+    "laudes_divinas",
+    "act_of_spiritual_communion"
+   ]
+  },
+  {
+   "key": "sacred_heart",
+   "group": "jesus",
+   "title": {
+    "es": "Sagrado Corazón de Jesús",
+    "en": "Sacred Heart of Jesus",
+    "pt": "Sagrado Coração de Jesus"
+   },
+   "subtitle": {
+    "es": "Consagración y letanía",
+    "en": "Consecration and litany",
+    "pt": "Consagração e ladainha"
+   },
+   "icon": "heart",
+   "celebrations": [
+    "sacred_heart"
+   ],
+   "prayers": [
+    "sacred_heart_consecration",
+    "litany_of_the_sacred_heart"
+   ]
+  },
+  {
+   "key": "divine_mercy",
+   "group": "jesus",
+   "title": {
+    "es": "Divina Misericordia",
+    "en": "Divine Mercy",
+    "pt": "Divina Misericórdia"
+   },
+   "subtitle": {
+    "es": "Las oraciones de santa Faustina",
+    "en": "The prayers of Saint Faustina",
+    "pt": "As orações de santa Faustina"
+   },
+   "icon": "mercy",
+   "celebrations": [
+    "divine_mercy"
+   ],
+   "prayers": [
+    "divine_mercy_opening_prayer",
+    "eternal_father",
+    "holy_god",
+    "blood_and_water",
+    "divine_mercy_closing_prayer"
+   ]
+  },
+  {
+   "key": "holy_name",
+   "group": "jesus",
+   "title": {
+    "es": "Santo Nombre de Jesús",
+    "en": "Holy Name of Jesus",
+    "pt": "Santo Nome de Jesus"
+   },
+   "subtitle": {
+    "es": "Invocar el nombre de Jesús",
+    "en": "Calling on the name of Jesus",
+    "pt": "Invocar o nome de Jesus"
+   },
+   "icon": "name",
+   "feasts": [
+    "01-03"
+   ],
+   "prayers": [
+    "litany_of_the_holy_name",
+    "jesus_prayer"
+   ]
+  },
+  {
+   "key": "precious_blood",
+   "group": "jesus",
+   "title": {
+    "es": "Preciosísima Sangre",
+    "en": "Most Precious Blood",
+    "pt": "Preciosíssimo Sangue"
+   },
+   "subtitle": {
+    "es": "Mes de julio",
+    "en": "The month of July",
+    "pt": "O mês de julho"
+   },
+   "icon": "blood",
+   "feasts": [
+    "07-01"
+   ],
+   "prayers": [
+    "litany_of_the_precious_blood",
+    "blood_and_water"
+   ]
+  },
+  {
+   "key": "holy_cross",
+   "group": "jesus",
+   "title": {
+    "es": "La Cruz y la Pasión",
+    "en": "The Cross and the Passion",
+    "pt": "A Cruz e a Paixão"
+   },
+   "subtitle": {
+    "es": "Para contemplar a Cristo crucificado",
+    "en": "To contemplate Christ crucified",
+    "pt": "Para contemplar Cristo crucificado"
+   },
+   "icon": "cross",
+   "feasts": [
+    "09-14"
+   ],
+   "prayers": [
+    "prayer_before_crucifix",
+    "adoramus_te_christe",
+    "san_damiano_prayer",
+    "christus_factus_est",
+    "stabat_mater"
+   ]
+  },
+  {
+   "key": "trinity",
+   "group": "jesus",
+   "title": {
+    "es": "Santísima Trinidad",
+    "en": "Most Holy Trinity",
+    "pt": "Santíssima Trindade"
+   },
+   "subtitle": {
+    "es": "Adorar al Padre, al Hijo y al Espíritu Santo",
+    "en": "Adoring the Father, the Son and the Holy Spirit",
+    "pt": "Adorar o Pai, o Filho e o Espírito Santo"
+   },
+   "icon": "trinity",
+   "celebrations": [
+    "trinity"
+   ],
+   "prayers": [
+    "fatima_angel_trinity",
+    "glory_be",
+    "sign_of_the_cross",
+    "te_deum"
+   ]
+  },
+  {
+   "key": "mary",
+   "group": "marian",
+   "title": {
+    "es": "La Virgen María",
+    "en": "The Virgin Mary",
+    "pt": "A Virgem Maria"
+   },
+   "subtitle": {
+    "es": "Para cualquier día",
+    "en": "For any day",
+    "pt": "Para qualquer dia"
+   },
+   "icon": "mary",
+   "prayers": [
+    "hail_mary",
+    "memorare",
+    "salve_regina",
+    "sub_tuum_praesidium",
+    "litany_of_loreto",
+    "magnificat",
+    "ave_maris_stella",
+    "montfort_short_consecration",
+    "oh_senora_mia",
+    "bendita_sea_tu_pureza",
+    "ave_regina_caelorum",
+    "alma_missionum",
+    "lumen_fidei_mary",
+    "spe_salvi_star_of_hope"
+   ]
+  },
+  {
+   "key": "mother_of_god",
+   "group": "marian",
+   "title": {
+    "es": "Santa María, Madre de Dios",
+    "en": "Mary, Mother of God",
+    "pt": "Santa Maria, Mãe de Deus"
+   },
+   "subtitle": {
+    "es": "1 de enero",
+    "en": "1 January",
+    "pt": "1º de janeiro"
+   },
+   "icon": "mary",
+   "feasts": [
+    "01-01"
+   ],
+   "prayers": [
+    "sub_tuum_praesidium",
+    "hail_mary",
+    "ave_maris_stella"
+   ]
+  },
+  {
+   "key": "lourdes",
+   "group": "marian",
+   "title": {
+    "es": "Virgen de Lourdes",
+    "en": "Our Lady of Lourdes",
+    "pt": "Nossa Senhora de Lourdes"
+   },
+   "subtitle": {
+    "es": "Jornada Mundial del Enfermo",
+    "en": "World Day of the Sick",
+    "pt": "Dia Mundial do Enfermo"
+   },
+   "icon": "mary",
+   "feasts": [
+    "02-11"
+   ],
+   "prayers": [
+    "lourdes_jpii",
+    "salus_infirmorum_francis"
+   ]
+  },
+  {
+   "key": "annunciation",
+   "group": "marian",
+   "title": {
+    "es": "La Anunciación",
+    "en": "The Annunciation",
+    "pt": "A Anunciação"
+   },
+   "subtitle": {
+    "es": "El sí de María",
+    "en": "Mary's yes",
+    "pt": "O sim de Maria"
+   },
+   "icon": "mary",
+   "feasts": [
+    "03-25"
+   ],
+   "prayers": [
+    "angelus",
+    "hail_mary",
+    "ave_maris_stella"
+   ]
+  },
+  {
+   "key": "fatima",
+   "group": "marian",
+   "title": {
+    "es": "Virgen de Fátima",
+    "en": "Our Lady of Fatima",
+    "pt": "Nossa Senhora de Fátima"
+   },
+   "subtitle": {
+    "es": "Las oraciones de los pastorcitos",
+    "en": "The prayers of the shepherd children",
+    "pt": "As orações dos pastorinhos"
+   },
+   "icon": "mary",
+   "feasts": [
+    "05-13"
+   ],
+   "celebrations": [
+    "immaculate_heart"
+   ],
+   "prayers": [
+    "fatima_prayer",
+    "fatima_angel_pardon",
+    "fatima_angel_trinity",
+    "fatima_sacrifice_prayer",
+    "fatima_eucharistic_prayer"
+   ]
+  },
+  {
+   "key": "visitation",
+   "group": "marian",
+   "title": {
+    "es": "La Visitación",
+    "en": "The Visitation",
+    "pt": "A Visitação"
+   },
+   "subtitle": {
+    "es": "El canto de María",
+    "en": "Mary's song",
+    "pt": "O cântico de Maria"
+   },
+   "icon": "mary",
+   "feasts": [
+    "05-31"
+   ],
+   "prayers": [
+    "magnificat",
+    "hail_mary"
+   ]
+  },
+  {
+   "key": "carmel",
+   "group": "marian",
+   "title": {
+    "es": "Virgen del Carmen",
+    "en": "Our Lady of Mount Carmel",
+    "pt": "Nossa Senhora do Carmo"
+   },
+   "subtitle": {
+    "es": "Patrona del escapulario",
+    "en": "Patroness of the scapular",
+    "pt": "Padroeira do escapulário"
+   },
+   "icon": "mary",
+   "feasts": [
+    "07-16"
+   ],
+   "prayers": [
+    "our_lady_of_carmel_simon_stock",
+    "flos_carmeli"
+   ]
+  },
+  {
+   "key": "assumption",
+   "group": "marian",
+   "title": {
+    "es": "La Asunción",
+    "en": "The Assumption",
+    "pt": "A Assunção"
+   },
+   "subtitle": {
+    "es": "María, llevada al cielo",
+    "en": "Mary, taken up into heaven",
+    "pt": "Maria, elevada ao céu"
+   },
+   "icon": "mary",
+   "feasts": [
+    "08-15"
+   ],
+   "prayers": [
+    "salve_regina",
+    "magnificat",
+    "ave_regina_caelorum"
+   ]
+  },
+  {
+   "key": "sorrows",
+   "group": "marian",
+   "title": {
+    "es": "Virgen de los Dolores",
+    "en": "Our Lady of Sorrows",
+    "pt": "Nossa Senhora das Dores"
+   },
+   "subtitle": {
+    "es": "Junto a la cruz",
+    "en": "At the foot of the cross",
+    "pt": "Junto à cruz"
+   },
+   "icon": "mary",
+   "feasts": [
+    "09-15"
+   ],
+   "prayers": [
+    "stabat_mater"
+   ]
+  },
+  {
+   "key": "rosary",
+   "group": "marian",
+   "title": {
+    "es": "Virgen del Rosario",
+    "en": "Our Lady of the Rosary",
+    "pt": "Nossa Senhora do Rosário"
+   },
+   "subtitle": {
+    "es": "Las oraciones del Rosario",
+    "en": "The prayers of the Rosary",
+    "pt": "As orações do Rosário"
+   },
+   "icon": "mary",
+   "feasts": [
+    "10-07"
+   ],
+   "prayers": [
+    "hail_mary",
+    "our_father",
+    "glory_be",
+    "fatima_prayer",
+    "salve_regina",
+    "litany_of_loreto"
+   ]
+  },
+  {
+   "key": "aparecida",
+   "group": "marian",
+   "title": {
+    "es": "Nuestra Señora Aparecida",
+    "en": "Our Lady Aparecida",
+    "pt": "Nossa Senhora Aparecida"
+   },
+   "subtitle": {
+    "es": "Patrona de Brasil",
+    "en": "Patroness of Brazil",
+    "pt": "Padroeira do Brasil"
+   },
+   "icon": "mary",
+   "feasts": [
+    "10-12"
+   ],
+   "prayers": [
+    "aparecida_consecration"
+   ]
+  },
+  {
+   "key": "miraculous_medal",
+   "group": "marian",
+   "title": {
+    "es": "Medalla Milagrosa",
+    "en": "Miraculous Medal",
+    "pt": "Medalha Milagrosa"
+   },
+   "subtitle": {
+    "es": "Oh María sin pecado concebida",
+    "en": "O Mary conceived without sin",
+    "pt": "Ó Maria concebida sem pecado"
+   },
+   "icon": "mary",
+   "feasts": [
+    "11-27"
+   ],
+   "prayers": [
+    "miraculous_medal_supplication"
+   ]
+  },
+  {
+   "key": "immaculate",
+   "group": "marian",
+   "title": {
+    "es": "La Inmaculada Concepción",
+    "en": "The Immaculate Conception",
+    "pt": "A Imaculada Conceição"
+   },
+   "subtitle": {
+    "es": "8 de diciembre",
+    "en": "8 December",
+    "pt": "8 de dezembro"
+   },
+   "icon": "mary",
+   "feasts": [
+    "12-08"
+   ],
+   "prayers": [
+    "immaculate_conception",
+    "immaculate_conception_supplication",
+    "tota_pulchra",
+    "bendita_sea_tu_pureza"
+   ]
+  },
+  {
+   "key": "guadalupe",
+   "group": "marian",
+   "title": {
+    "es": "Virgen de Guadalupe",
+    "en": "Our Lady of Guadalupe",
+    "pt": "Nossa Senhora de Guadalupe"
+   },
+   "subtitle": {
+    "es": "Patrona de América",
+    "en": "Patroness of the Americas",
+    "pt": "Padroeira da América"
+   },
+   "icon": "mary",
+   "feasts": [
+    "12-12"
+   ],
+   "prayers": [
+    "guadalupe_jpii"
+   ]
+  },
+  {
+   "key": "st_thomas_aquinas",
+   "group": "saint",
+   "title": {
+    "es": "Santo Tomás de Aquino",
+    "en": "Saint Thomas Aquinas",
+    "pt": "Santo Tomás de Aquino"
+   },
+   "subtitle": {
+    "es": "Patrono de los estudiantes",
+    "en": "Patron of students",
+    "pt": "Padroeiro dos estudantes"
+   },
+   "icon": "saint",
+   "feasts": [
+    "01-28"
+   ],
+   "prayers": [
+    "thomas_before_study",
+    "concede_mihi_short",
+    "thomas_after_communion",
+    "adoro_te_devote",
+    "tantum_ergo",
+    "panis_angelicus",
+    "o_salutaris_hostia",
+    "o_sacrum_convivium"
+   ]
+  },
+  {
+   "key": "st_blaise",
+   "group": "saint",
+   "title": {
+    "es": "San Blas",
+    "en": "Saint Blaise",
+    "pt": "São Brás"
+   },
+   "subtitle": {
+    "es": "Por la garganta y la salud",
+    "en": "For throats and health",
+    "pt": "Pela garganta e pela saúde"
+   },
+   "icon": "saint",
+   "feasts": [
+    "02-03"
+   ],
+   "prayers": [
+    "st_blaise_blessing"
+   ]
+  },
+  {
+   "key": "st_patrick",
+   "group": "saint",
+   "title": {
+    "es": "San Patricio",
+    "en": "Saint Patrick",
+    "pt": "São Patrício"
+   },
+   "subtitle": {
+    "es": "Apóstol de Irlanda",
+    "en": "Apostle of Ireland",
+    "pt": "Apóstolo da Irlanda"
+   },
+   "icon": "saint",
+   "feasts": [
+    "03-17"
+   ],
+   "prayers": [
+    "st_patrick_breastplate",
+    "prayer_to_st_patrick"
+   ]
+  },
+  {
+   "key": "st_joseph",
+   "group": "saint",
+   "title": {
+    "es": "San José",
+    "en": "Saint Joseph",
+    "pt": "São José"
+   },
+   "subtitle": {
+    "es": "Padre, trabajador y protector de la familia",
+    "en": "Father, worker and protector of the family",
+    "pt": "Pai, trabalhador e protetor da família"
+   },
+   "icon": "saint",
+   "feasts": [
+    "03-19",
+    "05-01"
+   ],
+   "prayers": [
+    "st_joseph",
+    "litany_of_st_joseph",
+    "patris_corde_st_joseph",
+    "st_joseph_worker_pius_x"
+   ]
+  },
+  {
+   "key": "st_expeditus",
+   "group": "saint",
+   "title": {
+    "es": "San Expedito",
+    "en": "Saint Expeditus",
+    "pt": "Santo Expedito"
+   },
+   "subtitle": {
+    "es": "Causas urgentes",
+    "en": "Urgent causes",
+    "pt": "Causas urgentes"
+   },
+   "icon": "saint",
+   "feasts": [
+    "04-19"
+   ],
+   "prayers": [
+    "saint_expeditus_urgent_causes"
+   ]
+  },
+  {
+   "key": "st_louis_de_montfort",
+   "group": "saint",
+   "title": {
+    "es": "San Luis María Grignion de Montfort",
+    "en": "Saint Louis de Montfort",
+    "pt": "São Luís Maria Grignion de Montfort"
+   },
+   "subtitle": {
+    "es": "Consagración a Jesús por María",
+    "en": "Consecration to Jesus through Mary",
+    "pt": "Consagração a Jesus por Maria"
+   },
+   "icon": "saint",
+   "feasts": [
+    "04-28"
+   ],
+   "prayers": [
+    "montfort_short_consecration"
+   ]
+  },
+  {
+   "key": "st_simon_stock",
+   "group": "saint",
+   "title": {
+    "es": "San Simón Stock",
+    "en": "Saint Simon Stock",
+    "pt": "São Simão Stock"
+   },
+   "subtitle": {
+    "es": "El escapulario del Carmen",
+    "en": "The Carmelite scapular",
+    "pt": "O escapulário do Carmo"
+   },
+   "icon": "saint",
+   "feasts": [
+    "05-16"
+   ],
+   "prayers": [
+    "flos_carmeli",
+    "our_lady_of_carmel_simon_stock"
+   ]
+  },
+  {
+   "key": "st_rita",
+   "group": "saint",
+   "title": {
+    "es": "Santa Rita de Casia",
+    "en": "Saint Rita of Cascia",
+    "pt": "Santa Rita de Cássia"
+   },
+   "subtitle": {
+    "es": "Abogada de lo imposible",
+    "en": "Advocate of the impossible",
+    "pt": "Advogada das causas impossíveis"
+   },
+   "icon": "saint",
+   "feasts": [
+    "05-22"
+   ],
+   "prayers": [
+    "prayer_to_st_rita"
+   ]
+  },
+  {
+   "key": "st_ephrem",
+   "group": "saint",
+   "title": {
+    "es": "San Efrén",
+    "en": "Saint Ephrem",
+    "pt": "Santo Efrém"
+   },
+   "subtitle": {
+    "es": "Oración de Cuaresma",
+    "en": "A Lenten prayer",
+    "pt": "Oração da Quaresma"
+   },
+   "icon": "saint",
+   "feasts": [
+    "06-09"
+   ],
+   "prayers": [
+    "ephrem_lenten_prayer"
+   ]
+  },
+  {
+   "key": "st_anthony",
+   "group": "saint",
+   "title": {
+    "es": "San Antonio de Padua",
+    "en": "Saint Anthony of Padua",
+    "pt": "Santo Antônio de Pádua"
+   },
+   "subtitle": {
+    "es": "Para encontrar lo perdido",
+    "en": "For finding what is lost",
+    "pt": "Para encontrar o que se perdeu"
+   },
+   "icon": "saint",
+   "feasts": [
+    "06-13"
+   ],
+   "prayers": [
+    "st_anthony",
+    "si_quaeris_miracula"
+   ]
+  },
+  {
+   "key": "st_thomas_more",
+   "group": "saint",
+   "title": {
+    "es": "Santo Tomás Moro",
+    "en": "Saint Thomas More",
+    "pt": "São Tomás Morus"
+   },
+   "subtitle": {
+    "es": "Buen humor y fidelidad",
+    "en": "Good humour and faithfulness",
+    "pt": "Bom humor e fidelidade"
+   },
+   "icon": "saint",
+   "feasts": [
+    "06-22"
+   ],
+   "prayers": [
+    "thomas_more_good_humor"
+   ]
+  },
+  {
+   "key": "st_benedict",
+   "group": "saint",
+   "title": {
+    "es": "San Benito",
+    "en": "Saint Benedict",
+    "pt": "São Bento"
+   },
+   "subtitle": {
+    "es": "La medalla de san Benito",
+    "en": "The Saint Benedict medal",
+    "pt": "A medalha de São Bento"
+   },
+   "icon": "saint",
+   "feasts": [
+    "07-11"
+   ],
+   "prayers": [
+    "benedict_medal_prayer"
+   ]
+  },
+  {
+   "key": "st_ignatius",
+   "group": "saint",
+   "title": {
+    "es": "San Ignacio de Loyola",
+    "en": "Saint Ignatius of Loyola",
+    "pt": "Santo Inácio de Loyola"
+   },
+   "subtitle": {
+    "es": "Toma, Señor, y recibe",
+    "en": "Take, Lord, receive",
+    "pt": "Tomai, Senhor, e recebei"
+   },
+   "icon": "saint",
+   "feasts": [
+    "07-31"
+   ],
+   "prayers": [
+    "suscipe_prayer",
+    "anima_christi"
+   ]
+  },
+  {
+   "key": "st_augustine",
+   "group": "saint",
+   "title": {
+    "es": "San Agustín",
+    "en": "Saint Augustine",
+    "pt": "Santo Agostinho"
+   },
+   "subtitle": {
+    "es": "Tarde te amé",
+    "en": "Late have I loved you",
+    "pt": "Tarde Vos amei"
+   },
+   "icon": "saint",
+   "feasts": [
+    "08-28"
+   ],
+   "prayers": [
+    "augustine_late_have_i_loved"
+   ]
+  },
+  {
+   "key": "archangels",
+   "group": "saint",
+   "title": {
+    "es": "San Miguel y los arcángeles",
+    "en": "Saint Michael and the Archangels",
+    "pt": "São Miguel e os arcanjos"
+   },
+   "subtitle": {
+    "es": "Defiéndenos en la batalla",
+    "en": "Defend us in battle",
+    "pt": "Defendei-nos no combate"
+   },
+   "icon": "angel",
+   "feasts": [
+    "09-29"
+   ],
+   "prayers": [
+    "st_michael",
+    "chaplet_of_st_michael",
+    "sancte_michael_latin"
+   ]
+  },
+  {
+   "key": "st_therese",
+   "group": "saint",
+   "title": {
+    "es": "Santa Teresa del Niño Jesús",
+    "en": "Saint Thérèse of Lisieux",
+    "pt": "Santa Teresinha do Menino Jesus"
+   },
+   "subtitle": {
+    "es": "El caminito de la confianza",
+    "en": "The little way of trust",
+    "pt": "O pequeno caminho da confiança"
+   },
+   "icon": "saint",
+   "feasts": [
+    "10-01"
+   ],
+   "prayers": [
+    "prayer_to_st_therese"
+   ]
+  },
+  {
+   "key": "guardian_angels",
+   "group": "saint",
+   "title": {
+    "es": "Ángeles custodios",
+    "en": "Guardian Angels",
+    "pt": "Anjos da Guarda"
+   },
+   "subtitle": {
+    "es": "Tu ángel de la guarda",
+    "en": "Your guardian angel",
+    "pt": "O seu anjo da guarda"
+   },
+   "icon": "angel",
+   "feasts": [
+    "10-02"
+   ],
+   "prayers": [
+    "guardian_angel",
+    "angele_dei_latin"
+   ]
+  },
+  {
+   "key": "st_francis",
+   "group": "saint",
+   "title": {
+    "es": "San Francisco de Asís",
+    "en": "Saint Francis of Assisi",
+    "pt": "São Francisco de Assis"
+   },
+   "subtitle": {
+    "es": "Paz y alabanza por la creación",
+    "en": "Peace and praise for creation",
+    "pt": "Paz e louvor pela criação"
+   },
+   "icon": "saint",
+   "feasts": [
+    "10-04"
+   ],
+   "prayers": [
+    "peace_prayer",
+    "canticle_of_creatures",
+    "san_damiano_prayer"
+   ]
+  },
+  {
+   "key": "st_faustina",
+   "group": "saint",
+   "title": {
+    "es": "Santa Faustina Kowalska",
+    "en": "Saint Faustina Kowalska",
+    "pt": "Santa Faustina Kowalska"
+   },
+   "subtitle": {
+    "es": "Apóstol de la Divina Misericordia",
+    "en": "Apostle of Divine Mercy",
+    "pt": "Apóstola da Divina Misericórdia"
+   },
+   "icon": "saint",
+   "feasts": [
+    "10-05"
+   ],
+   "prayers": [
+    "divine_mercy_opening_prayer",
+    "eternal_father",
+    "blood_and_water",
+    "divine_mercy_closing_prayer"
+   ]
+  },
+  {
+   "key": "st_teresa_of_avila",
+   "group": "saint",
+   "title": {
+    "es": "Santa Teresa de Jesús",
+    "en": "Saint Teresa of Ávila",
+    "pt": "Santa Teresa de Ávila"
+   },
+   "subtitle": {
+    "es": "Nada te turbe",
+    "en": "Let nothing disturb you",
+    "pt": "Nada te perturbe"
+   },
+   "icon": "saint",
+   "feasts": [
+    "10-15"
+   ],
+   "prayers": [
+    "nada_te_turbe"
+   ]
+  },
+  {
+   "key": "st_john_paul_ii",
+   "group": "saint",
+   "title": {
+    "es": "San Juan Pablo II",
+    "en": "Saint John Paul II",
+    "pt": "São João Paulo II"
+   },
+   "subtitle": {
+    "es": "Sus oraciones a la Virgen",
+    "en": "His prayers to Our Lady",
+    "pt": "As suas orações à Virgem"
+   },
+   "icon": "saint",
+   "feasts": [
+    "10-22"
+   ],
+   "prayers": [
+    "guadalupe_jpii",
+    "lourdes_jpii"
+   ]
+  },
+  {
+   "key": "st_jude",
+   "group": "saint",
+   "title": {
+    "es": "San Judas Tadeo",
+    "en": "Saint Jude Thaddeus",
+    "pt": "São Judas Tadeu"
+   },
+   "subtitle": {
+    "es": "Causas difíciles",
+    "en": "Difficult causes",
+    "pt": "Causas difíceis"
+   },
+   "icon": "saint",
+   "feasts": [
+    "10-28"
+   ],
+   "prayers": [
+    "st_jude_thaddeus"
+   ]
+  },
+  {
+   "key": "st_gertrude",
+   "group": "saint",
+   "title": {
+    "es": "Santa Gertrudis",
+    "en": "Saint Gertrude",
+    "pt": "Santa Gertrudes"
+   },
+   "subtitle": {
+    "es": "Por las almas del purgatorio",
+    "en": "For the souls in purgatory",
+    "pt": "Pelas almas do purgatório"
+   },
+   "icon": "saint",
+   "feasts": [
+    "11-16"
+   ],
+   "prayers": [
+    "st_gertrude_souls"
+   ]
+  },
+  {
+   "key": "st_andrew",
+   "group": "saint",
+   "title": {
+    "es": "San Andrés",
+    "en": "Saint Andrew",
+    "pt": "Santo André"
+   },
+   "subtitle": {
+    "es": "Empieza la oración de Navidad",
+    "en": "The Christmas prayer begins",
+    "pt": "Começa a oração de Natal"
+   },
+   "icon": "saint",
+   "feasts": [
+    "11-30"
+   ],
+   "prayers": [
+    "st_andrew_christmas_novena"
+   ]
+  },
+  {
+   "key": "st_charles_de_foucauld",
+   "group": "saint",
+   "title": {
+    "es": "San Carlos de Foucauld",
+    "en": "Saint Charles de Foucauld",
+    "pt": "São Carlos de Foucauld"
+   },
+   "subtitle": {
+    "es": "Oración de abandono",
+    "en": "Prayer of abandonment",
+    "pt": "Oração de abandono"
+   },
+   "icon": "saint",
+   "feasts": [
+    "12-01"
+   ],
+   "prayers": [
+    "foucauld_abandonment"
+   ]
+  },
+  {
+   "key": "st_ambrose",
+   "group": "saint",
+   "title": {
+    "es": "San Ambrosio",
+    "en": "Saint Ambrose",
+    "pt": "Santo Ambrósio"
+   },
+   "subtitle": {
+    "es": "Antes de la Misa",
+    "en": "Before Mass",
+    "pt": "Antes da Missa"
+   },
+   "icon": "saint",
+   "feasts": [
+    "12-07"
+   ],
+   "prayers": [
+    "ambrose_before_mass"
+   ]
+  },
+  {
+   "key": "advent",
+   "group": "season",
+   "title": {
+    "es": "Adviento",
+    "en": "Advent",
+    "pt": "Advento"
+   },
+   "subtitle": {
+    "es": "Esperando al Señor que viene",
+    "en": "Waiting for the Lord who comes",
+    "pt": "Esperando o Senhor que vem"
+   },
+   "icon": "season",
+   "seasons": [
+    "ADVENT"
+   ],
+   "prayers": [
+    "advent_antiphons",
+    "st_andrew_christmas_novena",
+    "tota_pulchra",
+    "angelus"
+   ]
+  },
+  {
+   "key": "christmas",
+   "group": "season",
+   "title": {
+    "es": "Navidad",
+    "en": "Christmas",
+    "pt": "Natal"
+   },
+   "subtitle": {
+    "es": "Dios hecho niño",
+    "en": "God made a child",
+    "pt": "Deus feito menino"
+   },
+   "icon": "season",
+   "seasons": [
+    "CHRISTMAS"
+   ],
+   "prayers": [
+    "christmas_prayer",
+    "gloria_in_excelsis",
+    "holy_family_prayer",
+    "te_deum"
+   ]
+  },
+  {
+   "key": "lent",
+   "group": "season",
+   "title": {
+    "es": "Cuaresma",
+    "en": "Lent",
+    "pt": "Quaresma"
+   },
+   "subtitle": {
+    "es": "Conversión, penitencia y oración",
+    "en": "Conversion, penance and prayer",
+    "pt": "Conversão, penitência e oração"
+   },
+   "icon": "season",
+   "celebrations": [
+    "ash_wednesday"
+   ],
+   "seasons": [
+    "LENT"
+   ],
+   "prayers": [
+    "lenten_prayer",
+    "ephrem_lenten_prayer",
+    "attende_domine",
+    "act_of_contrition",
+    "litany_of_humility",
+    "adoramus_te_christe",
+    "ave_regina_caelorum"
+   ]
+  },
+  {
+   "key": "holy_week",
+   "group": "season",
+   "title": {
+    "es": "Semana Santa",
+    "en": "Holy Week",
+    "pt": "Semana Santa"
+   },
+   "subtitle": {
+    "es": "La Pasión y muerte del Señor",
+    "en": "The Passion and death of the Lord",
+    "pt": "A Paixão e morte do Senhor"
+   },
+   "icon": "season",
+   "celebrations": [
+    "good_friday"
+   ],
+   "seasons": [
+    "HOLY_WEEK",
+    "TRIDUUM"
+   ],
+   "prayers": [
+    "christus_factus_est",
+    "adoramus_te_christe",
+    "stabat_mater",
+    "prayer_before_crucifix",
+    "anima_christi"
+   ]
+  },
+  {
+   "key": "easter",
+   "group": "season",
+   "title": {
+    "es": "Pascua",
+    "en": "Easter",
+    "pt": "Páscoa"
+   },
+   "subtitle": {
+    "es": "Cristo ha resucitado",
+    "en": "Christ is risen",
+    "pt": "Cristo ressuscitou"
+   },
+   "icon": "season",
+   "seasons": [
+    "EASTER"
+   ],
+   "prayers": [
+    "easter_prayer",
+    "victimae_paschali_laudes",
+    "regina_caeli",
+    "regina_caeli_latin"
+   ]
+  },
+  {
+   "key": "pentecost",
+   "group": "season",
+   "title": {
+    "es": "Pentecostés",
+    "en": "Pentecost",
+    "pt": "Pentecostes"
+   },
+   "subtitle": {
+    "es": "Ven, Espíritu Santo",
+    "en": "Come, Holy Spirit",
+    "pt": "Vinde, Espírito Santo"
+   },
+   "icon": "season",
+   "celebrations": [
+    "pentecost"
+   ],
+   "prayers": [
+    "veni_sancte_spiritus_sequence",
+    "veni_creator_spiritus",
+    "come_holy_spirit",
+    "veni_sancte_reple",
+    "breathe_in_me_holy_spirit"
+   ]
+  }
+ ]
+}

@@ -21,6 +21,7 @@ class SanctaFidesApplication : Application() {
         com.example.data.repository.ConfessionCatalog.install(this)
         NovenaCatalog.install(this)
         PrayerDetailsCatalog.install(this)
+        com.example.data.repository.PrayerOccasionsCatalog.install(this)
         com.example.data.repository.QuestionDeeperCatalog.install(this)
         com.example.data.repository.SaintsCatalog.install(this)
         com.example.data.repository.ChapletCatalog.install(this)

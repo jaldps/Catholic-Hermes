@@ -219,3 +219,17 @@ El validador (`validate_prayers.py`) bloqueaba la frase «share it with others»
 Se mantienen todas. Su `textNote` ahora las presenta como oración tradicional o devocional, con la procedencia conocida (autor desconocido, atribución, Diario de santa Faustina, colecta del Misal), en lugar de hablar de permisos pendientes.
 
 La súplica de Pío XII (`immaculate_conception_supplication`) ya tiene el texto íntegro, traducido del original italiano.
+
+## Fase 3: «¿Por qué quieres rezar?»
+
+Cada oración tiene ahora sus ocasiones en `app/src/main/assets/prayers/occasions.json`. El archivo define 79 ocasiones en cinco grupos y, para cada una, la lista de oraciones en orden de preferencia. Así una oración puede estar en varias ocasiones sin tocar `PrayerAndNovenaData.kt` ni los JSON de oraciones.
+
+- **Lo que necesitas (25):** cada día, pedir ayuda, casos difíciles, dar gracias, calma, confianza, soledad, esperanza, fe, trabajo, estudios, decisiones, amor y matrimonio, familia, enfermedad, perdón, protección, tentación, difuntos, viajes, mañana, noche, bendecir la mesa, la Iglesia y el Papa, rezar en latín.
+- **Jesucristo (8):** Misa y comunión, adoración, Sagrado Corazón, Divina Misericordia, Santo Nombre, Preciosísima Sangre, la Cruz, Santísima Trinidad.
+- **La Virgen María (14):** una general y 13 advocaciones o fiestas con su fecha (Madre de Dios, Lourdes, Anunciación, Fátima, Visitación, Carmen, Asunción, Dolores, Rosario, Aparecida, Medalla Milagrosa, Inmaculada, Guadalupe).
+- **Santos y ángeles (26):** cada uno con su fiesta del calendario romano (o del propio de su orden, como san Simón Stock).
+- **Tiempos del año (6):** Adviento, Navidad, Cuaresma, Semana Santa, Pascua y Pentecostés.
+
+Las 156 oraciones están en al menos una ocasión. La pantalla resalta el tiempo litúrgico actual y las fiestas de los próximos 7 días: fechas fijas (`feasts`, MM-DD) y fiestas movibles (`celebrations`, por la clave del calendario litúrgico de la app: Pentecostés, Sagrado Corazón, Divina Misericordia…). Una fiesta fija trasladada por coincidir con un domingo o una solemnidad se resalta en su fecha habitual.
+
+Validador: `python3 docs/tasks/tools/validate_occasions.py` (ids existentes, textos en los tres idiomas, fechas válidas, cobertura de todas las oraciones). Prueba: `PrayerOccasionsCatalogTest`.
