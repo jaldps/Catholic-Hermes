@@ -2,6 +2,16 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.6.14
+
+[Descargar Catholic1 2.6.14](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.6.14/Catholic1-2.6.14.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **Oraciones auditadas y ampliadas a 156.**
+- **Búsqueda de oraciones por ocasión.**
+- **Notas y promesas al pie de cada oración**, sin notas internas en el texto.
+- **Rosario del Espíritu Santo** con la Secuencia de Pentecostés completa.
+- Todavía no se ha probado en un teléfono físico.
+
 ## Catholic1 2.6.1
 
 [Descargar Catholic1 2.6.1](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.6.1/Catholic1-2.6.1.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
