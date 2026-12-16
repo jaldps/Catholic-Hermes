@@ -942,7 +942,7 @@ private fun MorningPrayersPage(
             PrayerSectionHeader(currentLanguage.pick("Laudes", "Lauds", "Laudes"))
             com.example.ui.design.AppListGroup {
                 if (laudes != null) com.example.ui.design.AppListRow(
-                    currentLanguage.pick("Selección abreviada", "Abridged selection", "Seleção abreviada"),
+                    currentLanguage.pick("Guía de Laudes", "Guide to Lauds", "Guia de Laudes"),
                     subtitle = currentLanguage.pick("Para rezar al amanecer", "To pray at daybreak", "Para rezar ao amanhecer"),
                     leadingIcon = Icons.Outlined.WbSunny,
                     onClick = onOpenLaudes,
