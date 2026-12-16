@@ -492,7 +492,7 @@ fun HomeScreen(
                         CardHeader(strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"), gospelRef)
                         if (gospelLine != null) {
                             Spacer(Modifier.height(6.dp))
-                            Text(gospelLine, style = styles.reading, color = palette.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                            WholeWordExcerpt(gospelLine, styles.reading, palette.textPrimary, 2)
                         }
                     }
                 }
@@ -613,7 +613,7 @@ fun HomeScreen(
                 !saintQuote.equals(saintBiography, ignoreCase = true) &&
                 !saintQuote.equals(saintName, ignoreCase = true) &&
                 !saintQuote.equals(saintTitle, ignoreCase = true)
-            Spacer(Modifier.height(SectionLead))
+            if (!homeLandscape) Spacer(Modifier.height(SectionLead))
             AppSectionHeader(title = strings("Santo del día", "Saint of the day", "Santo do dia"))
             AppGlassSurface(
                 modifier = Modifier
@@ -755,7 +755,7 @@ fun HomeScreen(
                 homeHero(); homeObs(); homeInv(); homeSeason(); homePm(); homeFy(); homeVerse()
             }
             LazyColumn(modifier = Modifier.weight(0.54f).fillMaxHeight().testTag("home_column_end"),
-                contentPadding = PaddingValues(top = 24.dp, bottom = 24.dp)) {
+                contentPadding = PaddingValues(top = 14.dp, bottom = 24.dp)) {
                 homeChurch(); homeSaint(); if (dao != null) homePrac(); homeParish(); homeQuestion()
             }
         }
@@ -1249,4 +1249,21 @@ private fun stripInlineFeastDate(name: String, feastDate: String): String {
         if (without.isNotBlank()) return without
     }
     return trimmed
+}
+
+
+/** Landscape Home: an excerpt of at most [maxLines] lines that ends on a whole word, with the ellipsis right after it. */
+@Composable
+private fun WholeWordExcerpt(text: String, style: androidx.compose.ui.text.TextStyle, color: androidx.compose.ui.graphics.Color, maxLines: Int) {
+    var shown by remember(text) { mutableStateOf(text) }
+    Text(shown, style = style, color = color, maxLines = maxLines, overflow = TextOverflow.Clip,
+        onTextLayout = { r ->
+            if (shown == text && r.hasVisualOverflow) {
+                val end = r.getLineEnd(maxLines - 1, visibleEnd = true)
+                // Leave room for the ellipsis, then back up to the last whole word.
+                val cut = text.substring(0, (end - 1).coerceAtLeast(1))
+                val word = cut.lastIndexOf(' ').takeIf { it > 0 } ?: cut.length
+                shown = text.substring(0, word).trimEnd(' ', ',', ';', ':', '.', '-', '—') + "…"
+            }
+        })
 }

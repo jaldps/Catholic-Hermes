@@ -65,6 +65,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.requiredHeight
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionInParent
@@ -1361,7 +1365,8 @@ fun RosaryScreen(
     val transport: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().background(p.canvas).testTag("prayer_transport")
             .padding(bottom = if (landscape) 0.dp else insets.calculateBottomPadding() + 2.dp)) {
-            AppDivider()
+            // Catholic1 landscape: the rule runs under the prayer card only, not under the bead strip.
+            if (c1l) Box(Modifier.padding(start = 12.dp, end = 48.dp)) { AppDivider() } else AppDivider()
             CatholicRosaryTransport(
                 lang, spec, narration.isSpeaking, index > 0, index < guide.steps.lastIndex,
                 onPrevious = { go(index - 1) }, onNext = { go(index + 1) },
@@ -1386,7 +1391,12 @@ fun RosaryScreen(
                 lang, title, subtitle, spec,
                 selectedMysteryType.displayName.get(lang).takeIf { isRosary },
                 panelBack, artwork, onPickMysteries, reelAndCount,
-                meditation = if (step.meditation != null || step.mysteryReflection != null) ({ LandscapeMeditation(step, lang) }) else null
+                decades = if (labelInDecade) step.section to guide.decadeCount else null,
+                meditation = run {
+                    // The decade's meditation stays in view for every prayer of the decade, not only on the announcement.
+                    val source = if (labelInDecade) guide.steps.firstOrNull { it.section == step.section && (it.meditation != null || it.mysteryReflection != null) } ?: step else step
+                    if (source.meditation != null || source.mysteryReflection != null) ({ LandscapeMeditation(source, lang) }) else null
+                }
             )
         }
     ) {
@@ -1405,8 +1415,14 @@ fun RosaryScreen(
                             guide.steps.filter { it.section == step.section }.map { it.bead }.distinct().sorted()
                         }
                         val at = stripBeads.indexOf(step.bead).coerceAtLeast(0)
-                        Box(Modifier.width(40.dp).fillMaxHeight()
+                        // The strand starts at the card's top edge: the reel centres the bead in hand, so the box is
+                        // shifted up (and made taller) until the first beads sit at the top, then it centres as usual.
+                        BoxWithConstraints(Modifier.width(40.dp).fillMaxHeight().clipToBounds()
                             .padding(top = appSafeInsets().top + 4.dp, bottom = 16.dp, end = 8.dp)) {
+                            val avail = maxHeight
+                            val hand = minOf(avail / 2, 16.dp + 24.dp * at)
+                            val reelHeight = (avail - hand) * 2
+                            Box(Modifier.requiredHeight(reelHeight).offset(y = hand * 2 - avail)) {
                             BeadReel(
                                 beads = stripBeads.map { guide.beads[it].kind }, activeBead = at,
                                 onSelectBead = { local ->
@@ -1415,7 +1431,8 @@ fun RosaryScreen(
                                     if (target != null) go(target)
                                     else if (bead == step.bead) playBeadFeedback(guide.beads[bead].kind == BeadKind.LARGE)
                                 },
-                                subStepCount = stepsOnBead.size, subStepIndex = stepsOnBead.indexOf(index).coerceAtLeast(0),
+                                // No sub-step pips: they read as stray dots; the step count says where the prayer is.
+                                subStepCount = 1, subStepIndex = 0,
                                 style = BeadStyle(stripBeads.map { beadStyle.color(it) },
                                     stripBeads.indices.filter { stripBeads[it] in beadStyle.dimmed }.toSet()),
                                 orientation = androidx.compose.foundation.gestures.Orientation.Vertical,
@@ -1431,6 +1448,7 @@ fun RosaryScreen(
                                     )
                                 }
                             )
+                            }
                         }
                     }
                 }
@@ -1628,6 +1646,7 @@ private fun LandscapeRosaryContext(
     lang: AppLanguage, title: String, subtitle: String?, spec: DevotionSpec, mysterySet: String?,
     back: Pair<String, () -> Unit>?, artwork: @Composable () -> Unit,
     onPickMysteries: (() -> Unit)?, reelAndCount: @Composable () -> Unit,
+    decades: Pair<Int, Int>? = null,
     meditation: (@Composable () -> Unit)? = null
 ) {
     val safe = appSafeInsets()
@@ -1648,17 +1667,19 @@ private fun LandscapeRosaryContext(
             Column(Modifier.fillMaxSize().padding(start = start, end = 8.dp)
                 .rosaryScrollFade(scroll.canScrollForward, 16.dp)
                 .verticalScroll(scroll).testTag("rosary_context_scroll")) {
-                Row(
-                    Modifier.fillMaxWidth().padding(bottom = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(9.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    artwork()
-                    Column(Modifier.weight(1f)) {
-                        Text(title, style = styles.headline, color = p.textPrimary,
-                            modifier = Modifier.testTag(spec.heroTitleTag).semantics { heading() })
-                        subtitle?.let { Text(it, style = styles.footnote, color = p.textSecondary,
-                            modifier = Modifier.padding(top = 3.dp)) }
+                // The thumbnail on its own row, top-aligned; the title then has the full 232 dp.
+                Box(Modifier.padding(bottom = 8.dp)) { artwork() }
+                Text(title, style = styles.title3, color = p.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.fillMaxWidth().testTag(spec.heroTitleTag).semantics { heading() })
+                subtitle?.let { Text(it, style = styles.footnote, color = p.textSecondary,
+                    modifier = Modifier.padding(top = 3.dp, bottom = 8.dp)) }
+                if (decades != null) {
+                    val (now, total) = decades
+                    Row(Modifier.fillMaxWidth().padding(bottom = 6.dp).testTag("rosary_decades_progress").semantics(mergeDescendants = true) {
+                        contentDescription = lang.pick("Década $now de $total", "Decade $now of $total", "Dezena $now de $total")
+                    }, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        for (i in 1..total) Box(Modifier.weight(1f).height(4.dp).clip(CircleShape)
+                            .background(if (i <= now) p.accent else p.hairline))
                     }
                 }
                 if (mysterySet != null && onPickMysteries != null) {
@@ -1708,11 +1729,18 @@ private fun Modifier.rosaryScrollFade(canScroll: Boolean, fade: Dp): Modifier = 
     }
 
 @Composable
-private fun RosaryScrollHint(visible: Boolean, height: Dp, tag: String) {
+private fun RosaryScrollHint(visible: Boolean, height: Dp, tag: String, label: String = "", onClick: (() -> Unit)? = null) {
     if (visible) {
         val p = LocalAppDesign.current.palette
-        Box(Modifier.fillMaxSize().testTag(tag).clearAndSetSemantics {}, contentAlignment = Alignment.BottomEnd) {
+        if (onClick == null) Box(Modifier.fillMaxSize().testTag(tag).clearAndSetSemantics {}, contentAlignment = Alignment.BottomEnd) {
             Icon(Icons.Rounded.KeyboardArrowDown, null, tint = p.textSecondary, modifier = Modifier.padding(end = 4.dp, bottom = 2.dp).size(16.dp))
+        } else Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomEnd) {
+            // A 48 dp touch target around the small chevron: it scrolls the prayer one page.
+            Box(Modifier.size(48.dp).clickable(role = Role.Button, onClick = onClick).testTag(tag).semantics {
+                contentDescription = label
+            }, contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.KeyboardArrowDown, null, tint = p.textSecondary, modifier = Modifier.size(20.dp))
+            }
         }
     }
 }
@@ -1746,7 +1774,11 @@ private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguag
                         footer?.invoke()
                     }
                 }
-                RosaryScrollHint(scroll.canScrollForward, 24.dp, "prayer_scroll_hint")
+                val hintScope = rememberCoroutineScope()
+                RosaryScrollHint(scroll.canScrollForward, 24.dp, "prayer_scroll_hint",
+                    lang.pick("Seguir leyendo", "Keep reading", "Continuar a ler")) {
+                    hintScope.launch { scroll.animateScrollTo((scroll.value + scroll.viewportSize * 3 / 4).coerceAtMost(scroll.maxValue)) }
+                }
             }
         }
     }
@@ -1754,7 +1786,7 @@ private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguag
         // Same card geometry by day and by night, so the title never shifts: the night surface carries the washed art, the day one the plain surface.
         val shape = RoundedCornerShape(20.dp)
         Box(Modifier.fillMaxSize().padding(start = 12.dp, end = 8.dp, top = safe.top + 4.dp, bottom = 16.dp)
-            .clip(shape).background(if (nightCard) Color(0xFF1B2A40) else p.canvasTop).testTag("prayer_text_art")) {
+            .clip(shape).background(if (nightCard) Color(0xFF1B2A40) else p.groupedSurface).testTag("prayer_text_art")) {
             if (nightCard && artPath != null) {
                 // A tiny bitmap keeps the art a soft wash even where blur is unsupported.
                 val bitmap = rememberAssetBitmap(artPath, 20)
