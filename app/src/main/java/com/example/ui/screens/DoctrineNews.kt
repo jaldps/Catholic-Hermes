@@ -3,6 +3,9 @@ package com.example.ui.screens
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -157,6 +160,33 @@ internal fun ChurchesNewsRoot(
         }
     }
 
+    val loaded = news?.takeIf { it.items.isNotEmpty() }
+    if (com.example.ui.design.appIsLandscapePhone() && loaded != null) {
+        // Landscape phone: the featured story on the left and the rest of the news on the right, each scrolling on its
+        // own. Across the whole width the 16:9 featured card came out taller than the screen.
+        Row(Modifier.fillMaxSize().testTag("news_landscape")) {
+            Column(
+                Modifier.weight(0.46f).fillMaxHeight().verticalScroll(rememberScrollState())
+                    .padding(bottom = LocalBottomPad.current)
+            ) {
+                RootHeader(spec)
+                Spacer(Modifier.height(16.dp))
+                NewsFeature(loaded.items.first(), language) { context.openUri(loaded.items.first().link) }
+            }
+            LazyColumn(
+                state = state,
+                modifier = Modifier.weight(0.54f).fillMaxHeight(),
+                contentPadding = PaddingValues(top = 16.dp, bottom = LocalBottomPad.current)
+            ) {
+                newsItems(loaded, language, onRetry = { retry++ },
+                    onOpenSite = { context.openUri("https://www.vaticannews.va") }, showFeatured = false) { link ->
+                    context.openUri(link)
+                }
+            }
+        }
+        return
+    }
+
     LazyColumn(
         state = state,
         modifier = Modifier.fillMaxSize(),
@@ -177,6 +207,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.newsItems(
     language: AppLanguage,
     onRetry: () -> Unit,
     onOpenSite: () -> Unit,
+    showFeatured: Boolean = true,
     onOpenLink: (String) -> Unit
 ) {
     when {
@@ -279,7 +310,7 @@ private fun androidx.compose.foundation.lazy.LazyListScope.newsItems(
                 }
             }
             if (items.isNotEmpty()) {
-                item(key = "news_featured") {
+                if (showFeatured) item(key = "news_featured") {
                     NewsFeature(items.first(), language) { onOpenLink(items.first().link) }
                     Spacer(Modifier.height(20.dp))
                 }

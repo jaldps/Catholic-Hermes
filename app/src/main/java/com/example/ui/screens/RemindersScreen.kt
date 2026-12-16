@@ -53,6 +53,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -167,11 +168,13 @@ fun RemindersScreen(
     AppInlineTitle(title)
 
     var toast by remember { mutableStateOf<String?>(null) }
-    var sheetFor by remember { mutableStateOf<DevotionReminder?>(null) }
+    // Kept by id so the open reminder sheet survives turning the phone.
+    var sheetForId by rememberSaveable { mutableStateOf<String?>(null) }
+    val sheetFor = remember(sheetForId) { sheetForId?.let { id -> ReminderCatalog.DEFAULTS.firstOrNull { it.id == id } } }
     var gcalPending by remember { mutableStateOf<DevotionReminder?>(null) }
     var calendarRequest by remember {mutableStateOf<Triple<DevotionReminder,Int,Int>?>(null)}
     var gcalError by remember { mutableStateOf<Pair<DevotionReminder, String>?>(null) }
-    var novenaName by remember { mutableStateOf("") }
+    var novenaName by rememberSaveable { mutableStateOf("") }
 
     // Reminders that are ON by default must really be scheduled; idempotent.
     LaunchedEffect(languageCode) {
@@ -358,7 +361,7 @@ fun RemindersScreen(
                                 loaded = prefs != null && !readFailure,
                                 inCalendar = reminder.id in calendarEvents,
                                 lang = lang,
-                                onOpen = { if (!readFailure) sheetFor = reminder },
+                                onOpen = { if (!readFailure) sheetForId = reminder.id },
                                 onToggle = { onToggle(reminder, it) },
                                 showDivider = false
                             )
@@ -495,7 +498,7 @@ fun RemindersScreen(
                             loaded = prefs != null && !readFailure,
                             inCalendar = reminder.id in calendarEvents,
                             lang = lang,
-                            onOpen = { if (!readFailure) sheetFor = reminder },
+                            onOpen = { if (!readFailure) sheetForId = reminder.id },
                             onToggle = { onToggle(reminder, it) },
                             position = groupPosition(i, sorted.size)
                         )
@@ -624,7 +627,7 @@ fun RemindersScreen(
         val (h0, m0) = timeOf(open)
         var hour by remember(open) { mutableIntStateOf(h0) }
         var minute by remember(open) { mutableIntStateOf(m0) }
-        AppSheet(onDismiss = { sheetFor = null }, tag = "reminder_sheet") {
+        AppSheet(onDismiss = { sheetForId = null }, tag = "reminder_sheet") {
             Column(Modifier.padding(horizontal = design.spacing.gutter)) {
                 Text(open.title(languageCode), style = styles.title2, color = p.textPrimary)
                 Spacer(Modifier.height(2.dp))
@@ -664,7 +667,7 @@ fun RemindersScreen(
                     label = lang.pick3("Guardar", "Save", "Salvar"),
                     onClick = {
                         saveTime(open, hour, minute)
-                        sheetFor = null
+                        sheetForId = null
                     },
                     tag = "reminder_save"
                 )

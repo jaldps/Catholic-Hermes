@@ -876,11 +876,15 @@ fun AppTwoPane(
             androidx.compose.runtime.CompositionLocalProvider(
                 LocalHeaderPlacement provides if (landscape) AppHeaderPlacement.CompactBand else AppHeaderPlacement.InList,
                 LocalListArtStrip provides landscape) {
-                Box(Modifier.fillMaxWidth().layout { measurable, constraints ->
+                // The title band collapses as the list scrolls: it slides up by the scrolled amount and is clipped
+                // to what is left, so the search bar and the list never draw over a header that stayed in place.
+                // clipToBounds sits outside the layout, so it clips to the shrunken height, not the whole header.
+                Box(Modifier.fillMaxWidth().clipToBounds().layout { measurable, constraints ->
                     val child = measurable.measure(constraints.copy(minHeight = 0, maxHeight = androidx.compose.ui.unit.Constraints.Infinity))
                     artHeight = child.height.toFloat()
-                    layout(child.width, (child.height + artOffset).toInt().coerceAtLeast(0)) { child.placeRelative(0, 0) }
-                }.clipToBounds().testTag("list_art_strip")) { listHeader?.invoke() }
+                    val shift = artOffset.toInt().coerceIn(-child.height, 0)
+                    layout(child.width, child.height + shift) { child.placeRelative(0, shift) }
+                }.testTag("list_art_strip")) { listHeader?.invoke() }
             }
             if (search != null || onOpenFilters != null) Row(Modifier.fillMaxWidth().height(56.dp).padding(horizontal = 12.dp)
                 .testTag("list_sticky_bar"), verticalAlignment = Alignment.CenterVertically,

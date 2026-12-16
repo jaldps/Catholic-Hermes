@@ -11,6 +11,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -934,9 +935,11 @@ fun MainApp(
                         }
                     }
 
-                    AppDestination.FIRST_FRIDAYS -> com.example.ui.screens.FirstFridaysScreen(
-                        preferencesStore, currentLanguage, noticeSettings, onOpenReminders = { go(AppDestination.REMINDERS) }
-                    )
+                    AppDestination.FIRST_FRIDAYS -> LandscapeListColumn {
+                        com.example.ui.screens.FirstFridaysScreen(
+                            preferencesStore, currentLanguage, noticeSettings, onOpenReminders = { go(AppDestination.REMINDERS) }
+                        )
+                    }
 
                     AppDestination.BIBLE -> BibleScreen(
                         repository = repository,
@@ -999,11 +1002,13 @@ fun MainApp(
                         onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.MY_PATH, AppDestination.BOOKMARKS)) ({ pop() }) else null
                     )
 
-                    AppDestination.PILGRIMAGE_HABITS -> PilgrimageAndHabitsScreen(
-                        repository = repository,
-                        currentLanguage = currentLanguage,
-                        initialTab = pilgrimageInitialTab
-                    )
+                    AppDestination.PILGRIMAGE_HABITS -> LandscapeListColumn {
+                        PilgrimageAndHabitsScreen(
+                            repository = repository,
+                            currentLanguage = currentLanguage,
+                            initialTab = pilgrimageInitialTab
+                        )
+                    }
 
                     AppDestination.DOCTRINE -> DoctrineAndHistoryScreen(
                         repository = repository,
@@ -1069,10 +1074,12 @@ fun MainApp(
                         onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.HOME) && saintsInitialKey != null) ({ pop() }) else null
                     )
 
-                    AppDestination.PARISHES -> ParishFinderScreen(
-                        repository = repository,
-                        currentLanguage = currentLanguage
-                    )
+                    AppDestination.PARISHES -> LandscapeListColumn {
+                        ParishFinderScreen(
+                            repository = repository,
+                            currentLanguage = currentLanguage
+                        )
+                    }
 
                     AppDestination.CHURCHES_NEWS -> DoctrineAndHistoryScreen(
                         repository = repository,
@@ -1124,12 +1131,14 @@ fun MainApp(
                             com.example.data.notices.NoticeType.FIRST_FRIDAY_SATURDAY else null
                     )
 
-                    AppDestination.BEGINNER -> com.example.ui.screens.BeginnerJourneyScreen(
-                        currentLanguage = currentLanguage,
-                        onOpenBible = { onOpenBible("joh", 1, 35) },
-                        onOpenPrayer = { onOpenPrayer("our_father") },
-                        onOpenParishes = { go(AppDestination.PARISHES) }
-                    )
+                    AppDestination.BEGINNER -> LandscapeListColumn {
+                        com.example.ui.screens.BeginnerJourneyScreen(
+                            currentLanguage = currentLanguage,
+                            onOpenBible = { onOpenBible("joh", 1, 35) },
+                            onOpenPrayer = { onOpenPrayer("our_father") },
+                            onOpenParishes = { go(AppDestination.PARISHES) }
+                        )
+                    }
 
                     AppDestination.MORE -> MoreScreen(
                         currentLanguage = currentLanguage,
@@ -1396,3 +1405,20 @@ internal fun moreSections(
         )
     )
 }
+
+/**
+ * Landscape phone: a list screen with no two-column layout of its own stays in a centred column instead of
+ * stretching its rows across the whole width. Portrait and tablets are unchanged.
+ */
+@Composable
+private fun LandscapeListColumn(content: @Composable () -> Unit) {
+    if (!com.example.ui.design.appIsLandscapePhone()) {
+        content()
+        return
+    }
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier.widthIn(max = LandscapeListMaxWidth).fillMaxSize()) { content() }
+    }
+}
+
+private val LandscapeListMaxWidth = 600.dp

@@ -49,7 +49,7 @@ private val defaultNewsLoader: suspend (AppLanguage) -> NewsResult =
     { VaticanNewsFetcher().latest(it, limit = 25) }
 
 /** The list tabs that show their list and the chosen entry side by side on a wide window: Mary & Jesus (devotions) and Orders. */
-private val TWO_PANE_TABS = setOf(1, 3, 4)
+private val TWO_PANE_TABS = setOf(0, 1, 2, 3, 4)
 
 /** What a destination's list page is called and pictured as. */
 internal data class RootSpec(val asset: String, val title: String, val eyebrow: String)
@@ -193,7 +193,11 @@ fun DoctrineAndHistoryScreen(
     )
     // Until something is chosen, the detail pane shows the first entry of the list.
     val defaultEntry = if (!twoPane) null else when (initialTopTab) {
+        0 -> if (repository.theTenCommandments.isNotEmpty()) "cmd:0" else null
         1 -> repository.marianApparitions.firstOrNull()?.let { "devotion:${it.id}" }
+        2 -> if (repository.churchHistoryEpochs.isNotEmpty()) "epoch:0" else null
+        // 101 preguntas used to fall through to the first religious order here, so an order opened beside the questions.
+        3 -> if (repository.catholicQuestions.isNotEmpty()) "qa:0" else null
         else -> if (repository.religiousOrders.isNotEmpty()) "order:0" else null
     }
 
@@ -494,6 +498,68 @@ fun DoctrineAndHistoryScreen(
                                 )
                             }
                         }
+                    } else if (initialTopTab == 0 || initialTopTab == 2) {
+                        // Landscape phone: Doctrina and Historia keep their list beside the entry, like the other tabs.
+                        val listKeys = remember(repository, initialTopTab) {
+                            if (initialTopTab == 0) {
+                                repository.theTenCommandments.indices.map { "cmd:$it" } +
+                                    repository.churchPrecepts.indices.map { "prc:$it" } +
+                                    repository.capitalSinsVsVirtues.indices.map { "vice:$it" } +
+                                    gravityTitles(currentLanguage).indices.map { "grav:$it" } +
+                                    "didache_toc:0"
+                            } else {
+                                repository.churchHistoryEpochs.indices.map { "epoch:$it" } +
+                                    repository.churchSchisms.indices.map { "schism:$it" }
+                            }
+                        }
+                        val listState = rememberAppListDetailState(
+                            listKeys,
+                            initialKey = top?.takeIf { it in listKeys } ?: defaultEntry,
+                            key = "doctrine_list_detail_$initialTopTab"
+                        )
+                        LaunchedEffect(listState.selectedKey, listState.explicit) {
+                            if (listState.explicit) stack = listState.selectedKey.orEmpty()
+                        }
+                        LaunchedEffect(top) {
+                            if (top != null && top in listKeys && top != listState.selectedKey) listState.select(top)
+                        }
+                        AppTwoPane(
+                            state = listState,
+                            listHeader = { RootHeader(spec) },
+                            list = { headerItem ->
+                                saveable.SaveableStateProvider(key = "two_pane_list") {
+                                    if (initialTopTab == 0) {
+                                        MoralDoctrineRoot(
+                                            repository, currentLanguage, listNav, spec,
+                                            headerItem = headerItem,
+                                            onSelect = { listState.select(it) }
+                                        )
+                                    } else {
+                                        HistoryRoot(
+                                            repository, currentLanguage, listNav, spec,
+                                            headerItem = headerItem,
+                                            onSelect = { listState.select(it) }
+                                        )
+                                    }
+                                }
+                            },
+                            detail = {
+                                AnimatedContent(
+                                    targetState = stack,
+                                    transitionSpec = { fadeIn(tween(200)) togetherWith fadeOut(tween(120)) },
+                                    label = "doctrineDetailPane"
+                                ) { s ->
+                                    saveable.SaveableStateProvider(key = "two_pane_detail:$s") {
+                                        val entry = s.substringAfterLast('|').takeIf { it.isNotEmpty() } ?: defaultEntry
+                                        if (entry != null) {
+                                            EntryPage(entry, repository, currentLanguage, nav) {
+                                                stack = stack.split('|').filter { e -> e.isNotEmpty() }.dropLast(1).joinToString("|")
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        )
                     } else AppTwoPane(
                         list = {
                             saveable.SaveableStateProvider(key = "two_pane_list") {
