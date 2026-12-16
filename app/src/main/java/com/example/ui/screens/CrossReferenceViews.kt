@@ -566,7 +566,7 @@ fun CrossReferenceStudy(
                     focus = focus,
                     focusLabel = null,
                     bookLabel = { shortBookName(it, currentLanguage) },
-                    modifier = Modifier.fillMaxWidth().height(96.dp).padding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 2.dp)
+                    modifier = Modifier.fillMaxWidth().height(102.dp).padding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 8.dp)
                 )
                 if (verse == null && !summary.isNullOrBlank()) Text(
                     summary, style = styles.footnote, color = p.textSecondary,

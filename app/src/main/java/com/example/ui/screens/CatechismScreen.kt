@@ -260,9 +260,8 @@ private fun CccIndexPage(
                 // Landscape phone: the shared detail header, eyebrow over title2. The pane already sits below the status bar.
                 Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 4.dp, bottom = 8.dp)
                     .testTag("catechism_hero_photo")) {
-                    Text(lang.pick("de la Iglesia Católica", "of the Catholic Church", "da Igreja Católica"),
-                        style = styles.subhead, color = p.textSecondary)
-                    Text(lang.pick("Catecismo", "Catechism", "Catecismo"), style = styles.title2, color = p.textPrimary,
+                    Text(lang.pick("Catecismo de la Iglesia Católica", "Catechism of the Catholic Church", "Catecismo da Igreja Católica"),
+                        style = styles.title2.copy(lineBreak = androidx.compose.ui.text.style.LineBreak.Heading), color = p.textPrimary,
                         modifier = Modifier.semantics { heading() })
                 }
             } else AppDetailHeader(

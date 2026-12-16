@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -311,12 +312,13 @@ private fun TrackOverviewView(
     // The one featured card (CATHOLIC1.md §5.3): the course under way, begun and not finished.
     val underWay = tracks.firstOrNull { t -> t.lessons.count { completedLessonIds.contains(it.id) }.let { it > 0 && it < t.lessons.size } }
 
+    val twoUp = com.example.ui.design.appIsLandscapePhone()
     LazyColumn(Modifier.fillMaxSize().padding(bottom = bottom - 32.dp).testTag("study_overview_page"), contentPadding = PaddingValues(bottom = 32.dp)) {
         header()
 
         // Owner, 30-nov: the courses as one handsome dropdown — the chosen course with its ring,
         // and a menu that lists every course with its own progress.
-        item(key = "study_tracks") {
+        val picker: @Composable () -> Unit = {
             CoursePicker(
                 tracks = tracks,
                 selectedIndex = selectedTrackIndex,
@@ -326,12 +328,26 @@ private fun TrackOverviewView(
                 onSelect = onSelectTrack
             )
         }
-
-        item(key = "study_faith_paths") {
+        val faithPaths: @Composable () -> Unit = {
             FaithPathsEntry(repository, currentLanguage, onOpenCatechism) { id ->
                 tracks.asSequence().flatMap { it.lessons.asSequence() }
                     .firstOrNull { it.id == id }?.let(onSelectLesson)
             }
+        }
+        if (twoUp) {
+            // Landscape phone: the course picker and the faith paths side by side instead of two 770 dp stretched cards.
+            item(key = "study_tracks") {
+                Row(Modifier.fillMaxWidth().padding(end = design.spacing.gutter), verticalAlignment = Alignment.Top) {
+                    Box(Modifier.weight(1f)) { picker() }
+                    Spacer(Modifier.width(4.dp))
+                    Box(Modifier.weight(1f).offset(y = -design.spacing.cardGap)) { faithPaths() }
+                }
+            }
+        } else {
+            // Owner, 30-nov: the courses as one handsome dropdown — the chosen course with its ring,
+            // and a menu that lists every course with its own progress.
+            item(key = "study_tracks") { picker() }
+            item(key = "study_faith_paths") { faithPaths() }
         }
 
         item(key = "study_track_head") {
@@ -616,42 +632,51 @@ private fun LessonDetailView(
             val lessonEyebrow = currentLanguage.pick("Lección ${lesson.lessonNumber}", "Lesson ${lesson.lessonNumber}", "Lição ${lesson.lessonNumber}")
             // The common detail header: portrait under the banner, a phone on its side as eyebrow over title2.
             AppDetailHeader(title = lesson.title.get(currentLanguage), eyebrow = lessonEyebrow, titleTag = "study_lesson_title")
+            val phoneLesson = com.example.ui.design.appIsLandscapePhone()
+            val toggleButton: @Composable () -> Unit = {
+            // Done / not done, one tap either way.
+            Row(
+                Modifier
+                    .heightIn(min = 48.dp)
+                    .lumenPress({ onToggleComplete(notesText) }, 0.96f)
+                    .then(
+                        if (isCompleted) Modifier.clip(RoundedCornerShape(percent = 50)).background(p.success)
+                        else Modifier.border(1.5.dp, p.brand, RoundedCornerShape(percent = 50))
+                    )
+                    .semantics { stateDescription = if (isCompleted) currentLanguage.pick("Completada", "Completed", "Concluída") else "" }
+                    .testTag("toggle_lesson_complete_button")
+                    .padding(horizontal = 14.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Icon(
+                    Icons.Filled.Check, null,
+                    tint = if (isCompleted) androidx.compose.ui.graphics.Color.White else p.textSecondary,
+                    modifier = Modifier.size(16.dp)
+                )
+                Spacer(Modifier.width(6.dp))
+                Text(
+                    if (isCompleted) currentLanguage.pick("Completada", "Completed", "Concluída")
+                    else currentLanguage.pick("Marcar como hecha", "Mark as done", "Marcar como feita"),
+                    style = styles.subhead.copy(fontWeight = FontWeight.Medium),
+                    color = if (isCompleted) androidx.compose.ui.graphics.Color.White else p.textPrimary
+                )
+            }
+            }
+            val refText = rangeDash(scriptureLabel)
+            val minutesText = lesson.estimatedMinutes?.let { minutes ->
+                currentLanguage.pick("Unos $minutes minutos, a tu ritmo", "About $minutes minutes, at your pace", "Cerca de $minutes minutos, no seu ritmo")
+            }
+            val minutesShort = lesson.estimatedMinutes?.let { minutes ->
+                currentLanguage.pick("Unos $minutes minutos", "About $minutes minutes", "Cerca de $minutes minutos")
+            }
             Column(Modifier.padding(horizontal = inset).padding(top = 4.dp)) {
-                Column {
-                    // Done / not done, one tap either way.
-                    Row(
-                        Modifier
-                            .heightIn(min = 48.dp)
-                            .lumenPress({ onToggleComplete(notesText) }, 0.96f)
-                            .then(
-                                if (isCompleted) Modifier.clip(RoundedCornerShape(percent = 50)).background(p.success)
-                                else Modifier.border(1.5.dp, p.brand, RoundedCornerShape(percent = 50))
-                            )
-                            .semantics { stateDescription = if (isCompleted) currentLanguage.pick("Completada", "Completed", "Concluída") else "" }
-                            .testTag("toggle_lesson_complete_button")
-                            .padding(horizontal = 14.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            Icons.Filled.Check, null,
-                            tint = if (isCompleted) androidx.compose.ui.graphics.Color.White else p.textSecondary,
-                            modifier = Modifier.size(16.dp)
-                        )
-                        Spacer(Modifier.width(6.dp))
-                        Text(
-                            if (isCompleted) currentLanguage.pick("Completada", "Completed", "Concluída")
-                            else currentLanguage.pick("Marcar como hecha", "Mark as done", "Marcar como feita"),
-                            style = styles.subhead.copy(fontWeight = FontWeight.Medium),
-                            color = if (isCompleted) androidx.compose.ui.graphics.Color.White else p.textPrimary
-                        )
-                    }
+                if (!phoneLesson) {
+                    Column { toggleButton() }
+                    Spacer(Modifier.height(12.dp))
+                    Text(refText, style = styles.subhead, color = p.textSecondary)
+                    minutesText?.let { Text(it, style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 8.dp)) }
+                    Spacer(Modifier.height(16.dp))
                 }
-                Spacer(Modifier.height(12.dp))
-                Text(rangeDash(scriptureLabel), style = styles.subhead, color = p.textSecondary)
-                lesson.estimatedMinutes?.let { minutes ->
-                    Text(currentLanguage.pick("Unos $minutes minutos, a tu ritmo", "About $minutes minutes, at your pace", "Cerca de $minutes minutos, no seu ritmo"), style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 8.dp))
-                }
-                Spacer(Modifier.height(16.dp))
                 val lessonLinks = listOfNotNull(
                     Triple("lesson_jump_read", currentLanguage.pick("Leer", "Read", "Ler"), 1) to Icons.AutoMirrored.Outlined.MenuBook,
                     Triple("lesson_jump_understand", currentLanguage.pick("Comprender", "Understand", "Compreender"), if (lesson.historicalContext != null || lesson.teachingSections.isNotEmpty()) 2 else sourceIndex) to Icons.Outlined.Lightbulb,
@@ -660,20 +685,32 @@ private fun LessonDetailView(
                     Triple("lesson_jump_pray", currentLanguage.pick("Orar", "Pray", "Rezar"), prayerIndex) to Icons.Outlined.VolunteerActivism,
                     Triple("lesson_jump_notes", currentLanguage.pick("Mis notas", "My notes", "Minhas notas"), prayerIndex + 1) to Icons.Outlined.EditNote
                 )
+                val contentsChip: @Composable () -> Unit = {
                 AppMenuChip(
-                    label = currentLanguage.pick("Contenido de la lección", "Lesson contents", "Conteúdo da lição"),
-                    icon = Icons.Outlined.FormatListBulleted,
-                    tag = "lesson_section_picker",
-                    items = lessonLinks.mapIndexed { n, (link, icon) ->
-                        val (tag, label, index) = link
-                        AppMenuItem(
-                            label = "${n + 1} · $label",
-                            icon = icon,
-                            tag = tag,
-                            onClick = { sectionScope.launch { listState.animateScrollToItem(index) } }
-                        )
+                        label = currentLanguage.pick("Contenido de la lección", "Lesson contents", "Conteúdo da lição"),
+                        icon = Icons.Outlined.FormatListBulleted,
+                        tag = "lesson_section_picker",
+                        items = lessonLinks.mapIndexed { n, (link, icon) ->
+                            val (tag, label, index) = link
+                            AppMenuItem(
+                                label = "${n + 1} · $label",
+                                icon = icon,
+                                tag = tag,
+                                onClick = { sectionScope.launch { listState.animateScrollToItem(index) } }
+                            )
+                        }
+                    )
+                }
+                if (phoneLesson) {
+                    // Landscape phone: reference and duration on one line, the contents pill beside it, the done toggle trailing.
+                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(listOfNotNull(refText, minutesShort).joinToString(" · "), style = styles.subhead, color = p.textSecondary, modifier = Modifier.weight(1f))
+                        Spacer(Modifier.width(12.dp))
+                        contentsChip()
+                        Spacer(Modifier.width(12.dp))
+                        toggleButton()
                     }
-                )
+                } else contentsChip()
             }
         }
 

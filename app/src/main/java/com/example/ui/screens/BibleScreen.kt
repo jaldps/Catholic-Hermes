@@ -242,18 +242,18 @@ private val ReadingInset = 24.dp
  * leaving half a line cut hard under it. Portrait and tablet are untouched.
  */
 @Composable
-internal fun Modifier.landscapeTopFade(fromScreenTop: Boolean = true, active: Boolean = true): Modifier {
+internal fun Modifier.landscapeTopFade(fromScreenTop: Boolean = true, active: Boolean = true, fadeLength: Dp = 16.dp): Modifier {
     if (!appIsLandscapePhone() || !active) return this
     val density = LocalDensity.current
     val start = if (fromScreenTop) with(density) { appScreenInsets().calculateTopPadding().toPx() } else 0f
-    val fade = with(density) { 16.dp.toPx() }
+    val fade = with(density) { fadeLength.toPx() }
     return this
         .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
         .drawWithContent {
             drawContent()
             drawRect(
                 androidx.compose.ui.graphics.Brush.verticalGradient(
-                    0f to Color.Transparent, 1f to Color.Black, startY = start, endY = start + fade
+                    0f to Color.Transparent, (if (fadeLength > 16.dp) 0.4f else 0f) to Color.Transparent, 1f to Color.Black, startY = start, endY = start + fade
                 ),
                 size = androidx.compose.ui.geometry.Size(size.width, start + fade),
                 blendMode = androidx.compose.ui.graphics.BlendMode.DstIn
@@ -1147,7 +1147,7 @@ private fun BookDirectory(
                     leadItems()
                     formationItems()
                 }
-                LazyColumn(state = mainState, modifier = Modifier.weight(if (searching) 1f else 0.56f).fillMaxHeight().landscapeTopFade(false, mainState.canScrollBackward).then(if (searching) Modifier else Modifier.landscapeSeam(true)).testTag("bible_book_directory"), contentPadding = contentPadding) {
+                LazyColumn(state = mainState, modifier = Modifier.weight(if (searching) 1f else 0.56f).fillMaxHeight().landscapeTopFade(false, mainState.canScrollBackward, fadeLength = 32.dp).then(if (searching) Modifier else Modifier.landscapeSeam(true)).testTag("bible_book_directory"), contentPadding = contentPadding) {
                     mainItems()
                     verseItems()
                 }
@@ -1268,7 +1268,7 @@ private fun ContinueReadingCard(
         )
         // The chevron says the card opens the chapter; the disc only plays it.
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(title, style = styles.title2, color = p.textPrimary, modifier = Modifier.weight(1f).testTag("bible_continue_title"))
+            Text(title, style = if (appIsLandscapePhone()) styles.title2.copy(lineBreak = androidx.compose.ui.text.style.LineBreak.Heading) else styles.title2, color = p.textPrimary, modifier = Modifier.weight(1f).testTag("bible_continue_title"))
             Spacer(Modifier.width(10.dp))
             AppChevron()
         }
@@ -2967,7 +2967,7 @@ private fun MissalLesson(
     val styles = LocalAppTextStyles.current
     // Each lesson on its own opaque reading sheet, held to the reading measure.
     val phone = appIsLandscapePhone()
-    Box(Modifier.fillMaxWidth().padding(top = if (phone) 4.dp else 16.dp), contentAlignment = Alignment.TopCenter) {
+    Box(Modifier.fillMaxWidth().padding(top = if (phone) 0.dp else 16.dp), contentAlignment = Alignment.TopCenter) {
         AppCard(Modifier.widthIn(max = sheetWidth).padding(horizontal = design.spacing.gutter)) {
             // Landscape phone: label, reference and heading are one block, the Bible link a tonal chip at its end.
             Row(verticalAlignment = Alignment.Top) {
