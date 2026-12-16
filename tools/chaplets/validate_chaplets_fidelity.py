@@ -12,6 +12,19 @@ import unicodedata
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 ASSETS = ROOT / "app/src/main/assets/chaplets"
 SOURCES = ROOT / "docs/content/coronillas/sources"
+# A step marked «liturgicalText» carries a liturgical prayer of the app in full where the source
+# only quotes part of it (the Holy Spirit Rosary opens with a few stanzas of the Pentecost Sequence;
+# the owner asked for the complete Sequence, 16-dic-2026). It must match that prayer word for word.
+def app_prayer_texts() -> dict:
+    texts = {}
+    for f in sorted((ROOT / "app/src/main/assets/prayers").glob("*.json")):
+        data = json.loads(f.read_text(encoding="utf-8"))
+        for p in data if isinstance(data, list) else data.get("prayers", []):
+            if isinstance(p, dict) and "id" in p:
+                texts[p["id"]] = p.get("leaderText") or {}
+    return texts
+
+
 CANONICAL = set(re.findall(r'id = "([a-z_0-9]+)"', (ROOT / "app/src/main/java/com/example/data/repository/PrayerAndNovenaData.kt").read_text(encoding="utf-8")))
 GROUP = {
     "es": "Se reza en conjunto",
@@ -57,6 +70,9 @@ def source_lang(source_id: str) -> str:
     return "es" if source_id.startswith(("IVE-", "HZ-")) else "en"
 
 
+PRAYER_TEXTS = app_prayer_texts()
+
+
 def main() -> int:
     errors = []
     totals = {"files": 0, "steps": 0, "prayerRefs": 0, "vr": 0, "group": 0}
@@ -85,6 +101,13 @@ def main() -> int:
                         errors.append(f"{tag}.{role}: voice prefix must not be in the text")
                     if src_text and len(norm(text)) >= 25 and norm(text)[:40] not in src_text:
                         errors.append(f"{tag}.{role}: source text not found verbatim")
+            liturgical = step.get("liturgicalText")
+            if liturgical:
+                if liturgical not in PRAYER_TEXTS:
+                    errors.append(f"{tag}: unknown liturgicalText {liturgical}")
+                elif any((step.get("text") or {}).get(l) != PRAYER_TEXTS[liturgical].get(l) for l in ("es", "en", "pt")):
+                    errors.append(f"{tag}: text differs from the app's {liturgical}")
+                continue
             text = step.get("text") or {}
             literal = norm(as_source(text.get(lang, ""), lang))
             if literal:

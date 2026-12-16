@@ -252,5 +252,5 @@ Alcance pedido: las anotaciones, comentarios y promesas van siempre al pie, desp
 - Validadores de coronillas, oraciones, ocasiones, órdenes y devociones: sin errores nuevos.
 - Corona de San Miguel (Raccolta, inglés): «an suffer us» corregido a «and suffer us», errata de la transcripción.
 - Las 51 oraciones de devociones tienen los tres idiomas y terminan en «Amén».
-- Pendiente de decisión: el Rosario del Espíritu Santo abre con un fragmento de la Secuencia de Pentecostés que termina en «…», tal como lo trae la fuente (IVE). Puede sustituirse por la Secuencia completa, que ya está en la app.
+- Rosario del Espíritu Santo: la fuente (IVE) abre con un fragmento de la Secuencia de Pentecostés que termina en «…». Por decisión del propietario, ahora se reza la Secuencia completa, con el mismo texto litúrgico de `veni_sancte_spiritus_sequence` (ES, EN, PT). El paso lleva `liturgicalText` y el validador de fidelidad comprueba que coincide palabra por palabra con esa oración. No hay otras coronillas ni devociones con fragmentos de la Secuencia.
 - Ya existía antes de esta fase: el validador de fidelidad de coronillas marca dos pasos de «24 Glorias a Santa Teresita» porque la transcripción guardada es de Hozana y la coronilla sigue el tríptico de la Fundación La Santa Faz.

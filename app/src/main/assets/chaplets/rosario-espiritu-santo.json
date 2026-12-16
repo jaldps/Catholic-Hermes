@@ -82,10 +82,11 @@
   {
    "bead": null,
    "text": {
-    "es": "Lave lo que esté manchado, Riegue lo que esté reseco, Sane lo que esté enfermo, Doblegue lo que esté rígido, Caliente lo que esté frío, Enderece lo que esté desviado, y dé los Siete Santos Dones…",
-    "en": "Wash what is stained, water what is dry, heal what is sick, bend what is rigid, warm what is cold, straighten what is crooked, and give the Seven Holy Gifts…",
-    "pt": "Lava o que está manchado, rega o que está seco, sana o que está doente, dobra o que está rígido, aquece o que está frio, endireita o que está desviado, e dá os Sete Santos Dons…"
-   }
+    "es": "Ven, Espíritu divino,\nmanda tu luz desde el cielo.\nPadre amoroso del pobre;\ndon, en tus dones espléndido;\nluz que penetra las almas;\nfuente del mayor consuelo.\n\nVen, dulce huésped del alma,\ndescanso de nuestro esfuerzo,\ntregua en el duro trabajo,\nbrisa en las horas de fuego,\ngozo que enjuga las lágrimas\ny reconforta en los duelos.\n\nEntra hasta el fondo del alma,\ndivina luz, y enriquécenos.\nMira el vacío del hombre,\nsi tú le faltas por dentro;\nmira el poder del pecado,\ncuando no envías tu aliento.\n\nRiega la tierra en sequía,\nsana el corazón enfermo,\nlava las manchas, infunde\ncalor de vida en el hielo,\ndoma el espíritu indómito,\nguía al que tuerce el sendero.\n\nReparte tus siete dones,\nsegún la fe de tus siervos;\npor tu bondad y tu gracia,\ndale al esfuerzo su mérito;\nsalva al que busca salvarse\ny danos tu gozo eterno.",
+    "en": "Come, Holy Spirit, come!\nAnd from your celestial home\nshed a ray of light divine!\nCome, Father of the poor!\nCome, source of all our store!\nCome, within our bosoms shine.\n\nYou, of comforters the best;\nyou, the soul’s most welcome guest;\nsweet refreshment here below;\nin our labor, rest most sweet;\ngrateful coolness in the heat;\nsolace in the midst of woe.\n\nO most blessed Light divine,\nshine within these hearts of yours,\nand our inmost being fill!\nWhere you are not, we have naught,\nnothing good in deed or thought,\nnothing free from taint of ill.\n\nHeal our wounds, our strength renew;\non our dryness pour your dew;\nwash the stains of guilt away:\nbend the stubborn heart and will;\nmelt the frozen, warm the chill;\nguide the steps that go astray.\n\nOn the faithful, who adore\nand confess you, evermore\nin your sevenfold gift descend;\ngive them virtue’s sure reward;\ngive them your salvation, Lord;\ngive them joys that never end.\nAmen. Alleluia.",
+    "pt": "Vinde, Santo Espírito,\ne do céu mandai\nluminoso raio.\n\nVinde, pai dos pobres,\ndoador dos dons,\nluz dos corações.\n\nGrande defensor,\nem nós habitais\ne nos confortais.\n\nNa fadiga, pouso,\nno ardor, brandura\ne na dor, ternura.\n\nÓ luz venturosa,\nque vossos clarões\nencham os corações.\n\nSem vosso poder,\nem qualquer vivente\nnada há de inocente.\n\nLavai o impuro\ne regai o seco,\ncurai o enfermo.\n\nDobrai a dureza,\naquecei o frio,\nlivrai do desvio.\n\nAos vossos fiéis\nque oram com vibrantes sons,\ndai os sete dons.\n\nDai virtude e prêmio\ne no fim dos dias\neterna alegria.\n\nAmém."
+   },
+   "liturgicalText": "veni_sancte_spiritus_sequence"
   },
   {
    "bead": 5,
@@ -191,7 +192,7 @@
    }
   }
  ],
- "notes": "Texto literal de IVE. Cada misterio enuncia el título, lee la cita bíblica y reza Padre Nuestro, 10 Avemarías y Gloria. El Gloria final se coloca en la cuenta grande del quinto misterio; la conclusión se expresa como rúbrica, no como meditación.",
+ "notes": "Texto literal de IVE, salvo la apertura: IVE cita solo unas estrofas de la Secuencia de Pentecostés y aquí se reza completa, con el texto litúrgico de la oración veni_sancte_spiritus_sequence. Cada misterio enuncia el título, lee la cita bíblica y reza Padre Nuestro, 10 Avemarías y Gloria. El Gloria final se coloca en la cuenta grande del quinto misterio; la conclusión se expresa como rúbrica, no como meditación.",
  "image": "rosario-espiritu-santo",
  "variables": [],
  "promise": null,
@@ -207,6 +208,10 @@
   {
    "title": "IVE · Rosarios y coronas",
    "url": "https://iveinarabic.org/es/rosarios-y-coronas/"
+  },
+  {
+   "title": "Misal Romano · Secuencia de Pentecostés (EWTN)",
+   "url": "https://www.ewtn.com/es/oracion/pentecostes-2022-secuencia"
   }
  ]
 }
