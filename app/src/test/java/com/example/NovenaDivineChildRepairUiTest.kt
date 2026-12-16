@@ -46,9 +46,6 @@ class NovenaDivineChildRepairUiTest {
         compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
         compose.onNodeWithTag("novena_day_editorial_note").assertExists()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertIsDisplayed()
-        compose.runOnIdle { assertEquals("", narrated) }
-        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
         compose.runOnIdle {
             assertEquals(novenaNarrationText(n.id,lang,n.days[3].prayer.en),narrated)
             assertFalse(narrated.contains(n.days[3].editorialNote.en))

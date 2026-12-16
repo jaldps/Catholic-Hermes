@@ -58,9 +58,6 @@ class NovenaMemorareLastDayTest {
         compose.onNodeWithTag("novena_day_pill_10").assertIsSelected()
         compose.onNodeWithTag("novena_listen_button").performClick()
         val dayTen = novena.days.last()
-        if (dayTen.requiresEditorialContext(lang)) {
-            compose.onNodeWithTag("novena_context_listen").performClick()
-        }
         compose.runOnIdle {
             val body = dayTen.prayer.es
             val memorare = "Acordaos, oh piadosísima Virgen María,"

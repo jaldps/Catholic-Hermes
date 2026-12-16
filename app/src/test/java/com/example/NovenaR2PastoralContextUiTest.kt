@@ -60,13 +60,9 @@ class NovenaR2PastoralContextUiTest {
             compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
             compose.onNodeWithText(note,useUnmergedTree=true).assertExists()
             capture(name)
+            compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
+            compose.onNode(hasText(note) and hasAnyAncestor(hasTestTag("novena_day_editorial_note")),useUnmergedTree=true).assertExists()
             compose.onNodeWithTag("novena_listen_button").performClick()
-            compose.onNode(hasText(note) and hasAnyAncestor(hasTestTag("novena_context_before_audio")),useUnmergedTree=true).assertExists()
-            compose.runOnIdle { assertEquals("",narrated) }
-            compose.onNodeWithTag("sheet_close").performClick()
-            compose.runOnIdle { assertEquals("",narrated) }
-            compose.onNodeWithTag("novena_listen_button").performClick()
-            compose.onNodeWithTag("novena_context_listen").performClick()
             compose.runOnIdle { assertEquals(d.prayer.get(lang.value),narrated); assertEquals(0,completed); narrated="" }
         }
         verify("r2-pastoral-salette-es-d3")
@@ -74,7 +70,6 @@ class NovenaR2PastoralContextUiTest {
         verify("r2-pastoral-salette-pt-d8")
         compose.runOnIdle { day.value=5 }
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertDoesNotExist()
         compose.runOnIdle { assertEquals(n.days[4].prayer.pt,narrated); assertEquals(0,completed) }
     }
 
@@ -93,10 +88,9 @@ class NovenaR2PastoralContextUiTest {
         compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
         compose.onNodeWithText(d.editorialNote.en,useUnmergedTree=true).assertExists()
         capture("r2-pastoral-philomena-en-d2")
+        compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
+        compose.onNode(hasText(d.editorialNote.en) and hasAnyAncestor(hasTestTag("novena_day_editorial_note")),useUnmergedTree=true).assertExists()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNode(hasText(d.editorialNote.en) and hasAnyAncestor(hasTestTag("novena_context_before_audio")),useUnmergedTree=true).assertExists()
-        compose.runOnIdle { assertEquals("",narrated) }
-        compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle { assertEquals(d.prayer.en,narrated); assertEquals(0,completed) }
     }
 }

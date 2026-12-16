@@ -63,11 +63,6 @@ class NovenaFivePrayerCycleUiTest {
         reveal(base + "_undo").performClick()
         reveal(base + "_value").assertTextEquals("4 / 5")
         compose.onNodeWithTag("novena_listen_button").performClick()
-        if (n.days.first().requiresEditorialContext(lang)) {
-            compose.onNodeWithTag("novena_context_before_audio").assertExists()
-            compose.runOnIdle { assertEquals("", narrated) }
-            compose.onNodeWithTag("novena_context_listen").performClick()
-        }
         compose.runOnIdle {
             val p = n.days.first().prayer.es.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)
             val f = commonPrayerText(CommonPrayer.OUR_FATHER, lang)

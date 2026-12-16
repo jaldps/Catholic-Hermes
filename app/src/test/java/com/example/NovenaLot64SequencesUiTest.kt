@@ -77,7 +77,6 @@ class NovenaLot64SequencesUiTest {
         reveal("novena_counter_5_value").assertTextEquals("0 / 3")
         reveal("novena_counter_4_value").assertTextEquals("3 / 3")
         compose.onNodeWithTag("novena_listen_button").performClick()
-        if(n.days.first().requiresEditorialContext(lang)) compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle {
             val raw=n.days.first().prayer.en
             assertEquals(novenaNarrationText(n.id,lang,raw),narrated)

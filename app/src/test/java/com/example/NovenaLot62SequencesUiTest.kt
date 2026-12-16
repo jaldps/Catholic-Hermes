@@ -82,7 +82,6 @@ class NovenaLot62SequencesUiTest {
         reveal(glory).performClick()
         reveal(glory).assertTextContains("Registrar:",substring=true)
         compose.onNodeWithTag("novena_listen_button").performClick()
-        if(n.days.first().requiresEditorialContext(lang)) compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle {
             assertEquals(n.days.first().prayer.es,narrated)
             assertEquals(setOf(9),completed.value)
@@ -116,7 +115,6 @@ class NovenaLot62SequencesUiTest {
         reveal("novena_counter_8_value").assertTextEquals("3 / 3")
         capture("lot62-john-paul-optional-en-130.png")
         compose.onNodeWithTag("novena_listen_button").performClick()
-        if(n.days.first().requiresEditorialContext(lang)) compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle {
             val raw=n.days.first().prayer.en
             assertEquals(novenaNarrationText(n.id,lang,raw),narrated)

@@ -66,7 +66,6 @@ class NovenaReviewedSequencesUiTest {
         reveal(first).performClick().assertTextContains("Registrar:",substring=true)
         reveal(third).assertTextContains("Rezado:",substring=true)
         compose.onNodeWithTag("novena_listen_button").performClick()
-        if(n.days.first().requiresEditorialContext(lang)) compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle {
             assertEquals(n.days.first().prayer.pt,narrated)
             assertEquals(setOf(9),completed.value)
@@ -99,7 +98,6 @@ class NovenaReviewedSequencesUiTest {
         reveal(counter+"_value").assertTextEquals("1 / 1")
         capture("lot59-annunciation-d275-en-130")
         compose.onNodeWithTag("novena_listen_button").performClick()
-        if(n.days.last().requiresEditorialContext(lang)) compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle {
             assertEquals(novenaNarrationText(n.id,lang,n.days.last().prayer.en),narrated)
             assertEquals(setOf(2,32,274),completed.value)

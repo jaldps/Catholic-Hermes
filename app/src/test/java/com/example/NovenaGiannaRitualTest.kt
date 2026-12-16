@@ -80,8 +80,8 @@ class NovenaGiannaRitualTest {
                 assertTrue(key, day.editorialSourceFor(lang)!!.contains("vatican.va"))
                 assertFalse(key, audio.any { it.contains(day.editorialNote.get(lang)) })
                 val note = day.editorialNote.get(lang)
-                val shared = novenaSharedPrayerText(raw, "Context", note, day.editorialSourceFor(lang), true)
-                assertTrue(key, shared.indexOf(note) in 0 until shared.indexOf(raw))
+                val shared = novenaSharedPrayerText(raw, "Context", note, day.editorialSourceFor(lang))
+                assertTrue(key, shared.startsWith(raw) && shared.indexOf(note) > raw.length)
                 val identity = novenaCounterIdentity(id, lang, day.dayNumber, raw, blocks)
                 assertTrue(key, ids.add(identity))
                 for (a in 0..1) for (b in 0..1) for (c in 0..3) {

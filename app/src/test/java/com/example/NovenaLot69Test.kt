@@ -71,7 +71,7 @@ class NovenaLot69Test {
                     for(ref in refs) assertTrue(note,note.contains(ref))
                     assertFalse(raw.contains(note))
                     assertEquals(raw,novenaNarrationText(id,lang,raw))
-                    assertEquals("Context\n\n"+note+"\n\n"+source+"\n\n"+raw,novenaSharedPrayerText(raw,"Context",note,source,true))
+                    assertEquals(raw+"\n\nContext\n\n"+note+"\n\n"+source,novenaSharedPrayerText(raw,"Context",note,source))
                     assertTrue(novenaCountBlocks(id,lang,parts(raw)).isEmpty())
                 }
                 println("LOT69_CONTEXT,"+file+","+id+","+lang.code+",9,prior_protection")

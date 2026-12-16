@@ -29,9 +29,9 @@
     },
     "promises": null,
     "miracles": {
-      "es": "Las tradiciones de favores se distinguen de una declaración eclesial sobre un milagro individual; no se incorpora aquí una lista de curaciones verificadas.",
-      "en": "Traditions of favours are distinct from an ecclesial declaration about an individual miracle; no list of verified healings is included here.",
-      "pt": "As tradições de graças se distinguem de uma declaração eclesial sobre um milagre individual; não se inclui aqui uma lista de curas verificadas."
+      "es": "Las tradiciones de favores recibidos forman parte de la devoción popular; no consta una declaración de la Iglesia sobre milagros concretos.",
+      "en": "Traditions of favours received belong to popular devotion; there is no record of a Church declaration on any specific miracle.",
+      "pt": "As tradições de graças recebidas fazem parte da devoção popular; não consta uma declaração da Igreja sobre milagres concretos."
     },
     "prayer": null,
     "region": "Americas",
@@ -335,9 +335,9 @@
     },
     "promises": null,
     "miracles": {
-      "es": "Los relatos de hallazgo y favores pertenecen a su tradición. No se incluye una declaración particular de milagro sin documento identificado.",
-      "en": "Accounts of discovery and favours belong to its tradition. No particular miracle declaration is included without an identified document.",
-      "pt": "Os relatos de encontro e graças pertencem à sua tradição. Não se inclui uma declaração particular de milagre sem documento identificado."
+      "es": "Los relatos del hallazgo y de los favores recibidos pertenecen a su tradición; no consta una declaración de la Iglesia sobre milagros concretos.",
+      "en": "Accounts of the discovery and of favours received belong to its tradition; there is no record of a Church declaration on any specific miracle.",
+      "pt": "Os relatos do encontro e das graças recebidas pertencem à sua tradição; não consta uma declaração da Igreja sobre milagres concretos."
     },
     "prayer": null,
     "region": "Europe",
@@ -457,9 +457,9 @@
     },
     "promises": null,
     "miracles": {
-      "es": "Las tradiciones de hallazgo y favores pertenecen a la historia devocional. No se incluyen curaciones particulares sin documentación canónica identificada.",
-      "en": "Traditions of discovery and favours belong to devotional history. No particular healings are included without identified canonical documentation.",
-      "pt": "As tradições de encontro e graças pertencem à história devocional. Não se incluem curas particulares sem documentação canônica identificada."
+      "es": "Las tradiciones del hallazgo y de los favores recibidos pertenecen a la historia devocional; no consta una declaración de la Iglesia sobre curaciones concretas.",
+      "en": "Traditions of the discovery and of favours received belong to devotional history; there is no record of a Church declaration on any specific healing.",
+      "pt": "As tradições do encontro e das graças recebidas pertencem à história devocional; não consta uma declaração da Igreja sobre curas concretas."
     },
     "prayer": null,
     "region": "Europe",

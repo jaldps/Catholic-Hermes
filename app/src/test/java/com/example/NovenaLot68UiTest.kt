@@ -80,7 +80,6 @@ class NovenaLot68UiTest {
         reveal(tag).assertTextContains("Registrar: Avemaría · 1 / 1")
         touch(tag)
         compose.onNodeWithTag("novena_listen_button").performClick()
-        if(n.days.first().requiresEditorialContext(AppLanguage.ES)) compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle {
             assertEquals(n.days.first().prayer.es,narrated)
             assertEquals(setOf(9),completed.value)
@@ -108,18 +107,15 @@ class NovenaLot68UiTest {
         compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
         compose.onNodeWithText(n.days[2].editorialNote.es,useUnmergedTree=true).assertExists()
         capture("lot68-knots-es-d3-context")
-        compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNode(hasText(n.days[2].editorialNote.es) and hasAnyAncestor(hasTestTag("novena_context_before_audio")),useUnmergedTree=true).assertExists()
-        compose.runOnIdle { assertEquals("",narrated) }
-        compose.onNodeWithTag("sheet_close").performClick()
-        compose.runOnIdle { assertEquals("",narrated) }
+        compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
+        compose.onNode(hasText(n.days[2].editorialNote.es) and hasAnyAncestor(hasTestTag("novena_day_editorial_note")),useUnmergedTree=true).assertExists()
         touch("novena_counter_4_add")
         reveal("novena_counter_6_value").assertTextEquals("0 / 2")
         compose.runOnIdle { day.value=7;lang.value=AppLanguage.PT }
         reveal("novena_counter_4_value").assertTextEquals("0 / 3")
+        compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
+        compose.onNode(hasText(n.days[6].editorialNote.pt) and hasAnyAncestor(hasTestTag("novena_day_editorial_note")),useUnmergedTree=true).assertExists()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNode(hasText(n.days[6].editorialNote.pt) and hasAnyAncestor(hasTestTag("novena_context_before_audio")),useUnmergedTree=true).assertExists()
-        compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle {
             assertEquals(n.days[6].prayer.pt,narrated)
             assertEquals(0,completions)
@@ -142,10 +138,9 @@ class NovenaLot68UiTest {
         compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
         compose.onNodeWithText(day.editorialNote.en,useUnmergedTree=true).assertExists()
         capture("lot68-esquipulas-en-context")
+        compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_editorial_note"))
+        compose.onNode(hasText(day.editorialNote.en) and hasAnyAncestor(hasTestTag("novena_day_editorial_note")),useUnmergedTree=true).assertExists()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNode(hasText(day.editorialNote.en) and hasAnyAncestor(hasTestTag("novena_context_before_audio")),useUnmergedTree=true).assertExists()
-        compose.runOnIdle { assertEquals("",narrated) }
-        compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle { assertEquals(day.prayer.en,narrated);assertEquals(0,completed) }
         val response=day.prayer.en.split(Regex("\\n\\s*\\n"))[10].trim()
         compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasText(response))

@@ -119,8 +119,8 @@ class NovenaReviewedWrittenBodiesTest {
             assertFalse(raw.contains(note))
             assertFalse(novenaNarrationText(n.id, lang, raw).contains(note))
             assertEquals(3, novenaCountBlocks(n.id, lang, paragraphs(raw)).single().steps.size)
-            val shared = novenaSharedPrayerText(raw, "Context", note, source, true)
-            assertTrue(shared.indexOf(note) in 0 until shared.indexOf(raw))
+            val shared = novenaSharedPrayerText(raw, "Context", note, source)
+            assertTrue(shared.startsWith(raw) && shared.indexOf(note) > raw.length)
         }
     }
 }

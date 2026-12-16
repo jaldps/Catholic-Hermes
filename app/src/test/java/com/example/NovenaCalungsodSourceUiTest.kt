@@ -66,7 +66,6 @@ class NovenaCalungsodSourceUiTest {
         reader.performScrollToNode(hasTestTag("novena_day_editorial_note"))
         compose.onNodeWithTag("novena_complete_external_edition").assertDoesNotExist()
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
         compose.runOnIdle {
             val raw = n.days[4].prayer.es
             val paragraphs = raw.split(Regex("\\n\\s*\\n")).map(String::trim).filter(String::isNotEmpty)

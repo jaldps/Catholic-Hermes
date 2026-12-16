@@ -74,7 +74,6 @@ class NovenaLot61SequencesUiTest {
         reveal(first).performClick()
         reveal(last).assertTextContains("Prayed",substring=true)
         compose.onNodeWithTag("novena_listen_button").performClick()
-        if(n.days.first().requiresEditorialContext(lang)) compose.onNodeWithTag("novena_context_listen").performClick()
         compose.runOnIdle {
             assertEquals(n.days.first().prayer.en,narrated)
             assertEquals(setOf(9),completed.value)

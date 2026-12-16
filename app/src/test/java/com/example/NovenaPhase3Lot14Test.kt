@@ -79,9 +79,9 @@ class NovenaPhase3Lot14Test {
                 assertEquals(expected.joinToString("\n\n"), audio)
                 assertEquals(1, paragraphs(audio).count { it == hail })
                 assertFalse(audio.contains(note))
-                val shared = novenaSharedPrayerText(prayer, "Context", note, day.editorialSourceUrl, true)
-                assertTrue(shared.startsWith("Context\n\n$note"))
-                assertTrue(shared.endsWith(prayer))
+                val shared = novenaSharedPrayerText(prayer, "Context", note, day.editorialSourceUrl)
+                assertTrue(shared.startsWith(prayer))
+                assertTrue(shared.contains("\n\nContext\n\n$note"))
             }
         }
     }

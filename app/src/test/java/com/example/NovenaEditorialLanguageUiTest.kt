@@ -27,7 +27,7 @@ import org.robolectric.annotation.GraphicsMode
 class NovenaEditorialLanguageUiTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
-    @Test fun portugueseBenedictUsesItsOwnWitnessAndRequiresContextBeforeAudio() {
+    @Test fun portugueseBenedictUsesItsOwnWitnessAndListensDirectly() {
         val n = NovenaCatalog { javaClass.classLoader!!.getResourceAsStream(it)!! }
             .preload("novena-a-san-benito-de-nursia")
         var opened = ""
@@ -51,14 +51,6 @@ class NovenaEditorialLanguageUiTest {
             assertEquals("https://books.google.es/books?id=Cv484Qbr79AC", opened)
         }
         compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertExists()
-        compose.runOnIdle { assertEquals("", narrated) }
-        compose.onNodeWithTag("sheet_close").assertIsDisplayed().performClick()
-        compose.runOnIdle { assertEquals("", narrated) }
-        compose.onNodeWithTag("novena_context_before_audio").assertDoesNotExist()
-        compose.onNodeWithTag("novena_listen_button").performClick()
-        compose.onNodeWithTag("novena_context_before_audio").assertExists()
-        compose.onNodeWithTag("novena_context_listen").assertIsDisplayed().performClick()
         compose.runOnIdle { assertEquals(n.days.first().prayer.pt, narrated) }
     }
 }

@@ -42,8 +42,8 @@ class NovenaR2P2ContextTest {
                     }
                     assertTrue(key, note.contains(ref))
                     if (id == "novena-a-santa-brigida-de-suecia") assertTrue(key, note.contains("Nostra aetate 4"))
-                    assertEquals(key, listOfNotNull("Context\n\n"+note,source,raw).joinToString("\n\n"),
-                        novenaSharedPrayerText(raw,"Context",note,source,true))
+                    assertEquals(key, listOfNotNull(raw,"Context\n\n"+note,source).joinToString("\n\n"),
+                        novenaSharedPrayerText(raw,"Context",note,source))
                     checked++
                 }
                 println("R2_P2_CONTEXT,$id,${lang.code},${days.size},prior_protection")

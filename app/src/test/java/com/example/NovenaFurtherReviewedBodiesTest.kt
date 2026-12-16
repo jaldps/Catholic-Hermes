@@ -174,8 +174,8 @@ class NovenaFurtherReviewedBodiesTest {
             if (d.dayNumber == 1) assertEquals(original, source) else assertTrue(source!!.contains("vatican.va"))
             assertTrue(raw.contains("Pierina De Micheli"))
             assertFalse(novenaNarrationText(n.id, lang, raw).contains(note))
-            val shared = novenaSharedPrayerText(raw,"Context",note,source,true)
-            assertTrue(shared.indexOf(note) in 0 until shared.indexOf(raw))
+            val shared = novenaSharedPrayerText(raw,"Context",note,source)
+            assertTrue(shared.startsWith(raw) && shared.indexOf(note) > raw.length)
         }
     }
 }
