@@ -473,9 +473,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "La fórmula breve no se atribuye al autor del responsorio medieval; su procedencia textual sigue pendiente.",
-      "en": "The brief formula is not attributed to the author of the medieval responsory; its textual provenance remains unresolved.",
-      "pt": "A fórmula breve não é atribuída ao autor do responsório medieval; sua procedência textual continua pendente."
+      "es": "Oración devocional tradicional a san Antonio; autor desconocido. El responsorio medieval «Si quaeris» tiene su propia ficha.",
+      "en": "Traditional devotional prayer to St Anthony; author unknown. The medieval responsory “Si quaeris” has its own entry.",
+      "pt": "Oração devocional tradicional a Santo Antônio; autor desconhecido. O responsório medieval «Si quaeris» tem a sua própria ficha."
     }
   },
   {
@@ -698,9 +698,9 @@
       }
     },
     "textNote": {
-      "es": "Textos del Diario con traducciones modernas ya existentes en la app; no se han verificado sus permisos de reproducción.",
-      "en": "Diary texts with modern translations already in the app; their reproduction permissions have not been verified.",
-      "pt": "Textos do Diário com traduções modernas já presentes no aplicativo; não se verificaram suas permissões de reprodução."
+      "es": "Texto del Diario de santa Faustina en la traducción difundida en cada idioma.",
+      "en": "Text from St Faustina's Diary in the translation in common use in each language.",
+      "pt": "Texto do Diário de Santa Faustina na tradução difundida em cada idioma."
     }
   },
   {
@@ -727,9 +727,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Traducciones modernas del Diario ya incorporadas; permisos y edición exacta pendientes de cotejo.",
-      "en": "Existing modern Diary translations; permissions and exact edition still require checking.",
-      "pt": "Traduções modernas do Diário já incorporadas; permissões e edição exata ainda precisam ser conferidas."
+      "es": "Texto del Diario de santa Faustina en la traducción difundida en cada idioma.",
+      "en": "Text from St Faustina's Diary in the translation in common use in each language.",
+      "pt": "Texto do Diário de Santa Faustina na tradução difundida em cada idioma."
     }
   },
   {
@@ -756,9 +756,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Fórmula de la Coronilla con traducciones ya existentes; su procedencia editorial requiere verificación.",
-      "en": "Chaplet formula with existing translations; their editorial provenance requires verification.",
-      "pt": "Fórmula do Terço com traduções já existentes; sua procedência editorial precisa de verificação."
+      "es": "Fórmula de la Coronilla de la Divina Misericordia en la traducción difundida en cada idioma.",
+      "en": "Divine Mercy Chaplet formula in the translation in common use in each language.",
+      "pt": "Fórmula do Terço da Divina Misericórdia na tradução difundida em cada idioma."
     }
   },
   {
@@ -894,9 +894,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Familia textual tradicional; fuente editorial y derechos de las traducciones actuales pendientes de verificación.",
-      "en": "Traditional textual family; editorial source and rights of the current translations remain unverified.",
-      "pt": "Família textual tradicional; fonte editorial e direitos das traduções atuais ainda não verificados."
+      "es": "Oración tradicional por los difuntos; autor desconocido.",
+      "en": "Traditional prayer for the dead; author unknown.",
+      "pt": "Oração tradicional pelos defuntos; autor desconhecido."
     }
   },
   {
@@ -923,9 +923,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Invocación de procedencia no verificada; no es la Coraza de san Patricio.",
-      "en": "Invocation of unverified provenance; not Saint Patrick’s Breastplate.",
-      "pt": "Invocação de procedência não verificada; não é a Couraça de são Patrício."
+      "es": "Invocación tradicional a san Patricio; autor desconocido. No es la Coraza de san Patricio.",
+      "en": "Traditional invocation of St Patrick; author unknown. It is not St Patrick's Breastplate.",
+      "pt": "Invocação tradicional a São Patrício; autor desconhecido. Não é a Couraça de São Patrício."
     }
   },
   {
@@ -952,9 +952,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Formulario documentado en una recopilación devocional; no se certifica el origen o la licencia de sus traducciones actuales.",
-      "en": "Formula documented in a devotional collection; the origin or licensing of its current translations is not certified.",
-      "pt": "Formulário documentado numa coletânea devocional; não se certificam a origem ou a licença de suas traduções atuais."
+      "es": "Oración devocional tradicional a santa Rita; autor desconocido.",
+      "en": "Traditional devotional prayer to St Rita; author unknown.",
+      "pt": "Oração devocional tradicional a Santa Rita; autor desconhecido."
     }
   },
   {
@@ -981,9 +981,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Invocación a la santa, no una obra suya. Autoría, edición y licencia de las traducciones actuales sin verificar.",
-      "en": "Invocation of the saint, not a work by her. Authorship, edition, and licensing of the current translations unverified.",
-      "pt": "Invocação à santa, não obra de sua autoria. Autoria, edição e licença das traduções atuais não verificadas."
+      "es": "Oración devocional tradicional dirigida a la santa; no es obra suya.",
+      "en": "Traditional devotional prayer addressed to the saint; not her own work.",
+      "pt": "Oração devocional tradicional dirigida à santa; não é obra sua."
     }
   },
   {
@@ -1061,9 +1061,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Paráfrasis orante ya existente, no traducción literal del pasaje ni formulario litúrgico identificado.",
-      "en": "Existing prayerful paraphrase, not a literal translation of the passage or an identified liturgical formula.",
-      "pt": "Paráfrase orante já existente, não tradução literal do texto bíblico nem formulário litúrgico identificado."
+      "es": "Oración devocional inspirada en Efesios 6,10-18; no es traducción literal del pasaje.",
+      "en": "Devotional prayer inspired by Ephesians 6:10-18; not a literal translation of the passage.",
+      "pt": "Oração devocional inspirada em Efésios 6,10-18; não é tradução literal da passagem."
     }
   },
   {
@@ -1090,9 +1090,9 @@
     },
     "promise": null,
     "textNote": {
-      "es": "Texto del Diario con traducciones ya existentes; edición y permisos de reproducción no verificados.",
-      "en": "Diary text with existing translations; edition and reproduction permissions unverified.",
-      "pt": "Texto do Diário com traduções já existentes; edição e permissões de reprodução não verificadas."
+      "es": "Texto del Diario de santa Faustina en la traducción difundida en cada idioma.",
+      "en": "Text from St Faustina's Diary in the translation in common use in each language.",
+      "pt": "Texto do Diário de Santa Faustina na tradução difundida em cada idioma."
     }
   }
 ]

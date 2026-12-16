@@ -132,9 +132,16 @@ Las guías del Rosario y de la Coronilla de la Misericordia (`RosaryScreen.kt`) 
 
 # Fase 2 · ampliación
 
+## Criterio (actualizado por Jose)
+
+- Las oraciones oficiales y tradicionales se citan completas aunque se publiquen en páginas con copyright; esto prevalece sobre la regla de `M3-ORACIONES-SPEC.md` sobre traducciones litúrgicas modernas.
+- Las oraciones tradicionales sin fuente oficial también tienen su lugar: la Iglesia tiene milenios y muchas oraciones legítimas no tienen autor conocido. Se etiquetan como tradicionales o devocionales, con la procedencia que se conozca.
+- Los salmos no se añaden como oraciones.
+- No se inventan ni se parafrasean textos. Donde existe versión oficial en un idioma, se usa.
+
 ## Ángelus en portugués
 
-La oración final del Ángelus en PT vuelve a ser la colecta oficial del Misal Romano en uso en Brasil (4.º domingo de Adviento, «Gratiam tuam»). Jose aclaró que las oraciones oficiales y tradicionales pueden citarse completas aunque se publiquen en páginas con copyright; esto prevalece sobre la regla de `M3-ORACIONES-SPEC.md` sobre traducciones litúrgicas modernas.
+La oración final del Ángelus en PT vuelve a ser la colecta oficial del Misal Romano en uso en Brasil (4.º domingo de Adviento, «Gratiam tuam»).
 
 ## Oraciones nuevas (`extra-b.json`)
 
@@ -160,7 +167,7 @@ Cada ficha guarda su fuente en `source`. «Traducción propia» significa traduc
 | `tota_pulchra` | Toda hermosa eres, María (Inmaculada) | Antífona «Tota pulchra es», según los cantorales gregorianos (Liber Usualis, Inmaculada Concepción). | Latín de dominio público; traducción propia literal |
 | `te_lucis_ante_terminum` | Himno de Completas: «Antes de que acabe la luz» | Breviario Romano, Completas, himno «Te lucis ante terminum» (forma anterior a 1971). | Latín de dominio público; traducción propia literal |
 | `christus_factus_est` | «Cristo se hizo obediente» (Semana Santa) | Flp 2,8-9; gradual del Jueves Santo y antífona del Triduo en el rito romano. | Latín de dominio público; traducción propia literal |
-| `traditional_aspirations` | Jaculatorias tradicionales | Formas tradicionales en cada idioma; Jn 20,28; Diario de santa Faustina; Medalla Milagrosa (1830). | Formas tradicionales; varían por región |
+| `traditional_aspirations` | Jaculatorias tradicionales | Formas tradicionales en cada idioma; Jn 20,28; Diario de santa Faustina; Medalla Milagrosa (1830). | Forma tradicional difundida en cada idioma; sin cotejo en línea |
 | `aaronic_blessing` | Bendición de Aarón (Números 6) | Nm 6,24-26, Leccionario de la Misa (CEE), 1 de enero. | Leccionarios CEE / USCCB / CNBB; sin cotejo en línea |
 | `signum_crucis_latin` | Señal de la cruz · latín | Compendio del Catecismo de la Iglesia Católica (2005), apéndice A, texto latino. | Latín de dominio público |
 | `pater_noster_latin` | Padre nuestro · latín | Compendio del Catecismo de la Iglesia Católica (2005), apéndice A, texto latino. | Latín de dominio público |
@@ -172,11 +179,19 @@ Cada ficha guarda su fuente en `source`. «Traducción propia» significa traduc
 | `sub_tuum_latin` | Bajo tu amparo · latín | Liturgia de las Horas, antífona mariana final de Completas; Enchiridion Indulgentiarum (1999). | Latín de dominio público |
 | `sancte_michael_latin` | San Miguel Arcángel · latín | Acta Sanctae Sedis (1886), oración de León XIII tras la Misa rezada. | Latín de dominio público |
 | `memorare_latin` | Acordaos · latín | Enchiridion Indulgentiarum (1999), concesión 17, texto latino. | Latín de dominio público |
+| `patris_corde_st_joseph` | Oración a san José (Papa Francisco, Patris corde) | Francisco, carta apostólica Patris corde (8 de diciembre de 2020), oración final; texto de vatican.va. | ES, EN y PT cotejados con vatican.va |
+| `veni_sancte_reple` | Ven, Espíritu Santo, llena los corazones | Antífona de Pentecostés, Sal 104,30 y colecta de la Misa votiva del Espíritu Santo; Enchiridion Indulgentiarum (1999). | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `oh_senora_mia` | Consagración a la Virgen: «Oh Señora mía» | Atribuida a Nicolás Zucchi, S.J. (siglo XVII); indulgenciada por Pío IX (1851). | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `st_gertrude_souls` | Oración por las almas del purgatorio (atribuida a santa Gertrudis) | Oración devocional del siglo XX atribuida popularmente a santa Gertrudis; sin fuente en sus escritos. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `blood_and_water` | Oh Sangre y Agua (Divina Misericordia) | Santa Faustina Kowalska, Diario, 187; traducción difundida en español. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `foucauld_abandonment` | Oración de abandono (san Carlos de Foucauld) | Carlos de Foucauld, meditación de 1896 sobre Lc 23,46; forma difundida por los Hermanitos de Jesús. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `augustine_late_have_i_loved` | «Tarde te amé» (san Agustín) | San Agustín, Confesiones X, 27; texto de la Liturgia de las Horas, Oficio de lectura del 28 de agosto. | Liturgia de las Horas en cada idioma; sin cotejo en línea |
+| `san_damiano_prayer` | Oración ante el Crucifijo de San Damián (san Francisco) | San Francisco de Asís, Oración ante el Crucifijo (c. 1205), en sus Escritos. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `prayer_for_generosity` | Oración por la generosidad | Oración tradicional atribuida a san Ignacio de Loyola; no consta en sus escritos. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
+| `litany_of_humility` | Letanía de la humildad | Atribuida al cardenal Rafael Merry del Val (siglo XX); forma tradicional difundida. | Forma tradicional difundida en cada idioma; sin cotejo en línea |
 
-## Propuesta para las 19 oraciones sin fuente oficial
+## Las 19 oraciones sin fuente oficial
 
-- Sustituir por un texto oficial verificable: `st_anthony` (por el responsorio «Si quaeris», ya añadido), `evening_prayer` (oración de Completas), `lenten_prayer` (colecta de Cuaresma del Misal), `prayer_to_st_patrick` (fragmento de la Lorica o retirar), `immaculate_conception_supplication` (texto íntegro de Pío XII, 1954), `christmas_prayer`, `easter_prayer` y `prayer_for_the_dead` (colectas oficiales del Misal).
-- Mantener y etiquetar como oración devocional: `prayer_to_st_rita`, `prayer_to_st_therese`, `armor_of_god`, `stay_with_me_lord`, `conversation_with_jesus_christ`, `saint_expeditus_urgent_causes`, `jesus_impossible_request`.
-- Mantener los textos de la Divina Misericordia (`divine_mercy_opening_prayer`, `divine_mercy_closing_prayer`, `eternal_father`, `holy_god`), que proceden del Diario de santa Faustina.
+Se mantienen todas. Su `textNote` ahora las presenta como oración tradicional o devocional, con la procedencia conocida (autor desconocido, atribución, Diario de santa Faustina, colecta del Misal), en lugar de hablar de permisos pendientes.
 
-Pendiente de decisión de Jose; no se ha cambiado ninguna en esta fase.
+Queda una cuestión abierta: `immaculate_conception_supplication` sigue siendo una versión abreviada de la súplica de Pío XII (1954). Se puede sustituir por el texto íntegro en una tanda posterior.

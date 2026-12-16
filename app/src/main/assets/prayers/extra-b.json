@@ -1583,5 +1583,536 @@
       "en": "Public-domain Latin original, deliberately kept in all three interfaces; explanations translated.",
       "pt": "Original latino de domínio público, conservado deliberadamente nas três interfaces; explicações traduzidas."
     }
+  },
+  {
+    "id": "patris_corde_st_joseph",
+    "title": {
+      "es": "Oración a san José (Papa Francisco, Patris corde)",
+      "en": "Prayer to St Joseph (Pope Francis, Patris corde)",
+      "pt": "Oração a São José (Papa Francisco, Patris corde)"
+    },
+    "latinTitle": null,
+    "category": "INTERCESSION",
+    "leaderText": {
+      "es": "Salve, custodio del Redentor\ny esposo de la Virgen María.\nA ti Dios confió a su Hijo,\nen ti María depositó su confianza,\ncontigo Cristo se forjó como hombre.\n\nOh, bienaventurado José,\nmuéstrate padre también a nosotros\ny guíanos en el camino de la vida.\nConcédenos gracia, misericordia y valentía,\ny defiéndenos de todo mal. Amén.",
+      "en": "Hail, Guardian of the Redeemer,\nSpouse of the Blessed Virgin Mary.\nTo you God entrusted his only Son;\nin you Mary placed her trust;\nwith you Christ became man.\n\nBlessed Joseph, to us too,\nshow yourself a father\nand guide us in the path of life.\nObtain for us grace, mercy and courage,\nand defend us from every evil. Amen.",
+      "pt": "Salve, guardião do Redentor\ne esposo da Virgem Maria!\nA vós, Deus confiou o seu Filho;\nem vós, Maria depositou a sua confiança;\nconvosco, Cristo tornou-Se homem.\n\nÓ Bem-aventurado José,\nmostrai-vos pai também para nós\ne guiai-nos no caminho da vida.\nAlcançai-nos graça, misericórdia e coragem,\ne defendei-nos de todo o mal. Amen."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Los miércoles, día dedicado a san José, en su solemnidad (19 de marzo) y cuando se pide por un padre, un trabajo o la familia.",
+      "en": "On Wednesdays, devoted to St Joseph, on his solemnity (19 March), and when praying for a father, work or the family.",
+      "pt": "Às quartas-feiras, dia dedicado a São José, na sua solenidade (19 de março) e ao rezar por um pai, um trabalho ou a família."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "family",
+      "work",
+      "trust"
+    ],
+    "history": {
+      "es": "El papa Francisco escribió esta oración al final de la carta apostólica Patris corde, publicada el 8 de diciembre de 2020 para el 150 aniversario de la proclamación de san José como patrono de la Iglesia universal por Pío IX. La carta presenta a José como padre amado, tierno, obediente, acogedor, valiente, trabajador y casi en la sombra. La oración resume esa imagen y pide a José que sea también padre y guía de quien reza. Se rezó en todo el mundo durante el Año de San José, de 2020 a 2021.",
+      "en": "Pope Francis wrote this prayer at the end of the apostolic letter Patris corde, published on 8 December 2020 for the 150th anniversary of Pius IX's proclamation of St Joseph as patron of the universal Church. The letter presents Joseph as a beloved, tender, obedient, accepting, courageous and working father, one who stays in the shadows. The prayer sums up that portrait and asks Joseph to be a father and guide to the one who prays. It was prayed worldwide during the Year of St Joseph, 2020 to 2021.",
+      "pt": "O papa Francisco escreveu esta oração no fim da carta apostólica Patris corde, publicada a 8 de dezembro de 2020 para os 150 anos da proclamação de São José como padroeiro da Igreja universal por Pio IX. A carta apresenta José como pai amado, terno, obediente, acolhedor, corajoso, trabalhador e na sombra. A oração resume essa imagem e pede a José que seja também pai e guia de quem reza. Rezou-se no mundo inteiro durante o Ano de São José, de 2020 a 2021."
+    },
+    "instructions": {
+      "es": "Rézala despacio, deteniéndote en las tres peticiones finales: gracia, misericordia y valentía. Puedes añadir al final el nombre de la persona o la situación que confías a san José, por ejemplo un padre de familia, alguien que busca trabajo o un hogar en dificultad.",
+      "en": "Pray it slowly, pausing on the three final requests: grace, mercy and courage. At the end you can add the name of the person or the situation you entrust to St Joseph, for example a father, someone looking for work or a family in difficulty.",
+      "pt": "Reza-a devagar, detendo-te nos três pedidos finais: graça, misericórdia e coragem. No fim podes acrescentar o nome da pessoa ou a situação que confias a São José, por exemplo um pai de família, alguém que procura trabalho ou um lar em dificuldade."
+    },
+    "source": {
+      "es": "Francisco, carta apostólica Patris corde (8 de diciembre de 2020), oración final; texto de vatican.va.",
+      "en": "Francis, apostolic letter Patris corde (8 December 2020), closing prayer; text from vatican.va.",
+      "pt": "Francisco, carta apostólica Patris corde (8 de dezembro de 2020), oração final; texto de vatican.va."
+    },
+    "approval": {
+      "es": "Oración compuesta por el papa Francisco.",
+      "en": "Prayer composed by Pope Francis.",
+      "pt": "Oração composta pelo papa Francisco."
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Texto oficial de la Santa Sede en cada idioma; el portugués conserva la grafía de vatican.va.",
+      "en": "Official Holy See text in each language.",
+      "pt": "Texto oficial da Santa Sé em cada idioma; conserva-se a grafia de vatican.va."
+    }
+  },
+  {
+    "id": "veni_sancte_reple",
+    "title": {
+      "es": "Ven, Espíritu Santo, llena los corazones",
+      "en": "Come, Holy Spirit, fill the hearts",
+      "pt": "Vinde, Espírito Santo, enchei os corações"
+    },
+    "latinTitle": "Veni, Sancte Spiritus, reple",
+    "category": "HOLY_SPIRIT",
+    "leaderText": {
+      "es": "Ven, Espíritu Santo, llena los corazones de tus fieles y enciende en ellos el fuego de tu amor.\nV/ Envía tu Espíritu y serán creadas todas las cosas.\nR/ Y renovarás la faz de la tierra.\nOremos: Oh Dios, que has instruido los corazones de tus fieles con la luz del Espíritu Santo, concédenos, según el mismo Espíritu, conocer las cosas rectas y gozar siempre de sus divinos consuelos. Por Cristo nuestro Señor. Amén.",
+      "en": "Come, Holy Spirit, fill the hearts of your faithful and kindle in them the fire of your love.\nV. Send forth your Spirit and they shall be created.\nR. And you shall renew the face of the earth.\nLet us pray. O God, who by the light of the Holy Spirit did instruct the hearts of the faithful, grant that by the same Holy Spirit we may be truly wise and ever enjoy his consolations. Through Christ our Lord. Amen.",
+      "pt": "Vinde, Espírito Santo, enchei os corações dos vossos fiéis e acendei neles o fogo do vosso amor.\nV/ Enviai o vosso Espírito e tudo será criado.\nR/ E renovareis a face da terra.\nOremos: Ó Deus, que instruístes os corações dos vossos fiéis com a luz do Espírito Santo, concedei-nos que no mesmo Espírito saibamos o que é reto e gozemos sempre da sua consolação. Por Cristo, nosso Senhor. Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Antes de estudiar, de una reunión, de una decisión importante o de leer la Biblia.",
+      "en": "Before study, a meeting, an important decision or reading the Bible.",
+      "pt": "Antes de estudar, de uma reunião, de uma decisão importante ou de ler a Bíblia."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "holy_spirit",
+      "work",
+      "faith"
+    ],
+    "history": {
+      "es": "Esta oración une una antigua antífona de Pentecostés, «Veni, Sancte Spiritus, reple tuorum corda fidelium», documentada desde el siglo XI, con un versículo del salmo 104 y la colecta de la Misa votiva del Espíritu Santo. Es distinta de la secuencia de Pentecostés, que empieza con las mismas palabras. El Enchiridion de las indulgencias la incluye entre las invocaciones al Espíritu Santo. Es una de las oraciones más usadas en escuelas, catequesis y grupos de oración para comenzar cualquier actividad.",
+      "en": "This prayer joins an ancient Pentecost antiphon, “Veni, Sancte Spiritus, reple tuorum corda fidelium”, attested from the 11th century, with a verse of Psalm 104 and the collect of the votive Mass of the Holy Spirit. It differs from the Pentecost sequence, which begins with the same words. The Enchiridion of Indulgences lists it among invocations of the Holy Spirit. It is one of the prayers most used in schools, catechesis and prayer groups to begin any activity.",
+      "pt": "Esta oração une uma antiga antífona de Pentecostes, «Veni, Sancte Spiritus, reple tuorum corda fidelium», documentada desde o século XI, com um versículo do salmo 104 e a coleta da Missa votiva do Espírito Santo. É distinta da sequência de Pentecostes, que começa com as mesmas palavras. O Enchiridion das indulgências inclui-a entre as invocações ao Espírito Santo. É uma das orações mais usadas em escolas, catequese e grupos de oração para começar qualquer atividade."
+    },
+    "instructions": {
+      "es": "Quien guía dice la primera parte y el versículo V/; todos responden R/. Después se reza la oración final juntos. A solas, dila entera con calma antes de empezar el trabajo o el estudio.",
+      "en": "The leader says the first part and the verse V.; all respond R. Then the closing prayer is said together. Alone, say all of it calmly before beginning work or study.",
+      "pt": "Quem guia diz a primeira parte e o versículo V/; todos respondem R/. Depois reza-se a oração final juntos. Sozinho, diz tudo com calma antes de começar o trabalho ou o estudo."
+    },
+    "source": {
+      "es": "Antífona de Pentecostés, Sal 104,30 y colecta de la Misa votiva del Espíritu Santo; Enchiridion Indulgentiarum (1999).",
+      "en": "Pentecost antiphon, Ps 104:30 and collect of the votive Mass of the Holy Spirit; Enchiridion Indulgentiarum (1999).",
+      "pt": "Antífona de Pentecostes, Sl 104,30 e coleta da Missa votiva do Espírito Santo; Enchiridion Indulgentiarum (1999)."
+    },
+    "approval": {
+      "es": "Oración tradicional de la Iglesia.",
+      "en": "Traditional prayer of the Church.",
+      "pt": "Oração tradicional da Igreja."
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Oración tradicional de amplio uso; la redacción puede variar ligeramente entre regiones y libros de oraciones.",
+      "en": "Widely used traditional prayer; wording may vary slightly between regions and prayer books.",
+      "pt": "Oração tradicional de amplo uso; a redação pode variar ligeiramente entre regiões e livros de orações."
+    }
+  },
+  {
+    "id": "oh_senora_mia",
+    "title": {
+      "es": "Consagración a la Virgen: «Oh Señora mía»",
+      "en": "Consecration to Our Lady: “My Queen, my Mother”",
+      "pt": "Consagração a Nossa Senhora: «Ó Senhora minha»"
+    },
+    "latinTitle": null,
+    "category": "MARIAN",
+    "leaderText": {
+      "es": "¡Oh Señora mía! ¡Oh Madre mía! Yo me ofrezco del todo a vos, y en prueba de mi filial afecto os consagro en este día mis ojos, mis oídos, mi lengua, mi corazón; en una palabra, todo mi ser. Ya que soy todo vuestro, oh Madre de bondad, guardadme y defendedme como cosa y posesión vuestra. Amén.",
+      "en": "My Queen, my Mother, I give myself entirely to you, and to show my devotion to you, I consecrate to you this day my eyes, my ears, my mouth, my heart, my whole being without reserve. Wherefore, good Mother, as I am your own, keep me, guard me as your property and possession. Amen.",
+      "pt": "Ó Senhora minha, ó minha Mãe, eu me ofereço todo a vós, e em prova da minha devoção para convosco, vos consagro neste dia os meus olhos, os meus ouvidos, a minha boca, o meu coração e inteiramente todo o meu ser. E porque assim sou vosso, ó incomparável Mãe, guardai-me e defendei-me como coisa e propriedade vossa. Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Al levantarse o al acostarse, y al empezar el mes de mayo.",
+      "en": "On rising or before sleep, and at the start of May.",
+      "pt": "Ao levantar-se ou ao deitar-se, e no início do mês de maio."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "marian",
+      "morning",
+      "protection"
+    ],
+    "history": {
+      "es": "Esta breve consagración se atribuye al jesuita italiano Nicolás Zucchi (1586-1670), que la enseñaba a los jóvenes en Roma. Pío IX la enriqueció con indulgencia en 1851, y se difundió por todo el mundo a través de las congregaciones marianas y la catequesis infantil. En España, América Latina y Brasil es una de las oraciones marianas que más personas saben de memoria. Ofrece a María los sentidos y el corazón para que guarde a quien reza de todo mal.",
+      "en": "This short consecration is attributed to the Italian Jesuit Nicolò Zucchi (1586-1670), who taught it to young people in Rome. Pius IX granted it an indulgence in 1851, and it spread worldwide through the Marian sodalities and children's catechesis. In Spain, Latin America and Brazil it is one of the Marian prayers most people know by heart. It offers Mary the senses and the heart so that she may keep the one who prays from all evil.",
+      "pt": "Esta breve consagração atribui-se ao jesuíta italiano Nicolau Zucchi (1586-1670), que a ensinava aos jovens em Roma. Pio IX enriqueceu-a com indulgência em 1851, e difundiu-se pelo mundo inteiro através das congregações marianas e da catequese infantil. Na Espanha, na América Latina e no Brasil é uma das orações marianas que mais pessoas sabem de cor. Oferece a Maria os sentidos e o coração para que guarde de todo o mal quem reza."
+    },
+    "instructions": {
+      "es": "Rézala cada mañana al levantarte o cada noche antes de dormir, seguida de un Avemaría. Es apropiada para enseñar a los niños, y muchas familias la rezan juntas ante una imagen de la Virgen.",
+      "en": "Pray it each morning on rising or each night before sleep, followed by a Hail Mary. It is suitable for teaching children, and many families pray it together before an image of Our Lady.",
+      "pt": "Reza-a cada manhã ao levantar-te ou cada noite antes de dormir, seguida de uma Ave-Maria. É apropriada para ensinar às crianças, e muitas famílias rezam-na juntas diante de uma imagem de Nossa Senhora."
+    },
+    "source": {
+      "es": "Atribuida a Nicolás Zucchi, S.J. (siglo XVII); indulgenciada por Pío IX (1851).",
+      "en": "Attributed to Nicolò Zucchi, S.J. (17th century); indulgenced by Pius IX (1851).",
+      "pt": "Atribuída a Nicolau Zucchi, S.J. (século XVII); indulgenciada por Pio IX (1851)."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Oración tradicional de amplio uso; la redacción puede variar ligeramente entre regiones y libros de oraciones.",
+      "en": "Widely used traditional prayer; wording may vary slightly between regions and prayer books.",
+      "pt": "Oração tradicional de amplo uso; a redação pode variar ligeiramente entre regiões e livros de orações."
+    }
+  },
+  {
+    "id": "st_gertrude_souls",
+    "title": {
+      "es": "Oración por las almas del purgatorio (atribuida a santa Gertrudis)",
+      "en": "Prayer for the souls in purgatory (attributed to St Gertrude)",
+      "pt": "Oração pelas almas do purgatório (atribuída a Santa Gertrudes)"
+    },
+    "latinTitle": null,
+    "category": "INTERCESSION",
+    "leaderText": {
+      "es": "Eterno Padre, yo te ofrezco la preciosísima sangre de tu divino Hijo Jesús, en unión con las misas celebradas hoy en todo el mundo, por todas las benditas almas del purgatorio, por los pecadores en todas partes, por los pecadores de la Iglesia universal, por los de mi propia casa y los de mi familia. Amén.",
+      "en": "Eternal Father, I offer you the most precious Blood of your divine Son, Jesus, in union with the Masses said throughout the world today, for all the holy souls in purgatory, for sinners everywhere, for sinners in the universal Church, those in my own home and within my family. Amen.",
+      "pt": "Eterno Pai, eu vos ofereço o preciosíssimo Sangue de vosso divino Filho Jesus, em união com todas as missas celebradas hoje em todo o mundo, por todas as santas almas do purgatório, pelos pecadores de todo o mundo, pelos pecadores da Igreja universal, pelos de minha casa e de minha família. Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "En noviembre, mes de los difuntos, y cada vez que recuerdas a un ser querido que ha muerto.",
+      "en": "In November, the month of the dead, and whenever you remember a loved one who has died.",
+      "pt": "Em novembro, mês dos defuntos, e sempre que te lembras de um ente querido que morreu."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "mercy",
+      "family",
+      "eucharist"
+    ],
+    "history": {
+      "es": "Esta oración se difundió en el siglo XX con el nombre de santa Gertrudis la Magna (1256-1302), monja de Helfta cuyas revelaciones hablan mucho de la oración por los difuntos. Su texto no aparece en los escritos de la santa, y la promesa de que libra mil almas cada vez que se reza no tiene fundamento ni aprobación de la Iglesia; por eso no se incluye aquí. Lo que sí es doctrina segura es que la Iglesia ofrece la Misa por los difuntos y anima a los fieles a rezar por ellos.",
+      "en": "This prayer spread in the 20th century under the name of St Gertrude the Great (1256-1302), a nun of Helfta whose revelations speak often of prayer for the dead. Its text does not appear in the saint's writings, and the promise that it frees a thousand souls each time it is prayed has no basis or Church approval, so it is not included here. What is sound doctrine is that the Church offers Mass for the dead and encourages the faithful to pray for them.",
+      "pt": "Esta oração difundiu-se no século XX com o nome de Santa Gertrudes, a Grande (1256-1302), monja de Helfta cujas revelações falam muito da oração pelos defuntos. O seu texto não aparece nos escritos da santa, e a promessa de que liberta mil almas cada vez que se reza não tem fundamento nem aprovação da Igreja; por isso não se inclui aqui. O que é doutrina segura é que a Igreja oferece a Missa pelos defuntos e anima os fiéis a rezar por eles."
+    },
+    "instructions": {
+      "es": "Rézala una vez al día, mejor durante la Misa o después de comulgar. Puedes nombrar en silencio a tus difuntos al decir «los de mi propia casa y los de mi familia», y terminar con el «Dales, Señor, el descanso eterno».",
+      "en": "Pray it once a day, ideally during Mass or after Communion. You can silently name your dead at “those in my own home and within my family”, and end with “Eternal rest”.",
+      "pt": "Reza-a uma vez por dia, de preferência durante a Missa ou depois de comungar. Podes nomear em silêncio os teus defuntos ao dizer «pelos de minha casa e de minha família», e terminar com o «Dai-lhes, Senhor, o eterno descanso»."
+    },
+    "source": {
+      "es": "Oración devocional del siglo XX atribuida popularmente a santa Gertrudis; sin fuente en sus escritos.",
+      "en": "20th-century devotional prayer popularly attributed to St Gertrude; not found in her writings.",
+      "pt": "Oração devocional do século XX atribuída popularmente a Santa Gertrudes; sem fonte nos seus escritos."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Oración tradicional de amplio uso; la redacción puede variar ligeramente entre regiones y libros de oraciones.",
+      "en": "Widely used traditional prayer; wording may vary slightly between regions and prayer books.",
+      "pt": "Oração tradicional de amplo uso; a redação pode variar ligeiramente entre regiões e livros de orações."
+    }
+  },
+  {
+    "id": "blood_and_water",
+    "title": {
+      "es": "Oh Sangre y Agua (Divina Misericordia)",
+      "en": "O Blood and Water (Divine Mercy)",
+      "pt": "Ó Sangue e Água (Divina Misericórdia)"
+    },
+    "latinTitle": null,
+    "category": "BASIC",
+    "leaderText": {
+      "es": "Oh Sangre y Agua, que brotaste del Corazón de Jesús como una fuente de misericordia para nosotros, en ti confío.",
+      "en": "O Blood and Water, which gushed forth from the Heart of Jesus as a fountain of mercy for us, I trust in You.",
+      "pt": "Ó Sangue e Água, que jorrastes do Coração de Jesus como fonte de misericórdia para nós, eu confio em vós."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "A las tres de la tarde, la hora de la Misericordia, y por la conversión de alguien.",
+      "en": "At three in the afternoon, the hour of Mercy, and for someone's conversion.",
+      "pt": "Às três da tarde, a hora da Misericórdia, e pela conversão de alguém."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "mercy",
+      "trust",
+      "faith"
+    ],
+    "history": {
+      "es": "Santa Faustina Kowalska escribió en su Diario (n. 186-187) que Jesús le enseñó esta breve oración y le pidió rezarla por la conversión de los pecadores. Se refiere a la sangre y el agua que brotaron del costado de Cristo en la cruz (Jn 19,34), que los Padres de la Iglesia leyeron como signo de los sacramentos. Los dos rayos, rojo y pálido, de la imagen de la Divina Misericordia representan esa sangre y esa agua. San Juan Pablo II canonizó a Faustina en el año 2000.",
+      "en": "St Faustina Kowalska wrote in her Diary (nos. 186-187) that Jesus taught her this short prayer and asked her to pray it for the conversion of sinners. It refers to the blood and water that flowed from Christ's side on the cross (Jn 19:34), which the Fathers of the Church read as a sign of the sacraments. The two rays, red and pale, of the Divine Mercy image represent that blood and water. St John Paul II canonized Faustina in 2000.",
+      "pt": "Santa Faustina Kowalska escreveu no seu Diário (n. 186-187) que Jesus lhe ensinou esta breve oração e lhe pediu que a rezasse pela conversão dos pecadores. Refere-se ao sangue e à água que brotaram do lado de Cristo na cruz (Jo 19,34), que os Padres da Igreja leram como sinal dos sacramentos. Os dois raios, vermelho e pálido, da imagem da Divina Misericórdia representam esse sangue e essa água. São João Paulo II canonizou Faustina no ano 2000."
+    },
+    "instructions": {
+      "es": "Dila con fe, una o tres veces, pensando en una persona concreta que necesita a Dios. Muchos la rezan a las tres de la tarde, aunque sea en medio del trabajo, mirando un crucifijo o la imagen de la Misericordia.",
+      "en": "Say it with faith, once or three times, thinking of a specific person who needs God. Many pray it at three in the afternoon, even in the middle of work, looking at a crucifix or the Mercy image.",
+      "pt": "Diz com fé, uma ou três vezes, pensando numa pessoa concreta que precisa de Deus. Muitos rezam-na às três da tarde, mesmo no meio do trabalho, olhando para um crucifixo ou para a imagem da Misericórdia."
+    },
+    "source": {
+      "es": "Santa Faustina Kowalska, Diario, 187; traducción difundida en español.",
+      "en": "St Faustina Kowalska, Diary, 187 (Marian Fathers translation).",
+      "pt": "Santa Faustina Kowalska, Diário, 187; tradução difundida no Brasil."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Oración tradicional de amplio uso; la redacción puede variar ligeramente entre regiones y libros de oraciones.",
+      "en": "Widely used traditional prayer; wording may vary slightly between regions and prayer books.",
+      "pt": "Oração tradicional de amplo uso; a redação pode variar ligeiramente entre regiões e livros de orações."
+    }
+  },
+  {
+    "id": "foucauld_abandonment",
+    "title": {
+      "es": "Oración de abandono (san Carlos de Foucauld)",
+      "en": "Prayer of Abandonment (St Charles de Foucauld)",
+      "pt": "Oração de abandono (São Carlos de Foucauld)"
+    },
+    "latinTitle": null,
+    "category": "BASIC",
+    "leaderText": {
+      "es": "Padre mío, me abandono a ti. Haz de mí lo que quieras. Lo que hagas de mí te lo agradezco. Estoy dispuesto a todo, lo acepto todo, con tal que tu voluntad se haga en mí y en todas tus criaturas. No deseo nada más, Dios mío. Pongo mi vida en tus manos. Te la doy, Dios mío, con todo el amor de mi corazón, porque te amo, y porque para mí amarte es darme, entregarme en tus manos sin medida, con infinita confianza, porque tú eres mi Padre.",
+      "en": "Father, I abandon myself into your hands; do with me what you will. Whatever you may do, I thank you: I am ready for all, I accept all. Let only your will be done in me, and in all your creatures. I wish no more than this, O Lord. Into your hands I commend my soul; I offer it to you with all the love of my heart, for I love you, Lord, and so need to give myself, to surrender myself into your hands without reserve, and with boundless confidence, for you are my Father.",
+      "pt": "Meu Pai, eu me abandono a ti. Faze de mim o que quiseres. O que fizeres de mim, eu te agradeço. Estou pronto para tudo, aceito tudo, contanto que a tua vontade se faça em mim e em todas as tuas criaturas. Não quero outra coisa, meu Deus. Entrego a minha vida em tuas mãos. Eu ta dou, meu Deus, com todo o amor do meu coração, porque te amo e porque é para mim uma necessidade de amor dar-me, entregar-me em tuas mãos sem medida, com infinita confiança, porque tu és meu Pai."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "En momentos de incertidumbre, ante una decisión difícil o cuando cuesta aceptar lo que pasa.",
+      "en": "In times of uncertainty, before a hard decision, or when it is hard to accept what is happening.",
+      "pt": "Em momentos de incerteza, diante de uma decisão difícil ou quando custa aceitar o que acontece."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "trust",
+      "peace",
+      "faith"
+    ],
+    "history": {
+      "es": "San Carlos de Foucauld (1858-1916), ermitaño en el desierto del Sahara, escribió en 1896 una meditación sobre las últimas palabras de Jesús en la cruz: «Padre, en tus manos encomiendo mi espíritu». Sus seguidores, los Hermanitos y Hermanitas de Jesús, condensaron ese texto en esta oración, que se difundió en todo el mundo en el siglo XX. Foucauld fue beatificado en 2005 y canonizado por el papa Francisco en 2022. La oración expresa una confianza total en el Padre.",
+      "en": "St Charles de Foucauld (1858-1916), a hermit in the Sahara desert, wrote in 1896 a meditation on Jesus' last words on the cross: “Father, into your hands I commend my spirit.” His followers, the Little Brothers and Little Sisters of Jesus, condensed that text into this prayer, which spread worldwide in the 20th century. Foucauld was beatified in 2005 and canonized by Pope Francis in 2022. The prayer expresses complete trust in the Father.",
+      "pt": "São Carlos de Foucauld (1858-1916), eremita no deserto do Saara, escreveu em 1896 uma meditação sobre as últimas palavras de Jesus na cruz: «Pai, em tuas mãos entrego o meu espírito». Os seus seguidores, os Irmãozinhos e Irmãzinhas de Jesus, condensaram esse texto nesta oração, que se difundiu pelo mundo inteiro no século XX. Foucauld foi beatificado em 2005 e canonizado pelo papa Francisco em 2022. A oração exprime uma confiança total no Pai."
+    },
+    "instructions": {
+      "es": "Rézala despacio, mejor en silencio, sin buscar sentir nada especial. Si una frase te cuesta, quédate en ella y repítela. Muchas personas la dicen cada noche como entrega del día a Dios.",
+      "en": "Pray it slowly, ideally in silence, without trying to feel anything special. If a phrase is hard, stay with it and repeat it. Many people say it each night as a way of handing the day over to God.",
+      "pt": "Reza-a devagar, de preferência em silêncio, sem procurar sentir nada de especial. Se uma frase te custa, fica nela e repete-a. Muitas pessoas dizem-na cada noite como entrega do dia a Deus."
+    },
+    "source": {
+      "es": "Carlos de Foucauld, meditación de 1896 sobre Lc 23,46; forma difundida por los Hermanitos de Jesús.",
+      "en": "Charles de Foucauld, 1896 meditation on Lk 23:46; form spread by the Little Brothers of Jesus.",
+      "pt": "Carlos de Foucauld, meditação de 1896 sobre Lc 23,46; forma difundida pelos Irmãozinhos de Jesus."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Oración tradicional de amplio uso; la redacción puede variar ligeramente entre regiones y libros de oraciones.",
+      "en": "Widely used traditional prayer; wording may vary slightly between regions and prayer books.",
+      "pt": "Oração tradicional de amplo uso; a redação pode variar ligeiramente entre regiões e livros de orações."
+    }
+  },
+  {
+    "id": "augustine_late_have_i_loved",
+    "title": {
+      "es": "«Tarde te amé» (san Agustín)",
+      "en": "“Late have I loved you” (St Augustine)",
+      "pt": "«Tarde vos amei» (Santo Agostinho)"
+    },
+    "latinTitle": null,
+    "category": "BASIC",
+    "leaderText": {
+      "es": "¡Tarde te amé, hermosura tan antigua y tan nueva, tarde te amé! Y tú estabas dentro de mí y yo afuera, y así por fuera te buscaba; y, deforme como era, me lanzaba sobre estas cosas hermosas que tú creaste. Tú estabas conmigo, mas yo no estaba contigo. Reteníanme lejos de ti aquellas cosas que, si no estuviesen en ti, no existirían. Llamaste y clamaste, y rompiste mi sordera; brillaste y resplandeciste, y curaste mi ceguera; exhalaste tu perfume, y lo aspiré, y ahora te anhelo; gusté de ti, y ahora siento hambre y sed de ti; me tocaste, y deseé con ansia la paz que procede de ti.",
+      "en": "Late have I loved you, O Beauty ever ancient, ever new, late have I loved you! You were within me, but I was outside, and it was there that I searched for you. In my unloveliness I plunged into the lovely things which you created. You were with me, but I was not with you. Created things kept me from you; yet if they had not been in you they would have not been at all. You called, you shouted, and you broke through my deafness. You flashed, you shone, and you dispelled my blindness. You breathed your fragrance on me; I drew in breath and now I pant for you. I have tasted you, now I hunger and thirst for more. You touched me, and I burned for your peace.",
+      "pt": "Tarde vos amei, ó beleza tão antiga e tão nova, tarde vos amei! Eis que estáveis dentro de mim, e eu lá fora a vos procurar! Eu, disforme, lançava-me sobre as belas formas das vossas criaturas. Estáveis comigo, mas eu não estava convosco. Retinham-me longe de vós aquelas coisas que nem existiriam se não existissem em vós. Chamastes, clamastes e rompestes a minha surdez; brilhastes, resplandecestes e afugentastes a minha cegueira; exalastes o vosso perfume, respirei-o e suspiro por vós; saboreei-vos, e tenho fome e sede de vós; tocastes-me e ardi no desejo da vossa paz."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Para quien vuelve a la fe, en su fiesta (28 de agosto) y en momentos de conversión o confesión.",
+      "en": "For anyone returning to faith, on his feast (28 August) and at times of conversion or confession.",
+      "pt": "Para quem volta à fé, na sua festa (28 de agosto) e em momentos de conversão ou confissão."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "faith",
+      "praise",
+      "confession"
+    ],
+    "history": {
+      "es": "San Agustín de Hipona (354-430) escribió este pasaje en sus Confesiones (libro X, capítulo 27), hacia el año 400, al recordar los años en que buscó la felicidad lejos de Dios. Es una oración dirigida directamente a Dios, y la Iglesia la lee en el Oficio de lectura del 28 de agosto, fiesta del santo. Por su belleza se ha convertido en una de las oraciones más citadas de la tradición cristiana. Expresa el asombro de quien descubre que Dios estaba cerca todo el tiempo.",
+      "en": "St Augustine of Hippo (354-430) wrote this passage in his Confessions (book X, chapter 27), around the year 400, remembering the years he sought happiness far from God. It is a prayer addressed directly to God, and the Church reads it in the Office of Readings on 28 August, the saint's feast. Its beauty has made it one of the most quoted prayers of the Christian tradition. It expresses the wonder of someone who discovers that God was near all along.",
+      "pt": "Santo Agostinho de Hipona (354-430) escreveu esta passagem nas suas Confissões (livro X, capítulo 27), por volta do ano 400, ao recordar os anos em que procurou a felicidade longe de Deus. É uma oração dirigida diretamente a Deus, e a Igreja lê-a no Ofício de leitura de 28 de agosto, festa do santo. Pela sua beleza tornou-se uma das orações mais citadas da tradição cristã. Exprime o assombro de quem descobre que Deus estava perto o tempo todo."
+    },
+    "instructions": {
+      "es": "Léela despacio, como una confesión personal, mejor en voz baja. Puedes detenerte en la imagen que más te toque: la sordera rota, la ceguera curada, el hambre de Dios. Va bien antes de confesarse o después de un tiempo alejado de la fe.",
+      "en": "Read it slowly, as a personal confession, ideally under your breath. You can stop at the image that touches you most: deafness broken, blindness healed, hunger for God. It suits the time before confession or after a period away from faith.",
+      "pt": "Lê-a devagar, como uma confissão pessoal, de preferência em voz baixa. Podes deter-te na imagem que mais te toque: a surdez rompida, a cegueira curada, a fome de Deus. É boa antes de confessar-se ou depois de um tempo afastado da fé."
+    },
+    "source": {
+      "es": "San Agustín, Confesiones X, 27; texto de la Liturgia de las Horas, Oficio de lectura del 28 de agosto.",
+      "en": "St Augustine, Confessions X, 27; text of the Liturgy of the Hours, Office of Readings, 28 August.",
+      "pt": "Santo Agostinho, Confissões X, 27; texto da Liturgia das Horas, Ofício de leitura de 28 de agosto."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Traducción tradicional del latín; puede variar entre ediciones.",
+      "en": "Traditional translation from the Latin; may vary between editions.",
+      "pt": "Tradução tradicional do latim; pode variar entre edições."
+    }
+  },
+  {
+    "id": "san_damiano_prayer",
+    "title": {
+      "es": "Oración ante el Crucifijo de San Damián (san Francisco)",
+      "en": "Prayer before the San Damiano Crucifix (St Francis)",
+      "pt": "Oração diante do Crucifixo de São Damião (São Francisco)"
+    },
+    "latinTitle": null,
+    "category": "BASIC",
+    "leaderText": {
+      "es": "Oh alto y glorioso Dios, ilumina las tinieblas de mi corazón, y dame fe recta, esperanza cierta y caridad perfecta, sentido y conocimiento, Señor, para que cumpla tu santo y veraz mandamiento. Amén.",
+      "en": "Most High, glorious God, enlighten the darkness of my heart and give me true faith, certain hope, and perfect charity, sense and knowledge, Lord, that I may carry out your holy and true command. Amen.",
+      "pt": "Ó alto e glorioso Deus, iluminai as trevas do meu coração, dai-me uma fé reta, esperança certa e caridade perfeita, sentido e conhecimento, Senhor, para que eu cumpra o vosso santo e verdadeiro mandamento. Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Ante una decisión, al buscar la vocación o cuando no sabes qué quiere Dios de ti.",
+      "en": "Before a decision, when discerning a vocation, or when you do not know what God wants of you.",
+      "pt": "Diante de uma decisão, ao procurar a vocação ou quando não sabes o que Deus quer de ti."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "faith",
+      "trust",
+      "work"
+    ],
+    "history": {
+      "es": "Es la primera oración conocida de san Francisco de Asís. La rezó hacia 1205-1206 ante el crucifijo de la pequeña iglesia de San Damián, cerca de Asís, cuando todavía buscaba qué quería Dios de él. Según sus primeros biógrafos, allí oyó la voz de Cristo: «Francisco, ve y repara mi casa». El crucifijo se conserva hoy en la basílica de Santa Clara de Asís. La oración pide luz, las tres virtudes teologales y la capacidad de entender y cumplir la voluntad de Dios.",
+      "en": "It is the first known prayer of St Francis of Assisi. He prayed it around 1205-1206 before the crucifix of the small church of San Damiano near Assisi, while he was still seeking what God wanted of him. According to his first biographers, there he heard Christ's voice: “Francis, go and repair my house.” The crucifix is kept today in the Basilica of St Clare in Assisi. The prayer asks for light, the three theological virtues and the ability to understand and do God's will.",
+      "pt": "É a primeira oração conhecida de São Francisco de Assis. Rezou-a por volta de 1205-1206 diante do crucifixo da pequena igreja de São Damião, perto de Assis, quando ainda procurava o que Deus queria dele. Segundo os seus primeiros biógrafos, ali ouviu a voz de Cristo: «Francisco, vai e repara a minha casa». O crucifixo conserva-se hoje na basílica de Santa Clara de Assis. A oração pede luz, as três virtudes teologais e a capacidade de entender e cumprir a vontade de Deus."
+    },
+    "instructions": {
+      "es": "Rézala ante un crucifijo, mirándolo en silencio un momento antes de empezar. Repítela varios días seguidos mientras disciernes una decisión. Después quédate callado unos minutos, escuchando.",
+      "en": "Pray it before a crucifix, looking at it in silence for a moment before you begin. Repeat it on several days in a row while you discern a decision. Afterwards stay silent for a few minutes, listening.",
+      "pt": "Reza-a diante de um crucifixo, olhando para ele em silêncio um momento antes de começar. Repete-a vários dias seguidos enquanto discernes uma decisão. Depois fica calado alguns minutos, escutando."
+    },
+    "source": {
+      "es": "San Francisco de Asís, Oración ante el Crucifijo (c. 1205), en sus Escritos.",
+      "en": "St Francis of Assisi, Prayer before the Crucifix (c. 1205), in his Writings.",
+      "pt": "São Francisco de Assis, Oração diante do Crucifixo (c. 1205), nos seus Escritos."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Traducción tradicional del texto original de san Francisco.",
+      "en": "Traditional translation of St Francis's original text.",
+      "pt": "Tradução tradicional do texto original de São Francisco."
+    }
+  },
+  {
+    "id": "prayer_for_generosity",
+    "title": {
+      "es": "Oración por la generosidad",
+      "en": "Prayer for Generosity",
+      "pt": "Oração pela generosidade"
+    },
+    "latinTitle": null,
+    "category": "BASIC",
+    "leaderText": {
+      "es": "Señor, enséñame a ser generoso, a servirte como mereces, a dar sin medir, a combatir sin temor a las heridas, a trabajar sin buscar descanso, a sacrificarme sin esperar otra recompensa que saber que hago tu voluntad. Amén.",
+      "en": "Lord, teach me to be generous. Teach me to serve you as you deserve; to give and not to count the cost, to fight and not to heed the wounds, to toil and not to seek for rest, to labor and not to ask for reward, save that of knowing that I do your will. Amen.",
+      "pt": "Senhor, ensina-me a ser generoso, a servir-te como mereces, a dar sem medida, a combater sem cuidar das feridas, a trabalhar sem procurar descanso, a gastar-me sem esperar outra recompensa senão saber que faço a tua vontade. Amém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Al empezar la jornada de trabajo, antes de un servicio o voluntariado, o cuando falta ánimo.",
+      "en": "At the start of the working day, before service or volunteering, or when you lack the will to go on.",
+      "pt": "No começo do dia de trabalho, antes de um serviço ou voluntariado, ou quando falta ânimo."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "work",
+      "mission",
+      "praise"
+    ],
+    "history": {
+      "es": "Esta oración se atribuye tradicionalmente a san Ignacio de Loyola (1491-1556), aunque no aparece en sus escritos y su forma actual se fijó en ambientes jesuitas y scouts del siglo XX. Recoge con fidelidad el espíritu ignaciano de servicio y entrega sin reservas. Se reza mucho en colegios, movimientos juveniles y grupos de voluntariado de todo el mundo. Es una petición sencilla para trabajar y servir por amor, sin buscar reconocimiento.",
+      "en": "This prayer is traditionally attributed to St Ignatius of Loyola (1491-1556), though it does not appear in his writings and its present form was fixed in 20th-century Jesuit and scouting circles. It faithfully reflects the Ignatian spirit of service and wholehearted self-giving. It is prayed widely in schools, youth movements and volunteer groups around the world. It is a simple request to work and serve out of love, without seeking recognition.",
+      "pt": "Esta oração atribui-se tradicionalmente a Santo Inácio de Loyola (1491-1556), embora não apareça nos seus escritos e a sua forma atual se tenha fixado em ambientes jesuítas e escoteiros do século XX. Recolhe com fidelidade o espírito inaciano de serviço e entrega sem reservas. Reza-se muito em colégios, movimentos juvenis e grupos de voluntariado do mundo inteiro. É um pedido simples para trabalhar e servir por amor, sem procurar reconhecimento."
+    },
+    "instructions": {
+      "es": "Rézala al empezar el trabajo o una tarea por los demás. Si alguna frase te parece demasiado exigente, pide primero el deseo de vivirla. También puede rezarse en grupo, en voz alta, antes de una actividad de servicio.",
+      "en": "Pray it when you begin work or a task for others. If a phrase seems too demanding, first ask for the desire to live it. It can also be prayed aloud in a group before a service activity.",
+      "pt": "Reza-a ao começar o trabalho ou uma tarefa pelos outros. Se alguma frase te parecer demasiado exigente, pede primeiro o desejo de vivê-la. Também pode rezar-se em grupo, em voz alta, antes de uma atividade de serviço."
+    },
+    "source": {
+      "es": "Oración tradicional atribuida a san Ignacio de Loyola; no consta en sus escritos.",
+      "en": "Traditional prayer attributed to St Ignatius of Loyola; not found in his writings.",
+      "pt": "Oração tradicional atribuída a Santo Inácio de Loyola; não consta nos seus escritos."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Oración tradicional de amplio uso; la redacción puede variar ligeramente entre regiones y libros de oraciones.",
+      "en": "Widely used traditional prayer; wording may vary slightly between regions and prayer books.",
+      "pt": "Oração tradicional de amplo uso; a redação pode variar ligeiramente entre regiões e livros de orações."
+    }
+  },
+  {
+    "id": "litany_of_humility",
+    "title": {
+      "es": "Letanía de la humildad",
+      "en": "Litany of Humility",
+      "pt": "Ladainha da humildade"
+    },
+    "latinTitle": null,
+    "category": "BASIC",
+    "leaderText": {
+      "es": "Oh Jesús, manso y humilde de corazón, óyeme.\n\nDel deseo de ser estimado, líbrame, Jesús.\nDel deseo de ser amado, líbrame, Jesús.\nDel deseo de ser ensalzado, líbrame, Jesús.\nDel deseo de ser honrado, líbrame, Jesús.\nDel deseo de ser alabado, líbrame, Jesús.\nDel deseo de ser preferido a otros, líbrame, Jesús.\nDel deseo de ser consultado, líbrame, Jesús.\nDel deseo de ser aprobado, líbrame, Jesús.\n\nDel temor a ser humillado, líbrame, Jesús.\nDel temor a ser despreciado, líbrame, Jesús.\nDel temor a ser reprendido, líbrame, Jesús.\nDel temor a ser calumniado, líbrame, Jesús.\nDel temor a ser olvidado, líbrame, Jesús.\nDel temor a ser ridiculizado, líbrame, Jesús.\nDel temor a ser injuriado, líbrame, Jesús.\nDel temor a ser objeto de sospecha, líbrame, Jesús.\n\nQue otros sean más amados que yo, Jesús, dame la gracia de desearlo.\nQue otros sean más estimados que yo, Jesús, dame la gracia de desearlo.\nQue otros crezcan en la opinión del mundo y yo disminuya, Jesús, dame la gracia de desearlo.\nQue otros sean escogidos y yo dejado a un lado, Jesús, dame la gracia de desearlo.\nQue otros sean alabados y yo pase desapercibido, Jesús, dame la gracia de desearlo.\nQue otros sean preferidos a mí en todo, Jesús, dame la gracia de desearlo.\nQue otros sean más santos que yo, con tal que yo sea todo lo santo que debo, Jesús, dame la gracia de desearlo.",
+      "en": "O Jesus, meek and humble of heart, hear me.\n\nFrom the desire of being esteemed, deliver me, Jesus.\nFrom the desire of being loved, deliver me, Jesus.\nFrom the desire of being extolled, deliver me, Jesus.\nFrom the desire of being honored, deliver me, Jesus.\nFrom the desire of being praised, deliver me, Jesus.\nFrom the desire of being preferred to others, deliver me, Jesus.\nFrom the desire of being consulted, deliver me, Jesus.\nFrom the desire of being approved, deliver me, Jesus.\n\nFrom the fear of being humiliated, deliver me, Jesus.\nFrom the fear of being despised, deliver me, Jesus.\nFrom the fear of suffering rebukes, deliver me, Jesus.\nFrom the fear of being calumniated, deliver me, Jesus.\nFrom the fear of being forgotten, deliver me, Jesus.\nFrom the fear of being ridiculed, deliver me, Jesus.\nFrom the fear of being wronged, deliver me, Jesus.\nFrom the fear of being suspected, deliver me, Jesus.\n\nThat others may be loved more than I, Jesus, grant me the grace to desire it.\nThat others may be esteemed more than I, Jesus, grant me the grace to desire it.\nThat, in the opinion of the world, others may increase and I may decrease, Jesus, grant me the grace to desire it.\nThat others may be chosen and I set aside, Jesus, grant me the grace to desire it.\nThat others may be praised and I unnoticed, Jesus, grant me the grace to desire it.\nThat others may be preferred to me in everything, Jesus, grant me the grace to desire it.\nThat others may become holier than I, provided that I may become as holy as I should, Jesus, grant me the grace to desire it.",
+      "pt": "Ó Jesus, manso e humilde de coração, ouvi-me.\n\nDo desejo de ser estimado, livrai-me, Jesus.\nDo desejo de ser amado, livrai-me, Jesus.\nDo desejo de ser exaltado, livrai-me, Jesus.\nDo desejo de ser honrado, livrai-me, Jesus.\nDo desejo de ser louvado, livrai-me, Jesus.\nDo desejo de ser preferido aos outros, livrai-me, Jesus.\nDo desejo de ser consultado, livrai-me, Jesus.\nDo desejo de ser aprovado, livrai-me, Jesus.\n\nDo medo de ser humilhado, livrai-me, Jesus.\nDo medo de ser desprezado, livrai-me, Jesus.\nDo medo de ser repreendido, livrai-me, Jesus.\nDo medo de ser caluniado, livrai-me, Jesus.\nDo medo de ser esquecido, livrai-me, Jesus.\nDo medo de ser ridicularizado, livrai-me, Jesus.\nDo medo de ser injuriado, livrai-me, Jesus.\nDo medo de ser posto sob suspeita, livrai-me, Jesus.\n\nQue os outros sejam mais amados do que eu, Jesus, dai-me a graça de o desejar.\nQue os outros sejam mais estimados do que eu, Jesus, dai-me a graça de o desejar.\nQue, na opinião do mundo, os outros cresçam e eu diminua, Jesus, dai-me a graça de o desejar.\nQue os outros sejam escolhidos e eu posto de lado, Jesus, dai-me a graça de o desejar.\nQue os outros sejam louvados e eu esquecido, Jesus, dai-me a graça de o desejar.\nQue os outros sejam preferidos a mim em tudo, Jesus, dai-me a graça de o desejar.\nQue os outros sejam mais santos do que eu, contanto que eu seja tão santo quanto devo, Jesus, dai-me a graça de o desejar."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "Cuando cuesta aceptar una crítica, ante el orgullo o los celos, y en Cuaresma.",
+      "en": "When criticism is hard to accept, when struggling with pride or jealousy, and in Lent.",
+      "pt": "Quando custa aceitar uma crítica, diante do orgulho ou do ciúme, e na Quaresma."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "peace",
+      "lent",
+      "forgiveness",
+      "litany"
+    ],
+    "history": {
+      "es": "Esta letanía se atribuye al cardenal Rafael Merry del Val (1865-1930), secretario de Estado de san Pío X, que según la tradición la rezaba cada día después de la Misa. Pide a Jesús, modelo de mansedumbre, la libertad interior frente al deseo de reconocimiento y frente al miedo a ser humillado u olvidado. Su última parte pide algo difícil: alegrarse del bien de los demás. Se ha difundido mucho en las últimas décadas en grupos de oración, seminarios y comunidades religiosas.",
+      "en": "This litany is attributed to Cardinal Rafael Merry del Val (1865-1930), Secretary of State to St Pius X, who according to tradition prayed it every day after Mass. It asks Jesus, the model of meekness, for inner freedom from the desire for recognition and from the fear of being humiliated or forgotten. Its last part asks for something hard: to rejoice in the good of others. It has spread widely in recent decades among prayer groups, seminaries and religious communities.",
+      "pt": "Esta ladainha atribui-se ao cardeal Rafael Merry del Val (1865-1930), secretário de Estado de São Pio X, que segundo a tradição a rezava todos os dias depois da Missa. Pede a Jesus, modelo de mansidão, a liberdade interior diante do desejo de reconhecimento e diante do medo de ser humilhado ou esquecido. A sua última parte pede algo difícil: alegrar-se com o bem dos outros. Difundiu-se muito nas últimas décadas em grupos de oração, seminários e comunidades religiosas."
+    },
+    "instructions": {
+      "es": "Quien guía dice cada invocación y todos responden con la frase final de cada bloque. A solas, rézala despacio y detente en la línea que más te cueste: suele ser la que más necesitas. No hace falta sentir lo que pides; basta con desearlo.",
+      "en": "The leader says each invocation and all answer with the closing phrase of each block. Alone, pray it slowly and pause on the line you find hardest: it is usually the one you need most. You do not need to feel what you ask for; wanting it is enough.",
+      "pt": "Quem guia diz cada invocação e todos respondem com a frase final de cada bloco. Sozinho, reza-a devagar e detém-te na linha que mais te custe: costuma ser a que mais precisas. Não é preciso sentir o que pedes; basta desejá-lo."
+    },
+    "source": {
+      "es": "Atribuida al cardenal Rafael Merry del Val (siglo XX); forma tradicional difundida.",
+      "en": "Attributed to Cardinal Rafael Merry del Val (20th century); traditional form.",
+      "pt": "Atribuída ao cardeal Rafael Merry del Val (século XX); forma tradicional difundida."
+    },
+    "approval": {
+      "es": "",
+      "en": "",
+      "pt": ""
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Oración tradicional de amplio uso; la redacción puede variar ligeramente entre regiones y libros de oraciones.",
+      "en": "Widely used traditional prayer; wording may vary slightly between regions and prayer books.",
+      "pt": "Oração tradicional de amplo uso; a redação pode variar ligeiramente entre regiões e livros de orações."
+    }
   }
 ]
