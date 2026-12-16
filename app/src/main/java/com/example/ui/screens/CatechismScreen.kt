@@ -151,12 +151,8 @@ fun CatechismScreen(
             val paneState = rememberAppListDetailState(keys, initialKey = keys.firstOrNull(), key = "catechism_list_detail")
             AppTwoPane(
                 state = paneState,
-                search = {
-                    AppSearchField(query, { query = it },
-                        lang.pick("Buscar en el índice", "Search the index", "Pesquisar no índice"),
-                        Modifier.fillMaxWidth().testTag("ccc_search"))
-                },
-                list = { rootPage(false) },
+                // Title first, the search under it on the same left edge: both live in the list (see CccIndexPage).
+                list = { rootPage(true) },
                 detail = { detail() }
             )
         } else if (paragraph != null || part != null) detail()
@@ -257,10 +253,19 @@ private fun CccIndexPage(
         if (number == null && query.isNotBlank()) searchCatechismIndex(structure, query, lang) else emptyList()
     }
 
-    LazyColumn(state = listState, modifier = Modifier.fillMaxSize(),
+    LazyColumn(state = listState, modifier = Modifier.fillMaxSize().landscapeTopFade(false, listState.canScrollBackward),
         contentPadding = PaddingValues(bottom = insets.calculateBottomPadding() + 24.dp)) {
         item(key = "catechism_hero") {
-            AppDetailHeader(
+            if (appIsLandscapePhone()) {
+                // Landscape phone: the shared detail header, eyebrow over title2. The pane already sits below the status bar.
+                Column(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 4.dp, bottom = 8.dp)
+                    .testTag("catechism_hero_photo")) {
+                    Text(lang.pick("de la Iglesia Católica", "of the Catholic Church", "da Igreja Católica"),
+                        style = styles.subhead, color = p.textSecondary)
+                    Text(lang.pick("Catecismo", "Catechism", "Catecismo"), style = styles.title2, color = p.textPrimary,
+                        modifier = Modifier.semantics { heading() })
+                }
+            } else AppDetailHeader(
                 title = lang.pick("Catecismo", "Catechism", "Catecismo"),
                 assetPath = "heroes/lumen/catechism.jpg",
                 meta = lang.pick("de la Iglesia Católica", "of the Catholic Church", "da Igreja Católica"),
@@ -269,8 +274,8 @@ private fun CccIndexPage(
             )
         }
         if (showSearch) item(key = "ccc_search_row") {
-            Column {
-                Spacer(Modifier.height(20.dp))
+            Column(if (appIsLandscapePhone()) Modifier.testTag("ccc_search") else Modifier) {
+                Spacer(Modifier.height(if (appIsLandscapePhone()) 4.dp else 20.dp))
                 CatSearchField(
                     query, onQueryChange,
                     lang.pick("Buscar en el índice", "Search the index", "Pesquisar no índice"),

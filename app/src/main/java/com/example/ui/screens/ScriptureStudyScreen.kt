@@ -596,7 +596,8 @@ private fun LessonDetailView(
     val readingPassage = playing && speaking == passage
     // Leaving the lesson ends its narration (and notification).
     DisposableEffect(lesson.id) { onDispose { ttsManager.stop() } }
-    val inset = design.spacing.gutter + 4.dp
+    // Landscape phone: headings, the passage card and the header share one start edge (the gutter).
+    val inset = if (com.example.ui.design.appIsLandscapePhone()) design.spacing.gutter else design.spacing.gutter + 4.dp
     val listState = rememberSaveable(lesson.id, saver = LazyListState.Saver) { LazyListState() }
     val sectionScope = rememberCoroutineScope()
     val sourceIndex = 2 + (if (lesson.historicalContext != null) 1 else 0) + lesson.teachingSections.size
@@ -604,28 +605,17 @@ private fun LessonDetailView(
     val prayerIndex = reviewIndex + lesson.reviewQuestions.size
 
     AppInlineTitle(lesson.title.get(currentLanguage))
-    val compactHeight = com.example.ui.design.appIsLandscapePhone()
     LaunchedEffect(savedFlash) { if (savedFlash > 0) { delay(1600); savedFlash = 0 } }
 
     LazyColumn(
-        Modifier.fillMaxSize().padding(bottom = insets.calculateBottomPadding()).imePadding().testTag("study_lesson_page"),
+        Modifier.fillMaxSize().padding(bottom = insets.calculateBottomPadding()).imePadding().landscapeTopFade(active = listState.canScrollBackward).testTag("study_lesson_page"),
         state = listState,
-        contentPadding = PaddingValues(top = if (compactHeight) insets.calculateTopPadding() else 0.dp, bottom = 40.dp)
+        contentPadding = PaddingValues(top = 0.dp, bottom = 40.dp)
     ) {
         item(key = "lesson_head") {
             val lessonEyebrow = currentLanguage.pick("Lección ${lesson.lessonNumber}", "Lesson ${lesson.lessonNumber}", "Lição ${lesson.lessonNumber}")
-            if (!compactHeight) {
-                // The common detail banner, the lesson's title in `title1` under it.
-                AppDetailHeader(title = lesson.title.get(currentLanguage), eyebrow = lessonEyebrow, titleTag = "study_lesson_title")
-            } else {
-                // A phone on its side keeps the text in view, as the Bible reader does: the title in line, no banner.
-                Column(Modifier.padding(horizontal = inset).padding(top = 8.dp)) {
-                    Text(lessonEyebrow, style = styles.footnote, color = p.textSecondary)
-                    Spacer(Modifier.height(2.dp))
-                    Text(lesson.title.get(currentLanguage), style = styles.title1, color = p.textPrimary,
-                        modifier = Modifier.semantics { heading() }.testTag("study_lesson_title"))
-                }
-            }
+            // The common detail header: portrait under the banner, a phone on its side as eyebrow over title2.
+            AppDetailHeader(title = lesson.title.get(currentLanguage), eyebrow = lessonEyebrow, titleTag = "study_lesson_title")
             Column(Modifier.padding(horizontal = inset).padding(top = 4.dp)) {
                 Column {
                     // Done / not done, one tap either way.
@@ -907,7 +897,8 @@ private fun LessonSection(eyebrow: String, title: String, sheet: Boolean = false
     val p = design.palette
     val styles = LocalAppTextStyles.current
     Column(Modifier.fillMaxWidth().padding(top = 36.dp, bottom = 12.dp)) {
-        Column(Modifier.padding(horizontal = design.spacing.gutter + 4.dp)) {
+        val edge = if (com.example.ui.design.appIsLandscapePhone()) design.spacing.gutter else design.spacing.gutter + 4.dp
+        Column(Modifier.padding(horizontal = edge)) {
             Text(eyebrow, style = styles.footnote, color = p.textSecondary)
             Spacer(Modifier.height(2.dp))
             Text(title, style = styles.title3, color = p.textPrimary, modifier = Modifier.semantics { heading() })
@@ -916,10 +907,10 @@ private fun LessonSection(eyebrow: String, title: String, sheet: Boolean = false
         if (sheet) {
             // Scripture and teaching on the opaque reading sheet, held to the reading measure (§3).
             val width = readingSheetWidth()
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+            Box(Modifier.fillMaxWidth(), contentAlignment = if (com.example.ui.design.appIsLandscapePhone()) Alignment.TopStart else Alignment.TopCenter) {
                 AppCard(Modifier.widthIn(max = width).padding(horizontal = design.spacing.gutter)) { content() }
             }
-        } else Column(Modifier.padding(horizontal = design.spacing.gutter + 4.dp)) { content() }
+        } else Column(Modifier.padding(horizontal = edge)) { content() }
     }
 }
 
