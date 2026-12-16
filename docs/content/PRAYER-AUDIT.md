@@ -177,6 +177,6 @@ Cada ficha guarda su fuente en `source`. «Traducción propia» significa traduc
 
 - Sustituir por un texto oficial verificable: `st_anthony` (por el responsorio «Si quaeris», ya añadido), `evening_prayer` (oración de Completas), `lenten_prayer` (colecta de Cuaresma del Misal), `prayer_to_st_patrick` (fragmento de la Lorica o retirar), `immaculate_conception_supplication` (texto íntegro de Pío XII, 1954), `christmas_prayer`, `easter_prayer` y `prayer_for_the_dead` (colectas oficiales del Misal).
 - Mantener y etiquetar como oración devocional: `prayer_to_st_rita`, `prayer_to_st_therese`, `armor_of_god`, `stay_with_me_lord`, `conversation_with_jesus_christ`, `saint_expeditus_urgent_causes`, `jesus_impossible_request`.
-- Mantener los textos de la Divina Misericordia (`divine_mercy_opening`, `divine_mercy_closing`, `eternal_father`, `holy_god`), que proceden del Diario de santa Faustina.
+- Mantener los textos de la Divina Misericordia (`divine_mercy_opening_prayer`, `divine_mercy_closing_prayer`, `eternal_father`, `holy_god`), que proceden del Diario de santa Faustina.
 
 Pendiente de decisión de Jose; no se ha cambiado ninguna en esta fase.
