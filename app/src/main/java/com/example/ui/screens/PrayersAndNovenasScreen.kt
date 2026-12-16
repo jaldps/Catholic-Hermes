@@ -71,6 +71,22 @@ import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.material.icons.outlined.WbSunny
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.WbTwilight
+import androidx.compose.material.icons.outlined.Explore
+import androidx.compose.material.icons.outlined.Event
+import androidx.compose.material.icons.outlined.Bolt
+import androidx.compose.material.icons.outlined.SelfImprovement
+import androidx.compose.material.icons.outlined.Favorite
+import androidx.compose.material.icons.outlined.School
+import androidx.compose.material.icons.outlined.AltRoute
+import androidx.compose.material.icons.outlined.Healing
+import androidx.compose.material.icons.outlined.Flight
+import androidx.compose.material.icons.outlined.Bedtime
+import androidx.compose.material.icons.outlined.Restaurant
+import androidx.compose.material.icons.outlined.Translate
+import androidx.compose.material.icons.outlined.Today
+import androidx.compose.material.icons.outlined.SentimentDissatisfied
+import androidx.compose.material.icons.outlined.WaterDrop
+import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.produceState
@@ -137,6 +153,10 @@ import com.example.data.models.VaticanPrayer
 import com.example.data.prefs.UserPreferences
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.PrayerDetailsCatalog
+import com.example.data.repository.OccasionGroup
+import com.example.data.repository.OccasionHighlight
+import com.example.data.repository.PrayerOccasion
+import com.example.data.repository.PrayerOccasionsCatalog
 import com.example.data.models.PrayerDetails
 import com.example.data.models.NovenaPromise
 import com.example.ui.design.AppSheet
@@ -243,6 +263,10 @@ private sealed interface PrayersRoute {
     data object Landing : PrayersRoute
     data class Category(val key: String) : PrayersRoute
     data object HowTo : PrayersRoute
+    /** "¿Por qué quieres rezar?": every occasion, with today's highlighted. */
+    data object Occasions : PrayersRoute
+    /** The prayers for one occasion. */
+    data class Occasion(val key: String) : PrayersRoute
     /** A prayer reader; [fromMorning] when it was opened from the Morning segment (Laudes), whose back returns there. */
     data class Prayer(val id: String, val fromMorning: Boolean = false) : PrayersRoute
     data object NovenaIndex : PrayersRoute
@@ -305,6 +329,8 @@ fun PrayersAndNovenasScreen(
     var morningPrayerId by rememberSaveable { mutableStateOf<String?>(null) }
     var categoryKey by rememberSaveable { mutableStateOf<String?>(null) }
     var showHowTo by rememberSaveable { mutableStateOf(false) }
+    var showOccasions by rememberSaveable { mutableStateOf(false) }
+    var occasionKey by rememberSaveable { mutableStateOf<String?>(null) }
     // The Corona de San Miguel row opens its chaplet; its prayer page stays reachable (search, deep links).
     val openFromList: (VaticanPrayer) -> Unit = {
         if (it.id == "chaplet_of_st_michael") onOpenChapletById(com.example.data.repository.StMichaelChapletId) else openPrayerId = it.id
@@ -390,6 +416,9 @@ fun PrayersAndNovenasScreen(
             openPrayerId != null && repository.vaticanPrayers.any { it.id == openPrayerId } ->
                 PrayersRoute.Prayer(openPrayerId!!)
             showHowTo -> PrayersRoute.HowTo
+            occasionKey != null && PrayerOccasionsCatalog.default.byKey(occasionKey!!) != null ->
+                PrayersRoute.Occasion(occasionKey!!)
+            showOccasions -> PrayersRoute.Occasions
             categoryKey != null -> PrayersRoute.Category(categoryKey!!)
             else -> PrayersRoute.Landing
         }
@@ -554,8 +583,31 @@ fun PrayersAndNovenasScreen(
                     },
                     onOpenPrayer = { openFromList(it) },
                     onOpenCategory = { categoryKey = it },
+                    onOpenOccasions = { showOccasions = true },
+                    onOpenOccasion = { occasionKey = it },
                     bottomPadding = bottomPadding
                 )
+
+                PrayersRoute.Occasions -> {
+                    AppBackHandler { showOccasions = false }
+                    PrayerOccasionsPage(
+                        repository = repository,
+                        currentLanguage = currentLanguage,
+                        onOpenOccasion = { occasionKey = it },
+                        bottomPadding = bottomPadding
+                    )
+                }
+
+                is PrayersRoute.Occasion -> {
+                    AppBackHandler { occasionKey = null }
+                    PrayerOccasionPage(
+                        key = r.key,
+                        repository = repository,
+                        currentLanguage = currentLanguage,
+                        onOpenPrayer = { openFromList(it) },
+                        bottomPadding = bottomPadding
+                    )
+                }
 
                 is PrayersRoute.Category -> {
                     AppBackHandler { categoryKey = null }
@@ -754,11 +806,14 @@ private fun PrayersLanding(
     onListen: (VaticanPrayer) -> Unit,
     onOpenPrayer: (VaticanPrayer) -> Unit,
     onOpenCategory: (String) -> Unit,
+    onOpenOccasions: () -> Unit,
+    onOpenOccasion: (String) -> Unit,
     bottomPadding: Dp
 ) {
     val design = LocalAppDesign.current
     val all = repository.vaticanPrayers
     val dayInfo = remember { LiturgicalCalendar.dayInfo(LiturgicalCalendar.today()) }
+    val occasionHighlights = remember(all) { occasionHighlightsNow(all) }
     val seasonPrayer = remember(all) {
         val id = seasonPrayerId(dayInfo)
         all.firstOrNull { it.id == id } ?: all.firstOrNull { it.id == "our_father" } ?: all.firstOrNull()
@@ -818,6 +873,31 @@ private fun PrayersLanding(
                     modifier = m,
                     tag = "prayer_category_tile_${tile.key}"
                 )
+            }
+        }
+
+        if (PrayerOccasionsCatalog.default.occasions.isNotEmpty()) {
+            item(key = "occasions") {
+                PrayerSectionHeader(currentLanguage.pick("¿Por qué quieres rezar?", "What are you praying for?", "Por que você quer rezar?"))
+                val shown = occasionHighlights.take(3)
+                Column(Modifier.testTag("prayer_occasions_entry")) {
+                    val rows = shown.size + 1
+                    shown.forEachIndexed { i, h ->
+                        OccasionHighlightRow(h, currentLanguage, prayerGroupPosition(i, rows)) { onOpenOccasion(h.occasion.key) }
+                    }
+                    AppGroupedRow(
+                        title = currentLanguage.pick("Ver todas las ocasiones", "See all occasions", "Ver todas as ocasiões"),
+                        subtitle = currentLanguage.pick(
+                            "Pedir, agradecer, calma, trabajo, santos, la Virgen…",
+                            "Asking, thanks, calm, work, saints, Our Lady…",
+                            "Pedir, agradecer, calma, trabalho, santos, Nossa Senhora…"
+                        ),
+                        leadingIcon = Icons.Outlined.Explore,
+                        position = if (rows == 1) GroupPosition.Single else GroupPosition.Last,
+                        onClick = onOpenOccasions,
+                        tag = "prayer_occasions_all"
+                    )
+                }
             }
         }
 
@@ -1309,6 +1389,228 @@ private fun PrayerCategoryPage(
         }
     }
 }
+
+// ============================================================ occasions ("¿Por qué quieres rezar?")
+
+/** Today's occasions whose prayers the app has: the season, then feasts in the next days. */
+private fun occasionHighlightsNow(all: List<VaticanPrayer>): List<OccasionHighlight> {
+    val ids = all.mapTo(HashSet()) { it.id }
+    return PrayerOccasionsCatalog.default.highlights(LiturgicalCalendar.today())
+        .filter { h -> h.occasion.prayerIds.any { it in ids } }
+}
+
+private fun occasionIcon(occasion: PrayerOccasion): ImageVector = when (occasion.icon) {
+    "daily" -> Icons.Outlined.Today
+    "help" -> Icons.Outlined.VolunteerActivism
+    "difficult" -> Icons.Outlined.Bolt
+    "thanks" -> Icons.Outlined.StarOutline
+    "calm" -> Icons.Outlined.SelfImprovement
+    "trust" -> Icons.Outlined.Anchor
+    "lonely" -> Icons.Outlined.SentimentDissatisfied
+    "hope" -> Icons.Outlined.WbTwilight
+    "faith" -> Icons.Outlined.Church
+    "work" -> Icons.Outlined.Work
+    "study" -> Icons.Outlined.School
+    "decisions" -> Icons.Outlined.AltRoute
+    "love" -> Icons.Outlined.Favorite
+    "family" -> Icons.Outlined.People
+    "health" -> Icons.Outlined.Healing
+    "forgiveness" -> Icons.Outlined.AllInclusive
+    "protection", "temptation" -> Icons.Outlined.Shield
+    "dead" -> Icons.Outlined.Spa
+    "travel" -> Icons.Outlined.Flight
+    "morning" -> Icons.Outlined.WbSunny
+    "night" -> Icons.Outlined.Bedtime
+    "meals" -> Icons.Outlined.Restaurant
+    "church" -> Icons.Outlined.Public
+    "latin" -> Icons.Outlined.Translate
+    "mass", "adoration" -> Icons.Outlined.WbSunny
+    "heart" -> Icons.Outlined.FavoriteBorder
+    "mercy" -> Icons.Outlined.VolunteerActivism
+    "blood" -> Icons.Outlined.WaterDrop
+    "cross", "name", "trinity" -> basicPrayerCross
+    "mary" -> Icons.Outlined.LocalFlorist
+    "angel" -> Icons.Outlined.AutoAwesome
+    "saint" -> Icons.Outlined.Star
+    "season" -> Icons.Outlined.Event
+    else -> Icons.Outlined.LocalFlorist
+}
+
+private fun occasionArt(occasion: PrayerOccasion): String = when {
+    occasion.key == "advent" || occasion.key == "annunciation" -> ArtAnnunciation
+    occasion.key == "christmas" -> ArtNativity
+    occasion.key == "lent" || occasion.key == "holy_week" || occasion.key == "holy_cross" -> ArtCarrying
+    occasion.key == "easter" -> ArtResurrection
+    occasion.key == "pentecost" || occasion.key == "decisions" || occasion.key == "study" -> ArtPentecost
+    occasion.key == "divine_mercy" || occasion.key == "precious_blood" -> ArtDivineMercy
+    occasion.key == "mass" || occasion.key == "adoration" -> ArtMass
+    occasion.key == "family" || occasion.key == "love" -> ArtMaryJesus
+    occasion.key == "morning" -> ArtMorning
+    occasion.key == "night" || occasion.key == "dead" -> ArtNight
+    occasion.key == "protection" || occasion.key == "temptation" || occasion.key == "church" -> ArtChurch
+    occasion.key == "forgiveness" || occasion.key == "health" || occasion.key == "sacred_heart" -> ArtChrist
+    occasion.icon == "angel" -> ArtAngelus
+    occasion.group == OccasionGroup.MARIAN -> ArtMary
+    occasion.group == OccasionGroup.SAINT -> ArtSaints
+    occasion.group == OccasionGroup.SEASON -> ArtLily
+    else -> ArtMeadow
+}
+
+private fun occasionGroupTitle(group: OccasionGroup, language: AppLanguage): String = when (group) {
+    OccasionGroup.NEED -> language.pick("Lo que necesitas", "What you need", "O que você precisa")
+    OccasionGroup.JESUS -> language.pick("Jesucristo", "Jesus Christ", "Jesus Cristo")
+    OccasionGroup.MARIAN -> language.pick("La Virgen María", "The Virgin Mary", "A Virgem Maria")
+    OccasionGroup.SAINT -> language.pick("Santos y ángeles", "Saints and angels", "Santos e anjos")
+    OccasionGroup.SEASON -> language.pick("Tiempos del año", "Seasons of the year", "Tempos do ano")
+}
+
+/** "19 mar", "Mar 19", "19 mar" for a fixed feast. */
+private fun feastLabel(month: Int, day: Int, language: AppLanguage): String {
+    val es = listOf("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
+    val en = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+    val pt = listOf("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
+    val i = (month - 1).coerceIn(0, 11)
+    return language.pick("$day ${es[i]}", "${en[i]} $day", "$day ${pt[i]}")
+}
+
+private fun occasionFeasts(occasion: PrayerOccasion, language: AppLanguage): String? =
+    occasion.feasts.takeIf { it.isNotEmpty() }?.joinToString(", ") { (m, d) -> feastLabel(m, d, language) }
+
+private fun occasionWhen(h: OccasionHighlight, language: AppLanguage): String = when {
+    h.daysAway == 0 && h.occasion.group == OccasionGroup.SEASON -> language.pick("Ahora", "Now", "Agora")
+    h.daysAway == 0 -> language.pick("Hoy", "Today", "Hoje")
+    h.daysAway == 1 -> language.pick("Mañana", "Tomorrow", "Amanhã")
+    else -> feastLabel(h.date.month, h.date.day, language)
+}
+
+/** The first sentence of a "when to pray" note, so a row stays short. */
+private fun firstSentence(text: String): String? {
+    val t = text.trim().ifBlank { return null }
+    val end = Regex("[.;:!?](\\s|$)").find(t)?.range?.first
+    return if (end != null && end < t.length - 1) t.substring(0, end + 1) else t
+}
+
+@Composable
+private fun OccasionHighlightRow(h: OccasionHighlight, language: AppLanguage, position: GroupPosition, onClick: () -> Unit) {
+    AppGroupedRow(
+        title = h.occasion.title.get(language),
+        subtitle = h.occasion.subtitle.get(language),
+        leadingIcon = occasionIcon(h.occasion),
+        trailingText = occasionWhen(h, language),
+        position = position,
+        onClick = onClick,
+        tag = "prayer_occasion_today_${h.occasion.key}"
+    )
+}
+
+@Composable
+private fun PrayerOccasionsPage(
+    repository: CatholicDataRepository,
+    currentLanguage: AppLanguage,
+    onOpenOccasion: (String) -> Unit,
+    bottomPadding: Dp
+) {
+    val all = repository.vaticanPrayers
+    val ids = remember(all) { all.mapTo(HashSet()) { it.id } }
+    val occasions = remember(ids) {
+        PrayerOccasionsCatalog.default.occasions.filter { o -> o.prayerIds.any { it in ids } }
+    }
+    val highlights = remember(all) { occasionHighlightsNow(all) }
+    val title = currentLanguage.pick("¿Por qué quieres rezar?", "What are you praying for?", "Por que você quer rezar?")
+    AppInlineTitle(title)
+    LazyColumn(
+        Modifier
+            .fillMaxSize()
+            .testTag("prayer_occasions_page"),
+        contentPadding = PaddingValues(bottom = bottomPadding)
+    ) {
+        item(key = "header") {
+            AppDetailHeader(
+                title = title,
+                assetPath = rememberFirstAsset(ArtMeadow, ArtLily),
+                meta = currentLanguage.pick("${occasions.size} ocasiones", "${occasions.size} occasions", "${occasions.size} ocasiões"),
+                imageHeight = 230.dp
+            )
+        }
+        if (highlights.isNotEmpty()) {
+            item(key = "today") {
+                PrayerSectionHeader(currentLanguage.pick("Hoy y estos días", "Today and coming days", "Hoje e nestes dias"))
+                Column(Modifier.testTag("prayer_occasions_today")) {
+                    highlights.forEachIndexed { i, h ->
+                        OccasionHighlightRow(h, currentLanguage, prayerGroupPosition(i, highlights.size)) { onOpenOccasion(h.occasion.key) }
+                    }
+                }
+            }
+        }
+        OccasionGroup.entries.forEach { group ->
+            val rows = occasions.filter { it.group == group }
+            if (rows.isEmpty()) return@forEach
+            item(key = "group_${group.name}") {
+                PrayerSectionHeader(occasionGroupTitle(group, currentLanguage))
+                Column(Modifier.testTag("prayer_occasion_group_${group.name.lowercase()}")) {
+                    rows.forEachIndexed { i, o ->
+                        val count = o.prayerIds.count { it in ids }
+                        AppGroupedRow(
+                            title = o.title.get(currentLanguage),
+                            subtitle = listOfNotNull(o.subtitle.get(currentLanguage), occasionFeasts(o, currentLanguage))
+                                .joinToString(" · "),
+                            leadingIcon = occasionIcon(o),
+                            trailingText = "$count",
+                            position = prayerGroupPosition(i, rows.size),
+                            onClick = { onOpenOccasion(o.key) },
+                            tag = "prayer_occasion_${o.key}"
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PrayerOccasionPage(
+    key: String,
+    repository: CatholicDataRepository,
+    currentLanguage: AppLanguage,
+    onOpenPrayer: (VaticanPrayer) -> Unit,
+    bottomPadding: Dp
+) {
+    val occasion = PrayerOccasionsCatalog.default.byKey(key) ?: return
+    val all = repository.vaticanPrayers
+    val prayers = remember(all, key) { occasion.prayerIds.mapNotNull { id -> all.firstOrNull { it.id == id } } }
+    val title = occasion.title.get(currentLanguage)
+    AppInlineTitle(title)
+    LazyColumn(
+        Modifier
+            .fillMaxSize()
+            .testTag("prayer_occasion_page_$key"),
+        contentPadding = PaddingValues(bottom = bottomPadding)
+    ) {
+        item(key = "header") {
+            AppDetailHeader(
+                title = title,
+                assetPath = rememberFirstAsset(occasionArt(occasion), ArtLily),
+                eyebrow = occasion.subtitle.get(currentLanguage),
+                meta = listOfNotNull(
+                    occasionFeasts(occasion, currentLanguage),
+                    currentLanguage.pick("${prayers.size} oraciones", "${prayers.size} prayers", "${prayers.size} orações")
+                ).joinToString(" · "),
+                imageHeight = 230.dp
+            )
+        }
+        item(key = "spacer") { Spacer(Modifier.height(8.dp)) }
+        itemsIndexed(prayers, key = { _, p -> "occ_${p.id}" }) { i, prayer ->
+            AppGroupedRow(
+                title = prayer.title.get(currentLanguage),
+                subtitle = firstSentence(prayer.whenToPray.get(currentLanguage)),
+                position = prayerGroupPosition(i, prayers.size),
+                onClick = { onOpenPrayer(prayer) },
+                tag = "prayer_row_${prayer.id}"
+            )
+        }
+    }
+}
+
 
 // ============================================================ prayer detail
 
