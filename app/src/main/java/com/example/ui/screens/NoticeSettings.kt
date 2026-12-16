@@ -22,6 +22,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -151,7 +152,7 @@ internal fun NoticeSettingsSection(
     val settings by store.settings.collectAsState(initial = null)
     val is24h = com.example.ui.components.rememberClock24Hour()
     var sheetFor by remember { mutableStateOf<NoticeType?>(null) }
-    var obligationSheet by remember { mutableStateOf(false) }
+    var obligationSheet by rememberSaveable { mutableStateOf(false) }
     var enableFastingWhenSaved by remember { mutableStateOf(false) }
 
     fun reschedule(write: suspend () -> Unit, message: String) {
