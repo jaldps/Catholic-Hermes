@@ -2856,5 +2856,58 @@
       "en": "Text published by the Holy See.",
       "pt": "Texto publicado pela Santa Sé."
     }
+  },
+  {
+    "id": "lourdes_jpii",
+    "title": {
+      "es": "Oración a la Virgen de Lourdes (san Juan Pablo II)",
+      "en": "Prayer to Our Lady of Lourdes (St John Paul II)",
+      "pt": "Oração a Nossa Senhora de Lourdes (São João Paulo II)"
+    },
+    "latinTitle": null,
+    "category": "MARIAN",
+    "leaderText": {
+      "es": "¡Dios te salve, María,\nmujer pobre y humilde\nbendecida por el Altísimo!\nVirgen de la esperanza,\nprofecía de los tiempos nuevos,\nnos asociamos a tu cántico de alabanza\npara celebrar las misericordias del Señor,\npara anunciar la venida del Reino\ny la liberación total del hombre.\n\n¡Dios te salve, María,\nhumilde esclava del Señor,\ngloriosa Madre de Cristo!\nVirgen fiel,\nmorada santa del Verbo,\nenséñanos a perseverar en la escucha de la Palabra,\ny a ser dóciles a la voz del Espíritu,\natentos a sus sugerencias\nen la intimidad de nuestra conciencia\ny a sus manifestaciones\nen los acontecimientos de la historia.\n\n¡Dios te salve, María,\nmujer de dolor,\nMadre de los vivientes!\nVirgen esposa al pie de la cruz,\nnueva Eva,\nsé nuestra guía por las sendas del mundo;\nenséñanos a vivir\ny a difundir el amor de Cristo;\nenséñanos a estar contigo\nal pie de las innumerables cruces\nen las que tu Hijo se encuentra aún crucificado.\n\n¡Dios te salve, María,\nmujer de fe,\nla primera de los discípulos!\nVirgen, Madre de la Iglesia,\nayúdanos a dar siempre razón\nde nuestra esperanza,\nconfiando en la bondad del hombre\ny en el amor del Padre.\nEnséñanos a construir el mundo desde dentro:\nen la profundidad del silencio y de la oración,\nen la alegría del amor fraterno,\nen la fecundidad insustituible de la cruz.\n\nSanta María, Madre de los creyentes\nNuestra Señora de Lourdes, ruega por nosotros.\nAmén.",
+      "en": "Hail Mary, poor and humble Woman,\nBlessed by the Most High!\nVirgin of hope, dawn of a new era,\nWe join in your song of praise,\nto celebrate the Lord’s mercy,\nto proclaim the coming of the Kingdom\nand the full liberation of humanity.\n\nHail Mary, lowly handmaid of the Lord,\nGlorious Mother of Christ!\nFaithful Virgin, holy dwelling-place of the Word,\nTeach us to persevere in listening to the Word,\nand to be docile to the voice of the Spirit,\nattentive to his promptings in the depths of our conscience\nand to his manifestations in the events of history.\n\nHail Mary, Woman of sorrows,\nMother of the living!\nVirgin spouse beneath the Cross, the new Eve,\nBe our guide along the paths of the world.\nTeach us to experience and to spread the love of Christ,\nto stand with you before the innumerable crosses\non which your Son is still crucified.\n\nHail Mary, woman of faith,\nFirst of the disciples!\nVirgin Mother of the Church, help us always\nto account for the hope that is in us,\nwith trust in human goodness and the Father’s love.\nTeach us to build up the world beginning from within:\nin the depths of silence and prayer,\nin the joy of fraternal love,\nin the unique fruitfulness of the Cross.\n\nHoly Mary, Mother of believers,\nOur Lady of Lourdes,\npray for us.\nAmen.",
+      "pt": "Ave Maria,\nMulher pobre e humilde,\nabençoada do Altíssimo!\nVirgem da esperança,\nprofecia dos novos tempos,\nnós nos associamos ao teu hino de louvor\npara celebrar as misericórdias do Senhor,\npara anunciar a vinda do Reino\ne a libertação integral do homem.\n\nAve Maria,\nhumilde serva do Senhor,\ngloriosa Mãe de Cristo!\nVirgem fiel,\nsanta morada do Verbo,\nensina-nos a perseverar na escuta da Palavra,\na ser dóceis à voz do Espírito,\natentos aos seus apelos na intimidade da nossa consciência\ne às suas manifestações nos acontecimentos da história.\n\nAve Maria,\nMulher da dor, Mãe dos viventes!\nVirgem esposa junto da cruz,\nnova Eva, sê nossa guia pelos caminhos do mundo,\nensina-nos a viver e a propagar o amor de Cristo,\nensina-nos a permanecer contigo,\njunto das numerosas cruzes\nnas quais teu Filho ainda é crucificado.\n\nAve Maria,\nMulher de fé,\nprimeira entre os discípulos!\nVirgem, Mãe da Igreja,\najuda-nos a dizer sempre a razão da esperança que nos anima,\ntendo confiança na bondade do homem e no amor do Pai.\nEnsina-nos a construir o mundo a partir do interior:\nna profundidade do silêncio e da oração,\nda alegria do amor fraterno,\nna fecundidade insubstituível da Cruz.\n\nSanta Maria, mãe dos crentes,\nNossa Senhora de Lourdes,\nintercede por nós.\nAmém."
+    },
+    "responseText": null,
+    "whenToPray": {
+      "es": "El 11 de febrero, fiesta de la Virgen de Lourdes y Jornada Mundial del Enfermo, al terminar el rosario y para pedir por los enfermos y por la fe.",
+      "en": "On 11 February, feast of Our Lady of Lourdes and World Day of the Sick, at the end of the Rosary, and to pray for the sick and for faith.",
+      "pt": "No dia 11 de fevereiro, festa de Nossa Senhora de Lourdes e Dia Mundial do Doente, no fim do terço e para rezar pelos doentes e pela fé."
+    },
+    "indulgenceNote": null,
+    "thematicTags": [
+      "marian",
+      "health",
+      "faith"
+    ],
+    "history": {
+      "es": "En 1858 la Virgen se apareció dieciocho veces a santa Bernadette Soubirous en la gruta de Massabielle, en Lourdes, y se presentó como la Inmaculada Concepción. Lourdes es desde entonces uno de los grandes santuarios de los enfermos. San Juan Pablo II peregrinó allí, ya enfermo, el 14 de agosto de 2004, en el 150 aniversario del dogma de la Inmaculada, y rezó esta oración al terminar el rosario en la gruta. Saluda a María como mujer pobre, esclava del Señor, mujer de dolor y mujer de fe, y le pide aprender a escuchar la Palabra y a estar al pie de las cruces del mundo.",
+      "en": "In 1858 Our Lady appeared eighteen times to St Bernadette Soubirous at the grotto of Massabielle, in Lourdes, and called herself the Immaculate Conception. Since then Lourdes has been one of the great shrines of the sick. St John Paul II went there on pilgrimage, already ill, on 14 August 2004, for the 150th anniversary of the dogma of the Immaculate Conception, and prayed this prayer at the end of the Rosary at the grotto. It greets Mary as poor woman, handmaid of the Lord, woman of sorrows and woman of faith, and asks to learn to listen to the Word and to stand beneath the crosses of the world.",
+      "pt": "Em 1858 Nossa Senhora apareceu dezoito vezes a Santa Bernadette Soubirous na gruta de Massabielle, em Lourdes, e apresentou-se como a Imaculada Conceição. Lourdes é desde então um dos grandes santuários dos doentes. São João Paulo II peregrinou até lá, já doente, a 14 de agosto de 2004, nos 150 anos do dogma da Imaculada, e rezou esta oração no fim do terço na gruta. Saúda Maria como mulher pobre, serva do Senhor, mulher da dor e mulher de fé, e pede-lhe aprender a escutar a Palavra e a estar junto das cruzes do mundo."
+    },
+    "instructions": {
+      "es": "Rézala al terminar el rosario, sobre todo el 11 de febrero, o junto a un enfermo. Tiene cuatro estrofas que empiezan con el saludo del ángel; en grupo, cada persona puede decir una y todos juntos la invocación final.",
+      "en": "Pray it at the end of the Rosary, especially on 11 February, or with someone who is sick. It has four stanzas that begin with the angel’s greeting; in a group, each person can say one and everyone the final invocation together.",
+      "pt": "Reza-a no fim do terço, sobretudo a 11 de fevereiro, ou junto de um doente. Tem quatro estrofes que começam com a saudação do anjo; em grupo, cada pessoa pode dizer uma e todos juntos a invocação final."
+    },
+    "source": {
+      "es": "San Juan Pablo II, oración al final del rosario en la gruta de Lourdes, 14 de agosto de 2004 (vatican.va).",
+      "en": "St John Paul II, prayer at the end of the Rosary at the grotto of Lourdes, 14 August 2004 (vatican.va).",
+      "pt": "São João Paulo II, oração no fim do terço na gruta de Lourdes, 14 de agosto de 2004 (vatican.va)."
+    },
+    "approval": {
+      "es": "Oración compuesta por san Juan Pablo II.",
+      "en": "Prayer composed by St John Paul II.",
+      "pt": "Oração composta por São João Paulo II."
+    },
+    "promise": null,
+    "textNote": {
+      "es": "Texto publicado por la Santa Sede en español.",
+      "en": "Text as published by the Holy See in English.",
+      "pt": "Texto publicado pela Santa Sé em português."
+    }
   }
 ]

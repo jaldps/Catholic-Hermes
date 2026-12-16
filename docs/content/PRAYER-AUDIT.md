@@ -203,12 +203,12 @@ Cada ficha guarda su fuente en `source`. «Traducción propia» significa traduc
 | `thomas_more_good_humor` | Oración del buen humor (santo Tomás Moro) | Atribuida a santo Tomás Moro; citada por Francisco, discurso a la Curia, 22 de diciembre de 2014, nota 14. | ES, EN y PT cotejados con vatican.va |
 | `lumen_fidei_mary` | «¡Madre, ayuda nuestra fe!» | Francisco, Lumen fidei (2013), n. 60. | ES, EN y PT cotejados con vatican.va |
 | `spe_salvi_star_of_hope` | «Estrella del mar» | Benedicto XVI, Spe salvi (2007), n. 50. | ES, EN y PT cotejados con vatican.va |
+| `lourdes_jpii` | Oración a la Virgen de Lourdes | San Juan Pablo II, gruta de Lourdes, 14 de agosto de 2004 (vatican.va). | ES, EN y PT cotejados con vatican.va |
 
 ## Pendientes de la tercera tanda
 
-- Súplica íntegra de Pío XII a la Inmaculada (1954): no se encontró el texto completo publicado en los tres idiomas; se mantiene la versión abreviada.
+- Súplica íntegra de Pío XII a la Inmaculada (1953): la Santa Sede solo la publica en italiano; hay texto íntegro en inglés en Catholic Culture, pero no se encontró una versión íntegra fiable en español ni en portugués. Se mantiene la versión abreviada por ahora.
 - Lorica de san Patricio íntegra: las traducciones difieren mucho entre sí y no hay una versión de referencia en cada idioma.
-- Oración de san Juan Pablo II en Lourdes (2004): no se pudo leer el texto completo en los tres idiomas.
 - Oración de los esposos (Tobías 8,5-7) y oraciones propias de la Virgen del Carmen: hay muchas versiones distintas y no se encontró una de referencia en cada idioma.
 
 El validador (`validate_prayers.py`) bloqueaba la frase «share it with others» de la oración de Tomás Moro. El patrón ahora solo detecta cadenas del tipo «compártela con 10 personas».
