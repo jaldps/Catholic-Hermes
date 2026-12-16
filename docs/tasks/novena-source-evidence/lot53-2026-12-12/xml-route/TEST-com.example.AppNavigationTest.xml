@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.AppNavigationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-12T04:33:51.821Z" hostname="JOSE" time="45.254">
+  <properties/>
+  <testcase name="tabsSecondaryDestinationsAndSettingsRemainReachable[APPLE]" classname="com.example.AppNavigationTest" time="20.211"/>
+  <testcase name="tabsSecondaryDestinationsAndSettingsRemainReachable[IVE]" classname="com.example.AppNavigationTest" time="5.42"/>
+  <testcase name="tabsSecondaryDestinationsAndSettingsRemainReachable[CLASSIC]" classname="com.example.AppNavigationTest" time="5.103"/>
+  <testcase name="tabsSecondaryDestinationsAndSettingsRemainReachable[GLASS]" classname="com.example.AppNavigationTest" time="4.975"/>
+  <testcase name="tabsSecondaryDestinationsAndSettingsRemainReachable[SANCTUARY]" classname="com.example.AppNavigationTest" time="4.623"/>
+  <testcase name="tabsSecondaryDestinationsAndSettingsRemainReachable[CATHOLIC1]" classname="com.example.AppNavigationTest" time="4.551"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

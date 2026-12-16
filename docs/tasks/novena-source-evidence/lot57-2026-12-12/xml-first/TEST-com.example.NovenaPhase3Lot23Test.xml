@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaPhase3Lot23Test" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T05:49:19.333Z" hostname="JOSE" time="2.479">
+  <properties/>
+  <testcase name="documentedVariantsRetainTheirDurationsAndProperPrayers" classname="com.example.NovenaPhase3Lot23Test" time="2.095"/>
+  <testcase name="leoRetainsHistoricalPaschalTextAndCorrectedVerbForms" classname="com.example.NovenaPhase3Lot23Test" time="0.274"/>
+  <testcase name="epiphanyCorrectsSunWithoutReplacingCompilation" classname="com.example.NovenaPhase3Lot23Test" time="0.08"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

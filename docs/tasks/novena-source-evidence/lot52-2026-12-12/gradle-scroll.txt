@@ -1,0 +1,5 @@
+start_utc=2026-12-12T04:07:41.0834317Z
+end_utc=2026-12-12T04:10:06.8530173Z
+exit_code=0
+command=gradlew.bat :app:testDebugUnitTest --tests com.example.NovenaContextDialogCaptureTest --no-configuration-cache --max-workers=1 --console=plain
+xml_count=1

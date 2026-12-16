@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaFivePrayerCyclesTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T04:47:00.365Z" hostname="JOSE" time="1.153">
+  <properties/>
+  <testcase name="completeFivePrayerCyclesPreserveEveryOtherParagraphAndRejectChangedBodies" classname="com.example.NovenaFivePrayerCyclesTest" time="1.145"/>
+  <system-out><![CDATA[FIVE_PRAYER_CYCLE,117.json,novena-a-san-maximiliano-kolbe,es,9,expanded_legacy_cycle
+FIVE_PRAYER_CYCLE,117.json,novena-a-san-maximiliano-kolbe,en,9,expanded_legacy_cycle
+FIVE_PRAYER_CYCLE,117.json,novena-a-san-maximiliano-kolbe,pt,9,expanded_legacy_cycle
+FIVE_PRAYER_CYCLE,172.json,novena-a-santa-juana-de-arco,es,9,expanded_legacy_cycle
+FIVE_PRAYER_CYCLE,172.json,novena-a-santa-juana-de-arco,en,9,expanded_legacy_cycle
+FIVE_PRAYER_CYCLE,172.json,novena-a-santa-juana-de-arco,pt,9,expanded_legacy_cycle
+FIVE_PRAYER_CYCLE,241.json,novena-por-el-respeto-a-la-vida,es,9,expanded_legacy_cycle
+FIVE_PRAYER_CYCLE,241.json,novena-por-el-respeto-a-la-vida,en,9,expanded_legacy_cycle
+FIVE_PRAYER_CYCLE,241.json,novena-por-el-respeto-a-la-vida,pt,9,expanded_legacy_cycle
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

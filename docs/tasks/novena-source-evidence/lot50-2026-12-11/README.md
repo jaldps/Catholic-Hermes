@@ -1,0 +1,25 @@
+# Lote 50 — precisión de procedencia y notas (2026-12-11)
+
+Base: 815db80e0059af2efa38ab647a4804596199487a (lote 49 sincronizado). Intervención limitada a 093, 122 y 266; ningún texto de oración añadido, reemplazado ni restituido.
+
+## Cotejo y decisiones
+
+093: el propio catálogo de Opus Dei atribuye las cuatro novenas originales a Francisco Faus (https://opusdei.org/en-ca/article/four-novenas-to-st-josemaria/). Las ediciones ES y PT presentan los mismos temas de trabajo, reflexiones más extensas y dos peticiones diferenciadas (https://opusdei.org/es/article/buscas-trabajo/ y https://opusdei.org/pt-br/article/novena-do-trabalho/); la publicación EN identifica el formulario de trabajo (https://opusdei.org/en-us/article/novena-for-work-7/). El texto local es abreviado y adaptado, no se identifica a su adaptador ni se certifica literalidad. D6 remite a Forja 749, cuyo testigo https://escriva.org/es/forja/749 presenta redacción distinta; la selección D6 en la edición web de la novena de Faus usa además otras referencias. Se conserva la cita local hasta aclarar edición y permiso. La procedencia, anteriormente contradictoria con la matriz, distingue autor de la familia y adaptación local. Nota pastoral trilingüe: trabajo como servicio, sin garantía laboral o económica ni obligación de soportar explotación; la metáfora de puerto no es promesa material.
+
+266: la oración de Guadalupe del 25-I-1979 publicada por la Santa Sede (https://www.vatican.va/content/john-paul-ii/es/prayers/documents/hf_jp-ii_19790125_prayer-guadalupe.html) permite identificar el antecedente de D9, con diferencias de redacción. Se conserva la edición dominicana de 2012, sus créditos, cuerpo, traducciones, gozos y notas. No se atribuye literalidad al texto local ni se infiere permiso de publicación. D1–8 conservan su atribución histórica.
+
+122: se precisa en notas D5 y D8 que el testigo de Manila 2012 disponible es una transcripción secundaria (https://pdfcoffee.com/novena-pedro-calungsod-pdf-free.html), no un facsímil. D8 distingue la coma de la basílica y el punto y variante de pronombre de la transcripción, sin presumir palabras perdidas. No se reemplaza el enlace primario de la basílica ni se confunden traducciones. Conservadas las advertencias pastorales previas. Se modifican exactamente seis notas, tres idiomas por dos días; las 27 combinaciones prayer/meditation/intentionGuidance y demás metadatos se conservan. Véase calungsod-body-evidence.csv.
+
+## Reproducción y límites
+
+ClarifySources.ps1: sesión 71513 falló por apóstrofo tipográfico interpretado como delimitador de PowerShell, antes de escribir los activos. Corregido, comprobación 82198 exit 0; aplicación 69777 exit 0 y comprobación integral del lote 49 reutilizada: 256 activos, 264 fixtures, 792 filas, 108 cuerpos revisados y 27 de Santa Ana conservados. 5333 exit 0: comparación con base de los 27 cuerpos de Calungsod y seis notas. Matriz SHA256 75f8a8088bf2e775e33fb37a026d5660d1f69d7cf775b8b38a2635ea7905ce7f; activo 122 SHA256 4a8ec6999ec10b6de562cf9c344cfbd7ef4e5ba09ff9d7971db6f76519f69549. Queue SHA256 7c3a522b53ab7090e444f38ab3bda4f6393f5da6fb1795b5020cad5700ecefaa. Aplicar el script solo sobre la base indicada y tras comprobar precondiciones, primero sin -Apply. La cola conserva 18 omisiones y 14 enlaces, sin nuevas certificaciones ni acreditaciones de permisos. Inventario ritual de lote 49 sin incremento ni cambio de cuerpos.
+
+Pendientes: cotejo literal y ediciones legítimas de los textos abreviados, autorización documental, 033 D4, 195 EN, 189 y restantes expedientes, crítica independiente, validación física e integración oficial. Ninguna fase se declara cerrada.
+
+## Pruebas dirigidas
+
+17088: assembleDebug completado; testDebugUnitTest exit 1, 9/10. NovenaCalungsodSourceUiTest esperaba el cuerpo abreviado crudo como audio, expectativa histórica anterior a las reglas revisadas de expansión. XML: las etiquetas PN/AM/Gloria se desarrollaron en fórmulas completas; no se añadió la nota. Se corrige únicamente el test: exige exactamente un bloque de tres etiquetas, sustituye por las tres fórmulas canónicas en el mismo lugar y comprueba toda la secuencia y exclusión de la nota. No se altera producción ni se relaja el contrato del enlace. test-results-first.csv SHA256 615953054b2b7cc1147c585ea554be4dbc4587e63b8368290ecc5556e3032fb6.
+
+33696: exit 0, 1/1, 1m05s; XML preservado en test-results-retest.csv. Resultado final combinado de las seis clases: 10/10 métodos acreditados (9 aprobados inicialmente y uno en reejecución). La compilación debug final de producción ya había concluido en 17088; desde entonces solo se corrigió el test y la documentación.
+
+Captura local calungsod-source-es-130.png SHA256 583ddc33bed56790fbedfaae235725b275b8572864eb5fadd40c2a0fa586e628: enlace visible y pulsable a 320dp/130%. El fondo del encabezado en este montaje aislado del lector aparece oscuro y el título con contraste bajo; no acredita la apariencia de la pantalla completa ni una causa de producción. Requiere contraste en captura de pantalla completa y revisión independiente. No se modifica producción por esta observación aislada.

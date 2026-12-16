@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot63ContextTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T10:38:05.195Z" hostname="JOSE" time="0.859">
+  <properties/>
+  <testcase name="mercyLocutionsRemainPrayerAndContextIsSeparate" classname="com.example.NovenaLot63ContextTest" time="0.751"/>
+  <testcase name="dominicRetainsAllNineDaysAndCorrectsOnlyEnglishGrammar" classname="com.example.NovenaLot63ContextTest" time="0.043"/>
+  <testcase name="teresaSpanishContextDoesNotLeakIntoDistinctEnglishAndPortugueseRecensions" classname="com.example.NovenaLot63ContextTest" time="0.058"/>
+  <system-out><![CDATA[LOT63_CONTEXT,002.json,novena-a-la-divina-misericordia,es,9,4,0
+LOT63_CONTEXT,002.json,novena-a-la-divina-misericordia,en,9,4,0
+LOT63_CONTEXT,002.json,novena-a-la-divina-misericordia,pt,9,4,0
+LOT63_CONTEXT,199.json,novena-a-santo-domingo,es,9,9,0
+LOT63_CONTEXT,199.json,novena-a-santo-domingo,en,9,9,18
+LOT63_CONTEXT,199.json,novena-a-santo-domingo,pt,9,9,0
+LOT63_CONTEXT,192.json,novena-a-santa-teresa-de-avila,es,9,2,2
+LOT63_CONTEXT,192.json,novena-a-santa-teresa-de-avila,en,9,0,0
+LOT63_CONTEXT,192.json,novena-a-santa-teresa-de-avila,pt,9,0,0
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

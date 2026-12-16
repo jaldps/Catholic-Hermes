@@ -82,12 +82,23 @@ class NovenaCatalog(private val open: (String) -> InputStream) {
         return result
     }
 
-    val allNovenas: List<Novena> by lazy {
+    private val metadata: List<NovenaMetadata> by lazy {
         val entries = open("index.json").bufferedReader().use { metadataAdapter.fromJson(it.readText()) } ?: error("Novena index missing")
         require(entries.map { it.id }.distinct().size == entries.size)
+        entries.forEach { entry ->
+            require(entry.dayNumbers.distinct().size == entry.dayNumbers.size && entry.dayNumbers.all { it > 0 })
+        }
+        entries
+    }
+
+    /** History uses the full index, including suspended editions; no prayer or provenance files are needed. */
+    internal val requiredDayNumbers: Map<String, List<Int>> by lazy {
+        metadata.associate { it.id to it.dayNumbers }
+    }
+
+    val allNovenas: List<Novena> by lazy {
         val provenance = loadProvenance()
-        entries.map { metadata ->
-            require(metadata.dayNumbers.distinct().size == metadata.dayNumbers.size && metadata.dayNumbers.all { it > 0 })
+        metadata.map { metadata ->
             Novena(metadata.id,metadata.title,metadata.patron,metadata.category,metadata.description,
                 metadata.miraculousHistory,metadata.promises,
                 CatalogDays(metadata.dayNumbers) { loadBody(metadata) },metadata.imageUrl,metadata.tags,provenance[metadata.id])
@@ -101,7 +112,7 @@ class NovenaCatalog(private val open: (String) -> InputStream) {
             ?: error("Novena body missing")
         require(days.map { it.dayNumber } == metadata.dayNumbers)
         fun LocalizedText.cost() = (es.length+en.length+pt.length)*2
-        val cost=days.sumOf { it.theme.cost()+it.meditation.cost()+it.prayer.cost()+it.intentionGuidance.cost()+it.editorialNote.cost()+it.scripture.length*2+(it.editorialSourceUrl?.length ?: 0)*2 }
+        val cost=days.sumOf { it.theme.cost()+it.meditation.cost()+it.prayer.cost()+it.intentionGuidance.cost()+it.editorialNote.cost()+it.scripture.length*2+(it.editorialSourceUrl?.length ?: 0)*2+(it.editorialSourceUrls?.cost() ?: 0)+(it.editorialNoteBeforePrayerLanguages?.sumOf { code -> code.length * 2 } ?: 0) }
         bodies[metadata.id]=Cached(days,cost);cachedBytes+=cost
         // An oversized single body remains usable; it never causes all bodies to be retained.
         while (cachedBytes>cacheBudget && bodies.size>1) {

@@ -1,0 +1,2 @@
+222.json: 3 anchors, positive checks and exact semantic reversal
+index.json: 9 anchors, positive checks and exact semantic reversal

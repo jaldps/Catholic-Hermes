@@ -1,0 +1,141 @@
+[
+  {
+    "file": "024.json",
+    "id": "novena-a-maria-desatanudos",
+    "base": "720fc57cd180a73b08acb2f1b148c77eff4523fbb64f60c2b4cb4039461023c5",
+    "prov": "p1.json",
+    "mode": "append",
+    "history": {
+      "es": " Lote 68: contexto previo específico del perdón (D3) y la petición de liberación (D7), sin alterar cuerpos, atribución ni nota anterior. No acredita derechos ni aprobación.",
+      "en": " Lot 68: specific prior context for forgiveness (D3) and the prayer for deliverance (D7), without changing bodies, attribution or the earlier note. No rights or approval established.",
+      "pt": " Lote 68: contexto prévio específico do perdão (D3) e do pedido de libertação (D7), sem alterar corpos, atribuição ou nota anterior. Não comprova direitos nem aprovação."
+    },
+    "refs": [
+      "https://www.vatican.va/content/francesco/es/encyclicals/documents/papa-francesco_20201003_enciclica-fratelli-tutti.html",
+      "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20201003_enciclica-fratelli-tutti.html",
+      "https://www.vatican.va/content/francesco/pt/encyclicals/documents/papa-francesco_20201003_enciclica-fratelli-tutti.html",
+      "https://www.vatican.va/archive/catechism_sp/p2s2c4a1_sp.html",
+      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_four/article_1/other_liturgical_celebrations.index.html",
+      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap4_1667-1690_po.html",
+      "https://www.vatican.va/archive/catechism_sp/p4s2a3_sp.html",
+      "https://www.vatican.va/archive/cathechism_po/index_new/p4s2_2759-2865_po.html"
+    ],
+    "rules": [
+      {
+        "days": [
+          3
+        ],
+        "sources": {
+          "es": "https://www.vatican.va/content/francesco/es/encyclicals/documents/papa-francesco_20201003_enciclica-fratelli-tutti.html",
+          "en": "https://www.vatican.va/content/francesco/en/encyclicals/documents/papa-francesco_20201003_enciclica-fratelli-tutti.html",
+          "pt": "https://www.vatican.va/content/francesco/pt/encyclicals/documents/papa-francesco_20201003_enciclica-fratelli-tutti.html"
+        },
+        "anchors": [
+          {
+            "at": 5,
+            "es": "Solo así podrás desatarlo.",
+            "en": "Only in this way can You undo it.",
+            "pt": "Só assim podeis desatá-lo."
+          }
+        ],
+        "note": {
+          "es": "El perdón es un camino de gracia: no exige dejar de sentir la herida inmediatamente ni olvidar lo sucedido. La víctima no es culpable de la agresión ni de que persista el sufrimiento. Perdonar no obliga a retomar el contacto con quien hace daño ni a renunciar a la protección, la denuncia o la justicia (CEC 2843; Fratelli tutti 241–250).",
+          "en": "Forgiveness is a journey of grace: it does not require the hurt to disappear immediately or the harm to be forgotten. The victim is not to blame for the abuse or for continuing to suffer. Forgiveness does not require renewed contact with someone who harms you, or giving up protection, reporting abuse or seeking justice (CCC 2843; Fratelli tutti 241–250).",
+          "pt": "O perdão é um caminho de graça: não exige deixar de sentir imediatamente a ferida nem esquecer o que aconteceu. A vítima não tem culpa pela agressão nem pela persistência do sofrimento. Perdoar não obriga a retomar o contacto com quem causa dano nem a renunciar à proteção, à denúncia ou à justiça (CIC 2843; Fratelli tutti 241–250)."
+        }
+      },
+      {
+        "days": [
+          7
+        ],
+        "sources": {
+          "es": "https://www.vatican.va/archive/catechism_sp/p2s2c4a1_sp.html",
+          "en": "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_four/article_1/other_liturgical_celebrations.index.html",
+          "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap4_1667-1690_po.html"
+        },
+        "anchors": [
+          {
+            "at": 5,
+            "es": "Dios te ha concedido gran poder sobre todos los demonios.",
+            "en": "God has granted you great power over all the demons.",
+            "pt": "Deus vos concedeu grande poder sobre todos os demônios."
+          }
+        ],
+        "note": {
+          "es": "Esta petición privada de liberación se dirige a Dios mediante la intercesión de María y confiesa a Cristo como único Señor y Salvador. No constituye un exorcismo solemne ni un diagnóstico: el sufrimiento, la enfermedad y los problemas de salud mental no prueban una acción demoníaca. Buscar atención médica o psicológica adecuada es compatible con la oración (CEC 1673).",
+          "en": "This private prayer for deliverance seeks God's help through Mary's intercession and professes Christ as the one Lord and Saviour. It is neither a solemn exorcism nor a diagnosis: suffering, illness and mental health difficulties do not prove demonic activity. Seeking appropriate medical or psychological care is compatible with prayer (CCC 1673).",
+          "pt": "Este pedido privado de libertação procura a ajuda de Deus pela intercessão de Maria e professa Cristo como único Senhor e Salvador. Não constitui um exorcismo solene nem um diagnóstico: o sofrimento, a doença e os problemas de saúde mental não provam ação demoníaca. Procurar cuidados médicos ou psicológicos adequados é compatível com a oração (CIC 1673)."
+        }
+      }
+    ]
+  },
+  {
+    "file": "255.json",
+    "id": "novena-al-cristo-negro-de-esquipulas",
+    "base": "1c7c01b96c345035f1680767822c0baecf2446f957fde299d6fb6d583d5a8d24",
+    "prov": "new-b.json",
+    "mode": "add",
+    "history": {
+      "es": " Lote 68: la contextualización pastoral histórica se refuerza antes de la oración de cada jornada; cuerpo, meditación, fuente y nota general intactos. No acredita derechos ni aprobación.",
+      "en": " Lot 68: historical pastoral context is reinforced before each day's prayer; body, meditation, source and general note unchanged. No rights or approval established.",
+      "pt": " Lote 68: reforço do contexto pastoral histórico antes da oração de cada dia; corpo, meditação, fonte e nota geral intactos. Não comprova direitos nem aprovação."
+    },
+    "refs": [
+      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/i_respect_for_human_life.html",
+      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+      "https://www.vatican.va/archive/catechism_sp/p3s1c2a3_sp.html",
+      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_two/article_3/ii_equality_and_differences_among_men.html",
+      "https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap2_1877-1948_po.html",
+      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html",
+      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.index.html",
+      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html",
+      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.html"
+    ],
+    "rules": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sources": {
+          "es": "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+          "en": "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/i_respect_for_human_life.html",
+          "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"
+        },
+        "anchors": [
+          {
+            "at": 1,
+            "es": "quién hubiera muerto mil veces",
+            "en": "would that I had died a thousand times",
+            "pt": "antes tivesse morrido mil vezes"
+          },
+          {
+            "at": 5,
+            "es": "dando salud á todos los enfermos",
+            "en": "giving health to all the sick",
+            "pt": "dando saúde a todos os enfermos"
+          },
+          {
+            "at": 13,
+            "es": "que la han puesto negra mis pecados",
+            "en": "which my sins have darkened",
+            "pt": "que meus pecados escureceram"
+          }
+        ],
+        "note": {
+          "es": "El lenguaje penitencial de esta edición histórica de 1791 expresa contrición mediante imágenes extremas: no invita a desear la muerte ni a hacerse daño. La vida y la salud merecen cuidado; buscar ayuda y tratamiento es compatible con la fe. Los relatos devocionales de curaciones no garantizan sanar ni hacen culpable al enfermo. El color de la imagen no expresa el valor moral de ninguna persona, pueblo o color de piel (CEC 2280–2288, 1508–1509, 1934–1935).",
+          "en": "The penitential language of this historical 1791 edition expresses contrition through extreme imagery: it is not an invitation to wish for death or harm oneself. Life and health deserve care; seeking help and treatment is compatible with faith. Devotional accounts of healing do not guarantee a cure or make the sick person guilty. The image's colour does not express the moral worth of any person, people or skin colour (CCC 2280–2288, 1508–1509, 1934–1935).",
+          "pt": "A linguagem penitencial desta edição histórica de 1791 exprime contrição por imagens extremas: não é um convite a desejar a morte nem a ferir-se. A vida e a saúde merecem cuidado; procurar ajuda e tratamento é compatível com a fé. Os relatos devocionais de curas não garantem a cura nem culpabilizam a pessoa doente. A cor da imagem não exprime o valor moral de nenhuma pessoa, povo ou cor de pele (CIC 2280–2288, 1508–1509, 1934–1935)."
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaReviewedSequencesTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T07:04:20.784Z" hostname="JOSE" time="6.329">
+  <properties/>
+  <testcase name="allDaysPreserveExactSequencesAndRestoreOnlyCompatibleCounts" classname="com.example.NovenaReviewedSequencesTest" time="6.311"/>
+  <system-out><![CDATA[REVIEWED_SEQUENCE,026.json,novena-a-maria-reina,es,9,new_explicit
+REVIEWED_SEQUENCE,026.json,novena-a-maria-reina,en,9,new_explicit
+REVIEWED_SEQUENCE,026.json,novena-a-maria-reina,pt,9,new_explicit
+REVIEWED_SEQUENCE,035.json,novena-a-nuestra-senora-de-las-gracias,es,9,new_explicit
+REVIEWED_SEQUENCE,035.json,novena-a-nuestra-senora-de-las-gracias,en,9,new_explicit
+REVIEWED_SEQUENCE,104.json,novena-a-san-judas-tadeo,pt,9,new_explicit
+REVIEWED_SEQUENCE,053.json,novena-a-san-antonio-de-padua,es,9,written_guard
+REVIEWED_SEQUENCE,053.json,novena-a-san-antonio-de-padua,en,9,written_guard
+REVIEWED_SEQUENCE,053.json,novena-a-san-antonio-de-padua,pt,9,written_guard
+REVIEWED_SEQUENCE,113.json,novena-a-san-martin-de-porres,es,9,written_guard
+REVIEWED_SEQUENCE,113.json,novena-a-san-martin-de-porres,en,9,written_guard
+REVIEWED_SEQUENCE,113.json,novena-a-san-martin-de-porres,pt,9,written_guard
+REVIEWED_SEQUENCE,224.json,novena-de-la-anunciacion,es,9,written_guard
+REVIEWED_SEQUENCE,224.json,novena-de-la-anunciacion,en,9,written_guard
+REVIEWED_SEQUENCE,224.json,novena-de-la-anunciacion,pt,9,written_guard
+REVIEWED_SEQUENCE,228.json,novena-de-la-milicia-angelica,es,9,written_guard
+REVIEWED_SEQUENCE,228.json,novena-de-la-milicia-angelica,en,9,written_guard
+REVIEWED_SEQUENCE,228.json,novena-de-la-milicia-angelica,pt,9,written_guard
+REVIEWED_SEQUENCE,220.json,novena-de-9-meses-de-la-anunciacion,es,275,new_explicit
+REVIEWED_SEQUENCE,220.json,novena-de-9-meses-de-la-anunciacion,en,275,new_explicit
+REVIEWED_SEQUENCE,220.json,novena-de-9-meses-de-la-anunciacion,pt,275,new_explicit
+REVIEWED_SEQUENCE,277.json,triduo-a-san-expedito,es,3,written_guard
+REVIEWED_SEQUENCE,277.json,triduo-a-san-expedito,en,3,written_guard
+REVIEWED_SEQUENCE,277.json,triduo-a-san-expedito,pt,3,written_guard
+REVIEWED_SEQUENCE,278.json,novena-a-san-expedito-letanias,es,9,written_guard
+REVIEWED_SEQUENCE,278.json,novena-a-san-expedito-letanias,en,9,written_guard
+REVIEWED_SEQUENCE,278.json,novena-a-san-expedito-letanias,pt,9,written_guard
+REVIEWED_SEQUENCE,147.json,novena-a-santa-cecilia,en,9,responses
+REVIEWED_SEQUENCE,147.json,novena-a-santa-cecilia,pt,9,responses
+REVIEWED_SEQUENCE,216.json,novena-al-santo-nombre-de-jesus,es,9,responses
+REVIEWED_SEQUENCE,216.json,novena-al-santo-nombre-de-jesus,en,9,responses
+REVIEWED_SEQUENCE,216.json,novena-al-santo-nombre-de-jesus,pt,9,responses
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

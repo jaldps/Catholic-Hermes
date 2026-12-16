@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.LandscapeModalTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-12T17:54:23.435Z" hostname="JOSE" time="45.781">
+  <properties/>
+  <testcase name="sheetFooterMovesToTheHeaderAndFocusedFieldIsAboveTheKeyboard[APPLE-891x411]" classname="com.example.LandscapeModalTest" time="14.478"/>
+  <testcase name="realAppearanceIsLateralWithAndWithoutKeyboard[APPLE-891x411]" classname="com.example.LandscapeModalTest" time="3.237"/>
+  <testcase name="twoColumnDialogKeepsTheActionsVisibleWhenTheBodyHasToScroll[APPLE-891x411]" classname="com.example.LandscapeModalTest" time="3.605"/>
+  <testcase name="sheetFooterMovesToTheHeaderAndFocusedFieldIsAboveTheKeyboard[APPLE-800x360]" classname="com.example.LandscapeModalTest" time="1.792"/>
+  <testcase name="realAppearanceIsLateralWithAndWithoutKeyboard[APPLE-800x360]" classname="com.example.LandscapeModalTest" time="3.039"/>
+  <testcase name="twoColumnDialogKeepsTheActionsVisibleWhenTheBodyHasToScroll[APPLE-800x360]" classname="com.example.LandscapeModalTest" time="3.353"/>
+  <testcase name="sheetFooterMovesToTheHeaderAndFocusedFieldIsAboveTheKeyboard[SANCTUARY-891x411]" classname="com.example.LandscapeModalTest" time="1.679"/>
+  <testcase name="realAppearanceIsLateralWithAndWithoutKeyboard[SANCTUARY-891x411]" classname="com.example.LandscapeModalTest" time="2.933"/>
+  <testcase name="twoColumnDialogKeepsTheActionsVisibleWhenTheBodyHasToScroll[SANCTUARY-891x411]" classname="com.example.LandscapeModalTest" time="3.361"/>
+  <testcase name="sheetFooterMovesToTheHeaderAndFocusedFieldIsAboveTheKeyboard[SANCTUARY-800x360]" classname="com.example.LandscapeModalTest" time="1.663"/>
+  <testcase name="realAppearanceIsLateralWithAndWithoutKeyboard[SANCTUARY-800x360]" classname="com.example.LandscapeModalTest" time="3.039"/>
+  <testcase name="twoColumnDialogKeepsTheActionsVisibleWhenTheBodyHasToScroll[SANCTUARY-800x360]" classname="com.example.LandscapeModalTest" time="3.266"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

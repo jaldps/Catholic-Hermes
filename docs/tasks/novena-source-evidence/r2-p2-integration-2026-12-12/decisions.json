@@ -1,0 +1,251 @@
+{
+  "base": "39714318f689d1cf216d779a2d88f71efdf33414",
+  "receipt": "85d3ddd190571361b318363620efbe4c69bb6f5e",
+  "spec": [
+    {
+      "file": "063.json",
+      "id": "novena-a-san-cayetano",
+      "prov": "p2.json",
+      "base": "313fbb20f159082bd3d573e6c845d88a5765b473f5608a873599c1b2485f6cc0",
+      "rules": [
+        {
+          "days": [
+            5
+          ],
+          "anchor": {
+            "es": "Querías sus almas, no sus cuerpos.",
+            "en": "You wanted their souls, not their bodies.",
+            "pt": "Queríeis as suas almas, não os seus corpos."
+          },
+          "note": {
+            "es": "El cuidado espiritual no se opone al corporal. La Iglesia acompaña a los enfermos con la oración y la atención concreta (CEC 1509); la enfermedad no prueba culpabilidad personal ni falta de fe. Buscar tratamiento y aliviar el dolor es compatible con la vida cristiana (CEC 2288).",
+            "en": "Spiritual care is not opposed to bodily care. The Church accompanies the sick through prayer and practical care (CCC 1509); illness does not establish personal guilt or lack of faith. Seeking treatment and relieving pain are compatible with Christian life (CCC 2288).",
+            "pt": "O cuidado espiritual não se opõe ao corporal. A Igreja acompanha os doentes com a oração e o cuidado concreto (CIC 1509); a doença não prova culpa pessoal nem falta de fé. Procurar tratamento e aliviar a dor é compatível com a vida cristã (CIC 2288)."
+          },
+          "source": "sick",
+          "mode": "new"
+        },
+        {
+          "days": [
+            7
+          ],
+          "anchor": {
+            "es": "Sacrificaste cualquier cosa o persona",
+            "en": "You sacrificed anything or anyone",
+            "pt": "Sacrificastes tudo e todos"
+          },
+          "note": {
+            "es": "La renuncia cristiana no autoriza sacrificar, abandonar injustamente ni dañar a otras personas. El ayuno y la penitencia deben respetar la dignidad humana y la salud; no exigen privarse de alimento o cuidados necesarios (CEC 1434, 2288).",
+            "en": "Christian renunciation does not authorize sacrificing, unjustly abandoning or harming other people. Fasting and penance must respect human dignity and health; they do not require withholding necessary food or care (CCC 1434, 2288).",
+            "pt": "A renúncia cristã não autoriza sacrificar, abandonar injustamente nem ferir outras pessoas. O jejum e a penitência devem respeitar a dignidade humana e a saúde; não exigem privação de alimento ou de cuidados necessários (CIC 1434, 2288)."
+          },
+          "source": "health",
+          "mode": "new"
+        }
+      ],
+      "refs": [
+        "sick",
+        "health"
+      ],
+      "action": "LOT43 P2: contexto previo D5 y D7 sobre cuidado integral, penitencia y dignidad; cuerpos intactos."
+    },
+    {
+      "file": "098.json",
+      "id": "novena-a-san-juan-de-dios",
+      "prov": "p2.json",
+      "base": "3eb3bc3301a5dfb254382789d20d733d5d6d2e1422df89300d9d3a9f9dc6e665",
+      "rules": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "anchor": {
+            "es": "el sufrimiento es un medio muy importante",
+            "en": "suffering is a very important means",
+            "pt": "o sofrimento é um meio muito importante"
+          },
+          "note": {
+            "es": "La unión con Cristo en el sufrimiento que no se puede evitar no exige buscar dolor ni rechazar tratamiento o alivio. La enfermedad no demuestra culpa ni falta de fe; la curación pedida no está garantizada. La Iglesia une la oración al cuidado de los enfermos (CEC 1508–1509, 2288), y la gracia de Dios precede nuestros méritos (CEC 2007–2011).",
+            "en": "Union with Christ in unavoidable suffering does not require seeking pain or refusing treatment or relief. Illness does not establish guilt or lack of faith; the healing requested is not guaranteed. The Church joins prayer to care for the sick (CCC 1508–1509, 2288), and God's grace precedes our merits (CCC 2007–2011).",
+            "pt": "A união com Cristo no sofrimento inevitável não exige procurar dor nem recusar tratamento ou alívio. A doença não prova culpa nem falta de fé; a cura pedida não é garantida. A Igreja une a oração ao cuidado dos doentes (CIC 1508–1509, 2288), e a graça de Deus precede os nossos méritos (CIC 2007–2011)."
+          },
+          "source": "sick",
+          "mode": "new"
+        }
+      ],
+      "refs": [
+        "sick",
+        "health",
+        "grace"
+      ],
+      "action": "LOT43 P2: contexto previo en nueve jornadas sobre sufrimiento, atención y gracia; no se cambia ninguna invocación."
+    },
+    {
+      "file": "162.json",
+      "id": "novena-a-santa-germana-cousin",
+      "prov": "p3.json",
+      "base": "d5eb22d424fd458b6b2d793d47f1e305a249c276f54be50ca12438945db29944",
+      "rules": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "anchor": {
+            "es": "Ayúdalos a santificar estos sufrimientos",
+            "en": "Help them to sanctify these sufferings",
+            "pt": "Ajudai-as a santificar esses sofrimentos"
+          },
+          "note": {
+            "es": "La oración pide poner fin al maltrato: ningún niño debe soportar abuso como penitencia. Protegerlo, escucharlo y acudir a adultos seguros y a los servicios competentes es prioritario. Si hay peligro inmediato, se necesita ayuda urgente. La discapacidad no implica culpa ni falta de fe (Amoris laetitia 45, 197, 241).",
+            "en": "This prayer asks for abuse to end: no child should endure abuse as penance. Protection, listening and seeking help from safe adults and appropriate services take priority. Immediate danger requires urgent help. Disability does not imply fault or lack of faith (Amoris laetitia 45, 197, 241).",
+            "pt": "A oração pede o fim dos maus-tratos: nenhuma criança deve suportar abuso como penitência. Protegê-la, ouvi-la e buscar ajuda de adultos seguros e serviços competentes é prioritário. Em perigo imediato, é necessária ajuda urgente. A deficiência não implica culpa nem falta de fé (Amoris laetitia 45, 197, 241)."
+          },
+          "source": "family",
+          "mode": "child"
+        }
+      ],
+      "refs": [
+        "family"
+      ],
+      "action": "LOT43 P2: protección infantil previa en las nueve jornadas; D1 conserva nota documental y enlace del testigo."
+    },
+    {
+      "file": "143.json",
+      "id": "novena-a-santa-brigida-de-suecia",
+      "prov": "p3.json",
+      "base": "1df8b13a3533d3462380d4c7e46a43c08c4cc0fb621ce98d805c80244a857bc1",
+      "rules": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "anchor": {
+            "es": "perdidos sin esperanza",
+            "en": "hopelessly lost",
+            "pt": "pecadores desesperados"
+          },
+          "note": {
+            "es": "La quinta oración contempla el rechazo definitivo de Dios: no significa que Dios predestine a alguien a la condenación. Mientras vivimos, no debemos desesperar de la misericordia de Dios ni considerar perdida a ninguna persona. La Iglesia pide la conversión de todos (CEC 1037).",
+            "en": "The fifth prayer contemplates definitive rejection of God: it does not mean that God predestines anyone to damnation. While we live, we must not despair of God's mercy or regard anyone as lost. The Church prays for everyone's conversion (CCC 1037).",
+            "pt": "A quinta oração contempla a rejeição definitiva de Deus: não significa que Deus predestine alguém à condenação. Enquanto vivemos, não devemos desesperar da misericórdia de Deus nem considerar perdida nenhuma pessoa. A Igreja pede a conversão de todos (CIC 1037)."
+          },
+          "source": "hell",
+          "mode": "append"
+        }
+      ],
+      "refs": [
+        "hell"
+      ],
+      "action": "LOT43 P2: aclaración previa CEC 1037 añadida a las notas existentes, sin reabrir la decisión de reactivación, alterar cuerpos ni testigo histórico."
+    },
+    {
+      "file": "127.json",
+      "id": "novena-a-san-pier-giorgio-frassati",
+      "prov": "p3.json",
+      "base": "3a40ce56c26c2c5e98baa9ac1438c21b0dfc06702c96b3b2315d147198d65f1c",
+      "originReplace": {
+        "es": [
+          "Familia de la novena del P. Timothy Deeter;",
+          "Semejanza con el formulario del P. Timothy Deeter señalado en el expediente; no se ha demostrado la filiación textual;"
+        ],
+        "en": [
+          "Family of Fr. Timothy Deeter's novena;",
+          "Similarity to the Fr Timothy Deeter form identified in the dossier; textual descent has not been established;"
+        ],
+        "pt": [
+          "Família da novena do Pe. Timothy Deeter;",
+          "Semelhança com o formulário do Pe. Timothy Deeter indicado no dossiê; não se demonstrou a filiação textual;"
+        ]
+      },
+      "noteReplace": [
+        {
+          "day": 1,
+          "replacements": {
+            "es": [
+              "Se reconoce la relación con la novena del P. Timothy Deeter, sin identificar ambas ediciones ni confirmar el origen de todas las palabras atribuidas al santo.",
+              "Se ha señalado una semejanza con la novena del P. Timothy Deeter, pero no se ha establecido la filiación de los formularios ni confirmado el origen de todas las palabras atribuidas al santo."
+            ],
+            "en": [
+              "The form is related to Fr Timothy Deeter's novena, but the editions are not identified as identical and not all sayings attributed to the saint have verified original references.",
+              "A similarity to Fr Timothy Deeter's novena has been noted, but textual descent has not been established and not all sayings attributed to the saint have verified original references."
+            ],
+            "pt": [
+              "Reconhece-se a relação com a novena do Pe. Timothy Deeter, sem identificar as edições como idênticas nem confirmar a origem de todas as palavras atribuídas ao santo.",
+              "Assinalou-se uma semelhança com a novena do Pe. Timothy Deeter, mas não se demonstrou a filiação dos formulários nem se confirmou a origem de todas as palavras atribuídas ao santo."
+            ]
+          }
+        },
+        {
+          "day": 2,
+          "append": {
+            "es": " El testigo PT consultado dice «emergir na dor presente», con preposición distinta de ES/EN («salir del dolor», «emerge from»). Se conserva el texto mientras se esclarece esta lectura difícil; no se conjetura «imergir» sin otro testigo.",
+            "en": " The consulted PT witness reads “emergir na dor presente”, with a different preposition from ES/EN (“salir del dolor”, “emerge from”). The wording is retained pending clarification of this difficult reading; “imergir” is not conjectured without another witness.",
+            "pt": " O testemunho PT consultado diz «emergir na dor presente», com preposição diferente de ES/EN («salir del dolor», «emerge from»). Conserva-se o texto enquanto se esclarece essa leitura difícil; não se conjectura «imergir» sem outro testemunho."
+          }
+        },
+        {
+          "day": 9,
+          "replacements": {
+            "es": [
+              "Se conserva íntegra la cita de dos párrafos del testigo, cerrando las comillas que faltan en la página.",
+              "El formulario local conserva la cita dividida en dos párrafos; el testigo digital consultado el 12-12-2026 presenta comillas de cierre."
+            ],
+            "en": [
+              "Both paragraphs of the quotation in the witness are retained, with the closing quotation mark missing on the page supplied.",
+              "The local form retains the quotation in two paragraphs; the digital witness consulted on 12 December 2026 has a closing quotation mark."
+            ],
+            "pt": [
+              "Conservam-se os dois parágrafos da citação do testemunho, fechando as aspas ausentes na página.",
+              "O formulário local conserva a citação dividida em dois parágrafos; o testemunho digital consultado em 12/12/2026 apresenta aspas de fechamento."
+            ]
+          }
+        }
+      ],
+      "refs": [
+        "frassati"
+      ],
+      "action": "LOT43 P2 C1-C3: precisión de atribución, nota de crux D2 y corrección factual D9; cuerpo y derechos intactos; no se aplica candidato íntegro ni conjetura."
+    }
+  ],
+  "sources": {
+    "family": {
+      "es": "https://www.vatican.va/content/francesco/es/apost_exhortations/documents/papa-francesco_esortazione-ap_20160319_amoris-laetitia.html",
+      "en": "https://www.vatican.va/content/francesco/en/apost_exhortations/documents/papa-francesco_esortazione-ap_20160319_amoris-laetitia.html",
+      "pt": "https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/papa-francesco_esortazione-ap_20160319_amoris-laetitia.html"
+    },
+    "hell": {
+      "es": "https://www.vatican.va/archive/catechism_sp/p123a12_sp.html",
+      "en": "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_three/article_12/iv_hell.html",
+      "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p1s2cap3_683-1065_po.html"
+    },
+    "frassati": {
+      "es": "https://www.piergiorgio.com.br/?p=167",
+      "en": "https://www.piergiorgio.com.br/?p=167",
+      "pt": "https://www.piergiorgio.com.br/?p=167"
+    }
+  }
+}

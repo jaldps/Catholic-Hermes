@@ -147,6 +147,39 @@ class RosaryNarrationTest {
         assertNull(t.speaking)
     }
 
+    @Test fun terminatedChunksCannotReplaceTheCurrentHighlightOrReportAnotherFailure() {
+        val t = SpeechTracker()
+        t.begin("leader")
+        t.register("g1:leader:0", "leader")
+        t.register("g1:leader:1", "leader")
+        t.register("g1:response:0", "response")
+        t.onDone("g1:leader:0")
+        t.onError("g1:leader:1")
+        t.onStart("g1:response:0")
+        t.onStart("g1:leader:0")
+        t.onStart("g1:leader:1")
+        assertEquals("response", t.speaking)
+        assertFalse(t.onError("g1:leader:0"))
+        assertTrue(t.playing)
+        t.onDone("g1:response:0")
+        assertFalse(t.playing)
+    }
+
+    @Test fun retiredMixedPartCannotStopTheQueueDuringTheBreath() {
+        val t = SpeechTracker()
+        t.begin("leader")
+        t.register("g1:leader:0", "leader")
+        t.retirePart("g1:leader:0")
+        t.onDone("g1:leader:0")
+        assertTrue(t.playing)
+        assertFalse(t.onError("g1:leader:0"))
+        t.register("g1:response:0", "response")
+        t.onStart("g1:response:0")
+        assertEquals("response", t.speaking)
+        assertTrue(t.onError("g1:response:0"))
+        assertFalse(t.playing)
+    }
+
     @Test fun staleCallbacksFromAStoppedRecitationAreIgnored() {
         val t = SpeechTracker()
         t.begin("old")

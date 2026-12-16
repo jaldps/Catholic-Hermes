@@ -1,0 +1,162 @@
+{
+  "base": "2ba6984a1f96955e15a72806312a1fffe583db70",
+  "status": "propuesta_no_aplicada",
+  "files": {
+    "222.json": {
+      "sha256": "133d72dffad5c09677bcc35a2e4cf9e29f2622afd41878b999d8119f9ac6fd81",
+      "edits": [
+        {
+          "language": "en",
+          "days": [
+            1
+          ],
+          "fields": [
+            "prayer"
+          ],
+          "before": "It was because, in his infinite mercy, he longed for the redemption and salvation of the human race, which could not come about without him. His eternal home lacked nothing of his infinite happiness.",
+          "after": "It was not because anything was lacking to his infinite happiness in his eternal home, but because in his infinite mercy he longed for the redemption and salvation of the human race, which could not come about without him.",
+          "reason": "D1 ES P5 → EN P6. Restituye la construcción explícita no porque… sino porque, con el mismo sujeto y sin añadir doctrina.",
+          "source": "ES local 222.json, texto de referencia de la traducción propia. Edición referida Hojas de Cultura Popular Colombiana 72 (1956), facsímil no cotejado. LOT43 P2/item9/222/INFORME-222.txt, filas 6, 7 y 9."
+        },
+        {
+          "language": "pt",
+          "days": [
+            1
+          ],
+          "fields": [
+            "prayer"
+          ],
+          "before": "Nada faltava à sua felicidade infinita na morada eterna. Em sua misericórdia infinita, ele desejava a redenção e a salvação do gênero humano, que sem ele não poderiam realizar-se.",
+          "after": "Não era porque na sua morada eterna faltasse algo à sua felicidade infinita, mas porque, em sua misericórdia infinita, ele desejava a redenção e a salvação do gênero humano, que sem ele não poderiam realizar-se.",
+          "reason": "D1 ES P5 → PT P6. Restituye el contraste causal sin cambiar el sentido afirmado en las dos frases actuales.",
+          "source": "ES local 222.json, texto de referencia de la traducción propia. Edición referida Hojas de Cultura Popular Colombiana 72 (1956), facsímil no cotejado. LOT43 P2/item9/222/INFORME-222.txt, filas 6, 7 y 9."
+        },
+        {
+          "language": "en",
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "fields": [
+            "prayer"
+          ],
+          "before": "Like holy water!",
+          "after": "Like sacred rain!",
+          "reason": "Última estrofa de los Gozos. Conserva la imagen del rocío que cae de lo alto; elimina la posible lectura como agua bendita.",
+          "source": "ES local 222.json, texto de referencia de la traducción propia. Edición referida Hojas de Cultura Popular Colombiana 72 (1956), facsímil no cotejado. LOT43 P2/item9/222/INFORME-222.txt, filas 6, 7 y 9."
+        }
+      ]
+    },
+    "index.json": {
+      "sha256": "fc3c2b758870f2a621e656d7165bd519a6743303c3738530142f02aaa84a920e",
+      "edits": [
+        {
+          "entry": "150.json",
+          "language": "es",
+          "fields": [
+            "patron"
+          ],
+          "before": "Santo patrón de las plagas, las pandemias, el coronavirus y los jugadores",
+          "after": "Por los enfermos y durante epidemias y pandemias",
+          "source": "https://www.ourladyandstkenelm.org.uk/isewlation-quilt.html — sección de la oración a santa Corona: intercesión durante epidemias, sin acreditar decreto de patronazgo.",
+          "reason": "Redacción propia de intención devocional. No usar como declaración de patronazgo ni alterar el título."
+        },
+        {
+          "entry": "150.json",
+          "language": "en",
+          "fields": [
+            "patron"
+          ],
+          "before": "Patron saint of plagues, pandemics, coronavirus, and gamblers",
+          "after": "For the sick and during epidemics and pandemics",
+          "source": "https://www.ourladyandstkenelm.org.uk/isewlation-quilt.html — sección de la oración a santa Corona: intercesión durante epidemias, sin acreditar decreto de patronazgo.",
+          "reason": "Redacción propia de intención devocional. No usar como declaración de patronazgo ni alterar el título."
+        },
+        {
+          "entry": "150.json",
+          "language": "pt",
+          "fields": [
+            "patron"
+          ],
+          "before": "Novena a Santa Corona contra as pandemias",
+          "after": "Pelos doentes e durante epidemias e pandemias",
+          "source": "https://www.ourladyandstkenelm.org.uk/isewlation-quilt.html — sección de la oración a santa Corona: intercesión durante epidemias, sin acreditar decreto de patronazgo.",
+          "reason": "Redacción propia de intención devocional. No usar como declaración de patronazgo ni alterar el título."
+        },
+        {
+          "entry": "146.json",
+          "language": "es",
+          "fields": [
+            "patron"
+          ],
+          "before": "Santo patrón de la paz entre todas las razas y los filántropos",
+          "after": "Por la justicia y la dignidad de las personas pobres y oprimidas",
+          "source": "https://www.stkatharinedrexelbd.org/novena — Opening Prayer: misión entre afroamericanos y pueblos indígenas y trabajo por la justicia.",
+          "reason": "Redacción propia de intención devocional. No usar como declaración de patronazgo ni alterar el título."
+        },
+        {
+          "entry": "146.json",
+          "language": "en",
+          "fields": [
+            "patron"
+          ],
+          "before": "Patron saint of peace between all races of people, and of philanthropists",
+          "after": "For justice and the dignity of the poor and oppressed",
+          "source": "https://www.stkatharinedrexelbd.org/novena — Opening Prayer: misión entre afroamericanos y pueblos indígenas y trabajo por la justicia.",
+          "reason": "Redacción propia de intención devocional. No usar como declaración de patronazgo ni alterar el título."
+        },
+        {
+          "entry": "146.json",
+          "language": "pt",
+          "fields": [
+            "patron"
+          ],
+          "before": "Novena a Santa Catarina (Katharine) Drexel",
+          "after": "Pela justiça e pela dignidade das pessoas pobres e oprimidas",
+          "source": "https://www.stkatharinedrexelbd.org/novena — Opening Prayer: misión entre afroamericanos y pueblos indígenas y trabajo por la justicia.",
+          "reason": "Redacción propia de intención devocional. No usar como declaración de patronazgo ni alterar el título."
+        },
+        {
+          "entry": "234.json",
+          "language": "es",
+          "fields": [
+            "patron"
+          ],
+          "before": "Santo patrón de la devoción a San José, a la Virgen y a Jesús, y la superación de toda ansiedad y todo temor",
+          "after": "Con san José, por la confianza en medio de la ansiedad y el temor",
+          "source": "Cuerpo 234, siete dolores y gozos; https://catholicnovenaapp.com/novenas/seven-sorrows-joys-st-joseph-novena/ — encabezado declara patronazgo pero no identifica autoridad ni acto. La propuesta expresa la intención del orante en redacción propia.",
+          "reason": "Redacción propia de intención devocional. No usar como declaración de patronazgo ni alterar el título."
+        },
+        {
+          "entry": "234.json",
+          "language": "en",
+          "fields": [
+            "patron"
+          ],
+          "before": "Patron saint of devotion to St. Joseph, our Lady, and Jesus and to overcome all anxiety and fear",
+          "after": "With St. Joseph, for trust amid anxiety and fear",
+          "source": "Cuerpo 234, siete dolores y gozos; https://catholicnovenaapp.com/novenas/seven-sorrows-joys-st-joseph-novena/ — encabezado declara patronazgo pero no identifica autoridad ni acto. La propuesta expresa la intención del orante en redacción propia.",
+          "reason": "Redacción propia de intención devocional. No usar como declaración de patronazgo ni alterar el título."
+        },
+        {
+          "entry": "234.json",
+          "language": "pt",
+          "fields": [
+            "patron"
+          ],
+          "before": "Novena das Sete Dores e Alegrias de São José",
+          "after": "Com São José, pela confiança em meio à ansiedade e ao medo",
+          "source": "Cuerpo 234, siete dolores y gozos; https://catholicnovenaapp.com/novenas/seven-sorrows-joys-st-joseph-novena/ — encabezado declara patronazgo pero no identifica autoridad ni acto. La propuesta expresa la intención del orante en redacción propia.",
+          "reason": "Redacción propia de intención devocional. No usar como declaración de patronazgo ni alterar el título."
+        }
+      ]
+    }
+  }
+}

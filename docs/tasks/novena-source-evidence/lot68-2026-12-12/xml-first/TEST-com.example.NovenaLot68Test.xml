@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot68Test" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:24:23.513Z" hostname="JOSE" time="3.555">
+  <properties/>
+  <testcase name="literalVersiclesRemainExactlyWrittenAndAreNeverNewRecitations" classname="com.example.NovenaLot68Test" time="3.123"/>
+  <testcase name="newPastoralNotesPrecedeReadingButRemainSeparateFromBodies" classname="com.example.NovenaLot68Test" time="0.266"/>
+  <testcase name="spanishImmaculateHailMaryIsAlreadyWrittenAndNeverExpanded" classname="com.example.NovenaLot68Test" time="0.147"/>
+  <system-out><![CDATA[LOT68_READING,077.json,novena-a-san-gabriel-arcangel,es,9,literal_roles
+LOT68_READING,121.json,novena-a-san-patricio,es,9,literal_roles
+LOT68_READING,121.json,novena-a-san-patricio,en,9,literal_roles
+LOT68_READING,121.json,novena-a-san-patricio,pt,9,literal_roles
+LOT68_READING,148.json,novena-a-santa-clara-de-asis,pt,9,literal_roles
+LOT68_READING,185.json,novena-a-santa-maria-magdalena,es,9,literal_roles
+LOT68_READING,185.json,novena-a-santa-maria-magdalena,en,9,literal_roles
+LOT68_READING,185.json,novena-a-santa-maria-magdalena,pt,9,literal_roles
+LOT68_READING,255.json,novena-al-cristo-negro-de-esquipulas,es,9,literal_roles
+LOT68_READING,255.json,novena-al-cristo-negro-de-esquipulas,en,9,literal_roles
+LOT68_READING,255.json,novena-al-cristo-negro-de-esquipulas,pt,9,literal_roles
+LOT68_CONTEXT,024.json,novena-a-maria-desatanudos,es,2,prior_protection
+LOT68_CONTEXT,024.json,novena-a-maria-desatanudos,en,2,prior_protection
+LOT68_CONTEXT,024.json,novena-a-maria-desatanudos,pt,2,prior_protection
+LOT68_CONTEXT,255.json,novena-al-cristo-negro-de-esquipulas,es,9,prior_protection
+LOT68_CONTEXT,255.json,novena-al-cristo-negro-de-esquipulas,en,9,prior_protection
+LOT68_CONTEXT,255.json,novena-al-cristo-negro-de-esquipulas,pt,9,prior_protection
+LOT68_WRITTEN,003.json,novena-a-la-inmaculada-concepcion,es,9,written_guard
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

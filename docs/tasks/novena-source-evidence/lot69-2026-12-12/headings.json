@@ -1,0 +1,193 @@
+[
+  {
+    "file": "018.json",
+    "id": "novena-a-los-martires-de-norteamerica",
+    "langs": {
+      "es": {
+        "19": "Oración de petición",
+        "23": "Oración final"
+      },
+      "en": {
+        "19": "Prayer of Petition",
+        "23": "Final Prayer"
+      },
+      "pt": {
+        "19": "Oração de súplica",
+        "23": "Oração final"
+      }
+    }
+  },
+  {
+    "file": "091.json",
+    "id": "novena-a-san-jose-obrero",
+    "langs": {
+      "es": {
+        "13": "Oración del papa León XIII a san José (de la encíclica Quamquam Pluries)"
+      },
+      "en": {
+        "13": "Pope Leo XIII’s Prayer to St Joseph (from Quamquam Pluries)"
+      },
+      "pt": {
+        "13": "Oração do Papa Leão XIII a São José (da encíclica Quamquam Pluries)"
+      }
+    }
+  },
+  {
+    "file": "161.json",
+    "id": "novena-a-santa-genoveva",
+    "langs": {
+      "es": {
+        "10": "Letanía de Santa Genoveva"
+      },
+      "en": {
+        "10": "Litany to Saint Genevieve"
+      },
+      "pt": {
+        "10": "Ladainha de Santa Genoveva"
+      }
+    }
+  },
+  {
+    "file": "193.json",
+    "id": "novena-a-santa-teresa-de-calcuta",
+    "langs": {
+      "es": {
+        "5": [
+          "La devoción de la Madre por saciar la sed de Jesús:",
+          "La devoción de la Madre a María:",
+          "La devoción de la Madre a los más pobres de los pobres:",
+          "La devoción de la Madre a los enfermos y a los que sufren:",
+          "La devoción de la Madre a formar familias santas:",
+          "La devoción de la Madre a los niños:",
+          "La devoción de la Madre a la virtud de la humildad:",
+          "La devoción de la Madre a la fidelidad en la oscuridad:",
+          "La devoción de la Madre a irradiar la alegría y el amor de Cristo:"
+        ]
+      },
+      "en": {
+        "5": [
+          "Mother’s Devotion to Satisfying the Thirst of Jesus:",
+          "Mother’s Devotion to Mary:",
+          "Mother’s Devotion to the Poorest of the Poor:",
+          "Mother’s Devotion to the Sick and Suffering:",
+          "Mother’s Devotion to Forming Holy Families:",
+          "Mother’s Devotion to Children:",
+          "Mother’s Devotion to the Virtue of Humility:",
+          "Mother’s Devotion to Faithfulness in the Darkness:",
+          "Mother’s Devotion to Radiating the Joy and Love of Christ:"
+        ]
+      },
+      "pt": {
+        "5": [
+          "A devoção da Madre a saciar a sede de Jesus:",
+          "A devoção da Madre a Maria:",
+          "A devoção da Madre aos mais pobres dos pobres:",
+          "A devoção da Madre aos doentes e aos que sofrem:",
+          "A devoção da Madre a formar famílias santas:",
+          "A devoção da Madre às crianças:",
+          "A devoção da Madre à virtude da humildade:",
+          "A devoção da Madre à fidelidade na escuridão:",
+          "A devoção da Madre a irradiar a alegria e o amor de Cristo:"
+        ]
+      }
+    }
+  },
+  {
+    "file": "242.json",
+    "id": "novena-por-la-fertilidad-para-concebir-un-bebe",
+    "langs": {
+      "es": {
+        "4": "Oración a nuestra Santísima Madre",
+        "7": "Oración a San Gerardo Mayela",
+        "10": "Oración a San Joaquín y Santa Ana",
+        "15": "Oración a Santa Coleta",
+        "17": "Oración a San Rafael para sanar la infertilidad"
+      },
+      "en": {
+        "4": "Prayer to Our Blessed Mother",
+        "7": "Prayer to St Gerard Majella",
+        "10": "Prayer to Sts Joachim and Anne",
+        "15": "Prayer to St Colette",
+        "17": "Prayer to St Raphael to Heal Infertility"
+      },
+      "pt": {
+        "4": "Oração a Nossa Senhora",
+        "7": "Oração a São Geraldo Majela",
+        "10": "Oração a São Joaquim e Sant’Ana",
+        "15": "Oração a Santa Coleta",
+        "17": "Oração a São Rafael para Curar a Infertilidade"
+      }
+    }
+  },
+  {
+    "file": "243.json",
+    "id": "novena-por-las-almas-del-purgatorio",
+    "langs": {
+      "es": {
+        "2": "Acto de Contrición",
+        "12": "Oración propia de la Novena",
+        "19": "Oración por un miembro de la familia",
+        "21": "Oración por los padres difuntos",
+        "23": "Oración para las almas del purgatorio",
+        "26": "Oración final"
+      }
+    }
+  },
+  {
+    "file": "255.json",
+    "id": "novena-al-cristo-negro-de-esquipulas",
+    "langs": {
+      "es": {
+        "0": "ACTO DE CONTRICION.",
+        "2": "SONETO.",
+        "4": "ORACION QUE SE HA DE DECIR TODOS LOS DIAS.",
+        "8": [
+          "Primero Canción.",
+          "Segundo Canción.",
+          "Tercero Canción.",
+          "Quarto Canción.",
+          "Quinto Canción.",
+          "Séxto Canción.",
+          "Septimo Canción.",
+          "Octavo Canción.",
+          "Noveno Canción."
+        ],
+        "12": "ORACION A Nra. Señora para dar fin todos los días."
+      },
+      "en": {
+        "0": "ACT OF CONTRITION.",
+        "2": "SONNET.",
+        "4": "PRAYER TO BE SAID EVERY DAY.",
+        "8": [
+          "First Song.",
+          "Second Song.",
+          "Third Song.",
+          "Fourth Song.",
+          "Fifth Song.",
+          "Sixth Song.",
+          "Seventh Song.",
+          "Eighth Song.",
+          "Ninth Song."
+        ],
+        "12": "PRAYER TO OUR LADY TO CONCLUDE EVERY DAY."
+      },
+      "pt": {
+        "0": "ATO DE CONTRIÇÃO.",
+        "2": "SONETO.",
+        "4": "ORAÇÃO PARA TODOS OS DIAS.",
+        "8": [
+          "Primeiro Canto.",
+          "Segundo Canto.",
+          "Terceiro Canto.",
+          "Quarto Canto.",
+          "Quinto Canto.",
+          "Sexto Canto.",
+          "Sétimo Canto.",
+          "Oitavo Canto.",
+          "Nono Canto."
+        ],
+        "12": "ORAÇÃO A NOSSA SENHORA PARA CONCLUIR TODOS OS DIAS."
+      }
+    }
+  }
+]

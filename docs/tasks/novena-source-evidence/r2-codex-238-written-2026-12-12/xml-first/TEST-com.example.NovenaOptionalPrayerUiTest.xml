@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaOptionalPrayerUiTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T21:16:04.281Z" hostname="JOSE" time="30.997">
+  <properties/>
+  <testcase name="writtenPrayersRemainInAudioWithoutAnOmissionOption" classname="com.example.NovenaOptionalPrayerUiTest" time="30.061"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

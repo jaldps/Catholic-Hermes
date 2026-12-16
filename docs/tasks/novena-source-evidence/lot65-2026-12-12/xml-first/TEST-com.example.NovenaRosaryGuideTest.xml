@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaRosaryGuideTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T11:24:30.499Z" hostname="JOSE" time="2.124">
+  <properties/>
+  <testcase name="onlyReviewedRubricAndExactGuideShapeOfferContextualLink" classname="com.example.NovenaRosaryGuideTest" time="2.109"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

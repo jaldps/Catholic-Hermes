@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaR2PatronageTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T17:11:58.006Z" hostname="JOSE" time="0.856">
+  <properties/>
+  <testcase name="catalogDistinguishesPrayerIntentionsFromDocumentedPatronage" classname="com.example.NovenaR2PatronageTest" time="0.847"/>
+  <system-out><![CDATA[R2_PATRONAGE,005-122-143,all,9,metadata_only
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

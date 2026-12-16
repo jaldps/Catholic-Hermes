@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaAdditionalRubricsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T03:44:41.160Z" hostname="JOSE" time="1.699">
+  <properties/>
+  <testcase name="fourteenReviewedCombinationsKeepExactOrderAndRejectUnknownBodies" classname="com.example.NovenaAdditionalRubricsTest" time="1.602"/>
+  <testcase name="becketEditorialGrammarPreservesHistoricalRestorationAndFatimaContextIsSeparate" classname="com.example.NovenaAdditionalRubricsTest" time="0.06"/>
+  <testcase name="fatimaAndProOtherFamiliesAreNotExpandedByAnalogy" classname="com.example.NovenaAdditionalRubricsTest" time="0.028"/>
+  <system-out><![CDATA[ADDITIONAL_RUBRIC,009.json,novena-a-la-virgen-de-fatima,pt,9,new_explicit
+ADDITIONAL_RUBRIC,208.json,novena-al-beato-miguel-pro,en,9,new_explicit
+ADDITIONAL_RUBRIC,037.json,novena-a-nuestra-senora-de-lourdes,es,9,legacy_guard
+ADDITIONAL_RUBRIC,037.json,novena-a-nuestra-senora-de-lourdes,pt,9,legacy_guard
+ADDITIONAL_RUBRIC,042.json,novena-a-nuestra-senora-del-buen-suceso,es,9,legacy_guard
+ADDITIONAL_RUBRIC,042.json,novena-a-nuestra-senora-del-buen-suceso,en,9,legacy_guard
+ADDITIONAL_RUBRIC,042.json,novena-a-nuestra-senora-del-buen-suceso,pt,9,legacy_guard
+ADDITIONAL_RUBRIC,072.json,novena-a-san-expedito,en,9,legacy_guard
+ADDITIONAL_RUBRIC,072.json,novena-a-san-expedito,pt,9,legacy_guard
+ADDITIONAL_RUBRIC,118.json,novena-a-san-miguel-arcangel,es,9,legacy_guard
+ADDITIONAL_RUBRIC,213.json,novena-al-inmaculado-corazon-de-maria,es,9,legacy_guard
+ADDITIONAL_RUBRIC,214.json,novena-al-nino-jesus-de-praga,pt,9,legacy_guard
+ADDITIONAL_RUBRIC,222.json,novena-de-alguinaldos,en,9,legacy_guard
+ADDITIONAL_RUBRIC,222.json,novena-de-alguinaldos,pt,9,legacy_guard
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,111 @@
+[
+  {
+    "file": "152.json",
+    "id": "novena-a-santa-dimpna",
+    "base": "ed98d2161bd4386daf9fc3a5033459dc796fd3448e9939afdf346f962fe2eed0",
+    "prov": "p3.json",
+    "mode": "add",
+    "history": {
+      "es": " Lote 69: contexto previo diario para la petición de alivio y curación, conservando cuerpo y nota general; no acredita derechos ni aprobación.",
+      "en": " Lot 69: daily prior context for the petition for relief and healing, preserving body and general note; no rights or approval established.",
+      "pt": " Lote 69: contexto prévio diário para o pedido de alívio e cura, preservando o corpo e a nota geral; não comprova direitos nem aprovação."
+    },
+    "refs": [
+      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/i_respect_for_human_life.html",
+      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html",
+      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.html",
+      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html"
+    ],
+    "rules": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sources": {
+          "es": "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+          "en": "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/i_respect_for_human_life.html",
+          "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"
+        },
+        "anchors": [
+          {
+            "at": 6,
+            "es": "el alivio y la curación que tanto desean",
+            "en": "the relief and cure they so much desire",
+            "pt": "o alívio e a cura que tanto desejam"
+          }
+        ],
+        "note": {
+          "es": "La petición de paciencia y curación no exige soportar el sufrimiento sin ayuda ni promete un resultado clínico. La enfermedad no indica falta de fe, y buscar atención médica o psicológica es compatible con la oración. Ante peligro inmediato para la vida o la seguridad, busca ayuda de emergencia (CEC 1508–1509, 2288).",
+          "en": "The petition for patience and healing neither requires enduring suffering without help nor promises a clinical outcome. Illness is not evidence of insufficient faith; seeking medical or psychological care is compatible with prayer. If life or safety is in immediate danger, seek emergency help (CCC 1508–1509, 2288).",
+          "pt": "O pedido de paciência e cura não exige suportar o sofrimento sem ajuda nem promete um resultado clínico. A doença não indica falta de fé; procurar cuidados médicos ou psicológicos é compatível com a oração. Perante perigo imediato para a vida ou a segurança, procura ajuda de emergência (CIC 1508–1509, 2288)."
+        }
+      }
+    ]
+  },
+  {
+    "file": "242.json",
+    "id": "novena-por-la-fertilidad-para-concebir-un-bebe",
+    "base": "fa693a60032362e9de9f9a849001e32f12f4cdf94efb44c04af64eb61d60c65a",
+    "prov": "p4.json",
+    "mode": "add",
+    "history": {
+      "es": " Lote 69: contexto previo diario para las peticiones de fecundidad, conservando cuerpo y nota general; no acredita derechos ni aprobación.",
+      "en": " Lot 69: daily prior context for petitions for fertility, preserving body and general note; no rights or approval established.",
+      "pt": " Lote 69: contexto prévio diário para os pedidos de fecundidade, preservando o corpo e a nota geral; não comprova direitos nem aprovação."
+    },
+    "refs": [
+      "https://www.vatican.va/archive/catechism_sp/p3s2c2a6_sp.html",
+      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_6/iii_the_love_of_husband_and_wife.html",
+      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"
+    ],
+    "rules": [
+      {
+        "days": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "sources": {
+          "es": "https://www.vatican.va/archive/catechism_sp/p3s2c2a6_sp.html",
+          "en": "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_6/iii_the_love_of_husband_and_wife.html",
+          "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"
+        },
+        "anchors": [
+          {
+            "at": 6,
+            "es": "Sé que mi tiempo de fecundidad llegará según los tiempos de tu Hijo.",
+            "en": "I know that my season of fertility will come according to your Son’s timing.",
+            "pt": "Sei que o meu tempo de fertilidade chegará no tempo do vosso Filho."
+          },
+          {
+            "at": 13,
+            "es": "superar toda infertilidad",
+            "en": "overcome all infertility",
+            "pt": "superar toda infertilidade"
+          }
+        ],
+        "note": {
+          "es": "Estas palabras expresan el deseo y la esperanza de concebir, no una garantía de embarazo ni una condición para la dignidad de la persona. La infertilidad no es una culpa ni prueba de falta de fe. El hijo es un don, y una vida puede dar fruto también sin descendencia biológica. La oración no sustituye la atención sanitaria ni excluye el acompañamiento y los cuidados médicos legítimos (CEC 2374–2379).",
+          "en": "These words express the desire and hope to conceive, not a guarantee of pregnancy or a condition of human dignity. Infertility is neither a fault nor evidence of insufficient faith. A child is a gift, and life can be fruitful without biological children. Prayer does not replace health care or exclude support and legitimate medical care (CCC 2374–2379).",
+          "pt": "Estas palavras exprimem o desejo e a esperança de conceber, não uma garantia de gravidez nem uma condição da dignidade da pessoa. A infertilidade não é uma culpa nem prova de falta de fé. O filho é um dom, e a vida pode dar fruto mesmo sem descendência biológica. A oração não substitui os cuidados de saúde nem exclui o acompanhamento e os cuidados médicos legítimos (CIC 2374–2379)."
+        }
+      }
+    ]
+  }
+]

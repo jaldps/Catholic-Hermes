@@ -26,6 +26,12 @@ class NovenaProvenanceTest {
         check("Index ids without provenance", indexIds.filter { it !in ids })
         check("Provenance ids not in index", ids.filter { it !in indexIds })
         check("Duplicate provenance ids", ids.groupBy { it }.filter { it.value.size > 1 }.keys.toList())
+        check("Provenance records not loaded by catalog", novenas.filter { it.provenance == null }.map { it.id })
+        val invalidSources = ProvenanceFiles.flatMap { f -> rawEntries(f).filter { row ->
+            val sources = row["sources"] as? List<*>
+            sources.isNullOrEmpty() || sources.any { it !is String || it.isBlank() }
+        }.map { it["id"].toString() } }
+        check("Sources must be nonempty strings", invalidSources)
     }
 
     @Test fun provenanceContentIsCompleteAndConsistent() {

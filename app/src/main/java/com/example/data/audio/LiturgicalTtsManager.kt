@@ -399,8 +399,8 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     }
 
     private fun reportPlaybackFailure(id: String) {
+        if (!tracker.onError(id)) return
         AppLog.failure(LogEvent.TTS_PLAYBACK)
-        tracker.onError(id)
         _playbackIssue.value = VoiceAvailability.PLAYBACK_ERROR
     }
 
@@ -628,6 +628,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
                             reportPlaybackFailure(id)
                             return@launch
                         }
+                        tracker.retirePart(id)
                     }
                 }
             } finally {

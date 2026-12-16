@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaExtendedReviewedBodiesTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T06:32:34.055Z" hostname="JOSE" time="6.052">
+  <properties/>
+  <testcase name="allDaysOfEachReviewedEditionKeepTheirExactRitualAndRejectOtherBodies" classname="com.example.NovenaExtendedReviewedBodiesTest" time="6.039"/>
+  <system-out><![CDATA[EXTENDED_GUARD,043.json,novena-a-nuestra-senora-del-perpetuo-socorro,es,9,legacy_guard
+EXTENDED_GUARD,043.json,novena-a-nuestra-senora-del-perpetuo-socorro,en,9,legacy_guard
+EXTENDED_GUARD,043.json,novena-a-nuestra-senora-del-perpetuo-socorro,pt,9,legacy_guard
+EXTENDED_GUARD,143.json,novena-a-santa-brigida-de-suecia,es,9,legacy_guard
+EXTENDED_GUARD,143.json,novena-a-santa-brigida-de-suecia,en,9,legacy_guard
+EXTENDED_GUARD,143.json,novena-a-santa-brigida-de-suecia,pt,9,legacy_guard
+EXTENDED_GUARD,210.json,novena-al-corazon-sagrado-de-jesus,es,9,written_guard
+EXTENDED_GUARD,210.json,novena-al-corazon-sagrado-de-jesus,en,9,legacy_guard
+EXTENDED_GUARD,222.json,novena-de-alguinaldos,es,9,legacy_guard
+EXTENDED_GUARD,226.json,novena-de-la-cuaresma-de-san-miguel,es,46,legacy_guard
+EXTENDED_GUARD,226.json,novena-de-la-cuaresma-de-san-miguel,en,46,legacy_guard
+EXTENDED_GUARD,226.json,novena-de-la-cuaresma-de-san-miguel,pt,46,legacy_guard
+EXTENDED_GUARD,235.json,novena-de-navidad-de-san-andres,es,26,legacy_guard
+EXTENDED_GUARD,235.json,novena-de-navidad-de-san-andres,en,26,legacy_guard
+EXTENDED_GUARD,235.json,novena-de-navidad-de-san-andres,pt,26,legacy_guard
+EXTENDED_GUARD,239.json,novena-del-rosario-de-54-dias,es,54,legacy_guard
+EXTENDED_GUARD,239.json,novena-del-rosario-de-54-dias,en,54,legacy_guard
+EXTENDED_GUARD,239.json,novena-del-rosario-de-54-dias,pt,54,legacy_guard
+EXTENDED_GUARD,240.json,novena-del-santo-manto-de-san-jose,es,30,legacy_guard
+EXTENDED_GUARD,240.json,novena-del-santo-manto-de-san-jose,en,30,legacy_guard
+EXTENDED_GUARD,240.json,novena-del-santo-manto-de-san-jose,pt,30,legacy_guard
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

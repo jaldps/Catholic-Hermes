@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot61SequencesTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T20:13:56.682Z" hostname="JOSE" time="1.394">
+  <properties/>
+  <testcase name="reservedSharedQuantifierAndIdentityDoNotBecomeRituals" classname="com.example.NovenaLot61SequencesTest" time="0.677"/>
+  <testcase name="everyDayHasIndependentExactLocalBlocksAndFailClosedNarration" classname="com.example.NovenaLot61SequencesTest" time="0.71"/>
+  <system-out><![CDATA[LOT61_SEQUENCE,055.json,novena-a-san-benito-de-nursia,pt,9,written_guard
+LOT61_SEQUENCE,082.json,novena-a-san-ignacio-de-loyola,en,9,new_explicit
+LOT61_SEQUENCE,082.json,novena-a-san-ignacio-de-loyola,pt,9,new_explicit
+LOT61_SEQUENCE,096.json,novena-a-san-juan-bosco,en,9,written_guard
+LOT61_SEQUENCE,096.json,novena-a-san-juan-bosco,pt,9,written_guard
+LOT61_SEQUENCE,132.json,novena-a-san-sebastian,es,9,written_guard
+LOT61_SEQUENCE,132.json,novena-a-san-sebastian,en,9,written_guard
+LOT61_SEQUENCE,132.json,novena-a-san-sebastian,pt,9,historical_written_guard
+LOT61_SEQUENCE,176.json,novena-a-santa-liduvina,es,9,written_guard
+LOT61_SEQUENCE,176.json,novena-a-santa-liduvina,en,9,written_guard
+LOT61_SEQUENCE,176.json,novena-a-santa-liduvina,pt,9,written_guard
+LOT61_SEQUENCE,178.json,novena-a-santa-margarita-de-castello,es,9,written_guard
+LOT61_SEQUENCE,178.json,novena-a-santa-margarita-de-castello,en,9,written_guard
+LOT61_SEQUENCE,178.json,novena-a-santa-margarita-de-castello,pt,9,written_guard
+LOT61_SEQUENCE,210.json,novena-al-corazon-sagrado-de-jesus,pt,9,historical_written_guard
+LOT61_SEQUENCE,234.json,novena-de-los-siete-dolores-y-gozos-de-san-jose,es,9,written_guard
+LOT61_SEQUENCE,234.json,novena-de-los-siete-dolores-y-gozos-de-san-jose,en,9,written_guard
+LOT61_SEQUENCE,234.json,novena-de-los-siete-dolores-y-gozos-de-san-jose,pt,9,written_guard
+LOT61_SEQUENCE,275.json,novena-a-sao-benedito,pt,9,written_guard
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

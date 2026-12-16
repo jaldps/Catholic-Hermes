@@ -110,8 +110,7 @@ class AppNavigationTest(private val identity: DesignLanguage) {
             compose.onNodeWithTag(tab).assertHasClickAction().performClick()
             compose.onNodeWithTag(screen).assertIsDisplayed()
             if (tab == "nav_bible") {
-                // Lumen: the Bible opens on its large title and the
-                // continue-reading card instead of the identity illustration.
+                // Catholic1 opens the directory with its continue-reading card.
                 compose.onNodeWithTag("bible_continue_reading").assertIsDisplayed()
                 // The independent continue card appears before the IO chapter counts.
                 // Start the filter journey only once the real directory has its first book.
@@ -122,7 +121,8 @@ class AppNavigationTest(private val identity: DesignLanguage) {
                         compose.onNodeWithTag("book_item_gen").assertExists()
                     }.isSuccess
                 }
-                compose.onNodeWithTag("bible_canon_filter").performScrollTo().performClick()
+                compose.onNodeWithTag("bible_book_directory").performScrollToNode(hasTestTag("bible_canon_filter"))
+                compose.onNodeWithTag("bible_canon_filter").assertIsDisplayed().assertHasClickAction().performClick()
                 compose.onNodeWithTag("bible_canon_2").performClick()
                 compose.onNodeWithTag("bible_canon_filter").assert(
                     hasText("New Testament"))
@@ -197,9 +197,10 @@ class AppNavigationTest(private val identity: DesignLanguage) {
         compose.onNode(hasText("Bible", ignoreCase = true) and hasClickAction() and
             hasAnyAncestor(hasTestTag("bible_screen"))).performClick()
         // The earlier New Testament filter is intentionally retained across tabs.
-        compose.onNodeWithTag("bible_canon_filter").performScrollTo().performClick()
+        compose.onNodeWithTag("bible_book_directory").performScrollToNode(hasTestTag("bible_canon_filter"))
+        compose.onNodeWithTag("bible_canon_filter").assertIsDisplayed().assertHasClickAction().performClick()
         compose.onNodeWithTag("bible_canon_0").performClick()
-        compose.onNodeWithTag("book_item_gen").performScrollTo()
+        compose.onNodeWithTag("bible_book_directory").performScrollToNode(hasTestTag("book_item_gen"))
         // The list scrolls under the floating dock: finish the scroll so the
         // row is tappable above it (the root now opens with an art header in
         // both identities, which moves where a minimal scroll-to lands).

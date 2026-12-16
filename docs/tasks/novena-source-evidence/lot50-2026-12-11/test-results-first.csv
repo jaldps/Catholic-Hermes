@@ -1,0 +1,7 @@
+﻿"class","tests","failures","errors","skipped","timestamp","sha256"
+"com.example.NovenaAssetIntegrityTest","1","0","0","0","2026-12-12T03:13:05.061Z","038b74d2fb1d31187768eaff196ba1eb7d13faf1595e763964cbdf15e9fe61bb"
+"com.example.NovenaCalungsodSourceTest","1","0","0","0","2026-12-12T03:13:06.059Z","9fd7734b744314ffe7c40fadedc0609f6c993b0f4d0107dc40d357335f5767c1"
+"com.example.NovenaCalungsodSourceUiTest","1","1","0","0","2026-12-12T03:13:07.580Z","3b55d6caaf5cb92bf28de7c3f4112388bd509da3566b9029f49930e4b98e21e6"
+"com.example.NovenaEditorialRitualsTest","2","0","0","0","2026-12-12T03:13:23.509Z","f16f727b4bf5a47951242f24633f8c5736c64db87a2eefad318afe3b825eaf7d"
+"com.example.NovenaProvenanceTest","3","0","0","0","2026-12-12T03:13:25.275Z","d1e96c221701f6f64e7cf97a996fd75a01723314d6f842b907073246e4c132d4"
+"com.example.NovenaSourceClarificationsTest","2","0","0","0","2026-12-12T03:13:26.783Z","9b0c5fd504a5cb6f5008846f5b3434026426cd82df5b14df646b7a31507763bd"

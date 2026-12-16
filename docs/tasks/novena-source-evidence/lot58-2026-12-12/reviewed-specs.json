@@ -1,0 +1,341 @@
+[
+  {
+    "file": "005.json",
+    "id": "novena-a-la-natividad-de-la-virgen-maria",
+    "lang": "es",
+    "size": 16,
+    "kind": "new_explicit",
+    "blocks": [
+      {
+        "at": 9,
+        "steps": "H",
+        "label": "Dios te salve, María. (1 vez)",
+        "written": []
+      }
+    ]
+  },
+  {
+    "file": "005.json",
+    "id": "novena-a-la-natividad-de-la-virgen-maria",
+    "lang": "en",
+    "size": 16,
+    "kind": "new_explicit",
+    "blocks": [
+      {
+        "at": 9,
+        "steps": "H",
+        "label": "Hail Mary x1",
+        "written": []
+      }
+    ]
+  },
+  {
+    "file": "005.json",
+    "id": "novena-a-la-natividad-de-la-virgen-maria",
+    "lang": "pt",
+    "size": 16,
+    "kind": "new_explicit",
+    "blocks": [
+      {
+        "at": 9,
+        "steps": "H",
+        "label": "Ave-Maria.",
+        "written": []
+      }
+    ]
+  },
+  {
+    "file": "208.json",
+    "id": "novena-al-beato-miguel-pro",
+    "lang": "es",
+    "size": 52,
+    "kind": "new_explicit",
+    "blocks": [
+      {
+        "at": 6,
+        "steps": "G",
+        "label": "Gloria al Padre.",
+        "written": []
+      },
+      {
+        "at": 9,
+        "steps": "F",
+        "label": "Padre nuestro.",
+        "written": []
+      },
+      {
+        "at": 11,
+        "steps": "H",
+        "label": "Dios te salve, María.",
+        "written": []
+      }
+    ]
+  },
+  {
+    "file": "208.json",
+    "id": "novena-al-beato-miguel-pro",
+    "lang": "pt",
+    "size": 52,
+    "kind": "new_explicit",
+    "blocks": [
+      {
+        "at": 6,
+        "steps": "G",
+        "label": "Glória ao Pai.",
+        "written": []
+      },
+      {
+        "at": 9,
+        "steps": "F",
+        "label": "Pai-Nosso.",
+        "written": []
+      },
+      {
+        "at": 11,
+        "steps": "H",
+        "label": "Ave-Maria.",
+        "written": []
+      }
+    ]
+  },
+  {
+    "file": "189.json",
+    "id": "novena-a-santa-rita",
+    "lang": "es",
+    "size": 31,
+    "kind": "written_guard",
+    "blocks": [
+      {
+        "at": 7,
+        "steps": "FHG",
+        "label": "Santa Rita, niña santa y doncella inmaculada; ruega por nosotros.",
+        "written": [
+          8,
+          9,
+          10
+        ],
+        "formula": [
+          "Padre nuestro que estás en el cielo, santificado sea tu nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación y líbranos del mal. Amén.",
+          "Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+          "Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén."
+        ]
+      },
+      {
+        "at": 11,
+        "steps": "FHG",
+        "label": "Santa Rita, esposa ejemplar y madre abnegada; ruega por nosotros.",
+        "written": [
+          12,
+          13,
+          14
+        ],
+        "formula": [
+          "Padre nuestro que estás en el cielo, santificado sea tu nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación y líbranos del mal. Amén.",
+          "Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+          "Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén."
+        ]
+      },
+      {
+        "at": 15,
+        "steps": "FHG",
+        "label": "Santa Rita, viuda irreprensible y modelo de virtudes; ruega por nosotros.",
+        "written": [
+          16,
+          17,
+          18
+        ],
+        "formula": [
+          "Padre nuestro que estás en el cielo, santificado sea tu nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación y líbranos del mal. Amén.",
+          "Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+          "Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén."
+        ]
+      },
+      {
+        "at": 19,
+        "steps": "FHG",
+        "label": "Santa Rita, esposa de Cristo y observante religiosa; ruega por nosotros.",
+        "written": [
+          20,
+          21,
+          22
+        ],
+        "formula": [
+          "Padre nuestro que estás en el cielo, santificado sea tu nombre; venga a nosotros tu reino; hágase tu voluntad en la tierra como en el cielo. Danos hoy nuestro pan de cada día; perdona nuestras ofensas, como también nosotros perdonamos a los que nos ofenden; no nos dejes caer en la tentación y líbranos del mal. Amén.",
+          "Dios te salve, María, llena eres de gracia; el Señor es contigo. Bendita tú eres entre todas las mujeres, y bendito es el fruto de tu vientre, Jesús. Santa María, Madre de Dios, ruega por nosotros, pecadores, ahora y en la hora de nuestra muerte. Amén.",
+          "Gloria al Padre, y al Hijo, y al Espíritu Santo. Como era en el principio, ahora y siempre, por los siglos de los siglos. Amén."
+        ]
+      }
+    ]
+  },
+  {
+    "file": "231.json",
+    "id": "novena-de-las-tres-avemarias",
+    "lang": "es",
+    "size": 39,
+    "kind": "written_guard",
+    "blocks": [
+      {
+        "at": 5,
+        "steps": "H",
+        "label": "Para obtener este favor honro tu Poder rezando:",
+        "written": [
+          13
+        ],
+        "formula": [
+          "Dios te salve, María, llena eres de gracia,",
+          "el Señor es contigo.",
+          "Bendita tú eres entre todas las mujeres,",
+          "y bendito es el fruto de tu vientre, Jesús.",
+          "Santa María, Madre de Dios,",
+          "ruega por nosotros, pecadores,",
+          "ahora y en la hora de nuestra muerte.",
+          "Amén."
+        ]
+      },
+      {
+        "at": 16,
+        "steps": "H",
+        "label": "Para obtener esta gracia honro tu Sabiduría rezando:",
+        "written": [
+          24
+        ],
+        "formula": [
+          "Dios te salve, María, llena eres de gracia,",
+          "el Señor es contigo.",
+          "Bendita tú eres entre todas las mujeres,",
+          "y bendito es el fruto de tu vientre, Jesús.",
+          "Santa María, Madre de Dios,",
+          "ruega por nosotros, pecadores,",
+          "ahora y en la hora de nuestra muerte.",
+          "Amén."
+        ]
+      },
+      {
+        "at": 28,
+        "steps": "H",
+        "label": "Para obtener este precioso don, honro tu Amorosa Misericordia rezando:",
+        "written": [
+          36
+        ],
+        "formula": [
+          "Dios te salve, María, llena eres de gracia,",
+          "el Señor es contigo.",
+          "Bendita tú eres entre todas las mujeres,",
+          "y bendito es el fruto de tu vientre, Jesús.",
+          "Santa María, Madre de Dios,",
+          "ruega por nosotros, pecadores,",
+          "ahora y en la hora de nuestra muerte.",
+          "Amén."
+        ]
+      }
+    ]
+  },
+  {
+    "file": "231.json",
+    "id": "novena-de-las-tres-avemarias",
+    "lang": "en",
+    "size": 24,
+    "kind": "written_guard",
+    "blocks": [
+      {
+        "at": 5,
+        "steps": "H",
+        "label": "To obtain this favor I honor your Power by reciting:",
+        "written": [
+          8
+        ],
+        "formula": [
+          "Hail Mary, Full of Grace, The Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus.",
+          "Holy Mary, Mother of God, pray for us sinners now, and at the hour of death.",
+          "Amen."
+        ]
+      },
+      {
+        "at": 11,
+        "steps": "H",
+        "label": "To obtain this grace I honor your Wisdom by reciting:",
+        "written": [
+          14
+        ],
+        "formula": [
+          "Hail Mary, Full of Grace, The Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus.",
+          "Holy Mary, Mother of God, pray for us sinners now, and at the hour of death.",
+          "Amen."
+        ]
+      },
+      {
+        "at": 18,
+        "steps": "H",
+        "label": "To obtain this precious gift, I honor Your Loving Mercy by reciting:",
+        "written": [
+          21
+        ],
+        "formula": [
+          "Hail Mary, Full of Grace, The Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus.",
+          "Holy Mary, Mother of God, pray for us sinners now, and at the hour of death.",
+          "Amen."
+        ]
+      }
+    ]
+  },
+  {
+    "file": "231.json",
+    "id": "novena-de-las-tres-avemarias",
+    "lang": "pt",
+    "size": 36,
+    "kind": "written_guard",
+    "blocks": [
+      {
+        "at": 5,
+        "steps": "H",
+        "label": "Para alcançar esta graça, honro o vosso Poder rezando:",
+        "written": [
+          12
+        ],
+        "formula": [
+          "Ave Maria, cheia de graça, o Senhor é convosco,",
+          "bendita sois vós entre as mulheres,",
+          "e bendito é o fruto do vosso ventre, Jesus.",
+          "Santa Maria, Mãe de Deus,",
+          "rogai por nós, pecadores,",
+          "agora e na hora da nossa morte.",
+          "Amém."
+        ]
+      },
+      {
+        "at": 15,
+        "steps": "H",
+        "label": "Para alcançar esta graça, honro a vossa Sabedoria rezando:",
+        "written": [
+          22
+        ],
+        "formula": [
+          "Ave Maria, cheia de graça, o Senhor é convosco,",
+          "bendita sois vós entre as mulheres,",
+          "e bendito é o fruto do vosso ventre, Jesus.",
+          "Santa Maria, Mãe de Deus,",
+          "rogai por nós, pecadores,",
+          "agora e na hora da nossa morte.",
+          "Amém."
+        ]
+      },
+      {
+        "at": 26,
+        "steps": "H",
+        "label": "Para alcançar este precioso dom, honro a vossa amorosa Misericórdia rezando:",
+        "written": [
+          33
+        ],
+        "formula": [
+          "Ave Maria, cheia de graça, o Senhor é convosco,",
+          "bendita sois vós entre as mulheres,",
+          "e bendito é o fruto do vosso ventre, Jesus.",
+          "Santa Maria, Mãe de Deus,",
+          "rogai por nós, pecadores,",
+          "agora e na hora da nossa morte.",
+          "Amém."
+        ]
+      }
+    ]
+  }
+]

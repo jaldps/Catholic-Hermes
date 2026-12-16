@@ -1,0 +1,4 @@
+"class","tests","failures","errors","skipped","timestamp","xml_sha256"
+"com.example.RosaryLandscapeSheetTest","5","0","0","0","2026-12-12T17:54:07.114Z","1cae3fa6c4888f9447ed984fcadaa80099b99eb7e76488a9e2559d580a33cb03"
+"com.example.RosaryInsetsMainAppTest","2","0","0","0","2026-12-12T17:55:10.242Z","edfd2b62463f3bed02accdf74802105003e814f555aae2ffa2b67d8aad983cfd"
+"com.example.LandscapeModalTest","12","0","0","0","2026-12-12T17:54:23.435Z","6e4826f196c41d421aa85d2c72d4fde0f1a26f238a7ed0abe37c37cb4386c291"

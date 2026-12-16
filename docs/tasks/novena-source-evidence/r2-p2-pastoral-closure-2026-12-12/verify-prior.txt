@@ -1,0 +1,13 @@
+app/src/main/assets/novenas/063.json f5af8e9fada19fce22763e49b31991c13e40b135b551744c5ce2c00c2e858302
+app/src/main/assets/novenas/098.json dac70dac2c52088c6efa69cf8c574d2fa9f42ef884907ff7ccbc29d2f09c73ae
+app/src/main/assets/novenas/127.json ad68e59d9704bd30b68b570f527d4752534a0b1b0d3939b9426c33aa900bf8d8
+app/src/main/assets/novenas/143.json ec1ed7a6601a94b85b65fc6e7463110af39b3c79a165182747c0fbebe4472139
+app/src/main/assets/novenas/162.json 28d7e492f261b7306c5888787247bc12b42633347804d5aa20eb0cef8c34e298
+app/src/main/assets/novenas/provenance/p2.json 9970159c4c78f106f6ac2232ef9e402076a3eadc58b8f61a11b23f111b500002
+app/src/main/assets/novenas/provenance/p3.json 8f409274e89a80ae20097fdc44f0a9e7b65f5391e594c09a1c86c747b7129f8e
+app/src/test/resources/novena-body-hashes.json 7797c26d06372f1ba2a1e80408e450ccb1141cadde8c282eec3bc72a0bf27a90
+docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv 8de7c2b07954fc2b207e76e1af83912a92b353bd99cd6eeeadc1ea5e9a5492aa
+docs/tasks/novena-source-evidence/r2-p2-integration-2026-12-12/evidence.csv 87f4d8ea21606ad6e2bf4630acf552045db4bcf5c297f6361fdad323b81bf648
+96 day-language decisions (87 prior-context, 9 documentary notes); exact semantic reversal; 15 asset-linked + 24 documentary matrix rows; all prayer/meditation/intentions and rights unchanged.
+Static: 256 assets, 264 fixture, 792 matrix, 768 in scope, 157 Codex pairs; 6621 verified days, 550 reserved, no new ritual accreditation; 18+14 documentary queue.
+Integrated R2 verified: final methods=50 classes=16 archived XML=17 captures=1; 96 decisions, 39 matrix rows; no new ritual coverage.

@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.systemGestures
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -319,6 +320,18 @@ private fun gloryBe(lang: AppLanguage) = Said(
         "Como era no princípio, agora e sempre, pelos séculos dos séculos. Amém."
     )
 )
+
+/** Reuse the Rosary's existing formulas without duplicating their translations. */
+internal enum class CommonPrayer { OUR_FATHER, HAIL_MARY, GLORY_BE }
+
+internal fun commonPrayerText(prayer: CommonPrayer, language: AppLanguage): String {
+    val said = when (prayer) {
+        CommonPrayer.OUR_FATHER -> ourFather(language)
+        CommonPrayer.HAIL_MARY -> hailMary(language)
+        CommonPrayer.GLORY_BE -> gloryBe(language)
+    }
+    return listOf(said.leader, said.response).filter(String::isNotBlank).joinToString(" ")
+}
 
 private fun fatimaPrayer(lang: AppLanguage) = Said(
     lang.pick(
@@ -2351,11 +2364,13 @@ private fun OptionsSheet(
     AppSheet(
         onDismiss = onDismiss,
         title = spec.optionsTitle(lang),
-        tag = "rosary_options_sheet", wide = landscape
+        tag = "rosary_options_sheet", wide = landscape, contentOwnsScroll = landscape
     ) {
         if (landscape) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                RosarySheetColumn(Modifier.weight(1f)) { settings(); voices() }
+                // Keep the three recitation modes visible when the short landscape sheet opens.
+                // The remaining settings stay reachable in the same scrollable column.
+                RosarySheetColumn(Modifier.weight(1f), tag = "rosary_options_voice_viewport") { voices(); settings() }
                 RosarySheetColumn(Modifier.weight(1f)) { parts() }
             }
         } else {
@@ -2368,12 +2383,19 @@ private val LocalRosarySheetColumnHeight = androidx.compose.runtime.compositionL
 
 /** Each sheet column has its own reachable text and a visible continuation hint. */
 @Composable
-private fun RosarySheetColumn(modifier: Modifier = Modifier, content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit) {
+private fun RosarySheetColumn(
+    modifier: Modifier = Modifier,
+    tag: String? = null,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
+) {
     val scroll = rememberScrollState()
-    val columnHeight = (appWindowSize().height - 116.dp).coerceAtLeast(132.dp)
-    Box(modifier.height(columnHeight)) {
-        androidx.compose.runtime.CompositionLocalProvider(LocalRosarySheetColumnHeight provides columnHeight) {
-            Column(Modifier.fillMaxSize().rosaryScrollFade(scroll.canScrollForward, 16.dp).verticalScroll(scroll), content = content)
+    BoxWithConstraints(modifier.fillMaxHeight()) {
+        androidx.compose.runtime.CompositionLocalProvider(LocalRosarySheetColumnHeight provides maxHeight) {
+            val viewport = if (tag == null) Modifier else Modifier.testTag(tag)
+            Column(
+                viewport.fillMaxSize().rosaryScrollFade(scroll.canScrollForward, 16.dp).verticalScroll(scroll),
+                content = content
+            )
         }
         RosaryScrollHint(scroll.canScrollForward, 16.dp, "rosary_sheet_scroll_hint")
     }
@@ -2399,7 +2421,7 @@ private fun MysterySheet(
     val credit = remember(artPath) { artPath?.let { ArtCredits.of(context, it) } }
     val landscape = appWindowClass() == AppWindowClass.LandscapePhone
     if (landscape) {
-        AppSheet(onDismiss = onDismiss, title = title, tag = "rosary_mystery_sheet", wide = true) {
+        AppSheet(onDismiss = onDismiss, title = title, tag = "rosary_mystery_sheet", wide = true, contentOwnsScroll = true) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                 RosarySheetColumn(Modifier.weight(1f)) {
                     if (artPath != null) {

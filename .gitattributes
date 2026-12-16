@@ -1,2 +1,6 @@
 # Preserve the byte-exact novena bodies used by the integrity manifest.
 app/src/main/assets/novenas/[0-9][0-9][0-9].json text eol=lf
+# R2 receipt: preserve exact catalog, integrity fixture and matrix hashes on Windows.
+app/src/main/assets/novenas/index.json text eol=lf
+app/src/test/resources/novena-body-hashes.json text eol=lf
+docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv text eol=lf

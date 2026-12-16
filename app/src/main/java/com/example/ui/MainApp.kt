@@ -330,13 +330,17 @@ fun MainApp(
     var questionsInitialIndex by rememberSaveable { mutableStateOf<Int?>(null) }
     var rosaryInitialTab by rememberSaveable { mutableIntStateOf(0) }
     var rosaryEntryId by rememberSaveable { mutableIntStateOf(0) }
-    fun openRosary(tab: Int) {
+    fun openRosary(tab: Int, preserveNovenaContext: Boolean = false) {
         if (current != AppDestination.ROSARY) screenStateHolder.removeState("${AppDestination.ROSARY.name}:$rosaryEntryId")
         rosaryInitialTab = tab
         // A new entry loads both latest prayer positions from the shared
         // durable session, rather than restoring an older per-devotion copy.
         rosaryEntryId++
-        go(AppDestination.ROSARY)
+        if (preserveNovenaContext && current == AppDestination.PRAYERS) {
+            // Do not clear deep-link fields: they are part of the reader's saved-state key.
+            stackNames = (stack + current).joinToString(",") { it.name }
+            currentName = AppDestination.ROSARY.name
+        } else go(AppDestination.ROSARY)
     }
     // Home's "Santuarios" tile opens Calendar & Shrines on its shrines tab
     // (PilgrimageAndHabitsScreen initialTab); every other entry opens the calendar.
@@ -988,6 +992,7 @@ fun MainApp(
                         initialTab = prayersInitialTab,
                         initialNightOfficeTab = prayersInitialNightTab,
                         onOpenRosary = { openRosary(0) },
+                        onOpenNovenaRosary = { openRosary(0, preserveNovenaContext = true) },
                         onOpenGuidedChaplet = { openRosary(1) },
                         onOpenOtherChaplets = { openRosary(2) },
                         onOpenChapletById = { id -> com.example.ui.screens.ChapletLaunch.request(id); openRosary(2) },

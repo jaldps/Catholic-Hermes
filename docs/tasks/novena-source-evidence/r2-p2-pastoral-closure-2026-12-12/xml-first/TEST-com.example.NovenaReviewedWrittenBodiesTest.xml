@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaReviewedWrittenBodiesTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:24:16.177Z" hostname="JOSE" time="1.025">
+  <properties/>
+  <testcase name="louisPreservesTheReviewedLitanyAndShowsContextBeforeEveryDay" classname="com.example.NovenaReviewedWrittenBodiesTest" time="0.73"/>
+  <testcase name="everyReviewedWrittenFormulaIsCountedAtItsOwnParagraphWithoutNarrationDuplication" classname="com.example.NovenaReviewedWrittenBodiesTest" time="0.29"/>
+  <system-out><![CDATA[WRITTEN_GUARD,045.json,novena-a-padre-pio,es,9,written_guard
+WRITTEN_GUARD,045.json,novena-a-padre-pio,en,9,written_guard
+WRITTEN_GUARD,045.json,novena-a-padre-pio,pt,9,written_guard
+WRITTEN_GUARD,126.json,novena-a-san-peregrino,es,9,written_guard
+WRITTEN_GUARD,126.json,novena-a-san-peregrino,en,9,written_guard
+WRITTEN_GUARD,126.json,novena-a-san-peregrino,pt,9,written_guard
+WRITTEN_GUARD,275.json,novena-a-sao-benedito,es,9,written_guard
+WRITTEN_GUARD,275.json,novena-a-sao-benedito,en,9,written_guard
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

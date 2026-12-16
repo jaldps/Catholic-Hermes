@@ -1,0 +1,39 @@
+﻿{
+    "manifest_ids":  139,
+    "manifest_rows":  408,
+    "completed_ids":  139,
+    "pages":  408,
+    "days":  5688,
+    "verified_pages":  400,
+    "source_compared":  5605,
+    "parity_errors":  65,
+    "matrix_start_sha256":  "58d54b7b4370a4c88be8baf503ccc938da3932073e12b85580405086e2c0ac56",
+    "matrix_end_sha256":  "acd7432239770df896fa4ab1b2a5107b79f8dee42aab8075d22ac2e5b0ab91ba",
+    "sitemap_sha256":  "f2e74a2e09665415679726d098ec732b588578d32642b75c20a054669c9a5614",
+    "stale_bases":  0,
+    "changed_selected_matrix_ids":  0,
+    "results":  [
+                    {
+                        "result":  "exacto_normalizado",
+                        "count":  5288
+                    },
+                    {
+                        "result":  "posible_faltante_local_revisar",
+                        "count":  279
+                    },
+                    {
+                        "result":  "diferencia_mixta_revisar",
+                        "count":  29
+                    },
+                    {
+                        "result":  "fuente_no_verificada",
+                        "count":  83
+                    },
+                    {
+                        "result":  "solo_puntuacion_mayusculas_revisar",
+                        "count":  9
+                    }
+                ],
+    "validated_utc":  "2026-12-11T06:24:00.8621742Z",
+    "rights":  "not certified"
+}

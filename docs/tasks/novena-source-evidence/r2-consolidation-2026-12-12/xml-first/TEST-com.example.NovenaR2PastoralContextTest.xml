@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaR2PastoralContextTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T15:40:52.494Z" hostname="JOSE" time="2.487">
+  <properties/>
+  <testcase name="targetedPriorContextDoesNotRewriteDevotionOrCreateRitual" classname="com.example.NovenaR2PastoralContextTest" time="2.476"/>
+  <system-out><![CDATA[R2_CONTEXT,034.json,novena-a-nuestra-senora-de-la-salette,es,7,prior_protection
+R2_CONTEXT,034.json,novena-a-nuestra-senora-de-la-salette,en,7,prior_protection
+R2_CONTEXT,034.json,novena-a-nuestra-senora-de-la-salette,pt,7,prior_protection
+R2_CONTEXT,157.json,novena-a-santa-filomena,es,9,prior_protection
+R2_CONTEXT,157.json,novena-a-santa-filomena,en,9,prior_protection
+R2_CONTEXT,157.json,novena-a-santa-filomena,pt,9,prior_protection
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,2 @@
+# Keep the sixteen original Codex delivery blobs byte-exact in every checkout.
+* -text

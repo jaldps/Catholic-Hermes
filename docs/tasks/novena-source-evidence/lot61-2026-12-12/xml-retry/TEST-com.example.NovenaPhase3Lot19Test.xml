@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaPhase3Lot19Test" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T09:51:30.852Z" hostname="JOSE" time="2.767">
+  <properties/>
+  <testcase name="historicallyAttestedClauseAndOldIndulgenceRubricAreDistinguished" classname="com.example.NovenaPhase3Lot19Test" time="2.225"/>
+  <testcase name="pazziKeepsItsExistingSingleCycleVariantWithPriorContext" classname="com.example.NovenaPhase3Lot19Test" time="0.303"/>
+  <testcase name="writtenCyclesRetainOrderAndNarrationWithoutFillingModernOmissions" classname="com.example.NovenaPhase3Lot19Test" time="0.202"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

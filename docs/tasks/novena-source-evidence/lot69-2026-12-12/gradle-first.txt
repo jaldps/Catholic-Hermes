@@ -1,0 +1,5 @@
+start_utc=2026-12-12T14:00:29.3112516Z
+end_utc=2026-12-12T14:06:55.3685347Z
+exit_code=0
+command=gradlew.bat :app:assembleDebug :app:testDebugUnitTest --tests com.example.NovenaLot69Test --tests com.example.NovenaLot69UiTest --tests com.example.NovenaAssetIntegrityTest --tests com.example.NovenaProvenanceTest --tests com.example.NovenaLot68Test --tests com.example.NovenaLot67SegmentsTest --tests com.example.NovenaPrayerCountersTest --tests com.example.NovenaNarrationTest --tests com.example.NovenaLot68UiTest --tests com.example.NovenaLot67SegmentsUiTest --tests com.example.NovenaReaderDockRegressionTest --tests com.example.NovenaLot66ProtectionUiTest --tests com.example.NovenaG2CalendarUiTest --tests com.example.NovenaIndexJourneyTest --tests com.example.NovenaRosaryGuideJourneyTest --no-configuration-cache --max-workers=1 --console=plain
+xml_count=15

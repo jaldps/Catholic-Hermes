@@ -1,0 +1,291 @@
+{
+  "sources": {
+    "petition": {
+      "es": "https://www.vatican.va/archive/catechism_sp/p4s1c3a2_sp.html",
+      "en": "https://www.vatican.va/content/catechism/en/part_four/section_one/chapter_three/article_2/iii_filial_trust.index.html",
+      "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p4s1cap3_2697-2758_po.html"
+    },
+    "grace": {
+      "es": "https://www.vatican.va/archive/catechism_sp/p3s1c3a2_sp.html",
+      "en": "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_three/article_2/iii_merit.html",
+      "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap3_1949-2051_po.html"
+    },
+    "health": {
+      "es": "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+      "en": "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.index.html",
+      "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"
+    },
+    "evil": {
+      "es": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html",
+      "en": "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_one/article_1/paragraph_4_the_creator.html",
+      "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p1s2c1_198-421_po.html"
+    },
+    "marian": {
+      "es": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_sp.html",
+      "en": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_en.html",
+      "pt": "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_po.html"
+    },
+    "private": {
+      "es": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html",
+      "en": "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html",
+      "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p1s1c2_50-141_po.html"
+    },
+    "sick": {
+      "es": "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html",
+      "en": "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.index.html",
+      "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html"
+    }
+  },
+  "spec": [
+    {
+      "file": "034.json",
+      "id": "novena-a-nuestra-senora-de-la-salette",
+      "base": "83f97c3ad897f238b0cca7b96b1eea98aa79ae481e33c1e01b09a5845eae6a6d",
+      "prov": "p1.json",
+      "history": {
+        "es": " R2: aclaraciones previas localizadas en D1–3, D6–9 sobre petición, gracia, imágenes punitivas e intercesión mariana; texto y estado documental preservados.",
+        "en": " R2: targeted prior context on D1–3, D6–9 on petition, grace, punitive images and Marian intercession; text and documentary status preserved.",
+        "pt": " R2: esclarecimentos prévios localizados nos D1–3, D6–9 sobre pedido, graça, imagens punitivas e intercessão mariana; texto e estado documental preservados."
+      },
+      "rules": [
+        {
+          "days": [
+            1
+          ],
+          "at": 6,
+          "anchors": {
+            "es": "no hay camino más seguro",
+            "en": "there is no surer way",
+            "pt": "não há caminho mais seguro"
+          },
+          "note": {
+            "es": "La conversión y la oración disponen el corazón para acoger la gracia de Dios; no son un medio para garantizar el resultado concreto de una petición. Si lo pedido no se concede como se esperaba, eso no demuestra falta de fe ni culpa (CEC 2735–2741).",
+            "en": "Conversion and prayer dispose the heart to receive God's grace; they do not guarantee the specific outcome of a petition. If the request is not granted as hoped, this does not prove lack of faith or personal guilt (CCC 2735–2741).",
+            "pt": "A conversão e a oração dispõem o coração a acolher a graça de Deus; não garantem o resultado concreto de um pedido. Se o pedido não é atendido como se esperava, isso não prova falta de fé nem culpa pessoal (CIC 2735–2741)."
+          },
+          "source": "petition"
+        },
+        {
+          "days": [
+            2
+          ],
+          "at": 6,
+          "anchors": {
+            "es": "asegurar tu salvación",
+            "en": "securing your salvation",
+            "pt": "garantir a tua salvação"
+          },
+          "note": {
+            "es": "La salvación es don de Dios en Cristo. Las buenas obras y la conversión cooperan libremente con su gracia; no compran ni aseguran automáticamente la salvación (CEC 2007–2011).",
+            "en": "Salvation is God's gift in Christ. Good works and conversion are free cooperation with his grace; they do not purchase or automatically secure salvation (CCC 2007–2011).",
+            "pt": "A salvação é dom de Deus em Cristo. As boas obras e a conversão cooperam livremente com a sua graça; não compram nem garantem automaticamente a salvação (CIC 2007–2011)."
+          },
+          "source": "grace"
+        },
+        {
+          "days": [
+            3
+          ],
+          "at": 6,
+          "anchors": {
+            "es": "lágrimas de sangre",
+            "en": "tears of blood",
+            "pt": "lágrimas de sangue"
+          },
+          "note": {
+            "es": "Las imágenes de sangre, castigo y abandono expresan una llamada al arrepentimiento, no una instrucción para lesionarse. No se debe deducir de una desgracia personal o familiar un castigo divino por un pecado concreto. Cuidar la vida, buscar ayuda y confiar en la misericordia de Dios es compatible con la penitencia (CEC 311–314, 2288).",
+            "en": "The images of blood, punishment and abandonment express a call to repentance, not an instruction to injure oneself. Personal or family misfortune must not be inferred to be divine punishment for a particular sin. Protecting life, seeking help and trusting in God's mercy are compatible with penance (CCC 311–314, 2288).",
+            "pt": "As imagens de sangue, castigo e abandono exprimem um apelo ao arrependimento, não uma instrução para ferir a si mesmo. Não se deve deduzir de uma desgraça pessoal ou familiar um castigo divino por um pecado concreto. Cuidar da vida, buscar ajuda e confiar na misericórdia de Deus é compatível com a penitência (CIC 311–314, 2288)."
+          },
+          "source": "health"
+        },
+        {
+          "days": [
+            6
+          ],
+          "at": 6,
+          "anchors": {
+            "es": "y recibirás",
+            "en": "and you shall receive",
+            "pt": "e receberás"
+          },
+          "note": {
+            "es": "La conversión y la oración disponen el corazón para acoger la gracia de Dios; no son un medio para garantizar el resultado concreto de una petición. Si lo pedido no se concede como se esperaba, eso no demuestra falta de fe ni culpa (CEC 2735–2741).",
+            "en": "Conversion and prayer dispose the heart to receive God's grace; they do not guarantee the specific outcome of a petition. If the request is not granted as hoped, this does not prove lack of faith or personal guilt (CCC 2735–2741).",
+            "pt": "A conversão e a oração dispõem o coração a acolher a graça de Deus; não garantem o resultado concreto de um pedido. Se o pedido não é atendido como se esperava, isso não prova falta de fé nem culpa pessoal (CIC 2735–2741)."
+          },
+          "source": "petition"
+        },
+        {
+          "days": [
+            7
+          ],
+          "at": 6,
+          "anchors": {
+            "es": "tu ayuda todopoderosa",
+            "en": "thy all powerful help",
+            "pt": "vosso auxílio todo-poderoso"
+          },
+          "note": {
+            "es": "La expresión devocional sobre la ayuda de María debe entenderse como intercesión dependiente de Cristo, único Mediador. María no posee un poder divino propio ni concede la gracia independientemente de Dios (CEC 970; Mater Populi fidelis, 2025).",
+            "en": "The devotional expression about Mary's help must be understood as intercession dependent on Christ, the one Mediator. Mary has no divine power of her own and does not confer grace independently of God (CCC 970; Mater Populi fidelis, 2025).",
+            "pt": "A expressão devocional sobre o auxílio de Maria deve ser entendida como intercessão dependente de Cristo, único Mediador. Maria não possui poder divino próprio nem concede a graça independentemente de Deus (CIC 970; Mater Populi fidelis, 2025)."
+          },
+          "source": "marian"
+        },
+        {
+          "days": [
+            8
+          ],
+          "at": 6,
+          "anchors": {
+            "es": "Con una mano golpeas",
+            "en": "With one hand thou strikest",
+            "pt": "Com uma mão feris"
+          },
+          "note": {
+            "es": "La imagen de una madre que golpea pertenece al lenguaje figurado de esta oración; no justifica violencia, maltrato ni daño físico. La conversión no exige tolerar una agresión: protegerse y buscar ayuda es compatible con la fe (CEC 2288; 311–314).",
+            "en": "The image of a mother striking belongs to this prayer's figurative language; it does not justify violence, abuse or physical harm. Conversion does not require enduring assault: seeking safety and help is compatible with faith (CCC 2288; 311–314).",
+            "pt": "A imagem de uma mãe que fere pertence à linguagem figurada desta oração; não justifica violência, maus-tratos nem dano físico. A conversão não exige tolerar agressão: proteger-se e procurar ajuda é compatível com a fé (CIC 2288; 311–314)."
+          },
+          "source": "health"
+        },
+        {
+          "days": [
+            9
+          ],
+          "at": 6,
+          "anchors": {
+            "es": "aseguras la tuya",
+            "en": "you secure your own",
+            "pt": "garantes a tua própria"
+          },
+          "note": {
+            "es": "La salvación es don de Dios en Cristo. Las buenas obras y la conversión cooperan libremente con su gracia; no compran ni aseguran automáticamente la salvación (CEC 2007–2011).",
+            "en": "Salvation is God's gift in Christ. Good works and conversion are free cooperation with his grace; they do not purchase or automatically secure salvation (CCC 2007–2011).",
+            "pt": "A salvação é dom de Deus em Cristo. As boas obras e a conversão cooperam livremente com a sua graça; não compram nem garantem automaticamente a salvação (CIC 2007–2011)."
+          },
+          "source": "grace"
+        }
+      ],
+      "refs": [
+        "petition",
+        "grace",
+        "health",
+        "evil",
+        "marian"
+      ]
+    },
+    {
+      "file": "157.json",
+      "id": "novena-a-santa-filomena",
+      "base": "adeb7eeaaf3d83de0264aaa1f7708a22b4e0d1ddc028cbc785eac7f14db12407",
+      "prov": "p3.json",
+      "history": {
+        "es": " R2: contexto previo diario para la petición de resultado garantizado; D2, D7 y D8 distinguen confianza, seguridad y cuidado de la salud. Se conserva nota general, texto y estado documental.",
+        "en": " R2: daily prior context for the petition expressed as a guaranteed outcome; D2, D7 and D8 distinguish trust, safety and health care. General note, text and documentary status preserved.",
+        "pt": " R2: contexto prévio diário para o pedido expresso como resultado garantido; D2, D7 e D8 distinguem confiança, segurança e cuidados de saúde. Nota geral, texto e estado documental preservados."
+      },
+      "rules": [
+        {
+          "days": [
+            1,
+            3,
+            4,
+            5,
+            6,
+            9
+          ],
+          "at": 5,
+          "anchors": {
+            "es": "obtendré lo que te pido",
+            "en": "I shall obtain what I ask of you",
+            "pt": "alcançarei o que vos peço"
+          },
+          "note": {
+            "es": "La confianza expresada en esta oración pide la intercesión ante Dios, no garantiza obtener exactamente lo pedido. Los relatos de la vida y del martirio de Filomena pertenecen a la tradición devocional, no a una biografía históricamente comprobada; su fiesta fue retirada del calendario litúrgico en 1961. La devoción privada no sustituye la fe en Cristo (CEC 67, 2735–2741).",
+            "en": "The confidence expressed in this prayer seeks intercession before God; it does not guarantee the precise outcome requested. Accounts of Philomena's life and martyrdom belong to devotional tradition, not a historically established biography; her feast was removed from the liturgical calendar in 1961. Private devotion does not replace faith in Christ (CCC 67, 2735–2741).",
+            "pt": "A confiança expressa nesta oração pede a intercessão junto de Deus, não garante a obtenção exata do que se pede. Os relatos da vida e do martírio de Filomena pertencem à tradição devocional, não a uma biografia historicamente comprovada; sua festa foi retirada do calendário litúrgico em 1961. A devoção privada não substitui a fé em Cristo (CIC 67, 2735–2741)."
+          },
+          "source": "petition"
+        },
+        {
+          "days": [
+            2,
+            7
+          ],
+          "at": 5,
+          "anchors": {
+            "es": "obtendré lo que te pido",
+            "en": "I shall obtain what I ask of you",
+            "pt": "alcançarei o que vos peço"
+          },
+          "note": {
+            "es": "La confianza expresada en esta oración pide la intercesión ante Dios, no garantiza obtener exactamente lo pedido. Los relatos de la vida y del martirio de Filomena pertenecen a la tradición devocional, no a una biografía históricamente comprobada; su fiesta fue retirada del calendario litúrgico en 1961. La devoción privada no sustituye la fe en Cristo (CEC 67, 2735–2741). Aceptar la aflicción no obliga a permanecer ante el maltrato o el peligro ni a renunciar a ayuda y protección (CEC 2288).",
+            "en": "The confidence expressed in this prayer seeks intercession before God; it does not guarantee the precise outcome requested. Accounts of Philomena's life and martyrdom belong to devotional tradition, not a historically established biography; her feast was removed from the liturgical calendar in 1961. Private devotion does not replace faith in Christ (CCC 67, 2735–2741). Accepting affliction does not require remaining in abuse or danger or refusing help and protection (CCC 2288).",
+            "pt": "A confiança expressa nesta oração pede a intercessão junto de Deus, não garante a obtenção exata do que se pede. Os relatos da vida e do martírio de Filomena pertencem à tradição devocional, não a uma biografia historicamente comprovada; sua festa foi retirada do calendário litúrgico em 1961. A devoção privada não substitui a fé em Cristo (CIC 67, 2735–2741). Aceitar a aflição não obriga a permanecer diante de maus-tratos ou perigo nem a recusar ajuda e proteção (CIC 2288)."
+          },
+          "source": "health"
+        },
+        {
+          "days": [
+            8
+          ],
+          "at": 5,
+          "anchors": {
+            "es": "obtendré lo que te pido",
+            "en": "I shall obtain what I ask of you",
+            "pt": "alcançarei o que vos peço"
+          },
+          "note": {
+            "es": "La confianza expresada en esta oración pide la intercesión ante Dios, no garantiza obtener exactamente lo pedido. Los relatos de la vida y del martirio de Filomena pertenecen a la tradición devocional, no a una biografía históricamente comprobada; su fiesta fue retirada del calendario litúrgico en 1961. La devoción privada no sustituye la fe en Cristo (CEC 67, 2735–2741). La oración por los enfermos no exige soportar dolor sin atención; recibir cuidados y aliviar el sufrimiento es compatible con la fe (CEC 1508–1509, 2288).",
+            "en": "The confidence expressed in this prayer seeks intercession before God; it does not guarantee the precise outcome requested. Accounts of Philomena's life and martyrdom belong to devotional tradition, not a historically established biography; her feast was removed from the liturgical calendar in 1961. Private devotion does not replace faith in Christ (CCC 67, 2735–2741). Prayer for the sick does not require enduring pain without care; receiving care and relieving suffering is compatible with faith (CCC 1508–1509, 2288).",
+            "pt": "A confiança expressa nesta oração pede a intercessão junto de Deus, não garante a obtenção exata do que se pede. Os relatos da vida e do martírio de Filomena pertencem à tradição devocional, não a uma biografia historicamente comprovada; sua festa foi retirada do calendário litúrgico em 1961. A devoção privada não substitui a fé em Cristo (CIC 67, 2735–2741). A oração pelos enfermos não exige suportar dor sem cuidados; receber assistência e aliviar o sofrimento é compatível com a fé (CIC 1508–1509, 2288)."
+          },
+          "source": "sick"
+        }
+      ],
+      "extra": [
+        {
+          "days": [
+            2
+          ],
+          "at": 7,
+          "anchors": {
+            "es": "una sumisa aceptación de todas las aflicciones",
+            "en": "a submissive acceptance of all the afflictions",
+            "pt": "uma aceitação submissa de todas as aflições"
+          }
+        },
+        {
+          "days": [
+            7
+          ],
+          "at": 7,
+          "anchors": {
+            "es": "me protege del peligro",
+            "en": "protects me from danger",
+            "pt": "me protege do perigo"
+          }
+        },
+        {
+          "days": [
+            8
+          ],
+          "at": 7,
+          "anchors": {
+            "es": "aceptar los sufrimientos",
+            "en": "accept the sufferings",
+            "pt": "aceitar os sofrimentos"
+          }
+        }
+      ],
+      "refs": [
+        "petition",
+        "private",
+        "health",
+        "sick"
+      ]
+    }
+  ]
+}

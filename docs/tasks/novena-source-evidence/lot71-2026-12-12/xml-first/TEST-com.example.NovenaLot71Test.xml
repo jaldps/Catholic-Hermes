@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot71Test" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T14:51:33.312Z" hostname="JOSE" time="1.098">
+  <properties/>
+  <testcase name="writtenResponsesRemainLiteralAndGuardedInEveryDayAndLanguage" classname="com.example.NovenaLot71Test" time="1.092"/>
+  <system-out><![CDATA[LOT71_REFRAIN,029.json,novena-a-nuestra-senora-de-knock,es,9,written_refrain
+LOT71_REFRAIN,029.json,novena-a-nuestra-senora-de-knock,en,9,written_refrain
+LOT71_REFRAIN,029.json,novena-a-nuestra-senora-de-knock,pt,9,written_refrain
+LOT71_REFRAIN,161.json,novena-a-santa-genoveva,es,9,written_refrain
+LOT71_REFRAIN,161.json,novena-a-santa-genoveva,en,9,written_refrain
+LOT71_REFRAIN,161.json,novena-a-santa-genoveva,pt,9,written_refrain
+LOT71_REFRAIN,182.json,novena-a-santa-maria-goretti,es,9,written_refrain
+LOT71_REFRAIN,182.json,novena-a-santa-maria-goretti,en,9,written_refrain
+LOT71_REFRAIN,182.json,novena-a-santa-maria-goretti,pt,9,written_refrain
+LOT71_REFRAIN,223.json,novena-de-corpus-christi,es,9,written_refrain
+LOT71_REFRAIN,223.json,novena-de-corpus-christi,en,9,written_refrain
+LOT71_REFRAIN,223.json,novena-de-corpus-christi,pt,9,written_refrain
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

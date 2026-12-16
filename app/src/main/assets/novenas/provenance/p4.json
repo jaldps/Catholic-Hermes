@@ -53,7 +53,11 @@
     "sources": [
       "Evangelios: Lc 8,2; Jn 19,25; Jn 20,1-18",
       "Calendario Romano General, 22 de julio",
-      "Congregación para el Culto Divino, decreto Apostolorum Apostola (2016)"
+      "Congregación para el Culto Divino, decreto Apostolorum Apostola (2016)",
+      "Catholic Culture, Litany of Saint Mary Magdalene; testigo concordante de V/R en CatholicNovenaApp. Autor original no identificado.",
+      "https://www.catholicculture.org/culture/liturgicalyear/prayers/view.cfm?id=1095",
+      "https://catholicnovenaapp.com/novenas/st-mary-magdalene-novena/",
+      "Benjamin Francis Musser, OFM, Kyrie Eleison—Two Hundred Litanies, Magnificat Press, 1944 (edición citada por Catholic Culture; testigo impreso, sin declaración de dominio público)."
     ]
   },
   {
@@ -165,7 +169,9 @@
     },
     "sources": [
       "San Agustín, Confesiones III, V y IX",
-      "Calendario Romano General, 27 de agosto"
+      "Calendario Romano General, 27 de agosto",
+      "https://augustinian.org/st-monica-novena/",
+      "https://catholicnovenaapp.com/novenas/st-monica-novena/"
     ]
   },
   {
@@ -225,126 +231,126 @@
     ]
   },
   {
-    "id": "novena-a-santa-rita",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción popular nacida en Cascia (Italia) tras la muerte de santa Rita (1457); el texto actual es de autor desconocido.",
-      "en": "Popular devotion born in Cascia (Italy) after the death of St. Rita (1457); the present text is by an unknown author.",
-      "pt": "Devoção popular nascida em Cascia (Itália) após a morte de santa Rita (1457); o texto atual é de autor desconhecido."
-    },
-    "history": {
-      "es": "Rita Lotti nació hacia 1381 en Roccaporena (Umbría). Casada y madre de dos hijos, enviudó cuando su marido fue asesinado; según la tradición, perdonó a los culpables. Ingresó en el monasterio agustino de Cascia, donde vivió unos cuarenta años y, según la tradición, recibió en la frente una herida como de espina de la corona de Cristo. Murió el 22 de mayo de 1457. Fue beatificada en 1627 y canonizada por León XIII el 24 de mayo de 1900. Se la invoca en situaciones difíciles; ese título popular no implica resultados garantizados. Revisión 2026-12-09: se conserva la forma breve autónoma y se restablecen cuatro grupos íntegros Padre Nuestro/Avemaría/Gloria tras cada invocación, con un único lugar de petición; testigo https://sercatolico.es/devocionario/devociones-varias/estampas-de-santos-y-santas/santa-rita-de-casia/novena-breve-santa-rita-de-casia/novena-breve-a-santa-rita/. No se atribuye a la forma breve la antigüedad de otra edición.",
-      "en": "Rita Lotti was born around 1381 in Roccaporena (Umbria). Married and the mother of two sons, she was widowed when her husband was murdered; tradition says she forgave those responsible. She entered the Augustinian monastery of Cascia, where she lived some forty years and, according to tradition, received on her forehead a wound like a thorn from Christ\u0027s crown. She died on May 22, 1457. She was beatified in 1627 and canonized by Leo XIII on May 24, 1900. She is invoked in hard situations; that popular title does not imply guaranteed results. Review 2026-12-09: the Spanish short form preserves all four recitation groups. English and Portuguese forms remain distinct.",
-      "pt": "Rita Lotti nasceu por volta de 1381 em Roccaporena (Úmbria). Casada e mãe de dois filhos, enviuvou quando o marido foi assassinado; segundo a tradição, perdoou os culpados. Ingressou no mosteiro agostiniano de Cascia, onde viveu cerca de quarenta anos e, segundo a tradição, recebeu na fronte uma ferida como de espinho da coroa de Cristo. Morreu em 22 de maio de 1457. Foi beatificada em 1627 e canonizada por Leão XIII em 24 de maio de 1900. É invocada em situações difíceis; esse título popular não implica resultados garantidos. Revisão 2026-12-09: a forma breve espanhola conserva os quatro grupos de orações. As formas EN/PT permanecem distintas."
-    },
-    "approval": {
-      "es": "Memoria libre de santa Rita de Casia el 22 de mayo en el Calendario Romano General; canonizada en 1900.",
-      "en": "Optional memorial of St. Rita of Cascia on May 22 in the General Roman Calendar; canonized in 1900.",
-      "pt": "Memória facultativa de santa Rita de Cássia em 22 de maio no Calendário Romano Geral; canonizada em 1900."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      {
-        "Length": 38
-      },
-      {
-        "Length": 25
-      },
-      {
-        "Length": 47
-      },
-      {
-        "Length": 161
-      }
-    ]
+      "id":  "novena-a-santa-rita",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Novena histórica de Santa Rita de Casia (Puebla, 1782), nueve días propios y cierre. Adaptación de Puebla, 1782 (Wellcome b29295981, PDM): oraciones comunes del primer día, propios D2–9 cotejados en imágenes IIIF 25–37 y conclusión de imagen 38. ES modernizado, EN/PT traducciones propias. Se conserva la estructura «Todo como el primero, y esta oración». Se escriben 22 avemarías cada día; el noveno añade Credo por la conversión y padrenuestro y avemaría por los difuntos. No es edición diplomática: se omiten rúbricas de mortificación, duplicación latina y noticias históricas de indulgencias. D5 conserva una súplica vocacional editorial adicional, distinta del propio sobre concordia. D4 tiene transición sintáctica abrupta en el ejemplar, conservada sin conjetura. Los coros angélicos se nombran según el impreso; las imágenes de Rita como ángel y los relatos extraordinarios son lenguaje hagiográfico, no cambio de naturaleza humana. Mérito e intercesión dependen de la gracia de Dios. No hay garantía de resultados ni exigencia de daño, aislamiento, ayuno peligroso, tolerancia de violencia o renuncia a cuidados. La reconciliación no sustituye protección y justicia. La buena muerte es el fin natural de la vida. «Beata» refleja la época. Revisión independiente competente y territorial pendiente.",
+                     "en":  "Historical novena of Saint Rita of Cascia (Puebla, 1782), nine distinct days and conclusion. Adaptation of Puebla, 1782 (Wellcome b29295981, PDM): first-day common prayers, D2–9 propers checked in IIIF images 25–37, and conclusion in image 38. Modernized Spanish and original EN/PT translations. The structure “Everything as on the first day, and this prayer” is retained. Each day contains 22 written Hail Marys; day nine adds a Creed for conversion and an Our Father and Hail Mary for the departed. Not a diplomatic edition: mortification rubrics, duplicated Latin and historical indulgence notices are omitted. D5 includes an additional original vocational petition distinct from the proper on concord. The abrupt syntactic transition in D4 is retained without conjecture. Angelic choirs follow the print; imagery of Rita as an angel and extraordinary accounts are hagiographic, not a change in human nature. Merit and intercession depend on Godʼs grace. No outcome is guaranteed, nor is self-harm, isolation, dangerous fasting, tolerating abuse or foregoing care required. Reconciliation does not replace protection and justice. A good death means the natural end of life. “Blessed” reflects the period. Independent competent and territorial review remains.",
+                     "pt":  "Novena histórica de Santa Rita de Cássia (Puebla, 1782), nove dias próprios e conclusão. Adaptação de Puebla, 1782 (Wellcome b29295981, PDM): orações comuns do primeiro dia, próprias D2–9 cotejadas nas imagens IIIF 25–37 e conclusão da imagem 38. ES modernizado, EN/PT traduções próprias. Conserva-se a estrutura «Tudo como no primeiro, e esta oração». Escrevem-se 22 ave-marias por dia; no nono acrescentam-se Credo pela conversão e pai-nosso e ave-maria pelos falecidos. Não é edição diplomática: omitem-se rubricas de mortificação, duplicação latina e notícias históricas de indulgências. D5 inclui súplica vocacional editorial adicional, distinta da própria sobre concórdia. A transição sintática abrupta de D4 conserva-se sem conjectura. Os coros angélicos seguem o impresso; imagens de Rita como anjo e relatos extraordinários são linguagem hagiográfica, não mudança de natureza humana. Mérito e intercessão dependem da graça de Deus. Não há garantia de resultados nem exigência de ferir-se, isolamento, jejum perigoso, tolerância à violência ou abandono dos cuidados. Reconciliação não substitui proteção e justiça. A boa morte refere-se ao fim natural da vida. «Beata» reflete a época. Revisão independente competente e territorial pendente."
+                 },
+      "history":  {
+                      "es":  "Rita Lotti nació hacia 1381 en Roccaporena (Umbría). Casada y madre de dos hijos, enviudó cuando su marido fue asesinado; según la tradición, perdonó a los culpables. Ingresó en el monasterio agustino de Cascia, donde vivió unos cuarenta años y, según la tradición, recibió en la frente una herida como de espina de la corona de Cristo. Murió el 22 de mayo de 1457. Fue beatificada en 1627 y canonizada por León XIII el 24 de mayo de 1900. Se la invoca en situaciones difíciles; ese título popular no implica resultados garantizados. Revisión 2026-12-09: se conserva la forma breve autónoma y se restablecen cuatro grupos íntegros Padre Nuestro/Avemaría/Gloria tras cada invocación, con un único lugar de petición; testigo https://sercatolico.es/devocionario/devociones-varias/estampas-de-santos-y-santas/santa-rita-de-casia/novena-breve-santa-rita-de-casia/novena-breve-a-santa-rita/. No se atribuye a la forma breve la antigüedad de otra edición. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Rita Lotti was born around 1381 in Roccaporena (Umbria). Married and the mother of two sons, she was widowed when her husband was murdered; tradition says she forgave those responsible. She entered the Augustinian monastery of Cascia, where she lived some forty years and, according to tradition, received on her forehead a wound like a thorn from Christ\u0027s crown. She died on May 22, 1457. She was beatified in 1627 and canonized by Leo XIII on May 24, 1900. She is invoked in hard situations; that popular title does not imply guaranteed results. Review 2026-12-09: the Spanish short form preserves all four recitation groups. English and Portuguese forms remain distinct. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Rita Lotti nasceu por volta de 1381 em Roccaporena (Úmbria). Casada e mãe de dois filhos, enviuvou quando o marido foi assassinado; segundo a tradição, perdoou os culpados. Ingressou no mosteiro agostiniano de Cascia, onde viveu cerca de quarenta anos e, segundo a tradição, recebeu na fronte uma ferida como de espinho da coroa de Cristo. Morreu em 22 de maio de 1457. Foi beatificada em 1627 e canonizada por Leão XIII em 24 de maio de 1900. É invocada em situações difíceis; esse título popular não implica resultados garantidos. Revisão 2026-12-09: a forma breve espanhola conserva os quatro grupos de orações. As formas EN/PT permanecem distintas. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Memoria libre de santa Rita de Casia el 22 de mayo en el Calendario Romano General; canonizada en 1900. La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Optional memorial of St. Rita of Cascia on May 22 in the General Roman Calendar; canonized in 1900. Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Memória facultativa de santa Rita de Cássia em 22 de maio no Calendário Romano Geral; canonizada em 1900. A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Martirologio Romano (2004), 22 de mayo",
+                      "Calendario Romano General",
+                      "Santuario de Santa Rita, Cascia (sitio oficial)",
+                      "https://sercatolico.es/devocionario/devociones-varias/estampas-de-santos-y-santas/santa-rita-de-casia/novena-breve-santa-rita-de-casia/novena-breve-a-santa-rita/",
+                      "https://wellcomecollection.org/works/qdvcbqym",
+                      "https://iiif.wellcomecollection.org/presentation/b29295981"
+                  ]
   },
   {
-    "id": "novena-a-santa-rosa-de-lima",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción surgida en Lima tras la muerte de santa Rosa (1617); texto de autor desconocido.",
-      "en": "Devotion that arose in Lima after the death of St. Rose (1617); text by an unknown author.",
-      "pt": "Devoção surgida em Lima após a morte de santa Rosa (1617); texto de autor desconhecido."
-    },
-    "history": {
-      "es": "Isabel Flores de Oliva nació en Lima en 1586 y fue llamada Rosa. Terciaria dominica, vivió en oración y penitencia en una pequeña ermita en el huerto de su casa, mientras sostenía a su familia con labores de costura y bordado y atendía a enfermos y necesitados. Murió el 24 de agosto de 1617. Fue canonizada por Clemente X en 1671 y es la primera santa nacida en América; es patrona de Lima, del Perú y de América Latina. Su ejemplo ayuda a rezar por la pureza de corazón; la novena es un texto devocional sin autoría conocida.",
-      "en": "Isabel Flores de Oliva was born in Lima in 1586 and was called Rose. A Dominican tertiary, she lived in prayer and penance in a small hermitage in her family\u0027s garden while supporting her family with sewing and embroidery and caring for the sick and the needy. She died on August 24, 1617. She was canonized by Clement X in 1671 and is the first saint born in the Americas; she is patroness of Lima, Peru and Latin America. Her example helps one pray for purity of heart; the novena is a devotional text of unknown authorship.",
-      "pt": "Isabel Flores de Oliva nasceu em Lima em 1586 e foi chamada Rosa. Terciária dominicana, viveu em oração e penitência numa pequena ermida no jardim de sua casa, enquanto sustentava a família com costura e bordado e cuidava de doentes e necessitados. Morreu em 24 de agosto de 1617. Foi canonizada por Clemente X em 1671 e é a primeira santa nascida nas Américas; é padroeira de Lima, do Peru e da América Latina. Seu exemplo ajuda a rezar pela pureza de coração; a novena é um texto devocional de autoria desconhecida."
-    },
-    "approval": {
-      "es": "Memoria libre de santa Rosa de Lima el 23 de agosto en el Calendario Romano General; canonizada en 1671.",
-      "en": "Optional memorial of St. Rose of Lima on August 23 in the General Roman Calendar; canonized in 1671.",
-      "pt": "Memória facultativa de santa Rosa de Lima em 23 de agosto no Calendário Romano Geral; canonizada em 1671."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Martirologio Romano (2004), 23 de agosto",
-      "Calendario Romano General"
-    ]
+      "id":  "novena-a-santa-rosa-de-lima",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción surgida en Lima tras la muerte de santa Rosa (1617); texto de autor desconocido.",
+                     "en":  "Devotion that arose in Lima after the death of St. Rose (1617); text by an unknown author.",
+                     "pt":  "Devoção surgida em Lima após a morte de santa Rosa (1617); texto de autor desconhecido."
+                 },
+      "history":  {
+                      "es":  "Isabel Flores de Oliva nació en Lima en 1586 y fue llamada Rosa. Terciaria dominica, vivió en oración y penitencia en una pequeña ermita en el huerto de su casa, mientras sostenía a su familia con labores de costura y bordado y atendía a enfermos y necesitados. Murió el 24 de agosto de 1617. Fue canonizada por Clemente X en 1671 y es la primera santa nacida en América; es patrona de Lima, del Perú y de América Latina. Su ejemplo ayuda a rezar por la pureza de corazón; la novena es un texto devocional sin autoría conocida.",
+                      "en":  "Isabel Flores de Oliva was born in Lima in 1586 and was called Rose. A Dominican tertiary, she lived in prayer and penance in a small hermitage in her family\u0027s garden while supporting her family with sewing and embroidery and caring for the sick and the needy. She died on August 24, 1617. She was canonized by Clement X in 1671 and is the first saint born in the Americas; she is patroness of Lima, Peru and Latin America. Her example helps one pray for purity of heart; the novena is a devotional text of unknown authorship.",
+                      "pt":  "Isabel Flores de Oliva nasceu em Lima em 1586 e foi chamada Rosa. Terciária dominicana, viveu em oração e penitência numa pequena ermida no jardim de sua casa, enquanto sustentava a família com costura e bordado e cuidava de doentes e necessitados. Morreu em 24 de agosto de 1617. Foi canonizada por Clemente X em 1671 e é a primeira santa nascida nas Américas; é padroeira de Lima, do Peru e da América Latina. Seu exemplo ajuda a rezar pela pureza de coração; a novena é um texto devocional de autoria desconhecida."
+                  },
+      "approval":  {
+                       "es":  "Memoria libre de santa Rosa de Lima el 23 de agosto en el Calendario Romano General; canonizada en 1671.",
+                       "en":  "Optional memorial of St. Rose of Lima on August 23 in the General Roman Calendar; canonized in 1671.",
+                       "pt":  "Memória facultativa de santa Rosa de Lima em 23 de agosto no Calendário Romano Geral; canonizada em 1671."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Martirologio Romano (2004), 23 de agosto",
+                      "Calendario Romano General",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p2s2c2a4_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_4/v_the_many_forms_of_penance_in_christian_life.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html"
+                  ]
   },
   {
     "id": "novena-a-santa-rosa-filipina-duchesne",
@@ -403,60 +409,63 @@
     ]
   },
   {
-    "id": "novena-a-santa-teresa-de-avila",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción antigua a santa Teresa (†1582); texto de autor desconocido.",
-      "en": "Long-standing devotion to St. Teresa (d. 1582); text by an unknown author.",
-      "pt": "Devoção antiga a santa Teresa (†1582); texto de autor desconhecido."
-    },
-    "history": {
-      "es": "Teresa de Cepeda y Ahumada nació en Ávila en 1515. Carmelita, tras años de lucha interior vivió experiencias de oración profunda que narra en el Libro de la Vida. Emprendió la reforma del Carmelo con la fundación de San José de Ávila (1562) y, con san Juan de la Cruz, dio origen a los Carmelitas Descalzos. Escribió Camino de perfección y Las moradas del castillo interior. Murió en Alba de Tormes en 1582. Fue canonizada por Gregorio XV en 1622 y proclamada doctora de la Iglesia por Pablo VI en 1970. Su memoria es el 15 de octubre.",
-      "en": "Teresa de Cepeda y Ahumada was born in Avila in 1515. A Carmelite, after years of inner struggle she experienced deep prayer, which she recounts in the Book of Her Life. She undertook the reform of Carmel by founding San José in Avila (1562) and, with St. John of the Cross, gave rise to the Discalced Carmelites. She wrote The Way of Perfection and The Interior Castle. She died in Alba de Tormes in 1582. She was canonized by Gregory XV in 1622 and declared a Doctor of the Church by Paul VI in 1970. Her memorial is October 15.",
-      "pt": "Teresa de Cepeda y Ahumada nasceu em Ávila em 1515. Carmelita, depois de anos de luta interior viveu experiências de oração profunda, que narra no Livro da Vida. Empreendeu a reforma do Carmelo com a fundação de São José de Ávila (1562) e, com são João da Cruz, deu origem aos Carmelitas Descalços. Escreveu Caminho de Perfeição e Castelo Interior (As Moradas). Morreu em Alba de Tormes em 1582. Foi canonizada por Gregório XV em 1622 e proclamada doutora da Igreja por Paulo VI em 1970. Sua memória é 15 de outubro."
-    },
-    "approval": {
-      "es": "Memoria de santa Teresa de Jesús el 15 de octubre en el Calendario Romano General; doctora de la Iglesia desde 1970.",
-      "en": "Memorial of St. Teresa of Jesus on October 15 in the General Roman Calendar; Doctor of the Church since 1970.",
-      "pt": "Memória de santa Teresa de Jesus em 15 de outubro no Calendário Romano Geral; doutora da Igreja desde 1970."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Santa Teresa de Jesús, Libro de la Vida; Camino de perfección; Las moradas",
-      "Calendario Romano General, 15 de octubre"
-    ]
+      "id":  "novena-a-santa-teresa-de-avila",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción antigua a santa Teresa (†1582); texto de autor desconocido.",
+                     "en":  "Long-standing devotion to St. Teresa (d. 1582); text by an unknown author.",
+                     "pt":  "Devoção antiga a santa Teresa (†1582); texto de autor desconhecido."
+                 },
+      "history":  {
+                      "es":  "Teresa de Cepeda y Ahumada nació en Ávila en 1515. Carmelita, tras años de lucha interior vivió experiencias de oración profunda que narra en el Libro de la Vida. Emprendió la reforma del Carmelo con la fundación de San José de Ávila (1562) y, con san Juan de la Cruz, dio origen a los Carmelitas Descalzos. Escribió Camino de perfección y Las moradas del castillo interior. Murió en Alba de Tormes en 1582. Fue canonizada por Gregorio XV en 1622 y proclamada doctora de la Iglesia por Pablo VI en 1970. Su memoria es el 15 de octubre. Revisión interna 12-XII-2026: concordancia D2 y tilde D9; notas previas ES D2 y D6. Se conserva la rúbrica de cuantificador compartido, sin extrapolar EN/PT.",
+                      "en":  "Teresa de Cepeda y Ahumada was born in Avila in 1515. A Carmelite, after years of inner struggle she experienced deep prayer, which she recounts in the Book of Her Life. She undertook the reform of Carmel by founding San José in Avila (1562) and, with St. John of the Cross, gave rise to the Discalced Carmelites. She wrote The Way of Perfection and The Interior Castle. She died in Alba de Tormes in 1582. She was canonized by Gregory XV in 1622 and declared a Doctor of the Church by Paul VI in 1970. Her memorial is October 15. Internal review 12 December 2026: Spanish agreement D2 and accent D9, Spanish-only prior notes D2 and D6. No changes to the EN text or ritual.",
+                      "pt":  "Teresa de Cepeda y Ahumada nasceu em Ávila em 1515. Carmelita, depois de anos de luta interior viveu experiências de oração profunda, que narra no Livro da Vida. Empreendeu a reforma do Carmelo com a fundação de São José de Ávila (1562) e, com são João da Cruz, deu origem aos Carmelitas Descalços. Escreveu Caminho de Perfeição e Castelo Interior (As Moradas). Morreu em Alba de Tormes em 1582. Foi canonizada por Gregório XV em 1622 e proclamada doutora da Igreja por Paulo VI em 1970. Sua memória é 15 de outubro. Revisão interna 12-XII-2026: concordância ES D2 e acento D9, notas prévias apenas ES D2 e D6. Texto e rito PT intactos."
+                  },
+      "approval":  {
+                       "es":  "Memoria de santa Teresa de Jesús el 15 de octubre en el Calendario Romano General; doctora de la Iglesia desde 1970.",
+                       "en":  "Memorial of St. Teresa of Jesus on October 15 in the General Roman Calendar; Doctor of the Church since 1970.",
+                       "pt":  "Memória de santa Teresa de Jesus em 15 de outubro no Calendário Romano Geral; doutora da Igreja desde 1970."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Santa Teresa de Jesús, Libro de la Vida; Camino de perfección; Las moradas",
+                      "Calendario Romano General, 15 de octubre",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c1_sp.html",
+                      "https://www.vatican.va/archive/catechism_sp/p123a9p5_sp.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c3a2_sp.html"
+                  ]
   },
   {
     "id": "novena-a-santa-teresa-de-calcuta",
@@ -511,7 +520,8 @@
     },
     "sources": [
       "Canonización de santa Teresa de Calcuta, 4-9-2016",
-      "Missionaries of Charity (sitio oficial)"
+      "Missionaries of Charity (sitio oficial)",
+      "https://www.upi.com/Archives/1982/08/14/Mother-Teresa-leads-crippled-childen-from-west-Beirut/6869398145600/"
     ]
   },
   {
@@ -571,61 +581,70 @@
     ]
   },
   {
-    "id": "novena-a-santa-teresita-del-nino-jesus",
-    "status": "modern",
-    "origin": {
-      "es": "Devoción surgida tras la muerte de santa Teresita (1897) y difundida con su canonización (1925); el texto concreto es de autor desconocido.",
-      "en": "Devotion that arose after St. Thérèse\u0027s death (1897) and spread with her canonization (1925); the specific text is by an unknown author.",
-      "pt": "Devoção surgida após a morte de santa Teresinha (1897) e difundida com sua canonização (1925); o texto concreto é de autor desconhecido."
-    },
-    "history": {
-      "es": "Teresa Martin nació en Alençon (Francia) en 1873 e ingresó a los 15 años en el Carmelo de Lisieux. Su «caminito» de confianza y amor está en Historia de un alma. Murió de tuberculosis el 30 de septiembre de 1897, con 24 años. Fue canonizada por Pío XI en 1925; en 1927 fue declarada, con san Francisco Javier, patrona de las misiones, y en 1997 san Juan Pablo II la proclamó doctora de la Iglesia. Su memoria es el 1 de octubre. En sus últimas conversaciones prometió seguir haciendo el bien desde el cielo.",
-      "en": "Thérèse Martin was born in Alençon, France, in 1873 and entered the Carmel of Lisieux at 15. Her \"little way\" of trust and love is set out in Story of a Soul. She died of tuberculosis on September 30, 1897, aged 24. She was canonized by Pius XI in 1925; in 1927 she was named, with St. Francis Xavier, patroness of the missions, and in 1997 St. John Paul II proclaimed her a Doctor of the Church. Her memorial is October 1. In her last conversations she promised to keep doing good from heaven.",
-      "pt": "Teresa Martin nasceu em Alençon (França) em 1873 e entrou aos 15 anos no Carmelo de Lisieux. Seu \"caminho pequeno\" de confiança e amor está em História de uma alma. Morreu de tuberculose em 30 de setembro de 1897, aos 24 anos. Foi canonizada por Pio XI em 1925; em 1927 foi declarada, com são Francisco Xavier, padroeira das missões, e em 1997 são João Paulo II a proclamou doutora da Igreja. Sua memória é 1º de outubro. Em suas últimas conversas prometeu continuar fazendo o bem do céu."
-    },
-    "approval": {
-      "es": "Memoria de santa Teresa del Niño Jesús el 1 de octubre en el Calendario Romano General; doctora de la Iglesia desde 1997.",
-      "en": "Memorial of St. Thérèse of the Child Jesus on October 1 in the General Roman Calendar; Doctor of the Church since 1997.",
-      "pt": "Memória de santa Teresa do Menino Jesus em 1º de outubro no Calendário Romano Geral; doutora da Igreja desde 1997."
-    },
-    "promise": {
-      "kind": "SOURCED",
-      "text": {
-        "es": "La santa anunció que no dejaría de hacer el bien después de su muerte («quiero pasar mi cielo haciendo el bien sobre la tierra») y que haría caer «una lluvia de rosas».",
-        "en": "The saint announced that she would keep doing good after her death (\"I want to spend my heaven doing good on earth\") and would let fall \"a shower of roses.\"",
-        "pt": "A santa anunciou que não deixaria de fazer o bem depois de sua morte (\"quero passar meu céu fazendo o bem sobre a terra\") e que faria cair \"uma chuva de rosas\"."
-      },
-      "attribution": {
-        "es": "Palabras de santa Teresita en sus últimas conversaciones (junio-julio de 1897).",
-        "en": "Words of St. Thérèse in her last conversations (June-July 1897).",
-        "pt": "Palavras de santa Teresinha em suas últimas conversas (junho-julho de 1897)."
-      },
-      "source": {
-        "es": "Santa Teresa del Niño Jesús, Últimas conversaciones, «Cuaderno amarillo» (9-6-1897 y 17-7-1897).",
-        "en": "St. Thérèse of Lisieux, Last Conversations, “Yellow Notebook” (9 June and 17 July 1897).",
-        "pt": "Santa Teresinha do Menino Jesus, Últimos colóquios, «Caderno amarelo» (9-6-1897 e 17-7-1897)."
-      },
-      "conditions": {
-        "es": "Es una promesa de intercesión de la santa, no una garantía de resultados; Dios actúa según su voluntad. Las «rosas» recibidas como señal son una costumbre popular sin valor doctrinal.",
-        "en": "It is a promise of the saint\u0027s intercession, not a guarantee of results; God acts according to his will. Receiving \"roses\" as a sign is a popular custom with no doctrinal value.",
-        "pt": "É uma promessa de intercessão da santa, não uma garantia de resultados; Deus age segundo a sua vontade. Receber \"rosas\" como sinal é um costume popular sem valor doutrinal."
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Santa Teresa del Niño Jesús, Historia de un alma; Últimas conversaciones",
-      "Calendario Romano General, 1 de octubre",
-      "Juan Pablo II, carta apostólica Divini Amoris Scientia (1997)"
-    ]
+      "id":  "novena-a-santa-teresita-del-nino-jesus",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Formulario editorial de Catholic1 para nueve jornadas con la misma oración de santa Teresa del Niño Jesús, escrita el 16 de julio de 1895. Traducción propia del manuscrito Pri 07 del Carmel de Lisieux. La oración está dirigida a Jesús. La mención de las hermanas y el examen al caer la tarde proceden de la vida en el Carmelo. La jaculatoria de las rosas y la segunda oración de la forma breve anterior pertenecen a expedientes distintos y no se reproducen aquí. Marco propio de Catholic1; las fórmulas tradicionales se ofrecen escritas. No se atribuye el marco al impreso ni se afirma aprobación de esta adaptación. La oración no garantiza resultados ni sustituye cuidados médicos. La penitencia no exige lesionarse, buscar sufrimiento o adelantar la muerte. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Catholic1’s nine-day form repeats a prayer by St Thérèse of the Child Jesus, written on 16 July 1895. A new translation from the Pri 07 manuscript held by the Carmel of Lisieux. The prayer is addressed to Jesus. The sisters and the evening examination reflect life in Carmel. The rose petition and the second prayer of the earlier short form belong to separate source records and are not reproduced here. Catholic1ʼs own frame; traditional formulas are written out. The frame is not attributed to the print and no approval of this adaptation is claimed. Prayer does not guarantee results or replace medical care. Penance does not require self-injury, seeking suffering or hastening death. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Formulário editorial de Catholic1 para nove dias com a mesma oração de Santa Teresinha do Menino Jesus, de 16 de julho de 1895. Tradução própria do manuscrito Pri 07 do Carmelo de Lisieux. A oração dirige-se a Jesus. As irmãs e o exame da noite remetem à vida carmelita. A súplica das rosas e a segunda oração da forma breve anterior pertencem a outros testemunhos e não são reproduzidas aqui. Moldura própria do Catholic1; as fórmulas tradicionais são escritas por extenso. Não se atribui a moldura ao impresso nem se afirma aprovação desta adaptação. A oração não garante resultados nem substitui cuidados médicos. A penitência não exige ferir-se, buscar sofrimento ou antecipar a morte. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
+                 },
+      "history":  {
+                      "es":  "Teresa Martin nació en Alençon (Francia) en 1873 e ingresó a los 15 años en el Carmelo de Lisieux. Su «caminito» de confianza y amor está en Historia de un alma. Murió de tuberculosis el 30 de septiembre de 1897, con 24 años. Fue canonizada por Pío XI en 1925; en 1927 fue declarada, con san Francisco Javier, patrona de las misiones, y en 1997 san Juan Pablo II la proclamó doctora de la Iglesia. Su memoria es el 1 de octubre. En sus últimas conversaciones prometió seguir haciendo el bien desde el cielo. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Thérèse Martin was born in Alençon, France, in 1873 and entered the Carmel of Lisieux at 15. Her \"little way\" of trust and love is set out in Story of a Soul. She died of tuberculosis on September 30, 1897, aged 24. She was canonized by Pius XI in 1925; in 1927 she was named, with St. Francis Xavier, patroness of the missions, and in 1997 St. John Paul II proclaimed her a Doctor of the Church. Her memorial is October 1. In her last conversations she promised to keep doing good from heaven. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Teresa Martin nasceu em Alençon (França) em 1873 e entrou aos 15 anos no Carmelo de Lisieux. Seu \"caminho pequeno\" de confiança e amor está em História de uma alma. Morreu de tuberculose em 30 de setembro de 1897, aos 24 anos. Foi canonizada por Pio XI em 1925; em 1927 foi declarada, com são Francisco Xavier, padroeira das missões, e em 1997 são João Paulo II a proclamou doutora da Igreja. Sua memória é 1º de outubro. Em suas últimas conversas prometeu continuar fazendo o bem do céu. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Memoria de santa Teresa del Niño Jesús el 1 de octubre en el Calendario Romano General; doctora de la Iglesia desde 1997. La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Memorial of St. Thérèse of the Child Jesus on October 1 in the General Roman Calendar; Doctor of the Church since 1997. Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Memória de santa Teresa do Menino Jesus em 1º de outubro no Calendário Romano Geral; doutora da Igreja desde 1997. A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Santa Teresa del Niño Jesús, Historia de un alma; Últimas conversaciones",
+                      "Calendario Romano General, 1 de octubre",
+                      "Juan Pablo II, carta apostólica Divini Amoris Scientia (1997)",
+                      "https://es.catholic.net/plugins/convertpdf/docs/articulos.php?id=63359",
+                      "O devoto de Santa Teresinha do Menino Jesus, Sao Paulo, 1926, pp.5–17; candidato PT separado, no activo; derechos y pastoral pendientes.",
+                      "https://drive.google.com/file/d/1UqupNUIGcqBl1oxM8YoKXRxJ2V0_ZPuh/view",
+                      "https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/20231015-santateresa-delbambinogesu.html",
+                      "https://catholicnovenaapp.com/novenas/st-therese-of-lisieux-novena/",
+                      "https://ca.littleflower.org/prayers-sharing/prayers-to-st-therese/",
+                      "https://carmelitestudies.catholic.edu/uncategorized/feast-day-novena-prayer/",
+                      "https://www.catholic.edu/copyright-trademark",
+                      "https://archives.carmeldelisieux.fr/archive/priere-a-jesus-au-tabernacle/"
+                  ]
   },
   {
     "id": "novena-a-santa-veronica-giuliani",
@@ -740,173 +759,192 @@
     ]
   },
   {
-    "id": "novena-a-santo-domingo-savio",
-    "status": "modern",
-    "origin": {
-      "es": "Autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Author and date unknown; modern devotional composition.",
-      "pt": "Autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Domingo Savio nació en 1842 cerca de Chieri (Piamonte). En 1854 entró en el Oratorio de san Juan Bosco, en Turín, donde fue alumno ejemplar y fundó con sus compañeros la Compañía de la Inmaculada. Su lema era vivir la santidad en lo cotidiano: estudio, alegría y oración. Murió el 9 de marzo de 1857, con 14 años, en Mondonio. Fue canonizado por Pío XII el 12 de junio de 1954, el primer santo no mártir tan joven. San Juan Bosco escribió su biografía. La novena es un texto devocional moderno, útil para pedir por niños y jóvenes.",
-      "en": "Dominic Savio was born in 1842 near Chieri (Piedmont). In 1854 he entered St. John Bosco\u0027s Oratory in Turin, where he was an exemplary student and founded with his companions the Company of the Immaculate Conception. His motto was to live holiness in everyday life: study, joy and prayer. He died on March 9, 1857, aged 14, at Mondonio. He was canonized by Pius XII on June 12, 1954, the youngest non-martyr saint at the time. St. John Bosco wrote his biography. The novena is a modern devotional text, useful for praying for children and young people.",
-      "pt": "Domingos Sávio nasceu em 1842 perto de Chieri (Piemonte). Em 1854 entrou no Oratório de são João Bosco, em Turim, onde foi aluno exemplar e fundou com os colegas a Companhia da Imaculada. Seu lema era viver a santidade no cotidiano: estudo, alegria e oração. Morreu em 9 de março de 1857, aos 14 anos, em Mondonio. Foi canonizado por Pio XII em 12 de junho de 1954, o mais jovem santo não mártir da época. São João Bosco escreveu sua biografia. A novena é um texto devocional moderno, útil para rezar por crianças e jovens."
-    },
-    "approval": {
-      "es": "Santo canonizado por Pío XII el 12-6-1954 (reconocimiento del santo; el texto de la novena no tiene aprobación específica).",
-      "en": "Saint canonized by Pius XII on 12 June 1954 (recognition of the saint; the novena text itself has no specific approval).",
-      "pt": "Santo canonizado por Pio XII em 12-6-1954 (reconhecimento do santo; o texto da novena não tem aprovação específica)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "San Juan Bosco, Vida del joven Domingo Savio (1859)",
-      "Canonización de santo Domingo Savio, 12-6-1954"
-    ]
+      "id":  "novena-a-santo-domingo-savio",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Autor y fecha desconocidos; composición devocional moderna.",
+                     "en":  "Author and date unknown; modern devotional composition.",
+                     "pt":  "Autor e data desconhecidos; composição devocional moderna."
+                 },
+      "history":  {
+                      "es":  "Domingo Savio nació en 1842 cerca de Chieri (Piamonte). En 1854 entró en el Oratorio de san Juan Bosco, en Turín, donde fue alumno ejemplar y fundó con sus compañeros la Compañía de la Inmaculada. Su lema era vivir la santidad en lo cotidiano: estudio, alegría y oración. Murió el 9 de marzo de 1857, con 14 años, en Mondonio. Fue canonizado por Pío XII el 12 de junio de 1954, el primer santo no mártir tan joven. San Juan Bosco escribió su biografía. La novena es un texto devocional moderno, útil para pedir por niños y jóvenes. Revisión editorial interna: notas pastorales previas en las nueve jornadas ES/EN/PT; cuerpo, meditación, atribuciones y nota general intactos. No acredita aprobación ni derechos.",
+                      "en":  "Dominic Savio was born in 1842 near Chieri (Piedmont). In 1854 he entered St. John Bosco\u0027s Oratory in Turin, where he was an exemplary student and founded with his companions the Company of the Immaculate Conception. His motto was to live holiness in everyday life: study, joy and prayer. He died on March 9, 1857, aged 14, at Mondonio. He was canonized by Pius XII on June 12, 1954, the youngest non-martyr saint at the time. St. John Bosco wrote his biography. The novena is a modern devotional text, useful for praying for children and young people. Internal editorial review: prior pastoral notes on all nine days in ES/EN/PT; prayer, meditation, attribution and general note unchanged. No approval or rights established.",
+                      "pt":  "Domingos Sávio nasceu em 1842 perto de Chieri (Piemonte). Em 1854 entrou no Oratório de são João Bosco, em Turim, onde foi aluno exemplar e fundou com os colegas a Companhia da Imaculada. Seu lema era viver a santidade no cotidiano: estudo, alegria e oração. Morreu em 9 de março de 1857, aos 14 anos, em Mondonio. Foi canonizado por Pio XII em 12 de junho de 1954, o mais jovem santo não mártir da época. São João Bosco escreveu sua biografia. A novena é um texto devocional moderno, útil para rezar por crianças e jovens. Revisão editorial interna: notas pastorais prévias nos nove dias ES/EN/PT; oração, meditação, atribuições e nota geral intactas. Não comprova aprovação nem direitos."
+                  },
+      "approval":  {
+                       "es":  "Santo canonizado por Pío XII el 12-6-1954 (reconocimiento del santo; el texto de la novena no tiene aprobación específica).",
+                       "en":  "Saint canonized by Pius XII on 12 June 1954 (recognition of the saint; the novena text itself has no specific approval).",
+                       "pt":  "Santo canonizado por Pio XII em 12-6-1954 (reconhecimento do santo; o texto da novena não tem aprovação específica)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "San Juan Bosco, Vida del joven Domingo Savio (1859)",
+                      "Canonización de santo Domingo Savio, 12-6-1954",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/i_respect_for_human_life.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a6_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_6/ii_the_vocation_to_chastity.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a4_sp.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a8_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_4/iii_the_duties_of_family_members.index.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_8/ii_to_bear_witness_to_the_truth.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_two/article_3/i_respect_for_the_human_person.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c3a2_sp.html"
+                  ]
   },
   {
-    "id": "novena-a-santo-domingo",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción antigua a santo Domingo (†1221); texto de autor desconocido.",
-      "en": "Long-standing devotion to St. Dominic (d. 1221); text by an unknown author.",
-      "pt": "Devoção antiga a são Domingos (†1221); texto de autor desconhecido."
-    },
-    "history": {
-      "es": "Domingo de Guzmán nació hacia 1170 en Caleruega (Burgos). Canónigo de Osma, predicó en el sur de Francia a los albigenses con pobreza y estudio, y fundó la Orden de Predicadores, aprobada por Honorio III en 1216. Murió en Bolonia el 6 de agosto de 1221 y fue canonizado por Gregorio IX en 1234. La tradición dominica le atribuye la difusión del Rosario, aunque los historiadores no pueden documentarlo. Su memoria es el 8 de agosto. Se le invoca por la predicación y la defensa de la verdad; la novena no incluye promesas.",
-      "en": "Dominic de Guzmán was born around 1170 in Caleruega (Burgos). A canon of Osma, he preached to the Albigensians in southern France in poverty and study, and founded the Order of Preachers, approved by Honorius III in 1216. He died in Bologna on August 6, 1221, and was canonized by Gregory IX in 1234. Dominican tradition credits him with spreading the Rosary, although historians cannot document it. His memorial is August 8. He is invoked for preaching and the defense of truth; the novena contains no promises.",
-      "pt": "Domingos de Gusmão nasceu por volta de 1170 em Caleruega (Burgos). Cônego de Osma, pregou aos albigenses no sul da França com pobreza e estudo, e fundou a Ordem dos Pregadores, aprovada por Honório III em 1216. Morreu em Bolonha em 6 de agosto de 1221 e foi canonizado por Gregório IX em 1234. A tradição dominicana lhe atribui a difusão do Rosário, embora os historiadores não consigam documentá-lo. Sua memória é 8 de agosto. É invocado pela pregação e pela defesa da verdade; a novena não inclui promessas."
-    },
-    "approval": {
-      "es": "Memoria de santo Domingo de Guzmán el 8 de agosto en el Calendario Romano General.",
-      "en": "Memorial of St. Dominic on August 8 in the General Roman Calendar.",
-      "pt": "Memória de são Domingos de Gusmão em 8 de agosto no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Martirologio Romano (2004), 8 de agosto",
-      "Calendario Romano General",
-      "Orden de Predicadores (sitio oficial)"
-    ]
+      "id":  "novena-a-santo-domingo",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción antigua a santo Domingo (†1221); texto de autor desconocido.",
+                     "en":  "Long-standing devotion to St. Dominic (d. 1221); text by an unknown author.",
+                     "pt":  "Devoção antiga a são Domingos (†1221); texto de autor desconhecido."
+                 },
+      "history":  {
+                      "es":  "Domingo de Guzmán nació hacia 1170 en Caleruega (Burgos). Canónigo de Osma, predicó en el sur de Francia a los albigenses con pobreza y estudio, y fundó la Orden de Predicadores, aprobada por Honorio III en 1216. Murió en Bolonia el 6 de agosto de 1221 y fue canonizado por Gregorio IX en 1234. La tradición dominica le atribuye la difusión del Rosario, aunque los historiadores no pueden documentarlo. Su memoria es el 8 de agosto. Se le invoca por la predicación y la defensa de la verdad; la novena no incluye promesas. Revisión interna 12-XII-2026: dos correcciones gramaticales EN en los nueve días y nota previa trilingüe sobre Providencia y mal moral. La transcripción secundaria atribuida a 1913 corrobora una cláusula, no la identidad de toda la recensión.",
+                      "en":  "Dominic de Guzmán was born around 1170 in Caleruega (Burgos). A canon of Osma, he preached to the Albigensians in southern France in poverty and study, and founded the Order of Preachers, approved by Honorius III in 1216. He died in Bologna on August 6, 1221, and was canonized by Gregory IX in 1234. Dominican tradition credits him with spreading the Rosary, although historians cannot document it. His memorial is August 8. He is invoked for preaching and the defense of truth; the novena contains no promises. Internal review 12 December 2026: two grammatical corrections in all nine EN days and separate prior context on Providence and moral evil. A secondary transcription attributed to 1913 corroborates one clause, not the identity of the entire recension.",
+                      "pt":  "Domingos de Gusmão nasceu por volta de 1170 em Caleruega (Burgos). Cônego de Osma, pregou aos albigenses no sul da França com pobreza e estudo, e fundou a Ordem dos Pregadores, aprovada por Honório III em 1216. Morreu em Bolonha em 6 de agosto de 1221 e foi canonizado por Gregório IX em 1234. A tradição dominicana lhe atribui a difusão do Rosário, embora os historiadores não consigam documentá-lo. Sua memória é 8 de agosto. É invocado pela pregação e pela defesa da verdade; a novena não inclui promessas. Revisão interna 12-XII-2026: duas correções gramaticais EN nos nove dias e nota prévia trilíngue sobre Providência e mal moral. Uma transcrição secundária atribuída a 1913 corrobora uma cláusula, não a identidade de toda a recensão."
+                  },
+      "approval":  {
+                       "es":  "Memoria de santo Domingo de Guzmán el 8 de agosto en el Calendario Romano General.",
+                       "en":  "Memorial of St. Dominic on August 8 in the General Roman Calendar.",
+                       "pt":  "Memória de são Domingos de Gusmão em 8 de agosto no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Martirologio Romano (2004), 8 de agosto",
+                      "Calendario Romano General",
+                      "Orden de Predicadores (sitio oficial)",
+                      "https://www.vatican.va/archive/catechism_sp/p1s2c1p4_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_one/article_1/paragraph_4_the_creator.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p1s2c1_198-421_po.html",
+                      "https://manualistpress.com/prayers/novena-to-st-dominic-dominican-manual-1913/",
+                      "https://ascensionpress.com/pages/novena-to-st-dominic"
+                  ]
   },
   {
-    "id": "novena-a-santo-tomas-becket",
-    "status": "modern",
-    "origin": {
-      "es": "Autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Author and date unknown; modern devotional composition.",
-      "pt": "Autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Tomás Becket nació en Londres hacia 1118. Fue canciller del rey Enrique II y, en 1162, arzobispo de Canterbury. Defendió la libertad de la Iglesia frente a las pretensiones del rey (Constituciones de Clarendon, 1164) y tuvo que exiliarse en Francia. Al volver a Inglaterra fue asesinado en su catedral por cuatro caballeros el 29 de diciembre de 1170. Fue canonizado por Alejandro III en 1173 y su sepulcro se convirtió en uno de los grandes lugares de peregrinación de Europa. Su memoria libre es el 29 de diciembre. La novena es un texto devocional moderno.",
-      "en": "Thomas Becket was born in London around 1118. He was chancellor to King Henry II and, in 1162, Archbishop of Canterbury. He defended the Church\u0027s freedom against the king\u0027s claims (Constitutions of Clarendon, 1164) and had to go into exile in France. On returning to England he was murdered in his cathedral by four knights on December 29, 1170. He was canonized by Alexander III in 1173 and his tomb became one of Europe\u0027s great pilgrimage sites. His optional memorial is December 29. The novena is a modern devotional text.",
-      "pt": "Tomás Becket nasceu em Londres por volta de 1118. Foi chanceler do rei Henrique II e, em 1162, arcebispo de Cantuária. Defendeu a liberdade da Igreja diante das pretensões do rei (Constituições de Clarendon, 1164) e precisou exilar-se na França. Ao voltar à Inglaterra, foi assassinado em sua catedral por quatro cavaleiros em 29 de dezembro de 1170. Foi canonizado por Alexandre III em 1173 e seu túmulo tornou-se um dos grandes lugares de peregrinação da Europa. Sua memória facultativa é 29 de dezembro. A novena é um texto devocional moderno."
-    },
-    "approval": {
-      "es": "Memoria libre de santo Tomás Becket el 29 de diciembre en el Calendario Romano General; canonizado en 1173.",
-      "en": "Optional memorial of St. Thomas Becket on December 29 in the General Roman Calendar; canonized in 1173.",
-      "pt": "Memória facultativa de são Tomás Becket em 29 de dezembro no Calendário Romano Geral; canonizado em 1173."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Martirologio Romano (2004), 29 de diciembre",
-      "Calendario Romano General"
-    ]
+      "id":  "novena-a-santo-tomas-becket",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Oración devocional moderna atribuida por el folleto Saint Michael Center (2025, p. 1) a una religiosa clarisa de clausura no identificada; fecha original desconocida. Solo la súplica restituida en ES/PT es traducción propia, no oficial.",
+                     "en":  "Modern devotional prayer attributed by the Saint Michael Center leaflet (2025, p. 1) to an unnamed cloistered Poor Clare nun; original date unknown. Only the restored petition in ES/PT is our own unofficial translation. The local English grammar is corrected editorially; the 2025 leaflet retains the inherited grammatical error.",
+                     "pt":  "Oração devocional moderna atribuída pelo folheto Saint Michael Center (2025, p. 1) a uma religiosa clarissa de clausura não identificada; data original desconhecida. Apenas a súplica restituída em ES/PT é tradução própria, não oficial."
+                 },
+      "history":  {
+                      "es":  "Tomás Becket nació en Londres hacia 1118. Fue canciller del rey Enrique II y, en 1162, arzobispo de Canterbury. Defendió la libertad de la Iglesia frente a las pretensiones del rey (Constituciones de Clarendon, 1164) y tuvo que exiliarse en Francia. Al volver a Inglaterra fue asesinado en su catedral por cuatro caballeros el 29 de diciembre de 1170. Fue canonizado por Alejandro III en 1173 y su sepulcro se convirtió en uno de los grandes lugares de peregrinación de Europa. Su memoria libre es el 29 de diciembre. La novena es un texto devocional moderno.",
+                      "en":  "Thomas Becket was born in London around 1118. He was chancellor to King Henry II and, in 1162, Archbishop of Canterbury. He defended the Church\u0027s freedom against the king\u0027s claims (Constitutions of Clarendon, 1164) and had to go into exile in France. On returning to England he was murdered in his cathedral by four knights on December 29, 1170. He was canonized by Alexander III in 1173 and his tomb became one of Europe\u0027s great pilgrimage sites. His optional memorial is December 29. The novena is a modern devotional text.",
+                      "pt":  "Tomás Becket nasceu em Londres por volta de 1118. Foi chanceler do rei Henrique II e, em 1162, arcebispo de Cantuária. Defendeu a liberdade da Igreja diante das pretensões do rei (Constituições de Clarendon, 1164) e precisou exilar-se na França. Ao voltar à Inglaterra, foi assassinado em sua catedral por quatro cavaleiros em 29 de dezembro de 1170. Foi canonizado por Alexandre III em 1173 e seu túmulo tornou-se um dos grandes lugares de peregrinação da Europa. Sua memória facultativa é 29 de dezembro. A novena é um texto devocional moderno."
+                  },
+      "approval":  {
+                       "es":  "Memoria libre de santo Tomás Becket el 29 de diciembre en el Calendario Romano General; canonizado en 1173.",
+                       "en":  "Optional memorial of St. Thomas Becket on December 29 in the General Roman Calendar; canonized in 1173.",
+                       "pt":  "Memória facultativa de são Tomás Becket em 29 de dezembro no Calendário Romano Geral; canonizado em 1173."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La intercesión se pide conforme a la voluntad de Dios. La oración por la salud no garantiza curaciones ni sustituye la atención médica; la fidelidad a Cristo no exige buscar daño ni permanecer en peligro.",
+                           "en":  "Intercession is sought according to God’s will. Prayer for health does not guarantee healing or replace medical care; fidelity to Christ does not require seeking harm or remaining in danger.",
+                           "pt":  "A intercessão é pedida conforme a vontade de Deus. A oração pela saúde não garante a cura nem substitui os cuidados médicos; a fidelidade a Cristo não exige buscar dano nem permanecer em perigo."
+                       },
+      "sources":  [
+                      "Martirologio Romano (2004), 29 de diciembre",
+                      "Calendario Romano General",
+                      "https://saintmichaelusa.org/1229-st-thomas-becket/",
+                      "https://saintmichaelusa.org/wp-content/uploads/2025/11/1229-St-Thomas-Becket-2p-LETTER-20251128.pdf"
+                  ]
   },
   {
     "id": "novena-a-santo-tomas-de-aquino",
@@ -962,16 +1000,26 @@
     "sources": [
       "Santo Tomás de Aquino, Suma Teológica",
       "León XIII, encíclica Aeterni Patris (1879)",
-      "Calendario Romano General, 28 de enero"
+      "Calendario Romano General, 28 de enero",
+      "https://www.newadvent.org/summa/2064.htm",
+      "https://isidore.co/aquinas/BoethiusDeTr.htm",
+      "https://isidore.co/aquinas/ContraGentiles3b.htm",
+      "https://www.gutenberg.org/cache/epub/22295/pg22295-images.html",
+      "https://isidore.co/aquinas/Creed.htm",
+      "https://www.newadvent.org/summa/3030.htm",
+      "https://www.newadvent.org/summa/3002.htm",
+      "https://catholicnovenaapp.com/novenas/st-thomas-aquinas-novena/",
+      "https://www.discerninghearts.com/catholic-podcasts/st-thomas-aquinas-novena-day-9/",
+      "https://clearlyreformed.org/does-the-thomas-aquinas-quotation-exist/"
     ]
   },
   {
     "id": "novena-a-santo-tomas-moro",
     "status": "modern",
     "origin": {
-      "es": "Autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Author and date unknown; modern devotional composition.",
-      "pt": "Autor e data desconhecidos; composição devocional moderna."
+      "es": "Letanía del obispo Michael Saltarelli, © 2004 diócesis de Wilmington; reserva expresa verificada. Forma local abreviada; autorización de reproducción y traducciones no inspeccionada.",
+      "en": "Litany by Bishop Michael Saltarelli, © 2004 Diocese of Wilmington; express rights reservation verified. Abridged local form; reproduction and translation permission not inspected.",
+      "pt": "Ladainha do bispo Michael Saltarelli, © 2004 diocese de Wilmington; reserva expressa verificada. Forma local abreviada; autorização de reprodução e traduções não inspecionada."
     },
     "history": {
       "es": "Tomás Moro nació en Londres en 1478. Jurista, humanista y padre de familia, escribió Utopía y llegó a ser lord canciller de Inglaterra (1529-1532). Dimitió al no poder aprobar la ruptura de Enrique VIII con Roma y se negó a jurar el Acta de Sucesión. Fue encarcelado en la Torre de Londres y decapitado el 6 de julio de 1535, tras declarar que moría «buen servidor del rey, pero primero de Dios». Fue canonizado en 1935 con san Juan Fisher, y san Juan Pablo II lo proclamó patrono de los gobernantes y políticos en 2000. Su memoria es el 22 de junio.",
@@ -1019,7 +1067,12 @@
     "sources": [
       "Juan Pablo II, motu proprio de proclamación de santo Tomás Moro como patrono de los gobernantes y los políticos (31-10-2000)",
       "Calendario Romano General, 22 de junio",
-      "Canonización de Juan Fisher y Tomás Moro, 1935"
+      "Canonización de Juan Fisher y Tomás Moro, 1935",
+      "https://thomasmorestudies.org/wp-content/uploads/2020/08/More_Litany.pdf",
+      "https://www.usccb.org/resources/Handout-3.pdf",
+      "https://catholicnovenaapp.com/novenas/st-thomas-more-novena/",
+      "https://cdow.org/ministries/communications-department/",
+      "https://cdow.org/ministries/chancery-office/"
     ]
   },
   {
@@ -1133,7 +1186,13 @@
     "sources": [
       "Hechos de los Apóstoles 12,2",
       "Calendario Romano General, 25 de julio",
-      "Catedral de Santiago de Compostela (sitio oficial)"
+      "Catedral de Santiago de Compostela (sitio oficial)",
+      "https://catholicnovenaapp.com/es/novenas/novena-al-apostol-santiago-el-mayor/",
+      "https://catholicnovenaapp.com/novenas/st-james-the-greater-novena/",
+      "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-tiago-maior/",
+      "https://saintjamesbr.org/our-patron-saint",
+      "https://monasteriodelsocorro.com/novena-a-santiago-apostol/",
+      "https://www.es.catholic.net/imprimir.php?id=62725"
     ]
   },
   {
@@ -1245,7 +1304,9 @@
     },
     "sources": [
       "Diócesis de Peoria, causa de canonización del arzobispo Fulton J. Sheen",
-      "Vatican News (25-03-2026): fecha de la beatificación, Saint Louis, 24-09-2026"
+      "Vatican News (25-03-2026): fecha de la beatificación, Saint Louis, 24-09-2026",
+      "https://www.celebratesheen.com/prayer-for-canonization",
+      "https://fultonsheenmovement.com/novena-prayers (related publication; copyright notice for the site)"
     ]
   },
   {
@@ -1301,7 +1362,9 @@
     },
     "sources": [
       "Beatificación del P. Michael McGivney, 31-10-2020",
-      "Knights of Columbus, causa del Venerable Michael McGivney (sitio oficial)"
+      "Knights of Columbus, causa del Venerable Michael McGivney (sitio oficial)",
+      "https://www.californiaknights.org/faith-programs/father-mcgivney-guild/",
+      "https://www.fathermcgivney.org/favors/"
     ]
   },
   {
@@ -1356,12 +1419,11 @@
       "pt": ""
     },
     "sources": [
-      {
-        "Length": 46
-      },
-      {
-        "Length": 43
-      }
+      "Beatificación de Miguel Agustín Pro, 25-9-1988",
+      "Compañía de Jesús en México (sitio oficial)",
+      "https://catholicnovenaapp.com/novenas/miguel-agustin-pro-novena/",
+      "https://catholicnovenaapp.com/es/novenas/novena-al-beato-miguel-pro/",
+      "https://catholicnovenaapp.com/pt/novenas/novena-ao-beato-miguel-pro/"
     ]
   },
   {
@@ -1421,61 +1483,70 @@
     ]
   },
   {
-    "id": "novena-al-corazon-sagrado-de-jesus",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción al Sagrado Corazón (siglo XVII, Paray-le-Monial); el texto de la novena es de autor desconocido y se difunde asociado al padre Pío por tradición, sin fuente documental.",
-      "en": "Devotion to the Sacred Heart (17th century, Paray-le-Monial); the novena text is by an unknown author and is circulated in association with Padre Pio by tradition, without documentary source.",
-      "pt": "Devoção ao Sagrado Coração (século XVII, Paray-le-Monial); o texto da novena é de autor desconhecido e circula associado a padre Pio por tradição, sem fonte documental."
-    },
-    "history": {
-      "es": "La devoción al Corazón de Jesús, símbolo de su amor, tiene raíces patrísticas y medievales (el costado abierto, Jn 19,34). Se difundió tras las apariciones a santa Margarita María Alacoque en Paray-le-Monial (1673-1675), canonizada en 1920. Pío IX extendió la fiesta a toda la Iglesia en 1856 y Pío XII le dedicó la encíclica Haurietis aquas (1956). Hoy es solemnidad, el viernes posterior al segundo domingo después de Pentecostés. La novena repite las palabras de Jesús sobre pedir al Padre en su nombre (Jn 16,23-24), con actos de confianza.",
-      "en": "Devotion to the Heart of Jesus, a symbol of his love, has patristic and medieval roots (the pierced side, John 19:34). It spread after the apparitions to St. Margaret Mary Alacoque at Paray-le-Monial (1673-1675); she was canonized in 1920. Pius IX extended the feast to the whole Church in 1856 and Pius XII devoted the encyclical Haurietis Aquas to it (1956). Today it is a solemnity, on the Friday after the second Sunday after Pentecost. The novena repeats Jesus\u0027 words about asking the Father in his name (John 16:23-24), with acts of trust.",
-      "pt": "A devoção ao Coração de Jesus, símbolo do seu amor, tem raízes patrísticas e medievais (o lado aberto, Jo 19,34). Difundiu-se após as aparições a santa Margarida Maria Alacoque em Paray-le-Monial (1673-1675), canonizada em 1920. Pio IX estendeu a festa a toda a Igreja em 1856 e Pio XII dedicou-lhe a encíclica Haurietis aquas (1956). Hoje é solenidade, na sexta-feira depois do segundo domingo depois de Pentecostes. A novena repete as palavras de Jesus sobre pedir ao Pai em seu nome (Jo 16,23-24), com atos de confiança."
-    },
-    "approval": {
-      "es": "Solemnidad del Sagrado Corazón de Jesús en el Calendario Romano General (viernes posterior al segundo domingo después de Pentecostés).",
-      "en": "Solemnity of the Sacred Heart of Jesus in the General Roman Calendar (Friday after the second Sunday after Pentecost).",
-      "pt": "Solenidade do Sagrado Coração de Jesus no Calendário Romano Geral (sexta-feira depois do segundo domingo depois de Pentecostes)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Pío XII, encíclica Haurietis aquas (1956)",
-      "Calendario Romano General",
-      "Catecismo de la Iglesia Católica, 478"
-    ]
+      "id":  "novena-al-corazon-sagrado-de-jesus",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Transcripción propia del impreso histórico: Remigio Vilariño, S.J., Devocionario completo, 5.ª ed., Bilbao, El Mensajero del Corazón de Jesús, 1923, pp. 349–354; pp. 9, 11–12 for cross and contrition.",
+                     "en":  "Own translation from the historical Spanish print: Remigio Vilariño, S.J., Devocionario completo, 5.ª ed., Bilbao, El Mensajero del Corazón de Jesús, 1923, pp. 349–354; pp. 9, 11–12 for cross and contrition.",
+                     "pt":  "Tradução própria do impresso histórico: Remigio Vilariño, S.J., Devocionario completo, 5.ª ed., Bilbao, El Mensajero del Corazón de Jesús, 1923, pp. 349–354; pp. 9, 11–12 for cross and contrition."
+                 },
+      "history":  {
+                      "es":  "Transcripción propia del impreso histórico: Remigio Vilariño, S.J., Devocionario completo, 5.ª ed., Bilbao, El Mensajero del Corazón de Jesús, 1923, pp. 349–354; pp. 9, 11–12 for cross and contrition.",
+                      "en":  "Own translation from the historical Spanish print: Remigio Vilariño, S.J., Devocionario completo, 5.ª ed., Bilbao, El Mensajero del Corazón de Jesús, 1923, pp. 349–354; pp. 9, 11–12 for cross and contrition.",
+                      "pt":  "Tradução própria do impresso histórico: Remigio Vilariño, S.J., Devocionario completo, 5.ª ed., Bilbao, El Mensajero del Corazón de Jesús, 1923, pp. 349–354; pp. 9, 11–12 for cross and contrition."
+                  },
+      "approval":  {
+                       "es":  "Solemnidad del Sagrado Corazón de Jesús en el Calendario Romano General (viernes posterior al segundo domingo después de Pentecostés).",
+                       "en":  "Solemnity of the Sacred Heart of Jesus in the General Roman Calendar (Friday after the second Sunday after Pentecost).",
+                       "pt":  "Solenidade do Sagrado Coração de Jesus no Calendário Romano Geral (sexta-feira depois do segundo domingo depois de Pentecostes)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  "A adoração ao Coração de Jesus dirige-se à pessoa divina do Verbo encarnado (CIC 478). A súplica está subordinada à vontade de Deus, sem garantia de resultado temporal."
+                       },
+      "sources":  [
+                      "Pío XII, encíclica Haurietis aquas (1956)",
+                      "Calendario Romano General",
+                      "Catecismo de la Iglesia Católica, 478",
+                      "https://archive.org/details/el-caballero-cristiano-devocionario_compress",
+                      "https://archive.org/stream/el-caballero-cristiano-devocionario_compress/Devocionario%20Completo%20-%20P.%20Remigio%20Vilari%C3%B1o_djvu.txt",
+                      "https://archive.org/details/el-caballero-cristiano-devocionario_compress/page/n349/mode/1up",
+                      "https://edicionescatolicas.org/devocionario/novena-al-sagrado-corazon/",
+                      "https://www.padrepio.org/pray/efficacious-novena/",
+                      "https://www.sacredhc.ca/sacred-heart-novena",
+                      "https://padrepauloricardo.org/blog/novena-em-honra-ao-sagrado-coracao-de-jesus",
+                      "https://oremus.com.br/novena-ao-sagrado-coracao-de-jesus/",
+                      "https://padrepauloricardo.org/termos-de-uso"
+                  ]
   },
   {
     "id": "novena-al-divino-nino-rey",
@@ -1586,73 +1657,77 @@
       "pt": ""
     },
     "sources": [
-      {
-        "Length": 61
-      },
-      {
-        "Length": 43
-      },
-      {
-        "Length": 62
-      }
+      "León XIII, Provida Matris (1895) y Divinum illud munus (1897)",
+      "Catecismo de la Iglesia Católica, 1830-1831",
+      "Enchiridion Indulgentiarum (1999), conc. 22 (novenas públicas)"
     ]
   },
   {
-    "id": "novena-al-inmaculado-corazon-de-maria",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción promovida por san Juan Eudes (siglo XVII) y difundida tras Fátima (1917); el texto de la novena es de autor desconocido.",
-      "en": "Devotion promoted by St. John Eudes (17th century) and spread after Fatima (1917); the novena text is by an unknown author.",
-      "pt": "Devoção promovida por são João Eudes (século XVII) e difundida após Fátima (1917); o texto da novena é de autor desconhecido."
-    },
-    "history": {
-      "es": "La devoción al Corazón de María brota de la reflexión de la Iglesia sobre su vida junto a su Hijo (Lc 2,19.51). San Juan Eudes (1601-1680) promovió su culto litúrgico. En Fátima (1917), la Virgen pidió la devoción a su Corazón Inmaculado; las apariciones fueron reconocidas por el obispo de Leiria en 1930. Pío XII consagró el mundo a su Corazón Inmaculado el 31 de octubre de 1942. Hoy se celebra la memoria el sábado posterior a la solemnidad del Sagrado Corazón. La novena es un texto sencillo de confianza y consuelo.",
-      "en": "Devotion to Mary\u0027s Heart springs from the Church\u0027s reflection on her life with her Son (Luke 2:19, 51). St. John Eudes (1601-1680) promoted its liturgical cult. At Fatima (1917), Our Lady asked for devotion to her Immaculate Heart; the apparitions were recognized by the Bishop of Leiria in 1930. Pius XII consecrated the world to her Immaculate Heart on October 31, 1942. Today the memorial is kept on the Saturday after the solemnity of the Sacred Heart. The novena is a simple text of trust and consolation.",
-      "pt": "A devoção ao Coração de Maria brota da reflexão da Igreja sobre sua vida junto ao Filho (Lc 2,19.51). São João Eudes (1601-1680) promoveu seu culto litúrgico. Em Fátima (1917), a Virgem pediu a devoção ao seu Coração Imaculado; as aparições foram reconhecidas pelo bispo de Leiria em 1930. Pio XII consagrou o mundo ao seu Coração Imaculado em 31 de outubro de 1942. Hoje a memória é celebrada no sábado seguinte à solenidade do Sagrado Coração. A novena é um texto simples de confiança e consolo."
-    },
-    "approval": {
-      "es": "Memoria del Inmaculado Corazón de María (sábado posterior al Sagrado Corazón) en el Calendario Romano General; apariciones de Fátima reconocidas por el obispo de Leiria en 1930.",
-      "en": "Memorial of the Immaculate Heart of Mary (Saturday after the Sacred Heart) in the General Roman Calendar; Fatima apparitions recognized by the Bishop of Leiria in 1930.",
-      "pt": "Memória do Imaculado Coração de Maria (sábado depois do Sagrado Coração) no Calendário Romano Geral; aparições de Fátima reconhecidas pelo bispo de Leiria em 1930."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Calendario Romano General",
-      "Pío XII, consagración del mundo al Inmaculado Corazón de María (31-10-1942)",
-      "Santuario de Fátima (sitio oficial)"
-    ]
+      "id":  "novena-al-inmaculado-corazon-de-maria",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Forma histórica de Our Favorite Novenas (A. A. Lings, comp.), pp. 199–201. Se presenta la misma oración y la misma alabanza durante nueve días, con cruz y petición como marco de Catholic1. Traducción propia. La expresión histórica inglesa de homenaje significa veneración al aplicarse a María. La adoración corresponde solo a Dios y la intercesión de María depende de Cristo (Catecismo 971). Las imágenes de la muerte no son una predicción. La sección de indulgencias históricas y la letanía aparte quedan fuera de este formulario. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Historical form from Our Favorite Novenas (A. A. Lings, ed.), pp. 199–201. Catholic1 repeats the same prayer and praise over nine days, with the sign of the cross and an intention prompt. Read the historical word “worshipped” as veneration when applied to Mary. Adoration belongs to God alone and Mary’s intercession depends on Christ (Catechism 971). The images of death are not a prediction. The historical indulgences and the separate litany are outside this form. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Forma histórica de Our Favorite Novenas (A. A. Lings, comp.), pp. 199–201. Catholic1 apresenta a mesma oração e o mesmo louvor durante nove dias, com sinal da cruz e indicação da intenção. Tradução própria. Ao referir-se a Maria, o antigo termo inglês de homenagem exprime veneração. Só Deus recebe adoração, e a intercessão de Maria depende de Cristo (Catecismo 971). As imagens da morte não são uma previsão. As indulgências históricas e a ladainha separada não fazem parte deste formulário. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
+                 },
+      "history":  {
+                      "es":  "La devoción al Corazón de María brota de la reflexión de la Iglesia sobre su vida junto a su Hijo (Lc 2,19.51). San Juan Eudes (1601-1680) promovió su culto litúrgico. En Fátima (1917), la Virgen pidió la devoción a su Corazón Inmaculado; las apariciones fueron reconocidas por el obispo de Leiria en 1930. Pío XII consagró el mundo a su Corazón Inmaculado el 31 de octubre de 1942. Hoy se celebra la memoria el sábado posterior a la solemnidad del Sagrado Corazón. La novena es un texto sencillo de confianza y consuelo. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Devotion to Mary\u0027s Heart springs from the Church\u0027s reflection on her life with her Son (Luke 2:19, 51). St. John Eudes (1601-1680) promoted its liturgical cult. At Fatima (1917), Our Lady asked for devotion to her Immaculate Heart; the apparitions were recognized by the Bishop of Leiria in 1930. Pius XII consecrated the world to her Immaculate Heart on October 31, 1942. Today the memorial is kept on the Saturday after the solemnity of the Sacred Heart. The novena is a simple text of trust and consolation. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "A devoção ao Coração de Maria brota da reflexão da Igreja sobre sua vida junto ao Filho (Lc 2,19.51). São João Eudes (1601-1680) promoveu seu culto litúrgico. Em Fátima (1917), a Virgem pediu a devoção ao seu Coração Imaculado; as aparições foram reconhecidas pelo bispo de Leiria em 1930. Pio XII consagrou o mundo ao seu Coração Imaculado em 31 de outubro de 1942. Hoje a memória é celebrada no sábado seguinte à solenidade do Sagrado Coração. A novena é um texto simples de confiança e consolo. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Memoria del Inmaculado Corazón de María (sábado posterior al Sagrado Corazón) en el Calendario Romano General; apariciones de Fátima reconocidas por el obispo de Leiria en 1930. La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Memorial of the Immaculate Heart of Mary (Saturday after the Sacred Heart) in the General Roman Calendar; Fatima apparitions recognized by the Bishop of Leiria in 1930. Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Memória do Imaculado Coração de Maria (sábado depois do Sagrado Coração) no Calendário Romano Geral; aparições de Fátima reconhecidas pelo bispo de Leiria em 1930. A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Calendario Romano General",
+                      "Pío XII, consagración del mundo al Inmaculado Corazón de María (31-10-1942)",
+                      "Santuario de Fátima (sitio oficial)",
+                      "https://www.ewtn.com/es/oracion/novena-al-inmaculado-corazon-de-maria",
+                      "A. A. Lings (comp.), Our Favorite Novenas, pp.199–201, copyright/imprimatur 1897, ejemplar reimpreso despues de 1906; alternativa distinta de Fatima.",
+                      "https://archive.org/details/ourfavoritenoven0000revd/page/n206/mode/1up",
+                      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_sp.html",
+                      "https://adw.org/catholic-prayer/novena-prayer-to-the-immaculate-heart-of-mary/",
+                      "https://amm.org/pray-with-us/special-prayers/novena-prayer-immaculate-heart-mary/",
+                      "https://catholicnovenaapp.com/novenas/immaculate-heart-of-mary-novena/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-ao-imaculado-coracao-de-maria/",
+                      "https://www.tercodoshomensspsp.com.br/liturgia/novenas/Novena--Imaculado-Coracao-de-Maria",
+                      "https://pocketterco.com.br/terco/novena-ao-imaculado-coracao-de-maria"
+                  ]
   },
   {
     "id": "novena-al-nino-jesus-de-praga",
@@ -1708,64 +1783,68 @@
     "sources": [
       "Orden del Carmen Descalzo, historia del Niño Jesús de Praga",
       "Santuario de Nuestra Señora de la Victoria, Praga (sitio oficial)",
-      "Catecismo de la Iglesia Católica, 2734-2737"
+      "Catecismo de la Iglesia Católica, 2734-2737",
+      "https://covenantcatholic.org/novenas/infant-of-prague-novena/",
+      "https://catholicnovenaapp.com/es/novenas/novena-al-nino-jesus-de-praga/",
+      "https://otcarmcampanha.wordpress.com/2020/01/16/novena-ao-menino-jesus-de-praga-1o-dia/"
     ]
   },
   {
-    "id": "novena-al-santo-nino-de-atocha",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción popular surgida en México, en Plateros (Fresnillo, Zacatecas), a partir de la devoción madrileña a Nuestra Señora de Atocha; texto de autor desconocido. EN y PT: traducción propia y fiel del texto español. La rúbrica pide una jaculatoria y una oración propia para cada día que no figuran en el texto disponible; por eso los nueve días repiten las mismas oraciones. Se corrigen erratas evidentes de transcripción.",
-      "en": "Popular devotion that arose in Mexico, at Plateros (Fresnillo, Zacatecas), from the Madrid devotion to Our Lady of Atocha; text by an unknown author. EN and PT: our own faithful translation of the Spanish text. The rubric calls for an aspiration and a proper prayer for each day that are not in the available text; for that reason the nine days repeat the same prayers.",
-      "pt": "Devoção popular surgida no México, em Plateros (Fresnillo, Zacatecas), a partir da devoção madrilena a Nossa Senhora de Atocha; texto de autor desconhecido. EN e PT: tradução própria e fiel do texto espanhol. A rubrica pede uma jaculatória e uma oração própria para cada dia que não constam do texto disponível; por isso os nove dias repetem as mesmas orações."
-    },
-    "history": {
-      "es": "La devoción nace de Nuestra Señora de Atocha, venerada en Madrid desde la Edad Media. Una leyenda piadosa cuenta que, durante la dominación musulmana, un niño con una cesta y una calabaza de agua llevaba alimento a prisioneros cristianos; la gente lo identificó con el Niño Jesús que la imagen de la Virgen lleva en brazos. En México, mineros españoles llevaron la advocación a Plateros (Zacatecas), donde existe un santuario muy visitado. La novena invita a la confianza y a obras de misericordia, especialmente con niños sin padres. La leyenda no tiene documentación histórica.",
-      "en": "The devotion comes from Our Lady of Atocha, venerated in Madrid since the Middle Ages. A pious legend says that, under Muslim rule, a child with a basket and a gourd of water brought food to Christian prisoners; people identified him with the Child Jesus whom the Virgin\u0027s image holds. In Mexico, Spanish miners brought the devotion to Plateros (Zacatecas), where a much-visited shrine stands. The novena invites trust and works of mercy, especially with children deprived of their parents. The legend has no historical documentation.",
-      "pt": "A devoção nasce de Nossa Senhora de Atocha, venerada em Madri desde a Idade Média. Uma lenda piedosa conta que, durante o domínio muçulmano, um menino com uma cesta e uma cabaça de água levava alimento a prisioneiros cristãos; o povo o identificou com o Menino Jesus que a imagem da Virgem leva nos braços. No México, mineiros espanhóis levaram a devoção a Plateros (Zacatecas), onde há um santuário muito visitado. A novena convida à confiança e às obras de misericórdia, especialmente com crianças privadas de seus pais. A lenda não tem documentação histórica."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "TRADITIONAL",
-      "text": {
-        "es": "Según la tradición popular, el Santo Niño de Atocha atiende con bondad a quien lo invoca con fe.",
-        "en": "According to popular tradition, the Holy Child of Atocha graciously attends to those who call on Him with faith.",
-        "pt": "Segundo a tradição popular, o Santo Menino de Atocha atende com bondade quem O invoca com fé."
-      },
-      "attribution": {
-        "es": "Tradición popular de los fieles; no se atribuye a una revelación aprobada.",
-        "en": "Popular tradition of the faithful; not attributed to an approved revelation.",
-        "pt": "Tradição popular dos fiéis; não é atribuída a uma revelação aprovada."
-      },
-      "source": {
-        "es": "Sin fuente documental verificable.",
-        "en": "No verifiable documentary source.",
-        "pt": "Sem fonte documental verificável."
-      },
-      "conditions": {
-        "es": "El texto pide estar bien dispuesto al comenzar y terminar la novena (confesión y comunión) y ejercitar obras de piedad, sobre todo con niños pobres. Dios no está obligado por fórmulas (CEC 2111) y escucha según su voluntad.",
-        "en": "The text asks to be well disposed at the beginning and end of the novena (confession and communion) and to practice works of piety, especially with poor children. God is not bound by formulas (CCC 2111) and answers according to his will.",
-        "pt": "O texto pede estar bem disposto no início e no fim da novena (confissão e comunhão) e praticar obras de piedade, sobretudo com crianças pobres. Deus não está obrigado por fórmulas (CIC 2111) e atende segundo a sua vontade."
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Santuario del Santo Niño de Atocha, Plateros (sitio oficial)",
-      "Catecismo de la Iglesia Católica, 2111, 2734-2737"
-    ]
+      "id":  "novena-al-santo-nino-de-atocha",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Impreso Vanegas Arroyo, México, ca.1898–1908 (estimación); ES transcripción cotejada, nueve propias y comunes.",
+                     "en":  "Vanegas Arroyo historical print, Mexico, ca.1898–1908 (estimated); reviewed own translation from Spanish.",
+                     "pt":  "Impresso histórico Vanegas Arroyo, México, c.1898–1908 (estimativa); tradução própria cotejada do espanhol."
+                 },
+      "history":  {
+                      "es":  "Devoción mexicana. Se adopta la edición histórica Vanegas Arroyo, íntegra en sus nueve propios y comunes; los relatos son de piedad popular, no hechos evangélicos ni milagros certificados.",
+                      "en":  "Mexican devotion. The historical Vanegas Arroyo edition is adopted, with nine proper and common prayers; accounts belong to popular piety, not verified miracles or Gospel narratives.",
+                      "pt":  "Devoção mexicana. Adota-se a edição histórica Vanegas Arroyo, com nove próprias e comuns; os relatos pertencem à piedade popular, não são milagres certificados nem narrativas evangélicas."
+                  },
+      "approval":  {
+                       "es":  "",
+                       "en":  "",
+                       "pt":  ""
+                   },
+      "promise":  {
+                      "kind":  "TRADITIONAL",
+                      "text":  {
+                                   "es":  "Según la tradición popular, el Santo Niño de Atocha atiende con bondad a quien lo invoca con fe.",
+                                   "en":  "According to popular tradition, the Holy Child of Atocha graciously attends to those who call on Him with faith.",
+                                   "pt":  "Segundo a tradição popular, o Santo Menino de Atocha atende com bondade quem O invoca com fé."
+                               },
+                      "attribution":  {
+                                          "es":  "Tradición popular de los fieles; no se atribuye a una revelación aprobada.",
+                                          "en":  "Popular tradition of the faithful; not attributed to an approved revelation.",
+                                          "pt":  "Tradição popular dos fiéis; não é atribuída a uma revelação aprovada."
+                                      },
+                      "source":  {
+                                     "es":  "Sin fuente documental verificable.",
+                                     "en":  "No verifiable documentary source.",
+                                     "pt":  "Sem fonte documental verificável."
+                                 },
+                      "conditions":  {
+                                         "es":  "El texto pide estar bien dispuesto al comenzar y terminar la novena (confesión y comunión) y ejercitar obras de piedad, sobre todo con niños pobres. Dios no está obligado por fórmulas (CEC 2111) y escucha según su voluntad.",
+                                         "en":  "The text asks to be well disposed at the beginning and end of the novena (confession and communion) and to practice works of piety, especially with poor children. God is not bound by formulas (CCC 2111) and answers according to his will.",
+                                         "pt":  "O texto pede estar bem disposto no início e no fim da novena (confissão e comunhão) e praticar obras de piedade, sobretudo com crianças pobres. Deus não está obrigado por fórmulas (CIC 2111) e atende segundo a sua vontade."
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Santuario del Santo Niño de Atocha, Plateros (sitio oficial)",
+                      "Catecismo de la Iglesia Católica, 2111, 2734-2737",
+                      "https://biblio.colsan.edu.mx/coleccion_VAyP/col_vayp/z_lib_fc/i_novena.pdf"
+                  ]
   },
   {
     "id": "novena-al-santo-nombre-de-jesus",
@@ -1821,65 +1900,72 @@
     "sources": [
       "Catecismo de la Iglesia Católica, 432-435, 2666",
       "Calendario Romano General, 3 de enero",
-      "Mt 1,21; Hch 4,12; Flp 2,9-11"
+      "Mt 1,21; Hch 4,12; Flp 2,9-11",
+      "https://archive.org/download/theraccoltaorcol00unknuoft/page/n73.jpg"
     ]
   },
   {
-    "id": "novena-al-santo-rostro-de-jesus",
-    "status": "traditional",
-    "origin": {
-      "es": "Devoción de reparación surgida en el Carmelo de Tours (Francia) hacia 1843-1847 a partir de las comunicaciones de sor María de San Pedro; texto de autor desconocido.",
-      "en": "Devotion of reparation that arose in the Carmel of Tours (France) around 1843-1847 from the communications of Sister Marie of St. Peter; text by an unknown author.",
-      "pt": "Devoção de reparação surgida no Carmelo de Tours (França) por volta de 1843-1847 a partir das comunicações da irmã Maria de São Pedro; texto de autor desconhecido."
-    },
-    "history": {
-      "es": "Sor María de San Pedro (Perrine Eluère, 1816-1848), carmelita de Tours, refirió que el Señor le pidió reparar las blasfemias y la profanación del día santo. Su mensaje fue difundido por el seglar León Dupont, el «santo hombre de Tours», quien mantuvo una lámpara ante una imagen del Santo Rostro desde 1851. La devoción pide consolar el Rostro de Cristo, sufriente en su Pasión (Is 53,3), y reparar la blasfemia y el ateísmo. Es una revelación privada: no obliga a creer (CEC 67), pero la Iglesia permite rezar con ella si ayuda a vivir el Evangelio.",
-      "en": "Sister Marie of St. Peter (Perrine Eluère, 1816-1848), a Carmelite of Tours, reported that the Lord asked her to make reparation for blasphemy and the profanation of the Lord\u0027s day. Her message was spread by the layman Léon Dupont, the \"Holy Man of Tours,\" who kept a lamp burning before an image of the Holy Face from 1851. The devotion asks to console Christ\u0027s Face, suffering in his Passion (Isaiah 53:3), and to make reparation for blasphemy and atheism. It is a private revelation: belief is not required (CCC 67), but the Church allows praying with it if it helps live the Gospel.",
-      "pt": "A irmã Maria de São Pedro (Perrine Eluère, 1816-1848), carmelita de Tours, relatou que o Senhor lhe pediu reparar as blasfêmias e a profanação do dia santo. Sua mensagem foi difundida pelo leigo Leão Dupont, o \"santo homem de Tours\", que manteve uma lâmpada acesa diante de uma imagem da Santa Face desde 1851. A devoção pede consolar o Rosto de Cristo, sofredor em sua Paixão (Is 53,3), e reparar a blasfêmia e o ateísmo. É uma revelação privada: não obriga a crer (CIC 67), mas a Igreja permite rezar com ela se ajuda a viver o Evangelho."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "TRADITIONAL",
-      "text": {
-        "es": "Se atribuye a sor María de San Pedro que el Señor prometió gracias especiales a quienes honren su Santo Rostro en espíritu de reparación.",
-        "en": "It is attributed to Sister Marie of St. Peter that the Lord promised special graces to those who honor his Holy Face in a spirit of reparation.",
-        "pt": "Atribui-se à irmã Maria de São Pedro que o Senhor prometeu graças especiais a quem honrar sua Santa Face em espírito de reparação."
-      },
-      "attribution": {
-        "es": "Comunicaciones privadas de sor María de San Pedro, transmitidas en el Carmelo de Tours.",
-        "en": "Private communications of Sister Marie of St. Peter, passed down in the Carmel of Tours.",
-        "pt": "Comunicações privadas da irmã Maria de São Pedro, transmitidas no Carmelo de Tours."
-      },
-      "source": {
-        "es": "Sin fuente documental verificable (revelación privada).",
-        "en": "No verifiable documentary source (private revelation).",
-        "pt": "Sem fonte documental verificável (revelação privada)."
-      },
-      "conditions": {
-        "es": "Revelación privada: no obliga a creer (CEC 67). Exige arrepentimiento, reparación, confesión y comunión; las gracias dependen de la voluntad de Dios.",
-        "en": "Private revelation: belief is not required (CCC 67). It calls for repentance, reparation, confession and communion; graces depend on God\u0027s will.",
-        "pt": "Revelação privada: não obriga a crer (CIC 67). Exige arrependimento, reparação, confissão e comunhão; as graças dependem da vontade de Deus."
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Carmelo de Tours, escritos de sor María de San Pedro",
-      "Catecismo de la Iglesia Católica, 67, 2300",
-      "Is 53,2-5"
-    ]
+      "id":  "novena-al-santo-rostro-de-jesus",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Devoción de reparación surgida en el Carmelo de Tours (Francia) hacia 1843-1847 a partir de las comunicaciones de sor María de San Pedro; texto de autor desconocido.",
+                     "en":  "Devotion of reparation that arose in the Carmel of Tours (France) around 1843-1847 from the communications of Sister Marie of St. Peter; text by an unknown author.",
+                     "pt":  "Devoção de reparação surgida no Carmelo de Tours (França) por volta de 1843-1847 a partir das comunicações da irmã Maria de São Pedro; texto de autor desconhecido."
+                 },
+      "history":  {
+                      "es":  "Sor María de San Pedro (Perrine Eluère, 1816-1848), carmelita de Tours, refirió que el Señor le pidió reparar las blasfemias y la profanación del día santo. Su mensaje fue difundido por el seglar León Dupont, el «santo hombre de Tours», quien mantuvo una lámpara ante una imagen del Santo Rostro desde 1851. La devoción pide consolar el Rostro de Cristo, sufriente en su Pasión (Is 53,3), y reparar la blasfemia y el ateísmo. Es una revelación privada: no obliga a creer (CEC 67), pero la Iglesia permite rezar con ella si ayuda a vivir el Evangelio.",
+                      "en":  "Sister Marie of St. Peter (Perrine Eluère, 1816-1848), a Carmelite of Tours, reported that the Lord asked her to make reparation for blasphemy and the profanation of the Lord\u0027s day. Her message was spread by the layman Léon Dupont, the \"Holy Man of Tours,\" who kept a lamp burning before an image of the Holy Face from 1851. The devotion asks to console Christ\u0027s Face, suffering in his Passion (Isaiah 53:3), and to make reparation for blasphemy and atheism. It is a private revelation: belief is not required (CCC 67), but the Church allows praying with it if it helps live the Gospel.",
+                      "pt":  "A irmã Maria de São Pedro (Perrine Eluère, 1816-1848), carmelita de Tours, relatou que o Senhor lhe pediu reparar as blasfêmias e a profanação do dia santo. Sua mensagem foi difundida pelo leigo Leão Dupont, o \"santo homem de Tours\", que manteve uma lâmpada acesa diante de uma imagem da Santa Face desde 1851. A devoção pede consolar o Rosto de Cristo, sofredor em sua Paixão (Is 53,3), e reparar a blasfêmia e o ateísmo. É uma revelação privada: não obriga a crer (CIC 67), mas a Igreja permite rezar com ela se ajuda a viver o Evangelho."
+                  },
+      "approval":  {
+                       "es":  "",
+                       "en":  "",
+                       "pt":  ""
+                   },
+      "promise":  {
+                      "kind":  "TRADITIONAL",
+                      "text":  {
+                                   "es":  "Se atribuye a sor María de San Pedro que el Señor prometió gracias especiales a quienes honren su Santo Rostro en espíritu de reparación.",
+                                   "en":  "It is attributed to Sister Marie of St. Peter that the Lord promised special graces to those who honor his Holy Face in a spirit of reparation.",
+                                   "pt":  "Atribui-se à irmã Maria de São Pedro que o Senhor prometeu graças especiais a quem honrar sua Santa Face em espírito de reparação."
+                               },
+                      "attribution":  {
+                                          "es":  "Comunicaciones privadas de sor María de San Pedro, transmitidas en el Carmelo de Tours.",
+                                          "en":  "Private communications of Sister Marie of St. Peter, passed down in the Carmel of Tours.",
+                                          "pt":  "Comunicações privadas da irmã Maria de São Pedro, transmitidas no Carmelo de Tours."
+                                      },
+                      "source":  {
+                                     "es":  "Sin fuente documental verificable (revelación privada).",
+                                     "en":  "No verifiable documentary source (private revelation).",
+                                     "pt":  "Sem fonte documental verificável (revelação privada)."
+                                 },
+                      "conditions":  {
+                                         "es":  "Revelación privada: no obliga a creer (CEC 67). Exige arrepentimiento, reparación, confesión y comunión; las gracias dependen de la voluntad de Dios.",
+                                         "en":  "Private revelation: belief is not required (CCC 67). It calls for repentance, reparation, confession and communion; graces depend on God\u0027s will.",
+                                         "pt":  "Revelação privada: não obriga a crer (CIC 67). Exige arrependimento, reparação, confissão e comunhão; as graças dependem da vontade de Deus."
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La cita inicial se atribuye a la beata María Pierina De Micheli. Es un testimonio de revelación privada, no una nueva obligación de fe ni una garantía de que se conceda el favor pedido. La reparación es una respuesta libre de amor a Cristo; no exige buscar dolor, dañar el cuerpo, aceptar abusos ni abandonar cuidados necesarios. La gracia procede de Dios. Cf. CEC 67, 2735–2741.",
+                           "en":  "The opening quotation is attributed to Blessed Maria Pierina De Micheli. It is a reported private revelation, not a new obligation of faith or a guarantee that a particular request will be granted. Reparation is a free response of love to Christ; it does not require seeking pain, bodily harm, accepting abuse or abandoning necessary care. Grace comes from God. Cf. CCC 67, 2735–2741.",
+                           "pt":  "A citação inicial é atribuída à beata Maria Pierina De Micheli. Trata-se de um testemunho de revelação privada, não de uma nova obrigação de fé nem de garantia de que o pedido concreto será concedido. A reparação é uma resposta livre de amor a Cristo; não exige procurar dor, causar dano corporal, aceitar abusos nem abandonar cuidados necessários. A graça vem de Deus. Cf. CIC 67, 2735–2741."
+                       },
+      "sources":  [
+                      "Carmelo de Tours, escritos de sor María de San Pedro",
+                      "Catecismo de la Iglesia Católica, 67, 2300",
+                      "Is 53,2-5",
+                      "https://holyface.org.uk/holy-face-devotion/holy-face-novena/",
+                      "https://www.poorclaresofjoliet.org/holy-face-devotion",
+                      "https://www.vatican.va/archive/catechism_sp/p4s1c3a2_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_four/section_one/chapter_three/article_2/iii_filial_trust.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p4s1cap3_2697-2758_po.html",
+                      "https://www.vatican.va/content/catechism/en/part_one/section_one/chapter_two/article_1/iii_christ_jesus_mediator_and_fullness_of_all_revelation.index.html"
+                  ]
   },
   {
     "id": "novena-de-30-dias-a-san-jose",
@@ -2053,61 +2139,76 @@
     ]
   },
   {
-    "id": "novena-de-abandono",
-    "status": "modern",
-    "origin": {
-      "es": "Basada en escritos de don Dolindo Ruotolo (Nápoles, 1882-1970); novena difundida desde finales del siglo XX, forma actual de autor desconocido.",
-      "en": "Based on writings of Don Dolindo Ruotolo (Naples, 1882-1970); novena circulated since the late 20th century, current form by an unknown author.",
-      "pt": "Baseada em escritos de dom Dolindo Ruotolo (Nápoles, 1882-1970); novena difundida desde o fim do século XX, forma atual de autor desconhecido."
-    },
-    "history": {
-      "es": "Dolindo Ruotolo nació en Nápoles en 1882 y fue sacerdote y autor de comentarios bíblicos y escritos espirituales. Vivió largas enfermedades y pruebas con grande confianza. Sus escritos recogen locuciones interiores que atribuía a Jesús, entre ellas la invitación a abandonarse: «¡Oh Jesús, me abandono en Ti, ocúpate Tú de todo!». La Surrender Novena toma esas frases y las reparte en nueve días. Murió en 1970; es Siervo de Dios y su causa de beatificación está abierta en la archidiócesis de Nápoles. Es una revelación privada, que no obliga a creer (CEC 67).",
-      "en": "Dolindo Ruotolo was born in Naples in 1882 and was a priest and author of biblical commentaries and spiritual writings. He lived long illnesses and trials with great trust. His writings record interior locutions he attributed to Jesus, among them the invitation to surrender: \"O Jesus, I surrender myself to You, take care of everything!\" The Surrender Novena takes those phrases and spreads them over nine days. He died in 1970; he is a Servant of God and his cause for beatification is open in the Archdiocese of Naples. It is a private revelation, belief in which is not required (CCC 67).",
-      "pt": "Dolindo Ruotolo nasceu em Nápoles em 1882 e foi sacerdote e autor de comentários bíblicos e escritos espirituais. Viveu longas enfermidades e provações com grande confiança. Seus escritos registram locuções interiores que atribuía a Jesus, entre elas o convite ao abandono: \"Ó Jesus, eu me abandono em Vós, cuidai Vós de tudo!\". A Novena do Abandono toma essas frases e as distribui em nove dias. Morreu em 1970; é Servo de Deus e sua causa de beatificação está aberta na arquidiocese de Nápoles. É uma revelação privada, que não obriga a crer (CIC 67)."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "TRADITIONAL",
-      "text": {
-        "es": "En el texto, Jesús «promete» ocuparse de todo y obrar «milagros silenciosos» a quien se abandona con confianza.",
-        "en": "In the text, Jesus \"promises\" to take care of everything and to work \"silent miracles\" for those who surrender with trust.",
-        "pt": "No texto, Jesus \"promete\" cuidar de tudo e operar \"milagres silenciosos\" por quem se abandona com confiança."
-      },
-      "attribution": {
-        "es": "Locuciones interiores atribuidas por don Dolindo Ruotolo a Jesús.",
-        "en": "Interior locutions attributed by Don Dolindo Ruotolo to Jesus.",
-        "pt": "Locuções interiores atribuídas por dom Dolindo Ruotolo a Jesus."
-      },
-      "source": {
-        "es": "Escritos de don Dolindo Ruotolo; sin edición crítica verificable a la que remitir.",
-        "en": "Writings of Don Dolindo Ruotolo; no verifiable critical edition to cite.",
-        "pt": "Escritos de dom Dolindo Ruotolo; sem edição crítica verificável a que remeter."
-      },
-      "conditions": {
-        "es": "Revelación privada: no obliga (CEC 67). Abandonarse no es pasividad: implica pedir, aceptar la voluntad de Dios (Mt 6,10) y hacer lo que corresponde. Dios no está obligado por fórmulas (CEC 2111).",
-        "en": "Private revelation: not binding (CCC 67). Surrender is not passivity: it means asking, accepting God\u0027s will (Matthew 6:10) and doing what is due. God is not bound by formulas (CCC 2111).",
-        "pt": "Revelação privada: não obriga (CIC 67). Abandonar-se não é passividade: implica pedir, aceitar a vontade de Deus (Mt 6,10) e fazer o que cabe. Deus não está obrigado por fórmulas (CIC 2111)."
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "El abandono confiado es una actitud cristiana (Mt 6,25-34; CEC 305), pero no sustituye al cuidado médico, a la prudencia ni a los deberes de cada día. Si la angustia o la depresión son intensas, conviene acudir también a un profesional de salud y a un sacerdote.",
-      "en": "Trusting surrender is a Christian attitude (Matthew 6:25-34; CCC 305), but it does not replace medical care, prudence or daily duties. If anxiety or depression are intense, also see a health professional and a priest.",
-      "pt": "O abandono confiante é uma atitude cristã (Mt 6,25-34; CIC 305), mas não substitui o cuidado médico, a prudência nem os deveres de cada dia. Se a angústia ou a depressão forem intensas, convém procurar também um profissional de saúde e um sacerdote."
-    },
-    "sources": [
-      "Escritos de don Dolindo Ruotolo (Nápoles)",
-      "Catecismo de la Iglesia Católica, 67, 305, 2734-2737",
-      "Mt 6,25-34"
-    ]
+      "id":  "novena-de-abandono",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Basada en escritos de don Dolindo Ruotolo (Nápoles, 1882-1970); novena difundida desde finales del siglo XX, forma actual de autor desconocido.",
+                     "en":  "Based on writings of Don Dolindo Ruotolo (Naples, 1882-1970); novena circulated since the late 20th century, current form by an unknown author.",
+                     "pt":  "Baseada em escritos de dom Dolindo Ruotolo (Nápoles, 1882-1970); novena difundida desde o fim do século XX, forma atual de autor desconhecido."
+                 },
+      "history":  {
+                      "es":  "Dolindo Ruotolo nació en Nápoles en 1882 y fue sacerdote y autor de comentarios bíblicos y escritos espirituales. Vivió largas enfermedades y pruebas con grande confianza. Sus escritos recogen locuciones interiores que atribuía a Jesús, entre ellas la invitación a abandonarse: «¡Oh Jesús, me abandono en Ti, ocúpate Tú de todo!». La Surrender Novena toma esas frases y las reparte en nueve días. Murió en 1970; es Siervo de Dios y su causa de beatificación está abierta en la archidiócesis de Nápoles. Es una revelación privada, que no obliga a creer (CEC 67).",
+                      "en":  "Dolindo Ruotolo was born in Naples in 1882 and was a priest and author of biblical commentaries and spiritual writings. He lived long illnesses and trials with great trust. His writings record interior locutions he attributed to Jesus, among them the invitation to surrender: \"O Jesus, I surrender myself to You, take care of everything!\" The Surrender Novena takes those phrases and spreads them over nine days. He died in 1970; he is a Servant of God and his cause for beatification is open in the Archdiocese of Naples. It is a private revelation, belief in which is not required (CCC 67).",
+                      "pt":  "Dolindo Ruotolo nasceu em Nápoles em 1882 e foi sacerdote e autor de comentários bíblicos e escritos espirituais. Viveu longas enfermidades e provações com grande confiança. Seus escritos registram locuções interiores que atribuía a Jesus, entre elas o convite ao abandono: \"Ó Jesus, eu me abandono em Vós, cuidai Vós de tudo!\". A Novena do Abandono toma essas frases e as distribui em nove dias. Morreu em 1970; é Servo de Deus e sua causa de beatificação está aberta na arquidiocese de Nápoles. É uma revelação privada, que não obriga a crer (CIC 67)."
+                  },
+      "approval":  {
+                       "es":  "",
+                       "en":  "",
+                       "pt":  ""
+                   },
+      "promise":  {
+                      "kind":  "TRADITIONAL",
+                      "text":  {
+                                   "es":  "En el texto, Jesús «promete» ocuparse de todo y obrar «milagros silenciosos» a quien se abandona con confianza.",
+                                   "en":  "In the text, Jesus \"promises\" to take care of everything and to work \"silent miracles\" for those who surrender with trust.",
+                                   "pt":  "No texto, Jesus \"promete\" cuidar de tudo e operar \"milagres silenciosos\" por quem se abandona com confiança."
+                               },
+                      "attribution":  {
+                                          "es":  "Locuciones interiores atribuidas por don Dolindo Ruotolo a Jesús.",
+                                          "en":  "Interior locutions attributed by Don Dolindo Ruotolo to Jesus.",
+                                          "pt":  "Locuções interiores atribuídas por dom Dolindo Ruotolo a Jesus."
+                                      },
+                      "source":  {
+                                     "es":  "Escritos de don Dolindo Ruotolo; sin edición crítica verificable a la que remitir.",
+                                     "en":  "Writings of Don Dolindo Ruotolo; no verifiable critical edition to cite.",
+                                     "pt":  "Escritos de dom Dolindo Ruotolo; sem edição crítica verificável a que remeter."
+                                 },
+                      "conditions":  {
+                                         "es":  "Revelación privada: no obliga (CEC 67). Abandonarse no es pasividad: implica pedir, aceptar la voluntad de Dios (Mt 6,10) y hacer lo que corresponde. Dios no está obligado por fórmulas (CEC 2111).",
+                                         "en":  "Private revelation: not binding (CCC 67). Surrender is not passivity: it means asking, accepting God\u0027s will (Matthew 6:10) and doing what is due. God is not bound by formulas (CCC 2111).",
+                                         "pt":  "Revelação privada: não obriga (CIC 67). Abandonar-se não é passividade: implica pedir, aceitar a vontade de Deus (Mt 6,10) e fazer o que cabe. Deus não está obrigado por fórmulas (CIC 2111)."
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "El abandono confiado es una actitud cristiana (Mt 6,25-34; CEC 305), pero no sustituye al cuidado médico, a la prudencia ni a los deberes de cada día. Si la angustia o la depresión son intensas, conviene acudir también a un profesional de salud y a un sacerdote.",
+                           "en":  "Trusting surrender is a Christian attitude (Matthew 6:25-34; CCC 305), but it does not replace medical care, prudence or daily duties. If anxiety or depression are intense, also see a health professional and a priest.",
+                           "pt":  "O abandono confiante é uma atitude cristã (Mt 6,25-34; CIC 305), mas não substitui o cuidado médico, a prudência nem os deveres de cada dia. Se a angústia ou a depressão forem intensas, convém procurar também um profissional de saúde e um sacerdote."
+                       },
+      "sources":  [
+                      "Escritos de don Dolindo Ruotolo (Nápoles)",
+                      "Catecismo de la Iglesia Católica, 67, 305, 2734-2737",
+                      "Mt 6,25-34",
+                      "https://www.vatican.va/archive/catechism_sp/p1s2c1p4_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_one/article_1/paragraph_4_the_creator.index.html",
+                      "https://www.vatican.va/content/dam/wss/archive/cathechism_po/index_new/p1s2c1_198-421_po.html",
+                      "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html",
+                      "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_en.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p1s1c2_50-141_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c1a1_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_one/article_1/iii_you_shall_have_no_other_gods_before_me.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap1_2083-2195_po.html"
+                  ]
   },
   {
     "id": "novena-de-alguinaldos",
@@ -2166,7 +2267,11 @@
       "Transcripciones de contraste de la edición de 1956: https://angelguard.app/es/oraciones/novena-de-aguinaldos y https://rosal.app/fiestas/novena-de-navidad/",
       "Rueda Peñaloza, «Estas palabras…», Nueva Revista de Literaturas Populares 5, 2026, pp. 100–111: https://www.revistas.untref.edu.ar/index.php/nrlp/article/download/2340/2819/",
       "Conferencia Episcopal de Colombia, pautas y fechas: https://cec.org.co/sistema-informativo/actualidad/pautas-para-vivir-el-ciclo-de-las-manifestaciones-del-senor-adviento",
-      "Enchiridion Indulgentiarum (1999), conc. 22 §1.º (novenas públicas)."
+      "Enchiridion Indulgentiarum (1999), conc. 22 §1.º (novenas públicas).",
+      "https://www.bibliotecadigitaldebogota.gov.co/resources/2092684/",
+      "https://www.cervantesvirtual.com/obra/novena-de-aguinaldo-868626/",
+      "https://angelguard.app/es/oraciones/novena-de-aguinaldos",
+      "FIX-1 3b05d579; NOVENA-TRANSLATIONS-HERMES.md; cotejo de traducciones 11-12-2026"
     ]
   },
   {
@@ -2278,15 +2383,9 @@
       "pt": ""
     },
     "sources": [
-      {
-        "Length": 10
-      },
-      {
-        "Length": 41
-      },
-      {
-        "Length": 38
-      }
+      "Lc 1,26-38",
+      "Catecismo de la Iglesia Católica, 484-494",
+      "Calendario Romano General, 25 de marzo"
     ]
   },
   {
@@ -2512,15 +2611,9 @@
       "pt": "Diante de hábitos compulsivos (por exemplo, pornografia ou adições sexuais), a oração deve ser acompanhada de confissão, direção espiritual e, se necessário, ajuda psicológica profissional; não se trata de \"falta de fé\". Evitar a culpa excessiva e os escrúpulos."
     },
     "sources": [
-      {
-        "Length": 50
-      },
-      {
-        "Length": 43
-      },
-      {
-        "Length": 70
-      }
+      "Guillermo de Tocco, Ystoria sancti Thome (c. 1318)",
+      "Catecismo de la Iglesia Católica, 2337-2347",
+      "Orden de Predicadores, Cofradía de la Milicia Angélica (sitio oficial)"
     ]
   },
   {
@@ -2743,24 +2836,12 @@
       "pt": "Edição retirada do uso devocional pela premissa de maldições herdadas. O Catecismo 405 distingue o pecado original da culpa pessoal: a culpa dos antepassados não é transmitida. Consequências familiares podem perdurar sem implicar uma maldição. O progresso registrado é preservado."
     },
     "sources": [
-      {
-        "Length": 66
-      },
-      {
-        "Length": 28
-      },
-      {
-        "Length": 116
-      },
-      {
-        "Length": 123
-      },
-      {
-        "Length": 78
-      },
-      {
-        "Length": 61
-      }
+      "Catecismo de la Iglesia Católica, 405, 1032, 1673, 2111, 2116-2117",
+      "Ez 18,20; Jn 9,2-3; Gal 3,13",
+      "Congregación para la Doctrina de la Fe, Instrucción sobre las oraciones para obtener de Dios la curación (14-9-2000)",
+      "Adorers of the Precious Blood, Daily Devotional, 2007, p.100; https://www.preciousbloodinternational.com/prayerbook2008.pdf",
+      "https://www.conferenciaepiscopal.es/nota-doctrinal-sanacion-intergeneracional/",
+      "https://www.preciousbloodinternational.com/prayerbook2008.pdf"
     ]
   },
   {
@@ -2817,7 +2898,10 @@
     "sources": [
       "Mt 2,1-12",
       "Catecismo de la Iglesia Católica, 528",
-      "Calendario Romano General, Epifanía"
+      "Calendario Romano General, Epifanía",
+      "https://archive.org/download/prayerbookreligi00lasauoft/page/n1014.jpg",
+      "https://manualistpress.com/novenas/novena-to-the-holy-magi-for-the-epiphany-lasance-1914/",
+      "https://catholicnovenaapp.com/novenas/epiphany-holy-magi-novena/"
     ]
   },
   {
@@ -2872,15 +2956,9 @@
       "pt": ""
     },
     "sources": [
-      {
-        "Length": 12
-      },
-      {
-        "Length": 38
-      },
-      {
-        "Length": 47
-      }
+      "Mt 1-2; Lc 2",
+      "Calendario Romano General, 19 de marzo",
+      "Francisco, carta apostólica Patris corde (2020)"
     ]
   },
   {
@@ -2937,7 +3015,8 @@
     "sources": [
       "Lc 2,1-20",
       "Calendario Romano General, 30 de noviembre (san Andrés, apóstol)",
-      "Archdiocese of Brisbane, Saint Andrew Christmas Novena (texto inglês e prática a partir de 30 de novembro): https://brisbanecatholic.org.au/gods-people/saint-andrew-christmas-novena/"
+      "Archdiocese of Brisbane, Saint Andrew Christmas Novena (texto inglês e prática a partir de 30 de novembro): https://brisbanecatholic.org.au/gods-people/saint-andrew-christmas-novena/",
+      "https://fundacao-ais.pt/novena-natal-santo-andre/"
     ]
   },
   {
@@ -3055,61 +3134,66 @@
     ]
   },
   {
-    "id": "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe",
-    "status": "modern",
-    "origin": {
-      "es": "Novena promovida por el cardenal Raymond L. Burke desde el Santuario de Nuestra Señora de Guadalupe en La Crosse (Wisconsin); la edición de nueve meses se rezó del 12 de marzo al 12 de diciembre de 2024.",
-      "en": "Novena promoted by Cardinal Raymond L. Burke from the Shrine of Our Lady of Guadalupe in La Crosse (Wisconsin); the nine-month edition was prayed from March 12 to December 12, 2024.",
-      "pt": "Novena promovida pelo cardeal Raymond L. Burke a partir do Santuário de Nossa Senhora de Guadalupe em La Crosse (Wisconsin); a edição de nove meses foi rezada de 12 de março a 12 de dezembro de 2024."
-    },
-    "history": {
-      "es": "Nuestra Señora de Guadalupe se apareció en diciembre de 1531 a san Juan Diego en el Tepeyac (México); su imagen se venera en la basílica de Ciudad de México. Juan Diego fue canonizado por san Juan Pablo II en 2002. El cardenal Raymond Leo Burke, estadounidense, anunció en febrero de 2024 una novena de nueve meses, del 12 de marzo al 12 de diciembre, para rezar por la Iglesia y la conversión del mundo, con oraciones compuestas por él y un acto de consagración. Esta versión sigue ese texto. La fecha tradicional de la fiesta es el 12 de diciembre.",
-      "en": "Our Lady of Guadalupe appeared in December 1531 to St. Juan Diego at Tepeyac (Mexico); her image is venerated in the basilica in Mexico City. Juan Diego was canonized by St. John Paul II in 2002. Cardinal Raymond Leo Burke, an American, announced in February 2024 a nine-month novena, from March 12 to December 12, to pray for the Church and the conversion of the world, with prayers composed by him and an act of consecration. This version follows that text. The traditional feast is December 12.",
-      "pt": "Nossa Senhora de Guadalupe apareceu em dezembro de 1531 a são Juan Diego no Tepeyac (México); sua imagem é venerada na basílica da Cidade do México. Juan Diego foi canonizado por são João Paulo II em 2002. O cardeal Raymond Leo Burke, americano, anunciou em fevereiro de 2024 uma novena de nove meses, de 12 de março a 12 de dezembro, para rezar pela Igreja e pela conversão do mundo, com orações compostas por ele e um ato de consagração. Esta versão segue esse texto. A data tradicional da festa é 12 de dezembro."
-    },
-    "approval": {
-      "es": "Culto a Nuestra Señora de Guadalupe aprobado por la Santa Sede (con Misa y oficio propios); Juan Diego canonizado el 31-7-2002. La novena es una iniciativa del cardenal Burke sin aprobación pontificia específica.",
-      "en": "Cult of Our Lady of Guadalupe approved by the Holy See (with proper Mass and office); Juan Diego canonized on 31 July 2002. The novena is an initiative of Cardinal Burke without specific papal approval.",
-      "pt": "Culto a Nossa Senhora de Guadalupe aprovado pela Santa Sé (com Missa e ofício próprios); Juan Diego canonizado em 31-7-2002. A novena é iniciativa do cardeal Burke sem aprovação pontifícia específica."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Santuario de Nuestra Señora de Guadalupe (La Crosse), anuncio de la novena, febrero de 2024",
-      "Catholic News Agency, 27-2-2024",
-      "Canonización de san Juan Diego, 31-7-2002"
-    ]
+      "id":  "novena-del-cardenal-burke-a-nuestra-senora-de-guadalupe",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Novena promovida por el cardenal Raymond L. Burke desde el Santuario de Nuestra Señora de Guadalupe en La Crosse (Wisconsin); la edición de nueve meses se rezó del 12 de marzo al 12 de diciembre de 2024.",
+                     "en":  "Novena promoted by Cardinal Raymond L. Burke from the Shrine of Our Lady of Guadalupe in La Crosse (Wisconsin); the nine-month edition was prayed from March 12 to December 12, 2024.",
+                     "pt":  "Novena promovida pelo cardeal Raymond L. Burke a partir do Santuário de Nossa Senhora de Guadalupe em La Crosse (Wisconsin); a edição de nove meses foi rezada de 12 de março a 12 de dezembro de 2024."
+                 },
+      "history":  {
+                      "es":  "Nuestra Señora de Guadalupe se apareció en diciembre de 1531 a san Juan Diego en el Tepeyac (México); su imagen se venera en la basílica de Ciudad de México. Juan Diego fue canonizado por san Juan Pablo II en 2002. El cardenal Raymond Leo Burke, estadounidense, anunció en febrero de 2024 una novena de nueve meses, del 12 de marzo al 12 de diciembre, para rezar por la Iglesia y la conversión del mundo, con oraciones compuestas por él y un acto de consagración. Esta versión sigue ese texto. La fecha tradicional de la fiesta es el 12 de diciembre. Catholic1 añade las tres fórmulas tradicionales completas, como decisión editorial local, no como rúbrica del cardenal.",
+                      "en":  "Our Lady of Guadalupe appeared in December 1531 to St. Juan Diego at Tepeyac (Mexico); her image is venerated in the basilica in Mexico City. Juan Diego was canonized by St. John Paul II in 2002. Cardinal Raymond Leo Burke, an American, announced in February 2024 a nine-month novena, from March 12 to December 12, to pray for the Church and the conversion of the world, with prayers composed by him and an act of consecration. This version follows that text. The traditional feast is December 12. Catholic1 adds the three complete traditional prayers as a local editorial decision, not as a rubric of the cardinal.",
+                      "pt":  "Nossa Senhora de Guadalupe apareceu em dezembro de 1531 a são Juan Diego no Tepeyac (México); sua imagem é venerada na basílica da Cidade do México. Juan Diego foi canonizado por são João Paulo II em 2002. O cardeal Raymond Leo Burke, americano, anunciou em fevereiro de 2024 uma novena de nove meses, de 12 de março a 12 de dezembro, para rezar pela Igreja e pela conversão do mundo, com orações compostas por ele e um ato de consagração. Esta versão segue esse texto. A data tradicional da festa é 12 de dezembro. Catholic1 acrescenta as três fórmulas tradicionais completas como decisão editorial local, não como rubrica do cardeal."
+                  },
+      "approval":  {
+                       "es":  "Culto a Nuestra Señora de Guadalupe aprobado por la Santa Sede (con Misa y oficio propios); Juan Diego canonizado el 31-7-2002. La novena es una iniciativa del cardenal Burke sin aprobación pontificia específica.",
+                       "en":  "Cult of Our Lady of Guadalupe approved by the Holy See (with proper Mass and office); Juan Diego canonized on 31 July 2002. The novena is an initiative of Cardinal Burke without specific papal approval.",
+                       "pt":  "Culto a Nossa Senhora de Guadalupe aprovado pela Santa Sé (com Missa e ofício próprios); Juan Diego canonizado em 31-7-2002. A novena é iniciativa do cardeal Burke sem aprovação pontifícia específica."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Santuario de Nuestra Señora de Guadalupe (La Crosse), anuncio de la novena, febrero de 2024",
+                      "Catholic News Agency, 27-2-2024",
+                      "Canonización de san Juan Diego, 31-7-2002",
+                      "https://catholicnovenaapp.com/novenas/cardinal-burke-our-lady-of-guadalupe-novena/",
+                      "https://guadalupeshrine.org/post/multiple-novena-translations/",
+                      "https://guadalupeshrine.org/wp-content/uploads/2024/03/Spanish_Estampa-de-la-Novena-de-Nuestra-Senora-de-Guadalupe-2024.pdf",
+                      "https://guadalupeshrine.org/wp-content/uploads/2024/03/English_Cardinal-Burke-Novena-Prayer-Card-2024.pdf",
+                      "https://guadalupeshrine.org/wp-content/uploads/2024/03/Portuguese_Cartao-de-oracao-da-Novena-de-Nossa-Senhora-de-Guadalupe-2024.pdf"
+                  ]
   },
   {
     "id": "novena-del-rosario-de-54-dias",
@@ -3163,73 +3247,75 @@
       "pt": "O Rosário é oração contemplativa da vida de Cristo com Maria (CIC 2678). A forma de 54 dias não é obrigatória nem garante resultados: não se deve vivê-la com angústia se um dia for omitido, nem \"negociar\" com Deus pela contagem de orações."
     },
     "sources": [
-      {
-        "Length": 44
-      },
-      {
-        "Length": 61
-      },
-      {
-        "Length": 63
-      }
+      "Catecismo de la Iglesia Católica, 2678, 2708",
+      "Santuario de la Virgen del Rosario de Pompeya (sitio oficial)",
+      "Juan Pablo II, carta apostólica Rosarium Virginis Mariae (2002)"
     ]
   },
   {
-    "id": "novena-del-santo-manto-de-san-jose",
-    "status": "modern",
-    "origin": {
-      "es": "Autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Author and date unknown; modern devotional composition.",
-      "pt": "Autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "San José es presentado en el Evangelio como el «hombre justo» a quien Dios confió a María y al Niño (Mt 1,18-25). Esta novena de 30 días ofrece a san José un «manto» espiritual de oraciones, que representa los treinta años aproximados de vida de Jesús junto a él, según una tradición piadosa. Es de autor y origen desconocidos, de composición moderna. Incluye ofrenda, letanías y compromisos del devoto. San José es patrono de la Iglesia universal (Pío IX, 1870) y su solemnidad es el 19 de marzo. Es devoción privada sin aprobación específica.",
-      "en": "St. Joseph is presented in the Gospel as the \"righteous man\" to whom God entrusted Mary and the Child (Matthew 1:18-25). This 30-day novena offers St. Joseph a spiritual \"cloak\" of prayers, representing the roughly thirty years of Jesus\u0027 life with him, according to pious tradition. It is of unknown authorship and origin, a modern composition. It includes an offering, litanies and commitments by the devotee. St. Joseph is patron of the universal Church (Pius IX, 1870) and his solemnity is March 19. It is private devotion without specific approval.",
-      "pt": "São José é apresentado no Evangelho como o \"homem justo\" a quem Deus confiou Maria e o Menino (Mt 1,18-25). Esta novena de 30 dias oferece a são José um \"manto\" espiritual de orações, que representa os cerca de trinta anos de vida de Jesus com ele, segundo uma tradição piedosa. É de autor e origem desconhecidos, de composição moderna. Inclui oferta, ladainhas e compromissos do devoto. São José é padroeiro da Igreja universal (Pio IX, 1870) e sua solenidade é 19 de março. É devoção privada sem aprovação específica."
-    },
-    "approval": {
-      "es": "Solemnidad de san José el 19 de marzo en el Calendario Romano General.",
-      "en": "Solemnity of St. Joseph on March 19 in the General Roman Calendar.",
-      "pt": "Solenidade de são José em 19 de março no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Las «promesas» que el texto pone en boca del devoto (honrar a san José toda la vida, difundir su devoción) son propósitos piadosos, no votos. Conviene formularlas con prudencia, según las propias fuerzas y con consejo del confesor (CEC 2101-2103).",
-      "en": "The \"promises\" the text places on the devotee\u0027s lips (honoring St. Joseph all one\u0027s life, spreading his devotion) are pious resolutions, not vows. They should be made prudently, according to one\u0027s strength and with a confessor\u0027s advice (CCC 2101-2103).",
-      "pt": "As \"promessas\" que o texto coloca nos lábios do devoto (honrar são José a vida inteira, difundir sua devoção) são propósitos piedosos, não votos. Convém formulá-las com prudência, conforme as próprias forças e com o conselho do confessor (CIC 2101-2103)."
-    },
-    "sources": [
-      "Mt 1,18-25",
-      "Catecismo de la Iglesia Católica, 2101-2103",
-      "Calendario Romano General, 19 de marzo"
-    ]
+      "id":  "novena-del-santo-manto-de-san-jose",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Autor y fecha originales desconocidos. Sección IV y súplicas de los siete dolores y gozos restituidas según testigos modernos de la misma tradición, en la forma plural local. Las líneas nuevas en ES/PT son traducciones propias.",
+                     "en":  "Original author and date unknown. Section IV and the petitions of the seven sorrows and joys restored from modern witnesses of the same tradition, retaining the local plural form. The new ES/PT lines are our own translations.",
+                     "pt":  "Autor e data originais desconhecidos. Seção IV e súplicas das sete dores e alegrias restituídas segundo testemunhos modernos da mesma tradição, mantendo a forma plural local. As novas linhas em ES/PT são traduções próprias."
+                 },
+      "history":  {
+                      "es":  "San José es presentado en el Evangelio como el «hombre justo» a quien Dios confió a María y al Niño (Mt 1,18-25). Esta novena de 30 días ofrece a san José un «manto» espiritual de oraciones, que representa los treinta años aproximados de vida de Jesús junto a él, según una tradición piadosa. Es de autor y origen desconocidos, de composición moderna. Incluye ofrenda, letanías y compromisos del devoto. San José es patrono de la Iglesia universal (Pío IX, 1870) y su solemnidad es el 19 de marzo. Es devoción privada sin aprobación específica.",
+                      "en":  "St. Joseph is presented in the Gospel as the \"righteous man\" to whom God entrusted Mary and the Child (Matthew 1:18-25). This 30-day novena offers St. Joseph a spiritual \"cloak\" of prayers, representing the roughly thirty years of Jesus\u0027 life with him, according to pious tradition. It is of unknown authorship and origin, a modern composition. It includes an offering, litanies and commitments by the devotee. St. Joseph is patron of the universal Church (Pius IX, 1870) and his solemnity is March 19. It is private devotion without specific approval.",
+                      "pt":  "São José é apresentado no Evangelho como o \"homem justo\" a quem Deus confiou Maria e o Menino (Mt 1,18-25). Esta novena de 30 dias oferece a são José um \"manto\" espiritual de orações, que representa os cerca de trinta anos de vida de Jesus com ele, segundo uma tradição piedosa. É de autor e origem desconhecidos, de composição moderna. Inclui oferta, ladainhas e compromissos do devoto. São José é padroeiro da Igreja universal (Pio IX, 1870) e sua solenidade é 19 de março. É devoção privada sem aprovação específica."
+                  },
+      "approval":  {
+                       "es":  "Solemnidad de san José el 19 de marzo en el Calendario Romano General.",
+                       "en":  "Solemnity of St. Joseph on March 19 in the General Roman Calendar.",
+                       "pt":  "Solenidade de são José em 19 de março no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Las «promesas» que el texto pone en boca del devoto (honrar a san José toda la vida, difundir su devoción) son propósitos piadosos, no votos. Conviene formularlas con prudencia, según las propias fuerzas y con consejo del confesor (CEC 2101-2103). La afirmación atribuida a Santa Teresa resume libremente su experiencia personal (Libro de la Vida, cap. 6), no es una promesa universal ni una cita literal. San José intercede ante Dios; las súplicas de ayuda exclusiva no excluyen la ayuda humana, médica o psicológica. Dios responde según su sabiduría y voluntad; no se garantiza una curación, favor temporal o salvación por completar esta devoción (CEC 2683, 2735–2741). Los propósitos devocionales no son votos obligatorios.",
+                           "en":  "The \"promises\" the text places on the devotee\u0027s lips (honoring St. Joseph all one\u0027s life, spreading his devotion) are pious resolutions, not vows. They should be made prudently, according to one\u0027s strength and with a confessor\u0027s advice (CCC 2101-2103). The statement attributed to St Teresa freely summarizes her personal experience (Book of Her Life, ch. 6); it is neither a universal promise nor a verbatim quotation. St Joseph intercedes before God; appeals for his sole help do not exclude human, medical or psychological assistance. God answers according to his wisdom and will; completing this devotion does not guarantee healing, a temporal favor or salvation (CCC 2683, 2735–2741). Devotional resolutions are not obligatory vows.",
+                           "pt":  "As \"promessas\" que o texto coloca nos lábios do devoto (honrar são José a vida inteira, difundir sua devoção) são propósitos piedosos, não votos. Convém formulá-las com prudência, conforme as próprias forças e com o conselho do confessor (CIC 2101-2103). A afirmação atribuída a Santa Teresa resume livremente sua experiência pessoal (Livro da Vida, cap. 6); não é promessa universal nem citação literal. São José intercede junto de Deus; as súplicas de ajuda exclusiva não excluem a ajuda humana, médica ou psicológica. Deus responde segundo sua sabedoria e vontade; completar esta devoção não garante cura, favor temporal ou salvação (CIC 2683, 2735–2741). Os propósitos devocionais não são votos obrigatórios."
+                       },
+      "sources":  [
+                      "Mt 1,18-25",
+                      "Catecismo de la Iglesia Católica, 2101-2103",
+                      "Calendario Romano General, 19 de marzo",
+                      "https://rcdck.org/2021/03/08/what-is-the-holy-cloak-of-st-joseph/",
+                      "https://archive.org/details/various-catholic-prayers",
+                      "https://divinemercyforamerica.org/wp-content/uploads/holy-cloak-novena-c.pdf",
+                      "https://sttimothyto.archtoronto.org/siteassets/media/files/novena-prayers-of-the-holy-cloak-st.-joesph.pdf",
+                      "Santa Teresa de Jesús, Libro de la Vida, cap. 6 (testimonio personal; no autoría de la novena)",
+                      "https://www.cervantesvirtual.com/obra-visor/obras-de-santa-teresa-de-jesus-tomo-i--0/html/ff0f3114-82b1-11df-acc7-002185ce6064_2.htm",
+                      "https://www.vatican.va/archive/catechism_sp/p4s1c2a3_sp.html",
+                      "https://www.vatican.va/archive/catechism_sp/p4s1c3a2_sp.html"
+                  ]
   },
   {
     "id": "novena-por-el-respeto-a-la-vida",
@@ -3289,61 +3375,64 @@
     ]
   },
   {
-    "id": "novena-por-la-fertilidad-para-concebir-un-bebe",
-    "status": "modern",
-    "origin": {
-      "es": "Autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Author and date unknown; modern devotional composition.",
-      "pt": "Autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "La Escritura muestra a Dios atendiendo a mujeres que sufrían la esterilidad, como Sara, Ana (madre de Samuel) e Isabel (Gn 21,1-2; 1 Sam 1,10-20; Lc 1,5-25). Esta novena, de composición moderna y autor desconocido, invoca a varios santos (entre ellos san Gerardo Majella, santa Coleta y san Rafael) para pedir el don de un hijo. La Iglesia enseña que el hijo es un don y no un derecho (CEC 2378) y que la esterilidad física no es un mal absoluto (CEC 2379). No tiene aprobación específica y no promete resultados.",
-      "en": "Scripture shows God hearing women who suffered from infertility, such as Sarah, Hannah and Elizabeth (Genesis 21:1-2; 1 Samuel 1:10-20; Luke 1:5-25). This novena, of modern composition and unknown authorship, invokes several saints (among them St. Gerard Majella, St. Colette and St. Raphael) to ask for the gift of a child. The Church teaches that a child is a gift and not a right (CCC 2378) and that physical infertility is not an absolute evil (CCC 2379). It has no specific approval and promises no results.",
-      "pt": "A Escritura mostra Deus atendendo mulheres que sofriam de esterilidade, como Sara, Ana e Isabel (Gn 21,1-2; 1Sm 1,10-20; Lc 1,5-25). Esta novena, de composição moderna e autor desconhecido, invoca vários santos (entre eles são Geraldo Majela, santa Coleta e são Rafael) para pedir o dom de um filho. A Igreja ensina que o filho é dom e não direito (CIC 2378) e que a esterilidade física não é um mal absoluto (CIC 2379). Não tem aprovação específica e não promete resultados."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "La infertilidad es una prueba dolorosa. Rezar es bueno, pero conviene acompañarlo de atención médica legítima y de acompañamiento espiritual. La Iglesia enseña que las técnicas que sustituyen el acto conyugal o separan fecundación y unión conyugal son ilícitas (CEC 2376-2377), pero anima a la medicina que ayuda al acto conyugal a ser fecundo. Si el hijo no llega, la fecundidad espiritual, el servicio y la adopción son caminos de generosidad (CEC 2379). No presente la espera como falta de fe; si hay tristeza profunda, acuda también a un profesional.",
-      "en": "Infertility is a painful trial. Prayer is good, but should be accompanied by legitimate medical care and spiritual accompaniment. The Church teaches that techniques that replace the conjugal act or separate fertilization from conjugal union are unlawful (CCC 2376-2377), but encourages medicine that helps the conjugal act be fruitful. If a child does not come, spiritual fruitfulness, service and adoption are paths of generosity (CCC 2379). Do not present the waiting as lack of faith; if sadness is deep, also seek a professional.",
-      "pt": "A infertilidade é uma provação dolorosa. Rezar é bom, mas convém acompanhar com atendimento médico legítimo e acompanhamento espiritual. A Igreja ensina que as técnicas que substituem o ato conjugal ou separam fecundação e união conjugal são ilícitas (CIC 2376-2377), mas incentiva a medicina que ajuda o ato conjugal a ser fecundo. Se o filho não vem, a fecundidade espiritual, o serviço e a adoção são caminhos de generosidade (CIC 2379). Não apresente a espera como falta de fé; se a tristeza for profunda, procure também um profissional."
-    },
-    "sources": [
-      "Catecismo de la Iglesia Católica, 2373-2379",
-      "Gn 21,1-2; 1 Sam 1; Lc 1,5-25",
-      "Congregación para la Doctrina de la Fe, Donum vitae (1987)"
-    ]
+      "id":  "novena-por-la-fertilidad-para-concebir-un-bebe",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Autor y fecha desconocidos; composición devocional moderna.",
+                     "en":  "Author and date unknown; modern devotional composition.",
+                     "pt":  "Autor e data desconhecidos; composição devocional moderna."
+                 },
+      "history":  {
+                      "es":  "La Escritura muestra a Dios atendiendo a mujeres que sufrían la esterilidad, como Sara, Ana (madre de Samuel) e Isabel (Gn 21,1-2; 1 Sam 1,10-20; Lc 1,5-25). Esta novena, de composición moderna y autor desconocido, invoca a varios santos (entre ellos san Gerardo Majella, santa Coleta y san Rafael) para pedir el don de un hijo. La Iglesia enseña que el hijo es un don y no un derecho (CEC 2378) y que la esterilidad física no es un mal absoluto (CEC 2379). No tiene aprobación específica y no promete resultados. Lote 69: contexto previo diario para las peticiones de fecundidad, conservando cuerpo y nota general; no acredita derechos ni aprobación.",
+                      "en":  "Scripture shows God hearing women who suffered from infertility, such as Sarah, Hannah and Elizabeth (Genesis 21:1-2; 1 Samuel 1:10-20; Luke 1:5-25). This novena, of modern composition and unknown authorship, invokes several saints (among them St. Gerard Majella, St. Colette and St. Raphael) to ask for the gift of a child. The Church teaches that a child is a gift and not a right (CCC 2378) and that physical infertility is not an absolute evil (CCC 2379). It has no specific approval and promises no results. Lot 69: daily prior context for petitions for fertility, preserving body and general note; no rights or approval established.",
+                      "pt":  "A Escritura mostra Deus atendendo mulheres que sofriam de esterilidade, como Sara, Ana e Isabel (Gn 21,1-2; 1Sm 1,10-20; Lc 1,5-25). Esta novena, de composição moderna e autor desconhecido, invoca vários santos (entre eles são Geraldo Majela, santa Coleta e são Rafael) para pedir o dom de um filho. A Igreja ensina que o filho é dom e não direito (CIC 2378) e que a esterilidade física não é um mal absoluto (CIC 2379). Não tem aprovação específica e não promete resultados. Lote 69: contexto prévio diário para os pedidos de fecundidade, preservando o corpo e a nota geral; não comprova direitos nem aprovação."
+                  },
+      "approval":  {
+                       "es":  "",
+                       "en":  "",
+                       "pt":  ""
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La infertilidad es una prueba dolorosa. Rezar es bueno, pero conviene acompañarlo de atención médica legítima y de acompañamiento espiritual. La Iglesia enseña que las técnicas que sustituyen el acto conyugal o separan fecundación y unión conyugal son ilícitas (CEC 2376-2377), pero anima a la medicina que ayuda al acto conyugal a ser fecundo. Si el hijo no llega, la fecundidad espiritual, el servicio y la adopción son caminos de generosidad (CEC 2379). No presente la espera como falta de fe; si hay tristeza profunda, acuda también a un profesional.",
+                           "en":  "Infertility is a painful trial. Prayer is good, but should be accompanied by legitimate medical care and spiritual accompaniment. The Church teaches that techniques that replace the conjugal act or separate fertilization from conjugal union are unlawful (CCC 2376-2377), but encourages medicine that helps the conjugal act be fruitful. If a child does not come, spiritual fruitfulness, service and adoption are paths of generosity (CCC 2379). Do not present the waiting as lack of faith; if sadness is deep, also seek a professional.",
+                           "pt":  "A infertilidade é uma provação dolorosa. Rezar é bom, mas convém acompanhar com atendimento médico legítimo e acompanhamento espiritual. A Igreja ensina que as técnicas que substituem o ato conjugal ou separam fecundação e união conjugal são ilícitas (CIC 2376-2377), mas incentiva a medicina que ajuda o ato conjugal a ser fecundo. Se o filho não vem, a fecundidade espiritual, o serviço e a adoção são caminhos de generosidade (CIC 2379). Não apresente a espera como falta de fé; se a tristeza for profunda, procure também um profissional."
+                       },
+      "sources":  [
+                      "Catecismo de la Iglesia Católica, 2373-2379",
+                      "Gn 21,1-2; 1 Sam 1; Lc 1,5-25",
+                      "Congregación para la Doctrina de la Fe, Donum vitae (1987)",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a6_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_6/iii_the_love_of_husband_and_wife.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"
+                  ]
   },
   {
     "id": "novena-por-las-almas-del-purgatorio",
@@ -3399,7 +3488,10 @@
     "sources": [
       "Catecismo de la Iglesia Católica, 1030-1032, 1471",
       "Enchiridion Indulgentiarum (1999), conc. 29 (fieles difuntos)",
-      "Calendario Romano General, 2 de noviembre"
+      "Calendario Romano General, 2 de noviembre",
+      "Manual of the Purgatorian Society, Redemptorist Fathers, Boston, 1907, pp.199–210; doble lectura del impreso, traduccion propia PT.",
+      "https://archive.org/download/ManualOfThePurgatorianSociety1907/ManualOfThePurgatorianSociety1907.pdf",
+      "https://santuariodelourdes.org.ar/pages/2_nov.html"
     ]
   },
   {

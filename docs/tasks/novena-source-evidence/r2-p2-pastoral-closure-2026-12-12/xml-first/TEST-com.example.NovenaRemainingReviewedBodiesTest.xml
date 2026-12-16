@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaRemainingReviewedBodiesTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:24:14.178Z" hostname="JOSE" time="1.268">
+  <properties/>
+  <testcase name="allReviewedDaysKeepExactRitualOrderAndRejectUnknownBodies" classname="com.example.NovenaRemainingReviewedBodiesTest" time="1.264"/>
+  <system-out><![CDATA[REMAINING_GUARD,001.json,novena-a-la-beata-chiara-badano,es,9,legacy_guard
+REMAINING_GUARD,001.json,novena-a-la-beata-chiara-badano,en,9,legacy_guard
+REMAINING_GUARD,001.json,novena-a-la-beata-chiara-badano,pt,9,legacy_guard
+REMAINING_GUARD,004.json,novena-a-la-medalla-milagrosa,es,9,legacy_guard
+REMAINING_GUARD,004.json,novena-a-la-medalla-milagrosa,en,9,legacy_guard
+REMAINING_GUARD,004.json,novena-a-la-medalla-milagrosa,pt,9,legacy_guard
+REMAINING_GUARD,006.json,novena-a-la-preciosa-sangre,en,9,legacy_guard
+REMAINING_GUARD,011.json,novena-a-la-virgen-de-la-caridad-de-cobre,en,9,written_guard
+REMAINING_GUARD,011.json,novena-a-la-virgen-de-la-caridad-de-cobre,pt,9,written_guard
+REMAINING_GUARD,016.json,novena-a-la-virgen-del-rosario,es,9,written_guard
+REMAINING_GUARD,031.json,novena-a-nuestra-senora-de-la-esperanza,es,9,legacy_guard
+REMAINING_GUARD,031.json,novena-a-nuestra-senora-de-la-esperanza,en,9,legacy_guard
+REMAINING_GUARD,031.json,novena-a-nuestra-senora-de-la-esperanza,pt,9,legacy_guard
+REMAINING_GUARD,055.json,novena-a-san-benito-de-nursia,es,9,written_guard
+REMAINING_GUARD,074.json,novena-a-san-francisco-de-asis,es,9,written_guard
+REMAINING_GUARD,074.json,novena-a-san-francisco-de-asis,en,9,written_guard
+REMAINING_GUARD,074.json,novena-a-san-francisco-de-asis,pt,9,written_guard
+REMAINING_GUARD,079.json,novena-a-san-gerardo-mayela,es,9,legacy_guard
+REMAINING_GUARD,079.json,novena-a-san-gerardo-mayela,en,9,legacy_guard
+REMAINING_GUARD,079.json,novena-a-san-gerardo-mayela,pt,9,legacy_guard
+REMAINING_GUARD,104.json,novena-a-san-judas-tadeo,es,9,legacy_guard
+REMAINING_GUARD,131.json,novena-a-san-roque,es,9,legacy_guard
+REMAINING_GUARD,131.json,novena-a-san-roque,en,9,legacy_guard
+REMAINING_GUARD,131.json,novena-a-san-roque,pt,9,legacy_guard
+REMAINING_GUARD,141.json,novena-a-santa-bernardita,es,9,legacy_guard
+REMAINING_GUARD,141.json,novena-a-santa-bernardita,en,9,legacy_guard
+REMAINING_GUARD,141.json,novena-a-santa-bernardita,pt,9,legacy_guard
+REMAINING_GUARD,195.json,novena-a-santa-teresita-del-nino-jesus,es,9,written_guard
+REMAINING_GUARD,195.json,novena-a-santa-teresita-del-nino-jesus,pt,9,legacy_guard
+REMAINING_GUARD,221.json,novena-de-abandono,es,9,legacy_guard
+REMAINING_GUARD,221.json,novena-de-abandono,en,9,legacy_guard
+REMAINING_GUARD,221.json,novena-de-abandono,pt,9,legacy_guard
+REMAINING_GUARD,243.json,novena-por-las-almas-del-purgatorio,en,9,written_guard
+REMAINING_GUARD,243.json,novena-por-las-almas-del-purgatorio,pt,9,written_guard
+REMAINING_GUARD,270.json,novena-a-nuestra-senora-de-suyapa,es,9,legacy_guard
+REMAINING_GUARD,270.json,novena-a-nuestra-senora-de-suyapa,en,9,legacy_guard
+REMAINING_GUARD,270.json,novena-a-nuestra-senora-de-suyapa,pt,9,legacy_guard
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

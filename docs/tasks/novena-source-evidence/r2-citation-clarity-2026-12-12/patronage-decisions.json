@@ -1,0 +1,50 @@
+[
+  {
+    "id": "novena-a-la-natividad-de-la-virgen-maria",
+    "file": "005.json",
+    "before": {
+      "es": "Santo patrón de Malta, Cuba, Filipinas, Kerala (India) y una mayor devoción a Nuestra Señora",
+      "en": "Patron saint of Malta, Cuba, Philippines, Kerala India, and for greater devotion to Our Lady",
+      "pt": "Novena da Natividade de Nossa Senhora"
+    },
+    "after": {
+      "es": "Intenciones de oración: Malta, Cuba, Filipinas, Kerala (India) y una mayor devoción a Nuestra Señora",
+      "en": "Prayer intentions: Malta, Cuba, the Philippines, Kerala (India), and greater devotion to Our Lady",
+      "pt": "Intenções de oração: Malta, Cuba, Filipinas, Kerala (Índia) e uma maior devoção a Nossa Senhora"
+    },
+    "reason": "Las intenciones ya figuran en la descripción trilingüe. La ficha de Intercede no acredita decretos de patronazgo de la Natividad. Se conserva la sugerencia devocional y se evita presentar como oficial una lista no verificada.",
+    "source": "https://catholicnovenaapp.com/novenas/nativity-of-mary-novena/"
+  },
+  {
+    "id": "novena-a-san-pedro-calungsod",
+    "file": "122.json",
+    "before": {
+      "es": "Santo patrón de la juventud filipina, los catecúmenos, los monaguillos, Filipinas, los trabajadores filipinos en el extranjero, Guam, los cebuanos, los bisayas, la arquidiócesis de Cebú, Pury, San Antonio, provincia de Quezon",
+      "en": "Patron saint of Filipino youth, catechumens, altar servers, the Philippines, Overseas Filipino Workers, Guam, Cebuanos, Visayans, Archdiocese of Cebu, Pury, San Antonio, Quezon Province",
+      "pt": "Novena a São Pedro Calungsod"
+    },
+    "after": {
+      "es": "Intenciones de oración: juventud filipina, catecúmenos, monaguillos, Filipinas, trabajadores filipinos en el extranjero, Guam, cebuanos, bisayas, arquidiócesis de Cebú, Pury, San Antonio y provincia de Quezon",
+      "en": "Prayer intentions: Filipino youth, catechumens, altar servers, the Philippines, overseas Filipino workers, Guam, Cebuanos, Visayans, the Archdiocese of Cebu, Pury, San Antonio and Quezon Province",
+      "pt": "Intenções de oração: juventude filipina, catecúmenos, coroinhas, Filipinas, trabalhadores filipinos no exterior, Guam, cebuanos, visaios, Arquidiocese de Cebu, Pury, Santo Antônio e província de Quezon"
+    },
+    "reason": "Se conservan las intenciones ya presentes en las descripciones. La homilía de canonización confirma el testimonio de Pedro pero no proclama esa lista de patronazgos. No se reabre la familia textual ni la reserva de 122.",
+    "source": "https://www.vatican.va/content/benedict-xvi/en/homilies/2012/documents/hf_ben-xvi_hom_20121021_canonizzazioni.html"
+  },
+  {
+    "id": "novena-a-santa-brigida-de-suecia",
+    "file": "143.json",
+    "before": {
+      "es": "Santo patrón de Europa, Suecia, las viudas y la buena muerte",
+      "en": "Patron saint of Europe, Sweden, Widows, holy death",
+      "pt": "Copadroeira da Europa, padroeira da Suécia, das viúvas e da boa morte"
+    },
+    "after": {
+      "es": "Copatrona de Europa; intenciones de oración: Suecia, las viudas y la buena muerte",
+      "en": "Co-patroness of Europe; prayer intentions: Sweden, widows and a holy death",
+      "pt": "Copadroeira da Europa; intenções de oração: Suécia, viúvas e boa morte"
+    },
+    "reason": "Spes aedificandi (1-X-1999) proclama a Brígida copatrona de Europa, no patrona única. La procedencia ya lo registra. Los otros títulos no se acreditan mediante este documento; se conservan como intenciones. No se modifica la reactivación ratificada ni la oración.",
+    "source": "https://www.vatican.va/content/john-paul-ii/es/motu_proprio/documents/hf_jp-ii_motu-proprio_01101999_co-patronesses-europe.html"
+  }
+]

@@ -1,0 +1,32 @@
+# Encargo de cierre ampliado — LOT43
+
+Jose autoriza continuar el plan de las seis fases y asignar al coordinador tareas largas y complejas. Se reciben A 7405b45b, B 1db6bef5 y C d73b331f. Base R2 2ebc32bc: los 14 defectos de ciclos exactos de C11 ya están corregidos (26/26 dirigidas). No repetir ese trabajo.
+
+## Prioridad 1 — fases 1/2: completar fuentes y ediciones
+
+1. **122**: localizar el tramo final de D8 de la misma familia (Manila 2012, parroquias, impresos o folleto completo); cotejar todas las nueve peticiones y su cierre, no reconstruir la frase por intuición. Verificar traducciones del candidato A y preparar diff preciso.
+2. **096**: localizar testigo reutilizable sin condición comercial incompatible, y resolver exactamente la rúbrica ambigua. Registrar alcance de autorización explícita, sin inferir que una copia sin aviso tiene permiso.
+3. **132**: recuperar edición primaria de Afonso Cláudio y versión bíblica, corroborar erratas y derechos; revisar independientemente variante Mártires como alternativa separada. No intercambiar familias.
+4. **015/161/176/178**: búsqueda bibliográfica histórica profunda (BNP/BNDigital, catálogos y facsímiles) con edición, página, fecha, titular, estructura y comparación. Resolver bloqueos concretos; no reentregar variantes 1747/2015 ya registradas.
+5. **033/077/151**: convertir crítica B en candidatos separados: D4 Larkin, nueve párrafos Santagada y nueve invocaciones Cristina. Cotejar cada idioma, identificar traductor y atribución; si no hay fuente legítimamente reutilizable, dejar informe de bloqueo.
+6. **025/104/189/195**: crítica exhaustiva de cada día y lengua, incluidas lecturas omitidas, frase D9 Rita y rúbrica/variante de Teresita. Entregar diferencias exactas, notas y propuestas de enlace veraces. No convertir candidatos parciales en completos.
+7. Revisar las ocho meditaciones PT 210 contra CNP/Oremus, contexto de mortificación, libertad y bautismo; comprobar que el cuerpo no impone daño. Identificar edición histórica si existe, separar comentario editorial. Revisar 240 solo por riesgos nuevos: no repetir la recuperación A/B.
+
+## Prioridad 2 — fases 3/4: crítica lingüística y pastoral
+
+8. **127**: cotejo independiente de cada uno de los 18 cuerpos ES/EN con PT, por pasaje, incluidas referencias de las bienaventuranzas; cotejar los nueve PT con testigo brasileño. Proponer correcciones precisas, no atribuir traducciones a Deeter. Comprobar patronazgo, memoria y arte; entregar matriz diaria de 27 registros.
+9. **143/215/222/270/274**: contrastar traducciones propias con original facsimilar, preservar decisiones de Jose (143 reactivada, 270 adoptada, 274 laguna no inventada), sin reabrir por mera repetición. Revisar registros, errores materiales y distinguir enmienda de variante.
+10. Elaborar inventario de todos los 264 IDs sobre promesas/indulgencias, atribuciones y pasajes doctrinales o pastorales materiales. Priorizar salud, sufrimiento, coerción, antijudaísmo, superstición y garantías. Una fila por ID, referencias de día/idioma, evidencia, disposición concreta y casos que requieren revisión competente; no otorgar aprobación eclesial.
+11. Proponer resolución documentada de 232 sin activarla ni alterar historia; revisar 005/189/122/143 contra documentos magisteriales pertinentes, con referencias verificables y límites de competencia. No contactar a autoridades ni titulares sin autorización.
+12. Reconciliar las 792 filas de matriz con informes reales de cotejo y derechos (no cambiar archivos activos): separar cotejo previo, testigo moderno, fidelidad interlingüística, permiso público/individual y revisión integral. Preparar tabla de evidencias y pendientes por ID y lengua; no certificar por inventario ni por igualdad de hashes.
+
+## Prioridad 3 — fases 5/6: funcionalidad e integración
+
+13. Confirmar instrumentalmente el fallo real probable de RosaryLandscapeSheet (rectángulo picker/viewport y capturas 891x411 y 800x360), preparar corrección mínima en checkout propio y pruebas. Para los cinco tests obsoletos, preparar pruebas positivas de identidad única Catholic1, basadas en especificación vigente (incluido alias legacy), no aumentar umbrales sin medir ni eliminar cobertura. Mantener vertical y accesibilidad. Entregar diff separado y resultados bajo mutex Gradle; no integrar oficialmente sin protocolo.
+14. Auditar **todas** las rúbricas restantes fuera de ciclos exactos, por día e idioma: 084 ES, 085/125/233 EN, 177/139 PT primero; localizar fórmulas completas, repetición parcial, etiquetas multilínea, recitaciones opcionales y riesgo de duplicación. Preparar inventario ejecutable y candidatos de regla con guardas y negativos. Para 060 conservar atribución visible/procedencia, excluir de audio solo si se acredita; para 238 proponer diseño explícito de oración opcional que no imponga ni marque cumplimiento automático. No alterar cuerpo sin prueba de fidelidad.
+15. Auditoría de regresión de 2ebc32bc y lotes posteriores: progreso, restauración de contador, cambio de idioma/jornada, interrupción de TTS, backup/restore, duración de novenas largas, exclusiones históricas, accesibilidad y enlaces. Entregar pruebas dirigidas reproducibles y defecto confirmado por método; no suite completa.
+16. Preparar expediente final de integración por fase: criterio, evidencia exacta, responsable, bloqueo y prueba de aceptación. Incluir revisión de árbol final, identidad/firmas de producción, ruta de pruebas físicas (si hay dispositivo autorizado), política de versión/release y verificación posterior. No firmar, reservar versión, publicar ni modificar rama oficial por este encargo. No declarar fase cerrada si falta evidencia.
+
+## Protocolo
+
+Entregas parciales por frente y prioridad, con candidatos independientes y hashes/base. Cotejar R2 vigente antes de cada propuesta; no sobrescribir los cambios de Chaty. Conservar 012/262/263/267/268/269/271/276, IDs, fechas, jornadas, intenciones y progreso; 232 suspendida. Separar evidencia de inferencia, variante de restitución, y permiso público de permiso individual. Las condiciones de licencia importan incluso si hay copia sin aviso. Mantener responsabilidad de integración oficial del coordinador. Chaty trabaja en las restituciones 240/210 y revisión de candidatos; no duplicar implementación de esas tareas. Cada informe debe distinguir pruebas realmente ejecutadas de las citadas. Si un frente queda bloqueado, entregar lo que ya esté comprobado y pasar al siguiente.

@@ -1,0 +1,17 @@
+# Lote 63 — contexto pastoral y corrección lingüística
+
+Fecha: 12-XII-2026. Base exacta: 16c0b6670b2e4430fe6667d2b1810d0366ede5ce.
+
+## Decisiones
+- 002 Divina Misericordia: D1, D7, D8 y D9, notas previas ES/EN/PT sobre revelaciones privadas, esperanza y presunción, purgatorio e indulgencias, y la expresión de última esperanza. CEC 67, 2091–2092, 2111, 1030–1032, 1471–1479. Las locuciones, oración, meditación y variantes de la Coronilla permanecen intactas. No se presume autorización del Diario ni equivalencia de las versiones.
+- 199 Santo Domingo: dos correcciones gramaticales EN repetidas en las nueve jornadas (18 loci), tanto en prayer como en su copia meditation: "Benefactor, implore" a "Benefactor, to implore"; "and were most tenderly loved" a "and wert most tenderly loved". La transcripción secundaria del Dominican Manual (Dublín, 1913, pp. 382–383, Manualist Press, URL en procedencia) corrobora la segunda cláusula; no se ha inspeccionado su facsímil ni se acredita identidad integral. Ascension proporciona otro testigo de la familia; no se inserta su texto. Nota previa trilingüe sobre Providencia y mal moral (CEC 311–312), en todas las jornadas.
+- 192 Santa Teresa de Ávila: ES D2 concordancia "todas las criaturas" y D9 tilde "mí"; notas previas solo ES D2 (dignidad humana, CEC 1700–1706) y D6 (intercesión y gracia, CEC 956, 1996). Las fórmulas históricas se mantienen y no se inventa orden ni cantidad a partir del cuantificador compartido. EN/PT tienen otra recensión y conservan su único ciclo FHG ya acreditado.
+- No se modifican las ocho exclusiones, el índice, jornadas, intención, historial, fechas ni otras combinaciones. 20 loci (no 40 por duplicación prayer/meditation), 41 notas día/idioma, 81 cuerpos comprobados. No se incrementa la cobertura ritual.
+
+## Reproducción y evidencia
+En raíz, ejecutar ReviewContext.ps1 -Verify mediante ScriptBlock desde UTF-8. Reconstruye desde el blob de base y compara todos los bytes de los activos, dos procedencias, fixture, matriz y CSV de evidencia. Modifica solo nueve filas de matriz (hash); siete filas reciben fuentes y acción editorial. Los 792 permisos siguen no_inspeccionado y certificaciones no_certificado. La evidencia de 192 EN/PT sigue anclada al hash histórico, y se cotejan los cuerpos actuales exactos; no se relajan guardas ni se reemplazan XML. El verificador de 272 admite exclusivamente los sucesores exactos del fixture y matriz y reproduce el original del lote 60.
+
+RunTargetedTests.ps1 -Run review (nombre nuevo) ejecuta assembleDebug y doce clases focalizadas bajo Global\CatholicHermesGradle. Primera compilación (first, exit 1, 0 XML) falló por dos expresiones when no exhaustivas en el test nuevo; se sustituyeron los alias por constantes enum en sus ramas. retry: sesión 67481, exit 0, 48/48 métodos, 12 XML originales, 9 marcadores. Captura PT D8 a 320dp/130% inspeccionada: nota separada legible, desplazable, dock accesible; no prueba audio físico. VerifyLot63.ps1 -Runs @('first','retry'): sesión 1514, exit 0, reconstrucción exacta y cadena acumulada, 256 activos cotejados, 264 fixture, 792 matriz, 18 omisiones + 14 enlaces. Cobertura ordinaria 580/582; especial 18/18 (1302 jornadas). Sin derechos nuevos, crítica independiente ni autorización de publicación.
+
+Matriz: 39c73fb561d90bd03320c8d3fa7e8452e0b13129ad95bff15d1e5144057b4e33.
+Fixture: 667f7875a41da770ca3d7784f327e8ce67350cc0f06742df863aff9e85dc0fdc.

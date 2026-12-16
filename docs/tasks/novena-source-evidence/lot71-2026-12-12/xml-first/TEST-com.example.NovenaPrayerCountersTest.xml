@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaPrayerCountersTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-12T14:52:19.812Z" hostname="JOSE" time="1.181">
+  <properties/>
+  <testcase name="writtenPrayersHaveAControlAtEachExactParagraph" classname="com.example.NovenaPrayerCountersTest" time="0.742"/>
+  <testcase name="longDevotionsRetainTheirOwnCounts" classname="com.example.NovenaPrayerCountersTest" time="0.188"/>
+  <testcase name="additionalRubricsRespectEveryDayAndLanguage" classname="com.example.NovenaPrayerCountersTest" time="0.13"/>
+  <testcase name="restoredCountsRequireMatchingEditionDayLanguageAndBounds" classname="com.example.NovenaPrayerCountersTest" time="0.024"/>
+  <testcase name="unknownOrChangedRubricsAreNotGuessed" classname="com.example.NovenaPrayerCountersTest" time="0.003"/>
+  <testcase name="completeEditionLinksAreLanguageSpecificAndAvailableEveryDay" classname="com.example.NovenaPrayerCountersTest" time="0.023"/>
+  <testcase name="rubricsRespectLocalLanguageVariants" classname="com.example.NovenaPrayerCountersTest" time="0.026"/>
+  <testcase name="avellinoHasThreeIndependentCycles" classname="com.example.NovenaPrayerCountersTest" time="0.019"/>
+  <testcase name="additionalCountersKeepRitualOrderAndRejectBrokenSequences" classname="com.example.NovenaPrayerCountersTest" time="0.017"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

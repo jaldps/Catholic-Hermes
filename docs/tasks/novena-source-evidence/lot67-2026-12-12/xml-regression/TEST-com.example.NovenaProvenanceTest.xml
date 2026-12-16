@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaProvenanceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T12:55:25.986Z" hostname="JOSE" time="0.748">
+  <properties/>
+  <testcase name="everyIndexIdHasExactlyOneProvenanceEntryAndNoStrays" classname="com.example.NovenaProvenanceTest" time="0.71"/>
+  <testcase name="rawKindAndStatusValuesAreValid" classname="com.example.NovenaProvenanceTest" time="0.012"/>
+  <testcase name="provenanceContentIsCompleteAndConsistent" classname="com.example.NovenaProvenanceTest" time="0.021"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.RosarySessionSaverTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T12:57:25.760Z" hostname="JOSE" time="3.599">
+  <properties/>
+  <testcase name="tabIndexesZeroAndOneAreUnchangedAndTwoIsOther" classname="com.example.RosarySessionSaverTest" time="3.111"/>
+  <testcase name="fiveValueSessionsSavedBeforeOtherChapletsStillRestore" classname="com.example.RosarySessionSaverTest" time="0.053"/>
+  <testcase name="pickingAChapletStartsItAndRepickingKeepsItsPlace" classname="com.example.RosarySessionSaverTest" time="0.052"/>
+  <testcase name="storedSessionsOfBothGenerationsLoad" classname="com.example.RosarySessionSaverTest" time="0.1"/>
+  <testcase name="otherChapletSessionRoundTrips" classname="com.example.RosarySessionSaverTest" time="0.033"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

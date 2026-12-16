@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaR2ReaderCaptureTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T23:21:12.365Z" hostname="JOSE" time="89.354">
+  <properties/>
+  <testcase name="frassatiPortugueseEnd" classname="com.example.NovenaR2ReaderCaptureTest" time="26.767"/>
+  <testcase name="sebastianPortugueseEnd" classname="com.example.NovenaR2ReaderCaptureTest" time="17.162"/>
+  <testcase name="ritaFifthDayLinksPortugueseWitnessWithoutRecordingProgress" classname="com.example.NovenaR2ReaderCaptureTest" time="14.808"/>
+  <testcase name="suyapaPortugueseEnd" classname="com.example.NovenaR2ReaderCaptureTest" time="15.206"/>
+  <testcase name="anneContextPrecedesListeningAtLargeText" classname="com.example.NovenaR2ReaderCaptureTest" time="15.154"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

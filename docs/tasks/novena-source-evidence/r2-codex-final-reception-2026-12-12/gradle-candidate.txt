@@ -1,0 +1,5 @@
+start_utc=2026-12-12T17:51:10.4020630Z
+end_utc=2026-12-12T17:55:19.0351084Z
+exit_code=0
+command=gradlew.bat :app:assembleDebug :app:testDebugUnitTest --tests com.example.RosaryLandscapeSheetTest --tests com.example.RosaryInsetsMainAppTest --tests com.example.LandscapeModalTest --no-configuration-cache --max-workers=1 --console=plain
+xml_count=3

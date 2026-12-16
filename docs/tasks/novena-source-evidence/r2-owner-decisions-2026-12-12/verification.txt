@@ -1,0 +1,2 @@
+Tests: 76 latest methods in 28 classes passed; 116 executions, 11 historical failures preserved; 42 XML; 9 captures; 825 named-only day-language controls verified.
+Owner decisions: 264 entries, 3224 historical days, 792 rows, 256 scoped hashes, 768 pairs, 13 body asset deltas, 8 protected hashes/H flags, 32 historical reserve decisions reconciled. Historical ritual credit unchanged; new functional controls separately evidenced.

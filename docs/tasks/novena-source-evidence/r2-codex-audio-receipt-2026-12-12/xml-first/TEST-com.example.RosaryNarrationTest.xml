@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.RosaryNarrationTest" tests="19" skipped="0" failures="0" errors="0" timestamp="2026-12-12T17:32:54.216Z" hostname="JOSE" time="0.133">
+  <properties/>
+  <testcase name="playStartsSpeakingAndPauseStopsIt" classname="com.example.RosaryNarrationTest" time="0.012"/>
+  <testcase name="engineReadyRespeaksTheCurrentPrayer" classname="com.example.RosaryNarrationTest" time="0.0"/>
+  <testcase name="singlePartPlaysThenGoesSilent" classname="com.example.RosaryNarrationTest" time="0.012"/>
+  <testcase name="everyStepChangeSpeaksWhileTheModeIsOn" classname="com.example.RosaryNarrationTest" time="0.0"/>
+  <testcase name="tapHitsTheNearestBeadWithinSlopOnly" classname="com.example.RosaryNarrationTest" time="0.02"/>
+  <testcase name="anErrorInAMiddleChunkDoesNotCutTheRestOfTheQueue" classname="com.example.RosaryNarrationTest" time="0.001"/>
+  <testcase name="terminatedChunksCannotReplaceTheCurrentHighlightOrReportAnotherFailure" classname="com.example.RosaryNarrationTest" time="0.0"/>
+  <testcase name="controllerRunsCommandsInOrder" classname="com.example.RosaryNarrationTest" time="0.053"/>
+  <testcase name="refusedRequestForTheOnlyPartEndsPlaying" classname="com.example.RosaryNarrationTest" time="0.0"/>
+  <testcase name="staleCallbacksFromAStoppedRecitationAreIgnored" classname="com.example.RosaryNarrationTest" time="0.0"/>
+  <testcase name="narrationSurvivesChangingMysterySetDevotionLanguageAndVoice" classname="com.example.RosaryNarrationTest" time="0.001"/>
+  <testcase name="leavingTheScreenStopsTheVoiceAndGoesIdle" classname="com.example.RosaryNarrationTest" time="0.001"/>
+  <testcase name="stopClearsEverythingAndLateDoneCannotRevive" classname="com.example.RosaryNarrationTest" time="0.0"/>
+  <testcase name="idleIgnoresEverythingExceptPlay" classname="com.example.RosaryNarrationTest" time="0.015"/>
+  <testcase name="dragEndSelectsTheLandedBeadOrSnapsBack" classname="com.example.RosaryNarrationTest" time="0.007"/>
+  <testcase name="blankInitialTextMeansNothingHighlighted" classname="com.example.RosaryNarrationTest" time="0.001"/>
+  <testcase name="dialogueHighlightMovesFromLeaderToResponseAndEndsOnLastChunk" classname="com.example.RosaryNarrationTest" time="0.0"/>
+  <testcase name="retiredMixedPartCannotStopTheQueueDuringTheBreath" classname="com.example.RosaryNarrationTest" time="0.0"/>
+  <testcase name="anEqualTargetIsNotSpokenTwice" classname="com.example.RosaryNarrationTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NarrationPlaybackTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-12T17:32:47.250Z" hostname="JOSE" time="5.915">
+  <properties/>
+  <testcase name="focusLossStopsNarrationAndContinueSpeaksTheSamePartAgain" classname="com.example.NarrationPlaybackTest" time="4.743"/>
+  <testcase name="serviceStartsWithRecitationAndStopsAfterStop" classname="com.example.NarrationPlaybackTest" time="0.069"/>
+  <testcase name="lastNarratingManagerOwnsTheNotificationControls" classname="com.example.NarrationPlaybackTest" time="0.042"/>
+  <testcase name="becomingNoisyStopsNarration" classname="com.example.NarrationPlaybackTest" time="0.073"/>
+  <testcase name="focusLossKeepsTitleAndMarksInterruptedForTheNotification" classname="com.example.NarrationPlaybackTest" time="0.04"/>
+  <testcase name="focusIsRequestedOnSpeakAndAbandonedOnStop" classname="com.example.NarrationPlaybackTest" time="0.042"/>
+  <testcase name="pauseFromNotificationOrLockScreenIsAnInterruption" classname="com.example.NarrationPlaybackTest" time="0.041"/>
+  <testcase name="serviceShowsMediaNotificationInForeground" classname="com.example.NarrationPlaybackTest" time="0.224"/>
+  <testcase name="titleNamesTheContentAndDoesNotOutliveIt" classname="com.example.NarrationPlaybackTest" time="0.035"/>
+  <testcase name="sleepTimerPersistsAndStopsNarration" classname="com.example.NarrationPlaybackTest" time="0.21"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Intent = Intent { act=android.media.AUDIO_BECOMING_NOISY }; Matching wrappers: [Wrapper[receiver=[com.example.data.audio.LiturgicalTtsManager$registerNoisy$receiver$1@33800a85], context=[android.app.ContextImpl@7ac7f3f9], intentFilter=[android.content.IntentFilter@be25a04]]]
+]]></system-err>
+</testsuite>

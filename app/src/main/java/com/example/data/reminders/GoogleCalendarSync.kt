@@ -28,11 +28,18 @@ object GoogleCalendarSync {
         arrayOf(CalendarContract.Events.CALENDAR_ID),"${CalendarContract.Events.DELETED} = 0",null,null
     )?.use { if(it.moveToFirst())it.getLong(0) else null }
 
-    /** A stable provider-side marker makes retries safe even if saving the local event ID failed. */
-    private fun existingManagedEvent(context: Context, calendarId: Long, marker: String): Long? =
-        context.contentResolver.query(CalendarContract.Events.CONTENT_URI,arrayOf(CalendarContract.Events._ID),
-            "${CalendarContract.Events.CALENDAR_ID} = ? AND ${CalendarContract.Events.CUSTOM_APP_PACKAGE} = ? AND ${CalendarContract.Events.CUSTOM_APP_URI} = ? AND ${CalendarContract.Events.DELETED} = 0",
-            arrayOf(calendarId.toString(),context.packageName,marker),CalendarContract.Events._ID+" ASC")
+    private val managedSelection =
+        "${CalendarContract.Events.CALENDAR_ID} = ? AND ${CalendarContract.Events.CUSTOM_APP_PACKAGE} = ? AND ${CalendarContract.Events.CUSTOM_APP_URI} = ? AND ${CalendarContract.Events.DELETED} = 0"
+
+    private fun managedArgs(context: Context, calendarId: Long, marker: String) =
+        arrayOf(calendarId.toString(), context.packageName, marker)
+
+    /** Validate ownership even for a cached ID; provider IDs alone can be reused. */
+    private fun existingManagedEvent(context: Context, calendarId: Long, marker: String, eventId: Long? = null): Long? =
+        context.contentResolver.query(
+            eventId?.let { ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, it) } ?: CalendarContract.Events.CONTENT_URI,
+            arrayOf(CalendarContract.Events._ID), managedSelection, managedArgs(context, calendarId, marker),
+            CalendarContract.Events._ID+" ASC")
             ?.use { if(it.moveToFirst())it.getLong(0) else null }
 
     fun syncReminder(context: Context, reminder: DevotionReminder, hour: Int, minute: Int, language: String,
@@ -49,11 +56,11 @@ object GoogleCalendarSync {
             put(CalendarContract.Events.CUSTOM_APP_PACKAGE,context.packageName)
             put(CalendarContract.Events.CUSTOM_APP_URI,marker)
         }
-        val existing=existingEventId?.takeIf {calendarForEvent(context,it)==calendarId}
+        val existing=existingEventId?.let {existingManagedEvent(context,calendarId,marker,it)}
             ?: existingManagedEvent(context,calendarId,marker)
         val eventId=if(existing!=null) {
             val count=context.contentResolver.update(ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI,existing),
-                values,"${CalendarContract.Events.CALENDAR_ID} = ? AND ${CalendarContract.Events.DELETED} = 0",arrayOf(calendarId.toString()))
+                values,managedSelection,managedArgs(context,calendarId,marker))
             if(count<=0)return null
             existing
         } else {

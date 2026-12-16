@@ -58,70 +58,65 @@
     ]
   },
   {
-    "id": "novena-a-nuestra-senora-de-suyapa",
-    "status": "pastoral_review",
-    "origin": {
-      "es": "Fuente: Conferencia Episcopal de Honduras, «Novena a la Virgen» (https://www.conferenciaepiscopaldehonduras.com/novena-a-la-virgen), consultada el 15-XI-2026. ES: transcripción fiel; EN/PT: traducción fiel. Derechos: Conferencia Episcopal de Honduras («©2026 Conferencia Episcopal de Honduras»). Se reproducen las oraciones iniciales, la reflexión y las peticiones de cada día y los textos del papa Francisco para el Jubileo 2025, conservados tal cual. Las Letanías Lauretanas y el «Bajo tu amparo» finales, que la página pone tras el día 9, se añaden al final de la oración del día 9.",
-      "en": "Source: Conference of Bishops of Honduras, “Novena a la Virgen” (https://www.conferenciaepiscopaldehonduras.com/novena-a-la-virgen), consulted 15 November 2026. ES: faithful transcription; EN/PT: faithful translation. Rights: Conference of Bishops of Honduras (“©2026 Conferencia Episcopal de Honduras”). Reproduced: the opening prayers, each day’s reflection and petitions, and the texts of Pope Francis for the 2025 Jubilee, kept as they are. The Litany of Loreto and the closing “Bajo tu amparo,” which the page places after day 9, are added at the end of day 9’s prayer.",
-      "pt": "Fonte: Conferência Episcopal de Honduras, «Novena a la Virgen» (https://www.conferenciaepiscopaldehonduras.com/novena-a-la-virgen), consultada em 15-XI-2026. ES: transcrição fiel; EN/PT: tradução fiel. Direitos: Conferência Episcopal de Honduras («©2026 Conferencia Episcopal de Honduras»). Reproduzem-se as orações iniciais, a reflexão e as petições de cada dia e os textos do papa Francisco para o Jubileu 2025, conservados tal qual. As Letanias Lauretanas e o «Bajo tu amparo» finais, que a página põe após o dia 9, acrescentam-se no fim da oração do dia 9."
-    },
-    "history": {
-      "es": "Nuestra Señora de Suyapa es una pequeña imagen de la Inmaculada Concepción venerada en la basílica de Suyapa, en Tegucigalpa (Honduras). Según la tradición popular, fue hallada en 1747 por Alejandro Colindres; el relato varía según las fuentes y pertenece a la tradición piadosa. La devoción creció desde entonces hasta convertirse en la principal del país. Su fiesta se celebra el 3 de febrero, aniversario tradicional del hallazgo. La novena sigue la costumbre cristiana de nueve días de oración antes de la fiesta. Revisión 2026-12-09: los bloques ya conservados se reúnen una sola vez en el orden devocional para el lector y la narración; sin incorporar nuevas lecturas de otra edición.",
-      "en": "Our Lady of Suyapa is a small image of the Immaculate Conception venerated in the basilica of Suyapa, in Tegucigalpa (Honduras). According to popular tradition it was found in 1747 by Alejandro Colindres; the account varies among sources and belongs to pious tradition. The devotion has grown since then to become the foremost in the country. Her feast is celebrated on February 3, the traditional anniversary of the finding. The novena follows the Christian custom of nine days of prayer before the feast. Review 2026-12-09: previously retained sections are assembled once in devotional order for reading and narration; no readings from another edition were added.",
-      "pt": "Nossa Senhora de Suyapa é uma pequena imagem da Imaculada Conceição venerada na basílica de Suyapa, em Tegucigalpa (Honduras). Segundo a tradição popular, foi encontrada em 1747 por Alejandro Colindres; o relato varia conforme as fontes e pertence à tradição piedosa. A devoção cresceu desde então até se tornar a principal do país. Sua festa é celebrada em 3 de fevereiro, aniversário tradicional do achado. A novena segue o costume cristão de nove dias de oração antes da festa. Revisão 2026-12-09: os blocos já conservados são reunidos uma única vez na ordem devocional para leitura e narração; não foram acrescentadas leituras de outra edição."
-    },
-    "approval": {
-      "es": "Declarada patrona de Honduras por Pío XI en 1925; fiesta el 3 de febrero.",
-      "en": "Declared patroness of Honduras by Pius XI in 1925; feast on February 3.",
-      "pt": "Declarada padroeira de Honduras por Pio XI em 1925; festa em 3 de fevereiro."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Los textos del papa Francisco se reproducen tal cual, como cita de la fuente, no como formación doctrinal propia de esta app. La intercesión de María depende enteramente de Cristo, único Mediador (CEC 970).",
-      "en": "Pope Francis’s texts are reproduced as they are, as a quotation from the source, not as this app’s own doctrinal formation. Mary’s intercession depends entirely on Christ, the one Mediator (CCC 970).",
-      "pt": "Os textos do papa Francisco reproduzem-se tal qual, como citação da fonte, não como formação doutrinal própria deste aplicativo. A intercessão de Maria depende inteiramente de Cristo, único Mediador (CIC 970)."
-    },
-    "sources": [
-      {
-        "Length": 188
-      },
-      {
-        "Length": 65
-      },
-      {
-        "Length": 69
-      },
-      {
-        "Length": 99
-      }
-    ]
+      "id":  "novena-a-nuestra-senora-de-suyapa",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Edición compuesta ratificada el 11-12-2026: jornadas de Novena a la Virgen de Suyapa, Suyapa Medios, 2026, 279.º aniversario, con preparatoria extensa atestiguada en la edición de 2025. ES: transcripción del expediente; EN/PT: traducciones propias, no oficiales. Los cierres marianos se repiten los nueve días. No se atribuye la forma compuesta al folleto 2026. Permisos declarados por el propietario del proyecto; documentación individual no inspeccionada.",
+                     "en":  "Composite edition ratified 11 December 2026: daily texts from Novena a la Virgen de Suyapa, Suyapa Medios, 2026, 279th anniversary, with the longer preparatory prayer attested in 2025. Spanish transcription from the dossier; English and Portuguese are our own translations, not official versions. Marian closing prayers recur all nine days. The composite form is not attributed to the 2026 booklet. Permissions declared by the project owner; individual documents not inspected.",
+                     "pt":  "Edição composta ratificada em 11-12-2026: jornadas da Novena a la Virgen de Suyapa, Suyapa Medios, 2026, 279.º aniversário, com preparatória extensa atestada em 2025. ES: transcrição do expediente; EN/PT: traduções próprias, não oficiais. As orações marianas finais repetem-se nos nove dias. A forma composta não é atribuída ao folheto de 2026. Autorizações declaradas pelo titular do projeto; documentos individuais não inspecionados."
+                 },
+      "history":  {
+                      "es":  "Nuestra Señora de Suyapa es una pequeña imagen de la Inmaculada Concepción venerada en la basílica de Suyapa, en Tegucigalpa (Honduras). Según la tradición popular, fue hallada en 1747 por Alejandro Colindres; el relato varía según las fuentes y pertenece a la tradición piadosa. La devoción creció desde entonces hasta convertirse en la principal del país. Su fiesta se celebra el 3 de febrero, aniversario tradicional del hallazgo. La novena sigue la costumbre cristiana de nueve días de oración antes de la fiesta.",
+                      "en":  "Our Lady of Suyapa is a small image of the Immaculate Conception venerated in the basilica of Suyapa, in Tegucigalpa (Honduras). According to popular tradition it was found in 1747 by Alejandro Colindres; the account varies among sources and belongs to pious tradition. The devotion has grown since then to become the foremost in the country. Her feast is celebrated on February 3, the traditional anniversary of the finding. The novena follows the Christian custom of nine days of prayer before the feast.",
+                      "pt":  "Nossa Senhora de Suyapa é uma pequena imagem da Imaculada Conceição venerada na basílica de Suyapa, em Tegucigalpa (Honduras). Segundo a tradição popular, foi encontrada em 1747 por Alejandro Colindres; o relato varia conforme as fontes e pertence à tradição piedosa. A devoção cresceu desde então até se tornar a principal do país. Sua festa é celebrada em 3 de fevereiro, aniversário tradicional do achado. A novena segue o costume cristão de nove dias de oração antes da festa."
+                  },
+      "approval":  {
+                       "es":  "Declarada patrona de Honduras por Pío XI en 1925; fiesta el 3 de febrero.",
+                       "en":  "Declared patroness of Honduras by Pius XI in 1925; feast on February 3.",
+                       "pt":  "Declarada padroeira de Honduras por Pio XI em 1925; festa em 3 de fevereiro."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Mater Populi fidelis es una nota del Dicasterio para la Doctrina de la Fe aprobada por León XIV; el folleto conserva extractos. María intercede subordinada a Cristo (CEC 970). El relato del hallazgo pertenece a la tradición piadosa; no se garantiza un resultado. D4, D5 y D7: aclaraciones separadas de los nn. 22, 28 y 38 de Mater Populi fidelis; se preservan literalmente los extractos del folleto y la edición ratificada.",
+                           "en":  "Mater Populi fidelis is a note of the Dicastery for the Doctrine of the Faith approved by Leo XIV; the booklet contains extracts. Mary intercedes in dependence on Christ (CCC 970). The finding account belongs to pious tradition; no outcome is guaranteed. D4, D5 and D7: separate clarifications of nos. 22, 28 and 38 of Mater Populi fidelis; the booklet excerpts and ratified edition remain verbatim.",
+                           "pt":  "Mater Populi fidelis é nota do Dicastério para a Doutrina da Fé aprovada por Leão XIV; o folheto contém trechos. Maria intercede subordinada a Cristo (CIC 970). O relato do achado pertence à tradição piedosa; não se garante resultado. D4, D5 e D7: esclarecimentos separados dos nn. 22, 28 e 38 de Mater Populi fidelis; preservam-se literalmente os trechos do folheto e a edição ratificada."
+                       },
+      "sources":  [
+                      "Suyapa Medios, Novena a la Virgen de Suyapa 2026, folleto del 279 aniversario. https://www.yumpu.com/es/document/view/70905429/novena-suyapa-2026",
+                      "Suyapa Medios, publicación de la novena 2025. https://www.suyapamedios.hn/blog/actualidad-4/novena-a-la-virgen-de-suyapa-2025-7534",
+                      "Novena a la Virgen de Suyapa 2025, testigo textual de la oración preparatoria. https://www.studocu.com/latam/document/universidad-pedagogica-nacional-francisco-morazan/lectoescritura/novena-a-la-virgen-de-suyapa-2025-oraciones-y-reflexiones-diarias/129988115",
+                      "Dicasterio para la Doctrina de la Fe, Mater Populi fidelis, 4-11-2025. https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_sp.html",
+                      "Catecismo de la Iglesia Católica, 970. https://www.vatican.va/archive/catechism_sp/p123a9p6_sp.html",
+                      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_en.html",
+                      "https://www.vatican.va/roman_curia/congregations/cfaith/documents/rc_ddf_doc_20251104_mater-populi-fidelis_po.html"
+                  ]
   },
   {
     "id": "novena-al-senor-de-los-milagros",
@@ -181,70 +176,77 @@
     ]
   },
   {
-    "id": "novena-al-divino-nino-jesus-del-20-de-julio",
-    "status": "pastoral_review",
-    "origin": {
-      "es": "Fuente: EWTN, «Novena al Divino Niño 2022» (https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022), consultada el 15-XI-2026. ES: transcripción fiel; EN/PT: traducción fiel. Derechos: EWTN Inc. («© 2026 EWTN Inc. Todos los derechos reservados.»). Se reproduce la Palabra de Dios, la reflexión, el propósito, la oración comunitaria, los gozos y la oración final de cada día. Fuente alternativa no utilizada: el PDF del santuario (irp.cdn-website.com), para no mezclar dos textos. Día 1: se corrige una errata de la fuente. La cita corresponde a 1 Jn 4,9.",
-      "en": "Source: EWTN, “Novena al Divino Niño 2022” (https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022), consulted 15 November 2026. ES: faithful transcription; EN/PT: faithful translation. Rights: EWTN Inc. (“© 2026 EWTN Inc. Todos los derechos reservados.”). Reproduced: the Word of God, the reflection, the resolution, the community prayer, the praises and the final prayer of each day. Alternative source not used: the sanctuary PDF (irp.cdn-website.com), so as not to mix two texts. Day 1 corrects a misprint in the source. The passage is 1 John 4:9.",
-      "pt": "Fonte: EWTN, «Novena al Divino Niño 2022» (https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022), consultada em 15-XI-2026. ES: transcrição fiel; EN/PT: tradução fiel. Direitos: EWTN Inc. («© 2026 EWTN Inc. Todos los derechos reservados.»). Reproduzem-se a Palavra de Deus, a reflexão, o propósito, a oração comunitária, os louvores e a oração final de cada dia. Fonte alternativa não utilizada: o PDF do santuário (irp.cdn-website.com), para não misturar dois textos. Dia 1: correção de uma errata da fonte. O trecho é 1 Jo 4,9."
-    },
-    "history": {
-      "es": "La devoción al Divino Niño Jesús del 20 de Julio nació en Bogotá en el siglo XX, en torno a la labor pastoral del sacerdote salesiano italiano Juan del Rizzo, quien a mediados de los años treinta promovió la veneración de una imagen del Niño Jesús en el barrio 20 de Julio y la construcción del templo. Según las fuentes populares, las fechas de los primeros años varían entre 1934 y 1935. Hoy es uno de los santuarios más concurridos de Colombia, sobre todo los domingos. Esta novena es distinta de la del Niño Jesús de Praga y de la del Divino Niño Rey, ya existentes en la aplicación. Revisión 2026-12-09: los bloques ya conservados se reúnen una sola vez en el orden devocional para el lector y la narración; sin incorporar nuevas lecturas de otra edición.",
-      "en": "Devotion to the Divino Niño Jesús of the 20 de Julio arose in Bogotá in the twentieth century around the pastoral work of the Italian Salesian priest Juan del Rizzo, who in the mid-1930s promoted veneration of an image of the Child Jesus in the 20 de Julio neighborhood and the building of the church. According to popular sources, the dates of the early years vary between 1934 and 1935. Today it is one of the busiest shrines in Colombia, especially on Sundays. This novena is distinct from those of the Infant Jesus of Prague and of the Divine Infant King, already in the app. Review 2026-12-09: previously retained sections are assembled once in devotional order for reading and narration; no readings from another edition were added.",
-      "pt": "A devoção ao Divino Menino Jesus do 20 de Julho nasceu em Bogotá no século XX, em torno do trabalho pastoral do sacerdote salesiano italiano Juan del Rizzo, que em meados dos anos 1930 promoveu a veneração de uma imagem do Menino Jesus no bairro 20 de Julho e a construção do templo. Segundo fontes populares, as datas dos primeiros anos variam entre 1934 e 1935. Hoje é um dos santuários mais frequentados da Colômbia, sobretudo aos domingos. Esta novena é distinta das do Menino Jesus de Praga e do Divino Menino Rei, já existentes no aplicativo. Revisão 2026-12-09: os blocos já conservados são reunidos uma única vez na ordem devocional para leitura e narração; não foram acrescentadas leituras de outra edição."
-    },
-    "approval": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Las peticiones de salud y favores son súplicas; no garantizan resultados. La oración no sustituye la atención médica ni el esfuerzo responsable.",
-      "en": "Petitions for health and favors are supplications; they do not guarantee results. Prayer does not replace medical care or responsible effort.",
-      "pt": "Os pedidos de saúde e favores são súplicas; não garantem resultados. A oração não substitui os cuidados médicos nem o esforço responsável."
-    },
-    "sources": [
-      {
-        "Length": 135
-      },
-      {
-        "Length": 142
-      },
-      {
-        "Length": 79
-      },
-      {
-        "Length": 78
-      }
-    ]
+      "id":  "novena-al-divino-nino-jesus-del-20-de-julio",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Formulario editorial independiente con método general de novena de José Mach, Áncora de salvación (1897, pp. 183–185), y súplicas propias inspiradas en la Escritura. No es una transcripción de una novena antigua dedicada a esta advocación ni de la edición moderna anterior. La oración no garantiza resultados ni sustituye cuidados médicos. La penitencia no exige lesionarse, buscar sufrimiento o adelantar la muerte. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Independent editorial form with the general novena method of José Mach, Áncora de salvación (1897, pp. 183–185), and original petitions inspired by Scripture. It is not a transcription of an ancient novena dedicated to this devotion or of the previous modern edition. Prayer does not guarantee results or replace medical care. Penance does not require self-injury, seeking suffering or hastening death. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Formulário editorial independente com o método geral de novena de José Mach, Áncora de salvación (1897, pp. 183–185), e súplicas próprias inspiradas na Escritura. Não é transcrição de uma novena antiga dedicada a esta devoção nem da edição moderna anterior. A oração não garante resultados nem substitui cuidados médicos. A penitência não exige ferir-se, buscar sofrimento ou antecipar a morte. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
+                 },
+      "history":  {
+                      "es":  "La devoción al Divino Niño Jesús del 20 de Julio nació en Bogotá en el siglo XX, en torno a la labor pastoral del sacerdote salesiano italiano Juan del Rizzo, quien a mediados de los años treinta promovió la veneración de una imagen del Niño Jesús en el barrio 20 de Julio y la construcción del templo. Según las fuentes populares, las fechas de los primeros años varían entre 1934 y 1935. Hoy es uno de los santuarios más concurridos de Colombia, sobre todo los domingos. Esta novena es distinta de la del Niño Jesús de Praga y de la del Divino Niño Rey, ya existentes en la aplicación. Revisión 2026-12-09: los bloques ya conservados se reúnen una sola vez en el orden devocional para el lector y la narración; sin incorporar nuevas lecturas de otra edición. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Devotion to the Divino Niño Jesús of the 20 de Julio arose in Bogotá in the twentieth century around the pastoral work of the Italian Salesian priest Juan del Rizzo, who in the mid-1930s promoted veneration of an image of the Child Jesus in the 20 de Julio neighborhood and the building of the church. According to popular sources, the dates of the early years vary between 1934 and 1935. Today it is one of the busiest shrines in Colombia, especially on Sundays. This novena is distinct from those of the Infant Jesus of Prague and of the Divine Infant King, already in the app. Review 2026-12-09: previously retained sections are assembled once in devotional order for reading and narration; no readings from another edition were added. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "A devoção ao Divino Menino Jesus do 20 de Julho nasceu em Bogotá no século XX, em torno do trabalho pastoral do sacerdote salesiano italiano Juan del Rizzo, que em meados dos anos 1930 promoveu a veneração de uma imagem do Menino Jesus no bairro 20 de Julho e a construção do templo. Segundo fontes populares, as datas dos primeiros anos variam entre 1934 e 1935. Hoje é um dos santuários mais frequentados da Colômbia, sobretudo aos domingos. Esta novena é distinta das do Menino Jesus de Praga e do Divino Menino Rei, já existentes no aplicativo. Revisão 2026-12-09: os blocos já conservados são reunidos uma única vez na ordem devocional para leitura e narração; não foram acrescentadas leituras de outra edição. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Las peticiones de salud y favores son súplicas; no garantizan resultados. La oración no sustituye la atención médica ni el esfuerzo responsable. Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Petitions for health and favors are supplications; they do not guarantee results. Prayer does not replace medical care or responsible effort. Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Os pedidos de saúde e favores são súplicas; não garantem resultados. A oração não substitui os cuidados médicos nem o esforço responsável. Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "EWTN, Novena al Divino Niño 2022, consultada 15-XI-2026. Derechos: EWTN Inc. https://www.ewtn.com/es/oracion/novena-al-divino-nino-2022",
+                      "Fuente alternativa no utilizada: PDF Novena al Divino Niño. https://irp.cdn-website.com/a8fb6873/files/uploaded/Novena_al_Divino_Ni%C3%B1o.pdf",
+                      "Santuario del Divino Niño Jesús del 20 de Julio, Bogotá: historia del santuario",
+                      "Catecismo de la Iglesia Católica, 526-530 (misterios de la infancia de Cristo)",
+                      "https://www.ewtn.com/es/catolicismo/devociones/divino-nino-jesus-15220",
+                      "https://bible.usccb.org/bible/matthew/18",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c1a8_sp.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c3a2_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_three/article_2/ii_grace.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap3_1949-2051_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a4_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_4/iii_the_duties_of_family_members.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.html",
+                      "https://www.vatican.va/archive/compendium_ccc/documents/archive_2005_compendium-ccc_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_one/article_2/iii_christian_beatitude.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap1_1699-1876_po.html",
+                      "https://buscador.adabi.org.mx/vufind/Record/1084901/Holdings"
+                  ]
   },
   {
     "id": "novena-a-san-pancracio",
@@ -298,142 +300,134 @@
       "pt": "Os pedidos de saúde e trabalho são súplicas; não constituem promessa de resultado. A oração acompanha os cuidados médicos e o trabalho honesto."
     },
     "sources": [
-      {
-        "Length": 177
-      },
-      {
-        "Length": 38
-      },
-      {
-        "Length": 93
-      }
+      "Devocionario Católico, San Pancracio. 2. Novena, consultada 15-XI-2026. Fuente: Devocionario Católico, www.devocionario.com. https://www.devocionario.com/santos/pancracio_2.html",
+      "Martirologio Romano (2004), 12 de mayo",
+      "Calendario Romano General: 12 de mayo, Ss. Nereo y Aquileo, mártires, y San Pancracio, mártir"
     ]
   },
   {
-    "id": "novena-a-santa-eduviges",
-    "status": "pastoral_review",
-    "origin": {
-      "es": "Fuente: Biblioteca Católica, «Novena a Santa Edwiges: a padroeira dos endividados» (https://bibliotecacatolica.com.br/blog/novenas/novena-a-santa-edwiges), consultada el 15-XI-2026. PT: transcripción fiel; ES/EN: traducción fiel. Derechos: Biblioteca Católica (aviso de la página: «Todos direitos reservados à Biblioteca Católica», @2026). Se reproducen las nueve reflexiones y la oración para todos los días con su rúbrica.",
-      "en": "Source: Biblioteca Católica, “Novena a Santa Edwiges: a padroeira dos endividados” (https://bibliotecacatolica.com.br/blog/novenas/novena-a-santa-edwiges), consulted 15 November 2026. PT: faithful transcription; ES/EN: faithful translation. Rights: Biblioteca Católica (page notice: “Todos direitos reservados à Biblioteca Católica”, @2026). Reproduced: the nine reflections and the prayer for every day with its rubric.",
-      "pt": "Fonte: Biblioteca Católica, «Novena a Santa Edwiges: a padroeira dos endividados» (https://bibliotecacatolica.com.br/blog/novenas/novena-a-santa-edwiges), consultada em 15-XI-2026. PT: transcrição fiel; ES/EN: tradução fiel. Direitos: Biblioteca Católica (aviso da página: «Todos direitos reservados à Biblioteca Católica», @2026). Reproduzem-se as nove reflexões e a oração para todos os dias com sua rubrica."
-    },
-    "history": {
-      "es": "Santa Eduviges (Hedwig) nació hacia 1174 en Andechs, Baviera, y se casó con Enrique I el Barbudo, duque de Silesia. Fundó con su esposo el monasterio cisterciense de Trzebnica (1202), atendió a pobres y enfermos y, viuda desde 1238, vivió allí con gran austeridad hasta su muerte, el 15 de octubre de 1243. Fue canonizada en 1267. La tradición la recuerda como protectora de los pobres y de los presos por deudas, y en Brasil y otros países es invocada hoy por los endeudados: es piedad popular, no una promesa de la Iglesia. Revisión 2026-12-09: los bloques ya conservados se reúnen una sola vez en el orden devocional para el lector y la narración; sin incorporar nuevas lecturas de otra edición. Se corrigen el nombre en los títulos y erratas de concordancia y de idioma.",
-      "en": "Saint Hedwig was born around 1174 in Andechs, Bavaria, and married Henry I the Bearded, Duke of Silesia. With her husband she founded the Cistercian convent of Trzebnica (1202), cared for the poor and the sick and, a widow from 1238, lived there in great austerity until her death on 15 October 1243. She was canonized in 1267. Tradition remembers her as a protector of the poor and of those imprisoned for debt, and in Brazil and other countries she is invoked today by those in debt: this is popular piety, not a promise of the Church. Review 2026-12-09: previously retained sections are assembled once in devotional order for reading and narration; no readings from another edition were added.",
-      "pt": "Santa Edwiges (Hedwig) nasceu por volta de 1174 em Andechs, na Baviera, e casou-se com Henrique I, o Barbudo, duque da Silésia. Fundou com o marido o mosteiro cisterciense de Trzebnica (1202), atendeu pobres e doentes e, viúva desde 1238, viveu ali com grande austeridade até a sua morte, em 15 de outubro de 1243. Foi canonizada em 1267. A tradição a recorda como protetora dos pobres e dos presos por dívidas, e no Brasil e em outros países é hoje invocada pelos endividados: é piedade popular, não uma promessa da Igreja. Revisão 2026-12-09: os blocos já conservados são reunidos uma única vez na ordem devocional para leitura e narração; não foram acrescentadas leituras de outra edição."
-    },
-    "approval": {
-      "es": "Canonizada por Clemente IV el 26 de marzo de 1267; memoria libre el 16 de octubre en el Calendario Romano General.",
-      "en": "Canonized by Clement IV on 26 March 1267; optional memorial on 16 October in the General Roman Calendar.",
-      "pt": "Canonizada por Clemente IV em 26 de março de 1267; memória facultativa em 16 de outubro no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "La novena es piedad popular para pedir auxilio en las deudas; no sustituye el trabajo, la planificación ni el asesoramiento, y no garantiza resultados.",
-      "en": "The novena is popular piety asking for help with debts; it does not replace work, planning or advice, and does not guarantee results.",
-      "pt": "A novena é piedade popular para pedir auxílio nas dívidas; não substitui o trabalho, o planejamento nem a assessoria, e não garante resultados."
-    },
-    "sources": [
-      {
-        "Length": 197
-      },
-      {
-        "Length": 41
-      },
-      {
-        "Length": 83
-      }
-    ]
+      "id":  "novena-a-santa-eduviges",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Edición histórica atribuida en portada al P. Antonio de Paredes, S.I., Aguascalientes, reimpresión de Higinio Aleriano, 1869, pp. 10–32; ejemplar BH FG 3549. Se modernizan ortografía y erratas según la transcripción del facsímil. Las indicaciones de uso y el prólogo (pp. 3–10) son introductorios, no oraciones diarias; el impreso termina con Laus Deo. Los bloques comunes, incluida la Oración breve final, se ofrecen cada día; los rótulos de contrición y oración común son editoriales. El impreso contiene una laguna entre pp. 16–17, señalada sin completarla. La rúbrica de tres Padrenuestros y tres Avemarías con gloria Patri se conserva sin resolver cuántos Glorias. La edición menciona la fiesta histórica el 17 de octubre; el calendario actual la celebra el 16. No se afirma licencia eclesiástica del impreso ni se garantiza la solución de deudas. Las expresiones sobre deudas espirituales y los montes de piedad (instituciones históricas de crédito caritativo) son imágenes devocionales, no una compraventa de la gracia. La intercesión no sustituye la responsabilidad económica, la ayuda profesional ni la confianza en Dios. Los relatos del crucifijo y las expresiones de época se conservan como tradición hagiográfica, no como promesa obligatoria. La unidad de los cristianos y la conversión se buscan mediante la caridad y el respeto de la libertad religiosa (CEC 817–822, 2106). Marco propio de Catholic1; las fórmulas tradicionales se ofrecen escritas. No se atribuye el marco al impreso ni se afirma aprobación de esta adaptación. El número de glorias no está determinado por la rúbrica; no se inventa. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Historical edition attributed on its title page to Fr Antonio de Paredes, S.J., Aguascalientes, Higinio Aleriano reprint, 1869, pp. 10–32; copy BH FG 3549. Our translation follows the modernized Spanish transcription of the facsimile. The prologue and instructions (pp. 3–10) introduce the novena; the book ends with Laus Deo. Common prayers, including the final short prayer, are supplied each day; the contrition and common-prayer headings are editorial. The gap in the print between pp. 16–17 is marked, not supplied. The number of Glory Bes in the rubric remains uncertain. The historic feast date is 17 October; the current calendar is 16 October. No ecclesiastical licence for the edition or guaranteed debt relief is claimed. The language of spiritual debts and Mounts of Piety (historic charitable lending institutions) is a devotional metaphor, not a transaction for grace. Intercession does not replace financial responsibility, appropriate advice or trust in God. The account of the crucifix and period language are retained as hagiographic tradition, not a binding promise. Christian unity and conversion are pursued through charity and respect for religious freedom (CCC 817–822, 2106). Catholic1ʼs own frame; traditional formulas are written out. The frame is not attributed to the print and no approval of this adaptation is claimed. The rubric does not determine the number of Glory Bes; none is invented. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Edição histórica atribuída na folha de rosto ao Pe. Antonio de Paredes, S.I., Aguascalientes, reimpressão de Higinio Aleriano, 1869, pp. 10–32; exemplar BH FG 3549. Tradução própria da transcrição espanhola modernizada do fac-símile. O prólogo e as instruções (pp. 3–10) são introdutórios; o impresso termina com Laus Deo. As orações comuns, inclusive a oração breve final, são oferecidas diariamente; os títulos do ato de contrição e da oração comum são editoriais. A lacuna do impresso entre pp. 16–17 é assinalada sem preenchê-la. A quantidade de Glórias da rubrica permanece incerta. A festa histórica era em 17 de outubro; o calendário atual a celebra no dia 16. Não se afirma licença eclesiástica da edição nem se garante solução das dívidas. A linguagem das dívidas espirituais e dos montes de piedade (instituições históricas de crédito caritativo) é imagem devocional, não compra da graça. A intercessão não substitui a responsabilidade financeira, a orientação adequada nem a confiança em Deus. O relato do crucifixo e a linguagem de época são conservados como tradição hagiográfica, não promessa obrigatória. A unidade dos cristãos e a conversão se buscam com caridade e respeito à liberdade religiosa (CIC 817–822, 2106). Moldura própria do Catholic1; as fórmulas tradicionais são escritas por extenso. Não se atribui a moldura ao impresso nem se afirma aprovação desta adaptação. A rubrica não determina o número de glórias; não se inventa. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
+                 },
+      "history":  {
+                      "es":  "Santa Eduviges (Hedwig) nació hacia 1174 en Andechs, Baviera, y se casó con Enrique I el Barbudo, duque de Silesia. Fundó con su esposo el monasterio cisterciense de Trzebnica (1202), atendió a pobres y enfermos y, viuda desde 1238, vivió allí con gran austeridad hasta su muerte, el 15 de octubre de 1243. Fue canonizada en 1267. La tradición la recuerda como protectora de los pobres y de los presos por deudas, y en Brasil y otros países es invocada hoy por los endeudados: es piedad popular, no una promesa de la Iglesia. Revisión 2026-12-09: los bloques ya conservados se reúnen una sola vez en el orden devocional para el lector y la narración; sin incorporar nuevas lecturas de otra edición. Se corrigen el nombre en los títulos y erratas de concordancia y de idioma. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Saint Hedwig was born around 1174 in Andechs, Bavaria, and married Henry I the Bearded, Duke of Silesia. With her husband she founded the Cistercian convent of Trzebnica (1202), cared for the poor and the sick and, a widow from 1238, lived there in great austerity until her death on 15 October 1243. She was canonized in 1267. Tradition remembers her as a protector of the poor and of those imprisoned for debt, and in Brazil and other countries she is invoked today by those in debt: this is popular piety, not a promise of the Church. Review 2026-12-09: previously retained sections are assembled once in devotional order for reading and narration; no readings from another edition were added. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Santa Edwiges (Hedwig) nasceu por volta de 1174 em Andechs, na Baviera, e casou-se com Henrique I, o Barbudo, duque da Silésia. Fundou com o marido o mosteiro cisterciense de Trzebnica (1202), atendeu pobres e doentes e, viúva desde 1238, viveu ali com grande austeridade até a sua morte, em 15 de outubro de 1243. Foi canonizada em 1267. A tradição a recorda como protetora dos pobres e dos presos por dívidas, e no Brasil e em outros países é hoje invocada pelos endividados: é piedade popular, não uma promessa da Igreja. Revisão 2026-12-09: os blocos já conservados são reunidos uma única vez na ordem devocional para leitura e narração; não foram acrescentadas leituras de outra edição. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Canonizada por Clemente IV el 26 de marzo de 1267; memoria libre el 16 de octubre en el Calendario Romano General. La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Canonized by Clement IV on 26 March 1267; optional memorial on 16 October in the General Roman Calendar. Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Canonizada por Clemente IV em 26 de março de 1267; memória facultativa em 16 de outubro no Calendário Romano Geral. A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La novena es piedad popular para pedir auxilio en las deudas; no sustituye el trabajo, la planificación ni el asesoramiento, y no garantiza resultados. Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "The novena is popular piety asking for help with debts; it does not replace work, planning or advice, and does not guarantee results. Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "A novena é piedade popular para pedir auxílio nas dívidas; não substitui o trabalho, o planejamento nem a assessoria, e não garante resultados. Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Biblioteca Católica, Novena a Santa Edwiges: a padroeira dos endividados, consultada 15-XI-2026. Derechos: Biblioteca Católica. https://bibliotecacatolica.com.br/blog/novenas/novena-a-santa-edwiges",
+                      "Martirologio Romano (2004), 16 de octubre",
+                      "Calendario Romano General: 16 de octubre, Santa Eduviges, religiosa (memoria libre)",
+                      "https://books.google.com/books?id=LXWQW2PNjKEC"
+                  ]
   },
   {
-    "id": "novena-a-sao-benedito",
-    "status": "pastoral_review",
-    "origin": {
-      "es": "Fuente: iPray, «Novena San Benito de Palermo (26 de marzo - 3 de abril)» (https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm), consultada el 15-XI-2026. ES: transcripción fiel; EN/PT: traducción fiel. Sin aviso de derechos hallado en la página. Se reproducen el acto de contrición, la oración preparatoria, la lectura de cada día (relato hagiográfico del texto antiguo, no verificado como hecho histórico) y las oraciones finales con la antífona.",
-      "en": "Source: iPray, “Novena San Benito de Palermo (26 de marzo - 3 de abril)” (https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm), consulted 15 November 2026. ES: faithful transcription; EN/PT: faithful translation. No rights notice found on the page. Reproduced: the act of contrition, the preparatory prayer, each day’s reading (a hagiographical account from the ancient text, not verified as historical fact) and the concluding prayers with the antiphon.",
-      "pt": "Fonte: iPray, «Novena San Benito de Palermo (26 de março - 3 de abril)» (https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm), consultada em 15-XI-2026. ES: transcrição fiel; EN/PT: tradução fiel. Sem aviso de direitos encontrado na página. Reproduzem-se o ato de contrição, a oração preparatória, a leitura de cada dia (relato hagiográfico do texto antigo, não verificado como fato histórico) e as orações finais com a antífona."
-    },
-    "history": {
-      "es": "San Benito de Palermo (Benedetto Manasseri, «el Moro») nació en 1526 en San Fratello, Sicilia, hijo de padres africanos esclavizados; según su biografía, fue liberado siendo joven. Tras vivir entre ermitaños se unió a los franciscanos observantes en Palermo, donde fue cocinero y, por obediencia, superior del convento. Murió el 4 de abril de 1589. Fue beatificado en 1743 y canonizado en 1807. Es muy venerado en Brasil y en América por las comunidades afrodescendientes. Los relatos de milagros son tradición piadosa. Revisión 2026-12-10: se conserva la formulación del testigo en D1; nota separada sobre igual dignidad y rechazo de prejuicios raciales. Lectura diaria en su orden devocional y tres Padrenuestros desarrollados.",
-      "en": "Saint Benedict of Palermo (Benedetto Manasseri, “the Moor”) was born in 1526 in San Fratello, Sicily, the son of enslaved African parents; according to his biography, he was freed as a young man. After living among hermits he joined the Franciscan Observants in Palermo, where he was cook and, in obedience, superior of the convent. He died on 4 April 1589. He was beatified in 1743 and canonized in 1807. He is widely venerated in Brazil and the Americas by communities of African descent. Accounts of miracles are pious tradition. Review 2026-12-10: Day 1 source wording retained; a separate note affirms equal dignity and rejects racial prejudice. Daily reading in devotional order and three Our Fathers written out.",
-      "pt": "São Benedito de Palermo (Benedetto Manasseri, “o Mouro”) nasceu em 1526 em San Fratello, na Sicília, filho de pais africanos escravizados; segundo sua biografia, foi libertado ainda jovem. Depois de viver entre eremitas, uniu-se aos franciscanos observantes em Palermo, onde foi cozinheiro e, por obediência, superior do convento. Morreu em 4 de abril de 1589. Foi beatificado em 1743 e canonizado em 1807. É muito venerado no Brasil e na América pelas comunidades afrodescendentes. Os relatos de milagres são tradição piedosa. Revisão 2026-12-10: conserva-se a formulação do testemunho no dia 1; nota separada afirma a igual dignidade e rejeita o preconceito racial. Leitura diária na ordem devocional e três Pais-Nossos desenvolvidos."
-    },
-    "approval": {
-      "es": "Canonizado por Pío VII el 24 de mayo de 1807; su memoria figura en el Martirologio Romano el 4 de abril.",
-      "en": "Canonized by Pius VII on 24 May 1807; his memorial appears in the Roman Martyrology on 4 April.",
-      "pt": "Canonizado por Pio VII em 24 de maio de 1807; sua memória consta do Martirológio Romano em 4 de abril."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Las lecturas son relatos hagiográficos del texto antiguo: se conservan como afirmación de esa fuente, no como hechos verificados. Las prácticas ascéticas que describe (ayunos, mortificaciones) son propias de la vida del santo y no se proponen como práctica para quien reza; la penitencia cristiana nunca debe dañar la salud y se acompaña con el confesor.",
-      "en": "The readings are hagiographical accounts from the ancient text: they are kept as that source’s assertion, not as verified facts. The ascetical practices it describes (fasting, mortifications) belong to the saint’s life and are not proposed as a practice for the one who prays; Christian penance must never harm health and is accompanied with a confessor.",
-      "pt": "As leituras são relatos hagiográficos do texto antigo: conservam-se como afirmação dessa fonte, não como fatos verificados. As práticas ascéticas que descreve (jejuns, mortificações) são próprias da vida do santo e não se propõem como prática para quem reza; a penitência cristã nunca deve ferir a saúde e acompanha-se com o confessor."
-    },
-    "sources": [
-      {
-        "Length": 146
-      },
-      {
-        "Length": 38
-      },
-      {
-        "Length": 60
-      }
-    ]
+      "id":  "novena-a-sao-benedito",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Fuente: iPray, «Novena San Benito de Palermo (26 de marzo - 3 de abril)» (https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm), consultada el 15-XI-2026. ES: transcripción fiel; EN/PT: traducción fiel. Sin aviso de derechos hallado en la página. Se reproducen el acto de contrición, la oración preparatoria, la lectura de cada día (relato hagiográfico del texto antiguo, no verificado como hecho histórico) y las oraciones finales con la antífona.",
+                     "en":  "Source: iPray, “Novena San Benito de Palermo (26 de marzo - 3 de abril)” (https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm), consulted 15 November 2026. ES: faithful transcription; EN/PT: faithful translation. No rights notice found on the page. Reproduced: the act of contrition, the preparatory prayer, each day’s reading (a hagiographical account from the ancient text, not verified as historical fact) and the concluding prayers with the antiphon.",
+                     "pt":  "Fonte: iPray, «Novena San Benito de Palermo (26 de março - 3 de abril)» (https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm), consultada em 15-XI-2026. ES: transcrição fiel; EN/PT: tradução fiel. Sem aviso de direitos encontrado na página. Reproduzem-se o ato de contrição, a oração preparatória, a leitura de cada dia (relato hagiográfico do texto antigo, não verificado como fato histórico) e as orações finais com a antífona."
+                 },
+      "history":  {
+                      "es":  "San Benito de Palermo (Benedetto Manasseri, «el Moro») nació en 1526 en San Fratello, Sicilia, hijo de padres africanos esclavizados; según su biografía, fue liberado siendo joven. Tras vivir entre ermitaños se unió a los franciscanos observantes en Palermo, donde fue cocinero y, por obediencia, superior del convento. Murió el 4 de abril de 1589. Fue beatificado en 1743 y canonizado en 1807. Es muy venerado en Brasil y en América por las comunidades afrodescendientes. Los relatos de milagros son tradición piadosa. Revisión 2026-12-10: se conserva la formulación del testigo en D1; nota separada sobre igual dignidad y rechazo de prejuicios raciales. Lectura diaria en su orden devocional y tres Padrenuestros desarrollados.",
+                      "en":  "Saint Benedict of Palermo (Benedetto Manasseri, “the Moor”) was born in 1526 in San Fratello, Sicily, the son of enslaved African parents; according to his biography, he was freed as a young man. After living among hermits he joined the Franciscan Observants in Palermo, where he was cook and, in obedience, superior of the convent. He died on 4 April 1589. He was beatified in 1743 and canonized in 1807. He is widely venerated in Brazil and the Americas by communities of African descent. Accounts of miracles are pious tradition. Review 2026-12-10: Day 1 source wording retained; a separate note affirms equal dignity and rejects racial prejudice. Daily reading in devotional order and three Our Fathers written out.",
+                      "pt":  "São Benedito de Palermo (Benedetto Manasseri, “o Mouro”) nasceu em 1526 em San Fratello, na Sicília, filho de pais africanos escravizados; segundo sua biografia, foi libertado ainda jovem. Depois de viver entre eremitas, uniu-se aos franciscanos observantes em Palermo, onde foi cozinheiro e, por obediência, superior do convento. Morreu em 4 de abril de 1589. Foi beatificado em 1743 e canonizado em 1807. É muito venerado no Brasil e na América pelas comunidades afrodescendentes. Os relatos de milagres são tradição piedosa. Revisão 2026-12-10: conserva-se a formulação do testemunho no dia 1; nota separada afirma a igual dignidade e rejeita o preconceito racial. Leitura diária na ordem devocional e três Pais-Nossos desenvolvidos."
+                  },
+      "approval":  {
+                       "es":  "Canonizado por Pío VII el 24 de mayo de 1807; su memoria figura en el Martirologio Romano el 4 de abril.",
+                       "en":  "Canonized by Pius VII on 24 May 1807; his memorial appears in the Roman Martyrology on 4 April.",
+                       "pt":  "Canonizado por Pio VII em 24 de maio de 1807; sua memória consta do Martirológio Romano em 4 de abril."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Las lecturas son relatos hagiográficos del texto antiguo: se conservan como afirmación de esa fuente, no como hechos verificados. Las prácticas ascéticas que describe (ayunos, mortificaciones) son propias de la vida del santo y no se proponen como práctica para quien reza; la penitencia cristiana nunca debe dañar la salud y se acompaña con el confesor.",
+                           "en":  "The readings are hagiographical accounts from the ancient text: they are kept as that source’s assertion, not as verified facts. The ascetical practices it describes (fasting, mortifications) belong to the saint’s life and are not proposed as a practice for the one who prays; Christian penance must never harm health and is accompanied with a confessor.",
+                           "pt":  "As leituras são relatos hagiográficos do texto antigo: conservam-se como afirmação dessa fonte, não como fatos verificados. As práticas ascéticas que descreve (jejuns, mortificações) são próprias da vida do santo e não se propõem como prática para quem reza; a penitência cristã nunca deve ferir a saúde e acompanha-se com o confessor."
+                       },
+      "sources":  [
+                      "iPray, Novena San Benito de Palermo (26 de marzo - 3 de abril), consultada 15-XI-2026. https://rosary.ipray.eu/es_novena_san_benito_de_palermo.htm",
+                      "Martirologio Romano (2004), 4 de abril",
+                      "Orden de Frailes Menores: biografía de san Benito de Palermo",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c2a3_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_two/article_3/ii_equality_and_differences_among_men.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap2_1877-1948_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c1a1_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_one/article_1/iii_you_shall_have_no_other_gods_before_me.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap1_2083-2195_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"
+                  ]
   },
   {
     "id": "novena-a-san-jose-gregorio-hernandez",

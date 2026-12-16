@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaProgressTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-12T07:28:15.834Z" hostname="JOSE" time="17.992">
+  <properties/>
+  <testcase name="extraStorePersistsLongNovenaDays" classname="com.example.NovenaProgressTest" time="16.63"/>
+  <testcase name="daysBeyondThirtyOneAreNotLostByTheMask" classname="com.example.NovenaProgressTest" time="0.234"/>
+  <testcase name="legacyMaskKeepsItsMeaning" classname="com.example.NovenaProgressTest" time="0.13"/>
+  <testcase name="bitmaskRoundTripsDaysOneToThirtyOne" classname="com.example.NovenaProgressTest" time="0.178"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

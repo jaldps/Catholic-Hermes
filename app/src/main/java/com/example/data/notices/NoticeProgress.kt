@@ -65,7 +65,7 @@ object NoticeProgress {
                 ?.let { it to (it.day in progress[it.plan.id]?.done.orEmpty()) }
         }.getOrNull()
         val nameless = if (novena != null) null else runCatching {
-            ReminderStore(app).novena.first()?.takeUnless { it.isComplete(today.toEpochDay()) }?.dayNumber(today.toEpochDay())
+            ReminderStore(app).novena.first()?.takeIf { it.isActive(today.toEpochDay()) }?.dayNumber(today.toEpochDay())
         }.getOrNull()
         return PathProgress(habits, novena?.novena, novena?.nextDay, novena?.total, plan?.first?.plan, plan?.first?.day,
             plan?.second ?: false, nameless)

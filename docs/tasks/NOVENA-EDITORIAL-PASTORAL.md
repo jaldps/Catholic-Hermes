@@ -100,3 +100,68 @@ Dossier de revisión: identificar archivos/hash/ID, edición y páginas, breve d
 ## Validación futura y límites
 
 Auditoría estática de 153 jornadas, 459 valores prayer y 459 meditation idénticos a prayer por día/idioma. Sin editar app, repo, tracker, índice Git, ramas ni publicar. No tests Gradle ni dispositivo ejecutados. Verificar catálogo, badges, rutas de lectura/escucha, deep links, favoritos, progreso persistido, recordatorios y búsqueda antes de nueva release; mantener trazabilidad de IDs y hashes, ajustar pruebas deliberadamente solo después de decisión aprobada. Los tests actuales esperan presencia de 232 y 144 días; no interpretarlos como aprobación doctrinal, adaptar expectativas según decisión del coordinador. Para 143 no contar revisión de sólo 3 párrafos como validación literal completa; elección de edición, traducciones, licencias y examen eclesial siguen pendientes. Para 232 la p.100 se cotejó por extracción, no captura exitosa; nihil obstat y licencia sí se observaron en imágenes de pp.2–3. Ningún contacto remitido. No se ha certificado una edición moderna alternativa aprobada de 143 ni la vigencia o alcance canónico de la edición 232.
+
+## Lote 66 — entrega consolidada (12-XII-2026)
+
+Protección de 182 y 198: 54 notas previas trilingües con pasajes y fuentes exactas; dignidad de víctimas, responsabilidad del agresor, obediencia limitada por justicia, cuidado de vida y salud, ayuda y perdón sin impunidad. Nota general 182 preservada. No se modifica recensión ni se implica aprobación eclesiástica. Diálogo previo y regresiones aprobados; revisión competente independiente pendiente.
+
+[Expediente reproducible](novena-source-evidence/lot66-2026-12-12/README.md) · [Entrega y condiciones de revisión](novena-source-evidence/lot66-2026-12-12/review-handoff.md).
+
+## Lote 67 — Rosario segmentado, investigación y conciliación (12-XII-2026)
+
+Base 78cb0565. 024 ES/EN/PT: 27 cuerpos completos, dos registros manuales independientes de tres y dos decenas alrededor de la oración propia, navegación contextual, narración literal y restauración por identidad. No se altera oración, meditación, nota, intención ni activo. 90997 exit 0: assembleDebug y 7/7; 24142 exit 0: 98/98 adicionales. Total 105/105 métodos, 27 clases/XML originales, 25 capturas. Verificador acumulado 89070 exit 0; contextualización de 191 indicios 62301 exit 0. 590/590 ordinarios (5310 jornadas), 18/20 especiales (1302 acreditadas, 550 reservadas), 608/610 rituales (6612), 158 fuera del inventario incluidos 016 EN/PT solo navegación. Universo 768; 256 activos no excluidos, 264 fixture, 792 matriz, 18 omisiones +14 enlaces, permisos y certificación intactos.
+
+024 conserva las notas previas originales y no promete resultados. El expediente siguiente examinará D3 perdón y D7 renuncia, y la protección previa de 255; 121 requiere juicio contextual, no extrapolación automática. Este lote no suma notas nuevas.
+
+[Expediente reproducible](novena-source-evidence/lot67-2026-12-12/README.md) · [Entrega consolidada](novena-source-evidence/lot67-2026-12-12/review-handoff.md).
+
+## Lote 68 — 12-XII-2026
+
+Lote 68: 024 D3/D7, 6 notas específicas anexadas conservando el contexto original; 255, 27 notas previas de protección de salud, dignidad y lenguaje penitencial histórico. Cuerpos y atribuciones intactos; 33 notas, 87 loci. Revisión competente pendiente.
+
+[Expediente reproducible](novena-source-evidence/lot68-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot68-2026-12-12/review-handoff.md).
+
+## Lote 69 — 12-XII-2026
+
+Lote 69: 54 notas previas, 81 loci de 152/242; no garantizan curación o embarazo ni imputan falta de fe, mantienen dignidad y atención legítima. Referencias oficiales contrastadas; corrección pendiente del destino EN de 152 al numeral 2288 (sección II). No equivale a aprobación competente.
+
+[Expediente reproducible](novena-source-evidence/lot69-2026-12-12/README.md) y [entrega consolidada](novena-source-evidence/lot69-2026-12-12/review-handoff.md).
+
+## Lote 70 — 2026-12-12
+
+Lote 70: los nueve días EN 152 enlazan a la sección II, que contiene 2288, sin alterar la nota previa o la oración. Fuente anterior preservada en expediente y procedencia. 182 conserva su nota previa y letanía escrita; el encabezado no ordena nueva recitación.
+
+[Expediente reproducible](novena-source-evidence/lot70-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot70-2026-12-12/review-handoff.md).
+
+## Lote 71 — 2026-12-12
+
+Lote 71: diferenciación de respuestas escritas; ninguna petición, nota pastoral ni intención se altera. No se confunde énfasis visual con aprobación competente.
+
+[Expediente reproducible](novena-source-evidence/lot71-2026-12-12/README.md) · [Entrega](novena-source-evidence/lot71-2026-12-12/review-handoff.md).
+
+
+## Consolidación R2 posterior al lote 71 — 12-XII-2026
+
+034: 21 aclaraciones por loci concretos sobre petición, gracia, imágenes punitivas e intercesión subordinada a Cristo (CEC 2735–2741, 2007–2011, 311–314, 2288, 970; Mater Populi fidelis, nn.24–29,45–47). 157: 27 contextos previos sobre confianza en la petición, tradición devocional y cuidado ante aflicción o enfermedad (CEC 67,2735–2741,1508–1509,2288). No se cambia el texto devocional ni se declara aprobación doctrinal de edición. El inventario pastoral del Coordinador continúa; no se sustituye por autorrevisión.
+
+[Expediente sucesor](novena-source-evidence/r2-consolidation-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-consolidation-2026-12-12/review-handoff.md).
+
+Validación ejecutada: sesión 16991 exit 0, assembleDebug y 19/19 métodos en 8 clases, 8 XML, 6 marcadores, 3 capturas inspeccionadas (320dp, 130%, claro y oscuro con alto contraste). La captura de Filomena EN requiere desplazamiento para el resto de la nota; no se acredita visibilidad simultánea de todo el texto. La excepción secundaria AWT/KSP no impidió compilación ni pruebas. Verificador sucesor 55973 exit 0. No dispositivo físico ni audio audible.
+
+
+## Integración de entregas reales LOT43 P2 y Codex — 12-XII-2026
+
+Coordinador 85d3ddd y Codex ff130845 recibidos por GitHub. [Expediente reproducible](novena-source-evidence/r2-p2-integration-2026-12-12/README.md) · [Condiciones de salida](novena-source-evidence/r2-p2-integration-2026-12-12/review-handoff.md).
+
+87 contextos añadidos a los 48 de 034/157: 063 cuidado integral, 098 sufrimiento y asistencia, 162 protección infantil, 143 CEC 1037 sin alterar contexto antijudío ni cuerpo. 005/189 sin duplicar notas. Quedan hallazgos P2 sustantivos por decidir.
+
+
+## Consolidación pastoral LOT43 P2 — 12-XII-2026
+
+126/138/141/160/190/221/275: 132 decisiones ES/EN/PT (120 notas nuevas y 12 avisos existentes antes de oración); 267 contextos previos acumulados desde lote 71 y nueve precisiones documentales. Cuerpos, intenciones, orden, derechos y reservas intactos; 21 filas de matriz. 8/8 métodos, cinco XML, assembleDebug y verificador sucesor aprobados. 609/611 pares, 6621 jornadas acreditadas, 550 reservadas; sin incremento. Seis fases abiertas, pendientes materiales y externos individualizados. [Expediente reproducible](novena-source-evidence/r2-p2-pastoral-closure-2026-12-12/README.md).
+
+## R2 — recepción final A–E (12-XII-2026)
+
+146/150/234: nueve campos de intención del catálogo, contrastados con las oraciones y descripciones propias; no declarar patronazgo sin fundamento ni promesa de resultado. Se añaden a los nueve anteriores de 005/122/143, sin cambio de cuerpo ni crédito ritual. Se mantienen 270, contexto antijudío y CEC 1037 de 143 y suspensión 232. No equivale a crítica doctrinal independiente.
+
+[Expediente de recepción](novena-source-evidence/r2-codex-final-reception-2026-12-12/README.md) · [Seis fases y reservas](novena-source-evidence/r2-codex-final-reception-2026-12-12/phase-closeout.md).

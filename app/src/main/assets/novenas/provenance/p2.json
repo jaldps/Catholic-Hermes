@@ -52,64 +52,72 @@
     },
     "sources": [
       "Calendario Romano General, 4 nov.",
-      "Martyrologium Romanum (2004), 4 nov."
+      "Martyrologium Romanum (2004), 4 nov.",
+      "The Ursuline Manual, New York, E. Dunigan and Brother, 1851, pp. 536–538; transcripción digital de Manualist Press (testigo histórico).",
+      "https://manualistpress.com/novenas/a-novena-to-st-charles-borromeo-ursuline-manual-1851/"
     ]
   },
   {
-    "id": "novena-a-san-cayetano",
-    "status": "traditional",
-    "origin": {
-      "es": "Práctica novenal tradicional; el texto concreto es de autor y fecha desconocidos.",
-      "en": "Traditional novena practice; the specific text is of unknown author and date.",
-      "pt": "Prática novenária tradicional; o texto concreto é de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "Cayetano de Thiene nació en Vicenza hacia 1480, estudió derecho y fue sacerdote en Roma. En 1524 fundó con otros compañeros los Clérigos Regulares (teatinos) para renovar la vida sacerdotal, y en Nápoles promovió montes de piedad, préstamos sin intereses para los pobres, como alternativa a la usura. Murió en 1547 y fue canonizado en 1671. Su memoria es el 7 de agosto. En Argentina y otros países de América se le venera como patrono del pan y del trabajo: ese día multitudes visitan sus santuarios, entre ellos el de Liniers, en Buenos Aires. La novena prepara esa fiesta con oración por quienes buscan empleo y por la solidaridad con los necesitados.",
-      "en": "Cajetan of Thiene was born in Vicenza around 1480, studied law and became a priest in Rome. In 1524 he and several companions founded the Theatines, clerics regular who sought to renew priestly life, and in Naples he promoted the montes de piedad, interest-free loans for the poor as an alternative to usury. He died in 1547 and was canonized in 1671. His memorial is 7 August. In Argentina and other American countries he is venerated as patron of bread and work: on that day crowds visit his shrines, among them the one in Liniers, Buenos Aires. The novena prepares for the feast with prayer for those seeking employment and for solidarity with the needy.",
-      "pt": "Caetano de Thiene nasceu em Vicenza por volta de 1480, estudou direito e foi sacerdote em Roma. Em 1524 fundou com companheiros os Clérigos Regulares (teatinos) para renovar a vida sacerdotal e, em Nápoles, promoveu os montes de piedade, empréstimos sem juros aos pobres como alternativa à usura. Morreu em 1547 e foi canonizado em 1671. Sua memória é 7 de agosto. Na Argentina e em outros países da América é venerado como padroeiro do pão e do trabalho: nesse dia multidões visitam seus santuários, entre eles o de Liniers, em Buenos Aires. A novena prepara a festa com oração por quem procura emprego e pela solidariedade com os necessitados."
-    },
-    "approval": {
-      "es": "Memoria libre en el Calendario Romano General el 7 de agosto; canonizado en 1671 (Clemente X).",
-      "en": "Optional memorial in the General Roman Calendar on 7 August; canonized in 1671 (Clement X).",
-      "pt": "Memória facultativa no Calendário Romano Geral em 7 de agosto; canonizado em 1671 (Clemente X)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Calendario Romano General, 7 ago.",
-      "Martyrologium Romanum (2004), 7 aug."
-    ]
+      "id":  "novena-a-san-cayetano",
+      "status":  "traditional",
+      "origin":  {
+                     "es":  "Práctica novenal tradicional; el texto concreto es de autor y fecha desconocidos.",
+                     "en":  "Traditional novena practice; the specific text is of unknown author and date.",
+                     "pt":  "Prática novenária tradicional; o texto concreto é de autor e data desconhecidos."
+                 },
+      "history":  {
+                      "es":  "Cayetano de Thiene nació en Vicenza hacia 1480, estudió derecho y fue sacerdote en Roma. En 1524 fundó con otros compañeros los Clérigos Regulares (teatinos) para renovar la vida sacerdotal, y en Nápoles promovió montes de piedad, préstamos sin intereses para los pobres, como alternativa a la usura. Murió en 1547 y fue canonizado en 1671. Su memoria es el 7 de agosto. En Argentina y otros países de América se le venera como patrono del pan y del trabajo: ese día multitudes visitan sus santuarios, entre ellos el de Liniers, en Buenos Aires. La novena prepara esa fiesta con oración por quienes buscan empleo y por la solidaridad con los necesitados.",
+                      "en":  "Cajetan of Thiene was born in Vicenza around 1480, studied law and became a priest in Rome. In 1524 he and several companions founded the Theatines, clerics regular who sought to renew priestly life, and in Naples he promoted the montes de piedad, interest-free loans for the poor as an alternative to usury. He died in 1547 and was canonized in 1671. His memorial is 7 August. In Argentina and other American countries he is venerated as patron of bread and work: on that day crowds visit his shrines, among them the one in Liniers, Buenos Aires. The novena prepares for the feast with prayer for those seeking employment and for solidarity with the needy.",
+                      "pt":  "Caetano de Thiene nasceu em Vicenza por volta de 1480, estudou direito e foi sacerdote em Roma. Em 1524 fundou com companheiros os Clérigos Regulares (teatinos) para renovar a vida sacerdotal e, em Nápoles, promoveu os montes de piedade, empréstimos sem juros aos pobres como alternativa à usura. Morreu em 1547 e foi canonizado em 1671. Sua memória é 7 de agosto. Na Argentina e em outros países da América é venerado como padroeiro do pão e do trabalho: nesse dia multidões visitam seus santuários, entre eles o de Liniers, em Buenos Aires. A novena prepara a festa com oração por quem procura emprego e pela solidariedade com os necessitados."
+                  },
+      "approval":  {
+                       "es":  "Memoria libre en el Calendario Romano General el 7 de agosto; canonizado en 1671 (Clemente X).",
+                       "en":  "Optional memorial in the General Roman Calendar on 7 August; canonized in 1671 (Clement X).",
+                       "pt":  "Memória facultativa no Calendário Romano Geral em 7 de agosto; canonizado em 1671 (Clemente X)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Calendario Romano General, 7 ago.",
+                      "Martyrologium Romanum (2004), 7 aug.",
+                      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"
+                  ]
   },
   {
     "id": "novena-a-san-charbel",
@@ -277,7 +285,10 @@
     },
     "sources": [
       "Martyrologium Romanum (2004), 25 iul.",
-      "Jacopo da Varazze, Legenda Aurea (s. XIII), cap. 100"
+      "Jacopo da Varazze, Legenda Aurea (s. XIII), cap. 100",
+      "https://www.gutenberg.org/files/33596/33596-h/33596-h.htm",
+      "Bonaventure Hammer O.F.M. (compiler), Mary, Help of Christians, Benziger Brothers, 1909, Part IV, pp. 219, 221, section VI",
+      "https://catholicnovenaapp.com/novenas/st-christopher-novena/"
     ]
   },
   {
@@ -505,60 +516,64 @@
     ]
   },
   {
-    "id": "novena-a-san-esteban",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Esteban fue uno de los siete diáconos elegidos por la comunidad de Jerusalén para el servicio de las mesas (Hch 6,1-6). Lleno de gracia y del Espíritu, predicó con valentía; acusado ante el Sanedrín, pronunció un largo discurso (Hch 7) y, al contemplar «los cielos abiertos», fue apedreado fuera de la ciudad, rezando: «Señor Jesús, recibe mi espíritu» y «no les tengas en cuenta este pecado» (Hch 7,55-60). Saulo, el futuro Pablo, aprobaba su muerte. Es el protomártir, primer mártir cristiano conocido. La Iglesia celebra su fiesta el 26 de diciembre, al día siguiente de la Navidad, como signo de que el nacimiento del Señor conduce al testimonio. Esta novena puede comenzar el 17 de diciembre.",
-      "en": "Stephen was one of the seven deacons chosen by the Jerusalem community to serve at tables (Acts 6:1-6). Full of grace and of the Spirit, he preached boldly; accused before the Sanhedrin, he gave a long speech (Acts 7) and, seeing \"the heavens opened\", was stoned outside the city, praying: \"Lord Jesus, receive my spirit\" and \"Lord, do not hold this sin against them\" (Acts 7:55-60). Saul, the future Paul, approved of his death. He is the protomartyr, the first known Christian martyr. The Church celebrates his feast on 26 December, the day after Christmas, as a sign that the Lord\u0027s birth leads to witness. This novena may begin on 17 December.",
-      "pt": "Estêvão foi um dos sete diáconos escolhidos pela comunidade de Jerusalém para o serviço das mesas (At 6,1-6). Cheio de graça e do Espírito, pregou com coragem; acusado diante do Sinédrio, pronunciou um longo discurso (At 7) e, ao contemplar «os céus abertos», foi apedrejado fora da cidade, rezando: «Senhor Jesus, recebe o meu espírito» e «não lhes imputes este pecado» (At 7,55-60). Saulo, o futuro Paulo, aprovava sua morte. É o protomártir, primeiro mártir cristão conhecido. A Igreja celebra sua festa em 26 de dezembro, no dia seguinte ao Natal, como sinal de que o nascimento do Senhor conduz ao testemunho. Esta novena pode começar em 17 de dezembro."
-    },
-    "approval": {
-      "es": "Fiesta el 26 de diciembre en el Calendario Romano General.",
-      "en": "Feast on 26 December in the General Roman Calendar.",
-      "pt": "Festa em 26 de dezembro no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Hechos de los Apóstoles 6-7",
-      "Calendario Romano General, 26 dic."
-    ]
+      "id":  "novena-a-san-esteban",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Forma común de autor desconocido, con la súplica de perseverancia y vida eterna restituida según el folleto Saint Michael Center (2025, p. 1). ES/PT del pasaje nuevo son traducciones propias.",
+                     "en":  "Repeated form of unknown authorship with the petition for perseverance and eternal life restored from the Saint Michael Center leaflet (2025, p. 1). Spanish and Portuguese of the restored passage are our own translations.",
+                     "pt":  "Forma comum de autoria desconhecida, com a súplica de perseverança e vida eterna restituída do folheto Saint Michael Center (2025, p. 1). ES/PT do trecho novo são traduções próprias."
+                 },
+      "history":  {
+                      "es":  "Esteban fue uno de los siete diáconos elegidos por la comunidad de Jerusalén para el servicio de las mesas (Hch 6,1-6). Lleno de gracia y del Espíritu, predicó con valentía; acusado ante el Sanedrín, pronunció un largo discurso (Hch 7) y, al contemplar «los cielos abiertos», fue apedreado fuera de la ciudad, rezando: «Señor Jesús, recibe mi espíritu» y «no les tengas en cuenta este pecado» (Hch 7,55-60). Saulo, el futuro Pablo, aprobaba su muerte. Es el protomártir, primer mártir cristiano conocido. La Iglesia celebra su fiesta el 26 de diciembre, al día siguiente de la Navidad, como signo de que el nacimiento del Señor conduce al testimonio. Esta novena puede comenzar el 17 de diciembre.",
+                      "en":  "Stephen was one of the seven deacons chosen by the Jerusalem community to serve at tables (Acts 6:1-6). Full of grace and of the Spirit, he preached boldly; accused before the Sanhedrin, he gave a long speech (Acts 7) and, seeing \"the heavens opened\", was stoned outside the city, praying: \"Lord Jesus, receive my spirit\" and \"Lord, do not hold this sin against them\" (Acts 7:55-60). Saul, the future Paul, approved of his death. He is the protomartyr, the first known Christian martyr. The Church celebrates his feast on 26 December, the day after Christmas, as a sign that the Lord\u0027s birth leads to witness. This novena may begin on 17 December.",
+                      "pt":  "Estêvão foi um dos sete diáconos escolhidos pela comunidade de Jerusalém para o serviço das mesas (At 6,1-6). Cheio de graça e do Espírito, pregou com coragem; acusado diante do Sinédrio, pronunciou um longo discurso (At 7) e, ao contemplar «os céus abertos», foi apedrejado fora da cidade, rezando: «Senhor Jesus, recebe o meu espírito» e «não lhes imputes este pecado» (At 7,55-60). Saulo, o futuro Paulo, aprovava sua morte. É o protomártir, primeiro mártir cristão conhecido. A Igreja celebra sua festa em 26 de dezembro, no dia seguinte ao Natal, como sinal de que o nascimento do Senhor conduz ao testemunho. Esta novena pode começar em 17 de dezembro."
+                  },
+      "approval":  {
+                       "es":  "Fiesta el 26 de diciembre en el Calendario Romano General.",
+                       "en":  "Feast on 26 December in the General Roman Calendar.",
+                       "pt":  "Festa em 26 de dezembro no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Hechos de los Apóstoles 6-7",
+                      "Calendario Romano General, 26 dic.",
+                      "https://columban.org/prayers/prayer-st-stephen",
+                      "https://ssparish.org/about-us",
+                      "https://saintmichaelusa.org/1226-st-stephen/",
+                      "https://saintmichaelusa.org/wp-content/uploads/2025/11/1226-St-Stephen-2p-LETTER-20251127.pdf"
+                  ]
   },
   {
     "id": "novena-a-san-expedito",
@@ -615,7 +630,9 @@
       "Martyrologium Hieronymianum, 19 abr.",
       "H. Delehaye, Les légendes hagiographiques",
       "M. Kuefler, «The Convertible Saint: Expeditus Through Time and Space», Journal of Religious History (2018)",
-      "https://orandoasanexpedito.blogspot.com/2012/06/novena-san-expedito-con-gozos.html (estructura ES; meditaciones y compromisos adaptados; lecturas: El Libro del Pueblo de Dios)"
+      "https://orandoasanexpedito.blogspot.com/2012/06/novena-san-expedito-con-gozos.html (estructura ES; meditaciones y compromisos adaptados; lecturas: El Libro del Pueblo de Dios)",
+      "https://capillasanexpedito.blogspot.com/search?max-results=7\u0026updated-max=2013-09-21T02%3A02%3A00-07%3A00",
+      "https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_en.html"
     ]
   },
   {
@@ -675,60 +692,69 @@
     ]
   },
   {
-    "id": "novena-a-san-francisco-de-asis",
-    "status": "traditional",
-    "origin": {
-      "es": "Práctica novenal tradicional; el texto concreto es de autor y fecha desconocidos.",
-      "en": "Traditional novena practice; the specific text is of unknown author and date.",
-      "pt": "Prática novenária tradicional; o texto concreto é de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "Francisco nació hacia 1181-1182 en Asís, hijo del rico comerciante Pedro Bernardone. Tras una juventud mundana, la enfermedad, la cautividad y la oración ante el crucifijo de San Damián lo llevaron a abandonar sus bienes y vivir el Evangelio en pobreza. Fundó la Orden de los Hermanos Menores (regla aprobada oralmente por Inocencio III en 1209-1210) y, con Clara, las clarisas. En 1224, en el monte Alverna, recibió según sus biógrafos los estigmas. Murió el 3 de octubre de 1226 y Gregorio IX lo canonizó el 16 de julio de 1228. Es patrono de Italia y, desde 1979, de la ecología. Su memoria es el 4 de octubre, y la novena suele rezarse del 25 de septiembre al 3 de octubre.",
-      "en": "Francis was born around 1181-1182 in Assisi, son of the wealthy merchant Pietro Bernardone. After a worldly youth, illness, captivity and prayer before the crucifix of San Damiano led him to leave his goods and live the Gospel in poverty. He founded the Order of Friars Minor (rule approved orally by Innocent III in 1209-1210) and, with Clare, the Poor Clares. In 1224, on Mount La Verna, he received, according to his biographers, the stigmata. He died on 3 October 1226 and Gregory IX canonized him on 16 July 1228. He is patron of Italy and, since 1979, of ecology. His memorial is 4 October, and the novena is usually prayed from 25 September to 3 October.",
-      "pt": "Francisco nasceu por volta de 1181-1182 em Assis, filho do rico comerciante Pedro Bernardone. Depois de uma juventude mundana, a doença, o cativeiro e a oração diante do crucifixo de São Damião levaram-no a deixar seus bens e viver o Evangelho na pobreza. Fundou a Ordem dos Frades Menores (regra aprovada oralmente por Inocêncio III em 1209-1210) e, com Clara, as clarissas. Em 1224, no monte Alverne, recebeu, segundo seus biógrafos, os estigmas. Morreu em 3 de outubro de 1226 e Gregório IX o canonizou em 16 de julho de 1228. É padroeiro da Itália e, desde 1979, da ecologia. Sua memória é 4 de outubro, e a novena costuma ser rezada de 25 de setembro a 3 de outubro."
-    },
-    "approval": {
-      "es": "Memoria en el Calendario Romano General el 4 de octubre; canonizado el 16-7-1228 (Gregorio IX).",
-      "en": "Memorial in the General Roman Calendar on 4 October; canonized on 16 July 1228 (Gregory IX).",
-      "pt": "Memória no Calendário Romano Geral em 4 de outubro; canonizado em 16-7-1228 (Gregório IX)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Tomás de Celano, Vida primera de san Francisco",
-      "Calendario Romano General, 4 oct."
-    ]
+      "id":  "novena-a-san-francisco-de-asis",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Tres invocaciones históricas a san Francisco de Asís (Lasance, 1914). Marco propio de Catholic1; las fórmulas tradicionales se ofrecen escritas. No se atribuye el marco al impreso ni se afirma aprobación de esta adaptación. La oración no garantiza resultados ni sustituye cuidados médicos. La penitencia no exige lesionarse, buscar sufrimiento o adelantar la muerte. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Three historical invocations to Saint Francis of Assisi (Lasance, 1914). Catholic1ʼs own frame; traditional formulas are written out. The frame is not attributed to the print and no approval of this adaptation is claimed. Prayer does not guarantee results or replace medical care. Penance does not require self-injury, seeking suffering or hastening death. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Três invocações históricas a São Francisco de Assis (Lasance, 1914). Moldura própria do Catholic1; as fórmulas tradicionais são escritas por extenso. Não se atribui a moldura ao impresso nem se afirma aprovação desta adaptação. A oração não garante resultados nem substitui cuidados médicos. A penitência não exige ferir-se, buscar sofrimento ou antecipar a morte. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
+                 },
+      "history":  {
+                      "es":  "Francisco nació hacia 1181-1182 en Asís, hijo del rico comerciante Pedro Bernardone. Tras una juventud mundana, la enfermedad, la cautividad y la oración ante el crucifijo de San Damián lo llevaron a abandonar sus bienes y vivir el Evangelio en pobreza. Fundó la Orden de los Hermanos Menores (regla aprobada oralmente por Inocencio III en 1209-1210) y, con Clara, las clarisas. En 1224, en el monte Alverna, recibió según sus biógrafos los estigmas. Murió el 3 de octubre de 1226 y Gregorio IX lo canonizó el 16 de julio de 1228. Es patrono de Italia y, desde 1979, de la ecología. Su memoria es el 4 de octubre, y la novena suele rezarse del 25 de septiembre al 3 de octubre. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Francis was born around 1181-1182 in Assisi, son of the wealthy merchant Pietro Bernardone. After a worldly youth, illness, captivity and prayer before the crucifix of San Damiano led him to leave his goods and live the Gospel in poverty. He founded the Order of Friars Minor (rule approved orally by Innocent III in 1209-1210) and, with Clare, the Poor Clares. In 1224, on Mount La Verna, he received, according to his biographers, the stigmata. He died on 3 October 1226 and Gregory IX canonized him on 16 July 1228. He is patron of Italy and, since 1979, of ecology. His memorial is 4 October, and the novena is usually prayed from 25 September to 3 October. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Francisco nasceu por volta de 1181-1182 em Assis, filho do rico comerciante Pedro Bernardone. Depois de uma juventude mundana, a doença, o cativeiro e a oração diante do crucifixo de São Damião levaram-no a deixar seus bens e viver o Evangelho na pobreza. Fundou a Ordem dos Frades Menores (regra aprovada oralmente por Inocêncio III em 1209-1210) e, com Clara, as clarissas. Em 1224, no monte Alverne, recebeu, segundo seus biógrafos, os estigmas. Morreu em 3 de outubro de 1226 e Gregório IX o canonizou em 16 de julho de 1228. É padroeiro da Itália e, desde 1979, da ecologia. Sua memória é 4 de outubro, e a novena costuma ser rezada de 25 de setembro a 3 de outubro. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Memoria en el Calendario Romano General el 4 de octubre; canonizado el 16-7-1228 (Gregorio IX). La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Memorial in the General Roman Calendar on 4 October; canonized on 16 July 1228 (Gregory IX). Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Memória no Calendário Romano Geral em 4 de outubro; canonizado em 16-7-1228 (Gregório IX). A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Tomás de Celano, Vida primera de san Francisco",
+                      "Calendario Romano General, 4 oct.",
+                      "F. X. Lasance (comp.), Prayer-Book for Religious, Benziger Brothers, 1914, p. 1032; tres invocaciones, no las maximas locales.",
+                      "https://archive.org/download/prayerbookreligi00lasauoft/page/n1043.jpg",
+                      "https://www.devocionario.com/santos/asis_2.html",
+                      "https://catholicnovenaapp.com/es/novenas/novena-a-san-francisco-de-asis/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-francisco-de-assis/",
+                      "https://formacao.cancaonova.com/novena/reze-e-medite-novena-sao-francisco-de-assis/",
+                      "https://ofs.org.br/prologo-da-regra-da-ofs-dos-que-nao-fazem-penitencia/",
+                      "https://franciscanos.org.br/carisma/especiais/via-sacra-com-francisco",
+                      "https://www.franciscanmedia.org/st-anthony-messenger/a-look-at-the-peace-prayer-of-st-francis/"
+                  ]
   },
   {
     "id": "novena-a-san-francisco-de-sales",
@@ -840,65 +866,80 @@
     "sources": [
       "Santuário de Fátima, biografias dos santos pastorinhos",
       "Francisco, canonización de Francisco y Jacinta Marto, 13-5-2017",
-      "Calendario litúrgico, 20 feb."
+      "Calendario litúrgico, 20 feb.",
+      "https://www.fatima.pt/pt/pages/oracao-pela-canonizacao-dos-beatos-francisco-e-jacinta",
+      "https://press.vatican.va/content/salastampa/en/bollettino/pubblico/2017/05/13/170513d.html",
+      "https://catholicnovenaapp.com/novenas/sts-jacinta-francisco-marto-fatima-seers-novena/",
+      "https://saintmichaelusa.org/0220jacintaandfrancisco/",
+      "https://www.fatima.pt/es/pages/letania-de-los-santos-francisco-y-jacinta"
     ]
   },
   {
-    "id": "novena-a-san-gabriel-arcangel",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Gabriel («Dios es mi fortaleza») es uno de los tres arcángeles nombrados en la Biblia. En el Antiguo Testamento explica a Daniel las visiones (Dn 8,16; 9,21-23); en el Evangelio anuncia a Zacarías el nacimiento de Juan el Bautista (Lc 1,11-20) y a María la concepción de Jesús (Lc 1,26-38). Por eso la iconografía lo pinta con el lirio de la Anunciación y la tradición lo invoca como mensajero. La Iglesia celebra a Gabriel con Miguel y Rafael el 29 de septiembre, fiesta en el Calendario Romano General. Esta novena se centra en el misterio de la Anunciación y en la devoción a la Virgen María, que respondió «hágase en mí según tu palabra».",
-      "en": "Gabriel (\"God is my strength\") is one of the three archangels named in the Bible. In the Old Testament he explains visions to Daniel (Dan 8:16; 9:21-23); in the Gospel he announces to Zechariah the birth of John the Baptist (Luke 1:11-20) and to Mary the conception of Jesus (Luke 1:26-38). For this reason iconography paints him with the lily of the Annunciation and tradition invokes him as a messenger. The Church celebrates Gabriel with Michael and Raphael on 29 September, a feast in the General Roman Calendar. This novena centres on the mystery of the Annunciation and devotion to the Virgin Mary, who answered \"let it be done to me according to your word\".",
-      "pt": "Gabriel («Deus é minha fortaleza») é um dos três arcanjos nomeados na Bíblia. No Antigo Testamento explica a Daniel as visões (Dn 8,16; 9,21-23); no Evangelho anuncia a Zacarias o nascimento de João Batista (Lc 1,11-20) e a Maria a concepção de Jesus (Lc 1,26-38). Por isso a iconografia o pinta com o lírio da Anunciação e a tradição o invoca como mensageiro. A Igreja celebra Gabriel com Miguel e Rafael em 29 de setembro, festa no Calendário Romano Geral. Esta novena se centra no mistério da Anunciação e na devoção à Virgem Maria, que respondeu «faça-se em mim segundo a tua palavra»."
-    },
-    "approval": {
-      "es": "Fiesta el 29 de septiembre (santos arcángeles Miguel, Gabriel y Rafael) en el Calendario Romano General.",
-      "en": "Feast on 29 September (Sts Michael, Gabriel and Raphael, archangels) in the General Roman Calendar.",
-      "pt": "Festa em 29 de setembro (santos arcanjos Miguel, Gabriel e Rafael) no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Daniel 8-9; Lucas 1",
-      "Calendario Romano General, 29 sept.",
-      "CEC 328-336 (los ángeles)"
-    ]
+      "id":  "novena-a-san-gabriel-arcangel",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Formulario de Catholic1 para nueve jornadas con la misma oración histórica a san Gabriel de Prayer Book for Religious, compilado por F. X. Lasance, p. 585. El impreso presenta una sola oración. La cruz, la indicación de la petición y la repetición durante nueve jornadas son marco editorial. Traducción propia del inglés.",
+                     "en":  "Catholic1 sets the same historical prayer to St Gabriel from Prayer Book for Religious, compiled by F. X. Lasance, p. 585, within a nine-day devotion. The book prints a single prayer. The sign of the cross, intention prompt and nine-day repetition belong to this editorial arrangement.",
+                     "pt":  "Catholic1 apresenta a mesma oração histórica a São Gabriel de Prayer Book for Religious, compilado por F. X. Lasance, p. 585, em nove dias. O impresso contém uma única oração. O sinal da cruz, a indicação da intenção e a repetição durante nove dias fazem parte da organização editorial. Tradução própria do inglês."
+                 },
+      "history":  {
+                      "es":  "Gabriel («Dios es mi fortaleza») es uno de los tres arcángeles nombrados en la Biblia. En el Antiguo Testamento explica a Daniel las visiones (Dn 8,16; 9,21-23); en el Evangelio anuncia a Zacarías el nacimiento de Juan el Bautista (Lc 1,11-20) y a María la concepción de Jesús (Lc 1,26-38). Por eso la iconografía lo pinta con el lirio de la Anunciación y la tradición lo invoca como mensajero. La Iglesia celebra a Gabriel con Miguel y Rafael el 29 de septiembre, fiesta en el Calendario Romano General. Esta novena se centra en el misterio de la Anunciación y en la devoción a la Virgen María, que respondió «hágase en mí según tu palabra».",
+                      "en":  "Gabriel (\"God is my strength\") is one of the three archangels named in the Bible. In the Old Testament he explains visions to Daniel (Dan 8:16; 9:21-23); in the Gospel he announces to Zechariah the birth of John the Baptist (Luke 1:11-20) and to Mary the conception of Jesus (Luke 1:26-38). For this reason iconography paints him with the lily of the Annunciation and tradition invokes him as a messenger. The Church celebrates Gabriel with Michael and Raphael on 29 September, a feast in the General Roman Calendar. This novena centres on the mystery of the Annunciation and devotion to the Virgin Mary, who answered \"let it be done to me according to your word\".",
+                      "pt":  "Gabriel («Deus é minha fortaleza») é um dos três arcanjos nomeados na Bíblia. No Antigo Testamento explica a Daniel as visões (Dn 8,16; 9,21-23); no Evangelho anuncia a Zacarias o nascimento de João Batista (Lc 1,11-20) e a Maria a concepção de Jesus (Lc 1,26-38). Por isso a iconografia o pinta com o lírio da Anunciação e a tradição o invoca como mensageiro. A Igreja celebra Gabriel com Miguel e Rafael em 29 de setembro, festa no Calendário Romano Geral. Esta novena se centra no mistério da Anunciação e na devoção à Virgem Maria, que respondeu «faça-se em mim segundo a tua palavra»."
+                  },
+      "approval":  {
+                       "es":  "Fiesta el 29 de septiembre (santos arcángeles Miguel, Gabriel y Rafael) en el Calendario Romano General.",
+                       "en":  "Feast on 29 September (Sts Michael, Gabriel and Raphael, archangels) in the General Roman Calendar.",
+                       "pt":  "Festa em 29 de setembro (santos arcanjos Miguel, Gabriel e Rafael) no Calendário Romano Geral."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Daniel 8-9; Lucas 1",
+                      "Calendario Romano General, 29 sept.",
+                      "CEC 328-336 (los ángeles)",
+                      "https://catholicnovenaapp.com/es/novenas/novena-a-san-gabriel-arcangel/",
+                      "F. X. Lasance (comp.), Prayer-Book for Religious, 1914, p.585; alternativa historica independiente.",
+                      "https://archive.org/download/prayerbookreligi00lasauoft/page/n596.jpg",
+                      "A. A. Lings, Our Favorite Novenas, p.424; testigo relacionado, no identico.",
+                      "https://archive.org/download/ourfavoritenoven0000revd/page/n431.jpg",
+                      "https://sangabrielarcangel.com/boletines/2003/526(1%20Junio%202003).pdf",
+                      "https://www.parroquiasanmartin.com/novenaasangabrielarcangel.html",
+                      "https://catholicnovenaapp.com/novenas/st-gabriel-archangel-novena/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-gabriel-arcanjo/",
+                      "https://thecatholiccrusade.com/prayer-to-st-gabriel-the-archangel/"
+                  ]
   },
   {
     "id": "novena-a-san-gabriel-de-la-dolorosa",
@@ -952,12 +993,8 @@
       "pt": ""
     },
     "sources": [
-      {
-        "Length": 37
-      },
-      {
-        "Length": 75
-      }
+      "Martyrologium Romanum (2004), 27 feb.",
+      "Congregación de la Pasión (Pasionistas), vida de san Gabriel de la Dolorosa"
     ]
   },
   {
@@ -1744,65 +1781,77 @@
       "Mateo 1-2; Lucas 2",
       "Pío IX, decreto Quemadmodum Deus (1870)",
       "Francisco, carta apostólica Patris corde (2020)",
-      "Teresa de Jesús, Libro de la Vida 6,6"
+      "Teresa de Jesús, Libro de la Vida 6,6",
+      "https://novenasanjose.com/",
+      "https://www.aciprensa.com/pdf/novena-san-jose.pdf",
+      "https://edicionescatolicas.org/devocionario/novena-a-san-jose/",
+      "Remigio Vilariño S.J., Devocionario completo, Bilbao, 1923, pp. 409–413 (identification via secondary transcription; facsimile not checked in this lot).",
+      "https://archive.org/details/el-caballero-cristiano-devocionario_compress/page/n409/mode/1up",
+      "https://www.diocesesaocarlos.org.br/com-essa-novena-pode-se-preparar-para-a-festa-de-sao-jose/",
+      "https://santuario.cancaonova.com/artigos-religiosos/novena-sao-jose-5o-dia/"
     ]
   },
   {
-    "id": "novena-a-san-josemaria-escriva",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Josemaría Escrivá de Balaguer nació el 9 de enero de 1902 en Barbastro (Huesca, España) y fue ordenado sacerdote en 1925. El 2 de octubre de 1928 fundó el Opus Dei, para recordar a los cristianos la llamada universal a la santidad en medio del trabajo ordinario y de la vida de familia. Escribió Camino (1939), Santo Rosario, Es Cristo que pasa y Amigos de Dios. Murió el 26 de junio de 1975 en Roma. Fue beatificado por Juan Pablo II el 17 de mayo de 1992 y canonizado el 6 de octubre de 2002. Su memoria libre, el 26 de junio, se celebra en calendarios particulares. La novena pide ayuda para santificar el trabajo diario.",
-      "en": "Josemaría Escrivá de Balaguer was born on 9 January 1902 in Barbastro (Huesca, Spain) and was ordained a priest in 1925. On 2 October 1928 he founded Opus Dei to remind Christians of the universal call to holiness in ordinary work and family life. He wrote The Way (1939), The Holy Rosary, Christ Is Passing By and Friends of God. He died on 26 June 1975 in Rome. He was beatified by John Paul II on 17 May 1992 and canonized on 6 October 2002. His optional memorial on 26 June is kept in particular calendars. The novena asks for help in sanctifying daily work.",
-      "pt": "Josemaria Escrivá de Balaguer nasceu em 9 de janeiro de 1902 em Barbastro (Huesca, Espanha) e foi ordenado sacerdote em 1925. Em 2 de outubro de 1928 fundou o Opus Dei, para lembrar aos cristãos a chamada universal à santidade no meio do trabalho ordinário e da vida de família. Escreveu Caminho (1939), Santo Rosário, É Cristo que passa e Amigos de Deus. Morreu em 26 de junho de 1975 em Roma. Foi beatificado por João Paulo II em 17 de maio de 1992 e canonizado em 6 de outubro de 2002. Sua memória facultativa, em 26 de junho, é celebrada em calendários particulares. A novena pede ajuda para santificar o trabalho diário."
-    },
-    "approval": {
-      "es": "Beatificado el 17-5-1992 y canonizado el 6-10-2002 (Juan Pablo II); memoria libre el 26 de junio en calendarios particulares (no en el Calendario Romano General).",
-      "en": "Beatified on 17 May 1992 and canonized on 6 October 2002 (John Paul II); optional memorial on 26 June in particular calendars (not in the General Roman Calendar).",
-      "pt": "Beatificado em 17-5-1992 e canonizado em 6-10-2002 (João Paulo II); memória facultativa em 26 de junho em calendários particulares (não no Calendário Romano Geral)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Josemaría Escrivá, Camino (1939)",
-      "Juan Pablo II, canonización, 6-10-2002",
-      "Prelatura del Opus Dei: calendario propio, 26 jun."
-    ]
+      "id":  "novena-a-san-josemaria-escriva",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Forma local abreviada y adaptada, relacionada con la Novena del trabajo de Francisco Faus, que reúne textos de san Josemaría y peticiones. No se identifica al adaptador local ni se certifica que las citas sean literales. La edición publicada por el Opus Dei ofrece reflexiones más amplias e intenciones diferenciadas para encontrar trabajo y trabajar bien.",
+                     "en":  "Local abridged and adapted form related to the Novena for Work by Francisco Faus, which combines texts by Saint Josemaría with petitions. The local adapter is unidentified and the quotations are not certified verbatim. The edition published by Opus Dei offers fuller reflections and separate intentions for finding work and doing good work.",
+                     "pt":  "Forma local abreviada e adaptada, relacionada à Novena do Trabalho de Francisco Faus, que reúne textos de São Josemaria e súplicas. O adaptador local não está identificado e não se certifica a literalidade das citações. A edição publicada pelo Opus Dei apresenta reflexões mais amplas e intenções distintas para encontrar trabalho e trabalhar bem."
+                 },
+      "history":  {
+                      "es":  "Josemaría Escrivá de Balaguer nació el 9 de enero de 1902 en Barbastro (Huesca, España) y fue ordenado sacerdote en 1925. El 2 de octubre de 1928 fundó el Opus Dei, para recordar a los cristianos la llamada universal a la santidad en medio del trabajo ordinario y de la vida de familia. Escribió Camino (1939), Santo Rosario, Es Cristo que pasa y Amigos de Dios. Murió el 26 de junio de 1975 en Roma. Fue beatificado por Juan Pablo II el 17 de mayo de 1992 y canonizado el 6 de octubre de 2002. Su memoria libre, el 26 de junio, se celebra en calendarios particulares. La novena pide ayuda para santificar el trabajo diario.",
+                      "en":  "Josemaría Escrivá de Balaguer was born on 9 January 1902 in Barbastro (Huesca, Spain) and was ordained a priest in 1925. On 2 October 1928 he founded Opus Dei to remind Christians of the universal call to holiness in ordinary work and family life. He wrote The Way (1939), The Holy Rosary, Christ Is Passing By and Friends of God. He died on 26 June 1975 in Rome. He was beatified by John Paul II on 17 May 1992 and canonized on 6 October 2002. His optional memorial on 26 June is kept in particular calendars. The novena asks for help in sanctifying daily work.",
+                      "pt":  "Josemaria Escrivá de Balaguer nasceu em 9 de janeiro de 1902 em Barbastro (Huesca, Espanha) e foi ordenado sacerdote em 1925. Em 2 de outubro de 1928 fundou o Opus Dei, para lembrar aos cristãos a chamada universal à santidade no meio do trabalho ordinário e da vida de família. Escreveu Caminho (1939), Santo Rosário, É Cristo que passa e Amigos de Deus. Morreu em 26 de junho de 1975 em Roma. Foi beatificado por João Paulo II em 17 de maio de 1992 e canonizado em 6 de outubro de 2002. Sua memória facultativa, em 26 de junho, é celebrada em calendários particulares. A novena pede ajuda para santificar o trabalho diário."
+                  },
+      "approval":  {
+                       "es":  "Beatificado el 17-5-1992 y canonizado el 6-10-2002 (Juan Pablo II); memoria libre el 26 de junio en calendarios particulares (no en el Calendario Romano General).",
+                       "en":  "Beatified on 17 May 1992 and canonized on 6 October 2002 (John Paul II); optional memorial on 26 June in particular calendars (not in the General Roman Calendar).",
+                       "pt":  "Beatificado em 17-5-1992 e canonizado em 6-10-2002 (João Paulo II); memória facultativa em 26 de junho em calendários particulares (não no Calendário Romano Geral)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La santificación del trabajo se busca por amor a Dios y servicio al prójimo. La novena no garantiza empleo, ascenso o ingresos, ni exige soportar explotación o condiciones inseguras. La metáfora de llegar a puerto (D6) expresa orientación espiritual, no éxito material asegurado.",
+                           "en":  "Sanctifying work means loving God and serving others. This novena does not guarantee employment, promotion or income, or require accepting exploitation or unsafe conditions. The image of reaching harbour (D6) expresses spiritual direction, not assured material success.",
+                           "pt":  "Santificar o trabalho significa amar a Deus e servir ao próximo. A novena não garante emprego, promoção ou renda, nem exige aceitar exploração ou condições inseguras. A imagem de chegar a bom porto (D6) exprime orientação espiritual, não êxito material garantido."
+                       },
+      "sources":  [
+                      "Josemaría Escrivá, Camino (1939)",
+                      "Juan Pablo II, canonización, 6-10-2002",
+                      "Prelatura del Opus Dei: calendario propio, 26 jun.",
+                      "https://opusdei.org/en-ca/article/four-novenas-to-st-josemaria/",
+                      "https://opusdei.org/es/article/buscas-trabajo/",
+                      "https://opusdei.org/pt-br/article/novena-do-trabalho/",
+                      "https://opusdei.org/en-us/article/novena-for-work-7/",
+                      "https://escriva.org/es/forja/749"
+                  ]
   },
   {
     "id": "novena-a-san-juan-apostol",
@@ -1857,7 +1906,9 @@
     },
     "sources": [
       "Evangelio según san Juan",
-      "Calendario Romano General, 27 dic."
+      "Calendario Romano General, 27 dic.",
+      "https://manualistpress.com/prayers/prayer-to-st-john-the-evangelist-raccolta-1910/",
+      "The Raccolta, 1910, p. 295, n. 325; Burns \u0026 Oates / Benziger Bros."
     ]
   },
   {
@@ -1917,60 +1968,70 @@
     ]
   },
   {
-    "id": "novena-a-san-juan-bosco",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Juan Bosco nació el 16 de agosto de 1815 en Castelnuovo d\u0027Asti (Piamonte), de familia campesina, y quedó huérfano de padre a los dos años. Ordenado sacerdote en 1841 en Turín, reunió a jóvenes obreros y abandonados en el oratorio de Valdocco y les ofreció escuela, taller, juego y vida cristiana, con el método llamado Sistema Preventivo, basado en la razón, la religión y el amor. Fundó la Sociedad de San Francisco de Sales (salesianos, aprobada en 1869) y, con María Mazzarello, las Hijas de María Auxiliadora (1872). Murió el 31 de enero de 1888. Fue canonizado por Pío XI el 1 de abril de 1934 y Juan Pablo II lo proclamó Padre y Maestro de la juventud en 1988. Su memoria es el 31 de enero.",
-      "en": "John Bosco was born on 16 August 1815 at Castelnuovo d\u0027Asti (Piedmont) to a peasant family and lost his father at the age of two. Ordained a priest in 1841 in Turin, he gathered young workers and abandoned boys in the Valdocco oratory and offered them school, workshops, play and Christian life, with the method called the Preventive System, based on reason, religion and loving-kindness. He founded the Society of St Francis de Sales (Salesians, approved 1869) and, with Mary Mazzarello, the Daughters of Mary Help of Christians (1872). He died on 31 January 1888. He was canonized by Pius XI on 1 April 1934 and John Paul II proclaimed him Father and Teacher of Youth in 1988. His memorial is 31 January.",
-      "pt": "João Bosco nasceu em 16 de agosto de 1815 em Castelnuovo d\u0027Asti (Piemonte), de família camponesa, e ficou órfão de pai aos dois anos. Ordenado sacerdote em 1841 em Turim, reuniu jovens operários e abandonados no oratório de Valdocco e lhes ofereceu escola, oficinas, jogo e vida cristã, com o método chamado Sistema Preventivo, baseado na razão, na religião e na amorevolezza. Fundou a Sociedade de São Francisco de Sales (salesianos, aprovada em 1869) e, com Maria Mazzarello, as Filhas de Maria Auxiliadora (1872). Morreu em 31 de janeiro de 1888. Foi canonizado por Pio XI em 1.º de abril de 1934 e João Paulo II o proclamou Pai e Mestre da juventude em 1988. Sua memória é 31 de janeiro."
-    },
-    "approval": {
-      "es": "Memoria en el Calendario Romano General el 31 de enero; canonizado el 1-4-1934 (Pío XI).",
-      "en": "Memorial in the General Roman Calendar on 31 January; canonized on 1 April 1934 (Pius XI).",
-      "pt": "Memória no Calendário Romano Geral em 31 de janeiro; canonizado em 1-4-1934 (Pio XI)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Calendario Romano General, 31 ene.",
-      "Juan Pablo II, Iuvenum Patris (1988)"
-    ]
+      "id":  "novena-a-san-juan-bosco",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Método histórico documentado en el Boletín Salesiano (octubre de 1913, p. 302) y colecta propia promulgada en AAS 28 (1936), p. 170. Combinación editorial de ambas fuentes, repetida nueve días; traducciones propias del latín. La gracia se pide conforme a la voluntad de Dios, sin garantía de resultado. Marco propio de Catholic1; las fórmulas tradicionales se ofrecen escritas. No se atribuye el marco al impreso ni se afirma aprobación de esta adaptación. La oración no garantiza resultados ni sustituye cuidados médicos. La penitencia no exige lesionarse, buscar sufrimiento o adelantar la muerte. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "Historical method attested in the Salesian Bulletin (October 1913, p. 302) and proper collect promulgated in AAS 28 (1936), p. 170. Editorial combination of these sources repeated for nine days; original translation from Latin. Grace is sought according to God\u0027s will, with no guarantee of an outcome. Catholic1ʼs own frame; traditional formulas are written out. The frame is not attributed to the print and no approval of this adaptation is claimed. Prayer does not guarantee results or replace medical care. Penance does not require self-injury, seeking suffering or hastening death. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Método histórico documentado no Boletim Salesiano (outubro de 1913, p. 302) e coleta própria promulgada em AAS 28 (1936), p. 170. Combinação editorial das duas fontes, repetida por nove dias; tradução própria do latim. A graça é pedida conforme a vontade de Deus, sem garantia de resultado. Moldura própria do Catholic1; as fórmulas tradicionais são escritas por extenso. Não se atribui a moldura ao impresso nem se afirma aprovação desta adaptação. A oração não garante resultados nem substitui cuidados médicos. A penitência não exige ferir-se, buscar sofrimento ou antecipar a morte. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
+                 },
+      "history":  {
+                      "es":  "Juan Bosco nació el 16 de agosto de 1815 en Castelnuovo d\u0027Asti (Piamonte), de familia campesina, y quedó huérfano de padre a los dos años. Ordenado sacerdote en 1841 en Turín, reunió a jóvenes obreros y abandonados en el oratorio de Valdocco y les ofreció escuela, taller, juego y vida cristiana, con el método llamado Sistema Preventivo, basado en la razón, la religión y el amor. Fundó la Sociedad de San Francisco de Sales (salesianos, aprobada en 1869) y, con María Mazzarello, las Hijas de María Auxiliadora (1872). Murió el 31 de enero de 1888. Fue canonizado por Pío XI el 1 de abril de 1934 y Juan Pablo II lo proclamó Padre y Maestro de la juventud en 1988. Su memoria es el 31 de enero. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "John Bosco was born on 16 August 1815 at Castelnuovo d\u0027Asti (Piedmont) to a peasant family and lost his father at the age of two. Ordained a priest in 1841 in Turin, he gathered young workers and abandoned boys in the Valdocco oratory and offered them school, workshops, play and Christian life, with the method called the Preventive System, based on reason, religion and loving-kindness. He founded the Society of St Francis de Sales (Salesians, approved 1869) and, with Mary Mazzarello, the Daughters of Mary Help of Christians (1872). He died on 31 January 1888. He was canonized by Pius XI on 1 April 1934 and John Paul II proclaimed him Father and Teacher of Youth in 1988. His memorial is 31 January. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "João Bosco nasceu em 16 de agosto de 1815 em Castelnuovo d\u0027Asti (Piemonte), de família camponesa, e ficou órfão de pai aos dois anos. Ordenado sacerdote em 1841 em Turim, reuniu jovens operários e abandonados no oratório de Valdocco e lhes ofereceu escola, oficinas, jogo e vida cristã, com o método chamado Sistema Preventivo, baseado na razão, na religião e na amorevolezza. Fundou a Sociedade de São Francisco de Sales (salesianos, aprovada em 1869) e, com Maria Mazzarello, as Filhas de Maria Auxiliadora (1872). Morreu em 31 de janeiro de 1888. Foi canonizado por Pio XI em 1.º de abril de 1934 e João Paulo II o proclamou Pai e Mestre da juventude em 1988. Sua memória é 31 de janeiro. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Memoria en el Calendario Romano General el 31 de enero; canonizado el 1-4-1934 (Pío XI). La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Memorial in the General Roman Calendar on 31 January; canonized on 1 April 1934 (Pius XI). Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Memória no Calendário Romano Geral em 31 de janeiro; canonizado em 1-4-1934 (Pio XI). A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Calendario Romano General, 31 ene.",
+                      "Juan Pablo II, Iuvenum Patris (1988)",
+                      "https://www.ewtn.com/catholicism/devotions/novena-in-honor-of-st-john-bosco-289",
+                      "https://catholicnovenaapp.com/novenas/st-john-bosco-novena/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-joao-bosco/",
+                      "https://www.donboscoland.it/it/page/il-giovane-provveduto",
+                      "https://www.ewtn.com/es/oracion/novena-a-san-juan-bosco",
+                      "https://www.salesianos.org.py/2017/01/iniciamos-la-novena-san-juan-bosco.html",
+                      "https://caballerosdelavirgen.org/wp-content/uploads/2025/01/NOVENA-A-SAN-JUAN-BOSCO.pdf",
+                      "https://m.vatican.va/archive/aas/documents/AAS-28-1936-ocr.pdf#page=170",
+                      "https://donbosco.press/wp-content/bs_archive/1913.10_Bollettino%20Salesiano_SDB_anno%20037_no.10_IT_web.pdf",
+                      "https://www.sdb.org/it/RM_Risorse/ACG_Lettere/Don_Rinaldi/Filippo_Rinaldi_Don_Giovanni_Bosco_Beato_1929"
+                  ]
   },
   {
     "id": "novena-a-san-juan-damasceno",
@@ -2024,73 +2085,74 @@
       "pt": ""
     },
     "sources": [
-      {
-        "Length": 74
-      },
-      {
-        "Length": 33
-      }
+      "Juan Damasceno, Fuente del conocimiento; Tres discursos sobre las imágenes",
+      "Calendario Romano General, 4 dic."
     ]
   },
   {
-    "id": "novena-a-san-juan-de-dios",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "João Cidade nació el 8 de marzo de 1495 en Montemor-o-Novo (Portugal). Fue soldado y pastor y, hacia 1538, tras escuchar un sermón de san Juan de Ávila en Granada, vivió una crisis que lo llevó a ser internado como loco; recobrado, se dedicó a servir a los pobres y enfermos. Fundó en Granada un hospital donde acogía a todos sin distinción, y sus compañeros formaron después la Orden Hospitalaria de San Juan de Dios (aprobada en 1572). Murió el 8 de marzo de 1550, fue canonizado en 1690 y es patrono de los hospitales, los enfermos y las enfermeras. Su memoria es el 8 de marzo. La novena reza por los enfermos y por quienes los cuidan. Revisión 2026-12-09: restituido en EN el párrafo omitido mediante traducción propia fiel del mismo pasaje ya conservado en la edición paralela de la app; no es una nueva oración ni traducción oficial.",
-      "en": "João Cidade was born on 8 March 1495 in Montemor-o-Novo (Portugal). He was a soldier and shepherd and, around 1538, after hearing a sermon by St John of Avila in Granada, went through a crisis that led to his being confined as insane; recovered, he devoted himself to serving the poor and the sick. He founded a hospital in Granada where he received all without distinction, and his companions later formed the Hospitaller Order of St John of God (approved in 1572). He died on 8 March 1550, was canonized in 1690 and is patron of hospitals, the sick and nurses. His memorial is 8 March. The novena prays for the sick and for those who care for them. Review 2026-12-09: the omitted EN paragraph was restored by an original faithful translation of the same passage already retained in the parallel app edition; no new prayer or official translation is claimed.",
-      "pt": "João Cidade nasceu em 8 de março de 1495 em Montemor-o-Novo (Portugal). Foi soldado e pastor e, por volta de 1538, depois de ouvir um sermão de são João de Ávila em Granada, viveu uma crise que o levou a ser internado como louco; recuperado, dedicou-se a servir os pobres e doentes. Fundou em Granada um hospital onde acolhia todos sem distinção, e seus companheiros formaram depois a Ordem Hospitaleira de São João de Deus (aprovada em 1572). Morreu em 8 de março de 1550, foi canonizado em 1690 e é padroeiro dos hospitais, dos doentes e dos enfermeiros. Sua memória é 8 de março. A novena reza pelos doentes e por quem cuida deles. Revisão 2026-12-09: restaurado em EN o parágrafo omitido mediante tradução própria fiel do mesmo trecho já conservado na edição paralela do aplicativo; não se afirma nova oração nem tradução oficial."
-    },
-    "approval": {
-      "es": "Memoria libre el 8 de marzo en el Calendario Romano General; canonizado en 1690 (Alejandro VIII).",
-      "en": "Optional memorial on 8 March in the General Roman Calendar; canonized in 1690 (Alexander VIII).",
-      "pt": "Memória facultativa em 8 de março no Calendário Romano Geral; canonizado em 1690 (Alexandre VIII)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "La oración por los enfermos, incluidos quienes viven una enfermedad mental, acompaña la atención médica y el cuidado humano, no los sustituye (CEC 1500-1501, 2447).",
-      "en": "Prayer for the sick, including those living with mental illness, accompanies medical attention and human care and does not replace them (CCC 1500-1501, 2447).",
-      "pt": "A oração pelos doentes, inclusive os que vivem uma doença mental, acompanha a atenção médica e o cuidado humano e não os substitui (CIC 1500-1501, 2447)."
-    },
-    "sources": [
-      {
-        "Length": 36
-      },
-      {
-        "Length": 61
-      }
-    ]
+      "id":  "novena-a-san-juan-de-dios",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Texto de autor y fecha desconocidos; composición devocional moderna.",
+                     "en":  "Text of unknown author and date; modern devotional composition.",
+                     "pt":  "Texto de autor e data desconhecidos; composição devocional moderna."
+                 },
+      "history":  {
+                      "es":  "João Cidade nació el 8 de marzo de 1495 en Montemor-o-Novo (Portugal). Fue soldado y pastor y, hacia 1538, tras escuchar un sermón de san Juan de Ávila en Granada, vivió una crisis que lo llevó a ser internado como loco; recobrado, se dedicó a servir a los pobres y enfermos. Fundó en Granada un hospital donde acogía a todos sin distinción, y sus compañeros formaron después la Orden Hospitalaria de San Juan de Dios (aprobada en 1572). Murió el 8 de marzo de 1550, fue canonizado en 1690 y es patrono de los hospitales, los enfermos y las enfermeras. Su memoria es el 8 de marzo. La novena reza por los enfermos y por quienes los cuidan. Revisión 2026-12-09: restituido en EN el párrafo omitido mediante traducción propia fiel del mismo pasaje ya conservado en la edición paralela de la app; no es una nueva oración ni traducción oficial.",
+                      "en":  "João Cidade was born on 8 March 1495 in Montemor-o-Novo (Portugal). He was a soldier and shepherd and, around 1538, after hearing a sermon by St John of Avila in Granada, went through a crisis that led to his being confined as insane; recovered, he devoted himself to serving the poor and the sick. He founded a hospital in Granada where he received all without distinction, and his companions later formed the Hospitaller Order of St John of God (approved in 1572). He died on 8 March 1550, was canonized in 1690 and is patron of hospitals, the sick and nurses. His memorial is 8 March. The novena prays for the sick and for those who care for them. Review 2026-12-09: the omitted EN paragraph was restored by an original faithful translation of the same passage already retained in the parallel app edition; no new prayer or official translation is claimed.",
+                      "pt":  "João Cidade nasceu em 8 de março de 1495 em Montemor-o-Novo (Portugal). Foi soldado e pastor e, por volta de 1538, depois de ouvir um sermão de são João de Ávila em Granada, viveu uma crise que o levou a ser internado como louco; recuperado, dedicou-se a servir os pobres e doentes. Fundou em Granada um hospital onde acolhia todos sem distinção, e seus companheiros formaram depois a Ordem Hospitaleira de São João de Deus (aprovada em 1572). Morreu em 8 de março de 1550, foi canonizado em 1690 e é padroeiro dos hospitais, dos doentes e dos enfermeiros. Sua memória é 8 de março. A novena reza pelos doentes e por quem cuida deles. Revisão 2026-12-09: restaurado em EN o parágrafo omitido mediante tradução própria fiel do mesmo trecho já conservado na edição paralela do aplicativo; não se afirma nova oração nem tradução oficial."
+                  },
+      "approval":  {
+                       "es":  "Memoria libre el 8 de marzo en el Calendario Romano General; canonizado en 1690 (Alejandro VIII).",
+                       "en":  "Optional memorial on 8 March in the General Roman Calendar; canonized in 1690 (Alexander VIII).",
+                       "pt":  "Memória facultativa em 8 de março no Calendário Romano Geral; canonizado em 1690 (Alexandre VIII)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La oración por los enfermos, incluidos quienes viven una enfermedad mental, acompaña la atención médica y el cuidado humano, no los sustituye (CEC 1500-1501, 2447).",
+                           "en":  "Prayer for the sick, including those living with mental illness, accompanies medical attention and human care and does not replace them (CCC 1500-1501, 2447).",
+                           "pt":  "A oração pelos doentes, inclusive os que vivem uma doença mental, acompanha a atenção médica e o cuidado humano e não os substitui (CIC 1500-1501, 2447)."
+                       },
+      "sources":  [
+                      "Martyrologium Romanum (2004), 8 mar.",
+                      "Orden Hospitalaria de San Juan de Dios, historia del fundador",
+                      "https://www.vatican.va/archive/catechism_sp/p2s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s2c2a5_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.index.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html",
+                      "https://www.vatican.va/archive/catechism_sp/p3s1c3a2_sp.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_three/article_2/iii_merit.html",
+                      "https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap3_1949-2051_po.html"
+                  ]
   },
   {
     "id": "novena-a-san-juan-de-la-cruz",
@@ -2149,61 +2211,63 @@
     ]
   },
   {
-    "id": "novena-a-san-juan-diego",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Juan Diego Cuauhtlatoatzin, indígena nahua nacido hacia 1474 en Cuautitlán, se convirtió al cristianismo hacia 1524. Según el Nican Mopohua, relato en náhuatl de las apariciones atribuido tradicionalmente a Antonio Valeriano, el 9 de diciembre de 1531 la Virgen de Guadalupe se le apareció en el cerro del Tepeyac y le encargó llevar al obispo fray Juan de Zumárraga el deseo de un templo. Murió en 1548. Fue beatificado el 6 de mayo de 1990 y canonizado el 31 de julio de 2002 por Juan Pablo II en la Basílica de Guadalupe. Su memoria es el 9 de diciembre. Benedicto XIV aprobó en 1754 la fiesta y el patronato de la Virgen de Guadalupe sobre la Nueva España. La novena pide por los pueblos indígenas.",
-      "en": "Juan Diego Cuauhtlatoatzin, a Nahua Indian born around 1474 in Cuautitlán, became a Christian around 1524. According to the Nican Mopohua, the Nahuatl account of the apparitions traditionally attributed to Antonio Valeriano, on 9 December 1531 Our Lady of Guadalupe appeared to him on Tepeyac hill and charged him to bring to Bishop Fray Juan de Zumárraga her wish for a church. He died in 1548. He was beatified on 6 May 1990 and canonized on 31 July 2002 by John Paul II at the Basilica of Guadalupe. His memorial is 9 December. Benedict XIV approved in 1754 the feast and the patronage of Our Lady of Guadalupe over New Spain. The novena prays for indigenous peoples.",
-      "pt": "Juan Diego Cuauhtlatoatzin, indígena nahua nascido por volta de 1474 em Cuautitlán, converteu-se ao cristianismo por volta de 1524. Segundo o Nican Mopohua, relato em náuatle das aparições atribuído tradicionalmente a Antonio Valeriano, em 9 de dezembro de 1531 Nossa Senhora de Guadalupe lhe apareceu no morro do Tepeyac e o encarregou de levar ao bispo frei Juan de Zumárraga o desejo de um templo. Morreu em 1548. Foi beatificado em 6 de maio de 1990 e canonizado em 31 de julho de 2002 por João Paulo II na Basílica de Guadalupe. Sua memória é 9 de dezembro. Bento XIV aprovou em 1754 a festa e o patronato de Nossa Senhora de Guadalupe sobre a Nova Espanha. A novena reza pelos povos indígenas."
-    },
-    "approval": {
-      "es": "Beatificado el 6-5-1990 y canonizado el 31-7-2002 (Juan Pablo II); memoria libre el 9 de diciembre.",
-      "en": "Beatified on 6 May 1990 and canonized on 31 July 2002 (John Paul II); optional memorial on 9 December.",
-      "pt": "Beatificado em 6-5-1990 e canonizado em 31-7-2002 (João Paulo II); memória facultativa em 9 de dezembro."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Las apariciones son revelación privada y no obligan a creer (CEC 67); lo central es la fe en Cristo, a quien Juan Diego y María conducen.",
-      "en": "Apparitions are private revelation and do not oblige belief (CCC 67); what is central is faith in Christ, to whom Juan Diego and Mary lead.",
-      "pt": "As aparições são revelação privada e não obrigam a crer (CIC 67); o central é a fé em Cristo, a quem Juan Diego e Maria conduzem."
-    },
-    "sources": [
-      "Nican Mopohua (relato náhuatl, s. XVI)",
-      "Juan Pablo II, canonización de Juan Diego, 31-7-2002",
-      "Calendario litúrgico de México, 9 dic."
-    ]
+      "id":  "novena-a-san-juan-diego",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Forma común de Intercede, con la súplica omitida restituida del folleto Saint Michael Center (2024, p. 1), atestiguada también en una tarjeta devocional anónima. Autor y fecha original desconocidos; ES/PT del pasaje restituido son traducciones propias.",
+                     "en":  "Repeated Intercede form with the missing petition restored from the Saint Michael Center leaflet (2024, p. 1), also attested in an anonymous devotional prayer card. Original author and date unknown; the restored passage in Spanish and Portuguese is our own translation.",
+                     "pt":  "Forma comum da Intercede, com a súplica omitida restituída do folheto Saint Michael Center (2024, p. 1), também atestada em cartão devocional anônimo. Autor e data original desconhecidos; as versões ES/PT do trecho restituído são traduções próprias."
+                 },
+      "history":  {
+                      "es":  "Juan Diego Cuauhtlatoatzin, indígena nahua nacido hacia 1474 en Cuautitlán, se convirtió al cristianismo hacia 1524. Según el Nican Mopohua, relato en náhuatl de las apariciones atribuido tradicionalmente a Antonio Valeriano, el 9 de diciembre de 1531 la Virgen de Guadalupe se le apareció en el cerro del Tepeyac y le encargó llevar al obispo fray Juan de Zumárraga el deseo de un templo. Murió en 1548. Fue beatificado el 6 de mayo de 1990 y canonizado el 31 de julio de 2002 por Juan Pablo II en la Basílica de Guadalupe. Su memoria es el 9 de diciembre. Benedicto XIV aprobó en 1754 la fiesta y el patronato de la Virgen de Guadalupe sobre la Nueva España. La novena pide por los pueblos indígenas.",
+                      "en":  "Juan Diego Cuauhtlatoatzin, a Nahua Indian born around 1474 in Cuautitlán, became a Christian around 1524. According to the Nican Mopohua, the Nahuatl account of the apparitions traditionally attributed to Antonio Valeriano, on 9 December 1531 Our Lady of Guadalupe appeared to him on Tepeyac hill and charged him to bring to Bishop Fray Juan de Zumárraga her wish for a church. He died in 1548. He was beatified on 6 May 1990 and canonized on 31 July 2002 by John Paul II at the Basilica of Guadalupe. His memorial is 9 December. Benedict XIV approved in 1754 the feast and the patronage of Our Lady of Guadalupe over New Spain. The novena prays for indigenous peoples.",
+                      "pt":  "Juan Diego Cuauhtlatoatzin, indígena nahua nascido por volta de 1474 em Cuautitlán, converteu-se ao cristianismo por volta de 1524. Segundo o Nican Mopohua, relato em náuatle das aparições atribuído tradicionalmente a Antonio Valeriano, em 9 de dezembro de 1531 Nossa Senhora de Guadalupe lhe apareceu no morro do Tepeyac e o encarregou de levar ao bispo frei Juan de Zumárraga o desejo de um templo. Morreu em 1548. Foi beatificado em 6 de maio de 1990 e canonizado em 31 de julho de 2002 por João Paulo II na Basílica de Guadalupe. Sua memória é 9 de dezembro. Bento XIV aprovou em 1754 a festa e o patronato de Nossa Senhora de Guadalupe sobre a Nova Espanha. A novena reza pelos povos indígenas."
+                  },
+      "approval":  {
+                       "es":  "Beatificado el 6-5-1990 y canonizado el 31-7-2002 (Juan Pablo II); memoria libre el 9 de diciembre.",
+                       "en":  "Beatified on 6 May 1990 and canonized on 31 July 2002 (John Paul II); optional memorial on 9 December.",
+                       "pt":  "Beatificado em 6-5-1990 e canonizado em 31-7-2002 (João Paulo II); memória facultativa em 9 de dezembro."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Las apariciones son revelación privada y no obligan a creer (CEC 67); lo central es la fe en Cristo, a quien Juan Diego y María conducen.",
+                           "en":  "Apparitions are private revelation and do not oblige belief (CCC 67); what is central is faith in Christ, to whom Juan Diego and Mary lead.",
+                           "pt":  "As aparições são revelação privada e não obrigam a crer (CIC 67); o central é a fé em Cristo, a quem Juan Diego e Maria conduzem."
+                       },
+      "sources":  [
+                      "Nican Mopohua (relato náhuatl, s. XVI)",
+                      "Juan Pablo II, canonización de Juan Diego, 31-7-2002",
+                      "Calendario litúrgico de México, 9 dic.",
+                      "https://saintmichaelusa.org/wp-content/uploads/2024/08/1209-St-Juan-Diego-2p-SMC-8.5-x-11-R1R-20240725.pdf",
+                      "https://catholiccompany.com/prayer-to-st-juan-diego-our-lady-guadalupe-prayer-card-i20742"
+                  ]
   },
   {
     "id": "novena-a-san-juan-maria-vianney",
@@ -2371,64 +2435,88 @@
     "sources": [
       "Francisco, canonización de Juan XXIII y Juan Pablo II, 27-4-2014",
       "Juan Pablo II, Fidei depositum (1992)",
-      "Calendario Romano General, 22 oct."
+      "Calendario Romano General, 22 oct.",
+      "https://www.stjohnpaul.org/healing-novena/",
+      "https://www.goodreads.com/author/quotes/234457.Eileen_Caddy",
+      "https://www.vatican.va/content/john-paul-ii/en/homilies/1997/documents/hf_jp-ii_hom_19970426.html",
+      "https://www.vatican.va/content/john-paul-ii/en/angelus/1986/documents/hf_jp-ii_ang_19861130.html",
+      "https://en.wikisource.org/wiki/Page:Hoyt%27s_New_Cyclopedia_Of_Practical_Quotations_(1922).djvu/223",
+      "https://www.vatican.va/content/john-paul-ii/en/messages/youth/documents/hf_jp-ii_mes_26111995_xi-world-youth-day.html",
+      "https://www.vatican.va/content/john-paul-ii/en/speeches/2002/july/documents/hf_jp-ii_spe_20020725_wyd-address-youth.html",
+      "https://www.vatican.va/content/john-paul-ii/en/letters/2004/documents/hf_jp-ii_let_20040113_famiglie-monfortane.html",
+      "https://catholicnovenaapp.com/novenas/pope-st-john-paul-ii-novena/",
+      "https://www.vatican.va/content/john-paul-ii/en/speeches/1979/october/documents/hf_jp-ii_spe_19791002_usa-neri-america.html"
     ]
   },
   {
-    "id": "novena-a-san-judas-tadeo",
-    "status": "traditional",
-    "origin": {
-      "es": "Práctica novenal tradicional; el texto concreto es de autor y fecha desconocidos.",
-      "en": "Traditional novena practice; the specific text is of unknown author and date.",
-      "pt": "Prática novenária tradicional; o texto concreto é de autor e data desconhecidos."
-    },
-    "history": {
-      "es": "Judas Tadeo es uno de los Doce apóstoles (Lc 6,16; Hch 1,13; en Mt 10,3 y Mc 3,18 aparece como Tadeo). En la última cena le preguntó a Jesús por qué se manifestaría a los discípulos y no al mundo (Jn 14,22). La tradición le atribuye la Carta de Judas y una misión evangelizadora en Siria o Persia, donde habría sido martirizado junto a Simón; esos datos no son seguros. Por su nombre, parecido al de Judas Iscariote, fue poco invocado durante siglos, y la piedad popular lo ha convertido después en intercesor de las causas difíciles. Su fiesta, con Simón, es el 28 de octubre en el Calendario Romano General. La novena pide esperanza en las situaciones que parecen sin salida.",
-      "en": "Jude Thaddaeus is one of the Twelve apostles (Luke 6:16; Acts 1:13; in Matt 10:3 and Mark 3:18 he appears as Thaddaeus). At the Last Supper he asked Jesus why he would show himself to the disciples and not to the world (John 14:22). Tradition attributes to him the Letter of Jude and a mission in Syria or Persia, where he is said to have been martyred with Simon; these details are not certain. Because his name resembles that of Judas Iscariot, he was little invoked for centuries, and popular piety has since made him an intercessor for difficult causes. His feast, with Simon, is 28 October in the General Roman Calendar. The novena asks for hope in situations that seem hopeless.",
-      "pt": "Judas Tadeu é um dos Doze apóstolos (Lc 6,16; At 1,13; em Mt 10,3 e Mc 3,18 aparece como Tadeu). Na última ceia perguntou a Jesus por que se manifestaria aos discípulos e não ao mundo (Jo 14,22). A tradição lhe atribui a Carta de Judas e uma missão na Síria ou na Pérsia, onde teria sido martirizado com Simão; esses dados não são seguros. Por seu nome, parecido com o de Judas Iscariotes, foi pouco invocado durante séculos, e a piedade popular o tornou depois intercessor das causas difíceis. Sua festa, com Simão, é 28 de outubro no Calendário Romano Geral. A novena pede esperança nas situações que parecem sem saída."
-    },
-    "approval": {
-      "es": "Fiesta de los santos Simón y Judas, apóstoles, el 28 de octubre en el Calendario Romano General.",
-      "en": "Feast of Sts Simon and Jude, apostles, on 28 October in the General Roman Calendar.",
-      "pt": "Festa dos santos Simão e Judas, apóstolos, em 28 de outubro no Calendário Romano Geral."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "Las «causas imposibles» se encomiendan a Dios con esperanza (Lc 1,37), pero sin exigir un resultado ni fijar plazos: la oración no es magia (CEC 2111) y se acepta la voluntad de Dios (CEC 2610-2611).",
-      "en": "\"Impossible causes\" are entrusted to God in hope (Luke 1:37), but without demanding a result or setting deadlines: prayer is not magic (CCC 2111) and God\u0027s will is accepted (CCC 2610-2611).",
-      "pt": "As «causas impossíveis» são confiadas a Deus com esperança (Lc 1,37), mas sem exigir resultado nem fixar prazos: a oração não é magia (CIC 2111) e aceita-se a vontade de Deus (CIC 2610-2611)."
-    },
-    "sources": [
-      "Lucas 6,16; Juan 14,22; Hechos 1,13; Carta de Judas",
-      "Calendario Romano General, 28 oct."
-    ]
+      "id":  "novena-a-san-judas-tadeo",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Formulario editorial de nueve jornadas con la «Oración diaria» completa del impreso de Antonio Ovando, México, 1802, imágenes 9–12. Se modernizan grafía y puntuación. La cruz y la indicación de intención son marco editorial. Los propios variables del impreso se conservan como tradición distinta de este formulario, y el ejemplar digital tiene un salto textual en la última jornada. La petición de la oración queda sometida a la voluntad de Dios. El propósito de evitar el pecado no es un voto ni una invitación a buscar la muerte. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "This editorial nine-day form repeats the complete Daily Prayer from Antonio Ovando’s 1802 Mexico edition, images 9–12. Newly translated from Spanish. The sign of the cross and intention prompt are editorial framing. The book’s separate prayers for each day belong to a distinct form, and the digital copy has a gap in the final day. The petition is subject to God’s will. The resolve to avoid sin is neither a vow nor an invitation to seek death. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "Este formulário editorial de nove dias repete a «Oração diária» completa do impresso de Antonio Ovando, México, 1802, imagens 9–12. Tradução própria do espanhol. O sinal da cruz e a indicação da intenção são elementos editoriais. As orações próprias de cada dia pertencem a outra forma, e a cópia digital tem uma lacuna no último dia. O pedido submete-se à vontade de Deus. O propósito de evitar o pecado não é voto nem convite a buscar a morte. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
+                 },
+      "history":  {
+                      "es":  "Judas Tadeo es uno de los Doce apóstoles (Lc 6,16; Hch 1,13; en Mt 10,3 y Mc 3,18 aparece como Tadeo). En la última cena le preguntó a Jesús por qué se manifestaría a los discípulos y no al mundo (Jn 14,22). La tradición le atribuye la Carta de Judas y una misión evangelizadora en Siria o Persia, donde habría sido martirizado junto a Simón; esos datos no son seguros. Por su nombre, parecido al de Judas Iscariote, fue poco invocado durante siglos, y la piedad popular lo ha convertido después en intercesor de las causas difíciles. Su fiesta, con Simón, es el 28 de octubre en el Calendario Romano General. La novena pide esperanza en las situaciones que parecen sin salida. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Jude Thaddaeus is one of the Twelve apostles (Luke 6:16; Acts 1:13; in Matt 10:3 and Mark 3:18 he appears as Thaddaeus). At the Last Supper he asked Jesus why he would show himself to the disciples and not to the world (John 14:22). Tradition attributes to him the Letter of Jude and a mission in Syria or Persia, where he is said to have been martyred with Simon; these details are not certain. Because his name resembles that of Judas Iscariot, he was little invoked for centuries, and popular piety has since made him an intercessor for difficult causes. His feast, with Simon, is 28 October in the General Roman Calendar. The novena asks for hope in situations that seem hopeless. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Judas Tadeu é um dos Doze apóstolos (Lc 6,16; At 1,13; em Mt 10,3 e Mc 3,18 aparece como Tadeu). Na última ceia perguntou a Jesus por que se manifestaria aos discípulos e não ao mundo (Jo 14,22). A tradição lhe atribui a Carta de Judas e uma missão na Síria ou na Pérsia, onde teria sido martirizado com Simão; esses dados não são seguros. Por seu nome, parecido com o de Judas Iscariotes, foi pouco invocado durante séculos, e a piedade popular o tornou depois intercessor das causas difíceis. Sua festa, com Simão, é 28 de outubro no Calendário Romano Geral. A novena pede esperança nas situações que parecem sem saída. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Fiesta de los santos Simón y Judas, apóstoles, el 28 de octubre en el Calendario Romano General. La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Feast of Sts Simon and Jude, apostles, on 28 October in the General Roman Calendar. Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Festa dos santos Simão e Judas, apóstolos, em 28 de outubro no Calendário Romano Geral. A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "Las «causas imposibles» se encomiendan a Dios con esperanza (Lc 1,37), pero sin exigir un resultado ni fijar plazos: la oración no es magia (CEC 2111) y se acepta la voluntad de Dios (CEC 2610-2611). Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "\"Impossible causes\" are entrusted to God in hope (Luke 1:37), but without demanding a result or setting deadlines: prayer is not magic (CCC 2111) and God\u0027s will is accepted (CCC 2610-2611). Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "As «causas impossíveis» são confiadas a Deus com esperança (Lc 1,37), mas sem exigir resultado nem fixar prazos: a oração não é magia (CIC 2111) e aceita-se a vontade de Deus (CIC 2610-2611). Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Lucas 6,16; Juan 14,22; Hechos 1,13; Carta de Judas",
+                      "Calendario Romano General, 28 oct.",
+                      "https://manualistpress.com/novenas/novena-to-st-jude-thaddeus-chicago-1929/",
+                      "https://archive.org/details/lifeofstjudethad00marc",
+                      "https://www.oratoiresaintjude.org/English/novena.htm",
+                      "https://www.ewtn.com/catholicism/devotions/novena-to-st-jude--desperate-situations-and-hopeless-cases-305",
+                      "https://catholicnovenaapp.com/novenas/st-jude-novena/",
+                      "https://catholicnovenaapp.com/pt/novenas/novena-a-sao-judas-tadeu/",
+                      "https://catholicnovenaapp.com/es/novenas/novena-a-san-judas-tadeo/",
+                      "https://www.ewtn.com/es/oracion/novena-a-san-judas-tadeo",
+                      "https://upload.wikimedia.org/wikipedia/commons/1/12/Novena_del_glorioso_apostol_Sr._S._Judas_Thadeo_..._%28IA_b29300411%29.pdf",
+                      "Fr. Antonio Ovando, O.P., Novena del glorioso apostol Sr. S. Judas Thadeo, reimpresa en Mexico, 1802 (edicion distinta; portada y muestra facsimilar, no integrada).",
+                      "https://www.aciprensa.com/recurso/1299/primer-dia-de-la-novena-a-san-judas-tadeo",
+                      "https://www.sanjudastadeo.org/",
+                      "https://www.sanjudastadeo.org/st-jude-novena.html",
+                      "https://iiif.wellcomecollection.org/presentation/b29300411"
+                  ]
   },
   {
     "id": "novena-a-san-justino-martir",
@@ -2540,7 +2628,9 @@
     },
     "sources": [
       "León Magno, Tomo a Flaviano (Carta 28); Sermones",
-      "Calendario Romano General, 10 nov."
+      "Calendario Romano General, 10 nov.",
+      "https://archive.org/details/liturgicalyear08gura/page/343/mode/2up",
+      "https://archive.org/download/liturgicalyear08gura/liturgicalyear08gura_djvu.txt"
     ]
   },
   {
@@ -2768,60 +2858,69 @@
     ]
   },
   {
-    "id": "novena-a-san-luis-rey-de-francia",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Luis IX nació el 25 de abril de 1214 en Poissy y fue rey de Francia de 1226 a 1270, siendo regente su madre, Blanca de Castilla, durante su minoría. Gobernó con justicia, reformó la administración, construyó la Santa Capilla de París (consagrada en 1248) para conservar la corona de espinas, atendió a los pobres y a los enfermos, y se unió a la Orden Franciscana Seglar. Encabezó dos cruzadas, la séptima (1248-1254), en la que fue prisionero en Egipto, y la octava, durante la cual murió de enfermedad en Túnez el 25 de agosto de 1270. Fue canonizado por Bonifacio VIII el 11 de agosto de 1297. Su memoria libre es el 25 de agosto. La novena pide por los gobernantes y por Francia.",
-      "en": "Louis IX was born on 25 April 1214 at Poissy and was King of France from 1226 to 1270, his mother Blanche of Castile acting as regent during his minority. He governed with justice, reformed the administration, built the Sainte-Chapelle in Paris (consecrated 1248) to keep the crown of thorns, cared for the poor and the sick, and joined the Secular Franciscan Order. He led two crusades, the seventh (1248-1254), in which he was a prisoner in Egypt, and the eighth, during which he died of illness at Tunis on 25 August 1270. He was canonized by Boniface VIII on 11 August 1297. His optional memorial is 25 August. The novena prays for rulers and for France.",
-      "pt": "Luís IX nasceu em 25 de abril de 1214 em Poissy e foi rei da França de 1226 a 1270, sendo regente sua mãe, Branca de Castela, durante sua menoridade. Governou com justiça, reformou a administração, construiu a Santa Capela de Paris (consagrada em 1248) para guardar a coroa de espinhos, atendeu pobres e doentes e uniu-se à Ordem Franciscana Secular. Chefiou duas cruzadas, a sétima (1248-1254), na qual foi prisioneiro no Egito, e a oitava, durante a qual morreu de doença em Túnis em 25 de agosto de 1270. Foi canonizado por Bonifácio VIII em 11 de agosto de 1297. Sua memória facultativa é 25 de agosto. A novena reza pelos governantes e pela França."
-    },
-    "approval": {
-      "es": "Memoria libre el 25 de agosto en el Calendario Romano General; canonizado el 11-8-1297 (Bonifacio VIII).",
-      "en": "Optional memorial on 25 August in the General Roman Calendar; canonized on 11 August 1297 (Boniface VIII).",
-      "pt": "Memória facultativa em 25 de agosto no Calendário Romano Geral; canonizado em 11-8-1297 (Bonifácio VIII)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Jean de Joinville, Vida de san Luis (s. XIV)",
-      "Calendario Romano General, 25 ago."
-    ]
+      "id":  "novena-a-san-luis-rey-de-francia",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Texto de autor y fecha desconocidos; composición devocional moderna.",
+                     "en":  "Text of unknown author and date; modern devotional composition.",
+                     "pt":  "Texto de autor e data desconhecidos; composição devocional moderna."
+                 },
+      "history":  {
+                      "es":  "Luis IX nació el 25 de abril de 1214 en Poissy y fue rey de Francia de 1226 a 1270, siendo regente su madre, Blanca de Castilla, durante su minoría. Gobernó con justicia, reformó la administración, construyó la Santa Capilla de París (consagrada en 1248) para conservar la corona de espinas, atendió a los pobres y a los enfermos, y se unió a la Orden Franciscana Seglar. Encabezó dos cruzadas, la séptima (1248-1254), en la que fue prisionero en Egipto, y la octava, durante la cual murió de enfermedad en Túnez el 25 de agosto de 1270. Fue canonizado por Bonifacio VIII el 11 de agosto de 1297. Su memoria libre es el 25 de agosto. La novena pide por los gobernantes y por Francia.",
+                      "en":  "Louis IX was born on 25 April 1214 at Poissy and was King of France from 1226 to 1270, his mother Blanche of Castile acting as regent during his minority. He governed with justice, reformed the administration, built the Sainte-Chapelle in Paris (consecrated 1248) to keep the crown of thorns, cared for the poor and the sick, and joined the Secular Franciscan Order. He led two crusades, the seventh (1248-1254), in which he was a prisoner in Egypt, and the eighth, during which he died of illness at Tunis on 25 August 1270. He was canonized by Boniface VIII on 11 August 1297. His optional memorial is 25 August. The novena prays for rulers and for France.",
+                      "pt":  "Luís IX nasceu em 25 de abril de 1214 em Poissy e foi rei da França de 1226 a 1270, sendo regente sua mãe, Branca de Castela, durante sua menoridade. Governou com justiça, reformou a administração, construiu a Santa Capela de Paris (consagrada em 1248) para guardar a coroa de espinhos, atendeu pobres e doentes e uniu-se à Ordem Franciscana Secular. Chefiou duas cruzadas, a sétima (1248-1254), na qual foi prisioneiro no Egito, e a oitava, durante a qual morreu de doença em Túnis em 25 de agosto de 1270. Foi canonizado por Bonifácio VIII em 11 de agosto de 1297. Sua memória facultativa é 25 de agosto. A novena reza pelos governantes e pela França."
+                  },
+      "approval":  {
+                       "es":  "Memoria libre el 25 de agosto en el Calendario Romano General; canonizado el 11-8-1297 (Bonifacio VIII).",
+                       "en":  "Optional memorial on 25 August in the General Roman Calendar; canonized on 11 August 1297 (Boniface VIII).",
+                       "pt":  "Memória facultativa em 25 de agosto no Calendário Romano Geral; canonizado em 11-8-1297 (Bonifácio VIII)."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La letanía conserva títulos de una época histórica, también referencias a las cruzadas. No son invitaciones a hostilidad, violencia, discriminación o conversión forzada. La Iglesia pide respeto hacia los musulmanes y hacia toda persona. Solo Dios salva y concede la gracia; la intercesión del santo no garantiza curación ni sustituye la atención médica. La mortificación cristiana no autoriza causar daño corporal. Cf. Nostra aetate 3–5; CEC 956, 1508–1509, 2106, 2288, 2634–2636.",
+                           "en":  "The litany preserves titles from a historical period, including references to the Crusades. They are not invitations to hostility, violence, discrimination or forced conversion. The Church calls for respect towards Muslims and every person. God alone saves and grants grace; the saint\u0027s intercession does not guarantee healing or replace medical care. Christian mortification does not authorise bodily harm. Cf. Nostra aetate 3–5; CCC 956, 1508–1509, 2106, 2288, 2634–2636.",
+                           "pt":  "A ladainha conserva títulos de uma época histórica, incluindo referências às cruzadas. Não são convites à hostilidade, violência, discriminação ou conversão forçada. A Igreja pede respeito pelos muçulmanos e por toda pessoa. Só Deus salva e concede a graça; a intercessão do santo não garante a cura nem substitui os cuidados médicos. A mortificação cristã não autoriza causar dano corporal. Cf. Nostra aetate 3–5; CIC 956, 1508–1509, 2106, 2288, 2634–2636."
+                       },
+      "sources":  [
+                      "Jean de Joinville, Vida de san Luis (s. XIV)",
+                      "Calendario Romano General, 25 ago.",
+                      "CatholicNovenaApp, St Louis King of France Novena (testigo de la forma adaptada); autor y edición impresa desconocidos.",
+                      "https://catholicnovenaapp.com/novenas/st-louis-king-of-france-novena/",
+                      "https://www.vatican.va/content/dam/wss/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_sp.html",
+                      "https://press.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_en.html",
+                      "https://www.vatican.va/content/dam/wss/archive/hist_councils/ii_vatican_council/documents/vat-ii_decl_19651028_nostra-aetate_po.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_one/article_1/ii_him_only_shall_you_serve.index.html",
+                      "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_5/i_its_foundations_in_the_economy_of_salvation.html",
+                      "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_5/ii_respect_for_the_dignity_of_persons.html",
+                      "https://www.vatican.va/content/catechism/en/part_four/section_one/chapter_one/article_3/iii_prayer_of_intercession.html"
+                  ]
   },
   {
     "id": "novena-a-san-luis-y-santa-celia-martin",
@@ -2931,75 +3030,69 @@
       "pt": "A caridade de são Martinho afirma a dignidade de toda pessoa, sem distinção de raça. Relatos de penitência e cura são devocionais, não instruções para causar dano nem promessas médicas."
     },
     "sources": [
-      {
-        "Length": 33
-      },
-      {
-        "Length": 63
-      },
-      {
-        "Length": 44
-      },
-      {
-        "Length": 88
-      }
+      "Calendario Romano General, 3 nov.",
+      "Orden de Predicadores (dominicos), vida de san Martín de Porres",
+      "https://www.pamphlets.info/Manila/ctsmpr063/",
+      "https://smporres.archimadrid.es/?page_id=357 (variante anterior, no fuente del nuevo ES)"
     ]
   },
   {
-    "id": "novena-a-san-martin-de-tours",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Martín nació hacia 316-317 en Sabaria (Panonia), hijo de un oficial romano, y fue soldado. Según su biógrafo Sulpicio Severo (Vida de san Martín), siendo catecúmeno en Amiens partió su capa para cubrir a un pobre y esa noche vio en sueños a Cristo con la mitad de la capa. Se bautizó, dejó el ejército, fue discípulo de Hilario de Poitiers y fundó hacia 361 el monasterio de Ligugé, el primero de las Galias. En 371 fue elegido obispo de Tours, desde donde evangelizó el campo. Murió el 8 de noviembre de 397 en Candes y fue sepultado el 11 de noviembre, día de su memoria. Es patrono de Francia y de los soldados. La novena puede rezarse del 2 al 10 de noviembre.",
-      "en": "Martin was born around 316-317 at Sabaria (Pannonia), son of a Roman officer, and became a soldier. According to his biographer Sulpicius Severus (Life of St Martin), as a catechumen at Amiens he cut his cloak to cover a poor man and that night saw in a dream Christ wearing half the cloak. He was baptized, left the army, became a disciple of Hilary of Poitiers and around 361 founded the monastery of Ligugé, the first in Gaul. In 371 he was elected bishop of Tours, from where he evangelized the countryside. He died on 8 November 397 at Candes and was buried on 11 November, the day of his memorial. He is patron of France and of soldiers. The novena may be prayed from 2 to 10 November.",
-      "pt": "Martinho nasceu por volta de 316-317 em Sabária (Panônia), filho de um oficial romano, e foi soldado. Segundo seu biógrafo Sulpício Severo (Vida de são Martinho), sendo catecúmeno em Amiens, partiu sua capa para cobrir um pobre e naquela noite viu em sonho Cristo com a metade da capa. Foi batizado, deixou o exército, foi discípulo de Hilário de Poitiers e fundou por volta de 361 o mosteiro de Ligugé, o primeiro das Gálias. Em 371 foi eleito bispo de Tours, de onde evangelizou o campo. Morreu em 8 de novembro de 397 em Candes e foi sepultado em 11 de novembro, dia de sua memória. É padroeiro da França e dos soldados. A novena pode ser rezada de 2 a 10 de novembro."
-    },
-    "approval": {
-      "es": "Memoria en el Calendario Romano General el 11 de noviembre.",
-      "en": "Memorial in the General Roman Calendar on 11 November.",
-      "pt": "Memória no Calendário Romano Geral em 11 de novembro."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Sulpicio Severo, Vita Sancti Martini",
-      "Calendario Romano General, 11 nov."
-    ]
+      "id":  "novena-a-san-martin-de-tours",
+      "status":  "modern",
+      "origin":  {
+                     "es":  "Forma común de Intercede, con un ciclo de tres oraciones y la súplica final restituida del folleto Saint Michael Center (2024, p. 1). Se conserva la redacción vigente y se declara la restitución; hay variantes de una oración española anónima atestiguada por EWTN. ES/PT de la súplica nueva son traducciones propias.",
+                     "en":  "Repeated Intercede form with one cycle of three prayers and the final petition restored from the Saint Michael Center leaflet (2024, p. 1). The existing wording is retained and the restoration identified; EWTN attests a variant of an anonymous Spanish prayer. Spanish and Portuguese of the new petition are our own translations.",
+                     "pt":  "Forma comum da Intercede, com um ciclo de três orações e a súplica final restituída do folheto Saint Michael Center (2024, p. 1). Conserva-se a redação vigente e declara-se a restituição; a EWTN atesta variante de oração espanhola anônima. ES/PT da nova súplica são traduções próprias."
+                 },
+      "history":  {
+                      "es":  "Martín nació hacia 316-317 en Sabaria (Panonia), hijo de un oficial romano, y fue soldado. Según su biógrafo Sulpicio Severo (Vida de san Martín), siendo catecúmeno en Amiens partió su capa para cubrir a un pobre y esa noche vio en sueños a Cristo con la mitad de la capa. Se bautizó, dejó el ejército, fue discípulo de Hilario de Poitiers y fundó hacia 361 el monasterio de Ligugé, el primero de las Galias. En 371 fue elegido obispo de Tours, desde donde evangelizó el campo. Murió el 8 de noviembre de 397 en Candes y fue sepultado el 11 de noviembre, día de su memoria. Es patrono de Francia y de los soldados. La novena puede rezarse del 2 al 10 de noviembre.",
+                      "en":  "Martin was born around 316-317 at Sabaria (Pannonia), son of a Roman officer, and became a soldier. According to his biographer Sulpicius Severus (Life of St Martin), as a catechumen at Amiens he cut his cloak to cover a poor man and that night saw in a dream Christ wearing half the cloak. He was baptized, left the army, became a disciple of Hilary of Poitiers and around 361 founded the monastery of Ligugé, the first in Gaul. In 371 he was elected bishop of Tours, from where he evangelized the countryside. He died on 8 November 397 at Candes and was buried on 11 November, the day of his memorial. He is patron of France and of soldiers. The novena may be prayed from 2 to 10 November.",
+                      "pt":  "Martinho nasceu por volta de 316-317 em Sabária (Panônia), filho de um oficial romano, e foi soldado. Segundo seu biógrafo Sulpício Severo (Vida de são Martinho), sendo catecúmeno em Amiens, partiu sua capa para cobrir um pobre e naquela noite viu em sonho Cristo com a metade da capa. Foi batizado, deixou o exército, foi discípulo de Hilário de Poitiers e fundou por volta de 361 o mosteiro de Ligugé, o primeiro das Gálias. Em 371 foi eleito bispo de Tours, de onde evangelizou o campo. Morreu em 8 de novembro de 397 em Candes e foi sepultado em 11 de novembro, dia de sua memória. É padroeiro da França e dos soldados. A novena pode ser rezada de 2 a 10 de novembro."
+                  },
+      "approval":  {
+                       "es":  "Memoria en el Calendario Romano General el 11 de noviembre.",
+                       "en":  "Memorial in the General Roman Calendar on 11 November.",
+                       "pt":  "Memória no Calendário Romano Geral em 11 de novembro."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "",
+                           "en":  "",
+                           "pt":  ""
+                       },
+      "sources":  [
+                      "Sulpicio Severo, Vita Sancti Martini",
+                      "Calendario Romano General, 11 nov.",
+                      "https://saintmichaelusa.org/wp-content/uploads/2024/09/1111-St-Martin-Tours-2p-SMC-8.5-x-11-R1R-20240716.pdf",
+                      "https://www.ewtn.com/es/oracion/oracion-a-san-martin-de-tours"
+                  ]
   },
   {
     "id": "novena-a-san-mateo",
@@ -3392,64 +3485,69 @@
     },
     "sources": [
       "Patricio, Confesión y Carta a los soldados de Coroticus",
-      "Calendario Romano General, 17 mar."
+      "Calendario Romano General, 17 mar.",
+      "https://www.gutenberg.org/files/32030/32030-h/32030-h.htm",
+      "Kuno Meyer, Selections from Ancient Irish Poetry, London, 1911, The Deer\u0027s Cry, pp. 25–27 and note p. 112.",
+      "https://catholicnovenaapp.com/novenas/st-patrick-novena/"
     ]
   },
   {
-    "id": "novena-a-san-pedro-calungsod",
-    "status": "modern",
-    "origin": {
-      "es": "Texto de autor y fecha desconocidos; composición devocional moderna.",
-      "en": "Text of unknown author and date; modern devotional composition.",
-      "pt": "Texto de autor e data desconhecidos; composição devocional moderna."
-    },
-    "history": {
-      "es": "Pedro Calungsod nació hacia 1654 en las Visayas (Filipinas); el lugar exacto se discute. Joven catequista, en 1668 acompañó al jesuita beato Diego Luis de San Vitores en la misión de las islas Marianas. Se distinguió por su servicio como catequista y ayudante. Fue martirizado el 2 de abril de 1672 en Tumon (Guam), cuando, según las crónicas, prefirió permanecer junto al misionero en lugar de huir; murió con el padre Diego Luis. Fue beatificado el 5 de marzo de 2000 por Juan Pablo II y canonizado el 21 de octubre de 2012 por Benedicto XVI. Es modelo para los jóvenes, los catequistas y los monaguillos. Su memoria es el 2 de abril. La novena pide por la juventud filipina y por los trabajadores migrantes.",
-      "en": "Pedro Calungsod was born around 1654 in the Visayas (Philippines); the exact place is disputed. A young catechist, in 1668 he accompanied the Jesuit Blessed Diego Luis de San Vitores on the mission to the Mariana Islands. He distinguished himself as catechist and assistant. He was martyred on 2 April 1672 at Tumon (Guam) when, according to the accounts, he chose to stay beside the missionary rather than flee; he died with Fr Diego Luis. He was beatified on 5 March 2000 by John Paul II and canonized on 21 October 2012 by Benedict XVI. He is a model for young people, catechists and altar servers. His memorial is 2 April. The novena prays for Filipino youth and for migrant workers.",
-      "pt": "Pedro Calungsod nasceu por volta de 1654 nas Visayas (Filipinas); o lugar exato é discutido. Jovem catequista, em 1668 acompanhou o jesuíta beato Diego Luis de San Vitores na missão das ilhas Marianas. Destacou-se como catequista e auxiliar. Foi martirizado em 2 de abril de 1672 em Tumon (Guam), quando, segundo os relatos, preferiu permanecer ao lado do missionário em vez de fugir; morreu com o padre Diego Luis. Foi beatificado em 5 de março de 2000 por João Paulo II e canonizado em 21 de outubro de 2012 por Bento XVI. É modelo para jovens, catequistas e coroinhas. Sua memória é 2 de abril. A novena reza pela juventude filipina e pelos trabalhadores migrantes."
-    },
-    "approval": {
-      "es": "Beatificado el 5-3-2000 (Juan Pablo II) y canonizado el 21-10-2012 (Benedicto XVI).",
-      "en": "Beatified on 5 March 2000 (John Paul II) and canonized on 21 October 2012 (Benedict XVI).",
-      "pt": "Beatificado em 5-3-2000 (João Paulo II) e canonizado em 21-10-2012 (Bento XVI)."
-    },
-    "promise": {
-      "kind": "NONE",
-      "text": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "attribution": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "source": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      },
-      "conditions": {
-        "es": "",
-        "en": "",
-        "pt": ""
-      }
-    },
-    "commercialAdditions": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "pastoralNote": {
-      "es": "",
-      "en": "",
-      "pt": ""
-    },
-    "sources": [
-      "Benedicto XVI, canonización de Pedro Calungsod, 21-10-2012",
-      "Martyrologium Romanum (2004), 2 apr."
-    ]
+      "id":  "novena-a-san-pedro-calungsod",
+      "status":  "pastoral_review",
+      "origin":  {
+                     "es":  "Las nueve peticiones aportadas por Jose se conservan con sus traducciones; el marco común y cierre son composiciones propias independientes, no transcripción del cierre de Cebú o Manila. La oración no garantiza resultados ni sustituye cuidados médicos. La penitencia no exige lesionarse, buscar sufrimiento o adelantar la muerte. La forma y sus traducciones requieren revisión independiente competente y territorial antes de publicación.",
+                     "en":  "The nine petitions supplied by Jose and their translations are preserved; the common frame and closing are independent original compositions, not a transcription of Cebu or Manila. Prayer does not guarantee results or replace medical care. Penance does not require self-injury, seeking suffering or hastening death. The form and its translations require independent competent and territorial review before publication.",
+                     "pt":  "As nove súplicas fornecidas por Jose e suas traduções são preservadas; a moldura comum e o fecho são composições próprias independentes, não transcrição de Cebu ou Manila. A oração não garante resultados nem substitui cuidados médicos. A penitência não exige ferir-se, buscar sofrimento ou antecipar a morte. A forma e suas traduções requerem revisão independente competente e territorial antes da publicação."
+                 },
+      "history":  {
+                      "es":  "Pedro Calungsod nació hacia 1654 en las Visayas (Filipinas); el lugar exacto se discute. Joven catequista, en 1668 acompañó al jesuita beato Diego Luis de San Vitores en la misión de las islas Marianas. Se distinguió por su servicio como catequista y ayudante. Fue martirizado el 2 de abril de 1672 en Tumon (Guam), cuando, según las crónicas, prefirió permanecer junto al misionero en lugar de huir; murió con el padre Diego Luis. Fue beatificado el 5 de marzo de 2000 por Juan Pablo II y canonizado el 21 de octubre de 2012 por Benedicto XVI. Es modelo para los jóvenes, los catequistas y los monaguillos. Su memoria es el 2 de abril. La novena pide por la juventud filipina y por los trabajadores migrantes. Revisión 2026-12-12: la forma vigente se describe en Origen. Las descripciones y fuentes anteriores se conservan como historia documental, no como procedencia o licencia de esta forma.",
+                      "en":  "Pedro Calungsod was born around 1654 in the Visayas (Philippines); the exact place is disputed. A young catechist, in 1668 he accompanied the Jesuit Blessed Diego Luis de San Vitores on the mission to the Mariana Islands. He distinguished himself as catechist and assistant. He was martyred on 2 April 1672 at Tumon (Guam) when, according to the accounts, he chose to stay beside the missionary rather than flee; he died with Fr Diego Luis. He was beatified on 5 March 2000 by John Paul II and canonized on 21 October 2012 by Benedict XVI. He is a model for young people, catechists and altar servers. His memorial is 2 April. The novena prays for Filipino youth and for migrant workers. Review 2026-12-12: the current form is described under Origin. Earlier descriptions and sources remain as documentary history, not as provenance or license of this form.",
+                      "pt":  "Pedro Calungsod nasceu por volta de 1654 nas Visayas (Filipinas); o lugar exato é discutido. Jovem catequista, em 1668 acompanhou o jesuíta beato Diego Luis de San Vitores na missão das ilhas Marianas. Destacou-se como catequista e auxiliar. Foi martirizado em 2 de abril de 1672 em Tumon (Guam), quando, segundo os relatos, preferiu permanecer ao lado do missionário em vez de fugir; morreu com o padre Diego Luis. Foi beatificado em 5 de março de 2000 por João Paulo II e canonizado em 21 de outubro de 2012 por Bento XVI. É modelo para jovens, catequistas e coroinhas. Sua memória é 2 de abril. A novena reza pela juventude filipina e pelos trabalhadores migrantes. Revisão 2026-12-12: a forma vigente é descrita em Origem. As descrições e fontes anteriores permanecem como história documental, não como procedência ou licença desta forma."
+                  },
+      "approval":  {
+                       "es":  "Beatificado el 5-3-2000 (Juan Pablo II) y canonizado el 21-10-2012 (Benedicto XVI). La información histórica no certifica aprobación eclesiástica de esta adaptación.",
+                       "en":  "Beatified on 5 March 2000 (John Paul II) and canonized on 21 October 2012 (Benedict XVI). Historical information does not certify ecclesiastical approval of this adaptation.",
+                       "pt":  "Beatificado em 5-3-2000 (João Paulo II) e canonizado em 21-10-2012 (Bento XVI). A informação histórica não certifica aprovação eclesiástica desta adaptação."
+                   },
+      "promise":  {
+                      "kind":  "NONE",
+                      "text":  {
+                                   "es":  "",
+                                   "en":  "",
+                                   "pt":  ""
+                               },
+                      "attribution":  {
+                                          "es":  "",
+                                          "en":  "",
+                                          "pt":  ""
+                                      },
+                      "source":  {
+                                     "es":  "",
+                                     "en":  "",
+                                     "pt":  ""
+                                 },
+                      "conditions":  {
+                                         "es":  "",
+                                         "en":  "",
+                                         "pt":  ""
+                                     }
+                  },
+      "commercialAdditions":  {
+                                  "es":  "",
+                                  "en":  "",
+                                  "pt":  ""
+                              },
+      "pastoralNote":  {
+                           "es":  "La oración de intercesión no garantiza resultados ni sustituye el cuidado de la salud. La fidelidad cristiana no exige buscar el peligro. Consultar el contexto previo de cada jornada. La oración confía en la gracia y libertad de Dios; no garantiza resultados ni sustituye protección, atención médica o decisiones prudentes.",
+                           "en":  "Intercessory prayer does not guarantee outcomes or replace health care. Christian fidelity does not require seeking danger. Consult the prior context for each day. Prayer trusts in Godʼs grace and freedom; it guarantees no outcomes and does not replace protection, medical care or prudent decisions.",
+                           "pt":  "A oração de intercessão não garante resultados nem substitui os cuidados de saúde. A fidelidade cristã não exige buscar o perigo. Consultar o contexto prévio de cada dia. A oração confia na graça e liberdade de Deus; não garante resultados nem substitui proteção, cuidados médicos ou decisões prudentes."
+                       },
+      "sources":  [
+                      "Benedicto XVI, canonización de Pedro Calungsod, 21-10-2012",
+                      "Martyrologium Romanum (2004), 2 apr.",
+                      "https://catholicnovenaapp.com/novenas/st-pedro-calungsod-novena/",
+                      "https://santoninodecebubasilica.org/pray/9-days-novena-to-st-pedro-calungsod/"
+                  ]
   },
   {
     "id": "triduo-a-san-expedito",
@@ -3503,7 +3601,9 @@
       "pt": "Deus não está obrigado por fórmulas nem prazos: a oração não é magia (CIC 2111) e faz-se com confiança filial, aceitando a sua vontade (CIC 2610-2611)."
     },
     "sources": [
-      "https://orandoasanexpedito.blogspot.com/2012/06/triduo-san-expedito.html (adaptación en español)"
+      "https://orandoasanexpedito.blogspot.com/2012/06/triduo-san-expedito.html (adaptación en español)",
+      "Catholic1: traducciones propias EN/PT de la adaptación ES existente; tres jornadas, no transcripción literal del blog.",
+      "https://capillasanexpedito.blogspot.com/2011/03/triduo-san-expedito.html"
     ]
   },
   {
@@ -3558,7 +3658,10 @@
       "pt": "Deus não está obrigado por fórmulas nem prazos: a oração não é magia (CIC 2111) e faz-se com confiança filial, aceitando a sua vontade (CIC 2610-2611)."
     },
     "sources": [
-      "Letanías facilitadas por el usuario; se repiten durante nueve días."
+      "Letanías facilitadas por el usuario; se repiten durante nueve días.",
+      "Catholic1: traducciones propias EN/PT del texto español facilitado por el usuario, no edición oficial ni nueva fuente.",
+      "https://santosdedios.blogspot.com/2016/04/",
+      "https://hozana.org/es/oracion/letanias/san-expedito"
     ]
   }
 ]

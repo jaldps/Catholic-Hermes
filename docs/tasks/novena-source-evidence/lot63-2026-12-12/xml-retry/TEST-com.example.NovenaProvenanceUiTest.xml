@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaProvenanceUiTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-12T10:24:06.494Z" hostname="JOSE" time="24.697">
+  <properties/>
+  <testcase name="historyAndPromiseRenderInLumen" classname="com.example.NovenaProvenanceUiTest" time="8.603"/>
+  <testcase name="warningAndPastoralNoteAppearWhenPresent" classname="com.example.NovenaProvenanceUiTest" time="0.246"/>
+  <testcase name="mercyNovenaOpensGuideWithNineIntentionsAndDecree" classname="com.example.NovenaProvenanceUiTest" time="0.627"/>
+  <testcase name="dayEditorialNoteIsSeparateFromPrayerAndNarration" classname="com.example.NovenaProvenanceUiTest" time="7.807"/>
+  <testcase name="titlelessPortraitSheetDelegatesItsCloseAction" classname="com.example.NovenaProvenanceUiTest" time="0.113"/>
+  <testcase name="requiredContextIsShownBeforePrayerAndAudioCanBeCancelled" classname="com.example.NovenaProvenanceUiTest" time="6.757"/>
+  <testcase name="missingTranslationShowsAvailableLanguageAndNoPrayerDayActions" classname="com.example.NovenaProvenanceUiTest" time="0.067"/>
+  <testcase name="suspendedEditionHasHistoryButNoPrayerActions" classname="com.example.NovenaProvenanceUiTest" time="0.129"/>
+  <testcase name="historyAndPromiseRenderInSanctuary" classname="com.example.NovenaProvenanceUiTest" time="0.088"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

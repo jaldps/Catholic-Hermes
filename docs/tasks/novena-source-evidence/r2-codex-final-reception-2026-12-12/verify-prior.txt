@@ -1,0 +1,1 @@
+Codex audio candidate verified: 7 exact candidate files, 29 methods in two XML, 256 assets and prior 609/611 coverage and documentary reserves unchanged.

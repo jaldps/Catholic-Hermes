@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot64SequencesTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T11:19:45.877Z" hostname="JOSE" time="3.038">
+  <properties/>
+  <testcase name="exactWrittenEndpointsAndTrinityInvocationsOnEveryReviewedDay" classname="com.example.NovenaLot64SequencesTest" time="3.025"/>
+  <system-out><![CDATA[LOT64_SEQUENCE,003.json,novena-a-la-inmaculada-concepcion,en,9,written_guard
+LOT64_SEQUENCE,015.json,novena-a-la-virgen-del-carmen,en,9,written_guard
+LOT64_SEQUENCE,139.json,novena-a-santa-ana,es,9,written_guard
+LOT64_SEQUENCE,273.json,novena-a-san-pancracio,es,9,new_explicit
+LOT64_SEQUENCE,273.json,novena-a-san-pancracio,en,9,new_explicit
+LOT64_SEQUENCE,273.json,novena-a-san-pancracio,pt,9,new_explicit
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

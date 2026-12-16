@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot48EditorialTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T22:32:33.668Z" hostname="JOSE" time="2.208">
+  <properties/>
+  <testcase name="guadalupeHasLocalizedContextBeforeEveryPrayerAndOutsideAudio" classname="com.example.NovenaLot48EditorialTest" time="1.837"/>
+  <testcase name="thereseInstitutionalWitnessDocumentsOmissionWithoutRestoringIt" classname="com.example.NovenaLot48EditorialTest" time="0.33"/>
+  <testcase name="frassatiIndependentAdaptationDoesNotClaimModernLicense" classname="com.example.NovenaLot48EditorialTest" time="0.035"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

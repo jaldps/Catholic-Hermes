@@ -5,18 +5,31 @@ import com.example.data.practices.FirstMonthSeriesCodec
 import java.time.LocalDate
 
 internal object BackupValidation {
+    internal const val MAX_ROWS = 100_000
+
+    /** Orphan completions are portable; canonicalization supplies their parent rows. */
+    fun validateNovenaRows(data: BackupData) {
+        fun id(s: String) = s.isNotBlank() && s.length <= 512
+        val parents = data.novenaProgress
+        val days = data.novenaDays
+        if (parents.size > MAX_ROWS || days.size > MAX_ROWS ||
+            parents.any { !id(it.novenaId) } ||
+            parents.map { it.novenaId }.toSet().size != parents.size ||
+            days.any { !id(it.novenaId) || it.dayNumber !in 1..10_000 } ||
+            days.map { it.novenaId to it.dayNumber }.toSet().size != days.size
+        ) throw BackupException(BackupError.INVALID_FILE)
+    }
+
     fun validate(data: BackupData) {
         if (data.formatVersion != 1 || data.databaseVersion !in 3..5) throw BackupException(BackupError.UNSUPPORTED_VERSION)
         fun valid(condition: Boolean) { if (!condition) throw BackupException(BackupError.INVALID_FILE) }
         fun <T, K> unique(rows: List<T>, key: (T) -> K) {
-            valid(rows.size <= 100_000 && rows.map(key).toSet().size == rows.size)
+            valid(rows.size <= MAX_ROWS && rows.map(key).toSet().size == rows.size)
         }
         fun id(s: String) = s.isNotBlank() && s.length <= 512
         fun date(s: String) = runCatching { LocalDate.parse(s); true }.getOrDefault(false)
         unique(data.journalEntries) { it.id }; valid(data.journalEntries.all { it.id > 0 })
-        unique(data.novenaProgress) { it.novenaId }; valid(data.novenaProgress.all { id(it.novenaId) })
-        unique(data.novenaDays) { it.novenaId to it.dayNumber }
-        valid(data.novenaDays.all { id(it.novenaId) && it.dayNumber in 1..10_000 })
+        validateNovenaRows(data)
         unique(data.memorizedVerses) { it.id }; valid(data.memorizedVerses.all { id(it.id) })
         unique(data.prayerStats) { it.id }
         valid(data.prayerStats.all { it.id == 1 && listOf(it.rosariesPrayed,it.chapletsPrayed,it.novenasCompleted,it.triviaScore,it.triviaStreak).all { n -> n >= 0 } })

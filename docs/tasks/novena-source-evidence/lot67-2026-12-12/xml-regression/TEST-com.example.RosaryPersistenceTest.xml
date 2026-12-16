@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.RosaryPersistenceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T12:57:20.902Z" hostname="JOSE" time="3.847">
+  <properties/>
+  <testcase name="weekdayChoiceIsFrozenForAnInterruptedSession" classname="com.example.RosaryPersistenceTest" time="3.545"/>
+  <testcase name="freshScreenRestoresExactDevotionMysteryAndBothPrayerPositions" classname="com.example.RosaryPersistenceTest" time="0.058"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

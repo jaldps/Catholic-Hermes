@@ -1,0 +1,4 @@
+"class","tests","failures","errors","skipped","timestamp","xml_sha256"
+"com.example.NovenaEditorialLanguageTest","3","0","0","0","2026-12-12T20:59:34.357Z","20070ef688d7cc6c7fe01ac91ef7c4cdff7a73e644e3cb3ee6c7b340558f2632"
+"com.example.NovenaAssetIntegrityTest","1","0","0","0","2026-12-12T20:59:33.277Z","83a7c9ab927a5e682ba426e31d138a99c411fec4ad37a38f91fe166820950ebc"
+"com.example.NovenaR2FinalCatalogTest","1","0","0","0","2026-12-12T20:59:36.015Z","aa34b60e779024ddc713c1ed94e6fb2e44a88c7daf0020b9aa14c1d47f977fbb"

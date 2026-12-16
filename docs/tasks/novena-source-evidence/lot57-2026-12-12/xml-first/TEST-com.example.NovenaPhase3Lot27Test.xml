@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaPhase3Lot27Test" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T05:49:28.628Z" hostname="JOSE" time="3.269">
+  <properties/>
+  <testcase name="bridgetRestoresExactPriorBodiesAndRequiresDoctrinalContextEveryDay" classname="com.example.NovenaPhase3Lot27Test" time="2.456"/>
+  <testcase name="fifteenPairsExpandExactlyAtTheirRubricsWithoutChangingStoredPrayer" classname="com.example.NovenaPhase3Lot27Test" time="0.639"/>
+  <testcase name="frassatiEditorialNotesDescribeBibleTranslationAndErrata" classname="com.example.NovenaPhase3Lot27Test" time="0.16"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

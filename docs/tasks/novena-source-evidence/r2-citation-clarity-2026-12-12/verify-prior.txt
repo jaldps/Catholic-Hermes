@@ -1,0 +1,5 @@
+docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv 171afb3ed5b712c2fe56e55f4d1684fa23c0ec669f2215c330c2b82258eaaab2
+docs/tasks/novena-source-evidence/r2-documentary-reconciliation-2026-12-12/day-reconciliation.csv bc57ffb02fd6b23b2826975d91f3dafcf4a4433189225c3880a7db610c9a05ad
+docs/tasks/novena-source-evidence/r2-documentary-reconciliation-2026-12-12/pair-summary.csv b36a82049e3537224b48a75924ac9eb9df44628b2402ec70c4415d30a8e50683
+162 day-language comparisons, 33 current exact, 129 exact reversals, 18 pairs; no content or permission changes.
+Index verified: 264 entries, 3224 historical days, 792 matrix records, 768 scoped functional records, 157 Codex dispositions, 32 documentary reserves, 25 specific local observations. No new certification, rights, body change or ritual coverage.

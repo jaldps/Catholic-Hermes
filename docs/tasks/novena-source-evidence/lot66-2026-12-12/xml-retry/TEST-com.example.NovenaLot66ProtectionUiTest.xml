@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot66ProtectionUiTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T11:52:55.042Z" hostname="JOSE" time="94.977">
+  <properties/>
+  <testcase name="savioLargerTextShowsContextAndNeverCompletesDayFromAudio" classname="com.example.NovenaLot66ProtectionUiTest" time="61.718"/>
+  <testcase name="gorettiDailyContextIsAccessibleAndPrecedesNarrationAndSharing" classname="com.example.NovenaLot66ProtectionUiTest" time="30.761"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

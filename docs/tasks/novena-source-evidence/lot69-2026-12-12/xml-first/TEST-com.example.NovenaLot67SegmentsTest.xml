@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot67SegmentsTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T14:04:19.172Z" hostname="JOSE" time="0.791">
+  <properties/>
+  <testcase name="allTwentySevenBodiesKeepTwoIndependentSegmentsAroundTheProperPrayer" classname="com.example.NovenaLot67SegmentsTest" time="0.787"/>
+  <system-out><![CDATA[LOT67_SEGMENTS,024.json,novena-a-maria-desatanudos,es,9,manual_segmented_decades
+LOT67_SEGMENTS,024.json,novena-a-maria-desatanudos,en,9,manual_segmented_decades
+LOT67_SEGMENTS,024.json,novena-a-maria-desatanudos,pt,9,manual_segmented_decades
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

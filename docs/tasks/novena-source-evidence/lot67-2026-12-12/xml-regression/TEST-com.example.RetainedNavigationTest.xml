@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.RetainedNavigationTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-12T12:56:43.248Z" hostname="JOSE" time="36.701">
+  <properties/>
+  <testcase name="questionReferenceReturnsToSameExpandedExplanation" classname="com.example.RetainedNavigationTest" time="23.347"/>
+  <testcase name="ordinaryPrayerReaderHidesDockAndRestoresItOnBack" classname="com.example.RetainedNavigationTest" time="12.112"/>
+  <testcase name="catechismBookmarkOpensExactParagraphAndCanSaveAnotherNumber" classname="com.example.RetainedNavigationTest" time="0.415"/>
+  <testcase name="catechismQuestionReferenceOpensExactNumberAndReturnsToQuestion" classname="com.example.RetainedNavigationTest" time="0.547"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

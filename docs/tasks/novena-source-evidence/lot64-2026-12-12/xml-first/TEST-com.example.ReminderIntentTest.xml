@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ReminderIntentTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T10:39:14.860Z" hostname="JOSE" time="3.268">
+  <properties/>
+  <testcase name="tappingReminderOpensExplicitActivityWithDevotionId" classname="com.example.ReminderIntentTest" time="2.971"/>
+  <testcase name="changedTimezoneUsesLocalPrayerHourAndNextOccurrence" classname="com.example.ReminderIntentTest" time="0.044"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

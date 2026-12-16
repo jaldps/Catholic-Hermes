@@ -1,0 +1,4 @@
+12-XII-2026, R2 9e235bdc453480dcb474db6827caacd25f64a0da, command session 23855 exit 0.
+GET https://catholicnovenaapp.com/novenas/immaculate-heart-of-mary-novena/ via existing Compare-Helpers.ps1 Fetch/Page-Info/Extract-WebDay; HTTP 200, canonical URL, hreflang EN, exact D1–D9 sequence, title Immaculate Heart of Mary Novena.
+For each of days 1–9: source_norm_sha256=eec13f4b78bc64d7f25f3ee2d07aa695e5259989203bf4cedb6f9f518ae83b84; before 8241808e^ identical; current_norm_sha256=6ca8d6639826a8a773b6e2bcd44a6f4c59756f7edeaca4dfb8fcf1b6bdf41128. Current exact=False, pre exact=True. No witness text copied. No permission inferred.
+Initial dot-sourcing attempt session 47475 was blocked by Windows script execution policy before GET; existing UTF-8 ScriptBlock invocation used without changing policy. This record is a transcription of the successful command output, not an original HTTP archive.

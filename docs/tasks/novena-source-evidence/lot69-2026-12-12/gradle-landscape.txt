@@ -1,0 +1,5 @@
+start_utc=2026-12-12T14:18:52.3792995Z
+end_utc=2026-12-12T14:20:23.6569119Z
+exit_code=0
+command=gradlew.bat :app:testDebugUnitTest --tests com.example.NovenaLot69UiTest --no-configuration-cache --max-workers=1 --console=plain
+xml_count=1

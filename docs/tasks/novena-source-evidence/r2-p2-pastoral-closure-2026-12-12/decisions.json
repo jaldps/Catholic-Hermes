@@ -1,0 +1,353 @@
+{
+  "base": "27c8e4a494af35205a9de6557a76d108693f4ae5",
+  "receipt": "85d3ddd190571361b318363620efbe4c69bb6f5e",
+  "spec": [
+    {
+      "file": "126.json",
+      "id": "novena-a-san-peregrino",
+      "prov": "p3.json",
+      "base": "f9ec170cb5faaa81591028645f7070aa2676735a651b5032edf105da4f85c31b",
+      "rules": [
+        {
+          "days": [
+            1
+          ],
+          "anchor": {
+            "es": "PRÓLOGO AL LECTOR",
+            "en": "PROLOGUE TO THE READER",
+            "pt": "PRÓLOGO AO LEITOR"
+          },
+          "note": null,
+          "source": "sick",
+          "mode": "gate"
+        },
+        {
+          "days": [
+            7
+          ],
+          "anchor": {
+            "es": "tu poca fe",
+            "en": "your little faith",
+            "pt": "tua pouca fé"
+          },
+          "note": null,
+          "source": "health",
+          "mode": "gate"
+        },
+        {
+          "days": [
+            8
+          ],
+          "anchor": {
+            "es": "cilicios penetrantes",
+            "en": "piercing hairshirts",
+            "pt": "cilícios penetrantes"
+          },
+          "note": null,
+          "source": "health",
+          "mode": "gate"
+        }
+      ],
+      "refs": [
+        "sick",
+        "health"
+      ],
+      "action": "LOT43 P2: mostrar antes de la oración las notas ya existentes D1/D7/D8, sin duplicarlas ni cambiar su fuente histórica."
+    },
+    {
+      "file": "138.json",
+      "id": "novena-a-santa-agueda",
+      "prov": "p3.json",
+      "base": "0a70b8346b2fb722f2f712c298864c27a4c74eea500d3c91e0af3eb280ff5feb",
+      "rules": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "anchor": {
+            "es": "Protégenos contra la violación y otros abusos",
+            "en": "Protect us against rape and other violations",
+            "pt": "Protegei-nos contra o estupro e outras violações"
+          },
+          "note": {
+            "es": "La violencia sexual es una agresión grave a la dignidad de la persona (CEC 2356). Sufrirla no implica culpa ni pérdida de dignidad o pureza moral. La oración no exige permanecer en peligro: buscar seguridad, apoyo y atención sanitaria es compatible con la fe (CEC 2288). La petición de protección o curación no constituye garantía de resultado.",
+            "en": "Sexual violence is a grave assault on human dignity (CCC 2356). Experiencing it does not entail guilt or loss of dignity or moral purity. Prayer does not require remaining in danger: seeking safety, support and medical care is compatible with faith (CCC 2288). A request for protection or healing is not a guaranteed outcome.",
+            "pt": "A violência sexual é uma agressão grave à dignidade da pessoa (CIC 2356). Sofrê-la não implica culpa nem perda de dignidade ou pureza moral. A oração não exige permanecer em perigo: procurar segurança, apoio e cuidados médicos é compatível com a fé (CIC 2288). O pedido de proteção ou cura não constitui garantia de resultado."
+          },
+          "source": "sexual",
+          "mode": "new"
+        }
+      ],
+      "refs": [
+        "sexual",
+        "health"
+      ],
+      "action": "LOT43 P2: contexto previo en las nueve jornadas sobre violencia sexual, dignidad y atención; ninguna promesa añadida ni oración modificada."
+    },
+    {
+      "file": "141.json",
+      "id": "novena-a-santa-bernardita",
+      "prov": "p3.json",
+      "base": "54063c91300edae0cabdd5f024f1cb6a52fd411b511b575aff24f030831d79d6",
+      "rules": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "anchor": {
+            "es": "aguas milagrosas de la curación espiritual y física",
+            "en": "miraculous waters of spiritual and physical healing",
+            "pt": "águas milagrosas da cura espiritual e física"
+          },
+          "note": {
+            "es": "La confianza en la intercesión y los signos de Lourdes no garantiza una curación física. Incluso las oraciones de mayor fe no obtienen siempre la curación de todas las enfermedades (CEC 1508). Ofrecer el sufrimiento inevitable no exige desatender la propia salud ni rechazar tratamiento o alivio (CEC 1509, 2288).",
+            "en": "Trust in intercession and the signs of Lourdes does not guarantee physical healing. Even the most intense prayers do not always obtain healing of every illness (CCC 1508). Offering unavoidable suffering does not require neglecting one's health or refusing treatment or relief (CCC 1509, 2288).",
+            "pt": "A confiança na intercessão e nos sinais de Lourdes não garante a cura física. Nem mesmo as orações mais intensas obtêm sempre a cura de todas as doenças (CIC 1508). Oferecer o sofrimento inevitável não exige descuidar da própria saúde nem recusar tratamento ou alívio (CIC 1509, 2288)."
+          },
+          "source": "sick",
+          "mode": "new"
+        }
+      ],
+      "refs": [
+        "sick",
+        "health"
+      ],
+      "action": "LOT43 P2: distinguir esperanza de curación y ofrecimiento de sufrimiento de garantías o desatención sanitaria; mantener rúbricas y oraciones."
+    },
+    {
+      "file": "160.json",
+      "id": "novena-a-santa-gema-galgani",
+      "prov": "p3.json",
+      "base": "d66b7922b8788424bd18586cae2a46440a3698d1d0352b53f59ed2f93b7e8a96",
+      "rules": [
+        {
+          "days": [
+            3
+          ],
+          "anchor": {
+            "es": "víctima por el pecado",
+            "en": "victim for sin",
+            "pt": "vítima pelo pecado"
+          },
+          "note": {
+            "es": "El lenguaje devocional de víctima expresa la unión con Cristo y la intercesión por otros. No exige buscar dolor, hacerse daño ni soportar abuso. La redención es obra de Cristo; cuidar la vida y la salud, pedir ayuda y aliviar el dolor es compatible con la fe (CEC 618, 2288).",
+            "en": "The devotional language of victimhood expresses union with Christ and intercession for others. It does not require seeking pain, harming oneself or enduring abuse. Redemption is Christ's work; protecting life and health, seeking help and relieving pain are compatible with faith (CCC 618, 2288).",
+            "pt": "A linguagem devocional de vítima exprime a união com Cristo e a intercessão pelos outros. Não exige procurar a dor, ferir-se nem suportar abusos. A redenção é obra de Cristo; cuidar da vida e da saúde, pedir ajuda e aliviar a dor é compatível com a fé (CIC 618, 2288)."
+          },
+          "source": "health",
+          "mode": "new"
+        },
+        {
+          "days": [
+            7
+          ],
+          "anchor": {
+            "es": "como alma víctima",
+            "en": "as a soul victim",
+            "pt": "como alma vítima"
+          },
+          "note": {
+            "es": "La expresión alma víctima pertenece al lenguaje devocional de intercesión. No es una invitación a buscar daño ni a permanecer en una situación abusiva. La unión con Cristo no excluye la protección de la vida y la atención sanitaria (CEC 618, 2288).",
+            "en": "The expression victim soul belongs to devotional language of intercession. It is not an invitation to seek harm or remain in an abusive situation. Union with Christ does not exclude protecting life and receiving medical care (CCC 618, 2288).",
+            "pt": "A expressão alma vítima pertence à linguagem devocional de intercessão. Não é um convite a procurar dano nem permanecer em situação abusiva. A união com Cristo não exclui a proteção da vida e os cuidados médicos (CIC 618, 2288)."
+          },
+          "source": "health",
+          "mode": "new"
+        }
+      ],
+      "refs": [
+        "health",
+        "redemption"
+      ],
+      "action": "LOT43 P2: protección previa D3/D7 por lenguaje de víctima; petición de gracia y cuerpos preservados."
+    },
+    {
+      "file": "190.json",
+      "id": "novena-a-santa-rosa-de-lima",
+      "prov": "p4.json",
+      "base": "689d43fd46a38fa47fa2d48dde2abed94fab9219934c9773b7f792269bfa15e4",
+      "rules": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "anchor": {
+            "es": "corona de espinas y de un cilicio",
+            "en": "crown of thorns and of a hair shirt",
+            "pt": "coroa de espinhos e de um cilício"
+          },
+          "note": {
+            "es": "Las mortificaciones corporales descritas pertenecen al relato devocional de la santa, no a una instrucción para imitarlas. La penitencia cristiana se vive mediante conversión, oración, caridad y prácticas prudentes (CEC 1434); no exige lesiones, privaciones dañinas ni soportar agresiones. Cuidar la vida y la salud es un deber (CEC 2288).",
+            "en": "The bodily mortifications described belong to the saint's devotional account, not to instructions to imitate them. Christian penance is lived through conversion, prayer, charity and prudent practices (CCC 1434); it does not require injuries, harmful deprivation or enduring abuse. Care for life and health is a duty (CCC 2288).",
+            "pt": "As mortificações corporais descritas pertencem ao relato devocional da santa, não são instruções para imitá-las. A penitência cristã vive-se pela conversão, oração, caridade e práticas prudentes (CIC 1434); não exige lesões, privações prejudiciais nem suportar agressões. Cuidar da vida e da saúde é um dever (CIC 2288)."
+          },
+          "source": "health",
+          "mode": "new"
+        }
+      ],
+      "refs": [
+        "health",
+        "penance"
+      ],
+      "action": "LOT43 P2: contexto previo en nueve jornadas sobre penitencia no lesiva y protección de la salud; cuerpos intactos."
+    },
+    {
+      "file": "221.json",
+      "id": "novena-de-abandono",
+      "prov": "p4.json",
+      "base": "87a8e2e8d87261f5f10836dc741236db312a504f6b09eecdb0d17346f76a5225",
+      "rules": [
+        {
+          "days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ],
+          "anchor": {
+            "es": "¡Oh Jesús, me abandono en Ti, ocúpate Tú de todo! (10 veces)",
+            "en": "O Jesus, I surrender myself to You, take care of everything! (10 times)",
+            "pt": "Ó Jesus, eu me abandono em Ti, cuida de tudo! (10 vezes)"
+          },
+          "note": {
+            "es": "Esta novena reproduce locuciones devocionales atribuidas a don Dolindo Ruotolo; no son la Revelación pública ni obligan a creer (CEC 67). El abandono confiado no es pasividad: cooperamos libremente con la providencia (CEC 305–307). No se debe abandonar, retrasar ni rechazar tratamiento, atención urgente, protección ante abusos o ayuda profesional. La angustia o la falta de curación no demuestran falta de fe; ninguna fórmula garantiza milagros o el resultado deseado (CEC 1508, 2111, 2288).",
+            "en": "This novena reproduces devotional locutions attributed to Don Dolindo Ruotolo; they are not public Revelation and are not binding articles of faith (CCC 67). Trusting surrender is not passivity: we cooperate freely with providence (CCC 305–307). Do not abandon, delay or refuse treatment, urgent care, protection from abuse or professional help. Anxiety or lack of healing does not establish a lack of faith; no formula guarantees miracles or the desired outcome (CCC 1508, 2111, 2288).",
+            "pt": "Esta novena reproduz locuções devocionais atribuídas a dom Dolindo Ruotolo; não são a Revelação pública nem obrigam a crer (CIC 67). O abandono confiante não é passividade: cooperamos livremente com a providência (CIC 305–307). Não se deve abandonar, adiar nem recusar tratamento, atendimento urgente, proteção contra abusos ou ajuda profissional. A angústia ou a falta de cura não demonstram falta de fé; nenhuma fórmula garante milagres ou o resultado desejado (CIC 1508, 2111, 2288)."
+          },
+          "source": "providence",
+          "mode": "new"
+        }
+      ],
+      "refs": [
+        "providence",
+        "private",
+        "sick",
+        "health",
+        "superstition"
+      ],
+      "action": "LOT43 P2: contexto previo en todas las jornadas sobre locuciones no vinculantes, providencia activa, no garantías ni retraso de asistencia; conservar diez invocaciones y procedencia."
+    },
+    {
+      "file": "275.json",
+      "id": "novena-a-sao-benedito",
+      "prov": "new-d.json",
+      "base": "99a1cb13008240afab9b9a4b62a25fa650561b866a59db6d3e37e47d6a4e694a",
+      "rules": [
+        {
+          "days": [
+            1
+          ],
+          "anchor": {
+            "es": "padres negros pero cristianos",
+            "en": "black parents but very pious Christians",
+            "pt": "pais negros mas cristãos"
+          },
+          "note": null,
+          "source": "dignity",
+          "mode": "gate"
+        },
+        {
+          "days": [
+            3
+          ],
+          "anchor": {
+            "es": "un negro hijo de esclavos",
+            "en": "a black man son of slaves",
+            "pt": "um negro filho de escravos"
+          },
+          "note": {
+            "es": "El testigo histórico presenta estas palabras como un discurso de humildad en su época; no se afirma su literalidad histórica. El origen, la raza y la condición de esclavitud no hacen a ninguna persona inferior ni indigna de una responsabilidad. La discriminación racial es incompatible con la igual dignidad humana (CEC 1934–1935).",
+            "en": "The historical witness presents these words as a speech of humility in its own period; their historical verbatim authenticity is not asserted. Origin, race and enslavement make no person inferior or unworthy of responsibility. Racial discrimination is incompatible with equal human dignity (CCC 1934–1935).",
+            "pt": "O testemunho histórico apresenta estas palavras como um discurso de humildade da sua época; não se afirma a sua literalidade histórica. A origem, a raça e a condição de escravização não tornam ninguém inferior ou indigno de uma responsabilidade. A discriminação racial é incompatível com a igual dignidade humana (CIC 1934–1935)."
+          },
+          "source": "dignity",
+          "mode": "new"
+        },
+        {
+          "days": [
+            9
+          ],
+          "anchor": {
+            "es": "milagros se multiplicaban al contacto de sus reliquias",
+            "en": "miracles multiplied at the contact of his relics",
+            "pt": "milagros multiplicavam-se ao contato das suas relíquias"
+          },
+          "note": {
+            "es": "Los relatos de milagros, la incorruptibilidad y los objetos mencionados proceden del testigo histórico; no constituyen certificación individual de hechos. La veneración de las reliquias no atribuye a objetos un poder automático ni garantiza favores o curaciones (CEC 1674, 2111). No se presenta el contacto con ellos como sustituto de cuidados médicos (CEC 2288).",
+            "en": "The accounts of miracles, incorruptibility and the objects mentioned come from the historical witness; they do not certify individual facts. Veneration of relics does not ascribe automatic power to objects or guarantee favors or healing (CCC 1674, 2111). Contact with them is not presented as a substitute for medical care (CCC 2288).",
+            "pt": "Os relatos de milagres, incorruptibilidade e os objetos mencionados provêm do testemunho histórico; não constituem certificação individual de fatos. A veneração das relíquias não atribui poder automático aos objetos nem garante favores ou curas (CIC 1674, 2111). O contato com eles não é apresentado como substituto dos cuidados médicos (CIC 2288)."
+          },
+          "source": "superstition",
+          "mode": "new"
+        }
+      ],
+      "refs": [
+        "dignity",
+        "superstition",
+        "health"
+      ],
+      "action": "LOT43 P2: activar nota histórica D1; contextualizar discurso D3 y relato de reliquias D9; preservar testigo y fórmulas."
+    }
+  ],
+  "sources": {
+    "sexual": {
+      "es": "https://www.vatican.va/archive/catechism_sp/p3s2c2a6_sp.html",
+      "en": "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_two/article_6/ii_the_vocation_to_chastity.index.html",
+      "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap2_2196-2557_po.html"
+    },
+    "providence": {
+      "es": "https://www.vatican.va/archive/catechism_sp/p1s2c1p4_sp.html",
+      "en": "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_one/article_1/paragraph_4_the_creator.index.html",
+      "pt": "https://www.vatican.va/content/dam/wss/archive/cathechism_po/index_new/p1s2c1_198-421_po.html"
+    },
+    "dignity": {
+      "es": "https://www.vatican.va/archive/catechism_sp/p3s1c2a3_sp.html",
+      "en": "https://www.vatican.va/content/catechism/en/part_three/section_one/chapter_two/article_3/ii_equality_and_differences_among_men.html",
+      "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p3s1cap2_1877-1948_po.html"
+    },
+    "superstition": {
+      "es": "https://www.vatican.va/archive/catechism_sp/p3s2c1a1_sp.html",
+      "en": "https://www.vatican.va/content/catechism/en/part_three/section_two/chapter_one/article_1/iii_you_shall_have_no_other_gods_before_me.index.html",
+      "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap1_2083-2195_po.html"
+    },
+    "penance": {
+      "es": "https://www.vatican.va/archive/catechism_sp/p2s2c2a4_sp.html",
+      "en": "https://www.vatican.va/content/catechism/en/part_two/section_two/chapter_two/article_4/v_the_many_forms_of_penance_in_christian_life.index.html",
+      "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html"
+    },
+    "redemption": {
+      "es": "https://www.vatican.va/archive/catechism_sp/p122a4p2_sp.html",
+      "en": "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_two/article_4/paragraph_2_jesus_died_crucified.html",
+      "pt": "https://www.vatican.va/archive/cathechism_po/index_new/p1s2cap2_422-682_po.html"
+    }
+  }
+}

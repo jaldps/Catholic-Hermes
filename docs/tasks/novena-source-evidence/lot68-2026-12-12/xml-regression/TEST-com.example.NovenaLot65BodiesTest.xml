@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaLot65BodiesTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:32:13.519Z" hostname="JOSE" time="2.799">
+  <properties/>
+  <testcase name="contextualRosaryGuideRejectsEveryChangedParagraphWithoutAddingRecitations" classname="com.example.NovenaLot65BodiesTest" time="2.44"/>
+  <testcase name="writtenCarmenHailsAreExactAndRestoreOnlyMatchingIdentity" classname="com.example.NovenaLot65BodiesTest" time="0.341"/>
+  <system-out><![CDATA[LOT65_GUIDE,016.json,novena-a-la-virgen-del-rosario,en,9,contextual_rosary_link
+LOT65_GUIDE,016.json,novena-a-la-virgen-del-rosario,pt,9,contextual_rosary_link
+LOT65_SEQUENCE,015.json,novena-a-la-virgen-del-carmen,es,9,written_guard
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

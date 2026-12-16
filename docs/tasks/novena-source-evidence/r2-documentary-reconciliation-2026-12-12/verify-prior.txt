@@ -1,0 +1,16 @@
+app/src/main/assets/novenas/126.json 5502b416a782d6552981990a5cf22ba1a2c33b31acba726de9cf2c04b474fd16
+app/src/main/assets/novenas/138.json bfe16dcaac72c49f38664cee4d506a739b0719ee30fd65fd427926f88919ee58
+app/src/main/assets/novenas/141.json b0cdc11450aa6b13646830d23f25f3d25ca1816ba310c2f775f56b9ea41fcf0b
+app/src/main/assets/novenas/160.json f7c095f227288e58da04d0c6ae0121e73a9aecb23c918cc018417a1b2517dd01
+app/src/main/assets/novenas/190.json 50f49b4d6af11d69781723ffda2f76644cd84754899417112a09dae8d56561e4
+app/src/main/assets/novenas/221.json 706402c055277e4889ec5e201766c103a55174afd41be66c120ed19860fc2fb1
+app/src/main/assets/novenas/275.json 9b96152dbde7311ee22d3348eb14bb3711134a6966242bec931b58178c46107c
+app/src/main/assets/novenas/provenance/new-d.json 6d86fdf2ca6c5b21427aace56e7ff98521c2cae60a52661b82d3dd3ea882cd46
+app/src/main/assets/novenas/provenance/p3.json 94ffe17c25887a8628826705004beaf3dc0254b555452ac9407aa7b85e1652ef
+app/src/main/assets/novenas/provenance/p4.json 9537518356dc72cc9b8a4af57d3b9ebd1961a908bb89bb05851bbdf9e120415e
+app/src/test/resources/novena-body-hashes.json c9498ccd0c44a97defd2ea0adccbc8319a3bafd8ced6c783c2ddcc9a112e164a
+docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv 756afd575d07f8927f836082d0795729cce9678b8a86eeaabcf5fba2f96e8969
+docs/tasks/novena-source-evidence/r2-p2-pastoral-closure-2026-12-12/evidence.csv 80d75f19fc16124712dfba5150877aa445489c998fe95682bf2792d67b54f9f6
+132 day-language decisions (120 new context notes, 12 prior-display gates); exact semantic reversal; 21 matrix rows; all prayer/meditation/intentions and rights unchanged.
+Static: 256 assets, 264 fixture, 792 matrix, 768 in scope, 157 Codex pairs; 6621 verified days, 550 reserved, no new ritual accreditation; 18+14 documentary queue.
+Pastoral closure verified: final methods=8 classes=5 archived XML=5 captures=0; 132 decisions, 21 matrix rows; no new ritual coverage.

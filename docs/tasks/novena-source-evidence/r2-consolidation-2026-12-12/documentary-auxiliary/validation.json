@@ -1,0 +1,39 @@
+﻿{
+    "audited_base":  "5eae56ef4961b83884107887fba56885b4c0e5a8",
+    "head":  "376a53c8479bf85f1172293a3a60d498f6bdd520",
+    "scope":  "historical documentary queues only; no general matrix or P2 review",
+    "selected_unique_keys":  51,
+    "selected_assets_hashed":  22,
+    "original_32_restored":  19,
+    "original_32_retained":  13,
+    "later_omissions":  5,
+    "current_omissions":  18,
+    "current_links":  14,
+    "permissions_inspected_in_scope":  0,
+    "integral_certifications_in_scope":  0,
+    "working_tree_status_start":  [
+                                      " M app/src/main/assets/novenas/262.json",
+                                      " M app/src/main/assets/novenas/263.json",
+                                      " M app/src/main/assets/novenas/267.json",
+                                      " M app/src/main/assets/novenas/268.json",
+                                      " M app/src/main/assets/novenas/269.json",
+                                      " M app/src/main/assets/novenas/271.json",
+                                      " M app/src/main/assets/novenas/276.json"
+                                  ],
+    "working_tree_status_end":  [
+                                    " M app/src/main/assets/novenas/262.json",
+                                    " M app/src/main/assets/novenas/263.json",
+                                    " M app/src/main/assets/novenas/267.json",
+                                    " M app/src/main/assets/novenas/268.json",
+                                    " M app/src/main/assets/novenas/269.json",
+                                    " M app/src/main/assets/novenas/271.json",
+                                    " M app/src/main/assets/novenas/276.json"
+                                ],
+    "head_end":  "376a53c8479bf85f1172293a3a60d498f6bdd520",
+    "inputs_sha256":  {
+                          "docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv":  "e5d15c8b70c5f3c86b19f5d9bf0682a1e16824bc6f7b381eaeabb5cf0ff1390d",
+                          "docs/tasks/novena-source-evidence/omissions-coordinator-2026-12-11/acciones-32.csv":  "44b1bc8d7287a24d2d89591dcca634c5b9385b405d5c2b5c558fa6cdf48f3d70",
+                          "docs/tasks/novena-source-evidence/lot66-2026-12-12/documentary-reservations.csv":  "3991ffa944759167772c48c6f1410fdda1ba1eba843a36a4e71c85d43d409c85",
+                          "docs/tasks/novena-source-evidence/lot56-2026-12-12/acciones-32.csv":  "2805a86be24aabcf1ae754129fc1ec36899eb2c98c80aa2e78b9c6b3c890bff0"
+                      }
+}

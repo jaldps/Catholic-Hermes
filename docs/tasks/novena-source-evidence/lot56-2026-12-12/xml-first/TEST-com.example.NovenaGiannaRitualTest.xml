@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaGiannaRitualTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T05:32:32.348Z" hostname="JOSE" time="3.136">
+  <properties/>
+  <testcase name="twoAbbreviatedDoxologiesUseTheWrittenLocalFormulaAndKeepTheThreeAves" classname="com.example.NovenaGiannaRitualTest" time="3.123"/>
+  <system-out><![CDATA[GIANNA_RITUAL,164.json,novena-a-santa-gianna-beretta-molla,es,9,expanded_legacy_cycle
+GIANNA_RITUAL,164.json,novena-a-santa-gianna-beretta-molla,en,9,expanded_legacy_cycle
+GIANNA_RITUAL,164.json,novena-a-santa-gianna-beretta-molla,pt,9,expanded_legacy_cycle
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

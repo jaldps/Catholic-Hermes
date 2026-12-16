@@ -42,6 +42,7 @@ class LandscapeModalTest(private val identity: DesignLanguage, private val width
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private var backdrop: LandscapeRealAppFixture? = null
     private fun prepare() {
+        assertEquals(DesignLanguage.CATHOLIC1, DesignLanguage.fromId(identity.id))
         landscapeViewport(compose, compose.activity, width, height)
         backdrop = LandscapeRealAppFixture(ApplicationProvider.getApplicationContext<Application>(), AppLanguage.ES)
     }
@@ -92,7 +93,7 @@ class LandscapeModalTest(private val identity: DesignLanguage, private val width
             inset(ime)
             val b = bounds("gui_customizer_sheet")
             assertEquals((width * .5f).coerceIn(360f, 480f), b.width, 1f)
-            assertEquals(width - if (identity == DesignLanguage.SANCTUARY) 0f else 8f, b.right, 1f)
+            assertEquals(width - 8f, b.right, 1f)
             if (ime) assertTrue(b.bottom <= height * .44f)
             compose.onNodeWithTag("sheet_close").assertIsDisplayed().assertHasClickAction()
             if (!ime) auditSheetVerticalGap("gui_customizer_sheet")
@@ -115,8 +116,7 @@ class LandscapeModalTest(private val identity: DesignLanguage, private val width
         } }
         inset()
         val actionBefore = bounds("modal_action")
-        val expected = if (identity == DesignLanguage.SANCTUARY) androidx.compose.ui.geometry.Rect(width * .5f, 0f, width.toFloat(), height.toFloat())
-            else androidx.compose.ui.geometry.Rect(width * .5f - 8f, 32f, width - 8f, height - 24f)
+        val expected = androidx.compose.ui.geometry.Rect(width * .5f - 8f, 32f, width - 8f, height - 24f)
         assertFalse("SHEET_GEOMETRY: ${bounds("modal_sheet")} vs $expected", LandscapeAuditRules.wrongSheet(bounds("modal_sheet"), expected))
         compose.onNode(hasSetTextAction()).performTextInput("Padre")
         inset(true)

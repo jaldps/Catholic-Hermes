@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaR2ReceiptReconciliationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T17:27:19.922Z" hostname="JOSE" time="0.802">
+  <properties/>
+  <testcase name="sacredHeartPortugueseSourceIsAConsultationWitnessNotPermission" classname="com.example.NovenaR2ReceiptReconciliationTest" time="0.793"/>
+  <system-out><![CDATA[R2_RECEIPT,210,pt,9,source_restriction
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

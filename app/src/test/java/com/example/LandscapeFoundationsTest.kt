@@ -111,18 +111,22 @@ class LandscapeFoundationsTest {
         assertTrue(bounds.height / compose.density.density <= 339f)
     }
 
-    @Test fun aHeaderWithoutArtKeepsItsNaturalTitleBlock() {
+    @Test fun aHeaderWithoutSectionArtKeepsTheCatholic1BannerAndTitleBelow() {
         compose.setContent { SanctaFidesTheme(reduceMotion = true) {
             val frame = androidx.compose.runtime.remember { ScreenFrame().apply {
                 edgeToEdge = true; insets = PaddingValues(top = 24.dp)
             } }
             androidx.compose.runtime.CompositionLocalProvider(LocalScreenFrame provides frame) {
-                AppLargeTitleHeader("Orar", modifier = Modifier.testTag("plain_header"))
+                AppLargeTitleHeader("Orar", modifier = Modifier.testTag("plain_header"), titleTag = "plain_title")
             }
         } }
         inset()
         val bounds = compose.onNodeWithTag("plain_header").fetchSemanticsNode().boundsInRoot
-        assertTrue("no empty 108 dp art strip: $bounds", bounds.height / compose.density.density < 108f)
+        val title = compose.onNodeWithTag("plain_title").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        assertEquals(176f, Catholic1BannerHeight.value, 0.01f)
+        assertTrue("title belongs below the shared 176 dp brand banner", (title.top - bounds.top) / compose.density.density >= 176f)
+        assertTrue("title stays inside the header", title.bottom <= bounds.bottom)
+        compose.onNodeWithContentDescription("Catholic1").assertIsDisplayed()
         compose.onNodeWithText("Orar").assertIsDisplayed()
     }
 }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaG2CalendarUiTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T11:57:26.772Z" hostname="JOSE" time="23.051">
+  <properties/>
+  <testcase name="datesAreNotPrayerCompletionsAndDayNineRemainsActive" classname="com.example.NovenaG2CalendarUiTest" time="22.103"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

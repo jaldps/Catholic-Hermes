@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaPhase3Lot09Test" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-12T07:03:33.278Z" hostname="JOSE" time="2.543">
+  <properties/>
+  <testcase name="infantOfPragueRestoresFirstSpanishPetitionAndRetainsAllThreeRequests" classname="com.example.NovenaPhase3Lot09Test" time="2.152"/>
+  <testcase name="queenshipRestoresInvocationBeforeTheFirstOfThreeHailMarys" classname="com.example.NovenaPhase3Lot09Test" time="0.204"/>
+  <testcase name="christopherUsesTheCommonHistoricalPreparatoryPrayerWithoutBorrowingBlaiseInvocations" classname="com.example.NovenaPhase3Lot09Test" time="0.099"/>
+  <testcase name="lourdesRestoresCommonPrayersAndCorrectOrderWithoutReplacingTheNineDailyPrayers" classname="com.example.NovenaPhase3Lot09Test" time="0.059"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

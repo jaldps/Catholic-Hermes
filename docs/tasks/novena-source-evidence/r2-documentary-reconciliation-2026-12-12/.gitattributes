@@ -1,0 +1,6 @@
+*.csv text eol=lf
+*.ps1 text eol=lf
+*.txt text eol=lf
+worker6-* -text
+worker6-003-096-132-Compare.ps1 whitespace=-blank-at-eof
+worker6-037-047-054-154-Compare.ps1 whitespace=-blank-at-eof

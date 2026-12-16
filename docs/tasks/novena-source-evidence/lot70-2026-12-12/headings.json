@@ -1,0 +1,115 @@
+[
+  {
+    "file": "009.json",
+    "id": "novena-a-la-virgen-de-fatima",
+    "langs": {
+      "es": {
+        "2": "OFRECIMIENTO PARA TODOS LOS DÍAS",
+        "5": "ORACIÓN PREPARATORIA",
+        "9": "ORACIÓN FINAL"
+      }
+    }
+  },
+  {
+    "file": "010.json",
+    "id": "novena-a-la-virgen-de-guadalupe",
+    "langs": {
+      "es": {
+        "2": "Oración de Introducción",
+        "3": "Acto de Contrición",
+        "8": "Oración Final"
+      }
+    }
+  },
+  {
+    "file": "011.json",
+    "id": "novena-a-la-virgen-de-la-caridad-de-cobre",
+    "langs": {
+      "es": {
+        "4": "Acto de Contrición",
+        "6": "Oración para todos los días",
+        "12": "Oración final para recitar todos los días:"
+      }
+    }
+  },
+  {
+    "file": "059.json",
+    "id": "novena-a-san-blas",
+    "langs": {
+      "es": {
+        "8": "Oración en honor de San Blas",
+        "12": "Invocación a San Blas"
+      },
+      "en": {
+        "8": "Prayer in honor of St. Blaise",
+        "12": "Invocation of St. Blaise"
+      },
+      "pt": {
+        "8": "Oração em honra de São Brás",
+        "12": "Invocação a São Brás"
+      }
+    }
+  },
+  {
+    "file": "070.json",
+    "id": "novena-a-san-enrique-ii",
+    "langs": {
+      "es": {
+        "23": "Oración de la Iglesia en la fiesta de san Enrique"
+      },
+      "en": {
+        "23": "Prayer of the Church on the Feast of St. Henry"
+      },
+      "pt": {
+        "23": "Oração da Igreja na festa de Santo Henrique"
+      }
+    }
+  },
+  {
+    "file": "096.json",
+    "id": "novena-a-san-juan-bosco",
+    "langs": {
+      "es": {
+        "2": "Oración inicial",
+        "6": "Oración para obtener una gracia",
+        "12": "Oración a Don Bosco"
+      }
+    }
+  },
+  {
+    "file": "118.json",
+    "id": "novena-a-san-miguel-arcangel",
+    "langs": {
+      "pt": {
+        "2": "Ato de Contrição",
+        "5": "Oração inicial",
+        "8": "Oração aos Santos Arcanjos Miguel, Gabriel e Rafael"
+      }
+    }
+  },
+  {
+    "file": "182.json",
+    "id": "novena-a-santa-maria-goretti",
+    "langs": {
+      "es": {
+        "9": "Reza la Letanía de la Santísima Virgen María"
+      },
+      "en": {
+        "9": "Pray the Litany of the Blessed Virgin Mary"
+      },
+      "pt": {
+        "9": "Reze a Ladainha de Nossa Senhora"
+      }
+    }
+  },
+  {
+    "file": "204.json",
+    "id": "novena-al-apostol-santiago-el-mayor",
+    "langs": {
+      "es": {
+        "2": "Oración de Introducción",
+        "7": "Oración Final"
+      }
+    }
+  }
+]

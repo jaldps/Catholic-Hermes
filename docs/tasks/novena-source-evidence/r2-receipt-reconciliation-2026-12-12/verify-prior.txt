@@ -1,0 +1,10 @@
+app/src/main/assets/novenas/270.json db19f4ada9c04043c4de6843acd18f74ff4ab5eb7c3f000e99c2397f56a40ae8
+app/src/main/assets/novenas/provenance/new-d.json 911f8ba6f7943e37e1b49e1578e27d25ca72e115f4dbeaa5e41536a8b0457ed3
+app/src/test/resources/novena-body-hashes.json 4fe7722b7fcfa7ca83d9017b32fa8cc71fbb78e34bfedeef18ffa8ac1aaa9189
+docs/tasks/NOVENA-PHASE2-SOURCE-MATRIX.csv 331f72027ce4dded7e3aea3de26d125026820fd41cfc4b1cd7afd76a20f077e8
+docs/tasks/novena-source-evidence/r2-citation-clarity-2026-12-12/evidence.csv 5c7888cb77367fcd38a318fac48830728b3c08f6a88f5a6e01048c55d5d47eae
+9 trilingual context decisions; 27 approved bodies and all other fields preserved; 3 matrix rows; no ritual or rights changes.
+app/src/main/assets/novenas/index.json fc3c2b758870f2a621e656d7165bd519a6743303c3738530142f02aaa84a920e
+docs/tasks/novena-source-evidence/r2-citation-clarity-2026-12-12/patronage-evidence.csv 3cd5586773555aa1abce8373cafb1cf3d5a799c35455a8f682f6c57ee3bb03b8
+9 patronage metadata fields in three entries; exact reversal; all 264 identities and other index fields unchanged.
+R2 citation clarity and patronage verified: 9 prior-context clarifications, 9 metadata fields, 8 methods in 5 XML; 256 scoped assets, 264 historical fixture, 792 rows, 609/611 ritual pairs and 18+14 documentary reserves unchanged.

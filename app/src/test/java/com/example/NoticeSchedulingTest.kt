@@ -14,6 +14,7 @@ import com.example.data.notices.NoticeType
 import com.example.data.persistence.PersonalDataCommands
 import com.example.data.reminders.ReminderBootReceiver
 import com.example.data.reminders.ReminderScheduler
+import com.example.data.reminders.ReminderStore
 import com.example.data.prefs.UserPreferencesStore
 import com.example.data.practices.FirstMonthPractice
 import kotlinx.coroutines.flow.first
@@ -176,6 +177,38 @@ class NoticeSchedulingTest {
         store.setEnabled(NoticeType.SUNDAY_MASS, false)
         NoticeScheduler.onFire(app, "sunday_mass", day, saturday)
         assertTrue(manager.allNotifications.isEmpty())
+    }
+
+    @Test fun freeTextNovenaNoticeUsesAlarmDateThroughDayNineWithoutExposingName() = runBlocking {
+        shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        val reminders = ReminderStore(app)
+        val system = app.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        try {
+            reminders.startNovena("Private fixture")
+            store.setEnabled(NoticeType.NOVENA_DAY, true)
+            val start = reminders.novena.first()!!.startEpochDay
+            fun onDay(offset: Long): Calendar {
+                val date = java.time.LocalDate.ofEpochDay(start + offset)
+                return Calendar.getInstance().apply {
+                    clear()
+                    set(date.year, date.monthValue - 1, date.dayOfMonth, 9, 0, 0)
+                }
+            }
+            for (offset in listOf(7L, 8L)) {
+                system.cancelAll()
+                NoticeScheduler.onFire(app, "novena_day", start + offset, onDay(offset))
+                val posted = shadowOf(system).allNotifications.single()
+                assertTrue(posted.extras.getString("android.title")!!.endsWith((offset + 1).toString()))
+                assertTrue(!posted.extras.getCharSequence("android.text").toString().contains("Private fixture"))
+            }
+            system.cancelAll()
+            NoticeScheduler.onFire(app, "novena_day", start + 9, onDay(9))
+            assertTrue(shadowOf(system).allNotifications.isEmpty())
+        } finally {
+            reminders.clearNovena()
+            store.setEnabled(NoticeType.NOVENA_DAY, false)
+            system.cancelAll()
+        }
     }
 
     @Test fun feastNotificationNamesTheCelebration() = runBlocking {

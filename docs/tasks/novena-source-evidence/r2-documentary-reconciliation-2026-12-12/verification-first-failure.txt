@@ -1,0 +1,1 @@
+First static verifier attempt 56845: exit 1 at protected 269, caused by transcription 275671aa... instead of actual 275671eea... in new verifier only. Prior verifier and protected asset match 275671eea155b6dd04055ded05881921faa219ca4b58c8fc0e02deb71086a060; flag H. Corrected only the new verifier constant, not asset or flags.
