@@ -65,12 +65,12 @@ import com.example.ui.theme.LocalAppTextStyles
 // -----------------------------------------------------------------------------
 
 /** Sentinel for "every region". */
-private const val EVERY_REGION = "ALL"
+internal const val EVERY_REGION = "ALL"
 
 /** Regions in the order they appear; any other value in the data follows. */
-private val REGION_ORDER = listOf("Americas", "Europe", "Asia_Africa", "Universal")
+internal val REGION_ORDER = listOf("Americas", "Europe", "Asia_Africa", "Universal")
 
-private fun regionLabel(region: String, language: AppLanguage): String = when (region) {
+internal fun regionLabel(region: String, language: AppLanguage): String = when (region) {
     EVERY_REGION -> language.tr("Todas", "All", "Todas")
     "Americas" -> language.tr("Américas", "Americas", "Américas")
     "Europe" -> language.tr("Europa", "Europe", "Europa")

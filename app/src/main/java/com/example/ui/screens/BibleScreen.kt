@@ -25,7 +25,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
+import com.example.ui.design.appIsLandscapePhone
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -96,6 +98,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
@@ -233,6 +236,30 @@ internal const val BibleHeaderItems = 2
 
 /** Text inset of the reading column; a little wider than the 20dp gutter, as a book's margin. */
 private val ReadingInset = 24.dp
+
+/**
+ * Landscape phone: scrolling content softens over 16 dp as it reaches the status strip, instead of
+ * leaving half a line cut hard under it. Portrait and tablet are untouched.
+ */
+@Composable
+internal fun Modifier.landscapeTopFade(fromScreenTop: Boolean = true, active: Boolean = true, fadeLength: Dp = 16.dp): Modifier {
+    if (!appIsLandscapePhone() || !active) return this
+    val density = LocalDensity.current
+    val start = if (fromScreenTop) with(density) { appScreenInsets().calculateTopPadding().toPx() } else 0f
+    val fade = with(density) { fadeLength.toPx() }
+    return this
+        .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
+        .drawWithContent {
+            drawContent()
+            drawRect(
+                androidx.compose.ui.graphics.Brush.verticalGradient(
+                    0f to Color.Transparent, (if (fadeLength > 16.dp) 0.4f else 0f) to Color.Transparent, 1f to Color.Black, startY = start, endY = start + fade
+                ),
+                size = androidx.compose.ui.geometry.Size(size.width, start + fade),
+                blendMode = androidx.compose.ui.graphics.BlendMode.DstIn
+            )
+        }
+}
 
 /** Inner margin of the opaque reading sheet. */
 internal val SheetInset = 20.dp
@@ -530,22 +557,35 @@ fun BibleScreen(
     }
 
     val title = AppDestination.BIBLE.title(currentLanguage)
+    val landscapeHeader = appIsLandscapePhone()
     val header: LazyListScope.() -> Unit = {
         item(key = "bible_title") {
-            AppDetailHeader(title = title, assetPath = "heroes/lumen/bible.jpg", root = true, titleTag = "bible_title") {
-                AppGlassIconButton(
-                    icon = Icons.Outlined.Translate,
-                    contentDescription = currentLanguage.pick(
-                        "Versiones, traducciones y descargas",
-                        "Versions, translations and downloads",
-                        "Versões, traduções e downloads"
-                    ),
-                    onClick = { selectedMainTab = 2 },
-                    tag = "bible_versions_row"
-                )
+            // Landscape phone: the title stays top-aligned like every root's; the segments and the versions button
+            // float at the trailing end of the same row instead of centring the title against their height.
+            val statusTop = com.example.ui.design.statusBarHeight()
+            Box(if (landscapeHeader) Modifier.heightIn(min = statusTop + 4.dp + 60.dp) else Modifier) {
+                AppDetailHeader(title = title, assetPath = "heroes/lumen/bible.jpg", root = true, titleTag = "bible_title") {
+                    if (!landscapeHeader) BibleVersionsButton(currentLanguage) { selectedMainTab = 2 }
+                }
+                if (landscapeHeader) Row(
+                    Modifier.align(Alignment.TopEnd).padding(top = statusTop + 4.dp, end = LocalAppDesign.current.spacing.gutter),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    AppSegmentedTabs(
+                        options = listOf(
+                            currentLanguage.pick("Biblia", "Bible", "Bíblia"),
+                            currentLanguage.pick("Misa", "Mass", "Missa"),
+                            currentLanguage.pick("Estudio", "Study", "Estudo")
+                        ),
+                        selectedIndex = when (selectedMainTab) { 1 -> 1; 3 -> 2; else -> 0 },
+                        onSelect = { selectedMainTab = if (it == 2) 3 else it },
+                        modifier = Modifier.width(340.dp).padding(end = 12.dp)
+                    )
+                    BibleVersionsButton(currentLanguage) { selectedMainTab = 2 }
+                }
             }
         }
-        item(key = "bible_screen_tabs") {
+        if (!landscapeHeader) item(key = "bible_screen_tabs") {
             AppSegmentedTabs(
                 options = listOf(
                     currentLanguage.pick("Biblia", "Bible", "Bíblia"),
@@ -879,9 +919,8 @@ private fun BookDirectory(
     }
     val deuteroLabel = currentLanguage.pick("Deuterocanónico", "Deuterocanonical", "Deuterocanônico")
 
-    LazyColumn(Modifier.fillMaxSize().testTag("bible_book_directory"), contentPadding = contentPadding) {
-        header()
-
+    val landscapeDirectory = appIsLandscapePhone()
+    val leadItems: LazyListScope.() -> Unit = {
         if (!searching) {
             item(key = "bible_continue") {
                 ContinueReadingCard(
@@ -904,6 +943,8 @@ private fun BookDirectory(
             }
         }
 
+    }
+    val mainItems: LazyListScope.() -> Unit = {
         item(key = "bible_search") {
             AppSearchBar(
                 value = searchQuery,
@@ -1046,6 +1087,8 @@ private fun BookDirectory(
             }
         }
 
+    }
+    val formationItems: LazyListScope.() -> Unit = {
         if (!searching) item(key = "bible_formation_links") {
             AppListGroup {
                 AppListRow(currentLanguage.pick("Catecismo", "Catechism", "Catecismo"),
@@ -1057,6 +1100,8 @@ private fun BookDirectory(
             }
         }
 
+    }
+    val verseItems: LazyListScope.() -> Unit = {
         if (verseMatches.isNotEmpty()) {
             item(key = "verses_header") {
                 Text(
@@ -1088,6 +1133,33 @@ private fun BookDirectory(
                     )
                 }
             }
+        }
+    }
+    if (landscapeDirectory) {
+        // Landscape phone (LANDSCAPE-B L1): the title and tabs span the top; the continue card and the
+        // formation links on the left, the search, canon filter and books on the right, each scrolling alone.
+        Column(Modifier.fillMaxSize()) {
+            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 160.dp)) { header() }
+            val sideState = rememberLazyListState()
+            val mainState = rememberLazyListState()
+            Row(Modifier.weight(1f).fillMaxWidth()) {
+                if (!searching) LazyColumn(state = sideState, modifier = Modifier.weight(0.44f).fillMaxHeight().landscapeTopFade(false, sideState.canScrollBackward).landscapeSeam(false).testTag("bible_directory_side"), contentPadding = contentPadding) {
+                    leadItems()
+                    formationItems()
+                }
+                LazyColumn(state = mainState, modifier = Modifier.weight(if (searching) 1f else 0.56f).fillMaxHeight().landscapeTopFade(false, mainState.canScrollBackward, fadeLength = 32.dp).then(if (searching) Modifier else Modifier.landscapeSeam(true)).testTag("bible_book_directory"), contentPadding = contentPadding) {
+                    mainItems()
+                    verseItems()
+                }
+            }
+        }
+    } else {
+        LazyColumn(Modifier.fillMaxSize().testTag("bible_book_directory"), contentPadding = contentPadding) {
+            header()
+            leadItems()
+            mainItems()
+            formationItems()
+            verseItems()
         }
     }
 }
@@ -1175,7 +1247,7 @@ private fun ContinueReadingCard(
         featured = true
     ) {
         if (bitmap != null) {
-            Box(Modifier.fillMaxWidth().height(112.dp).clip(design.shapes.thumbnail)) {
+            Box(Modifier.fillMaxWidth().height(if (appIsLandscapePhone()) 92.dp else 112.dp).clip(design.shapes.thumbnail)) {
                 Image(bitmap, null, modifier = Modifier.matchParentSize().testTag("bible_hero_photo"),
                     contentScale = ContentScale.Crop, alignment = Alignment.TopCenter)
                 Box(Modifier.align(Alignment.BottomEnd).padding(8.dp).size(48.dp)
@@ -1196,7 +1268,7 @@ private fun ContinueReadingCard(
         )
         // The chevron says the card opens the chapter; the disc only plays it.
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(title, style = styles.title2, color = p.textPrimary, modifier = Modifier.weight(1f).testTag("bible_continue_title"))
+            Text(title, style = if (appIsLandscapePhone()) styles.title2.copy(lineBreak = androidx.compose.ui.text.style.LineBreak.Heading) else styles.title2, color = p.textPrimary, modifier = Modifier.weight(1f).testTag("bible_continue_title"))
             Spacer(Modifier.width(10.dp))
             AppChevron()
         }
@@ -1324,8 +1396,10 @@ private fun ReaderHost(
         // left, the whole Bible's web of references on the right. On a wide
         // window it uses the whole width instead of the reading column.
         com.example.ui.design.AppFullWidth()
+        val phoneStudy = appIsLandscapePhone()
         Row(Modifier.fillMaxSize()) {
-            reader(Modifier.weight(0.46f))
+            // Landscape phone (LANDSCAPE-B L1): the reading column takes what is left, a 286 dp references panel on the right.
+            reader(Modifier.weight(if (phoneStudy) 1f else 0.46f))
             CrossReferenceStudy(
                 repository = repository,
                 book = book,
@@ -1333,7 +1407,9 @@ private fun ReaderHost(
                 verse = studyVerse,
                 currentLanguage = currentLanguage,
                 onFollow = follow,
-                modifier = Modifier.weight(0.54f).fillMaxHeight()
+                compact = phoneStudy,
+                summary = if (phoneStudy && chapterNumber == 1) book.summary.get(currentLanguage) else null,
+                modifier = if (phoneStudy) Modifier.width(286.dp).fillMaxHeight() else Modifier.weight(0.54f).fillMaxHeight()
             )
         }
     } else {
@@ -1475,8 +1551,8 @@ private fun ChapterReader(
     Box(modifier.fillMaxSize().nestedScroll(connection, jumpDispatcher)) {
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize().testTag("bible_reader"),
-            contentPadding = PaddingValues(top = if (showHeader) 0.dp else top + 4.dp, bottom = readerBarHeight + 32.dp),
+            modifier = Modifier.fillMaxSize().landscapeTopFade(active = listState.canScrollBackward).testTag("bible_reader"),
+            contentPadding = PaddingValues(top = if (showHeader || appIsLandscapePhone()) 0.dp else top + 4.dp, bottom = readerBarHeight + 32.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             item(key = "opening") {
@@ -1488,18 +1564,41 @@ private fun ChapterReader(
                         titleTag = "bible_reader_title"
                     )
                 }
-                Row(Modifier.widthIn(max = sheetWidth).fillMaxWidth().padding(horizontal = ReadingInset), verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        edition, style = styles.footnote, color = p.textSecondary,
-                        // The touch target is the whole 48 dp band: click and tag come before the sizing that centres the text.
-                        modifier = Modifier
-                            .clickable(role = Role.Button, onClickLabel = currentLanguage.pick("Elegir Biblia", "Choose a Bible", "Escolher Bíblia"), onClick = openChooser)
-                            .testTag("bible_active_edition")
-                            .heightIn(min = 48.dp).wrapContentHeight(Alignment.CenterVertically)
+                if (appIsLandscapePhone() && !showHeader) {
+                    // Landscape phone: the shared detail header (eyebrow over title2), the edition chooser at its end.
+                    // The book summary lives in the references panel beside the text.
+                    AppDetailHeader(
+                        title = currentLanguage.pick("Capítulo $chapterNumber", "Chapter $chapterNumber", "Capítulo $chapterNumber"),
+                        eyebrow = book.name.get(currentLanguage),
+                        titleTag = "bible_reader_title",
+                        actions = {
+                            Row(
+                                Modifier
+                                    .clickable(role = Role.Button, onClickLabel = currentLanguage.pick("Elegir Biblia", "Choose a Bible", "Escolher Bíblia"), onClick = openChooser)
+                                    .testTag("bible_active_edition")
+                                    .heightIn(min = 48.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(edition, style = styles.footnote, color = p.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.widthIn(max = 200.dp))
+                                Icon(Icons.Outlined.KeyboardArrowDown, contentDescription = null, tint = p.textSecondary, modifier = Modifier.size(18.dp))
+                            }
+                        }
                     )
-                    Icon(Icons.Outlined.KeyboardArrowDown, contentDescription = null, tint = p.textSecondary, modifier = Modifier.size(18.dp))
+                    if (chapterNumber == 1 && book.isDeuterocanonical) Column(Modifier.widthIn(max = sheetWidth).fillMaxWidth().padding(horizontal = ReadingInset, vertical = 4.dp)) { DeuteroNote(currentLanguage) }
+                } else {
+                    Row(Modifier.widthIn(max = sheetWidth).fillMaxWidth().padding(horizontal = ReadingInset), verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            edition, style = styles.footnote, color = p.textSecondary,
+                            // The touch target is the whole 48 dp band: click and tag come before the sizing that centres the text.
+                            modifier = Modifier
+                                .clickable(role = Role.Button, onClickLabel = currentLanguage.pick("Elegir Biblia", "Choose a Bible", "Escolher Bíblia"), onClick = openChooser)
+                                .testTag("bible_active_edition")
+                                .heightIn(min = 48.dp).wrapContentHeight(Alignment.CenterVertically)
+                        )
+                        Icon(Icons.Outlined.KeyboardArrowDown, contentDescription = null, tint = p.textSecondary, modifier = Modifier.size(18.dp))
+                    }
+                    ChapterOpening(book, chapterNumber, chapterCount, currentLanguage, titled = !showHeader, maxWidth = sheetWidth)
                 }
-                ChapterOpening(book, chapterNumber, chapterCount, currentLanguage, titled = !showHeader, maxWidth = sheetWidth)
             }
             if (verses.isEmpty()) {
                 item(key = "empty") {
@@ -1605,23 +1704,24 @@ private fun ChapterOpening(
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
+    val phone = appIsLandscapePhone()
     Column(
         Modifier.widthIn(max = maxWidth).fillMaxWidth()
-            .padding(horizontal = ReadingInset).padding(top = if (titled) 12.dp else 4.dp, bottom = if (titled) 22.dp else 16.dp)
+            .padding(horizontal = ReadingInset).padding(top = if (titled && !phone) 12.dp else 4.dp, bottom = if (phone) 12.dp else if (titled) 22.dp else 16.dp)
     ) {
         if (titled) {
             Text(book.name.get(currentLanguage), style = styles.eyebrow, color = p.textSecondary)
             Spacer(Modifier.height(2.dp))
             Text(
                 currentLanguage.pick("Capítulo $chapterNumber", "Chapter $chapterNumber", "Capítulo $chapterNumber"),
-                style = styles.title1,
+                style = if (phone) styles.title2 else styles.title1,
                 color = p.textPrimary,
                 modifier = Modifier.semantics { heading() }
             )
         }
         if (chapterNumber == 1) {
-            Spacer(Modifier.height(if (titled) 12.dp else 4.dp))
-            Text(book.summary.get(currentLanguage), style = styles.callout, color = p.textSecondary)
+            Spacer(Modifier.height(if (phone) 6.dp else if (titled) 12.dp else 4.dp))
+            Text(book.summary.get(currentLanguage), style = if (phone) styles.footnote else styles.callout, color = p.textSecondary)
             if (book.isDeuterocanonical) {
                 Spacer(Modifier.height(12.dp))
                 DeuteroNote(currentLanguage)
@@ -1710,7 +1810,7 @@ private fun ReaderVerse(
             .widthIn(max = sheetWidth)
             .groupedItem(position)
             .padding(horizontal = SheetInset - 10.dp)
-            .padding(top = if (first) 18.dp else 0.dp, bottom = if (last) 18.dp else 0.dp)
+            .padding(top = if (first) (if (appIsLandscapePhone()) 4.dp else 18.dp) else 0.dp, bottom = if (last) 18.dp else 0.dp)
     ) {
     Box(
         Modifier
@@ -2335,21 +2435,43 @@ internal fun DailyMissalView(
     val massPadding = if (showMassBar) object : PaddingValues by contentPadding {
         override fun calculateBottomPadding() = maxOf(contentPadding.calculateBottomPadding(), massBarHeight + 32.dp)
     } else contentPadding
-    Box(Modifier.fillMaxSize()) {
-    LazyColumn(
-        state = listState,
-        modifier = Modifier.fillMaxSize().testTag("daily_missal_screen"),
-        contentPadding = massPadding
-    ) {
-        header()
-        serviceGuidance?.let { guidance ->
+    val landscapeMissal = appIsLandscapePhone()
+    var selectedLesson by rememberSaveable(isoToday) { mutableIntStateOf(0) }
+    val shownLesson = if (landscapeMissal) selectedLesson.coerceIn(0, (lessons.size - 1).coerceAtLeast(0)) else currentLesson
+    // Narration moves the selection to the lesson being read.
+    LaunchedEffect(landscapeMissal, playingLesson) { if (landscapeMissal && playingLesson != null) selectedLesson = playingLesson }
+    val rightState = rememberLazyListState()
+    LaunchedEffect(shownLesson, sourced) { if (landscapeMissal) rightState.scrollToItem(0) }
+    // Pane 0: the whole page (portrait, tablet); 1: the celebration and its readings; 2: the selected reading (landscape phone).
+    val missalItems: LazyListScope.(Int) -> Unit = { pane ->
+        if (pane == 0) header()
+        if (pane != 2) serviceGuidance?.let { guidance ->
             item(key = "liturgical_service_guidance") {
                 Text(guidance.get(currentLanguage), style = styles.callout, color = p.textPrimary,
                     modifier = Modifier.padding(horizontal = design.spacing.gutter, vertical = 16.dp).testTag("liturgical_service_guidance"))
             }
         }
-        item(key = "mass_card") {
-            TodayMassCard(reading, currentLanguage, seasonColor)
+        if (pane != 2) item(key = "mass_card") {
+            TodayMassCard(reading, currentLanguage, seasonColor, isoToday)
+        }
+        // Landscape phone: the day's readings, selectable; the chosen one is read on the right.
+        if (pane == 1) {
+            if (!loading && lessons.isNotEmpty()) item(key = "missal_lesson_list") {
+                AppListGroup(Modifier.padding(top = 16.dp).testTag("missal_lesson_list")) {
+                    lessons.forEachIndexed { i, lesson ->
+                        AppListRow(
+                            title = shortLabels[i],
+                            subtitle = lesson.citation.ifBlank { lesson.heading },
+                            showsNavigationAffordance = false,
+                            selected = i == shownLesson,
+                            onClick = { selectedLesson = i },
+                            modifier = Modifier.testTag("missal_lesson_row_$i")
+                        )
+                    }
+                }
+            }
+        }
+        if (pane != 2) item(key = "mass_card_extras") {
             androidx.compose.foundation.layout.FlowRow(
                 Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 12.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -2439,7 +2561,7 @@ internal fun DailyMissalView(
                 }
             }
         }
-        if (loading) {
+        if (pane == 1) Unit else if (loading) {
             item(key = "mass_loading") { MissalSkeleton(currentLanguage) }
         } else if (lessons.isEmpty()) {
             item(key = "mass_empty") {
@@ -2455,7 +2577,7 @@ internal fun DailyMissalView(
             }
         } else {
             lessons.forEachIndexed { i, lesson ->
-                item(key = "lesson_$i") {
+                if (pane == 0 || i == shownLesson) item(key = "lesson_$i") {
                     val fromApi = sourced[i].origin == MassReadingOrigin.API
                     val openBible = remember(sourced[i], currentLanguage, bibleEditionId, onOpenBible) {
                         bibleAction(sourced[i])
@@ -2480,7 +2602,7 @@ internal fun DailyMissalView(
             }
         }
 
-        if (!loading && sourced.isNotEmpty()) item(key = "mass_reading_origin") {
+        if (pane != 1 && !loading && sourced.isNotEmpty()) item(key = "mass_reading_origin") {
             Column(Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 8.dp).testTag("mass_source_note")) {
                 sourced.distinctBy { it.origin }.forEach { section ->
                     val source = when (section.origin) {
@@ -2501,7 +2623,7 @@ internal fun DailyMissalView(
 
         // The Pope's words after the Gospel stand apart from Scripture (owner, 30-nov).
         val commentary = vatican?.commentary?.takeIf { it.isNotBlank() }
-        if (commentary != null) {
+        if (pane == 1) Unit else if (commentary != null) {
             val (words, source) = VaticanGospelFetcher.splitCommentarySource(commentary)
             val byPope = vatican?.commentaryFromPapalSection == true || (source != null &&
                 Regex("Papa|Pope|Benedict|Benedicto|Bento|Juan Pablo|João Paulo|John Paul", RegexOption.IGNORE_CASE)
@@ -2553,7 +2675,7 @@ internal fun DailyMissalView(
             }
         }
 
-        if (showLocalNote && showLocalSelection) {
+        if (pane != 1 && showLocalNote && showLocalSelection) {
             bundledLessons.forEachIndexed { i, lesson ->
                 item(key = "local_lesson_$i") {
                     MissalLesson(
@@ -2570,7 +2692,7 @@ internal fun DailyMissalView(
             }
         }
 
-        if (offline && reading.homilyReflection.get(currentLanguage).isNotBlank()) item(key = "homily") {
+        if (pane != 1 && offline && reading.homilyReflection.get(currentLanguage).isNotBlank()) item(key = "homily") {
             Column(Modifier.padding(top = 36.dp)) {
                 Text(
                     currentLanguage.pick("Reflexión homilética", "Homiletic reflection", "Reflexão homilética"),
@@ -2587,7 +2709,7 @@ internal fun DailyMissalView(
 
         // Opens in the phone's own browser rather than an in-app WebView: the
         // site's cookie banner cannot be dismissed there.
-        item(key = "mass_source") {
+        if (pane != 1) item(key = "mass_source") {
             Column(
                 Modifier.fillMaxWidth().padding(top = 40.dp, start = design.spacing.gutter, end = design.spacing.gutter),
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -2617,6 +2739,49 @@ internal fun DailyMissalView(
             }
         }
     }
+    val massBar: @Composable BoxScope.() -> Unit = {
+    if (showMassBar && landscapeMissal) {
+        // Landscape phone: label and Play only, so the bar is one 48 dp capsule.
+        val pill = RoundedCornerShape(percent = 50)
+        val listenLabel = if (listening) currentLanguage.pick("Pausar", "Pause", "Pausar") else currentLanguage.pick("Escuchar las lecturas", "Listen to the readings", "Ouvir as leituras")
+        Box(
+            Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                .testTag("missal_reading_bar")
+                .onSizeChanged { massBarHeight = with(density) { it.height.toDp() } }
+                .background(androidx.compose.ui.graphics.Brush.verticalGradient(0f to Color.Transparent, 0.35f to p.canvas, 1f to p.canvas))
+                .padding(bottom = bottomInset + 8.dp, top = 12.dp)
+                .padding(horizontal = design.spacing.gutter)
+        ) {
+            Row(
+                Modifier.fillMaxWidth().height(48.dp)
+                    .softShadow(pill, p.shadow, blur = 12.dp, offsetY = 3.dp)
+                    .appContentSurface(pill)
+                    .padding(start = 20.dp, end = 2.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(shortLabels.getOrElse(shownLesson) { shortLabels.first() }, style = styles.subhead, color = p.textPrimary,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                if (speech.available) Box(
+                    Modifier.size(48.dp)
+                        .lumenPress({
+                            if (listening) speech.pause()
+                            else speech.play(
+                                owner, speechSegments,
+                                if (speech.owner == owner) speech.index ?: 0 else 0,
+                                currentLanguage.pick("Lecturas de la Misa", "Mass readings", "Leituras da Missa")
+                            )
+                        }, 0.9f, shape = androidx.compose.foundation.shape.CircleShape)
+                        .semantics { contentDescription = listenLabel }
+                        .testTag("missal_listen_button"),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Box(Modifier.size(40.dp).background(p.action, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
+                        Icon(if (listening) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, tint = p.onAction, modifier = Modifier.size(22.dp))
+                    }
+                }
+            }
+        }
+    } else
     if (showMassBar) {
         val jumpLabel = currentLanguage.pick("Ir a la lectura", "Jump to reading", "Ir à leitura")
         com.example.ui.design.AppReadingBar(
@@ -2641,36 +2806,69 @@ internal fun DailyMissalView(
             listenTag = "missal_listen_button",
             center = {
                 Box(Modifier.weight(1f).padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
-                    if (lessons.size > 1) AppMenuChip(
-                        label = shortLabels.getOrElse(currentLesson) { jumpLabel },
+                    if (lessons.size > 1 && !landscapeMissal) AppMenuChip(
+                        label = shortLabels.getOrElse(shownLesson) { jumpLabel },
                         icon = Icons.Outlined.AutoStories,
-                        spokenLabel = "$jumpLabel · ${shortLabels.getOrElse(currentLesson) { "" }}",
+                        spokenLabel = "$jumpLabel · ${shortLabels.getOrElse(shownLesson) { "" }}",
                         tag = "missal_jump_picker",
                         items = shortLabels.mapIndexed { i, label ->
                             AppMenuItem(
                                 label = label,
                                 icon = Icons.Outlined.AutoStories,
-                                selected = i == currentLesson,
+                                selected = i == shownLesson,
                                 tag = "missal_jump_$i",
                                 onClick = {
                                     requestedJump = i to ((requestedJump?.second ?: 0) + 1)
                                 }
                             )
                         }
-                    ) else Text(shortLabels.first(), style = styles.subhead, color = p.textPrimary)
+                    ) else Text(shortLabels.getOrElse(shownLesson) { shortLabels.first() }, style = styles.subhead, color = p.textPrimary)
                 }
             }
         )
     }
     }
+    if (landscapeMissal) {
+        // Landscape phone (LANDSCAPE-B L1): the celebration and its readings on the left, the selected reading on the right.
+        Column(Modifier.fillMaxSize()) {
+            LazyColumn(Modifier.fillMaxWidth().heightIn(max = 160.dp)) { header() }
+            val missalSideState = rememberLazyListState()
+            Row(Modifier.weight(1f).fillMaxWidth()) {
+                LazyColumn(state = missalSideState, modifier = Modifier.weight(0.4f).fillMaxHeight().landscapeTopFade(false, missalSideState.canScrollBackward).landscapeSeam(false).testTag("missal_side"), contentPadding = contentPadding) { missalItems(1) }
+                Box(Modifier.weight(0.6f).fillMaxHeight().landscapeSeam(true)) {
+                    LazyColumn(state = rightState, modifier = Modifier.fillMaxSize().landscapeTopFade(false, rightState.canScrollBackward).testTag("daily_missal_screen"), contentPadding = massPadding) { missalItems(2) }
+                    massBar()
+                }
+            }
+        }
+    } else Box(Modifier.fillMaxSize()) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize().testTag("daily_missal_screen"),
+            contentPadding = massPadding
+        ) { missalItems(0) }
+        massBar()
+    }
 }
+
+/** The date as Home writes it: «Domingo, 25 de octubre» / «Sunday, October 25». Null when [iso] is not a date. */
+private fun inicioDateLine(iso: String, language: AppLanguage): String? = runCatching {
+    val locale = when (language) {
+        AppLanguage.ES -> java.util.Locale("es", "ES")
+        AppLanguage.EN -> java.util.Locale.US
+        AppLanguage.PT -> java.util.Locale("pt", "BR")
+    }
+    val pattern = if (language == AppLanguage.EN) "EEEE, MMMM d" else "EEEE, d 'de' MMMM"
+    java.time.LocalDate.parse(iso).format(java.time.format.DateTimeFormatter.ofPattern(pattern, locale))
+        .replaceFirstChar { it.titlecase(locale) }
+}.getOrNull()
 
 /**
  * Today's Mass at a glance: the Last Supper, then the day, its season as a
  * coloured dot, and the feast.
  */
 @Composable
-private fun TodayMassCard(reading: DailyMassReading, currentLanguage: AppLanguage, seasonColor: Color) {
+private fun TodayMassCard(reading: DailyMassReading, currentLanguage: AppLanguage, seasonColor: Color, isoDate: String) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
@@ -2679,7 +2877,7 @@ private fun TodayMassCard(reading: DailyMassReading, currentLanguage: AppLanguag
     val meta = rememberHeroMeta(art)
     // A plain card: the Last Supper is content, framed and clipped inside it (CATHOLIC1.md §1.4).
     AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("missal_today_card")) {
-        if (bitmap != null) {
+        if (bitmap != null && !appIsLandscapePhone()) {
             Image(
                 bitmap = bitmap,
                 contentDescription = null,
@@ -2688,6 +2886,33 @@ private fun TodayMassCard(reading: DailyMassReading, currentLanguage: AppLanguag
                 modifier = Modifier.fillMaxWidth().height(136.dp).clip(design.shapes.thumbnail)
             )
             Spacer(Modifier.height(14.dp))
+        }
+        if (appIsLandscapePhone()) {
+            // Landscape phone: one compact block, so the readings list starts above the fold.
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                com.example.ui.design.AppIconWell(AppIcons.pair(AppIconSlot.MASS).first)
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    // Same line as Inicio: «Domingo, 25 de octubre», on one line.
+                    val dayLine = remember(isoDate, currentLanguage, reading.dateDisplay) { inicioDateLine(isoDate, currentLanguage) ?: reading.dateDisplay }
+                    Text(dayLine, style = styles.footnote, color = p.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(
+                        currentLanguage.pick("Misa de hoy", "Today's Mass", "Missa de hoje"),
+                        style = styles.title3, color = p.textPrimary,
+                        modifier = Modifier.semantics { heading() }
+                    )
+                }
+            }
+            Spacer(Modifier.height(8.dp))
+            val feastLine = reading.feastTitle.get(currentLanguage)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                AppSeasonDot(seasonColor, size = 9.dp)
+                Spacer(Modifier.width(8.dp))
+                Text(reading.liturgicalSeason.get(currentLanguage), style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.textPrimary, maxLines = 1)
+            }
+            if (feastLine.isNotBlank()) Text(feastLine, style = styles.footnote, color = p.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = 2.dp))
+            return@AppCard
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             // The Mass's own glyph, the chalice (AppIconSlot.MASS), in the well of §5.3.
@@ -2741,20 +2966,40 @@ private fun MissalLesson(
     val p = design.palette
     val styles = LocalAppTextStyles.current
     // Each lesson on its own opaque reading sheet, held to the reading measure.
-    Box(Modifier.fillMaxWidth().padding(top = 16.dp), contentAlignment = Alignment.TopCenter) {
+    val phone = appIsLandscapePhone()
+    Box(Modifier.fillMaxWidth().padding(top = if (phone) 0.dp else 16.dp), contentAlignment = Alignment.TopCenter) {
         AppCard(Modifier.widthIn(max = sheetWidth).padding(horizontal = design.spacing.gutter)) {
-            Text(shortLabel, style = styles.footnote, color = p.textSecondary)
-            Spacer(Modifier.height(2.dp))
-            Text(
-                lesson.citation.ifBlank { lesson.heading },
-                style = styles.title3, color = p.textPrimary,
-                modifier = Modifier.semantics { heading() }
-            )
-            if (lesson.citation.isNotBlank() && !lesson.heading.equals(shortLabel, ignoreCase = true)) {
-                Spacer(Modifier.height(4.dp))
-                Text(lesson.heading, style = styles.footnote, color = p.textSecondary)
+            // Landscape phone: label, reference and heading are one block, the Bible link a tonal chip at its end.
+            Row(verticalAlignment = Alignment.Top) {
+              Column(Modifier.weight(1f)) {
+                Text(shortLabel, style = styles.footnote, color = p.textSecondary)
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    lesson.citation.ifBlank { lesson.heading },
+                    style = styles.title3, color = p.textPrimary,
+                    modifier = Modifier.semantics { heading() }
+                )
+                val ordinalRepeat = phone && Regex("(primera|segunda|first|second|primeira)\\s+(lectura|reading|leitura)", RegexOption.IGNORE_CASE).matches(lesson.heading.trim())
+                if (lesson.citation.isNotBlank() && !ordinalRepeat && !lesson.heading.equals(shortLabel, ignoreCase = true)) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(lesson.heading, style = styles.footnote, color = p.textSecondary)
+                }
+              }
+              if (phone && openBible != null) {
+                Spacer(Modifier.width(8.dp))
+                Row(
+                    Modifier.clip(RoundedCornerShape(percent = 50)).background(p.sunken)
+                        .clickable(role = Role.Button, onClick = openBible)
+                        .heightIn(min = 36.dp).padding(start = 12.dp, end = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(bibleLabel, style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.textPrimary, maxLines = 1)
+                    Spacer(Modifier.width(2.dp))
+                    com.example.ui.design.AppChevron(Modifier.size(12.dp))
+                }
+              }
             }
-            if (openBible != null) AppTextButton(bibleLabel, openBible)
+            if (!phone && openBible != null) AppTextButton(bibleLabel, openBible)
             if (lesson.text.isNotBlank()) {
                 Spacer(Modifier.height(14.dp))
                 Row(Modifier.semantics {
@@ -2944,4 +3189,18 @@ fun BibleEditionChooser(
             }
         }
     }
+}
+
+@Composable
+private fun BibleVersionsButton(currentLanguage: AppLanguage, onClick: () -> Unit) {
+    AppGlassIconButton(
+        icon = Icons.Outlined.Translate,
+        contentDescription = currentLanguage.pick(
+            "Versiones, traducciones y descargas",
+            "Versions, translations and downloads",
+            "Versões, traduções e downloads"
+        ),
+        onClick = onClick,
+        tag = "bible_versions_row"
+    )
 }

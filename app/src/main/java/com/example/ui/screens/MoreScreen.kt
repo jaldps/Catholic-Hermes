@@ -19,6 +19,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -77,6 +79,8 @@ import com.example.ui.design.AppListRow
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.design.lumenGlass
 import com.example.ui.design.lumenPress
+import com.example.ui.design.appContentSurface
+import androidx.compose.ui.text.style.TextOverflow
 import com.example.ui.design.rememberAssetBitmap
 import com.example.ui.design.rememberFirstAsset
 import com.example.ui.design.rememberHeroMeta
@@ -197,48 +201,59 @@ fun MoreScreen(
     val modeFallback = if (design.isDark) pick("Oscuro", "Dark", "Escuro") else pick("Claro", "Light", "Claro")
 
     if (appIsLandscapePhone()) {
-        val groups = listOf(
-            pick("Descubre", "Discover", "Descubra") to discover,
+        // Landscape phone (LANDSCAPE-B L1): search, beginner, Descubre tiles in 3 columns and Ajustes on the left;
+        // Leer más, Iglesia cerca de ti and any other group on the right. Each column scrolls on its own.
+        com.example.ui.design.AppFullWidth()
+        AppEdgeToEdge()
+        val safeBottom = com.example.ui.design.appSafeInsets().bottom
+        val rightGroups = listOf(
             pick("Leer más", "Read more", "Ler mais") to readMore,
-            pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você") to churchToday,
-            pick("Ajustes", "Settings", "Ajustes") to (settings + information)
+            pick("Iglesia cerca de ti", "Church near you", "Igreja perto de você") to churchToday
         ).filter { it.second.isNotEmpty() } + leftovers.map { it.title to it.entries }
-        val twoColumns = appWindowSize().width >= 891.dp
-        AppPageLayout(
-            kind = AppPageKind.Hub,
-            header = {
-                AppHeroHeader(heroAsset, AppDestination.MORE.title(currentLanguage), height = 120.dp,
-                    titleTag = "more_title", modifier = Modifier.testTag("more_hero_photo"))
-            },
-            supporting = {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    if (search != null) Box(Modifier.weight(1f).testTag("more_search_landscape")) {
+        Column(Modifier.fillMaxSize().testTag("more_screen_landscape")) {
+            AppHeroHeader(heroAsset, AppDestination.MORE.title(currentLanguage), height = 120.dp,
+                titleTag = "more_title", modifier = Modifier.testTag("more_hero_photo"))
+            Row(Modifier.weight(1f).fillMaxWidth()) {
+                Column(Modifier.weight(0.46f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(start = 8.dp, bottom = safeBottom + 16.dp)) {
+                  LandscapeGutter {
+                    AppSectionHeader(pick("Descubre", "Discover", "Descubra"))
+                    if (search != null) Box(Modifier.testTag("more_search_landscape")) {
                         EntryGroup(listOf(search), currentLanguage, modeFallback)
                     }
-                    if (showBeginner) Box(Modifier.weight(1f).testTag("explore_start_here")) {
-                        EntryGroup(listOf(beginnerEntry), currentLanguage, modeFallback)
-                    }
-                }
-            },
-            content = {
-                LazyVerticalGrid(
-                    columns = if (twoColumns) GridCells.Fixed(2) else GridCells.Fixed(1),
-                    modifier = Modifier.fillMaxSize().testTag("more_sections_grid"),
-                    contentPadding = PaddingValues(horizontal = design.spacing.gutter, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    groups.forEachIndexed { i, (title, entries) ->
-                        item(key = "group_$i") {
-                            Column {
-                                AppSectionHeader(title)
-                                EntryGroup(entries, currentLanguage, modeFallback)
-                            }
+                    if (showBeginner) {
+                        Spacer(Modifier.height(8.dp))
+                        Box(Modifier.testTag("explore_start_here")) {
+                            EntryGroup(listOf(beginnerEntry), currentLanguage, modeFallback)
                         }
                     }
+                    Spacer(Modifier.height(8.dp))
+                    AppGrid(discover, columns = 3, spacing = 8.dp, minCell = 88.dp) { entry, m ->
+                        val info = studyCardInfo(entry.tag, currentLanguage)
+                        LandscapeTile(
+                            label = info?.title ?: entry.title,
+                            icon = entry.icon ?: AppIcons.pair(entry.iconSlot).first,
+                            onClick = entry.onOpen,
+                            modifier = m,
+                            tag = entry.tag
+                        )
+                    }
+                  }
+                }
+                val rightScroll = rememberScrollState()
+                Column(Modifier.weight(0.54f).fillMaxHeight().landscapeTopFade(false, rightScroll.canScrollBackward).verticalScroll(rightScroll).padding(end = 8.dp, bottom = safeBottom + 16.dp)
+                    .testTag("more_screen")) {
+                  LandscapeGutter(Modifier.testTag("more_sections_grid")) {
+                    rightGroups.forEachIndexed { i, (title, entries) ->
+                        AppSectionHeader(title)
+                        EntryGroup(entries, currentLanguage, modeFallback)
+                    }
+                    AppSectionHeader(pick("Ajustes", "Settings", "Ajustes"))
+                    EntryGroup(settings + information, currentLanguage, modeFallback)
+                    MoreFooter(currentLanguage, Modifier.padding(vertical = 20.dp))
+                  }
                 }
             }
-        )
+        }
         if (showCredits) {
             ImageCreditsSheet(currentLanguage = currentLanguage, onDismiss = { showCredits = false })
         }
@@ -322,21 +337,36 @@ fun MoreScreen(
             EntryGroup(settings + information, currentLanguage, modeFallback)
         }
         item(key = "more_footer") {
-            Text(
-                text = "Catholic1 · ${pick("Versión", "Version", "Versão")} ${BuildConfig.VERSION_NAME}",
-                style = styles.footnote,
-                color = p.textSecondary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = design.spacing.gutter, vertical = 20.dp)
-                    .testTag("more_version")
-            )
+            MoreFooter(currentLanguage, Modifier.padding(horizontal = design.spacing.gutter, vertical = 20.dp))
         }
     }
 
     if (showCredits) {
         ImageCreditsSheet(currentLanguage = currentLanguage, onDismiss = { showCredits = false })
+    }
+}
+
+/** Landscape phone Discover tile: the glyph sits on a tinted circle so tiles stay distinct at night. */
+@Composable
+private fun LandscapeTile(label: String, icon: androidx.compose.ui.graphics.vector.ImageVector, onClick: () -> Unit, modifier: Modifier, tag: String) {
+    val design = LocalAppDesign.current
+    val styles = LocalAppTextStyles.current
+    val p = design.palette
+    val shape = design.shapes.listGroup
+    Box(
+        modifier.heightIn(min = 92.dp)
+            .lumenPress(onClick, 0.96f, shape = shape)
+            .appContentSurface(shape)
+            .clip(shape)
+            .testTag(tag)
+            .padding(horizontal = 6.dp, vertical = 10.dp),
+        contentAlignment = Alignment.TopCenter
+    ) {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            AppIconWell(icon)
+            Spacer(Modifier.height(8.dp))
+            Text(label, style = styles.caption, color = p.textPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+        }
     }
 }
 
@@ -549,7 +579,7 @@ private fun EntryGroup(entries: List<MoreEntry>, language: AppLanguage, modeFall
         Modifier
             .fillMaxWidth()
             .padding(horizontal = design.spacing.gutter)
-            .lumenGlass(shape)
+            .then(if (appIsLandscapePhone()) Modifier.appContentSurface(shape) else Modifier.lumenGlass(shape))
             .clip(shape)
     ) {
         entries.forEachIndexed { i, entry ->
@@ -633,5 +663,54 @@ private fun EntryRow(
                     .background(p.separator)
             )
         }
+    }
+}
+
+
+/**
+ * Version line, then the closing dedication (owner, December 2026): a Latin motto and the
+ * Miraculous Medal invocation in the app language, set in EB Garamond true italics.
+ */
+@Composable
+private fun MoreFooter(language: AppLanguage, modifier: Modifier = Modifier) {
+    val design = LocalAppDesign.current
+    val p = design.palette
+    val styles = LocalAppTextStyles.current
+    val serifItalic = styles.footnote.copy(
+        fontFamily = com.example.ui.theme.AppFonts.EbGaramond,
+        fontStyle = androidx.compose.ui.text.font.FontStyle.Italic,
+        fontSize = styles.footnote.fontSize * 1.15f,
+        lineHeight = styles.footnote.fontSize * 1.6f
+    )
+    val invocation = when (language) {
+        AppLanguage.ES -> "Oh María sin pecado concebida, ruega por nosotros que recurrimos a Vos."
+        AppLanguage.EN -> "O Mary, conceived without sin, pray for us who have recourse to thee."
+        AppLanguage.PT -> "Ó Maria concebida sem pecado, rogai por nós que recorremos a vós."
+    }
+    val version = when (language) { AppLanguage.ES -> "Versión"; AppLanguage.EN -> "Version"; AppLanguage.PT -> "Versão" }
+    Column(modifier.fillMaxWidth(), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+        Text(
+            text = "Catholic1 · $version ${BuildConfig.VERSION_NAME}",
+            style = styles.footnote,
+            color = p.textSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().testTag("more_version")
+        )
+        Spacer(Modifier.height(12.dp))
+        Text(
+            text = "Ad maiorem Dei gloriam.\nDeo gratias! 🙏✝️",
+            style = serifItalic,
+            color = p.accent,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().testTag("more_dedication")
+        )
+        Spacer(Modifier.height(8.dp))
+        Text(
+            text = invocation,
+            style = serifItalic,
+            color = p.textSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).testTag("more_invocation")
+        )
     }
 }

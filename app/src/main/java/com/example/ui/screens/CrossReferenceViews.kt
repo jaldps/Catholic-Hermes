@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import android.content.Intent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,6 +36,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
@@ -507,7 +509,11 @@ fun CrossReferenceStudy(
     verse: Int?,
     currentLanguage: AppLanguage,
     onFollow: (VerseRef) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Landscape phone: the narrow 286 dp panel gives the list more of the height. */
+    compact: Boolean = false,
+    /** Landscape phone: what the book is (chapter 1), which no longer sits above the reading column. */
+    summary: String? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -534,7 +540,7 @@ fun CrossReferenceStudy(
 
     Column(
         modifier
-            .padding(top = insets.calculateTopPadding(), end = design.spacing.gutter, bottom = 12.dp)
+            .padding(top = if (compact) (insets.calculateTopPadding() - 6.dp).coerceAtLeast(0.dp) else insets.calculateTopPadding(), end = design.spacing.gutter, bottom = 12.dp)
             .testTag("cross_reference_study")
     ) {
         if (line == null) {
@@ -544,32 +550,52 @@ fun CrossReferenceStudy(
             )
             return@Column
         }
-        AppGlassSurface(Modifier.fillMaxWidth().weight(0.56f), lifted = false) {
-            BibleArcsPanel(
+        val label = if (verse != null) citation(book, chapterNumber, verse, currentLanguage)
+        else "${book.name.get(currentLanguage)} $chapterNumber · " + currentLanguage.say(
+            "toca un versículo", "tap a verse", "toque um versículo"
+        )
+        AppGlassSurface(Modifier.fillMaxWidth().then(if (compact) Modifier else Modifier.weight(0.56f)), lifted = false) {
+            if (compact) Column(Modifier.fillMaxWidth()) {
+                // Landscape phone: the title sits above the arcs, never over them; the book's summary under them.
+                Text(label, style = styles.subhead.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold), color = p.textPrimary,
+                    maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 4.dp))
+                BibleArcsPanel(
+                    line = line,
+                    allConnections = { repository.allCrossReferences(currentLanguage, minVotes = 15, editionId = edition) },
+                    focus = focus,
+                    focusLabel = null,
+                    bookLabel = { shortBookName(it, currentLanguage) },
+                    modifier = Modifier.fillMaxWidth().height(102.dp).padding(start = 4.dp, end = 4.dp, top = 6.dp, bottom = 8.dp)
+                )
+                if (verse == null && !summary.isNullOrBlank()) Text(
+                    summary, style = styles.footnote, color = p.textSecondary,
+                    modifier = Modifier.padding(start = 12.dp, end = 12.dp, top = 2.dp, bottom = 10.dp).testTag("bible_book_summary")
+                )
+            } else BibleArcsPanel(
                 line = line,
                 allConnections = { repository.allCrossReferences(currentLanguage, minVotes = 15, editionId = edition) },
                 focus = focus,
-                focusLabel = if (verse != null) citation(book, chapterNumber, verse, currentLanguage)
-                else "${book.name.get(currentLanguage)} $chapterNumber · " + currentLanguage.say(
-                    "toca un versículo", "tap a verse", "toque um versículo"
-                ),
+                focusLabel = label,
                 bookLabel = { shortBookName(it, currentLanguage) },
                 modifier = Modifier.fillMaxSize().padding(4.dp)
             )
         }
-        Spacer(Modifier.height(12.dp))
-        Box(Modifier.weight(0.44f).fillMaxWidth()) {
+        Spacer(Modifier.height(if (compact) 8.dp else 12.dp))
+        Box(Modifier.weight(if (compact) 1f else 0.44f).fillMaxWidth()) {
             if (verse == null) {
+              Column(Modifier.fillMaxSize().then(if (compact) Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier)) {
                 Text(
                     text = currentLanguage.say(
                         "Cada arco une dos pasajes que se iluminan entre sí: en oro y tinta el Antiguo y el Nuevo Testamento. Toca un versículo a la izquierda para seguir sus conexiones.",
                         "Each arc joins two passages that shed light on each other, the Old and New Testaments in their own inks. Tap a verse on the left to follow its connections.",
                         "Cada arco une duas passagens que se iluminam mutuamente, o Antigo e o Novo Testamento em suas tintas. Toque um versículo à esquerda para seguir suas conexões."
                     ),
-                    style = styles.callout,
+                    style = if (compact) styles.footnote else styles.callout,
                     color = p.textSecondary,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
                 )
+              }
             } else if (references.isEmpty()) {
                 AppEmptyState(
                     title = currentLanguage.say("Sin referencias", "No references", "Sem referências"),
@@ -578,7 +604,12 @@ fun CrossReferenceStudy(
             } else {
                 LazyColumn(Modifier.fillMaxSize()) {
                     item {
-                        AppListGroup(Modifier.padding(start = 0.dp)) {
+                        // Landscape phone: the list's card runs edge to edge with the arcs panel (the group's own gutter is taken back).
+                        AppListGroup(if (compact) Modifier.layout { measurable, constraints ->
+                            val gutter = design.spacing.gutter.roundToPx()
+                            val placeable = measurable.measure(constraints.copy(minWidth = constraints.maxWidth + 2 * gutter, maxWidth = constraints.maxWidth + 2 * gutter))
+                            layout(constraints.maxWidth, placeable.height) { placeable.place(-gutter, 0) }
+                        } else Modifier.padding(start = 0.dp)) {
                             references.forEach { ref ->
                                 AppListRow(
                                     title = ref.label,

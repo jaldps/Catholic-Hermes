@@ -215,6 +215,13 @@ class FullAppScreenshotTest {
                 reminders.setEnabled("night_prayer", true)
             }
         }
+        // Optional: open the Rosary at a given step (env SHOTS_ROSARY_STEP=10 or -Dshots.rosaryStep; 10 is the first decade's announcement).
+        (System.getProperty("shots.rosaryStep") ?: System.getenv("SHOTS_ROSARY_STEP"))?.toIntOrNull()?.let { rosaryStep ->
+            com.example.ui.screens.RosarySessionStore.save(context, com.example.ui.screens.RosarySession(
+                mysterySelection = com.example.ui.screens.MysterySelection.Picked(com.example.data.models.RosaryMysteryType.JOYFUL),
+                rosaryStep = rosaryStep, instructionsOn = true
+            ), com.example.data.models.RosaryMysteryType.JOYFUL)
+        }
         val prefs = UserPreferences(
             language = language,
             designLanguage = identity.id,
@@ -594,8 +601,17 @@ class FullAppScreenshotTest {
                         AppDestination.LICENSES -> detail("reader") {
                             compose.onNodeWithTag("license_plus_jakarta").performClick()
                         }
-                        AppDestination.MORE -> detail("licenses_entry") {
-                            compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("settings_licenses"))
+                        AppDestination.MORE -> {
+                            detail("licenses_entry") {
+                                // Landscape: the right column is a plain scroll container (no lazy index), so scroll the row itself.
+                                if (landscape) compose.onNodeWithTag("settings_licenses").performScrollTo()
+                                else compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("settings_licenses"))
+                            }
+                            // The closing dedication under the version line.
+                            detail("footer") {
+                                if (landscape) compose.onNodeWithTag("more_invocation").performScrollTo()
+                                else compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("more_version"))
+                            }
                         }
                         AppDestination.HABITS_VIRTUES -> if (landscape) detail("checklist") {
                             compose.onNodeWithTag("app_page_panel").performSemanticsAction(SemanticsActions.ScrollBy) { scroll ->
@@ -651,7 +667,7 @@ class FullAppScreenshotTest {
                                 settle()
                             }
                             detail("root_end") { swipeUp(500); swipeUp(500); swipeUp(500); swipeUp(500); swipeUp(500); swipeUp(500) }
-                            detail("formation_links") { compose.onNodeWithTag("bible_book_directory").performScrollToNode(hasTestTag("bible_plans_entry")); settle() }
+                            detail("formation_links") { compose.onNodeWithTag(if (landscape) "bible_directory_side" else "bible_book_directory").performScrollToNode(hasTestTag("bible_plans_entry")); settle() }
                             detail("catechism_entry") { compose.onNodeWithTag("bible_catechism_entry").performClick(); settle() }
                             back()
                             compose.onNodeWithTag("bible_book_directory").performScrollToIndex(0); settle()
@@ -759,7 +775,7 @@ class FullAppScreenshotTest {
                             }
                         }
                         // «Más para hoy» open on the saint of the day and «También hoy» (pass -Pshots.date for a day with world saints).
-                        AppDestination.HOME -> detail("saint_today") {
+                        AppDestination.HOME -> if (!landscape) detail("saint_today") {
                             compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("today_more_toggle"))
                             compose.onNodeWithTag("today_more_toggle").performClick(); compose.waitForIdle()
                             val target = if (compose.onAllNodesWithTag("home_also_today", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() ||

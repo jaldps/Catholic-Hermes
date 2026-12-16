@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.lazy.LazyListScope
+import com.example.ui.design.appIsLandscapePhone
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.ui.draw.clip
@@ -130,6 +132,8 @@ private val SectionLead = 22.dp
 
 /** Gap between sibling cards in one cluster. */
 private val ClusterGap = 12.dp
+/** Each item carries its own gutter, so two columns would sit 2 gutters apart; pull them to ~16 dp. */
+private val HomeColumnOverlap = (-16).dp
 
 /**
  * The app's front door (Hoy): a misted sacred-art hero with the date and
@@ -339,16 +343,25 @@ fun HomeScreen(
         )
     }
 
-    LazyColumn(
-        state = listState,
-        modifier = modifier
-            .fillMaxSize()
-            // The hero still reaches the top edge; scroll-to and keyboard
-            // focus stop above the floating dock, where actions can be tapped.
-            .padding(bottom = insets.calculateBottomPadding())
-            .testTag("home_screen"),
-        contentPadding = PaddingValues(bottom = 32.dp)
-    ) {
+    val homeLandscape = appIsLandscapePhone() && design.isCatholic1
+    val SeasonCard: @Composable () -> Unit = {
+        val seasonName = liturgicalDay.seasonName.get(currentLanguage)
+            val celebration = liturgicalDay.celebrationTitle.get(currentLanguage).trim()
+            val rankText = liturgicalDay.rank.get(currentLanguage).trim()
+            val ferial = rankText.equals("Feria", true) || rankText.equals("Weekday", true) ||
+                rankText.equals("Féria", true) || rankText.equals("Domingo", true) || rankText.equals("Sunday", true)
+            val weekLabel = liturgicalWeek(celebration, currentLanguage)
+            val detail = (if (ferial && weekLabel != null) weekLabel else celebration).trim().ifBlank { seasonName }
+            AppSeasonCard(
+                season = seasonName,
+                detail = detail,
+                seasonColor = lumenLiturgicalColor(seasonName, liturgicalDay.liturgicalColorHex),
+                onClick = onNavigateToPilgrimage,
+                tag = "liturgical_calendar_widget",
+                modifier = Modifier.padding(horizontal = gutter)
+            )
+    }
+    val homeHero: LazyListScope.() -> Unit = {
         // Hero: misted art from the top of the display; the season card rides
         // 24dp up over its fade.
         item {
@@ -376,10 +389,31 @@ fun HomeScreen(
             }
         }
 
+    }
+    val homeObs: LazyListScope.() -> Unit = {
         if (observances.isNotEmpty()) item(key = "today_observances") {
             Column(Modifier.testTag("home_today_observances"),
                 verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 observances.forEach { notice ->
+                    if (homeLandscape) {
+                        // Landscape phone: one-line title and note, so the first screen of the column keeps its first step in view.
+                        AppGlassSurface(
+                            modifier = Modifier.fillMaxWidth().padding(horizontal = gutter),
+                            onClick = when (notice.destination) {
+                                "BIBLE" -> onNavigateToMissal
+                                "REMINDERS" -> onOpenReminders
+                                else -> null
+                            },
+                            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
+                        ) {
+                            Column {
+                                Text(notice.title, style = styles.headline, color = palette.textPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                listOfNotNull(notice.occasion, notice.guidance).joinToString(" · ").takeIf { it.isNotBlank() }?.let {
+                                    Text(it, style = styles.footnote, color = palette.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                }
+                            }
+                        }
+                    } else
                     com.example.ui.design.AppBanner(
                         title = notice.title,
                         body = listOfNotNull(notice.occasion, notice.guidance).joinToString("\n").ifBlank { null },
@@ -394,6 +428,8 @@ fun HomeScreen(
             Spacer(Modifier.height(ClusterGap))
         }
 
+    }
+    val homePrac: LazyListScope.() -> Unit = {
         // Owner, 30-nov: «Mis prácticas» first, with a counter that invites the day's practice.
         if (dao != null) item(key = "my_practices") {
             FidelityCard(dao = dao, currentLanguage = currentLanguage, onOpenHabits = onNavigateToHabits,
@@ -401,6 +437,8 @@ fun HomeScreen(
             Spacer(Modifier.height(ClusterGap))
         }
 
+    }
+    val homePm: LazyListScope.() -> Unit = {
         // Owner, 4-dic: the prayer of the hour takes the place of the four shortcuts, right after «Mis prácticas».
         item(key = "prayer_of_the_moment") {
             AppSectionHeader(title = strings("Oración del momento", "Pray now", "Oração do momento"), modifier = Modifier.testTag("home_prayer_moment_heading"))
@@ -411,12 +449,14 @@ fun HomeScreen(
             Spacer(Modifier.height(ClusterGap))
         }
 
+    }
+    val homeInv: LazyListScope.() -> Unit = {
         if (!journey.completed) item(key = "today_invitation") {
-            AppCard(Modifier.padding(horizontal = gutter).testTag("today_next_action")) {
-                Text(strings("Comienza aquí", "Start here", "Comece aqui"), style = styles.title2, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
-                Spacer(Modifier.height(6.dp))
-                Text(strings("${journey.minutes} min · Un paso sencillo, a tu ritmo", "${journey.minutes} min · One simple step, at your pace", "${journey.minutes} min · Um passo simples, no seu ritmo"), style = styles.callout, color = palette.textSecondary)
-                Spacer(Modifier.height(16.dp))
+            val invBody: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
+                Text(strings("Comienza aquí", "Start here", "Comece aqui"), style = if (homeLandscape) styles.headline else styles.title2, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
+                Spacer(Modifier.height(if (homeLandscape) 4.dp else 6.dp))
+                Text(strings("${journey.minutes} min · Un paso sencillo, a tu ritmo", "${journey.minutes} min · One simple step, at your pace", "${journey.minutes} min · Um passo simples, no seu ritmo"), style = if (homeLandscape) styles.footnote else styles.callout, color = palette.textSecondary, maxLines = if (homeLandscape) 1 else Int.MAX_VALUE, overflow = TextOverflow.Ellipsis)
+                Spacer(Modifier.height(if (homeLandscape) 10.dp else 16.dp))
                 AppPrimaryCapsule(strings("Dar un primer paso", "Take a first step", "Dar um primeiro passo"), onClick = onOpenBeginner, tag = "today_begin")
                 if (!welcomed) {
                     Spacer(Modifier.height(8.dp))
@@ -426,27 +466,37 @@ fun HomeScreen(
                     }
                 }
             }
+            if (homeLandscape) AppGlassSurface(Modifier.fillMaxWidth().padding(horizontal = gutter).testTag("today_next_action"),
+                contentPadding = PaddingValues(16.dp)) { Column { invBody() } }
+            else AppCard(Modifier.padding(horizontal = gutter).testTag("today_next_action")) { invBody() }
             Spacer(Modifier.height(ClusterGap))
         }
+    }
+    val homeChurch: LazyListScope.() -> Unit = {
         // The liturgical day once: season card opens the calendar, liturgy row opens the Missal.
         item {
             AppSectionHeader(title = strings("Hoy en la Iglesia", "Today in the Church", "Hoje na Igreja"), modifier = Modifier.testTag("home_church_today_heading"))
-            val seasonName = liturgicalDay.seasonName.get(currentLanguage)
-            val celebration = liturgicalDay.celebrationTitle.get(currentLanguage).trim()
-            val rankText = liturgicalDay.rank.get(currentLanguage).trim()
-            val ferial = rankText.equals("Feria", true) || rankText.equals("Weekday", true) ||
-                rankText.equals("Féria", true) || rankText.equals("Domingo", true) || rankText.equals("Sunday", true)
-            val weekLabel = liturgicalWeek(celebration, currentLanguage)
-            val detail = (if (ferial && weekLabel != null) weekLabel else celebration).trim().ifBlank { seasonName }
-            AppSeasonCard(
-                season = seasonName,
-                detail = detail,
-                seasonColor = lumenLiturgicalColor(seasonName, liturgicalDay.liturgicalColorHex),
-                onClick = onNavigateToPilgrimage,
-                tag = "liturgical_calendar_widget",
-                modifier = Modifier.padding(horizontal = gutter)
-            )
-            Spacer(Modifier.height(8.dp))
+            if (!homeLandscape) { SeasonCard()
+            Spacer(Modifier.height(8.dp)) }
+            if (homeLandscape) {
+                // Landscape phone: the Gospel's real first line under its reference; Parroquias has its own card below.
+                val gospelLine = remember(dailyReading, currentLanguage) {
+                    firstLineOf(cleanScripture(dailyReading.gospelText.get(currentLanguage), currentLanguage)).takeIf { it.isNotBlank() }
+                }
+                AppGlassSurface(
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = gutter).testTag("daily_mass_card"),
+                    onClick = onNavigateToMissal,
+                    contentPadding = PaddingValues(16.dp)
+                ) {
+                    Column {
+                        CardHeader(strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"), gospelRef)
+                        if (gospelLine != null) {
+                            Spacer(Modifier.height(6.dp))
+                            WholeWordExcerpt(gospelLine, styles.reading, palette.textPrimary, 2)
+                        }
+                    }
+                }
+            } else
             AppListGroup(Modifier.testTag("daily_mass_card")) {
                 AppListRow(
                     title = strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"),
@@ -464,18 +514,23 @@ fun HomeScreen(
             Spacer(Modifier.height(ClusterGap))
         }
 
+    }
+    val homeFy: LazyListScope.() -> Unit = {
         // «Para ti hoy»: the welcome profile's suggestions, after the primary daily content and before the collapsed extras.
         if (forYouHome.isNotEmpty()) item(key = "for_you_today") {
             ForYouToday(currentLanguage, forYouHome, onOpen = openSuggestion, onSeeAll = { showForYou = true })
             Spacer(Modifier.height(ClusterGap))
         }
 
+    }
+    val homeToggle: LazyListScope.() -> Unit = {
         item(key = "today_more_toggle") {
             AppListGroup {
                 AppListRow(strings("Más para hoy", "More for today", "Mais para hoje"), subtitle = if (alsoToday.isEmpty()) strings("Santo, otras lecturas y oraciones", "Saint, more Scripture and prayers", "Santo, mais leituras e orações") else strings("Santos, otras lecturas y oraciones", "Saints, more Scripture and prayers", "Santos, mais leituras e orações"), onClick = { showMoreToday = !showMoreToday }, modifier = Modifier.testTag("today_more_toggle").semantics { stateDescription = if (showMoreToday) strings("Expandido", "Expanded", "Expandido") else strings("Contraído", "Collapsed", "Recolhido") })
             }
         }
-        if (showMoreToday) {
+    }
+    val homeVerse: LazyListScope.() -> Unit = {
         // Verse of the day: a quiet pull quote in the reader face.
         item {
             val verseText = remember(verseOfTheDay, currentLanguage) {
@@ -534,6 +589,8 @@ fun HomeScreen(
             }
         }
 
+    }
+    val homeSaint: LazyListScope.() -> Unit = {
         // Saint of the day.
         item {
             val rawSaintName = saintOfTheDay.name.get(currentLanguage).trim()
@@ -556,7 +613,7 @@ fun HomeScreen(
                 !saintQuote.equals(saintBiography, ignoreCase = true) &&
                 !saintQuote.equals(saintName, ignoreCase = true) &&
                 !saintQuote.equals(saintTitle, ignoreCase = true)
-            Spacer(Modifier.height(SectionLead))
+            if (!homeLandscape) Spacer(Modifier.height(SectionLead))
             AppSectionHeader(title = strings("Santo del día", "Saint of the day", "Santo do dia"))
             AppGlassSurface(
                 modifier = Modifier
@@ -628,6 +685,8 @@ fun HomeScreen(
             }
         }
 
+    }
+    val homeQuestion: LazyListScope.() -> Unit = {
         // Question of the day.
         if (dailyQuestion != null && dailyAnswerFirstLine != null) item {
             Spacer(Modifier.height(SectionLead))
@@ -666,7 +725,53 @@ fun HomeScreen(
             }
         }
 
-        } // optional Today discovery
+    }
+    val homeMore: LazyListScope.() -> Unit = { homeVerse(); homeSaint(); homeQuestion() }
+    val homeParish: LazyListScope.() -> Unit = {
+        // Landscape phone only: Parroquias as its own card, after «Mis prácticas».
+        item(key = "home_parishes_card") {
+            AppListGroup {
+                AppListRow(
+                    title = strings("Parroquias cerca de ti", "Parishes near you", "Paróquias perto de você"),
+                    leadingIcon = AppIcons.pair(AppIconSlot.PARISH).first,
+                    onClick = onNavigateToChurches,
+                    modifier = Modifier.testTag("home_nearby_parishes")
+                )
+            }
+            Spacer(Modifier.height(ClusterGap))
+        }
+    }
+    val homeSeason: LazyListScope.() -> Unit = {
+        item(key = "home_season_line") { SeasonCard(); Spacer(Modifier.height(ClusterGap)) }
+    }
+    if (homeLandscape) {
+        // Landscape phone: two weighted columns, each scrolling on its own; every section of the portrait Home is kept.
+        Row(
+            modifier = modifier.fillMaxSize().padding(bottom = insets.calculateBottomPadding()).testTag("home_screen"),
+            horizontalArrangement = Arrangement.spacedBy(HomeColumnOverlap)
+        ) {
+            LazyColumn(state = listState, modifier = Modifier.weight(0.46f).fillMaxHeight().testTag("home_column_start"),
+                contentPadding = PaddingValues(bottom = 24.dp)) {
+                homeHero(); homeObs(); homeInv(); homeSeason(); homePm(); homeFy(); homeVerse()
+            }
+            LazyColumn(modifier = Modifier.weight(0.54f).fillMaxHeight().testTag("home_column_end"),
+                contentPadding = PaddingValues(top = 14.dp, bottom = 24.dp)) {
+                homeChurch(); homeSaint(); if (dao != null) homePrac(); homeParish(); homeQuestion()
+            }
+        }
+    } else
+    LazyColumn(
+        state = listState,
+        modifier = modifier
+            .fillMaxSize()
+            // The hero still reaches the top edge; scroll-to and keyboard
+            // focus stop above the floating dock, where actions can be tapped.
+            .padding(bottom = insets.calculateBottomPadding())
+            .testTag("home_screen"),
+        contentPadding = PaddingValues(bottom = 32.dp)
+    ) {
+        homeHero(); homeObs(); homePrac(); homePm(); homeInv(); homeChurch(); homeFy(); homeToggle()
+        if (showMoreToday) homeMore()
     }
 }
 
@@ -1144,4 +1249,21 @@ private fun stripInlineFeastDate(name: String, feastDate: String): String {
         if (without.isNotBlank()) return without
     }
     return trimmed
+}
+
+
+/** Landscape Home: an excerpt of at most [maxLines] lines that ends on a whole word, with the ellipsis right after it. */
+@Composable
+private fun WholeWordExcerpt(text: String, style: androidx.compose.ui.text.TextStyle, color: androidx.compose.ui.graphics.Color, maxLines: Int) {
+    var shown by remember(text) { mutableStateOf(text) }
+    Text(shown, style = style, color = color, maxLines = maxLines, overflow = TextOverflow.Clip,
+        onTextLayout = { r ->
+            if (shown == text && r.hasVisualOverflow) {
+                val end = r.getLineEnd(maxLines - 1, visibleEnd = true)
+                // Leave room for the ellipsis, then back up to the last whole word.
+                val cut = text.substring(0, (end - 1).coerceAtLeast(1))
+                val word = cut.lastIndexOf(' ').takeIf { it > 0 } ?: cut.length
+                shown = text.substring(0, word).trimEnd(' ', ',', ';', ':', '.', '-', '—') + "…"
+            }
+        })
 }

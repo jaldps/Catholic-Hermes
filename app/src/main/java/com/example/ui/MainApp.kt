@@ -540,7 +540,7 @@ fun MainApp(
     val design = LocalAppDesign.current
     val wide = com.example.ui.design.appUsesNavigationRail()
     val columnMax = with(androidx.compose.ui.platform.LocalDensity.current) {
-        (if (com.example.ui.design.appIsLandscapePhone()) 680.dp else com.example.ui.design.appContentMaxWidth()).roundToPx()
+        (if (com.example.ui.design.appIsLandscapePhone() && design.isCatholic1) 4000.dp else if (com.example.ui.design.appIsLandscapePhone()) 680.dp else com.example.ui.design.appContentMaxWidth()).roundToPx()
     }
     val tabs = AppDestination.tabs
     val isPushed = stack.isNotEmpty() || current !in tabs

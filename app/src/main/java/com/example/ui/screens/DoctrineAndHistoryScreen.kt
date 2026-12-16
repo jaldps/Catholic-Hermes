@@ -301,7 +301,7 @@ fun DoctrineAndHistoryScreen(
                         }
                         val devotionState = rememberAppListDetailState(
                             devotionKeys,
-                            initialKey = top?.takeIf { it in devotionKeys } ?: defaultEntry,
+                            initialKey = top?.takeIf { it in devotionKeys } ?: defaultEntry.takeIf { !appIsLandscapePhone() },
                             key = "devotions_list_detail"
                         )
                         LaunchedEffect(devotionState.selectedKey, devotionState.explicit) {
@@ -311,6 +311,19 @@ fun DoctrineAndHistoryScreen(
                             if (top != null && top in devotionKeys && top != devotionState.selectedKey) devotionState.select(top)
                         }
                         val regionKeys = listOf("ALL", "Americas", "Europe", "Asia_Africa", "Universal")
+                        if (appIsLandscapePhone()) {
+                            MaryJesusLandscape(
+                                repository, currentLanguage, spec,
+                                shown = top?.takeIf { it in devotionKeys },
+                                onOpen = { stack = it },
+                                onBackToGrid = { stack = stack.split('|').filter { e -> e.isNotEmpty() }.dropLast(1).joinToString("|") },
+                                detail = { entry ->
+                                    EntryPage(entry, repository, currentLanguage, nav) {
+                                        stack = stack.split('|').filter { e -> e.isNotEmpty() }.dropLast(1).joinToString("|")
+                                    }
+                                }
+                            )
+                        } else
                         AppTwoPane(
                             state = devotionState,
                             listHeader = { RootHeader(spec) },

@@ -15,7 +15,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
-/** L5 3/7: Devociones in landscape keeps list and detail side by side. */
+/** L5 3/7: María y Jesús in landscape phone: left column plus image grid, detail in the right pane. */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [34], qualifiers = "w891dp-h411dp-land-xhdpi")
 class DevotionsLandscapeL5Test {
@@ -31,25 +31,38 @@ class DevotionsLandscapeL5Test {
         compose.waitForIdle()
     }
 
-    @Test fun devotionsUseTwoPanesWithStickySearchAndFilters() {
+    private fun cards() = compose.onAllNodes(SemanticsMatcher("a devotion card") { node ->
+        node.config.contains(SemanticsProperties.TestTag) &&
+            node.config[SemanticsProperties.TestTag].startsWith("devotion_card_")
+    })
+
+    @Test fun devotionsShowLeftColumnAndImageGrid() {
         setContent()
-        compose.onNodeWithTag("two_pane").assertIsDisplayed()
-        compose.onNodeWithTag("list_sticky_bar").assertIsDisplayed()
-        compose.onNodeWithTag("devotions_search").assertIsDisplayed()
-        compose.onNodeWithTag("list_filter_button").performClick()
-        compose.onNodeWithTag("devotions_filter_sheet").assertIsDisplayed()
+        compose.onNodeWithTag("devotions_explorer_screen").assertIsDisplayed()
         compose.onNodeWithTag("devotions_category_picker").assertIsDisplayed()
-        compose.onNodeWithTag("sheet_close").performClick()
+        compose.onNodeWithTag("devotions_search").assertIsDisplayed()
+        compose.onNodeWithTag("devotions_region_picker").assertIsDisplayed()
+        compose.onNodeWithTag("devotions_region_ALL").assertIsDisplayed()
+        compose.onNodeWithTag("devotions_image_grid").assertIsDisplayed()
+        cards()[0].assertIsDisplayed()
+        compose.onNodeWithTag("two_pane").assertDoesNotExist()
     }
 
-    @Test fun selectingADevotionDoesNotPushAnotherPane() {
+    @Test fun selectingADevotionOpensDetailInRightPaneAndRegionReturnsToGrid() {
         setContent()
-        compose.onAllNodes(SemanticsMatcher("a devotion card") { node ->
-            node.config.contains(SemanticsProperties.TestTag) &&
-                node.config[SemanticsProperties.TestTag].startsWith("devotion_card_")
-        })[0].performClick()
+        cards()[0].performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("two_pane").assertIsDisplayed()
-        compose.onNodeWithTag("two_pane_detail").assertIsDisplayed()
+        compose.onNodeWithTag("devotions_explorer_screen").assertIsDisplayed()
+        compose.onNodeWithTag("devotions_search").assertIsDisplayed()
+        compose.onNodeWithTag("devotions_image_grid").assertDoesNotExist()
+        compose.onNode(hasTestTag("doctrine_entry_page") or hasTestTagPrefix("devotion_detail_")).assertIsDisplayed()
+        compose.onNodeWithTag("devotions_region_ALL").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("devotions_image_grid").assertIsDisplayed()
+    }
+
+    private fun hasTestTagPrefix(prefix: String) = SemanticsMatcher("tag starts with $prefix") { node ->
+        node.config.contains(SemanticsProperties.TestTag) &&
+            node.config[SemanticsProperties.TestTag].startsWith(prefix)
     }
 }
