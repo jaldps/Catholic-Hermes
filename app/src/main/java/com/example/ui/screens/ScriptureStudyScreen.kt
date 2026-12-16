@@ -667,7 +667,7 @@ private fun LessonDetailView(
                 currentLanguage.pick("Unos $minutes minutos, a tu ritmo", "About $minutes minutes, at your pace", "Cerca de $minutes minutos, no seu ritmo")
             }
             val minutesShort = lesson.estimatedMinutes?.let { minutes ->
-                currentLanguage.pick("Unos $minutes minutos", "About $minutes minutes", "Cerca de $minutes minutos")
+                currentLanguage.pick("Unos $minutes minutos", "About $minutes minutes", "Cerca de $minutes minutos").replace(' ', '\u00A0')
             }
             Column(Modifier.padding(horizontal = inset).padding(top = 4.dp)) {
                 if (!phoneLesson) {
@@ -704,7 +704,10 @@ private fun LessonDetailView(
                 if (phoneLesson) {
                     // Landscape phone: reference and duration on one line, the contents pill beside it, the done toggle trailing.
                     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text(listOfNotNull(refText, minutesShort).joinToString(" · "), style = styles.subhead, color = p.textSecondary, modifier = Modifier.weight(1f))
+                        Column(Modifier.weight(1f)) {
+                            Text(refText, style = styles.subhead, color = p.textSecondary)
+                            minutesShort?.let { Text(it, style = styles.subhead, color = p.textSecondary) }
+                        }
                         Spacer(Modifier.width(12.dp))
                         contentsChip()
                         Spacer(Modifier.width(12.dp))

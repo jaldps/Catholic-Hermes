@@ -587,7 +587,7 @@ private fun EntryGroup(entries: List<MoreEntry>, language: AppLanguage, modeFall
         Modifier
             .fillMaxWidth()
             .padding(horizontal = design.spacing.gutter)
-            .lumenGlass(shape)
+            .then(if (appIsLandscapePhone()) Modifier.appContentSurface(shape) else Modifier.lumenGlass(shape))
             .clip(shape)
     ) {
         entries.forEachIndexed { i, entry ->

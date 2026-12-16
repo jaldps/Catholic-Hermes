@@ -2979,7 +2979,8 @@ private fun MissalLesson(
                     style = styles.title3, color = p.textPrimary,
                     modifier = Modifier.semantics { heading() }
                 )
-                if (lesson.citation.isNotBlank() && !lesson.heading.equals(shortLabel, ignoreCase = true)) {
+                val ordinalRepeat = phone && Regex("(primera|segunda|first|second|primeira)\\s+(lectura|reading|leitura)", RegexOption.IGNORE_CASE).matches(lesson.heading.trim())
+                if (lesson.citation.isNotBlank() && !ordinalRepeat && !lesson.heading.equals(shortLabel, ignoreCase = true)) {
                     Spacer(Modifier.height(4.dp))
                     Text(lesson.heading, style = styles.footnote, color = p.textSecondary)
                 }
