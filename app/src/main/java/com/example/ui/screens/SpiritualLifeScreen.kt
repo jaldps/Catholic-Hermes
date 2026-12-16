@@ -470,12 +470,18 @@ private fun SpiritualHub(
     val showPractices = focus != SpiritualFocus.JOURNAL
 
     if (appIsLandscapePhone()) {
-        AppPageLayout(
-            kind = AppPageKind.Hub,
-            header = { AppHeroHeader(hero, language.pick("Vida espiritual", "Spiritual life", "Vida espiritual"), titleTag = "spiritual_life_title") },
-            content = {
+        // The scaffold keeps Back (the spine shows it): a plain detail title above two panes, no side panel.
+        com.example.ui.design.AppFullWidth()
+        AppEdgeToEdge()
+        Column(Modifier.fillMaxSize()) {
+                AppDetailHeader(
+                    title = language.pick("Vida espiritual", "Spiritual life", "Vida espiritual"),
+                    assetPath = hero,
+                    root = false,
+                    titleTag = "spiritual_life_title"
+                )
                 Row(
-                    Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 12.dp),
+                    Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 12.dp),
                     horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     if (showJournal) Column(Modifier.weight(1f)) {
@@ -521,8 +527,7 @@ private fun SpiritualHub(
                         }
                     }
                 }
-            }
-        )
+        }
         return
     }
 

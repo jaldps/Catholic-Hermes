@@ -181,7 +181,7 @@ internal fun MaryJesusLandscape(
                                 modifier = Modifier.fillMaxSize()
                             )
                         }
-                        Text(t.title, style = styles.caption, color = p.textPrimary, maxLines = 2,
+                        Text(t.title, style = styles.caption, color = p.textPrimary, maxLines = 3,
                             overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Start,
                             modifier = Modifier.padding(top = 4.dp, bottom = 2.dp))
                     }

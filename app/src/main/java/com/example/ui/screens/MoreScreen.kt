@@ -214,8 +214,9 @@ fun MoreScreen(
             AppHeroHeader(heroAsset, AppDestination.MORE.title(currentLanguage), height = 120.dp,
                 titleTag = "more_title", modifier = Modifier.testTag("more_hero_photo"))
             Row(Modifier.weight(1f).fillMaxWidth()) {
-                Column(Modifier.weight(0.46f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(start = 8.dp, top = 10.dp, bottom = safeBottom + 16.dp)) {
+                Column(Modifier.weight(0.46f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(start = 8.dp, bottom = safeBottom + 16.dp)) {
                   LandscapeGutter {
+                    AppSectionHeader(pick("Descubre", "Discover", "Descubra"))
                     if (search != null) Box(Modifier.testTag("more_search_landscape")) {
                         EntryGroup(listOf(search), currentLanguage, modeFallback)
                     }
@@ -225,7 +226,7 @@ fun MoreScreen(
                             EntryGroup(listOf(beginnerEntry), currentLanguage, modeFallback)
                         }
                     }
-                    AppSectionHeader(pick("Descubre", "Discover", "Descubra"))
+                    Spacer(Modifier.height(8.dp))
                     AppGrid(discover, columns = 3, spacing = 8.dp, minCell = 88.dp) { entry, m ->
                         val info = studyCardInfo(entry.tag, currentLanguage)
                         LandscapeTile(
@@ -366,7 +367,7 @@ private fun LandscapeTile(label: String, icon: androidx.compose.ui.graphics.vect
             .clip(shape)
             .testTag(tag)
             .padding(horizontal = 6.dp, vertical = 10.dp),
-        contentAlignment = Alignment.Center
+        contentAlignment = Alignment.TopCenter
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Box(Modifier.size(40.dp).clip(androidx.compose.foundation.shape.CircleShape).background(p.accent.copy(alpha = 0.18f)),
@@ -644,7 +645,13 @@ private fun EntryRow(
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (design.isSanctuary) Icon(icon, contentDescription = null, tint = p.textPrimary, modifier = Modifier.size(GlyphSize))
-            else AppIconWell(icon)
+            else if (design.isCatholic1 && design.isDark && com.example.ui.design.appIsLandscapePhone()) {
+                // The sunken well matches the card at night: keep the same 48 dp chip, tinted from the accent.
+                Box(Modifier.size(48.dp).background(p.accent.copy(alpha = 0.18f), androidx.compose.foundation.shape.RoundedCornerShape(16.dp)),
+                    contentAlignment = Alignment.Center) {
+                    Icon(icon, null, tint = p.textPrimary, modifier = Modifier.size(24.dp))
+                }
+            } else AppIconWell(icon)
             Spacer(Modifier.width(if (design.isSanctuary) GlyphGap else 14.dp))
             // With very large text a trailing value leaves the title a few letters of width: the value joins the second line.
             val stacked = !value.isNullOrBlank() && styles.body.fontSize.value * LocalDensity.current.fontScale > 22f

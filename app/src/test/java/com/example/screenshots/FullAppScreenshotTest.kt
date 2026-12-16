@@ -602,7 +602,9 @@ class FullAppScreenshotTest {
                             compose.onNodeWithTag("license_plus_jakarta").performClick()
                         }
                         AppDestination.MORE -> detail("licenses_entry") {
-                            compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("settings_licenses"))
+                            // Landscape: the right column is a plain scroll container (no lazy index), so scroll the row itself.
+                            if (landscape) compose.onNodeWithTag("settings_licenses").performScrollTo()
+                            else compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("settings_licenses"))
                         }
                         AppDestination.HABITS_VIRTUES -> if (landscape) detail("checklist") {
                             compose.onNodeWithTag("app_page_panel").performSemanticsAction(SemanticsActions.ScrollBy) { scroll ->

@@ -158,13 +158,13 @@ fun MyPathHub(
                                     if (habits != null) {
                                         add(if (habits.pending == 0)
                                             tr("Todo hecho. Gracias a Dios.", "All done. Thanks be to God.", "Tudo feito. Graças a Deus.")
-                                        else tr("${habits.done}\u00A0hechos · ${habits.pending}\u00A0pendientes", "${habits.done}\u00A0done · ${habits.pending}\u00A0to\u00A0go", "${habits.done}\u00A0feitos · ${habits.pending}\u00A0pendentes"))
+                                        else tr("${habits.done}\u00A0hechos\n${habits.pending}\u00A0pendientes", "${habits.done}\u00A0done\n${habits.pending}\u00A0to\u00A0go", "${habits.done}\u00A0feitos\n${habits.pending}\u00A0pendentes"))
                                     }
                                     if (streak > 0) add(tr(
                                         if (streak == 1) "1 día seguido" else "$streak días seguidos",
                                         if (streak == 1) "1 day in a row" else "$streak days in a row",
                                         if (streak == 1) "1 dia seguido" else "$streak dias seguidos"))
-                                }.joinToString(" · "),
+                                }.joinToString("\n"),
                                 leadingIcon = AppIcons.pair(AppIconSlot.HABITS).first,
                                 onClick = { onOpenSection(MyPathSection.HABITS) },
                                 modifier = Modifier.testTag("my_path_today_habits")
