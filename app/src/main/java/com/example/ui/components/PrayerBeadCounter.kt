@@ -985,12 +985,14 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
         }
     }) {
         val pitch = pitchDp.toPx()
-        val centreX = size.width / 2f - 3.dp.toPx()
+        val centreX = maxOf(size.width / 2f - 3.dp.toPx(), 15.dp.toPx())
         val centre = size.height / 2f
         val depth = minOf(4.5.dp.toPx(), size.width * 0.11f, size.height * 0.045f)
         fun xOf(y: Float) = centreX + strandOffset(y, size.height, depth)
-        fun y(i: Int) = if (fitAll) (i + 0.5f) * pitch else centre + (i - position) * pitch
-        fun opacity(y: Float) = (minOf(y, size.height - y) / 20.dp.toPx()).coerceIn(0f, 1f)
+        // A whole decade drawn from the top keeps its first bead's ring (about 14 dp above the centre) inside the clip, and needs no edge fade.
+        val topInset = if (fitAll) (15.dp.toPx() - pitch / 2f).coerceAtLeast(0f) else 0f
+        fun y(i: Int) = if (fitAll) topInset + (i + 0.5f) * pitch else centre + (i - position) * pitch
+        fun opacity(y: Float) = if (fitAll) 1f else (minOf(y, size.height - y) / 20.dp.toPx()).coerceIn(0f, 1f)
         for (i in 0 until beads.lastIndex) {
             val a = y(i); val b = y(i + 1)
             if (b < 0 || a > size.height) continue
@@ -1017,7 +1019,7 @@ private fun VerticalBeadReel(beads: List<BeadKind>, active: Int, onSelect: (Int)
                 else -> drawPearl(c, radius, fill, inks, pale, a)
             }
             // Day: an upcoming bead keeps a clear outline (3:1 against the card) so the whole decade reads.
-            if (todo && tint == null && lightDay && beads[i] != BeadKind.LARGE && beads[i] != BeadKind.CRUCIFIX && emphasis <= .5f)
+            if (todo && (tint == null || !lightDay) && beads[i] != BeadKind.LARGE && beads[i] != BeadKind.CRUCIFIX && emphasis <= .5f)
                 drawCircle(inkOutline, radius - 0.75.dp.toPx(), c, style = Stroke(1.5.dp.toPx()), alpha = a)
             if (beads[i] == BeadKind.LARGE && todo) drawLargeBeadRing(c, radius, inks.ring, a * (1f - emphasis))
             if (emphasis > 0f && i !in style.dimmed) drawCircle(inks.ring, radius + 3.dp.toPx(), c,

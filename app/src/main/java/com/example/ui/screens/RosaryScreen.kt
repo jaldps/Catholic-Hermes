@@ -68,6 +68,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.requiredHeight
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.layout.onSizeChanged
@@ -1669,6 +1670,9 @@ private fun LandscapeRosaryContext(
             tag = "nav_back"
         )
         Box(Modifier.weight(1f).fillMaxWidth()) {
+            // The scroll chevron owns a 20 dp row under the text (when a meditation scrolls), so it never touches the words.
+            Column(Modifier.fillMaxSize()) {
+            Box(Modifier.weight(1f).fillMaxWidth()) {
             Column(Modifier.fillMaxSize().padding(start = start, end = 8.dp)
                 .rosaryScrollFade(scroll.canScrollForward, 16.dp)
                 .verticalScroll(scroll).testTag("rosary_context_scroll")) {
@@ -1695,6 +1699,9 @@ private fun LandscapeRosaryContext(
                 }
                 reelAndCount()
                 if (meditation != null) Box(Modifier.padding(start = 0.dp, end = 4.dp, top = 12.dp, bottom = 12.dp)) { meditation() }
+            }
+            }
+            if (meditation != null) Spacer(Modifier.height(20.dp))
             }
             RosaryScrollHint(scroll.canScrollForward, 16.dp, "rosary_context_hint")
         }
@@ -1764,24 +1771,42 @@ private fun LandscapeRosaryPrayer(step: GuideStep, key: String, lang: AppLanguag
     var contentHeight by remember { mutableStateOf(0) }
     // Night, Catholic1: a navy card, lighter than the canvas, over the blurred devotion image (never ivory).
     val nightCard = design.isCatholic1 && design.isDark
+    // Short landscape phones: the rubric stays collapsed behind a chevron that lives in the title row, never over the prayer text.
+    val shortScreen = LocalConfiguration.current.screenHeightDp < 440
+    val collapsible = shortScreen && design.isCatholic1 && guidance
+    var rubricOpen by remember(key) { mutableStateOf(false) }
+    val showRubric = guidance && (!collapsible || rubricOpen)
+    val hintScope = rememberCoroutineScope()
     @Composable
     fun Body(modifier: Modifier) {
         Column(modifier) {
-            PrayerTitleRow(step, count, lang, true, onSkip, padded = false, compact = true)
-            Spacer(Modifier.height(8.dp))
+            val canMore = scroll.canScrollForward || (collapsible && !rubricOpen)
+            val moreLabel = if (scroll.canScrollForward) lang.pick("Seguir leyendo", "Keep reading", "Continuar a ler")
+                else lang.pick("Mostrar indicaciones", "Show guidance", "Mostrar indicações")
+            PrayerTitleRow(step, count, lang, true, onSkip, padded = false, compact = true,
+                trailing = if (collapsible && canMore) ({
+                    Box(Modifier.height(32.dp), contentAlignment = Alignment.Center) {
+                        Box(Modifier.requiredSize(48.dp).clickable(role = Role.Button) {
+                            if (scroll.canScrollForward) hintScope.launch { scroll.animateScrollTo((scroll.value + scroll.viewportSize * 3 / 4).coerceAtMost(scroll.maxValue)) }
+                            else rubricOpen = true
+                        }.testTag("prayer_scroll_hint").semantics { contentDescription = moreLabel }, contentAlignment = Alignment.Center) {
+                            Icon(Icons.Rounded.KeyboardArrowDown, null, tint = p.textSecondary, modifier = Modifier.size(20.dp))
+                        }
+                    }
+                }) else null)
+            Spacer(Modifier.height(if (shortScreen) 0.dp else 8.dp))
             Box(Modifier.weight(1f).fillMaxWidth().testTag("prayer_reading_viewport")
                 .onGloballyPositioned { readingAnchor.viewport = it.boundsInRoot(); viewportTop = it.positionInParent().y }) {
-                Column(Modifier.fillMaxSize().rosaryScrollFade(scroll.canScrollForward, 24.dp).verticalScroll(scroll).testTag("prayer_content_scroll")) {
+                Column(Modifier.fillMaxSize().rosaryScrollFade(scroll.canScrollForward, if (shortScreen) 16.dp else 24.dp).verticalScroll(scroll).testTag("prayer_content_scroll")) {
                     Column(Modifier.onSizeChanged { contentHeight = it.height }) {
                         // The meditation and its reference live in the context column in landscape.
-                        PrayerBody(step, lang, spoken, instructionsOn = guidance, responseModifier = Modifier.bringIntoViewRequester(responseView),
+                        PrayerBody(step, lang, spoken, instructionsOn = showRubric, responseModifier = Modifier.bringIntoViewRequester(responseView),
                             readingAnchor = readingAnchor, catholicPortrait = true, showMeditation = false,
                             tightLines = LocalConfiguration.current.screenHeightDp < 400)
                         footer?.invoke()
                     }
                 }
-                val hintScope = rememberCoroutineScope()
-                RosaryScrollHint(scroll.canScrollForward, 24.dp, "prayer_scroll_hint",
+                if (!collapsible) RosaryScrollHint(scroll.canScrollForward, 24.dp, "prayer_scroll_hint",
                     lang.pick("Seguir leyendo", "Keep reading", "Continuar a ler")) {
                     hintScope.launch { scroll.animateScrollTo((scroll.value + scroll.viewportSize * 3 / 4).coerceAtMost(scroll.maxValue)) }
                 }
@@ -1871,7 +1896,7 @@ private fun MercyHourPromise(lang: AppLanguage, modifier: Modifier = Modifier) {
 
 /** The prayer's name, title2, with its repetition count or a "skip". */
 @Composable
-private fun PrayerTitleRow(step: GuideStep, count: String?, lang: AppLanguage, showName: Boolean, onSkip: () -> Unit, padded: Boolean = true, compact: Boolean = false) {
+private fun PrayerTitleRow(step: GuideStep, count: String?, lang: AppLanguage, showName: Boolean, onSkip: () -> Unit, padded: Boolean = true, compact: Boolean = false, trailing: (@Composable () -> Unit)? = null) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
@@ -1919,6 +1944,7 @@ private fun PrayerTitleRow(step: GuideStep, count: String?, lang: AppLanguage, s
                 }
             }
         }
+        trailing?.invoke()
     }
 }
 
