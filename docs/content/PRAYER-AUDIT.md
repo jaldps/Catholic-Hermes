@@ -12,9 +12,9 @@ Revisión palabra por palabra de las 98 oraciones del catálogo (68 en `PrayerAn
 
 ## Resumen
 
-- Corregidas: 23
+- Corregidas: 24 (la súplica de Pío XII se corrigió en la tanda 6)
 - Correctas: 56 (de ellas, 10 solo con el título latino corregido)
-- Pendientes de decisión: 19 (sin fuente oficial o con derechos dudosos; no se tocaron sus textos)
+- Pendientes de decisión: 18 (sin fuente oficial o con derechos dudosos; no se tocaron sus textos)
 
 ## Pendientes para la fase 2
 
@@ -64,7 +64,7 @@ Además, la fila «Selección abreviada» de la pantalla de Laudes (`PrayersAndN
 | Oración a Santa Teresita | `prayer_to_st_therese` | Pendiente | Fórmula devocional de autor y edición no verificados. Título latino corregido. | Society of the Little Flower, «Prayers to St. Thérèse», sección My Novena Rose Prayer; no se verificó la prime… |
 | Oración de la Armadura de Dios | `armor_of_god` | Pendiente | Paráfrasis orante de Ef 6, sin autor ni edición. Título latino corregido. | Ef 6,10–18, fundamento de las imágenes; autor y edición de la adaptación orante actual no identificados. |
 | Padre Eterno | `eternal_father` | Pendiente | Igual que la anterior. Título latino corregido. | Santa Faustina, Diario, 474–476; Padres Marianos, The Chaplet of Divine Mercy, relato e instrucciones de la de… |
-| Súplica a la Inmaculada (Pío XII) | `immaculate_conception_supplication` | Pendiente | Versión abreviada de una estampa (oración de Pío XII de 1954); falta el texto íntegro. | Versión abreviada según la estampa en portugués, con ortografía corregida; traducciones propias al español e i… |
+| Súplica a la Inmaculada (Pío XII) | `immaculate_conception_supplication` | Corregida | Sustituida la versión abreviada por el texto íntegro de 1953. La Santa Sede solo lo publica en italiano; ES, EN y PT son traducciones fieles del original. | Pío XII, Rapiti dal fulgore, 21 de noviembre de 1953 (vatican.va, en italiano) |
 | Conversación con Jesucristo | `conversation_with_jesus_christ` | Pendiente | Transcripción de una estampa; sin fuente eclesial. | Transcripción portuguesa y traducciones propias al español e inglés; se omite el compromiso de impresión y dis… |
 | Oración a San Expedito | `saint_expeditus_urgent_causes` | Pendiente | Transcripción de una estampa; sin fuente eclesial. | Transcripción de la oración portuguesa y traducciones propias al español e inglés; se omiten publicidad y afir… |
 | Oración a Jesús por una causa imposible | `jesus_impossible_request` | Pendiente | Texto recibido sin fuente. | Textos recibidos en español e inglés, con traducción al portugués de Brasil. |
@@ -204,12 +204,13 @@ Cada ficha guarda su fuente en `source`. «Traducción propia» significa traduc
 | `lumen_fidei_mary` | «¡Madre, ayuda nuestra fe!» | Francisco, Lumen fidei (2013), n. 60. | ES, EN y PT cotejados con vatican.va |
 | `spe_salvi_star_of_hope` | «Estrella del mar» | Benedicto XVI, Spe salvi (2007), n. 50. | ES, EN y PT cotejados con vatican.va |
 | `lourdes_jpii` | Oración a la Virgen de Lourdes | San Juan Pablo II, gruta de Lourdes, 14 de agosto de 2004 (vatican.va). | ES, EN y PT cotejados con vatican.va |
+| `tobit_spouses_prayer` | Oración de los esposos (Tobías y Sara) | Tobías 8,5-8; lectura de la misa de matrimonio. | Traducción fiel del texto griego que siguen las Biblias católicas actuales, en ES, EN y PT |
+| `our_lady_of_carmel_simon_stock` | Oración a la Virgen del Carmen (san Simón Stock) | Oración tradicional atribuida a san Simón Stock. | ES cotejado con ACI Prensa (EWTN); EN y PT traducidos fielmente del español |
+| `st_patrick_breastplate` | Coraza de san Patricio (Lorica) | Atribuida a san Patricio; Liber Hymnorum. | EN: traducción de Kuno Meyer (1911) cotejada con Project Gutenberg; ES y PT traducidos fielmente de esa versión; texto íntegro |
 
-## Pendientes de la tercera tanda
+## Tanda 6
 
-- Súplica íntegra de Pío XII a la Inmaculada (1953): la Santa Sede solo la publica en italiano; hay texto íntegro en inglés en Catholic Culture, pero no se encontró una versión íntegra fiable en español ni en portugués. Se mantiene la versión abreviada por ahora.
-- Lorica de san Patricio íntegra: las traducciones difieren mucho entre sí y no hay una versión de referencia en cada idioma.
-- Oración de los esposos (Tobías 8,5-7) y oraciones propias de la Virgen del Carmen: hay muchas versiones distintas y no se encontró una de referencia en cada idioma.
+Se añadieron la oración de los esposos (Tobías 8), la oración a la Virgen del Carmen de san Simón Stock y la Coraza de san Patricio íntegra, y la súplica de Pío XII pasó a su texto íntegro. Donde no hay una versión de referencia en un idioma, el texto es una traducción fiel y se indica en la nota del texto.
 
 El validador (`validate_prayers.py`) bloqueaba la frase «share it with others» de la oración de Tomás Moro. El patrón ahora solo detecta cadenas del tipo «compártela con 10 personas».
 
@@ -217,4 +218,4 @@ El validador (`validate_prayers.py`) bloqueaba la frase «share it with others»
 
 Se mantienen todas. Su `textNote` ahora las presenta como oración tradicional o devocional, con la procedencia conocida (autor desconocido, atribución, Diario de santa Faustina, colecta del Misal), en lugar de hablar de permisos pendientes.
 
-Queda una cuestión abierta: `immaculate_conception_supplication` sigue siendo una versión abreviada de la súplica de Pío XII (1954). Se puede sustituir por el texto íntegro en una tanda posterior.
+La súplica de Pío XII (`immaculate_conception_supplication`) ya tiene el texto íntegro, traducido del original italiano.
