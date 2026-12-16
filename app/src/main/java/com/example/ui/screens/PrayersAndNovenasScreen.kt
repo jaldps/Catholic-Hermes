@@ -1484,7 +1484,7 @@ private fun occasionWhen(h: OccasionHighlight, language: AppLanguage): String = 
 }
 
 /** The first sentence of a "when to pray" note, so a row stays short. */
-private fun firstSentence(text: String): String? {
+private fun whenToPraySummary(text: String): String? {
     val t = text.trim().ifBlank { return null }
     val end = Regex("[.;:!?](\\s|$)").find(t)?.range?.first
     return if (end != null && end < t.length - 1) t.substring(0, end + 1) else t
@@ -1602,7 +1602,7 @@ private fun PrayerOccasionPage(
         itemsIndexed(prayers, key = { _, p -> "occ_${p.id}" }) { i, prayer ->
             AppGroupedRow(
                 title = prayer.title.get(currentLanguage),
-                subtitle = firstSentence(prayer.whenToPray.get(currentLanguage)),
+                subtitle = whenToPraySummary(prayer.whenToPray.get(currentLanguage)),
                 position = prayerGroupPosition(i, prayers.size),
                 onClick = { onOpenPrayer(prayer) },
                 tag = "prayer_row_${prayer.id}"
