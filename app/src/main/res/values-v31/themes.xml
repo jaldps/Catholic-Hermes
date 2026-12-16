@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Android 12+ system splash: the Catholic1 lockup on a light background. -->
+    <!-- Android 12+ system splash: the Catholic1 symbol, padded so the system's round mask never cuts it,
+         and the wordmark as the branding image at the bottom (the system stretches it to 200 x 80 dp). -->
     <style name="Theme.MyApplication" parent="android:Theme.DeviceDefault.NoActionBar">
         <item name="android:windowSplashScreenAnimatedIcon">@drawable/catholic1_splash</item>
+        <item name="android:windowSplashScreenBrandingImage">@drawable/catholic1_splash_brand</item>
         <item name="android:windowSplashScreenBackground">@android:color/white</item>
         <item name="android:windowSplashScreenIconBackgroundColor">@android:color/transparent</item>
     </style>

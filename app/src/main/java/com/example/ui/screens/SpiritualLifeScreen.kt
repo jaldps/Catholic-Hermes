@@ -480,30 +480,82 @@ private fun SpiritualHub(
                     root = false,
                     titleTag = "spiritual_life_title"
                 )
-                Row(
-                    Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()).padding(bottom = 12.dp),
-                ) {
+                // Each pane scrolls on its own (LANDSCAPE-B.md L1), so a long journal never pushes the practices away.
+                Row(Modifier.weight(1f).fillMaxWidth()) {
                     val both = showJournal && showPractices
                     // One section alone is capped at 560 dp and left-aligned; two share the width with the 24 dp seam.
                     val paneMod = if (both) Modifier.weight(1f) else Modifier.widthIn(max = 576.dp)
-                    if (showJournal) Column(paneMod.padding(start = 8.dp, end = if (both) 0.dp else 8.dp)) {
+                    if (showJournal) Column(
+                        paneMod.fillMaxHeight().verticalScroll(rememberScrollState())
+                            .padding(start = 8.dp, end = if (both) 0.dp else 8.dp).padding(bottom = 12.dp)
+                    ) {
                       com.example.ui.screens.LandscapeGutter {
-                        AppSectionHeader(language.pick("Diario", "Journal", "Diário"), null)
-                        if (entries.isNullOrEmpty()) {
-                            Box(Modifier.testTag("journal_landscape_list")) { JournalEmptyCard(language, onCompose) }
-                        } else AppListGroup(Modifier.testTag("journal_landscape_list")) {
-                            entries.take(6).forEach { entry ->
-                                AppListRow(
-                                    title = entry.title,
-                                    subtitle = entry.category,
-                                    onClick = { onCompose(entry.title, entry.category) },
-                                    modifier = Modifier.testTag("journal_entry_${entry.id}")
+                        val gutter = LocalAppDesign.current.spacing.gutter
+                        val granted = entries?.count { it.isAnswered } ?: 0
+                        // The title, its count and «Nueva entrada» share one row: portrait's floating button
+                        // would cover half the pane here.
+                        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                            AppSectionHeader(
+                                language.pick("Diario", "Journal", "Diário"),
+                                if (!entries.isNullOrEmpty()) journalCountLine(entries.size, granted, language) else null,
+                                Modifier.weight(1f)
+                            )
+                            if (!entries.isNullOrEmpty()) AppPrimaryCapsule(
+                                label = language.pick("Nueva entrada", "New entry", "Nova entrada"),
+                                onClick = { onCompose(null, null) },
+                                icon = Icons.Outlined.Add,
+                                fillWidth = false,
+                                tag = "add_journal_entry_landscape",
+                                modifier = Modifier.padding(end = gutter, top = 6.dp)
+                            )
+                        }
+                        when {
+                            entries == null -> repeat(2) { JournalSkeleton() }
+                            entries.isEmpty() -> Box(Modifier.testTag("journal_landscape_list")) { JournalEmptyCard(language, onCompose) }
+                            else -> Column(Modifier.testTag("journal_landscape_list")) {
+                                // The same entry cards as portrait: the text, «Gracia concedida» and delete stay in reach.
+                                val showFilters = entries.size >= 6
+                                if (showFilters) {
+                                    val labels = listOf(language.pick("Todas", "All", "Todas")) +
+                                        JournalCategories.map { language.pick(it.pluralEs, it.pluralEn, it.pluralPt) } +
+                                        language.pick("Concedidas", "Granted", "Concedidas")
+                                    AppFilterMenu(language.pick("Mostrar", "Show", "Mostrar"), labels, filterIndex, onFilter, tag = "journal_filter_menu")
+                                    Spacer(Modifier.height(8.dp))
+                                }
+                                val effectiveFilter = if (showFilters) filterIndex else 0
+                                val shown = entries.filter { entry ->
+                                    when (effectiveFilter) {
+                                        0 -> true
+                                        in 1..JournalCategories.size -> entry.category == JournalCategories[effectiveFilter - 1].key
+                                        else -> entry.isAnswered
+                                    }
+                                }
+                                if (shown.isEmpty()) Text(
+                                    language.pick("Nada en esta categoría todavía.", "Nothing in this category yet.", "Nada nesta categoria ainda."),
+                                    style = styles.subhead,
+                                    color = p.textSecondary,
+                                    modifier = Modifier.padding(horizontal = gutter + 4.dp, vertical = 12.dp)
                                 )
+                                shown.forEach { entry ->
+                                    androidx.compose.runtime.key(entry.id) {
+                                        JournalEntryCard(
+                                            entry = entry,
+                                            language = language,
+                                            onToggleAnswered = { onToggleAnswered(entry) },
+                                            onDelete = { onRequestDelete(entry) },
+                                            modifier = Modifier.padding(horizontal = gutter).padding(bottom = 12.dp)
+                                                .testTag("journal_entry_${entry.id}")
+                                        )
+                                    }
+                                }
                             }
                         }
                       }
                     }
-                    if (showPractices) Column(paneMod.padding(start = if (both) 0.dp else 8.dp, end = 8.dp)) {
+                    if (showPractices) Column(
+                        paneMod.fillMaxHeight().verticalScroll(rememberScrollState())
+                            .padding(start = if (both) 0.dp else 8.dp, end = 8.dp).padding(bottom = 12.dp)
+                    ) {
                       com.example.ui.screens.LandscapeGutter {
                         AppSectionHeader(language.pick("Prácticas", "Practices", "Práticas"), null)
                         AppListGroup(Modifier.testTag("practices_landscape_list")) {
@@ -895,20 +947,10 @@ private fun JournalComposer(
                 .clearAndSetSemantics {}
         )
         Box(Modifier.fillMaxSize().statusBarsPadding().imePadding(), contentAlignment = Alignment.BottomCenter) {
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .fillMaxHeight(0.94f)
-                    .clip(shape)
-                    .background(Brush.verticalGradient(listOf(p.canvasTop, p.canvasBottom)))
-                    .border(1.dp, Brush.verticalGradient(listOf(p.glassEdgeTop, Color.Transparent)), shape)
-                    .clickable(remember { MutableInteractionSource() }, null) { }
-                    .navigationBarsPadding()
-                    .testTag("journal_composer")
-            ) {
-                JournalComposerHeader(language, canSave, onSave, onDismiss)
-                JournalCategoryDropdown(language, category, onCategoryChange)
-                Spacer(Modifier.height(12.dp))
+            // Landscape phone: the keyboard leaves a short window, so the sheet is a centred column of reading width and
+            // everything under its header (category, title, text) scrolls as one; in portrait only the text scrolls.
+            val landscape = appIsLandscapePhone()
+            val titleField: @Composable () -> Unit = {
                 Box(Modifier.padding(horizontal = design.spacing.gutter)) {
                     if (title.isEmpty()) {
                         Text(language.pick("Título", "Title", "Título"), style = styles.title2, color = p.textTertiary)
@@ -927,15 +969,9 @@ private fun JournalComposer(
                             .testTag("journal_title_field")
                     )
                 }
-                Spacer(Modifier.height(12.dp))
-                Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).height(0.5.dp).background(p.separator))
-                Box(
-                    Modifier
-                        .weight(1f)
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = design.spacing.gutter, vertical = 16.dp)
-                ) {
+            }
+            val bodyField: @Composable (Modifier) -> Unit = { boxModifier ->
+                Box(boxModifier.padding(horizontal = design.spacing.gutter, vertical = 16.dp)) {
                     if (content.isEmpty()) {
                         Text(
                             language.pick(
@@ -954,10 +990,46 @@ private fun JournalComposer(
                         cursorBrush = SolidColor(p.textPrimary),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .heightIn(min = 240.dp)
+                            .heightIn(min = if (landscape) 120.dp else 240.dp)
                             .focusRequester(bodyFocus)
                             .semantics { contentDescription = language.pick("Tu escrito", "Your writing", "Seu texto") }
                             .testTag("journal_body_field")
+                    )
+                }
+            }
+            Column(
+                Modifier
+                    .then(if (landscape) Modifier.widthIn(max = 640.dp) else Modifier)
+                    .fillMaxWidth()
+                    .fillMaxHeight(0.94f)
+                    .clip(shape)
+                    .background(Brush.verticalGradient(listOf(p.canvasTop, p.canvasBottom)))
+                    .border(1.dp, Brush.verticalGradient(listOf(p.glassEdgeTop, Color.Transparent)), shape)
+                    .clickable(remember { MutableInteractionSource() }, null) { }
+                    .navigationBarsPadding()
+                    .testTag("journal_composer")
+            ) {
+                JournalComposerHeader(language, canSave, onSave, onDismiss)
+                if (landscape) {
+                    Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
+                        JournalCategoryDropdown(language, category, onCategoryChange)
+                        Spacer(Modifier.height(8.dp))
+                        titleField()
+                        Spacer(Modifier.height(8.dp))
+                        Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).height(0.5.dp).background(p.separator))
+                        bodyField(Modifier.fillMaxWidth())
+                    }
+                } else {
+                    JournalCategoryDropdown(language, category, onCategoryChange)
+                    Spacer(Modifier.height(12.dp))
+                    titleField()
+                    Spacer(Modifier.height(12.dp))
+                    Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).height(0.5.dp).background(p.separator))
+                    bodyField(
+                        Modifier
+                            .weight(1f)
+                            .fillMaxWidth()
+                            .verticalScroll(rememberScrollState())
                     )
                 }
             }
