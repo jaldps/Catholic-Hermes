@@ -10,7 +10,7 @@ Desde la 1.8.22, cada versión se publica también en **Releases** (columna dere
 - **Búsqueda de oraciones por ocasión.**
 - **Notas y promesas al pie de cada oración**, sin notas internas en el texto.
 - **Rosario del Espíritu Santo** con la Secuencia de Pentecostés completa.
-- Todavía no se ha probado en un teléfono físico.
+- SHA-256 `ac892fd55c1adeb8fa04ee07405fe9a2ee2188aeb73d9aff5b6bc4501afe32e7`, 158179990 bytes. Todavía no se ha probado en un teléfono físico.
 
 ## Catholic1 2.6.1
 
