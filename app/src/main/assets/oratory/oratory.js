@@ -1,69 +1,65 @@
-const images=[
-  {
-    "name": "Santísima Trinidad",
-    "author": "Didier Descouens",
-    "license": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File%3ATrinity_Chapel_Santi_Giovanni_e_Paolo_%28Venice%29_-_Painting_of_the_altarpiece%2C_The_Trinity_by_Leandro_da_Bassano.jpg",
-    "pos": 24,
-    "img": "../chaplets/images/santisima-trinidad-coronilla.jpg"
-  },
-  {
-    "name": "Inmaculada Concepción",
-    "author": "Jl FilpoC",
-    "license": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Inmaculada_Concepción,_la_Colosal_(Bartolomé_Esteban_Murillo).jpg",
-    "pos": 20,
-    "img": "../devotions/images/inmaculada_concepcion.jpg"
-  },
-  {
-    "name": "Sagrado Corazón",
-    "author": "Rodelar",
-    "license": "CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Sagrado_Corazón_de_Jesús,_Oviedo.jpg",
-    "pos": 20,
-    "img": "../devotions/images/sacred_heart_jesus.jpg"
-  },
-  {
-    "name": "San José y el Niño",
-    "author": "Guido Reni",
-    "license": "Public domain",
-    "url": "https://commons.wikimedia.org/wiki/File:Guido_Reni_-_Saint_Joseph_and_the_Christ_Child_-_Google_Art_Project.jpg",
-    "pos": 26,
-    "img": "../saints/images/joseph_spouse_of_mary.jpg"
-  }
-];
+// Mi oratorio: the candle, the screen and the controls. Backdrops, ambiences and the timer
+// live in backdrops.js, ambiences.js and silence.js; pure state in model.js; sound in audio.js.
+const M=window.OratoryModel,A=window.OratoryAudio;
 const $=id=>document.getElementById(id);
 const query=new URLSearchParams(location.search);
-const lang=query.get('lang')||'es';
+const lang=['es','en','pt'].includes(query.get('lang'))?query.get('lang'):'es';
 const tr=(es,en,pt)=>lang==='en'?en:lang==='pt'?pt:es;
+const T={
+ ambient:['Ambiente','Settings','Ambiente'],done:['Listo','Done','Pronto'],
+ keepOn:['Mantener la pantalla encendida','Keep the screen on','Manter a tela ligada'],
+ keepOnNote:['También sin temporizador. Se apaga al pausar, terminar, apagar la vela o salir.','Also without a timer. It turns off when you pause, finish, put out the candle or leave.','Também sem temporizador. Desliga ao pausar, terminar, apagar a vela ou sair.'],
+ candleTitle:['Vela','Candle','Vela'],candle:['Vela','Candle','Vela'],
+ amber:['Ámbar','Amber','Âmbar'],ivory:['Marfil','Ivory','Marfim'],beeswax:['Cera de abeja','Beeswax','Cera de abelha'],ruby:['Votiva rubí','Ruby votive','Votiva rubi'],pillar:['Cirio blanco','White pillar','Círio branco'],
+ moreCandle:['Más ajustes de la vela','More candle settings','Mais ajustes da vela'],
+ light:['Luz','Light','Luz'],size:['Tamaño','Size','Tamanho'],air:['Brisa','Breeze','Brisa'],still:['Llama quieta','Still flame','Chama imóvel'],
+ bgTitle:['Fondo','Backdrop','Fundo'],change:['Cambiar fondo','Change backdrop','Trocar fundo'],
+ moreBg:['Ajustar el fondo','Adjust the backdrop','Ajustar o fundo'],
+ dark:['Oscuridad','Darkness','Escuridão'],blur:['Desenfoque','Blur','Desfoque'],bright:['Brillo','Brightness','Brilho'],
+ sx:['Encuadre horizontal','Horizontal framing','Enquadramento horizontal'],sy:['Encuadre vertical','Vertical framing','Enquadramento vertical'],
+ protect:['Proteger rostros','Protect faces','Proteger rostos'],
+ protectNote:['Mantiene a la figura principal por encima de la vela, en vertical y en horizontal.','Keeps the main figure clear of the candle, upright and sideways.','Mantém a figura principal acima da vela, na vertical e na horizontal.'],
+ reframe:['Restablecer encuadre','Reset framing','Restaurar enquadramento'],
+ soundTitle:['Sonido','Sound','Som'],
+ soundNote:['Cada visita empieza en silencio. Los dos sonidos pueden sonar juntos.','Every visit starts in silence. Both sounds can play together.','Cada visita começa em silêncio. Os dois sons podem tocar juntos.'],
+ candleSounds:['Sonidos de vela','Candle sounds','Sons de vela'],music:['Música de fondo','Background music','Música de fundo'],
+ none:['Ninguno','None','Nenhum'],noneF:['Ninguna','None','Nenhuma'],
+ trackCandle:['Vela encendida','Burning candle','Vela acesa'],trackEmbers:['Brasas suaves','Soft embers','Brasas suaves'],
+ trackOrgan:['Órgano sereno','Serene organ','Órgão sereno'],trackDrone:['Bordón contemplativo','Contemplative drone','Bordão contemplativo'],trackPsalm:['Salmodia modal','Modal psalmody','Salmodia modal'],
+ on:['Activado','On','Ativado'],volume:['Volumen','Volume','Volume'],
+ ambTitle:['Mis ambientes','My settings','Meus ambientes'],
+ ambNote:['Guarda juntos la vela, el fondo, la luz y los dos sonidos. Los favoritos, en cambio, solo marcan fondos.','Saves the candle, backdrop, light and both sounds together. Favourites only mark backdrops.','Guarda juntos a vela, o fundo, a luz e os dois sons. Os favoritos só marcam fundos.'],
+ save:['Guardar','Save','Guardar'],credits:['Arte y créditos','Art and credits','Arte e créditos'],
+ galleryTitle:['Elegir fondo','Choose a backdrop','Escolher fundo'],
+ soundError:['No se pudo reproducir el sonido.','Unable to play sound.','Não foi possível reproduzir o som.'],
+ soundOn:['Sonido activado','Sound on','Som ativado'],soundOff:['Silenciar','Mute','Silenciar'],sound:['Sonido','Sound','Som']
+};
+const t=k=>tr(...T[k]);
 document.documentElement.lang=lang;
+document.querySelectorAll('[data-t]').forEach(el=>{if(T[el.dataset.t])el.textContent=t(el.dataset.t)});
 const title=tr('Mi oratorio','My oratory','Meu oratório');
-document.querySelector('#top span').textContent=document.querySelector('h1').textContent=title;
+document.querySelector('#top span').textContent=$('optionsTitle').textContent=title;
 document.title=title+' · Catholic1';
 $('exit').setAttribute('aria-label',tr('Salir','Exit','Sair'));
 $('swap').setAttribute('aria-label',tr('Cambiar vela','Change candle','Trocar vela'));
-$('sound').setAttribute('aria-label',tr('Sonido de la vela','Candle sound','Som da vela'));
-$('sound').title=$('sound').getAttribute('aria-label');
-$('ok').textContent=tr('Listo','Done','Pronto');
-$('choose').lastChild.textContent=tr('Ambiente','Settings','Ambiente');
-$('warning').textContent=tr('No se pudo reproducir el sonido.','Unable to play sound.','Não foi possível reproduzir o som.');
-document.querySelector('summary').textContent=tr('Arte y créditos','Art and credits','Arte e créditos');
-if(lang!=='es'){
- const labels=tr([],['Candle','Backdrop','Darkness','Blur','Size','Light','Volume','Breeze','Still flame'],
- ['Vela','Fundo','Escuridão','Desfoque','Tamanho','Luz','Volume','Brisa','Chama imóvel']);
- document.querySelectorAll('label').forEach((label,i)=>label.firstChild.textContent=labels[i]);
- tr([],['Amber','Ivory','Beeswax','Ruby votive','White pillar'],
- ['Âmbar','Marfim','Cera de abelha','Votiva rubi','Círio branco']).forEach((name,i)=>$('kind').options[i].text=name);
- $('scene').options[0].text=tr('Negro','Black','Preto');
- tr([],['Holy Trinity','Immaculate Conception','Sacred Heart','St Joseph and the Child'],
- ['Santíssima Trindade','Imaculada Conceição','Sagrado Coração','São José e o Menino']).forEach((name,i)=>images[i].name=name);
+$('candleTrack').setAttribute('aria-label',t('candleSounds'));
+$('musicTrack').setAttribute('aria-label',t('music'));
+$('warning').textContent=t('soundError');
+const reduced=query.get('still')==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Preferences persist; backdrop ids are checked again once the catalog has loaded (backdrops.js).
+let prefs=M.load(localStorage,null,M.LEGACY);
+const LOOK_INPUTS=['light','size','air','still','dark','blur','bright','sx','sy','protect','keepOn'];
+function showPrefs(){
+ $('kind').selectedIndex=prefs.kind;
+ for(const id of LOOK_INPUTS){const el=$(id);if(el.type==='checkbox')el.checked=prefs[id];else el.value=prefs[id]}
+ if(reduced)$('still').checked=true;
 }
-
-images.forEach(i=>{
- $('scene').add(new Option(i.name));
- $('credits').innerHTML+='<p><a href="'+i.url+'">'+i.name+'</a> · '+i.author+' · '+i.license+'</p>';
-});
-$('credits').innerHTML+='<p>Wikimedia Commons · '+tr('Fondos con encuadre, luz y desenfoque ajustables. Las imágenes con licencia ','Backgrounds with adjustable lighting and blur. Images under ','Fundos com luz e desfoque ajustáveis. Imagens sob ')+'<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>'+tr(' y sus adaptaciones conservan esa licencia.',' and their adaptations retain that license.',' e suas adaptações mantêm essa licença.')+'</p>';
+function readPrefs(){
+ prefs.kind=$('kind').selectedIndex;
+ for(const id of LOOK_INPUTS){const el=$(id);prefs[id]=el.type==='checkbox'?el.checked:Number(el.value)}
+ if(reduced)prefs.still=prefs.still&&!$('still').disabled;
+}
+function commit(){prefs=M.clean(prefs,window.backdropIds||null);M.save(localStorage,prefs)}
 let lit=true,kind=0,ctx,seed,raf,hide;
 const wax=$('wax').getContext('2d'),fire=$('fire').getContext('2d');
 function gradient(g,colors){colors.forEach(([n,c])=>g.addColorStop(n,c));return g}
@@ -247,26 +243,32 @@ function animate(t){
 }
 function refresh(){
  if($('still').checked||!lit)gusts=[];
- cancelAnimationFrame(raf);lastFrame=-Infinity;kind=$('kind').selectedIndex;drawWax();animate($('still').checked?0:performance.now());
- const image=images[$('scene').selectedIndex-1];
- document.body.classList.toggle('paint',!!image);
+ cancelAnimationFrame(raf);lastFrame=-Infinity;kind=Math.max(0,$('kind').selectedIndex);drawWax();animate($('still').checked?0:performance.now());
+ if(window.paintBackdrop)paintBackdrop();
  $('lamp').style.transform='translateX(-50%) scale('+$('size').value/100+')';
- $('art').style.backgroundImage=image?'url('+image.img+')':'none';
- $('art').style.backgroundPosition='center '+(image?image.pos:0)+'%';
- $('art').style.opacity=(1-$('dark').value/100)*(lit?1:.42);
- $('art').style.filter='blur('+$('blur').value+'px)';
  $('toggle').textContent=lit?tr('Apagar','Extinguish','Apagar'):tr('Encender','Light','Acender');
  $('lamp').ariaLabel=$('toggle').textContent+tr(' vela',' candle',' vela');
+ mixer.setAudible(lit&&!document.hidden,document.hidden);
+ if(window.syncAwake)syncAwake();
 }
 function wake(){
  document.body.classList.remove('rest');clearTimeout(hide);
  hide=setTimeout(()=>document.body.classList.add('rest'),3200);
 }
-$('still').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// Back closes the panel on top (the backdrop picker before the settings); with none open Android leaves.
+window.oratoryBack=()=>{
+ const open=[...document.querySelectorAll('dialog[open]')];
+ if(!open.length)return false;
+ open[open.length-1].close();return true;
+};
 $('choose').onclick=()=>$('options').showModal();
 $('ok').onclick=()=>$('options').close();
 $('options').onclose=wake;
-$('options').oninput=refresh;
+$('options').addEventListener('input',e=>{
+ if(!LOOK_INPUTS.includes(e.target.id)&&e.target.id!=='kind')return;
+ readPrefs();refresh();
+});
+$('options').addEventListener('change',e=>{if(LOOK_INPUTS.includes(e.target.id)||e.target.id==='kind')commit()});
 $('toggle').onclick=()=>{lit=!lit;if(lit)spark=performance.now();refresh();wake()};
 $('lamp').onclick=e=>{
  if(e.detail&&dragged)return;
@@ -288,99 +290,70 @@ $('lamp').onpointerleave=()=>{lastX=null};
 document.addEventListener('pointerdown',wake);
 document.addEventListener('pointerup',()=>setTimeout(()=>{if($('controls').contains(document.activeElement))document.activeElement.blur()},100));
 document.addEventListener('visibilitychange',refresh);
-$('swap').onclick=()=>{$('kind').selectedIndex=(kind+1)%5;refresh();wake()};
-$('scene').selectedIndex=2;
-$('credits').innerHTML+='<p>'+tr('Texturas fotográficas de Wikimedia Commons, con encuadre, máscara y luz animada.','Wikimedia Commons photographs with cropping, masking and animated light.','Fotografias do Wikimedia Commons com recorte, máscara e luz animada.')+'</p><p><a href="https://commons.wikimedia.org/wiki/File:Kerze2.JPG">Kerze2.JPG</a> · Kintaiyo · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Candle_-_Geekzilla.jpg">Candle - Geekzilla.jpg · Geekzilla (English Wikipedia)  </a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Wax_candles_lit.jpg">Wax candles lit.jpg · Titus Tscharntke  </a> · '+tr('Dominio público según la ficha','Public domain per source','Domínio público conforme a fonte')+'  </p><p><a href="https://commons.wikimedia.org/wiki/File:Einzelnes_Opferlicht.JPG">Einzelnes Opferlicht.JPG · 3268zauber  </a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Kerze_2007k.JPG">Kerze 2007k.JPG · Duftkerze  </a> · '+tr('Dominio público según la ficha','Public domain per source','Domínio público conforme a fonte')+'  </p><p>'+tr('Las adaptaciones de las imágenes CC BY-SA se comparten con la misma licencia.','Adapted CC BY-SA images retain the same license.','As adaptações das imagens CC BY-SA mantêm a mesma licença.')+'</p>';
-// Only visual preferences and volume persist. Each visit starts silent.
-let sceneChanged=false;
-$('scene').addEventListener('change',()=>{sceneChanged=true});
-const prefs=['kind','scene','size','dark','blur','light','volume','air','still'];
-function persist(){
- try{
-  const values=JSON.parse(localStorage.getItem('oratory1')||'{}');
-  for(const id of prefs){
-   const el=$(id);
-   if(el.disabled||(id==='scene' && query.has('novena')))continue;
-   values[id]=el.options?el.selectedIndex:id==='still'?el.checked:el.value;
-  }
-  localStorage.setItem('oratory1',JSON.stringify(values));
- }catch{}
-}
-try{
- const saved=JSON.parse(localStorage.getItem('oratory1')||'{}');
- for(const id of prefs){
-  const el=$(id);
-  if(!(id in saved))continue;
-  if(el.options){if(el.options[saved[id]])el.selectedIndex=saved[id]}
-  else if(id==='still')el.checked=saved[id]===true;
-  else el.value=saved[id];
- }
-}catch{}
-if(query.get('still')==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches){
- $('still').checked=true;
- $('still').disabled=true;
- document.body.classList.add('reduced');
-}
-$('options').addEventListener('change',persist);
-$('swap').addEventListener('click',persist);
+$('swap').onclick=()=>{$('kind').selectedIndex=(kind+1)%5;readPrefs();commit();refresh();wake()};
 
-Promise.all([applyNovena(query.get('novena')),...candles.map(im=>im.decode())]).then(()=>{refresh();wake()});
-$('credits').innerHTML+='<p>'+tr('Sonido · ','Sound · ','Som · ')+'<a href="https://pixabay.com/sound-effects/film-special-effects-звук-горячей-свечи-339825/">Звук горячей свечи</a> · 13-Lilianna · <a href="https://pixabay.com/service/license-summary/">Pixabay</a>. '+tr('Fundido cruzado de un segundo.','One-second crossfade.','Transição cruzada de um segundo.')+'</p>';
-const sound=$('sound'),volume=$('volume');
-let ac, track, source, gain, enabled=false, revision=0;
-function blend(raw){
- // One second of equal-power overlap per channel, skipping MP3 padding.
- const n=raw.sampleRate, margin=Math.round(.06*n), length=raw.length-2*margin-n;
- const buffer=ac.createBuffer(raw.numberOfChannels,length,n);
- for(let c=0;c<raw.numberOfChannels;c++){
-  const input=raw.getChannelData(c), out=buffer.getChannelData(c);
-  out.set(input.subarray(margin+n,margin+n+length));
-  for(let i=0;i<n;i++){
-   const angle=i/(n-1)*Math.PI/2;
-   out[length-n+i]=out[length-n+i]*Math.cos(angle)+input[margin+i]*Math.sin(angle);
-  }
+// Sound: two channels that never touch each other. Tracks and volumes persist; on/off does not,
+// so every visit starts silent. «Mis ambientes» can switch channels on when chosen explicitly.
+const mixer=A.createMixer({
+ context:()=>new AudioContext(),
+ fetch:file=>fetch(file).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.arrayBuffer()}),
+ onError:()=>{$('warning').hidden=false;showSound()}
+});
+for(const name of ['candle','music'])Object.assign(mixer.state[name],prefs[name],{on:false});
+function showSound(){
+ for(const name of ['candle','music']){
+  const s=mixer.state[name];
+  $(name+'Track').value=s.track;$(name+'On').checked=s.on&&s.track!=='none';$(name+'Volume').value=s.volume;
  }
- return buffer;
+ const on=mixer.anyOn();
+ $('sound').setAttribute('aria-pressed',String(on));
+ $('sound').setAttribute('aria-label',on?t('soundOff'):t('sound'));
+ $('sound').title=$('sound').getAttribute('aria-label');
 }
-function silence(immediate){
- if(!source)return;
- const t=ac.currentTime;
- gain.gain.cancelScheduledValues(t);
- gain.gain.setValueAtTime(immediate?0:gain.gain.value,t);
- gain.gain.linearRampToValueAtTime(0,t+.09);
- source.stop(t+(immediate?0:.1));
- source=null;
+function keepSound(name){prefs[name]={track:mixer.state[name].track,volume:mixer.state[name].volume};commit()}
+const FIRST={candle:'candle',music:'organ'};
+for(const name of ['candle','music']){
+ $(name+'Track').addEventListener('change',e=>{
+  const track=e.target.value;$('warning').hidden=true;
+  mixer.set(name,{track,on:track!=='none'});keepSound(name);showSound();
+ });
+ $(name+'On').addEventListener('change',e=>{
+  $('warning').hidden=true;
+  const patch={on:e.target.checked};
+  if(e.target.checked&&mixer.state[name].track==='none')patch.track=FIRST[name];
+  mixer.set(name,patch);keepSound(name);showSound();
+ });
+ $(name+'Volume').addEventListener('input',e=>{e.stopPropagation();mixer.set(name,{volume:Number(e.target.value)})});
+ $(name+'Volume').addEventListener('change',()=>keepSound(name));
 }
-function level(){return 4*(volume.value/100)**1.5}
-volume.oninput=e=>{
- e.stopPropagation();
- if(source)gain.gain.setTargetAtTime(level(),ac.currentTime,.04);
+// The quick button silences both channels, or brings back the ones that have a track.
+$('sound').onclick=()=>{
+ $('warning').hidden=true;
+ if(mixer.anyOn())mixer.silenceAll(false);
+ else{
+  let any=false;
+  for(const name of ['candle','music'])if(mixer.state[name].track!=='none'){mixer.set(name,{on:true});any=true}
+  if(!any){mixer.set('candle',{track:'candle',on:true});keepSound('candle')}
+ }
+ showSound();wake();
 };
-async function syncSound(immediate=false){
- const request=++revision;
- sound.setAttribute('aria-pressed',String(enabled));
- sound.title=enabled?tr('Silenciar vela','Mute candle','Silenciar vela'):sound.ariaLabel;
- if(!enabled||!lit||document.hidden){silence(immediate);return}
- if(source)return;
- try{
-  if(!ac) ac=new AudioContext();
-  await ac.resume();
-  if(request!==revision)return;
-  if(!track) track=fetch('candle.mp3').then(r=>r.arrayBuffer()).then(bytes=>ac.decodeAudioData(bytes)).then(blend);
-  const buffer=await track;
-  if(request!==revision)return;
-  source=ac.createBufferSource();source.buffer=buffer;source.loop=true;
-  gain=ac.createGain();gain.gain.value=0;
-  source.connect(gain).connect(ac.destination);
-  source.start();gain.gain.setTargetAtTime(level(),ac.currentTime,.08);
- }catch(err){
-  if(request!==revision)return;
-  enabled=false;track=null;syncSound(true);
-  $('warning').hidden=false;
- }
+window.addEventListener('pagehide',()=>{mixer.silenceAll(true);showSound()});
+window.pauseOratory=()=>{mixer.silenceAll(true);showSound();cancelAnimationFrame(raf)};
+
+const credits=$('credits');
+function credit(text,href,rest){
+ const p=document.createElement('p');
+ if(href){const a=document.createElement('a');a.href=href;a.textContent=text;p.append(a)}else p.append(text);
+ if(rest)p.append(rest);
+ credits.append(p);return p;
 }
-sound.onclick=()=>{enabled=!enabled;$('warning').hidden=true;syncSound();wake()};
-$('toggle').addEventListener('click',()=>syncSound());
-document.addEventListener('visibilitychange',()=>syncSound(true));
-window.addEventListener('pagehide',()=>{enabled=false;syncSound(true)});
-window.pauseOratory=()=>{enabled=false;syncSound(true);cancelAnimationFrame(raf)};
+credits.append(Object.assign(document.createElement('p'),{id:'bgCredit'}));
+const candleCredits=document.createElement('div');
+candleCredits.innerHTML='<p>'+tr('Texturas fotográficas de Wikimedia Commons, con encuadre, máscara y luz animada.','Wikimedia Commons photographs with cropping, masking and animated light.','Fotografias do Wikimedia Commons com recorte, máscara e luz animada.')+'</p><p><a href="https://commons.wikimedia.org/wiki/File:Kerze2.JPG">Kerze2.JPG</a> · Kintaiyo · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Candle_-_Geekzilla.jpg">Candle - Geekzilla.jpg · Geekzilla (English Wikipedia)  </a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Wax_candles_lit.jpg">Wax candles lit.jpg · Titus Tscharntke  </a> · '+tr('Dominio público según la ficha','Public domain per source','Domínio público conforme a fonte')+'  </p><p><a href="https://commons.wikimedia.org/wiki/File:Einzelnes_Opferlicht.JPG">Einzelnes Opferlicht.JPG · 3268zauber  </a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Kerze_2007k.JPG">Kerze 2007k.JPG · Duftkerze  </a> · '+tr('Dominio público según la ficha','Public domain per source','Domínio público conforme a fonte')+'  </p><p>'+tr('Las adaptaciones de las imágenes CC BY-SA se comparten con la misma licencia.','Adapted CC BY-SA images retain the same license.','As adaptações das imagens CC BY-SA mantêm a mesma licença.')+'</p>';
+credits.append(candleCredits);
+credit(tr('Sonido de vela · ','Candle sound · ','Som de vela · '));
+credits.lastChild.append(Object.assign(document.createElement('a'),{href:'https://pixabay.com/sound-effects/film-special-effects-звук-горячей-свечи-339825/',textContent:'Звук горячей свечи'}),' · 13-Lilianna · ',Object.assign(document.createElement('a'),{href:'https://pixabay.com/service/license-summary/',textContent:'Pixabay'}),tr('. Fundido cruzado de un segundo.','. One-second crossfade.','. Transição cruzada de um segundo.'));
+credit(tr('«Brasas suaves», «Órgano sereno», «Bordón contemplativo» y «Salmodia modal» son piezas originales de Catholic1, compuestas y sintetizadas sin muestras ni grabaciones de terceros.','«Soft embers», «Serene organ», «Contemplative drone» and «Modal psalmody» are original Catholic1 pieces, composed and synthesised without third-party samples or recordings.','«Brasas suaves», «Órgão sereno», «Bordão contemplativo» e «Salmodia modal» são peças originais do Catholic1, compostas e sintetizadas sem amostras nem gravações de terceiros.'));
+showPrefs();showSound();
+if(reduced){$('still').checked=true;$('still').disabled=true;document.body.classList.add('reduced')}
+Promise.all(candles.map(im=>im.decode().catch(()=>{}))).then(()=>{refresh();wake()});

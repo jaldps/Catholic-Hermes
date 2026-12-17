@@ -1,0 +1,79 @@
+# Checks Mi Oratorio on pull requests that touch it: logic and page tests, Chromium
+# screenshots in ES/EN/PT portrait and landscape, and a debug build that proves the app
+# compiles. The build is signed with a throwaway key and is not published.
+name: Oratory check
+
+on:
+  pull_request:
+    paths:
+      - app/src/main/assets/oratory/**
+      - app/src/main/java/com/example/ui/screens/OratoryActivity.kt
+      - app/src/main/java/com/example/ui/screens/MoreScreen.kt
+      - app/src/main/java/com/example/ui/screens/PrayersAndNovenasScreen.kt
+      - tools/check_oratory*
+      - .github/workflows/oratory-check.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oratory-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  scene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Model and page checks
+        run: |
+          node tools/check_oratory_model.js
+          npm install --no-save --prefix "$RUNNER_TEMP/jsd" jsdom@26
+          NODE_PATH="$RUNNER_TEMP/jsd/node_modules" node tools/check_oratory_dom.js
+      - name: Chromium checks and screenshots
+        env:
+          ORATORY_SHOTS: ${{ runner.temp }}/oratory-shots
+        run: |
+          pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          python tools/check_oratory.py
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: oratory-screenshots
+          path: ${{ runner.temp }}/oratory-shots
+          if-no-files-found: ignore
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK 36.1
+        run: |
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          sm=$(ls -d "$sdk"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$sm" --sdk_root="$sdk" --licenses >/dev/null || true
+          "$sm" --sdk_root="$sdk" "platforms;android-36.1" "build-tools;36.1.0"
+          echo "sdk.dir=$sdk" > local.properties
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Debug build with a throwaway key
+        run: |
+          keytool -genkeypair -keystore debug.keystore -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -validity 1 -dname "CN=Oratory check" -noprompt
+          chmod +x gradlew
+          ./gradlew --no-daemon --no-configuration-cache \
+            -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" :app:assembleDebug
+          rm -f debug.keystore

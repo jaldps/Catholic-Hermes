@@ -36,6 +36,8 @@ class OratoryActivity : ComponentActivity() {
                 blockNetworkLoads = true
                 domStorageEnabled = true
                 javaScriptEnabled = true
+                // Follow the system text size, so «texto grande» also reaches the oratory's panels.
+                textZoom = (resources.configuration.fontScale * 100).toInt().coerceIn(85, 200)
             }
             webViewClient = object : WebViewClient() {
                 override fun shouldInterceptRequest(v: WebView, request: WebResourceRequest): WebResourceResponse =
@@ -67,13 +69,12 @@ class OratoryActivity : ComponentActivity() {
         setContentView(frame)
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                view.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(!d)return false;d.close();return true})()") { if (it != "true") finish() }
+                view.evaluateJavascript("window.oratoryBack ? oratoryBack() : false") { if (it != "true") finish() }
             }
         })
         val scene = android.net.Uri.parse("https://oratory.invalid/assets/oratory/index.html").buildUpon()
             .appendQueryParameter("lang", language)
             .appendQueryParameter("still", still.toString())
-        intent.getStringExtra("novena")?.let { scene.appendQueryParameter("novena", it) }
         view.loadUrl(scene.build().toString())
     }
 

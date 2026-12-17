@@ -1,0 +1,106 @@
+// Two independent sound channels: candle sounds and background music.
+// Each channel has its own track, on/off and volume, its own gain node and its own source,
+// so changing, muting or adjusting one never stops, restarts or re-levels the other.
+// Nothing plays until the person turns a channel on; Android pauses and exits silence both.
+(function(root){
+ 'use strict';
+ // Where each loop sits in its file. The candle recording crossfades its last second into its
+ // first (equal power); the pieces rendered by tools/render_oratory_music.py are exact periods.
+ const TRACKS={
+  candle:{file:'candle.mp3',offset:1.06,tail:.06,fade:1,power:true,gain:4},
+  embers:{file:'sound/embers.mp3',offset:2,period:24,fade:.04,gain:2},
+  organ:{file:'sound/organ.mp3',offset:2,period:64,fade:.04,gain:2},
+  drone:{file:'sound/drone.mp3',offset:2,period:48,fade:.04,gain:2},
+  psalm:{file:'sound/psalm.mp3',offset:2,period:36.98,fade:.04,gain:2}
+ };
+ function loopify(make,raw,spec){
+  const sr=raw.sampleRate,off=Math.round(spec.offset*sr),n=Math.max(2,Math.round(spec.fade*sr));
+  const length=spec.period?Math.round(spec.period*sr):raw.length-off-Math.round(spec.tail*sr);
+  const out=make(raw.numberOfChannels,length,sr);
+  for(let c=0;c<raw.numberOfChannels;c++){
+   const input=raw.getChannelData(c),o=out.getChannelData(c);
+   o.set(input.subarray(off,off+length));
+   for(let i=0;i<n;i++){
+    const w=i/(n-1),a=spec.power?Math.cos(w*Math.PI/2):1-w,b=spec.power?Math.sin(w*Math.PI/2):w;
+    o[length-n+i]=o[length-n+i]*a+input[off-n+i]*b;
+   }
+  }
+  return out;
+ }
+ function createMixer(deps){
+  const state={candle:{track:'candle',volume:60,on:false},music:{track:'none',volume:45,on:false}};
+  const ch={candle:{gain:null,src:null,playing:null,rev:0},music:{gain:null,src:null,playing:null,rev:0}};
+  const cache=new Map();
+  let ac=null,audible=false;
+  function level(name){
+   const s=state[name],t=TRACKS[s.track];
+   return t?t.gain*Math.pow(s.volume/100,1.5):0;
+  }
+  function setLevel(name){
+   const c=ch[name];
+   if(c.gain)c.gain.gain.setTargetAtTime(level(name),ac.currentTime,.05);
+  }
+  function buffer(track){
+   if(!cache.has(track)){
+    const spec=TRACKS[track];
+    cache.set(track,deps.fetch(spec.file).then(bytes=>ac.decodeAudioData(bytes))
+     .then(raw=>loopify((n,l,r)=>ac.createBuffer(n,l,r),raw,spec))
+     .catch(err=>{cache.delete(track);throw err}));
+   }
+   return cache.get(track);
+  }
+  function fadeOut(c,immediate){
+   if(!c.src)return;
+   const t=ac.currentTime,{node,fade}=c.src;
+   fade.gain.cancelScheduledValues(t);
+   fade.gain.setValueAtTime(immediate?0:fade.gain.value,t);
+   fade.gain.linearRampToValueAtTime(0,t+(immediate?.01:.6));
+   node.stop(t+(immediate?.02:.65));
+   c.src=null;c.playing=null;
+  }
+  async function sync(name,immediate){
+   const s=state[name],c=ch[name],rev=++c.rev;
+   const want=audible&&s.on&&!!TRACKS[s.track];
+   if(!want){fadeOut(c,immediate);return}
+   if(c.playing===s.track){setLevel(name);return}
+   try{
+    if(!ac)ac=deps.context();
+    await ac.resume();
+    if(rev!==c.rev)return;
+    if(!c.gain){c.gain=ac.createGain();c.gain.gain.value=level(name);c.gain.connect(ac.destination)}
+    const track=s.track,buf=await buffer(track);
+    if(rev!==c.rev)return;
+    fadeOut(c,false);
+    const node=ac.createBufferSource(),fade=ac.createGain();
+    node.buffer=buf;node.loop=true;fade.gain.value=0;
+    node.connect(fade);fade.connect(c.gain);
+    node.start();fade.gain.setTargetAtTime(1,ac.currentTime,.2);
+    c.src={node,fade};c.playing=track;setLevel(name);
+   }catch(err){
+    if(rev!==c.rev)return;
+    s.on=false;fadeOut(c,true);
+    if(deps.onError)deps.onError(name,err);
+   }
+  }
+  return {
+   state,
+   get:name=>({...state[name]}),
+   // Changes one channel and syncs only that channel.
+   set(name,patch){
+    const s=state[name],before=s.track;
+    for(const k of ['track','volume','on'])if(k in patch)s[k]=patch[k];
+    if(!TRACKS[s.track])s.track='none';
+    if(!('track' in patch)&&!('on' in patch)&&s.track===before&&ch[name].src){setLevel(name);return Promise.resolve()}
+    return sync(name,false);
+   },
+   setAudible(on,immediate){audible=!!on;return Promise.all([sync('candle',immediate),sync('music',immediate)])},
+   anyOn:()=>(state.candle.on&&state.candle.track!=='none')||(state.music.on&&state.music.track!=='none'),
+   playing:name=>ch[name].playing,
+   silenceAll(immediate){state.candle.on=false;state.music.on=false;return Promise.all([sync('candle',immediate),sync('music',immediate)])},
+   loaded:track=>cache.get(track)
+  };
+ }
+ const api={TRACKS,loopify,createMixer};
+ if(typeof module==='object'&&module.exports)module.exports=api;
+ root.OratoryAudio=api;
+})(typeof window==='object'?window:globalThis);

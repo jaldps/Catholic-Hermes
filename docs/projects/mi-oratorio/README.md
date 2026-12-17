@@ -1,6 +1,6 @@
-# Mi Oratorio · Informe histórico de las fases 1 y 2
+# Mi Oratorio
 
-> **Dirección vigente para la fase 3.** Una sección independiente con acceso exclusivo desde Explorar y selección libre de fondos, incluidos los santos de las novenas. Las rutas de Orar y Novenas descritas abajo corresponden a pruebas anteriores y deben retirarse antes de integrar. [Leer el encargo actualizado del Coordinador](../../tasks/ORATORIO-COORDINATOR-REQUEST-F3.md).
+Sección independiente de Catholic1. Se abre solo desde la tarjeta «Mi oratorio» de Explorar. El estado de la fase 3 está en [fase-3.md](fase-3.md), las fuentes de sonido en [sonido.md](sonido.md) y el catálogo de fondos en [catalog-report.md](catalog-report.md). Lo que sigue es el informe histórico de las fases 1 y 2; sus accesos desde Orar y Novenas ya se retiraron.
 
 ## Fase 1
 

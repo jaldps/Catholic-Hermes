@@ -553,16 +553,6 @@ fun PrayersAndNovenasScreen(
                         modifier = Modifier.testTag("how_to_pray_toggle")
                     )
                 }
-                com.example.ui.design.AppListRow(
-                    currentLanguage.pick("Mi oratorio", "My oratory", "Meu oratório"),
-                    subtitle = currentLanguage.pick("Enciende una vela y recoge el corazón", "Light a candle and quiet your heart", "Acenda uma vela e recolha o coração"),
-                    leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.PRAYERS).first,
-                    onClick = {
-                        context.startActivity(android.content.Intent(context, OratoryActivity::class.java)
-                            .putExtra("language", currentLanguage.code))
-                    },
-                    modifier = Modifier.testTag("nav_oratory")
-                )
             }
         }
     }
@@ -2698,21 +2688,6 @@ internal fun NovenaOverviewView(
                     onClick = { onOpenDay(next) },
                     icon = Icons.Filled.PlayArrow,
                     tag = "novena_start_button"
-                )
-            }
-        }
-        if (days.isNotEmpty()) item(key = "novena_oratory") {
-            AppListGroup {
-                AppListRow(
-                    title = currentLanguage.pick("Encender una vela", "Light a candle", "Acender uma vela"),
-                    subtitle = currentLanguage.pick("Un momento de silencio antes de rezar", "A moment of silence before prayer", "Um momento de silêncio antes de rezar"),
-                    leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.PRAYERS).first,
-                    onClick = {
-                        context.startActivity(android.content.Intent(context, OratoryActivity::class.java)
-                            .putExtra("language", currentLanguage.code)
-                            .putExtra("novena", novena.id))
-                    },
-                    modifier = Modifier.testTag("novena_oratory")
                 )
             }
         }
