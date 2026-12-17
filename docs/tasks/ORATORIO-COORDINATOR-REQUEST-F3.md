@@ -28,11 +28,17 @@ Coordinador, asume la ejecución completa, la revisión, la integración y la pu
 
 ## 4. Sonido y música
 
-- Conserva el sonido de vela de Pixabay, su bucle con fundido cruzado de un segundo y el silencio predeterminado. Añade controles independientes de vela y música.
+En Ambiente, presenta **dos selectores independientes**. Cada uno tendrá su propia lista, opción «Ninguno», activación y volumen.
+
+- **Sonidos de vela** permite elegir el sonido de la llama. Conserva el de Pixabay y su bucle con fundido cruzado de un segundo.
+- **Música de fondo** permite elegir una obra o pista musical. Cambiar, silenciar o ajustar un canal debe dejar intactos la selección, el volumen y la reproducción del otro, sin reiniciarlo.
+- Permite reproducir ambos a la vez. Empieza en silencio. «Mis ambientes» guardará por separado las dos selecciones, sus niveles y estados de activación. Recupera la mezcla al activar el ambiente elegido explícitamente.
 - Investiga e incorpora canto gregoriano, polifonía sacra, órgano y música instrumental contemplativa. Prioriza recursos gratuitos de alta calidad y descargas opcionales. La experiencia básica debe funcionar sin conexión.
 - Verifica por separado composición, grabación, intérprete, fuente y permisos de distribución. Documenta licencias y atribuciones. No compres ni uses muestras de las tres pistas Envato de TibaSFX y prosoundfx pendientes de licencia.
 
 ## 5. Aceptación y entrega
+
+- Prueba las cuatro combinaciones de audio (silencio, solo vela, solo música y ambas). Con ambas sonando, cambia de pista y ajusta cada volumen por separado. Comprueba que el otro canal continúa sin cortes y que guardar y recuperar un ambiente conserva la mezcla.
 
 - Actualiza tools/check_oratory.py para probar la selección desde el catálogo en lugar de inyectar una novena. Comprueba en la app el acceso único desde Explorar, la ausencia de atajos, el retorno, favoritos, persistencia y recuperación de ambientes.
 - Usa pruebas específicas y el bloqueo compartido de Gradle. Evita suites largas. Revisa con un crítico independiente las capturas en los tres idiomas y ambas orientaciones. Corrige los hallazgos.
