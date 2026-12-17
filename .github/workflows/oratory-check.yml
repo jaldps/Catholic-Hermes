@@ -23,7 +23,8 @@ concurrency:
 
 jobs:
   scene:
-    runs-on: ubuntu-latest
+    # Playwright 1.55 supports Chromium on Ubuntu 24.04, not on newer runner images.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v5
