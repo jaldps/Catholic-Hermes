@@ -11,7 +11,7 @@ Desde la 1.8.22, cada versión se publica también en **Releases** (columna dere
 - **Mis ambientes** guarda y recupera la vela, el fondo, la luz y los dos sonidos.
 - **Sonidos de vela y Música de fondo** por separado, con canto gregoriano grabado (*Vidi aquam* y *Sicut cervus*, Mediae Aetatis Sodalicium, CC BY 4.0) y piezas originales.
 - **Pantalla encendida** opcional en el modo libre.
-- Todavía no se ha probado en un teléfono físico.
+- SHA-256 `8aef5ff72510093dd7897468281f7f03293598d75bd543c8a81667c30e84cc90`, 166737984 bytes. Todavía no se ha probado en un teléfono físico.
 
 ## Catholic1 2.6.14
 
