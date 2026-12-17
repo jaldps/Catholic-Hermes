@@ -7,7 +7,7 @@
  const LEGACY=['black','chaplet:santisima-trinidad-coronilla','devotion:inmaculada_concepcion','devotion:sacred_heart_jesus','saint:joseph_spouse_of_mary'];
  const CATS=['all','favs','black','trinity','jesus','mary','joseph','novena','saints','calm'];
  const CANDLE_TRACKS=['none','candle','embers'];
- const MUSIC_TRACKS=['none','organ','drone','psalm'];
+ const MUSIC_TRACKS=['none','vidi','sicut','organ','drone','psalm'];
  const DEFAULTS={
   v:2,kind:0,bg:'devotion:inmaculada_concepcion',
   dark:39,blur:2,bright:100,sx:0,sy:0,protect:true,

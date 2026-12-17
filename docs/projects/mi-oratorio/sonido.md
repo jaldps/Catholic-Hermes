@@ -8,6 +8,8 @@ Dos canales independientes: «Sonidos de vela» y «Música de fondo». Cada uno
 |---|---|---|---|---|
 | Vela | Vela encendida | sound/candle.mp3 | «Звук горячей свечи», 13-Lilianna, Pixabay 339825 (fases 1 y 2) | Licencia de contenido de Pixabay. Se conserva el bucle con fundido cruzado de 1 s. |
 | Vela | Brasas suaves | sound/embers.mp3 | Pieza original de Catholic1 generada por `tools/render_oratory_music.py` | Propia del proyecto. Sin muestras ni grabaciones de terceros. |
+| Música | Vidi aquam | sound/vidi.ogg | Mediae Aetatis Sodalicium, dir. Bruna Caruso · Dario D’Orazio (2019) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| Música | Sicut cervus | sound/sicut.ogg | Mediae Aetatis Sodalicium, dir. Bruna Caruso · Dario D’Orazio (2019) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | Música | Órgano sereno | sound/organ.mp3 | Original, 8 acordes en re dórico, ciclo de 64 s | Propia del proyecto. |
 | Música | Bordón contemplativo | sound/drone.mp3 | Original, bordón de re y la, ciclo de 48 s | Propia del proyecto. |
 | Música | Salmodia modal | sound/psalm.mp3 | Melodía modal original sobre bordón, ciclo de 37 s | Propia del proyecto. No cita ninguna melodía gregoriana existente. |
@@ -16,13 +18,12 @@ Las piezas originales se sintetizan con numpy y se codifican con libmp3lame a 11
 
 No se compraron ni se usan las tres pistas de Envato (TibaSFX y prosoundfx).
 
-## Grabaciones de terceros candidatas
+Las dos grabaciones proceden de [Mendeley Data V1](https://doi.org/10.17632/8pfr827r8d.1). Véanse los [créditos, cambios, fuentes históricas y preparación](fase-3.md#grabaciones-incorporadas-a-música-de-fondo).
 
-El propietario autorizó grabaciones de terceros siempre que sean libres de derechos. La composición de canto gregoriano y de polifonía antigua es de dominio público, pero cada grabación tiene sus propios derechos, así que solo entran grabaciones con licencia CC0, dominio público o CC BY (con atribución). No se pudieron descargar desde este entorno: los sitios de origen no eran accesibles, así que ninguna está incluida todavía. Antes de añadir una hay que bajar el archivo original, comprobar la página de licencia y anotar intérprete, fecha y fuente en esta tabla.
+## Otras candidatas pendientes de verificación
 
 | Pieza | Intérprete o autor | Fuente | Licencia indicada | Estado |
 |---|---|---|---|---|
-| Antífona «Vidi aquam» y cántico «Sicut cervus» (canto gregoriano) | Coro Mediae Aetatis Sodalicium, dir. Bruna Caruso; grabación de Dario D'Orazio, 2019 | Mendeley Data, «Anechoic recordings of Gregorian Choir», DOI 10.17632/8pfr827r8d.1 | CC BY 4.0 | Mejor candidata. Grabación anecoica: necesita reverberación añadida, que CC BY permite citando autor, fuente y cambios. Pendiente de descarga y escucha. |
 | «Gaudeamus omnes» (canto gregoriano) | Usuario «christislord» | OpenGameArt, «Chant» | CC0 | Pendiente de verificar quién canta y de dónde procede la grabación antes de usarla. |
 | Grabaciones del proyecto Musopen en Kickstarter | Varios | Musopen y la categoría «Musopen Kickstarter Project» de Wikimedia Commons | Dominio público según el proyecto | Repertorio sinfónico y de cámara; falta encontrar órgano o polifonía sacra y confirmar la licencia de cada archivo. |
 | «Pater noster», «Ave Maria» (Schola Gregoriana) | Por confirmar | Wikimedia Commons | Por confirmar | No se pudo abrir la ficha para leer la licencia. |

@@ -52,7 +52,7 @@ class OratoryActivity : ComponentActivity() {
                     }
                     if (request.isForMainFrame && request.hasGesture()) {
                         if (uri.toString() == "https://oratory.invalid/exit") finish()
-                        else if (uri.scheme == "https" && uri.host in setOf("commons.wikimedia.org", "creativecommons.org", "pixabay.com")) {
+                        else if (uri.scheme == "https" && uri.host in setOf("commons.wikimedia.org", "creativecommons.org", "pixabay.com", "data.mendeley.com")) {
                             runCatching { startActivity(Intent(Intent.ACTION_VIEW, uri)) }
                         }
                     }

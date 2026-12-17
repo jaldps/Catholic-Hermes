@@ -9,11 +9,15 @@
  const TRACKS={
   candle:{file:'candle.mp3',offset:1.06,tail:.06,fade:1,power:true,gain:4},
   embers:{file:'sound/embers.mp3',offset:2,period:24,fade:.04,gain:2},
+  // Stereo chants have a pre-rendered loop and codec guards. Avoid a second PCM copy.
+  vidi:{file:'sound/vidi.ogg',prepared:true,gain:1.45},
+  sicut:{file:'sound/sicut.ogg',prepared:true,gain:1.45},
   organ:{file:'sound/organ.mp3',offset:2,period:64,fade:.04,gain:2},
   drone:{file:'sound/drone.mp3',offset:2,period:48,fade:.04,gain:2},
   psalm:{file:'sound/psalm.mp3',offset:2,period:36.98,fade:.04,gain:2}
  };
  function loopify(make,raw,spec){
+  if(spec.prepared)return raw;
   const sr=raw.sampleRate,off=Math.round(spec.offset*sr),n=Math.max(2,Math.round(spec.fade*sr));
   const length=spec.period?Math.round(spec.period*sr):raw.length-off-Math.round(spec.tail*sr);
   const out=make(raw.numberOfChannels,length,sr);
@@ -41,11 +45,16 @@
    if(c.gain)c.gain.gain.setTargetAtTime(level(name),ac.currentTime,.05);
   }
   function buffer(track){
+   // The longer chant can occupy ~87 MiB decoded. Keep only the current chant.
+   if(track!=='candle'&&track!=='embers'){
+    for(const id of cache.keys())if(id!==track&&TRACKS[id].prepared)cache.delete(id);
+   }
    if(!cache.has(track)){
     const spec=TRACKS[track];
-    cache.set(track,deps.fetch(spec.file).then(bytes=>ac.decodeAudioData(bytes))
+    const pending=deps.fetch(spec.file).then(bytes=>ac.decodeAudioData(bytes))
      .then(raw=>loopify((n,l,r)=>ac.createBuffer(n,l,r),raw,spec))
-     .catch(err=>{cache.delete(track);throw err}));
+     .catch(err=>{if(cache.get(track)===pending)cache.delete(track);throw err});
+    cache.set(track,pending);
    }
    return cache.get(track);
   }
@@ -68,7 +77,16 @@
     await ac.resume();
     if(rev!==c.rev)return;
     if(!c.gain){c.gain=ac.createGain();c.gain.gain.value=level(name);c.gain.connect(ac.destination)}
-    const track=s.track,buf=await buffer(track);
+    // Serialize loads per channel. While decoding a long chant, discard superseded
+    // selections before they allocate a buffer. The candle never waits for music.
+    if(c.loading){
+     await c.loading;
+     if(rev!==c.rev)return;
+    }
+    const track=s.track,pending=buffer(track);
+    c.loading=pending.then(()=>{},()=>{});
+    let buf;
+    try{buf=await pending}finally{c.loading=null}
     if(rev!==c.rev)return;
     fadeOut(c,false);
     const node=ac.createBufferSource(),fade=ac.createGain();

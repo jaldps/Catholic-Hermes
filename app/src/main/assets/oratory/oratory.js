@@ -311,7 +311,7 @@ function showSound(){
  $('sound').title=$('sound').getAttribute('aria-label');
 }
 function keepSound(name){prefs[name]={track:mixer.state[name].track,volume:mixer.state[name].volume};commit()}
-const FIRST={candle:'candle',music:'organ'};
+const FIRST={candle:'candle',music:'vidi'};
 for(const name of ['candle','music']){
  $(name+'Track').addEventListener('change',e=>{
   const track=e.target.value;$('warning').hidden=true;
@@ -351,6 +351,14 @@ credits.append(Object.assign(document.createElement('p'),{id:'bgCredit'}));
 const candleCredits=document.createElement('div');
 candleCredits.innerHTML='<p>'+tr('Texturas fotográficas de Wikimedia Commons, con encuadre, máscara y luz animada.','Wikimedia Commons photographs with cropping, masking and animated light.','Fotografias do Wikimedia Commons com recorte, máscara e luz animada.')+'</p><p><a href="https://commons.wikimedia.org/wiki/File:Kerze2.JPG">Kerze2.JPG</a> · Kintaiyo · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Candle_-_Geekzilla.jpg">Candle - Geekzilla.jpg · Geekzilla (English Wikipedia)  </a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Wax_candles_lit.jpg">Wax candles lit.jpg · Titus Tscharntke  </a> · '+tr('Dominio público según la ficha','Public domain per source','Domínio público conforme a fonte')+'  </p><p><a href="https://commons.wikimedia.org/wiki/File:Einzelnes_Opferlicht.JPG">Einzelnes Opferlicht.JPG · 3268zauber  </a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Kerze_2007k.JPG">Kerze 2007k.JPG · Duftkerze  </a> · '+tr('Dominio público según la ficha','Public domain per source','Domínio público conforme a fonte')+'  </p><p>'+tr('Las adaptaciones de las imágenes CC BY-SA se comparten con la misma licencia.','Adapted CC BY-SA images retain the same license.','As adaptações das imagens CC BY-SA mantêm a mesma licença.')+'</p>';
 credits.append(candleCredits);
+const chantCredit=credit('Vidi aquam · Sicut cervus','https://data.mendeley.com/datasets/8pfr827r8d/1',
+ tr(' · Canto gregoriano tradicional',' · Traditional Gregorian chant',' · Canto gregoriano tradicional')+
+ ' · Mediae Aetatis Sodalicium · Dir. Bruna Caruso · Vidi aquam — Francesca Provezza · Sicut cervus — Carla Cesari. ');
+chantCredit.append("Dario D’Orazio, Anechoic recordings of Gregorian Choir, Mendeley Data, V1 (2019) · ",
+ Object.assign(document.createElement('a'),{href:'https://creativecommons.org/licenses/by/4.0/',textContent:'CC BY 4.0'}),
+ tr('. Catholic1 adaptó las grabaciones con recorte, ecualización, reverberación, ajuste de volumen, bucle y codificación Opus.',
+    '. Catholic1 trimmed, equalized, reverberated, levelled, looped and encoded the recordings in Opus.',
+    '. Catholic1 adaptou as gravações com corte, equalização, reverberação, ajuste de volume, repetição e codificação Opus.'));
 credit(tr('Sonido de vela · ','Candle sound · ','Som de vela · '));
 credits.lastChild.append(Object.assign(document.createElement('a'),{href:'https://pixabay.com/sound-effects/film-special-effects-звук-горячей-свечи-339825/',textContent:'Звук горячей свечи'}),' · 13-Lilianna · ',Object.assign(document.createElement('a'),{href:'https://pixabay.com/service/license-summary/',textContent:'Pixabay'}),tr('. Fundido cruzado de un segundo.','. One-second crossfade.','. Transição cruzada de um segundo.'));
 credit(tr('«Brasas suaves», «Órgano sereno», «Bordón contemplativo» y «Salmodia modal» son piezas originales de Catholic1, compuestas y sintetizadas sin muestras ni grabaciones de terceros.','«Soft embers», «Serene organ», «Contemplative drone» and «Modal psalmody» are original Catholic1 pieces, composed and synthesised without third-party samples or recordings.','«Brasas suaves», «Órgão sereno», «Bordão contemplativo» e «Salmodia modal» são peças originais do Catholic1, compostas e sintetizadas sem amostras nem gravações de terceiros.'));

@@ -91,6 +91,16 @@ assert.deepStrictEqual(used.prefs.candle,{track:'embers',volume:20});assert.deep
 assert.deepStrictEqual(used.prefs.favs,[rita.id],'favourites are not part of an ambience');
 p=M.addAmbience(p,M.pack(p,'noche',{}));assert.strictEqual(p.ambiences.length,1,'same name replaces');
 
+for(const track of ['vidi','sicut']){
+ const tmp=store(),music={track,volume:37};
+ const mix={...p,music};
+ M.save(tmp,M.addAmbience(mix,M.pack(mix,'Noche',{music:true,candle:false})));
+ const restored=M.load(tmp,ids,M.LEGACY);
+ assert.deepStrictEqual(restored.music,music);
+ assert.deepStrictEqual(restored.ambiences[0].music,{...music,on:true});
+ assert.deepStrictEqual(restored.ambiences[0].candle,{track:'embers',volume:20,on:false});
+}
+
 // Framing keeps the subject above the candle in portrait.
 const spot=M.target([.5,.2],0,30,false,true);assert(spot[1]<=.4);
 assert(M.target([.5,.2],0,30,false,false)[1]>.4);
@@ -169,6 +179,26 @@ function fakeContext(log){
  // Android pause, exit and the end of a timed session turn both off.
  await mixer.silenceAll(true);
  assert(!mixer.anyOn()&&!mixer.playing('candle')&&!mixer.playing('music'));
+ // Switching twice while the first recording is decoding must reuse the pending load.
+ let release;
+ const requests=[];
+ const rapid=A.createMixer({context:()=>fakeContext(log),fetch:async f=>{
+  requests.push(files[f]);
+  if(files[f]==='vidi')await new Promise(resolve=>{release=resolve});
+  return files[f];
+ }});
+ await rapid.setAudible(true);
+ const first=rapid.set('music',{track:'vidi',on:true});
+ await new Promise(resolve=>setImmediate(resolve));
+ const second=rapid.set('music',{track:'sicut'});
+ await new Promise(resolve=>setImmediate(resolve));
+ await rapid.set('candle',{on:true});
+ assert.strictEqual(rapid.playing('candle'),'candle');
+ const last=rapid.set('music',{track:'vidi'});
+ release();
+ await Promise.all([first,second,last]);
+ assert.deepStrictEqual(requests,['vidi','candle']);
+ assert.strictEqual(rapid.playing('music'),'vidi');
  // A failing file turns only its own channel off and reports it.
  let failed=null;
  const broken=A.createMixer({context:()=>fakeContext([]),fetch:async f=>{if(f.includes('organ'))throw new Error('x');return files[f]},onError:n=>{failed=n}});

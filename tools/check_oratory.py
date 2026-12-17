@@ -68,6 +68,23 @@ with sync_playwright() as playwright:
         # The four sound combinations, then changes on one channel with the other playing.
         page.check("#candleOn")
         wait("mixer.playing('candle')")
+        # Exercise the shipped Opus files in Web Audio, not just the fake mixer.
+        credits = page.locator("#credits")
+        assert "Mediae Aetatis Sodalicium" in credits.text_content()
+        assert credits.locator('a[href="https://data.mendeley.com/datasets/8pfr827r8d/1"]').count() == 1
+        for chant, duration in [("vidi", 113.82), ("sicut", 236.68)]:
+            page.select_option("#musicTrack", chant)
+            wait(f"mixer.playing('music')==='{chant}' && mixer.playing('candle')==='candle'", timeout=20)
+            assert page.evaluate("""async ([id,seconds])=>{
+                const b=await mixer.loaded(id);
+                if(b.numberOfChannels!==2 || Math.abs(b.duration-seconds)>.05)return false;
+                for(let i=0;i<2;i++){
+                    const x=b.getChannelData(i);
+                    if(Math.abs(x[0]-x[x.length-1])>.001)return false;
+                }
+                return true;
+            }""", [chant, duration]), chant
+        assert page.evaluate("!mixer.loaded('vidi')")
         page.select_option("#musicTrack", "organ")
         wait("mixer.playing('candle') && mixer.playing('music')==='organ'")
         page.uncheck("#candleOn")
