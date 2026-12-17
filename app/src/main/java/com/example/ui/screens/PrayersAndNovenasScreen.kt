@@ -2701,6 +2701,21 @@ internal fun NovenaOverviewView(
                 )
             }
         }
+        if (days.isNotEmpty()) item(key = "novena_oratory") {
+            AppListGroup {
+                AppListRow(
+                    title = currentLanguage.pick("Encender una vela", "Light a candle", "Acender uma vela"),
+                    subtitle = currentLanguage.pick("Un momento de silencio antes de rezar", "A moment of silence before prayer", "Um momento de silêncio antes de rezar"),
+                    leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.PRAYERS).first,
+                    onClick = {
+                        context.startActivity(android.content.Intent(context, OratoryActivity::class.java)
+                            .putExtra("language", currentLanguage.code)
+                            .putExtra("novena", novena.id))
+                    },
+                    modifier = Modifier.testTag("novena_oratory")
+                )
+            }
+        }
         if (isMercyNovena) item(key = "mercy_guide") {
             AppListGroup {
                 AppListRow(title = mercyPracticeTitle.get(currentLanguage),

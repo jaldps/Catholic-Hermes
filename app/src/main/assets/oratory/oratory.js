@@ -292,13 +292,15 @@ $('swap').onclick=()=>{$('kind').selectedIndex=(kind+1)%5;refresh();wake()};
 $('scene').selectedIndex=2;
 $('credits').innerHTML+='<p>'+tr('Texturas fotográficas de Wikimedia Commons, con encuadre, máscara y luz animada.','Wikimedia Commons photographs with cropping, masking and animated light.','Fotografias do Wikimedia Commons com recorte, máscara e luz animada.')+'</p><p><a href="https://commons.wikimedia.org/wiki/File:Kerze2.JPG">Kerze2.JPG</a> · Kintaiyo · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Candle_-_Geekzilla.jpg">Candle - Geekzilla.jpg · Geekzilla (English Wikipedia)  </a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Wax_candles_lit.jpg">Wax candles lit.jpg · Titus Tscharntke  </a> · '+tr('Dominio público según la ficha','Public domain per source','Domínio público conforme a fonte')+'  </p><p><a href="https://commons.wikimedia.org/wiki/File:Einzelnes_Opferlicht.JPG">Einzelnes Opferlicht.JPG · 3268zauber  </a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a></p><p><a href="https://commons.wikimedia.org/wiki/File:Kerze_2007k.JPG">Kerze 2007k.JPG · Duftkerze  </a> · '+tr('Dominio público según la ficha','Public domain per source','Domínio público conforme a fonte')+'  </p><p>'+tr('Las adaptaciones de las imágenes CC BY-SA se comparten con la misma licencia.','Adapted CC BY-SA images retain the same license.','As adaptações das imagens CC BY-SA mantêm a mesma licença.')+'</p>';
 // Only visual preferences and volume persist. Each visit starts silent.
+let sceneChanged=false;
+$('scene').addEventListener('change',()=>{sceneChanged=true});
 const prefs=['kind','scene','size','dark','blur','light','volume','air','still'];
 function persist(){
  try{
-  const values={};
+  const values=JSON.parse(localStorage.getItem('oratory1')||'{}');
   for(const id of prefs){
    const el=$(id);
-   if(el.disabled)continue;
+   if(el.disabled||(id==='scene' && query.has('novena')))continue;
    values[id]=el.options?el.selectedIndex:id==='still'?el.checked:el.value;
   }
   localStorage.setItem('oratory1',JSON.stringify(values));
@@ -322,7 +324,7 @@ if(query.get('still')==='true'||matchMedia('(prefers-reduced-motion: reduce)').m
 $('options').addEventListener('change',persist);
 $('swap').addEventListener('click',persist);
 
-Promise.all(candles.map(im=>im.decode())).then(()=>{refresh();wake()});
+Promise.all([applyNovena(query.get('novena')),...candles.map(im=>im.decode())]).then(()=>{refresh();wake()});
 $('credits').innerHTML+='<p>'+tr('Sonido · ','Sound · ','Som · ')+'<a href="https://pixabay.com/sound-effects/film-special-effects-звук-горячей-свечи-339825/">Звук горячей свечи</a> · 13-Lilianna · <a href="https://pixabay.com/service/license-summary/">Pixabay</a>. '+tr('Fundido cruzado de un segundo.','One-second crossfade.','Transição cruzada de um segundo.')+'</p>';
 const sound=$('sound'),volume=$('volume');
 let ac, track, source, gain, enabled=false, revision=0;

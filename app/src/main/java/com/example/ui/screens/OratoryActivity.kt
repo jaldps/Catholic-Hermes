@@ -44,6 +44,10 @@ class OratoryActivity : ComponentActivity() {
 
                 override fun shouldOverrideUrlLoading(v: WebView, request: WebResourceRequest): Boolean {
                     val uri = request.url
+                    if (request.isForMainFrame && uri.scheme == "oratory" && uri.host == "awake") {
+                        view.keepScreenOn = uri.getQueryParameter("on") == "1"
+                        return true
+                    }
                     if (request.isForMainFrame && request.hasGesture()) {
                         if (uri.toString() == "https://oratory.invalid/exit") finish()
                         else if (uri.scheme == "https" && uri.host in setOf("commons.wikimedia.org", "creativecommons.org", "pixabay.com")) {
@@ -66,11 +70,16 @@ class OratoryActivity : ComponentActivity() {
                 view.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(!d)return false;d.close();return true})()") { if (it != "true") finish() }
             }
         })
-        view.loadUrl("https://oratory.invalid/assets/oratory/index.html?lang=$language&still=$still")
+        val scene = android.net.Uri.parse("https://oratory.invalid/assets/oratory/index.html").buildUpon()
+            .appendQueryParameter("lang", language)
+            .appendQueryParameter("still", still.toString())
+        intent.getStringExtra("novena")?.let { scene.appendQueryParameter("novena", it) }
+        view.loadUrl(scene.build().toString())
     }
 
     override fun onPause() {
         view.evaluateJavascript("window.pauseOratory && window.pauseOratory()", null)
+        view.keepScreenOn = false
         view.onPause()
         super.onPause()
     }

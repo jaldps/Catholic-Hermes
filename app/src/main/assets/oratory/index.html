@@ -53,12 +53,31 @@ body.rest #exit{pointer-events:none}
 @media(max-width:390px){.kind{display:block}.kind select{display:block;width:100%;margin-top:6px}}
 @media(orientation:landscape){body.paint #art{width:min(62vw,94dvh);left:29%;mask-image:linear-gradient(to right,transparent,#000 28%,#000 62%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 28%,#000 62%,transparent)}}
 body.reduced *{transition:none !important}
+#quiet{padding:12px;background:#20324a;border-radius:18px;margin-bottom:12px}
+#quiet p{line-height:1.45;margin:6px 0 10px;color:#dde4ed;font-size:14px}
+#quiet div{display:flex;gap:8px;flex-wrap:wrap}
+#quiet select,#quiet button{width:auto;flex:1;min-width:96px;padding:0 9px}
+#quiet button{background:#e5b85e;color:#10213a;font-weight:600}
+#quiet #cancel{background:#10213a;color:#fff}
+#time{pointer-events:none;position:fixed;top:76px;left:50%;transform:translateX(-50%);border-radius:24px;background:#0c1b30eb;color:#ffe3a6;padding:8px 16px;font-variant-numeric:tabular-nums;text-align:center}
+body.rest #time.running{opacity:0}
+@media(orientation:landscape){#time{top:12px}}
+#options{padding-bottom:32px}
+#options.more{box-shadow:inset 0 -24px 16px -16px #020a18}
+#options.more header h1::after{content:' ↓';font-size:16px;color:#e5b85e}
+#notice{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(orientation:landscape) and (max-width:680px){#time{top:66px}}
 </style>
 <main><div id="art"></div><div id="veil"></div>
 <div id="lamp" role="button" tabindex="0" aria-label="Apagar vela"><canvas id="wax" width="760" height="1140"></canvas><canvas id="fire" width="760" height="1140"></canvas></div></main>
 <div id="top"><a id="exit" href="/exit" aria-label="Salir">‹</a><img alt="Catholic1" src="logo.webp"><span>Mi oratorio</span></div><div id="controls"><button id="swap" aria-label="Cambiar vela"><svg viewBox="0 0 24 24"><path d="M12 2Q6 10 12 10Q18 10 12 2ZM7 13h10v8H7zM4 21h16"/></svg></button><button id="toggle">Apagar</button><button id="sound" aria-label="Sonido de la vela" aria-pressed="false" title="Activar sonido de la vela"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q3 4 0 8M19 5q6 7 0 14"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg></button><button id="choose"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Ambiente</button></div>
-<div id="warning" role="alert" hidden>No se pudo reproducir el sonido.</div><dialog id="options">
+<div id="notice" role="status"></div><div id="time" hidden></div><div id="warning" role="alert" hidden>No se pudo reproducir el sonido.</div><dialog id="options">
 <header><h1>Mi oratorio</h1><button id="ok">Listo</button></header>
+<section id="quiet">
+<strong id="quietTitle"></strong>
+<p id="hint"></p>
+<div><select id="minutes"></select><button id="begin"></button><button id="cancel" hidden></button></div>
+</section>
 <label class="kind">Vela<select id="kind"><option>Ámbar</option><option>Marfil</option><option>Cera de abeja</option><option>Votiva rubí</option><option>Cirio blanco</option></select></label>
 <label class="scene">Fondo<select id="scene"><option>Negro</option></select></label>
 <label>Oscuridad<input id="dark" type="range" value="39"></label>
@@ -69,5 +88,7 @@ body.reduced *{transition:none !important}
 <label class="still">Llama quieta<input id="still" type="checkbox"></label>
 <details><summary>Arte y créditos</summary><div id="credits"></div></details>
 </dialog>
+<script src="novena.js"></script>
 <script src="oratory.js"></script>
+<script src="silence.js"></script>
 </html>

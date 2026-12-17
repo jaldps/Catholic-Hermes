@@ -1,0 +1,87 @@
+// Foreground-only prayer time. No alarms, history, or changes to prayer progress.
+const clock=$('time'),minutes=$('minutes'),begin=$('begin'),cancel=$('cancel');
+const quietTitle=tr('Tiempo de silencio','Time for silence','Tempo de silêncio');
+$('quietTitle').textContent=quietTitle;
+minutes.setAttribute('aria-label',quietTitle);
+for(const n of [1,3,5,10,15,20,30])minutes.add(new Option(n+' min',n));
+minutes.value='5';
+cancel.textContent=tr('Terminar','End','Encerrar');
+let remaining=0,deadline=0,interval=null;
+function screenAwake(on){
+ if(location.hostname==='oratory.invalid')location.href='oratory://awake?on='+(on?'1':'0');
+}
+function renderSession(){
+ const running=interval!==null;
+ minutes.hidden=remaining>0;
+ cancel.hidden=!remaining;
+ begin.textContent=running?tr('Pausar','Pause','Pausar'):remaining?
+  tr('Continuar','Resume','Retomar'):tr('Empezar','Start','Começar');
+ $('hint').textContent=remaining?
+  tr('Al terminar, la vela se apagará en silencio.','The candle will go out quietly at the end.','Ao terminar, a vela se apagará em silêncio.'):
+  tr('Elige unos minutos para estar con Dios. La vela se apagará al terminar.',
+     'Choose a few minutes with God. The candle will go out at the end.',
+     'Escolha alguns minutos para estar com Deus. A vela se apagará ao final.');
+ clock.classList.toggle('running',running);
+ clock.hidden=!remaining;
+ if(remaining)renderTime();
+ else $('quietTitle').textContent=quietTitle;
+}
+function tick(){
+ remaining=Math.max(0,deadline-performance.now());
+ if(!remaining){endSession(true);return}
+ renderTime();
+}
+function renderTime(){
+ const seconds=Math.ceil(remaining/1000);
+ const stamp=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+ const prefix=interval===null?tr('En pausa','Paused','Em pausa')+' · ':'';
+ clock.textContent=prefix+stamp;
+ $('quietTitle').textContent=(prefix||quietTitle+' · ')+stamp;
+}
+function stopClock(){
+ clearInterval(interval);interval=null;screenAwake(false);
+}
+function pauseSession(){
+ if(interval===null)return;
+ tick();
+ if(!remaining)return;
+ stopClock();renderSession();
+}
+function endSession(finished){
+ stopClock();remaining=0;renderSession();
+ $('quietTitle').textContent=quietTitle;
+ if(lit)$('toggle').click();
+ enabled=false;syncSound();
+ if(finished){
+  clock.textContent=tr('Tiempo cumplido','Time complete','Tempo concluído');
+  $('notice').textContent=clock.textContent;
+  clock.hidden=false;wake();
+ }
+}
+begin.onclick=()=>{
+ if(interval!==null){pauseSession();return}
+ if(!lit)$('toggle').click();
+ if(!remaining)remaining=Number(minutes.value)*60000;
+ $('notice').textContent='';
+ deadline=performance.now()+remaining;
+ interval=setInterval(tick,250);tick();renderSession();
+ $('options').close();screenAwake(true);
+};
+cancel.onclick=()=>{endSession(false);$('options').close()};
+$('toggle').addEventListener('click',()=>{
+ if(!lit)pauseSession();
+ if(!remaining)clock.hidden=true;
+});
+$('choose').addEventListener('click',()=>{if(interval!==null)tick()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseSession()});
+const pauseScene=window.pauseOratory;
+window.pauseOratory=()=>{pauseSession();pauseScene()};
+renderSession();
+
+const panel=$('options');
+function scrollCue(){
+ panel.classList.toggle('more',panel.scrollHeight-panel.scrollTop>panel.clientHeight+8);
+}
+panel.addEventListener('scroll',scrollCue);
+$('choose').addEventListener('click',scrollCue);
+window.addEventListener('resize',scrollCue);
