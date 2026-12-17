@@ -5,7 +5,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#000;color:#f9f1e3;font:15px system-ui;overflow:hidden}
 main,#art,#veil{position:fixed;inset:0;pointer-events:none}#art{background:center top/cover no-repeat;transform:scale(1.04)}#veil{background:linear-gradient(transparent 10%,#08050380 52%,#000 100%)}
-#lamp{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,65dvh);transform-origin:bottom center;aspect-ratio:2/3;pointer-events:auto;cursor:pointer}
+#lamp{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,65dvh);transform-origin:bottom center;aspect-ratio:2/3;pointer-events:auto;cursor:pointer;touch-action:none}
 canvas{width:100%;height:100%;position:absolute;inset:0}#controls{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:8px;transition:opacity .6s;white-space:nowrap}
 button,select{border-radius:26px;padding:0 16px;background:#101927f5;color:inherit;border:1px solid #ffffff38;min-height:46px;font:inherit;cursor:pointer}
 #toggle{background:#f1d69f;color:#1e1811}body.rest #controls:not(:focus-within){opacity:0;pointer-events:none}
@@ -27,6 +27,7 @@ summary{cursor:pointer}#lamp:focus-visible{outline:2px solid #dfb56c;outline-off
 <label>Desenfoque<input id="blur" type="range" max="22" value="2"></label>
 <label>Tamaño<input id="size" type="range" min="65" max="118" value="100"></label>
 <label>Luz<input id="light" type="range" min="30" value="86"></label>
+<label>Brisa<input id="air" type="range" value="58"></label>
 <label>Llama quieta<input id="still" type="checkbox"></label>
 <details><summary>Arte y créditos</summary><div id="credits"></div></details>
 </dialog>
@@ -38,7 +39,7 @@ images.forEach(i=>{
  $('credits').innerHTML+='<p><a href="'+i.url+'">'+i.name+'</a> · '+i.author+' · '+i.license+'</p>';
 });
 $('credits').innerHTML+='<p>Wikimedia Commons · Fondos con encuadre, luz y desenfoque ajustables. Las imágenes con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> y sus adaptaciones conservan esa licencia.</p>';
-let lit=true,kind=0,ctx,seed,raf,hide,wind=0;
+let lit=true,kind=0,ctx,seed,raf,hide;
 const wax=$('wax').getContext('2d'),fire=$('fire').getContext('2d');
 function gradient(g,colors){colors.forEach(([n,c])=>g.addColorStop(n,c));return g}
 function horizontal(x,w,c){return gradient(ctx.createLinearGradient(x-w,0,x+w,0),c)}
@@ -95,41 +96,136 @@ function drawWax(){
   line('M-48 -7 Q-28 -13 -7 -11','#ffedc5',1.4);
  }
  ctx.restore();
- line('M1 294 C5 282 -6 277 -2 266','#21110d',4);
- line('M1 294 C4 280 -5 278 -2 267','#502816',1.4);
+ line('M1 294 Q0 280 -3 273 Q-4 269 -2 266','#21110d',2.9);
+ line('M1 294 Q0 281 -3 274','#502816',1);
  ctx.fillStyle=gradient(ctx.createLinearGradient(0,350,0,576),[[0,'#00000000'],[1,'#040201dd']]);
  ctx.fillRect(glass?-w*62/60:-w,350,glass?w*124/60:w*2,230);
- if(!lit){ctx.fillStyle='#050815b5';ctx.fillRect(-190,0,380,570)}
+ if(!lit){ctx.globalCompositeOperation='source-atop';ctx.fillStyle='#050815cf';ctx.fillRect(-190,0,380,570);ctx.globalCompositeOperation='source-over'}
 }
+// Model a buoyant plume in cross sections. Hot gas reaching the tip
+// remembers the air that moved it near the wick a fraction of a second ago.
+const clamp=x=>Math.max(0,Math.min(1,x));
+function smooth(x){x=clamp(x);return x*x*(3-2*x)}
+function hash(x){
+ x=Math.imul(x^(x>>>16),0x7feb352d);
+ x=Math.imul(x^(x>>>15),0x846ca68b);
+ return ((x^(x>>>16))>>>0)/2147483648-1;
+}
+function noise(t){
+ const i=Math.floor(t),a=hash(i);
+ return a+(hash(i+1)-a)*smooth(t-i);
+}
+let gusts=[],spark=-10000;
+function breeze(t){
+ let v=0;
+ for(const g of gusts){
+  const dt=t-g.time;
+  if(dt>0)v+=g.force*smooth(dt/.115)*Math.sin(10*dt)*Math.exp(-4.6*dt);
+ }
+ return 31*Math.tanh(v/31);
+}
+// Precompute light integrated through the luminous shell, with a
+// fuel-rich dark cone in the middle and a blue reaction zone below it.
+const lut=new Uint8ClampedArray(256*256*4);
+for(let j=0;j<256;j++){
+ const y=j/255;
+ for(let i=0;i<256;i++){
+  const r=i/160, k=(j*256+i)*4;
+  const shell=Math.exp(-((r-.84)**2)/.048);
+  const edge=smooth((1.09-r)/.24);
+  const depth=Math.sqrt(Math.max(0,1-r*r));
+  const tip=smooth((1-y)/.112);
+  const burning=smooth((y-.038)/.19);
+  const core=smooth((y+.18*r*r-.139)/.186);
+  const blue=Math.exp(-((y-.074)**2)/.0065)*(.16+.84*shell)*smooth(y/.06);
+  const heat=burning*(.04+.96*core)*(depth+shell*.16)*tip;
+  const amber=burning*(.13+core*.87)*(.25+shell*.75)*tip;
+  const a=clamp(edge*(.56*blue+heat*3+amber*1.1));
+  lut[k]=255*clamp(heat*4.2+amber*1.6+blue*.25);
+  lut[k+1]=255*clamp(heat*1.17+amber*.30+blue*.48);
+  lut[k+2]=255*clamp(heat**2.5*.90+amber*.11+blue*.93);
+  lut[k+3]=255*a;
+ }
+}
+const buffer=document.createElement('canvas');
+buffer.width=208;buffer.height=304;
+const pen=buffer.getContext('2d'),imageData=pen.createImageData(208,304);
+const rgba=imageData.data,words=new Uint32Array(rgba.buffer),ramp=new Uint32Array(lut.buffer);
 function frame(ms){
  ctx=fire;ctx.setTransform(2,0,0,2,380,0);ctx.clearRect(-190,0,380,570);
  if(!lit)return;
- const t=ms/1000,s=Math.sin,breath=s(t*3.2)*.5+s(t*6.4+.9)*.21+s(t*11.7)*.12+s(t*2.17)*.34;
- const flick=breath+.1*s(t*33),h=102+flick*6,lean=4*s(t*2.6)+1.6*s(t*7.1)+2*s(t*4.2)+wind;
+ const t=ms/1000,still=$('still').checked;
+ const air=still?0:Number($('air').value)/100;
+ gusts=gusts.filter(g=>t-g.time<1.6);
+ const rise=still?1:smooth((ms-spark)/490);
+ const eddy=air*(.28+1.72*smooth((noise(t*.77+48)+.22)/1.12));
+ const pressure=noise(t*2.2+66)*.66+noise(t*5.35+159)*.26+noise(t*12.8+900)*.08;
+ const draft=breeze(t-.08);
+ const energy=air*pressure+.19*eddy*noise(t*8+333);
+ const h=(99+energy*13-eddy*3-Math.abs(draft)*.43)*(.34+.66*rise);
+ const radius=14.3*(1-energy*.086+.045*noise(t*4+105)*eddy)*(.5+.5*rise);
+ const brightness=clamp(Number($('light').value)/100*(.94+energy*.11+.04*eddy*noise(t*9)))*(.22+.78*rise);
+ words.fill(0);
+ let center=0;
+ for(let row=0;row<h*2;row++){
+  const u=row/(h*2),time=t-.155*u;
+  const sway=air*(10*noise(time*1.39+53)+4*noise(time*3.15+143));
+  const ripple=eddy*(6*noise(time*5.3+92)+2*noise(time*12+58));
+  const x=-1+u*(sway+breeze(time))+u*u*(ripple+1.6);
+  if(u<.59)center=x;
+  const w=radius*(1-u)**.82*smooth(u/.29)**.205*1.23*
+    (1+.057*eddy*noise(time*9+106)+.032*noise(time*4+77)*air);
+  if(w<.04)continue;
+  const c=104+x*2, width=w*2, base=(302-row)*208;
+  const level=Math.round(255*clamp(u+.012*eddy*noise(time*7+700)*Math.sin(u*Math.PI)))*256;
+  for(let k=Math.floor(c-width*1.1);k<=c+width*1.1;k++){
+   const f=Math.abs(k-c)/width;
+   if(f<1.1)words[base+k]=ramp[level+Math.floor(160*f)];
+  }
+ }
+ pen.putImageData(imageData,0,0);
+ ctx.save();
  ctx.globalCompositeOperation='lighter';
- ctx.globalAlpha=Number($('light').value)/100*(.92+.07*flick);
- ellipse(0,238,190,190,radial(0,238,189,[[0,'#ff9018ae'],[.22,'#ff871640'],[.55,'#f26b0d18'],[1,'#e4430000']]));
- ellipse(-2,255,76,110,radial(-2,255,76,[[0,'#ffa01f9a'],[.51,'#ff7f1517'],[1,'#fa400000']]));
- ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
- ctx.save();ctx.translate(-1,285);ctx.transform(1,0,-lean/h,1,0,0);
- const bend=2*s(t*4.8)+1.1*s(t*9.7);
- const shape='M0 0 C-26 -3 '+(-8+bend)+' -48 1 -'+h+' C'+(1+bend)+' -69 18 -36 13 -14 Q11 0 0 0Z';
- ctx.shadowColor='#ff7d00';ctx.shadowBlur=21;
- path(shape,gradient(ctx.createLinearGradient(0,0,0,-h),[[0,'#3067f43b'],[.08,'#647fdeac'],[.19,'#ffb126'],[.5,'#fff891'],[.94,'#ff9f20'],[1,'#fc611100']]));
- ctx.shadowBlur=0;
- ctx.clip(new Path2D(shape));
- const core=radial(0,-5,32,[[0,'#130e16ec'],[.26,'#31233ab8'],[.47,'#fd9f17cb'],[.76,'#fff6a4'],[1,'#fffef0']]);
- ctx.save();ctx.scale(.84,1);ctx.filter='blur(2px)';path(shape,core);ctx.restore();
+ ctx.globalAlpha=brightness;
+ const cy=286-h*.45;
+ ellipse(center,cy,189,189,radial(center,cy,188,[[0,'#ffb851bf'],[.15,'#ff9d3041'],[.37,'#ff8c231b'],[.7,'#ff620408'],[1,'#fb460000']]));
+ // Warm transmitted light and a moving reflection in the melt pool.
+ const span=[56,84,70][kind];
+ ctx.save();ctx.beginPath();ctx.rect(-span,293,span*2,190);ctx.clip();
+ ctx.fillStyle=radial(center*.72-4,289,span*1.65,[[0,'#ffc34d73'],[.52,'#ff840828'],[1,'#ff5e0000']]);
+ ctx.fillRect(-span,293,span*2,190);ctx.restore();
+ ctx.save();ctx.translate(center*1.12,298);ctx.scale(1,.16);ellipse(0,0,21,21,radial(0,0,21,[[0,'#fffdecdb'],[.45,'#ffdd836a'],[1,'#ff952100']]));ctx.restore();
+ if(kind===1){
+  ellipse(52+center*.14,300,2,.6,'#ffca7e');
+  ellipse(-69+center*.1,307,.8,6,'#ffbd7070');
+ }
+ ctx.globalAlpha=brightness*.45;
+ ctx.shadowColor='#ff9225';ctx.shadowBlur=15;ctx.drawImage(buffer,-52,135,104,152);ctx.shadowBlur=0;
+ ctx.globalAlpha=brightness*.64;
+ ctx.save();ctx.translate(center,cy);ctx.scale(.57,1);
+ ellipse(0,0,h*.65,h*.65,radial(0,0,h*.65,[[0,'#ffb93daa'],[.53,'#ff820e38'],[1,'#ff660000']]));
+ ctx.restore();ctx.restore();
+ ctx.drawImage(buffer,-52,135,104,152);
+ // Charred fibres, glowing tip and reflected light along the wick.
+ ellipse(1,294,5,.95,'#97400a88');
+ line('M1 294 Q0 280 -3 273 Q-4 269 -2 266','#251613',2.8);
+ line('M1.8 293 Q1 282 -2 274','#86431d',.55);
+ for(let j=0;j<10;j++){
+  const x=.6-j*j*.028,y=292-j*1.85;
+  line('M'+(x-1)+' '+y+'l1.8 -1.1','#c671364d',.45);
+ }
+ ctx.save();ctx.shadowColor='#ff4a00';ctx.shadowBlur=7;
+ line('M-3.1 273 Q-4.4 269 -2 266','#e5480c',2.6);
+ line('M-3.7 271 Q-3.7 267 -1.6 265.5','#ffab36',1.1);
+ ellipse(-2.1,266,1.38,1.15,'#ffcb71');
  ctx.restore();
- line('M1 290 Q2 282 -2 275 L-2 266','#381b19',3.2);
- line('M-2 274 L-2 267','#f54a0b',2);ellipse(-2,267,1.5,2,'#ffe594');
 }
 function animate(t){
- wind*=.93;frame(t);
+ frame(t);
  if(lit&&!$('still').checked&&!document.hidden)raf=requestAnimationFrame(animate);
 }
 function refresh(){
- if($('still').checked)wind=0;
+ if($('still').checked||!lit)gusts=[];
  cancelAnimationFrame(raf);kind=$('kind').selectedIndex;drawWax();animate($('still').checked?0:performance.now());
  const image=images[$('scene').selectedIndex-1];
  document.body.classList.toggle('paint',!!image);
@@ -150,12 +246,24 @@ $('choose').onclick=()=>$('options').showModal();
 $('ok').onclick=()=>$('options').close();
 $('options').onclose=wake;
 $('options').oninput=refresh;
-$('toggle').onclick=()=>{lit=!lit;refresh();wake()};
+$('toggle').onclick=()=>{lit=!lit;if(lit)spark=performance.now();refresh();wake()};
 $('lamp').onclick=e=>{
+ if(e.detail&&dragged)return;
  if(!e.detail||Math.abs(e.offsetX/$('lamp').clientWidth-.5)<.19&&e.offsetY/$('lamp').clientHeight>.28)$('toggle').click();
 };
 $('lamp').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();$('toggle').click()}};
-$('lamp').onpointermove=e=>{if(!$('still').checked)wind=Math.max(-16,Math.min(16,wind+e.movementX*.16))};
+let startX=null,lastX=null,dragged=false;
+$('lamp').onpointerdown=e=>{startX=lastX=e.clientX;dragged=false};
+$('lamp').onpointermove=e=>{
+ if(!lit||$('still').checked)return;
+ const dx=e.clientX-(lastX??e.clientX);lastX=e.clientX;
+ if(e.buttons&&startX!==null&&Math.abs(e.clientX-startX)>6)dragged=true;
+ const box=$('lamp').getBoundingClientRect();
+ if(!dx||Math.abs(e.clientY-box.top-box.height*.42)>box.height*.23)return;
+ gusts.push({time:performance.now()/1000,force:Math.max(-19,Math.min(19,dx*.64))});
+ if(gusts.length>40)gusts.shift();
+};
+$('lamp').onpointerleave=()=>{lastX=null};
 document.addEventListener('pointerdown',wake);
 document.addEventListener('pointerup',()=>setTimeout(()=>{if($('controls').contains(document.activeElement))document.activeElement.blur()},100));
 document.addEventListener('visibilitychange',refresh);
