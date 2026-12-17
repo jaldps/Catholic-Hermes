@@ -36,6 +36,8 @@ with sync_playwright() as playwright:
     for language, width in [("es", 380), ("en", 320), ("pt", 390)]:
         page.set_viewport_size(dict(width=width, height=740))
         page.goto(f"{url}?lang={language}")
+        # The catalog load saves cleaned prefs; wait for it so it cannot rewrite them after the clear.
+        wait("document.getElementById('grid').children.length > 200")
         page.evaluate("localStorage.clear()")
         page.reload()
         assert page.evaluate("document.documentElement.lang") == language
