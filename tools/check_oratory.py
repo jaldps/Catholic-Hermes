@@ -1,6 +1,7 @@
 """Focused smoke checks of the bundled scene with screenshots in 3 languages x 2 orientations.
 Requires Python Playwright and Chromium. Logic without a browser: tools/check_oratory_model.js."""
 import os
+import time
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -15,6 +16,17 @@ server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler,
 Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/oratory/index.html"
 errors = []
+
+
+def wait(expression, timeout=5.0):
+    """Polls an expression through evaluate: the scene's CSP forbids the string eval behind wait_for_function."""
+    deadline = time.monotonic() + timeout
+    while not page.evaluate(expression):
+        if time.monotonic() > deadline:
+            raise AssertionError(f"timed out waiting for {expression}")
+        time.sleep(0.05)
+
+
 with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=os.environ.get("ORATORY_CHROMIUM") or None)
     page = browser.new_page()
@@ -27,17 +39,17 @@ with sync_playwright() as playwright:
         page.evaluate("localStorage.clear()")
         page.reload()
         assert page.evaluate("document.documentElement.lang") == language
-        page.wait_for_function("document.getElementById('grid').children.length > 200")
+        wait("document.getElementById('grid').children.length > 200")
         page.evaluate("Promise.all(candles.map(c=>c.decode()))")
         assert page.evaluate("!mixer.anyOn()"), "every visit starts silent"
         # Quick sound button: the burning-candle loop, then silence.
         page.click("#sound")
-        page.wait_for_function("mixer.playing('candle')==='candle'")
+        wait("mixer.playing('candle')==='candle'")
         assert page.evaluate("async()=>{const b=await mixer.loaded('candle');return b.duration>43}")
         page.click("#toggle")
-        page.wait_for_function("!mixer.playing('candle')")
+        wait("!mixer.playing('candle')")
         page.click("#toggle")
-        page.wait_for_function("mixer.playing('candle')==='candle'")
+        wait("mixer.playing('candle')==='candle'")
         page.evaluate("pauseOratory();refresh();wake()")
         assert page.evaluate("!mixer.anyOn() && !mixer.playing('candle')")
         for index in range(5):
@@ -53,28 +65,28 @@ with sync_playwright() as playwright:
         page.screenshot(path=shots / f"{language}-settings.jpg")
         # The four sound combinations, then changes on one channel with the other playing.
         page.check("#candleOn")
-        page.wait_for_function("mixer.playing('candle')")
+        wait("mixer.playing('candle')")
         page.select_option("#musicTrack", "organ")
-        page.wait_for_function("mixer.playing('candle') && mixer.playing('music')==='organ'")
+        wait("mixer.playing('candle') && mixer.playing('music')==='organ'")
         page.uncheck("#candleOn")
-        page.wait_for_function("!mixer.playing('candle') && mixer.playing('music')")
+        wait("!mixer.playing('candle') && mixer.playing('music')")
         page.uncheck("#musicOn")
-        page.wait_for_function("!mixer.playing('candle') && !mixer.playing('music')")
+        wait("!mixer.playing('candle') && !mixer.playing('music')")
         page.check("#candleOn")
         page.check("#musicOn")
-        page.wait_for_function("mixer.playing('candle') && mixer.playing('music')")
+        wait("mixer.playing('candle') && mixer.playing('music')")
         page.select_option("#musicTrack", "psalm")
         page.fill("#musicVolume", "20")
         page.fill("#candleVolume", "80")
-        page.wait_for_function("mixer.playing('candle')==='candle' && mixer.playing('music')==='psalm'")
+        wait("mixer.playing('candle')==='candle' && mixer.playing('music')==='psalm'")
         page.fill("#ambName", "Noche")
         page.click("#ambSave")
         page.click("#ok")
         page.click("#sound")
-        page.wait_for_function("!mixer.anyOn()")
+        wait("!mixer.anyOn()")
         page.click("#choose")
         page.click("#amb .use")
-        page.wait_for_function("mixer.playing('candle')==='candle' && mixer.playing('music')==='psalm'")
+        wait("mixer.playing('candle')==='candle' && mixer.playing('music')==='psalm'")
         page.evaluate("pauseOratory()")
         # Backdrop picker: search, favourite and choose Santa Rita without opening any novena.
         page.click("#current")
@@ -94,7 +106,7 @@ with sync_playwright() as playwright:
         page.screenshot(path=shots / f"{language}-landscape-backdrops.jpg")
         assert page.evaluate("oratoryBack() && oratoryBack() && !oratoryBack()")
     page.goto(url)
-    page.wait_for_function("document.getElementById('grid').children.length > 200")
+    wait("document.getElementById('grid').children.length > 200")
     assert page.evaluate("prefs.bg.includes('rita')"), "the chosen backdrop is recovered"
     page.click("#choose")
     page.select_option("#minutes", value="1")
