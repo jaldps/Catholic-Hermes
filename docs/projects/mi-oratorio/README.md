@@ -1,4 +1,8 @@
-# Mi oratorio · Fase 1
+# Mi Oratorio · Informe histórico de las fases 1 y 2
+
+> **Dirección vigente para la fase 3.** Una sección independiente con acceso exclusivo desde Explorar y selección libre de fondos, incluidos los santos de las novenas. Las rutas de Orar y Novenas descritas abajo corresponden a pruebas anteriores y deben retirarse antes de integrar. [Leer el encargo actualizado del Coordinador](../../tasks/ORATORIO-COORDINATOR-REQUEST-F3.md).
+
+## Fase 1
 
 Base de CatholicGPT en f1b0ef75 (2.6.14). Orar → Oraciones → Mi oratorio, debajo de Ayúdame a orar. La actividad privada abre una escena local con WebViewAssetLoader. Las preferencias visuales y el volumen se guardan en el dispositivo. Cada visita comienza en silencio.
 
