@@ -36,7 +36,7 @@ jobs:
       - name: Model and page checks
         run: |
           node tools/check_oratory_model.js
-          npm install --no-save --prefix "$RUNNER_TEMP/jsd" jsdom@26
+          npm install --no-save --prefix "$RUNNER_TEMP/jsd" jsdom@24.1.3
           NODE_PATH="$RUNNER_TEMP/jsd/node_modules" node tools/check_oratory_dom.js
       - name: Chromium checks and screenshots
         env:

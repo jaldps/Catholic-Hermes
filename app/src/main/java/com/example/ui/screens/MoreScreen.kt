@@ -311,7 +311,11 @@ fun MoreScreen(
             Spacer(Modifier.height(design.spacing.cardGap))
         }
         item(key = "more_oratory") {
-            OratoryCard(currentLanguage)
+            Column {
+                if (search == null && !showBeginner) Spacer(Modifier.height(design.spacing.cardGap))
+                OratoryCard(currentLanguage)
+                Spacer(Modifier.height(design.spacing.cardGap))
+            }
         }
         header("discover", pick("Descubre", "Discover", "Descubra"))
         item(key = "more_discover_grid") {

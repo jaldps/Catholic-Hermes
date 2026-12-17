@@ -1,7 +1,6 @@
 """Focused smoke checks of the bundled scene with screenshots in 3 languages x 2 orientations.
 Requires Python Playwright and Chromium. Logic without a browser: tools/check_oratory_model.js."""
 import os
-import shutil
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -17,7 +16,7 @@ Thread(target=server.serve_forever, daemon=True).start()
 url = f"http://127.0.0.1:{server.server_port}/oratory/index.html"
 errors = []
 with sync_playwright() as playwright:
-    browser = playwright.chromium.launch(executable_path=shutil.which("chromium"))
+    browser = playwright.chromium.launch(executable_path=os.environ.get("ORATORY_CHROMIUM") or None)
     page = browser.new_page()
     page.on("pageerror", lambda error: errors.append(error))
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
@@ -25,6 +24,8 @@ with sync_playwright() as playwright:
     for language, width in [("es", 380), ("en", 320), ("pt", 390)]:
         page.set_viewport_size(dict(width=width, height=740))
         page.goto(f"{url}?lang={language}")
+        page.evaluate("localStorage.clear()")
+        page.reload()
         assert page.evaluate("document.documentElement.lang") == language
         page.wait_for_function("document.getElementById('grid').children.length > 200")
         page.evaluate("Promise.all(candles.map(c=>c.decode()))")
@@ -68,8 +69,10 @@ with sync_playwright() as playwright:
         page.wait_for_function("mixer.playing('candle')==='candle' && mixer.playing('music')==='psalm'")
         page.fill("#ambName", "Noche")
         page.click("#ambSave")
+        page.click("#ok")
         page.click("#sound")
         page.wait_for_function("!mixer.anyOn()")
+        page.click("#choose")
         page.click("#amb .use")
         page.wait_for_function("mixer.playing('candle')==='candle' && mixer.playing('music')==='psalm'")
         page.evaluate("pauseOratory()")

@@ -155,8 +155,13 @@ function fakeContext(log){
  await mixer.set('candle',{track:'embers'});
  assert(!log.slice(mark2).some(e=>e[2]===music),'music source untouched by candle changes');
  assert.strictEqual(mixer.playing('candle'),'embers');
- // Putting the candle out silences both but keeps their on/off; relighting brings the mix back.
- await mixer.setAudible(false,true);
+ // Putting the candle out silences only the candle channel; the music source keeps playing.
+ const drone=source('drone'),mark3=log.length;
+ await mixer.setAudible(false,false,true);
+ assert(!mixer.playing('candle')&&mixer.playing('music')==='drone');
+ assert(!log.slice(mark3).some(e=>e[2]===drone),'music untouched when the candle goes out');
+ // A hidden page silences both but keeps their on/off; coming back brings the mix back.
+ await mixer.setAudible(false,true,false);
  assert(!mixer.playing('candle')&&!mixer.playing('music'));
  assert(mixer.state.candle.on&&mixer.state.music.on);
  await mixer.setAudible(true);

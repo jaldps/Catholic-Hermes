@@ -17,6 +17,7 @@ h1{font:normal 28px Georgia,serif;margin:0}select,input[type=range]{width:59%;mi
 summary{cursor:pointer}#lamp:focus-visible{outline:2px solid #dfb56c;outline-offset:-4px}
 @media(orientation:landscape){#lamp{width:66dvh}body.paint #lamp{left:73%}body.paint #controls{left:47%}body.paint #art{width:min(54vw,60dvh);left:27%;transform:translateX(-50%);background-size:cover;mask-image:linear-gradient(to right,transparent,#000 24%,#000 76%,transparent)}}
 @media(prefers-reduced-motion:reduce){#controls{transition:none}}
+#controls{max-width:calc(100vw - 20px);flex-wrap:wrap;justify-content:center}
 #top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:max(21px,env(safe-area-inset-top)) 21px 48px;background:linear-gradient(#030717bb,transparent);transition:opacity .6s;pointer-events:none}
 #top img{width:115px}#top span{color:#fff6dd;font:19px Georgia,serif}
 body.rest #top{opacity:0}

@@ -23,11 +23,12 @@ Encargo: [ORATORIO-COORDINATOR-REQUEST-F3](../../tasks/ORATORIO-COORDINATOR-REQU
 - Textos en ES, EN y PT.
 
 ### Sonido
-- Dos canales independientes, «Sonidos de vela» y «Música de fondo», cada uno con lista, «Ninguno», activación y volumen propios. Cambiar pista o volumen en uno no interrumpe el otro. Ver [sonido.md](sonido.md) para pistas, fuentes y licencias.
+- Dos canales independientes, «Sonidos de vela» y «Música de fondo», cada uno con lista, «Ninguno», activación y volumen propios. Cambiar pista o volumen en uno no interrumpe el otro. Apagar la vela silencia solo los sonidos de vela; la música sigue hasta que se apague, se pause o termine el tiempo. Ver [sonido.md](sonido.md) para pistas, fuentes y licencias.
 
 ### Pruebas
 - `node tools/check_oratory_model.js`: catálogo, migración, datos dañados, Santa Rita, búsqueda, favoritos, ambientes, encuadre, bucle idéntico al de la fase 2 y mezclador con las cuatro combinaciones. Pasa.
 - `NODE_PATH=… node tools/check_oratory_dom.js` (jsdom): la página completa en ES, EN y PT, orden de Atrás, galería, ajustes, cuatro combinaciones de audio e independencia de canales, guardar y recuperar ambientes, pantalla encendida, silencio al pausar y al volver, movimiento reducido. Pasa.
+- El flujo `Oratory check` de GitHub ejecuta estas pruebas, `tools/check_oratory.py` en Chromium con capturas y una compilación de depuración con clave desechable en cada cambio de la integración.
 - `tools/check_oratory.py` se reescribió para elegir del catálogo, probar ambos canales y capturar ES, EN y PT en vertical y horizontal.
 
 ## Pendiente
@@ -37,4 +38,7 @@ Encargo: [ORATORIO-COORDINATOR-REQUEST-F3](../../tasks/ORATORIO-COORDINATOR-REQU
 - Refinar los bordes de la llama: necesita ver la escena renderizada.
 - Pruebas en Android físico: sesión de un minuto, rotación, TalkBack, texto grande, movimiento reducido, bloqueo, consumo, `oratory://awake`, audio, llamadas y auriculares.
 - Grabaciones de terceros libres de derechos y descargas opcionales de música: candidatas en [sonido.md](sonido.md), sin descargar.
+- Pérdida del foco de audio y desconexión de auriculares: Android no avisa a la escena, así que el sonido no se detiene solo en esos casos. Hay que probarlo en un teléfono y, si hace falta, atenderlo en `OratoryActivity`.
+- La galería carga las obras completas como miniaturas, con carga diferida. Conviene medir memoria y desplazamiento en un teléfono modesto y, si va lento, generar miniaturas pequeñas.
+- Al abrir, la escena muestra negro un instante hasta leer el catálogo.
 - Versión publicable con la firma y el paquete actuales, SHA y enlace al APK.

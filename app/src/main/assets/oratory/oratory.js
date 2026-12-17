@@ -27,9 +27,9 @@ const T={
  trackCandle:['Vela encendida','Burning candle','Vela acesa'],trackEmbers:['Brasas suaves','Soft embers','Brasas suaves'],
  trackOrgan:['Órgano sereno','Serene organ','Órgão sereno'],trackDrone:['Bordón contemplativo','Contemplative drone','Bordão contemplativo'],trackPsalm:['Salmodia modal','Modal psalmody','Salmodia modal'],
  on:['Activado','On','Ativado'],volume:['Volumen','Volume','Volume'],
- ambTitle:['Mis ambientes','My settings','Meus ambientes'],
+ ambTitle:['Mis ambientes','My ambiences','Meus ambientes'],
  ambNote:['Guarda juntos la vela, el fondo, la luz y los dos sonidos. Los favoritos, en cambio, solo marcan fondos.','Saves the candle, backdrop, light and both sounds together. Favourites only mark backdrops.','Guarda juntos a vela, o fundo, a luz e os dois sons. Os favoritos só marcam fundos.'],
- save:['Guardar','Save','Guardar'],credits:['Arte y créditos','Art and credits','Arte e créditos'],
+ save:['Guardar','Save','Salvar'],credits:['Arte y créditos','Art and credits','Arte e créditos'],
  galleryTitle:['Elegir fondo','Choose a backdrop','Escolher fundo'],
  soundError:['No se pudo reproducir el sonido.','Unable to play sound.','Não foi possível reproduzir o som.'],
  soundOn:['Sonido activado','Sound on','Som ativado'],soundOff:['Silenciar','Mute','Silenciar'],sound:['Sonido','Sound','Som']
@@ -248,7 +248,7 @@ function refresh(){
  $('lamp').style.transform='translateX(-50%) scale('+$('size').value/100+')';
  $('toggle').textContent=lit?tr('Apagar','Extinguish','Apagar'):tr('Encender','Light','Acender');
  $('lamp').ariaLabel=$('toggle').textContent+tr(' vela',' candle',' vela');
- mixer.setAudible(lit&&!document.hidden,document.hidden);
+ mixer.setAudible(lit&&!document.hidden,document.hidden,!document.hidden);
  if(window.syncAwake)syncAwake();
 }
 function wake(){

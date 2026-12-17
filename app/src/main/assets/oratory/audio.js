@@ -31,7 +31,7 @@
   const state={candle:{track:'candle',volume:60,on:false},music:{track:'none',volume:45,on:false}};
   const ch={candle:{gain:null,src:null,playing:null,rev:0},music:{gain:null,src:null,playing:null,rev:0}};
   const cache=new Map();
-  let ac=null,audible=false;
+  let ac=null;const audible={candle:false,music:false};
   function level(name){
    const s=state[name],t=TRACKS[s.track];
    return t?t.gain*Math.pow(s.volume/100,1.5):0;
@@ -60,7 +60,7 @@
   }
   async function sync(name,immediate){
    const s=state[name],c=ch[name],rev=++c.rev;
-   const want=audible&&s.on&&!!TRACKS[s.track];
+   const want=audible[name]&&s.on&&!!TRACKS[s.track];
    if(!want){fadeOut(c,immediate);return}
    if(c.playing===s.track){setLevel(name);return}
    try{
@@ -93,7 +93,8 @@
     if(!('track' in patch)&&!('on' in patch)&&s.track===before&&ch[name].src){setLevel(name);return Promise.resolve()}
     return sync(name,false);
    },
-   setAudible(on,immediate){audible=!!on;return Promise.all([sync('candle',immediate),sync('music',immediate)])},
+   // The candle channel follows the lit candle; music follows visibility only.
+   setAudible(on,immediate,music=on){audible.candle=!!on;audible.music=!!music;return Promise.all([sync('candle',immediate),sync('music',immediate)])},
    anyOn:()=>(state.candle.on&&state.candle.track!=='none')||(state.music.on&&state.music.track!=='none'),
    playing:name=>ch[name].playing,
    silenceAll(immediate){state.candle.on=false;state.music.on=false;return Promise.all([sync('candle',immediate),sync('music',immediate)])},

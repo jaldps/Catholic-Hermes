@@ -157,7 +157,7 @@ const visible=p=>[...p.$('grid').children].filter(c=>!c.hidden);
  p.$('ambName').value='Noche';click(p,p.$('ambSave'));
 
  // Putting the candle out silences; Android's pause turns sound off for the next visit.
- click(p,p.$('toggle'));await settle(p.w);assert.deepStrictEqual(playing(),[null,null]);
+ click(p,p.$('toggle'));await settle(p.w);assert.deepStrictEqual(playing(),[null,'psalm'],'putting the candle out keeps the music');
  click(p,p.$('toggle'));await settle(p.w);assert.deepStrictEqual(playing(),['candle','psalm']);
  p.run('pauseOratory()');await settle(p.w);
  assert.deepStrictEqual(playing(),[null,null]);assert(!p.run('mixer.anyOn()'));
