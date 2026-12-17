@@ -5,9 +5,40 @@
 marca y fuentes del repositorio. Se inspeccionaron los diseños de Compose y
 la evidencia disponible en Git. No se ejecutó una APK para este diagnóstico.
 
-## Cuatro maquetas
+## Alcance confirmado por el dueño
 
-| Pantalla | Vista vertical y horizontal |
+**Solo horizontal.** Para Chaty, Coordinador y Codex, conservar exactamente
+la interfaz vertical actual, su navegación y su comportamiento. Las mitades
+verticales de las cuatro primeras láminas son exploraciones descartadas.
+Comparar con capturas verticales de la app antes de integrar cada lote.
+
+## Biblia · Lectura horizontal
+
+[Lectura](renders/biblia.png) · [Concordancias abiertas](renders/biblia-concordancias.png) · [Prototipo local](biblia.html)
+
+En el [lector actual](https://github.com/jaldps/Catholic-Hermes/blob/40e39231/app/src/main/java/com/example/ui/screens/BibleScreen.kt#L1322-L1338)
+el reparto es 46 % para lectura y 54 % para estudio. La propuesta elimina
+el panel fijo a cualquier ancho horizontal, incluso a partir de 860 dp.
+El texto ocupa una sola columna centrada. Las acciones se concentran arriba.
+
+Tocar el versículo abre dos referencias bajo el texto. La lista se amplía
+bajo demanda y se cierra con ×, Atrás o un segundo toque. Se conserva el
+ancho, el tamaño de la letra y el punto de retorno. En Android, conservar
+el estudio con arcos como acción opcional y el historial al seguir una cita.
+
+La maqueta HTML usa Mt 5,3–12 y la primera pareja de citas de cada versículo
+de la Biblia Platense incluida en la app. El resto se muestra como referencias.
+Datos de `bible/bible_es.json` y `xref/xref_es.bin` en `40e39231`.
+[OpenBible.info](https://www.openbible.info/labs/cross-references/) ·
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), con numeración adaptada.
+El audio, la navegación de capítulos y el seguimiento de citas quedan ilustrados.
+Para reproducir la comprobación de ancho y posición usar `python3 render_biblia.py`
+con Playwright y Chromium. Se comprueba Mt 5,8 a 891×411, 800×360 y 640×360
+con letra normal de día y 130 % de noche.
+
+## Cuatro maquetas iniciales
+
+| Pantalla | Solo se propone la mitad horizontal |
 | --- | --- |
 | Inicio | [Render](renders/inicio.png) |
 | Novena | [Render](renders/novena.png) |
@@ -32,10 +63,8 @@ su secuencia y se desplazan dentro del lector.
 
 La especificación vigente pide un banner de **176 dp** y fuentes Plus Jakarta
 Sans, Inter y EB Garamond. El banner compacto que muestran los renders es
-la principal decisión **por aprobar**. Afectaría al componente común y a
-estas cuatro rutas en la primera fase. En horizontal se muestra una banda de
-58–64 dp incluida la barra de estado. En vertical se proponen 74 dp para
-rutas de lectura o rezo y ~106 dp para Inicio. Son metas de prototipo.
+la principal decisión **por aprobar**. Afectaría solo a la variante horizontal. En horizontal se muestra una banda de
+58–64 dp incluida la barra de estado. La altura vertical se conserva sin cambios.
 La regla de alturas y la excepción por contexto deben quedar juntas en
 `CATHOLIC1.md` y `LANDSCAPE.md` si el dueño aprueba el cambio. Las tarjetas
 conservan una superficie opaca. Oro para la acción, marfil para el rezo y

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catholic1 · Biblia horizontal</title>
+<link rel="stylesheet" href="biblia.css">
+<header class="outside">
+  <h1>Biblia horizontal</h1>
+  <button id="theme">Ver de noche</button>
+</header>
+<main id="reader" aria-label="Maqueta del lector horizontal">
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="back" viewBox="0 0 24 24"><path d="m13 5-7 7 7 7M6 12h15"/></symbol>
+      <symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="link" viewBox="0 0 24 24"><path d="M10 13.5a4.5 4.5 0 0 0 6.5.3l4-4a4.5 4.5 0 0 0-6.3-6.3L12 5.7M14 10.5a4.5 4.5 0 0 0-6.5-.3l-4 4a4.5 4.5 0 0 0 6.3 6.3l2.2-2.2"/></symbol>
+    </defs>
+  </svg>
+  <div class="banner">
+    <div class="status" aria-hidden="true">
+      <span>10:10</span>
+      <svg width="60" height="12" viewBox="0 0 60 12" fill="currentColor">
+        <path d="M1 10V8h2v2zm4 0V6h2v4zm4 0V4h2v6zm4 0V2h2v8zM20 4q7-6 14 0l-7 7z"/>
+        <rect x="40" y="1.5" width="17" height="9" rx="2" fill="none" stroke="currentColor"/>
+        <rect x="42" y="3.5" width="10" height="5" rx="1"/><path d="M59 5v2" stroke="currentColor"/>
+      </svg>
+    </div>
+    <div class="bar">
+      <button class="square" id="return" aria-label="Volver"><svg class="icon"><use href="#back"/></svg></button>
+      <img class="logo" src="assets/logo.webp" alt="Catholic1">
+      <span class="rule"></span>
+      <div class="chapter">
+        <span class="square previous" aria-hidden="true"><svg class="icon"><use href="#chevron"/></svg></span>
+        <div><strong>San Mateo 5 <svg class="icon"><use href="#chevron"/></svg></strong><small>Biblia Platense</small></div>
+        <span class="square" aria-hidden="true"><svg class="icon"><use href="#chevron"/></svg></span>
+      </div>
+      <div class="actions">
+        <button id="study" aria-label="Concordancias" aria-expanded="false"><svg class="icon"><use href="#link"/></svg><span>Concordancias</span></button>
+        <button id="size" class="square" aria-label="Cambiar tamaño del texto">Aa</button>
+        <span class="listen"><svg class="icon" viewBox="0 0 24 24"><path fill="currentColor" d="M7 5l12 7-12 7Z"/></svg><span>Escuchar</span></span>
+      </div>
+      <img class="mary" src="assets/mary.webp" alt="">
+    </div>
+  </div>
+  <article aria-label="San Mateo, capítulo 5">
+    <div id="verses"></div>
+  </article>
+  <div class="gesture"></div>
+</main>
+<footer class="outside">
+  <p>Toca un versículo para consultar sus concordancias. Ciérralas con la × o con Esc.</p>
+  <p>Maqueta de lectura · Mateo 5,3–12, Biblia Platense. Audio y cambio de capítulo ilustrativos.</p>
+  <p>Referencias de <a href="https://www.openbible.info/labs/cross-references/">OpenBible.info</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, adaptadas a la numeración de la edición.</p>
+</footer>
+<script src="pasaje.js"></script>
+<script src="biblia.js"></script>
+</html>
