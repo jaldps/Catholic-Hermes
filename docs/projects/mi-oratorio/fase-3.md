@@ -33,8 +33,7 @@ Encargo: [ORATORIO-COORDINATOR-REQUEST-F3](../../tasks/ORATORIO-COORDINATOR-REQU
 
 ## Pendiente
 
-- Compilar con Gradle. En este entorno no se pudo descargar el SDK de Android, así que los cambios en Kotlin (`MoreScreen.kt`, `OratoryActivity.kt`) no están compilados.
-- Ejecutar `tools/check_oratory.py` y las capturas en Chromium: no se pudo instalar un navegador aquí. Sin capturas no hubo crítica visual independiente; la revisión fue solo de código.
+- Revisar a ojo las capturas de ES, EN y PT en vertical y horizontal que deja `Oratory check` como artefacto «oratory-screenshots». La compilación de depuración y `tools/check_oratory.py` en Chromium pasan en ese flujo, pero la crítica independiente fue solo de código.
 - Refinar los bordes de la llama: necesita ver la escena renderizada.
 - Pruebas en Android físico: sesión de un minuto, rotación, TalkBack, texto grande, movimiento reducido, bloqueo, consumo, `oratory://awake`, audio, llamadas y auriculares.
 - Grabaciones de terceros libres de derechos y descargas opcionales de música: candidatas en [sonido.md](sonido.md), sin descargar.
