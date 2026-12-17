@@ -553,6 +553,16 @@ fun PrayersAndNovenasScreen(
                         modifier = Modifier.testTag("how_to_pray_toggle")
                     )
                 }
+                com.example.ui.design.AppListRow(
+                    currentLanguage.pick("Mi oratorio", "My oratory", "Meu oratório"),
+                    subtitle = currentLanguage.pick("Enciende una vela y recoge el corazón", "Light a candle and quiet your heart", "Acenda uma vela e recolha o coração"),
+                    leadingIcon = com.example.ui.design.AppIcons.pair(com.example.ui.design.AppIconSlot.PRAYERS).first,
+                    onClick = {
+                        context.startActivity(android.content.Intent(context, OratoryActivity::class.java)
+                            .putExtra("language", currentLanguage.code))
+                    },
+                    modifier = Modifier.testTag("nav_oratory")
+                )
             }
         }
     }

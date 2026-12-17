@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self'; base-uri 'none'">
+<link rel="icon" href="logo.webp">
+<title>Mi oratorio · Catholic1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#f9f1e3;font:15px system-ui;overflow:hidden}
+main,#art,#veil{position:fixed;inset:0;pointer-events:none}#art{background:center top/cover no-repeat;transform:scale(1.04)}#veil{background:linear-gradient(transparent 10%,#08050380 52%,#000 100%)}
+#lamp{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:min(100vw,65dvh);transform-origin:bottom center;aspect-ratio:2/3;pointer-events:auto;cursor:pointer;touch-action:none}
+canvas{width:100%;height:100%;position:absolute;inset:0}#controls{position:fixed;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;gap:8px;transition:opacity .6s;white-space:nowrap}
+button,select{border-radius:26px;padding:0 16px;background:#101927f5;color:inherit;border:1px solid #ffffff38;min-height:46px;font:inherit;cursor:pointer}
+#toggle{background:#f1d69f;color:#1e1811}body.rest #controls:not(:focus-within){opacity:0;pointer-events:none}
+dialog{max-height:90dvh;background:#111e30;color:inherit;border:1px solid #465065;width:min(390px,94vw);border-radius:24px;padding:20px}
+dialog::backdrop{background:#0007}label,header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+h1{font:normal 28px Georgia,serif;margin:0}select,input[type=range]{width:59%;min-height:44px}input{accent-color:#e7b455}a{color:#ecd197}details{font-size:13px;line-height:1.6;margin-top:18px;color:#ced7e4}
+summary{cursor:pointer}#lamp:focus-visible{outline:2px solid #dfb56c;outline-offset:-4px}
+@media(orientation:landscape){#lamp{width:66dvh}body.paint #lamp{left:73%}body.paint #controls{left:47%}body.paint #art{width:min(54vw,60dvh);left:27%;transform:translateX(-50%);background-size:cover;mask-image:linear-gradient(to right,transparent,#000 24%,#000 76%,transparent)}}
+@media(prefers-reduced-motion:reduce){#controls{transition:none}}
+#top{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:max(21px,env(safe-area-inset-top)) 21px 48px;background:linear-gradient(#030717bb,transparent);transition:opacity .6s;pointer-events:none}
+#top img{width:115px}#top span{color:#fff6dd;font:19px Georgia,serif}
+body.rest #top{opacity:0}
+#controls{gap:7px;background:#0d1827ee;border:1px solid #c5d4f333;padding:5px;border-radius:35px;align-items:center;bottom:max(25px,env(safe-area-inset-bottom))}
+#controls button{font-size:14px;display:flex;align-items:center;gap:7px;padding:0 14px;background:none;border:none}
+#controls #toggle{background:#e5b85e;color:#10213a;font-weight:600}
+#controls #swap{width:48px;padding:0;justify-content:center;border-right:1px solid #ffffff26;border-radius:0}
+#controls svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(orientation:portrait){#lamp{bottom:0;width:min(104vw,61dvh)}#veil{background:linear-gradient(#04071220,#0d061063 36%,#000 76%,black)}}
+@media(orientation:landscape){#controls,body.paint #controls{left:50%}#top{padding:14px 22px}}
+#controls #sound{width:44px;padding:0;justify-content:center;color:#ccc}
+#sound[aria-pressed=true]{color:#f2c671!important;background:#ffda8417}
+#sound[aria-pressed=true] .mute,#sound[aria-pressed=false] .waves{display:none}
+#warning{position:fixed;bottom:90px;text-align:center;width:100%}
+@media(max-width:370px){#controls button{padding:0 9px}#controls{gap:2px}#controls #swap{width:44px}}
+@media(max-width:330px){#choose svg{display:none}}
+#exit{pointer-events:auto;width:46px;height:46px;text-align:center;font:38px/40px system-ui;text-decoration:none;background:#102139;color:#fff4df;border-radius:50%}
+#top{gap:10px;padding:10px 14px 32px}
+#top img{width:98px;margin-right:auto}
+body.rest #top:focus-within{opacity:1}
+body.rest #exit{pointer-events:none}
+#options header{position:sticky;top:-20px;background:#111e30;padding:8px 0;z-index:1}
+#ok{background:#e5b85e;color:#10213a}
+#still{width:24px;height:24px;margin:10px}
+@media(max-width:360px){#top span{font-size:16px}#options{padding:14px}#options header{top:-14px}select{padding:0 6px}}
+@media(orientation:landscape){body.paint #controls{left:28%}#controls{bottom:12px}}
+@media(orientation:landscape) and (max-width:610px){body.paint #controls{left:36%}}
+.scene{display:block}.scene select{display:block;width:100%;margin-top:6px}
+#options{scroll-padding-top:80px}
+#top span,h1{font-family:system-ui;font-weight:600}
+@media(max-width:350px){h1{font-size:21px}#controls button{font-size:13px;padding:0 7px}}
+@media(prefers-reduced-motion:reduce){#top,#art,#wax{transition:none}}
+.still{min-height:48px;cursor:pointer}
+@media(max-width:390px){.kind{display:block}.kind select{display:block;width:100%;margin-top:6px}}
+@media(orientation:landscape){body.paint #art{width:min(62vw,94dvh);left:29%;mask-image:linear-gradient(to right,transparent,#000 28%,#000 62%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 28%,#000 62%,transparent)}}
+body.reduced *{transition:none !important}
+</style>
+<main><div id="art"></div><div id="veil"></div>
+<div id="lamp" role="button" tabindex="0" aria-label="Apagar vela"><canvas id="wax" width="760" height="1140"></canvas><canvas id="fire" width="760" height="1140"></canvas></div></main>
+<div id="top"><a id="exit" href="/exit" aria-label="Salir">‹</a><img alt="Catholic1" src="logo.webp"><span>Mi oratorio</span></div><div id="controls"><button id="swap" aria-label="Cambiar vela"><svg viewBox="0 0 24 24"><path d="M12 2Q6 10 12 10Q18 10 12 2ZM7 13h10v8H7zM4 21h16"/></svg></button><button id="toggle">Apagar</button><button id="sound" aria-label="Sonido de la vela" aria-pressed="false" title="Activar sonido de la vela"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q3 4 0 8M19 5q6 7 0 14"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg></button><button id="choose"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Ambiente</button></div>
+<div id="warning" role="alert" hidden>No se pudo reproducir el sonido.</div><dialog id="options">
+<header><h1>Mi oratorio</h1><button id="ok">Listo</button></header>
+<label class="kind">Vela<select id="kind"><option>Ámbar</option><option>Marfil</option><option>Cera de abeja</option><option>Votiva rubí</option><option>Cirio blanco</option></select></label>
+<label class="scene">Fondo<select id="scene"><option>Negro</option></select></label>
+<label>Oscuridad<input id="dark" type="range" value="39"></label>
+<label>Desenfoque<input id="blur" type="range" max="22" value="2"></label>
+<label>Tamaño<input id="size" type="range" min="65" max="118" value="100"></label>
+<label>Luz<input id="light" type="range" min="30" value="86"></label>
+<label>Volumen de la vela<input id="volume" type="range" value="60"></label><label>Brisa<input id="air" type="range" value="58"></label>
+<label class="still">Llama quieta<input id="still" type="checkbox"></label>
+<details><summary>Arte y créditos</summary><div id="credits"></div></details>
+</dialog>
+<script src="oratory.js"></script>
+</html>
