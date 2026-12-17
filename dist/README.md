@@ -2,6 +2,17 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.6.15
+
+[Descargar Catholic1 2.6.15](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.6.15/Catholic1-2.6.15.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **Mi oratorio en Explorar.** Una tarjeta propia abre el oratorio; ya no aparece en Orar ni en las novenas.
+- **261 fondos** con categorías, búsqueda y favoritos, incluidos los santos de las novenas, y ajustes de brillo, desenfoque, oscuridad y encuadre que protegen los rostros.
+- **Mis ambientes** guarda y recupera la vela, el fondo, la luz y los dos sonidos.
+- **Sonidos de vela y Música de fondo** por separado, con canto gregoriano grabado (*Vidi aquam* y *Sicut cervus*, Mediae Aetatis Sodalicium, CC BY 4.0) y piezas originales.
+- **Pantalla encendida** opcional en el modo libre.
+- Todavía no se ha probado en un teléfono físico.
+
 ## Catholic1 2.6.14
 
 [Descargar Catholic1 2.6.14](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.6.14/Catholic1-2.6.14.apk). También se instala desde Explorar → Ajustes → Actualizaciones.

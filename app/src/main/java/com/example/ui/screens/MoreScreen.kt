@@ -228,6 +228,8 @@ fun MoreScreen(
                         }
                     }
                     Spacer(Modifier.height(8.dp))
+                    OratoryCard(currentLanguage)
+                    Spacer(Modifier.height(8.dp))
                     AppGrid(discover, columns = 3, spacing = 8.dp, minCell = 88.dp) { entry, m ->
                         val info = studyCardInfo(entry.tag, currentLanguage)
                         LandscapeTile(
@@ -308,6 +310,13 @@ fun MoreScreen(
             }
             Spacer(Modifier.height(design.spacing.cardGap))
         }
+        item(key = "more_oratory") {
+            Column {
+                if (search == null && !showBeginner) Spacer(Modifier.height(design.spacing.cardGap))
+                OratoryCard(currentLanguage)
+                Spacer(Modifier.height(design.spacing.cardGap))
+            }
+        }
         header("discover", pick("Descubre", "Discover", "Descubra"))
         item(key = "more_discover_grid") {
             AppGrid(discover, columns = 2, spacing = 12.dp) { entry, m ->
@@ -344,6 +353,39 @@ fun MoreScreen(
 
     if (showCredits) {
         ImageCreditsSheet(currentLanguage = currentLanguage, onDismiss = { showCredits = false })
+    }
+}
+
+/**
+ * Mi oratorio's one way in: a featured card at the top of Explorar. The oratory is its own screen;
+ * Back closes its open panel first and then returns here, where the list keeps its place.
+ */
+@Composable
+private fun OratoryCard(language: AppLanguage) {
+    val context = LocalContext.current
+    val design = LocalAppDesign.current
+    val title = when (language) {
+        AppLanguage.ES -> "Mi oratorio"
+        AppLanguage.EN -> "My oratory"
+        AppLanguage.PT -> "Meu oratório"
+    }
+    val meta = when (language) {
+        AppLanguage.ES -> "Una vela, un fondo y silencio para orar"
+        AppLanguage.EN -> "A candle, a backdrop and silence for prayer"
+        AppLanguage.PT -> "Uma vela, um fundo e silêncio para rezar"
+    }
+    Box(Modifier.padding(horizontal = design.spacing.gutter)) {
+        StudyCard(
+            title = title,
+            meta = meta,
+            spokenTitle = title,
+            assetPath = "heroes/lumen/night.jpg",
+            onClick = {
+                context.startActivity(android.content.Intent(context, OratoryActivity::class.java)
+                    .putExtra("language", language.code))
+            },
+            tag = "nav_oratory_explore"
+        )
     }
 }
 
