@@ -163,7 +163,8 @@ class NarrationQueueRecoveryTest {
         assertEquals(listOf(LEADER, RESPONSE), spokenByAndroid().drop(androidBefore))
         assertTrue("no offline audio is heard", starts().isEmpty())
         assertEquals("the response is not asked of the offline voice after it failed", 1, piper.synthesized.size)
-        assertEquals(1L, NarrationTrace.value(Count.ANDROID_FALLBACKS))
+        // One per half with an offline voice read by Android (the counter's meaning, as in 2.6.15's queue).
+        assertEquals(2L, NarrationTrace.value(Count.ANDROID_FALLBACKS))
         // The chime is kept and not added to; the breath counts from the leader's real end.
         val androidStarts = at(Span.ANDROID_UTTERANCE.label, 'B')
         val androidEnds = at(Span.ANDROID_UTTERANCE.label, 'E')
