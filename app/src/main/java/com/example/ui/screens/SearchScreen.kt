@@ -103,7 +103,7 @@ fun SearchScreen(
 
     val trimmed = query.trim()
     val edition by search.activeEdition.collectAsState()
-    val ui by produceState<SearchUi>(SearchUi.Idle, trimmed, index, language, edition) {
+    val produced by produceState<SearchUi>(SearchUi.Idle, trimmed, index, language, edition) {
         if (trimmed.length < SearchIndex.MIN_QUERY_LENGTH) { value = SearchUi.Idle; return@produceState }
         // Results of another language or edition are withdrawn at once, not left up during the wait.
         val askedIn = language to edition
@@ -116,6 +116,12 @@ fun SearchScreen(
         // Bible results arrive, so a row the person (or a test) is scrolling to is removed.
         val answer = search.answer(trimmed, language, ready) ?: return@produceState
         value = SearchUi.Ready(answer.reference, answer.groups, bibleBusy = false, askedIn = askedIn)
+    }
+    // The search above only restarts after this frame is drawn; an answer asked in another language or
+    // edition is not drawn even for that frame, so it never shows under the new language.
+    val ui = produced.let { shown ->
+        if (SearchTuning.latestOnly && shown is SearchUi.Ready && shown.askedIn != null && shown.askedIn != (language to edition)) SearchUi.Building
+        else shown
     }
 
     fun groupTitle(type: SearchType) = when (type) {
