@@ -36,6 +36,8 @@ com.example.LandscapeRotationTest
 com.example.BibleReadingJourneyTest
 com.example.BibleEditionPickerTest
 com.example.MassVaticanSourceTest
+# F1C-arreglo · pista fallida, descartar antes de iniciar, callback del reproductor e inventario al volver.
+com.example.NarrationQueueRecoveryTest
 # F2B · Lectura: concordancias fuera del hilo principal, capítulos abiertos y búsqueda sin resultados obsoletos.
 com.example.CrossReferenceLoadTest
 com.example.CrossReferenceAsyncUiTest

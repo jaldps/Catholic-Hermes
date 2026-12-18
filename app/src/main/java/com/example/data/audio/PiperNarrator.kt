@@ -9,6 +9,7 @@ import android.content.res.Configuration
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Bundle
+import android.os.DeadObjectException
 import android.os.Handler
 import android.os.IBinder
 import android.os.Looper
@@ -16,6 +17,8 @@ import android.os.Message
 import android.os.Messenger
 import android.os.ParcelFileDescriptor
 import android.os.RemoteException
+import com.example.data.diagnostics.AppLog
+import com.example.data.diagnostics.LogEvent
 import com.example.data.diagnostics.NarrationTrace
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -180,9 +183,10 @@ private class PiperLink {
             val succeeded = withTimeoutOrNull(PiperNarrator.REQUEST_TIMEOUT_MS) {
                 try {
                     exchange(context, what, wav, fill)
-                } catch (_: RemoteException) {
+                } catch (_: DeadObjectException) {
                     // The send failed, so nothing reached the service: its process died before
-                    // the system told us. Bind again, once, within the same deadline.
+                    // the system told us. Bind again, once, within the same deadline. Any other
+                    // failed send (a request too large, for one) would fail again: no retry.
                     exchange(context, what, wav, fill)
                 }
             }
@@ -356,10 +360,13 @@ internal class PiperAudioPlayer(private val attributes: AudioAttributes) {
                         try {
                             playing = NarrationTrace.begin(NarrationTrace.Span.PLAYBACK)
                             it.start()
-                            onStart()
                         } catch (error: IllegalStateException) {
                             result.resumeWithException(error)
+                            return@setOnPreparedListener
                         }
+                        // The audio is playing: a failure of the caller's callback must neither cut
+                        // it (and have Android say it again) nor escape from MediaPlayer's callback.
+                        runCatching(onStart).onFailure { error -> AppLog.failure(LogEvent.TTS_PLAYBACK, error) }
                     }
                 }
                 player.setOnCompletionListener { if (result.isActive) result.resume(Unit) }
