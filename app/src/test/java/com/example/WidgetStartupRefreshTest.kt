@@ -51,8 +51,10 @@ class WidgetStartupRefreshTest {
     @Before fun reset() { StartupTrace.reset(); AppWidgets.startupRefreshInBackground = true }
     @After fun restore() { AppWidgets.startupRefreshInBackground = true; StartupTrace.reset() }
 
-    private fun place(id: Int, provider: Class<*>) =
+    private fun place(id: Int, provider: Class<*>) {
+        shadowOf(manager).setAllowedToBindAppWidgets(true)
         assertTrue(manager.bindAppWidgetIdIfAllowed(id, ComponentName(app, provider)))
+    }
 
     /** What a startup refresh leaves behind: redraw requests per provider and whether the midnight redraw is set. */
     private data class Outcome(val redraws: List<Pair<String, List<Int>>>, val midnightAlarms: Int, val onMain: Long, val passes: Long)
