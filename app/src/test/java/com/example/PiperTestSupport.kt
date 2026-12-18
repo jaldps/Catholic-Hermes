@@ -14,9 +14,16 @@ import android.os.IInterface
 import android.os.Looper
 import android.os.Message
 import android.os.Messenger
+import android.os.ParcelFileDescriptor
+import androidx.core.os.BundleCompat
+import com.example.data.audio.LiturgicalTtsManager
+import com.example.data.audio.NarrationAudioCache
 import com.example.data.audio.PiperTtsService
 import com.example.data.audio.PiperVoicePack
 import com.example.data.audio.PiperVoiceStore
+import com.example.data.audio.writeSpeechWave
+import com.example.ui.screens.NarrationFormulaCatalog
+import kotlinx.coroutines.Dispatchers
 import java.io.File
 import java.io.RandomAccessFile
 import java.lang.reflect.InvocationHandler
@@ -29,7 +36,10 @@ import java.lang.reflect.Proxy
  * runs ONNX: its timings are virtual and never a phone latency.
  */
 internal class FakePiper(app: Application) : ContextWrapper(app) {
-    data class Received(val what: Int, val id: Int, val pack: String?, val speaker: Int, val text: String, val replyTo: Messenger?)
+    data class Received(val what: Int, val id: Int, val pack: String?, val speaker: Int, val text: String, val replyTo: Messenger?) {
+        /** Where a synthesis writes its WAV (a duplicate: the caller closes its own after sending). */
+        internal var output: ParcelFileDescriptor? = null
+    }
 
     var synthMs = 0L
     var connectMs = -1L
@@ -61,6 +71,8 @@ internal class FakePiper(app: Application) : ContextWrapper(app) {
             message.what, message.arg1, data?.getString("pack"), data?.getInt("speaker", -1) ?: -1,
             data?.getString("text").orEmpty(), message.replyTo
         )
+        request.output = data?.let { BundleCompat.getParcelable(it, "output", ParcelFileDescriptor::class.java) }
+            ?.let { runCatching { it.dup() }.getOrNull() }
         received += request
         if (autoReply && request.replyTo != null) {
             main.postDelayed({ reply(request, true) }, if (request.what == PiperTtsService.SYNTHESIZE) synthMs else 0L)
@@ -69,6 +81,11 @@ internal class FakePiper(app: Application) : ContextWrapper(app) {
     })
 
     fun reply(request: Received, ok: Boolean) {
+        // Like the service: a successful synthesis leaves a valid WAV (the cache checks it).
+        request.output?.let { output ->
+            request.output = null
+            if (ok) runCatching { writeFixtureWave(output) } else runCatching { output.close() }
+        }
         runCatching { request.replyTo?.send(Message.obtain(null, if (ok) PiperTtsService.READY else 3).apply { arg1 = request.id }) }
     }
 
@@ -133,4 +150,21 @@ internal fun installFixture(store: PiperVoiceStore, pack: PiperVoicePack): File 
     File(dir, "tokens.txt").writeText("fixture")
     File(dir, pack.verificationMarker).createNewFile()
     return dir
+}
+
+/** A short valid mono PCM16 WAV at 22 050 Hz, as Piper writes (content irrelevant, no model runs). */
+internal fun writeFixtureWave(output: ParcelFileDescriptor, millis: Int = 100) {
+    val samples = FloatArray(22_050 * millis / 1_000) { i -> (kotlin.math.sin(i / 8.0) * 0.2).toFloat() }
+    ParcelFileDescriptor.AutoCloseOutputStream(output).use { writeSpeechWave(it, samples, 22_050) }
+}
+
+/**
+ * Generated audio kept in [root] with its disk work done on the calling thread, so the virtual
+ * clock of a test measures only the simulated engine and player (production uses IO threads).
+ */
+internal fun LiturgicalTtsManager.useInlineAudio(root: File): NarrationAudioCache {
+    val cache = NarrationAudioCache(root, NarrationFormulaCatalog::text, io = Dispatchers.Unconfined, disposer = { it() })
+    generatedAudio = { cache }
+    io = Dispatchers.Unconfined
+    return cache
 }

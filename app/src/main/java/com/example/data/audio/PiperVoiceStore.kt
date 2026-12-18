@@ -33,6 +33,7 @@ internal enum class PiperInstallFailure { DOWNLOAD, STORAGE, REMOVE }
 
 /** Downloads are owned by the app so they survive closing the settings sheet and rotation. */
 internal class PiperVoiceStore private constructor(context: Context) {
+    private val appContext = context.applicationContext ?: context
     private val root = File(context.noBackupFilesDir, DIRECTORY)
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val _operations = MutableStateFlow<Map<PiperVoicePack, PiperInstallState>>(emptyMap())
@@ -72,6 +73,9 @@ internal class PiperVoiceStore private constructor(context: Context) {
                     check(stage.renameTo(destination))
                 } finally {
                     stage.deleteRecursively()
+                    // Installed, repaired or left half replaced: generated audio being prepared now is
+                    // not kept, and the pack's configuration is read again before anything is stored.
+                    generatedAudio().invalidate()
                 }
             }
         }
@@ -81,7 +85,13 @@ internal class PiperVoiceStore private constructor(context: Context) {
         if (!begin(pack, PiperInstallState.Removing)) return
         scope.launch {
             perform(pack, PiperInstallFailure.REMOVE) {
-                PiperNarrator.remove { check(directory(pack).deleteRecursively()) }
+                PiperNarrator.remove {
+                    val deleted = directory(pack).deleteRecursively()
+                    generatedAudio().invalidate()
+                    check(deleted)
+                }
+                // Outside the speech lock: the removed pack's generated audio goes too.
+                generatedAudio().forget(pack)
             }
         }
     }
@@ -115,6 +125,9 @@ internal class PiperVoiceStore private constructor(context: Context) {
     internal fun publishForTest(pack: PiperVoicePack, operation: PiperInstallState?) {
         if (operation == null) _operations.update { it - pack } else update(pack, operation)
     }
+
+    /** The app's generated-audio cache, which must never outlive the files it was made from. */
+    private fun generatedAudio() = NarrationAudioCache.get(appContext)
 
     private fun update(pack: PiperVoicePack, operation: PiperInstallState) {
         _operations.update { it + (pack to operation) }

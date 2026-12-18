@@ -18,7 +18,11 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import com.example.data.models.AppLanguage
 import com.example.data.prefs.UserPreferencesStore
+import com.example.ui.screens.NarrationFormulaCatalog
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.async
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
@@ -63,6 +67,43 @@ enum class RecitationVoiceMode {
  */
 enum class VoiceAvailability { INITIALIZING, READY, MISSING_DATA, UNSUPPORTED, ENGINE_ERROR, PLAYBACK_ERROR }
 
+/**
+ * Where a recitation stands, for the screens (performance plan, F1C). [LiturgicalTtsManager.isPlaying]
+ * keeps its meaning (true from the accepted request to the real end of the last audio); this only
+ * says more about that time.
+ *
+ * - [IDLE]: nothing accepted, finished or stopped.
+ * - [ACCEPTED]: accepted and on time: the chime, the breath between leader and response, the
+ *   short wait before a voice starts, or the moment between two chunks. Never shown as a wait.
+ * - [PREPARING]: a voice should already be heard and its audio is still being made (no prayer
+ *   pause is pending). A screen shows «Preparing voice…» only when this lasts (F1D: 250 ms).
+ * - [AUDIBLE]: a voice is being heard.
+ * - [PAUSED]: interrupted (pause, call, headphones, focus); [LiturgicalTtsManager.resume] continues.
+ */
+enum class NarrationPhase { IDLE, ACCEPTED, PREPARING, AUDIBLE, PAUSED }
+
+/**
+ * What the next request will say first, given with the current one so its offline audio can be
+ * made while the current one is heard (performance plan, F1C; wired by the readers in F1D). It is
+ * a hint: nothing is said until that next request comes, and it is used only if that request
+ * starts exactly so, with the same voice, speed and language. Prepared only after the last chunk
+ * of the current request has started, so there is still one synthesis at a time and at most one
+ * chunk ready ahead; discarded on stop, pause, a change or a different request.
+ */
+class UpcomingSpeech private constructor(
+    internal val leader: String,
+    internal val response: String,
+    internal val dialogue: Boolean,
+    internal val female: Boolean
+) {
+    companion object {
+        /** The next request will be `speakSingle(text, isFemaleVoice)`. */
+        fun single(text: String, isFemaleVoice: Boolean = false) = UpcomingSpeech(text, "", dialogue = false, female = isFemaleVoice)
+        /** The next request will be `speakDialogue(leaderText, responseText)`. */
+        fun dialogue(leaderText: String, responseText: String) = UpcomingSpeech(leaderText, responseText, dialogue = true, female = false)
+    }
+}
+
 class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     // A retained Rosary holder must never keep the destroyed Activity alive.
     private val context = context.applicationContext
@@ -96,10 +137,20 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
             tts?.shutdown()
             tts = TextToSpeech(context.applicationContext, this)
         }
+        // Back from Settings, voices may have been installed or removed outside the app's own
+        // store: read the offline voices again away from the main thread and publish any change.
+        invalidateInventory(background = true)
     }
 
     private val _isPlaying = MutableStateFlow(false)
     val isPlaying: StateFlow<Boolean> = _isPlaying.asStateFlow()
+
+    /** See [NarrationPhase]. Main thread. */
+    private val _phase = MutableStateFlow(NarrationPhase.IDLE)
+    val phase: StateFlow<NarrationPhase> = _phase.asStateFlow()
+    /** A voice of the current generation is being heard / its audio is awaited past its moment. */
+    private var audible = false
+    private var awaitingAudio = false
 
     private val _currentlySpeaking = MutableStateFlow<String?>(null)
     val currentlySpeaking: StateFlow<String?> = _currentlySpeaking.asStateFlow()
@@ -128,6 +179,8 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     private var inventoryGeneration = 0
     /** Last install states seen by the manager. */
     private var lastOperations: Map<PiperVoicePack, PiperInstallState>? = null
+    /** Inventory generation the published voice options were built from. Main thread only. */
+    private var optionsGeneration = -1
     private var voiceByName: Map<String, android.speech.tts.Voice> = emptyMap()
     /** Saved picks, keyed "es.leader" / "es.response"; absent means automatic. */
     @Volatile internal var savedVoices: Map<String, String> = emptyMap()
@@ -154,7 +207,23 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
      */
     private val tracker = SpeechTracker()
     private var mixedPlayback: Job? = null
-    private var pendingAndroid: Pair<String, CompletableDeferred<Boolean>>? = null
+    /** An Android utterance inside the mixed queue: its id, its end, and what to do once it is heard. */
+    private class PendingAndroid(val id: String, val done: CompletableDeferred<Boolean>, val started: (() -> Unit)?)
+    private var pendingAndroid: PendingAndroid? = null
+
+    /**
+     * Offline audio made for the first chunk of the request announced with [UpcomingSpeech],
+     * kept across the next request's halt and used only if that request starts exactly with it.
+     */
+    private var carried: Ahead? = null
+
+    /** Where generated audio is kept (tests pass one that does its disk work inline). */
+    internal var generatedAudio: () -> NarrationAudioCache = { NarrationAudioCache.get(this.context) }
+    /** Thread for the manager's own file reads around offline audio (tests: inline). */
+    internal var io: CoroutineDispatcher = Dispatchers.IO
+    /** The verified synthesis setup of an installed pack (tests pass a fixture). Called on [io]. */
+    internal var synthesisProfile: (PiperVoicePack) -> PiperSynthesisProfile? =
+        { pack -> PiperSynthesisProfile.load(pack, PiperVoiceStore.directory(this.context, pack)) }
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
@@ -293,6 +362,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     private fun endSession() {
         sessionHandler.removeCallbacksAndMessages(null)
+        discardCarried()
         // The shared connection to the offline voice lives no longer than the session.
         PiperNarrator.sessionEnded()
         if (sleepArmed) sleepHandler.postDelayed(sleepStale, SLEEP_STALE_MS)
@@ -351,7 +421,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         val again = resumeRequest
         _interrupted.value = false
         resumeRequest = null
-        if (again != null) again() else endSession()
+        if (again != null) again() else { endSession(); updatePhase() }
     }
 
     init {
@@ -386,12 +456,16 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
                 lastOperations = operations
                 // The first value only says what was going on before this manager existed: the
                 // inventory is read when a language is set or the engine starts, not at startup.
-                // Starting a download, its progress and «installing» change no voice; an operation
-                // that ends (installed, removed or failed) or a removal that starts does.
-                if (previous != null && operations.any { (pack, state) ->
-                        state == PiperInstallState.Removing && previous[pack] != PiperInstallState.Removing ||
-                            state is PiperInstallState.Failed && previous[pack] !is PiperInstallState.Failed
-                    } || previous != null && previous.keys.any { it !in operations }
+                // A StateFlow hands over only the latest map, so states in between can be skipped
+                // (a removal that ended and a new download that began look like one change): any
+                // change of the kind of state of a pack starts a new inventory, read in the
+                // background; only download progress (Downloading to Downloading) changes nothing.
+                if (previous != null && (previous.keys + operations.keys).any { pack ->
+                        val before = previous[pack]
+                        val now = operations[pack]
+                        !(before is PiperInstallState.Downloading && now is PiperInstallState.Downloading) &&
+                            before?.javaClass != now?.javaClass
+                    }
                 ) invalidateInventory(background = true)
             }
         }
@@ -405,7 +479,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
                 override fun onStart(utteranceId: String?) {
                     NarrationTrace.count(NarrationTrace.Count.ANDROID_STARTED)
                     val id = utteranceId ?: return
-                    mainHandler.post { tracker.onStart(id); publish() }
+                    mainHandler.post { tracker.onStart(id); androidStarted(id); publish() }
                 }
 
                 override fun onDone(utteranceId: String?) {
@@ -429,11 +503,19 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         }
     }
 
+    /** An Android utterance of the current recitation is heard (pauses and older ones are not). */
+    private fun androidStarted(id: String) {
+        if (!id.startsWith("g$generation:") || !tracker.knows(id)) return
+        audible = true
+        pendingAndroid?.takeIf { it.id == id }?.started?.invoke()
+    }
+
     private fun finishAndroid(id: String, succeeded: Boolean) {
         if (!id.startsWith("g$generation:")) { NarrationTrace.count(NarrationTrace.Count.DISCARDED); return }
+        if (tracker.knows(id)) { audible = false; updatePhase() }
         val pending = pendingAndroid
-        if (pending?.first == id) {
-            pending.second.complete(succeeded)
+        if (pending?.id == id) {
+            pending.done.complete(succeeded)
         } else {
             if (succeeded) tracker.onDone(id) else reportPlaybackFailure(id)
             publish()
@@ -451,10 +533,21 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     private fun publish() {
         _isPlaying.value = tracker.playing
         _currentlySpeaking.value = tracker.speaking
+        updatePhase()
         if (sessionActive) {
             if (tracker.playing || _interrupted.value) sessionHandler.removeCallbacks(idleEnd)
             else { sessionHandler.removeCallbacks(idleEnd); sessionHandler.postDelayed(idleEnd, IDLE_GRACE_MS) }
             syncService()
+        }
+    }
+
+    private fun updatePhase() {
+        _phase.value = when {
+            _interrupted.value -> NarrationPhase.PAUSED
+            !tracker.playing -> NarrationPhase.IDLE
+            audible -> NarrationPhase.AUDIBLE
+            awaitingAudio -> NarrationPhase.PREPARING
+            else -> NarrationPhase.ACCEPTED
         }
     }
 
@@ -563,7 +656,12 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
             withContext(Dispatchers.Main.immediate) {
                 if (generation != inventoryGeneration || lang != (requestedLanguage ?: deviceLanguage())) return@withContext
                 val current = inventory
-                if (current != null && current.language == lang && current.piper == packs) return@withContext
+                if (current != null && current.language == lang && current.piper == packs) {
+                    // Already read on the main thread meanwhile (a voice was chosen): the snapshot
+                    // is right, but the options may still be those of an older inventory.
+                    if (optionsGeneration != generation || optionsLanguage != lang) updateVoiceOptions(lang)
+                    return@withContext
+                }
                 inventory = VoiceInventory(lang, generation, packs)
                 updateVoiceOptions(lang)
             }
@@ -583,6 +681,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         optionsLanguage = lang
         val code = langCode(lang)
         val piper = installedPacks(lang)
+        optionsGeneration = inventoryGeneration
         val androidReady = androidAvailability == VoiceAvailability.READY
         _availability.value = if (piper.isNotEmpty()) VoiceAvailability.READY else androidAvailability
         _isReady.value = _availability.value == VoiceAvailability.READY
@@ -636,7 +735,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
             if (response) savedVoices["$code.leader"] else voiceName,
             if (response) voiceName else null
         )
-        queueSingle(gen, "preview", sample, response, choice)
+        queueSingle(gen, "preview", sample, response, choice, upcoming = null)
     }
 
     fun setVoiceMode(mode: RecitationVoiceMode) {
@@ -653,37 +752,38 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
      * The one way every screen narrates: reads [text] in one voice with audio
      * focus, the foreground notification (play/pause/stop, lock screen), the
      * sleep timer and interruption handling. [title] names the content in the
-     * notification and lock screen (a prayer, a saint, a chapter).
+     * notification and lock screen (a prayer, a saint, a chapter). [upcoming], when the
+     * caller knows it, is what its next request will say first (see [UpcomingSpeech]).
      */
-    fun speakSingle(text: String, isFemaleVoice: Boolean = false, title: String? = null) {
+    fun speakSingle(text: String, isFemaleVoice: Boolean = false, title: String? = null, upcoming: UpcomingSpeech? = null) {
         if (text.isBlank() || !requestPlayback()) return
-        halt()
+        halt(keepCarried = true)
         _interrupted.value = false
         narrationTitle = title?.trim()?.takeIf { it.isNotEmpty() }
-        if (!beginSession(withService = true)) return
-        lastRequest = { speakSingle(text, isFemaleVoice, title) }
+        if (!beginSession(withService = true)) { discardCarried(); return }
+        lastRequest = { speakSingle(text, isFemaleVoice, title, upcoming) }
         lastText = text
         val gen = generation
         NarrationTrace.count(NarrationTrace.Count.REQUESTS, gen)
         tracker.begin(text)
         publish()
-        queueSingle(gen, "single", text, isFemaleVoice, currentChoice())
+        queueSingle(gen, "single", text, isFemaleVoice, currentChoice(), upcoming)
     }
 
     /**
      * A prayer said as leader and response. In [RecitationVoiceMode.DUAL_DIALOGUE]
      * the leader is read in one voice, then, after a breath, the response
      * in another when two voices are available. The other modes read only their half (a prayer with no
-     * response is always read in full).
+     * response is always read in full). [upcoming]: see [speakSingle].
      */
-    fun speakDialogue(leaderText: String, responseText: String, title: String? = null) {
+    fun speakDialogue(leaderText: String, responseText: String, title: String? = null, upcoming: UpcomingSpeech? = null) {
         if (leaderText.isBlank() && responseText.isBlank()) return
         if (!requestPlayback()) return
-        halt()
+        halt(keepCarried = true)
         _interrupted.value = false
         narrationTitle = title?.trim()?.takeIf { it.isNotEmpty() }
-        if (!beginSession(withService = true)) return
-        lastRequest = { speakDialogue(leaderText, responseText, title) }
+        if (!beginSession(withService = true)) { discardCarried(); return }
+        lastRequest = { speakDialogue(leaderText, responseText, title, upcoming) }
         lastText = leaderText.ifBlank { responseText }
         val gen = generation
         NarrationTrace.count(NarrationTrace.Count.REQUESTS, gen)
@@ -703,9 +803,10 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
             if (readResponse) add(VoicePart("response", responseText, response = true, choice.response))
         }
         if (parts.any { it.speaker != null }) {
-            queueMixed(gen, parts, choice.android, chime = true)
+            queueMixed(gen, parts, choice.android, chime = true, halves = halvesOf(leaderText, responseText), upcoming = upcoming)
             return
         }
+        discardCarried()
 
         // A short silence lets the chime ring before the first word.
         silence(gen, "pre", 350, flush = true)
@@ -720,22 +821,41 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     private data class VoicePart(val name: String, val text: String, val response: Boolean, val speaker: PiperSpeaker?)
 
-    private fun queueSingle(gen: Int, name: String, text: String, response: Boolean, choice: NarrationChoice) {
+    /** Both halves of a dialogue, which the generated-audio cache may recognise as a public formula. */
+    private fun halvesOf(leaderText: String, responseText: String): Pair<String, String>? =
+        if (leaderText.isNotBlank() && responseText.isNotBlank()) leaderText to responseText else null
+
+    private fun queueSingle(gen: Int, name: String, text: String, response: Boolean, choice: NarrationChoice, upcoming: UpcomingSpeech?) {
         val speaker = if (response) choice.response else choice.leader
-        if (speaker == null) queuePart(gen, name, text, response, flush = true, choice.android)
-        else queueMixed(gen, listOf(VoicePart(name, text, response, speaker)), choice.android)
+        if (speaker == null) { discardCarried(); queuePart(gen, name, text, response, flush = true, choice.android) }
+        else queueMixed(gen, listOf(VoicePart(name, text, response, speaker)), choice.android, halves = null, upcoming = upcoming)
     }
 
     /** One queue for both engines, so V. always finishes before R. starts. */
-    private fun queueMixed(gen: Int, parts: List<VoicePart>, android: VoiceChoice, chime: Boolean = false) {
+    private fun queueMixed(
+        gen: Int, parts: List<VoicePart>, android: VoiceChoice, chime: Boolean = false,
+        halves: Pair<String, String>?, upcoming: UpcomingSpeech?
+    ) {
+        if (prepareAhead) queueAhead(gen, parts, android, chime, halves, upcoming)
+        else { discardCarried(); queueInTurn(gen, parts, android, chime, halves) }
+    }
+
+    /**
+     * 2.6.15 order ([prepareAhead] off): wait, make the audio of a chunk, play it, then the next.
+     * With [audioCache] off as well this is exactly the 2.6.15 queue.
+     */
+    private fun queueInTurn(gen: Int, parts: List<VoicePart>, android: VoiceChoice, chime: Boolean, halves: Pair<String, String>?) {
         mixedPlayback = scope.launch(Dispatchers.Main.immediate) {
             try {
                 if (chime) {
                     // Off by default (PiperNarrator.prepareOnIntent): the first offline voice's
                     // model loads while the chime rings; nothing plays and the wait stays 350 ms.
-                    val first = parts.firstNotNullOfOrNull { it.speaker }
-                    if (first != null && PiperNarrator.prepareOnIntent) launch {
+                    val firstPart = parts.firstOrNull { it.speaker != null }
+                    val first = firstPart?.speaker
+                    if (firstPart != null && first != null && PiperNarrator.prepareOnIntent) launch {
                         try {
+                            // Pointless when the first half will come from stored audio.
+                            if (audioCache && storedAlready(firstPart, halves)) return@launch
                             PiperNarrator.prepare(context, first.pack)
                         } catch (cancelled: CancellationException) {
                             throw cancelled
@@ -754,7 +874,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
                         tracker.register(id, part.text)
                         tracker.onStart(id)
                         publish()
-                        val piperPlayed = part.speaker != null && usePiper && playPiper(part.speaker, text)
+                        val piperPlayed = part.speaker != null && usePiper && playPiper(gen, part, text, halves)
                         if (part.speaker != null && !piperPlayed) { usePiper = false; NarrationTrace.count(NarrationTrace.Count.ANDROID_FALLBACKS, gen, index) }
                         if (!piperPlayed && !awaitAndroid(id, text, part.response, android)) {
                             reportPlaybackFailure(id)
@@ -772,7 +892,28 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         }
     }
 
-    private suspend fun playPiper(speaker: PiperSpeaker, text: String): Boolean {
+    private suspend fun playPiper(gen: Int, part: VoicePart, text: String, halves: Pair<String, String>?): Boolean {
+        val speaker = part.speaker ?: return false
+        if (!audioCache) return playPiperTemporary(speaker, text)
+        val audio = try {
+            setAwaiting(gen, true)
+            produceAudio(keyOf(text, part, halves))
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            AppLog.failure(LogEvent.TTS_PLAYBACK, error)
+            return false
+        } catch (error: LinkageError) {
+            AppLog.failure(LogEvent.TTS_ENGINE, error)
+            return false
+        } finally {
+            setAwaiting(gen, false)
+        }
+        return playLoan(gen, audio) {}
+    }
+
+    /** 2.6.15: a temporary WAV in cacheDir, deleted as soon as it was heard. */
+    private suspend fun playPiperTemporary(speaker: PiperSpeaker, text: String): Boolean {
         val wav = try {
             File.createTempFile("piper-", ".wav", context.cacheDir)
         } catch (error: Exception) {
@@ -796,11 +937,284 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         }
     }
 
-    private suspend fun awaitAndroid(id: String, text: String, response: Boolean, choice: VoiceChoice): Boolean {
+    // ---- preparing ahead (performance plan, F1C) -----------------------------------------
+
+    /**
+     * Everything that decides the sound of one chunk of offline voice: the exact text Piper
+     * receives (after [chunk]), the speaker, the speed, the language and the half it belongs to.
+     * Audio made ahead is used only for a chunk with exactly this key; any change (speed, voice,
+     * cut) makes it be discarded and made again.
+     */
+    private data class AudioKey(
+        val text: String, val speaker: PiperSpeaker, val speed: Float, val language: AppLanguage,
+        val role: NarrationRole, val halves: Pair<String, String>?
+    )
+
+    /** Audio being made, or made, for one chunk. [taken]: its loan belongs to whoever plays it. */
+    private class Ahead(val key: AudioKey, val audio: Deferred<NarrationAudio?>) {
+        var taken = false
+    }
+
+    /** One chunk of the plan of a request, as the engine receives it. */
+    private class Segment(val part: Int, val id: String, val text: String, val response: Boolean, val speaker: PiperSpeaker?)
+
+    /** The chunks of part [index], cut at Piper's limit while the offline voice is in use, as 2.6.15 does. */
+    private fun segmentsOf(gen: Int, parts: List<VoicePart>, index: Int, usePiper: Boolean): List<Segment> {
+        val part = parts[index]
+        val limit = if (part.speaker != null && usePiper) minOf(maxInput(), PiperTtsService.MAX_TEXT) else maxInput()
+        return chunk(part.text, limit).mapIndexed { i, text -> Segment(index, "g$gen:${part.name}:$i", text, part.response, part.speaker) }
+    }
+
+    private fun keyOf(text: String, part: VoicePart, halves: Pair<String, String>?) = AudioKey(
+        text, checkNotNull(part.speaker), speedMultiplier, requestedLanguage ?: deviceLanguage(),
+        if (part.response) NarrationRole.RESPONSE else NarrationRole.LEADER, halves
+    )
+
+    /**
+     * The queue with one chunk made ahead ([prepareAhead]). The plan of the request (parts, text,
+     * voices, generation) was fixed when it was accepted. The first chunk's audio is made during
+     * the chime: it starts at 350 ms when ready by then, else as soon as it is ready (the 350 ms are
+     * not added again); with no chime it starts when ready, as before. Once a chunk is heard, the
+     * next one is made, one synthesis at a time and never more than one chunk ahead. The breath of
+     * 900 ms is counted from the real end of the leader's audio and is the only wait unless the
+     * response is still being made, in which case it starts as soon as it is ready. Highlight,
+     * counters, notification and timer move exactly when they did: never because audio is ready.
+     * A chunk whose audio could not be made is read by Android, as before, without repeating what
+     * was heard or skipping anything; a failure made ahead never stops what is being heard.
+     */
+    private fun queueAhead(
+        gen: Int, parts: List<VoicePart>, android: VoiceChoice, chime: Boolean,
+        halves: Pair<String, String>?, upcoming: UpcomingSpeech?
+    ) {
+        mixedPlayback = scope.launch(Dispatchers.Main.immediate) {
+            var usePiper = true
+            // The one chunk made ahead (or the one about to be played, until it is taken).
+            var ahead: Ahead? = null
+            fun start(key: AudioKey, part: Int) = Ahead(key, async { produceSafely(key, gen, part) })
+            fun prepareNext(next: Segment?) {
+                if (gen != generation || ahead != null) return
+                if (next == null) prepareUpcoming(gen, upcoming)
+                else if (next.speaker != null && usePiper) ahead = start(keyOf(next.text, parts[next.part], halves), next.part)
+            }
+            try {
+                var segments = segmentsOf(gen, parts, 0, usePiper)
+                val first = segments.first()
+                val adopted = carried
+                carried = null
+                if (first.speaker != null) {
+                    val key = keyOf(first.text, parts[0], halves)
+                    ahead = if (adopted?.key == key) adopted else start(key, 0)
+                }
+                if (adopted != null && adopted !== ahead) discard(adopted)
+                if (chime) NarrationTrace.span(NarrationTrace.Span.CHIME_WAIT, gen) { NarrationTrace.pause(350, gen); delay(350) }
+                parts.forEachIndexed { index, part ->
+                    if (index > 0) {
+                        NarrationTrace.span(NarrationTrace.Span.BREATH_WAIT, gen, index) { NarrationTrace.pause(900, gen); delay(900) }
+                        segments = segmentsOf(gen, parts, index, usePiper)
+                    }
+                    val current = segments
+                    current.forEachIndexed { i, segment -> NarrationTrace.span(NarrationTrace.Span.PART, gen, index) {
+                        tracker.register(segment.id, part.text)
+                        tracker.onStart(segment.id)
+                        publish()
+                        val next = current.getOrNull(i + 1)
+                            ?: if (index + 1 < parts.size) segmentsOf(gen, parts, index + 1, usePiper).first() else null
+                        var piperPlayed = false
+                        if (segment.speaker != null && usePiper) {
+                            val key = keyOf(segment.text, part, halves)
+                            val mine = ahead?.takeIf { it.key == key } ?: run { discard(ahead); start(key, index) }
+                            ahead = mine
+                            val audio = awaitAudio(gen, index, mine)
+                            ahead = null
+                            piperPlayed = audio != null && playLoan(gen, audio) { prepareNext(next) }
+                        }
+                        if (segment.speaker != null && !piperPlayed) {
+                            usePiper = false
+                            discard(ahead)
+                            ahead = null
+                            NarrationTrace.count(NarrationTrace.Count.ANDROID_FALLBACKS, gen, index)
+                        }
+                        if (!piperPlayed && !awaitAndroid(segment.id, segment.text, segment.response, android) { prepareNext(next) }) {
+                            reportPlaybackFailure(segment.id)
+                            return@launch
+                        }
+                        tracker.retirePart(segment.id)
+                    } }
+                }
+            } finally {
+                discard(ahead)
+                if (gen == generation) {
+                    audible = false
+                    awaitingAudio = false
+                    tracker.stop()
+                    publish()
+                }
+            }
+        }
+    }
+
+    /** The audio of [ahead], waiting for it only if it is not ready yet (shown as [NarrationPhase.PREPARING]). */
+    private suspend fun awaitAudio(gen: Int, part: Int, ahead: Ahead): NarrationAudio? {
+        val audio = if (ahead.audio.isCompleted) ahead.audio.getCompleted() else {
+            setAwaiting(gen, true)
+            try {
+                NarrationTrace.span(NarrationTrace.Span.AUDIO_WAIT, gen, part) { ahead.audio.await() }
+            } finally {
+                setAwaiting(gen, false)
+            }
+        }
+        ahead.taken = true
+        return audio
+    }
+
+    /** Plays a ready audio to its end and gives its loan back, also when stopped. */
+    private suspend fun playLoan(gen: Int, audio: NarrationAudio, onStart: () -> Unit): Boolean {
+        try {
+            piperPlayer.play(audio.file) {
+                if (gen == generation) {
+                    audible = true
+                    updatePhase()
+                    onStart()
+                }
+            }
+            return true
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            AppLog.failure(LogEvent.TTS_PLAYBACK, error)
+            return false
+        } finally {
+            audio.close()
+            if (gen == generation) {
+                audible = false
+                updatePhase()
+            }
+        }
+    }
+
+    private fun setAwaiting(gen: Int, waiting: Boolean) {
+        if (gen != generation) return
+        awaitingAudio = waiting
+        updatePhase()
+    }
+
+    /** Never throws but for cancellation: a failure is null, and the chunk is read by Android when its turn comes. */
+    private suspend fun produceSafely(key: AudioKey, gen: Int, part: Int): NarrationAudio? =
+        NarrationTrace.span(NarrationTrace.Span.PREPARE, gen, part) {
+            try {
+                produceAudio(key)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                AppLog.failure(LogEvent.TTS_PLAYBACK, error)
+                null
+            } catch (error: LinkageError) {
+                AppLog.failure(LogEvent.TTS_ENGINE, error)
+                null
+            }
+        }
+
+    /**
+     * The audio of one chunk on loan. With [audioCache], the halves of the public formulas the
+     * cache admits come from it ([NarrationAudioCache.obtain], identity built from the exact chunk
+     * Piper receives) and everything else is ephemeral; without it, a temporary file as in 2.6.15.
+     */
+    private suspend fun produceAudio(key: AudioKey): NarrationAudio {
+        if (!audioCache) {
+            val wav = withContext(io) { File.createTempFile("piper-", ".wav", context.cacheDir) }
+            try {
+                PiperNarrator.synthesize(context, key.speaker, key.text, key.speed, wav)
+            } catch (error: Throwable) {
+                wav.delete()
+                throw error
+            }
+            return NarrationAudio(wav, NarrationAudio.Origin.EPHEMERAL) { wav.delete() }
+        }
+        val cache = generatedAudio()
+        val identity = identityOf(key)
+        return if (identity != null) {
+            cache.obtain(identity) { file -> PiperNarrator.synthesize(context, identity.speaker, identity.text, identity.speed, file) }
+        } else {
+            cache.ephemeral { file -> PiperNarrator.synthesize(context, key.speaker, key.text, key.speed, file) }
+        }
+    }
+
+    /** The cache identity of [key] if it may be a public formula's half; the cache checks the text again. */
+    private suspend fun identityOf(key: AudioKey): NarrationAudioIdentity? {
+        val (leader, response) = key.halves ?: return null
+        return withContext(io) {
+            runCatching {
+                val formula = NarrationFormulaCatalog.match(leader, response, key.language) ?: return@runCatching null
+                val profile = synthesisProfile(key.speaker.pack) ?: return@runCatching null
+                NarrationAudioIdentity.piper(
+                    formula, key.role, key.language, key.text, key.speaker, key.speed, profile, NarrationAppBuild.stamp(context)
+                )
+            }.getOrNull()
+        }
+    }
+
+    /** True when the first chunk of [part] would come from stored audio (no model needed for it). */
+    private suspend fun storedAlready(part: VoicePart, halves: Pair<String, String>?): Boolean {
+        val text = chunk(part.text, minOf(maxInput(), PiperTtsService.MAX_TEXT)).first()
+        val identity = identityOf(keyOf(text, part, halves)) ?: return false
+        return generatedAudio().has(identity)
+    }
+
+    /** After the last chunk of a request has started: makes the first chunk the caller said comes next. */
+    private fun prepareUpcoming(gen: Int, upcoming: UpcomingSpeech?) {
+        if (upcoming == null || gen != generation) return
+        discardCarried()
+        val choice = currentChoice()
+        val part: VoicePart
+        val halves: Pair<String, String>?
+        if (upcoming.dialogue) {
+            val mode = _voiceMode.value
+            val hasResponse = upcoming.response.isNotBlank()
+            val readLeader = !hasResponse || mode != RecitationVoiceMode.FEMALE
+            val readResponse = hasResponse && mode != RecitationVoiceMode.MALE
+            part = when {
+                readLeader && upcoming.leader.isNotBlank() -> VoicePart("leader", upcoming.leader, response = false, choice.leader)
+                readResponse -> VoicePart("response", upcoming.response, response = true, choice.response)
+                else -> return
+            }
+            halves = halvesOf(upcoming.leader, upcoming.response)
+        } else {
+            if (upcoming.leader.isBlank()) return
+            part = VoicePart("single", upcoming.leader, upcoming.female, if (upcoming.female) choice.response else choice.leader)
+            halves = null
+        }
+        if (part.speaker == null) return
+        val key = keyOf(chunk(part.text, minOf(maxInput(), PiperTtsService.MAX_TEXT)).first(), part, halves)
+        carried = Ahead(key, scope.async(Dispatchers.Main.immediate) { produceSafely(key, gen, 0) })
+    }
+
+    private fun discardCarried() {
+        val held = carried ?: return
+        carried = null
+        discard(held)
+    }
+
+    /** Audio made ahead that will not be played: stopped if still being made, its loan given back if made. */
+    private fun discard(ahead: Ahead?) {
+        if (ahead == null || ahead.taken) return
+        ahead.taken = true
+        NarrationTrace.count(NarrationTrace.Count.PREPARE_DISCARDED)
+        val audio = ahead.audio
+        if (audio.isCompleted) {
+            if (!audio.isCancelled) runCatching { audio.getCompleted()?.close() }
+        } else {
+            audio.invokeOnCompletion { cause -> if (cause == null) runCatching { audio.getCompleted()?.close() } }
+            audio.cancel()
+        }
+    }
+
+    private suspend fun awaitAndroid(
+        id: String, text: String, response: Boolean, choice: VoiceChoice, started: (() -> Unit)? = null
+    ): Boolean {
         if (androidAvailability != VoiceAvailability.READY) return false
         val engine = tts ?: return false
         val signal = CompletableDeferred<Boolean>()
-        pendingAndroid = id to signal
+        pendingAndroid = PendingAndroid(id, signal, started)
         try {
             NarrationTrace.count(NarrationTrace.Count.ANDROID_QUEUED)
             val queued = runCatching {
@@ -809,7 +1223,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
             }.getOrDefault(false)
             return queued && NarrationTrace.span(NarrationTrace.Span.ANDROID_UTTERANCE) { signal.await() }
         } finally {
-            if (pendingAndroid?.first == id) pendingAndroid = null
+            if (pendingAndroid?.id == id) pendingAndroid = null
         }
     }
 
@@ -862,16 +1276,23 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     private fun maxInput(): Int =
         runCatching { TextToSpeech.getMaxSpeechInputLength() }.getOrDefault(4000).coerceAtLeast(500) - 100
 
-    /** Cancels speech only; the session (focus, service) is left for the caller to keep or end. */
-    private fun halt() {
+    /**
+     * Cancels speech only; the session (focus, service) is left for the caller to keep or end.
+     * Every audio being made or made ahead is dropped, its late result ignored and its file given
+     * back; only a new request ([keepCarried]) keeps the chunk announced for it, to check it.
+     */
+    private fun halt(keepCarried: Boolean = false) {
         generation++
         mixedPlayback?.cancel()
         mixedPlayback = null
         pendingAndroid = null
+        if (!keepCarried) discardCarried()
         piperPlayer.stop()
         mainHandler.removeCallbacksAndMessages(null)
         if (tracker.playing) NarrationTrace.count(NarrationTrace.Count.CANCELS)
         tracker.stop()
+        audible = false
+        awaitingAudio = false
         tts?.stop()
         publish()
     }
@@ -940,6 +1361,23 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
          * rebuilds the options. Nothing is stored.
          */
         @Volatile internal var inventorySnapshot = true
+
+        /**
+         * Performance plan, F1C step A. True: the offline voice makes a chunk's audio during the
+         * chime and the next chunk while the current one is heard (one synthesis at a time, at most
+         * one chunk ahead), so the chime, the 900 ms breath and the reader's 260 ms are no longer
+         * followed by the synthesis. False restores the 2.6.15 order: wait, synthesise, play.
+         * Nothing is stored: flipping it needs no data change and takes effect at the next request.
+         */
+        @Volatile internal var prepareAhead = true
+
+        /**
+         * Performance plan, F1C step B. True: offline audio goes through [NarrationAudioCache]: the
+         * halves of the public formulas it admits are kept and reused, everything else is an
+         * ephemeral file of its own directory. False restores the 2.6.15 temporary file in cacheDir.
+         * [NarrationAudioCache.enabled] turns only reuse and storage off. Nothing is migrated.
+         */
+        @Volatile internal var audioCache = true
         /** Silence after which a running sleep timer is forgotten. */
         internal const val SLEEP_STALE_MS = 2 * 60_000L
 

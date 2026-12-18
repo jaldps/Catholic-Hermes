@@ -24,3 +24,6 @@ com.example.NarrationFormulaCatalogTest
 com.example.NarrationAudioCacheTest
 com.example.NarrationAudioCacheRosaryTest
 com.example.PiperSynthesisProfileTest
+# F1C · preparación anticipada y caché conectada a la reproducción.
+com.example.NarrationPrepareAheadTest
+com.example.NarrationCachePlaybackTest

@@ -57,7 +57,10 @@ class NarrationAudioIdentityTest {
             "length scale" to identity(profile = CacheFixtures.profileEs.copy(lengthScale = 1.1f)),
             "espeak voice" to identity(profile = CacheFixtures.profileEs.copy(espeakVoice = "es-419")),
             "sample rate" to identity(profile = CacheFixtures.profileEs.copy(sampleRate = 16_000)),
-            "take" to identity(take = 1)
+            "take" to identity(take = 1),
+            // Any update or reinstall of the app: new phonemizer binary, phoneme mapping or code.
+            "app update" to identity(build = "97/2.6.16/release/1700000000000"),
+            "reinstall of the same version" to identity(build = CacheFixtures.BUILD.replaceAfterLast('/', "1700000999000"))
         )
         variants.forEach { (what, other) -> assertNotEquals(what, base.key, other.key) }
         assertEquals("all distinct", variants.size + 1, (variants.values.map { it.key } + base.key).toSet().size)
@@ -75,7 +78,7 @@ class NarrationAudioIdentityTest {
             listOf(
                 "formula", "role", "language", "variant", "text", "pack", "model", "modelSha256", "configSha256",
                 "speaker", "speed", "espeakVoice", "noiseScale", "noiseScaleW", "lengthScale", "silenceScale",
-                "sampleRate", "phonemizer", "engine", "format", "take"
+                "sampleRate", "phonemizer", "engine", "format", "build", "take"
             ),
             names
         )
@@ -86,6 +89,7 @@ class NarrationAudioIdentityTest {
         assertEquals(PiperSynthesisProfile.PHONEMIZER, all["phonemizer"])
         assertEquals(PiperSynthesisProfile.ENGINE, all["engine"])
         assertEquals(NarrationAudioIdentity.FORMAT, all["format"])
+        assertEquals(CacheFixtures.BUILD, all["build"])
     }
 
     @Test fun itNeverPrintsTheTextOrTheKey() {
@@ -99,6 +103,7 @@ class NarrationAudioIdentityTest {
         assertTrue(runCatching { identity(text = "a".repeat(261)) }.isFailure)
         assertTrue(runCatching { identity(speed = 3f) }.isFailure)
         assertTrue(runCatching { identity(speaker = PiperSpeaker(PiperVoicePack.MIRO, 0)) }.isFailure)
+        assertTrue(runCatching { identity(build = " ") }.isFailure)
     }
 
     // ---- the recorded constants still describe the synthesis code ----------------------
@@ -108,8 +113,9 @@ class NarrationAudioIdentityTest {
 
     @Test fun recordedSynthesisConstantsMatchTheSpeechProcess() {
         val native = source("src/main/java/com/example/data/audio/PiperNativeSynthesis.kt")
-        val silence = Regex("silenceScale\\s*=\\s*([0-9.]+)f").find(native)!!.groupValues[1].toFloat()
-        assertEquals(PiperSynthesisProfile.SILENCE_SCALE, silence)
+        // The speech process passes the recorded constant itself (same value, 0.65f, bit for bit).
+        assertTrue(native.contains("silenceScale = PiperSynthesisProfile.SILENCE_SCALE"))
+        assertEquals(0.65f, PiperSynthesisProfile.SILENCE_SCALE)
         assertTrue("scales come from the model definition", native.contains("noiseScale = definition.noiseScale"))
         assertTrue(native.contains("lengthScale = definition.lengthScale"))
 

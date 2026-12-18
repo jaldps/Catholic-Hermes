@@ -50,7 +50,7 @@ class NarrationAudioCacheRosaryTest {
             val formula = NarrationFormulaCatalog.match(step.leader, step.response, language) ?: continue
             for ((role, text) in listOf(NarrationRole.LEADER to step.leader, NarrationRole.RESPONSE to step.response)) {
                 val speaker = if (role == NarrationRole.LEADER) leader else response
-                val id = NarrationAudioIdentity.piper(formula, role, language, text, speaker, 1f, CacheFixtures.profileFor(language))
+                val id = NarrationAudioIdentity.piper(formula, role, language, text, speaker, 1f, CacheFixtures.profileFor(language), CacheFixtures.BUILD)
                 keys += id.key
                 requests++
                 cache.obtain(id, producer.produce).use { if (it.origin == NarrationAudio.Origin.REUSED) reused++ }
@@ -59,7 +59,7 @@ class NarrationAudioCacheRosaryTest {
         Pass(requests, producer.calls.get(), reused, keys.size)
     }
 
-    private fun newCache(name: String) = NarrationAudioCache(File(folder.root, name), NarrationFormulaCatalog::text, usableSpace = { 8L shl 30 })
+    private fun newCache(name: String) = NarrationAudioCache(File(folder.root, name), NarrationFormulaCatalog::text, usableSpace = { 8L shl 30 }, disposer = { it() })
 
     @Test fun aRosaryNeedsSixSynthesesThenNone() {
         val lines = mutableListOf<String>()

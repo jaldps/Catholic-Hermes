@@ -55,10 +55,13 @@ class NarrationAudioCacheTest {
         free: Long = plenty,
         estimate: ((com.example.data.audio.NarrationAudioIdentity) -> Long)? = null
     ) = if (estimate == null) {
-        NarrationAudioCache(root, NarrationFormulaCatalog::text, clock = clock, maxBytes = maxBytes, usableSpace = { free })
+        NarrationAudioCache(root, NarrationFormulaCatalog::text, clock = clock, maxBytes = maxBytes, usableSpace = { free }, disposer = direct)
     } else {
-        NarrationAudioCache(root, NarrationFormulaCatalog::text, clock = clock, maxBytes = maxBytes, usableSpace = { free }, estimate = estimate)
+        NarrationAudioCache(root, NarrationFormulaCatalog::text, clock = clock, maxBytes = maxBytes, usableSpace = { free }, estimate = estimate, disposer = direct)
     }
+
+    /** Deletes at once, so a test sees the file gone right after closing its loan (the app deletes on IO). */
+    private val direct: (() -> Unit) -> Unit = { it() }
 
     private fun tick() { now += 1_000 }
 
@@ -104,6 +107,50 @@ class NarrationAudioCacheTest {
         assertEquals(1, cache.usage().filesInUse)
         loans.forEach { it.close() }
         assertEquals(0, cache.usage().filesInUse)
+    }
+
+    @Test fun waitersShareTheProducersFailureAndNeverProduceAgain() = runBlocking<Unit>(Dispatchers.Default) {
+        val cache = cache()
+        val calls = AtomicInteger()
+        val dying: suspend (File) -> Unit = { file ->
+            calls.incrementAndGet()
+            delay(200)
+            file.writeBytes(ByteArray(3_000))
+            error("Piper service unavailable")
+        }
+        val id = identity()
+        val results = (1..5).map { async(Dispatchers.IO) { runCatching { cache.obtain(id, dying) } } }.awaitAll()
+        // One synthesis against the dead service, and every caller learns its failure at once
+        // (each keeps its Android fallback); nobody waits for a second attempt.
+        assertEquals(1, calls.get())
+        assertTrue(results.all { it.exceptionOrNull()?.message == "Piper service unavailable" })
+        assertEquals(emptyList<String>(), filesIn(root))
+        assertEquals(0L, cache.reservedBytes())
+        // A cancelled producer is not a failure: whoever waited produces for itself.
+        val started = CompletableDeferred<Unit>()
+        val first = launch(Dispatchers.IO) { cache.obtain(id) { started.complete(Unit); awaitCancellation() } }
+        started.await()
+        val waiter = async(Dispatchers.IO) { cache.obtain(id, CacheFixtures.Producer().produce) }
+        delay(50)
+        first.cancel()
+        waiter.await().use { assertEquals(NarrationAudio.Origin.STORED, it.origin) }
+    }
+
+    @Test fun byDefaultALoanClosedOnTheCallersThreadIsDeletedOnIo() = runBlocking<Unit> {
+        val cache = NarrationAudioCache(root, NarrationFormulaCatalog::text, clock = clock, usableSpace = { plenty })
+        val loan = cache.ephemeral(CacheFixtures.Producer().produce)
+        loan.close()
+        var waited = 0
+        while (loan.file.exists() && waited < 5_000) { delay(10); waited += 10 }
+        assertFalse(loan.file.exists())
+        // A cleared file on loan: its deletion also leaves the closing thread.
+        val stored = cache.obtain(identity(), CacheFixtures.Producer().produce)
+        assertEquals(1, cache.clear().deferredFiles)
+        stored.close()
+        waited = 0
+        while (stored.file.exists() && waited < 5_000) { delay(10); waited += 10 }
+        assertFalse(stored.file.exists())
+        assertEquals(emptyList<String>(), filesIn(root))
     }
 
     @Test fun differentSettingsAreDifferentFiles() = runBlocking<Unit> {

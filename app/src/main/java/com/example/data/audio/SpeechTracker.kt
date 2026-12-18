@@ -42,6 +42,9 @@ internal class SpeechTracker {
         lastId = id
     }
 
+    /** True when [id] is a text part of the current recitation (not a pause, not an older one). */
+    fun knows(id: String): Boolean = id in partOf
+
     /** The engine began [id]. Unknown (stale) ids are ignored. */
     fun onStart(id: String) {
         val text = partOf[id] ?: return

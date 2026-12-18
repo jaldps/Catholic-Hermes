@@ -1,5 +1,7 @@
 package com.example.data.audio
 
+import android.content.Context
+import com.example.BuildConfig
 import com.example.data.models.AppLanguage
 import org.json.JSONObject
 import java.io.File
@@ -106,6 +108,13 @@ internal class NarrationAudioIdentity private constructor(
     /** The speed handed to Piper (the narration speed preference, 0.5 to 2). */
     val speed: Float,
     val profile: PiperSynthesisProfile,
+    /**
+     * The installed build of the app ([NarrationAppBuild.stamp]). Any update or reinstall changes
+     * it, and with it every key, because the phonemizer binary (`libcatholic_phonemize.so`), the
+     * phoneme mapping of [PiperModelDefinition] and the synthesis code all ship inside the app:
+     * an update never serves audio made by an older build.
+     */
+    val build: String,
     /** Always 0 today. Reserved for several natural takes of the same half (see the F1B report). */
     val take: Int
 ) {
@@ -136,6 +145,7 @@ internal class NarrationAudioIdentity private constructor(
         field("phonemizer", PiperSynthesisProfile.PHONEMIZER)
         field("engine", PiperSynthesisProfile.ENGINE)
         field("format", FORMAT)
+        field("build", build)
         field("take", take.toString())
     }.toByteArray(Charsets.UTF_8)
 
@@ -163,13 +173,35 @@ internal class NarrationAudioIdentity private constructor(
             speaker: PiperSpeaker,
             speed: Float,
             profile: PiperSynthesisProfile,
+            build: String,
             take: Int = 0
         ): NarrationAudioIdentity {
             require(text.isNotBlank() && text.length <= PiperTtsService.MAX_TEXT)
             require(speed.isFinite() && speed in 0.5f..2f)
             require(speaker.pack.language == language)
+            require(build.isNotBlank())
             require(take >= 0)
-            return NarrationAudioIdentity(formula, role, language, text, speaker, speed, profile, take)
+            return NarrationAudioIdentity(formula, role, language, text, speaker, speed, profile, build, take)
         }
+    }
+}
+
+/**
+ * What identifies the installed build of the app for the generated-audio cache: version code and
+ * name, build type and the time the package was last installed or updated, which changes with
+ * every update and reinstall even when the version stays the same (a development build). Read once
+ * per process.
+ */
+internal object NarrationAppBuild {
+    @Volatile private var cached: String? = null
+
+    fun stamp(context: Context): String = cached ?: compute(context.applicationContext ?: context).also { cached = it }
+
+    private fun compute(context: Context): String {
+        val installed = runCatching {
+            @Suppress("DEPRECATION")
+            context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+        }.getOrDefault(0L)
+        return "${BuildConfig.VERSION_CODE}/${BuildConfig.VERSION_NAME}/${BuildConfig.BUILD_TYPE}/$installed"
     }
 }

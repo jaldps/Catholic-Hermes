@@ -63,6 +63,7 @@ class VoiceInventoryTest {
 
     private fun narrator(vararg packs: PiperVoicePack): LiturgicalTtsManager {
         val audio = LiturgicalTtsManager(piper).also { engines += it }
+        audio.useInlineAudio(File(app.cacheDir, "inventory-audio").also { installed += it })
         packs.forEach { installed += installFixture(audio.piperVoices, it) }
         audio.setLanguage(AppLanguage.ES)
         audio.onInit(TextToSpeech.SUCCESS)
@@ -95,8 +96,16 @@ class VoiceInventoryTest {
         val audio = narrator()
         val store = audio.piperVoices
         assertTrue(options(audio).none { it.startsWith("piper:") })
+        // A download that starts is a new kind of state: the voices are read once, in the
+        // background (F1C: any change of kind refreshes the inventory). Its progress reads nothing.
         NarrationTrace.reset()
-        for (percent in 0..100) {
+        store.publishForTest(PiperVoicePack.SHARVARD, PiperInstallState.Downloading(0))
+        looper.idle()
+        waitUntil("the start of the download is read once") { NarrationTrace.calls(Span.VOICE_OPTIONS) == 1L }
+        Thread.sleep(50); looper.idle()
+        assertEquals(1L, NarrationTrace.calls(Span.VOICE_OPTIONS))
+        NarrationTrace.reset()
+        for (percent in 1..100) {
             store.publishForTest(PiperVoicePack.SHARVARD, PiperInstallState.Downloading(percent))
             looper.idle()
         }
@@ -194,6 +203,23 @@ class VoiceInventoryTest {
     }
 
     @Test fun preparingDuringTheChimeIsOffByDefaultAndPlaysNothingWhenOn() {
+        // The 2.6.15 queue (F1C off): the model is loaded during the chime only with the switch.
+        // With F1C on, the first chunk is synthesised during the chime and the PREPARE is never sent.
+        LiturgicalTtsManager.prepareAhead = false
+        try { preparingDuringTheChimeInTheQueueInTurn() } finally { LiturgicalTtsManager.prepareAhead = true }
+        val audio = narrator(PiperVoicePack.SHARVARD)
+        PiperNarrator.prepareOnIntent = true
+        try {
+            val before = piper.received.size
+            audio.speakDialogue("Dios te salve, María.", "Santa María, Madre de Dios.")
+            runUntilSilent(audio)
+            assertEquals(listOf(PiperTtsService.SYNTHESIZE, PiperTtsService.SYNTHESIZE), piper.received.drop(before).map { it.what })
+        } finally {
+            PiperNarrator.prepareOnIntent = false
+        }
+    }
+
+    private fun preparingDuringTheChimeInTheQueueInTurn() {
         val audio = narrator(PiperVoicePack.SHARVARD)
         audio.speakDialogue("Dios te salve, María.", "Santa María, Madre de Dios.")
         runUntilSilent(audio)

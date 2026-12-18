@@ -4,6 +4,7 @@ import android.content.Context
 import com.example.data.diagnostics.NarrationTrace
 import com.example.data.models.AppLanguage
 import com.example.ui.screens.NarrationFormulaCatalog
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
@@ -18,6 +19,7 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import java.io.Closeable
 import java.io.File
+import java.io.FileOutputStream
 import java.io.IOException
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
@@ -101,8 +103,16 @@ internal class NarrationAudioCache(
     private val usableSpace: (File) -> Long = { it.usableSpace },
     private val io: CoroutineDispatcher = Dispatchers.IO,
     /** Bytes reserved for one preparation until its real size is known. */
-    private val estimate: (NarrationAudioIdentity) -> Long = { estimateBytes(it) }
+    private val estimate: (NarrationAudioIdentity) -> Long = { estimateBytes(it) },
+    /**
+     * Runs the deletion of a file whose loan was closed. A loan is usually closed on the main
+     * thread when playback ends, so by default the file is deleted on [io], never by the caller.
+     * Tests pass a direct runner to observe the deletion at once.
+     */
+    disposer: ((() -> Unit) -> Unit)? = null
 ) {
+    private val background = CoroutineScope(SupervisorJob() + io)
+    private val dispose: (() -> Unit) -> Unit = disposer ?: { work -> background.launch { work() } }
     /** Off: nothing is reused or stored; existing files stay until cleared or evicted. */
     @Volatile var enabled: Boolean = true
 
@@ -117,12 +127,13 @@ internal class NarrationAudioCache(
         var doomed = false
     }
 
-    private class Claim(val done: CompletableDeferred<Unit>, val mine: Boolean)
+    /** One preparation per key: waiters learn its failure (null: stored or cancelled, look again). */
+    private class Claim(val done: CompletableDeferred<Throwable?>, val mine: Boolean)
 
     private val lock = Any()
     private val entries = HashMap<String, Entry>()
     private val doomed = HashSet<Entry>()
-    private val preparing = HashMap<String, CompletableDeferred<Unit>>()
+    private val preparing = HashMap<String, CompletableDeferred<Throwable?>>()
     private var usedBytes = 0L
     private var reservedBytes = 0L
     private var generation = 0L
@@ -153,18 +164,28 @@ internal class NarrationAudioCache(
             reuse(identity)?.let { return it }
             val claim = synchronized(lock) {
                 preparing[identity.key]?.let { Claim(it, mine = false) }
-                    ?: CompletableDeferred<Unit>().also { preparing[identity.key] = it }.let { Claim(it, mine = true) }
+                    ?: CompletableDeferred<Throwable?>().also { preparing[identity.key] = it }.let { Claim(it, mine = true) }
             }
             if (!claim.mine) {
-                claim.done.await()
+                // The producer failed (dead speech service, timeout, corrupt twice): the same
+                // failure reaches this caller at once, which keeps its Android fallback, instead
+                // of producing again against a service that just failed. Cancelled or stored:
+                // look again (reuse, or produce for this caller).
+                claim.done.await()?.let { throw it }
                 continue
             }
+            var failure: Throwable? = null
             try {
                 NarrationTrace.count(NarrationTrace.Count.CACHE_MISSES)
                 return prepare(identity, produce)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Throwable) {
+                failure = error
+                throw error
             } finally {
                 synchronized(lock) { if (preparing[identity.key] === claim.done) preparing.remove(identity.key) }
-                claim.done.complete(Unit)
+                claim.done.complete(failure)
             }
         }
     }
@@ -185,7 +206,7 @@ internal class NarrationAudioCache(
                 val valid = withContext(io) { inspectWav(file, 0, MIN_DATA_BYTES, Long.MAX_VALUE) }
                 if (!valid) continue
                 handedOver = true
-                return NarrationAudio(file, NarrationAudio.Origin.EPHEMERAL) { file.delete() }
+                return NarrationAudio(file, NarrationAudio.Origin.EPHEMERAL) { dispose { file.delete() } }
             } finally {
                 if (!handedOver) withContext(NonCancellable + io) { file.delete() }
             }
@@ -244,6 +265,13 @@ internal class NarrationAudioCache(
             }
         }
     }
+
+    /**
+     * True when [identity] would be served from storage right now (admitted, cache on, an entry
+     * indexed). A hint only, for deciding whether to warm the speech model: [obtain] still validates.
+     */
+    fun has(identity: NarrationAudioIdentity): Boolean =
+        loaded && usable && enabled && synchronized(lock) { entries.containsKey(identity.key) } && isAdmitted(identity)
 
     /** Bytes reserved by preparations in progress (tests). */
     internal fun reservedBytes(): Long = synchronized(lock) { reservedBytes }
@@ -346,14 +374,16 @@ internal class NarrationAudioCache(
         }
     }
 
+    /** A loan closed, often on the main thread: the bookkeeping is immediate, a deletion goes to [dispose]. */
     private fun release(entry: Entry) {
-        synchronized(lock) {
+        val delete = synchronized(lock) {
             entry.borrows--
-            if (entry.doomed && entry.borrows == 0) {
-                entry.file.delete()
-                deletionMarker(entry.file).delete()
-                doomed.remove(entry)
-            }
+            (entry.doomed && entry.borrows == 0).also { if (it) doomed.remove(entry) }
+        }
+        // The marker goes last, so a process killed in between still deletes the file at the next start.
+        if (delete) dispose {
+            entry.file.delete()
+            deletionMarker(entry.file).delete()
         }
     }
 
@@ -440,7 +470,10 @@ internal class NarrationAudioCache(
         var lease: NarrationAudio? = null
         try {
             withContext(io) {
-                lease = NarrationTrace.span(NarrationTrace.Span.CACHE) { publishLocked(identity, temporary, generationAtStart, reserved) }
+                // The producer closed its descriptor; make the bytes durable before the rename makes
+                // them visible, so a power loss never leaves a stored file with a torn body.
+                val synced = runCatching { FileOutputStream(temporary, true).use { it.fd.sync() } }.isSuccess
+                lease = NarrationTrace.span(NarrationTrace.Span.CACHE) { publishLocked(identity, temporary, generationAtStart, reserved, synced) }
                 afterPublish?.invoke()
             }
         } catch (error: Throwable) {
@@ -450,11 +483,11 @@ internal class NarrationAudioCache(
         return checkNotNull(lease)
     }
 
-    private fun publishLocked(identity: NarrationAudioIdentity, temporary: File, generationAtStart: Long, reserved: Long): NarrationAudio {
-        val ephemeralLoan = NarrationAudio(temporary, NarrationAudio.Origin.EPHEMERAL) { temporary.delete() }
+    private fun publishLocked(identity: NarrationAudioIdentity, temporary: File, generationAtStart: Long, reserved: Long, synced: Boolean): NarrationAudio {
+        val ephemeralLoan = NarrationAudio(temporary, NarrationAudio.Origin.EPHEMERAL) { dispose { temporary.delete() } }
         synchronized(lock) {
             val bytes = temporary.length()
-            if (generationAtStart != generation || !enabled || bytes > maxEntryBytes) return ephemeralLoan
+            if (!synced || generationAtStart != generation || !enabled || bytes > maxEntryBytes) return ephemeralLoan
             // The own reservation is still counted in reservedBytes: replace it by the real size.
             if (!evictLocked(maxBytes - bytes + reserved)) return ephemeralLoan
             val file = File(root, "${identity.packTag}-${identity.key}-${nonce()}.wav")
