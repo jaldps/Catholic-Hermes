@@ -101,6 +101,8 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
@@ -140,6 +142,7 @@ import com.example.ui.design.appSafeInsets
 import com.example.ui.design.rememberPanelBack
 import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppHideTabBar
+import com.example.ui.design.appPreparingRing
 import com.example.ui.design.AppGlassIconButton
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
@@ -1204,13 +1207,10 @@ fun RosaryScreen(
         audio.setLanguage(lang)
         // «Santo Rosario · Misterios gozosos» / «Coronilla · Inicio», as the notification title.
         val title = spec.notificationName(lang) + " · " + section.title
-        if (s.response.isBlank()) {
-            val announcement = s.mysteryReflection?.let { reflection ->
-                listOfNotNull(s.leader, reflection.author.get(lang) + ". " + reflection.quote.get(lang), s.meditation)
-                    .joinToString("\n\n")
-            }
-            audio.speakSingle(announcement ?: s.narration, title = title)
-        } else audio.speakDialogue(s.leader, s.response, title)
+        // Only called for the step on screen while praying aloud ([narrateCurrent]): the next step's
+        // words go with it, so its voice can be made while this one is heard. A hint only: the next
+        // step is spoken when the person goes to it, as before.
+        audio.speakStep(s, guide.steps.getOrNull(index + 1), lang, title, speaking = voiceHolder.controller.isSpeaking)
     }
 
     // Pray-aloud mode: an explicit state machine (see RosaryNarration.kt).
@@ -1377,6 +1377,8 @@ fun RosaryScreen(
             if (labelInDecade && !landscape) Text(where, style = style, color = p.textSecondary)
         }
     }
+    // «Preparando voz…» only after 250 ms of waiting for a voice (never during the chime or the breath).
+    val preparingVoice = com.example.ui.components.rememberVoicePreparing(audio, narration.isSpeaking)
     val transport: @Composable () -> Unit = {
         Column(Modifier.fillMaxWidth().background(p.canvas).testTag("prayer_transport")
             .padding(bottom = if (landscape) 0.dp else insets.calculateBottomPadding() + 2.dp)) {
@@ -1384,6 +1386,7 @@ fun RosaryScreen(
             if (c1l) Box(Modifier.padding(start = 12.dp, end = 48.dp)) { AppDivider() } else AppDivider()
             CatholicRosaryTransport(
                 lang, spec, narration.isSpeaking, index > 0, index < guide.steps.lastIndex,
+                preparing = preparingVoice,
                 onPrevious = { go(index - 1) }, onNext = { go(index + 1) },
                 onRestart = { restart() },
                 onAudio = { view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP); toggleNarration() },
@@ -2204,7 +2207,9 @@ private fun MysteryReflection(reflection: RosaryMysteryReflection, lang: AppLang
 private fun CatholicRosaryTransport(
     lang: AppLanguage, spec: DevotionSpec, playing: Boolean, canPrevious: Boolean, canNext: Boolean,
     onPrevious: () -> Unit, onNext: () -> Unit, onAudio: () -> Unit, onOptions: () -> Unit,
-    onRestart: () -> Unit, nextHeight: Dp = 48.dp
+    onRestart: () -> Unit, nextHeight: Dp = 48.dp,
+    /** A voice has been awaited for 250 ms: the same key says so and still pauses at once. */
+    preparing: Boolean = false
 ) {
     val palette = LocalAppDesign.current.palette
     BoxWithConstraints(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 3.dp)) {
@@ -2215,13 +2220,21 @@ private fun CatholicRosaryTransport(
                 "rosary_restart_button", canPrevious, false, false, onRestart, Modifier.size(48.dp))
             CatholicTransportKey(Icons.Rounded.SkipPrevious, lang.pick("Anterior", "Back", "Anterior"),
                 spec.prevTag, canPrevious, false, showLabels, onPrevious, Modifier.weight(1f))
+            val waiting = preparing && playing
+            val preparingLabel = com.example.ui.components.preparingVoiceLabel(lang)
             CatholicTransportKey(if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                 if (playing) lang.pick("Pausar", "Pause", "Pausar") else lang.pick("Escuchar", "Listen", "Ouvir"),
                 spec.audioTag, true, false, showLabels, onAudio,
                 Modifier.weight(1f).semantics {
-                    stateDescription = if (playing) lang.pick("Rezando en voz alta", "Praying aloud", "Rezando em voz alta")
-                        else lang.pick("En silencio", "Silent", "Em silêncio")
-                })
+                    stateDescription = when {
+                        waiting -> preparingLabel
+                        playing -> lang.pick("Rezando en voz alta", "Praying aloud", "Rezando em voz alta")
+                        else -> lang.pick("En silencio", "Silent", "Em silêncio")
+                    }
+                    if (waiting) liveRegion = LiveRegionMode.Polite
+                },
+                shownLabel = if (waiting) preparingLabel else null,
+                preparing = waiting)
             CatholicTransportKey(Icons.Rounded.SkipNext, lang.pick("Siguiente", "Next", "Seguinte"),
                 spec.nextTag, canNext, true, showLabels, onNext, Modifier.weight(1f).heightIn(min = nextHeight))
             Box(Modifier.size(48.dp).lumenPress(onOptions)
@@ -2237,7 +2250,11 @@ private fun CatholicRosaryTransport(
 @Composable
 private fun CatholicTransportKey(
     icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, tag: String,
-    enabled: Boolean, primary: Boolean, showLabel: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier
+    enabled: Boolean, primary: Boolean, showLabel: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier,
+    /** Visible words in place of [label] (the action, still read by TalkBack). */
+    shownLabel: String? = null,
+    /** Draws the preparing ring around the icon, outside the layout. */
+    preparing: Boolean = false
 ) {
     val p = LocalAppDesign.current.palette
     val ink = if (!enabled) p.inkQuiet else if (primary) p.onAction else p.textPrimary
@@ -2250,10 +2267,11 @@ private fun CatholicTransportKey(
             .padding(horizontal = 6.dp),
         horizontalArrangement = Arrangement.Center, verticalAlignment = Alignment.CenterVertically
     ) {
-        Icon(icon, null, tint = ink, modifier = Modifier.size(22.dp))
+        Icon(icon, null, tint = ink, modifier = Modifier.size(22.dp)
+            .appPreparingRing(preparing, p.accent).then(if (preparing) Modifier.testTag("rosary_preparing_voice") else Modifier))
         if (showLabel) {
             Spacer(Modifier.width(4.dp))
-            Text(label, style = LocalAppTextStyles.current.caption, color = ink, maxLines = 1,
+            Text(shownLabel ?: label, style = LocalAppTextStyles.current.caption, color = ink, maxLines = 1,
                 overflow = TextOverflow.Ellipsis, modifier = Modifier.clearAndSetSemantics {})
         }
     }
