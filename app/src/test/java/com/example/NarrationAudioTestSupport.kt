@@ -38,8 +38,12 @@ internal object CacheFixtures {
         speed: Float = 1f,
         text: String = NarrationFormulaCatalog.text(formula, role, language)!!,
         profile: PiperSynthesisProfile = profileFor(language),
+        build: String = BUILD,
         take: Int = 0
-    ) = NarrationAudioIdentity.piper(formula, role, language, text, speaker, speed, profile, take)
+    ) = NarrationAudioIdentity.piper(formula, role, language, text, speaker, speed, profile, build, take)
+
+    /** A fictitious installed build of the app (the real one comes from NarrationAppBuild). */
+    const val BUILD = "96/2.6.15/debug/1700000000000"
 
     /** Writes a real Piper-format WAV (the app's own writer) of [seconds] seconds. */
     fun writeWav(file: File, seconds: Double = 1.0, rate: Int = 22_050) {

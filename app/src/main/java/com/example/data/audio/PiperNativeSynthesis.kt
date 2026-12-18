@@ -29,7 +29,7 @@ internal object PiperNativeSynthesis {
             val model = engineFor(speaker.pack, files)
             val ipa = NarrationTrace.span(NarrationTrace.Span.PHONEMES) { PiperPhonemes.convert(context, model.definition.voice, text) }
                 .map(model.definition::phonemeCodepoints).toTypedArray()
-            val config = GenerationConfig(sid = speaker.id, speed = speed, silenceScale = 0.65f, phonemeCodepoints = ipa)
+            val config = GenerationConfig(sid = speaker.id, speed = speed, silenceScale = PiperSynthesisProfile.SILENCE_SCALE, phonemeCodepoints = ipa)
             // Sherpa 2.0.3's JNI callback looks for a specialized invoke(FloatArray)
             // method that is absent from Kotlin's invokedynamic lambdas on Android.
             val audio = NarrationTrace.span(NarrationTrace.Span.INFERENCE) { model.tts.generateWithConfig("", config) }
