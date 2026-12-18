@@ -72,8 +72,21 @@ object ImageCredits {
     /** Folders whose art is credited, in the order the sheet lists them. */
     val folders = listOf("heroes/lumen", "heroes/mysteries", "heroes/viacrucis")
 
-    fun load(context: Context): List<ImageCreditGroup> = folders.mapNotNull { folder ->
+    /** The bundled manifests cannot change while the process lives: read once, then reused. */
+    @Volatile private var loaded: List<ImageCreditGroup>? = null
+
+    fun load(context: Context): List<ImageCreditGroup> {
+        if (!com.example.ui.design.UiPerf.cacheImageCredits) return read(context)
+        loaded?.let { return it }
+        return read(context).also { loaded = it }
+    }
+
+    /** Tests only: forget the credits read so far. */
+    internal fun resetForTest() { loaded = null }
+
+    private fun read(context: Context): List<ImageCreditGroup> = folders.mapNotNull { folder ->
         val json = runCatching {
+            com.example.ui.design.UiPerf.manifestOpens.incrementAndGet()
             JSONObject(context.assets.open("$folder/manifest.json").bufferedReader().use { it.readText() })
         }.getOrNull() ?: return@mapNotNull null
         val credits = json.keys().asSequence().mapNotNull { file ->

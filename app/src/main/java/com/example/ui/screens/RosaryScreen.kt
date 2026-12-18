@@ -164,6 +164,7 @@ import com.example.ui.design.AppSheet
 import com.example.ui.design.lumenGlass
 import com.example.ui.design.lumenPress
 import com.example.ui.design.rememberAssetBitmap
+import com.example.ui.design.PrepareNextAssetBitmap
 import com.example.ui.design.rememberFirstAsset
 import com.example.ui.design.rememberHeroMeta
 import com.example.ui.theme.LocalAppDesign
@@ -1023,6 +1024,9 @@ private fun mysteryArt(type: RosaryMysteryType, decade: Int): String {
 
 private const val MercyArt = "heroes/mysteries/divine_mercy.jpg"
 
+/** Decoded width of the guide's painting thumbnail. */
+private const val ArtThumbWidthPx = 240
+
 /** Title, artist and date of a bundled painting, from its folder's manifest. */
 private data class ArtCredit(val title: String, val artist: String, val year: String)
 
@@ -1264,6 +1268,9 @@ fun RosaryScreen(
         else -> MercyArt
     }
     val artPath = rememberFirstAsset(artCandidate, if (isRosary) "heroes/lumen/rosary.jpg" else "heroes/divine_mercy.jpg", "heroes/mary_statue.jpg")
+    // The next mystery's painting, prepared quietly once this one is on screen (the voice goes first).
+    val nextArtDecade = if (isRosary) (step.section - 1).coerceIn(0, guide.decadeCount - 1) + 1 else -1
+    PrepareNextAssetBitmap(artPath, if (nextArtDecade in 1 until guide.decadeCount) mysteryArt(selectedMysteryType, nextArtDecade) else null, ArtThumbWidthPx)
     // A decade's label is the mystery (title and fruit); the opening, the
     // closing and every part of the chaplet are named by the part itself.
     val labelInDecade = isRosary && step.section in 1..guide.decadeCount
@@ -2348,7 +2355,7 @@ private fun MysteriesSheet(
 }
 
 @Composable
-internal fun ArtThumb(path: String, modifier: Modifier, maxWidthPx: Int = 240, topPortrait: Boolean = false) {
+internal fun ArtThumb(path: String, modifier: Modifier, maxWidthPx: Int = ArtThumbWidthPx, topPortrait: Boolean = false) {
     val p = LocalAppDesign.current.palette
     val bitmap = rememberAssetBitmap(path, maxWidthPx)
     val meta = rememberHeroMeta(path)
