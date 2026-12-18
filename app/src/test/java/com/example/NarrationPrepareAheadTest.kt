@@ -181,7 +181,7 @@ class NarrationPrepareAheadTest {
         advance(350 + PLAY_MS.toLong())
         assertEquals(listOf(350L), starts())
         assertEquals(listOf(350L + PLAY_MS), ends())
-        assertEquals(3, piper.synthesized.size)
+        assertEquals("this step's two halves were asked for", 4, piper.synthesized.size)
         advance(900)
         assertEquals("after the breath, waiting for the response", NarrationPhase.PREPARING, audio.phase.value)
         assertEquals(1, starts().size)
