@@ -155,8 +155,10 @@ class NarrationQueueRecoveryTest {
         audio.speakDialogue(LEADER, RESPONSE)
         looper.idle()
         piper.reply(piper.synthesized.single(), false)
-        val shown = runUntilSilent(audio)
-        assertEquals(listOf(LEADER, RESPONSE), shown)
+        runUntilSilent(audio)
+        // Both halves are given their turn (the text shown for an Android utterance lasts 0 virtual
+        // ms under Robolectric, so it is checked by its spans, not by sampling what is shown).
+        assertEquals(2, at(Span.PART.label, 'B').size)
         // From the failed chunk on, Android reads the step once, as 2.6.15: nothing repeated or skipped.
         assertEquals(listOf(LEADER, RESPONSE), spokenByAndroid().drop(androidBefore))
         assertTrue("no offline audio is heard", starts().isEmpty())
@@ -280,6 +282,8 @@ class NarrationQueueRecoveryTest {
         // The reader's pause in its gap (SpeechQueue.pause stops the narrator).
         audio.stop()
         assertEquals(1L, NarrationTrace.value(Count.PREPARE_DISCARDED))
+        // The service is told on its own thread (here, the main looper).
+        looper.idle()
         assertTrue(piper.received.any { it.what == PiperTtsService.CANCEL && it.id == piper.synthesized[1].id })
         // The late answer of the engine plays nothing.
         advance(5_000)
