@@ -20,6 +20,9 @@ object UiPerf {
     /** The app shell reads save status through derived values, so an ordinary save does not recompose it. */
     @Volatile @JvmField var narrowWriteStatusReads: Boolean = true
 
+    /** Requests for the same bundled image and width share one decode instead of decoding it twice. */
+    @Volatile @JvmField var shareDecodes: Boolean = true
+
     /** The Rosary prepares the next different painting quietly once the current one is on screen. */
     @Volatile @JvmField var prefetchNextArt: Boolean = true
 

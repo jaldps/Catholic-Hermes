@@ -44,3 +44,4 @@ com.example.AppNavigationTest
 com.example.RetainedNavigationTest
 com.example.AssetImageReplacementTest
 com.example.UiShellRecompositionTest
+com.example.AssetDecodeSharingTest

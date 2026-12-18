@@ -467,16 +467,30 @@ private object HeroCache {
     private val manifests = java.util.concurrent.ConcurrentHashMap<String, JSONObject>()
     /** Bundled files cannot change while the process lives, so whether one exists is learnt once. */
     private val existence = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+    /** One lock per image and width: a second request waits for the first decode instead of repeating it. */
+    private val decoding = java.util.concurrent.ConcurrentHashMap<String, Any>()
 
     /** A bitmap already decoded and cached, or null (never decodes). Safe on the main thread. */
     fun peek(path: String, maxWidthPx: Int): ImageBitmap? = bitmaps.get("$path@$maxWidthPx")
 
-    /** Decodes (and caches) a bitmap. Blocking: call it off the main thread. */
-    fun bitmap(context: Context, path: String, maxWidthPx: Int): ImageBitmap? {
+    /**
+     * Decodes (and caches) a bitmap. Blocking: call it off the main thread. Requests for the same image and
+     * width share one decode; no request holds a job the others depend on, so cancelling one leaves the rest.
+     */
+    fun bitmap(context: Context, path: String, maxWidthPx: Int, prefetch: Boolean = false): ImageBitmap? {
         val key = "$path@$maxWidthPx"
         bitmaps.get(key)?.let { return it }
+        if (!UiPerf.shareDecodes) return decode(context, path, maxWidthPx, key, prefetch)
+        synchronized(decoding.getOrPut(key) { Any() }) {
+            bitmaps.get(key)?.let { return it }
+            return decode(context, path, maxWidthPx, key, prefetch)
+        }
+    }
+
+    private fun decode(context: Context, path: String, maxWidthPx: Int, key: String, prefetch: Boolean): ImageBitmap? {
         UiPerf.onDecode?.invoke(key)
         UiPerf.assetDecodes.incrementAndGet()
+        if (prefetch) UiPerf.prefetchDecodes.incrementAndGet()
         val decoded = runCatching {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             context.assets.open(path).use { BitmapFactory.decodeStream(it, null, bounds) }
@@ -522,6 +536,7 @@ private object HeroCache {
     /** Tests only: forget every decoded image, manifest and existence answer, as a fresh process does. */
     fun clear() {
         bitmaps.evictAll()
+        decoding.clear()
         manifests.clear()
         existence.clear()
     }

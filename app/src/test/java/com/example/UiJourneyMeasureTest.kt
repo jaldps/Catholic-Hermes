@@ -41,7 +41,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * F2C measurement: the journey Home → Pray → Rosary → back → Read → More → Home, twice, through the real
+ * F2C measurement: the journey Home → Pray → Rosary → back → Read → More → Home, four times, through the real
  * app shell. It counts, per lap, the bundled files opened only to learn whether they exist, the
  * `manifest.json` files opened, and the images decoded, plus every image decoded more than once.
  * Counts are deterministic (no timing is asserted); a short pause before each decode stands in for a
@@ -63,6 +63,9 @@ class UiJourneyMeasureTest {
     @Before fun start() {
         UiPerf.cacheAssetExistence = false
         UiPerf.cacheImageCredits = false
+        // Measured apart (AssetDecodeSharingTest, RosaryArtPrefetchTest): the journey shows the app's own requests.
+        UiPerf.shareDecodes = false
+        UiPerf.prefetchNextArt = false
         resetAssetImageCachesForTest()
         ImageCredits.resetForTest()
         UiPerf.resetCounters()
@@ -79,6 +82,8 @@ class UiJourneyMeasureTest {
         UiPerf.onDecode = null
         UiPerf.cacheAssetExistence = true
         UiPerf.cacheImageCredits = true
+        UiPerf.shareDecodes = true
+        UiPerf.prefetchNextArt = true
         narration?.release()
         contentRepository?.close()
         database?.close()
@@ -165,7 +170,5 @@ class UiJourneyMeasureTest {
         // Decoded images stay in the bounded cache: no lap after the first decodes again, with or without the change.
         assertEquals("decodes on a second lap", 0, secondOff.decodes)
         assertEquals("decodes on a later lap", 0, secondOn.decodes)
-        // Point 3 of the plan is changed only if this finds an image decoded twice at the same width.
-        assertTrue("the same image and width decoded more than once: $duplicates", duplicates.isEmpty())
     }
 }
