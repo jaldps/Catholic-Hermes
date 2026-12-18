@@ -16,10 +16,15 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -27,6 +32,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.example.data.audio.NarrationAudioCache
 import com.example.data.audio.PiperInstallState
 import com.example.data.audio.PiperInstallFailure
 import com.example.data.audio.PiperVoicePack
@@ -40,6 +46,7 @@ import com.example.ui.design.AppSecondaryButton
 import com.example.ui.design.AppTextButton
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
+import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
 
 @Composable
@@ -50,7 +57,14 @@ internal fun OfflineVoiceSettings(store: PiperVoiceStore, language: AppLanguage)
     var selected by rememberSaveable(catalogLanguage) { mutableStateOf(packs.first()) }
     val pack = selected
     val operations by store.operations.collectAsState()
-    val installed = store.isInstalled(pack)
+    // The files are checked once per install state, not at every download percent (each percent
+    // is a new state object and recomposes this card). [NarrationReaderSwitches.installedOncePerState]
+    // off restores the check at every recomposition.
+    val stateKinds = packs.map { operations[it]?.let { state -> state::class } }
+    val installedPacks = if (NarrationReaderSwitches.installedOncePerState) {
+        remember(store, packs, stateKinds) { packs.filter { store.isInstalled(it) }.toSet() }
+    } else packs.filter { store.isInstalled(it) }.toSet()
+    val installed = pack in installedPacks
     val state = operations[pack] ?: if (installed) PiperInstallState.Installed else PiperInstallState.Missing
 
     val design = LocalAppDesign.current
@@ -101,7 +115,7 @@ internal fun OfflineVoiceSettings(store: PiperVoiceStore, language: AppLanguage)
                         is PiperInstallState.Downloading -> t("Descargando", "Downloading", "Baixando") + " ${operation.progress}%"
                         PiperInstallState.Installing -> t("Instalando…", "Installing…", "Instalando…")
                         PiperInstallState.Removing -> t("Eliminando…", "Removing…", "Removendo…")
-                        else -> ready.takeIf { store.isInstalled(voice) }
+                        else -> ready.takeIf { voice in installedPacks }
                     }
                     AppMenuItem(
                         label = voice.title,
@@ -194,5 +208,98 @@ internal fun OfflineVoiceSettings(store: PiperVoiceStore, language: AppLanguage)
             onClick = { uriHandler.openUri(pack.sourceUrl) },
             modifier = Modifier.padding(top = 4.dp)
         )
+        if (NarrationReaderSwitches.generatedAudioControl) {
+            val context = LocalContext.current
+            // Read again when a voice operation starts or ends (a removed voice takes its audio with it).
+            val operationKinds = operations.mapValues { it.value::class }
+            GeneratedAudioSettings(remember(context) { NarrationAudioCache.get(context) }, language, refreshKey = operationKinds)
+        }
     }
+}
+
+/**
+ * Settings › Reading voice: how much space the prayers' generated audio takes and a way to delete
+ * it. It is not the voices: deleting it keeps every downloaded voice, and the audio is made again
+ * the next time a prayer is heard. A file being heard is deleted as soon as it ends.
+ */
+@Composable
+internal fun GeneratedAudioSettings(cache: NarrationAudioCache, language: AppLanguage, refreshKey: Any? = null) {
+    val palette = LocalAppDesign.current.palette
+    val styles = LocalAppTextStyles.current
+    val scope = rememberCoroutineScope()
+    fun t(es: String, en: String, pt: String) = when (language) {
+        AppLanguage.ES -> es
+        AppLanguage.EN -> en
+        AppLanguage.PT -> pt
+    }
+    var refresh by remember { mutableIntStateOf(0) }
+    var clearing by remember { mutableStateOf(false) }
+    var result by remember { mutableStateOf<NarrationAudioCache.Cleared?>(null) }
+    val usage by produceState<NarrationAudioCache.Usage?>(null, cache, refresh, refreshKey) {
+        value = runCatching { cache.usage() }.getOrNull()
+    }
+    val occupied = usage?.let { it.storedBytes + it.pendingDeletionBytes } ?: 0L
+    Text(
+        t("Audio generado", "Generated audio", "Áudio gerado"),
+        style = styles.subhead, color = palette.textPrimary,
+        modifier = Modifier.padding(top = 10.dp)
+    )
+    Text(
+        t(
+            "Permite que las oraciones repetidas suenen enseguida. Borrarlo libera espacio y no elimina las voces descargadas.",
+            "Lets repeated prayers start right away. Deleting it frees up space and keeps your downloaded voices.",
+            "Permite que as orações repetidas comecem logo. Apagá-lo libera espaço e mantém as vozes baixadas."
+        ),
+        style = styles.footnote, color = palette.textSecondary,
+        modifier = Modifier.padding(top = 4.dp)
+    )
+    val size = when {
+        usage == null -> null
+        occupied <= 0L -> t("No hay audio generado.", "No generated audio.", "Não há áudio gerado.")
+        else -> t("Ocupa ", "Uses ", "Ocupa ") + megabytes(occupied, language)
+    }
+    if (size != null) {
+        Text(size, style = styles.footnote, color = palette.textSecondary,
+            modifier = Modifier.padding(top = 4.dp).testTag("generated_audio_size"))
+    }
+    val done = result
+    if (done != null) {
+        Text(
+            if (done.deferredFiles > 0) t(
+                "Audio generado borrado. Lo que está sonando ahora se borrará al terminar.",
+                "Generated audio deleted. What is playing now will be deleted when it ends.",
+                "Áudio gerado apagado. O que está tocando agora será apagado quando terminar."
+            ) else t("Audio generado borrado.", "Generated audio deleted.", "Áudio gerado apagado."),
+            style = styles.footnote, color = palette.textSecondary,
+            modifier = Modifier.padding(top = 4.dp).testTag("generated_audio_cleared")
+                .semantics { liveRegion = LiveRegionMode.Polite }
+        )
+    }
+    AppTextButton(
+        label = t("Borrar audio generado", "Delete generated audio", "Apagar áudio gerado"),
+        enabled = !clearing && (usage?.storedFiles ?: 0) > 0,
+        onClick = {
+            clearing = true
+            scope.launch {
+                try {
+                    result = runCatching { cache.clear() }.getOrNull()
+                } finally {
+                    clearing = false
+                    refresh++
+                }
+            }
+        },
+        modifier = Modifier.padding(top = 2.dp).testTag("generated_audio_clear")
+    )
+}
+
+/** «3,2 MB» / «3.2 MB»: one decimal, the language's own separator, never «0,0 MB» for a few bytes. */
+internal fun megabytes(bytes: Long, language: AppLanguage): String {
+    val mb = (bytes / 1_000_000.0).coerceAtLeast(0.1)
+    val locale = when (language) {
+        AppLanguage.ES -> java.util.Locale("es", "ES")
+        AppLanguage.EN -> java.util.Locale.US
+        AppLanguage.PT -> java.util.Locale("pt", "BR")
+    }
+    return String.format(locale, "%.1f MB", mb)
 }
