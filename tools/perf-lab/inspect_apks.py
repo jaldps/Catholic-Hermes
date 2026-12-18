@@ -102,6 +102,14 @@ def inspect(path):
         entries = z.infolist()
     info['entries'] = {e.filename: (e.CRC, e.file_size, e.compress_size) for e in entries}
     dex = [e for e in entries if re.fullmatch(r'classes\d*\.dex', e.filename)]
+    info['res_count'] = sum(1 for e in entries if e.filename.startswith('res/'))
+    info['res_content'] = sorted((e.CRC, e.file_size) for e in entries if e.filename.startswith('res/'))
+    skip = re.compile(r'(res/|META-INF/|assets/dexopt/|classes\d*\.dex$|resources\.arsc$|AndroidManifest\.xml$)')
+    info['strict'] = {e.filename: (e.CRC, e.file_size) for e in entries if not skip.match(e.filename)}
+    info['res_table'] = None
+    if AAPT2:
+        code, text = run([AAPT2, 'dump', 'resources', path])
+        info['res_table'] = sorted(set(re.findall(r'^\s*resource (0x[0-9a-f]+) (\S+)', text, re.M))) if code == 0 else None
     info['dex_files'] = len(dex)
     info['dex_bytes'] = sum(e.file_size for e in dex)
     info['dex_zip'] = sum(e.compress_size for e in dex)
@@ -206,18 +214,31 @@ def candidates(directory):
         if not (infos['A'][key] == infos['B'][key] == infos['C'][key]):
             fail(f'{key} difiere entre A, B y C')
 
-    # Todo lo que no es DEX ni firma debe coincidir; el manifiesto solo cambia por depurable/perfilable.
-    out('\n### Entradas del APK que cambian frente a A (sin contar classes*.dex ni META-INF de firma)\n')
-    signature = re.compile(r'META-INF/[^/]+\.(SF|RSA|DSA|EC|MF)$')
+    # Recursos y assets: C no reduce recursos. Al dejar de ser depurable, AGP acorta las rutas de
+    # res/ dentro del APK (aapt2 optimize) y añade el perfil de las bibliotecas en assets/dexopt;
+    # se compara por contenido y por la tabla de recursos, no por nombre de entrada.
+    out('\n### Recursos, assets y bibliotecas nativas frente a A\n')
+    out('| | A | B | C |')
+    out('|---|---:|---:|---:|')
+    row('Archivos en res/', lambda i: i['res_count'])
+    row('Contenido de res/ igual que A (CRC y tamaño)', lambda i: i['res_content'] == infos['A']['res_content'])
+    row('Entradas de la tabla de recursos (aapt2)', lambda i: f'{len(i["res_table"]):,}' if i['res_table'] is not None else 'falta aapt2')
+    row('Tabla de recursos igual que A (id y nombre)', lambda i: i['res_table'] == infos['A']['res_table'])
+    row('assets/ (sin dexopt) y lib/ iguales que A', lambda i: i['strict'] == infos['A']['strict'])
+    row('Rutas de res/ acortadas', lambda i: any(re.fullmatch(r'res/[^/]+', k) for k in i['entries']))
     for n in ('B', 'C'):
-        a, b = infos['A']['entries'], infos[n]['entries']
-        changed = sorted(k for k in set(a) | set(b)
-                         if not re.fullmatch(r'classes\d*\.dex', k) and not signature.match(k)
-                         and (a.get(k) or (None,))[0] != (b.get(k) or (None,))[0])
-        out(f'- {n}: {len(changed)} entradas distintas' + (': ' + ', '.join(changed[:40]) + (' …' if len(changed) > 40 else '') if changed else ''))
-        assets_changed = [k for k in changed if k.startswith(('assets/', 'lib/', 'res/')) or k == 'resources.arsc']
-        if assets_changed:
-            fail(f'{n} cambia recursos, assets o bibliotecas nativas: {assets_changed[:10]}')
+        if infos[n]['strict'] != infos['A']['strict']:
+            a, b = infos['A']['strict'], infos[n]['strict']
+            diff = sorted(k for k in set(a) | set(b) if a.get(k) != b.get(k))
+            fail(f'{n} cambia assets, bibliotecas nativas u otros archivos: {diff[:10]}')
+        if infos[n]['res_table'] != infos['A']['res_table']:
+            fail(f'{n} cambia la tabla de recursos (recursos quitados o renombrados)')
+        if infos[n]['res_count'] != infos['A']['res_count']:
+            fail(f'{n} cambia el número de archivos de res/')
+    meta = sorted(k for k in infos['C']['entries'] if k.startswith('META-INF/') and k not in infos['A']['entries'])
+    out(f'\n- META-INF reescritos por R8 en C (servicios y módulos Kotlin): {len(meta)}' + (': ' + ', '.join(meta[:12]) if meta else ''))
+    others = sorted({c[1] for i in infos.values() for c in i['components'] if c[1] and not c[1].startswith('com.example.')})
+    out('- Componentes de bibliotecas en el manifiesto: ' + ', '.join(others))
 
     if APKANALYZER:
         check_r8(infos)
@@ -255,8 +276,9 @@ def check_r8(infos):
     out(f'- Clases definidas en el DEX: A {len(a_syms):,} · C {len(c_syms):,}')
     out(f'- Ausentes en C con su nombre: {len(missing)}' + (': ' + '; '.join(missing[:20]) if missing else ''))
     out(f'- Clases con campos renombrados o quitados: {len(member_diff)}' + (': ' + '; '.join(member_diff[:10]) if member_diff else ''))
-    renamed = sum(1 for k in c_syms if k.startswith('com.example.') and k not in a_syms)
-    out(f'- Clases de com.example renombradas por R8 en C: {renamed:,}')
+    a_app = {k for k in a_syms if k.startswith('com.example.')}
+    kept = len(a_app & set(c_syms))
+    out(f'- Clases de com.example: A {len(a_app):,} · conservan nombre en C {kept:,} · renombradas, fusionadas o quitadas {len(a_app) - kept:,}')
     if missing:
         fail('C no conserva clases que se usan por nombre o reflexión')
     if member_diff:
