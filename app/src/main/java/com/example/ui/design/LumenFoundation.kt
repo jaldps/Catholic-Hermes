@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
@@ -69,6 +70,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalAppDesign
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
@@ -571,6 +574,51 @@ fun rememberAssetBitmap(assetPath: String?, maxWidthPx: Int = 1080): ImageBitmap
     val shown = state.value.takeIf { it.first == request }?.second
     if (assetPath != null) UiPerf.onAssetComposed?.invoke(assetPath, width, shown != null)
     return shown
+}
+
+/**
+ * Prepares [nextPath] at [maxWidthPx] in the background, so that the next painting of a guided prayer is
+ * already decoded when its step arrives. It waits [UiPerf.prefetchQuietMillis] after the change, and starts
+ * only when [currentPath] is decoded at the same width (the painting on screen comes first), the next file
+ * exists, it is not decoded yet and the device reports no memory pressure. The decode runs at background
+ * priority on the shared two-thread image pool. Leaving the screen or changing either path cancels it; a
+ * decode already started finishes and only fills the bounded cache. Nothing is shown from it: the
+ * component that draws the next painting still asks for its own request.
+ */
+@Composable
+fun PrepareNextAssetBitmap(currentPath: String?, nextPath: String?, maxWidthPx: Int) {
+    val context = LocalContext.current
+    val width = maxWidthPx.coerceAtMost(MaxAssetDecodeWidth)
+    LaunchedEffect(currentPath, nextPath, width) {
+        if (!UiPerf.prefetchNextArt || currentPath == null || nextPath == null || nextPath == currentPath) return@LaunchedEffect
+        withContext(Dispatchers.IO) {
+            var currentReady = false
+            for (attempt in 0 until 4) {
+                delay(UiPerf.prefetchQuietMillis)
+                if (HeroCache.peek(currentPath, width) != null) { currentReady = true; break }
+            }
+            if (!currentReady || HeroCache.peek(nextPath, width) != null) return@withContext
+            if (!HeroCache.exists(context, nextPath) || !assetPrefetchAllowed(context)) return@withContext
+            withContext(AssetDecoding) {
+                ensureActive()
+                val thread = android.os.Process.myTid()
+                val priority = runCatching { android.os.Process.getThreadPriority(thread) }.getOrDefault(android.os.Process.THREAD_PRIORITY_DEFAULT)
+                runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND) }
+                try {
+                    HeroCache.bitmap(context, nextPath, width, prefetch = true)
+                } finally {
+                    runCatching { android.os.Process.setThreadPriority(priority) }
+                }
+            }
+        }
+    }
+}
+
+/** False under memory pressure: the system says memory is low, or close to its low-memory threshold. */
+internal fun assetPrefetchAllowed(context: Context): Boolean {
+    val manager = context.applicationContext.getSystemService(android.app.ActivityManager::class.java) ?: return false
+    val info = android.app.ActivityManager.MemoryInfo().also(manager::getMemoryInfo)
+    return !info.lowMemory && info.availMem >= info.threshold * 2
 }
 
 /** Focus point and tone for a bundled hero, from its folder's `manifest.json`. */

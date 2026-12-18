@@ -45,3 +45,4 @@ com.example.RetainedNavigationTest
 com.example.AssetImageReplacementTest
 com.example.UiShellRecompositionTest
 com.example.AssetDecodeSharingTest
+com.example.RosaryArtPrefetchTest
