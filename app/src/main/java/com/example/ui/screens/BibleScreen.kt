@@ -115,6 +115,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -193,6 +194,7 @@ import com.example.ui.design.AppSheet
 import com.example.ui.design.AppKitChip
 import com.example.ui.design.GroupPosition
 import com.example.ui.design.appDockInset
+import com.example.ui.design.appPreparingRing
 import com.example.ui.design.appScreenInsets
 import com.example.ui.design.groupedItem
 import com.example.ui.design.lumenGlass
@@ -407,6 +409,22 @@ internal class SpeechQueue(val tts: LiturgicalTtsManager?) {
     fun isPlaying(owner: String) = active && this.owner == owner
 }
 
+/**
+ * The hint for the passage after [index] of a listening queue (performance plan, F1D): the queue
+ * reads its list in order, so the next request is exactly that passage. Null at the end of the
+ * list or with [com.example.ui.components.NarrationReaderSwitches.readingUpcoming] off. Changing
+ * chapter, day or language stops the queue and drops the hint; so do a pause, a stop and any other
+ * request. The hint is always the queue's own next passage, so it is never audio for other text.
+ */
+internal fun upcomingPassage(
+    segments: List<String>, index: Int,
+    enabled: Boolean = com.example.ui.components.NarrationReaderSwitches.readingUpcoming
+): com.example.data.audio.UpcomingSpeech? {
+    if (!enabled) return null
+    val next = segments.getOrNull(index + 1)?.takeIf { it.isNotBlank() } ?: return null
+    return com.example.data.audio.UpcomingSpeech.single(next)
+}
+
 @Composable
 internal fun rememberSpeechQueue(tts: LiturgicalTtsManager?): SpeechQueue {
     val queue = remember(tts) { SpeechQueue(tts) }
@@ -419,7 +437,9 @@ internal fun rememberSpeechQueue(tts: LiturgicalTtsManager?): SpeechQueue {
             return@LaunchedEffect
         }
         val stopsBefore = engine.stopCount.value
-        engine.speakSingle(queue.segments[i], title = queue.title)
+        // The next passage of this queue is known: its voice can be made while this one is heard.
+        // The queue still moves on only when this passage has really ended, as before.
+        engine.speakSingle(queue.segments[i], title = queue.title, upcoming = upcomingPassage(queue.segments, i))
         // The engine was not ready (or the text was blank): stop rather than
         // racing through the queue in silence.
         if (!engine.isPlaying.value) {
@@ -1663,6 +1683,7 @@ private fun ChapterReader(
                 progress = progress,
                 currentLanguage = currentLanguage,
                 listening = listening,
+                preparing = com.example.ui.components.rememberVoicePreparing(speech.tts, listening),
                 canListen = speech.available && verses.isNotEmpty(),
                 previous = previous,
                 next = next,
@@ -1864,7 +1885,9 @@ private fun ReaderBar(
     onChooseChapter: () -> Unit,
     onOpenText: () -> Unit,
     bookmarkVerse: () -> Int?,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** A voice has been awaited for 250 ms: Listen says «Preparing voice…» and still pauses at once. */
+    preparing: Boolean = false
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -1893,6 +1916,7 @@ private fun ReaderBar(
         listenLabel = currentLanguage.pick("Escuchar el capítulo", "Listen to the chapter", "Ouvir o capítulo"),
         pauseLabel = currentLanguage.pick("Pausar la lectura", "Pause reading", "Pausar a leitura"),
         listenTag = "bible_reader_listen",
+        listenPreparing = if (preparing && listening) com.example.ui.components.preparingVoiceLabel(currentLanguage) else null,
         third = {
             val bookName = book.name.get(currentLanguage)
             fun title(verse: Int?) = verse?.let { citationOf(bookName, chapterNumber, it, currentLanguage) }
@@ -2379,6 +2403,7 @@ internal fun DailyMissalView(
         if (speech.owner?.startsWith("mass:") == true && (speech.owner != owner || speech.segments != speechSegments)) speech.stop()
     }
     val listening = speech.isPlaying(owner)
+    val massPreparing = com.example.ui.components.rememberVoicePreparing(speech.tts, listening)
     val playingLesson = if (speech.owner == owner) speech.index else null
     val seasonColor = lumenLiturgicalColor(reading.liturgicalSeason.get(AppLanguage.EN), reading.liturgicalColorHex)
     // The liturgical colour stays on the season dot; the rubric (℟) takes the accent, as every reader's numbers do.
@@ -2772,11 +2797,18 @@ internal fun DailyMissalView(
                                 currentLanguage.pick("Lecturas de la Misa", "Mass readings", "Leituras da Missa")
                             )
                         }, 0.9f, shape = androidx.compose.foundation.shape.CircleShape)
-                        .semantics { contentDescription = listenLabel }
+                        .semantics {
+                            contentDescription = listenLabel
+                            if (massPreparing) {
+                                stateDescription = com.example.ui.components.preparingVoiceLabel(currentLanguage)
+                                liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
+                            }
+                        }
                         .testTag("missal_listen_button"),
                     contentAlignment = Alignment.Center
                 ) {
-                    Box(Modifier.size(40.dp).background(p.action, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
+                    Box(Modifier.size(40.dp).appPreparingRing(massPreparing, p.accent, outset = 4.dp)
+                        .background(p.action, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
                         Icon(if (listening) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, tint = p.onAction, modifier = Modifier.size(22.dp))
                     }
                 }
@@ -2802,6 +2834,7 @@ internal fun DailyMissalView(
                 )
             }) else null,
             listening = listening,
+            listenPreparing = if (massPreparing) com.example.ui.components.preparingVoiceLabel(currentLanguage) else null,
             listenLabel = currentLanguage.pick("Escuchar las lecturas", "Listen to the readings", "Ouvir as leituras"),
             pauseLabel = currentLanguage.pick("Pausar", "Pause", "Pausar"),
             listenTag = "missal_listen_button",

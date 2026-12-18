@@ -35,6 +35,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
@@ -979,7 +981,9 @@ fun AppReadingBar(
     end: (@Composable RowScope.() -> Unit)? = null,
     third: (@Composable RowScope.() -> Unit)? = null,
     /** Fades content that scrolls under the bar; pass false where nothing scrolls beneath it. */
-    fadeAbove: Boolean = true
+    fadeAbove: Boolean = true,
+    /** «Preparing voice…» while a voice is awaited: a ring around Listen and its spoken state; null otherwise. */
+    listenPreparing: String? = null
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -1009,11 +1013,18 @@ fun AppReadingBar(
                     Box(
                         Modifier.size(48.dp)
                             .lumenPress(onListen, 0.9f, shape = androidx.compose.foundation.shape.CircleShape)
-                            .semantics { contentDescription = if (listening) pauseLabel else listenLabel }
+                            .semantics {
+                                contentDescription = if (listening) pauseLabel else listenLabel
+                                if (listenPreparing != null) {
+                                    stateDescription = listenPreparing
+                                    liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
+                                }
+                            }
                             .then(if (listenTag != null) Modifier.testTag(listenTag) else Modifier),
                         contentAlignment = Alignment.Center
                     ) {
-                        Box(Modifier.size(44.dp).background(p.action, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
+                        Box(Modifier.size(44.dp).appPreparingRing(listenPreparing != null, p.accent, outset = 3.dp)
+                            .background(p.action, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
                             androidx.compose.material3.Icon(
                                 if (listening) (if (listeningStops) androidx.compose.material.icons.Icons.Filled.Stop else androidx.compose.material.icons.Icons.Filled.Pause) else androidx.compose.material.icons.Icons.Filled.PlayArrow,
                                 null, tint = p.onAction, modifier = Modifier.size(24.dp)

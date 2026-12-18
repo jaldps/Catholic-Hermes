@@ -137,3 +137,64 @@ internal class RosaryNarrationHolder : androidx.lifecycle.ViewModel() {
     }
     override fun onCleared() { detach(false) }
 }
+
+// ---------------------------------------------------------------------------
+// What a step says aloud (performance plan, F1D). One description serves the step being spoken
+// and, while praying aloud, the hint of the next one, so the hint is exactly the request the next
+// step will make if the person goes to it. The hint is only audio made ahead: the step, the
+// counter, the highlight, the haptics and the notification still change only when they did.
+// ---------------------------------------------------------------------------
+
+/** What one step asks the narrator to say: one voice, or leader and response. */
+internal sealed interface StepSpeech {
+    data class Single(val text: String) : StepSpeech
+    data class Dialogue(val leader: String, val response: String) : StepSpeech
+
+    /** The same words as the hint of a next request (see [com.example.data.audio.UpcomingSpeech]). */
+    fun asUpcoming(): com.example.data.audio.UpcomingSpeech = when (this) {
+        is Single -> com.example.data.audio.UpcomingSpeech.single(text)
+        is Dialogue -> com.example.data.audio.UpcomingSpeech.dialogue(leader, response)
+    }
+}
+
+/**
+ * What [step] says aloud, as 2.6.15 read it: a prayer with a response is a dialogue; any other is
+ * read in one voice, an announced mystery followed by its reflection (author and quote) and its
+ * meditation.
+ */
+internal fun stepSpeech(step: GuideStep, lang: AppLanguage): StepSpeech =
+    if (step.response.isBlank()) {
+        val announcement = step.mysteryReflection?.let { reflection ->
+            listOfNotNull(step.leader, reflection.author.get(lang) + ". " + reflection.quote.get(lang), step.meditation)
+                .joinToString("\n\n")
+        }
+        StepSpeech.Single(announcement ?: step.narration)
+    } else StepSpeech.Dialogue(step.leader, step.response)
+
+/**
+ * The hint for [next], the step after the one being spoken, given only while praying aloud
+ * ([speaking]) and with [com.example.ui.components.NarrationReaderSwitches.rosaryUpcoming] on;
+ * null after the last step. It never moves the step.
+ */
+internal fun upcomingStepSpeech(
+    next: GuideStep?, lang: AppLanguage, speaking: Boolean,
+    enabled: Boolean = com.example.ui.components.NarrationReaderSwitches.rosaryUpcoming
+): com.example.data.audio.UpcomingSpeech? {
+    if (!enabled || !speaking || next == null) return null
+    return stepSpeech(next, lang).asUpcoming()
+}
+
+/**
+ * Speaks [step] exactly as 2.6.15 did (same words, voices and [title]) and, while praying aloud
+ * ([speaking]), tells the narrator what [next] will say. Only audio is made ahead: nothing here
+ * changes the step, and the next step is spoken only when the person goes to it.
+ */
+internal fun com.example.data.audio.LiturgicalTtsManager.speakStep(
+    step: GuideStep, next: GuideStep?, lang: AppLanguage, title: String, speaking: Boolean
+) {
+    val upcoming = upcomingStepSpeech(next, lang, speaking)
+    when (val speech = stepSpeech(step, lang)) {
+        is StepSpeech.Single -> speakSingle(speech.text, title = title, upcoming = upcoming)
+        is StepSpeech.Dialogue -> speakDialogue(speech.leader, speech.response, title, upcoming = upcoming)
+    }
+}
