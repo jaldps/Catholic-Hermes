@@ -465,6 +465,8 @@ private object HeroCache {
         override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4
     }
     private val manifests = java.util.concurrent.ConcurrentHashMap<String, JSONObject>()
+    /** Bundled files cannot change while the process lives, so whether one exists is learnt once. */
+    private val existence = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
 
     /** A bitmap already decoded and cached, or null (never decodes). Safe on the main thread. */
     fun peek(path: String, maxWidthPx: Int): ImageBitmap? = bitmaps.get("$path@$maxWidthPx")
@@ -506,15 +508,22 @@ private object HeroCache {
         )
     }
 
-    fun exists(context: Context, path: String): Boolean = runCatching {
-        UiPerf.assetExistenceOpens.incrementAndGet()
-        context.assets.open(path).close(); true
-    }.getOrDefault(false)
+    fun exists(context: Context, path: String): Boolean {
+        val remembered = UiPerf.cacheAssetExistence
+        if (remembered) existence[path]?.let { return it }
+        val found = runCatching {
+            UiPerf.assetExistenceOpens.incrementAndGet()
+            context.assets.open(path).close(); true
+        }.getOrDefault(false)
+        if (remembered) existence[path] = found
+        return found
+    }
 
-    /** Tests only: forget every decoded image and manifest, as a fresh process does. */
+    /** Tests only: forget every decoded image, manifest and existence answer, as a fresh process does. */
     fun clear() {
         bitmaps.evictAll()
         manifests.clear()
+        existence.clear()
     }
 }
 
