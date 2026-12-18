@@ -111,6 +111,11 @@ internal class PiperVoiceStore private constructor(context: Context) {
         }
     }
 
+    /** Tests only: publishes the states a download or removal would, without network or files. */
+    internal fun publishForTest(pack: PiperVoicePack, operation: PiperInstallState?) {
+        if (operation == null) _operations.update { it - pack } else update(pack, operation)
+    }
+
     private fun update(pack: PiperVoicePack, operation: PiperInstallState) {
         _operations.update { it + (pack to operation) }
     }

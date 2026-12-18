@@ -53,8 +53,10 @@ object VoiceSelector {
         appCountry: String,
         storedLeader: String? = null,
         storedResponse: String? = null
-    ): VoiceChoice {
-        val ranked = ranked(candidates, language, appCountry)
+    ): VoiceChoice = chooseRanked(ranked(candidates, language, appCountry), storedLeader, storedResponse)
+
+    /** [choose] over voices already [ranked] for the language. */
+    fun chooseRanked(ranked: List<VoiceCandidate>, storedLeader: String? = null, storedResponse: String? = null): VoiceChoice {
         if (ranked.isEmpty()) return VoiceChoice(null, null, 1.0f, SINGLE_VOICE_RESPONSE_PITCH)
         val leader = ranked.firstOrNull { it.name == storedLeader } ?: ranked.first()
         val response = ranked.firstOrNull { it.name == storedResponse }

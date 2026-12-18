@@ -16,3 +16,4 @@ com.example.NovenaNarrationTest
 com.example.VoiceEngineLifecycleTest
 com.example.VoiceSelectorTest
 com.example.NarrationEntryPointsTest
+com.example.VoiceInventoryTest

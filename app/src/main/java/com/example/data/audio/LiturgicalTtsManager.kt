@@ -31,6 +31,7 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.util.Locale
 
@@ -111,9 +112,26 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     private val _voiceOptions = MutableStateFlow<List<VoiceOption>>(emptyList())
     val voiceOptions: StateFlow<List<VoiceOption>> = _voiceOptions.asStateFlow()
     private var candidates: List<VoiceCandidate> = emptyList()
+    /** [candidates] of one language, ranked once per inventory read instead of at every step. */
+    private var rankedKey: Pair<List<VoiceCandidate>, String>? = null
+    private var rankedCandidates: List<VoiceCandidate> = emptyList()
+
+    /**
+     * Immutable picture of the offline voices installed for one language. It is replaced whole,
+     * never edited, and only the current [generation] is used: installing, removing or repairing
+     * a voice and changing the language start a new one. The service still checks the files
+     * before every synthesis, so this only saves the app from checking them at every step.
+     */
+    private class VoiceInventory(val language: AppLanguage, val generation: Int, val piper: List<PiperVoicePack>)
+    @Volatile private var inventory: VoiceInventory? = null
+    /** Main thread only. */
+    private var inventoryGeneration = 0
+    /** Last install states seen by the manager. */
+    private var lastOperations: Map<PiperVoicePack, PiperInstallState>? = null
     private var voiceByName: Map<String, android.speech.tts.Voice> = emptyMap()
     /** Saved picks, keyed "es.leader" / "es.response"; absent means automatic. */
-    @Volatile private var savedVoices: Map<String, String> = emptyMap()
+    @Volatile internal var savedVoices: Map<String, String> = emptyMap()
+        private set
 
     private val mainHandler = Handler(Looper.getMainLooper())
     private var toneGenerator: ToneGenerator? = null
@@ -360,7 +378,20 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
             }.onFailure {AppLog.failure(LogEvent.TTS_PREFERENCES,it)}
         }
         scope.launch(Dispatchers.Main.immediate) {
-            piperVoices.operations.collect { updateVoiceOptions(requestedLanguage ?: deviceLanguage()) }
+            piperVoices.operations.collect { operations ->
+                if (!inventorySnapshot) { updateVoiceOptions(requestedLanguage ?: deviceLanguage()); return@collect }
+                val previous = lastOperations
+                lastOperations = operations
+                // The first value only says what was going on before this manager existed: the
+                // inventory is read when a language is set or the engine starts, not at startup.
+                // Starting a download, its progress and «installing» change no voice; an operation
+                // that ends (installed, removed or failed) or a removal that starts does.
+                if (previous != null && operations.any { (pack, state) ->
+                        state == PiperInstallState.Removing && previous[pack] != PiperInstallState.Removing ||
+                            state is PiperInstallState.Failed && previous[pack] !is PiperInstallState.Failed
+                    } || previous != null && previous.keys.any { it !in operations }
+                ) invalidateInventory(background = true)
+            }
         }
     }
 
@@ -436,6 +467,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         val changed = requestedLanguage != lang
         if (changed && (_isPlaying.value || _interrupted.value)) stop()
         requestedLanguage = lang
+        if (changed) invalidateInventory(background = false)
         when {
             isInitialized -> if (changed || !idempotentLanguage || !languageApplied(lang)) applyLanguage(lang)
             changed || !idempotentLanguage || optionsLanguage != lang -> updateVoiceOptions(lang)
@@ -493,7 +525,57 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         updateVoiceOptions(lang)
     }
 
-    private fun installedPacks(lang: AppLanguage) = PiperVoicePack.forLanguage(lang).filter(piperVoices::isInstalled)
+    private fun scanInstalled(lang: AppLanguage) = PiperVoicePack.forLanguage(lang).filter(piperVoices::isInstalled)
+
+    /**
+     * Offline voices usable now in [lang]: the current inventory, read from disk only when there
+     * is none (on the main thread then, so a voice is never missed or wrongly offered), without
+     * a pack that is being removed.
+     */
+    private fun installedPacks(lang: AppLanguage): List<PiperVoicePack> {
+        if (!inventorySnapshot) return scanInstalled(lang)
+        val snapshot = inventory?.takeIf { it.language == lang && it.generation == inventoryGeneration }
+            ?: VoiceInventory(lang, inventoryGeneration, scanInstalled(lang)).also { inventory = it }
+        val operations = piperVoices.operations.value
+        return if (operations.isEmpty()) snapshot.piper
+        else snapshot.piper.filter { operations[it] != PiperInstallState.Removing }
+    }
+
+    /** Starts a new inventory; with [background], reads it away from the main thread and publishes it. */
+    private fun invalidateInventory(background: Boolean) {
+        inventoryGeneration++
+        inventory = null
+        if (background) refreshInventoryInBackground(inventoryGeneration)
+    }
+
+    /**
+     * Reads the installed voices on an IO thread and publishes them only if [generation] is still
+     * current and the language has not changed meanwhile, and only when they differ from what is
+     * already published.
+     */
+    private fun refreshInventoryInBackground(generation: Int) {
+        if (!inventorySnapshot) return
+        val lang = requestedLanguage ?: deviceLanguage()
+        scope.launch(Dispatchers.IO) {
+            val packs = scanInstalled(lang)
+            withContext(Dispatchers.Main.immediate) {
+                if (generation != inventoryGeneration || lang != (requestedLanguage ?: deviceLanguage())) return@withContext
+                val current = inventory
+                if (current != null && current.language == lang && current.piper == packs) return@withContext
+                inventory = VoiceInventory(lang, generation, packs)
+                updateVoiceOptions(lang)
+            }
+        }
+    }
+
+    private fun rankedAndroid(code: String): List<VoiceCandidate> {
+        val key = rankedKey
+        if (key != null && key.first === candidates && key.second == code) return rankedCandidates
+        return VoiceSelector.ranked(candidates, code, VoiceSelector.appCountry(code)).also {
+            rankedCandidates = it
+            rankedKey = candidates to code
+        }
+    }
 
     private fun updateVoiceOptions(lang: AppLanguage): Unit = NarrationTrace.span(NarrationTrace.Span.VOICE_OPTIONS) {
         optionsLanguage = lang
@@ -505,7 +587,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         _voiceOptions.value = buildList {
             piper.flatMap { it.speakers }.forEach { add(VoiceOption(it.key, it.label)) }
             if (piper.isNotEmpty() && androidReady) add(VoiceOption(ANDROID_AUTOMATIC, "Android"))
-            VoiceSelector.ranked(candidates, code, VoiceSelector.appCountry(code)).forEachIndexed { i, voice ->
+            rankedAndroid(code).forEachIndexed { i, voice ->
                 add(VoiceOption(voice.name, "Android · ${VoiceSelector.label(i, voice, code)}"))
             }
         }
@@ -524,10 +606,9 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     private fun chooseVoices(leader: String?, response: String?): NarrationChoice {
         val lang = requestedLanguage ?: deviceLanguage()
-        val country = VoiceSelector.appCountry(lang.code)
-        val ranked = VoiceSelector.ranked(candidates, lang.code, country)
+        val ranked = rankedAndroid(lang.code)
         fun valid(name: String?) = name?.takeIf { it == ANDROID_AUTOMATIC || it.startsWith("piper:") || ranked.any { v -> v.name == it } }
-        val android = VoiceSelector.choose(candidates, lang.code, country, leader, response)
+        val android = VoiceSelector.chooseRanked(ranked, leader, response)
         val (piperLeader, piperResponse) = choosePiperSpeakers(
             installedPacks(lang), valid(leader), valid(response), androidAvailability == VoiceAvailability.READY
         )
@@ -835,6 +916,14 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
          * voices and rebuilt the options. Nothing is stored: flipping it needs no data change.
          */
         @Volatile internal var idempotentLanguage = true
+
+        /**
+         * Performance plan, F1A step 2. True: the offline voices of the language are read from
+         * disk once per inventory (see [VoiceInventory]) and download progress rebuilds nothing.
+         * False restores 2.6.15: every voice choice checks the files and every progress percent
+         * rebuilds the options. Nothing is stored.
+         */
+        @Volatile internal var inventorySnapshot = true
         /** Silence after which a running sleep timer is forgotten. */
         internal const val SLEEP_STALE_MS = 2 * 60_000L
 
