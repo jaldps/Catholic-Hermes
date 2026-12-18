@@ -1,7 +1,6 @@
 package com.example
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -36,7 +35,6 @@ class AssetImageFirstFrameTest {
     /** Each composition of the component under test: the path it asked for and the image's identity, or 0 for none. */
     private val frames = Collections.synchronizedList(mutableListOf<Pair<String, Int>>())
     private var path by mutableStateOf(First)
-    private var warmSecond by mutableStateOf(true)
     private var firstIdentity = 0
 
     @Before fun start() = resetAssetImageCachesForTest()
@@ -44,25 +42,28 @@ class AssetImageFirstFrameTest {
 
     private fun frames() = synchronized(frames) { frames.toList() }
 
-    /** Shows [First], decodes [Second] in another component, then asks the first component for [Second]. */
+    private fun awaitDrawn(requested: String) {
+        compose.waitForIdle()
+        compose.waitUntil(10_000) { frames().lastOrNull()?.let { it.first == requested && it.second != 0 } == true }
+    }
+
+    /** Shows [First], then [Second] (now decoded), then [First] again, and asks once more for the cached [Second]. */
     private fun changeToCachedImage(): List<Pair<String, Int>> {
         compose.setContent {
-            Row {
-                val requested = path
-                val image = rememberAssetBitmap(requested, maxWidthPx = 120)
-                SideEffect { frames += requested to (image?.let { System.identityHashCode(it) } ?: 0) }
-                if (warmSecond) {
-                    val other = rememberAssetBitmap(Second, maxWidthPx = 120)
-                    SideEffect { if (other != null) warmSecond = false }
-                }
-                Box {}
-            }
+            val requested = path
+            val image = rememberAssetBitmap(requested, maxWidthPx = 120)
+            SideEffect { frames += requested to (image?.let { System.identityHashCode(it) } ?: 0) }
+            Box {}
         }
-        compose.waitUntil(10_000) { !warmSecond && frames().lastOrNull()?.let { it.first == First && it.second != 0 } == true }
+        awaitDrawn(First)
+        compose.runOnIdle { path = Second }
+        awaitDrawn(Second)
+        compose.runOnIdle { path = First }
+        awaitDrawn(First)
         firstIdentity = frames().last().second
         val mark = frames().size
         compose.runOnIdle { path = Second }
-        compose.waitUntil(10_000) { frames().lastOrNull()?.let { it.first == Second && it.second != 0 } == true }
+        awaitDrawn(Second)
         return frames().drop(mark)
     }
 
