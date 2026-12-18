@@ -84,7 +84,8 @@ with sync_playwright() as playwright:
                 }
                 return true;
             }""", [chant, duration]), chant
-        assert page.evaluate("!mixer.loaded('vidi')")
+        # The previous chant stays a few seconds for a quick return, then leaves the cache.
+        wait("!mixer.loaded('vidi')", timeout=13)
         page.select_option("#musicTrack", "organ")
         wait("mixer.playing('candle') && mixer.playing('music')==='organ'")
         page.uncheck("#candleOn")
@@ -107,6 +108,9 @@ with sync_playwright() as playwright:
         page.click("#amb .use")
         wait("mixer.playing('candle')==='candle' && mixer.playing('music')==='psalm'")
         page.evaluate("pauseOratory()")
+        # A pause lets every decoded buffer go and the audio context sleeps once the fades end.
+        assert page.evaluate("Object.keys(OratoryAudio.TRACKS).every(t=>!mixer.loaded(t))")
+        wait("mixer.audioState()==='suspended'", timeout=3)
         # Backdrop picker: search, favourite and choose Santa Rita without opening any novena.
         page.click("#current")
         page.fill("#find", "santa rita")
