@@ -1415,10 +1415,6 @@ internal fun moreSections(
     )
 }
 
-/**
- * Landscape phone: a list screen with no two-column layout of its own stays in a centred column instead of
- * stretching its rows across the whole width. Portrait and tablets are unchanged.
- */
 /** The keys whose last save failed, and the newest of those failures (0 when none). */
 private fun writeFailuresOf(
     states: Map<String, com.example.data.persistence.PersonalDataCommands.State>
@@ -1427,6 +1423,10 @@ private fun writeFailuresOf(
     return failed.keys.toList() to (failed.values.maxOfOrNull { it.revision } ?: 0L)
 }
 
+/**
+ * Landscape phone: a list screen with no two-column layout of its own stays in a centred column instead of
+ * stretching its rows across the whole width. Portrait and tablets are unchanged.
+ */
 @Composable
 private fun LandscapeListColumn(content: @Composable () -> Unit) {
     if (!com.example.ui.design.appIsLandscapePhone()) {

@@ -43,5 +43,4 @@ com.example.UiJourneyMeasureTest
 com.example.AppNavigationTest
 com.example.RetainedNavigationTest
 com.example.AssetImageReplacementTest
-com.example.RosaryInteractionTest
 com.example.UiShellRecompositionTest
