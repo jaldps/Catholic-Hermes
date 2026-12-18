@@ -6,7 +6,11 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.Intent
 import android.content.ServiceConnection
+import android.os.Binder
+import android.os.DeadObjectException
 import android.os.Handler
+import android.os.IBinder
+import android.os.IInterface
 import android.os.Looper
 import android.os.Message
 import android.os.Messenger
@@ -15,12 +19,14 @@ import com.example.data.audio.PiperVoicePack
 import com.example.data.audio.PiperVoiceStore
 import java.io.File
 import java.io.RandomAccessFile
+import java.lang.reflect.InvocationHandler
+import java.lang.reflect.Proxy
 
 /**
  * Stands in for the `:piper` process in tests: records what it receives and answers each
  * request after [synthMs] of virtual time, echoing the request id. Connections are made at
- * once, or after [connectMs] when it is not negative. Nothing here runs ONNX: its timings are
- * virtual and never a phone latency.
+ * once, or after [connectMs] when it is not negative, or never with [neverConnect]. Nothing here
+ * runs ONNX: its timings are virtual and never a phone latency.
  */
 internal class FakePiper(app: Application) : ContextWrapper(app) {
     data class Received(val what: Int, val id: Int, val pack: String?, val speaker: Int, val text: String, val replyTo: Messenger?)
@@ -31,6 +37,17 @@ internal class FakePiper(app: Application) : ContextWrapper(app) {
     var autoReply = true
     /** True: bindService answers false, as when the service cannot be bound. */
     var refuseBind = false
+    /** True: bindService answers true but the connection never comes (the process fails to start). */
+    var neverConnect = false
+    /**
+     * True: each binding gets its own binder, so that [dieQuietly] can kill the ones handed out
+     * without the system reporting it yet. Off by default: the other tests use the plain binder.
+     */
+    var gateway = false
+    /** With [gateway]: every binder, even a new one, fails to send (the process keeps dying). */
+    var everyBinderDead = false
+    private val handedOut = mutableListOf<IBinder>()
+    private val deadBinders = mutableSetOf<IBinder>()
     val received = mutableListOf<Received>()
     val synthesized get() = received.filter { it.what == PiperTtsService.SYNTHESIZE }
     var binds = 0
@@ -58,14 +75,46 @@ internal class FakePiper(app: Application) : ContextWrapper(app) {
     /** The `:piper` process dies: the system disconnects every live binding. */
     fun die() { connections.toList().forEach { it.onServiceDisconnected(component) } }
 
+    /**
+     * The `:piper` process dies between requests and the system has not told the app yet: sends on
+     * the binders handed out so far fail with DeadObjectException; a new binding works.
+     */
+    fun dieQuietly() { deadBinders += handedOut }
+
+    /** A binder whose Messenger forwards to the fake service until it is dead. */
+    private fun gatewayBinder(): IBinder {
+        val binder = Binder()
+        val messengerInterface = Class.forName("android.os.IMessenger", true, Messenger::class.java.classLoader)
+        val forward = InvocationHandler { proxy, method, args ->
+            when (method.name) {
+                "send" -> {
+                    if (everyBinderDead || binder in deadBinders) throw DeadObjectException()
+                    service.send(args!![0] as Message)
+                    null
+                }
+                "asBinder" -> binder
+                "hashCode" -> System.identityHashCode(proxy)
+                "equals" -> proxy === args?.get(0)
+                "toString" -> "FakePiperBinder"
+                else -> null
+            }
+        }
+        val stub = Proxy.newProxyInstance(messengerInterface.classLoader, arrayOf(messengerInterface), forward) as IInterface
+        binder.attachInterface(stub, "android.os.IMessenger")
+        handedOut += binder
+        return binder
+    }
+
     override fun getApplicationContext(): Context = this
 
     override fun bindService(intent: Intent, connection: ServiceConnection, flags: Int): Boolean {
         binds++
         if (refuseBind) return false
         connections += connection
-        if (connectMs < 0) connection.onServiceConnected(component, service.binder)
-        else main.postDelayed({ if (connection in connections) connection.onServiceConnected(component, service.binder) }, connectMs)
+        if (neverConnect) return true
+        val binder = if (gateway) gatewayBinder() else service.binder
+        if (connectMs < 0) connection.onServiceConnected(component, binder)
+        else main.postDelayed({ if (connection in connections) connection.onServiceConnected(component, binder) }, connectMs)
         return true
     }
 

@@ -143,10 +143,12 @@ internal object PiperNarrator {
  *
  * Every request carries an id that the service echoes; an answer whose id is not waited for
  * (a request that timed out, was cancelled or belongs to a connection already let go) is
- * dropped. Concurrent callers wait for the same connection. The binding is undone when the
- * service dies or refuses it, on a timeout, a failed send, at the end of the session, after
- * [PiperNarrator.CONNECTION_IDLE_MS] without requests and under memory pressure; the next
- * request simply binds again.
+ * dropped. Concurrent callers wait for the same connection. One deadline,
+ * [PiperNarrator.REQUEST_TIMEOUT_MS], covers binding and answering, as the single wait of
+ * 2.6.15 did. The binding is undone when the service dies or refuses it, on a timeout, a failed
+ * send, and, once no request is in flight (waiting for the connection included), at the end of
+ * the session, after [PiperNarrator.CONNECTION_IDLE_MS] without requests and under memory
+ * pressure; the next request simply binds again.
  */
 private class PiperLink {
     private val main = Handler(Looper.getMainLooper())
@@ -154,7 +156,11 @@ private class PiperLink {
     private var connection: ServiceConnection? = null
     private var service: Messenger? = null
     private var connecting: CompletableDeferred<Messenger?>? = null
+    /** The CONNECT span of the binding being made, closed however it ends. */
+    private var opening: NarrationTrace.Open? = null
     private val pending = HashMap<Int, CompletableDeferred<Boolean>>()
+    /** Requests between entering [request] and leaving it, including those still connecting. */
+    private var inFlight = 0
     private var lastId = 0
     private var memoryWatch: Pair<Context, ComponentCallbacks2>? = null
     private val replies = Messenger(Handler(Looper.getMainLooper()) { message ->
@@ -163,57 +169,76 @@ private class PiperLink {
         else waiting.complete(message.what == PiperTtsService.READY)
         true
     })
-    private val idle = Runnable { if (pending.isEmpty()) release() }
+    private val idle = Runnable { releaseIfIdle() }
 
     /** Sends one request ([wav] receives the audio, if any) and waits for its own answer. */
     suspend fun request(context: Context, what: Int, wav: File?, fill: Bundle.() -> Unit) {
         main.removeCallbacks(idle)
+        inFlight++
         try {
-            val target = connect(context) ?: error("Piper service unavailable")
-            val id = nextId()
-            val answer = CompletableDeferred<Boolean>()
-            pending[id] = answer
-            try {
-                val data = Bundle().apply(fill)
-                val message = Message.obtain(null, what).apply {
-                    arg1 = id
-                    replyTo = replies
-                    this.data = data
-                }
+            // One deadline for connecting and answering: whatever binding takes is not given again.
+            val succeeded = withTimeoutOrNull(PiperNarrator.REQUEST_TIMEOUT_MS) {
                 try {
-                    if (wav == null) target.send(message)
-                    else ParcelFileDescriptor.open(
-                        wav, ParcelFileDescriptor.MODE_WRITE_ONLY or ParcelFileDescriptor.MODE_TRUNCATE
-                    ).use { output ->
-                        data.putParcelable("output", output)
-                        target.send(message)
-                    }
-                } catch (error: RemoteException) {
-                    // The process is gone: the next request binds again.
-                    release()
-                    throw error
+                    exchange(context, what, wav, fill)
+                } catch (_: RemoteException) {
+                    // The send failed, so nothing reached the service: its process died before
+                    // the system told us. Bind again, once, within the same deadline.
+                    exchange(context, what, wav, fill)
                 }
-                val succeeded = withTimeoutOrNull(PiperNarrator.REQUEST_TIMEOUT_MS) { answer.await() }
-                if (succeeded == null) {
-                    cancelRemote(target, id)
-                    release()
-                }
-                check(succeeded == true) { "Piper service unavailable" }
-            } catch (cancelled: CancellationException) {
-                // Stopped, skipped or timed out by the caller: tell the service to drop the work.
-                if (pending.remove(id) != null) cancelRemote(target, id)
-                throw cancelled
-            } finally {
-                pending.remove(id)
             }
+            if (succeeded == null) release()
+            check(succeeded == true) { "Piper service unavailable" }
         } finally {
-            if (connection != null && pending.isEmpty()) main.postDelayed(idle, PiperNarrator.CONNECTION_IDLE_MS)
+            inFlight--
+            if (connection != null && inFlight == 0 && pending.isEmpty()) main.postDelayed(idle, PiperNarrator.CONNECTION_IDLE_MS)
         }
     }
 
+    /** Connects if needed, sends once and waits for the answer (true: the service is done). */
+    private suspend fun exchange(context: Context, what: Int, wav: File?, fill: Bundle.() -> Unit): Boolean {
+        val target = connect(context) ?: error("Piper service unavailable")
+        val id = nextId()
+        val answer = CompletableDeferred<Boolean>()
+        pending[id] = answer
+        try {
+            val data = Bundle().apply(fill)
+            val message = Message.obtain(null, what).apply {
+                arg1 = id
+                replyTo = replies
+                this.data = data
+            }
+            try {
+                if (wav == null) target.send(message)
+                else ParcelFileDescriptor.open(
+                    wav, ParcelFileDescriptor.MODE_WRITE_ONLY or ParcelFileDescriptor.MODE_TRUNCATE
+                ).use { output ->
+                    data.putParcelable("output", output)
+                    target.send(message)
+                }
+            } catch (error: RemoteException) {
+                // The process is gone: the next attempt binds again.
+                pending.remove(id)
+                release()
+                throw error
+            }
+            return answer.await()
+        } catch (cancelled: CancellationException) {
+            // Stopped, skipped or out of time: tell the service to drop the work.
+            if (pending.remove(id) != null) cancelRemote(target, id)
+            throw cancelled
+        } finally {
+            pending.remove(id)
+        }
+    }
+
+    /** Lets the binding go only when nothing uses it, not even a request still connecting. */
+    private fun releaseIfIdle() {
+        if (inFlight == 0 && pending.isEmpty()) release()
+    }
+
     fun releaseWhenIdle() {
-        // Posted so that requests cancelled by the same stop have let go of their ids first.
-        main.post { if (pending.isEmpty()) release() }
+        // Posted so that requests cancelled by the same stop have let go first.
+        main.post { releaseIfIdle() }
     }
 
     private suspend fun connect(context: Context): Messenger? {
@@ -224,11 +249,12 @@ private class PiperLink {
 
     private fun bind(context: Context): CompletableDeferred<Messenger?> {
         val result = CompletableDeferred<Messenger?>()
-        val opening = NarrationTrace.begin(NarrationTrace.Span.CONNECT)
+        val span = NarrationTrace.begin(NarrationTrace.Span.CONNECT)
         val binding = object : ServiceConnection {
             override fun onServiceConnected(name: ComponentName, binder: IBinder) {
                 if (connection !== this) return
-                opening.end()
+                span.end()
+                opening = null
                 val messenger = Messenger(binder)
                 service = messenger
                 connecting = null
@@ -240,21 +266,19 @@ private class PiperLink {
             override fun onNullBinding(name: ComponentName) = lost()
 
             private fun lost() {
-                opening.end()
+                span.end()
                 if (connection === this) release()
             }
         }
         this.context = context
         connection = binding
         connecting = result
+        opening = span
         watchMemory(context)
         val bound = runCatching {
             context.bindService(Intent(context, PiperTtsService::class.java), binding, Context.BIND_AUTO_CREATE)
         }.getOrDefault(false)
-        if (!bound && connection === binding) {
-            opening.end()
-            release()
-        }
+        if (!bound && connection === binding) release()
         return result
     }
 
@@ -269,6 +293,9 @@ private class PiperLink {
         context = null
         connecting?.complete(null)
         connecting = null
+        // A binding let go before it connected still closes its CONNECT span.
+        opening?.end()
+        opening = null
         if (pending.isNotEmpty()) {
             if (target != null) pending.keys.forEach { cancelRemote(target, it) }
             val waiting = pending.values.toList()

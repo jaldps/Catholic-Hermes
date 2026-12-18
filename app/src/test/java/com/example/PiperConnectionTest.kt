@@ -3,13 +3,19 @@ package com.example
 import android.app.Application
 import android.content.ComponentCallbacks2
 import android.os.Looper
+import android.os.RemoteException
+import android.os.SystemClock
+import android.speech.tts.TextToSpeech
 import androidx.test.core.app.ApplicationProvider
+import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.audio.PiperNarrator
 import com.example.data.audio.PiperTtsService
 import com.example.data.audio.PiperVoicePack
+import com.example.data.audio.RecitationVoiceMode
 import com.example.data.diagnostics.NarrationTrace
 import com.example.data.diagnostics.NarrationTrace.Count
 import com.example.data.diagnostics.NarrationTrace.Span
+import com.example.data.models.AppLanguage
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -28,14 +34,19 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowMediaPlayer
+import org.robolectric.shadows.ShadowTextToSpeech
 import java.io.File
 import java.time.Duration
+import java.util.Locale
 
 /**
  * The shared connection to the speech process (performance plan, F1A step 3), against a
  * simulated `:piper`: one binding per session, joined by whoever waits for it, let go at the
- * end of the session, when idle or under memory pressure, and never confused by a late answer,
- * a dead process, a refused binding or a timeout.
+ * end of the session, when idle or under memory pressure (never while a request still waits for
+ * it), and never confused by a late answer, a dead process, a refused binding or a timeout. One
+ * deadline covers connecting and answering, so a connection that never comes ends in the Android
+ * voice, as in 2.6.15.
  */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
@@ -45,6 +56,8 @@ class PiperConnectionTest {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
     private lateinit var piper: FakePiper
     private val speaker = PiperVoicePack.SHARVARD.speakers[0]
+    private val engines = mutableListOf<LiturgicalTtsManager>()
+    private val installed = mutableListOf<File>()
 
     @Before fun setUp() {
         NarrationTrace.reset()
@@ -52,6 +65,10 @@ class PiperConnectionTest {
     }
 
     @After fun tearDown() {
+        engines.forEach { it.release() }
+        looper.idle()
+        installed.forEach { it.deleteRecursively() }
+        NarrationTrace.timelineEnabled = false
         PiperNarrator.sharedConnection = true
         PiperNarrator.sessionEnded()
         looper.idle()
@@ -74,6 +91,33 @@ class PiperConnectionTest {
     }
 
     private fun cancels() = piper.received.filter { it.what == PiperTtsService.CANCEL }.map { it.id }
+
+    /** A narrator with Sharvard installed, as in VoiceInventoryTest. */
+    private fun narrator(): LiturgicalTtsManager {
+        ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(500, 10) }
+        ShadowTextToSpeech.addLanguageAvailability(Locale("es", "ES"))
+        val audio = LiturgicalTtsManager(piper).also { engines += it }
+        installed += installFixture(audio.piperVoices, PiperVoicePack.SHARVARD)
+        audio.setLanguage(AppLanguage.ES)
+        audio.onInit(TextToSpeech.SUCCESS)
+        audio.setVoiceMode(RecitationVoiceMode.DUAL_DIALOGUE)
+        looper.idle()
+        return audio
+    }
+
+    private fun runUntilSilent(audio: LiturgicalTtsManager) {
+        var waited = 0L
+        looper.idle()
+        while (audio.isPlaying.value && waited < 60_000) { looper.idleFor(Duration.ofMillis(5)); waited += 5 }
+        assertFalse("narration must end", audio.isPlaying.value)
+    }
+
+    private fun spokenByAndroid() = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).spokenTextList
+
+    private fun assertWithinDeadline(started: Long) {
+        val took = SystemClock.uptimeMillis() - started
+        assertTrue("fails at the deadline, took $took ms", took in PiperNarrator.REQUEST_TIMEOUT_MS..PiperNarrator.REQUEST_TIMEOUT_MS + 50)
+    }
 
     @Test fun oneConnectionServesTheSessionAndGoesWhenItEnds() {
         repeat(3) { assertTrue(finish(synth("Parte $it")).isSuccess) }
@@ -220,5 +264,111 @@ class PiperConnectionTest {
         repeat(3) { assertTrue(finish(synth()).isSuccess) }
         assertEquals(3, piper.binds)
         assertEquals(3, piper.unbinds)
+    }
+
+    @Test fun aConnectionThatNeverComesFailsAtTheDeadlineAndIsUndone() {
+        NarrationTrace.timelineEnabled = true
+        piper.neverConnect = true
+        val started = SystemClock.uptimeMillis()
+        val request = synth()
+        looper.idleFor(Duration.ofMillis(PiperNarrator.REQUEST_TIMEOUT_MS - 10))
+        assertFalse("still within its time", request.isCompleted)
+        val failure = finish(request).exceptionOrNull()
+        assertWithinDeadline(started)
+        // An ordinary failure, which the narrator answers with the Android voice (not a cancellation).
+        assertTrue("got $failure", failure is IllegalStateException)
+        assertEquals(1, piper.binds)
+        assertEquals(1, piper.unbinds)
+        // The connection span is closed even though the service never connected.
+        assertEquals(listOf('B', 'E'), NarrationTrace.timeline().filter { it.name == Span.CONNECT.label }.map { it.phase })
+
+        piper.neverConnect = false
+        assertTrue(finish(synth()).isSuccess)
+        assertEquals(2, piper.binds)
+    }
+
+    @Test fun theTimeSpentConnectingIsTakenFromTheTimeToAnswer() {
+        piper.connectMs = 20_000
+        piper.synthMs = 15_000
+        val started = SystemClock.uptimeMillis()
+        val slow = synth("V")
+        val failure = finish(slow).exceptionOrNull()
+        assertWithinDeadline(started)
+        assertTrue("got $failure", failure is IllegalStateException)
+        assertTrue("the service is told to drop it", piper.synthesized.single().id in cancels())
+        assertEquals(1, piper.unbinds)
+
+        // 20 s to connect and 9 s to answer still fit in one deadline.
+        piper.synthMs = 9_000
+        assertTrue(finish(synth("R")).isSuccess)
+        assertEquals(2, piper.binds)
+    }
+
+    @Test fun aConnectionThatNeverComesLeavesThePrayerToTheAndroidVoice() {
+        val audio = narrator()
+        piper.neverConnect = true
+        audio.speakDialogue("Dios te salve, María.", "Santa María, Madre de Dios.")
+        runUntilSilent(audio)
+        assertTrue(piper.received.isEmpty())
+        assertEquals(listOf("Dios te salve, María.", "Santa María, Madre de Dios."), spokenByAndroid().takeLast(2))
+        assertTrue(NarrationTrace.value(Count.ANDROID_FALLBACKS) >= 1)
+    }
+
+    @Test fun lettingGoWhileARequestIsConnectingWaitsForIt() {
+        piper.connectMs = 200
+        val request = synth("V")
+        looper.idleFor(Duration.ofMillis(50))
+        // The end of the previous session (or of another narrator's) and memory pressure, all
+        // while the request waits for its connection: none of them may fail it.
+        PiperNarrator.sessionEnded()
+        @Suppress("DEPRECATION")
+        app.onTrimMemory(ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL)
+        @Suppress("DEPRECATION")
+        app.onLowMemory()
+        looper.idleFor(Duration.ofMillis(10))
+        assertEquals(0, piper.unbinds)
+        assertTrue(finish(request).isSuccess)
+        assertEquals(listOf("V"), piper.synthesized.map { it.text })
+        assertEquals(1, piper.binds)
+
+        // With nothing in flight the same request lets the connection go.
+        PiperNarrator.sessionEnded()
+        looper.idle()
+        assertEquals(1, piper.unbinds)
+    }
+
+    @Test fun stoppingAndListeningAgainAtOnceKeepsTheOfflineVoice() {
+        val audio = narrator()
+        piper.connectMs = 200
+        val androidBefore = spokenByAndroid().size
+        audio.stop()
+        audio.speakSingle("Primer misterio gozoso.")
+        runUntilSilent(audio)
+        assertEquals(listOf("Primer misterio gozoso."), piper.synthesized.map { it.text })
+        assertEquals(androidBefore, spokenByAndroid().size)
+        assertEquals(0L, NarrationTrace.value(Count.ANDROID_FALLBACKS))
+    }
+
+    @Test fun aProcessThatDiedUnnoticedIsBoundAgainOnceForTheSameRequest() {
+        piper.gateway = true
+        assertTrue(finish(synth("V")).isSuccess)
+        // :piper died between requests and its disconnection has not arrived yet.
+        piper.dieQuietly()
+        assertTrue(finish(synth("R")).isSuccess)
+        assertEquals(listOf("V", "R"), piper.synthesized.map { it.text })
+        assertEquals(2, piper.binds)
+        assertEquals(1, piper.unbinds)
+
+        // A process that keeps dying gets one new binding only; the part then goes to Android.
+        piper.everyBinderDead = true
+        val failure = finish(synth("V")).exceptionOrNull()
+        assertTrue("got $failure", failure is RemoteException)
+        assertEquals(3, piper.binds)
+        assertEquals(3, piper.unbinds)
+
+        piper.everyBinderDead = false
+        assertTrue(finish(synth("R")).isSuccess)
+        assertEquals(4, piper.binds)
+        assertEquals(listOf("V", "R", "R"), piper.synthesized.map { it.text })
     }
 }
