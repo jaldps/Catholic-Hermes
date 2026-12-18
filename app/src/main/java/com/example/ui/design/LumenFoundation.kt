@@ -470,8 +470,35 @@ private object HeroCache {
     private val manifests = java.util.concurrent.ConcurrentHashMap<String, JSONObject>()
     /** Bundled files cannot change while the process lives, so whether one exists is learnt once. */
     private val existence = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
-    /** One lock per image and width: a second request waits for the first decode instead of repeating it. */
-    private val decoding = java.util.concurrent.ConcurrentHashMap<String, Any>()
+    /**
+     * One lock per image and width: a second request waits for the first decode instead of repeating it.
+     * An entry lives only while a request holds or awaits it ([UiPerf.quietDecodeYields]; before, forever).
+     */
+    private val decoding = java.util.concurrent.ConcurrentHashMap<String, DecodeSlot>()
+
+    private class DecodeSlot {
+        val lock = java.util.concurrent.locks.ReentrantLock()
+        /** Requests holding or awaiting [lock]; changed only inside the map's atomic compute. */
+        @Volatile var users = 0
+        /** Thread of a quiet preparation decoding under [lock] at background priority, or 0. */
+        @Volatile var quietThread = 0
+        /** The priority that thread goes back to. */
+        @Volatile var quietRestore = android.os.Process.THREAD_PRIORITY_DEFAULT
+    }
+
+    private fun acquire(key: String): DecodeSlot =
+        decoding.compute(key) { _, slot -> (slot ?: DecodeSlot()).also { it.users++ } }!!
+
+    private fun release(key: String, slot: DecodeSlot) {
+        decoding.computeIfPresent(key) { _, current ->
+            if (current !== slot) current
+            else if (--current.users <= 0 && UiPerf.quietDecodeYields) null
+            else current
+        }
+    }
+
+    /** Locks alive right now (tests). */
+    fun decodeLocks(): Int = decoding.size
 
     /** A bitmap already decoded and cached, or null (never decodes). Safe on the main thread. */
     fun peek(path: String, maxWidthPx: Int): ImageBitmap? = bitmaps.get("$path@$maxWidthPx")
@@ -484,9 +511,69 @@ private object HeroCache {
         val key = "$path@$maxWidthPx"
         bitmaps.get(key)?.let { return it }
         if (!UiPerf.shareDecodes) return decode(context, path, maxWidthPx, key, prefetch)
-        synchronized(decoding.getOrPut(key) { Any() }) {
-            bitmaps.get(key)?.let { return it }
-            return decode(context, path, maxWidthPx, key, prefetch)
+        val slot = acquire(key)
+        try {
+            if (!slot.lock.tryLock()) {
+                // A quiet preparation of this image holds the lock at background priority: this request
+                // must not wait behind a deprioritized thread, so that thread goes back to its own priority.
+                if (UiPerf.quietDecodeYields) slot.quietThread.takeIf { it != 0 }?.let { tid ->
+                    runCatching { android.os.Process.setThreadPriority(tid, slot.quietRestore) }
+                }
+                slot.lock.lock()
+            }
+            try {
+                bitmaps.get(key)?.let { return it }
+                return decode(context, path, maxWidthPx, key, prefetch)
+            } finally {
+                slot.lock.unlock()
+            }
+        } finally {
+            release(key, slot)
+        }
+    }
+
+    /**
+     * The Rosary's quiet preparation: decodes at background priority. With [UiPerf.quietDecodeYields] it
+     * never waits for the lock (a decode of the same image already in flight will fill the cache, so it
+     * skips) and a request arriving during its decode raises it back (see [bitmap]). Off: it lowers its
+     * priority first and then takes the lock like any request, as first delivered.
+     */
+    fun prefetch(context: Context, path: String, maxWidthPx: Int) {
+        val thread = android.os.Process.myTid()
+        val restore = runCatching { android.os.Process.getThreadPriority(thread) }.getOrDefault(android.os.Process.THREAD_PRIORITY_DEFAULT)
+        if (!UiPerf.quietDecodeYields || !UiPerf.shareDecodes) {
+            runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND) }
+            try {
+                bitmap(context, path, maxWidthPx, prefetch = true)
+            } finally {
+                runCatching { android.os.Process.setThreadPriority(restore) }
+            }
+            return
+        }
+        val key = "$path@$maxWidthPx"
+        if (bitmaps.get(key) != null) return
+        val slot = acquire(key)
+        try {
+            if (!slot.lock.tryLock()) return // another request is decoding it now
+            try {
+                if (bitmaps.get(key) != null) return
+                // Lower first, then publish the thread, then look for a request: a request that arrives either
+                // sees the thread (and raises it) or is seen here (and the preparation stays at normal priority).
+                slot.quietRestore = restore
+                runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND) }
+                slot.quietThread = thread
+                if (slot.users > 1) runCatching { android.os.Process.setThreadPriority(restore) }
+                try {
+                    decode(context, path, maxWidthPx, key, prefetch = true)
+                } finally {
+                    slot.quietThread = 0
+                    runCatching { android.os.Process.setThreadPriority(restore) }
+                }
+            } finally {
+                slot.lock.unlock()
+            }
+        } finally {
+            release(key, slot)
         }
     }
 
@@ -548,6 +635,15 @@ private object HeroCache {
 /** Tests only: start from empty image caches, as a fresh process does. */
 internal fun resetAssetImageCachesForTest() = HeroCache.clear()
 
+/** Tests only: a request for a bundled image, as a component makes it, on the calling thread. */
+internal fun decodeAssetForTest(context: Context, path: String, maxWidthPx: Int): ImageBitmap? = HeroCache.bitmap(context, path, maxWidthPx)
+
+/** Tests only: the Rosary's quiet preparation of a bundled image, on the calling thread. */
+internal fun prefetchAssetForTest(context: Context, path: String, maxWidthPx: Int) = HeroCache.prefetch(context, path, maxWidthPx)
+
+/** Tests only: per-image decode locks alive right now. */
+internal fun assetDecodeLocksForTest(): Int = HeroCache.decodeLocks()
+
 /**
  * Decodes a bundled `assets/` image once (down-sampled, LRU-cached). The decode
  * runs on [Dispatchers.IO], never on the main thread: the result is null until
@@ -608,14 +704,7 @@ fun PrepareNextAssetBitmap(currentPath: String?, nextPath: String?, maxWidthPx: 
             if (!HeroCache.exists(context, nextPath) || !assetPrefetchAllowed(context)) return@withContext
             withContext(AssetDecoding) {
                 ensureActive()
-                val thread = android.os.Process.myTid()
-                val priority = runCatching { android.os.Process.getThreadPriority(thread) }.getOrDefault(android.os.Process.THREAD_PRIORITY_DEFAULT)
-                runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND) }
-                try {
-                    HeroCache.bitmap(context, nextPath, width, prefetch = true)
-                } finally {
-                    runCatching { android.os.Process.setThreadPriority(priority) }
-                }
+                HeroCache.prefetch(context, nextPath, width)
             }
         }
     }
