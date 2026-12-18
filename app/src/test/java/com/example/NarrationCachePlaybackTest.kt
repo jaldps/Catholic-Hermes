@@ -90,13 +90,12 @@ class NarrationCachePlaybackTest {
         return shown
     }
 
-    private class Step(val formula: Boolean, val sent: List<String>, val toVoice: Long, val breath: Long)
+    private class Step(val formula: Boolean, val sent: List<String>, val toVoice: Long, val breath: Long, val hits: Long, val misses: Long)
 
     /** Says the dialogue steps of the first decade; per step, what was synthesised and its two waits. */
     private fun decade(audio: LiturgicalTtsManager): List<Step> {
         val steps = buildRosaryGuide(PrayerAndNovenaData.joyfulMysteries, Said("Creo", "Amén."), AppLanguage.ES)
             .steps.filter { it.section == 1 && it.response.isNotBlank() }
-        var hits = 0L; var misses = 0L
         return steps.map { s ->
             NarrationTrace.reset()
             val before = piper.synthesized.size
@@ -111,21 +110,26 @@ class NarrationCachePlaybackTest {
             val starts = play.filter { it.phase == 'B' }.map { it.atNanos }
             val ends = play.filter { it.phase == 'E' }.map { it.atNanos }
             assertEquals(2, starts.size)
-            hits += NarrationTrace.value(Count.CACHE_HITS); misses += NarrationTrace.value(Count.CACHE_MISSES)
             Step(
                 NarrationFormulaCatalog.match(s.leader, s.response, AppLanguage.ES) != null,
                 piper.synthesized.drop(before).map { it.text },
                 (starts[0] - accepted) / 1_000_000,
-                (starts[1] - ends[0]) / 1_000_000
+                (starts[1] - ends[0]) / 1_000_000,
+                NarrationTrace.value(Count.CACHE_HITS),
+                NarrationTrace.value(Count.CACHE_MISSES)
             )
-        }.also { println("F1C|cache|aciertos=$hits|fallos=$misses") }
+        }
     }
 
     @Test fun aDecadeMakesEachFormulaOnceAndStoredHalvesStartAtTheChime() {
         val audio = narrator()
         val first = decade(audio)
         val formulas = first.filter { it.formula }
-        assertTrue("the decade has public formulas", formulas.size >= 11)
+        // Our Father, ten Hail Marys and Glory Be: 24 halves, 6 made (3 formulas x V/R) and 18 reused.
+        assertEquals(12, formulas.size)
+        assertEquals(6, formulas.sumOf { it.sent.size })
+        assertEquals(6L, first.sumOf { it.misses })
+        assertEquals(18L, first.sumOf { it.hits })
         // Each half of a formula is made once; a step whose halves were stored makes nothing.
         val seen = mutableSetOf<String>()
         first.forEach { step ->
@@ -146,6 +150,9 @@ class NarrationCachePlaybackTest {
 
         // Said again (the next decade, or the same one after a restart of the screen): formulas need no synthesis.
         val second = decade(audio)
+        assertEquals(0, second.filter { it.formula }.sumOf { it.sent.size })
+        assertEquals(24L, second.sumOf { it.hits })
+        assertEquals(0L, second.sumOf { it.misses })
         second.forEach { step ->
             if (step.formula) {
                 assertTrue(step.sent.isEmpty())

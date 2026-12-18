@@ -145,6 +145,32 @@ class NarrationPrepareAheadTest {
         assertOneSynthesisAtATime()
     }
 
+    /** The engine and player of the baseline (F4a): synthesis 400 ms, player 40 ms, 2 s per WAV. */
+    @Test fun theBaselineFiguresWithTheEngineOfF4a() {
+        ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(PLAY_MS, 40) }
+        piper.synthMs = 400
+        val audio = narrator(PiperVoicePack.SHARVARD)
+        audio.speakDialogue(LEADER, RESPONSE)
+        runUntilSilent(audio)
+        // Base 2.6.15: V at 790 ms (350 + 400 + 40) and R 1 340 ms after V (900 + 400 + 40).
+        val v = starts()[0]
+        val breath = starts()[1] - ends()[0]
+        assertEquals(440L, v)
+        assertEquals(940L, breath)
+
+        // An announcement in three chunks, no chime. Base: first sound and each gap 440 ms.
+        NarrationTrace.reset()
+        val sentence = "Esta frase de prueba es larga a propósito para que el texto se corte en varios fragmentos sin perder ninguna palabra"
+        audio.speakSingle(listOf("Uno", "Dos", "Tres").joinToString(" ") { "$it. $sentence." })
+        runUntilSilent(audio)
+        val gaps = starts().drop(1).zip(ends()).map { (b, e) -> b - e }
+        assertEquals(440L, starts().first())
+        assertTrue("several chunks", gaps.isNotEmpty())
+        assertTrue("gaps $gaps", gaps.all { it == 40L })
+        println("F1C|motor simulado F4a|toque_a_V_ms=$v|fin_V_a_inicio_R_ms=$breath|anuncio_primer_sonido_ms=${starts().first()}|huecos_ms=$gaps")
+        assertOneSynthesisAtATime()
+    }
+
     @Test fun aSingleVoiceHasNoChimeAndStartsWhenReady() {
         piper.synthMs = 100
         val audio = narrator(PiperVoicePack.SHARVARD)
