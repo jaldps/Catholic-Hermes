@@ -29,6 +29,8 @@ class RosaryFormulaBaselineTest {
         }
     }
 
+    private val lengths = mutableListOf<String>()
+
     @Test fun aFullRosaryRepeatsSixHalvesOfThreeFormulasThatFitThePiperLimit() {
         for (lang in AppLanguage.entries) for (type in RosaryMysteryType.entries) {
             val steps = buildRosaryGuide(mysteries(type), creed, lang).steps
@@ -49,7 +51,9 @@ class RosaryFormulaBaselineTest {
             if (type == RosaryMysteryType.JOYFUL) {
                 val lengths = halves.toSet().joinToString(" ") { (role, text) -> "$role${text.length}" }
                 println("BASE|formulas|$lang|repeticiones=$repetitions|peticiones=${halves.size}|claves=${halves.toSet().size}|longitudes=$lengths|limite=${PiperTtsService.MAX_TEXT}")
+                this.lengths += "$lang $lengths"
             }
         }
+        reportBaseline("formulas ${this.lengths}")
     }
 }

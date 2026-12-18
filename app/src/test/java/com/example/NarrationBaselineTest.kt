@@ -55,6 +55,15 @@ import java.util.Locale
  * The Piper engine is simulated (no ONNX, no phonemizer): its timings are virtual
  * and are never a phone latency.
  */
+/** True only in the probe commit that reads the figures from CI (failure messages are shown there). */
+internal const val BASELINE_PROBE = true
+
+/** Prints a baseline line; in the probe, fails with it so CI shows the figures. */
+internal fun reportBaseline(line: String) {
+    println("BASE|$line")
+    if (BASELINE_PROBE) throw AssertionError("F4A $line")
+}
+
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34])
 class NarrationBaselineTest {
@@ -165,6 +174,8 @@ class NarrationBaselineTest {
             assertTrue(it.installChecks <= 2L * PiperVoicePack.forLanguage(lang).size)
         }
         assertEquals(0L, NarrationTrace.value(Count.ERRORS))
+        val groups = costs.groupingBy { "${it.language},${it.inventory},${it.options},${it.installChecks},${it.androidQueued},${it.pauses}" }.eachCount()
+        reportBaseline("android L,I,O,C,U,P open=${opening.language},${opening.inventory},${opening.options},${opening.installChecks} steps=$groups")
     }
 
     @Test fun rapidNextPressesSpeakOnlyTheLastStepAndDiscardOlderCallbacks() {
@@ -182,6 +193,7 @@ class NarrationBaselineTest {
         println("BASE|saltos|5 pasos seguidos|cancelaciones=${NarrationTrace.value(Count.CANCELS)}|descartes=${NarrationTrace.value(Count.DISCARDED)}" +
             "|idioma=${NarrationTrace.calls(Span.LANGUAGE)}|inventario=${NarrationTrace.calls(Span.INVENTORY)}")
         assertTrue(NarrationTrace.value(Count.CANCELS) >= 1)
+        reportBaseline("skips c=${NarrationTrace.value(Count.CANCELS)} d=${NarrationTrace.value(Count.DISCARDED)} L=${NarrationTrace.calls(Span.LANGUAGE)} I=${NarrationTrace.calls(Span.INVENTORY)} U=${NarrationTrace.value(Count.ANDROID_QUEUED)}")
     }
 
     // ------------------------------------------------------------ Piper, simulated engine
@@ -245,6 +257,7 @@ class NarrationBaselineTest {
         audio.setVoiceMode(RecitationVoiceMode.DUAL_DIALOGUE)
         looper.idle()
         val sharvard = PiperVoicePack.SHARVARD.speakers
+        val rows = mutableListOf<String>()
 
         decade(lang).forEachIndexed { n, s ->
             NarrationTrace.reset()
@@ -268,6 +281,8 @@ class NarrationBaselineTest {
                 val firstMs = (starts.first() - accepted) / 1_000_000
                 println("BASE|piper|paso=$n|${s.name}|fragmentos=${sent.size}|conexiones=$binds|primer_sonido_ms=$firstMs" +
                     "|huecos_entre_fragmentos_ms=${starts.drop(1).zip(ends).map { (b, e) -> (b - e) / 1_000_000 }}")
+                rows += "s${sent.size}/$binds/$firstMs/${starts.drop(1).zip(ends).map { (b, e) -> (b - e) / 1_000_000 }}"
+
             } else {
                 assertEquals(listOf(sharvard[0].id to s.leader, sharvard[1].id to s.response), sent)
                 assertEquals(2, starts.size)
@@ -281,6 +296,8 @@ class NarrationBaselineTest {
                 assertTrue(breathMs <= 900 + synthMs + prepareMs + 5)
                 println("BASE|piper|paso=$n|${s.name}|conexiones=$binds|toque_a_V_ms=$toVoiceMs|fin_V_a_inicio_R_ms=$breathMs" +
                     "|adicional_V_ms=${toVoiceMs - 350}|adicional_R_ms=${breathMs - 900}")
+                rows += "d$binds/$toVoiceMs/$breathMs"
+
             }
             assertEquals(sent.size, binds)
         }
@@ -289,5 +306,6 @@ class NarrationBaselineTest {
         for (name in listOf(Span.PIPER_REQUEST, Span.CONNECT, Span.PLAYER_PREPARE, Span.PLAYBACK, Span.CHIME_WAIT, Span.BREATH_WAIT, Span.PART))
             assertTrue("Perfetto section ${name.label}", name.label in traced)
         println("BASE|piper|motor simulado|sintesis_ms=$synthMs|preparacion_ms=$prepareMs|reproduccion_ms=$playMs|peticiones=${piper.requests.size}|conexiones=${piper.binds}")
+        reportBaseline("piper req=${piper.requests.size} binds=${piper.binds} rows=${rows.groupingBy { it }.eachCount()}")
     }
 }

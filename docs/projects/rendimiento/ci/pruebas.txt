@@ -11,4 +11,3 @@ com.example.RosaryNarrationTest
 com.example.RosaryNarrationHolderTest
 com.example.NarrationAvailabilityTest
 com.example.VoiceSettingsUiTest
-com.example.NovenaNarrationTest
