@@ -46,23 +46,38 @@ jobs:
           key: robolectric-android-all-4.16.1-v1
       - name: Prefetch Robolectric Android runtimes
         run: |
-          # Robolectric downloads these jars at test time and Maven Central sometimes
-          # refuses runners; fetch them first with retries into the local repository.
-          for v in 14-robolectric-10818077-i7 16-robolectric-13921718-i7 9-robolectric-4913185-2-i7; do
-            d=~/.m2/repository/org/robolectric/android-all-instrumented/$v
-            mkdir -p "$d"
-            for ext in pom jar; do
-              f="$d/android-all-instrumented-$v.$ext"
-              [ -s "$f" ] && continue
-              for base in https://repo1.maven.org/maven2 https://repo.maven.apache.org/maven2; do
-                curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o "$f.part" \
-                  "$base/org/robolectric/android-all-instrumented/$v/android-all-instrumented-$v.$ext" \
-                  && mv "$f.part" "$f" && break
-              done
-              rm -f "$f.part"
-            done
-          done
-          ls -la ~/.m2/repository/org/robolectric/android-all-instrumented/* || true
+          # Robolectric's own downloader is refused by Maven Central on runners, while
+          # Gradle resolves the same artifacts fine: resolve them with Gradle and place
+          # them where Robolectric looks first (the local Maven repository).
+          mkdir -p "$RUNNER_TEMP/rfetch"
+          cat > "$RUNNER_TEMP/rfetch/settings.gradle" <<'G'
+          rootProject.name = 'rfetch'
+          G
+          cat > "$RUNNER_TEMP/rfetch/build.gradle" <<'G'
+          repositories { mavenCentral() }
+          configurations { aa { transitive = false } }
+          dependencies {
+            ['14-robolectric-10818077-i7', '16-robolectric-13921718-i7', '9-robolectric-4913185-2-i7'].each {
+              aa "org.robolectric:android-all-instrumented:$it"
+            }
+          }
+          tasks.register('place') {
+            doLast {
+              def lenient = configurations.aa.resolvedConfiguration.lenientConfiguration
+              lenient.unresolvedModuleDependencies.each { println "unresolved ${it.selector}" }
+              lenient.artifacts.each { a ->
+                def v = a.moduleVersion.id.version
+                def dir = new File(System.getProperty('user.home'), ".m2/repository/org/robolectric/android-all-instrumented/$v")
+                dir.mkdirs()
+                def jar = new File(dir, "android-all-instrumented-${v}.jar")
+                if (!jar.exists()) { java.nio.file.Files.copy(a.file.toPath(), jar.toPath()) }
+                new File(dir, "android-all-instrumented-${v}.pom").text = """<project><modelVersion>4.0.0</modelVersion><groupId>org.robolectric</groupId><artifactId>android-all-instrumented</artifactId><version>${v}</version></project>"""
+                println "placed ${jar} ${jar.length()}"
+              }
+            }
+          }
+          G
+          ./gradlew --no-daemon --no-configuration-cache -p "$RUNNER_TEMP/rfetch" place
       - name: Targeted unit tests
         run: |
           list=docs/projects/rendimiento/ci/pruebas.txt
