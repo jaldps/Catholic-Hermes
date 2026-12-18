@@ -1,9 +1,11 @@
 package com.example.data.audio
 
+import android.content.ComponentCallbacks2
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.ServiceConnection
+import android.content.res.Configuration
 import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Bundle
@@ -13,7 +15,9 @@ import android.os.Looper
 import android.os.Message
 import android.os.Messenger
 import android.os.ParcelFileDescriptor
+import android.os.RemoteException
 import com.example.data.diagnostics.NarrationTrace
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -27,65 +31,265 @@ import kotlin.coroutines.resumeWithException
 
 /** The app process only handles requests and WAV files. Sherpa runs in :piper. */
 internal object PiperNarrator {
+    /**
+     * Performance plan, F1A step 3. True: one connection to `:piper` serves the requests of a
+     * narration session, one at a time and each with its own id, and is let go when the session
+     * ends (after the manager's own 4 s grace), after [CONNECTION_IDLE_MS] without requests,
+     * under memory pressure, or as soon as anything goes wrong. False restores 2.6.15: bind,
+     * send, wait and unbind for every request. Nothing is stored: flipping it needs no data change.
+     */
+    @Volatile var sharedConnection = true
+
+    /** Longest wait for an answer, as in 2.6.15. */
+    const val REQUEST_TIMEOUT_MS = 30_000L
+    /** A shared connection unused this long is let go even while a session is open. */
+    const val CONNECTION_IDLE_MS = 30_000L
+
     private val requests = Mutex()
+    private val link = PiperLink()
 
     suspend fun synthesize(context: Context, speaker: PiperSpeaker, text: String, speed: Float, wav: File): Unit = NarrationTrace.span(NarrationTrace.Span.PIPER_REQUEST) {
         requests.withLock {
             withContext(Dispatchers.Main.immediate) {
-                val result = CompletableDeferred<Boolean>()
-                val reply = Messenger(Handler(Looper.getMainLooper()) { message ->
-                    result.complete(message.what == PiperTtsService.READY)
-                    true
-                })
-                val connecting = NarrationTrace.begin(NarrationTrace.Span.CONNECT)
-                val connection = object : ServiceConnection {
-                    override fun onServiceConnected(name: ComponentName, service: IBinder) {
-                        connecting.end()
-                        if (result.isCompleted) return
-                        try {
-                            ParcelFileDescriptor.open(
-                                wav, ParcelFileDescriptor.MODE_WRITE_ONLY or ParcelFileDescriptor.MODE_TRUNCATE
-                            ).use { output ->
-                                val request = Message.obtain(null, PiperTtsService.SYNTHESIZE).apply {
-                                    replyTo = reply
-                                    data = Bundle().apply {
-                                        putString("pack", speaker.pack.name)
-                                        putInt("speaker", speaker.id)
-                                        putString("text", text)
-                                        putFloat("speed", speed)
-                                        putParcelable("output", output)
-                                    }
-                                }
-                                Messenger(service).send(request)
-                            }
-                        } catch (_: Exception) {
-                            result.complete(false)
-                        }
-                    }
-
-                    override fun onServiceDisconnected(name: ComponentName) { result.complete(false) }
-                    override fun onBindingDied(name: ComponentName) { result.complete(false) }
-                    override fun onNullBinding(name: ComponentName) { result.complete(false) }
-                }
-                val bound = context.bindService(
-                    Intent(context, PiperTtsService::class.java), connection, Context.BIND_AUTO_CREATE
-                )
-                try {
-                    check(bound && withTimeoutOrNull(30_000) { result.await() } == true) {
-                        "Piper service unavailable"
-                    }
-                } finally {
-                    connecting.end()
-                    result.cancel()
-                    // Android requires unbinding even when bindService returned false.
-                    runCatching { context.unbindService(connection) }
+                if (!sharedConnection) synthesizeAlone(context, speaker, text, speed, wav)
+                else link.request(context, PiperTtsService.SYNTHESIZE, wav) {
+                    putString("pack", speaker.pack.name)
+                    putInt("speaker", speaker.id)
+                    putString("text", text)
+                    putFloat("speed", speed)
                 }
             }
         }
     }
 
+    /** The narration session ended: the shared connection goes once no request waits on it. */
+    fun sessionEnded() = link.releaseWhenIdle()
+
     /** Wait until the current request has finished before changing its installed files. */
     suspend fun remove(deleteFiles: () -> Unit) = requests.withLock { deleteFiles() }
+
+    /** 2.6.15: one binding per request. */
+    private suspend fun synthesizeAlone(context: Context, speaker: PiperSpeaker, text: String, speed: Float, wav: File) {
+        val result = CompletableDeferred<Boolean>()
+        val reply = Messenger(Handler(Looper.getMainLooper()) { message ->
+            result.complete(message.what == PiperTtsService.READY)
+            true
+        })
+        val connecting = NarrationTrace.begin(NarrationTrace.Span.CONNECT)
+        val connection = object : ServiceConnection {
+            override fun onServiceConnected(name: ComponentName, service: IBinder) {
+                connecting.end()
+                if (result.isCompleted) return
+                try {
+                    ParcelFileDescriptor.open(
+                        wav, ParcelFileDescriptor.MODE_WRITE_ONLY or ParcelFileDescriptor.MODE_TRUNCATE
+                    ).use { output ->
+                        val request = Message.obtain(null, PiperTtsService.SYNTHESIZE).apply {
+                            replyTo = reply
+                            data = Bundle().apply {
+                                putString("pack", speaker.pack.name)
+                                putInt("speaker", speaker.id)
+                                putString("text", text)
+                                putFloat("speed", speed)
+                                putParcelable("output", output)
+                            }
+                        }
+                        Messenger(service).send(request)
+                    }
+                } catch (_: Exception) {
+                    result.complete(false)
+                }
+            }
+
+            override fun onServiceDisconnected(name: ComponentName) { result.complete(false) }
+            override fun onBindingDied(name: ComponentName) { result.complete(false) }
+            override fun onNullBinding(name: ComponentName) { result.complete(false) }
+        }
+        val bound = context.bindService(
+            Intent(context, PiperTtsService::class.java), connection, Context.BIND_AUTO_CREATE
+        )
+        try {
+            check(bound && withTimeoutOrNull(REQUEST_TIMEOUT_MS) { result.await() } == true) {
+                "Piper service unavailable"
+            }
+        } finally {
+            connecting.end()
+            result.cancel()
+            // Android requires unbinding even when bindService returned false.
+            runCatching { context.unbindService(connection) }
+        }
+    }
+}
+
+/**
+ * One binding to the speech service, shared by the requests of a session. Main thread only.
+ *
+ * Every request carries an id that the service echoes; an answer whose id is not waited for
+ * (a request that timed out, was cancelled or belongs to a connection already let go) is
+ * dropped. Concurrent callers wait for the same connection. The binding is undone when the
+ * service dies or refuses it, on a timeout, a failed send, at the end of the session, after
+ * [PiperNarrator.CONNECTION_IDLE_MS] without requests and under memory pressure; the next
+ * request simply binds again.
+ */
+private class PiperLink {
+    private val main = Handler(Looper.getMainLooper())
+    private var context: Context? = null
+    private var connection: ServiceConnection? = null
+    private var service: Messenger? = null
+    private var connecting: CompletableDeferred<Messenger?>? = null
+    private val pending = HashMap<Int, CompletableDeferred<Boolean>>()
+    private var lastId = 0
+    private var memoryWatch: Pair<Context, ComponentCallbacks2>? = null
+    private val replies = Messenger(Handler(Looper.getMainLooper()) { message ->
+        val waiting = pending.remove(message.arg1)
+        if (waiting == null) NarrationTrace.count(NarrationTrace.Count.DISCARDED)
+        else waiting.complete(message.what == PiperTtsService.READY)
+        true
+    })
+    private val idle = Runnable { if (pending.isEmpty()) release() }
+
+    /** Sends one request ([wav] receives the audio, if any) and waits for its own answer. */
+    suspend fun request(context: Context, what: Int, wav: File?, fill: Bundle.() -> Unit) {
+        main.removeCallbacks(idle)
+        try {
+            val target = connect(context) ?: error("Piper service unavailable")
+            val id = nextId()
+            val answer = CompletableDeferred<Boolean>()
+            pending[id] = answer
+            try {
+                val data = Bundle().apply(fill)
+                val message = Message.obtain(null, what).apply {
+                    arg1 = id
+                    replyTo = replies
+                    this.data = data
+                }
+                try {
+                    if (wav == null) target.send(message)
+                    else ParcelFileDescriptor.open(
+                        wav, ParcelFileDescriptor.MODE_WRITE_ONLY or ParcelFileDescriptor.MODE_TRUNCATE
+                    ).use { output ->
+                        data.putParcelable("output", output)
+                        target.send(message)
+                    }
+                } catch (error: RemoteException) {
+                    // The process is gone: the next request binds again.
+                    release()
+                    throw error
+                }
+                val succeeded = withTimeoutOrNull(PiperNarrator.REQUEST_TIMEOUT_MS) { answer.await() }
+                if (succeeded == null) {
+                    cancelRemote(target, id)
+                    release()
+                }
+                check(succeeded == true) { "Piper service unavailable" }
+            } catch (cancelled: CancellationException) {
+                // Stopped, skipped or timed out by the caller: tell the service to drop the work.
+                if (pending.remove(id) != null) cancelRemote(target, id)
+                throw cancelled
+            } finally {
+                pending.remove(id)
+            }
+        } finally {
+            if (connection != null && pending.isEmpty()) main.postDelayed(idle, PiperNarrator.CONNECTION_IDLE_MS)
+        }
+    }
+
+    fun releaseWhenIdle() {
+        // Posted so that requests cancelled by the same stop have let go of their ids first.
+        main.post { if (pending.isEmpty()) release() }
+    }
+
+    private suspend fun connect(context: Context): Messenger? {
+        if (this.context !== context) release()
+        service?.let { return it }
+        return (connecting ?: bind(context)).await()
+    }
+
+    private fun bind(context: Context): CompletableDeferred<Messenger?> {
+        val result = CompletableDeferred<Messenger?>()
+        val opening = NarrationTrace.begin(NarrationTrace.Span.CONNECT)
+        val binding = object : ServiceConnection {
+            override fun onServiceConnected(name: ComponentName, binder: IBinder) {
+                if (connection !== this) return
+                opening.end()
+                val messenger = Messenger(binder)
+                service = messenger
+                connecting = null
+                result.complete(messenger)
+            }
+
+            override fun onServiceDisconnected(name: ComponentName) = lost()
+            override fun onBindingDied(name: ComponentName) = lost()
+            override fun onNullBinding(name: ComponentName) = lost()
+
+            private fun lost() {
+                opening.end()
+                if (connection === this) release()
+            }
+        }
+        this.context = context
+        connection = binding
+        connecting = result
+        watchMemory(context)
+        val bound = runCatching {
+            context.bindService(Intent(context, PiperTtsService::class.java), binding, Context.BIND_AUTO_CREATE)
+        }.getOrDefault(false)
+        if (!bound && connection === binding) {
+            opening.end()
+            release()
+        }
+        return result
+    }
+
+    /** Undoes the binding and fails whatever still waits on it. */
+    fun release() {
+        main.removeCallbacks(idle)
+        val binding = connection
+        val bound = context
+        val target = service
+        connection = null
+        service = null
+        context = null
+        connecting?.complete(null)
+        connecting = null
+        if (pending.isNotEmpty()) {
+            if (target != null) pending.keys.forEach { cancelRemote(target, it) }
+            val waiting = pending.values.toList()
+            pending.clear()
+            waiting.forEach { it.complete(false) }
+        }
+        memoryWatch?.let { (owner, callbacks) -> runCatching { owner.unregisterComponentCallbacks(callbacks) } }
+        memoryWatch = null
+        // Android requires unbinding even when bindService returned false.
+        if (binding != null && bound != null) runCatching { bound.unbindService(binding) }
+    }
+
+    private fun cancelRemote(target: Messenger, id: Int) {
+        runCatching { target.send(Message.obtain(null, PiperTtsService.CANCEL).apply { arg1 = id }) }
+    }
+
+    private fun nextId(): Int {
+        lastId = if (lastId == Int.MAX_VALUE) 1 else lastId + 1
+        return lastId
+    }
+
+    private fun watchMemory(context: Context) {
+        if (memoryWatch != null) return
+        val owner = context.applicationContext ?: context
+        val callbacks = object : ComponentCallbacks2 {
+            @Suppress("DEPRECATION")
+            override fun onTrimMemory(level: Int) {
+                // The app's own UI going away is no pressure: narration goes on in the background.
+                if (level >= ComponentCallbacks2.TRIM_MEMORY_RUNNING_LOW && level != ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) releaseWhenIdle()
+            }
+
+            override fun onConfigurationChanged(newConfig: Configuration) = Unit
+
+            @Deprecated("Deprecated in Java")
+            override fun onLowMemory() = releaseWhenIdle()
+        }
+        runCatching { owner.registerComponentCallbacks(callbacks) }.onSuccess { memoryWatch = owner to callbacks }
+    }
 }
 
 /** Owned by the existing narration session. All player actions run on the main thread. */

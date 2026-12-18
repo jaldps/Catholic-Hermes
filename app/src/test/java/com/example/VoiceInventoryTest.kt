@@ -155,6 +155,8 @@ class VoiceInventoryTest {
         assertEquals(0L, NarrationTrace.calls(Span.INVENTORY))
         assertEquals(28, piper.synthesized.size)
         assertEquals(0L, NarrationTrace.value(Count.ANDROID_FALLBACKS))
+        // One shared connection for the 28 requests (base: one per request).
+        assertEquals(1, piper.binds)
     }
 
     @Test fun theSwitchChecksTheFilesAtEveryChoiceAgain() {
@@ -186,6 +188,7 @@ class VoiceInventoryTest {
         runUntilSilent(audio)
         assertEquals(listOf("SHARVARD" to 0, "SHARVARD" to 1), piper.synthesized.map { it.pack to it.speaker })
         assertEquals(listOf("Dios te salve, María.", "Santa María, Madre de Dios."), piper.synthesized.map { it.text })
+        assertEquals(1, piper.binds)
     }
 
     @Test fun twoPacksAlternateLeaderAndResponse() {
@@ -193,6 +196,7 @@ class VoiceInventoryTest {
         audio.speakDialogue("Dios te salve, María.", "Santa María, Madre de Dios.")
         runUntilSilent(audio)
         assertEquals(listOf("ALD" to 0, "LAURA" to 0), piper.synthesized.map { it.pack to it.speaker })
+        assertEquals(1, piper.binds)
     }
 
     @Test fun piperLeaderWithAndroidResponseAndTheReverse() {

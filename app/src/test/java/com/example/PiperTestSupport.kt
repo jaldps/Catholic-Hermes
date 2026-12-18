@@ -29,6 +29,8 @@ internal class FakePiper(app: Application) : ContextWrapper(app) {
     var connectMs = -1L
     /** False: requests are recorded and only answered by [reply]. */
     var autoReply = true
+    /** True: bindService answers false, as when the service cannot be bound. */
+    var refuseBind = false
     val received = mutableListOf<Received>()
     val synthesized get() = received.filter { it.what == PiperTtsService.SYNTHESIZE }
     var binds = 0
@@ -60,6 +62,7 @@ internal class FakePiper(app: Application) : ContextWrapper(app) {
 
     override fun bindService(intent: Intent, connection: ServiceConnection, flags: Int): Boolean {
         binds++
+        if (refuseBind) return false
         connections += connection
         if (connectMs < 0) connection.onServiceConnected(component, service.binder)
         else main.postDelayed({ if (connection in connections) connection.onServiceConnected(component, service.binder) }, connectMs)

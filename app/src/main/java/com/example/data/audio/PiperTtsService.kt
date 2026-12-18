@@ -12,11 +12,13 @@ import com.example.data.diagnostics.NarrationTrace
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
 /** A native abort must only disconnect the speech service, never close the UI. */
 internal class PiperTtsService : Service() {
@@ -25,14 +27,22 @@ internal class PiperTtsService : Service() {
 
     override fun onBind(intent: Intent) = messenger.binder
 
+    /** Work in progress by request id, so the app can cancel what it no longer waits for. */
+    private val jobs = ConcurrentHashMap<Int, Job>()
+
     private fun handleRequest(message: Message): Boolean {
+        if (message.what == CANCEL) {
+            jobs.remove(message.arg1)?.cancel()
+            return true
+        }
         if (message.what != SYNTHESIZE) return false
+        val id = message.arg1
         val data = message.data
         val output = BundleCompat.getParcelable(data, "output", ParcelFileDescriptor::class.java)
         val reply = message.replyTo
         if (output == null || reply == null) {
             output?.close()
-            reply?.sendResult(FAILED)
+            reply?.sendResult(FAILED, id)
             return true
         }
         val pack = PiperVoicePack.entries.firstOrNull { it.name == data.getString("pack") }
@@ -40,7 +50,7 @@ internal class PiperTtsService : Service() {
         val text = data.getString("text").orEmpty()
         val speed = data.getFloat("speed")
         // Own the descriptor before the coroutine first suspends.
-        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+        val job = scope.launch(start = CoroutineStart.UNDISPATCHED) {
             val succeeded = NarrationTrace.span(NarrationTrace.Span.SERVICE) { try {
                 ParcelFileDescriptor.AutoCloseOutputStream(output).use { stream ->
                     check(speaker != null && text.isNotBlank() && text.length <= MAX_TEXT && speed in 0.5f..2f)
@@ -56,13 +66,22 @@ internal class PiperTtsService : Service() {
             } catch (_: LinkageError) {
                 false
             } }
-            reply.sendResult(if (succeeded) READY else FAILED)
+            reply.sendResult(if (succeeded) READY else FAILED, id)
         }
+        track(id, job)
         return true
     }
 
-    private fun Messenger.sendResult(result: Int) {
-        runCatching { send(Message.obtain(null, result)) }
+    /** Id 0 comes from a client that sends one request per binding and never cancels. */
+    private fun track(id: Int, job: Job) {
+        if (id == 0 || job.isCompleted) return
+        jobs[id] = job
+        job.invokeOnCompletion { jobs.remove(id, job) }
+    }
+
+    /** The answer carries the request id, so a late answer is never taken for another one's. */
+    private fun Messenger.sendResult(result: Int, id: Int) {
+        runCatching { send(Message.obtain(null, result).apply { arg1 = id }) }
     }
 
     override fun onDestroy() {
@@ -73,8 +92,11 @@ internal class PiperTtsService : Service() {
     companion object {
         const val PROCESS_SUFFIX = ":piper"
         const val MAX_TEXT = 260
+        /** Requests carry their id in arg1 and the answer echoes it (0: no id, 2.6.15 client). */
         const val SYNTHESIZE = 1
         const val READY = 2
         private const val FAILED = 3
+        /** Drop the work of the request whose id is in arg1; no answer follows. */
+        const val CANCEL = 4
     }
 }

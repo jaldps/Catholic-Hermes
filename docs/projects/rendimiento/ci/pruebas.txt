@@ -17,3 +17,4 @@ com.example.VoiceEngineLifecycleTest
 com.example.VoiceSelectorTest
 com.example.NarrationEntryPointsTest
 com.example.VoiceInventoryTest
+com.example.PiperConnectionTest

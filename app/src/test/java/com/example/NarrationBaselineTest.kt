@@ -58,7 +58,7 @@ import java.util.Locale
  * Figures of the base 2.6.15 (CI, see docs/projects/rendimiento/informes/F4a.md):
  * Android voice, per step: 1 language application, 1 inventory read, 1 options rebuild,
  * 6 install checks; on opening 1/1/1/3 (F1A: 0/0/0/0 on opening and per step). Simulated Piper (synthesis 400 ms, preparation
- * 40 ms, 2 s per WAV): 27 requests and 27 connections per decade, V at 790 ms from the
+ * 40 ms, 2 s per WAV): 27 requests and 27 connections per decade (F1A: 1 connection), V at 790 ms from the
  * request (350 + 400 + 40) and R 1 340 ms after V ends (900 + 400 + 40).
  */
 /** True only in the probe commit that reads the figures from CI (failure messages are shown there). */
@@ -217,9 +217,13 @@ class NarrationBaselineTest {
         var unbinds = 0
         private val main = Handler(Looper.getMainLooper())
         private val service = Messenger(Handler(Looper.getMainLooper()) { message ->
-            val reply = message.replyTo
-            requests += message.data.getInt("speaker") to message.data.getString("text").orEmpty()
-            main.postDelayed({ reply.send(Message.obtain(null, PiperTtsService.READY)) }, synthMs)
+            // Only synthesis is answered, echoing the request id like the service (F1A).
+            if (message.what == PiperTtsService.SYNTHESIZE) {
+                val reply = message.replyTo
+                val id = message.arg1
+                requests += message.data.getInt("speaker") to message.data.getString("text").orEmpty()
+                main.postDelayed({ reply.send(Message.obtain(null, PiperTtsService.READY).apply { arg1 = id }) }, synthMs)
+            }
             true
         })
 
@@ -325,6 +329,8 @@ class NarrationBaselineTest {
             assertTrue(binds <= sent.size)
         }
         assertTrue(piper.unbinds <= piper.binds)
+        // Base: 27 connections for 27 requests. F1A: one connection serves the whole decade.
+        assertEquals(1, piper.binds)
         val traced = ShadowTrace.getPreviousAsyncSections().map { it.sectionName }.toSet()
         for (name in listOf(Span.PIPER_REQUEST, Span.CONNECT, Span.PLAYER_PREPARE, Span.PLAYBACK, Span.CHIME_WAIT, Span.BREATH_WAIT, Span.PART))
             assertTrue("Perfetto section ${name.label}", name.label in traced)

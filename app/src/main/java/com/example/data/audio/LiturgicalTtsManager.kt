@@ -293,6 +293,8 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     private fun endSession() {
         sessionHandler.removeCallbacksAndMessages(null)
+        // The shared connection to the offline voice lives no longer than the session.
+        PiperNarrator.sessionEnded()
         if (sleepArmed) sleepHandler.postDelayed(sleepStale, SLEEP_STALE_MS)
         if (sessionActive) { sessionActive = false; abandonFocus(); unregisterNoisy() }
         if (serviceRunning) {
