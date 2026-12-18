@@ -121,6 +121,17 @@ class PiperConnectionTest {
         assertEquals(listOf("V", "R", "R"), piper.synthesized.map { it.text })
     }
 
+    @Test fun preparingAndSpeakingAtOnceShareOneConnection() {
+        piper.connectMs = 200
+        val prepared = scope.async { runCatching { PiperNarrator.prepare(piper, PiperVoicePack.SHARVARD) } }
+        val spoken = synth("V")
+        assertTrue(finish(prepared).isSuccess)
+        assertTrue(finish(spoken).isSuccess)
+        assertEquals(1, piper.binds)
+        assertEquals(listOf(PiperTtsService.PREPARE, PiperTtsService.SYNTHESIZE), piper.received.map { it.what })
+        assertEquals("SHARVARD", piper.received.first().pack)
+    }
+
     @Test fun theProcessDyingDuringGenerationFailsThatRequestOnlyAndTheNextBindsAgain() {
         piper.autoReply = false
         val request = synth()

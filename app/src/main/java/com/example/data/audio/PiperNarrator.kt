@@ -40,6 +40,13 @@ internal object PiperNarrator {
      */
     @Volatile var sharedConnection = true
 
+    /**
+     * Performance plan, F1A step 4, off until measured on a phone. True: when a dialogue starts
+     * with the chime, the model of its first offline voice is prepared in `:piper` during the
+     * chime's 350 ms, nothing is played. Leave it off where the audio would come from a cache.
+     */
+    @Volatile var prepareOnIntent = false
+
     /** Longest wait for an answer, as in 2.6.15. */
     const val REQUEST_TIMEOUT_MS = 30_000L
     /** A shared connection unused this long is let go even while a session is open. */
@@ -58,6 +65,16 @@ internal object PiperNarrator {
                     putString("text", text)
                     putFloat("speed", speed)
                 }
+            }
+        }
+    }
+
+    /** Loads [pack]'s model in `:piper` without saying anything (see [prepareOnIntent]). */
+    suspend fun prepare(context: Context, pack: PiperVoicePack) {
+        if (!sharedConnection) return
+        requests.withLock {
+            withContext(Dispatchers.Main.immediate) {
+                link.request(context, PiperTtsService.PREPARE, wav = null) { putString("pack", pack.name) }
             }
         }
     }

@@ -730,7 +730,21 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     private fun queueMixed(gen: Int, parts: List<VoicePart>, android: VoiceChoice, chime: Boolean = false) {
         mixedPlayback = scope.launch(Dispatchers.Main.immediate) {
             try {
-                if (chime) NarrationTrace.span(NarrationTrace.Span.CHIME_WAIT, gen) { NarrationTrace.pause(350, gen); delay(350) }
+                if (chime) {
+                    // Off by default (PiperNarrator.prepareOnIntent): the first offline voice's
+                    // model loads while the chime rings; nothing plays and the wait stays 350 ms.
+                    val first = parts.firstNotNullOfOrNull { it.speaker }
+                    if (first != null && PiperNarrator.prepareOnIntent) launch {
+                        try {
+                            PiperNarrator.prepare(context, first.pack)
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            // The synthesis itself reports any failure and falls back to Android.
+                        }
+                    }
+                    NarrationTrace.span(NarrationTrace.Span.CHIME_WAIT, gen) { NarrationTrace.pause(350, gen); delay(350) }
+                }
                 var usePiper = true
                 parts.forEachIndexed { index, part ->
                     if (index > 0) NarrationTrace.span(NarrationTrace.Span.BREATH_WAIT, gen, index) { NarrationTrace.pause(900, gen); delay(900) }

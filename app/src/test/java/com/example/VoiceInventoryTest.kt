@@ -7,6 +7,8 @@ import androidx.test.core.app.ApplicationProvider
 import com.example.data.audio.ANDROID_AUTOMATIC
 import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.audio.PiperInstallState
+import com.example.data.audio.PiperNarrator
+import com.example.data.audio.PiperTtsService
 import com.example.data.audio.PiperVoicePack
 import com.example.data.audio.RecitationVoiceMode
 import com.example.data.diagnostics.NarrationTrace
@@ -189,6 +191,40 @@ class VoiceInventoryTest {
         assertEquals(listOf("SHARVARD" to 0, "SHARVARD" to 1), piper.synthesized.map { it.pack to it.speaker })
         assertEquals(listOf("Dios te salve, María.", "Santa María, Madre de Dios."), piper.synthesized.map { it.text })
         assertEquals(1, piper.binds)
+    }
+
+    @Test fun preparingDuringTheChimeIsOffByDefaultAndPlaysNothingWhenOn() {
+        val audio = narrator(PiperVoicePack.SHARVARD)
+        audio.speakDialogue("Dios te salve, María.", "Santa María, Madre de Dios.")
+        runUntilSilent(audio)
+        assertTrue("off by default", piper.received.none { it.what == PiperTtsService.PREPARE })
+
+        PiperNarrator.prepareOnIntent = true
+        NarrationTrace.timelineEnabled = true
+        try {
+            NarrationTrace.reset()
+            val before = piper.received.size
+            audio.speakDialogue("Dios te salve, María.", "Santa María, Madre de Dios.")
+            runUntilSilent(audio)
+            val sent = piper.received.drop(before)
+            assertEquals(listOf(PiperTtsService.PREPARE, PiperTtsService.SYNTHESIZE, PiperTtsService.SYNTHESIZE), sent.map { it.what })
+            assertEquals("SHARVARD", sent.first().pack)
+            // The chime's wait is kept: the first word never starts before 350 ms.
+            val events = NarrationTrace.timeline()
+            val accepted = events.first { it.name == Count.REQUESTS.label }.atNanos
+            val firstWord = events.first { it.name == Span.PLAYBACK.label && it.phase == 'B' }.atNanos
+            assertTrue((firstWord - accepted) / 1_000_000 >= 350)
+            assertEquals(1, piper.binds)
+
+            // A single voice has no chime, so nothing is prepared ahead.
+            val single = piper.received.size
+            audio.speakSingle("Primer misterio gozoso.")
+            runUntilSilent(audio)
+            assertEquals(listOf(PiperTtsService.SYNTHESIZE), piper.received.drop(single).map { it.what })
+        } finally {
+            PiperNarrator.prepareOnIntent = false
+            NarrationTrace.timelineEnabled = false
+        }
     }
 
     @Test fun twoPacksAlternateLeaderAndResponse() {

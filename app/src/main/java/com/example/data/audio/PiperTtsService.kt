@@ -35,6 +35,10 @@ internal class PiperTtsService : Service() {
             jobs.remove(message.arg1)?.cancel()
             return true
         }
+        if (message.what == PREPARE) {
+            prepare(message)
+            return true
+        }
         if (message.what != SYNTHESIZE) return false
         val id = message.arg1
         val data = message.data
@@ -72,6 +76,28 @@ internal class PiperTtsService : Service() {
         return true
     }
 
+    /** Loads a pack's model ahead of its first synthesis; nothing is written or played. */
+    private fun prepare(message: Message) {
+        val id = message.arg1
+        val reply = message.replyTo
+        val pack = PiperVoicePack.entries.firstOrNull { it.name == message.data.getString("pack") }
+        val job = scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            val ready = try {
+                checkNotNull(pack)
+                withContext(Dispatchers.Default) { PiperNativeSynthesis.prepare(applicationContext, pack) }
+                true
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                false
+            } catch (_: LinkageError) {
+                false
+            }
+            reply?.sendResult(if (ready) READY else FAILED, id)
+        }
+        track(id, job)
+    }
+
     /** Id 0 comes from a client that sends one request per binding and never cancels. */
     private fun track(id: Int, job: Job) {
         if (id == 0 || job.isCompleted) return
@@ -98,5 +124,7 @@ internal class PiperTtsService : Service() {
         private const val FAILED = 3
         /** Drop the work of the request whose id is in arg1; no answer follows. */
         const val CANCEL = 4
+        /** Load the model of the pack named in the data; answered like a synthesis. */
+        const val PREPARE = 5
     }
 }
