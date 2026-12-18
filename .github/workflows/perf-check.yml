@@ -40,15 +40,48 @@ jobs:
           ./gradlew --no-daemon --no-configuration-cache \
             -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" \
             :app:compileDebugKotlin :app:compileDebugUnitTestKotlin
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-android-all-4.16.1-v1
+      - name: Prefetch Robolectric Android runtimes
+        run: |
+          # Robolectric downloads these jars at test time and Maven Central sometimes
+          # refuses runners; fetch them first with retries into the local repository.
+          for v in 14-robolectric-10818077-i7 16-robolectric-13921718-i7 9-robolectric-4913185-2-i7; do
+            d=~/.m2/repository/org/robolectric/android-all-instrumented/$v
+            mkdir -p "$d"
+            for ext in pom jar; do
+              f="$d/android-all-instrumented-$v.$ext"
+              [ -s "$f" ] && continue
+              for base in https://repo1.maven.org/maven2 https://repo.maven.apache.org/maven2; do
+                curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors -o "$f.part" \
+                  "$base/org/robolectric/android-all-instrumented/$v/android-all-instrumented-$v.$ext" \
+                  && mv "$f.part" "$f" && break
+              done
+              rm -f "$f.part"
+            done
+          done
+          ls -la ~/.m2/repository/org/robolectric/android-all-instrumented/* || true
       - name: Targeted unit tests
         run: |
           list=docs/projects/rendimiento/ci/pruebas.txt
           args=$(grep -v '^\s*#' "$list" 2>/dev/null | grep -v '^\s*$' | sed 's/^/--tests /' | tr '\n' ' ')
           if [ -z "$args" ]; then echo "No tests listed" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
           echo "Running: $args"
-          ./gradlew --no-daemon --no-configuration-cache \
-            -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" \
-            :app:testDebugUnitTest $args
+          run() {
+            ./gradlew --no-daemon --no-configuration-cache \
+              -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" \
+              :app:testDebugUnitTest $args 2>&1 | tee /tmp/tests.log
+            return ${PIPESTATUS[0]}
+          }
+          run && exit 0
+          # One retry only when Robolectric could not download its runtime.
+          if grep -q "Failed to fetch maven artifact" app/build/test-results/testDebugUnitTest/*.xml 2>/dev/null; then
+            sleep 30; run
+          else
+            exit 1
+          fi
       - name: Test summary
         if: always()
         run: |
