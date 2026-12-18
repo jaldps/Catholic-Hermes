@@ -36,6 +36,8 @@ com.example.LandscapeRotationTest
 com.example.BibleReadingJourneyTest
 com.example.BibleEditionPickerTest
 com.example.MassVaticanSourceTest
+# F1C-arreglo · pista fallida, descartar antes de iniciar, callback del reproductor e inventario al volver.
+com.example.NarrationQueueRecoveryTest
 # F2A · Inicio: arranque, agenda, widgets y avisos (clases nuevas y existentes afectadas).
 com.example.DailyStartupRequestTest
 com.example.ReminderRescheduleCoalescingTest
