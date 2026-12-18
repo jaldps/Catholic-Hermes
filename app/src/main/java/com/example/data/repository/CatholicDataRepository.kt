@@ -2,6 +2,7 @@ package com.example.data.repository
 
 import com.example.data.diagnostics.LogEvent
 import com.example.data.diagnostics.AppLog
+import com.example.data.diagnostics.StartupTrace
 import android.content.Context
 
 import com.example.data.models.AppLanguage
@@ -368,7 +369,7 @@ class CatholicDataRepository(
     fun reloadNovenas() {
         scope.launch {
             _novenaCatalogError.value=false
-            try { _novenaCatalog.value=NovenaCatalog.default.allNovenas }
+            try { _novenaCatalog.value=StartupTrace.span(StartupTrace.Span.NOVENA_CATALOG) { NovenaCatalog.default.allNovenas } }
             catch (cancelled: kotlinx.coroutines.CancellationException) { throw cancelled }
             catch (e: Exception) { AppLog.failure(LogEvent.NOVENA_CATALOG,e);_novenaCatalogError.value=true }
         }
@@ -440,9 +441,12 @@ class CatholicDataRepository(
                     refreshSaintOfTheDay(language, date)
                     _dailyContent.value = null
                     val loaded = withContext(Dispatchers.IO) {
-                        DailyContent(date, getMassReading(date), dailyVerseFor(date), getLiturgicalDay(date), language, rules)
+                        StartupTrace.span(StartupTrace.Span.DAILY_LOAD) {
+                            DailyContent(date, getMassReading(date), dailyVerseFor(date), getLiturgicalDay(date), language, rules)
+                        }
                     }
                     if (_currentLanguage.value == language && _calendarRules.value == rules && _currentDate.value == date) _dailyContent.value = loaded
+                    else StartupTrace.count(StartupTrace.Count.DAILY_DISCARDED)
                 }
         }
     }
@@ -491,6 +495,7 @@ class CatholicDataRepository(
         profileSaintFor(date)?.let { _saintOfTheDay.value = it; return }
         val bundled = DevotionsAndHistoryData.getTodaySaint(calendarFor(date))
         _saintOfTheDay.value = bundled
+        StartupTrace.count(StartupTrace.Count.SAINT_FETCHES)
         saintFetchJob = scope.launch {
             val monthDay = "%02d-%02d".format(java.util.Locale.ROOT, date.month, date.day)
             val vatican = saintFetcher.fetchVaticanSaint(language, monthDay)
