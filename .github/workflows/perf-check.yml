@@ -22,6 +22,8 @@ jobs:
     timeout-minutes: 75
     steps:
       - uses: actions/checkout@v5
+      - name: Fetch the historical commit some novena tests compare against
+        run: git fetch --no-tags --depth=1 origin 7838a114f96aebc8aad767e7fc51cd514bb354da || true
       - uses: actions/setup-java@v5
         with:
           distribution: temurin

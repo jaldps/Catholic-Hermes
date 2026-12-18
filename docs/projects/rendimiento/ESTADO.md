@@ -18,7 +18,7 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
 
 | Encargo | Rama | Parte de | Estado | SHA aceptado |
 |---|---|---|---|---|
-| F4a · Medición inicial | ext/perf-base | integración | en curso | |
+| F4a · Medición inicial | ext/perf-base | integración | aceptado (CI 50208931163, 50210280226) | `939334db` código · `8946a2fe` informe |
 | F1A · Voces e inicio | ext/perf-voces | F4a | pendiente | |
 | F1B · Caché | ext/perf-cache | F4a | pendiente | |
 | F1C · Reproducción | ext/perf-cola | F1A + F1B | pendiente | |
@@ -39,3 +39,7 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
 ## Registro
 
 - 2026-12-18: creada la integración sobre el plan, con la comprobación automática.
+- 2026-12-18: F4a revisado e integrado (merge `800f64c1`). Instrumentación `NarrationTrace` sin
+  cambio de conducta; cifras base con motor simulado en `informes/F4a.md`. Los 8 defectos del
+  diagnóstico de F1 siguen presentes. CI trae el commit histórico que usa NovenaNarrationTest.
+  Base para F1A, F1B y F2D: la integración tras este registro.

@@ -112,7 +112,7 @@ F1C puede añadir secciones nuevas (por ejemplo, preparación anticipada) con pr
 | 50206425066 | `e600be35` | Compila. 10 clases: mis dos clases y las existentes en verde; `NovenaNarrationTest` 7/7 en rojo por entorno (ver abajo) |
 | 50207699858 | `0a064a6` | Sonda: las cuatro pruebas de referencia fallan a propósito con sus cifras en el mensaje (el registro de CI solo muestra mensajes de fallo y los artefactos no se pueden descargar desde aquí); el resto en verde |
 | 50208931163 | `939334db` | **Verde**: las 9 clases de `ci/pruebas.txt` y el APK debug |
-| pendiente de anotar | commit de este informe | Mismo código, con `tools/perf` y documentación |
+| 50210280226 | commit de este informe | Mismo código, con `tools/perf` y documentación |
 
 Clases en `ci/pruebas.txt`: NarrationBaselineTest, RosaryFormulaBaselineTest, PiperVoiceSelectionTest,
 PiperRecoveryTest, NarrationPlaybackTest, RosaryNarrationTest, RosaryNarrationHolderTest,
