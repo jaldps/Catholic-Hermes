@@ -54,9 +54,15 @@ import java.util.Locale
  *
  * The Piper engine is simulated (no ONNX, no phonemizer): its timings are virtual
  * and are never a phone latency.
+ *
+ * Figures of the base 2.6.15 (CI, see docs/projects/rendimiento/informes/F4a.md):
+ * Android voice, per step: 1 language application, 1 inventory read, 1 options rebuild,
+ * 6 install checks; on opening 1/1/1/3. Simulated Piper (synthesis 400 ms, preparation
+ * 40 ms, 2 s per WAV): 27 requests and 27 connections per decade, V at 790 ms from the
+ * request (350 + 400 + 40) and R 1 340 ms after V ends (900 + 400 + 40).
  */
 /** True only in the probe commit that reads the figures from CI (failure messages are shown there). */
-internal const val BASELINE_PROBE = true
+internal const val BASELINE_PROBE = false
 
 /** Prints a baseline line; in the probe, fails with it so CI shows the figures. */
 internal fun reportBaseline(line: String) {
@@ -236,10 +242,15 @@ class NarrationBaselineTest {
         File(dir, pack.verificationMarker).createNewFile()
     }
 
-    private fun runUntilSilent(audio: LiturgicalTtsManager) {
+    /** Runs the virtual clock until silence; returns the parts the narrator showed as being read, in order. */
+    private fun runUntilSilent(audio: LiturgicalTtsManager): List<String> {
+        val shown = mutableListOf<String>()
+        fun look() { audio.currentlySpeaking.value?.let { if (shown.lastOrNull() != it) shown += it } }
+        look()
         var waited = 0L
-        while (audio.isPlaying.value && waited < 120_000) { looper.idleFor(Duration.ofMillis(5)); waited += 5 }
+        while (audio.isPlaying.value && waited < 120_000) { looper.idleFor(Duration.ofMillis(5)); waited += 5; look() }
         assertFalse("narration must end", audio.isPlaying.value)
+        return shown
     }
 
     private fun spans(name: String) = NarrationTrace.timeline().filter { it.name == name && it.phase != 'C' }
@@ -265,7 +276,7 @@ class NarrationBaselineTest {
             val bindsBefore = piper.binds
             narrate(audio, s, lang)
             val accepted = NarrationTrace.timeline().first { it.name == Count.REQUESTS.label }.atNanos
-            runUntilSilent(audio)
+            val shown = runUntilSilent(audio)
             val sent = piper.requests.drop(requestsBefore)
             val play = spans(Span.PLAYBACK.label)
             val starts = play.filter { it.phase == 'B' }.map { it.atNanos }
@@ -278,14 +289,22 @@ class NarrationBaselineTest {
                 assertTrue(sent.all { it.first == sharvard[0].id && it.second.length <= PiperTtsService.MAX_TEXT })
                 assertEquals(whole, sent.joinToString(" ") { it.second }.replace(Regex("\\s+"), " ").trim())
                 assertEquals(sent.size, starts.size)
+                assertEquals(listOf(announcement(s, lang)), shown)
                 val firstMs = (starts.first() - accepted) / 1_000_000
+                val gaps = starts.drop(1).zip(ends).map { (b, e) -> (b - e) / 1_000_000 }
+                // Never worse than the base: no chime here, synthesis and preparation before each chunk.
+                assertTrue(firstMs <= synthMs + prepareMs + 5)
+                assertTrue(gaps.all { it <= synthMs + prepareMs + 5 })
                 println("BASE|piper|paso=$n|${s.name}|fragmentos=${sent.size}|conexiones=$binds|primer_sonido_ms=$firstMs" +
                     "|huecos_entre_fragmentos_ms=${starts.drop(1).zip(ends).map { (b, e) -> (b - e) / 1_000_000 }}")
                 rows += "s${sent.size}/$binds/$firstMs/${starts.drop(1).zip(ends).map { (b, e) -> (b - e) / 1_000_000 }}"
 
             } else {
-                assertEquals(listOf(sharvard[0].id to s.leader, sharvard[1].id to s.response), sent)
+                // Each half heard once, V before R. A cached half may skip its request (F1B), never its playback.
+                assertEquals(listOf(s.leader, s.response), shown)
                 assertEquals(2, starts.size)
+                assertTrue(sent.size <= 2)
+                assertEquals(listOf(sharvard[0].id to s.leader, sharvard[1].id to s.response).filter { it in sent }, sent)
                 val toVoiceMs = (starts[0] - accepted) / 1_000_000
                 val breathMs = (starts[1] - ends[0]) / 1_000_000
                 // The chime's 350 ms are kept, and the response never invades the 900 ms breath.
@@ -299,9 +318,10 @@ class NarrationBaselineTest {
                 rows += "d$binds/$toVoiceMs/$breathMs"
 
             }
-            assertEquals(sent.size, binds)
+            // Base: one connection per request. A shared connection (F1A) may lower it.
+            assertTrue(binds <= sent.size)
         }
-        assertEquals(piper.binds, piper.unbinds)
+        assertTrue(piper.unbinds <= piper.binds)
         val traced = ShadowTrace.getPreviousAsyncSections().map { it.sectionName }.toSet()
         for (name in listOf(Span.PIPER_REQUEST, Span.CONNECT, Span.PLAYER_PREPARE, Span.PLAYBACK, Span.CHIME_WAIT, Span.BREATH_WAIT, Span.PART))
             assertTrue("Perfetto section ${name.label}", name.label in traced)
