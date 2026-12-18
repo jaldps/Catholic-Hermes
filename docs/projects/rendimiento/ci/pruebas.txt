@@ -36,3 +36,9 @@ com.example.LandscapeRotationTest
 com.example.BibleReadingJourneyTest
 com.example.BibleEditionPickerTest
 com.example.MassVaticanSourceTest
+# F2C · Interfaz, imágenes y memoria: medición y cambios, más las existentes afectadas.
+com.example.UiJourneyMeasureTest
+com.example.AppNavigationTest
+com.example.RetainedNavigationTest
+com.example.AssetImageReplacementTest
+com.example.RosaryInteractionTest
