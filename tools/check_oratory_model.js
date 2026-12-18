@@ -122,17 +122,28 @@ assert.strictEqual(loop.length,1000-2*6-100,'same length as phase 2: raw - 2 mar
 }
 const piece=A.loopify(fakeBuffer,raw,{offset:2,period:5,fade:.04});assert.strictEqual(piece.length,500);
 
-// Mixer: a recording fake of Web Audio. Each source is logged with the track it plays.
-function fakeContext(log){
+// Mixer: a recording fake of Web Audio. Each source is logged with the track it plays. The clock
+// only moves with advance(), which also fires «ended» for sources whose stop time has passed.
+function fakeContext(log,nodes){
+ nodes=nodes||[];
  const param=v=>({value:v,setTargetAtTime(x){this.value=x},cancelScheduledValues(){},setValueAtTime(x){this.value=x},linearRampToValueAtTime(x){this.value=x}});
- let n=0,decoded=null;
- return{currentTime:0,destination:{},resume:async()=>{},
-  createGain(){return{gain:param(1),connect(t){return t}}},
-  createBuffer(c,l,r){const b=fakeBuffer(c,l,r);b.tag=decoded;return b},
-  decodeAudioData:async bytes=>{decoded=bytes;return fakeBuffer(2,8000,100)},
-  createBufferSource(){const id=++n;let track=null;const s={id,loop:false,connect(t){return t},
-   set buffer(b){track=b.tag},get buffer(){return null},
-   start(){log.push(['start',track,id])},stop(){log.push(['stop',track,id])}};return s}};
+ let n=0;const decoded=[];
+ const ctx={currentTime:0,destination:{},state:'suspended',
+  resume:async()=>{ctx.state='running'},suspend:async()=>{ctx.state='suspended'},
+  advance(dt){
+   ctx.currentTime+=dt;
+   for(const s of nodes)if(s.stopAt!==null&&!s.ended&&s.stopAt<=ctx.currentTime+1e-9){s.ended=true;if(s.onended)s.onended()}
+  },
+  createGain(){const g={gain:param(1),connected:false,connect(t){g.connected=true;return t},disconnect(){g.connected=false}};return g},
+  // Loops are built in the order decodes finish, so tags follow a queue (prepared chants skip it).
+  createBuffer(c,l,r){const b=fakeBuffer(c,l,r);b.tag=decoded.shift();return b},
+  decodeAudioData:async bytes=>{if(!(A.TRACKS[bytes]||{}).prepared)decoded.push(bytes);const b=fakeBuffer(2,8000,100);b.tag=bytes;return b},
+  createBufferSource(){const id=++n;let track=null;const s={id,loop:false,stopAt:null,ended:false,connected:false,onended:null,
+   connect(t){s.connected=true;return t},disconnect(){s.connected=false},
+   set buffer(b){track=b.tag;s.track=track},get buffer(){return null},
+   start(){log.push(['start',track,id])},stop(when){s.stopAt=when===undefined?ctx.currentTime:when;log.push(['stop',track,id])}};
+   nodes.push(s);return s}};
+ return ctx;
 }
 (async()=>{
  const log=[];
@@ -206,5 +217,94 @@ function fakeContext(log){
  await broken.set('candle',{on:true});await broken.set('music',{track:'organ',on:true});
  assert.strictEqual(failed,'music');
  assert(broken.playing('candle')&&!broken.playing('music')&&!broken.state.music.on);
+
+ // Lifecycle: each channel keeps only the buffer it plays; a silent channel lets its buffer go
+ // (at once on pause, exit or a hidden page, after a short grace otherwise); a pause cuts a
+ // fade-out already under way; ended sources are disconnected; a late load neither sounds nor
+ // stays in memory; the audio context sleeps while nothing sounds.
+ const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ const held=m=>Object.keys(A.TRACKS).filter(t=>m.loaded(t));
+ {
+  const nodes=[],trail=[],asked=[];let ctx=null;
+  const life=A.createMixer({context:()=>(ctx=fakeContext(trail,nodes)),fetch:async f=>{asked.push(files[f]);return files[f]},releaseAfter:60});
+  // Never two live sources on one channel.
+  const single=()=>{for(const name of ["candle","music"]){
+   const mine=nodes.filter(s=>s.stopAt===null&&(name==='candle')===['candle','embers'].includes(s.track));
+   assert(mine.length<=1,'double playback on '+name);
+  }};
+  await life.setAudible(true);
+  await life.set('candle',{track:'candle',on:true});
+  for(const t of ['organ','drone','psalm','vidi','sicut','vidi','sicut','organ']){await life.set('music',{track:t,on:true});single()}
+  assert.deepStrictEqual(held(life),['candle','organ'],'one buffer per channel');
+  ctx.advance(1);
+  assert(nodes.filter(s=>s.stopAt!==null).every(s=>!s.connected),'ended sources are disconnected');
+  // Music off: the candle keeps its sound and buffer; music is kept for a quick return, then let go.
+  const candleSource=nodes.find(s=>s.track==='candle'&&s.stopAt===null);
+  await life.set('music',{on:false});
+  assert(life.loaded('organ'),'kept during the grace period');
+  const before=asked.length;
+  await life.set('music',{on:true});
+  assert.strictEqual(asked.length,before,'a quick return reuses the buffer');
+  await life.set('music',{on:false});
+  await sleep(120);
+  assert.deepStrictEqual(held(life),['candle'],'music buffer released once silent');
+  assert(candleSource.stopAt===null&&life.playing('candle')==='candle','the candle never noticed');
+  assert.strictEqual(ctx.state,'running','the candle still sounds');
+  // Putting the candle out releases only the candle buffer.
+  await life.set('music',{track:'sicut',on:true});
+  await life.setAudible(false,false,true);
+  await sleep(120);
+  assert.deepStrictEqual(held(life),['sicut']);assert.strictEqual(life.playing('music'),'sicut');
+  await life.setAudible(true);single();
+  // A pause during a fade-out cuts it; nothing is held and the context sleeps.
+  const chant=nodes.find(s=>s.track==='sicut'&&s.stopAt===null);
+  await life.set('music',{on:false});
+  ctx.advance(.1);
+  assert(chant.stopAt>ctx.currentTime+.3,'a normal fade-out takes its time');
+  await life.silenceAll(true);
+  assert(chant.stopAt<=ctx.currentTime+.03,'the pause cuts the fade-out under way');
+  assert.deepStrictEqual(held(life),[],'nothing held after a pause');
+  ctx.advance(1);
+  assert(nodes.every(s=>!s.connected||s.stopAt===null)&&nodes.every(s=>s.stopAt!==null),'every source stopped and disconnected');
+  await sleep(100);
+  assert.strictEqual(ctx.state,'running','not before the longest fade could end');
+  await sleep(700);
+  assert.strictEqual(ctx.state,'suspended','the context sleeps while nothing sounds');
+  // The next sound wakes it, starting from the same silent defaults.
+  await life.set('candle',{on:true});
+  assert.strictEqual(ctx.state,'running');assert.strictEqual(life.playing('candle'),'candle');single();
+  // A hidden page releases at once; coming back restores the mix.
+  await life.set('music',{track:'psalm',on:true});
+  await life.setAudible(false,true,false);
+  assert.deepStrictEqual(held(life),[]);
+  await life.setAudible(true);
+  assert.strictEqual(life.playing('candle'),'candle');assert.strictEqual(life.playing('music'),'psalm');single();
+  await life.silenceAll(true);
+ }
+ {
+  // A chant still decoding when the oratory pauses never plays and is not kept.
+  let release;const nodes=[],trail=[];
+  const slow=A.createMixer({context:()=>fakeContext(trail,nodes),releaseAfter:60,fetch:async f=>{
+   if(files[f]==='sicut')await new Promise(resolve=>{release=resolve});
+   return files[f];
+  }});
+  await slow.setAudible(true);
+  const late=slow.set('music',{track:'sicut',on:true});
+  await new Promise(resolve=>setImmediate(resolve));
+  await slow.silenceAll(true);
+  release();await late;
+  assert(!slow.playing('music')&&!trail.some(e=>e[0]==='start'),'a late load never sounds');
+  assert.deepStrictEqual(held(slow),[],'nor stays in memory');
+ }
+ {
+  // releaseAfter: Infinity keeps the previous retention (buffers stay, context stays awake).
+  let ctx=null;
+  const keep=A.createMixer({context:()=>(ctx=fakeContext([])),fetch:async f=>files[f],releaseAfter:Infinity});
+  await keep.setAudible(true);
+  await keep.set('music',{track:'sicut',on:true});
+  await keep.silenceAll(true);
+  await sleep(800);
+  assert.deepStrictEqual(held(keep),['sicut']);assert.strictEqual(ctx.state,'running');
+ }
  console.log('Oratory model checks passed:',catalog.items.length,'backdrops,',novenas.length,'novena correspondences');
 })().catch(e=>{console.error(e);process.exit(1)});

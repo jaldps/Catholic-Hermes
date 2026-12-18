@@ -2,6 +2,11 @@
 // Each channel has its own track, on/off and volume, its own gain node and its own source,
 // so changing, muting or adjusting one never stops, restarts or re-levels the other.
 // Nothing plays until the person turns a channel on; Android pauses and exits silence both.
+// Memory: a decoded buffer lives only while its channel needs it. Each channel keeps the track it
+// plays; a silent channel lets its buffer go at once on pause, exit or a hidden page, and after
+// RELEASE_AFTER otherwise, so turning it back on soon reuses it. With every channel silent the
+// audio context is suspended until the next sound. deps.releaseAfter=Infinity keeps the old
+// retention (buffers stay cached, context stays awake).
 (function(root){
  'use strict';
  // Where each loop sits in its file. The candle recording crossfades its last second into its
@@ -16,6 +21,8 @@
   drone:{file:'sound/drone.mp3',offset:2,period:48,fade:.04,gain:2},
   psalm:{file:'sound/psalm.mp3',offset:2,period:36.98,fade:.04,gain:2}
  };
+ const RELEASE_AFTER=30000;
+ const channelOf=track=>track==='candle'||track==='embers'?'candle':'music';
  function loopify(make,raw,spec){
   if(spec.prepared)return raw;
   const sr=raw.sampleRate,off=Math.round(spec.offset*sr),n=Math.max(2,Math.round(spec.fade*sr));
@@ -33,9 +40,12 @@
  }
  function createMixer(deps){
   const state={candle:{track:'candle',volume:60,on:false},music:{track:'none',volume:45,on:false}};
-  const ch={candle:{gain:null,src:null,playing:null,rev:0},music:{gain:null,src:null,playing:null,rev:0}};
+  const ch={candle:{gain:null,src:null,playing:null,rev:0,fading:new Set(),timer:null},
+   music:{gain:null,src:null,playing:null,rev:0,fading:new Set(),timer:null}};
   const cache=new Map();
-  let ac=null;const audible={candle:false,music:false};
+  const releaseAfter=deps.releaseAfter===undefined?RELEASE_AFTER:deps.releaseAfter;
+  let ac=null,sleep=null;const audible={candle:false,music:false};
+  const wants=name=>audible[name]&&state[name].on&&!!TRACKS[state[name].track];
   function level(name){
    const s=state[name],t=TRACKS[s.track];
    return t?t.gain*Math.pow(s.volume/100,1.5):0;
@@ -45,10 +55,8 @@
    if(c.gain)c.gain.gain.setTargetAtTime(level(name),ac.currentTime,.05);
   }
   function buffer(track){
-   // The longer chant can occupy ~87 MiB decoded. Keep only the current chant.
-   if(track!=='candle'&&track!=='embers'){
-    for(const id of cache.keys())if(id!==track&&TRACKS[id].prepared)cache.delete(id);
-   }
+   // The longer chant can occupy ~87 MiB decoded. Each channel keeps only its current track.
+   for(const id of [...cache.keys()])if(id!==track&&channelOf(id)===channelOf(track))cache.delete(id);
    if(!cache.has(track)){
     const spec=TRACKS[track];
     const pending=deps.fetch(spec.file).then(bytes=>ac.decodeAudioData(bytes))
@@ -58,19 +66,52 @@
    }
    return cache.get(track);
   }
-  function fadeOut(c,immediate){
-   if(!c.src)return;
-   const t=ac.currentTime,{node,fade}=c.src;
+  function cut(src,immediate){
+   const t=ac.currentTime,{node,fade}=src;
    fade.gain.cancelScheduledValues(t);
    fade.gain.setValueAtTime(immediate?0:fade.gain.value,t);
    fade.gain.linearRampToValueAtTime(0,t+(immediate?.01:.6));
-   node.stop(t+(immediate?.02:.65));
+   // A second stop() replaces the first; very old WebViews threw instead, and the gain is 0 by then.
+   try{node.stop(t+(immediate?.02:.65))}catch(e){}
+  }
+  function fadeOut(c,immediate){
+   // A pause or exit also cuts any fade-out still under way on this channel.
+   if(immediate)for(const src of c.fading)cut(src,true);
+   if(!c.src)return;
+   cut(c.src,immediate);c.fading.add(c.src);
    c.src=null;c.playing=null;
+  }
+  // Drops the buffers of a channel that is still silent, then lets the context sleep if
+  // neither channel sounds.
+  function release(name){
+   const c=ch[name];
+   clearTimeout(c.timer);c.timer=null;
+   if(c.src||wants(name))return;
+   for(const id of [...cache.keys()])if(channelOf(id)===name)cache.delete(id);
+   rest();
+  }
+  function hold(name){clearTimeout(ch[name].timer);ch[name].timer=null;clearTimeout(sleep);sleep=null}
+  function letGo(name,immediate){
+   hold(name);
+   if(!(releaseAfter<Infinity))return;
+   if(immediate||releaseAfter<=0)release(name);
+   else ch[name].timer=setTimeout(()=>release(name),releaseAfter);
+  }
+  function rest(){
+   // Waits past the longest fade (0.65 s) so the last sources end and disconnect first.
+   clearTimeout(sleep);sleep=null;
+   if(!ac||!ac.suspend||ch.candle.src||ch.music.src||wants('candle')||wants('music'))return;
+   sleep=setTimeout(()=>{
+    sleep=null;
+    if(ch.candle.src||ch.music.src||wants('candle')||wants('music'))return;
+    ac.suspend().catch(()=>{});
+   },700);
   }
   async function sync(name,immediate){
    const s=state[name],c=ch[name],rev=++c.rev;
-   const want=audible[name]&&s.on&&!!TRACKS[s.track];
-   if(!want){fadeOut(c,immediate);return}
+   const want=wants(name);
+   if(!want){if(ac)fadeOut(c,immediate);letGo(name,immediate);return}
+   hold(name);
    if(c.playing===s.track){setLevel(name);return}
    try{
     if(!ac)ac=deps.context();
@@ -92,11 +133,14 @@
     const node=ac.createBufferSource(),fade=ac.createGain();
     node.buffer=buf;node.loop=true;fade.gain.value=0;
     node.connect(fade);fade.connect(c.gain);
+    // Once stopped and ended, detach the source so its buffer is not kept by the graph.
+    const src={node,fade};
+    node.onended=()=>{c.fading.delete(src);try{node.disconnect();fade.disconnect()}catch(e){}};
     node.start();fade.gain.setTargetAtTime(1,ac.currentTime,.2);
-    c.src={node,fade};c.playing=track;setLevel(name);
+    c.src=src;c.playing=track;setLevel(name);
    }catch(err){
     if(rev!==c.rev)return;
-    s.on=false;fadeOut(c,true);
+    s.on=false;if(ac)fadeOut(c,true);letGo(name,true);
     if(deps.onError)deps.onError(name,err);
    }
   }
@@ -116,10 +160,12 @@
    anyOn:()=>(state.candle.on&&state.candle.track!=='none')||(state.music.on&&state.music.track!=='none'),
    playing:name=>ch[name].playing,
    silenceAll(immediate){state.candle.on=false;state.music.on=false;return Promise.all([sync('candle',immediate),sync('music',immediate)])},
-   loaded:track=>cache.get(track)
+   loaded:track=>cache.get(track),
+   // For checks: the audio context's state, or null before the first sound.
+   audioState:()=>ac?ac.state:null
   };
  }
- const api={TRACKS,loopify,createMixer};
+ const api={TRACKS,RELEASE_AFTER,loopify,createMixer};
  if(typeof module==='object'&&module.exports)module.exports=api;
  root.OratoryAudio=api;
 })(typeof window==='object'?window:globalThis);

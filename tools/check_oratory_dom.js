@@ -19,8 +19,9 @@ class Disk extends ResourceLoader{
 }
 function fakeAudio(window,log){
  window.AudioContext=class{
-  constructor(){this.currentTime=0;this.destination={}}
-  async resume(){}
+  constructor(){this.currentTime=0;this.destination={};this.state='suspended'}
+  async resume(){this.state='running'}
+  async suspend(){this.state='suspended'}
   createGain(){const p={value:1,setTargetAtTime(v){this.value=v},cancelScheduledValues(){},setValueAtTime(v){this.value=v},linearRampToValueAtTime(v){this.value=v}};return{gain:p,connect:t=>t}}
   async decodeAudioData(){this.last=(this.last||0)+1;return this.buffer(2,4000,100)}
   createBuffer(c,l,r){return this.buffer(c,l,r)}
@@ -161,6 +162,10 @@ const visible=p=>[...p.$('grid').children].filter(c=>!c.hidden);
  click(p,p.$('toggle'));await settle(p.w);assert.deepStrictEqual(playing(),['candle','psalm']);
  p.run('pauseOratory()');await settle(p.w);
  assert.deepStrictEqual(playing(),[null,null]);assert(!p.run('mixer.anyOn()'));
+ // The pause lets every decoded buffer go and, once the fades are over, puts the audio to sleep.
+ assert.strictEqual(p.run("Object.keys(OratoryAudio.TRACKS).filter(t=>mixer.loaded(t)).join()"),'','no buffer kept after a pause');
+ await new Promise(r=>p.w.setTimeout(r,800));
+ assert.strictEqual(p.run('mixer.audioState()'),'suspended');
 
  // Screen on: free mode only with the option; timer always; released on pause, end and extinguish.
  assert.strictEqual(p.run('awakeNow'),false);
