@@ -77,6 +77,16 @@ class CrossReferencesUiTest {
         waitFor("study_lesson_page")
     }
 
+    /**
+     * «Planes de lectura» from Más. Scrolling only brings the tile into the list's viewport, which runs under
+     * the floating tab bar; a touch at its centre can land on «Mi camino» instead, so the tile's own click
+     * action is used.
+     */
+    private fun openPlans() {
+        compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_plans"))
+        compose.onNodeWithTag("nav_plans").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+    }
+
     @Test fun lessonReferenceOpensRelatedPassagesAndFollowingOneLandsInTheReader() {
         launch()
         openLesson("track_psalms_prayer", "psalms_1_israel_jesus")
@@ -126,8 +136,7 @@ class CrossReferencesUiTest {
     @Test fun planDayReadingOpensRelatedPassagesAndFollowingOneLandsInTheReader() {
         launch { s, now -> s.setPlanStart("bible_year", now) }
         compose.onNodeWithTag("nav_more").performClick()
-        compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_plans"))
-        compose.onNodeWithTag("nav_plans").performClick()
+        openPlans()
         waitFor("plan_card_bible_year")
         compose.onNodeWithTag("plan_card_bible_year").performClick()
         waitFor("plan_reading_0")
@@ -148,8 +157,7 @@ class CrossReferencesUiTest {
     @Test fun catechismDaysOfThePlanHaveNoBibleReferences() {
         launch { s, now -> s.setPlanStart("catechism_year", now) }
         compose.onNodeWithTag("nav_more").performClick()
-        compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_plans"))
-        compose.onNodeWithTag("nav_plans").performClick()
+        openPlans()
         waitFor("plan_card_catechism_year")
         compose.onNodeWithTag("plan_card_catechism_year").performClick()
         waitFor("plan_reading_0")

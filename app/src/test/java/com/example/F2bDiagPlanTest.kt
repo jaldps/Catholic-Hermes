@@ -99,19 +99,14 @@ class F2bDiagPlanTest {
         step("reading", "plan_reading_0")
     }
 
-    @Test fun a_catechismThroughMore() { launch("catechism_year"); throughMore("catechism_year") }
-
-    @Test fun b_catechismThroughMoreSwitchesOff() {
-        CrossReferenceTuning.asyncViews = false; CrossReferenceTuning.lightFocus = false; CrossReferenceTuning.reuseChapters = false
-        launch("catechism_year"); throughMore("catechism_year")
+    @Test fun e_whereTheTileIsAfterScrolling() {
+        launch("catechism_year")
+        compose.onNodeWithTag("nav_more").performClick()
+        compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_plans"))
+        compose.waitForIdle()
+        val tile = compose.onNodeWithTag("nav_plans").fetchSemanticsNode().boundsInRoot
+        val tab = compose.onNodeWithTag("nav_my_path").fetchSemanticsNode().boundsInRoot
+        val more = compose.onNodeWithTag("nav_more").fetchSemanticsNode().boundsInRoot
+        throw AssertionError("tile=${tile} centre=${tile.center} myPathTab=${tab} moreTab=${more} centreInMyPath=${tab.contains(tile.center)}")
     }
-
-    @Test fun c_catechismDirect() {
-        launch("catechism_year", AppDestination.PLANS)
-        step("card", "plan_card_catechism_year")
-        compose.onNodeWithTag("plan_card_catechism_year").performClick()
-        step("reading", "plan_reading_0")
-    }
-
-    @Test fun d_bibleThroughMore() { launch("bible_year"); throughMore("bible_year") }
 }

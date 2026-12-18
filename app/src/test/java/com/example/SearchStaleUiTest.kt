@@ -3,6 +3,7 @@ package com.example
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -68,7 +69,9 @@ class SearchStaleUiTest {
         waitForAnswer()
         assertTrue(shown().isNotEmpty())
         compose.mainClock.autoAdvance = false
-        compose.runOnUiThread { language = AppLanguage.EN }
+        // With the clock paused, a write made outside composition reaches the recomposer only once the
+        // snapshot's apply notification is sent, which the app's main loop would do before the next frame.
+        compose.runOnUiThread { language = AppLanguage.EN; Snapshot.sendApplyNotifications() }
         repeat(3) { compose.mainClock.advanceTimeByFrame() }
         // Before the debounce is over, nothing of the Spanish answer is left on screen.
         assertEquals(emptyList<String>(), shown())
