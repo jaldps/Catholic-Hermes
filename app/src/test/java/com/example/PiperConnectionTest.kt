@@ -109,7 +109,7 @@ class PiperConnectionTest {
         var waited = 0L
         looper.idle()
         while (audio.isPlaying.value && waited < 60_000) { looper.idleFor(Duration.ofMillis(5)); waited += 5 }
-        assertFalse("narration must end: waited=$waited phase=${audio.phase.value} android=${spokenByAndroid()} binds=${piper.binds} unbinds=${piper.unbinds} received=${piper.received.size} fallbacks=${NarrationTrace.value(Count.ANDROID_FALLBACKS)} queued=${NarrationTrace.value(Count.ANDROID_QUEUED)} t=${SystemClock.uptimeMillis()}", audio.isPlaying.value)
+        assertFalse("narration must end: waited=$waited phase=${audio.phase.value} android=${spokenByAndroid()} binds=${piper.binds} unbinds=${piper.unbinds} received=${piper.received.size} fallbacks=${NarrationTrace.value(Count.ANDROID_FALLBACKS)} queued=${NarrationTrace.value(Count.ANDROID_QUEUED)} t=${SystemClock.uptimeMillis()} tl=${NarrationTrace.timeline().joinToString(" ") { "${it.name}:${it.phase}" }}", audio.isPlaying.value)
     }
 
     private fun spokenByAndroid() = shadowOf(ShadowTextToSpeech.getLastTextToSpeechInstance()).spokenTextList
@@ -305,6 +305,7 @@ class PiperConnectionTest {
     }
 
     @Test fun aConnectionThatNeverComesLeavesThePrayerToTheAndroidVoice() {
+        NarrationTrace.timelineEnabled = true
         val audio = narrator()
         piper.neverConnect = true
         audio.speakDialogue("Dios te salve, María.", "Santa María, Madre de Dios.")
