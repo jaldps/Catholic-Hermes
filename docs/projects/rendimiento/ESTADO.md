@@ -1,0 +1,41 @@
+# Estado del proyecto de rendimiento
+
+Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actualiza en
+`ext/perf-integracion` después de revisar cada encargo.
+
+## Referencia
+
+- Base congelada: CatholicGPT 2.6.15, código 96, SHA `c7983e842e4d6275e7c2b05b4d6d68a4bd323ff7`.
+- Plan: `6ec538a7` (solo documentación sobre la base).
+- Rama de integración: `ext/perf-integracion`. Ninguna rama de este proyecto se fusiona en
+  CatholicGPT ni cambia versión, firma, paquete, `dist/` o el flujo de publicación.
+- Comprobación automática: `.github/workflows/perf-check.yml` se ejecuta al subir cualquier
+  rama `ext/perf-*`. Compila, ejecuta solo las clases de `ci/pruebas.txt` y genera un APK de
+  depuración con una clave desechable que no se publica. No sustituye la prueba en teléfono
+  ni la escucha.
+
+## Reparto y orden
+
+| Encargo | Rama | Parte de | Estado | SHA aceptado |
+|---|---|---|---|---|
+| F4a · Medición inicial | ext/perf-base | integración | en curso | |
+| F1A · Voces e inicio | ext/perf-voces | F4a | pendiente | |
+| F1B · Caché | ext/perf-cache | F4a | pendiente | |
+| F1C · Reproducción | ext/perf-cola | F1A + F1B | pendiente | |
+| F1D · Lectores y experiencia | ext/perf-lectores | F1C | pendiente | |
+| F2A · Inicio | ext/perf-inicio | F1 aceptada | pendiente | |
+| F2B · Lectura | ext/perf-lectura | F1 aceptada | pendiente | |
+| F2C · Interfaz | ext/perf-ui | F1 aceptada | pendiente | |
+| F2D · Oratorio | ext/perf-oratorio | F4a | pendiente | |
+| F3 · Compilación | ext/perf-build | F1 + F2 | pendiente | |
+| F4b · Dictamen | ext/perf-validacion | cada corte | pendiente | |
+
+## Limitaciones del entorno
+
+- Las sesiones en la nube no tienen Android SDK ni teléfono. Compilan y prueban en GitHub
+  Actions. Toda medida física, escucha y prueba en dispositivo queda pendiente hasta tener
+  el teléfono del propietario.
+
+## Registro
+
+- 2026-12-18: creada la integración sobre el plan, con la comprobación automática.

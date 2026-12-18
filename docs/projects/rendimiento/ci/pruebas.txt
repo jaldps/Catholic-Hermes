@@ -1,0 +1,7 @@
+# Clases de prueba que la comprobación de GitHub (perf-check.yml) ejecuta en esta rama.
+# Una por línea, con el nombre completo. Cada encargo deja aquí solo las suyas y las
+# que su cambio puede afectar. Nunca la suite completa.
+com.example.PiperVoiceSelectionTest
+com.example.PiperRecoveryTest
+com.example.NarrationPlaybackTest
+com.example.RosaryNarrationTest

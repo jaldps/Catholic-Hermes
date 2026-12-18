@@ -1,0 +1,84 @@
+# Checks the performance work of docs/projects/rendimiento on its own branches
+# (ext/perf-*). It compiles the app, runs only the test classes listed in
+# docs/projects/rendimiento/ci/pruebas.txt and builds a debug APK signed with a
+# throwaway key. Nothing is published, no secret is used and no release runs.
+name: Perf check
+
+on:
+  push:
+    branches: ['ext/perf-**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perf-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK 36.1
+        run: |
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          sm=$(ls -d "$sdk"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$sm" --sdk_root="$sdk" --licenses >/dev/null || true
+          "$sm" --sdk_root="$sdk" "platforms;android-36.1" "build-tools;36.1.0"
+          echo "sdk.dir=$sdk" > local.properties
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile app and unit tests
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --no-configuration-cache \
+            -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" \
+            :app:compileDebugKotlin :app:compileDebugUnitTestKotlin
+      - name: Targeted unit tests
+        run: |
+          list=docs/projects/rendimiento/ci/pruebas.txt
+          args=$(grep -v '^\s*#' "$list" 2>/dev/null | grep -v '^\s*$' | sed 's/^/--tests /' | tr '\n' ' ')
+          if [ -z "$args" ]; then echo "No tests listed" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          echo "Running: $args"
+          ./gradlew --no-daemon --no-configuration-cache \
+            -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" \
+            :app:testDebugUnitTest $args
+      - name: Test summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, xml.etree.ElementTree as ET
+          rows = []
+          for f in sorted(glob.glob('app/build/test-results/testDebugUnitTest/*.xml')):
+              s = ET.parse(f).getroot()
+              rows.append((s.get('name'), s.get('tests'), s.get('failures'), s.get('errors'), s.get('skipped'), s.get('time')))
+              for c in s.iter('testcase'):
+                  for bad in list(c.findall('failure')) + list(c.findall('error')):
+                      print(f"FAILED {s.get('name')}.{c.get('name')}: {(bad.get('message') or '')[:300]}")
+          print('| Clase | Tests | Fallos | Errores | Omitidos | s |\n|---|---|---|---|---|---|')
+          for r in rows: print('| ' + ' | '.join(str(x) for x in r) + ' |')
+          PY
+          cat "$GITHUB_STEP_SUMMARY"
+      - name: Debug APK with a throwaway key
+        run: |
+          keytool -genkeypair -keystore debug.keystore -storepass android -keypass android \
+            -alias androiddebugkey -keyalg RSA -validity 1 -dname "CN=Perf check" -noprompt
+          ./gradlew --no-daemon --no-configuration-cache \
+            -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" :app:assembleDebug
+          rm -f debug.keystore
+          ls -l app/build/outputs/apk/debug/
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: test-reports
+          path: |
+            app/build/test-results/testDebugUnitTest/*.xml
+            app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore
+          retention-days: 7
