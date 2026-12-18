@@ -20,6 +20,9 @@ object UiPerf {
     /** The app shell reads save status through derived values, so an ordinary save does not recompose it. */
     @Volatile @JvmField var narrowWriteStatusReads: Boolean = true
 
+    /** When a component asks for another image that is already decoded, it draws it from the first frame. */
+    @Volatile @JvmField var cachedOnRequestChange: Boolean = true
+
     /** Requests for the same bundled image and width share one decode instead of decoding it twice. */
     @Volatile @JvmField var shareDecodes: Boolean = true
 

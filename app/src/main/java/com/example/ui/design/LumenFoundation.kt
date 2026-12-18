@@ -570,8 +570,15 @@ fun rememberAssetBitmap(assetPath: String?, maxWidthPx: Int = 1080): ImageBitmap
         }
     }
     // The producer restarts after composition; never expose a previous request's
-    // image during that frame, even when the previous bitmap was non-null.
-    val shown = state.value.takeIf { it.first == request }?.second
+    // image during that frame, even when the previous bitmap was non-null. The state
+    // is kept across requests at this call site, so during that frame an image that the
+    // new request already has in the cache is read from the cache instead of drawing none.
+    val produced = state.value
+    val shown = when {
+        produced.first == request -> produced.second
+        UiPerf.cachedOnRequestChange && assetPath != null -> HeroCache.peek(assetPath, width)
+        else -> null
+    }
     if (assetPath != null) UiPerf.onAssetComposed?.invoke(assetPath, width, shown != null)
     return shown
 }
