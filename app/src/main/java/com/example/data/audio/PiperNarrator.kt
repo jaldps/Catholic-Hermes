@@ -13,6 +13,7 @@ import android.os.Looper
 import android.os.Message
 import android.os.Messenger
 import android.os.ParcelFileDescriptor
+import com.example.data.diagnostics.NarrationTrace
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -28,7 +29,7 @@ import kotlin.coroutines.resumeWithException
 internal object PiperNarrator {
     private val requests = Mutex()
 
-    suspend fun synthesize(context: Context, speaker: PiperSpeaker, text: String, speed: Float, wav: File) {
+    suspend fun synthesize(context: Context, speaker: PiperSpeaker, text: String, speed: Float, wav: File): Unit = NarrationTrace.span(NarrationTrace.Span.PIPER_REQUEST) {
         requests.withLock {
             withContext(Dispatchers.Main.immediate) {
                 val result = CompletableDeferred<Boolean>()
@@ -36,8 +37,10 @@ internal object PiperNarrator {
                     result.complete(message.what == PiperTtsService.READY)
                     true
                 })
+                val connecting = NarrationTrace.begin(NarrationTrace.Span.CONNECT)
                 val connection = object : ServiceConnection {
                     override fun onServiceConnected(name: ComponentName, service: IBinder) {
+                        connecting.end()
                         if (result.isCompleted) return
                         try {
                             ParcelFileDescriptor.open(
@@ -72,6 +75,7 @@ internal object PiperNarrator {
                         "Piper service unavailable"
                     }
                 } finally {
+                    connecting.end()
                     result.cancel()
                     // Android requires unbinding even when bindService returned false.
                     runCatching { context.unbindService(connection) }
@@ -91,13 +95,17 @@ internal class PiperAudioPlayer(private val attributes: AudioAttributes) {
     suspend fun play(wav: File) {
         val player = MediaPlayer()
         active = player
+        val preparing = NarrationTrace.begin(NarrationTrace.Span.PLAYER_PREPARE)
+        var playing: NarrationTrace.Open? = null
         try {
             suspendCancellableCoroutine<Unit> { result ->
                 player.setAudioAttributes(attributes)
                 player.setDataSource(wav.path)
                 player.setOnPreparedListener {
+                    preparing.end()
                     if (result.isActive && active === player) {
                         try {
+                            playing = NarrationTrace.begin(NarrationTrace.Span.PLAYBACK)
                             it.start()
                         } catch (error: IllegalStateException) {
                             result.resumeWithException(error)
@@ -112,6 +120,8 @@ internal class PiperAudioPlayer(private val attributes: AudioAttributes) {
                 player.prepareAsync()
             }
         } finally {
+            preparing.end()
+            playing?.end()
             if (active === player) stop()
         }
     }

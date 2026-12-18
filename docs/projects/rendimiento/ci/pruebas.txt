@@ -1,7 +1,13 @@
 # Clases de prueba que la comprobación de GitHub (perf-check.yml) ejecuta en esta rama.
 # Una por línea, con el nombre completo. Cada encargo deja aquí solo las suyas y las
 # que su cambio puede afectar. Nunca la suite completa.
+# Referencia F4a: las clases nuevas de medición y las existentes de narración.
+com.example.NarrationBaselineTest
+com.example.RosaryFormulaBaselineTest
 com.example.PiperVoiceSelectionTest
 com.example.PiperRecoveryTest
 com.example.NarrationPlaybackTest
 com.example.RosaryNarrationTest
+com.example.RosaryNarrationHolderTest
+com.example.NarrationAvailabilityTest
+com.example.VoiceSettingsUiTest

@@ -1,6 +1,7 @@
 package com.example.data.audio
 
 import android.content.Context
+import com.example.data.diagnostics.NarrationTrace
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
@@ -14,7 +15,7 @@ import java.util.zip.ZipInputStream
 internal object PiperPhonemes {
     suspend fun convert(context: Context, voice: String, text: String): List<IntArray> =
         withContext(Dispatchers.IO) {
-            val data = pronunciationData(context)
+            val data = NarrationTrace.span(NarrationTrace.Span.PHONEME_DATA) { pronunciationData(context) }
             val executable = File(context.applicationInfo.nativeLibraryDir, "libcatholic_phonemize.so")
             val process = ProcessBuilder(executable.path, data.path, voice).redirectErrorStream(true).start()
             coroutineScope {
