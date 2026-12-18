@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.getValue
@@ -69,6 +70,8 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.ui.theme.LocalAppDesign
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
@@ -465,14 +468,32 @@ private object HeroCache {
         override fun sizeOf(key: String, value: ImageBitmap) = value.width * value.height * 4
     }
     private val manifests = java.util.concurrent.ConcurrentHashMap<String, JSONObject>()
+    /** Bundled files cannot change while the process lives, so whether one exists is learnt once. */
+    private val existence = java.util.concurrent.ConcurrentHashMap<String, Boolean>()
+    /** One lock per image and width: a second request waits for the first decode instead of repeating it. */
+    private val decoding = java.util.concurrent.ConcurrentHashMap<String, Any>()
 
     /** A bitmap already decoded and cached, or null (never decodes). Safe on the main thread. */
     fun peek(path: String, maxWidthPx: Int): ImageBitmap? = bitmaps.get("$path@$maxWidthPx")
 
-    /** Decodes (and caches) a bitmap. Blocking: call it off the main thread. */
-    fun bitmap(context: Context, path: String, maxWidthPx: Int): ImageBitmap? {
+    /**
+     * Decodes (and caches) a bitmap. Blocking: call it off the main thread. Requests for the same image and
+     * width share one decode; no request holds a job the others depend on, so cancelling one leaves the rest.
+     */
+    fun bitmap(context: Context, path: String, maxWidthPx: Int, prefetch: Boolean = false): ImageBitmap? {
         val key = "$path@$maxWidthPx"
         bitmaps.get(key)?.let { return it }
+        if (!UiPerf.shareDecodes) return decode(context, path, maxWidthPx, key, prefetch)
+        synchronized(decoding.getOrPut(key) { Any() }) {
+            bitmaps.get(key)?.let { return it }
+            return decode(context, path, maxWidthPx, key, prefetch)
+        }
+    }
+
+    private fun decode(context: Context, path: String, maxWidthPx: Int, key: String, prefetch: Boolean): ImageBitmap? {
+        UiPerf.onDecode?.invoke(key)
+        UiPerf.assetDecodes.incrementAndGet()
+        if (prefetch) UiPerf.prefetchDecodes.incrementAndGet()
         val decoded = runCatching {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             context.assets.open(path).use { BitmapFactory.decodeStream(it, null, bounds) }
@@ -489,6 +510,7 @@ private object HeroCache {
         val file = path.substringAfterLast('/')
         val manifest = manifests.getOrPut(dir) {
             runCatching {
+                UiPerf.manifestOpens.incrementAndGet()
                 JSONObject(context.assets.open("$dir/manifest.json").bufferedReader().use { it.readText() })
             }.getOrElse { JSONObject() }
         }
@@ -503,10 +525,28 @@ private object HeroCache {
         )
     }
 
-    fun exists(context: Context, path: String): Boolean = runCatching {
-        context.assets.open(path).close(); true
-    }.getOrDefault(false)
+    fun exists(context: Context, path: String): Boolean {
+        val remembered = UiPerf.cacheAssetExistence
+        if (remembered) existence[path]?.let { return it }
+        val found = runCatching {
+            UiPerf.assetExistenceOpens.incrementAndGet()
+            context.assets.open(path).close(); true
+        }.getOrDefault(false)
+        if (remembered) existence[path] = found
+        return found
+    }
+
+    /** Tests only: forget every decoded image, manifest and existence answer, as a fresh process does. */
+    fun clear() {
+        bitmaps.evictAll()
+        decoding.clear()
+        manifests.clear()
+        existence.clear()
+    }
 }
+
+/** Tests only: start from empty image caches, as a fresh process does. */
+internal fun resetAssetImageCachesForTest() = HeroCache.clear()
 
 /**
  * Decodes a bundled `assets/` image once (down-sampled, LRU-cached). The decode
@@ -530,8 +570,62 @@ fun rememberAssetBitmap(assetPath: String?, maxWidthPx: Int = 1080): ImageBitmap
         }
     }
     // The producer restarts after composition; never expose a previous request's
-    // image during that frame, even when the previous bitmap was non-null.
-    return state.value.takeIf { it.first == request }?.second
+    // image during that frame, even when the previous bitmap was non-null. The state
+    // is kept across requests at this call site, so during that frame an image that the
+    // new request already has in the cache is read from the cache instead of drawing none.
+    val produced = state.value
+    val shown = when {
+        produced.first == request -> produced.second
+        UiPerf.cachedOnRequestChange && assetPath != null -> HeroCache.peek(assetPath, width)
+        else -> null
+    }
+    if (assetPath != null) UiPerf.onAssetComposed?.invoke(assetPath, width, shown != null)
+    return shown
+}
+
+/**
+ * Prepares [nextPath] at [maxWidthPx] in the background, so that the next painting of a guided prayer is
+ * already decoded when its step arrives. It waits [UiPerf.prefetchQuietMillis] after the change, and starts
+ * only when [currentPath] is decoded at the same width (the painting on screen comes first), the next file
+ * exists, it is not decoded yet and the device reports no memory pressure. The decode runs at background
+ * priority on the shared two-thread image pool. Leaving the screen or changing either path cancels it; a
+ * decode already started finishes and only fills the bounded cache. Nothing is shown from it: the
+ * component that draws the next painting still asks for its own request.
+ */
+@Composable
+fun PrepareNextAssetBitmap(currentPath: String?, nextPath: String?, maxWidthPx: Int) {
+    val context = LocalContext.current
+    val width = maxWidthPx.coerceAtMost(MaxAssetDecodeWidth)
+    LaunchedEffect(currentPath, nextPath, width) {
+        if (!UiPerf.prefetchNextArt || currentPath == null || nextPath == null || nextPath == currentPath) return@LaunchedEffect
+        withContext(Dispatchers.IO) {
+            var currentReady = false
+            for (attempt in 0 until 4) {
+                delay(UiPerf.prefetchQuietMillis)
+                if (HeroCache.peek(currentPath, width) != null) { currentReady = true; break }
+            }
+            if (!currentReady || HeroCache.peek(nextPath, width) != null) return@withContext
+            if (!HeroCache.exists(context, nextPath) || !assetPrefetchAllowed(context)) return@withContext
+            withContext(AssetDecoding) {
+                ensureActive()
+                val thread = android.os.Process.myTid()
+                val priority = runCatching { android.os.Process.getThreadPriority(thread) }.getOrDefault(android.os.Process.THREAD_PRIORITY_DEFAULT)
+                runCatching { android.os.Process.setThreadPriority(android.os.Process.THREAD_PRIORITY_BACKGROUND) }
+                try {
+                    HeroCache.bitmap(context, nextPath, width, prefetch = true)
+                } finally {
+                    runCatching { android.os.Process.setThreadPriority(priority) }
+                }
+            }
+        }
+    }
+}
+
+/** False under memory pressure: the system says memory is low, or close to its low-memory threshold. */
+internal fun assetPrefetchAllowed(context: Context): Boolean {
+    val manager = context.applicationContext.getSystemService(android.app.ActivityManager::class.java) ?: return false
+    val info = android.app.ActivityManager.MemoryInfo().also(manager::getMemoryInfo)
+    return !info.lowMemory && info.availMem >= info.threshold * 2
 }
 
 /** Focus point and tone for a bundled hero, from its folder's `manifest.json`. */

@@ -2,6 +2,7 @@ package com.example.data.reminders
 
 import com.example.data.diagnostics.LogEvent
 import com.example.data.diagnostics.AppLog
+import com.example.data.diagnostics.StartupTrace
 import android.app.AlarmManager
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -10,6 +11,8 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import kotlinx.coroutines.CoroutineScope
@@ -115,12 +118,44 @@ object ReminderScheduler {
      */
     fun rescheduleAll(context: Context, language: String) {
         val app = context.applicationContext
-        schedulerScope.launch {
-            try { withTimeout(15_000) { scheduleEnabled(app, language); com.example.data.notices.NoticeScheduler.scheduleEnabled(app) } }
-            catch (cancelled: kotlinx.coroutines.TimeoutCancellationException) { _schedulingError.value = true }
-            catch (cancelled: CancellationException) { throw cancelled }
-            catch (e: Exception) { AppLog.failure(LogEvent.REMINDER_SCHEDULE,e);_schedulingError.value = true }
+        StartupTrace.count(StartupTrace.Count.RESCHEDULE_REQUESTS)
+        if (!coalesceRequests) {
+            schedulerScope.launch { reconcile(app, language) }
+            return
         }
+        pendingLanguage.set(language)
+        val run = Runnable {
+            schedulerScope.launch {
+                requestRuns.withLock {
+                    // Taken only once the previous pass has finished: a pass that starts after a request
+                    // reads the stores after it, so it satisfies that request and any made before it.
+                    val latest = pendingLanguage.getAndSet(null)
+                    if (latest == null) StartupTrace.count(StartupTrace.Count.RESCHEDULE_COALESCED)
+                    else reconcile(app, latest)
+                }
+            }
+        }
+        // On the main thread the pass starts once the current message ends: one resume asks twice (the
+        // activity, then the Reminders screen's lifecycle observer) within the same message.
+        if (Looper.myLooper() == Looper.getMainLooper()) mainHandler.post(run) else run.run()
+    }
+
+    /**
+     * Requests made in the same main-thread message (one resume: the activity and the Reminders screen's
+     * own resume observer), or while a pass runs, share the next full pass instead of repeating it. Every
+     * request is still followed by a pass that starts after it, in the latest language. False restores one
+     * pass per request, started at once (in-memory switch, performance plan F2A).
+     */
+    @Volatile var coalesceRequests: Boolean = true
+    internal val requestRuns = Mutex()
+    private val pendingLanguage = java.util.concurrent.atomic.AtomicReference<String?>(null)
+    private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
+
+    private suspend fun reconcile(app: Context, language: String) {
+        try { withTimeout(15_000) { StartupTrace.span(StartupTrace.Span.RESCHEDULE) { scheduleEnabled(app, language); com.example.data.notices.NoticeScheduler.scheduleEnabled(app) } } }
+        catch (cancelled: kotlinx.coroutines.TimeoutCancellationException) { _schedulingError.value = true }
+        catch (cancelled: CancellationException) { throw cancelled }
+        catch (e: Exception) { AppLog.failure(LogEvent.REMINDER_SCHEDULE,e);_schedulingError.value = true }
     }
 
     /** Schedules every enabled reminder now; returns how many were scheduled. */

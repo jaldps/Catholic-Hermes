@@ -23,9 +23,9 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
 | F1B · Caché | ext/perf-cache | F4a | integrado y criticado; conectado por F1C con sus correcciones | `22217212` · informe `324f46b8` |
 | F1C · Reproducción | ext/perf-cola | F1A + F1B | integrado, criticado y corregido (CI 50224854255; arreglo 50314183205) | `eead88da` + arreglo `9cd0bce6` · informes `2d41b1c0`, `f0e6935e` |
 | F1D · Lectores y experiencia | ext/perf-lectores | F1C | integrado (CI 50266359662) | `4f623b7a` · informe `f94c80dc` |
-| F2A · Inicio | ext/perf-inicio | F1 aceptada | pendiente | |
-| F2B · Lectura | ext/perf-lectura | F1 aceptada | pendiente | |
-| F2C · Interfaz | ext/perf-ui | F1 aceptada | pendiente | |
+| F2A · Inicio | ext/perf-inicio | F1 aceptada | integrado (CI 50326531608), crítica pendiente | `f4296407` · informe `8bb94edc` |
+| F2B · Lectura | ext/perf-lectura | F1 aceptada | en curso | |
+| F2C · Interfaz | ext/perf-ui | F1 aceptada | integrado (CI 50329472708, 249/250: el fallo es previo, ver registro), crítica pendiente | `4e026fe` · informe `27b72d3` |
 | F2D · Oratorio | ext/perf-oratorio | F4a | integrado y criticado: correcto, pendiente de medir en teléfono (CI 50215579247 / oratorio 50215579366) | `78a74ba0` · informe `02692021` |
 | F3 · Compilación | ext/perf-build | F1 + F2 | pendiente | |
 | F4b · Dictamen | ext/perf-validacion | cada corte | pendiente | |
@@ -68,3 +68,12 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
   se relee en segundo plano sin anular la instantánea; reintento solo ante DeadObjectException).
   Fase 1 completa en código y CI; queda pendiente lo que necesita teléfono y escucha (ver informes
   F1A, F1C, F1D). Siguiente: F2A, F2B y F2C.
+- 2026-12-18: integrados F2A (arranque de widgets en segundo plano, reprogramación de avisos agrupada;
+  interruptores `AppWidgets.startupRefreshInBackground`, `ReminderScheduler.coalesceRequests`) y F2C
+  (caché de existencia de recursos y créditos, lecturas de estado más estrechas, decodificaciones
+  compartidas, precarga de la siguiente imagen del Rosario; interruptores en `UiPerf`).
+  `RetainedNavigationTest.ordinaryPrayerReaderHidesDockAndRestoresItOnBack` falla igual en 2.6.15 sin
+  cambios (runs 50332463780 sobre `c7983e84` y 50332476240 sobre `d29fbf5e`): fallo previo, no
+  regresión. Se saca de `ci/pruebas.txt` con nota; conviene revisarlo aparte, fuera de este proyecto.
+  Ramas de diagnóstico que se pueden borrar: `ext/perf-ui-base-diag`, `ext/perf-diag-base`,
+  `ext/perf-diag-prev` (y `ext/perf-depura`).

@@ -79,7 +79,7 @@ class HomePrayerMomentNavigationTest {
         val repository = CatholicDataRepository(context).apply { setLanguage(AppLanguage.ES) }.also { contentRepository = it }
         val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java)
             .allowMainThreadQueries().build().also { database = it }
-        val tts = LiturgicalTtsManager(context).also { narration = it }
+        val tts = LiturgicalTtsManager(context).also { narration = it; it.useInlineAudio(java.io.File(context.cacheDir, "moment-audio")) }
         val preferences = UserPreferences(
             language = AppLanguage.ES, designLanguage = DesignLanguage.CATHOLIC1.id,
             themePreset = UserPreferences.DEFAULT_THEME_PRESET, darkModeSetting = "LIGHT",

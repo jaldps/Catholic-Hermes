@@ -2,6 +2,7 @@ package com.example
 
 import com.example.data.diagnostics.LogEvent
 import com.example.data.diagnostics.AppLog
+import com.example.data.diagnostics.StartupTrace
 import android.os.Bundle
 import android.content.Intent
 import androidx.activity.ComponentActivity
@@ -37,8 +38,11 @@ class MainActivity : ComponentActivity() {
     private lateinit var backupService: com.example.data.backup.BackupService
     private var backupRecoveryFailed by mutableStateOf(false)
     private var widgetSync: kotlinx.coroutines.Job? = null
+    private var contentTrace: StartupTrace.Open? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        contentTrace = StartupTrace.begin(StartupTrace.Span.CONTENT)
+        val createTrace = StartupTrace.begin(StartupTrace.Span.CREATE)
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         // A saved null means the tap was already consumed before the activity was recreated.
@@ -49,12 +53,13 @@ class MainActivity : ComponentActivity() {
         }
 
         preferencesStore = UserPreferencesStore(applicationContext)
-        repository = CatholicDataRepository(applicationContext, preferencesStore)
-        ttsManager = LiturgicalTtsManager(this)
-        val database = SanctaFidesDatabase.getInstance(this)
-        val dao = database.dao()
+        repository = StartupTrace.span(StartupTrace.Span.REPOSITORY) { CatholicDataRepository(applicationContext, preferencesStore) }
+        ttsManager = StartupTrace.span(StartupTrace.Span.VOICE_ENGINE) { LiturgicalTtsManager(this) }
+        val dao = StartupTrace.span(StartupTrace.Span.DATABASE) { SanctaFidesDatabase.getInstance(this).dao() }
 
-        backupService = com.example.data.backup.BackupService.create(applicationContext, preferencesStore)
+        backupService = StartupTrace.span(StartupTrace.Span.BACKUP_SERVICE) {
+            com.example.data.backup.BackupService.create(applicationContext, preferencesStore)
+        }
         finishStartup()
 
         setContent {
@@ -73,6 +78,10 @@ class MainActivity : ComponentActivity() {
             val today by repository.currentDate.collectAsState()
             val liturgicalColorHex = remember(today) {
                 runCatching { repository.getLiturgicalDay(today, includeText = false).liturgicalColorHex }.getOrNull()
+            }
+
+            androidx.compose.runtime.SideEffect {
+                if (contentTrace != null) { contentTrace?.end(); contentTrace = null; StartupTrace.count(StartupTrace.Count.FIRST_CONTENT) }
             }
 
             SanctaFidesTheme(
@@ -101,28 +110,31 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
+        createTrace.end()
     }
 
     private fun finishStartup() {
         backupRecoveryFailed = false
         lifecycleScope.launch {
-            try { backupService.recoverPendingRestore() }
+            val readyTrace = StartupTrace.begin(StartupTrace.Span.READY)
+            try { StartupTrace.span(StartupTrace.Span.RECOVERY) { backupService.recoverPendingRestore() } }
             catch (e: kotlinx.coroutines.CancellationException) { throw e }
-            catch (e: Exception) { AppLog.failure(LogEvent.BACKUP_RECOVERY,e);backupRecoveryFailed = true; return@launch }
+            catch (e: Exception) { AppLog.failure(LogEvent.BACKUP_RECOVERY,e);backupRecoveryFailed = true; readyTrace.end(); return@launch }
             val dao = SanctaFidesDatabase.getInstance(applicationContext).dao()
             com.example.data.persistence.PersonalDataCommands.submit("initial-content") {
                 dao.insertDefaultHabits(com.example.data.repository.PilgrimageAndHabitsData.defaultHabitsToSeed)
                 dao.insertLiturgicalDays(com.example.data.repository.PilgrimageAndHabitsData.defaultLiturgicalDaysToSeed)
             }
-            val stored = preferencesStore.preferences.first()
+            val stored = StartupTrace.span(StartupTrace.Span.PREFERENCES) { preferencesStore.preferences.first() }
             repository.applyCalendarRules(stored.calendarRules)
             if (stored.hasChosenLanguage) repository.applyPersistedLanguage(stored.language)
             ttsManager.setLanguage(repository.currentLanguage.value)
             appReady = true
+            readyTrace.end()
             com.example.data.reminders.ReminderScheduler.rescheduleAll(applicationContext, repository.currentLanguage.value.code)
             // Home-screen widgets follow the data while the app runs (no-op when none is placed).
             if (widgetSync == null) widgetSync = com.example.widget.AppWidgets.observe(lifecycleScope, applicationContext, dao, preferencesStore)
-            com.example.widget.AppWidgets.refreshAll(applicationContext)
+            com.example.widget.AppWidgets.refreshAtStartup(applicationContext)
         }
     }
 
