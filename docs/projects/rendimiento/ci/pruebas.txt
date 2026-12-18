@@ -27,3 +27,12 @@ com.example.PiperSynthesisProfileTest
 # F1C · preparación anticipada y caché conectada a la reproducción.
 com.example.NarrationPrepareAheadTest
 com.example.NarrationCachePlaybackTest
+# F1D · lectores (Rosario, coronillas, Biblia, Misa), «Preparando voz…» y audio generado en Ajustes.
+com.example.NarrationReadersTest
+com.example.NarrationReadersUiTest
+com.example.RosaryInteractionTest
+com.example.RosaryBeadHapticsTest
+com.example.LandscapeRotationTest
+com.example.BibleReadingJourneyTest
+com.example.BibleEditionPickerTest
+com.example.MassVaticanSourceTest
