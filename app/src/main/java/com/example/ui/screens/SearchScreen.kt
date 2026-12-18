@@ -37,6 +37,7 @@ import com.example.data.search.GlobalSearch
 import com.example.data.search.SearchGroup
 import com.example.data.search.SearchIndex
 import com.example.data.search.SearchIndexHolder
+import com.example.data.search.SearchRequestGate
 import com.example.data.search.SearchResult
 import com.example.data.search.SearchTarget
 import com.example.data.search.SearchTuning
@@ -61,7 +62,9 @@ import com.example.ui.design.appDockInset
 import com.example.ui.design.appScreenInsets
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 /** Results shown per group before "see all". */
 internal const val SearchGroupPreview = 5
@@ -74,6 +77,60 @@ private sealed interface SearchUi {
     data object Building : SearchUi
     /** [bibleBusy]: the Bible text search is still running, so "no results" is not final yet. */
     data class Ready(val reference: SearchResult?, val groups: List<SearchGroup>, val bibleBusy: Boolean, val askedIn: Any? = null) : SearchUi
+}
+
+/**
+ * What the screen shows for [trimmed], publishing only this screen's newest answer, for the language and
+ * edition it was asked in (behind [SearchTuning.latestOnly]).
+ */
+@Composable
+private fun latestSearchUi(trimmed: String, index: SearchIndex?, language: AppLanguage, search: GlobalSearch): SearchUi {
+    val edition by search.activeEdition.collectAsState()
+    // This screen's own requests: another screen's search never supersedes them.
+    val gate = remember(search) { SearchRequestGate() }
+    val produced by produceState<SearchUi>(SearchUi.Idle, trimmed, index, language, edition) {
+        if (trimmed.length < SearchIndex.MIN_QUERY_LENGTH) { value = SearchUi.Idle; return@produceState }
+        // Results of another language or edition are withdrawn at once, not left up during the wait.
+        val askedIn = language to edition
+        if ((value as? SearchUi.Ready)?.askedIn.let { it != null && it != askedIn }) value = SearchUi.Building
+        delay(SearchDebounceMillis)
+        // An index of the previous language is not an answer for this one.
+        val ready = index?.takeIf { it.language == language }
+        if (ready == null) { value = SearchUi.Building; return@produceState }
+        // Publish once: an intermediate Ready with bibleBusy=true makes rows disappear when the
+        // Bible results arrive, so a row the person (or a test) is scrolling to is removed.
+        val answer = search.answer(trimmed, language, ready, gate) ?: run {
+            // Still this screen's newest request (a newer one would have cancelled this producer), yet the
+            // edition moved while it ran, perhaps to fall back and return. What is on screen may be an
+            // earlier query's answer: withdraw it and ask once more for this one.
+            value = SearchUi.Building
+            search.answer(trimmed, language, ready, gate)
+        } ?: return@produceState
+        value = SearchUi.Ready(answer.reference, answer.groups, bibleBusy = false, askedIn = askedIn)
+    }
+    // The search above only restarts after this frame is drawn; an answer asked in another language or
+    // edition is not drawn even for that frame, so it never shows under the new language.
+    return produced.let { shown ->
+        if (shown is SearchUi.Ready && shown.askedIn != null && shown.askedIn != (language to edition)) SearchUi.Building
+        else shown
+    }
+}
+
+/** The search of 2.6.15, kept behind [SearchTuning.latestOnly] (off). */
+@Composable
+private fun legacySearchUi(trimmed: String, index: SearchIndex?, language: AppLanguage, search: GlobalSearch): SearchUi {
+    val ui by produceState<SearchUi>(SearchUi.Idle, trimmed, index, language) {
+        if (trimmed.length < SearchIndex.MIN_QUERY_LENGTH) { value = SearchUi.Idle; return@produceState }
+        delay(SearchDebounceMillis)
+        val ready = index
+        if (ready == null) { value = SearchUi.Building; return@produceState }
+        val (reference, groups) = withContext(Dispatchers.Default) { search.reference(trimmed, language) to ready.search(trimmed) }
+        // Publish once: an intermediate Ready with bibleBusy=true makes rows disappear when the
+        // Bible results arrive, so a row the person (or a test) is scrolling to is removed.
+        val bible = search.bible(trimmed, language)
+        value = SearchUi.Ready(reference, groups + listOfNotNull(bible), bibleBusy = false)
+    }
+    return ui
 }
 
 /**
@@ -102,27 +159,7 @@ fun SearchScreen(
     LaunchedEffect(language) { index = search.index(language) }
 
     val trimmed = query.trim()
-    val edition by search.activeEdition.collectAsState()
-    val produced by produceState<SearchUi>(SearchUi.Idle, trimmed, index, language, edition) {
-        if (trimmed.length < SearchIndex.MIN_QUERY_LENGTH) { value = SearchUi.Idle; return@produceState }
-        // Results of another language or edition are withdrawn at once, not left up during the wait.
-        val askedIn = language to edition
-        if (SearchTuning.latestOnly && (value as? SearchUi.Ready)?.askedIn.let { it != null && it != askedIn }) value = SearchUi.Building
-        delay(SearchDebounceMillis)
-        // An index of the previous language is not an answer for this one.
-        val ready = index?.takeIf { !SearchTuning.latestOnly || it.language == language }
-        if (ready == null) { value = SearchUi.Building; return@produceState }
-        // Publish once: an intermediate Ready with bibleBusy=true makes rows disappear when the
-        // Bible results arrive, so a row the person (or a test) is scrolling to is removed.
-        val answer = search.answer(trimmed, language, ready) ?: return@produceState
-        value = SearchUi.Ready(answer.reference, answer.groups, bibleBusy = false, askedIn = askedIn)
-    }
-    // The search above only restarts after this frame is drawn; an answer asked in another language or
-    // edition is not drawn even for that frame, so it never shows under the new language.
-    val ui = produced.let { shown ->
-        if (SearchTuning.latestOnly && shown is SearchUi.Ready && shown.askedIn != null && shown.askedIn != (language to edition)) SearchUi.Building
-        else shown
-    }
+    val ui = if (SearchTuning.latestOnly) latestSearchUi(trimmed, index, language, search) else legacySearchUi(trimmed, index, language, search)
 
     fun groupTitle(type: SearchType) = when (type) {
         SearchType.REFERENCE -> tr("Ir directamente", "Go straight to", "Ir direto para")

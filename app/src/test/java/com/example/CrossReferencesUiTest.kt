@@ -22,6 +22,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -88,13 +89,21 @@ class CrossReferencesUiTest {
     }
 
     /**
-     * «Planes de lectura» from Más. Scrolling only brings the tile into the list's viewport, which runs under
-     * the floating tab bar; a touch at its centre can land on «Mi camino» instead, so the tile's own click
-     * action is used.
+     * «Planes de lectura» from Más. Scrolling to the tile only brings it into the list's viewport, which runs
+     * under the floating tab bar, so its centre can sit on «Mi camino». A person scrolls it a little higher
+     * before touching it: the list is scrolled until the tile clears the bar (asserted), and then touched.
      */
     private fun openPlans() {
-        compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_plans"))
-        compose.onNodeWithTag("nav_plans").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+        val list = compose.onNodeWithTag("more_screen")
+        list.performScrollToNode(hasTestTag("nav_plans"))
+        val barTop = compose.onAllNodesWithTag("bottom_nav_bar", useUnmergedTree = true).fetchSemanticsNodes()
+            .minOf { it.boundsInRoot.top }
+        val under = compose.onNodeWithTag("nav_plans").fetchSemanticsNode().boundsInRoot.bottom - barTop
+        if (under > 0f) list.performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { it(0f, under + 24f) }
+        compose.waitForIdle()
+        val tile = compose.onNodeWithTag("nav_plans").fetchSemanticsNode().boundsInRoot
+        assertTrue("the tile $tile stays under the tab bar (top $barTop)", tile.bottom <= barTop && tile.top >= 0f)
+        compose.onNodeWithTag("nav_plans").performClick()
     }
 
     @Test fun lessonReferenceOpensRelatedPassagesAndFollowingOneLandsInTheReader() {

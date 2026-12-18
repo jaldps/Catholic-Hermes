@@ -31,6 +31,9 @@ object CrossReferenceTuning {
      */
     @Volatile internal var readHook: ((List<Any?>) -> Unit)? = null
 
+    /** Tests only: told, after each composition of the study panel, which arcs it drew. Null in the app. */
+    @Volatile internal var focusDrawn: ((List<Pair<VerseRef, VerseRef>>) -> Unit)? = null
+
     fun resetCounters() {
         chapterReads.set(0)
         atlasReads.set(0)
@@ -42,6 +45,7 @@ object CrossReferenceTuning {
         reuseChapters = true
         asyncViews = true
         readHook = null
+        focusDrawn = null
         resetCounters()
     }
 }

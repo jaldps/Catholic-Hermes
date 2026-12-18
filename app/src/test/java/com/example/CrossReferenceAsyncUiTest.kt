@@ -10,6 +10,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -43,6 +46,7 @@ import org.robolectric.annotation.GraphicsMode
 import java.util.Collections
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * The verse sheet, the landscape study and the passage sheet read their references off the main thread:
@@ -227,5 +231,67 @@ class CrossReferenceAsyncUiTest {
         // The new citation's first verse still lists its strongest three, not John 3:16's whole list.
         compose.onAllNodesWithTag("passage_xref_0_3").assertCountEquals(0)
         compose.onNodeWithTag("passage_xref_0_2").assertExists()
+    }
+    @Test fun showAllSaysItIsLoadingAndOffersARetryWhenItFails() {
+        val failing = AtomicBoolean(true)
+        // Only the full list of John 3:16 passes here (the passage itself is read without the hook).
+        CrossReferenceTuning.readHook = { key ->
+            if (VerseRef("joh", 3, 16) in key) {
+                held.await(30, TimeUnit.SECONDS)
+                if (failing.get()) throw IllegalStateException("read failed in the test")
+            }
+        }
+        sheet { PassageCrossReferences(repo, "joh 3:16-18", AppLanguage.ES) {} }
+        waitFor("passage_xref_more_0")
+        compose.onNodeWithTag("passage_xref_more_0").performScrollTo().performClick()
+        compose.waitForIdle()
+        // While it loads: the notice under the verse, in place of "show all".
+        compose.onNodeWithTag("passage_xref_loading_0").assertExists()
+        assertEquals(1, count("Cargando contenido"))
+        compose.onNodeWithTag("passage_xref_more_0").assertDoesNotExist()
+        held.countDown()
+        waitForText("No se pudo cargar")
+        compose.onNodeWithTag("passage_xref_0_3").assertDoesNotExist()
+        // The strongest three are still listed while the retry is offered.
+        compose.onNodeWithTag("passage_xref_0_2").assertExists()
+        failing.set(false)
+        compose.onNode(hasText("Reintentar") and hasAnyAncestor(hasTestTag("passage_xref_loading_0")), useUnmergedTree = true)
+            .performScrollTo().performClick()
+        waitFor("passage_xref_0_3")
+        settle()
+        compose.onNodeWithTag("passage_xref_loading_0").assertDoesNotExist()
+        assertEquals(0, count("No se pudo cargar"))
+        // The whole list, down to its last place.
+        val all = repo.crossReferences("joh", 3, 16, AppLanguage.ES, editionId = "bundled-es")
+        compose.onNodeWithTag("passage_xref_0_${all.size - 1}").assertExists()
+        compose.onNodeWithTag("passage_xref_0_${all.size}").assertDoesNotExist()
+    }
+
+    @Test @Config(qualifiers = "w891dp-h411dp-land-xhdpi")
+    fun theStudyKeepsTheArcsOnScreenUntilTheNextVersesArrive() {
+        fun arcs(v: Int) = repo.crossReferenceTargets("joh", 3, v, AppLanguage.ES, editionId = "bundled").map { VerseRef("joh", 3, v) to it.target }
+        val first = arcs(16)
+        val next = (17..21).first { arcs(it).isNotEmpty() && arcs(it) != first }
+        val drawn = Collections.synchronizedList(ArrayList<List<Pair<VerseRef, VerseRef>>>())
+        CrossReferenceTuning.focusDrawn = { drawn += it }
+        var verse by mutableStateOf(16)
+        compose.setContent {
+            SanctaFidesTheme(reduceMotion = true) {
+                Row(Modifier.fillMaxSize()) { CrossReferenceStudy(repo, john, 3, verse, AppLanguage.ES, {}, Modifier.fillMaxSize()) }
+            }
+        }
+        compose.waitUntil(30_000) { drawn.lastOrNull() == first }
+        // The next verse's arcs are held back; meanwhile the panel keeps the arcs it had, never none.
+        holdReads { key -> "focus" in key && key.last() == next }
+        drawn.clear()
+        verse = next
+        compose.waitForIdle()
+        settle()
+        assertTrue(drawn.isNotEmpty())
+        assertEquals(emptyList<Int>(), drawn.filter { it.isEmpty() }.map { it.size })
+        assertEquals(first, drawn.last())
+        held.countDown()
+        compose.waitUntil(30_000) { drawn.lastOrNull() == arcs(next) }
+        assertEquals(emptyList<Int>(), drawn.filter { it.isEmpty() }.map { it.size })
     }
 }
