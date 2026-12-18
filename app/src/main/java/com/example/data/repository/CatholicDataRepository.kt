@@ -40,6 +40,7 @@ import com.example.data.liturgy.GeneralRomanSanctoral
 import com.example.data.xref.BibleLine
 import com.example.data.xref.CrossReference
 import com.example.data.xref.CrossReferenceIndex
+import com.example.data.xref.CrossReferenceTuning
 import com.example.data.xref.VerseRef
 import com.example.data.liturgy.LectionaryData
 import com.example.data.liturgy.CelebrationRank
@@ -103,7 +104,10 @@ class CatholicDataRepository(
     private val crossReferenceIndex: CrossReferenceIndex? by lazy {
         context?.let { CrossReferenceIndex(it, canonIds, editionAsset = { id -> bibleEditions?.xrefAsset(id) }) }
     }
-    private val bibleLines = HashMap<String, BibleLine>()
+    /** Lines laid per edition and language; a handful at most, shared by IO readers of the sheets and the study. */
+    private val bibleLines = object : LinkedHashMap<String, BibleLine>(8, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, BibleLine>?): Boolean = size > 4
+    }
 
     private val _currentDate = MutableStateFlow(dateProvider())
     val currentDate: StateFlow<CalendarDate> = _currentDate.asStateFlow()
@@ -880,11 +884,52 @@ class CatholicDataRepository(
         language: AppLanguage = _currentLanguage.value,
         limit: Int = 60,
         editionId: String = _activeBibleEditionId.value
-    ): List<ResolvedCrossReference> {
-        val index = crossReferenceIndex ?: return emptyList()
-        return index.referencesFrom(VerseRef(bookId, chapter, verse), language, limit, editionId).map { ref ->
-            ResolvedCrossReference(ref, referenceLabel(ref, language), referenceText(ref, language, editionId))
+    ): List<ResolvedCrossReference> = resolveCrossReferences(
+        crossReferenceTargets(bookId, chapter, verse, language, limit, editionId), language, editionId, chapterMemo()
+    )
+
+    /**
+     * References from one verse, strongest first, without their text: what the arcs and the count need.
+     * Same order and limit as [crossReferences]; opens no chapter.
+     */
+    fun crossReferenceTargets(
+        bookId: String,
+        chapter: Int,
+        verse: Int,
+        language: AppLanguage = _currentLanguage.value,
+        limit: Int = 60,
+        editionId: String = _activeBibleEditionId.value
+    ): List<CrossReference> =
+        crossReferenceIndex?.referencesFrom(VerseRef(bookId, chapter, verse), language, limit, editionId) ?: emptyList()
+
+    /**
+     * The chapter's own web before a verse is chosen: each verse's [perVerse] strongest links, in verse
+     * order, as (source, target) pairs for the arcs. With [CrossReferenceTuning.lightFocus] off it is built
+     * as before, from the resolved references (which quote every target).
+     */
+    fun chapterCrossReferenceFocus(
+        bookId: String,
+        chapter: Int,
+        language: AppLanguage = _currentLanguage.value,
+        editionId: String = _activeBibleEditionId.value,
+        perVerse: Int = 3
+    ): List<Pair<VerseRef, VerseRef>> =
+        crossReferenceCounts(bookId, chapter, language, editionId).keys.sorted().flatMap { v ->
+            val source = VerseRef(bookId, chapter, v)
+            if (CrossReferenceTuning.lightFocus) crossReferenceTargets(bookId, chapter, v, language, perVerse, editionId).map { source to it.target }
+            else crossReferences(bookId, chapter, v, language, perVerse, editionId).map { source to it.reference.target }
         }
+
+    private fun chapterMemo(): HashMap<String, List<com.example.data.models.BibleVerse>>? =
+        if (CrossReferenceTuning.reuseChapters) HashMap() else null
+
+    private fun resolveCrossReferences(
+        references: List<CrossReference>,
+        language: AppLanguage,
+        editionId: String,
+        memo: HashMap<String, List<com.example.data.models.BibleVerse>>?
+    ): List<ResolvedCrossReference> = references.map { ref ->
+        ResolvedCrossReference(ref, referenceLabel(ref, language), referenceText(ref, language, editionId, memo))
     }
 
     /** How many references leave each verse of a chapter. */
@@ -892,15 +937,18 @@ class CatholicDataRepository(
         crossReferenceIndex?.countsForChapter(bookId, chapter, language, editionId) ?: emptyMap()
 
     /** Every connection in the Bible, for the whole-Bible arc view. */
-    fun allCrossReferences(language: AppLanguage = _currentLanguage.value, minVotes: Int = 0, editionId: String = _activeBibleEditionId.value): Sequence<Pair<VerseRef, VerseRef>> =
-        crossReferenceIndex?.allConnections(language, minVotes, editionId) ?: emptySequence()
+    fun allCrossReferences(language: AppLanguage = _currentLanguage.value, minVotes: Int = 0, editionId: String = _activeBibleEditionId.value): Sequence<Pair<VerseRef, VerseRef>> {
+        CrossReferenceTuning.atlasReads.incrementAndGet()
+        return crossReferenceIndex?.allConnections(language, minVotes, editionId) ?: emptySequence()
+    }
 
-    /** The whole canon laid on one line, in [language]'s own numbering. */
+    /** The whole canon laid on one line, in [language]'s own numbering. Safe to call from several IO readers. */
     fun bibleLine(language: AppLanguage = _currentLanguage.value, editionId: String = _activeBibleEditionId.value): BibleLine? {
         val key = "$editionId:${language.code}"
-        bibleLines[key]?.let { return it }
+        synchronized(bibleLines) { bibleLines[key]?.let { return it } }
         val counts = bibleProvider?.verseCounts(language, editionId)?.takeIf { it.isNotEmpty() } ?: return null
-        return BibleLine(counts, canonIds).also { bibleLines[key] = it }
+        val line = BibleLine(counts, canonIds)
+        return synchronized(bibleLines) { bibleLines.getOrPut(key) { line } }
     }
 
     /** A verse of a cited passage with the places it is cross-referenced (the strongest few). */
@@ -980,12 +1028,14 @@ class CatholicDataRepository(
             (counts.getOrPut(v.bookId to v.chapter) { crossReferenceCounts(v.bookId, v.chapter, language, editionId) }[v.verse] ?: 0) > 0
         }
         val total = withReferences.sumOf { v -> counts.getValue(v.bookId to v.chapter)[v.verse] ?: 0 }
+        // One memo for the whole citation: neighbouring verses often quote the same chapters.
+        val memo = chapterMemo()
         val groups = withReferences.take(maxVerses).map { v ->
             PassageVerseReferences(
                 source = v,
                 citation = referenceLabel(CrossReference(v, null, 0), language),
                 total = counts.getValue(v.bookId to v.chapter)[v.verse] ?: 0,
-                references = crossReferences(v.bookId, v.chapter, v.verse, language, perVerse, editionId)
+                references = resolveCrossReferences(crossReferenceTargets(v.bookId, v.chapter, v.verse, language, perVerse, editionId), language, editionId, memo)
             )
         }
         return PassageCrossReferences(
@@ -1008,9 +1058,19 @@ class CatholicDataRepository(
         return "$book $start$end"
     }
 
-    private fun referenceText(ref: CrossReference, language: AppLanguage, editionId: String): String {
+    private fun referenceText(
+        ref: CrossReference,
+        language: AppLanguage,
+        editionId: String,
+        memo: HashMap<String, List<com.example.data.models.BibleVerse>>? = null
+    ): String {
         val t = ref.target
-        val verses = bibleProvider?.getVerses(t.bookId, t.chapter, language, editionId) ?: return ""
+        val provider = bibleProvider ?: return ""
+        val read = {
+            CrossReferenceTuning.chapterReads.incrementAndGet()
+            provider.getVerses(t.bookId, t.chapter, language, editionId)
+        }
+        val verses = memo?.getOrPut("${t.bookId}:${t.chapter}") { read() } ?: read()
         val last = ref.end?.takeIf { it.chapter == t.chapter }?.verse ?: t.verse
         return verses.filter { it.number in t.verse..last }
             .joinToString(" ") { it.text.get(language) }

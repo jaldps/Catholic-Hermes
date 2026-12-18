@@ -1,6 +1,7 @@
 package com.example.data.search
 
 import com.example.data.models.AppLanguage
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -41,12 +42,20 @@ class SearchIndex internal constructor(
      * subtitle or body, ignoring accents and case); title matches rank above body matches. Each group keeps
      * its best [perTypeCap] results. A query shorter than [MIN_QUERY_LENGTH] finds nothing.
      */
-    fun search(rawQuery: String, perTypeCap: Int = DEFAULT_CAP): List<SearchGroup> {
+    fun search(rawQuery: String, perTypeCap: Int = DEFAULT_CAP): List<SearchGroup> = search(rawQuery, perTypeCap) { true }
+
+    /**
+     * [search] that stops as soon as [stillWanted] says the answer is no longer wanted (a newer query, a
+     * cancelled screen), by throwing [CancellationException]; it is asked every [CHECK_EVERY] entries.
+     * Same normalization, scoring and order as [search]: only the abandoned scan is cut short.
+     */
+    fun search(rawQuery: String, perTypeCap: Int, stillWanted: () -> Boolean): List<SearchGroup> {
         val folded = SearchText.fold(rawQuery.trim()).replace(Regex("\\s+"), " ")
         if (folded.length < MIN_QUERY_LENGTH) return emptyList()
         val tokens = SearchText.tokens(folded)
         val byType = HashMap<SearchType, MutableList<Hit>>()
-        for (e in entries) {
+        for ((i, e) in entries.withIndex()) {
+            if (i % CHECK_EVERY == 0 && !stillWanted()) throw CancellationException("superseded search")
             val score = score(e, folded, tokens)
             if (score > 0) byType.getOrPut(e.type) { ArrayList() }.add(Hit(e, score))
         }
@@ -100,6 +109,8 @@ class SearchIndex internal constructor(
     companion object {
         const val MIN_QUERY_LENGTH = 2
         const val DEFAULT_CAP = 50
+        /** Entries scanned between two checks that the answer is still wanted. */
+        internal const val CHECK_EVERY = 256
     }
 }
 

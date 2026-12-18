@@ -33,6 +33,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,11 +56,13 @@ import com.example.data.models.BibleBook
 import com.example.data.models.BibleVerse
 import com.example.data.repository.BibleData
 import com.example.data.repository.CatholicDataRepository
+import com.example.data.xref.CrossReferenceTuning
 import com.example.data.xref.VerseRef
 import com.example.ui.components.BibleArcsPanel
 import com.example.ui.components.CrossReferenceArcStrip
 import com.example.ui.components.crossReferenceInks
 import com.example.ui.components.ContentLoadNotice
+import com.example.ui.components.IoContent
 import com.example.ui.components.rememberIoContent
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppChip
@@ -71,6 +75,10 @@ import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.design.appScreenInsets
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private const val SheetPreviewCount = 12
 private const val PassageVersesAtFirst = 8
@@ -83,6 +91,26 @@ private fun AppLanguage.say(es: String, en: String, pt: String) = when (this) {
 
 private fun citation(book: BibleBook, chapter: Int, verse: Int, language: AppLanguage): String =
     citationOf(book.name.get(language), chapter, verse, language)
+
+/** A value that may itself be null (no line for this edition), so "not read yet" stays distinct. */
+private class Held<T>(val value: T)
+
+/**
+ * A cross-reference read that belongs to [key] (edition, language, book, chapter, verse…): off the main
+ * thread while [CrossReferenceTuning.asyncViews] is on, so the verse and the chapter never wait for it,
+ * and a read started for an earlier selection never publishes into a later one. Off, it is read during
+ * composition as before.
+ */
+@Composable
+private fun <T> rememberReferenceRead(key: List<Any?>, read: () -> T): IoContent<T> =
+    if (CrossReferenceTuning.asyncViews) rememberIoContent(key) {
+        CrossReferenceTuning.readHook?.invoke(key)
+        read()
+    }
+    else {
+        val value = remember(key) { read() }
+        IoContent(value, loading = false, failed = false, retry = {})
+    }
 
 /** Short book names for the arc baseline, in the reader's language. */
 private fun shortBookName(id: String, language: AppLanguage): String =
@@ -115,10 +143,17 @@ fun VerseSheet(
     val clipboard = LocalClipboardManager.current
     val source = VerseRef(book.id, chapterNumber, verse.number)
     val edition by repository.activeBibleEditionId.collectAsState()
-    val references = remember(source, currentLanguage, edition) {
+    val selection = listOf(repository, source, currentLanguage, edition)
+    // The bare targets and the line first (count, arcs, empty state, together so the header does not
+    // jump), the quoted places after; the verse and its actions never wait for either.
+    val head = rememberReferenceRead(selection) {
+        Held(repository.bibleLine(currentLanguage, edition)) to
+            repository.crossReferenceTargets(book.id, chapterNumber, verse.number, currentLanguage, editionId = edition)
+    }
+    val resolved = rememberReferenceRead(selection + "places") {
         repository.crossReferences(book.id, chapterNumber, verse.number, currentLanguage, editionId = edition)
     }
-    val line = remember(currentLanguage, edition) { repository.bibleLine(currentLanguage, edition) }
+    val line = head.data?.first?.value
     var copied by remember(source) { mutableStateOf(false) }
     val cite = citation(book, chapterNumber, verse.number, currentLanguage)
     val text = verse.text.get(currentLanguage)
@@ -168,7 +203,10 @@ fun VerseSheet(
         }
 
         Spacer(Modifier.height(24.dp))
-        if (references.isEmpty()) {
+        val references = head.data?.second ?: resolved.data?.map { it.reference }
+        if (references == null) {
+            ContentLoadNotice(currentLanguage, head.failed, head.retry, Modifier.testTag("cross_reference_loading"))
+        } else if (references.isEmpty()) {
             AppEmptyState(
                 title = currentLanguage.say("Sin referencias cruzadas", "No cross-references", "Sem referências cruzadas"),
                 body = if (book.isDeuterocanonical) currentLanguage.say(
@@ -204,7 +242,7 @@ fun VerseSheet(
                     CrossReferenceArcStrip(
                         line = it,
                         source = source,
-                        targets = references.map { r -> r.reference.target },
+                        targets = references.map { r -> r.target },
                         modifier = Modifier.testTag("verse_arc_strip")
                     )
                     Spacer(Modifier.height(10.dp))
@@ -212,7 +250,9 @@ fun VerseSheet(
                 }
                 Spacer(Modifier.height(14.dp))
             }
-            CrossReferenceList(references, currentLanguage, onFollow, Modifier.testTag("cross_reference_list"))
+            val places = resolved.data
+            if (places == null) ContentLoadNotice(currentLanguage, resolved.failed, resolved.retry, Modifier.testTag("cross_reference_loading"))
+            else CrossReferenceList(places, currentLanguage, onFollow, Modifier.testTag("cross_reference_list"))
         }
 
         verse.commentary?.let { commentary ->
@@ -334,9 +374,41 @@ fun PassageCrossReferences(
     }
     val passage = data.passage
     val inset = design.spacing.gutter + 4.dp
-    var shownVerses by remember(raw) { mutableIntStateOf(PassageVersesAtFirst) }
+    // Everything shown below belongs to this citation in this edition and language.
+    val selection = listOf(raw, edition, currentLanguage)
+    val currentSelection by rememberUpdatedState(selection)
+    val scope = rememberCoroutineScope()
+    var shownVerses by remember(selection) { mutableIntStateOf(PassageVersesAtFirst) }
     // Verses whose full list was asked for, loaded when first needed.
-    var expanded by remember(raw) { mutableStateOf(emptyMap<VerseRef, List<CatholicDataRepository.ResolvedCrossReference>>()) }
+    var expanded by remember(selection) { mutableStateOf(emptyMap<VerseRef, List<CatholicDataRepository.ResolvedCrossReference>>()) }
+    var asked by remember(selection) { mutableStateOf(emptySet<VerseRef>()) }
+    val showAll: (VerseRef) -> Unit = { source ->
+        if (CrossReferenceTuning.asyncViews) {
+            if (source !in asked) {
+                asked = asked + source
+                scope.launch {
+                    val all = try {
+                        withContext(Dispatchers.IO) {
+                            CrossReferenceTuning.readHook?.invoke(selection + source)
+                            repository.crossReferences(source.bookId, source.chapter, source.verse, currentLanguage, editionId = edition)
+                        }
+                    } catch (cancelled: CancellationException) {
+                        throw cancelled
+                    } catch (_: Exception) {
+                        null
+                    }
+                    // An answer for an earlier citation, edition or language is dropped, never shown.
+                    if (currentSelection == selection) {
+                        if (all != null) expanded = expanded + (source to all)
+                        asked = asked - source
+                    }
+                }
+            }
+        } else {
+            expanded = expanded + (source to repository.crossReferences(
+                source.bookId, source.chapter, source.verse, currentLanguage, editionId = edition))
+        }
+    }
 
     Column(Modifier.fillMaxWidth().testTag("passage_xref_sheet")) {
         Text(
@@ -385,10 +457,7 @@ fun PassageCrossReferences(
                     initial = (expanded[verse.source] ?: verse.references).size,
                     showAllTag = "passage_xref_more_$group",
                     rowTag = { "passage_xref_${group}_$it" },
-                    onShowAll = {
-                        expanded = expanded + (verse.source to repository.crossReferences(
-                            verse.source.bookId, verse.source.chapter, verse.source.verse, currentLanguage, editionId = edition))
-                    },
+                    onShowAll = { showAll(verse.source) },
                     total = verse.total.coerceAtMost(60),
                     modifier = Modifier.testTag("passage_xref_list_$group")
                 )
@@ -520,29 +589,33 @@ fun CrossReferenceStudy(
     val styles = LocalAppTextStyles.current
     val insets = appScreenInsets()
     val edition by repository.activeBibleEditionId.collectAsState()
-    val line = remember(currentLanguage, edition) { repository.bibleLine(currentLanguage, edition) }
-    val counts = remember(book.id, chapterNumber, currentLanguage, edition) {
-        repository.crossReferenceCounts(book.id, chapterNumber, currentLanguage, edition)
-    }
-    val references = remember(book.id, chapterNumber, verse, currentLanguage, edition) {
+    val lineRead = rememberReferenceRead(listOf(repository, currentLanguage, edition)) { Held(repository.bibleLine(currentLanguage, edition)) }
+    val selection = listOf(repository, book.id, chapterNumber, verse, currentLanguage, edition)
+    val referencesRead = rememberReferenceRead(selection) {
         if (verse == null) emptyList()
         else repository.crossReferences(book.id, chapterNumber, verse, currentLanguage, editionId = edition)
     }
     // Before a verse is chosen, the chapter's own web: each verse's three
-    // strongest links, so the panel is never empty on arrival.
-    val focus = remember(book.id, chapterNumber, verse, currentLanguage, edition) {
-        if (verse != null) references.map { VerseRef(book.id, chapterNumber, verse) to it.reference.target }
-        else counts.keys.sorted().flatMap { v ->
-            repository.crossReferences(book.id, chapterNumber, v, currentLanguage, limit = 3, editionId = edition)
-                .map { VerseRef(book.id, chapterNumber, v) to it.reference.target }
-        }
+    // strongest links, so the panel is never empty on arrival. The arcs need
+    // only where each link lands, so drawing them quotes no text.
+    val focusRead = rememberReferenceRead(selection + "focus") {
+        if (verse != null) repository.crossReferenceTargets(book.id, chapterNumber, verse, currentLanguage, editionId = edition)
+            .map { VerseRef(book.id, chapterNumber, verse) to it.target }
+        else repository.chapterCrossReferenceFocus(book.id, chapterNumber, currentLanguage, edition)
     }
+    val focus = focusRead.data ?: emptyList()
 
     Column(
         modifier
             .padding(top = if (compact) (insets.calculateTopPadding() - 6.dp).coerceAtLeast(0.dp) else insets.calculateTopPadding(), end = design.spacing.gutter, bottom = 12.dp)
             .testTag("cross_reference_study")
     ) {
+        val held = lineRead.data
+        if (held == null) {
+            ContentLoadNotice(currentLanguage, lineRead.failed, lineRead.retry, Modifier.testTag("cross_reference_loading"))
+            return@Column
+        }
+        val line = held.value
         if (line == null) {
             AppEmptyState(
                 title = currentLanguage.say("Estudio no disponible", "Study unavailable", "Estudo indisponível"),
@@ -582,6 +655,7 @@ fun CrossReferenceStudy(
             )
         }
         Spacer(Modifier.height(if (compact) 8.dp else 12.dp))
+        val places = referencesRead.data
         Box(Modifier.weight(if (compact) 1f else 0.44f).fillMaxWidth()) {
             if (verse == null) {
               Column(Modifier.fillMaxSize().then(if (compact) Modifier.verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier)) {
@@ -596,7 +670,9 @@ fun CrossReferenceStudy(
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp)
                 )
               }
-            } else if (references.isEmpty()) {
+            } else if (places == null) {
+                ContentLoadNotice(currentLanguage, referencesRead.failed, referencesRead.retry, Modifier.testTag("cross_reference_loading"))
+            } else if (places.isEmpty()) {
                 AppEmptyState(
                     title = currentLanguage.say("Sin referencias", "No references", "Sem referências"),
                     icon = Icons.Outlined.Hub
@@ -610,7 +686,7 @@ fun CrossReferenceStudy(
                             val placeable = measurable.measure(constraints.copy(minWidth = constraints.maxWidth + 2 * gutter, maxWidth = constraints.maxWidth + 2 * gutter))
                             layout(constraints.maxWidth, placeable.height) { placeable.place(-gutter, 0) }
                         } else Modifier.padding(start = 0.dp)) {
-                            references.forEach { ref ->
+                            places.forEach { ref ->
                                 AppListRow(
                                     title = ref.label,
                                     subtitle = ref.preview.ifBlank { null },

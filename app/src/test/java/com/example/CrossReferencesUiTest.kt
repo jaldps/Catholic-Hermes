@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.room.Room
@@ -59,8 +60,17 @@ class CrossReferencesUiTest {
         } } }
     }
 
-    private fun waitFor(tag: String, timeout: Long = 40_000) =
+    private fun waitFor(tag: String, timeout: Long = 40_000) = try {
         compose.waitUntil(timeout) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+    } catch (e: ComposeTimeoutException) {
+        throw AssertionError("$tag did not appear; shown: ${shownTags()}", e)
+    }
+
+    /** Screens, sheets and plan or reference rows on screen, to say where a wait stopped. */
+    private fun shownTags(): String = compose.onAllNodes(SemanticsMatcher("tagged") { it.config.contains(SemanticsProperties.TestTag) }, useUnmergedTree = true)
+        .fetchSemanticsNodes().map { it.config[SemanticsProperties.TestTag] }
+        .filter { it.endsWith("screen") || it.endsWith("sheet") || it.endsWith("reader") || it.startsWith("plan_") || it.startsWith("passage_xref_0") }
+        .distinct().joinToString(",")
 
     /** The visible words of an action chip. */
     private fun label(tag: String, words: String) =
@@ -75,6 +85,16 @@ class CrossReferencesUiTest {
         compose.onNodeWithTag("study_overview_page").performScrollToNode(hasTestTag("lesson_row_$lessonId"))
         compose.onNodeWithTag("lesson_row_$lessonId").performClick()
         waitFor("study_lesson_page")
+    }
+
+    /**
+     * «Planes de lectura» from Más. Scrolling only brings the tile into the list's viewport, which runs under
+     * the floating tab bar; a touch at its centre can land on «Mi camino» instead, so the tile's own click
+     * action is used.
+     */
+    private fun openPlans() {
+        compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_plans"))
+        compose.onNodeWithTag("nav_plans").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
     }
 
     @Test fun lessonReferenceOpensRelatedPassagesAndFollowingOneLandsInTheReader() {
@@ -126,8 +146,7 @@ class CrossReferencesUiTest {
     @Test fun planDayReadingOpensRelatedPassagesAndFollowingOneLandsInTheReader() {
         launch { s, now -> s.setPlanStart("bible_year", now) }
         compose.onNodeWithTag("nav_more").performClick()
-        compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_plans"))
-        compose.onNodeWithTag("nav_plans").performClick()
+        openPlans()
         waitFor("plan_card_bible_year")
         compose.onNodeWithTag("plan_card_bible_year").performClick()
         waitFor("plan_reading_0")
@@ -148,8 +167,7 @@ class CrossReferencesUiTest {
     @Test fun catechismDaysOfThePlanHaveNoBibleReferences() {
         launch { s, now -> s.setPlanStart("catechism_year", now) }
         compose.onNodeWithTag("nav_more").performClick()
-        compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_plans"))
-        compose.onNodeWithTag("nav_plans").performClick()
+        openPlans()
         waitFor("plan_card_catechism_year")
         compose.onNodeWithTag("plan_card_catechism_year").performClick()
         waitFor("plan_reading_0")
