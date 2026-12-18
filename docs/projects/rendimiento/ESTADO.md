@@ -21,8 +21,8 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
 | F4a · Medición inicial | ext/perf-base | integración | aceptado (CI 50208931163, 50210280226) | `939334db` código · `8946a2fe` informe |
 | F1A · Voces e inicio | ext/perf-voces | F4a | integrado y criticado; arreglo de conexión integrado (CI 50220281397) | `d13e474b` + arreglo `d98c889a` · informes `2189968d`, `d9643f85` |
 | F1B · Caché | ext/perf-cache | F4a | integrado y criticado; conectado por F1C con sus correcciones | `22217212` · informe `324f46b8` |
-| F1C · Reproducción | ext/perf-cola | F1A + F1B | integrado, crítica pendiente (CI 50224854255) | `eead88da` · informe `2d41b1c0` |
-| F1D · Lectores y experiencia | ext/perf-lectores | F1C | en curso | |
+| F1C · Reproducción | ext/perf-cola | F1A + F1B | integrado y criticado: requiere arreglo de la pista fallida (CI 50224854255) | `eead88da` · informe `2d41b1c0` |
+| F1D · Lectores y experiencia | ext/perf-lectores | F1C | integrado (CI 50266359662) | `4f623b7a` · informe `f94c80dc` |
 | F2A · Inicio | ext/perf-inicio | F1 aceptada | pendiente | |
 | F2B · Lectura | ext/perf-lectura | F1 aceptada | pendiente | |
 | F2C · Interfaz | ext/perf-ui | F1 aceptada | pendiente | |
@@ -56,3 +56,10 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
 - 2026-12-18: integrado F1C (preparar antes de reproducir, un fragmento por delante, caché F1B
   conectada con identidad por compilación instalada). Interruptores: `LiturgicalTtsManager.prepareAhead`,
   `LiturgicalTtsManager.audioCache`, `NarrationAudioCache.enabled`. Siguiente: F1D sobre esta integración.
+- 2026-12-18: la prueba de plazo de conexión fallaba al combinar el arreglo con F1C porque usaba hilos
+  IO reales con reloj virtual; corregida en la prueba (`d29fbf5e`), sin cambios en la app. La rama
+  `ext/perf-depura` fue solo de diagnóstico y puede borrarse.
+- 2026-12-18: crítica de F1C: un fallo importante (una pista fallida dejaba la petición siguiente en
+  voz Android) y menores (onStart dentro del try del reproductor, descartar antes de iniciar,
+  invalidación del inventario en cada reanudación). Integrado F1D; se corrigen esos puntos antes de
+  dar por cerrada la fase 1. Interruptores de F1D en `NarrationReaderSwitches`.
