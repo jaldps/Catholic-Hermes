@@ -74,11 +74,27 @@ class F2bDiagPlanTest {
         }
     }
 
+    private val trail = StringBuilder()
+    private fun mark(name: String) { compose.waitForIdle(); trail.append(name).append('[').append(shortTags()).append("] ") }
+    private fun shortTags(): String = compose.onAllNodes(SemanticsMatcher("tagged") { it.config.contains(SemanticsProperties.TestTag) }, useUnmergedTree = true)
+        .fetchSemanticsNodes().map { it.config[SemanticsProperties.TestTag] }
+        .filter { it.endsWith("screen") || it.startsWith("plan") || it == "nav_plans" || it.contains("sheet") || it.contains("dialog") }
+        .distinct().joinToString(",")
+
     private fun throughMore(plan: String) {
+        mark("start")
         compose.onNodeWithTag("nav_more").performClick()
+        mark("more")
         compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_plans"))
+        mark("scrolled")
         compose.onNodeWithTag("nav_plans").performClick()
-        step("card", "plan_card_$plan")
+        mark("plans")
+        try {
+            compose.waitUntil(15_000) { compose.onAllNodesWithTag("plan_card_$plan").fetchSemanticsNodes().isNotEmpty() }
+        } catch (e: Throwable) {
+            mark("timeout")
+            throw AssertionError(trail.toString().replace("nav_home,nav_prayers,nav_bible,nav_my_path,nav_more", "TABS"))
+        }
         compose.onNodeWithTag("plan_card_$plan").performClick()
         step("reading", "plan_reading_0")
     }
