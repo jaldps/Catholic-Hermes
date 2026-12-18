@@ -23,6 +23,7 @@ import com.example.data.liturgy.CalendarRules
 import com.example.data.local.SanctaFidesDao
 import com.example.data.local.SanctaFidesDatabase
 import com.example.data.models.AppLanguage
+import com.example.data.diagnostics.StartupTrace
 import com.example.data.notices.NoticeProgress
 import com.example.data.notices.NoticeScheduler
 import com.example.data.notices.NoticeStore
@@ -94,7 +95,8 @@ object AppWidgets {
     }
 
     /** Asks every placed widget to redraw; schedules (or drops) the midnight refresh accordingly. */
-    fun refreshAll(context: Context) {
+    fun refreshAll(context: Context): Unit = StartupTrace.span(StartupTrace.Span.WIDGET_REFRESH) {
+        if (StartupTrace.onMainThread()) StartupTrace.count(StartupTrace.Count.WIDGET_REFRESH_MAIN)
         val app = context.applicationContext
         var any = false
         for (provider in providers) {
@@ -108,6 +110,21 @@ object AppWidgets {
         }
         if (any) scheduleMidnight(app) else cancelMidnight(app)
     }
+
+    /**
+     * The app's own redraw when it starts. Off the main thread by default: the provider lookups, broadcasts and
+     * the midnight alarm are Binder calls that otherwise run just before the first content frame. Same work,
+     * same result; it does not depend on the activity, so a quick rotation cannot drop it. Returns the job,
+     * or null when it ran inline because [startupRefreshInBackground] is off (in-memory switch, plan F2A).
+     */
+    fun refreshAtStartup(context: Context): Job? {
+        val app = context.applicationContext
+        if (!startupRefreshInBackground) { refreshAll(app); return null }
+        return backgroundRefreshes.launch { refreshAll(app) }
+    }
+
+    @Volatile var startupRefreshInBackground: Boolean = true
+    private val backgroundRefreshes = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private fun midnightIntent(context: Context) = PendingIntent.getBroadcast(context, ACTION_MIDNIGHT.hashCode(),
         Intent(context, WidgetRefreshReceiver::class.java).setAction(ACTION_MIDNIGHT),
@@ -211,7 +228,9 @@ object AppWidgets {
             ) { preferences, novena, victories, days -> listOf(preferences, novena, victories, days) }
         ) { a, b, c, d, e -> listOf(a, b, c, d, e) }
         return scope.launch(Dispatchers.IO) {
-            signals.distinctUntilChanged().drop(1).debounce(1_000).collect { if (hasAny(app)) refreshAll(app) }
+            signals.distinctUntilChanged().drop(1).debounce(1_000).collect {
+                if (hasAny(app)) { StartupTrace.count(StartupTrace.Count.WIDGET_OBSERVED); refreshAll(app) }
+            }
         }
     }
 
