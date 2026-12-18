@@ -19,14 +19,14 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
 | Encargo | Rama | Parte de | Estado | SHA aceptado |
 |---|---|---|---|---|
 | F4a · Medición inicial | ext/perf-base | integración | aceptado (CI 50208931163, 50210280226) | `939334db` código · `8946a2fe` informe |
-| F1A · Voces e inicio | ext/perf-voces | F4a | pendiente | |
-| F1B · Caché | ext/perf-cache | F4a | pendiente | |
+| F1A · Voces e inicio | ext/perf-voces | F4a | integrado, crítica pendiente (CI 50214945436) | `d13e474b` · informe `2189968d` |
+| F1B · Caché | ext/perf-cache | F4a | integrado sin conectar, crítica pendiente (CI 50214037371) | `22217212` · informe `324f46b8` |
 | F1C · Reproducción | ext/perf-cola | F1A + F1B | pendiente | |
 | F1D · Lectores y experiencia | ext/perf-lectores | F1C | pendiente | |
 | F2A · Inicio | ext/perf-inicio | F1 aceptada | pendiente | |
 | F2B · Lectura | ext/perf-lectura | F1 aceptada | pendiente | |
 | F2C · Interfaz | ext/perf-ui | F1 aceptada | pendiente | |
-| F2D · Oratorio | ext/perf-oratorio | F4a | pendiente | |
+| F2D · Oratorio | ext/perf-oratorio | F4a | integrado, crítica pendiente (CI 50215579247 / oratorio 50215579366) | `78a74ba0` · informe `02692021` |
 | F3 · Compilación | ext/perf-build | F1 + F2 | pendiente | |
 | F4b · Dictamen | ext/perf-validacion | cada corte | pendiente | |
 
@@ -43,3 +43,9 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
   cambio de conducta; cifras base con motor simulado en `informes/F4a.md`. Los 8 defectos del
   diagnóstico de F1 siguen presentes. CI trae el commit histórico que usa NovenaNarrationTest.
   Base para F1A, F1B y F2D: la integración tras este registro.
+- 2026-12-18: integrados F1A (idioma idempotente, inventario por instantánea, una conexión
+  :piper por sesión; preparación en campanilla apagada), F1B (caché aislada, sin conectar) y
+  F2D (Mi oratorio suelta búferes al callar). Interruptores: `LiturgicalTtsManager.idempotentLanguage`,
+  `inventorySnapshot`, `PiperNarrator.sharedConnection`, `prepareOnIntent` (apagado),
+  `NarrationAudioCache.enabled`, constantes `RELEASE_AFTER`/`KEEP_PREVIOUS` de audio.js.
+  Siguiente: F1C sobre esta integración.
