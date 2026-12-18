@@ -473,6 +473,8 @@ private object HeroCache {
     fun bitmap(context: Context, path: String, maxWidthPx: Int): ImageBitmap? {
         val key = "$path@$maxWidthPx"
         bitmaps.get(key)?.let { return it }
+        UiPerf.onDecode?.invoke(key)
+        UiPerf.assetDecodes.incrementAndGet()
         val decoded = runCatching {
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             context.assets.open(path).use { BitmapFactory.decodeStream(it, null, bounds) }
@@ -489,6 +491,7 @@ private object HeroCache {
         val file = path.substringAfterLast('/')
         val manifest = manifests.getOrPut(dir) {
             runCatching {
+                UiPerf.manifestOpens.incrementAndGet()
                 JSONObject(context.assets.open("$dir/manifest.json").bufferedReader().use { it.readText() })
             }.getOrElse { JSONObject() }
         }
@@ -504,9 +507,19 @@ private object HeroCache {
     }
 
     fun exists(context: Context, path: String): Boolean = runCatching {
+        UiPerf.assetExistenceOpens.incrementAndGet()
         context.assets.open(path).close(); true
     }.getOrDefault(false)
+
+    /** Tests only: forget every decoded image and manifest, as a fresh process does. */
+    fun clear() {
+        bitmaps.evictAll()
+        manifests.clear()
+    }
 }
+
+/** Tests only: start from empty image caches, as a fresh process does. */
+internal fun resetAssetImageCachesForTest() = HeroCache.clear()
 
 /**
  * Decodes a bundled `assets/` image once (down-sampled, LRU-cached). The decode
@@ -531,7 +544,9 @@ fun rememberAssetBitmap(assetPath: String?, maxWidthPx: Int = 1080): ImageBitmap
     }
     // The producer restarts after composition; never expose a previous request's
     // image during that frame, even when the previous bitmap was non-null.
-    return state.value.takeIf { it.first == request }?.second
+    val shown = state.value.takeIf { it.first == request }?.second
+    if (assetPath != null) UiPerf.onAssetComposed?.invoke(assetPath, width, shown != null)
+    return shown
 }
 
 /** Focus point and tone for a bundled hero, from its folder's `manifest.json`. */

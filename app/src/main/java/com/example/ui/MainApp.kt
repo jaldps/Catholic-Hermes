@@ -36,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.layout.layout
 import com.example.ui.design.LocalScreenFrame
 import com.example.ui.design.ScreenFrame
@@ -523,6 +524,8 @@ fun MainApp(
     LaunchedEffect(preferences.storageAvailable, preferenceFailureRevision) {
         if (!preferences.storageAvailable || failedPreferenceKeys.isNotEmpty()) showPreferenceRecovery = true
     }
+    // Local counter only (F2C): how often the shell itself recomposes.
+    SideEffect { com.example.ui.design.UiPerf.shellCompositions.incrementAndGet() }
     var showCustomizerModal by remember { mutableStateOf(false) }
     var showFontPicker by remember { mutableStateOf(false) }
     var showJourneyChoice by rememberSaveable { mutableStateOf(false) }
@@ -736,6 +739,7 @@ fun MainApp(
                 },
                 label = "screen_transition"
             ) { target ->
+              SideEffect { if (target == current) com.example.ui.design.UiPerf.screenSlotCompositions.incrementAndGet() }
               val bookmarkState = remember(target, bookmarkReaderEntryId) {
                   if (target == current && stack.lastOrNull() == AppDestination.BOOKMARKS) "bookmark-reader:$bookmarkReaderEntryId"
                   else null

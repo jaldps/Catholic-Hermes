@@ -74,6 +74,7 @@ object ImageCredits {
 
     fun load(context: Context): List<ImageCreditGroup> = folders.mapNotNull { folder ->
         val json = runCatching {
+            com.example.ui.design.UiPerf.manifestOpens.incrementAndGet()
             JSONObject(context.assets.open("$folder/manifest.json").bufferedReader().use { it.readText() })
         }.getOrNull() ?: return@mapNotNull null
         val credits = json.keys().asSequence().mapNotNull { file ->
