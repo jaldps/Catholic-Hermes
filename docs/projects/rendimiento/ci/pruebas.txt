@@ -12,3 +12,9 @@ com.example.RosaryNarrationHolderTest
 com.example.NarrationAvailabilityTest
 com.example.VoiceSettingsUiTest
 com.example.NovenaNarrationTest
+# F1B · caché de audio generado (clases nuevas, sin conectar todavía a la reproducción).
+com.example.NarrationAudioIdentityTest
+com.example.NarrationFormulaCatalogTest
+com.example.NarrationAudioCacheTest
+com.example.NarrationAudioCacheRosaryTest
+com.example.PiperSynthesisProfileTest
