@@ -23,12 +23,12 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
 | F1B · Caché | ext/perf-cache | F4a | integrado y criticado; conectado por F1C con sus correcciones | `22217212` · informe `324f46b8` |
 | F1C · Reproducción | ext/perf-cola | F1A + F1B | integrado, criticado y corregido (CI 50224854255; arreglo 50314183205) | `eead88da` + arreglo `9cd0bce6` · informes `2d41b1c0`, `f0e6935e` |
 | F1D · Lectores y experiencia | ext/perf-lectores | F1C | integrado (CI 50266359662) | `4f623b7a` · informe `f94c80dc` |
-| F2A · Inicio | ext/perf-inicio | F1 aceptada | integrado (CI 50326531608), crítica pendiente | `f4296407` · informe `8bb94edc` |
-| F2B · Lectura | ext/perf-lectura | F1 aceptada | integrado (CI 50387153437 / informe 50390237045), crítica pendiente | `2e8b2a9` · informe `9e13787` |
-| F2C · Interfaz | ext/perf-ui | F1 aceptada | integrado (CI 50329472708, 249/250: el fallo es previo, ver registro), crítica pendiente | `4e026fe` · informe `27b72d3` |
+| F2A · Inicio | ext/perf-inicio | F1 aceptada | integrado (CI 50326531608), crítica: aceptable | `f4296407` · informe `8bb94edc` |
+| F2B · Lectura | ext/perf-lectura | F1 aceptada | integrado (CI 50387153437 / informe 50390237045), crítica: requiere dos arreglos (en curso) | `2e8b2a9` · informe `9e13787` |
+| F2C · Interfaz | ext/perf-ui | F1 aceptada | integrado (CI 50329472708, 249/250: el fallo es previo, ver registro), crítica: aceptable | `4e026fe` · informe `27b72d3` |
 | F2D · Oratorio | ext/perf-oratorio | F4a | integrado y criticado: correcto, pendiente de medir en teléfono (CI 50215579247 / oratorio 50215579366) | `78a74ba0` · informe `02692021` |
-| F3 · Compilación | ext/perf-build | F1 + F2 | en curso | |
-| F4b · Dictamen | ext/perf-validacion | cada corte | pendiente | |
+| F3 · Compilación | ext/perf-build | F1 + F2 | integrado (Perf check 50402414752, lab 50402414713): A/B/C construidos e inspeccionados; D/E solo plan | `397aa58e` · informe `d97dc6a2` |
+| F4b · Dictamen | ext/perf-validacion | cada corte | preparado (guion, matriz, scripts; CI 50396038947); dictamen pendiente de teléfono y escucha | `beef25e` · informe `15767da` |
 
 ## Limitaciones del entorno
 
@@ -83,3 +83,11 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
   las pruebas (toque tapado por la barra flotante; recomposición sin notificar con el reloj en pausa).
   `CrossReferencesUiTest.planDayReadingOpens…` venció una vez en 11 recorridos sin causa hallada; a
   vigilar. Fase 2 completa en código; siguen en paralelo la crítica de F2 (y de F1D) y F3.
+- 2026-12-18: crítica independiente (solo lectura) de F1D, F2A, F2B y F2C: sin bloqueos. Importantes:
+  F1D anuncia «Preparando voz…» a TalkBack casi en cada paso del Rosario (región viva); F2B con
+  `asyncViews` apagado no reproduce exactamente 2.6.15 y no tiene prueba; la búsqueda puede dejar a la
+  vista la respuesta anterior si el gate devuelve nulo. Arreglos en `ext/perf-critica2-arreglo`.
+- 2026-12-18: integrados F3 (laboratorio `.perflab`, clave desechable, solo con `-I
+  tools/perf-lab/perf-lab.gradle`; compilación normal idéntica byte a byte; A 166,9 MB, B 146,5 MB,
+  C 133,6 MB con R8 de código; `perf-build.yml` solo en push a `ext/perf-build`) y la preparación de
+  F4b (`validacion/`). Sin publicar nada.
