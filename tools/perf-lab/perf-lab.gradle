@@ -1,0 +1,97 @@
+// Laboratorio de compilación de F3 (docs/projects/rendimiento/03-compilacion.md).
+//
+// Solo actúa cuando se pasa a mano con -I. Sin este script, las compilaciones normales
+// (assembleDebug, assembleRelease) y la de publicación (tools/hermes-preview.gradle) no cambian.
+//
+//   ./gradlew -I tools/perf-lab/perf-lab.gradle -PperfLab=A|B|C \
+//     -PperfLabKeystore=/ruta/temporal/perflab.keystore :app:assembleDebug
+//   (contraseña de la clave desechable en la variable de entorno PERF_LAB_STORE_PASSWORD)
+//
+// Qué cambia, solo en la variante debug de esta invocación:
+//   todos  · paquete com.aistudio.sanctafides.qvmrpx.perflab (nunca choca con la app personal
+//            ni con .hermespreview), etiqueta «Catholic1 Lab», firma con una clave desechable
+//            creada en el momento (configuración nueva «perfLab»; las existentes no se tocan).
+//   A      · modo actual: depurable, sin minificar.
+//   B      · A + no depurable y perfilable por shell (Perfetto, simpleperf), sin minificar.
+//   C      · B + R8 optimizando código (reglas de tools/perf-lab/r8-*.pro), recursos intactos.
+// Versión, applicationId base, configuraciones de firma existentes y tipo release: sin cambios.
+
+def PRODUCTION_CERT = 'b634b6b8a98206f9f5a7251b892103e5ddc504ef38a7cc84a0330e4e612c83d9'
+def LAB_SUBJECT = 'Catholic1 perf lab (throwaway)'
+def LAB_ALIAS = 'perflab'
+def CANDIDATES = ['A', 'B', 'C']
+
+def props = gradle.startParameter.projectProperties
+def candidate = props['perfLab']
+def keystorePath = props['perfLabKeystore']
+def password = System.getenv('PERF_LAB_STORE_PASSWORD')
+
+if (!(candidate in CANDIDATES)) {
+    throw new GradleException("perf-lab: indica -PperfLab=A, B o C (recibido: ${candidate}).")
+}
+if (gradle.startParameter.initScripts.any { it.name == 'hermes-preview.gradle' } || props.containsKey('hermesSigningKeystore')) {
+    throw new GradleException('perf-lab: no se combina con tools/hermes-preview.gradle ni con su firma.')
+}
+if (!keystorePath || !password) {
+    throw new GradleException('perf-lab: falta -PperfLabKeystore o PERF_LAB_STORE_PASSWORD (clave desechable de laboratorio).')
+}
+def keystoreFile = new File(keystorePath).canonicalFile
+if (keystoreFile.name in ['debug.keystore', 'my-upload-key.jks']) {
+    throw new GradleException('perf-lab: usa un almacén temporal propio, nunca debug.keystore ni my-upload-key.jks.')
+}
+
+// La clave tiene que ser la desechable del laboratorio, nunca la de publicación.
+def checkLabKey = {
+    def store = java.security.KeyStore.getInstance(keystoreFile, password.toCharArray())
+    def certificate = store.getCertificate(LAB_ALIAS)
+    if (certificate == null) throw new GradleException("perf-lab: el almacén no tiene el alias ${LAB_ALIAS}.")
+    def fingerprint = java.security.MessageDigest.getInstance('SHA-256').digest(certificate.encoded).encodeHex().toString()
+    if (fingerprint == PRODUCTION_CERT) throw new GradleException('perf-lab: esa es la clave de publicación; el laboratorio la rechaza.')
+    if (!certificate.subjectX500Principal.name.contains(LAB_SUBJECT)) {
+        throw new GradleException("perf-lab: la clave debe ser desechable, con CN=${LAB_SUBJECT}.")
+    }
+    fingerprint
+}
+checkLabKey()
+
+gradle.beforeProject { project ->
+    project.pluginManager.withPlugin('com.android.application') {
+        project.androidComponents.finalizeDsl { ext ->
+            def debug = ext.buildTypes.getByName('debug')
+            def release = ext.buildTypes.getByName('release')
+            if (debug.applicationIdSuffix) {
+                throw new GradleException("perf-lab: la variante debug ya tiene el sufijo ${debug.applicationIdSuffix}.")
+            }
+            def lab = ext.signingConfigs.create('perfLab')
+            lab.storeFile = keystoreFile
+            lab.storePassword = password
+            lab.keyAlias = LAB_ALIAS
+            lab.keyPassword = password
+
+            ext.buildFeatures.resValues = true
+            debug.applicationIdSuffix = '.perflab'
+            debug.resValue('string', 'app_name', 'Catholic1 Lab')
+            debug.signingConfig = lab
+            if (candidate in ['B', 'C']) {
+                debug.debuggable = false
+                debug.profileable = true
+            }
+            if (candidate == 'C') {
+                debug.minifyEnabled = true
+                debug.shrinkResources = false
+                // Mismas reglas base que el tipo release (optimize + app/proguard-rules.pro) y las del laboratorio.
+                release.proguardFiles.each { debug.proguardFile(it) }
+                debug.proguardFile(project.rootProject.file('tools/perf-lab/r8-lab.pro'))
+                debug.proguardFile(project.rootProject.file('tools/perf-lab/r8-moshi.pro'))
+            }
+            project.logger.lifecycle("perf-lab: candidato ${candidate} · debug .perflab · depurable=${debug.debuggable} · R8=${debug.minifyEnabled}")
+        }
+    }
+}
+
+gradle.projectsEvaluated {
+    def app = gradle.rootProject.findProject(':app')
+    app.tasks.matching { it.name == 'packageDebug' }.configureEach {
+        doFirst { checkLabKey() }
+    }
+}

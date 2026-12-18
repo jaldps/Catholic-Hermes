@@ -1,0 +1,28 @@
+// Solo lectura: imprime la configuración efectiva de cada variante de :app para comparar la
+// compilación normal con la de laboratorio (F3). No cambia nada; sin rutas ni contraseñas.
+//   ./gradlew -I tools/perf-lab/dump-config.gradle :app:help
+gradle.beforeProject { project ->
+    project.pluginManager.withPlugin('com.android.application') {
+        project.androidComponents.onVariants(project.androidComponents.selector().all()) { variant ->
+            def bt = project.android.buildTypes.getByName(variant.buildType)
+            def safe = { Closure c -> try { c() } catch (Throwable ignored) { 'n/a' } }
+            def prof = safe { bt.profileable }
+            def output = variant.outputs.find { true }
+            def line = [
+                "variant=${variant.name}",
+                "applicationId=${variant.applicationId.get()}",
+                "versionCode=${output?.versionCode?.getOrNull()}",
+                "versionName=${output?.versionName?.getOrNull()}",
+                "debuggable=${bt.debuggable}",
+                "profileable=${prof}",
+                "minify=${bt.minifyEnabled}",
+                "shrinkResources=${bt.shrinkResources}",
+                "suffix=${bt.applicationIdSuffix}",
+                "signing=${bt.signingConfig?.name}:${bt.signingConfig?.storeFile?.name}",
+                "proguard=${bt.proguardFiles.collect { it.name }.join(',')}",
+                "resValues=${safe { bt.resValues.collect { k, v -> k + '=' + v.value }.join(',') }}",
+            ].join(' ')
+            println "CONFIG ${line}"
+        }
+    }
+}
