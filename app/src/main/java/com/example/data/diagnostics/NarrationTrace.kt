@@ -38,6 +38,8 @@ internal object NarrationTrace {
         BREATH_WAIT("c1.voice.breath"),         // the 900 ms between leader and response, Piper queue
         ANDROID_UTTERANCE("c1.android.utterance"), // Android voice inside the Piper queue: queued to done
         QUEUE_GAP("c1.queue.gap"),              // the 260 ms between passages of a reading queue
+        PREPARE("c1.voice.prepare"),            // one Piper chunk made ready ahead (cache or synthesis), F1C
+        AUDIO_WAIT("c1.voice.wait"),            // waiting for a chunk's audio after its scheduled moment, F1C
         // App process: Piper client and player.
         PIPER_REQUEST("c1.piper.request"),      // one synthesis request: lock, bind, wait, unbind
         CONNECT("c1.piper.connect"),            // bindService until connected (or failed)
@@ -69,6 +71,7 @@ internal object NarrationTrace {
         MODEL_RELEASED("c1.n.model.release"),   // :piper released a model to load another
         CACHE_HITS("c1.n.cache.hit"),           // reserved (F1B)
         CACHE_MISSES("c1.n.cache.miss"),        // reserved (F1B)
+        PREPARE_DISCARDED("c1.n.prepare.discard"), // audio made ready ahead and not used (skip, stop, change), F1C
     }
 
     /** One timeline entry: B(egin) / E(nd) of a span, or C(ount) with the increment. */

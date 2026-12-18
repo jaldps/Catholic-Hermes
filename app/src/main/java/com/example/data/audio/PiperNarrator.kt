@@ -313,7 +313,8 @@ private class PiperLink {
 internal class PiperAudioPlayer(private val attributes: AudioAttributes) {
     private var active: MediaPlayer? = null
 
-    suspend fun play(wav: File) {
+    /** Plays [wav] to its end. [onStart] runs on the main thread once the audio has really started. */
+    suspend fun play(wav: File, onStart: () -> Unit = {}) {
         val player = MediaPlayer()
         active = player
         val preparing = NarrationTrace.begin(NarrationTrace.Span.PLAYER_PREPARE)
@@ -328,6 +329,7 @@ internal class PiperAudioPlayer(private val attributes: AudioAttributes) {
                         try {
                             playing = NarrationTrace.begin(NarrationTrace.Span.PLAYBACK)
                             it.start()
+                            onStart()
                         } catch (error: IllegalStateException) {
                             result.resumeWithException(error)
                         }
