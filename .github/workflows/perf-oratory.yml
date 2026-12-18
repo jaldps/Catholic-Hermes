@@ -1,0 +1,65 @@
+# Mi oratorio checks for the performance branch ext/perf-oratorio. A copy of the «scene» job of
+# oratory-check.yml (which only runs on pull requests) triggered by pushes to this branch, plus a
+# memory walk in desktop Chromium comparing the base audio.js with the branch. No secrets, no
+# build, nothing published beyond the workflow artifacts.
+name: Perf oratory
+
+on:
+  push:
+    branches:
+      - ext/perf-oratorio
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: perf-oratory-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BASE_SHA: f40dc4a6f80629581de02c6dfcec905a69b590ba
+
+jobs:
+  scene:
+    # Playwright 1.55 supports Chromium on Ubuntu 24.04, not on newer runner images.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Model and page checks
+        run: |
+          node tools/check_oratory_model.js
+          npm install --no-save --prefix "$RUNNER_TEMP/jsd" jsdom@24.1.3
+          NODE_PATH="$RUNNER_TEMP/jsd/node_modules" node tools/check_oratory_dom.js
+      - name: Chromium checks and screenshots
+        env:
+          ORATORY_SHOTS: ${{ runner.temp }}/oratory-shots
+        run: |
+          pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          python tools/check_oratory.py
+      - name: Memory walk, base and branch (desktop Chromium, not a phone)
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          git show "$BASE_SHA:app/src/main/assets/oratory/audio.js" > "$RUNNER_TEMP/audio-base.js"
+          mkdir -p "$RUNNER_TEMP/oratory-memory"
+          for run in 1 2; do
+            python tools/check_oratory_memory.py --audio "$RUNNER_TEMP/audio-base.js" --label "base ${BASE_SHA:0:8} · ronda $run" | tee -a "$RUNNER_TEMP/oratory-memory/memoria.md"
+            python tools/check_oratory_memory.py --label "rama ${GITHUB_SHA:0:8} · ronda $run" | tee -a "$RUNNER_TEMP/oratory-memory/memoria.md"
+          done
+          cat "$RUNNER_TEMP/oratory-memory/memoria.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: perf-oratory
+          path: |
+            ${{ runner.temp }}/oratory-shots
+            ${{ runner.temp }}/oratory-memory
+          if-no-files-found: ignore
