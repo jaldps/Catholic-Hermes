@@ -71,3 +71,4 @@ com.example.GlobalSearchIndexTest
 com.example.SearchUiTest
 com.example.SearchLandscapeL5Test
 com.example.BibleEditionsTest
+com.example.F2bDiagPlanDayTest
