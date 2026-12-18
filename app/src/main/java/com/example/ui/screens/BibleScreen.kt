@@ -130,6 +130,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.isSpecified
 import androidx.compose.ui.unit.sp
+import com.example.data.diagnostics.NarrationTrace
 import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.liturgy.LiturgicalCalendar
 import com.example.data.local.SanctaFidesDao
@@ -435,7 +436,7 @@ internal fun rememberSpeechQueue(tts: LiturgicalTtsManager?): SpeechQueue {
         }
         // Stopped from the notification or the sleep timer: keep the place, don't advance.
         if (engine.stopCount.value != stopsBefore) { queue.active = false; return@LaunchedEffect }
-        delay(260)
+        NarrationTrace.span(NarrationTrace.Span.QUEUE_GAP) { NarrationTrace.pause(260); delay(260) }
         if (queue.active && queue.index == i) queue.index = i + 1
     }
     DisposableEffect(queue) { onDispose { if (queue.active) queue.tts?.stop() } }

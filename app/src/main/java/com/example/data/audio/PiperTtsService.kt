@@ -8,6 +8,7 @@ import android.os.Message
 import android.os.Messenger
 import android.os.ParcelFileDescriptor
 import androidx.core.os.BundleCompat
+import com.example.data.diagnostics.NarrationTrace
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
@@ -40,7 +41,7 @@ internal class PiperTtsService : Service() {
         val speed = data.getFloat("speed")
         // Own the descriptor before the coroutine first suspends.
         scope.launch(start = CoroutineStart.UNDISPATCHED) {
-            val succeeded = try {
+            val succeeded = NarrationTrace.span(NarrationTrace.Span.SERVICE) { try {
                 ParcelFileDescriptor.AutoCloseOutputStream(output).use { stream ->
                     check(speaker != null && text.isNotBlank() && text.length <= MAX_TEXT && speed in 0.5f..2f)
                     withContext(Dispatchers.Default) {
@@ -54,7 +55,7 @@ internal class PiperTtsService : Service() {
                 false
             } catch (_: LinkageError) {
                 false
-            }
+            } }
             reply.sendResult(if (succeeded) READY else FAILED)
         }
         return true

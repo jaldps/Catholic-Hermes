@@ -3,6 +3,7 @@ package com.example.data.audio
 import android.content.Context
 import com.example.data.diagnostics.AppLog
 import com.example.data.diagnostics.LogEvent
+import com.example.data.diagnostics.NarrationTrace
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -161,11 +162,12 @@ internal class PiperVoiceStore private constructor(context: Context) {
         // Pure checks used by the service without starting cleanup in its process.
         fun directory(context: Context, pack: PiperVoicePack) = File(File(context.noBackupFilesDir, DIRECTORY), pack.model)
 
-        fun isInstalled(pack: PiperVoicePack, dir: File): Boolean =
+        fun isInstalled(pack: PiperVoicePack, dir: File): Boolean = NarrationTrace.span(NarrationTrace.Span.INSTALL_CHECK) {
             File(dir, pack.verificationMarker).isFile &&
                 File(dir, "model.onnx").length() > pack.modelBytes &&
                 File(dir, "model.json").length() == pack.configBytes &&
                 File(dir, "tokens.txt").length() > 0
+        }
 
         @Synchronized
         fun get(context: Context) = instance ?: PiperVoiceStore(context.applicationContext).also { instance = it }

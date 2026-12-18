@@ -2,6 +2,7 @@ package com.example.data.audio
 
 import com.example.data.diagnostics.LogEvent
 import com.example.data.diagnostics.AppLog
+import com.example.data.diagnostics.NarrationTrace
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -364,17 +365,20 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
             applyLanguage(requestedLanguage ?: deviceLanguage())
             tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(utteranceId: String?) {
+                    NarrationTrace.count(NarrationTrace.Count.ANDROID_STARTED)
                     val id = utteranceId ?: return
                     mainHandler.post { tracker.onStart(id); publish() }
                 }
 
                 override fun onDone(utteranceId: String?) {
+                    NarrationTrace.count(NarrationTrace.Count.ANDROID_DONE)
                     val id = utteranceId ?: return
                     mainHandler.post { finishAndroid(id, succeeded = true) }
                 }
 
                 @Deprecated("Deprecated in Java")
                 override fun onError(utteranceId: String?) {
+                    NarrationTrace.count(NarrationTrace.Count.ANDROID_DONE)
                     val id = utteranceId ?: return
                     mainHandler.post { finishAndroid(id, succeeded = false) }
                 }
@@ -388,7 +392,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     }
 
     private fun finishAndroid(id: String, succeeded: Boolean) {
-        if (!id.startsWith("g$generation:")) return
+        if (!id.startsWith("g$generation:")) { NarrationTrace.count(NarrationTrace.Count.DISCARDED); return }
         val pending = pendingAndroid
         if (pending?.first == id) {
             pending.second.complete(succeeded)
@@ -400,6 +404,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     private fun reportPlaybackFailure(id: String) {
         if (!tracker.onError(id)) return
+        NarrationTrace.count(NarrationTrace.Count.ERRORS)
         AppLog.failure(LogEvent.TTS_PLAYBACK)
         _playbackIssue.value = VoiceAvailability.PLAYBACK_ERROR
     }
@@ -416,6 +421,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     }
 
     fun setLanguage(lang: AppLanguage) {
+        NarrationTrace.count(NarrationTrace.Count.LANGUAGE_REQUESTS)
         if (requestedLanguage != lang && (_isPlaying.value || _interrupted.value)) stop()
         requestedLanguage = lang
         if (isInitialized) applyLanguage(lang) else updateVoiceOptions(lang)
@@ -427,7 +433,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
             AppLanguage.EN -> Locale("en", "US")
             AppLanguage.PT -> Locale("pt", "BR")
         }
-        val result = runCatching { tts?.setLanguage(targetLocale) }.onFailure {AppLog.failure(LogEvent.TTS_LANGUAGE,it)}.getOrNull()
+        val result = NarrationTrace.span(NarrationTrace.Span.LANGUAGE) { runCatching { tts?.setLanguage(targetLocale) } }.onFailure {AppLog.failure(LogEvent.TTS_LANGUAGE,it)}.getOrNull()
         androidAvailability = when {
             result == null -> VoiceAvailability.ENGINE_ERROR
             result >= TextToSpeech.LANG_AVAILABLE -> VoiceAvailability.READY
@@ -444,7 +450,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     /** Reads the engine's voices; failures just mean "no choice of voice". */
     private fun refreshVoices(lang: AppLanguage) {
-        val raw = runCatching { tts?.voices }.getOrNull().orEmpty()
+        val raw = NarrationTrace.span(NarrationTrace.Span.INVENTORY) { runCatching { tts?.voices }.getOrNull().orEmpty() }
         val map = LinkedHashMap<String, android.speech.tts.Voice>()
         val list = raw.mapNotNull { v ->
             runCatching {
@@ -464,7 +470,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     private fun installedPacks(lang: AppLanguage) = PiperVoicePack.forLanguage(lang).filter(piperVoices::isInstalled)
 
-    private fun updateVoiceOptions(lang: AppLanguage) {
+    private fun updateVoiceOptions(lang: AppLanguage): Unit = NarrationTrace.span(NarrationTrace.Span.VOICE_OPTIONS) {
         val code = langCode(lang)
         val piper = installedPacks(lang)
         val androidReady = androidAvailability == VoiceAvailability.READY
@@ -512,6 +518,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         lastRequest = { preview(response, voiceName, sample) }
         lastText = sample
         val gen = generation
+        NarrationTrace.count(NarrationTrace.Count.REQUESTS, gen)
         tracker.begin(sample)
         publish()
         val code = currentLangCode()
@@ -548,6 +555,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         lastRequest = { speakSingle(text, isFemaleVoice, title) }
         lastText = text
         val gen = generation
+        NarrationTrace.count(NarrationTrace.Count.REQUESTS, gen)
         tracker.begin(text)
         publish()
         queueSingle(gen, "single", text, isFemaleVoice, currentChoice())
@@ -569,6 +577,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         lastRequest = { speakDialogue(leaderText, responseText, title) }
         lastText = leaderText.ifBlank { responseText }
         val gen = generation
+        NarrationTrace.count(NarrationTrace.Count.REQUESTS, gen)
         val mode = _voiceMode.value
         val hasResponse = responseText.isNotBlank()
 
@@ -612,24 +621,24 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     private fun queueMixed(gen: Int, parts: List<VoicePart>, android: VoiceChoice, chime: Boolean = false) {
         mixedPlayback = scope.launch(Dispatchers.Main.immediate) {
             try {
-                if (chime) delay(350)
+                if (chime) NarrationTrace.span(NarrationTrace.Span.CHIME_WAIT, gen) { NarrationTrace.pause(350, gen); delay(350) }
                 var usePiper = true
                 parts.forEachIndexed { index, part ->
-                    if (index > 0) delay(900)
+                    if (index > 0) NarrationTrace.span(NarrationTrace.Span.BREATH_WAIT, gen, index) { NarrationTrace.pause(900, gen); delay(900) }
                     val limit = if (part.speaker != null && usePiper) minOf(maxInput(), PiperTtsService.MAX_TEXT) else maxInput()
-                    chunk(part.text, limit).forEachIndexed { i, text ->
+                    chunk(part.text, limit).forEachIndexed { i, text -> NarrationTrace.span(NarrationTrace.Span.PART, gen, index) {
                         val id = "g$gen:${part.name}:$i"
                         tracker.register(id, part.text)
                         tracker.onStart(id)
                         publish()
                         val piperPlayed = part.speaker != null && usePiper && playPiper(part.speaker, text)
-                        if (part.speaker != null && !piperPlayed) usePiper = false
+                        if (part.speaker != null && !piperPlayed) { usePiper = false; NarrationTrace.count(NarrationTrace.Count.ANDROID_FALLBACKS, gen, index) }
                         if (!piperPlayed && !awaitAndroid(id, text, part.response, android)) {
                             reportPlaybackFailure(id)
                             return@launch
                         }
                         tracker.retirePart(id)
-                    }
+                    } }
                 }
             } finally {
                 if (gen == generation) {
@@ -670,11 +679,12 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         val signal = CompletableDeferred<Boolean>()
         pendingAndroid = id to signal
         try {
+            NarrationTrace.count(NarrationTrace.Count.ANDROID_QUEUED)
             val queued = runCatching {
                 applyAndroidVoice(engine, response, choice)
                 engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, id) != TextToSpeech.ERROR
             }.getOrDefault(false)
-            return queued && signal.await()
+            return queued && NarrationTrace.span(NarrationTrace.Span.ANDROID_UTTERANCE) { signal.await() }
         } finally {
             if (pendingAndroid?.first == id) pendingAndroid = null
         }
@@ -704,6 +714,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         chunks.forEachIndexed { i, piece ->
             val id = "g$gen:$part:$i"
             tracker.register(id, text)
+            NarrationTrace.count(NarrationTrace.Count.ANDROID_QUEUED)
             val result = engine.speak(piece, if (flush && i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, id)
             // A refused request never reports back; without this the narrator
             // would look busy forever.
@@ -719,6 +730,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     private fun silence(gen: Int, part: String, millis: Long, flush: Boolean) {
         val engine = tts ?: return
         val id = "g$gen:$part"
+        NarrationTrace.pause(millis, gen)
         runCatching {
             engine.playSilentUtterance(millis, if (flush) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, id)
         }
@@ -735,6 +747,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         pendingAndroid = null
         piperPlayer.stop()
         mainHandler.removeCallbacksAndMessages(null)
+        if (tracker.playing) NarrationTrace.count(NarrationTrace.Count.CANCELS)
         tracker.stop()
         tts?.stop()
         publish()

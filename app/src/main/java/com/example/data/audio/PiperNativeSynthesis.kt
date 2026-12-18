@@ -1,6 +1,7 @@
 package com.example.data.audio
 
 import android.content.Context
+import com.example.data.diagnostics.NarrationTrace
 import com.k2fsa.sherpa.onnx.GenerationConfig
 import com.k2fsa.sherpa.onnx.OfflineTts
 import com.k2fsa.sherpa.onnx.OfflineTtsConfig
@@ -26,25 +27,26 @@ internal object PiperNativeSynthesis {
             val files = PiperVoiceStore.directory(context, speaker.pack)
             check(PiperVoiceStore.isInstalled(speaker.pack, files))
             val model = engineFor(speaker.pack, files)
-            val ipa = PiperPhonemes.convert(context, model.definition.voice, text)
+            val ipa = NarrationTrace.span(NarrationTrace.Span.PHONEMES) { PiperPhonemes.convert(context, model.definition.voice, text) }
                 .map(model.definition::phonemeCodepoints).toTypedArray()
             val config = GenerationConfig(sid = speaker.id, speed = speed, silenceScale = 0.65f, phonemeCodepoints = ipa)
             // Sherpa 2.0.3's JNI callback looks for a specialized invoke(FloatArray)
             // method that is absent from Kotlin's invokedynamic lambdas on Android.
-            val audio = model.tts.generateWithConfig("", config)
+            val audio = NarrationTrace.span(NarrationTrace.Span.INFERENCE) { model.tts.generateWithConfig("", config) }
             currentCoroutineContext().ensureActive()
-            writeSpeechWave(wav, audio.samples, audio.sampleRate)
+            NarrationTrace.span(NarrationTrace.Span.WAV) { writeSpeechWave(wav, audio.samples, audio.sampleRate) }
         }
     }
 
     private fun engineFor(pack: PiperVoicePack, files: File): Engine {
         engine?.let { current ->
-            if (current.pack == pack) return current
+            if (current.pack == pack) { NarrationTrace.count(NarrationTrace.Count.MODEL_REUSED); return current }
             engine = null
+            NarrationTrace.count(NarrationTrace.Count.MODEL_RELEASED)
             current.tts.release()
         }
         val definition = PiperModelDefinition.read(pack, File(files, "model.json"))
-        val tts = OfflineTts(
+        val tts = NarrationTrace.span(NarrationTrace.Span.MODEL_LOAD) { OfflineTts(
             config = OfflineTtsConfig(
                 model = OfflineTtsModelConfig(
                     vits = OfflineTtsVitsModelConfig(
@@ -57,7 +59,7 @@ internal object PiperNativeSynthesis {
                     numThreads = 2
                 )
             )
-        )
+        ) }
         if (tts.numSpeakers() != pack.genders.size) {
             tts.release()
             error("Unexpected Piper speaker count")
