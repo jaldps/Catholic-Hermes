@@ -38,6 +38,16 @@ internal object PiperNativeSynthesis {
         }
     }
 
+    /** Loads [pack]'s model if another one (or none) is loaded; the same single-model rule. */
+    suspend fun prepare(context: Context, pack: PiperVoicePack) {
+        lock.withLock {
+            if (engine?.pack == pack) return
+            val files = PiperVoiceStore.directory(context, pack)
+            check(PiperVoiceStore.isInstalled(pack, files))
+            engineFor(pack, files)
+        }
+    }
+
     private fun engineFor(pack: PiperVoicePack, files: File): Engine {
         engine?.let { current ->
             if (current.pack == pack) { NarrationTrace.count(NarrationTrace.Count.MODEL_REUSED); return current }

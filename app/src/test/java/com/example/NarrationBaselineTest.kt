@@ -57,8 +57,8 @@ import java.util.Locale
  *
  * Figures of the base 2.6.15 (CI, see docs/projects/rendimiento/informes/F4a.md):
  * Android voice, per step: 1 language application, 1 inventory read, 1 options rebuild,
- * 6 install checks; on opening 1/1/1/3. Simulated Piper (synthesis 400 ms, preparation
- * 40 ms, 2 s per WAV): 27 requests and 27 connections per decade, V at 790 ms from the
+ * 6 install checks; on opening 1/1/1/3 (F1A: 0/0/0/0 on opening and per step). Simulated Piper (synthesis 400 ms, preparation
+ * 40 ms, 2 s per WAV): 27 requests and 27 connections per decade (F1A: 1 connection), V at 790 ms from the
  * request (350 + 400 + 40) and R 1 340 ms after V ends (900 + 400 + 40).
  */
 /** True only in the probe commit that reads the figures from CI (failure messages are shown there). */
@@ -173,11 +173,14 @@ class NarrationBaselineTest {
             "|opciones=${costs.sumOf { it.options } + opening.options}|comprobaciones=${costs.sumOf { it.installChecks } + opening.installChecks}" +
             "|utterances=${costs.sumOf { it.androidQueued }}|pausas=${costs.sumOf { it.pauses.size }}")
 
-        // Never more than the base (2.6.15): one language application, one inventory read and one
-        // rebuild of the options per step, and two passes over the three Spanish packs.
+        // Base 2.6.15: one language application, one inventory read and one rebuild of the options
+        // per step, and two passes over the three Spanish packs (1/1/1/6; 1/1/1/3 on opening).
+        // F1A: a language already applied is not applied again and the offline voices are read
+        // once per inventory, so neither the opening nor any step repeats any of that work.
+        assertEquals(listOf(0L, 0L, 0L, 0L), listOf(opening.language, opening.inventory, opening.options, opening.installChecks))
         costs.forEach {
-            assertTrue(it.language <= 1); assertTrue(it.inventory <= 1); assertTrue(it.options <= 1)
-            assertTrue(it.installChecks <= 2L * PiperVoicePack.forLanguage(lang).size)
+            assertEquals(0L, it.language); assertEquals(0L, it.inventory); assertEquals(0L, it.options)
+            assertEquals(0L, it.installChecks)
         }
         assertEquals(0L, NarrationTrace.value(Count.ERRORS))
         val groups = costs.groupingBy { "${it.language},${it.inventory},${it.options},${it.installChecks},${it.androidQueued},${it.pauses}" }.eachCount()
@@ -214,9 +217,13 @@ class NarrationBaselineTest {
         var unbinds = 0
         private val main = Handler(Looper.getMainLooper())
         private val service = Messenger(Handler(Looper.getMainLooper()) { message ->
-            val reply = message.replyTo
-            requests += message.data.getInt("speaker") to message.data.getString("text").orEmpty()
-            main.postDelayed({ reply.send(Message.obtain(null, PiperTtsService.READY)) }, synthMs)
+            // Only synthesis is answered, echoing the request id like the service (F1A).
+            if (message.what == PiperTtsService.SYNTHESIZE) {
+                val reply = message.replyTo
+                val id = message.arg1
+                requests += message.data.getInt("speaker") to message.data.getString("text").orEmpty()
+                main.postDelayed({ reply.send(Message.obtain(null, PiperTtsService.READY).apply { arg1 = id }) }, synthMs)
+            }
             true
         })
 
@@ -322,6 +329,8 @@ class NarrationBaselineTest {
             assertTrue(binds <= sent.size)
         }
         assertTrue(piper.unbinds <= piper.binds)
+        // Base: 27 connections for 27 requests. F1A: one connection serves the whole decade.
+        assertEquals(1, piper.binds)
         val traced = ShadowTrace.getPreviousAsyncSections().map { it.sectionName }.toSet()
         for (name in listOf(Span.PIPER_REQUEST, Span.CONNECT, Span.PLAYER_PREPARE, Span.PLAYBACK, Span.CHIME_WAIT, Span.BREATH_WAIT, Span.PART))
             assertTrue("Perfetto section ${name.label}", name.label in traced)
