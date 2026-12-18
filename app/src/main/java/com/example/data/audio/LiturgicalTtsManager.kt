@@ -120,6 +120,11 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     /** Language the app asked for; applied on init if it arrives early. */
     @Volatile private var requestedLanguage: AppLanguage? = null
+    /** Language last handed to the Android engine, and the engine instance it was handed to. */
+    private var appliedLanguage: AppLanguage? = null
+    private var appliedTo: TextToSpeech? = null
+    /** Language the published voice options were built for. */
+    private var optionsLanguage: AppLanguage? = null
     /** User narration speed multiplier (Settings › Narración). */
     @Volatile private var speedMultiplier: Float = 1.0f
 
@@ -420,11 +425,28 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         }
     }
 
+    /**
+     * Asks for the app language. Cheap when nothing changed: screens call it before every
+     * step, and the engine is only told again when the language differs, the engine is new,
+     * or the last application did not leave the voice ready (a request that arrives before
+     * [onInit] is applied there). [refreshAvailability] always applies it again.
+     */
     fun setLanguage(lang: AppLanguage) {
         NarrationTrace.count(NarrationTrace.Count.LANGUAGE_REQUESTS)
-        if (requestedLanguage != lang && (_isPlaying.value || _interrupted.value)) stop()
+        val changed = requestedLanguage != lang
+        if (changed && (_isPlaying.value || _interrupted.value)) stop()
         requestedLanguage = lang
-        if (isInitialized) applyLanguage(lang) else updateVoiceOptions(lang)
+        when {
+            isInitialized -> if (changed || !idempotentLanguage || !languageApplied(lang)) applyLanguage(lang)
+            changed || !idempotentLanguage || optionsLanguage != lang -> updateVoiceOptions(lang)
+        }
+    }
+
+    /** True when [lang] is the language the current engine instance was told last and it answered ready. */
+    private fun languageApplied(lang: AppLanguage): Boolean {
+        val engine = tts
+        return engine != null && appliedTo === engine && appliedLanguage == lang &&
+            androidAvailability == VoiceAvailability.READY
     }
 
     private fun applyLanguage(lang: AppLanguage) {
@@ -433,7 +455,10 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
             AppLanguage.EN -> Locale("en", "US")
             AppLanguage.PT -> Locale("pt", "BR")
         }
-        val result = NarrationTrace.span(NarrationTrace.Span.LANGUAGE) { runCatching { tts?.setLanguage(targetLocale) } }.onFailure {AppLog.failure(LogEvent.TTS_LANGUAGE,it)}.getOrNull()
+        val engine = tts
+        val result = NarrationTrace.span(NarrationTrace.Span.LANGUAGE) { runCatching { engine?.setLanguage(targetLocale) } }.onFailure {AppLog.failure(LogEvent.TTS_LANGUAGE,it)}.getOrNull()
+        appliedLanguage = lang
+        appliedTo = engine
         androidAvailability = when {
             result == null -> VoiceAvailability.ENGINE_ERROR
             result >= TextToSpeech.LANG_AVAILABLE -> VoiceAvailability.READY
@@ -471,6 +496,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     private fun installedPacks(lang: AppLanguage) = PiperVoicePack.forLanguage(lang).filter(piperVoices::isInstalled)
 
     private fun updateVoiceOptions(lang: AppLanguage): Unit = NarrationTrace.span(NarrationTrace.Span.VOICE_OPTIONS) {
+        optionsLanguage = lang
         val code = langCode(lang)
         val piper = installedPacks(lang)
         val androidReady = androidAvailability == VoiceAvailability.READY
@@ -789,6 +815,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         scope.cancel()
         tts?.shutdown()
         tts = null
+        appliedTo = null
         isInitialized = false
         _isReady.value = false
         toneGenerator?.release()
@@ -800,6 +827,14 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         @Volatile internal var active: LiturgicalTtsManager? = null
         /** Pause between parts that does not yet count as «narration ended». */
         internal const val IDLE_GRACE_MS = 4_000L
+
+        /**
+         * Performance plan, F1A step 1. True: [setLanguage] tells the engine again only when
+         * the language, the engine or its last answer call for it. False restores 2.6.15,
+         * where every call (one per Rosary step) applied the language, read the engine's
+         * voices and rebuilt the options. Nothing is stored: flipping it needs no data change.
+         */
+        @Volatile internal var idempotentLanguage = true
         /** Silence after which a running sleep timer is forgotten. */
         internal const val SLEEP_STALE_MS = 2 * 60_000L
 

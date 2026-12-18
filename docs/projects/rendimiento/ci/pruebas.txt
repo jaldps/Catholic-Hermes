@@ -12,3 +12,7 @@ com.example.RosaryNarrationHolderTest
 com.example.NarrationAvailabilityTest
 com.example.VoiceSettingsUiTest
 com.example.NovenaNarrationTest
+# F1A · Voces e inicio: ciclo de vida del motor, inventario y conexión Piper.
+com.example.VoiceEngineLifecycleTest
+com.example.VoiceSelectorTest
+com.example.NarrationEntryPointsTest
