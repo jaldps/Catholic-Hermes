@@ -141,7 +141,7 @@ with sync_playwright() as playwright:
     elapsed = time.monotonic() - started
     stop.set()
     sampler.join()
-    rows.append(("3a justo tras el 10.º cambio, sin GC", pss() / MiB, None, None, held(), state()))
+    rows.append(("3a justo tras el 10.º cambio, antes de recolectar", pss() / MiB, None, None, held(), state()))
     measure("3 tras 10 cambios (termina en Sicut)", peak=top[0])
     page.uncheck("#musicOn")
     wait(page, "!mixer.playing('music') && mixer.playing('candle')==='candle'")
