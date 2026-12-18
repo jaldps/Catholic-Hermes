@@ -14,6 +14,7 @@ import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -223,7 +224,11 @@ internal fun OfflineVoiceSettings(store: PiperVoiceStore, language: AppLanguage)
  * the next time a prayer is heard. A file being heard is deleted as soon as it ends.
  */
 @Composable
-internal fun GeneratedAudioSettings(cache: NarrationAudioCache, language: AppLanguage, refreshKey: Any? = null) {
+internal fun GeneratedAudioSettings(
+    cache: NarrationAudioCache, language: AppLanguage, refreshKey: Any? = null,
+    /** How the action deletes; tests pass one that fails. */
+    clearAudio: suspend () -> NarrationAudioCache.Cleared = { cache.clear() }
+) {
     val palette = LocalAppDesign.current.palette
     val styles = LocalAppTextStyles.current
     val scope = rememberCoroutineScope()
@@ -235,8 +240,20 @@ internal fun GeneratedAudioSettings(cache: NarrationAudioCache, language: AppLan
     var refresh by remember { mutableIntStateOf(0) }
     var clearing by remember { mutableStateOf(false) }
     var result by remember { mutableStateOf<NarrationAudioCache.Cleared?>(null) }
+    var failed by remember { mutableStateOf(false) }
+    // The usage read just after the last deletion: once it differs, the outcome line is stale.
+    var outcomeUsage by remember { mutableStateOf<NarrationAudioCache.Usage?>(null) }
     val usage by produceState<NarrationAudioCache.Usage?>(null, cache, refresh, refreshKey) {
         value = runCatching { cache.usage() }.getOrNull()
+    }
+    val readUsage = usage
+    LaunchedEffect(readUsage) {
+        if (NarrationReaderSwitches.generatedAudioOutcome && (result != null || failed) &&
+            readUsage != null && outcomeUsage != null && readUsage != outcomeUsage) {
+            result = null
+            failed = false
+            outcomeUsage = null
+        }
     }
     val occupied = usage?.let { it.storedBytes + it.pendingDeletionBytes } ?: 0L
     Text(
@@ -275,6 +292,18 @@ internal fun GeneratedAudioSettings(cache: NarrationAudioCache, language: AppLan
                 .semantics { liveRegion = LiveRegionMode.Polite }
         )
     }
+    if (failed) {
+        Text(
+            t(
+                "No se pudo borrar el audio generado. Inténtalo de nuevo.",
+                "Could not delete the generated audio. Try again.",
+                "Não foi possível apagar o áudio gerado. Tente novamente."
+            ),
+            style = styles.footnote, color = palette.textSecondary,
+            modifier = Modifier.padding(top = 4.dp).testTag("generated_audio_clear_failed")
+                .semantics { liveRegion = LiveRegionMode.Polite }
+        )
+    }
     AppTextButton(
         label = t("Borrar audio generado", "Delete generated audio", "Apagar áudio gerado"),
         enabled = !clearing && (usage?.storedFiles ?: 0) > 0,
@@ -282,7 +311,22 @@ internal fun GeneratedAudioSettings(cache: NarrationAudioCache, language: AppLan
             clearing = true
             scope.launch {
                 try {
-                    result = runCatching { cache.clear() }.getOrNull()
+                    if (NarrationReaderSwitches.generatedAudioOutcome) {
+                        result = null
+                        failed = false
+                        val cleared = try {
+                            Result.success(clearAudio())
+                        } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                            throw cancelled
+                        } catch (error: Throwable) {
+                            Result.failure(error)
+                        }
+                        result = cleared.getOrNull()
+                        failed = cleared.isFailure
+                        outcomeUsage = runCatching { cache.usage() }.getOrNull()
+                    } else {
+                        result = runCatching { clearAudio() }.getOrNull()
+                    }
                 } finally {
                     clearing = false
                     refresh++

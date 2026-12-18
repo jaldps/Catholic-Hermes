@@ -46,6 +46,12 @@ internal object NarrationReaderSwitches {
     /** Settings › Reading voice: the size of the generated audio and the action that clears it. */
     @Volatile var generatedAudioControl = true
 
+    /**
+     * The outcome line under «Delete generated audio» says when deleting failed, and goes away once
+     * the size read afterwards changes. Off: a failure shows nothing and the line stays, as first delivered.
+     */
+    @Volatile var generatedAudioOutcome = true
+
     /** The offline voices card checks the installed files once per install state, not at every download percent. */
     @Volatile var installedOncePerState = true
 }
