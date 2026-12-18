@@ -55,6 +55,8 @@ class PiperRecoveryTest {
         }
         ShadowTextToSpeech.addLanguageAvailability(Locale.forLanguageTag("es-ES"))
         val narrator = LiturgicalTtsManager(context)
+        // Generated audio with its disk work inline (F1C), so the fallback is still seen at once.
+        narrator.useInlineAudio(File(app.cacheDir, "recovery-audio"))
         val pack = PiperVoicePack.SHARVARD
         val install = narrator.piperVoices.directory(pack)
         try {

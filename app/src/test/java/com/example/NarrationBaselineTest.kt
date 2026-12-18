@@ -10,6 +10,8 @@ import android.os.Handler
 import android.os.Looper
 import android.os.Message
 import android.os.Messenger
+import android.os.ParcelFileDescriptor
+import androidx.core.os.BundleCompat
 import android.speech.tts.TextToSpeech
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.audio.LiturgicalTtsManager
@@ -222,7 +224,12 @@ class NarrationBaselineTest {
                 val reply = message.replyTo
                 val id = message.arg1
                 requests += message.data.getInt("speaker") to message.data.getString("text").orEmpty()
-                main.postDelayed({ reply.send(Message.obtain(null, PiperTtsService.READY).apply { arg1 = id }) }, synthMs)
+                // Its WAV is written when it answers, like the service (the generated-audio cache checks it).
+                val output = BundleCompat.getParcelable(message.data, "output", ParcelFileDescriptor::class.java)?.dup()
+                main.postDelayed({
+                    output?.let { writeFixtureWave(it) }
+                    reply.send(Message.obtain(null, PiperTtsService.READY).apply { arg1 = id })
+                }, synthMs)
             }
             true
         })
@@ -269,6 +276,7 @@ class NarrationBaselineTest {
         val lang = AppLanguage.ES
         ShadowTextToSpeech.addLanguageAvailability(Locale("es", "ES"))
         val audio = LiturgicalTtsManager(piper).also { engines += it }
+        audio.useInlineAudio(File(app.cacheDir, "baseline-audio").also { installed += it })
         installSharvard(audio)
         audio.setLanguage(lang)
         audio.onInit(TextToSpeech.SUCCESS)
