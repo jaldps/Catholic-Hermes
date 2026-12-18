@@ -24,10 +24,10 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
 | F1C · Reproducción | ext/perf-cola | F1A + F1B | integrado, criticado y corregido (CI 50224854255; arreglo 50314183205) | `eead88da` + arreglo `9cd0bce6` · informes `2d41b1c0`, `f0e6935e` |
 | F1D · Lectores y experiencia | ext/perf-lectores | F1C | integrado (CI 50266359662) | `4f623b7a` · informe `f94c80dc` |
 | F2A · Inicio | ext/perf-inicio | F1 aceptada | integrado (CI 50326531608), crítica pendiente | `f4296407` · informe `8bb94edc` |
-| F2B · Lectura | ext/perf-lectura | F1 aceptada | en curso | |
+| F2B · Lectura | ext/perf-lectura | F1 aceptada | integrado (CI 50387153437 / informe 50390237045), crítica pendiente | `2e8b2a9` · informe `9e13787` |
 | F2C · Interfaz | ext/perf-ui | F1 aceptada | integrado (CI 50329472708, 249/250: el fallo es previo, ver registro), crítica pendiente | `4e026fe` · informe `27b72d3` |
 | F2D · Oratorio | ext/perf-oratorio | F4a | integrado y criticado: correcto, pendiente de medir en teléfono (CI 50215579247 / oratorio 50215579366) | `78a74ba0` · informe `02692021` |
-| F3 · Compilación | ext/perf-build | F1 + F2 | pendiente | |
+| F3 · Compilación | ext/perf-build | F1 + F2 | en curso | |
 | F4b · Dictamen | ext/perf-validacion | cada corte | pendiente | |
 
 ## Limitaciones del entorno
@@ -77,3 +77,9 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
   regresión. Se saca de `ci/pruebas.txt` con nota; conviene revisarlo aparte, fuera de este proyecto.
   Ramas de diagnóstico que se pueden borrar: `ext/perf-ui-base-diag`, `ext/perf-diag-base`,
   `ext/perf-diag-prev` (y `ext/perf-depura`).
+- 2026-12-18: integrado F2B (concordancias fuera del hilo principal, referencias ligeras, búsqueda que
+  descarta respuestas de otro idioma o edición; interruptores `CrossReferenceTuning.asyncViews`,
+  `lightFocus`, `reuseChapters`, `SearchTuning.latestOnly`). Los tres fallos de su primera CI venían de
+  las pruebas (toque tapado por la barra flotante; recomposición sin notificar con el reloj en pausa).
+  `CrossReferencesUiTest.planDayReadingOpens…` venció una vez en 11 recorridos sin causa hallada; a
+  vigilar. Fase 2 completa en código; siguen en paralelo la crítica de F2 (y de F1D) y F3.
