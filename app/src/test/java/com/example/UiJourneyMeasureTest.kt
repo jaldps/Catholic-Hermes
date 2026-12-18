@@ -58,7 +58,9 @@ class UiJourneyMeasureTest {
     private val cleanup = mutableListOf<File>()
     private val decodesPerImage = ConcurrentHashMap<String, AtomicInteger>()
 
-    private data class Lap(val existenceOpens: Int, val manifestOpens: Int, val decodes: Int)
+    private data class Lap(val existenceOpens: Int, val manifestOpens: Int, val decodes: Int, val decoded: List<String> = emptyList())
+    /** Images decoded, in order, as "file@width" (no folder). */
+    private val decodedKeys = java.util.Collections.synchronizedList(mutableListOf<String>())
 
     @Before fun start() {
         UiPerf.cacheAssetExistence = false
@@ -71,6 +73,7 @@ class UiJourneyMeasureTest {
         UiPerf.resetCounters()
         UiPerf.onDecode = { key ->
             decodesPerImage.getOrPut(key) { AtomicInteger() }.incrementAndGet()
+            decodedKeys += key.substringAfterLast('/')
             Thread.sleep(20)
         }
     }
@@ -125,6 +128,7 @@ class UiJourneyMeasureTest {
         val existence = UiPerf.assetExistenceOpens.get()
         val manifests = UiPerf.manifestOpens.get()
         val decodes = UiPerf.assetDecodes.get()
+        val keysBefore = decodedKeys.size
         compose.onNodeWithTag("nav_prayers").performClick()
         compose.onNodeWithTag("nav_rosary").performScrollTo().performClick()
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("current_prayer_title").fetchSemanticsNodes().isNotEmpty() }
@@ -142,7 +146,8 @@ class UiJourneyMeasureTest {
         return Lap(
             UiPerf.assetExistenceOpens.get() - existence,
             UiPerf.manifestOpens.get() - manifests,
-            UiPerf.assetDecodes.get() - decodes
+            UiPerf.assetDecodes.get() - decodes,
+            synchronized(decodedKeys) { decodedKeys.drop(keysBefore) }
         )
     }
 
@@ -161,6 +166,8 @@ class UiJourneyMeasureTest {
         println("F2C-MEDIDA recorrido arranque=$coldStart antes1=$firstOff antes2=$secondOff despues1=$firstOn despues2=$secondOn " +
             "imagenes=${decodesPerImage.size} decodificaciones=${decodesPerImage.values.sumOf { it.get() }} duplicadas=$duplicates")
 
+        fun Lap.c() = "e$existenceOpens m$manifestOpens d$decodes"
+        org.junit.Assert.fail("F2C-DIAG arr ${coldStart.c()} a1 ${firstOff.c()} a2 ${secondOff.c()} d1 ${firstOn.c()} d2 ${secondOn.c()} k2=${secondOff.decoded} k4=${secondOn.decoded} dup=${duplicates.size}".take(300))
         // The cause, with the memory off: every return to a screen reopens files whose answer cannot change.
         assertTrue("existence checks repeat on a second lap without memory: $secondOff", secondOff.existenceOpens > 0)
         assertTrue("image credits reopen their manifests on a second lap without memory: $secondOff", secondOff.manifestOpens >= ImageCredits.folders.size)

@@ -46,3 +46,5 @@ com.example.AssetImageReplacementTest
 com.example.UiShellRecompositionTest
 com.example.AssetDecodeSharingTest
 com.example.RosaryArtPrefetchTest
+com.example.F2CDiagRetainedOffTest
+com.example.F2CDiagRetainedOnTest

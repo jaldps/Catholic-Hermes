@@ -97,11 +97,12 @@ class UiShellRecompositionTest {
     }
 
     @Test fun anOrdinarySaveNoLongerRecomposesTheShellAndAFailureStillShows() {
-        launch()
+        // The switch is read while composing: start without it so the shell's first composition reads as before.
         UiPerf.narrowWriteStatusReads = false
+        launch()
         val before = listOf(oneSave("f2c-a"), oneSave("f2c-b"), oneSave("f2c-c"))
         UiPerf.narrowWriteStatusReads = true
-        // One recomposition lets the shell drop its old reads.
+        // One recomposition (this save, still seen through the whole map) lets the shell take its new reads.
         oneSave("f2c-settle")
         val after = listOf(oneSave("f2c-d"), oneSave("f2c-e"), oneSave("f2c-f"))
         println("F2C-MEDIDA guardado antes=$before despues=$after")
