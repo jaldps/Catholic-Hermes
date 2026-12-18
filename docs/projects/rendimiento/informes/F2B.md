@@ -3,13 +3,13 @@
 ## Identidad
 
 - **Responsable, rama y fecha.** F2B, `ext/perf-lectura`, 2026-12-18.
-- **SHA.** Rama sobre `ext/perf-integracion`: fusión de `8d856a2e` (`60b2ea51`) y de `cb50cd4d`, que trae F2A y F2C (`55093f7`). Código ensayado: `054737d5` (CI 50373011178, verde). El SHA del informe se comunica aparte.
+- **SHA.** Rama sobre `ext/perf-integracion`: fusión de `8d856a2e` (`60b2ea51`) y de `cb50cd4d`, que trae F2A y F2C (`55093f7`). Código ensayado: `2e8b2a9` (CI 50387153437, verde); el código de app es el mismo desde `054737d5` (CI 50373011178, verde). El SHA del informe se comunica aparte.
 - **Hipótesis.**
   1. La hoja de versículo, el panel de estudio y la hoja de pasaje leían las concordancias en `remember` durante la composición: el versículo y sus acciones esperaban a la lectura de índices y capítulos.
   2. El mapa del capítulo sin versículo elegido resolvía etiqueta y texto de cada destino (abría capítulos) solo para dibujar arcos.
   3. Una resolución abría el mismo capítulo de destino una vez por referencia que caía en él.
   4. La búsqueda global podía publicar la respuesta de una consulta, idioma o edición anteriores, y una consulta abandonada recorría el índice entero.
-- **Archivos.** Código: `ui/screens/CrossReferenceViews.kt`, `data/xref/CrossReferenceTuning.kt` (nuevo), `data/repository/CatholicDataRepository.kt` (solo métodos de referencias y `bibleLine`), `data/search/GlobalSearch.kt`, `data/search/SearchIndex.kt` y `ui/screens/SearchScreen.kt`. Pruebas nuevas: `CrossReferenceLoadTest`, `CrossReferenceAsyncUiTest`, `SearchStaleResultsTest`, `SearchStaleUiTest`. Prueba existente ajustada: `CrossReferencesUiTest` (solo la forma de abrir Planes desde Más; ver abajo). Además, `ci/pruebas.txt`.
+- **Archivos.** Código: `ui/screens/CrossReferenceViews.kt`, `data/xref/CrossReferenceTuning.kt` (nuevo), `data/repository/CatholicDataRepository.kt` (solo métodos de referencias y `bibleLine`), `data/search/GlobalSearch.kt`, `data/search/SearchIndex.kt` y `ui/screens/SearchScreen.kt`. Pruebas nuevas: `CrossReferenceLoadTest`, `CrossReferenceAsyncUiTest`, `SearchStaleResultsTest`, `SearchStaleUiTest`. Prueba existente ajustada: `CrossReferencesUiTest` (la forma de abrir Planes desde Más y un mensaje que dice qué espera venció; ver abajo). Además, `ci/pruebas.txt`.
 - **Compartidos.** `BibleScreen.kt` (de F1D) no se toca. `SearchScreen.kt` cambia solo en el cálculo del estado de resultados.
 - **Aplazado.** El atlas global del estudio apaisado no se carga al abrir una lectura común (lo comprueba el contador `atlasReads`); no se reescribe su construcción. Ranking, normalización y orden de la búsqueda no cambian.
 - **Condiciones.** Sin SDK ni teléfono. Compilación y pruebas Robolectric en GitHub Actions (`Perf check`), APK de depuración con clave desechable.
@@ -52,8 +52,13 @@ Son pruebas Robolectric con un dispositivo simulado. Cuentan trabajo y comprueba
 
 ## Pruebas
 
-- **CI 50373011178 sobre `054737d5`: verde.** 59 clases de `ci/pruebas.txt`, 376 pruebas, 0 fallos, y APK de depuración. F2B: `CrossReferenceLoadTest` 5/5, `CrossReferenceAsyncUiTest` 6/6, `SearchStaleResultsTest` 8/8, `SearchStaleUiTest` 2/2, `CrossReferenceTest` 6/6, `CrossReferenceEditionTest` 3/3, `PassageCrossReferencesTest` 7/7, `CrossReferencesUiTest` 5/5, `GlobalSearchIndexTest` 14/14, `SearchUiTest` 8/8, `SearchLandscapeL5Test` 1/1, `BibleEditionsTest` 6/6, `BibleReadingJourneyTest` 2/2. Las de F1, F2A, F2C y F4a siguen en verde.
-- **Diagnóstico** (clases temporales ya retiradas): 50365822137, 50369214939, 50371565543. En la última, `ReadingPlansUiTest.startMarkDoneToggle…` (no está en la lista y no la toca F2B) falló una vez en su línea 81 tras pasar en las dos anteriores: comprueba «Leído · Deshacer» justo después de esperar al almacén, sin esperar a la recomposición. Queda anotado para quien lleve Planes.
+- **CI 50387153437 sobre `2e8b2a9`: verde.** 59 clases de `ci/pruebas.txt`, 376 pruebas, 0 fallos, y APK de depuración.
+- **CI 50373011178 sobre `054737d5`: verde.** 376 pruebas, 0 fallos. F2B: `CrossReferenceLoadTest` 5/5, `CrossReferenceAsyncUiTest` 6/6, `SearchStaleResultsTest` 8/8, `SearchStaleUiTest` 2/2, `CrossReferenceTest` 6/6, `CrossReferenceEditionTest` 3/3, `PassageCrossReferencesTest` 7/7, `CrossReferencesUiTest` 5/5, `GlobalSearchIndexTest` 14/14, `SearchUiTest` 8/8, `SearchLandscapeL5Test` 1/1, `BibleEditionsTest` 6/6, `BibleReadingJourneyTest` 2/2. Las de F1, F2A, F2C y F4a siguen en verde. También verde 50379141902 (dos intentos) sobre `7f7df4f`.
+- **Intermitentes vistos, sin cambio de código de app entre ejecuciones.**
+  - `CrossReferencesUiTest.planDayReadingOpens…` venció una espera de 40 s una vez (CI 50375873190 sobre `ba2f2aa`, el mismo código que el verde `054737d5`). En las demás ejecuciones pasó, y en CI 50384582253 una copia temporal repitió seis veces el recorrido completo del día del plan sin fallo: 1 fallo en 11 recorridos. La causa no quedó identificada. Desde `7f7df4f`, `waitFor` dice qué etiqueta esperaba y qué pantallas, hojas y filas del plan había, para que la próxima vez se vea dónde se detiene. Ese recorrido no usa la lectura asíncrona de F2B: la hoja de pasaje ya cargaba con `rememberIoContent` en la base.
+  - `AppNavigationTest.tabsSecondaryDestinationsAndSettingsRemainReachable[CATHOLIC1]` (de la lista de F2C) falló una vez en CI 50384582253 al encontrar dos nodos con «Inter». Pasó en las ejecuciones anteriores y posteriores con el mismo código, y F2B no toca Ajustes ni tipografías.
+  - `ReadingPlansUiTest.startMarkDoneToggle…` (fuera de la lista, añadida solo para diagnóstico) falló una vez en su línea 81: comprueba «Leído · Deshacer» justo después de esperar al almacén, sin esperar a la recomposición. Queda anotado para quien lleve Planes.
+- **Diagnóstico** (clases temporales ya retiradas): 50365822137, 50369214939, 50371565543 y 50384582253.
 - `RetainedNavigationTest` sigue fuera de la lista, como en integración (fallo previo a 2.6.15).
 
 ## Pendiente de teléfono (procedimiento exacto)
