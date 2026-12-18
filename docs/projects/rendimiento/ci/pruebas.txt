@@ -18,3 +18,9 @@ com.example.VoiceSelectorTest
 com.example.NarrationEntryPointsTest
 com.example.VoiceInventoryTest
 com.example.PiperConnectionTest
+# F1B · caché de audio generado (clases nuevas, sin conectar todavía a la reproducción).
+com.example.NarrationAudioIdentityTest
+com.example.NarrationFormulaCatalogTest
+com.example.NarrationAudioCacheTest
+com.example.NarrationAudioCacheRosaryTest
+com.example.PiperSynthesisProfileTest
