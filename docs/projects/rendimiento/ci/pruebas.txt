@@ -71,3 +71,9 @@ com.example.GlobalSearchIndexTest
 com.example.SearchUiTest
 com.example.SearchLandscapeL5Test
 com.example.BibleEditionsTest
+# Arreglos de la crítica de fase 2 (Biblia y búsqueda): interruptores apagados como 2.6.15, búsqueda
+# sin respuesta anterior tras un cambio de edición, «ver todos» con aviso y reintento, arcos retenidos.
+# Las afectadas (CrossReferenceAsyncUiTest, SearchStaleUiTest, CrossReferencesUiTest…) ya están arriba.
+com.example.ReadingSwitchesOffUiTest
+# TEMPORAL (diagnóstico del intermitente del día del plan; se retira antes del commit final).
+com.example.PlanDayRepeatDiagTest
