@@ -21,6 +21,7 @@ import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -38,6 +39,7 @@ import com.example.data.search.SearchIndex
 import com.example.data.search.SearchIndexHolder
 import com.example.data.search.SearchResult
 import com.example.data.search.SearchTarget
+import com.example.data.search.SearchTuning
 import com.example.data.search.SearchType
 import com.example.ui.design.AppBanner
 import com.example.ui.design.appIsLandscapePhone
@@ -59,9 +61,7 @@ import com.example.ui.design.appDockInset
 import com.example.ui.design.appScreenInsets
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.withContext
 
 /** Results shown per group before "see all". */
 internal const val SearchGroupPreview = 5
@@ -73,7 +73,7 @@ private sealed interface SearchUi {
     data object Idle : SearchUi
     data object Building : SearchUi
     /** [bibleBusy]: the Bible text search is still running, so "no results" is not final yet. */
-    data class Ready(val reference: SearchResult?, val groups: List<SearchGroup>, val bibleBusy: Boolean) : SearchUi
+    data class Ready(val reference: SearchResult?, val groups: List<SearchGroup>, val bibleBusy: Boolean, val askedIn: Any? = null) : SearchUi
 }
 
 /**
@@ -102,16 +102,20 @@ fun SearchScreen(
     LaunchedEffect(language) { index = search.index(language) }
 
     val trimmed = query.trim()
-    val ui by produceState<SearchUi>(SearchUi.Idle, trimmed, index, language) {
+    val edition by search.activeEdition.collectAsState()
+    val ui by produceState<SearchUi>(SearchUi.Idle, trimmed, index, language, edition) {
         if (trimmed.length < SearchIndex.MIN_QUERY_LENGTH) { value = SearchUi.Idle; return@produceState }
+        // Results of another language or edition are withdrawn at once, not left up during the wait.
+        val askedIn = language to edition
+        if (SearchTuning.latestOnly && (value as? SearchUi.Ready)?.askedIn.let { it != null && it != askedIn }) value = SearchUi.Building
         delay(SearchDebounceMillis)
-        val ready = index
+        // An index of the previous language is not an answer for this one.
+        val ready = index?.takeIf { !SearchTuning.latestOnly || it.language == language }
         if (ready == null) { value = SearchUi.Building; return@produceState }
-        val (reference, groups) = withContext(Dispatchers.Default) { search.reference(trimmed, language) to ready.search(trimmed) }
         // Publish once: an intermediate Ready with bibleBusy=true makes rows disappear when the
         // Bible results arrive, so a row the person (or a test) is scrolling to is removed.
-        val bible = search.bible(trimmed, language)
-        value = SearchUi.Ready(reference, groups + listOfNotNull(bible), bibleBusy = false)
+        val answer = search.answer(trimmed, language, ready) ?: return@produceState
+        value = SearchUi.Ready(answer.reference, answer.groups, bibleBusy = false, askedIn = askedIn)
     }
 
     fun groupTitle(type: SearchType) = when (type) {

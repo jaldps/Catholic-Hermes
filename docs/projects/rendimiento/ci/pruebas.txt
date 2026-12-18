@@ -36,3 +36,16 @@ com.example.LandscapeRotationTest
 com.example.BibleReadingJourneyTest
 com.example.BibleEditionPickerTest
 com.example.MassVaticanSourceTest
+# F2B · Lectura: concordancias fuera del hilo principal, capítulos abiertos y búsqueda sin resultados obsoletos.
+com.example.CrossReferenceLoadTest
+com.example.CrossReferenceAsyncUiTest
+com.example.SearchStaleResultsTest
+com.example.SearchStaleUiTest
+com.example.CrossReferenceTest
+com.example.CrossReferenceEditionTest
+com.example.PassageCrossReferencesTest
+com.example.CrossReferencesUiTest
+com.example.GlobalSearchIndexTest
+com.example.SearchUiTest
+com.example.SearchLandscapeL5Test
+com.example.BibleEditionsTest
