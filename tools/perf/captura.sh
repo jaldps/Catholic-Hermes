@@ -9,18 +9,45 @@
 #   tools/perf/captura.sh piper-frio                  termina solo el proceso :piper (motor frío)
 #   tools/perf/captura.sh memoria CASO                PSS de la app y de :piper en este momento
 #
-# Variables: PKG (por defecto el paquete instalado Hermes Preview), SALIDA (carpeta local).
+# Variables: PKG (obligatorio, sin valor por defecto), SALIDA (carpeta local), C1_CONFIRMO_LAB.
+# «arranque» y «piper-frio» terminan procesos: nunca aceptan la app personal y, con un paquete
+# que puede ser una instalación personal, exigen C1_CONFIRMO_LAB igual al paquete (mismas
+# guardas que docs/projects/rendimiento/validacion/scripts/comun.sh).
 set -euo pipefail
 
-PKG="${PKG:-com.aistudio.sanctafides.qvmrpx.hermespreview}"
+PKG="${PKG:-}"
 SALIDA="${SALIDA:-perf-trazas}"
+C1_PERSONAL="com.aistudio.sanctafides.qvmrpx.hermespreview"
+C1_DUDOSOS="com.aistudio.sanctafides.qvmrpx com.aistudio.sanctafides.qvmrpx.catholicgpt com.aistudio.sanctafides.qvmrpx.qualitypreview"
 ACTIVITY="com.example.MainActivity"
-mkdir -p "$SALIDA"
-
 die() { echo "$*" >&2; exit 1; }
 sello() { date +%Y%m%d-%H%M%S; }
 
+# Comprueba PKG antes de hablar con adb. Con «termina» (órdenes que terminan procesos) rechaza
+# la app personal y pide confirmación expresa para los paquetes dudosos.
+validar_paquete() {
+  local modo="${1:-lee}"
+  [ -n "$PKG" ] || die "Define PKG con el paquete que quieres medir (no hay valor por defecto)."
+  case "$PKG" in
+    *[!A-Za-z0-9._]*) die "PKG «$PKG» no es un identificador de paquete válido." ;;
+  esac
+  [ "$modo" = "termina" ] || return 0
+  case "$PKG" in
+    "$C1_PERSONAL"|"$C1_PERSONAL".*)
+      die "PKG es la app personal ($C1_PERSONAL). Esta orden termina procesos y nunca se usa con ella. Usa el paquete de laboratorio." ;;
+  esac
+  local d
+  for d in $C1_DUDOSOS; do
+    if [ "$PKG" = "$d" ] && [ "${C1_CONFIRMO_LAB:-}" != "$PKG" ]; then
+      die "PKG=$PKG puede ser una instalación personal. Si en este teléfono es SOLO de laboratorio con datos ficticios, repite con C1_CONFIRMO_LAB=$PKG."
+    fi
+  done
+  return 0
+}
+
 comprobar() {
+  validar_paquete "${1:-lee}"
+  mkdir -p "$SALIDA"
   command -v adb >/dev/null || die "Falta adb en el PATH."
   [ "$(adb get-state 2>/dev/null)" = "device" ] || die "No hay un teléfono autorizado conectado por adb."
   adb shell pm list packages "$PKG" | grep -qx "package:$PKG" || die "El paquete $PKG no está instalado. No instales ni desinstales nada para esto."
@@ -155,8 +182,8 @@ cmd="${1:-}"; shift || true
 case "$cmd" in
   dispositivo) comprobar; dispositivo ;;
   traza) comprobar; traza "$@" ;;
-  arranque) comprobar; arranque "$@" ;;
-  piper-frio) comprobar; piper_frio ;;
+  arranque) comprobar termina; arranque "$@" ;;
+  piper-frio) comprobar termina; piper_frio ;;
   memoria) comprobar; memoria "$@" ;;
-  *) sed -n '2,13p' "$0"; exit 1 ;;
+  *) sed -n '2,16p' "$0"; exit 1 ;;
 esac

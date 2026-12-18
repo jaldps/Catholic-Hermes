@@ -21,9 +21,11 @@ de procesos del teléfono: guárdalas fuera de Git y publica solo las cifras res
   que prepara F3. Nunca encima de la app personal. Si una instalación falla por firma, no se
   desinstala nada. El APK de la comprobación de GitHub usa el identificador de producción sin
   sufijo y una clave desechable: no instalarlo en el teléfono personal sin decisión expresa.
-- `captura.sh` mide la app personal salvo que indiques otro paquete. Para las órdenes `adb` de
-  esta guía, define antes `export PKG=com.aistudio.sanctafides.qvmrpx.hermespreview` (o el paquete
-  de laboratorio), que también usa `captura.sh`.
+- `captura.sh` no tiene paquete por defecto: define antes `export PKG=<paquete de laboratorio>`,
+  que usan también las órdenes `adb` de esta guía. `arranque` y `piper-frio` terminan procesos:
+  rechazan siempre la app personal (`com.aistudio.sanctafides.qvmrpx.hermespreview`) y, con un
+  identificador que puede ser una instalación personal, piden `C1_CONFIRMO_LAB` igual al paquete.
+  `dispositivo`, `traza` y `memoria` solo leen.
 
 ## Antes de cada sesión
 
