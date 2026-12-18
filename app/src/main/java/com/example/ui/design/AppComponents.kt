@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.semantics.liveRegion
+import com.example.ui.components.preparingVoiceState
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
@@ -1016,8 +1016,7 @@ fun AppReadingBar(
                             .semantics {
                                 contentDescription = if (listening) pauseLabel else listenLabel
                                 if (listenPreparing != null) {
-                                    stateDescription = listenPreparing
-                                    liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
+                                    preparingVoiceState(listenPreparing)
                                 }
                             }
                             .then(if (listenTag != null) Modifier.testTag(listenTag) else Modifier),
