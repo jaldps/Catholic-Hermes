@@ -24,6 +24,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -139,7 +140,9 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         }
         // Back from Settings, voices may have been installed or removed outside the app's own
         // store: read the offline voices again away from the main thread and publish any change.
-        invalidateInventory(background = true)
+        // The current picture stays in use meanwhile, so nothing reads the disk on the main thread
+        // and an unchanged inventory publishes nothing.
+        recheckInventoryInBackground()
     }
 
     private val _isPlaying = MutableStateFlow(false)
@@ -668,6 +671,29 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         }
     }
 
+    /**
+     * Reads the installed voices again on an IO thread without dropping the current inventory
+     * (on resume: voices may have changed outside the app). The new picture replaces it, and the
+     * options are published, only when the voices differ; an inventory started meanwhile, or a
+     * new language, reads its own and this one is dropped. Main thread.
+     */
+    private fun recheckInventoryInBackground() {
+        if (!inventorySnapshot) return
+        val lang = requestedLanguage ?: deviceLanguage()
+        val generation = inventoryGeneration
+        scope.launch(Dispatchers.IO) {
+            val packs = scanInstalled(lang)
+            withContext(Dispatchers.Main.immediate) {
+                if (generation != inventoryGeneration || lang != (requestedLanguage ?: deviceLanguage())) return@withContext
+                val current = inventory?.takeIf { it.generation == generation && it.language == lang }
+                if (current != null && current.piper == packs) return@withContext
+                inventoryGeneration++
+                inventory = VoiceInventory(lang, inventoryGeneration, packs)
+                updateVoiceOptions(lang)
+            }
+        }
+    }
+
     private fun rankedAndroid(code: String): List<VoiceCandidate> {
         val key = rankedKey
         if (key != null && key.first === candidates && key.second == code) return rankedCandidates
@@ -953,6 +979,11 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     /** Audio being made, or made, for one chunk. [taken]: its loan belongs to whoever plays it. */
     private class Ahead(val key: AudioKey, val audio: Deferred<NarrationAudio?>) {
         var taken = false
+
+        /** Already over with no audio (failed or cancelled): nothing to wait for or adopt. */
+        @OptIn(ExperimentalCoroutinesApi::class)
+        fun failedAlready(): Boolean =
+            audio.isCompleted && (audio.isCancelled || runCatching { audio.getCompleted() }.getOrNull() == null)
     }
 
     /** One chunk of the plan of a request, as the engine receives it. */
@@ -986,6 +1017,16 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         gen: Int, parts: List<VoicePart>, android: VoiceChoice, chime: Boolean,
         halves: Pair<String, String>?, upcoming: UpcomingSpeech?
     ) {
+        val firstSegment = segmentsOf(gen, parts, 0, usePiper = true).first()
+        val firstKey = firstSegment.speaker?.let { keyOf(firstSegment.text, parts[0], halves) }
+        val held = carried
+        carried = null
+        // The chunk announced by the previous request is used only if it is exactly this one and
+        // has not already failed: a failed guess must not decide this request's voice.
+        val adopted = held?.takeIf { firstKey != null && it.key == firstKey && !it.failedAlready() }
+        // Anything else is dropped now, before this request asks for its own audio, so that it
+        // never waits behind work that will not be played.
+        if (held != null && held !== adopted) discard(held)
         mixedPlayback = scope.launch(Dispatchers.Main.immediate) {
             var usePiper = true
             // The one chunk made ahead (or the one about to be played, until it is taken).
@@ -998,14 +1039,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
             }
             try {
                 var segments = segmentsOf(gen, parts, 0, usePiper)
-                val first = segments.first()
-                val adopted = carried
-                carried = null
-                if (first.speaker != null) {
-                    val key = keyOf(first.text, parts[0], halves)
-                    ahead = if (adopted?.key == key) adopted else start(key, 0)
-                }
-                if (adopted != null && adopted !== ahead) discard(adopted)
+                if (firstKey != null) ahead = adopted ?: start(firstKey, 0)
                 if (chime) NarrationTrace.span(NarrationTrace.Span.CHIME_WAIT, gen) { NarrationTrace.pause(350, gen); delay(350) }
                 parts.forEachIndexed { index, part ->
                     if (index > 0) {
@@ -1024,7 +1058,16 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
                             val key = keyOf(segment.text, part, halves)
                             val mine = ahead?.takeIf { it.key == key } ?: run { discard(ahead); start(key, index) }
                             ahead = mine
-                            val audio = awaitAudio(gen, index, mine)
+                            var audio = awaitAudio(gen, index, mine)
+                            if (audio == null && mine === adopted) {
+                                // Made during the previous request, and it failed there (the
+                                // service died, refused or ran out of time). As in 2.6.15, where
+                                // every request tried the offline voice, this one tries once itself
+                                // before Android reads it.
+                                val own = start(key, index)
+                                ahead = own
+                                audio = awaitAudio(gen, index, own)
+                            }
                             ahead = null
                             piperPlayed = audio != null && playLoan(gen, audio) { prepareNext(next) }
                         }
@@ -1051,6 +1094,8 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
                 }
             }
         }
+        // A queue cancelled before it ran still gives back what it adopted (a no-op once taken).
+        if (adopted != null) mixedPlayback?.invokeOnCompletion { discard(adopted) }
     }
 
     /** The audio of [ahead], waiting for it only if it is not ready yet (shown as [NarrationPhase.PREPARING]). */
