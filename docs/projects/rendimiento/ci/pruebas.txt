@@ -36,3 +36,13 @@ com.example.LandscapeRotationTest
 com.example.BibleReadingJourneyTest
 com.example.BibleEditionPickerTest
 com.example.MassVaticanSourceTest
+# F2A · Inicio: arranque, agenda, widgets y avisos (clases nuevas y existentes afectadas).
+com.example.DailyStartupRequestTest
+com.example.ReminderRescheduleCoalescingTest
+com.example.WidgetStartupRefreshTest
+com.example.ReminderSchedulingTest
+com.example.ReminderReliabilityRegressionTest
+com.example.NoticeSchedulingTest
+com.example.WidgetRemoteViewsTest
+com.example.BackupCoreTest
+com.example.HomePrayerMomentNavigationTest
