@@ -37,6 +37,8 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.layout.layout
 import com.example.ui.design.LocalScreenFrame
 import com.example.ui.design.ScreenFrame
@@ -518,9 +520,12 @@ fun MainApp(
     val updateAvailable by com.example.data.update.AppUpdater.available.collectAsState()
     LaunchedEffect(Unit) { com.example.data.update.AppUpdater.onLaunch(updateContext) }
     var showPreferenceRecovery by remember { mutableStateOf(false) }
-    val preferenceWrites by com.example.data.persistence.PersonalDataCommands.states.collectAsState()
-    val failedPreferenceKeys = preferenceWrites.filter { (key, state) -> state.status == com.example.data.persistence.PersonalDataCommands.Status.ERROR }.keys.toList()
-    val preferenceFailureRevision = failedPreferenceKeys.maxOfOrNull { preferenceWrites.getValue(it).revision } ?: 0L
+    val preferenceWrites = com.example.data.persistence.PersonalDataCommands.states.collectAsState()
+    // The shell shows only failures. Read through a derived value, an ordinary save (saving, then
+    // saved) leaves the shell alone; with the switch off the whole map is read here, as before.
+    val writeFailures = remember { derivedStateOf(structuralEqualityPolicy()) { writeFailuresOf(preferenceWrites.value) } }
+    val (failedPreferenceKeys, preferenceFailureRevision) =
+        if (com.example.ui.design.UiPerf.narrowWriteStatusReads) writeFailures.value else writeFailuresOf(preferenceWrites.value)
     LaunchedEffect(preferences.storageAvailable, preferenceFailureRevision) {
         if (!preferences.storageAvailable || failedPreferenceKeys.isNotEmpty()) showPreferenceRecovery = true
     }
@@ -1318,7 +1323,7 @@ fun MainApp(
     if (showPreferenceRecovery) {
         com.example.ui.components.PreferencesRecoverySheet(preferencesStore, preferences.storageAvailable, failedPreferenceKeys, currentLanguage,
             onDismiss = { showPreferenceRecovery = false },
-            saving = preferenceWrites.values.any { it.status == com.example.data.persistence.PersonalDataCommands.Status.SAVING })
+            saving = preferenceWrites.value.values.any { it.status == com.example.data.persistence.PersonalDataCommands.Status.SAVING })
     }
 
     if (showAppUpdate) {
@@ -1414,6 +1419,14 @@ internal fun moreSections(
  * Landscape phone: a list screen with no two-column layout of its own stays in a centred column instead of
  * stretching its rows across the whole width. Portrait and tablets are unchanged.
  */
+/** The keys whose last save failed, and the newest of those failures (0 when none). */
+private fun writeFailuresOf(
+    states: Map<String, com.example.data.persistence.PersonalDataCommands.State>
+): Pair<List<String>, Long> {
+    val failed = states.filter { (_, state) -> state.status == com.example.data.persistence.PersonalDataCommands.Status.ERROR }
+    return failed.keys.toList() to (failed.values.maxOfOrNull { it.revision } ?: 0L)
+}
+
 @Composable
 private fun LandscapeListColumn(content: @Composable () -> Unit) {
     if (!com.example.ui.design.appIsLandscapePhone()) {
