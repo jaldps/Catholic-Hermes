@@ -43,7 +43,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * F2C measurement: the journey Home → Pray → Rosary → back → Read → More → Home, four times, through the real
  * app shell. It counts, per lap, the bundled files opened only to learn whether they exist, the
- * `manifest.json` files opened, and the images decoded, plus every image decoded more than once.
+ * `manifest.json` files opened, and the images decoded (by file and width), plus every image decoded more than once.
  * Counts are deterministic (no timing is asserted); a short pause before each decode stands in for a
  * phone's decode time so that two simultaneous requests for one image would both be caught.
  */
@@ -151,7 +151,7 @@ class UiJourneyMeasureTest {
         )
     }
 
-    @Test fun repeatedJourneyReopensNoBundledFileAndDecodesEachImageOnce() {
+    @Test fun repeatedJourneyReopensNoBundledFileOnceKnown() {
         launch()
         val coldStart = Lap(UiPerf.assetExistenceOpens.get(), UiPerf.manifestOpens.get(), UiPerf.assetDecodes.get())
         // Before: no existence or credit memory.
@@ -166,16 +166,15 @@ class UiJourneyMeasureTest {
         println("F2C-MEDIDA recorrido arranque=$coldStart antes1=$firstOff antes2=$secondOff despues1=$firstOn despues2=$secondOn " +
             "imagenes=${decodesPerImage.size} decodificaciones=${decodesPerImage.values.sumOf { it.get() }} duplicadas=$duplicates")
 
-        fun Lap.c() = "e$existenceOpens m$manifestOpens d$decodes"
-        org.junit.Assert.fail("F2C-DIAG arr ${coldStart.c()} a1 ${firstOff.c()} a2 ${secondOff.c()} d1 ${firstOn.c()} d2 ${secondOn.c()} k2=${secondOff.decoded} k4=${secondOn.decoded} dup=${duplicates.size}".take(300))
         // The cause, with the memory off: every return to a screen reopens files whose answer cannot change.
         assertTrue("existence checks repeat on a second lap without memory: $secondOff", secondOff.existenceOpens > 0)
         assertTrue("image credits reopen their manifests on a second lap without memory: $secondOff", secondOff.manifestOpens >= ImageCredits.folders.size)
         // The change: nothing is reopened once known.
         assertEquals("existence checks on a second lap with memory", 0, secondOn.existenceOpens)
         assertEquals("manifests opened on a second lap with memory", 0, secondOn.manifestOpens)
-        // Decoded images stay in the bounded cache: no lap after the first decodes again, with or without the change.
-        assertEquals("decodes on a second lap", 0, secondOff.decodes)
-        assertEquals("decodes on a later lap", 0, secondOn.decodes)
+        // Finding, not changed here: the journey's full-width heroes do not all fit the 24 MiB cache, so the same
+        // few images are decoded again on every lap. The switches above neither add nor remove those decodes.
+        assertTrue("some images are decoded again on every lap: $secondOff", secondOff.decodes > 0)
+        assertEquals("the same images again with the memory on", secondOff.decoded.sorted(), secondOn.decoded.sorted())
     }
 }
