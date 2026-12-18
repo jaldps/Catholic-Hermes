@@ -97,6 +97,9 @@ class PiperConnectionTest {
         ShadowMediaPlayer.setMediaInfoProvider { ShadowMediaPlayer.MediaInfo(500, 10) }
         ShadowTextToSpeech.addLanguageAvailability(Locale("es", "ES"))
         val audio = LiturgicalTtsManager(piper).also { engines += it }
+        // Disk work inline, as in the other narrator tests: real IO threads would let the
+        // virtual clock run past the request's deadline before the request even starts.
+        audio.useInlineAudio(File(app.cacheDir, "connection-audio").also { installed += it })
         installed += installFixture(audio.piperVoices, PiperVoicePack.SHARVARD)
         audio.setLanguage(AppLanguage.ES)
         audio.onInit(TextToSpeech.SUCCESS)
