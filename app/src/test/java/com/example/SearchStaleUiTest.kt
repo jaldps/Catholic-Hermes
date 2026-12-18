@@ -46,7 +46,7 @@ class SearchStaleUiTest {
     @After fun close() { SearchIndexHolder.reset(); repo.close() }
 
     private val result = SemanticsMatcher("a search result") {
-        it.config.getOrNull(SemanticsProperties.TestTag)?.startsWith("search_result_") == true
+        it.config.contains(SemanticsProperties.TestTag) && it.config[SemanticsProperties.TestTag].startsWith("search_result_")
     }
     private fun shown(): List<String> =
         compose.onAllNodes(result).fetchSemanticsNodes().map { it.config[SemanticsProperties.TestTag] }
