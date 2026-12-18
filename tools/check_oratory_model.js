@@ -226,7 +226,7 @@ function fakeContext(log,nodes){
  const held=m=>Object.keys(A.TRACKS).filter(t=>m.loaded(t));
  {
   const nodes=[],trail=[],asked=[];let ctx=null;
-  const life=A.createMixer({context:()=>(ctx=fakeContext(trail,nodes)),fetch:async f=>{asked.push(files[f]);return files[f]},releaseAfter:60});
+  const life=A.createMixer({context:()=>(ctx=fakeContext(trail,nodes)),fetch:async f=>{asked.push(files[f]);return files[f]},releaseAfter:60,keepPrevious:60});
   // Never two live sources on one channel.
   const single=()=>{for(const name of ["candle","music"]){
    const mine=nodes.filter(s=>s.stopAt===null&&(name==='candle')===['candle','embers'].includes(s.track));
@@ -235,7 +235,9 @@ function fakeContext(log,nodes){
   await life.setAudible(true);
   await life.set('candle',{track:'candle',on:true});
   for(const t of ['organ','drone','psalm','vidi','sicut','vidi','sicut','organ']){await life.set('music',{track:t,on:true});single()}
-  assert.deepStrictEqual(held(life),['candle','organ'],'one buffer per channel');
+  assert.strictEqual(asked.filter(t=>t==='vidi'||t==='sicut').length,2,'going back and forth reuses each chant');
+  await sleep(120);
+  assert.deepStrictEqual(held(life),['candle','organ'],'tracks switched away from expire; one buffer per channel');
   ctx.advance(1);
   assert(nodes.filter(s=>s.stopAt!==null).every(s=>!s.connected),'ended sources are disconnected');
   // Music off: the candle keeps its sound and buffer; music is kept for a quick return, then let go.
@@ -297,9 +299,27 @@ function fakeContext(log,nodes){
   assert.deepStrictEqual(held(slow),[],'nor stays in memory');
  }
  {
-  // releaseAfter: Infinity keeps the previous retention (buffers stay, context stays awake).
+  // Going back to the chant still playing while another decodes keeps the one that plays.
+  let release;
+  const back=A.createMixer({context:()=>fakeContext([]),releaseAfter:60,keepPrevious:60,fetch:async f=>{
+   if(files[f]==='sicut')await new Promise(resolve=>{release=resolve});
+   return files[f];
+  }});
+  await back.setAudible(true);
+  await back.set('music',{track:'vidi',on:true});
+  const away=back.set('music',{track:'sicut'});
+  await new Promise(resolve=>setImmediate(resolve));
+  await back.set('music',{track:'vidi'});
+  release();await away;
+  assert.strictEqual(back.playing('music'),'vidi');
+  await sleep(120);
+  assert.deepStrictEqual(held(back),['vidi'],'the abandoned chant does not stay');
+  await back.silenceAll(true);
+ }
+ {
+  // releaseAfter and keepPrevious: Infinity keep every buffer and the context awake.
   let ctx=null;
-  const keep=A.createMixer({context:()=>(ctx=fakeContext([])),fetch:async f=>files[f],releaseAfter:Infinity});
+  const keep=A.createMixer({context:()=>(ctx=fakeContext([])),fetch:async f=>files[f],releaseAfter:Infinity,keepPrevious:Infinity});
   await keep.setAudible(true);
   await keep.set('music',{track:'sicut',on:true});
   await keep.silenceAll(true);

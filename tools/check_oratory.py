@@ -84,7 +84,8 @@ with sync_playwright() as playwright:
                 }
                 return true;
             }""", [chant, duration]), chant
-        assert page.evaluate("!mixer.loaded('vidi')")
+        # The previous chant stays a few seconds for a quick return, then leaves the cache.
+        wait("!mixer.loaded('vidi')", timeout=13)
         page.select_option("#musicTrack", "organ")
         wait("mixer.playing('candle') && mixer.playing('music')==='organ'")
         page.uncheck("#candleOn")

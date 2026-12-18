@@ -24,7 +24,7 @@ jobs:
   scene:
     # Playwright 1.55 supports Chromium on Ubuntu 24.04, not on newer runner images.
     runs-on: ubuntu-24.04
-    timeout-minutes: 25
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -49,12 +49,16 @@ jobs:
         run: |
           git fetch --no-tags --depth=1 origin "$BASE_SHA"
           git show "$BASE_SHA:app/src/main/assets/oratory/audio.js" > "$RUNNER_TEMP/audio-base.js"
-          mkdir -p "$RUNNER_TEMP/oratory-memory"
+          out="$RUNNER_TEMP/oratory-memory/memoria.md"
+          mkdir -p "$(dirname "$out")"
           for run in 1 2; do
-            python tools/check_oratory_memory.py --audio "$RUNNER_TEMP/audio-base.js" --label "base ${BASE_SHA:0:8} · ronda $run" | tee -a "$RUNNER_TEMP/oratory-memory/memoria.md"
-            python tools/check_oratory_memory.py --label "rama ${GITHUB_SHA:0:8} · ronda $run" | tee -a "$RUNNER_TEMP/oratory-memory/memoria.md"
+            python tools/check_oratory_memory.py --audio "$RUNNER_TEMP/audio-base.js" --label "base ${BASE_SHA:0:8} · ronda $run" | tee -a "$out"
+            python tools/check_oratory_memory.py --label "rama ${GITHUB_SHA:0:8} · ronda $run" | tee -a "$out"
           done
-          cat "$RUNNER_TEMP/oratory-memory/memoria.md" >> "$GITHUB_STEP_SUMMARY"
+          # Floor of the switching peak when every discarded buffer is collected at once.
+          python tools/check_oratory_memory.py --gc-each-switch --audio "$RUNNER_TEMP/audio-base.js" --label "base ${BASE_SHA:0:8}" | tee -a "$out"
+          python tools/check_oratory_memory.py --gc-each-switch --label "rama ${GITHUB_SHA:0:8}" | tee -a "$out"
+          cat "$out" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v5
         if: always()
         with:

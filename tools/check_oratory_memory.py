@@ -23,6 +23,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--audio", help="serve this file as oratory/audio.js")
 parser.add_argument("--label", default="branch")
 parser.add_argument("--grace", type=float, default=32.0, help="seconds to wait after music off")
+parser.add_argument("--gc-each-switch", action="store_true", help="force a garbage collection after each switch")
 args = parser.parse_args()
 
 assets = Path(__file__).resolve().parents[1] / "app/src/main/assets"
@@ -127,13 +128,20 @@ with sync_playwright() as playwright:
 
     sampler = threading.Thread(target=sample)
     sampler.start()
+    series = []
+    started = time.monotonic()
     for i in range(10):
         chant = "vidi" if i % 2 == 0 else "sicut"
         page.select_option("#musicTrack", chant)
         wait(page, f"mixer.playing('music')==='{chant}'")
         time.sleep(0.8)
+        if args.gc_each_switch:
+            cdp.send("HeapProfiler.collectGarbage")
+        series.append(pss() / MiB)
+    elapsed = time.monotonic() - started
     stop.set()
     sampler.join()
+    rows.append(("3a justo tras el 10.º cambio, sin GC", pss() / MiB, None, None, held(), state()))
     measure("3 tras 10 cambios (termina en Sicut)", peak=top[0])
     page.uncheck("#musicOn")
     wait(page, "!mixer.playing('music') && mixer.playing('candle')==='candle'")
@@ -149,8 +157,10 @@ with sync_playwright() as playwright:
     browser.close()
 server.shutdown()
 
-print(f"\n### Memoria en Chromium {version} · {args.label}\n")
+mode = " · GC tras cada cambio" if args.gc_each_switch else ""
+print(f"\n### Memoria en Chromium {version} · {args.label}{mode}\n")
 print("| Paso | PSS renderizadores (MiB) | Pico (MiB) | Montón JS (MiB) | Búferes en caché | AudioContext |")
 print("|---|---:|---:|---:|---|---|")
 for step, p, peak, heap, cached, st in rows:
     print(f"| {step} | {p:.1f} | {'' if peak is None else f'{peak:.1f}'} | {'' if heap is None else f'{heap:.1f}'} | {cached} | {st} |")
+print(f"\nPSS tras cada cambio (MiB, {elapsed:.1f} s en total): " + ", ".join(f"{v:.0f}" for v in series))

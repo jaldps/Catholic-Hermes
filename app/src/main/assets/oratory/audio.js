@@ -2,11 +2,11 @@
 // Each channel has its own track, on/off and volume, its own gain node and its own source,
 // so changing, muting or adjusting one never stops, restarts or re-levels the other.
 // Nothing plays until the person turns a channel on; Android pauses and exits silence both.
-// Memory: a decoded buffer lives only while its channel needs it. Each channel keeps the track it
-// plays; a silent channel lets its buffer go at once on pause, exit or a hidden page, and after
-// RELEASE_AFTER otherwise, so turning it back on soon reuses it. With every channel silent the
-// audio context is suspended until the next sound. deps.releaseAfter=Infinity keeps the old
-// retention (buffers stay cached, context stays awake).
+// Memory: a decoded buffer lives only while its channel needs it. A track the channel switched
+// away from is kept KEEP_PREVIOUS, so going back and forth reuses it instead of decoding it again
+// (the garbage of repeated decodes outlives them until the next collection). A silent channel lets
+// its buffers go at once on pause, exit or a hidden page, and after RELEASE_AFTER otherwise. With
+// every channel silent the audio context is suspended until the next sound.
 (function(root){
  'use strict';
  // Where each loop sits in its file. The candle recording crossfades its last second into its
@@ -21,7 +21,7 @@
   drone:{file:'sound/drone.mp3',offset:2,period:48,fade:.04,gain:2},
   psalm:{file:'sound/psalm.mp3',offset:2,period:36.98,fade:.04,gain:2}
  };
- const RELEASE_AFTER=30000;
+ const RELEASE_AFTER=30000,KEEP_PREVIOUS=10000;
  const channelOf=track=>track==='candle'||track==='embers'?'candle':'music';
  function loopify(make,raw,spec){
   if(spec.prepared)return raw;
@@ -44,6 +44,8 @@
    music:{gain:null,src:null,playing:null,rev:0,fading:new Set(),timer:null}};
   const cache=new Map();
   const releaseAfter=deps.releaseAfter===undefined?RELEASE_AFTER:deps.releaseAfter;
+  const keepPrevious=deps.keepPrevious===undefined?KEEP_PREVIOUS:deps.keepPrevious;
+  const expiry=new Map();
   let ac=null,sleep=null;const audible={candle:false,music:false};
   const wants=name=>audible[name]&&state[name].on&&!!TRACKS[state[name].track];
   function level(name){
@@ -54,18 +56,26 @@
    const c=ch[name];
    if(c.gain)c.gain.gain.setTargetAtTime(level(name),ac.currentTime,.05);
   }
+  // The longer chant can occupy ~87 MiB decoded. Other tracks of the channel expire shortly.
+  function current(track){
+   clearTimeout(expiry.get(track));expiry.delete(track);
+   for(const id of [...cache.keys()])if(id!==track&&channelOf(id)===channelOf(track)&&!expiry.has(id)){
+    if(keepPrevious<=0)forget(id);
+    else if(keepPrevious<Infinity)expiry.set(id,setTimeout(()=>forget(id),keepPrevious));
+   }
+  }
   function buffer(track){
-   // The longer chant can occupy ~87 MiB decoded. Each channel keeps only its current track.
-   for(const id of [...cache.keys()])if(id!==track&&channelOf(id)===channelOf(track))cache.delete(id);
+   current(track);
    if(!cache.has(track)){
     const spec=TRACKS[track];
     const pending=deps.fetch(spec.file).then(bytes=>ac.decodeAudioData(bytes))
      .then(raw=>loopify((n,l,r)=>ac.createBuffer(n,l,r),raw,spec))
-     .catch(err=>{if(cache.get(track)===pending)cache.delete(track);throw err});
+     .catch(err=>{if(cache.get(track)===pending)forget(track);throw err});
     cache.set(track,pending);
    }
    return cache.get(track);
   }
+  function forget(id){clearTimeout(expiry.get(id));expiry.delete(id);cache.delete(id)}
   function cut(src,immediate){
    const t=ac.currentTime,{node,fade}=src;
    fade.gain.cancelScheduledValues(t);
@@ -87,7 +97,7 @@
    const c=ch[name];
    clearTimeout(c.timer);c.timer=null;
    if(c.src||wants(name))return;
-   for(const id of [...cache.keys()])if(channelOf(id)===name)cache.delete(id);
+   for(const id of [...cache.keys()])if(channelOf(id)===name)forget(id);
    rest();
   }
   function hold(name){clearTimeout(ch[name].timer);ch[name].timer=null;clearTimeout(sleep);sleep=null}
@@ -112,7 +122,7 @@
    const want=wants(name);
    if(!want){if(ac)fadeOut(c,immediate);letGo(name,immediate);return}
    hold(name);
-   if(c.playing===s.track){setLevel(name);return}
+   if(c.playing===s.track){current(s.track);setLevel(name);return}
    try{
     if(!ac)ac=deps.context();
     await ac.resume();
@@ -165,7 +175,7 @@
    audioState:()=>ac?ac.state:null
   };
  }
- const api={TRACKS,RELEASE_AFTER,loopify,createMixer};
+ const api={TRACKS,RELEASE_AFTER,KEEP_PREVIOUS,loopify,createMixer};
  if(typeof module==='object'&&module.exports)module.exports=api;
  root.OratoryAudio=api;
 })(typeof window==='object'?window:globalThis);
