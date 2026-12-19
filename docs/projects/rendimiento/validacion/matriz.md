@@ -1,9 +1,10 @@
-# Matriz de evidencia por encargo · F4b (preliminar)
+# Matriz de evidencia por encargo · F4b
 
 [Validación](../04-validacion.md) · [Guion de teléfono](guion-telefono.md) · [Estado](../ESTADO.md)
 
-Fecha de corte: 18 de diciembre de 2026, sobre `ext/perf-integracion` en `caa8a820` (fases 1 y 2
-integradas). Referencia: 2.6.15 código 96 `c7983e84`, instrumentada en `939334db` (F4a).
+Fecha de corte: 19 de diciembre de 2026, sobre `ext/perf-integracion` en `3722016d` (fases 1, 2 y 3
+integradas, con los arreglos de la crítica de fase 2; Perf check 50426179683 verde). Primera versión
+del 18 de diciembre sobre `caa8a820`. Referencia: 2.6.15 código 96 `c7983e84`, instrumentada en `939334db` (F4a).
 
 **Regla de lectura.** `04-validacion.md` exige separar automatización, escucha, dispositivos y
 actualización, y no permite afirmar que la calidad se conserva sin verificación funcional en
@@ -23,13 +24,13 @@ Veredictos: «aceptable», «requiere cambios», «pendiente de evidencia».
 | F1A · voces e inicio (+ arreglo) | `d13e474b` + `d98c889a` · `2189968d`, `d9643f85` | aceptable: 50214945436, 50220281397 | hecha; 2 arreglos integrados | pendiente | pendiente | pendiente | **pendiente de evidencia** |
 | F1B · caché | `22217212` · `324f46b8` (conectada por F1C) | aceptable: 50214037371 (y conectada en 50224854255) | hecha: aceptable | pendiente (repetición de la misma toma) | pendiente | pendiente | **pendiente de evidencia** |
 | F1C · reproducción (+ arreglo) | `eead88da` + `9cd0bce6` · `2d41b1c0`, `f0e6935e` | aceptable: 50224854255, 50314183205 | hecha; arreglos integrados | pendiente | pendiente | pendiente | **pendiente de evidencia** |
-| F1D · lectores y experiencia | `4f623b7a` · `f94c80dc` | aceptable: 50266359662 | **pendiente** (código y crítica de interfaz con capturas) | pendiente | pendiente | pendiente | **pendiente de evidencia** |
-| F2A · inicio | `f4296407` · `8bb94edc` | aceptable: 50324131061, 50326531608 | **pendiente** | no aplica (sin audio) | pendiente | pendiente | **pendiente de evidencia** |
-| F2B · lectura | `2e8b2a99` (app igual desde `054737d5`) · `9e13787f` | **pendiente de evidencia**: verde en 50387153437, 50390237045, 50373011178, pero un intermitente sin causa (1 de 11 recorridos) | **pendiente** | no aplica (sin audio) | pendiente | pendiente | **pendiente de evidencia** |
-| F2C · interfaz | `4e026fea` · `27b72d30` | aceptable con nota: 50327342288 y 50329472708 con 249/250 (fallo previo demostrado en 2.6.15); integración verde sin esa clase | **pendiente** (con capturas) | no aplica | pendiente | pendiente | **pendiente de evidencia** |
+| F1D · lectores y experiencia | `4f623b7a` · `f94c80dc` | aceptable: 50266359662; arreglo 50413749847 | hecha: 1 importante (aviso a TalkBack en cada paso) y 1 menor, arreglados en `7b6eb36`; capturas pendientes | pendiente | pendiente | pendiente | **pendiente de evidencia** |
+| F2A · inicio | `f4296407` · `8bb94edc` | aceptable: 50324131061, 50326531608; prueba añadida 50413749847 | hecha: aceptable | no aplica (sin audio) | pendiente | pendiente | **pendiente de evidencia** |
+| F2B · lectura | `2e8b2a99` (app igual desde `054737d5`) · `9e13787f` | aceptable con nota: verde en 50387153437, 50390237045 y arreglo 50418669967 (dos veces); el intermitente de 1 de 11 no reapareció en 74 recorridos, causa sin hallar | hecha: 2 importantes (interruptor apagado ≠ 2.6.15; búsqueda con respuesta anterior) arreglados en `a9c9e1d` | no aplica (sin audio) | pendiente | pendiente | **pendiente de evidencia** |
+| F2C · interfaz | `4e026fea` · `27b72d30` | aceptable con nota: 50327342288 y 50329472708 con 249/250 (fallo previo demostrado en 2.6.15); integración verde sin esa clase | hecha: aceptable; prioridad de la imagen en primer plano arreglada en `7b6eb36`; capturas pendientes | no aplica | pendiente | pendiente | **pendiente de evidencia** |
 | F2D · oratorio | `78a74ba0` · `02692021` | aceptable: 50215579247, Perf oratory 50215579366 | hecha: correcto | pendiente (empalmes) | pendiente (memoria WebView, espera al reencender) | pendiente | **pendiente de evidencia** |
-| F3 · compilación | — (en curso en `ext/perf-build`) | — | — | — | — | — | marcador: sin entrega |
-| Integración F1 + F2 | `caa8a820` | aceptable: Perf check 50393269718 verde | crítica de fase 2 pendiente | pendiente | pendiente | pendiente | **pendiente de evidencia** |
+| F3 · compilación | `397aa58e` · `d97dc6a2` | aceptable: Perf check 50402414752, Perf build lab 50402414713; compilación normal idéntica byte a byte | revisada por el coordinador | no aplica | humo en emulador de A/B/C; teléfono pendiente; D/E solo plan | B01 pendiente | **pendiente de evidencia** (medidas A/B/C en teléfono, síntesis Piper con C) |
+| Integración F1 + F2 + F3 | `3722016d` | aceptable: Perf check 50426179683 verde | crítica de fase 2 hecha y arreglos integrados | pendiente | pendiente | pendiente | **pendiente de evidencia** |
 
 Ningún bloque merece hoy «requiere cambios» por lo que muestran el código y la CI: no hay una
 regresión demostrada. Eso puede cambiar con teléfono, escucha o la crítica pendiente.
@@ -192,3 +193,16 @@ escucha, dispositivo y actualización, con SHA y razón, y el revisor independie
 
 `caa8a820` (F2B integrada): Perf check 50393269718, verde. Integraciones anteriores: `d29fbf5e` 50262708238, `074e526f`
 50270365207, `8d856a2e` 50318553807, `cb50cd4d` 50365068330, todas verdes.
+
+## Dictamen al 19 de diciembre de 2026
+
+- **Automatización y crítica independiente: aceptables** para F1A, F1B, F1C, F1D, F2A, F2B, F2C, F2D
+  y F3 en `3722016d`. Todos los bloqueos e importantes de las tres críticas están corregidos con
+  pruebas; cada conducta nueva se apaga en memoria y vuelve a la de 2.6.15.
+- **Calidad de la oración (escucha), teléfono y actualización: pendientes de evidencia** en todos los
+  bloques. Sin ellas no se puede afirmar que la experiencia se conserva, solo que nada en el código ni
+  en la CI muestra una regresión.
+- **Ningún bloque requiere cambios** con la evidencia actual. Vigilar el intermitente de
+  `CrossReferencesUiTest.planDayReadingOpens…` y el de `AppNavigationTest[SANCTUARY]`.
+- **No se publica nada.** Ni subida de versión ni APK: requiere el sí explícito del propietario y,
+  antes, al menos V01, V02, V06, U01 en teléfono con el paquete de laboratorio y la escucha A/B.
