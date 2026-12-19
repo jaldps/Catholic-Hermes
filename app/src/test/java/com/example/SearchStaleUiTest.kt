@@ -22,12 +22,14 @@ import com.example.ui.theme.SanctaFidesTheme
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import java.util.concurrent.atomic.AtomicBoolean
 
 /** The search screen never leaves up results of a previous query, language or erased text. */
 @RunWith(AndroidJUnit4::class)
@@ -36,10 +38,10 @@ class SearchStaleUiTest {
     @get:Rule val compose = createComposeRule()
     private val repo = CatholicDataRepository(ApplicationProvider.getApplicationContext())
     private var language by mutableStateOf(AppLanguage.ES)
+    private val search = GlobalSearch(repo, emptyList())
 
     @Before fun open() {
         SearchIndexHolder.reset()
-        val search = GlobalSearch(repo, emptyList())
         compose.setContent { SanctaFidesTheme(reduceMotion = true) { SearchScreen(language, search) {} } }
         compose.waitForIdle()
     }
@@ -79,8 +81,55 @@ class SearchStaleUiTest {
         waitForAnswer()
         Thread.sleep(300); compose.waitForIdle()
         val english = expectedTags("misericordia", AppLanguage.EN)
+        // Neither side empty, so "only English" cannot pass with nothing on screen.
+        assertTrue(english.isNotEmpty() && shown().isNotEmpty())
         val stray = shown().filter { it !in english }
         assertEquals("results not in the English answer: $stray", emptyList<String>(), stray)
+    }
+
+    /**
+     * The edition falls back while the answer runs (the chosen edition id stays the same, so nothing restarts
+     * the search): that answer is not published, and the previous query's results must not stay up under the
+     * new text; the screen asks again and shows the new query's answer.
+     */
+    @Test fun anEditionFallbackDuringTheAnswerLeavesNoEarlierQueryOnScreen() {
+        type("misericordia")
+        waitForAnswer()
+        val before = shown().toSet()
+        val ines = expectedTags("Inés", AppLanguage.ES)
+        assertTrue(before.isNotEmpty() && ines.isNotEmpty())
+        assertTrue("the two queries must differ on screen", before.any { it !in ines })
+        val armed = AtomicBoolean(false)
+        val fellBack = AtomicBoolean(false)
+        // One check, right after the local search of the first answer for "Inés", sees another edition.
+        search.editionHook = { _, resolved -> if (fellBack.getAndSet(false)) "$resolved-fallback" else resolved }
+        search.afterLocal = { if (armed.compareAndSet(false, true)) fellBack.set(true) }
+        type("Inés")
+        compose.waitUntil(40_000) { armed.get() && !has("search_loading") && shown().isNotEmpty() && shown().all { it in ines } }
+        Thread.sleep(300); compose.waitForIdle()
+        val stray = shown().filter { it !in ines }
+        assertEquals("results not in the answer for the new text: $stray", emptyList<String>(), stray)
+        assertTrue(shown().isNotEmpty())
+    }
+
+    /** Another caller of the same search service, asking meanwhile, does not leave this screen without its answer. */
+    @Test fun anotherSearchOnTheSameServiceDoesNotSupersedeThisScreen() {
+        type("misericordia")
+        waitForAnswer()
+        val before = shown().toSet()
+        val ines = expectedTags("Inés", AppLanguage.ES)
+        assertTrue(before.any { it !in ines })
+        val asked = AtomicBoolean(false)
+        search.afterLocal = {
+            if (asked.compareAndSet(false, true)) {
+                val index = search.index(AppLanguage.ES)
+                assertNotNull(search.answer("rosario", AppLanguage.ES, index))
+            }
+        }
+        type("Inés")
+        compose.waitUntil(40_000) { asked.get() && !has("search_loading") && shown().isNotEmpty() && shown().all { it in ines } }
+        Thread.sleep(300); compose.waitForIdle()
+        assertEquals(emptyList<String>(), shown().filter { it !in ines })
     }
 
     @Test fun erasingOrFindingNothingLeavesNoEarlierResult() {

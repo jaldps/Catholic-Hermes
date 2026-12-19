@@ -28,6 +28,7 @@ import androidx.compose.material.icons.outlined.Hub
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -56,6 +57,8 @@ import com.example.data.models.BibleBook
 import com.example.data.models.BibleVerse
 import com.example.data.repository.BibleData
 import com.example.data.repository.CatholicDataRepository
+import com.example.data.xref.BibleLine
+import com.example.data.xref.CrossReference
 import com.example.data.xref.CrossReferenceTuning
 import com.example.data.xref.VerseRef
 import com.example.ui.components.BibleArcsPanel
@@ -96,21 +99,22 @@ private fun citation(book: BibleBook, chapter: Int, verse: Int, language: AppLan
 private class Held<T>(val value: T)
 
 /**
- * A cross-reference read that belongs to [key] (edition, language, book, chapter, verse…): off the main
- * thread while [CrossReferenceTuning.asyncViews] is on, so the verse and the chapter never wait for it,
- * and a read started for an earlier selection never publishes into a later one. Off, it is read during
- * composition as before.
+ * A cross-reference read that belongs to [key] (edition, language, book, chapter, verse…), off the main
+ * thread, so the verse and the chapter never wait for it, and a read started for an earlier selection never
+ * publishes into a later one. Only for [CrossReferenceTuning.asyncViews]: with the switch off, each view
+ * reads as 2.6.15 did, during composition and with its old keys. With [retainOnReload], a new [revision]
+ * under the same [key] keeps the previous answer up until the new one arrives.
  */
 @Composable
-private fun <T> rememberReferenceRead(key: List<Any?>, read: () -> T): IoContent<T> =
-    if (CrossReferenceTuning.asyncViews) rememberIoContent(key) {
-        CrossReferenceTuning.readHook?.invoke(key)
-        read()
-    }
-    else {
-        val value = remember(key) { read() }
-        IoContent(value, loading = false, failed = false, retry = {})
-    }
+private fun <T> rememberReferenceRead(
+    key: List<Any?>,
+    revision: Any? = Unit,
+    retainOnReload: Boolean = false,
+    read: () -> T
+): IoContent<T> = rememberIoContent(key, revision, retainOnReload) {
+    CrossReferenceTuning.readHook?.invoke(if (revision == Unit) key else key + listOf(revision))
+    read()
+}
 
 /** Short book names for the arc baseline, in the reader's language. */
 private fun shortBookName(id: String, language: AppLanguage): String =
@@ -143,15 +147,27 @@ fun VerseSheet(
     val clipboard = LocalClipboardManager.current
     val source = VerseRef(book.id, chapterNumber, verse.number)
     val edition by repository.activeBibleEditionId.collectAsState()
-    val selection = listOf(repository, source, currentLanguage, edition)
-    // The bare targets and the line first (count, arcs, empty state, together so the header does not
-    // jump), the quoted places after; the verse and its actions never wait for either.
-    val head = rememberReferenceRead(selection) {
-        Held(repository.bibleLine(currentLanguage, edition)) to
-            repository.crossReferenceTargets(book.id, chapterNumber, verse.number, currentLanguage, editionId = edition)
-    }
-    val resolved = rememberReferenceRead(selection + "places") {
-        repository.crossReferences(book.id, chapterNumber, verse.number, currentLanguage, editionId = edition)
+    val head: IoContent<Pair<Held<BibleLine?>, List<CrossReference>>>
+    val resolved: IoContent<List<CatholicDataRepository.ResolvedCrossReference>>
+    if (CrossReferenceTuning.asyncViews) {
+        val selection = listOf(repository, source, currentLanguage, edition)
+        // The bare targets and the line first (count, arcs, empty state, together so the header does not
+        // jump), the quoted places after; the verse and its actions never wait for either.
+        head = rememberReferenceRead(selection) {
+            Held(repository.bibleLine(currentLanguage, edition)) to
+                repository.crossReferenceTargets(book.id, chapterNumber, verse.number, currentLanguage, editionId = edition)
+        }
+        resolved = rememberReferenceRead(selection + "places") {
+            repository.crossReferences(book.id, chapterNumber, verse.number, currentLanguage, editionId = edition)
+        }
+    } else {
+        // 2.6.15: one read of the references and the line, during composition, with its own keys.
+        val references = remember(source, currentLanguage, edition) {
+            repository.crossReferences(book.id, chapterNumber, verse.number, currentLanguage, editionId = edition)
+        }
+        val line = remember(currentLanguage, edition) { repository.bibleLine(currentLanguage, edition) }
+        head = IoContent(Held(line) to references.map { it.reference }, loading = false, failed = false, retry = {})
+        resolved = IoContent(references, loading = false, failed = false, retry = {})
     }
     val line = head.data?.first?.value
     var copied by remember(source) { mutableStateOf(false) }
@@ -374,18 +390,24 @@ fun PassageCrossReferences(
     }
     val passage = data.passage
     val inset = design.spacing.gutter + 4.dp
-    // Everything shown below belongs to this citation in this edition and language.
+    val async = CrossReferenceTuning.asyncViews
+    // Everything shown below belongs to this citation in this edition and language. With the switch off,
+    // the state is kept per citation, as in 2.6.15.
     val selection = listOf(raw, edition, currentLanguage)
+    val stateKey: Any = if (async) selection else raw
     val currentSelection by rememberUpdatedState(selection)
     val scope = rememberCoroutineScope()
-    var shownVerses by remember(selection) { mutableIntStateOf(PassageVersesAtFirst) }
+    var shownVerses by remember(stateKey) { mutableIntStateOf(PassageVersesAtFirst) }
     // Verses whose full list was asked for, loaded when first needed.
-    var expanded by remember(selection) { mutableStateOf(emptyMap<VerseRef, List<CatholicDataRepository.ResolvedCrossReference>>()) }
-    var asked by remember(selection) { mutableStateOf(emptySet<VerseRef>()) }
+    var expanded by remember(stateKey) { mutableStateOf(emptyMap<VerseRef, List<CatholicDataRepository.ResolvedCrossReference>>()) }
+    // Verses whose full list is being read, and those whose read failed (shown with a retry).
+    var asked by remember(stateKey) { mutableStateOf(emptySet<VerseRef>()) }
+    var failedAll by remember(stateKey) { mutableStateOf(emptySet<VerseRef>()) }
     val showAll: (VerseRef) -> Unit = { source ->
-        if (CrossReferenceTuning.asyncViews) {
+        if (async) {
             if (source !in asked) {
                 asked = asked + source
+                failedAll = failedAll - source
                 scope.launch {
                     val all = try {
                         withContext(Dispatchers.IO) {
@@ -399,7 +421,7 @@ fun PassageCrossReferences(
                     }
                     // An answer for an earlier citation, edition or language is dropped, never shown.
                     if (currentSelection == selection) {
-                        if (all != null) expanded = expanded + (source to all)
+                        if (all != null) expanded = expanded + (source to all) else failedAll = failedAll + source
                         asked = asked - source
                     }
                 }
@@ -450,16 +472,23 @@ fun PassageCrossReferences(
                     modifier = Modifier.padding(horizontal = inset).padding(top = if (group == 0) 0.dp else 20.dp, bottom = 8.dp)
                         .semantics { heading() }
                 )
+                val listed = expanded[verse.source] ?: verse.references
+                val reading = verse.source in asked
+                val failed = verse.source in failedAll
                 CrossReferenceList(
-                    references = expanded[verse.source] ?: verse.references,
+                    references = listed,
                     currentLanguage = currentLanguage,
                     onFollow = onFollow,
-                    initial = (expanded[verse.source] ?: verse.references).size,
+                    initial = listed.size,
                     showAllTag = "passage_xref_more_$group",
                     rowTag = { "passage_xref_${group}_$it" },
                     onShowAll = { showAll(verse.source) },
-                    total = verse.total.coerceAtMost(60),
+                    // While the full list loads, or after it failed, the notice below stands in for "show all".
+                    total = if (reading || failed) listed.size else verse.total.coerceAtMost(60),
                     modifier = Modifier.testTag("passage_xref_list_$group")
+                )
+                if (reading || failed) ContentLoadNotice(
+                    currentLanguage, failed, { showAll(verse.source) }, Modifier.testTag("passage_xref_loading_$group")
                 )
             }
             if (passage.verses.size > shownVerses) {
@@ -589,21 +618,50 @@ fun CrossReferenceStudy(
     val styles = LocalAppTextStyles.current
     val insets = appScreenInsets()
     val edition by repository.activeBibleEditionId.collectAsState()
-    val lineRead = rememberReferenceRead(listOf(repository, currentLanguage, edition)) { Held(repository.bibleLine(currentLanguage, edition)) }
-    val selection = listOf(repository, book.id, chapterNumber, verse, currentLanguage, edition)
-    val referencesRead = rememberReferenceRead(selection) {
-        if (verse == null) emptyList()
-        else repository.crossReferences(book.id, chapterNumber, verse, currentLanguage, editionId = edition)
+    val lineRead: IoContent<Held<BibleLine?>>
+    val referencesRead: IoContent<List<CatholicDataRepository.ResolvedCrossReference>>
+    val focus: List<Pair<VerseRef, VerseRef>>
+    if (CrossReferenceTuning.asyncViews) {
+        lineRead = rememberReferenceRead(listOf(repository, currentLanguage, edition)) { Held(repository.bibleLine(currentLanguage, edition)) }
+        val selection = listOf(repository, book.id, chapterNumber, verse, currentLanguage, edition)
+        referencesRead = rememberReferenceRead(selection) {
+            if (verse == null) emptyList()
+            else repository.crossReferences(book.id, chapterNumber, verse, currentLanguage, editionId = edition)
+        }
+        // Before a verse is chosen, the chapter's own web: each verse's three
+        // strongest links, so the panel is never empty on arrival. The arcs need
+        // only where each link lands, so drawing them quotes no text. Within the
+        // chapter, the arcs on screen stay up until the next verse's arrive.
+        val focusRead = rememberReferenceRead(
+            listOf(repository, book.id, chapterNumber, currentLanguage, edition, "focus"), revision = verse, retainOnReload = true
+        ) {
+            if (verse != null) repository.crossReferenceTargets(book.id, chapterNumber, verse, currentLanguage, editionId = edition)
+                .map { VerseRef(book.id, chapterNumber, verse) to it.target }
+            else repository.chapterCrossReferenceFocus(book.id, chapterNumber, currentLanguage, edition)
+        }
+        focus = focusRead.data ?: emptyList()
+    } else {
+        // 2.6.15: read during composition, with its own keys.
+        val line = remember(currentLanguage, edition) { repository.bibleLine(currentLanguage, edition) }
+        val counts = remember(book.id, chapterNumber, currentLanguage, edition) {
+            repository.crossReferenceCounts(book.id, chapterNumber, currentLanguage, edition)
+        }
+        val references = remember(book.id, chapterNumber, verse, currentLanguage, edition) {
+            if (verse == null) emptyList()
+            else repository.crossReferences(book.id, chapterNumber, verse, currentLanguage, editionId = edition)
+        }
+        focus = remember(book.id, chapterNumber, verse, currentLanguage, edition) {
+            if (verse != null) references.map { VerseRef(book.id, chapterNumber, verse) to it.reference.target }
+            else if (CrossReferenceTuning.lightFocus) repository.chapterCrossReferenceFocus(book.id, chapterNumber, currentLanguage, edition)
+            else counts.keys.sorted().flatMap { v ->
+                repository.crossReferences(book.id, chapterNumber, v, currentLanguage, limit = 3, editionId = edition)
+                    .map { VerseRef(book.id, chapterNumber, v) to it.reference.target }
+            }
+        }
+        lineRead = IoContent(Held(line), loading = false, failed = false, retry = {})
+        referencesRead = IoContent(references, loading = false, failed = false, retry = {})
     }
-    // Before a verse is chosen, the chapter's own web: each verse's three
-    // strongest links, so the panel is never empty on arrival. The arcs need
-    // only where each link lands, so drawing them quotes no text.
-    val focusRead = rememberReferenceRead(selection + "focus") {
-        if (verse != null) repository.crossReferenceTargets(book.id, chapterNumber, verse, currentLanguage, editionId = edition)
-            .map { VerseRef(book.id, chapterNumber, verse) to it.target }
-        else repository.chapterCrossReferenceFocus(book.id, chapterNumber, currentLanguage, edition)
-    }
-    val focus = focusRead.data ?: emptyList()
+    CrossReferenceTuning.focusDrawn?.let { observe -> SideEffect { observe(focus) } }
 
     Column(
         modifier

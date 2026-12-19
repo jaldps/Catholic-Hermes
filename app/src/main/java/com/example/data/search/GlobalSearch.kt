@@ -26,8 +26,16 @@ class GlobalSearch(
     /** The edition being read, as chosen (the legacy "bundled" included); results depend on it. */
     val activeEdition: StateFlow<String> get() = repository.activeBibleEditionId
 
-    private fun edition(language: AppLanguage): String =
-        repository.resolvedEditionId(repository.activeBibleEditionId.value, language)
+    private fun edition(language: AppLanguage): String {
+        val resolved = repository.resolvedEditionId(repository.activeBibleEditionId.value, language)
+        return editionHook?.invoke(language, resolved) ?: resolved
+    }
+
+    /**
+     * Tests only: given the language and the edition resolved from the repository, says which edition a
+     * check sees, to stand for an edition that falls back while a query runs. Null in the app.
+     */
+    @Volatile internal var editionHook: ((AppLanguage, String) -> String)? = null
 
     /** The query read as a Bible or Catechism reference, or null. */
     fun reference(query: String, language: AppLanguage): SearchResult? =
@@ -38,7 +46,10 @@ class GlobalSearch(
         SearchSources.bibleText(repository, query, language, edition(language), limit)
     }
 
-    /** Identity of the newest [answer] request; an older one may finish its work but never publishes. */
+    /**
+     * Identity of the newest [answer] request of callers that bring no gate of their own; an older one may
+     * finish its work but never publishes. A screen brings its own, so two screens never supersede each other.
+     */
     private val gate = SearchRequestGate()
 
     /** Tests only: runs between the local search and the Bible search of [answer]. Null in the app. */
@@ -47,10 +58,10 @@ class GlobalSearch(
     /**
      * Everything the screen shows for [query]: the reference first, then the index groups and the Bible
      * verses, in exactly the order [reference], [SearchIndex.search] and [bible] give them. Null when the
-     * answer is no longer wanted: a newer query started, [index] is of another language, or the edition
-     * changed while it ran. A newer request also stops the scan of an older one.
+     * answer is no longer wanted: a newer query on the same [gate] started, [index] is of another language,
+     * or the edition changed while it ran. A newer request also stops the scan of an older one.
      */
-    suspend fun answer(query: String, language: AppLanguage, index: SearchIndex): SearchAnswer? {
+    suspend fun answer(query: String, language: AppLanguage, index: SearchIndex, gate: SearchRequestGate = this.gate): SearchAnswer? {
         if (!SearchTuning.latestOnly) return answerUnchecked(query, language, index)
         if (index.language != language) return null
         val ticket = gate.begin()
