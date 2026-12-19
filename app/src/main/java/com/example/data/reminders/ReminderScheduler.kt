@@ -32,7 +32,8 @@ const val REMINDER_CHANNEL_ID = "devotion_reminders"
 
 object ReminderScheduler {
     private val schedulerScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-    private val reconciliation = Mutex()
+    /** One reconciliation at a time; internal so a test can hold a pass inside [scheduleEnabled]. */
+    internal val reconciliation = Mutex()
     private val _schedulingError = MutableStateFlow(false)
     val schedulingError = _schedulingError.asStateFlow()
 

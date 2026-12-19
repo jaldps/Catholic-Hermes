@@ -4,6 +4,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.SemanticsPropertyReceiver
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.stateDescription
 import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.audio.NarrationPhase
 import com.example.data.models.AppLanguage
@@ -32,8 +36,21 @@ internal object NarrationReaderSwitches {
     /** «Preparing voice…» on the listen control when a voice is awaited for [PREPARING_VISIBLE_AFTER_MS] or more. */
     @Volatile var preparingIndicator = true
 
+    /**
+     * «Preparing voice…» is the listen control's state, read by TalkBack when the control is
+     * focused, and never announced on its own: a cold voice would otherwise interrupt almost every
+     * step of a prayer with it. Off: the state is also a polite live region, as first delivered.
+     */
+    @Volatile var quietPreparingState = true
+
     /** Settings › Reading voice: the size of the generated audio and the action that clears it. */
     @Volatile var generatedAudioControl = true
+
+    /**
+     * The outcome line under «Delete generated audio» says when deleting failed, and goes away once
+     * the size read afterwards changes. Off: a failure shows nothing and the line stays, as first delivered.
+     */
+    @Volatile var generatedAudioOutcome = true
 
     /** The offline voices card checks the installed files once per install state, not at every download percent. */
     @Volatile var installedOncePerState = true
@@ -73,4 +90,14 @@ internal fun preparingVoiceLabel(language: AppLanguage): String = when (language
     AppLanguage.ES -> "Preparando voz…"
     AppLanguage.EN -> "Preparing voice…"
     AppLanguage.PT -> "Preparando voz…"
+}
+
+/**
+ * The spoken side of the indicator on a listen control: its state says [label] (read when the
+ * control is focused). With [NarrationReaderSwitches.quietPreparingState] off it is also a polite
+ * live region, announced as soon as it appears.
+ */
+internal fun SemanticsPropertyReceiver.preparingVoiceState(label: String) {
+    stateDescription = label
+    if (!NarrationReaderSwitches.quietPreparingState) liveRegion = LiveRegionMode.Polite
 }

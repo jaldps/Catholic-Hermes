@@ -121,4 +121,29 @@ class ReminderRescheduleCoalescingTest {
         assertEquals(2, passesStarted())
         assertEquals(0L, coalesced())
     }
+
+    /**
+     * A request that arrives after a pass has taken its language, but before that pass ends, gets a pass of its
+     * own in its language: the running pass has already read "es" and cannot carry "pt".
+     */
+    @Test fun aRequestWhileAPassHoldsItsLanguageGetsASecondPassInThatLanguage() {
+        val ended = passesEnded()
+        val shared = coalesced()
+        runBlocking { ReminderScheduler.reconciliation.lock() } // the next pass stops inside scheduleEnabled
+        try {
+            ReminderScheduler.rescheduleAll(context, "es")
+            shadowOf(Looper.getMainLooper()).idle()
+            runBlocking { withTimeout(20_000) { while (passesStarted() < 1) delay(10) } } // it has read "es"
+            ReminderScheduler.rescheduleAll(context, "pt")
+            shadowOf(Looper.getMainLooper()).idle()
+            assertEquals("the first pass is still held", 0, passesEnded() - ended)
+        } finally {
+            ReminderScheduler.reconciliation.unlock()
+        }
+        awaitServed(2, ended, shared)
+        assertEquals("the later request is not folded into the pass that had already read its language", 2, passesStarted())
+        assertEquals(0L, coalesced() - shared)
+        assertEquals(setOf("pt"), reminderAlarms().values.toSet())
+        assertFalse(ReminderScheduler.schedulingError.value)
+    }
 }

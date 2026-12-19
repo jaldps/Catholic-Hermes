@@ -115,7 +115,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
@@ -195,6 +194,7 @@ import com.example.ui.design.AppKitChip
 import com.example.ui.design.GroupPosition
 import com.example.ui.design.appDockInset
 import com.example.ui.design.appPreparingRing
+import com.example.ui.components.preparingVoiceState
 import com.example.ui.design.appScreenInsets
 import com.example.ui.design.groupedItem
 import com.example.ui.design.lumenGlass
@@ -2787,31 +2787,19 @@ internal fun DailyMissalView(
             ) {
                 Text(shortLabels.getOrElse(shownLesson) { shortLabels.first() }, style = styles.subhead, color = p.textPrimary,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                if (speech.available) Box(
-                    Modifier.size(48.dp)
-                        .lumenPress({
-                            if (listening) speech.pause()
-                            else speech.play(
-                                owner, speechSegments,
-                                if (speech.owner == owner) speech.index ?: 0 else 0,
-                                currentLanguage.pick("Lecturas de la Misa", "Mass readings", "Leituras da Missa")
-                            )
-                        }, 0.9f, shape = androidx.compose.foundation.shape.CircleShape)
-                        .semantics {
-                            contentDescription = listenLabel
-                            if (massPreparing) {
-                                stateDescription = com.example.ui.components.preparingVoiceLabel(currentLanguage)
-                                liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite
-                            }
-                        }
-                        .testTag("missal_listen_button"),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Box(Modifier.size(40.dp).appPreparingRing(massPreparing, p.accent, outset = 4.dp)
-                        .background(p.action, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
-                        Icon(if (listening) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, tint = p.onAction, modifier = Modifier.size(22.dp))
+                if (speech.available) MissalLandscapeListenButton(
+                    listenLabel = listenLabel,
+                    listening = listening,
+                    preparingLabel = if (massPreparing) com.example.ui.components.preparingVoiceLabel(currentLanguage) else null,
+                    onClick = {
+                        if (listening) speech.pause()
+                        else speech.play(
+                            owner, speechSegments,
+                            if (speech.owner == owner) speech.index ?: 0 else 0,
+                            currentLanguage.pick("Lecturas de la Misa", "Mass readings", "Leituras da Missa")
+                        )
                     }
-                }
+                )
             }
         }
     } else
@@ -3237,4 +3225,30 @@ private fun BibleVersionsButton(currentLanguage: AppLanguage, onClick: () -> Uni
         onClick = onClick,
         tag = "bible_versions_row"
     )
+}
+
+/**
+ * Play/Pause of the Mass readings in the landscape capsule. While a voice is awaited
+ * ([preparingLabel] not null) a ring surrounds it and its state says so, read on focus.
+ */
+@Composable
+internal fun MissalLandscapeListenButton(
+    listenLabel: String, listening: Boolean, preparingLabel: String?, onClick: () -> Unit
+) {
+    val p = LocalAppDesign.current.palette
+    Box(
+        Modifier.size(48.dp)
+            .lumenPress(onClick, 0.9f, shape = androidx.compose.foundation.shape.CircleShape)
+            .semantics {
+                contentDescription = listenLabel
+                if (preparingLabel != null) preparingVoiceState(preparingLabel)
+            }
+            .testTag("missal_listen_button"),
+        contentAlignment = Alignment.Center
+    ) {
+        Box(Modifier.size(40.dp).appPreparingRing(preparingLabel != null, p.accent, outset = 4.dp)
+            .background(p.action, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
+            Icon(if (listening) Icons.Filled.Pause else Icons.Filled.PlayArrow, null, tint = p.onAction, modifier = Modifier.size(22.dp))
+        }
+    }
 }

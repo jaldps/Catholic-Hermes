@@ -26,6 +26,14 @@ object UiPerf {
     /** Requests for the same bundled image and width share one decode instead of decoding it twice. */
     @Volatile @JvmField var shareDecodes: Boolean = true
 
+    /**
+     * The Rosary's quiet preparation never keeps a request for the same image waiting behind a background-priority
+     * thread: it skips an image already being decoded, and a request that arrives during its decode raises it back
+     * to normal priority. Each per-image lock is dropped once no request holds or awaits it. False: the preparation
+     * lowers its priority and waits for the lock like any request, and the locks stay for the process, as first delivered.
+     */
+    @Volatile @JvmField var quietDecodeYields: Boolean = true
+
     /** The Rosary prepares the next different painting quietly once the current one is on screen. */
     @Volatile @JvmField var prefetchNextArt: Boolean = true
 

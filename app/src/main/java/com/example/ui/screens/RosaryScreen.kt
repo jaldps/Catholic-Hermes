@@ -101,8 +101,6 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
@@ -143,6 +141,7 @@ import com.example.ui.design.rememberPanelBack
 import com.example.ui.design.AppEdgeToEdge
 import com.example.ui.design.AppHideTabBar
 import com.example.ui.design.appPreparingRing
+import com.example.ui.components.preparingVoiceState
 import com.example.ui.design.AppGlassIconButton
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
@@ -2211,7 +2210,7 @@ private fun MysteryReflection(reflection: RosaryMysteryReflection, lang: AppLang
 
 /** Restart and options flank the three transport actions. Next remains primary. */
 @Composable
-private fun CatholicRosaryTransport(
+internal fun CatholicRosaryTransport(
     lang: AppLanguage, spec: DevotionSpec, playing: Boolean, canPrevious: Boolean, canNext: Boolean,
     onPrevious: () -> Unit, onNext: () -> Unit, onAudio: () -> Unit, onOptions: () -> Unit,
     onRestart: () -> Unit, nextHeight: Dp = 48.dp,
@@ -2233,12 +2232,10 @@ private fun CatholicRosaryTransport(
                 if (playing) lang.pick("Pausar", "Pause", "Pausar") else lang.pick("Escuchar", "Listen", "Ouvir"),
                 spec.audioTag, true, false, showLabels, onAudio,
                 Modifier.weight(1f).semantics {
-                    stateDescription = when {
-                        waiting -> preparingLabel
-                        playing -> lang.pick("Rezando en voz alta", "Praying aloud", "Rezando em voz alta")
-                        else -> lang.pick("En silencio", "Silent", "Em silêncio")
-                    }
-                    if (waiting) liveRegion = LiveRegionMode.Polite
+                    if (waiting) preparingVoiceState(preparingLabel)
+                    else stateDescription =
+                        if (playing) lang.pick("Rezando en voz alta", "Praying aloud", "Rezando em voz alta")
+                        else lang.pick("En silencio", "Silent", "Em silêncio")
                 },
                 shownLabel = if (waiting) preparingLabel else null,
                 preparing = waiting)

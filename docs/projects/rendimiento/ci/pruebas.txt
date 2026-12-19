@@ -71,3 +71,11 @@ com.example.GlobalSearchIndexTest
 com.example.SearchUiTest
 com.example.SearchLandscapeL5Test
 com.example.BibleEditionsTest
+# Arreglos de la crítica de fase 2 (lectores, inicio, interfaz)
+# Existentes afectadas, ya listadas arriba: NarrationReadersUiTest, NarrationReadersTest,
+# RosaryInteractionTest, LandscapeRotationTest, BibleReadingJourneyTest, MassVaticanSourceTest,
+# VoiceSettingsUiTest, ReminderRescheduleCoalescingTest (prueba nueva añadida), ReminderSchedulingTest,
+# AssetDecodeSharingTest, RosaryArtPrefetchTest, AssetImageFirstFrameTest, UiJourneyMeasureTest.
+com.example.PreparingVoiceQuietTest
+com.example.GeneratedAudioOutcomeTest
+com.example.AssetDecodePriorityTest
