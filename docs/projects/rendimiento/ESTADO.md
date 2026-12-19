@@ -104,3 +104,6 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
 - 2026-12-19: las cuatro fases quedan completas en código y CI. Lo que falta es del propietario:
   probar en teléfono con el paquete de laboratorio (`validacion/guion-telefono.md`) y escuchar A/B.
   No se ha publicado nada; publicar requiere su sí explícito.
+- 2026-12-19: con el sí de Jose tras probar Catholic1 Lab en su teléfono, publicada Catholic1 2.6.16
+  (código 97) desde `556cd90e` en CatholicGPT por el flujo de siempre (run 50503305105). APK
+  SHA-256 `8b5ca1fb…add3`, certificado `b634b6b8…83d9`, paquete `.hermespreview`.

@@ -11,7 +11,7 @@ Desde la 1.8.22, cada versión se publica también en **Releases** (columna dere
 - **Arranque más ligero.** Los widgets se actualizan en segundo plano y los avisos se reprograman una sola vez.
 - **Biblia y búsqueda más fluidas.** Las concordancias se cargan sin trabar la lectura y la búsqueda no muestra resultados de otro idioma o edición.
 - **Imágenes y Mi oratorio** con menos lecturas repetidas y menos memoria.
-- SHA-256 pendiente. Probada en un teléfono como versión de laboratorio.
+- SHA-256 `8b5ca1fbaaa3c5dfc9d2e2a4fe0ba17561bc112514a4b9019fc4055af014add3`, 166910832 bytes. Probada en un teléfono como versión de laboratorio.
 
 ## Catholic1 2.6.15
 
