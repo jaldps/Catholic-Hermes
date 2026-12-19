@@ -24,7 +24,7 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
 | F1C · Reproducción | ext/perf-cola | F1A + F1B | integrado, criticado y corregido (CI 50224854255; arreglo 50314183205) | `eead88da` + arreglo `9cd0bce6` · informes `2d41b1c0`, `f0e6935e` |
 | F1D · Lectores y experiencia | ext/perf-lectores | F1C | integrado (CI 50266359662) | `4f623b7a` · informe `f94c80dc` |
 | F2A · Inicio | ext/perf-inicio | F1 aceptada | integrado (CI 50326531608), crítica: aceptable | `f4296407` · informe `8bb94edc` |
-| F2B · Lectura | ext/perf-lectura | F1 aceptada | integrado (CI 50387153437 / informe 50390237045), crítica: requiere dos arreglos (en curso) | `2e8b2a9` · informe `9e13787` |
+| F2B · Lectura | ext/perf-lectura | F1 aceptada | integrado (CI 50387153437 / informe 50390237045), crítica: dos arreglos hechos e integrados | `2e8b2a9` · informe `9e13787` |
 | F2C · Interfaz | ext/perf-ui | F1 aceptada | integrado (CI 50329472708, 249/250: el fallo es previo, ver registro), crítica: aceptable | `4e026fe` · informe `27b72d3` |
 | F2D · Oratorio | ext/perf-oratorio | F4a | integrado y criticado: correcto, pendiente de medir en teléfono (CI 50215579247 / oratorio 50215579366) | `78a74ba0` · informe `02692021` |
 | F3 · Compilación | ext/perf-build | F1 + F2 | integrado (Perf check 50402414752, lab 50402414713): A/B/C construidos e inspeccionados; D/E solo plan | `397aa58e` · informe `d97dc6a2` |
@@ -86,8 +86,18 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
 - 2026-12-18: crítica independiente (solo lectura) de F1D, F2A, F2B y F2C: sin bloqueos. Importantes:
   F1D anuncia «Preparando voz…» a TalkBack casi en cada paso del Rosario (región viva); F2B con
   `asyncViews` apagado no reproduce exactamente 2.6.15 y no tiene prueba; la búsqueda puede dejar a la
-  vista la respuesta anterior si el gate devuelve nulo. Arreglos en `ext/perf-critica2-arreglo`.
+  vista la respuesta anterior si el gate devuelve nulo. Arreglos en `ext/perf-arreglo-lectores` y `ext/perf-arreglo-busqueda`.
 - 2026-12-18: integrados F3 (laboratorio `.perflab`, clave desechable, solo con `-I
   tools/perf-lab/perf-lab.gradle`; compilación normal idéntica byte a byte; A 166,9 MB, B 146,5 MB,
   C 133,6 MB con R8 de código; `perf-build.yml` solo en push a `ext/perf-build`) y la preparación de
   F4b (`validacion/`). Sin publicar nada.
+- 2026-12-19: integrados los arreglos de la crítica. Lectores (`7b6eb36`, CI 50413749847): sin región
+  viva para «Preparando voz…» (interruptor `NarrationReaderSwitches.quietPreparingState`), aviso si
+  falla borrar el audio generado (`generatedAudioOutcome`), prueba de recordatorios que llegan durante
+  una pasada, prioridad normal para la imagen pedida en primer plano (`UiPerf.quietDecodeYields`) y
+  `tools/perf/captura.sh` exige `PKG` y rechaza la app personal. Búsqueda (`a9c9e1d`, CI 50418669967
+  dos veces en verde): con cualquier interruptor de F2B apagado vuelve el camino de 2.6.15 (prueba
+  `ReadingSwitchesOffUiTest`), cada pantalla de búsqueda tiene su propia puerta y nunca deja la
+  respuesta anterior, «ver todos» con aviso y reintento, arcos retenidos entre versículos. Sigue sin
+  causa el tiempo de espera intermitente de `planDayReadingOpens…` (74 recorridos verdes) y apareció
+  una vez un fallo de `AppNavigationTest[SANCTUARY]` («thread must have a looper»), verde al repetir.
