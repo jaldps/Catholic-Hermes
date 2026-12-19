@@ -28,7 +28,7 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
 | F2C · Interfaz | ext/perf-ui | F1 aceptada | integrado (CI 50329472708, 249/250: el fallo es previo, ver registro), crítica: aceptable | `4e026fe` · informe `27b72d3` |
 | F2D · Oratorio | ext/perf-oratorio | F4a | integrado y criticado: correcto, pendiente de medir en teléfono (CI 50215579247 / oratorio 50215579366) | `78a74ba0` · informe `02692021` |
 | F3 · Compilación | ext/perf-build | F1 + F2 | integrado (Perf check 50402414752, lab 50402414713): A/B/C construidos e inspeccionados; D/E solo plan | `397aa58e` · informe `d97dc6a2` |
-| F4b · Dictamen | ext/perf-validacion | cada corte | preparado (guion, matriz, scripts; CI 50396038947); dictamen pendiente de teléfono y escucha | `beef25e` · informe `15767da` |
+| F4b · Dictamen | ext/perf-validacion | cada corte | dictamen del 19-12 en `validacion/matriz.md`: automatización y crítica aceptables en `3722016d` (CI 50426179683); escucha, teléfono y actualización pendientes | `beef25e` · informe `15767da` |
 
 ## Limitaciones del entorno
 
@@ -101,3 +101,6 @@ Registro del coordinador para que otra sesión pueda retomar el trabajo. Se actu
   respuesta anterior, «ver todos» con aviso y reintento, arcos retenidos entre versículos. Sigue sin
   causa el tiempo de espera intermitente de `planDayReadingOpens…` (74 recorridos verdes) y apareció
   una vez un fallo de `AppNavigationTest[SANCTUARY]` («thread must have a looper»), verde al repetir.
+- 2026-12-19: las cuatro fases quedan completas en código y CI. Lo que falta es del propietario:
+  probar en teléfono con el paquete de laboratorio (`validacion/guion-telefono.md`) y escuchar A/B.
+  No se ha publicado nada; publicar requiere su sí explícito.
