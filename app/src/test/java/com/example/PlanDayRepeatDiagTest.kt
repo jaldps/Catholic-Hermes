@@ -98,10 +98,15 @@ class PlanDayRepeatDiagTest {
     }
 
 
-    private fun walk() {
+    private fun walk(byAction: Boolean = false) {
         step("launch") { launch { s, now -> s.setPlanStart("bible_year", now) } }
         step("more") { compose.onNodeWithTag("nav_more").performClick() }
-        step("plans") { openPlans() }
+        step(if (byAction) "plansA" else "plans") {
+            if (byAction) {
+                compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_plans"))
+                compose.onNodeWithTag("nav_plans").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
+            } else openPlans()
+        }
         step("card") { waitFor("plan_card_bible_year") }
         step("open") { compose.onNodeWithTag("plan_card_bible_year").performClick() }
         step("reading") { waitFor("plan_reading_0") }
@@ -117,18 +122,64 @@ class PlanDayRepeatDiagTest {
         if (slow.isNotEmpty()) throw AssertionError("DIAG lento: ${steps.joinToString(" ")}")
     }
 
-    @Test fun walk01() = walk()
-    @Test fun walk02() = walk()
-    @Test fun walk03() = walk()
-    @Test fun walk04() = walk()
-    @Test fun walk05() = walk()
-    @Test fun walk06() = walk()
-    @Test fun walk07() = walk()
-    @Test fun walk08() = walk()
-    @Test fun walk09() = walk()
-    @Test fun walk10() = walk()
-    @Test fun walk11() = walk()
-    @Test fun walk12() = walk()
-    @Test fun walk13() = walk()
-    @Test fun walk14() = walk()
+    @Test fun walk01() = walk(byAction = true)
+    @Test fun walk02() = walk(byAction = false)
+    @Test fun walk03() = walk(byAction = true)
+    @Test fun walk04() = walk(byAction = false)
+    @Test fun walk05() = walk(byAction = true)
+    @Test fun walk06() = walk(byAction = false)
+    @Test fun walk07() = walk(byAction = true)
+    @Test fun walk08() = walk(byAction = false)
+    @Test fun walk09() = walk(byAction = true)
+    @Test fun walk10() = walk(byAction = false)
+    @Test fun walk11() = walk(byAction = true)
+    @Test fun walk12() = walk(byAction = false)
+    @Test fun walk13() = walk(byAction = true)
+    @Test fun walk14() = walk(byAction = false)
+    @Test fun walk15() = walk(byAction = true)
+    @Test fun walk16() = walk(byAction = false)
+    @Test fun walk17() = walk(byAction = true)
+    @Test fun walk18() = walk(byAction = false)
+    @Test fun walk19() = walk(byAction = true)
+    @Test fun walk20() = walk(byAction = false)
+    @Test fun walk21() = walk(byAction = true)
+    @Test fun walk22() = walk(byAction = false)
+    @Test fun walk23() = walk(byAction = true)
+    @Test fun walk24() = walk(byAction = false)
+    @Test fun walk25() = walk(byAction = true)
+    @Test fun walk26() = walk(byAction = false)
+    @Test fun walk27() = walk(byAction = true)
+    @Test fun walk28() = walk(byAction = false)
+    @Test fun walk29() = walk(byAction = true)
+    @Test fun walk30() = walk(byAction = false)
+    @Test fun walk31() = walk(byAction = true)
+    @Test fun walk32() = walk(byAction = false)
+    @Test fun walk33() = walk(byAction = true)
+    @Test fun walk34() = walk(byAction = false)
+    @Test fun walk35() = walk(byAction = true)
+    @Test fun walk36() = walk(byAction = false)
+    @Test fun walk37() = walk(byAction = true)
+    @Test fun walk38() = walk(byAction = false)
+    @Test fun walk39() = walk(byAction = true)
+    @Test fun walk40() = walk(byAction = false)
+    @Test fun walk41() = walk(byAction = true)
+    @Test fun walk42() = walk(byAction = false)
+    @Test fun walk43() = walk(byAction = true)
+    @Test fun walk44() = walk(byAction = false)
+    @Test fun walk45() = walk(byAction = true)
+    @Test fun walk46() = walk(byAction = false)
+    @Test fun walk47() = walk(byAction = true)
+    @Test fun walk48() = walk(byAction = false)
+    @Test fun walk49() = walk(byAction = true)
+    @Test fun walk50() = walk(byAction = false)
+    @Test fun walk51() = walk(byAction = true)
+    @Test fun walk52() = walk(byAction = false)
+    @Test fun walk53() = walk(byAction = true)
+    @Test fun walk54() = walk(byAction = false)
+    @Test fun walk55() = walk(byAction = true)
+    @Test fun walk56() = walk(byAction = false)
+    @Test fun walk57() = walk(byAction = true)
+    @Test fun walk58() = walk(byAction = false)
+    @Test fun walk59() = walk(byAction = true)
+    @Test fun walk60() = walk(byAction = false)
 }
