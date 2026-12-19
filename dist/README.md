@@ -2,6 +2,17 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.6.16
+
+[Descargar Catholic1 2.6.16](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.6.16/Catholic1-2.6.16.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **La voz empieza antes.** El Rosario, las coronillas, la Biblia y la Misa preparan la siguiente oración mientras suena la actual, y el audio ya generado se reutiliza. Las pausas, la campanilla, la respiración entre V y R y el texto no cambian.
+- **«Preparando voz…»** aparece solo si la espera se nota, y en Ajustes puedes ver y borrar el audio generado.
+- **Arranque más ligero.** Los widgets se actualizan en segundo plano y los avisos se reprograman una sola vez.
+- **Biblia y búsqueda más fluidas.** Las concordancias se cargan sin trabar la lectura y la búsqueda no muestra resultados de otro idioma o edición.
+- **Imágenes y Mi oratorio** con menos lecturas repetidas y menos memoria.
+- SHA-256 pendiente. Probada en un teléfono como versión de laboratorio.
+
 ## Catholic1 2.6.15
 
 [Descargar Catholic1 2.6.15](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.6.15/Catholic1-2.6.15.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
