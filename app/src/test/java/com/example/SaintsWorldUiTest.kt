@@ -96,7 +96,8 @@ class SaintsWorldUiTest {
         compose.onNodeWithTag("saints_region_header_asia").assertDoesNotExist()
         compose.onNodeWithTag("saint_row_w_jose_gregorio_hernandez").assertDoesNotExist()
         compose.onNodeWithTag("saints_screen").performScrollToNode(hasTestTag("saint_row_w_pedro_calungsod"))
-        compose.onNode(hasText("Filipinas y Guam · 2\u00A0de\u00A0abril", substring = true)).assertExists()
+        // C02: the list shows the country, not the local date.
+        compose.onNode(hasText("Filipinas y Guam", substring = true)).assertExists()
         compose.onNodeWithTag("saint_row_w_pedro_calungsod").performClick()
         compose.onNodeWithTag("saint_detail").assertIsDisplayed()
         compose.onNodeWithTag("saint_observance").assertTextContains("no es memoria universal", substring = true)

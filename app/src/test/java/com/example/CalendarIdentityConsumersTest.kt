@@ -13,11 +13,16 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 /**
  * C02 of docs/projects/vida-catolica: highlighted days, the saint of the day and «También hoy» follow the
  * celebration the calendar resolved (identity, transfers, rules), never a raw date, a title or a local feast.
  */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
 class CalendarIdentityConsumersTest {
     private val catalog = PrayerOccasionsCatalog.default
 
@@ -77,7 +82,7 @@ class CalendarIdentityConsumersTest {
         assertTrue(keys(2026, 8, 6).isEmpty())
     }
 
-    @Test fun withoutAGeneralSaintTheRowIsOmitted() = runBlocking {
+    @Test fun withoutAGeneralSaintTheRowIsOmitted(): Unit = runBlocking {
         val repo = CatholicDataRepository(dateProvider = { CalendarDate(2026, 10, 12) }, saintsCatalog = saintsFixtureCatalog("[]"))
         try {
             repo.applyPersistedLanguage(com.example.data.models.AppLanguage.ES)
