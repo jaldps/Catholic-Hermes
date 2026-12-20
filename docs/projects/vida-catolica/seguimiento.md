@@ -1,27 +1,48 @@
-# Seguimiento (V00)
+# Vida católica · reparto aprobado y seguimiento
 
 Integración `ext/vida-catolica` en `680e1124`. [Corte V00 de Codex, escenarios y reservas de archivos](informes/V00.md). Las ramas candidatas aún no se consideran aceptadas.
 Base funcional 2.6.17 · `29b52a74`. C01, M02 y A04 tienen entregas en revisión. Para ramas pendientes, la base indicada es la referencia del corte y deberá actualizarse al aceptar dependencias.
-CI: «Vida check» (`.github/workflows/vida-check.yml`) en cada push a `ext/vida-**`; cada encargo lista sus pruebas
+La CI «Vida check» se activa (`.github/workflows/vida-check.yml`) en cada push de implementación a `ext/vida-**`. Cada encargo lista sus pruebas
 en `ci/pruebas/<id>.txt`. Publicar (versión y fusión en CatholicGPT) solo con el sí de Jose.
+
+## Cuatro tandas de trabajo paralelo
+
+Las tandas indican cuándo comenzar. La columna de requisitos del tablero determina cuándo integrar. Cada agente puede avanzar en investigación y pruebas aisladas mientras espera. Una asignación no implica que la sesión del agente esté en ejecución.
+
+| Tanda | Coordinador y autores actuales | Codex | Hermes | Claude secundario | Crítico independiente |
+|---|---|---|---|---|---|
+| T1 · ahora | Cerrar C01. Los autores actuales completan M02 y A04 en sus ramas. | M01 · reproducir conflictos con respuestas controladas | F01 · santuarios e indulgencias | F02a · referencias y formato | Revisar candidatos y solicitar evidencia que falte |
+| T2 · tras C01 | C02 · fechas y destacados | Cerrar M01. Empezar M03 al aceptar también M02. | C04 · contraste de calendario | F02b–d · series heredadas | Revisar primer lote |
+| T3 · por dependencias | C03 después de C02 y F01 | A03 después de A01 y M01 | A01 primero para desbloquear A03, después F03 | Validar lecciones y fuentes | Revisar recorridos integrados |
+| T4 · cierre | V01 y decisión de integración por lote | A02 tras C03, después A05 | F04 tras A03 y F02 | Segunda lectura de contenido ajeno | Dictamen final |
+
+**Arranque.** Leer [el encargo por ID](README.md#reparto-por-fases), [la evidencia inicial](informes/V00.md) y [el contrato de entrega](05-verificacion.md). Consultar primero la rama remota del ID. Si no existe, partir del último SHA acordado de `ext/vida-catolica`. Mantener los cambios independientes de toda dependencia aún sin aprobar. Antes de integrar, actualizar desde la base aceptada y entregar informe, SHA y pruebas dirigidas. El Coordinador registra las aceptaciones.
+
+**Archivos compartidos.** M02 entrega BibleScreen a M03. C02 entrega MainApp a A01 y Santos a F03. F01 entrega PilgrimageAndHabitsScreen a C03. C03 entrega avisos y reloj a A02. C01 fija el contrato antes de que M01, C02 y C04 lo consuman. A03 utiliza el resultado de M01 sin tocar el lector de M03.
+
+**Revisión cruzada.** Claude secundario revisa las afirmaciones de los demás autores. El Coordinador revisa F02. Opus revisa cada lote en solo lectura, con capturas reales cuando haya cambios visibles. V01 queda a cargo del Coordinador. Ninguna aprobación se deduce del reparto.
+
+**CI de referencia.** [Integración 680e1124](https://github.com/jaldps/Catholic-Hermes/actions/runs/50688888978) terminó con 21 de 22 pruebas satisfactorias. Verificar el ajuste de CalendarRulesJourneyTest en C01 antes de repetir los lotes afectados.
+
+## Tablero por encargo
 
 | ID | Agente | Base | Rama | Requisitos por aceptar | Estado | Informe y SHA | Crítico | Decisión |
 |---|---|---|---|---|---|---|---|---|
-| V00 | Codex | 680e1124 | ext/vida-v00 | — | ya cubierto | [V00](informes/V00.md) | Documental | Repartir por lotes |
-| C01 | Claude | 680e1124 | ext/vida-c01 | V00 | parcial | [24e17195](https://github.com/jaldps/Catholic-Hermes/blob/24e17195/docs/projects/vida-catolica/informes/C01.md) | — | Revisar candidato |
-| C02 | Claude | 680e1124 | ext/vida-c02 | C01 | vigente | — | — | Ver V00 |
-| C03 | Claude | 680e1124 | ext/vida-c03 | C01, C02, F01 | vigente | — | — | Ver V00 |
-| C04 | Hermes | 680e1124 | ext/vida-c04 | C01 | parcial | — | — | Ver V00 |
-| M01 | Claude | 680e1124 | ext/vida-m01 | C01 | requiere evidencia | — | — | Ver V00 |
-| M02 | Claude | 925738e4 | ext/vida-m02 | V00 | parcial | [cb877bbe](https://github.com/jaldps/Catholic-Hermes/blob/cb877bbe/docs/projects/vida-catolica/informes/M02.md) | — | Revisar candidato |
-| M03 | Claude | 680e1124 | ext/vida-m03 | M01, M02 | parcial | — | — | Ver V00 |
-| A01 | Hermes | 680e1124 | ext/vida-a01 | C02, M02 | vigente | — | — | Ver V00 |
-| A02 | Claude | 680e1124 | ext/vida-a02 | C03 | requiere evidencia | — | — | Ver V00 |
-| A03 | Claude | 680e1124 | ext/vida-a03 | A01, M01 | parcial | — | — | Ver V00 |
-| A04 | Claude | 925738e4 | ext/vida-a04 | V00 | parcial | [bc155a70](https://github.com/jaldps/Catholic-Hermes/blob/bc155a70/docs/projects/vida-catolica/informes/A04.md) | — | Revisar candidato |
-| A05 | Claude | 680e1124 | ext/vida-a05 | C02, A02 | requiere evidencia | — | — | Ver V00 |
-| F01 | Claude | 680e1124 | ext/vida-f01 | V00 | vigente | — | — | Disponible tras V00 |
-| F02 | Otra instancia de Claude | 680e1124 | ext/vida-f02 | V00 | vigente | — | — | Disponible tras V00 |
-| F03 | Claude | 680e1124 | ext/vida-f03 | C02 | parcial | — | — | Ver V00 |
-| F04 | Claude | 680e1124 | ext/vida-f04 | A03, F02 | requiere evidencia | — | — | Ver V00 |
-| V01 | Claude | 680e1124 | ext/vida-catolica | V00 y cada lote que se vaya a integrar | requiere evidencia | — | — | Ver V00 |
+| V00 | Codex | 680e1124 | ext/vida-v00 | — | ya cubierto | [V00](informes/V00.md) | Documental | Corte entregado |
+| C01 | Coordinador (Claude) | 680e1124 | ext/vida-c01 | V00 | parcial | [24e17195](https://github.com/jaldps/Catholic-Hermes/blob/24e17195/docs/projects/vida-catolica/informes/C01.md) | Opus · pendiente | T1 · Cerrar inventario y comprobar CI |
+| C02 | Coordinador (Claude) | 680e1124 | ext/vida-c02 | C01 | vigente | — | Opus · pendiente | T2 · Tras dependencias |
+| C03 | Coordinador (Claude) | 680e1124 | ext/vida-c03 | C01, C02, F01 | vigente | — | Opus · pendiente | T3 · Tras dependencias |
+| C04 | Hermes | 680e1124 | ext/vida-c04 | C01 | parcial | — | Opus · pendiente | T2 · Tras dependencias |
+| M01 | Codex | 680e1124 | ext/vida-m01 | C01 | requiere evidencia | — | Opus · pendiente | T1 · Caracterizar ahora, integrar tras C01 |
+| M02 | Claude original | 925738e4 | ext/vida-m02 | V00 | parcial | [cb877bbe](https://github.com/jaldps/Catholic-Hermes/blob/cb877bbe/docs/projects/vida-catolica/informes/M02.md) | Opus · pendiente | T1 · Completar evidencia visual |
+| M03 | Codex | 680e1124 | ext/vida-m03 | M01, M02 | parcial | — | Opus · pendiente | T2 · Tras M01 y M02 |
+| A01 | Hermes | 680e1124 | ext/vida-a01 | C02, M02 | vigente | — | Opus · pendiente | T3 · Tras dependencias |
+| A02 | Codex | 680e1124 | ext/vida-a02 | C03 | requiere evidencia | — | Opus · pendiente | T4 · Tras dependencias |
+| A03 | Codex | 680e1124 | ext/vida-a03 | A01, M01 | parcial | — | Opus · pendiente | T3 · Preparar casos mientras llega A01 |
+| A04 | Claude original | 925738e4 | ext/vida-a04 | V00 | parcial | [bc155a70](https://github.com/jaldps/Catholic-Hermes/blob/bc155a70/docs/projects/vida-catolica/informes/A04.md) | Opus · pendiente | T1 · Cerrar paso 4 y privacidad |
+| A05 | Codex | 680e1124 | ext/vida-a05 | C02, A02 | requiere evidencia | — | Opus · pendiente | T4 · Validar fuente antes de activar |
+| F01 | Hermes | 680e1124 | ext/vida-f01 | V00 | vigente | — | Opus · pendiente | T1 · Empezar ahora |
+| F02 | Claude secundario | 680e1124 | ext/vida-f02 | V00 | vigente | — | Opus · pendiente | T1 · Empezar F02a y continuar b–d |
+| F03 | Hermes | 680e1124 | ext/vida-f03 | C02 | parcial | — | Opus · pendiente | T3 · Tras dependencias |
+| F04 | Hermes | 680e1124 | ext/vida-f04 | A03, F02 | requiere evidencia | — | Opus · pendiente | T4 · Tras dependencias |
+| V01 | Coordinador (Claude) | 680e1124 | ext/vida-catolica | V00 y cada lote que se vaya a integrar | requiere evidencia | — | Opus · pendiente | Revisar por lote y cerrar en la cuarta tanda |
