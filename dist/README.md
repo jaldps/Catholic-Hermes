@@ -2,6 +2,18 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.6.17
+
+[Descargar Catholic1 2.6.17](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.6.17/Catholic1-2.6.17.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
+
+- **Avisos intrusivos.** Cada recordatorio puede ser discreto (notificación) o a pantalla completa, con fondo, hora, una frase y los botones Cerrar e Ir a la oración. Para que aparezca sobre otras apps hay que permitir «Mostrar sobre otras apps».
+- **Reloj con avisos.** El widget de reloj muestra ayuno, abstinencia, precepto y la novena del día.
+- **Terminar novena** junto al progreso, sin desmarcar los días uno a uno.
+- **Vela de Mi oratorio** movible, que responde al movimiento, se apaga soplando (opcional, con micrófono) y echa humo.
+- **Fondos:** desplegable de categorías, Favoritos y Personalizar con una foto de la galería.
+- **Novenas:** «A quién», «Intención» y «Origen» en una sola línea.
+- SHA-256 `e05cde5d6ef5b1ede8a8b8347a9cee27ee8f359b7ff43a0ff4e869515fe92aea`, 166998376 bytes. Sin probar todavía en un teléfono.
+
 ## Catholic1 2.6.16
 
 [Descargar Catholic1 2.6.16](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.6.16/Catholic1-2.6.16.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
