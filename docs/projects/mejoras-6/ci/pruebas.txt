@@ -21,3 +21,6 @@ com.example.NoticeBackupTest
 com.example.BackupCoreTest
 com.example.ReminderRescheduleCoalescingTest
 com.example.RemindersLandscapeL6Test
+# Tras la revisión: ajustes de avisos y capturas del reloj.
+com.example.NoticeUiTest
+com.example.screenshots.WidgetShotTest

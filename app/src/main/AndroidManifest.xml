@@ -34,6 +34,8 @@
          phone to notice a blow at the candle. Nothing is recorded, saved or sent; it is asked for only
          when the option is turned on, and granted only to the oratory's own page (OratoryActivity). -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- WebView audio capture for the same option. Normal permission, granted at install. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
 
     <application

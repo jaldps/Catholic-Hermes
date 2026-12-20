@@ -47,6 +47,10 @@ class OratoryActivity : ComponentActivity() {
     private val backdropDir by lazy { File(filesDir, "oratory") }
     private var picking = false
     private var pendingMic: PermissionRequest? = null
+    /** Refused once in this visit: later requests are denied without showing Android's dialog again. */
+    private var micRefused = false
+    private var pageReady = false
+    private var queuedScript: String? = null
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         picking = false
@@ -56,6 +60,7 @@ class OratoryActivity : ComponentActivity() {
     private val askMic = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         val request = pendingMic ?: return@registerForActivityResult
         pendingMic = null
+        if (!granted) micRefused = true
         if (granted) request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) else request.deny()
     }
 
@@ -86,6 +91,11 @@ class OratoryActivity : ComponentActivity() {
                     loader.shouldInterceptRequest(request.url)
                         ?: WebResourceResponse("text/plain", "utf-8", 403, "Forbidden", emptyMap(), null)
 
+                override fun onPageFinished(v: WebView, url: String?) {
+                    pageReady = true
+                    queuedScript?.let { queuedScript = null; v.evaluateJavascript(it, null) }
+                }
+
                 override fun shouldOverrideUrlLoading(v: WebView, request: WebResourceRequest): Boolean {
                     val uri = request.url
                     if (request.isForMainFrame && uri.scheme == "oratory") {
@@ -114,8 +124,10 @@ class OratoryActivity : ComponentActivity() {
                     }
                     if (ContextCompat.checkSelfPermission(this@OratoryActivity, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
                         request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))
+                    } else if (micRefused || pendingMic != null) {
+                        // One dialog at a time, and none again after a refusal in this visit.
+                        request.deny()
                     } else {
-                        pendingMic?.deny()
                         pendingMic = request
                         askMic.launch(Manifest.permission.RECORD_AUDIO)
                     }
@@ -157,8 +169,10 @@ class OratoryActivity : ComponentActivity() {
         view.evaluateJavascript("if(window.refresh){refresh();wake()}", null)
     }
 
+    /** Scripts sent before the scene has loaded (e.g. a photo picked while the activity was recreated) wait for it. */
     private fun toScene(script: String) {
-        if (!isDestroyed) view.evaluateJavascript(script, null)
+        if (isDestroyed) return
+        if (pageReady) view.evaluateJavascript(script, null) else queuedScript = script
     }
 
     private fun pickBackdrop() {

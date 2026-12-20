@@ -137,12 +137,6 @@ object ReminderCatalog {
             defaultHour = 21, defaultMinute = 30,
         ),
         DevotionReminder(
-            id = "rosary",
-            titleEs = "Santo Rosario", titleEn = "Holy Rosary", titlePt = "Santo Rosário",
-            bodyEs = "Es hora del Santo Rosario.", bodyEn = "Time for the Holy Rosary.", bodyPt = "Hora do Santo Rosário.",
-            defaultHour = 20, defaultMinute = 0,
-        ),
-        DevotionReminder(
             id = "daily_reading",
             titleEs = "Lectura diaria", titleEn = "Daily reading", titlePt = "Leitura diária",
             bodyEs = "Es hora de la lectura del día.", bodyEn = "Time for today's reading.", bodyPt = "Hora da leitura do dia.",

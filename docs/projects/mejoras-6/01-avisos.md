@@ -15,7 +15,7 @@ los cuatro avisos de seguimiento que son devociones: Día de la novena, Día del
 Examen de la noche. La fila muestra «Pantalla completa» cuando está en intrusivo. Con intrusivo elegido aparece
 «Probar aviso intrusivo», que lanza el aviso al momento.
 
-Se añadió el recordatorio **Santo Rosario** (20:00, apagado por defecto), que abre el Rosario.
+No se añadió un recordatorio de Rosario aparte: duplicaría el aviso «Rosario de la tarde», que ya existe a las 20:00 y ahora también admite el estilo intrusivo.
 
 ### Línea de apoyo (sin frases inventadas)
 
@@ -43,10 +43,10 @@ ofrece «Permitir pantalla completa» si el sistema lo tiene denegado. La elecci
 - Nuevos: `ui/alerts/PrayerAlertActivity.kt` (ventana y `PrayerAlertScreen`), `ui/alerts/PrayerAlerts.kt`
   (presentador y canal), `ui/alerts/PrayerAlertContent.kt` (fondos y líneas), `ui/screens/AlertStyleControls.kt`
   (elección de estilo y hoja del permiso), prueba `PrayerAlertTest`.
-- Cambiados: `ReminderModels.kt` (`ReminderStyle`, recordatorio `rosary`), `ReminderStore.kt` (`rem_style_<id>`,
+- Cambiados: `ReminderModels.kt` (`ReminderStyle`), `ReminderStore.kt` (`rem_style_<id>`,
   `notice_style_<tipo>`), `ReminderScheduler.kt` (`openIntent`, `discreetNotification`, `deliver`; el receptor usa
   `deliver`), `NoticeScheduler.kt` y `NoticeSelector.kt` (`offersFullScreen`), `RemindersScreen.kt`,
-  `NoticeSettings.kt`, `MainApp.kt` (ruta `rosary` → Rosario), `BackupValidation.kt` (tipos de las claves nuevas),
+  `NoticeSettings.kt`, `BackupValidation.kt` (tipos de las claves nuevas),
   `AndroidManifest.xml` (actividad y permisos `SYSTEM_ALERT_WINDOW`, `USE_FULL_SCREEN_INTENT`), `RemindersTest`.
 
 ## Decisiones
@@ -71,3 +71,9 @@ ofrece «Permitir pantalla completa» si el sistema lo tiene denegado. La elecci
   horizontal (la ventana se desplaza).
 - Estilo discreto: todo igual que en 2.6.16.
 - Modo No molestar y fabricantes con ahorro de batería agresivo (Xiaomi, Samsung).
+
+## Cambios tras la revisión independiente
+
+- La notificación de prioridad alta con pantalla completa se publica siempre, también cuando la ventana se abrió
+  directamente: algunos sistemas (MIUI) descartan sin aviso el inicio en segundo plano.
+- «Ir a la oración» con el teléfono bloqueado espera la respuesta del desbloqueo antes de cerrar la ventana.

@@ -1290,7 +1290,6 @@ fun MainApp(
             id.startsWith("angelus_") -> onOpenPrayer(SeasonalMarianPrayer.forDate(today).id)
             id == "morning_prayer" -> openMorningPrayers()
             id == "coronilla" -> openRosary(1)
-            id == "rosary" -> openRosary(0)
             id == "night_prayer" -> openNightPrayers(2)
             id.startsWith(com.example.data.notices.NoticeScheduler.openId(
                 com.example.data.notices.NoticeType.EXAMEN_NIGHT.id, ""

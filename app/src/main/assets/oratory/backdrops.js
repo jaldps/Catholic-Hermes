@@ -73,6 +73,7 @@ function showCurrent(){
  $('currentMeta').textContent=novenaOf(it)||catLabel(it.cat);
  $('current').setAttribute('aria-label',t('change')+'. '+name);
  setFav($('favCurrent'),prefs.favs.includes(it.id),name);
+ $('favCurrent').hidden=it.id==='custom';
  const line=$('bgCredit');line.textContent='';
  if(it.credit){
   line.append(tr('Fondo · ','Backdrop · ','Fundo · '));
@@ -84,7 +85,8 @@ function showCurrent(){
 function toggleFav(id){
  prefs=M.toggleFav(prefs,id);commit();
  const card=cards.get(id);
- if(card)setFav(card.querySelector('.fav'),prefs.favs.includes(id),nameOf(byId.get(id)));
+ const b=card&&card.querySelector('.fav');
+ if(b)setFav(b,prefs.favs.includes(id),nameOf(byId.get(id)));
  showCurrent();
  if(favOnly)filterGallery();
 }

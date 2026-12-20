@@ -480,7 +480,7 @@ async function openMic(){
  if(!media||!media.getUserMedia||!window.AudioContext){mic=null;micFailed();return}
  let stream;
  try{stream=await media.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
- catch(e){if(gen===micGen){mic=null;micFailed()}return}
+ catch(e){const refused=e&&(e.name==='NotAllowedError'||e.name==='SecurityError');if(gen===micGen){mic=null;micFailed()}else if(refused)micFailed();return}
  if(gen!==micGen||!micWanted()){
   for(const track of stream.getTracks())track.stop();
   if(gen===micGen)mic=null;

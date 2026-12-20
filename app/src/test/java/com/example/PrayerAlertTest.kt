@@ -130,9 +130,9 @@ class PrayerAlertTest {
         assertFalse(window.getStringExtra(PrayerAlerts.EXTRA_TIME).isNullOrBlank())
         assertEquals("coronilla", window.getStringExtra(PrayerAlerts.EXTRA_OPEN_ID))
         val posted = only()
-        // The window is up: the ordinary notification beside it, with no second full-screen request.
-        assertEquals(REMINDER_CHANNEL_ID, posted.channelId)
-        assertNull(posted.fullScreenIntent)
+        // The high-priority notification is posted too, in case the system dropped the direct start.
+        assertEquals(PRAYER_ALERT_CHANNEL_ID, posted.channelId)
+        assertNotNull(posted.fullScreenIntent)
     }
 
     @Test fun intrusiveWithoutOverlayPermissionPostsAFullScreenNotification() = runBlocking {
@@ -155,8 +155,8 @@ class PrayerAlertTest {
     }
 
     @Test fun switchedOffReminderDeliversNothing() = runBlocking {
-        store.setStyle("rosary", ReminderStyle.INTRUSIVE) // The Rosary is off by default.
-        assertFalse(ReminderScheduler.deliver(app, "rosary", "es", store))
+        store.setStyle("angelus_evening", ReminderStyle.INTRUSIVE) // The evening Angelus is off by default.
+        assertFalse(ReminderScheduler.deliver(app, "angelus_evening", "es", store))
         assertTrue(notifications.allNotifications.isEmpty())
     }
 
@@ -168,16 +168,6 @@ class PrayerAlertTest {
         val posted = notifications.getNotification("notice_rosary_evening".hashCode())
         assertEquals(openId, shadowOf(posted.contentIntent).savedIntent.getStringExtra(ReminderScheduler.EXTRA_ID))
         assertEquals(openId, shadowOf(posted.fullScreenIntent).savedIntent.getStringExtra(PrayerAlerts.EXTRA_OPEN_ID))
-    }
-
-    @Test fun rosaryReminderIsInTheCatalogOffAtEightInTheEvening() = runBlocking {
-        val rosary = ReminderCatalog.byId("rosary")!!
-        assertEquals(20, rosary.defaultHour)
-        assertEquals(0, rosary.defaultMinute)
-        assertEquals("Santo Rosario", rosary.title("es"))
-        assertEquals("Holy Rosary", rosary.title("en"))
-        assertEquals("Santo Rosário", rosary.title("pt"))
-        assertFalse(store.reminders.first().getValue("rosary").enabled)
     }
 
     @Test fun everySupportingLineHasASourceAndTheVersesMatchTheBundledBibles() {

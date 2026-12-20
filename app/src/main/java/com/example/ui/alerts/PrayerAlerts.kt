@@ -115,10 +115,10 @@ object PrayerAlerts {
             AppLog.failure(LogEvent.REMINDER_SCHEDULE, e)
             false
         }
-        val notification = if (opened) {
-            // The window is already up: the ordinary reminder, without a second full-screen request.
-            ReminderScheduler.discreetNotification(app, openId, title, body)
-        } else {
+        // Always the high-priority notification with its full-screen intent: some systems (MIUI's «pop-up windows
+        // while in background», for one) drop the direct start silently, and a repeat launch only reaches
+        // onNewIntent of the singleTop window.
+        val notification = run {
             ensureChannel(app)
             val fullScreen = PendingIntent.getActivity(
                 app, notificationId, intent,

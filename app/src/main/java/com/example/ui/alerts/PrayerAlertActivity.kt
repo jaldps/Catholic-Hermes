@@ -161,12 +161,25 @@ class PrayerAlertActivity : ComponentActivity() {
         val model = alert ?: return finish()
         cancelNotification(model)
         // On the lock screen, ask for the unlock first; the app opens on the prayer right after it.
+        val open = {
+            runCatching { startActivity(ReminderScheduler.openIntent(this, model.openId)) }
+            finish()
+        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val keyguard = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
-            if (keyguard?.isKeyguardLocked == true) runCatching { keyguard.requestDismissKeyguard(this, null) }
+            if (keyguard?.isKeyguardLocked == true) {
+                // Finishing before the unlock answer would cancel the unlock prompt.
+                val asked = runCatching {
+                    keyguard.requestDismissKeyguard(this, object : KeyguardManager.KeyguardDismissCallback() {
+                        override fun onDismissSucceeded() { open() }
+                        override fun onDismissCancelled() { finish() }
+                        override fun onDismissError() { open() }
+                    })
+                }.isSuccess
+                if (asked) return
+            }
         }
-        runCatching { startActivity(ReminderScheduler.openIntent(this, model.openId)) }
-        finish()
+        open()
     }
 }
 

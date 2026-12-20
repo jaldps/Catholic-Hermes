@@ -37,8 +37,8 @@ configurable.
   `discreet`, así nadie ve cambios sin pedirlo). Lo mismo para los avisos de seguimiento que ya existen y son
   devociones: novena del día (`NOVENA_DAY`), Rosario de la tarde (`ROSARY_EVENING`), examen (`EXAMEN_NIGHT`) y plan
   de lectura (`PLAN_DAY`), con la clave `notice_style_<tipo>`.
-- `ReminderCatalog`: se añade «Santo Rosario» (20:00, apagado por defecto) como recordatorio propio; la novena y el
-  examen siguen siendo avisos de seguimiento (solo suenan si hay una novena o un plan en curso).
+- No se añade un recordatorio nuevo de Rosario: el aviso «Rosario de la tarde» ya existe (20:00) y ahora también
+  puede ser intrusivo. La novena del día y el plan de lectura solo suenan si hay uno en curso.
 - Nuevo `PrayerAlertActivity` (Compose, `showWhenLocked`, `turnScreenOn`, `excludeFromRecents`, `taskAffinity=""`,
   sin historial): fondo de las obras ya incluidas en la app, título, hora, una línea de apoyo y los dos botones.
   «Ir a la oración» reutiliza la misma ruta que la notificación (`ACTION_OPEN_REMINDER` → `MainApp`).
