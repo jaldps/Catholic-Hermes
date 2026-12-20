@@ -495,8 +495,10 @@ class JournalTemptationInteractionTest {
         assertFalse(windowSecure())
 
         compose.runOnIdle { focus.value = SpiritualFocus.JOURNAL }
-        compose.waitUntil(10_000) { trace.journalCollections >= 1 }
+        compose.waitForIdle()
+        // exists() synchronises with the UI thread on every poll; a bare counter would not.
         waitFor("add_journal_entry_fab")
+        assertTrue(compose.runOnIdle { trace.journalCollections } >= 1)
         assertTrue(windowSecure())
         compose.runOnIdle { focus.value = SpiritualFocus.PRACTICES }
         compose.waitForIdle()
