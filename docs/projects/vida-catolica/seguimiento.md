@@ -5,6 +5,8 @@ Base funcional 2.6.17 · `29b52a74`. C01, M02 y A04 tienen entregas en revisión
 La CI «Vida check» se activa (`.github/workflows/vida-check.yml`) en cada push de implementación a `ext/vida-**`. Cada encargo lista sus pruebas
 en `ci/pruebas/<id>.txt`. Publicar (versión y fusión en CatholicGPT) solo con el sí de Jose.
 
+**Regla de Jose (20-XII-2026):** no se hacen pruebas en teléfono durante este trabajo; Jose las hará al final. Un encargo al que solo le falte la prueba en dispositivo o sus capturas se marca como terminado.
+
 ## Cuatro tandas de trabajo paralelo
 
 Las tandas indican cuándo comenzar. La columna de requisitos del tablero determina cuándo integrar. Cada agente puede avanzar en investigación y pruebas aisladas mientras espera. Una asignación no implica que la sesión del agente esté en ejecución.
@@ -29,12 +31,12 @@ Las tandas indican cuándo comenzar. La columna de requisitos del tablero determ
 | ID | Agente | Base | Rama | Requisitos por aceptar | Estado | Informe y SHA | Crítico | Decisión |
 |---|---|---|---|---|---|---|---|---|
 | V00 | Codex | 680e1124 | ext/vida-v00 | — | ya cubierto | [V00](informes/V00.md) | Documental | Corte entregado |
-| C01 | Coordinador (Claude) | 680e1124 | ext/vida-c01 | V00 | parcial | [24e17195](https://github.com/jaldps/Catholic-Hermes/blob/24e17195/docs/projects/vida-catolica/informes/C01.md) | Opus · pendiente | T1 · Cerrar inventario y comprobar CI |
+| C01 | Coordinador (Claude) | 680e1124 | ext/vida-c01 | V00 | terminado | [74b5be8](https://github.com/jaldps/Catholic-Hermes/blob/74b5be8/docs/projects/vida-catolica/informes/C01.md) · [CI verde](https://github.com/jaldps/Catholic-Hermes/actions/runs/50691421881) | Opus · pendiente | Terminado. Inventario de decretos hecho. Prueba en teléfono al final (Jose) |
 | C02 | Coordinador (Claude) | 680e1124 | ext/vida-c02 | C01 | vigente | — | Opus · pendiente | T2 · Tras dependencias |
 | C03 | Coordinador (Claude) | 680e1124 | ext/vida-c03 | C01, C02, F01 | vigente | — | Opus · pendiente | T3 · Tras dependencias |
 | C04 | Hermes | 680e1124 | ext/vida-c04 | C01 | parcial | — | Opus · pendiente | T2 · Tras dependencias |
 | M01 | Codex | 680e1124 | ext/vida-m01 | C01 | requiere evidencia | — | Opus · pendiente | T1 · Caracterizar ahora, integrar tras C01 |
-| M02 | Claude original | 925738e4 | ext/vida-m02 | V00 | parcial | [cb877bbe](https://github.com/jaldps/Catholic-Hermes/blob/cb877bbe/docs/projects/vida-catolica/informes/M02.md) | Opus · pendiente | T1 · Completar evidencia visual |
+| M02 | Claude original | 925738e4 | ext/vida-m02 | V00 | terminado | [cb877bbe](https://github.com/jaldps/Catholic-Hermes/blob/cb877bbe/docs/projects/vida-catolica/informes/M02.md) | Opus · pendiente | Terminado. Solo faltaba evidencia en dispositivo: prueba en teléfono al final (Jose) |
 | M03 | Codex | 680e1124 | ext/vida-m03 | M01, M02 | parcial | — | Opus · pendiente | T2 · Tras M01 y M02 |
 | A01 | Hermes | 680e1124 | ext/vida-a01 | C02, M02 | vigente | — | Opus · pendiente | T3 · Tras dependencias |
 | A02 | Codex | 680e1124 | ext/vida-a02 | C03 | requiere evidencia | — | Opus · pendiente | T4 · Tras dependencias |
