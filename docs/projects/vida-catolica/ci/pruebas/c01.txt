@@ -1,0 +1,4 @@
+com.example.CelebrationIdentityTest
+com.example.LiturgicalCalendarTest
+com.example.LiturgicalRegressionTest
+com.example.CalendarRulesJourneyTest

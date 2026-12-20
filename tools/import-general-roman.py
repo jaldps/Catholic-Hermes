@@ -11,6 +11,11 @@ base=source/'rites/roman1969/src'
 names={}
 for lang in ['en','es','pt-br']:
  names[lang]={m[1]:ast.literal_eval(m[2]) for m in re.finditer(r'^\s*([a-z0-9_]+):\s*(\'(?:\\.|[^\'\\])*\'|"(?:\\.|[^"\\])*")',(base/f'locales/{lang}.ts').read_text(),re.M)}
+# C01: reproducible corrections of Romcal strings at the pin, (key, locale): (text, reason).
+CORRECTIONS={('thomas_aquinas_priest','es'):('Santo Tomás de Aquino, presbítero y doctor de la Iglesia','Romcal es says obispo; he was a priest, as the key and the en/pt-br strings say (memorial, 28 January).'),
+ ('fabian_i_pope','pt-br'):('São Fabiano, papa e mártir','Romcal pt-br has the typo pap.')}
+for (k,l),(t,_) in CORRECTIONS.items():
+ assert k in names[l],(k,l); names[l][k]=t
 rows=[]
 for key,body in re.findall(r'^    ([a-z0-9_]+): \{\n(.*?)^    \},?',(base/'calendars/general-roman/index.ts').read_text(),re.M|re.S):
  date=re.search(r'dateDef:\s*\{\s*month:\s*(\d+),\s*date:\s*(\d+)',body)
