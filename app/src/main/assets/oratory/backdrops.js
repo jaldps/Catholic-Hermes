@@ -1,15 +1,31 @@
 // Backdrops: the catalog (catalog.json, built by tools/build_oratory_catalog.py), the visual
-// picker with categories, search and favourites, and the framing that keeps faces clear of the candle.
+// picker (a category list, a Favourites switch, search, and «Personalizar» for a photo of the
+// person's own), and the framing that keeps faces clear of the candle.
 const CAT_LABEL={
  all:['Todos','All','Todos'],favs:['Favoritos','Favourites','Favoritos'],
  black:['Negro OLED','OLED black','Preto OLED'],trinity:['Santísima Trinidad','Holy Trinity','Santíssima Trindade'],
  jesus:['Jesús y advocaciones','Jesus','Jesus e invocações'],mary:['María y advocaciones','Mary','Maria e invocações'],
  joseph:['San José','St Joseph','São José'],novena:['Santos de novena','Novena saints','Santos de novena'],
- saints:['Santoral','Saints','Santoral'],calm:['Contemplativos','Contemplative','Contemplativos']
+ saints:['Santoral','Saints','Santoral'],calm:['Contemplativos','Contemplative','Contemplativos'],
+ custom:['De tu galería','From your gallery','Da sua galeria']
 };
 const catLabel=c=>tr(...CAT_LABEL[c]);
 let catalog={legacy:M.LEGACY,novenas:{},items:[{id:'black',cat:'black',name:{es:'Negro absoluto (OLED)',en:'Pure black (OLED)',pt:'Preto absoluto (OLED)'}}]};
-let byId=new Map(catalog.items.map(i=>[i.id,i])),galleryCat='all';
+let byId=new Map(catalog.items.map(i=>[i.id,i])),galleryCat='all',favOnly=false,catalogReady=false;
+// «Mi imagen»: a photo the person picked, saved by OratoryActivity in its private files and served at
+// https://oratory.invalid/custom/ (same origin, so the CSP's img-src 'self' covers it). prefs.custom
+// is the time it was saved, used as the version in its address; 0 means there is none.
+const MY_IMAGE={es:'Mi imagen',en:'My image',pt:'Minha imagem'};
+const onAndroid=location.hostname==='oratory.invalid';
+function customItem(){
+ return prefs.custom?{id:'custom',cat:'custom',img:new URL('/custom/custom.jpg?v='+prefs.custom,location.href).href,focus:[.5,.35],name:MY_IMAGE}:null;
+}
+function allItems(){const c=customItem();return c?[c,...catalog.items]:catalog.items}
+function index(){
+ byId=new Map(allItems().map(i=>[i.id,i]));
+ if(catalogReady)window.backdropIds=new Set(byId.keys());
+}
+index();
 const art=$('art'),images=new Map(),cards=new Map();
 const nameOf=it=>M.label(it.name,lang);
 function novenaOf(it){
@@ -18,7 +34,10 @@ function novenaOf(it){
 }
 function imageFor(src){
  if(!images.has(src)){
-  const im=new Image();im.decoding='async';im.onload=()=>paintBackdrop();im.src=src;images.set(src,im);
+  const im=new Image();im.decoding='async';im.onload=()=>paintBackdrop();
+  // A photo of the person's own that can no longer be read is forgotten, as if they had removed it.
+  im.onerror=()=>{const c=customItem();if(c&&c.img===src)window.onCustomBackdrop(0)};
+  im.src=src;images.set(src,im);
  }
  return images.get(src);
 }
@@ -67,25 +86,29 @@ function toggleFav(id){
  const card=cards.get(id);
  if(card)setFav(card.querySelector('.fav'),prefs.favs.includes(id),nameOf(byId.get(id)));
  showCurrent();
- if(galleryCat==='favs')filterGallery();
+ if(favOnly)filterGallery();
 }
 function choose(id){
  prefs.bg=id;prefs.sx=0;prefs.sy=0;commit();showPrefs();showCurrent();refresh();
  $('notice').textContent=tr('Fondo: ','Backdrop: ','Fundo: ')+nameOf(byId.get(id));
  $('gallery').close();
 }
+// One row: the category list («Todos» first, then every category that has backdrops),
+// the Favourites switch and «Personalizar». Favourites set aside the category until one is chosen.
+function showFilters(){
+ $('favs').setAttribute('aria-pressed',String(favOnly));
+ $('cat').classList.toggle('dim',favOnly);
+}
 function buildGallery(){
- const chips=$('chips'),grid=$('grid');
- chips.textContent='';grid.textContent='';cards.clear();
- chips.setAttribute('aria-label',tr('Categorías','Categories','Categorias'));
+ const sel=$('cat'),grid=$('grid');
+ sel.textContent='';grid.textContent='';cards.clear();
  for(const cat of M.CATS){
-  if(cat!=='all'&&cat!=='favs'&&!catalog.items.some(i=>i.cat===cat))continue;
-  const b=document.createElement('button');
-  b.textContent=catLabel(cat);b.dataset.cat=cat;b.setAttribute('aria-pressed',String(cat===galleryCat));
-  b.onclick=()=>{galleryCat=cat;for(const c of chips.children)c.setAttribute('aria-pressed',String(c===b));filterGallery();grid.scrollTop=0};
-  chips.append(b);
+  if(cat==='favs'||cat!=='all'&&!catalog.items.some(i=>i.cat===cat))continue;
+  sel.add(new Option(catLabel(cat),cat));
  }
- for(const it of catalog.items){
+ if(![...sel.options].some(o=>o.value===galleryCat))galleryCat='all';
+ sel.value=galleryCat;showFilters();
+ for(const it of allItems()){
   const li=document.createElement('li');li.className='card';
   const pick=document.createElement('button');pick.className='pick';
   if(it.img){const im=document.createElement('img');im.loading='lazy';im.decoding='async';im.alt='';im.src=it.img;pick.append(im)}
@@ -94,32 +117,76 @@ function buildGallery(){
   const meta=document.createElement('small');meta.textContent=novenaOf(it)||catLabel(it.cat);
   label.append(meta);pick.append(label);
   pick.onclick=()=>choose(it.id);
-  const fav=document.createElement('button');fav.className='fav';
-  setFav(fav,prefs.favs.includes(it.id),nameOf(it));
-  fav.onclick=()=>toggleFav(it.id);
-  li.append(pick,fav);grid.append(li);cards.set(it.id,li);
+  li.append(pick,it.id==='custom'?dropButton():favButton(it));grid.append(li);cards.set(it.id,li);
  }
  filterGallery();showCurrent();
 }
+function favButton(it){
+ const fav=document.createElement('button');fav.className='fav';
+ setFav(fav,prefs.favs.includes(it.id),nameOf(it));
+ fav.onclick=()=>toggleFav(it.id);
+ return fav;
+}
+// «Quitar mi imagen» takes two taps, like deleting an ambience: the first arms, the second removes.
+function dropButton(){
+ const drop=document.createElement('button');drop.className='drop';
+ const idle=()=>{delete drop.dataset.armed;drop.textContent='×';drop.setAttribute('aria-label',tr('Quitar mi imagen','Remove my image','Remover minha imagem'))};
+ idle();
+ drop.onclick=()=>{
+  if(!drop.dataset.armed){
+   drop.dataset.armed='1';drop.textContent=tr('Quitar','Remove','Remover');
+   drop.setAttribute('aria-label',tr('Toca otra vez para quitar tu imagen','Tap again to remove your image','Toque de novo para remover sua imagem'));
+   setTimeout(()=>{if(drop.isConnected)idle()},4000);return;
+  }
+  window.onCustomBackdrop(0);
+  if(onAndroid)location.href='oratory://remove-image';
+ };
+ return drop;
+}
+// Android calls this after saving a picked photo (with the time it was saved) or removing it (0).
+window.onCustomBackdrop=v=>{
+ v=Math.round(Number(v))||0;
+ if(v>0){
+  prefs.custom=v;index();buildGallery();choose('custom');
+  return;
+ }
+ if(!prefs.custom&&prefs.bg!=='custom')return;
+ prefs.custom=0;
+ if(prefs.bg==='custom')prefs.bg='black';
+ index();commit();buildGallery();refresh();
+ if(window.renderAmbiences)renderAmbiences();
+ $('notice').textContent=tr('Imagen quitada','Image removed','Imagem removida');
+};
+window.onCustomBackdropError=()=>{
+ $('notice').textContent=tr('No se pudo usar esa imagen.','That image could not be used.','Não foi possível usar essa imagem.');
+};
 function filterGallery(){
- const list=M.filter(catalog.items,{cat:galleryCat,q:$('find').value,favs:prefs.favs,novenas:catalog.novenas});
+ const list=M.filter(allItems(),{cat:favOnly?'favs':galleryCat,q:$('find').value,favs:prefs.favs,novenas:catalog.novenas});
  const shown=new Set(list.map(i=>i.id)),grid=$('grid');
  for(const it of list)grid.append(cards.get(it.id));
  for(const [id,card] of cards)card.hidden=!shown.has(id);
  $('count').textContent=list.length?tr(list.length+' fondos',list.length+' backdrops',list.length+' fundos'):
-  galleryCat==='favs'&&!$('find').value.trim()?tr('Aún no tienes fondos favoritos. Toca ☆ en un fondo para guardarlo aquí.','No favourite backdrops yet. Tap ☆ on a backdrop to keep it here.','Você ainda não tem fundos favoritos. Toque em ☆ num fundo para guardá-lo aqui.'):
+  favOnly&&!$('find').value.trim()?tr('Aún no tienes fondos favoritos. Toca ☆ en un fondo para guardarlo aquí.','No favourite backdrops yet. Tap ☆ on a backdrop to keep it here.','Você ainda não tem fundos favoritos. Toque em ☆ num fundo para guardá-lo aqui.'):
   tr('Ningún fondo coincide con la búsqueda.','No backdrop matches your search.','Nenhum fundo corresponde à busca.');
 }
 $('find').setAttribute('placeholder',tr('Buscar: Santa Rita, Guadalupe, Trinidad…','Search: St Rita, Guadalupe, Trinity…','Buscar: Santa Rita, Guadalupe, Trindade…'));
 $('find').setAttribute('aria-label',tr('Buscar fondo','Search backdrops','Buscar fundo'));
 $('find').addEventListener('input',filterGallery);
+$('cat').setAttribute('aria-label',tr('Categoría','Category','Categoria'));
+$('cat').addEventListener('change',()=>{galleryCat=$('cat').value;favOnly=false;showFilters();filterGallery();$('grid').scrollTop=0});
+$('favs').onclick=()=>{favOnly=!favOnly;showFilters();filterGallery();$('grid').scrollTop=0};
+// The photo picker is Android's own (no storage permission); in a plain browser there is none.
+$('custom').onclick=()=>{
+ if(onAndroid)location.href='oratory://pick-image';
+ else $('notice').textContent=tr('Elegir una imagen propia solo funciona en la app.','Choosing your own image only works in the app.','Escolher uma imagem própria só funciona no app.');
+};
+$('custom').setAttribute('aria-label',tr('Personalizar: elegir una imagen de tu galería','Customize: choose an image from your gallery','Personalizar: escolher uma imagem da sua galeria'));
 $('current').onclick=()=>{$('gallery').showModal();filterGallery()};
 $('galleryClose').onclick=()=>$('gallery').close();
 $('favCurrent').onclick=()=>toggleFav(prefs.bg);
 $('reframe').onclick=()=>{prefs.sx=0;prefs.sy=0;prefs.protect=true;commit();showPrefs();refresh()};
 fetch('catalog.json').then(r=>{if(!r.ok)throw new Error(String(r.status));return r.json()}).then(data=>{
- catalog=data;byId=new Map(data.items.map(i=>[i.id,i]));
- window.backdropIds=new Set(byId.keys());
+ catalog=data;catalogReady=true;index();
  commit();showPrefs();buildGallery();refresh();
  if(window.renderAmbiences)renderAmbiences();
 }).catch(()=>{buildGallery();refresh()});

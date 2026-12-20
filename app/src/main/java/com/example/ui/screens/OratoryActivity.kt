@@ -1,23 +1,63 @@
 package com.example.ui.screens
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.graphics.ImageDecoder
+import android.graphics.Matrix
+import android.media.ExifInterface
+import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
+import android.webkit.PermissionRequest
+import android.webkit.WebChromeClient
 import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
 import androidx.activity.ComponentActivity
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.RequiresApi
+import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import androidx.webkit.WebViewAssetLoader
+import java.io.File
+import java.io.FileOutputStream
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
-/** Isolated, offline canvas. No JS bridge, file access, or remote documents. */
+/**
+ * Isolated, offline canvas. No JS bridge, file access, or remote documents.
+ * The scene asks for native help only by navigating to oratory:// addresses: keep the screen on,
+ * pick or remove «Mi imagen» (Android's photo picker, no storage permission). The microphone, for
+ * «Apagar soplando», is granted only to the scene's own origin and only for audio capture.
+ */
 class OratoryActivity : ComponentActivity() {
     private lateinit var view: WebView
+    private val backdropDir by lazy { File(filesDir, "oratory") }
+    private var picking = false
+    private var pendingMic: PermissionRequest? = null
+
+    private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        picking = false
+        if (uri != null) importBackdrop(uri)
+    }
+
+    private val askMic = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val request = pendingMic ?: return@registerForActivityResult
+        pendingMic = null
+        if (granted) request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) else request.deny()
+    }
 
     @SuppressLint("SetJavaScriptEnabled")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,6 +67,8 @@ class OratoryActivity : ComponentActivity() {
         val loader = WebViewAssetLoader.Builder()
             .setDomain("oratory.invalid")
             .addPathHandler("/assets/", WebViewAssetLoader.AssetsPathHandler(this))
+            // «Mi imagen», saved by importBackdrop; same origin as the scene, so its CSP needs no change.
+            .addPathHandler("/custom/", WebViewAssetLoader.InternalStoragePathHandler(this, backdropDir.apply { mkdirs() }))
             .build()
         view = WebView(this).apply {
             setBackgroundColor(Color.BLACK)
@@ -46,8 +88,12 @@ class OratoryActivity : ComponentActivity() {
 
                 override fun shouldOverrideUrlLoading(v: WebView, request: WebResourceRequest): Boolean {
                     val uri = request.url
-                    if (request.isForMainFrame && uri.scheme == "oratory" && uri.host == "awake") {
-                        view.keepScreenOn = uri.getQueryParameter("on") == "1"
+                    if (request.isForMainFrame && uri.scheme == "oratory") {
+                        when (uri.host) {
+                            "awake" -> view.keepScreenOn = uri.getQueryParameter("on") == "1"
+                            "pick-image" -> pickBackdrop()
+                            "remove-image" -> removeBackdrop()
+                        }
                         return true
                     }
                     if (request.isForMainFrame && request.hasGesture()) {
@@ -57,6 +103,26 @@ class OratoryActivity : ComponentActivity() {
                         }
                     }
                     return true
+                }
+            }
+            webChromeClient = object : WebChromeClient() {
+                override fun onPermissionRequest(request: PermissionRequest) {
+                    val origin = request.origin
+                    if (!OratoryMedia.allowsCapture(origin?.scheme, origin?.host, request.resources, PermissionRequest.RESOURCE_AUDIO_CAPTURE)) {
+                        request.deny()
+                        return
+                    }
+                    if (ContextCompat.checkSelfPermission(this@OratoryActivity, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
+                        request.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE))
+                    } else {
+                        pendingMic?.deny()
+                        pendingMic = request
+                        askMic.launch(Manifest.permission.RECORD_AUDIO)
+                    }
+                }
+
+                override fun onPermissionRequestCanceled(request: PermissionRequest) {
+                    if (pendingMic === request) pendingMic = null
                 }
             }
         }
@@ -91,9 +157,109 @@ class OratoryActivity : ComponentActivity() {
         view.evaluateJavascript("if(window.refresh){refresh();wake()}", null)
     }
 
+    private fun toScene(script: String) {
+        if (!isDestroyed) view.evaluateJavascript(script, null)
+    }
+
+    private fun pickBackdrop() {
+        if (picking) return
+        picking = true
+        runCatching { pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }
+            .onFailure {
+                picking = false
+                toScene("window.onCustomBackdropError&&onCustomBackdropError()")
+            }
+    }
+
+    private fun removeBackdrop() {
+        lifecycleScope.launch {
+            withContext(Dispatchers.IO) { File(backdropDir, CUSTOM_FILE).delete() }
+            toScene("window.onCustomBackdrop&&onCustomBackdrop(0)")
+        }
+    }
+
+    /** Decodes off the main thread, scales the long side to 2048 px and saves a JPEG atomically. */
+    private fun importBackdrop(uri: Uri) {
+        lifecycleScope.launch {
+            val saved = withContext(Dispatchers.IO) { runCatching { saveBackdrop(uri) }.getOrNull() }
+            toScene(
+                if (saved != null) "window.onCustomBackdrop&&onCustomBackdrop($saved)"
+                else "window.onCustomBackdropError&&onCustomBackdropError()"
+            )
+        }
+    }
+
+    private fun saveBackdrop(uri: Uri): Long {
+        val bitmap = (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) decodeModern(uri) else decodeLegacy(uri))
+            ?: error("unreadable image")
+        val dir = backdropDir.apply { mkdirs() }
+        val tmp = File(dir, "$CUSTOM_FILE.tmp")
+        try {
+            FileOutputStream(tmp).use { out ->
+                check(bitmap.compress(Bitmap.CompressFormat.JPEG, 88, out)) { "JPEG encoding failed" }
+                out.fd.sync()
+            }
+        } catch (e: Throwable) {
+            tmp.delete()
+            throw e
+        } finally {
+            bitmap.recycle()
+        }
+        if (!tmp.renameTo(File(dir, CUSTOM_FILE))) {
+            tmp.delete()
+            error("could not replace the saved image")
+        }
+        return System.currentTimeMillis()
+    }
+
+    /** ImageDecoder applies the EXIF orientation and scales while decoding. */
+    @RequiresApi(Build.VERSION_CODES.P)
+    private fun decodeModern(uri: Uri): Bitmap =
+        ImageDecoder.decodeBitmap(ImageDecoder.createSource(contentResolver, uri)) { decoder, info, _ ->
+            val (w, h) = OratoryMedia.targetSize(info.size.width, info.size.height)
+            if (w != info.size.width || h != info.size.height) decoder.setTargetSize(w, h)
+            decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
+        }
+
+    /** Android 7–8: subsample while decoding, then scale and turn by the EXIF orientation. */
+    private fun decodeLegacy(uri: Uri): Bitmap? {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        val opened = contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds); true } ?: false
+        if (!opened || bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+        val options = BitmapFactory.Options().apply { inSampleSize = OratoryMedia.sampleSize(bounds.outWidth, bounds.outHeight) }
+        val decoded = contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) } ?: return null
+        val orientation = runCatching {
+            contentResolver.openInputStream(uri)?.use {
+                ExifInterface(it).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
+            }
+        }.getOrNull() ?: ExifInterface.ORIENTATION_NORMAL
+        val matrix = Matrix()
+        when (orientation) {
+            ExifInterface.ORIENTATION_FLIP_HORIZONTAL -> matrix.setScale(-1f, 1f)
+            ExifInterface.ORIENTATION_ROTATE_180 -> matrix.setRotate(180f)
+            ExifInterface.ORIENTATION_FLIP_VERTICAL -> { matrix.setRotate(180f); matrix.postScale(-1f, 1f) }
+            ExifInterface.ORIENTATION_TRANSPOSE -> { matrix.setRotate(90f); matrix.postScale(-1f, 1f) }
+            ExifInterface.ORIENTATION_ROTATE_90 -> matrix.setRotate(90f)
+            ExifInterface.ORIENTATION_TRANSVERSE -> { matrix.setRotate(-90f); matrix.postScale(-1f, 1f) }
+            ExifInterface.ORIENTATION_ROTATE_270 -> matrix.setRotate(-90f)
+        }
+        val (w, h) = OratoryMedia.targetSize(decoded.width, decoded.height)
+        if (w != decoded.width || h != decoded.height) matrix.postScale(w.toFloat() / decoded.width, h.toFloat() / decoded.height)
+        if (matrix.isIdentity) return decoded
+        val out = Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, matrix, true)
+        if (out !== decoded) decoded.recycle()
+        return out
+    }
+
     override fun onDestroy() {
+        pendingMic?.deny()
+        pendingMic = null
         (view.parent as? android.view.ViewGroup)?.removeView(view)
         view.destroy()
         super.onDestroy()
+    }
+
+    private companion object {
+        const val CUSTOM_FILE = "custom.jpg"
     }
 }

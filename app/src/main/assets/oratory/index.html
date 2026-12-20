@@ -86,9 +86,16 @@ fieldset.channel{border:1px solid #ffffff24;border-radius:18px;padding:4px 12px 
 #gallery header{padding:12px 16px 4px;margin:0}
 #gallery h2{margin:0;font-size:20px}
 #find{display:block;width:calc(100% - 32px);margin:6px 16px;border-radius:24px;padding:0 16px;min-height:46px;background:#0b1626;color:inherit;border:1px solid #ffffff38;font:inherit}
-#chips{display:flex;gap:6px;overflow-x:auto;padding:6px 16px;scrollbar-width:none;flex:none}
-#chips button{flex:none;min-height:40px;padding:0 14px;font-size:14px}
-#chips button[aria-pressed=true]{background:#e5b85e;color:#10213a;border-color:#e5b85e;font-weight:600}
+#filters{display:flex;flex-wrap:wrap;gap:6px;padding:6px 16px;flex:none}
+#filters select{flex:1 1 92px;width:auto;min-width:0;min-height:44px;padding:0 10px;font-size:14px}
+#filters button{flex:none;min-height:44px;padding:0 12px;font-size:14px}
+#favs[aria-pressed=true]{background:#e5b85e;color:#10213a;border-color:#e5b85e;font-weight:600}
+#filters select.dim{opacity:.55}
+.card .drop{position:absolute;top:4px;right:4px;min-width:44px;height:44px;min-height:44px;padding:0 12px;border-radius:22px;background:#0d1827d9;font-size:20px;line-height:1}
+.card .drop[data-armed]{font-size:14px;background:#5a1f1f;border-color:#e8a3a3}
+#lamp #smoke{pointer-events:none}
+body.moving #lamp{cursor:grabbing}
+#resetPos{margin:6px 0 4px}
 #count{padding:2px 16px 6px;font-size:13px;color:#b9c4d4;margin:0}
 #grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;padding:4px 16px 28px;align-content:start;list-style:none;margin:0}
 .card{position:relative;min-width:0}
@@ -109,7 +116,8 @@ fieldset.channel{border:1px solid #ffffff24;border-radius:18px;padding:4px 12px 
 @media(orientation:landscape){#gallery{height:94dvh;max-height:94dvh}#grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
 </style>
 <main><div id="art"></div><div id="veil"></div>
-<div id="lamp" role="button" tabindex="0" aria-label="Apagar vela"><canvas id="wax" width="760" height="1140"></canvas><canvas id="fire" width="760" height="1140"></canvas></div></main>
+<div id="lamp" role="button" tabindex="0" aria-label="Apagar vela" aria-describedby="lampHelp"><canvas id="wax" width="760" height="1140"></canvas><canvas id="fire" width="760" height="1140"></canvas><canvas id="smoke" width="760" height="1140"></canvas></div></main>
+<p id="lampHelp" hidden></p>
 <div id="top"><a id="exit" href="/exit" aria-label="Salir">‹</a><img alt="Catholic1" src="logo.webp"><span>Mi oratorio</span></div><div id="controls"><button id="swap" aria-label="Cambiar vela"><svg viewBox="0 0 24 24"><path d="M12 2Q6 10 12 10Q18 10 12 2ZM7 13h10v8H7zM4 21h16"/></svg></button><button id="toggle">Apagar</button><button id="sound" aria-label="Sonido" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q3 4 0 8M19 5q6 7 0 14"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg></button><button id="choose"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span data-t="ambient">Ambiente</span></button></div>
 <div id="notice" role="status"></div><div id="time" hidden></div><div id="warning" role="alert" hidden></div>
 <dialog id="options" aria-labelledby="optionsTitle">
@@ -129,6 +137,11 @@ fieldset.channel{border:1px solid #ffffff24;border-radius:18px;padding:4px 12px 
 <label><span data-t="size">Tamaño</span><input id="size" type="range" min="65" max="118" value="100"></label>
 <label><span data-t="air">Brisa</span><input id="air" type="range" value="58"></label>
 <label class="check"><span data-t="still">Llama quieta</span><input id="still" type="checkbox"></label>
+<label class="check"><span data-t="motion">Responder al movimiento</span><input id="motion" type="checkbox" checked></label>
+<label class="check"><span data-t="blow">Apagar soplando</span><input id="blow" type="checkbox"></label>
+<p class="note" data-t="blowNote">Usa el micrófono solo para detectar el soplido; no se graba nada.</p>
+<p class="note" id="blowMsg" role="status" hidden></p>
+<button id="resetPos" data-t="resetPos">Restablecer posición</button>
 </details>
 </section>
 <section class="group">
@@ -170,7 +183,7 @@ fieldset.channel{border:1px solid #ffffff24;border-radius:18px;padding:4px 12px 
 <dialog id="gallery" aria-labelledby="galleryTitle">
 <header><h2 id="galleryTitle" data-t="galleryTitle">Elegir fondo</h2><button id="galleryClose" data-t="done">Listo</button></header>
 <input id="find" type="search" autocomplete="off" enterkeyhint="search">
-<div id="chips" role="group"></div>
+<div id="filters"><select id="cat"></select><button id="favs" aria-pressed="false"><span aria-hidden="true">★ </span><span data-t="favs">Favoritos</span></button><button id="custom" data-t="custom">Personalizar</button></div>
 <p id="count" role="status"></p>
 <ul id="grid"></ul>
 </dialog>

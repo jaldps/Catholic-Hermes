@@ -13,3 +13,5 @@ com.example.WidgetStyleTest
 com.example.WidgetStartupRefreshTest
 # Mejora 2 · reloj con avisos
 com.example.ClockWidgetObservancesTest
+# 4 y 5 · Mi oratorio: tamaño de «Mi imagen» y micrófono solo para la escena.
+com.example.OratoryMediaTest
