@@ -59,6 +59,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
+import com.example.ui.screens.journalShowsGranted
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -503,5 +504,39 @@ class JournalTemptationInteractionTest {
         compose.runOnIdle { focus.value = SpiritualFocus.PRACTICES }
         compose.waitForIdle()
         assertFalse(windowSecure())
+    }
+
+    @Test fun grantedIsOfferedForIntentionsAndHistoricalMarksStay() {
+        // A04 step 4: «Concedida» belongs to intentions; an older mark on another category is kept and can be removed.
+        assertTrue(journalShowsGranted("Intención", false))
+        assertFalse(journalShowsGranted("Examen", false))
+        assertFalse(journalShowsGranted("Agradecimiento", false))
+        assertTrue(journalShowsGranted("Agradecimiento", true))
+        val repo = CatholicDataRepository(context).apply { setLanguage(AppLanguage.ES); repository = this }
+        val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java).allowMainThreadQueries().build().also { database = it }
+        val tts = LiturgicalTtsManager(context).also { narration = it }
+        val ids = runBlocking {
+            listOf(
+                db.dao().insertJournalEntry(JournalEntryEntity(title = "Fictitious intention", category = "Intención", content = "")),
+                db.dao().insertJournalEntry(JournalEntryEntity(title = "Fictitious examen", category = "Examen", content = "")),
+                db.dao().insertJournalEntry(JournalEntryEntity(title = "Fictitious thanks", category = "Agradecimiento", content = "", isAnswered = true))
+            )
+        }
+        compose.setContent {
+            SanctaFidesTheme(reduceMotion = true) {
+                CompositionLocalProvider(LocalInspectionMode provides true) {
+                    SpiritualLifeScreen(repo, db.dao(), tts, AppLanguage.ES, focus = SpiritualFocus.JOURNAL)
+                }
+            }
+        }
+        waitFor("journal_granted_${ids[0]}")
+        assertFalse(exists("journal_granted_${ids[1]}"))
+        assertTrue(exists("journal_granted_${ids[2]}"))
+        // Unmarking the historical mark works and changes nothing else.
+        tag("journal_granted_${ids[2]}").performClick()
+        compose.waitUntil(10_000) { runBlocking { db.dao().getAllJournalEntries().first().single { it.id == ids[2] }.isAnswered.not() } }
+        val after = runBlocking { db.dao().getAllJournalEntries().first() }
+        assertEquals(3, after.size)
+        assertEquals("Agradecimiento", after.single { it.id == ids[2] }.category)
     }
 }

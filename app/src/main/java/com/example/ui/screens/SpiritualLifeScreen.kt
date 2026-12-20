@@ -186,6 +186,16 @@ private val JournalCategories = listOf(
     JournalCategory("Gracia", "Gracia", "Grace", "Graça", "Gracias", "Graces", "Graças")
 )
 
+/** A04 step 4: the key of the one category whose entries can be marked as granted. */
+private const val JournalIntentionKey = "Intención"
+
+/**
+ * A04 step 4: «Concedida» belongs to intentions. An entry of another category keeps a mark it already has
+ * (historical marks are neither reinterpreted nor erased) and can still unmark it, but cannot gain a new one.
+ */
+internal fun journalShowsGranted(category: String, isAnswered: Boolean): Boolean =
+    category == JournalIntentionKey || isAnswered
+
 /** Falls back to the stored value, so a category from an older build still reads. */
 private fun journalCategoryLabel(key: String, language: AppLanguage): String =
     JournalCategories.firstOrNull { it.key == key }
@@ -541,7 +551,7 @@ private fun SpiritualHub(
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             AppSectionHeader(
                                 language.pick("Diario", "Journal", "Diário"),
-                                if (!entries.isNullOrEmpty()) journalCountLine(entries.size, granted, language) else null,
+                                if (!entries.isNullOrEmpty()) journalCountLine(entries.size, granted, language, entries.any { journalShowsGranted(it.category, it.isAnswered) }) else null,
                                 Modifier.weight(1f)
                             )
                             if (!entries.isNullOrEmpty()) AppPrimaryCapsule(
@@ -688,7 +698,7 @@ private fun SpiritualHub(
                     if (!entries.isNullOrEmpty()) {
                         Spacer(Modifier.height(2.dp))
                         Text(
-                            journalCountLine(entries.size, granted, language),
+                            journalCountLine(entries.size, granted, language, entries.any { journalShowsGranted(it.category, it.isAnswered) }),
                             style = styles.footnote,
                             color = p.textSecondary
                         )
@@ -777,7 +787,14 @@ private fun SpiritualHub(
     }
 }
 
-private fun journalCountLine(count: Int, granted: Int, language: AppLanguage): String = language.pick(
+private fun journalCountLine(count: Int, granted: Int, language: AppLanguage, showGranted: Boolean = true): String =
+    if (!showGranted) language.pick(
+        "$count ${if (count == 1) "entrada" else "entradas"}",
+        "$count ${if (count == 1) "entry" else "entries"}",
+        "$count ${if (count == 1) "entrada" else "entradas"}"
+    ) else journalCountLineWithGranted(count, granted, language)
+
+private fun journalCountLineWithGranted(count: Int, granted: Int, language: AppLanguage): String = language.pick(
     "$count ${if (count == 1) "entrada" else "entradas"} · $granted ${if (granted == 1) "gracia concedida" else "gracias concedidas"}",
     "$count ${if (count == 1) "entry" else "entries"} · $granted ${if (granted == 1) "grace granted" else "graces granted"}",
     "$count ${if (count == 1) "entrada" else "entradas"} · $granted ${if (granted == 1) "graça concedida" else "graças concedidas"}"
@@ -910,7 +927,9 @@ private fun JournalEntryCard(
             }
             Spacer(Modifier.height(14.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                GrantedToggle(entry.isAnswered, language, onToggleAnswered, Modifier.weight(1f))
+                if (journalShowsGranted(entry.category, entry.isAnswered)) {
+                    GrantedToggle(entry.isAnswered, language, onToggleAnswered, Modifier.weight(1f).testTag("journal_granted_${entry.id}"))
+                } else Spacer(Modifier.weight(1f))
                 AppGlassIconButton(
                     icon = Icons.Outlined.Delete,
                     contentDescription = deleteLabel,
