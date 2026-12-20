@@ -49,6 +49,8 @@ class ReminderStore(
     private fun enabledKey(id: String) = booleanPreferencesKey("rem_enabled_$id")
     private fun timeKey(id: String) = stringPreferencesKey("rem_time_$id")
     private fun calendarEventKey(id: String) = longPreferencesKey("rem_gcal_event_$id")
+    private fun styleKey(id: String) = stringPreferencesKey("rem_style_$id")
+    private fun noticeStyleKey(typeId: String) = stringPreferencesKey("notice_style_$typeId")
 
     private val _readFailure = MutableStateFlow(false)
     val readFailure = _readFailure.asStateFlow()
@@ -89,6 +91,32 @@ class ReminderStore(
     suspend fun setTime(id: String, hour: Int, minute: Int) {
         require(hour in 0..23 && minute in 0..59)
         dataStore.edit { it[timeKey(id)] = "%02d:%02d".format(java.util.Locale.ROOT, hour, minute) }
+    }
+
+    /**
+     * Discreet (notification) or intrusive (full-screen window) per daily reminder. Every reminder is discreet until
+     * the person chooses otherwise; an unreadable store also reads as discreet.
+     */
+    val styles: Flow<Map<String, ReminderStyle>> = safeData
+        .map { prefs -> ReminderCatalog.DEFAULTS.associate { r -> r.id to ReminderStyle.fromId(prefs[styleKey(r.id)]) } }
+
+    suspend fun setStyle(id: String, style: ReminderStyle) {
+        dataStore.edit { it[styleKey(id)] = style.id }
+    }
+
+    /**
+     * The same choice for the tracked notices that are devotions (novena day, evening Rosary, night examination,
+     * reading plan day), keyed by [com.example.data.notices.NoticeType.id]. Stored here, beside the notices' own
+     * switches, so the backup's «reminders» group carries it.
+     */
+    val noticeStyles: Flow<Map<String, ReminderStyle>> = safeData
+        .map { prefs ->
+            com.example.data.notices.NoticeType.entries.filter { it.offersFullScreen }
+                .associate { type -> type.id to ReminderStyle.fromId(prefs[noticeStyleKey(type.id)]) }
+        }
+
+    suspend fun setNoticeStyle(typeId: String, style: ReminderStyle) {
+        dataStore.edit { it[noticeStyleKey(typeId)] = style.id }
     }
 
     /**

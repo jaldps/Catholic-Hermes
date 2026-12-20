@@ -15,3 +15,9 @@ com.example.WidgetStartupRefreshTest
 com.example.ClockWidgetObservancesTest
 # 4 y 5 · Mi oratorio: tamaño de «Mi imagen» y micrófono solo para la escena.
 com.example.OratoryMediaTest
+# Mejora 1 · avisos intrusivos
+com.example.PrayerAlertTest
+com.example.NoticeBackupTest
+com.example.BackupCoreTest
+com.example.ReminderRescheduleCoalescingTest
+com.example.RemindersLandscapeL6Test

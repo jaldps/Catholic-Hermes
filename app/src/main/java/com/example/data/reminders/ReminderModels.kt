@@ -52,6 +52,20 @@ data class DevotionReminder(
     }
 }
 
+/**
+ * How a reminder reaches the person: the ordinary notification ([DISCREET], the default, so nobody sees a change
+ * without asking for it) or a full-screen window over everything until it is closed ([INTRUSIVE]).
+ * [id] is the stored value (`rem_style_<id>`, `notice_style_<type>`), so it never changes.
+ */
+enum class ReminderStyle(val id: String) {
+    DISCREET("discreet"),
+    INTRUSIVE("intrusive");
+
+    companion object {
+        fun fromId(id: String?): ReminderStyle = entries.firstOrNull { it.id == id } ?: DISCREET
+    }
+}
+
 /** Persisted user choice for one reminder. */
 data class ReminderPref(
     val enabled: Boolean,
@@ -121,6 +135,12 @@ object ReminderCatalog {
             titleEs = "Ritual de la noche", titleEn = "Night ritual", titlePt = "Ritual da noite",
             bodyEs = "Es hora del ritual de la noche.", bodyEn = "Time for the night ritual.", bodyPt = "Hora do ritual da noite.",
             defaultHour = 21, defaultMinute = 30,
+        ),
+        DevotionReminder(
+            id = "rosary",
+            titleEs = "Santo Rosario", titleEn = "Holy Rosary", titlePt = "Santo Rosário",
+            bodyEs = "Es hora del Santo Rosario.", bodyEn = "Time for the Holy Rosary.", bodyPt = "Hora do Santo Rosário.",
+            defaultHour = 20, defaultMinute = 0,
         ),
         DevotionReminder(
             id = "daily_reading",

@@ -86,6 +86,8 @@ import com.example.data.reminders.ReminderCatalog
 import com.example.data.reminders.ReminderPref
 import com.example.data.reminders.ReminderScheduler
 import com.example.data.reminders.ReminderStore
+import com.example.data.reminders.ReminderStyle
+import com.example.ui.alerts.PrayerAlerts
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.appWindowSize
@@ -162,6 +164,8 @@ fun RemindersScreen(
         store.novena.collect { value = true to it }
     }
     val calendarEvents by store.calendarEvents.collectAsState(initial = emptyMap())
+    val reminderStyles by store.styles.collectAsState(initial = emptyMap())
+    var overlayExplainer by rememberSaveable { mutableStateOf(false) }
 
     val title = lang.pick3("Recordatorios", "Reminders", "Lembretes")
     val fullTitle = lang.pick3("Recordatorios de oración", "Prayer reminders", "Lembretes de oração")
@@ -360,6 +364,7 @@ fun RemindersScreen(
                                 enabled = pref?.enabled ?: false,
                                 loaded = prefs != null && !readFailure,
                                 inCalendar = reminder.id in calendarEvents,
+                                intrusive = reminderStyles[reminder.id] == ReminderStyle.INTRUSIVE,
                                 lang = lang,
                                 onOpen = { if (!readFailure) sheetForId = reminder.id },
                                 onToggle = { onToggle(reminder, it) },
@@ -497,6 +502,7 @@ fun RemindersScreen(
                             enabled = pref?.enabled ?: false,
                             loaded = prefs != null && !readFailure,
                             inCalendar = reminder.id in calendarEvents,
+                            intrusive = reminderStyles[reminder.id] == ReminderStyle.INTRUSIVE,
                             lang = lang,
                             onOpen = { if (!readFailure) sheetForId = reminder.id },
                             onToggle = { onToggle(reminder, it) },
@@ -647,6 +653,35 @@ fun RemindersScreen(
                 NotificationPreview(open.title(languageCode), open.body(languageCode), clock(hour, minute, is24h, lang))
                 Spacer(Modifier.height(18.dp))
             }
+            val style = reminderStyles[open.id] ?: ReminderStyle.DISCREET
+            AlertStyleChoice(lang = lang, style = style, onSelect = { chosen ->
+                if (readFailure) return@AlertStyleChoice
+                // Saved at once, whether or not Android's permission is granted yet.
+                com.example.data.persistence.PersonalDataCommands.submit("reminders") { store.setStyle(open.id, chosen) }
+                if (chosen == ReminderStyle.INTRUSIVE && !PrayerAlerts.canDrawOverlays(context)) overlayExplainer = true
+            })
+            if (style == ReminderStyle.INTRUSIVE) {
+                Column(Modifier.padding(horizontal = design.spacing.gutter)) {
+                    Spacer(Modifier.height(12.dp))
+                    AppSecondaryCapsule(
+                        label = lang.pick3("Probar aviso intrusivo", "Try full-screen alert", "Testar aviso em tela cheia"),
+                        onClick = {
+                            val shown = runCatching {
+                                PrayerAlerts.present(app, open.id, open.title(languageCode), clock(hour, minute, is24h, lang),
+                                    open.body(languageCode), languageCode)
+                            }.getOrNull()
+                            if (shown != PrayerAlerts.Shown.WINDOW) toast = lang.pick3(
+                                "Sin «Mostrar sobre otras apps», el aviso llega como notificación a pantalla completa con el teléfono bloqueado.",
+                                "Without “Display over other apps”, the alert arrives as a full-screen notification when the phone is locked.",
+                                "Sem “Sobrepor a outros apps”, o aviso chega como notificação em tela cheia com o celular bloqueado."
+                            )
+                        },
+                        fillWidth = true,
+                        tag = "reminder_try_intrusive"
+                    )
+                }
+            }
+            Spacer(Modifier.height(18.dp))
             AppListGroup {
                 AppListRow(
                     title = if (open.id in calendarEvents) lang.pick3("Actualizar en Google Calendar", "Update in Google Calendar", "Atualizar no Google Calendar")
@@ -675,6 +710,8 @@ fun RemindersScreen(
             }
         }
     }
+
+    if (overlayExplainer) OverlayPermissionSheet(lang) { overlayExplainer = false }
 
     // ---- calendar failure / permission denied.
     val error = gcalError
@@ -705,15 +742,18 @@ private fun ReminderRow(
     enabled: Boolean,
     loaded: Boolean,
     inCalendar: Boolean,
+    intrusive: Boolean,
     lang: AppLanguage,
     onOpen: () -> Unit,
     onToggle: (Boolean) -> Unit,
     position: GroupPosition
 ) {
     val title = reminder.title(languageCode)
-    val subtitle = if (inCalendar) {
-        "$time · " + lang.pick3("En tu calendario", "In your calendar", "No seu calendário")
-    } else time
+    val subtitle = listOfNotNull(
+        time,
+        if (intrusive) intrusiveStyleLabel(lang) else null,
+        if (inCalendar) lang.pick3("En tu calendario", "In your calendar", "No seu calendário") else null
+    ).joinToString(" · ")
     AppGroupedRow(
         title = title,
         subtitle = subtitle,
@@ -747,6 +787,7 @@ private fun LandscapeReminderRow(
     enabled: Boolean,
     loaded: Boolean,
     inCalendar: Boolean,
+    intrusive: Boolean,
     lang: AppLanguage,
     onOpen: () -> Unit,
     onToggle: (Boolean) -> Unit,
@@ -781,7 +822,7 @@ private fun LandscapeReminderRow(
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = reminder.title(languageCode),
+                        text = if (intrusive) reminder.title(languageCode) + " · " + intrusiveStyleLabel(lang) else reminder.title(languageCode),
                         style = styles.subhead,
                         color = p.textSecondary,
                         maxLines = com.example.ui.design.appMaxLines(2),

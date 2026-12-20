@@ -171,7 +171,23 @@ object NoticeScheduler {
             progress?.novenaNotice, progress?.planNotice, settings.obligationFollowTransfer, settings.fridayPenance,
             if (type == NoticeType.FIRST_FRIDAY_SATURDAY) monthlySeries(app) else emptyMap())
         val message = NoticeSelector.select(type, today, notices, noticeContext, language) ?: return
+        if (type.offersFullScreen && styleOf(app, type) == com.example.data.reminders.ReminderStyle.INTRUSIVE) {
+            val pref = settings.pref(type)
+            com.example.ui.alerts.PrayerAlerts.present(
+                app, type.id, message.title,
+                com.example.ui.alerts.PrayerAlerts.timeLabel(app, pref.hour, pref.minute, language.code),
+                message.body, language.code,
+                openId = openId(message.type.id, message.action),
+                notificationId = requestCode(type)
+            )
+            return
+        }
         try { NotificationManagerCompat.from(app).notify(requestCode(type), buildNotification(app, message)) }
         catch (_: SecurityException) { /* Notifications can be declined independently. */ }
     }
+
+    /** The chosen style of a devotion notice; an unreadable choice is the discreet notification. */
+    private suspend fun styleOf(app: Context, type: NoticeType): com.example.data.reminders.ReminderStyle =
+        runCatching { com.example.data.reminders.ReminderStore(app).noticeStyles.first()[type.id] }.getOrNull()
+            ?: com.example.data.reminders.ReminderStyle.DISCREET
 }

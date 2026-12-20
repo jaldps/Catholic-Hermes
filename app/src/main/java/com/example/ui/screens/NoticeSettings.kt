@@ -50,6 +50,9 @@ import com.example.data.notices.NovenaNoticeData
 import com.example.data.notices.ObligationDays
 import com.example.data.notices.PlanNoticeData
 import com.example.data.persistence.PersonalDataCommands
+import com.example.data.reminders.ReminderStyle
+import com.example.ui.alerts.PrayerAlerts
+import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.design.AppIconSlot
 import com.example.ui.design.AppIcons
 import com.example.ui.design.AppGroupedRow
@@ -150,6 +153,10 @@ internal fun NoticeSettingsSection(
     val app = context.applicationContext
     val store = remember(app) { NoticeStore(app) }
     val settings by store.settings.collectAsState(initial = null)
+    // Devotion notices may also arrive as a full-screen window; the choice lives beside the daily reminders' styles.
+    val styleStore = remember(app) { com.example.data.reminders.ReminderStore(app) }
+    val noticeStyles by styleStore.noticeStyles.collectAsState(initial = emptyMap())
+    var overlayExplainer by remember { mutableStateOf(false) }
     val is24h = com.example.ui.components.rememberClock24Hour()
     var sheetFor by remember { mutableStateOf<NoticeType?>(null) }
     var obligationSheet by rememberSaveable { mutableStateOf(false) }
@@ -191,9 +198,10 @@ internal fun NoticeSettingsSection(
                         else lang.pick3("$chosen ${if (chosen == 1) "día elegido" else "días elegidos"}", "$chosen ${if (chosen == 1) "day" else "days"} chosen",
                             "$chosen ${if (chosen == 1) "dia escolhido" else "dias escolhidos"}")
                     } else noticeCadence(type, lang)
+                    val fullScreen = noticeStyles[type.id] == ReminderStyle.INTRUSIVE
                     NoticeRow(
                         title = noticeTitle(type, lang),
-                        subtitle = "$time · $cadence",
+                        subtitle = if (fullScreen) "$time · ${intrusiveStyleLabel(lang)} · $cadence" else "$time · $cadence",
                         enabled = pref?.enabled == true,
                         loaded = settings?.available == true,
                         tag = type.id,
@@ -290,6 +298,37 @@ internal fun NoticeSettingsSection(
                     Box(Modifier.testTag("notice_preview")) { NotificationPreview(message.title, message.body, clock(hour, minute, is24h, lang)) }
                 }
                 Spacer(Modifier.height(18.dp))
+            }
+            if (open.offersFullScreen) {
+                val style = noticeStyles[open.id] ?: ReminderStyle.DISCREET
+                AlertStyleChoice(lang = lang, style = style, onSelect = { chosen ->
+                    // Saved at once, whether or not Android's permission is granted yet.
+                    PersonalDataCommands.submit("reminders") { styleStore.setNoticeStyle(open.id, chosen) }
+                    if (chosen == ReminderStyle.INTRUSIVE && !PrayerAlerts.canDrawOverlays(context)) overlayExplainer = true
+                })
+                if (style == ReminderStyle.INTRUSIVE) {
+                    Column(Modifier.padding(horizontal = design.spacing.gutter)) {
+                        Spacer(Modifier.height(12.dp))
+                        AppSecondaryCapsule(
+                            label = lang.pick3("Probar aviso intrusivo", "Try full-screen alert", "Testar aviso em tela cheia"),
+                            onClick = {
+                                runCatching {
+                                    PrayerAlerts.present(
+                                        app, open.id, preview?.title ?: noticeTitle(open, lang), clock(hour, minute, is24h, lang),
+                                        preview?.body ?: noticeCadence(open, lang), lang.code,
+                                        openId = NoticeScheduler.openId(open.id, preview?.action ?: "HOME"),
+                                        notificationId = "notice_${open.id}".hashCode()
+                                    )
+                                }
+                            },
+                            fillWidth = true,
+                            tag = "notice_try_intrusive"
+                        )
+                    }
+                }
+                Spacer(Modifier.height(18.dp))
+            }
+            Column(Modifier.padding(horizontal = design.spacing.gutter)) {
                 AppPrimaryCapsule(
                     label = lang.pick3("Guardar", "Save", "Salvar"),
                     onClick = {
@@ -312,6 +351,8 @@ internal fun NoticeSettingsSection(
             }
         }
     }
+
+    if (overlayExplainer) OverlayPermissionSheet(lang) { overlayExplainer = false }
 
     if (obligationSheet && current != null) {
         var chosen by remember { mutableStateOf(current.obligationDays) }
