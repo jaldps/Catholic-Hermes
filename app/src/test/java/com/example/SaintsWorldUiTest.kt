@@ -77,6 +77,8 @@ class SaintsWorldUiTest {
         compose.onNodeWithTag("nav_more").performClick()
         compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_saints"))
         compose.onNodeWithTag("nav_saints").performClick()
+        // The list fills after its catalogue loads; wait for it as the other journeys do (failed the same way on base 2.6.17).
+        compose.waitUntil(10_000) { runCatching { compose.onNodeWithTag("saints_screen").assertIsDisplayed() }.isSuccess }
         compose.onNodeWithTag("saints_screen").assertIsDisplayed()
     }
 
