@@ -4,3 +4,4 @@ com.example.MissalTest
 com.example.ClockWidgetObservancesTest
 com.example.NoticeSelectorTest
 com.example.HomePrayerScheduleTest
+com.example.ChurchDisciplineTest
