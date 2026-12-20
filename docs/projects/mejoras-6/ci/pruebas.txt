@@ -1,0 +1,13 @@
+# Clases de prueba que ejecuta .github/workflows/mejoras-check.yml en ramas ext/mejoras-**.
+# Una por línea, con el nombre completo. Solo las de las mejoras y las que su cambio puede afectar.
+# Nunca la suite completa (AGENTS.md).
+# Línea base: recordatorios, avisos y widgets existentes.
+com.example.ReminderSchedulingTest
+com.example.ReminderReliabilityRegressionTest
+com.example.ReminderIntentTest
+com.example.RemindersTest
+com.example.NoticeSchedulingTest
+com.example.WidgetRemoteViewsTest
+com.example.ClockWidgetReviewTest
+com.example.WidgetStyleTest
+com.example.WidgetStartupRefreshTest

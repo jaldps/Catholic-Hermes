@@ -1,0 +1,181 @@
+# Checks the six improvements of docs/projects/mejoras-6 on their own branches (ext/mejoras-*).
+# It compiles the app, runs only the test classes listed in docs/projects/mejoras-6/ci/pruebas.txt,
+# runs the Mi oratorio scene checks and builds a «Catholic1 Lab» APK (package .perflab, signed with a
+# throwaway key created in this run) that installs beside the normal app. Nothing is published,
+# no secret is used and the release workflow is not touched.
+name: Mejoras check
+
+on:
+  push:
+    branches: ['ext/mejoras-**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mejoras-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v5
+      - name: Fetch the historical commit some novena tests compare against
+        run: git fetch --no-tags --depth=1 origin 7838a114f96aebc8aad767e7fc51cd514bb354da || true
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install Android SDK 36.1
+        run: |
+          sdk="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          sm=$(ls -d "$sdk"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$sm" --sdk_root="$sdk" --licenses >/dev/null || true
+          "$sm" --sdk_root="$sdk" "platforms;android-36.1" "build-tools;36.1.0"
+          echo "sdk.dir=$sdk" > local.properties
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compile app and unit tests
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon --no-configuration-cache \
+            -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" \
+            :app:compileDebugKotlin :app:compileDebugUnitTestKotlin
+      - uses: actions/cache@v4
+        with:
+          path: ~/.m2/repository/org/robolectric
+          key: robolectric-android-all-4.16.1-v1
+      - name: Prefetch Robolectric Android runtimes
+        run: |
+          # Robolectric's own downloader is refused by Maven Central on runners, while
+          # Gradle resolves the same artifacts fine: resolve them with Gradle and place
+          # them where Robolectric looks first (the local Maven repository).
+          mkdir -p "$RUNNER_TEMP/rfetch"
+          cat > "$RUNNER_TEMP/rfetch/settings.gradle" <<'G'
+          rootProject.name = 'rfetch'
+          G
+          cat > "$RUNNER_TEMP/rfetch/build.gradle" <<'G'
+          repositories { mavenCentral() }
+          configurations { aa { transitive = false } }
+          dependencies {
+            ['14-robolectric-10818077-i7', '16-robolectric-13921718-i7', '9-robolectric-4913185-2-i7'].each {
+              aa "org.robolectric:android-all-instrumented:$it"
+            }
+          }
+          tasks.register('place') {
+            doLast {
+              def lenient = configurations.aa.resolvedConfiguration.lenientConfiguration
+              lenient.unresolvedModuleDependencies.each { println "unresolved ${it.selector}" }
+              lenient.artifacts.each { a ->
+                def v = a.moduleVersion.id.version
+                def dir = new File(System.getProperty('user.home'), ".m2/repository/org/robolectric/android-all-instrumented/$v")
+                dir.mkdirs()
+                def jar = new File(dir, "android-all-instrumented-${v}.jar")
+                if (!jar.exists()) { java.nio.file.Files.copy(a.file.toPath(), jar.toPath()) }
+                new File(dir, "android-all-instrumented-${v}.pom").text = """<project><modelVersion>4.0.0</modelVersion><groupId>org.robolectric</groupId><artifactId>android-all-instrumented</artifactId><version>${v}</version></project>"""
+                println "placed ${jar} ${jar.length()}"
+              }
+            }
+          }
+          G
+          ./gradlew --no-daemon --no-configuration-cache -p "$RUNNER_TEMP/rfetch" place
+      - name: Targeted unit tests
+        run: |
+          list=docs/projects/mejoras-6/ci/pruebas.txt
+          args=$(grep -v '^\s*#' "$list" 2>/dev/null | grep -v '^\s*$' | sed 's/^/--tests /' | tr '\n' ' ')
+          if [ -z "$args" ]; then echo "No tests listed" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          echo "Running: $args"
+          run() {
+            ./gradlew --no-daemon --no-configuration-cache \
+              -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" \
+              :app:testDebugUnitTest $args 2>&1 | tee /tmp/tests.log
+            return ${PIPESTATUS[0]}
+          }
+          run && exit 0
+          # One retry only when Robolectric could not download its runtime.
+          if grep -q "Failed to fetch maven artifact" app/build/test-results/testDebugUnitTest/*.xml 2>/dev/null; then
+            sleep 30; run
+          else
+            exit 1
+          fi
+      - name: Test summary
+        if: always()
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, xml.etree.ElementTree as ET
+          rows = []
+          for f in sorted(glob.glob('app/build/test-results/testDebugUnitTest/*.xml')):
+              s = ET.parse(f).getroot()
+              rows.append((s.get('name'), s.get('tests'), s.get('failures'), s.get('errors'), s.get('skipped'), s.get('time')))
+              for c in s.iter('testcase'):
+                  for bad in list(c.findall('failure')) + list(c.findall('error')):
+                      print(f"FAILED {s.get('name')}.{c.get('name')}: {(bad.get('message') or '')[:300]}")
+          print('| Clase | Tests | Fallos | Errores | Omitidos | s |\n|---|---|---|---|---|---|')
+          for r in rows: print('| ' + ' | '.join(str(x) for x in r) + ' |')
+          PY
+          cat "$GITHUB_STEP_SUMMARY"
+      - name: Catholic1 Lab APK (throwaway key, this run only)
+        if: always()
+        run: |
+          pw=$(openssl rand -hex 24)
+          echo "::add-mask::$pw"
+          export PERF_LAB_STORE_PASSWORD="$pw"
+          keytool -genkeypair -keystore "$RUNNER_TEMP/perflab.keystore" -storetype PKCS12 \
+            -storepass "$pw" -keypass "$pw" -alias perflab -keyalg RSA -keysize 2048 -validity 3 \
+            -dname "CN=Catholic1 perf lab (throwaway)" -noprompt
+          ./gradlew --no-daemon --no-configuration-cache \
+            -Dorg.gradle.jvmargs="-Xmx4g -Dfile.encoding=UTF-8" \
+            -I tools/perf-lab/perf-lab.gradle -PperfLab=B -PperfLabKeystore="$RUNNER_TEMP/perflab.keystore" :app:assembleDebug
+          rm -f "$RUNNER_TEMP/perflab.keystore"
+          mkdir -p "$RUNNER_TEMP/lab"
+          cp app/build/outputs/apk/debug/app-debug.apk "$RUNNER_TEMP/lab/Catholic1-Lab-mejoras.apk"
+          sha256sum "$RUNNER_TEMP/lab/Catholic1-Lab-mejoras.apk" | tee "$RUNNER_TEMP/lab/SHA256.txt"
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: catholic1-lab-mejoras
+          path: ${{ runner.temp }}/lab/
+          if-no-files-found: ignore
+          retention-days: 7
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: test-reports
+          path: |
+            app/build/test-results/testDebugUnitTest/*.xml
+            app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  oratory:
+    # Playwright 1.55 supports Chromium on Ubuntu 24.04, not on newer runner images.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Model and page checks
+        run: |
+          node tools/check_oratory_model.js
+          npm install --no-save --prefix "$RUNNER_TEMP/jsd" jsdom@24.1.3
+          NODE_PATH="$RUNNER_TEMP/jsd/node_modules" node tools/check_oratory_dom.js
+      - name: Chromium checks and screenshots
+        env:
+          ORATORY_SHOTS: ${{ runner.temp }}/oratory-shots
+        run: |
+          pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+          python tools/check_oratory.py
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: oratory-screenshots
+          path: ${{ runner.temp }}/oratory-shots
+          if-no-files-found: ignore
