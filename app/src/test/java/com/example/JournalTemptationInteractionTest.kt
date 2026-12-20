@@ -8,6 +8,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertHeightIsAtLeast
@@ -538,5 +539,55 @@ class JournalTemptationInteractionTest {
         val after = runBlocking { db.dao().getAllJournalEntries().first() }
         assertEquals(3, after.size)
         assertEquals("Agradecimiento", after.single { it.id == ids[2] }.category)
+    }
+
+    private class FailingUpdateDao(private val delegate: SanctaFidesDao) : SanctaFidesDao by delegate {
+        override suspend fun updateJournalEntry(entry: JournalEntryEntity) { throw java.io.IOException("Fictitious write failure") }
+    }
+
+    private fun editScreen(failing: Boolean): Pair<SanctaFidesDao, JournalEntryEntity> {
+        val repo = CatholicDataRepository(context).apply { setLanguage(AppLanguage.ES); repository = this }
+        val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java).allowMainThreadQueries().build().also { database = it }
+        val tts = LiturgicalTtsManager(context).also { narration = it }
+        val id = runBlocking {
+            db.dao().insertJournalEntry(JournalEntryEntity(title = "Fictitious title", category = "Intención", content = "Fictitious body",
+                timestamp = 1_700_000_000_000L, isAnswered = true, answeredNotes = "Fictitious note"))
+        }
+        val original = runBlocking { db.dao().getAllJournalEntries().first().single { it.id == id } }
+        val dao: SanctaFidesDao = if (failing) FailingUpdateDao(db.dao()) else db.dao()
+        compose.setContent {
+            SanctaFidesTheme(reduceMotion = true) {
+                CompositionLocalProvider(LocalInspectionMode provides true) {
+                    SpiritualLifeScreen(repo, dao, tts, AppLanguage.ES, focus = SpiritualFocus.JOURNAL)
+                }
+            }
+        }
+        waitFor("journal_edit_$id")
+        tag("journal_edit_$id").performClick()
+        waitFor("journal_composer")
+        tag("journal_composer_heading").assertTextContains("Corregir entrada")
+        tag("journal_title_field").assertTextContains("Fictitious title")
+        tag("journal_title_field").performTextClearance()
+        tag("journal_title_field").performTextInput("Fictitious corrected title")
+        return db.dao() to original
+    }
+
+    @Test fun correctingAnEntryKeepsItsIdDateAndMark() {
+        val (dao, original) = editScreen(failing = false)
+        tag("journal_save_button").performClick()
+        compose.waitUntil(10_000) { runBlocking { dao.getAllJournalEntries().first().single().title == "Fictitious corrected title" } }
+        val saved = runBlocking { dao.getAllJournalEntries().first() }.single()
+        assertEquals(original.copy(title = "Fictitious corrected title"), saved)
+        compose.waitUntil(10_000) { !exists("journal_composer") }
+    }
+
+    @Test fun aFailedCorrectionIsVisibleAndCancelLeavesTheEntryAsItWas() {
+        val (dao, original) = editScreen(failing = true)
+        tag("journal_save_button").performClick()
+        waitFor("journal_save_error")
+        tag("journal_title_field").assertTextContains("Fictitious corrected title")
+        tag("journal_cancel_button").performClick()
+        compose.waitUntil(10_000) { !exists("journal_composer") }
+        assertEquals(original, runBlocking { dao.getAllJournalEntries().first() }.single())
     }
 }
