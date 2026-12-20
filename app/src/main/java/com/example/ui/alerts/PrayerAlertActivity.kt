@@ -1,0 +1,289 @@
+package com.example.ui.alerts
+
+import android.app.KeyguardManager
+import android.content.Context
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import android.view.WindowManager
+import androidx.activity.ComponentActivity
+import androidx.activity.OnBackPressedCallback
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
+import androidx.core.app.NotificationManagerCompat
+import com.example.data.models.AppLanguage
+import com.example.data.prefs.UserPreferences
+import com.example.data.prefs.UserPreferencesStore
+import com.example.data.reminders.ReminderScheduler
+import com.example.ui.design.AppCard
+import com.example.ui.design.AppPrimaryCapsule
+import com.example.ui.design.AppSecondaryCapsule
+import com.example.ui.design.rememberAssetBitmap
+import com.example.ui.screens.pick3
+import com.example.ui.theme.DesignLanguage
+import com.example.ui.theme.LocalAppDesign
+import com.example.ui.theme.LocalAppTextStyles
+import com.example.ui.theme.SanctaFidesTheme
+
+/** What one full-screen prayer alert shows, read from its intent ([PrayerAlerts.alertIntent]). */
+data class PrayerAlertModel(
+    val id: String,
+    val title: String,
+    val timeLabel: String,
+    val body: String,
+    val language: AppLanguage,
+    val openId: String,
+    val notificationId: Int,
+) {
+    companion object {
+        fun from(intent: Intent?): PrayerAlertModel? {
+            val id = intent?.getStringExtra(ReminderScheduler.EXTRA_ID) ?: return null
+            val title = intent.getStringExtra(ReminderScheduler.EXTRA_TITLE) ?: return null
+            return PrayerAlertModel(
+                id = id,
+                title = title,
+                timeLabel = intent.getStringExtra(PrayerAlerts.EXTRA_TIME).orEmpty(),
+                body = intent.getStringExtra(ReminderScheduler.EXTRA_BODY).orEmpty(),
+                language = AppLanguage.fromCode(intent.getStringExtra(ReminderScheduler.EXTRA_LANG).orEmpty()),
+                openId = intent.getStringExtra(PrayerAlerts.EXTRA_OPEN_ID) ?: id,
+                notificationId = intent.getIntExtra(PrayerAlerts.EXTRA_NOTIFICATION_ID, id.hashCode()),
+            )
+        }
+    }
+}
+
+/**
+ * The intrusive reminder: a window over everything, shown on the lock screen too, with a bundled painting behind a
+ * dark veil, the prayer's name and time, a supporting line from the app's own texts and two buttons. «Cerrar» (and
+ * Back) closes it; «Ir a la oración» opens the app on that prayer through the same intent as the notification.
+ * Either button takes the reminder's notification away.
+ */
+class PrayerAlertActivity : ComponentActivity() {
+    private var alert by mutableStateOf<PrayerAlertModel?>(null)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O_MR1) {
+            setShowWhenLocked(true)
+            setTurnScreenOn(true)
+        } else {
+            @Suppress("DEPRECATION")
+            window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WHEN_LOCKED or WindowManager.LayoutParams.FLAG_TURN_SCREEN_ON)
+        }
+        val model = PrayerAlertModel.from(intent)
+        if (model == null) {
+            finish()
+            return
+        }
+        alert = model
+        enableEdgeToEdge()
+        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
+            override fun handleOnBackPressed() = close()
+        })
+        val preferencesStore = UserPreferencesStore(applicationContext)
+        setContent {
+            val preferences by preferencesStore.preferences.collectAsState<UserPreferences, UserPreferences?>(initial = null)
+            val shown = alert ?: return@setContent
+            // The painting is dark under its veil, so the window always uses Catholic1's night palette; the person's
+            // text size, font and contrast choices still apply.
+            SanctaFidesTheme(
+                designLanguage = DesignLanguage.CATHOLIC1.id,
+                darkModeSetting = "DARK",
+                isSerif = preferences?.fontFamilyChoice == "SERIF",
+                fontScale = preferences?.fontSizeScale ?: 1f,
+                fontFamilyChoice = preferences?.fontFamilyChoice,
+                reduceMotion = com.example.ui.design.appReduceMotion(preferences?.reduceMotion ?: false),
+                reduceTransparency = preferences?.reduceTransparency ?: false,
+                highContrast = preferences?.highContrast ?: false,
+            ) {
+                PrayerAlertScreen(shown, onClose = ::close, onOpenPrayer = ::openPrayer)
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        PrayerAlertModel.from(intent)?.let { next ->
+            // A second alert replaces the first; its notification goes with it.
+            alert?.takeIf { it.notificationId != next.notificationId }?.let { cancelNotification(it) }
+            alert = next
+        }
+    }
+
+    private fun cancelNotification(model: PrayerAlertModel) {
+        runCatching { NotificationManagerCompat.from(this).cancel(model.notificationId) }
+    }
+
+    private fun close() {
+        alert?.let { cancelNotification(it) }
+        finish()
+    }
+
+    /** Tests only: the «Ir a la oración» action, without drawing the window. */
+    @androidx.annotation.VisibleForTesting
+    internal fun openPrayerForTest() = openPrayer()
+
+    private fun openPrayer() {
+        val model = alert ?: return finish()
+        cancelNotification(model)
+        // On the lock screen, ask for the unlock first; the app opens on the prayer right after it.
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val keyguard = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+            if (keyguard?.isKeyguardLocked == true) runCatching { keyguard.requestDismissKeyguard(this, null) }
+        }
+        runCatching { startActivity(ReminderScheduler.openIntent(this, model.openId)) }
+        finish()
+    }
+}
+
+/** The window's content; separate from the activity so it can be checked on its own. */
+@Composable
+fun PrayerAlertScreen(model: PrayerAlertModel, onClose: () -> Unit, onOpenPrayer: () -> Unit) {
+    val design = LocalAppDesign.current
+    val p = design.palette
+    val styles = LocalAppTextStyles.current
+    val lang = model.language
+    val line = remember(model.id, lang) { PrayerAlertContent.lineFor(model.id, lang.code) }
+    val background = rememberAssetBitmap(PrayerAlertContent.backgroundFor(model.id))
+    val spoken = if (model.timeLabel.isBlank()) model.title else "${model.title} · ${model.timeLabel}"
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(Color(0xFF0A1B33))
+            .testTag("prayer_alert")
+    ) {
+        if (background != null) {
+            // Decorative: the words below carry everything the painting suggests.
+            Image(background, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        }
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(
+                    Brush.verticalGradient(
+                        0f to Color.Black.copy(alpha = 0.30f),
+                        0.45f to Color.Black.copy(alpha = 0.55f),
+                        1f to Color.Black.copy(alpha = 0.88f)
+                    )
+                )
+        )
+        BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+            val viewport = maxHeight
+            Column(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+            ) {
+                // At least the screen's height, so the words sit low over the painting and scroll when they don't fit
+                // (large text, landscape).
+                Column(
+                    Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = viewport)
+                        .padding(horizontal = 28.dp, vertical = 24.dp),
+                    verticalArrangement = Arrangement.Bottom,
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Column(Modifier.widthIn(max = 560.dp).fillMaxWidth()) {
+                        Text(
+                            lang.pick3("Es hora de rezar", "Time to pray", "Hora de rezar"),
+                            style = styles.eyebrow,
+                            color = Color.White.copy(alpha = 0.82f)
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            model.title,
+                            style = styles.largeTitle,
+                            color = Color.White,
+                            modifier = Modifier
+                                .testTag("prayer_alert_title")
+                                .semantics {
+                                    heading()
+                                    contentDescription = spoken
+                                }
+                        )
+                        if (model.timeLabel.isNotBlank()) {
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                model.timeLabel,
+                                style = styles.title2,
+                                color = Color.White.copy(alpha = 0.9f),
+                                modifier = Modifier.testTag("prayer_alert_time")
+                            )
+                        }
+                        if (model.body.isNotBlank() && model.body != model.title) {
+                            Spacer(Modifier.height(8.dp))
+                            Text(model.body, style = styles.subhead, color = Color.White.copy(alpha = 0.86f),
+                                modifier = Modifier.testTag("prayer_alert_body"))
+                        }
+                        if (line != null) {
+                            Spacer(Modifier.height(18.dp))
+                            // The quoted words on an opaque reading surface, in the reading face, with their source.
+                            AppCard(Modifier.fillMaxWidth().testTag("prayer_alert_line")) {
+                                Text(line.text, style = styles.reading, color = p.textPrimary)
+                                Spacer(Modifier.height(8.dp))
+                                Text(line.source, style = styles.caption, color = p.textSecondary,
+                                    modifier = Modifier.testTag("prayer_alert_source"))
+                            }
+                        }
+                        Spacer(Modifier.height(24.dp))
+                        val openLabel = lang.pick3("Ir a la oración", "Go to the prayer", "Ir para a oração")
+                        val closeLabel = lang.pick3("Cerrar", "Close", "Fechar")
+                        AppPrimaryCapsule(
+                            label = openLabel,
+                            onClick = onOpenPrayer,
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .semantics { contentDescription = "$openLabel: ${model.title}" },
+                            tag = "prayer_alert_open"
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        AppSecondaryCapsule(
+                            label = closeLabel,
+                            onClick = onClose,
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .semantics { contentDescription = closeLabel },
+                            fillWidth = true,
+                            tag = "prayer_alert_close"
+                        )
+                    }
+                }
+            }
+        }
+    }
+}

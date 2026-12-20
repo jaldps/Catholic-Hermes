@@ -11,3 +11,9 @@ com.example.WidgetRemoteViewsTest
 com.example.ClockWidgetReviewTest
 com.example.WidgetStyleTest
 com.example.WidgetStartupRefreshTest
+# Mejora 1 · avisos intrusivos
+com.example.PrayerAlertTest
+com.example.NoticeBackupTest
+com.example.BackupCoreTest
+com.example.ReminderRescheduleCoalescingTest
+com.example.RemindersLandscapeL6Test

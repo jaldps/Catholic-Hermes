@@ -44,17 +44,66 @@ object ReminderScheduler {
     const val EXTRA_BODY = "reminder_body"
     const val EXTRA_LANG = "reminder_lang"
 
-    /** Explicit immutable activity intent; the ID is resolved against ReminderCatalog in the UI. */
-    fun contentIntent(context: Context, reminderId: String? = null): PendingIntent = PendingIntent.getActivity(
-        context,
-        reminderId?.hashCode() ?: 0,
+    /**
+     * The explicit MainActivity intent a reminder opens; the ID is resolved against ReminderCatalog in the UI. The
+     * full-screen prayer alert starts this same intent from its «Ir a la oración» button.
+     */
+    fun openIntent(context: Context, reminderId: String? = null): Intent =
         Intent(context, com.example.MainActivity::class.java).apply {
             action = ACTION_OPEN_REMINDER
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
             reminderId?.let { putExtra(EXTRA_ID, it) }
-        },
+        }
+
+    /** Explicit immutable activity intent around [openIntent]. */
+    fun contentIntent(context: Context, reminderId: String? = null): PendingIntent = PendingIntent.getActivity(
+        context,
+        reminderId?.hashCode() ?: 0,
+        openIntent(context, reminderId),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
+
+    /**
+     * The ordinary reminder notification, exactly as reminders have always looked (the discreet style). Also posted
+     * by [com.example.ui.alerts.PrayerAlerts] beside a full-screen window that already opened.
+     */
+    fun discreetNotification(context: Context, reminderId: String, title: String, body: String): android.app.Notification {
+        ensureChannel(context)
+        return NotificationCompat.Builder(context, REMINDER_CHANNEL_ID)
+            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setContentTitle(title)
+            .setContentText(body)
+            .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+            .setContentIntent(contentIntent(context, reminderId))
+            .setAutoCancel(true)
+            .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+            .build()
+    }
+
+    /**
+     * A daily reminder's alarm went off: chain the next occurrence first, so a refused notification cannot interrupt
+     * it, then deliver it in the person's chosen style. Returns false when nothing was due (unknown or switched off).
+     */
+    internal suspend fun deliver(app: Context, id: String, language: String, store: ReminderStore = ReminderStore(app)): Boolean {
+        val reminder = ReminderCatalog.byId(id) ?: return false
+        val pref = store.reminders.first()[id] ?: return false
+        if (!pref.enabled) return false
+        schedule(app, reminder, pref.hour, pref.minute, language)
+        val title = reminder.title(language)
+        val body = reminder.body(language)
+        val style = runCatching { store.styles.first()[id] }.getOrNull() ?: ReminderStyle.DISCREET
+        if (style == ReminderStyle.INTRUSIVE) {
+            val timeLabel = com.example.ui.alerts.PrayerAlerts.timeLabel(app, pref.hour, pref.minute, language)
+            com.example.ui.alerts.PrayerAlerts.present(app, id, title, timeLabel, body, language)
+            return true
+        }
+        try {
+            NotificationManagerCompat.from(app).notify(id.hashCode(), discreetNotification(app, id, title, body))
+        } catch (_: SecurityException) {
+            // Notification permission can be declined independently of reminders.
+        }
+        return true
+    }
 
     private fun intentFor(context: Context, reminder: DevotionReminder, language: String): Intent =
         Intent(context, ReminderReceiver::class.java).apply {
@@ -260,30 +309,10 @@ class ReminderReceiver : BroadcastReceiver() {
         }
         if (intent?.action != ReminderScheduler.ACTION_FIRE) return
         val id = intent.getStringExtra(ReminderScheduler.EXTRA_ID) ?: return
-        val reminder = ReminderCatalog.byId(id) ?: return
+        if (ReminderCatalog.byId(id) == null) return
         val app = context.applicationContext
         val language = intent.getStringExtra(ReminderScheduler.EXTRA_LANG) ?: "es"
-        finishAsync {
-            val pref = ReminderStore(app).reminders.first()[id] ?: return@finishAsync
-            if (!pref.enabled) return@finishAsync
-            // Chain first, so a refused notification cannot interrupt the next occurrence.
-            ReminderScheduler.schedule(app, reminder, pref.hour, pref.minute, language)
-            ReminderScheduler.ensureChannel(app)
-            val notification = NotificationCompat.Builder(app, REMINDER_CHANNEL_ID)
-                .setSmallIcon(android.R.drawable.ic_dialog_info)
-                .setContentTitle(reminder.title(language))
-                .setContentText(reminder.body(language))
-                .setStyle(NotificationCompat.BigTextStyle().bigText(reminder.body(language)))
-                .setContentIntent(ReminderScheduler.contentIntent(app, id))
-                .setAutoCancel(true)
-                .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-                .build()
-            try {
-                NotificationManagerCompat.from(app).notify(id.hashCode(), notification)
-            } catch (_: SecurityException) {
-                // Notification permission can be declined independently of reminders.
-            }
-        }
+        finishAsync { ReminderScheduler.deliver(app, id, language) }
     }
 }
 

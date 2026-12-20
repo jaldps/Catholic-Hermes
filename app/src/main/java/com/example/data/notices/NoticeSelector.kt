@@ -33,6 +33,10 @@ enum class NoticeType(val id: String, val group: NoticeGroup, val defaultHour: I
     CONFESSION_GENTLE("confession_gentle", NoticeGroup.REMINDERS, 10, 0),
     FIRST_FRIDAY_SATURDAY("first_friday_saturday", NoticeGroup.REMINDERS, 19, 0);
 
+    /** The devotions among the notices, which may also arrive as a full-screen window (`notice_style_<id>`). */
+    val offersFullScreen: Boolean
+        get() = this == NOVENA_DAY || this == ROSARY_EVENING || this == EXAMEN_NIGHT || this == PLAN_DAY
+
     companion object {
         fun byId(id: String?): NoticeType? = entries.firstOrNull { it.id == id }
     }

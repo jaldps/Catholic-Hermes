@@ -11,8 +11,8 @@ import java.time.LocalDate
 class RemindersTest {
 
     @Test
-    fun catalogHasSevenDailyDevotionsWithTrilingualText() {
-        assertEquals(7, ReminderCatalog.DEFAULTS.size)
+    fun catalogHasEightDailyDevotionsWithTrilingualText() {
+        assertEquals(8, ReminderCatalog.DEFAULTS.size)
         for (r in ReminderCatalog.DEFAULTS) {
             assertTrue(r.id.isNotBlank())
             assertTrue(r.titleEs.isNotBlank())
@@ -22,7 +22,7 @@ class RemindersTest {
             assertTrue(r.defaultMinute in 0..59)
         }
         assertEquals(
-            setOf("angelus_morning", "angelus_midday", "angelus_evening", "coronilla", "morning_prayer", "night_prayer", "daily_reading"),
+            setOf("angelus_morning", "angelus_midday", "angelus_evening", "coronilla", "morning_prayer", "night_prayer", "rosary", "daily_reading"),
             ReminderCatalog.DEFAULTS.map { it.id }.toSet(),
         )
     }
