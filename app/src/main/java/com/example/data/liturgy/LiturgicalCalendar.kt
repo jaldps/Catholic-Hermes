@@ -375,6 +375,15 @@ object LiturgicalCalendar {
      * Saint John Henry Newman: decree of 9-XI-2025, published 3-II-2026.
      * Earlier inscriptions (2018–2021) predate every year the app computes for its users and need no entry.
      */
+    /** C02: ids of the fixed-date celebrations (native and imported), as opposed to the Proper of Time. */
+    val fixedCelebrationKeys: Set<String> by lazy {
+        fixedDays.values.mapTo(HashSet()) { it.key } + GeneralRomanSanctoral.fixed.map { it.key }
+    }
+
+    /** C02: every id that identifies what [info] celebrates or admits: the celebration, its sanctoral key and the optional memorials. */
+    fun celebrationIdsOf(info: LiturgicalDayInfo): Set<String> =
+        setOfNotNull(info.celebration.id, info.celebration.sanctoralKey) + info.optionalCelebrationIds
+
     internal val inscribedFromYear: Map<String, Int> = mapOf(
         "teresa_of_calcutta_virgin" to 2025,
         "john_henry_newman_priest" to 2026

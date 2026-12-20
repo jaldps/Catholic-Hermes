@@ -18,7 +18,8 @@ internal fun saintDateLabel(month: Int, day: Int, language: AppLanguage): String
     AppLanguage.PT -> "$day\u00A0de\u00A0${monthsPt[month - 1]}"
 }
 
-/** «Venezuela · 26 de octubre», the subtitle of a world saint in lists and search. */
-internal fun worldSaintSubtitle(saint: WorldSaint, language: AppLanguage): String =
-    listOf(saint.country.get(language).trim(), saintDateLabel(saint.month, saint.day, language))
-        .filter { it.isNotEmpty() }.joinToString(" · ")
+/**
+ * «Venezuela», the subtitle of a world saint in lists and search. C02: the date of a local or proper celebration is
+ * not shown outside the page itself, where the editors' observance note explains where and how the day is kept.
+ */
+internal fun worldSaintSubtitle(saint: WorldSaint, language: AppLanguage): String = saint.country.get(language).trim()

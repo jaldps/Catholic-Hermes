@@ -27,6 +27,7 @@ import com.example.data.models.PrayerCategory
 import com.example.data.models.RosaryMystery
 import com.example.data.models.RosaryMysteryType
 import com.example.data.models.SaintOfTheDay
+import com.example.data.models.SaintOfTheDayNone
 import com.example.data.models.SinTheologyExplanation
 import com.example.data.models.TriviaQuestion
 import com.example.data.models.VaticanPrayer
@@ -36,6 +37,7 @@ import com.example.data.verse.DailyVerseRotation
 import com.example.data.models.ViaCrucisStation
 import com.example.data.liturgy.CalendarDate
 import com.example.data.liturgy.CalendarRules
+import com.example.data.liturgy.GeneralCelebration
 import com.example.data.liturgy.GeneralRomanSanctoral
 import com.example.data.xref.BibleLine
 import com.example.data.xref.CrossReference
@@ -469,14 +471,22 @@ class CatholicDataRepository(
      * kept on [date], so rank, transfers and the calendar rules apply) when
      * the editorial catalog holds a profile for it; null otherwise.
      */
+    /**
+     * C02: the saints of the General Roman Calendar that [date] celebrates or admits under the user's rules, by identity
+     * (the celebration's sanctoral key and the optional-memorial ids), never by a translated title. Feasts of the Lord
+     * are not saints. Empty on a feria, a Sunday or a celebration of the Proper of Time.
+     */
+    internal fun generalSaintsFor(date: CalendarDate): List<GeneralCelebration> {
+        val info = LiturgicalCalendar.dayInfo(date, _calendarRules.value)
+        val keys = listOfNotNull(info.celebration.sanctoralKey) + info.optionalCelebrationIds
+        return keys.distinct().mapNotNull { k -> GeneralRomanSanctoral.fixed.firstOrNull { it.key == k } }
+            .filter { !it.isLordFeast }.sortedBy { it.rank.ordinal }
+    }
+
     internal fun profileSaintFor(date: CalendarDate): SaintOfTheDay? {
         val profiles = saintsCatalog.byKey
         if (profiles.isEmpty()) return null
-        val info = LiturgicalCalendar.dayInfo(date, _calendarRules.value)
-        val kept = GeneralRomanSanctoral.fixed.filter {
-            !it.isLordFeast && (it.title == info.title || (it.month == date.month && it.day == date.day && it.title in info.optionalCelebrations))
-        }.sortedBy { it.rank.ordinal }
-        val celebration = kept.firstOrNull { it.key in profiles } ?: return null
+        val celebration = generalSaintsFor(date).firstOrNull { it.key in profiles } ?: return null
         val profile = profiles.getValue(celebration.key)
         val calendar = calendarFor(date)
         return SaintOfTheDay(
@@ -497,14 +507,30 @@ class CatholicDataRepository(
     private fun refreshSaintOfTheDay(language: AppLanguage, date: CalendarDate) {
         saintFetchJob?.cancel()
         profileSaintFor(date)?.let { _saintOfTheDay.value = it; return }
-        val bundled = DevotionsAndHistoryData.getTodaySaint(calendarFor(date))
+        // C02: without a general saint for the resolved day the row is omitted; nothing from the network replaces it.
+        val general = generalSaintsFor(date).firstOrNull()
+        val stamp = "%04d-%02d-%02d".format(java.util.Locale.ROOT, date.year, date.month, date.day)
+        if (general == null) { _saintOfTheDay.value = SaintOfTheDayNone.on(stamp); return }
+        val bundled = SaintOfTheDay(
+            id = "saint_general_${general.key}_$stamp",
+            name = general.title,
+            feastDate = feastDateForToday(calendarFor(date)),
+            title = general.rank.displayName,
+            patronages = LocalizedText("", "", ""),
+            biography = LocalizedText("", "", ""),
+            iconicQuote = LocalizedText("", "", ""),
+            intercessionPrayer = LocalizedText("", "", "")
+        )
         _saintOfTheDay.value = bundled
         StartupTrace.count(StartupTrace.Count.SAINT_FETCHES)
         saintFetchJob = scope.launch {
             val monthDay = "%02d-%02d".format(java.util.Locale.ROOT, date.month, date.day)
-            val vatican = saintFetcher.fetchVaticanSaint(language, monthDay)
+            // Enrich only with an entry whose name matches the celebration the calendar resolved.
+            fun sameSaint(name: String) = namesMatch(name, general.title.en.substringBefore(','))
+            val vatican = saintFetcher.fetchVaticanSaint(language, monthDay)?.takeIf { sameSaint(it.name) }
             val saint = if (vatican != null) mapVaticanSaint(vatican, bundled, language, date)
-                else saintFetcher.fetchToday(monthDay)?.let { mapDailySaints(it, bundled) } ?: bundled
+                else saintFetcher.fetchToday(monthDay)?.let { day -> day.copy(saints = day.saints.filter { sameSaint(it.name) }) }
+                    ?.takeIf { it.saints.isNotEmpty() }?.let { mapDailySaints(it, bundled) } ?: bundled
             if (_currentLanguage.value == language && _currentDate.value == date && dateProvider() == date) {
                 _saintOfTheDay.value = saint
             }

@@ -84,6 +84,7 @@ import com.example.data.local.SanctaFidesDao
 import com.example.data.local.SinOvercomeLogEntity
 import com.example.data.models.ApologeticsQuestion
 import com.example.data.models.AppLanguage
+import com.example.data.models.isOmitted
 import com.example.data.models.DailyMassReading
 import com.example.data.models.LiturgicalCalendarDay
 import com.example.data.models.SaintOfTheDay
@@ -591,8 +592,8 @@ fun HomeScreen(
 
     }
     val homeSaint: LazyListScope.() -> Unit = {
-        // Saint of the day.
-        item {
+        // Saint of the day; omitted when the resolved day has no saint of the General Roman Calendar (C02).
+        if (!saintOfTheDay.isOmitted) item {
             val rawSaintName = saintOfTheDay.name.get(currentLanguage).trim()
             val saintName = stripInlineFeastDate(rawSaintName, saintOfTheDay.feastDate)
             val feastDateLocalized = localizedFeastDateLabel(saintOfTheDay.feastDate, currentLanguage)

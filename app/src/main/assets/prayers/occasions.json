@@ -315,7 +315,7 @@
     "pt": "Pelos seus, os filhos e a casa"
    },
    "icon": "family",
-   "celebrations": [
+   "calendar": [
     "holy_family"
    ],
    "prayers": [
@@ -436,8 +436,8 @@
     "pt": "Por quem morreu e por quem chora"
    },
    "icon": "dead",
-   "feasts": [
-    "11-02"
+   "calendar": [
+    "all_souls"
    ],
    "prayers": [
     "eternal_rest",
@@ -625,7 +625,7 @@
     "pt": "Diante do Sacrário ou da custódia"
    },
    "icon": "adoration",
-   "celebrations": [
+   "calendar": [
     "corpus_christi"
    ],
    "prayers": [
@@ -654,7 +654,7 @@
     "pt": "Consagração e ladainha"
    },
    "icon": "heart",
-   "celebrations": [
+   "calendar": [
     "sacred_heart"
    ],
    "prayers": [
@@ -676,7 +676,7 @@
     "pt": "As orações de santa Faustina"
    },
    "icon": "mercy",
-   "celebrations": [
+   "calendar": [
     "divine_mercy"
    ],
    "prayers": [
@@ -701,8 +701,8 @@
     "pt": "Invocar o nome de Jesus"
    },
    "icon": "name",
-   "feasts": [
-    "01-03"
+   "calendar": [
+    "most_holy_name_of_jesus"
    ],
    "prayers": [
     "litany_of_the_holy_name",
@@ -723,9 +723,6 @@
     "pt": "O mês de julho"
    },
    "icon": "blood",
-   "feasts": [
-    "07-01"
-   ],
    "prayers": [
     "litany_of_the_precious_blood",
     "blood_and_water"
@@ -745,8 +742,8 @@
     "pt": "Para contemplar Cristo crucificado"
    },
    "icon": "cross",
-   "feasts": [
-    "09-14"
+   "calendar": [
+    "holy_cross"
    ],
    "prayers": [
     "prayer_before_crucifix",
@@ -770,7 +767,7 @@
     "pt": "Adorar o Pai, o Filho e o Espírito Santo"
    },
    "icon": "trinity",
-   "celebrations": [
+   "calendar": [
     "trinity"
    ],
    "prayers": [
@@ -825,8 +822,8 @@
     "pt": "1º de janeiro"
    },
    "icon": "mary",
-   "feasts": [
-    "01-01"
+   "calendar": [
+    "mary_mother_of_god"
    ],
    "prayers": [
     "sub_tuum_praesidium",
@@ -848,8 +845,8 @@
     "pt": "Dia Mundial do Enfermo"
    },
    "icon": "mary",
-   "feasts": [
-    "02-11"
+   "calendar": [
+    "our_lady_of_lourdes"
    ],
    "prayers": [
     "lourdes_jpii",
@@ -870,8 +867,8 @@
     "pt": "O sim de Maria"
    },
    "icon": "mary",
-   "feasts": [
-    "03-25"
+   "calendar": [
+    "annunciation"
    ],
    "prayers": [
     "angelus",
@@ -893,10 +890,8 @@
     "pt": "As orações dos pastorinhos"
    },
    "icon": "mary",
-   "feasts": [
-    "05-13"
-   ],
-   "celebrations": [
+   "calendar": [
+    "our_lady_of_fatima",
     "immaculate_heart"
    ],
    "prayers": [
@@ -921,8 +916,8 @@
     "pt": "O cântico de Maria"
    },
    "icon": "mary",
-   "feasts": [
-    "05-31"
+   "calendar": [
+    "visitation"
    ],
    "prayers": [
     "magnificat",
@@ -943,8 +938,8 @@
     "pt": "Padroeira do escapulário"
    },
    "icon": "mary",
-   "feasts": [
-    "07-16"
+   "calendar": [
+    "our_lady_of_mount_carmel"
    ],
    "prayers": [
     "our_lady_of_carmel_simon_stock",
@@ -965,8 +960,8 @@
     "pt": "Maria, elevada ao céu"
    },
    "icon": "mary",
-   "feasts": [
-    "08-15"
+   "calendar": [
+    "assumption"
    ],
    "prayers": [
     "salve_regina",
@@ -988,8 +983,8 @@
     "pt": "Junto à cruz"
    },
    "icon": "mary",
-   "feasts": [
-    "09-15"
+   "calendar": [
+    "our_lady_of_sorrows"
    ],
    "prayers": [
     "stabat_mater"
@@ -1009,8 +1004,8 @@
     "pt": "As orações do Rosário"
    },
    "icon": "mary",
-   "feasts": [
-    "10-07"
+   "calendar": [
+    "our_lady_of_the_rosary"
    ],
    "prayers": [
     "hail_mary",
@@ -1035,9 +1030,6 @@
     "pt": "Padroeira do Brasil"
    },
    "icon": "mary",
-   "feasts": [
-    "10-12"
-   ],
    "prayers": [
     "aparecida_consecration"
    ]
@@ -1056,9 +1048,6 @@
     "pt": "Ó Maria concebida sem pecado"
    },
    "icon": "mary",
-   "feasts": [
-    "11-27"
-   ],
    "prayers": [
     "miraculous_medal_supplication"
    ]
@@ -1077,8 +1066,8 @@
     "pt": "8 de dezembro"
    },
    "icon": "mary",
-   "feasts": [
-    "12-08"
+   "calendar": [
+    "immaculate_conception"
    ],
    "prayers": [
     "immaculate_conception",
@@ -1101,8 +1090,8 @@
     "pt": "Padroeira da América"
    },
    "icon": "mary",
-   "feasts": [
-    "12-12"
+   "calendar": [
+    "our_lady_of_guadalupe"
    ],
    "prayers": [
     "guadalupe_jpii"
@@ -1122,8 +1111,8 @@
     "pt": "Padroeiro dos estudantes"
    },
    "icon": "saint",
-   "feasts": [
-    "01-28"
+   "calendar": [
+    "thomas_aquinas_priest"
    ],
    "prayers": [
     "thomas_before_study",
@@ -1150,8 +1139,8 @@
     "pt": "Pela garganta e pela saúde"
    },
    "icon": "saint",
-   "feasts": [
-    "02-03"
+   "calendar": [
+    "blaise_of_sebaste_bishop"
    ],
    "prayers": [
     "st_blaise_blessing"
@@ -1171,8 +1160,8 @@
     "pt": "Apóstolo da Irlanda"
    },
    "icon": "saint",
-   "feasts": [
-    "03-17"
+   "calendar": [
+    "patrick_of_ireland_bishop"
    ],
    "prayers": [
     "st_patrick_breastplate",
@@ -1193,9 +1182,9 @@
     "pt": "Pai, trabalhador e protetor da família"
    },
    "icon": "saint",
-   "feasts": [
-    "03-19",
-    "05-01"
+   "calendar": [
+    "st_joseph",
+    "joseph_the_worker"
    ],
    "prayers": [
     "st_joseph",
@@ -1218,9 +1207,6 @@
     "pt": "Causas urgentes"
    },
    "icon": "saint",
-   "feasts": [
-    "04-19"
-   ],
    "prayers": [
     "saint_expeditus_urgent_causes"
    ]
@@ -1239,8 +1225,8 @@
     "pt": "Consagração a Jesus por Maria"
    },
    "icon": "saint",
-   "feasts": [
-    "04-28"
+   "calendar": [
+    "louis_grignion_de_montfort_priest"
    ],
    "prayers": [
     "montfort_short_consecration"
@@ -1260,9 +1246,6 @@
     "pt": "O escapulário do Carmo"
    },
    "icon": "saint",
-   "feasts": [
-    "05-16"
-   ],
    "prayers": [
     "flos_carmeli",
     "our_lady_of_carmel_simon_stock"
@@ -1282,8 +1265,8 @@
     "pt": "Advogada das causas impossíveis"
    },
    "icon": "saint",
-   "feasts": [
-    "05-22"
+   "calendar": [
+    "rita_of_cascia_religious"
    ],
    "prayers": [
     "prayer_to_st_rita"
@@ -1303,8 +1286,8 @@
     "pt": "Oração da Quaresma"
    },
    "icon": "saint",
-   "feasts": [
-    "06-09"
+   "calendar": [
+    "ephrem_the_syrian_deacon"
    ],
    "prayers": [
     "ephrem_lenten_prayer"
@@ -1324,8 +1307,8 @@
     "pt": "Para encontrar o que se perdeu"
    },
    "icon": "saint",
-   "feasts": [
-    "06-13"
+   "calendar": [
+    "anthony_of_padua_priest"
    ],
    "prayers": [
     "st_anthony",
@@ -1346,8 +1329,8 @@
     "pt": "Bom humor e fidelidade"
    },
    "icon": "saint",
-   "feasts": [
-    "06-22"
+   "calendar": [
+    "john_fisher_bishop_and_thomas_more_martyrs"
    ],
    "prayers": [
     "thomas_more_good_humor"
@@ -1367,8 +1350,8 @@
     "pt": "A medalha de São Bento"
    },
    "icon": "saint",
-   "feasts": [
-    "07-11"
+   "calendar": [
+    "benedict_of_nursia_abbot"
    ],
    "prayers": [
     "benedict_medal_prayer"
@@ -1388,8 +1371,8 @@
     "pt": "Tomai, Senhor, e recebei"
    },
    "icon": "saint",
-   "feasts": [
-    "07-31"
+   "calendar": [
+    "ignatius_of_loyola_priest"
    ],
    "prayers": [
     "suscipe_prayer",
@@ -1410,8 +1393,8 @@
     "pt": "Tarde Vos amei"
    },
    "icon": "saint",
-   "feasts": [
-    "08-28"
+   "calendar": [
+    "augustine_of_hippo_bishop"
    ],
    "prayers": [
     "augustine_late_have_i_loved"
@@ -1431,8 +1414,8 @@
     "pt": "Defendei-nos no combate"
    },
    "icon": "angel",
-   "feasts": [
-    "09-29"
+   "calendar": [
+    "michael_gabriel_and_raphael_archangels"
    ],
    "prayers": [
     "st_michael",
@@ -1454,8 +1437,8 @@
     "pt": "O pequeno caminho da confiança"
    },
    "icon": "saint",
-   "feasts": [
-    "10-01"
+   "calendar": [
+    "therese_of_the_child_jesus_and_the_holy_face_of_lisieux_virgin"
    ],
    "prayers": [
     "prayer_to_st_therese"
@@ -1475,8 +1458,8 @@
     "pt": "O seu anjo da guarda"
    },
    "icon": "angel",
-   "feasts": [
-    "10-02"
+   "calendar": [
+    "holy_guardian_angels"
    ],
    "prayers": [
     "guardian_angel",
@@ -1497,8 +1480,8 @@
     "pt": "Paz e louvor pela criação"
    },
    "icon": "saint",
-   "feasts": [
-    "10-04"
+   "calendar": [
+    "francis_of_assisi"
    ],
    "prayers": [
     "peace_prayer",
@@ -1520,8 +1503,8 @@
     "pt": "Apóstola da Divina Misericórdia"
    },
    "icon": "saint",
-   "feasts": [
-    "10-05"
+   "calendar": [
+    "faustina_kowalska_virgin"
    ],
    "prayers": [
     "divine_mercy_opening_prayer",
@@ -1544,8 +1527,8 @@
     "pt": "Nada te perturbe"
    },
    "icon": "saint",
-   "feasts": [
-    "10-15"
+   "calendar": [
+    "teresa_of_jesus_of_avila_virgin"
    ],
    "prayers": [
     "nada_te_turbe"
@@ -1565,8 +1548,8 @@
     "pt": "As suas orações à Virgem"
    },
    "icon": "saint",
-   "feasts": [
-    "10-22"
+   "calendar": [
+    "john_paul_ii_pope"
    ],
    "prayers": [
     "guadalupe_jpii",
@@ -1587,8 +1570,8 @@
     "pt": "Causas difíceis"
    },
    "icon": "saint",
-   "feasts": [
-    "10-28"
+   "calendar": [
+    "simon_and_jude_apostles"
    ],
    "prayers": [
     "st_jude_thaddeus"
@@ -1608,8 +1591,8 @@
     "pt": "Pelas almas do purgatório"
    },
    "icon": "saint",
-   "feasts": [
-    "11-16"
+   "calendar": [
+    "gertrude_the_great_virgin"
    ],
    "prayers": [
     "st_gertrude_souls"
@@ -1629,8 +1612,8 @@
     "pt": "Começa a oração de Natal"
    },
    "icon": "saint",
-   "feasts": [
-    "11-30"
+   "calendar": [
+    "andrew_apostle"
    ],
    "prayers": [
     "st_andrew_christmas_novena"
@@ -1650,9 +1633,6 @@
     "pt": "Oração de abandono"
    },
    "icon": "saint",
-   "feasts": [
-    "12-01"
-   ],
    "prayers": [
     "foucauld_abandonment"
    ]
@@ -1671,8 +1651,8 @@
     "pt": "Antes da Missa"
    },
    "icon": "saint",
-   "feasts": [
-    "12-07"
+   "calendar": [
+    "ambrose_of_milan_bishop"
    ],
    "prayers": [
     "ambrose_before_mass"
@@ -1740,7 +1720,7 @@
     "pt": "Conversão, penitência e oração"
    },
    "icon": "season",
-   "celebrations": [
+   "calendar": [
     "ash_wednesday"
    ],
    "seasons": [
@@ -1770,7 +1750,7 @@
     "pt": "A Paixão e morte do Senhor"
    },
    "icon": "season",
-   "celebrations": [
+   "calendar": [
     "good_friday"
    ],
    "seasons": [
@@ -1823,7 +1803,7 @@
     "pt": "Vinde, Espírito Santo"
    },
    "icon": "season",
-   "celebrations": [
+   "calendar": [
     "pentecost"
    ],
    "prayers": [

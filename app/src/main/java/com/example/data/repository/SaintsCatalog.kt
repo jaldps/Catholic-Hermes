@@ -32,7 +32,7 @@ internal data class RawWorldSaint(
     val month: Int? = null, val day: Int? = null, val alsoOn: List<RawDay?>? = null,
     val observance: RawLT? = null, val canonized: RawCanonization? = null,
     val bio: RawLT? = null, val patronages: RawLTList? = null,
-    val quote: RawSaintQuote? = null, val sources: List<String>? = null
+    val quote: RawSaintQuote? = null, val sources: List<String>? = null, val general: String? = null
 )
 
 internal val SaintsFiles = listOf("saints-q1.json", "saints-q2.json", "saints-q3.json", "saints-q4.json")
@@ -120,7 +120,8 @@ class SaintsCatalog(private val open: (String) -> InputStream) {
             }.distinct()
             out += WorldSaint(
                 key, name, WorldRegion.fromId(e.region), e.country.lt(), month, day, e.observance.lt(), canonized,
-                profile(key, month, day, e.bio, e.patronages, e.quote, e.sources), alsoOn
+                profile(key, month, day, e.bio, e.patronages, e.quote, e.sources), alsoOn,
+                generalKey = e.general?.trim()?.takeIf { it.isNotEmpty() }
             )
         }
         out.sortedWith(compareBy({ it.month }, { it.day }, { it.key }))
@@ -129,6 +130,14 @@ class SaintsCatalog(private val open: (String) -> InputStream) {
     /** Saints of the world kept on this day of the year, on their main date or on one of their other dates. */
     fun worldOn(month: Int, day: Int): List<WorldSaint> =
         world.filter { (it.month == month && it.day == day) || (month to day) in it.alsoOn }
+
+    /**
+     * C02: «También hoy» lists a saint of the world only when the day the calendar resolved celebrates or admits the
+     * General Roman Calendar celebration the page corresponds to ([WorldSaint.generalKey]). A local or proper date
+     * alone never promotes a page; the page stays available in Santos and in search.
+     */
+    fun alsoToday(celebrationIds: Set<String>): List<WorldSaint> =
+        world.filter { w -> w.generalKey != null && w.generalKey in celebrationIds }
 
     fun worldByKey(key: String?): WorldSaint? = key?.let { k -> world.firstOrNull { it.key == k } }
 }

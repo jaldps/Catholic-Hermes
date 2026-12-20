@@ -5,6 +5,7 @@ import android.content.res.AssetManager
 import com.example.data.diagnostics.AppLog
 import com.example.data.diagnostics.LogEvent
 import com.example.data.liturgy.CalendarDate
+import com.example.data.liturgy.CalendarRules
 import com.example.data.liturgy.LiturgicalCalendar
 import com.example.data.liturgy.LiturgicalDayInfo
 import com.example.data.liturgy.LiturgicalSeason
@@ -26,10 +27,13 @@ data class PrayerOccasion(
     val title: LocalizedText,
     val subtitle: LocalizedText,
     val icon: String,
-    /** Fixed feasts as (month, day). */
-    val feasts: List<Pair<Int, Int>> = emptyList(),
-    /** Movable celebrations, by [LiturgicalDayInfo.lectionaryKey]. */
-    val celebrations: List<String> = emptyList(),
+    /**
+     * C02: General Roman Calendar celebrations this occasion belongs to, by identity
+     * ([com.example.data.liturgy.CelebrationIdentity.id], its sanctoral key or an optional-memorial id).
+     * Empty for an occasion kept for consultation only (a local feast, a private devotion): it is never
+     * highlighted and shows no feast date.
+     */
+    val calendar: List<String> = emptyList(),
     val seasons: List<LiturgicalSeason> = emptyList(),
     val prayerIds: List<String> = emptyList()
 )
@@ -39,7 +43,7 @@ data class OccasionHighlight(val occasion: PrayerOccasion, val daysAway: Int, va
 
 internal data class RawOccasion(
     val key: String? = null, val group: String? = null, val title: RawLT? = null, val subtitle: RawLT? = null,
-    val icon: String? = null, val feasts: List<String>? = null, val celebrations: List<String>? = null,
+    val icon: String? = null, val calendar: List<String>? = null,
     val seasons: List<String>? = null, val prayers: List<String>? = null
 )
 internal data class RawOccasionsFile(val version: Int? = null, val occasions: List<RawOccasion>? = null)
@@ -88,13 +92,7 @@ class PrayerOccasionsCatalog(private val open: (String) -> InputStream) {
                 title = o.title.lt(),
                 subtitle = o.subtitle.lt(),
                 icon = o.icon.orEmpty(),
-                feasts = o.feasts.orEmpty().mapNotNull { f ->
-                    val parts = f.split("-")
-                    val m = parts.getOrNull(0)?.toIntOrNull()
-                    val d = parts.getOrNull(1)?.toIntOrNull()
-                    if (parts.size == 2 && m != null && d != null && m in 1..12 && d in 1..31) m to d else null
-                },
-                celebrations = o.celebrations.orEmpty(),
+                calendar = o.calendar.orEmpty().filter { it.isNotBlank() }.distinct(),
                 seasons = o.seasons.orEmpty().mapNotNull { s -> LiturgicalSeason.entries.firstOrNull { it.name == s } },
                 prayerIds = o.prayers.orEmpty().distinct()
             )
@@ -113,19 +111,40 @@ class PrayerOccasionsCatalog(private val open: (String) -> InputStream) {
     fun highlights(
         today: CalendarDate,
         lookahead: Int = LookaheadDays,
-        dayInfo: (CalendarDate) -> LiturgicalDayInfo = { LiturgicalCalendar.dayInfo(it) }
+        rules: CalendarRules = CalendarRules(),
+        dayInfo: (CalendarDate) -> LiturgicalDayInfo = { LiturgicalCalendar.dayInfo(it, rules) }
     ): List<OccasionHighlight> {
         val out = LinkedHashMap<String, OccasionHighlight>()
         val season = dayInfo(today).season
         occasions.filter { season in it.seasons }.forEach { out[it.key] = OccasionHighlight(it, 0, today) }
         for (d in 0..lookahead) {
             val date = today.plusDays(d)
-            val key = dayInfo(date).lectionaryKey
-            occasions.filter { o ->
-                (date.month to date.day) in o.feasts || key in o.celebrations
-            }.forEach { o -> out.putIfAbsent(o.key, OccasionHighlight(o, d, date)) }
+            // C02: by the identity the calendar resolved for that date (transfers included), never by a raw date.
+            val ids = LiturgicalCalendar.celebrationIdsOf(dayInfo(date))
+            occasions.filter { o -> o.calendar.any { it in ids } }
+                .forEach { o -> out.putIfAbsent(o.key, OccasionHighlight(o, d, date)) }
         }
         return out.values.sortedWith(compareBy<OccasionHighlight> { it.daysAway }
             .thenBy { if (it.occasion.group == OccasionGroup.SEASON) 0 else 1 })
+    }
+
+    /**
+     * C02: the next observed date (from [today], within a year) of each fixed-date celebration an occasion lists,
+     * under [rules]. Movable celebrations are left out, as before. An occasion with none shows no feast date.
+     */
+    fun nextFeastDates(today: CalendarDate, rules: CalendarRules = CalendarRules()): Map<String, List<CalendarDate>> {
+        val wanted = occasions.flatMapTo(HashSet()) { o -> o.calendar.filter { it in LiturgicalCalendar.fixedCelebrationKeys } }
+        if (wanted.isEmpty()) return emptyMap()
+        val firstSeen = HashMap<String, CalendarDate>()
+        var date = today
+        repeat(366) {
+            for (id in LiturgicalCalendar.celebrationIdsOf(LiturgicalCalendar.dayInfo(date, rules))) {
+                if (id in wanted) firstSeen.putIfAbsent(id, date)
+            }
+            date = date.plusDays(1)
+        }
+        return occasions.associate { o ->
+            o.key to o.calendar.mapNotNull { firstSeen[it] }.distinct().sortedBy { it.toEpochDay() }
+        }.filterValues { it.isNotEmpty() }
     }
 }

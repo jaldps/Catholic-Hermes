@@ -1,0 +1,9 @@
+com.example.CalendarIdentityConsumersTest
+com.example.PrayerOccasionsCatalogTest
+com.example.SaintsCatalogTest
+com.example.SaintsWorldCatalogTest
+com.example.SaintsTodayTest
+com.example.SaintsWorldUiTest
+com.example.DailyContextReliabilityTest
+com.example.EditorialReliabilityTest
+com.example.GlobalSearchIndexTest
