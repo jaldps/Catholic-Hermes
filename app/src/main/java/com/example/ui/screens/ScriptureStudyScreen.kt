@@ -255,7 +255,7 @@ fun ScriptureStudyScreen(
                 passageFailed = passage.failed,
                 onRetryPassage = passage.retry,
                 edition = if (lesson.scriptureReferences.isNotEmpty()) repository.studyBibleEdition(currentLanguage) else null,
-                scriptureLabel = if (lesson.scriptureReferences.isNotEmpty()) lesson.scriptureReferences.joinToString(" · ") { repository.studyScriptureLabel(it, currentLanguage) } else lesson.biblicalReference,
+                scriptureLabel = repository.studyLessonReferenceLabel(lesson, currentLanguage),
                 onOpenCatechism = onOpenCatechism,
                 nextLesson = tracks.first { it.id == lesson.trackId }.lessons.firstOrNull { it.lessonNumber == lesson.lessonNumber + 1 },
                 onNextLesson = { activeLessonId = it.id },
@@ -438,6 +438,7 @@ private fun TrackOverviewView(
             itemsIndexed(track.lessons, key = { _, l -> "lesson_${l.id}" }) { index, lesson ->
                 LessonRow(
                     lesson = lesson,
+                    referenceLabel = repository.studyLessonReferenceLabel(lesson, currentLanguage),
                     done = completedLessonIds.contains(lesson.id),
                     position = positionOf(index, track.lessons.size),
                     currentLanguage = currentLanguage,
@@ -528,6 +529,7 @@ private fun CoursePicker(
 @Composable
 private fun LessonRow(
     lesson: ScriptureLesson,
+    referenceLabel: String,
     done: Boolean,
     position: GroupPosition,
     currentLanguage: AppLanguage,
@@ -559,7 +561,7 @@ private fun LessonRow(
             Column(Modifier.weight(1f)) {
                 Text(lesson.title.get(currentLanguage), style = styles.body, color = p.textPrimary)
                 Spacer(Modifier.height(2.dp))
-                Text(rangeDash(lesson.biblicalReference), style = styles.footnote, color = p.textSecondary)
+                Text(rangeDash(referenceLabel), style = styles.footnote, color = p.textSecondary)
             }
             Spacer(Modifier.width(10.dp))
             AppChevron()

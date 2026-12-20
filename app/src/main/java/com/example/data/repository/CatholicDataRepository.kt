@@ -824,7 +824,8 @@ class CatholicDataRepository(
      */
     private fun studyResolver(editionId: String) = ScriptureResolver(
         bookName = { bookId, language -> BibleData.catholicCanonBooks.firstOrNull { it.id == bookId }?.name?.get(language) },
-        versesOf = { bookId, chapter, language -> bibleProvider?.getVerses(bookId, chapter, language, editionId) ?: emptyList() }
+        versesOf = { bookId, chapter, language -> bibleProvider?.getVerses(bookId, chapter, language, editionId) ?: emptyList() },
+        editionId = editionId
     )
 
     fun studyScriptureText(
@@ -844,6 +845,19 @@ class CatholicDataRepository(
 
     fun studyScriptureLabel(raw: String, language: AppLanguage, editionId: String = BibleEditionCatalog.initialDefault(language)): String =
         studyResolver(editionId).display(raw, language, PsalmNumberingMap.numberingOf(editionId))
+
+    /**
+     * The lesson's citation as a list or header shows it: each structured reference with the book name of
+     * [language] and [editionId]'s psalm numbering, joined by " · ". Builds labels only, never loads verses.
+     * A lesson without structured references keeps its legacy label.
+     */
+    fun studyLessonReferenceLabel(
+        lesson: com.example.data.models.ScriptureLesson,
+        language: AppLanguage,
+        editionId: String = BibleEditionCatalog.initialDefault(language)
+    ): String =
+        if (lesson.scriptureReferences.isEmpty()) lesson.biblicalReference
+        else lesson.scriptureReferences.joinToString(" · ") { studyScriptureLabel(it, language, editionId) }
 
     internal fun studyScripturePassage(raw: String, language: AppLanguage): String? {
         val edition = BibleEditionCatalog.initialDefault(language)

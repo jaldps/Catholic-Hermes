@@ -109,7 +109,7 @@ object SearchSources {
             for (l in track.lessons) {
                 add(SearchType.COURSE, l.id, l.title.get(language),
                     "$trackTitle · " + tr("lección ${l.lessonNumber}", "lesson ${l.lessonNumber}", "lição ${l.lessonNumber}"),
-                    join(l.biblicalReference, l.vaticanContext.get(language), l.historicalContext?.get(language),
+                    join(repository.studyLessonReferenceLabel(l, language), l.vaticanContext.get(language), l.historicalContext?.get(language),
                         l.teachingSections.joinToString("\n") { it.title.get(language) + ". " + it.body.get(language) },
                         l.objectives.joinToString("\n") { it.get(language) }),
                     SearchTarget.Lesson(l.id))

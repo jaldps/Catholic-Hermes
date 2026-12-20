@@ -32,8 +32,13 @@ class StudyCourseIntegrityTest {
             assertEquals(lessons.size, lessons.map { it.id }.toSet().size)
             // Existing Room records must still point to the exact inherited lessons.
             assertTrue(lessons.containsAll(ScriptureStudyData.tracks.flatMap { it.lessons }))
-            for (lesson in CatholicBibleCourseData.track.lessons) {
-                assertEquals(CatholicBibleCourseData.track.id, lesson.trackId)
+            // Deep checks: the Bible course and the three earlier series (F02), every source included.
+            val deep = (listOf(CatholicBibleCourseData.track) + ScriptureStudyData.tracks).flatMap { track ->
+                track.lessons.onEach { assertEquals(track.id, it.trackId) }
+            }
+            for (lesson in deep) {
+                assertTrue("${lesson.id} has structured references", lesson.scriptureReferences.isNotEmpty())
+                assertTrue("${lesson.id} cites sources", lesson.sourceReferences.isNotEmpty())
                 lesson.scriptureReferences.forEach { assertNotNull(it, ScriptureReference.parse(it)) }
                 for (language in AppLanguage.entries) {
                     val text = repository.studyScriptureText(lesson, language)
@@ -43,6 +48,15 @@ class StudyCourseIntegrityTest {
                     assertTrue(lesson.reviewQuestions.all { it.prompt.get(language).isNotBlank() && it.answer.get(language).isNotBlank() })
                 }
                 for (source in lesson.sourceReferences) {
+                    if (source.catechismStart == null) {
+                        // Non-Catechism sources: an official Holy See page in each language.
+                        for (language in AppLanguage.entries) {
+                            val url = source.url?.get(language).orEmpty()
+                            assertTrue("${lesson.id}/${source.id}/${language.code}: $url", url.startsWith("https://www.vatican.va/"))
+                            assertTrue(source.title.get(language).isNotBlank())
+                        }
+                        continue
+                    }
                     val start = source.catechismStart!!
                     val end = source.catechismEnd!!
                     assertTrue(start in 1..2865 && end in start..2865)

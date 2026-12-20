@@ -64,11 +64,21 @@ data class ScriptureReference(
     }
 }
 
-/** Resolves the cited ranges in the selected bundled edition, without language substitution. */
+/**
+ * Resolves the cited ranges in the selected bundled edition, without language substitution.
+ * [editionId], when given, also moves Hebrew/modern-numbered verses to that edition's own verse
+ * division where it differs (see [VerseDivisionMap]); null leaves verse numbers untouched.
+ */
 class ScriptureResolver(
     private val bookName: (bookId: String, AppLanguage) -> String?,
-    private val versesOf: (bookId: String, chapter: Int, AppLanguage) -> List<BibleVerse>
+    private val versesOf: (bookId: String, chapter: Int, AppLanguage) -> List<BibleVerse>,
+    private val editionId: String?
 ) {
+    constructor(
+        bookName: (bookId: String, AppLanguage) -> String?,
+        versesOf: (bookId: String, chapter: Int, AppLanguage) -> List<BibleVerse>
+    ) : this(bookName, versesOf, null)
+
     /**
      * Lesson citations are written in Hebrew numbering. [editionNumbering] non-null means "this reference is
      * Hebrew-numbered; present it in that edition's numbering": the label then reads e.g. `Sal 22 (21)`.
@@ -86,6 +96,10 @@ class ScriptureResolver(
                 else -> "$separator${range.verseStart}-${range.verseEnd}"
             }
             val edition = when {
+                target.chapter == range.chapter && target.endChapter == range.endChapter &&
+                    (target.verseStart != range.verseStart || target.verseEnd != range.verseEnd) ->
+                    " (${target.chapter}$separator${target.verseStart}" +
+                        (if (target.verseEnd != null && target.verseEnd != target.verseStart) "-${target.verseEnd}" else "") + ")"
                 target.chapter == range.chapter && target.endChapter == range.endChapter -> ""
                 range.endChapter != range.chapter -> " (${target.chapter}–${target.endChapter})"
                 target.endChapter != target.chapter -> " (${target.chapter}-${target.endChapter})"
@@ -105,6 +119,7 @@ class ScriptureResolver(
      * chapter of its end psalm (Hebrew 116 -> 114-115); a range with verses stays on the first.
      */
     fun convert(reference: ScriptureReference, numbering: PsalmNumbering?): ScriptureReference {
+        if (numbering != null) VerseDivisionMap.convert(reference, editionId)?.let { return it }
         if (reference.bookId != "psa" || numbering != PsalmNumbering.VULGATE) return reference
         val ranges = reference.ranges.map { r ->
             val start = PsalmNumberingMap.hebrewToVulgate(r.chapter).first()

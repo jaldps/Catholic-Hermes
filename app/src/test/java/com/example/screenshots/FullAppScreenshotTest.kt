@@ -694,6 +694,28 @@ class FullAppScreenshotTest {
                                 compose.onNodeWithTag("study_continue_button").performClick(); settle()
                             }
                             detail("lesson_scroll") { swipeUp(500) }
+                            // F02: the earlier series (sacraments, parables) with localized references.
+                            back()
+                            fun pickTrack(id: String) {
+                                compose.onNodeWithTag("study_overview_page").performScrollToIndex(0); settle()
+                                compose.onNodeWithTag("study_track_picker").performClick(); settle()
+                                compose.onNodeWithTag("track_row_$id").performClick(); settle()
+                            }
+                            fun openLesson(id: String) {
+                                compose.onNodeWithTag("study_overview_page").performScrollToNode(hasTestTag("lesson_row_$id")); settle()
+                                compose.onNodeWithTag("lesson_row_$id").performClick(); settle()
+                            }
+                            detail("study_sacraments") { pickTrack("track_sacraments"); compose.onNodeWithTag("study_overview_page").performScrollToNode(hasTestTag("lesson_row_sac_6_vocation")); settle() }
+                            detail("lesson_eucharist") { openLesson("sac_3_eucharist") }
+                            detail("lesson_eucharist_scroll") { swipeUp(500) }
+                            detail("lesson_eucharist_sources") { swipeUp(500); swipeUp(500); swipeUp(500) }
+                            back()
+                            detail("study_parables") { pickTrack("track_parables"); compose.onNodeWithTag("study_overview_page").performScrollToNode(hasTestTag("lesson_row_par_6_pharisee_tax_collector")); settle() }
+                            detail("lesson_wheat") { openLesson("par_4_wheat_tares") }
+                            detail("lesson_wheat_scroll") { swipeUp(500) }
+                            back()
+                            detail("study_apostolic") { pickTrack("track_apostolic"); compose.onNodeWithTag("study_overview_page").performScrollToNode(hasTestTag("lesson_row_apo_3_spiritual_armor")); settle() }
+                            detail("lesson_romans") { openLesson("apo_1_justification") }
                         }
                         AppDestination.STUDY_MARY_JESUS -> if (!landscape) {
                             val list = compose.onNodeWithTag("devotions_explorer_screen")
