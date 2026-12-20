@@ -1,0 +1,4 @@
+# Pruebas del lote base (coordinador). Una clase por línea, sin comodines.
+com.example.LiturgicalCalendarTest
+com.example.LiturgicalRegressionTest
+com.example.CalendarRulesJourneyTest
