@@ -69,6 +69,19 @@ class StudyReferenceLabelsTest(private val language: AppLanguage) {
         assertTrue(text.contains(lastWords, ignoreCase = true))
     }
 
+    @Test fun wheatAndWeedsKeepsItsTwoFragmentsOnly() {
+        val lesson = repository.scriptureStudyTracks.flatMap { it.lessons }.first { it.id == "par_4_wheat_tares" }
+        val text = repository.studyScriptureText(lesson, language)
+        val (mustard, sower, end) = when (language) {
+            AppLanguage.ES -> Triple("mostaza", "Hijo del hombre", "como el sol")
+            AppLanguage.EN -> Triple("mustard", "Son of man", "as the sun")
+            AppLanguage.PT -> Triple("mostarda", "Filho do homem", "como o sol")
+        }
+        assertFalse("verses 31-35 stay out", text.contains(mustard, ignoreCase = true))
+        assertTrue(text.contains(sower, ignoreCase = true))
+        assertTrue(text.contains(end, ignoreCase = true))
+    }
+
     companion object {
         @JvmStatic @ParameterizedRobolectricTestRunner.Parameters(name = "{0}")
         fun languages(): List<Array<Any>> = AppLanguage.entries.map { arrayOf<Any>(it) }

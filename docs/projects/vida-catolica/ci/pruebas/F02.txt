@@ -8,3 +8,5 @@ com.example.LearningProgressReliabilityTest
 com.example.PsalmNumberingTest
 com.example.ScriptureRangeTest
 com.example.LectionaryEditionTest
+com.example.MissalTest
+com.example.GlobalSearchIndexTest
