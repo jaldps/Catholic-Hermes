@@ -27,3 +27,9 @@ com.example.NoticeUiTest
 # app ya escribe «Mt 25,31-46» desde antes de esta rama (run 50562251151); no toca el reloj.
 com.example.screenshots.WidgetShotTest.clock
 com.example.screenshots.WidgetShotTest.dayAndPath
+# Mejoras 3 y 6 (Codex, PR #8 y #9).
+com.example.NovenaFinishTest
+com.example.NovenaProgressTest
+com.example.NovenaFilterRowUiTest
+com.example.NovenaOriginBadgeUiTest
+com.example.NovenaIndexJourneyTest
