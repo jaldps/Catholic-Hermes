@@ -72,4 +72,36 @@ class CalendarAgendaTest {
             assertTrue(title(CalendarDate(2026, 5, 17), CalendarRules(ascensionOnSunday = true))!!.contains("Ascension"))
         }
     }
+
+    /**
+     * C03 single table: for each date and setting, the agenda row and Home/clock observances (one source,
+     * [com.example.data.notices.todayObservances]) agree on discipline, and Sunday never adds a precept line.
+     */
+    @Test fun agendaAndObservancesAgreeOnEveryCase() {
+        data class Case(val date: CalendarDate, val rules: CalendarRules, val friday: FridayPenance, val penance: Boolean)
+        val cases = listOf(
+            Case(CalendarDate(2026, 2, 18), CalendarRules(), FridayPenance.OFF, true),   // Ash Wednesday
+            Case(CalendarDate(2026, 3, 6), CalendarRules(), FridayPenance.OFF, true),    // Friday of Lent
+            Case(CalendarDate(2026, 4, 3), CalendarRules(), FridayPenance.OFF, true),    // Good Friday
+            Case(CalendarDate(2026, 6, 12), CalendarRules(), FridayPenance.MEAT, false), // Sacred Heart, solemnity on Friday
+            Case(CalendarDate(2026, 6, 19), CalendarRules(), FridayPenance.OFF, false),  // ordinary Friday, no choice made
+            Case(CalendarDate(2026, 6, 19), CalendarRules(), FridayPenance.MEAT, true),  // ordinary Friday, abstinence chosen
+            Case(CalendarDate(2026, 6, 19), CalendarRules(), FridayPenance.OTHER, true), // ordinary Friday, local penance
+            Case(CalendarDate(2026, 12, 25), CalendarRules(), FridayPenance.MEAT, false),// Christmas on Friday
+            Case(CalendarDate(2026, 5, 17), CalendarRules(ascensionOnSunday = true), FridayPenance.OFF, false) // Sunday with solemnity
+        )
+        for (c in cases) withRepo(c.date) { repo ->
+            val row = repo.calendarAgenda(c.date, c.rules, c.friday).first()
+            assertEquals(c.date, row.date)
+            assertEquals("${c.date} ${c.friday}", c.penance, row.isFastOrAbstinence)
+            val observances = com.example.data.notices.todayObservances(c.date,
+                com.example.data.notices.NoticeContext(rules = c.rules, fridayPenance = c.friday), com.example.data.models.AppLanguage.ES)
+            val penanceLines = observances.count { it.destination == "HOME" }
+            assertEquals("${c.date} ${c.friday}", if (c.penance) 1 else 0, penanceLines)
+            if (c.date.isSunday) {
+                assertTrue(observances.any { it.title.contains("Misa dominical") })
+                assertFalse(observances.any { it.title.contains("precepto") })
+            }
+        }
+    }
 }
