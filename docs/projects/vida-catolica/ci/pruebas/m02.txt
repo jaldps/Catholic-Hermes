@@ -1,0 +1,3 @@
+com.example.MassLessonAnchorTest
+com.example.MassLessonJumpTest
+com.example.MassVaticanSourceTest
