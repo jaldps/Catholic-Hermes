@@ -71,6 +71,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -86,6 +87,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -109,6 +111,7 @@ import com.example.data.models.TriviaQuestion
 import com.example.data.models.ViaCrucisStation
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.components.TextFormat
+import com.example.ui.components.SecureWindow
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppChevron
 import com.example.ui.design.AppConfirmDialog
@@ -257,18 +260,33 @@ fun SpiritualLifeScreen(
     AppEdgeToEdge()
     val design = LocalAppDesign.current
     val scope = rememberCoroutineScope()
-    val journal by remember(dao) { dao.getAllJournalEntries() }
-        .collectAsState<List<JournalEntryEntity>, List<JournalEntryEntity>?>(initial = null)
+    // A04: only a view that shows the journal observes its full text. «Prácticas» never loads it.
+    val journalShown = focus != SpiritualFocus.PRACTICES
+    val journal by produceState<List<JournalEntryEntity>?>(initialValue = null, dao, journalShown) {
+        if (journalShown) dao.getAllJournalEntries().collect { value = it } else value = null
+    }
 
     var page by rememberSaveable(initialTab) { mutableStateOf(initialTab.coerceIn(PAGE_HUB, PAGE_CHANT)) }
     AppBackHandler(enabled = page != PAGE_HUB && initialTab == PAGE_HUB) { page = PAGE_HUB }
+    // The journal (and its composer, below) hides from screenshots and Recents only while it is on screen.
+    SecureWindow(enabled = journalShown && page == PAGE_HUB)
 
-    // Composer draft: kept when the sheet is cancelled, cleared once saved.
+    // Composer draft: session memory only (see JournalDraftHolder). Kept when the sheet is closed, cleared once saved.
+    val draft = rememberJournalDraft()
+    // Whether the sheet is open is not private: it may follow the screen's saved state as before.
     var showComposer by rememberSaveable { mutableStateOf(false) }
-    var draftTitle by rememberSaveable { mutableStateOf("") }
-    var draftCategory by rememberSaveable { mutableStateOf(JournalCategories.first().key) }
-    var draftContent by rememberSaveable { mutableStateOf("") }
     var entryToDelete by remember { mutableStateOf<JournalEntryEntity?>(null) }
+    var leavePrompt by remember { mutableStateOf(false) }
+    var leaveAfterDiscard by remember { mutableStateOf(false) }
+    // Leaving the journal with an unsaved draft asks first: open it to save, or discard it.
+    AppBackHandler(enabled = journalShown && page == PAGE_HUB && !showComposer && draft.hasChanges) { leavePrompt = true }
+    val backDispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    LaunchedEffect(leaveAfterDiscard) {
+        if (leaveAfterDiscard) {
+            leaveAfterDiscard = false
+            backDispatcher?.onBackPressed()
+        }
+    }
     var filterIndex by rememberSaveable { mutableStateOf(0) }
 
     // Quiz progress.
@@ -379,8 +397,11 @@ fun SpiritualLifeScreen(
                     },
                     onRequestDelete = { entryToDelete = it },
                     onCompose = { prompt, category ->
-                        if (prompt != null) draftTitle = prompt
-                        if (category != null) draftCategory = category
+                        // A suggested prompt never overwrites unsaved writing.
+                        if (!draft.hasChanges) {
+                            if (prompt != null) draft.title = prompt
+                            if (category != null) draft.category = category
+                        }
                         showComposer = true
                     }
                 )
@@ -391,28 +412,51 @@ fun SpiritualLifeScreen(
     if (showComposer) {
         JournalComposer(
             language = currentLanguage,
-            title = draftTitle,
-            onTitleChange = { draftTitle = it },
-            category = draftCategory,
-            onCategoryChange = { draftCategory = it },
-            content = draftContent,
-            onContentChange = { draftContent = it },
+            title = draft.title,
+            onTitleChange = { draft.title = it },
+            category = draft.category,
+            onCategoryChange = { draft.category = it },
+            content = draft.content,
+            onContentChange = { draft.content = it },
             onSave = {
-                if (draftTitle.isNotBlank()) {
+                if (draft.title.isNotBlank()) {
                     val entry = JournalEntryEntity(
-                        title = draftTitle.trim(),
-                        category = draftCategory,
-                        content = draftContent
+                        title = draft.title.trim(),
+                        category = draft.category,
+                        content = draft.content
                     )
                     scope.launch {
                         dao.insertJournalEntry(entry)
-                        draftTitle = ""
-                        draftContent = ""
+                        draft.clearText()
                         showComposer = false
                     }
                 }
             },
             onDismiss = { showComposer = false }
+        )
+    }
+
+    if (leavePrompt) {
+        AppConfirmDialog(
+            title = currentLanguage.pick("¿Descartar el borrador?", "Discard the draft?", "Descartar o rascunho?"),
+            message = currentLanguage.pick(
+                "Aún no está guardado. Ábrelo para guardarlo o descártalo. Si la app se cierra, el borrador se pierde.",
+                "It isn't saved yet. Open it to save it, or discard it. If the app closes, the draft is lost.",
+                "Ainda não está salvo. Abra-o para salvar ou descarte-o. Se o app fechar, o rascunho se perde."
+            ),
+            confirmLabel = currentLanguage.pick("Descartar", "Discard", "Descartar"),
+            dismissLabel = currentLanguage.pick("Abrir borrador", "Open draft", "Abrir rascunho"),
+            destructive = true,
+            tag = "journal_leave_dialog",
+            onConfirm = {
+                draft.clearText()
+                leavePrompt = false
+                leaveAfterDiscard = true
+            },
+            onDismiss = {
+                leavePrompt = false
+                showComposer = true
+            }
         )
     }
 
@@ -910,6 +954,41 @@ private fun GrantedToggle(granted: Boolean, language: AppLanguage, onToggle: () 
 
 // ------------------------------------------------------------------ composer
 
+/**
+ * The journal composer's unsaved draft, held in this process's memory only (A04).
+ *
+ * A ViewModel of the activity keeps it across recreation (rotation, theme or locale change) and while the reader
+ * moves around the app, but it is never written to Android's saved-state Bundle, preferences, logs, Room or a
+ * backup. Process death loses it by design: there is no auto-persistence.
+ */
+internal class JournalDraftHolder : androidx.lifecycle.ViewModel() {
+    var title by mutableStateOf("")
+    var content by mutableStateOf("")
+    var category by mutableStateOf(JournalCategories.first().key)
+    val hasChanges: Boolean get() = title.isNotBlank() || content.isNotBlank()
+
+    fun clearText() {
+        title = ""
+        content = ""
+    }
+
+    // Never print the private text, should a holder ever reach a log.
+    override fun toString(): String = "JournalDraftHolder(hasChanges=$hasChanges)"
+}
+
+@Composable
+private fun rememberJournalDraft(): JournalDraftHolder {
+    val context = LocalContext.current
+    val activity = remember(context) {
+        generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }
+            .filterIsInstance<androidx.activity.ComponentActivity>().firstOrNull()
+    }
+    return remember(activity) {
+        if (activity == null) JournalDraftHolder()
+        else androidx.lifecycle.ViewModelProvider(activity)[JournalDraftHolder::class.java]
+    }
+}
+
 @Composable
 private fun JournalComposer(
     language: AppLanguage,
@@ -938,6 +1017,8 @@ private fun JournalComposer(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {
+        // The sheet is a window of its own: protect it too while the draft is visible.
+        SecureWindow()
         Box(Modifier.fillMaxSize()) {
         Box(
             Modifier
