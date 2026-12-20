@@ -8,6 +8,7 @@ import androidx.room.Query
 import androidx.room.Update
 import androidx.room.Transaction
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 
 @Dao
 interface SanctaFidesDao {
@@ -107,6 +108,17 @@ interface SanctaFidesDao {
     suspend fun resetNovenaDays(id: String) {
         clearNovenaDays(id)
         getNovenaProgress(id)?.let { saveNovenaProgress(it.copy(currentDay=0,startDate=0L,lastUpdated=System.currentTimeMillis(),isCompleted=false)) }
+    }
+
+    /** Recheck persisted days inside the write transaction, even on a duplicate tap. */
+    @Transaction
+    suspend fun finishNovena(id: String, required: Set<Int>) {
+        val prayed = novenaDaysOnce(id).mapTo(mutableSetOf()) { it.dayNumber }
+        if (required.isNotEmpty() && prayed.containsAll(required)) {
+            val stats = getUserStats().first() ?: UserPrayerStatsEntity()
+            saveUserStats(stats.copy(novenasCompleted = stats.novenasCompleted + 1))
+        }
+        resetNovenaDays(id)
     }
 
     // Memorized Verses

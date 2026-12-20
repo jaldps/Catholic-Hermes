@@ -403,9 +403,15 @@ fun PrayersAndNovenasScreen(
         if (novena.editoriallySuspended()) return
         val target = dao ?: return
         val id = novena.id
+        val app = context.applicationContext
+        val required = novena.dayNumbers().toSet()
+        val message = currentLanguage.pick("Novena terminada", "Novena finished", "Novena encerrada")
         PersonalDataCommands.submit("novena:$id") {
             target.importLegacyNovenaDays(legacyExtras)
-            target.resetNovenaDays(id)
+            target.finishNovena(id, required)
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                android.widget.Toast.makeText(app, message, android.widget.Toast.LENGTH_SHORT).show()
+            }
         }
     }
 
@@ -2605,7 +2611,7 @@ internal fun NovenaOverviewView(
     val context = LocalContext.current
     var showMercyGuide by rememberSaveable(novena.id) { mutableStateOf(false) }
     val isMercyNovena = novena.id == "novena-a-la-divina-misericordia"
-    var confirmReset by remember { mutableStateOf(false) }
+    var confirmFinish by remember(novena.id) { mutableStateOf(false) }
     val title = novena.title.get(currentLanguage)
     AppInlineTitle(title)
     if (novena.editoriallySuspended()) {
@@ -2689,6 +2695,15 @@ internal fun NovenaOverviewView(
                     icon = Icons.Filled.PlayArrow,
                     tag = "novena_start_button"
                 )
+                if (daysPrayed.isNotEmpty()) {
+                    Spacer(Modifier.height(8.dp))
+                    AppSecondaryCapsule(
+                        label = currentLanguage.pick("Terminar novena", "Finish novena", "Encerrar novena"),
+                        onClick = { confirmFinish = true },
+                        fillWidth = true,
+                        tag = "finish_novena_button"
+                    )
+                }
             }
         }
         if (isMercyNovena) item(key = "mercy_guide") {
@@ -2750,18 +2765,6 @@ internal fun NovenaOverviewView(
                 }
             }
         }
-        if (daysPrayed.isNotEmpty()) {
-            item(key = "reset") {
-                Spacer(Modifier.height(design.spacing.sectionGap))
-                AppGroupedRow(
-                    title = currentLanguage.pick("Reiniciar novena", "Restart novena", "Reiniciar novena"),
-                    position = GroupPosition.Single,
-                    onClick = { confirmReset = true },
-                    tag = "restart_novena_button",
-                    trailing = {}
-                )
-            }
-        }
     }
 
     if (showMercyGuide && isMercyNovena) {
@@ -2771,23 +2774,28 @@ internal fun NovenaOverviewView(
         }
     }
 
-    if (confirmReset) {
+    if (confirmFinish && daysPrayed.isNotEmpty()) {
+        val n = daysPrayed.size
         AppConfirmDialog(
-            title = currentLanguage.pick("¿Reiniciar la novena?", "Restart this novena?", "Reiniciar a novena?"),
-            message = currentLanguage.pick(
-                "Se borrará el progreso de ${daysPrayed.size} días.",
-                "Progress for ${daysPrayed.size} days will be cleared.",
-                "O progresso de ${daysPrayed.size} dias será apagado."
+            title = currentLanguage.pick("¿Terminar la novena?", "Finish this novena?", "Encerrar a novena?"),
+            message = if (n == 1) currentLanguage.pick(
+                "Saldrá de En curso y se desmarcará su único día rezado. Puedes empezarla otra vez cuando quieras.",
+                "It will leave In progress and its one prayed day will be unmarked. You can begin it again any time.",
+                "Ela sairá de Em andamento e seu único dia rezado será desmarcado. Você pode começá-la de novo quando quiser."
+            ) else currentLanguage.pick(
+                "Saldrá de En curso y se desmarcarán sus $n días. Puedes empezarla otra vez cuando quieras.",
+                "It will leave In progress and its $n days will be unmarked. You can begin it again any time.",
+                "Ela sairá de Em andamento e seus $n dias serão desmarcados. Você pode começá-la de novo quando quiser."
             ),
-            confirmLabel = currentLanguage.pick("Reiniciar", "Restart", "Reiniciar"),
+            confirmLabel = currentLanguage.pick("Terminar", "Finish", "Encerrar"),
             dismissLabel = currentLanguage.pick("Cancelar", "Cancel", "Cancelar"),
             onConfirm = {
-                confirmReset = false
+                confirmFinish = false
                 onReset()
             },
-            onDismiss = { confirmReset = false },
-            destructive = true,
-            tag = "restart_novena_dialog"
+            onDismiss = { confirmFinish = false },
+            destructive = false,
+            tag = "finish_novena_dialog"
         )
     }
 }
