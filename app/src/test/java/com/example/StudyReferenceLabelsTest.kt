@@ -36,23 +36,41 @@ class StudyReferenceLabelsTest(private val language: AppLanguage) {
             val where = "${lesson.id}/${language.code}"
             assertTrue("$where has structured references", lesson.scriptureReferences.isNotEmpty())
             val label = repository.studyLessonReferenceLabel(lesson, language)
+            val references = lesson.scriptureReferences.map { raw ->
+                ScriptureReference.parse(raw).also { assertNotNull("$where: $raw parses", it) }!!
+            }
+            // Consecutive references to one book share one name; other books are separated by " · ".
+            val books = references.map { it.bookId }.fold(mutableListOf<String>()) { acc, id -> if (acc.lastOrNull() != id) acc += id; acc }
             val parts = label.split(" · ")
-            assertEquals("$where: one label per reference", lesson.scriptureReferences.size, parts.size)
-            lesson.scriptureReferences.zip(parts).forEach { (raw, part) ->
-                val reference = ScriptureReference.parse(raw)
-                assertNotNull("$where: $raw parses", reference)
-                val book = BibleData.catholicCanonBooks.first { it.id == reference!!.bookId }
+            assertEquals("$where: one label per book run in '$label'", books.size, parts.size)
+            books.zip(parts).forEach { (bookId, part) ->
+                val book = BibleData.catholicCanonBooks.first { it.id == bookId }
                 val name = book.name.get(language)
-                assertTrue("$where: '$part' starts with '$name'", part.startsWith(name))
+                assertTrue("$where: '$part' starts with '$name'", part.startsWith("$name "))
                 if (language != AppLanguage.ES) {
                     val spanish = book.name.get(AppLanguage.ES)
                     if (spanish != name) assertFalse("$where: Spanish '$spanish' in '$part'", part.contains(spanish))
                 }
-                assertTrue("$where: chapter of $raw in '$part'", part.contains("${reference!!.chapter}"))
+            }
+            references.forEach { reference -> assertTrue("$where: chapter ${reference.chapter} in '$label'", label.contains("${reference.chapter}")) }
+            for (raw in lesson.scriptureReferences) {
                 val passage = repository.studyScripturePassage(raw, language)
                 assertTrue("$where: $raw resolves", !passage.isNullOrBlank())
             }
         }
+    }
+
+    @Test fun lessonLabelsReadLikePrintedCitations() {
+        val lessons = repository.scriptureStudyTracks.flatMap { it.lessons }.associateBy { it.id }
+        fun label(id: String) = repository.studyLessonReferenceLabel(lessons.getValue(id), language)
+        val (fragments, sameBook) = when (language) {
+            AppLanguage.EN -> "13:24-30, 36-43" to "2:1-4; 8:14-17"
+            else -> "13,24-30.36-43" to "2,1-4; 8,14-17"
+        }
+        assertTrue(label("par_4_wheat_tares"), label("par_4_wheat_tares").endsWith(fragments))
+        assertTrue(label("sac_2_confirmation"), label("sac_2_confirmation").endsWith(sameBook))
+        assertFalse(label("sac_2_confirmation").contains(" · "))
+        assertTrue(label("sac_1_baptism").contains(" · "))
     }
 
     @Test fun johnSixFollowsTheEditionsVerseDivision() {
@@ -80,6 +98,8 @@ class StudyReferenceLabelsTest(private val language: AppLanguage) {
         assertFalse("verses 31-35 stay out", text.contains(mustard, ignoreCase = true))
         assertTrue(text.contains(sower, ignoreCase = true))
         assertTrue(text.contains(end, ignoreCase = true))
+        val heading = if (language == AppLanguage.EN) "13:36–43" else "13,36–43"
+        assertTrue("second fragment has its own heading", text.contains(heading))
     }
 
     companion object {

@@ -46,12 +46,6 @@ object ScriptureStudyData {
 
     private val lumenGentium11 = council("lg_11", t("Lumen gentium, 11", "Lumen gentium, 11", "Lumen gentium, 11"), "vat-ii_const_19641121_lumen-gentium")
 
-    private val silence = t(
-        "Permanece uno o dos minutos en silencio ante Dios. No necesitas producir una idea nueva ni sentir algo especial; si te distraes, vuelve con calma a una frase del pasaje.",
-        "Remain quietly before God for a minute or two. You need not produce a new idea or feel anything special; when distracted, return calmly to one phrase of the passage.",
-        "Permaneça um ou dois minutos em silêncio diante de Deus. Não precisa produzir uma ideia nova nem sentir algo especial; se houver distração, volte com calma a uma frase da passagem."
-    )
-
     private fun lesson(
         id: String, trackId: String, number: Int, title: LocalizedText,
         legacyReference: String, refs: List<String>,
@@ -100,13 +94,13 @@ object ScriptureStudyData {
                 ),
                 context = t(
                     "Nicodemo es fariseo y uno de los principales entre los judíos. Va a ver a Jesús de noche y lo reconoce como maestro venido de Dios. Jesús le habla de un nacimiento que viene de Dios; Nicodemo lo entiende como volver a nacer de su madre. La palabra griega del versículo 3 significa a la vez «de nuevo» y «de lo alto»: por eso la Biblia incluida en español dice «de lo alto» y las de inglés y portugués, «de nuevo». El segundo pasaje cierra el Evangelio de Mateo: Jesús resucitado envía a los Once desde un monte de Galilea.",
-                    "Nicodemus is a Pharisee and a ruler of the Jews. He comes to Jesus by night and recognises him as a teacher come from God. Jesus speaks of a birth that comes from God; Nicodemus understands it as being born of his mother again. The Greek word in verse 3 means both “again” and “from above”: this is why the included Spanish Bible reads “from above” while the English and Portuguese ones read “again”. The second passage closes Matthew’s Gospel: the risen Jesus sends the Eleven from a mountain in Galilee.",
+                    "Nicodemus is a Pharisee and a ruler of the Jews. He comes to Jesus by night and recognizes him as a teacher come from God. Jesus speaks of a birth that comes from God; Nicodemus understands it as being born of his mother again. The Greek word in verse 3 means both “again” and “from above”: this is why the included Spanish Bible reads “from above” while the English and Portuguese ones read “again”. The second passage closes Matthew’s Gospel: the risen Jesus sends the Eleven from a mountain in Galilee.",
                     "Nicodemos é fariseu e um dos principais entre os judeus. Vai ver Jesus de noite e o reconhece como mestre vindo de Deus. Jesus lhe fala de um nascimento que vem de Deus; Nicodemos o entende como nascer de novo da mãe. A palavra grega do versículo 3 significa ao mesmo tempo “de novo” e “do alto”: por isso a Bíblia incluída em espanhol diz “do alto” e as de inglês e português, “de novo”. A segunda passagem encerra o Evangelho de Mateus: Jesus ressuscitado envia os Onze de um monte da Galileia."
                 ),
                 sections = listOf(
                     section(t("Nacer del agua y del Espíritu", "Born of water and the Spirit", "Nascer da água e do Espírito"), t(
                         "Jesús no propone a Nicodemo un esfuerzo de mejora personal, sino un nacimiento que solo Dios puede dar. La Iglesia reconoce en el versículo 5 el Bautismo: por eso lo llama «baño de regeneración y de renovación del Espíritu Santo» (Catecismo 1215). El Catecismo resume sus dos efectos principales en la purificación de los pecados y el nuevo nacimiento en el Espíritu (1262). El Bautismo perdona el pecado original y todos los pecados personales (1263) y hace del bautizado un hijo adoptivo de Dios, miembro de Cristo y templo del Espíritu Santo (1265).",
-                        "Jesus does not offer Nicodemus a programme of self-improvement, but a birth that only God can give. The Church recognises Baptism in verse 5, and so calls it “the washing of regeneration and renewal by the Holy Spirit” (Catechism 1215). The Catechism names its two principal effects as purification from sins and new birth in the Holy Spirit (1262). Baptism forgives original sin and all personal sins (1263) and makes the baptised person an adopted child of God, a member of Christ and a temple of the Holy Spirit (1265).",
+                        "Jesus does not offer Nicodemus a program of self-improvement, but a birth that only God can give. The Church recognizes Baptism in verse 5, and so calls it “the washing of regeneration and renewal by the Holy Spirit” (Catechism 1215). The Catechism names its two principal effects as purification from sins and new birth in the Holy Spirit (1262). Baptism forgives original sin and all personal sins (1263) and makes the baptized person an adopted child of God, a member of Christ and a temple of the Holy Spirit (1265).",
                         "Jesus não propõe a Nicodemos um esforço de aperfeiçoamento pessoal, mas um nascimento que só Deus pode dar. A Igreja reconhece o Batismo no versículo 5: por isso o chama “banho da regeneração e da renovação no Espírito Santo” (Catecismo 1215). O Catecismo resume seus dois efeitos principais na purificação dos pecados e no novo nascimento no Espírito Santo (1262). O Batismo perdoa o pecado original e todos os pecados pessoais (1263) e faz do batizado um filho adotivo de Deus, membro de Cristo e templo do Espírito Santo (1265)."
                     )),
                     section(t("Enviados a bautizar y a enseñar", "Sent to baptise and to teach", "Enviados a batizar e a ensinar"), t(
@@ -122,7 +116,7 @@ object ScriptureStudyData {
                         "Por que Nicodemos não entende Jesus?"
                     ), t(
                         "Porque toma el «nacer de nuevo» en sentido biológico y pregunta cómo podría volver al seno de su madre. Jesús habla de un nacimiento que viene de Dios, «del agua y del Espíritu», que la Iglesia relaciona con el Bautismo (Catecismo 1215).",
-                        "Because he takes “born again” biologically and asks how he could enter his mother’s womb a second time. Jesus speaks of a birth that comes from God, “of water and the Spirit”, which the Church relates to Baptism (Catechism 1215).",
+                        "Because he takes “born again” biologically and asks how he could enter his mother’s womb a second time. Jesus speaks of a birth from God, of water and the Spirit, which the Church relates to Baptism (Catechism 1215).",
                         "Porque toma o “nascer de novo” em sentido biológico e pergunta como poderia voltar ao ventre de sua mãe. Jesus fala de um nascimento que vem de Deus, “da água e do Espírito”, que a Igreja relaciona com o Batismo (Catecismo 1215)."
                     )),
                     question(t(
@@ -136,7 +130,7 @@ object ScriptureStudyData {
                     ))
                 ),
                 objectives = listOf(
-                    t("Relacionar el nacimiento «del agua y del Espíritu» con el Bautismo", "Relate the birth “of water and the Spirit” to Baptism", "Relacionar o nascimento “da água e do Espírito” com o Batismo"),
+                    t("Relacionar el nacimiento «del agua y del Espíritu» con el Bautismo", "Relate the birth of water and the Spirit to Baptism", "Relacionar o nascimento “da água e do Espírito” com o Batismo"),
                     t("Nombrar los efectos del Bautismo según el Catecismo", "Name the effects of Baptism according to the Catechism", "Nomear os efeitos do Batismo segundo o Catecismo")
                 ),
                 lectio = t(
@@ -151,8 +145,8 @@ object ScriptureStudyData {
                 ),
                 oratio = t(
                     "Da gracias a Dios, con tus propias palabras, por tu bautismo. Si aún no estás bautizado, háblale con sinceridad de tu búsqueda. Pídele vivir como hijo suyo.",
-                    "Thank God in your own words for your baptism. If you are not yet baptised, speak to him honestly about your search. Ask him to help you live as his child.",
-                    "Agradeça a Deus, com suas próprias palavras, pelo seu batismo. Se ainda não é batizado, fale-lhe com sinceridade de sua busca. Peça-lhe para viver como filho seu."
+                    "Thank God in your own words for your baptism. If you are not yet baptized, speak to him honestly about your search. Ask him to help you live as his child.",
+                    "Agradeça a Deus, com suas próprias palavras, pelo seu batismo. Se você ainda não é batizado, fale-lhe com sinceridade de sua busca. Peça-lhe a graça de viver como filho dele."
                 ),
                 contemplatio = t(
                     "Quédate un minuto en silencio con la imagen del versículo 8: no ves el viento, pero oyes su sonido. Deja que Dios actúe sin exigirte sentir algo especial.",
@@ -161,8 +155,8 @@ object ScriptureStudyData {
                 ),
                 action = t(
                     "Si puedes, averigua la fecha y la parroquia de tu bautismo y anótala. La próxima vez que tomes agua bendita al entrar en una iglesia, persígnate despacio recordándolo. Si no estás bautizado, puedes preguntar en una parroquia por el catecumenado.",
-                    "If you can, find out the date and parish of your baptism and write it down. Next time you take holy water on entering a church, bless yourself slowly as you remember it. If you are not baptised, you can ask a parish about the catechumenate.",
-                    "Se puder, descubra a data e a paróquia do seu batismo e anote-a. Da próxima vez que tomar água benta ao entrar numa igreja, faça o sinal da cruz devagar, recordando-o. Se não é batizado, pode perguntar numa paróquia pelo catecumenato."
+                    "If you can, find out the date and parish of your baptism and write it down. Next time you take holy water on entering a church, bless yourself slowly as you remember it. If you are not baptized, you can ask a parish about the catechumenate.",
+                    "Se puder, descubra a data e a paróquia do seu batismo e anote-a. Da próxima vez que tomar água benta ao entrar numa igreja, faça o sinal da cruz devagar, recordando-o. Se você não é batizado, pode perguntar numa paróquia pelo catecumenato."
                 ),
                 sources = listOf(ccc(1213, 1216), ccc(1223, 1225), ccc(1262, 1266), ccc(1272, 1274), ccc(1276, 1277), lumenGentium11)
             ),
@@ -172,30 +166,30 @@ object ScriptureStudyData {
                 "Hechos 2, 1-4 y Hechos 8, 14-17", listOf("act 2:1-4", "act 8:14-17"),
                 summary = t(
                     "La Confirmación completa la gracia del Bautismo. Une más estrechamente a la Iglesia y da una fuerza especial del Espíritu Santo para difundir y defender la fe con palabras y obras, como verdaderos testigos de Cristo (Catecismo 1285).",
-                    "Confirmation completes baptismal grace. It binds the baptised more perfectly to the Church and gives a special strength of the Holy Spirit to spread and defend the faith by word and deed, as true witnesses of Christ (Catechism 1285).",
+                    "Confirmation completes baptismal grace. It binds the baptized more perfectly to the Church and gives a special strength of the Holy Spirit to spread and defend the faith by word and deed, as true witnesses of Christ (Catechism 1285).",
                     "A Confirmação completa a graça do Batismo. Une mais estreitamente à Igreja e dá uma força especial do Espírito Santo para difundir e defender a fé por palavras e obras, como verdadeiras testemunhas de Cristo (Catecismo 1285)."
                 ),
                 context = t(
                     "Pentecostés era una fiesta judía celebrada cincuenta días después de la Pascua. Los discípulos están reunidos cuando llegan un ruido como de viento y lenguas como de fuego, y empiezan a hablar en otras lenguas. En Hechos 8, el diácono Felipe ha anunciado a Cristo en Samaría y muchos se han bautizado. Los apóstoles de Jerusalén envían a Pedro y a Juan, que oran por ellos y les imponen las manos. El versículo 16 aclara que ya estaban bautizados en el nombre del Señor Jesús.",
-                    "Pentecost was a Jewish feast celebrated fifty days after Passover. The disciples are gathered when a sound like wind and tongues as of fire come, and they begin to speak in other languages. In Acts 8 the deacon Philip has proclaimed Christ in Samaria and many have been baptised. The apostles in Jerusalem send Peter and John, who pray for them and lay hands on them. Verse 16 explains that they had already been baptised in the name of the Lord Jesus.",
+                    "Pentecost was a Jewish feast celebrated fifty days after Passover. The disciples are gathered when a sound like wind and tongues as of fire come, and they begin to speak in other languages. In Acts 8 the deacon Philip has proclaimed Christ in Samaria and many have been baptized. The apostles in Jerusalem send Peter and John, who pray for them and lay hands on them. Verse 16 explains that they had already been baptized in the name of the Lord Jesus.",
                     "Pentecostes era uma festa judaica celebrada cinquenta dias depois da Páscoa. Os discípulos estão reunidos quando chegam um ruído como de vento e línguas como de fogo, e começam a falar em outras línguas. Em Atos 8, o diácono Filipe anunciou Cristo na Samaria e muitos foram batizados. Os apóstolos de Jerusalém enviam Pedro e João, que rezam por eles e lhes impõem as mãos. O versículo 16 esclarece que já estavam batizados em nome do Senhor Jesus."
                 ),
                 sections = listOf(
                     section(t("De Pentecostés a la imposición de las manos", "From Pentecost to the laying on of hands", "De Pentecostes à imposição das mãos"), t(
                         "Cristo prometió derramar el Espíritu y cumplió su promesa de modo particular en Pentecostés (Catecismo 1287). Desde entonces, los apóstoles comunicaron a los recién bautizados, por la imposición de las manos, el don del Espíritu que completa la gracia del Bautismo; la tradición católica reconoce en este gesto el origen del sacramento de la Confirmación (1288). Hechos 8 no usa todavía el nombre del sacramento: la Iglesia lee en él ese origen. Muy pronto se añadió la unción con el crisma, que da sentido al nombre «cristiano», es decir, «ungido» (1289).",
-                        "Christ promised to pour out the Spirit and fulfilled that promise in a particular way at Pentecost (Catechism 1287). From then on the apostles imparted to the newly baptised, by the laying on of hands, the gift of the Spirit that completes the grace of Baptism; Catholic tradition recognises in this gesture the origin of the sacrament of Confirmation (1288). Acts 8 does not yet use the sacrament’s name: the Church reads its origin there. Very early an anointing with chrism was added, which gives meaning to the name “Christian”, that is, “anointed” (1289).",
+                        "Christ promised to pour out the Spirit and fulfilled that promise in a particular way at Pentecost (Catechism 1287). From then on the apostles imparted to the newly baptized, by the laying on of hands, the gift of the Spirit that completes the grace of Baptism; Catholic tradition recognizes in this gesture the origin of the sacrament of Confirmation (1288). Acts 8 does not yet use the sacrament’s name: the Church reads its origin there. Very early an anointing with chrism was added, which gives meaning to the name “Christian”, that is, “anointed” (1289).",
                         "Cristo prometeu derramar o Espírito e cumpriu a promessa de modo particular em Pentecostes (Catecismo 1287). Desde então, os apóstolos comunicaram aos recém-batizados, pela imposição das mãos, o dom do Espírito que completa a graça do Batismo; a tradição católica reconhece nesse gesto a origem do sacramento da Confirmação (1288). Atos 8 ainda não usa o nome do sacramento: a Igreja lê nele essa origem. Muito cedo acrescentou-se a unção com o crisma, que dá sentido ao nome “cristão”, isto é, “ungido” (1289)."
                     )),
                     section(t("Qué da la Confirmación", "What Confirmation gives", "O que a Confirmação dá"), t(
-                        "El Catecismo describe su efecto como la efusión plena del Espíritu Santo, como en Pentecostés (1302). Arraiga más en la filiación divina, une más firmemente a Cristo, aumenta los dones del Espíritu, hace más perfecto el vínculo con la Iglesia y da una fuerza especial para difundir y defender la fe (1303). Los siete dones son sabiduría, entendimiento, consejo, fortaleza, ciencia, piedad y temor de Dios (1831). Como el Bautismo, se recibe una sola vez, porque imprime un carácter (1304). Es ante todo un don, no solo un compromiso personal.",
+                        "El Catecismo describe su efecto como la efusión plena del Espíritu Santo, como en Pentecostés (1302). Arraiga más en la filiación divina, une más firmemente a Cristo, aumenta los dones del Espíritu, hace más perfecto el vínculo con la Iglesia y da una fuerza especial para difundir y defender la fe (1303). Los siete dones son sabiduría, inteligencia, consejo, fortaleza, ciencia, piedad y temor de Dios (1831). Como el Bautismo, se recibe una sola vez, porque imprime un carácter (1304). Es ante todo un don, no solo un compromiso personal.",
                         "The Catechism describes its effect as the full outpouring of the Holy Spirit, as at Pentecost (1302). It roots us more deeply in divine sonship, unites us more firmly to Christ, increases the gifts of the Spirit, perfects our bond with the Church and gives a special strength to spread and defend the faith (1303). The seven gifts are wisdom, understanding, counsel, fortitude, knowledge, piety and fear of the Lord (1831). Like Baptism, it is received only once, because it imprints a character (1304). It is above all a gift, not only a personal commitment.",
-                        "O Catecismo descreve seu efeito como a efusão plena do Espírito Santo, como em Pentecostes (1302). Enraíza mais na filiação divina, une mais firmemente a Cristo, aumenta os dons do Espírito, torna mais perfeito o vínculo com a Igreja e dá uma força especial para difundir e defender a fé (1303). Os sete dons são sabedoria, entendimento, conselho, fortaleza, ciência, piedade e temor de Deus (1831). Como o Batismo, é recebida uma só vez, porque imprime um caráter (1304). É antes de tudo um dom, não apenas um compromisso pessoal."
+                        "O Catecismo descreve seu efeito como a efusão plena do Espírito Santo, como em Pentecostes (1302). Enraíza mais na filiação divina, une mais firmemente a Cristo, aumenta os dons do Espírito, torna mais perfeito o vínculo com a Igreja e dá uma força especial para difundir e defender a fé (1303). Os sete dons são sabedoria, inteligência, conselho, fortaleza, ciência, piedade e temor de Deus (1831). Como o Batismo, é recebida uma só vez, porque imprime um caráter (1304). É antes de tudo um dom, não apenas um compromisso pessoal."
                     ))
                 ),
                 questions = listOf(
                     question(t(
                         "Los samaritanos de Hechos 8, ¿no estaban bautizados?",
-                        "Were the Samaritans in Acts 8 not baptised?",
+                        "Were the Samaritans in Acts 8 not baptized?",
                         "Os samaritanos de Atos 8 não estavam batizados?"
                     ), t(
                         "Sí lo estaban, como dice el versículo 16. Pedro y Juan oran por ellos y les imponen las manos para que reciban el Espíritu Santo. La Iglesia ve aquí el origen del sacramento que completa la gracia bautismal (Catecismo 1288).",
@@ -218,7 +212,7 @@ object ScriptureStudyData {
                 ),
                 lectio = t(
                     "En Hechos 2,1-4 fíjate en quiénes están reunidos, en los dos signos y en lo que ocurre después. En Hechos 8,14-17 sigue el orden de los hechos: reciben la palabra, se bautizan, los apóstoles oran, imponen las manos y reciben el Espíritu.",
-                    "In Acts 2:1-4 notice who is gathered, the two signs and what happens next. In Acts 8:14-17 follow the order of events: they receive the word, are baptised, the apostles pray, lay on hands and they receive the Spirit.",
+                    "In Acts 2:1-4 notice who is gathered, the two signs and what happens next. In Acts 8:14-17 follow the order of events: they receive the word, are baptized, the apostles pray, lay on hands and they receive the Spirit.",
                     "Em Atos 2,1-4 observe quem está reunido, os dois sinais e o que acontece depois. Em Atos 8,14-17 siga a ordem dos fatos: recebem a palavra, são batizados, os apóstolos rezam, impõem as mãos e recebem o Espírito."
                 ),
                 meditatio = t(
@@ -239,7 +233,7 @@ object ScriptureStudyData {
                 action = t(
                     "Antes de una conversación o un trabajo difícil de hoy, detente unos segundos e invoca al Espíritu Santo. Si no estás confirmado, puedes preguntar en tu parroquia por la preparación.",
                     "Before a difficult conversation or task today, pause for a few seconds and call on the Holy Spirit. If you are not confirmed, you can ask your parish about preparation.",
-                    "Antes de uma conversa ou de um trabalho difícil hoje, pare alguns segundos e invoque o Espírito Santo. Se não é crismado, pode perguntar na sua paróquia pela preparação."
+                    "Antes de uma conversa ou de um trabalho difícil hoje, pare alguns segundos e invoque o Espírito Santo. Se você não é crismado, pode perguntar na sua paróquia pela preparação."
                 ),
                 sources = listOf(ccc(1285, 1289), ccc(1302, 1305), ccc(1831), lumenGentium11)
             ),
@@ -253,9 +247,9 @@ object ScriptureStudyData {
                     "A Eucaristia é “fonte e ápice de toda a vida cristã” (Lumen gentium 11; Catecismo 1324). Nela está verdadeira, real e substancialmente presente o Cristo todo, com seu corpo e seu sangue, sua alma e sua divindade (Catecismo 1374)."
                 ),
                 context = t(
-                    "Juan 6 sigue a la multiplicación de los panes. En la sinagoga de Cafarnaún, Jesús se presenta como el pan bajado del cielo; sus oyentes discuten cómo puede darles a comer su carne. En las Biblias incluidas de inglés y portugués estos versículos llevan un número más (6,51-59). Pablo escribe a los corintios porque sus reuniones se habían vuelto ocasión de división (1 Co 11,17-22). Les recuerda lo que él mismo recibió del Señor y les transmitió: el relato escrito más antiguo de la Última Cena.",
-                    "John 6 follows the multiplication of the loaves. In the synagogue at Capernaum Jesus presents himself as the bread come down from heaven; his listeners argue about how he can give them his flesh to eat. In the included English and Portuguese Bibles these verses are numbered one higher (6:51-59). Paul writes to the Corinthians because their assemblies had become an occasion of division (1 Cor 11:17-22). He reminds them of what he himself received from the Lord and handed on: the oldest written account of the Last Supper.",
-                    "João 6 vem depois da multiplicação dos pães. Na sinagoga de Cafarnaum, Jesus se apresenta como o pão descido do céu; os ouvintes discutem como ele pode dar-lhes a comer a sua carne. Nas Bíblias incluídas de inglês e português esses versículos têm um número a mais (6,51-59). Paulo escreve aos coríntios porque suas reuniões se tinham tornado ocasião de divisão (1Cor 11,17-22). Recorda-lhes o que ele mesmo recebeu do Senhor e lhes transmitiu: o relato escrito mais antigo da Última Ceia."
+                    "Juan 6 sigue a la multiplicación de los panes. En la sinagoga de Cafarnaún, Jesús se presenta como el pan bajado del cielo; sus oyentes discuten cómo puede darles a comer su carne. En las Biblias incluidas de inglés y portugués a partir del versículo 52 la numeración lleva un número más, y el pasaje termina en 6,59. Pablo escribe a los corintios porque sus reuniones se habían vuelto ocasión de división (1 Co 11,17-22). Les recuerda lo que él mismo recibió del Señor y les transmitió: un relato que se considera el más antiguo por escrito de la Última Cena.",
+                    "John 6 follows the multiplication of the loaves. In the synagogue at Capernaum Jesus presents himself as the bread come down from heaven; his listeners argue about how he can give them his flesh to eat. In the included English and Portuguese Bibles these verses are numbered one higher (6:51-59). Paul writes to the Corinthians because their assemblies had become an occasion of division (1 Cor 11:17-22). He reminds them of what he himself received from the Lord and handed on: an account generally regarded as the oldest written record of the Last Supper.",
+                    "João 6 vem depois da multiplicação dos pães. Na sinagoga de Cafarnaum, Jesus se apresenta como o pão descido do céu; os ouvintes discutem como ele pode dar-lhes a comer a sua carne. Nas Bíblias incluídas de inglês e português a partir do versículo 52 a numeração tem um número a mais, e a passagem termina em 6,59. Paulo escreve aos coríntios porque suas reuniões se tinham tornado ocasião de divisão (1Cor 11,17-22). Recorda-lhes o que ele mesmo recebeu do Senhor e lhes transmitiu: um relato considerado o mais antigo por escrito da Última Ceia."
                 ),
                 sections = listOf(
                     section(t("El pan de vida", "The bread of life", "O pão da vida"), t(
@@ -306,7 +300,7 @@ object ScriptureStudyData {
                 oratio = t(
                     "Habla con Jesús, con tus palabras, sobre lo que crees y lo que te cuesta creer de su presencia. Puedes agradecerle que siga dándose a la Iglesia.",
                     "Talk to Jesus in your own words about what you believe and what you find hard to believe about his presence. You may thank him for continuing to give himself to the Church.",
-                    "Fale com Jesus, com suas palavras, sobre o que você crê e o que lhe custa crer da sua presença. Pode agradecer-lhe por continuar a dar-se à Igreja."
+                    "Fale com Jesus, com suas palavras, sobre o que você crê e o que você tem dificuldade em crer sobre a sua presença. Pode agradecer-lhe por continuar a dar-se à Igreja."
                 ),
                 contemplatio = t(
                     "Si puedes, haz este silencio ante el sagrario; si no, en tu lugar de oración. Permanece en la presencia de Cristo sin buscar palabras.",
@@ -342,7 +336,7 @@ object ScriptureStudyData {
                     )),
                     section(t("El camino de regreso", "The way back", "O caminho de volta"), t(
                         "La parábola no describe el rito del sacramento, pero el Catecismo la usa para describir la conversión, y su centro es el padre misericordioso: el hijo reconoce lo que ha perdido, decide volver y confesar su culpa, y el padre lo recibe con generosidad y alegría (1439). El vestido, el anillo y el banquete son símbolos de la vida nueva de quien vuelve a Dios. San Juan Pablo II dedicó a esta parábola una parte de Dives in misericordia (5-6). El sacramento es necesario para quien ha caído en pecado grave (1446) y se recomienda vivamente también para las faltas cotidianas (1458).",
-                        "The parable does not describe the sacrament’s rite, but the Catechism uses it to describe conversion, and its centre is the merciful father: the son recognises what he has lost, decides to return and confess his guilt, and the father welcomes him with generosity and joy (1439). The robe, the ring and the banquet are symbols of the new life of whoever returns to God. Saint John Paul II devoted part of Dives in misericordia to this parable (5-6). The sacrament is necessary for those who have fallen into grave sin (1446) and is strongly recommended also for everyday faults (1458).",
+                        "The parable does not describe the sacrament’s rite, but the Catechism uses it to describe conversion, and its center is the merciful father: the son recognizes what he has lost, decides to return and confess his guilt, and the father welcomes him with generosity and joy (1439). The robe, the ring and the banquet are symbols of the new life of whoever returns to God. Saint John Paul II devoted part of Dives in misericordia to this parable (5-6). The sacrament is necessary for those who have fallen into grave sin (1446) and is strongly recommended also for everyday faults (1458).",
                         "A parábola não descreve o rito do sacramento, mas o Catecismo a usa para descrever a conversão, e seu centro é o pai misericordioso: o filho reconhece o que perdeu, decide voltar e confessar sua culpa, e o pai o acolhe com generosidade e alegria (1439). A túnica, o anel e o banquete são símbolos da vida nova de quem volta a Deus. São João Paulo II dedicou a esta parábola uma parte da Dives in misericordia (5-6). O sacramento é necessário para quem caiu em pecado grave (1446) e é vivamente recomendado também para as faltas cotidianas (1458)."
                     ))
                 ),
@@ -368,7 +362,7 @@ object ScriptureStudyData {
                 ),
                 objectives = listOf(
                     t("Explicar por qué el perdón sacramental pasa por el ministerio de la Iglesia", "Explain why sacramental forgiveness passes through the Church’s ministry", "Explicar por que o perdão sacramental passa pelo ministério da Igreja"),
-                    t("Reconocer en la parábola los pasos de la conversión", "Recognise the steps of conversion in the parable", "Reconhecer na parábola os passos da conversão")
+                    t("Reconocer en la parábola los pasos de la conversión", "Recognize the steps of conversion in the parable", "Reconhecer na parábola os passos da conversão")
                 ),
                 lectio = t(
                     "En Juan 20,21-23 señala los cuatro gestos de Jesús: da la paz, envía, sopla y da el poder de perdonar. En Lucas 15,11-24 sigue el recorrido del hijo y fíjate en qué hace el padre en cada momento.",
@@ -378,7 +372,7 @@ object ScriptureStudyData {
                 meditatio = t(
                     "¿Vivo la confesión como un trámite que temo o como un regreso a casa? ¿Qué me impide dar el primer paso de volver?",
                     "Do I experience confession as a procedure I fear or as a return home? What stops me from taking the first step back?",
-                    "Vivo a confissão como um trâmite que temo ou como uma volta para casa? O que me impede de dar o primeiro passo de volta?"
+                    "Vivo a confissão como uma formalidade que temo ou como uma volta para casa? O que me impede de dar o primeiro passo de volta?"
                 ),
                 oratio = t(
                     "Habla con Dios con confianza sobre aquello que necesitas que perdone. Puedes hacer tuyas las palabras del hijo, tal como las leíste en el pasaje.",
@@ -458,7 +452,7 @@ object ScriptureStudyData {
                 ),
                 meditatio = t(
                     "¿Cómo vivo mis propias limitaciones físicas? ¿Conozco a alguien enfermo o muy mayor que podría necesitar este sacramento y no lo sabe?",
-                    "How do I live my own physical limitations? Do I know someone ill or very elderly who might need this sacrament and does not know about it?",
+                    "How do I live with my own physical limitations? Do I know someone ill or very elderly who might need this sacrament and does not know about it?",
                     "Como vivo minhas próprias limitações físicas? Conheço alguém doente ou muito idoso que poderia precisar deste sacramento e não sabe?"
                 ),
                 oratio = t(
@@ -466,7 +460,11 @@ object ScriptureStudyData {
                     "Present to God, in your own words, the sick people you know. Ask for strength and peace for them, and for yourself the ability to accompany them.",
                     "Apresente a Deus, com suas palavras, as pessoas doentes que conhece. Peça para elas fortaleza e paz, e para você a capacidade de acompanhá-las."
                 ),
-                contemplatio = silence,
+                contemplatio = t(
+                    "Permanece en silencio con la imagen de los discípulos que ungen con aceite a los enfermos. Presenta ante Dios tu propio cuerpo, con sus límites, sin pedir nada por un momento.",
+                    "Remain in silence with the image of the disciples anointing the sick with oil. Present your own body to God, with its limits, without asking for anything for a moment.",
+                    "Permaneça em silêncio com a imagem dos discípulos que ungem os doentes com óleo. Apresente a Deus o seu próprio corpo, com seus limites, sem pedir nada por um momento."
+                ),
                 action = t(
                     "Llama o visita hoy a una persona enferma o mayor. Si alguien cercano está gravemente enfermo, puedes ofrecerle ayuda para pedir la Unción en su parroquia. Si quieres, reza un misterio del Rosario por ella.",
                     "Call or visit a sick or elderly person today. If someone close to you is seriously ill, you can offer to help them ask their parish for the Anointing. If you wish, pray a decade of the Rosary for them.",
@@ -494,7 +492,7 @@ object ScriptureStudyData {
                 sections = listOf(
                     section(t("Un gran misterio: Cristo y la Iglesia", "A great mystery: Christ and the Church", "Um grande mistério: Cristo e a Igreja"), t(
                         "La alianza matrimonial entre bautizados fue elevada por Cristo a la dignidad de sacramento (Catecismo 1601). El Catecismo cita Efesios 5 para mostrar que el amor de los esposos está llamado a reflejar el de Cristo, que se entregó por la Iglesia (1616 y 1659). La gracia propia de este sacramento perfecciona el amor de los esposos y fortalece su unidad indisoluble (1641). El texto no pide a uno solo de los esposos la entrega: empieza con la sujeción mutua y exige al marido un amor capaz de dar la vida.",
-                        "The marriage covenant between baptised persons has been raised by Christ to the dignity of a sacrament (Catechism 1601). The Catechism quotes Ephesians 5 to show that the spouses’ love is called to reflect that of Christ, who gave himself up for the Church (1616 and 1659). The grace proper to this sacrament perfects the couple’s love and strengthens their indissoluble unity (1641). The text does not ask self-giving of only one spouse: it begins with mutual subjection and demands of the husband a love ready to give his life.",
+                        "The marriage covenant between baptized persons has been raised by Christ to the dignity of a sacrament (Catechism 1601). The Catechism quotes Ephesians 5 to show that the spouses’ love is called to reflect that of Christ, who gave himself up for the Church (1616 and 1659). The grace proper to this sacrament perfects the couple’s love and strengthens their indissoluble unity (1641). The text does not ask self-giving of only one spouse: it begins with mutual subjection and demands of the husband a love ready to give his life.",
                         "A aliança matrimonial entre batizados foi elevada por Cristo à dignidade de sacramento (Catecismo 1601). O Catecismo cita Efésios 5 para mostrar que o amor dos esposos é chamado a refletir o de Cristo, que se entregou pela Igreja (1616 e 1659). A graça própria deste sacramento aperfeiçoa o amor dos esposos e fortalece sua unidade indissolúvel (1641). O texto não pede a entrega a um só dos esposos: começa com a submissão mútua e exige do marido um amor capaz de dar a vida."
                     )),
                     section(t("El único sacerdocio de Cristo", "The one priesthood of Christ", "O único sacerdócio de Cristo"), t(
@@ -519,7 +517,7 @@ object ScriptureStudyData {
                         "O sacerdócio ministerial concorre com o de Cristo?"
                     ), t(
                         "No. Solo Cristo es el verdadero sacerdote; los demás son sus ministros. Su único sacerdocio se hace presente por el sacerdocio ministerial (Catecismo 1545). Todos los bautizados participan además, de otro modo, en ese mismo sacerdocio (1546-1547).",
-                        "No. Only Christ is the true priest; the others are his ministers. His one priesthood is made present through the ministerial priesthood (Catechism 1545). All the baptised also share, in another way, in that same priesthood (1546-1547).",
+                        "No. Only Christ is the true priest; the others are his ministers. His one priesthood is made present through the ministerial priesthood (Catechism 1545). All the baptized also share, in another way, in that same priesthood (1546-1547).",
                         "Não. Só Cristo é o verdadeiro sacerdote; os outros são seus ministros. Seu único sacerdócio se torna presente pelo sacerdócio ministerial (Catecismo 1545). Todos os batizados participam ainda, de outro modo, desse mesmo sacerdócio (1546-1547)."
                     ))
                 ),
@@ -535,20 +533,24 @@ object ScriptureStudyData {
                 meditatio = t(
                     "¿A quién sirvo con mi propia vocación? ¿Cómo sostengo con mi oración y mi trato a los sacerdotes y a los matrimonios que conozco?",
                     "Whom do I serve through my own vocation? How do I support the priests and married couples I know with my prayer and the way I treat them?",
-                    "A quem sirvo com minha própria vocação? Como sustento com minha oração e meu trato os sacerdotes e os casais que conheço?"
+                    "A quem sirvo com minha própria vocação? Como sustento com minha oração e meu modo de tratar os sacerdotes e os casais que conheço?"
                 ),
                 oratio = t(
                     "Reza con tus palabras por los sacerdotes de tu parroquia y por un matrimonio concreto que conozcas. Si estás casado, presenta a Dios tu propio matrimonio.",
                     "Pray in your own words for the priests of your parish and for a particular married couple you know. If you are married, present your own marriage to God.",
                     "Reze com suas palavras pelos sacerdotes da sua paróquia e por um casal concreto que conheça. Se é casado, apresente a Deus o seu próprio matrimônio."
                 ),
-                contemplatio = silence,
+                contemplatio = t(
+                    "Permanece en silencio con la imagen de Cristo que se entrega por la Iglesia. Deja que esa entrega ilumine, sin palabras, la vocación que vives o buscas.",
+                    "Remain in silence with the image of Christ giving himself up for the Church. Let that self-giving shed light, without words, on the vocation you live or are seeking.",
+                    "Permaneça em silêncio com a imagem de Cristo que se entrega pela Igreja. Deixe que essa entrega ilumine, sem palavras, a vocação que você vive ou procura."
+                ),
                 action = t(
                     "Haz hoy un gesto concreto de servicio en tu familia o en tu comunidad. Si puedes, agradece a un sacerdote o a un matrimonio su testimonio.",
-                    "Make a concrete gesture of service in your family or community today. If you can, thank a priest or a married couple for their witness.",
+                    "Do one concrete act of service in your family or community today. If you can, thank a priest or a married couple for their witness.",
                     "Faça hoje um gesto concreto de serviço na sua família ou na sua comunidade. Se puder, agradeça a um sacerdote ou a um casal o seu testemunho."
                 ),
-                sources = listOf(ccc(1533, 1536), ccc(1539, 1547), ccc(1601), ccc(1613, 1617), ccc(1638, 1642), lumenGentium11)
+                sources = listOf(ccc(1533, 1536), ccc(1539, 1547), ccc(1601), ccc(1613, 1617), ccc(1638, 1642), ccc(1659), lumenGentium11)
             )
         )
     )
@@ -592,7 +594,7 @@ object ScriptureStudyData {
                     )),
                     section(t("Un espejo para quien escucha", "A mirror for the listener", "Um espelho para quem escuta"), t(
                         "El Catecismo presenta las parábolas como espejos en los que el oyente se reconoce, y cita esta: ¿será tierra dura o tierra buena para la palabra? (546). La aplicación, por tanto, se dirige primero a uno mismo, no a clasificar a los demás. Los cuatro terrenos pueden convivir en una misma persona según las épocas. La Iglesia venera las Escrituras como venera el Cuerpo del Señor, y ofrece a los fieles el pan de vida de la mesa de la Palabra y del Cuerpo de Cristo (Dei Verbum 21). Escuchar bien la palabra es parte de la vida cristiana, no un añadido.",
-                        "The Catechism presents the parables as mirrors in which the listener recognises himself, and it cites this one: will he be hard soil or good earth for the word? (546). The application is therefore addressed first to oneself, rather than to classifying others. All four kinds of ground can coexist in one person at different times. The Church venerates the Scriptures as she venerates the Body of the Lord, and offers the faithful the bread of life from the table of both God’s word and Christ’s body (Dei Verbum 21). Listening well to the word is part of Christian life, not an extra.",
+                        "The Catechism presents the parables as mirrors in which the listener recognizes himself, and it cites this one: will he be hard soil or good earth for the word? (546). The application is therefore addressed first to oneself, rather than to classifying others. All four kinds of ground can coexist in one person at different times. The Church venerates the Scriptures as she venerates the Body of the Lord, and offers the faithful the bread of life from the table of both God’s word and Christ’s body (Dei Verbum 21). Listening well to the word is part of Christian life, not an extra.",
                         "O Catecismo apresenta as parábolas como espelhos nos quais o ouvinte se reconhece, e cita esta: será ele terra dura ou terra boa para a palavra? (546). A aplicação, portanto, dirige-se primeiro a si mesmo, não a classificar os outros. Os quatro terrenos podem conviver numa mesma pessoa em épocas diferentes. A Igreja venera as Escrituras como venera o Corpo do Senhor, e oferece aos fiéis o pão da vida da mesa da Palavra e do Corpo de Cristo (Dei Verbum 21). Escutar bem a palavra é parte da vida cristã, não um acréscimo."
                     ))
                 ),
@@ -635,7 +637,11 @@ object ScriptureStudyData {
                     "Speak to God in your own words about what keeps his word from taking root in you, and ask him for a heart able to listen to it.",
                     "Fale com Deus, com suas palavras, sobre o que impede que sua palavra crie raiz em você, e peça-lhe um coração capaz de escutá-la."
                 ),
-                contemplatio = silence,
+                contemplatio = t(
+                    "Permanece en silencio como tierra que recibe la semilla. No hace falta entender todo: basta con dejar que una frase del pasaje caiga en ti y quede allí.",
+                    "Remain in silence like ground receiving the seed. You need not understand everything: just let one phrase of the passage fall into you and stay there.",
+                    "Permaneça em silêncio como terra que recebe a semente. Não é preciso entender tudo: basta deixar que uma frase da passagem caia em você e fique ali."
+                ),
                 action = t(
                     "Reserva hoy quince minutos sin pantallas ni notificaciones para leer de nuevo el pasaje en silencio.",
                     "Set aside fifteen minutes today without screens or notifications to read the passage again in silence.",
@@ -652,23 +658,23 @@ object ScriptureStudyData {
                 "Lucas 10, 25-37", listOf("luk 10:25-37"),
                 summary = t(
                     "Un maestro de la Ley pregunta quién es su prójimo. Jesús responde con una parábola y le devuelve otra pregunta: quién se hizo prójimo del herido. Prójimo es cualquiera que me necesita y a quien puedo ayudar (Deus caritas est 15).",
-                    "A lawyer asks who his neighbour is. Jesus answers with a parable and returns another question: who became a neighbour to the wounded man? My neighbour is anyone who needs me and whom I can help (Deus caritas est 15).",
+                    "A lawyer asks who his neighbor is. Jesus answers with a parable and returns another question: who became a neighbor to the wounded man? My neighbor is anyone who needs me and whom I can help (Deus caritas est 15).",
                     "Um doutor da Lei pergunta quem é o seu próximo. Jesus responde com uma parábola e lhe devolve outra pergunta: quem se fez próximo do ferido? Próximo é qualquer um que precisa de mim e a quem posso ajudar (Deus caritas est 15)."
                 ),
                 context = t(
                     "Un experto en la Ley pregunta a Jesús, para ponerlo a prueba, qué debe hacer para heredar la vida eterna. Él mismo responde con el doble mandamiento del amor a Dios y al prójimo, y luego pregunta quién es su prójimo. El camino de Jerusalén a Jericó baja por una zona desértica. Judíos y samaritanos estaban enfrentados desde hacía siglos, por eso sorprende quién es el que se detiene.",
-                    "An expert in the Law asks Jesus, to test him, what he must do to inherit eternal life. He himself answers with the double commandment of love of God and neighbour, and then asks who his neighbour is. The road from Jerusalem to Jericho descends through desert country. Jews and Samaritans had been at odds for centuries, which is why it is surprising who stops.",
+                    "An expert in the Law asks Jesus, to test him, what he must do to inherit eternal life. He himself answers with the double commandment of love of God and neighbor, and then asks who his neighbor is. The road from Jerusalem to Jericho descends through desert country. Jews and Samaritans had been at odds for centuries, which is why it is surprising who stops.",
                     "Um especialista na Lei pergunta a Jesus, para pô-lo à prova, o que deve fazer para herdar a vida eterna. Ele mesmo responde com o duplo mandamento do amor a Deus e ao próximo, e depois pergunta quem é o seu próximo. O caminho de Jerusalém a Jericó desce por uma região desértica. Judeus e samaritanos estavam em conflito havia séculos; por isso surpreende quem é o que para."
                 ),
                 sections = listOf(
-                    section(t("De «¿quién es mi prójimo?» a hacerse prójimo", "From “who is my neighbour?” to becoming a neighbour", "De “quem é o meu próximo?” a fazer-se próximo"), t(
+                    section(t("De «¿quién es mi prójimo?» a hacerse prójimo", "From “who is my neighbor?” to becoming a neighbor", "De “quem é o meu próximo?” a fazer-se próximo"), t(
                         "Jesús no define una lista de personas a las que hay que amar. Al final cambia la pregunta: no «quién es mi prójimo», sino quién se comportó como prójimo. Benedicto XVI explica que la parábola elimina el límite que reducía el prójimo a los del propio pueblo: cualquiera que me necesita y a quien puedo ayudar es mi prójimo; un amor universal, pero concreto (Deus caritas est 15). Francisco dedica a esta parábola el capítulo segundo de Fratelli tutti y subraya que se trata de hacernos prójimos de todos (Fratelli tutti 80-81).",
-                        "Jesus does not define a list of people to be loved. At the end he changes the question: not “who is my neighbour?” but who acted as a neighbour. Benedict XVI explains that the parable abolishes the limit that reduced the neighbour to one’s own people: anyone who needs me and whom I can help is my neighbour; a universal love, yet a concrete one (Deus caritas est 15). Francis devotes the second chapter of Fratelli tutti to this parable and stresses that it is about making ourselves neighbours to all (Fratelli tutti 80-81).",
+                        "Jesus does not define a list of people to be loved. At the end he changes the question: not “who is my neighbor?” but who acted as a neighbor. Benedict XVI explains that the parable abolishes the limit that reduced the neighbor to one’s own people: anyone who needs me and whom I can help is my neighbor; a universal love, yet a concrete one (Deus caritas est 15). Francis devotes the second chapter of Fratelli tutti to this parable and stresses that it is about making ourselves neighbors to all (Fratelli tutti 80-81).",
                         "Jesus não define uma lista de pessoas que se devem amar. No final muda a pergunta: não “quem é o meu próximo?”, mas quem se comportou como próximo. Bento XVI explica que a parábola elimina o limite que reduzia o próximo aos do próprio povo: qualquer um que precisa de mim e a quem posso ajudar é meu próximo; um amor universal, mas concreto (Deus caritas est 15). Francisco dedica a esta parábola o segundo capítulo da Fratelli tutti e sublinha que se trata de nos fazermos próximos de todos (Fratelli tutti 80-81)."
                     )),
                     section(t("Una compasión que actúa", "Compassion that acts", "Uma compaixão que age"), t(
                         "El samaritano ve, se compadece y actúa: se acerca, cura las heridas con aceite y vino, lo venda, lo lleva a una posada, paga y se compromete a volver. El sacerdote y el levita también ven, pero pasan de largo. El Catecismo pide amar como Cristo, incluso a los enemigos, y hacerse prójimo de los más lejanos (1825), sobre todo cuando se trata de los más desfavorecidos (1932). Las obras de misericordia, corporales y espirituales, son la forma concreta de esta caridad (2447).",
-                        "The Samaritan sees, is moved with compassion and acts: he approaches, treats the wounds with oil and wine, bandages them, takes the man to an inn, pays and promises to return. The priest and the Levite also see, but pass by. The Catechism asks us to love as Christ does, even our enemies, and to make ourselves the neighbour of those farthest away (1825), above all when it involves the disadvantaged (1932). The works of mercy, corporal and spiritual, are the concrete form of this charity (2447).",
+                        "The Samaritan sees, is moved with compassion and acts: he approaches, treats the wounds with oil and wine, bandages them, takes the man to an inn, pays and promises to return. The priest and the Levite also see, but pass by. The Catechism asks us to love as Christ does, even our enemies, and to make ourselves the neighbor of those farthest away (1825), above all when it involves the disadvantaged (1932). The works of mercy, corporal and spiritual, are the concrete form of this charity (2447).",
                         "O samaritano vê, se compadece e age: aproxima-se, trata as feridas com óleo e vinho, faz curativos, leva-o a uma hospedaria, paga e se compromete a voltar. O sacerdote e o levita também veem, mas passam adiante. O Catecismo pede amar como Cristo, até os inimigos, e fazer-se próximo dos mais distantes (1825), sobretudo quando se trata dos mais desfavorecidos (1932). As obras de misericórdia, corporais e espirituais, são a forma concreta dessa caridade (2447)."
                     ))
                 ),
@@ -679,26 +685,26 @@ object ScriptureStudyData {
                         "Que pergunta Jesus muda no final?"
                     ), t(
                         "El maestro de la Ley pregunta «¿quién es mi prójimo?». Jesús le pregunta cuál de los tres se hizo prójimo del herido. El acento pasa de definir quién merece mi amor a hacerme yo cercano de quien lo necesita.",
-                        "The lawyer asks “who is my neighbour?”. Jesus asks him which of the three became a neighbour to the wounded man. The emphasis shifts from defining who deserves my love to making myself close to whoever needs it.",
-                        "O doutor da Lei pergunta “quem é o meu próximo?”. Jesus lhe pergunta qual dos três se fez próximo do ferido. O acento passa de definir quem merece o meu amor a fazer-me eu próximo de quem precisa."
+                        "The lawyer asks “who is my neighbor?”. Jesus asks him which of the three became a neighbor to the wounded man. The emphasis shifts from defining who deserves my love to making myself close to whoever needs it.",
+                        "O doutor da Lei pergunta “quem é o meu próximo?”. Jesus lhe pergunta qual dos três se fez próximo do ferido. O acento passa de definir quem merece o meu amor a eu me fazer próximo de quem precisa."
                     )),
                     question(t(
                         "¿El prójimo es solo quien pertenece a mi grupo?",
-                        "Is my neighbour only someone who belongs to my group?",
+                        "Is my neighbor only someone who belongs to my group?",
                         "O próximo é só quem pertence ao meu grupo?"
                     ), t(
                         "No. Quien ayuda es un samaritano, alguien de un pueblo enfrentado al del herido. Según Deus caritas est 15, la parábola elimina ese límite: es prójimo cualquiera que me necesita y a quien puedo ayudar.",
-                        "No. The one who helps is a Samaritan, someone from a people at odds with the wounded man’s. According to Deus caritas est 15, the parable abolishes that limit: anyone who needs me and whom I can help is my neighbour.",
+                        "No. The one who helps is a Samaritan, someone from a people at odds with the wounded man’s. According to Deus caritas est 15, the parable abolishes that limit: anyone who needs me and whom I can help is my neighbor.",
                         "Não. Quem ajuda é um samaritano, alguém de um povo em conflito com o do ferido. Segundo a Deus caritas est 15, a parábola elimina esse limite: é próximo qualquer um que precisa de mim e a quem posso ajudar."
                     ))
                 ),
                 objectives = listOf(
                     t("Explicar cómo Jesús cambia la pregunta del maestro de la Ley", "Explain how Jesus changes the lawyer’s question", "Explicar como Jesus muda a pergunta do doutor da Lei"),
-                    t("Reconocer las obras de misericordia como respuesta concreta", "Recognise the works of mercy as a concrete response", "Reconhecer as obras de misericórdia como resposta concreta")
+                    t("Reconocer las obras de misericordia como respuesta concreta", "Recognize the works of mercy as a concrete response", "Reconhecer as obras de misericórdia como resposta concreta")
                 ),
                 lectio = t(
                     "Lee el diálogo inicial (versículos 25-29) y la parábola (30-37). Enumera todos los verbos del samaritano y compara su reacción con la del sacerdote y el levita. Fíjate en las dos preguntas sobre el prójimo.",
-                    "Read the opening dialogue (verses 25-29) and the parable (30-37). List all the Samaritan’s verbs and compare his reaction with that of the priest and the Levite. Notice the two questions about the neighbour.",
+                    "Read the opening dialogue (verses 25-29) and the parable (30-37). List all the Samaritan’s verbs and compare his reaction with that of the priest and the Levite. Notice the two questions about the neighbor.",
                     "Leia o diálogo inicial (versículos 25-29) e a parábola (30-37). Enumere todos os verbos do samaritano e compare sua reação com a do sacerdote e do levita. Observe as duas perguntas sobre o próximo."
                 ),
                 meditatio = t(
@@ -711,7 +717,11 @@ object ScriptureStudyData {
                     "Present to God, in your own words, a particular person who needs help, and ask him for eyes to see and courage to stop.",
                     "Apresente a Deus, com suas palavras, uma pessoa concreta que precisa de ajuda, e peça-lhe olhos para ver e coragem para parar."
                 ),
-                contemplatio = silence,
+                contemplatio = t(
+                    "Permanece en silencio con la imagen del samaritano que se detiene junto al herido. Déjate mirar por Dios con esa misma compasión.",
+                    "Remain in silence with the image of the Samaritan stopping beside the wounded man. Let God look at you with that same compassion.",
+                    "Permaneça em silêncio com a imagem do samaritano que para junto ao ferido. Deixe-se olhar por Deus com essa mesma compaixão."
+                ),
                 action = t(
                     "Haz hoy una obra de misericordia corporal o espiritual por alguien que no pueda devolvértela: acompañar, escuchar, visitar, compartir.",
                     "Perform a corporal or spiritual work of mercy today for someone who cannot repay you: accompanying, listening, visiting, sharing.",
@@ -730,9 +740,9 @@ object ScriptureStudyData {
                 t("El Padre Misericordioso y el Hijo Pródigo", "The Merciful Father & the Prodigal Son", "O Pai Misericordioso e o Filho Pródigo"),
                 "Lucas 15, 11-32", listOf("luk 15:11-32"),
                 summary = t(
-                    "La parábola tiene dos hijos, pero su centro es el padre misericordioso (Catecismo 1439). Revela a Dios como un Padre que no se rinde hasta perdonar y que sale al encuentro de los dos hijos (Misericordiae vultus 9).",
-                    "The parable has two sons, but its centre is the merciful father (Catechism 1439). It reveals God as a Father who never gives up until he has forgiven, and who goes out to meet both sons (Misericordiae vultus 9).",
-                    "A parábola tem dois filhos, mas seu centro é o pai misericordioso (Catecismo 1439). Revela Deus como um Pai que não desiste até perdoar e que sai ao encontro dos dois filhos (Misericordiae vultus 9)."
+                    "La parábola tiene dos hijos, pero su centro es el padre misericordioso (Catecismo 1439). Revela a Dios como un Padre que no se rinde hasta perdonar (Misericordiae vultus 9) y que sale al encuentro de los dos hijos (Lucas 15,20.28).",
+                    "The parable has two sons, but its center is the merciful father (Catechism 1439). It reveals God as a Father who never gives up until he has forgiven (Misericordiae vultus 9), and who goes out to meet both sons (Luke 15:20, 28).",
+                    "A parábola tem dois filhos, mas seu centro é o pai misericordioso (Catecismo 1439). Revela Deus como um Pai que não desiste até perdoar (Misericordiae vultus 9) e que sai ao encontro dos dois filhos (Lucas 15,20.28)."
                 ),
                 context = t(
                     "Lucas 15 comienza con una queja: fariseos y escribas critican que Jesús acoja a los pecadores y coma con ellos (15,1-2). Jesús responde con tres parábolas: la oveja perdida, la moneda perdida y el padre con dos hijos. Pedir la herencia en vida era una ruptura grave con el padre. Para un judío, cuidar cerdos, animales impuros según la Ley, expresaba la caída más baja. La parábola termina sin decir si el hijo mayor entra en la fiesta.",
@@ -740,7 +750,7 @@ object ScriptureStudyData {
                     "Lucas 15 começa com uma queixa: fariseus e escribas criticam que Jesus acolha os pecadores e coma com eles (15,1-2). Jesus responde com três parábolas: a ovelha perdida, a moeda perdida e o pai com dois filhos. Pedir a herança em vida era uma ruptura grave com o pai. Para um judeu, cuidar de porcos, animais impuros segundo a Lei, expressava a queda mais baixa. A parábola termina sem dizer se o filho mais velho entra na festa."
                 ),
                 sections = listOf(
-                    section(t("El centro es el padre", "The centre is the father", "O centro é o pai"), t(
+                    section(t("El centro es el padre", "The center is the father", "O centro é o pai"), t(
                         "El Catecismo recorre la parábola como descripción de la conversión: la falsa libertad, la miseria, la reflexión sobre lo perdido, la decisión de volver y confesar la culpa, y la acogida generosa y la alegría del padre. El vestido, el anillo y el banquete simbolizan la vida nueva de quien vuelve a Dios (1439). Francisco ve en las parábolas de Lucas 15 el núcleo del Evangelio: Dios aparece siempre lleno de alegría cuando perdona (Misericordiae vultus 9). San Juan Pablo II subraya que el padre devuelve al hijo su dignidad (Dives in misericordia 5-6).",
                         "The Catechism goes through the parable as a description of conversion: the illusory freedom, the misery, the reflection on what was lost, the decision to return and confess, and the father’s generous welcome and joy. The robe, the ring and the banquet symbolise the new life of whoever returns to God (1439). Francis sees in the parables of Luke 15 the core of the Gospel: God always appears full of joy when he forgives (Misericordiae vultus 9). Saint John Paul II stresses that the father restores the son’s dignity (Dives in misericordia 5-6).",
                         "O Catecismo percorre a parábola como descrição da conversão: a falsa liberdade, a miséria, a reflexão sobre o que se perdeu, a decisão de voltar e confessar a culpa, e o acolhimento generoso e a alegria do pai. A túnica, o anel e o banquete simbolizam a vida nova de quem volta para Deus (1439). Francisco vê nas parábolas de Lucas 15 o núcleo do Evangelho: Deus aparece sempre cheio de alegria quando perdoa (Misericordiae vultus 9). São João Paulo II sublinha que o pai devolve ao filho sua dignidade (Dives in misericordia 5-6)."
@@ -773,7 +783,7 @@ object ScriptureStudyData {
                 ),
                 objectives = listOf(
                     t("Situar la parábola en la polémica de Lucas 15,1-2", "Place the parable within the dispute of Luke 15:1-2", "Situar a parábola na polêmica de Lucas 15,1-2"),
-                    t("Reconocer en los dos hijos dos maneras de alejarse del padre", "Recognise in the two sons two ways of being far from the father", "Reconhecer nos dois filhos duas maneiras de se afastar do pai")
+                    t("Reconocer en los dos hijos dos maneras de alejarse del padre", "Recognize in the two sons two ways of being far from the father", "Reconhecer nos dois filhos duas maneiras de se afastar do pai")
                 ),
                 lectio = t(
                     "Lee primero Lucas 15,1-2 y después la parábola. Divide el texto en dos partes: el hijo menor (11-24) y el mayor (25-32). En cada parte, fíjate en lo que hace el padre.",
@@ -782,7 +792,7 @@ object ScriptureStudyData {
                 ),
                 meditatio = t(
                     "¿Me reconozco más en el hijo que se va o en el que se queda resentido? ¿Me alegro cuando alguien vuelve a Dios?",
-                    "Do I recognise myself more in the son who leaves or in the one who stays and resents? Do I rejoice when someone returns to God?",
+                    "Do I recognize myself more in the son who leaves or in the one who stays and resents? Do I rejoice when someone returns to God?",
                     "Reconheço-me mais no filho que parte ou no que fica ressentido? Alegro-me quando alguém volta para Deus?"
                 ),
                 oratio = t(
@@ -824,9 +834,9 @@ object ScriptureStudyData {
                 ),
                 sections = listOf(
                     section(t("Lo que dice el texto y cómo lo explica Jesús", "What the text says and how Jesus explains it", "O que diz o texto e como Jesus o explica"), t(
-                        "En el relato, un enemigo siembra cizaña entre el trigo; los siervos quieren arrancarla, y el dueño lo impide para no dañar el trigo hasta la siega. En la explicación, Jesús da las claves: el sembrador es el Hijo del hombre, el campo es el mundo, la buena semilla son los hijos del Reino, la cizaña los hijos del maligno, el enemigo es el diablo y la siega es el fin del mundo. El Catecismo recoge esta imagen al hablar del juicio final: Cristo vendrá a dar el triunfo definitivo del bien sobre el mal, que como el trigo y la cizaña han crecido juntos en la historia (681-682).",
-                        "In the story, an enemy sows weeds among the wheat; the servants want to pull them up, and the master forbids it so as not to harm the wheat until the harvest. In the explanation Jesus gives the keys: the sower is the Son of Man, the field is the world, the good seed are the children of the kingdom, the weeds the children of the evil one, the enemy is the devil and the harvest is the end of the world. The Catechism takes up this image when speaking of the final judgement: Christ will come to achieve the definitive triumph of good over evil, which like the wheat and the tares have grown up together in history (681-682).",
-                        "No relato, um inimigo semeia joio no meio do trigo; os servos querem arrancá-lo, e o dono o impede para não prejudicar o trigo até a colheita. Na explicação, Jesus dá as chaves: o semeador é o Filho do Homem, o campo é o mundo, a boa semente são os filhos do Reino, o joio os filhos do maligno, o inimigo é o diabo e a colheita é o fim do mundo. O Catecismo recolhe essa imagem ao falar do juízo final: Cristo virá dar o triunfo definitivo do bem sobre o mal, que como o trigo e o joio cresceram juntos na história (681-682)."
+                        "En el relato, un enemigo siembra cizaña entre el trigo; los siervos quieren arrancarla, y el dueño lo impide para no dañar el trigo hasta la siega. En la explicación, Jesús da las claves: el sembrador es el Hijo del hombre, el campo es el mundo, la buena semilla son los hijos del Reino, la cizaña los hijos del maligno, el enemigo es el diablo, la siega es el fin del mundo y los segadores son los ángeles. El Catecismo recoge esta imagen al hablar del juicio final: Cristo vendrá a dar el triunfo definitivo del bien sobre el mal, que como el trigo y la cizaña han crecido juntos en la historia (681-682).",
+                        "In the story, an enemy sows weeds among the wheat; the servants want to pull them up, and the master forbids it so as not to harm the wheat until the harvest. In the explanation Jesus gives the keys: the sower is the Son of Man, the field is the world, the good seed are the children of the kingdom, the weeds the children of the evil one, the enemy is the devil, the harvest is the end of the world and the reapers are the angels. The Catechism takes up this image when speaking of the final judgement: Christ will come to achieve the definitive triumph of good over evil, which like the wheat and the tares have grown up together in history (681-682).",
+                        "No relato, um inimigo semeia joio no meio do trigo; os servos querem arrancá-lo, e o dono o impede para não prejudicar o trigo até a colheita. Na explicação, Jesus dá as chaves: o semeador é o Filho do Homem, o campo é o mundo, a boa semente são os filhos do Reino, o joio os filhos do maligno, o inimigo é o diabo, a colheita é o fim do mundo e os ceifeiros são os anjos. O Catecismo recolhe essa imagem ao falar do juízo final: Cristo virá dar o triunfo definitivo do bem sobre o mal, que como o trigo e o joio cresceram juntos na história (681-682)."
                     )),
                     section(t("Una aplicación a la Iglesia y a cada uno", "An application to the Church and to each person", "Uma aplicação à Igreja e a cada um"), t(
                         "Jesús dice que el campo es el mundo. El Catecismo aplica además la imagen a la Iglesia y a cada persona: en todos, la cizaña del pecado se mezcla con el buen trigo del Evangelio hasta el fin; por eso la Iglesia es santa y a la vez necesitada siempre de purificación (827, que cita Lumen gentium 8). Esta es una aplicación, distinta de la explicación que da el texto. La paciencia del dueño no significa que el mal no importe: la parábola termina con el juicio (1034 y 1038-1039). Significa que el juicio definitivo pertenece a Dios, no a nuestra impaciencia.",
@@ -865,7 +875,7 @@ object ScriptureStudyData {
                 ),
                 meditatio = t(
                     "¿Juzgo con prisa a los demás, también dentro de la Iglesia? ¿Reconozco en mí mismo trigo y cizaña?",
-                    "Do I judge others hastily, also within the Church? Do I recognise both wheat and weeds in myself?",
+                    "Do I judge others hastily, also within the Church? Do I recognize both wheat and weeds in myself?",
                     "Julgo apressadamente os outros, também dentro da Igreja? Reconheço em mim mesmo trigo e joio?"
                 ),
                 oratio = t(
@@ -873,7 +883,11 @@ object ScriptureStudyData {
                     "Ask God in your own words for patience with others and truth about yourself. Pray for the purification and holiness of the Church.",
                     "Peça a Deus, com suas palavras, paciência com os outros e verdade sobre si mesmo. Reze pela purificação e pela santidade da Igreja."
                 ),
-                contemplatio = silence,
+                contemplatio = t(
+                    "Permanece en silencio con la imagen del campo donde trigo y cizaña crecen juntos. Deja en manos de Dios la siega y descansa en su paciencia.",
+                    "Remain in silence with the image of the field where wheat and weeds grow together. Leave the harvest in God’s hands and rest in his patience.",
+                    "Permaneça em silêncio com a imagem do campo onde trigo e joio crescem juntos. Deixe nas mãos de Deus a colheita e descanse na sua paciência."
+                ),
                 action = t(
                     "Cuando hoy te descubras juzgando con dureza a alguien, nombra en silencio algo bueno de esa persona y confíasela a Dios.",
                     "When you catch yourself judging someone harshly today, silently name something good about that person and entrust them to God.",
@@ -949,7 +963,11 @@ object ScriptureStudyData {
                     "Thank God in your own words for what you have found in Christ, and ask him for freedom from whatever you are too attached to.",
                     "Agradeça a Deus, com suas palavras, o que encontrou em Cristo, e peça-lhe liberdade diante daquilo a que está apegado demais."
                 ),
-                contemplatio = silence,
+                contemplatio = t(
+                    "Permanece en silencio con la alegría del que encuentra el tesoro. No pienses aún en lo que tendrías que dejar: quédate con el valor de lo encontrado.",
+                    "Remain in silence with the joy of the one who finds the treasure. Do not think yet about what you would have to leave: stay with the worth of what was found.",
+                    "Permaneça em silêncio com a alegria de quem encontra o tesouro. Não pense ainda no que teria de deixar: fique com o valor do que foi encontrado."
+                ),
                 action = t(
                     "Identifica hoy un apego concreto (una compra, una costumbre, la aprobación de otros) y haz un gesto pequeño de libertad: renunciar a ello hoy o compartir algo con quien lo necesita.",
                     "Identify a concrete attachment today (a purchase, a habit, other people’s approval) and make a small gesture of freedom: give it up today or share something with someone in need.",
@@ -973,14 +991,14 @@ object ScriptureStudyData {
                 ),
                 sections = listOf(
                     section(t("Dos maneras de presentarse ante Dios", "Two ways of standing before God", "Duas maneiras de se apresentar diante de Deus"), t(
-                        "El problema del fariseo no son sus prácticas, que son buenas, sino que ora comparándose y despreciando al otro. El publicano no enumera méritos: pide compasión. El Catecismo comienza su enseñanza sobre la oración con esta pregunta: ¿hablamos desde la altura de nuestro orgullo o desde un corazón humilde y contrito? Y responde, con esta parábola en nota: la humildad es el fundamento de la oración (2559). Una versión anterior de esta lección atribuía la frase a santa Teresa de Jesús; es del propio Catecismo. El Catecismo cuenta esta parábola entre las tres principales sobre la oración que transmite Lucas (2613).",
-                        "The Pharisee’s problem is not his practices, which are good, but that he prays by comparing himself and despising the other. The tax collector lists no merits: he asks for mercy. The Catechism begins its teaching on prayer with this question: do we speak from the height of our pride or from a humble and contrite heart? And it answers, with this parable in a footnote: humility is the foundation of prayer (2559). An earlier version of this lesson attributed the phrase to Saint Teresa of Jesus; it is the Catechism’s own. The Catechism counts this parable among the three principal parables on prayer handed on by Luke (2613).",
-                        "O problema do fariseu não são suas práticas, que são boas, mas que reza comparando-se e desprezando o outro. O publicano não enumera méritos: pede compaixão. O Catecismo começa seu ensinamento sobre a oração com esta pergunta: falamos da altura do nosso orgulho ou de um coração humilde e contrito? E responde, com esta parábola em nota: a humildade é o fundamento da oração (2559). Uma versão anterior desta lição atribuía a frase a Santa Teresa de Jesus; é do próprio Catecismo. O Catecismo conta esta parábola entre as três principais sobre a oração transmitidas por Lucas (2613)."
+                        "El problema del fariseo no son sus prácticas, que son buenas, sino que ora comparándose y despreciando al otro. El publicano no enumera méritos: pide compasión. El Catecismo comienza su enseñanza sobre la oración con esta pregunta: ¿hablamos desde la altura de nuestro orgullo o desde un corazón humilde y contrito? Y responde, con esta parábola en nota: la humildad es el fundamento de la oración (2559). El Catecismo cuenta esta parábola entre las tres principales sobre la oración que transmite Lucas (2613).",
+                        "The Pharisee’s problem is not his practices, which are good, but that he prays by comparing himself and despising the other. The tax collector lists no merits: he asks for mercy. The Catechism begins its teaching on prayer with this question: do we speak from the height of our pride or from a humble and contrite heart? And it answers, with this parable in a footnote: humility is the foundation of prayer (2559). The Catechism counts this parable among the three principal parables on prayer handed on by Luke (2613).",
+                        "O problema do fariseu não são suas práticas, que são boas, mas que reza comparando-se e desprezando o outro. O publicano não enumera méritos: pede compaixão. O Catecismo começa seu ensinamento sobre a oração com esta pergunta: falamos da altura do nosso orgulho ou de um coração humilde e contrito? E responde, com esta parábola em nota: a humildade é o fundamento da oração (2559). O Catecismo conta esta parábola entre as três principais sobre a oração transmitidas por Lucas (2613)."
                     )),
                     section(t("Pedir perdón al comenzar", "Asking forgiveness first", "Pedir perdão ao começar"), t(
-                        "Según el Catecismo, el primer movimiento de la oración de petición es pedir perdón, como el publicano; es condición de una oración recta y pura (2631). La Iglesia sigue haciendo suya esa súplica: «Kyrie eleison», Señor, ten piedad (2613). La tradición desarrolló a partir de ella la oración de Jesús, que en su forma más habitual dice: «Señor Jesucristo, Hijo de Dios, ten piedad de nosotros, pecadores»; une el himno de Filipenses 2 con el grito del publicano y de los mendigos ciegos (2667).",
-                        "According to the Catechism, the first movement of the prayer of petition is asking forgiveness, like the tax collector; it is a prerequisite for righteous and pure prayer (2631). The Church continues to make this plea her own: “Kyrie eleison”, Lord, have mercy (2613). From it the tradition developed the Jesus Prayer, whose most usual form is: “Lord Jesus Christ, Son of God, have mercy on us sinners”; it combines the hymn of Philippians 2 with the cry of the publican and of the blind beggars (2667).",
-                        "Segundo o Catecismo, o primeiro movimento da oração de pedido é pedir perdão, como o publicano; é condição de uma oração reta e pura (2631). A Igreja continua a fazer sua essa súplica: “Kyrie eleison”, Senhor, tende piedade (2613). A partir dela, a tradição desenvolveu a oração de Jesus, que em sua forma mais habitual diz: “Jesus, Cristo, Filho de Deus, Senhor, tende piedade de nós, pecadores!”; une o hino de Filipenses 2 à invocação do publicano e dos mendigos cegos (2667)."
+                        "Según el Catecismo, el primer movimiento de la oración de petición es pedir perdón, como el publicano; es condición de una oración recta y pura (2631). La Iglesia sigue haciendo suya esa súplica: «Kyrie eleison», Señor, ten piedad (2613). La tradición une esta súplica a la invocación del nombre de Jesús en la oración de Jesús, que en su forma más habitual dice: «Señor Jesucristo, Hijo de Dios, ten piedad de nosotros, pecadores»; une el himno de Filipenses 2 con el grito del publicano y de los mendigos ciegos (2667).",
+                        "According to the Catechism, the first movement of the prayer of petition is asking forgiveness, like the tax collector; it is a prerequisite for righteous and pure prayer (2631). The Church continues to make this plea her own: “Kyrie eleison”, Lord, have mercy (2613). Tradition joins this plea to the invocation of the name of Jesus in the Jesus Prayer, whose most usual form is: “Lord Jesus Christ, Son of God, have mercy on us sinners”; it combines the hymn of Philippians 2 with the cry of the publican and of the blind beggars (2667).",
+                        "Segundo o Catecismo, o primeiro movimento da oração de pedido é pedir perdão, como o publicano; é condição de uma oração reta e pura (2631). A Igreja continua a fazer sua essa súplica: “Kyrie eleison”, Senhor, tende piedade (2613). A tradição une essa súplica à invocação do nome de Jesus na oração de Jesus, que em sua forma mais habitual diz: “Jesus, Cristo, Filho de Deus, Senhor, tende piedade de nós, pecadores!”; une o hino de Filipenses 2 à invocação do publicano e dos mendigos cegos (2667)."
                     ))
                 ),
                 questions = listOf(
@@ -1015,7 +1033,7 @@ object ScriptureStudyData {
                 meditatio = t(
                     "¿Me comparo con otros cuando rezo o cuando pienso en mi fe? ¿Me cuesta reconocer ante Dios que necesito su misericordia?",
                     "Do I compare myself with others when I pray or think about my faith? Do I find it hard to admit before God that I need his mercy?",
-                    "Comparo-me com os outros quando rezo ou quando penso na minha fé? Custa-me reconhecer diante de Deus que preciso da sua misericórdia?"
+                    "Comparo-me com os outros quando rezo ou quando penso na minha fé? Tenho dificuldade em reconhecer diante de Deus que preciso da sua misericórdia?"
                 ),
                 oratio = t(
                     "Haz tuya la súplica del publicano, tal como la leíste en el pasaje, y quédate en ella sin añadir comparaciones.",
@@ -1048,7 +1066,7 @@ object ScriptureStudyData {
         ),
         description = t(
             "Tres lecciones sobre cartas de san Pablo: la justificación y la esperanza, el himno a la caridad y la armadura de Dios.",
-            "Three lessons on letters of Saint Paul: justification and hope, the hymn to charity and the armour of God.",
+            "Three lessons on letters of Saint Paul: justification and hope, the hymn to charity and the armor of God.",
             "Três lições sobre cartas de São Paulo: a justificação e a esperança, o hino à caridade e a armadura de Deus."
         ),
         iconName = "MenuBook",
@@ -1071,7 +1089,7 @@ object ScriptureStudyData {
                 sections = listOf(
                     section(t("Justificados: perdonados y renovados", "Justified: forgiven and renewed", "Justificados: perdoados e renovados"), t(
                         "La gracia del Espíritu Santo tiene el poder de justificarnos, es decir, de lavarnos de nuestros pecados y comunicarnos la justicia de Dios por la fe en Jesucristo y por el Bautismo (Catecismo 1987). La justificación no es solo la remisión de los pecados, sino también la santificación y renovación del hombre interior (1989). Fue merecida por la pasión de Cristo y se confiere en el Bautismo (1992). Es gracia: un favor gratuito e inmerecido (1996), que no anula la libertad, sino que establece la colaboración entre la gracia de Dios y la respuesta del hombre (1993).",
-                        "The grace of the Holy Spirit has the power to justify us, that is, to cleanse us from our sins and to communicate to us the righteousness of God through faith in Jesus Christ and through Baptism (Catechism 1987). Justification is not only the remission of sins, but also the sanctification and renewal of the interior man (1989). It was merited by the Passion of Christ and is conferred in Baptism (1992). It is grace: a free and undeserved favour (1996), which does not cancel freedom but establishes cooperation between God’s grace and human response (1993).",
+                        "The grace of the Holy Spirit has the power to justify us, that is, to cleanse us from our sins and to communicate to us the righteousness of God through faith in Jesus Christ and through Baptism (Catechism 1987). Justification is not only the remission of sins, but also the sanctification and renewal of the interior man (1989). It was merited by the Passion of Christ and is conferred in Baptism (1992). It is grace: a free and undeserved favor (1996), which does not cancel freedom but establishes cooperation between God’s grace and human response (1993).",
                         "A graça do Espírito Santo tem o poder de nos justificar, isto é, de nos purificar dos pecados e nos comunicar a justiça de Deus pela fé em Jesus Cristo e pelo Batismo (Catecismo 1987). A justificação não é só a remissão dos pecados, mas também a santificação e a renovação do homem interior (1989). Foi merecida pela paixão de Cristo e é conferida no Batismo (1992). É graça: um favor gratuito e imerecido (1996), que não anula a liberdade, mas estabelece a colaboração entre a graça de Deus e a resposta do homem (1993)."
                     )),
                     section(t("Una esperanza que no defrauda", "A hope that does not disappoint", "Uma esperança que não decepciona"), t(
@@ -1119,7 +1137,11 @@ object ScriptureStudyData {
                     "Talk to God in your own words about the difficulty weighing on you today, and hand it over to him trusting that nothing can separate you from his love.",
                     "Fale com Deus, com suas palavras, da dificuldade que hoje pesa sobre você, e entregue-a a ele confiando que nada pode separá-lo do seu amor."
                 ),
-                contemplatio = silence,
+                contemplatio = t(
+                    "Permanece en silencio con la frase de Romanos 5,5: el amor de Dios ha sido derramado en tu corazón. Recíbelo sin hacer nada más.",
+                    "Remain in silence with the words of Romans 5:5: God’s love has been poured into your heart. Receive it without doing anything else.",
+                    "Permaneça em silêncio com a frase de Romanos 5,5: o amor de Deus foi derramado em seu coração. Receba-o sem fazer mais nada."
+                ),
                 action = t(
                     "Elige un versículo de estos pasajes, por ejemplo Romanos 5,5 u 8,35, apréndelo y repítelo hoy en un momento de tensión.",
                     "Choose one verse from these passages, for example Romans 5:5 or 8:35, learn it and repeat it today in a moment of tension.",
@@ -1133,7 +1155,7 @@ object ScriptureStudyData {
                 "1 Corintios 13, 1-13", listOf("1co 13:1-13"),
                 summary = t(
                     "La caridad es la virtud por la que amamos a Dios sobre todas las cosas y al prójimo como a nosotros mismos por amor de Dios (Catecismo 1822). Pablo la describe con hechos concretos y la pone por encima de todos los dones: sin ella, nada sirve (1826).",
-                    "Charity is the virtue by which we love God above all things and our neighbour as ourselves for the love of God (Catechism 1822). Paul describes it in concrete deeds and places it above every gift: without it, nothing is of use (1826).",
+                    "Charity is the virtue by which we love God above all things and our neighbor as ourselves for the love of God (Catechism 1822). Paul describes it in concrete deeds and places it above every gift: without it, nothing is of use (1826).",
                     "A caridade é a virtude pela qual amamos a Deus sobre todas as coisas e ao próximo como a nós mesmos por amor de Deus (Catecismo 1822). Paulo a descreve com atos concretos e a coloca acima de todos os dons: sem ela, nada serve (1826)."
                 ),
                 context = t(
@@ -1190,9 +1212,13 @@ object ScriptureStudyData {
                 oratio = t(
                     "Habla con Dios, con tus palabras, de la relación en la que más te cuesta amar, y pídele la caridad que tú solo no consigues.",
                     "Talk to God in your own words about the relationship in which you find it hardest to love, and ask him for the charity you cannot achieve on your own.",
-                    "Fale com Deus, com suas palavras, da relação em que mais lhe custa amar, e peça-lhe a caridade que você sozinho não consegue."
+                    "Fale com Deus, com suas palavras, da relação em que você tem mais dificuldade de amar, e peça-lhe a caridade que você sozinho não consegue."
                 ),
-                contemplatio = silence,
+                contemplatio = t(
+                    "Permanece en silencio con la frase «el amor nunca se acaba» (versículo 8). Deja que el amor de Dios por ti sea, por un momento, lo único que importa.",
+                    "Remain in silence with the words “charity never falleth away” (verse 8). For a moment, let God’s love for you be the only thing that matters.",
+                    "Permaneça em silêncio com a frase “a caridade nunca há-de acabar” (versículo 8). Deixe que o amor de Deus por você seja, por um momento, a única coisa que importa."
+                ),
                 action = t(
                     "Ante la primera provocación de hoy, responde con una palabra amable o con un silencio paciente en lugar de una réplica.",
                     "At today’s first provocation, respond with a kind word or a patient silence instead of a retort.",
@@ -1222,7 +1248,7 @@ object ScriptureStudyData {
                     )),
                     section(t("Las armas son dones de Dios", "The weapons are God’s gifts", "As armas são dons de Deus"), t(
                         "La armadura es «de Dios»: la verdad, la justicia, la disposición a anunciar el Evangelio de la paz, la fe, la salvación y la palabra de Dios, que es la espada del Espíritu. El versículo 18 añade la oración en todo tiempo; el Catecismo cita este versículo al hablar de la oración incesante (2742). En la última petición del Padrenuestro, el mal no es una abstracción, sino una persona, Satanás (2851), y la victoria sobre él ya fue ganada por Cristo en su pasión (2853). Por eso el combate se vive con vigilancia, pero sin miedo.",
-                        "The armour is “of God”: truth, righteousness, readiness to proclaim the gospel of peace, faith, salvation and God’s word, which is the sword of the Spirit. Verse 18 adds prayer at all times; the Catechism quotes this verse when speaking of unceasing prayer (2742). In the last petition of the Our Father, evil is not an abstraction but a person, Satan (2851), and victory over him has already been won by Christ in his Passion (2853). This is why the battle is lived with vigilance, but without fear.",
+                        "The armor is “of God”: truth, righteousness, readiness to proclaim the gospel of peace, faith, salvation and God’s word, which is the sword of the Spirit. Verse 18 adds prayer at all times; the Catechism quotes this verse when speaking of unceasing prayer (2742). In the last petition of the Our Father, evil is not an abstraction but a person, Satan (2851), and victory over him has already been won by Christ in his Passion (2853). This is why the battle is lived with vigilance, but without fear.",
                         "A armadura é “de Deus”: a verdade, a justiça, a prontidão para anunciar o Evangelho da paz, a fé, a salvação e a palavra de Deus, que é a espada do Espírito. O versículo 18 acrescenta a oração em todo o tempo; o Catecismo cita esse versículo ao falar da oração incessante (2742). Na última petição do Pai-Nosso, o mal não é uma abstração, mas uma pessoa, Satanás (2851), e a vitória sobre ele já foi alcançada por Cristo em sua paixão (2853). Por isso o combate se vive com vigilância, mas sem medo."
                     ))
                 ),
@@ -1238,7 +1264,7 @@ object ScriptureStudyData {
                     )),
                     question(t(
                         "¿Qué añade Pablo después de describir la armadura?",
-                        "What does Paul add after describing the armour?",
+                        "What does Paul add after describing the armor?",
                         "O que Paulo acrescenta depois de descrever a armadura?"
                     ), t(
                         "La oración en todo tiempo, en el Espíritu, con vigilancia y perseverancia, por todos los creyentes (versículo 18). El Catecismo cita este versículo al hablar de la oración incesante (2742).",
@@ -1247,17 +1273,17 @@ object ScriptureStudyData {
                     ))
                 ),
                 objectives = listOf(
-                    t("Nombrar las piezas de la armadura y lo que significan", "Name the pieces of the armour and what they mean", "Nomear as peças da armadura e o que significam"),
+                    t("Nombrar las piezas de la armadura y lo que significan", "Name the pieces of the armor and what they mean", "Nomear as peças da armadura e o que significam"),
                     t("Explicar el combate espiritual sin convertirlo en miedo ni en enemistad", "Explain spiritual combat without turning it into fear or enmity", "Explicar o combate espiritual sem transformá-lo em medo nem em inimizade")
                 ),
                 lectio = t(
                     "Haz una lista con cada pieza de la armadura y lo que representa según el texto. Fíjate en el versículo 12, que dice contra quién es la lucha, y en el 18, que añade la oración.",
-                    "List each piece of the armour and what it represents according to the text. Notice verse 12, which says against whom the struggle is, and verse 18, which adds prayer.",
+                    "List each piece of the armor and what it represents according to the text. Notice verse 12, which says against whom the struggle is, and verse 18, which adds prayer.",
                     "Faça uma lista com cada peça da armadura e o que representa segundo o texto. Observe o versículo 12, que diz contra quem é a luta, e o 18, que acrescenta a oração."
                 ),
                 meditatio = t(
                     "¿Dónde se libra hoy mi combate interior? ¿Qué pieza de la armadura descuido más: la verdad, la fe, la palabra, la oración?",
-                    "Where is my inner battle being fought today? Which piece of the armour do I neglect most: truth, faith, the word, prayer?",
+                    "Where is my inner battle being fought today? Which piece of the armor do I neglect most: truth, faith, the word, prayer?",
                     "Onde se trava hoje o meu combate interior? Que peça da armadura mais descuido: a verdade, a fé, a palavra, a oração?"
                 ),
                 oratio = t(
@@ -1265,7 +1291,11 @@ object ScriptureStudyData {
                     "Ask God in your own words for strength at the particular point where you are tempted. If you wish, also pray the prayer to Saint Michael the Archangel.",
                     "Peça a Deus, com suas palavras, fortaleza no ponto concreto em que você é tentado. Se quiser, reze também a oração a São Miguel Arcanjo."
                 ),
-                contemplatio = silence,
+                contemplatio = t(
+                    "Permanece en silencio, firme como quien ya está revestido de la armadura de Dios. No luches ahora: descansa en la fuerza del Señor (versículo 10).",
+                    "Remain in silence, steady as one already clothed in God’s armor. Do not fight now: rest in the Lord’s strength (verse 10).",
+                    "Permaneça em silêncio, firme como quem já está revestido da armadura de Deus. Não lute agora: descanse na força do Senhor (versículo 10)."
+                ),
                 action = t(
                     "Empieza mañana el día con un minuto de oración antes de mirar el teléfono. Ante una tentación concreta, detente y pide ayuda a Dios en ese mismo momento.",
                     "Begin tomorrow with a minute of prayer before looking at your phone. Faced with a particular temptation, stop and ask God for help at that very moment.",

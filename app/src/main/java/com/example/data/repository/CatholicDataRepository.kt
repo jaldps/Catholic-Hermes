@@ -836,11 +836,27 @@ class CatholicDataRepository(
         if (lesson.scriptureReferences.isEmpty()) return lesson.biblicalPassageText.get(language)
         val resolver = studyResolver(editionId)
         val numbering = PsalmNumberingMap.numberingOf(editionId)
-        val passages = lesson.scriptureReferences.map { raw ->
+        // A reference with separate fragments (Mt 13,24-30.36-43) shows each fragment under its own heading,
+        // so the omitted verses are visible as a gap rather than read as one continuous text.
+        val passages = lesson.scriptureReferences.flatMap { studyFragments(it) }.map { raw ->
             val text = resolver.passage(raw, language, numbering) ?: return ""
-            "${resolver.display(raw, language, numbering)}\n$text"
+            "${resolver.display(raw, language, numbering).replace(Regex("""(\d)-(\d)"""), "$1–$2")}\n$text"
         }
         return passages.joinToString("\n\n")
+    }
+
+    private fun studyFragments(raw: String): List<String> {
+        val reference = com.example.data.liturgy.ScriptureReference.parse(raw) ?: return listOf(raw)
+        if (reference.additionalRanges.isEmpty()) return listOf(raw)
+        return reference.ranges.map { r ->
+            val verses = when {
+                r.verseStart == null -> if (r.endChapter != r.chapter) "-${r.endChapter}" else ""
+                r.endChapter != r.chapter -> ":${r.verseStart}-${r.endChapter}:${r.verseEnd}"
+                r.verseEnd == null || r.verseEnd == r.verseStart -> ":${r.verseStart}"
+                else -> ":${r.verseStart}-${r.verseEnd}"
+            }
+            "${reference.bookId} ${r.chapter}$verses"
+        }
     }
 
     fun studyScriptureLabel(raw: String, language: AppLanguage, editionId: String = BibleEditionCatalog.initialDefault(language)): String =
@@ -855,9 +871,22 @@ class CatholicDataRepository(
         lesson: com.example.data.models.ScriptureLesson,
         language: AppLanguage,
         editionId: String = BibleEditionCatalog.initialDefault(language)
-    ): String =
-        if (lesson.scriptureReferences.isEmpty()) lesson.biblicalReference
-        else lesson.scriptureReferences.joinToString(" · ") { studyScriptureLabel(it, language, editionId) }
+    ): String {
+        val references = lesson.scriptureReferences.map { com.example.data.liturgy.ScriptureReference.parse(it) }
+        if (references.isEmpty() || references.any { it == null }) return lesson.biblicalReference
+        val resolver = studyResolver(editionId)
+        val numbering = PsalmNumberingMap.numberingOf(editionId)
+        // Consecutive references to one book share its name: "Acts 2:1–4; 8:14–17", "Romans 5:1–11; 8:35–39".
+        val groups = mutableListOf<MutableList<String>>()
+        var previousBook: String? = null
+        references.forEach { reference ->
+            val ranges = resolver.displayRanges(reference!!, language, numbering, compact = true)
+            if (reference.bookId == previousBook) groups.last() += ranges
+            else groups += mutableListOf("${resolver.bookLabel(reference, language)} $ranges")
+            previousBook = reference.bookId
+        }
+        return groups.joinToString(" · ") { it.joinToString("; ") }
+    }
 
     internal fun studyScripturePassage(raw: String, language: AppLanguage): String? {
         val edition = BibleEditionCatalog.initialDefault(language)

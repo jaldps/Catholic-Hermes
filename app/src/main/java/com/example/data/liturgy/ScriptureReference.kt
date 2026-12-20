@@ -84,11 +84,29 @@ class ScriptureResolver(
      * Hebrew-numbered; present it in that edition's numbering": the label then reads e.g. `Sal 22 (21)`.
      * Null (the default, used by lectionary and daily-verse callers) leaves the numbers untouched.
      */
-    fun display(reference: ScriptureReference, language: AppLanguage, editionNumbering: PsalmNumbering? = null): String {
+    fun display(reference: ScriptureReference, language: AppLanguage, editionNumbering: PsalmNumbering? = null): String =
+        "${bookLabel(reference, language)} ${displayRanges(reference, language, editionNumbering)}"
+
+    fun bookLabel(reference: ScriptureReference, language: AppLanguage): String =
+        bookName(reference.bookId, language) ?: reference.bookId.uppercase()
+
+    /**
+     * The ranges of [display] without the book name. [compact] joins further fragments of the same chapter the way
+     * a printed citation does ("13:24-30, 36-43" in English, "13,24-30.36-43" in Spanish and Portuguese) instead of
+     * repeating the chapter after "; ". Lesson labels use it; lectionary labels keep the default.
+     */
+    fun displayRanges(
+        reference: ScriptureReference,
+        language: AppLanguage,
+        editionNumbering: PsalmNumbering? = null,
+        compact: Boolean = false
+    ): String {
         val converted = convert(reference, editionNumbering)
-        val name = bookName(reference.bookId, language) ?: reference.bookId.uppercase()
         val separator = if (language == AppLanguage.EN) ":" else ","
-        val ranges = reference.ranges.zip(converted.ranges).joinToString("; ") { (range, target) ->
+        val fragmentJoiner = if (language == AppLanguage.EN) ", " else "."
+        val builder = StringBuilder()
+        var previous: ScriptureRange? = null
+        reference.ranges.zip(converted.ranges).forEach { (range, target) ->
             val verses = when {
                 range.verseStart == null -> ""
                 range.endChapter != range.chapter -> "$separator${range.verseStart}–${range.endChapter}$separator${range.verseEnd}"
@@ -96,7 +114,7 @@ class ScriptureResolver(
                 else -> "$separator${range.verseStart}-${range.verseEnd}"
             }
             val edition = when {
-                target.chapter == range.chapter && target.endChapter == range.endChapter &&
+                target.chapter == range.chapter && target.endChapter == range.endChapter && range.endChapter == range.chapter &&
                     (target.verseStart != range.verseStart || target.verseEnd != range.verseEnd) ->
                     " (${target.chapter}$separator${target.verseStart}" +
                         (if (target.verseEnd != null && target.verseEnd != target.verseStart) "-${target.verseEnd}" else "") + ")"
@@ -105,15 +123,23 @@ class ScriptureResolver(
                 target.endChapter != target.chapter -> " (${target.chapter}-${target.endChapter})"
                 else -> " (${target.chapter})"
             }
-            "${range.chapter}$verses$edition"
+            val sameChapter = compact && previous != null && edition.isEmpty() && range.verseStart != null &&
+                previous!!.endChapter == range.chapter && range.endChapter == range.chapter
+            when {
+                previous == null -> builder.append("${range.chapter}$verses$edition")
+                sameChapter -> builder.append(fragmentJoiner).append(verses.removePrefix(separator))
+                else -> builder.append("; ${range.chapter}$verses$edition")
+            }
+            previous = range
         }
-        return "$name $ranges"
+        return builder.toString()
     }
 
     fun display(raw: String, language: AppLanguage, editionNumbering: PsalmNumbering? = null): String =
         ScriptureReference.parse(raw)?.let { display(it, language, editionNumbering) } ?: raw
 
     /**
+     * [editionId]'s own verse division (John 6) applies only when [numbering] is given, i.e. for study callers.
      * Hebrew-numbered psalm reference -> [numbering]'s chapters (see [PsalmNumberingMap] for the verse limitation).
      * Other books, null and HEBREW return [reference] unchanged. A whole-chapter range ends on the last Vulgate
      * chapter of its end psalm (Hebrew 116 -> 114-115); a range with verses stays on the first.
