@@ -11,3 +11,5 @@ com.example.WidgetRemoteViewsTest
 com.example.ClockWidgetReviewTest
 com.example.WidgetStyleTest
 com.example.WidgetStartupRefreshTest
+# 4 y 5 · Mi oratorio: tamaño de «Mi imagen» y micrófono solo para la escena.
+com.example.OratoryMediaTest

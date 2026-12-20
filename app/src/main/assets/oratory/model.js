@@ -12,6 +12,7 @@
   v:2,kind:0,bg:'devotion:inmaculada_concepcion',
   dark:39,blur:2,bright:100,sx:0,sy:0,protect:true,
   size:100,light:86,air:58,still:false,keepOn:false,
+  motion:true,blow:false,pos:null,custom:0,
   candle:{track:'candle',volume:60},music:{track:'none',volume:45},
   favs:[],ambiences:[]
  };
@@ -28,15 +29,24 @@
   const d=DEFAULTS,has=id=>!ids||ids.has(id);
   return {
    v:2,kind:num(p.kind,0,4,d.kind),
-   bg:typeof p.bg==='string'&&has(p.bg)?p.bg:d.bg,
+   // «Mi imagen» that is gone falls back to black, not to the default artwork.
+   bg:typeof p.bg==='string'&&has(p.bg)?p.bg:p.bg==='custom'?'black':d.bg,
    dark:num(p.dark,0,100,d.dark),blur:num(p.blur,0,22,d.blur),bright:num(p.bright,40,130,d.bright),
    sx:num(p.sx,-30,30,d.sx),sy:num(p.sy,-30,30,d.sy),protect:p.protect!==false,
    size:num(p.size,65,118,d.size),light:num(p.light,30,100,d.light),air:num(p.air,0,100,d.air),
    still:p.still===true,keepOn:p.keepOn===true,
+   motion:p.motion!==false,blow:p.blow===true,pos:position(p.pos),
+   custom:Number.isSafeInteger(p.custom)&&p.custom>0?p.custom:0,
    candle:channel(p.candle,d.candle,CANDLE_TRACKS),music:channel(p.music,d.music,MUSIC_TRACKS),
    favs:Array.isArray(p.favs)?[...new Set(p.favs.filter(f=>typeof f==='string'&&has(f)))]:[],
    ambiences:Array.isArray(p.ambiences)?p.ambiences.map(a=>ambience(a,ids)).filter(Boolean).slice(0,24):[]
   };
+ }
+ // Where the person put the candle: [centre x, bottom y] as fractions of the screen, or null.
+ function position(v){
+  if(!Array.isArray(v)||v.length!==2)return null;
+  const [x,y]=v.map(Number);
+  return Number.isFinite(x)&&Number.isFinite(y)?[Math.min(1,Math.max(0,x)),Math.min(1.5,Math.max(0,y))]:null;
  }
  // Phase 1–2 kept list positions; position 0 was black and 1–4 the four first backdrops.
  function migrate(old,legacy){
@@ -133,7 +143,81 @@
   const oy=Math.min(0,Math.max(ch-dh,t[1]*ch-f[1]*dh));
   return [Math.round(ox),Math.round(oy),Math.round(dw),Math.round(dh)];
  }
- const api={KEY,OLD,LEGACY,CATS,CANDLE_TRACKS,MUSIC_TRACKS,DEFAULTS,fold,clean,migrate,load,save,pack,ambience,apply,addAmbience,toggleFav,label,filter,target,place};
+
+ // ── The candle you can move ──────────────────────────────────────────────────────────────
+ // A press becomes a drag once the finger has travelled DRAG_SLOP px; less is a tap.
+ const DRAG_SLOP=10;
+ function isDrag(dx,dy,slop){return Math.hypot(dx,dy)>=(slop===undefined?DRAG_SLOP:slop)}
+ // Part of the #lamp box the candle and its flame really fill (fractions of its width and height).
+ const VISIBLE={x0:.25,x1:.75,y0:.2,y1:.84};
+ // Clamp [centre x, bottom y] (fractions of a vw×vh screen) so the visible candle stays on screen.
+ // v={vw,vh,w,h,s}: the lamp's unscaled box and its scale (transform-origin: bottom centre).
+ function clampPos(pos,v){
+  const w=v.w*v.s,h=v.h*v.s,R=VISIBLE;
+  const fit=(x,lo,hi)=>lo>hi?(lo+hi)/2:Math.min(hi,Math.max(lo,x));
+  const x=fit(pos[0]*v.vw,(.5-R.x0)*w,v.vw-(R.x1-.5)*w);
+  const y=fit(pos[1]*v.vh,(1-R.y0)*h,v.vh+(1-R.y1)*h);
+  return [x/v.vw,y/v.vh];
+ }
+ // Phone axes to screen axes (x right, y up) for screen.orientation.angle 0, 90, 180 or 270.
+ function screenAxes(ax,ay,angle){
+  switch(((Math.round(angle/90)%4)+4)%4){
+   case 1:return [-ay,ax];
+   case 2:return [-ax,-ay];
+   case 3:return [ay,-ax];
+   default:return [ax,ay];
+  }
+ }
+ // The flame's lean: a damped spring pushed opposite to the phone's acceleration (m/s²).
+ // Returns the next {x,v}; x is in flame units and never leaves ±LEAN.max.
+ const LEAN={k:60,damping:7.5,gain:168,max:28};
+ function springStep(s,accel,dt,o){
+  o=o||LEAN;dt=Math.min(.05,Math.max(0,dt||0));
+  const a=Number.isFinite(accel)?Math.max(-30,Math.min(30,accel)):0;
+  let v=s.v+(-o.k*s.x-o.damping*s.v-o.gain*a)*dt;
+  let x=s.x+v*dt;
+  if(x>o.max){x=o.max;v=Math.min(0,v)}else if(x<-o.max){x=-o.max;v=Math.max(0,v)}
+  return {x,v};
+ }
+ // ── Blowing the candle out ───────────────────────────────────────────────────────────────
+ // A blow on a phone microphone is loud, broadband turbulence dominated by low frequencies.
+ // Speech is tonal (low flatness), «shh» is high-pitched, rooms are quiet. Frames every ~50 ms.
+ const BLOW={rms:.06,flat:.3,low:.3,ms:250,gap:60};
+ function blowy(f,o){o=o||BLOW;return f.rms>=o.rms&&f.flat>=o.flat&&f.low>=o.low}
+ // Streaming form used by the scene: st={run,gap,dips}; returns the next state and whether it is a blow.
+ function blowStep(st,f,o){
+  o=o||BLOW;st=st||{};const dt=f.dt||50,run=st.run||0,dips=st.dips||0;
+  if(blowy(f,o))return {run:run+dt,gap:0,dips,blown:run+dt>=o.ms};
+  // One short dip (a breath catching) does not restart the count; a second one does, so
+  // speech with loud plosives every other frame never adds up to a blow.
+  if(run&&!st.gap&&dips<1&&dt<=o.gap)return {run,gap:dt,dips:dips+1,blown:false};
+  return {run:0,gap:0,dips:0,blown:false};
+ }
+ function blown(frames,o){let st={};for(const f of frames){st=blowStep(st,f,o);if(st.blown)return true}return false}
+ // Features of one analyser frame: RMS of the waveform; spectral flatness (geometric over arithmetic
+ // mean of power) averaged over three bands between 150 Hz and 4 kHz, so that the steep slope of wind
+ // noise does not hide how smooth it is, while speech harmonics leave deep valleys in every band;
+ // weighted by band power, and the share of that power below 1 kHz (a «shh» has almost none). freqDb: getFloatFrequencyData.
+ const BANDS=[[150,500],[500,1500],[1500,4000]];
+ function audioFeatures(time,freqDb,rate,fft){
+  let sq=0;for(let i=0;i<time.length;i++)sq+=time[i]*time[i];
+  const rms=Math.sqrt(sq/Math.max(1,time.length)),bin=rate/fft;
+  let weighted=0,total=0,low=0;
+  for(const [from,to] of BANDS){
+   const a=Math.max(1,Math.ceil(from/bin)),b=Math.min(freqDb.length-1,Math.floor(to/bin));
+   let logSum=0,sum=0,n=0;
+   for(let i=a;i<=b;i++){
+    const db=Math.max(-160,Number.isFinite(freqDb[i])?freqDb[i]:-160),p=Math.pow(10,db/10);
+    logSum+=db*Math.LN10/10;sum+=p;n++;
+    if(i*bin<1000)low+=p;
+   }
+   // Each band counts by its power, so a band holding only the microphone's hiss weighs nothing.
+   if(n&&sum>0){weighted+=Math.exp(logSum/n)/(sum/n)*sum;total+=sum}
+  }
+  return {rms,flat:total>0?weighted/total:0,low:total>0?low/total:0};
+ }
+ const api={KEY,OLD,LEGACY,CATS,CANDLE_TRACKS,MUSIC_TRACKS,DEFAULTS,fold,clean,migrate,load,save,pack,ambience,apply,addAmbience,toggleFav,label,filter,target,place,
+  position,DRAG_SLOP,isDrag,VISIBLE,clampPos,screenAxes,LEAN,springStep,BLOW,blowy,blowStep,blown,audioFeatures};
  if(typeof module==='object'&&module.exports)module.exports=api;
  root.OratoryModel=api;
 })(typeof window==='object'?window:globalThis);

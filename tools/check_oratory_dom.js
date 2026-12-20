@@ -1,6 +1,7 @@
 // Wiring checks of Mi oratorio's page in jsdom (no real browser, canvas or sound): every control,
-// the backdrop picker, favourites, «Mis ambientes», both sound channels, Back, the timer and the
-// screen-on rule. It complements tools/check_oratory.py, which needs Chromium and takes screenshots.
+// the backdrop picker (category list, Favourites switch, «Mi imagen»), favourites, «Mis ambientes», both
+// sound channels, Back, the timer, the screen-on rule, moving the candle, smoke and «Apagar soplando»
+// with a fake microphone. It complements tools/check_oratory.py, which needs Chromium and takes screenshots.
 // Usage: NODE_PATH=/path/to/node_modules node tools/check_oratory_dom.js   (needs the jsdom package)
 'use strict';
 const assert=require('assert');
@@ -27,7 +28,34 @@ function fakeAudio(window,log){
   createBuffer(c,l,r){return this.buffer(c,l,r)}
   buffer(c,l,r){const d=[...Array(c)].map(()=>new Float32Array(l));return{numberOfChannels:c,length:l,sampleRate:r,getChannelData:i=>d[i]}}
   createBufferSource(){const s={connect:t=>t,start(){log.push('start')},stop(){log.push('stop')}};return s}
+  get sampleRate(){return 48000}
+  async close(){this.state='closed'}
+  createMediaStreamSource(){return{connect:t=>t}}
+  // The fake microphone: window.__mic says what the analyser hears (see micFake).
+  createAnalyser(){
+   const an={fftSize:2048,smoothingTimeConstant:.8,
+    get frequencyBinCount(){return this.fftSize/2},
+    getFloatTimeDomainData(a){const v=window.__mic.level;for(let i=0;i<a.length;i++)a[i]=i%2?v:-v},
+    getFloatFrequencyData(a){const bin=48000/an.fftSize;for(let i=0;i<a.length;i++)a[i]=window.__mic.db(i*bin)}};
+   return an;
+  }
  };
+}
+// getUserMedia that records each request and the tracks it hands out; 'deny' refuses like a NotAllowedError.
+function micFake(window,mode){
+ const mic={asked:[],tracks:[],level:.002,db:()=>-110,
+  quiet(){mic.level=.002;mic.db=()=>-110},
+  blow(){mic.level=.3;mic.db=f=>f<1000?-25:-35},
+  live(){return mic.tracks.filter(t=>!t.stopped).length}};
+ window.__mic=mic;
+ if(!mode)return mic;
+ Object.defineProperty(window.navigator,'mediaDevices',{configurable:true,value:{getUserMedia:async c=>{
+  mic.asked.push(JSON.parse(JSON.stringify(c)));
+  if(mode==='deny')throw new window.DOMException('denied','NotAllowedError');
+  const track={stopped:false,stop(){track.stopped=true}};mic.tracks.push(track);
+  return{getTracks:()=>[track]};
+ }}});
+ return mic;
 }
 async function open(opts){
  opts=opts||{};
@@ -53,12 +81,13 @@ async function open(opts){
     return{ok:true,json:async()=>JSON.parse(data),arrayBuffer:async()=>data};
    };
    fakeAudio(window,log);
+   micFake(window,opts.mic);
   }
  });
  const w=dom.window;
  await new Promise(r=>w.addEventListener('load',r));
  await settle(w);
- return {w,$:id=>w.document.getElementById(id),errors,log,run:code=>w.eval(code)};
+ return {w,$:id=>w.document.getElementById(id),errors,log,mic:w.__mic,run:code=>w.eval(code)};
 }
 const settle=async w=>{for(let i=0;i<8;i++)await new Promise(r=>w.setTimeout(r,5))};
 function click(p,el){el.dispatchEvent(new p.w.MouseEvent('click',{bubbles:true}))}
@@ -82,6 +111,44 @@ const visible=p=>[...p.$('grid').children].filter(c=>!c.hidden);
  assert(!p.run('mixer.anyOn()'));assert.strictEqual(p.$('sound').getAttribute('aria-pressed'),'false');
  assert(!p.w.document.querySelector('script[src="novena.js"]'));
 
+ // Backdrop picker row: a category list with «Todos» first, a Favourites switch and «Personalizar».
+ assert(!p.$('chips'),'the old chip ribbon is gone');
+ const cat=p.$('cat');
+ assert.strictEqual(cat.tagName,'SELECT');
+ assert.strictEqual(cat.options[0].value,'all');assert.strictEqual(cat.options[0].textContent,'Todos');
+ assert.deepStrictEqual([...cat.options].map(o=>o.value),['all','black','trinity','jesus','mary','joseph','novena','saints','calm'],
+  'every category with backdrops, and favourites only as the switch');
+ assert.strictEqual(cat.value,'all');assert(cat.getAttribute('aria-label'));
+ assert.strictEqual(p.$('favs').getAttribute('aria-pressed'),'false');
+ assert(/Favoritos/.test(p.$('favs').textContent));
+ assert.strictEqual(p.$('custom').textContent,'Personalizar');assert(/galería/.test(p.$('custom').getAttribute('aria-label')));
+ assert(p.$('cat').parentElement===p.$('favs').parentElement&&p.$('favs').nextElementSibling===p.$('custom'),'one row');
+ // Outside Android there is no photo picker: the scene says so and stays where it is.
+ const here=p.w.location.href;click(p,p.$('custom'));
+ assert.strictEqual(p.w.location.href,here);assert(/app/.test(p.$('notice').textContent));
+
+ // Candle settings: motion on, blow off, both labelled, with the privacy note and the reset.
+ assert(p.$('motion').checked&&!p.$('motion').disabled&&!p.$('blow').checked);
+ assert.strictEqual(p.$('motion').previousElementSibling.textContent,'Responder al movimiento');
+ assert.strictEqual(p.$('blow').previousElementSibling.textContent,'Apagar soplando');
+ assert(/no se graba nada/.test(p.w.document.querySelector('[data-t=blowNote]').textContent));
+ assert.strictEqual(p.$('resetPos').textContent,'Restablecer posición');
+ assert.strictEqual(p.$('lamp').getAttribute('aria-describedby'),'lampHelp');assert(/flechas/.test(p.$('lampHelp').textContent));
+ assert(!p.run('mic'),'no microphone unless asked');
+ // Arrow keys move the candle (kept), «Restablecer posición» puts it back.
+ p.$('lamp').dispatchEvent(new p.w.KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));
+ assert(Array.isArray(p.run('prefs.pos')),'arrow keys move the candle');
+ assert(Array.isArray(JSON.parse(p.w.localStorage.getItem('oratory2')).pos));
+ assert(p.$('lamp').style.left.endsWith('%'));
+ click(p,p.$('resetPos'));
+ assert.strictEqual(p.run('prefs.pos'),null);assert.strictEqual(p.$('lamp').style.left,'');
+ assert.strictEqual(JSON.parse(p.w.localStorage.getItem('oratory2')).pos,null);
+ // «Llama quieta» sets motion aside.
+ change(p,p.$('still'),true);assert(p.$('motion').disabled);change(p,p.$('still'),false);assert(!p.$('motion').disabled);
+ // Putting the candle out leaves smoke that stops when it is lit again.
+ click(p,p.$('toggle'));assert(!p.run('lit')&&p.run('smoke!==null&&!smoke.soft'),'smoke rises');
+ click(p,p.$('toggle'));assert(p.run('lit')&&p.run('smoke===null'),'lighting clears the smoke');
+
  // Back closes the picker, then the settings, then lets Android leave.
  click(p,p.$('choose'));click(p,p.$('current'));
  assert(p.$('options').open&&p.$('gallery').open);
@@ -89,7 +156,7 @@ const visible=p=>[...p.$('grid').children].filter(c=>!c.hidden);
  assert.strictEqual(p.run('oratoryBack()'),true);assert(!p.$('options').open);
  assert.strictEqual(p.run('oratoryBack()'),false);
 
- // Search, category chips, choosing Santa Rita and keeping her as a favourite.
+ // Search, the category list, choosing Santa Rita and keeping her as a favourite.
  click(p,p.$('choose'));click(p,p.$('current'));
  change(p,p.$('find'),'santa rita');
  const rita=visible(p).find(c=>/Rita/.test(c.textContent));
@@ -106,12 +173,18 @@ const visible=p=>[...p.$('grid').children].filter(c=>!c.hidden);
  assert(p.$('bgCredit').textContent.length>10,'credit of the chosen backdrop');
  assert.strictEqual(p.$('favCurrent').getAttribute('aria-pressed'),'true');
  click(p,p.$('current'));change(p,p.$('find'),'');
- click(p,[...p.$('chips').children].find(b=>b.dataset.cat==='favs'));
- assert.strictEqual(visible(p).length,1);
- click(p,[...p.$('chips').children].find(b=>b.dataset.cat==='trinity'));
+ click(p,p.$('favs'));
+ assert.strictEqual(p.$('favs').getAttribute('aria-pressed'),'true');assert(p.$('cat').classList.contains('dim'));
+ assert.strictEqual(visible(p).length,1,'favourites only');
+ change(p,p.$('cat'),'trinity');
+ assert.strictEqual(p.$('favs').getAttribute('aria-pressed'),'false','choosing a category turns favourites off');
+ assert(!p.$('cat').classList.contains('dim'));
  assert.strictEqual(visible(p).length,4,'four Trinity backdrops');
- click(p,[...p.$('chips').children].find(b=>b.dataset.cat==='black'));
+ change(p,p.$('cat'),'black');
  assert.strictEqual(visible(p).length,1);
+ click(p,p.$('favs'));assert(/Rita/.test(visible(p)[0].textContent),'the switch wins over the category');
+ click(p,p.$('favs'));assert.strictEqual(p.$('cat').value,'black');
+ change(p,p.$('cat'),'all');assert.strictEqual(visible(p).length,261);
  p.run("$('gallery').close()");
 
  // Backdrop adjustments are applied and kept.
@@ -198,9 +271,81 @@ const visible=p=>[...p.$('grid').children].filter(c=>!c.hidden);
  p=await open({lang:'en',still:true});
  assert.strictEqual(p.$('ok').textContent,'Done');assert.strictEqual(p.$('galleryTitle').textContent,'Choose a backdrop');
  assert(p.$('still').checked&&p.$('still').disabled);
+ assert(p.$('motion').disabled,'reduced motion sets motion aside');
+ assert.strictEqual(p.$('motion').previousElementSibling.textContent,'Respond to motion');
+ assert.strictEqual(p.$('blow').previousElementSibling.textContent,'Blow to put out');
+ assert.strictEqual(p.$('resetPos').textContent,'Reset position');
+ assert.strictEqual(p.$('custom').textContent,'Customize');assert.strictEqual(p.$('cat').options[0].textContent,'All');
+ assert(/nothing is recorded/.test(p.w.document.querySelector('[data-t=blowNote]').textContent));
+ click(p,p.$('toggle'));assert(p.run('smoke&&smoke.soft'),'reduced motion: a soft haze instead of rising smoke');
  p=await open({lang:'pt',landscape:true});
  assert.strictEqual(p.$('ok').textContent,'Pronto');
  assert(/Rita/.test([...p.$('grid').children].map(c=>c.textContent).join()));
+ assert.strictEqual(p.$('motion').previousElementSibling.textContent,'Responder ao movimento');
+ assert.strictEqual(p.$('blow').previousElementSibling.textContent,'Apagar soprando');
+ assert.strictEqual(p.$('resetPos').textContent,'Redefinir posição');
+ assert.strictEqual(p.$('custom').textContent,'Personalizar');assert(/Favoritos/.test(p.$('favs').textContent));
+ assert(/nada é gravado/.test(p.w.document.querySelector('[data-t=blowNote]').textContent));
+ assert.deepStrictEqual(p.errors,[]);
+
+ // «Mi imagen»: Android saves the photo and calls onCustomBackdrop; it shows first, is chosen,
+ // takes the framing sliders, survives a new visit, and removing it falls back to black.
+ p=await open();
+ p.run('onCustomBackdrop(1766000000000)');
+ assert.strictEqual(p.run('prefs.bg'),'custom');assert.strictEqual(p.run('prefs.custom'),1766000000000);
+ assert.strictEqual(p.$('grid').children.length,262);
+ const mine=p.$('grid').firstElementChild;
+ assert(/Mi imagen/.test(mine.textContent)&&mine.querySelector('.drop')&&!mine.querySelector('.fav'));
+ assert(/\/custom\/custom\.jpg\?v=1766000000000/.test(p.$('art').style.backgroundImage),p.$('art').style.backgroundImage);
+ assert(/Mi imagen/.test(p.$('currentName').textContent));
+ change(p,p.$('sx'),'12');assert.strictEqual(p.run('prefs.sx'),12);
+ p.$('ambName').value='Mía';click(p,p.$('ambSave'));
+ const kept=Object.fromEntries(Object.keys(p.w.localStorage).map(k=>[k,p.w.localStorage.getItem(k)]));
+ p=await open({storage:kept});
+ assert.strictEqual(p.run('prefs.bg'),'custom','kept for the next visit');
+ assert.strictEqual(p.$('grid').children.length,262);
+ click(p,p.$('choose'));click(p,p.$('current'));
+ const drop=p.$('grid').firstElementChild.querySelector('.drop');
+ click(p,drop);assert(p.run('prefs.custom')>0&&drop.dataset.armed,'the first tap only arms');
+ click(p,drop);
+ assert.strictEqual(p.run('prefs.custom'),0);assert.strictEqual(p.run('prefs.bg'),'black');
+ assert.strictEqual(p.$('grid').children.length,261);
+ assert.strictEqual(p.run("prefs.ambiences.find(a=>a.name==='Mía').bg"),'black','ambiences that used it fall back to black');
+ assert.strictEqual(JSON.parse(p.w.localStorage.getItem('oratory2')).bg,'black');
+ assert.deepStrictEqual(p.errors,[]);
+
+ // «Apagar soplando» with a fake microphone: opened only while lit and in use, closed on pause,
+ // and a sustained blow puts the candle out like the button does.
+ p=await open({mic:'allow'});
+ change(p,p.$('blow'),true);await settle(p.w);
+ assert.strictEqual(p.mic.asked.length,1);
+ assert.deepStrictEqual(p.mic.asked[0],{audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+ assert.strictEqual(p.mic.live(),1);assert(JSON.parse(p.w.localStorage.getItem('oratory2')).blow);
+ await new Promise(r=>p.w.setTimeout(r,400));
+ assert(p.run('lit'),'a quiet room never puts it out');
+ p.run('pauseOratory()');assert.strictEqual(p.mic.live(),0,'pause closes the microphone');
+ p.run('wake()');await settle(p.w);assert.strictEqual(p.mic.live(),1,'coming back opens it again');
+ Object.defineProperty(p.w.document,'hidden',{configurable:true,get:()=>true});
+ p.w.document.dispatchEvent(new p.w.Event('visibilitychange'));
+ assert.strictEqual(p.mic.live(),0,'a hidden page closes it');
+ delete p.w.document.hidden;p.w.document.dispatchEvent(new p.w.Event('visibilitychange'));await settle(p.w);
+ assert.strictEqual(p.mic.live(),1);
+ p.mic.blow();
+ await new Promise(r=>p.w.setTimeout(r,700));
+ assert(!p.run('lit'),'a blow puts the candle out');
+ assert.strictEqual(p.mic.live(),0,'and closes the microphone');
+ assert(p.run('smoke!==null'),'with smoke');assert(/soplido/.test(p.$('notice').textContent));
+ assert.strictEqual(p.$('toggle').textContent,'Encender');
+ p.mic.quiet();click(p,p.$('toggle'));await settle(p.w);
+ assert.strictEqual(p.mic.live(),1,'lit again, listening again');
+ change(p,p.$('blow'),false);assert.strictEqual(p.mic.live(),0,'turning the option off closes it');
+ assert.deepStrictEqual(p.errors,[]);
+ // Refused: the option turns itself off and says why.
+ p=await open({mic:'deny'});
+ change(p,p.$('blow'),true);await settle(p.w);
+ assert(!p.$('blow').checked&&!p.run('prefs.blow'));
+ assert(!p.$('blowMsg').hidden&&/micrófono/.test(p.$('blowMsg').textContent));
+ assert.strictEqual(JSON.parse(p.w.localStorage.getItem('oratory2')).blow,false);
  assert.deepStrictEqual(p.errors,[]);
  console.log('Oratory page checks passed');
  process.exit(0);

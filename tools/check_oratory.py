@@ -149,6 +149,60 @@ with sync_playwright() as playwright:
     page.click("#ok")
     page.click("#toggle")
     assert page.evaluate("lit && awakeNow"), "free mode keeps the screen on"
+    # The candle: a tap still toggles it, a drag moves it, and the place is kept for the next visit.
+    page.set_viewport_size(dict(width=380, height=740))
+    page.goto(url)
+    wait("document.getElementById('grid').children.length > 200")
+    page.evaluate("Promise.all(candles.map(c=>c.decode()))")
+    page.evaluate("prefs.pos=null;commit();refresh()")
+    box = page.locator("#lamp").bounding_box()
+    cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] * 0.6
+    assert cy < 640, "the candle body is clear of the control bar"
+    page.mouse.click(cx, cy)
+    assert page.evaluate("!lit && smoke!==null"), "a tap puts the candle out, with smoke"
+    started = time.monotonic()
+    page.wait_for_timeout(1200)
+    page.screenshot(path=shots / "smoke.jpg")
+    wait("smoke===null", timeout=7)
+    assert time.monotonic() - started < 6.5, "the smoke stops after about five seconds"
+    assert page.evaluate("document.getElementById('smoke').getContext('2d').getImageData(0,0,760,1140).data.every(v=>v===0)"), "nothing left drawn"
+    page.mouse.click(cx, cy)
+    assert page.evaluate("lit && smoke===null")
+    page.mouse.move(cx, cy)
+    page.mouse.down()
+    page.mouse.move(cx - 30, cy - 15, steps=4)
+    page.mouse.move(cx - 60, cy - 30, steps=4)
+    page.mouse.up()
+    assert page.evaluate("lit"), "a drag does not toggle"
+    moved = page.evaluate("prefs.pos")
+    assert moved and abs(moved[0] * 380 - (cx - 60)) < 2, moved
+    assert page.evaluate("JSON.parse(localStorage.getItem('oratory2')).pos") == moved
+    page.screenshot(path=shots / "moved.jpg")
+    page.reload()
+    wait("document.getElementById('grid').children.length > 200")
+    wait("document.getElementById('lamp').style.left!==''")
+    assert page.evaluate("prefs.pos") == moved, "kept for the next visit"
+    after = page.locator("#lamp").bounding_box()
+    assert abs(after["x"] + after["width"] / 2 - (cx - 60)) < 2
+    page.evaluate("$('resetPos').click()")
+    assert page.evaluate("prefs.pos===null && document.getElementById('lamp').style.left===''")
+    # Backdrop picker: one row with the category list, Favourites and «Personalizar» on a 360 px phone.
+    page.set_viewport_size(dict(width=360, height=740))
+    page.evaluate("wake()")
+    page.click("#choose")
+    page.click("#current")
+    tops = [page.locator(sel).bounding_box()["y"] for sel in ("#cat", "#favs", "#custom")]
+    assert max(tops) - min(tops) < 2, tops
+    assert page.evaluate("document.getElementById('cat').options[0].value") == "all"
+    page.click("#favs")
+    assert page.get_attribute("#favs", "aria-pressed") == "true"
+    page.screenshot(path=shots / "gallery-row.jpg")
+    page.select_option("#cat", "trinity")
+    assert page.get_attribute("#favs", "aria-pressed") == "false"
+    assert page.locator("#grid .card:not([hidden])").count() == 4
+    page.click("#custom")  # oratory:// only exists in the app; here it must leave the page as it is
+    assert page.url.startswith(url)
+    assert page.evaluate("oratoryBack() && oratoryBack() && !oratoryBack()")
     page.goto(url+"?still=true")
     assert page.evaluate("document.body.classList.contains('reduced') && $('still').checked && $('still').disabled")
     browser.close()

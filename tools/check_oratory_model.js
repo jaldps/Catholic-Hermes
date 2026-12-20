@@ -107,6 +107,145 @@ assert(M.target([.5,.2],0,30,false,false)[1]>.4);
 const [ox,oy,w,h]=M.place(1000,1500,400,800,[.3,.2],[.5,.3]);
 assert(ox<=0&&oy<=0&&w>=400&&h>=800&&ox>=400-w&&oy>=800-h);
 
+// New candle options: motion on, blow off, the candle where the layout puts it, no «Mi imagen».
+p=M.load(store(),ids,M.LEGACY);
+assert.strictEqual(p.motion,true);assert.strictEqual(p.blow,false);assert.strictEqual(p.pos,null);assert.strictEqual(p.custom,0);
+p=M.clean({motion:false,blow:true,pos:[.3,.7],custom:1766000000000},ids);
+assert.strictEqual(p.motion,false);assert.strictEqual(p.blow,true);assert.deepStrictEqual(p.pos,[.3,.7]);assert.strictEqual(p.custom,1766000000000);
+for(const bad of ['x',[1],[NaN,1],{0:1,1:2},[1,2,3]])assert.strictEqual(M.clean({pos:bad},ids).pos,null,'bad position '+JSON.stringify(bad));
+assert.deepStrictEqual(M.clean({pos:[-3,9]},ids).pos,[0,1.5],'positions are bounded');
+assert.strictEqual(M.clean({custom:-5},ids).custom,0);assert.strictEqual(M.clean({custom:'12'},ids).custom,0);
+// «Mi imagen»: kept while it exists; once removed, the backdrop and ambiences that used it fall back to black.
+const withMine=new Set([...ids,'custom']);
+p=M.clean({bg:'custom',custom:5,favs:['custom']},withMine);assert.strictEqual(p.bg,'custom');assert.deepStrictEqual(p.favs,['custom']);
+{
+ const mine=M.addAmbience(p,M.pack(p,'Mía',{}));
+ const gone=M.clean({...mine,custom:0},ids);
+ assert.strictEqual(gone.bg,'black');assert.strictEqual(gone.ambiences[0].bg,'black');assert.deepStrictEqual(gone.favs,[]);
+ assert.strictEqual(M.clean({bg:'saint:nobody'},ids).bg,'devotion:inmaculada_concepcion','other unknown backdrops keep the old fallback');
+}
+
+// Drag or tap: under 10 px of travel is a tap, from 10 px on a drag, in any direction.
+assert(!M.isDrag(0,0)&&!M.isDrag(6,7)&&!M.isDrag(-9.9,0));
+assert(M.isDrag(10,0)&&M.isDrag(0,-10)&&M.isDrag(8,8)&&M.isDrag(-30,12));
+assert(!M.isDrag(15,0,20)&&M.isDrag(20,0,20),'custom slop');
+
+// Clamping keeps the visible candle on screen, upright and sideways; the default place is valid.
+{
+ const V=M.VISIBLE;
+ const shown=(pos,v)=>{
+  const w=v.w*v.s,h=v.h*v.s,x=pos[0]*v.vw,y=pos[1]*v.vh;
+  return [x+(V.x0-.5)*w,x+(V.x1-.5)*w,y-(1-V.y0)*h,y-(1-V.y1)*h];
+ };
+ const portrait={vw:390,vh:740,w:Math.min(390*1.04,740*.61),s:1},landscape={vw:740,vh:360,w:360*.66,s:1};
+ for(const v of [portrait,landscape,{...portrait,s:.65},{...portrait,s:1.18},{...landscape,s:1.18}]){
+  v.h=v.w*1.5;
+  assert.deepStrictEqual(M.clampPos([.5,1],v).map(n=>+n.toFixed(6)),[.5,1],'the layout default stays where it is');
+  for(const pos of [[0,0],[1,0],[0,1.5],[1,1.5],[.5,.2],[-1,3],[.9,.95]]){
+   const c=M.clampPos(pos,v),[l,r,t,b]=shown(c,v);
+   assert(t>=-1e-6&&b<=v.vh+1e-6,'vertically on screen '+JSON.stringify([pos,v]));
+   if(v.w*v.s*(V.x1-V.x0)<=v.vw)assert(l>=-1e-6&&r<=v.vw+1e-6,'horizontally on screen '+JSON.stringify([pos,v]));
+   else assert(Math.abs(c[0]-.5)<1e-9,'too wide to fit: centred');
+   assert.deepStrictEqual(M.clampPos(c,v),c,'clamping twice changes nothing');
+  }
+ }
+ // Rotating keeps the same fractions where they still fit.
+ const mid=M.clampPos([.6,.95],portrait);
+ assert.deepStrictEqual(M.clampPos(mid,portrait),mid);
+ assert(M.clampPos([.3,.9],landscape)[0]===.3,'landscape has room to move sideways');
+}
+
+// Phone axes to screen axes for each rotation.
+assert.deepStrictEqual(M.screenAxes(1,2,0),[1,2]);
+assert.deepStrictEqual(M.screenAxes(1,2,90),[-2,1]);
+assert.deepStrictEqual(M.screenAxes(1,2,180),[-1,-2]);
+assert.deepStrictEqual(M.screenAxes(1,2,270),[2,-1]);
+assert.deepStrictEqual(M.screenAxes(1,2,-90),[2,-1]);
+
+// The flame's spring: leans against the movement, stays bounded, settles back to rest.
+{
+ let s={x:0,v:0};
+ for(let i=0;i<6;i++)s=M.springStep(s,5,1/30);
+ assert(s.x<-1,'moving right leans the flame left');
+ let peak=0;for(let i=0;i<120;i++){s=M.springStep(s,0,1/30);peak=Math.max(peak,Math.abs(s.x))}
+ assert(peak<=M.LEAN.max&&Math.abs(s.x)<.05&&Math.abs(s.v)<.5,'returns to rest within four seconds');
+ s={x:0,v:0};for(let i=0;i<200;i++){s=M.springStep(s,i%2?30:-30,1/30);assert(Math.abs(s.x)<=M.LEAN.max)}
+ s={x:0,v:0};for(let i=0;i<200;i++){s=M.springStep(s,1e9,1/30);assert(Math.abs(s.x)<=M.LEAN.max&&Number.isFinite(s.v))}
+ s={x:20,v:0};for(let i=0;i<100;i++)s=M.springStep(s,NaN,10);
+ assert(Number.isFinite(s.x)&&Math.abs(s.x)<1,'huge or missing steps stay stable');
+ assert.deepStrictEqual(M.springStep({x:0,v:0},0,1/30),{x:0,v:0},'at rest without movement');
+}
+
+// Blow detector, on frames of 50 ms: a sustained broadband, low-heavy blow puts the candle out;
+// short spikes, speech, a «shh» and silence do not.
+{
+ const frames=(n,f)=>Array.from({length:n},()=>({...f,dt:50}));
+ const blow={rms:.25,flat:.35,low:.7},speech={rms:.12,flat:.07,low:.4},shh={rms:.09,flat:.55,low:.08},quiet={rms:.004,flat:.6,low:.5};
+ assert(M.blown(frames(5,blow)),'250 ms of blowing');
+ assert(M.blown(frames(12,blow)));
+ assert(!M.blown(frames(4,blow)),'200 ms is too short');
+ assert(!M.blown([...frames(2,blow),...frames(3,quiet),...frames(2,blow),...frames(3,quiet),...frames(2,blow)]),'separate spikes (a tap or a knock)');
+ assert(M.blown([...frames(3,blow),...frames(1,{rms:.05,flat:.3,low:.6}),...frames(2,blow)]),'one short dip does not restart the count');
+ assert(!M.blown(frames(60,speech)),'speech is tonal');
+ assert(!M.blown(frames(60,shh)),'a «shh» is high-pitched');
+ assert(!M.blown(frames(200,quiet)),'silence');
+ assert(!M.blown(frames(60,{...blow,rms:.03})),'distant wind is too quiet');
+ const alt=[];for(let i=0;i<40;i++)alt.push({...(i%2?blow:speech),dt:50});
+ assert(!M.blown(alt),'speech with loud plosives every other frame');
+ // Streaming form, as the scene uses it.
+ let st={},fired=-1;
+ for(const [i,f] of frames(8,blow).entries()){st=M.blowStep(st,f);if(st.blown&&fired<0)fired=i}
+ assert.strictEqual(fired,4,'fires on the fifth frame');
+ // Features: a flat spectrum is broadband, a single tone is not; low share counts below 500 Hz.
+ const rate=48000,fft=4096,bins=fft/2,bin=rate/fft;
+ const flatDb=new Float32Array(bins).fill(-40),toneDb=new Float32Array(bins).fill(-140);
+ toneDb[Math.round(220/bin)]=-10;
+ const lowDb=new Float32Array(bins).map((_,i)=>i*bin<500?-20:-60);
+ const sine=new Float32Array(fft).map((_,i)=>.3*Math.sin(i/5));
+ const f1=M.audioFeatures(sine,flatDb,rate,fft),f2=M.audioFeatures(sine,toneDb,rate,fft),f3=M.audioFeatures(sine,lowDb,rate,fft);
+ assert(Math.abs(f1.rms-.3/Math.SQRT2)<.01,'RMS');
+ assert(f1.flat>.99&&f2.flat<.01,'flatness');
+ assert(f3.low>.9&&f1.low<.3,'low share');
+ const silent=M.audioFeatures(new Float32Array(fft),new Float32Array(bins).fill(-Infinity),rate,fft);
+ assert.strictEqual(silent.rms,0);assert(Number.isFinite(silent.flat)&&Number.isFinite(silent.low));
+ assert(!M.blowy(silent));
+ // From waveforms, through the analyser's Blackman window: blows (low-passed noise) count; speech,
+ // a hummed tune (tonal), a «shh» (high noise) and a quiet room do not.
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ const gauss=()=>Math.sqrt(-2*Math.log(rnd()+1e-12))*Math.cos(2*Math.PI*rnd());
+ const top=Math.ceil(4100/bin),win=new Float64Array(fft).map((_,n)=>.42-.5*Math.cos(2*Math.PI*n/fft)+.08*Math.cos(4*Math.PI*n/fft));
+ function analyse(x){
+  const db=new Float32Array(bins).fill(-160);
+  for(let k=1;k<=top;k++){
+   let re=0,im=0;const step=2*Math.PI*k/fft;
+   for(let n=0;n<fft;n++){const v=x[n]*win[n];re+=v*Math.cos(step*n);im-=v*Math.sin(step*n)}
+   db[k]=20*Math.log10(Math.hypot(re,im)/fft+1e-12);
+  }
+  return M.audioFeatures(x,db,rate,fft);
+ }
+ function wave(kind){
+  const x=new Float32Array(fft),f0=110+60*rnd();let y=0,prev=0;
+  const a=Math.exp(-2*Math.PI*(kind==='gust'?800:300)/rate);
+  for(let n=0;n<fft;n++){
+   const t=n/rate;let s=0;
+   if(kind==='speech'||kind==='hum')for(let h=1;h*f0<(kind==='hum'?600:4000);h++)s+=Math.sin(2*Math.PI*h*f0*t+h)/h*(h*f0<900?1:.3);
+   if(kind==='speech')x[n]=.15*s+.003*gauss();
+   if(kind==='hum')x[n]=.4*s+.003*gauss();
+   if(kind==='blow'||kind==='gust'){y=a*y+(1-a)*gauss();x[n]=y*(kind==='gust'?.8:1.2)}
+   if(kind==='shh'){const g=gauss();x[n]=.08*(g-prev);prev=g}
+   if(kind==='room'){y=a*y+(1-a)*gauss();x[n]=.01*y+.001*gauss()}
+  }
+  return x;
+ }
+ for(const kind of ['blow','gust','speech','hum','shh','room'])for(let i=0;i<3;i++){
+  const f=analyse(wave(kind)),want=kind==='blow'||kind==='gust';
+  assert.strictEqual(M.blowy(f),want,kind+' '+JSON.stringify(f));
+ }
+ // While sounds play, a louder blow is needed (the speaker reaches the microphone).
+ const near={...M.BLOW,rms:M.BLOW.rms*2.5};
+ assert(!M.blown(frames(10,{rms:.1,flat:.5,low:.7}),near)&&M.blown(frames(10,{rms:.1,flat:.5,low:.7})));
+}
+
 // Loops: the crossfade keeps the candle recording's one-second overlap and the rendered pieces exact.
 function fakeBuffer(ch,len,sr){const d=[...Array(ch)].map(()=>new Float32Array(len));return{numberOfChannels:ch,length:len,sampleRate:sr,duration:len/sr,getChannelData:c=>d[c]}}
 const raw=fakeBuffer(1,1000,100);raw.getChannelData(0).forEach((_,i,arr)=>{arr[i]=Math.sin(i/7)});

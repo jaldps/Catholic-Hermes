@@ -13,6 +13,11 @@ const T={
  amber:['Ámbar','Amber','Âmbar'],ivory:['Marfil','Ivory','Marfim'],beeswax:['Cera de abeja','Beeswax','Cera de abelha'],ruby:['Votiva rubí','Ruby votive','Votiva rubi'],pillar:['Cirio blanco','White pillar','Círio branco'],
  moreCandle:['Más ajustes de la vela','More candle settings','Mais ajustes da vela'],
  light:['Luz','Light','Luz'],size:['Tamaño','Size','Tamanho'],air:['Brisa','Breeze','Brisa'],still:['Llama quieta','Still flame','Chama imóvel'],
+ motion:['Responder al movimiento','Respond to motion','Responder ao movimento'],
+ blow:['Apagar soplando','Blow to put out','Apagar soprando'],
+ blowNote:['Usa el micrófono solo para detectar el soplido; no se graba nada.','Uses the microphone only to detect a blow; nothing is recorded.','Usa o microfone só para detectar o sopro; nada é gravado.'],
+ resetPos:['Restablecer posición','Reset position','Redefinir posição'],
+ favs:['Favoritos','Favourites','Favoritos'],custom:['Personalizar','Customize','Personalizar'],
  bgTitle:['Fondo','Backdrop','Fundo'],change:['Cambiar fondo','Change backdrop','Trocar fundo'],
  moreBg:['Ajustar el fondo','Adjust the backdrop','Ajustar o fundo'],
  dark:['Oscuridad','Darkness','Escuridão'],blur:['Desenfoque','Blur','Desfoque'],bright:['Brillo','Brightness','Brilho'],
@@ -48,11 +53,12 @@ $('warning').textContent=t('soundError');
 const reduced=query.get('still')==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Preferences persist; backdrop ids are checked again once the catalog has loaded (backdrops.js).
 let prefs=M.load(localStorage,null,M.LEGACY);
-const LOOK_INPUTS=['light','size','air','still','dark','blur','bright','sx','sy','protect','keepOn'];
+const LOOK_INPUTS=['light','size','air','still','dark','blur','bright','sx','sy','protect','keepOn','motion','blow'];
 function showPrefs(){
  $('kind').selectedIndex=prefs.kind;
  for(const id of LOOK_INPUTS){const el=$(id);if(el.type==='checkbox')el.checked=prefs[id];else el.value=prefs[id]}
  if(reduced)$('still').checked=true;
+ $('motion').disabled=reduced||$('still').checked;
 }
 function readPrefs(){
  prefs.kind=$('kind').selectedIndex;
@@ -61,7 +67,7 @@ function readPrefs(){
 }
 function commit(){prefs=M.clean(prefs,window.backdropIds||null);M.save(localStorage,prefs)}
 let lit=true,kind=0,ctx,seed,raf,hide;
-const wax=$('wax').getContext('2d'),fire=$('fire').getContext('2d');
+const wax=$('wax').getContext('2d'),fire=$('fire').getContext('2d'),fumes=$('smoke').getContext('2d');
 function gradient(g,colors){colors.forEach(([n,c])=>g.addColorStop(n,c));return g}
 function horizontal(x,w,c){return gradient(ctx.createLinearGradient(x-w,0,x+w,0),c)}
 function radial(x,y,r,c){return gradient(ctx.createRadialGradient(x,y,0,x,y,r),c)}
@@ -173,13 +179,14 @@ function frame(ms){
  if(!lit)return;
  const t=ms/1000,still=$('still').checked;
  const air=still?0:Number($('air').value)/100;
+ const lean=still?0:stepLean(ms);
  gusts=gusts.filter(g=>t-g.time<1.6);
  const rise=still?1:smooth((ms-spark)/490);
  const eddy=air*(.28+1.72*smooth((noise(t*.77+48)+.22)/1.12));
  const pressure=noise(t*2.2+66)*.66+noise(t*5.35+159)*.26+noise(t*12.8+900)*.08;
  const draft=breeze(t-.08);
  const energy=air*pressure+.19*eddy*noise(t*8+333);
- const h=((kind?88:105)+energy*13-eddy*3-Math.abs(draft)*.43)*(.34+.66*rise);
+ const h=((kind?88:105)+energy*13-eddy*3-Math.abs(draft)*.43-Math.abs(lean)*.3)*(.34+.66*rise);
  const radius=12.9*(1-energy*.086+.045*noise(t*4+105)*eddy)*(.5+.5*rise);
  const brightness=clamp(Number($('light').value)/100*(.94+energy*.11+.04*eddy*noise(t*9)))*(.22+.78*rise);
  words.fill(0);
@@ -188,14 +195,15 @@ function frame(ms){
   const u=row/(h*2),time=t-.155*u;
   const sway=air*(10*noise(time*1.39+53)+4*noise(time*3.15+143));
   const ripple=eddy*(6*noise(time*5.3+92)+2*noise(time*12+58));
-  const x=-1+u*(sway+breeze(time))+u*u*(ripple+1.6);
+  const x=-1+u*(sway+breeze(time))+u*u*(ripple+1.6)+lean*Math.pow(u,1.4);
   if(u<.59)center=x;
   const w=radius*(1-u)**.82*smooth(u/.29)**.205*1.23*
     (1+.057*eddy*noise(time*9+106)+.032*noise(time*4+77)*air);
   if(w<.04)continue;
   const c=104+x*2, width=w*2, base=(302-row)*208;
   const level=Math.round(255*clamp(u+.012*eddy*noise(time*7+700)*Math.sin(u*Math.PI)))*256;
-  for(let k=Math.floor(c-width*1.1);k<=c+width*1.1;k++){
+  // Clamped to the buffer's row, so a strong lean never spills into the next row.
+  for(let k=Math.max(0,Math.floor(c-width*1.1)),end=Math.min(207,c+width*1.1);k<=end;k++){
    const f=Math.abs(k-c)/width;
    if(f<1.1)words[base+k]=ramp[level+Math.floor(160*f)];
   }
@@ -246,14 +254,20 @@ function refresh(){
  cancelAnimationFrame(raf);lastFrame=-Infinity;kind=Math.max(0,$('kind').selectedIndex);drawWax();animate($('still').checked?0:performance.now());
  if(window.paintBackdrop)paintBackdrop();
  $('lamp').style.transform='translateX(-50%) scale('+$('size').value/100+')';
+ placeLamp(prefs.pos);
+ $('motion').disabled=reduced||$('still').checked;
  $('toggle').textContent=lit?tr('Apagar','Extinguish','Apagar'):tr('Encender','Light','Acender');
  $('lamp').ariaLabel=$('toggle').textContent+tr(' vela',' candle',' vela');
  mixer.setAudible(lit&&!document.hidden,document.hidden,!document.hidden);
  if(window.syncAwake)syncAwake();
+ syncSensors();
 }
 function wake(){
  document.body.classList.remove('rest');clearTimeout(hide);
  hide=setTimeout(()=>document.body.classList.add('rest'),3200);
+ // Any touch, or Android resuming the activity, means the oratory is in use again.
+ scenePaused=false;syncSensors();
+ if(mic&&mic.ac&&mic.ac.state==='suspended')mic.ac.resume().catch(()=>{});
 }
 // Back closes the panel on top (the backdrop picker before the settings); with none open Android leaves.
 window.oratoryBack=()=>{
@@ -269,15 +283,47 @@ $('options').addEventListener('input',e=>{
  readPrefs();refresh();
 });
 $('options').addEventListener('change',e=>{if(LOOK_INPUTS.includes(e.target.id)||e.target.id==='kind')commit()});
-$('toggle').onclick=()=>{lit=!lit;if(lit)spark=performance.now();refresh();wake()};
+$('toggle').onclick=()=>{lit=!lit;if(lit){spark=performance.now();stopSmoke()}else startSmoke();refresh();wake()};
 $('lamp').onclick=e=>{
  if(e.detail&&dragged)return;
  if(!e.detail||Math.abs(e.offsetX/$('lamp').clientWidth-.5)<.19&&e.offsetY/$('lamp').clientHeight>.28)$('toggle').click();
 };
-$('lamp').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();$('toggle').click()}};
-let startX=null,lastX=null,dragged=false;
-$('lamp').onpointerdown=e=>{startX=lastX=e.clientX;dragged=false};
+const ARROWS={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+$('lamp').onkeydown=e=>{
+ if(['Enter',' '].includes(e.key)){e.preventDefault();$('toggle').click();return}
+ const d=ARROWS[e.key];if(!d)return;
+ // Arrow keys move the candle, as a finger does; Shift takes longer steps.
+ e.preventDefault();
+ const step=e.shiftKey?.1:.03,[x,y]=lampAnchor();
+ prefs.pos=placeLamp([x/innerWidth+d[0]*step,y/innerHeight+d[1]*step]);commit();
+};
+let startX=null,lastX=null,dragged=false,press=null;
+$('lamp').onpointerdown=e=>{
+ startX=lastX=e.clientX;dragged=false;
+ // A press on the candle itself may become a drag; elsewhere in the box it stays a breeze.
+ const r=$('lamp').getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height,V=M.VISIBLE;
+ press=fx>=V.x0&&fx<=V.x1&&fy>=V.y0&&fy<=V.y1?{id:e.pointerId,x:e.clientX,y:e.clientY,from:lampAnchor(),moving:false}:null;
+ if(press)try{$('lamp').setPointerCapture(e.pointerId)}catch(_){}
+};
+function endPress(e){
+ if(!press||(e&&e.pointerId!==press.id))return;
+ if(press.moving){document.body.classList.remove('moving');commit()}
+ press=null;
+}
+$('lamp').onpointerup=endPress;
+$('lamp').onpointercancel=endPress;
 $('lamp').onpointermove=e=>{
+ if(press&&e.pointerId===press.id){
+  const dx=e.clientX-press.x,dy=e.clientY-press.y;
+  if(!press.moving&&M.isDrag(dx,dy)){press.moving=true;dragged=true;document.body.classList.add('moving')}
+  if(press.moving){
+   const [bx]=lampAnchor();
+   prefs.pos=placeLamp([(press.from[0]+dx)/innerWidth,(press.from[1]+dy)/innerHeight]);
+   // The flame lags behind the moving wick, then springs back.
+   kickLean(lampAnchor()[0]-bx);
+  }
+  lastX=e.clientX;return;
+ }
  if(!lit||$('still').checked)return;
  const dx=e.clientX-(lastX===null?e.clientX:lastX);lastX=e.clientX;
  if(e.buttons&&startX!==null&&Math.abs(e.clientX-startX)>6)dragged=true;
@@ -292,12 +338,190 @@ document.addEventListener('pointerup',()=>setTimeout(()=>{if($('controls').conta
 document.addEventListener('visibilitychange',refresh);
 $('swap').onclick=()=>{$('kind').selectedIndex=(kind+1)%5;readPrefs();commit();refresh();wake()};
 
+// ── Moving the candle ────────────────────────────────────────────────────────────────────────
+// prefs.pos holds the candle's centre and bottom as fractions of the screen (null: the layout's own
+// place). It is clamped against the current screen each time, so it survives rotation.
+function lampAnchor(){const r=$('lamp').getBoundingClientRect();return [r.left+r.width/2,r.bottom]}
+function placeLamp(pos){
+ const l=$('lamp');
+ if(!pos){l.style.left='';l.style.bottom='';return null}
+ const p=M.clampPos(pos,{vw:innerWidth,vh:innerHeight,w:l.offsetWidth,h:l.offsetHeight,s:Number($('size').value)/100});
+ l.style.left=(p[0]*100).toFixed(3)+'%';l.style.bottom=((1-p[1])*100).toFixed(3)+'%';
+ return p;
+}
+window.addEventListener('resize',()=>placeLamp(prefs.pos));
+$('resetPos').onclick=()=>{prefs.pos=null;commit();placeLamp(null);$('notice').textContent=tr('Vela en su lugar','Candle back in place','Vela no lugar')};
+$('lampHelp').textContent=tr('Arrastra la vela o usa las flechas para moverla.','Drag the candle, or use the arrow keys, to move it.','Arraste a vela ou use as setas para movê-la.');
+
+// ── The flame answers the phone's movement ───────────────────────────────────────────────────
+// devicemotion needs no permission in Android's WebView. The flame leans against the movement on a
+// damped spring (model.js) and settles back. Off with «Llama quieta» or reduced motion.
+let spring={x:0,v:0},leanAt=0,accelX=0,gravity=null,motionOn=false,scenePaused=false;
+function stepLean(ms){
+ const dt=leanAt?(ms-leanAt)/1000:0;leanAt=ms;
+ spring=M.springStep(spring,motionOn?accelX:0,dt);
+ return spring.x;
+}
+function kickLean(px){
+ if($('still').checked||!px)return;
+ const units=380/Math.max(1,$('lamp').getBoundingClientRect().width);
+ spring.x=Math.max(-M.LEAN.max,Math.min(M.LEAN.max,spring.x-px*units*.5));
+}
+function onMotion(e){
+ let ax,ay;const a=e.acceleration,g=e.accelerationIncludingGravity;
+ if(a&&Number.isFinite(a.x)&&Number.isFinite(a.y)){ax=a.x;ay=a.y}
+ else if(g&&Number.isFinite(g.x)&&Number.isFinite(g.y)){
+  // Without linear acceleration, take away a slowly following estimate of gravity.
+  gravity=gravity?[gravity[0]*.9+g.x*.1,gravity[1]*.9+g.y*.1]:[g.x,g.y];
+  ax=g.x-gravity[0];ay=g.y-gravity[1];
+ }else return;
+ const angle=(screen.orientation&&screen.orientation.angle)||Number(window.orientation)||0;
+ accelX=M.screenAxes(ax,ay,angle)[0];
+}
+function syncMotion(){
+ const want=prefs.motion&&!reduced&&!$('still').checked&&!document.hidden&&!scenePaused&&(lit||!!smoke);
+ if(want===motionOn)return;
+ motionOn=want;
+ if(want)window.addEventListener('devicemotion',onMotion);
+ else{window.removeEventListener('devicemotion',onMotion);accelX=0;gravity=null}
+}
+
+// ── Smoke when the candle goes out ───────────────────────────────────────────────────────────
+// Thin grey wisps rise from the wick, curl, widen and fade for about five seconds; then the loop
+// stops. With reduced motion, a soft haze fades in place instead.
+let smoke=null;
+const SMOKE_MS=5200,HAZE_MS=1500,WICK=[-2.2,265];
+function startSmoke(){
+ stopSmoke();
+ if(document.hidden)return;
+ smoke={start:performance.now(),last:0,strands:[[],[]],made:0,soft:reduced};
+ smoke.raf=requestAnimationFrame(smokeFrame);
+ syncMotion();
+}
+function stopSmoke(){
+ if(smoke)cancelAnimationFrame(smoke.raf);
+ smoke=null;
+ fumes.setTransform(1,0,0,1,0,0);fumes.clearRect(0,0,760,1140);
+ syncMotion();
+}
+function smokeFrame(now){
+ const s=smoke;if(!s)return;
+ if(lit||document.hidden){stopSmoke();return}
+ const age=Math.max(0,(now-s.start)/1000);
+ ctx=fumes;ctx.setTransform(2,0,0,2,380,0);ctx.clearRect(-190,0,380,570);
+ if(s.soft){
+  if(age*1000>=HAZE_MS){stopSmoke();return}
+  const a=.2*(1-age*1000/HAZE_MS);
+  ellipse(WICK[0],WICK[1]-26,18,30,radial(WICK[0],WICK[1]-26,30,[[0,'rgba(196,196,204,'+a+')'],[1,'rgba(196,196,204,0)']]));
+  s.raf=requestAnimationFrame(smokeFrame);return;
+ }
+ if(age*1000>=SMOKE_MS){stopSmoke();return}
+ const dt=s.last?Math.min(.05,(now-s.last)/1000):0;s.last=now;
+ const lean=$('still').checked?0:stepLean(now);
+ // The wick keeps a dying ember for a moment.
+ if(age<1.1){
+  ctx.save();ctx.shadowColor='#ff4a00';ctx.shadowBlur=6*(1-age/1.1);
+  ellipse(WICK[0],WICK[1]+1,1.3,1.1,'rgba(255,120,40,'+(.85*(1-age/1.1))+')');ctx.restore();
+ }
+ // Emission thins out over three seconds; each puff lives about two.
+ const want=age<3?Math.floor(age*48):s.made;
+ while(s.made<want){
+  const te=s.made/48,strength=Math.exp(-te/1.3);
+  s.strands.forEach((list,k)=>list.push({x:WICK[0]+(k?.6:-.3),y:WICK[1]-1,age:0,life:1.7+.7*Math.random(),
+   phase:te*(k?2.6:2.1)+k*1.7,curl:(k?5:7)*(.7+.6*Math.random()),alpha:strength*(k?.22:.34)}));
+  s.made++;
+ }
+ for(const list of s.strands){
+  for(const p of list){
+   p.age+=dt;
+   p.y-=(18+28*p.age)*dt;
+   p.x+=(Math.sin(p.phase+p.age*3.1)*p.curl*(.35+p.age)+lean*1.4+noise(p.phase+p.age)*3)*dt;
+  }
+  while(list.length&&list[0].age>=list[0].life)list.shift();
+  ctx.lineCap='round';
+  for(let i=1;i<list.length;i++){
+   const p=list[i-1],q=list[i],fade=Math.pow(1-p.age/p.life,1.6);
+   if(fade<=0)continue;
+   ctx.strokeStyle='rgba(205,205,212,'+(p.alpha*fade).toFixed(3)+')';
+   ctx.lineWidth=.7+p.age*4.2;
+   ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+  }
+ }
+ if(age>3&&s.strands.every(l=>l.length<2)){stopSmoke();return}
+ s.raf=requestAnimationFrame(smokeFrame);
+}
+
+// ── Blowing the candle out ───────────────────────────────────────────────────────────────────
+// Only with «Apagar soplando» on, the candle lit and the oratory in view. The microphone feeds an
+// analyser on the phone; levels are read every 50 ms and nothing is recorded, kept or sent.
+let mic=null,micGen=0;
+const LOUD_BLOW={...M.BLOW,rms:M.BLOW.rms*2.5};
+const micWanted=()=>prefs.blow&&lit&&!document.hidden&&!scenePaused;
+function syncMic(){if(micWanted()){if(!mic)openMic()}else if(mic)closeMic()}
+function closeMic(){
+ micGen++;
+ if(mic&&mic.stream){
+  clearInterval(mic.timer);
+  for(const track of mic.stream.getTracks())track.stop();
+  mic.ac.close().catch(()=>{});
+ }
+ mic=null;
+}
+function micFailed(){
+ prefs.blow=false;$('blow').checked=false;commit();
+ const msg=tr('No se pudo usar el micrófono. «Apagar soplando» queda desactivado.','The microphone is not available. «Blow to put out» is off.','Não foi possível usar o microfone. «Apagar soprando» foi desativado.');
+ $('blowMsg').textContent=msg;$('blowMsg').hidden=false;
+ $('warning').textContent=msg;$('warning').hidden=false;
+ setTimeout(()=>{if($('warning').textContent===msg)$('warning').hidden=true},5000);
+}
+async function openMic(){
+ const gen=++micGen;mic={gen};
+ const media=navigator.mediaDevices;
+ if(!media||!media.getUserMedia||!window.AudioContext){mic=null;micFailed();return}
+ let stream;
+ try{stream=await media.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+ catch(e){if(gen===micGen){mic=null;micFailed()}return}
+ if(gen!==micGen||!micWanted()){
+  for(const track of stream.getTracks())track.stop();
+  if(gen===micGen)mic=null;
+  return;
+ }
+ $('blowMsg').hidden=true;
+ let ac,an;
+ try{
+  ac=new AudioContext();an=ac.createAnalyser();
+  // 4096 points at 48 kHz resolve speech harmonics (about 12 Hz a bin), so voices read as tonal.
+  an.fftSize=4096;an.smoothingTimeConstant=0;
+  ac.createMediaStreamSource(stream).connect(an);
+ }catch(e){
+  for(const track of stream.getTracks())track.stop();
+  if(ac)ac.close().catch(()=>{});
+  mic=null;micFailed();return;
+ }
+ if(ac.state==='suspended')ac.resume().catch(()=>{});
+ const time=new Float32Array(an.fftSize),freq=new Float32Array(an.frequencyBinCount);
+ let state={};
+ mic={gen,stream,ac,timer:setInterval(()=>{
+  an.getFloatTimeDomainData(time);an.getFloatFrequencyData(freq);
+  const f=M.audioFeatures(time,freq,ac.sampleRate,an.fftSize);f.dt=50;
+  // Without echo cancellation the phone's own speaker reaches the microphone: while any sound
+  // plays, only a much louder (closer) blow counts.
+  state=M.blowStep(state,f,mixer.anyOn()?LOUD_BLOW:M.BLOW);
+  if(state.blown&&lit){
+   closeMic();
+   $('notice').textContent=tr('Vela apagada con un soplido','Candle blown out','Vela apagada com um sopro');
+   $('toggle').click();
+  }
+ },50)};
+}
+function syncSensors(){syncMotion();syncMic()}
+
 // Sound: two channels that never touch each other. Tracks and volumes persist; on/off does not,
 // so every visit starts silent. «Mis ambientes» can switch channels on when chosen explicitly.
 const mixer=A.createMixer({
  context:()=>new AudioContext(),
  fetch:file=>fetch(file).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.arrayBuffer()}),
- onError:()=>{$('warning').hidden=false;showSound()}
+ onError:()=>{$('warning').textContent=t('soundError');$('warning').hidden=false;showSound()}
 });
 for(const name of ['candle','music'])Object.assign(mixer.state[name],prefs[name],{on:false});
 function showSound(){
@@ -337,8 +561,8 @@ $('sound').onclick=()=>{
  }
  showSound();wake();
 };
-window.addEventListener('pagehide',()=>{mixer.silenceAll(true);showSound()});
-window.pauseOratory=()=>{mixer.silenceAll(true);showSound();cancelAnimationFrame(raf)};
+window.addEventListener('pagehide',()=>{mixer.silenceAll(true);showSound();closeMic()});
+window.pauseOratory=()=>{mixer.silenceAll(true);showSound();cancelAnimationFrame(raf);scenePaused=true;syncSensors()};
 
 const credits=$('credits');
 function credit(text,href,rest){
