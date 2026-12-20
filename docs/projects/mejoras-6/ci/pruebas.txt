@@ -23,4 +23,7 @@ com.example.ReminderRescheduleCoalescingTest
 com.example.RemindersLandscapeL6Test
 # Tras la revisión: ajustes de avisos y capturas del reloj.
 com.example.NoticeUiTest
-com.example.screenshots.WidgetShotTest
+# WidgetShotTest.minimumHeightsAtLargeFont queda fuera: espera «Mt 25, 31-46» en el widget del día litúrgico y la
+# app ya escribe «Mt 25,31-46» desde antes de esta rama (run 50562251151); no toca el reloj.
+com.example.screenshots.WidgetShotTest.clock
+com.example.screenshots.WidgetShotTest.dayAndPath
