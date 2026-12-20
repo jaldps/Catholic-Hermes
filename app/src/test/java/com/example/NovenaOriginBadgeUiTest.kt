@@ -135,7 +135,7 @@ class NovenaOriginBadgeUiTest {
         compose.onAllNodesWithTag("novena_card_$historical").assertCountEquals(0)
         compose.onNodeWithTag("novena_index").performScrollToNode(hasTestTag("novena_filter_chips"))
         compose.onNodeWithTag("novena_origin_picker", useUnmergedTree = true).assertExists()
-        compose.onAllNodesWithText("Origen: En revisión").assertCountEquals(1)
+        compose.onAllNodesWithContentDescription("Origen: En revisión").assertCountEquals(1)
 
         pickOrigin("modern")
         waitForCounter("${count(NovenaStatus.MODERN)} de $total")
@@ -176,7 +176,7 @@ class NovenaOriginBadgeUiTest {
             .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.OnClick)
         // Results restored above the empty-state button can move the filter row offscreen.
         compose.onNodeWithTag("novena_index").performScrollToNode(hasTestTag("novena_filter_chips"))
-        compose.waitUntil(20_000) { compose.onAllNodesWithText("Origen: Todas").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(20_000) { compose.onAllNodesWithContentDescription("Origen: Todos").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("novena_index").performScrollToNode(hasTestTag("novena_search_input"))
         assertTrue(compose.onAllNodesWithTag("novena_search_input", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
     }

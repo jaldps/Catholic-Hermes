@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.selection.toggleable
@@ -896,26 +897,54 @@ fun AppMenu(expanded: Boolean, onDismiss: () -> Unit, items: List<AppMenuItem>, 
     }
 }
 
+/** Keep weights bounded even when the three filters need a scrollable viewport. */
+@Composable
+internal fun AppThreeFilterRow(tag: String, content: @Composable RowScope.() -> Unit) {
+    val gutter = LocalAppDesign.current.spacing.gutter
+    val scale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth()) {
+        val available = maxWidth - gutter * 2
+        val scroll = maxWidth < 340.dp || scale >= 1.5f
+        val width = if (scroll) maxOf(available, (48.dp + 80.dp * scale) * 3 + 16.dp) else available
+        Box(Modifier.fillMaxWidth().padding(horizontal = gutter, vertical = 4.dp)
+            .then(if (scroll) Modifier.horizontalScroll(rememberScrollState()) else Modifier)) {
+            Row(Modifier.width(width).tag(tag), horizontalArrangement = Arrangement.spacedBy(8.dp), content = content)
+        }
+    }
+}
+
 /** Chip that opens an [AppMenu] (label + chevron down), e.g. "Misterios Luminosos ⌄". */
 @Composable
 fun AppMenuChip(label: String, items: List<AppMenuItem>, modifier: Modifier = Modifier, icon: ImageVector? = null, tag: String? = null,
-                spokenLabel: String? = null) {
+                spokenLabel: String? = null, selected: Boolean = false, compact: Boolean = false) {
     val p = LocalAppDesign.current.palette
     val styles = LocalAppTextStyles.current
     var open by remember { mutableStateOf(false) }
     Box(modifier) {
         Row(
-            Modifier.heightIn(min = 48.dp).lumenPress({ open = true }, 0.96f)
+            Modifier.then(if (compact) Modifier.fillMaxWidth() else Modifier)
+                .heightIn(min = 48.dp).lumenPress({ open = true }, 0.96f)
                 .lumenGlass(LocalAppDesign.current.shapes.button, strong = true)
-                .semantics { role = Role.DropdownList; if (spokenLabel != null) contentDescription = spokenLabel }
-                .tag(tag).padding(horizontal = 16.dp, vertical = 9.dp),
+                .then(if (selected) Modifier.border(1.dp, p.accent, LocalAppDesign.current.shapes.button) else Modifier)
+                .semantics {
+                    role = Role.DropdownList
+                    if (compact) this.selected = selected
+                    if (spokenLabel != null) contentDescription = spokenLabel
+                }
+                .tag(tag).padding(horizontal = if (compact) 12.dp else 16.dp, vertical = 9.dp),
+            horizontalArrangement = if (compact) Arrangement.Center else Arrangement.Start,
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (icon != null) {
                 Icon(icon, null, tint = p.textPrimary, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
             }
-            Text(label, style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.textPrimary, maxLines = appMaxLines(1))
+            Text(
+                label, style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.textPrimary,
+                modifier = if (compact) Modifier.weight(1f, fill = false) else Modifier,
+                maxLines = if (compact) 1 else appMaxLines(1),
+                overflow = if (compact) TextOverflow.Ellipsis else TextOverflow.Clip
+            )
             Spacer(Modifier.width(6.dp))
             Icon(Icons.Outlined.KeyboardArrowDown, null, tint = p.textSecondary, modifier = Modifier.size(18.dp))
         }

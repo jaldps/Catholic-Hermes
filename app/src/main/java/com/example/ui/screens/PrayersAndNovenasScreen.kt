@@ -2144,15 +2144,7 @@ private fun NovenaIndexView(
 
         item(key = "novena_filters") {
             Spacer(Modifier.height(16.dp))
-            @OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-            androidx.compose.foundation.layout.FlowRow(
-                Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = design.spacing.gutter, vertical = 4.dp)
-                    .testTag("novena_filter_chips"),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) {
+            com.example.ui.design.AppThreeFilterRow("novena_filter_chips") {
                 val kindLabels = listOf(
                     NovenaKind.ALL to currentLanguage.pick("Todas", "All", "Todas"),
                     NovenaKind.POPULAR to currentLanguage.pick("Populares", "Popular", "Populares"),
@@ -2161,9 +2153,15 @@ private fun NovenaIndexView(
                     NovenaKind.SAINTS to currentLanguage.pick("Santos", "Saints", "Santos")
                 )
                 val kindPrefix = currentLanguage.pick("A quién", "To whom", "A quem")
+                val kindValue = kindLabels.first { it.first == kind }.second
+                val intention = currentLanguage.pick("Intención", "Intention", "Intenção")
+                val intentionValue = selectedTag?.let { tagLabels[it] ?: it }
+                val originPrefix = novenaOriginPrefix(currentLanguage)
+                val originValue = novenaOriginFilterLabel(origin, currentLanguage)
                 AppMenuChip(
-                    label = "$kindPrefix: ${kindLabels.first { it.first == kind }.second}",
-                    icon = kindIcon(kind),
+                    label = if (kind == NovenaKind.ALL) kindPrefix else kindValue,
+                    spokenLabel = "$kindPrefix: $kindValue",
+                    modifier = Modifier.weight(1f), compact = true, selected = kind != NovenaKind.ALL,
                     tag = "novena_kind_picker",
                     items = kindLabels.map { (k, label) ->
                         AppMenuItem(
@@ -2175,8 +2173,9 @@ private fun NovenaIndexView(
                     }
                 )
                 AppMenuChip(
-                    label = selectedTag?.let { tagLabels[it] } ?: currentLanguage.pick("Intención", "Intention", "Intenção"),
-                    icon = if (selectedTag != null) intentionIcon(selectedTag) else null,
+                    label = intentionValue ?: intention,
+                    spokenLabel = "$intention: ${intentionValue ?: currentLanguage.pick("Todas", "All", "Todas")}",
+                    modifier = Modifier.weight(1f), compact = true, selected = selectedTag != null,
                     tag = "novena_intention_picker",
                     items = listOf(
                         AppMenuItem(
@@ -2195,8 +2194,9 @@ private fun NovenaIndexView(
                     }
                 )
                 AppMenuChip(
-                    label = "${novenaOriginPrefix(currentLanguage)}: ${novenaOriginFilterLabel(origin, currentLanguage)}",
-                    icon = if (origin != NovenaOrigin.ALL) Icons.Outlined.Verified else null,
+                    label = if (origin == NovenaOrigin.ALL) originPrefix else originValue,
+                    spokenLabel = "$originPrefix: ${if (origin == NovenaOrigin.ALL) currentLanguage.pick("Todos", "All", "Todos") else originValue}",
+                    modifier = Modifier.weight(1f), compact = true, selected = origin != NovenaOrigin.ALL,
                     tag = "novena_origin_picker",
                     items = NovenaOrigin.entries.map { o ->
                         AppMenuItem(
