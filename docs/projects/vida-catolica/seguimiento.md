@@ -5,23 +5,23 @@ Sin trabajo abierto de otros sobre los mismos archivos. Rama de integración: `e
 CI: «Vida check» (`.github/workflows/vida-check.yml`) en cada push a `ext/vida-**`; cada encargo lista sus pruebas
 en `ci/pruebas/<id>.txt`. Publicar (versión y fusión en CatholicGPT) solo con el sí de Jose.
 
-| ID | Responsable | Rama | Estado inicial | Estado | Informe y SHA | Decisión |
-|---|---|---|---|---|---|---|
-| C01 | Claude (coordinador) | ext/vida-c01 | vigente (claves feriales en memorias, `profileSaintFor` por nombre) | en curso | — | — |
-| C01 títulos | Hermes (h2) | ext/vida-c01-titulos | vigente (Tomás ES «obispo», Fabián PT «pap») | brief listo | — | — |
-| C02 | Claude | ext/vida-c02 | vigente | tras C01 | — | — |
-| C03 | Claude | ext/vida-c03 | vigente | tras C02 y F01 | — | — |
-| C04 | Claude | ext/vida-c04 | requiere evidencia | después | — | — |
-| M01 | Claude | ext/vida-m01 | requiere caracterización | tras C01 | — | — |
-| M02 | Claude | ext/vida-m02 | requiere caracterización (`lessonsStart` = encabezado + 1 + guía) | en curso | — | — |
-| M03 | Claude | ext/vida-m03 | mejora | tras M01, M02 | — | — |
-| A01 | Hermes (h3) Padre Nuestro; Claude Evangelio | ext/vida-a01 | vigente (`prayersInitialPrayerId = null`) | brief listo | — | — |
-| A02 | Claude | ext/vida-a02 | requiere caracterización | tras C03 | — | — |
-| A03 | Claude | ext/vida-a03 | mejora | tras A01, M01 | — | — |
-| A04 | Claude | ext/vida-a04 | requiere caracterización | en curso | — | — |
-| A05 | — | — | piloto P2 | aplazado | — | — |
-| F01 | Hermes (h1) | ext/vida-f01 | vigente (icono Verified, «indulgencia plenaria que ofrecen») | brief listo | — | — |
-| F02 | Otra instancia de Claude (Opus) | ext/vida-f02 | vigente | brief listo | — | — |
-| F03 | Hermes (h4) paso 1; resto aplazado | ext/vida-f03-busqueda | vigente (`worldMatches` sin patronazgos) | brief listo | — | — |
-| F04 | — | — | piloto P2 | aplazado | — | — |
-| V01 | Claude + crítico | ext/vida-catolica | — | por lote | — | — |
+| ID | Agente | Base | Rama | Dependencias aceptadas | Estado | Informe y SHA | Crítico | Decisión |
+|---|---|---|---|---|---|---|---|---|
+| V00 | Claude | 29b52a74 | ext/vida-catolica | según README | pendiente | — | — | — |
+| C01 | Claude | 29b52a74 | ext/vida-c01 | según README | pendiente | — | — | — |
+| C02 | Claude | 29b52a74 | ext/vida-c02 | según README | pendiente | — | — | — |
+| C03 | Claude | 29b52a74 | ext/vida-c03 | según README | pendiente | — | — | — |
+| C04 | Hermes | 29b52a74 | ext/vida-c04 | según README | pendiente | — | — | — |
+| M01 | Claude | 29b52a74 | ext/vida-m01 | según README | pendiente | — | — | — |
+| M02 | Claude | 29b52a74 | ext/vida-m02 | según README | pendiente | — | — | — |
+| M03 | Claude | 29b52a74 | ext/vida-m03 | según README | pendiente | — | — | — |
+| A01 | Hermes | 29b52a74 | ext/vida-a01 | según README | pendiente | — | — | — |
+| A02 | Claude | 29b52a74 | ext/vida-a02 | según README | pendiente | — | — | — |
+| A03 | Claude | 29b52a74 | ext/vida-a03 | según README | pendiente | — | — | — |
+| A04 | Claude | 29b52a74 | ext/vida-a04 | según README | pendiente | — | — | — |
+| A05 | Claude | 29b52a74 | ext/vida-a05 | según README | pendiente | — | — | — |
+| F01 | Claude | 29b52a74 | ext/vida-f01 | según README | pendiente | — | — | — |
+| F02 | Otra instancia de Claude | 29b52a74 | ext/vida-f02 | según README | pendiente | — | — | — |
+| F03 | Claude | 29b52a74 | ext/vida-f03 | según README | pendiente | — | — | — |
+| F04 | Claude | 29b52a74 | ext/vida-f04 | según README | pendiente | — | — | — |
+| V01 | Claude | 29b52a74 | ext/vida-catolica | según README | pendiente | — | — | — |
