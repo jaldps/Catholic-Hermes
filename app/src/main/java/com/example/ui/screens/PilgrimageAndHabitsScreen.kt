@@ -37,6 +37,7 @@ import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -104,7 +105,9 @@ fun PilgrimageAndHabitsScreen(
     repository: CatholicDataRepository,
     currentLanguage: AppLanguage,
     modifier: Modifier = Modifier,
-    initialTab: Int = PILGRIMAGE_TAB_CALENDAR
+    initialTab: Int = PILGRIMAGE_TAB_CALENDAR,
+    /** C03: the reader's Friday penance, as the reminders and the clock use it. */
+    fridayPenance: com.example.data.notices.FridayPenance = com.example.data.notices.FridayPenance.OFF
 ) {
     AppEdgeToEdge()
     val design = LocalAppDesign.current
@@ -115,7 +118,12 @@ fun PilgrimageAndHabitsScreen(
     AppBackHandler(enabled = openShrineId != null) { openShrineId = null }
 
     val sanctuaries = repository.globalPilgrimages
-    val days = remember { repository.liturgicalCalendarDays }
+    // C03: recomputed when the civil day, the transfer rules, the language or the Friday penance change.
+    val today by repository.currentDate.collectAsState()
+    val rules by repository.calendarRules.collectAsState()
+    val days = remember(today, rules, fridayPenance, currentLanguage) {
+        repository.calendarAgenda(today, rules, fridayPenance)
+    }
     val hero = rememberFirstAsset("heroes/lumen/pilgrimage.jpg", "heroes/votive_candles.jpg")
 
     Box(
@@ -212,12 +220,11 @@ private fun androidx.compose.foundation.lazy.LazyListScope.calendarItems(
         return
     }
 
-    val dates = datesFor(days)
     val today = days.first()
-    val upcoming = days.drop(1).mapIndexed { i, d -> d to dates.getOrNull(i + 1) }
+    val upcoming = days.drop(1).map { d -> d to d.date }
 
     item(key = "calendar_today") {
-        TodayCard(today, dates.firstOrNull(), language)
+        TodayCard(today, today.date, language)
     }
 
     if (upcoming.isNotEmpty()) {
@@ -379,25 +386,6 @@ private fun CalendarDayRow(
 
 private val ferialRank = com.example.data.liturgy.CelebrationRank.FERIAL.displayName
 private val sundayRank = com.example.data.liturgy.CelebrationRank.SUNDAY.displayName
-
-/**
- * The list is today plus a subsequence of the next 28 days, in order, so each
- * entry is the first date from the cursor on with the same day of the month.
- * The model carries no date of its own.
- */
-private fun datesFor(days: List<LiturgicalCalendarDay>): List<CalendarDate?> {
-    val today = LiturgicalCalendar.today()
-    var cursor = 0
-    return days.map { day ->
-        var found: CalendarDate? = null
-        while (cursor < 29 && found == null) {
-            val candidate = today.plusDays(cursor)
-            cursor++
-            if (candidate.day == day.dayOfMonth) found = candidate
-        }
-        found
-    }
-}
 
 private val MonthsEs = listOf("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
 private val MonthsEn = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")

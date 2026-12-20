@@ -1019,7 +1019,8 @@ fun MainApp(
                         PilgrimageAndHabitsScreen(
                             repository = repository,
                             currentLanguage = currentLanguage,
-                            initialTab = pilgrimageInitialTab
+                            initialTab = pilgrimageInitialTab,
+                            fridayPenance = noticeSettings?.fridayPenance ?: com.example.data.notices.FridayPenance.OFF
                         )
                     }
 

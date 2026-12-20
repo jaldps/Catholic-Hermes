@@ -33,7 +33,9 @@ data class LiturgicalCalendarDay(
     val sundayCycle: LocalizedText? = null,
     val weekdayCycle: LocalizedText? = null,
     val isFastOrAbstinence: Boolean = false,
-    val missalMeditation: LocalizedText? = null
+    val missalMeditation: LocalizedText? = null,
+    /** C03: the civil date of this row, so no screen rebuilds it from the day of the month. */
+    val date: com.example.data.liturgy.CalendarDate? = null
 )
 
 data class SinAvoiderOption(

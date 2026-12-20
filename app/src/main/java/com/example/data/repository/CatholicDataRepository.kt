@@ -761,16 +761,25 @@ class CatholicDataRepository(
      * of fast or abstinence, computed from the calendar rather than seeded.
      */
     val liturgicalCalendarDays: List<com.example.data.models.LiturgicalCalendarDay>
-        get() {
-            val today = dateProvider()
-            return (0 until 28).map { today.plusDays(it) }.filter { date ->
-                val info = LiturgicalCalendar.dayInfo(date, _calendarRules.value)
-                date == today || date.isSunday || info.isHolyDayOfObligation ||
-                    info.isFastDay || info.isAbstinenceDay && !date.isFriday ||
-                    info.rank == CelebrationRank.SOLEMNITY || info.rank == CelebrationRank.FEAST ||
-                    info.rank == CelebrationRank.COMMEMORATION
-            }.map { getLiturgicalDay(it) }
-        }
+        get() = calendarAgenda()
+
+    /**
+     * C03: [today] and, over the next four weeks, Sundays, solemnities, feasts, commemorations, fast days and the
+     * Fridays whose penance applies under [fridayPenance] (every Friday of Lent; others only by the reader's choice),
+     * with the same [penanceOn] the reminders use. Each row carries its date. Passage texts are not resolved here.
+     */
+    fun calendarAgenda(
+        today: CalendarDate = dateProvider(),
+        rules: CalendarRules = _calendarRules.value,
+        fridayPenance: com.example.data.notices.FridayPenance = com.example.data.notices.FridayPenance.OFF
+    ): List<com.example.data.models.LiturgicalCalendarDay> =
+        (0 until 28).map { today.plusDays(it) }.filter { date ->
+            val info = LiturgicalCalendar.dayInfo(date, rules)
+            date == today || date.isSunday || info.isFastDay ||
+                com.example.data.notices.penanceOn(date, rules, fridayPenance) != null ||
+                info.rank == CelebrationRank.SOLEMNITY || info.rank == CelebrationRank.FEAST ||
+                info.rank == CelebrationRank.COMMEMORATION
+        }.map { getLiturgicalDay(it, includeText = false, rules = rules, fridayPenance = fridayPenance) }
     val defaultHabitsToSeed: List<com.example.data.local.SpiritualHabitEntity> get() = PilgrimageAndHabitsData.defaultHabitsToSeed
     val defaultLiturgicalDaysToSeed: List<com.example.data.local.LiturgicalDayEntity> get() = PilgrimageAndHabitsData.defaultLiturgicalDaysToSeed
     val sinAvoiderCatalog: List<com.example.data.models.SinAvoiderOption> get() = PilgrimageAndHabitsData.sinAvoiderCatalog
@@ -782,8 +791,15 @@ class CatholicDataRepository(
     fun getCurrentLiturgicalDay(): com.example.data.models.LiturgicalCalendarDay =
         getLiturgicalDay(dateProvider())
 
-    fun getLiturgicalDay(date: CalendarDate, includeText: Boolean = true): com.example.data.models.LiturgicalCalendarDay {
-        val info = LiturgicalCalendar.dayInfo(date, _calendarRules.value)
+    fun getLiturgicalDay(
+        date: CalendarDate,
+        includeText: Boolean = true,
+        rules: CalendarRules = _calendarRules.value,
+        /** C03: when given, the discipline shown is the one [penanceOn] applies (as the reminders and the clock do). */
+        fridayPenance: com.example.data.notices.FridayPenance? = null
+    ): com.example.data.models.LiturgicalCalendarDay {
+        val info = LiturgicalCalendar.dayInfo(date, rules)
+        val penance = fridayPenance?.let { com.example.data.notices.penanceOn(date, rules, it) }
         val monthNames = listOf(
             Triple("Enero", "January", "Janeiro"), Triple("Febrero", "February", "Fevereiro"),
             Triple("Marzo", "March", "Março"), Triple("Abril", "April", "Abril"),
@@ -795,7 +811,19 @@ class CatholicDataRepository(
         val month = monthNames[info.date.month - 1]
         val reading = LectionaryData.entryFor(info.lectionaryKey, info.sundayCycle)
 
-        val fasting = when {
+        val fasting = if (fridayPenance != null) when (penance) {
+            // C03: celebration, discipline and private preference stay apart. No obligation is inferred from a rank.
+            com.example.data.notices.PenanceDay.FAST_AND_ABSTINENCE -> LocalizedText(
+                "Disciplina romana de ayuno y abstinencia: edad y normas locales aplicables", "Roman fasting and abstinence discipline: age and local rules apply", "Disciplina romana de jejum e abstinência: aplicam-se idade e normas locais"
+            )
+            com.example.data.notices.PenanceDay.ABSTINENCE -> LocalizedText(
+                "Abstinencia: consulta las normas locales", "Abstinence: check local norms", "Abstinência: consulte as normas locais"
+            )
+            com.example.data.notices.PenanceDay.LOCAL_PENANCE -> com.example.data.notices.PenanceDay.LOCAL_PENANCE.requirements
+            null -> if (date.isSunday) LocalizedText(
+                "Domingo: día de la Eucaristía", "Sunday: the day of the Eucharist", "Domingo: dia da Eucaristia"
+            ) else null
+        } else when {
             info.isFastDay && info.isAbstinenceDay -> LocalizedText(
                 "Disciplina romana de ayuno y abstinencia: edad y normas locales aplicables", "Roman fasting and abstinence discipline: age and local rules apply", "Disciplina romana de jejum e abstinência: aplicam-se idade e normas locais"
             )
@@ -825,9 +853,10 @@ class CatholicDataRepository(
                 "Ciclo ${info.sundayCycle.name}", "Year ${info.sundayCycle.name}", "Ano ${info.sundayCycle.name}"
             ),
             weekdayCycle = info.weekdayCycle.displayName,
-            isFastOrAbstinence = info.isFastDay || info.isAbstinenceDay,
+            isFastOrAbstinence = if (fridayPenance != null) penance != null else info.isFastDay || info.isAbstinenceDay,
             missalMeditation = if (!includeText) null else reading?.gospel?.let { scriptureResolver.passage(it, _currentLanguage.value) }
-                ?.let { LocalizedText(it, it, it) }
+                ?.let { LocalizedText(it, it, it) },
+            date = date
         )
     }
 
