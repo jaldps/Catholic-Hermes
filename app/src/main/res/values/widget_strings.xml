@@ -17,7 +17,7 @@
     <string name="widget_practices_preview_total">of 12</string>
     <string name="widget_practices_preview_cheer">Begin with one practice</string>
     <string name="widget_clock_label">Clock and habits</string>
-    <string name="widget_clock_description">Clock with local weather, prayer of the moment, today\'s habits and Mass on days of obligation</string>
+    <string name="widget_clock_description">Clock with local weather, prayer of the moment, today\'s habits, days of abstinence and precept, and the novena of the day</string>
     <string name="widget_clock_prayer_now">Now: %1$s</string>
     <string name="widget_clock_prayer_preview">Now: Angelus</string>
     <string name="widget_clock_weather_setup">Add weather</string>
@@ -28,7 +28,6 @@
     <string name="widget_clock_habits_initial">Habits</string>
     <string name="widget_clock_habits">Habits %1$d/%2$d</string>
     <string name="widget_clock_habits_desc">Habits today: %1$d of %2$d completed</string>
-    <string name="widget_clock_mass">Mass today</string>
     <string name="widget_clock_clear">Clear</string>
     <string name="widget_clock_partly_cloudy">Partly cloudy</string>
     <string name="widget_clock_cloudy">Cloudy</string>
@@ -56,5 +55,5 @@
     <string name="widget_clock_location_unavailable">Couldn’t detect your city. You can search by name.</string>
     <string name="widget_clock_location_denied">Location permission was denied. You can search for your city by name.</string>
     <string name="widget_observances_clock_label">Clock and obligations</string>
-    <string name="widget_observances_clock_description">Time, weather, prayer, habits and today’s Catholic observances</string>
+    <string name="widget_observances_clock_description">Time, weather, prayer, habits, today’s Catholic observances and the novena in progress</string>
 </resources>

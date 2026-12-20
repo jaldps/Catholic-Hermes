@@ -16,7 +16,7 @@
     <string name="widget_practices_preview_total">de 12</string>
     <string name="widget_practices_preview_cheer">Empieza con una práctica</string>
     <string name="widget_clock_label">Reloj y hábitos</string>
-    <string name="widget_clock_description">Reloj con clima local, oración del momento, hábitos de hoy y Misa en días de precepto</string>
+    <string name="widget_clock_description">Reloj con clima local, oración del momento, hábitos de hoy, días de abstinencia y de precepto, y la novena del día</string>
     <string name="widget_clock_prayer_now">Ahora: %1$s</string>
     <string name="widget_clock_prayer_preview">Ahora: Ángelus</string>
     <string name="widget_clock_weather_setup">Añadir clima</string>
@@ -27,7 +27,6 @@
     <string name="widget_clock_habits_initial">Hábitos</string>
     <string name="widget_clock_habits">Hábitos %1$d/%2$d</string>
     <string name="widget_clock_habits_desc">Hábitos de hoy: %1$d de %2$d completados</string>
-    <string name="widget_clock_mass">Misa hoy</string>
     <string name="widget_clock_clear">Despejado</string>
     <string name="widget_clock_partly_cloudy">Parcialmente nublado</string>
     <string name="widget_clock_cloudy">Nublado</string>
@@ -55,5 +54,5 @@
     <string name="widget_clock_location_unavailable">No se pudo detectar tu ciudad. Puedes buscarla por nombre.</string>
     <string name="widget_clock_location_denied">El permiso de ubicación está desactivado. Puedes buscar tu ciudad por nombre.</string>
     <string name="widget_observances_clock_label">Reloj y preceptos</string>
-    <string name="widget_observances_clock_description">Hora, tiempo, oración, hábitos y observancias católicas de hoy</string>
+    <string name="widget_observances_clock_description">Hora, tiempo, oración, hábitos, observancias católicas de hoy y la novena en curso</string>
 </resources>

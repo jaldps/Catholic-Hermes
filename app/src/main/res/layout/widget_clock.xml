@@ -82,7 +82,7 @@
             android:visibility="gone" />
 
         <LinearLayout
-            android:id="@+id/widget_clock_sunday_action"
+            android:id="@+id/widget_clock_brand_column"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_marginStart="4dp"
@@ -98,49 +98,6 @@
                 android:padding="2dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/widget_brand_symbol" />
-
-            <FrameLayout
-                android:id="@+id/widget_clock_mass"
-                android:layout_width="wrap_content"
-                android:layout_height="0dp"
-                android:layout_weight="1"
-                android:layout_marginTop="2dp"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="end|center_vertical"
-                    android:background="@drawable/widget_clock_pill"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingStart="6dp"
-                    android:paddingTop="3dp"
-                    android:paddingEnd="6dp"
-                    android:paddingBottom="3dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:importantForAccessibility="no"
-                        android:includeFontPadding="false"
-                        android:text="⛪"
-                        android:textSize="9sp" />
-
-                    <TextView
-                        android:id="@+id/widget_clock_mass_label"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="4dp"
-                        style="@style/Catholic1WidgetStrong"
-                        android:importantForAccessibility="no"
-                        android:includeFontPadding="false"
-                        android:maxLines="1"
-                        android:text="@string/widget_clock_mass"
-                        android:textColor="#FFFFDE9D"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </FrameLayout>
         </LinearLayout>
     </LinearLayout>
 

@@ -110,6 +110,18 @@ object WidgetContent {
         return LiturgicalWidgetState(dateLabel(date, language), celebration, "$season · $color", color, info.color.hex.toInt(), gospelLabel, compactGospel, description)
     }
 
+    /**
+     * «Novena · San José · día 3 de 9», shared by «Mi camino» and the clock. The name follows the notices' privacy
+     * rule ([NovenaRecipient]); a novena started by free text in Reminders never shows its name.
+     */
+    fun novenaLine(progress: PathProgress, language: AppLanguage): String? =
+        progress.novena?.let { n ->
+            val name = NovenaRecipient.of(n.title)?.get(language)
+            val day = pick(language, "día ${progress.novenaDay} de ${progress.novenaTotal}", "day ${progress.novenaDay} of ${progress.novenaTotal}",
+                "dia ${progress.novenaDay} de ${progress.novenaTotal}")
+            "Novena" + (name?.let { " · $it" } ?: "") + " · " + day
+        } ?: progress.namelessNovenaDay?.let { pick(language, "Novena · día $it de 9", "Novena · day $it of 9", "Novena · dia $it de 9") }
+
     fun path(progress: PathProgress, language: AppLanguage): PathWidgetState {
         val title = pick(language, "Mi camino", "My path", "Meu caminho")
         val habits = progress.habits?.let { h ->
@@ -118,12 +130,7 @@ object WidgetContent {
         val compactHabits = progress.habits?.let { h ->
             pick(language, "${h.done} de ${h.total} hábitos", "${h.done} of ${h.total} habits", "${h.done} de ${h.total} hábitos")
         } ?: habits
-        val novena = progress.novena?.let { n ->
-            val name = NovenaRecipient.of(n.title)?.get(language)
-            val day = pick(language, "día ${progress.novenaDay} de ${progress.novenaTotal}", "day ${progress.novenaDay} of ${progress.novenaTotal}",
-                "dia ${progress.novenaDay} de ${progress.novenaTotal}")
-            "Novena" + (name?.let { " · $it" } ?: "") + " · " + day
-        } ?: progress.namelessNovenaDay?.let { pick(language, "Novena · día $it de 9", "Novena · day $it of 9", "Novena · dia $it de 9") }
+        val novena = novenaLine(progress, language)
         val plan = progress.plan?.let { p ->
             pick(language, "Plan", "Plan", "Plano") + " · " + p.title.get(language) + " · " +
                 pick(language, "día ${progress.planDay}", "day ${progress.planDay}", "dia ${progress.planDay}")

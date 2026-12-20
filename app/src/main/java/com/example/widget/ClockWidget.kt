@@ -17,7 +17,7 @@ import com.example.data.liturgy.CalendarRules
 import com.example.data.models.AppLanguage
 import com.example.data.notices.FridayPenance
 import com.example.data.notices.NoticeContext
-import com.example.data.notices.ObligationDays
+import com.example.data.notices.NoticeProgress
 import com.example.data.notices.todayObservances
 import com.example.data.reminders.ReminderScheduler
 import com.example.ui.screens.DailyRule
@@ -26,7 +26,6 @@ import com.example.ui.screens.homePrayerMoment
 import com.example.ui.screens.homePrayerTitle
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
-import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
@@ -34,6 +33,10 @@ import java.time.format.FormatStyle
 import java.util.Locale
 import kotlin.math.roundToInt
 
+/**
+ * «Reloj y preceptos». Kept so the widgets already placed with it keep working: it now draws exactly what «Reloj»
+ * draws, since both show today's observances and the novena in progress.
+ */
 class ObservancesClockWidget : ClockWidget()
 
 open class ClockWidget : AppWidgetProvider() {
@@ -41,21 +44,22 @@ open class ClockWidget : AppWidgetProvider() {
         val app = context.applicationContext
         AppWidgets.runAsync(this) {
             val provider = ComponentName(app, javaClass)
-            val showObservances = this is ObservancesClockWidget
             val ids = appWidgetIds.filter { manager.getAppWidgetInfo(it)?.provider == provider }
             if (ids.isEmpty()) return@runAsync
             val settings = AppWidgets.settings(app)
             val today = LocalDate.now()
             val done = PracticesWidget.keptToday(app, today)
             val weather = ClockWeather(app)
+            // Read once per update, as «Mi camino» reads it; a failure only hides the novena line.
+            val progress = runCatching { NoticeProgress.load(app) }.getOrNull()
             fun draw(id: Int, date: LocalDate, kept: Int, settings: AppWidgets.Settings) {
                 manager.updateAppWidget(
                     id, AppWidgets.sizedViews(manager, id, ::clockSize) { size ->
                         views(app, id, settings.language, date, kept, weather.city(id), weather.conditions(id),
                             transparent = weather.hasTransparentBackground(id), size = size,
                             rules = settings.rules, obligationDays = settings.obligationDays,
-                            showObservances = showObservances,
-                            followTransfer = settings.followTransfer, fridayPenance = settings.fridayPenance)
+                            followTransfer = settings.followTransfer, fridayPenance = settings.fridayPenance,
+                            novenaLine = progress?.let { WidgetContent.novenaLine(it, settings.language) })
                     }
                 )
             }
@@ -96,6 +100,12 @@ open class ClockWidget : AppWidgetProvider() {
         internal const val PRAYER_HEIGHT_DP = 148
         private const val OBSERVANCES_HEIGHT_DP = 186
 
+        /** How many «today» lines (observances first, then the novena) each size has room for. */
+        internal fun todayLineLimit(size: Size): Int = when (size) {
+            Size.COMPACT, Size.STANDARD -> 2
+            Size.TALL -> 3
+        }
+
         internal fun clockSize(heightDp: Int): Size = when (heightDp) {
             in 1 until PRAYER_HEIGHT_DP -> Size.COMPACT
             in OBSERVANCES_HEIGHT_DP..Int.MAX_VALUE -> Size.TALL
@@ -125,9 +135,10 @@ open class ClockWidget : AppWidgetProvider() {
             hour: Int = LocalTime.now().hour,
             rules: CalendarRules = CalendarRules(),
             obligationDays: Set<String> = emptySet(),
-            showObservances: Boolean = false,
             followTransfer: Boolean = false,
-            fridayPenance: FridayPenance = FridayPenance.OFF
+            fridayPenance: FridayPenance = FridayPenance.OFF,
+            /** «Novena · San José · día 3 de 9» ([WidgetContent.novenaLine]), or null with no novena in progress. */
+            novenaLine: String? = null
         ): RemoteViews {
             val strings = context.clockWidgetLanguage(language)
             val locale = strings.resources.configuration.locales[0]
@@ -139,14 +150,15 @@ open class ClockWidget : AppWidgetProvider() {
             val slot = homePrayerMoment(hour, morningRitualOpenedToday = false).now
             val liturgicalDate = CalendarDate(date.year, date.monthValue, date.dayOfMonth)
             val prayerTitle = homePrayerTitle(slot, liturgicalDate, language)
-            val observances = if (showObservances) todayObservances(liturgicalDate, NoticeContext(
+            // Sunday Mass and Mass of precept are observances here, so the clock needs no separate Mass pill.
+            val observances = todayObservances(liturgicalDate, NoticeContext(
                 rules = rules, obligationDays = obligationDays, obligationFollowTransfer = followTransfer,
                 fridayPenance = fridayPenance
-            ), language) else emptyList()
-            val massToday = !showObservances && (date.dayOfWeek == DayOfWeek.SUNDAY ||
-                ObligationDays.on(liturgicalDate, rules, obligationDays, followTransfer) != null)
+            ), language)
+            val todayLines = (observances.map { it.compactLabel } + listOfNotNull(novenaLine?.takeIf { it.isNotBlank() }))
+                .take(todayLineLimit(size))
             val inlineNotice = size == Size.COMPACT
-            val showPrayer = size == Size.TALL || (size == Size.STANDARD && observances.isEmpty())
+            val showPrayer = size == Size.TALL || (size == Size.STANDARD && todayLines.isEmpty())
             val (weatherLabel, weatherDescription) = when {
                 city == null -> strings.getString(R.string.widget_clock_weather_setup).let { it to it }
                 conditions == null -> {
@@ -191,21 +203,24 @@ open class ClockWidget : AppWidgetProvider() {
                 setViewVisibility(R.id.widget_clock_prayer, if (showPrayer) View.VISIBLE else View.GONE)
                 setTextViewText(R.id.widget_clock_prayer, strings.getString(R.string.widget_clock_prayer_now, prayerTitle))
                 setOnClickPendingIntent(R.id.widget_clock_prayer, ReminderScheduler.contentIntent(context, prayerReminderId(slot)))
-                val observanceLabel = observances.joinToString("\n") { it.compactLabel }
-                val openObservance = observances.firstOrNull()?.let {
-                    AppWidgets.openIntent(context, "widget_clock_observance", it.destination)
+                val observanceLabel = todayLines.joinToString("\n")
+                // The first line decides the tap: an observance opens its place, the novena alone opens «Mi camino».
+                val openToday = when {
+                    todayLines.isEmpty() -> null
+                    observances.isNotEmpty() ->
+                        AppWidgets.openIntent(context, "widget_clock_observance", observances.first().destination)
+                    else -> AppWidgets.openIntent(context, "widget_clock_novena", "MY_PATH")
                 }
                 for (noticeView in listOf(R.id.widget_clock_observance, R.id.widget_clock_observance_inline)) {
-                    val show = observances.isNotEmpty() && (noticeView == R.id.widget_clock_observance_inline) == inlineNotice
+                    val show = todayLines.isNotEmpty() && (noticeView == R.id.widget_clock_observance_inline) == inlineNotice
                     setTextViewText(noticeView, observanceLabel)
+                    setContentDescription(noticeView, todayLines.joinToString(". ").ifEmpty { null })
                     setViewVisibility(noticeView, if (show) View.VISIBLE else View.GONE)
-                    setOnClickPendingIntent(noticeView, openObservance)
+                    setOnClickPendingIntent(noticeView, openToday)
                 }
-                setViewVisibility(R.id.widget_clock_mass, if (massToday) View.VISIBLE else View.GONE)
-                setTextViewText(R.id.widget_clock_mass_label, strings.getString(R.string.widget_clock_mass))
-                setContentDescription(R.id.widget_clock_sunday_action, if (massToday) strings.getString(R.string.widget_clock_mass) else null)
-                setOnClickPendingIntent(R.id.widget_clock_sunday_action,
-                    if (massToday) AppWidgets.openIntent(context, "widget_clock_mass", "BIBLE") else null)
+                // At the small size the inline notice needs the brand mark's width so the time and date stay whole.
+                setViewVisibility(R.id.widget_clock_brand_column,
+                    if (inlineNotice && todayLines.isNotEmpty()) View.GONE else View.VISIBLE)
             }
         }
 

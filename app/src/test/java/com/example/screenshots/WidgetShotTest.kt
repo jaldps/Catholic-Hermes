@@ -212,21 +212,23 @@ class WidgetShotTest {
                 }
                 view.findViewById<TextClock>(R.id.widget_clock_time).text = time
                 val massToday = date == sunday || (date == LocalDate.of(2026, 12, 8) && "immaculate_conception" in obligationDays)
-                assertEquals(if (massToday) View.VISIBLE else View.GONE,
-                    view.findViewById<View>(R.id.widget_clock_mass).visibility)
+                // Sunday Mass and Mass of precept read in the notice pill, which takes the prayer's place in STANDARD.
+                val notice = view.findViewById<TextView>(
+                    if (compact) R.id.widget_clock_observance_inline else R.id.widget_clock_observance)
+                assertEquals(if (massToday) View.VISIBLE else View.GONE, notice.visibility)
                 val (habits, mass) = when (language) {
-                    AppLanguage.ES -> "Hábitos 4/12" to "Misa hoy"
-                    AppLanguage.EN -> "Habits 4/12" to "Mass today"
-                    AppLanguage.PT -> "Hábitos 4/12" to "Missa hoje"
+                    AppLanguage.ES -> "Hábitos 4/12" to "Misa"
+                    AppLanguage.EN -> "Habits 4/12" to "Mass"
+                    AppLanguage.PT -> "Hábitos 4/12" to "Missa"
                 }
                 assertEquals(habits, view.findViewById<TextView>(R.id.widget_clock_habits).text.toString())
                 assertEquals("🙂", view.findViewById<TextView>(R.id.widget_clock_habit_face).text.toString())
                 val prayer = view.findViewById<TextView>(R.id.widget_clock_prayer)
-                assertEquals(if (compact) View.GONE else View.VISIBLE, prayer.visibility)
+                assertEquals(if (compact || massToday) View.GONE else View.VISIBLE, prayer.visibility)
                 assertTrue(prayer.text.toString().contains(com.example.ui.screens.homePrayerTitle(
                     com.example.ui.screens.homePrayerMoment(hour, false).now,
                     CalendarDate(date.year, date.monthValue, date.dayOfMonth), language)))
-                if (massToday) assertEquals(mass, view.findViewById<TextView>(R.id.widget_clock_mass_label).text.toString())
+                if (massToday) assertTrue(notice.text.toString().contains(mass))
                 return view
             }
             // A widget hosted by a launcher in English still displays the current app language.
@@ -239,14 +241,29 @@ class WidgetShotTest {
             val minimum = clock(largeText, sunday, "10:08 AM", longCity, weather, compact = true)
             val noCity = clock(largeText, sunday.plusDays(1), "20:38", transparent = true, compact = true, hour = 20)
             val staleWeather = clock(largeText, sunday.plusDays(3), "18:42", city, compact = true, hour = 18)
-            val tallMinimum = clock(largeText, sunday, "15:08", longCity, weather, hour = 15)
+            // A weekday with no notice: the prayer pill keeps its place at the smallest STANDARD height.
+            val tallMinimum = clock(largeText, sunday.plusDays(1), "15:08", longCity, weather, hour = 15)
             val holyDay = clock(largeText, LocalDate.of(2026, 12, 8), "12:08", city, weather,
                 hour = 12, obligationDays = setOf("immaculate_conception"))
+            // Mejora 2: a Lenten Friday with a novena in progress, at the tall size (observance, then novena).
+            val novenaLine = when (language) {
+                AppLanguage.ES -> "Novena · San José · día 3 de 9"
+                AppLanguage.EN -> "Novena · St. Joseph · day 3 of 9"
+                AppLanguage.PT -> "Novena · São José · dia 3 de 9"
+            }
+            val lentNovena = ClockWidget.views(context, 1, language, LocalDate.of(2027, 2, 19), 4, city, weather,
+                size = ClockWidget.Size.TALL, hour = 15, novenaLine = novenaLine).apply(context, FrameLayout(context))
             if (!night) savePickerPreview(context, full, size.first, size.second, "clock", language)
             val image = board(context, night, 360, listOf(listOf(full to size),
                 listOf(holyDay to size),
+                listOf(lentNovena to (230 to 204)),
                 listOf(tallMinimum to (230 to ClockWidget.PRAYER_HEIGHT_DP)),
                 listOf(minimum to (230 to 110)), listOf(noCity to (230 to 110)), listOf(staleWeather to (230 to 110))))
+            val today = lentNovena.findViewById<TextView>(R.id.widget_clock_observance)
+            assertEquals(View.VISIBLE, today.visibility)
+            assertTrue(today.text.toString().endsWith(novenaLine))
+            assertTrue("${today.text} fits at 230×204 dp", today.height >= today.layout.height)
+            assertEquals(0, today.layout.getEllipsisCount(today.layout.lineCount - 1))
             val prayer = tallMinimum.findViewById<TextView>(R.id.widget_clock_prayer)
             assertTrue(prayer.height >= prayer.layout.height)
             assertEquals(0, prayer.layout.getEllipsisCount(prayer.layout.lineCount - 1))

@@ -11,3 +11,5 @@ com.example.WidgetRemoteViewsTest
 com.example.ClockWidgetReviewTest
 com.example.WidgetStyleTest
 com.example.WidgetStartupRefreshTest
+# Mejora 2 · reloj con avisos
+com.example.ClockWidgetObservancesTest
