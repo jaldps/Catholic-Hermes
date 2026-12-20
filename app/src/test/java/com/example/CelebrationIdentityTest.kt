@@ -143,4 +143,16 @@ class CelebrationIdentityTest {
         val fabian = GeneralRomanSanctoral.fixed.single { it.key == "fabian_i_pope" }.title
         assertTrue(fabian.pt, fabian.pt.contains("papa e mártir"))
     }
+
+    @Test
+    fun recentInscriptionsStartInTheYearTheirDecreeWasPublished() {
+        fun ids(date: CalendarDate) = LiturgicalCalendar.dayInfo(date).let { it.optionalCelebrationIds + it.celebration.id }
+        assertFalse("teresa_of_calcutta_virgin" in ids(d(2024, 9, 5)))
+        assertTrue("teresa_of_calcutta_virgin" in ids(d(2025, 9, 5)))
+        assertFalse("john_henry_newman_priest" in ids(d(2025, 10, 9)))
+        assertTrue("john_henry_newman_priest" in ids(d(2026, 10, 9)))
+        // The catalog of the sanctoral keeps both rows for every year.
+        assertTrue(GeneralRomanSanctoral.fixed.any { it.key == "teresa_of_calcutta_virgin" })
+        assertTrue(GeneralRomanSanctoral.fixed.any { it.key == "john_henry_newman_priest" })
+    }
 }

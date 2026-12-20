@@ -368,8 +368,21 @@ object LiturgicalCalendar {
         "holy_innocents" to "holy_innocents_martyrs"
     )
 
-    private fun importedFixed(key: Pair<Int, Int>): Fixed? {
-        val entries = additionalFixedDays[key] ?: return null
+    /**
+     * C01, step 4: celebrations inscribed by a recent decree of the Dicastery for Divine Worship are not shown before
+     * the civil year in which the decree was published (no decree gives another date of entry into force).
+     * Saint Teresa of Calcutta: decree of 24-XII-2024, Prot. N. 703/24, published 11-II-2025.
+     * Saint John Henry Newman: decree of 9-XI-2025, published 3-II-2026.
+     * Earlier inscriptions (2018–2021) predate every year the app computes for its users and need no entry.
+     */
+    internal val inscribedFromYear: Map<String, Int> = mapOf(
+        "teresa_of_calcutta_virgin" to 2025,
+        "john_henry_newman_priest" to 2026
+    )
+
+    private fun importedFixed(key: Pair<Int, Int>, year: Int): Fixed? {
+        val entries = additionalFixedDays[key]?.filter { year >= (inscribedFromYear[it.key] ?: Int.MIN_VALUE) }
+            ?.takeIf { it.isNotEmpty() } ?: return null
         val primary = entries.minBy { it.rank.ordinal }
         return Fixed(primary.title, primary.rank, primary.color, key = primary.key,
             options = entries.map { it.title }, colors = entries.map { it.color }.toSet(),
@@ -424,7 +437,7 @@ object LiturgicalCalendar {
         val transfers = fixedTransfers(date.year, rules)
         transfers.entries.firstOrNull { it.value == date }?.let { return fixedDays[it.key] }
         val key = date.month to date.day
-        return if (key in transfers) null else fixedDays[key] ?: importedFixed(key)
+        return if (key in transfers) null else fixedDays[key] ?: importedFixed(key, date.year)
     }
 
     private val ordinals = mapOf(
