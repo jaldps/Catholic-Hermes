@@ -41,7 +41,7 @@ Las tandas indican cuándo comenzar. La columna de requisitos del tablero determ
 | A01 | Hermes | 680e1124 | ext/vida-a01 | C02, M02 | vigente | — | Opus · pendiente | T3 · Tras dependencias |
 | A02 | Codex | 680e1124 | ext/vida-a02 | C03 | requiere evidencia | — | Opus · pendiente | T4 · Tras dependencias |
 | A03 | Codex | 680e1124 | ext/vida-a03 | A01, M01 | parcial | — | Opus · pendiente | T3 · Preparar casos mientras llega A01 |
-| A04 | Claude original | 925738e4 | ext/vida-a04 | V00 | parcial | [bc155a70](https://github.com/jaldps/Catholic-Hermes/blob/bc155a70/docs/projects/vida-catolica/informes/A04.md) | Opus · pendiente | T1 · Cerrar paso 4 y privacidad |
+| A04 | Coordinador (Claude) | 680e1124 | ext/vida-a04 | V00 | terminado | [334d714](https://github.com/jaldps/Catholic-Hermes/blob/334d714/docs/projects/vida-catolica/informes/A04.md) · [CI](https://github.com/jaldps/Catholic-Hermes/actions/runs/50694489716): 65 de 66, el fallo es CalendarRulesJourneyTest de la base, corregido en C01 | Opus · pendiente | Terminado. Pasos 1–4 (4a y 4b en commits separados). Prueba en teléfono al final (Jose) |
 | A05 | Codex | 680e1124 | ext/vida-a05 | C02, A02 | requiere evidencia | — | Opus · pendiente | T4 · Validar fuente antes de activar |
 | F01 | Hermes | 680e1124 | ext/vida-f01 | V00 | vigente | — | Opus · pendiente | T1 · Empezar ahora |
 | F02 | Claude secundario | 680e1124 | ext/vida-f02 | V00 | vigente | — | Opus · pendiente | T1 · Empezar F02a y continuar b–d |
