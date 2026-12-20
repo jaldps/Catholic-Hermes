@@ -50,10 +50,11 @@ class CalendarIdentityConsumersTest {
         assertTrue(aparecida.prayerIds.isNotEmpty())
         for (d in 5..12) assertTrue(catalog.highlights(CalendarDate(2026, 10, d)).none { it.occasion.key == "aparecida" })
         assertNull(catalog.nextFeastDates(CalendarDate(2026, 10, 1))["aparecida"])
-        // Every listed identity exists in the calendar for some day of a year.
+        // Every listed identity exists in the calendar for some day of 2024–2026 (a celebration can be impeded in one year,
+        // as the Visitation is by Trinity Sunday in 2026).
         val seen = HashSet<String>()
-        var date = CalendarDate(2026, 1, 1)
-        while (date.year == 2026) {
+        var date = CalendarDate(2024, 1, 1)
+        while (date.year <= 2026) {
             seen += com.example.data.liturgy.LiturgicalCalendar.celebrationIdsOf(com.example.data.liturgy.LiturgicalCalendar.dayInfo(date))
             date = date.plusDays(1)
         }
