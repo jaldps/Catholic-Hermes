@@ -41,7 +41,8 @@ internal fun MercyNovenaInvitationSection(
     language: AppLanguage,
     novenaTitle: String,
     onOpenNovena: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenChaplet: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val app = context.applicationContext
@@ -65,6 +66,7 @@ internal fun MercyNovenaInvitationSection(
         onRemind = { scope.launch { MercyNovenaInvitation.choose(app, window, store) } },
         onCancel = { scope.launch { MercyNovenaInvitation.cancel(app, store) } },
         onOpenNovena = onOpenNovena,
+        onOpenChaplet = onOpenChaplet,
         modifier = modifier
     )
 }
@@ -82,7 +84,8 @@ internal fun MercyNovenaInvitationCard(
     onRemind: () -> Unit,
     onCancel: () -> Unit,
     onOpenNovena: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onOpenChaplet: (() -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
@@ -96,9 +99,9 @@ internal fun MercyNovenaInvitationCard(
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(novenaTitle, style = styles.headline, color = p.textPrimary, modifier = Modifier.semantics { heading() })
                 Text(language.mercyTr(
-                    "Según el Diario de santa Faustina (n. 1209), va del Viernes Santo, $start, al sábado, $last, víspera del Domingo de la Divina Misericordia.",
-                    "According to St Faustina's Diary (no. 1209), it runs from Good Friday, $start, to Saturday, $last, the eve of Divine Mercy Sunday.",
-                    "Segundo o Diário de santa Faustina (n. 1209), vai da Sexta-feira Santa, $start, ao sábado, $last, véspera do Domingo da Divina Misericórdia."
+                    "Del Viernes Santo ($start) al sábado ($last), víspera del Domingo de la Divina Misericordia, puedes rezar la Coronilla cada día (Diario de santa Faustina, 796).",
+                    "From Good Friday ($start) through Saturday ($last), the eve of Divine Mercy Sunday, you can pray the Chaplet each day (St Faustina’s Diary, 796).",
+                    "Da Sexta-feira Santa ($start) até sábado ($last), véspera do Domingo da Divina Misericórdia, você pode rezar o Terço da Divina Misericórdia todos os dias (Diário de Santa Faustina, 796)."
                 ), style = styles.body, color = p.textPrimary, modifier = Modifier.testTag("mercy_invitation_window"))
                 Text(when (phase) {
                     Phase.BEFORE -> language.mercyTr(
@@ -110,15 +113,15 @@ internal fun MercyNovenaInvitationCard(
                         "Today is Good Friday: the celebration of the Lord's Passion comes first. If you wish, you can begin the novena today.",
                         "Hoje é Sexta-feira Santa: em primeiro lugar está a celebração da Paixão do Senhor. Se quiser, pode começar hoje a novena.")
                     Phase.UNDERWAY -> language.mercyTr(
-                        "Comenzó el Viernes Santo. Si quieres, puedes empezarla hoy: ningún día se marca solo.",
-                        "It began on Good Friday. If you wish, you can begin it today: no day is marked for you.",
-                        "Começou na Sexta-feira Santa. Se quiser, pode começá-la hoje: nenhum dia é marcado sozinho.")
+                        "Puedes empezar hoy aunque ya haya pasado el Viernes Santo. Ningún día se marca solo.",
+                        "You can still start today even though Good Friday has passed. No day is marked for you.",
+                        "Você pode começar hoje mesmo depois da Sexta-feira Santa. Nenhum dia é marcado automaticamente.")
                 }, style = styles.body, color = p.textPrimary, modifier = Modifier.testTag("mercy_invitation_phase_${phase.name.lowercase()}"))
                 Text(language.mercyTr(
-                    "Es una devoción privada y voluntaria, no una fiesta ni un precepto, y puedes rezarla en cualquier otro momento.",
-                    "It is a private, voluntary devotion, not a feast or a precept, and you may pray it at any other time.",
-                    "É uma devoção particular e voluntária, não uma festa nem um preceito, e você pode rezá-la em qualquer outro momento."
-                ), style = styles.footnote, color = p.textSecondary)
+                    "También puedes seguir la novena con una intención distinta cada día (Diario, 1209–1229). Ambas devociones son voluntarias y puedes rezarlas en cualquier momento.",
+                    "You can also follow the novena with a different intention each day (Diary, 1209–1229). Both devotions are optional and you can pray them at any time.",
+                    "Você também pode acompanhar a novena com uma intenção diferente a cada dia (Diário, 1209–1229). As duas devoções são livres e você pode rezá-las a qualquer momento."
+                ), style = styles.footnote, color = p.textSecondary, modifier = Modifier.testTag("mercy_invitation_intentions"))
                 // V01: a chosen reminder can be cancelled until it rings, Good Friday morning included.
                 if (MercyNovenaInvitation.canRemind(today, window) || (chosen && today == window.start)) {
                     if (chosen) {
@@ -143,8 +146,14 @@ internal fun MercyNovenaInvitationCard(
                         )
                     }
                 }
+                if (onOpenChaplet != null) {
+                    AppTextButton(
+                        language.mercyTr("Rezar la Coronilla", "Pray the Chaplet", "Rezar o Terço"),
+                        onOpenChaplet, Modifier.testTag("mercy_invitation_chaplet")
+                    )
+                }
                 AppTextButton(
-                    language.mercyTr("Abrir la novena", "Open the novena", "Abrir a novena"),
+                    language.mercyTr("Novena con intenciones", "Novena with intentions", "Novena com intenções"),
                     onOpenNovena, Modifier.testTag("mercy_invitation_open")
                 )
             }

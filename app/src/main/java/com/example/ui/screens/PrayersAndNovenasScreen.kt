@@ -619,6 +619,7 @@ fun PrayersAndNovenasScreen(
                     AppBackHandler { occasionKey = null }
                     PrayerOccasionPage(
                         key = r.key,
+                        onOpenChaplet = onOpenGuidedChaplet,
                         repository = repository,
                         currentLanguage = currentLanguage,
                         onOpenPrayer = { openFromList(it) },
@@ -1605,6 +1606,7 @@ private fun PrayerOccasionsPage(
 
 @Composable
 private fun PrayerOccasionPage(
+    onOpenChaplet: () -> Unit,
     key: String,
     repository: CatholicDataRepository,
     currentLanguage: AppLanguage,
@@ -1655,6 +1657,7 @@ private fun PrayerOccasionPage(
             val novenaTitle = catalog?.firstOrNull { it.id == com.example.data.notices.MercyNovenaInvitation.NOVENA_ID }
                 ?.title?.get(currentLanguage) ?: com.example.data.notices.MercyNovenaInvitation.notificationTitle.get(currentLanguage)
             MercyNovenaInvitationSection(
+                onOpenChaplet = onOpenChaplet,
                 today = today,
                 language = currentLanguage,
                 novenaTitle = novenaTitle,
