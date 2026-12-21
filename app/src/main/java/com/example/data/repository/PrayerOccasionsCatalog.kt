@@ -129,15 +129,25 @@ class PrayerOccasionsCatalog(private val open: (String) -> InputStream) {
     }
 
     /**
-     * C02: the next observed date (from [today], within a year) of each fixed-date celebration an occasion lists,
-     * under [rules]. Movable celebrations are left out, as before. An occasion with none shows no feast date.
+     * C02: the next observed date (from [today], within two years so a date impeded this year still shows next
+     * year's) of each fixed-date celebration an occasion lists, under [rules]. Movable celebrations are left out,
+     * as before. An occasion with none shows no feast date. The last result is kept: Orar and each occasion page
+     * ask for the same day and rules.
      */
-    fun nextFeastDates(today: CalendarDate, rules: CalendarRules = CalendarRules()): Map<String, List<CalendarDate>> {
+    fun nextFeastDates(today: CalendarDate, rules: CalendarRules = CalendarRules()): Map<String, List<CalendarDate>> =
+        synchronized(this) {
+            lastFeastDates?.takeIf { it.first == today && it.second == rules }?.third
+                ?: computeFeastDates(today, rules).also { lastFeastDates = Triple(today, rules, it) }
+        }
+
+    private var lastFeastDates: Triple<CalendarDate, CalendarRules, Map<String, List<CalendarDate>>>? = null
+
+    private fun computeFeastDates(today: CalendarDate, rules: CalendarRules): Map<String, List<CalendarDate>> {
         val wanted = occasions.flatMapTo(HashSet()) { o -> o.calendar.filter { it in LiturgicalCalendar.fixedCelebrationKeys } }
         if (wanted.isEmpty()) return emptyMap()
         val firstSeen = HashMap<String, CalendarDate>()
         var date = today
-        repeat(366) {
+        repeat(731) {
             for (id in LiturgicalCalendar.celebrationIdsOf(LiturgicalCalendar.dayInfo(date, rules))) {
                 if (id in wanted) firstSeen.putIfAbsent(id, date)
             }

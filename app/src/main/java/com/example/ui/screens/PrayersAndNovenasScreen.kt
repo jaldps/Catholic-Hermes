@@ -824,7 +824,7 @@ private fun PrayersLanding(
     val rules by repository.calendarRules.collectAsState()
     val dayInfo = remember(today, rules) { LiturgicalCalendar.dayInfo(today, rules) }
     val occasionHighlights = remember(all, today, rules) { occasionHighlightsOn(all, today, rules) }
-    val seasonPrayer = remember(all) {
+    val seasonPrayer = remember(all, dayInfo) {
         val id = seasonPrayerId(dayInfo)
         all.firstOrNull { it.id == id } ?: all.firstOrNull { it.id == "our_father" } ?: all.firstOrNull()
     }

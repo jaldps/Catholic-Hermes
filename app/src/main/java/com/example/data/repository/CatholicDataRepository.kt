@@ -467,11 +467,6 @@ class CatholicDataRepository(
     private fun calendarFor(date: CalendarDate): Calendar = java.util.GregorianCalendar(date.year, date.month - 1, date.day)
 
     /**
-     * Today's General Roman Calendar saint (non-Lord celebration actually
-     * kept on [date], so rank, transfers and the calendar rules apply) when
-     * the editorial catalog holds a profile for it; null otherwise.
-     */
-    /**
      * C02: the saints of the General Roman Calendar that [date] celebrates or admits under the user's rules, by identity
      * (the celebration's sanctoral key and the optional-memorial ids), never by a translated title. Feasts of the Lord
      * are not saints. Empty on a feria, a Sunday or a celebration of the Proper of Time.
@@ -483,6 +478,11 @@ class CatholicDataRepository(
             .filter { !it.isLordFeast }.sortedBy { it.rank.ordinal }
     }
 
+    /**
+     * Today's General Roman Calendar saint (non-Lord celebration actually
+     * kept on [date], so rank, transfers and the calendar rules apply) when
+     * the editorial catalog holds a profile for it; null otherwise.
+     */
     internal fun profileSaintFor(date: CalendarDate): SaintOfTheDay? {
         val profiles = saintsCatalog.byKey
         if (profiles.isEmpty()) return null
@@ -526,7 +526,8 @@ class CatholicDataRepository(
         saintFetchJob = scope.launch {
             val monthDay = "%02d-%02d".format(java.util.Locale.ROOT, date.month, date.day)
             // Enrich only with an entry whose name matches the celebration the calendar resolved.
-            fun sameSaint(name: String) = namesMatch(name, general.title.en.substringBefore(','))
+            fun sameSaint(name: String) = namesMatch(name, general.title.en.substringBefore(',')) ||
+                namesMatch(name, general.title.get(language).substringBefore(','))
             val vatican = saintFetcher.fetchVaticanSaint(language, monthDay)?.takeIf { sameSaint(it.name) }
             val saint = if (vatican != null) mapVaticanSaint(vatican, bundled, language, date)
                 else saintFetcher.fetchToday(monthDay)?.let { day -> day.copy(saints = day.saints.filter { sameSaint(it.name) }) }
@@ -604,8 +605,9 @@ class CatholicDataRepository(
         val bundledMatch = curated && namesMatch(selected.name, bundled.name.en)
 
         // ES/PT text: bundled on a match, EN verbatim otherwise.
+        // An empty bundled slot (a general-calendar saint has no curated text) takes the EN text verbatim.
         fun localized(en: String, bundledText: LocalizedText) =
-            if (bundledMatch) LocalizedText(bundledText.es, en, bundledText.pt)
+            if (bundledMatch) LocalizedText(bundledText.es.ifBlank { en }, en, bundledText.pt.ifBlank { en })
             else LocalizedText(en, en, en)
 
         val titleEn = selected.era ?: selected.legacy ?: selected.feastDay
@@ -674,7 +676,8 @@ class CatholicDataRepository(
             "commemoration", "day", "blessed", "venerable"
         )
         fun tokens(text: String): Set<String> =
-            text.lowercase()
+            java.text.Normalizer.normalize(text.lowercase(), java.text.Normalizer.Form.NFD)
+                .replace(Regex("\\p{M}+"), "")
                 .replace(Regex("""\([^)]*\)"""), " ")
                 .split(Regex("[^a-z0-9]+"))
                 .filter { it.isNotEmpty() && it !in ignored }

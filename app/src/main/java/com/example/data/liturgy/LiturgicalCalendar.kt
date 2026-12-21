@@ -368,13 +368,6 @@ object LiturgicalCalendar {
         "holy_innocents" to "holy_innocents_martyrs"
     )
 
-    /**
-     * C01, step 4: celebrations inscribed by a recent decree of the Dicastery for Divine Worship are not shown before
-     * the civil year in which the decree was published (no decree gives another date of entry into force).
-     * Saint Teresa of Calcutta: decree of 24-XII-2024, Prot. N. 703/24, published 11-II-2025.
-     * Saint John Henry Newman: decree of 9-XI-2025, published 3-II-2026.
-     * Earlier inscriptions (2018–2021) predate every year the app computes for its users and need no entry.
-     */
     /** C02: ids of the fixed-date celebrations (native and imported), as opposed to the Proper of Time. */
     val fixedCelebrationKeys: Set<String> by lazy {
         fixedDays.values.mapTo(HashSet()) { it.key } + GeneralRomanSanctoral.fixed.map { it.key }
@@ -384,6 +377,13 @@ object LiturgicalCalendar {
     fun celebrationIdsOf(info: LiturgicalDayInfo): Set<String> =
         setOfNotNull(info.celebration.id, info.celebration.sanctoralKey) + info.optionalCelebrationIds
 
+    /**
+     * C01, step 4: celebrations inscribed by a recent decree of the Dicastery for Divine Worship are not shown before
+     * the civil year in which the decree was published (no decree gives another date of entry into force).
+     * Saint Teresa of Calcutta: decree of 24-XII-2024, Prot. N. 703/24, published 11-II-2025.
+     * Saint John Henry Newman: decree of 9-XI-2025, published 3-II-2026.
+     * Earlier inscriptions (2018–2021) are not gated: a date before them shows them as if already inscribed.
+     */
     internal val inscribedFromYear: Map<String, Int> = mapOf(
         "teresa_of_calcutta_virgin" to 2025,
         "john_henry_newman_priest" to 2026
