@@ -2,69 +2,296 @@ package com.example.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.ArrowBackIos
+import androidx.compose.material.icons.automirrored.outlined.ArrowForwardIos
+import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
 import com.example.data.models.LocalizedText
+import com.example.data.models.VaticanPrayer
+import com.example.ui.design.AppCard
 import com.example.ui.design.AppDivider
+import com.example.ui.design.AppGlassIconButton
 import com.example.ui.design.AppListGroup
 import com.example.ui.design.AppListRow
+import com.example.ui.design.AppPrimaryCapsule
+import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.design.AppSheet
+import com.example.ui.design.AppTextButton
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 internal fun massBeginnerGuideTitle(language: AppLanguage): String =
     LocalizedText("Cómo seguir la Misa", "How to follow Mass", "Como acompanhar a Missa").get(language)
 
+internal enum class MassGuideStep { SUMMARY, PREPARE, OPENING, WORD, EUCHARIST, CLOSING }
+
+/** The guide has no attendance record and never persists a prayer choice. */
+internal class MassGuideSession {
+    var step by mutableStateOf(MassGuideStep.SUMMARY)
+    var inReading by mutableStateOf(false)
+    var visible by mutableStateOf(false)
+
+    fun open() {
+        inReading = false
+        visible = true
+    }
+
+    fun read() {
+        visible = false
+        inReading = true
+    }
+}
+
+private fun AppLanguage.label(es: String, en: String, pt: String) = LocalizedText(es, en, pt).get(this)
+private val moments = listOf(MassGuideStep.OPENING, MassGuideStep.WORD, MassGuideStep.EUCHARIST, MassGuideStep.CLOSING)
+
 @Composable
-internal fun MassBeginnerGuide(language: AppLanguage, onDismiss: () -> Unit) {
+internal fun MassBeginnerGuide(
+    language: AppLanguage,
+    session: MassGuideSession,
+    ordinary: Boolean,
+    guidance: String?,
+    passages: List<Pair<String, String>>?,
+    prayers: () -> List<VaticanPrayer>,
+    onRead: (Int) -> Unit
+) {
+    val step = session.step
+    val design = LocalAppDesign.current
+    val styles = LocalAppTextStyles.current
+    val p = design.palette
+    val gutter = Modifier.padding(horizontal = design.spacing.gutter)
+    var index by remember { mutableStateOf(false) }
+    var prayer by remember { mutableStateOf<VaticanPrayer?>(null) }
+    var expanded by remember(step) { mutableStateOf(false) }
+    val catalog by produceState<List<VaticanPrayer>>(emptyList(), step) {
+        if (step == MassGuideStep.PREPARE || step == MassGuideStep.EUCHARIST || step == MassGuideStep.CLOSING) {
+            value = withContext(Dispatchers.IO) { prayers() }
+        }
+    }
+    val currentPrayer = prayer
+    val summary = step == MassGuideStep.SUMMARY
+    val title = when {
+        summary -> massBeginnerGuideTitle(language)
+        currentPrayer != null -> language.label("Oración", "Prayer", "Oração")
+        index -> language.label("Índice", "Contents", "Índice")
+        step == MassGuideStep.PREPARE -> beforeMass.title.get(language)
+        else -> language.label("Paso", "Step", "Etapa") + " ${moments.indexOf(step) + 1} / 4"
+    }
+    fun close() { session.visible = false }
+    fun go(target: MassGuideStep) {
+        index = false
+        session.step = target
+    }
+    val backLabel = language.label("Volver", "Back", "Voltar")
+    val footer: (@Composable RowScope.() -> Unit)? = if (summary) null else {
+        {
+            Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween) {
+                if (currentPrayer != null || index) {
+                    AppSecondaryCapsule(backLabel, { prayer = null; index = false },
+                        icon = Icons.AutoMirrored.Outlined.ArrowBackIos, tag = "mass_guide_back")
+                } else {
+                    AppGlassIconButton(Icons.AutoMirrored.Outlined.ArrowBackIos, language.label("Anterior", "Previous", "Anterior"),
+                        { go(MassGuideStep.entries[step.ordinal - 1]) }, tag = "mass_guide_previous")
+                    AppTextButton(language.label("Índice", "Contents", "Índice"), { index = true },
+                        Modifier.weight(1f).testTag("mass_guide_index"))
+                    if (step == MassGuideStep.CLOSING) {
+                        AppGlassIconButton(Icons.Outlined.Check, language.label("Terminar", "Finish", "Concluir"),
+                            { go(MassGuideStep.SUMMARY); close() }, tag = "mass_guide_finish")
+                    } else {
+                        AppGlassIconButton(Icons.AutoMirrored.Outlined.ArrowForwardIos, language.label("Siguiente", "Next", "Próximo"),
+                            { go(MassGuideStep.entries[step.ordinal + 1]) }, tag = "mass_guide_next")
+                    }
+                }
+            }
+        }
+    }
+
+    // Give each page its own scroll origin, including after a long prayer or the index.
+    key(step, index, currentPrayer?.id) {
+        AppSheet(onDismiss = ::close, title = title, tag = "mass_beginner_guide", footer = footer) {
+            Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(design.spacing.cardGap)) {
+                when {
+                    summary -> MassSummary(language, ordinary, guidance) { go(MassGuideStep.PREPARE) }
+                    currentPrayer != null -> AppCard(gutter.testTag("mass_prayer_${currentPrayer.id}")) {
+                        Text(currentPrayer.title.get(language), style = styles.headline, color = p.textPrimary,
+                            modifier = Modifier.semantics { heading() }.padding(bottom = 12.dp))
+                        PrayerReadingParagraphs(currentPrayer.leaderText.get(language))
+                        currentPrayer.responseText?.get(language)?.takeIf(String::isNotBlank)?.let { PrayerReadingParagraphs(it) }
+                    }
+                    index -> {
+                        AppListGroup {
+                            moments.forEachIndexed { i, moment ->
+                                if (i > 0) AppDivider()
+                                AppListRow(massParts[i].title.get(language), selected = moment == step,
+                                    onClick = { go(moment) }, modifier = Modifier.testTag("mass_index_$i"))
+                            }
+                        }
+                        AppListGroup {
+                            AppListRow(beforeMass.title.get(language), onClick = { go(MassGuideStep.PREPARE) })
+                            AppDivider()
+                            AppListRow(language.label("Resumen", "Overview", "Resumo"), onClick = { go(MassGuideStep.SUMMARY) })
+                        }
+                    }
+                    else -> {
+                        val (cue, body) = with(MassGuideCopy) {
+                            when (step) {
+                                MassGuideStep.PREPARE -> preparationCue to preparationBody
+                                MassGuideStep.OPENING -> openingCue to openingBody
+                                MassGuideStep.WORD -> wordCue to wordBody
+                                MassGuideStep.EUCHARIST -> eucharistCue to eucharistBody
+                                MassGuideStep.CLOSING -> closingCue to closingBody
+                                MassGuideStep.SUMMARY -> error("Summary is shown separately")
+                            }
+                        }
+                        AppCard(gutter.testTag("mass_step_${step.name}")) {
+                            if (step != MassGuideStep.PREPARE) {
+                                Text(massParts[moments.indexOf(step)].title.get(language), style = styles.title3,
+                                    color = p.textPrimary, modifier = Modifier.semantics { heading() }.padding(bottom = 8.dp))
+                            }
+                            Text(cue.get(language), style = styles.headline, color = p.textPrimary)
+                            Text(body.get(language), style = styles.subhead, color = p.textSecondary, modifier = Modifier.padding(top = 8.dp))
+                        }
+                        if (step == MassGuideStep.WORD && passages.isNullOrEmpty()) {
+                            val note = if (passages == null) language.label(
+                                "Comprobando las lecturas de hoy…", "Checking today’s readings…", "Verificando as leituras de hoje…")
+                            else language.label(
+                                "No hay lecturas disponibles aquí. Puedes seguir la hoja de tu parroquia.",
+                                "No readings are available here. You can follow your parish leaflet.",
+                                "As leituras não estão disponíveis aqui. Você pode acompanhar pelo folheto da paróquia.")
+                            Text(note, style = styles.subhead, color = p.textSecondary, modifier = gutter.testTag("mass_guide_reading_note"))
+                        }
+                        if (step == MassGuideStep.WORD && !passages.isNullOrEmpty()) {
+                            AppListGroup {
+                                passages.forEachIndexed { i, (label, citation) ->
+                                    if (i > 0) AppDivider()
+                                    AppListRow(label, subtitle = citation.takeIf(String::isNotBlank),
+                                        onClick = { onRead(i) }, modifier = Modifier.testTag("mass_passage_$i"))
+                                }
+                            }
+                        }
+                        if (step == MassGuideStep.OPENING) {
+                            Text(language.label("En el silencio antes de la colecta, presenta a Dios tu intención.",
+                                "In the silence before the Collect, bring your intention to God.",
+                                "No silêncio antes da coleta, apresente a Deus sua intenção."),
+                                style = styles.subhead, color = p.textSecondary, modifier = gutter)
+                        }
+                        if (step == MassGuideStep.EUCHARIST) {
+                            AppListGroup {
+                                AppListRow(language.label("Si no voy a comulgar", "If I’m not receiving Communion", "Se eu não for comungar"),
+                                    showsNavigationAffordance = false, trailingText = if (expanded) "−" else "+",
+                                    onClick = { expanded = !expanded }, modifier = Modifier.testTag("mass_guide_communion")
+                                        .semantics { stateDescription = if (expanded) language.label("Abierto", "Expanded", "Aberto")
+                                            else language.label("Cerrado", "Collapsed", "Fechado") })
+                                if (expanded) {
+                                    Text(MassGuideCopy.notReceiving.get(language), style = styles.subhead, color = p.textSecondary,
+                                        modifier = Modifier.padding(horizontal = design.spacing.cardPadding))
+                                    PrayerLink(catalog, "act_of_spiritual_communion", language) { prayer = it }
+                                    AppDivider()
+                                    Text(MassGuideCopy.communionDiscipline.get(language), style = styles.subhead, color = p.textSecondary,
+                                        modifier = Modifier.padding(design.spacing.cardPadding))
+                                }
+                            }
+                        }
+                        if (step == MassGuideStep.PREPARE) {
+                            Text(language.label("Si te preparas para comulgar", "If you plan to receive Communion", "Se você se prepara para comungar"),
+                                style = styles.footnote, color = p.textSecondary, modifier = gutter)
+                            AppListGroup { PrayerLink(catalog, "ambrose_before_mass", language) { prayer = it } }
+                            AppTextButton(language.label("Ya empezó · Elegir momento", "Already started? Choose a part", "Já começou? Escolha o momento"),
+                                { index = true }, gutter.testTag("mass_guide_already_started"))
+                        }
+                        if (step == MassGuideStep.CLOSING) {
+                            Text(language.label("Después de comulgar", "After Communion", "Depois da Comunhão"),
+                                style = styles.footnote, color = p.textSecondary, modifier = gutter)
+                            AppListGroup {
+                                PrayerLink(catalog, "thomas_after_communion", language) { prayer = it }
+                                PrayerLink(catalog, "anima_christi", language) { prayer = it }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PrayerLink(catalog: List<VaticanPrayer>, id: String, language: AppLanguage, open: (VaticanPrayer) -> Unit) {
+    val prayer = catalog.firstOrNull { it.id == id && it.leaderText.get(language).isNotBlank() } ?: return
+    AppListRow(prayer.title.get(language), onClick = { open(prayer) }, modifier = Modifier.testTag("mass_open_$id"))
+}
+
+@Composable
+private fun MassSummary(language: AppLanguage, ordinary: Boolean, guidance: String?, start: () -> Unit) {
     val design = LocalAppDesign.current
     val uriHandler = LocalUriHandler.current
 
-    AppSheet(onDismiss = onDismiss, title = massBeginnerGuideTitle(language), tag = "mass_beginner_guide") {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(design.spacing.cardGap)
-        ) {
-            MassGuideBlock(beforeMass, language, Modifier.padding(horizontal = design.spacing.gutter, vertical = 4.dp))
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(design.spacing.cardGap)
+    ) {
+        if (ordinary) {
+            AppPrimaryCapsule(language.label("Seguir paso a paso", "Follow step by step", "Acompanhar passo a passo"),
+                start, Modifier.padding(horizontal = design.spacing.gutter), tag = "mass_guide_start")
+        } else {
+            Text(guidance ?: MassGuideCopy.specialNotice.get(language), style = LocalAppTextStyles.current.subhead,
+                color = design.palette.textPrimary, modifier = Modifier.padding(horizontal = design.spacing.gutter).testTag("mass_guide_special"))
+        }
+        if (!ordinary) Text(language.label("Resumen del orden habitual", "Usual order of Mass", "Resumo da ordem habitual"),
+            style = LocalAppTextStyles.current.headline, color = design.palette.textPrimary, modifier = Modifier.padding(horizontal = design.spacing.gutter))
+        MassGuideBlock(beforeMass, language, Modifier.padding(horizontal = design.spacing.gutter, vertical = 4.dp))
 
-            AppListGroup {
-                massParts.forEachIndexed { index, part ->
-                    if (index > 0) AppDivider()
-                    MassGuideBlock(
-                        part,
-                        language,
-                        Modifier.padding(horizontal = design.spacing.cardPadding, vertical = 16.dp)
-                    )
-                }
-            }
-
-            MassGuideBlock(communion, language, Modifier.padding(horizontal = design.spacing.gutter, vertical = 4.dp))
-
-            AppListGroup {
-                AppListRow(
-                    title = orderSource.title.get(language),
-                    trailingText = "↗",
-                    showsNavigationAffordance = false,
-                    onClick = { runCatching { uriHandler.openUri(orderSource.url.get(language)) } },
-                    modifier = Modifier.testTag("mass_guide_order_source")
-                )
-                AppListRow(
-                    title = communionSource.title.get(language),
-                    trailingText = "↗",
-                    showsNavigationAffordance = false,
-                    onClick = { runCatching { uriHandler.openUri(communionSource.url.get(language)) } },
-                    modifier = Modifier.testTag("mass_guide_communion_source")
+        AppListGroup {
+            massParts.forEachIndexed { index, part ->
+                if (index > 0) AppDivider()
+                MassGuideBlock(
+                    part,
+                    language,
+                    Modifier.padding(horizontal = design.spacing.cardPadding, vertical = 16.dp)
                 )
             }
+        }
+
+        MassGuideBlock(communion, language, Modifier.padding(horizontal = design.spacing.gutter, vertical = 4.dp))
+
+        AppListGroup {
+            AppListRow(
+                title = orderSource.title.get(language),
+                trailingText = "↗",
+                showsNavigationAffordance = false,
+                onClick = { runCatching { uriHandler.openUri(orderSource.url.get(language)) } },
+                modifier = Modifier.testTag("mass_guide_order_source")
+            )
+            AppListRow(
+                title = communionSource.title.get(language),
+                trailingText = "↗",
+                showsNavigationAffordance = false,
+                onClick = { runCatching { uriHandler.openUri(communionSource.url.get(language)) } },
+                modifier = Modifier.testTag("mass_guide_communion_source")
+            )
         }
     }
 }

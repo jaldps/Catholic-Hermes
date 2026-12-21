@@ -227,7 +227,7 @@ private fun ScriptureReference.intersects(other: ScriptureReference) =
 
 private val variantLabel = Regex("""\b(vigil\w*|vigíl\w*|alternativ\w*|breve|shorter|short form|dawn|midnight|aurora|medianoche|meia-noite)\b""", RegexOption.IGNORE_CASE)
 
-private fun hasVariants(sections: List<MassSection>): Boolean {
+internal fun hasMassVariants(sections: List<MassSection>): Boolean {
     val roles = slots(sections).map { it.first }
     return null in roles || roles.distinct().size != roles.size || sections.any { variantLabel.containsMatchIn(it.heading) }
 }
@@ -252,7 +252,7 @@ private fun evidence(
     val disagreements = comparisons.values.count { !it }
     return when {
         gospel == true && disagreements == 0 && comparisons.size >= 2 -> MassEvidence.ALIGNED
-        !special && !hasVariants(sections) && gospel == false &&
+        !special && !hasMassVariants(sections) && gospel == false &&
             (transferred || disagreements >= 2) -> MassEvidence.CONFLICT
         else -> MassEvidence.UNCONFIRMED
     }
@@ -336,7 +336,7 @@ internal fun selectMassReadings(
     if (hasApi && (apiFirst || !hasVatican)) return api.from(MassReadingOrigin.API, apiCached)
 
     val original = vatican.from(MassReadingOrigin.VATICAN, vaticanCached)
-    if (!hasApi || !allowJoin || hasVariants(vatican) || hasVariants(api) || hasCoreMassReadings(vatican, includesSecond)) return original
+    if (!hasApi || !allowJoin || hasMassVariants(vatican) || hasMassVariants(api) || hasCoreMassReadings(vatican, includesSecond)) return original
     val a = slots(vatican)
     val b = slots(api)
     val first = a.toMap()
