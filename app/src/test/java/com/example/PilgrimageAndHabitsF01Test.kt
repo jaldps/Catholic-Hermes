@@ -42,7 +42,7 @@ class PilgrimageAndHabitsF01Test {
     // Every clause of Enchiridion grant 33 that the place's documented status meets (informes/F01.md).
     private val clauses = mapOf(
         "rome_vatican" to listOf("§ 1, 1", "§ 2"),
-        "holy_sepulchre" to listOf("§ 1, 2", "§ 1, 3", "§ 1, 4"),
+        "holy_sepulchre" to listOf("§ 1, 2", "§ 1, 4"),
         "fatima_sanctuary" to listOf("§ 1, 2", "§ 1, 4"),
         "lourdes_sanctuary" to listOf("§ 1, 2", "§ 1, 4"),
         "santiago_compostela" to listOf("§ 1, 2", "§ 1, 3", "§ 1, 4")
@@ -58,7 +58,7 @@ class PilgrimageAndHabitsF01Test {
             assertTrue(where, note.contains("1999"))
             assertTrue(where, note.contains("33"))
             for (c in clauses.getValue(shrine.id)) assertTrue("$where: $c", note.contains(c))
-            if ("§ 1, 1" !in clauses.getValue(shrine.id)) assertFalse(where, note.contains("§ 1, 1"))
+            for (c in listOf("§ 1, 1", "§ 1, 3")) if (c !in clauses.getValue(shrine.id)) assertFalse("$where: $c", note.contains(c))
             assertTrue(where, note.contains("1471"))
             // The documented grant comes first, the general conditions after it.
             assertTrue(where, note.indexOf("Enchiridion") < note.indexOf("1471"))

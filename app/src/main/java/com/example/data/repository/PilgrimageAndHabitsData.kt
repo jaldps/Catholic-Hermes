@@ -103,7 +103,8 @@ object PilgrimageAndHabitsData {
             relicsAndPatron = LocalizedText("La Roca del Calvario, la Piedra de la Unción y el Edículo del Santo Sepulcro Vacío.", "The Rock of Calvary, Stone of Anointing, and the Edicule of the Empty Tomb.", "A Rocha do Gólgota e o Santo Sepulcro Vazio."),
             plenaryIndulgenceNote = documentedNote(
                 Triple("la Basílica del Santo Sepulcro", "the Basilica of the Holy Sepulchre", "a Basílica do Santo Sepulcro"),
-                listOf(Clause.MINOR_BASILICA, Clause.CATHEDRAL, Clause.SANCTUARY)
+                // No cathedral clause: the Latin Patriarchate names its Pro-Cathedral as the Patriarch's cathedral (F01, second source).
+                listOf(Clause.MINOR_BASILICA, Clause.SANCTUARY)
             ),
             practicalPilgrimAdvice = LocalizedText("Rezar el Vía Crucis a lo largo de la Vía Dolorosa en la Ciudad Vieja culminando dentro del Sepulcro.", "Walk the Via Dolorosa early in the morning and attend the daily Eucharistic liturgy at the Edicule.", "Percorra a Via Dolorosa e viva a Santa Missa diante do sepulcro vazio."),
             coordinateLatLong = Pair(31.7785, 35.2296)
