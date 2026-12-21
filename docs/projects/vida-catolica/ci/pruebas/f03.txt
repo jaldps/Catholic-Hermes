@@ -1,0 +1,12 @@
+# F03 · Santos: misma búsqueda en Santos y en la búsqueda global; lote de patronazgos con fuente.
+com.example.SaintsSearchParityTest
+com.example.SaintsCatalogTest
+com.example.SaintsWorldCatalogTest
+com.example.SaintsScreenTest
+com.example.GlobalSearchIndexTest
+com.example.EmptyStatesTest.saintsListEmptyShowsAndClearFiltersRestoresRows
+# Contraprueba de C02 (identidad del santo, santos del mundo, «También hoy»).
+com.example.CalendarIdentityConsumersTest
+com.example.SaintsTodayTest
+com.example.SaintsWorldUiTest.homeDoesNotPromoteALocalDateNorShowAnotherSaintOnHolyThursday
+com.example.SaintsWorldUiTest.homeShowsNothingWhenNoWorldSaintIsKeptToday
