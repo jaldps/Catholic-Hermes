@@ -19,10 +19,12 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 /** C03: the calendar opens a chosen date with the picker and only then offers a way back to today. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [34], qualifiers = "w411dp-h891dp-xhdpi")
 class CalendarDateControlsUiTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
     private var repo: CatholicDataRepository? = null
