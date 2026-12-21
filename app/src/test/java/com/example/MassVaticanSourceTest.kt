@@ -1,7 +1,11 @@
 package com.example
 
 import android.app.Application
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.Modifier
+import com.example.ui.theme.LocalAppDesign
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
@@ -73,16 +77,18 @@ class MassVaticanSourceTest {
         compose.setContent {
             SanctaFidesTheme(designLanguage = "LUMEN", darkModeSetting = "LIGHT", reduceMotion = true, fontScale = fontScale) {
                 CompositionLocalProvider(LocalInspectionMode provides true, LocalReadingsLoader provides loader, LocalMassApiLoader provides api) {
-                    DailyMissalView(
-                        header = {},
-                        reading = repo.getMassReading(date),
-                        date = date,
-                        rules = rules,
-                        calendarMatches = repo.vaticanCalendarMatches(date, rules),
-                        currentLanguage = language,
-                        speech = SpeechQueue(null),
-                        contentPadding = androidx.compose.foundation.layout.PaddingValues()
-                    )
+                    Surface(Modifier.fillMaxSize(), color = LocalAppDesign.current.palette.canvasTop) {
+                        DailyMissalView(
+                            header = {},
+                            reading = repo.getMassReading(date),
+                            date = date,
+                            rules = rules,
+                            calendarMatches = repo.vaticanCalendarMatches(date, rules),
+                            currentLanguage = language,
+                            speech = SpeechQueue(null),
+                            contentPadding = androidx.compose.foundation.layout.PaddingValues()
+                        )
+                    }
                 }
             }
         }
