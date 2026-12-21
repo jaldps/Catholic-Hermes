@@ -32,7 +32,7 @@ Las tandas indican cuándo comenzar. La columna de requisitos del tablero determ
 |---|---|---|---|---|---|---|---|---|
 | V00 | Codex | 680e1124 | ext/vida-v00 | — | ya cubierto | [V00](informes/V00.md) | Documental | Corte entregado |
 | C01 | Coordinador (Claude) | 680e1124 | ext/vida-c01 | V00 | terminado | [74b5be8](https://github.com/jaldps/Catholic-Hermes/blob/74b5be8/docs/projects/vida-catolica/informes/C01.md) · [CI verde](https://github.com/jaldps/Catholic-Hermes/actions/runs/50691421881) | Opus · pendiente | Terminado. Inventario de decretos hecho. Prueba en teléfono al final (Jose) |
-| C02 | Coordinador (Claude) | 680e1124 | ext/vida-c02 | C01 | vigente | — | Opus · pendiente | T2 · Tras dependencias |
+| C02 | Coordinador (Claude) | ext/vida-c01 | ext/vida-c02 | C01 | terminado | [e0110ef](https://github.com/jaldps/Catholic-Hermes/blob/e0110ef/docs/projects/vida-catolica/informes/C02.md) · [CI verde](https://github.com/jaldps/Catholic-Hermes/actions/runs/50697390319) | Opus · pendiente | Terminado. Ocasiones por identidad, santo del día sin sustituto ajeno, «También hoy» solo con correspondencia acreditada. Prueba en teléfono al final (Jose) |
 | C03 | Coordinador (Claude) | 680e1124 | ext/vida-c03 | C01, C02, F01 | vigente | — | Opus · pendiente | T3 · Tras dependencias |
 | C04 | Hermes | 680e1124 | ext/vida-c04 | C01 | parcial | — | Opus · pendiente | T2 · Tras dependencias |
 | M01 | Codex | 680e1124 | ext/vida-m01 | C01 | requiere evidencia | — | Opus · pendiente | T1 · Caracterizar ahora, integrar tras C01 |
