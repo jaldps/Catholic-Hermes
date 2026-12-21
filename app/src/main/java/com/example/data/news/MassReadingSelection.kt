@@ -187,23 +187,29 @@ internal data class MassSelectionKey(
     val day = LiturgicalCalendar.dayInfo(date, rules)
     val isoDate = "%04d-%02d-%02d".format(Locale.ROOT, date.year, date.month, date.day)
     val entry = LectionaryData.entryFor(day.lectionaryKey, day.sundayCycle)
+    // Only the normal weekday sequence (including memorials using that sequence).
+    val compareWeekday = entry == null && !date.isSunday &&
+        day.season !in setOf(LiturgicalSeason.TRIDUUM, LiturgicalSeason.HOLY_WEEK) && day.lectionaryKey.endsWith("_day${date.isoDayOfWeek}")
     val special = day.season == LiturgicalSeason.TRIDUUM || day.lectionaryKey in setOf(
         "christmas_day", "holy_week_0_sunday", "easter_sunday", "pentecost"
     )
 }
 
-internal enum class MassEvidence { ALIGNED, CONFLICT, UNCONFIRMED }
+internal enum class MassEvidence { ALIGNED, CORROBORATED, CONFLICT, UNCONFIRMED }
 
 internal data class ResolvedGospel(
     val key: MassSelectionKey,
     val citation: String,
     val text: String,
     val variant: String,
-    val origin: MassReadingOrigin
+    val origin: MassReadingOrigin,
+    val corroborated: Boolean = false
 )
 
 /** One in-memory result for A03. Never reuse on another date, rule, language, preference or edition. */
 internal class MassGospelStore {
+    val vatican = RecentMassFeed<ReadingsResult>()
+    val api = RecentMassFeed<ApiMassReadings?>()
     @Volatile private var last: ResolvedGospel? = null
     fun publish(value: ResolvedGospel?) { last = value }
     fun read(key: MassSelectionKey): ResolvedGospel? = last?.takeIf { it.key == key }
@@ -264,6 +270,27 @@ internal fun VaticanDailyReadings.isFor(key: MassSelectionKey) =
 internal fun ApiMassReadings.isFor(key: MassSelectionKey) =
     (isoDate == null || isoDate == key.isoDate) && provider.language == key.language
 
+/** This is agreement on two dated passages, not proof of a universal celebration.
+ * Never use it to splice feeds or to overrule an existing lectionary entry. */
+private fun sameWeekdayReadings(vatican: List<MassSection>, api: List<MassSection>): Boolean {
+    fun pair(sections: List<MassSection>): Pair<ScriptureReference, ScriptureReference>? {
+        if (hasMassVariants(sections)) return null
+        val map = slots(sections).toMap()
+        if (Slot.SECOND in map || Slot.SEQUENCE in map) return null
+        fun strict(slot: Slot): ScriptureReference? {
+            val citation = map[slot]?.citation ?: return null
+            if (qualifiers.containsMatchIn(citation) || versePartSuffix.containsMatchIn(citation)) return null
+            return massCitationReference(citation)
+        }
+        val first = strict(Slot.FIRST) ?: return null
+        val gospel = strict(Slot.GOSPEL) ?: return null
+        if (gospel.bookId !in setOf("mat", "mar", "luk", "joh")) return null
+        return first to gospel
+    }
+    val references = pair(vatican) ?: return false
+    return references == pair(api)
+}
+
 internal fun resolveMass(
     key: MassSelectionKey, vatican: VaticanDailyReadings?, api: ApiMassReadings?,
     included: List<MassSection>, calendarMatches: Boolean
@@ -288,9 +315,12 @@ internal fun resolveMass(
         a?.sections.orEmpty().takeUnless { ae == MassEvidence.CONFLICT }.orEmpty(),
         included, key.language, key.date.isSunday || key.entry?.secondReading != null, allowJoin,
         v?.fromCache == true, a?.fromCache == true)
+    val agreed = key.compareWeekday && calendarMatches && !specialVatican && !specialApi &&
+        v?.isoDate != null && v.language != null && a?.isoDate != null &&
+        sameWeekdayReadings(v.sections, a.sections)
     val state = when (selected.firstOrNull()?.origin) {
-        MassReadingOrigin.VATICAN -> ve
-        MassReadingOrigin.API -> ae
+        MassReadingOrigin.VATICAN -> if (agreed) MassEvidence.CORROBORATED else ve
+        MassReadingOrigin.API -> if (agreed) MassEvidence.CORROBORATED else ae
         else -> if (expected.isEmpty()) MassEvidence.UNCONFIRMED else MassEvidence.ALIGNED
     }
     val formLabel = when (selected.firstOrNull()?.origin) {
@@ -301,8 +331,8 @@ internal fun resolveMass(
     val roles = slots(selected.map { it.section })
     val index = roles.indices.singleOrNull { roles[it].first == Slot.GOSPEL }
     val gospel = index?.let { selected[it] }?.takeIf {
-        state == MassEvidence.ALIGNED && it.section.text.isNotBlank() && it.section.citation.isNotBlank()
-    }?.let { ResolvedGospel(key, it.section.citation, it.section.text, formLabel ?: it.section.heading, it.origin) }
+        (state == MassEvidence.ALIGNED || state == MassEvidence.CORROBORATED) && it.section.text.isNotBlank() && it.section.citation.isNotBlank()
+    }?.let { ResolvedGospel(key, it.section.citation, it.section.text, formLabel ?: it.section.heading, it.origin, agreed) }
     return MassResolution(selected, state, rejected, formLabel, gospel)
 }
 

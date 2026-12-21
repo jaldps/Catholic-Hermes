@@ -245,11 +245,7 @@ private val gospelReadStep = LocalizedText("Lee el pasaje con calma.", "Read the
 /** The stable passage of the guide, always identified as such (A03). */
 internal const val StableGospelReference = "joh 15:9-12"
 
-/**
- * The day's Gospel only when M01 confirmed it against the selection for this very key (date, rules, language, edition
- * and preference) from Vatican News or the API. The bundled selection is published while the sources load and when
- * they fail, without any comparison, so it is never taken as the Gospel of the day here.
- */
+/** Reuse a resolved passage only for this exact prayer session and source selection. */
 internal fun confirmedDayGospel(store: MassGospelStore, key: MassSelectionKey): ResolvedGospel? =
     store.read(key)?.takeIf { it.origin != MassReadingOrigin.INCLUDED && it.citation.isNotBlank() && it.text.isNotBlank() }
 
@@ -262,15 +258,29 @@ private fun GospelPrayerGuide(repository: CatholicDataRepository, language: AppL
         ?.collectAsState(MassReadingPreference.VATICAN)?.value ?: MassReadingPreference.VATICAN
     val edition = repository.resolvedEditionId(activeEdition, language)
     val key = remember(today, rules, language, edition, preference) { MassSelectionKey(today, rules, language, edition, preference) }
-    // Read once per key: the passage being prayed never changes under the reader.
-    val dayGospel = remember(key) { confirmedDayGospel(repository.massGospels, key) }
-    var stableChosen by rememberSaveable { mutableStateOf(false) }
+    var stableChosen by rememberSaveable(key) { mutableStateOf(false) }
+    var attempt by remember(key) { mutableStateOf(0) }
+    val existing = remember(key) { confirmedDayGospel(repository.massGospels, key) }
+    val feeds = if (existing == null) rememberMassFeeds(
+        key, repository.vaticanCalendarMatches(today, rules), today.isSunday || key.entry?.secondReading != null,
+        emptyList(), repository.massGospels, attempt
+    ) { repository.massPassage(it, language) } else null
+    val waiting = feeds?.waiting == true
+    val dayGospel = existing ?: feeds?.resolution?.gospel?.takeUnless { waiting || it.origin == MassReadingOrigin.INCLUDED }
+    val stableLabel = LocalizedText("Rezar con el pasaje estable (Jn 15,9–12)", "Pray with the stable passage (John 15:9–12)", "Rezar com a passagem fixa (Jo 15,9–12)").get(language)
+    if (waiting && !stableChosen) {
+        GuideText(LocalizedText("Consultando el Evangelio de hoy…", "Checking today’s Gospel…", "Consultando o Evangelho de hoje…").get(language),
+            secondary = true, modifier = Modifier.testTag("prayer_gospel_loading"))
+        AppTextButton(label = stableLabel, onClick = { stableChosen = true },
+            modifier = Modifier.testTag("prayer_gospel_use_stable"))
+        return
+    }
     if (dayGospel != null && !stableChosen) {
         DayGospelPassage(dayGospel, language)
         GuideText(gospelReadStep.get(language))
         gospelSteps.drop(1).forEach { GuideText(it.get(language)) }
         AppTextButton(
-            label = LocalizedText("Rezar con el pasaje estable (Jn 15,9–12)", "Pray with the stable passage (John 15:9–12)", "Rezar com a passagem fixa (Jo 15,9–12)").get(language),
+            label = stableLabel,
             onClick = { stableChosen = true },
             modifier = Modifier.testTag("prayer_gospel_use_stable")
         )
@@ -288,11 +298,15 @@ private fun GospelPrayerGuide(repository: CatholicDataRepository, language: AppL
             label = LocalizedText("Volver al Evangelio de hoy", "Back to today’s Gospel", "Voltar ao Evangelho de hoje").get(language),
             onClick = { stableChosen = false },
             modifier = Modifier.testTag("prayer_gospel_use_today")
-        ) else GuideText(LocalizedText(
-            "El Evangelio de hoy aparece aquí cuando Leer › Misa lo ha confirmado con una fuente.",
-            "Today’s Gospel appears here once Read › Mass has confirmed it with a source.",
-            "O Evangelho de hoje aparece aqui quando Ler › Missa o confirmou com uma fonte."
-        ).get(language), secondary = true)
+        ) else if (!waiting) {
+            GuideText(LocalizedText(
+                "No se pudo confirmar el Evangelio de hoy.",
+                "Today’s Gospel could not be confirmed.",
+                "Não foi possível confirmar o Evangelho de hoje."
+            ).get(language), secondary = true)
+            AppTextButton(label = LocalizedText("Volver a consultar", "Check again", "Consultar novamente").get(language),
+                onClick = { stableChosen = false; attempt++ }, modifier = Modifier.testTag("prayer_gospel_retry"))
+        }
     }
 }
 
@@ -313,6 +327,11 @@ private fun DayGospelPassage(gospel: ResolvedGospel, language: AppLanguage) {
     }
     Column(Modifier.fillMaxWidth().testTag("prayer_gospel_today"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         GuideText(LocalizedText("Evangelio de hoy · $day", "Today’s Gospel · $day", "Evangelho de hoje · $day").get(language), secondary = true)
+        if (gospel.corroborated) GuideText(LocalizedText(
+            "La primera lectura y el Evangelio coinciden en ambas fuentes.",
+            "Both sources agree on the first reading and the Gospel.",
+            "A primeira leitura e o Evangelho coincidem nas duas fontes."
+        ).get(language), secondary = true)
         GuideHeading(gospel.citation)
         PrayerReadingParagraphs(gospel.text)
         GuideText(LocalizedText("Origen: $origin", "Source: $origin", "Origem: $origin").get(language), secondary = true,
