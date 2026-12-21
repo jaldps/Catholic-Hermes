@@ -46,34 +46,6 @@ object NoticeScheduler {
 
     fun openId(source: String, action: String) = "$OPEN_PREFIX$source:$action"
 
-    private const val NOVENA_LINK = "novena/"
-
-    /**
-     * `notice:<source>:novena/<id>/<day>:PRAYERS`: opens that novena on that real day, without marking it. The last part
-     * stays a destination, so anything that does not know the novena part still opens Prayers.
-     */
-    fun novenaOpenId(source: String, target: NovenaTarget) = openId("$source:$NOVENA_LINK${target.id}/${target.day}", "PRAYERS")
-
-    /** The novena and real day named by a [novenaOpenId], or null for any other id. */
-    fun novenaTargetOf(reminderId: String?): NovenaTarget? {
-        if (reminderId == null || !reminderId.startsWith(OPEN_PREFIX)) return null
-        val part = reminderId.split(':').firstOrNull { it.startsWith(NOVENA_LINK) } ?: return null
-        val pieces = part.removePrefix(NOVENA_LINK).split('/')
-        if (pieces.size != 2 || pieces[0].isBlank()) return null
-        return pieces[1].toIntOrNull()?.let { NovenaTarget(pieces[0], it) }
-    }
-
-    /** What tapping [message] opens: the novena's real day when it names one, else its destination. */
-    fun openIdOf(message: NoticeMessage): String =
-        message.novena?.let { novenaOpenId(message.type.id, it) } ?: openId(message.type.id, message.action)
-
-    /**
-     * What the lock screen may show of a notice's notification. The novena notice names the one a novena is prayed to
-     * (never an intention, see [NovenaRecipient]); locked, its notification shows only the title («Novena: día 3»).
-     */
-    internal fun lockScreenTitle(message: NoticeMessage): String? =
-        message.title.takeIf { message.type == NoticeType.NOVENA_DAY }
-
     /** The destination named by an [openId], or null for any other reminder id. */
     fun actionOf(reminderId: String?): String? =
         reminderId?.takeIf { it.startsWith(OPEN_PREFIX) }?.substringAfterLast(':')?.takeIf { it.isNotBlank() }
@@ -170,22 +142,12 @@ object NoticeScheduler {
             .setContentTitle(message.title)
             .setContentText(message.body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(message.body))
-            .setContentIntent(ReminderScheduler.contentIntent(context, openIdOf(message)))
+            .setContentIntent(ReminderScheduler.contentIntent(context, openId(message.type.id, message.action)))
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setAutoCancel(true)
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
-            .apply { lockScreenTitle(message)?.let { privateOnLockScreen(context, REMINDER_CHANNEL_ID, it) } }
             .build()
     }
-
-    /** Locked, the notification shows [title] alone; unlocked, everything. */
-    internal fun NotificationCompat.Builder.privateOnLockScreen(context: Context, channel: String, title: String): NotificationCompat.Builder =
-        setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
-            .setPublicVersion(NotificationCompat.Builder(context, channel)
-                .setSmallIcon(android.R.drawable.ic_dialog_info)
-                .setContentTitle(title)
-                .setCategory(NotificationCompat.CATEGORY_REMINDER)
-                .build())
 
     /**
      * A notice alarm went off: chain the next one first, then post today's text if there is one. An alarm delivered on
@@ -215,9 +177,8 @@ object NoticeScheduler {
                 app, type.id, message.title,
                 com.example.ui.alerts.PrayerAlerts.timeLabel(app, pref.hour, pref.minute, language.code),
                 message.body, language.code,
-                openId = openIdOf(message),
-                notificationId = requestCode(type),
-                lockScreenTitle = lockScreenTitle(message)
+                openId = openId(message.type.id, message.action),
+                notificationId = requestCode(type)
             )
             return
         }

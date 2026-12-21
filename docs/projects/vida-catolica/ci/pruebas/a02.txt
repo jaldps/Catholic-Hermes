@@ -1,13 +1,7 @@
-# A02 · novenas, días reales, avisos y privacidad. Las clases que nombra el «Cierre» de la ficha
-# y las que leen el cálculo o la instantánea de días que A02 cambia.
-com.example.MyPathSummaryTest
-com.example.MyPathUiTest
-com.example.NovenaFinishTest
-com.example.NoticeSelectorTest
-com.example.NoticeBackupTest
-com.example.PastoralSuspensionTest
-com.example.AtomicPersonalProgressTest
-com.example.NovenaTodayConsumersTest
-com.example.MyPathLandscapeL6Test
-com.example.WidgetRemoteViewsTest
-com.example.ClockWidgetObservancesTest
+# TEMPORAL: el código de la base (8058484) con las cinco pruebas que fallaron en e359369,
+# para comprobar que fallan igual sin A02. El commit siguiente lo revierte.
+com.example.MyPathLandscapeL6Test.todayPanelShowsBothLanes
+com.example.MyPathUiTest.todayShortcutsOpenTheJournalAndTheQuizAndBackLeavesToToday
+com.example.MyPathUiTest.summaryIsEnglishAndPortugueseToo
+com.example.MyPathUiTest.exploreHasOneEntryThatReplacesHabitsAndSpiritualLife
+com.example.MyPathUiTest.everySectionOpensTheScreenItAlwaysHadAndBackReturnsToTheHub

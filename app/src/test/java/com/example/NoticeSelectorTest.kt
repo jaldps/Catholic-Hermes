@@ -15,9 +15,6 @@ import com.example.data.notices.Notices
 import com.example.data.notices.NoticesCatalog
 import com.example.data.notices.NovenaNoticeData
 import com.example.data.notices.NovenaRecipient
-import com.example.data.notices.NovenaTarget
-import com.example.data.notices.PathProgress
-import com.example.data.models.Novena
 import com.example.data.notices.PlanNoticeData
 import com.example.data.repository.NovenaCatalog
 import com.example.data.practices.FirstMonthPractice
@@ -159,27 +156,6 @@ class NoticeSelectorTest {
         assertEquals("Hoy es el día 5 de la novena. Reza hoy con confianza.", nameless.body)
         // Nothing in progress: nothing to say.
         assertNull(pick(NoticeType.NOVENA_DAY, d(2026, 11, 17)))
-    }
-
-    @Test fun novenaDayShowsTheOrdinalOpensTheRealDayAndAPrayedNovenaAsksNothing() {
-        val joseph = NovenaRecipient.of(LocalizedText("Novena a San José", "St. Joseph Novena", "Novena a São José"))
-        // A novena numbered from day 0: the third day is shown as «día 3» and opens day 2.
-        val message = pick(NoticeType.NOVENA_DAY, d(2026, 11, 17), NoticeContext(novena = NovenaNoticeData(joseph, 3, "novena-x", 2)))!!
-        assertEquals("Novena: día 3", message.title)
-        assertEquals(NovenaTarget("novena-x", 2), message.novena)
-        // The free-text calendar has nothing to open but its destination.
-        assertNull(pick(NoticeType.NOVENA_DAY, d(2026, 11, 17), NoticeContext(novena = NovenaNoticeData(null, 5)))!!.novena)
-        val blank = LocalizedText("", "", "")
-        val novena = Novena("jose", LocalizedText("Novena a San José", "St. Joseph Novena", "Novena a São José"),
-            blank, blank, blank, blank, blank, emptyList())
-        // Prayed today: no notice data, so no notice, and the free-text calendar does not step in.
-        val prayed = PathProgress(null, novena, 3, 9, null, null, false, null, novenaPrayedToday = true, novenaOpenDay = 4)
-        assertNull(prayed.novenaNotice)
-        assertNull(pick(NoticeType.NOVENA_DAY, d(2026, 11, 17), NoticeContext(novena = prayed.novenaNotice)))
-        assertNull(prayed.copy(namelessNovenaDay = 5).novenaNotice)
-        // Still pending: the notice names it and opens the real day.
-        assertEquals(NovenaNoticeData(joseph, 3, "jose", 4), prayed.copy(novenaPrayedToday = false).novenaNotice)
-        assertEquals(NovenaNoticeData(null, 5), PathProgress(null, null, null, null, null, null, false, 5).novenaNotice)
     }
 
     @Test fun everyCatalogNovenaGetsANameWithoutTheWordNovena() {

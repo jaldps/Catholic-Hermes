@@ -891,11 +891,10 @@ fun MainApp(
                                     },
                                     onOpenConfession = { go(AppDestination.CONFESSION) },
                                     onOpenPlan = { id -> go(AppDestination.PLANS); plansInitialId = id },
-                                    onOpenNovena = { id, day ->
+                                    onOpenNovena = { id ->
                                         prayersInitialPrayerId = null; prayersInitialTab = 1; prayersInitialNightTab = 0
                                         pushOnSearch(AppDestination.PRAYERS)
                                         prayersInitialNovenaId = id
-                                        prayersInitialNovenaDay = day
                                     },
                                     onOpenBookmarks = { go(AppDestination.BOOKMARKS) }
                                 )
@@ -1301,14 +1300,6 @@ fun MainApp(
                 com.example.data.notices.NoticeType.EXAMEN_NIGHT.id, ""
             )) -> openNightPrayers(1)
             id == "daily_reading" -> { bibleInitialTab = 1; go(AppDestination.BIBLE) }
-            // A novena notice or widget line: that novena's real day, opened and never marked.
-            com.example.data.notices.NoticeScheduler.novenaTargetOf(id) != null -> {
-                val target = com.example.data.notices.NoticeScheduler.novenaTargetOf(id)!!
-                prayersInitialPrayerId = null; prayersInitialTab = 1; prayersInitialNightTab = 0
-                pushOnSearch(AppDestination.PRAYERS)
-                prayersInitialNovenaId = target.id
-                prayersInitialNovenaDay = target.day
-            }
             temptationEntry != null -> {
                 enterMyPath(MyPathSection.TEMPTATIONS, backToHub = true, temptationEntry = temptationEntry)
                 go(AppDestination.MY_PATH)

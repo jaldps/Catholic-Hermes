@@ -90,35 +90,4 @@ class NoticeBackupTest {
         assertFalse(restored.pref(NoticeType.SUNDAY_MASS).enabled)
         assertEquals(setOf("all_saints", "christmas_day"), restored.obligationDays)
     }
-
-    /**
-     * A02 · restoring a backup brings the novena days back with their instants: the widget and the notice recognise
-     * a day prayed today, an undated day stays undated, and the intention comes back untouched.
-     */
-    @Test fun novenaDaysKeepTheirDatesAndIntentionThroughTheBackup() = runBlocking {
-        val source = device("novena-source"); val target = device("novena-target")
-        val zone = java.time.ZoneId.of("America/Sao_Paulo")
-        val today = java.time.LocalDate.of(2026, 12, 21)
-        val blank = com.example.data.models.LocalizedText("", "", "")
-        val joseph = com.example.data.models.Novena("jose", com.example.data.models.LocalizedText("Novena a San José", "St. Joseph Novena", "Novena a São José"),
-            blank, blank, blank, blank, blank, (1..9).map { com.example.data.models.NovenaDay(it, blank, "", blank, blank, blank) })
-        val intention = "intención de prueba"
-        val dao = source.db.dao()
-        dao.importLegacyNovenaDays(emptyMap())
-        dao.insertNovenaDays(listOf(
-            com.example.data.local.NovenaDayCompletionEntity("jose", 1, 0L),
-            com.example.data.local.NovenaDayCompletionEntity("jose", 2, today.atTime(8, 0).atZone(zone).toInstant().toEpochMilli())
-        ))
-        dao.saveNovenaProgress(com.example.data.local.NovenaProgressEntity("jose", 3, intention, 1L, 1L, false))
-        val file = source.service.export(password.toCharArray())
-        target.service.apply(target.service.preview(file, password.toCharArray()), RestoreMode.REPLACE)
-        val restored = com.example.data.notices.NoticeProgress.load(target.context, target.db.dao(), target.settings, today, zone,
-            { listOf(joseph) }, { emptyList() })
-        assertTrue(restored.novenaPrayedToday)
-        assertEquals(2, restored.novenaDay); assertEquals(3, restored.novenaOpenDay)
-        // Already prayed today: no second notice today.
-        assertEquals(null, restored.novenaNotice)
-        assertEquals(mapOf(1 to 0L), target.db.dao().novenaDaysOnce("jose").filter { it.dayNumber == 1 }.associate { it.dayNumber to it.completedAt })
-        assertEquals(intention, target.db.dao().getNovenaProgress("jose")?.personalIntention)
-    }
 }

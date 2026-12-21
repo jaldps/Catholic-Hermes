@@ -31,7 +31,7 @@ class MyPathLandscapeL6Test {
         val store = UserPreferencesStore(app)
         compose.setContent {
             SanctaFidesTheme(designLanguage = "LUMEN", darkModeSetting = "LIGHT", reduceMotion = true) {
-                MyPathHub(repository, dao, store, AppLanguage.ES, {}, {}, {}, { _, _ -> })
+                MyPathHub(repository, dao, store, AppLanguage.ES, {}, {}, {}, {})
             }
         }
         compose.waitForIdle()

@@ -105,8 +105,6 @@ object PrayerAlerts {
         language: String,
         openId: String = id,
         notificationId: Int = id.hashCode(),
-        /** When set, the lock screen shows only this title of the notification (the novena notice). */
-        lockScreenTitle: String? = null,
     ): Shown {
         val app = context.applicationContext
         val intent = alertIntent(app, id, title, timeLabel, body, language, openId, notificationId)
@@ -136,11 +134,6 @@ object PrayerAlerts {
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setAutoCancel(true)
-                .apply {
-                    if (lockScreenTitle != null) with(com.example.data.notices.NoticeScheduler) {
-                        privateOnLockScreen(app, PRAYER_ALERT_CHANNEL_ID, lockScreenTitle)
-                    }
-                }
                 .build()
         }
         try {
