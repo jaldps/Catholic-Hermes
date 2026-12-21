@@ -2538,8 +2538,10 @@ internal fun DailyMissalView(
     // came from) is brought to the top, or selected on a landscape phone; a day without one stays at the top of the day.
     // The request number handled is saved with the page, so rotating or coming back never repeats the jump.
     var gospelHandled by rememberSaveable { mutableIntStateOf(0) }
-    LaunchedEffect(gospelRequest, loading, readingReady, sourced) {
-        if (gospelRequest == 0 || gospelRequest == gospelHandled || loading || !readingReady) return@LaunchedEffect
+    // V01 (with M01): the page now shows the bundled readings while the online sources load, so the jump also waits
+    // until no source is pending; otherwise it would land on a provisional list and never correct itself.
+    LaunchedEffect(gospelRequest, waiting, readingReady, sourced) {
+        if (gospelRequest == 0 || gospelRequest == gospelHandled || waiting || !readingReady) return@LaunchedEffect
         gospelHandled = gospelRequest
         val gospel = massGospelIndex(lessons)
         when {
