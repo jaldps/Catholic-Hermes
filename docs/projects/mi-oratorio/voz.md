@@ -1,0 +1,32 @@
+# Mi oratorio · Amplificador de voz
+
+Candidato de Codex en `ext/oratorio-amplificador`, desde CatholicGPT 29b52a74. Sin APK ni cambios de versión. Requiere una prueba de escucha en dispositivo antes de integrar.
+
+## Uso
+
+Enciende la vela, conecta auriculares con micrófono y baja el volumen de los auriculares antes de probarlo. En **Mi oratorio → Ambiente → Sonido → Amplificador de voz**, activa **Escuchar mi voz**. Tras conceder por primera vez el permiso de micrófono, toca de nuevo para empezar. La ganancia inicial es 2× y puede ajustarse entre 1× y 8×. Se comprimen los picos fuertes. Es una ganancia de señal, no una medida de volumen acústico ni una protección auditiva.
+
+Se pueden mantener música y vela con sus propios volúmenes. Apagar solo la voz conserva los otros canales. El botón de silencio, apagar la vela, terminar la sesión y salir desactivan la voz. Los ambientes guardados nunca activan el amplificador. La detección de soplidos se suspende mientras se usa la voz y recupera la preferencia previa al terminar.
+
+## Compatibilidad y límites
+
+- Se da prioridad a los auriculares con micrófono por cable. USB requiere que Android los reconozca como auriculares USB (Android 8 o posterior). Bluetooth precisa Android 12 o posterior y un perfil de comunicación compatible. Los auriculares solo de reproducción no sirven. Se necesita WebView con WEB_MESSAGE_LISTENER.
+- Con Bluetooth, Android puede cambiar el procesamiento y el volumen de llamada, reducir la calidad de la música o introducir eco y retraso. Para rezar a la vez que se escucha la propia voz conviene probar primero con cable. La app no modifica los volúmenes del sistema.
+- OratoryVoice reproduce PCM mono en bloques de 10 ms. Ese tamaño no mide la latencia de extremo a extremo. Comprueba los identificadores reales de entrada y salida antes de pasar cada bloque, emite silencio al establecer la ruta y aborta si cambia. También escucha la retirada de dispositivos. Android controla el audio ya encolado. Hace falta comprobar la desconexión física con cada equipo antes de usarlo en un lugar donde importe la privacidad.
+- La captura se procesa localmente en memoria y no se guarda ni se envía al WebView. El canal de control se limita al documento principal del origen local. Se reutiliza el permiso existente de micrófono. Sin servicio en segundo plano ni nueva dependencia.
+
+## Evidencia
+
+Código `bd84dae6fd0a953a8252da27bdde287d140d2492`. Gradle compiló la aplicación y ejecutó OratoryMediaTest (6 aprobadas, sin fallos ni omisiones). Incluye control de ganancia, simetría, monotonía, límite de picos y exclusión de altavoz y auriculares sin micrófono. En esta ejecución la integración del sonido con hardware queda fuera del alcance de JVM.
+
+Pasaron también `tools/check_oratory_model.js`, `tools/check_oratory_dom.js` y `tools/check_oratory.py`. El DOM usa un puente de voz simulado para ensayar permiso, errores de ruta, silencio, ajustes independientes, soplido, apagado y pausa. Chromium comprobó la escena con las pistas reales en tres idiomas.
+
+Capturas de Chromium con la conexión de voz simulada. Se comprobó que el panel no desborda horizontalmente.
+
+[ES 380](voz/es380.png) · [EN 320](voz/en320.png) · [PT 360](voz/pt360.png) · [Horizontal 740](voz/es740.png)
+
+## Comprobaciones pendientes del coordinador
+
+1. En un teléfono, denegar y conceder permiso, probar sin auriculares y con cable, USB y Bluetooth. Confirmar qué micrófono usa Android, volumen suave, claridad del susurro, latencia y convivencia con música y vela.
+2. A volumen bajo y con palabras de prueba, desconectar los auriculares, cambiar de salida, bloquear el teléfono y recibir una llamada. Verificar que nadie oye la voz en el altavoz, que se libera el micrófono y que no vuelve a activarse el amplificador al regresar.
+3. Comprobar la restauración del perfil de audio, el temporizador, TalkBack, la detección de soplidos y la revisión visual independiente.

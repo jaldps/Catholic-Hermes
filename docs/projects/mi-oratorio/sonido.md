@@ -2,6 +2,8 @@
 
 Dos canales independientes: «Sonidos de vela» y «Música de fondo». Cada uno tiene su lista, «Ninguno», activación y volumen. Todo el audio se incluye en el APK y funciona sin conexión. Cada visita empieza en silencio.
 
+El [amplificador de voz opcional](voz.md) permite escucharse en directo junto a las dos pistas. Se controla por separado y nunca se guarda en los ambientes.
+
 ## Pistas incluidas
 
 | Canal | Pista | Archivo | Origen | Licencia |

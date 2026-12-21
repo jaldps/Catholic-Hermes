@@ -30,9 +30,7 @@
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
     <uses-permission android:name="android.permission.WRITE_CALENDAR" />
-    <!-- Mi oratorio, «Apagar soplando» (off by default): the scene reads microphone levels on the
-         phone to notice a blow at the candle. Nothing is recorded, saved or sent; it is asked for only
-         when the option is turned on, and granted only to the oratory's own page (OratoryActivity). -->
+    <!-- Mi oratorio: optional blow detection or live headset monitoring. Audio stays in memory. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <!-- WebView audio capture for the same option. Normal permission, granted at install. -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
