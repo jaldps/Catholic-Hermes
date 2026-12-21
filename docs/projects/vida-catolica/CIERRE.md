@@ -61,3 +61,14 @@ Leer [F04](informes/F04.md). Solo pruebas nuevas de captura e informe, sin tocar
 - Cada agente deja `docs/projects/vida-catolica/informes/<ID>.md` y, si corresponde, imágenes en carpeta del ID y una lista nueva `ci/pruebas/<id>.txt`. Indicar base, SHA de código, fuentes, rutas, pasos, pruebas ejecutadas, límites y reversión. Seguir AGENTS.md, pruebas acotadas con el bloqueo compartido y sin tocar versión, firma, dist o publicación. No atribuir una revisión humana o una prueba en teléfono a una simulación.
 - V02 comprueba en GitHub las ejecuciones por SHA, revisa con crítico independiente y acepta cada rama por separado. Orden recomendado para los archivos comunes M03 → G01 → S01. C04V, F02T, A05C y F04V pueden incorporarse en cualquier orden al aprobarse. Si C04V documenta un defecto real, abrir corrección específica del motor con prueba y repetir G01 para esas fechas.
 - En la unión verificar Inicio → Evangelio, Orar en frío, Misa → guía → salmo → guía, Santos → Rezar → Atrás, recordatorios y enlaces de formación. Revisar capturas, TalkBack y prueba de Jose en teléfono. Registrar decisiones editoriales y pendientes sin ocultar pruebas intermitentes. Publicación únicamente cuando el propietario lo indique.
+
+## Entregas de Codex y orden de revisión
+
+M03 pasó [Vida check](https://github.com/jaldps/Catholic-Hermes/actions/runs/50812602745). G01 y S01 están entregadas para revisión. Evitar asignarlas a un segundo autor. Si ya se aceptó M03, revisar estas dos comparaciones que excluyen sus cambios.
+
+| ID | Diferencia desde M03 | Informe | Validación remota |
+|---|---|---|---|
+| G01 | [Cambios](https://github.com/jaldps/Catholic-Hermes/compare/4ba234d5...26b72dec) | [Evangelio · 63 pruebas locales](https://github.com/jaldps/Catholic-Hermes/blob/26b72dec/docs/projects/vida-catolica/informes/G01.md) | [Vida check](https://github.com/jaldps/Catholic-Hermes/actions/runs/50817064960) |
+| S01 | [Cambios](https://github.com/jaldps/Catholic-Hermes/compare/4ba234d5...6c87f4f9) | [Santos · 19 pruebas locales](https://github.com/jaldps/Catholic-Hermes/blob/6c87f4f9/docs/projects/vida-catolica/informes/S01.md) | [Vida check](https://github.com/jaldps/Catholic-Hermes/actions/workflows/vida-check.yml?query=branch%3Aext%2Fvida-santos-rezar) |
+
+Las dos entregas comparten la base y no cambian los mismos archivos. S01 utiliza la pila de navegación ya existente, sin cambios en PrayerGuides ni en el lector de Misa. Las cuatro tareas externas pueden proseguir sin esperar la revisión de estas ramas.
