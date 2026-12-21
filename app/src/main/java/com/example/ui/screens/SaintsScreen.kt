@@ -4,7 +4,8 @@ import com.example.data.repository.DevotionImageCredits
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
-import coil.compose.AsyncImage
+import androidx.compose.foundation.Image
+import com.example.ui.design.rememberAssetBitmap
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -61,6 +62,12 @@ import com.example.data.liturgy.saintMonthName
 import com.example.data.liturgy.worldSaintSubtitle
 import com.example.data.models.AppLanguage
 import com.example.data.models.SaintProfile
+import com.example.data.models.VaticanPrayer
+import com.example.data.repository.PrayerOccasionsCatalog
+import com.example.data.repository.OccasionGroup
+import com.example.data.liturgy.LiturgicalCalendar
+import com.example.ui.design.AppIcons
+import com.example.ui.design.AppIconSlot
 import com.example.data.models.LocalizedText
 import com.example.data.models.WorldRegion
 import com.example.data.models.WorldSaint
@@ -419,7 +426,9 @@ fun SaintsScreenLandscape(
     modifier: Modifier = Modifier,
     ttsManager: LiturgicalTtsManager? = null,
     initialKey: String? = null,
-    onExitContext: (() -> Unit)? = null
+    onExitContext: (() -> Unit)? = null,
+    prayers: List<VaticanPrayer> = emptyList(),
+    onOpenPrayer: ((String) -> Unit)? = null
 ) {
     val catalog = remember { SaintsCatalog.default }
     val profiles = catalog.byKey
@@ -483,7 +492,7 @@ fun SaintsScreenLandscape(
             val page = saintPage(key, all, profiles, world)
             if (page != null) {
                 androidx.compose.runtime.key(page.key) {
-                    SaintDetail(page, language, { state.showList() }, Modifier, ttsManager, showBack = !appIsTwoPane())
+                    SaintDetail(page, language, { state.showList() }, Modifier, ttsManager, prayers, onOpenPrayer, showBack = !appIsTwoPane())
                 }
             } else {
                 AppEmptyState(
@@ -520,13 +529,30 @@ fun SaintsScreenLandscape(
     }
 }
 
+/** C02 links a prayer occasion to a celebration. A joint feast can have prayers
+ * for only one of its saints, so always show the actual prayer title in the reader. */
+internal fun prayersForSaint(key: String, language: AppLanguage, prayers: List<VaticanPrayer>): List<VaticanPrayer> {
+    val ids = PrayerOccasionsCatalog.default.occasions.asSequence()
+        .filter { occasion -> occasion.group == OccasionGroup.SAINT &&
+            occasion.calendar.any { it == key || LiturgicalCalendar.sanctoralAliases[it] == key } }
+        .flatMap { it.prayerIds.asSequence() }.distinct().toList()
+    if (ids.isEmpty()) return emptyList()
+    val byId = prayers.associateBy { it.id }
+    return ids.mapNotNull(byId::get).filter {
+        it.title.get(language).isNotBlank() && it.leaderText.get(language).isNotBlank()
+    }
+}
+
 @Composable
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 private fun SaintDetail(
     page: SaintPage,
     language: AppLanguage,
     onBack: () -> Unit,
     modifier: Modifier,
     ttsManager: LiturgicalTtsManager?,
+    prayers: List<VaticanPrayer>,
+    onOpenPrayer: ((String) -> Unit)?,
     /** False in the two-pane layout, where the list is always on screen and there is nothing to go back to. */
     showBack: Boolean = true
 ) {
@@ -557,6 +583,22 @@ private fun SaintDetail(
     // Saints of the world have no portrait yet: the generic art stands in, never another saint's image.
     val imagePath = remember(images, page.key) { if (page.world != null) null else images.imagePath(page.key) }
     val credit = remember(images, imagePath) { imagePath?.let { images.credit(page.key) } }
+    val choices = remember(page.key, language, prayers) {
+        if (page.world == null && profile != null && prayers.isNotEmpty()) prayersForSaint(page.key, language, prayers)
+        else emptyList()
+    }
+    var choosingFor by rememberSaveable { mutableStateOf<String?>(null) }
+    val pray = tr(language, "Rezar", "Pray", "Rezar")
+    if (choosingFor == page.key && choices.isNotEmpty() && onOpenPrayer != null) {
+        AppSheet(title = saintTitle, tag = "saint_prayer_choices", onDismiss = { choosingFor = null }) {
+            AppListGroup(Modifier.padding(horizontal = gutter)) {
+                choices.forEach { prayer ->
+                    AppListRow(title = prayer.title.get(language), modifier = Modifier.testTag("saint_prayer_${prayer.id}"),
+                        onClick = { choosingFor = null; onOpenPrayer(prayer.id) })
+                }
+            }
+        }
+    }
     LazyColumn(
         modifier = modifier.fillMaxSize().testTag("saint_detail"),
         contentPadding = PaddingValues(bottom = appDockInset() + 32.dp),
@@ -568,9 +610,23 @@ private fun SaintDetail(
                 assetPath = imagePath ?: "heroes/lumen/saints.jpg",
                 eyebrow = page.eyebrow(language)
             )
-            if (ttsManager != null && speakText.isNotEmpty()) {
-                Row(Modifier.padding(horizontal = gutter).padding(top = 10.dp)) {
-                    AppSecondaryCapsule(
+            val listen = ttsManager != null && speakText.isNotEmpty()
+            if (listen || choices.isNotEmpty()) {
+                androidx.compose.foundation.layout.FlowRow(
+                    Modifier.padding(horizontal = gutter).padding(top = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    if (choices.isNotEmpty() && onOpenPrayer != null) AppSecondaryCapsule(
+                        label = pray,
+                        icon = AppIcons.pair(AppIconSlot.PRAYERS).first,
+                        onClick = {
+                            if (listening) ttsManager?.stop()
+                            if (choices.size == 1) onOpenPrayer(choices.single().id) else choosingFor = page.key
+                        },
+                        tag = "saint_pray"
+                    )
+                    if (ttsManager != null && listen) AppSecondaryCapsule(
                         label = if (listening) tr(language, "Detener", "Stop", "Parar") else tr(language, "Escuchar", "Listen", "Ouvir"),
                         icon = if (listening) Icons.Outlined.Stop else Icons.Outlined.VolumeUp,
                         onClick = {
@@ -610,13 +666,14 @@ private fun SaintDetail(
             }
         }
         if (imagePath != null && !hideContentImageInWide) item(key = "content_image") {
-            Box(Modifier.fillMaxWidth().padding(horizontal = gutter).clip(design.shapes.card).background(palette.sunken).testTag("saint_content_image_card")) {
-                AsyncImage(
-                    model = "file:///android_asset/$imagePath",
+            Box(Modifier.fillMaxWidth().padding(horizontal = gutter).aspectRatio(4f / 5f).clip(design.shapes.card).background(palette.sunken).testTag("saint_content_image_card")) {
+                val portrait = rememberAssetBitmap(imagePath, 900)
+                if (portrait != null) Image(
+                    bitmap = portrait,
                     contentDescription = tr(language, "Imagen de ", "Image of ", "Imagem de ") + saintTitle,
                     contentScale = androidx.compose.ui.layout.ContentScale.Crop,
                     alignment = androidx.compose.ui.Alignment.TopCenter,
-                    modifier = Modifier.fillMaxWidth().aspectRatio(4f / 5f)
+                    modifier = Modifier.fillMaxWidth().aspectRatio(4f / 5f).testTag("saint_portrait")
                 )
             }
             if (credit != null) {
@@ -677,7 +734,9 @@ fun SaintsScreenBase(
     /** Opens this saint's profile on arrival (global search, «También hoy»); an unknown key shows the list. */
     initialKey: String? = null,
     /** Back from the profile opened by [initialKey] leaves to the caller instead of the list. */
-    onExitContext: (() -> Unit)? = null
+    onExitContext: (() -> Unit)? = null,
+    prayers: List<VaticanPrayer> = emptyList(),
+    onOpenPrayer: ((String) -> Unit)? = null
 ) {
     val catalog = remember { SaintsCatalog.default }
     val profiles = catalog.byKey
@@ -703,7 +762,7 @@ fun SaintsScreenBase(
             detail = {
                 if (shown != null) {
                     androidx.compose.runtime.key(shown.key) {
-                        SaintDetail(shown, currentLanguage, {}, Modifier, ttsManager, showBack = false)
+                        SaintDetail(shown, currentLanguage, {}, Modifier, ttsManager, prayers, onOpenPrayer, showBack = false)
                     }
                 }
             }
@@ -711,7 +770,7 @@ fun SaintsScreenBase(
     } else if (selected != null) {
         val back = { if (onExitContext != null && selectedKey == initialKey) onExitContext() else selectedKey = null }
         AppBackHandler { back() }
-        SaintDetail(selected, currentLanguage, { back() }, modifier, ttsManager)
+        SaintDetail(selected, currentLanguage, { back() }, modifier, ttsManager, prayers, onOpenPrayer)
     } else {
         SaintsList(filters, profiles, world, all, currentLanguage, { selectedKey = it }, modifier,
             startAtToday = initialKey == null && (saintsStartMonthForTests == null || saintsStartDateForTests != null))
@@ -724,12 +783,14 @@ fun SaintsScreen(
     modifier: Modifier = Modifier,
     ttsManager: com.example.data.audio.LiturgicalTtsManager? = null,
     initialKey: String? = null,
-    onExitContext: (() -> Unit)? = null
+    onExitContext: (() -> Unit)? = null,
+    prayers: List<VaticanPrayer> = emptyList(),
+    onOpenPrayer: ((String) -> Unit)? = null
 ) {
     if (appWindowClass() == AppWindowClass.LandscapePhone) {
-        SaintsScreenLandscape(currentLanguage, modifier, ttsManager, initialKey, onExitContext)
+        SaintsScreenLandscape(currentLanguage, modifier, ttsManager, initialKey, onExitContext, prayers, onOpenPrayer)
     } else {
-        SaintsScreenBase(currentLanguage, modifier, ttsManager, initialKey, onExitContext)
+        SaintsScreenBase(currentLanguage, modifier, ttsManager, initialKey, onExitContext, prayers, onOpenPrayer)
     }
 }
 

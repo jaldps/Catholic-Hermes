@@ -1,6 +1,10 @@
 package com.example
 
 import android.app.Application
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import java.io.File
+import org.robolectric.shadows.ShadowDialog
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.runtime.CompositionLocalProvider
@@ -224,5 +228,68 @@ class SearchUiTest {
         compose.onNodeWithTag("search_result_prayer_our_father").assertExists()
         type("John 3:16")
         waitFor("search_result_reference_bible_joh_3_16")
+    }
+
+    private fun capture(name: String, sheet: Boolean = true) {
+        if (System.getProperty("audit.capture") != "true") return
+        if (!sheet) {
+            compose.waitUntil(10_000) {
+                compose.runOnUiThread { androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications() }
+                compose.onAllNodesWithTag("saint_portrait").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onNodeWithTag("saint_portrait").assertIsDisplayed()
+        }
+        compose.waitForIdle()
+        compose.runOnIdle {
+            val host = compose.activity.window.decorView
+            val view = if (sheet) checkNotNull(ShadowDialog.getLatestDialog()?.window).decorView else host
+            val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+            try {
+                val canvas = Canvas(bitmap)
+                if (sheet) host.draw(canvas)
+                view.draw(canvas)
+                val file = File("build/screenshots/s01/$name.png")
+                file.parentFile!!.mkdirs()
+                file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            } finally { bitmap.recycle() }
+        }
+    }
+
+    @Test fun prayingFromASaintKeepsTheProfileAndTheSearchOnBothVisits() {
+        launch()
+        openFromToday()
+        type("Rita de Casia")
+        val result = "search_result_saint_rita_of_cascia_religious"
+        waitForGroup(result)
+        compose.onNodeWithTag(result).performClick()
+        waitFor("saint_pray")
+        capture("rita", sheet = false)
+        repeat(2) {
+            compose.onNodeWithTag("saint_pray").assertIsDisplayed().performClick()
+            waitFor("prayer_detail_prayer_to_st_rita")
+            back()
+            waitFor("saint_pray")
+            compose.onNodeWithTag("saint_detail").assertIsDisplayed()
+        }
+        back()
+        waitForGroup(result)
+    }
+
+    @Test fun prayerChoicesFollowTheSaintAndUseTheRealReader() {
+        launch()
+        openFromToday()
+        type("tomas aquino")
+        val result = "search_result_saint_thomas_aquinas_priest"
+        waitForGroup(result)
+        compose.onNodeWithTag(result).performClick()
+        waitFor("saint_pray")
+        compose.onNodeWithTag("saint_pray").performClick()
+        waitFor("saint_prayer_choices")
+        capture("aquino")
+        compose.onNodeWithTag("saint_prayer_thomas_before_study").performScrollTo().performClick()
+        waitFor("prayer_detail_thomas_before_study")
+        back()
+        waitFor("saint_pray")
+        compose.onNodeWithTag("saint_prayer_choices").assertDoesNotExist()
     }
 }
