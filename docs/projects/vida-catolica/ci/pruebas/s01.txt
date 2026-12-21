@@ -1,0 +1,3 @@
+com.example.SaintPrayerTest
+com.example.SearchUiTest.prayingFromASaintKeepsTheProfileAndTheSearchOnBothVisits
+com.example.SearchUiTest.prayerChoicesFollowTheSaintAndUseTheRealReader

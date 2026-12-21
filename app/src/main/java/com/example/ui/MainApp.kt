@@ -1032,7 +1032,7 @@ fun MainApp(
                         onOpenGuidedChaplet = { openRosary(1) },
                         onOpenOtherChaplets = { openRosary(2) },
                         onOpenChapletById = { id -> com.example.ui.screens.ChapletLaunch.request(id); openRosary(2) },
-                        onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.MY_PATH, AppDestination.BOOKMARKS, AppDestination.HOME)) ({ pop() }) else null,
+                        onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.MY_PATH, AppDestination.BOOKMARKS, AppDestination.HOME, AppDestination.SAINTS)) ({ pop() }) else null,
                         onOpenConfession = { go(AppDestination.CONFESSION) },
                         onOpenTemptationGuides = {
                             // A03 (V01): Back from Tentaciones returns to Orar, where the person came from, not to a hub never opened.
@@ -1111,6 +1111,19 @@ fun MainApp(
 
                     AppDestination.SAINTS -> com.example.ui.screens.SaintsScreen(
                         currentLanguage, ttsManager = ttsManager, initialKey = saintsInitialKey,
+                        prayers = repository.vaticanPrayers,
+                        onOpenPrayer = { id ->
+                            // Push even though Orar is a tab. Preserve the origin key for the
+                            // Saints SaveableStateProvider and discard only the consumed prayer.
+                            prayersInitialPrayerId = id
+                            prayersInitialTab = com.example.ui.screens.PrayersSegment.PRAYERS
+                            prayersInitialNightTab = 0
+                            prayersInitialNovenaId = null
+                            prayersInitialNovenaDay = null
+                            screenStateHolder.removeState(prayersStateKey())
+                            stackNames = (stack + current).joinToString(",") { it.name }
+                            currentName = AppDestination.PRAYERS.name
+                        },
                         onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.HOME) && saintsInitialKey != null) ({ pop() }) else null
                     )
 
