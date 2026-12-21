@@ -29,7 +29,7 @@ import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 import kotlinx.coroutines.launch
 
-private fun AppLanguage.tr(es: String, en: String, pt: String) = LocalizedText(es, en, pt).get(this)
+private fun AppLanguage.mercyTr(es: String, en: String, pt: String) = LocalizedText(es, en, pt).get(this)
 
 /**
  * A05: the Divine Mercy page's private invitation, read from the person's own reminder choice. It never stores
@@ -91,59 +91,59 @@ internal fun MercyNovenaInvitationCard(
     val last = feastLabel(window.lastDay.month, window.lastDay.day, language)
     val phase = MercyNovenaInvitation.phase(today, window)
     Column(modifier.testTag("mercy_invitation")) {
-        PrayerSectionHeader(language.tr("Preparación opcional", "Optional preparation", "Preparação opcional"))
+        PrayerSectionHeader(language.mercyTr("Preparación opcional", "Optional preparation", "Preparação opcional"))
         AppCard(Modifier.padding(horizontal = design.spacing.gutter)) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(novenaTitle, style = styles.headline, color = p.textPrimary, modifier = Modifier.semantics { heading() })
-                Text(language.tr(
+                Text(language.mercyTr(
                     "Del Viernes Santo, $start, al sábado $last, víspera del Domingo de la Divina Misericordia.",
                     "From Good Friday, $start, to Saturday, $last, the eve of Divine Mercy Sunday.",
                     "Da Sexta-feira Santa, $start, ao sábado, $last, véspera do Domingo da Divina Misericórdia."
                 ), style = styles.body, color = p.textPrimary, modifier = Modifier.testTag("mercy_invitation_window"))
                 Text(when (phase) {
-                    Phase.BEFORE -> language.tr(
+                    Phase.BEFORE -> language.mercyTr(
                         "El Viernes Santo, lo primero es la celebración de la Pasión del Señor.",
                         "On Good Friday, the celebration of the Lord's Passion comes first.",
                         "Na Sexta-feira Santa, em primeiro lugar está a celebração da Paixão do Senhor.")
-                    Phase.GOOD_FRIDAY -> language.tr(
+                    Phase.GOOD_FRIDAY -> language.mercyTr(
                         "Hoy es Viernes Santo: lo primero es la celebración de la Pasión del Señor. Si quieres, puedes empezar hoy la novena.",
                         "Today is Good Friday: the celebration of the Lord's Passion comes first. If you wish, you can begin the novena today.",
                         "Hoje é Sexta-feira Santa: em primeiro lugar está a celebração da Paixão do Senhor. Se quiser, pode começar hoje a novena.")
-                    Phase.UNDERWAY -> language.tr(
+                    Phase.UNDERWAY -> language.mercyTr(
                         "Comenzó el Viernes Santo. Si quieres, puedes empezarla hoy: ningún día se marca solo.",
                         "It began on Good Friday. If you wish, you can begin it today: no day is marked for you.",
                         "Começou na Sexta-feira Santa. Se quiser, pode começá-la hoje: nenhum dia é marcado sozinho.")
                 }, style = styles.body, color = p.textPrimary, modifier = Modifier.testTag("mercy_invitation_phase_${phase.name.lowercase()}"))
-                Text(language.tr(
+                Text(language.mercyTr(
                     "Así lo indica el Diario de santa Faustina (n. 1209). Es una devoción privada y voluntaria, no una fiesta ni un precepto, y puedes rezarla en cualquier otro momento.",
                     "So says St Faustina's Diary (no. 1209). It is a private, voluntary devotion, not a feast or a precept, and you may pray it at any other time.",
                     "Assim indica o Diário de santa Faustina (n. 1209). É uma devoção particular e voluntária, não uma festa nem um preceito, e você pode rezá-la em qualquer outro momento."
                 ), style = styles.footnote, color = p.textSecondary)
                 if (MercyNovenaInvitation.canRemind(today, window)) {
                     if (chosen) {
-                        Text(language.tr(
+                        Text(language.mercyTr(
                             "Te lo recordaremos el Viernes Santo, $start, a las $timeLabel.",
                             "We'll remind you on Good Friday, $start, at $timeLabel.",
                             "Vamos lembrar você na Sexta-feira Santa, $start, às $timeLabel."
                         ), style = styles.callout, color = p.textPrimary, modifier = Modifier.testTag("mercy_invitation_reminder_on"))
-                        if (notificationsOff) Text(language.tr(
+                        if (notificationsOff) Text(language.mercyTr(
                             "Las notificaciones de la app están desactivadas: actívalas para recibirlo.",
                             "The app's notifications are off: turn them on to receive it.",
                             "As notificações do app estão desativadas: ative-as para recebê-lo."
                         ), style = styles.footnote, color = p.textSecondary, modifier = Modifier.testTag("mercy_invitation_notifications_off"))
                         AppSecondaryCapsule(
-                            label = language.tr("Cancelar recordatorio", "Cancel reminder", "Cancelar lembrete"),
+                            label = language.mercyTr("Cancelar recordatorio", "Cancel reminder", "Cancelar lembrete"),
                             onClick = onCancel, enabled = choiceAvailable, fillWidth = true, tag = "mercy_invitation_cancel"
                         )
                     } else {
                         AppSecondaryCapsule(
-                            label = language.tr("Recordármelo el Viernes Santo", "Remind me on Good Friday", "Lembrar-me na Sexta-feira Santa"),
+                            label = language.mercyTr("Recordármelo el Viernes Santo", "Remind me on Good Friday", "Lembrar-me na Sexta-feira Santa"),
                             onClick = onRemind, enabled = choiceAvailable, fillWidth = true, tag = "mercy_invitation_remind"
                         )
                     }
                 }
                 AppTextButton(
-                    language.tr("Abrir la novena", "Open the novena", "Abrir a novena"),
+                    language.mercyTr("Abrir la novena", "Open the novena", "Abrir a novena"),
                     onOpenNovena, Modifier.testTag("mercy_invitation_open")
                 )
             }
