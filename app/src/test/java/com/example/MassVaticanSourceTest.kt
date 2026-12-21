@@ -1,6 +1,10 @@
 package com.example
 
 import android.app.Application
+import androidx.compose.runtime.mutableStateOf
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.snapshots.Snapshot
@@ -8,7 +12,6 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.activity.compose.setContent
 import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.hasTestTag
@@ -59,9 +62,12 @@ class MassVaticanSourceTest {
     private fun feed() = javaClass.classLoader!!.getResourceAsStream("vaticangospel_es.rss.xml")!!
         .bufferedReader().use { it.readText() }
 
-    private fun launch(rules: CalendarRules, loader: ReadingsLoader, api: MassApiLoader? = null, fontScale: Float = 1f) {
+    private fun launch(
+        rules: CalendarRules, loader: ReadingsLoader, api: MassApiLoader? = null, fontScale: Float = 1f,
+        language: AppLanguage = AppLanguage.ES
+    ) {
         val repo = CatholicDataRepository(ApplicationProvider.getApplicationContext<Application>())
-            .apply { applyPersistedLanguage(AppLanguage.ES) }.also { repository = it }
+            .apply { applyPersistedLanguage(language) }.also { repository = it }
         val date = CalendarDate(2026, 5, 17)
         repo.applyCalendarRules(rules)
         compose.setContent {
@@ -71,8 +77,9 @@ class MassVaticanSourceTest {
                         header = {},
                         reading = repo.getMassReading(date),
                         date = date,
+                        rules = rules,
                         calendarMatches = repo.vaticanCalendarMatches(date, rules),
-                        currentLanguage = AppLanguage.ES,
+                        currentLanguage = language,
                         speech = SpeechQueue(null),
                         contentPadding = androidx.compose.foundation.layout.PaddingValues()
                     )
@@ -86,29 +93,131 @@ class MassVaticanSourceTest {
         c()
     }
 
-    private val ok: ReadingsLoader = { _, _ -> VaticanGospelFetcher().parse(feed(), "2026-10-31") }
-
-    @Test fun mismatchingTransfersStillShowVaticanReadingsWithLocalNote() {
-        launch(CalendarRules(ascensionOnSunday = true), ok)
-        await { compose.onAllNodesWithTag("mass_local_note").fetchSemanticsNodes().isNotEmpty() }
-        await { compose.onAllNodesWithText("Filipenses 1, 18-26", substring = true).fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag("mass_local_selection").performClick()
-        compose.waitForIdle()
-        compose.onNodeWithTag("daily_missal_screen").performScrollToNode(androidx.compose.ui.test.hasTestTag("mass_source_attribution"))
-        compose.onNodeWithTag("mass_source_attribution").assertIsDisplayed()
+    // The October RSS fixture belongs to a different day. Use dated test doubles here.
+    private val ok: ReadingsLoader = { lang, day ->
+        ReadingsResult.Success(com.example.data.news.VaticanDailyReadings(
+            "", "", "https://www.vaticannews.va/", listOf(
+                MassSection("Primera lectura", "Hch 1,12-14", "A"),
+                MassSection("Evangelio", "Jn 17,1-11", "B")
+            ), commentary = "Comentario de prueba", isoDate = day, language = lang
+        ))
     }
 
-    private val alternate: MassApiLoader = { _, _ ->
+    @Test fun changingLanguageDoesNotPublishALateGospelFromThePreviousRequest() {
+        val repo = CatholicDataRepository(ApplicationProvider.getApplicationContext<Application>()).also { repository = it }
+        val date = CalendarDate(2026, 5, 17)
+        val lang = mutableStateOf(AppLanguage.ES)
+        val started = CompletableDeferred<Unit>()
+        val release = CompletableDeferred<Unit>()
+        val loader: ReadingsLoader = { language, day ->
+            if (language == AppLanguage.ES) {
+                started.complete(Unit)
+                withContext(NonCancellable) { release.await() }
+            }
+            val body = if (language == AppLanguage.ES) "ES-late" else "EN-current"
+            ReadingsResult.Success(com.example.data.news.VaticanDailyReadings(
+                "", "", "", listOf(MassSection("First Reading", "Acts 1:12-14", "A"),
+                    MassSection("Gospel", "John 17:1-11", body)), isoDate = day, language = language
+            ))
+        }
+        compose.setContent {
+            SanctaFidesTheme(designLanguage = "LUMEN", darkModeSetting = "LIGHT", reduceMotion = true) {
+                CompositionLocalProvider(LocalInspectionMode provides true, LocalReadingsLoader provides loader) {
+                    DailyMissalView(header = {}, reading = repo.emptyMassReading(date), date = date,
+                        calendarMatches = true, currentLanguage = lang.value, speech = SpeechQueue(null),
+                        contentPadding = androidx.compose.foundation.layout.PaddingValues(), gospelStore = repo.massGospels)
+                }
+            }
+        }
+        val key = com.example.data.news.MassSelectionKey(date, CalendarRules(), AppLanguage.EN, null,
+            com.example.data.news.MassReadingPreference.VATICAN)
+        try {
+            await { started.isCompleted }
+            compose.runOnIdle { lang.value = AppLanguage.EN }
+            await { repo.massGospels.read(key)?.text == "EN-current" }
+        } finally {
+            release.complete(Unit)
+        }
+        compose.waitForIdle()
+        org.junit.Assert.assertEquals("EN-current", repo.massGospels.read(key)?.text)
+    }
+
+    // Opt-in evidence of the affected part of the reader (no main app navigation in this fixture).
+    private fun captureTransfer(language: AppLanguage) {
+        if (System.getProperty("audit.capture") != "true") return
+        compose.runOnIdle {
+            val view = compose.activity.window.decorView
+            val bitmap = android.graphics.Bitmap.createBitmap(view.width, view.height, android.graphics.Bitmap.Config.ARGB_8888)
+            try {
+                view.draw(android.graphics.Canvas(bitmap))
+                val file = java.io.File("build/screenshots/m01/${language.code}_transfer.png")
+                file.parentFile!!.mkdirs()
+                file.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+            } finally {
+                bitmap.recycle()
+            }
+        }
+    }
+
+    @Test fun retryReplacesAnIncompatibleEnglishFeed() = retryTransfer(AppLanguage.EN, "Acts 1:12-14", "John 17:1-11")
+    @Test fun retryReplacesAnIncompatiblePortugueseFeed() = retryTransfer(AppLanguage.PT, "At 1,12-14", "Jo 17,1-11")
+
+    private fun retryTransfer(language: AppLanguage, first: String, gospel: String) {
+        var calls = 0
+        val english = language == AppLanguage.EN
+        val loader: ReadingsLoader = { lang, day ->
+            calls++
+            val sections = listOf(
+                MassSection(if (english) "First Reading" else "Primeira Leitura",
+                    if (calls == 1) first else if (english) "Acts 1:1-11" else "At 1,1-11", "A"),
+                MassSection(if (english) "Gospel" else "Evangelho",
+                    if (calls == 1) gospel else if (english) "Mt 28:16-20" else "Mt 28,16-20", "B")
+            )
+            ReadingsResult.Success(com.example.data.news.VaticanDailyReadings(
+                "", "", "", sections, isoDate = day, language = lang))
+        }
+        launch(CalendarRules(ascensionOnSunday = true), loader, language = language)
+        val mass = compose.onNodeWithTag("daily_missal_screen")
+        await { runCatching { mass.performScrollToNode(hasTestTag("mass_conflict")) }.isSuccess }
+        captureTransfer(language)
+        mass.performScrollToNode(hasTestTag("mass_retry"))
+        compose.onNodeWithTag("mass_retry").performClick()
+        await { calls == 2 }
+        mass.performScrollToNode(androidx.compose.ui.test.hasText(if (english) "Mt 28:16-20" else "Mt 28,16-20"))
+        mass.performScrollToNode(hasTestTag("mass_source_selector"))
+        assertTrue(compose.onAllNodesWithTag("mass_conflict").fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test fun wrongDayCannotSupplyEitherTheReadingsOrTheCommentary() {
+        launch(CalendarRules(), { _, _ -> VaticanGospelFetcher().parse(feed(), "2026-10-31") })
+        val mass = compose.onNodeWithTag("daily_missal_screen")
+        await { runCatching { mass.performScrollToNode(hasTestTag("mass_conflict")) }.isSuccess }
+        mass.performScrollToNode(hasTestTag("mass_pope_words_unavailable"))
+        compose.onNodeWithTag("mass_pope_words_unavailable").assertIsDisplayed()
+    }
+
+    @Test fun mismatchingTransfersShowTheIncludedSelectionAndKeepTheExternalSource() {
+        launch(CalendarRules(ascensionOnSunday = true), ok)
+        val mass = compose.onNodeWithTag("daily_missal_screen")
+        await { runCatching { mass.performScrollToNode(hasTestTag("mass_conflict")) }.isSuccess }
+        captureTransfer(AppLanguage.ES)
+        mass.performScrollToNode(hasTestTag("mass_source_note"))
+        compose.onNodeWithText("Selecciones bíblicas incluidas", substring = true).assertIsDisplayed()
+        mass.performScrollToNode(hasTestTag("missal_open_vatican"))
+        compose.onNodeWithTag("missal_open_vatican").assertIsDisplayed()
+    }
+
+    private val alternate: MassApiLoader = { _, day ->
         ApiMassReadings(MassReadingsProvider.LECTURAS_DEL_DIA, "Misa de prueba", "https://lecturasdeldia.org/", listOf(
             MassSection("Primera lectura", "Hch 1, 1-11", "Primera lectura de prueba"),
             MassSection("Salmo responsorial", "Sal 46, 2-3", "Salmo de prueba"),
             MassSection("Segunda lectura", "Ef 1, 17-23", "Segunda lectura de prueba"),
             MassSection("Evangelio", "Mt 28, 16-20", "Evangelio de prueba")
-        ))
+        ), isoDate = day)
     }
 
     @Test fun firstSourceFailsAndAlternativeShowsItsOwnCalendar() {
-        launch(CalendarRules(), { _, _ -> ReadingsResult.Failure("test offline") }, alternate)
+        launch(CalendarRules(ascensionOnSunday = true), { _, _ -> ReadingsResult.Failure("test offline") }, alternate)
         val mass = compose.onNodeWithTag("daily_missal_screen")
         await { runCatching { mass.performScrollToNode(hasTestTag("mass_source_note")) }.isSuccess }
         compose.onNodeWithText("Calendario de España · Lecturas del Día").assertIsDisplayed()
@@ -140,12 +249,14 @@ class MassVaticanSourceTest {
 
     @Test fun matchingCalendarShowsNoLocalNote() {
         launch(CalendarRules(), ok)
-        await { compose.onAllNodesWithText("Filipenses 1, 18-26", substring = true).fetchSemanticsNodes().isNotEmpty() }
+        val mass = compose.onNodeWithTag("daily_missal_screen")
+        await { runCatching { mass.performScrollToNode(androidx.compose.ui.test.hasText("Hch 1,12-14", substring = true)) }.isSuccess }
+        mass.performScrollToNode(hasTestTag("mass_source_selector"))
         assertTrue(compose.onAllNodesWithTag("mass_local_note").fetchSemanticsNodes().isEmpty())
     }
 
     private fun verifyJumpSelection(scale: Float) {
-        launch(CalendarRules(), { _, _ -> ReadingsResult.Failure("fixture: Vatican unavailable") }, alternate, scale)
+        launch(CalendarRules(ascensionOnSunday = true), { _, _ -> ReadingsResult.Failure("fixture: Vatican unavailable") }, alternate, scale)
         await { compose.onAllNodesWithTag("missal_jump_picker").fetchSemanticsNodes().isNotEmpty() }
         val picker = compose.onNodeWithTag("missal_jump_picker")
         val labels = listOf("1.ª lectura", "Salmo", "2.ª lectura", "Evangelio")

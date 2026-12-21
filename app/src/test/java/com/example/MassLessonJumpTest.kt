@@ -68,23 +68,24 @@ class MassLessonJumpTest {
     }
 
     private val labels = listOf("1.ª lectura", "Salmo", "2.ª lectura", "Evangelio")
-    private val citations = listOf("Hch 1, 1-11", "Sal 46, 2-3", "Ef 1, 17-23", "Mt 28, 16-20")
+    private var citations = listOf("Hch 1, 1-11", "Sal 46, 2-3", "Ef 1, 17-23", "Mt 28, 16-20")
 
     // Long first three readings; a short Gospel that cannot reach the top (the scroll clamps at the end).
-    private val longReadings: MassApiLoader = { _, _ ->
+    private val longReadings: MassApiLoader = { _, day ->
         ApiMassReadings(MassReadingsProvider.LECTURAS_DEL_DIA, "Misa de prueba", "https://lecturasdeldia.org/", listOf(
             MassSection("Primera lectura", citations[0], "Texto de prueba de la primera lectura. ".repeat(150)),
             MassSection("Salmo responsorial", citations[1], "Texto de prueba del salmo. ".repeat(150)),
             MassSection("Segunda lectura", citations[2], "Texto de prueba de la segunda lectura. ".repeat(150)),
             MassSection("Evangelio", citations[3], "Evangelio de prueba.")
-        ))
+        ), isoDate = day)
     }
     private val vaticanOffline: ReadingsLoader = { _, _ -> ReadingsResult.Failure("fixture: Vatican unavailable") }
 
     private fun launch(date: CalendarDate) {
         val repo = CatholicDataRepository(ApplicationProvider.getApplicationContext<Application>())
             .apply { applyPersistedLanguage(AppLanguage.ES) }.also { repository = it }
-        val rules = CalendarRules()
+        val rules = CalendarRules(ascensionOnSunday = true)
+        if (date.month == 4) citations = listOf("Ex 12, 1-8.11-14", "Sal 115, 12-13", "1 Cor 11, 23-26", "Jn 13, 1-15")
         repo.applyCalendarRules(rules)
         compose.setContent {
             SanctaFidesTheme(designLanguage = "LUMEN", darkModeSetting = "LIGHT", reduceMotion = true) {
@@ -99,6 +100,7 @@ class MassLessonJumpTest {
                         reading = repo.getMassReading(date),
                         date = date,
                         calendarMatches = repo.vaticanCalendarMatches(date, rules),
+                        rules = rules,
                         currentLanguage = AppLanguage.ES,
                         speech = SpeechQueue(null),
                         contentPadding = PaddingValues(),

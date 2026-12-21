@@ -39,6 +39,7 @@ class MassReadingsApiTest {
         val api = MassReadingsApi(client)
         val result = checkNotNull(api.load(AppLanguage.EN, sunday.toString()) { error("unused") })
         assertEquals(MassReadingsProvider.AVE, result.provider)
+        assertEquals(sunday.toString(), result.isoDate)
         assertEquals("World English Bible", result.edition)
         assertEquals("https://bible.usccb.org/bible/readings/120626.cfm", result.link)
         assertEquals(listOf("First Reading", "Responsorial Psalm", "Second Reading", "Gospel"), result.sections.map { it.heading })
@@ -73,6 +74,29 @@ class MassReadingsApiTest {
         assertFalse(result.sections.any { "Source passage" in it.text })
         assertNull(MassReadingsApi.spanish(html.replace("data-date=\"2026-12-06\"", "data-date=\"2026-12-07\""), sunday) { null })
         assertNull(MassReadingsApi.spanish(html.replace("/2026/12/06/", "/2026/12/07/"), sunday) { null })
+        assertNull(MassReadingsApi.spanish("<html lang=\"en\">$html</html>", sunday) { null })
+    }
+
+    @Test
+    fun keepsDatedCitationsWhenThePassagesAreUnavailable() = runTest {
+        val html = """
+            <html lang="es-ES">
+                <link rel="canonical" href="https://lecturasdeldia.org/2026/12/06/">
+                <article data-date="2026-12-06"><h1>II Domingo de Adviento</h1><section class="readings">
+                    ${spanishHeader("primera", "Primera Lectura", "Is 40, 1-5")}
+                    ${spanishHeader("salmo", "Salmo Responsorial", "Sal 84, 9-10")}
+                    ${spanishHeader("evangelio", "Evangelio", "Mc 1, 1-8")}
+                </section></article>
+            </html>
+        """.trimIndent()
+        val client = OkHttpClient.Builder().addInterceptor { chain ->
+            Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1)
+                .code(200).message("OK").body(html.toResponseBody()).build()
+        }.build()
+        val readings = checkNotNull(MassReadingsApi(client).load(AppLanguage.ES, sunday.toString()) { null })
+        assertEquals(sunday.toString(), readings.isoDate)
+        assertEquals(listOf("Is 40, 1-5", "Sal 84, 9-10", "Mc 1, 1-8"), readings.sections.map { it.citation })
+        assertFalse(readings.sections.any { it.text.isNotBlank() })
     }
 
     @Test

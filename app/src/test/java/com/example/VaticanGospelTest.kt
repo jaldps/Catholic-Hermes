@@ -31,6 +31,10 @@ class VaticanGospelTest {
         val es = readings("es")
         assertTrue(es.link, es.link.endsWith("/2026/10/31.html"))
         assertTrue(es.title, es.title.contains("31 octubre 2026"))
+        assertEquals("2026-10-31", es.isoDate)
+        assertEquals(AppLanguage.ES, es.language)
+        assertEquals(AppLanguage.EN, readings("en").language)
+        assertEquals(AppLanguage.PT, readings("pt").language)
     }
 
     @Test
@@ -89,8 +93,39 @@ class VaticanGospelTest {
         assertTrue(VaticanGospelFetcher().parse(wrongPath, "2026-10-31") is ReadingsResult.Failure)
     }
 
+    @Test
+    fun exactDayFromAnotherLanguageCannotSatisfyTheRequestedLanguage() = runBlocking {
+        val fetcher = VaticanGospelFetcher(rawLoader = { feed("en") })
+        assertTrue(fetcher.today(AppLanguage.ES, "2026-10-31") is ReadingsResult.Failure)
+        val mislabelled = feed("en").replace("/en/word-of-the-day/", "/es/evangelio-de-hoy/")
+        assertTrue(fetcher.parse(mislabelled, "2026-10-31", AppLanguage.ES) is ReadingsResult.Failure)
+    }
+
     private val requestedDay = "2026-12-01"
     private val datedUrl = "https://www.vaticannews.va/es/evangelio-de-hoy/2026/12/01.html"
+
+    @Test
+    fun preservesReferencesWhenNoTextIsProvided() {
+        val xml = """
+            <rss><channel><item><link>$datedUrl</link><description><![CDATA[
+                <p>Isaías 11, 1-10</p>
+                <p>Lucas 10, 21-24</p>
+            ]]></description></item></channel></rss>
+        """.trimIndent()
+        val result = VaticanGospelFetcher().parse(xml, requestedDay) as ReadingsResult.Success
+        assertEquals(listOf("Isaías 11, 1-10", "Lucas 10, 21-24"), result.readings.sections.map { it.citation })
+        assertTrue(result.readings.sections.all { it.text.isEmpty() })
+    }
+
+    @Test
+    fun preservesTextlessReferencesWithinAReadingHeading() {
+        val (sections, _) = VaticanGospelFetcher.split(
+            "<p>A reading from the Letter of Saint Paul to the Philippians<br />1:18b-26</p>",
+            AppLanguage.EN
+        )
+        assertTrue(sections.single().heading.endsWith("1:18b-26"))
+        assertTrue(sections.single().text.isEmpty())
+    }
 
     private fun page(canonical: String) = """
         <link rel="canonical" href="$canonical">
@@ -113,6 +148,8 @@ class VaticanGospelTest {
         val result = fetcher.today(AppLanguage.ES, requestedDay) as ReadingsResult.Success
         assertTrue(result.readings.sections.isEmpty())
         assertEquals(datedUrl, result.readings.link)
+        assertEquals(requestedDay, result.readings.isoDate)
+        assertEquals(AppLanguage.ES, result.readings.language)
         assertEquals("Una oración de confianza.\n\nPapa Benedicto XVI, 7 de diciembre de 2011", result.readings.commentary)
     }
 
