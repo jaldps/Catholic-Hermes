@@ -10,10 +10,25 @@ import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
 import java.io.InputStream
 
 /**
+ * What a suggestion promises beyond its screen. Without one, the suggestion opens its [OnboardingSuggestion.destination]
+ * as a whole («Explorar oraciones», «Leer la Biblia»); with one, it opens that very thing, and the destination stays as
+ * the way out when the thing is unavailable.
+ */
+sealed interface OnboardingTarget {
+    /** One prayer of the prayer catalog, by its id; the destination is `PRAYERS`. */
+    data class Prayer(val id: String) : OnboardingTarget
+    /** The Gospel of the day's Mass, as the Mass page shows it; the destination is `BIBLE`. */
+    data object DailyGospel : OnboardingTarget
+}
+
+/**
  * One reviewed suggestion of the welcome profiles. [destination] is the name of an `AppDestination`; the data layer
  * keeps it as text and the screen resolves it, so a stale name can never crash navigation.
  */
-data class OnboardingSuggestion(val id: String, val destination: String, val minutes: Int, val title: LocalizedText, val why: LocalizedText)
+data class OnboardingSuggestion(
+    val id: String, val destination: String, val minutes: Int, val title: LocalizedText, val why: LocalizedText,
+    val target: OnboardingTarget? = null
+)
 
 /** A welcome profile: [index] is the value `BeginnerJourneyStore` keeps (0 exploring, 1 returning, 2 practicing). */
 data class OnboardingProfile(
@@ -24,8 +39,10 @@ data class OnboardingProfile(
     val suggestions: List<OnboardingSuggestion>
 )
 
+internal data class RawOnboardingTarget(val type: String? = null, val id: String? = null)
 internal data class RawOnboardingSuggestion(
-    val id: String? = null, val destination: String? = null, val minutes: Int? = null, val title: RawLT? = null, val why: RawLT? = null
+    val id: String? = null, val destination: String? = null, val minutes: Int? = null, val title: RawLT? = null, val why: RawLT? = null,
+    val target: RawOnboardingTarget? = null
 )
 internal data class RawOnboardingProfile(
     val id: String? = null, val index: Int? = null, val welcome: RawLT? = null, val description: RawLT? = null,
@@ -38,6 +55,18 @@ class OnboardingCatalog(private val open: () -> InputStream) {
     companion object {
         const val FILE = "profiles.json"
         val MINUTES = listOf(2, 5, 10)
+        /** The target types the asset may name, and the destination each one belongs to. */
+        private val TARGET_DESTINATIONS = mapOf("prayer" to "PRAYERS", "daily_gospel" to "BIBLE")
+
+        /**
+         * The catalog validator for targets that live in another catalog: the ids of the suggestions whose prayer is not
+         * among [prayerIds]. Such a suggestion still opens its destination; the screen logs it as it falls back.
+         */
+        fun unavailableTargets(profiles: List<OnboardingProfile>, prayerIds: Set<String>): List<String> =
+            profiles.flatMap { it.suggestions }.filter { s ->
+                val target = s.target
+                target is OnboardingTarget.Prayer && target.id !in prayerIds
+            }.map { it.id }
         @Volatile private var assets: AssetManager? = null
         /** Test hook: replaces [default] while set. */
         @Volatile internal var override: OnboardingCatalog? = null
@@ -70,7 +99,8 @@ class OnboardingCatalog(private val open: () -> InputStream) {
                     destination = requireNotNull(s.destination?.takeIf { it.matches(Regex("[A-Z][A-Z0-9_]{1,40}")) }),
                     minutes = requireNotNull(s.minutes?.takeIf { it in MINUTES }),
                     title = s.title.text(),
-                    why = s.why.text()
+                    why = s.why.text(),
+                    target = s.target?.let { t -> parseTarget(t, s.destination) }
                 )
             }
             require(suggestions.isNotEmpty() && suggestions.map { it.id }.distinct().size == suggestions.size)
@@ -83,6 +113,16 @@ class OnboardingCatalog(private val open: () -> InputStream) {
         require(profiles.map { it.index }.distinct().size == profiles.size && profiles.map { it.id }.distinct().size == profiles.size)
         require(profiles.flatMap { it.suggestions }.map { it.id }.let { it.distinct().size == it.size })
         return profiles.sortedBy { it.index }
+    }
+
+    /** A target must be a known type, belong to the suggestion's destination and carry an id only when it needs one. */
+    private fun parseTarget(raw: RawOnboardingTarget, destination: String?): OnboardingTarget {
+        val type = requireNotNull(raw.type)
+        require(TARGET_DESTINATIONS[type] == destination)
+        return when (type) {
+            "prayer" -> OnboardingTarget.Prayer(requireNotNull(raw.id?.takeIf { it.matches(Regex("[a-z0-9_]{1,80}")) }))
+            else -> { require(raw.id == null); OnboardingTarget.DailyGospel }
+        }
     }
 
     /**

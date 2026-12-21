@@ -17,6 +17,7 @@
         {
           "id": "exploring_gospel",
           "destination": "BIBLE",
+          "target": { "type": "daily_gospel" },
           "minutes": 2,
           "title": {
             "es": "El Evangelio de hoy",
@@ -32,6 +33,7 @@
         {
           "id": "exploring_our_father",
           "destination": "PRAYERS",
+          "target": { "type": "prayer", "id": "our_father" },
           "minutes": 2,
           "title": {
             "es": "Rezar el Padrenuestro",
@@ -123,6 +125,7 @@
         {
           "id": "returning_gospel",
           "destination": "BIBLE",
+          "target": { "type": "daily_gospel" },
           "minutes": 2,
           "title": {
             "es": "El Evangelio de hoy",
@@ -138,6 +141,7 @@
         {
           "id": "returning_our_father",
           "destination": "PRAYERS",
+          "target": { "type": "prayer", "id": "our_father" },
           "minutes": 2,
           "title": {
             "es": "Volver al Padrenuestro",
@@ -229,6 +233,7 @@
         {
           "id": "practicing_gospel",
           "destination": "BIBLE",
+          "target": { "type": "daily_gospel" },
           "minutes": 2,
           "title": {
             "es": "Lectura del Evangelio",
