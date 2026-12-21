@@ -1029,6 +1029,7 @@ fun MainApp(
                         initialNightOfficeTab = prayersInitialNightTab,
                         onOpenRosary = { openRosary(0) },
                         onOpenNovenaRosary = { openRosary(0, preserveNovenaContext = true) },
+                        onOpenNovenaChaplet = { openRosary(1, preserveNovenaContext = true) },
                         onOpenGuidedChaplet = { openRosary(1) },
                         onOpenOtherChaplets = { openRosary(2) },
                         onOpenChapletById = { id -> com.example.ui.screens.ChapletLaunch.request(id); openRosary(2) },

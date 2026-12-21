@@ -21,6 +21,8 @@ import com.example.data.persistence.PersonalDataCommands
 import com.example.data.reminders.ReminderStore
 import com.example.data.repository.NovenaCatalog
 import com.example.data.repository.dayNumbers
+import com.example.ui.screens.mercyIntentionDay
+import com.example.ui.screens.mercyIntentionText
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -200,5 +202,30 @@ class MercyNovenaInvitationTest {
             assertEquals(progressBefore, dao.novenaProgressOnce())
             assertEquals(daysBefore, dao.novenaDaySnapshot().first())
         } finally { db.close() }
+    }
+
+    @Test fun combinedDayFollowsCalendarUnlessThereIsAnUnfinishedCycle() {
+        assertEquals(1, mercyIntentionDay(d(2027, 3, 25), emptySet()))
+        assertEquals(1, mercyIntentionDay(d(2026, 4, 3), emptySet()))
+        assertEquals(4, mercyIntentionDay(d(2026, 4, 6), emptySet()))
+        assertEquals(9, mercyIntentionDay(d(2027, 4, 3), emptySet()))
+        assertEquals(1, mercyIntentionDay(d(2027, 4, 4), emptySet()))
+        assertEquals(3, mercyIntentionDay(d(2026, 4, 6), setOf(1, 2, 4)))
+        assertEquals(4, mercyIntentionDay(d(2026, 4, 6), (1..9).toSet()))
+    }
+
+    @Test fun allIntentionTextsEndBeforeTheWrittenChaplet() {
+        val novena = NovenaCatalog { app.assets.open("novenas/$it") }.preload(id)
+        assertEquals(9, novena.days.size)
+        for (language in com.example.data.models.AppLanguage.entries) {
+            val heading = mapOf("en" to "Chaplet of Divine Mercy", "es" to "Coronilla de la Divina Misericordia",
+                "pt" to "Terço da Divina Misericórdia").getValue(language.code)
+            for (day in novena.days) {
+                val full = day.prayer.get(language)
+                val intention = requireNotNull(mercyIntentionText(full, language))
+                assertTrue(intention.length > 200 && full.startsWith(intention + "\n\n" + heading))
+            }
+            assertNull(mercyIntentionText("Unknown edition", language))
+        }
     }
 }

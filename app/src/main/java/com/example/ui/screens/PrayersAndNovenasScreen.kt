@@ -138,6 +138,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.liturgy.CalendarDate
+import com.example.data.notices.MercyNovenaInvitation
 import com.example.data.liturgy.CalendarRules
 import com.example.data.liturgy.LiturgicalCalendar
 import com.example.data.liturgy.LiturgicalDayInfo
@@ -316,6 +317,7 @@ fun PrayersAndNovenasScreen(
     /** Back from the prayer or novena opened by a deep link leaves to the caller rather than the list. */
     onExitContext: (() -> Unit)? = null,
     onOpenNovenaRosary: (() -> Unit)? = null,
+    onOpenNovenaChaplet: (() -> Unit)? = null,
     /** A03: «Acompañar una necesidad» opens Confession and the temptation guides where the host offers them. */
     onOpenConfession: (() -> Unit)? = null,
     onOpenTemptationGuides: (() -> Unit)? = null
@@ -335,6 +337,7 @@ fun PrayersAndNovenasScreen(
     var categoryKey by rememberSaveable { mutableStateOf<String?>(null) }
     var showHowTo by rememberSaveable { mutableStateOf(false) }
     var showOccasions by rememberSaveable { mutableStateOf(false) }
+    var mercyDay by rememberSaveable { mutableIntStateOf(0) }
     var occasionKey by rememberSaveable { mutableStateOf<String?>(null) }
     // The Corona de San Miguel row opens its chaplet; its prayer page stays reachable (search, deep links).
     val openFromList: (VaticanPrayer) -> Unit = {
@@ -429,6 +432,9 @@ fun PrayersAndNovenasScreen(
         0 -> when {
             openPrayerId != null && repository.vaticanPrayers.any { it.id == openPrayerId } ->
                 PrayersRoute.Prayer(openPrayerId!!)
+            mercyDay > 0 && occasionKey == MercyNovenaInvitation.OCCASION_KEY &&
+                novenas.any { it.id == MercyNovenaInvitation.NOVENA_ID && !it.editoriallySuspended() } ->
+                PrayersRoute.NovenaDay(MercyNovenaInvitation.NOVENA_ID, mercyDay)
             showHowTo -> PrayersRoute.HowTo
             occasionKey != null && PrayerOccasionsCatalog.default.byKey(occasionKey!!) != null ->
                 PrayersRoute.Occasion(occasionKey!!)
@@ -619,6 +625,10 @@ fun PrayersAndNovenasScreen(
                     AppBackHandler { occasionKey = null }
                     PrayerOccasionPage(
                         key = r.key,
+                        onOpenChaplet = onOpenGuidedChaplet,
+                        onPrayBoth = { today ->
+                            mercyDay = mercyIntentionDay(today, daysPrayed[MercyNovenaInvitation.NOVENA_ID].orEmpty())
+                        },
                         repository = repository,
                         currentLanguage = currentLanguage,
                         onOpenPrayer = { openFromList(it) },
@@ -706,8 +716,10 @@ fun PrayersAndNovenasScreen(
                 }
 
                 is PrayersRoute.NovenaDay -> {
+                    val combined = selectedTab == PrayersSegment.PRAYERS && r.id == MercyNovenaInvitation.NOVENA_ID
                     AppBackHandler {
-                        if (r.id == initialNovenaId && initialNovenaDay != null && onExitContext != null) onExitContext()
+                        if (combined) mercyDay = 0
+                        else if (r.id == initialNovenaId && initialNovenaDay != null && onExitContext != null) onExitContext()
                         else novenaReaderDay = 0
                     }
                     NovenaBodyContent(repository, r.id, currentLanguage) { novena ->
@@ -715,7 +727,8 @@ fun PrayersAndNovenasScreen(
                         novena = novena,
                         currentLanguage = currentLanguage,
                         activeDay = r.day,
-                        onSelectDay = { novenaReaderDay = it },
+                        onSelectDay = { if (combined) mercyDay = it else novenaReaderDay = it },
+                        onContinueChaplet = if (combined) onOpenNovenaChaplet ?: onOpenGuidedChaplet else null,
                         daysPrayed = daysPrayed[novena.id].orEmpty(),
                         currentlySpeaking = currentlySpeaking,
                         onListen = { text, title -> ttsManager.speakSingle(text, title = title) },
@@ -1605,6 +1618,8 @@ private fun PrayerOccasionsPage(
 
 @Composable
 private fun PrayerOccasionPage(
+    onPrayBoth: (CalendarDate) -> Unit,
+    onOpenChaplet: () -> Unit,
     key: String,
     repository: CatholicDataRepository,
     currentLanguage: AppLanguage,
@@ -1650,15 +1665,19 @@ private fun PrayerOccasionPage(
             )
         }
         // A05 pilot: the one private preparation invitation, on the Divine Mercy page only.
-        if (key == com.example.data.notices.MercyNovenaInvitation.OCCASION_KEY) item(key = "mercy_invitation") {
+        if (key == MercyNovenaInvitation.OCCASION_KEY) item(key = "mercy_invitation") {
             val catalog by repository.novenaCatalog.collectAsState()
-            val novenaTitle = catalog?.firstOrNull { it.id == com.example.data.notices.MercyNovenaInvitation.NOVENA_ID }
-                ?.title?.get(currentLanguage) ?: com.example.data.notices.MercyNovenaInvitation.notificationTitle.get(currentLanguage)
+            val novenaTitle = catalog?.firstOrNull { it.id == MercyNovenaInvitation.NOVENA_ID }
+                ?.title?.get(currentLanguage) ?: MercyNovenaInvitation.notificationTitle.get(currentLanguage)
             MercyNovenaInvitationSection(
+                onPrayBoth = if (catalog.orEmpty().any {
+                    it.id == MercyNovenaInvitation.NOVENA_ID && !it.editoriallySuspended()
+                }) ({ onPrayBoth(today) }) else null,
+                onOpenChaplet = onOpenChaplet,
                 today = today,
                 language = currentLanguage,
                 novenaTitle = novenaTitle,
-                onOpenNovena = { onOpenNovena(com.example.data.notices.MercyNovenaInvitation.NOVENA_ID) },
+                onOpenNovena = { onOpenNovena(MercyNovenaInvitation.NOVENA_ID) },
                 modifier = Modifier.padding(top = 12.dp)
             )
         }
@@ -2972,7 +2991,8 @@ internal fun NovenaDayView(
     onListen: (text: String, title: String) -> Unit,
     onStop: () -> Unit,
     onToggleDay: (Int) -> Unit,
-    onOpenRosary: (() -> Unit)? = null
+    onOpenRosary: (() -> Unit)? = null,
+    onContinueChaplet: (() -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
@@ -3000,15 +3020,17 @@ internal fun NovenaDayView(
         }
         return
     }
-    val prayerText = dayData.prayer.get(currentLanguage)
+    val fullPrayer = dayData.prayer.get(currentLanguage)
+    val continueChaplet = onContinueChaplet?.takeIf { novena.id == MercyNovenaInvitation.NOVENA_ID }
+    val prayerText = if (continueChaplet != null) mercyIntentionText(fullPrayer, currentLanguage) ?: fullPrayer else fullPrayer
     val editorialNote = dayData.editorialNote.get(currentLanguage).trim()
     val editorialSource = dayData.editorialSourceFor(currentLanguage)
     // Notes are footnotes: they always follow the prayer, never precede it.
     val editorialLabel = currentLanguage.pick("Nota editorial y pastoral", "Editorial and pastoral note", "Nota editorial e pastoral")
-    val sharedPrayer = novenaSharedPrayerText(prayerText, editorialLabel, editorialNote, editorialSource)
+    val sharedPrayer = novenaSharedPrayerText(fullPrayer, editorialLabel, editorialNote, editorialSource)
     // The source stores each day's prayer in both fields: the meditation is
     // shown only when it says something the prayer does not.
-    val meditation = dayData.meditation.get(currentLanguage).takeUnless { it.trim() == prayerText.trim() }.orEmpty()
+    val meditation = dayData.meditation.get(currentLanguage).takeUnless { it.trim() == fullPrayer.trim() }.orEmpty()
     val guidance = dayData.intentionGuidance.get(currentLanguage)
     val theme = dayData.theme.get(currentLanguage).trim().takeIf { it.isNotBlank() && !GenericDayTheme.matches(it) }
     val prayed = dayData.dayNumber in daysPrayed
@@ -3360,6 +3382,17 @@ internal fun NovenaDayView(
                     sectionHeading = i in writtenHeadingParagraphs, literalRefrainRanges = writtenRefrainRanges[i].orEmpty())
                 paragraphCounter(i)
                 rosaryAction(i)
+            }
+        }
+        if (continueChaplet != null) item(key = "mercy_continue") {
+            Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter, vertical = 12.dp),
+                contentAlignment = Alignment.TopCenter) {
+                AppPrimaryCapsule(
+                    label = currentLanguage.pick("Continuar con la Coronilla", "Continue with the Chaplet", "Continuar com o Terço"),
+                    modifier = if (portrait) Modifier.widthIn(max = sheetWidth) else Modifier,
+                    onClick = { if (speaking) onStop(); continueChaplet() },
+                    tag = "mercy_continue_chaplet"
+                )
             }
         }
         dayFooterItems()
