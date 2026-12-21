@@ -1,0 +1,5 @@
+# C04: reviewed correspondences between LitCal event keys and Catholic1 celebration ids (keys only, no names).
+# A row enters only after a human compared both sides; contrast.py --proponer-mapa writes candidates elsewhere.
+# Columns: litcal_key, catholic1_id, where the LitCal key was observed.
+litcal_key	catholic1_id	fuente
+StMaryMagdalene	mary_magdalene	evidencia.md, consulta LitCal v5.7 del 20-XII-2026
