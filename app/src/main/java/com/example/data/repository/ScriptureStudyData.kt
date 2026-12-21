@@ -400,9 +400,9 @@ object ScriptureStudyData {
                 t("Unción de los Enfermos: Sanación y Fortaleza", "Anointing of the Sick: Comfort and Healing", "Unção dos Enfermos: Conforto e Cura"),
                 "Santiago 5, 14-15 y Marcos 6, 12-13", listOf("jam 5:14-15", "mar 6:12-13"),
                 summary = t(
-                    "La Unción de los enfermos da una gracia especial a quien atraviesa una enfermedad grave o la fragilidad de la vejez. No es solo para el momento de la muerte: el tiempo oportuno llega cuando alguien empieza a estar en peligro por enfermedad o vejez (Catecismo 1514 y 1527).",
-                    "The Anointing of the Sick gives a special grace to anyone going through serious illness or the frailty of old age. It is not only for the moment of death: the fitting time comes when someone begins to be in danger because of illness or old age (Catechism 1514 and 1527).",
-                    "A Unção dos enfermos dá uma graça especial a quem atravessa uma doença grave ou a fragilidade da velhice. Não é só para o momento da morte: o tempo oportuno chega quando alguém começa a estar em perigo por doença ou velhice (Catecismo 1514 e 1527)."
+                    "La Unción de los enfermos da una gracia especial a quien atraviesa una enfermedad grave o la fragilidad de la vejez. No es solo para el momento de la muerte: el tiempo oportuno llega cuando alguien empieza a estar en peligro de muerte por enfermedad o vejez (Catecismo 1514 y 1527).",
+                    "The Anointing of the Sick gives a special grace to anyone going through serious illness or the frailty of old age. It is not only for the moment of death: the fitting time comes when someone begins to be in danger of death from sickness or old age (Catechism 1514 and 1527).",
+                    "A Unção dos enfermos dá uma graça especial a quem atravessa uma doença grave ou a fragilidade da velhice. Não é só para o momento da morte: o tempo oportuno chega quando alguém começa a estar em perigo de morte por doença ou velhice (Catecismo 1514 e 1527)."
                 ),
                 context = t(
                     "La carta de Santiago termina con consejos prácticos sobre la oración en cada situación: quien sufre, que ore; quien está alegre, que cante; quien está enfermo, que llame a los presbíteros de la Iglesia. En Marcos 6, Jesús envía a los Doce de dos en dos: predican la conversión, expulsan demonios y ungen con aceite a muchos enfermos, que se curan.",
@@ -427,9 +427,9 @@ object ScriptureStudyData {
                         "Must one wait until the final agony to ask for the Anointing?",
                         "É preciso esperar a agonia para pedir a Unção?"
                     ), t(
-                        "No. El tiempo oportuno llega en cuanto alguien empieza a estar en peligro por enfermedad o vejez (Sacrosanctum Concilium 73; Catecismo 1514). También es conveniente antes de una operación seria (1515).",
-                        "No. The fitting time comes as soon as someone begins to be in danger because of illness or old age (Sacrosanctum Concilium 73; Catechism 1514). It is also fitting before a serious operation (1515).",
-                        "Não. O tempo oportuno chega assim que alguém começa a estar em perigo por doença ou velhice (Sacrosanctum Concilium 73; Catecismo 1514). Também é conveniente antes de uma operação séria (1515)."
+                        "No. El tiempo oportuno llega en cuanto alguien empieza a estar en peligro de muerte por enfermedad o vejez (Sacrosanctum Concilium 73; Catecismo 1514). También es conveniente antes de una operación seria (1515).",
+                        "No. The fitting time comes as soon as someone begins to be in danger of death from sickness or old age (Sacrosanctum Concilium 73; Catechism 1514). It is also fitting before a serious operation (1515).",
+                        "Não. O tempo oportuno chega assim que alguém começa a estar em perigo de morte por doença ou velhice (Sacrosanctum Concilium 73; Catecismo 1514). Também é conveniente antes de uma operação séria (1515)."
                     )),
                     question(t(
                         "¿La Unción garantiza la curación física?",
@@ -980,7 +980,7 @@ object ScriptureStudyData {
                 t("El Fariseo y el Publicano: La Verdadera Humildad", "The Pharisee & the Publican: Authentic Humility", "O Fariseu e o Publicano: A Verdadeira Humildade"),
                 "Lucas 18, 9-14", listOf("luk 18:9-14"),
                 summary = t(
-                    "Dos hombres suben al templo a orar, pero solo uno vuelve justificado. El Catecismo resume la enseñanza de esta parábola: la humildad es el fundamento de la oración (2559).",
+                    "Dos hombres suben al templo a orar, pero solo uno vuelve justificado. El Catecismo resume la enseñanza de esta parábola: la humildad es la base de la oración (2559).",
                     "Two men go up to the temple to pray, but only one goes home justified. The Catechism sums up the teaching of this parable: humility is the foundation of prayer (2559).",
                     "Dois homens sobem ao templo para rezar, mas só um volta justificado. O Catecismo resume o ensinamento desta parábola: a humildade é o fundamento da oração (2559)."
                 ),
@@ -991,9 +991,9 @@ object ScriptureStudyData {
                 ),
                 sections = listOf(
                     section(t("Dos maneras de presentarse ante Dios", "Two ways of standing before God", "Duas maneiras de se apresentar diante de Deus"), t(
-                        "El problema del fariseo no son sus prácticas, que son buenas, sino que ora comparándose y despreciando al otro. El publicano no enumera méritos: pide compasión. El Catecismo comienza su enseñanza sobre la oración con esta pregunta: ¿hablamos desde la altura de nuestro orgullo o desde un corazón humilde y contrito? Y responde, con esta parábola en nota: la humildad es el fundamento de la oración (2559). El Catecismo cuenta esta parábola entre las tres principales sobre la oración que transmite Lucas (2613).",
-                        "The Pharisee’s problem is not his practices, which are good, but that he prays by comparing himself and despising the other. The tax collector lists no merits: he asks for mercy. The Catechism begins its teaching on prayer with this question: do we speak from the height of our pride or from a humble and contrite heart? And it answers, with this parable in a footnote: humility is the foundation of prayer (2559). The Catechism counts this parable among the three principal parables on prayer handed on by Luke (2613).",
-                        "O problema do fariseu não são suas práticas, que são boas, mas que reza comparando-se e desprezando o outro. O publicano não enumera méritos: pede compaixão. O Catecismo começa seu ensinamento sobre a oração com esta pergunta: falamos da altura do nosso orgulho ou de um coração humilde e contrito? E responde, com esta parábola em nota: a humildade é o fundamento da oração (2559). O Catecismo conta esta parábola entre as três principais sobre a oração transmitidas por Lucas (2613)."
+                        "El problema del fariseo no son sus prácticas, que son buenas, sino que ora comparándose y despreciando al otro. El publicano no enumera méritos: pide compasión. Al abrir el apartado sobre la oración como don de Dios, el Catecismo pregunta: ¿hablamos desde la altura de nuestro orgullo o desde un corazón humilde y contrito? Y responde, citando esta parábola: la humildad es la base de la oración (2559). El Catecismo cuenta esta parábola entre las tres principales sobre la oración que transmite Lucas (2613).",
+                        "The Pharisee’s problem is not his practices, which are good, but that he prays by comparing himself and despising the other. The tax collector lists no merits: he asks for mercy. Opening its section on prayer as God’s gift, the Catechism asks: do we speak from the height of our pride or from a humble and contrite heart? And it answers, citing this parable: humility is the foundation of prayer (2559). The Catechism counts this parable among the three principal parables on prayer handed on by Luke (2613).",
+                        "O problema do fariseu não são suas práticas, que são boas, mas que reza comparando-se e desprezando o outro. O publicano não enumera méritos: pede compaixão. Ao abrir a seção sobre a oração como dom de Deus, o Catecismo pergunta: falamos da altura do nosso orgulho ou de um coração humilde e contrito? E responde, citando esta parábola: a humildade é o fundamento da oração (2559). O Catecismo conta esta parábola entre as três principais sobre a oração transmitidas por Lucas (2613)."
                     )),
                     section(t("Pedir perdón al comenzar", "Asking forgiveness first", "Pedir perdão ao começar"), t(
                         "Según el Catecismo, el primer movimiento de la oración de petición es pedir perdón, como el publicano; es condición de una oración recta y pura (2631). La Iglesia sigue haciendo suya esa súplica: «Kyrie eleison», Señor, ten piedad (2613). La tradición une esta súplica a la invocación del nombre de Jesús en la oración de Jesús, que en su forma más habitual dice: «Señor Jesucristo, Hijo de Dios, ten piedad de nosotros, pecadores»; une el himno de Filipenses 2 con el grito del publicano y de los mendigos ciegos (2667).",
@@ -1023,7 +1023,7 @@ object ScriptureStudyData {
                 ),
                 objectives = listOf(
                     t("Identificar a quién se dirige la parábola", "Identify to whom the parable is addressed", "Identificar a quem se dirige a parábola"),
-                    t("Explicar por qué la humildad es el fundamento de la oración", "Explain why humility is the foundation of prayer", "Explicar por que a humildade é o fundamento da oração")
+                    t("Explicar por qué la humildad es la base de la oración", "Explain why humility is the foundation of prayer", "Explicar por que a humildade é o fundamento da oração")
                 ),
                 lectio = t(
                     "Lee el versículo 9 antes que la parábola. Compara las dos oraciones: dónde está cada uno, de quién habla, qué pide. Termina con la frase final de Jesús (14).",
@@ -1231,9 +1231,9 @@ object ScriptureStudyData {
                 t("La Armadura de Dios para el Combate Espiritual", "The Armor of God in Spiritual Warfare", "A Armadura de Deus para o Combate Espiritual"),
                 "Efesios 6, 10-18", listOf("eph 6:10-18"),
                 summary = t(
-                    "La vida cristiana es un combate espiritual (Gaudete et exsultate 158), pero no contra personas: «nuestra lucha no es contra la carne y la sangre». Las armas son dones de Dios, y la última de ellas es la oración constante.",
-                    "Christian life is a spiritual combat (Gaudete et exsultate 158), but not against people: “our struggle is not against flesh and blood”. The weapons are God’s gifts, and the last of them is constant prayer.",
-                    "A vida cristã é um combate espiritual (Gaudete et exsultate 158), mas não contra pessoas: “a nossa luta não é contra a carne e o sangue”. As armas são dons de Deus, e a última delas é a oração constante."
+                    "La vida cristiana es un combate espiritual (Gaudete et exsultate 158), pero no contra personas: «la lucha no es contra sangre y carne» (Efesios 6,12). Las armas son dones de Dios, y la última de ellas es la oración constante.",
+                    "Christian life is a spiritual combat (Gaudete et exsultate 158), but not against people: “our wrestling is not against flesh and blood” (Ephesians 6:12). The weapons are God’s gifts, and the last of them is constant prayer.",
+                    "A vida cristã é um combate espiritual (Gaudete et exsultate 158), mas não contra pessoas (Efésios 6,12). As armas são dons de Deus, e a última delas é a oração constante."
                 ),
                 context = t(
                     "Es el final de la carta a los Efesios, después de las instrucciones para la vida en familia. Pablo usa la imagen del equipo de un soldado, pero toma varios elementos del profeta Isaías, que describe a Dios revestido de justicia como coraza y con el casco de la salvación (Isaías 59,17). La lucha que describe no se dirige contra seres humanos (versículo 12).",
@@ -1258,9 +1258,9 @@ object ScriptureStudyData {
                         "Against whom is the struggle Paul describes?",
                         "Contra quem é a luta que Paulo descreve?"
                     ), t(
-                        "No contra «la carne y la sangre», es decir, no contra otras personas (versículo 12), sino contra las fuerzas espirituales del mal. El combate cristiano nunca justifica tratar a alguien como enemigo.",
+                        "No contra «sangre y carne», es decir, no contra otras personas (versículo 12), sino contra las fuerzas espirituales del mal. El combate cristiano nunca justifica tratar a alguien como enemigo.",
                         "Not against “flesh and blood”, that is, not against other people (verse 12), but against the spiritual forces of evil. Christian combat never justifies treating someone as an enemy.",
-                        "Não contra “a carne e o sangue”, isto é, não contra outras pessoas (versículo 12), mas contra as forças espirituais do mal. O combate cristão nunca justifica tratar alguém como inimigo."
+                        "Não contra outras pessoas (versículo 12), mas contra as forças espirituais do mal. O combate cristão nunca justifica tratar alguém como inimigo."
                     )),
                     question(t(
                         "¿Qué añade Pablo después de describir la armadura?",
