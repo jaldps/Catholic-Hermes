@@ -36,6 +36,7 @@ enum class LogEvent(val tag: String, val description: String) {
     CATECHISM_VIEWER_STYLE("Catechism", "Official page did not match the expected layout"),
     NOTICE_CATALOG("Assets", "Liturgical notice catalog could not be read"),
     ONBOARDING_CATALOG("Assets", "Onboarding catalog could not be read"),
+    ONBOARDING_TARGET("Assets", "Onboarding suggestion target is not in its catalog; opened its screen"),
     NOVENA_PROVENANCE("Assets", "Novena provenance could not be read"),
     NOVENA_CATALOG("Assets", "Novena catalog could not be loaded"),
     HTTP_REQUEST("Network", "HTTP request failed"),

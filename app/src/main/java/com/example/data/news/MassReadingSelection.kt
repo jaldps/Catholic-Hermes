@@ -50,6 +50,16 @@ private fun slots(sections: List<MassSection>): List<Pair<Slot?, MassSection>> {
     }
 }
 
+/**
+ * The Gospel of the Mass among [sections], as the Mass page lists them: the last reading the selection itself files as
+ * a Gospel (on Palm Sunday the procession's Gospel comes first and the Passion is the Mass's own), or null when the day
+ * has none with a citation or a text.
+ */
+internal fun massGospelIndex(sections: List<MassSection>): Int? =
+    slots(sections).withIndex().lastOrNull { (_, slot) ->
+        slot.first == Slot.GOSPEL && (slot.second.citation.isNotBlank() || slot.second.text.isNotBlank())
+    }?.index
+
 internal fun hasCoreMassReadings(sections: List<MassSection>, includesSecond: Boolean): Boolean {
     val roles = slots(sections.filter { it.text.isNotBlank() }).map { it.first }
     return Slot.FIRST in roles && Slot.PSALM in roles && Slot.GOSPEL in roles && (!includesSecond || Slot.SECOND in roles)

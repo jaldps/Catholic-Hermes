@@ -4,10 +4,16 @@ import com.example.data.models.AppLanguage
 import com.example.data.repository.OnboardingCatalog
 import com.example.data.repository.OnboardingOrder
 import com.example.data.repository.OnboardingSuggestion
+import com.example.data.repository.OnboardingTarget
+import com.example.data.repository.PrayerAndNovenaData
+import com.example.data.repository.PrayerDetailsCatalog
 import com.example.data.models.LocalizedText
 import com.example.ui.AppDestination
+import com.example.ui.screens.ForYouItem
+import com.example.ui.screens.SuggestionRoute
 import com.example.ui.screens.forYouItems
 import com.example.ui.screens.forYouOnHome
+import com.example.ui.screens.suggestionRoute
 import org.junit.Assert.*
 import org.junit.Test
 import java.io.ByteArrayInputStream
@@ -97,5 +103,84 @@ class OnboardingCatalogTest {
         assertEquals(listOf("practicing_rosary", "practicing_catechism", "practicing_habits"), forYouOnHome(practicing).map { it.suggestion.id })
         assertEquals(7, practicing.size)
         assertTrue(forYouItems(null, 5).isEmpty())
+    }
+
+    // ---- A01: typed targets, so each suggestion lands where its text promises.
+
+    private val asset get() = String(javaClass.classLoader!!.getResourceAsStream(OnboardingCatalog.FILE)!!.readBytes())
+    private fun suggestion(id: String) = profiles().flatMap { it.suggestions }.single { it.id == id }
+
+    @Test fun theOurFatherAndTodaysGospelCarryTypedTargetsAndEveryOtherSuggestionOpensItsScreen() {
+        val prayer = setOf("exploring_our_father", "returning_our_father")
+        val gospel = setOf("exploring_gospel", "returning_gospel", "practicing_gospel")
+        profiles().flatMap { it.suggestions }.forEach { s ->
+            when (s.id) {
+                in prayer -> { assertEquals(OnboardingTarget.Prayer("our_father"), s.target); assertEquals("PRAYERS", s.destination) }
+                in gospel -> { assertEquals(OnboardingTarget.DailyGospel, s.target); assertEquals("BIBLE", s.destination) }
+                else -> assertNull("${s.id} already opens where it says", s.target)
+            }
+        }
+        // The texts are the reviewed ones: the target is data, not a reading of the title.
+        assertEquals("Rezar el Padrenuestro", suggestion("exploring_our_father").title.es)
+        assertEquals("Voltar ao Pai-Nosso", suggestion("returning_our_father").title.pt)
+    }
+
+    @Test fun theCatalogValidatorFindsEveryPrayerTargetInThePrayerCatalogAndReportsOneThatIsNot() {
+        // The same list the repository serves Orar from.
+        val prayerIds = PrayerDetailsCatalog.default.mergeInto(PrayerAndNovenaData.vaticanOfficialPrayers).map { it.id }.toSet()
+        assertTrue("our_father" in prayerIds)
+        assertEquals(emptyList<String>(), OnboardingCatalog.unavailableTargets(profiles(), prayerIds))
+        assertEquals(listOf("exploring_our_father", "returning_our_father"), OnboardingCatalog.unavailableTargets(profiles(), prayerIds - "our_father"))
+    }
+
+    @Test fun aMalformedTargetMakesTheCatalogUnavailableRatherThanGuessing() {
+        val ourFather = "\"target\": { \"type\": \"prayer\", \"id\": \"our_father\" }"
+        val gospel = "\"target\": { \"type\": \"daily_gospel\" }"
+        assertTrue(ourFather in asset && gospel in asset)
+        listOf(
+            asset.replaceFirst(ourFather, "\"target\": { \"type\": \"novena\", \"id\": \"our_father\" }"),
+            asset.replaceFirst(ourFather, "\"target\": { \"type\": \"prayer\" }"),
+            asset.replaceFirst(ourFather, "\"target\": { \"type\": \"prayer\", \"id\": \"Our Father\" }"),
+            asset.replaceFirst(ourFather, "\"target\": { \"type\": \"daily_gospel\" }"),
+            asset.replaceFirst(gospel, "\"target\": { \"type\": \"prayer\", \"id\": \"our_father\" }"),
+            asset.replaceFirst(gospel, "\"target\": { \"type\": \"daily_gospel\", \"id\": \"x\" }"),
+            asset.replaceFirst(gospel, "\"target\": { }")
+        ).forEach { broken ->
+            assertNotEquals(asset, broken)
+            assertNull(OnboardingCatalog { ByteArrayInputStream(broken.toByteArray()) }.load())
+        }
+    }
+
+    private fun item(id: String) = forYouItems(profiles().single { p -> p.suggestions.any { it.id == id } }, 5).single { it.suggestion.id == id }
+
+    @Test fun theRouteComesFromTheTargetNeverFromTheTranslatedTitle() {
+        val known: (String) -> Boolean = { it == "our_father" }
+        assertEquals(SuggestionRoute.Prayer("our_father"), suggestionRoute(item("exploring_our_father"), known))
+        assertEquals(SuggestionRoute.Prayer("our_father"), suggestionRoute(item("returning_our_father"), known))
+        listOf("exploring_gospel", "returning_gospel", "practicing_gospel").forEach {
+            assertEquals(SuggestionRoute.DailyGospel, suggestionRoute(item(it), known))
+        }
+        // Another title changes nothing; a title alone opens nothing more than its screen.
+        val renamed = item("exploring_our_father").let { ForYouItem(it.suggestion.copy(title = LocalizedText("x", "x", "x")), it.destination) }
+        assertEquals(SuggestionRoute.Prayer("our_father"), suggestionRoute(renamed, known))
+        val untargeted = ForYouItem(item("exploring_our_father").suggestion.copy(target = null), AppDestination.PRAYERS)
+        assertEquals(SuggestionRoute.Section(AppDestination.PRAYERS), suggestionRoute(untargeted, known))
+        val bible = ForYouItem(item("exploring_gospel").suggestion.copy(target = null), AppDestination.BIBLE)
+        assertEquals(SuggestionRoute.Section(AppDestination.BIBLE), suggestionRoute(bible, known))
+        // An id the prayer catalog lacks keeps the way out: Orar's list.
+        assertEquals(SuggestionRoute.Section(AppDestination.PRAYERS), suggestionRoute(item("exploring_our_father")) { false })
+        // Every other suggestion opens its own screen.
+        profiles().flatMap { it.suggestions }.filter { it.target == null }.forEach { s ->
+            val d = AppDestination.valueOf(s.destination)
+            assertEquals(s.id, SuggestionRoute.Section(d), suggestionRoute(ForYouItem(s, d), known))
+        }
+    }
+
+    @Test fun anOldSuggestionWithoutATargetStillParsesAndStillOpensItsScreen() {
+        val old = asset.replace(Regex("""\n\s*"target": \{[^}]*\},"""), "")
+        assertFalse("\"target\"" in old)
+        val parsed = requireNotNull(OnboardingCatalog { ByteArrayInputStream(old.toByteArray()) }.load())
+        assertEquals(profiles().flatMap { it.suggestions }.map { it.id }, parsed.flatMap { it.suggestions }.map { it.id })
+        assertTrue(parsed.flatMap { it.suggestions }.all { it.target == null })
     }
 }

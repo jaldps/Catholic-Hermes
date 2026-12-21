@@ -92,6 +92,7 @@ import com.example.data.models.VerseOfTheDay
 import com.example.data.prefs.ReadingPosition
 import com.example.data.repository.BibleData
 import com.example.data.repository.PilgrimageAndHabitsData
+import com.example.data.repository.OnboardingSuggestion
 import com.example.data.temptation.TemptationStore
 import com.example.data.verse.DailyVerseRotation
 import com.example.ui.components.ContentLoadNotice
@@ -200,8 +201,11 @@ fun HomeScreen(
     /** "Santuarios" tile; defaults to the calendar destination (MainApp opens the shrines tab). */
     onNavigateToShrines: () -> Unit = onNavigateToPilgrimage,
     onOpenBeginner: () -> Unit = {},
-    /** «Para ti hoy»: opens the destination of a welcome suggestion (never [AppDestination.HOME]; Home handles that itself). */
-    onOpenSuggestion: (AppDestination) -> Unit = {},
+    /**
+     * «Para ti hoy»: opens a welcome suggestion, which keeps its id and target until the destination is resolved
+     * (never one that points at [AppDestination.HOME]; Home handles that itself).
+     */
+    onOpenSuggestion: (OnboardingSuggestion) -> Unit = {},
     modifier: Modifier = Modifier,
     onOpenCatechismParagraph: ((Int) -> Unit)? = null,
     calendarRules: CalendarRules = CalendarRules()
@@ -226,8 +230,8 @@ fun HomeScreen(
     val listState = rememberLazyListState()
     val homeScope = rememberCoroutineScope()
     // A pointer to Home itself (for a returning reader) simply brings the top of the screen back.
-    val openSuggestion: (AppDestination) -> Unit = { destination ->
-        if (destination == AppDestination.HOME) homeScope.launch { listState.scrollToItem(0) } else onOpenSuggestion(destination)
+    val openSuggestion: (ForYouItem) -> Unit = { item ->
+        if (item.destination == AppDestination.HOME) homeScope.launch { listState.scrollToItem(0) } else onOpenSuggestion(item.suggestion)
     }
     if (showForYou) ForYouSheet(currentLanguage, forYouAll, onOpen = { showForYou = false; openSuggestion(it) }, onDismiss = { showForYou = false })
 

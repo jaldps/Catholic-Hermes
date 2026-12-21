@@ -1,0 +1,7 @@
+# A01 · sugerencias de bienvenida que abren donde dicen. Las dos clases que nombra el «Cierre» de la ficha,
+# las dos nuevas (matriz de las 19 sugerencias y salto al Evangelio) y el salto de M02 en que se apoya.
+com.example.OnboardingCatalogTest
+com.example.WelcomePersonalizationTest
+com.example.ForYouSuggestionMatrixTest
+com.example.SuggestionGospelJumpTest
+com.example.MassLessonJumpTest
