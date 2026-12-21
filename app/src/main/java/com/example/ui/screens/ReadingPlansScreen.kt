@@ -361,8 +361,8 @@ private fun PlanDetail(
                     tr(if (n == 1) "Llevas 1 día pendiente" else "Llevas $n días pendientes",
                         if (n == 1) "You have 1 day to catch up on" else "You have $n days to catch up on",
                         if (n == 1) "Você tem 1 dia pendente" else "Você tem $n dias pendentes"),
-                    tr("Puedes leerlos a tu ritmo o continuar desde hoy.", "Read them at your own pace, or carry on from today.",
-                        "Você pode lê-los no seu ritmo ou continuar a partir de hoje."),
+                    tr("Puedes leer a tu ritmo o continuar desde hoy.", "Read at your own pace, or carry on from today.",
+                        "Você pode ler no seu ritmo ou continuar a partir de hoje."),
                     modifier = Modifier.testTag("plan_catch_up")
                 )
                 AppSecondaryButton(tr("Ver pendientes", "See pending days", "Ver pendentes"), { picked = pending.first() },

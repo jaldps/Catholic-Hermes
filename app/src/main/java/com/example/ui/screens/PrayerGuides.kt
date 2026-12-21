@@ -328,9 +328,9 @@ private fun DayGospelPassage(gospel: ResolvedGospel, language: AppLanguage) {
     Column(Modifier.fillMaxWidth().testTag("prayer_gospel_today"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         GuideText(LocalizedText("Evangelio de hoy · $day", "Today’s Gospel · $day", "Evangelho de hoje · $day").get(language), secondary = true)
         if (gospel.corroborated) GuideText(LocalizedText(
-            "La primera lectura y el Evangelio coinciden en ambas fuentes.",
-            "Both sources agree on the first reading and the Gospel.",
-            "A primeira leitura e o Evangelho coincidem nas duas fontes."
+            "Ambas fuentes indican las mismas citas bíblicas para la primera lectura y el Evangelio.",
+            "Both sources list the same Scripture references for the first reading and the Gospel.",
+            "As duas fontes indicam as mesmas referências bíblicas para a primeira leitura e o Evangelho."
         ).get(language), secondary = true)
         GuideHeading(gospel.citation)
         PrayerReadingParagraphs(gospel.text)

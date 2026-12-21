@@ -2689,9 +2689,9 @@ internal fun DailyMissalView(
                         }
                         if (resolution.evidence == MassEvidence.CORROBORATED) {
                             Text(currentLanguage.pick(
-                                "La primera lectura y el Evangelio coinciden en ambas fuentes.",
-                                "Both sources agree on the first reading and the Gospel.",
-                                "A primeira leitura e o Evangelho coincidem nas duas fontes."
+                                "Ambas fuentes indican las mismas citas bíblicas para la primera lectura y el Evangelio.",
+                                "Both sources list the same Scripture references for the first reading and the Gospel.",
+                                "As duas fontes indicam as mesmas referências bíblicas para a primeira leitura e o Evangelho."
                             ), style = styles.footnote, color = p.textSecondary,
                                 modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).testTag("mass_agreement"))
                         }
