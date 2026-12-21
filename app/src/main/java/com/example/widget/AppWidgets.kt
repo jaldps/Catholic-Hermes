@@ -190,6 +190,10 @@ object AppWidgets {
     fun openIntent(context: Context, source: String, destination: String): PendingIntent =
         ReminderScheduler.contentIntent(context, NoticeScheduler.openId(source, destination))
 
+    /** A tap opens [target]'s novena on its real day, without marking it. */
+    fun novenaIntent(context: Context, source: String, target: com.example.data.notices.NovenaTarget): PendingIntent =
+        ReminderScheduler.contentIntent(context, NoticeScheduler.novenaOpenId(source, target))
+
     data class Settings(
         val language: AppLanguage,
         val rules: CalendarRules,
@@ -321,6 +325,10 @@ class MyPathWidget : AppWidgetProvider() {
                 setTextViewTextSize(R.id.widget_habits, TypedValue.COMPLEX_UNIT_SP, if (compact) 15f else 18f)
                 setContentDescription(R.id.widget_root, state.description)
                 setOnClickPendingIntent(R.id.widget_root, AppWidgets.openIntent(context, "widget_path", "MY_PATH"))
+                // The novena line opens that novena's day; the rest of the widget still opens «Mi camino».
+                state.novenaTarget?.takeIf { state.novena != null && !compact }?.let {
+                    setOnClickPendingIntent(R.id.widget_novena, AppWidgets.novenaIntent(context, "widget_path", it))
+                }
             }
     }
 

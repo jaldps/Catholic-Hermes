@@ -37,6 +37,7 @@ import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,6 +61,7 @@ import com.example.data.models.LiturgicalCalendarDay
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.components.TextFormat
 import com.example.ui.design.AppBackHandler
+import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.design.AppContentCard
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
@@ -104,7 +106,9 @@ fun PilgrimageAndHabitsScreen(
     repository: CatholicDataRepository,
     currentLanguage: AppLanguage,
     modifier: Modifier = Modifier,
-    initialTab: Int = PILGRIMAGE_TAB_CALENDAR
+    initialTab: Int = PILGRIMAGE_TAB_CALENDAR,
+    /** C03: the reader's Friday penance, as the reminders and the clock use it. */
+    fridayPenance: com.example.data.notices.FridayPenance = com.example.data.notices.FridayPenance.OFF
 ) {
     AppEdgeToEdge()
     val design = LocalAppDesign.current
@@ -115,7 +119,15 @@ fun PilgrimageAndHabitsScreen(
     AppBackHandler(enabled = openShrineId != null) { openShrineId = null }
 
     val sanctuaries = repository.globalPilgrimages
-    val days = remember { repository.liturgicalCalendarDays }
+    // C03: recomputed when the civil day, the transfer rules, the language or the Friday penance change.
+    val today by repository.currentDate.collectAsState()
+    val rules by repository.calendarRules.collectAsState()
+    // C03: any date can be opened and the view returns to today. A chosen date stays put at midnight.
+    var pickedEpochDay by rememberSaveable { mutableStateOf<Long?>(null) }
+    val start = pickedEpochDay?.let { CalendarDate.fromEpochDay(it) } ?: today
+    val days = remember(start, rules, fridayPenance, currentLanguage) {
+        repository.calendarAgenda(start, rules, fridayPenance)
+    }
     val hero = rememberFirstAsset("heroes/lumen/pilgrimage.jpg", "heroes/votive_candles.jpg")
 
     Box(
@@ -141,6 +153,9 @@ fun PilgrimageAndHabitsScreen(
                     selectedTab = selectedTab,
                     onSelectTab = { selectedTab = it },
                     days = days,
+                    viewingToday = start == today,
+                    onPickDate = { picked -> pickedEpochDay = picked.toEpochDay().takeIf { picked != today } },
+                    onBackToToday = { pickedEpochDay = null },
                     sanctuaries = sanctuaries,
                     currentLanguage = currentLanguage,
                     hero = hero,
@@ -158,12 +173,22 @@ private fun PilgrimageHome(
     selectedTab: Int,
     onSelectTab: (Int) -> Unit,
     days: List<LiturgicalCalendarDay>,
+    viewingToday: Boolean,
+    onPickDate: (CalendarDate) -> Unit,
+    onBackToToday: () -> Unit,
     sanctuaries: List<CatholicPilgrimageSanctuary>,
     currentLanguage: AppLanguage,
     hero: String?,
     onOpenShrine: (CatholicPilgrimageSanctuary) -> Unit
 ) {
     val design = LocalAppDesign.current
+    var picking by remember { mutableStateOf(false) }
+    if (picking) CalendarDatePickerDialog(
+        initial = days.firstOrNull()?.date,
+        language = currentLanguage,
+        onPick = { picking = false; onPickDate(it) },
+        onDismiss = { picking = false }
+    )
     val dock = appDockInset()
     val title = currentLanguage.pick("Calendario y Santuarios", "Calendar & Shrines", "Calendário e Santuários")
 
@@ -184,7 +209,7 @@ private fun PilgrimageHome(
             Spacer(Modifier.height(design.spacing.sectionGap - 8.dp))
         }
         if (selectedTab == PILGRIMAGE_TAB_CALENDAR) {
-            calendarItems(days, currentLanguage)
+            calendarItems(days, currentLanguage, viewingToday, onChooseDate = { picking = true }, onBackToToday = onBackToToday)
         } else {
             shrineItems(sanctuaries, currentLanguage, onOpenShrine)
         }
@@ -195,8 +220,29 @@ private fun PilgrimageHome(
 
 private fun androidx.compose.foundation.lazy.LazyListScope.calendarItems(
     days: List<LiturgicalCalendarDay>,
-    language: AppLanguage
+    language: AppLanguage,
+    viewingToday: Boolean = true,
+    onChooseDate: () -> Unit = {},
+    onBackToToday: () -> Unit = {}
 ) {
+    item(key = "calendar_date_controls") {
+        val design = LocalAppDesign.current
+        Row(
+            Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            AppSecondaryCapsule(
+                label = language.pick("Elegir fecha", "Choose a date", "Escolher data"),
+                onClick = onChooseDate,
+                tag = "calendar_choose_date"
+            )
+            if (!viewingToday) AppSecondaryCapsule(
+                label = language.pick("Volver a hoy", "Back to today", "Voltar a hoje"),
+                onClick = onBackToToday,
+                tag = "calendar_back_to_today"
+            )
+        }
+    }
     if (days.isEmpty()) {
         item(key = "calendar_empty") {
             AppEmptyState(
@@ -212,12 +258,11 @@ private fun androidx.compose.foundation.lazy.LazyListScope.calendarItems(
         return
     }
 
-    val dates = datesFor(days)
     val today = days.first()
-    val upcoming = days.drop(1).mapIndexed { i, d -> d to dates.getOrNull(i + 1) }
+    val upcoming = days.drop(1).map { d -> d to d.date }
 
     item(key = "calendar_today") {
-        TodayCard(today, dates.firstOrNull(), language)
+        TodayCard(today, today.date, language, isToday = viewingToday)
     }
 
     if (upcoming.isNotEmpty()) {
@@ -272,7 +317,7 @@ private fun liturgicalColourLabel(hex: Long, language: AppLanguage): String? {
 }
 
 @Composable
-private fun TodayCard(day: LiturgicalCalendarDay, date: CalendarDate?, language: AppLanguage) {
+private fun TodayCard(day: LiturgicalCalendarDay, date: CalendarDate?, language: AppLanguage, isToday: Boolean = true) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
@@ -282,7 +327,7 @@ private fun TodayCard(day: LiturgicalCalendarDay, date: CalendarDate?, language:
             "${day.monthName} ${day.dayOfMonth}",
             "${day.dayOfMonth} de ${day.monthName.lowercase()}"
         )
-    val eyebrow = language.pick("Hoy", "Today", "Hoje") + " · " + dateLine
+    val eyebrow = if (isToday) language.pick("Hoy", "Today", "Hoje") + " · " + dateLine else dateLine
     val isSunday = date?.isSunday == true
     val meta = listOfNotNull(
         day.rank.get(language).takeIf { day.rank != ferialRank },
@@ -379,25 +424,6 @@ private fun CalendarDayRow(
 
 private val ferialRank = com.example.data.liturgy.CelebrationRank.FERIAL.displayName
 private val sundayRank = com.example.data.liturgy.CelebrationRank.SUNDAY.displayName
-
-/**
- * The list is today plus a subsequence of the next 28 days, in order, so each
- * entry is the first date from the cursor on with the same day of the month.
- * The model carries no date of its own.
- */
-private fun datesFor(days: List<LiturgicalCalendarDay>): List<CalendarDate?> {
-    val today = LiturgicalCalendar.today()
-    var cursor = 0
-    return days.map { day ->
-        var found: CalendarDate? = null
-        while (cursor < 29 && found == null) {
-            val candidate = today.plusDays(cursor)
-            cursor++
-            if (candidate.day == day.dayOfMonth) found = candidate
-        }
-        found
-    }
-}
 
 private val MonthsEs = listOf("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
 private val MonthsEn = listOf("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December")
@@ -610,4 +636,36 @@ private fun openOnMap(
                 Toast.LENGTH_LONG
             ).show()
         }
+}
+
+/** C03: Material 3 date picker for the calendar, in the app's colours. Dates are civil dates, read in UTC as the picker returns them. */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun CalendarDatePickerDialog(
+    initial: CalendarDate?,
+    language: AppLanguage,
+    onPick: (CalendarDate) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val p = LocalAppDesign.current.palette
+    val dayMillis = 86_400_000L
+    val state = androidx.compose.material3.rememberDatePickerState(
+        initialSelectedDateMillis = initial?.let { it.toEpochDay() * dayMillis }
+    )
+    androidx.compose.material3.DatePickerDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = {
+            androidx.compose.material3.TextButton(
+                onClick = { state.selectedDateMillis?.let { onPick(CalendarDate.fromEpochDay(Math.floorDiv(it, dayMillis))) } ?: onDismiss() },
+                modifier = Modifier.testTag("calendar_date_confirm")
+            ) { Text(language.pick("Abrir", "Open", "Abrir"), color = p.textPrimary) }
+        },
+        dismissButton = {
+            androidx.compose.material3.TextButton(onClick = onDismiss) {
+                Text(language.pick("Cancelar", "Cancel", "Cancelar"), color = p.textPrimary)
+            }
+        }
+    ) {
+        androidx.compose.material3.DatePicker(state = state, modifier = Modifier.testTag("calendar_date_picker"))
+    }
 }

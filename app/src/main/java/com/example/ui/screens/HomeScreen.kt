@@ -335,6 +335,9 @@ fun HomeScreen(
     }
     val gutter = design.spacing.gutter
 
+    // C03: a penance line opens what it means for the Latin Church (cc. 1246–1253), without asking anything.
+    var showDiscipline by remember { mutableStateOf(false) }
+    if (showDiscipline) ChurchDisciplineSheet(currentLanguage) { showDiscipline = false }
     val observances = remember(prayerDate, calendarRules, obligationDays, obligationFollowTransfer, fridayPenance, currentLanguage) {
         todayObservances(
             prayerDate,
@@ -403,6 +406,7 @@ fun HomeScreen(
                             onClick = when (notice.destination) {
                                 "BIBLE" -> onNavigateToMissal
                                 "REMINDERS" -> onOpenReminders
+                                "HOME" -> ({ showDiscipline = true })
                                 else -> null
                             },
                             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
@@ -421,6 +425,7 @@ fun HomeScreen(
                         onClick = when (notice.destination) {
                             "BIBLE" -> onNavigateToMissal
                             "REMINDERS" -> onOpenReminders
+                            "HOME" -> ({ showDiscipline = true })
                             else -> null
                         }
                     )

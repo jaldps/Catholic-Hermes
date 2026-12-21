@@ -59,7 +59,8 @@ open class ClockWidget : AppWidgetProvider() {
                             transparent = weather.hasTransparentBackground(id), size = size,
                             rules = settings.rules, obligationDays = settings.obligationDays,
                             followTransfer = settings.followTransfer, fridayPenance = settings.fridayPenance,
-                            novenaLine = progress?.let { WidgetContent.novenaLine(it, settings.language) })
+                            novenaLine = progress?.let { WidgetContent.novenaLine(it, settings.language) },
+                            novenaTarget = progress?.novenaTarget)
                     }
                 )
             }
@@ -138,7 +139,9 @@ open class ClockWidget : AppWidgetProvider() {
             followTransfer: Boolean = false,
             fridayPenance: FridayPenance = FridayPenance.OFF,
             /** «Novena · San José · día 3 de 9» ([WidgetContent.novenaLine]), or null with no novena in progress. */
-            novenaLine: String? = null
+            novenaLine: String? = null,
+            /** The novena day the novena line opens when it is the first line; null opens «Mi camino». */
+            novenaTarget: com.example.data.notices.NovenaTarget? = null
         ): RemoteViews {
             val strings = context.clockWidgetLanguage(language)
             val locale = strings.resources.configuration.locales[0]
@@ -204,11 +207,12 @@ open class ClockWidget : AppWidgetProvider() {
                 setTextViewText(R.id.widget_clock_prayer, strings.getString(R.string.widget_clock_prayer_now, prayerTitle))
                 setOnClickPendingIntent(R.id.widget_clock_prayer, ReminderScheduler.contentIntent(context, prayerReminderId(slot)))
                 val observanceLabel = todayLines.joinToString("\n")
-                // The first line decides the tap: an observance opens its place, the novena alone opens «Mi camino».
+                // The first line decides the tap: an observance opens its place, the novena alone opens its day (or «Mi camino»).
                 val openToday = when {
                     todayLines.isEmpty() -> null
                     observances.isNotEmpty() ->
                         AppWidgets.openIntent(context, "widget_clock_observance", observances.first().destination)
+                    novenaTarget != null -> AppWidgets.novenaIntent(context, "widget_clock_novena", novenaTarget)
                     else -> AppWidgets.openIntent(context, "widget_clock_novena", "MY_PATH")
                 }
                 for (noticeView in listOf(R.id.widget_clock_observance, R.id.widget_clock_observance_inline)) {

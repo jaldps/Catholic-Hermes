@@ -1,0 +1,27 @@
+# A02 · novenas, días reales, avisos y privacidad. Las clases que nombra el «Cierre» de la ficha
+# y las que leen el cálculo o la instantánea de días que A02 cambia.
+com.example.MyPathSummaryTest
+com.example.NovenaFinishTest
+com.example.NoticeSelectorTest
+com.example.NoticeBackupTest
+com.example.PastoralSuspensionTest
+com.example.AtomicPersonalProgressTest
+com.example.NovenaTodayConsumersTest
+com.example.WidgetRemoteViewsTest
+com.example.ClockWidgetObservancesTest
+# MyPathUiTest: todas salvo cuatro que fallan igual en el código de la base 8058484 (run 50708934225),
+# fuera de este plan: todayShortcutsOpenTheJournalAndTheQuizAndBackLeavesToToday («home_gate_spiritual»),
+# exploreHasOneEntryThatReplacesHabitsAndSpiritualLife («nav_confession»), summaryIsEnglishAndPortugueseToo
+# y everySectionOpensTheScreenItAlwaysHadAndBackReturnsToTheHub (dos nodos «my_path_title»).
+com.example.MyPathUiTest.todaySummaryShowsHabitsFidelityPlanAndNovenaAndEachRowOpensItsPlace
+com.example.MyPathUiTest.threeActiveNovenasAreAllReachableAndASuspendedOneIsNotOffered
+com.example.MyPathUiTest.summaryWithNothingStartedHasOnlyHabitsAndAGentleFidelityLine
+com.example.MyPathUiTest.temptationsSectionBacksStraightToTheHubAndConfessionIsOneTapFromIt
+com.example.MyPathUiTest.practiceOpenedFromTheListReturnsToTheListThenTheHub
+com.example.MyPathUiTest.oldDestinationsAreLinksIntoTheMatchingSection
+com.example.MyPathUiTest.searchSectionsHabitsAndSpiritualLifeLandInTheirSection
+com.example.MyPathUiTest.myPathIsAFifthTabAndTappingItAgainReturnsToTheHub
+com.example.MyPathUiTest.theHubHasExactlyOneRowToHabits
+com.example.MyPathUiTest.aHabitsDeepLinkSelectsTheMyPathTab
+# MyPathLandscapeL6Test.todayPanelShowsBothLanes falla igual en la base (run 50708934225, «app_page_panel»):
+# queda fuera; A02 solo adapta su llamada a MyPathHub, que compila.

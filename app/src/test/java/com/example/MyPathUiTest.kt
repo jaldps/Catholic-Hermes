@@ -274,6 +274,8 @@ class MyPathUiTest {
             dao.insertCompletion(HabitCompletionLogEntity(habitId = "daily_rosary", completionDate = todayDate.minusDays(1).toString()))
             dao.insertCompletion(HabitCompletionLogEntity(habitId = "daily_examen", completionDate = todayDate.minusDays(1).toString()))
             prefs.setPlanStart("bible_year", now - 3); prefs.setPlanDayDone("bible_year", 2, true)
+            // As the Prayers screen does before every mark: the day table is then the only source, with dates.
+            dao.importLegacyNovenaDays(emptyMap())
             dao.setNovenaDay("novena-a-la-divina-misericordia", 1, true, (1..9).toSet())
         }
         openHubFromExplore()
@@ -287,14 +289,45 @@ class MyPathUiTest {
         assertRowText("my_path_today_plan_bible_year", "Día 4 de 365")
         assert(!exists("my_path_today_plan_catechism_year")) { "a plan that was never started is not 'in progress'" }
         waitFor("my_path_today_novena_novena-a-la-divina-misericordia")
-        assertRowText("my_path_today_novena_novena-a-la-divina-misericordia", "día 2 de 9")
+        // A02: day 1 was marked today. It is recognised; day 2 is not asked for until tomorrow, but may be prayed now.
+        assertRowText("my_path_today_novena_novena-a-la-divina-misericordia", "día 1 de 9 rezado hoy · puedes continuar")
+        assert(!exists("my_path_novenas_all")) { "one novena needs no «Ver todas»" }
 
         openRow("my_path_today_habits"); waitFor("tab_habits_rule"); back(); waitFor("my_path_screen")
         assert(!exists("my_path_today_fidelity")) { "one habits row only" }
         openRow("my_path_today_plan_bible_year"); waitFor("plan_detail_screen"); back(); waitFor("my_path_screen")
+        // The row opens the novena on its next real day (2), and opening it marks nothing.
         openRow("my_path_today_novena_novena-a-la-divina-misericordia")
-        waitFor("novena_detail_novena-a-la-divina-misericordia")
+        waitFor("novena_day_reader")
+        runBlocking {
+            PersonalDataCommands.awaitIdle()
+            assertEquals(listOf(1), database.dao().novenaDaysOnce("novena-a-la-divina-misericordia").map { it.dayNumber })
+        }
         back(); waitFor("my_path_screen")
+    }
+
+    @Test fun threeActiveNovenasAreAllReachableAndASuspendedOneIsNotOffered() {
+        val active = listOf("novena-a-la-divina-misericordia", "novena-a-san-jose", "novena-a-san-judas-tadeo")
+        val suspended = "novena-de-liberacion-de-maldiciones-ancestrales"
+        launch(initial = AppDestination.MY_PATH) { dbase, _, _ ->
+            val dao = dbase.dao()
+            dao.importLegacyNovenaDays(emptyMap())
+            active.forEach { dao.setNovenaDay(it, 1, true, (1..9).toSet()) }
+            dao.setNovenaDay(suspended, 1, true, (1..144).toSet())
+        }
+        fun rows() = compose.onAllNodes(hasTagPrefix("my_path_today_novena_"), useUnmergedTree = true).fetchSemanticsNodes().size
+        waitFor("my_path_novenas_all", 40_000)
+        // The two rows of before, then «Ver todas» with the count.
+        compose.waitUntil(15_000) { rows() == 2 }
+        assertRowText("my_path_novenas_all", "Ver todas")
+        assertRowText("my_path_novenas_all", "3 novenas en curso")
+        openRow("my_path_novenas_all")
+        compose.waitUntil(15_000) { rows() == 3 }
+        active.forEach { assert(exists("my_path_today_novena_$it")) { "$it is reachable" } }
+        assertRowText("my_path_novenas_all", "Ver menos")
+        // The suspended novena keeps its progress but is never offered.
+        assert(!exists("my_path_today_novena_$suspended"))
+        runBlocking { assertEquals(listOf(1), database.dao().novenaDaysOnce(suspended).map { it.dayNumber }) }
     }
 
     @Test fun summaryWithNothingStartedHasOnlyHabitsAndAGentleFidelityLine() {
