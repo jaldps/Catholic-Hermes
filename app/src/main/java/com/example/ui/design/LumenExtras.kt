@@ -986,10 +986,12 @@ fun AppConfirmDialog(
     onConfirm: () -> Unit,
     onDismiss: () -> Unit,
     destructive: Boolean = false,
-    tag: String? = null
+    tag: String? = null,
+    /** Back or a tap outside; by default the same as the dismiss button. */
+    onDismissRequest: () -> Unit = onDismiss
 ) {
     if (appHasCompactHeight()) {
-        AppDialog(onDismiss = onDismiss, modifier = Modifier.widthIn(max = 420.dp), title = title, tag = tag, footer = {
+        AppDialog(onDismiss = onDismissRequest, modifier = Modifier.widthIn(max = 420.dp), title = title, tag = tag, footer = {
             AppSecondaryButton(dismissLabel, onDismiss, modifier = Modifier.weight(1f).tag(tag?.let { "${it}_dismiss" }))
             Box(Modifier.weight(1f).heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onConfirm)
                 .tag(tag?.let { "${it}_confirm" }), contentAlignment = Alignment.Center) {
@@ -1005,7 +1007,7 @@ fun AppConfirmDialog(
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(onDismissRequest = onDismissRequest) {
         Column(
             Modifier.fillMaxWidth().appFloatingPanel(design.shapes.dialog).tag(tag).padding(top = 26.dp),
             horizontalAlignment = Alignment.CenterHorizontally
