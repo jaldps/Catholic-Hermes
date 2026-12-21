@@ -1,6 +1,7 @@
 package com.example
 
 import com.example.ui.screens.OratoryMedia
+import com.example.ui.screens.OratoryVoice
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -47,5 +48,30 @@ class OratoryMediaTest {
         assertFalse(OratoryMedia.allowsCapture("https", "oratory.invalid", emptyArray()))
         assertFalse(OratoryMedia.allowsCapture("https", "oratory.invalid", arrayOf(OratoryMedia.AUDIO_CAPTURE, "android.webkit.resource.VIDEO_CAPTURE")))
         assertFalse(OratoryMedia.allowsCapture("https", "oratory.invalid", arrayOf("android.webkit.resource.PROTECTED_MEDIA_ID")))
+    }
+
+    @Test fun whispersAreAmplifiedAndSuddenPeaksAreBounded() {
+        fun sample(x: Int, gain: Int) = OratoryVoice.amplify(x.toShort(), gain).toInt()
+        assertEquals(0, sample(0, 8))
+        assertTrue(sample(100, 2) in 190..200)
+        assertTrue(sample(100, 8) > sample(100, 2))
+        assertEquals(sample(100, 8), sample(100, 99))
+        assertEquals(sample(100, 1), sample(100, 0))
+        for (level in 1..8) {
+            var previous = -16384
+            for (x in -32768..32767) {
+                val value = sample(x, level)
+                assertTrue(value in previous..16384)
+                if (x >= 0) assertEquals(value, -sample(-x, level))
+                previous = value
+            }
+        }
+    }
+
+    @Test fun speakerAndHeadphonesWithoutAMicAreNeverWiredHeadsets() {
+        assertTrue(OratoryVoice.wired(android.media.AudioDeviceInfo.TYPE_WIRED_HEADSET))
+        assertFalse(OratoryVoice.wired(android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER))
+        assertFalse(OratoryVoice.wired(android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES))
+        assertFalse(OratoryVoice.wired(android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP))
     }
 }

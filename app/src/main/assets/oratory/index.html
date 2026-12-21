@@ -171,6 +171,12 @@ body.moving #lamp{cursor:grabbing}
 <label class="check"><span data-t="on">Activado</span><input id="musicOn" type="checkbox"></label>
 <label><span data-t="volume">Volumen</span><input id="musicVolume" type="range" value="45"></label>
 </fieldset>
+<fieldset class="channel"><legend data-t="voiceTitle">Amplificador de voz</legend>
+<p class="note" id="voiceNote" data-t="voiceNote"></p>
+<label class="check"><span data-t="voiceHear">Escuchar mi voz</span><input id="voiceOn" type="checkbox" autocomplete="off" aria-describedby="voiceNote voiceMsg"></label>
+<label><span><span data-t="voiceGain">Ganancia</span> · <span id="voiceLevel">2×</span></span><input id="voiceGain" type="range" min="1" max="8" step="1" value="2" autocomplete="off"></label>
+<p class="note" id="voiceMsg" role="status" hidden></p>
+</fieldset>
 </section>
 <section class="group">
 <h2 data-t="ambTitle">Mis ambientes</h2>

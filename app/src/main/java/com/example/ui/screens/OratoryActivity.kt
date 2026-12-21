@@ -30,6 +30,8 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.webkit.WebViewAssetLoader
+import androidx.webkit.WebViewCompat
+import androidx.webkit.WebViewFeature
 import java.io.File
 import java.io.FileOutputStream
 import kotlinx.coroutines.Dispatchers
@@ -51,6 +53,41 @@ class OratoryActivity : ComponentActivity() {
     private var micRefused = false
     private var pageReady = false
     private var queuedScript: String? = null
+
+    private var foreground = false
+    private var voice: OratoryVoice? = null
+    private fun voiceStatus(status: String) {
+        toScene("window.voiceStatus && window.voiceStatus('$status')")
+    }
+
+    // The permission dialog pauses the activity. Never reactivate a microphone on resume.
+    private val askVoice = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        micRefused = !granted
+        voiceStatus(if (granted) "granted" else "permission")
+    }
+
+    private fun voiceCommand(command: String) {
+        when {
+            command == "stop" -> voice?.stop()
+            !foreground -> voiceStatus("off")
+            command.startsWith("gain:") -> command.substringAfter(':').toIntOrNull()?.let {
+                voice?.gain = it.coerceIn(1, 8)
+            }
+            command.startsWith("start:") -> {
+                val level = command.substringAfter(':').toIntOrNull() ?: return
+                when {
+                    pendingMic != null -> voiceStatus("busy")
+                    ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED -> {
+                        val monitor = voice ?: OratoryVoice(this, ::voiceStatus).also { voice = it }
+                        monitor.gain = level.coerceIn(1, 8)
+                        monitor.start()
+                    }
+                    micRefused -> voiceStatus("permission")
+                    else -> askVoice.launch(Manifest.permission.RECORD_AUDIO)
+                }
+            }
+        }
+    }
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         picking = false
@@ -153,10 +190,18 @@ class OratoryActivity : ComponentActivity() {
         val scene = android.net.Uri.parse("https://oratory.invalid/assets/oratory/index.html").buildUpon()
             .appendQueryParameter("lang", language)
             .appendQueryParameter("still", still.toString())
+        if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
+            WebViewCompat.addWebMessageListener(view, "OratoryVoice", setOf("https://oratory.invalid")) {
+                    _, message, _, mainFrame, _ ->
+                if (mainFrame) message.data?.let(::voiceCommand)
+            }
+        }
         view.loadUrl(scene.build().toString())
     }
 
     override fun onPause() {
+        foreground = false
+        voice?.stop()
         view.evaluateJavascript("window.pauseOratory && window.pauseOratory()", null)
         view.keepScreenOn = false
         view.onPause()
@@ -165,6 +210,7 @@ class OratoryActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        foreground = true
         view.onResume()
         view.evaluateJavascript("if(window.refresh){refresh();wake()}", null)
     }
@@ -266,6 +312,7 @@ class OratoryActivity : ComponentActivity() {
     }
 
     override fun onDestroy() {
+        voice?.close()
         pendingMic?.deny()
         pendingMic = null
         (view.parent as? android.view.ViewGroup)?.removeView(view)

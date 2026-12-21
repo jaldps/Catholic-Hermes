@@ -25,6 +25,10 @@ const T={
  protect:['Proteger rostros','Protect faces','Proteger rostos'],
  protectNote:['Mantiene a la figura principal por encima de la vela, en vertical y en horizontal.','Keeps the main figure clear of the candle, upright and sideways.','Mantém a figura principal acima da vela, na vertical e na horizontal.'],
  reframe:['Restablecer encuadre','Reset framing','Restaurar enquadramento'],
+ voiceTitle:['Amplificador de voz','Voice amplifier','Amplificador de voz'],
+ voiceHear:['Escuchar mi voz','Hear my voice','Ouvir minha voz'],
+ voiceGain:['Ganancia','Gain','Ganho'],
+ voiceNote:['Usa auriculares con micrófono y empieza con el volumen bajo. Tu voz se escucha en directo, sin guardarse ni enviarse. «Apagar soplando» se pausa mientras tanto.','Use a headset with a microphone and start at low volume. Your voice plays live without being saved or sent. Blow detection pauses while you listen.','Use fones com microfone e comece com o volume baixo. Sua voz é reproduzida ao vivo, sem ser salva ou enviada. A detecção de sopro fica pausada.'],
  soundTitle:['Sonido','Sound','Som'],
  soundNote:['Cada visita empieza en silencio. Los dos sonidos pueden sonar juntos.','Every visit starts in silence. Both sounds can play together.','Cada visita começa em silêncio. Os dois sons podem tocar juntos.'],
  candleSounds:['Sonidos de vela','Candle sounds','Sons de vela'],music:['Música de fondo','Background music','Música de fundo'],
@@ -258,6 +262,8 @@ function refresh(){
  $('motion').disabled=reduced||$('still').checked;
  $('toggle').textContent=lit?tr('Apagar','Extinguish','Apagar'):tr('Encender','Light','Acender');
  $('lamp').ariaLabel=$('toggle').textContent+tr(' vela',' candle',' vela');
+ if(!lit||document.hidden)stopVoice();
+ showVoice();
  mixer.setAudible(lit&&!document.hidden,document.hidden,!document.hidden);
  if(window.syncAwake)syncAwake();
  syncSensors();
@@ -456,7 +462,52 @@ function smokeFrame(now){
 // analyser on the phone; levels are read every 50 ms and nothing is recorded, kept or sent.
 let mic=null,micGen=0;
 const LOUD_BLOW={...M.BLOW,rms:M.BLOW.rms*2.5};
-const micWanted=()=>prefs.blow&&lit&&!document.hidden&&!scenePaused;
+// Unlike the two ambient channels, monitoring is always opt-in and never saved.
+let voiceOn=false,voiceState='off';
+const voiceMessages={
+ starting:tr('Conectando…','Connecting…','Conectando…'),
+ active:tr('Te escuchas en los auriculares.','Your voice is playing in your headset.','Você se ouve nos fones.'),
+ bluetooth:tr('Bluetooth activo. Puede haber retardo o bajar la calidad de la música.','Bluetooth active. You may hear a delay or lower music quality.','Bluetooth ativo. Pode haver atraso ou perda de qualidade na música.'),
+ permission:tr('Permite el micrófono en Ajustes para usar tu voz.','Allow microphone access in Settings to hear your voice.','Permita o uso do microfone nos ajustes para ouvir sua voz.'),
+ granted:tr('Permiso concedido. Activa el amplificador cuando quieras empezar.','Permission granted. Turn on the amplifier when ready.','Permissão concedida. Ative o amplificador quando quiser começar.'),
+ busy:tr('El micrófono está ocupado.','The microphone is busy.','O microfone está ocupado.'),
+ headset:tr('Conecta auriculares con micrófono. Bluetooth requiere Android 12 o posterior y un perfil de llamadas.','Connect a headset with a mic. Bluetooth requires Android 12 or later and a call profile.','Conecte fones com microfone. O Bluetooth exige Android 12 ou posterior e perfil de chamadas.'),
+ unavailable:tr('El amplificador no está disponible en este dispositivo.','Voice monitoring is unavailable on this device.','O amplificador não está disponível neste aparelho.')
+};
+function showVoice(status=voiceState){
+ voiceState=status;
+ $('voiceOn').checked=voiceOn;
+ $('voiceOn').disabled=!window.OratoryVoice||!lit;
+ $('blow').disabled=voiceOn;
+ $('voiceMsg').textContent=!window.OratoryVoice?voiceMessages.unavailable:
+  !lit?tr('Enciende la vela para empezar.','Light the candle to start.','Acenda a vela para começar.'):voiceMessages[status]||'';
+ $('voiceMsg').hidden=!$('voiceMsg').textContent;
+}
+window.voiceStatus=status=>{
+ if(status==='active'||status==='bluetooth'){
+  if(!voiceOn)return;
+ }else voiceOn=false;
+ showVoice(status);showSound();syncMic();
+};
+function stopVoice(){
+ if(!voiceOn)return;
+ voiceOn=false;window.OratoryVoice.postMessage('stop');
+ showVoice('off');showSound();
+}
+$('voiceOn').onchange=()=>{
+ if(!$('voiceOn').checked){stopVoice();syncMic();return}
+ if(!lit||scenePaused||document.hidden||!window.OratoryVoice){showVoice('off');return}
+ voiceOn=true;closeMic();showVoice('starting');showSound();
+ window.OratoryVoice.postMessage('start:'+$('voiceGain').value);
+};
+$('voiceGain').oninput=()=>{
+ const level=$('voiceGain').value;
+ $('voiceLevel').textContent=level+'×';
+ $('voiceGain').setAttribute('aria-valuetext',level+'×');
+ if(voiceOn)window.OratoryVoice.postMessage('gain:'+level);
+};
+showVoice('off');
+const micWanted=()=>!voiceOn&&prefs.blow&&lit&&!document.hidden&&!scenePaused;
 function syncMic(){if(micWanted()){if(!mic)openMic()}else if(mic)closeMic()}
 function closeMic(){
  micGen++;
@@ -529,7 +580,7 @@ function showSound(){
   const s=mixer.state[name];
   $(name+'Track').value=s.track;$(name+'On').checked=s.on&&s.track!=='none';$(name+'Volume').value=s.volume;
  }
- const on=mixer.anyOn();
+ const on=voiceOn||mixer.anyOn();
  $('sound').setAttribute('aria-pressed',String(on));
  $('sound').setAttribute('aria-label',on?t('soundOff'):t('sound'));
  $('sound').title=$('sound').getAttribute('aria-label');
@@ -553,7 +604,7 @@ for(const name of ['candle','music']){
 // The quick button silences both channels, or brings back the ones that have a track.
 $('sound').onclick=()=>{
  $('warning').hidden=true;
- if(mixer.anyOn())mixer.silenceAll(false);
+ if(voiceOn||mixer.anyOn()){stopVoice();syncMic();mixer.silenceAll(false)}
  else{
   let any=false;
   for(const name of ['candle','music'])if(mixer.state[name].track!=='none'){mixer.set(name,{on:true});any=true}
@@ -561,8 +612,8 @@ $('sound').onclick=()=>{
  }
  showSound();wake();
 };
-window.addEventListener('pagehide',()=>{mixer.silenceAll(true);showSound();closeMic()});
-window.pauseOratory=()=>{mixer.silenceAll(true);showSound();cancelAnimationFrame(raf);scenePaused=true;syncSensors()};
+window.addEventListener('pagehide',()=>{stopVoice();mixer.silenceAll(true);showSound();closeMic()});
+window.pauseOratory=()=>{stopVoice();mixer.silenceAll(true);showSound();cancelAnimationFrame(raf);scenePaused=true;syncSensors()};
 
 const credits=$('credits');
 function credit(text,href,rest){

@@ -67,6 +67,7 @@ async function open(opts){
   url:'http://127.0.0.1/assets/oratory/index.html?lang='+(opts.lang||'es')+(opts.still?'&still=true':''),
   runScripts:'dangerously',resources:new Disk(),pretendToBeVisual:true,virtualConsole:vc,
   beforeParse(window){
+   if(opts.voice)window.OratoryVoice={postMessage:cmd=>opts.voice.push(cmd)};
    window.onerror=(m)=>{errors.push(String(m))};
    for(const [k,v] of Object.entries(opts.storage||{}))window.localStorage.setItem(k,v);
    const noop=new Proxy(function(){},{get:(t,k)=>k==='canvas'?{}:noop,apply:()=>noop,set:()=>true});
@@ -313,6 +314,42 @@ const visible=p=>[...p.$('grid').children].filter(c=>!c.hidden);
  assert.strictEqual(p.run("prefs.ambiences.find(a=>a.name==='Mía').bg"),'black','ambiences that used it fall back to black');
  assert.strictEqual(JSON.parse(p.w.localStorage.getItem('oratory2')).bg,'black');
  assert.deepStrictEqual(p.errors,[]);
+
+ // The native bridge only sees controls, never ambient track settings or audio data.
+ assert(p.$('voiceOn').disabled);
+ for(const lang of ['es','en','pt']){
+  const voice=[];
+  p=await open({lang,voice,mic:'allow'});
+  assert(!p.$('voiceOn').checked&&!p.$('voiceOn').disabled);
+  assert.deepStrictEqual(voice,[]);
+  change(p,p.$('blow'),true);await settle(p.w);
+  assert.strictEqual(p.mic.live(),1);
+  change(p,p.$('musicOn'),true);change(p,p.$('candleOn'),true);
+  change(p,p.$('voiceOn'),true);
+  assert.strictEqual(p.mic.live(),0);assert(p.$('blow').disabled);
+  p.w.voiceStatus('active');
+  change(p,p.$('voiceGain'),5);
+  assert.deepStrictEqual(voice,['start:2','gain:5']);
+  assert(p.$('musicOn').checked&&p.$('candleOn').checked);
+  change(p,p.$('voiceOn'),false);await settle(p.w);
+  assert.strictEqual(p.mic.live(),1);assert.strictEqual(voice.at(-1),'stop');
+  assert(p.$('musicOn').checked&&p.$('candleOn').checked);
+  change(p,p.$('blow'),false);
+  for(const status of ['headset','permission','granted','busy','unavailable']){
+   change(p,p.$('voiceOn'),true);p.w.voiceStatus(status);
+   assert(!p.$('voiceOn').checked&&!p.$('voiceMsg').hidden);
+  }
+  change(p,p.$('voiceOn'),true);click(p,p.$('sound'));
+  assert.strictEqual(voice.at(-1),'stop');assert(!p.$('voiceOn').checked&&!p.run('mixer.anyOn()'));
+  change(p,p.$('voiceOn'),true);click(p,p.$('toggle'));
+  assert(p.$('voiceOn').disabled&&!p.$('voiceOn').checked);
+  click(p,p.$('toggle'));assert(!p.$('voiceOn').checked);
+  change(p,p.$('voiceOn'),true);p.run('pauseOratory();wake()');p.w.voiceStatus('active');
+  assert(!p.$('voiceOn').checked);assert.strictEqual(voice.at(-1),'stop');
+  assert(!p.w.localStorage.getItem('oratory2').includes('voice'));
+  assert.deepStrictEqual(p.errors,[]);
+  p.w.close();
+ }
 
  // «Apagar soplando» with a fake microphone: opened only while lit and in use, closed on pause,
  // and a sustained blow puts the candle out like the button does.
