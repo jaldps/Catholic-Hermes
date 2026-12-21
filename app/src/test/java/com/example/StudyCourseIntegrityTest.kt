@@ -81,4 +81,53 @@ class StudyCourseIntegrityTest {
             }
         } finally { repository.close() }
     }
+
+    @Test fun inheritedPassagesKeepTheirExactVersesInAllThreeBundledBibles() {
+        val expected = mapOf(
+            "sac_1_baptism" to listOf("joh 3:1-8", "mat 28:19-20"),
+            "sac_2_confirmation" to listOf("act 2:1-4", "act 8:14-17"),
+            "sac_3_eucharist" to listOf("joh 6:51-58", "1co 11:23-26"),
+            "sac_4_confession" to listOf("joh 20:21-23", "luk 15:11-24"),
+            "sac_5_anointing" to listOf("jam 5:14-15", "mar 6:12-13"),
+            "sac_6_vocation" to listOf("eph 5:25-32", "heb 5:1-6"),
+            "par_1_sower" to listOf("mat 13:1-23"),
+            "par_2_samaritan" to listOf("luk 10:25-37"),
+            "par_3_prodigal_son" to listOf("luk 15:11-32"),
+            "par_4_wheat_tares" to listOf("mat 13:24-30,36-43"),
+            "par_5_pearl" to listOf("mat 13:44-46"),
+            "par_6_pharisee_tax_collector" to listOf("luk 18:9-14"),
+            "apo_1_justification" to listOf("rom 5:1-11", "rom 8:35-39"),
+            "apo_2_charity" to listOf("1co 13:1-13"),
+            "apo_3_spiritual_armor" to listOf("eph 6:10-18"),
+        )
+        val lessons = ScriptureStudyData.tracks.flatMap { it.lessons }
+        assertEquals(expected.keys.toList(), lessons.map { it.id })
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val repository = CatholicDataRepository(context)
+        try {
+            for (language in AppLanguage.entries) {
+                val bible = context.assets.open("bible/bible_${language.code}.json").bufferedReader().use {
+                    org.json.JSONObject(it.readText())
+                }
+                for (lesson in lessons) {
+                    val refs = expected.getValue(lesson.id)
+                    assertEquals(refs, lesson.scriptureReferences)
+                    val fragments = refs.flatMap { ref ->
+                        val book = bible.getJSONObject(ref.substringBefore(" "))
+                        val chapter = book.getJSONArray(ref.substringAfter(" ").substringBefore(":"))
+                        ref.substringAfter(":").split(",").map { range ->
+                            val first = range.substringBefore("-").toInt()
+                            // The bundled English and Portuguese editions split John 6 differently.
+                            val last = if (ref == "joh 6:51-58" && language != AppLanguage.ES) 59
+                                else range.substringAfter("-").toInt()
+                            (first..last).joinToString(" ") { chapter.getString(it - 1).trim() }
+                        }
+                    }
+                    val rendered = repository.studyScriptureText(lesson, language)
+                        .split("\n\n").map { it.substringAfter("\n") }
+                    assertEquals("${lesson.id}/${language.code}", fragments, rendered)
+                }
+            }
+        } finally { repository.close() }
+    }
 }
