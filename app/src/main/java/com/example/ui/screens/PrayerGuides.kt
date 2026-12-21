@@ -44,13 +44,29 @@ import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 import java.time.LocalDate
 
-private enum class PrayerHour(val slug: String, val brazilSlug: String, val title: LocalizedText, val part: LocalizedText) {
+/**
+ * The three hours, opened outside the app (F04). iBreviary receives the language, the hour and the device's date,
+ * and its page names neither the date nor the day: the sheet says which date it sends before leaving. In PT it
+ * serves the Portuguese text of Portugal. Vigília da Fé receives only the hour and always opens the day it shows
+ * at the top. Both need a connection; nothing of either is copied into the app.
+ */
+internal enum class PrayerHour(val slug: String, val brazilSlug: String, val title: LocalizedText, val part: LocalizedText) {
     LAUDS("lodi", "laudes", LocalizedText("Laudes", "Lauds", "Laudes"), LocalizedText("Al comenzar el día", "At the start of the day", "Ao começar o dia")),
     VESPERS("vespri", "vesperas", LocalizedText("Vísperas", "Vespers", "Vésperas"), LocalizedText("Al atardecer", "In the evening", "Ao entardecer")),
     COMPLINE("compieta", "completas", LocalizedText("Completas", "Compline", "Completas"), LocalizedText("Antes de descansar", "Before going to sleep", "Antes de dormir"));
 
     fun url(language: AppLanguage, date: LocalDate) = "https://www.ibreviary.com/m2/breviario.php?lang=${language.code}&s=$slug&date=$date"
+
+    /** The Brazilian edition: the hour only, no date. */
+    val brazilUrl: String get() = "https://www.vigiliadafe.com.br/liturgia-das-horas?hora=$brazilSlug"
 }
+
+/** The date the hours sheet sends, written as the sheet says it before leaving. */
+internal fun hoursDateLabel(language: AppLanguage, date: LocalDate): String = date.format(
+    java.time.format.DateTimeFormatter.ofPattern(
+        if (language == AppLanguage.EN) "MMMM d" else "d 'de' MMMM", java.util.Locale.forLanguageTag(language.code)
+    )
+)
 
 /** Today's Lauds on iBreviary, the same link as the Liturgy of the Hours sheet. */
 internal fun laudsUrl(language: AppLanguage, date: LocalDate): String = PrayerHour.LAUDS.url(language, date)
@@ -179,6 +195,13 @@ private fun HoursSheet(language: AppLanguage, title: String, onDismiss: () -> Un
                 "Pray with the Church in the morning, in the evening and before sleep. Each hour opens today’s text on iBreviary in your browser.",
                 "Reze com a Igreja pela manhã, ao entardecer e antes de dormir. Cada hora abre o texto de hoje no iBreviary, no navegador."
             ).get(language))
+            // iBreviary's page names no date, and its PT text is the edition of Portugal: both are said before leaving (F04).
+            val day = hoursDateLabel(language, today)
+            GuideText(LocalizedText(
+                "Texto del $day, según la fecha del teléfono. Necesita conexión.",
+                "Text for $day, by the phone’s date. Needs a connection.",
+                "Texto de $day, pela data do celular, na edição de Portugal. Precisa de conexão."
+            ).get(language), secondary = true, modifier = Modifier.testTag("prayer_hours_date"))
             AppListGroup {
                 PrayerHour.entries.forEach { hour ->
                     AppListRow(
@@ -191,11 +214,12 @@ private fun HoursSheet(language: AppLanguage, title: String, onDismiss: () -> Un
                 }
             }
             if (language == AppLanguage.PT) {
-                GuideText("Edição brasileira em Vigília da Fé, disponível no Brasil.")
+                GuideText("Edição brasileira em Vigília da Fé, disponível no Brasil. Abre o dia indicado no próprio site, sem receber a data.")
                 PrayerHour.entries.forEach { hour ->
                     AppTextButton(
                         label = "${hour.title.pt} · edição brasileira",
-                        onClick = { open("https://www.vigiliadafe.com.br/liturgia-das-horas?hora=${hour.brazilSlug}") }
+                        onClick = { open(hour.brazilUrl) },
+                        modifier = Modifier.testTag("prayer_hour_br_${hour.name.lowercase()}")
                     )
                 }
             }

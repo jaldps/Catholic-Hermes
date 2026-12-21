@@ -412,6 +412,23 @@ private fun PlanDetail(
                     }
                 }
             }
+            // What opens offline and what needs a connection, said before opening (F04). Opening a reading never
+            // marks the day: only «Marcar como leído» does.
+            if (day != null) item("access") {
+                Text(
+                    if (day.paragraphs != null) tr(
+                        "Abre el texto oficial en vatican.va: necesita conexión.",
+                        "Opens the official text on vatican.va: needs a connection.",
+                        "Abre o texto oficial no vatican.va: precisa de conexão."
+                    ) else tr(
+                        "Se abre en la Biblia de la app, sin conexión.",
+                        "Opens in the app’s Bible, offline.",
+                        "Abre na Bíblia do app, sem conexão."
+                    ),
+                    style = styles.footnote, color = p.textSecondary,
+                    modifier = gutter.testTag("plan_reading_access")
+                )
+            }
             item("mark") {
                 if (isDone) AppSecondaryButton(tr("Leído · Deshacer", "Read · Undo", "Lido · Desfazer"), { onToggleDone(viewDay, false) },
                     modifier = gutter.fillMaxWidth().testTag("plan_mark_done"))
