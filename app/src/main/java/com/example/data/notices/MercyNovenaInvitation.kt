@@ -136,12 +136,15 @@ object MercyNovenaInvitation {
         val start = snapshot.reminders[NOVENA_ID]
         if (start == null) { cancelAlarm(app); return false }
         val trigger = triggerMillis(start, now.timeZone)
-        if (trigger <= now.timeInMillis) {
+        val today = java.time.LocalDate.of(now.get(Calendar.YEAR), now.get(Calendar.MONTH) + 1, now.get(Calendar.DAY_OF_MONTH)).toEpochDay()
+        // V01: only a day already past spends the choice. On Good Friday itself an alarm that is late (Doze, a reboot
+        // after 9:00) still rings that day: a time already passed makes it go off at once, and [onFire] posts once.
+        if (today > start) {
             store.setPreparationReminder(NOVENA_ID, null)
             cancelAlarm(app)
             return false
         }
-        ReminderScheduler.setAlarm(app, trigger, pendingFor(app, start))
+        ReminderScheduler.setAlarm(app, maxOf(trigger, now.timeInMillis), pendingFor(app, start))
         return true
     }
 

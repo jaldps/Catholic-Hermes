@@ -96,9 +96,9 @@ internal fun MercyNovenaInvitationCard(
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 Text(novenaTitle, style = styles.headline, color = p.textPrimary, modifier = Modifier.semantics { heading() })
                 Text(language.mercyTr(
-                    "Del Viernes Santo, $start, al sábado $last, víspera del Domingo de la Divina Misericordia.",
-                    "From Good Friday, $start, to Saturday, $last, the eve of Divine Mercy Sunday.",
-                    "Da Sexta-feira Santa, $start, ao sábado, $last, véspera do Domingo da Divina Misericórdia."
+                    "Según el Diario de santa Faustina (n. 1209), va del Viernes Santo, $start, al sábado, $last, víspera del Domingo de la Divina Misericordia.",
+                    "According to St Faustina's Diary (no. 1209), it runs from Good Friday, $start, to Saturday, $last, the eve of Divine Mercy Sunday.",
+                    "Segundo o Diário de santa Faustina (n. 1209), vai da Sexta-feira Santa, $start, ao sábado, $last, véspera do Domingo da Divina Misericórdia."
                 ), style = styles.body, color = p.textPrimary, modifier = Modifier.testTag("mercy_invitation_window"))
                 Text(when (phase) {
                     Phase.BEFORE -> language.mercyTr(
@@ -115,11 +115,12 @@ internal fun MercyNovenaInvitationCard(
                         "Começou na Sexta-feira Santa. Se quiser, pode começá-la hoje: nenhum dia é marcado sozinho.")
                 }, style = styles.body, color = p.textPrimary, modifier = Modifier.testTag("mercy_invitation_phase_${phase.name.lowercase()}"))
                 Text(language.mercyTr(
-                    "Así lo indica el Diario de santa Faustina (n. 1209). Es una devoción privada y voluntaria, no una fiesta ni un precepto, y puedes rezarla en cualquier otro momento.",
-                    "So says St Faustina's Diary (no. 1209). It is a private, voluntary devotion, not a feast or a precept, and you may pray it at any other time.",
-                    "Assim indica o Diário de santa Faustina (n. 1209). É uma devoção particular e voluntária, não uma festa nem um preceito, e você pode rezá-la em qualquer outro momento."
+                    "Es una devoción privada y voluntaria, no una fiesta ni un precepto, y puedes rezarla en cualquier otro momento.",
+                    "It is a private, voluntary devotion, not a feast or a precept, and you may pray it at any other time.",
+                    "É uma devoção particular e voluntária, não uma festa nem um preceito, e você pode rezá-la em qualquer outro momento."
                 ), style = styles.footnote, color = p.textSecondary)
-                if (MercyNovenaInvitation.canRemind(today, window)) {
+                // V01: a chosen reminder can be cancelled until it rings, Good Friday morning included.
+                if (MercyNovenaInvitation.canRemind(today, window) || (chosen && today == window.start)) {
                     if (chosen) {
                         Text(language.mercyTr(
                             "Te lo recordaremos el Viernes Santo, $start, a las $timeLabel.",

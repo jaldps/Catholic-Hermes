@@ -148,6 +148,15 @@ class MercyNovenaInvitationTest {
         assertTrue(invitationAlarms().isEmpty())
     }
 
+    @Test fun aLateAlarmOnGoodFridayItselfStillRingsThatDay() = runBlocking {
+        // V01: Doze or a reboot after 9:00 on Good Friday must not drop the chosen reminder before it rings.
+        val w = MercyNovenaInvitation.windowOf(2026)
+        store.setPreparationReminder(id, w.start.toEpochDay())
+        assertTrue(MercyNovenaInvitation.reconcile(app, store, at(w.start, 11)))
+        assertEquals(w.start.toEpochDay(), stored())
+        assertEquals(1, invitationAlarms().size)
+    }
+
     @Test fun onGoodFridayTheReminderPutsThePassionFirstOpensTheOverviewAndIsSpent() = runBlocking {
         shadowOf(app).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         val w = MercyNovenaInvitation.windowOf(2026)
