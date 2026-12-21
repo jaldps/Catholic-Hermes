@@ -8,10 +8,12 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.performTextClearance
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertHeightIsAtLeast
 import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.junit4.StateRestorationTester
@@ -42,6 +44,12 @@ import com.example.data.temptation.TemptationStore
 import com.example.data.temptation.TemptationEntry
 import com.example.ui.MainApp
 import com.example.ui.screens.SpiritualLifeScreen
+import com.example.ui.screens.SpiritualFocus
+import com.example.ui.confession.ConfessionScreen
+import com.example.data.backup.BackupPreferences
+import com.example.data.backup.BackupService
+import com.example.data.local.SanctaFidesDao
+import kotlinx.coroutines.flow.onStart
 import com.example.ui.screens.DoctrineAndHistoryScreen
 import com.example.ui.theme.SanctaFidesTheme
 import kotlinx.coroutines.flow.first
@@ -52,6 +60,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.assertFalse
 import org.junit.Rule
 import org.junit.Test
+import com.example.ui.screens.journalShowsGranted
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -318,5 +327,267 @@ class JournalTemptationInteractionTest {
         waitFor("tab_habits_rule")
         tag("tab_habits_rule").assertIsDisplayed()
         assertEquals(2, runBlocking { db.dao().getAllSinOvercomeLogs().first().size })
+    }
+
+    // ------------------------------------------------------------------ A04: journal privacy
+
+    /** Counts how often the full journal is observed, without ever reading its text. */
+    private class JournalTraceDao(private val delegate: SanctaFidesDao) : SanctaFidesDao by delegate {
+        @Volatile var journalCollections = 0
+        override fun getAllJournalEntries() = delegate.getAllJournalEntries().onStart { journalCollections++ }
+    }
+
+    private fun windowSecure(): Boolean = compose.runOnIdle {
+        compose.activity.window.attributes.flags and android.view.WindowManager.LayoutParams.FLAG_SECURE != 0
+    }
+
+    private fun latestDialogSecure(): Boolean = compose.runOnIdle {
+        val dialog = checkNotNull(org.robolectric.shadows.ShadowDialog.getLatestDialog())
+        checkNotNull(dialog.window).attributes.flags and android.view.WindowManager.LayoutParams.FLAG_SECURE != 0
+    }
+
+    @Test fun journalDraftStaysInSessionMemoryButNeverInSavedStateOrBackup() {
+        val repo = CatholicDataRepository(context).apply { setLanguage(AppLanguage.ES); repository = this }
+        val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java).allowMainThreadQueries().build().also { database = it }
+        val tts = LiturgicalTtsManager(context).also { narration = it }
+        // A historical granted mark with a legacy category must survive untouched.
+        val oldEntry = JournalEntryEntity(title = "Fictitious old grace", category = "Gracia", content = "Fictitious record", isAnswered = true)
+        runBlocking { db.dao().insertJournalEntry(oldEntry) }
+        val backup = BackupService(context, db, BackupPreferences(context, UserPreferencesStore(context)))
+        val before = runBlocking { backup.snapshot() }.copy(createdAt = 0)
+        val secretTitle = "A04-DRAFT-TITLE-sentinel"
+        val secretBody = "A04-DRAFT-BODY-sentinel"
+        var registry: androidx.compose.runtime.saveable.SaveableStateRegistry? = null
+        val restoration = StateRestorationTester(compose)
+        restoration.setContent {
+            val current = androidx.compose.runtime.saveable.LocalSaveableStateRegistry.current
+            androidx.compose.runtime.SideEffect { registry = current }
+            SanctaFidesTheme(reduceMotion = true) {
+                CompositionLocalProvider(LocalInspectionMode provides true) {
+                    SpiritualLifeScreen(repo, db.dao(), tts, AppLanguage.ES, focus = SpiritualFocus.JOURNAL)
+                }
+            }
+        }
+        waitFor("add_journal_entry_fab")
+        assertTrue("The journal hides from screenshots and Recents", windowSecure())
+        tag("add_journal_entry_fab").performClick()
+        tag("journal_title_field").performTextInput(secretTitle)
+        tag("journal_body_field").performTextInput(secretBody)
+        assertTrue("The composer's own window is protected", latestDialogSecure())
+
+        // Android's saved state never carries the draft; neither does a voluntary backup.
+        val saved = compose.runOnIdle { requireNotNull(registry).performSave().toString() }
+        assertFalse(saved.contains(secretTitle))
+        assertFalse(saved.contains(secretBody))
+        assertEquals(before, runBlocking { backup.snapshot() }.copy(createdAt = 0))
+
+        // Recreation keeps the draft in session memory.
+        restoration.emulateSavedInstanceStateRestore()
+        waitFor("journal_title_field")
+        tag("journal_title_field").assertTextContains(secretTitle)
+        tag("journal_body_field").assertTextContains(secretBody)
+
+        // Closing the sheet does not lose the work.
+        tag("journal_cancel_button").performClick()
+        compose.waitUntil(10_000) { !exists("journal_composer") }
+        tag("add_journal_entry_fab").performClick()
+        tag("journal_title_field").assertTextContains(secretTitle)
+        tag("journal_body_field").assertTextContains(secretBody)
+        assertEquals(before, runBlocking { backup.snapshot() }.copy(createdAt = 0))
+
+        // Saving stores the entry (and only then does it reach a backup); the old mark is preserved.
+        tag("journal_save_button").performClick()
+        compose.waitUntil(10_000) { runBlocking { db.dao().getAllJournalEntries().first().size == 2 } }
+        compose.waitUntil(10_000) { !exists("journal_composer") }
+        val after = runBlocking { backup.snapshot() }
+        val savedEntry = after.journalEntries.single { it.title == secretTitle }
+        assertEquals(secretBody, savedEntry.content)
+        assertFalse(savedEntry.isAnswered)
+        val old = after.journalEntries.single { it.title == oldEntry.title }
+        assertTrue(old.isAnswered)
+        assertEquals("Gracia", old.category)
+        assertEquals("Fictitious record", old.content)
+        tag("add_journal_entry_fab").performClick()
+        tag("journal_title_field").assertTextEquals("")
+    }
+
+    @Test fun leavingWithADraftOffersOpenOrDiscardAndProtectionEndsWithTheJournal() {
+        val repo = CatholicDataRepository(context).apply { setLanguage(AppLanguage.EN); repository = this }
+        val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java).allowMainThreadQueries().build().also { database = it }
+        val tts = LiturgicalTtsManager(context).also { narration = it }
+        runBlocking { db.dao().insertJournalEntry(JournalEntryEntity(title = "Fictitious intention", category = "Intención", content = "Fictitious text")) }
+        var exitsToCaller = 0
+        val showJournal = mutableStateOf(true)
+        val showConfession = mutableStateOf(false)
+        compose.setContent {
+            SanctaFidesTheme(reduceMotion = true) {
+                CompositionLocalProvider(LocalInspectionMode provides true) {
+                    BackHandler { exitsToCaller++ }
+                    if (showJournal.value) SpiritualLifeScreen(repo, db.dao(), tts, AppLanguage.EN, focus = SpiritualFocus.JOURNAL)
+                    if (showConfession.value) ConfessionScreen(AppLanguage.EN)
+                }
+            }
+        }
+        fun back() {
+            compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+            compose.waitForIdle()
+        }
+        waitFor("add_journal_entry_fab")
+        assertTrue(windowSecure())
+
+        // Without changes, Back leaves at once.
+        back()
+        assertEquals(1, exitsToCaller)
+        tag("journal_leave_dialog").assertDoesNotExist()
+
+        tag("add_journal_entry_fab").performClick()
+        tag("journal_title_field").performTextInput("Fictitious unsaved draft")
+        tag("journal_cancel_button").performClick()
+        compose.waitUntil(10_000) { !exists("journal_composer") }
+
+        // With changes, Back asks first; «Open draft» returns to the writing.
+        back()
+        waitFor("journal_leave_dialog")
+        assertEquals(1, exitsToCaller)
+        tag("journal_leave_dialog_dismiss").performClick()
+        waitFor("journal_title_field")
+        tag("journal_title_field").assertTextContains("Fictitious unsaved draft")
+        tag("journal_cancel_button").performClick()
+        compose.waitUntil(10_000) { !exists("journal_composer") }
+
+        // «Discard» clears the draft and goes on leaving; nothing was written.
+        back()
+        waitFor("journal_leave_dialog")
+        tag("journal_leave_dialog_confirm").performClick()
+        compose.waitUntil(10_000) { exitsToCaller == 2 }
+        assertEquals(1, runBlocking { db.dao().getAllJournalEntries().first().size })
+        tag("add_journal_entry_fab").performClick()
+        tag("journal_title_field").assertTextEquals("")
+        tag("journal_cancel_button").performClick()
+        compose.waitUntil(10_000) { !exists("journal_composer") }
+
+        // Moving to Confession keeps the window protected; leaving both releases it.
+        compose.runOnIdle { showConfession.value = true }
+        compose.waitForIdle()
+        compose.runOnIdle { showJournal.value = false }
+        compose.waitForIdle()
+        assertTrue("Confession keeps its own protection", windowSecure())
+        compose.runOnIdle { showConfession.value = false }
+        compose.waitForIdle()
+        assertFalse("No screen stays locked once the private views are gone", windowSecure())
+    }
+
+    @Test fun practicesAloneNeverObserveTheJournalAndStayUnprotected() {
+        val repo = CatholicDataRepository(context).apply { setLanguage(AppLanguage.PT); repository = this }
+        val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java).allowMainThreadQueries().build().also { database = it }
+        val tts = LiturgicalTtsManager(context).also { narration = it }
+        runBlocking { db.dao().insertJournalEntry(JournalEntryEntity(title = "Fictitious entry", category = "Examen", content = "Fictitious text")) }
+        val trace = JournalTraceDao(db.dao())
+        val focus = mutableStateOf(SpiritualFocus.PRACTICES)
+        compose.setContent {
+            SanctaFidesTheme(reduceMotion = true) {
+                CompositionLocalProvider(LocalInspectionMode provides true) {
+                    SpiritualLifeScreen(repo, trace, tts, AppLanguage.PT, focus = focus.value)
+                }
+            }
+        }
+        waitFor("practice_1")
+        compose.waitForIdle()
+        assertEquals("«Práticas» must not load the journal", 0, compose.runOnIdle { trace.journalCollections })
+        assertFalse(windowSecure())
+
+        compose.runOnIdle { focus.value = SpiritualFocus.JOURNAL }
+        compose.waitForIdle()
+        // exists() synchronises with the UI thread on every poll; a bare counter would not.
+        waitFor("add_journal_entry_fab")
+        assertTrue(compose.runOnIdle { trace.journalCollections } >= 1)
+        assertTrue(windowSecure())
+        compose.runOnIdle { focus.value = SpiritualFocus.PRACTICES }
+        compose.waitForIdle()
+        assertFalse(windowSecure())
+    }
+
+    @Test fun grantedIsOfferedForIntentionsAndHistoricalMarksStay() {
+        // A04 step 4: «Concedida» belongs to intentions; an older mark on another category is kept and can be removed.
+        assertTrue(journalShowsGranted("Intención", false))
+        assertFalse(journalShowsGranted("Examen", false))
+        assertFalse(journalShowsGranted("Agradecimiento", false))
+        assertTrue(journalShowsGranted("Agradecimiento", true))
+        val repo = CatholicDataRepository(context).apply { setLanguage(AppLanguage.ES); repository = this }
+        val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java).allowMainThreadQueries().build().also { database = it }
+        val tts = LiturgicalTtsManager(context).also { narration = it }
+        val ids = runBlocking {
+            listOf(
+                db.dao().insertJournalEntry(JournalEntryEntity(title = "Fictitious intention", category = "Intención", content = "")),
+                db.dao().insertJournalEntry(JournalEntryEntity(title = "Fictitious examen", category = "Examen", content = "")),
+                db.dao().insertJournalEntry(JournalEntryEntity(title = "Fictitious thanks", category = "Agradecimiento", content = "", isAnswered = true))
+            )
+        }
+        compose.setContent {
+            SanctaFidesTheme(reduceMotion = true) {
+                CompositionLocalProvider(LocalInspectionMode provides true) {
+                    SpiritualLifeScreen(repo, db.dao(), tts, AppLanguage.ES, focus = SpiritualFocus.JOURNAL)
+                }
+            }
+        }
+        waitFor("journal_granted_${ids[0]}")
+        assertFalse(exists("journal_granted_${ids[1]}"))
+        assertTrue(exists("journal_granted_${ids[2]}"))
+        // Unmarking the historical mark works and changes nothing else.
+        tag("journal_granted_${ids[2]}").performClick()
+        compose.waitUntil(10_000) { runBlocking { db.dao().getAllJournalEntries().first().single { it.id == ids[2] }.isAnswered.not() } }
+        val after = runBlocking { db.dao().getAllJournalEntries().first() }
+        assertEquals(3, after.size)
+        assertEquals("Agradecimiento", after.single { it.id == ids[2] }.category)
+    }
+
+    private class FailingUpdateDao(private val delegate: SanctaFidesDao) : SanctaFidesDao by delegate {
+        override suspend fun updateJournalEntry(entry: JournalEntryEntity) { throw java.io.IOException("Fictitious write failure") }
+    }
+
+    private fun editScreen(failing: Boolean): Pair<SanctaFidesDao, JournalEntryEntity> {
+        val repo = CatholicDataRepository(context).apply { setLanguage(AppLanguage.ES); repository = this }
+        val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java).allowMainThreadQueries().build().also { database = it }
+        val tts = LiturgicalTtsManager(context).also { narration = it }
+        val id = runBlocking {
+            db.dao().insertJournalEntry(JournalEntryEntity(title = "Fictitious title", category = "Intención", content = "Fictitious body",
+                timestamp = 1_700_000_000_000L, isAnswered = true, answeredNotes = "Fictitious note"))
+        }
+        val original = runBlocking { db.dao().getAllJournalEntries().first().single { it.id == id } }
+        val dao: SanctaFidesDao = if (failing) FailingUpdateDao(db.dao()) else db.dao()
+        compose.setContent {
+            SanctaFidesTheme(reduceMotion = true) {
+                CompositionLocalProvider(LocalInspectionMode provides true) {
+                    SpiritualLifeScreen(repo, dao, tts, AppLanguage.ES, focus = SpiritualFocus.JOURNAL)
+                }
+            }
+        }
+        waitFor("journal_edit_$id")
+        tag("journal_edit_$id").performClick()
+        waitFor("journal_composer")
+        tag("journal_composer_heading").assertTextContains("Corregir entrada")
+        tag("journal_title_field").assertTextContains("Fictitious title")
+        tag("journal_title_field").performTextClearance()
+        tag("journal_title_field").performTextInput("Fictitious corrected title")
+        return db.dao() to original
+    }
+
+    @Test fun correctingAnEntryKeepsItsIdDateAndMark() {
+        val (dao, original) = editScreen(failing = false)
+        tag("journal_save_button").performClick()
+        compose.waitUntil(10_000) { runBlocking { dao.getAllJournalEntries().first().single().title == "Fictitious corrected title" } }
+        val saved = runBlocking { dao.getAllJournalEntries().first() }.single()
+        assertEquals(original.copy(title = "Fictitious corrected title"), saved)
+        compose.waitUntil(10_000) { !exists("journal_composer") }
+    }
+
+    @Test fun aFailedCorrectionIsVisibleAndCancelLeavesTheEntryAsItWas() {
+        val (dao, original) = editScreen(failing = true)
+        tag("journal_save_button").performClick()
+        waitFor("journal_save_error")
+        tag("journal_title_field").assertTextContains("Fictitious corrected title")
+        tag("journal_cancel_button").performClick()
+        compose.waitUntil(10_000) { !exists("journal_composer") }
+        assertEquals(original, runBlocking { dao.getAllJournalEntries().first() }.single())
     }
 }

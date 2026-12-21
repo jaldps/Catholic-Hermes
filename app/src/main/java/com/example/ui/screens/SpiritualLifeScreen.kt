@@ -56,6 +56,7 @@ import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Delete
+import androidx.compose.material.icons.outlined.Edit
 import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.FavoriteBorder
 import androidx.compose.material.icons.outlined.Lightbulb
@@ -71,6 +72,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -86,6 +88,7 @@ import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -109,6 +112,7 @@ import com.example.data.models.TriviaQuestion
 import com.example.data.models.ViaCrucisStation
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.components.TextFormat
+import com.example.ui.components.SecureWindow
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppChevron
 import com.example.ui.design.AppConfirmDialog
@@ -182,6 +186,16 @@ private val JournalCategories = listOf(
     JournalCategory("Examen", "Examen", "Examen", "Exame", "Exámenes", "Examens", "Exames"),
     JournalCategory("Gracia", "Gracia", "Grace", "Graça", "Gracias", "Graces", "Graças")
 )
+
+/** A04 step 4: the key of the one category whose entries can be marked as granted. */
+private const val JournalIntentionKey = "Intención"
+
+/**
+ * A04 step 4: «Concedida» belongs to intentions. An entry of another category keeps a mark it already has
+ * (historical marks are neither reinterpreted nor erased) and can still unmark it, but cannot gain a new one.
+ */
+internal fun journalShowsGranted(category: String, isAnswered: Boolean): Boolean =
+    category == JournalIntentionKey || isAnswered
 
 /** Falls back to the stored value, so a category from an older build still reads. */
 private fun journalCategoryLabel(key: String, language: AppLanguage): String =
@@ -257,18 +271,33 @@ fun SpiritualLifeScreen(
     AppEdgeToEdge()
     val design = LocalAppDesign.current
     val scope = rememberCoroutineScope()
-    val journal by remember(dao) { dao.getAllJournalEntries() }
-        .collectAsState<List<JournalEntryEntity>, List<JournalEntryEntity>?>(initial = null)
+    // A04: only a view that shows the journal observes its full text. «Prácticas» never loads it.
+    val journalShown = focus != SpiritualFocus.PRACTICES
+    val journal by produceState<List<JournalEntryEntity>?>(initialValue = null, dao, journalShown) {
+        if (journalShown) dao.getAllJournalEntries().collect { value = it } else value = null
+    }
 
     var page by rememberSaveable(initialTab) { mutableStateOf(initialTab.coerceIn(PAGE_HUB, PAGE_CHANT)) }
     AppBackHandler(enabled = page != PAGE_HUB && initialTab == PAGE_HUB) { page = PAGE_HUB }
+    // The journal (and its composer, below) hides from screenshots and Recents only while it is on screen.
+    SecureWindow(enabled = journalShown && page == PAGE_HUB)
 
-    // Composer draft: kept when the sheet is cancelled, cleared once saved.
+    // Composer draft: session memory only (see JournalDraftHolder). Kept when the sheet is closed, cleared once saved.
+    val draft = rememberJournalDraft()
+    // Whether the sheet is open is not private: it may follow the screen's saved state as before.
     var showComposer by rememberSaveable { mutableStateOf(false) }
-    var draftTitle by rememberSaveable { mutableStateOf("") }
-    var draftCategory by rememberSaveable { mutableStateOf(JournalCategories.first().key) }
-    var draftContent by rememberSaveable { mutableStateOf("") }
     var entryToDelete by remember { mutableStateOf<JournalEntryEntity?>(null) }
+    var leavePrompt by remember { mutableStateOf(false) }
+    var leaveAfterDiscard by remember { mutableStateOf(false) }
+    // Leaving the journal with an unsaved draft asks first: open it to save, or discard it.
+    AppBackHandler(enabled = journalShown && page == PAGE_HUB && !showComposer && draft.hasChanges) { leavePrompt = true }
+    val backDispatcher = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
+    LaunchedEffect(leaveAfterDiscard) {
+        if (leaveAfterDiscard) {
+            leaveAfterDiscard = false
+            backDispatcher?.onBackPressed()
+        }
+    }
     var filterIndex by rememberSaveable { mutableStateOf(0) }
 
     // Quiz progress.
@@ -378,9 +407,13 @@ fun SpiritualLifeScreen(
                         scope.launch { dao.updateJournalEntry(entry.copy(isAnswered = !entry.isAnswered)) }
                     },
                     onRequestDelete = { entryToDelete = it },
+                    onEdit = { draft.startEdit(it) },
                     onCompose = { prompt, category ->
-                        if (prompt != null) draftTitle = prompt
-                        if (category != null) draftCategory = category
+                        // A suggested prompt never overwrites unsaved writing.
+                        if (!draft.hasChanges) {
+                            if (prompt != null) draft.title = prompt
+                            if (category != null) draft.category = category
+                        }
                         showComposer = true
                     }
                 )
@@ -391,28 +424,79 @@ fun SpiritualLifeScreen(
     if (showComposer) {
         JournalComposer(
             language = currentLanguage,
-            title = draftTitle,
-            onTitleChange = { draftTitle = it },
-            category = draftCategory,
-            onCategoryChange = { draftCategory = it },
-            content = draftContent,
-            onContentChange = { draftContent = it },
+            title = draft.title,
+            onTitleChange = { draft.title = it },
+            category = draft.category,
+            onCategoryChange = { draft.category = it },
+            content = draft.content,
+            onContentChange = { draft.content = it },
             onSave = {
-                if (draftTitle.isNotBlank()) {
+                if (draft.title.isNotBlank()) {
                     val entry = JournalEntryEntity(
-                        title = draftTitle.trim(),
-                        category = draftCategory,
-                        content = draftContent
+                        title = draft.title.trim(),
+                        category = draft.category,
+                        content = draft.content
                     )
                     scope.launch {
                         dao.insertJournalEntry(entry)
-                        draftTitle = ""
-                        draftContent = ""
+                        draft.clearText()
                         showComposer = false
                     }
                 }
             },
             onDismiss = { showComposer = false }
+        )
+    }
+
+    draft.editing?.let { original ->
+        JournalComposer(
+            language = currentLanguage,
+            title = draft.editTitle,
+            onTitleChange = { draft.editTitle = it },
+            category = draft.editCategory,
+            onCategoryChange = { draft.editCategory = it },
+            content = draft.editContent,
+            onContentChange = { draft.editContent = it },
+            onSave = {
+                if (draft.editTitle.isNotBlank()) {
+                    // Same id, date, mark and notes: only the writer's text and category change.
+                    val corrected = original.copy(title = draft.editTitle.trim(), content = draft.editContent, category = draft.editCategory)
+                    scope.launch {
+                        runCatching { dao.updateJournalEntry(corrected) }
+                            .onSuccess { draft.endEdit() }
+                            .onFailure { draft.editFailed = true }
+                    }
+                }
+            },
+            onDismiss = { draft.endEdit() },
+            editing = true,
+            saveFailed = draft.editFailed
+        )
+    }
+
+    if (leavePrompt) {
+        AppConfirmDialog(
+            title = currentLanguage.pick("¿Descartar el borrador?", "Discard the draft?", "Descartar o rascunho?"),
+            message = currentLanguage.pick(
+                "Aún no está guardado. Ábrelo para guardarlo o descártalo. Si la app se cierra, el borrador se pierde.",
+                "It isn't saved yet. Open it to save it, or discard it. If the app closes, the draft is lost.",
+                "Ainda não está salvo. Abra-o para salvar ou descarte-o. Se o app fechar, o rascunho se perde."
+            ),
+            confirmLabel = currentLanguage.pick("Descartar", "Discard", "Descartar"),
+            dismissLabel = currentLanguage.pick("Abrir borrador", "Open draft", "Abrir rascunho"),
+            destructive = true,
+            tag = "journal_leave_dialog",
+            onConfirm = {
+                draft.clearText()
+                leavePrompt = false
+                leaveAfterDiscard = true
+            },
+            onDismiss = {
+                leavePrompt = false
+                showComposer = true
+            },
+            // Back or a tap outside only closes the question; the draft stays and the question returns on the next exit.
+            onDismissRequest = { leavePrompt = false }
         )
     }
 
@@ -450,6 +534,7 @@ private fun SpiritualHub(
     onOpenFirstFridays: (() -> Unit)?,
     onToggleAnswered: (JournalEntryEntity) -> Unit,
     onRequestDelete: (JournalEntryEntity) -> Unit,
+    onEdit: (JournalEntryEntity) -> Unit,
     onCompose: (prompt: String?, category: String?) -> Unit
 ) {
     val design = LocalAppDesign.current
@@ -497,7 +582,7 @@ private fun SpiritualHub(
                         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
                             AppSectionHeader(
                                 language.pick("Diario", "Journal", "Diário"),
-                                if (!entries.isNullOrEmpty()) journalCountLine(entries.size, granted, language) else null,
+                                if (!entries.isNullOrEmpty()) journalCountLine(entries.size, granted, language, entries.any { journalShowsGranted(it.category, it.isAnswered) }) else null,
                                 Modifier.weight(1f)
                             )
                             if (!entries.isNullOrEmpty()) AppPrimaryCapsule(
@@ -543,6 +628,7 @@ private fun SpiritualHub(
                                             language = language,
                                             onToggleAnswered = { onToggleAnswered(entry) },
                                             onDelete = { onRequestDelete(entry) },
+                                            onEdit = { onEdit(entry) },
                                             modifier = Modifier.padding(horizontal = gutter).padding(bottom = 12.dp)
                                                 .testTag("journal_entry_${entry.id}")
                                         )
@@ -644,7 +730,7 @@ private fun SpiritualHub(
                     if (!entries.isNullOrEmpty()) {
                         Spacer(Modifier.height(2.dp))
                         Text(
-                            journalCountLine(entries.size, granted, language),
+                            journalCountLine(entries.size, granted, language, entries.any { journalShowsGranted(it.category, it.isAnswered) }),
                             style = styles.footnote,
                             color = p.textSecondary
                         )
@@ -697,6 +783,7 @@ private fun SpiritualHub(
                             language = language,
                             onToggleAnswered = { onToggleAnswered(entry) },
                             onDelete = { onRequestDelete(entry) },
+                                            onEdit = { onEdit(entry) },
                             modifier = Modifier.padding(horizontal = design.spacing.gutter).padding(bottom = 12.dp)
                         )
                     }
@@ -733,7 +820,14 @@ private fun SpiritualHub(
     }
 }
 
-private fun journalCountLine(count: Int, granted: Int, language: AppLanguage): String = language.pick(
+private fun journalCountLine(count: Int, granted: Int, language: AppLanguage, showGranted: Boolean = true): String =
+    if (!showGranted) language.pick(
+        "$count ${if (count == 1) "entrada" else "entradas"}",
+        "$count ${if (count == 1) "entry" else "entries"}",
+        "$count ${if (count == 1) "entrada" else "entradas"}"
+    ) else journalCountLineWithGranted(count, granted, language)
+
+private fun journalCountLineWithGranted(count: Int, granted: Int, language: AppLanguage): String = language.pick(
     "$count ${if (count == 1) "entrada" else "entradas"} · $granted ${if (granted == 1) "gracia concedida" else "gracias concedidas"}",
     "$count ${if (count == 1) "entry" else "entries"} · $granted ${if (granted == 1) "grace granted" else "graces granted"}",
     "$count ${if (count == 1) "entrada" else "entradas"} · $granted ${if (granted == 1) "graça concedida" else "graças concedidas"}"
@@ -821,7 +915,8 @@ private fun JournalEntryCard(
     language: AppLanguage,
     onToggleAnswered: () -> Unit,
     onDelete: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onEdit: () -> Unit = {}
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -866,7 +961,15 @@ private fun JournalEntryCard(
             }
             Spacer(Modifier.height(14.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
-                GrantedToggle(entry.isAnswered, language, onToggleAnswered, Modifier.weight(1f))
+                if (journalShowsGranted(entry.category, entry.isAnswered)) {
+                    GrantedToggle(entry.isAnswered, language, onToggleAnswered, Modifier.weight(1f).testTag("journal_granted_${entry.id}"))
+                } else Spacer(Modifier.weight(1f))
+                AppGlassIconButton(
+                    icon = Icons.Outlined.Edit,
+                    contentDescription = language.pick("Corregir entrada", "Edit entry", "Corrigir entrada"),
+                    onClick = onEdit,
+                    tag = "journal_edit_${entry.id}"
+                )
                 AppGlassIconButton(
                     icon = Icons.Outlined.Delete,
                     contentDescription = deleteLabel,
@@ -910,6 +1013,56 @@ private fun GrantedToggle(granted: Boolean, language: AppLanguage, onToggle: () 
 
 // ------------------------------------------------------------------ composer
 
+/**
+ * The journal composer's unsaved draft, held in this process's memory only (A04).
+ *
+ * A ViewModel of the activity keeps it across recreation (rotation, theme or locale change) and while the reader
+ * moves around the app, but it is never written to Android's saved-state Bundle, preferences, logs, Room or a
+ * backup. Process death loses it by design: there is no auto-persistence.
+ */
+internal class JournalDraftHolder : androidx.lifecycle.ViewModel() {
+    var title by mutableStateOf("")
+    var content by mutableStateOf("")
+    var category by mutableStateOf(JournalCategories.first().key)
+    val hasChanges: Boolean get() = title.isNotBlank() || content.isNotBlank()
+
+    fun clearText() {
+        title = ""
+        content = ""
+    }
+
+    /** A04 step 4: the entry being corrected and its edited text, in session memory only, like the draft. */
+    var editing by mutableStateOf<JournalEntryEntity?>(null)
+    var editTitle by mutableStateOf("")
+    var editContent by mutableStateOf("")
+    var editCategory by mutableStateOf(JournalCategories.first().key)
+    var editFailed by mutableStateOf(false)
+
+    fun startEdit(entry: JournalEntryEntity) {
+        editing = entry; editTitle = entry.title; editContent = entry.content; editCategory = entry.category; editFailed = false
+    }
+
+    fun endEdit() {
+        editing = null; editTitle = ""; editContent = ""; editFailed = false
+    }
+
+    // Never print the private text, should a holder ever reach a log.
+    override fun toString(): String = "JournalDraftHolder(hasChanges=$hasChanges)"
+}
+
+@Composable
+private fun rememberJournalDraft(): JournalDraftHolder {
+    val context = LocalContext.current
+    val activity = remember(context) {
+        generateSequence(context) { (it as? android.content.ContextWrapper)?.baseContext }
+            .filterIsInstance<androidx.activity.ComponentActivity>().firstOrNull()
+    }
+    return remember(activity) {
+        if (activity == null) JournalDraftHolder()
+        else androidx.lifecycle.ViewModelProvider(activity)[JournalDraftHolder::class.java]
+    }
+}
+
 @Composable
 private fun JournalComposer(
     language: AppLanguage,
@@ -920,7 +1073,9 @@ private fun JournalComposer(
     content: String,
     onContentChange: (String) -> Unit,
     onSave: () -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    editing: Boolean = false,
+    saveFailed: Boolean = false
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -938,6 +1093,8 @@ private fun JournalComposer(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {
+        // The sheet is a window of its own: protect it too while the draft is visible.
+        SecureWindow()
         Box(Modifier.fillMaxSize()) {
         Box(
             Modifier
@@ -1009,7 +1166,15 @@ private fun JournalComposer(
                     .navigationBarsPadding()
                     .testTag("journal_composer")
             ) {
-                JournalComposerHeader(language, canSave, onSave, onDismiss)
+                JournalComposerHeader(language, canSave, onSave, onDismiss, editing)
+                if (saveFailed) Text(
+                    language.pick("No se pudo guardar el cambio. Tu texto sigue aquí; inténtalo de nuevo.",
+                        "The change couldn't be saved. Your text is still here; try again.",
+                        "Não foi possível salvar a alteração. Seu texto continua aqui; tente de novo."),
+                    style = styles.footnote,
+                    color = p.textPrimary,
+                    modifier = Modifier.padding(horizontal = design.spacing.gutter, vertical = 4.dp).testTag("journal_save_error")
+                )
                 if (landscape) {
                     Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())) {
                         JournalCategoryDropdown(language, category, onCategoryChange)
@@ -1040,13 +1205,14 @@ private fun JournalComposer(
 
 /** Large text gets its own title row and whole-width actions, never squeezed labels. */
 @Composable
-private fun JournalComposerHeader(language: AppLanguage, canSave: Boolean, onSave: () -> Unit, onDismiss: () -> Unit) {
+private fun JournalComposerHeader(language: AppLanguage, canSave: Boolean, onSave: () -> Unit, onDismiss: () -> Unit, editing: Boolean = false) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
     BoxWithConstraints(Modifier.fillMaxWidth().testTag("journal_composer_header")) {
         val stacked = maxWidth < 360.dp || styles.body.fontSize.value * LocalDensity.current.fontScale > 22f
-        val headingLabel = language.pick("Nueva entrada", "New entry", "Nova entrada")
+        val headingLabel = if (editing) language.pick("Corregir entrada", "Edit entry", "Corrigir entrada")
+            else language.pick("Nueva entrada", "New entry", "Nova entrada")
         val cancelLabel = language.pick("Cancelar", "Cancel", "Cancelar")
         val saveLabel = language.pick("Guardar", "Save", "Salvar")
         if (stacked) {

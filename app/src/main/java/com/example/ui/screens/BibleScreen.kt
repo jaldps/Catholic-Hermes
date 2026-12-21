@@ -237,6 +237,29 @@ private const val LeerCatechismTab = 5
 /** The tab root's title and segmented control, the first rows of every list. */
 internal const val BibleHeaderItems = 2
 
+/** Keys of the daily missal's rows; the list paints them and the jump chips find the readings by them. */
+internal const val MissalGuidanceKey = "liturgical_service_guidance"
+internal const val MissalCardKey = "mass_card"
+internal const val MissalLessonListKey = "missal_lesson_list"
+internal const val MissalExtrasKey = "mass_card_extras"
+internal fun missalLessonKey(index: Int) = "lesson_$index"
+
+/**
+ * The rows the daily missal paints before its first reading, after the screen's own header, in order.
+ * Pane 0 is the whole page (portrait, tablet), 1 the landscape phone's celebration column, 2 its reading.
+ */
+internal fun missalLeadingKeys(pane: Int, hasGuidance: Boolean, showsLessonList: Boolean): List<String> = buildList {
+    if (pane == 2) return@buildList
+    if (hasGuidance) add(MissalGuidanceKey)
+    add(MissalCardKey)
+    if (pane == 1 && showsLessonList) add(MissalLessonListKey)
+    add(MissalExtrasKey)
+}
+
+/** Index of `lesson_0` in the whole-page list: the header rows, then every leading row of [missalLeadingKeys]. */
+internal fun missalLessonsStart(headerItems: Int, hasGuidance: Boolean): Int =
+    headerItems + missalLeadingKeys(pane = 0, hasGuidance = hasGuidance, showsLessonList = false).size
+
 /** Text inset of the reading column; a little wider than the 20dp gutter, as a book's margin. */
 private val ReadingInset = 24.dp
 
@@ -2410,9 +2433,9 @@ internal fun DailyMissalView(
     val rubric = SpanStyle(color = p.accent, fontWeight = FontWeight.SemiBold)
     val sheetWidth = readingSheetWidth()
 
-    // Item indices are fixed so the jump chips can scroll to a lesson.
+    // The jump chips scroll to a reading by index: derive it from the rows the list paints before lesson_0.
     val serviceGuidance = com.example.data.liturgy.LiturgicalServiceGuidance.forDate(date)
-    val lessonsStart = headerItems + 1 + if (serviceGuidance != null) 1 else 0
+    val lessonsStart = missalLessonsStart(headerItems, serviceGuidance != null)
     // A short final reading may not reach the top because the list ends.
     // Keep that explicit selection only while its clamped scroll position holds.
     val showMassBar = !loading && lessons.isNotEmpty() && (speech.available || lessons.size > 1)
@@ -2423,7 +2446,7 @@ internal fun DailyMissalView(
         val layout = listState.layoutInfo
         val obscured = if (showMassBar) with(density) { massBarHeight.roundToPx() } else 0
         return layout.visibleItemsInfo.any {
-            it.key == "lesson_$index" && it.offset + it.size > layout.viewportStartOffset &&
+            it.key == missalLessonKey(index) && it.offset + it.size > layout.viewportStartOffset &&
                 it.offset < layout.viewportEndOffset - obscured
         }
     }
@@ -2468,125 +2491,143 @@ internal fun DailyMissalView(
     LaunchedEffect(landscapeMissal, playingLesson) { if (landscapeMissal && playingLesson != null) selectedLesson = playingLesson }
     val rightState = rememberLazyListState()
     LaunchedEffect(shownLesson, sourced) { if (landscapeMissal) rightState.scrollToItem(0) }
+    // Rotating keeps the same reading: portrait's selection follows the reading at the top, and on returning
+    // from landscape the whole page jumps to the reading chosen there.
+    var returningFromLandscape by remember { mutableStateOf(false) }
+    LaunchedEffect(landscapeMissal) { if (landscapeMissal) returningFromLandscape = true }
+    LaunchedEffect(landscapeMissal, loading, lessons.size) {
+        if (landscapeMissal || loading || lessons.isEmpty()) return@LaunchedEffect
+        val chosen = selectedLesson
+        if (returningFromLandscape && chosen in lessons.indices && chosen != currentLesson) {
+            requestedJump = chosen to ((requestedJump?.second ?: 0) + 1)
+        }
+        returningFromLandscape = false
+        snapshotFlow { currentLesson }.collect { selectedLesson = it }
+    }
     // Pane 0: the whole page (portrait, tablet); 1: the celebration and its readings; 2: the selected reading (landscape phone).
     val missalItems: LazyListScope.(Int) -> Unit = { pane ->
         if (pane == 0) header()
-        if (pane != 2) serviceGuidance?.let { guidance ->
-            item(key = "liturgical_service_guidance") {
-                Text(guidance.get(currentLanguage), style = styles.callout, color = p.textPrimary,
-                    modifier = Modifier.padding(horizontal = design.spacing.gutter, vertical = 16.dp).testTag("liturgical_service_guidance"))
-            }
-        }
-        if (pane != 2) item(key = "mass_card") {
-            TodayMassCard(reading, currentLanguage, seasonColor, isoToday)
-        }
-        // Landscape phone: the day's readings, selectable; the chosen one is read on the right.
-        if (pane == 1) {
-            if (!loading && lessons.isNotEmpty()) item(key = "missal_lesson_list") {
-                AppListGroup(Modifier.padding(top = 16.dp).testTag("missal_lesson_list")) {
-                    lessons.forEachIndexed { i, lesson ->
-                        AppListRow(
-                            title = shortLabels[i],
-                            subtitle = lesson.citation.ifBlank { lesson.heading },
-                            showsNavigationAffordance = false,
-                            selected = i == shownLesson,
-                            onClick = { selectedLesson = i },
-                            modifier = Modifier.testTag("missal_lesson_row_$i")
-                        )
+        // The leading rows come from missalLeadingKeys, the same list that places lesson_0 for the jump chips.
+        missalLeadingKeys(pane, hasGuidance = serviceGuidance != null, showsLessonList = !loading && lessons.isNotEmpty())
+            .forEach { key ->
+                when (key) {
+                    MissalGuidanceKey -> serviceGuidance?.let { guidance ->
+                        item(key = key) {
+                            Text(guidance.get(currentLanguage), style = styles.callout, color = p.textPrimary,
+                                modifier = Modifier.padding(horizontal = design.spacing.gutter, vertical = 16.dp).testTag("liturgical_service_guidance"))
+                        }
                     }
-                }
-            }
-        }
-        if (pane != 2) item(key = "mass_card_extras") {
-            androidx.compose.foundation.layout.FlowRow(
-                Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 12.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(4.dp)
-            ) {
-                val vaticanLabel = currentLanguage.pick("Vaticano", "Vatican", "Vaticano")
-                val sourceTitle = currentLanguage.pick("Fuente", "Source", "Fonte")
-                AppMenuChip(
-                    label = "$sourceTitle · " + if (preference == MassReadingPreference.VATICAN) vaticanLabel else "API",
-                    items = MassReadingPreference.entries.map { option ->
-                        AppMenuItem(
-                            label = if (option == MassReadingPreference.VATICAN) vaticanLabel else "API",
-                            icon = if (option == preference) Icons.Outlined.CheckCircle else null,
-                            supporting = if (option == MassReadingPreference.VATICAN) "Vatican News"
-                            else MassReadingsProvider.forLanguage(currentLanguage).label(currentLanguage),
-                            selected = option == preference,
-                            tag = if (option == MassReadingPreference.VATICAN) "mass_source_vatican" else "mass_source_api",
-                            onClick = {
-                                if (store == null) previewPreference = option
-                                else scope.launch { store.setMassReadingPreference(option) }
+                    MissalCardKey -> item(key = key) {
+                        TodayMassCard(reading, currentLanguage, seasonColor, isoToday)
+                    }
+                    // Landscape phone: the day's readings, selectable; the chosen one is read on the right.
+                    MissalLessonListKey -> item(key = key) {
+                        AppListGroup(Modifier.padding(top = 16.dp).testTag("missal_lesson_list")) {
+                            lessons.forEachIndexed { i, lesson ->
+                                AppListRow(
+                                    title = shortLabels[i],
+                                    subtitle = lesson.citation.ifBlank { lesson.heading },
+                                    showsNavigationAffordance = false,
+                                    selected = i == shownLesson,
+                                    onClick = { selectedLesson = i },
+                                    modifier = Modifier.testTag("missal_lesson_row_$i")
+                                )
                             }
-                        )
-                    },
-                    tag = "mass_source_selector"
-                )
-                AppTextButton(massBeginnerGuideTitle(currentLanguage), { showGuide = true }, Modifier.testTag("open_mass_beginner_guide"))
-            }
-            if (offline) {
-                Text(
-                    currentLanguage.pick(
-                        "Lecturas en línea no disponibles · selecciones bíblicas incluidas",
-                        "Online readings unavailable · bundled Scripture selections",
-                        "Leituras online indisponíveis · seleções bíblicas incluídas"
-                    ),
-                    style = styles.footnote, color = p.textSecondary,
-                    modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 10.dp)
-                )
-            }
-            if (!loading && usesApi && provider == MassReadingsProvider.LECTURAS_DEL_DIA && currentLanguage == AppLanguage.ES) {
-                Text(
-                    "Los pasajes de la API usan la Biblia Platense. Si una cita indica una fracción, se muestra el versículo entero.",
-                    style = styles.footnote, color = p.textSecondary,
-                    modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 6.dp)
-                )
-            }
-            if (usesVatican && !loading && !hasCoreMassReadings(lessons, requiresSecond)) {
-                Text(
-                    currentLanguage.pick(
-                        "Aquí pueden faltar lecturas. Consulta el misal de tu parroquia o prueba la otra fuente.",
-                        "Some readings may be missing here. Check your parish missal or try the other source.",
-                        "Podem faltar leituras aqui. Consulte o missal da sua paróquia ou experimente a outra fonte."
-                    ),
-                    style = styles.footnote, color = p.textSecondary,
-                    modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 8.dp)
-                )
-            }
-            if (!loading && preference == MassReadingPreference.API && !usesApi && usesVatican) {
-                Text(
-                    currentLanguage.pick(
-                        "API no disponible. Mostrando las lecturas de Vatican News.",
-                        "API unavailable. Showing the Vatican News readings.",
-                        "API indisponível. Exibindo as leituras do Vatican News."
-                    ),
-                    style = styles.footnote, color = p.textSecondary,
-                    modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 8.dp)
-                        .testTag("mass_api_fallback")
-                )
-            }
-            if (showLocalNote) {
-                val title = reading.feastTitle.get(currentLanguage)
-                Text(
-                    currentLanguage.pick(
-                        "Las lecturas de Vatican News pueden diferir de las de tu diócesis. En tu calendario figura $title.",
-                        "Vatican News may have different readings from your diocese. Your calendar lists $title.",
-                        "As leituras do Vatican News podem diferir das da sua diocese. No seu calendário consta $title."
-                    ),
-                    style = styles.footnote, color = p.textSecondary,
-                    modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 10.dp).testTag("mass_local_note")
-                )
-                Box(Modifier.padding(horizontal = design.spacing.gutter).padding(top = 10.dp)) {
-                    AppSecondaryCapsule(
-                        label = if (showLocalSelection) currentLanguage.pick("Ocultar selección local", "Hide local selection", "Ocultar seleção local")
-                        else currentLanguage.pick("Ver selección de esta celebración", "See this celebration's selection", "Ver seleção desta celebração"),
-                        onClick = { showLocalSelection = !showLocalSelection },
-                        tag = "mass_local_selection"
-                    )
+                        }
+                    }
+                    MissalExtrasKey -> item(key = key) {
+                        androidx.compose.foundation.layout.FlowRow(
+                            Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 12.dp),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(4.dp)
+                        ) {
+                            val vaticanLabel = currentLanguage.pick("Vaticano", "Vatican", "Vaticano")
+                            val sourceTitle = currentLanguage.pick("Fuente", "Source", "Fonte")
+                            AppMenuChip(
+                                label = "$sourceTitle · " + if (preference == MassReadingPreference.VATICAN) vaticanLabel else "API",
+                                items = MassReadingPreference.entries.map { option ->
+                                    AppMenuItem(
+                                        label = if (option == MassReadingPreference.VATICAN) vaticanLabel else "API",
+                                        icon = if (option == preference) Icons.Outlined.CheckCircle else null,
+                                        supporting = if (option == MassReadingPreference.VATICAN) "Vatican News"
+                                        else MassReadingsProvider.forLanguage(currentLanguage).label(currentLanguage),
+                                        selected = option == preference,
+                                        tag = if (option == MassReadingPreference.VATICAN) "mass_source_vatican" else "mass_source_api",
+                                        onClick = {
+                                            if (store == null) previewPreference = option
+                                            else scope.launch { store.setMassReadingPreference(option) }
+                                        }
+                                    )
+                                },
+                                tag = "mass_source_selector"
+                            )
+                            AppTextButton(massBeginnerGuideTitle(currentLanguage), { showGuide = true }, Modifier.testTag("open_mass_beginner_guide"))
+                        }
+                        if (offline) {
+                            Text(
+                                currentLanguage.pick(
+                                    "Lecturas en línea no disponibles · selecciones bíblicas incluidas",
+                                    "Online readings unavailable · bundled Scripture selections",
+                                    "Leituras online indisponíveis · seleções bíblicas incluídas"
+                                ),
+                                style = styles.footnote, color = p.textSecondary,
+                                modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 10.dp)
+                            )
+                        }
+                        if (!loading && usesApi && provider == MassReadingsProvider.LECTURAS_DEL_DIA && currentLanguage == AppLanguage.ES) {
+                            Text(
+                                "Los pasajes de la API usan la Biblia Platense. Si una cita indica una fracción, se muestra el versículo entero.",
+                                style = styles.footnote, color = p.textSecondary,
+                                modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 6.dp)
+                            )
+                        }
+                        if (usesVatican && !loading && !hasCoreMassReadings(lessons, requiresSecond)) {
+                            Text(
+                                currentLanguage.pick(
+                                    "Aquí pueden faltar lecturas. Consulta el misal de tu parroquia o prueba la otra fuente.",
+                                    "Some readings may be missing here. Check your parish missal or try the other source.",
+                                    "Podem faltar leituras aqui. Consulte o missal da sua paróquia ou experimente a outra fonte."
+                                ),
+                                style = styles.footnote, color = p.textSecondary,
+                                modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 8.dp)
+                            )
+                        }
+                        if (!loading && preference == MassReadingPreference.API && !usesApi && usesVatican) {
+                            Text(
+                                currentLanguage.pick(
+                                    "API no disponible. Mostrando las lecturas de Vatican News.",
+                                    "API unavailable. Showing the Vatican News readings.",
+                                    "API indisponível. Exibindo as leituras do Vatican News."
+                                ),
+                                style = styles.footnote, color = p.textSecondary,
+                                modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 8.dp)
+                                    .testTag("mass_api_fallback")
+                            )
+                        }
+                        if (showLocalNote) {
+                            val title = reading.feastTitle.get(currentLanguage)
+                            Text(
+                                currentLanguage.pick(
+                                    "Las lecturas de Vatican News pueden diferir de las de tu diócesis. En tu calendario figura $title.",
+                                    "Vatican News may have different readings from your diocese. Your calendar lists $title.",
+                                    "As leituras do Vatican News podem diferir das da sua diocese. No seu calendário consta $title."
+                                ),
+                                style = styles.footnote, color = p.textSecondary,
+                                modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 10.dp).testTag("mass_local_note")
+                            )
+                            Box(Modifier.padding(horizontal = design.spacing.gutter).padding(top = 10.dp)) {
+                                AppSecondaryCapsule(
+                                    label = if (showLocalSelection) currentLanguage.pick("Ocultar selección local", "Hide local selection", "Ocultar seleção local")
+                                    else currentLanguage.pick("Ver selección de esta celebración", "See this celebration's selection", "Ver seleção desta celebração"),
+                                    onClick = { showLocalSelection = !showLocalSelection },
+                                    tag = "mass_local_selection"
+                                )
+                            }
+                        }
+                    }
+                    else -> Unit
                 }
             }
-        }
         if (pane == 1) Unit else if (loading) {
             item(key = "mass_loading") { MissalSkeleton(currentLanguage) }
         } else if (lessons.isEmpty()) {
@@ -2603,7 +2644,7 @@ internal fun DailyMissalView(
             }
         } else {
             lessons.forEachIndexed { i, lesson ->
-                if (pane == 0 || i == shownLesson) item(key = "lesson_$i") {
+                if (pane == 0 || i == shownLesson) item(key = missalLessonKey(i)) {
                     val fromApi = sourced[i].origin == MassReadingOrigin.API
                     val openBible = remember(sourced[i], currentLanguage, bibleEditionId, onOpenBible) {
                         bibleAction(sourced[i])

@@ -1,0 +1,3 @@
+com.example.JournalTemptationInteractionTest
+com.example.ConfessionInteractionTest
+com.example.BackupCoreTest

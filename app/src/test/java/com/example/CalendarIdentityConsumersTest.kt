@@ -105,4 +105,25 @@ class CalendarIdentityConsumersTest {
         assertTrue(c.alsoToday(com.example.data.liturgy.LiturgicalCalendar.celebrationIdsOf(
             com.example.data.liturgy.LiturgicalCalendar.dayInfo(CalendarDate(2026, 10, 12)))).isEmpty())
     }
+    @Test fun aDateImpededThisYearShowsNextYearsDate() {
+        // 31-V-2026 is Trinity Sunday, so the Visitation is not kept that year; the occasion still shows 31-V-2027.
+        assertEquals(CalendarDate(2027, 5, 31), catalog.nextFeastDates(CalendarDate(2026, 5, 1))["visitation"]?.first())
+    }
+
+    @Test fun aGeneralSaintEnrichedFromTheEnglishFeedKeepsTextInEveryLanguage() {
+        val repo = CatholicDataRepository(scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Job().apply { cancel() }))
+        try {
+            val title = com.example.data.models.LocalizedText("Santo Tomás de Aquino", "Saint Thomas Aquinas", "São Tomás de Aquino")
+            val empty = com.example.data.models.LocalizedText("", "", "")
+            val bundled = repo.saintOfTheDay.copy(id = "saint_general_thomas_aquinas_priest_2026-01-28", name = title,
+                biography = empty, intercessionPrayer = empty, patronages = empty)
+            val feed = com.example.data.news.DailySaintsDay("01-28", "January 28", listOf(com.example.data.news.DailySaint(
+                "Thomas Aquinas", "January 28", "Thirteenth century", emptyList(), null, "A biography", null, null)))
+            val s = repo.mapDailySaints(feed, bundled)
+            assertEquals("Santo Tomás de Aquino", s.name.es)
+            assertEquals("A biography", s.biography.es)
+            assertEquals("A biography", s.biography.pt)
+            assertTrue(s.intercessionPrayer.es.isNotBlank())
+        } finally { repo.close() }
+    }
 }
