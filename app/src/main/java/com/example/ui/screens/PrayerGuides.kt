@@ -8,7 +8,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.OpenInNew
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -22,6 +24,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.example.data.models.AppLanguage
 import com.example.data.models.LocalizedText
+import com.example.data.news.MassGospelStore
+import com.example.data.news.MassReadingOrigin
+import com.example.data.news.MassReadingPreference
+import com.example.data.news.MassReadingsProvider
+import com.example.data.news.MassSelectionKey
+import com.example.data.news.ResolvedGospel
 import com.example.data.repository.CatholicDataRepository
 import com.example.ui.components.rememberIoContent
 import com.example.ui.design.AppIconSlot
@@ -31,6 +39,7 @@ import com.example.ui.design.AppListRow
 import com.example.ui.design.AppSecondaryButton
 import com.example.ui.design.AppSheet
 import com.example.ui.design.AppTextButton
+import com.example.ui.design.LocalPreferencesStore
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 import java.time.LocalDate
@@ -71,11 +80,26 @@ private enum class PrayerGuideSheet { HOURS, SITUATIONS }
 internal fun PrayerGuideEntries(
     repository: CatholicDataRepository,
     language: AppLanguage,
+    /** A03: «Ver todas» of a need opens its occasion in the catalogue. */
+    onOpenOccasion: ((String) -> Unit)? = null,
+    onOpenConfession: (() -> Unit)? = null,
+    onOpenTemptationGuides: (() -> Unit)? = null,
+    onOpenNightRitual: (() -> Unit)? = null,
     onOpenPrayer: (String) -> Unit
 ) {
     val spacing = LocalAppDesign.current.spacing
     var guide by rememberSaveable { mutableStateOf<PrayerGuideSheet?>(null) }
     var gospel by rememberSaveable { mutableStateOf(false) }
+    // The need on show is never saved: no situation, and nothing typed, stays in the navigation state (A03).
+    var need by remember { mutableStateOf<AccompanimentNeed?>(null) }
+    fun leave(open: () -> Unit) { guide = null; gospel = false; need = null; open() }
+    val actions = NeedActions(
+        onOpenPrayer = { id -> leave { onOpenPrayer(id) } },
+        onOpenOccasion = onOpenOccasion?.let { open -> { key: String -> leave { open(key) } } },
+        onOpenConfession = onOpenConfession?.let { open -> { leave(open) } },
+        onOpenTemptationGuides = onOpenTemptationGuides?.let { open -> { leave(open) } },
+        onOpenNightRitual = onOpenNightRitual?.let { open -> { leave(open) } }
+    )
     val hoursTitle = LocalizedText("Liturgia de las Horas", "Liturgy of the Hours", "Liturgia das Horas").get(language)
     val situationsTitle = LocalizedText("¿Qué puedo rezar hoy?", "What can I pray today?", "O que posso rezar hoje?").get(language)
     AppListGroup(Modifier.padding(horizontal = spacing.gutter).padding(top = spacing.sectionGap)) {
@@ -96,34 +120,41 @@ internal fun PrayerGuideEntries(
     when (guide) {
         PrayerGuideSheet.HOURS -> HoursSheet(language, hoursTitle) { guide = null }
         PrayerGuideSheet.SITUATIONS -> AppSheet(
-            onDismiss = { guide = null; gospel = false },
-            title = if (gospel) PrayerSituation.GOSPEL.title.get(language) else situationsTitle,
+            onDismiss = { guide = null; gospel = false; need = null },
+            title = if (gospel) PrayerSituation.GOSPEL.title.get(language) else need?.title?.get(language) ?: situationsTitle,
             tag = "prayer_situations_sheet",
             wide = gospel
         ) {
             Column(Modifier.padding(horizontal = spacing.gutter), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                if (gospel) {
-                    GospelPrayerGuide(repository, language)
-                    AppTextButton(
-                        label = LocalizedText("Ver otras formas de rezar", "See other ways to pray", "Ver outras formas de rezar").get(language),
-                        onClick = { gospel = false }
-                    )
-                } else {
-                    AppListGroup {
-                        PrayerSituation.entries.forEach { situation ->
-                            AppListRow(
-                                situation.title.get(language), subtitle = situation.subtitle.get(language),
-                                modifier = Modifier.testTag("prayer_situation_${situation.name.lowercase()}"),
-                                onClick = {
-                                    val id = situation.prayerId
-                                    if (id == null) gospel = true
-                                    else {
-                                        guide = null
-                                        onOpenPrayer(id)
+                val shownNeed = need
+                when {
+                    gospel -> {
+                        GospelPrayerGuide(repository, language)
+                        AppTextButton(
+                            label = LocalizedText("Ver otras formas de rezar", "See other ways to pray", "Ver outras formas de rezar").get(language),
+                            onClick = { gospel = false }
+                        )
+                    }
+                    shownNeed != null -> AccompanimentNeedPanel(shownNeed, repository.vaticanPrayers, language, actions) { need = null }
+                    else -> {
+                        AppListGroup {
+                            PrayerSituation.entries.forEach { situation ->
+                                AppListRow(
+                                    situation.title.get(language), subtitle = situation.subtitle.get(language),
+                                    modifier = Modifier.testTag("prayer_situation_${situation.name.lowercase()}"),
+                                    onClick = {
+                                        val id = situation.prayerId
+                                        when {
+                                            id == null -> gospel = true
+                                            // «Estoy de duelo» leads to the rest eternal and to the prayers for the dead (A03).
+                                            situation == PrayerSituation.GRIEF -> need = AccompanimentNeed.DEAD
+                                            else -> actions.onOpenPrayer(id)
+                                        }
                                     }
-                                }
-                            )
+                                )
+                            }
                         }
+                        AccompanimentNeedsGroup(language) { need = it }
                     }
                 }
             }
@@ -184,10 +215,85 @@ private val gospelSteps = listOf(
     LocalizedText("Quédate un momento en silencio. Al terminar, piensa a quién puedes amar con un gesto concreto hoy.", "Stay silent for a moment. When you finish, consider one concrete way to love someone today.", "Fique um momento em silêncio. Ao terminar, pense em um gesto concreto de amor que você pode fazer hoje.")
 )
 
+/** The first step without its pointer to John 15, for a passage that is not that one. */
+private val gospelReadStep = LocalizedText("Lee el pasaje con calma.", "Read the passage slowly.", "Leia a passagem com calma.")
+
+/** The stable passage of the guide, always identified as such (A03). */
+internal const val StableGospelReference = "joh 15:9-12"
+
+/**
+ * The day's Gospel only when M01 confirmed it against the selection for this very key (date, rules, language, edition
+ * and preference) from Vatican News or the API. The bundled selection is published while the sources load and when
+ * they fail, without any comparison, so it is never taken as the Gospel of the day here.
+ */
+internal fun confirmedDayGospel(store: MassGospelStore, key: MassSelectionKey): ResolvedGospel? =
+    store.read(key)?.takeIf { it.origin != MassReadingOrigin.INCLUDED && it.citation.isNotBlank() && it.text.isNotBlank() }
+
 @Composable
 private fun GospelPrayerGuide(repository: CatholicDataRepository, language: AppLanguage) {
-    GuidePassage(repository, language, "joh 15:9-12")
-    gospelSteps.forEach { GuideText(it.get(language)) }
+    val today by repository.currentDate.collectAsState()
+    val rules by repository.calendarRules.collectAsState()
+    val activeEdition by repository.activeBibleEditionId.collectAsState()
+    val preference = LocalPreferencesStore.current?.massReadingPreference
+        ?.collectAsState(MassReadingPreference.VATICAN)?.value ?: MassReadingPreference.VATICAN
+    val edition = repository.resolvedEditionId(activeEdition, language)
+    val key = remember(today, rules, language, edition, preference) { MassSelectionKey(today, rules, language, edition, preference) }
+    // Read once per key: the passage being prayed never changes under the reader.
+    val dayGospel = remember(key) { confirmedDayGospel(repository.massGospels, key) }
+    var stableChosen by rememberSaveable { mutableStateOf(false) }
+    if (dayGospel != null && !stableChosen) {
+        DayGospelPassage(dayGospel, language)
+        GuideText(gospelReadStep.get(language))
+        gospelSteps.drop(1).forEach { GuideText(it.get(language)) }
+        AppTextButton(
+            label = LocalizedText("Rezar con el pasaje estable (Jn 15,9–12)", "Pray with the stable passage (John 15:9–12)", "Rezar com a passagem fixa (Jo 15,9–12)").get(language),
+            onClick = { stableChosen = true },
+            modifier = Modifier.testTag("prayer_gospel_use_stable")
+        )
+    } else {
+        Column(Modifier.fillMaxWidth().testTag("prayer_gospel_stable"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            GuideText(LocalizedText(
+                "Pasaje estable para cualquier día. No es el Evangelio de hoy.",
+                "A stable passage for any day. It is not today’s Gospel.",
+                "Passagem fixa para qualquer dia. Não é o Evangelho de hoje."
+            ).get(language), secondary = true, modifier = Modifier.testTag("prayer_gospel_stable_label"))
+            GuidePassage(repository, language, StableGospelReference)
+        }
+        gospelSteps.forEach { GuideText(it.get(language)) }
+        if (dayGospel != null) AppTextButton(
+            label = LocalizedText("Volver al Evangelio de hoy", "Back to today’s Gospel", "Voltar ao Evangelho de hoje").get(language),
+            onClick = { stableChosen = false },
+            modifier = Modifier.testTag("prayer_gospel_use_today")
+        ) else GuideText(LocalizedText(
+            "El Evangelio de hoy aparece aquí cuando Leer › Misa lo ha confirmado con una fuente.",
+            "Today’s Gospel appears here once Read › Mass has confirmed it with a source.",
+            "O Evangelho de hoje aparece aqui quando Ler › Missa o confirmou com uma fonte."
+        ).get(language), secondary = true)
+    }
+}
+
+@Composable
+private fun DayGospelPassage(gospel: ResolvedGospel, language: AppLanguage) {
+    val date = java.time.LocalDate.of(gospel.key.date.year, gospel.key.date.month, gospel.key.date.day)
+    val day = date.format(java.time.format.DateTimeFormatter.ofPattern(
+        if (language == AppLanguage.EN) "MMMM d" else "d 'de' MMMM", java.util.Locale.forLanguageTag(language.code)
+    ))
+    val origin = when (gospel.origin) {
+        MassReadingOrigin.VATICAN -> "Vatican News"
+        MassReadingOrigin.API -> when (MassReadingsProvider.forLanguage(gospel.key.language)) {
+            MassReadingsProvider.LECTURAS_DEL_DIA -> "Lecturas del Día"
+            MassReadingsProvider.AVE -> "Ave"
+            MassReadingsProvider.LITURGIA_DIARIA -> "Liturgia Diária"
+        }
+        MassReadingOrigin.INCLUDED -> ""
+    }
+    Column(Modifier.fillMaxWidth().testTag("prayer_gospel_today"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        GuideText(LocalizedText("Evangelio de hoy · $day", "Today’s Gospel · $day", "Evangelho de hoje · $day").get(language), secondary = true)
+        GuideHeading(gospel.citation)
+        PrayerReadingParagraphs(gospel.text)
+        GuideText(LocalizedText("Origen: $origin", "Source: $origin", "Origem: $origin").get(language), secondary = true,
+            modifier = Modifier.testTag("prayer_gospel_origin"))
+    }
 }
 
 @Composable
