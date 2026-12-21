@@ -135,8 +135,15 @@ object ObligationDays {
     }
 }
 
-/** A novena in progress, already reduced to what a notice may say: the recipient's name (or none) and the day. */
-data class NovenaNoticeData(val recipient: LocalizedText?, val day: Int)
+/**
+ * A novena in progress, already reduced to what a notice may say: the recipient's name (or none) and the day shown
+ * ([day], the ordinal that describes progress). [novenaId] and [openDay] (the real day number) only say what a tap
+ * opens; they are never shown. A free-text novena of the Reminders screen has neither.
+ */
+data class NovenaNoticeData(val recipient: LocalizedText?, val day: Int, val novenaId: String? = null, val openDay: Int? = null)
+
+/** A novena and the real day number a tap opens, without marking it. */
+data class NovenaTarget(val id: String, val day: Int)
 
 /** A reading plan in progress: its catalog title and today's day; [doneToday] skips a day already read. */
 data class PlanNoticeData(val title: LocalizedText, val day: Int, val doneToday: Boolean = false)
@@ -152,8 +159,12 @@ data class NoticeContext(
     val firstMonthSeries: Map<FirstMonthPractice, FirstMonthSeries> = emptyMap()
 )
 
-/** What a notification shows and where its tap leads ([action] is an AppDestination name). */
-data class NoticeMessage(val type: NoticeType, val key: String, val title: String, val body: String, val action: String)
+/**
+ * What a notification shows and where its tap leads ([action] is an AppDestination name; [novena], when set, opens that
+ * novena's real day instead).
+ */
+data class NoticeMessage(val type: NoticeType, val key: String, val title: String, val body: String, val action: String,
+    val novena: NovenaTarget? = null)
 
 /**
  * Pure selection: which notice of [NoticeType] belongs to a given day. No clock, no storage, no Android: the
@@ -264,7 +275,8 @@ object NoticeSelector {
                 val novena = context.novena ?: return null
                 val text = notices.reminders[type.id] ?: return null
                 val recipient = novena.recipient?.get(language)?.takeIf { it.isNotBlank() }
-                message(type.id, text) { raw -> NovenaRecipient.fill(raw, recipient, novena.day, language) }
+                message(type.id, text) { raw -> NovenaRecipient.fill(raw, recipient, novena.day, language) }.copy(
+                    novena = novena.novenaId?.let { id -> novena.openDay?.let { NovenaTarget(id, it) } })
             }
             NoticeType.PLAN_DAY -> {
                 val plan = context.plan?.takeUnless { it.doneToday } ?: return null
