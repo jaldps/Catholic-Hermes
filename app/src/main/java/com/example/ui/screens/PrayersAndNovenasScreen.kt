@@ -137,6 +137,8 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.example.data.audio.LiturgicalTtsManager
+import com.example.data.liturgy.CalendarDate
+import com.example.data.liturgy.CalendarRules
 import com.example.data.liturgy.LiturgicalCalendar
 import com.example.data.liturgy.LiturgicalDayInfo
 import com.example.data.liturgy.LiturgicalSeason
@@ -818,9 +820,11 @@ private fun PrayersLanding(
 ) {
     val design = LocalAppDesign.current
     val all = repository.vaticanPrayers
-    val dayInfo = remember { LiturgicalCalendar.dayInfo(LiturgicalCalendar.today()) }
-    val occasionHighlights = remember(all) { occasionHighlightsNow(all) }
-    val seasonPrayer = remember(all) {
+    val today by repository.currentDate.collectAsState()
+    val rules by repository.calendarRules.collectAsState()
+    val dayInfo = remember(today, rules) { LiturgicalCalendar.dayInfo(today, rules) }
+    val occasionHighlights = remember(all, today, rules) { occasionHighlightsOn(all, today, rules) }
+    val seasonPrayer = remember(all, dayInfo) {
         val id = seasonPrayerId(dayInfo)
         all.firstOrNull { it.id == id } ?: all.firstOrNull { it.id == "our_father" } ?: all.firstOrNull()
     }
@@ -1398,10 +1402,13 @@ private fun PrayerCategoryPage(
 
 // ============================================================ occasions ("¿Por qué quieres rezar?")
 
-/** Today's occasions whose prayers the app has: the season, then feasts in the next days. */
-private fun occasionHighlightsNow(all: List<VaticanPrayer>): List<OccasionHighlight> {
+/**
+ * The occasions of [today] whose prayers the app has: the season, then the celebrations of the next days,
+ * as the calendar resolves them with the user's [rules] (C02).
+ */
+private fun occasionHighlightsOn(all: List<VaticanPrayer>, today: CalendarDate, rules: CalendarRules): List<OccasionHighlight> {
     val ids = all.mapTo(HashSet()) { it.id }
-    return PrayerOccasionsCatalog.default.highlights(LiturgicalCalendar.today())
+    return PrayerOccasionsCatalog.default.highlights(today, rules = rules)
         .filter { h -> h.occasion.prayerIds.any { it in ids } }
 }
 
@@ -1479,8 +1486,9 @@ private fun feastLabel(month: Int, day: Int, language: AppLanguage): String {
     return language.pick("$day ${es[i]}", "${en[i]} $day", "$day ${pt[i]}")
 }
 
-private fun occasionFeasts(occasion: PrayerOccasion, language: AppLanguage): String? =
-    occasion.feasts.takeIf { it.isNotEmpty() }?.joinToString(", ") { (m, d) -> feastLabel(m, d, language) }
+/** The next observed dates of an occasion's fixed-date celebrations (C02); none for an occasion kept for consultation. */
+private fun occasionFeasts(dates: List<CalendarDate>?, language: AppLanguage): String? =
+    dates?.takeIf { it.isNotEmpty() }?.joinToString(", ") { feastLabel(it.month, it.day, language) }
 
 private fun occasionWhen(h: OccasionHighlight, language: AppLanguage): String = when {
     h.daysAway == 0 && h.occasion.group == OccasionGroup.SEASON -> language.pick("Ahora", "Now", "Agora")
@@ -1521,7 +1529,10 @@ private fun PrayerOccasionsPage(
     val occasions = remember(ids) {
         PrayerOccasionsCatalog.default.occasions.filter { o -> o.prayerIds.any { it in ids } }
     }
-    val highlights = remember(all) { occasionHighlightsNow(all) }
+    val today by repository.currentDate.collectAsState()
+    val rules by repository.calendarRules.collectAsState()
+    val highlights = remember(all, today, rules) { occasionHighlightsOn(all, today, rules) }
+    val feastDates = remember(today, rules) { PrayerOccasionsCatalog.default.nextFeastDates(today, rules) }
     val title = currentLanguage.pick("¿Por qué quieres rezar?", "What are you praying for?", "Por que você quer rezar?")
     AppInlineTitle(title)
     LazyColumn(
@@ -1558,7 +1569,7 @@ private fun PrayerOccasionsPage(
                         val count = o.prayerIds.count { it in ids }
                         AppGroupedRow(
                             title = o.title.get(currentLanguage),
-                            subtitle = listOfNotNull(o.subtitle.get(currentLanguage), occasionFeasts(o, currentLanguage))
+                            subtitle = listOfNotNull(o.subtitle.get(currentLanguage), occasionFeasts(feastDates[o.key], currentLanguage))
                                 .joinToString(" · "),
                             leadingIcon = occasionIcon(o),
                             trailingText = "$count",
@@ -1584,6 +1595,9 @@ private fun PrayerOccasionPage(
     val occasion = PrayerOccasionsCatalog.default.byKey(key) ?: return
     val all = repository.vaticanPrayers
     val prayers = remember(all, key) { occasion.prayerIds.mapNotNull { id -> all.firstOrNull { it.id == id } } }
+    val today by repository.currentDate.collectAsState()
+    val rules by repository.calendarRules.collectAsState()
+    val feastDates = remember(today, rules, key) { PrayerOccasionsCatalog.default.nextFeastDates(today, rules)[key] }
     val title = occasion.title.get(currentLanguage)
     AppInlineTitle(title)
     LazyColumn(
@@ -1598,7 +1612,7 @@ private fun PrayerOccasionPage(
                 assetPath = rememberFirstAsset(occasionArt(occasion), ArtLily),
                 eyebrow = occasion.subtitle.get(currentLanguage),
                 meta = listOfNotNull(
-                    occasionFeasts(occasion, currentLanguage),
+                    occasionFeasts(feastDates, currentLanguage),
                     currentLanguage.pick("${prayers.size} oraciones", "${prayers.size} prayers", "${prayers.size} orações")
                 ).joinToString(" · "),
                 imageHeight = 230.dp

@@ -13,6 +13,18 @@ data class SaintOfTheDay(
     val quoteSource: String? = null
 )
 
+/**
+ * C02 of docs/projects/vida-catolica: the saint row is omitted when the day, as the calendar resolves it, has no
+ * saint of the General Roman Calendar. No other person's biography or image takes its place.
+ */
+object SaintOfTheDayNone {
+    const val PREFIX = "saint_none_"
+    private val empty = LocalizedText("", "", "")
+    fun on(dateStamp: String) = SaintOfTheDay(PREFIX + dateStamp, empty, "", empty, empty, empty, empty, empty)
+}
+
+val SaintOfTheDay.isOmitted: Boolean get() = id.startsWith(SaintOfTheDayNone.PREFIX)
+
 data class MarianApparition(
     val id: String,
     val title: LocalizedText,

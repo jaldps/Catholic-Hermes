@@ -104,7 +104,8 @@ class SaintsWorldCatalogTest {
         assertEquals("Canonización: papa León\u00A0XIV, 2025", canonizationLine(w.canonized!!, AppLanguage.ES))
         assertEquals("Canonization: Pope Leo\u00A0XIV, 2025", canonizationLine(w.canonized!!, AppLanguage.EN))
         assertEquals("Canonização: papa Leão\u00A0XIV, 2025", canonizationLine(w.canonized!!, AppLanguage.PT))
-        assertEquals("Venezuela · 26\u00A0de\u00A0octubre", worldSaintSubtitle(w, AppLanguage.ES))
-        assertEquals("Venezuela · October\u00A026", worldSaintSubtitle(w, AppLanguage.EN))
+        // C02: no local feast date outside the page itself.
+        assertEquals("Venezuela", worldSaintSubtitle(w, AppLanguage.ES))
+        assertEquals("Venezuela", worldSaintSubtitle(w, AppLanguage.EN))
     }
 }

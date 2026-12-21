@@ -84,6 +84,7 @@ import com.example.data.local.SanctaFidesDao
 import com.example.data.local.SinOvercomeLogEntity
 import com.example.data.models.ApologeticsQuestion
 import com.example.data.models.AppLanguage
+import com.example.data.models.isOmitted
 import com.example.data.models.DailyMassReading
 import com.example.data.models.LiturgicalCalendarDay
 import com.example.data.models.SaintOfTheDay
@@ -526,7 +527,7 @@ fun HomeScreen(
     val homeToggle: LazyListScope.() -> Unit = {
         item(key = "today_more_toggle") {
             AppListGroup {
-                AppListRow(strings("Más para hoy", "More for today", "Mais para hoje"), subtitle = if (alsoToday.isEmpty()) strings("Santo, otras lecturas y oraciones", "Saint, more Scripture and prayers", "Santo, mais leituras e orações") else strings("Santos, otras lecturas y oraciones", "Saints, more Scripture and prayers", "Santos, mais leituras e orações"), onClick = { showMoreToday = !showMoreToday }, modifier = Modifier.testTag("today_more_toggle").semantics { stateDescription = if (showMoreToday) strings("Expandido", "Expanded", "Expandido") else strings("Contraído", "Collapsed", "Recolhido") })
+                AppListRow(strings("Más para hoy", "More for today", "Mais para hoje"), subtitle = if (alsoToday.isEmpty() && saintOfTheDay.isOmitted) strings("Otras lecturas y oraciones", "More Scripture and prayers", "Mais leituras e orações") else if (alsoToday.isEmpty()) strings("Santo, otras lecturas y oraciones", "Saint, more Scripture and prayers", "Santo, mais leituras e orações") else strings("Santos, otras lecturas y oraciones", "Saints, more Scripture and prayers", "Santos, mais leituras e orações"), onClick = { showMoreToday = !showMoreToday }, modifier = Modifier.testTag("today_more_toggle").semantics { stateDescription = if (showMoreToday) strings("Expandido", "Expanded", "Expandido") else strings("Contraído", "Collapsed", "Recolhido") })
             }
         }
     }
@@ -591,8 +592,8 @@ fun HomeScreen(
 
     }
     val homeSaint: LazyListScope.() -> Unit = {
-        // Saint of the day.
-        item {
+        // Saint of the day; omitted when the resolved day has no saint of the General Roman Calendar (C02).
+        if (!saintOfTheDay.isOmitted) item {
             val rawSaintName = saintOfTheDay.name.get(currentLanguage).trim()
             val saintName = stripInlineFeastDate(rawSaintName, saintOfTheDay.feastDate)
             val feastDateLocalized = localizedFeastDateLabel(saintOfTheDay.feastDate, currentLanguage)

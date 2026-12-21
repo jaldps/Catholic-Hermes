@@ -93,6 +93,31 @@ data class CalendarRules(
     val corpusChristiOnSunday: Boolean = false
 )
 
+/** Where a celebration identifier comes from (C01). */
+enum class CelebrationSource {
+    /** A day of the season: its id is the lectionary key of that feria or Sunday. */
+    SEASON,
+    /** A movable celebration of the Proper of Time (Easter, Ascension, Sacred Heart...). */
+    PROPER_OF_TIME,
+    /** One of the fixed days written in this file (`fixedDays`). */
+    NATIVE_FIXED,
+    /** A row of the imported General Roman sanctoral (`GeneralRomanSanctoral`). */
+    GENERAL_ROMAN
+}
+
+/**
+ * The identity of what is celebrated on a day, independent of any title or translation (C01).
+ * [id] is the same in every language. A feria has a seasonal identity and no saint.
+ */
+data class CelebrationIdentity(val id: String, val source: CelebrationSource) {
+    /** The key of the General Roman sanctoral (and of the saint profiles) for this celebration, if it has one. */
+    val sanctoralKey: String? get() = when (source) {
+        CelebrationSource.GENERAL_ROMAN -> id
+        CelebrationSource.NATIVE_FIXED -> LiturgicalCalendar.sanctoralAliases[id]
+        else -> null
+    }
+}
+
 /** Everything the app needs to know about one day of the Church's year. */
 data class LiturgicalDayInfo(
     val date: CalendarDate,
@@ -117,7 +142,16 @@ data class LiturgicalDayInfo(
     val isUniversalHolyDayCandidate: Boolean = false,
     val calendarNeedsLocalConfirmation: Boolean = true,
     val permittedColors: Set<LiturgicalColor> = setOf(color),
-    val optionalCelebrations: List<LocalizedText> = emptyList()
+    val optionalCelebrations: List<LocalizedText> = emptyList(),
+    /**
+     * C01: what is celebrated. [lectionaryKey] stays the key of the readings form: on a memorial it is often the
+     * feria's key (28-I-2026 celebrates `thomas_aquinas_priest` with the readings `ot_3_day3`).
+     */
+    val celebration: CelebrationIdentity = CelebrationIdentity(lectionaryKey, CelebrationSource.SEASON),
+    /** Ids of the admitted optional memorials, parallel to [optionalCelebrations]. They never replace the feria. */
+    val optionalCelebrationIds: List<String> = emptyList(),
+    /** The usual civil date of a celebration moved to this day by the calendar or by [CalendarRules]; null otherwise. */
+    val transferredFrom: CalendarDate? = null
 )
 
 /**
@@ -229,8 +263,14 @@ object LiturgicalCalendar {
         val obligation: Boolean = false,
         val key: String,
         val options: List<LocalizedText> = emptyList(),
-        val colors: Set<LiturgicalColor> = setOf(color)
-    )
+        val colors: Set<LiturgicalColor> = setOf(color),
+        val imported: Boolean = false,
+        val optionKeys: List<String> = emptyList()
+    ) {
+        val source get() = if (imported) CelebrationSource.GENERAL_ROMAN else CelebrationSource.NATIVE_FIXED
+        /** Keys parallel to [options], or this celebration alone. */
+        val optionIds get() = if (options.isEmpty()) listOf(key) else optionKeys.ifEmpty { listOf(key) }
+    }
 
     private val fixedDays: Map<Pair<Int, Int>, Fixed> = mapOf(
         1 to 1 to Fixed(
@@ -306,11 +346,56 @@ object LiturgicalCalendar {
     private val additionalFixedDays = GeneralRomanSanctoral.fixed.groupBy { it.month to it.day }
     private val additionalLordFeasts = GeneralRomanSanctoral.fixed.filter { it.isLordFeast }.map { it.key }.toSet()
 
-    private fun importedFixed(key: Pair<Int, Int>): Fixed? {
-        val entries = additionalFixedDays[key] ?: return null
+    /**
+     * C01: fixed days written in this file whose date also has a row in the imported sanctoral under another key.
+     * The native key stays the celebration id (readings, saved links and progress use it); this is the explicit
+     * alias to the sanctoral and saint-profile key. `all_saints` uses the same key in both.
+     */
+    val sanctoralAliases: Map<String, String> = mapOf(
+        "presentation" to "presentation_of_the_lord",
+        "st_joseph" to "joseph_spouse_of_mary",
+        "annunciation" to "annunciation_of_the_lord",
+        "john_baptist_nativity" to "nativity_of_john_the_baptist",
+        "peter_and_paul" to "peter_and_paul_apostles",
+        "transfiguration" to "transfiguration_of_the_lord",
+        "assumption" to "assumption_of_the_blessed_virgin_mary",
+        "holy_cross" to "exaltation_of_the_holy_cross",
+        "all_saints" to "all_saints",
+        "all_souls" to "commemoration_of_all_the_faithful_departed",
+        "immaculate_conception" to "immaculate_conception_of_the_blessed_virgin_mary",
+        "st_stephen" to "stephen_the_first_martyr",
+        "st_john" to "john_apostle",
+        "holy_innocents" to "holy_innocents_martyrs"
+    )
+
+    /** C02: ids of the fixed-date celebrations (native and imported), as opposed to the Proper of Time. */
+    val fixedCelebrationKeys: Set<String> by lazy {
+        fixedDays.values.mapTo(HashSet()) { it.key } + GeneralRomanSanctoral.fixed.map { it.key }
+    }
+
+    /** C02: every id that identifies what [info] celebrates or admits: the celebration, its sanctoral key and the optional memorials. */
+    fun celebrationIdsOf(info: LiturgicalDayInfo): Set<String> =
+        setOfNotNull(info.celebration.id, info.celebration.sanctoralKey) + info.optionalCelebrationIds
+
+    /**
+     * C01, step 4: celebrations inscribed by a recent decree of the Dicastery for Divine Worship are not shown before
+     * the civil year in which the decree was published (no decree gives another date of entry into force).
+     * Saint Teresa of Calcutta: decree of 24-XII-2024, Prot. N. 703/24, published 11-II-2025.
+     * Saint John Henry Newman: decree of 9-XI-2025, published 3-II-2026.
+     * Earlier inscriptions (2018–2021) are not gated: a date before them shows them as if already inscribed.
+     */
+    internal val inscribedFromYear: Map<String, Int> = mapOf(
+        "teresa_of_calcutta_virgin" to 2025,
+        "john_henry_newman_priest" to 2026
+    )
+
+    private fun importedFixed(key: Pair<Int, Int>, year: Int): Fixed? {
+        val entries = additionalFixedDays[key]?.filter { year >= (inscribedFromYear[it.key] ?: Int.MIN_VALUE) }
+            ?.takeIf { it.isNotEmpty() } ?: return null
         val primary = entries.minBy { it.rank.ordinal }
         return Fixed(primary.title, primary.rank, primary.color, key = primary.key,
-            options = entries.map { it.title }, colors = entries.map { it.color }.toSet())
+            options = entries.map { it.title }, colors = entries.map { it.color }.toSet(),
+            imported = true, optionKeys = entries.map { it.key })
     }
 
     /** UNLYC 5, 60 and the proper March solemnity transfer rubrics. */
@@ -345,11 +430,23 @@ object LiturgicalCalendar {
     internal fun transferredFixedDay(date: CalendarDate, rules: CalendarRules): CalendarDate? =
         fixedTransfers(date.year, rules)[date.month to date.day]?.takeIf { it != date }
 
+    /** The usual date of the fixed celebration that [fixedFor] moved onto [date], if any. */
+    private fun fixedTransferOrigin(date: CalendarDate, rules: CalendarRules): CalendarDate? =
+        fixedTransfers(date.year, rules).entries.firstOrNull { it.value == date }
+            ?.let { CalendarDate(date.year, it.key.first, it.key.second) }?.takeIf { it != date }
+
+    /** The usual Thursday of Ascension or Corpus Christi when [rules] move it to Sunday. */
+    private fun movableTransferOrigin(date: CalendarDate, key: String, rules: CalendarRules): CalendarDate? = when {
+        key == "ascension" && rules.ascensionOnSunday -> ascension(date.year).takeIf { it != date }
+        key == "corpus_christi" && rules.corpusChristiOnSunday -> corpusChristi(date.year).takeIf { it != date }
+        else -> null
+    }
+
     private fun fixedFor(date: CalendarDate, rules: CalendarRules): Fixed? {
         val transfers = fixedTransfers(date.year, rules)
         transfers.entries.firstOrNull { it.value == date }?.let { return fixedDays[it.key] }
         val key = date.month to date.day
-        return if (key in transfers) null else fixedDays[key] ?: importedFixed(key)
+        return if (key in transfers) null else fixedDays[key] ?: importedFixed(key, date.year)
     }
 
     private val ordinals = mapOf(
@@ -444,6 +541,14 @@ object LiturgicalCalendar {
         }
     }
 
+    /** C01: the seasonal identity of [date] (its feria or Sunday), ignoring sanctoral and movable celebrations. */
+    private fun ferialIdentity(date: CalendarDate, year: Int, rules: CalendarRules): CelebrationIdentity {
+        val season = seasonOf(date, year, rules)
+        val key = lectionaryKey(season, weekOfSeason(date, year, season, rules), date, easter(year),
+            firstSundayOfAdvent(year), baptismOfTheLord(year, rules), pentecost(year))
+        return CelebrationIdentity(key, CelebrationSource.SEASON)
+    }
+
     /** The full description of [date]. */
     fun dayInfo(date: CalendarDate, rules: CalendarRules = CalendarRules()): LiturgicalDayInfo {
         val year = date.year
@@ -468,7 +573,8 @@ object LiturgicalCalendar {
             val pt = listOf("Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado")[weekday]
             return LiturgicalDayInfo(date, LiturgicalSeason.EASTER, LiturgicalColor.WHITE,
                 CelebrationRank.SOLEMNITY, LocalizedText("$es de la octava de Pascua", "$en within the Octave of Easter", "$pt na Oitava da Páscoa"),
-                1, liturgicalYear, sundayCycle, weekdayCycle, false, false, false, "easter_octave_day${date.isoDayOfWeek}")
+                1, liturgicalYear, sundayCycle, weekdayCycle, false, false, false, "easter_octave_day${date.isoDayOfWeek}",
+                celebration = CelebrationIdentity("easter_octave_day${date.isoDayOfWeek}", CelebrationSource.PROPER_OF_TIME))
         }
         // Movable celebrations outrank the seasonal day they fall on.
         val fixedToday = fixedFor(date, rules)
@@ -481,7 +587,9 @@ object LiturgicalCalendar {
                 .toInfo(date, liturgicalYear, sundayCycle, weekdayCycle,
                     weekOfSeason(date, year, heart.season, rules))
                 .copy(optionalCelebrations = listOf(heart.title, fixedToday.title),
-                    permittedColors = setOf(LiturgicalColor.GREEN, LiturgicalColor.WHITE, fixedToday.color))
+                    permittedColors = setOf(LiturgicalColor.GREEN, LiturgicalColor.WHITE, fixedToday.color),
+                    celebration = ferialIdentity(date, year, rules),
+                    optionalCelebrationIds = listOf(heart.key, fixedToday.key))
         }
         movableFor(date, year, rules)?.takeUnless {
             it.rank == CelebrationRank.MEMORIAL && fixedToday?.rank in setOf(CelebrationRank.SOLEMNITY, CelebrationRank.FEAST, CelebrationRank.COMMEMORATION)
@@ -489,6 +597,9 @@ object LiturgicalCalendar {
             return movable.toInfo(
                 date, liturgicalYear, sundayCycle, weekdayCycle,
                 weekOfSeason = weekOfSeason(date, year, movable.season, rules)
+            ).copy(
+                celebration = CelebrationIdentity(movable.key, CelebrationSource.PROPER_OF_TIME),
+                transferredFrom = movableTransferOrigin(date, movable.key, rules)
             )
         }
 
@@ -536,7 +647,11 @@ object LiturgicalCalendar {
                         lectionaryKey(season, weekOfSeason(date, year, season, rules), date, easter, adventStart, baptism, pentecost)
                         else fixed.key,
                     permittedColors = if (optional) fixed.colors + weekdayColor else setOf(fixed.color),
-                    optionalCelebrations = if (optional) fixed.options.ifEmpty { listOf(fixed.title) } else emptyList()
+                    optionalCelebrations = if (optional) fixed.options.ifEmpty { listOf(fixed.title) } else emptyList(),
+                    celebration = if (optional) ferialIdentity(date, year, rules)
+                        else CelebrationIdentity(fixed.key, fixed.source),
+                    optionalCelebrationIds = if (optional) fixed.optionIds else emptyList(),
+                    transferredFrom = fixedTransferOrigin(date, rules)
                 )
             }
         }

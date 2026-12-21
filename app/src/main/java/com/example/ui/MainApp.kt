@@ -795,7 +795,11 @@ fun MainApp(
                         verseOfTheDay = todayContent?.takeIf { it.date == today && it.language == currentLanguage && it.rules == activeCalendarRules }?.verse ?: repository.emptyVerseOfTheDay(),
                         saintOfTheDay = saintOfTheDay,
                         currentLanguage = currentLanguage,
-                        alsoToday = remember(today.month, today.day) { com.example.data.repository.SaintsCatalog.default.worldOn(today.month, today.day) },
+                        alsoToday = remember(today, activeCalendarRules) {
+                            com.example.data.repository.SaintsCatalog.default.alsoToday(
+                                com.example.data.liturgy.LiturgicalCalendar.celebrationIdsOf(
+                                    com.example.data.liturgy.LiturgicalCalendar.dayInfo(today, activeCalendarRules)))
+                        },
                         onOpenSaint = { key -> go(AppDestination.SAINTS); saintsInitialKey = key },
                         liturgicalDay = todayLiturgy,
                         fridayPenance = noticeSettings?.fridayPenance ?: com.example.data.notices.FridayPenance.OFF,

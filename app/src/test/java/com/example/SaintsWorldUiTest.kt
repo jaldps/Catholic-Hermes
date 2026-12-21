@@ -96,7 +96,8 @@ class SaintsWorldUiTest {
         compose.onNodeWithTag("saints_region_header_asia").assertDoesNotExist()
         compose.onNodeWithTag("saint_row_w_jose_gregorio_hernandez").assertDoesNotExist()
         compose.onNodeWithTag("saints_screen").performScrollToNode(hasTestTag("saint_row_w_pedro_calungsod"))
-        compose.onNode(hasText("Filipinas y Guam · 2\u00A0de\u00A0abril", substring = true)).assertExists()
+        // C02: the list shows the country, not the local date.
+        compose.onNode(hasText("Filipinas y Guam", substring = true)).assertExists()
         compose.onNodeWithTag("saint_row_w_pedro_calungsod").performClick()
         compose.onNodeWithTag("saint_detail").assertIsDisplayed()
         compose.onNodeWithTag("saint_observance").assertTextContains("no es memoria universal", substring = true)
@@ -134,19 +135,14 @@ class SaintsWorldUiTest {
         compose.onNodeWithTag("saints_month_picker").assertTextContains("Febrero", substring = true)
     }
 
-    @Test fun homeListsTheWorldSaintsOfTheDayAndOpensTheirPage() {
+    @Test fun homeDoesNotPromoteALocalDateNorShowAnotherSaintOnHolyThursday() {
+        // C02: 2-IV-2026 is Pedro Calungsod's local date and Holy Thursday. Without an accredited general
+        // correspondence «También hoy» stays hidden, and with no general saint the saint row is omitted.
         start(CalendarDate(2026, 4, 2))
         openMoreForToday()
-        compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("home_also_today"))
-        compose.onNodeWithText("También hoy").assertExists()
-        compose.onNodeWithTag("home_also_today_w_somewhere").assertExists()
-        compose.onNodeWithTag("home_also_today_w_pedro_calungsod").performClick()
         compose.waitForIdle()
-        compose.onNodeWithTag("saint_detail").assertIsDisplayed()
-        compose.onNodeWithTag("saint_observance").assertExists()
-        compose.onNodeWithTag("nav_back").performClick()
-        compose.waitForIdle()
-        compose.onNodeWithTag("home_screen").assertIsDisplayed()
+        compose.onNodeWithTag("home_also_today").assertDoesNotExist()
+        compose.onNodeWithTag("saint_of_the_day_card").assertDoesNotExist()
     }
 
     @Test fun theListOpensOnTheCurrentMonthWithoutRepeatingIt() {
@@ -160,7 +156,8 @@ class SaintsWorldUiTest {
     }
 
     @Test fun homeShowsNothingWhenNoWorldSaintIsKeptToday() {
-        start(CalendarDate(2026, 4, 3))
+        // 13-IV-2026 admits the optional memorial of Saint Martin I: the saint row stays, «También hoy» does not appear.
+        start(CalendarDate(2026, 4, 13))
         openMoreForToday()
         compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("saint_of_the_day_card"))
         compose.onNodeWithTag("home_also_today").assertDoesNotExist()

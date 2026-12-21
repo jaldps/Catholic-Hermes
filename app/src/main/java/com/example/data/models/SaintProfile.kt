@@ -52,5 +52,10 @@ data class WorldSaint(
     val canonized: WorldCanonization?,
     val profile: SaintProfile,
     /** Other days (month to day) on which «También hoy» lists the same page, e.g. a local celebration. */
-    val alsoOn: List<Pair<Int, Int>> = emptyList()
+    val alsoOn: List<Pair<Int, Int>> = emptyList(),
+    /**
+     * C02: the General Roman Calendar celebration (sanctoral key) this page corresponds to, only when a source
+     * accredits it. Without it the page stays for consultation and is never highlighted on a date.
+     */
+    val generalKey: String? = null
 )

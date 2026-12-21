@@ -32,27 +32,30 @@ class DailyContextReliabilityTest {
         OkHttpClient.Builder().addInterceptor { chain ->
             val request = chain.request()
             paths += request.url.encodedPath
-            val name = if (request.url.encodedPath.contains("20.html")) "St. Audit Twenty" else "St. Audit Twenty One"
+            // C02: on 17 March the feed names someone else; on 18 March it names the saint the calendar resolved.
+            val name = if (request.url.encodedPath.contains("17.html")) "St. Audit Seventeen" else "Saint Cyril of Jerusalem"
             Response.Builder().request(request).protocol(Protocol.HTTP_1_1).code(200).message("OK")
                 .body("<html><h2>$name</h2><p>A faithful servant of Christ who devoted a long life to prayer, teaching and the care of the poor. The community remembered this example of Christian charity.</p></html>".toResponseBody()).build()
         }.build()
 
     @Test fun dailyContentAndSaintRefreshTogetherAcrossDateRollover() = runBlocking {
-        val date=MutableStateFlow(CalendarDate(2026,3,20))
+        val date=MutableStateFlow(CalendarDate(2026,3,17))
         val paths: MutableList<String> = Collections.synchronizedList(mutableListOf())
         val repo=CatholicDataRepository(ApplicationProvider.getApplicationContext<Application>(),
             dateProvider={date.value},dateChanges=date,saintFetcher=DailySaintsFetcher(client(paths)),saintsCatalog=com.example.data.repository.SaintsCatalog{throw java.io.FileNotFoundException(it)})
         try {
             repo.applyPersistedLanguage(AppLanguage.EN)
             withTimeout(10_000) { repo.dailyContent.first { it?.date==date.value && it.language==AppLanguage.EN } }
-            withTimeout(10_000) { repo.saintOfTheDayFlow.first { it.id.contains("2026-03-20") } }
-            date.value=CalendarDate(2026,3,21)
+            val patrick=withTimeout(10_000) { repo.saintOfTheDayFlow.first { it.id.contains("2026-03-17") } }
+            // A feed entry for another person never replaces the general-calendar saint.
+            assertTrue(patrick.name.en.contains("Patrick"))
+            date.value=CalendarDate(2026,3,18)
             withTimeout(10_000) { repo.dailyContent.first { it?.date==date.value } }
-            val saint=withTimeout(10_000) { repo.saintOfTheDayFlow.first { it.id.contains("2026-03-21") } }
+            val saint=withTimeout(10_000) { repo.saintOfTheDayFlow.first { it.id.contains("2026-03-18") && it.biography.en.isNotEmpty() } }
             assertEquals(date.value,repo.currentDate.value)
-            assertTrue(saint.name.en.contains("Twenty One"))
-            assertTrue(paths.any { it.endsWith("03/20.html") })
-            assertTrue(paths.any { it.endsWith("03/21.html") })
+            assertTrue(saint.name.en.contains("Cyril"))
+            assertTrue(paths.any { it.endsWith("03/17.html") })
+            assertTrue(paths.any { it.endsWith("03/18.html") })
         } finally { repo.close() }
     }
 
