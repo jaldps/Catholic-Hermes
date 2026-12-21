@@ -494,7 +494,9 @@ fun SpiritualLifeScreen(
             onDismiss = {
                 leavePrompt = false
                 showComposer = true
-            }
+            },
+            // Back or a tap outside only closes the question; the draft stays and the question returns on the next exit.
+            onDismissRequest = { leavePrompt = false }
         )
     }
 
