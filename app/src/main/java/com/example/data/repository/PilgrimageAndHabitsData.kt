@@ -24,26 +24,34 @@ object PilgrimageAndHabitsData {
         pt + " " + indulgenceGuidance.pt
     )
 
-    // Enchiridion Indulgentiarum, 4th edition (1999), grant 33, § 1: plenary indulgence for a devout visit with the
-    // Our Father and the Creed. 2° (minor basilica) and 4° (sanctuary), worded once for the places they apply to.
-    private val minorBasilicaDays = Triple(
-        "en la solemnidad de san Pedro y san Pablo, en la solemnidad del titular, el 2 de agosto (indulgencia de la Porciúncula) y una vez al año, en el día que elija",
-        "on the solemnity of Saints Peter and Paul, on the solemnity of the titular, on 2 August (the Portiuncula indulgence) and once a year on a day of their choosing",
-        "na solenidade de São Pedro e São Paulo, na solenidade do titular, a 2 de agosto (indulgência da Porciúncula) e uma vez por ano, no dia que escolher"
-    )
-    private val internationalShrineDays = Triple(
-        "Como santuario internacional (§ 1, 4.º), también en la solemnidad del titular, una vez al año en el día que elija y cada vez que participe en una peregrinación en grupo.",
-        "As an international sanctuary (§ 1, 4°), also on the solemnity of the titular, once a year on a day of their choosing and each time they take part in a group pilgrimage there.",
-        "Como santuário internacional (§ 1, 4.º), também na solenidade do titular, uma vez por ano no dia que escolher e cada vez que participar numa peregrinação em grupo."
-    )
+    // Enchiridion Indulgentiarum, 4th edition (1999), grant 33: plenary indulgence for a devout visit with the Our Father
+    // and the Creed. Each place lists every clause its documented status meets (see informes/F01.md).
+    private enum class Clause(val es: String, val en: String, val pt: String) {
+        MINOR_BASILICA(
+            "Como basílica menor (§ 1, 2.º): en la solemnidad de san Pedro y san Pablo, en la solemnidad del titular, el 2 de agosto (indulgencia de la Porciúncula) y una vez al año, en el día que elija.",
+            "As a minor basilica (§ 1, 2°): on the solemnity of Saints Peter and Paul, on the solemnity of the titular, on 2 August (the Portiuncula indulgence) and once a year on a day of their choosing.",
+            "Como basílica menor (§ 1, 2.º): na solenidade de São Pedro e São Paulo, na solenidade do titular, a 2 de agosto (indulgência da Porciúncula) e uma vez por ano, no dia que escolher."
+        ),
+        CATHEDRAL(
+            "Como catedral (§ 1, 3.º): en la solemnidad de san Pedro y san Pablo, en la solemnidad del titular, en la fiesta de la Cátedra de san Pedro, en la Dedicación de la Basílica de Letrán y el 2 de agosto (indulgencia de la Porciúncula).",
+            "As a cathedral (§ 1, 3°): on the solemnity of Saints Peter and Paul, on the solemnity of the titular, on the feast of the Chair of Saint Peter, on the Dedication of the Lateran Basilica and on 2 August (the Portiuncula indulgence).",
+            "Como catedral (§ 1, 3.º): na solenidade de São Pedro e São Paulo, na solenidade do titular, na festa da Cátedra de São Pedro, na Dedicação da Basílica de Latrão e a 2 de agosto (indulgência da Porciúncula)."
+        ),
+        SANCTUARY(
+            "Como santuario constituido por la autoridad competente (§ 1, 4.º): en la solemnidad del titular, una vez al año en el día que elija y cada vez que participe en una peregrinación en grupo.",
+            "As a sanctuary established by the competent authority (§ 1, 4°): on the solemnity of the titular, once a year on a day of their choosing and each time they take part in a group pilgrimage there.",
+            "Como santuário constituído pela autoridade competente (§ 1, 4.º): na solenidade do titular, uma vez por ano no dia que escolher e cada vez que participar numa peregrinação em grupo."
+        )
+    }
 
-    private fun minorBasilicaNote(es: String, en: String, pt: String, shrine: Boolean) = indulgenceNote(
-        "Concesión documentada: $es es basílica menor, y el Enchiridion de las indulgencias (4.ª edición, 1999, concesión 33, § 1, 2.º) concede la indulgencia plenaria a quien la visita y reza allí el Padrenuestro y el Credo ${minorBasilicaDays.first}." +
-            if (shrine) " " + internationalShrineDays.first else "",
-        "Documented grant: $en is a minor basilica, and the Enchiridion of Indulgences (4th edition, 1999, grant 33, § 1, 2°) grants a plenary indulgence to those who visit it and there devoutly recite the Our Father and the Creed ${minorBasilicaDays.second}." +
-            if (shrine) " " + internationalShrineDays.second else "",
-        "Concessão documentada: $pt é basílica menor, e o Enchiridion das indulgências (4.ª edição, 1999, concessão 33, § 1, 2.º) concede a indulgência plenária a quem a visita e ali reza o Pai-Nosso e o Credo ${minorBasilicaDays.third}." +
-            if (shrine) " " + internationalShrineDays.third else ""
+    /** «Concesión documentada» for [place] under each of its [clauses], then [extra], then the general conditions. */
+    private fun documentedNote(place: Triple<String, String, String>, clauses: List<Clause>, extra: Triple<String, String, String>? = null) = indulgenceNote(
+        (listOf("Concesión documentada: el Enchiridion de las indulgencias (4.ª edición, 1999, concesión 33) concede la indulgencia plenaria a quien visita ${place.first} y reza allí el Padrenuestro y el Credo.") +
+            clauses.map { it.es } + listOfNotNull(extra?.first)).joinToString(" "),
+        (listOf("Documented grant: the Enchiridion of Indulgences (4th edition, 1999, grant 33) grants a plenary indulgence to those who visit ${place.second} and there devoutly recite the Our Father and the Creed.") +
+            clauses.map { it.en } + listOfNotNull(extra?.second)).joinToString(" "),
+        (listOf("Concessão documentada: o Enchiridion das indulgências (4.ª edição, 1999, concessão 33) concede a indulgência plenária a quem visita ${place.third} e ali reza o Pai-Nosso e o Credo.") +
+            clauses.map { it.pt } + listOfNotNull(extra?.third)).joinToString(" ")
     )
 
     val globalPilgrimages: List<CatholicPilgrimageSanctuary> = listOf(
@@ -67,9 +75,9 @@ object PilgrimageAndHabitsData {
                 "Túmulo de São Pedro Apóstolo e dos Santos Papas João Paulo II e João XXIII."
             ),
             plenaryIndulgenceNote = indulgenceNote(
-                "Concesión documentada: el Enchiridion de las indulgencias (4.ª edición, 1999, concesión 33, § 1, 1.º) concede la indulgencia plenaria a quien visita una de las cuatro basílicas patriarcales de Roma y reza allí el Padrenuestro y el Credo, ya peregrinando con otros, ya expresando al menos durante la visita su afecto de filial sumisión al Romano Pontífice.",
-                "Documented grant: the Enchiridion of Indulgences (4th edition, 1999, grant 33, § 1, 1°) grants a plenary indulgence to those who visit one of the four patriarchal basilicas in Rome and there devoutly recite the Our Father and the Creed, either making a pilgrimage there with others or at least expressing during the visit their filial submission to the Roman Pontiff.",
-                "Concessão documentada: o Enchiridion das indulgências (4.ª edição, 1999, concessão 33, § 1, 1.º) concede a indulgência plenária a quem visita uma das quatro basílicas patriarcais de Roma e ali reza o Pai-Nosso e o Credo, seja peregrinando com outros, seja manifestando ao menos durante a visita o afeto de filial submissão ao Romano Pontífice."
+                "Concesión documentada: el Enchiridion de las indulgencias (4.ª edición, 1999, concesión 33) concede la indulgencia plenaria a quien visita una de las cuatro basílicas patriarcales de Roma y reza allí el Padrenuestro y el Credo, ya peregrinando con otros, ya expresando al menos durante la visita su afecto de filial sumisión al Romano Pontífice (§ 1, 1.º). Como iglesia estacional, también a quien asiste a las funciones sagradas en su día de estación (§ 2).",
+                "Documented grant: the Enchiridion of Indulgences (4th edition, 1999, grant 33) grants a plenary indulgence to those who visit one of the four patriarchal basilicas in Rome and there devoutly recite the Our Father and the Creed, either making a pilgrimage there with others or at least expressing during the visit their filial submission to the Roman Pontiff (§ 1, 1°). As a stational church, also to those who take part in the sacred functions on its station day (§ 2).",
+                "Concessão documentada: o Enchiridion das indulgências (4.ª edição, 1999, concessão 33) concede a indulgência plenária a quem visita uma das quatro basílicas patriarcais de Roma e ali reza o Pai-Nosso e o Credo, seja peregrinando com outros, seja manifestando ao menos durante a visita o afeto de filial submissão ao Romano Pontífice (§ 1, 1.º). Como igreja estacional, também a quem participa das funções sagradas no seu dia de estação (§ 2)."
             ),
             practicalPilgrimAdvice = LocalizedText(
                 "Asistir a la bendición dominical del Ángelus en la Plaza de San Pedro y reservar con antelación la visita a la Necrópolis Vaticana (Scavi).",
@@ -93,7 +101,10 @@ object PilgrimageAndHabitsData {
                 "O local mais sagrado do cristianismo: onde ocorreu a Redenção da humanidade e a vitória sobre a morte."
             ),
             relicsAndPatron = LocalizedText("La Roca del Calvario, la Piedra de la Unción y el Edículo del Santo Sepulcro Vacío.", "The Rock of Calvary, Stone of Anointing, and the Edicule of the Empty Tomb.", "A Rocha do Gólgota e o Santo Sepulcro Vazio."),
-            plenaryIndulgenceNote = minorBasilicaNote("la Basílica del Santo Sepulcro", "the Basilica of the Holy Sepulchre", "a Basílica do Santo Sepulcro", shrine = false),
+            plenaryIndulgenceNote = documentedNote(
+                Triple("la Basílica del Santo Sepulcro", "the Basilica of the Holy Sepulchre", "a Basílica do Santo Sepulcro"),
+                listOf(Clause.MINOR_BASILICA, Clause.CATHEDRAL, Clause.SANCTUARY)
+            ),
             practicalPilgrimAdvice = LocalizedText("Rezar el Vía Crucis a lo largo de la Vía Dolorosa en la Ciudad Vieja culminando dentro del Sepulcro.", "Walk the Via Dolorosa early in the morning and attend the daily Eucharistic liturgy at the Edicule.", "Percorra a Via Dolorosa e viva a Santa Missa diante do sepulcro vazio."),
             coordinateLatLong = Pair(31.7785, 35.2296)
         ),
@@ -112,7 +123,10 @@ object PilgrimageAndHabitsData {
                 "Altar do mundo para a oração contínua pela paz e conversão dos povos."
             ),
             relicsAndPatron = LocalizedText("Tumbas de San Francisco Marto, Santa Jacinta Marto y la Sierva de Dios Hermana Lucía.", "Tombs of St. Francisco, St. Jacinta, and Sister Lucia in the Basilica of Our Lady of the Rosary.", "Túmulos dos Santos Francisco e Jacinta Marto e da Irmã Lúcia."),
-            plenaryIndulgenceNote = minorBasilicaNote("la Basílica de Nuestra Señora del Rosario", "the Basilica of Our Lady of the Rosary", "a Basílica de Nossa Senhora do Rosário", shrine = true),
+            plenaryIndulgenceNote = documentedNote(
+                Triple("el Santuario de Fátima, con sus basílicas de Nuestra Señora del Rosario y de la Santísima Trinidad,", "the Sanctuary of Fátima, with its basilicas of Our Lady of the Rosary and of the Most Holy Trinity,", "o Santuário de Fátima, com as suas basílicas de Nossa Senhora do Rosário e da Santíssima Trindade,"),
+                listOf(Clause.MINOR_BASILICA, Clause.SANCTUARY)
+            ),
             practicalPilgrimAdvice = LocalizedText("Participar en la conmovedora Procesión de las Velas nocturna rezando el Santo Rosario en varios idiomas.", "Join the breathtaking nightly candlelight procession with thousands of pilgrims.", "Participe da Procissão das Velas à noite com a recitação do Santo Terço."),
             coordinateLatLong = Pair(39.6312, -8.6733)
         ),
@@ -131,7 +145,10 @@ object PilgrimageAndHabitsData {
                 "Capital espiritual da consolação e cura para todos os doentes do corpo e da alma."
             ),
             relicsAndPatron = LocalizedText("La Gruta milagrosa de Massabielle y reliquias de Santa Bernardita Soubirous.", "The miraculous Grotto of Massabielle and relics of St. Bernadette.", "A Gruta de Massabielle e o manancial de águas benditas."),
-            plenaryIndulgenceNote = minorBasilicaNote("la Basílica de la Inmaculada Concepción", "the Basilica of the Immaculate Conception", "a Basílica da Imaculada Conceição", shrine = true),
+            plenaryIndulgenceNote = documentedNote(
+                Triple("el Santuario de Lourdes, con sus basílicas de la Inmaculada Concepción y del Rosario,", "the Sanctuary of Lourdes, with its basilicas of the Immaculate Conception and of the Rosary,", "o Santuário de Lourdes, com as suas basílicas da Imaculada Conceição e do Rosário,"),
+                listOf(Clause.MINOR_BASILICA, Clause.SANCTUARY)
+            ),
             practicalPilgrimAdvice = LocalizedText("Asistir a la Bendición con el Santísimo Sacramento a los enfermos por la tarde.", "Participate in the afternoon Eucharistic Procession and blessing of the sick.", "Participe da Bênção dos Enfermos com o Santíssimo Sacramento."),
             coordinateLatLong = Pair(43.0975, -0.0583)
         ),
@@ -150,10 +167,14 @@ object PilgrimageAndHabitsData {
                 "Símbolo da peregrinação da fé e da comunhão fraterna entre os povos."
             ),
             relicsAndPatron = LocalizedText("Sepulcro del Apóstol Santiago el Mayor y el célebre incensario Botafumeiro.", "Tomb and relics of Saint James the Apostle.", "Relíquias veneráveis de São Tiago e o impressionante Botafumeiro."),
-            plenaryIndulgenceNote = indulgenceNote(
-                "Concesión documentada: la catedral de Santiago recibe la concesión del Enchiridion de las indulgencias (4.ª edición, 1999, concesión 33, § 1, 3.º) para las catedrales: indulgencia plenaria a quien la visita y reza allí el Padrenuestro y el Credo en la solemnidad de san Pedro y san Pablo, en la solemnidad del titular, en la fiesta de la Cátedra de san Pedro, en la Dedicación de la Basílica de Letrán y el 2 de agosto (indulgencia de la Porciúncula). Los Años Santos Compostelanos tienen además una indulgencia jubilar temporal: consulta el decreto de cada Año Santo.",
-                "Documented grant: Santiago cathedral has the grant of the Enchiridion of Indulgences (4th edition, 1999, grant 33, § 1, 3°) for cathedrals: a plenary indulgence to those who visit it and there devoutly recite the Our Father and the Creed on the solemnity of Saints Peter and Paul, on the solemnity of the titular, on the feast of the Chair of Saint Peter, on the Dedication of the Lateran Basilica and on 2 August (the Portiuncula indulgence). Compostela Holy Years also carry a temporary jubilee indulgence: check the decree for each Holy Year.",
-                "Concessão documentada: a catedral de Santiago tem a concessão do Enchiridion das indulgências (4.ª edição, 1999, concessão 33, § 1, 3.º) para as catedrais: indulgência plenária a quem a visita e ali reza o Pai-Nosso e o Credo na solenidade de São Pedro e São Paulo, na solenidade do titular, na festa da Cátedra de São Pedro, na Dedicação da Basílica de Latrão e a 2 de agosto (indulgência da Porciúncula). Os Anos Santos Compostelanos têm ainda uma indulgência jubilar temporária: consulte o decreto de cada Ano Santo."
+            plenaryIndulgenceNote = documentedNote(
+                Triple("la catedral de Santiago", "Santiago cathedral", "a catedral de Santiago"),
+                listOf(Clause.MINOR_BASILICA, Clause.CATHEDRAL, Clause.SANCTUARY),
+                Triple(
+                    "Los Años Santos Compostelanos tienen además una indulgencia jubilar temporal: consulta el decreto de cada Año Santo.",
+                    "Compostela Holy Years also carry a temporary jubilee indulgence: check the decree for each Holy Year.",
+                    "Os Anos Santos Compostelanos têm ainda uma indulgência jubilar temporária: consulte o decreto de cada Ano Santo."
+                )
             ),
             practicalPilgrimAdvice = LocalizedText("Visitar la Misa del Peregrino a las 12:00 PM y dar el tradicional abrazo a la imagen del Apóstol en el camarín.", "Attend the daily 12:00 PM Pilgrim Mass and embrace the venerable statue of Saint James.", "Participe da Missa do Peregrino e faça a oração aos pés do Apóstolo."),
             coordinateLatLong = Pair(42.8806, -8.5447)
