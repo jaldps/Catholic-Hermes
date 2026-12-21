@@ -7,6 +7,8 @@ import com.example.data.network.awaitText
 import com.squareup.moshi.JsonDataException
 import com.squareup.moshi.JsonReader
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
@@ -31,7 +33,8 @@ internal data class ApiMassReadings(
     val link: String,
     val sections: List<MassSection>,
     val edition: String? = null,
-    val fromCache: Boolean = false
+    val fromCache: Boolean = false,
+    val isoDate: String? = null
 )
 
 internal class MassReadingsApi(
@@ -65,7 +68,7 @@ internal class MassReadingsApi(
                 MassReadingsProvider.AVE -> english(body, day)
                 MassReadingsProvider.LECTURAS_DEL_DIA -> spanish(body, day, resolvePassage)
                 MassReadingsProvider.LITURGIA_DIARIA -> portuguese(body, day)
-            }?.takeIf { result -> result.sections.any { it.text.isNotBlank() } }
+            }
         } catch (error: IOException) {
             AppLog.failure(LogEvent.READINGS_PARSE, error)
             null
@@ -75,15 +78,18 @@ internal class MassReadingsApi(
         }
         val body = client.awaitText(request)
         val live = body?.let(::parse)
-        if (body != null && live != null) {
-            cache?.writeApi(language, date, body)
-            live
-        } else cache?.readApi(language, date)?.let(::parse)?.copy(fromCache = true)
+        val cached = if (live?.sections?.any { it.text.isNotBlank() } == true) null
+        else cache?.readApi(language, date)?.let(::parse)?.copy(fromCache = true)
+        currentCoroutineContext().ensureActive()
+        if (cached?.sections?.any { it.text.isNotBlank() } == true) return@withContext cached
+        if (body != null && live != null) cache?.writeApi(language, date, body)
+        live ?: cached
     }
 
     companion object {
         private val ISO_DATE = Regex("""\d{4}-\d{2}-\d{2}""")
         private val PORTUGUESE_DATE = DateTimeFormatter.ofPattern("dd/MM/uuuu", Locale.ROOT)
+        private val HTML = Regex("""<html\b([^>]*)>""", RegexOption.IGNORE_CASE)
         private val LINK = Regex("""<link\b([^>]*)>""", RegexOption.IGNORE_CASE)
         private val ARTICLE = element("article")
         private val SECTION = element("section")
@@ -133,7 +139,9 @@ internal class MassReadingsApi(
             // This is the dated calendar link Ave uses beside its World English Bible text.
             val (year, month, dayOfMonth) = date.toString().split('-')
             val link = "https://bible.usccb.org/bible/readings/$month$dayOfMonth${year.takeLast(2)}.cfm"
-            return ApiMassReadings(MassReadingsProvider.AVE, title, link, sections, "World English Bible")
+            return ApiMassReadings(
+                MassReadingsProvider.AVE, title, link, sections, "World English Bible", isoDate = date.toString()
+            )
         }
 
         private fun englishPassage(rawVerses: Any?): String {
@@ -152,6 +160,8 @@ internal class MassReadingsApi(
             resolvePassage: (String) -> String?
         ): ApiMassReadings? {
             val url = spanishPage(date.toString())
+            val language = HTML.find(html)?.attribute("lang")?.trim()?.takeIf { it.isNotEmpty() }
+            if (language != null && Locale.forLanguageTag(language).language != AppLanguage.ES.code) return null
             val canonical = LINK.findAll(html).firstOrNull { it.attribute("rel") == "canonical" }
             if (canonical?.attribute("href") != url) return null
             val article = ARTICLE.findAll(html).firstOrNull { it.attribute("data-date") == date.toString() }
@@ -178,7 +188,10 @@ internal class MassReadingsApi(
                 val epistle = citations.indexOfFirst { (slot) -> slot == "text-segunda" }
                 if (psalm in 0 until epistle) citations.add(epistle, citations.removeAt(psalm))
             }
-            return ApiMassReadings(MassReadingsProvider.LECTURAS_DEL_DIA, title, url, citations.map { it.second }, "Biblia Platense")
+            return ApiMassReadings(
+                MassReadingsProvider.LECTURAS_DEL_DIA, title, url, citations.map { it.second }, "Biblia Platense",
+                isoDate = date.toString()
+            )
         }
 
         internal fun portuguese(json: String, date: LocalDate): ApiMassReadings? {
@@ -209,7 +222,9 @@ internal class MassReadingsApi(
                     first.markAlternativeReadings() + psalms + second.markAlternativeReadings() +
                     other + massGospel.markAlternativeReadings()
             }
-            return ApiMassReadings(MassReadingsProvider.LITURGIA_DIARIA, title, portugueseEndpoint(date), sections)
+            return ApiMassReadings(
+                MassReadingsProvider.LITURGIA_DIARIA, title, portugueseEndpoint(date), sections, isoDate = date.toString()
+            )
         }
 
         private fun orderPortugueseVigil(
@@ -271,10 +286,10 @@ internal class MassReadingsApi(
         private fun element(name: String) =
             Regex("""<$name\b([^>]*)>(.*?)</$name\s*>""", setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL))
 
-        private val ATTRIBUTES = Regex("""([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
+        private val ATTRIBUTES = Regex("""([^\s=]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'`=<>]+))""")
         private fun MatchResult.attribute(name: String): String? =
             ATTRIBUTES.findAll(groupValues[1]).firstOrNull { it.groupValues[1].equals(name, ignoreCase = true) }
-                ?.let { it.groups[2]?.value ?: it.groups[3]?.value }
+                ?.let { it.groups[2]?.value ?: it.groups[3]?.value ?: it.groups[4]?.value }
 
         private val MatchResult.contents: String get() = groupValues[2]
         private fun MatchResult.hasClass(name: String): Boolean =

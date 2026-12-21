@@ -1,6 +1,11 @@
 package com.example.data.news
 
 import androidx.compose.runtime.compositionLocalOf
+import com.example.data.liturgy.CalendarDate
+import com.example.data.liturgy.CalendarRules
+import com.example.data.liturgy.LectionaryData
+import com.example.data.liturgy.LiturgicalCalendar
+import com.example.data.liturgy.LiturgicalSeason
 import com.example.data.liturgy.BibleReferenceQuery
 import com.example.data.liturgy.FoundationRef
 import com.example.data.liturgy.PsalmNumbering
@@ -60,7 +65,7 @@ private val spanishChapterSpan = Regex("""\s+[—–]\s+(\d{1,3})\s*,\s*(?=\d)""
 private val leadingCf = Regex("""^cf\.\s*""", RegexOption.IGNORE_CASE)
 // Keep the accents in these aliases: Portuguese Jo (João) and Jó are different books.
 private val lectionaryAliases = mapOf(
-    "jo" to "joh", "jó" to "job", "jos" to "jos",
+    "jo" to "joh", "jó" to "job", "jos" to "jos", "at" to "act",
     "1re" to "1ki", "2re" to "2ki", "1cron" to "1ch", "2cron" to "2ch", "1cro" to "1ch", "2cro" to "2ch",
     "1mac" to "1ma", "2mac" to "2ma", "prov" to "pro", "cant" to "sng", "ct" to "sng",
     "1tes" to "1th", "2tes" to "2th", "1ts" to "1th", "2ts" to "2th",
@@ -161,7 +166,138 @@ private fun exactCitation(section: MassSection, language: AppLanguage) =
         .filterIsInstance<FoundationRef.BibleRef>().singleOrNull()?.reference)
         ?.let { ref -> ref.bookId to ref.ranges.map { it.copy(verseEnd = it.verseEnd ?: it.verseStart) } }
 
+/** C01 distinguishes the celebration from the readings key (a memorial may use ferial readings). */
+internal data class MassSelectionKey(
+    val date: CalendarDate,
+    val rules: CalendarRules,
+    val language: AppLanguage,
+    val editionId: String?,
+    val preference: MassReadingPreference
+) {
+    val day = LiturgicalCalendar.dayInfo(date, rules)
+    val isoDate = "%04d-%02d-%02d".format(Locale.ROOT, date.year, date.month, date.day)
+    val entry = LectionaryData.entryFor(day.lectionaryKey, day.sundayCycle)
+    val special = day.season == LiturgicalSeason.TRIDUUM || day.lectionaryKey in setOf(
+        "christmas_day", "holy_week_0_sunday", "easter_sunday", "pentecost"
+    )
+}
+
+internal enum class MassEvidence { ALIGNED, CONFLICT, UNCONFIRMED }
+
+internal data class ResolvedGospel(
+    val key: MassSelectionKey,
+    val citation: String,
+    val text: String,
+    val variant: String,
+    val origin: MassReadingOrigin
+)
+
+/** One in-memory result for A03. Never reuse on another date, rule, language, preference or edition. */
+internal class MassGospelStore {
+    @Volatile private var last: ResolvedGospel? = null
+    fun publish(value: ResolvedGospel?) { last = value }
+    fun read(key: MassSelectionKey): ResolvedGospel? = last?.takeIf { it.key == key }
+}
+
+internal data class MassResolution(
+    val sections: List<SourcedMassSection>,
+    val evidence: MassEvidence,
+    val rejectedSource: Boolean,
+    val formLabel: String?,
+    val gospel: ResolvedGospel?
+)
+
+private fun MassSection.reference(language: AppLanguage): ScriptureReference? =
+    massCitationReference(citation, wholeVerses = true, platensePsalmNumbering = false)
+        ?: parseFoundation("$heading $citation", language, books).filterIsInstance<FoundationRef.BibleRef>()
+            .singleOrNull()?.reference
+
+private fun ScriptureReference.intersects(other: ScriptureReference) =
+    bookId == other.bookId && ranges.any { range -> other.ranges.any(range::overlaps) }
+
+private val variantLabel = Regex("""\b(vigil\w*|vigíl\w*|alternativ\w*|breve|shorter|short form|dawn|midnight|aurora|medianoche|meia-noite)\b""", RegexOption.IGNORE_CASE)
+
+private fun hasVariants(sections: List<MassSection>): Boolean {
+    val roles = slots(sections).map { it.first }
+    return null in roles || roles.distinct().size != roles.size || sections.any { variantLabel.containsMatchIn(it.heading) }
+}
+
+/** The local selections are devotional, sometimes longer than the pericope. Compare overlap, not
+ * text or psalm numbering. Reject a different set only on independent contrary evidence. */
+private fun evidence(
+    sections: List<MassSection>, expected: Map<Slot, ScriptureReference>, language: AppLanguage,
+    transferred: Boolean, special: Boolean
+): MassEvidence {
+    val bySlot = slots(sections).groupBy({ it.first }, { it.second })
+    val comparisons = expected.mapNotNull { (slot, ref) ->
+        val candidates = bySlot[slot] ?: return@mapNotNull null
+        val parsed = candidates.mapNotNull { it.reference(language) }
+        when {
+            parsed.any(ref::intersects) -> slot to true
+            parsed.size == candidates.size -> slot to false
+            else -> null
+        }
+    }.toMap()
+    val gospel = comparisons[Slot.GOSPEL]
+    val disagreements = comparisons.values.count { !it }
+    return when {
+        gospel == true && disagreements == 0 && comparisons.size >= 2 -> MassEvidence.ALIGNED
+        !special && !hasVariants(sections) && gospel == false &&
+            (transferred || disagreements >= 2) -> MassEvidence.CONFLICT
+        else -> MassEvidence.UNCONFIRMED
+    }
+}
+
+internal fun VaticanDailyReadings.isFor(key: MassSelectionKey) =
+    (isoDate == null || isoDate == key.isoDate) && (language == null || language == key.language)
+
+internal fun ApiMassReadings.isFor(key: MassSelectionKey) =
+    (isoDate == null || isoDate == key.isoDate) && provider.language == key.language
+
+internal fun resolveMass(
+    key: MassSelectionKey, vatican: VaticanDailyReadings?, api: ApiMassReadings?,
+    included: List<MassSection>, calendarMatches: Boolean
+): MassResolution {
+    val v = vatican?.takeIf { it.isFor(key) }
+    val a = api?.takeIf { it.isFor(key) }
+    val expected = key.entry?.let {
+        mapOf(Slot.FIRST to it.firstReading, Slot.SECOND to it.secondReading, Slot.GOSPEL to it.gospel)
+            .mapNotNull { (slot, raw) -> raw?.let(ScriptureReference::parse)?.let { ref -> slot to ref } }.toMap()
+    }.orEmpty()
+    val specialApi = key.special || a?.title?.let(variantLabel::containsMatchIn) == true
+    val specialVatican = key.special || v?.title?.let(variantLabel::containsMatchIn) == true
+    fun assess(sections: List<MassSection>, special: Boolean) =
+        evidence(sections, expected, key.language, !calendarMatches, special)
+    val ve = if (v?.isoDate == null || v.language == null) MassEvidence.UNCONFIRMED else assess(v.sections, specialVatican)
+    val ae = if (a?.isoDate == null) MassEvidence.UNCONFIRMED else assess(a.sections, specialApi)
+    val rejected = v !== vatican || a !== api || ve == MassEvidence.CONFLICT || ae == MassEvidence.CONFLICT
+    val allowJoin = calendarMatches && !specialApi && !specialVatican &&
+        ve == MassEvidence.ALIGNED && ae == MassEvidence.ALIGNED
+    val selected = selectMassReadings(key.preference,
+        v?.sections.orEmpty().takeUnless { ve == MassEvidence.CONFLICT }.orEmpty(),
+        a?.sections.orEmpty().takeUnless { ae == MassEvidence.CONFLICT }.orEmpty(),
+        included, key.language, key.date.isSunday || key.entry?.secondReading != null, allowJoin,
+        v?.fromCache == true, a?.fromCache == true)
+    val state = when (selected.firstOrNull()?.origin) {
+        MassReadingOrigin.VATICAN -> ve
+        MassReadingOrigin.API -> ae
+        else -> if (expected.isEmpty()) MassEvidence.UNCONFIRMED else MassEvidence.ALIGNED
+    }
+    val formLabel = when (selected.firstOrNull()?.origin) {
+        MassReadingOrigin.VATICAN -> v?.title
+        MassReadingOrigin.API -> a?.title
+        else -> null
+    }?.trim()?.takeIf { it.isNotBlank() && (key.special || variantLabel.containsMatchIn(it)) }
+    val roles = slots(selected.map { it.section })
+    val index = roles.indices.singleOrNull { roles[it].first == Slot.GOSPEL }
+    val gospel = index?.let { selected[it] }?.takeIf {
+        state == MassEvidence.ALIGNED && it.section.text.isNotBlank() && it.section.citation.isNotBlank()
+    }?.let { ResolvedGospel(key, it.section.citation, it.section.text, formLabel ?: it.section.heading, it.origin) }
+    return MassResolution(selected, state, rejected, formLabel, gospel)
+}
+
 /**
+ * Receives the eligible sources after resolveMass has checked their identity.
  * Keep the ordering and variants of the chosen edition. Join providers only for ordinary slots, with at least two
  * exact common scripture references and no contradictory common citations. Special liturgies keep their original order.
  */
@@ -176,25 +312,33 @@ internal fun selectMassReadings(
     vaticanCached: Boolean = false,
     apiCached: Boolean = false
 ): List<SourcedMassSection> {
+    val allowJoin = calendarMatches
     fun List<MassSection>.from(origin: MassReadingOrigin, cached: Boolean = false) = map { SourcedMassSection(it, origin, cached) }
     val hasVatican = vatican.any { it.text.isNotBlank() }
     val hasApi = api.any { it.text.isNotBlank() }
-    if (!hasApi && !hasVatican) return included.from(MassReadingOrigin.INCLUDED)
+    if (!hasApi && !hasVatican) {
+        if (included.isNotEmpty()) return included.from(MassReadingOrigin.INCLUDED)
+        if (api.isNotEmpty() && (preference == MassReadingPreference.API || vatican.isEmpty()))
+            return api.from(MassReadingOrigin.API, apiCached)
+        return vatican.from(MassReadingOrigin.VATICAN, vaticanCached)
+    }
     val apiFirst = if (vaticanCached == apiCached) preference == MassReadingPreference.API else vaticanCached
     if (hasApi && (apiFirst || !hasVatican)) return api.from(MassReadingOrigin.API, apiCached)
 
     val original = vatican.from(MassReadingOrigin.VATICAN, vaticanCached)
-    if (!hasApi || !calendarMatches || hasCoreMassReadings(vatican, includesSecond)) return original
+    if (!hasApi || !allowJoin || hasVariants(vatican) || hasVariants(api) || hasCoreMassReadings(vatican, includesSecond)) return original
     val a = slots(vatican)
     val b = slots(api)
-    if (listOf(a, b).any { set -> set.any { it.first == null } || set.distinctBy { it.first }.size != set.size }) return original
     val first = a.toMap()
     val supplemental = b.toMap()
     val core = setOf(Slot.FIRST, Slot.PSALM, Slot.SECOND, Slot.GOSPEL)
     var same = 0
     for (slot in core.intersect(first.keys).intersect(supplemental.keys)) {
-        val left = exactCitation(first.getValue(slot), language) ?: continue
-        val right = exactCitation(supplemental.getValue(slot), language) ?: continue
+        // The permissive reader can expand a verse fragment. It must not justify a merge.
+        if (versePartSuffix.containsMatchIn(first.getValue(slot).citation) ||
+            versePartSuffix.containsMatchIn(supplemental.getValue(slot).citation)) return original
+        val left = exactCitation(first.getValue(slot), language) ?: return original
+        val right = exactCitation(supplemental.getValue(slot), language) ?: return original
         if (left != right) return original
         same++
     }

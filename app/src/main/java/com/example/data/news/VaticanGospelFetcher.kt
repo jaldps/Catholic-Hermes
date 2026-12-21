@@ -6,6 +6,8 @@ import com.example.data.models.AppLanguage
 import com.example.data.network.awaitText
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
@@ -15,6 +17,7 @@ import org.xmlpull.v1.XmlPullParser
 import org.xmlpull.v1.XmlPullParserFactory
 import java.io.StringReader
 import java.time.LocalDate
+import java.util.Locale
 
 /** One reading of the day: its heading, its citation, and its text. */
 data class MassSection(
@@ -32,7 +35,11 @@ data class VaticanDailyReadings(
     /** The Pope's words that follow the Gospel, with their attribution; shown apart from Scripture. */
     val commentary: String? = null,
     val commentaryFromPapalSection: Boolean = false,
-    val fromCache: Boolean = false
+    val fromCache: Boolean = false,
+    /** The commentary's feed sections when they differ from the displayed feed readings. */
+    val commentarySections: List<MassSection>? = null,
+    val isoDate: String? = null,
+    val language: AppLanguage? = null
 )
 
 sealed interface ReadingsResult {
@@ -78,12 +85,15 @@ class VaticanGospelFetcher(
         private val LINK_TAG = Regex("<link\\b[^>]*>", RegexOption.IGNORE_CASE)
         private val CANONICAL_REL = Regex("""\brel=["']canonical["']""", RegexOption.IGNORE_CASE)
         private val HREF = Regex("""\bhref=["']([^"']+)["']""", RegexOption.IGNORE_CASE)
+        private val HTML_LANGUAGE = Regex("""<html\b[^>]*\s+lang\s*=\s*["']([^"']+)["']""", RegexOption.IGNORE_CASE)
         private val EVIDENCE_SECTION =
             Regex("""<section\b[^>]*\bclass=["'][^"']*\bsection--evidence\b[^"']*["'][^>]*>(.*?)</section>""", RegexOption.DOT_MATCHES_ALL)
         private val SECTION_HEADING = Regex("<h2[^>]*>(.*?)</h2>", RegexOption.DOT_MATCHES_ALL)
         private val PARAGRAPH = Regex("<p[^>]*>(.*?)</p>", RegexOption.DOT_MATCHES_ALL)
 
         private fun commentaryFromPage(html: String, language: AppLanguage, url: String): String? {
+            val declaredLanguage = HTML_LANGUAGE.find(html)?.groupValues?.get(1)
+            if (declaredLanguage != null && !language.matchesTag(declaredLanguage)) return null
             val canonical = LINK_TAG.findAll(html).firstOrNull { CANONICAL_REL.containsMatchIn(it.value) }
                 ?.let { HREF.find(it.value)?.groupValues?.get(1) }
             if (canonical != url) return null
@@ -101,6 +111,8 @@ class VaticanGospelFetcher(
                 .filter { it.isNotBlank() }.joinToString("\n\n").takeIf { it.isNotBlank() }
         }
 
+        private fun AppLanguage.matchesTag(tag: String): Boolean = Locale.forLanguageTag(tag.trim()).language == code
+
         // How each language opens a reading. Spanish then gives the citation a
         // line of its own; English and Portuguese end the heading with it.
         private val HEADING = Regex(
@@ -114,7 +126,7 @@ class VaticanGospelFetcher(
 
         // "Filipenses 1, 18-26", "Lucas 14, 1. 7-11", "1 Juan 3, 1-2".
         private val CITATION = Regex("^[1-3]?\\s?\\p{L}[\\p{L} .]{1,30}\\s\\d{1,3}[,:].{0,40}$")
-        private val BARE_CITATION = Regex("""^\d{1,3}\s*[:,]\s*\d[0-9a-e\s,;:.\-–—]{0,40}$""")
+        private val BARE_CITATION = Regex("""(?<!\S)\d{1,3}\s*[:,]\s*\d[0-9a-e\s,;:.\-–—]{0,40}$""")
 
         /**
          * Splits one day's HTML description into readings. Exposed so the
@@ -180,7 +192,7 @@ class VaticanGospelFetcher(
                     }
                     // Some days (30-nov-2026 in Spanish) omit the "Lectura de…" line and open each
                     // reading with its citation alone: start the reading there with a plain label.
-                    p.length < 60 && CITATION.matches(p) && (heading == null || (citation.isNotEmpty() && body.isNotEmpty())) -> {
+                    p.length < 60 && CITATION.matches(p) && (heading == null || citation.isNotEmpty()) -> {
                         flush()
                         heading = impliedHeading(p, language)
                         citation = p
@@ -194,7 +206,10 @@ class VaticanGospelFetcher(
                 }
             }
             flush()
-            return sections.filter { it.text.isNotBlank() } to commentary
+            return sections.filter {
+                it.text.isNotBlank() || it.citation.isNotBlank() ||
+                    BARE_CITATION.containsMatchIn(it.heading) || CITATION.matches(it.heading)
+            } to commentary
         }
 
         // Full names and the usual abbreviations, optionally after "San / São / St." ("Jo" never matches "Job 1").
@@ -263,7 +278,14 @@ class VaticanGospelFetcher(
         val feed = if (live is ReadingsResult.Success && live.readings.sections.any { it.text.isNotBlank() }) live else {
             val cached = cache?.read(language, isoDate)?.let { parse(it, isoDate, language) }
             if (cached is ReadingsResult.Success && cached.readings.sections.any { it.text.isNotBlank() }) {
-                ReadingsResult.Success(cached.readings.copy(fromCache = true, commentary = (live as? ReadingsResult.Success)?.readings?.commentary ?: cached.readings.commentary))
+                val liveCommentary = (live as? ReadingsResult.Success)?.readings?.takeIf { it.commentary != null }
+                ReadingsResult.Success(cached.readings.copy(
+                    fromCache = true,
+                    commentary = liveCommentary?.commentary ?: cached.readings.commentary,
+                    commentarySections = liveCommentary?.sections
+                ))
+            } else if (live is ReadingsResult.Failure && cached is ReadingsResult.Success) {
+                ReadingsResult.Success(cached.readings.copy(fromCache = true))
             } else live
         }
         val readings = (feed as? ReadingsResult.Success)?.readings
@@ -273,8 +295,11 @@ class VaticanGospelFetcher(
             fetchPageCommentary(language, isoDate, url)
         } ?: return feed
         return ReadingsResult.Success(
-            readings?.copy(commentary = commentary, commentaryFromPapalSection = true)
-                ?: VaticanDailyReadings("", isoDate, url, emptyList(), commentary, commentaryFromPapalSection = true)
+            readings?.copy(commentary = commentary, commentaryFromPapalSection = true, commentarySections = emptyList())
+                ?: VaticanDailyReadings(
+                    "", "", url, emptyList(), commentary, commentaryFromPapalSection = true,
+                    isoDate = isoDate, language = language
+                )
         )
     }
 
@@ -296,6 +321,7 @@ class VaticanGospelFetcher(
         val body = rawLoader?.invoke(language) ?: vaticanClient.awaitText(request(feedUrl(language)))
             ?: return@runCatching ReadingsResult.Failure("readings feed unavailable")
         parse(body, isoDate, language).also {
+            currentCoroutineContext().ensureActive()
             if (it is ReadingsResult.Success && it.readings.sections.any { section -> section.text.isNotBlank() }) {
                 cache?.write(language, isoDate, body)
             }
@@ -307,37 +333,41 @@ class VaticanGospelFetcher(
     }
 
     /** The dated link identifies the liturgical day; publication time may differ. */
-    fun parse(xml: String, isoDate: String, language: AppLanguage = AppLanguage.ES): ReadingsResult {
+    fun parse(xml: String, isoDate: String, language: AppLanguage? = null): ReadingsResult {
         val date = runCatching { LocalDate.parse(isoDate) }.getOrNull()
             ?: return ReadingsResult.Failure("invalid requested date")
-        val items = runCatching { items(xml) }.getOrElse {
+        val feed = runCatching { readFeed(xml) }.getOrElse {
             AppLog.failure(LogEvent.READINGS_PARSE,it)
             return ReadingsResult.Failure("invalid readings feed")
         }
-        if (items.isEmpty()) return ReadingsResult.Failure("no readings in feed")
-        val datedUrls = AppLanguage.entries.map { pageUrl(it, date) }
-        val chosen = items.firstOrNull { item ->
-            item.link.toHttpUrlOrNull()?.newBuilder()?.query(null)?.fragment(null)?.build()
-                ?.toString() in datedUrls
-        }
-            ?: return ReadingsResult.Failure("readings unavailable for $isoDate")
-        val (sections, commentary) = split(chosen.description, language)
+        if (feed.items.isEmpty()) return ReadingsResult.Failure("no readings in feed")
+        val datedUrls = (language?.let { listOf(it) } ?: AppLanguage.entries)
+            .filter { candidate -> feed.declaredLanguages.all { candidate.matchesTag(it) } }
+            .associateBy { pageUrl(it, date) }
+        val (chosen, itemLanguage) = feed.items.firstNotNullOfOrNull { item ->
+            val url = item.link.toHttpUrlOrNull()?.newBuilder()?.query(null)?.fragment(null)?.build()?.toString()
+                ?: return@firstNotNullOfOrNull null
+            datedUrls[url]?.let { item to it }
+        } ?: return ReadingsResult.Failure("readings unavailable for $isoDate")
+        val (sections, commentary) = split(chosen.description, itemLanguage)
         if (sections.isEmpty() && commentary == null) {
             // A change in the feed's layout should show up in the error report.
             AppLog.failure(LogEvent.READINGS_PARSE, level = com.example.data.diagnostics.LogLevel.WARN)
             return ReadingsResult.Failure("no readings in item")
         }
         return ReadingsResult.Success(
-            VaticanDailyReadings(chosen.title, chosen.date, chosen.link, sections, commentary)
+            VaticanDailyReadings(chosen.title, chosen.date, chosen.link, sections, commentary, isoDate = isoDate, language = itemLanguage)
         )
     }
 
     private data class RawItem(val title: String, val date: String, val link: String, val description: String)
+    private data class RawFeed(val items: List<RawItem>, val declaredLanguages: Set<String>)
 
-    private fun items(xml: String): List<RawItem> {
+    private fun readFeed(xml: String): RawFeed {
         val parser = XmlPullParserFactory.newInstance().newPullParser()
         parser.setInput(StringReader(xml))
         val out = mutableListOf<RawItem>()
+        val languages = mutableSetOf<String>()
         var inItem = false
         var current = ""
         var title = ""; var date = ""; var link = ""; var description = ""
@@ -346,6 +376,12 @@ class VaticanGospelFetcher(
             when (event) {
                 XmlPullParser.START_TAG -> {
                     current = parser.name.orEmpty()
+                    if (parser.depth == 1) {
+                        parser.getAttributeValue(null, "xml:lang")?.takeIf { it.isNotBlank() }?.let(languages::add)
+                    }
+                    if (parser.depth == 3 && !inItem && current.equals("language", true)) {
+                        parser.nextText().takeIf { it.isNotBlank() }?.let(languages::add)
+                    }
                     if (current.equals("item", true)) {
                         inItem = true
                         title = ""; date = ""; link = ""; description = ""
@@ -370,6 +406,6 @@ class VaticanGospelFetcher(
             }
             event = parser.next()
         }
-        return out
+        return RawFeed(out, languages)
     }
 }

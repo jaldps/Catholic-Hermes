@@ -1,0 +1,7 @@
+com.example.MassPolicyTest
+com.example.MassReadingSelectionTest
+com.example.MassReadingsApiTest
+com.example.MassBundledReadingsTest
+com.example.VaticanGospelTest
+com.example.VaticanGospelNoHeadingsTest
+com.example.VaticanReadingsCacheTest

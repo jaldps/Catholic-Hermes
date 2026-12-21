@@ -177,6 +177,7 @@ class CatholicDataRepository(
 
     private val _dailyContent = MutableStateFlow<DailyContent?>(null)
     val dailyContent: StateFlow<DailyContent?> = _dailyContent.asStateFlow()
+    internal val massGospels = com.example.data.news.MassGospelStore()
     private val readingCache = java.util.concurrent.ConcurrentHashMap<Triple<CalendarDate, AppLanguage, CalendarRules>, DailyMassReading>()
     private val verseCache = java.util.concurrent.ConcurrentHashMap<Pair<CalendarDate, AppLanguage>, VerseOfTheDay>()
 
