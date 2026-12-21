@@ -1,11 +1,3 @@
-# A03 · acompañamiento en Orar: «Rezar con el Evangelio» y «Acompañar una necesidad».
-# Las tres clases que nombra el «Cierre» de la ficha.
+# Temporal: código de la base 5e2984c, para comprobar dos fallos fuera de A03. Se revierte en el commit siguiente.
 com.example.CompactPrayerGuidesTest
-com.example.PrayerDetailsUiTest
-com.example.PrayerOccasionsCatalogTest
-# Pilotos (IDs y disponibilidad ES/EN/PT, ocasiones) y el Evangelio confirmado frente al incluido.
-com.example.PrayerAccompanimentPilotsTest
-# Hoja en teléfono estrecho: dos decisiones, duelo, idioma cambiado con el pasaje abierto y error de red.
-com.example.PrayerAccompanimentUiTest
-# Otra prueba que monta PrayerGuideEntries.
 com.example.PrayerAndFormationCaptureTest

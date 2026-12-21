@@ -315,10 +315,7 @@ fun PrayersAndNovenasScreen(
     initialNovenaDay: Int? = null,
     /** Back from the prayer or novena opened by a deep link leaves to the caller rather than the list. */
     onExitContext: (() -> Unit)? = null,
-    onOpenNovenaRosary: (() -> Unit)? = null,
-    /** A03: «Acompañar una necesidad» opens Confession and the temptation guides where the host offers them. */
-    onOpenConfession: (() -> Unit)? = null,
-    onOpenTemptationGuides: (() -> Unit)? = null
+    onOpenNovenaRosary: (() -> Unit)? = null
 ) {
     val insets = AppEdgeToEdge()
     val scope = rememberCoroutineScope()
@@ -599,9 +596,6 @@ fun PrayersAndNovenasScreen(
                     onOpenCategory = { categoryKey = it },
                     onOpenOccasions = { showOccasions = true },
                     onOpenOccasion = { occasionKey = it },
-                    onOpenConfession = onOpenConfession,
-                    onOpenTemptationGuides = onOpenTemptationGuides,
-                    onOpenNightRitual = { nightOffice = 2; selectedTab = PrayersSegment.NIGHT },
                     bottomPadding = bottomPadding
                 )
 
@@ -825,9 +819,6 @@ private fun PrayersLanding(
     onOpenCategory: (String) -> Unit,
     onOpenOccasions: () -> Unit,
     onOpenOccasion: (String) -> Unit,
-    onOpenConfession: (() -> Unit)? = null,
-    onOpenTemptationGuides: (() -> Unit)? = null,
-    onOpenNightRitual: (() -> Unit)? = null,
     bottomPadding: Dp
 ) {
     val design = LocalAppDesign.current
@@ -938,13 +929,7 @@ private fun PrayersLanding(
         }
 
         item(key = "prayer_guides") {
-            PrayerGuideEntries(
-                repository, currentLanguage,
-                onOpenOccasion = onOpenOccasion,
-                onOpenConfession = onOpenConfession,
-                onOpenTemptationGuides = onOpenTemptationGuides,
-                onOpenNightRitual = onOpenNightRitual
-            ) { id ->
+            PrayerGuideEntries(repository, currentLanguage) { id ->
                 all.firstOrNull { it.id == id }?.let(onOpenPrayer)
             }
         }
