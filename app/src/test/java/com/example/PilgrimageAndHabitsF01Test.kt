@@ -39,9 +39,13 @@ class PilgrimageAndHabitsF01Test {
     @After fun close() { repo?.close() }
 
     private val ids = listOf("rome_vatican", "holy_sepulchre", "fatima_sanctuary", "lourdes_sanctuary", "santiago_compostela")
-    private val clause = mapOf(
-        "rome_vatican" to "§ 1, 1", "holy_sepulchre" to "§ 1, 2", "fatima_sanctuary" to "§ 1, 2",
-        "lourdes_sanctuary" to "§ 1, 2", "santiago_compostela" to "§ 1, 3"
+    // Every clause of Enchiridion grant 33 that the place's documented status meets (informes/F01.md).
+    private val clauses = mapOf(
+        "rome_vatican" to listOf("§ 1, 1", "§ 2"),
+        "holy_sepulchre" to listOf("§ 1, 2", "§ 1, 3", "§ 1, 4"),
+        "fatima_sanctuary" to listOf("§ 1, 2", "§ 1, 4"),
+        "lourdes_sanctuary" to listOf("§ 1, 2", "§ 1, 4"),
+        "santiago_compostela" to listOf("§ 1, 2", "§ 1, 3", "§ 1, 4")
     )
 
     @Test fun everyShrineStatesItsDocumentedGrantThenTheGeneralConditionsInThreeLanguages() {
@@ -53,7 +57,8 @@ class PilgrimageAndHabitsF01Test {
             assertTrue(where, note.contains("Enchiridion"))
             assertTrue(where, note.contains("1999"))
             assertTrue(where, note.contains("33"))
-            assertTrue(where, note.contains(clause.getValue(shrine.id)))
+            for (c in clauses.getValue(shrine.id)) assertTrue("$where: $c", note.contains(c))
+            if ("§ 1, 1" !in clauses.getValue(shrine.id)) assertFalse(where, note.contains("§ 1, 1"))
             assertTrue(where, note.contains("1471"))
             // The documented grant comes first, the general conditions after it.
             assertTrue(where, note.indexOf("Enchiridion") < note.indexOf("1471"))
@@ -66,21 +71,37 @@ class PilgrimageAndHabitsF01Test {
         assertTrue(shrines.last().plenaryIndulgenceNote.es.contains("temporal"))
     }
 
-    @Test fun theListIntroAndTheDetailLabelPromiseNothing() {
+    @Test fun theListIntroAndEveryDetailLabelPromiseNothingInThreeLanguages() {
         val repository = CatholicDataRepository(saintsCatalog = saintsFixtureCatalog("[]")).also { repo = it }
+        val language = androidx.compose.runtime.mutableStateOf(AppLanguage.ES)
         compose.setContent {
             SanctaFidesTheme(reduceMotion = true) {
                 CompositionLocalProvider(LocalInspectionMode provides true) {
-                    PilgrimageAndHabitsScreen(repository, AppLanguage.ES, initialTab = PILGRIMAGE_TAB_SHRINES)
+                    PilgrimageAndHabitsScreen(repository, language.value, initialTab = PILGRIMAGE_TAB_SHRINES)
                 }
             }
         }
         fun textShown(text: String) = compose.onAllNodesWithText(text, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
-        compose.waitUntil(10_000) { textShown("Historia y orientación para tu peregrinación") }
-        assertFalse(textShown("Lugares santos, su historia y la indulgencia plenaria que ofrecen."))
-        for (id in ids) assertTrue(id, compose.onAllNodesWithTag("shrine_card_$id", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
-        compose.onNodeWithTag("shrine_card_rome_vatican", useUnmergedTree = true).performClick()
-        compose.waitUntil(10_000) { textShown("Sobre las indulgencias") }
-        assertFalse(textShown("Indulgencia plenaria"))
+        fun tagShown(tag: String) = compose.onAllNodesWithTag(tag, useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty()
+        val intro = mapOf(
+            AppLanguage.ES to "Historia y orientación para tu peregrinación",
+            AppLanguage.EN to "History and guidance for your pilgrimage",
+            AppLanguage.PT to "História e orientação da sua peregrinação"
+        )
+        val label = mapOf(AppLanguage.ES to "Sobre las indulgencias", AppLanguage.EN to "About indulgences", AppLanguage.PT to "Sobre as indulgências")
+        val oldLabel = mapOf(AppLanguage.ES to "Indulgencia plenaria", AppLanguage.EN to "Plenary indulgence", AppLanguage.PT to "Indulgência plenária")
+        for (lang in AppLanguage.entries) {
+            compose.runOnIdle { language.value = lang }
+            compose.waitUntil(10_000) { textShown(intro.getValue(lang)) }
+            assertFalse(textShown("Lugares santos, su historia y la indulgencia plenaria que ofrecen."))
+            for (id in ids) {
+                compose.waitUntil(10_000) { tagShown("shrine_card_$id") }
+                compose.onNodeWithTag("shrine_card_$id", useUnmergedTree = true).performClick()
+                compose.waitUntil(10_000) { textShown(label.getValue(lang)) }
+                assertFalse("$id/${lang.code}", textShown(oldLabel.getValue(lang)))
+                compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+                compose.waitUntil(10_000) { textShown(intro.getValue(lang)) }
+            }
+        }
     }
 }
