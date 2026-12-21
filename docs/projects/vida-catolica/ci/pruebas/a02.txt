@@ -1,0 +1,9 @@
+# A02 · novenas, días reales, avisos y privacidad. Las clases que nombra el «Cierre» de la ficha
+# y las que leen el cálculo o la instantánea de días que A02 cambia.
+com.example.MyPathSummaryTest
+com.example.MyPathUiTest
+com.example.NovenaFinishTest
+com.example.NoticeSelectorTest
+com.example.NoticeBackupTest
+com.example.PastoralSuspensionTest
+com.example.AtomicPersonalProgressTest

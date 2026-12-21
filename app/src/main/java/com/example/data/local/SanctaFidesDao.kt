@@ -44,7 +44,7 @@ interface SanctaFidesDao {
     @Query("SELECT * FROM novena_day_completions")
     fun novenaDays(): Flow<List<NovenaDayCompletionEntity>>
 
-    @Query("SELECT m.migrationKey, d.novenaId, d.dayNumber FROM personal_data_migrations m LEFT JOIN novena_day_completions d ON 1 = 1 WHERE m.migrationKey = 'novena-days-v1'")
+    @Query("SELECT m.migrationKey, d.novenaId, d.dayNumber, d.completedAt FROM personal_data_migrations m LEFT JOIN novena_day_completions d ON 1 = 1 WHERE m.migrationKey = 'novena-days-v1'")
     fun novenaDaySnapshot(): Flow<List<NovenaDaySnapshotRow>>
 
     @Query("SELECT * FROM novena_day_completions WHERE novenaId = :id")

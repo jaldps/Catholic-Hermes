@@ -149,5 +149,8 @@ data class NovenaDayCompletionEntity(
 data class PersonalDataMigrationEntity(@PrimaryKey val migrationKey: String)
 
 
-/** One SQL snapshot includes the import marker even when there are no completed days. */
-data class NovenaDaySnapshotRow(val migrationKey: String, val novenaId: String?, val dayNumber: Int?)
+/**
+ * One SQL snapshot includes the import marker even when there are no completed days. [completedAt] is the completion's
+ * instant as stored (zero for imported legacy days, null on the marker-only row); reading it changes no schema.
+ */
+data class NovenaDaySnapshotRow(val migrationKey: String, val novenaId: String?, val dayNumber: Int?, val completedAt: Long?)
