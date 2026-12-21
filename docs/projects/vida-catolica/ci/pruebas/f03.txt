@@ -3,7 +3,8 @@ com.example.SaintsSearchParityTest
 com.example.SaintsCatalogTest
 com.example.SaintsWorldCatalogTest
 # SaintsScreenTest: sus dos pruebas fallan al abrir Santos (SaintsScreenTest.kt:64, «saints_screen» no se muestra),
-# antes de cualquier búsqueda; es el mismo fallo de base de SaintsWorldUiTest (run 50694383499). Run 50731482081.
+# antes de cualquier búsqueda. Falla igual sobre la base sin F03 (rama de diagnóstico ext/vida-diag-saintsscreen,
+# run 50741481832), así que queda fuera.
 com.example.GlobalSearchIndexTest
 com.example.EmptyStatesTest.saintsListEmptyShowsAndClearFiltersRestoresRows
 # Contraprueba de C02 (identidad del santo, santos del mundo, «También hoy»).
