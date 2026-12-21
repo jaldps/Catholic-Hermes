@@ -33,7 +33,7 @@ import androidx.compose.material.icons.outlined.Directions
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.NoFood
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Verified
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -482,9 +482,9 @@ private fun androidx.compose.foundation.lazy.LazyListScope.shrineItems(
         val design = LocalAppDesign.current
         Text(
             text = language.pick(
-                "Lugares santos, su historia y la indulgencia plenaria que ofrecen.",
-                "Holy places, their history and the plenary indulgence they offer.",
-                "Lugares santos, a sua história e a indulgência plenária que oferecem."
+                "Historia y orientación para tu peregrinación",
+                "History and guidance for your pilgrimage",
+                "História e orientação da sua peregrinação"
             ),
             style = LocalAppTextStyles.current.subhead,
             color = design.palette.textSecondary,
@@ -560,8 +560,8 @@ private fun ShrineDetail(
                     shrine.relicsAndPatron.get(currentLanguage)
                 )
                 AppContentCard(
-                    title = currentLanguage.pick("Indulgencia plenaria", "Plenary indulgence", "Indulgência plenária"),
-                    icon = Icons.Outlined.Verified
+                    title = currentLanguage.pick("Sobre las indulgencias", "About indulgences", "Sobre as indulgências"),
+                    icon = Icons.Outlined.Info
                 ) {
                     Text(
                         shrine.plenaryIndulgenceNote.get(currentLanguage),
