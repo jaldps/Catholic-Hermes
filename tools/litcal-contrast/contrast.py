@@ -278,6 +278,19 @@ def model_note(app_id: str) -> str | None:
     return next((v for p, v in MODEL_RANK_PREFIXES.items() if app_id.startswith(p)), None)
 
 
+def sunday_matches(app: AppDay, event: dict) -> bool:
+    if not app.sunday:
+        return False
+    if event["grade"] != 5:
+        return event["grade"] in (0, 6, 7)
+    # LitCal v5 also uses grade 5 for Christmas II and Ordinary Sundays.
+    # Do not mask a displaced Sunday, a Lord's feast or a different week.
+    if event["key"] == "Christmas2":
+        return app.lectionary == "christmas_0_sunday" and 2 <= int(app.date[-2:]) <= 5 and app.date[5:7] == "01"
+    week = event["key"].removeprefix("OrdSunday")
+    return event["key"].startswith("OrdSunday") and week.isdecimal() and app.lectionary == f"ot_{week}_sunday"
+
+
 def compatible(app: AppDay, lit: LitDay) -> bool:
     a, p = APP_CLASS[app.rank], lit.principal
     lc = LITCAL_CLASS[p["grade"]]
@@ -286,7 +299,7 @@ def compatible(app: AppDay, lit: LitDay) -> bool:
     if a == "feria":
         return lc == "feria" and not lit.options
     if a == "domingo":
-        return app.sunday and p["grade"] in (0, 6, 7)
+        return sunday_matches(app, p)
     if a == "conmemoración":
         return lc == "solemnidad"
     return a == lc
@@ -346,7 +359,7 @@ def compare(app: dict[str, AppDay], lit: dict[str, LitDay], mapping: dict[str, s
             else:
                 app_class = "?"
             same = app_class == lit_class or (app_class == "conmemoración" and lit_class == "solemnidad") \
-                or (app_class == "domingo" and e["grade"] in (0, 6, 7))
+                or (app_class == "domingo" and sunday_matches(a, e))
             if target == MARY_MAGDALENE_APP:
                 mm = {"estado": "presente" if lit_class != "fiesta" else "resuelta en LitCal",
                       "detalle": f"{date}: LitCal `{e['key']}` grado {e['grade']} ({lit_class}); Catholic1 `{target}` {a.rank}"}

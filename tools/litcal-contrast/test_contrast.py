@@ -62,6 +62,23 @@ class ContrastTest(unittest.TestCase):
     def parse(self, status=200, ctype="application/json", body=None):
         return contrast.parse_litcal(status, ctype, body if body is not None else litcal(), YEAR, (False, False, False), {"5.7"})
 
+    def test_sunday_grade_five_requires_matching_ordinary_week(self):
+        a = contrast.AppDay("2027-01-17", "ot_2_sunday", "SEASON", "", "SUNDAY", [], "", "ot_2_sunday", True)
+        def same(key):
+            return contrast.compatible(a, contrast.LitDay(a.date, [{"key": key, "grade": 5}]))
+        self.assertTrue(same("OrdSunday2"))
+        self.assertFalse(same("OrdSunday3"))
+        self.assertFalse(same("Presentation"))
+        self.assertFalse(same("Christmas2"))
+        a.sunday = False
+        self.assertFalse(same("OrdSunday2"))
+
+    def test_christmas_second_sunday_is_not_epiphany(self):
+        a = contrast.AppDay("2027-01-03", "christmas_0_sunday", "SEASON", "", "SUNDAY", [], "", "christmas_0_sunday", True)
+        self.assertTrue(contrast.sunday_matches(a, {"key": "Christmas2", "grade": 5}))
+        a.lectionary = "epiphany"
+        self.assertFalse(contrast.sunday_matches(a, {"key": "Christmas2", "grade": 5}))
+
     def test_http_503_is_unverified(self):
         with self.assertRaisesRegex(contrast.Unverified, "HTTP 503"):
             self.parse(status=503, body=b"")
