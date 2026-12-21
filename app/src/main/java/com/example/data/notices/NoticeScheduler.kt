@@ -163,9 +163,10 @@ object NoticeScheduler {
         scheduled
     }
 
-    fun buildNotification(context: Context, message: NoticeMessage): Notification {
+    fun buildNotification(context: Context, message: NoticeMessage, onlyAlertOnce: Boolean = false): Notification {
         ReminderScheduler.ensureChannel(context)
         return NotificationCompat.Builder(context, REMINDER_CHANNEL_ID)
+            .setOnlyAlertOnce(onlyAlertOnce)
             .setSmallIcon(android.R.drawable.ic_dialog_info)
             .setContentTitle(message.title)
             .setContentText(message.body)
@@ -203,11 +204,7 @@ object NoticeScheduler {
         val notices = NoticesCatalog.default.load() ?: return
         val prefs = runCatching { UserPreferencesStore(app).preferences.first() }.getOrNull()
         val language = prefs?.language ?: AppLanguage.fromCode("")
-        val progress = if (type == NoticeType.NOVENA_DAY || type == NoticeType.PLAN_DAY)
-            NoticeProgress.load(app, today = java.time.LocalDate.ofEpochDay(today.toEpochDay())) else null
-        val noticeContext = NoticeContext(prefs?.calendarRules ?: com.example.data.liturgy.CalendarRules(), settings.obligationDays,
-            progress?.novenaNotice, progress?.planNotice, settings.obligationFollowTransfer, settings.fridayPenance,
-            if (type == NoticeType.FIRST_FRIDAY_SATURDAY) monthlySeries(app) else emptyMap())
+        val noticeContext = noticeContextFor(app, type, today, settings, prefs)
         val message = NoticeSelector.select(type, today, notices, noticeContext, language) ?: return
         if (type.offersFullScreen && styleOf(app, type) == com.example.data.reminders.ReminderStyle.INTRUSIVE) {
             val pref = settings.pref(type)
@@ -223,6 +220,40 @@ object NoticeScheduler {
         }
         try { NotificationManagerCompat.from(app).notify(requestCode(type), buildNotification(app, message)) }
         catch (_: SecurityException) { /* Notifications can be declined independently. */ }
+    }
+
+    private suspend fun noticeContextFor(
+        app: Context, type: NoticeType, today: CalendarDate, settings: NoticeSettings, prefs: com.example.data.prefs.UserPreferences?
+    ): NoticeContext {
+        val progress = if (type == NoticeType.NOVENA_DAY || type == NoticeType.PLAN_DAY)
+            NoticeProgress.load(app, today = java.time.LocalDate.ofEpochDay(today.toEpochDay())) else null
+        return NoticeContext(prefs?.calendarRules ?: com.example.data.liturgy.CalendarRules(), settings.obligationDays,
+            progress?.novenaNotice, progress?.planNotice, settings.obligationFollowTransfer, settings.fridayPenance,
+            if (type == NoticeType.FIRST_FRIDAY_SATURDAY) monthlySeries(app) else emptyMap())
+    }
+
+    /**
+     * A02: a novena day was marked or unmarked. If today's novena notice is still in the shade, it is chosen again from
+     * the new progress: it disappears when no novena still needs today's day, or names the next one that does, without
+     * sounding again and without the full-screen window. A notice that was already dismissed stays dismissed.
+     */
+    suspend fun refreshPostedNovenaNotice(context: Context, now: Calendar = Calendar.getInstance()) {
+        val app = context.applicationContext
+        val id = requestCode(NoticeType.NOVENA_DAY)
+        val manager = app.getSystemService(android.app.NotificationManager::class.java) ?: return
+        val posted = runCatching { manager.activeNotifications.any { it.id == id } }.getOrDefault(false)
+        if (!posted) return
+        val today = dateOf(now)
+        val settings = NoticeStore(app).settings.first()
+        val prefs = runCatching { UserPreferencesStore(app).preferences.first() }.getOrNull()
+        val language = prefs?.language ?: AppLanguage.fromCode("")
+        val message = NoticesCatalog.default.load()?.let { notices ->
+            NoticeSelector.select(NoticeType.NOVENA_DAY, today, notices, noticeContextFor(app, NoticeType.NOVENA_DAY, today, settings, prefs), language)
+        }
+        try {
+            if (message == null) NotificationManagerCompat.from(app).cancel(id)
+            else NotificationManagerCompat.from(app).notify(id, buildNotification(app, message, onlyAlertOnce = true))
+        } catch (_: SecurityException) { /* Notifications can be declined independently. */ }
     }
 
     /** The chosen style of a devotion notice; an unreadable choice is the discreet notification. */

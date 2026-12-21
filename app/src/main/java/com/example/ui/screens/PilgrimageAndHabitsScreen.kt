@@ -182,7 +182,7 @@ private fun PilgrimageHome(
     onOpenShrine: (CatholicPilgrimageSanctuary) -> Unit
 ) {
     val design = LocalAppDesign.current
-    var picking by remember { mutableStateOf(false) }
+    var picking by rememberSaveable { mutableStateOf(false) }
     if (picking) CalendarDatePickerDialog(
         initial = days.firstOrNull()?.date,
         language = currentLanguage,

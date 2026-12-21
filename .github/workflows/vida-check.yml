@@ -84,7 +84,7 @@ jobs:
           ./gradlew --no-daemon --no-configuration-cache -p "$RUNNER_TEMP/rfetch" place
       - name: Targeted unit tests
         run: |
-          args=$(cat docs/projects/vida-catolica/ci/pruebas/*.txt 2>/dev/null | grep -v '^\s*#' | grep -v '^\s*$' | sort -u | sed 's/^/--tests /' | tr '\n' ' ')
+          args=$(awk 1 docs/projects/vida-catolica/ci/pruebas/*.txt 2>/dev/null | grep -v '^\s*#' | grep -v '^\s*$' | sort -u | sed 's/^/--tests /' | tr '\n' ' ')
           if [ -z "$args" ]; then echo "No tests listed" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
           echo "Running: $args"
           run() {

@@ -396,9 +396,12 @@ fun PrayersAndNovenasScreen(
         val id = novena.id
         val required = novena.dayNumbers().toSet()
         val complete = day !in daysPrayed[id].orEmpty()
+        val app = context.applicationContext
         PersonalDataCommands.submit("novena:$id") {
             target.importLegacyNovenaDays(legacyExtras)
             target.setNovenaDay(id,day,complete,required)
+            // A02: a novena notice already in the shade no longer asks for a day prayed today.
+            runCatching { com.example.data.notices.NoticeScheduler.refreshPostedNovenaNotice(app) }
         }
     }
     fun resetNovena(novena: Novena) {

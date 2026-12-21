@@ -25,3 +25,4 @@ com.example.MyPathUiTest.theHubHasExactlyOneRowToHabits
 com.example.MyPathUiTest.aHabitsDeepLinkSelectsTheMyPathTab
 # MyPathLandscapeL6Test.todayPanelShowsBothLanes falla igual en la base (run 50708934225, «app_page_panel»):
 # queda fuera; A02 solo adapta su llamada a MyPathHub, que compila.
+com.example.NovenaNoticeRefreshTest

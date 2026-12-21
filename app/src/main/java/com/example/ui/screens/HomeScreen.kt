@@ -336,7 +336,7 @@ fun HomeScreen(
     val gutter = design.spacing.gutter
 
     // C03: a penance line opens what it means for the Latin Church (cc. 1246–1253), without asking anything.
-    var showDiscipline by remember { mutableStateOf(false) }
+    var showDiscipline by rememberSaveable { mutableStateOf(false) }
     if (showDiscipline) ChurchDisciplineSheet(currentLanguage) { showDiscipline = false }
     val observances = remember(prayerDate, calendarRules, obligationDays, obligationFollowTransfer, fridayPenance, currentLanguage) {
         todayObservances(

@@ -19,7 +19,7 @@ El leccionario cita Juan 6 con la división moderna. Las Biblias incluidas en in
 ## Pendiente
 
 - Prueba en el teléfono (Jose): Misa del Corpus del año A en inglés y portugués, y el widget del día.
-- Las lecturas que llegan de proveedores en línea no pasan por aquí.
+- Las lecturas de proveedores en línea que se completan con la Biblia incluida (`massPassage`) también leen el pasaje entero, pero su etiqueta sigue siendo la del proveedor, sin el número de la edición entre paréntesis.
 
 ## Reversión
 
