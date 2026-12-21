@@ -130,7 +130,7 @@ class PsalmNumberingTest {
         val lesson = CatholicBibleCourseData.track.lessons.first { it.id == "bible_3_genre_context" }
         assertEquals(listOf("psa 23:1-6"), lesson.scriptureReferences)
         assertTrue(repo.studyScriptureText(lesson, AppLanguage.ES).contains("Yahvé es mi pastor"))
-        assertTrue(repo.studyScriptureText(lesson, AppLanguage.ES).contains("23,1-6 (22)"))
+        assertTrue(repo.studyScriptureText(lesson, AppLanguage.ES).contains("23,1–6 (22)"))
         assertTrue(repo.studyScriptureText(lesson, AppLanguage.EN, "es.lbl").isNotEmpty())
     }
 

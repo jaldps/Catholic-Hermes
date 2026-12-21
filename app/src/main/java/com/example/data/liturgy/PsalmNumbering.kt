@@ -36,3 +36,38 @@ object PsalmNumberingMap {
     fun numberingOf(editionId: String?): PsalmNumbering =
         if (editionId in vulgateEditions) PsalmNumbering.VULGATE else PsalmNumbering.HEBREW
 }
+
+/**
+ * Verse divisions outside the psalter that differ between editions. Lesson citations use the modern
+ * (Catechism) verse numbers; these editions number some verses differently and need them moved.
+ *
+ * John 6: the Vulgate tradition splits modern 6:51 into two verses, so modern 6:52-71 are 6:53-72
+ * there. Verified in the text of the bundled English and Portuguese Bibles and of Douay-Rheims
+ * (72 verses, 6:51 ends "came down from heaven"); the bundled Spanish Bible and the other editions
+ * use the modern division (71 verses).
+ */
+object VerseDivisionMap {
+    private val johnSixSplit = setOf("bundled-en", "bundled-pt", "en.drbcr")
+
+    /** [reference] in [editionId]'s verse division, or null when nothing differs for it. */
+    fun convert(reference: ScriptureReference, editionId: String?): ScriptureReference? {
+        if (reference.bookId != "joh" || editionId !in johnSixSplit) return null
+        if (reference.ranges.none { (it.chapter == 6 && it.verseStart != null) || (it.endChapter == 6 && it.verseEnd != null) }) return null
+        fun start(v: Int) = if (v >= 52) v + 1 else v
+        fun end(v: Int) = if (v >= 51) v + 1 else v
+        val ranges = reference.ranges.map { r ->
+            r.copy(
+                verseStart = if (r.chapter == 6) r.verseStart?.let(::start) else r.verseStart,
+                verseEnd = when {
+                    r.endChapter == 6 && r.verseEnd != null -> end(r.verseEnd)
+                    // A single cited verse 6:51 covers both of its halves.
+                    r.chapter == 6 && r.endChapter == 6 && r.verseEnd == null && r.verseStart == 51 -> 52
+                    else -> r.verseEnd
+                }
+            )
+        }
+        val first = ranges.first()
+        return reference.copy(verseStart = first.verseStart, verseEnd = first.verseEnd,
+            endChapter = first.endChapter, additionalRanges = ranges.drop(1))
+    }
+}

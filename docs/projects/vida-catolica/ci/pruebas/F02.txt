@@ -1,0 +1,12 @@
+# Pruebas de F02 (formación: lecciones heredadas). Una clase por línea, sin comodines.
+com.example.StudyReferenceLabelsTest
+com.example.StudyCourseIntegrityTest
+com.example.StudyCoursesCatalogTest
+com.example.StudyCourseCatalogUiTest
+com.example.StudyJourneyTest
+com.example.LearningProgressReliabilityTest
+com.example.PsalmNumberingTest
+com.example.ScriptureRangeTest
+com.example.LectionaryEditionTest
+com.example.MissalTest
+com.example.GlobalSearchIndexTest

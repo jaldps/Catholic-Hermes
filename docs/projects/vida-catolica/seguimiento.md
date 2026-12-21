@@ -21,7 +21,7 @@ en `ci/pruebas/<id>.txt`. Publicar (versión y fusión en CatholicGPT) solo con 
 | A04 | Claude | 29b52a74 | ext/vida-a04 | según README | pendiente | — | — | — |
 | A05 | Claude | 29b52a74 | ext/vida-a05 | según README | pendiente | — | — | — |
 | F01 | Claude | 29b52a74 | ext/vida-f01 | según README | pendiente | — | — | — |
-| F02 | Otra instancia de Claude | 29b52a74 | ext/vida-f02 | según README | pendiente | — | — | — |
+| F02 | Otra instancia de Claude | 680e1124 | ext/vida-f02 | V00 | entregado, pendiente de revisión | informes/F02.md · dbe55f95 | Opus: sin bloqueantes, aplicado | — |
 | F03 | Claude | 29b52a74 | ext/vida-f03 | según README | pendiente | — | — | — |
 | F04 | Claude | 29b52a74 | ext/vida-f04 | según README | pendiente | — | — | — |
 | V01 | Claude | 29b52a74 | ext/vida-catolica | según README | pendiente | — | — | — |
