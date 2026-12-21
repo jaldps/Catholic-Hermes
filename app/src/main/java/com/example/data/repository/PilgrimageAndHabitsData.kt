@@ -14,9 +14,27 @@ object PilgrimageAndHabitsData {
         "La visita por sí sola no garantiza una indulgencia plenaria. Esta ficha no documenta una concesión concreta: verifica con el santuario su fuente oficial, vigencia, fechas y obra prescrita. Además de realizar esa obra con intención de obtener la indulgencia, se requiere estar en gracia y cumplir estas condiciones: confesión sacramental, Comunión eucarística, oración por las intenciones del Papa y desapego de todo pecado, incluso venial. Fuentes generales: Penitenciaría Apostólica, El don de la indulgencia (2000); Indulgentiarum doctrina, norma 7.",
         "A visit alone does not guarantee a plenary indulgence. This entry does not document a specific grant: check its official source, validity, dates and prescribed work with the sanctuary. In addition to performing that work with the intention of gaining the indulgence, the state of grace, sacramental Confession, Holy Communion, prayer for the Pope's intentions and complete detachment from every sin, even venial, are required. General sources: Apostolic Penitentiary, The Gift of the Indulgence (2000); Indulgentiarum doctrina, norm 7.",
         "A visita por si só não garante uma indulgência plenária. Esta ficha não documenta uma concessão concreta: confirme com o santuário a fonte oficial, a vigência, as datas e a obra prescrita. Além de realizar essa obra com intenção de obter a indulgência, é necessário estar em graça e cumprir estas condições: confissão sacramental, Comunhão eucarística, oração pelas intenções do Papa e desapego de todo pecado, mesmo venial. Fontes gerais: Penitenciaria Apostólica, O dom da indulgência (2000); Indulgentiarum doctrina, norma 7."
-    )
+            )
 
-    val globalPilgrimages: List<CatholicPilgrimageSanctuary> = listOf(
+            /** General conditions plus a documentary record; no concrete concession is claimed. */
+            private fun indulgenceReview(
+                source: String,
+                validity: String,
+                scope: String,
+                decision: String
+            ): LocalizedText = LocalizedText(
+                """Ficha documental: fuente general $source; vigencia: $validity; alcance: $scope; decisión: $decision.""",
+                """Documentary record: general source $source; validity: $validity; scope: $scope; decision: $decision.""",
+                """Registro documental: fonte geral $source; vigência: $validity; âmbito: $scope; decisão: $decision."""
+            )
+
+            private fun indulgenceNote(review: LocalizedText) = LocalizedText(
+                indulgenceGuidance.es + " " + review.es,
+                indulgenceGuidance.en + " " + review.en,
+                indulgenceGuidance.pt + " " + review.pt
+            )
+
+            val globalPilgrimages: List<CatholicPilgrimageSanctuary> = listOf(
         CatholicPilgrimageSanctuary(
             id = "rome_vatican",
             name = LocalizedText("Basílica Papal de San Pedro y Tumba de los Apóstoles", "Papal Basilica of Saint Peter & The Vatican", "Basílica Papal de São Pedro no Vaticano"),
@@ -36,7 +54,12 @@ object PilgrimageAndHabitsData {
                 "Tomb of St. Peter, St. John Paul II, St. John XXIII, and relic of the True Cross.",
                 "Túmulo de São Pedro Apóstolo e dos Santos Papas João Paulo II e João XXIII."
             ),
-            plenaryIndulgenceNote = indulgenceGuidance,
+            plenaryIndulgenceNote = indulgenceNote(indulgenceReview(
+                "Apostolic Penitentiary, The Gift of the Indulgence (2000), 3–5; Paul VI, Indulgentiarum doctrina (1967), norm 7; Catechism 1471–1479; Profundizar q70.",
+                "General and current as of 2026-12-20; no perpetual claim. Jubilee decrees are temporary and not converted into a permanent grant.",
+                "General conditions for a plenary indulgence plus the work prescribed by the sanctuary; no specific recipients, dates or itinerary are documented here.",
+                "No concrete concession is documented in this ficha; keep the general guidance; do not display a concession badge or an 'indulgence obtained' record."
+            )),
             practicalPilgrimAdvice = LocalizedText(
                 "Asistir a la bendición dominical del Ángelus en la Plaza de San Pedro y reservar con antelación la visita a la Necrópolis Vaticana (Scavi).",
                 "Attend the Sunday Angelus in St. Peter's Square and reserve the Scavi excavations tour in advance.",
@@ -59,7 +82,12 @@ object PilgrimageAndHabitsData {
                 "O local mais sagrado do cristianismo: onde ocorreu a Redenção da humanidade e a vitória sobre a morte."
             ),
             relicsAndPatron = LocalizedText("La Roca del Calvario, la Piedra de la Unción y el Edículo del Santo Sepulcro Vacío.", "The Rock of Calvary, Stone of Anointing, and the Edicule of the Empty Tomb.", "A Rocha do Gólgota e o Santo Sepulcro Vazio."),
-            plenaryIndulgenceNote = indulgenceGuidance,
+            plenaryIndulgenceNote = indulgenceNote(indulgenceReview(
+                "Apostolic Penitentiary, The Gift of the Indulgence (2000), 3–5; Paul VI, Indulgentiarum doctrina (1967), norm 7; Catechism 1471–1479; Profundizar q70.",
+                "General and current as of 2026-12-20; no perpetual claim. Jubilee decrees are temporary and not converted into a permanent grant.",
+                "General conditions for a plenary indulgence plus the work prescribed by the sanctuary; no specific recipients, dates or itinerary are documented here.",
+                "No concrete concession is documented in this ficha; keep the general guidance; do not display a concession badge or an 'indulgence obtained' record."
+            )),
             practicalPilgrimAdvice = LocalizedText("Rezar el Vía Crucis a lo largo de la Vía Dolorosa en la Ciudad Vieja culminando dentro del Sepulcro.", "Walk the Via Dolorosa early in the morning and attend the daily Eucharistic liturgy at the Edicule.", "Percorra a Via Dolorosa e viva a Santa Missa diante do sepulcro vazio."),
             coordinateLatLong = Pair(31.7785, 35.2296)
         ),
@@ -78,7 +106,12 @@ object PilgrimageAndHabitsData {
                 "Altar do mundo para a oração contínua pela paz e conversão dos povos."
             ),
             relicsAndPatron = LocalizedText("Tumbas de San Francisco Marto, Santa Jacinta Marto y la Sierva de Dios Hermana Lucía.", "Tombs of St. Francisco, St. Jacinta, and Sister Lucia in the Basilica of Our Lady of the Rosary.", "Túmulos dos Santos Francisco e Jacinta Marto e da Irmã Lúcia."),
-            plenaryIndulgenceNote = indulgenceGuidance,
+            plenaryIndulgenceNote = indulgenceNote(indulgenceReview(
+                "Apostolic Penitentiary, The Gift of the Indulgence (2000), 3–5; Paul VI, Indulgentiarum doctrina (1967), norm 7; Catechism 1471–1479; Profundizar q70.",
+                "General and current as of 2026-12-20; no perpetual claim. Jubilee decrees are temporary and not converted into a permanent grant.",
+                "General conditions for a plenary indulgence plus the work prescribed by the sanctuary; no specific recipients, dates or itinerary are documented here.",
+                "No concrete concession is documented in this ficha; keep the general guidance; do not display a concession badge or an 'indulgence obtained' record."
+            )),
             practicalPilgrimAdvice = LocalizedText("Participar en la conmovedora Procesión de las Velas nocturna rezando el Santo Rosario en varios idiomas.", "Join the breathtaking nightly candlelight procession with thousands of pilgrims.", "Participe da Procissão das Velas à noite com a recitação do Santo Terço."),
             coordinateLatLong = Pair(39.6312, -8.6733)
         ),
@@ -97,7 +130,12 @@ object PilgrimageAndHabitsData {
                 "Capital espiritual da consolação e cura para todos os doentes do corpo e da alma."
             ),
             relicsAndPatron = LocalizedText("La Gruta milagrosa de Massabielle y reliquias de Santa Bernardita Soubirous.", "The miraculous Grotto of Massabielle and relics of St. Bernadette.", "A Gruta de Massabielle e o manancial de águas benditas."),
-            plenaryIndulgenceNote = indulgenceGuidance,
+            plenaryIndulgenceNote = indulgenceNote(indulgenceReview(
+                "Apostolic Penitentiary, The Gift of the Indulgence (2000), 3–5; Paul VI, Indulgentiarum doctrina (1967), norm 7; Catechism 1471–1479; Profundizar q70.",
+                "General and current as of 2026-12-20; no perpetual claim. Jubilee decrees are temporary and not converted into a permanent grant.",
+                "General conditions for a plenary indulgence plus the work prescribed by the sanctuary; no specific recipients, dates or itinerary are documented here.",
+                "No concrete concession is documented in this ficha; keep the general guidance; do not display a concession badge or an 'indulgence obtained' record."
+            )),
             practicalPilgrimAdvice = LocalizedText("Asistir a la Bendición con el Santísimo Sacramento a los enfermos por la tarde.", "Participate in the afternoon Eucharistic Procession and blessing of the sick.", "Participe da Bênção dos Enfermos com o Santíssimo Sacramento."),
             coordinateLatLong = Pair(43.0975, -0.0583)
         ),
@@ -116,7 +154,12 @@ object PilgrimageAndHabitsData {
                 "Símbolo da peregrinação da fé e da comunhão fraterna entre os povos."
             ),
             relicsAndPatron = LocalizedText("Sepulcro del Apóstol Santiago el Mayor y el célebre incensario Botafumeiro.", "Tomb and relics of Saint James the Apostle.", "Relíquias veneráveis de São Tiago e o impressionante Botafumeiro."),
-            plenaryIndulgenceNote = indulgenceGuidance,
+            plenaryIndulgenceNote = indulgenceNote(indulgenceReview(
+                "Apostolic Penitentiary, The Gift of the Indulgence (2000), 3–5; Paul VI, Indulgentiarum doctrina (1967), norm 7; Catechism 1471–1479; Profundizar q70.",
+                "General and current as of 2026-12-20; no perpetual claim. Jubilee decrees are temporary and not converted into a permanent grant.",
+                "General conditions for a plenary indulgence plus the work prescribed by the sanctuary; no specific recipients, dates or itinerary are documented here.",
+                "No concrete concession is documented in this ficha; keep the general guidance; do not display a concession badge or an 'indulgence obtained' record."
+            )),
             practicalPilgrimAdvice = LocalizedText("Visitar la Misa del Peregrino a las 12:00 PM y dar el tradicional abrazo a la imagen del Apóstol en el camarín.", "Attend the daily 12:00 PM Pilgrim Mass and embrace the venerable statue of Saint James.", "Participe da Missa do Peregrino e faça a oração aos pés do Apóstolo."),
             coordinateLatLong = Pair(42.8806, -8.5447)
         )
