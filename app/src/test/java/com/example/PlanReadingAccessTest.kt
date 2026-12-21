@@ -95,6 +95,7 @@ class PlanReadingAccessTest {
         compose.onNodeWithText("Día 2", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("Párrafos 9–16", useUnmergedTree = true).assertExists()
         node("plan_reading_access").assertTextEquals("Abre el texto oficial en vatican.va: necesita conexión.")
+        compose.captureVida("pending")
 
         openReading()
         waitFor("catechism_viewer_offline")
@@ -104,6 +105,7 @@ class PlanReadingAccessTest {
         waitFor("catechism_viewer_offline")
         node("catechism_viewer_title").assertTextEquals("Párrafo 9")
         node("catechism_viewer_retry_status").assertExists()
+        compose.captureVida("offline")
         assertEquals(9, lastCatechismParagraph())
         assertEquals(setOf(1), progress("catechism_year")!!.done)
 
@@ -125,6 +127,7 @@ class PlanReadingAccessTest {
         compose.onNodeWithText("Día 1", useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("plan_detail_screen").performScrollToKey("mark")
         compose.onNodeWithText("Leído · Deshacer").assertExists()
+        compose.captureVida("completed")
 
         openReading()
         waitFor("catechism_viewer_offline")
@@ -148,6 +151,7 @@ class PlanReadingAccessTest {
         compose.onNodeWithTag("plan_card_bible_year").performClick()
         waitFor("plan_reading_0")
         node("plan_reading_access").assertTextEquals("Se abre en la Biblia de la app, sin conexión.")
+        compose.captureVida("bible")
         openReading()
         waitFor("bible_screen")
         assertEquals(emptySet<Int>(), progress("bible_year")!!.done)
