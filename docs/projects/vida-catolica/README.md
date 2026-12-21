@@ -26,6 +26,8 @@ Los conteos son de la revisión de código y datos, no de elementos accesibles p
 
 ## Reparto por fases
 
+Consultar el [tablero aprobado de responsables y tandas](seguimiento.md) para saber quién ejecuta cada ID. Los perfiles de esta tabla indican el alcance técnico.
+
 Cada ID es una unidad delegable. Rama sugerida `ext/vida-<id en minúsculas>` desde el SHA que indique el Coordinador, un responsable de escritura por entrega. **P0** corrige exactitud o intimidad, **P1** completa el recorrido principal y **P2** requiere evidencia de utilidad o derechos. Las dependencias son de integración. Las pruebas de caracterización y la investigación se pueden adelantar.
 
 | Orden | ID | Perfil y entrega | Depende de |
