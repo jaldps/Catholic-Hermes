@@ -7,6 +7,7 @@ import com.example.data.liturgy.LiturgicalCalendar
 import com.example.data.liturgy.ScriptureResolver
 import com.example.data.models.AppLanguage
 import com.example.data.notices.NovenaRecipient
+import com.example.data.notices.NovenaTarget
 import com.example.data.notices.PathProgress
 import com.example.data.repository.BibleData
 import java.time.LocalDate
@@ -35,7 +36,9 @@ data class PathWidgetState(
     val empty: String?,
     val description: String,
     val habitProgress: Int,
-    val habitFace: String? = null
+    val habitFace: String? = null,
+    /** The novena and real day a tap on [novena] opens, or null to open «Mi camino». */
+    val novenaTarget: NovenaTarget? = null
 )
 
 /** What the «Mis prácticas» widget shows: today's count of the rule's practices, as Home's counter. */
@@ -111,15 +114,18 @@ object WidgetContent {
     }
 
     /**
-     * «Novena · San José · día 3 de 9», shared by «Mi camino» and the clock. The name follows the notices' privacy
-     * rule ([NovenaRecipient]); a novena started by free text in Reminders never shows its name.
+     * «Novena · San José · día 3 de 9», shared by «Mi camino» and the clock: the novena that still asks for a day today,
+     * or «… día 3 de 9 rezado hoy» when every novena in progress was prayed today. The name follows the notices'
+     * privacy rule ([NovenaRecipient]); a novena started by free text in Reminders never shows its name.
      */
     fun novenaLine(progress: PathProgress, language: AppLanguage): String? =
         progress.novena?.let { n ->
             val name = NovenaRecipient.of(n.title)?.get(language)
-            val day = pick(language, "día ${progress.novenaDay} de ${progress.novenaTotal}", "day ${progress.novenaDay} of ${progress.novenaTotal}",
-                "dia ${progress.novenaDay} de ${progress.novenaTotal}")
-            "Novena" + (name?.let { " · $it" } ?: "") + " · " + day
+            val day = progress.novenaDay; val total = progress.novenaTotal
+            val text = if (progress.novenaPrayedToday)
+                pick(language, "día $day de $total rezado hoy", "day $day of $total prayed today", "dia $day de $total rezado hoje")
+            else pick(language, "día $day de $total", "day $day of $total", "dia $day de $total")
+            "Novena" + (name?.let { " · $it" } ?: "") + " · " + text
         } ?: progress.namelessNovenaDay?.let { pick(language, "Novena · día $it de 9", "Novena · day $it of 9", "Novena · dia $it de 9") }
 
     fun path(progress: PathProgress, language: AppLanguage): PathWidgetState {
@@ -141,7 +147,7 @@ object WidgetContent {
             ?.let { (it.done.coerceIn(0, it.total) * 100L / it.total).toInt() } ?: 0
         return PathWidgetState(title, habits, compactHabits, novena, plan, empty,
             listOfNotNull(title, habits, novena, plan, empty).joinToString(". "), habitProgress,
-            progress.habits?.takeIf { it.total > 0 }?.let { habitFace(it.done, it.total) })
+            progress.habits?.takeIf { it.total > 0 }?.let { habitFace(it.done, it.total) }, progress.novenaTarget)
     }
 
     /** Home's counter in words (HomeScreen FidelityCard): the same goal, the same encouragement, never a reproach. */

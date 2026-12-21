@@ -36,7 +36,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -88,7 +91,8 @@ fun MyPathHub(
     onOpenSection: (MyPathSection) -> Unit,
     onOpenConfession: () -> Unit,
     onOpenPlan: (planId: String) -> Unit,
-    onOpenNovena: (novenaId: String) -> Unit,
+    /** Opens the novena on [day], its real day number, without marking it. */
+    onOpenNovena: (novenaId: String, day: Int) -> Unit,
     onOpenBookmarks: (() -> Unit)? = null
 ) {
     val insets = AppEdgeToEdge()
@@ -121,13 +125,17 @@ fun MyPathHub(
     }
     val streak = MyPathSummaryMath.fidelityStreak(DailyRule.countsFrom(allCompletions), today)
     val plansNow = plans?.let { MyPathSummaryMath.plansInProgress(it, planProgress, date.toEpochDay()) }.orEmpty()
-    val novenasNow = remember(novenaCatalog, novenaProgress, novenaSnapshot, legacyExtras) {
+    // The same calculation as the novena notice and the widgets: a day marked today is «rezado hoy».
+    val novenasNow = remember(novenaCatalog, novenaProgress, novenaSnapshot, legacyExtras, today) {
         MyPathSummaryMath.novenasInProgress(
             novenaCatalog.orEmpty(),
             novenaDaysPrayed(novenaProgress, novenaSnapshot, legacyExtras),
-            novenaProgress.filter { it.startDate > 0L }.associate { it.novenaId to it.startDate }
+            novenaProgress.filter { it.startDate > 0L }.associate { it.novenaId to it.startDate },
+            MyPathSummaryMath.completionTimes(novenaSnapshot),
+            today
         )
     }
+    var showAllNovenas by rememberSaveable { mutableStateOf(false) }
 
     val art = rememberFirstAsset("heroes/lumen/habits.jpg", "heroes/lumen/spiritual.jpg")
     val title = AppDestination.MY_PATH.title(language)
@@ -208,15 +216,7 @@ fun MyPathHub(
                                     modifier = Modifier.testTag("my_path_today_plan_${now.plan.id}")
                                 )
                             }
-                            novenasNow.take(2).forEach { now ->
-                                AppListRow(
-                                    title = now.novena.title.get(language),
-                                    subtitle = tr("Novena · día ${now.position} de ${now.total}", "Novena · day ${now.position} of ${now.total}", "Novena · dia ${now.position} de ${now.total}"),
-                                    leadingIcon = AppIcons.pair(AppIconSlot.ROSARY).first,
-                                    onClick = { onOpenNovena(now.novena.id) },
-                                    modifier = Modifier.testTag("my_path_today_novena_${now.novena.id}")
-                                )
-                            }
+                            MyPathNovenaRows(novenasNow, showAllNovenas, { showAllNovenas = !showAllNovenas }, language, onOpenNovena)
                         }
                     }
                     }
@@ -315,16 +315,7 @@ fun MyPathHub(
                             modifier = Modifier.testTag("my_path_today_plan_${now.plan.id}")
                         )
                     }
-                    novenasNow.take(2).forEach { now ->
-                        val pct = if (now.total == 0) 0 else now.prayed * 100 / now.total
-                        AppListRow(
-                            title = now.novena.title.get(language),
-                            subtitle = tr("Novena · día ${now.position} de ${now.total}", "Novena · day ${now.position} of ${now.total}", "Novena · dia ${now.position} de ${now.total}"),
-                            leadingIcon = AppIcons.pair(AppIconSlot.ROSARY).first,
-                            onClick = { onOpenNovena(now.novena.id) },
-                            modifier = Modifier.testTag("my_path_today_novena_${now.novena.id}")
-                        )
-                    }
+                    MyPathNovenaRows(novenasNow, showAllNovenas, { showAllNovenas = !showAllNovenas }, language, onOpenNovena)
                 }
             }
         }
@@ -374,6 +365,49 @@ fun MyPathHub(
         }
     }
         }
+    )
+}
+
+/** How many novenas «Hoy en mi camino» lists before «Ver todas». */
+internal const val MY_PATH_NOVENA_ROWS = 2
+
+/**
+ * The novenas in progress inside «Hoy en mi camino», in the shared stable order: two rows, then «Ver todas» when there
+ * are more, so every active novena stays one tap away. A novena with a day marked today says so; its row still opens the
+ * next day, so the reader may go on, but nothing asks for it until tomorrow. A row opens the novena on its real day
+ * number and never marks it.
+ */
+@Composable
+internal fun MyPathNovenaRows(
+    novenas: List<NovenaInProgress>,
+    showAll: Boolean,
+    onToggleAll: () -> Unit,
+    language: AppLanguage,
+    onOpenNovena: (novenaId: String, day: Int) -> Unit
+) {
+    fun tr(es: String, en: String, pt: String) = language.pick3(es, en, pt)
+    val shown = if (showAll) novenas else novenas.take(MY_PATH_NOVENA_ROWS)
+    shown.forEach { now ->
+        val done = now.prayedTodayPosition
+        AppListRow(
+            title = now.novena.title.get(language),
+            subtitle = if (done != null) tr(
+                "Novena · día $done de ${now.total} rezado hoy · puedes continuar",
+                "Novena · day $done of ${now.total} prayed today · you may go on",
+                "Novena · dia $done de ${now.total} rezado hoje · pode continuar"
+            ) else tr("Novena · día ${now.position} de ${now.total}", "Novena · day ${now.position} of ${now.total}", "Novena · dia ${now.position} de ${now.total}"),
+            leadingIcon = AppIcons.pair(AppIconSlot.ROSARY).first,
+            onClick = { onOpenNovena(now.novena.id, now.nextDay) },
+            modifier = Modifier.testTag("my_path_today_novena_${now.novena.id}")
+        )
+    }
+    if (novenas.size > MY_PATH_NOVENA_ROWS) AppListRow(
+        title = if (showAll) tr("Ver menos", "Show fewer", "Ver menos") else tr("Ver todas", "See all", "Ver todas"),
+        subtitle = tr("${novenas.size} novenas en curso", "${novenas.size} novenas in progress", "${novenas.size} novenas em curso"),
+        leadingIcon = AppIcons.pair(AppIconSlot.ROSARY).first,
+        showsNavigationAffordance = false,
+        onClick = onToggleAll,
+        modifier = Modifier.testTag("my_path_novenas_all")
     )
 }
 

@@ -7,3 +7,7 @@ com.example.NoticeSelectorTest
 com.example.NoticeBackupTest
 com.example.PastoralSuspensionTest
 com.example.AtomicPersonalProgressTest
+com.example.NovenaTodayConsumersTest
+com.example.MyPathLandscapeL6Test
+com.example.WidgetRemoteViewsTest
+com.example.ClockWidgetObservancesTest
