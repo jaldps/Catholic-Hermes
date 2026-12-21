@@ -1,0 +1,2 @@
+# Rama temporal de diagnóstico (V01 lote 5): SaintsScreenTest sobre la base, sin F03. No integrar.
+com.example.SaintsScreenTest
