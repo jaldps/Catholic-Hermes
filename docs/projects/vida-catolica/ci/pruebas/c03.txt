@@ -5,3 +5,4 @@ com.example.ClockWidgetObservancesTest
 com.example.NoticeSelectorTest
 com.example.HomePrayerScheduleTest
 com.example.ChurchDisciplineTest
+com.example.CalendarDateControlsUiTest
