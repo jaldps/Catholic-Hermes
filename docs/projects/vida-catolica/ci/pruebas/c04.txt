@@ -1,0 +1,2 @@
+# C04: liturgical QA cases from evidencia.md and effective dates of the decrees (tools/litcal-contrast is manual, outside CI).
+com.example.LiturgicalQaCasesTest
