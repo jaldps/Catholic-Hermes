@@ -1,0 +1,10 @@
+# A05 · invitación privada de preparación (piloto: novena a la Divina Misericordia).
+# Las dos clases que pide la ficha, las nuevas y las que leen el almacén y el planificador de recordatorios que A05 toca.
+com.example.NovenaR2FinalCatalogTest
+com.example.NovenaFinishTest
+com.example.MercyNovenaInvitationTest
+com.example.MercyNovenaInvitationUiTest
+com.example.ReminderSchedulingTest
+com.example.ReminderRescheduleCoalescingTest
+com.example.ReminderIntentTest
+com.example.NoticeSchedulingTest

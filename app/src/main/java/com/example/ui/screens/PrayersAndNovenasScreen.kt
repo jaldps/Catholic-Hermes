@@ -622,6 +622,7 @@ fun PrayersAndNovenasScreen(
                         repository = repository,
                         currentLanguage = currentLanguage,
                         onOpenPrayer = { openFromList(it) },
+                        onOpenNovena = { id -> selectedTab = PrayersSegment.NOVENAS; novenaId = id; novenaReaderDay = 0 },
                         bottomPadding = bottomPadding
                     )
                 }
@@ -1496,7 +1497,7 @@ private fun occasionGroupTitle(group: OccasionGroup, language: AppLanguage): Str
 }
 
 /** "19 mar", "Mar 19", "19 mar" for a fixed feast. */
-private fun feastLabel(month: Int, day: Int, language: AppLanguage): String {
+internal fun feastLabel(month: Int, day: Int, language: AppLanguage): String {
     val es = listOf("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
     val en = listOf("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
     val pt = listOf("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
@@ -1608,7 +1609,9 @@ private fun PrayerOccasionPage(
     repository: CatholicDataRepository,
     currentLanguage: AppLanguage,
     onOpenPrayer: (VaticanPrayer) -> Unit,
-    bottomPadding: Dp
+    bottomPadding: Dp,
+    /** A05: opens a novena's overview (never marks a day). */
+    onOpenNovena: (String) -> Unit = {}
 ) {
     val occasion = PrayerOccasionsCatalog.default.byKey(key) ?: return
     val all = repository.vaticanPrayers
@@ -1644,6 +1647,19 @@ private fun PrayerOccasionPage(
                 position = prayerGroupPosition(i, prayers.size),
                 onClick = { onOpenPrayer(prayer) },
                 tag = "prayer_row_${prayer.id}"
+            )
+        }
+        // A05 pilot: the one private preparation invitation, on the Divine Mercy page only.
+        if (key == com.example.data.notices.MercyNovenaInvitation.OCCASION_KEY) item(key = "mercy_invitation") {
+            val catalog by repository.novenaCatalog.collectAsState()
+            val novenaTitle = catalog?.firstOrNull { it.id == com.example.data.notices.MercyNovenaInvitation.NOVENA_ID }
+                ?.title?.get(currentLanguage) ?: com.example.data.notices.MercyNovenaInvitation.notificationTitle.get(currentLanguage)
+            MercyNovenaInvitationSection(
+                today = today,
+                language = currentLanguage,
+                novenaTitle = novenaTitle,
+                onOpenNovena = { onOpenNovena(com.example.data.notices.MercyNovenaInvitation.NOVENA_ID) },
+                modifier = Modifier.padding(top = 12.dp)
             )
         }
     }

@@ -34,6 +34,9 @@ data class CalendarEventSnapshot(val available: Boolean, val events: Map<String,
 
 data class ReminderPreferenceSnapshot(val available: Boolean, val reminders: Map<String, ReminderPref>)
 
+/** A05: novena id -> local epoch day of the Good Friday the person chose to be reminded of. */
+data class PreparationReminderSnapshot(val available: Boolean, val reminders: Map<String, Long>)
+
 class ReminderStore(
     private val context: Context,
     private val dataStore: DataStore<Preferences> = context.reminderDataStore,
@@ -51,6 +54,7 @@ class ReminderStore(
     private fun calendarEventKey(id: String) = longPreferencesKey("rem_gcal_event_$id")
     private fun styleKey(id: String) = stringPreferencesKey("rem_style_$id")
     private fun noticeStyleKey(typeId: String) = stringPreferencesKey("notice_style_$typeId")
+    private fun preparationKey(novenaId: String) = longPreferencesKey("prep_invite_$novenaId")
 
     private val _readFailure = MutableStateFlow(false)
     val readFailure = _readFailure.asStateFlow()
@@ -142,6 +146,23 @@ class ReminderStore(
     /** Reminders scheduled by default (evening Angelus excluded). */
     private companion object DEFAULT_ON_IDS {
         val DEFAULT_ON: Set<String> = setOf("angelus_midday", "coronilla")
+    }
+
+    /**
+     * A05: the one-time preparation reminders the person chose (only the Divine Mercy novena pilot exists). Absent
+     * means none: nothing is ever stored without the person's explicit choice. Unreadable reads as unavailable.
+     */
+    val preparationSnapshot: Flow<PreparationReminderSnapshot> = safeData
+        .map { prefs ->
+            val ids = listOf(com.example.data.notices.MercyNovenaInvitation.NOVENA_ID)
+            PreparationReminderSnapshot(prefs[Keys.READ_FAILED] != true,
+                ids.mapNotNull { id -> prefs[preparationKey(id)]?.let { id to it } }.toMap())
+        }
+
+    suspend fun setPreparationReminder(novenaId: String, startEpochDay: Long?) {
+        dataStore.edit {
+            if (startEpochDay == null) it.remove(preparationKey(novenaId)) else it[preparationKey(novenaId)] = startEpochDay
+        }
     }
 
     val novena: Flow<NovenaState?> = safeData
