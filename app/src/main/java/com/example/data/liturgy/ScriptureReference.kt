@@ -72,12 +72,22 @@ data class ScriptureReference(
 class ScriptureResolver(
     private val bookName: (bookId: String, AppLanguage) -> String?,
     private val versesOf: (bookId: String, chapter: Int, AppLanguage) -> List<BibleVerse>,
-    private val editionId: String?
+    private val editionId: String?,
+    /**
+     * For lectionary and daily-verse callers (no psalm conversion): the edition read in each language. When given,
+     * modern-numbered verses outside the psalter are moved to that edition's own division ([VerseDivisionMap], John 6)
+     * for the passage, the verses and the label, which shows both numbers: "John 6:51-58 (6:51-59)".
+     */
+    private val divisionEditionOf: ((AppLanguage) -> String?)? = null
 ) {
     constructor(
         bookName: (bookId: String, AppLanguage) -> String?,
         versesOf: (bookId: String, chapter: Int, AppLanguage) -> List<BibleVerse>
     ) : this(bookName, versesOf, null)
+
+    /** [reference] in the division of the edition read in [language], when this resolver knows it. */
+    private fun divided(reference: ScriptureReference, language: AppLanguage): ScriptureReference =
+        divisionEditionOf?.let { VerseDivisionMap.convert(reference, it(language)) } ?: reference
 
     /**
      * Lesson citations are written in Hebrew numbering. [editionNumbering] non-null means "this reference is
@@ -101,7 +111,7 @@ class ScriptureResolver(
         editionNumbering: PsalmNumbering? = null,
         compact: Boolean = false
     ): String {
-        val converted = convert(reference, editionNumbering)
+        val converted = if (editionNumbering == null) divided(reference, language) else convert(reference, editionNumbering)
         val separator = if (language == AppLanguage.EN) ":" else ","
         val fragmentJoiner = if (language == AppLanguage.EN) ", " else "."
         val builder = StringBuilder()
@@ -163,7 +173,11 @@ class ScriptureResolver(
      * English substitution would conceal an unavailable or mismatched edition.
      * Current bundled Daniel/Esther additions exist in all three languages.
      */
-    fun verses(reference: ScriptureReference, language: AppLanguage, deduplicate: Boolean = false): List<BibleVerse> {
+    fun verses(reference: ScriptureReference, language: AppLanguage, deduplicate: Boolean = false): List<BibleVerse> =
+        editionVerses(divided(reference, language), language, deduplicate)
+
+    /** [verses] of a reference already in the edition's own numbering. */
+    private fun editionVerses(reference: ScriptureReference, language: AppLanguage, deduplicate: Boolean): List<BibleVerse> {
         val result = mutableListOf<BibleVerse>()
         val seen = if (deduplicate) mutableSetOf<Pair<Int, Int>>() else null
         for (range in reference.ranges) {
@@ -184,8 +198,9 @@ class ScriptureResolver(
     }
 
     fun passage(raw: String, language: AppLanguage, editionNumbering: PsalmNumbering? = null): String? {
-        val reference = convert(ScriptureReference.parse(raw) ?: return null, editionNumbering)
-        val verses = verses(reference, language)
+        val parsed = ScriptureReference.parse(raw) ?: return null
+        val reference = if (editionNumbering == null) divided(parsed, language) else convert(parsed, editionNumbering)
+        val verses = editionVerses(reference, language, deduplicate = false)
         if (verses.isEmpty() || verses.any { it.text.get(language).isBlank() }) return null
         return verses.joinToString(" ") { it.text.get(language).trim() }
     }

@@ -99,7 +99,10 @@ class CatholicDataRepository(
         },
         versesOf = { bookId, chapter, language ->
             bibleProvider?.getVerses(bookId, chapter, language, fallbackToEnglish = fallbackToEnglish).orEmpty()
-        }
+        },
+        editionId = null,
+        // The included Bible of each language; EN and PT divide John 6 one verse later than the lectionary.
+        divisionEditionOf = { language -> BibleEditionCatalog.initialDefault(language) }
     )
 
     private val canonIds: List<String> by lazy { BibleData.catholicCanonBooks.map { it.id } }

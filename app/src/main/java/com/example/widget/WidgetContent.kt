@@ -68,9 +68,12 @@ object WidgetContent {
         AppLanguage.ES -> es; AppLanguage.EN -> en; AppLanguage.PT -> pt
     }
 
+    // Labels in the numbering of the included Bible the app opens (John 6 in EN and PT): "John 6:51-58 (6:51-59)".
     private val citations = ScriptureResolver(
         bookName = { id, language -> BibleData.catholicCanonBooks.firstOrNull { it.id == id }?.name?.get(language) },
-        versesOf = { _, _, _ -> emptyList() }
+        versesOf = { _, _, _ -> emptyList() },
+        editionId = null,
+        divisionEditionOf = { language -> "bundled-${language.code}" }
     )
 
     private val compactCitations = ScriptureResolver(
