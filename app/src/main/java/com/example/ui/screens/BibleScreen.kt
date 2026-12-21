@@ -155,6 +155,7 @@ import com.example.data.news.differentMassGospels
 import com.example.data.news.MassSection
 import com.example.data.news.VaticanGospelFetcher
 import com.example.data.news.hasCoreMassReadings
+import com.example.data.news.massGospelIndex
 import com.example.data.news.selectMassReadings
 import com.example.data.prefs.ReadingPosition
 import com.example.data.repository.BibleData
@@ -514,6 +515,8 @@ fun BibleScreen(
     onOpenCatechism: ((Int) -> Unit)? = null,
     /** Study tab: opens this lesson on arrival (the global search). */
     initialLessonId: String? = null,
+    /** A welcome suggestion's request (0 = none) to open the Mass page at the day's Gospel; each number is honoured once. */
+    gospelRequest: Int = 0,
     onOpenBookmarks: (() -> Unit)? = null
 ) {
     var pendingListen by remember { mutableStateOf<Triple<BibleBook, Int, Int?>?>(null) }
@@ -801,9 +804,11 @@ fun BibleScreen(
                 ) { segment ->
                     when (segment) {
                         1 -> plansState.SaveableStateProvider("daily_missal") {
+                            val dayReading = dailyContent?.takeIf { it.date == currentDate && it.language == currentLanguage && it.rules == calendarRules }?.reading
                             DailyMissalView(
                                 header = header,
-                                reading = dailyContent?.takeIf { it.date == currentDate && it.language == currentLanguage && it.rules == calendarRules }?.reading ?: repository.emptyMassReading(currentDate),
+                                reading = dayReading ?: repository.emptyMassReading(currentDate),
+                                readingReady = dayReading != null,
                                 date = currentDate,
                                 calendarMatches = repository.vaticanCalendarMatches(currentDate, calendarRules),
                                 currentLanguage = currentLanguage,
@@ -812,6 +817,7 @@ fun BibleScreen(
                                 resolvePassage = { repository.massPassage(it, currentLanguage) },
                                 headerItems = BibleHeaderItems,
                                 bibleEditionId = resolvedEdition,
+                                gospelRequest = gospelRequest,
                                 onOpenBible = { reference ->
                                     BibleData.catholicCanonBooks.firstOrNull { it.id == reference.bookId }?.let { target ->
                                         speech.stop()
@@ -2324,6 +2330,10 @@ internal fun DailyMissalView(
     resolvePassage: ((String) -> String?)? = null,
     headerItems: Int = 0,
     bibleEditionId: String? = null,
+    /** See `BibleScreen`: a request number (0 = none) to open at the Gospel once the readings have settled. */
+    gospelRequest: Int = 0,
+    /** False while [reading] is still the placeholder of a day whose bundled readings are loading. */
+    readingReady: Boolean = true,
     onOpenBible: ((com.example.data.liturgy.ScriptureReference) -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
@@ -2503,6 +2513,20 @@ internal fun DailyMissalView(
         }
         returningFromLandscape = false
         snapshotFlow { currentLesson }.collect { selectedLesson = it }
+    }
+    // A suggestion's «Evangelio de hoy»: once the readings have settled, the Gospel the page shows (whatever source it
+    // came from) is brought to the top, or selected on a landscape phone; a day without one stays at the top of the day.
+    // The request number handled is saved with the page, so rotating or coming back never repeats the jump.
+    var gospelHandled by rememberSaveable { mutableIntStateOf(0) }
+    LaunchedEffect(gospelRequest, loading, readingReady, sourced) {
+        if (gospelRequest == 0 || gospelRequest == gospelHandled || loading || !readingReady) return@LaunchedEffect
+        gospelHandled = gospelRequest
+        val gospel = massGospelIndex(lessons)
+        when {
+            gospel == null -> { selectedLesson = 0; listState.scrollToItem(0) }
+            landscapeMissal -> selectedLesson = gospel
+            else -> requestedJump = gospel to ((requestedJump?.second ?: 0) + 1)
+        }
     }
     // Pane 0: the whole page (portrait, tablet); 1: the celebration and its readings; 2: the selected reading (landscape phone).
     val missalItems: LazyListScope.(Int) -> Unit = { pane ->

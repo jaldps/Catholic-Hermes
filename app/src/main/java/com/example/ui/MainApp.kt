@@ -232,9 +232,12 @@ fun MainApp(
     var bookmarkReaderEntryId by rememberSaveable { mutableIntStateOf(0) }
     var bibleInitialLesson by rememberSaveable { mutableStateOf<String?>(null) }
     var plansInitialId by rememberSaveable { mutableStateOf<String?>(null) }
+    // A welcome suggestion's «Evangelio de hoy»: a fresh request number per tap (0 = none), consumed once by the Mass page.
+    var bibleGospelRequest by rememberSaveable { mutableIntStateOf(0) }
+    var bibleGospelRequests by rememberSaveable { mutableIntStateOf(0) }
     fun clearSearchLinks() {
         saintsInitialKey = null; studyInitialEntry = null; prayersInitialNovenaId = null; prayersInitialNovenaDay = null
-        bibleInitialLesson = null; plansInitialId = null
+        bibleInitialLesson = null; plansInitialId = null; bibleGospelRequest = 0
     }
     // «Mi camino»: the section on show, the Practices page a deep link opens (0 = the list, 1 quiz, 2 Stations, 3 chant),
     // whether the reader came down from the hub (back returns to it) or arrived by a link (back leaves to the caller),
@@ -441,20 +444,31 @@ fun MainApp(
         }
     }
     /**
-     * «Para ti hoy» and the welcome suggestions. Every reviewed BIBLE suggestion is the Gospel of the day, which lives on the
-     * Read tab's daily-Mass page; the other destinations open as the search opens them («Mi camino» sections included).
+     * «Para ti hoy» and its «Ver todo» sheet, on Home. The suggestion's typed target decides where it lands: one prayer, the
+     * Gospel of the day's Mass, or its whole screen as the search opens it. A screen that is also a tab is pushed on Home and
+     * «Mi camino» sections are entered as Home's own shortcuts enter them, so Back returns to Home.
      */
-    fun openSuggestion(destination: AppDestination) {
-        when (destination) {
-            AppDestination.BIBLE -> {
+    fun openSuggestion(suggestion: com.example.data.repository.OnboardingSuggestion) {
+        val item = com.example.ui.screens.destinationOf(suggestion)?.let { com.example.ui.screens.ForYouItem(suggestion, it) } ?: return
+        when (val route = com.example.ui.screens.suggestionRoute(item) { id -> repository.vaticanPrayers.any { it.id == id } }) {
+            is com.example.ui.screens.SuggestionRoute.Prayer -> {
+                pushOnSearch(AppDestination.PRAYERS)
+                prayersInitialTab = 0; prayersInitialNightTab = 0
+                prayersInitialPrayerId = route.id
+                // A fresh page: the state an earlier visit left under this link must not turn the tap into the list.
+                screenStateHolder.removeState(prayersStateKey())
+            }
+            com.example.ui.screens.SuggestionRoute.DailyGospel -> {
+                pushOnSearch(AppDestination.BIBLE)
                 bibleInitialBook = null; bibleInitialChapter = null; bibleInitialVerse = null; bibleInitialTab = 1
-                go(AppDestination.BIBLE)
+                bibleGospelRequests++
+                bibleGospelRequest = bibleGospelRequests
             }
-            AppDestination.PRAYERS -> {
-                prayersInitialPrayerId = null; prayersInitialTab = 0; prayersInitialNightTab = 0
-                go(AppDestination.PRAYERS)
+            is com.example.ui.screens.SuggestionRoute.Section -> when (route.destination) {
+                AppDestination.HABITS_VIRTUES -> openHabits()
+                AppDestination.SPIRITUAL_LIFE -> openSpiritual(0)
+                else -> openSection(route.destination)
             }
-            else -> openSection(destination)
         }
     }
     fun openFromSearch(target: SearchTarget) {
@@ -840,7 +854,11 @@ fun MainApp(
                         },
                         onOpenCatechismParagraph = onOpenCatechism,
                         onNavigateToRosary = { openRosary(0) },
-                        onNavigateToPrayers = { go(AppDestination.PRAYERS) },
+                        onNavigateToPrayers = {
+                            // Orar's list, never the prayer a suggestion or a search opened last.
+                            prayersInitialPrayerId = null; prayersInitialTab = 0; prayersInitialNightTab = 0
+                            go(AppDestination.PRAYERS)
+                        },
                         onNavigateToAngelus = { onOpenPrayer(SeasonalMarianPrayer.forDate(today).id) },
                         onNavigateToMorningPrayers = openMorningPrayers,
                         onNavigateToChaplet = {
@@ -967,6 +985,7 @@ fun MainApp(
                         initialVerseStart = bibleInitialVerse,
                         onOpenCatechism = onOpenCatechism,
                         initialLessonId = bibleInitialLesson,
+                        gospelRequest = bibleGospelRequest,
                         onOpenBookmarks = ::openBookmarkList
                     )
 
@@ -1013,7 +1032,7 @@ fun MainApp(
                         onOpenGuidedChaplet = { openRosary(1) },
                         onOpenOtherChaplets = { openRosary(2) },
                         onOpenChapletById = { id -> com.example.ui.screens.ChapletLaunch.request(id); openRosary(2) },
-                        onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.MY_PATH, AppDestination.BOOKMARKS)) ({ pop() }) else null
+                        onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.MY_PATH, AppDestination.BOOKMARKS, AppDestination.HOME)) ({ pop() }) else null
                     )
 
                     AppDestination.PILGRIMAGE_HABITS -> LandscapeListColumn {
