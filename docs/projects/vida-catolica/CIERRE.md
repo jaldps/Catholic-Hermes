@@ -24,10 +24,10 @@ La base B es el lote 6 de `ext/vida-catolica`, `11621c93153da41d0b7e6f1ec14933f7
 |---|---|---|---|
 | G01 · M01 y A03 | Codex | M03 entregado | ext/vida-evangelio |
 | S01 · F03 | Codex | Después de G01, por orden del dueño. Rama independiente desde M03 | ext/vida-santos-rezar |
-| C04V · Contraste real de 2027 | Agente de calendario | Ya, desde B | ext/vida-contraste |
+| C04V · Contraste real de 2027 | Codex | Entregada desde B | ext/vida-contraste |
 | F02T · Revisión de 15 lecciones | Agente editorial | Ya, desde B | ext/vida-lecciones |
 | A05C · Coronilla | Agente de devociones | Ya, desde B | ext/vida-coronilla |
-| F04V · Evidencia visual | Agente de pruebas | Ya, desde B | ext/vida-capturas |
+| F04V · Evidencia visual | Codex | Entregada desde B | ext/vida-capturas |
 | V02 · Cierre | Coordinador | Puede revisar M03 y cada entrega desde ahora. Validación conjunta tras integrarlas | ext/vida-catolica |
 
 ## Fichas y límites
@@ -71,4 +71,10 @@ M03 pasó [Vida check](https://github.com/jaldps/Catholic-Hermes/actions/runs/50
 | G01 | [Cambios](https://github.com/jaldps/Catholic-Hermes/compare/4ba234d5...26b72dec) | [Evangelio · 63 pruebas locales](https://github.com/jaldps/Catholic-Hermes/blob/26b72dec/docs/projects/vida-catolica/informes/G01.md) | [Vida check](https://github.com/jaldps/Catholic-Hermes/actions/runs/50817064960) |
 | S01 | [Cambios](https://github.com/jaldps/Catholic-Hermes/compare/4ba234d5...6c87f4f9) | [Santos · 19 pruebas locales](https://github.com/jaldps/Catholic-Hermes/blob/6c87f4f9/docs/projects/vida-catolica/informes/S01.md) | [Vida check](https://github.com/jaldps/Catholic-Hermes/actions/workflows/vida-check.yml?query=branch%3Aext%2Fvida-santos-rezar) |
 
-Las dos entregas comparten la base y no cambian los mismos archivos. S01 utiliza la pila de navegación ya existente, sin cambios en PrayerGuides ni en el lector de Misa. Las cuatro tareas externas pueden proseguir sin esperar la revisión de estas ramas.
+Las dos entregas comparten la base y no cambian los mismos archivos. S01 utiliza la pila de navegación ya existente, sin cambios en PrayerGuides ni en el lector de Misa. F02T y A05C pueden proseguir en paralelo sin esperar la revisión de estas ramas.
+
+## Segundo corte de Codex
+
+- [C04V · calendario 2027](https://github.com/jaldps/Catholic-Hermes/blob/aba54350/docs/projects/vida-catolica/informes/C04V.md). Herramienta y dos contrastes reales, 21 pruebas. No activar las parejas candidatas sin revisión humana. Conservar el grado de fiesta de María Magdalena.
+- [F04V · Horas y planes](https://github.com/jaldps/Catholic-Hermes/blob/be6fd8c8/docs/projects/vida-catolica/informes/F04V.md). 17 pruebas locales, cinco repetidas, diez capturas. V02 debe revisar la visibilidad inicial de «Marcar como leído» y los enlaces brasileños en dispositivo.
+- G01 y S01 pasaron las validaciones de GitHub indicadas en la tabla. El coordinador conserva la revisión e integración de las cuatro entregas. No reasignar C04V ni F04V.
