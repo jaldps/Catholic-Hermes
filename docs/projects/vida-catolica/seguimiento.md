@@ -39,7 +39,7 @@ Las tandas indican cuándo comenzar. La columna de requisitos del tablero determ
 | M02 | Claude original | 925738e4 | ext/vida-m02 | V00 | terminado | [cb877bbe](https://github.com/jaldps/Catholic-Hermes/blob/cb877bbe/docs/projects/vida-catolica/informes/M02.md) | Opus · lote 1 revisado | Terminado. Solo faltaba evidencia en dispositivo: prueba en teléfono al final (Jose) |
 | M03 | Codex | 680e1124 | ext/vida-m03 | M01, M02 | parcial | — | Opus · pendiente | T2 · Tras M01 y M02 |
 | A01 | Hermes | 680e1124 | ext/vida-a01 | C02, M02 | vigente | — | Opus · pendiente | T3 · Tras dependencias |
-| A02 | Codex | 680e1124 | ext/vida-a02 | C03 | requiere evidencia | — | Opus · pendiente | T4 · Tras dependencias |
+| A02 | Coordinador (Claude) | ext/vida-c03 | ext/vida-a02 | C03 | vigente | — | Opus · pendiente | Jose lo pasó de Codex al coordinador el 21-XII-2026 |
 | A03 | Codex | 680e1124 | ext/vida-a03 | A01, M01 | parcial | — | Opus · pendiente | T3 · Preparar casos mientras llega A01 |
 | A04 | Coordinador (Claude) | 680e1124 | ext/vida-a04 | V00 | terminado | [334d714](https://github.com/jaldps/Catholic-Hermes/blob/334d714/docs/projects/vida-catolica/informes/A04.md) · [CI](https://github.com/jaldps/Catholic-Hermes/actions/runs/50694489716): 65 de 66, el fallo es CalendarRulesJourneyTest de la base, corregido en C01 | Opus · lote 1 revisado | Terminado. Pasos 1–4 (4a y 4b en commits separados). Prueba en teléfono al final (Jose) |
 | A05 | Codex | 680e1124 | ext/vida-a05 | C02, A02 | requiere evidencia | — | Opus · pendiente | T4 · Validar fuente antes de activar |
@@ -47,4 +47,5 @@ Las tandas indican cuándo comenzar. La columna de requisitos del tablero determ
 | F02 | Claude secundario | 680e1124 | ext/vida-f02 | V00 | vigente | — | Opus · pendiente | T1 · Empezar F02a y continuar b–d |
 | F03 | Hermes | 680e1124 | ext/vida-f03 | C02 | parcial | — | Opus · pendiente | T3 · Tras dependencias |
 | F04 | Hermes | 680e1124 | ext/vida-f04 | A03, F02 | requiere evidencia | — | Opus · pendiente | T4 · Tras dependencias |
+| Juan 6 | Coordinador (Claude) | ext/vida-catolica | ext/vida-juan6 | — | vigente | — | Opus · pendiente | Fuera del plan: propuesto en el informe de F02 y pedido por Jose el 21-XII-2026. Pasaje completo de Jn 6 en lecturas de Misa y widget con la numeración EN/PT indicada, como en Estudio |
 | V01 | Coordinador (Claude) | 680e1124 | ext/vida-catolica | V00 y cada lote que se vaya a integrar | lote 1 integrado | [cbb5ed0](https://github.com/jaldps/Catholic-Hermes/blob/cbb5ed0/docs/projects/vida-catolica/informes/V01.md) · [CI verde](https://github.com/jaldps/Catholic-Hermes/actions/runs/50701678923) | Opus · lote 1 revisado | Lote 1 (C01, C02, A04, M02) en `ext/vida-catolica`. Siguiente lote cuando F01 permita integrar C03 |
