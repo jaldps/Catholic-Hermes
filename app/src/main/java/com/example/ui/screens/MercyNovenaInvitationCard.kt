@@ -23,6 +23,7 @@ import com.example.data.notices.MercyNovenaInvitation.Phase
 import com.example.data.reminders.ReminderScheduler
 import com.example.data.reminders.ReminderStore
 import com.example.ui.design.AppCard
+import com.example.ui.design.AppPrimaryCapsule
 import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.design.AppTextButton
 import com.example.ui.theme.LocalAppDesign
@@ -42,7 +43,8 @@ internal fun MercyNovenaInvitationSection(
     novenaTitle: String,
     onOpenNovena: () -> Unit,
     modifier: Modifier = Modifier,
-    onOpenChaplet: (() -> Unit)? = null
+    onOpenChaplet: (() -> Unit)? = null,
+    onPrayBoth: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val app = context.applicationContext
@@ -67,6 +69,7 @@ internal fun MercyNovenaInvitationSection(
         onCancel = { scope.launch { MercyNovenaInvitation.cancel(app, store) } },
         onOpenNovena = onOpenNovena,
         onOpenChaplet = onOpenChaplet,
+        onPrayBoth = onPrayBoth,
         modifier = modifier
     )
 }
@@ -85,7 +88,8 @@ internal fun MercyNovenaInvitationCard(
     onCancel: () -> Unit,
     onOpenNovena: () -> Unit,
     modifier: Modifier = Modifier,
-    onOpenChaplet: (() -> Unit)? = null
+    onOpenChaplet: (() -> Unit)? = null,
+    onPrayBoth: (() -> Unit)? = null
 ) {
     val design = LocalAppDesign.current
     val styles = LocalAppTextStyles.current
@@ -146,6 +150,13 @@ internal fun MercyNovenaInvitationCard(
                         )
                     }
                 }
+                if (onPrayBoth != null) {
+                    AppPrimaryCapsule(
+                        label = language.mercyTr("Rezar ambas", "Pray both", "Rezar as duas"),
+                        onClick = onPrayBoth,
+                        tag = "mercy_invitation_both"
+                    )
+                }
                 if (onOpenChaplet != null) {
                     AppTextButton(
                         language.mercyTr("Rezar la Coronilla", "Pray the Chaplet", "Rezar o Terço"),
@@ -159,4 +170,20 @@ internal fun MercyNovenaInvitationCard(
             }
         }
     }
+}
+
+// Resume a personal cycle before suggesting the calendar day. Never fill gaps or reset progress.
+internal fun mercyIntentionDay(today: CalendarDate, prayed: Set<Int>): Int {
+    val days = 1..9
+    if (days.any { it in prayed }) days.firstOrNull { it !in prayed }?.let { return it }
+    val start = MercyNovenaInvitation.windowFor(today).start
+    return (today.toEpochDay() - start.toEpochDay() + 1).coerceIn(1L, 9L).toInt()
+}
+
+// The three local editions already include the written Chaplet. Day seven has an
+// extra paragraph in EN/PT, so identify the heading rather than counting lines.
+internal fun mercyIntentionText(text: String, language: AppLanguage): String? {
+    val heading = language.mercyTr("Coronilla de la Divina Misericordia", "Chaplet of Divine Mercy", "Terço da Divina Misericórdia")
+    val marker = "\n\n$heading\n\n"
+    return text.substringBefore(marker, "").trimEnd().takeIf { it.isNotBlank() }
 }

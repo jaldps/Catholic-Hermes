@@ -54,11 +54,14 @@ class NovenaRosaryGuideJourneyTest {
 
     @Test fun bookmarkRoutePreservesPortugueseDayAndReturnsToOrigin() = exercise(AppLanguage.PT, true)
 
-    private fun exercise(language: AppLanguage, bookmark: Boolean) {
+    @Test fun prayBothResumesPendingIntentionAndReturnsFromMercyWithoutCompletingIt() =
+        exercise(AppLanguage.ES, false, mercy = true)
+
+    private fun exercise(language: AppLanguage, bookmark: Boolean, mercy: Boolean = false) {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val file = File.createTempFile("novena-rosary", ".preferences_pb", app.cacheDir).apply { delete() }
         val store = UserPreferencesStore(app, PreferenceDataStoreFactory.create(scope = prefsScope, produceFile = { file }))
-        val id = "novena-a-la-virgen-del-rosario"
+        val id = if (mercy) com.example.data.notices.MercyNovenaInvitation.NOVENA_ID else "novena-a-la-virgen-del-rosario"
         val reference = ReadingReference.Novena(id, 5)
         runBlocking {
             store.setLanguage(language)
@@ -80,6 +83,33 @@ class NovenaRosaryGuideJourneyTest {
         }
         fun await(tag: String) = compose.waitUntil(15_000) {
             compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        }
+        if (mercy) {
+            fun open(list: String, tag: String) {
+                await(list)
+                compose.onNodeWithTag(list).performScrollToNode(hasTestTag(tag))
+                val action = compose.revealAboveDock(tag)
+                if (tag == "mercy_continue_chaplet") compose.runOnIdle { compose.activity.captureMercy("continuar-es") }
+                action.performClick()
+            }
+            compose.onNodeWithTag("nav_prayers").performClick()
+            open("prayers_landing", "prayer_occasions_all")
+            open("prayer_occasions_page", "prayer_occasion_divine_mercy")
+            open("prayer_occasion_page_divine_mercy", "mercy_invitation_both")
+            await("novena_day_reader")
+            compose.onNodeWithTag("novena_day_pill_1").assertIsSelected()
+            compose.onNodeWithTag("novena_day_pill_3").performClick()
+            open("novena_day_reader", "mercy_continue_chaplet")
+            await("next_mercy_step_button")
+            compose.waitForIdle()
+            compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+            await("novena_day_reader")
+            compose.onNodeWithTag("novena_day_reader").performScrollToNode(hasTestTag("novena_day_strip"))
+            compose.onNodeWithTag("novena_day_pill_3").assertIsSelected()
+            compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+            await("prayer_occasion_page_divine_mercy")
+            assertEquals(setOf(2), runBlocking { database.dao().novenaDaysOnce(id).map { it.dayNumber }.toSet() })
+            return
         }
         if (bookmark) {
             val row = "open_bookmark_${reference.key}"

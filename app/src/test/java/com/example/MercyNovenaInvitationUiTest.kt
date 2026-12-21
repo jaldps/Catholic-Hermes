@@ -87,7 +87,8 @@ class MercyNovenaInvitationUiTest {
                 AppLanguage.PT -> "Novena à Divina Misericórdia"
             }, timeLabel = "9:00", choiceAvailable = true,
             notificationsOff = false, onRemind = { calls += "remind" }, onCancel = { calls += "cancel" },
-            onOpenNovena = { calls += "open" }, onOpenChaplet = { calls += "chaplet" }
+            onOpenNovena = { calls += "open" }, onOpenChaplet = { calls += "chaplet" },
+            onPrayBoth = { calls += "both" }
         )
     }
 
@@ -148,24 +149,23 @@ class MercyNovenaInvitationUiTest {
         compose.onNodeWithTag("mercy_invitation_window")
             .assertTextContains(name, substring = true).assertTextContains("796", substring = true)
         compose.onNodeWithTag("mercy_invitation_intentions").assertTextContains("1209", substring = true)
-        capture(language.code)
+        compose.runOnIdle { compose.activity.captureMercy(language.code) }
+        compose.onNodeWithTag("mercy_invitation_both").performScrollTo().assertIsDisplayed().performClick()
         compose.onNodeWithTag("mercy_invitation_chaplet").performScrollTo().assertIsDisplayed().performClick()
-        assertEquals(listOf("chaplet"), calls)
+        assertEquals(listOf("both", "chaplet"), calls)
         compose.onNodeWithTag("mercy_invitation_open").performScrollTo().assertIsDisplayed().performClick()
-        assertEquals(listOf("chaplet", "open"), calls)
+        assertEquals(listOf("both", "chaplet", "open"), calls)
         assertNull(runBlocking { store.preparationSnapshot.first().reminders[id] })
     }
+}
 
-    private fun capture(name: String) {
-        if (System.getProperty("audit.capture") != "true") return
-        compose.runOnIdle {
-            val view = compose.activity.window.decorView
-            val image = android.graphics.Bitmap.createBitmap(view.width, view.height, android.graphics.Bitmap.Config.ARGB_8888)
-            view.draw(android.graphics.Canvas(image))
-            val file = java.io.File("build/screenshots/a05c/$name.png")
-            file.parentFile!!.mkdirs()
-            file.outputStream().use { image.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
-            image.recycle()
-        }
-    }
+internal fun ComponentActivity.captureMercy(name: String) {
+    if (System.getProperty("audit.capture") != "true") return
+    val view = window.decorView
+    val image = android.graphics.Bitmap.createBitmap(view.width, view.height, android.graphics.Bitmap.Config.ARGB_8888)
+    view.draw(android.graphics.Canvas(image))
+    val file = java.io.File("build/screenshots/a05c/$name.png")
+    file.parentFile!!.mkdirs()
+    file.outputStream().use { image.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+    image.recycle()
 }
