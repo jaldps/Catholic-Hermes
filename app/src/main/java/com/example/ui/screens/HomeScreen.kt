@@ -482,6 +482,9 @@ fun HomeScreen(
             Spacer(Modifier.height(ClusterGap))
         }
     }
+    val passion = remember(prayerDate) { com.example.data.liturgy.LiturgicalServiceGuidance.isGoodFriday(prayerDate) }
+    val liturgyTitle = if (passion) strings("Pasión del Señor", "Passion of the Lord", "Paixão do Senhor")
+        else strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje")
     val homeChurch: LazyListScope.() -> Unit = {
         // The liturgical day once: season card opens the calendar, liturgy row opens the Missal.
         item {
@@ -499,7 +502,7 @@ fun HomeScreen(
                     contentPadding = PaddingValues(16.dp)
                 ) {
                     Column {
-                        CardHeader(strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"), gospelRef)
+                        CardHeader(liturgyTitle, gospelRef)
                         if (gospelLine != null) {
                             Spacer(Modifier.height(6.dp))
                             WholeWordExcerpt(gospelLine, styles.reading, palette.textPrimary, 2)
@@ -509,9 +512,9 @@ fun HomeScreen(
             } else
             AppListGroup(Modifier.testTag("daily_mass_card")) {
                 AppListRow(
-                    title = strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje"),
+                    title = liturgyTitle,
                     subtitle = gospelRef.takeIf { it.isNotBlank() },
-                    leadingIcon = AppIcons.pair(AppIconSlot.MASS).first,
+                    leadingIcon = AppIcons.pair(if (passion) AppIconSlot.BIBLE else AppIconSlot.MASS).first,
                     onClick = onNavigateToMissal
                 )
                 AppListRow(

@@ -1,0 +1,2 @@
+com.example.MassGuideCalendarTest
+com.example.MassGuideJourneyTest

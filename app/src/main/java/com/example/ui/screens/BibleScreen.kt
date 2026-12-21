@@ -1,6 +1,8 @@
 package com.example.ui.screens
 
 import com.example.ui.AppDestination
+import com.example.data.liturgy.LiturgicalServiceGuidance
+import com.example.data.news.hasMassVariants
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
@@ -55,6 +57,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.automirrored.outlined.ArrowBackIos
 import androidx.compose.material.icons.automirrored.outlined.ArrowForwardIos
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
@@ -608,6 +611,8 @@ fun BibleScreen(
     }
 
     val title = AppDestination.BIBLE.title(currentLanguage)
+    val liturgyTab = if (remember(currentDate) { LiturgicalServiceGuidance.isGoodFriday(currentDate) })
+        currentLanguage.pick("Pasión", "Passion", "Paixão") else currentLanguage.pick("Misa", "Mass", "Missa")
     val landscapeHeader = appIsLandscapePhone()
     val header: LazyListScope.() -> Unit = {
         item(key = "bible_title") {
@@ -625,7 +630,7 @@ fun BibleScreen(
                     AppSegmentedTabs(
                         options = listOf(
                             currentLanguage.pick("Biblia", "Bible", "Bíblia"),
-                            currentLanguage.pick("Misa", "Mass", "Missa"),
+                            liturgyTab,
                             currentLanguage.pick("Estudio", "Study", "Estudo")
                         ),
                         selectedIndex = when (selectedMainTab) { 1 -> 1; 3 -> 2; else -> 0 },
@@ -640,7 +645,7 @@ fun BibleScreen(
             AppSegmentedTabs(
                 options = listOf(
                     currentLanguage.pick("Biblia", "Bible", "Bíblia"),
-                    currentLanguage.pick("Misa", "Mass", "Missa"),
+                    liturgyTab,
                     currentLanguage.pick("Estudio", "Study", "Estudo")
                 ),
                 selectedIndex = when (selectedMainTab) { 1 -> 1; 3 -> 2; else -> 0 },
@@ -817,6 +822,7 @@ fun BibleScreen(
                                 calendarMatches = repository.vaticanCalendarMatches(currentDate, calendarRules),
                                 rules = calendarRules,
                                 gospelStore = repository.massGospels,
+                                guidePrayers = { repository.vaticanPrayers },
                                 currentLanguage = currentLanguage,
                                 speech = speech,
                                 contentPadding = listBottom,
@@ -2337,6 +2343,7 @@ internal fun DailyMissalView(
     headerItems: Int = 0,
     rules: com.example.data.liturgy.CalendarRules = com.example.data.liturgy.CalendarRules(),
     gospelStore: MassGospelStore? = null,
+    guidePrayers: () -> List<com.example.data.models.VaticanPrayer> = { emptyList() },
     bibleEditionId: String? = null,
     /** See `BibleScreen`: a request number (0 = none) to open at the Gospel once the readings have settled. */
     gospelRequest: Int = 0,
@@ -2344,6 +2351,10 @@ internal fun DailyMissalView(
     readingReady: Boolean = true,
     onOpenBible: ((com.example.data.liturgy.ScriptureReference) -> Unit)? = null
 ) {
+    // A01 requests are consumed once, even across midnight. The reader and its sheet, however,
+    // belong to one liturgical date: do not reuse a lazy row, scroll position or dialog from yesterday.
+    var gospelHandled by rememberSaveable { mutableIntStateOf(0) }
+    androidx.compose.runtime.key(date) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
@@ -2374,12 +2385,11 @@ internal fun DailyMissalView(
     val vaticanSections = vatican?.sections.orEmpty()
     val requiresSecond = date.isSunday || !reading.secondReadingRef.isNullOrBlank()
     var showLocalSelection by rememberSaveable(isoToday) { mutableStateOf(false) }
-    var showGuide by rememberSaveable { mutableStateOf(false) }
-    if (showGuide) MassBeginnerGuide(currentLanguage) { showGuide = false }
 
     val bundledLessons = listOf(
         MassSection(currentLanguage.pick("Primera lectura", "First Reading", "Primeira Leitura"), reading.firstReadingRef, reading.firstReadingText.get(currentLanguage)),
-        MassSection(currentLanguage.pick("Salmo responsorial", "Responsorial Psalm", "Salmo Responsorial"), reading.responsorialPsalmRef, reading.responsorialPsalmText.get(currentLanguage)),
+        MassSection(currentLanguage.pick("Salmo para la lectura personal", "Psalm for personal reading", "Salmo para leitura pessoal"),
+            reading.responsorialPsalmRef, reading.responsorialPsalmText.get(currentLanguage)),
         MassSection(currentLanguage.pick("Segunda lectura", "Second Reading", "Segunda Leitura"), reading.secondReadingRef.orEmpty(), reading.secondReadingText?.get(currentLanguage).orEmpty()),
         MassSection(currentLanguage.pick("Santo Evangelio", "Holy Gospel", "Santo Evangelho"), reading.gospelRef, reading.gospelText.get(currentLanguage))
     ).filter { it.citation.isNotBlank() || it.text.isNotBlank() }
@@ -2464,11 +2474,25 @@ internal fun DailyMissalView(
     val sheetWidth = readingSheetWidth()
 
     // The jump chips scroll to a reading by index: derive it from the rows the list paints before lesson_0.
-    val serviceGuidance = com.example.data.liturgy.LiturgicalServiceGuidance.forDate(date)
+    val serviceGuidance = remember(date) { LiturgicalServiceGuidance.forDate(date) }
+    val goodFriday = remember(date) { LiturgicalServiceGuidance.isGoodFriday(date) }
+    val holySaturday = selectionKey.day.lectionaryKey == "holy_saturday_no_daytime_mass"
+    val celebrationHeading = when {
+        goodFriday -> currentLanguage.pick("Celebración de la Pasión del Señor", "Celebration of the Passion of the Lord", "Celebração da Paixão do Senhor")
+        holySaturday -> currentLanguage.pick("Sábado Santo", "Holy Saturday", "Sábado Santo")
+        else -> currentLanguage.pick("Misa de hoy", "Today's Mass", "Missa de hoje")
+    }
+    val audioTitle = if (goodFriday || holySaturday) celebrationHeading
+        else currentLanguage.pick("Lecturas de la Misa", "Mass readings", "Leituras da Missa")
+    val ordinaryGuide = remember(date, resolution.formLabel, lessons) {
+        LiturgicalServiceGuidance.allowsOrdinaryGuide(date, resolution.formLabel, hasMassVariants(lessons))
+    }
+    val guide = remember(date, selectionKey.day.celebration.id, resolution.formLabel, ordinaryGuide) { MassGuideSession() }
+    AppBackHandler(enabled = guide.inReading) { guide.open() }
     val lessonsStart = missalLessonsStart(headerItems, serviceGuidance != null)
     // A short final reading may not reach the top because the list ends.
     // Keep that explicit selection only while its clamped scroll position holds.
-    val showMassBar = !loading && lessons.isNotEmpty() && (speech.available || lessons.size > 1)
+    val showMassBar = !loading && lessons.isNotEmpty() && (speech.available || lessons.size > 1 || guide.inReading)
     val bottomInset = appDockInset()
     val density = LocalDensity.current
     var massBarHeight by remember(bottomInset) { mutableStateOf(bottomInset + 88.dp) }
@@ -2519,6 +2543,18 @@ internal fun DailyMissalView(
     val shownLesson = if (landscapeMissal) selectedLesson.coerceIn(0, (lessons.size - 1).coerceAtLeast(0)) else currentLesson
     // Narration moves the selection to the lesson being read.
     LaunchedEffect(landscapeMissal, playingLesson) { if (landscapeMissal && playingLesson != null) selectedLesson = playingLesson }
+    if (guide.visible && !goodFriday) {
+        MassBeginnerGuide(
+            currentLanguage, guide, ordinaryGuide, serviceGuidance?.get(currentLanguage),
+            // As for A01, never jump to a provisional row that a late provider can replace.
+            if (waiting || !readingReady) null else lessons.mapIndexed { i, lesson -> shortLabels[i] to lesson.citation },
+            guidePrayers
+        ) { i ->
+            guide.read()
+            if (landscapeMissal) selectedLesson = i
+            else requestedJump = i to ((requestedJump?.second ?: 0) + 1)
+        }
+    }
     val rightState = rememberLazyListState()
     LaunchedEffect(shownLesson, sourced) { if (landscapeMissal) rightState.scrollToItem(0) }
     // Rotating keeps the same reading: portrait's selection follows the reading at the top, and on returning
@@ -2537,7 +2573,6 @@ internal fun DailyMissalView(
     // A suggestion's «Evangelio de hoy»: once the readings have settled, the Gospel the page shows (whatever source it
     // came from) is brought to the top, or selected on a landscape phone; a day without one stays at the top of the day.
     // The request number handled is saved with the page, so rotating or coming back never repeats the jump.
-    var gospelHandled by rememberSaveable { mutableIntStateOf(0) }
     // V01 (with M01): the page now shows the bundled readings while the online sources load, so the jump also waits
     // until no source is pending; otherwise it would land on a provisional list and never correct itself.
     LaunchedEffect(gospelRequest, waiting, readingReady, sourced) {
@@ -2564,7 +2599,7 @@ internal fun DailyMissalView(
                         }
                     }
                     MissalCardKey -> item(key = key) {
-                        TodayMassCard(reading, currentLanguage, seasonColor, isoToday)
+                        TodayMassCard(reading, currentLanguage, seasonColor, isoToday, celebrationHeading, goodFriday || holySaturday)
                     }
                     // Landscape phone: the day's readings, selectable; the chosen one is read on the right.
                     MissalLessonListKey -> item(key = key) {
@@ -2607,7 +2642,8 @@ internal fun DailyMissalView(
                                 },
                                 tag = "mass_source_selector"
                             )
-                            AppTextButton(massBeginnerGuideTitle(currentLanguage), { showGuide = true }, Modifier.testTag("open_mass_beginner_guide"))
+                            if (!goodFriday) AppTextButton(massBeginnerGuideTitle(currentLanguage), { guide.open() },
+                                Modifier.testTag("open_mass_beginner_guide"))
                         }
                         resolution.formLabel?.let { form ->
                             Text(currentLanguage.pick("Formulario de la fuente · $form", "Source form · $form", "Formulário da fonte · $form"),
@@ -2633,7 +2669,8 @@ internal fun DailyMissalView(
                         if (!waiting && (!online || sourced.any { it.fromCache || it.section.text.isBlank() } ||
                                 vaticanResult is ReadingsResult.Failure || (needsApi && canLoadApi && api == null))) {
                             AppTextButton(currentLanguage.pick("Reintentar", "Retry", "Tentar novamente"),
-                                { attempt++ }, Modifier.testTag("mass_retry"))
+                                { attempt++ }, Modifier.padding(horizontal = design.spacing.gutter).testTag("mass_retry"),
+                                trailingIcon = Icons.Outlined.Refresh)
                         }
                         if (offline && sourced.isNotEmpty()) {
                             Text(
@@ -2890,6 +2927,10 @@ internal fun DailyMissalView(
             }
         }
     }
+    val returnToGuide: @Composable (Modifier) -> Unit = { modifier ->
+        AppTextButton(currentLanguage.pick("Volver a la guía", "Back to guide", "Voltar ao guia"),
+            { guide.open() }, modifier.testTag("mass_guide_return"))
+    }
     val massBar: @Composable BoxScope.() -> Unit = {
     if (showMassBar && landscapeMissal) {
         // Landscape phone: label and Play only, so the bar is one 48 dp capsule.
@@ -2910,7 +2951,8 @@ internal fun DailyMissalView(
                     .padding(start = 20.dp, end = 2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(shortLabels.getOrElse(shownLesson) { shortLabels.first() }, style = styles.subhead, color = p.textPrimary,
+                if (guide.inReading) returnToGuide(Modifier.weight(1f))
+                else Text(shortLabels.getOrElse(shownLesson) { shortLabels.first() }, style = styles.subhead, color = p.textPrimary,
                     maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                 if (speech.available) MissalLandscapeListenButton(
                     listenLabel = listenLabel,
@@ -2921,7 +2963,7 @@ internal fun DailyMissalView(
                         else speech.play(
                             owner, speechSegments,
                             if (speech.owner == owner) speech.index ?: 0 else 0,
-                            currentLanguage.pick("Lecturas de la Misa", "Mass readings", "Leituras da Missa")
+                            audioTitle
                         )
                     }
                 )
@@ -2943,7 +2985,7 @@ internal fun DailyMissalView(
                     owner,
                     speechSegments,
                     if (speech.owner == owner) speech.index ?: 0 else 0,
-                    currentLanguage.pick("Lecturas de la Misa", "Mass readings", "Leituras da Missa")
+                    audioTitle
                 )
             }) else null,
             listening = listening,
@@ -2953,7 +2995,8 @@ internal fun DailyMissalView(
             listenTag = "missal_listen_button",
             center = {
                 Box(Modifier.weight(1f).padding(horizontal = 4.dp), contentAlignment = Alignment.Center) {
-                    if (lessons.size > 1 && !landscapeMissal) AppMenuChip(
+                    if (guide.inReading) returnToGuide(Modifier)
+                    else if (lessons.size > 1 && !landscapeMissal) AppMenuChip(
                         label = shortLabels.getOrElse(shownLesson) { jumpLabel },
                         icon = Icons.Outlined.AutoStories,
                         spokenLabel = "$jumpLabel · ${shortLabels.getOrElse(shownLesson) { "" }}",
@@ -2996,6 +3039,7 @@ internal fun DailyMissalView(
         ) { missalItems(0) }
         massBar()
     }
+    }
 }
 
 /** The date as Home writes it: «Domingo, 25 de octubre» / «Sunday, October 25». Null when [iso] is not a date. */
@@ -3015,36 +3059,42 @@ private fun inicioDateLine(iso: String, language: AppLanguage): String? = runCat
  * coloured dot, and the feast.
  */
 @Composable
-private fun TodayMassCard(reading: DailyMassReading, currentLanguage: AppLanguage, seasonColor: Color, isoDate: String) {
+private fun TodayMassCard(
+    reading: DailyMassReading, currentLanguage: AppLanguage, seasonColor: Color, isoDate: String,
+    celebrationHeading: String, solemnService: Boolean
+) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
-    val art = rememberFirstAsset("heroes/lumen/mass.jpg", "heroes/cathedral_dome.jpg")
-    val bitmap = rememberAssetBitmap(art, 1080)
-    val meta = rememberHeroMeta(art)
+    val serviceIcon = AppIcons.pair(if (solemnService) AppIconSlot.BIBLE else AppIconSlot.MASS).first
     // A plain card: the Last Supper is content, framed and clipped inside it (CATHOLIC1.md §1.4).
     AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("missal_today_card")) {
-        if (bitmap != null && !appIsLandscapePhone()) {
-            Image(
-                bitmap = bitmap,
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                alignment = meta.alignment,
-                modifier = Modifier.fillMaxWidth().height(136.dp).clip(design.shapes.thumbnail)
-            )
-            Spacer(Modifier.height(14.dp))
+        if (!solemnService && !appIsLandscapePhone()) {
+            val art = rememberFirstAsset("heroes/lumen/mass.jpg", "heroes/cathedral_dome.jpg")
+            val bitmap = rememberAssetBitmap(art, 1080)
+            val meta = rememberHeroMeta(art)
+            if (bitmap != null) {
+                Image(
+                    bitmap = bitmap,
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    alignment = meta.alignment,
+                    modifier = Modifier.fillMaxWidth().height(136.dp).clip(design.shapes.thumbnail)
+                )
+                Spacer(Modifier.height(14.dp))
+            }
         }
         if (appIsLandscapePhone()) {
             // Landscape phone: one compact block, so the readings list starts above the fold.
             Row(verticalAlignment = Alignment.CenterVertically) {
-                com.example.ui.design.AppIconWell(AppIcons.pair(AppIconSlot.MASS).first)
+                com.example.ui.design.AppIconWell(serviceIcon)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
                     // Same line as Inicio: «Domingo, 25 de octubre», on one line.
                     val dayLine = remember(isoDate, currentLanguage, reading.dateDisplay) { inicioDateLine(isoDate, currentLanguage) ?: reading.dateDisplay }
                     Text(dayLine, style = styles.footnote, color = p.textSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     Text(
-                        currentLanguage.pick("Misa de hoy", "Today's Mass", "Missa de hoje"),
+                        celebrationHeading,
                         style = styles.title3, color = p.textPrimary,
                         modifier = Modifier.semantics { heading() }
                     )
@@ -3057,19 +3107,19 @@ private fun TodayMassCard(reading: DailyMassReading, currentLanguage: AppLanguag
                 Spacer(Modifier.width(8.dp))
                 Text(reading.liturgicalSeason.get(currentLanguage), style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.textPrimary, maxLines = 1)
             }
-            if (feastLine.isNotBlank()) Text(feastLine, style = styles.footnote, color = p.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis,
+            if (!solemnService && feastLine.isNotBlank()) Text(feastLine, style = styles.footnote, color = p.textSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.padding(top = 2.dp))
             return@AppCard
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
             // The Mass's own glyph, the chalice (AppIconSlot.MASS), in the well of §5.3.
-            com.example.ui.design.AppIconWell(AppIcons.pair(AppIconSlot.MASS).first)
+            com.example.ui.design.AppIconWell(serviceIcon)
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(reading.dateDisplay, style = styles.footnote, color = p.textSecondary)
                 Spacer(Modifier.height(2.dp))
                 Text(
-                    currentLanguage.pick("Misa de hoy", "Today's Mass", "Missa de hoje"),
+                    celebrationHeading,
                     style = styles.title2, color = p.textPrimary,
                     modifier = Modifier.semantics { heading() }
                 )
@@ -3086,7 +3136,7 @@ private fun TodayMassCard(reading: DailyMassReading, currentLanguage: AppLanguag
             Text(reading.liturgicalSeason.get(currentLanguage), style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.textPrimary)
         }
         val feast = reading.feastTitle.get(currentLanguage)
-        if (feast.isNotBlank()) {
+        if (!solemnService && feast.isNotBlank()) {
             Spacer(Modifier.height(10.dp))
             Text(feast, style = styles.subhead, color = p.textSecondary)
         }
