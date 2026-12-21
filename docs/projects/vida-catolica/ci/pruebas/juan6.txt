@@ -1,0 +1,7 @@
+com.example.JohnSixLectionaryTest
+com.example.ScriptureRangeTest
+com.example.MissalTest
+com.example.MassLessonJumpTest
+com.example.WidgetRemoteViewsTest
+com.example.CrossReferenceTest
+com.example.StudyReferenceLabelsTest
