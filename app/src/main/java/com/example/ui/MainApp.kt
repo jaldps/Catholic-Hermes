@@ -1032,7 +1032,12 @@ fun MainApp(
                         onOpenGuidedChaplet = { openRosary(1) },
                         onOpenOtherChaplets = { openRosary(2) },
                         onOpenChapletById = { id -> com.example.ui.screens.ChapletLaunch.request(id); openRosary(2) },
-                        onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.MY_PATH, AppDestination.BOOKMARKS, AppDestination.HOME)) ({ pop() }) else null
+                        onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.MY_PATH, AppDestination.BOOKMARKS, AppDestination.HOME)) ({ pop() }) else null,
+                        onOpenConfession = { go(AppDestination.CONFESSION) },
+                        onOpenTemptationGuides = {
+                            enterMyPath(MyPathSection.TEMPTATIONS, backToHub = true)
+                            go(AppDestination.MY_PATH)
+                        }
                     )
 
                     AppDestination.PILGRIMAGE_HABITS -> LandscapeListColumn {
