@@ -1035,7 +1035,8 @@ fun MainApp(
                         onExitContext = if (stack.lastOrNull() in setOf(AppDestination.SEARCH, AppDestination.MY_PATH, AppDestination.BOOKMARKS, AppDestination.HOME)) ({ pop() }) else null,
                         onOpenConfession = { go(AppDestination.CONFESSION) },
                         onOpenTemptationGuides = {
-                            enterMyPath(MyPathSection.TEMPTATIONS, backToHub = true)
+                            // A03 (V01): Back from Tentaciones returns to Orar, where the person came from, not to a hub never opened.
+                            enterMyPath(MyPathSection.TEMPTATIONS, backToHub = false)
                             go(AppDestination.MY_PATH)
                         }
                     )

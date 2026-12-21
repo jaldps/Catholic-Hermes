@@ -3,9 +3,9 @@
 # CompactPrayerGuidesTest: los cuatro casos ES-1.3 fallan igual en el código de la base 5e2984c (run 50734199268,
 # «The pair has equal height expected:<220.0> but was:<272.0>», tarjetas del Rosario y la coronilla), fuera de A03.
 # Con la clase entera sobre el código de A03 (run 50731666916) pasaron los otros doce. Con estos filtros Gradle
-# ejecuta ocho casos (run 50738330544); no se pudo ver cuáles, porque el informe de pruebas no se puede descargar aquí.
+# ejecutaba ocho casos (run 50738330544): el filtro «*-ES-*0]» no seleccionaba los ES-1.0. V01 lo cambia por «*ES-1.0*».
 com.example.CompactPrayerGuidesTest.*-PT-*
-com.example.CompactPrayerGuidesTest.*-ES-*0]
+com.example.CompactPrayerGuidesTest.*ES-1.0*
 com.example.PrayerDetailsUiTest
 com.example.PrayerOccasionsCatalogTest
 # Pilotos (IDs y disponibilidad ES/EN/PT, ocasiones) y el Evangelio confirmado frente al incluido.

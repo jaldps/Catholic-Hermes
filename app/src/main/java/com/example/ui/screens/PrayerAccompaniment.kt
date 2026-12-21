@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -52,9 +54,9 @@ internal enum class AccompanimentNeed(
         alternative = NeedStep.Prayer("lourdes_jpii"),
         occasionKey = "health",
         guidance = LocalizedText(
-            "La Unción de los enfermos se pide a la parroquia cuando alguien empieza a estar en peligro por enfermedad o vejez. No hace falta esperar al último momento. El Viático es la Comunión de quien está en peligro de muerte, y no conviene retrasarlo. La oración por los difuntos es para quien ya ha fallecido. Los sacramentos los celebra un sacerdote en persona; esta aplicación no los sustituye. (Código de Derecho Canónico, cc. 998–1007 y 921–922.)",
-            "Ask your parish for the Anointing of the Sick when someone begins to be in danger because of illness or old age. There is no need to wait for the last moment. Viaticum is Holy Communion for someone in danger of death, and it should not be put off. Prayer for the dead is for those who have already died. A priest celebrates the sacraments in person; this app does not replace them. (Code of Canon Law, cc. 998–1007 and 921–922.)",
-            "Peça à paróquia a Unção dos Enfermos quando alguém começa a estar em perigo por doença ou velhice. Não é preciso esperar o último momento. O Viático é a Comunhão de quem está em perigo de morte e não deve ser adiado. A oração pelos defuntos é para quem já faleceu. Os sacramentos são celebrados por um sacerdote, pessoalmente; este aplicativo não os substitui. (Código de Direito Canônico, cân. 998–1007 e 921–922.)"
+            "La Unción de los enfermos se pide a la parroquia cuando alguien empieza a estar en peligro por enfermedad o vejez. No hace falta esperar al último momento. El Viático es la Comunión de quien está en peligro de muerte, y no conviene retrasarlo. La oración por los difuntos es para quien ya ha fallecido. La Unción la celebra un sacerdote, y el Viático lo lleva un ministro de la Comunión, siempre en persona; esta aplicación no los sustituye. (Código de Derecho Canónico, cc. 998–1007, 910–911 y 921–922.)",
+            "Ask your parish for the Anointing of the Sick when someone begins to be in danger because of illness or old age. There is no need to wait for the last moment. Viaticum is Holy Communion for someone in danger of death, and it should not be put off. Prayer for the dead is for those who have already died. A priest celebrates the Anointing, and a minister of Holy Communion brings Viaticum, always in person; this app does not replace them. (Code of Canon Law, cc. 998–1007, 910–911 and 921–922.)",
+            "Peça à paróquia a Unção dos Enfermos quando alguém começa a estar em perigo por doença ou velhice. Não é preciso esperar o último momento. O Viático é a Comunhão de quem está em perigo de morte e não deve ser adiado. A oração pelos defuntos é para quem já faleceu. A Unção é celebrada por um sacerdote, e o Viático é levado por um ministro da Comunhão, sempre pessoalmente; este aplicativo não os substitui. (Código de Direito Canônico, cân. 998–1007, 910–911 e 921–922.)"
         )
     ),
     DEAD(
@@ -114,7 +116,8 @@ internal class NeedActions(
 @Composable
 internal fun AccompanimentNeedsGroup(language: AppLanguage, onSelect: (AccompanimentNeed) -> Unit) {
     Column(Modifier.fillMaxWidth().testTag("prayer_needs"), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        GuideText(LocalizedText("Acompañar una necesidad", "Accompanying a need", "Acompanhar uma necessidade").get(language), secondary = true)
+        GuideText(LocalizedText("Acompañar una necesidad", "Accompanying a need", "Acompanhar uma necessidade").get(language), secondary = true,
+            modifier = Modifier.semantics { heading() })
         AppListGroup {
             AccompanimentNeed.entries.filter { it.listed }.forEach { need ->
                 AppListRow(

@@ -90,8 +90,8 @@ internal fun PrayerGuideEntries(
     val spacing = LocalAppDesign.current.spacing
     var guide by rememberSaveable { mutableStateOf<PrayerGuideSheet?>(null) }
     var gospel by rememberSaveable { mutableStateOf(false) }
-    // The need on show is never saved: no situation, and nothing typed, stays in the navigation state (A03).
-    var need by remember { mutableStateOf<AccompanimentNeed?>(null) }
+    // Only which of the five listed situations is open is kept across rotation; nothing typed exists (A03).
+    var need by rememberSaveable { mutableStateOf<AccompanimentNeed?>(null) }
     fun leave(open: () -> Unit) { guide = null; gospel = false; need = null; open() }
     val actions = NeedActions(
         onOpenPrayer = { id -> leave { onOpenPrayer(id) } },
