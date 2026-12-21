@@ -202,7 +202,10 @@ object ReminderScheduler {
     private val mainHandler by lazy { Handler(Looper.getMainLooper()) }
 
     private suspend fun reconcile(app: Context, language: String) {
-        try { withTimeout(15_000) { StartupTrace.span(StartupTrace.Span.RESCHEDULE) { scheduleEnabled(app, language); com.example.data.notices.NoticeScheduler.scheduleEnabled(app) } } }
+        try { withTimeout(15_000) { StartupTrace.span(StartupTrace.Span.RESCHEDULE) {
+            scheduleEnabled(app, language); com.example.data.notices.NoticeScheduler.scheduleEnabled(app)
+            com.example.data.notices.MercyNovenaInvitation.reconcileQuietly(app)
+        } } }
         catch (cancelled: kotlinx.coroutines.TimeoutCancellationException) { _schedulingError.value = true }
         catch (cancelled: CancellationException) { throw cancelled }
         catch (e: Exception) { AppLog.failure(LogEvent.REMINDER_SCHEDULE,e);_schedulingError.value = true }
@@ -307,6 +310,12 @@ class ReminderReceiver : BroadcastReceiver() {
             finishAsync { com.example.data.notices.NoticeScheduler.onFire(app, type, day) }
             return
         }
+        if (intent?.action == com.example.data.notices.MercyNovenaInvitation.ACTION_FIRE) {
+            val app = context.applicationContext
+            val day = intent.getLongExtra(com.example.data.notices.MercyNovenaInvitation.EXTRA_DAY, Long.MIN_VALUE)
+            finishAsync { com.example.data.notices.MercyNovenaInvitation.onFire(app, day) }
+            return
+        }
         if (intent?.action != ReminderScheduler.ACTION_FIRE) return
         val id = intent.getStringExtra(ReminderScheduler.EXTRA_ID) ?: return
         if (ReminderCatalog.byId(id) == null) return
@@ -328,7 +337,10 @@ class ReminderBootReceiver : BroadcastReceiver() {
             val language = com.example.data.prefs.UserPreferencesStore(app).preferences.first().language.code
             // Await the actual scheduling; a nested fire-and-forget job would outlive goAsync.
             try { ReminderScheduler.scheduleEnabled(app, language) }
-            finally { com.example.data.notices.NoticeScheduler.scheduleEnabled(app) }
+            finally {
+                try { com.example.data.notices.NoticeScheduler.scheduleEnabled(app) }
+                finally { com.example.data.notices.MercyNovenaInvitation.reconcileQuietly(app) }
+            }
         }
     }
 }

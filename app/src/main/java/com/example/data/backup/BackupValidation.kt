@@ -76,7 +76,7 @@ internal object BackupValidation {
                         pref.key.startsWith("rem_enabled_") -> "BOOLEAN"
                         pref.key.startsWith("rem_time_") || pref.key == "novena_name" -> "STRING"
                         pref.key.startsWith("rem_style_") || pref.key.startsWith("notice_style_") -> "STRING"
-                        pref.key == "novena_start_epoch_day" || pref.key.startsWith("rem_gcal_event_") -> "LONG"
+                        pref.key == "novena_start_epoch_day" || pref.key.startsWith("prep_invite_") || pref.key.startsWith("rem_gcal_event_") -> "LONG"
                         else -> null
                     }
                     "shared:reading_position" -> when(pref.key) { "chapter" -> "INT"; "book_id" -> "STRING"; else -> null }
