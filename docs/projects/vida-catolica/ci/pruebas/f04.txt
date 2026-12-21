@@ -1,0 +1,16 @@
+# F04 · Horas y lectura espiritual (solo con base documental). Las cuatro clases que nombra el «Cierre» de la ficha,
+# las dos nuevas (enlaces de las Horas; planes con lectura pendiente, completada, enlace a párrafo y red) y las que
+# leen las pantallas que F04 toca (hoja de las Horas y detalle de un plan).
+# CompactPrayerGuidesTest: los cuatro casos ES-1.3 fallan igual en el código de la base 5e2984c (run 50734199268,
+# «The pair has equal height expected:<220.0> but was:<272.0>»); se usan los mismos filtros que a03.txt.
+com.example.CompactPrayerGuidesTest.*-PT-*
+com.example.CompactPrayerGuidesTest.*ES-1.0*
+com.example.CatechismReaderLogicTest
+com.example.CatechismInteractionTest
+com.example.LearningProgressReliabilityTest
+com.example.HoursLinksTest
+com.example.PlanReadingAccessTest
+com.example.ReadingPlansUiTest
+com.example.ReadingPlansLogicTest
+com.example.PlansLandscapeL5Test
+com.example.PrayerAndFormationCaptureTest.hoursAndPrayerSituations
