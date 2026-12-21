@@ -1,0 +1,13 @@
+# F03 · Santos: misma búsqueda en Santos y en la búsqueda global; lote de patronazgos con fuente.
+com.example.SaintsSearchParityTest
+com.example.SaintsCatalogTest
+com.example.SaintsWorldCatalogTest
+# SaintsScreenTest: sus dos pruebas fallan al abrir Santos (SaintsScreenTest.kt:64, «saints_screen» no se muestra),
+# antes de cualquier búsqueda; es el mismo fallo de base de SaintsWorldUiTest (run 50694383499). Run 50731482081.
+com.example.GlobalSearchIndexTest
+com.example.EmptyStatesTest.saintsListEmptyShowsAndClearFiltersRestoresRows
+# Contraprueba de C02 (identidad del santo, santos del mundo, «También hoy»).
+com.example.CalendarIdentityConsumersTest
+com.example.SaintsTodayTest
+com.example.SaintsWorldUiTest.homeDoesNotPromoteALocalDateNorShowAnotherSaintOnHolyThursday
+com.example.SaintsWorldUiTest.homeShowsNothingWhenNoWorldSaintIsKeptToday

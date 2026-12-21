@@ -5,8 +5,6 @@ import com.example.data.liturgy.GeneralRomanSanctoral
 import com.example.data.liturgy.PsalmNumberingMap
 import com.example.data.liturgy.ScriptureReference
 import com.example.data.liturgy.ScriptureResolver
-import com.example.data.liturgy.saintDateLabel
-import com.example.data.liturgy.worldSaintSubtitle
 import com.example.data.models.AppLanguage
 import com.example.data.repository.BibleData
 import com.example.data.repository.CatechismLabels
@@ -56,16 +54,14 @@ object SearchSources {
         for (c in GeneralRomanSanctoral.fixed.filter { !it.isLordFeast }.sortedWith(compareBy({ it.month }, { it.day }, { it.rank.ordinal }))) {
             // Only celebrations with a profile have a page to open.
             val profile = profiles[c.key] ?: continue
-            val date = saintDateLabel(c.month, c.day, language)
-            add(SearchType.SAINT, c.key, c.title.get(language), "$date · ${c.rank.displayName.get(language)}",
-                join(profile.bio.get(language), profile.patronages.get(language).joinToString(", ")),
-                SearchTarget.Saint(c.key))
+            // F03: the same fields Santos searches (SaintSearch), so both find the same person.
+            val f = SaintSearch.general(c, profile, language)
+            add(SearchType.SAINT, c.key, f.title, f.subtitle, f.body, SearchTarget.Saint(c.key))
         }
         // Saints of the world, after the General Roman Calendar, with their country as the subtitle.
         for (w in SaintsCatalog.default.world) {
-            add(SearchType.SAINT, w.key, w.name.get(language), worldSaintSubtitle(w, language),
-                join(w.profile.bio.get(language), w.observance.get(language), w.profile.patronages.get(language).joinToString(", ")),
-                SearchTarget.Saint(w.key))
+            val f = SaintSearch.world(w, language)
+            add(SearchType.SAINT, w.key, f.title, f.subtitle, f.body, SearchTarget.Saint(w.key))
         }
 
         // Marian and Christ devotions.

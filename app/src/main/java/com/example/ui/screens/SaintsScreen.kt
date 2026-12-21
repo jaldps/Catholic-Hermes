@@ -93,13 +93,10 @@ import com.example.ui.design.AppMenuItem
 import com.example.ui.design.AppScreenTitle
 import com.example.ui.design.AppSearchField
 import com.example.ui.design.AppSecondaryButton
+import com.example.data.search.SaintSearch
 import com.example.ui.design.AppSectionHeader
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
-import java.text.Normalizer
-
-private fun fold(s: String): String =
-    Normalizer.normalize(s, Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").lowercase()
 
 /** Non-Lord celebrations of the General Roman Calendar, in calendar order. */
 internal fun saintCelebrations(): List<GeneralCelebration> =
@@ -182,9 +179,24 @@ private fun rememberSaintsFilters(key: String, openedFor: SaintPage? = null): Sa
     SaintsFilters("", month, month, profilesOnly = false, world = openedFor?.world != null, region = SaintsFilters.ALL_REGIONS)
 }
 
-private fun worldMatches(w: WorldSaint, folded: String, language: AppLanguage) =
-    fold(w.name.get(language)).contains(folded) || fold(w.country.get(language)).contains(folded) ||
-        fold(w.profile.bio.get(language)).contains(folded)
+/**
+ * F03: what a search finds in Santos. It reads the same fields as the global search and matches them the same
+ * way ([SaintSearch]): every word must start a word of the name, the row's subtitle, the biography, the
+ * observance or the patronages, ignoring accents and case. A celebration without a profile is found by its
+ * name and date. Results keep calendar order.
+ */
+internal class SaintsSearchScope(
+    language: AppLanguage,
+    all: List<GeneralCelebration>,
+    profiles: Map<String, SaintProfile>,
+    world: List<WorldSaint>
+) {
+    private val general = all.map { it to SaintSearch.general(it, profiles[it.key], language) }
+    private val worldFields = world.map { it to SaintSearch.world(it, language) }
+
+    fun general(query: String): List<GeneralCelebration> = SaintSearch.tokens(query).let { t -> general.filter { it.second.matches(t) }.map { it.first } }
+    fun world(query: String): List<WorldSaint> = SaintSearch.tokens(query).let { t -> worldFields.filter { it.second.matches(t) }.map { it.first } }
+}
 
 /** «Calendario general» / «Santos del mundo», above the list. Hidden while searching, which covers both. */
 @Composable
@@ -263,20 +275,19 @@ private fun rememberSaintsVisible(
     profiles: Map<String, SaintProfile>,
     world: List<WorldSaint>
 ): SaintsVisible {
-    val folded = fold(filters.query.trim())
-    return remember(folded, filters.month, filters.profilesOnly, filters.world, filters.region, language, all, profiles, world) {
-        val searching = folded.isNotEmpty()
+    val query = filters.query
+    val scope = remember(language, all, profiles, world) { SaintsSearchScope(language, all, profiles, world) }
+    val tokens = SaintSearch.tokens(query)
+    return remember(tokens, filters.month, filters.profilesOnly, filters.world, filters.region, scope) {
+        val searching = tokens.isNotEmpty()
         // A search covers the whole year and both lists; the month and profile chips are hidden meanwhile.
         val general = when {
-            searching -> all.filter { c ->
-                fold(c.title.get(language)).contains(folded) ||
-                    profiles[c.key]?.let { fold(it.bio.get(language)).contains(folded) } == true
-            }
+            searching -> scope.general(query)
             filters.world -> emptyList()
             else -> all.filter { c -> (filters.month == 0 || c.month == filters.month) && (!filters.profilesOnly || c.key in profiles) }
         }
         val worldRows = when {
-            searching -> world.filter { worldMatches(it, folded, language) }
+            searching -> scope.world(query)
             filters.world -> world.filter { filters.region == SaintsFilters.ALL_REGIONS || it.region.id == filters.region }
             else -> emptyList()
         }
