@@ -86,7 +86,6 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -147,18 +146,15 @@ import com.example.data.models.BibleVersionInfo
 import com.example.data.models.DailyMassReading
 import com.example.data.models.Testament
 import com.example.data.news.ReadingsResult
-import com.example.data.news.LocalMassApiLoader
 import com.example.data.news.MassReadingOrigin
 import com.example.data.news.SourcedMassSection
 import com.example.data.news.massBibleLocation
 import com.example.data.news.MassReadingPreference
-import com.example.data.news.MassReadingsApi
 import com.example.data.news.MassReadingsProvider
 import com.example.data.news.differentMassGospels
 import com.example.data.news.MassSection
 import com.example.data.news.VaticanGospelFetcher
 import com.example.data.news.hasCoreMassReadings
-import com.example.data.news.resolveMass
 import com.example.data.news.isFor
 import com.example.data.news.MassSelectionKey
 import com.example.data.news.MassEvidence
@@ -2371,18 +2367,6 @@ internal fun DailyMissalView(
         MassSelectionKey(date, rules, currentLanguage, bibleEditionId, preference)
     }
     var attempt by remember(currentLanguage, isoToday) { mutableIntStateOf(0) }
-    val injectedLoader = com.example.data.news.LocalReadingsLoader.current
-    val readingsCache = remember(context) { com.example.data.news.VaticanReadingsCache.forContext(context) }
-    val vaticanResult by androidx.compose.runtime.key(currentLanguage, isoToday, attempt) {
-        produceState<ReadingsResult?>(null) {
-            value = injectedLoader?.invoke(currentLanguage, isoToday)
-                ?: VaticanGospelFetcher(cache = readingsCache)
-                    .today(currentLanguage, isoToday)
-        }
-    }
-    val response = (vaticanResult as? ReadingsResult.Success)?.readings
-    val vatican = response?.takeIf { it.isFor(selectionKey) }
-    val vaticanSections = vatican?.sections.orEmpty()
     val requiresSecond = date.isSunday || !reading.secondReadingRef.isNullOrBlank()
     var showLocalSelection by rememberSaveable(isoToday) { mutableStateOf(false) }
 
@@ -2393,39 +2377,21 @@ internal fun DailyMissalView(
         MassSection(currentLanguage.pick("Segunda lectura", "Second Reading", "Segunda Leitura"), reading.secondReadingRef.orEmpty(), reading.secondReadingText?.get(currentLanguage).orEmpty()),
         MassSection(currentLanguage.pick("Santo Evangelio", "Holy Gospel", "Santo Evangelho"), reading.gospelRef, reading.gospelText.get(currentLanguage))
     ).filter { it.citation.isNotBlank() || it.text.isNotBlank() }
-    val vaticanComplete = hasCoreMassReadings(vaticanSections, requiresSecond)
-    val vaticanCached = vatican?.fromCache == true
-    val primary = remember(selectionKey, response, bundledLessons, calendarMatches) {
-        resolveMass(selectionKey, response, null, bundledLessons, calendarMatches)
-    }
-    val needsApi = preference == MassReadingPreference.API || (vaticanResult != null && (!vaticanComplete || vaticanCached || primary.rejectedSource))
-    val apiLoader = LocalMassApiLoader.current
-    val canLoadApi = apiLoader != null || (resolvePassage != null && injectedLoader == null && !LocalInspectionMode.current)
-    val apiFetcher = remember(readingsCache) { MassReadingsApi(cache = readingsCache) }
-    var apiResponse by remember(currentLanguage, isoToday, attempt) { mutableStateOf<com.example.data.news.ApiMassReadings?>(null) }
-    var apiFinished by remember(currentLanguage, isoToday, attempt) { mutableStateOf(false) }
-    LaunchedEffect(currentLanguage, isoToday, attempt, needsApi, canLoadApi) {
-        if (needsApi && canLoadApi && !apiFinished) {
-            apiResponse = if (apiLoader != null) apiLoader(currentLanguage, isoToday)
-            else apiFetcher.load(currentLanguage, isoToday) { resolvePassage?.invoke(it) }
-            apiFinished = true
-        }
-    }
-    val api = apiResponse?.takeIf { it.isFor(selectionKey) }
-    val resolution = remember(primary, selectionKey, response, apiResponse, bundledLessons, calendarMatches) {
-        if (apiResponse == null) primary
-        else resolveMass(selectionKey, response, apiResponse, bundledLessons, calendarMatches)
-    }
+    val feeds = rememberMassFeeds(selectionKey, calendarMatches, requiresSecond, bundledLessons, gospelStore, attempt, resolvePassage)
+    val vaticanResult = feeds.vaticanResult
+    val vatican = (vaticanResult as? ReadingsResult.Success)?.readings?.takeIf { it.isFor(selectionKey) }
+    val vaticanSections = vatican?.sections.orEmpty()
+    val api = feeds.api
+    val resolution = feeds.resolution
     val sourced = resolution.sections
     val origins = sourced.map { it.origin }.toSet()
     val usesApi = MassReadingOrigin.API in origins
     val usesVatican = MassReadingOrigin.VATICAN in origins
     val online = usesApi || usesVatican
     val showLocalNote = online && resolution.evidence == MassEvidence.UNCONFIRMED
-    val waiting = vaticanResult == null || (needsApi && canLoadApi && !apiFinished)
+    val waiting = feeds.waiting
     val loading = waiting && sourced.isEmpty()
     val offline = !waiting && !online && !resolution.rejectedSource
-    androidx.compose.runtime.SideEffect { gospelStore?.publish(resolution.gospel) }
     val lessons = sourced.map { it.section }
     val readInBible = currentLanguage.pick("Leer en la Biblia", "Read in the Bible", "Ler na Bíblia")
     fun bibleAction(section: SourcedMassSection): (() -> Unit)? {
@@ -2667,7 +2633,7 @@ internal fun DailyMissalView(
                                 modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp))
                         }
                         if (!waiting && (!online || sourced.any { it.fromCache || it.section.text.isBlank() } ||
-                                vaticanResult is ReadingsResult.Failure || (needsApi && canLoadApi && api == null))) {
+                                vaticanResult is ReadingsResult.Failure || feeds.apiMissing)) {
                             AppTextButton(currentLanguage.pick("Reintentar", "Retry", "Tentar novamente"),
                                 { attempt++ }, Modifier.padding(horizontal = design.spacing.gutter).testTag("mass_retry"),
                                 trailingIcon = Icons.Outlined.Refresh)
@@ -2721,7 +2687,15 @@ internal fun DailyMissalView(
                                     .testTag("mass_api_fallback")
                             )
                         }
-                        if (showLocalNote) {
+                        if (resolution.evidence == MassEvidence.CORROBORATED) {
+                            Text(currentLanguage.pick(
+                                "La primera lectura y el Evangelio coinciden en ambas fuentes.",
+                                "Both sources agree on the first reading and the Gospel.",
+                                "A primeira leitura e o Evangelho coincidem nas duas fontes."
+                            ), style = styles.footnote, color = p.textSecondary,
+                                modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).testTag("mass_agreement"))
+                        }
+                        if (showLocalNote && !waiting) {
                             val title = reading.feastTitle.get(currentLanguage)
                             Text(
                                 currentLanguage.pick(

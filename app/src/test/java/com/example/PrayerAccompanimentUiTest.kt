@@ -1,6 +1,9 @@
 package com.example
 
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.CompositionLocalProvider
+import com.example.data.liturgy.CalendarDate
+import com.example.data.news.*
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -50,17 +53,22 @@ class PrayerAccompanimentUiTest {
 
     @After fun close() { repository?.close() }
 
-    private fun show(): CatholicDataRepository {
-        val repo = CatholicDataRepository(compose.activity.applicationContext).also { repository = it }
+    private fun show(
+        loader: ReadingsLoader = { _, _ -> ReadingsResult.Failure("offline") },
+        api: MassApiLoader = { _, _ -> null }
+    ): CatholicDataRepository {
+        val repo = CatholicDataRepository(compose.activity.applicationContext, dateProvider = { CalendarDate(2026, 10, 12) }).also { repository = it }
         compose.setContent {
             SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "LIGHT", fontScale = 1.3f, reduceMotion = true) {
-                PrayerGuideEntries(
-                    repo, language,
-                    onOpenOccasion = { opened += "occasion:$it" },
-                    onOpenConfession = { opened += "confession" },
-                    onOpenTemptationGuides = { opened += "temptations" },
-                    onOpenNightRitual = { opened += "night_ritual" }
-                ) { opened += "prayer:$it" }
+                CompositionLocalProvider(LocalReadingsLoader provides loader, LocalMassApiLoader provides api) {
+                    PrayerGuideEntries(
+                        repo, language,
+                        onOpenOccasion = { opened += "occasion:$it" },
+                        onOpenConfession = { opened += "confession" },
+                        onOpenTemptationGuides = { opened += "temptations" },
+                        onOpenNightRitual = { opened += "night_ritual" }
+                    ) { opened += "prayer:$it" }
+                }
             }
         }
         return repo
@@ -210,5 +218,48 @@ class PrayerAccompanimentUiTest {
         tag("prayer_need_alternative").tap()
         assertEquals(listOf("prayer:memorare"), opened)
         assertTrue(repo.vaticanPrayers.first { it.id == "memorare" }.leaderText.es.isNotBlank())
+    }
+
+    @Test fun coldStartDoesNotNeedMassAndALateResultNeverReplacesTheChosenPassage() {
+        val ready = kotlinx.coroutines.CompletableDeferred<Unit>()
+        val rows = listOf(MassSection("Primera lectura", "Hch 1,1-11", "A"), MassSection("Evangelio", "Jn 1,1-8", "GOSPEL"))
+        var calls = 0
+        val repo = show({ lang, date ->
+            calls++
+            ready.await()
+            ReadingsResult.Success(VaticanDailyReadings("", "", "", rows, isoDate = date, language = lang))
+        }, { _, date -> ApiMassReadings(MassReadingsProvider.LECTURAS_DEL_DIA, "", "", rows, isoDate = date) })
+        openSituations()
+        assertEquals(0, calls)
+        tag("prayer_situation_gospel").tap()
+        tag("prayer_gospel_loading").assertExists()
+        tag("prayer_gospel_use_stable").tap()
+        ready.complete(Unit)
+        compose.waitUntil(5000) { compose.onAllNodesWithTag("prayer_gospel_use_today").fetchSemanticsNodes().isNotEmpty() }
+        tag("prayer_gospel_stable").assertExists()
+        tag("prayer_gospel_use_today").tap()
+        compose.onNodeWithText("GOSPEL").assertExists()
+        assertEquals(1, calls)
+        assertEquals("GOSPEL", repo.massGospels.read(key(repo, AppLanguage.ES))?.text)
+    }
+
+    @Test fun aColdStartShowsTheWeekdayGospelAutomaticallyAndReusesIt() {
+        var requests = 0
+        val rows = listOf(MassSection("Primera lectura", "Hch 1,1-11", "A"), MassSection("Evangelio", "Jn 1,1-8", "GOSPEL"))
+        show({ lang, date ->
+            requests++
+            ReadingsResult.Success(VaticanDailyReadings("", "", "", rows, isoDate = date, language = lang))
+        }, { _, date ->
+            requests++
+            ApiMassReadings(MassReadingsProvider.LECTURAS_DEL_DIA, "", "", rows, isoDate = date)
+        })
+        openSituations()
+        repeat(2) {
+            tag("prayer_situation_gospel").tap()
+            tag("prayer_gospel_today").assertExists()
+            compose.onNodeWithText("GOSPEL").assertExists()
+            compose.onNodeWithText("Ver otras formas de rezar").tap()
+        }
+        assertEquals(2, requests)
     }
 }
