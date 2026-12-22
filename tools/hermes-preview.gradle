@@ -3,7 +3,7 @@
 // Production applicationId, signing and version stay untouched.
 // Releases: .github/workflows/release-hermes-apk.yml builds, signs and publishes v<version> whenever this file changes.
 def HERMES_VERSION_CODE = 100
-def HERMES_VERSION_NAME = '2.7.0.1'
+def HERMES_VERSION_NAME = '2.7.1'
 
 gradle.beforeProject { project ->
     project.pluginManager.withPlugin('com.android.application') {
