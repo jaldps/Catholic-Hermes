@@ -30,3 +30,30 @@ Capturas de Chromium con la conexión de voz simulada. Se comprobó que el panel
 1. En un teléfono, denegar y conceder permiso, probar sin auriculares y con cable, USB y Bluetooth. Confirmar qué micrófono usa Android, volumen suave, claridad del susurro, latencia y convivencia con música y vela.
 2. A volumen bajo y con palabras de prueba, desconectar los auriculares, cambiar de salida, bloquear el teléfono y recibir una llamada. Verificar que nadie oye la voz en el altavoz, que se libera el micrófono y que no vuelve a activarse el amplificador al regresar.
 3. Comprobar la restauración del perfil de audio, el temporizador, TalkBack, la detección de soplidos y la revisión visual independiente.
+
+## Candidato del crítico sobre 2.7.2 (`ext/critico-272-oratorio-bt`)
+
+Parte de CatholicGPT `bb112e6e` (2.7.2) más el commit de Codex `ac365b8` (rama `ext/oratorio-bt-latencia`), que reducía
+los bloques de Bluetooth y ampliaba la cola si había interrupciones. El commit `54b8691` de esa rama (voces Supertonic 3)
+no se incluye. Sin APK, sin cambio de versión y sin tocar CatholicGPT. Lo que cambia respecto a lo descrito arriba:
+
+- **Cable y USB:** frecuencia nativa del dispositivo (44,1 o 48 kHz) y bloques de unos 5 ms en ráfagas enteras del HAL,
+  en lugar de 10 ms fijos. La cola adaptativa de Codex se usa también aquí.
+- **Bluetooth:** 16 kHz y bloques de 5 ms (80 muestras), como Codex; 32 kHz solo con LE Audio cuando entrada y salida
+  declaran esa frecuencia. La espera de la ruta de comunicación pasa de 3 s a 10 s.
+- **Paradas inmediatas** en un hilo propio: cambio de ruta de la pista o del micrófono, cambio de modo de audio (llamada u
+  otra app), captura silenciada por Android, retirada del dispositivo y `BECOMING_NOISY`. Además se comprueba el modo cada
+  250 ms en todas las versiones.
+- **Captura:** `VOICE_PERFORMANCE` con cable en Android 10+ (si el dispositivo la rechaza, vuelve a `VOICE_RECOGNITION`) y
+  captura marcada como sensible a la privacidad en Android 11+.
+- **Ganancia:** lineal con un limitador de picos (liberación de 150 ms) y el mismo techo de −6 dBFS. «2×» es 2× de verdad
+  hasta que actúa el limitador, y la distorsión con voz normal baja de varios por ciento a centésimas.
+
+Pruebas (CI, simulación con Robolectric; no son mediciones en teléfono): `VoiceBufferTest`, `VoicePlanTest`,
+`VoiceLimiterTest` y los 14 escenarios de `OratoryVoiceSimulationTest`. Resultados y evidencia en
+`docs/review/catholic1-2.7.2/evidence/ci/` de esta rama y en el informe `AUDIO-LATENCY.md` de la rama
+`ext/critico-catholic1-272`. Sigue sin pedir foco de audio, a propósito: la música y la vela de la escena conviven con la
+voz. Si se decide pedirlo, debe ser `AUDIOFOCUS_GAIN_TRANSIENT` y parar al perderlo.
+
+Antes de integrar: la prueba de 10 minutos en teléfono de las «Comprobaciones pendientes» de arriba, con cable, USB, SCO y
+LE Audio si hay, y `adb shell dumpsys media.audio_flinger` con la voz activa para ver si la pista obtuvo la ruta rápida.
