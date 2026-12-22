@@ -238,10 +238,13 @@ class OratoryVoiceSimulationTest {
         idle()
         assertTrue(waitFor { "headset" in statuses })
         assertTrue(waitFor { CriticoShadowAudioRecord.released.get() == 1 })
-        val audibleAfter = writes().count { it.atNanos > at && it.peak > 0 && it.playState == AudioTrack.PLAYSTATE_PLAYING }
-        note("statuses=$statuses audiblePlayingWritesAfterNoisy=$audibleAfter")
+        val audible = writes().filter { it.atNanos > at && it.peak > 0 && it.playState == AudioTrack.PLAYSTATE_PLAYING }
+        // Measured in time, not in blocks: the candidate writes 5 ms blocks where 2.7.2 wrote 10 ms ones.
+        // The allowance stays what it was for 2.7.2: one 10 ms block at 48 kHz.
+        val audibleMs = audible.sumOf { it.samples.size } / 48.0
+        note("statuses=$statuses audiblePlayingWritesAfterNoisy=${audible.size} audibleMsAfterNoisy=$audibleMs")
         save("becoming_noisy")
-        assertTrue(audibleAfter <= 1)
+        assertTrue(audibleMs <= 10.0)
     }
 
     @Test fun twentyStartStopCyclesLeaveNoMicrophoneReceiverOrTrackOpen() {
