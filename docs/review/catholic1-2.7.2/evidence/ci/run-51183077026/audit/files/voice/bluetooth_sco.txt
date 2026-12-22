@@ -1,0 +1,3 @@
+statuses=[bluetooth] reachedBluetooth=true modeDuring=3 communicationDeviceDuring=7
+trackRate=16000 recordRate=16000 blockSamples=160
+modeAfter=0 communicationDeviceAfter=null resizeRequests=[]

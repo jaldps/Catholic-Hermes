@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.CompactBandContrastTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-22T22:19:19.579Z" hostname="runnervmee2he" time="20.499">
+  <properties/>
+  <testcase name="titleAndCaptionAreReadableOverTheFiveRootIllustrations[APPLE-dark=false]" classname="com.example.CompactBandContrastTest" time="8.635"/>
+  <testcase name="titleAndCaptionAreReadableOverTheFiveRootIllustrations[APPLE-dark=true]" classname="com.example.CompactBandContrastTest" time="2.368"/>
+  <testcase name="titleAndCaptionAreReadableOverTheFiveRootIllustrations[CLASSIC-dark=false]" classname="com.example.CompactBandContrastTest" time="2.319"/>
+  <testcase name="titleAndCaptionAreReadableOverTheFiveRootIllustrations[CLASSIC-dark=true]" classname="com.example.CompactBandContrastTest" time="2.281"/>
+  <testcase name="titleAndCaptionAreReadableOverTheFiveRootIllustrations[GLASS-dark=false]" classname="com.example.CompactBandContrastTest" time="2.313"/>
+  <testcase name="titleAndCaptionAreReadableOverTheFiveRootIllustrations[GLASS-dark=true]" classname="com.example.CompactBandContrastTest" time="2.271"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
