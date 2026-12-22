@@ -14,6 +14,7 @@ Desde la 1.8.22, cada versión se publica también en **Releases** (columna dere
 - **Guía de la Misa.** En horizontal, las lecturas aparecen antes que la explicación.
 - **Notificaciones.** Icono propio.
 - Sin probar todavía en un teléfono.
+- SHA-256 `082b140d03e934a65133f9b5dcbd6b76948e66015fb7ccfb03a817eab57bbbfb`, 167286842 bytes. [Compilación y verificación](https://github.com/jaldps/Catholic-Hermes/actions/runs/50972648966).
 
 ## Catholic1 2.7
 
