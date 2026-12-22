@@ -29,11 +29,12 @@ jobs:
       regression: ${{ steps.p.outputs.regression }}
       shots: ${{ steps.p.outputs.shots }}
       emulator: ${{ steps.p.outputs.emulator }}
+      voices: ${{ steps.p.outputs.voices }}
     steps:
       - uses: actions/checkout@v5
       - id: p
         run: |
-          for j in audit regression shots emulator; do
+          for j in audit regression shots emulator voices; do
             if grep -qx "$j" tools/review-272/ci/jobs.txt; then echo "$j=true" >> "$GITHUB_OUTPUT"; else echo "$j=false" >> "$GITHUB_OUTPUT"; fi
           done
 
@@ -155,8 +156,31 @@ jobs:
           if-no-files-found: ignore
           retention-days: 3
 
+  voices:
+    needs: plan
+    if: needs.plan.outputs.voices == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Listening samples and hashes of the proposed voices
+        run: |
+          sudo apt-get install -y ffmpeg >/dev/null 2>&1 || true
+          pip install sherpa-onnx soundfile numpy
+          python -I tools/review-272/voice_samples.py "$RUNNER_TEMP/out/voices" || true
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with:
+          name: out-voices
+          path: ${{ runner.temp }}/out/
+          if-no-files-found: ignore
+          retention-days: 3
+
   publish:
-    needs: [plan, tests, emulator]
+    needs: [plan, tests, emulator, voices]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
     steps:
@@ -178,7 +202,7 @@ jobs:
             echo
             echo "- Commit: ${{ github.sha }}"
             echo "- Workflow: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-            echo "- Results: tests=${{ needs.tests.result }} emulator=${{ needs.emulator.result }}"
+            echo "- Results: tests=${{ needs.tests.result }} emulator=${{ needs.emulator.result }} voices=${{ needs.voices.result }}"
             echo "- Runner: GitHub-hosted ubuntu-latest. Emulator results are not physical-device measurements."
           } > "$dest/RUN.md"
           find "$dest" -name '*.apk' -delete
