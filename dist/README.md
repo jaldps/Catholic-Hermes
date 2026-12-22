@@ -13,6 +13,7 @@ Desde la 1.8.22, cada versión se publica también en **Releases** (columna dere
 - **Calendario y santos.** Agenda con fechas y explicaciones de la disciplina penitencial. Desde las fichas de santos con oraciones vinculadas puedes abrirlas y volver a la ficha.
 - **Estudio y vida espiritual.** Quince lecciones revisadas en español, inglés y portugués, referencias de los santuarios, indicaciones de conexión en las Horas y planes de lectura, y mejoras de privacidad y edición en el diario.
 - Sin prueba en teléfono físico. Antes de usar el amplificador en privado, comprueba la salida con los auriculares que vas a utilizar.
+- SHA-256 `646dfefc79afe62027d4e8eaf19fef0c21f322d43bc705b2496b8c1aaf81ce6a`, 167267824 bytes. [Compilación y verificación](https://github.com/jaldps/Catholic-Hermes/actions/runs/50931613921).
 
 ## Catholic1 2.6.17
 
