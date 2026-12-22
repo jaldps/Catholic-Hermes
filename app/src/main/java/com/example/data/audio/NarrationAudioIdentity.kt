@@ -75,9 +75,13 @@ internal data class PiperSynthesisProfile(
             loaded[pack]?.let { return it }
             return runCatching {
                 if (!File(directory, pack.verificationMarker).isFile) return null
-                val config = File(directory, "model.json")
+                val config = File(directory, if (pack.supertonic) "tts.json" else "model.json")
                 val bytes = config.readBytes()
                 if (sha256(bytes) != expectedConfigSha256) return null
+                if (pack.supertonic) {
+                    // No eSpeak or VITS scales. The model uses Unicode directly.
+                    return@runCatching PiperSynthesisProfile(pack.language.code, 0f, 0f, 1f, 44_100)
+                }
                 val definition = PiperModelDefinition.read(pack, config)
                 val sampleRate = JSONObject(String(bytes, Charsets.UTF_8)).getJSONObject("audio").getInt("sample_rate")
                 PiperSynthesisProfile(
@@ -142,8 +146,13 @@ internal class NarrationAudioIdentity private constructor(
         floatField("lengthScale", profile.lengthScale)
         floatField("silenceScale", PiperSynthesisProfile.SILENCE_SCALE)
         field("sampleRate", profile.sampleRate.toString())
-        field("phonemizer", PiperSynthesisProfile.PHONEMIZER)
-        field("engine", PiperSynthesisProfile.ENGINE)
+        if (speaker.pack.supertonic) {
+            field("phonemizer", "unicode")
+            field("engine", "sherpa-onnx-2.0.3/supertonic-3/int8/${Supertonic.STEPS}")
+        } else {
+            field("phonemizer", PiperSynthesisProfile.PHONEMIZER)
+            field("engine", PiperSynthesisProfile.ENGINE)
+        }
         field("format", FORMAT)
         field("build", build)
         field("take", take.toString())
