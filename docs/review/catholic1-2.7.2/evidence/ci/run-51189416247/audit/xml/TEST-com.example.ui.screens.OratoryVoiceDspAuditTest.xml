@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ui.screens.OratoryVoiceDspAuditTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-22T22:50:31.684Z" hostname="runnervmee2he" time="0.43">
+  <properties/>
+  <testcase name="harmonicDistortionOfTheLimiter" classname="com.example.ui.screens.OratoryVoiceDspAuditTest" time="0.225"/>
+  <testcase name="transferCurveAndCeiling" classname="com.example.ui.screens.OratoryVoiceDspAuditTest" time="0.01"/>
+  <testcase name="processingCostPerBlock" classname="com.example.ui.screens.OratoryVoiceDspAuditTest" time="0.191"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,1 @@
+statuses=[bluetooth, headset] voiceWritesOnEarpiece=0 modeAfter=0

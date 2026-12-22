@@ -1,0 +1,66 @@
+{
+ "part": "audit",
+ "totals": {
+  "tests": 34,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "classes": [
+  {
+   "cls": "com.example.OratoryMediaTest",
+   "tests": 6,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.037,
+   "file": "audit/xml/TEST-com.example.OratoryMediaTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceBufferTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.032,
+   "file": "audit/xml/TEST-com.example.VoiceBufferTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceLimiterTest",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.207,
+   "file": "audit/xml/TEST-com.example.VoiceLimiterTest.xml"
+  },
+  {
+   "cls": "com.example.VoicePlanTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.024,
+   "file": "audit/xml/TEST-com.example.VoicePlanTest.xml"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceDspAuditTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.43,
+   "file": "audit/xml/TEST-com.example.ui.screens.OratoryVoiceDspAuditTest.xml"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "tests": 14,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.962,
+   "file": "audit/xml/TEST-com.example.ui.screens.OratoryVoiceSimulationTest.xml"
+  }
+ ],
+ "failed": []
+}
