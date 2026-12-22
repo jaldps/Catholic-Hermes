@@ -155,9 +155,9 @@ internal class OratoryVoice(private val context: Context, private val report: (S
                 }
             } else null
             try {
-                audio.registerAudioDeviceCallback(disconnect, main)
+                audio.registerAudioDeviceCallback(disconnect, watch)
                 ContextCompat.registerReceiver(context, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),
-                    ContextCompat.RECEIVER_NOT_EXPORTED)
+                    null, watch, ContextCompat.RECEIVER_NOT_EXPORTED)
                 // Best effort: the per-block route check and the mode poll below remain the guarantee.
                 runCatching { player.addOnRoutingChangedListener(playerRoute, watch) }
                 runCatching { recorder.addOnRoutingChangedListener(recorderRoute, watch) }
@@ -233,10 +233,11 @@ internal class OratoryVoice(private val context: Context, private val report: (S
     }
 
     private fun plan(input: AudioDeviceInfo, output: AudioDeviceInfo, bluetooth: Boolean): MonitorPlan =
-        if (bluetooth) VoiceBuffer.bluetooth(
-            Build.VERSION.SDK_INT >= 31 && output.type == AudioDeviceInfo.TYPE_BLE_HEADSET,
-            input.sampleRates, output.sampleRates,
-        ) else VoiceBuffer.wired(
+        if (bluetooth) {
+            val le = Build.VERSION.SDK_INT >= 31 && output.type == AudioDeviceInfo.TYPE_BLE_HEADSET
+            fun rates(d: AudioDeviceInfo) = if (le) runCatching { d.sampleRates }.getOrNull() ?: IntArray(0) else IntArray(0)
+            VoiceBuffer.bluetooth(le, rates(input), rates(output))
+        } else VoiceBuffer.wired(
             audio.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)?.toIntOrNull(),
             audio.getProperty(AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER)?.toIntOrNull(),
         )
