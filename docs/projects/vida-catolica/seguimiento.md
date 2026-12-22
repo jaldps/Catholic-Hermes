@@ -1,6 +1,6 @@
 # Vida católica · reparto aprobado y seguimiento
 
-> Actualización de entrega · Véase [V02 · Catholic1 2.6.18](informes/V02.md) para la integración posterior a este tablero de V00 y V01.
+> Actualización de entrega · Véase [V02 · Catholic1 2.7](informes/V02.md) para la integración posterior a este tablero de V00 y V01.
 
 Integración `ext/vida-catolica` en `680e1124`. [Corte V00 de Codex, escenarios y reservas de archivos](informes/V00.md). Las ramas candidatas aún no se consideran aceptadas.
 Base funcional 2.6.17 · `29b52a74`. C01, M02 y A04 tienen entregas en revisión. Para ramas pendientes, la base indicada es la referencia del corte y deberá actualizarse al aceptar dependencias.

@@ -2,6 +2,18 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.7
+
+[Descargar Catholic1 2.7](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7/Catholic1-2.7.apk). También puedes actualizar desde Explorar → Ajustes → Actualizaciones.
+
+- **Mi oratorio.** En Ambiente → Sonido, «Escuchar mi voz» permite oírte en auriculares con micrófono junto a la música y la vela. Empieza con el volumen bajo. La voz se procesa en el dispositivo, sin guardarse ni enviarse. Bluetooth requiere Android 12 o posterior y un perfil de llamadas compatible. Puede haber retardo o bajar la calidad de la música. Se recomienda usar cable.
+- **Divina Misericordia.** «Rezar ambas» abre la intención del día y permite continuar con la Coronilla guiada. Al volver, puedes marcar la jornada manualmente. Las dos devociones siguen disponibles por separado.
+- **Misa y Evangelio.** Guía por pasos con acceso directo a las lecturas y regreso al mismo paso, orientación para el Triduo y comprobación de las referencias de las fuentes del día. Se corrigió la división de Juan 6 en inglés y portugués.
+- **Inicio y Orar.** Accesos a la oración sugerida, acompañamiento para distintas necesidades y un cálculo común del progreso de las novenas en la app, los avisos y los widgets.
+- **Calendario y santos.** Agenda con fechas y explicaciones de la disciplina penitencial. Desde las fichas de santos con oraciones vinculadas puedes abrirlas y volver a la ficha.
+- **Estudio y vida espiritual.** Quince lecciones revisadas en español, inglés y portugués, referencias de los santuarios, indicaciones de conexión en las Horas y planes de lectura, y mejoras de privacidad y edición en el diario.
+- Sin prueba en teléfono físico. Antes de usar el amplificador en privado, comprueba la salida con los auriculares que vas a utilizar.
+
 ## Catholic1 2.6.17
 
 [Descargar Catholic1 2.6.17](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.6.17/Catholic1-2.6.17.apk). También se instala desde Explorar → Ajustes → Actualizaciones.
