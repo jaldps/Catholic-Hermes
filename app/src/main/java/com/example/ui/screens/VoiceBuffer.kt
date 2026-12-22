@@ -101,3 +101,26 @@ internal class BluetoothQueue(original: Int) :
     MonitorQueue(original, VoiceBuffer.BT_TARGET, VoiceBuffer.BT_BLOCK, VoiceBuffer.BT_RATE / 4)
 
 internal fun MonitorPlan.queue(original: Int) = MonitorQueue(original, target, block, checkEvery)
+
+/**
+ * Linear gain with a peak limiter (candidate for VOZA-07). Below the ceiling the voice is only scaled, so a
+ * whisper is not distorted. A peak above the ceiling is caught on the same sample (no look-ahead, so no added
+ * latency) and the reduction recovers over [releaseMs]. The ceiling is the same −6 dBFS as OratoryVoice.amplify.
+ */
+internal class VoiceLimiter(rate: Int, releaseMs: Int = 150) {
+    private val release = (1.0 - Math.exp(-1.0 / (rate * releaseMs / 1000.0))).toFloat()
+    private var reduction = 1f
+
+    fun process(block: ShortArray, count: Int, gain: Int) {
+        val g = gain.coerceIn(1, 8).toFloat()
+        for (i in 0 until count) {
+            val x = block[i] * g
+            val a = kotlin.math.abs(x)
+            val desired = if (a > CEILING) CEILING / a else 1f
+            reduction = if (desired < reduction) desired else reduction + (desired - reduction) * release
+            block[i] = (x * reduction).coerceIn(-CEILING, CEILING).toInt().toShort()
+        }
+    }
+
+    companion object { const val CEILING = 16384f }
+}

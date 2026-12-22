@@ -188,6 +188,7 @@ internal class OratoryVoice(private val context: Context, private val report: (S
                 if (recorder.recordingState != AudioRecord.RECORDSTATE_RECORDING) return "busy"
                 var unverifiedFrames = 0
                 var framesUntilModeCheck = rate / 4
+                val limiter = VoiceLimiter(rate)
                 while (token == generation.get()) {
                     val count = recorder.read(block, 0, block.size)
                     if (count <= 0) return "unavailable"
@@ -202,8 +203,7 @@ internal class OratoryVoice(private val context: Context, private val report: (S
                             queue.observe(player.underrunCount, resize)
                             main.post { if (token == generation.get()) report(if (bluetooth) "bluetooth" else "active") }
                         }
-                        val level = gain
-                        for (i in 0 until count) block[i] = amplify(block[i], level)
+                        limiter.process(block, count, gain)
                     }
                     // A call or another app taking over the audio mode ends the session (also before API 31).
                     framesUntilModeCheck -= count
