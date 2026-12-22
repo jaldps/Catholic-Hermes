@@ -58,12 +58,12 @@ def nav_bar(mode):
 
 def path_and_oratory(tag):
     shot(f'{tag}_home'); dump_bounds(f'{tag}_home')
-    if tap(r'^(mi camino|my path|meu caminho)$'):
+    if tap(r'^(path|camino|caminho|mi camino|my path|meu caminho)$'):
         shot(f'{tag}_my_path'); dump_bounds(f'{tag}_my_path')
         sh('input', 'swipe', '540', '1800', '540', '700', '400'); time.sleep(1.5)
         shot(f'{tag}_my_path_scrolled'); dump_bounds(f'{tag}_my_path_scrolled')
         sh('input', 'swipe', '540', '700', '540', '1800', '400'); time.sleep(1)
-        if tap(r'(mi oratorio|my oratory|meu oratório)', 5):
+        if tap(r'(oratory|oratorio|oratório)', 5):
             shot(f'{tag}_oratory'); dump_bounds(f'{tag}_oratory')
             top = sh('top', '-b', '-n', '3', '-d', '2')
             with open(os.path.join(OUT, f'{tag}_oratory_top.txt'), 'w') as f:
@@ -73,6 +73,13 @@ def path_and_oratory(tag):
         shot(f'{tag}_read'); dump_bounds(f'{tag}_read')
         if tap(r'^(misa|mass|missa)$', 4):
             shot(f'{tag}_mass'); dump_bounds(f'{tag}_mass')
+            for i in (1, 2, 3):
+                sh('input', 'swipe', '540', '1500', '540', '800', '500'); time.sleep(1.5)
+                shot(f'{tag}_mass_scroll{i}'); dump_bounds(f'{tag}_mass_scroll{i}')
+            if tag == 'nav_threebutton' and tap(r'(follow.*mass|seguir la misa|acompanhar a missa|how to follow|cómo seguir|como acompanhar)', 3):
+                shot(f'{tag}_mass_guide'); dump_bounds(f'{tag}_mass_guide')
+                if tap(r'(step by step|paso a paso|passo a passo)', 3):
+                    shot(f'{tag}_mass_steps'); dump_bounds(f'{tag}_mass_steps')
 
 launch()
 for mode in ('gesture', 'threebutton'):
