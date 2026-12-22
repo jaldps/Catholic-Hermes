@@ -70,7 +70,7 @@ object ReminderScheduler {
     fun discreetNotification(context: Context, reminderId: String, title: String, body: String): android.app.Notification {
         ensureChannel(context)
         return NotificationCompat.Builder(context, REMINDER_CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setSmallIcon(com.example.R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
@@ -268,7 +268,7 @@ object ReminderScheduler {
         ensureChannel(context)
         if (!notificationsAvailable(context)) return false
         val notification = NotificationCompat.Builder(context, REMINDER_CHANNEL_ID)
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setSmallIcon(com.example.R.drawable.ic_notification)
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))

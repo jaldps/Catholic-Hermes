@@ -148,7 +148,9 @@ import com.example.data.models.Testament
 import com.example.data.news.ReadingsResult
 import com.example.data.news.MassReadingOrigin
 import com.example.data.news.SourcedMassSection
+import com.example.data.liturgy.PlatenseVersification
 import com.example.data.news.massBibleLocation
+import com.example.data.news.usesModernSpanishEdition
 import com.example.data.news.MassReadingPreference
 import com.example.data.news.MassReadingsProvider
 import com.example.data.news.differentMassGospels
@@ -2651,9 +2653,21 @@ internal fun DailyMissalView(
                         }
                         if (!loading && usesApi && provider == MassReadingsProvider.LECTURAS_DEL_DIA && currentLanguage == AppLanguage.ES) {
                             Text(
-                                "Los pasajes de la API usan la Biblia Platense. Si una cita indica una fracción, se muestra el versículo entero.",
+                                "La API da las citas; el texto es de la Biblia Platense de la app. Si una cita indica una fracción, se muestra el versículo entero.",
                                 style = styles.footnote, color = p.textSecondary,
                                 modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 6.dp)
+                            )
+                        }
+                        if (!loading && usesVatican) {
+                            Text(
+                                currentLanguage.pick(
+                                    "Vatican News usa su propia traducción. Tu Biblia puede decirlo con otras palabras.",
+                                    "Vatican News uses its own translation. Your Bible may word it differently.",
+                                    "O Vatican News usa sua própria tradução. Sua Bíblia pode dizer o mesmo com outras palavras."
+                                ),
+                                style = styles.footnote, color = p.textSecondary,
+                                modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 6.dp)
+                                    .testTag("mass_translation_note")
                             )
                         }
                         if (online && !waiting && !hasCoreMassReadings(lessons, requiresSecond)) {
@@ -2748,7 +2762,18 @@ internal fun DailyMissalView(
                         beingRead = playingLesson == i,
                         sheetWidth = sheetWidth,
                         nowLabel = currentLanguage.pick("Leyendo ahora", "Reading now", "Lendo agora"),
-                        extraSource = providerName?.takeIf { fromApi && usesVatican },
+                        extraSource = listOfNotNull(
+                            providerName?.takeIf { fromApi && usesVatican },
+                            // The Platense numbers these verses differently: say which Bible is being read.
+                            PlatenseVersification.MODERN_EDITION_NAME.takeIf {
+                                fromApi && currentLanguage == AppLanguage.ES && lesson.text.isNotBlank() && usesModernSpanishEdition(lesson.citation)
+                            }
+                        ).joinToString(" · ").ifBlank { null },
+                        note = if (shortLabels[i] == currentLanguage.pick("Cántico", "Canticle", "Cântico")) currentLanguage.pick(
+                            "Hoy este cántico bíblico ocupa el lugar del salmo.",
+                            "Today this biblical canticle takes the place of the psalm.",
+                            "Hoje este cântico bíblico ocupa o lugar do salmo."
+                        ) else null,
                         missingText = if (lesson.text.isBlank()) currentLanguage.pick(
                             "Lee el texto en la fuente", "Read the text at the source", "Leia o texto na fonte"
                         ) else null,
@@ -3128,6 +3153,7 @@ private fun MissalLesson(
     sheetWidth: Dp,
     nowLabel: String = "",
     extraSource: String? = null,
+    note: String? = null,
     missingText: String? = null,
     openSource: (() -> Unit)? = null,
     bibleLabel: String,
@@ -3169,6 +3195,10 @@ private fun MissalLesson(
                     com.example.ui.design.AppChevron(Modifier.size(12.dp))
                 }
               }
+            }
+            if (note != null) {
+                Spacer(Modifier.height(4.dp))
+                Text(note, style = styles.footnote, color = p.textSecondary, modifier = Modifier.testTag("mass_canticle_note"))
             }
             if (!phone && openBible != null) AppTextButton(bibleLabel, openBible)
             if (lesson.text.isNotBlank()) {

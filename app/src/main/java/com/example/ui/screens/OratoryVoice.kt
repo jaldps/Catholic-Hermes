@@ -1,17 +1,21 @@
 package com.example.ui.screens
 
 import android.annotation.SuppressLint
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.media.*
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.Process
+import androidx.core.content.ContextCompat
 import java.util.concurrent.Executors
 import kotlin.math.abs
 
 /** Live sidetone only. No files, background service, network or change to system volume. */
-internal class OratoryVoice(context: Context, private val report: (String) -> Unit) {
+internal class OratoryVoice(private val context: Context, private val report: (String) -> Unit) {
     private val audio = requireNotNull(context.getSystemService(AudioManager::class.java))
     private val main = Handler(Looper.getMainLooper())
     private val worker = Executors.newSingleThreadExecutor()
@@ -113,8 +117,19 @@ internal class OratoryVoice(context: Context, private val report: (String) -> Un
                     }
                 }
             }
+            // Android sends this before it moves the sound to the speaker; the device callback can come after.
+            val noisy = object : BroadcastReceiver() {
+                override fun onReceive(c: Context?, intent: Intent?) {
+                    if (generation == token && intent?.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY) {
+                        stop()
+                        report("headset")
+                    }
+                }
+            }
             try {
                 audio.registerAudioDeviceCallback(disconnect, main)
+                ContextCompat.registerReceiver(context, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),
+                    ContextCompat.RECEIVER_NOT_EXPORTED)
                 if (!recorder.setPreferredDevice(input) || !player.setPreferredDevice(output)) return "headset"
                 synchronized(lock) {
                     if (token != generation) return "off"
@@ -151,6 +166,7 @@ internal class OratoryVoice(context: Context, private val report: (String) -> Un
                 synchronized(lock) { playing = null }
                 player.release()
                 audio.unregisterAudioDeviceCallback(disconnect)
+                runCatching { context.unregisterReceiver(noisy) }
             }
         } finally {
             recorder.release()

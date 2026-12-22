@@ -167,7 +167,7 @@ object NoticeScheduler {
         ReminderScheduler.ensureChannel(context)
         return NotificationCompat.Builder(context, REMINDER_CHANNEL_ID)
             .setOnlyAlertOnce(onlyAlertOnce)
-            .setSmallIcon(android.R.drawable.ic_dialog_info)
+            .setSmallIcon(com.example.R.drawable.ic_notification)
             .setContentTitle(message.title)
             .setContentText(message.body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(message.body))
@@ -183,7 +183,7 @@ object NoticeScheduler {
     internal fun NotificationCompat.Builder.privateOnLockScreen(context: Context, channel: String, title: String): NotificationCompat.Builder =
         setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setPublicVersion(NotificationCompat.Builder(context, channel)
-                .setSmallIcon(android.R.drawable.ic_dialog_info)
+                .setSmallIcon(com.example.R.drawable.ic_notification)
                 .setContentTitle(title)
                 .setCategory(NotificationCompat.CATEGORY_REMINDER)
                 .build())

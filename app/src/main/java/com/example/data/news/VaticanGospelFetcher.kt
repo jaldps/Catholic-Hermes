@@ -234,6 +234,8 @@ class VaticanGospelFetcher(
             replace(Regex("<[^>]*>"), " ")
                 .replace("&nbsp;", " ")
                 .replace(Regex("&([a-zA-Z]+|#\\d+|#[xX][0-9a-fA-F]+);")) { decode(it.value) }
+                // The Spanish feed types some citations with a Greek accented iota («Isa\u03afas»), which no book name has.
+                .replace('\u03af', 'í')
                 .replace(Regex("\\s+"), " ")
                 .trim()
 

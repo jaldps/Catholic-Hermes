@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Status-bar icon: an open book under a cross. Android uses only its silhouette. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M11,1.5h2v2.5h2.5v2H13v5h-2V6H8.500V4H11z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M2,11.500C5.500,10.800 8.800,11.500 11.200,13.400V22C8.800,20.200 5.500,19.600 2,20.200z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M22,11.500C18.500,10.800 15.200,11.500 12.800,13.400V22C15.200,20.200 18.500,19.600 22,20.200z" />
+</vector>

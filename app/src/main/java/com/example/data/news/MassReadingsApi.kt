@@ -177,7 +177,10 @@ internal class MassReadingsApi(
                     ?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
                 val citation = spans.firstOrNull { it.hasClass("reading-cita") }?.contents?.plainHtml()
                     ?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
-                slot to MassSection(label, citation, resolvePassage(citation).orEmpty())
+                // On some days the response is a canticle (1 Sam 2, Lk 1, Is 12): the site still calls it a psalm.
+                val canticle = SPANISH_PSALM.matches(slot) &&
+                    massCitationReference(citation, wholeVerses = true)?.let { it.bookId != "psa" } == true
+                slot to MassSection(if (canticle) "Cántico" else label, citation, resolvePassage(citation).orEmpty())
             }.toMutableList()
             if (citations.none { (slot) -> slot == "text-primera" || SPANISH_ORDINAL.matches(slot) } ||
                 citations.none { (slot) -> SPANISH_PSALM.matches(slot) } ||

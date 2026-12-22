@@ -4,6 +4,8 @@ import android.app.Application
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.models.AppLanguage
 import com.example.data.news.MassReadingsApi
+import com.example.data.news.massCitationReference
+import com.example.data.news.usesModernSpanishEdition
 import com.example.data.repository.CatholicDataRepository
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -61,5 +63,52 @@ class MassBundledReadingsTest {
         } finally {
             repository.close()
         }
+    }
+
+    /** Citations of the Spanish lectionary whose verses the Platense numbers differently, cross a chapter or list parts. */
+    @Test
+    fun spanishCitationsReadTheVersesTheLectionaryMeans() {
+        val repository = CatholicDataRepository(ApplicationProvider.getApplicationContext<Application>())
+        try {
+            fun passage(citation: String) = checkNotNull(repository.massPassage(citation, AppLanguage.ES)) { citation }
+            fun starts(citation: String, words: String) = assertTrue("$citation: ${passage(citation).take(80)}", passage(citation).startsWith(words))
+            starts("Is 9, 1-3. 5-6", "El pueblo que andaba en tinieblas")
+            assertTrue("Elías" in passage("Mal 3, 1-4. 23-24"))
+            assertTrue("Sión" in passage("Zac 2, 5-9. 14-15c"))
+            assertTrue("Josafat" in passage("Jl 4, 12-21"))
+            assertTrue("Felipe" in passage("Hch 8, 26-40"))
+            // Joel 2 agrees in both editions up to verse 27: it stays in the Platense.
+            assertFalse(usesModernSpanishEdition("Jl 2, 12-18"))
+            assertTrue(usesModernSpanishEdition("Jl 3, 1-5"))
+            // After a chapter span the following verses belong to the second chapter.
+            assertEquals(listOf(3 to 4, 4 to 4), checkNotNull(massCitationReference("2 Cor 3, 15 — 4, 1. 3-6", wholeVerses = true))
+                .ranges.map { it.chapter to it.endChapter })
+            // The response is the opening verse: printed once.
+            val hannah = passage("1 Sam 2, 1. 4-5. 6-7. 8abcd (R.: cf. 1a)")
+            assertTrue(hannah.startsWith("℟. ") && hannah.split("Exalta mi corazón").size == 2)
+            // Psalms the Platense counts differently.
+            assertTrue("Jerusalén" in passage("Sal 147, 12-13. 14-15. 19-20 (R.: 12a)"))
+            assertTrue("tierra" in passage("Sal 66, 2-3. 5. 6 y 8 (R.: 4)"))
+            for (parts in listOf("Dan 3, 52a y c. 53a. 54a. 55a. 56a (R.: 52b)", "Sal 129, 1b-2. 3-4. 5-7ab. (R.: 7cd)",
+                "Sal 122, 1b-2b. 2cdefg. 3-4 (R.: cf. 2)", "Sal 113 A, 1-2. 3-4. 5-6", "Cf. Jn 17, 17b. a", "Tob 13, 2. 7. 8abc. 8defg (R.: 1b)")) {
+                assertTrue(parts, passage(parts).isNotBlank())
+            }
+        } finally {
+            repository.close()
+        }
+    }
+
+    @Test
+    fun aCanticleInThePsalmsPlaceIsCalledACanticle() {
+        val html = """
+            <link rel="canonical" href="https://lecturasdeldia.org/2026/12/22/">
+            <article data-date="2026-12-22"><h1>Martes</h1><section class="readings">
+            <button class="reading-header" aria-controls="text-primera"><span class="reading-label">Primera Lectura</span><span class="reading-cita">1 Sam 1, 24-28</span></button>
+            <button class="reading-header" aria-controls="text-salmo"><span class="reading-label">Salmo Responsorial</span><span class="reading-cita">1 Sam 2, 1. 4-5. 6-7. 8abcd (R.: cf. 1a)</span></button>
+            <button class="reading-header" aria-controls="text-evangelio"><span class="reading-label">Evangelio</span><span class="reading-cita">Lc 1, 46-56</span></button>
+            </section></article>
+        """.trimIndent()
+        assertEquals(listOf("Primera Lectura", "Cántico", "Evangelio"),
+            checkNotNull(MassReadingsApi.spanish(html, LocalDate.of(2026, 12, 22)) { null }).sections.map { it.heading })
     }
 }

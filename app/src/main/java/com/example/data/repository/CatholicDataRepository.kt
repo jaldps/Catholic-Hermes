@@ -240,16 +240,36 @@ class CatholicDataRepository(
     val bibleVersions: List<BibleVersionInfo> get() = BibleData.bibleVersions
     val dailyMassReading: DailyMassReading get() = getMassReading(dateProvider())
 
+    /**
+     * The passage in the bundled edition that shares the lectionary's verse division. A verse that edition omits inside
+     * the passage (Acts 8:37) is passed over; a missing first or last verse means the citation does not fit: no passage.
+     */
+    private fun modernSpanishVerses(reference: com.example.data.liturgy.ScriptureReference): List<com.example.data.models.BibleVerse> {
+        val result = LinkedHashMap<Pair<Int, Int>, com.example.data.models.BibleVerse>()
+        for (range in reference.ranges) for (chapter in range.chapter..range.endChapter) {
+            val verses = bibleProvider?.getVerses(reference.bookId, chapter, AppLanguage.ES,
+                com.example.data.liturgy.PlatenseVersification.MODERN_EDITION_ID, fallbackToEnglish = false).orEmpty()
+            val start = if (chapter == range.chapter) range.verseStart else null
+            val end = if (chapter == range.endChapter) range.verseEnd ?: range.verseStart else null
+            if (verses.isEmpty() || listOfNotNull(start, end).any { v -> verses.none { it.number == v } }) return emptyList()
+            verses.filter { it.number in (start ?: 0)..(end ?: Int.MAX_VALUE) }.forEach { result.putIfAbsent(chapter to it.number, it) }
+        }
+        return result.values.toList()
+    }
+
     internal fun massPassage(citation: String, language: AppLanguage): String? {
         val reference = com.example.data.news.massCitationReference(citation, wholeVerses = language == AppLanguage.ES) ?: return null
         fun read(ref: com.example.data.liturgy.ScriptureReference) =
-            massScriptureResolver.verses(ref, language, deduplicate = true).map { it.text.get(language).trim() }
+            (if (language == AppLanguage.ES && com.example.data.liturgy.PlatenseVersification.differs(ref)) modernSpanishVerses(ref)
+            else massScriptureResolver.verses(ref, language, deduplicate = true)).map { it.text.get(language).trim() }
                 .takeIf { it.isNotEmpty() && it.none(String::isBlank) }
         val verses = read(reference) ?: return null
         val response = com.example.data.news.massPsalmResponseReference(citation, reference)
             ?.let(::read)?.joinToString(" ")
         if (reference.bookId != "psa" && response == null) return verses.joinToString(" ")
         val body = verses.joinToString("\n")
+        // When the response is the verse the psalm opens with, whole verses would print it twice in a row.
+        if (response != null && response == verses.first()) return "℟. $body"
         return response?.let { "℟. $it\n\n$body" } ?: body
     }
 

@@ -8,6 +8,7 @@ import com.example.data.liturgy.LiturgicalCalendar
 import com.example.data.liturgy.LiturgicalSeason
 import com.example.data.liturgy.BibleReferenceQuery
 import com.example.data.liturgy.FoundationRef
+import com.example.data.liturgy.PlatenseVersification
 import com.example.data.liturgy.PsalmNumbering
 import com.example.data.liturgy.PsalmNumberingMap
 import com.example.data.liturgy.ScriptureRange
@@ -72,6 +73,12 @@ private val qualifiers = Regex("""\([^()]*\)""")
 private val versePartSuffix = Regex("""(?<=\d)[a-f]+(?=\s*(?:[.,;:\-–—]|\b[ey]\b|$))""", RegexOption.IGNORE_CASE)
 private val verseConjunction = Regex("""\s+[ey]\s+""", RegexOption.IGNORE_CASE)
 private val spanishChapterSpan = Regex("""\s+[—–]\s+(\d{1,3})\s*,\s*(?=\d)""")
+// «Dan 3, 52a y c», «Jn 17, 17b. a»: several parts of one verse, read whole like a single part.
+private val versePartList = Regex("""(?<=\d)[a-h]+(?:\s*(?:[.,]|\b[ey]\b)\s*[a-h]+(?![\p{L}\d]))*(?=\s*(?:[.,;:\-–—]|\b[ey]\b|$))""", RegexOption.IGNORE_CASE)
+// «Sal 113 A» and «113 B» are the two halves of Vulgate Psalm 113 (Hebrew 114 and 115).
+private val psalm113Half = Regex("""^(Sal(?:mo)?\.?\s*113)\s*([AB])(?=\s*,)""", RegexOption.IGNORE_CASE)
+// After «3, 15 — 4, 1» the verses that follow belong to the second chapter.
+private val versesAfterChapterSpan = Regex("""(-(\d{1,3}):\d{1,3}),(?=\d)""")
 private val leadingCf = Regex("""^cf\.\s*""", RegexOption.IGNORE_CASE)
 // Keep the accents in these aliases: Portuguese Jo (João) and Jó are different books.
 private val lectionaryAliases = mapOf(
@@ -89,24 +96,29 @@ internal fun massCitationReference(
     wholeVerses: Boolean = false,
     platensePsalmNumbering: Boolean = wholeVerses
 ): ScriptureReference? {
-    val clean = citation.replace(qualifiers, "").trim().let { if (wholeVerses) it.replace(leadingCf, "") else it }
+    val unqualified = citation.replace(qualifiers, "").trim()
+        .let { if (wholeVerses) it.replace(leadingCf, "").trimEnd('.', ',', ';', ' ') else it }
+    val half = if (wholeVerses) psalm113Half.find(unqualified)?.groupValues?.get(2)?.uppercase(Locale.ROOT) else null
+    val clean = if (half == null) unqualified else unqualified.replace(psalm113Half, "$1")
     val match = referenceParts.matchEntire(clean) ?: return null
     val bookLabel = match.groupValues[1].trim()
     val bookId = lectionaryAliases[bookLabel.lowercase(Locale.ROOT).replace(Regex("""[.\s]+"""), "")]
-        ?: bookQuery.parse("$bookLabel ${match.groupValues[2]}")?.bookId
+        ?: bookQuery.parse("$bookLabel 1")?.bookId
         ?: return null
     val segments = match.groupValues[3].split(';')
     val normalized = segments.mapIndexed { index, segment ->
-        val read = if (wholeVerses) segment.replace(versePartSuffix, "") else segment
+        val read = if (wholeVerses) segment.replace(versePartList, "") else segment
         val withChapter = if (index == 0) "${match.groupValues[2]}:$read"
         else read.trim().replaceFirst(Regex("""^(\d{1,3})\s*,\s*"""), "$1:")
         withChapter.replace(verseConjunction, ",").replace(spanishChapterSpan, "-$1:")
             .replace(Regex("""\s+"""), "").replace('–', '-').replace('—', '-').replace('.', ',')
+            .replace(versesAfterChapterSpan, "$1;$2:")
     }.joinToString(";")
     val reference = ScriptureReference.parse("$bookId $normalized") ?: return null
-    val chapterCount = books.first { it.id == bookId }.chaptersCount
+    // The lectionary's Joel has four chapters; the bundled canon counts the Vulgate's three.
+    val chapterCount = if (bookId == "joe") 4 else books.first { it.id == bookId }.chaptersCount
     if (reference.ranges.any { it.verseStart == null || it.endChapter > chapterCount }) return null
-    return if (platensePsalmNumbering) bundledSpanishPsalmNumbering(reference) else reference
+    return if (platensePsalmNumbering) bundledSpanishPsalmNumbering(reference, secondHalf = half == "B") else reference
 }
 
 private val dualPsalmChapter = Regex("""\b(\d{1,3})\s*\((\d{1,3})\)""")
@@ -130,6 +142,9 @@ internal fun massBibleLocation(
         ?: parseFoundation("${section.heading} ${section.citation}", language, books)
             .filterIsInstance<FoundationRef.BibleRef>().distinctBy { it.reference }.singleOrNull()?.reference
         ?: return null
+    if (reference.ranges.any { it.endChapter > books.first { b -> b.id == reference.bookId }.chaptersCount }) return null
+    if (origin != MassReadingOrigin.INCLUDED && language == AppLanguage.ES && PlatenseVersification.differs(reference) &&
+        editionNumbering == PsalmNumbering.VULGATE) return ScriptureReference(reference.bookId, reference.chapter)
     if (reference.bookId != "psa") return reference
     val dual = dualPsalmChapter.find(citation)?.destructured
     val (primary, alternate) = dual?.let { (first, second) -> first.toInt() to second.toInt() } ?: (0 to 0)
@@ -150,7 +165,27 @@ internal fun massBibleLocation(
     return ScriptureReference("psa", editionChapter)
 }
 
-private fun bundledSpanishPsalmNumbering(reference: ScriptureReference): ScriptureReference {
+/** True when the Spanish passage of [citation] is read from [PlatenseVersification.MODERN_EDITION_NAME]. */
+internal fun usesModernSpanishEdition(citation: String): Boolean =
+    massCitationReference(citation, wholeVerses = true)?.let(PlatenseVersification::differs) == true
+
+private fun ScriptureReference.moveVerses(move: (Int) -> Int): ScriptureReference {
+    val moved = ranges.map { it.copy(verseStart = it.verseStart?.let(move), verseEnd = it.verseEnd?.let(move)) }
+    return copy(verseStart = moved.first().verseStart, verseEnd = moved.first().verseEnd, additionalRanges = moved.drop(1))
+}
+
+private fun bundledSpanishPsalmNumbering(reference: ScriptureReference, secondHalf: Boolean): ScriptureReference {
+    if (reference.bookId == "psa" && reference.ranges.all { it.chapter == it.endChapter }) {
+        val chapter = reference.ranges.map { it.chapter }.distinct().singleOrNull()
+        val verses = reference.ranges.flatMap { listOfNotNull(it.verseStart, it.verseEnd) }
+        when {
+            // The lectionary keeps Hebrew 147's verses; the Platense starts its Psalm 147 at Hebrew 147:12.
+            chapter == 147 && verses.all { it in 12..20 } -> return reference.moveVerses { it - 11 }
+            // The Platense joins the last two verses of Psalm 66.
+            chapter == 66 && 8 in verses -> return reference.moveVerses { minOf(it, 7) }
+            chapter == 113 && secondHalf -> return reference.moveVerses { it + 8 }
+        }
+    }
     // Some CEE citations for Psalm 115 (including Holy Thursday) keep Hebrew Psalm 116's verse numbers.
     // The Platense Bible starts the second part at 115:1, corresponding to Hebrew 116:10.
     val ranges = reference.ranges

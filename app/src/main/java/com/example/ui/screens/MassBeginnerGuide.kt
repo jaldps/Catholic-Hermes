@@ -38,6 +38,7 @@ import com.example.ui.design.AppPrimaryCapsule
 import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.design.AppSheet
 import com.example.ui.design.AppTextButton
+import com.example.ui.design.appHasCompactHeight
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 import kotlinx.coroutines.Dispatchers
@@ -167,13 +168,15 @@ internal fun MassBeginnerGuide(
                                 MassGuideStep.SUMMARY -> error("Summary is shown separately")
                             }
                         }
+                        // On a landscape phone the day's readings come before the explanation, or they start below the fold.
+                        val readingsFirst = step == MassGuideStep.WORD && !passages.isNullOrEmpty() && appHasCompactHeight()
                         AppCard(gutter.testTag("mass_step_${step.name}")) {
                             if (step != MassGuideStep.PREPARE) {
                                 Text(massParts[moments.indexOf(step)].title.get(language), style = styles.title3,
                                     color = p.textPrimary, modifier = Modifier.semantics { heading() }.padding(bottom = 8.dp))
                             }
                             Text(cue.get(language), style = styles.headline, color = p.textPrimary)
-                            Text(body.get(language), style = styles.subhead, color = p.textSecondary, modifier = Modifier.padding(top = 8.dp))
+                            if (!readingsFirst) Text(body.get(language), style = styles.subhead, color = p.textSecondary, modifier = Modifier.padding(top = 8.dp))
                         }
                         if (step == MassGuideStep.WORD && passages.isNullOrEmpty()) {
                             val note = if (passages == null) language.label(
@@ -193,6 +196,7 @@ internal fun MassBeginnerGuide(
                                 }
                             }
                         }
+                        if (readingsFirst) Text(body.get(language), style = styles.subhead, color = p.textSecondary, modifier = gutter)
                         if (step == MassGuideStep.OPENING) {
                             Text(language.label("En el silencio antes de la colecta, presenta a Dios tu intención.",
                                 "In the silence before the Collect, bring your intention to God.",

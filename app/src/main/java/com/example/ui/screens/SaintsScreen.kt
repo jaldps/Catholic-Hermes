@@ -50,6 +50,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.selected
@@ -827,10 +828,12 @@ private fun SaintsList(
         initialFirstVisibleItemScrollOffset = if (anchor != null) -clearancePx else 0
     )
 
+    val scrolledPastHeader by remember(listState) { androidx.compose.runtime.derivedStateOf { listState.firstVisibleItemIndex > 0 } }
+    Box(modifier.fillMaxSize()) {
     LazyColumn(
         // The header reaches the top edge; scroll-to and keyboard focus stop
         // above the floating dock, where rows can be tapped.
-        modifier = modifier.fillMaxSize().padding(bottom = appDockInset()).testTag("saints_screen"),
+        modifier = Modifier.fillMaxSize().padding(bottom = appDockInset()).testTag("saints_screen"),
         state = listState,
         contentPadding = PaddingValues(bottom = 32.dp)
     ) {
@@ -856,6 +859,14 @@ private fun SaintsList(
             onOpen = onOpen, monthChips = true, gutter = design.spacing.gutter, cardGap = design.spacing.cardGap,
             dayAnchor = anchor
         )
+    }
+    // Names scrolling under the floating back control fade out before they reach it.
+    // A landscape phone keeps that control in the side rail, so there is nothing to clear.
+    if (scrolledPastHeader && !com.example.ui.design.appHasCompactHeight()) Box(
+        Modifier.fillMaxWidth().height(backClearance).background(
+            Brush.verticalGradient(0f to design.palette.canvasTop, 0.8f to design.palette.canvasTop, 1f to design.palette.canvasTop.copy(alpha = 0f))
+        )
+    )
     }
 }
 

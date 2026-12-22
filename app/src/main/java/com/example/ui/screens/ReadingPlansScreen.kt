@@ -365,10 +365,13 @@ private fun PlanDetail(
                         "Você pode ler no seu ritmo ou continuar a partir de hoje."),
                     modifier = Modifier.testTag("plan_catch_up")
                 )
-                AppSecondaryButton(tr("Ver pendientes", "See pending days", "Ver pendentes"), { picked = pending.first() },
-                    modifier = gutter.fillMaxWidth().testTag("plan_view_pending"))
-                AppSecondaryButton(tr("Reajustar el plan", "Adjust the plan", "Reajustar o plano"), { picked = 0; onRebase() },
-                    modifier = gutter.fillMaxWidth().testTag("plan_rebase"))
+                // Side by side, so the day's own action stays above the dock.
+                Row(gutter, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    AppSecondaryButton(tr("Ver pendientes", "See pending", "Ver pendentes"), { picked = pending.first() },
+                        modifier = Modifier.weight(1f).testTag("plan_view_pending"))
+                    AppSecondaryButton(tr("Reajustar", "Adjust plan", "Reajustar"), { picked = 0; onRebase() },
+                        modifier = Modifier.weight(1f).testTag("plan_rebase"))
+                }
             } }
             else if (state.done.size >= total) item("complete") {
                 AppBanner(tr("Plan completado", "Plan completed", "Plano concluído"),
