@@ -140,6 +140,9 @@ quedan absorbidos aquí cuando coinciden.
 9. Archivo: `OratoryVoice.kt`
 10. Causa: decisión de diseño no documentada.
 11. Solución: documentarlo en `voz.md` y cubrirlo con VOZA-01.
+   **Decisión del propietario (22 de diciembre de 2026):** la voz se mezcla encima de la música y los efectos, «como
+   llevarse la mano al oído», sin pedir foco. En el candidato la prueba pasa a vigilar eso (`monitorLeavesMusicAndEffectsPlaying`)
+   y `voz.md` lo documenta.
 12. Riesgo: ninguno.
 13. Esfuerzo: S
 14. Dependencias: VOZA-01

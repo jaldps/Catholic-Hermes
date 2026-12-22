@@ -55,7 +55,8 @@ de audio (VOZA-03).
    cable, paradas inmediatas ante llamadas, cambios de ruta y captura silenciada, `VOICE_PERFORMANCE`, captura marcada como
    privada, espera Bluetooth de 10 s, LE Audio a 32 kHz cuando el equipo lo ofrece y un limitador limpio en lugar de la curva
    que distorsionaba (del 6,76 % al 0,005 % de distorsión armónica con 8× a −30 dBFS). En su lote de CI pasa 33 de 34 pruebas (run 51183737765);
-   la que falla es el foco de audio, que es una decisión de diseño pendiente.
+   la que fallaba era el foco de audio, y el propietario decidió no pedirlo: la voz se mezcla encima de la música y los
+   efectos. La prueba del candidato vigila ahora esa decisión.
 2. **No prometer que desaparezca el retraso con Bluetooth.** La app solo controla su propia cola. El enlace inalámbrico
    añade su latencia, que con auriculares clásicos (SCO/HFP) puede percibirse como eco. LE Audio es la mejor opción
    inalámbrica; el cable es lo más natural.
