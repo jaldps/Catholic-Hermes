@@ -2,3 +2,8 @@
 com.example.ui.screens.OratoryVoiceSimulationTest
 com.example.ui.screens.OratoryVoiceDspAuditTest
 com.example.OratoryMediaTest
+com.example.MassHeadingSlotTest
+com.example.VaticanInicioHeadingTest
+com.example.SaintsHonorificSearchTest
+com.example.TheologyEditorialConsistencyTest
+com.example.VoiceLicencePolicyTest
