@@ -52,8 +52,8 @@ no se incluye. Sin APK, sin cambio de versión y sin tocar CatholicGPT. Lo que c
 Pruebas (CI, simulación con Robolectric; no son mediciones en teléfono): `VoiceBufferTest`, `VoicePlanTest`,
 `VoiceLimiterTest` y los 14 escenarios de `OratoryVoiceSimulationTest`. Resultados y evidencia en
 `docs/review/catholic1-2.7.2/evidence/ci/` de esta rama y en el informe `AUDIO-LATENCY.md` de la rama
-`ext/critico-catholic1-272`. Sigue sin pedir foco de audio, a propósito: la música y la vela de la escena conviven con la
-voz. Si se decide pedirlo, debe ser `AUDIOFOCUS_GAIN_TRANSIENT` y parar al perderlo.
+`ext/critico-catholic1-272`. No pide foco de audio, por decisión del propietario (22 de diciembre de 2026): la voz se mezcla
+encima de la música y los efectos, «como llevarse la mano al oído», sin apagarlos. Una llamada sí lo detiene.
 
 Antes de integrar: la prueba de 10 minutos en teléfono de las «Comprobaciones pendientes» de arriba, con cable, USB, SCO y
 LE Audio si hay, y `adb shell dumpsys media.audio_flinger` con la voz activa para ver si la pista obtuvo la ruta rápida.

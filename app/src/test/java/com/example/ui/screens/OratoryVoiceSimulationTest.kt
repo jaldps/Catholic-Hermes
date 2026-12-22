@@ -295,17 +295,20 @@ class OratoryVoiceSimulationTest {
         assertTrue("monitor should stop when the audio mode leaves MODE_NORMAL", stopped)
     }
 
-    /** Expected by the brief: the monitor takes part in audio focus so other audio can interrupt it. */
-    @Test fun monitorRequestsAudioFocus() {
+    /**
+     * Owner's decision (22 Dec 2026): the voice is mixed over the scene's music and effects, like cupping a hand to the
+     * ear, so the monitor must not take audio focus and silence them. Calls still stop it (mode checks above).
+     */
+    @Test fun monitorLeavesMusicAndEffectsPlaying() {
         devices(listOf(speaker, wiredOut), listOf(builtInMic, wiredIn))
         CriticoShadowAudioRecord.routed = wiredIn
         CriticoShadowAudioTrack.route(wiredOut)
         sine(1000)
         assertTrue(startActive())
         val request = shadowOf(audio).lastAudioFocusRequest
-        note("lastAudioFocusRequest=$request")
+        note("lastAudioFocusRequest=$request (none expected: music and effects keep playing)")
         save("audio_focus")
-        assertTrue("no audio focus request was made", request != null)
+        assertTrue("the monitor requested audio focus and would pause the music", request == null)
     }
 
     @Test fun bluetoothHeadsetUsesTheCommunicationRouteAndRestoresIt() {
