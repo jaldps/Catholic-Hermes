@@ -39,6 +39,27 @@ class ExampleRobolectricTest {
   }
 
   @Test
+  fun `bundled bible text is filed under the right book`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val bible = com.example.data.repository.BibleTextProvider(context)
+    val books = com.example.data.repository.BibleData.catholicCanonBooks
+
+    books.forEach { book ->
+      (1..book.chaptersCount).forEach { chapter ->
+        org.junit.Assert.assertTrue("${book.id} $chapter is empty", bible.hasText(book.id, chapter))
+      }
+      org.junit.Assert.assertFalse("${book.id} has extra chapters", bible.hasText(book.id, book.chaptersCount + 1))
+    }
+
+    fun opening(bookId: String, chapter: Int) = bible.getVerses(bookId, chapter).first().text.en
+    org.junit.Assert.assertTrue(opening("psa", 1).startsWith("Blessed is the man"))
+    org.junit.Assert.assertTrue(opening("tob", 1).startsWith("Tobias"))
+    org.junit.Assert.assertTrue(opening("wis", 1).startsWith("Love justice"))
+    org.junit.Assert.assertTrue(opening("joh", 1).startsWith("In the beginning was the Word"))
+    org.junit.Assert.assertTrue(opening("rev", 1).startsWith("The Revelation of Jesus Christ"))
+  }
+
+  @Test
   fun `verify catechism 4 pillars and article lookup`() {
     val repo = com.example.data.repository.CatholicDataRepository()
     assertEquals(4, repo.catechismParts.size)
