@@ -39,6 +39,7 @@ import com.example.data.audio.PiperInstallFailure
 import com.example.data.audio.PiperVoicePack
 import com.example.data.audio.PiperVoiceStore
 import com.example.data.models.AppLanguage
+import com.example.ui.design.AppDialog
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppMenuChip
 import com.example.ui.design.AppMenuItem
@@ -78,6 +79,11 @@ internal fun OfflineVoiceSettings(store: PiperVoiceStore, language: AppLanguage)
         AppLanguage.PT -> pt
     }
     fun description(voice: PiperVoicePack): String {
+        if (voice.supertonic) return t(
+            "5 femeninas y 5 masculinas · ES, EN y PT",
+            "5 female and 5 male · ES, EN and PT",
+            "5 femininas e 5 masculinas · ES, EN e PT"
+        )
         val genders = voice.genders.joinToString(" / ") { it.label.get(language) }
         return "${voice.accent.get(language)} · $genders"
     }
@@ -130,7 +136,7 @@ internal fun OfflineVoiceSettings(store: PiperVoiceStore, language: AppLanguage)
                 spokenLabel = t("Voz para descargar", "Voice to download", "Voz para baixar") + " · " + pack.title
             )
         }
-        if (catalogLanguage != language) {
+        if (!pack.supertonic && catalogLanguage != language) {
             Text(
                 t(
                     "Cambia el idioma de la app para usar estas voces.",
@@ -149,6 +155,46 @@ internal fun OfflineVoiceSettings(store: PiperVoiceStore, language: AppLanguage)
             color = palette.textSecondary,
             modifier = Modifier.padding(top = 4.dp)
         )
+        var licenseOpen by rememberSaveable(pack) { mutableStateOf(false) }
+        if (pack.supertonic) {
+            val context = LocalContext.current
+            Text(
+                if (installed) t(
+                    "Eliminar esta descarga quita las diez voces de los tres idiomas.",
+                    "Removing this download removes all ten voices in all three languages.",
+                    "Remover este download exclui as dez vozes dos três idiomas."
+                ) else t(
+                    "Una descarga para los tres idiomas. Sin regalías, con restricciones de uso.",
+                    "One download for all three languages. Royalty-free with use restrictions.",
+                    "Um download para os três idiomas. Sem royalties, com restrições de uso."
+                ), style = styles.footnote, color = palette.textSecondary, modifier = Modifier.padding(top = 4.dp)
+            )
+            AppTextButton(label = t("Leer licencia", "Read license", "Ler licença"), onClick = { licenseOpen = true })
+            if (licenseOpen) {
+                AppDialog(
+                    title = "Supertonic 3 · OpenRAIL-M",
+                    onDismiss = { licenseOpen = false },
+                    footer = {
+                        AppTextButton(label = t("Cerrar", "Close", "Fechar"), onClick = { licenseOpen = false })
+                        if (!installed && (state == PiperInstallState.Missing || state is PiperInstallState.Failed)) {
+                            AppTextButton(
+                                label = t("Acepto y descargo", "Agree and download", "Aceitar e baixar"),
+                                onClick = { licenseOpen = false; store.download(pack) },
+                                modifier = Modifier.testTag("supertonic_accept")
+                            )
+                        }
+                    }
+                ) {
+                    Text(t(
+                        "El uso del modelo está sujeto a la sección 5 y al anexo A de esta licencia.",
+                        "Use of this model is subject to section 5 and Attachment A of this license.",
+                        "O uso do modelo está sujeito à seção 5 e ao anexo A desta licença."
+                    ), style = styles.subhead, color = palette.textPrimary)
+                    Text(remember { context.assets.open("supertonic-license.txt").bufferedReader().use { it.readText() } },
+                        style = styles.footnote, color = palette.textPrimary, modifier = Modifier.padding(top = 10.dp))
+                }
+            }
+        }
         Spacer(Modifier.height(10.dp))
         val status = when (state) {
             PiperInstallState.Missing -> null
@@ -196,7 +242,7 @@ internal fun OfflineVoiceSettings(store: PiperVoiceStore, language: AppLanguage)
                     else t("Descargar", "Download", "Baixar")
                     AppSecondaryButton(
                         label = "$action · $size MB",
-                        onClick = { store.download(pack) },
+                        onClick = { if (pack.supertonic) licenseOpen = true else store.download(pack) },
                         leadingIcon = Icons.Outlined.Download,
                         modifier = Modifier.padding(top = if (status == null) 0.dp else 6.dp)
                             .testTag("offline_voice_download")

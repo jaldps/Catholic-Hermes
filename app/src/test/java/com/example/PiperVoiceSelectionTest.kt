@@ -43,10 +43,27 @@ class PiperVoiceSelectionTest {
 
     @Test fun eachLanguageOffersTwoVoicesOfEachGenderWithUniqueKeys() {
         for (language in AppLanguage.entries) {
-            val packs = PiperVoicePack.forLanguage(language)
+            val packs = PiperVoicePack.forLanguage(language).filterNot { it.supertonic }
             assertEquals(mapOf(PiperVoiceGender.MALE to 2, PiperVoiceGender.FEMALE to 2),
                 packs.flatMap { it.genders }.groupingBy { it }.eachCount())
             assertEquals(4, packs.flatMap { it.speakers }.map { it.key }.toSet().size)
+        }
+    }
+
+    @Test fun multilingualVoicesShareOneDownloadButNotKeysOrLabels() {
+        val packs = PiperVoicePack.entries.filter { it.supertonic }
+        assertEquals(AppLanguage.entries.toSet(), packs.map { it.language }.toSet())
+        assertEquals(1, packs.map { it.storageName }.distinct().size)
+        assertEquals(30, packs.flatMap { it.speakers }.map { it.key }.distinct().size)
+        for (pack in packs) {
+            assertEquals(145295768L, pack.downloadBytes)
+            assertEquals(packs, pack.sharedPacks)
+            assertEquals(10, pack.speakers.map { it.label }.distinct().size)
+            for (speaker in pack.speakers) {
+                val other = pack.speakers[(speaker.id + 5) % 10]
+                assertEquals(speaker to other, choosePiperSpeakers(listOf(pack), speaker.key, null, true))
+                assertEquals(speaker to speaker, choosePiperSpeakers(listOf(pack), speaker.key, speaker.key, true))
+            }
         }
     }
 }

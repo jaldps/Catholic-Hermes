@@ -97,6 +97,11 @@ class VoiceSettingsUiTest {
                     bitmap.recycle()
                 }
             }
+            compose.onNodeWithTag("offline_voice_picker").performScrollTo().performClick()
+            compose.onNodeWithTag("offline_voice_supertonic_pt").performClick()
+            compose.onNodeWithTag("offline_voice_download").performScrollTo().performClick()
+            compose.onNodeWithTag("supertonic_accept").assertIsDisplayed()
+            compose.onNodeWithText("Cerrar").performClick()
             compose.onNodeWithTag("voice_response_picker").performScrollTo().performClick()
             compose.onNodeWithText("Sharvard · Masculina").assertIsDisplayed()
             compose.onNodeWithText("Sharvard · Femenina").assertIsDisplayed()

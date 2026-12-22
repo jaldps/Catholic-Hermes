@@ -10,6 +10,9 @@ import com.example.data.audio.PiperInstallState
 import com.example.data.audio.PiperNarrator
 import com.example.data.audio.PiperTtsService
 import com.example.data.audio.PiperVoicePack
+import com.example.data.audio.PiperVoiceStore
+import com.example.data.audio.Supertonic
+import java.io.RandomAccessFile
 import com.example.data.audio.RecitationVoiceMode
 import com.example.data.diagnostics.NarrationTrace
 import com.example.data.diagnostics.NarrationTrace.Count
@@ -59,6 +62,33 @@ class VoiceInventoryTest {
         looper.idle()
         installed.forEach { it.deleteRecursively() }
         NarrationTrace.reset()
+    }
+
+    @Test fun sharedDownloadRejectsPartialFilesAndPublishesProgressAcrossLanguages() {
+        val store = PiperVoiceStore.get(app)
+        val pack = PiperVoicePack.SUPERTONIC_PT
+        val files = store.directory(pack).also { installed += it; it.mkdirs() }
+        val progress = PiperInstallState.Downloading(37)
+        try {
+            store.publishForTest(pack, progress)
+            pack.sharedPacks.forEach {
+                // Robolectric recreates the application directory between tests while the store survives.
+                assertEquals(files, store.directory(it))
+                assertEquals(PiperVoiceStore.directory(app, pack), PiperVoiceStore.directory(app, it))
+                assertEquals(files.name, PiperVoiceStore.directory(app, it).name)
+                assertEquals(progress, store.state(it))
+            }
+            Supertonic.parts.forEach { part ->
+                RandomAccessFile(File(files, part.name), "rw").use { it.setLength(part.bytes) }
+            }
+            assertFalse(store.isInstalled(pack))
+            File(files, pack.verificationMarker).createNewFile()
+            pack.sharedPacks.forEach { assertTrue(store.isInstalled(it)) }
+            File(files, "voice.bin").writeBytes(byteArrayOf(1))
+            pack.sharedPacks.forEach { assertFalse(store.isInstalled(it)) }
+        } finally {
+            store.publishForTest(pack, null)
+        }
     }
 
     private fun narrator(vararg packs: PiperVoicePack): LiturgicalTtsManager {

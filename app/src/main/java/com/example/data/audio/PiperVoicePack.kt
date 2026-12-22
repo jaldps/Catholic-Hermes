@@ -16,7 +16,8 @@ internal enum class PiperVoicePack(
     val configBytes: Long,
     val configSha256: String,
     val credit: String,
-    val sourceUrl: String
+    val sourceUrl: String,
+    val supertonic: Boolean = false
 ) {
     SHARVARD(
         AppLanguage.ES, "es_ES-sharvard-medium", "Sharvard",
@@ -116,8 +117,22 @@ internal enum class PiperVoicePack(
         6_280, "511b014b3baeeb7dabc0c96b35ebdc1a039e9436f6912ec94cd85e6a7a6a533e",
         "OHF-Voice · CC0  /  Hi-Fi TTS · CC BY 4.0",
         "https://huggingface.co/rhasspy/piper-voices/blob/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/pt/pt_PT/tug%C3%A3o/medium/MODEL_CARD"
-    );
+    ),
+    SUPERTONIC_ES(AppLanguage.ES),
+    SUPERTONIC_EN(AppLanguage.EN),
+    SUPERTONIC_PT(AppLanguage.PT);
 
+    private constructor(language: AppLanguage) : this(
+        language, "${language.code}-supertonic-3", "Supertonic 3",
+        LocalizedText("Multilingüe", "Multilingual", "Multilíngue"),
+        List(10) { if (it < 5) PiperVoiceGender.FEMALE else PiperVoiceGender.MALE },
+        Supertonic.BASE, Supertonic.bytes - Supertonic.config.bytes, Supertonic.digest,
+        Supertonic.config.bytes, Supertonic.config.sha,
+        "Supertone · INT8 · OpenRAIL-M", Supertonic.SOURCE, true
+    )
+
+    val storageName get() = if (supertonic) "supertonic-3" else model
+    val sharedPacks get() = if (supertonic) entries.filter { it.supertonic } else listOf(this)
     val downloadBytes get() = modelBytes + configBytes
     val modelUrl get() = "https://huggingface.co/$upstream"
     val configUrl get() = "$modelUrl.json"
@@ -136,7 +151,9 @@ internal enum class PiperVoiceGender(val label: LocalizedText) {
 
 internal data class PiperSpeaker(val pack: PiperVoicePack, val id: Int) {
     val key get() = "piper:${pack.model}:$id"
-    val label get() = "${pack.title} · ${pack.genders[id].label.get(pack.language)}"
+    val label get() = if (pack.supertonic) {
+        "Supertonic ${if (id < 5) "F" else "M"}${id % 5 + 1} · ${pack.genders[id].label.get(pack.language)}"
+    } else "${pack.title} · ${pack.genders[id].label.get(pack.language)}"
 }
 
 internal const val ANDROID_AUTOMATIC = "android:automatic"
@@ -154,7 +171,8 @@ internal fun choosePiperSpeakers(
     fun canUseAndroid(name: String?) = androidAvailable && name != null && !name.startsWith("piper:")
     val leader = explicit(savedLeader) ?: speakers.first().takeUnless { canUseAndroid(savedLeader) }
     val response = explicit(savedResponse) ?: if (canUseAndroid(savedResponse)) null else {
-        leader?.pack?.speakers?.firstOrNull { it != leader }
+        if (leader != null && leader.pack.supertonic) leader.pack.speakers[(leader.id + 5) % 10]
+        else leader?.pack?.speakers?.firstOrNull { it != leader }
             ?: speakers.firstOrNull { it != leader }
             ?: speakers.firstOrNull { !androidAvailable }
     }
