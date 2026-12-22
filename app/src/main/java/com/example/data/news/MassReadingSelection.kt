@@ -18,7 +18,8 @@ import com.example.data.models.AppLanguage
 import com.example.data.repository.BibleData
 import java.util.Locale
 
-internal enum class MassReadingPreference { VATICAN, API }
+/** MIXED: the readings and the Pope's words from Vatican News, with the responsorial psalm of the API. */
+internal enum class MassReadingPreference { VATICAN, API, MIXED }
 
 internal typealias MassApiLoader = suspend (AppLanguage, String) -> ApiMassReadings?
 internal val LocalMassApiLoader = compositionLocalOf<MassApiLoader?> { null }
@@ -397,6 +398,14 @@ internal fun selectMassReadings(
             return api.from(MassReadingOrigin.API, apiCached)
         return vatican.from(MassReadingOrigin.VATICAN, vaticanCached)
     }
+    if (preference == MassReadingPreference.MIXED && hasVatican) {
+        val readings = vatican.from(MassReadingOrigin.VATICAN, vaticanCached)
+        val psalm = apiPsalmFor(vatican, api, language) ?: return readings
+        val roles = slots(vatican).map { it.first }
+        val at = roles.indexOf(Slot.PSALM).takeIf { it >= 0 } ?: (roles.indexOf(Slot.FIRST) + 1)
+        val rest = readings.filterIndexed { i, _ -> roles[i] != Slot.PSALM }
+        return rest.take(at) + SourcedMassSection(psalm, MassReadingOrigin.API, apiCached) + rest.drop(at)
+    }
     val apiFirst = if (vaticanCached == apiCached) preference == MassReadingPreference.API else vaticanCached
     if (hasApi && (apiFirst || !hasVatican)) return api.from(MassReadingOrigin.API, apiCached)
 
@@ -429,6 +438,26 @@ internal fun selectMassReadings(
         }
     }
 }
+
+private fun sharePassage(a: List<MassSection>, b: List<MassSection>, slot: Slot, language: AppLanguage): Boolean? {
+    fun references(sections: List<MassSection>) = slots(sections).filter { it.first == slot }.mapNotNull { it.second.reference(language) }
+    val left = references(a)
+    val right = references(b)
+    if (left.isEmpty() || right.isEmpty()) return null
+    return left.any { ref -> right.any(ref::intersects) }
+}
+
+/** The API's psalm, only when both sources read the same Gospel (one celebration) and the API has a single psalm. */
+private fun apiPsalmFor(vatican: List<MassSection>, api: List<MassSection>, language: AppLanguage): MassSection? {
+    if (sharePassage(vatican, api, Slot.GOSPEL, language) != true) return null
+    if (slots(vatican).none { it.first == Slot.FIRST }) return null
+    return slots(api).filter { it.first == Slot.PSALM }.singleOrNull()?.second?.takeIf { it.text.isNotBlank() }
+}
+
+/** The API's first reading when it is another passage than Vatican News's: its psalm answers that reading. */
+internal fun otherFirstReading(vatican: List<MassSection>, api: List<MassSection>, language: AppLanguage): String? =
+    if (sharePassage(vatican, api, Slot.FIRST, language) != false) null
+    else slots(api).firstOrNull { it.first == Slot.FIRST }?.second?.citation?.takeIf { it.isNotBlank() }
 
 internal fun differentMassGospels(first: List<MassSection>, second: List<MassSection>, language: AppLanguage): Boolean {
     fun gospels(sections: List<MassSection>) = slots(sections).mapNotNull { (role, section) ->

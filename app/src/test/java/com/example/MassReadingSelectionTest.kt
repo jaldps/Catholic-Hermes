@@ -9,6 +9,7 @@ import com.example.data.news.SourcedMassSection
 import com.example.data.news.massBibleLocation
 import com.example.data.news.hasCoreMassReadings
 import com.example.data.news.massCitationReference
+import com.example.data.news.otherFirstReading
 import com.example.data.news.selectMassReadings
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -67,6 +68,29 @@ class MassReadingSelectionTest {
         assertTrue(select(api, api, apiCached = true, preference = MassReadingPreference.API).all { it.origin == MassReadingOrigin.VATICAN })
         assertTrue(select(vatican, emptyList(), vaticanCached = true).all { it.fromCache })
         assertEquals(MassReadingOrigin.INCLUDED, select(vaticanEmpty, emptyList()).single().origin)
+    }
+
+    @Test fun mixedKeepsVaticanReadingsAndTakesOnlyThePsalmOfTheSameMass() {
+        fun mixed(v: List<MassSection>, other: List<MassSection>, vaticanCached: Boolean = false) = selectMassReadings(
+            MassReadingPreference.MIXED, v, other, emptyList(), AppLanguage.ES, false, false, vaticanCached)
+        fun texts(rows: List<SourcedMassSection>) = rows.map { it.section.text }
+        val apiTexts = listOf(first.copy(text = "API 1"), psalm, gospel.copy(citation = "Lc 10,21-24", text = "API 3"))
+        val rows = mixed(vatican, apiTexts)
+        assertEquals(listOf("A", "B", "C"), texts(rows))
+        assertEquals(listOf(MassReadingOrigin.VATICAN, MassReadingOrigin.API, MassReadingOrigin.VATICAN), rows.map { it.origin })
+        // A Sunday's second reading stays after the psalm; a cached Vatican edition is still the chosen one.
+        assertEquals(listOf("A", "B", "D", "C"), texts(mixed(listOf(first, sundaySecond, gospel), apiTexts, vaticanCached = true)))
+        assertEquals(listOf("A", "B", "C"), texts(mixed(listOf(first, psalm.copy(text = "V"), gospel), apiTexts)))
+        // December 21: each source offers another first reading of the same Mass.
+        val zephaniah = listOf(first.copy(citation = "Sof 3, 14-18a")) + apiTexts.drop(1)
+        assertEquals(listOf("A", "B", "C"), texts(mixed(vatican, zephaniah)))
+        assertEquals("Sof 3, 14-18a", otherFirstReading(vatican, zephaniah, AppLanguage.ES))
+        assertNull(otherFirstReading(vatican, apiTexts, AppLanguage.ES))
+        // Another Gospel, no psalm, or several psalms: nothing is joined.
+        for (other in listOf(listOf(first, psalm, gospel.copy(citation = "Jn 17, 1-11")), listOf(first, gospel), apiTexts + psalm, emptyList())) {
+            assertEquals(listOf("A", "C"), texts(mixed(vatican, other)))
+        }
+        assertTrue(mixed(emptyList(), apiTexts).all { it.origin == MassReadingOrigin.API })
     }
 
     @Test fun differentCelebrationsAndShortFormsAreDistinguishedByGospel() {

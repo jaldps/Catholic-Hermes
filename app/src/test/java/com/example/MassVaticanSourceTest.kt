@@ -243,6 +243,26 @@ class MassVaticanSourceTest {
         compose.onNodeWithTag("mass_source_selector").assertTextContains("API", substring = true)
     }
 
+    @Test fun mixedShowsVaticanReadingsThePopeAndTheApiPsalm() {
+        launch(CalendarRules(), ok, api = { _, day -> ApiMassReadings(MassReadingsProvider.LECTURAS_DEL_DIA, "Misa de prueba",
+            "https://lecturasdeldia.org/", listOf(MassSection("Primera lectura", "Hch 1, 12-14", "Texto API"),
+                MassSection("Salmo responsorial", "Sal 26, 1. 4", "Salmo de prueba"),
+                MassSection("Evangelio", "Jn 17, 1-11a", "Evangelio API")), isoDate = day) })
+        val mass = compose.onNodeWithTag("daily_missal_screen")
+        mass.performScrollToNode(hasTestTag("mass_source_selector"))
+        compose.onNodeWithTag("mass_source_selector").performClick()
+        compose.onNodeWithTag("mass_source_mixed").performClick()
+        await { runCatching { mass.performScrollToNode(androidx.compose.ui.test.hasText("Salmo de prueba", substring = true)) }.isSuccess }
+        assertTrue(compose.onAllNodesWithTag("mass_mixed_no_psalm").fetchSemanticsNodes().isEmpty())
+        mass.performScrollToNode(hasTestTag("mass_pope_words"))
+        compose.onNodeWithText("Comentario de prueba", substring = true).assertExists()
+        mass.performScrollToNode(hasTestTag("mass_source_selector"))
+        compose.onNodeWithTag("mass_source_selector").assertTextContains("Mixta", substring = true)
+        compose.captureVida("mixta")
+        mass.performScrollToNode(hasTestTag("mass_translation_note"))
+        compose.captureVida("mixta_fuentes")
+    }
+
     @Test fun aPapalCommentaryForAnotherCelebrationIsLabelled() {
         launch(CalendarRules(ascensionOnSunday = true), ok, alternate)
         val mass = compose.onNodeWithTag("daily_missal_screen")

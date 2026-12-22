@@ -182,8 +182,8 @@ class UserPreferencesStore(
     }
 
     internal val massReadingPreference: Flow<MassReadingPreference> = snapshots.map { snapshot ->
-        if (snapshot.data[Keys.MASS_READING_SOURCE] == MassReadingPreference.API.name) MassReadingPreference.API
-        else MassReadingPreference.VATICAN
+        MassReadingPreference.entries.firstOrNull { it.name == snapshot.data[Keys.MASS_READING_SOURCE] }
+            ?: MassReadingPreference.VATICAN
     }
 
     internal suspend fun setMassReadingPreference(source: MassReadingPreference) {

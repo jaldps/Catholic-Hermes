@@ -23,7 +23,9 @@ class WeekdayGospelTest {
             assertEquals(MassEvidence.CORROBORATED, result.evidence)
             assertTrue(result.gospel!!.corroborated)
             assertEquals(if (pref == MassReadingPreference.API) "C" else "B", result.gospel.text)
-            assertEquals(1, result.sections.map { it.origin }.distinct().size)
+            // Only the explicit mixed choice joins the sources, and only for the psalm.
+            assertEquals(if (pref == MassReadingPreference.MIXED) listOf("A", "S", "B") else if (pref == MassReadingPreference.API) listOf("A", "S", "C")
+                else listOf("A", "B"), result.sections.map { it.section.text })
         }
     }
 

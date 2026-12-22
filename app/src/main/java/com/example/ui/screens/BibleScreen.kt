@@ -150,6 +150,7 @@ import com.example.data.news.MassReadingOrigin
 import com.example.data.news.SourcedMassSection
 import com.example.data.liturgy.PlatenseVersification
 import com.example.data.news.massBibleLocation
+import com.example.data.news.otherFirstReading
 import com.example.data.news.usesModernSpanishEdition
 import com.example.data.news.MassReadingPreference
 import com.example.data.news.MassReadingsProvider
@@ -2592,16 +2593,25 @@ internal fun DailyMissalView(
                         ) {
                             val vaticanLabel = currentLanguage.pick("Vaticano", "Vatican", "Vaticano")
                             val sourceTitle = currentLanguage.pick("Fuente", "Source", "Fonte")
+                            fun optionLabel(option: MassReadingPreference) = when (option) {
+                                MassReadingPreference.VATICAN -> vaticanLabel
+                                MassReadingPreference.API -> "API"
+                                MassReadingPreference.MIXED -> currentLanguage.pick("Mixta", "Mixed", "Mista")
+                            }
                             AppMenuChip(
-                                label = "$sourceTitle · " + if (preference == MassReadingPreference.VATICAN) vaticanLabel else "API",
+                                label = "$sourceTitle · ${optionLabel(preference)}",
                                 items = MassReadingPreference.entries.map { option ->
                                     AppMenuItem(
-                                        label = if (option == MassReadingPreference.VATICAN) vaticanLabel else "API",
+                                        label = optionLabel(option),
                                         icon = if (option == preference) Icons.Outlined.CheckCircle else null,
-                                        supporting = if (option == MassReadingPreference.VATICAN) "Vatican News"
-                                        else MassReadingsProvider.forLanguage(currentLanguage).label(currentLanguage),
+                                        supporting = when (option) {
+                                            MassReadingPreference.VATICAN -> "Vatican News"
+                                            MassReadingPreference.API -> MassReadingsProvider.forLanguage(currentLanguage).label(currentLanguage)
+                                            MassReadingPreference.MIXED -> currentLanguage.pick(
+                                                "Vatican News con el salmo de la API", "Vatican News with the API's psalm", "Vatican News com o salmo da API")
+                                        },
                                         selected = option == preference,
-                                        tag = if (option == MassReadingPreference.VATICAN) "mass_source_vatican" else "mass_source_api",
+                                        tag = "mass_source_${option.name.lowercase(java.util.Locale.ROOT)}",
                                         onClick = {
                                             if (store == null) previewPreference = option
                                             else scope.launch { store.setMassReadingPreference(option) }
@@ -2651,25 +2661,6 @@ internal fun DailyMissalView(
                                 modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 10.dp)
                             )
                         }
-                        if (!loading && usesApi && provider == MassReadingsProvider.LECTURAS_DEL_DIA && currentLanguage == AppLanguage.ES) {
-                            Text(
-                                "La API da las citas; el texto es de la Biblia Platense de la app. Si una cita indica una fracción, se muestra el versículo entero.",
-                                style = styles.footnote, color = p.textSecondary,
-                                modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 6.dp)
-                            )
-                        }
-                        if (!loading && usesVatican) {
-                            Text(
-                                currentLanguage.pick(
-                                    "Vatican News usa su propia traducción. Tu Biblia puede decirlo con otras palabras.",
-                                    "Vatican News uses its own translation. Your Bible may word it differently.",
-                                    "O Vatican News usa sua própria tradução. Sua Bíblia pode dizer o mesmo com outras palavras."
-                                ),
-                                style = styles.footnote, color = p.textSecondary,
-                                modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 6.dp)
-                                    .testTag("mass_translation_note")
-                            )
-                        }
                         if (online && !waiting && !hasCoreMassReadings(lessons, requiresSecond)) {
                             Text(
                                 currentLanguage.pick(
@@ -2681,7 +2672,7 @@ internal fun DailyMissalView(
                                 modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 8.dp)
                             )
                         }
-                        if (!waiting && !resolution.rejectedSource && preference == MassReadingPreference.VATICAN && usesApi && !usesVatican) {
+                        if (!waiting && !resolution.rejectedSource && preference != MassReadingPreference.API && usesApi && !usesVatican) {
                             Text(currentLanguage.pick(
                                 "Sin lecturas nuevas de Vatican News. Se muestra $providerName.",
                                 "No fresh readings from Vatican News. Showing $providerName.",
@@ -2699,6 +2690,23 @@ internal fun DailyMissalView(
                                 style = styles.footnote, color = p.textSecondary,
                                 modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 8.dp)
                                     .testTag("mass_api_fallback")
+                            )
+                        }
+                        if (!waiting && preference == MassReadingPreference.MIXED && usesVatican && !usesApi) {
+                            val psalmSource = MassReadingsProvider.forLanguage(currentLanguage).label(currentLanguage)
+                            Text(
+                                if (api == null) currentLanguage.pick(
+                                    "No se pudo cargar el salmo de $psalmSource.",
+                                    "The psalm from $psalmSource could not be loaded.",
+                                    "Não foi possível carregar o salmo de $psalmSource."
+                                ) else currentLanguage.pick(
+                                    "Sin salmo de $psalmSource: no se pudo confirmar que sea de la misma Misa.",
+                                    "No psalm from $psalmSource: it could not be confirmed as the same Mass.",
+                                    "Sem salmo de $psalmSource: não foi possível confirmar que seja da mesma Missa."
+                                ),
+                                style = styles.footnote, color = p.textSecondary,
+                                modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 8.dp)
+                                    .testTag("mass_mixed_no_psalm")
                             )
                         }
                         if (resolution.evidence == MassEvidence.CORROBORATED) {
@@ -2769,11 +2777,21 @@ internal fun DailyMissalView(
                                 fromApi && currentLanguage == AppLanguage.ES && lesson.text.isNotBlank() && usesModernSpanishEdition(lesson.citation)
                             }
                         ).joinToString(" · ").ifBlank { null },
-                        note = if (shortLabels[i] == currentLanguage.pick("Cántico", "Canticle", "Cântico")) currentLanguage.pick(
-                            "Hoy este cántico bíblico ocupa el lugar del salmo.",
-                            "Today this biblical canticle takes the place of the psalm.",
-                            "Hoje este cântico bíblico ocupa o lugar do salmo."
-                        ) else null,
+                        note = listOfNotNull(
+                            if (shortLabels[i] == currentLanguage.pick("Cántico", "Canticle", "Cântico")) currentLanguage.pick(
+                                "Hoy este cántico bíblico ocupa el lugar del salmo.",
+                                "Today this biblical canticle takes the place of the psalm.",
+                                "Hoje este cântico bíblico ocupa o lugar do salmo."
+                            ) else null,
+                            if (fromApi && preference == MassReadingPreference.MIXED && usesVatican)
+                                otherFirstReading(vaticanSections, api?.sections.orEmpty(), currentLanguage)?.let { citation ->
+                                    currentLanguage.pick(
+                                        "La API lo propone con otra primera lectura: $citation.",
+                                        "The API gives it with another first reading: $citation.",
+                                        "A API o propõe com outra primeira leitura: $citation."
+                                    )
+                                } else null
+                        ).joinToString(" ").ifBlank { null },
                         missingText = if (lesson.text.isBlank()) currentLanguage.pick(
                             "Lee el texto en la fuente", "Read the text at the source", "Leia o texto na fonte"
                         ) else null,
@@ -2805,6 +2823,15 @@ internal fun DailyMissalView(
                     Text(if (section.fromCache) "$source · $cachedLabel" else source,
                         style = styles.footnote, color = p.textSecondary)
                 }
+                // Which translation each source reads: here, by the sources, so the readings open the page.
+                if (usesVatican) Text(currentLanguage.pick(
+                    "Vatican News usa su propia traducción. Tu Biblia puede decirlo con otras palabras.",
+                    "Vatican News uses its own translation. Your Bible may word it differently.",
+                    "O Vatican News usa sua própria tradução. Sua Bíblia pode dizer o mesmo com outras palavras."
+                ), style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 6.dp).testTag("mass_translation_note"))
+                if (usesApi && provider == MassReadingsProvider.LECTURAS_DEL_DIA && currentLanguage == AppLanguage.ES) Text(
+                    "La API da las citas; el texto es de la Biblia Platense de la app. Si una cita indica una fracción, se muestra el versículo entero.",
+                    style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 6.dp))
             }
         }
 

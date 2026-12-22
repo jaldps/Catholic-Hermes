@@ -2,6 +2,19 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.7.0.1
+
+[Descargar Catholic1 2.7.0.1](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.0.1/Catholic1-2.7.0.1.apk). También puedes actualizar desde Explorar → Ajustes → Actualizaciones.
+
+- **Misa · fuente Mixta.** Lecturas y palabras del Papa de Vatican News con el salmo responsorial de la API. El salmo se añade solo si ambas fuentes tienen el mismo Evangelio.
+- **Lecturas de la API en español.** Corregidos los pasajes que salían vacíos o con versículos corridos. Cuando un cántico bíblico ocupa el lugar del salmo, se indica como «Cántico». La pantalla explica qué traducción usa cada fuente.
+- **Mi oratorio.** El amplificador de voz se detiene al desconectar los auriculares.
+- **Planes de lectura.** «Marcar como leído» queda visible cuando hay días pendientes.
+- **Santos.** Nombres corregidos en español y portugués; el botón de volver ya no tapa el principio de los nombres.
+- **Guía de la Misa.** En horizontal, las lecturas aparecen antes que la explicación.
+- **Notificaciones.** Icono propio.
+- Sin probar todavía en un teléfono.
+
 ## Catholic1 2.7
 
 [Descargar Catholic1 2.7](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7/Catholic1-2.7.apk). También puedes actualizar desde Explorar → Ajustes → Actualizaciones.

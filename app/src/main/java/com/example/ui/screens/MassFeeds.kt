@@ -52,7 +52,7 @@ internal fun rememberMassFeeds(
         resolveMass(selection, response, null, included, calendarMatches)
     }
     val canLoad = apiLoader != null || (resolvePassage != null && injected == null && !preview)
-    val needApi = canLoad && (selection.preference == MassReadingPreference.API ||
+    val needApi = canLoad && (selection.preference != MassReadingPreference.VATICAN ||
         (selection.compareWeekday && calendarMatches) ||
         (result != null && (!hasCoreMassReadings(vatican?.sections.orEmpty(), requiresSecond) ||
             vatican?.fromCache == true || primary.rejectedSource)))
