@@ -1,0 +1,33 @@
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+shot nav_gesture_home
+tap ^(path|camino|caminho|mi camino|my path|meu caminho)$ -> Path [660, 2239, 816, 2281]
+shot nav_gesture_my_path
+shot nav_gesture_my_path_scrolled
+tap (oratory|oratorio|oratório) -> My oratory. A candle, a backdrop and silence for prayer [53, 1112, 1027, 1422]
+shot nav_gesture_oratory
+tap ^(leer|read|ler)$ -> Read [462, 2239, 618, 2281]
+Traceback (most recent call last):
+  File "/home/runner/work/Catholic-Hermes/Catholic-Hermes/tools/review-272/emu_drive.py", line 86, in <module>
+    nav_bar(mode); launch(); path_and_oratory(f'nav_{mode}')
+                             ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/Catholic-Hermes/Catholic-Hermes/tools/review-272/emu_drive.py", line 73, in path_and_oratory
+    shot(f'{tag}_read'); dump_bounds(f'{tag}_read')
+    ~~~~^^^^^^^^^^^^^^^
+  File "/home/runner/work/Catholic-Hermes/Catholic-Hermes/tools/review-272/emu_drive.py", line 15, in shot
+    f.write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout)
+            ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 557, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1221, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 2154, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/subprocess.py", line 1268, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['adb', 'exec-out', 'screencap', '-p']' timed out after 60 seconds

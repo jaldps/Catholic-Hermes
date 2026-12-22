@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ui.screens.OratoryVoiceSimulationTest" tests="14" skipped="0" failures="2" errors="0" timestamp="2026-12-22T22:01:32.032Z" hostname="runnervmee2he" time="9.547">
+  <properties/>
+  <testcase name="wiredHeadsetPlaysOnlyAfterASilentRouteCheckAndReleasesEverything" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="3.271"/>
+  <testcase name="startingDuringACallIsRefused" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="0.054"/>
+  <testcase name="bluetoothHeadsetUsesTheCommunicationRouteAndRestoresIt" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="0.359"/>
+  <testcase name="bluetoothMusicOnlyHeadphonesAreRefusedWithoutUsingThePhoneMicrophone" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="0.047"/>
+  <testcase name="headphonesWithoutMicrophoneAreRefused" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="0.043"/>
+  <testcase name="stopReleasesTheMicrophoneQuickly" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="1.834"/>
+  <testcase name="becomingNoisyBroadcastStops" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="0.287"/>
+  <testcase name="aCallThatStartsWhileListeningStopsTheMonitor" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="1.772">
+    <failure message="java.lang.AssertionError: monitor should stop when the audio mode leaves MODE_NORMAL" type="java.lang.AssertionError">java.lang.AssertionError: monitor should stop when the audio mode leaves MODE_NORMAL
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.example.ui.screens.OratoryVoiceSimulationTest.aCallThatStartsWhileListeningStopsTheMonitor(OratoryVoiceSimulationTest.kt:292)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:524)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:494)
+	at org.robolectric.internal.SandboxTestRunner.access$900(SandboxTestRunner.java:67)
+	at org.robolectric.internal.SandboxTestRunner$7.evaluate(SandboxTestRunner.java:442)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$600(SandboxTestRunner.java:67)
+	at org.robolectric.internal.SandboxTestRunner$6.evaluate(SandboxTestRunner.java:333)
+	at org.robolectric.internal.SandboxTestRunner$3.evaluate(SandboxTestRunner.java:233)
+	at org.robolectric.internal.SandboxTestRunner$5.lambda$evaluate$0(SandboxTestRunner.java:317)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThread$0(Sandbox.java:101)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="monitorRequestsAudioFocus" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="0.065">
+    <failure message="java.lang.AssertionError: no audio focus request was made" type="java.lang.AssertionError">java.lang.AssertionError: no audio focus request was made
+	at org.junit.Assert.fail(Assert.java:89)
+	at org.junit.Assert.assertTrue(Assert.java:42)
+	at com.example.ui.screens.OratoryVoiceSimulationTest.monitorRequestsAudioFocus(OratoryVoiceSimulationTest.kt:305)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.junit.runners.model.FrameworkMethod$1.runReflectiveCall(FrameworkMethod.java:59)
+	at org.junit.internal.runners.model.ReflectiveCallable.run(ReflectiveCallable.java:12)
+	at org.junit.runners.model.FrameworkMethod.invokeExplosively(FrameworkMethod.java:56)
+	at org.junit.internal.runners.statements.InvokeMethod.evaluate(InvokeMethod.java:17)
+	at org.junit.internal.runners.statements.RunBefores.evaluate(RunBefores.java:26)
+	at org.junit.internal.runners.statements.RunAfters.evaluate(RunAfters.java:27)
+	at org.junit.runners.ParentRunner$3.evaluate(ParentRunner.java:306)
+	at org.robolectric.RobolectricTestRunner$HelperTestRunner$1.evaluate(RobolectricTestRunner.java:524)
+	at org.robolectric.internal.SandboxTestRunner.executeInSandbox(SandboxTestRunner.java:494)
+	at org.robolectric.internal.SandboxTestRunner.access$900(SandboxTestRunner.java:67)
+	at org.robolectric.internal.SandboxTestRunner$7.evaluate(SandboxTestRunner.java:442)
+	at org.junit.runners.BlockJUnit4ClassRunner$1.evaluate(BlockJUnit4ClassRunner.java:100)
+	at org.junit.runners.ParentRunner.runLeaf(ParentRunner.java:366)
+	at org.junit.runners.BlockJUnit4ClassRunner.runChild(BlockJUnit4ClassRunner.java:103)
+	at org.robolectric.internal.SandboxTestRunner.access$600(SandboxTestRunner.java:67)
+	at org.robolectric.internal.SandboxTestRunner$6.evaluate(SandboxTestRunner.java:333)
+	at org.robolectric.internal.SandboxTestRunner$3.evaluate(SandboxTestRunner.java:233)
+	at org.robolectric.internal.SandboxTestRunner$5.lambda$evaluate$0(SandboxTestRunner.java:317)
+	at org.robolectric.internal.bytecode.Sandbox.lambda$runOnMainThread$0(Sandbox.java:101)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+</failure>
+  </testcase>
+  <testcase name="routeMovingToTheLoudspeakerStopsBeforeAnyVoiceReachesIt" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="0.353"/>
+  <testcase name="bluetoothRouteFallingBackToTheEarpieceStopsWithoutVoiceThere" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="0.358"/>
+  <testcase name="twentyStartStopCyclesLeaveNoMicrophoneReceiverOrTrackOpen" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="0.545"/>
+  <testcase name="noHeadsetNeverOpensTheMicrophoneOrTheLoudspeaker" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="0.035"/>
+  <testcase name="headsetRemovalCallbackStopsAndSilencesTheTrack" classname="com.example.ui.screens.OratoryVoiceSimulationTest" time="0.269"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Intent = Intent { act=android.media.AUDIO_BECOMING_NOISY pkg=com.aistudio.sanctafides.qvmrpx }; Matching wrappers: [Wrapper[receiver=[com.example.ui.screens.OratoryVoice$stream$noisy$1@5e30b787], context=[android.app.ContextImpl@2494ff9e], intentFilter=[android.content.IntentFilter@66647128]]]
+]]></system-err>
+</testsuite>

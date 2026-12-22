@@ -1,0 +1,20 @@
+sherpa_onnx 1.13.8
+wrote piper_es_ES-davefx-medium_sid0 22050 7.071519274376417
+wrote piper_pt_BR-faber-medium_sid0 22050 6.582857142857143
+wrote piper_pt_BR-jeff-medium_sid0 22050 6.543310657596372
+wrote piper_es_ES-sharvard-medium_sid0 22050 7.047256235827664
+wrote piper_es_ES-sharvard-medium_sid1 22050 7.360725623582766
+kokoro speakers 54
+wrote kokoro_ef_dora_sid28_es 24000 7.742166666666667
+wrote kokoro_em_alex_sid29_es 24000 7.866375
+wrote kokoro_em_santa_sid53_es 24000 7.841916666666667
+wrote kokoro_pf_dora_sid42_pt 24000 7.414541666666667
+wrote kokoro_pm_alex_sid43_pt 24000 7.53125
+wrote kokoro_pm_santa_sid44_pt 24000 7.45475
+wrote kokoro_af_heart_sid3_en 24000 7.4223333333333334
+wrote kokoro_af_bella_sid2_en 24000 7.425666666666666
+wrote kokoro_bf_emma_sid21_en 24000 7.8802916666666665
+wrote kokoro_am_fenrir_sid14_en 24000 7.389208333333333
+wrote kokoro_am_michael_sid16_en 24000 8.259708333333334
+wrote kokoro_am_puck_sid18_en 24000 7.3215
+done
