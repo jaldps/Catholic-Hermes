@@ -95,6 +95,9 @@ class PlanReadingAccessTest {
         compose.onNodeWithText("Día 2", useUnmergedTree = true).assertExists()
         compose.onNodeWithText("Párrafos 9–16", useUnmergedTree = true).assertExists()
         node("plan_reading_access").assertTextEquals("Abre el texto oficial en vatican.va: necesita conexión.")
+        val action = node("plan_mark_done").assertIsDisplayed().fetchSemanticsNode().boundsInRoot
+        val dock = node("bottom_nav_bar").fetchSemanticsNode().boundsInRoot
+        check(action.bottom <= dock.top)
         compose.captureVida("pending")
 
         openReading()

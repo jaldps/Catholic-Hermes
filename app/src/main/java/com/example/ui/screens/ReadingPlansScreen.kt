@@ -332,8 +332,17 @@ private fun PlanDetail(
     // The reading whose cross-references are open, by position in the day.
     var xrefIndex by rememberSaveable(plan.id, viewDay) { mutableStateOf<Int?>(null) }
 
+    val detailState = rememberLazyListState()
+    // Selecting a day should reveal its readings and action above the dock.
+    val dayScope = rememberCoroutineScope()
+    fun selectDay(number: Int) {
+        picked = number
+        // Header, progress and optional catch-up/completion banner precede day_title.
+        val dayIndex = if (pending.isNotEmpty() || state.done.size >= total) 3 else 2
+        dayScope.launch { detailState.scrollToItem(dayIndex) }
+    }
     LazyColumn(
-        Modifier.fillMaxSize().testTag("plan_detail_screen"),
+        Modifier.fillMaxSize().testTag("plan_detail_screen"), state = detailState,
         contentPadding = PaddingValues(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item("header") { AppDetailHeader(plan.title.get(language),
@@ -367,9 +376,9 @@ private fun PlanDetail(
                 )
                 // Side by side, so the day's own action stays above the dock.
                 Row(gutter, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                    AppSecondaryButton(tr("Ver pendientes", "See pending", "Ver pendentes"), { picked = pending.first() },
+                    AppSecondaryButton(tr("Ver pendientes", "See pending", "Ver pendentes"), { selectDay(pending.first()) },
                         modifier = Modifier.weight(1f).testTag("plan_view_pending"))
-                    AppSecondaryButton(tr("Reajustar", "Adjust plan", "Reajustar"), { picked = 0; onRebase() },
+                    AppSecondaryButton(tr("Reajustar", "Adjust plan", "Reajustar"), { picked = 0; onRebase(); dayScope.launch { detailState.scrollToItem(0) } },
                         modifier = Modifier.weight(1f).testTag("plan_rebase"))
                 }
             } }
@@ -452,17 +461,17 @@ private fun PlanDetail(
             }
             item("other_days") { AppSectionHeader(tr("Otros días", "Other days", "Outros dias")) }
             item("day_nav") { Row(gutter, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                AppSecondaryButton(tr("Anterior", "Previous", "Anterior"), { picked = viewDay - 1 }, enabled = viewDay > 1,
+                AppSecondaryButton(tr("Anterior", "Previous", "Anterior"), { selectDay(viewDay - 1) }, enabled = viewDay > 1,
                     modifier = Modifier.weight(1f).testTag("plan_prev_day"))
-                AppSecondaryButton(tr("Siguiente", "Next", "Seguinte"), { picked = viewDay + 1 }, enabled = viewDay < total,
+                AppSecondaryButton(tr("Siguiente", "Next", "Seguinte"), { selectDay(viewDay + 1) }, enabled = viewDay < total,
                     modifier = Modifier.weight(1f).testTag("plan_next_day"))
             } }
             item("day_picker") {
                 LazyRow(state = chips, modifier = Modifier.testTag("plan_day_picker"),
                     contentPadding = PaddingValues(horizontal = design.spacing.gutter), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    item("today") { AppChip(tr("Hoy", "Today", "Hoje"), selected = false, onClick = { picked = 0 }, modifier = Modifier.testTag("plan_today")) }
+                    item("today") { AppChip(tr("Hoy", "Today", "Hoje"), selected = false, onClick = { selectDay(0) }, modifier = Modifier.testTag("plan_today")) }
                     items((1..total).toList(), key = { it }) { n ->
-                        AppChip(if (n in state.done) "$n ✓" else "$n", selected = n == viewDay, onClick = { picked = n },
+                        AppChip(if (n in state.done) "$n ✓" else "$n", selected = n == viewDay, onClick = { selectDay(n) },
                             modifier = Modifier.testTag("plan_day_$n"))
                     }
                 }

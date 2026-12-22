@@ -63,7 +63,7 @@ internal fun FaithPathsEntry(
             onDismiss = ::close, title = heading, tag = "study_faith_paths_sheet",
             wide = topic != null
         ) {
-            Column(Modifier.padding(horizontal = spacing.gutter), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+            Column(Modifier.padding(horizontal = spacing.gutter).padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 when {
                     topic != null -> {
                         AppTextButton(

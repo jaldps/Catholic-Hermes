@@ -3459,7 +3459,7 @@ internal fun NovenaDayView(
                     imageUrl = novena.imageUrl,
                     fallbackAssetPath = rememberFirstAsset(novenaFallbackArt(novena), ArtLily),
                     modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(design.shapes.card).testTag("novena_day_art"),
-                    alignment = BiasAlignment(0f, -0.4f)
+                    alignment = if (novena.id == MercyNovenaInvitation.NOVENA_ID) Alignment.TopCenter else BiasAlignment(0f, -0.4f)
                 )
             }
             }
@@ -3477,6 +3477,7 @@ internal fun NovenaDayView(
         pauseLabel = currentLanguage.pick("Detener", "Stop", "Parar"),
         listeningStops = true,
         listenTag = "novena_listen_button",
+        quietListen = continueChaplet != null,
         start = {
             AppActionBarItem(Icons.Outlined.Share,
                 currentLanguage.pick("Compartir", "Share", "Compartilhar"),

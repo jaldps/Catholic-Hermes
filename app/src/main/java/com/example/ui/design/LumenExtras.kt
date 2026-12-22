@@ -639,7 +639,9 @@ fun AppSheet(
     val width = (window.width * if (wide) 0.66f else 0.5f).coerceIn(if (wide) 480.dp else 360.dp, if (wide) 640.dp else 480.dp)
         .coerceAtMost(window.width - safe.start - safe.end - 16.dp)
     val top = if (compact && !design.isSanctuary) safe.top + 8.dp else 0.dp
-    val bottom = if (compact && (keyboardOpen || !design.isSanctuary)) maxOf(safe.bottom, keyboard) + 8.dp else 0.dp
+    val gestureBottom = WindowInsets.systemGestures.asPaddingValues().calculateBottomPadding()
+    val bottom = if (compact && (keyboardOpen || !design.isSanctuary))
+        maxOf(safe.bottom, gestureBottom, keyboard) + 12.dp else 0.dp
     val height = (window.height - top - bottom).coerceAtLeast(56.dp)
     val shape = if (!compact) design.shapes.sheet else RoundedCornerShape(if (design.isSanctuary) 0.dp else if (design.opaqueMaterial()) 16.dp else 28.dp)
     val stored = LocalPreferencesStore.current?.preferences?.collectAsState(initial = null)
@@ -681,7 +683,9 @@ fun AppSheet(
                     modifier = Modifier.align(if (compact) Alignment.TopEnd else Alignment.BottomCenter)
                         .padding(top = top, end = if (!compact) 0.dp else if (design.isSanctuary) safe.end else maxOf(8.dp, safe.end + 8.dp))) {
                     val navInset = maxOf(WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
-                        WindowInsets.systemGestures.asPaddingValues().calculateBottomPadding(), 24.dp)
+                        WindowInsets.systemGestures.asPaddingValues().calculateBottomPadding(), safe.bottom, gestureBottom, 24.dp)
+                    // The dialog owns its insets. Keep a finger gap above the gesture area.
+                    val actionInset = navInset + 20.dp
                     // One content node and one footer node in both orientations.
                     androidx.compose.ui.layout.Layout(content = {
                         Box(Modifier.fillMaxWidth().padding(top = 10.dp), contentAlignment = Alignment.Center) {
@@ -708,11 +712,11 @@ fun AppSheet(
                         Column(bodyModifier) {
                             content()
                             if (!independentColumns) {
-                                Spacer(Modifier.height(if (compact || footer != null) 16.dp else navInset + 16.dp))
+                                Spacer(Modifier.height(if (compact || footer != null) 16.dp else actionInset))
                             }
                         }
                         Row(Modifier.fillMaxWidth().then(if (compact) Modifier.padding(horizontal = 16.dp)
-                            else if (footer != null) Modifier.padding(bottom = navInset) else Modifier),
+                            else if (footer != null) Modifier.padding(top = 8.dp, bottom = actionInset) else Modifier),
                             horizontalArrangement = if (compact) Arrangement.End else Arrangement.Start,
                             verticalAlignment = Alignment.CenterVertically) { footer?.invoke(this) }
                     }, modifier = modifier.then(if (compact) Modifier.width(width).height(height).offset { androidx.compose.ui.unit.IntOffset(drag.toInt(), 0) }

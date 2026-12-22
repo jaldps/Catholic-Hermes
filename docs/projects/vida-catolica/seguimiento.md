@@ -1,5 +1,7 @@
 # Vida católica · reparto aprobado y seguimiento
 
+> Cierre de la interfaz en [V03 · Catholic1 2.7.2](informes/V03.md), sobre la versión 2.7.1 de CatholicGPT.
+
 > Actualización de entrega · Véase [V02 · Catholic1 2.7](informes/V02.md) para la integración posterior a este tablero de V00 y V01.
 
 Integración `ext/vida-catolica` en `680e1124`. [Corte V00 de Codex, escenarios y reservas de archivos](informes/V00.md). Las ramas candidatas aún no se consideran aceptadas.

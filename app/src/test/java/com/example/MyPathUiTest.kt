@@ -108,6 +108,10 @@ class MyPathUiTest {
         compose.waitForIdle()
     }
 
+    private fun hubTitle() = compose.onNode(
+        hasTestTag("my_path_title") and hasAnyAncestor(hasTestTag("my_path_screen")), useUnmergedTree = true
+    )
+
     private fun openHubFromExplore() {
         // Mi camino is a tab now; the old Explore row no longer exists.
         compose.onNodeWithTag("nav_my_path").performClick()
@@ -137,17 +141,28 @@ class MyPathUiTest {
         // Mi camino is now a tab, so it must not be duplicated in Explore.
         assert(compose.onAllNodes(hasTestTag("nav_my_path") and hasAnyAncestor(hasTestTag("more_screen")), useUnmergedTree = true)
             .fetchSemanticsNodes().isEmpty()) { "nav_my_path must no longer be listed in Explore" }
-        // The old rows are gone; Confession keeps its own row.
+        // Confession now has its own row inside Mi camino.
         assert(!exists("nav_habits")) { "nav_habits must no longer be listed in Explore" }
         assert(!exists("nav_spiritual")) { "nav_spiritual must no longer be listed in Explore" }
-        compose.onNodeWithTag("more_screen").performScrollToNode(hasTestTag("nav_confession"))
-        tag("nav_confession").assertExists()
+        openHubFromExplore()
+        compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("my_path_confession_entry"))
+        tag("my_path_confession_entry").assertExists()
+    }
+
+    @Test fun oratoryFollowsTodaysSummary() {
+        // Make the illustrated card deterministic in screenshot runs.
+        checkNotNull(com.example.ui.design.decodeAssetForTest(app, "heroes/lumen/night.jpg", 900))
+        launch()
+        openHubFromExplore()
+        compose.onNodeWithTag("my_path_screen").performScrollToNode(hasTestTag("nav_oratory_explore"))
+        tag("nav_oratory_explore").assertIsDisplayed().assertHasClickAction()
+        compose.captureVida("path_oratory")
     }
 
     @Test fun everySectionOpensTheScreenItAlwaysHadAndBackReturnsToTheHub() {
         launch()
         openHubFromExplore()
-        compose.onNodeWithTag("my_path_title", useUnmergedTree = true).assertExists()
+        hubTitle().assertExists()
         listOf(
             "my_path_today_habits" to "tab_habits_rule",
             "my_path_section_diary" to "spiritual_confession_entry",
@@ -203,18 +218,21 @@ class MyPathUiTest {
         waitFor("my_path_screen")
     }
 
-    @Test fun todayShortcutsOpenTheJournalAndTheQuizAndBackLeavesToToday() {
+    @Test fun journalAndQuizAreReachableFromThePathTabAndBackLeavesToToday() {
         launch()
-        compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("today_more_toggle"))
-        compose.onNodeWithTag("today_more_toggle").performClick()
-        compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("home_gate_spiritual"))
-        compose.onNodeWithTag("home_gate_spiritual").performClick()
+        openHubFromExplore()
+        openRow("my_path_section_diary")
         waitFor("spiritual_confession_entry")
         back()
-        waitFor("home_screen")
-        compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("home_gate_trivia"))
-        compose.onNodeWithTag("home_gate_trivia").performClick()
+        waitFor("my_path_screen")
+        openRow("my_path_section_practices")
+        waitFor("spiritual_life_learn_picker")
+        compose.onNodeWithText("Preguntas de fe").performClick()
         waitFor("trivia_progress")
+        back()
+        waitFor("spiritual_life_learn_picker")
+        back()
+        waitFor("my_path_screen")
         back()
         waitFor("home_screen")
     }
@@ -348,7 +366,7 @@ class MyPathUiTest {
             AppLanguage.PT to Triple("Meu caminho", "Hoje no meu caminho", "Comece hoje, no seu ritmo.")).forEach { (language, texts) ->
             launch(initial = AppDestination.MY_PATH, language = language)
             waitFor("my_path_today_habits")
-            tag("my_path_title").assertTextContains(texts.first, substring = true)
+            hubTitle().assertTextContains(texts.first, substring = true)
             assertRowText("my_path_today_header", texts.second)
             assertRowText("my_path_today_habits", texts.third)
             dispose()

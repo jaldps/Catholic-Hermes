@@ -983,7 +983,8 @@ fun AppReadingBar(
     /** Fades content that scrolls under the bar; pass false where nothing scrolls beneath it. */
     fadeAbove: Boolean = true,
     /** «Preparing voice…» while a voice is awaited: a ring around Listen and its spoken state; null otherwise. */
-    listenPreparing: String? = null
+    listenPreparing: String? = null,
+    quietListen: Boolean = false
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -1023,10 +1024,10 @@ fun AppReadingBar(
                         contentAlignment = Alignment.Center
                     ) {
                         Box(Modifier.size(44.dp).appPreparingRing(listenPreparing != null, p.accent, outset = 3.dp)
-                            .background(p.action, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
+                            .background(if (quietListen) p.canvas else p.action, androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
                             androidx.compose.material3.Icon(
                                 if (listening) (if (listeningStops) androidx.compose.material.icons.Icons.Filled.Stop else androidx.compose.material.icons.Icons.Filled.Pause) else androidx.compose.material.icons.Icons.Filled.PlayArrow,
-                                null, tint = p.onAction, modifier = Modifier.size(24.dp)
+                                null, tint = if (quietListen) p.textPrimary else p.onAction, modifier = Modifier.size(24.dp)
                             )
                         }
                     }

@@ -1,5 +1,6 @@
 package com.example
 
+import androidx.compose.ui.unit.dp
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
@@ -110,6 +111,7 @@ class MassGuideJourneyTest {
         start()
         node("mass_guide_return").assertDoesNotExist()
         open()
+        capture("es_summary")
         tap("mass_guide_start")
         node("mass_step_PREPARE").assertIsDisplayed()
         tap("mass_guide_next")
@@ -117,6 +119,11 @@ class MassGuideJourneyTest {
         tap("mass_guide_next")
         node("mass_step_WORD").assertIsDisplayed()
         node("mass_passage_3").assertExists()
+        val sheetBottom = node("mass_beginner_guide").fetchSemanticsNode().boundsInRoot.bottom
+        val clearance = with(compose.density) { 40.dp.toPx() }
+        for (control in listOf("mass_guide_previous", "mass_guide_index", "mass_guide_next")) {
+            assertTrue(sheetBottom - node(control).fetchSemanticsNode().boundsInRoot.bottom >= clearance)
+        }
         capture("es_word")
         node("mass_passage_1").performScrollTo().performClick()
         compose.waitForIdle()

@@ -202,7 +202,7 @@ fun DoctrineAndHistoryScreen(
     }
 
     CompositionLocalProvider(
-        LocalBottomPad provides insets.calculateBottomPadding() + 24.dp,
+        LocalBottomPad provides maxOf(insets.calculateBottomPadding(), com.example.ui.design.appDockInset()) + 40.dp,
         LocalReaderArt provides spec.asset
     ) {
         Box(modifier.fillMaxSize().testTag("doctrine_and_history_screen")) {

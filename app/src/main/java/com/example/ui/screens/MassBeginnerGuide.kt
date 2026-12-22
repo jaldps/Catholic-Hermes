@@ -133,7 +133,9 @@ internal fun MassBeginnerGuide(
 
     // Give each page its own scroll origin, including after a long prayer or the index.
     key(step, index, currentPrayer?.id) {
-        AppSheet(onDismiss = ::close, title = title, tag = "mass_beginner_guide", footer = footer) {
+        val splitWord = step == MassGuideStep.WORD && !passages.isNullOrEmpty() &&
+            com.example.ui.design.appIsLandscapePhone() && com.example.ui.design.appWindowSize().width >= 700.dp
+        AppSheet(onDismiss = ::close, title = title, tag = "mass_beginner_guide", footer = footer, wide = true) {
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(design.spacing.cardGap)) {
                 when {
                     summary -> MassSummary(language, ordinary, guidance) { go(MassGuideStep.PREPARE) }
@@ -168,15 +170,33 @@ internal fun MassBeginnerGuide(
                                 MassGuideStep.SUMMARY -> error("Summary is shown separately")
                             }
                         }
-                        // On a landscape phone the day's readings come before the explanation, or they start below the fold.
-                        val readingsFirst = step == MassGuideStep.WORD && !passages.isNullOrEmpty() && appHasCompactHeight()
-                        AppCard(gutter.testTag("mass_step_${step.name}")) {
-                            if (step != MassGuideStep.PREPARE) {
-                                Text(massParts[moments.indexOf(step)].title.get(language), style = styles.title3,
-                                    color = p.textPrimary, modifier = Modifier.semantics { heading() }.padding(bottom = 8.dp))
+                        val readingsFirst = !splitWord && step == MassGuideStep.WORD &&
+                            !passages.isNullOrEmpty() && appHasCompactHeight()
+                        val explanation: @Composable () -> Unit = {
+                            AppCard(gutter.testTag("mass_step_${step.name}")) {
+                                if (step != MassGuideStep.PREPARE) {
+                                    Text(massParts[moments.indexOf(step)].title.get(language), style = styles.title3,
+                                        color = p.textPrimary, modifier = Modifier.semantics { heading() }.padding(bottom = 8.dp))
+                                }
+                                Text(cue.get(language), style = styles.headline, color = p.textPrimary)
+                                if (!readingsFirst) Text(body.get(language), style = styles.subhead, color = p.textSecondary, modifier = Modifier.padding(top = 8.dp))
                             }
-                            Text(cue.get(language), style = styles.headline, color = p.textPrimary)
-                            if (!readingsFirst) Text(body.get(language), style = styles.subhead, color = p.textSecondary, modifier = Modifier.padding(top = 8.dp))
+                        }
+                        val links: @Composable () -> Unit = {
+                            AppListGroup {
+                                passages.orEmpty().forEachIndexed { i, (label, citation) ->
+                                    if (i > 0) AppDivider()
+                                    AppListRow(label, subtitle = citation.takeIf(String::isNotBlank),
+                                        onClick = { onRead(i) }, modifier = Modifier.testTag("mass_passage_$i"))
+                                }
+                            }
+                        }
+                        if (splitWord) Row(Modifier.fillMaxWidth()) {
+                            Column(Modifier.weight(1f)) { explanation() }
+                            Column(Modifier.weight(1f)) { links() }
+                        } else {
+                            explanation()
+                            if (step == MassGuideStep.WORD && !passages.isNullOrEmpty()) links()
                         }
                         if (step == MassGuideStep.WORD && passages.isNullOrEmpty()) {
                             val note = if (passages == null) language.label(
@@ -186,15 +206,6 @@ internal fun MassBeginnerGuide(
                                 "No readings are available here. You can follow your parish leaflet.",
                                 "As leituras não estão disponíveis aqui. Você pode acompanhar pelo folheto da paróquia.")
                             Text(note, style = styles.subhead, color = p.textSecondary, modifier = gutter.testTag("mass_guide_reading_note"))
-                        }
-                        if (step == MassGuideStep.WORD && !passages.isNullOrEmpty()) {
-                            AppListGroup {
-                                passages.forEachIndexed { i, (label, citation) ->
-                                    if (i > 0) AppDivider()
-                                    AppListRow(label, subtitle = citation.takeIf(String::isNotBlank),
-                                        onClick = { onRead(i) }, modifier = Modifier.testTag("mass_passage_$i"))
-                                }
-                            }
                         }
                         if (readingsFirst) Text(body.get(language), style = styles.subhead, color = p.textSecondary, modifier = gutter)
                         if (step == MassGuideStep.OPENING) {
@@ -268,13 +279,16 @@ private fun MassSummary(language: AppLanguage, ordinary: Boolean, guidance: Stri
             style = LocalAppTextStyles.current.headline, color = design.palette.textPrimary, modifier = Modifier.padding(horizontal = design.spacing.gutter))
         MassGuideBlock(beforeMass, language, Modifier.padding(horizontal = design.spacing.gutter, vertical = 4.dp))
 
+        Text(orderSource.title.get(language), style = LocalAppTextStyles.current.title3,
+            color = design.palette.textPrimary,
+            modifier = Modifier.padding(horizontal = design.spacing.gutter).semantics { heading() })
         AppListGroup {
             massParts.forEachIndexed { index, part ->
                 if (index > 0) AppDivider()
                 MassGuideBlock(
                     part,
                     language,
-                    Modifier.padding(horizontal = design.spacing.cardPadding, vertical = 16.dp)
+                    Modifier.fillMaxWidth().padding(horizontal = design.spacing.cardPadding, vertical = 16.dp)
                 )
             }
         }
@@ -283,12 +297,14 @@ private fun MassSummary(language: AppLanguage, ordinary: Boolean, guidance: Stri
 
         AppListGroup {
             AppListRow(
-                title = orderSource.title.get(language),
+                title = language.label("Consultar el documento original", "Open the source document", "Consultar o documento original"),
+                subtitle = android.net.Uri.parse(orderSource.url.get(language)).host,
                 trailingText = "↗",
                 showsNavigationAffordance = false,
                 onClick = { runCatching { uriHandler.openUri(orderSource.url.get(language)) } },
                 modifier = Modifier.testTag("mass_guide_order_source")
             )
+            AppDivider()
             AppListRow(
                 title = communionSource.title.get(language),
                 trailingText = "↗",

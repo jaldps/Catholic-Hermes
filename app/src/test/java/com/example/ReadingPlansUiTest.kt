@@ -95,6 +95,7 @@ class ReadingPlansUiTest {
         compose.onNodeWithText("Llevas 2 días pendientes", substring = true, useUnmergedTree = true).assertExists()
         compose.onNodeWithTag("plan_view_pending").performClick()
         compose.onNodeWithText("Día 1", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("plan_detail_screen").performScrollToKey("catch_up")
         compose.onNodeWithTag("plan_rebase").performClick()
         compose.waitUntil(10_000) { progress("bible_year")?.startEpochDay == today }
         compose.onNodeWithTag("plan_catch_up").assertDoesNotExist()

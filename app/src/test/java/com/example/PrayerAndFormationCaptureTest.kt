@@ -84,7 +84,7 @@ class PrayerAndFormationCaptureTest {
         compose.onNode(hasText("Visitar a los enfermos") and hasAnyAncestor(hasTestTag("weekly_mercy_sheet")))
             .assertIsDisplayed()
         capture("misericordia")
-        compose.onNodeWithText("Catecismo §2447").performClick()
+        compose.onNodeWithText("2447", substring = true).performClick()
         assertEquals(2447, paragraph)
         compose.onNodeWithTag("study_faith_paths").performClick()
         capture("itinerarios")

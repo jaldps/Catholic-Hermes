@@ -219,6 +219,8 @@ fun MyPathHub(
                             MyPathNovenaRows(novenasNow, showAllNovenas, { showAllNovenas = !showAllNovenas }, language, onOpenNovena)
                         }
                     }
+                    Spacer(Modifier.height(design.spacing.cardGap))
+                    OratoryCard(language)
                     }
                 }
                 Column(Modifier.weight(0.54f).fillMaxHeight().testTag("my_path_screen").verticalScroll(rememberScrollState()).padding(end = 8.dp, bottom = safeBottom + 16.dp)) {
@@ -320,6 +322,10 @@ fun MyPathHub(
             }
         }
 
+        item(key = "my_path_oratory") {
+            Spacer(Modifier.height(design.spacing.cardGap))
+            OratoryCard(language)
+        }
         item(key = "sections_header") {
             AppSectionHeader(tr("Secciones", "Sections", "Seções"), modifier = Modifier.padding(top = design.spacing.sectionGap - 8.dp))
         }

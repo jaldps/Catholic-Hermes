@@ -2,6 +2,17 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.7.2
+
+[Descargar Catholic1 2.7.2](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.2/Catholic1-2.7.2.apk) · Código 101. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
+
+- **Misa.** Botón dorado «Cómo seguir la Misa», resumen de la estructura y controles alejados del borde. En horizontal puedes elegir una lectura al lado de la explicación en pantallas de ancho suficiente.
+- **Estudio.** Más espacio al final de los itinerarios. Al elegir un día, el plan lleva a las lecturas y facilita marcarlo como leído. Se precisaron explicaciones en los cursos sin cambiar versículos.
+- **Mi camino.** Mi oratorio está ahora debajo de «Hoy en mi camino». En Ambiente, el nombre y «Guardar» se mantienen juntos.
+- **Divina Misericordia.** Mejor encuadre y una sola acción destacada al continuar con la Coronilla.
+
+[Informe del cierre](../docs/projects/vida-catolica/informes/V03.md). Pendiente de prueba en teléfono físico.
+
 ## Catholic1 2.7.1
 
 [Descargar Catholic1 2.7.1](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.1/Catholic1-2.7.1.apk). También puedes actualizar desde Explorar → Ajustes → Actualizaciones.

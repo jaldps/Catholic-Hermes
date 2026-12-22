@@ -2620,9 +2620,12 @@ internal fun DailyMissalView(
                                 },
                                 tag = "mass_source_selector"
                             )
-                            if (!goodFriday) AppTextButton(massBeginnerGuideTitle(currentLanguage), { guide.open() },
-                                Modifier.testTag("open_mass_beginner_guide"))
                         }
+                        if (!goodFriday) AppPrimaryCapsule(
+                            massBeginnerGuideTitle(currentLanguage), { guide.open() },
+                            Modifier.padding(horizontal = design.spacing.gutter).padding(top = 10.dp, bottom = 8.dp),
+                            icon = Icons.Outlined.AutoStories, tag = "open_mass_beginner_guide"
+                        )
                         resolution.formLabel?.let { form ->
                             Text(currentLanguage.pick("Formulario de la fuente · $form", "Source form · $form", "Formulário da fonte · $form"),
                                 style = styles.footnote, color = p.textSecondary,

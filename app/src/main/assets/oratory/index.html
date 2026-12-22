@@ -39,9 +39,9 @@ body.rest #top{opacity:0}
 #top img{width:98px;margin-right:auto}
 body.rest #top:focus-within{opacity:1}
 body.rest #exit{pointer-events:none}
-#options header{position:sticky;top:-20px;background:#111e30;padding:8px 0;z-index:1}
+#options header{position:sticky;top:-20px;background:#111e30;padding:8px 0;z-index:1;box-shadow:0 6px 6px -3px #111e30}
 #ok{background:#e5b85e;color:#10213a}
-@media(max-width:360px){#top span{font-size:16px}#options{padding:14px}#options header{top:-14px}select{padding:0 6px}}
+@media(max-width:360px){#top span{font-size:16px}#options{padding:14px}#options header{top:-14px}#voiceGain{width:52%}select{padding:0 6px}}
 @media(orientation:landscape){body.paint #controls{left:28%}#controls{bottom:12px}}
 @media(orientation:landscape) and (max-width:610px){body.paint #controls{left:36%}}
 #options{scroll-padding-top:80px}
@@ -112,6 +112,9 @@ body.moving #lamp{cursor:grabbing}
 #amb .use{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis}
 #amb .del{width:46px;flex:none;padding:0}
 #ambName{flex:2;min-width:140px;min-height:46px;border-radius:23px;padding:0 14px;background:#0b1626;color:inherit;border:1px solid #ffffff38;font:inherit}
+#ambEditor{position:sticky;bottom:0;background:#111e30;padding:8px 0;scroll-margin-block:12px}
+#ambEditor #ambName{flex:1;min-width:0;width:0}
+#ambEditor #ambSave{flex:none}
 #ambSave{background:none;color:#ecd197;border-color:#ecd19780;font-weight:600}
 @media(orientation:landscape){#gallery{height:94dvh;max-height:94dvh}#grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
 </style>
@@ -182,7 +185,7 @@ body.moving #lamp{cursor:grabbing}
 <h2 data-t="ambTitle">Mis ambientes</h2>
 <p class="note" data-t="ambNote">Guarda juntos la vela, el fondo, la luz y los dos sonidos. Los favoritos, en cambio, solo marcan fondos.</p>
 <ul id="amb"></ul>
-<div class="row"><input id="ambName" maxlength="40" autocomplete="off"><button id="ambSave" data-t="save">Guardar</button></div>
+<div id="ambEditor" class="row"><input id="ambName" maxlength="40" autocomplete="off"><button id="ambSave" data-t="save">Guardar</button></div>
 </section>
 <details><summary data-t="credits">Arte y créditos</summary><div id="credits"></div></details>
 </dialog>

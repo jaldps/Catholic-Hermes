@@ -311,8 +311,9 @@ Los enlaces (Inicio, recordatorios) abren el segmento que toca, también la segu
 
 **Mi camino**
 1. «Hoy en mi camino»: tarjeta destacada de Hábitos.
-2. Grupo de secciones: Diario, Tentaciones, Prácticas.
-3. Confesión, aparte.
+2. Mi oratorio, tarjeta independiente debajo de Hoy. En horizontal acompaña el resumen en la columna izquierda.
+3. Grupo de secciones con Diario, Tentaciones y Prácticas.
+4. Confesión, aparte.
 
 **Explorar**
 1. Búsqueda.

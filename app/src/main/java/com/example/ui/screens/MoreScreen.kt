@@ -228,8 +228,6 @@ fun MoreScreen(
                         }
                     }
                     Spacer(Modifier.height(8.dp))
-                    OratoryCard(currentLanguage)
-                    Spacer(Modifier.height(8.dp))
                     AppGrid(discover, columns = 3, spacing = 8.dp, minCell = 88.dp) { entry, m ->
                         val info = studyCardInfo(entry.tag, currentLanguage)
                         LandscapeTile(
@@ -310,13 +308,6 @@ fun MoreScreen(
             }
             Spacer(Modifier.height(design.spacing.cardGap))
         }
-        item(key = "more_oratory") {
-            Column {
-                if (search == null && !showBeginner) Spacer(Modifier.height(design.spacing.cardGap))
-                OratoryCard(currentLanguage)
-                Spacer(Modifier.height(design.spacing.cardGap))
-            }
-        }
         header("discover", pick("Descubre", "Discover", "Descubra"))
         item(key = "more_discover_grid") {
             AppGrid(discover, columns = 2, spacing = 12.dp) { entry, m ->
@@ -357,11 +348,11 @@ fun MoreScreen(
 }
 
 /**
- * Mi oratorio's one way in: a featured card at the top of Explorar. The oratory is its own screen;
+ * Featured card in Mi camino, immediately after today's activities. The oratory is its own screen;
  * Back closes its open panel first and then returns here, where the list keeps its place.
  */
 @Composable
-private fun OratoryCard(language: AppLanguage) {
+internal fun OratoryCard(language: AppLanguage) {
     val context = LocalContext.current
     val design = LocalAppDesign.current
     val title = when (language) {
@@ -384,7 +375,7 @@ private fun OratoryCard(language: AppLanguage) {
                 context.startActivity(android.content.Intent(context, OratoryActivity::class.java)
                     .putExtra("language", language.code))
             },
-            tag = "nav_oratory_explore"
+            tag = "nav_oratory_explore" // Stable automation ID retained after the move to Mi camino.
         )
     }
 }
