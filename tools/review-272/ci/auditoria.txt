@@ -2,3 +2,5 @@
 com.example.ui.screens.OratoryVoiceSimulationTest
 com.example.ui.screens.OratoryVoiceDspAuditTest
 com.example.OratoryMediaTest
+com.example.VoiceBufferTest
+com.example.VoicePlanTest

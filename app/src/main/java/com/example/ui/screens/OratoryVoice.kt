@@ -8,10 +8,14 @@ import android.content.IntentFilter
 import android.media.*
 import android.os.Build
 import android.os.Handler
+import android.os.HandlerThread
 import android.os.Looper
 import android.os.Process
 import androidx.core.content.ContextCompat
+import java.util.concurrent.Executor
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.abs
 
 /** Live sidetone only. No files, background service, network or change to system volume. */
@@ -19,14 +23,18 @@ internal class OratoryVoice(private val context: Context, private val report: (S
     private val audio = requireNotNull(context.getSystemService(AudioManager::class.java))
     private val main = Handler(Looper.getMainLooper())
     private val worker = Executors.newSingleThreadExecutor()
-    @Volatile private var generation = 0
+    /** Routing, mode and capture-silencing callbacks: never queued behind the UI thread. */
+    private val watcher = HandlerThread("oratory-voice-route").apply { start() }
+    private val watch = Handler(watcher.looper)
+    private val watchExecutor = Executor { watch.post(it) }
+    private val generation = AtomicInteger()
     @Volatile var gain = 2
     private val lock = Any()
     private var playing: AudioTrack? = null
 
-    // Commands and callbacks run on the main thread. A stale worker cannot re-enable the switch.
+    // Any thread may stop. A stale worker cannot re-enable the switch.
     fun stop() {
-        generation++
+        generation.incrementAndGet()
         synchronized(lock) {
             playing?.let { track ->
                 runCatching { track.setVolume(0f); track.pause(); track.flush() }
@@ -37,11 +45,19 @@ internal class OratoryVoice(private val context: Context, private val report: (S
     fun close() {
         stop()
         worker.shutdown()
+        watcher.quitSafely()
+    }
+
+    /** Stops from a watcher thread and tells the scene why, on the UI thread. */
+    private fun abort(token: Int, status: String) {
+        if (generation.get() != token) return
+        stop()
+        main.post { report(status) }
     }
 
     fun start() {
         stop()
-        val token = generation
+        val token = generation.get()
         worker.execute {
             Process.setThreadPriority(Process.THREAD_PRIORITY_AUDIO)
             val result = try {
@@ -51,12 +67,12 @@ internal class OratoryVoice(private val context: Context, private val report: (S
             } catch (_: Exception) {
                 "unavailable"
             }
-            main.post { if (generation == token) report(result) }
+            main.post { if (generation.get() == token) report(result) }
         }
     }
 
     private fun monitor(token: Int): String {
-        if (token != generation) return "off"
+        if (token != generation.get()) return "off"
         if (audio.mode != AudioManager.MODE_NORMAL) return "busy"
         val outputs = audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
         val inputs = audio.getDevices(AudioManager.GET_DEVICES_INPUTS)
@@ -71,12 +87,13 @@ internal class OratoryVoice(private val context: Context, private val report: (S
         try {
             if (!audio.setCommunicationDevice(bt)) return "headset"
             try {
-                repeat(150) {
-                    if (token != generation) return "off"
+                // Android documents up to 30 s for a communication device; wait 10 s, still cancellable every 20 ms.
+                repeat(500) {
+                    if (token != generation.get()) return "off"
                     if (audio.communicationDevice?.id == bt.id &&
                         audio.getDevices(AudioManager.GET_DEVICES_INPUTS).any { it.type == bt.type }
                     ) return stream(token, bt, true)
-                    Thread.sleep(20) // Same 3 s budget, shorter wait once the route is ready.
+                    Thread.sleep(20)
                 }
             } finally {
                 audio.clearCommunicationDevice()
@@ -91,17 +108,16 @@ internal class OratoryVoice(private val context: Context, private val report: (S
     private fun stream(token: Int, output: AudioDeviceInfo, bluetooth: Boolean): String {
         val input = audio.getDevices(AudioManager.GET_DEVICES_INPUTS).filter { it.type == output.type }
             .singleOrNull() ?: return "headset"
-        if (token != generation) return "off"
-        val rate = if (bluetooth) VoiceBuffer.BT_RATE else 48000
-        val block = ShortArray(VoiceBuffer.block(bluetooth))
+        if (token != generation.get()) return "off"
+        val plan = plan(input, output, bluetooth)
+        val rate = plan.rate
+        val block = ShortArray(plan.block)
         val pcm = AudioFormat.ENCODING_PCM_16BIT
         val monoIn = AudioFormat.CHANNEL_IN_MONO
         val monoOut = AudioFormat.CHANNEL_OUT_MONO
         fun format(mask: Int) = AudioFormat.Builder().setEncoding(pcm).setSampleRate(rate).setChannelMask(mask).build()
-        if (token != generation) return "off"
-        val recorder = AudioRecord.Builder().setAudioSource(MediaRecorder.AudioSource.VOICE_RECOGNITION)
-            .setAudioFormat(format(monoIn))
-            .setBufferSizeInBytes(VoiceBuffer.recordBytes(rate, AudioRecord.getMinBufferSize(rate, monoIn, pcm))).build()
+        if (token != generation.get()) return "off"
+        val recorder = openRecorder(format(monoIn), VoiceBuffer.recordBytes(rate, AudioRecord.getMinBufferSize(rate, monoIn, pcm)), bluetooth)
         try {
             val player = AudioTrack.Builder().setAudioFormat(format(monoOut))
                 .setAudioAttributes(AudioAttributes.Builder().setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
@@ -109,32 +125,49 @@ internal class OratoryVoice(private val context: Context, private val report: (S
                 .setBufferSizeInBytes(VoiceBuffer.playbackBytes(rate, AudioTrack.getMinBufferSize(rate, monoOut, pcm)))
                 .apply { if (Build.VERSION.SDK_INT >= 26) setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY) }
                 .build()
+            val verified = AtomicBoolean(false)
+            val expectedMode = if (bluetooth) AudioManager.MODE_IN_COMMUNICATION else AudioManager.MODE_NORMAL
             val disconnect = object : AudioDeviceCallback() {
                 override fun onAudioDevicesRemoved(removed: Array<out AudioDeviceInfo>) {
-                    if (generation == token && removed.any { it.id == input.id || it.id == output.id }) {
-                        stop()
-                        report("headset")
-                    }
+                    if (removed.any { it.id == input.id || it.id == output.id }) abort(token, "headset")
                 }
             }
-            // Android sends this before it moves the sound to the speaker; the device callback can come after.
+            // The broadcast and the reroute have no documented order: routing listeners below act first.
             val noisy = object : BroadcastReceiver() {
                 override fun onReceive(c: Context?, intent: Intent?) {
-                    if (generation == token && intent?.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY) {
-                        stop()
-                        report("headset")
-                    }
+                    if (intent?.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY) abort(token, "headset")
                 }
             }
+            // Once the route is verified, any move of either end silences at once, on the watcher thread,
+            // without waiting for the next block. Samples already queued are flushed by stop().
+            val playerRoute = AudioRouting.OnRoutingChangedListener { router ->
+                if (verified.get() && router.routedDevice?.id != output.id) abort(token, "headset")
+            }
+            val recorderRoute = AudioRouting.OnRoutingChangedListener { router ->
+                if (verified.get() && router.routedDevice?.id != input.id) abort(token, "headset")
+            }
+            val modeWatch: Any? = if (Build.VERSION.SDK_INT >= 31) AudioManager.OnModeChangedListener { mode ->
+                if (mode != expectedMode) abort(token, "busy")
+            } else null
+            val silenced: AudioManager.AudioRecordingCallback? = if (Build.VERSION.SDK_INT >= 29) object : AudioManager.AudioRecordingCallback() {
+                override fun onRecordingConfigChanged(configs: MutableList<AudioRecordingConfiguration>) {
+                    if (configs.any { it.clientAudioSessionId == recorder.audioSessionId && it.isClientSilenced }) abort(token, "busy")
+                }
+            } else null
             try {
                 audio.registerAudioDeviceCallback(disconnect, main)
                 ContextCompat.registerReceiver(context, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),
                     ContextCompat.RECEIVER_NOT_EXPORTED)
+                // Best effort: the per-block route check and the mode poll below remain the guarantee.
+                runCatching { player.addOnRoutingChangedListener(playerRoute, watch) }
+                runCatching { recorder.addOnRoutingChangedListener(recorderRoute, watch) }
+                if (Build.VERSION.SDK_INT >= 31) runCatching { audio.addOnModeChangedListener(watchExecutor, modeWatch as AudioManager.OnModeChangedListener) }
+                if (Build.VERSION.SDK_INT >= 29) runCatching { audio.registerAudioRecordingCallback(silenced!!, watch) }
                 if (!recorder.setPreferredDevice(input) || !player.setPreferredDevice(output)) return "headset"
-                // Only the Android 12+ communication path is tuned. Keep the old
-                // allocation available for devices that need extra scheduling slack.
-                val queue = if (bluetooth && Build.VERSION.SDK_INT >= 31)
-                    BluetoothQueue(player.bufferSizeInFrames) else null
+                // Codex's tuning, now on both paths: start the playback queue at two blocks and grow it by a
+                // block per underrun up to the device's own allocation. Never shrinks, never drops samples.
+                val queue = if (bluetooth && plan.rate == VoiceBuffer.BT_RATE) BluetoothQueue(player.bufferSizeInFrames)
+                    else plan.queue(player.bufferSizeInFrames)
                 val resize: (Int) -> Int = { requested ->
                     try {
                         player.setBufferSizeInFrames(requested)
@@ -142,45 +175,53 @@ internal class OratoryVoice(private val context: Context, private val report: (S
                         AudioTrack.ERROR_INVALID_OPERATION
                     }
                 }
-                queue?.start(resize)
+                queue.start(resize)
                 synchronized(lock) {
-                    if (token != generation) return "off"
+                    if (token != generation.get()) return "off"
                     playing = player
                     player.play()
                 }
                 // Establish the actual playback route using silence before sending any microphone samples.
                 if (player.write(block, 0, block.size) != block.size) return "unavailable"
-                if (token != generation) return "off"
+                if (token != generation.get()) return "off"
                 recorder.startRecording()
                 if (recorder.recordingState != AudioRecord.RECORDSTATE_RECORDING) return "busy"
-                var ready = false
                 var unverifiedFrames = 0
-                while (token == generation) {
+                var framesUntilModeCheck = rate / 4
+                while (token == generation.get()) {
                     val count = recorder.read(block, 0, block.size)
                     if (count <= 0) return "unavailable"
-                    if (token != generation) break
+                    if (token != generation.get()) break
                     if (recorder.routedDevice?.id != input.id || player.routedDevice?.id != output.id) {
                         unverifiedFrames += count
-                        if (ready || unverifiedFrames > rate) return "headset"
+                        if (verified.get() || unverifiedFrames > rate) return "headset"
                         block.fill(0)
                     } else {
-                        if (!ready) {
-                            ready = true
-                            queue?.observe(player.underrunCount, resize)
-                            main.post { if (token == generation) report(if (bluetooth) "bluetooth" else "active") }
+                        if (!verified.get()) {
+                            verified.set(true)
+                            queue.observe(player.underrunCount, resize)
+                            main.post { if (token == generation.get()) report(if (bluetooth) "bluetooth" else "active") }
                         }
                         val level = gain
                         for (i in 0 until count) block[i] = amplify(block[i], level)
                     }
-                    if (token != generation) break
-                    if (player.write(block, 0, count) != count) return "unavailable"
-                    if (ready && queue != null && queue.due(count)) {
-                        queue.observe(player.underrunCount, resize)
+                    // A call or another app taking over the audio mode ends the session (also before API 31).
+                    framesUntilModeCheck -= count
+                    if (framesUntilModeCheck <= 0) {
+                        framesUntilModeCheck = rate / 4
+                        if (audio.mode != expectedMode) return "busy"
                     }
+                    if (token != generation.get()) break
+                    if (player.write(block, 0, count) != count) return "unavailable"
+                    if (verified.get() && queue.due(count)) queue.observe(player.underrunCount, resize)
                 }
                 return "off"
             } finally {
                 synchronized(lock) { playing = null }
+                runCatching { player.removeOnRoutingChangedListener(playerRoute) }
+                runCatching { recorder.removeOnRoutingChangedListener(recorderRoute) }
+                if (Build.VERSION.SDK_INT >= 31) runCatching { audio.removeOnModeChangedListener(modeWatch as AudioManager.OnModeChangedListener) }
+                if (Build.VERSION.SDK_INT >= 29) runCatching { audio.unregisterAudioRecordingCallback(silenced!!) }
                 player.release()
                 audio.unregisterAudioDeviceCallback(disconnect)
                 runCatching { context.unregisterReceiver(noisy) }
@@ -189,6 +230,35 @@ internal class OratoryVoice(private val context: Context, private val report: (S
             recorder.release()
             block.fill(0)
         }
+    }
+
+    private fun plan(input: AudioDeviceInfo, output: AudioDeviceInfo, bluetooth: Boolean): MonitorPlan =
+        if (bluetooth) VoiceBuffer.bluetooth(
+            Build.VERSION.SDK_INT >= 31 && output.type == AudioDeviceInfo.TYPE_BLE_HEADSET,
+            input.sampleRates, output.sampleRates,
+        ) else VoiceBuffer.wired(
+            audio.getProperty(AudioManager.PROPERTY_OUTPUT_SAMPLE_RATE)?.toIntOrNull(),
+            audio.getProperty(AudioManager.PROPERTY_OUTPUT_FRAMES_PER_BUFFER)?.toIntOrNull(),
+        )
+
+    /**
+     * Wired and USB on Android 10+: VOICE_PERFORMANCE, Android's source for live monitoring ("the capture
+     * path will minimize latency"), falling back to VOICE_RECOGNITION (no AGC or noise suppression) where a
+     * device refuses it. Bluetooth keeps VOICE_RECOGNITION on the communication route. Android 11+ marks
+     * the capture privacy sensitive so no other client (including the Assistant) can listen at the same time.
+     */
+    @SuppressLint("MissingPermission")
+    private fun openRecorder(format: AudioFormat, bytes: Int, bluetooth: Boolean): AudioRecord {
+        fun build(source: Int) = AudioRecord.Builder().setAudioSource(source).setAudioFormat(format)
+            .setBufferSizeInBytes(bytes)
+            .apply { if (Build.VERSION.SDK_INT >= 30) setPrivacySensitive(true) }
+            .build()
+        if (!bluetooth && Build.VERSION.SDK_INT >= 29) {
+            val performance = runCatching { build(MediaRecorder.AudioSource.VOICE_PERFORMANCE) }.getOrNull()
+            if (performance != null && performance.state == AudioRecord.STATE_INITIALIZED) return performance
+            performance?.release()
+        }
+        return build(MediaRecorder.AudioSource.VOICE_RECOGNITION)
     }
 
     companion object {
