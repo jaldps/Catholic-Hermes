@@ -36,22 +36,21 @@ más la ocupación de la cola de reproducción, que con escrituras bloqueantes p
 del sistema si es mayor. Es decir, **entre 10 y unos 30 ms antes de que intervengan el HAL, el mezclador y los auriculares**.
 En el emulador, Android 14 dio un mínimo de 4360 frames a 48 kHz (**90,8 ms**) y 1464 a 16 kHz (**91,5 ms**), y no concedió el
 modo de baja latencia (`performanceMode=0`, `FEATURE_AUDIO_LOW_LATENCY=false`)
-([evidencia](evidence/ci/run-51170713682-emulador/audio_probe.txt)). Como la app usa el máximo entre su valor y el mínimo,
+([evidencia](evidence/ci/run-51171494410/out-emulator/emulator/audio_probe.txt)). Como la app usa el máximo entre su valor y el mínimo,
 en un dispositivo así la cola podría llegar a 90 ms. En un teléfono con ruta rápida el mínimo suele ser mucho menor, pero
 la app no lo comprueba ni lo limita.
 
-Coste del procesado medido en la JVM del runner: **1,4 µs por bloque de 10 ms** ([dsp_cost.txt](evidence/voice/dsp_cost.txt)).
+Coste del procesado medido en la JVM del runner: **entre 0,8 y 1,4 µs por bloque de 10 ms** según la ejecución ([dsp_cost.txt](evidence/ci/run-51174183854/out-audit/audit/files/voice/dsp_cost.txt)).
 El procesado no es un factor de latencia.
 
 ### 1.1 Comportamiento del limitador (cálculo ejecutado con la función real)
 
 `amplify()` no es una ganancia lineal con un limitador aparte: es una curva continua. Datos de
-[dsp_transfer.csv](evidence/voice/dsp_transfer.csv) y [dsp_thd.csv](evidence/voice/dsp_thd.csv):
+[dsp_transfer.csv](evidence/ci/run-51174183854/out-audit/audit/files/voice/dsp_transfer.csv) y [dsp_thd.csv](evidence/ci/run-51174183854/out-audit/audit/files/voice/dsp_thd.csv):
 
-- El techo absoluto es 16 384 (−6 dBFS) con cualquier entrada y cualquier ganancia. No hay saturación digital.
-- La ganancia efectiva baja con el nivel: un susurro a −40 dBFS recibe casi la ganancia indicada, pero a −20 dBFS con 8×
-  la ganancia real es bastante menor. El control «8×» no significa 8× para una voz normal.
-- Al ser instantáneo, el compresor genera distorsión armónica en niveles medios y altos. Los porcentajes están en el CSV.
+- La salida se acerca a 16 384 (−6 dBFS) sin alcanzarlo: el máximo medido con entrada a fondo y 8× es 15 420 (−6,55 dBFS). No hay saturación digital.
+- La ganancia efectiva baja con el nivel: con una entrada a −30 dBFS, «8×» da 5,31× y «2×» da 1,775×. El control «8×» no significa 8× para una voz normal.
+- Al ser instantáneo, el compresor genera distorsión armónica en niveles medios y altos. Con 8×: 2,5 % a −40 dBFS, 6,76 % a −30 dBFS y 14,9 % a −20 dBFS. Con 2× a −30 dBFS: 2,0 %.
   Para susurros es inaudible; para una voz normal con ganancia alta puede notarse como aspereza.
 
 Esto es coherente con la documentación («Es una ganancia de señal, no una medida de volumen acústico»), pero la etiqueta
@@ -206,11 +205,11 @@ quedan absorbidos aquí cuando coinciden.
 3–4. Igual
 5. Pasos: comparar en dsp_transfer.csv la ganancia efectiva a −20 dBFS con 8×.
 6. Esperado: que el control no prometa más de lo que hace.
-7. Observado: la curva comprime de forma continua; la ganancia nominal solo se alcanza con susurros.
-8. Evidencia: [dsp_transfer.csv](evidence/voice/dsp_transfer.csv)
+7. Observado: a −30 dBFS, «8×» da 5,31× con un 6,76 % de distorsión armónica; a −20 dBFS la distorsión llega al 14,9 %.
+8. Evidencia: [dsp_transfer.csv](evidence/ci/run-51174183854/out-audit/audit/files/voice/dsp_transfer.csv)
 9. Archivo: `OratoryVoice.kt:181-185`, `oratory.js:503-507`
 10. Causa: compresor instantáneo.
-11. Solución: mantener la curva (es segura) y cambiar el texto a «Nivel 1–8», o separar ganancia lineal y limitador con envolvente. No cambiar sin escucha.
+11. Solución: separar ganancia lineal y limitador con envolvente (hecho en el candidato: 0,005 % de distorsión a −30 dBFS con 8×, pico ≤ 16 384), o cambiar el texto a «Nivel 1–8». No publicar sin escucha.
 12. Riesgo: bajo.
 13. Esfuerzo: S
 14. Dependencias: prueba de escucha
@@ -284,4 +283,62 @@ prometida. **Nada de esto está medido**: ver el protocolo de medición en HARDW
 
 ## 5. Pruebas ejecutadas
 
-Se rellena con los resultados de CI en la sección siguiente.
+Todo lo de esta sección es **simulación ejecutada** (Robolectric con sombras propias de `AudioRecord` y `AudioTrack` que
+registran cada escritura, su ruta y su estado) o **ejecución en emulador**. No hay ninguna medición física de latencia:
+eso exige un teléfono y auriculares reales (HARDWARE-PENDING.md).
+
+### 5.1 Versión 2.7.2 (ejecución 51174183854)
+
+| Escenario | Resultado | Dato observado |
+|---|---|---|
+| Cable: silencio inicial, voz solo a los auriculares, liberación | PASS | bloque de 480 muestras (10 ms) a 48 kHz; 1 bloque de silencio antes de la voz; 0 bloques audibles tras parar |
+| Sin auriculares · auriculares sin micrófono · solo A2DP | PASS | micrófono sin abrir; estado «headset» |
+| Ruta al altavoz · retirada del dispositivo · `BECOMING_NOISY` · Bluetooth que cae al auricular del teléfono | PASS | 0 bloques con voz hacia el altavoz o el auricular |
+| Bluetooth SCO | PASS | modo 3 (comunicación) durante el uso y 0 al terminar; 16 kHz, 160 muestras |
+| 20 ciclos de activar y parar | PASS | 20/20/20; receptores registrados 11 → 11 |
+| Arrancar durante una llamada | PASS | «busy», micrófono no iniciado |
+| Llamada que entra mientras se escucha | **FAIL** | micrófono sin liberar a los 1,5 s (VOZA-01) |
+| Foco de audio | **FAIL** | no se pide (VOZA-03) |
+| Tiempo de parar a liberar | PASS | mediana 5,3 ms, máximo 5,6 ms (incluye el sondeo de 5 ms de la prueba) |
+| Ganancia efectiva a 2× con entrada 1000 | dato | 1,782× |
+
+Archivos: [evidence/ci/run-51174183854/out-audit/audit/files/voice/](evidence/ci/run-51174183854/out-audit/audit/files/voice/). Emulador (sin auriculares): micrófono no abierto, 0 grabaciones activas; revocar el permiso con
+la app abierta termina el proceso, como hace Android.
+
+### 5.2 Candidato `ext/critico-272-oratorio-bt`
+
+Construido sobre el trabajo de Codex encontrado en `ext/oratorio-bt-latencia` (commit `ac365b8`, cola adaptativa para
+Bluetooth). Su segundo commit, `54b8691` (voces Supertonic 3), no se incluye: es otra decisión (VOICES.md).
+
+Qué añade sobre Codex:
+
+1. **Bloques a la medida del dispositivo.** Con cable, la frecuencia nativa (44,1 o 48 kHz) y bloques de unos 5 ms en
+   ráfagas enteras del HAL (240 muestras en el emulador) en lugar de 10 ms fijos. Con Bluetooth, 16 kHz y 80 muestras;
+   32 kHz solo si es LE Audio y ambos sentidos declaran esa frecuencia.
+2. **Cola adaptativa en las dos rutas** (la de Codex era solo para Bluetooth): empieza en dos bloques, crece un bloque
+   por cada subdesbordamiento hasta el máximo del dispositivo, nunca encoge ni descarta muestras.
+3. **Paradas inmediatas** en un hilo propio (`oratory-voice-route`): cambio de ruta de la pista o del micrófono, cambio
+   de modo de audio (API 31+) y una comprobación del modo cada 250 ms en todas las versiones, captura silenciada por el
+   sistema (API 29+), retirada del dispositivo y `BECOMING_NOISY`. Cierra VOZA-01 y VOZA-02.
+4. **`VOICE_PERFORMANCE`** en API 29+ con cable (vuelve a `VOICE_RECOGNITION` si el dispositivo la rechaza) y
+   `setPrivacySensitive(true)` en API 30+ (VOZA-05).
+5. **Espera de la ruta Bluetooth de 10 s** en lugar de 3 s (VOZA-06).
+6. **Ganancia lineal con limitador de picos** (ataque instantáneo, liberación de 150 ms, mismo techo de −6 dBFS) en lugar
+   de la curva instantánea: a −30 dBFS con 8× la distorsión baja del 6,76 % al **0,005 %** y la ganancia real es la
+   indicada ([comparación](https://github.com/jaldps/Catholic-Hermes/blob/ext/critico-272-oratorio-bt/docs/review/catholic1-2.7.2/evidence/ci/run-51175311068/out-audit/audit/files/voice/limiter_vs_2_7_2.csv), en la rama del candidato) (VOZA-07).
+
+Resultados del candidato (cada ejecución deja su evidencia en la rama del candidato, misma ruta `evidence/ci/run-<id>/`):
+
+| Ejecución | Commit | Pruebas | FAIL | Qué cambió |
+|---|---|---|---|---|
+| 51174041176 | `ec33a69e` | 32 | 4 | primera versión: Bluetooth «unavailable» (2), `BECOMING_NOISY` (2 escrituras), foco |
+| 51175311068 | `0952a541` | 34 | 3 | limitador; la llamada mientras se escucha ya pasa («busy», micrófono liberado); quedan Bluetooth (2) y foco |
+| 51176597869 | `8333d275` | 34 | 2 | lectura defensiva de frecuencias LE: **Bluetooth SCO pasa** (modo 3 durante y 0 después, 16 kHz, 80 muestras, cola 160 → 512) y la caída al auricular pasa (0 escrituras con voz); fallan `BECOMING_NOISY` (2 escrituras de 5 ms) y foco |
+| CANDIDATO_FINAL | | | | |
+
+Emulador con el candidato (51176597869): las 2 pruebas instrumentadas pasan, `VOICE_PERFORMANCE` disponible (valor 10),
+revocar el permiso termina el proceso, sin micrófono abierto sin auriculares.
+
+**Lo que sigue sin demostrar:** que la latencia real baje. La simulación demuestra el orden de las operaciones, las
+paradas y la ausencia de fugas al altavoz; no mide milisegundos de extremo a extremo. Eso es la prueba 1–4 de
+HARDWARE-PENDING.md, con `adb shell dumpsys media.audio_flinger` para confirmar si la pista obtuvo la ruta rápida.
