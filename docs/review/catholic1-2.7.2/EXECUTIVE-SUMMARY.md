@@ -54,9 +54,9 @@ de audio (VOZA-03).
    el trabajo de Codex (cola adaptativa) y lo extiende: bloques de ~5 ms a la medida del dispositivo, cola corta también con
    cable, paradas inmediatas ante llamadas, cambios de ruta y captura silenciada, `VOICE_PERFORMANCE`, captura marcada como
    privada, espera Bluetooth de 10 s, LE Audio a 32 kHz cuando el equipo lo ofrece y un limitador limpio en lugar de la curva
-   que distorsionaba (del 6,76 % al 0,005 % de distorsión armónica con 8× a −30 dBFS). En su lote de CI pasa 33 de 34 pruebas (run 51183737765);
-   la que fallaba era el foco de audio, y el propietario decidió no pedirlo: la voz se mezcla encima de la música y los
-   efectos. La prueba del candidato vigila ahora esa decisión.
+   que distorsionaba (del 6,76 % al 0,005 % de distorsión armónica con 8× a −30 dBFS). En su lote de CI pasa 34 de 34 pruebas (run 51189416247).
+   La única que fallaba era el foco de audio, y el propietario decidió no pedirlo: la voz se mezcla encima de la música y
+   los efectos. La prueba del candidato vigila ahora esa decisión.
 2. **No prometer que desaparezca el retraso con Bluetooth.** La app solo controla su propia cola. El enlace inalámbrico
    añade su latencia, que con auriculares clásicos (SCO/HFP) puede percibirse como eco. LE Audio es la mejor opción
    inalámbrica; el cable es lo más natural.
