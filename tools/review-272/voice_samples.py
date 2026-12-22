@@ -53,6 +53,8 @@ import numpy as np, soundfile as sf, sherpa_onnx
 say('sherpa_onnx', getattr(sherpa_onnx, '__version__', '?'))
 
 def save(name, audio):
+    if audio.sample_rate <= 0 or len(audio.samples) == 0:
+        say('empty audio', name); return
     wav = os.path.join(WORK, name + '.wav')
     sf.write(wav, np.array(audio.samples, dtype=np.float32), audio.sample_rate)
     mp3 = os.path.join(OUT, name + '.mp3')

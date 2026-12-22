@@ -169,8 +169,11 @@ jobs:
       - name: Listening samples and hashes of the proposed voices
         run: |
           sudo apt-get install -y ffmpeg >/dev/null 2>&1 || true
-          pip install sherpa-onnx soundfile numpy
-          python -I tools/review-272/voice_samples.py "$RUNNER_TEMP/out/voices" || true
+          # sherpa-onnx 1.x still bundles eSpeak NG for Kokoro and Piper text; 2.x expects an external phonemiser.
+          pip install "sherpa-onnx<2" soundfile numpy
+          mkdir -p "$RUNNER_TEMP/out/voices"
+          python -I tools/review-272/voice_samples.py "$RUNNER_TEMP/out/voices" > "$RUNNER_TEMP/out/voices/stdout.txt" 2>&1 || true
+          grep -ci 'oov\|skipped' "$RUNNER_TEMP/out/voices/stdout.txt" || true
       - uses: actions/upload-artifact@v5
         if: always()
         with:
