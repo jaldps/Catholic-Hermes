@@ -71,12 +71,12 @@ internal class OratoryVoice(private val context: Context, private val report: (S
         try {
             if (!audio.setCommunicationDevice(bt)) return "headset"
             try {
-                repeat(60) {
+                repeat(150) {
                     if (token != generation) return "off"
                     if (audio.communicationDevice?.id == bt.id &&
                         audio.getDevices(AudioManager.GET_DEVICES_INPUTS).any { it.type == bt.type }
                     ) return stream(token, bt, true)
-                    Thread.sleep(50)
+                    Thread.sleep(20) // Same 3 s budget, shorter wait once the route is ready.
                 }
             } finally {
                 audio.clearCommunicationDevice()
@@ -92,8 +92,8 @@ internal class OratoryVoice(private val context: Context, private val report: (S
         val input = audio.getDevices(AudioManager.GET_DEVICES_INPUTS).filter { it.type == output.type }
             .singleOrNull() ?: return "headset"
         if (token != generation) return "off"
-        val rate = if (bluetooth) 16000 else 48000
-        val block = ShortArray(rate / 100)
+        val rate = if (bluetooth) VoiceBuffer.BT_RATE else 48000
+        val block = ShortArray(VoiceBuffer.block(bluetooth))
         val pcm = AudioFormat.ENCODING_PCM_16BIT
         val monoIn = AudioFormat.CHANNEL_IN_MONO
         val monoOut = AudioFormat.CHANNEL_OUT_MONO
@@ -101,12 +101,12 @@ internal class OratoryVoice(private val context: Context, private val report: (S
         if (token != generation) return "off"
         val recorder = AudioRecord.Builder().setAudioSource(MediaRecorder.AudioSource.VOICE_RECOGNITION)
             .setAudioFormat(format(monoIn))
-            .setBufferSizeInBytes(maxOf(block.size * 8, AudioRecord.getMinBufferSize(rate, monoIn, pcm))).build()
+            .setBufferSizeInBytes(VoiceBuffer.recordBytes(rate, AudioRecord.getMinBufferSize(rate, monoIn, pcm))).build()
         try {
             val player = AudioTrack.Builder().setAudioFormat(format(monoOut))
                 .setAudioAttributes(AudioAttributes.Builder().setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
                     .setUsage(if (bluetooth) AudioAttributes.USAGE_VOICE_COMMUNICATION else AudioAttributes.USAGE_MEDIA).build())
-                .setBufferSizeInBytes(maxOf(block.size * 4, AudioTrack.getMinBufferSize(rate, monoOut, pcm)))
+                .setBufferSizeInBytes(VoiceBuffer.playbackBytes(rate, AudioTrack.getMinBufferSize(rate, monoOut, pcm)))
                 .apply { if (Build.VERSION.SDK_INT >= 26) setPerformanceMode(AudioTrack.PERFORMANCE_MODE_LOW_LATENCY) }
                 .build()
             val disconnect = object : AudioDeviceCallback() {
@@ -131,28 +131,42 @@ internal class OratoryVoice(private val context: Context, private val report: (S
                 ContextCompat.registerReceiver(context, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),
                     ContextCompat.RECEIVER_NOT_EXPORTED)
                 if (!recorder.setPreferredDevice(input) || !player.setPreferredDevice(output)) return "headset"
+                // Only the Android 12+ communication path is tuned. Keep the old
+                // allocation available for devices that need extra scheduling slack.
+                val queue = if (bluetooth && Build.VERSION.SDK_INT >= 31)
+                    BluetoothQueue(player.bufferSizeInFrames) else null
+                val resize: (Int) -> Int = { requested ->
+                    try {
+                        player.setBufferSizeInFrames(requested)
+                    } catch (_: UnsupportedOperationException) {
+                        AudioTrack.ERROR_INVALID_OPERATION
+                    }
+                }
+                queue?.start(resize)
                 synchronized(lock) {
                     if (token != generation) return "off"
                     playing = player
                     player.play()
                 }
                 // Establish the actual playback route using silence before sending any microphone samples.
-                player.write(block, 0, block.size)
+                if (player.write(block, 0, block.size) != block.size) return "unavailable"
                 if (token != generation) return "off"
                 recorder.startRecording()
                 if (recorder.recordingState != AudioRecord.RECORDSTATE_RECORDING) return "busy"
                 var ready = false
-                var attempts = 0
+                var unverifiedFrames = 0
                 while (token == generation) {
                     val count = recorder.read(block, 0, block.size)
                     if (count <= 0) return "unavailable"
                     if (token != generation) break
                     if (recorder.routedDevice?.id != input.id || player.routedDevice?.id != output.id) {
-                        if (ready || ++attempts > 100) return "headset"
+                        unverifiedFrames += count
+                        if (ready || unverifiedFrames > rate) return "headset"
                         block.fill(0)
                     } else {
                         if (!ready) {
                             ready = true
+                            queue?.observe(player.underrunCount, resize)
                             main.post { if (token == generation) report(if (bluetooth) "bluetooth" else "active") }
                         }
                         val level = gain
@@ -160,6 +174,9 @@ internal class OratoryVoice(private val context: Context, private val report: (S
                     }
                     if (token != generation) break
                     if (player.write(block, 0, count) != count) return "unavailable"
+                    if (ready && queue != null && queue.due(count)) {
+                        queue.observe(player.underrunCount, resize)
+                    }
                 }
                 return "off"
             } finally {
