@@ -20,9 +20,9 @@ distribución y uno del amplificador.
 
 | | Total | PASS | FAIL | BLOCKED |
 |---|---|---|---|---|
-| Pruebas ejecutadas sobre 2.7.2 (CI, ver REGRESSION-TESTS.md) | TOTAL_EJEC | TOTAL_PASS | TOTAL_FAIL | 1 |
+| Pruebas ejecutadas sobre 2.7.2 (CI, ver REGRESSION-TESTS.md) | 712 | 699 | 12 | 1 |
 
-De los TOTAL_FAIL fallos, 9 son pruebas de reproducción escritas para demostrar hallazgos estáticos (su fallo confirma el
+De los 12 fallos, 9 son pruebas de reproducción escritas para demostrar hallazgos estáticos (su fallo confirma el
 hallazgo), 2 son del amplificador (VOZA-01, VOZA-03) y 1 es una regresión de la primera vista de Misa
 (`SuggestionGospelJumpTest`, reproducida en dos ejecuciones). El bloqueo es un error del arnés de capturas en una identidad
 retirada.
@@ -54,7 +54,7 @@ de audio (VOZA-03).
    el trabajo de Codex (cola adaptativa) y lo extiende: bloques de ~5 ms a la medida del dispositivo, cola corta también con
    cable, paradas inmediatas ante llamadas, cambios de ruta y captura silenciada, `VOICE_PERFORMANCE`, captura marcada como
    privada, espera Bluetooth de 10 s, LE Audio a 32 kHz cuando el equipo lo ofrece y un limitador limpio en lugar de la curva
-   que distorsionaba (del 6,76 % al 0,005 % de distorsión armónica con 8× a −30 dBFS). En simulación pasa 33 de 34 pruebas;
+   que distorsionaba (del 6,76 % al 0,005 % de distorsión armónica con 8× a −30 dBFS). En su lote de CI pasa 33 de 34 pruebas (run 51183737765);
    la que falla es el foco de audio, que es una decisión de diseño pendiente.
 2. **No prometer que desaparezca el retraso con Bluetooth.** La app solo controla su propia cola. El enlace inalámbrico
    añade su latencia, que con auriculares clásicos (SCO/HFP) puede percibirse como eco. LE Audio es la mejor opción

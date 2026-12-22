@@ -333,8 +333,8 @@ Resultados del candidato (cada ejecución deja su evidencia en la rama del candi
 |---|---|---|---|---|
 | 51174041176 | `ec33a69e` | 32 | 4 | primera versión: Bluetooth «unavailable» (2), `BECOMING_NOISY` (2 escrituras), foco |
 | 51175311068 | `0952a541` | 34 | 3 | limitador; la llamada mientras se escucha ya pasa («busy», micrófono liberado); quedan Bluetooth (2) y foco |
-| 51176597869 | `8333d275` | 34 | 2 | lectura defensiva de frecuencias LE: **Bluetooth SCO pasa** (modo 3 durante y 0 después, 16 kHz, 80 muestras, cola 160 → 512) y la caída al auricular pasa (0 escrituras con voz); fallan `BECOMING_NOISY` (2 escrituras de 5 ms) y foco |
-| CANDIDATO_FINAL | | | | |
+| 51176597869 | `8333d275` | 34 | 2 | lectura defensiva de frecuencias LE: **Bluetooth SCO pasa** (modo 3 durante y 0 después, 16 kHz, 80 muestras, cola 160 → 512) y la caída al auricular pasa (0 escrituras con voz); fallan `BECOMING_NOISY` (2 escrituras de 5 ms, contadas como bloques) y foco |
+| 51183737765 | `e5daae7b` | 34 | 1 | la prueba de `BECOMING_NOISY` mide ahora milisegundos en vez de bloques (el candidato escribe bloques de 5 ms y 2.7.2 de 10 ms; el margen sigue siendo 10 ms): pasa con 10,0 ms. Solo falla el foco de audio |
 
 Emulador con el candidato (51176597869): las 2 pruebas instrumentadas pasan, `VOICE_PERFORMANCE` disponible (valor 10),
 revocar el permiso termina el proceso, sin micrófono abierto sin auriculares.

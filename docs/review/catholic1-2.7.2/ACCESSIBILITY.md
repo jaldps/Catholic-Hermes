@@ -15,7 +15,7 @@ accesibilidad volcados con uiautomator en el emulador, e inspección estática. 
 | Mi oratorio sigue el tamaño de letra del sistema | estática | PASS: `textZoom` = escala del sistema, de 85 a 200 % | `OratoryActivity.kt:124` |
 | Animaciones reducidas | estática | PASS: la escena recibe `still` si `ANIMATOR_DURATION_SCALE = 0` | `OratoryActivity.kt:108` |
 | Control de ganancia del amplificador con valor accesible | estática | PASS: `aria-valuetext` «N×» | `oratory.js:506` |
-| Contraste del sistema de diseño | pruebas existentes `DesignContrastTest` y `CompactBandContrastTest`, ejecutadas en la tanda de auditoría | ver REGRESSION-TESTS.md | — |
+| Contraste del sistema de diseño | pruebas existentes `DesignContrastTest` (1) y `CompactBandContrastTest` (6), ejecutadas: 7 PASS | [run-51183077026](evidence/ci/run-51183077026/RUN.md) | — |
 | Orden de lectura y etiquetas con TalkBack | — | **HARDWARE REQUIRED** | — |
 | Navegación con teclado físico o mando | — | no evaluado | — |
 

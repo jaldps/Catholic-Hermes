@@ -20,10 +20,12 @@ escribieron para demostrar un hallazgo estático: que **fallen** en 2.7.2 confir
 | Reproducción de hallazgos | `MassHeadingSlotTest` (3), `VaticanInicioHeadingTest` (2), `SaintsHonorificSearchTest` (1), `TheologyEditorialConsistencyTest` (2), `VoiceLicencePolicyTest` (1) | 9 | 0 | 9 | 0 | ídem |
 | Emulador · instrumentadas | `OratoryVoiceDeviceProbeTest` (parámetros de audio; sin auriculares no se abre el micrófono) | 2 | 2 | 0 | 0 | [run-51171494410](evidence/ci/run-51171494410/RUN.md) |
 | Emulador · permiso | revocar RECORD_AUDIO con la app abierta termina el proceso | 1 | 1 | 0 | 0 | ídem |
-| **Total** | | **705** | **692** | **12** | **1** | |
+| Contraste | `DesignContrastTest` (1), `CompactBandContrastTest` (6), pruebas existentes del proyecto | 7 | 7 | 0 | 0 | [run-51183077026](evidence/ci/run-51183077026/RUN.md) |
+| **Total** | | **712** | **699** | **12** | **1** | |
 
-Repetición: `SuggestionGospelJumpTest` (5 casos) se volvió a ejecutar en otra ejecución y el mismo caso falló de nuevo:
-el fallo es reproducible, no intermitente.
+Repetición: el lote de auditoría completo (37 pruebas) se volvió a ejecutar en run-51183077026 junto con las de contraste,
+con los mismos resultados; en particular, el mismo caso de `SuggestionGospelJumpTest` falló en las dos ejecuciones:
+el fallo es reproducible, no intermitente. Las repeticiones no se suman al total.
 
 Además, sin contar como pruebas: 16 arranques medidos en dos ejecuciones de emulador, 18 pantallas navegadas y volcadas con
 uiautomator por ejecución, y muestras de voz con sus huellas SHA-256 (VOICES.md).
