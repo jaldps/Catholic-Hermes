@@ -1,0 +1,1 @@
+Las muestras de esta ejecución se generaron con sherpa-onnx 2.0.4 sin fonemizador externo y se retiraron: podían omitir palabras en ES/PT. Ver la ejecución siguiente.
