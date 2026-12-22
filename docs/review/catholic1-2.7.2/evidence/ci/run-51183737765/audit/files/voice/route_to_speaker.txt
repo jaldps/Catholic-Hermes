@@ -1,0 +1,1 @@
+statuses=[active, headset] voiceWritesWhileRoutedToSpeaker=0 lastWriteAfterSwitchMs=-1.2

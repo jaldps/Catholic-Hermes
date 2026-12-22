@@ -1,0 +1,1 @@
+JVM on the CI runner (not ART on a phone): 1.066 µs per 480-sample block (10 ms of audio)
