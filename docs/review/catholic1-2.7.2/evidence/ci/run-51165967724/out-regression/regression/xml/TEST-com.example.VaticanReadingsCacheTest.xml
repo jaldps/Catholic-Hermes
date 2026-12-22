@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.VaticanReadingsCacheTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:05:10.647Z" hostname="runnervmee2he" time="3.545">
+  <properties/>
+  <testcase name="choiceShowsLocalNoteOnlyWhenVaticanReadingsAndCalendarDiffers" classname="com.example.VaticanReadingsCacheTest" time="2.961"/>
+  <testcase name="orderIsNetworkThenCacheThenNothing" classname="com.example.VaticanReadingsCacheTest" time="0.168"/>
+  <testcase name="apiCacheStaysSeparateAndExpiresWithTheVaticanCache" classname="com.example.VaticanReadingsCacheTest" time="0.044"/>
+  <testcase name="keepsOnlyTheLastSevenDays" classname="com.example.VaticanReadingsCacheTest" time="0.042"/>
+  <testcase name="writesAndReadsKeyedByLanguageAndDate" classname="com.example.VaticanReadingsCacheTest" time="0.034"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

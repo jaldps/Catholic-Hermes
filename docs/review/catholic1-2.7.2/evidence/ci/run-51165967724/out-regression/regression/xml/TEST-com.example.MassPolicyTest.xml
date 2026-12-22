@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MassPolicyTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T20:59:38.890Z" hostname="runnervmee2he" time="0.174">
+  <properties/>
+  <testcase name="directApiAndVaticanCannotOverrideATransferEvenFromCache" classname="com.example.MassPolicyTest" time="0.127"/>
+  <testcase name="unverifiedReferenceOnlyIsAvailableButNotPromoted" classname="com.example.MassPolicyTest" time="0.017"/>
+  <testcase name="gospelAccessIsScopedAndRequiresNoDownload" classname="com.example.MassPolicyTest" time="0.005"/>
+  <testcase name="incompleteSetNeedsTwoExactAgreementsAndAnOrdinaryForm" classname="com.example.MassPolicyTest" time="0.014"/>
+  <testcase name="unknownDateAndPsalmNumberingCannotJustifyMixingEditions" classname="com.example.MassPolicyTest" time="0.001"/>
+  <testcase name="correctlyTransferredSourceWinsAndVariantsAreKeptTogether" classname="com.example.MassPolicyTest" time="0.002"/>
+  <testcase name="dateAndProviderLanguageApplyEvenWithMatchingPassages" classname="com.example.MassPolicyTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,15 @@
+es411	0	151	40	com.example.screenshots.FullAppScreenshotTest -Pshots.lang=es -Pshots.only=home,my_path,prayers,plans,confession
+en360	0	113	32	com.example.screenshots.FullAppScreenshotTest -Pshots.only=home,my_path,plans,saints -Pshots.width=360 -Pshots.height=800
+pt380	1	101	28	com.example.screenshots.FullAppScreenshotTest -Pshots.lang=pt -Pshots.only=home,my_path,doctrine,saints -Pshots.width=380 -Pshots.height=840
+es320s130	0	133	40	com.example.screenshots.FullAppScreenshotTest -Pshots.lang=es -Pshots.only=home,my_path,plans,confession,questions -Pshots.width=320 -Pshots.height=640 -Pshots.scale=1.3
+es430s150	0	115	32	com.example.screenshots.FullAppScreenshotTest -Pshots.lang=es -Pshots.only=home,my_path,doctrine,rosary -Pshots.width=430 -Pshots.height=932 -Pshots.scale=1.5
+es360s200	0	70	16	com.example.screenshots.FullAppScreenshotTest -Pshots.lang=es -Pshots.only=home,my_path,plans,prayers -Pshots.width=360 -Pshots.height=800 -Pshots.scale=2.0 -Pshots.mode=light
+esland	0	199	64	com.example.screenshots.FullAppScreenshotTest -Pshots.lang=es -Pshots.only=home,my_path,plans,doctrine -Pshots.landscape=true
+eslandnav	0	70	16	com.example.screenshots.FullAppScreenshotTest -Pshots.lang=es -Pshots.only=home,my_path -Pshots.landscape=true -Pshots.navbar=left -Pshots.cutout=right -Pshots.mode=dark
+eslandime	0	69	16	com.example.screenshots.FullAppScreenshotTest -Pshots.lang=es -Pshots.only=search,confession -Pshots.landscape=true -Pshots.ime=true -Pshots.mode=light
+estab	0	97	24	com.example.screenshots.FullAppScreenshotTest -Pshots.lang=es -Pshots.only=home,my_path,bible -Pshots.width=800 -Pshots.height=1280
+massguide	0	28	15	com.example.screenshots.MassSourceGuideShotTest 
+plans	0	31	0	com.example.screenshots.ReadingPlansScreenshotTest 
+mypath	0	87	0	com.example.screenshots.MyPathScreenshotTest 
+mypathtab	0	27	0	com.example.screenshots.MyPathTabScreenshotTest 
+tablet	0	73	0	com.example.screenshots.TabletScreenshotTest 

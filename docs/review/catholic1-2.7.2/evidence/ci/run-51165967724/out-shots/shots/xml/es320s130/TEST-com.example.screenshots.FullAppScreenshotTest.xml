@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.screenshots.FullAppScreenshotTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:01:53.281Z" hostname="runnervmee2he" time="118.915">
+  <properties/>
+  <testcase name="appleDark" classname="com.example.screenshots.FullAppScreenshotTest" time="21.667"/>
+  <testcase name="glassLight" classname="com.example.screenshots.FullAppScreenshotTest" time="14.173"/>
+  <testcase name="catholic1DockMatrix" classname="com.example.screenshots.FullAppScreenshotTest" time="0.2"/>
+  <testcase name="appleLight" classname="com.example.screenshots.FullAppScreenshotTest" time="13.862"/>
+  <testcase name="sanctuaryLight" classname="com.example.screenshots.FullAppScreenshotTest" time="13.813"/>
+  <testcase name="classicDark" classname="com.example.screenshots.FullAppScreenshotTest" time="13.775"/>
+  <testcase name="classicLight" classname="com.example.screenshots.FullAppScreenshotTest" time="13.586"/>
+  <testcase name="sanctuaryDark" classname="com.example.screenshots.FullAppScreenshotTest" time="13.683"/>
+  <testcase name="catholic1GlyphSheet" classname="com.example.screenshots.FullAppScreenshotTest" time="0.171"/>
+  <testcase name="glassDark" classname="com.example.screenshots.FullAppScreenshotTest" time="13.644"/>
+  <system-out><![CDATA[WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_lumen_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_lumen_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/questions_lumen_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_lumen_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/plans_lumen_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_glass_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_glass_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/questions_glass_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_glass_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/plans_glass_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_lumen_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_lumen_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/questions_lumen_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_lumen_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/plans_lumen_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_sanctuary_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_sanctuary_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/questions_sanctuary_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_sanctuary_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/plans_sanctuary_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_classic_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_classic_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/questions_classic_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_classic_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/plans_classic_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_classic_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_classic_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/questions_classic_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_classic_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/plans_classic_light_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_sanctuary_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_sanctuary_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/questions_sanctuary_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_sanctuary_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/plans_sanctuary_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_glass_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_glass_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/questions_glass_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_glass_dark_es_scale_130_w320_h640.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/plans_glass_dark_es_scale_130_w320_h640.png
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

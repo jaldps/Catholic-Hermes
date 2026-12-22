@@ -1,0 +1,153 @@
+{
+ "part": "shots",
+ "totals": {
+  "tests": 135,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0
+ },
+ "classes": [
+  {
+   "cls": "com.example.screenshots.FullAppScreenshotTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 97.896,
+   "file": "shots/xml/en360/TEST-com.example.screenshots.FullAppScreenshotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.FullAppScreenshotTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 118.915,
+   "file": "shots/xml/es320s130/TEST-com.example.screenshots.FullAppScreenshotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.FullAppScreenshotTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 55.234,
+   "file": "shots/xml/es360s200/TEST-com.example.screenshots.FullAppScreenshotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.FullAppScreenshotTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 122.589,
+   "file": "shots/xml/es411/TEST-com.example.screenshots.FullAppScreenshotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.FullAppScreenshotTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 100.535,
+   "file": "shots/xml/es430s150/TEST-com.example.screenshots.FullAppScreenshotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.FullAppScreenshotTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 186.016,
+   "file": "shots/xml/esland/TEST-com.example.screenshots.FullAppScreenshotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.FullAppScreenshotTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 53.915,
+   "file": "shots/xml/eslandime/TEST-com.example.screenshots.FullAppScreenshotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.FullAppScreenshotTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 55.387,
+   "file": "shots/xml/eslandnav/TEST-com.example.screenshots.FullAppScreenshotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.FullAppScreenshotTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 83.059,
+   "file": "shots/xml/estab/TEST-com.example.screenshots.FullAppScreenshotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.MassSourceGuideShotTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 13.548,
+   "file": "shots/xml/massguide/TEST-com.example.screenshots.MassSourceGuideShotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.MyPathScreenshotTest",
+   "tests": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 73.379,
+   "file": "shots/xml/mypath/TEST-com.example.screenshots.MyPathScreenshotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.MyPathTabScreenshotTest",
+   "tests": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 12.514,
+   "file": "shots/xml/mypathtab/TEST-com.example.screenshots.MyPathTabScreenshotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.ReadingPlansScreenshotTest",
+   "tests": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 17.442,
+   "file": "shots/xml/plans/TEST-com.example.screenshots.ReadingPlansScreenshotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.FullAppScreenshotTest",
+   "tests": 10,
+   "failures": 1,
+   "errors": 0,
+   "skipped": 0,
+   "time": 87.443,
+   "file": "shots/xml/pt380/TEST-com.example.screenshots.FullAppScreenshotTest.xml"
+  },
+  {
+   "cls": "com.example.screenshots.TabletScreenshotTest",
+   "tests": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 59.057,
+   "file": "shots/xml/tablet/TEST-com.example.screenshots.TabletScreenshotTest.xml"
+  }
+ ],
+ "failed": [
+  {
+   "cls": "com.example.screenshots.FullAppScreenshotTest",
+   "test": "sanctuaryLight",
+   "message": "java.lang.IllegalArgumentException: performMeasureAndLayout called during measure layout"
+  }
+ ]
+}

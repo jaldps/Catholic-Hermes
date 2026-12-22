@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.screenshots.MyPathScreenshotTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:15:24.772Z" hostname="runnervmee2he" time="73.379">
+  <properties/>
+  <testcase name="narrowLargeText[APPLE, dark=false]" classname="com.example.screenshots.MyPathScreenshotTest" time="17.648"/>
+  <testcase name="hubAndSections[APPLE, dark=false]" classname="com.example.screenshots.MyPathScreenshotTest" time="7.583"/>
+  <testcase name="narrowLargeText[SANCTUARY, dark=true]" classname="com.example.screenshots.MyPathScreenshotTest" time="8.933"/>
+  <testcase name="hubAndSections[SANCTUARY, dark=true]" classname="com.example.screenshots.MyPathScreenshotTest" time="7.184"/>
+  <testcase name="narrowLargeText[GLASS, dark=false]" classname="com.example.screenshots.MyPathScreenshotTest" time="8.894"/>
+  <testcase name="hubAndSections[GLASS, dark=false]" classname="com.example.screenshots.MyPathScreenshotTest" time="7.06"/>
+  <testcase name="narrowLargeText[CLASSIC, dark=true]" classname="com.example.screenshots.MyPathScreenshotTest" time="8.689"/>
+  <testcase name="hubAndSections[CLASSIC, dark=true]" classname="com.example.screenshots.MyPathScreenshotTest" time="7.116"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

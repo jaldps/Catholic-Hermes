@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MassLessonJumpTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-22T20:59:29.059Z" hostname="runnervmee2he" time="9.182">
+  <properties/>
+  <testcase name="portraitJumpsLandOnTheChosenReadingWithoutGuidance" classname="com.example.MassLessonJumpTest" time="8.075"/>
+  <testcase name="portraitJumpsLandOnTheChosenReadingWithGuidance" classname="com.example.MassLessonJumpTest" time="0.817"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

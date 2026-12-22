@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NoticeSchedulingTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:00:47.783Z" hostname="runnervmee2he" time="6.036">
+  <properties/>
+  <testcase name="unreadableMonthlySeriesDoesNotCancelOtherNotices" classname="com.example.NoticeSchedulingTest" time="3.214"/>
+  <testcase name="everythingIsOffByDefault" classname="com.example.NoticeSchedulingTest" time="0.088"/>
+  <testcase name="oneAlarmPerTypeAtItsNextOccurrence" classname="com.example.NoticeSchedulingTest" time="0.158"/>
+  <testcase name="bootReschedulesTheEnabledNotices" classname="com.example.NoticeSchedulingTest" time="0.16"/>
+  <testcase name="firstMonthNoticeSchedulesOneAlarmAtSevenOnlyForAnActiveSeries" classname="com.example.NoticeSchedulingTest" time="0.106"/>
+  <testcase name="feastNotificationNamesTheCelebration" classname="com.example.NoticeSchedulingTest" time="0.155"/>
+  <testcase name="freeTextNovenaNoticeUsesAlarmDateThroughDayNineWithoutExposingName" classname="com.example.NoticeSchedulingTest" time="1.813"/>
+  <testcase name="firingPostsTodaysTextAndItsTapOpensTheDestination" classname="com.example.NoticeSchedulingTest" time="0.063"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[Intent = Intent { act=android.intent.action.BOOT_COMPLETED cmp=com.aistudio.sanctafides.qvmrpx/com.example.data.reminders.ReminderBootReceiver }; Matching wrappers: [Wrapper[receiver=[com.example.data.reminders.ReminderBootReceiver@3719222d], context=[android.app.ContextImpl@61fc7d0], intentFilter=[android.content.IntentFilter@5aec6649]]]
+]]></system-err>
+</testsuite>

@@ -1,0 +1,801 @@
+{
+ "part": "regression",
+ "totals": {
+  "tests": 535,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0
+ },
+ "classes": [
+  {
+   "cls": "com.example.AtomicPersonalProgressTest",
+   "tests": 7,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 7.197,
+   "file": "regression/xml/TEST-com.example.AtomicPersonalProgressTest.xml"
+  },
+  {
+   "cls": "com.example.BackupCoreTest",
+   "tests": 28,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 23.08,
+   "file": "regression/xml/TEST-com.example.BackupCoreTest.xml"
+  },
+  {
+   "cls": "com.example.CalendarAgendaTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 4.158,
+   "file": "regression/xml/TEST-com.example.CalendarAgendaTest.xml"
+  },
+  {
+   "cls": "com.example.CalendarDateControlsUiTest",
+   "tests": 1,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 8.139,
+   "file": "regression/xml/TEST-com.example.CalendarDateControlsUiTest.xml"
+  },
+  {
+   "cls": "com.example.CalendarIdentityConsumersTest",
+   "tests": 9,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 4.279,
+   "file": "regression/xml/TEST-com.example.CalendarIdentityConsumersTest.xml"
+  },
+  {
+   "cls": "com.example.CalendarRulesJourneyTest",
+   "tests": 1,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 9.877,
+   "file": "regression/xml/TEST-com.example.CalendarRulesJourneyTest.xml"
+  },
+  {
+   "cls": "com.example.CatechismInteractionTest",
+   "tests": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 10.686,
+   "file": "regression/xml/TEST-com.example.CatechismInteractionTest.xml"
+  },
+  {
+   "cls": "com.example.CatechismReaderLogicTest",
+   "tests": 6,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 3.391,
+   "file": "regression/xml/TEST-com.example.CatechismReaderLogicTest.xml"
+  },
+  {
+   "cls": "com.example.CelebrationIdentityTest",
+   "tests": 11,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.479,
+   "file": "regression/xml/TEST-com.example.CelebrationIdentityTest.xml"
+  },
+  {
+   "cls": "com.example.ChurchDisciplineTest",
+   "tests": 1,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.032,
+   "file": "regression/xml/TEST-com.example.ChurchDisciplineTest.xml"
+  },
+  {
+   "cls": "com.example.ClockWidgetObservancesTest",
+   "tests": 7,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 6.077,
+   "file": "regression/xml/TEST-com.example.ClockWidgetObservancesTest.xml"
+  },
+  {
+   "cls": "com.example.CompactPrayerGuidesTest",
+   "tests": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 19.914,
+   "file": "regression/xml/TEST-com.example.CompactPrayerGuidesTest.xml"
+  },
+  {
+   "cls": "com.example.ConfessionInteractionTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 12.012,
+   "file": "regression/xml/TEST-com.example.ConfessionInteractionTest.xml"
+  },
+  {
+   "cls": "com.example.CrossReferenceTest",
+   "tests": 6,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.125,
+   "file": "regression/xml/TEST-com.example.CrossReferenceTest.xml"
+  },
+  {
+   "cls": "com.example.DailyContextReliabilityTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 4.047,
+   "file": "regression/xml/TEST-com.example.DailyContextReliabilityTest.xml"
+  },
+  {
+   "cls": "com.example.EditorialReliabilityTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 3.641,
+   "file": "regression/xml/TEST-com.example.EditorialReliabilityTest.xml"
+  },
+  {
+   "cls": "com.example.EmptyStatesTest",
+   "tests": 1,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 8.106,
+   "file": "regression/xml/TEST-com.example.EmptyStatesTest.xml"
+  },
+  {
+   "cls": "com.example.ForYouSuggestionMatrixTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 15.634,
+   "file": "regression/xml/TEST-com.example.ForYouSuggestionMatrixTest.xml"
+  },
+  {
+   "cls": "com.example.GlobalSearchIndexTest",
+   "tests": 14,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 6.112,
+   "file": "regression/xml/TEST-com.example.GlobalSearchIndexTest.xml"
+  },
+  {
+   "cls": "com.example.HomePrayerScheduleTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.05,
+   "file": "regression/xml/TEST-com.example.HomePrayerScheduleTest.xml"
+  },
+  {
+   "cls": "com.example.HoursLinksTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 8.984,
+   "file": "regression/xml/TEST-com.example.HoursLinksTest.xml"
+  },
+  {
+   "cls": "com.example.JohnSixLectionaryTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 4.72,
+   "file": "regression/xml/TEST-com.example.JohnSixLectionaryTest.xml"
+  },
+  {
+   "cls": "com.example.JournalTemptationInteractionTest",
+   "tests": 11,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 15.503,
+   "file": "regression/xml/TEST-com.example.JournalTemptationInteractionTest.xml"
+  },
+  {
+   "cls": "com.example.LearningProgressReliabilityTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 3.636,
+   "file": "regression/xml/TEST-com.example.LearningProgressReliabilityTest.xml"
+  },
+  {
+   "cls": "com.example.LectionaryEditionTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 3.843,
+   "file": "regression/xml/TEST-com.example.LectionaryEditionTest.xml"
+  },
+  {
+   "cls": "com.example.LiturgicalCalendarTest",
+   "tests": 15,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.663,
+   "file": "regression/xml/TEST-com.example.LiturgicalCalendarTest.xml"
+  },
+  {
+   "cls": "com.example.LiturgicalQaCasesTest",
+   "tests": 9,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.75,
+   "file": "regression/xml/TEST-com.example.LiturgicalQaCasesTest.xml"
+  },
+  {
+   "cls": "com.example.LiturgicalRegressionTest",
+   "tests": 6,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.071,
+   "file": "regression/xml/TEST-com.example.LiturgicalRegressionTest.xml"
+  },
+  {
+   "cls": "com.example.MassBundledReadingsTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 4.122,
+   "file": "regression/xml/TEST-com.example.MassBundledReadingsTest.xml"
+  },
+  {
+   "cls": "com.example.MassGuideCalendarTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.046,
+   "file": "regression/xml/TEST-com.example.MassGuideCalendarTest.xml"
+  },
+  {
+   "cls": "com.example.MassGuideJourneyTest",
+   "tests": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 13.523,
+   "file": "regression/xml/TEST-com.example.MassGuideJourneyTest.xml"
+  },
+  {
+   "cls": "com.example.MassLessonAnchorTest",
+   "tests": 6,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.04,
+   "file": "regression/xml/TEST-com.example.MassLessonAnchorTest.xml"
+  },
+  {
+   "cls": "com.example.MassLessonJumpTest",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 9.182,
+   "file": "regression/xml/TEST-com.example.MassLessonJumpTest.xml"
+  },
+  {
+   "cls": "com.example.MassPolicyTest",
+   "tests": 7,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.174,
+   "file": "regression/xml/TEST-com.example.MassPolicyTest.xml"
+  },
+  {
+   "cls": "com.example.MassReadingSelectionTest",
+   "tests": 9,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.169,
+   "file": "regression/xml/TEST-com.example.MassReadingSelectionTest.xml"
+  },
+  {
+   "cls": "com.example.MassReadingsApiTest",
+   "tests": 6,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.395,
+   "file": "regression/xml/TEST-com.example.MassReadingsApiTest.xml"
+  },
+  {
+   "cls": "com.example.MassVaticanSourceTest",
+   "tests": 12,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 14.512,
+   "file": "regression/xml/TEST-com.example.MassVaticanSourceTest.xml"
+  },
+  {
+   "cls": "com.example.MercyNovenaInvitationTest",
+   "tests": 11,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.845,
+   "file": "regression/xml/TEST-com.example.MercyNovenaInvitationTest.xml"
+  },
+  {
+   "cls": "com.example.MercyNovenaInvitationUiTest",
+   "tests": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 7.957,
+   "file": "regression/xml/TEST-com.example.MercyNovenaInvitationUiTest.xml"
+  },
+  {
+   "cls": "com.example.MissalTest",
+   "tests": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.55,
+   "file": "regression/xml/TEST-com.example.MissalTest.xml"
+  },
+  {
+   "cls": "com.example.MyPathSummaryTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.066,
+   "file": "regression/xml/TEST-com.example.MyPathSummaryTest.xml"
+  },
+  {
+   "cls": "com.example.MyPathUiTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 20.183,
+   "file": "regression/xml/TEST-com.example.MyPathUiTest.xml"
+  },
+  {
+   "cls": "com.example.NoticeBackupTest",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 6.541,
+   "file": "regression/xml/TEST-com.example.NoticeBackupTest.xml"
+  },
+  {
+   "cls": "com.example.NoticeSchedulingTest",
+   "tests": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 6.036,
+   "file": "regression/xml/TEST-com.example.NoticeSchedulingTest.xml"
+  },
+  {
+   "cls": "com.example.NoticeSelectorTest",
+   "tests": 14,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 1.016,
+   "file": "regression/xml/TEST-com.example.NoticeSelectorTest.xml"
+  },
+  {
+   "cls": "com.example.NovenaFinishTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 10.261,
+   "file": "regression/xml/TEST-com.example.NovenaFinishTest.xml"
+  },
+  {
+   "cls": "com.example.NovenaNoticeRefreshTest",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.058,
+   "file": "regression/xml/TEST-com.example.NovenaNoticeRefreshTest.xml"
+  },
+  {
+   "cls": "com.example.NovenaR2FinalCatalogTest",
+   "tests": 1,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.596,
+   "file": "regression/xml/TEST-com.example.NovenaR2FinalCatalogTest.xml"
+  },
+  {
+   "cls": "com.example.NovenaRosaryGuideJourneyTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 13.82,
+   "file": "regression/xml/TEST-com.example.NovenaRosaryGuideJourneyTest.xml"
+  },
+  {
+   "cls": "com.example.NovenaTodayConsumersTest",
+   "tests": 7,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 6.96,
+   "file": "regression/xml/TEST-com.example.NovenaTodayConsumersTest.xml"
+  },
+  {
+   "cls": "com.example.OnboardingCatalogTest",
+   "tests": 13,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.712,
+   "file": "regression/xml/TEST-com.example.OnboardingCatalogTest.xml"
+  },
+  {
+   "cls": "com.example.PastoralSuspensionTest",
+   "tests": 1,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.626,
+   "file": "regression/xml/TEST-com.example.PastoralSuspensionTest.xml"
+  },
+  {
+   "cls": "com.example.PilgrimageAndHabitsF01Test",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 8.755,
+   "file": "regression/xml/TEST-com.example.PilgrimageAndHabitsF01Test.xml"
+  },
+  {
+   "cls": "com.example.PlanReadingAccessTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 10.434,
+   "file": "regression/xml/TEST-com.example.PlanReadingAccessTest.xml"
+  },
+  {
+   "cls": "com.example.PlansLandscapeL5Test",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 6.402,
+   "file": "regression/xml/TEST-com.example.PlansLandscapeL5Test.xml"
+  },
+  {
+   "cls": "com.example.PrayerAccompanimentPilotsTest",
+   "tests": 6,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.603,
+   "file": "regression/xml/TEST-com.example.PrayerAccompanimentPilotsTest.xml"
+  },
+  {
+   "cls": "com.example.PrayerAccompanimentUiTest",
+   "tests": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 11.5,
+   "file": "regression/xml/TEST-com.example.PrayerAccompanimentUiTest.xml"
+  },
+  {
+   "cls": "com.example.PrayerAndFormationCaptureTest",
+   "tests": 1,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 7.625,
+   "file": "regression/xml/TEST-com.example.PrayerAndFormationCaptureTest.xml"
+  },
+  {
+   "cls": "com.example.PrayerDetailsUiTest",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 8.597,
+   "file": "regression/xml/TEST-com.example.PrayerDetailsUiTest.xml"
+  },
+  {
+   "cls": "com.example.PrayerOccasionsCatalogTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.604,
+   "file": "regression/xml/TEST-com.example.PrayerOccasionsCatalogTest.xml"
+  },
+  {
+   "cls": "com.example.PsalmNumberingTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.487,
+   "file": "regression/xml/TEST-com.example.PsalmNumberingTest.xml"
+  },
+  {
+   "cls": "com.example.ReadingPlansLogicTest",
+   "tests": 12,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 4.248,
+   "file": "regression/xml/TEST-com.example.ReadingPlansLogicTest.xml"
+  },
+  {
+   "cls": "com.example.ReadingPlansUiTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 11.99,
+   "file": "regression/xml/TEST-com.example.ReadingPlansUiTest.xml"
+  },
+  {
+   "cls": "com.example.ReminderIntentTest",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 3.173,
+   "file": "regression/xml/TEST-com.example.ReminderIntentTest.xml"
+  },
+  {
+   "cls": "com.example.ReminderRescheduleCoalescingTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.462,
+   "file": "regression/xml/TEST-com.example.ReminderRescheduleCoalescingTest.xml"
+  },
+  {
+   "cls": "com.example.ReminderSchedulingTest",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.322,
+   "file": "regression/xml/TEST-com.example.ReminderSchedulingTest.xml"
+  },
+  {
+   "cls": "com.example.SaintPrayerTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 8.126,
+   "file": "regression/xml/TEST-com.example.SaintPrayerTest.xml"
+  },
+  {
+   "cls": "com.example.SaintsCatalogTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.799,
+   "file": "regression/xml/TEST-com.example.SaintsCatalogTest.xml"
+  },
+  {
+   "cls": "com.example.SaintsSearchParityTest",
+   "tests": 7,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.833,
+   "file": "regression/xml/TEST-com.example.SaintsSearchParityTest.xml"
+  },
+  {
+   "cls": "com.example.SaintsTodayTest",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 7.258,
+   "file": "regression/xml/TEST-com.example.SaintsTodayTest.xml"
+  },
+  {
+   "cls": "com.example.SaintsWorldCatalogTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.589,
+   "file": "regression/xml/TEST-com.example.SaintsWorldCatalogTest.xml"
+  },
+  {
+   "cls": "com.example.SaintsWorldUiTest",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 10.627,
+   "file": "regression/xml/TEST-com.example.SaintsWorldUiTest.xml"
+  },
+  {
+   "cls": "com.example.ScriptureRangeTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.064,
+   "file": "regression/xml/TEST-com.example.ScriptureRangeTest.xml"
+  },
+  {
+   "cls": "com.example.SearchUiTest",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 11.999,
+   "file": "regression/xml/TEST-com.example.SearchUiTest.xml"
+  },
+  {
+   "cls": "com.example.StudyCourseCatalogUiTest",
+   "tests": 1,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 10.241,
+   "file": "regression/xml/TEST-com.example.StudyCourseCatalogUiTest.xml"
+  },
+  {
+   "cls": "com.example.StudyCourseIntegrityTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 4.92,
+   "file": "regression/xml/TEST-com.example.StudyCourseIntegrityTest.xml"
+  },
+  {
+   "cls": "com.example.StudyCoursesCatalogTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.6,
+   "file": "regression/xml/TEST-com.example.StudyCoursesCatalogTest.xml"
+  },
+  {
+   "cls": "com.example.StudyJourneyTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 13.425,
+   "file": "regression/xml/TEST-com.example.StudyJourneyTest.xml"
+  },
+  {
+   "cls": "com.example.StudyReferenceLabelsTest",
+   "tests": 12,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.895,
+   "file": "regression/xml/TEST-com.example.StudyReferenceLabelsTest.xml"
+  },
+  {
+   "cls": "com.example.SuggestionGospelJumpTest",
+   "tests": 5,
+   "failures": 1,
+   "errors": 0,
+   "skipped": 0,
+   "time": 9.427,
+   "file": "regression/xml/TEST-com.example.SuggestionGospelJumpTest.xml"
+  },
+  {
+   "cls": "com.example.VaticanGospelNoHeadingsTest",
+   "tests": 8,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 4.137,
+   "file": "regression/xml/TEST-com.example.VaticanGospelNoHeadingsTest.xml"
+  },
+  {
+   "cls": "com.example.VaticanGospelTest",
+   "tests": 12,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 3.956,
+   "file": "regression/xml/TEST-com.example.VaticanGospelTest.xml"
+  },
+  {
+   "cls": "com.example.VaticanReadingsCacheTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 3.545,
+   "file": "regression/xml/TEST-com.example.VaticanReadingsCacheTest.xml"
+  },
+  {
+   "cls": "com.example.VidaVisualTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 8.323,
+   "file": "regression/xml/TEST-com.example.VidaVisualTest.xml"
+  },
+  {
+   "cls": "com.example.WeekdayGospelTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.244,
+   "file": "regression/xml/TEST-com.example.WeekdayGospelTest.xml"
+  },
+  {
+   "cls": "com.example.WelcomePersonalizationTest",
+   "tests": 24,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 26.222,
+   "file": "regression/xml/TEST-com.example.WelcomePersonalizationTest.xml"
+  },
+  {
+   "cls": "com.example.WidgetRemoteViewsTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 4.959,
+   "file": "regression/xml/TEST-com.example.WidgetRemoteViewsTest.xml"
+  }
+ ],
+ "failed": [
+  {
+   "cls": "com.example.SuggestionGospelJumpTest",
+   "test": "aRequestOpensTheGospelOnceAndANewRequestOpensItAgain",
+   "message": "java.lang.AssertionError"
+  }
+ ]
+}

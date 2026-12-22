@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.StudyCoursesCatalogTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:04:28.445Z" hostname="runnervmee2he" time="0.6">
+  <properties/>
+  <testcase name="malformedAndMissingFilesAreIgnored" classname="com.example.StudyCoursesCatalogTest" time="0.537"/>
+  <testcase name="rejectsDuplicateLessonIdsWithinAndAcrossCourses" classname="com.example.StudyCoursesCatalogTest" time="0.02"/>
+  <testcase name="mapsFixtureCourseToTrackAndLessons" classname="com.example.StudyCoursesCatalogTest" time="0.008"/>
+  <testcase name="rejectsWrongLessonNumbersTrackIdCollisionAndBadLevel" classname="com.example.StudyCoursesCatalogTest" time="0.014"/>
+  <testcase name="ordersKnownCoursesFirstThenOthersById" classname="com.example.StudyCoursesCatalogTest" time="0.015"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

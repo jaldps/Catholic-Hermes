@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ConfessionInteractionTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-22T20:57:23.695Z" hostname="runnervmee2he" time="12.012">
+  <properties/>
+  <testcase name="notesWithoutMarkedQuestionsExplainTheListAtLargeText" classname="com.example.ConfessionInteractionTest" time="7.31"/>
+  <testcase name="navigationProfilePrivateListNotesAndEraseNeverPersistTheDraft" classname="com.example.ConfessionInteractionTest" time="2.651"/>
+  <testcase name="spiritualLifeProvidesTheSameConfessionEntryAndGuideShowsRealPrayerSources" classname="com.example.ConfessionInteractionTest" time="1.441"/>
+  <testcase name="androidStateRestorationDropsBothQuestionIdsAndNotes" classname="com.example.ConfessionInteractionTest" time="0.284"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.screenshots.ReadingPlansScreenshotTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:14:53.371Z" hostname="runnervmee2he" time="17.442">
+  <properties/>
+  <testcase name="narrowLargeText[APPLE, dark=false]" classname="com.example.screenshots.ReadingPlansScreenshotTest" time="9.524"/>
+  <testcase name="listAndCatchUp[APPLE, dark=false]" classname="com.example.screenshots.ReadingPlansScreenshotTest" time="1.335"/>
+  <testcase name="narrowLargeText[SANCTUARY, dark=true]" classname="com.example.screenshots.ReadingPlansScreenshotTest" time="1.347"/>
+  <testcase name="listAndCatchUp[SANCTUARY, dark=true]" classname="com.example.screenshots.ReadingPlansScreenshotTest" time="0.985"/>
+  <testcase name="narrowLargeText[GLASS, dark=false]" classname="com.example.screenshots.ReadingPlansScreenshotTest" time="1.168"/>
+  <testcase name="listAndCatchUp[GLASS, dark=false]" classname="com.example.screenshots.ReadingPlansScreenshotTest" time="0.884"/>
+  <testcase name="narrowLargeText[CLASSIC, dark=true]" classname="com.example.screenshots.ReadingPlansScreenshotTest" time="1.112"/>
+  <testcase name="listAndCatchUp[CLASSIC, dark=true]" classname="com.example.screenshots.ReadingPlansScreenshotTest" time="0.809"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

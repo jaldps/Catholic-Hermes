@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.JournalTemptationInteractionTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-22T20:58:40.083Z" hostname="runnervmee2he" time="15.503">
+  <properties/>
+  <testcase name="sanctuaryPortugueseDropdownSavesOriginalCategoryAtTwoHundredPercent" classname="com.example.JournalTemptationInteractionTest" time="8.467"/>
+  <testcase name="contextualDoctrinePopsNestedReadersBeforeReturningToItsCaller" classname="com.example.JournalTemptationInteractionTest" time="0.647"/>
+  <testcase name="widgetActionsOpenTheExistingFormsAndWaitForConfirmation" classname="com.example.JournalTemptationInteractionTest" time="1.067"/>
+  <testcase name="grantedIsOfferedForIntentionsAndHistoricalMarksStay" classname="com.example.JournalTemptationInteractionTest" time="0.305"/>
+  <testcase name="leavingWithADraftOffersOpenOrDiscardAndProtectionEndsWithTheJournal" classname="com.example.JournalTemptationInteractionTest" time="0.651"/>
+  <testcase name="practicesAloneNeverObserveTheJournalAndStayUnprotected" classname="com.example.JournalTemptationInteractionTest" time="0.28"/>
+  <testcase name="correctingAnEntryKeepsItsIdDateAndMark" classname="com.example.JournalTemptationInteractionTest" time="0.293"/>
+  <testcase name="aFailedCorrectionIsVisibleAndCancelLeavesTheEntryAsItWas" classname="com.example.JournalTemptationInteractionTest" time="0.347"/>
+  <testcase name="journalDraftStaysInSessionMemoryButNeverInSavedStateOrBackup" classname="com.example.JournalTemptationInteractionTest" time="0.602"/>
+  <testcase name="homeSupportRecordsBothKindsAndKeepsHistoryAndPendingConfessionContext" classname="com.example.JournalTemptationInteractionTest" time="2.218"/>
+  <testcase name="lumenSpanishDropdownSavesOriginalCategoryAtTwoHundredPercent" classname="com.example.JournalTemptationInteractionTest" time="0.315"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

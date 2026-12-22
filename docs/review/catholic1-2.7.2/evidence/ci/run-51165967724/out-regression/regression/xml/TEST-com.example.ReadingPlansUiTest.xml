@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ReadingPlansUiTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:02:51.337Z" hostname="runnervmee2he" time="11.99">
+  <properties/>
+  <testcase name="startMarkDoneToggleAndOpenReadingFromExplore" classname="com.example.ReadingPlansUiTest" time="8.359"/>
+  <testcase name="catechismDaysNameTheDivisionOfTheBookTheyBelongTo" classname="com.example.ReadingPlansUiTest" time="0.811"/>
+  <testcase name="threeDaysBehindShowsGentleCatchUpAndRebaseKeepsCompletedDays" classname="com.example.ReadingPlansUiTest" time="0.453"/>
+  <testcase name="restartNeedsConfirmation" classname="com.example.ReadingPlansUiTest" time="1.4"/>
+  <testcase name="anyDayCanBeOpenedAndCatechismRangeOpensTheCatechism" classname="com.example.ReadingPlansUiTest" time="0.675"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NoticeBackupTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:00:40.421Z" hostname="runnervmee2he" time="6.541">
+  <properties/>
+  <testcase name="noticeChoicesRoundTripThroughTheBackup" classname="com.example.NoticeBackupTest" time="5.276"/>
+  <testcase name="novenaDaysKeepTheirDatesAndIntentionThroughTheBackup" classname="com.example.NoticeBackupTest" time="0.983"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

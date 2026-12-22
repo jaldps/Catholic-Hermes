@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.screenshots.TabletScreenshotTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:17:18.345Z" hostname="runnervmee2he" time="59.057">
+  <properties/>
+  <testcase name="portrait[APPLE, dark=false]" classname="com.example.screenshots.TabletScreenshotTest" time="14.381"/>
+  <testcase name="landscape[APPLE, dark=false]" classname="com.example.screenshots.TabletScreenshotTest" time="7.352"/>
+  <testcase name="portrait[SANCTUARY, dark=true]" classname="com.example.screenshots.TabletScreenshotTest" time="6.067"/>
+  <testcase name="landscape[SANCTUARY, dark=true]" classname="com.example.screenshots.TabletScreenshotTest" time="6.652"/>
+  <testcase name="portrait[GLASS, dark=false]" classname="com.example.screenshots.TabletScreenshotTest" time="5.883"/>
+  <testcase name="landscape[GLASS, dark=false]" classname="com.example.screenshots.TabletScreenshotTest" time="6.34"/>
+  <testcase name="portrait[CLASSIC, dark=true]" classname="com.example.screenshots.TabletScreenshotTest" time="5.802"/>
+  <testcase name="landscape[CLASSIC, dark=true]" classname="com.example.screenshots.TabletScreenshotTest" time="6.298"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

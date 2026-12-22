@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.LiturgicalCalendarTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-22T20:59:05.266Z" hostname="runnervmee2he" time="0.663">
+  <properties/>
+  <testcase name="movableFeastsMatchPublishedDates" classname="com.example.LiturgicalCalendarTest" time="0.023"/>
+  <testcase name="postPentecostOrdinaryWeekdaysShareTheirContainingSundayWeek" classname="com.example.LiturgicalCalendarTest" time="0.568"/>
+  <testcase name="adventBeginsFourSundaysBeforeChristmas" classname="com.example.LiturgicalCalendarTest" time="0.0"/>
+  <testcase name="dayOfWeekMatchesKnownDates" classname="com.example.LiturgicalCalendarTest" time="0.001"/>
+  <testcase name="seasonsCoverTheWholeYearWithoutGaps" classname="com.example.LiturgicalCalendarTest" time="0.004"/>
+  <testcase name="christTheKingIsTheSundayBeforeAdvent" classname="com.example.LiturgicalCalendarTest" time="0.0"/>
+  <testcase name="easterMatchesPublishedDates" classname="com.example.LiturgicalCalendarTest" time="0.0"/>
+  <testcase name="ordinaryTimeIsNumberedToThirtyFour" classname="com.example.LiturgicalCalendarTest" time="0.054"/>
+  <testcase name="christmasAndEasterAreSolemnities" classname="com.example.LiturgicalCalendarTest" time="0.0"/>
+  <testcase name="epochDayRoundTrips" classname="com.example.LiturgicalCalendarTest" time="0.001"/>
+  <testcase name="coloursFollowTheSeason" classname="com.example.LiturgicalCalendarTest" time="0.0"/>
+  <testcase name="fastAndAbstinenceFallOnTheRightDays" classname="com.example.LiturgicalCalendarTest" time="0.001"/>
+  <testcase name="cyclesTurnOverAtAdvent" classname="com.example.LiturgicalCalendarTest" time="0.0"/>
+  <testcase name="ordinaryWeekdaysFollowSundayThroughTheAdventBoundary" classname="com.example.LiturgicalCalendarTest" time="0.003"/>
+  <testcase name="easterSeasonIsNotMisreportedAsHolyWeek" classname="com.example.LiturgicalCalendarTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

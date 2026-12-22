@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.SaintsSearchParityTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:03:30.759Z" hostname="runnervmee2he" time="5.833">
+  <properties/>
+  <testcase name="theNameIsFoundWhenOptionalFieldsAreMissing" classname="com.example.SaintsSearchParityTest" time="2.985"/>
+  <testcase name="aQueryWithoutResultsIsEmptyInBoth" classname="com.example.SaintsSearchParityTest" time="1.188"/>
+  <testcase name="broadQueriesFindTheSameSaintsInBoth" classname="com.example.SaintsSearchParityTest" time="0.547"/>
+  <testcase name="eachLanguageFindsItsOwnWords" classname="com.example.SaintsSearchParityTest" time="0.367"/>
+  <testcase name="aPatronageAlreadyDocumentedFindsTheSamePersonInBoth" classname="com.example.SaintsSearchParityTest" time="0.173"/>
+  <testcase name="accentsAndCaseDoNotMatter" classname="com.example.SaintsSearchParityTest" time="0.109"/>
+  <testcase name="otherFormsOfTheNameFindTheSamePerson" classname="com.example.SaintsSearchParityTest" time="0.179"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

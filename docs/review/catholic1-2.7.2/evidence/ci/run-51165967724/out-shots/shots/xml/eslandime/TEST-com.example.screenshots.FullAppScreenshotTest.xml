@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.screenshots.FullAppScreenshotTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:11:40.399Z" hostname="runnervmee2he" time="53.915">
+  <properties/>
+  <testcase name="appleDark" classname="com.example.screenshots.FullAppScreenshotTest" time="5.664"/>
+  <testcase name="glassLight" classname="com.example.screenshots.FullAppScreenshotTest" time="13.335"/>
+  <testcase name="catholic1DockMatrix" classname="com.example.screenshots.FullAppScreenshotTest" time="0.201"/>
+  <testcase name="appleLight" classname="com.example.screenshots.FullAppScreenshotTest" time="11.163"/>
+  <testcase name="sanctuaryLight" classname="com.example.screenshots.FullAppScreenshotTest" time="11.099"/>
+  <testcase name="classicDark" classname="com.example.screenshots.FullAppScreenshotTest" time="0.281"/>
+  <testcase name="classicLight" classname="com.example.screenshots.FullAppScreenshotTest" time="11.148"/>
+  <testcase name="sanctuaryDark" classname="com.example.screenshots.FullAppScreenshotTest" time="0.279"/>
+  <testcase name="catholic1GlyphSheet" classname="com.example.screenshots.FullAppScreenshotTest" time="0.147"/>
+  <testcase name="glassDark" classname="com.example.screenshots.FullAppScreenshotTest" time="0.258"/>
+  <system-out><![CDATA[WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_glass_light_es_w891_h411_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/search_glass_light_es_w891_h411_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_glass_light_es_w800_h360_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/search_glass_light_es_w800_h360_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_lumen_light_es_w891_h411_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/search_lumen_light_es_w891_h411_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_lumen_light_es_w800_h360_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/search_lumen_light_es_w800_h360_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_sanctuary_light_es_w891_h411_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/search_sanctuary_light_es_w891_h411_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_sanctuary_light_es_w800_h360_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/search_sanctuary_light_es_w800_h360_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_classic_light_es_w891_h411_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/search_classic_light_es_w891_h411_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/confession_classic_light_es_w800_h360_ime.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/search_classic_light_es_w800_h360_ime.png
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

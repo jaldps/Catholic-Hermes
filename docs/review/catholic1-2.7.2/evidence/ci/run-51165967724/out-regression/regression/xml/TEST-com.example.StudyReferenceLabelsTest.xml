@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.StudyReferenceLabelsTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:04:44.078Z" hostname="runnervmee2he" time="5.895">
+  <properties/>
+  <testcase name="johnSixFollowsTheEditionsVerseDivision[ES]" classname="com.example.StudyReferenceLabelsTest" time="3.525"/>
+  <testcase name="lessonLabelsReadLikePrintedCitations[ES]" classname="com.example.StudyReferenceLabelsTest" time="0.101"/>
+  <testcase name="wheatAndWeedsKeepsItsTwoFragmentsOnly[ES]" classname="com.example.StudyReferenceLabelsTest" time="0.347"/>
+  <testcase name="everyLessonLabelUsesTheReadersBookNamesAndResolves[ES]" classname="com.example.StudyReferenceLabelsTest" time="0.278"/>
+  <testcase name="johnSixFollowsTheEditionsVerseDivision[EN]" classname="com.example.StudyReferenceLabelsTest" time="0.188"/>
+  <testcase name="lessonLabelsReadLikePrintedCitations[EN]" classname="com.example.StudyReferenceLabelsTest" time="0.071"/>
+  <testcase name="wheatAndWeedsKeepsItsTwoFragmentsOnly[EN]" classname="com.example.StudyReferenceLabelsTest" time="0.246"/>
+  <testcase name="everyLessonLabelUsesTheReadersBookNamesAndResolves[EN]" classname="com.example.StudyReferenceLabelsTest" time="0.178"/>
+  <testcase name="johnSixFollowsTheEditionsVerseDivision[PT]" classname="com.example.StudyReferenceLabelsTest" time="0.212"/>
+  <testcase name="lessonLabelsReadLikePrintedCitations[PT]" classname="com.example.StudyReferenceLabelsTest" time="0.054"/>
+  <testcase name="wheatAndWeedsKeepsItsTwoFragmentsOnly[PT]" classname="com.example.StudyReferenceLabelsTest" time="0.181"/>
+  <testcase name="everyLessonLabelUsesTheReadersBookNamesAndResolves[PT]" classname="com.example.StudyReferenceLabelsTest" time="0.21"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

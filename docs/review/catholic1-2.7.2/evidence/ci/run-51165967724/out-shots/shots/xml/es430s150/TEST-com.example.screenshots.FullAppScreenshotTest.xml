@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.screenshots.FullAppScreenshotTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:04:06.452Z" hostname="runnervmee2he" time="100.535">
+  <properties/>
+  <testcase name="appleDark" classname="com.example.screenshots.FullAppScreenshotTest" time="19.645"/>
+  <testcase name="glassLight" classname="com.example.screenshots.FullAppScreenshotTest" time="11.585"/>
+  <testcase name="catholic1DockMatrix" classname="com.example.screenshots.FullAppScreenshotTest" time="0.212"/>
+  <testcase name="appleLight" classname="com.example.screenshots.FullAppScreenshotTest" time="11.575"/>
+  <testcase name="sanctuaryLight" classname="com.example.screenshots.FullAppScreenshotTest" time="11.428"/>
+  <testcase name="classicDark" classname="com.example.screenshots.FullAppScreenshotTest" time="11.494"/>
+  <testcase name="classicLight" classname="com.example.screenshots.FullAppScreenshotTest" time="11.261"/>
+  <testcase name="sanctuaryDark" classname="com.example.screenshots.FullAppScreenshotTest" time="11.426"/>
+  <testcase name="catholic1GlyphSheet" classname="com.example.screenshots.FullAppScreenshotTest" time="0.174"/>
+  <testcase name="glassDark" classname="com.example.screenshots.FullAppScreenshotTest" time="11.388"/>
+  <system-out><![CDATA[WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_lumen_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_lumen_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/rosary_lumen_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/doctrine_lumen_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_glass_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_glass_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/rosary_glass_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/doctrine_glass_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_lumen_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_lumen_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/rosary_lumen_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/doctrine_lumen_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_sanctuary_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_sanctuary_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/rosary_sanctuary_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/doctrine_sanctuary_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_classic_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_classic_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/rosary_classic_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/doctrine_classic_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_classic_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_classic_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/rosary_classic_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/doctrine_classic_light_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_sanctuary_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_sanctuary_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/rosary_sanctuary_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/doctrine_sanctuary_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/home_glass_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/my_path_glass_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/rosary_glass_dark_es_scale_150_w430_h932.png
+WROTE /home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build/screenshots/app/doctrine_glass_dark_es_scale_150_w430_h932.png
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,3 @@
+statuses=[headset] reachedBluetooth=false modeDuring=0 communicationDeviceDuring=null
+trackRate=0 recordRate=0 blockSamples=null
+modeAfter=0 communicationDeviceAfter=null resizeRequests=[]

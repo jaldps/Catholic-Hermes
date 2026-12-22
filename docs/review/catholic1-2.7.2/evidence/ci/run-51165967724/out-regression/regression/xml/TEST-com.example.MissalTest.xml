@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MissalTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-22T21:00:12.390Z" hostname="runnervmee2he" time="5.55">
+  <properties/>
+  <testcase name="theDeuterocanonicalAdditionsArePresentInEveryLanguage" classname="com.example.MissalTest" time="3.776"/>
+  <testcase name="easterShowsTheEasterGospel" classname="com.example.MissalTest" time="0.208"/>
+  <testcase name="liturgicalDayFollowsTheDate" classname="com.example.MissalTest" time="0.264"/>
+  <testcase name="christmasShowsTheChristmasGospel" classname="com.example.MissalTest" time="0.22"/>
+  <testcase name="todayResolvesWithoutError" classname="com.example.MissalTest" time="0.089"/>
+  <testcase name="differentDaysGiveDifferentReadings" classname="com.example.MissalTest" time="0.197"/>
+  <testcase name="everyLectionaryCitationRendersInEveryLanguage" classname="com.example.MissalTest" time="0.308"/>
+  <testcase name="readingsFollowTheSelectedLanguage" classname="com.example.MissalTest" time="0.192"/>
+  <system-out><![CDATA[today: Tuesday, 22 December 2026 | Tuesday of the Fourth Week of Advent | gospel=(ferial, not in bundled lectionary)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
