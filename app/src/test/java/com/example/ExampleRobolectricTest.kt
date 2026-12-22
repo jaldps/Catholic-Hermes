@@ -22,7 +22,8 @@ class ExampleRobolectricTest {
 
   @Test
   fun `verify full catholic 73 books and multi-chapter generation`() {
-    val repo = com.example.data.repository.CatholicDataRepository()
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val repo = com.example.data.repository.CatholicDataRepository(context)
     assertEquals(73, repo.catholicBooks.size)
 
     val genesis = repo.catholicBooks.first { it.id == "gen" }
