@@ -1,0 +1,74 @@
+[
+ {
+  "file": "es_ES-davefx-medium.onnx",
+  "url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx",
+  "bytes": 63221984,
+  "sha256": "d2c9224e122321aac3c33343957fff4d0f465226cb74c66b0f520ca3f8c0dd07",
+  "revision": "97f2183611472245675bc257b5849a85ad0e853e"
+ },
+ {
+  "file": "es_ES-davefx-medium.onnx.json",
+  "url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/davefx/medium/es_ES-davefx-medium.onnx.json",
+  "bytes": 6175,
+  "sha256": "7d82d069eccca0f87963bd23c33166fe1ef6d24a6b231543931bfe692397f256",
+  "revision": "97f2183611472245675bc257b5849a85ad0e853e"
+ },
+ {
+  "file": "pt_BR-faber-medium.onnx",
+  "url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx",
+  "bytes": 63221984,
+  "sha256": "75e913eb463db0b6ac7ddf68d3e4c9ac19ace36dc3b710a81039b448352b8ffc",
+  "revision": "97f2183611472245675bc257b5849a85ad0e853e"
+ },
+ {
+  "file": "pt_BR-faber-medium.onnx.json",
+  "url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/pt/pt_BR/faber/medium/pt_BR-faber-medium.onnx.json",
+  "bytes": 6257,
+  "sha256": "6b6801319e5a70aa4d75c63343515f55d1cd671ecd1ac511586bc16216812261",
+  "revision": "97f2183611472245675bc257b5849a85ad0e853e"
+ },
+ {
+  "file": "pt_BR-jeff-medium.onnx",
+  "url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/pt/pt_BR/jeff/medium/pt_BR-jeff-medium.onnx",
+  "bytes": 63221984,
+  "sha256": "82ddcdb01a0342f078bd89ce2815eda27185818d15e15f06fb9a72ac3bce94e1",
+  "revision": "97f2183611472245675bc257b5849a85ad0e853e"
+ },
+ {
+  "file": "pt_BR-jeff-medium.onnx.json",
+  "url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/pt/pt_BR/jeff/medium/pt_BR-jeff-medium.onnx.json",
+  "bytes": 6256,
+  "sha256": "8dc6e33760a02bc217ae83f8a8ede973c08b0e46c240f48f7f9fb9f0dbe45e0b",
+  "revision": "97f2183611472245675bc257b5849a85ad0e853e"
+ },
+ {
+  "file": "vits-piper-es_ES-davefx-medium.tar.bz2",
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_ES-davefx-medium.tar.bz2",
+  "bytes": 67184952,
+  "sha256": "a3f6beb54a9cb893279f72978a22f807a4d9fc9c7848157b524d5cc7b7f58b22"
+ },
+ {
+  "file": "vits-piper-pt_BR-faber-medium.tar.bz2",
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pt_BR-faber-medium.tar.bz2",
+  "bytes": 67183065,
+  "sha256": "7add3f923ad6bc25ca8a192805fd1a64d1b3893e4611c4a9719545a825039a83"
+ },
+ {
+  "file": "vits-piper-pt_BR-jeff-medium.tar.bz2",
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-pt_BR-jeff-medium.tar.bz2",
+  "bytes": 67207052,
+  "sha256": "da4c870fc7b20600c74261b3e1dd1c816da2ce063e18c46e1f2cd86dea88f3f0"
+ },
+ {
+  "file": "vits-piper-es_ES-sharvard-medium.tar.bz2",
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/vits-piper-es_ES-sharvard-medium.tar.bz2",
+  "bytes": 80318184,
+  "sha256": "b30a7a83df0518f0ee1c7039506648cade99f1f9b498fc49ed2ced2e2536bb5a"
+ },
+ {
+  "file": "kokoro-int8-multi-lang-v1_0.tar.bz2",
+  "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/kokoro-int8-multi-lang-v1_0.tar.bz2",
+  "bytes": 132353410,
+  "sha256": "72c347230107ef8a31098ec4d468a605244beef5f1ed00db97efa13518800653"
+ }
+]

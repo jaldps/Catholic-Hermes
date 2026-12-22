@@ -38,10 +38,24 @@ aceptar Supertonic con sus condiciones o quedarse con menos voces.
 
 ## Muestras para escuchar y huellas
 
-Generadas en GitHub Actions con el mismo texto en cada idioma (señal de la cruz y una fórmula de proclamación):
-`evidence/ci/<ejecución>/out-voices/voices/*.mp3`. Las muestras de Supertonic ya estaban en la rama de Codex
+Generadas en GitHub Actions con el mismo texto en cada idioma (señal de la cruz y una fórmula de proclamación), con
+sherpa-onnx 1.13.8 y su eSpeak NG incluido: **[voces-muestras/](voces-muestras/)** (17 archivos MP3, 1,1 MB).
+Incluyen, para comparar, las dos voces actuales de Sharvard (`piper_es_ES-sharvard-medium_sid0/1`).
+Las muestras de Supertonic ya estaban en la rama de Codex
 (`docs/projects/rendimiento/escucha/supertonic/es.mp3`, `en.mp3` y `pt.mp3`).
+
+| Archivo | Voz |
+|---|---|
+| kokoro_ef_dora_sid28_es · kokoro_em_alex_sid29_es · kokoro_em_santa_sid53_es | Kokoro, español (F, M, M) |
+| kokoro_pf_dora_sid42_pt · kokoro_pm_alex_sid43_pt · kokoro_pm_santa_sid44_pt | Kokoro, portugués de Brasil (F, M, M) |
+| kokoro_af_heart, af_bella, bf_emma, am_fenrir, am_michael, am_puck | Kokoro, inglés (3 F, 3 M) |
+| piper_es_ES-davefx-medium_sid0 | Piper davefx, español (género no documentado) |
+| piper_pt_BR-faber-medium_sid0 · piper_pt_BR-jeff-medium_sid0 | Piper, portugués de Brasil (género no documentado) |
+| piper_es_ES-sharvard-medium_sid0 · sid1 | voces actuales, como referencia |
+
 El fonemizador de las muestras es el de sherpa-onnx en Python, no el de la app: la pronunciación puede variar un poco.
+Una primera tanda con sherpa-onnx 2.0.4, que ya no trae eSpeak, generaba audios en español y portugués un 40 % más cortos
+(palabras omitidas) y se retiró. Esto confirma VOZ-04: con Kokoro hay que pasar siempre los fonemas de la app.
 
 Huellas SHA-256 calculadas en CI (desde los servidores oficiales) en `hashes.json`, listas para el catálogo:
 

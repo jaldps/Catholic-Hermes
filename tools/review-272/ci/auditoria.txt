@@ -8,3 +8,5 @@ com.example.SaintsHonorificSearchTest
 com.example.TheologyEditorialConsistencyTest
 com.example.VoiceLicencePolicyTest
 com.example.SuggestionGospelJumpTest
+com.example.DesignContrastTest
+com.example.CompactBandContrastTest
