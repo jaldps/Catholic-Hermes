@@ -1,0 +1,19 @@
+sherpa_onnx 2.0.4
+piper failed vits-piper-es_ES-davefx-medium LibsndfileError(24, "Error opening '/home/runner/work/_temp/voices/piper_es_ES-davefx-medium_sid0.wav': ")
+piper failed vits-piper-pt_BR-faber-medium LibsndfileError(24, "Error opening '/home/runner/work/_temp/voices/piper_pt_BR-faber-medium_sid0.wav': ")
+piper failed vits-piper-pt_BR-jeff-medium LibsndfileError(24, "Error opening '/home/runner/work/_temp/voices/piper_pt_BR-jeff-medium_sid0.wav': ")
+piper failed vits-piper-es_ES-sharvard-medium LibsndfileError(24, "Error opening '/home/runner/work/_temp/voices/piper_es_ES-sharvard-medium_sid0.wav': ")
+kokoro speakers 54
+wrote kokoro_ef_dora_sid28_es 24000 4.737333333333333
+wrote kokoro_em_alex_sid29_es 24000 4.984541666666667
+wrote kokoro_em_santa_sid53_es 24000 4.764916666666666
+wrote kokoro_pf_dora_sid42_pt 24000 5.175
+wrote kokoro_pm_alex_sid43_pt 24000 5.35
+wrote kokoro_pm_santa_sid44_pt 24000 5.2835833333333335
+wrote kokoro_af_heart_sid3_en 24000 7.047666666666666
+wrote kokoro_af_bella_sid2_en 24000 7.084875
+wrote kokoro_bf_emma_sid21_en 24000 7.765333333333333
+wrote kokoro_am_fenrir_sid14_en 24000 6.718375
+wrote kokoro_am_michael_sid16_en 24000 7.7199583333333335
+wrote kokoro_am_puck_sid18_en 24000 6.539875
+done
