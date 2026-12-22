@@ -1,0 +1,78 @@
+{
+ "part": "audit",
+ "totals": {
+  "tests": 32,
+  "failures": 4,
+  "errors": 0,
+  "skipped": 0
+ },
+ "classes": [
+  {
+   "cls": "com.example.OratoryMediaTest",
+   "tests": 6,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.054,
+   "file": "audit/xml/TEST-com.example.OratoryMediaTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceBufferTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.044,
+   "file": "audit/xml/TEST-com.example.VoiceBufferTest.xml"
+  },
+  {
+   "cls": "com.example.VoicePlanTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.033,
+   "file": "audit/xml/TEST-com.example.VoicePlanTest.xml"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceDspAuditTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.685,
+   "file": "audit/xml/TEST-com.example.ui.screens.OratoryVoiceDspAuditTest.xml"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "tests": 14,
+   "failures": 4,
+   "errors": 0,
+   "skipped": 0,
+   "time": 21.432,
+   "file": "audit/xml/TEST-com.example.ui.screens.OratoryVoiceSimulationTest.xml"
+  }
+ ],
+ "failed": [
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "bluetoothHeadsetUsesTheCommunicationRouteAndRestoresIt",
+   "message": "java.lang.AssertionError"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "becomingNoisyBroadcastStops",
+   "message": "java.lang.AssertionError"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "monitorRequestsAudioFocus",
+   "message": "java.lang.AssertionError: no audio focus request was made"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "bluetoothRouteFallingBackToTheEarpieceStopsWithoutVoiceThere",
+   "message": "java.lang.AssertionError"
+  }
+ ]
+}

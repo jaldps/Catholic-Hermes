@@ -1,0 +1,6 @@
+statuses=[active]
+writes=31 firstWritePeak=0 silentWritesBeforeVoice=1 blockSamples=240 trackRate=48000 recordRate=48000
+audibleWritesAfterStop=0 recorderStarted=1 released=1
+routesOfAudibleWrites=[10]
+receivers before=11 after=11
+input peak=1000 gain=2 output peak=1782 effective gain=1.782

@@ -1,0 +1,2 @@
+activeCycles=20 started=20 released=20
+receivers before=11 after=11
