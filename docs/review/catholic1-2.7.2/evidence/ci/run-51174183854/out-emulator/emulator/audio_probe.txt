@@ -1,0 +1,14 @@
+--------- beginning of main
+12-22 21:45:52.789  3234  3691 I CRITICO : device=Google sdk_gphone64_x86_64 sdk=34 (emulator values, not a phone)
+12-22 21:45:52.791  3234  3691 I CRITICO : PROPERTY_OUTPUT_SAMPLE_RATE=48000
+12-22 21:45:52.792  3234  3691 I CRITICO : PROPERTY_OUTPUT_FRAMES_PER_BUFFER=1088
+12-22 21:45:52.792  3234  3691 I CRITICO : PROPERTY_SUPPORT_AUDIO_SOURCE_UNPROCESSED=false
+12-22 21:45:52.792  3234  3691 I CRITICO : FEATURE_AUDIO_LOW_LATENCY=false FEATURE_AUDIO_PRO=false
+12-22 21:45:52.915  3234  3691 I CRITICO : outputs=builtin_speaker:, telephony:
+12-22 21:45:52.916  3234  3691 I CRITICO : inputs=builtin_mic:8000/16000/32000/48000/11025/44100, telephony:8000/16000/32000/48000/11025/44100, type25:48000, type16:8000/16000/32000/48000/11025/44100
+12-22 21:45:52.968  3234  3691 I CRITICO : rate=16000 minTrackBytes=2928 minRecordBytes=1024 requestedTrackBytes=2928 trackBufferFrames=1464 trackCapacityFrames=1464 performanceMode=0 (1=LOW_LATENCY) nativeOutputRate=48000
+12-22 21:45:52.969  3234  3691 I CRITICO : rate=16000 theoreticalTrackMs=91.5 recordBufferMs=40.0 blockMs=10.0
+12-22 21:45:52.991  3234  3691 I CRITICO : rate=48000 minTrackBytes=8720 minRecordBytes=3072 requestedTrackBytes=8720 trackBufferFrames=4360 trackCapacityFrames=4360 performanceMode=0 (1=LOW_LATENCY) nativeOutputRate=48000
+12-22 21:45:52.992  3234  3691 I CRITICO : rate=48000 theoreticalTrackMs=90.8 recordBufferMs=40.0 blockMs=10.0
+12-22 21:45:53.064  3234  3691 I CRITICO : VOICE_PERFORMANCE source available from API 29: true value=10
+12-22 21:45:53.753  3234  3691 I CRITICO : noHeadset status=headset answered=true activeRecordingsAfter=0 mode=0

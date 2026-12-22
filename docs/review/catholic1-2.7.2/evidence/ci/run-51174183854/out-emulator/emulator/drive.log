@@ -1,0 +1,40 @@
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+shot nav_gesture_home
+tap ^(path|camino|caminho|mi camino|my path|meu caminho)$ -> Path [660, 2239, 816, 2281]
+shot nav_gesture_my_path
+shot nav_gesture_my_path_scrolled
+tap (oratory|oratorio|oratório) -> My oratory. A candle, a backdrop and silence for prayer [53, 1112, 1027, 1422]
+shot nav_gesture_oratory
+tap ^(leer|read|ler)$ -> Read [462, 2239, 618, 2281]
+shot nav_gesture_read
+tap ^(misa|mass|missa)$ -> Mass [490, 660, 590, 713]
+shot nav_gesture_mass
+shot nav_gesture_mass_scroll1
+shot nav_gesture_mass_scroll2
+shot nav_gesture_mass_scroll3
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+shot nav_threebutton_home
+tap ^(path|camino|caminho|mi camino|my path|meu caminho)$ -> Path [660, 2176, 816, 2218]
+shot nav_threebutton_my_path
+shot nav_threebutton_my_path_scrolled
+tap (oratory|oratorio|oratório) -> My oratory. A candle, a backdrop and silence for prayer [53, 1112, 1027, 1422]
+shot nav_threebutton_oratory
+miss ^(leer|read|ler)$
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+shot night_home
+miss ^(path|camino|caminho|mi camino|my path|meu caminho)$
+miss ^(leer|read|ler)$
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+shot font13_home
+miss ^(path|camino|caminho|mi camino|my path|meu caminho)$
+miss ^(leer|read|ler)$
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+shot font20_home
+miss ^(path|camino|caminho|mi camino|my path|meu caminho)$
+miss ^(leer|read|ler)$
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+shot land_home
+miss ^(path|camino|caminho|mi camino|my path|meu caminho)$
+miss ^(leer|read|ler)$
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$

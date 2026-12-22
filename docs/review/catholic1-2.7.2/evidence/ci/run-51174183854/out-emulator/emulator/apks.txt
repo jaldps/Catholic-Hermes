@@ -1,0 +1,10 @@
+app/build/outputs/apk/androidTest/debug/:
+total 948
+-rw-r--r-- 1 runner runner 964596 Dec 22 21:44 app-debug-androidTest.apk
+-rw-r--r-- 1 runner runner    438 Dec 22 21:44 output-metadata.json
+
+app/build/outputs/apk/debug/:
+total 163380
+-rw-r--r-- 1 runner runner 167293062 Dec 22 21:43 app-debug.apk
+-rw-r--r-- 1 runner runner       413 Dec 22 21:43 output-metadata.json
+app/build/outputs/apk/debug/app-debug.apk 167293062
