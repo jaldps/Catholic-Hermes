@@ -1,0 +1,108 @@
+{
+ "part": "audit",
+ "totals": {
+  "tests": 32,
+  "failures": 10,
+  "errors": 0,
+  "skipped": 0
+ },
+ "classes": [
+  {
+   "cls": "com.example.OratoryMediaTest",
+   "tests": 6,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.035,
+   "file": "audit/xml/TEST-com.example.OratoryMediaTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceBufferTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.027,
+   "file": "audit/xml/TEST-com.example.VoiceBufferTest.xml"
+  },
+  {
+   "cls": "com.example.VoicePlanTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.019,
+   "file": "audit/xml/TEST-com.example.VoicePlanTest.xml"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceDspAuditTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.396,
+   "file": "audit/xml/TEST-com.example.ui.screens.OratoryVoiceDspAuditTest.xml"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "tests": 14,
+   "failures": 10,
+   "errors": 0,
+   "skipped": 0,
+   "time": 86.793,
+   "file": "audit/xml/TEST-com.example.ui.screens.OratoryVoiceSimulationTest.xml"
+  }
+ ],
+ "failed": [
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "wiredHeadsetPlaysOnlyAfterASilentRouteCheckAndReleasesEverything",
+   "message": "java.lang.AssertionError: active reported"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "bluetoothHeadsetUsesTheCommunicationRouteAndRestoresIt",
+   "message": "java.lang.AssertionError"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "stopReleasesTheMicrophoneQuickly",
+   "message": "java.lang.AssertionError"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "becomingNoisyBroadcastStops",
+   "message": "java.lang.AssertionError"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "aCallThatStartsWhileListeningStopsTheMonitor",
+   "message": "java.lang.AssertionError"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "monitorRequestsAudioFocus",
+   "message": "java.lang.AssertionError"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "routeMovingToTheLoudspeakerStopsBeforeAnyVoiceReachesIt",
+   "message": "java.lang.AssertionError"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "bluetoothRouteFallingBackToTheEarpieceStopsWithoutVoiceThere",
+   "message": "java.lang.AssertionError"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "twentyStartStopCyclesLeaveNoMicrophoneReceiverOrTrackOpen",
+   "message": "java.lang.AssertionError: expected:<20> but was:<0>"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "headsetRemovalCallbackStopsAndSilencesTheTrack",
+   "message": "java.lang.AssertionError"
+  }
+ ]
+}

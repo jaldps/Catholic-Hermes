@@ -1,0 +1,59 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 171397 Realtime: 171397
+
+** MEMINFO in pid 6012 [com.aistudio.sanctafides.qvmrpx] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    21636    21620        0       21    22876    30116    24057     2241
+  Dalvik Heap    55288    55268        8       88    56168    68939    44363    24576
+ Dalvik Other     7824     6892        8        3     8980                           
+        Stack     3576     3576        0        0     3584                           
+       Ashmem       11        0        0        0      564                           
+    Other dev      305        4      300        0      620                           
+     .so mmap     4482      428     1572        3    38700                           
+    .jar mmap     2610        0      636        0    37976                           
+    .apk mmap      246        0        0        0     2000                           
+    .ttf mmap      100        0        0        0      416                           
+    .dex mmap        6        0        0        0      712                           
+    .oat mmap       19        0        0        0     1568                           
+    .art mmap     7686     5836     1440       63    22340                           
+   Other mmap      229        8      112        0     1812                           
+      Unknown    79590    79584        0        0    79944                           
+        TOTAL   183786   173216     4076      178   278260    99055    68420    26817
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    62544                          78508
+         Native Heap:    21620                          22876
+                Code:     2688                          83276
+               Stack:     3576                           3584
+            Graphics:        0                              0
+       Private Other:    86864
+              System:     6494
+             Unknown:                                   90016
+ 
+           TOTAL PSS:   183786            TOTAL RSS:   278260       TOTAL SWAP PSS:      178
+ 
+ Objects
+               Views:        6         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:       18        AssetManagers:        0
+       Local Binders:       16        Proxy Binders:       75
+       Parcel memory:       10         Parcel count:       42
+    Death Recipients:        0             WebViews:        0
+ 
+ SQL
+         MEMORY_USED:      238
+  PAGECACHE_OVERFLOW:       83          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
+PER CONNECTION STATS
+         4      120             72    14    61     8  /data/user/0/com.aistudio.sanctafides.qvmrpx/databases/sancta_fides_db
+         4       12                    0     0     0    (attached) temp
+         4      120             73    27    23     6  /data/user/0/com.aistudio.sanctafides.qvmrpx/databases/sancta_fides_db (1)
+POOL STATS
+     cache hits  cache misses    cache size  Dbname
+             41            88           129  /data/user/0/com.aistudio.sanctafides.qvmrpx/databases/sancta_fides_db
