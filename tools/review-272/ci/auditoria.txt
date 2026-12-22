@@ -7,3 +7,4 @@ com.example.VaticanInicioHeadingTest
 com.example.SaintsHonorificSearchTest
 com.example.TheologyEditorialConsistencyTest
 com.example.VoiceLicencePolicyTest
+com.example.SuggestionGospelJumpTest

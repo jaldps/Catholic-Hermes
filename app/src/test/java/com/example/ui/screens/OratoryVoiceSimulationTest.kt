@@ -44,21 +44,24 @@ class OratoryVoiceSimulationTest {
 
     private val speaker = device(AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, 1)
     private val earpiece = device(AudioDeviceInfo.TYPE_BUILTIN_EARPIECE, 2)
-    private val builtInMic = device(AudioDeviceInfo.TYPE_BUILTIN_MIC, 3)
+    private val builtInMic = device(AudioDeviceInfo.TYPE_BUILTIN_MIC, 3, source = true)
     private val wiredOut = device(AudioDeviceInfo.TYPE_WIRED_HEADSET, 10)
-    private val wiredIn = device(AudioDeviceInfo.TYPE_WIRED_HEADSET, 11)
+    private val wiredIn = device(AudioDeviceInfo.TYPE_WIRED_HEADSET, 11, source = true)
     private val headphones = device(AudioDeviceInfo.TYPE_WIRED_HEADPHONES, 12)
     private val usbOut = device(AudioDeviceInfo.TYPE_USB_HEADSET, 20)
-    private val usbIn = device(AudioDeviceInfo.TYPE_USB_HEADSET, 21)
+    private val usbIn = device(AudioDeviceInfo.TYPE_USB_HEADSET, 21, source = true)
     private val scoOut = device(AudioDeviceInfo.TYPE_BLUETOOTH_SCO, 30)
-    private val scoIn = device(AudioDeviceInfo.TYPE_BLUETOOTH_SCO, 31)
+    private val scoIn = device(AudioDeviceInfo.TYPE_BLUETOOTH_SCO, 31, source = true)
     private val a2dp = device(AudioDeviceInfo.TYPE_BLUETOOTH_A2DP, 32)
 
-    private fun device(type: Int, id: Int): AudioDeviceInfo {
+    /** [source] = microphone side (AudioPort.ROLE_SOURCE), otherwise an output (ROLE_SINK). */
+    private fun device(type: Int, id: Int, source: Boolean = false): AudioDeviceInfo {
         val info = AudioDeviceInfoBuilder.newBuilder().setType(type).build()
         val port = ReflectionHelpers.getField<Any>(info, "mPort")
         val handle = ReflectionHelpers.getField<Any>(port, "mHandle")
         ReflectionHelpers.setField(handle, "mId", id)
+        // setPreferredDevice() refuses a device whose role is not SOURCE (AudioRecord) or SINK (AudioTrack).
+        ReflectionHelpers.setField(port, "mRole", if (source) 1 else 2)
         return info
     }
 
