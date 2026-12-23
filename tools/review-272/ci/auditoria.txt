@@ -1,0 +1,15 @@
+# Catholic1 2.7.5 release candidate
+com.example.MassHeadingSlotTest
+com.example.VaticanInicioHeadingTest
+com.example.Question52DoctrineTest
+com.example.PreviewBuildNotDebuggableTest
+com.example.VoiceSettingsUiTest
+com.example.VoiceInventoryTest
+com.example.PiperVoiceSelectionTest
+com.example.MartyrologyTest
+com.example.OratoryMediaTest
+com.example.VoiceBufferTest
+com.example.VoicePlanTest
+com.example.VoiceLimiterTest
+com.example.ui.screens.OratoryVoiceSimulationTest
+com.example.ui.screens.OratoryVoiceDspAuditTest
