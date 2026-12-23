@@ -1,0 +1,4 @@
+# Supertonic voices on 2.7.4
+com.example.VoiceSettingsUiTest
+com.example.VoiceInventoryTest
+com.example.PiperVoiceSelectionTest

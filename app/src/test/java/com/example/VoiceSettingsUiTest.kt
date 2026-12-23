@@ -101,6 +101,9 @@ class VoiceSettingsUiTest {
             compose.onNodeWithTag("offline_voice_supertonic_pt").performClick()
             compose.onNodeWithTag("offline_voice_download").performScrollTo().performClick()
             compose.onNodeWithTag("supertonic_accept").assertIsDisplayed()
+            // OpenRAIL-M: the synthetic-voice notice and Supertone's copyright show before agreeing.
+            compose.onNodeWithTag("supertonic_notice").performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText("© 2026 Supertone Inc.", substring = true).assertExists()
             compose.onNodeWithText("Cerrar").performClick()
             compose.onNodeWithTag("voice_response_picker").performScrollTo().performClick()
             compose.onNodeWithText("Sharvard · Masculina").assertIsDisplayed()
