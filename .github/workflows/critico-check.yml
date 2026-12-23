@@ -129,17 +129,18 @@ jobs:
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Critico throwaway" -noprompt
           mkdir -p "$RUNNER_TEMP/out/emulator"
           # The distributed configuration (tools/hermes-preview.gradle) with the throwaway key: is it debuggable?
-          if ./gradlew $GRADLE_COMMON -I tools/hermes-preview.gradle :app:assembleDebug > "$RUNNER_TEMP/out/emulator/preview_build.log" 2>&1; then
-            cp app/build/outputs/apk/debug/*.apk "$RUNNER_TEMP/preview.apk"
-          else
-            echo "preview build failed" | tee -a "$RUNNER_TEMP/out/emulator/preview_build.log"
-            tail -60 "$RUNNER_TEMP/out/emulator/preview_build.log"
-          fi
-          aapt2="$(ls -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/*/aapt2 | sort -V | tail -1)"
-          [ -f "$RUNNER_TEMP/preview.apk" ] && { "$aapt2" dump badging "$RUNNER_TEMP/preview.apk" | grep -E "^package|debuggable" || true
-            "$aapt2" dump xmltree --file AndroidManifest.xml "$RUNNER_TEMP/preview.apk" | grep -iE "debuggable|profileable" || echo "no debuggable attribute"
-          } > "$RUNNER_TEMP/out/emulator/preview_manifest.txt" || true
+          # Packaging refuses any key but the owner's private one (by design), so stop at the merged manifest:
+          # that is where android:debuggable is decided.
+          ./gradlew $GRADLE_COMMON -I tools/hermes-preview.gradle :app:processDebugManifest > "$RUNNER_TEMP/out/emulator/preview_build.log" 2>&1 \
+            || echo "preview manifest build failed" | tee -a "$RUNNER_TEMP/out/emulator/preview_build.log"
+          find app/build/intermediates -path '*merged_manifest*' -name AndroidManifest.xml | while read -r m; do
+            echo "== $m"; grep -oE 'package="[^"]*"|android:debuggable="[^"]*"|android:versionName="[^"]*"|<profileable[^>]*>' "$m" || echo "no android:debuggable attribute"
+          done > "$RUNNER_TEMP/out/emulator/preview_manifest.txt"
           ./gradlew $GRADLE_COMMON :app:assembleDebug :app:assembleDebugAndroidTest
+          # Control: the ordinary debug build (without the preview script) on the same runner.
+          find app/build/intermediates -path '*merged_manifest*' -name AndroidManifest.xml | while read -r m; do
+            echo "== $m"; grep -oE 'package="[^"]*"|android:debuggable="[^"]*"' "$m" || echo "no android:debuggable attribute"
+          done > "$RUNNER_TEMP/out/emulator/control_manifest.txt"
           rm -f debug.keystore
           ls -l app/build/outputs/apk/debug/ app/build/outputs/apk/androidTest/debug/ | tee "$RUNNER_TEMP/out/emulator/apks.txt"
           stat -c '%n %s' app/build/outputs/apk/debug/*.apk >> "$RUNNER_TEMP/out/emulator/apks.txt"
