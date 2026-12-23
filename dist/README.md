@@ -2,6 +2,18 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.7.5
+
+[Descargar Catholic1 2.7.5](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.5/Catholic1-2.7.5.apk) · Código 104. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
+
+- **Lecturas de Misa.** Encabezados como «segunda carta» o «Second Book» ya no hacen pasar la primera lectura por la segunda, y en portugués ya no se pierde la primera lectura que empieza por «Início da…».
+- **Pregunta 52.** El carácter sacrificial de la Misa se presenta como doctrina de la Iglesia (Concilio de Trento, sesión XXII; Catecismo 1366-1367), en los tres idiomas.
+- **Voces sin conexión.** Diez voces Supertonic 3 (cinco femeninas y cinco masculinas, en español, inglés y portugués), con aviso de voz sintética y su licencia OpenRAIL-M.
+- **Privacidad.** La APK ya no es depurable: los datos del diario no se pueden copiar por cable.
+- **Mi oratorio.** El amplificador de voz trabaja con bloques y una cola más cortos (el retraso real falta medirlo en un teléfono), se detiene al momento si entra una llamada o cambian los auriculares, suena más limpio con ganancia alta y deja sonar la música y los efectos.
+
+[Auditoría](https://github.com/jaldps/Catholic-Hermes/blob/ext/critico-catholic1-272/docs/review/catholic1-2.7.2/README.md). Pendiente de prueba en teléfono físico, en especial el amplificador. La revisión de la pregunta 52 la hizo una IA: conviene que la lea alguien con formación teológica.
+
 ## Catholic1 2.7.4
 
 [Descargar Catholic1 2.7.4](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.4/Catholic1-2.7.4.apk) · Código 103. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
