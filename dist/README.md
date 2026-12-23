@@ -2,6 +2,15 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.7.4
+
+[Descargar Catholic1 2.7.4](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.4/Catholic1-2.7.4.apk) · Código 103. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
+
+- **Martirologio romano.** Los santos de cada día según el texto tradicional de 1960, íntegro, desde «Hoy en la Iglesia». En español, traducción propia del latín o la de Divinum Officium; en inglés y portugués, Divinum Officium. El latín se puede mostrar debajo.
+- **Mi oratorio.** Nueva opción «Usar el micrófono del teléfono», para escuchar tu voz con auriculares sin micrófono.
+
+[Informe](../docs/projects/catholic1-siguiente/AVANCE.md). Pendiente de prueba en teléfono físico.
+
 ## Catholic1 2.7.3
 
 [Descargar Catholic1 2.7.3](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.3/Catholic1-2.7.3.apk) · Código 102. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.

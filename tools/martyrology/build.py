@@ -11,11 +11,6 @@ entry; `own` marks an English text translated here.
 import json, pathlib, re
 HERE = pathlib.Path(__file__).parent
 OUT = HERE.parent.parent / "app/src/main/assets/martyrology"
-# Never shown, in any language. See docs/design/CATHOLIC1.md, «Martirologio».
-EXCLUDED = {
-    "03-24:Simeonis",      # Simon of Trent: blood libel; cult suppressed by the Church in 1965.
-    "11-09:Beryti-Syria",  # Image of Beirut: legend that accuses Jews of crucifying it.
-}
 # Divinum Officium words feast days in English for the evening before; the app shows them on the day itself.
 FIX_EN = {
     "07-16:Festum-Carmelo": ("Tomorrow is the Feast", "This day is the Feast"),
@@ -42,7 +37,6 @@ def tsv(name):
 src, es, en = json.loads((HERE / "divinum-officium.json").read_text("utf-8")), tsv("es.tsv"), tsv("en.tsv")
 months = {}
 for key, e in src.items():
-    if key in EXCLUDED: continue
     o = {"la": e["la"], "es": es[key], "pt": e["pt"]}
     if "es" in e: o["do"] = e["es"]
     if key in en: o["en"], o["own"] = en[key], True

@@ -275,7 +275,7 @@ Cada pantalla, con el banner de §5.1 y lo de debajo.
 6. «Hoy en la Iglesia»: del 17 al 23 de diciembre empieza con la antífona «Oh» del día, con su latín y acceso a las siete (decisión del dueño, 23-dic). Después, fecha con el punto litúrgico, celebración y «Liturgia del día» como fila. Le sigue la fila «Martirologio romano».
 7. «Más para hoy» y «Continuar mi oración».
 
-**Martirologio:** lector del día con la tarjeta de lectura estándar. En español, dos versiones con pestañas: «Traducción propia» (por defecto) y «Divinum Officium». El latín es optativo y va debajo de cada entrada. Siempre se avisa de que es un texto anterior a 1970 y se indica la procedencia. Las entradas excluidas se omiten en todas las versiones y se registran en `tools/martyrology/build.py`.
+**Martirologio:** lector del día con la tarjeta de lectura estándar. En español, dos versiones con pestañas: «Traducción propia» (por defecto) y «Divinum Officium». El latín es optativo y va debajo de cada entrada. Siempre se avisa de que es un texto anterior a 1970 y se indica la procedencia. El texto se muestra íntegro, sin omitir entradas (decisión del dueño, 23-dic).
 
 Sin accesos rápidos (decisión del dueño, 4-dic): Catecismo, Santos, Novenas y Confesión se alcanzan desde Orar, Leer, Mi camino y Explorar.
 

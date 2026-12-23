@@ -28,7 +28,7 @@ class MartyrologyTest {
                 }
             }
         }
-        assertEquals(3204, total)
+        assertEquals(3206, total)
     }
 
     /** Divinum Officium's English announces feasts the evening before; `build.py` moves them to the day itself. */
@@ -38,12 +38,11 @@ class MartyrologyTest {
         }
     }
 
-    @Test fun excludedEntriesAreAbsentInEveryVersion() {
-        fun all(month: Int, day: Int) = martyrology.forDate(CalendarDate(2026, month, day)).joinToString("\n") {
-            listOf(it.latin, it.text.es, it.text.en, it.text.pt, it.spanishAlternative).joinToString("\n")
-        }
-        assertTrue(Regex("Tridénti|Trento|Trent\\b").find(all(3, 24)) == null)
-        assertTrue(Regex("Berýti|Beirut|Berito|Beyrout|Berytus").find(all(11, 9)) == null)
+    /** Owner's decision (December 23, 2026): the 1960 text is shown whole, with no entry left out. */
+    @Test fun noEntryIsLeftOut() {
+        fun latin(month: Int, day: Int) = martyrology.forDate(CalendarDate(2026, month, day)).map { it.latin }
+        assertTrue(latin(3, 24).any { it.startsWith("Tridénti pássio sancti Simeónis") })
+        assertTrue(latin(11, 9).any { it.startsWith("Berýti, in Sýria") })
     }
 
     @Test fun leapYearRepeatsTheSixthDayBeforeMarch() {
