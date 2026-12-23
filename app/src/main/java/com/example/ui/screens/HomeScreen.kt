@@ -161,6 +161,10 @@ fun HomeScreen(
     onNavigateToPrayers: () -> Unit,
     /** Opens the season's Marian prayer (Angelus, or Regina Caeli in Eastertide) in the prayer reader. */
     onNavigateToAngelus: () -> Unit = onNavigateToPrayers,
+    /** The «O» antiphon of the day, December 17 to 23; null the rest of the year. */
+    adventAntiphon: com.example.data.liturgy.AdventAntiphon? = null,
+    /** Opens the seven antiphons in the prayer reader. */
+    onOpenAdventAntiphons: () -> Unit = onNavigateToPrayers,
     /** Opens Orar › Mañana on the morning ritual. */
     onNavigateToMorningPrayers: () -> Unit = {},
     onNavigateToChaplet: () -> Unit = {},
@@ -489,6 +493,10 @@ fun HomeScreen(
         // The liturgical day once: season card opens the calendar, liturgy row opens the Missal.
         item {
             AppSectionHeader(title = strings("Hoy en la Iglesia", "Today in the Church", "Hoje na Igreja"), modifier = Modifier.testTag("home_church_today_heading"))
+            if (adventAntiphon != null) {
+                AdventAntiphonCard(adventAntiphon, currentLanguage, onOpenAdventAntiphons)
+                Spacer(Modifier.height(if (homeLandscape) ClusterGap else 8.dp))
+            }
             if (!homeLandscape) { SeasonCard()
             Spacer(Modifier.height(8.dp)) }
             if (homeLandscape) {
@@ -789,6 +797,43 @@ fun HomeScreen(
 }
 
 // ============================================================ small pieces
+
+/** The antiphon of the day at the head of «Hoy en la Iglesia». Navy capsules: the gold action belongs to the first step above. */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+@Composable
+private fun AdventAntiphonCard(antiphon: com.example.data.liturgy.AdventAntiphon, language: AppLanguage, onOpen: () -> Unit) {
+    val design = LocalAppDesign.current
+    val styles = LocalAppTextStyles.current
+    val palette = design.palette
+    fun pick(es: String, en: String, pt: String) = when (language) { AppLanguage.ES -> es; AppLanguage.EN -> en; AppLanguage.PT -> pt }
+    var showLatin by rememberSaveable(antiphon.day) { mutableStateOf(false) }
+    AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("home_advent_antiphon")) {
+        Text(antiphon.title.get(language), style = styles.title2, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
+        Text(
+            pick("Antífona del ${antiphon.day} de diciembre", "Antiphon for December ${antiphon.day}", "Antífona de ${antiphon.day} de dezembro"),
+            style = styles.footnote, color = palette.textSecondary
+        )
+        Spacer(Modifier.height(10.dp))
+        Text(antiphon.text.get(language), style = styles.reading, color = palette.textPrimary,
+            modifier = Modifier.widthIn(max = design.spacing.readingMaxWidth))
+        if (showLatin) {
+            Spacer(Modifier.height(10.dp))
+            Text(antiphon.latin, style = styles.reading.copy(localeList = androidx.compose.ui.text.intl.LocaleList("la")),
+                color = palette.textSecondary,
+                modifier = Modifier.widthIn(max = design.spacing.readingMaxWidth).testTag("home_advent_antiphon_latin"))
+        }
+        Spacer(Modifier.height(14.dp))
+        androidx.compose.foundation.layout.FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            AppSecondaryCapsule(
+                label = if (showLatin) pick("Ocultar latín", "Hide Latin", "Ocultar latim") else pick("Ver latín", "Show Latin", "Ver latim"),
+                onClick = { showLatin = !showLatin }, tag = "home_advent_antiphon_toggle"
+            )
+            AppSecondaryCapsule(label = pick("Ver las siete", "See all seven", "Ver as sete"), onClick = onOpen, tag = "home_advent_antiphon_open")
+        }
+    }
+}
 
 /**
  * The one card-header pattern: the title (headline) on the left, its reference

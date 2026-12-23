@@ -272,7 +272,7 @@ Cada pantalla, con el banner de §5.1 y lo de debajo.
 3. **«Mis prácticas», arriba del todo (decisión del dueño, 30-nov):** el contador de §5.9, que abre Hábitos, y la fila «Tentaciones y victorias». Sin fila a Mi camino (mismo destino que el contador).
 4. **«Oración del momento», justo debajo (decisión del dueño, 4-dic):** dos filas, «Ahora · HH:MM» y «Después · HH:MM». Cada una abre su oración: el Ángelus (Regina Caeli en Pascua) en su lector, la Coronilla guiada, o Orar › Mañana / Noche.
 5. «Comienza aquí»: la tarjeta con el único botón principal. Desaparece cuando la persona completa los pasos.
-6. «Hoy en la Iglesia»: fecha con el punto litúrgico, celebración y «Liturgia del día» como fila.
+6. «Hoy en la Iglesia»: del 17 al 23 de diciembre empieza con la antífona «Oh» del día, con su latín y acceso a las siete (decisión del dueño, 23-dic). Después, fecha con el punto litúrgico, celebración y «Liturgia del día» como fila.
 7. «Más para hoy» y «Continuar mi oración».
 
 Sin accesos rápidos (decisión del dueño, 4-dic): Catecismo, Santos, Novenas y Confesión se alcanzan desde Orar, Leer, Mi camino y Explorar.
@@ -317,7 +317,7 @@ Los enlaces (Inicio, recordatorios) abren el segmento que toca, también la segu
 
 **Explorar**
 1. Búsqueda.
-2. «Descubre», una rejilla de 2×3 sin repetir nada.
+2. Dos rejillas de 2×2 (decisión del dueño, 23-dic): «Conocer la fe» (Catecismo, Doctrina, 101 preguntas, Planes de lectura) y «Vida de la Iglesia» (Santos, María y Jesús, Historia, Órdenes y oficios). Después, «Leer más» e «Iglesia cerca de ti».
 3. «Comienza aquí», solo si no está ya en Inicio.
 4. Ajustes.
 

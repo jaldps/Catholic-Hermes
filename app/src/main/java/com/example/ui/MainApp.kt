@@ -860,6 +860,8 @@ fun MainApp(
                             go(AppDestination.PRAYERS)
                         },
                         onNavigateToAngelus = { onOpenPrayer(SeasonalMarianPrayer.forDate(today).id) },
+                        adventAntiphon = remember(today) { com.example.data.liturgy.AdventAntiphons.forDate(today, repository.vaticanPrayers) },
+                        onOpenAdventAntiphons = { onOpenPrayer(com.example.data.liturgy.AdventAntiphons.PRAYER_ID) },
                         onNavigateToMorningPrayers = openMorningPrayers,
                         onNavigateToChaplet = {
                             openRosary(1)

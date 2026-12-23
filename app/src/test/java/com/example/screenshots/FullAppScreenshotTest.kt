@@ -797,13 +797,22 @@ class FullAppScreenshotTest {
                             }
                         }
                         // «Más para hoy» open on the saint of the day and «También hoy» (pass -Pshots.date for a day with world saints).
-                        AppDestination.HOME -> if (!landscape) detail("saint_today") {
-                            compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("today_more_toggle"))
-                            compose.onNodeWithTag("today_more_toggle").performClick(); compose.waitForIdle()
-                            val target = if (compose.onAllNodesWithTag("home_also_today", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() ||
-                                runCatching { compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("home_also_today")) }.isSuccess) "home_also_today" else "saint_of_the_day_card"
-                            compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag(target))
-                            compose.waitForIdle()
+                        AppDestination.HOME -> if (!landscape) {
+                            // The «O» antiphon of the day (December 17 to 23), with its Latin open.
+                            if (com.example.data.liturgy.AdventAntiphons.isAntiphonDay(date)) detail("antiphon") {
+                                compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("home_advent_antiphon_toggle"))
+                                compose.onNodeWithTag("home_advent_antiphon_toggle").performClick(); compose.waitForIdle()
+                                compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("home_church_today_heading"))
+                                compose.waitForIdle()
+                            }
+                            detail("saint_today") {
+                                compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("today_more_toggle"))
+                                compose.onNodeWithTag("today_more_toggle").performClick(); compose.waitForIdle()
+                                val target = if (compose.onAllNodesWithTag("home_also_today", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() ||
+                                    runCatching { compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("home_also_today")) }.isSuccess) "home_also_today" else "saint_of_the_day_card"
+                                compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag(target))
+                                compose.waitForIdle()
+                            }
                         }
                         AppDestination.CONFESSION -> {
                             // The erase dialog needs a marked question; the details pass above captures it.

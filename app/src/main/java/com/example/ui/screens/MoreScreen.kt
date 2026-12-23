@@ -115,6 +115,8 @@ private val StudyTags = listOf(
     "nav_catechism", "nav_study_doctrine", "nav_study_mary_jesus",
     "nav_study_history", "nav_questions", "nav_study_orders", "nav_saints"
 )
+/** The half of [StudyTags] about the Church's life; the rest, and the reading plans, are about knowing the faith. */
+private val ChurchLifeTags = listOf("nav_saints", "nav_study_mary_jesus", "nav_study_history", "nav_study_orders")
 private val ChurchTodayTags = listOf("nav_parishes", "nav_pilgrimage", "nav_churches_news")
 private val SettingsTags = listOf("app_bar_theme_button", "font_settings_button", "settings_welcome_profile", "backup_entry", "app_update_entry", "error_report_entry", "calendar_rules_settings", "app_bar_lang_button", "preferences_recovery_settings")
 
@@ -160,7 +162,11 @@ fun MoreScreen(
     val known = (StudyTags + readMoreTags + ChurchTodayTags + SettingsTags + "nav_search").toSet()
     val study = StudyTags.mapNotNull { byTag[it] }
     val companionTile = byTag["nav_plans"].takeIf { study.size % 2 == 1 }
-    val discover = study + listOfNotNull(companionTile)
+    val churchLife = ChurchLifeTags.mapNotNull { byTag[it] }
+    val discoverGroups = listOf(
+        Triple("faith", pick("Conocer la fe", "Know the faith", "Conhecer a fé"), study - churchLife.toSet() + listOfNotNull(companionTile)),
+        Triple("church_life", pick("Vida de la Iglesia", "Life of the Church", "Vida da Igreja"), churchLife)
+    ).filter { it.third.isNotEmpty() }
     val readMore = readMoreTags.mapNotNull { byTag[it] }.filterNot { it == companionTile }
     val churchToday = ChurchTodayTags.mapNotNull { byTag[it] }
     val settings = SettingsTags.mapNotNull { byTag[it] }
@@ -202,7 +208,7 @@ fun MoreScreen(
     val modeFallback = if (design.isDark) pick("Oscuro", "Dark", "Escuro") else pick("Claro", "Light", "Claro")
 
     if (appIsLandscapePhone()) {
-        // Landscape phone (LANDSCAPE-B L1): search, beginner, Descubre tiles in 3 columns and Ajustes on the left;
+        // Landscape phone (LANDSCAPE-B L1): search, beginner, the two groups of tiles in 2 columns and Ajustes on the left;
         // Leer más, Iglesia cerca de ti and any other group on the right. Each column scrolls on its own.
         com.example.ui.design.AppFullWidth()
         AppEdgeToEdge()
@@ -217,7 +223,7 @@ fun MoreScreen(
             Row(Modifier.weight(1f).fillMaxWidth()) {
                 Column(Modifier.weight(0.46f).fillMaxHeight().verticalScroll(rememberScrollState()).padding(start = 8.dp, bottom = safeBottom + 16.dp)) {
                   LandscapeGutter {
-                    AppSectionHeader(pick("Descubre", "Discover", "Descubra"))
+                    Spacer(Modifier.height(12.dp))
                     if (search != null) Box(Modifier.testTag("more_search_landscape")) {
                         EntryGroup(listOf(search), currentLanguage, modeFallback)
                     }
@@ -227,16 +233,18 @@ fun MoreScreen(
                             EntryGroup(listOf(beginnerEntry), currentLanguage, modeFallback)
                         }
                     }
-                    Spacer(Modifier.height(8.dp))
-                    AppGrid(discover, columns = 3, spacing = 8.dp, minCell = 88.dp) { entry, m ->
-                        val info = studyCardInfo(entry.tag, currentLanguage)
-                        LandscapeTile(
-                            label = info?.title ?: entry.title,
-                            icon = entry.icon ?: AppIcons.pair(entry.iconSlot).first,
-                            onClick = entry.onOpen,
-                            modifier = m,
-                            tag = entry.tag
-                        )
+                    discoverGroups.forEach { (_, title, entries) ->
+                        AppSectionHeader(title)
+                        AppGrid(entries, columns = 2, spacing = 8.dp, minCell = 88.dp) { entry, m ->
+                            val info = studyCardInfo(entry.tag, currentLanguage)
+                            LandscapeTile(
+                                label = info?.title ?: entry.title,
+                                icon = entry.icon ?: AppIcons.pair(entry.iconSlot).first,
+                                onClick = entry.onOpen,
+                                modifier = m,
+                                tag = entry.tag
+                            )
+                        }
                     }
                   }
                 }
@@ -308,17 +316,19 @@ fun MoreScreen(
             }
             Spacer(Modifier.height(design.spacing.cardGap))
         }
-        header("discover", pick("Descubre", "Discover", "Descubra"))
-        item(key = "more_discover_grid") {
-            AppGrid(discover, columns = 2, spacing = 12.dp) { entry, m ->
-                val info = studyCardInfo(entry.tag, currentLanguage)
-                AppCategoryTile(
-                    label = info?.title ?: entry.title,
-                    icon = entry.icon ?: AppIcons.pair(entry.iconSlot).first,
-                    onClick = entry.onOpen,
-                    modifier = m,
-                    tag = entry.tag
-                )
+        discoverGroups.forEach { (key, title, entries) ->
+            header(key, title)
+            item(key = "more_discover_$key") {
+                AppGrid(entries, columns = 2, spacing = 12.dp) { entry, m ->
+                    val info = studyCardInfo(entry.tag, currentLanguage)
+                    AppCategoryTile(
+                        label = info?.title ?: entry.title,
+                        icon = entry.icon ?: AppIcons.pair(entry.iconSlot).first,
+                        onClick = entry.onOpen,
+                        modifier = m,
+                        tag = entry.tag
+                    )
+                }
             }
         }
         if (readMore.isNotEmpty()) {

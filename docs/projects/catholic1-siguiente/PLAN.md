@@ -1,6 +1,6 @@
 # Catholic1 · Plan para la siguiente gran versión (borrador)
 
-> Borrador para Jose, 22 de diciembre de 2026. Base: Catholic1 2.7.2 (código 101). Nada de esto está programado.
+> Borrador para Jose, 22 de diciembre de 2026. Base: Catholic1 2.7.2 (código 101). Decisiones aprobadas el 23 de diciembre. Lo hecho está en [AVANCE.md](AVANCE.md).
 
 ## Qué se revisó
 
@@ -67,7 +67,7 @@ Cada fase pasa por capturas y por un crítico independiente, y se publica solo c
 - **ParishSOFT, Ministry Brands y similares:** programas de gestión para parroquias. No los necesitamos.
 - **mountoliveacademy.org:** hoy es una web de apuestas. No hay que enlazarla.
 
-## Decisiones de Jose
+## Decisiones de Jose (23-dic: sí a las cuatro)
 
 1. **¿Se admiten mapas y piezas nuevas?** El plan anterior los excluía, y `05-verificacion.md` pide que un mapa sea de dominio público o CC0. El atlas usa datos CC BY 4.0. Recomiendo admitir esa excepción, con los créditos de Christian Pure y OpenBible.info a la vista.
 2. **¿Cuánta forma tradicional?** El martirologio disponible sigue el calendario antiguo. Recomiendo mostrarlo con esa etiqueta y dejar el Misal de 1962 y el Oficio para después.
