@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MercyNovenaInvitationTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:14:28.952Z" hostname="runnervmee2he" time="5.113">
+  <properties/>
+  <testcase name="allIntentionTextsEndBeforeTheWrittenChaplet" classname="com.example.MercyNovenaInvitationTest" time="2.68"/>
+  <testcase name="lateVoluntaryStartIsFreeAndNeverReminded" classname="com.example.MercyNovenaInvitationTest" time="0.045"/>
+  <testcase name="combinedDayFollowsCalendarUnlessThereIsAnUnfinishedCycle" classname="com.example.MercyNovenaInvitationTest" time="0.041"/>
+  <testcase name="existingProgressIsLeftAsItIsAndNobodyIsAskedToStartAgain" classname="com.example.MercyNovenaInvitationTest" time="1.763"/>
+  <testcase name="aLateAlarmOnGoodFridayItselfStillRingsThatDay" classname="com.example.MercyNovenaInvitationTest" time="0.043"/>
+  <testcase name="aChoiceWhoseMomentPassedIsSpentAndNeverRingsLate" classname="com.example.MercyNovenaInvitationTest" time="0.034"/>
+  <testcase name="choosingSetsOneAlarmOnGoodFridayAndCancellingRemovesIt" classname="com.example.MercyNovenaInvitationTest" time="0.041"/>
+  <testcase name="theWindowShownMovesOnOnlyAfterItsLastDay" classname="com.example.MercyNovenaInvitationTest" time="0.043"/>
+  <testcase name="onGoodFridayTheReminderPutsThePassionFirstOpensTheOverviewAndIsSpent" classname="com.example.MercyNovenaInvitationTest" time="0.132"/>
+  <testcase name="twoYearsWithDifferentEasterDatesFollowGoodFridayToTheEveOfDivineMercySunday" classname="com.example.MercyNovenaInvitationTest" time="0.03"/>
+  <testcase name="nothingIsStoredOrScheduledWithoutTheExplicitChoice" classname="com.example.MercyNovenaInvitationTest" time="0.031"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

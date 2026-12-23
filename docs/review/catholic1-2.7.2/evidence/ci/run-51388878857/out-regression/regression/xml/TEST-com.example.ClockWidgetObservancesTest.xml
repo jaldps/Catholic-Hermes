@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ClockWidgetObservancesTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:11:56.553Z" hostname="runnervmee2he" time="5.027">
+  <properties/>
+  <testcase name="compactUsesTheInlinePill" classname="com.example.ClockWidgetObservancesTest" time="3.828"/>
+  <testcase name="novenaAloneTakesTheNoticeAtStandardHeight" classname="com.example.ClockWidgetObservancesTest" time="0.236"/>
+  <testcase name="observanceAndNovenaBothShowWhenTall" classname="com.example.ClockWidgetObservancesTest" time="0.119"/>
+  <testcase name="lentenFridayShowsAbstinence" classname="com.example.ClockWidgetObservancesTest" time="0.078"/>
+  <testcase name="ashWednesdayShowsFastAndAbstinence" classname="com.example.ClockWidgetObservancesTest" time="0.07"/>
+  <testcase name="wordingInEveryLanguage" classname="com.example.ClockWidgetObservancesTest" time="0.3"/>
+  <testcase name="sundayShowsSundayMassOnce" classname="com.example.ClockWidgetObservancesTest" time="0.149"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.OnboardingCatalogTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:15:53.492Z" hostname="runnervmee2he" time="0.539">
+  <properties/>
+  <testcase name="theRouteComesFromTheTargetNeverFromTheTranslatedTitle" classname="com.example.OnboardingCatalogTest" time="0.376"/>
+  <testcase name="absorbedDestinationsStillResolveToTheirMyPathSection" classname="com.example.OnboardingCatalogTest" time="0.004"/>
+  <testcase name="theOurFatherAndTodaysGospelCarryTypedTargetsAndEveryOtherSuggestionOpensItsScreen" classname="com.example.OnboardingCatalogTest" time="0.009"/>
+  <testcase name="malformedOrUnavailableContentReturnsNullWithoutInventedText" classname="com.example.OnboardingCatalogTest" time="0.013"/>
+  <testcase name="aSuccessfulLoadIsKeptAndAFailedOneStaysRetryable" classname="com.example.OnboardingCatalogTest" time="0.003"/>
+  <testcase name="orderingPutsTheChosenTimeFirstThenShorterThenLongerWithoutDroppingAny" classname="com.example.OnboardingCatalogTest" time="0.001"/>
+  <testcase name="theCatalogValidatorFindsEveryPrayerTargetInThePrayerCatalogAndReportsOneThatIsNot" classname="com.example.OnboardingCatalogTest" time="0.085"/>
+  <testcase name="aMalformedTargetMakesTheCatalogUnavailableRatherThanGuessing" classname="com.example.OnboardingCatalogTest" time="0.019"/>
+  <testcase name="reviewedAssetLoadsThreeProfilesWithValidDestinationsInThreeLanguages" classname="com.example.OnboardingCatalogTest" time="0.008"/>
+  <testcase name="everyProfileKeepsAllItsSuggestionsForEveryTime" classname="com.example.OnboardingCatalogTest" time="0.002"/>
+  <testcase name="homeShowsAtMostThreeAndNeverPointsAtItself" classname="com.example.OnboardingCatalogTest" time="0.004"/>
+  <testcase name="anOldSuggestionWithoutATargetStillParsesAndStillOpensItsScreen" classname="com.example.OnboardingCatalogTest" time="0.005"/>
+  <testcase name="returningWithTenMinutesLeadsWithTenThenFiveThenTwo" classname="com.example.OnboardingCatalogTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.VoiceSettingsUiTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:11:28.208Z" hostname="runnervmee2he" time="7.679">
+  <properties/>
+  <testcase name="offlineVoicePackCard" classname="com.example.VoiceSettingsUiTest" time="6.952"/>
+  <testcase name="lumenShowsVoiceSection" classname="com.example.VoiceSettingsUiTest" time="0.257"/>
+  <testcase name="sanctuaryShowsVoiceSection" classname="com.example.VoiceSettingsUiTest" time="0.206"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

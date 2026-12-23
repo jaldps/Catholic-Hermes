@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.GlobalSearchIndexTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:13:05.914Z" hostname="runnervmee2he" time="5.065">
+  <properties/>
+  <testcase name="psalmReferenceResolvesToTheVulgateChapterOfTheBundledEdition" classname="com.example.GlobalSearchIndexTest" time="2.328"/>
+  <testcase name="wordsMatchFromTheirStartNotInTheMiddle" classname="com.example.GlobalSearchIndexTest" time="0.644"/>
+  <testcase name="saintsOfTheWorldAreSaintsWithTheirCountry" classname="com.example.GlobalSearchIndexTest" time="0.462"/>
+  <testcase name="indexIsBuiltInOtherLanguagesAndNeverLoadsNovenaBodies" classname="com.example.GlobalSearchIndexTest" time="0.147"/>
+  <testcase name="generalCalendarSaintsKeepTheirDatesTogetherInSearch" classname="com.example.GlobalSearchIndexTest" time="0.217"/>
+  <testcase name="englishGeneralCalendarSaintsKeepTheirDatesTogetherInSearch" classname="com.example.GlobalSearchIndexTest" time="0.136"/>
+  <testcase name="otherReferencesAreRecognised" classname="com.example.GlobalSearchIndexTest" time="0.049"/>
+  <testcase name="catechismMatchesOnlyIndexHeadingsAndHasNoBodySnippet" classname="com.example.GlobalSearchIndexTest" time="0.096"/>
+  <testcase name="shortQueriesFindNothingAndEachGroupIsCapped" classname="com.example.GlobalSearchIndexTest" time="0.133"/>
+  <testcase name="buildTimeIsReported" classname="com.example.GlobalSearchIndexTest" time="0.165"/>
+  <testcase name="phraseWithNonBreakingSpacesMatchesTheExactFoldedDate" classname="com.example.GlobalSearchIndexTest" time="0.026"/>
+  <testcase name="mariaMatchesMariaWithAccentsAndAnyCase" classname="com.example.GlobalSearchIndexTest" time="0.101"/>
+  <testcase name="bibleTextSearchIsAccentInsensitiveAndLimited" classname="com.example.GlobalSearchIndexTest" time="0.235"/>
+  <testcase name="oneQueryPerTypeFindsItsItem" classname="com.example.GlobalSearchIndexTest" time="0.085"/>
+  <system-out><![CDATA[T-030 search index: 1210 entries in 60 ms (ES, Robolectric JVM)
+T-030 entries by type: {PRAYER=156, NOVENA=264, SAINT=271, DEVOTION=93, QUESTION=101, COURSE=40, CATECHISM=123, ORDER=157, PLAN=2, SECTION=3}
+T-030 search: 0.814446 ms per query
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

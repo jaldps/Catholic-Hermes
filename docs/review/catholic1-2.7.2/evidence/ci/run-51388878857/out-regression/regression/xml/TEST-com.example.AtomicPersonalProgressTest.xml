@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.AtomicPersonalProgressTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:10:48.196Z" hostname="runnervmee2he" time="4.805">
+  <properties/>
+  <testcase name="failedCommandCanBeRetriedWithoutCancellingTheQueue" classname="com.example.AtomicPersonalProgressTest" time="2.45"/>
+  <testcase name="firstRecordedDayPreservesRestoredStartDateEvenWithoutPriorRows" classname="com.example.AtomicPersonalProgressTest" time="1.547"/>
+  <testcase name="idempotentDayWritesKeepAllDaysAndCompletionMetadataInOneTransaction" classname="com.example.AtomicPersonalProgressTest" time="0.276"/>
+  <testcase name="editingImportedDaysDoesNotInventAnUnknownStartDate" classname="com.example.AtomicPersonalProgressTest" time="0.048"/>
+  <testcase name="concurrentHabitRequestsCannotDuplicateAHabitDate" classname="com.example.AtomicPersonalProgressTest" time="0.146"/>
+  <testcase name="undoLastDayClearsStartDateAndNextMarkBeginsANewPeriod" classname="com.example.AtomicPersonalProgressTest" time="0.055"/>
+  <testcase name="importPreservesIntentionDatesAndLongDaysAndResetDoesNotResurrectThem" classname="com.example.AtomicPersonalProgressTest" time="0.053"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

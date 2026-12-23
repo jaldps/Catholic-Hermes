@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.CrossReferenceTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:12:31.227Z" hostname="runnervmee2he" time="4.529">
+  <properties/>
+  <testcase name="referenceLabelsAreLocalized" classname="com.example.CrossReferenceTest" time="3.121"/>
+  <testcase name="johnThreeSixteenIsRichAndPreviewed" classname="com.example.CrossReferenceTest" time="0.256"/>
+  <testcase name="bibleLineCoversTheWholeCanon" classname="com.example.CrossReferenceTest" time="0.095"/>
+  <testcase name="shepherdPsalmUsesVulgateNumbering" classname="com.example.CrossReferenceTest" time="0.325"/>
+  <testcase name="miserereTitleVersesAreSkipped" classname="com.example.CrossReferenceTest" time="0.282"/>
+  <testcase name="genesisOneOneReachesJohnOne" classname="com.example.CrossReferenceTest" time="0.222"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

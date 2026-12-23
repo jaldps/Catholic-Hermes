@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.VoiceInventoryTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:11:22.369Z" hostname="runnervmee2he" time="3.924">
+  <properties/>
+  <testcase name="downloadProgressRebuildsNothingAndTheInstalledVoiceIsSeen" classname="com.example.VoiceInventoryTest" time="3.017"/>
+  <testcase name="piperLeaderWithAndroidResponseAndTheReverse" classname="com.example.VoiceInventoryTest" time="0.145"/>
+  <testcase name="aDecadeOfStepsChecksNoFile" classname="com.example.VoiceInventoryTest" time="0.172"/>
+  <testcase name="oneAndroidVoiceReadsBothHalves" classname="com.example.VoiceInventoryTest" time="0.049"/>
+  <testcase name="aVoiceBeingRemovedOrRemovedIsNeverChosen" classname="com.example.VoiceInventoryTest" time="0.059"/>
+  <testcase name="twoSharvardSpeakersShareOnePack" classname="com.example.VoiceInventoryTest" time="0.057"/>
+  <testcase name="sharedDownloadRejectsPartialFilesAndPublishesProgressAcrossLanguages" classname="com.example.VoiceInventoryTest" time="0.043"/>
+  <testcase name="theSwitchChecksTheFilesAtEveryChoiceAgain" classname="com.example.VoiceInventoryTest" time="0.044"/>
+  <testcase name="twoPacksAlternateLeaderAndResponse" classname="com.example.VoiceInventoryTest" time="0.042"/>
+  <testcase name="preparingDuringTheChimeIsOffByDefaultAndPlaysNothingWhenOn" classname="com.example.VoiceInventoryTest" time="0.067"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

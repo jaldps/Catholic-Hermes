@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.StudyJourneyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:18:19.549Z" hostname="runnervmee2he" time="11.913">
+  <properties/>
+  <testcase name="answersAndUnsavedNotesSurviveCatechismRoundTrip" classname="com.example.StudyJourneyTest" time="9.462"/>
+  <testcase name="draftSurvivesCourseBackAndIsPersistedWithoutCompletingLesson" classname="com.example.StudyJourneyTest" time="1.257"/>
+  <testcase name="continuingSavesNotesWithoutFalselyCompletingLesson" classname="com.example.StudyJourneyTest" time="0.949"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

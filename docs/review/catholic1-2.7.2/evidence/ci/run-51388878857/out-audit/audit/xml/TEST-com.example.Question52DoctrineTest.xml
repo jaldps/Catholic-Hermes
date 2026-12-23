@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.Question52DoctrineTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:11:17.824Z" hostname="runnervmee2he" time="0.031">
+  <properties/>
+  <testcase name="theMemorialMakesTheEventPresentNotOnlyItsMeaning" classname="com.example.Question52DoctrineTest" time="0.022"/>
+  <testcase name="noPartCallsItATheologicalInterpretation" classname="com.example.Question52DoctrineTest" time="0.006"/>
+  <testcase name="clarificationStatesItAsDoctrineInEveryLanguage" classname="com.example.Question52DoctrineTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

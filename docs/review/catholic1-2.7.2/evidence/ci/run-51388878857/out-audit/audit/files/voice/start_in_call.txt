@@ -1,0 +1,1 @@
+statuses=[busy] recorderStarted=0

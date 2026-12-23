@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MyPathUiTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:14:47.895Z" hostname="runnervmee2he" time="17.815">
+  <properties/>
+  <testcase name="oldDestinationsAreLinksIntoTheMatchingSection" classname="com.example.MyPathUiTest" time="8.822"/>
+  <testcase name="threeActiveNovenasAreAllReachableAndASuspendedOneIsNotOffered" classname="com.example.MyPathUiTest" time="0.765"/>
+  <testcase name="searchSectionsHabitsAndSpiritualLifeLandInTheirSection" classname="com.example.MyPathUiTest" time="2.321"/>
+  <testcase name="aHabitsDeepLinkSelectsTheMyPathTab" classname="com.example.MyPathUiTest" time="0.53"/>
+  <testcase name="myPathIsAFifthTabAndTappingItAgainReturnsToTheHub" classname="com.example.MyPathUiTest" time="0.666"/>
+  <testcase name="todaySummaryShowsHabitsFidelityPlanAndNovenaAndEachRowOpensItsPlace" classname="com.example.MyPathUiTest" time="1.376"/>
+  <testcase name="summaryWithNothingStartedHasOnlyHabitsAndAGentleFidelityLine" classname="com.example.MyPathUiTest" time="0.522"/>
+  <testcase name="temptationsSectionBacksStraightToTheHubAndConfessionIsOneTapFromIt" classname="com.example.MyPathUiTest" time="1.28"/>
+  <testcase name="practiceOpenedFromTheListReturnsToTheListThenTheHub" classname="com.example.MyPathUiTest" time="0.871"/>
+  <testcase name="theHubHasExactlyOneRowToHabits" classname="com.example.MyPathUiTest" time="0.437"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.BackupCoreTest" tests="28" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:10:53.668Z" hostname="runnervmee2he" time="22.603">
+  <properties/>
+  <testcase name="firstMonthSeriesCanRestartOrRestoreCorruptLocalValueIndependently" classname="com.example.BackupCoreTest" time="5.201"/>
+  <testcase name="preferenceFailureRollsBackRoomAndAllPreviouslyWrittenPreferences" classname="com.example.BackupCoreTest" time="0.911"/>
+  <testcase name="replaceClearsPortablePreferenceGroupsAbsentFromTheFile" classname="com.example.BackupCoreTest" time="0.759"/>
+  <testcase name="portablePbkdf2MatchesPublishedVectorAndJcaWithUnicodePasswords" classname="com.example.BackupCoreTest" time="0.042"/>
+  <testcase name="migratedChapletPositionSurvivesAnEncryptedBackup" classname="com.example.BackupCoreTest" time="0.685"/>
+  <testcase name="canonicalDaysPreservesHistoricalFlagWhenIndexIsUnavailable" classname="com.example.BackupCoreTest" time="0.039"/>
+  <testcase name="canonicalCompletionUsesOnlyIndexDayNumbersIncludingSuspendedHistory" classname="com.example.BackupCoreTest" time="0.071"/>
+  <testcase name="incompleteLegacyMaskAndExplicitIncompleteLongRowsDoNotCertifyCompletion" classname="com.example.BackupCoreTest" time="0.06"/>
+  <testcase name="firstMonthSeriesRoundTripAndMergeNeverCombineDifferentRuns" classname="com.example.BackupCoreTest" time="0.718"/>
+  <testcase name="collidingCustomHabitsAreRemappedTogetherWithTheirLogsOnlyOnce" classname="com.example.BackupCoreTest" time="0.726"/>
+  <testcase name="wrongPasswordAndDamagedFileNeverChangeData" classname="com.example.BackupCoreTest" time="1.002"/>
+  <testcase name="interruptedCrossStoreCommitRecoversOldPreferencesUnlessRoomCommitted" classname="com.example.BackupCoreTest" time="0.074"/>
+  <testcase name="formatAndWorkFactorAreBoundedBeforeKeyDerivationAndMetadataIsAuthenticated" classname="com.example.BackupCoreTest" time="1.229"/>
+  <testcase name="complementaryNovenaBackupsRecalculateCompletionWithoutLosingHistory" classname="com.example.BackupCoreTest" time="0.665"/>
+  <testcase name="firstMonthSeriesRejectsMalformedBackupAndOldBackupsHaveNoSeries" classname="com.example.BackupCoreTest" time="0.657"/>
+  <testcase name="legacyLongCompletionSurvivesPreviewReplaceMergeAndExportWithoutInventingDays" classname="com.example.BackupCoreTest" time="1.444"/>
+  <testcase name="firstMonthSeriesIndependentDevicesKeepLongerUnbrokenProgress" classname="com.example.BackupCoreTest" time="1.379"/>
+  <testcase name="unknownFirstMonthPracticeIsOpaqueInBackup" classname="com.example.BackupCoreTest" time="0.621"/>
+  <testcase name="theWelcomeProfileAndTimeTravelInTheBackupAndMergeKeepsTheFurthestStep" classname="com.example.BackupCoreTest" time="0.936"/>
+  <testcase name="combiningCollidingIdsKeepsBothNotesAndIsIdempotent" classname="com.example.BackupCoreTest" time="0.71"/>
+  <testcase name="canonicalizationRejectsInvalidDaysAndDuplicateKeysBeforeNormalization" classname="com.example.BackupCoreTest" time="0.034"/>
+  <testcase name="canonicalDaysRejectsOverflowAfterExpandingMasksOrCreatingParents" classname="com.example.BackupCoreTest" time="0.196"/>
+  <testcase name="answeredJournalUpdatesMergeIntoTheSameNaturalEntryAndMalformedPreferenceTypesAreRejected" classname="com.example.BackupCoreTest" time="0.725"/>
+  <testcase name="everyTableAndPortablePreferenceRoundTripsWithoutCachesOrSecrets" classname="com.example.BackupCoreTest" time="0.714"/>
+  <testcase name="replacingRemovesOldRowsAndRestoresNotesAndPreferences" classname="com.example.BackupCoreTest" time="0.745"/>
+  <testcase name="orphanNovenaDaysAcquireParentsWithoutInventingDatesInPreviewAndRestore" classname="com.example.BackupCoreTest" time="1.046"/>
+  <testcase name="legacyBitmaskAndDaysBeyond31RemainPortableWithoutExportingMigrationTables" classname="com.example.BackupCoreTest" time="0.65"/>
+  <testcase name="damagedSaturdayWithWrongTypeHasItsOwnExportErrorAndCanBeReplaced" classname="com.example.BackupCoreTest" time="0.328"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

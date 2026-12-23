@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MassReadingSelectionTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:14:14.212Z" hostname="runnervmee2he" time="0.126">
+  <properties/>
+  <testcase name="bibleLinksRespectTheSourceAndEditionPsalmNumbering" classname="com.example.MassReadingSelectionTest" time="0.078"/>
+  <testcase name="responseFromAnotherLiveSourceComesBeforeTheChosenCache" classname="com.example.MassReadingSelectionTest" time="0.001"/>
+  <testcase name="wholeApiEditionAndOfflineFallbackRetainTheirOwnOrder" classname="com.example.MassReadingSelectionTest" time="0.0"/>
+  <testcase name="bibleLinksOpenTheFirstCitedVerseEvenWhenTheMassTextIsMissing" classname="com.example.MassReadingSelectionTest" time="0.022"/>
+  <testcase name="sundayRequiresSecondReadingAndCitationsDoNotInventVerseParts" classname="com.example.MassReadingSelectionTest" time="0.002"/>
+  <testcase name="differentCelebrationsAndShortFormsAreDistinguishedByGospel" classname="com.example.MassReadingSelectionTest" time="0.001"/>
+  <testcase name="compatibleProviderSuppliesOnlyMissingReading" classname="com.example.MassReadingSelectionTest" time="0.002"/>
+  <testcase name="mixedKeepsVaticanReadingsAndTakesOnlyThePsalmOfTheSameMass" classname="com.example.MassReadingSelectionTest" time="0.004"/>
+  <testcase name="knownConflictsOrUnverifiedOverlapKeepTheSelectedCelebration" classname="com.example.MassReadingSelectionTest" time="0.01"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MercyNovenaInvitationUiTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:14:34.752Z" hostname="runnervmee2he" time="6.859">
+  <properties/>
+  <testcase name="lastDayPortuguese" classname="com.example.MercyNovenaInvitationUiTest" time="5.755"/>
+  <testcase name="aLateVoluntaryStartOnlyOpensTheNovenaWithoutMarkingAnything" classname="com.example.MercyNovenaInvitationUiTest" time="0.115"/>
+  <testcase name="goodFridaySpanish" classname="com.example.MercyNovenaInvitationUiTest" time="0.121"/>
+  <testcase name="beforeGoodFridayEnglish" classname="com.example.MercyNovenaInvitationUiTest" time="0.118"/>
+  <testcase name="thePersonsPressStoresTheReminderAndTheirCancelRemovesIt" classname="com.example.MercyNovenaInvitationUiTest" time="0.248"/>
+  <testcase name="onGoodFridayThePassionComesFirstAndNoReminderIsOffered" classname="com.example.MercyNovenaInvitationUiTest" time="0.095"/>
+  <testcase name="beforeGoodFridayTheChoiceIsOfferedAndNothingIsChosenByShowingIt" classname="com.example.MercyNovenaInvitationUiTest" time="0.093"/>
+  <testcase name="aChosenReminderShowsItsDayAndHourAndCanBeCancelled" classname="com.example.MercyNovenaInvitationUiTest" time="0.092"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

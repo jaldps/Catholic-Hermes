@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.SaintsWorldCatalogTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:17:42.305Z" hostname="runnervmee2he" time="0.449">
+  <properties/>
+  <testcase name="missingOrMalformedWorldFilesLeaveTheCatalogWorking" classname="com.example.SaintsWorldCatalogTest" time="0.339"/>
+  <testcase name="webSourcesAreNamedBySiteAndNumberedWhenRepeated" classname="com.example.SaintsWorldCatalogTest" time="0.009"/>
+  <testcase name="canonizationAndSubtitleReadInEachLanguage" classname="com.example.SaintsWorldCatalogTest" time="0.02"/>
+  <testcase name="bundledFilesLoadWithoutRepeatingCalendarKeys" classname="com.example.SaintsWorldCatalogTest" time="0.071"/>
+  <testcase name="worldSaintsStayOutOfTheGeneralCalendar" classname="com.example.SaintsWorldCatalogTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

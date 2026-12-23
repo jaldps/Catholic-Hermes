@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MyPathSummaryTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:14:47.270Z" hostname="runnervmee2he" time="0.056">
+  <properties/>
+  <testcase name="theDayOfACompletionIsReadInThePhonesCurrentZone" classname="com.example.MyPathSummaryTest" time="0.041"/>
+  <testcase name="dayThreeMarkedTodayIsRecognisedAndDayFourWaitsForTomorrow" classname="com.example.MyPathSummaryTest" time="0.001"/>
+  <testcase name="onlyStartedUnfinishedPlansAreInProgress" classname="com.example.MyPathSummaryTest" time="0.003"/>
+  <testcase name="completionTimesComeFromTheSnapshotWithoutTheMarkerRow" classname="com.example.MyPathSummaryTest" time="0.0"/>
+  <testcase name="habitsTodaySplitsDoneFromPendingInRuleOrder" classname="com.example.MyPathSummaryTest" time="0.0"/>
+  <testcase name="streakCountsBackFromTodayAndDoesNotBreakOnAnOpenDay" classname="com.example.MyPathSummaryTest" time="0.002"/>
+  <testcase name="aNovenaPrayedTodayDoesNotMonopoliseTheLead" classname="com.example.MyPathSummaryTest" time="0.002"/>
+  <testcase name="unmarkingFinishingAndReopeningRecalculateFromTheRecords" classname="com.example.MyPathSummaryTest" time="0.001"/>
+  <testcase name="threeActiveNovenasAreAllListedAndASuspendedOneKeepsItsDaysUnoffered" classname="com.example.MyPathSummaryTest" time="0.0"/>
+  <testcase name="irregularDaysGapsAndUndatedCompletionsUseTheRealNumbers" classname="com.example.MyPathSummaryTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

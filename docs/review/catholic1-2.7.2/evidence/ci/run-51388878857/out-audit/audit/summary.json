@@ -1,0 +1,144 @@
+{
+ "part": "audit",
+ "totals": {
+  "tests": 77,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0
+ },
+ "classes": [
+  {
+   "cls": "com.example.MartyrologyTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.873,
+   "file": "audit/xml/TEST-com.example.MartyrologyTest.xml"
+  },
+  {
+   "cls": "com.example.MassHeadingSlotTest",
+   "tests": 7,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.087,
+   "file": "audit/xml/TEST-com.example.MassHeadingSlotTest.xml"
+  },
+  {
+   "cls": "com.example.OratoryMediaTest",
+   "tests": 7,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.042,
+   "file": "audit/xml/TEST-com.example.OratoryMediaTest.xml"
+  },
+  {
+   "cls": "com.example.PiperVoiceSelectionTest",
+   "tests": 6,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.049,
+   "file": "audit/xml/TEST-com.example.PiperVoiceSelectionTest.xml"
+  },
+  {
+   "cls": "com.example.PreviewBuildNotDebuggableTest",
+   "tests": 1,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.022,
+   "file": "audit/xml/TEST-com.example.PreviewBuildNotDebuggableTest.xml"
+  },
+  {
+   "cls": "com.example.Question52DoctrineTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.031,
+   "file": "audit/xml/TEST-com.example.Question52DoctrineTest.xml"
+  },
+  {
+   "cls": "com.example.VaticanInicioHeadingTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 2.84,
+   "file": "audit/xml/TEST-com.example.VaticanInicioHeadingTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceBufferTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.033,
+   "file": "audit/xml/TEST-com.example.VoiceBufferTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceInventoryTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 3.924,
+   "file": "audit/xml/TEST-com.example.VoiceInventoryTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceLimiterTest",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.251,
+   "file": "audit/xml/TEST-com.example.VoiceLimiterTest.xml"
+  },
+  {
+   "cls": "com.example.VoicePlanTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.027,
+   "file": "audit/xml/TEST-com.example.VoicePlanTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceSettingsUiTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 7.679,
+   "file": "audit/xml/TEST-com.example.VoiceSettingsUiTest.xml"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceDspAuditTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.504,
+   "file": "audit/xml/TEST-com.example.ui.screens.OratoryVoiceDspAuditTest.xml"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "tests": 18,
+   "failures": 1,
+   "errors": 0,
+   "skipped": 0,
+   "time": 10.704,
+   "file": "audit/xml/TEST-com.example.ui.screens.OratoryVoiceSimulationTest.xml"
+  }
+ ],
+ "failed": [
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "becomingNoisyBroadcastStops",
+   "message": "java.lang.AssertionError"
+  }
+ ]
+}

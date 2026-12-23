@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.StudyCourseIntegrityTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:18:14.236Z" hostname="runnervmee2he" time="3.808">
+  <properties/>
+  <testcase name="shepherdPsalmUsesIncludedEditionNumbering" classname="com.example.StudyCourseIntegrityTest" time="2.95"/>
+  <testcase name="everyCitationResolvesAndSourcesExistInEveryLanguage" classname="com.example.StudyCourseIntegrityTest" time="0.32"/>
+  <testcase name="inheritedPassagesKeepTheirExactVersesInAllThreeBundledBibles" classname="com.example.StudyCourseIntegrityTest" time="0.321"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

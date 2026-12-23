@@ -1,0 +1,44 @@
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+shot nav_gesture_home
+miss ^(mi camino|my path|meu caminho)$
+tap ^(leer|read|ler)$ -> Read [462, 2239, 618, 2281]
+shot nav_gesture_read
+tap ^(misa|mass|missa)$ -> Mass [490, 660, 590, 713]
+shot nav_gesture_mass
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+shot nav_threebutton_home
+miss ^(mi camino|my path|meu caminho)$
+tap ^(leer|read|ler)$ -> Read [462, 2176, 618, 2218]
+shot nav_threebutton_read
+tap ^(misa|mass|missa)$ -> Mass [490, 660, 590, 713]
+shot nav_threebutton_mass
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+shot night_home
+miss ^(mi camino|my path|meu caminho)$
+tap ^(leer|read|ler)$ -> Read [462, 2239, 618, 2281]
+shot night_read
+tap ^(misa|mass|missa)$ -> Mass [490, 660, 590, 713]
+shot night_mass
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+shot font13_home
+miss ^(mi camino|my path|meu caminho)$
+tap ^(leer|read|ler)$ -> Read [462, 2227, 618, 2282]
+shot font13_read
+tap ^(misa|mass|missa)$ -> Mass [475, 653, 605, 722]
+shot font13_mass
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+shot font20_home
+miss ^(mi camino|my path|meu caminho)$
+tap ^(leer|read|ler)$ -> Read [447, 2198, 590, 2282]
+shot font20_read
+tap ^(misa|mass|missa)$ -> Mass [450, 676, 630, 771]
+shot font20_mass
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$
+shot land_home
+miss ^(mi camino|my path|meu caminho)$
+tap ^(leer|read|ler)$ -> Read [139, 593, 311, 635]
+shot land_read
+tap ^(misa|mass|missa)$ -> Mass [1709, 122, 1809, 175]
+shot land_mass
+miss ^(omitir|saltar|skip|pular|continuar|continue|empezar|comenzar|start|começar|ahora no|not now|agora não|entendido|got it|aceptar|ok)$

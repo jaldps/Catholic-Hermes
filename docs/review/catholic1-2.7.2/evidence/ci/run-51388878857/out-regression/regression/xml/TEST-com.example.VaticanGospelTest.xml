@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.VaticanGospelTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:18:50.736Z" hostname="runnervmee2he" time="3.29">
+  <properties/>
+  <testcase name="recoversVaticanCommentaryWhenTheFeedFails" classname="com.example.VaticanGospelTest" time="2.532"/>
+  <testcase name="malformedFeedOrDateIsReportedAsFailure" classname="com.example.VaticanGospelTest" time="0.079"/>
+  <testcase name="keepsFeedReadingsWhenPageCanonicalDateOrHostIsWrong" classname="com.example.VaticanGospelTest" time="0.063"/>
+  <testcase name="dateMustBeTheDatedItemPathNotAnUnrelatedSubstring" classname="com.example.VaticanGospelTest" time="0.049"/>
+  <testcase name="absentRequestedDayIsUnavailableInsteadOfRelabelingNewestItem" classname="com.example.VaticanGospelTest" time="0.039"/>
+  <testcase name="exactDayFromAnotherLanguageCannotSatisfyTheRequestedLanguage" classname="com.example.VaticanGospelTest" time="0.041"/>
+  <testcase name="splitsSpanishIntoReadingsWithCitations" classname="com.example.VaticanGospelTest" time="0.034"/>
+  <testcase name="picksTheItemForTheRequestedDay" classname="com.example.VaticanGospelTest" time="0.047"/>
+  <testcase name="splitsEnglishAndPortuguese" classname="com.example.VaticanGospelTest" time="0.039"/>
+  <testcase name="preservesTextlessReferencesWithinAReadingHeading" classname="com.example.VaticanGospelTest" time="0.024"/>
+  <testcase name="noMarkupOrEntitiesSurvive" classname="com.example.VaticanGospelTest" time="0.069"/>
+  <testcase name="preservesReferencesWhenNoTextIsProvided" classname="com.example.VaticanGospelTest" time="0.04"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

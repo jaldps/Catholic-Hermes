@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.LiturgicalQaCasesTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:13:46.330Z" hostname="runnervmee2he" time="0.622">
+  <properties/>
+  <testcase name="everyCaseOfTheSampleMatchesItsEditorialExpectation" classname="com.example.LiturgicalQaCasesTest" time="0.053"/>
+  <testcase name="theEffectiveYearsAreThoseOfTheC01Criterion" classname="com.example.LiturgicalQaCasesTest" time="0.0"/>
+  <testcase name="decreedCelebrationsAreAdmittedFromTheirEffectiveYear" classname="com.example.LiturgicalQaCasesTest" time="0.015"/>
+  <testcase name="everyCaseNamesItsSourceAndExpectation" classname="com.example.LiturgicalQaCasesTest" time="0.002"/>
+  <testcase name="correctedTitlesOfTheSampleStayCorrected" classname="com.example.LiturgicalQaCasesTest" time="0.0"/>
+  <testcase name="theApkNeverReferencesAnExternalCalendarService" classname="com.example.LiturgicalQaCasesTest" time="0.508"/>
+  <testcase name="penanceOfTheSampleDays" classname="com.example.LiturgicalQaCasesTest" time="0.001"/>
+  <testcase name="decreedCelebrationsHaveTheirDecreedRank" classname="com.example.LiturgicalQaCasesTest" time="0.0"/>
+  <testcase name="transferredCelebrationsAppearOnceInTheirYear" classname="com.example.LiturgicalQaCasesTest" time="0.037"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

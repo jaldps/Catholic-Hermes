@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MassReadingsApiTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:14:14.773Z" hostname="runnervmee2he" time="0.322">
+  <properties/>
+  <testcase name="keepsDatedCitationsWhenThePassagesAreUnavailable" classname="com.example.MassReadingsApiTest" time="0.288"/>
+  <testcase name="spanishUsesOnlyTheCitationsFromTheVerifiedDate" classname="com.example.MassReadingsApiTest" time="0.009"/>
+  <testcase name="spanishVigilKeepsInterleavedReadingsAndPutsFinalPsalmAfterTheEpistle" classname="com.example.MassReadingsApiTest" time="0.006"/>
+  <testcase name="portugueseVigilInterleavesTheApiGroupsUsingTheirNamedSlots" classname="com.example.MassReadingsApiTest" time="0.009"/>
+  <testcase name="englishOnlyLoadsTheRequestedDayAndReadsVerseText" classname="com.example.MassReadingsApiTest" time="0.006"/>
+  <testcase name="portugueseKeepsProvidedPsalmTextAndDistinguishesThePalmProcession" classname="com.example.MassReadingsApiTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

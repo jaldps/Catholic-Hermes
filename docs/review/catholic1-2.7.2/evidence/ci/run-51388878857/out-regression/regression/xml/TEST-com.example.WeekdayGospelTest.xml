@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.WeekdayGospelTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:19:05.811Z" hostname="runnervmee2he" time="0.168">
+  <properties/>
+  <testcase name="agreementIsNotAUniversalCalendarMatchAndNeverSplicesSources" classname="com.example.WeekdayGospelTest" time="0.107"/>
+  <testcase name="concurrentRequestsShareSuccessButNotErrorsStaleKeysOrRetries" classname="com.example.WeekdayGospelTest" time="0.044"/>
+  <testcase name="ambiguousReadingsMissingMetadataAndTransfersStayUnconfirmed" classname="com.example.WeekdayGospelTest" time="0.01"/>
+  <testcase name="exactPairsAcrossLanguages" classname="com.example.WeekdayGospelTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

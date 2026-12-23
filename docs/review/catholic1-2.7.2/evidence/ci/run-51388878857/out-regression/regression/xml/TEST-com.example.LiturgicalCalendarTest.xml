@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.LiturgicalCalendarTest" tests="15" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:13:45.427Z" hostname="runnervmee2he" time="0.42">
+  <properties/>
+  <testcase name="movableFeastsMatchPublishedDates" classname="com.example.LiturgicalCalendarTest" time="0.018"/>
+  <testcase name="postPentecostOrdinaryWeekdaysShareTheirContainingSundayWeek" classname="com.example.LiturgicalCalendarTest" time="0.352"/>
+  <testcase name="adventBeginsFourSundaysBeforeChristmas" classname="com.example.LiturgicalCalendarTest" time="0.0"/>
+  <testcase name="dayOfWeekMatchesKnownDates" classname="com.example.LiturgicalCalendarTest" time="0.001"/>
+  <testcase name="seasonsCoverTheWholeYearWithoutGaps" classname="com.example.LiturgicalCalendarTest" time="0.001"/>
+  <testcase name="christTheKingIsTheSundayBeforeAdvent" classname="com.example.LiturgicalCalendarTest" time="0.0"/>
+  <testcase name="easterMatchesPublishedDates" classname="com.example.LiturgicalCalendarTest" time="0.0"/>
+  <testcase name="ordinaryTimeIsNumberedToThirtyFour" classname="com.example.LiturgicalCalendarTest" time="0.038"/>
+  <testcase name="christmasAndEasterAreSolemnities" classname="com.example.LiturgicalCalendarTest" time="0.0"/>
+  <testcase name="epochDayRoundTrips" classname="com.example.LiturgicalCalendarTest" time="0.001"/>
+  <testcase name="coloursFollowTheSeason" classname="com.example.LiturgicalCalendarTest" time="0.0"/>
+  <testcase name="fastAndAbstinenceFallOnTheRightDays" classname="com.example.LiturgicalCalendarTest" time="0.0"/>
+  <testcase name="cyclesTurnOverAtAdvent" classname="com.example.LiturgicalCalendarTest" time="0.001"/>
+  <testcase name="ordinaryWeekdaysFollowSundayThroughTheAdventBoundary" classname="com.example.LiturgicalCalendarTest" time="0.001"/>
+  <testcase name="easterSeasonIsNotMisreportedAsHolyWeek" classname="com.example.LiturgicalCalendarTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

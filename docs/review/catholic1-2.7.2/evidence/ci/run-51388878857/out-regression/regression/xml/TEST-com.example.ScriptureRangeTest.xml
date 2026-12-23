@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ScriptureRangeTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:17:53.283Z" hostname="runnervmee2he" time="0.052">
+  <properties/>
+  <testcase name="missingChaptersAndMissingIndividualVersesNeverProduceTruncatedPassages" classname="com.example.ScriptureRangeTest" time="0.022"/>
+  <testcase name="omittedVersesAreNotBridged" classname="com.example.ScriptureRangeTest" time="0.012"/>
+  <testcase name="absentRequestedLanguageIsNotSilentlyReplacedByEnglish" classname="com.example.ScriptureRangeTest" time="0.001"/>
+  <testcase name="invalidRangesAndUnsupportedVersePartsFailClearly" classname="com.example.ScriptureRangeTest" time="0.008"/>
+  <testcase name="goodFridayIncludesBothPassionChaptersAndAllHebrewsSegments" classname="com.example.ScriptureRangeTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

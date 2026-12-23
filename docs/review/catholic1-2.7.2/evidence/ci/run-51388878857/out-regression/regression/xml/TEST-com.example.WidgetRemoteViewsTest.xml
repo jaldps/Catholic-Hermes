@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.WidgetRemoteViewsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:19:29.648Z" hostname="runnervmee2he" time="4.085">
+  <properties/>
+  <testcase name="myPathShowsHabitsNovenaAndPlanWithoutIntentions" classname="com.example.WidgetRemoteViewsTest" time="3.185"/>
+  <testcase name="temptationTotalsAndActionsStaySeparate" classname="com.example.WidgetRemoteViewsTest" time="0.131"/>
+  <testcase name="liturgicalDayShowsCelebrationColourAndGospel" classname="com.example.WidgetRemoteViewsTest" time="0.135"/>
+  <testcase name="victoriesExposeOnlyThePublicCounterInAllLanguagesAndSizes" classname="com.example.WidgetRemoteViewsTest" time="0.398"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

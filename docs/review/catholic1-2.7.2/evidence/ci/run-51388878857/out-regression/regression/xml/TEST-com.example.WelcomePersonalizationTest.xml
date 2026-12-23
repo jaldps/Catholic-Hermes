@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.WelcomePersonalizationTest" tests="24" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:19:06.586Z" hostname="runnervmee2he" time="22.211">
+  <properties/>
+  <testcase name="welcomeReturningTenMinutesFillsForYouInOrderAndATapNavigates[APPLE-LIGHT]" classname="com.example.WelcomePersonalizationTest" time="8.168"/>
+  <testcase name="theOurFatherSuggestionOpensThatPrayerBackReturnsHomeAndOrarOpensItsList[APPLE-LIGHT]" classname="com.example.WelcomePersonalizationTest" time="1.137"/>
+  <testcase name="anOldStoredChoiceWithFinishedFirstStepsKeepsItsSuggestionsAsRecommendationsNeverAsPending[APPLE-LIGHT]" classname="com.example.WelcomePersonalizationTest" time="0.944"/>
+  <testcase name="theDailyGospelSuggestionOpensTheDailyLiturgy[APPLE-LIGHT]" classname="com.example.WelcomePersonalizationTest" time="0.886"/>
+  <testcase name="anUnwelcomedReaderSeesNoForYouAndSkipStillPersonalizesWithTheDefaults[APPLE-LIGHT]" classname="com.example.WelcomePersonalizationTest" time="0.725"/>
+  <testcase name="settingsChangesTheProfileHomeUpdatesAndSeeAllOpensTheWholeList[APPLE-LIGHT]" classname="com.example.WelcomePersonalizationTest" time="0.845"/>
+  <testcase name="welcomeReturningTenMinutesFillsForYouInOrderAndATapNavigates[SANCTUARY-DARK]" classname="com.example.WelcomePersonalizationTest" time="0.539"/>
+  <testcase name="theOurFatherSuggestionOpensThatPrayerBackReturnsHomeAndOrarOpensItsList[SANCTUARY-DARK]" classname="com.example.WelcomePersonalizationTest" time="0.6"/>
+  <testcase name="anOldStoredChoiceWithFinishedFirstStepsKeepsItsSuggestionsAsRecommendationsNeverAsPending[SANCTUARY-DARK]" classname="com.example.WelcomePersonalizationTest" time="0.722"/>
+  <testcase name="theDailyGospelSuggestionOpensTheDailyLiturgy[SANCTUARY-DARK]" classname="com.example.WelcomePersonalizationTest" time="0.531"/>
+  <testcase name="anUnwelcomedReaderSeesNoForYouAndSkipStillPersonalizesWithTheDefaults[SANCTUARY-DARK]" classname="com.example.WelcomePersonalizationTest" time="0.581"/>
+  <testcase name="settingsChangesTheProfileHomeUpdatesAndSeeAllOpensTheWholeList[SANCTUARY-DARK]" classname="com.example.WelcomePersonalizationTest" time="0.558"/>
+  <testcase name="welcomeReturningTenMinutesFillsForYouInOrderAndATapNavigates[GLASS-LIGHT]" classname="com.example.WelcomePersonalizationTest" time="0.472"/>
+  <testcase name="theOurFatherSuggestionOpensThatPrayerBackReturnsHomeAndOrarOpensItsList[GLASS-LIGHT]" classname="com.example.WelcomePersonalizationTest" time="0.614"/>
+  <testcase name="anOldStoredChoiceWithFinishedFirstStepsKeepsItsSuggestionsAsRecommendationsNeverAsPending[GLASS-LIGHT]" classname="com.example.WelcomePersonalizationTest" time="0.46"/>
+  <testcase name="theDailyGospelSuggestionOpensTheDailyLiturgy[GLASS-LIGHT]" classname="com.example.WelcomePersonalizationTest" time="0.44"/>
+  <testcase name="anUnwelcomedReaderSeesNoForYouAndSkipStillPersonalizesWithTheDefaults[GLASS-LIGHT]" classname="com.example.WelcomePersonalizationTest" time="0.5"/>
+  <testcase name="settingsChangesTheProfileHomeUpdatesAndSeeAllOpensTheWholeList[GLASS-LIGHT]" classname="com.example.WelcomePersonalizationTest" time="0.539"/>
+  <testcase name="welcomeReturningTenMinutesFillsForYouInOrderAndATapNavigates[CLASSIC-DARK]" classname="com.example.WelcomePersonalizationTest" time="0.366"/>
+  <testcase name="theOurFatherSuggestionOpensThatPrayerBackReturnsHomeAndOrarOpensItsList[CLASSIC-DARK]" classname="com.example.WelcomePersonalizationTest" time="0.528"/>
+  <testcase name="anOldStoredChoiceWithFinishedFirstStepsKeepsItsSuggestionsAsRecommendationsNeverAsPending[CLASSIC-DARK]" classname="com.example.WelcomePersonalizationTest" time="0.449"/>
+  <testcase name="theDailyGospelSuggestionOpensTheDailyLiturgy[CLASSIC-DARK]" classname="com.example.WelcomePersonalizationTest" time="0.408"/>
+  <testcase name="anUnwelcomedReaderSeesNoForYouAndSkipStillPersonalizesWithTheDefaults[CLASSIC-DARK]" classname="com.example.WelcomePersonalizationTest" time="0.451"/>
+  <testcase name="settingsChangesTheProfileHomeUpdatesAndSeeAllOpensTheWholeList[CLASSIC-DARK]" classname="com.example.WelcomePersonalizationTest" time="0.499"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MassGuideJourneyTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:13:52.681Z" hostname="runnervmee2he" time="11.454">
+  <properties/>
+  <testcase name="landscapePsalmUsesTheReaderAndKeepsTheCurrentStep" classname="com.example.MassGuideJourneyTest" time="6.936"/>
+  <testcase name="weekdayOfflineAndChangingDayResetTheGuide" classname="com.example.MassGuideJourneyTest" time="0.716"/>
+  <testcase name="transferredSundayPsalmAndBackWithoutPlayback" classname="com.example.MassGuideJourneyTest" time="0.641"/>
+  <testcase name="thursdayAndSaturdayOfferOnlyTheSummaryAndSpecificGuidance" classname="com.example.MassGuideJourneyTest" time="0.511"/>
+  <testcase name="delayedSourceCannotSendTheReaderToAProvisionalRow" classname="com.example.MassGuideJourneyTest" time="0.46"/>
+  <testcase name="passionFridayHasItsOwnReadingsAndNoMassAssistant" classname="com.example.MassGuideJourneyTest" time="0.862"/>
+  <testcase name="prayerChoicesUseTheActualCatalogAndRemainOptional" classname="com.example.MassGuideJourneyTest" time="0.737"/>
+  <testcase name="newlyIdentifiedVigilCannotResumeTheOrdinaryGuide" classname="com.example.MassGuideJourneyTest" time="0.366"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

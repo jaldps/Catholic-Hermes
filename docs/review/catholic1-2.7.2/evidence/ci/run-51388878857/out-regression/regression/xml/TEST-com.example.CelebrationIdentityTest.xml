@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.CelebrationIdentityTest" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-23T17:11:55.133Z" hostname="runnervmee2he" time="0.343">
+  <properties/>
+  <testcase name="immaculateHeartWithAnotherMemorialIsTwoOptionsOverTheFeria" classname="com.example.CelebrationIdentityTest" time="0.036"/>
+  <testcase name="memorialIsIdentifiedByItsKeyNotByTheFerialReadings" classname="com.example.CelebrationIdentityTest" time="0.001"/>
+  <testcase name="correctedTitlesAtTheSanctoralSource" classname="com.example.CelebrationIdentityTest" time="0.007"/>
+  <testcase name="recentInscriptionsStartInTheYearTheirDecreeWasPublished" classname="com.example.CelebrationIdentityTest" time="0.007"/>
+  <testcase name="feriaHasASeasonalIdentityWithoutSaint" classname="com.example.CelebrationIdentityTest" time="0.001"/>
+  <testcase name="userTransfersRecordTheUsualThursday" classname="com.example.CelebrationIdentityTest" time="0.0"/>
+  <testcase name="baptismFollowsAnEpiphanyMovedToTheSeventhOrEighth" classname="com.example.CelebrationIdentityTest" time="0.019"/>
+  <testcase name="identitiesAreTheSameInEveryLanguageAndPointToKnownKeys" classname="com.example.CelebrationIdentityTest" time="0.079"/>
+  <testcase name="coincidingSolemnitiesMoveOnceToTheObservedDate" classname="com.example.CelebrationIdentityTest" time="0.001"/>
+  <testcase name="everyCelebrationAppearsAtMostOncePerYearUnderEveryRuleCombination" classname="com.example.CelebrationIdentityTest" time="0.187"/>
+  <testcase name="twoOptionalMemorialsKeepTheFeriaAndBothIds" classname="com.example.CelebrationIdentityTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
