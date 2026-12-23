@@ -21,6 +21,8 @@ internal class OratoryVoice(private val context: Context, private val report: (S
     private val worker = Executors.newSingleThreadExecutor()
     @Volatile private var generation = 0
     @Volatile var gain = 2
+    /** The phone's own microphone with headphones that have none. Only ever set by the person's switch. */
+    @Volatile var phoneMic = false
     private val lock = Any()
     private var playing: AudioTrack? = null
 
@@ -60,13 +62,18 @@ internal class OratoryVoice(private val context: Context, private val report: (S
         if (audio.mode != AudioManager.MODE_NORMAL) return "busy"
         val outputs = audio.getDevices(AudioManager.GET_DEVICES_OUTPUTS)
         val inputs = audio.getDevices(AudioManager.GET_DEVICES_INPUTS)
+        if (phoneMic) {
+            val mic = inputs.firstOrNull { it.type == AudioDeviceInfo.TYPE_BUILTIN_MIC } ?: return "unavailable"
+            val phones = outputs.filter { phonesRank(it.type) != null }.minByOrNull { phonesRank(it.type)!! } ?: return "phones"
+            return stream(token, phones, mic, false)
+        }
         val wired = outputs.firstOrNull { wired(it.type) && inputs.any { mic -> mic.type == it.type } }
-        if (wired != null) return stream(token, wired, false)
+        if (wired != null) return stream(token, wired, micOf(wired) ?: return "headset", false)
         if (Build.VERSION.SDK_INT < 31) return "headset"
         val bt = audio.availableCommunicationDevices.firstOrNull {
             it.type == AudioDeviceInfo.TYPE_BLUETOOTH_SCO || it.type == AudioDeviceInfo.TYPE_BLE_HEADSET
         } ?: return "headset"
-        // Android owns the communication profile. Never switch to the phone mic or speaker.
+        // Android owns the communication profile. Never switch to the phone mic (that is its own switch) or speaker.
         audio.mode = AudioManager.MODE_IN_COMMUNICATION
         try {
             if (!audio.setCommunicationDevice(bt)) return "headset"
@@ -75,7 +82,7 @@ internal class OratoryVoice(private val context: Context, private val report: (S
                     if (token != generation) return "off"
                     if (audio.communicationDevice?.id == bt.id &&
                         audio.getDevices(AudioManager.GET_DEVICES_INPUTS).any { it.type == bt.type }
-                    ) return stream(token, bt, true)
+                    ) return stream(token, bt, micOf(bt) ?: return "headset", true)
                     Thread.sleep(50)
                 }
             } finally {
@@ -87,10 +94,15 @@ internal class OratoryVoice(private val context: Context, private val report: (S
         return "headset"
     }
 
+    private fun micOf(headset: AudioDeviceInfo) =
+        audio.getDevices(AudioManager.GET_DEVICES_INPUTS).filter { it.type == headset.type }.singleOrNull()
+
     @SuppressLint("MissingPermission") // OratoryActivity requests RECORD_AUDIO on explicit opt-in.
-    private fun stream(token: Int, output: AudioDeviceInfo, bluetooth: Boolean): String {
-        val input = audio.getDevices(AudioManager.GET_DEVICES_INPUTS).filter { it.type == output.type }
-            .singleOrNull() ?: return "headset"
+    private fun stream(token: Int, output: AudioDeviceInfo, input: AudioDeviceInfo, bluetooth: Boolean): String {
+        val builtIn = input.type == AudioDeviceInfo.TYPE_BUILTIN_MIC
+        val lost = if (builtIn) "phones" else "headset"
+        // A phone may list several built-in microphones and route to any of them.
+        fun fromInput(device: AudioDeviceInfo?) = device != null && (device.id == input.id || (builtIn && device.type == input.type))
         if (token != generation) return "off"
         val rate = if (bluetooth) 16000 else 48000
         val block = ShortArray(rate / 100)
@@ -113,7 +125,7 @@ internal class OratoryVoice(private val context: Context, private val report: (S
                 override fun onAudioDevicesRemoved(removed: Array<out AudioDeviceInfo>) {
                     if (generation == token && removed.any { it.id == input.id || it.id == output.id }) {
                         stop()
-                        report("headset")
+                        report(lost)
                     }
                 }
             }
@@ -122,7 +134,7 @@ internal class OratoryVoice(private val context: Context, private val report: (S
                 override fun onReceive(c: Context?, intent: Intent?) {
                     if (generation == token && intent?.action == AudioManager.ACTION_AUDIO_BECOMING_NOISY) {
                         stop()
-                        report("headset")
+                        report(lost)
                     }
                 }
             }
@@ -130,7 +142,7 @@ internal class OratoryVoice(private val context: Context, private val report: (S
                 audio.registerAudioDeviceCallback(disconnect, main)
                 ContextCompat.registerReceiver(context, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY),
                     ContextCompat.RECEIVER_NOT_EXPORTED)
-                if (!recorder.setPreferredDevice(input) || !player.setPreferredDevice(output)) return "headset"
+                if (!recorder.setPreferredDevice(input) || !player.setPreferredDevice(output)) return lost
                 synchronized(lock) {
                     if (token != generation) return "off"
                     playing = player
@@ -147,13 +159,13 @@ internal class OratoryVoice(private val context: Context, private val report: (S
                     val count = recorder.read(block, 0, block.size)
                     if (count <= 0) return "unavailable"
                     if (token != generation) break
-                    if (recorder.routedDevice?.id != input.id || player.routedDevice?.id != output.id) {
-                        if (ready || ++attempts > 100) return "headset"
+                    if (!fromInput(recorder.routedDevice) || player.routedDevice?.id != output.id) {
+                        if (ready || ++attempts > 100) return lost
                         block.fill(0)
                     } else {
                         if (!ready) {
                             ready = true
-                            main.post { if (token == generation) report(if (bluetooth) "bluetooth" else "active") }
+                            main.post { if (token == generation) report(when { bluetooth -> "bluetooth"; output.type == AudioDeviceInfo.TYPE_BLUETOOTH_A2DP -> "delay"; else -> "active" }) }
                         }
                         val level = gain
                         for (i in 0 until count) block[i] = amplify(block[i], level)
@@ -177,6 +189,18 @@ internal class OratoryVoice(private val context: Context, private val report: (S
     companion object {
         internal fun wired(type: Int) = type == AudioDeviceInfo.TYPE_WIRED_HEADSET ||
             (Build.VERSION.SDK_INT >= 26 && type == AudioDeviceInfo.TYPE_USB_HEADSET)
+
+        /** Outputs worn on the ears, best first; null for speakers. Bluetooth audio comes last: it always lags. */
+        internal fun phonesRank(type: Int): Int? = when (type) {
+            AudioDeviceInfo.TYPE_WIRED_HEADPHONES -> 0
+            AudioDeviceInfo.TYPE_WIRED_HEADSET -> 1
+            22 -> 2 // TYPE_USB_HEADSET (API 26)
+            AudioDeviceInfo.TYPE_USB_DEVICE -> 3
+            23 -> 4 // TYPE_HEARING_AID (API 28)
+            26 -> 5 // TYPE_BLE_HEADSET (API 31)
+            AudioDeviceInfo.TYPE_BLUETOOTH_A2DP -> 6
+            else -> null
+        }
 
         // Linear at whisper levels, smooth compression towards half scale for sudden loud sounds.
         internal fun amplify(sample: Short, gain: Int): Short {

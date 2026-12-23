@@ -4,6 +4,7 @@ import com.example.ui.screens.OratoryMedia
 import com.example.ui.screens.OratoryVoice
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -73,5 +74,16 @@ class OratoryMediaTest {
         assertFalse(OratoryVoice.wired(android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER))
         assertFalse(OratoryVoice.wired(android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES))
         assertFalse(OratoryVoice.wired(android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP))
+    }
+
+    @Test fun phoneMicPlaysOnlyOnTheEarsAndPrefersTheCable() {
+        listOf(android.media.AudioDeviceInfo.TYPE_BUILTIN_SPEAKER, android.media.AudioDeviceInfo.TYPE_BUILTIN_EARPIECE,
+            android.media.AudioDeviceInfo.TYPE_HDMI, android.media.AudioDeviceInfo.TYPE_BLUETOOTH_SCO, 27 /* BLE speaker */)
+            .forEach { assertNull("$it", OratoryVoice.phonesRank(it)) }
+        val cable = OratoryVoice.phonesRank(android.media.AudioDeviceInfo.TYPE_WIRED_HEADPHONES)!!
+        assertTrue(cable < OratoryVoice.phonesRank(android.media.AudioDeviceInfo.TYPE_BLUETOOTH_A2DP)!!)
+        assertEquals(android.media.AudioDeviceInfo.TYPE_USB_HEADSET, 22)
+        assertEquals(android.media.AudioDeviceInfo.TYPE_HEARING_AID, 23)
+        assertEquals(android.media.AudioDeviceInfo.TYPE_BLE_HEADSET, 26)
     }
 }

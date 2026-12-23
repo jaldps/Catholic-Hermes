@@ -339,6 +339,15 @@ const visible=p=>[...p.$('grid').children].filter(c=>!c.hidden);
    change(p,p.$('voiceOn'),true);p.w.voiceStatus(status);
    assert(!p.$('voiceOn').checked&&!p.$('voiceMsg').hidden);
   }
+  // Headphones without a microphone: the phone's own, only by choice; switching stops the voice.
+  assert(!p.$('phoneMic').checked&&!p.$('phoneMic').disabled);
+  change(p,p.$('phoneMic'),true);change(p,p.$('voiceOn'),true);
+  assert.strictEqual(voice.at(-1),'start:5:phone');
+  p.w.voiceStatus('delay');assert(p.$('voiceOn').checked&&!p.$('voiceMsg').hidden);
+  change(p,p.$('phoneMic'),false);
+  assert.strictEqual(voice.at(-1),'stop');assert(!p.$('voiceOn').checked);
+  change(p,p.$('voiceOn'),true);p.w.voiceStatus('phones');
+  assert(!p.$('voiceOn').checked&&!p.$('voiceMsg').hidden);
   change(p,p.$('voiceOn'),true);click(p,p.$('sound'));
   assert.strictEqual(voice.at(-1),'stop');assert(!p.$('voiceOn').checked&&!p.run('mixer.anyOn()'));
   change(p,p.$('voiceOn'),true);click(p,p.$('toggle'));

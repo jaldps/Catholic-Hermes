@@ -74,12 +74,15 @@ class OratoryActivity : ComponentActivity() {
                 voice?.gain = it.coerceIn(1, 8)
             }
             command.startsWith("start:") -> {
-                val level = command.substringAfter(':').toIntOrNull() ?: return
+                // «start:2», or «start:2:phone» for the phone's own microphone.
+                val parts = command.split(':')
+                val level = parts[1].toIntOrNull() ?: return
                 when {
                     pendingMic != null -> voiceStatus("busy")
                     ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED -> {
                         val monitor = voice ?: OratoryVoice(this, ::voiceStatus).also { voice = it }
                         monitor.gain = level.coerceIn(1, 8)
+                        monitor.phoneMic = parts.getOrNull(2) == "phone"
                         monitor.start()
                     }
                     micRefused -> voiceStatus("permission")
