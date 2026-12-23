@@ -1,0 +1,170 @@
+Downloading https://services.gradle.org/distributions/gradle-9.3.1-bin.zip
+.............10%.............20%.............30%.............40%.............50%.............60%.............70%.............80%.............90%.............100%
+
+Welcome to Gradle 9.3.1!
+
+Here are the highlights of this release:
+ - Test reporting improvements
+ - Error and warning improvements
+ - Build authoring improvements
+
+For more details see https://docs.gradle.org/9.3.1/release-notes.html
+
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.3.1/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+
+> Configure project :app
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build.gradle.kts:87:48: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build.gradle.kts:88:48: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build.gradle.kts:89:48: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build.gradle.kts:90:48: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build.gradle.kts:91:48: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build.gradle.kts:92:48: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build.gradle.kts:93:48: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build.gradle.kts:94:48: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build.gradle.kts:95:48: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build.gradle.kts:96:48: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build.gradle.kts:97:48: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/build.gradle.kts:98:48: 'fun srcDir(srcDir: Any): Any' is deprecated. Use `directories` mutable set instead.
+
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugJniLibFolders
+> Task :app:mergeDebugNativeLibs
+> Task :app:mergeDebugArtProfile
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libandroidx.graphics.path.so, libcatholic_phonemize.so, libdatastore_shared_counter.so, libonnxruntime.so, libsherpa-onnx-jni.so. Run with --info option to learn more.
+
+> Task :app:extractDebugNativeSymbolTables
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:expandDebugL8ArtProfileWildcards
+> Task :app:generateDebugBuildConfig
+> Task :app:checkDebugDuplicateClasses
+> Task :app:generateDebugResValues
+> Task :app:generateDebugResources
+> Task :app:packageDebugResources
+> Task :app:processDebugNavigationResources
+> Task :app:parseDebugLocalResources
+> Task :app:generateDebugRFile
+> Task :app:javaPreCompileDebug
+> Task :app:checkDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:compileDebugNavigationResources
+> Task :app:mergeDebugResources
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :app:processDebugManifestForPackage
+> Task :app:processDebugResources
+> Task :app:mergeDebugStartupProfile
+> Task :app:desugarDebugFileDependencies
+> Task :app:kspDebugKotlin
+> Task :app:mergeExtDexDebug
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets
+> Task :app:compressDebugAssets
+> Task :app:extractDebugVersionControlInfo
+> Task :app:extractProguardFiles
+> Task :app:optimizeDebugResources
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :app:compileDebugKotlin
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/data/audio/LiturgicalTtsManager.kt:584:31 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/data/audio/LiturgicalTtsManager.kt:585:31 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/data/audio/LiturgicalTtsManager.kt:586:31 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/data/audio/LiturgicalTtsManager.kt:1103:62 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/data/audio/LiturgicalTtsManager.kt:1249:57 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/data/audio/LiturgicalTtsManager.kt:1251:88 This declaration needs opt-in. Its usage should be marked with '@kotlinx.coroutines.ExperimentalCoroutinesApi' or '@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)'
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/data/audio/VoiceSelector.kt:71:19 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/data/audio/VoiceSelector.kt:72:55 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/data/location/ParishDirectory.kt:212:23 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/data/network/HttpText.kt:21:48 The corresponding parameter in the supertype 'Callback' is named 'e'. This may cause problems when calling this function with named arguments.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/data/repository/CatholicDataRepository.kt:193:85 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/data/repository/CatholicDataRepository.kt:297:23 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/OfflineVoiceSettings.kt:344:37 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/OfflineVoiceSettings.kt:346:37 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/PrayerBeadCounter.kt:258:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/PrayerBeadCounter.kt:259:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/PrayerBeadCounter.kt:260:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/PrayerBeadCounter.kt:261:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/RosaryBeadHaptics.kt:30:77 'static field HAPTIC_FEEDBACK_ENABLED: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:889:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:892:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:894:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:980:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:982:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:1158:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:1161:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:1263:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:1298:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:1316:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:1323:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:1328:9 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:1384:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:1412:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:1414:13 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:1426:17 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/components/SacredArt.kt:1446:25 'fun quadraticBezierTo(x1: Float, y1: Float, x2: Float, y2: Float): Unit' is deprecated. Use quadraticTo() for consistency with cubicTo().
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/BibleScreen.kt:3077:37 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/BibleScreen.kt:3079:37 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/CatechismScreen.kt:341:52 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/CatechismScreen.kt:689:42 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/CatechismWebViewer.kt:249:70 Condition is always 'true'.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/DevotionsExplorerScreen.kt:482:81 'val Icons.Outlined.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.VolumeUp.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/DoctrineMoral.kt:265:47 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/DoctrineNews.kt:269:43 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/DoctrineParts.kt:695:73 'val Icons.Outlined.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.VolumeUp.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/DoctrineQuestions.kt:725:92 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/DoctrineQuestions.kt:731:94 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/DoctrineQuestions.kt:842:43 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/FidelityCalendar.kt:561:23 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/FidelityCalendar.kt:562:23 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/FidelityCalendar.kt:563:23 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/HomeScreen.kt:335:31 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/HomeScreen.kt:337:31 'constructor(p0: String!, p1: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/PilgrimageAndHabitsScreen.kt:611:65 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/PrayerGuides.kt:209:54 'val Icons.Outlined.OpenInNew: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.OpenInNew.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/PrayersAndNovenasScreen.kt:1459:35 'val Icons.Outlined.AltRoute: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.AltRoute.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/PrayersAndNovenasScreen.kt:2693:96 'constructor(p0: String!): Locale' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/PrayersAndNovenasScreen.kt:3189:29 Condition is always 'true'.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/RosaryScreen.kt:1691:27 'val Icons.Rounded.ArrowBack: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Rounded.ArrowBack.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/SaintsScreen.kt:632:87 'val Icons.Outlined.VolumeUp: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.VolumeUp.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/ScriptureStudyScreen.kt:693:47 'val Icons.Outlined.FormatListBulleted: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.FormatListBulleted.
+w: file:///home/runner/work/Catholic-Hermes/Catholic-Hermes/app/src/main/java/com/example/ui/screens/SpiritualLifeScreen.kt:1461:88 'val Icons.Outlined.MenuBook: ImageVector' is deprecated. Use the AutoMirrored version at Icons.AutoMirrored.Outlined.MenuBook.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugGlobalSynthetics
+> Task :app:mergeDexDebug
+> Task :app:generateDebugLintVitalReportModel
+> Task :app:l8DexDesugarLibDebug
+> Task :app:compileDebugArtProfile
+> Task :app:processDebugJavaRes
+> Task :app:mergeDebugJavaResource
+> Task :app:lintVitalAnalyzeDebug
+> Task :app:lintVitalReportDebug
+> Task :app:lintVitalDebug
+> Task :app:packageDebug FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_2-1798039534265.json
+
+FAILURE: Build failed with an exception.
+
+* Where:
+Initialization script '/home/runner/work/Catholic-Hermes/Catholic-Hermes/tools/hermes-preview.gradle' line: 45
+
+* What went wrong:
+Execution failed for task ':app:packageDebug'.
+> La clave no corresponde a Hermes Preview 1.8.1. Indica -PhermesSigningKeystore=/ruta/privada/clave.keystore con la firma B634B6B8 antes de crear la APK.
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights from a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 7m 36s
+51 actionable tasks: 51 executed
+preview build failed
