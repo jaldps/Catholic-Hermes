@@ -23,6 +23,7 @@ Empieza por el [resumen ejecutivo](EXECUTIVE-SUMMARY.md).
 | [ACCESSIBILITY.md](ACCESSIBILITY.md) | Lectores de pantalla, contraste, texto grande, objetivos táctiles |
 | [THEOLOGICAL-REVIEW.md](THEOLOGICAL-REVIEW.md) | 15 lecciones, preguntas, itinerarios, calendario (159 candidatos C04V, concesión 33) |
 | [PERFORMANCE.md](PERFORMANCE.md) | Arranque, memoria, coste de procesado, hallazgos de rendimiento |
+| [MISSAL-SOURCES.md](MISSAL-SOURCES.md) | Fuentes alternativas para la Misa del día, con su licencia |
 | [VOICES.md](VOICES.md) | 6 voces por idioma con licencia verificada y muestras en [voces-muestras/](voces-muestras/) |
 | [REGRESSION-TESTS.md](REGRESSION-TESTS.md) | Todas las pruebas ejecutadas, con resultado y ejecución de CI |
 | [HARDWARE-PENDING.md](HARDWARE-PENDING.md) | Lo que exige un teléfono real, con protocolo y criterio de aceptación |
