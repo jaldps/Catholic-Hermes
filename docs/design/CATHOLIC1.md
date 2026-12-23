@@ -272,8 +272,10 @@ Cada pantalla, con el banner de §5.1 y lo de debajo.
 3. **«Mis prácticas», arriba del todo (decisión del dueño, 30-nov):** el contador de §5.9, que abre Hábitos, y la fila «Tentaciones y victorias». Sin fila a Mi camino (mismo destino que el contador).
 4. **«Oración del momento», justo debajo (decisión del dueño, 4-dic):** dos filas, «Ahora · HH:MM» y «Después · HH:MM». Cada una abre su oración: el Ángelus (Regina Caeli en Pascua) en su lector, la Coronilla guiada, o Orar › Mañana / Noche.
 5. «Comienza aquí»: la tarjeta con el único botón principal. Desaparece cuando la persona completa los pasos.
-6. «Hoy en la Iglesia»: del 17 al 23 de diciembre empieza con la antífona «Oh» del día, con su latín y acceso a las siete (decisión del dueño, 23-dic). Después, fecha con el punto litúrgico, celebración y «Liturgia del día» como fila.
+6. «Hoy en la Iglesia»: del 17 al 23 de diciembre empieza con la antífona «Oh» del día, con su latín y acceso a las siete (decisión del dueño, 23-dic). Después, fecha con el punto litúrgico, celebración y «Liturgia del día» como fila. Le sigue la fila «Martirologio romano».
 7. «Más para hoy» y «Continuar mi oración».
+
+**Martirologio:** lector del día con la tarjeta de lectura estándar. En español, dos versiones con pestañas: «Traducción propia» (por defecto) y «Divinum Officium». El latín es optativo y va debajo de cada entrada. Siempre se avisa de que es un texto anterior a 1970 y se indica la procedencia. Las entradas excluidas se omiten en todas las versiones y se registran en `tools/martyrology/build.py`.
 
 Sin accesos rápidos (decisión del dueño, 4-dic): Catecismo, Santos, Novenas y Confesión se alcanzan desde Orar, Leer, Mi camino y Explorar.
 

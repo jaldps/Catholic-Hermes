@@ -16,18 +16,24 @@
 - La app no ofrece la memoria libre de Santa María en sábado, que LitCal da 18 veces en 2026. Queda como mejora.
 - Falta la segunda fuente independiente.
 
-## Hoy en la Iglesia · antífona hecha, martirologio detenido
+## Hoy en la Iglesia · antífona y martirologio hechos
 
 - Del 17 al 23 de diciembre, la sección empieza con la antífona «Oh» del día. El texto se lee de la propia oración de Orar, sin copias. El latín sale de Divinum Officium (MIT), con su licencia en Licencias. Se añadieron dos comas donde la fuente marca la pausa con un asterisco, los días 19 y 21.
-- **Martirologio.** Procedencia de cada idioma en Divinum Officium:
+- **Martirologio romano tradicional**, edición de 1960: 3204 entradas, los 365 días, en español, inglés, portugués y latín. Se abre desde «Hoy en la Iglesia».
 
-| Idioma | Procedencia | Estado |
+| Idioma | Texto | Procedencia |
 |---|---|---|
-| Portugués | Traducido del latín para el proyecto en septiembre de 2026, MIT | Acreditado |
-| Inglés | Importado en 2011, sin fuente indicada | Sin acreditar. Alternativa: [edición de Baltimore, 1916](https://archive.org/details/romanmartyrology00cathuoft) |
-| Español | Subido en 2020, sin fuente indicada | Sin acreditar. No se encontró una edición antigua libre y utilizable |
+| Latín | Divinum Officium | MIT, commit `5b0a9d04` |
+| Español, por defecto | Traducción propia de todas las entradas, hecha del latín en diciembre de 2026 por Claude | De este proyecto |
+| Español, alternativa | Divinum Officium, 3054 entradas. Las que faltan van en la traducción propia | Subido en 2020 sin indicar la fuente. Incluido por decisión del dueño (23-dic) |
+| Portugués | Divinum Officium | MIT, traducido del latín en septiembre de 2026 |
+| Inglés | Divinum Officium; 205 entradas que le faltan, traducidas aquí del latín | Importado en 2011 sin indicar la fuente |
 
-No se incluye hasta resolver el español. La edición española actual tiene derechos.
+- **Dos entradas no se muestran en ningún idioma:** 24 de marzo, Simón de Trento (acusación de crimen ritual contra los judíos; la Iglesia suprimió el culto en 1965), y 9 de noviembre, imagen de Beirut (leyenda del mismo tipo). La segunda la propone el coordinador y espera el visto bueno del dueño. La lista está en `tools/martyrology/build.py`.
+- **Comprobado:** cada fecha romana del latín coincide con la fecha moderna de las dos traducciones propias; todos los días tienen texto en cada versión.
+- **Sin comprobar:** ninguna persona ha revisado las traducciones propias.
+- **Falta:** los anuncios de las fiestas movibles (Pascua, Pentecostés y otras).
+- Datos y script: `tools/martyrology/`.
 
 ## Explorar · hecho
 
