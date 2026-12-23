@@ -507,7 +507,10 @@ class FullAppScreenshotTest {
                                         list.performScrollToNode(hasTestTag("daily_mass_card"))
                                         compose.onNodeWithTag("daily_mass_card").performScrollTo().assertIsDisplayed()
                                     }
-                                    detail("saint_today") {
+                                    detail("martyrology_row") {
+                                compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("today_more_toggle"))
+                            }
+                            detail("saint_today") {
                                         list.performScrollToNode(hasTestTag("today_more_toggle"))
                                         compose.onNodeWithTag("today_more_toggle").performScrollTo().performClick()
                                         list.performScrollToNode(hasTestTag("saint_of_the_day_card"))
@@ -600,7 +603,7 @@ class FullAppScreenshotTest {
                     } else when (destination) {
                         AppDestination.MARTYROLOGY -> {
                             detail("latin") { compose.onNodeWithTag("martyrology_latin").performClick() }
-                            detail("end") { compose.onNodeWithTag("martyrology_screen").performScrollToNode(hasTestTag("martyrology_next")) }
+                            detail("end") { compose.onNodeWithTag("martyrology_screen").performScrollToNode(hasTestTag("martyrology_next_end")) }
                         }
                         AppDestination.LICENSES -> detail("reader") {
                             compose.onNodeWithTag("license_plus_jakarta").performClick()

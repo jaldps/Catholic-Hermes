@@ -28,8 +28,8 @@ const T={
  voiceTitle:['Amplificador de voz','Voice amplifier','Amplificador de voz'],
  voiceHear:['Escuchar mi voz','Hear my voice','Ouvir minha voz'],
  voiceGain:['Ganancia','Gain','Ganho'],
- phoneMic:['Usar el micrófono del teléfono','Use the phone’s microphone','Usar o microfone do telefone'],
- phoneNote:['Para auriculares sin micrófono. Deja el teléfono cerca y no lo uses con un altavoz: puede pitar.','For headphones without a microphone. Keep the phone close, and do not use it with a speaker: it can squeal.','Para fones sem microfone. Deixe o telefone por perto e não use com uma caixa de som: pode apitar.'],
+ phoneMic:['Usar el micrófono del teléfono','Use the phone’s microphone','Usar o microfone do celular'],
+ phoneNote:['Para auriculares sin micrófono. Deja el teléfono cerca y no lo uses con un altavoz: puede pitar.','For headphones without a microphone. Keep the phone close, and do not use it with a speaker: it can squeal.','Para fones sem microfone. Deixe o celular por perto e não use com uma caixa de som: pode apitar.'],
  voiceNote:['Usa auriculares y empieza con el volumen bajo. Tu voz se escucha en directo, sin guardarse ni enviarse. «Apagar soplando» se pausa mientras tanto.','Use headphones and start at low volume. Your voice plays live without being saved or sent. Blow detection pauses while you listen.','Use fones e comece com o volume baixo. Sua voz é reproduzida ao vivo, sem ser salva ou enviada. A detecção de sopro fica pausada.'],
  soundTitle:['Sonido','Sound','Som'],
  soundNote:['Cada visita empieza en silencio. Los dos sonidos pueden sonar juntos.','Every visit starts in silence. Both sounds can play together.','Cada visita começa em silêncio. Os dois sons podem tocar juntos.'],
@@ -472,8 +472,9 @@ const voiceMessages={
  bluetooth:tr('Bluetooth activo. Puede haber retardo o bajar la calidad de la música.','Bluetooth active. You may hear a delay or lower music quality.','Bluetooth ativo. Pode haver atraso ou perda de qualidade na música.'),
  permission:tr('Permite el micrófono en Ajustes para usar tu voz.','Allow microphone access in Settings to hear your voice.','Permita o uso do microfone nos ajustes para ouvir sua voz.'),
  granted:tr('Permiso concedido. Activa el amplificador cuando quieras empezar.','Permission granted. Turn on the amplifier when ready.','Permissão concedida. Ative o amplificador quando quiser começar.'),
+ switched:tr('Micrófono cambiado. Vuelve a activar «Escuchar mi voz».','Microphone changed. Turn on “Hear my voice” again.','Microfone alterado. Ative “Ouvir minha voz” de novo.'),
  busy:tr('El micrófono está ocupado.','The microphone is busy.','O microfone está ocupado.'),
- headset:tr('Conecta auriculares con micrófono o usa el del teléfono. Bluetooth requiere Android 12 o posterior y un perfil de llamadas.','Connect a headset with a mic, or use the phone’s. Bluetooth requires Android 12 or later and a call profile.','Conecte fones com microfone ou use o do telefone. O Bluetooth exige Android 12 ou posterior e perfil de chamadas.'),
+ headset:tr('Conecta auriculares con micrófono o usa el del teléfono. Bluetooth requiere Android 12 o posterior y un perfil de llamadas.','Connect a headset with a mic, or use the phone’s. Bluetooth requires Android 12 or later and a call profile.','Conecte fones com microfone ou use o do celular. O Bluetooth exige Android 12 ou posterior e perfil de chamadas.'),
  delay:tr('Te escuchas por Bluetooth, con algo de retardo. Con cable es inmediato.','Your voice is playing over Bluetooth, with some delay. A cable avoids it.','Você se ouve por Bluetooth, com algum atraso. Com cabo é imediato.'),
  phones:tr('Conecta unos auriculares, con cable o Bluetooth.','Connect headphones, wired or Bluetooth.','Conecte fones, com cabo ou Bluetooth.'),
  unavailable:tr('El amplificador no está disponible en este dispositivo.','Voice monitoring is unavailable on this device.','O amplificador não está disponível neste aparelho.')
@@ -500,7 +501,7 @@ function stopVoice(){
  showVoice('off');showSound();
 }
 // Changing the microphone while listening stops first, so sound never jumps to another device on its own.
-$('phoneMic').onchange=()=>{stopVoice();syncMic()};
+$('phoneMic').onchange=()=>{const was=voiceOn;stopVoice();syncMic();if(was)showVoice('switched')};
 $('voiceOn').onchange=()=>{
  if(!$('voiceOn').checked){stopVoice();syncMic();return}
  if(!lit||scenePaused||document.hidden||!window.OratoryVoice){showVoice('off');return}

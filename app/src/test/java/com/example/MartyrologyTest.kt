@@ -31,6 +31,13 @@ class MartyrologyTest {
         assertEquals(3204, total)
     }
 
+    /** Divinum Officium's English announces feasts the evening before; `build.py` moves them to the day itself. */
+    @Test fun englishFeastsAreAnnouncedOnTheirOwnDay() {
+        (0 until 365).map { CalendarDate(2026, 1, 1).plusDays(it) }.forEach { date ->
+            martyrology.forDate(date).forEach { assertTrue("$date ${it.text.en}", !Regex("^.{0,40}morrow").containsMatchIn(it.text.en)) }
+        }
+    }
+
     @Test fun excludedEntriesAreAbsentInEveryVersion() {
         fun all(month: Int, day: Int) = martyrology.forDate(CalendarDate(2026, month, day)).joinToString("\n") {
             listOf(it.latin, it.text.es, it.text.en, it.text.pt, it.spanishAlternative).joinToString("\n")

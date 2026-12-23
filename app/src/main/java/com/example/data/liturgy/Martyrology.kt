@@ -17,7 +17,9 @@ data class MartyrologyEntry(
 /** The martyrology of the 1960 edition, from `assets/martyrology/MM.json` (built by `tools/martyrology/build.py`). */
 class Martyrology(private val open: (String) -> InputStream) {
     /** Blocking: reads one month of assets. */
-    fun forDate(date: CalendarDate): List<MartyrologyEntry> {
+    fun forDate(date: CalendarDate): List<MartyrologyEntry> = read(date).also { last = date to it }
+
+    private fun read(date: CalendarDate): List<MartyrologyEntry> {
         val (month, day) = page(date) ?: return listOf(LeapDay)
         val entries = JSONObject(open("martyrology/%02d.json".format(java.util.Locale.ROOT, month)).bufferedReader().use { it.readText() })
             .getJSONArray("%02d".format(java.util.Locale.ROOT, day))
@@ -33,6 +35,11 @@ class Martyrology(private val open: (String) -> InputStream) {
     }
 
     companion object {
+        @Volatile private var last: Pair<CalendarDate, List<MartyrologyEntry>>? = null
+
+        /** The last day read, if it is [date]: rotation shows it at once and keeps the reading position. */
+        fun cached(date: CalendarDate): List<MartyrologyEntry>? = last?.takeIf { it.first == date }?.second
+
         /**
          * The month and day whose text is read on [date]. In a leap year the Roman calendar repeats the sixth day before
          * the Kalends of March: February 24 has only a general commemoration (null) and 25 to 29 read the day before.

@@ -863,7 +863,11 @@ fun MainApp(
                         onNavigateToAngelus = { onOpenPrayer(SeasonalMarianPrayer.forDate(today).id) },
                         adventAntiphon = remember(today) { com.example.data.liturgy.AdventAntiphons.forDate(today, repository.vaticanPrayers) },
                         onOpenAdventAntiphons = { onOpenPrayer(com.example.data.liturgy.AdventAntiphons.PRAYER_ID) },
-                        onOpenMartyrology = { go(AppDestination.MARTYROLOGY) },
+                        onOpenMartyrology = {
+                            // Home names today's saints, so the reader never reopens on a day left from an earlier visit.
+                            screenStateHolder.removeState(AppDestination.MARTYROLOGY.name)
+                            go(AppDestination.MARTYROLOGY)
+                        },
                         onNavigateToMorningPrayers = openMorningPrayers,
                         onNavigateToChaplet = {
                             openRosary(1)
