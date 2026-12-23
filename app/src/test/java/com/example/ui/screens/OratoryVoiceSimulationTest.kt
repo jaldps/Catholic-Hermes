@@ -62,6 +62,9 @@ class OratoryVoiceSimulationTest {
         ReflectionHelpers.setField(handle, "mId", id)
         // setPreferredDevice() refuses a device whose role is not SOURCE (AudioRecord) or SINK (AudioTrack).
         ReflectionHelpers.setField(port, "mRole", if (source) 1 else 2)
+        // AudioDeviceInfoBuilder maps types through the output table, so an input-only type such as the built-in
+        // microphone would read back as TYPE_UNKNOWN. Give it Android's internal input code (DEVICE_IN_BUILTIN_MIC).
+        if (source && type == AudioDeviceInfo.TYPE_BUILTIN_MIC) ReflectionHelpers.setField(port, "mType", 0x80000004.toInt())
         return info
     }
 
@@ -386,6 +389,10 @@ class OratoryVoiceSimulationTest {
         note("statuses=$statuses recorderReleasedWithin1500ms=$stopped")
         save("phone_mic_call")
         assertTrue(stopped)
+    }
+
+    @Test fun harnessBuiltInMicrophoneReadsBackAsBuiltInMic() {
+        assertEquals(AudioDeviceInfo.TYPE_BUILTIN_MIC, builtInMic.type)
     }
 
     @Test fun phoneMicrophoneWithoutHeadphonesNeverUsesTheSpeaker() {
