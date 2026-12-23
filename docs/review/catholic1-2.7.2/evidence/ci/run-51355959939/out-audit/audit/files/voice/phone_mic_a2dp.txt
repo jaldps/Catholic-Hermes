@@ -1,0 +1,1 @@
+statuses=[delay, phones] voiceWritesWhileRoutedToSpeaker=0 audibleRoutes=[32]

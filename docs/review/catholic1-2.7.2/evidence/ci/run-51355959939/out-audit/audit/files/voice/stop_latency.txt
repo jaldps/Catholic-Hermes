@@ -1,0 +1,2 @@
+stop->release ms (simulation, includes polling granularity of 5 ms): [5.6, 5.2, 5.3, 5.3, 5.2, 5.4, 5.3, 5.2, 5.3, 5.2]
+max=5.6 median=5.3
