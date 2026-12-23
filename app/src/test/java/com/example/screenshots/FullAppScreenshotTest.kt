@@ -598,6 +598,10 @@ class FullAppScreenshotTest {
                             else -> Unit
                         }
                     } else when (destination) {
+                        AppDestination.MARTYROLOGY -> {
+                            detail("latin") { compose.onNodeWithTag("martyrology_latin").performClick() }
+                            detail("end") { compose.onNodeWithTag("martyrology_screen").performScrollToNode(hasTestTag("martyrology_next")) }
+                        }
                         AppDestination.LICENSES -> detail("reader") {
                             compose.onNodeWithTag("license_plus_jakarta").performClick()
                         }

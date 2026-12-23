@@ -165,6 +165,7 @@ fun HomeScreen(
     adventAntiphon: com.example.data.liturgy.AdventAntiphon? = null,
     /** Opens the seven antiphons in the prayer reader. */
     onOpenAdventAntiphons: () -> Unit = onNavigateToPrayers,
+    onOpenMartyrology: () -> Unit = {},
     /** Opens Orar › Mañana on the morning ritual. */
     onNavigateToMorningPrayers: () -> Unit = {},
     onNavigateToChaplet: () -> Unit = {},
@@ -489,6 +490,15 @@ fun HomeScreen(
     val passion = remember(prayerDate) { com.example.data.liturgy.LiturgicalServiceGuidance.isGoodFriday(prayerDate) }
     val liturgyTitle = if (passion) strings("Pasión del Señor", "Passion of the Lord", "Paixão do Senhor")
         else strings("Liturgia del día", "Today’s liturgy", "Liturgia de hoje")
+    val martyrologyRow: @Composable () -> Unit = {
+        AppListRow(
+            title = strings("Martirologio romano", "Roman Martyrology", "Martirológio Romano"),
+            subtitle = strings("Los santos de hoy, texto tradicional", "Today’s saints, traditional text", "Os santos de hoje, texto tradicional"),
+            leadingIcon = AppIcons.pair(AppIconSlot.SAINTS).first,
+            onClick = onOpenMartyrology,
+            modifier = Modifier.testTag("home_martyrology")
+        )
+    }
     val homeChurch: LazyListScope.() -> Unit = {
         // The liturgical day once: season card opens the calendar, liturgy row opens the Missal.
         item {
@@ -517,6 +527,8 @@ fun HomeScreen(
                         }
                     }
                 }
+                Spacer(Modifier.height(ClusterGap))
+                AppListGroup { martyrologyRow() }
             } else
             AppListGroup(Modifier.testTag("daily_mass_card")) {
                 AppListRow(
@@ -525,6 +537,7 @@ fun HomeScreen(
                     leadingIcon = AppIcons.pair(if (passion) AppIconSlot.BIBLE else AppIconSlot.MASS).first,
                     onClick = onNavigateToMissal
                 )
+                martyrologyRow()
                 AppListRow(
                     title = strings("Parroquias cerca de ti", "Parishes near you", "Paróquias perto de você"),
                     leadingIcon = AppIcons.pair(AppIconSlot.PARISH).first,

@@ -48,7 +48,7 @@ private enum class FontLicense(val title: String, val asset: String, val license
     EB_GARAMOND("EB Garamond", "OFL-EBGaramond.txt"),
     CINZEL("Cinzel", "OFL-Cinzel.txt"),
     ROBOTO("Roboto", "OFL-Roboto.txt"),
-    /** Not a font: the Latin of the «O» antiphons. Listed under «Otros créditos». */
+    /** Not a font: the martyrology and the Latin of the «O» antiphons. Listed under «Otros créditos». */
     DIVINUM_OFFICIUM("Divinum Officium", "divinum-officium-MIT.txt", "MIT License")
 }
 
@@ -164,7 +164,7 @@ fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit)
                             )
                             AppListRow(
                                 title = FontLicense.DIVINUM_OFFICIUM.title,
-                                subtitle = pick("Latín de las antífonas de Adviento · MIT", "Latin of the Advent antiphons · MIT", "Latim das antífonas do Advento · MIT"),
+                                subtitle = pick("Martirologio y latín de las antífonas de Adviento · MIT", "Martyrology and Latin of the Advent antiphons · MIT", "Martirológio e latim das antífonas do Advento · MIT"),
                                 leadingIcon = AppIcons.pair(AppIconSlot.PRAYERS).first,
                                 onClick = { selected = FontLicense.DIVINUM_OFFICIUM.name },
                                 modifier = Modifier.testTag("license_divinum_officium")

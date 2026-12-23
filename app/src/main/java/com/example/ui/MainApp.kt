@@ -135,6 +135,7 @@ enum class AppDestination(
     STUDY_ORDERS("Órdenes y oficios", "Orders & Offices", "Ordens e ofícios", AppIconSlot.ORDERS, "nav_study_orders"),
     SPIRITUAL_LIFE("Vida espiritual", "Spiritual Life", "Vida espiritual", AppIconSlot.JOURNAL, "nav_spiritual"),
     FIRST_FRIDAYS("Primeros viernes y sábados", "First Fridays and Saturdays", "Primeiras sextas-feiras e primeiros sábados", AppIconSlot.PATH, "nav_first_fridays"),
+    MARTYROLOGY("Martirologio romano", "Roman Martyrology", "Martirológio Romano", AppIconSlot.SAINTS, "nav_martyrology"),
     CONFESSION("Confesión", "Confession", "Confissão", AppIconSlot.CONFESSION, "nav_confession"),
     PLANS("Planes de lectura", "Reading plans", "Planos de leitura", AppIconSlot.PLANS, "nav_plans"),
     SEARCH("Buscar", "Search", "Buscar", AppIconSlot.SEARCH, "nav_search"),
@@ -862,6 +863,7 @@ fun MainApp(
                         onNavigateToAngelus = { onOpenPrayer(SeasonalMarianPrayer.forDate(today).id) },
                         adventAntiphon = remember(today) { com.example.data.liturgy.AdventAntiphons.forDate(today, repository.vaticanPrayers) },
                         onOpenAdventAntiphons = { onOpenPrayer(com.example.data.liturgy.AdventAntiphons.PRAYER_ID) },
+                        onOpenMartyrology = { go(AppDestination.MARTYROLOGY) },
                         onNavigateToMorningPrayers = openMorningPrayers,
                         onNavigateToChaplet = {
                             openRosary(1)
@@ -1296,6 +1298,10 @@ fun MainApp(
                             )
                         )
                     )
+
+                    AppDestination.MARTYROLOGY -> LandscapeListColumn {
+                        com.example.ui.screens.MartyrologyScreen(currentLanguage, today)
+                    }
 
                     AppDestination.LICENSES -> com.example.ui.screens.LicensesScreen(
                         currentLanguage = currentLanguage,
