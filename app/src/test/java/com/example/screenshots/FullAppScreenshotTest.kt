@@ -507,10 +507,7 @@ class FullAppScreenshotTest {
                                         list.performScrollToNode(hasTestTag("daily_mass_card"))
                                         compose.onNodeWithTag("daily_mass_card").performScrollTo().assertIsDisplayed()
                                     }
-                                    detail("martyrology_row") {
-                                compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("today_more_toggle"))
-                            }
-                            detail("saint_today") {
+                                    detail("saint_today") {
                                         list.performScrollToNode(hasTestTag("today_more_toggle"))
                                         compose.onNodeWithTag("today_more_toggle").performScrollTo().performClick()
                                         list.performScrollToNode(hasTestTag("saint_of_the_day_card"))
@@ -805,6 +802,9 @@ class FullAppScreenshotTest {
                         }
                         // «Más para hoy» open on the saint of the day and «También hoy» (pass -Pshots.date for a day with world saints).
                         AppDestination.HOME -> if (!landscape) {
+                            detail("martyrology_row") {
+                                compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("daily_mass_card"))
+                            }
                             // The «O» antiphon of the day (December 17 to 23), with its Latin open.
                             if (com.example.data.liturgy.AdventAntiphons.isAntiphonDay(date)) detail("antiphon") {
                                 compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("home_advent_antiphon_toggle"))

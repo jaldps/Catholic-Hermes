@@ -31,6 +31,8 @@
 
 - **Dos entradas no se muestran en ningún idioma:** 24 de marzo, Simón de Trento (acusación de crimen ritual contra los judíos; la Iglesia suprimió el culto en 1965), y 9 de noviembre, imagen de Beirut (leyenda del mismo tipo). La segunda la propone el coordinador y espera el visto bueno del dueño. La lista está en `tools/martyrology/build.py`.
 - **Comprobado:** cada fecha romana del latín coincide con la fecha moderna de las dos traducciones propias; todos los días tienen texto en cada versión.
+- **Inglés:** Divinum Officium anunciaba 54 fiestas la víspera. `build.py` las pasa a su propio día.
+- **Crítico (23-dic):** 60 entradas en español y 25 en inglés contra el latín, sin sentidos cambiados ni datos perdidos. Sus correcciones están aplicadas; la versión corregida no ha pasado otra revisión.
 - **Sin comprobar:** ninguna persona ha revisado las traducciones propias.
 - **Falta:** los anuncios de las fiestas movibles (Pascua, Pentecostés y otras).
 - Datos y script: `tools/martyrology/`.
