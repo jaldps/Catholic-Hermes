@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.VidaVisualTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:19:56.270Z" hostname="runnervmee2he" time="6.333">
+  <properties/>
+  <testcase name="smallPortuguese" classname="com.example.VidaVisualTest" time="5.576"/>
+  <testcase name="smallSpanish" classname="com.example.VidaVisualTest" time="0.245"/>
+  <testcase name="landscapeEnglish" classname="com.example.VidaVisualTest" time="0.307"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

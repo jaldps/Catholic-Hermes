@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaRosaryGuideJourneyTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:16:58.017Z" hostname="runnervmee2he" time="9.908">
+  <properties/>
+  <testcase name="bookmarkRoutePreservesPortugueseDayAndReturnsToOrigin" classname="com.example.NovenaRosaryGuideJourneyTest" time="7.326"/>
+  <testcase name="rosaryLinkReturnsToSamePendingDayWithoutMarkingItPrayed" classname="com.example.NovenaRosaryGuideJourneyTest" time="1.315"/>
+  <testcase name="prayBothResumesPendingIntentionAndReturnsFromMercyWithoutCompletingIt" classname="com.example.NovenaRosaryGuideJourneyTest" time="1.065"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.LearningProgressReliabilityTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:15:15.029Z" hostname="runnervmee2he" time="2.831">
+  <properties/>
+  <testcase name="legacyHighWaterMarkDoesNotInventCompletedQuestions" classname="com.example.LearningProgressReliabilityTest" time="2.494"/>
+  <testcase name="writeFailureIsVisibleAndDoesNotStopFollowingWrites" classname="com.example.LearningProgressReliabilityTest" time="0.051"/>
+  <testcase name="itinerariesCoverEveryQuestionExactlyOnce" classname="com.example.LearningProgressReliabilityTest" time="0.034"/>
+  <testcase name="outOfOrderReadingCreditsOnlyVisitedQuestionsAndRemembersLatest" classname="com.example.LearningProgressReliabilityTest" time="0.046"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

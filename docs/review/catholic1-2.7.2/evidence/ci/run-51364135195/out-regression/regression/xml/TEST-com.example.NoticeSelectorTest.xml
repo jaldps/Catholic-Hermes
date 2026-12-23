@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NoticeSelectorTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:16:43.335Z" hostname="runnervmee2he" time="0.673">
+  <properties/>
+  <testcase name="chooseWhetherTheObligationFollowsATransfer" classname="com.example.NoticeSelectorTest" time="0.332"/>
+  <testcase name="novenaDayShowsTheOrdinalOpensTheRealDayAndAPrayedNovenaAsksNothing" classname="com.example.NoticeSelectorTest" time="0.018"/>
+  <testcase name="fixedFeastsFollowTransfersAndImpededFeastsAreSilent" classname="com.example.NoticeSelectorTest" time="0.01"/>
+  <testcase name="firstSundayOfAdventIsAdventStartAndItsFirstWeek" classname="com.example.NoticeSelectorTest" time="0.007"/>
+  <testcase name="everyCelebrationIsAnnouncedOverFiveYears" classname="com.example.NoticeSelectorTest" time="0.066"/>
+  <testcase name="everyCatalogNovenaGetsANameWithoutTheWordNovena" classname="com.example.NoticeSelectorTest" time="0.198"/>
+  <testcase name="monthlyDevotionsOnlyNotifyOnTheEveOfAnActivePendingDate" classname="com.example.NoticeSelectorTest" time="0.008"/>
+  <testcase name="holyWeekAndTriduumGiveEachDayItsText" classname="com.example.NoticeSelectorTest" time="0.004"/>
+  <testcase name="eveOfPentecostIsPentecostEve" classname="com.example.NoticeSelectorTest" time="0.004"/>
+  <testcase name="catalogHasEverySeasonCelebrationAndReminder" classname="com.example.NoticeSelectorTest" time="0.003"/>
+  <testcase name="weeklyAndMonthlyRemindersAndPlans" classname="com.example.NoticeSelectorTest" time="0.005"/>
+  <testcase name="holyDaysOfObligationOnlyWhenChosen" classname="com.example.NoticeSelectorTest" time="0.004"/>
+  <testcase name="novenaDayUsesTheRecipientNameNotTheTitle" classname="com.example.NoticeSelectorTest" time="0.004"/>
+  <testcase name="fastingAndFridayNoticesRespectTheCalendarAndLocalChoice" classname="com.example.NoticeSelectorTest" time="0.005"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.PlanReadingAccessTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:17:23.598Z" hostname="runnervmee2he" time="8.437">
+  <properties/>
+  <testcase name="aPendingParagraphLinkNeedsAConnectionRetriesAndComesBackUnreadOnTheSameDay" classname="com.example.PlanReadingAccessTest" time="6.722"/>
+  <testcase name="aBibleReadingOpensOfflineAndOpeningItDoesNotMarkTheDay" classname="com.example.PlanReadingAccessTest" time="0.879"/>
+  <testcase name="aCompletedReadingStaysReadAndTheCatechismRemembersWhereReadingStopped" classname="com.example.PlanReadingAccessTest" time="0.624"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

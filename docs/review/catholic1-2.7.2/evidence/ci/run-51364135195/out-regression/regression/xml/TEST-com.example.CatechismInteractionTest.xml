@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.CatechismInteractionTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:13:26.704Z" hostname="runnervmee2he" time="8.532">
+  <properties/>
+  <testcase name="offlineRetryKeepsTheTargetAndOfficialAttribution" classname="com.example.CatechismInteractionTest" time="5.759"/>
+  <testcase name="previousAndNextFollowSourcePagesAndContinueSavesNumber" classname="com.example.CatechismInteractionTest" time="0.536"/>
+  <testcase name="backReturnsToExpandedPartThenIndex" classname="com.example.CatechismInteractionTest" time="0.511"/>
+  <testcase name="lastParagraphDisablesNextPage" classname="com.example.CatechismInteractionTest" time="0.14"/>
+  <testcase name="unknownTitleShowsEmptyStateAndClearRestoresIndex" classname="com.example.CatechismInteractionTest" time="0.346"/>
+  <testcase name="goToValidatesTheNumberAndOpensExactParagraph" classname="com.example.CatechismInteractionTest" time="0.487"/>
+  <testcase name="paragraphNumberAndTitleSearchOpenTheViewer" classname="com.example.CatechismInteractionTest" time="0.337"/>
+  <testcase name="opensOnTheIndex" classname="com.example.CatechismInteractionTest" time="0.211"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

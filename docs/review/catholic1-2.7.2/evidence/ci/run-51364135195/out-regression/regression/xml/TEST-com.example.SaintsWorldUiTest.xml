@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.SaintsWorldUiTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:18:51.197Z" hostname="runnervmee2he" time="7.514">
+  <properties/>
+  <testcase name="homeShowsNothingWhenNoWorldSaintIsKeptToday" classname="com.example.SaintsWorldUiTest" time="6.799"/>
+  <testcase name="homeDoesNotPromoteALocalDateNorShowAnotherSaintOnHolyThursday" classname="com.example.SaintsWorldUiTest" time="0.499"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

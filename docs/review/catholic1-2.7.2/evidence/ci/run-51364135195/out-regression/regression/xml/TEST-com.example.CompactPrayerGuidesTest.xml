@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.CompactPrayerGuidesTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:13:45.399Z" hostname="runnervmee2he" time="16.75">
+  <properties/>
+  <testcase name="bothCompactGuidesFitWithoutScrollingAndOpenTheCorrectDevotion[APPLE-PT-1]" classname="com.example.CompactPrayerGuidesTest" time="7.723"/>
+  <testcase name="bothCompactGuidesFitWithoutScrollingAndOpenTheCorrectDevotion[APPLE-PT-1.3]" classname="com.example.CompactPrayerGuidesTest" time="1.449"/>
+  <testcase name="bothCompactGuidesFitWithoutScrollingAndOpenTheCorrectDevotion[CLASSIC-PT-1]" classname="com.example.CompactPrayerGuidesTest" time="1.353"/>
+  <testcase name="bothCompactGuidesFitWithoutScrollingAndOpenTheCorrectDevotion[CLASSIC-PT-1.3]" classname="com.example.CompactPrayerGuidesTest" time="1.181"/>
+  <testcase name="bothCompactGuidesFitWithoutScrollingAndOpenTheCorrectDevotion[GLASS-PT-1]" classname="com.example.CompactPrayerGuidesTest" time="1.225"/>
+  <testcase name="bothCompactGuidesFitWithoutScrollingAndOpenTheCorrectDevotion[GLASS-PT-1.3]" classname="com.example.CompactPrayerGuidesTest" time="1.275"/>
+  <testcase name="bothCompactGuidesFitWithoutScrollingAndOpenTheCorrectDevotion[SANCTUARY-PT-1]" classname="com.example.CompactPrayerGuidesTest" time="1.136"/>
+  <testcase name="bothCompactGuidesFitWithoutScrollingAndOpenTheCorrectDevotion[SANCTUARY-PT-1.3]" classname="com.example.CompactPrayerGuidesTest" time="1.176"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

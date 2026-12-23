@@ -1,0 +1,63 @@
+{
+ "part": "audit",
+ "totals": {
+  "tests": 20,
+  "failures": 1,
+  "errors": 0,
+  "skipped": 0
+ },
+ "classes": [
+  {
+   "cls": "com.example.MassHeadingSlotTest",
+   "tests": 7,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.115,
+   "file": "audit/xml/TEST-com.example.MassHeadingSlotTest.xml"
+  },
+  {
+   "cls": "com.example.PreviewBuildNotDebuggableTest",
+   "tests": 1,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.025,
+   "file": "audit/xml/TEST-com.example.PreviewBuildNotDebuggableTest.xml"
+  },
+  {
+   "cls": "com.example.Question52DoctrineTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.04,
+   "file": "audit/xml/TEST-com.example.Question52DoctrineTest.xml"
+  },
+  {
+   "cls": "com.example.SuggestionGospelJumpTest",
+   "tests": 5,
+   "failures": 1,
+   "errors": 0,
+   "skipped": 0,
+   "time": 11.027,
+   "file": "audit/xml/TEST-com.example.SuggestionGospelJumpTest.xml"
+  },
+  {
+   "cls": "com.example.VaticanInicioHeadingTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 3.264,
+   "file": "audit/xml/TEST-com.example.VaticanInicioHeadingTest.xml"
+  }
+ ],
+ "failed": [
+  {
+   "cls": "com.example.SuggestionGospelJumpTest",
+   "test": "aRequestOpensTheGospelOnceAndANewRequestOpensItAgain",
+   "message": "java.lang.AssertionError"
+  }
+ ]
+}

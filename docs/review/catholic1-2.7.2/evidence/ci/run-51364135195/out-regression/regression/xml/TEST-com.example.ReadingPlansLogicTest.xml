@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.ReadingPlansLogicTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:18:07.976Z" hostname="runnervmee2he" time="3.009">
+  <properties/>
+  <testcase name="auditedPsalmDaysPreserveThePortionInTheChosenEdition" classname="com.example.ReadingPlansLogicTest" time="1.997"/>
+  <testcase name="psalmsAreConvertedToTheEditionNumbering" classname="com.example.ReadingPlansLogicTest" time="0.059"/>
+  <testcase name="crossChapterPlanTargetsKeepTheConvertedEndChapter" classname="com.example.ReadingPlansLogicTest" time="0.032"/>
+  <testcase name="compactEncodingRoundTrips" classname="com.example.ReadingPlansLogicTest" time="0.028"/>
+  <testcase name="backupRoundTripCarriesPlanProgressAndMergesWithoutLoss" classname="com.example.ReadingPlansLogicTest" time="0.205"/>
+  <testcase name="dayIndexIsClampedToThePlan" classname="com.example.ReadingPlansLogicTest" time="0.029"/>
+  <testcase name="psalm23InTheBundledSpanishEditionIsTheShepherdAndPsalm51TheMiserere" classname="com.example.ReadingPlansLogicTest" time="0.276"/>
+  <testcase name="pendingDaysAreOnlyEarlierUnreadDays" classname="com.example.ReadingPlansLogicTest" time="0.035"/>
+  <testcase name="catalogLoadsBothPlansWith365Days" classname="com.example.ReadingPlansLogicTest" time="0.04"/>
+  <testcase name="storeStartsTogglesRebasesAndRestarts" classname="com.example.ReadingPlansLogicTest" time="0.052"/>
+  <testcase name="malformedCatalogReturnsNullWithoutInventingContent" classname="com.example.ReadingPlansLogicTest" time="0.032"/>
+  <testcase name="rebaseKeepsCompletedDaysAndMakesTheFirstPendingDayToday" classname="com.example.ReadingPlansLogicTest" time="0.022"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

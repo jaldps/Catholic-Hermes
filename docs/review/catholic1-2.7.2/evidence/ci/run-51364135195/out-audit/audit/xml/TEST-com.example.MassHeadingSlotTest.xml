@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MassHeadingSlotTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:14:02.804Z" hostname="runnervmee2he" time="0.115">
+  <properties/>
+  <testcase name="aFirstReadingFromASecondLetterIsTheFirstReading" classname="com.example.MassHeadingSlotTest" time="0.104"/>
+  <testcase name="aSundaySecondReadingFromASecondLetterIsStillTheSecondReading" classname="com.example.MassHeadingSlotTest" time="0.002"/>
+  <testcase name="songOfSongsIsAReadingNotThePsalm" classname="com.example.MassHeadingSlotTest" time="0.0"/>
+  <testcase name="aThirdReadingIsNeitherFirstNorSecond" classname="com.example.MassHeadingSlotTest" time="0.001"/>
+  <testcase name="aCanticleSungAsThePsalmIsThePsalm" classname="com.example.MassHeadingSlotTest" time="0.0"/>
+  <testcase name="englishSundayWithTheSecondBookOfSamuelIsNotAVariant" classname="com.example.MassHeadingSlotTest" time="0.0"/>
+  <testcase name="explicitSecondReadingHeadingsStaySecond" classname="com.example.MassHeadingSlotTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

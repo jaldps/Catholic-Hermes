@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.LectionaryEditionTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:15:18.397Z" hostname="runnervmee2he" time="2.859">
+  <properties/>
+  <testcase name="goodFridayRangesResolveCompletelyInAllBundledLanguages" classname="com.example.LectionaryEditionTest" time="2.342"/>
+  <testcase name="goodFridayPsalmSelectsEightVersesInEachEditionWithoutItsTitle" classname="com.example.LectionaryEditionTest" time="0.177"/>
+  <testcase name="holyFamilySelectionIncludesCareForElderlyParentsInVulgateNumbering" classname="com.example.LectionaryEditionTest" time="0.145"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

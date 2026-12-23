@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.CalendarRulesJourneyTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:13:18.583Z" hostname="runnervmee2he" time="7.517">
+  <properties/>
+  <testcase name="transfersAreReachableAndSurviveClosingAndReopeningSettings" classname="com.example.CalendarRulesJourneyTest" time="7.295"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

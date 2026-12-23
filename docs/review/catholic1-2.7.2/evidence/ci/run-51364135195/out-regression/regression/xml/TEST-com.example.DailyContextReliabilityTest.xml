@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.DailyContextReliabilityTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:14:17.269Z" hostname="runnervmee2he" time="3.179">
+  <properties/>
+  <testcase name="saintMappingUsesCapturedRequestDate" classname="com.example.DailyContextReliabilityTest" time="2.505"/>
+  <testcase name="dailyContentAndSaintRefreshTogetherAcrossDateRollover" classname="com.example.DailyContextReliabilityTest" time="0.353"/>
+  <testcase name="transfersChangeReadingsAndCacheWithoutChangingLanguage" classname="com.example.DailyContextReliabilityTest" time="0.052"/>
+  <testcase name="oversizedHttpBodiesAreUnavailableRatherThanReadWithoutLimit" classname="com.example.DailyContextReliabilityTest" time="0.038"/>
+  <testcase name="marianPrayerChangesForEasterThroughPentecost" classname="com.example.DailyContextReliabilityTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

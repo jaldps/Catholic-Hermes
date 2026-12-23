@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.PrayerAccompanimentUiTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:17:39.584Z" hostname="runnervmee2he" time="9.333">
+  <properties/>
+  <testcase name="guidanceIsSeparateAndTheListGoesBackWithoutKeepingTheSituation" classname="com.example.PrayerAccompanimentUiTest" time="6.045"/>
+  <testcase name="eachNeedReachesItsPrayerOrPlaceInTwoDecisions" classname="com.example.PrayerAccompanimentUiTest" time="1.356"/>
+  <testcase name="changingTheLanguageWithThePassageOpenNeverShowsTheOtherLanguagesGospel" classname="com.example.PrayerAccompanimentUiTest" time="0.321"/>
+  <testcase name="aNetworkErrorLeavesTheStablePassageAndALocalPrayerUsable" classname="com.example.PrayerAccompanimentUiTest" time="0.274"/>
+  <testcase name="aConfirmedGospelShowsItsCitationDateAndSourceAndTheStablePassageStaysAtHand" classname="com.example.PrayerAccompanimentUiTest" time="0.258"/>
+  <testcase name="griefOpensTheDeadWithoutASecondRowAndNeverThePrayerForTheSick" classname="com.example.PrayerAccompanimentUiTest" time="0.321"/>
+  <testcase name="coldStartDoesNotNeedMassAndALateResultNeverReplacesTheChosenPassage" classname="com.example.PrayerAccompanimentUiTest" time="0.319"/>
+  <testcase name="aColdStartShowsTheWeekdayGospelAutomaticallyAndReusesIt" classname="com.example.PrayerAccompanimentUiTest" time="0.227"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

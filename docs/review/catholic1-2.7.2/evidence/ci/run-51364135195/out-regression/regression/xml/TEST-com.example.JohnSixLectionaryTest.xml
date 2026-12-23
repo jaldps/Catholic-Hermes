@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.JohnSixLectionaryTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-23T15:14:58.695Z" hostname="runnervmee2he" time="3.428">
+  <properties/>
+  <testcase name="everyLectionaryRangeOfJohnSixKeepsItsVerses" classname="com.example.JohnSixLectionaryTest" time="2.661"/>
+  <testcase name="theLabelShowsBothNumbersOnlyWhereTheyDiffer" classname="com.example.JohnSixLectionaryTest" time="0.052"/>
+  <testcase name="theWidgetShowsTheNumberTheIncludedBibleOpens" classname="com.example.JohnSixLectionaryTest" time="0.086"/>
+  <testcase name="corpusChristiGospelReadsTheWholeDiscourseInEveryLanguage" classname="com.example.JohnSixLectionaryTest" time="0.268"/>
+  <testcase name="theMassReadingOfCorpusChristiIsComplete" classname="com.example.JohnSixLectionaryTest" time="0.162"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
