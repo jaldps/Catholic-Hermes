@@ -1,0 +1,186 @@
+{
+ "part": "audit",
+ "totals": {
+  "tests": 52,
+  "failures": 13,
+  "errors": 0,
+  "skipped": 0
+ },
+ "classes": [
+  {
+   "cls": "com.example.MassHeadingSlotTest",
+   "tests": 3,
+   "failures": 3,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.025,
+   "file": "audit/xml/TEST-com.example.MassHeadingSlotTest.xml"
+  },
+  {
+   "cls": "com.example.OratoryMediaTest",
+   "tests": 7,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.034,
+   "file": "audit/xml/TEST-com.example.OratoryMediaTest.xml"
+  },
+  {
+   "cls": "com.example.SaintsHonorificSearchTest",
+   "tests": 1,
+   "failures": 1,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.161,
+   "file": "audit/xml/TEST-com.example.SaintsHonorificSearchTest.xml"
+  },
+  {
+   "cls": "com.example.SuggestionGospelJumpTest",
+   "tests": 5,
+   "failures": 1,
+   "errors": 0,
+   "skipped": 0,
+   "time": 6.626,
+   "file": "audit/xml/TEST-com.example.SuggestionGospelJumpTest.xml"
+  },
+  {
+   "cls": "com.example.TheologyEditorialConsistencyTest",
+   "tests": 2,
+   "failures": 2,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.052,
+   "file": "audit/xml/TEST-com.example.TheologyEditorialConsistencyTest.xml"
+  },
+  {
+   "cls": "com.example.VaticanInicioHeadingTest",
+   "tests": 2,
+   "failures": 2,
+   "errors": 0,
+   "skipped": 0,
+   "time": 2.251,
+   "file": "audit/xml/TEST-com.example.VaticanInicioHeadingTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceBufferTest",
+   "tests": 5,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.026,
+   "file": "audit/xml/TEST-com.example.VoiceBufferTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceLicencePolicyTest",
+   "tests": 1,
+   "failures": 1,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.017,
+   "file": "audit/xml/TEST-com.example.VoiceLicencePolicyTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceLimiterTest",
+   "tests": 2,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.196,
+   "file": "audit/xml/TEST-com.example.VoiceLimiterTest.xml"
+  },
+  {
+   "cls": "com.example.VoicePlanTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.02,
+   "file": "audit/xml/TEST-com.example.VoicePlanTest.xml"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceDspAuditTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.418,
+   "file": "audit/xml/TEST-com.example.ui.screens.OratoryVoiceDspAuditTest.xml"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "tests": 17,
+   "failures": 3,
+   "errors": 0,
+   "skipped": 0,
+   "time": 13.747,
+   "file": "audit/xml/TEST-com.example.ui.screens.OratoryVoiceSimulationTest.xml"
+  }
+ ],
+ "failed": [
+  {
+   "cls": "com.example.MassHeadingSlotTest",
+   "test": "aFirstReadingFromASecondLetterIsTheFirstReading",
+   "message": "java.lang.AssertionError"
+  },
+  {
+   "cls": "com.example.MassHeadingSlotTest",
+   "test": "songOfSongsIsAReadingNotThePsalm",
+   "message": "java.lang.AssertionError"
+  },
+  {
+   "cls": "com.example.MassHeadingSlotTest",
+   "test": "englishSundayWithTheSecondBookOfSamuelIsNotAVariant",
+   "message": "java.lang.AssertionError"
+  },
+  {
+   "cls": "com.example.SaintsHonorificSearchTest",
+   "test": "honorificsInAnotherFormStillFindTheSaint",
+   "message": "java.lang.AssertionError: expected:<(thomas_aquinas_priest, thomas_aquinas_priest)> but was:<(null, albert_the_great_bishop)>"
+  },
+  {
+   "cls": "com.example.SuggestionGospelJumpTest",
+   "test": "aRequestOpensTheGospelOnceAndANewRequestOpensItAgain",
+   "message": "java.lang.AssertionError"
+  },
+  {
+   "cls": "com.example.TheologyEditorialConsistencyTest",
+   "test": "spanishCatechismReferencesUseTheAppAbbreviation",
+   "message": "java.lang.AssertionError: Lecciones con \u00abCIC\u00bb en ES; usar CEC: [sac_1_baptism, sac_2_confirmation, sac_3_eucharist, sac_4_confession, sac_5_anointing, sac_6_vocation, par_1_sower, par_2_samaritan, par_3_prodigal_son, par_4_wheat_tares, par_5_pearl, par_6_pharisee_tax_collector, apo_1_justification, apo_2_charity, apo_3_spiritual_armor]"
+  },
+  {
+   "cls": "com.example.TheologyEditorialConsistencyTest",
+   "test": "questionsDoNotNameTheRetiredBrand",
+   "message": "java.lang.AssertionError: Marca retirada en preguntas: [66]"
+  },
+  {
+   "cls": "com.example.VaticanInicioHeadingTest",
+   "test": "portugueseFeminineOpeningKeepsTheFirstReading",
+   "message": "java.lang.AssertionError: expected:<2> but was:<1>"
+  },
+  {
+   "cls": "com.example.VaticanInicioHeadingTest",
+   "test": "spanishFeminineOpeningIsAHeading",
+   "message": "java.lang.AssertionError: expected:<2> but was:<1>"
+  },
+  {
+   "cls": "com.example.VoiceLicencePolicyTest",
+   "test": "noPackIsNonCommercialOrNoDerivatives",
+   "message": "java.lang.AssertionError: Restricted voice licences: [pt_BR-miro-high, es_MX-laura-high, pt_BR-dii]"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "phoneMicrophoneWithoutHeadphonesNeverUsesTheSpeaker",
+   "message": "java.lang.AssertionError: expected:<[phones]> but was:<[unavailable]>"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "phoneMicrophoneIntoBluetoothMusicHeadphonesReportsTheDelayAndNeverUsesTheSpeaker",
+   "message": "java.lang.AssertionError: delay reported"
+  },
+  {
+   "cls": "com.example.ui.screens.OratoryVoiceSimulationTest",
+   "test": "phoneMicrophoneStopsWhenACallStarts",
+   "message": "java.lang.AssertionError"
+  }
+ ]
+}

@@ -1,0 +1,1 @@
+lastAudioFocusRequest=null (none expected: music and effects keep playing)
