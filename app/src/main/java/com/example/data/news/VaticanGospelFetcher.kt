@@ -113,13 +113,14 @@ class VaticanGospelFetcher(
 
         private fun AppLanguage.matchesTag(tag: String): Boolean = Locale.forLanguageTag(tag.trim()).language == code
 
-        // How each language opens a reading. Spanish then gives the citation a
+        // How each language opens a reading. «Comienzo de la carta…» and «Início da Segunda Carta…» open a reading
+        // too (MISA-02: without them the Portuguese first reading was lost). Spanish then gives the citation a
         // line of its own; English and Portuguese end the heading with it.
         private val HEADING = Regex(
             "^(Lectura|Lecturas|Salmo|Evangelio|Aleluya|Secuencia" +
-                "|(Primera|Segunda|Tercera)\\s+lectura|(Comienzo|Principio)\\s+del\\s+(libro|santo\\s+evangelio|evangelio)" +
+                "|(Primera|Segunda|Tercera)\\s+lectura|(Comienzo|Principio)\\s+(del|de\\s+la|de\\s+los)\\s+(libro|santo\\s+evangelio|evangelio|carta|primera|segunda|tercera|profecía|lamentaciones|hechos)" +
                 "|A reading|Reading|(First|Second|Third)\\s+Reading|The beginning of|From the Gospel|The Gospel|Responsorial|Psalm|Alleluia" +
-                "|Leitura|(Primeira|Segunda|Terceira)\\s+Leitura|(Início|Começo|Princípio)\\s+do\\s+(livro|santo\\s+Evangelho|Evangelho)" +
+                "|Leitura|(Primeira|Segunda|Terceira)\\s+Leitura|(Início|Começo|Princípio)\\s+(do|da|dos)\\s+(livro|santo\\s+Evangelho|Evangelho|carta|primeira|segunda|terceira|profecia|lamentações|atos)" +
                 "|Proclamação|Evangelho|Salmo responsorial)\\b",
             RegexOption.IGNORE_CASE
         )

@@ -30,17 +30,26 @@ internal data class SourcedMassSection(val section: MassSection, val origin: Mas
 
 private enum class Slot { FIRST, PSALM, SECOND, SEQUENCE, ACCLAMATION, GOSPEL }
 
+// The ordinal names the reading only next to the word for «reading»: «Segunda lectura», «Second Reading»,
+// «Reading 2», «Lectura II». In «Lectura de la segunda carta…», «the Second Book of Samuel» or «Início da Segunda
+// Carta…» it names the book, and the reading is still whichever comes next (MISA-01, MISA-03).
+private val secondReading = Regex("""\b(segunda\s+lectura|second\s+reading|segunda\s+leitura|(lectura|reading|leitura)\s+(2|ii)|2(ª|a|nd)?\s+(lectura|leitura|reading))\b""")
+private val thirdReading = Regex("""\b(tercera\s+lectura|third\s+reading|terceira\s+leitura|(lectura|reading|leitura)\s+(3|iii)|3(ª|a|rd)?\s+(lectura|leitura|reading))\b""")
+// A canticle sung as the psalm («Cántico Ex 15»), not a reading from the Song of Songs («Leitura do Cântico dos Cânticos»).
+private val readingWord = Regex("""\b(lectura|leitura|reading)\b""")
+
 private fun slots(sections: List<MassSection>): List<Pair<Slot?, MassSection>> {
     var readings = 0
     return sections.map { section ->
         val heading = section.heading.lowercase(Locale.ROOT)
+        val canticle = listOf("cântico", "cántico", "canticle").any(heading::contains) && !readingWord.containsMatchIn(heading)
         val slot = when {
             listOf("alelu", "allelu", "aclam", "acclam").any(heading::contains) -> Slot.ACCLAMATION
             listOf("secuencia", "sequence", "sequência").any(heading::contains) -> Slot.SEQUENCE
             listOf("evangel", "gospel").any(heading::contains) -> Slot.GOSPEL
-            listOf("salmo", "psalm", "responsorial", "cântico", "cántico", "canticle").any(heading::contains) -> Slot.PSALM
-            listOf("tercera", "terceira", "third").any(heading::contains) -> null
-            listOf("segunda", "second", "reading 2").any(heading::contains) -> Slot.SECOND
+            listOf("salmo", "psalm", "responsorial").any(heading::contains) || canticle -> Slot.PSALM
+            thirdReading.containsMatchIn(heading) -> null
+            secondReading.containsMatchIn(heading) -> Slot.SECOND
             else -> when (++readings) {
                 1 -> Slot.FIRST
                 2 -> Slot.SECOND
