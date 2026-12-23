@@ -1,0 +1,6 @@
+# Corrections on 2.7.4 (critic audit, docs/review/catholic1-2.7.2)
+com.example.MassHeadingSlotTest
+com.example.VaticanInicioHeadingTest
+com.example.Question52DoctrineTest
+com.example.PreviewBuildNotDebuggableTest
+com.example.SuggestionGospelJumpTest

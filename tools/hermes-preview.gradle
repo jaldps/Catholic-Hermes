@@ -18,6 +18,9 @@ gradle.beforeProject { project ->
         }
         project.android.buildTypes.named('debug') {
             applicationIdSuffix = '.hermespreview'
+            // PRIV-01: the APK people install must not be debuggable, or `adb shell run-as` copies the private
+            // journal database off an unlocked phone. Package, signature and versionCode are unchanged.
+            debuggable = false
             resValue 'string', 'app_name', "Catholic1"
         }
         project.androidComponents.onVariants(project.androidComponents.selector().withBuildType('debug')) { variant ->
