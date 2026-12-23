@@ -21,7 +21,7 @@ encontrados ofrece el texto completo de las lecturas en español o portugués co
 
 | Proyecto | Qué ofrece | Código | Textos | Comentario |
 |---|---|---|---|---|
-| [Dancrf/liturgia-diaria](https://github.com/Dancrf/liturgia-diaria) (★230) | API en portugués con oraciones, antífonas y lecturas; **v3** admite varias celebraciones el mismo día | sin licencia visible | no lo dice | Es la que ya usa la app, en v2. La v3 resolvería los días con varias celebraciones (MISA-10). Sin licencia: uso tolerado, no garantizado |
+| [Dancrf/liturgia-diaria](https://github.com/Dancrf/liturgia-diaria) (★230) | API en portugués con oraciones, antífonas y lecturas; **v3** admite varias celebraciones el mismo día | sin licencia visible | no lo dice | Es la que ya usa la app, en v2. La v3 permitiría elegir entre varias celebraciones del mismo día. Sin licencia: uso tolerado, no garantizado |
 | [zeanuri/lecturasdeldia](https://github.com/zeanuri/lecturasdeldia) | generador de lecturasdeldia.org desde el Leccionario de la CEE, también en euskera | MIT | «Los textos litúrgicos son propiedad de la Conferencia Episcopal Española» | Es la fuente española que ya usa la app. No da permiso para los textos |
 | [cpbjr/catholic-readings-api](https://github.com/cpbjr/catholic-readings-api) (★43) | JSON en GitHub Pages: **solo citas** de las lecturas, santos y calendario, en inglés | MIT | no reproduce textos | Útil como **segunda opinión** de las citas del día |
 | [westhong/catholic-daily-readings](https://github.com/westhong/catholic-daily-readings) | **solo citas** y número de Leccionario, independiente de la traducción | MIT | declara que los textos NABRE y del Leccionario son de sus titulares, uso privado | Mismo papel: comprobar citas, no mostrar textos |
