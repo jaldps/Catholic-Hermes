@@ -1,0 +1,93 @@
+{
+ "part": "audit",
+ "totals": {
+  "tests": 45,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "classes": [
+  {
+   "cls": "com.example.MartyrologyTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.123,
+   "file": "audit/xml/TEST-com.example.MartyrologyTest.xml"
+  },
+  {
+   "cls": "com.example.MassHeadingSlotTest",
+   "tests": 7,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.078,
+   "file": "audit/xml/TEST-com.example.MassHeadingSlotTest.xml"
+  },
+  {
+   "cls": "com.example.OratoryMediaTest",
+   "tests": 7,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.034,
+   "file": "audit/xml/TEST-com.example.OratoryMediaTest.xml"
+  },
+  {
+   "cls": "com.example.PiperVoiceSelectionTest",
+   "tests": 6,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.039,
+   "file": "audit/xml/TEST-com.example.PiperVoiceSelectionTest.xml"
+  },
+  {
+   "cls": "com.example.PreviewBuildNotDebuggableTest",
+   "tests": 1,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.017,
+   "file": "audit/xml/TEST-com.example.PreviewBuildNotDebuggableTest.xml"
+  },
+  {
+   "cls": "com.example.Question52DoctrineTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.027,
+   "file": "audit/xml/TEST-com.example.Question52DoctrineTest.xml"
+  },
+  {
+   "cls": "com.example.VaticanInicioHeadingTest",
+   "tests": 4,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 4.425,
+   "file": "audit/xml/TEST-com.example.VaticanInicioHeadingTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceInventoryTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 3.197,
+   "file": "audit/xml/TEST-com.example.VoiceInventoryTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceSettingsUiTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 6.326,
+   "file": "audit/xml/TEST-com.example.VoiceSettingsUiTest.xml"
+  }
+ ],
+ "failed": []
+}

@@ -1,0 +1,6 @@
+== app/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml
+package="com.aistudio.sanctafides.qvmrpx"
+android:debuggable="true"
+== app/build/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml
+package="com.aistudio.sanctafides.qvmrpx"
+android:debuggable="true"

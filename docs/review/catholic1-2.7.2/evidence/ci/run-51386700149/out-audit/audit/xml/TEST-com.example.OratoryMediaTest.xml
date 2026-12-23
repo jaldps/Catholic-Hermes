@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.OratoryMediaTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-23T16:57:19.393Z" hostname="runnervmee2he" time="0.034">
+  <properties/>
+  <testcase name="smallPhotosKeepTheirSize" classname="com.example.OratoryMediaTest" time="0.001"/>
+  <testcase name="speakerAndHeadphonesWithoutAMicAreNeverWiredHeadsets" classname="com.example.OratoryMediaTest" time="0.001"/>
+  <testcase name="phoneMicPlaysOnlyOnTheEarsAndPrefersTheCable" classname="com.example.OratoryMediaTest" time="0.009"/>
+  <testcase name="largePhotosFitTheLongSideAndKeepTheirShape" classname="com.example.OratoryMediaTest" time="0.001"/>
+  <testcase name="microphoneOnlyForTheSceneAndOnlyAudio" classname="com.example.OratoryMediaTest" time="0.001"/>
+  <testcase name="whispersAreAmplifiedAndSuddenPeaksAreBounded" classname="com.example.OratoryMediaTest" time="0.014"/>
+  <testcase name="subsamplingNeverDropsBelowTheLimit" classname="com.example.OratoryMediaTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

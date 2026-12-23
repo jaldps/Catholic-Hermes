@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MartyrologyTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-23T16:57:13.303Z" hostname="runnervmee2he" time="5.123">
+  <properties/>
+  <testcase name="englishFeastsAreAnnouncedOnTheirOwnDay" classname="com.example.MartyrologyTest" time="4.21"/>
+  <testcase name="leapYearRepeatsTheSixthDayBeforeMarch" classname="com.example.MartyrologyTest" time="0.038"/>
+  <testcase name="noEntryIsLeftOut" classname="com.example.MartyrologyTest" time="0.035"/>
+  <testcase name="everyDayOfAYearHasCleanTextInEveryLanguageAndVersion" classname="com.example.MartyrologyTest" time="0.628"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

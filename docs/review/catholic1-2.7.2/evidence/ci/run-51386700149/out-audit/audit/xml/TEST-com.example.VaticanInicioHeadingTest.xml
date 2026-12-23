@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.VaticanInicioHeadingTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-23T16:57:21.132Z" hostname="runnervmee2he" time="4.425">
+  <properties/>
+  <testcase name="theBookOpeningStillWorks" classname="com.example.VaticanInicioHeadingTest" time="2.1"/>
+  <testcase name="portugueseFeminineOpeningKeepsTheFirstReading" classname="com.example.VaticanInicioHeadingTest" time="0.037"/>
+  <testcase name="spanishFeminineOpeningIsAHeading" classname="com.example.VaticanInicioHeadingTest" time="0.033"/>
+  <testcase name="portugueseProphecyOpeningIsAHeading" classname="com.example.VaticanInicioHeadingTest" time="0.029"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
