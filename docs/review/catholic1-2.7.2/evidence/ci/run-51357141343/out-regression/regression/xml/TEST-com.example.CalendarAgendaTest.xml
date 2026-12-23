@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.CalendarAgendaTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-23T14:41:34.233Z" hostname="runnervmee2he" time="3.998">
+  <properties/>
+  <testcase name="everyRowCarriesItsDateInOrderAcrossYearAndLeapDay" classname="com.example.CalendarAgendaTest" time="3.279"/>
+  <testcase name="lentenFridayIsListedWithItsDiscipline" classname="com.example.CalendarAgendaTest" time="0.08"/>
+  <testcase name="solemnityOnFridayCarriesNoAbstinenceAndOrdinaryFridaysFollowTheReadersChoice" classname="com.example.CalendarAgendaTest" time="0.064"/>
+  <testcase name="agendaAndObservancesAgreeOnEveryCase" classname="com.example.CalendarAgendaTest" time="0.207"/>
+  <testcase name="ashWednesdayAndGoodFridayAreFastDaysAndRulesMoveTheAgenda" classname="com.example.CalendarAgendaTest" time="0.081"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

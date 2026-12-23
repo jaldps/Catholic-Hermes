@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.PrayerOccasionsCatalogTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-23T14:47:53.550Z" hostname="runnervmee2he" time="0.501">
+  <properties/>
+  <testcase name="everyPrayerHasAnOccasion" classname="com.example.PrayerOccasionsCatalogTest" time="0.464"/>
+  <testcase name="movableCelebrationsAreFound" classname="com.example.PrayerOccasionsCatalogTest" time="0.024"/>
+  <testcase name="immaculateConceptionDayHighlightsAdventAndTheFeast" classname="com.example.PrayerOccasionsCatalogTest" time="0.005"/>
+  <testcase name="everyOccasionListsKnownPrayers" classname="com.example.PrayerOccasionsCatalogTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

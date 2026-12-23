@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.CatechismReaderLogicTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-23T14:42:13.694Z" hostname="runnervmee2he" time="3.235">
+  <properties/>
+  <testcase name="aParagraphQueryAcceptsSectionSignsAndReferencePrefixes" classname="com.example.CatechismReaderLogicTest" time="2.631"/>
+  <testcase name="invalidSourceCatalogFailsClosed" classname="com.example.CatechismReaderLogicTest" time="0.063"/>
+  <testcase name="scrollScriptUsesAnExactNumericBoundaryAndDoesNotExtractText" classname="com.example.CatechismReaderLogicTest" time="0.045"/>
+  <testcase name="searchUsesLocalizedIndexHeadingsRatherThanParagraphBodies" classname="com.example.CatechismReaderLogicTest" time="0.083"/>
+  <testcase name="navigationMovesBetweenOfficialPagesNotParagraphsOrOutlineSections" classname="com.example.CatechismReaderLogicTest" time="0.125"/>
+  <testcase name="officialOriginIsExactAndExternalBrowserLinksAreRestricted" classname="com.example.CatechismReaderLogicTest" time="0.039"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

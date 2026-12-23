@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.CalendarIdentityConsumersTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-23T14:41:47.737Z" hostname="runnervmee2he" time="3.94">
+  <properties/>
+  <testcase name="generalSaintsComeFromIdentityNotTitles" classname="com.example.CalendarIdentityConsumersTest" time="3.192"/>
+  <testcase name="transferRulesMoveTheHighlight" classname="com.example.CalendarIdentityConsumersTest" time="0.073"/>
+  <testcase name="aDateImpededThisYearShowsNextYearsDate" classname="com.example.CalendarIdentityConsumersTest" time="0.069"/>
+  <testcase name="aGeneralSaintEnrichedFromTheEnglishFeedKeepsTextInEveryLanguage" classname="com.example.CalendarIdentityConsumersTest" time="0.064"/>
+  <testcase name="withoutAGeneralSaintTheRowIsOmitted" classname="com.example.CalendarIdentityConsumersTest" time="0.064"/>
+  <testcase name="immaculateConceptionOnAdventSundayIsHighlightedForMonday" classname="com.example.CalendarIdentityConsumersTest" time="0.038"/>
+  <testcase name="localFeastsStaySearchableButAreNeverHighlightedOrDated" classname="com.example.CalendarIdentityConsumersTest" time="0.078"/>
+  <testcase name="alsoTodayNeedsAnAccreditedGeneralCorrespondence" classname="com.example.CalendarIdentityConsumersTest" time="0.046"/>
+  <testcase name="annunciationMovedOutOfHolyWeekIsHighlightedOnItsObservedDate" classname="com.example.CalendarIdentityConsumersTest" time="0.046"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

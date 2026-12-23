@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MassVaticanSourceTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-23T14:44:58.653Z" hostname="runnervmee2he" time="14.594">
+  <properties/>
+  <testcase name="mixedShowsVaticanReadingsThePopeAndTheApiPsalm" classname="com.example.MassVaticanSourceTest" time="8.557"/>
+  <testcase name="retryReplacesAnIncompatibleEnglishFeed" classname="com.example.MassVaticanSourceTest" time="0.518"/>
+  <testcase name="unavailableApiShowsVaticanFallbackWithoutChangingPreference" classname="com.example.MassVaticanSourceTest" time="0.463"/>
+  <testcase name="retryReplacesAnIncompatiblePortugueseFeed" classname="com.example.MassVaticanSourceTest" time="0.426"/>
+  <testcase name="jumpPickerKeepsTheChosenLessonAtMaximumText" classname="com.example.MassVaticanSourceTest" time="0.89"/>
+  <testcase name="aPapalCommentaryForAnotherCelebrationIsLabelled" classname="com.example.MassVaticanSourceTest" time="0.75"/>
+  <testcase name="matchingCalendarShowsNoLocalNote" classname="com.example.MassVaticanSourceTest" time="0.337"/>
+  <testcase name="jumpPickerKeepsTheChosenLessonAtLargeText" classname="com.example.MassVaticanSourceTest" time="0.698"/>
+  <testcase name="wrongDayCannotSupplyEitherTheReadingsOrTheCommentary" classname="com.example.MassVaticanSourceTest" time="0.497"/>
+  <testcase name="firstSourceFailsAndAlternativeShowsItsOwnCalendar" classname="com.example.MassVaticanSourceTest" time="0.416"/>
+  <testcase name="mismatchingTransfersShowTheIncludedSelectionAndKeepTheExternalSource" classname="com.example.MassVaticanSourceTest" time="0.577"/>
+  <testcase name="changingLanguageDoesNotPublishALateGospelFromThePreviousRequest" classname="com.example.MassVaticanSourceTest" time="0.184"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

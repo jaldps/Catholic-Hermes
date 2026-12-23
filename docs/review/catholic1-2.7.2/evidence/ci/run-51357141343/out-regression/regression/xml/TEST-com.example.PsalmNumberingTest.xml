@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.PsalmNumberingTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-23T14:47:54.730Z" hostname="runnervmee2he" time="5.459">
+  <properties/>
+  <testcase name="shepherdPsalmInBundledEditions" classname="com.example.PsalmNumberingTest" time="3.629"/>
+  <testcase name="editionTableMatchesAssetText" classname="com.example.PsalmNumberingTest" time="0.368"/>
+  <testcase name="everyPsalmsCourseLessonResolvesInEveryLanguage" classname="com.example.PsalmNumberingTest" time="0.256"/>
+  <testcase name="editionNumberingTable" classname="com.example.PsalmNumberingTest" time="0.033"/>
+  <testcase name="lamentPsalmTwentyTwoIsHebrewTwentyTwo" classname="com.example.PsalmNumberingTest" time="0.161"/>
+  <testcase name="hebrewEditionNeedsNoConversion" classname="com.example.PsalmNumberingTest" time="0.284"/>
+  <testcase name="courseALessonThreeIsShepherdPsalm" classname="com.example.PsalmNumberingTest" time="0.212"/>
+  <testcase name="convertAndLabel" classname="com.example.PsalmNumberingTest" time="0.032"/>
+  <testcase name="mappingTable" classname="com.example.PsalmNumberingTest" time="0.024"/>
+  <testcase name="miserereInBundledEditions" classname="com.example.PsalmNumberingTest" time="0.173"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

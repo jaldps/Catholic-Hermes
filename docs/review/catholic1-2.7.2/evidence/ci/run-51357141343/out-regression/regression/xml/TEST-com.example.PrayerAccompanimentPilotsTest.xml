@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.PrayerAccompanimentPilotsTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-23T14:47:22.758Z" hostname="runnervmee2he" time="0.555">
+  <properties/>
+  <testcase name="everyNeedLinksOnlyPrayersOfTheCatalogueInTheThreeLanguages" classname="com.example.PrayerAccompanimentPilotsTest" time="0.507"/>
+  <testcase name="everyNeedOpensItsOccasionAndItsMainPrayerBelongsToIt" classname="com.example.PrayerAccompanimentPilotsTest" time="0.016"/>
+  <testcase name="labelsAndGuidanceAreTrilingualAndTheTableIsCovered" classname="com.example.PrayerAccompanimentPilotsTest" time="0.001"/>
+  <testcase name="theBundledGospelOfANetworkFailureIsNeverTheDaysGospel" classname="com.example.PrayerAccompanimentPilotsTest" time="0.017"/>
+  <testcase name="aGospelConfirmedByASourceIsTheDaysForThatKeyOnly" classname="com.example.PrayerAccompanimentPilotsTest" time="0.007"/>
+  <testcase name="noNeedDuplicatesTheFourExistingEntries" classname="com.example.PrayerAccompanimentPilotsTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

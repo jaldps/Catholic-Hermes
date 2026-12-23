@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.MissalTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-23T14:45:29.659Z" hostname="runnervmee2he" time="5.439">
+  <properties/>
+  <testcase name="theDeuterocanonicalAdditionsArePresentInEveryLanguage" classname="com.example.MissalTest" time="3.619"/>
+  <testcase name="easterShowsTheEasterGospel" classname="com.example.MissalTest" time="0.237"/>
+  <testcase name="liturgicalDayFollowsTheDate" classname="com.example.MissalTest" time="0.29"/>
+  <testcase name="christmasShowsTheChristmasGospel" classname="com.example.MissalTest" time="0.206"/>
+  <testcase name="todayResolvesWithoutError" classname="com.example.MissalTest" time="0.041"/>
+  <testcase name="differentDaysGiveDifferentReadings" classname="com.example.MissalTest" time="0.224"/>
+  <testcase name="everyLectionaryCitationRendersInEveryLanguage" classname="com.example.MissalTest" time="0.306"/>
+  <testcase name="readingsFollowTheSelectedLanguage" classname="com.example.MissalTest" time="0.225"/>
+  <system-out><![CDATA[today: Wednesday, 23 December 2026 | Optional memorial: Saint John of Kanty, Priest | gospel=(ferial, not in bundled lectionary)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

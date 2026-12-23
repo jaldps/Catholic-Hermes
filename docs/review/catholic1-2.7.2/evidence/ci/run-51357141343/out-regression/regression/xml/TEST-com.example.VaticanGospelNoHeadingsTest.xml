@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.VaticanGospelNoHeadingsTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-23T14:50:10.864Z" hostname="runnervmee2he" time="3.937">
+  <properties/>
+  <testcase name="citationOnlyDays" classname="com.example.VaticanGospelNoHeadingsTest" time="2.979"/>
+  <testcase name="withoutAttributionNothingIsCut" classname="com.example.VaticanGospelNoHeadingsTest" time="0.059"/>
+  <testcase name="standaloneEnglishAndSpacedPortugueseSignaturesDoNotBecomeScripture" classname="com.example.VaticanGospelNoHeadingsTest" time="0.043"/>
+  <testcase name="everyDayParsesWithCleanReadings" classname="com.example.VaticanGospelNoHeadingsTest" time="0.231"/>
+  <testcase name="sundayWithNumberedReadings" classname="com.example.VaticanGospelNoHeadingsTest" time="0.062"/>
+  <testcase name="headedDaysAreUnchanged" classname="com.example.VaticanGospelNoHeadingsTest" time="0.067"/>
+  <testcase name="aTwoParagraphReflectionIsCutAtItsFirstParagraph" classname="com.example.VaticanGospelNoHeadingsTest" time="0.042"/>
+  <testcase name="popesWordsStandApartFromTheGospelInEveryLanguage" classname="com.example.VaticanGospelNoHeadingsTest" time="0.192"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

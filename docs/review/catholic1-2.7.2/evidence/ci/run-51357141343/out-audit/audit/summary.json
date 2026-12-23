@@ -1,0 +1,39 @@
+{
+ "part": "audit",
+ "totals": {
+  "tests": 19,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+ },
+ "classes": [
+  {
+   "cls": "com.example.PiperVoiceSelectionTest",
+   "tests": 6,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 0.041,
+   "file": "audit/xml/TEST-com.example.PiperVoiceSelectionTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceInventoryTest",
+   "tests": 10,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 5.907,
+   "file": "audit/xml/TEST-com.example.VoiceInventoryTest.xml"
+  },
+  {
+   "cls": "com.example.VoiceSettingsUiTest",
+   "tests": 3,
+   "failures": 0,
+   "errors": 0,
+   "skipped": 0,
+   "time": 6.568,
+   "file": "audit/xml/TEST-com.example.VoiceSettingsUiTest.xml"
+  }
+ ],
+ "failed": []
+}

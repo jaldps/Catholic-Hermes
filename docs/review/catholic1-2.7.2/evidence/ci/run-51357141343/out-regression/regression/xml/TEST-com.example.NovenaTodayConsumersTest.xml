@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.example.NovenaTodayConsumersTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-23T14:46:44.724Z" hostname="runnervmee2he" time="7.048">
+  <properties/>
+  <testcase name="undatedDaysAreNeverTodayAndTheLinkUsesTheRealNumber" classname="com.example.NovenaTodayConsumersTest" time="4.721"/>
+  <testcase name="smallAndLargeClockShowThePreceptAndTheNovenaTogether" classname="com.example.NovenaTodayConsumersTest" time="1.588"/>
+  <testcase name="twoNovenasOnePrayedTodayTheNoticeNamesTheOther" classname="com.example.NovenaTodayConsumersTest" time="0.101"/>
+  <testcase name="dayThreeMarkedTodayAsksNothingMoreUntilTomorrow" classname="com.example.NovenaTodayConsumersTest" time="0.072"/>
+  <testcase name="aTripMovesOnlyTodayNeverTheProgress" classname="com.example.NovenaTodayConsumersTest" time="0.069"/>
+  <testcase name="unmarkingFinishingAndReopeningRecalculateWithoutTouchingTheIntention" classname="com.example.NovenaTodayConsumersTest" time="0.1"/>
+  <testcase name="theLockScreenShowsOnlyTheNovenaNoticeTitleAndNeedsNoFullScreen" classname="com.example.NovenaTodayConsumersTest" time="0.101"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
