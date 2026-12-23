@@ -2,6 +2,17 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.7.3
+
+[Descargar Catholic1 2.7.3](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.3/Catholic1-2.7.3.apk) · Código 102. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
+
+- **Inicio.** Del 17 al 23 de diciembre, «Hoy en la Iglesia» empieza con la antífona «Oh» del día, con su latín y acceso a las siete.
+- **Explorar.** Las secciones se agrupan en «Conocer la fe» y «Vida de la Iglesia». No cambia ningún destino.
+- **Biblia en portugués.** 140 signos mal leídos por el escáner, corregidos con la página impresa de 1956.
+- **Licencias.** Se añade Divinum Officium, fuente del latín de las antífonas.
+
+[Informe](../docs/projects/catholic1-siguiente/AVANCE.md). Pendiente de prueba en teléfono físico.
+
 ## Catholic1 2.7.2
 
 [Descargar Catholic1 2.7.2](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.2/Catholic1-2.7.2.apk) · Código 101. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
