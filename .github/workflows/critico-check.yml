@@ -129,12 +129,16 @@ jobs:
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 2 -dname "CN=Critico throwaway" -noprompt
           mkdir -p "$RUNNER_TEMP/out/emulator"
           # The distributed configuration (tools/hermes-preview.gradle) with the throwaway key: is it debuggable?
-          ./gradlew $GRADLE_COMMON -I tools/hermes-preview.gradle :app:assembleDebug
-          cp app/build/outputs/apk/debug/*.apk "$RUNNER_TEMP/preview.apk"
+          if ./gradlew $GRADLE_COMMON -I tools/hermes-preview.gradle :app:assembleDebug > "$RUNNER_TEMP/out/emulator/preview_build.log" 2>&1; then
+            cp app/build/outputs/apk/debug/*.apk "$RUNNER_TEMP/preview.apk"
+          else
+            echo "preview build failed" | tee -a "$RUNNER_TEMP/out/emulator/preview_build.log"
+            tail -60 "$RUNNER_TEMP/out/emulator/preview_build.log"
+          fi
           aapt2="$(ls -d "${ANDROID_HOME:-/usr/local/lib/android/sdk}"/build-tools/*/aapt2 | sort -V | tail -1)"
-          { "$aapt2" dump badging "$RUNNER_TEMP/preview.apk" | grep -E "^package|debuggable" || true
+          [ -f "$RUNNER_TEMP/preview.apk" ] && { "$aapt2" dump badging "$RUNNER_TEMP/preview.apk" | grep -E "^package|debuggable" || true
             "$aapt2" dump xmltree --file AndroidManifest.xml "$RUNNER_TEMP/preview.apk" | grep -iE "debuggable|profileable" || echo "no debuggable attribute"
-          } > "$RUNNER_TEMP/out/emulator/preview_manifest.txt"
+          } > "$RUNNER_TEMP/out/emulator/preview_manifest.txt" || true
           ./gradlew $GRADLE_COMMON :app:assembleDebug :app:assembleDebugAndroidTest
           rm -f debug.keystore
           ls -l app/build/outputs/apk/debug/ app/build/outputs/apk/androidTest/debug/ | tee "$RUNNER_TEMP/out/emulator/apks.txt"
