@@ -809,7 +809,9 @@ class FullAppScreenshotTest {
                                 compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("today_more_toggle"))
                                 compose.onNodeWithTag("today_more_toggle").performClick(); compose.waitForIdle()
                                 val target = if (compose.onAllNodesWithTag("home_also_today", useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty() ||
-                                    runCatching { compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("home_also_today")) }.isSuccess) "home_also_today" else "saint_of_the_day_card"
+                                    runCatching { compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("home_also_today")) }.isSuccess) "home_also_today"
+                                    else if (runCatching { compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("saint_of_the_day_card")) }.isSuccess) "saint_of_the_day_card"
+                                    else "verse_of_the_day_card" // A weekday without a saint of the General Roman Calendar.
                                 compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag(target))
                                 compose.waitForIdle()
                             }

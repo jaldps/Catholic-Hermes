@@ -818,7 +818,8 @@ private fun AdventAntiphonCard(antiphon: com.example.data.liturgy.AdventAntiphon
             modifier = Modifier.widthIn(max = design.spacing.readingMaxWidth))
         if (showLatin) {
             Spacer(Modifier.height(10.dp))
-            Text(antiphon.latin, style = styles.reading.copy(localeList = androidx.compose.ui.text.intl.LocaleList("la")),
+            // «la» is for screen readers; without «locl» off, EB Garamond would print every u as v.
+            Text(antiphon.latin, style = styles.reading.copy(localeList = androidx.compose.ui.text.intl.LocaleList("la"), fontFeatureSettings = "'locl' 0"),
                 color = palette.textSecondary,
                 modifier = Modifier.widthIn(max = design.spacing.readingMaxWidth).testTag("home_advent_antiphon_latin"))
         }
