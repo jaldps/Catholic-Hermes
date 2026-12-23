@@ -1311,7 +1311,7 @@ fun AppSecondaryCapsule(
     Row(
         modifier
             .then(if (fillWidth) Modifier.fillMaxWidth() else Modifier)
-            .heightIn(min = if (compact) 44.dp else 50.dp)
+            .heightIn(min = if (compact) 48.dp else 50.dp)
             .lumenPress(onClick, 0.97f, enabled = enabled, shape = shape)
             .then(
                 // Catholic1 secondary (CATHOLIC1.md §5.4): a 1.5dp navy outline (ivory at night), no fill.

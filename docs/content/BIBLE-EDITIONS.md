@@ -26,6 +26,8 @@ El dueño del proyecto declara (15‑11‑2026) que estos textos son de uso libr
 
 ## Correcciones aplicadas a la fuente
 
+**Biblia incluida en portugués (Matos Soares, 1956):** 140 signos mal leídos por el escáner, corregidos con la página impresa. Lista y script: `tools/bibles/pt_misread_commas.tsv` y `fix_pt_misread_commas.py`.
+
 Las anota el conversor en su informe:
 
 - **en.ccb:** los versos 19–24 aparecían repetidos al final de Juan 5; se movieron a Juan 7.

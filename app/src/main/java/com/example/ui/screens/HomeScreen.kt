@@ -807,23 +807,28 @@ private fun AdventAntiphonCard(antiphon: com.example.data.liturgy.AdventAntiphon
     val palette = design.palette
     fun pick(es: String, en: String, pt: String) = when (language) { AppLanguage.ES -> es; AppLanguage.EN -> en; AppLanguage.PT -> pt }
     var showLatin by rememberSaveable(antiphon.day) { mutableStateOf(false) }
-    AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("home_advent_antiphon")) {
-        Text(antiphon.title.get(language), style = styles.title2, color = palette.textPrimary, modifier = Modifier.semantics { heading() })
+    val compact = com.example.ui.design.appIsLandscapePhone()
+    val latinLocale = androidx.compose.ui.text.SpanStyle(localeList = androidx.compose.ui.text.intl.LocaleList("la"))
+    fun latin(text: String) = androidx.compose.ui.text.AnnotatedString(text, latinLocale)
+    val body: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
+        // The antiphon opens with its own name, so the card is titled by the day and carries the Latin name under it.
         Text(
             pick("Antífona del ${antiphon.day} de diciembre", "Antiphon for December ${antiphon.day}", "Antífona de ${antiphon.day} de dezembro"),
-            style = styles.footnote, color = palette.textSecondary
+            style = styles.headline, color = palette.textPrimary, modifier = Modifier.semantics { heading() }
         )
+        Spacer(Modifier.height(4.dp))
+        Text(latin(antiphon.latinTitle), style = styles.footnote, color = palette.textSecondary)
         Spacer(Modifier.height(10.dp))
         Text(antiphon.text.get(language), style = styles.reading, color = palette.textPrimary,
             modifier = Modifier.widthIn(max = design.spacing.readingMaxWidth))
         if (showLatin) {
             Spacer(Modifier.height(10.dp))
-            // «la» is for screen readers; without «locl» off, EB Garamond would print every u as v.
-            Text(antiphon.latin, style = styles.reading.copy(localeList = androidx.compose.ui.text.intl.LocaleList("la"), fontFeatureSettings = "'locl' 0"),
+            // The «la» span tells screen readers the language; without «locl» off, EB Garamond would print every u as v.
+            Text(latin(antiphon.latin), style = styles.reading.copy(fontFeatureSettings = "'locl' 0"),
                 color = palette.textSecondary,
                 modifier = Modifier.widthIn(max = design.spacing.readingMaxWidth).testTag("home_advent_antiphon_latin"))
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(if (compact) 10.dp else 14.dp))
         androidx.compose.foundation.layout.FlowRow(
             horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
@@ -834,6 +839,10 @@ private fun AdventAntiphonCard(antiphon: com.example.data.liturgy.AdventAntiphon
             AppSecondaryCapsule(label = pick("Ver las siete", "See all seven", "Ver as sete"), onClick = onOpen, tag = "home_advent_antiphon_open")
         }
     }
+    val modifier = Modifier.padding(horizontal = design.spacing.gutter).testTag("home_advent_antiphon")
+    // Landscape phone: the same 16 dp surface as its neighbours.
+    if (compact) AppGlassSurface(Modifier.fillMaxWidth().then(modifier), contentPadding = PaddingValues(16.dp)) { Column { body() } }
+    else AppCard(modifier) { body() }
 }
 
 /**

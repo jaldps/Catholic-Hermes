@@ -9,7 +9,8 @@ data class AdventAntiphon(val day: Int, val title: LocalizedText, val latinTitle
 
 /**
  * The seven «O» antiphons, one per day. The vernacular text is read from the prayer [PRAYER_ID] itself, so Home and Orar
- * can never differ. Latin: Divinum Officium (MIT), Psalterium/Special/Major Special, without the chant asterisk.
+ * can never differ. Latin: Divinum Officium (MIT), Psalterium/Special/Major Special;
+ * see assets/licenses/divinum-officium-MIT.txt. The chant asterisk is left out, with a comma in its place on the 19th and 21st.
  */
 object AdventAntiphons {
     const val PRAYER_ID = "advent_antiphons"
@@ -42,12 +43,12 @@ object AdventAntiphons {
             "O Sapiéntia, quæ ex ore Altíssimi prodiísti, attíngens a fine usque ad finem, fórtiter suavitérque dispónens ómnia: veni ad docéndum nos viam prudéntiæ."),
         18 to Triple(LocalizedText("Oh Adonai", "O Adonai", "Ó Adonai"), "O Adonai",
             "O Adonái et Dux domus Israël, qui Móysi in igne flammæ rubi apparuísti, et ei in Sina legem dedísti: veni ad rediméndum nos in brácchio exténto."),
-        19 to Triple(LocalizedText("Oh Raíz de Jesé", "O Root of Jesse", "Ó Raiz de Jessé"), "O Radix Iesse",
-            "O radix Jesse qui stas in signum populórum, super quem continébunt reges os suum, quem gentes deprecabúntur: veni ad liberándum nos, jam noli tardáre."),
+        19 to Triple(LocalizedText("Oh Raíz de Jesé", "O Root of Jesse", "Ó Raiz de Jessé"), "O Radix Jesse",
+            "O radix Jesse, qui stas in signum populórum, super quem continébunt reges os suum, quem gentes deprecabúntur: veni ad liberándum nos, jam noli tardáre."),
         20 to Triple(LocalizedText("Oh Llave de David", "O Key of David", "Ó Chave de Davi"), "O Clavis David",
             "O clavis David et sceptrum domus Israël; qui áperis, et nemo claudit; claudis, et nemo áperit: veni, et educ vinctum de domo cárceris, sedéntem in ténebris, et umbra mortis."),
         21 to Triple(LocalizedText("Oh Oriente", "O Rising Sun", "Ó Oriente"), "O Oriens",
-            "O Óriens splendor lucis ætérnæ, et sol justítiæ: veni, et illúmina sedéntes in ténebris, et umbra mortis."),
+            "O Óriens, splendor lucis ætérnæ, et sol justítiæ: veni, et illúmina sedéntes in ténebris, et umbra mortis."),
         22 to Triple(LocalizedText("Oh Rey de las naciones", "O King of the nations", "Ó Rei das nações"), "O Rex gentium",
             "O Rex géntium, et desiderátus eárum, lapísque anguláris, qui facis útraque unum: veni, et salva hóminem, quem de limo formásti."),
         23 to Triple(LocalizedText("Oh Emmanuel", "O Emmanuel", "Ó Emmanuel"), "O Emmanuel",

@@ -134,7 +134,7 @@ private val SettingsTags = listOf("app_bar_theme_button", "font_settings_button"
  *    current values, and the version.
  *
  * Every entry keeps its testTag on its clickable node, including destinations
- * that are not part of Descubre; the scroll container keeps `more_screen`.
+ * that are not part of the two groups («Conocer la fe» and «Vida de la Iglesia»); the scroll container keeps `more_screen`.
  */
 @Composable
 fun MoreScreen(

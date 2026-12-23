@@ -42,12 +42,14 @@ import com.example.ui.design.AppSectionHeader
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 
-private enum class FontLicense(val title: String, val asset: String) {
+private enum class FontLicense(val title: String, val asset: String, val license: String = "SIL Open Font License 1.1") {
     PLUS_JAKARTA("Plus Jakarta Sans", "OFL-PlusJakartaSans.txt"),
     INTER("Inter", "OFL-Inter.txt"),
     EB_GARAMOND("EB Garamond", "OFL-EBGaramond.txt"),
     CINZEL("Cinzel", "OFL-Cinzel.txt"),
-    ROBOTO("Roboto", "OFL-Roboto.txt")
+    ROBOTO("Roboto", "OFL-Roboto.txt"),
+    /** Not a font: the Latin of the «O» antiphons. Listed under «Otros créditos». */
+    DIVINUM_OFFICIUM("Divinum Officium", "divinum-officium-MIT.txt", "MIT License")
 }
 
 /** A licence text as shown: rule lines become dividers and hard-wrapped lines rejoin (presentation only). */
@@ -105,7 +107,7 @@ fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit)
                 item(key = "licenses_header") {
                     AppDetailHeader(
                         title = license?.title ?: pick("Licencias", "Licenses", "Licenças"),
-                        meta = if (license != null) "SIL Open Font License 1.1" else null
+                        meta = license?.license
                     )
                 }
                 if (license == null) {
@@ -114,7 +116,7 @@ fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit)
                     }
                     item(key = "fonts") {
                         AppListGroup {
-                            FontLicense.entries.forEach { font ->
+                            FontLicense.entries.filter { it != FontLicense.DIVINUM_OFFICIUM }.forEach { font ->
                                 AppListRow(
                                     title = font.title,
                                     subtitle = "SIL Open Font License 1.1",
@@ -159,6 +161,13 @@ fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit)
                                     }
                                 },
                                 modifier = Modifier.testTag("licenses_catechism_links")
+                            )
+                            AppListRow(
+                                title = FontLicense.DIVINUM_OFFICIUM.title,
+                                subtitle = pick("Latín de las antífonas de Adviento · MIT", "Latin of the Advent antiphons · MIT", "Latim das antífonas do Advento · MIT"),
+                                leadingIcon = AppIcons.pair(AppIconSlot.PRAYERS).first,
+                                onClick = { selected = FontLicense.DIVINUM_OFFICIUM.name },
+                                modifier = Modifier.testTag("license_divinum_officium")
                             )
                             AppListRow(
                                 title = "Open-Meteo · GeoNames",
