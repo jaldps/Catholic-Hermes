@@ -26,6 +26,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Remove
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowLeft
+import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,6 +52,7 @@ import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.luminance
@@ -88,10 +92,12 @@ import com.example.ui.design.AppPrimaryCapsule
 import com.example.ui.design.AppSearchField
 import com.example.ui.design.AppSecondaryCapsule
 import com.example.ui.design.AppSheet
-import com.example.ui.design.AppTextButton
+import com.example.ui.design.AppGlassIconButton
+import com.example.ui.design.AppListGroup
 import com.example.ui.design.appIsLandscapePhone
 import com.example.ui.design.appScreenInsets
 import com.example.ui.design.lumenPress
+import com.example.ui.design.statusBarHeight
 import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 import java.text.Normalizer
@@ -113,11 +119,11 @@ private const val CANA = "a031bda"
 
 /**
  * The places our Bibles name, on a map the reader can move, each with a passage and how sure its site is. Only the
- * journeys of Saint Paul carry a route. [selected] is the open place, so Back from the Bible returns to it.
+ * journeys of Saint Paul carry a route. [selected] is the open place, then its journey and stop, so Back from the Bible returns to it.
  */
 @Composable
 internal fun AtlasScreen(
-    selected: String?, repository: CatholicDataRepository, language: AppLanguage, onOpenBible: OpenStudyBible?, listing: Boolean, onRoute: (String) -> Unit
+    selected: List<String>, repository: CatholicDataRepository, language: AppLanguage, onOpenBible: OpenStudyBible?, listing: Boolean, onRoute: (String) -> Unit
 ) {
     val context = LocalContext.current
     val content = rememberIoContent("bible_atlas") { BibleAtlas.read { context.assets.open(it) } }
@@ -141,15 +147,16 @@ private fun AtlasHeader(language: AppLanguage) = AppDetailHeader(
 
 @Composable
 private fun AtlasMapPage(
-    atlas: BibleAtlas, selected: String?, repository: CatholicDataRepository, language: AppLanguage, onOpenBible: OpenStudyBible?, onRoute: (String) -> Unit
+    atlas: BibleAtlas, selected: List<String>, repository: CatholicDataRepository, language: AppLanguage, onOpenBible: OpenStudyBible?, onRoute: (String) -> Unit
 ) {
     val design = LocalAppDesign.current
     val gutter = Modifier.padding(horizontal = design.spacing.gutter)
-    val opened = atlas.byId[selected]
+    val opened = atlas.byId[selected.firstOrNull()]
+    val from = selected.drop(1).mapNotNull { it.toIntOrNull() }.takeIf { it.size == 2 }
     // A place opened from the list may be outside the Gospels: then every place is shown.
-    var filter by rememberSaveable { mutableIntStateOf(if (opened == null || opened.gospel) GOSPELS else 2) }
-    var journey by rememberSaveable { mutableIntStateOf(0) }
-    var stop by rememberSaveable { mutableIntStateOf(0) }
+    var filter by rememberSaveable { mutableIntStateOf(if (from != null) PAUL else if (opened == null || opened.gospel) GOSPELS else 2) }
+    var journey by rememberSaveable { mutableIntStateOf(from?.get(0) ?: 0) }
+    var stop by rememberSaveable { mutableIntStateOf(from?.get(1) ?: 0) }
     var placeId by rememberSaveable { mutableStateOf(opened?.id ?: CANA) }
     val route = atlas.journeys.getOrNull(journey)?.takeIf { filter == PAUL }
     val currentStop = route?.stops?.getOrNull(stop)
@@ -191,23 +198,27 @@ private fun AtlasMapPage(
         AtlasCanvas(atlas, shown, place, route?.lines.orEmpty(), "$filter:$journey", language, ::select, modifier)
     }
     val card: @Composable (Modifier) -> Unit = { modifier ->
-        PlaceCard(place, currentStop, route?.stops?.size ?: 0, stop, { stop = it }, repository, language, onOpenBible, modifier)
+        val back = "${StudyTool.ATLAS}:${place.id}" + if (route != null) ":$journey:$stop" else ""
+        PlaceCard(place, currentStop, route?.stops?.size ?: 0, stop, { stop = it }, back, repository, language, onOpenBible, modifier)
     }
     val search: @Composable (Modifier) -> Unit = { modifier ->
-        AppTextButton(
-            language.pick("Buscar un lugar", "Find a place", "Procurar um lugar"), { onRoute(StudyTool.ATLAS_LIST) },
-            modifier.testTag("atlas_search")
-        )
+        AppListGroup(modifier) {
+            AppListRow(
+                language.pick("Buscar un lugar", "Find a place", "Procurar um lugar"),
+                subtitle = language.pick("${atlas.places.size} lugares de la Biblia", "${atlas.places.size} places in the Bible", "${atlas.places.size} lugares da Bíblia"),
+                leadingIcon = Icons.Outlined.Search, onClick = { onRoute(StudyTool.ATLAS_LIST) }, modifier = Modifier.testTag("atlas_search")
+            )
+        }
     }
     if (appIsLandscapePhone()) Row(Modifier.fillMaxSize().testTag("bible_atlas")) {
-        map(Modifier.weight(0.52f).padding(start = design.spacing.gutter, top = 12.dp, bottom = appScreenInsets().calculateBottomPadding() + 12.dp).fillMaxSize())
+        map(Modifier.weight(0.52f).padding(start = design.spacing.gutter, top = statusBarHeight() + 12.dp, bottom = appScreenInsets().calculateBottomPadding() + 12.dp).fillMaxSize())
         LazyColumn(Modifier.weight(0.48f).testTag("atlas_page"), contentPadding = PaddingValues(bottom = appScreenInsets().calculateBottomPadding() + 24.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item(key = "head") { AtlasHeader(language) }
             item(key = "chips") { Column { chips() } }
             item(key = "place") { card(gutter) }
             item(key = "legend") { Legend(language, filter == PAUL, gutter) }
-            item(key = "search") { search(gutter) }
+            item(key = "search") { search(Modifier) }
         }
     } else LazyColumn(
         Modifier.fillMaxSize().testTag("atlas_page"), contentPadding = PaddingValues(bottom = appScreenInsets().calculateBottomPadding() + 32.dp),
@@ -218,7 +229,7 @@ private fun AtlasMapPage(
         item(key = "map") { map(gutter.fillMaxWidth().height(300.dp)) }
         item(key = "place") { card(gutter) }
         item(key = "legend") { Legend(language, filter == PAUL, gutter) }
-        item(key = "search") { search(gutter) }
+        item(key = "search") { search(Modifier) }
     }
 }
 
@@ -312,7 +323,8 @@ private fun AtlasCanvas(
         // The marked place first, then the most named; whatever would touch one already placed waits for more zoom.
         data class Mark(val place: AtlasPlace, val centre: Offset, val text: TextLayoutResult?, val corner: Offset)
         val marks = remember(places, selected.id, scale, cx, cy, w, h, label, ink) {
-            val taken = ArrayList<Rect>()
+            // The zoom buttons cover this corner.
+            val taken = arrayListOf(Rect(w - 62f * dp, h - 118f * dp, w, h))
             val dots = ArrayList<Offset>()
             val result = ArrayList<Mark>()
             val gap = 4f * dp
@@ -390,7 +402,12 @@ private fun AtlasCanvas(
                     drawCircle(ink.land, 11f * dp, m.centre); drawCircle(ink.gold, 9f * dp, m.centre)
                     drawCircle(ink.ink, 9f * dp, m.centre, style = Stroke(1.5f * dp))
                 } else if (m.place.certainty != PlaceCertainty.REGION && !m.place.water) drawMark(m.place.certainty, m.centre, ink, dp)
-                m.text?.let { drawText(it, topLeft = m.corner) }
+                m.text?.let {
+                    // A halo keeps the name legible over coasts, rivers and routes.
+                    if (!m.place.water) drawText(it, color = ink.land.copy(alpha = 0.9f), topLeft = m.corner, drawStyle = Stroke(3f * dp, join = StrokeJoin.Round))
+                    // The style is named again: the paint of the halo is shared.
+                    drawText(it, color = if (m.place.water) ink.waterInk else ink.ink, topLeft = m.corner, drawStyle = Fill)
+                }
             }
         }
         Column(Modifier.align(Alignment.BottomEnd).padding(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -466,7 +483,7 @@ internal fun certaintyLine(place: AtlasPlace, language: AppLanguage): String {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PlaceCard(
-    place: AtlasPlace, stop: JourneyStop?, stops: Int, index: Int, onStop: (Int) -> Unit, repository: CatholicDataRepository, language: AppLanguage,
+    place: AtlasPlace, stop: JourneyStop?, stops: Int, index: Int, onStop: (Int) -> Unit, back: String, repository: CatholicDataRepository, language: AppLanguage,
     onOpenBible: OpenStudyBible?, modifier: Modifier
 ) {
     val styles = LocalAppTextStyles.current
@@ -480,12 +497,15 @@ private fun PlaceCard(
         }
     }
     var more by rememberSaveable(place.id) { mutableStateOf(false) }
-    val back = "${StudyTool.ATLAS}:${place.id}"
     AppCard(modifier.fillMaxWidth().testTag("atlas_place")) {
-        if (stop != null) Text(
-            language.pick("Escala ${index + 1} de $stops", "Stop ${index + 1} of $stops", "Escala ${index + 1} de $stops"),
-            style = styles.footnote, color = palette.textSecondary
-        )
+        if (stop != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(
+                language.pick("Escala ${index + 1} de $stops", "Stop ${index + 1} of $stops", "Escala ${index + 1} de $stops"),
+                style = styles.subhead, color = palette.textSecondary, modifier = Modifier.weight(1f)
+            )
+            if (index > 0) AppGlassIconButton(Icons.AutoMirrored.Outlined.KeyboardArrowLeft, language.pick("Escala anterior", "Previous stop", "Escala anterior"), { onStop(index - 1) }, tag = "atlas_previous")
+            if (index < stops - 1) AppGlassIconButton(Icons.AutoMirrored.Outlined.KeyboardArrowRight, language.pick("Siguiente escala", "Next stop", "Próxima escala"), { onStop(index + 1) }, tag = "atlas_next")
+        }
         Text(place.name.get(language), style = styles.title2, color = palette.textPrimary, modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite })
         Text(certaintyLine(place, language), style = styles.footnote, color = palette.textSecondary, modifier = Modifier.padding(top = 2.dp))
         place.otherName(language)?.let {
@@ -509,10 +529,7 @@ private fun PlaceCard(
             if (found != null && onOpenBible != null) AppPrimaryCapsule(
                 language.pick("Leer el pasaje", "Read the passage", "Ler a passagem"), { onOpenBible(found.bookId, found.chapter, found.verse, back) }, fillWidth = false, tag = "atlas_read"
             )
-            if (stop != null) {
-                AppSecondaryCapsule(language.pick("Siguiente escala", "Next stop", "Próxima escala"), { onStop(index + 1) }, enabled = index < stops - 1, tag = "atlas_next")
-                AppSecondaryCapsule(language.pick("Anterior", "Previous", "Anterior"), { onStop(index - 1) }, enabled = index > 0, tag = "atlas_previous")
-            } else if (place.verses.size > 1) AppSecondaryCapsule(language.pick("Más pasajes", "More passages", "Mais passagens"), { more = true }, tag = "atlas_more")
+            if (stop == null && place.verses.size > 1) AppSecondaryCapsule(language.pick("Más pasajes", "More passages", "Mais passagens"), { more = true }, tag = "atlas_more")
         }
     }
     if (more) AppSheet({ more = false }, title = place.name.get(language), tag = "atlas_passages") {
@@ -536,7 +553,6 @@ private fun plain(text: String) = Normalizer.normalize(text.lowercase(), Normali
 
 @Composable
 private fun AtlasIndex(atlas: BibleAtlas, language: AppLanguage, onOpen: (AtlasPlace) -> Unit) {
-    val gutter = Modifier.padding(horizontal = LocalAppDesign.current.spacing.gutter)
     var query by rememberSaveable { mutableStateOf("") }
     val sorted = remember(atlas, language) { atlas.places.sortedBy { plain(it.name.get(language)) } }
     val keys = remember(atlas) {
@@ -554,7 +570,7 @@ private fun AtlasIndex(atlas: BibleAtlas, language: AppLanguage, onOpen: (AtlasP
             )
         }
         item(key = "field") {
-            AppSearchField(query, { query = it }, language.pick("Buscar un lugar", "Find a place", "Procurar um lugar"), gutter.padding(bottom = 8.dp).testTag("atlas_query"))
+            AppSearchField(query, { query = it }, language.pick("Buscar un lugar", "Find a place", "Procurar um lugar"), Modifier.padding(bottom = 8.dp).testTag("atlas_query"))
         }
         if (found.isEmpty()) item(key = "none") {
             AppEmptyState(language.pick("Ningún lugar con ese nombre", "No place with that name", "Nenhum lugar com esse nome"),

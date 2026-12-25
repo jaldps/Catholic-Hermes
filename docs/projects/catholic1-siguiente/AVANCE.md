@@ -40,3 +40,20 @@
 ## Explorar · hecho
 
 Dos grupos, «Conocer la fe» y «Vida de la Iglesia», con los mismos ocho destinos y las mismas etiquetas de prueba.
+
+## Seis piezas del plan · escritas, sin publicar
+
+Rama `claude/plan-piezas-nuevas`.
+
+| Pieza | Dónde | Contenido |
+|---|---|---|
+| Latín al lado | Orar y Rosario | Texto latino junto al vernáculo. Solo las oraciones con latín en las fuentes; ninguna completada a mano |
+| Temas de la Biblia | Leer → Estudio | 30 temas, 309 pasajes en la Biblia elegida |
+| Mirar para rezar | Leer → Estudio | Las 20 pinturas de los misterios, con detalles para mirar |
+| Atlas bíblico | Leer → Estudio | 1.113 lugares (194 seguros, 421 probables, 350 discutidos, 148 regiones) y los cuatro viajes de Pablo |
+| Ramillete espiritual | Mi camino | Ofrendas por una persona y tarjeta para enviar. Entra en la copia de seguridad |
+| Canto con partitura | Mi camino → Prácticas | Doce cantos con notas cuadradas, melodía guía y traducción por estrofa |
+
+- **Atlas.** Quince lugares de los libros deuterocanónicos no están en la fuente; su posición la pusimos nosotros. Lo mismo la certeza «probable» del Gólgota, que la fuente da como discutido. Datos y guiones: `tools/atlas/`.
+- **Canto.** No lleva los signos rítmicos que añadió Solesmes: solo las notas de la edición vaticana. La melodía guía usa notas iguales. Datos y guiones: `tools/chant/`.
+- **Biblia inglesa.** No cuenta el título de los salmos como versículo. Las lecciones que citan versículos de salmos con numeración moderna pueden mostrar uno de más o de menos. Pendiente de corregir.

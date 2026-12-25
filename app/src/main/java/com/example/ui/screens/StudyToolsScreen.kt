@@ -110,7 +110,7 @@ internal fun StudyToolScreen(
     val parts = route.split(':')
     AppBackHandler { onRoute(StudyTool.parent(route)) }
     if (parts[1] == "atlas") {
-        AtlasScreen(parts.getOrNull(2), repository, language, onOpenBible, listing = route == StudyTool.ATLAS_LIST, onRoute = onRoute)
+        AtlasScreen(parts.drop(2), repository, language, onOpenBible, listing = route == StudyTool.ATLAS_LIST, onRoute = onRoute)
         return
     }
     val list = rememberIoContent("study_guides") { guides.topics to guides.paintings }
@@ -140,7 +140,7 @@ private fun TopicIndex(groups: List<Pair<String, List<BibleTopic>>>, language: A
     @Composable
     fun Group(title: String, topics: List<BibleTopic>, modifier: Modifier) = Column(modifier) {
         AppSectionHeader(title)
-        AppListGroup(Modifier.padding(horizontal = gutter)) {
+        AppListGroup {
             topics.forEach { topic ->
                 AppListRow(
                     topic.title.get(language),
@@ -326,9 +326,10 @@ private fun PaintingView(
             AppDetailHeader(repository.getRosaryMystery(painting.type).decades[painting.position].title.get(language), meta = credit)
         }
         if (wide) item(key = "wide") {
-            Row(Modifier.padding(horizontal = gutter), horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.Top) {
+            // The chips bring their own side margins; the card takes the same.
+            Row(Modifier.padding(start = gutter), verticalAlignment = Alignment.Top) {
                 Column(Modifier.weight(0.46f), verticalArrangement = Arrangement.spacedBy(8.dp)) { picture(Modifier.fillMaxWidth()) }
-                Column(Modifier.weight(0.54f), verticalArrangement = Arrangement.spacedBy(8.dp)) { steps(Modifier); card(Modifier) }
+                Column(Modifier.weight(0.54f), verticalArrangement = Arrangement.spacedBy(8.dp)) { steps(Modifier); card(Modifier.padding(horizontal = gutter)) }
             }
         } else {
             item(key = "picture") { picture(Modifier.padding(horizontal = gutter).fillMaxWidth()) }

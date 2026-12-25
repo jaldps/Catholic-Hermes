@@ -52,7 +52,6 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.graphics.layer.drawLayer
 import androidx.compose.ui.graphics.rememberGraphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -174,7 +173,7 @@ private fun BouquetList(bouquets: List<SpiritualBouquet>, language: AppLanguage,
             )
         } else {
             item(key = "list") {
-                AppListGroup(gutter) {
+                AppListGroup {
                     bouquets.forEach { b ->
                         AppListRow(bouquetFor(b, language), subtitle = progress(b, language), leadingIcon = Icons.Outlined.VolunteerActivism,
                             onClick = { onOpen(b.id) }, modifier = Modifier.testTag("bouquet_row"))
@@ -262,13 +261,14 @@ private fun BouquetPage(
         }
         item(key = "failure") { SaveFailureNotice("preferences:${BouquetCodec.key(bouquet.id)}", language) }
         if (wide) item(key = "wide") {
-            Row(gutter, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+            // The list brings its own side margins.
+            Row(Modifier.padding(start = LocalAppDesign.current.spacing.gutter)) {
                 Column(Modifier.weight(0.42f), verticalArrangement = Arrangement.spacedBy(12.dp)) { flowers(Modifier); manage(Modifier) }
-                Column(Modifier.weight(0.58f), verticalArrangement = Arrangement.spacedBy(12.dp)) { gifts(Modifier); actions(Modifier) }
+                Column(Modifier.weight(0.58f), verticalArrangement = Arrangement.spacedBy(12.dp)) { gifts(Modifier); actions(gutter) }
             }
         } else {
             item(key = "flowers") { flowers(gutter) }
-            item(key = "gifts") { gifts(gutter) }
+            item(key = "gifts") { gifts(Modifier) }
             item(key = "actions") { actions(gutter) }
             item(key = "manage") { manage(gutter) }
         }
@@ -320,7 +320,7 @@ private fun BouquetWordsSheet(bouquet: SpiritualBouquet?, language: AppLanguage,
         title = if (bouquet == null) language.pick("Nuevo ramillete", "New bouquet", "Novo ramalhete") else language.pick("Datos del ramillete", "Bouquet details", "Dados do ramalhete"),
         footer = {
             AppPrimaryCapsule(if (bouquet == null) language.pick("Crear", "Create", "Criar") else language.pick("Guardar", "Save", "Salvar"),
-                { onSave(person.trim(), occasion.trim(), from.trim()) }, Modifier.weight(1f), enabled = person.isNotBlank(), tag = "bouquet_save")
+                { onSave(person.trim(), occasion.trim(), from.trim()) }, Modifier.weight(1f).padding(horizontal = LocalAppDesign.current.spacing.gutter), enabled = person.isNotBlank(), tag = "bouquet_save")
         }
     ) {
         SheetColumn {
@@ -346,7 +346,7 @@ private fun GiftSheet(gift: BouquetGift?, language: AppLanguage, onDismiss: () -
         footer = {
             AppPrimaryCapsule(if (gift == null) language.pick("Añadir", "Add", "Adicionar") else language.pick("Guardar", "Save", "Salvar"),
                 { if (kind == GiftKind.OTHER) onSave(kind, 1, text.trim()) else onSave(kind, count, "") },
-                Modifier.weight(1f), enabled = kind != GiftKind.OTHER || text.isNotBlank(), tag = "bouquet_gift_save")
+                Modifier.weight(1f).padding(horizontal = LocalAppDesign.current.spacing.gutter), enabled = kind != GiftKind.OTHER || text.isNotBlank(), tag = "bouquet_gift_save")
         }
     ) {
         SheetColumn {
@@ -390,13 +390,13 @@ private fun CardSheet(bouquet: SpiritualBouquet, language: AppLanguage, onDismis
                         context.startActivity(cardIntent(context, file, cardText(bouquet, language), language))
                     }.isFailure
                 }
-            }, Modifier.weight(1f), tag = "bouquet_send")
+            }, Modifier.weight(1f).padding(horizontal = LocalAppDesign.current.spacing.gutter), tag = "bouquet_send")
         }
     ) {
         SheetColumn {
             BouquetCard(bouquet, language, Modifier.align(Alignment.CenterHorizontally).widthIn(max = 420.dp).drawWithContent {
+                drawContent()
                 layer.record { this@drawWithContent.drawContent() }
-                drawLayer(layer)
             })
             if (failed) Text(language.pick("No se pudo preparar la tarjeta. Inténtalo de nuevo.", "The card could not be prepared. Try again.", "Não foi possível preparar o cartão. Tente novamente."),
                 style = LocalAppTextStyles.current.footnote, color = LocalAppDesign.current.palette.textPrimary, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })

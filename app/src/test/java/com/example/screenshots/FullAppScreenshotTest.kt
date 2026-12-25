@@ -495,7 +495,13 @@ class FullAppScreenshotTest {
                         println("WROTE ${detailFile.absolutePath}")
                     }
                     if (detailsMode == "piezas") {
-                        newPieces(destination, language, landscape) { name, navigate -> detail(name, navigate = navigate) }
+                        // One section that fails does not leave the others without pictures.
+                        try {
+                            newPieces(destination, language, landscape) { name, navigate ->
+                                navigate(); compose.waitForIdle()
+                                detail(name, includeDialog = org.robolectric.shadows.ShadowDialog.getLatestDialog()?.isShowing == true) {}
+                            }
+                        } catch (e: Throwable) { println("PIECES FAILED in $destination: ${e.stackTraceToString().take(900)}") }
                     } else if (detailsMode == "remates") {
                         when (destination) {
                             AppDestination.HOME -> {
@@ -863,17 +869,20 @@ class FullAppScreenshotTest {
         fun tap(tag: String) { 
             val node = compose.onAllNodesWithTag(tag)[0]
             // Rows carry their tag outside the pressable part.
-            if (SemanticsActions.OnClick in node.fetchSemanticsNode().config) node.performSemanticsAction(SemanticsActions.OnClick) else node.performClick()
+            val inner = compose.onAllNodes(hasClickAction() and hasAnyAncestor(hasTestTag(tag)))
+            if (SemanticsActions.OnClick in node.fetchSemanticsNode().config) node.performSemanticsAction(SemanticsActions.OnClick)
+            else if (inner.fetchSemanticsNodes().isNotEmpty()) inner[0].performSemanticsAction(SemanticsActions.OnClick)
+            else node.performClick()
             settle()
         }
         fun reach(list: String, tag: String) { compose.onNodeWithTag(list).performScrollToNode(hasTestTag(tag)); settle() }
         fun back() { compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle() }
         fun await(tag: String) = compose.waitUntil(15_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
         when (destination) {
-            AppDestination.PRAYERS -> detail("latin_prayer") { tap("prayer_row_our_father"); tap("prayer_latin") }
+            AppDestination.PRAYERS -> detail("latin_prayer") { reach("prayers_landing", "prayer_row_our_father"); tap("prayer_row_our_father"); await("prayer_latin"); tap("prayer_latin") }
             AppDestination.ROSARY -> {
                 detail("latin_option") { tap("rosary_options_button"); tap("rosary_latin_toggle") }
-                back()
+                compose.runOnUiThread { (org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.activity.ComponentDialog).onBackPressedDispatcher.onBackPressed() }
                 detail("latin_rosary") { settle() }
             }
             AppDestination.BIBLE -> {
@@ -899,7 +908,7 @@ class FullAppScreenshotTest {
                 detail("atlas_all") { settle(); tap("atlas_filter_2"); repeat(3) { tap("atlas_zoom_out") } }
                 detail("atlas_list") { reach("atlas_page", "atlas_search"); tap("atlas_search"); await("atlas_index"); settle() }
                 detail("atlas_open") {
-                    compose.onNodeWithTag("atlas_query").performTextInput("betlehem"); settle()
+                    compose.onNode(androidx.compose.ui.test.hasSetTextAction() and hasAnyAncestor(hasTestTag("atlas_query"))).performTextInput("betlehem"); settle()
                     tap("atlas_row_a112427"); await("atlas_read"); settle()
                 }
                 detail("atlas_passages") { reach("atlas_page", "atlas_place"); tap("atlas_more"); settle() }
@@ -926,7 +935,7 @@ class FullAppScreenshotTest {
                     if (!landscape) { compose.onNodeWithTag("bouquet_page").performScrollToIndex(0); settle() }
                 }
                 detail("bouquet_card") { if (!landscape) reach("bouquet_page", "bouquet_card"); tap("bouquet_card"); await("bouquet_card_picture"); settle() }
-                back(); back(); back()
+                back(); back()
                 detail("chant_list") {
                     await("my_path_screen"); reach("my_path_screen", "my_path_section_practices"); tap("my_path_section_practices"); settle()
                     compose.onAllNodesWithText("Canto gregoriano", useUnmergedTree = true)[0].performClick(); await("chant_salve_regina"); settle()

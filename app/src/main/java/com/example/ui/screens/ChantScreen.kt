@@ -98,7 +98,7 @@ internal fun ChantScreen(language: AppLanguage, readingId: String?, onRead: (Cha
         }
         if (content.failed) item(key = "failed") { ContentLoadNotice(language, true, content.retry) }
         if (book != null) item(key = "rows") {
-            AppListGroup(Modifier.padding(horizontal = design.spacing.gutter)) {
+            AppListGroup {
                 book.chants.forEach { c ->
                     AppListRow(c.title, subtitle = "${c.season.get(language)} · ${c.kind.get(language)}", onClick = { open = c.id }, modifier = Modifier.testTag("chant_${c.id}"))
                 }
@@ -129,8 +129,8 @@ private fun ChantPage(book: ChantBook, chant: Chant, language: AppLanguage, read
             AppDetailHeader(chant.title, meta = "${chant.season.get(language)} · ${language.pick("Modo", "Mode", "Modo")} ${roman(chant.mode)}")
         }
         item(key = "controls") {
-            Column(gutter.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Column(Modifier.padding(bottom = 16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                FlowRow(gutter, horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     AppPrimaryCapsule(
                         if (playing != null) language.pick("Detener la melodía", "Stop the melody", "Parar a melodia") else language.pick("Escuchar la melodía", "Hear the melody", "Ouvir a melodia"),
                         { if (playing != null) player.stop() else { onStopReading(); player.play(chant, high) } }, fillWidth = false, tag = "chant_melody"
@@ -148,7 +148,7 @@ private fun ChantPage(book: ChantBook, chant: Chant, language: AppLanguage, read
                     language.pick(
                         "La app toca la melodía con notas iguales, como guía para aprenderla. No es canto grabado.", "The app plays the melody in even notes, as a guide to learn it. It is not recorded singing.",
                         "O app toca a melodia com notas iguais, como guia para aprendê-la. Não é canto gravado."
-                    ), style = styles.footnote, color = palette.textSecondary
+                    ), style = styles.footnote, color = palette.textSecondary, modifier = gutter
                 )
             }
         }
@@ -194,6 +194,7 @@ private fun vowelCentre(text: String, layout: TextLayoutResult): Float {
 /** Breaks the stanza into lines between words, and spreads each full line to the right edge. */
 private fun layoutLines(units: List<ChantUnit>, width: Float, start: Float, px: Float, measurer: TextMeasurer, style: TextStyle): List<ScoreLine> {
     val space = measurer.measure(" ", style).size.width * 1.4f
+    val dash = measurer.measure("-", style).size.width * 1.25f
     val words = ArrayList<MutableList<Int>>()
     units.forEachIndexed { i, u ->
         val inside = i > 0 && (u.bar > 0 || units[i - 1].hyphen)
@@ -217,7 +218,9 @@ private fun layoutLines(units: List<ChantUnit>, width: Float, start: Float, px: 
         val fromText = if (line.isEmpty()) max(0f, start - over).let { 0f } else textEnd + if (sameWord) 0f else space
         val fromNotes = notesEnd + if (line.isEmpty()) 0f else (if (sameWord) 5f else 8f) * px
         // notesX = textX + over
-        val textX = max(fromText, fromNotes - over)
+        var textX = max(fromText, fromNotes - over)
+        // Syllables of a word touch, or stand apart by a whole hyphen; nothing in between.
+        if (sameWord && line.isNotEmpty() && textX > textEnd + 0.5f) textX = max(textX, textEnd + dash)
         val notesX = textX + over
         notesEnd = notesX + u.width * px
         textEnd = textX + (text?.size?.width ?: 0)
@@ -225,16 +228,18 @@ private fun layoutLines(units: List<ChantUnit>, width: Float, start: Float, px: 
     }
     fun close(next: Int?) {
         val used = max(notesEnd, textEnd)
-        val spare = width - 9f * px - used
-        val gaps = line.indices.drop(1)
-        val spread = if (next != null && gaps.isNotEmpty() && spare > 0) spare / gaps.size else 0f
-        lines += ScoreLine(line.mapIndexed { k, p -> p.moved(min(spread, 14f * px) * k) }, next)
+        val spare = width - 13f * px - used
+        // Only the gaps between words and around bars grow, so no word comes apart.
+        val gaps = line.indices.count { it > 0 && !line[it - 1].unit.hyphen }
+        val spread = if (next != null && gaps > 0 && spare > 0) min(spare / gaps, 22f * px) else 0f
+        var moved = 0f
+        lines += ScoreLine(line.mapIndexed { k, p -> if (k > 0 && !line[k - 1].unit.hyphen) moved += spread; p.moved(moved) }, next)
         line = ArrayList(); notesEnd = start; textEnd = 0f
     }
     words.forEach { word ->
         val before = Triple(ArrayList(line), notesEnd, textEnd)
         word.forEach { line += place(it) }
-        if (max(notesEnd, textEnd) > width - 9f * px && before.first.isNotEmpty()) {
+        if (max(notesEnd, textEnd) > width - 13f * px && before.first.isNotEmpty()) {
             line = before.first; notesEnd = before.second; textEnd = before.third
             close(word.first())
             word.forEach { line += place(it) }
@@ -308,13 +313,13 @@ private fun ScoreLineView(
                 val next = line.items.getOrNull(k + 1)
                 if (p.unit.hyphen && next?.text != null) {
                     val gap = next.textX - (p.textX + text.size.width)
-                    if (gap > hyphen.size.width * 0.9f) drawText(hyphen, topLeft = Offset(p.textX + text.size.width + (gap - hyphen.size.width) / 2, lyrics))
+                    if (gap >= hyphen.size.width) drawText(hyphen, topLeft = Offset(p.textX + text.size.width + (gap - hyphen.size.width) / 2, lyrics))
                 }
             }
         }
         // The custos: the first note of the next line.
         line.next?.let { n -> units.drop(n).firstOrNull { it.notes.isNotEmpty() } }?.let {
-            glyph(book.names.indexOf("CustosShort"), width - 3f * px, y(-it.notes.first()[1] * step))
+            glyph(book.names.indexOf("CustosShort"), width - 5f * px, y(-it.notes.first()[1] * step))
         }
     }
 }
