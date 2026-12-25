@@ -50,10 +50,13 @@ Rama `claude/plan-piezas-nuevas`.
 | Latín al lado | Orar y Rosario | Texto latino junto al vernáculo. Solo las oraciones con latín en las fuentes; ninguna completada a mano |
 | Temas de la Biblia | Leer → Estudio | 30 temas, 309 pasajes en la Biblia elegida |
 | Mirar para rezar | Leer → Estudio | Las 20 pinturas de los misterios, con detalles para mirar |
-| Atlas bíblico | Leer → Estudio | 1.113 lugares (194 seguros, 421 probables, 350 discutidos, 148 regiones) y los cuatro viajes de Pablo |
+| Atlas bíblico | Leer → Estudio | 1.113 lugares (194 conocidos, 421 probables, 350 discutidos, 148 regiones) y los cuatro viajes de Pablo |
 | Ramillete espiritual | Mi camino | Ofrendas por una persona y tarjeta para enviar. Entra en la copia de seguridad |
 | Canto con partitura | Mi camino → Prácticas | Doce cantos con notas cuadradas, melodía guía y traducción por estrofa |
 
 - **Atlas.** Quince lugares de los libros deuterocanónicos no están en la fuente; su posición la pusimos nosotros. Lo mismo la certeza «probable» del Gólgota, que la fuente da como discutido. Datos y guiones: `tools/atlas/`.
 - **Canto.** No lleva los signos rítmicos que añadió Solesmes: solo las notas de la edición vaticana. La melodía guía usa notas iguales. Datos y guiones: `tools/chant/`.
 - **Biblia inglesa.** No cuenta el título de los salmos como versículo. Las lecciones que citan versículos de salmos con numeración moderna pueden mostrar uno de más o de menos. Pendiente de corregir.
+- **Crítico (25 dic).** Quince hallazgos (1 grave, 5 importantes, 9 menores): catorce corregidos y uno a medias: en el segundo viaje, con el mapa sin acercar, «Atenas» queda entre dos puntos y Éfeso sin nombre. El latín de «Alma Redemptoris» está corregido; el otro caso de ese hallazgo no era un fallo: «Ven, Espíritu Santo» no muestra ninguna respuesta sin latín, porque el texto que se ve es la secuencia entera.
+- **Nombres del atlas.** «En la Biblia …» solo aparece si ese nombre está impreso en el versículo que se muestra: 565 de los 688 anteriores.
+- **Sin comprobar en un teléfono:** sonido de la melodía guía, gestos del mapa, TalkBack y envío de la tarjeta.

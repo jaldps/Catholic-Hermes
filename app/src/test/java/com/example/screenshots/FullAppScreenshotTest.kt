@@ -908,7 +908,7 @@ class FullAppScreenshotTest {
                 detail("atlas_all") { settle(); tap("atlas_filter_2"); repeat(3) { tap("atlas_zoom_out") } }
                 detail("atlas_list") { reach("atlas_page", "atlas_search"); tap("atlas_search"); await("atlas_index"); settle() }
                 detail("atlas_open") {
-                    compose.onNode(androidx.compose.ui.test.hasSetTextAction() and hasAnyAncestor(hasTestTag("atlas_query"))).performTextInput("betlehem"); settle()
+                    compose.onNode(androidx.compose.ui.test.hasSetTextAction() and hasAnyAncestor(hasTestTag("atlas_query"))).performTextInput(if (compose.onAllNodesWithText("Places in the Bible").fetchSemanticsNodes().isNotEmpty()) "bethlehem" else "betlehem"); settle()
                     tap("atlas_row_a112427"); await("atlas_read"); settle()
                 }
                 detail("atlas_passages") { reach("atlas_page", "atlas_place"); tap("atlas_more"); settle() }
@@ -938,7 +938,7 @@ class FullAppScreenshotTest {
                 back(); back()
                 detail("chant_list") {
                     await("my_path_screen"); reach("my_path_screen", "my_path_section_practices"); tap("my_path_section_practices"); settle()
-                    compose.onAllNodesWithText("Canto gregoriano", useUnmergedTree = true)[0].performClick(); await("chant_salve_regina"); settle()
+                    compose.onAllNodes(hasText("Canto gregoriano") or hasText("Gregorian chant"), useUnmergedTree = true)[0].performClick(); await("chant_salve_regina"); settle()
                 }
                 detail("chant_salve") { tap("chant_salve_regina"); await("chant_melody"); settle() }
                 detail("chant_score") { reach("chant_page", "chant_stanza_0") }
