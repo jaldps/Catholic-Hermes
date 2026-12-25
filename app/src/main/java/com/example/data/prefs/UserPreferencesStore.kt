@@ -230,9 +230,9 @@ class UserPreferencesStore(
     }
 
     /** Runs to its end even if the oratory closes meanwhile. */
-    internal fun submitOratoryPrefs(json: String) {
-        if (json.length > MAX_ORATORY_PREFS) return
-        PersonalDataCommands.submit("preferences:oratory") { dataStore.edit { it[Keys.ORATORY_PREFS] = json } }
+    internal fun submitOratoryPrefs(json: String?) {
+        if ((json?.length ?: 0) > MAX_ORATORY_PREFS) return
+        PersonalDataCommands.submit("preferences:oratory") { dataStore.edit { if (json == null) it.remove(Keys.ORATORY_PREFS) else it[Keys.ORATORY_PREFS] = json } }
     }
 
     internal suspend fun setMassReadingPreference(source: MassReadingPreference) {

@@ -1364,17 +1364,17 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     }
 
     /**
-     * PRIV-02: true from the pause of an activity that is only being recreated (rotation, night mode, text size) until the
-     * next one exists. The person has not left the screen, so what is being read goes on.
+     * PRIV-02: whether the activity on screen is only being recreated (rotation, night mode, text size). Asked when a
+     * screen is torn down, also while the app is in the background. The person has not left it, so the reading goes on.
      */
-    internal var recreating = false
+    internal var recreating: () -> Boolean = { false }
     /** The reading list that was playing when the screen was recreated; the new screen takes it once. */
     private var carriedQueue: Any? = null
     internal fun carryQueue(queue: Any) { carriedQueue = queue }
     internal fun takeCarriedQueue(): Any? = carriedQueue.also { carriedQueue = null }
 
     /** A screen that was reading goes away: stop, unless it is only being recreated. */
-    fun leaveScreen() { if (!recreating) stop() }
+    fun leaveScreen() { if (!recreating()) stop() }
 
     private var rosaryHolders = 0
     private var releaseRequested = false

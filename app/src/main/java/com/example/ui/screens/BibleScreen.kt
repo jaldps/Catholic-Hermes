@@ -58,6 +58,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.automirrored.outlined.ArrowBack
 import androidx.compose.material.icons.automirrored.outlined.ArrowBackIos
 import androidx.compose.material.icons.automirrored.outlined.ArrowForwardIos
 import androidx.compose.material.icons.automirrored.outlined.MenuBook
@@ -502,7 +503,7 @@ internal fun rememberSpeechQueue(tts: LiturgicalTtsManager?): SpeechQueue {
         onDispose {
             val engine = queue.tts
             if (queue.active && engine != null) {
-                if (engine.recreating) {
+                if (engine.recreating()) {
                     queue.carriedStops = engine.stopCount.value
                     queue.settling = true
                     engine.carryQueue(queue)
@@ -865,7 +866,8 @@ fun BibleScreen(
                                 resolvePassage = { repository.massPassage(it, currentLanguage) },
                                 headerItems = BibleHeaderItems,
                                 bibleEditionId = resolvedEdition,
-                                gospelRequest = gospelRequest,
+                                // A request for today's Gospel waits for today's page; tomorrow's must not spend it.
+                                gospelRequest = if (showsTomorrow) 0 else gospelRequest,
                                 onOpenBible = { reference ->
                                     BibleData.catholicCanonBooks.firstOrNull { it.id == reference.bookId }?.let { target ->
                                         speech.stop()
@@ -2406,7 +2408,9 @@ internal fun DailyMissalView(
     val localDate = java.time.LocalDate.of(date.year, date.month, date.day)
     val store = LocalPreferencesStore.current
     var previewPreference by rememberSaveable { mutableStateOf(MassReadingPreference.VATICAN) }
-    val preference = store?.massReadingPreference?.collectAsState(MassReadingPreference.VATICAN)?.value ?: previewPreference
+    val storedPreference = store?.massReadingPreference?.collectAsState(null)?.value
+    val preference = storedPreference ?: if (store == null) previewPreference else MassReadingPreference.VATICAN
+    val preferenceKnown = store == null || storedPreference != null
     val selectionKey = remember(date, rules, currentLanguage, bibleEditionId, preference) {
         MassSelectionKey(date, rules, currentLanguage, bibleEditionId, preference)
     }
@@ -2472,9 +2476,9 @@ internal fun DailyMissalView(
 
     val owner = "mass:$isoToday:${currentLanguage.code}:${selectionKey.day.celebration.id}:${selectionKey.day.sundayCycle}:$bibleEditionId:$preference"
     val speechSegments = lessons.map { listOf(it.heading, it.citation, it.text).filter(String::isNotBlank).joinToString(". ") }
-    LaunchedEffect(owner, preference, speechSegments, waiting, readingReady) {
+    LaunchedEffect(owner, preference, speechSegments, waiting, readingReady, preferenceKnown) {
         // Recreated while reading: wait for the same list to be back before judging that it changed.
-        if (speech.settling && speech.owner == owner && (waiting || !readingReady)) return@LaunchedEffect
+        if (speech.settling && (!preferenceKnown || speech.owner == owner && (waiting || !readingReady))) return@LaunchedEffect
         speech.settling = false
         if (speech.owner?.startsWith("mass:") == true && (speech.owner != owner || speech.segments != speechSegments)) speech.stop()
     }
@@ -2654,6 +2658,8 @@ internal fun DailyMissalView(
                         if (onShowToday != null) AppListGroup(Modifier.padding(top = 12.dp)) {
                             AppListRow(
                                 title = currentLanguage.pick("Volver a las lecturas de hoy", "Back to today's readings", "Voltar às leituras de hoje"),
+                                leadingIcon = Icons.AutoMirrored.Outlined.ArrowBack,
+                                showsNavigationAffordance = false,
                                 onClick = onShowToday,
                                 modifier = Modifier.testTag("mass_show_today")
                             )
@@ -3168,7 +3174,8 @@ private fun TodayMassCard(
     // A plain card: the Last Supper is content, framed and clipped inside it (CATHOLIC1.md §1.4).
     AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("missal_today_card")) {
         // With very large text the picture gives its place to the words and to the guide below the card.
-        if (showsPicture && !solemnService && !appIsLandscapePhone() && styles.body.fontSize.value * LocalDensity.current.fontScale < 22f) {
+        // On a short window (360 × 800 dp and the like) too: the guide below must open whole above the reading bar.
+        if (showsPicture && com.example.ui.design.appWindowSize().height >= 860.dp && !solemnService && !appIsLandscapePhone() && styles.body.fontSize.value * LocalDensity.current.fontScale < 22f) {
             val art = rememberFirstAsset("heroes/lumen/mass.jpg", "heroes/cathedral_dome.jpg")
             val bitmap = rememberAssetBitmap(art, 1080)
             val meta = rememberHeroMeta(art)

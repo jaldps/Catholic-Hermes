@@ -115,6 +115,7 @@ body.moving #lamp{cursor:grabbing}
 #ambEditor{position:sticky;bottom:0;background:#111e30;padding:8px 0;scroll-margin-block:12px}
 #ambEditor #ambName{flex:1;min-width:0;width:0}
 #ambEditor #ambSave{flex:none}
+#ambEditor{flex-wrap:wrap}#ambAsk{flex:0 0 100%;margin:6px 0 0}#ambAsk[hidden]{display:none}
 #ambSave{background:none;color:#ecd197;border-color:#ecd19780;font-weight:600}
 @media(orientation:landscape){#gallery{height:94dvh;max-height:94dvh}#grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
 </style>
@@ -192,7 +193,7 @@ body.moving #lamp{cursor:grabbing}
 <h2 data-t="ambTitle">Mis ambientes</h2>
 <p class="note" data-t="ambNote">Guarda juntos la vela, el fondo, la luz y los dos sonidos. Los favoritos, en cambio, solo marcan fondos.</p>
 <ul id="amb"></ul>
-<div id="ambEditor" class="row"><input id="ambName" maxlength="40" autocomplete="off"><button id="ambSave" data-t="save">Guardar</button></div>
+<div id="ambEditor" class="row"><input id="ambName" maxlength="40" autocomplete="off"><button id="ambSave" data-t="save">Guardar</button><p id="ambAsk" class="note" hidden></p></div>
 </section>
 <details><summary data-t="credits">Arte y créditos</summary><div id="credits"></div></details>
 </dialog>

@@ -11,7 +11,7 @@ function ambDefault(){
 let replacing='',replaceTimer=0;
 const saveLabel=$('ambSave').textContent;
 function disarmReplace(){
- clearTimeout(replaceTimer);replacing='';
+ clearTimeout(replaceTimer);replacing='';$('ambAsk').hidden=true;
  $('ambSave').textContent=saveLabel;$('ambSave').setAttribute('aria-label',tr('Guardar el ambiente actual','Save the current ambience','Salvar o ambiente atual'));
 }
 function renderAmbiences(){
@@ -58,7 +58,8 @@ $('ambSave').onclick=()=>{
   disarmReplace();replacing=name;
   $('ambSave').textContent=tr('Reemplazar','Replace','Substituir');
   $('ambSave').setAttribute('aria-label',tr('Toca otra vez para reemplazar: ','Tap again to replace: ','Toque de novo para substituir: ')+name);
-  $('notice').textContent=tr('Ya existe «'+name+'». Toca Reemplazar para guardarlo encima, o cambia el nombre.','“'+name+'” already exists. Tap Replace to save over it, or change the name.','«'+name+'» já existe. Toque em Substituir para salvar por cima, ou mude o nome.');
+  $('ambAsk').hidden=false;
+  $('ambAsk').textContent=$('notice').textContent=tr('Ya existe «'+name+'». Toca Reemplazar para guardarlo encima, o cambia el nombre.','“'+name+'” already exists. Tap Replace to save over it, or change the name.','«'+name+'» já existe. Toque em Substituir para salvar por cima, ou mude o nome.');
   replaceTimer=setTimeout(disarmReplace,8000);return;
  }
  const a=M.pack(prefs,name,{candle:mixer.state.candle.on,music:mixer.state.music.on});

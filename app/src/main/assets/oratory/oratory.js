@@ -64,9 +64,9 @@ $('warning').textContent=t('soundError');
 const reduced=query.get('still')==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Preferences persist; backdrop ids are checked again once the catalog has loaded (backdrops.js).
 // The app's own copy, if there is one, comes first: a restored backup may be newer than this page's storage.
-let prefs=M.load(M.saved(query.get('saved'))||localStorage,null,M.LEGACY);
-// A backup brings no photo: without its file «Mi imagen» does not exist on this phone.
-if(query.get('photo')==='0')prefs.custom=0;
+let prefs=M.saved(query.get('saved'))?M.join(localStorage,query.get('saved'),M.LEGACY)||M.load(M.saved(query.get('saved')),null,M.LEGACY):M.load(localStorage,null,M.LEGACY);
+// A backup brings no photo: «Mi imagen» exists only while its file (this is its time) is on this phone.
+if(query.has('photo'))prefs.custom=Number(query.get('photo'))?prefs.custom||Number(query.get('photo')):0;
 const LOOK_INPUTS=['light','size','air','still','dark','blur','bright','sx','sy','protect','keepOn','motion','blow'];
 function showPrefs(){
  $('kind').selectedIndex=prefs.kind;

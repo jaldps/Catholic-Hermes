@@ -305,7 +305,7 @@ fun SpiritualLifeScreen(
 
     // Audio: the voice is global, but each page shows "stop" only for what it started.
     val isPlayingAudio by ttsManager.isPlaying.collectAsState()
-    var playingSource by remember { mutableStateOf<String?>(null) }
+    var playingSource by rememberSaveable { mutableStateOf<String?>(null) }
     // Another page or leaving the screen ends the narration (and its notification).
     DisposableEffect(page) { onDispose { ttsManager.leaveScreen() } }
 

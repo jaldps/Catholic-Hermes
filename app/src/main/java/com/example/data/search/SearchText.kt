@@ -33,7 +33,6 @@ object SearchText {
         return String(out)
     }
 
-    /** Whitespace-separated tokens of an already folded query. */
     /** «San», «Santa», «St»… as [fold] leaves them: a form of address, not what tells one saint from another. */
     private val HONORIFICS = setOf("san", "santo", "santa", "santos", "santas", "sao", "saint", "saints", "st", "st.", "sta", "sta.", "sto", "sto.",
         "beato", "beata", "blessed", "bem-aventurado", "bem-aventurada")
@@ -45,6 +44,7 @@ object SearchText {
     fun withoutHonorifics(tokens: List<String>): List<String>? =
         tokens.filterNot { it in HONORIFICS }.takeIf { it.isNotEmpty() && it.size < tokens.size }
 
+    /** Whitespace-separated tokens of an already folded query. */
     fun tokens(foldedQuery: String): List<String> =
         foldedQuery.split(Regex("\\s+")).filter { it.isNotEmpty() }.distinct()
 

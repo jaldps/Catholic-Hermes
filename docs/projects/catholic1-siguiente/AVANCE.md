@@ -71,3 +71,16 @@ Rama `claude/velita-ambiente`.
 - **Cómo.** `OratoryAmbience` (estado, foco y pausas) y `AmbienceLoop` (reproduce el archivo sin cargarlo entero). La página solo elige. En un WebView antiguo sigue sonando la página, como antes.
 - **Pruebas:** `OratoryAmbienceTest`, `tools/check_oratory_dom.js`, y empalmes medidos con los siete archivos reales. Capturas: `-Pshots.details=velita`.
 - **Sin comprobar en un teléfono:** el sonido real, una llamada, auriculares y TalkBack.
+
+## Correcciones de la auditoría · en la 2.7.8
+
+Rama `claude/correcciones-278`. Doce puntos: VIS-01, MISA-05, PRIV-02, PRIV-04, PRIV-07, UI-01, UI-02, UI-03, CAL-01, CAL-02, CAL-03 y PERF-02.
+
+- **Misa.** La guía va justo debajo de la ficha del día. La pintura se oculta en pantallas bajas, con letra grande y en días con aviso propio. En horizontal la guía sigue bajo la lista de lecturas.
+- **Misa vespertina.** `anticipatedMass`: sábados, vísperas de la lista general de precepto (canon 1246) y Nochebuena. Entre semana el aviso es condicional («si es día de precepto en tu país»), porque cada conferencia episcopal decide. Se muestran las lecturas del día, no las propias de la vigilia, y se avisa.
+- **Lectura al girar.** `AppSession` conserva la voz mientras Android recrea la pantalla. Vale también para el cambio de tema o de tamaño de letra.
+- **Copia de seguridad.** La clave `oratory_prefs` va en el grupo de ajustes. Quien actualice desde la 2.7.7 debe abrir Mi oratorio una vez antes de crear la copia; el panel lo dice.
+- **APK.** Sin `lib/x86` ni `lib/x86_64`: no se instala en emuladores x86 sin traducción ARM.
+- **Crítico (25 dic).** Ningún hallazgo grave, nueve importantes y ocho menores. Corregidos todos menos uno menor, la posición de la guía en horizontal, que se deja como está.
+- **Pruebas:** `Corrections278Test`, `MassTomorrowTest`, `tools/check_oratory_dom.js`. Capturas: `-Pshots.details=c278`.
+- **Sin comprobar en un teléfono:** girar mientras lee, el teclado sobre los paneles, restaurar una copia y TalkBack.

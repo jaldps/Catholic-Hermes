@@ -71,10 +71,10 @@ class Corrections278Test {
         val playing = queue
         val stops = tts.stopCount.value
         // The rotation: the old screen goes away, the new one is composed against the same voice.
-        compose.runOnUiThread { tts.recreating = true; compose.activity.setContent {} }
+        compose.runOnUiThread { tts.recreating = { true }; compose.activity.setContent {} }
         compose.waitForIdle()
         assertTrue(tts.isPlaying.value)
-        compose.runOnUiThread { tts.recreating = false; compose.activity.setContent { Reader(tts) } }
+        compose.runOnUiThread { tts.recreating = { false }; compose.activity.setContent { Reader(tts) } }
         compose.waitForIdle()
         assertSame(playing, queue)
         assertTrue(queue.isPlaying("bible:1")); assertEquals(0, queue.index)
@@ -102,7 +102,9 @@ class Corrections278Test {
         assertTrue(note(2026, 12, 24)!!.es.contains("lecturas propias"))
         assertTrue(note(2028, 12, 24)!!.es.contains("de mañana")) // a Sunday, but Christmas Eve
         assertTrue(note(2026, 5, 23)!!.en.contains("Vigil Mass")) // Pentecost
-        assertNotNull(note(2026, 12, 7))
+        assertTrue(note(2026, 12, 7)!!.es.contains("Si es día de precepto en tu país"))
+        assertTrue(note(2027, 6, 28)!!.es.contains("lecturas propias")) // Saints Peter and Paul
+        assertFalse(note(2026, 5, 13)!!.es.contains("lecturas propias")) // the Ascension
         assertNotNull(note(2026, 4, 11)) // Saturday of the Easter octave
         assertNull(note(2026, 4, 3)); assertNull(note(2026, 4, 4)) // Good Friday, Holy Saturday
         assertNull(note(2026, 10, 21)); assertNull(note(2026, 10, 25)) // a Wednesday, a Sunday
@@ -134,6 +136,7 @@ class Corrections278Test {
         assertEquals(2, merged.getJSONArray("ambiences").length())
         assertEquals(1, merged.getJSONArray("ambiences").getJSONObject(0).getInt("kind"))
         assertEquals("""["a","b"]""", merged.getJSONArray("favs").toString())
+        assertTrue(JSONObject(OratoryBackup.markToJoin("""{"kind":2}""")).getBoolean("join"))
         assertEquals("{}", OratoryBackup.merge("roto", "{}")); assertEquals("{}", OratoryBackup.merge("{}", "roto"))
     }
 

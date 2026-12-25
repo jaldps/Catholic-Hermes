@@ -69,6 +69,19 @@
  function saved(json){
   try{const p=JSON.parse(json||'null');return p&&typeof p==='object'&&!Array.isArray(p)?{getItem:k=>k===KEY?json:null}:null}catch(e){return null}
  }
+ // After combining a backup on a phone whose oratory the app had never seen: this page's own settings stay and it
+ // gains the ambiences and favourites it lacks. With nothing of its own, the backup's copy is used as it is.
+ function join(storage,json,legacy){
+  let own=null,marked=false;
+  try{marked=JSON.parse(json).join===true}catch(e){}
+  if(!marked)return null;
+  try{own=storage.getItem(KEY)||storage.getItem(OLD)}catch(e){}
+  if(!own)return null;
+  let p=load(storage,null,legacy);const more=load({getItem:k=>k===KEY?json:null},null,legacy);
+  for(const a of more.ambiences)if(!hasAmbience(p,a.name)&&p.ambiences.length<24)p.ambiences.push(a);
+  p.favs=[...new Set([...p.favs,...more.favs])];
+  return p;
+ }
  function save(storage,p){try{storage.setItem(KEY,JSON.stringify(p));return true}catch(e){return false}}
  const LOOK=['kind','bg','dark','blur','bright','sx','sy','protect','size','light','air','still'];
  // An ambience keeps candle, backdrop, light and both sound channels, each with its own on/off.
@@ -222,7 +235,7 @@
   }
   return {rms,flat:total>0?weighted/total:0,low:total>0?low/total:0};
  }
- const api={KEY,OLD,LEGACY,CATS,CANDLE_TRACKS,MUSIC_TRACKS,DEFAULTS,fold,clean,migrate,load,saved,save,pack,ambience,apply,hasAmbience,addAmbience,toggleFav,label,filter,target,place,
+ const api={KEY,OLD,LEGACY,CATS,CANDLE_TRACKS,MUSIC_TRACKS,DEFAULTS,fold,clean,migrate,load,saved,join,save,pack,ambience,apply,hasAmbience,addAmbience,toggleFav,label,filter,target,place,
   position,DRAG_SLOP,isDrag,VISIBLE,clampPos,screenAxes,LEAN,springStep,BLOW,blowy,blowStep,blown,audioFeatures};
  if(typeof module==='object'&&module.exports)module.exports=api;
  root.OratoryModel=api;

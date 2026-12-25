@@ -259,10 +259,12 @@ class OratoryActivity : ComponentActivity() {
             val store = UserPreferencesStore(applicationContext)
             val photo = withContext(Dispatchers.IO) {
                 store.oratoryPrefs()?.let { scene.appendQueryParameter("saved", it) }
-                File(backdropDir, CUSTOM_FILE).exists()
+                File(backdropDir, CUSTOM_FILE).lastModified()
             }
-            scene.appendQueryParameter("photo", if (photo) "1" else "0")
+            scene.appendQueryParameter("photo", photo.toString())
             view.loadUrl(scene.build().toString())
+            // An old WebView cannot hand its changes back: a restored copy is given once and then its own storage rules.
+            if (!WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) store.submitOratoryPrefs(null)
         }
     }
 

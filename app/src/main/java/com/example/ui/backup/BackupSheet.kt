@@ -45,6 +45,8 @@ fun BackupSheet(store:UserPreferencesStore,language:AppLanguage,service:BackupSe
     } }
     val model:BackupViewModel=viewModel(key="personal-backup",factory=factory)
     val state by model.state.collectAsState()
+    // PRIV-07: its page hands its settings to the app when it opens; until then a copy cannot carry them.
+    val oratoryIncluded by produceState(true,store) {value=store.oratoryPrefs()!=null}
     val create=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream"),model::save)
     val open=rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument(),model::imported)
     fun dismiss() {
@@ -64,7 +66,7 @@ fun BackupSheet(store:UserPreferencesStore,language:AppLanguage,service:BackupSe
     ) {
         SecureWindow()
         BackupContent(state,language,model::startExport,{try {open.launch(arrayOf("*/*"))}catch(_:Exception){model.pickerFailed()}},
-            model::export,model::preview,model::selectMode,model::apply,::dismiss,model::reset)
+            model::export,model::preview,model::selectMode,model::apply,::dismiss,model::reset,oratoryIncluded)
     }
 }
 
@@ -73,7 +75,7 @@ fun BackupSheet(store:UserPreferencesStore,language:AppLanguage,service:BackupSe
 internal fun BackupContent(
     state:BackupUiState,language:AppLanguage,onExport:()->Unit,onImport:()->Unit,
     onCreate:(CharArray)->Unit,onPreview:(CharArray)->Unit,onMode:(RestoreMode)->Unit,onApply:()->Unit,
-    onDone:()->Unit,onBack:()->Unit
+    onDone:()->Unit,onBack:()->Unit,oratoryIncluded:Boolean=true
 ) {
     val p=LocalAppDesign.current.palette;val styles=LocalAppTextStyles.current
     fun pick(es:String,en:String,pt:String)=language.backup(es,en,pt)
@@ -94,7 +96,9 @@ internal fun BackupContent(
                 AppPrimaryButton(pick("Crear copia","Create backup","Criar cópia"),onExport,leadingIcon=Icons.Outlined.SaveAlt,modifier=Modifier.fillMaxWidth().testTag("backup_export_button"))
                 AppSecondaryButton(pick("Abrir una copia","Open a backup","Abrir uma cópia"),onImport,leadingIcon=Icons.Outlined.FolderOpen,modifier=Modifier.fillMaxWidth().testTag("backup_import_button"))
                 Text(pick("Tú eliges dónde guardarla. No se envía a nuestros servidores. Si olvidas la contraseña, no podremos abrir el archivo.","You choose where to save it. It is not sent to our servers. If you forget the password, we cannot open the file.","Você escolhe onde salvar. A cópia não é enviada aos nossos servidores. Se esquecer a senha, não poderemos abrir o arquivo."),style=styles.footnote,color=p.textSecondary)
-                Text(pick("La copia incluye los ajustes de Mi oratorio y tus ambientes, pero no la foto que hayas elegido de tu galería.","The backup includes your oratory’s settings and ambiences, but not a photo you chose from your gallery.","A cópia inclui os ajustes de Meu oratório e seus ambientes, mas não a foto escolhida da sua galeria."),style=styles.footnote,color=p.textSecondary,modifier=Modifier.testTag("backup_oratory_note"))
+                Text(if(oratoryIncluded) pick("Incluye los ajustes y ambientes de Mi oratorio, pero no la foto de tu galería.","It includes your oratory’s settings and ambiences, but not a photo from your gallery.","Inclui os ajustes e ambientes de Meu oratório, mas não a foto da sua galeria.")
+                    else pick("Si usas Mi oratorio, ábrelo una vez antes de crear la copia para incluir sus ajustes y ambientes. La foto de tu galería no se incluye.","If you use My oratory, open it once before creating the backup to include its settings and ambiences. A photo from your gallery is not included.","Se você usa Meu oratório, abra-o uma vez antes de criar a cópia para incluir seus ajustes e ambientes. A foto da sua galeria não é incluída."),
+                    style=styles.footnote,color=p.textSecondary,modifier=Modifier.testTag("backup_oratory_note"))
             }
             BackupPage.EXPORT,BackupPage.IMPORT -> {
                 val exporting=state.page==BackupPage.EXPORT

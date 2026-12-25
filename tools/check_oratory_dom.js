@@ -241,7 +241,7 @@ const visible=p=>[...p.$('grid').children].filter(c=>!c.hidden);
  p.$('kind').selectedIndex=1;p.$('kind').dispatchEvent(new p.w.Event('change',{bubbles:true}));
  p.$('ambName').value='noche';click(p,p.$('ambSave'));
  assert.strictEqual(p.run("prefs.ambiences[2].kind"),nightKind,'the first tap only asks');
- assert.strictEqual(p.$('ambSave').textContent,'Reemplazar');assert(/Ya existe/.test(p.$('notice').textContent));
+ assert.strictEqual(p.$('ambSave').textContent,'Reemplazar');assert(/Ya existe/.test(p.$('notice').textContent)&&!p.$('ambAsk').hidden);
  p.$('ambName').value='noche 2';p.$('ambName').dispatchEvent(new p.w.Event('input',{bubbles:true}));
  assert.strictEqual(p.$('ambSave').textContent,'Guardar','another name disarms it');
  p.$('ambName').value='noche';click(p,p.$('ambSave'));click(p,p.$('ambSave'));
@@ -257,6 +257,13 @@ const visible=p=>[...p.$('grid').children].filter(c=>!c.hidden);
   assert.strictEqual(JSON.parse(sent[sent.length-1]).ambiences[0].name,'Copia','the page hands its settings to the app');
   const r=await open({storage:{oratory2:JSON.stringify({v:2,kind:1})},query:'&photo=0&saved=%7Broto'});
   assert.strictEqual(r.run('prefs.kind'),1,'a damaged copy leaves the page as it was');
+  // Combined before this page was ever opened by 2.7.8: its own settings stay and the backup's ambiences are added.
+  const own=JSON.stringify({v:2,kind:1,ambiences:[{name:'Mía'}]}),marked=JSON.stringify({...JSON.parse(saved),join:true});
+  const j=await open({storage:{oratory2:own},query:'&photo=0&saved='+encodeURIComponent(marked)});
+  assert.strictEqual(j.run('prefs.kind'),1);assert.strictEqual(j.run('prefs.ambiences.map(a=>a.name).join()'),'Mía,Copia');assert.strictEqual(j.run('prefs.join'),undefined);
+  const f=await open({query:'&photo=0&saved='+encodeURIComponent(marked)});assert.strictEqual(f.run('prefs.kind'),4,'a new phone takes the copy as it is');
+  const g=await open({query:'&photo=1766000000000&saved='+encodeURIComponent(JSON.stringify({v:2,custom:0}))});
+  assert.strictEqual(g.run('prefs.custom'),1766000000000,"this phone's photo outlives a copy without one");
  }
 
  // Putting the candle out silences; Android's pause turns sound off for the next visit.

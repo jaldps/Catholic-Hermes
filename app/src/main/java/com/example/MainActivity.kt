@@ -58,7 +58,7 @@ class MainActivity : ComponentActivity() {
         preferencesStore = session.preferencesStore
         repository = session.repository
         ttsManager = session.ttsManager
-        ttsManager.recreating = false
+        ttsManager.recreating = { isChangingConfigurations && !restored }
         val dao = StartupTrace.span(StartupTrace.Span.DATABASE) { SanctaFidesDatabase.getInstance(this).dao() }
 
         backupService = StartupTrace.span(StartupTrace.Span.BACKUP_SERVICE) {
@@ -131,7 +131,8 @@ class MainActivity : ComponentActivity() {
             }
             val stored = StartupTrace.span(StartupTrace.Span.PREFERENCES) { preferencesStore.preferences.first() }
             repository.applyCalendarRules(stored.calendarRules)
-            if (stored.hasChosenLanguage) repository.applyPersistedLanguage(stored.language)
+            // The repository outlives a recreation: with no language chosen it still follows the phone's.
+            repository.applyPersistedLanguage(if (stored.hasChosenLanguage) stored.language else repository.phoneLanguage())
             ttsManager.setLanguage(repository.currentLanguage.value)
             appReady = true
             readyTrace.end()
@@ -146,12 +147,6 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         if (::ttsManager.isInitialized) ttsManager.refreshAvailability()
         if (appReady) com.example.data.reminders.ReminderScheduler.rescheduleAll(applicationContext, repository.currentLanguage.value.code)
-    }
-
-    override fun onPause() {
-        super.onPause()
-        // Known before any screen is torn down: a recreation is not the person leaving what is being read.
-        if (::ttsManager.isInitialized) ttsManager.recreating = isChangingConfigurations && !restored
     }
 
     override fun onNewIntent(intent: Intent) {

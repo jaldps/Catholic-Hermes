@@ -16,7 +16,7 @@ object LiturgicalServiceGuidance {
         !alternatives && (formLabel == null || !variantForm.containsMatchIn(formLabel)) && forDate(date) == null
 
     /** Celebrations whose Vigil Mass has readings of its own, by lectionary key. */
-    private val ownVigil = setOf("christmas_day", "epiphany", "ascension", "pentecost", "assumption", "nativity_of_john_the_baptist", "peter_and_paul_apostles")
+    private val ownVigil = setOf("christmas_day", "pentecost", "assumption", "john_baptist_nativity", "peter_and_paul")
 
     /**
      * The note for the evening of [date] when its Mass is usually the next day's: Saturdays and the eves of the holy days
@@ -39,6 +39,11 @@ object LiturgicalServiceGuidance {
             "La Misa vespertina de hoy suele ser ya la de mañana: ${tomorrow.title.es}.",
             "This evening's Mass is usually already tomorrow's: ${tomorrow.title.en}.",
             "A Missa vespertina de hoje costuma já ser a de amanhã: ${tomorrow.title.pt}."
+        ).takeIf { christmas } ?: LocalizedText(
+            // The general list; each bishops' conference keeps, moves or lifts these holy days.
+            "Mañana: ${tomorrow.title.es}. Si es día de precepto en tu país, la Misa vespertina de hoy suele ser ya la de mañana.",
+            "Tomorrow: ${tomorrow.title.en}. If it is a holy day of obligation in your country, this evening's Mass is usually already tomorrow's.",
+            "Amanhã: ${tomorrow.title.pt}. Se for dia de preceito no seu país, a Missa vespertina de hoje costuma já ser a de amanhã."
         )
         if (tomorrow.lectionaryKey !in ownVigil && tomorrow.celebration.id !in ownVigil) return base
         return LocalizedText(

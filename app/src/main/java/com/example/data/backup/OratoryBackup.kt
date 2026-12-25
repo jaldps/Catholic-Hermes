@@ -16,6 +16,13 @@ internal object OratoryBackup {
     private fun JSONArray?.objects() = if (this == null) emptyList() else (0 until length()).mapNotNull { optJSONObject(it) }
     private fun JSONArray?.strings() = if (this == null) emptyList() else (0 until length()).map { optString(it) }
 
+    /**
+     * This phone's oratory was never handed to the app (updated from 2.7.7 and not opened since): its settings may still be
+     * only in the page. Marked so that the page adds the backup's ambiences to its own instead of being replaced.
+     */
+    fun markToJoin(incoming: String): String =
+        runCatching { JSONObject(incoming).put("join", true).toString() }.getOrDefault(incoming)
+
     /** Combining keeps this phone's oratory as it is and adds the backup's ambiences and favourites it does not have. */
     fun merge(local: String, incoming: String): String {
         val mine = runCatching { JSONObject(local) }.getOrNull() ?: return incoming

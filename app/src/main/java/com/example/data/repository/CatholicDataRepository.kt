@@ -121,7 +121,7 @@ class CatholicDataRepository(
     fun vaticanCalendarMatches(date: CalendarDate, rules: CalendarRules = _calendarRules.value): Boolean =
         LiturgicalCalendar.dayInfo(date, rules).lectionaryKey == LiturgicalCalendar.dayInfo(date).lectionaryKey
 
-    private val _currentLanguage = MutableStateFlow(detectInitialLanguage())
+    private val _currentLanguage = MutableStateFlow(phoneLanguage())
     val currentLanguage: StateFlow<AppLanguage> = _currentLanguage.asStateFlow()
 
     private val editionSelection = BibleEditionSelection(
@@ -199,7 +199,7 @@ class CatholicDataRepository(
         )
     }
 
-    private fun detectInitialLanguage(): AppLanguage {
+    internal fun phoneLanguage(): AppLanguage {
         val lang = Locale.getDefault().language.lowercase()
         return when {
             lang.startsWith("es") -> AppLanguage.ES

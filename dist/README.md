@@ -2,6 +2,19 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.7.8
+
+[Descargar Catholic1 2.7.8](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.8/Catholic1-2.7.8.apk) · Código 107. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
+
+- **Misa.** «Cómo seguir la Misa» se ve entera al abrir. Los sábados y las vísperas de fiestas de precepto se pueden abrir las lecturas del día siguiente, que suelen ser las de la Misa vespertina.
+- **Lectura en voz alta.** Sigue al girar el teléfono, también fuera del Rosario.
+- **Mi oratorio.** Sus ajustes y ambientes entran en la copia de seguridad (la foto propia, no). Guardar un ambiente con un nombre repetido pide confirmación.
+- **Diario.** Salir a mitad de una corrección pregunta antes de descartarla.
+- **Oraciones y santos.** La promesa de la Coronilla lleva la cita completa y su número en el Diario. «San José» y «Santa Rita» encuentran al santo aunque su nombre no lleve «san». Una novena de la Misericordia antigua sin terminar ya no oculta el aviso del año.
+- **Teclado y tamaño.** Los paneles se apoyan bien en el teclado. La descarga pesa menos: ya no lleva los archivos para emuladores.
+
+[Informe](../docs/projects/catholic1-siguiente/AVANCE.md). Pendiente de prueba en teléfono físico: girar mientras lee, el teclado y restaurar una copia.
+
 ## Catholic1 2.7.7
 
 [Descargar Catholic1 2.7.7](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.7/Catholic1-2.7.7.apk) · Código 106. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
