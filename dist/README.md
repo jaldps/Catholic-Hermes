@@ -2,6 +2,17 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.7.6
+
+[Descargar Catholic1 2.7.6](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.6/Catholic1-2.7.6.apk) · Código 105. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
+
+- **Salmos.** El versículo del día y las citas de las respuestas de doctrina mostraban el salmo siguiente (el 24 en lugar del 23). Corregido en los tres idiomas. En la Biblia inglesa, las lecciones ya no muestran el versículo de al lado.
+- **Latín al lado.** Texto latino junto al vernáculo en Orar y en el Rosario.
+- **Estudio.** Temas de la Biblia (30 temas, 309 pasajes), «Mirar para rezar» con las pinturas de los veinte misterios y un atlas bíblico con 1.113 lugares y los cuatro viajes de san Pablo.
+- **Mi camino.** Ramillete espiritual para ofrecer oraciones por una persona, y doce cantos gregorianos con partitura y melodía guía.
+
+[Informe](../docs/projects/catholic1-siguiente/AVANCE.md). Pendiente de prueba en teléfono físico: sonido de la melodía, gestos del mapa y envío de la tarjeta.
+
 ## Catholic1 2.7.5
 
 [Descargar Catholic1 2.7.5](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.5/Catholic1-2.7.5.apk) · Código 104. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.

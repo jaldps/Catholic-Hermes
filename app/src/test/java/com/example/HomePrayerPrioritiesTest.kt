@@ -29,7 +29,6 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.fidelity.FidelityStore
-import com.example.data.liturgy.ScriptureReference
 import com.example.data.local.HabitCompletionLogEntity
 import com.example.data.local.SanctaFidesDatabase
 import com.example.data.models.AppLanguage
@@ -148,7 +147,7 @@ class HomePrayerPrioritiesTest(private val identity: DesignLanguage, private val
         compose.onNodeWithTag("today_more_toggle").performClick()
         compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("verse_of_the_day_card"))
         compose.onNodeWithTag("verse_of_the_day_card").performClick()
-        val reference = requireNotNull(ScriptureReference.parse(DailyVerseRotation.referenceFor(LocalDate.now())))
+        val reference = requireNotNull(com.example.data.repository.ReadingPlanLinks.bibleTarget(DailyVerseRotation.referenceFor(LocalDate.now()), "bundled-es"))
         val book = BibleData.catholicCanonBooks.single { it.id == reference.bookId }
         // Opening the verse is asynchronous: the chapter loads off the main
         // thread and the screen then transitions in. Wait for the reader to
@@ -162,11 +161,11 @@ class HomePrayerPrioritiesTest(private val identity: DesignLanguage, private val
         }
         compose.onNodeWithTag("bible_reader").assertIsDisplayed()
         compose.onNode(chapterPicker).assertIsDisplayed()
-        compose.onNodeWithTag("verse_${reference.verseStart}").assertIsDisplayed()
+        compose.onNodeWithTag("verse_${reference.verse}").assertIsDisplayed()
         assertEquals("bundled", repository.activeBibleEditionId.value)
         // Inspect the actual verse's text, rather than merely arriving at the Bible tab.
-        val expected = repository.getChapter(book.id, reference.chapter, AppLanguage.ES).verses.single { it.number == reference.verseStart }
-        compose.onNode(hasTestTag("verse_${reference.verseStart}") and hasText(expected.text.get(AppLanguage.ES), substring = true)).assertExists()
+        val expected = repository.getChapter(book.id, reference.chapter, AppLanguage.ES).verses.single { it.number == reference.verse }
+        compose.onNode(hasTestTag("verse_${reference.verse}") and hasText(expected.text.get(AppLanguage.ES), substring = true)).assertExists()
         compose.onNodeWithTag("bible_reader").performScrollToNode(hasTestTag("bible_active_edition"))
         compose.onNodeWithTag("bible_active_edition").assertTextEquals("Biblia Platense · Español")
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }

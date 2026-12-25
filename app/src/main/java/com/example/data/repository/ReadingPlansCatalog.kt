@@ -75,11 +75,12 @@ data class PlanBibleTarget(
 }
 
 object ReadingPlanLinks {
-    private val numberingOnly = ScriptureResolver({ _, _ -> null }) { _, _, _ -> emptyList() }
-
     /** Plans cite psalms in Hebrew numbering; the reader of a Vulgate-numbered edition needs the converted chapter. */
     fun bibleTarget(raw: String, editionId: String?): PlanBibleTarget? {
-        val reference = ScriptureReference.parse(raw) ?: return null
+        return bibleTarget(ScriptureReference.parse(raw) ?: return null, editionId)
+    }
+
+    fun bibleTarget(reference: ScriptureReference, editionId: String?): PlanBibleTarget {
         val numbering = PsalmNumberingMap.numberingOf(editionId)
         // These whole Hebrew psalms share one Vulgate chapter. The bundled English
         // text omits the superscription of Psalm 9; other Vulgate editions retain it.
@@ -93,8 +94,8 @@ object ReadingPlanLinks {
                 115 -> return PlanBibleTarget("psa", 113, 9, endVerse = 26)
             }
         }
-        val converted = numberingOnly.convert(reference, numbering)
-        return PlanBibleTarget(converted.bookId, converted.chapter, converted.verseStart,
+        val converted = ScriptureResolver({ _, _ -> null }, { _, _, _ -> emptyList() }, editionId).convert(reference, numbering)
+        return PlanBibleTarget(converted.bookId, converted.chapter, converted.verseStart?.coerceAtLeast(1),
             converted.ranges.maxOf { it.endChapter }, converted.verseEnd)
     }
 

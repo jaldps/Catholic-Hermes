@@ -731,7 +731,7 @@ class CatholicDataRepository(
         )
         val bundled = DevotionsAndHistoryData.verseOfTheDay
         val texts = AppLanguage.entries.associateWith { language ->
-            scriptureResolver.passage(referenceId, language) ?: bundled.text.get(language)
+            studyScripturePassage(referenceId, language) ?: bundled.text.get(language)
         }
         val text = com.example.data.models.LocalizedText(
             texts.getValue(AppLanguage.ES),
@@ -739,7 +739,7 @@ class CatholicDataRepository(
             texts.getValue(AppLanguage.PT)
         )
         return VerseOfTheDay(
-            reference = scriptureResolver.display(referenceId, _currentLanguage.value),
+            reference = studyScriptureLabel(referenceId, _currentLanguage.value, BibleEditionCatalog.initialDefault(_currentLanguage.value)),
             text = text,
             meditation = DailyVerseMeditation.meditation,
             spiritualChallenge = DailyVerseMeditation.challenge
@@ -972,6 +972,22 @@ class CatholicDataRepository(
         val edition = BibleEditionCatalog.initialDefault(language)
         return studyResolver(edition).passage(raw, language, PsalmNumberingMap.numberingOf(edition))
     }
+
+    /** A Hebrew-numbered citation of the doctrine answers, in the included Bible's own numbering. */
+    fun foundationLabel(reference: com.example.data.liturgy.ScriptureReference, language: AppLanguage): String {
+        val edition = BibleEditionCatalog.initialDefault(language)
+        return studyResolver(edition).display(reference, language, PsalmNumberingMap.numberingOf(edition))
+    }
+
+    fun foundationVerses(reference: com.example.data.liturgy.ScriptureReference, language: AppLanguage): List<com.example.data.models.BibleVerse> {
+        val edition = BibleEditionCatalog.initialDefault(language)
+        val resolver = studyResolver(edition)
+        return resolver.verses(resolver.convert(reference, PsalmNumberingMap.numberingOf(edition)), language)
+    }
+
+    /** Where the reader opens such a citation, in the Bible being read. */
+    fun foundationTarget(reference: com.example.data.liturgy.ScriptureReference, language: AppLanguage): PlanBibleTarget =
+        ReadingPlanLinks.bibleTarget(reference, resolvedEditionId(language = language))
 
     fun referenceLabel(reference: com.example.data.liturgy.ScriptureReference, language: AppLanguage): String =
         scriptureResolver.display(reference, language)

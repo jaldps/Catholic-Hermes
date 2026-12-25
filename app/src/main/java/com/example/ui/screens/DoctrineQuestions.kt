@@ -780,7 +780,7 @@ private fun QuestionPage(
 
 private fun refLabel(ref: FoundationRef, repository: CatholicDataRepository, language: AppLanguage): String = when (ref) {
     is FoundationRef.BibleRef -> {
-        repository.referenceLabel(ref.reference, language)
+        repository.foundationLabel(ref.reference, language)
     }
     is FoundationRef.CatechismRef -> {
         val number = language.catechismAbbreviation + " " + ref.startParagraph +
@@ -817,7 +817,7 @@ private fun PassageCard(
         when (ref) {
             is FoundationRef.BibleRef -> {
                 val r = ref.reference
-                val passage = rememberIoContent(listOf(repository, r, language)) { repository.referenceVerses(r, language) }
+                val passage = rememberIoContent(listOf(repository, r, language)) { repository.foundationVerses(r, language) }
                 val verses = passage.data.orEmpty()
                 if (passage.loading || passage.failed) ContentLoadNotice(language, passage.failed, passage.retry)
                 if (verses.isNotEmpty()) {
@@ -840,7 +840,7 @@ private fun PassageCard(
                 AppSecondaryCapsule(
                     label = language.tr("Abrir en la Biblia", "Open in the Bible", "Abrir na Bíblia"),
                     icon = Icons.Outlined.MenuBook,
-                    onClick = { nav.openBible(r.bookId, r.chapter, r.verseStart) },
+                    onClick = { repository.foundationTarget(r, language).let { nav.openBible(it.bookId, it.chapter, it.verse) } },
                     fillWidth = true,
                     tag = "foundation_ref_open_$key"
                 )

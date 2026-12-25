@@ -47,10 +47,7 @@
      "ref": "1sa 3:9-10"
     },
     {
-     "ref": "psa 63:2-5",
-     "editions": {
-      "bundled-en": "psa 63:1-4"
-     }
+     "ref": "psa 63:2-5"
     },
     {
      "ref": "psa 130"
@@ -136,10 +133,7 @@
    },
    "passages": [
     {
-     "ref": "psa 42:2-6",
-     "editions": {
-      "bundled-en": "psa 42:1-5"
-     }
+     "ref": "psa 42:2-6"
     },
     {
      "ref": "isa 40:28-31"
@@ -231,10 +225,7 @@
    },
    "passages": [
     {
-     "ref": "psa 51:3-14",
-     "editions": {
-      "bundled-en": "psa 51:2-13"
-     }
+     "ref": "psa 51:3-14"
     },
     {
      "ref": "isa 55:6-9"
@@ -448,10 +439,7 @@
      "ref": "job 1:20-22"
     },
     {
-     "ref": "psa 22:2-6",
-     "editions": {
-      "bundled-en": "psa 22:1-5"
-     }
+     "ref": "psa 22:2-6"
     },
     {
      "ref": "isa 53:3-5"
@@ -489,10 +477,7 @@
    },
    "passages": [
     {
-     "ref": "psa 41:2-5",
-     "editions": {
-      "bundled-en": "psa 41:1-4"
-     }
+     "ref": "psa 41:2-5"
     },
     {
      "ref": "isa 38:1-5"
@@ -628,15 +613,11 @@
      "ref": "psa 4:9",
      "editions": {
       "vulgate": "psa 4:9-10",
-      "bundled-es": "psa 4:9",
-      "bundled-en": "psa 4:8-9"
+      "bundled-es": "psa 4:9"
      }
     },
     {
-     "ref": "psa 85:9-12",
-     "editions": {
-      "bundled-en": "psa 85:8-11"
-     }
+     "ref": "psa 85:9-12"
     },
     {
      "ref": "isa 26:3-4"

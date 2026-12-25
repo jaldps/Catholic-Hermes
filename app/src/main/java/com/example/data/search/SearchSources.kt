@@ -138,7 +138,9 @@ object SearchSources {
 
     private val canon by lazy { BibleReferenceQuery(BibleData.catholicCanonBooks) }
     private val cccQuery = Regex("""^(?:(ccc|cec|cic|catecismo|catechism|§)\s*[,.]?\s*)?(\d{1,4})(?:\s*[-–]\s*\d{1,4})?$""")
-    private val labelOnly = ScriptureResolver({ id, lang -> BibleData.catholicCanonBooks.firstOrNull { it.id == id }?.name?.get(lang) }) { _, _, _ -> emptyList() }
+    private fun labelOnly(editionId: String?) = ScriptureResolver(
+        { id, lang -> BibleData.catholicCanonBooks.firstOrNull { it.id == id }?.name?.get(lang) }, { _, _, _ -> emptyList() }, editionId
+    )
 
     /**
      * Reads [query] as a reference: a Bible passage ("Jn 3,16", "Sal 23", "Luke 1:1-4") or a Catechism
@@ -171,7 +173,7 @@ object SearchSources {
         }
         val target = ReadingPlanLinks.bibleTarget(raw, editionId) ?: return null
         val numbering = PsalmNumberingMap.numberingOf(editionId)
-        val title = labelOnly.display(ScriptureReference.parse(raw) ?: return null, language, numbering)
+        val title = labelOnly(editionId).display(ScriptureReference.parse(raw) ?: return null, language, numbering)
         return SearchResult(SearchType.REFERENCE, "bible_${ref.bookId}_${ref.chapter}_${ref.verseStart ?: 0}", title,
             when (language) { AppLanguage.ES -> "Abrir en la Biblia"; AppLanguage.EN -> "Open in the Bible"; AppLanguage.PT -> "Abrir na Bíblia" },
             null, SearchTarget.Bible(target.bookId, target.chapter, target.verse))

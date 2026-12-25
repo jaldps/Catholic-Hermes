@@ -39,7 +39,8 @@ private val Context.dailyVerseDataStore: DataStore<Preferences> by preferencesDa
  * lectionary uses (e.g. "phi 4:6-7") so [com.example.data.liturgy.ScriptureReference]
  * parses them and the bundled Bible resolves the text offline in all three
  * languages. Chapters/verses were chosen against the bundled canon so the
- * offline fallback never renders blank.
+ * offline fallback never renders blank. Psalms are Hebrew-numbered with the title
+ * counted, like the lessons, and are converted to each Bible's own numbers.
  */
 object DailyVerseRotation {
     val REFERENCES: List<String> = listOf(
@@ -50,7 +51,7 @@ object DailyVerseRotation {
         "rom 8:28-30",
         "isa 40:28-31",
         "mat 11:28-30",
-        "psa 46:1-3",
+        "psa 46:2-4",
         "eph 2:8-10",
         "1co 13:4-7",
         "luk 18:1-8",
@@ -59,14 +60,14 @@ object DailyVerseRotation {
         "wis 3:1-9",
         "dan 3:16-18",
         "eze 37:1-10",
-        "psa 19:7-10",
+        "psa 19:8-11",
         "psa 27:1-4",
         "psa 121:1-4",
         "gen 1:1-5",
         "exo 20:1-3",
         "jos 1:1-5",
         "1sa 16:7-13",
-        "psa 51:10-12",
+        "psa 51:12-14",
         "1ki 19:11-13",
         "isa 6:1-3",
         "jer 1:4-9",

@@ -29,6 +29,28 @@ object PsalmNumberingMap {
         else -> listOf(hebrew)
     }
 
+    /** Where verse [verse] of Hebrew psalm [hebrew] stands in the Vulgate count, titles counted: chapter to verse. */
+    fun verseInVulgate(hebrew: Int, verse: Int): Pair<Int, Int> = when {
+        hebrew == 10 -> 9 to verse + 21
+        hebrew == 115 -> 113 to verse + 8
+        hebrew == 116 && verse >= 10 -> 115 to verse - 9
+        hebrew == 147 && verse >= 12 -> 147 to verse - 11
+        else -> hebrewToVulgate(hebrew).first() to verse
+    }
+
+    /**
+     * Vulgate chapters whose title is verse 1 everywhere else but is left out, uncounted, by the included English
+     * Bible: every later verse is one lower there. Checked verse by verse against Douay-Rheims (en.drbcr).
+     */
+    private val englishWithoutTitle = setOf(
+        3, 4, 5, 6, 7, 8, 9, 10, 11, 17, 19, 20, 21, 29, 30, 35, 37, 38, 39, 40, 41, 43, 44, 45, 46, 47, 48, 50, 51, 53,
+        54, 55, 57, 59, 60, 61, 62, 63, 66, 67, 68, 69, 71, 74, 75, 76, 79, 80, 82, 83, 84, 87, 91, 99, 101, 107, 108, 139
+    )
+
+    /** Verses to take from a title-counting number in Vulgate chapter [vulgate] of [editionId]. */
+    fun titleOffset(editionId: String?, vulgate: Int): Int =
+        if (editionId == "bundled-en" && vulgate in englishWithoutTitle) 1 else 0
+
     /** Editions whose psalter follows the Vulgate/LXX count: the three original Bibles and Douay-Rheims (en.drbcr, verified in its text). */
     private val vulgateEditions = setOf("bundled", "bundled-es", "bundled-en", "bundled-pt", "en.drbcr")
 

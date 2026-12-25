@@ -79,7 +79,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.data.fidelity.FidelityStore
 import com.example.data.liturgy.LiturgicalCalendar
-import com.example.data.liturgy.ScriptureReference
 import com.example.data.local.SanctaFidesDao
 import com.example.data.local.SinOvercomeLogEntity
 import com.example.data.models.ApologeticsQuestion
@@ -91,6 +90,8 @@ import com.example.data.models.SaintOfTheDay
 import com.example.data.models.VerseOfTheDay
 import com.example.data.prefs.ReadingPosition
 import com.example.data.repository.BibleData
+import com.example.data.repository.BibleEditionCatalog
+import com.example.data.repository.ReadingPlanLinks
 import com.example.data.repository.PilgrimageAndHabitsData
 import com.example.data.repository.OnboardingSuggestion
 import com.example.data.temptation.TemptationStore
@@ -286,9 +287,11 @@ fun HomeScreen(
     val verseReferenceId = remember(verseToday, dailyVerseCanonicalReference) {
         dailyVerseCanonicalReference ?: DailyVerseRotation.referenceFor(verseToday)
     }
-    val dailyVerseTarget = remember(verseReferenceId) { ScriptureReference.parse(verseReferenceId) }
+    val dailyVerseTarget = remember(verseReferenceId, currentLanguage) {
+        ReadingPlanLinks.bibleTarget(verseReferenceId, BibleEditionCatalog.initialDefault(currentLanguage))
+    }
     val openDailyVerse: () -> Unit = {
-        dailyVerseTarget?.let { onOpenDailyVerse(it.bookId, it.chapter, it.verseStart ?: 1) }
+        dailyVerseTarget?.let { onOpenDailyVerse(it.bookId, it.chapter, it.verse ?: 1) }
     }
 
     // «Oración del momento»: the hour (and whether the morning ritual was opened today) decides which

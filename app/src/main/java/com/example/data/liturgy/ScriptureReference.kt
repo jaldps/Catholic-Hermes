@@ -124,7 +124,7 @@ class ScriptureResolver(
                 else -> "$separator${range.verseStart}-${range.verseEnd}"
             }
             val edition = when {
-                target.chapter == range.chapter && target.endChapter == range.endChapter && range.endChapter == range.chapter &&
+                target.endChapter == target.chapter && range.endChapter == range.chapter && (target.verseStart ?: 1) >= 1 &&
                     (target.verseStart != range.verseStart || target.verseEnd != range.verseEnd) ->
                     " (${target.chapter}$separator${target.verseStart}" +
                         (if (target.verseEnd != null && target.verseEnd != target.verseStart) "-${target.verseEnd}" else "") + ")"
@@ -150,18 +150,26 @@ class ScriptureResolver(
 
     /**
      * [editionId]'s own verse division (John 6) applies only when [numbering] is given, i.e. for study callers.
-     * Hebrew-numbered psalm reference -> [numbering]'s chapters (see [PsalmNumberingMap] for the verse limitation).
+     * Hebrew-numbered psalm reference -> [numbering]'s chapters and verses, less the title where [editionId] leaves it out (see [PsalmNumberingMap]).
      * Other books, null and HEBREW return [reference] unchanged. A whole-chapter range ends on the last Vulgate
-     * chapter of its end psalm (Hebrew 116 -> 114-115); a range with verses stays on the first.
+     * chapter of its end psalm (Hebrew 116 -> 114-115); a range with verses goes to the chapter that holds them.
      */
     fun convert(reference: ScriptureReference, numbering: PsalmNumbering?): ScriptureReference {
         if (numbering != null) VerseDivisionMap.convert(reference, editionId)?.let { return it }
         if (reference.bookId != "psa" || numbering != PsalmNumbering.VULGATE) return reference
         val ranges = reference.ranges.map { r ->
-            val start = PsalmNumberingMap.hebrewToVulgate(r.chapter).first()
-            val endTargets = PsalmNumberingMap.hebrewToVulgate(r.endChapter)
-            val end = if (r.verseStart == null) endTargets.last() else endTargets.first()
-            r.copy(chapter = start, endChapter = maxOf(start, end))
+            val startVerse = r.verseStart
+            if (startVerse == null) return@map r.copy(
+                chapter = PsalmNumberingMap.hebrewToVulgate(r.chapter).first(),
+                endChapter = PsalmNumberingMap.hebrewToVulgate(r.endChapter).last()
+            )
+            val (start, from) = PsalmNumberingMap.verseInVulgate(r.chapter, startVerse)
+            val (end, to) = PsalmNumberingMap.verseInVulgate(r.endChapter, r.verseEnd ?: startVerse)
+            val last = to - PsalmNumberingMap.titleOffset(editionId, end)
+            // A citation of the title alone ends on verse 0: this edition does not print it, so nothing is shown.
+            val first = (from - PsalmNumberingMap.titleOffset(editionId, start)).let { if (last >= 1 || end != start) it.coerceAtLeast(1) else it }
+            r.copy(chapter = start, verseStart = first, endChapter = end,
+                verseEnd = if (r.verseEnd == null && end == start) null else last)
         }
         val first = ranges.first()
         return reference.copy(chapter = first.chapter, verseStart = first.verseStart, verseEnd = first.verseEnd,
