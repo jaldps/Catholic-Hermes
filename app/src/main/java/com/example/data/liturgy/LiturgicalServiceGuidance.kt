@@ -15,6 +15,39 @@ object LiturgicalServiceGuidance {
     fun allowsOrdinaryGuide(date: CalendarDate, formLabel: String?, alternatives: Boolean): Boolean =
         !alternatives && (formLabel == null || !variantForm.containsMatchIn(formLabel)) && forDate(date) == null
 
+    /** Celebrations whose Vigil Mass has readings of its own, by lectionary key. */
+    private val ownVigil = setOf("christmas_day", "epiphany", "ascension", "pentecost", "assumption", "nativity_of_john_the_baptist", "peter_and_paul_apostles")
+
+    /**
+     * The note for the evening of [date] when its Mass is usually the next day's: Saturdays and the eves of the holy days
+     * of the general list. Null on Good Friday and Holy Saturday, and when [date] is itself a Sunday or a solemnity (which
+     * evening Mass is said then depends on both days), except Christmas Eve, whose evening is always Christmas.
+     */
+    fun anticipatedMass(date: CalendarDate, rules: CalendarRules = CalendarRules()): LocalizedText? {
+        val next = date.plusDays(1)
+        val today = LiturgicalCalendar.dayInfo(date, rules)
+        val tomorrow = LiturgicalCalendar.dayInfo(next, rules)
+        val christmas = tomorrow.lectionaryKey == "christmas_day"
+        if (today.season == LiturgicalSeason.TRIDUUM || !next.isSunday && !tomorrow.isUniversalHolyDayCandidate) return null
+        val easterOctave = today.lectionaryKey.startsWith("easter_octave_day")
+        if (!christmas && !easterOctave && (date.isSunday || today.rank == CelebrationRank.SOLEMNITY)) return null
+        val base = if (next.isSunday) LocalizedText(
+            "Si hoy vas a la Misa vespertina, normalmente se celebra la del domingo.",
+            "If you go to Mass this evening, it is usually the Sunday Mass.",
+            "Se hoje você for à Missa vespertina, normalmente se celebra a do domingo."
+        ) else LocalizedText(
+            "Si hoy vas a la Misa vespertina, normalmente se celebra la de mañana: ${tomorrow.title.es}.",
+            "If you go to Mass this evening, it is usually tomorrow's: ${tomorrow.title.en}.",
+            "Se hoje você for à Missa vespertina, normalmente se celebra a de amanhã: ${tomorrow.title.pt}."
+        )
+        if (tomorrow.lectionaryKey !in ownVigil && tomorrow.celebration.id !in ownVigil) return base
+        return LocalizedText(
+            base.es + " La Misa de la vigilia puede tener lecturas propias; aquí verás las del día.",
+            base.en + " The Vigil Mass may have its own readings; here you will see those of the day.",
+            base.pt + " A Missa da vigília pode ter leituras próprias; aqui você verá as do dia."
+        )
+    }
+
     fun forDate(date: CalendarDate): LocalizedText? {
         val easter = LiturgicalCalendar.easter(date.year)
         return when (date) {

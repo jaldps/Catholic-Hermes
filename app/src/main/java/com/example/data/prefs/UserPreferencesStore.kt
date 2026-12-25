@@ -37,6 +37,7 @@ import com.example.data.practices.FirstMonthSeries
 import com.example.data.practices.FirstMonthSeriesCodec
 import com.example.data.practices.FirstMonthSeriesSnapshot
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 import java.time.LocalDate
@@ -99,6 +100,8 @@ data class UserPreferences(
         const val DEFAULT_FONT_FAMILY = "IDENTITY_DEFAULT"
     }
 }
+
+private const val MAX_ORATORY_PREFS = 64_000
 
 class UserPreferencesStore(
     private val context: Context,
@@ -185,6 +188,7 @@ class UserPreferencesStore(
     }.toMap()
 
     private object Keys {
+        val ORATORY_PREFS = stringPreferencesKey(com.example.data.backup.OratoryBackup.KEY)
         val MASS_READING_SOURCE = stringPreferencesKey("mass_reading_source")
         val ROSARY_LARGE_BEAD_FEEDBACK = stringPreferencesKey("rosary_large_bead_feedback")
         val EPIPHANY_SUNDAY = booleanPreferencesKey("calendar_epiphany_sunday")
@@ -217,6 +221,18 @@ class UserPreferencesStore(
     internal val massReadingPreference: Flow<MassReadingPreference> = snapshots.map { snapshot ->
         MassReadingPreference.entries.firstOrNull { it.name == snapshot.data[Keys.MASS_READING_SOURCE] }
             ?: MassReadingPreference.VATICAN
+    }
+
+    /** PRIV-07: Mi oratorio's settings and «Mis ambientes», as its page writes them, so the backup carries them. */
+    internal suspend fun oratoryPrefs(): String? {
+        PersonalDataCommands.awaitIdle()
+        return runCatching { dataStore.data.map { it[Keys.ORATORY_PREFS] }.firstOrNull() }.getOrNull()
+    }
+
+    /** Runs to its end even if the oratory closes meanwhile. */
+    internal fun submitOratoryPrefs(json: String) {
+        if (json.length > MAX_ORATORY_PREFS) return
+        PersonalDataCommands.submit("preferences:oratory") { dataStore.edit { it[Keys.ORATORY_PREFS] = json } }
     }
 
     internal suspend fun setMassReadingPreference(source: MassReadingPreference) {

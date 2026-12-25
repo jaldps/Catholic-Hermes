@@ -32,6 +32,8 @@ class MainActivity : ComponentActivity() {
     private var pendingReminderId by mutableStateOf<String?>(null)
     private var appReady by mutableStateOf(false)
 
+    private lateinit var session: AppSession
+    private var restored = false
     private lateinit var preferencesStore: UserPreferencesStore
     private lateinit var repository: CatholicDataRepository
     private lateinit var ttsManager: LiturgicalTtsManager
@@ -52,9 +54,11 @@ class MainActivity : ComponentActivity() {
             acceptReminderIntent(intent)
         }
 
-        preferencesStore = UserPreferencesStore(applicationContext)
-        repository = StartupTrace.span(StartupTrace.Span.REPOSITORY) { CatholicDataRepository(applicationContext, preferencesStore) }
-        ttsManager = StartupTrace.span(StartupTrace.Span.VOICE_ENGINE) { LiturgicalTtsManager(this) }
+        session = androidx.lifecycle.ViewModelProvider(this, AppSession.factory(applicationContext))[AppSession::class.java]
+        preferencesStore = session.preferencesStore
+        repository = session.repository
+        ttsManager = session.ttsManager
+        ttsManager.recreating = false
         val dao = StartupTrace.span(StartupTrace.Span.DATABASE) { SanctaFidesDatabase.getInstance(this).dao() }
 
         backupService = StartupTrace.span(StartupTrace.Span.BACKUP_SERVICE) {
@@ -106,7 +110,7 @@ class MainActivity : ComponentActivity() {
                     initialReminderId = pendingReminderId,
                     onReminderConsumed = { pendingReminderId = null },
                     backupService = backupService,
-                    onBackupRestored = { recreate() }
+                    onBackupRestored = { restored = true; recreate() }
                 )
             }
         }
@@ -144,6 +148,12 @@ class MainActivity : ComponentActivity() {
         if (appReady) com.example.data.reminders.ReminderScheduler.rescheduleAll(applicationContext, repository.currentLanguage.value.code)
     }
 
+    override fun onPause() {
+        super.onPause()
+        // Known before any screen is torn down: a recreation is not the person leaving what is being read.
+        if (::ttsManager.isInitialized) ttsManager.recreating = isChangingConfigurations && !restored
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
@@ -164,7 +174,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        ttsManager.release()
-        repository.close()
+        // Otherwise AppSession releases the voice and the repository when the activity is really finished.
+        if (restored) session.renew()
     }
 }

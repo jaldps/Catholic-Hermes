@@ -65,6 +65,10 @@
   }
   return clean(raw,ids);
  }
+ // The app's copy as a read-only storage, or null when there is none or it is damaged.
+ function saved(json){
+  try{const p=JSON.parse(json||'null');return p&&typeof p==='object'&&!Array.isArray(p)?{getItem:k=>k===KEY?json:null}:null}catch(e){return null}
+ }
  function save(storage,p){try{storage.setItem(KEY,JSON.stringify(p));return true}catch(e){return false}}
  const LOOK=['kind','bg','dark','blur','bright','sx','sy','protect','size','light','air','still'];
  // An ambience keeps candle, backdrop, light and both sound channels, each with its own on/off.
@@ -91,6 +95,8 @@
   next.music={track:a.music.track,volume:a.music.volume};
   return {prefs:next,on:{candle:a.candle.on,music:a.music.on}};
  }
+ // As addAmbience compares them: saving under this name would replace one.
+ function hasAmbience(p,name){const f=fold(String(name||'').trim().slice(0,40));return p.ambiences.some(x=>fold(x.name)===f)}
  function addAmbience(p,a){
   const next=clone(p);
   const same=next.ambiences.findIndex(x=>fold(x.name)===fold(a.name));
@@ -216,7 +222,7 @@
   }
   return {rms,flat:total>0?weighted/total:0,low:total>0?low/total:0};
  }
- const api={KEY,OLD,LEGACY,CATS,CANDLE_TRACKS,MUSIC_TRACKS,DEFAULTS,fold,clean,migrate,load,save,pack,ambience,apply,addAmbience,toggleFav,label,filter,target,place,
+ const api={KEY,OLD,LEGACY,CATS,CANDLE_TRACKS,MUSIC_TRACKS,DEFAULTS,fold,clean,migrate,load,saved,save,pack,ambience,apply,hasAmbience,addAmbience,toggleFav,label,filter,target,place,
   position,DRAG_SLOP,isDrag,VISIBLE,clampPos,screenAxes,LEAN,springStep,BLOW,blowy,blowStep,blown,audioFeatures};
  if(typeof module==='object'&&module.exports)module.exports=api;
  root.OratoryModel=api;

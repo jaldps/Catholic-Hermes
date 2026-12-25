@@ -8,6 +8,8 @@ def HERMES_VERSION_NAME = '2.7.7'
 gradle.beforeProject { project ->
     project.pluginManager.withPlugin('com.android.application') {
         project.android.buildFeatures.resValues = true
+        // Android phones are ARM. The emulator's x86 libraries only made the published APK heavier.
+        project.android.packaging.jniLibs.excludes.addAll(['lib/x86/**', 'lib/x86_64/**'])
         // Reuse the available preview key; keep private keys outside Git.
         def privateKeystore = project.providers.gradleProperty('hermesSigningKeystore').orNull
         if (privateKeystore != null) {

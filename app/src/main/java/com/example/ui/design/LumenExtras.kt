@@ -37,6 +37,10 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.role
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.union
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
@@ -228,6 +232,14 @@ fun AppInlineTitle(title: String) {
 @Composable
 fun appDockInset(): Dp = LocalChrome.current?.dockInset
     ?: WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
+
+/**
+ * Clears the [bottom] inset (the dock) or the keyboard, whichever is taller. The keyboard covers the dock, so adding
+ * both left an empty band above it.
+ */
+@Composable
+fun Modifier.appBottomOrKeyboardPadding(bottom: Dp = appDockInset()): Modifier =
+    windowInsetsPadding(WindowInsets(bottom = bottom).union(WindowInsets.ime.only(androidx.compose.foundation.layout.WindowInsetsSides.Bottom)))
 
 /**
  * The most recently composed header owns the status bar until it leaves. Only
@@ -681,11 +693,14 @@ fun AppSheet(
                         androidx.compose.animation.slideOutHorizontally(tween(design.motion.mediumMillis)) { it }
                         else slideOutVertically(tween(design.motion.mediumMillis)) { it / 3 } + fadeOut(tween(design.motion.fastMillis)),
                     modifier = Modifier.align(if (compact) Alignment.TopEnd else Alignment.BottomCenter)
+                        .then(if (compact) Modifier else Modifier.imePadding())
                         .padding(top = top, end = if (!compact) 0.dp else if (design.isSanctuary) safe.end else maxOf(8.dp, safe.end + 8.dp))) {
+                    // The dialog's own keyboard: a portrait sheet stands on it, so its fields and buttons stay in view.
+                    val portraitKeyboard = if (compact) 0.dp else with(density) { WindowInsets.ime.getBottom(this).toDp() }
                     val navInset = maxOf(WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding(),
                         WindowInsets.systemGestures.asPaddingValues().calculateBottomPadding(), safe.bottom, gestureBottom, 24.dp)
                     // The dialog owns its insets. Keep a finger gap above the gesture area.
-                    val actionInset = navInset + 20.dp
+                    val actionInset = if (portraitKeyboard > 0.dp) 12.dp else navInset + 20.dp
                     // One content node and one footer node in both orientations.
                     androidx.compose.ui.layout.Layout(content = {
                         Box(Modifier.fillMaxWidth().padding(top = 10.dp), contentAlignment = Alignment.Center) {
@@ -720,7 +735,8 @@ fun AppSheet(
                             horizontalArrangement = if (compact) Arrangement.End else Arrangement.Start,
                             verticalAlignment = Alignment.CenterVertically) { footer?.invoke(this) }
                     }, modifier = modifier.then(if (compact) Modifier.width(width).height(height).offset { androidx.compose.ui.unit.IntOffset(drag.toInt(), 0) }
-                        else Modifier.fillMaxWidth().heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.9f).dp))
+                        else Modifier.fillMaxWidth().heightIn(max = (LocalConfiguration.current.screenHeightDp * 0.9f).dp
+                            .let { if (portraitKeyboard > 0.dp) minOf(it, (window.height - safe.top - portraitKeyboard - 8.dp).coerceAtLeast(56.dp)) else it }))
                         .appFloatingPanel(shape).tag(tag ?: if (compact) "side_sheet" else null)
                         .semantics { paneTitle = title ?: close; isTraversalGroup = true }
                         .then(if (compact && design.isSanctuary) Modifier.padding(top = safe.top + 8.dp, bottom = if (keyboardOpen) 0.dp else safe.bottom) else Modifier)) { nodes, constraints ->

@@ -171,7 +171,9 @@ fun DoctrineAndHistoryScreen(
     AppBackHandler(enabled = if (twoPane) entries.size > 1 else entries.isNotEmpty() && (initialEntry == null || entries.size > 1)) {
         stack = stack.split('|').filter { it.isNotEmpty() }.dropLast(1).joinToString("|")
     }
-    LaunchedEffect(top) { voice.stop() }
+    // Another page silences the previous one; the same page recreated (rotation) goes on being read.
+    var voicePage by rememberSaveable { mutableStateOf(top) }
+    LaunchedEffect(top) { if (top != voicePage) { voicePage = top; voice.stop() } }
 
     val nav = DoctrineNav(
         open = { stack = if (stack.isEmpty()) it else "$stack|$it" },

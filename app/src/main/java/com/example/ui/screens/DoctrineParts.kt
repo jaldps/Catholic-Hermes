@@ -143,7 +143,15 @@ internal class ReaderVoice(private val context: Context, private val shared: Lit
         private set
     var language: AppLanguage = AppLanguage.ES
 
+    // The screen was recreated (rotation) while this voice was reading: go on following it.
+    init { if (shared?.isPlaying?.value == true) follow() }
+
     fun prepare() {
+        follow()
+        manager?.setLanguage(language)
+    }
+
+    private fun follow() {
         if (scope == null) {
             val m = manager ?: LiturgicalTtsManager(context).also { manager = it }
             val s = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
@@ -151,7 +159,6 @@ internal class ReaderVoice(private val context: Context, private val shared: Lit
             s.launch { m.isPlaying.collect { playing = it } }
             s.launch { m.currentlySpeaking.collect { speaking = it } }
         }
-        manager?.setLanguage(language)
     }
 
     /** True while [text] (as passed to [speak]) is the part being read. */
@@ -169,7 +176,7 @@ internal class ReaderVoice(private val context: Context, private val shared: Lit
     fun release() {
         scope?.cancel()
         scope = null
-        if (shared != null) shared.stop() else manager?.release()
+        if (shared != null) shared.leaveScreen() else manager?.release()
         manager = shared
         playing = false
         speaking = null

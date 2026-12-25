@@ -85,6 +85,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -437,6 +438,11 @@ internal class SpeechQueue(val tts: LiturgicalTtsManager?) {
     }
 
     fun isPlaying(owner: String) = active && this.owner == owner
+
+    /** The stop count when the screen was recreated with this queue playing; null otherwise. The voice never stopped. */
+    internal var carriedStops: Int? = null
+    /** Until the recreated page has its texts again: a list still loading is not a change of what is read. */
+    internal var settling = false
 }
 
 /**
@@ -457,7 +463,7 @@ internal fun upcomingPassage(
 
 @Composable
 internal fun rememberSpeechQueue(tts: LiturgicalTtsManager?): SpeechQueue {
-    val queue = remember(tts) { SpeechQueue(tts) }
+    val queue = remember(tts) { (tts?.takeCarriedQueue() as? SpeechQueue) ?: SpeechQueue(tts) }
     LaunchedEffect(queue, queue.active, queue.index, queue.segments) {
         val engine = queue.tts ?: return@LaunchedEffect
         val i = queue.index ?: return@LaunchedEffect
@@ -466,13 +472,16 @@ internal fun rememberSpeechQueue(tts: LiturgicalTtsManager?): SpeechQueue {
             queue.stop()
             return@LaunchedEffect
         }
-        val stopsBefore = engine.stopCount.value
+        val carriedStops = queue.carriedStops
+        queue.carriedStops = null
+        val stopsBefore = carriedStops ?: engine.stopCount.value
         // The next passage of this queue is known: its voice can be made while this one is heard.
         // The queue still moves on only when this passage has really ended, as before.
-        engine.speakSingle(queue.segments[i], title = queue.title, upcoming = upcomingPassage(queue.segments, i))
+        // After a recreation (rotation) this very passage is still being heard, or has just ended: never read it again.
+        if (carriedStops == null) engine.speakSingle(queue.segments[i], title = queue.title, upcoming = upcomingPassage(queue.segments, i))
         // The engine was not ready (or the text was blank): stop rather than
         // racing through the queue in silence.
-        if (!engine.isPlaying.value) {
+        if (carriedStops == null && !engine.isPlaying.value) {
             queue.active = false
             return@LaunchedEffect
         }
@@ -489,7 +498,18 @@ internal fun rememberSpeechQueue(tts: LiturgicalTtsManager?): SpeechQueue {
         NarrationTrace.span(NarrationTrace.Span.QUEUE_GAP) { NarrationTrace.pause(260); delay(260) }
         if (queue.active && queue.index == i) queue.index = i + 1
     }
-    DisposableEffect(queue) { onDispose { if (queue.active) queue.tts?.stop() } }
+    DisposableEffect(queue) {
+        onDispose {
+            val engine = queue.tts
+            if (queue.active && engine != null) {
+                if (engine.recreating) {
+                    queue.carriedStops = engine.stopCount.value
+                    queue.settling = true
+                    engine.carryQueue(queue)
+                } else engine.stop()
+            }
+        }
+    }
     return queue
 }
 
@@ -812,13 +832,30 @@ fun BibleScreen(
                 ) { segment ->
                     when (segment) {
                         1 -> plansState.SaveableStateProvider("daily_missal") {
-                            val dayReading = dailyContent?.takeIf { it.date == currentDate && it.language == currentLanguage && it.rules == calendarRules }?.reading
+                            // MISA-05: the next day's readings, only while the person looks at them; at midnight it is today again.
+                            var tomorrowOf by rememberSaveable { mutableStateOf<Long?>(null) }
+                            val showsTomorrow = tomorrowOf == currentDate.toEpochDay()
+                            var gospelSeen by rememberSaveable { mutableIntStateOf(0) }
+                            // «Evangelio de hoy» is always today's.
+                            LaunchedEffect(gospelRequest) { if (gospelRequest != gospelSeen) { gospelSeen = gospelRequest; tomorrowOf = null } }
+                            AppBackHandler(enabled = showsTomorrow) { tomorrowOf = null }
+                            val massDate = if (showsTomorrow) currentDate.plusDays(1) else currentDate
+                            val tomorrowReading by produceState<Pair<com.example.data.liturgy.CalendarDate, com.example.data.models.DailyMassReading>?>(
+                                null, showsTomorrow, massDate, currentLanguage, calendarRules
+                            ) {
+                                value = null
+                                if (showsTomorrow) value = massDate to withContext(Dispatchers.IO) { repository.getMassReading(massDate) }
+                            }
+                            val dayReading = if (showsTomorrow) tomorrowReading?.takeIf { it.first == massDate }?.second
+                                else dailyContent?.takeIf { it.date == currentDate && it.language == currentLanguage && it.rules == calendarRules }?.reading
                             DailyMissalView(
                                 header = header,
-                                reading = dayReading ?: repository.emptyMassReading(currentDate),
+                                reading = dayReading ?: repository.emptyMassReading(massDate),
                                 readingReady = dayReading != null,
-                                date = currentDate,
-                                calendarMatches = repository.vaticanCalendarMatches(currentDate, calendarRules),
+                                date = massDate,
+                                onShowTomorrow = if (showsTomorrow) null else ({ tomorrowOf = currentDate.toEpochDay() }),
+                                onShowToday = if (showsTomorrow) ({ tomorrowOf = null }) else null,
+                                calendarMatches = repository.vaticanCalendarMatches(massDate, calendarRules),
                                 rules = calendarRules,
                                 gospelStore = repository.massGospels,
                                 guidePrayers = { repository.vaticanPrayers },
@@ -2348,6 +2385,10 @@ internal fun DailyMissalView(
     gospelRequest: Int = 0,
     /** False while [reading] is still the placeholder of a day whose bundled readings are loading. */
     readingReady: Boolean = true,
+    /** MISA-05: today's evening Mass is already the next day's; opens those readings. Null shows no note. */
+    onShowTomorrow: (() -> Unit)? = null,
+    /** Set while [date] is the next day's: back to today's readings. */
+    onShowToday: (() -> Unit)? = null,
     onOpenBible: ((com.example.data.liturgy.ScriptureReference) -> Unit)? = null
 ) {
     // A01 requests are consumed once, even across midnight. The reader and its sheet, however,
@@ -2431,7 +2472,10 @@ internal fun DailyMissalView(
 
     val owner = "mass:$isoToday:${currentLanguage.code}:${selectionKey.day.celebration.id}:${selectionKey.day.sundayCycle}:$bibleEditionId:$preference"
     val speechSegments = lessons.map { listOf(it.heading, it.citation, it.text).filter(String::isNotBlank).joinToString(". ") }
-    LaunchedEffect(owner, preference, speechSegments) {
+    LaunchedEffect(owner, preference, speechSegments, waiting, readingReady) {
+        // Recreated while reading: wait for the same list to be back before judging that it changed.
+        if (speech.settling && speech.owner == owner && (waiting || !readingReady)) return@LaunchedEffect
+        speech.settling = false
         if (speech.owner?.startsWith("mass:") == true && (speech.owner != owner || speech.segments != speechSegments)) speech.stop()
     }
     val listening = speech.isPlaying(owner)
@@ -2449,6 +2493,8 @@ internal fun DailyMissalView(
     val celebrationHeading = when {
         goodFriday -> currentLanguage.pick("Celebración de la Pasión del Señor", "Celebration of the Passion of the Lord", "Celebração da Paixão do Senhor")
         holySaturday -> currentLanguage.pick("Sábado Santo", "Holy Saturday", "Sábado Santo")
+        onShowToday != null && date.isSunday -> currentLanguage.pick("Misa del domingo", "Sunday Mass", "Missa do domingo")
+        onShowToday != null -> currentLanguage.pick("Misa de mañana", "Tomorrow's Mass", "Missa de amanhã")
         else -> currentLanguage.pick("Misa de hoy", "Today's Mass", "Missa de hoje")
     }
     val audioTitle = if (goodFriday || holySaturday) celebrationHeading
@@ -2586,6 +2632,24 @@ internal fun DailyMissalView(
                         }
                     }
                     MissalExtrasKey -> item(key = key) {
+                        // VIS-01: the guide goes right under the day, where the reading bar never covers it on opening.
+                        if (!goodFriday) AppPrimaryCapsule(
+                            massBeginnerGuideTitle(currentLanguage), { guide.open() },
+                            Modifier.padding(horizontal = design.spacing.gutter).padding(top = 14.dp),
+                            icon = Icons.Outlined.AutoStories, tag = "open_mass_beginner_guide"
+                        )
+                        val anticipated = remember(date, rules) { LiturgicalServiceGuidance.anticipatedMass(date, rules) }
+                        if (onShowTomorrow != null && anticipated != null) {
+                            Text(anticipated.get(currentLanguage), style = styles.callout, color = p.textPrimary,
+                                modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 14.dp).testTag("mass_anticipated_note"))
+                            AppTextButton(
+                                if (date.plusDays(1).isSunday) currentLanguage.pick("Ver lecturas del domingo", "See Sunday's readings", "Ver leituras do domingo")
+                                else currentLanguage.pick("Ver lecturas de mañana", "See tomorrow's readings", "Ver leituras de amanhã"),
+                                onShowTomorrow, Modifier.padding(horizontal = design.spacing.gutter).testTag("mass_show_tomorrow"))
+                        }
+                        if (onShowToday != null) AppTextButton(
+                            currentLanguage.pick("Volver a las lecturas de hoy", "Back to today's readings", "Voltar às leituras de hoje"),
+                            onShowToday, Modifier.padding(horizontal = design.spacing.gutter).padding(top = 6.dp).testTag("mass_show_today"))
                         androidx.compose.foundation.layout.FlowRow(
                             Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 12.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -2621,11 +2685,6 @@ internal fun DailyMissalView(
                                 tag = "mass_source_selector"
                             )
                         }
-                        if (!goodFriday) AppPrimaryCapsule(
-                            massBeginnerGuideTitle(currentLanguage), { guide.open() },
-                            Modifier.padding(horizontal = design.spacing.gutter).padding(top = 10.dp, bottom = 8.dp),
-                            icon = Icons.Outlined.AutoStories, tag = "open_mass_beginner_guide"
-                        )
                         resolution.formLabel?.let { form ->
                             Text(currentLanguage.pick("Formulario de la fuente · $form", "Source form · $form", "Formulário da fonte · $form"),
                                 style = styles.footnote, color = p.textSecondary,
@@ -3098,7 +3157,8 @@ private fun TodayMassCard(
     val serviceIcon = AppIcons.pair(if (solemnService) AppIconSlot.BIBLE else AppIconSlot.MASS).first
     // A plain card: the Last Supper is content, framed and clipped inside it (CATHOLIC1.md §1.4).
     AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("missal_today_card")) {
-        if (!solemnService && !appIsLandscapePhone()) {
+        // With very large text the picture gives its place to the words and to the guide below the card.
+        if (!solemnService && !appIsLandscapePhone() && LocalDensity.current.fontScale < 1.5f) {
             val art = rememberFirstAsset("heroes/lumen/mass.jpg", "heroes/cathedral_dome.jpg")
             val bitmap = rememberAssetBitmap(art, 1080)
             val meta = rememberHeroMeta(art)
@@ -3108,7 +3168,7 @@ private fun TodayMassCard(
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     alignment = meta.alignment,
-                    modifier = Modifier.fillMaxWidth().height(136.dp).clip(design.shapes.thumbnail)
+                    modifier = Modifier.fillMaxWidth().height(112.dp).clip(design.shapes.thumbnail)
                 )
                 Spacer(Modifier.height(14.dp))
             }

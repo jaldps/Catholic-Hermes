@@ -20,6 +20,7 @@ import androidx.compose.ui.test.junit4.StateRestorationTester
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performScrollToNode
@@ -589,5 +590,27 @@ class JournalTemptationInteractionTest {
         tag("journal_cancel_button").performClick()
         compose.waitUntil(10_000) { !exists("journal_composer") }
         assertEquals(original, runBlocking { dao.getAllJournalEntries().first() }.single())
+    }
+
+    /** PRIV-04: Back is easily an accident; it asks before losing a correction, and says nothing when nothing changed. */
+    @Test fun backAsksBeforeDiscardingACorrection() {
+        val (dao, original) = editScreen(failing = false)
+        fun back() { compose.runOnUiThread { (org.robolectric.shadows.ShadowDialog.getShownDialogs().last { it.isShowing } as androidx.activity.ComponentDialog).onBackPressedDispatcher.onBackPressed()
+            androidx.compose.runtime.snapshots.Snapshot.sendApplyNotifications() }; compose.waitForIdle() }
+        back()
+        waitFor("journal_edit_discard_dialog")
+        compose.onNodeWithText("Seguir corrigiendo").performClick()
+        compose.waitUntil(10_000) { !exists("journal_edit_discard_dialog") }
+        tag("journal_title_field").assertTextContains("Fictitious corrected title")
+        back()
+        waitFor("journal_edit_discard_dialog")
+        compose.onNodeWithText("Descartar").performClick()
+        compose.waitUntil(10_000) { !exists("journal_composer") }
+        assertEquals(original, runBlocking { dao.getAllJournalEntries().first() }.single())
+        tag("journal_edit_${original.id}").performClick()
+        waitFor("journal_composer")
+        back()
+        compose.waitUntil(10_000) { !exists("journal_composer") }
+        assertFalse(exists("journal_edit_discard_dialog"))
     }
 }

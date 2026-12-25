@@ -58,7 +58,6 @@ fun BackupSheet(store:UserPreferencesStore,language:AppLanguage,service:BackupSe
     }
     AppSheet(
         onDismiss = ::dismiss,
-        modifier = Modifier.imePadding(),
         title = language.backup("Copia de seguridad", "Backup", "Cópia de segurança"),
         tag = "backup_sheet",
         secure = true
@@ -95,6 +94,7 @@ internal fun BackupContent(
                 AppPrimaryButton(pick("Crear copia","Create backup","Criar cópia"),onExport,leadingIcon=Icons.Outlined.SaveAlt,modifier=Modifier.fillMaxWidth().testTag("backup_export_button"))
                 AppSecondaryButton(pick("Abrir una copia","Open a backup","Abrir uma cópia"),onImport,leadingIcon=Icons.Outlined.FolderOpen,modifier=Modifier.fillMaxWidth().testTag("backup_import_button"))
                 Text(pick("Tú eliges dónde guardarla. No se envía a nuestros servidores. Si olvidas la contraseña, no podremos abrir el archivo.","You choose where to save it. It is not sent to our servers. If you forget the password, we cannot open the file.","Você escolhe onde salvar. A cópia não é enviada aos nossos servidores. Se esquecer a senha, não poderemos abrir o arquivo."),style=styles.footnote,color=p.textSecondary)
+                Text(pick("La copia incluye los ajustes de Mi oratorio y tus ambientes, pero no la foto que hayas elegido de tu galería.","The backup includes your oratory’s settings and ambiences, but not a photo you chose from your gallery.","A cópia inclui os ajustes de Meu oratório e seus ambientes, mas não a foto escolhida da sua galeria."),style=styles.footnote,color=p.textSecondary,modifier=Modifier.testTag("backup_oratory_note"))
             }
             BackupPage.EXPORT,BackupPage.IMPORT -> {
                 val exporting=state.page==BackupPage.EXPORT

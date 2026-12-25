@@ -63,7 +63,10 @@ $('musicTrack').setAttribute('aria-label',t('music'));
 $('warning').textContent=t('soundError');
 const reduced=query.get('still')==='true'||matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Preferences persist; backdrop ids are checked again once the catalog has loaded (backdrops.js).
-let prefs=M.load(localStorage,null,M.LEGACY);
+// The app's own copy, if there is one, comes first: a restored backup may be newer than this page's storage.
+let prefs=M.load(M.saved(query.get('saved'))||localStorage,null,M.LEGACY);
+// A backup brings no photo: without its file «Mi imagen» does not exist on this phone.
+if(query.get('photo')==='0')prefs.custom=0;
 const LOOK_INPUTS=['light','size','air','still','dark','blur','bright','sx','sy','protect','keepOn','motion','blow'];
 function showPrefs(){
  $('kind').selectedIndex=prefs.kind;
@@ -76,7 +79,12 @@ function readPrefs(){
  for(const id of LOOK_INPUTS){const el=$(id);prefs[id]=el.type==='checkbox'?el.checked:Number(el.value)}
  if(reduced)prefs.still=prefs.still&&!$('still').disabled;
 }
-function commit(){prefs=M.clean(prefs,window.backdropIds||null);M.save(localStorage,prefs)}
+function commit(){prefs=M.clean(prefs,window.backdropIds||null);M.save(localStorage,prefs);keepCopy()}
+let copied='';
+function keepCopy(){
+ const json=JSON.stringify(prefs);
+ if(window.OratoryStore&&json!==copied){copied=json;window.OratoryStore.postMessage(json)}
+}
 let lit=true,kind=0,ctx,seed,raf,hide;
 const wax=$('wax').getContext('2d'),fire=$('fire').getContext('2d'),fumes=$('smoke').getContext('2d');
 function gradient(g,colors){colors.forEach(([n,c])=>g.addColorStop(n,c));return g}

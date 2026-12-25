@@ -1,7 +1,19 @@
 // «Mis ambientes»: saved combinations of candle, backdrop, light and both sound channels.
 // Choosing one is explicit, so it may switch on the channels it was saved with.
 const ambList=$('amb'),ambName=$('ambName');
-function ambDefault(){return tr('Ambiente ','Ambience ','Ambiente ')+(prefs.ambiences.length+1)}
+// The first free number, so a default name never lands on an ambience that is already there.
+function ambDefault(){
+ const word=tr('Ambiente ','Ambience ','Ambiente ');let n=1;
+ while(M.hasAmbience(prefs,word+n))n++;
+ return word+n;
+}
+// Saving over an ambience of the same name takes two taps, like deleting one.
+let replacing='',replaceTimer=0;
+const saveLabel=$('ambSave').textContent;
+function disarmReplace(){
+ clearTimeout(replaceTimer);replacing='';
+ $('ambSave').textContent=saveLabel;$('ambSave').setAttribute('aria-label',tr('Guardar el ambiente actual','Save the current ambience','Salvar o ambiente atual'));
+}
 function renderAmbiences(){
  ambList.textContent='';
  prefs.ambiences.forEach((a,i)=>{
@@ -26,7 +38,7 @@ function renderAmbiences(){
  });
  ambName.placeholder=ambDefault();
  ambName.setAttribute('aria-label',tr('Nombre del ambiente','Ambience name','Nome do ambiente'));
- $('ambSave').setAttribute('aria-label',tr('Guardar el ambiente actual','Save the current ambience','Salvar o ambiente atual'));
+ disarmReplace();
 }
 function activate(i){
  const a=prefs.ambiences[i];if(!a)return;
@@ -42,6 +54,13 @@ function activate(i){
 $('ambSave').onclick=()=>{
  readPrefs();
  const name=ambName.value.trim()||ambDefault();
+ if(M.hasAmbience(prefs,name)&&replacing!==name){
+  disarmReplace();replacing=name;
+  $('ambSave').textContent=tr('Reemplazar','Replace','Substituir');
+  $('ambSave').setAttribute('aria-label',tr('Toca otra vez para reemplazar: ','Tap again to replace: ','Toque de novo para substituir: ')+name);
+  $('notice').textContent=tr('Ya existe «'+name+'». Toca Reemplazar para guardarlo encima, o cambia el nombre.','“'+name+'” already exists. Tap Replace to save over it, or change the name.','«'+name+'» já existe. Toque em Substituir para salvar por cima, ou mude o nome.');
+  replaceTimer=setTimeout(disarmReplace,8000);return;
+ }
  const a=M.pack(prefs,name,{candle:mixer.state.candle.on,music:mixer.state.music.on});
  prefs.candle={track:mixer.state.candle.track,volume:mixer.state.candle.volume};
  prefs.music={track:mixer.state.music.track,volume:mixer.state.music.volume};
@@ -50,6 +69,7 @@ $('ambSave').onclick=()=>{
  ambName.value='';renderAmbiences();
  $('notice').textContent=tr('Ambiente guardado: ','Ambience saved: ','Ambiente salvo: ')+name;
 };
+ambName.addEventListener('input',()=>{if(replacing)disarmReplace()});
 ambName.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('ambSave').click()}});
 window.renderAmbiences=renderAmbiences;
 renderAmbiences();

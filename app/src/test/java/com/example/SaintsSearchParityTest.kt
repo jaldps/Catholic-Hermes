@@ -124,4 +124,13 @@ class SaintsSearchParityTest {
             assertEquals("'$q' ($lang) should find the same saints in both", f.global, f.santos)
         }
     }
+
+    @Test fun theFormOfAddressIsOptional() {
+        for (query in listOf("Santa Rita", "Sta. Rita", "rita")) assertBoth(query, "rita_of_cascia_religious")
+        // The calendar names him «José, Esposo de María», without «San».
+        assertBoth("San José", "joseph_spouse_of_mary")
+        assertBoth("Santo Tomás de Aquino", "thomas_aquinas_priest")
+        assertBoth("Saint Rita", "rita_of_cascia_religious", AppLanguage.EN)
+        assertBoth("São Tomás de Aquino", "thomas_aquinas_priest", AppLanguage.PT)
+    }
 }

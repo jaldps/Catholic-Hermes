@@ -34,6 +34,17 @@ object SearchText {
     }
 
     /** Whitespace-separated tokens of an already folded query. */
+    /** «San», «Santa», «St»… as [fold] leaves them: a form of address, not what tells one saint from another. */
+    private val HONORIFICS = setOf("san", "santo", "santa", "santos", "santas", "sao", "saint", "saints", "st", "st.", "sta", "sta.", "sto", "sto.",
+        "beato", "beata", "blessed", "bem-aventurado", "bem-aventurada")
+
+    /**
+     * [tokens] without the forms of address, or null when there is none to drop or nothing else is left. The calendar
+     * names many saints without it («Rita de Casia»), so «Santa Rita» also looks for «rita» in a saint's name.
+     */
+    fun withoutHonorifics(tokens: List<String>): List<String>? =
+        tokens.filterNot { it in HONORIFICS }.takeIf { it.isNotEmpty() && it.size < tokens.size }
+
     fun tokens(foldedQuery: String): List<String> =
         foldedQuery.split(Regex("\\s+")).filter { it.isNotEmpty() }.distinct()
 

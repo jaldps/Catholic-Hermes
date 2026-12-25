@@ -53,10 +53,14 @@ class SearchIndex internal constructor(
         val folded = SearchText.fold(rawQuery.trim()).replace(Regex("\\s+"), " ")
         if (folded.length < MIN_QUERY_LENGTH) return emptyList()
         val tokens = SearchText.tokens(folded)
+        val bareTokens = SearchText.withoutHonorifics(tokens)
         val byType = HashMap<SearchType, MutableList<Hit>>()
         for ((i, e) in entries.withIndex()) {
             if (i % CHECK_EVERY == 0 && !stillWanted()) throw CancellationException("superseded search")
-            val score = score(e, folded, tokens)
+            val strict = score(e, folded, tokens)
+            // «Santa Rita» is «Rita de Casia» in the calendar: a saint is also found, and ranked, by the bare name.
+            val score = if (e.type == SearchType.SAINT && bareTokens != null && bareTokens.all { SearchText.containsWord(e.titleFolded, it) })
+                maxOf(strict, score(e, bareTokens.joinToString(" "), bareTokens)) else strict
             if (score > 0) byType.getOrPut(e.type) { ArrayList() }.add(Hit(e, score))
         }
         return byType.entries

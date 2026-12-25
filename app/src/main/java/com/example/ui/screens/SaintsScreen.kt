@@ -572,7 +572,7 @@ private fun SaintDetail(
     val speakText = if (bio.isBlank()) "" else "$saintTitle.\n\n$bio"
     val narrating by (ttsManager?.currentlySpeaking ?: remember { kotlinx.coroutines.flow.MutableStateFlow<String?>(null) }).collectAsState()
     val listening = speakText.isNotEmpty() && narrating == speakText
-    DisposableEffect(page.key, ttsManager) { onDispose { if (ttsManager != null && narrating == speakText) ttsManager.stop() } }
+    DisposableEffect(page.key, ttsManager) { onDispose { if (ttsManager != null && narrating == speakText) ttsManager.leaveScreen() } }
 
     if (showBack) AppBackHandler(onBack = onBack)
     val hideContentImageInWide = appIsTwoPane() || appIsLandscapePhone()

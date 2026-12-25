@@ -64,10 +64,11 @@ async function open(opts){
  vc.on('jsdomError',e=>errors.push(e.message+' '+((e.detail&&e.detail.stack)||'').split('\n').slice(0,3).join(' / ')));
  const log=[];
  const dom=new JSDOM(html,{
-  url:'http://127.0.0.1/assets/oratory/index.html?lang='+(opts.lang||'es')+(opts.still?'&still=true':''),
+  url:'http://127.0.0.1/assets/oratory/index.html?lang='+(opts.lang||'es')+(opts.still?'&still=true':'')+(opts.query||''),
   runScripts:'dangerously',resources:new Disk(),pretendToBeVisual:true,virtualConsole:vc,
   beforeParse(window){
    if(opts.voice)window.OratoryVoice={postMessage:cmd=>opts.voice.push(cmd)};
+   if(opts.store)window.OratoryStore={postMessage:json=>opts.store.push(json)};
    window.onerror=(m)=>{errors.push(String(m))};
    for(const [k,v] of Object.entries(opts.storage||{}))window.localStorage.setItem(k,v);
    const noop=new Proxy(function(){},{get:(t,k)=>k==='canvas'?{}:noop,apply:()=>noop,set:()=>true});
@@ -230,6 +231,33 @@ const visible=p=>[...p.$('grid').children].filter(c=>!c.hidden);
  click(p,p.$('amb').querySelector('.del'));assert.strictEqual(p.$('amb').children.length,1);
  click(p,p.$('amb').querySelector('.del'));assert.strictEqual(p.$('amb').children.length,0);
  p.$('ambName').value='Noche';click(p,p.$('ambSave'));
+ // UI-03: a default name is always free, and saving over an existing name takes two taps.
+ const names=()=>p.run('prefs.ambiences.map(a=>a.name).join()');
+ click(p,p.$('ambSave'));click(p,p.$('ambSave'));assert.strictEqual(names(),'Ambiente 2,Ambiente 1,Noche');
+ click(p,p.$('amb').children[1].querySelector('.del'));click(p,p.$('amb').children[1].querySelector('.del'));
+ assert.strictEqual(p.$('ambName').placeholder,'Ambiente 1');
+ click(p,p.$('ambSave'));assert.strictEqual(names(),'Ambiente 1,Ambiente 2,Noche','the deleted number is used again and nothing is replaced');
+ const nightKind=p.run("prefs.ambiences[2].kind");
+ p.$('kind').selectedIndex=1;p.$('kind').dispatchEvent(new p.w.Event('change',{bubbles:true}));
+ p.$('ambName').value='noche';click(p,p.$('ambSave'));
+ assert.strictEqual(p.run("prefs.ambiences[2].kind"),nightKind,'the first tap only asks');
+ assert.strictEqual(p.$('ambSave').textContent,'Reemplazar');assert(/Ya existe/.test(p.$('notice').textContent));
+ p.$('ambName').value='noche 2';p.$('ambName').dispatchEvent(new p.w.Event('input',{bubbles:true}));
+ assert.strictEqual(p.$('ambSave').textContent,'Guardar','another name disarms it');
+ p.$('ambName').value='noche';click(p,p.$('ambSave'));click(p,p.$('ambSave'));
+ assert.strictEqual(p.run("prefs.ambiences[2].kind"),1,'the second tap replaces');assert.strictEqual(p.$('ambSave').textContent,'Guardar');
+ for(let i=0;i<2;i++){click(p,p.$('amb').children[0].querySelector('.del'));click(p,p.$('amb').children[0].querySelector('.del'))}
+ p.$('kind').selectedIndex=nightKind;p.$('kind').dispatchEvent(new p.w.Event('change',{bubbles:true}));
+ // PRIV-07: the app's copy wins over the page's storage; a damaged one is ignored; no photo file, no «Mi imagen».
+ {
+  const saved=JSON.stringify({v:2,kind:4,bg:'custom',custom:5,ambiences:[{name:'Copia',bg:'custom'}]}),sent=[];
+  const q=await open({storage:{oratory2:JSON.stringify({v:2,kind:1})},query:'&photo=0&saved='+encodeURIComponent(saved),store:sent});
+  assert.strictEqual(q.run('prefs.kind'),4);assert.strictEqual(q.run('prefs.bg'),'black');assert.strictEqual(q.run('prefs.custom'),0);
+  assert.strictEqual(q.run('prefs.ambiences[0].bg'),'black');assert.deepStrictEqual(q.errors,[]);
+  assert.strictEqual(JSON.parse(sent[sent.length-1]).ambiences[0].name,'Copia','the page hands its settings to the app');
+  const r=await open({storage:{oratory2:JSON.stringify({v:2,kind:1})},query:'&photo=0&saved=%7Broto'});
+  assert.strictEqual(r.run('prefs.kind'),1,'a damaged copy leaves the page as it was');
+ }
 
  // Putting the candle out silences; Android's pause turns sound off for the next visit.
  click(p,p.$('toggle'));await settle(p.w);assert.deepStrictEqual(playing(),[null,'psalm'],'putting the candle out keeps the music');

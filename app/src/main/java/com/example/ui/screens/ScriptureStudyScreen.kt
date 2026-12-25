@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -93,6 +92,7 @@ import com.example.data.repository.CatechismStructureCatalog
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppDetailHeader
+import com.example.ui.design.appBottomOrKeyboardPadding
 import com.example.ui.design.appContentSurface
 import com.example.ui.design.softShadow
 import com.example.ui.design.AppChevron
@@ -624,7 +624,7 @@ private fun LessonDetailView(
     val playing by ttsManager.isPlaying.collectAsState()
     val readingPassage = playing && speaking == passage
     // Leaving the lesson ends its narration (and notification).
-    DisposableEffect(lesson.id) { onDispose { ttsManager.stop() } }
+    DisposableEffect(lesson.id) { onDispose { ttsManager.leaveScreen() } }
     // Landscape phone: headings, the passage card and the header share one start edge (the gutter).
     val inset = if (com.example.ui.design.appIsLandscapePhone()) design.spacing.gutter else design.spacing.gutter + 4.dp
     val listState = rememberSaveable(lesson.id, saver = LazyListState.Saver) { LazyListState() }
@@ -637,7 +637,7 @@ private fun LessonDetailView(
     LaunchedEffect(savedFlash) { if (savedFlash > 0) { delay(1600); savedFlash = 0 } }
 
     LazyColumn(
-        Modifier.fillMaxSize().padding(bottom = insets.calculateBottomPadding()).imePadding().landscapeTopFade(active = listState.canScrollBackward).testTag("study_lesson_page"),
+        Modifier.fillMaxSize().appBottomOrKeyboardPadding(insets.calculateBottomPadding()).landscapeTopFade(active = listState.canScrollBackward).testTag("study_lesson_page"),
         state = listState,
         contentPadding = PaddingValues(top = 0.dp, bottom = 40.dp)
     ) {

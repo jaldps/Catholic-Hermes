@@ -1263,7 +1263,7 @@ private fun TemptationPage(
     val title = lang.pick3("En la tentación", "In temptation", "Na tentação")
     AppInlineTitle(title)
     val playing by ttsManager.isPlaying.collectAsState()
-    DisposableEffect(Unit) { onDispose { ttsManager.stop() } }
+    DisposableEffect(Unit) { onDispose { ttsManager.leaveScreen() } }
 
     LazyColumn(
         modifier = Modifier.fillMaxSize()

@@ -13,7 +13,7 @@ import com.example.data.models.WorldSaint
  * rank, or the country of a saint of the world); body the editorial text (biography, observance of a saint
  * of the world, patronages). Optional fields may be empty: the name alone is still searchable.
  * Matching is [SearchIndex]'s: every word of the query must start a word of one of the three, ignoring
- * accents and case.
+ * accents and case. «Santa Rita» also finds the name written without the form of address.
  */
 internal object SaintSearch {
     class Fields(val title: String, val subtitle: String, val body: String) {
@@ -21,9 +21,9 @@ internal object SaintSearch {
         private val subtitleFolded by lazy { SearchText.fold(subtitle) }
         private val bodyFolded by lazy { SearchText.fold(body) }
 
-        fun matches(tokens: List<String>): Boolean = tokens.isNotEmpty() && tokens.all { t ->
+        fun matches(tokens: List<String>): Boolean = tokens.isNotEmpty() && (tokens.all { t ->
             SearchText.containsWord(titleFolded, t) || SearchText.containsWord(subtitleFolded, t) || SearchText.containsWord(bodyFolded, t)
-        }
+        } || SearchText.withoutHonorifics(tokens)?.all { SearchText.containsWord(titleFolded, it) } == true)
     }
 
     private fun join(vararg parts: String?): String = parts.filterNot { it.isNullOrBlank() }.joinToString("\n")

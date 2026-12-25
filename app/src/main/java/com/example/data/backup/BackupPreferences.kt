@@ -64,6 +64,8 @@ class BackupPreferences(
                                 (ReadingBookmarkCodec.backupTimestamp(p.value) ?: 0L)) old else p
                         group.name == "settings" && p.key.startsWith(BouquetCodec.PREFIX) && p.type == "STRING" && old?.type == "STRING" ->
                             p.copy(value = BouquetCodec.merge(p.key, old.value!!, p.value!!))
+                        group.name == "settings" && p.key == OratoryBackup.KEY && p.type == "STRING" && old?.type == "STRING" ->
+                            p.copy(value = OratoryBackup.merge(old.value!!, p.value!!))
                         group.name == "settings" && p.key == "track_progress" -> p.copy(value=(progress(old?.value).toMutableMap().apply {
                             progress(p.value).forEach { (k,v) -> this[k]=maxOf(this[k] ?: 0,v) }
                         }).entries.sortedBy { it.key }.joinToString(",") { "${it.key}:${it.value}" })

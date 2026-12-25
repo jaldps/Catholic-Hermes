@@ -17,6 +17,7 @@ import com.example.data.reminders.REMINDER_CHANNEL_ID
 import com.example.data.reminders.ReminderReceiver
 import com.example.data.reminders.ReminderScheduler
 import com.example.data.reminders.ReminderStore
+import com.example.data.local.SanctaFidesDatabase
 import kotlinx.coroutines.flow.first
 import java.util.Calendar
 
@@ -38,6 +39,8 @@ object MercyNovenaInvitation {
     const val CELEBRATION_ID = "divine_mercy"
     const val REMIND_HOUR = 9
     const val REMIND_MINUTE = 0
+    /** The novena's own length: progress older than this is a past cycle. */
+    internal const val RECENT_DAYS = 9L
 
     const val ACTION_FIRE = "com.example.action.PREPARATION_FIRE"
     const val EXTRA_DAY = "preparation_epoch_day"
@@ -191,8 +194,22 @@ object MercyNovenaInvitation {
         } catch (_: SecurityException) { false }
     }
 
-    private suspend fun novenaInProgress(app: Context): Boolean =
-        NoticeProgress.load(app).novenas.any { it.id == NOVENA_ID }
+    /**
+     * Whether the novena is really being prayed now. A cycle left unfinished months ago stays «in progress» in Mi camino,
+     * but it must not silence this year's reminder: only one begun or prayed within the last [RECENT_DAYS] days counts.
+     */
+    private suspend fun novenaInProgress(app: Context): Boolean {
+        if (NoticeProgress.load(app).novenas.none { it.id == NOVENA_ID }) return false
+        val dao = SanctaFidesDatabase.getInstance(app).dao()
+        return isRecent(
+            dao.novenaProgressOnce().firstOrNull { it.novenaId == NOVENA_ID }?.startDate,
+            dao.novenaDaySnapshot().first().filter { it.novenaId == NOVENA_ID }.mapNotNull { it.completedAt }.maxOrNull(),
+            System.currentTimeMillis())
+    }
+
+    /** [startedAt] or [lastPrayedAt] (epoch millis, null or 0 when unknown) falls within [RECENT_DAYS] days before [now]. */
+    internal fun isRecent(startedAt: Long?, lastPrayedAt: Long?, now: Long): Boolean =
+        listOfNotNull(startedAt, lastPrayedAt).any { it > 0L && now - it <= RECENT_DAYS * 86_400_000L }
 
     /** Never lets a failure here stop the other reminders. */
     suspend fun reconcileQuietly(context: Context) {

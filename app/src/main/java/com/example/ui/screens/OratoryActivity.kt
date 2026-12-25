@@ -37,6 +37,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.example.data.audio.AmbienceChannel
 import com.example.data.audio.OratoryAmbience
+import com.example.data.prefs.UserPreferencesStore
 import java.io.File
 import java.io.FileOutputStream
 import kotlinx.coroutines.Dispatchers
@@ -246,9 +247,23 @@ class OratoryActivity : ComponentActivity() {
                     _, message, _, mainFrame, _ ->
                 if (mainFrame) message.data?.let(::soundCommand)
             }
+            // PRIV-07: the page hands over its settings on every change, so the backup carries them.
+            WebViewCompat.addWebMessageListener(view, "OratoryStore", setOf("https://oratory.invalid")) {
+                    _, message, _, mainFrame, _ ->
+                if (mainFrame) message.data?.let { UserPreferencesStore(applicationContext).submitOratoryPrefs(it) }
+            }
             followSound()
         }
-        view.loadUrl(scene.build().toString())
+        lifecycleScope.launch {
+            // The app's copy, which a restored backup may have just written, is the one that counts.
+            val store = UserPreferencesStore(applicationContext)
+            val photo = withContext(Dispatchers.IO) {
+                store.oratoryPrefs()?.let { scene.appendQueryParameter("saved", it) }
+                File(backdropDir, CUSTOM_FILE).exists()
+            }
+            scene.appendQueryParameter("photo", if (photo) "1" else "0")
+            view.loadUrl(scene.build().toString())
+        }
     }
 
     override fun onPause() {

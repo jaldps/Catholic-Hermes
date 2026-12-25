@@ -162,7 +162,7 @@ fun NightPrayersScreen(
     val isPlayingAudio by ttsManager.isPlaying.collectAsState()
     val selectedOffice = if (openOffice in 0..2) openOffice else 2
     // Changing office or leaving the screen ends the narration (and its notification).
-    DisposableEffect(selectedOffice) { onDispose { ttsManager.stop() } }
+    DisposableEffect(selectedOffice) { onDispose { ttsManager.leaveScreen() } }
 
     // Keep progress when switching between the three panels.
     var examenDone by rememberSaveable { mutableStateOf(listOf<Int>()) }

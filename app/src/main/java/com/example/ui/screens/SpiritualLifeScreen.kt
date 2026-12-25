@@ -283,6 +283,7 @@ fun SpiritualLifeScreen(
     var showComposer by rememberSaveable { mutableStateOf(false) }
     var entryToDelete by remember { mutableStateOf<JournalEntryEntity?>(null) }
     var leavePrompt by remember { mutableStateOf(false) }
+    var discardEditPrompt by remember(draft.editing) { mutableStateOf(false) }
     var leaveAfterDiscard by remember { mutableStateOf(false) }
     // Leaving the journal with an unsaved draft asks first: open it to save, or discard it.
     AppBackHandler(enabled = journalShown && page == PAGE_HUB && !showComposer && draft.hasChanges) { leavePrompt = true }
@@ -306,7 +307,7 @@ fun SpiritualLifeScreen(
     val isPlayingAudio by ttsManager.isPlaying.collectAsState()
     var playingSource by remember { mutableStateOf<String?>(null) }
     // Another page or leaving the screen ends the narration (and its notification).
-    DisposableEffect(page) { onDispose { ttsManager.stop() } }
+    DisposableEffect(page) { onDispose { ttsManager.leaveScreen() } }
 
     val hubListState = rememberLazyListState()
 
@@ -453,8 +454,27 @@ fun SpiritualLifeScreen(
                 }
             },
             onDismiss = { draft.endEdit() },
+            // Back or a tap outside is easily an accident: with changes, ask first. «Cancelar» is explicit.
+            onLeave = {
+                if (draft.editTitle != original.title || draft.editContent != original.content || draft.editCategory != original.category) discardEditPrompt = true
+                else draft.endEdit()
+            },
             editing = true,
             saveFailed = draft.editFailed
+        )
+        if (discardEditPrompt) AppConfirmDialog(
+            title = currentLanguage.pick("¿Descartar la corrección?", "Discard your changes?", "Descartar a correção?"),
+            message = currentLanguage.pick(
+                "Los cambios no están guardados. La entrada quedará como estaba.",
+                "Your changes aren't saved. The entry will stay as it was.",
+                "As alterações não estão salvas. A entrada ficará como estava."
+            ),
+            confirmLabel = currentLanguage.pick("Descartar", "Discard", "Descartar"),
+            dismissLabel = currentLanguage.pick("Seguir corrigiendo", "Keep editing", "Continuar corrigindo"),
+            destructive = true,
+            tag = "journal_edit_discard_dialog",
+            onConfirm = { discardEditPrompt = false; draft.endEdit() },
+            onDismiss = { discardEditPrompt = false }
         )
     }
 
@@ -1059,7 +1079,9 @@ private fun JournalComposer(
     onSave: () -> Unit,
     onDismiss: () -> Unit,
     editing: Boolean = false,
-    saveFailed: Boolean = false
+    saveFailed: Boolean = false,
+    /** Back and a tap outside the sheet; «Cancelar» is always [onDismiss]. */
+    onLeave: () -> Unit = onDismiss
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -1074,7 +1096,7 @@ private fun JournalComposer(
     val shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
 
     Dialog(
-        onDismissRequest = onDismiss,
+        onDismissRequest = onLeave,
         properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)
     ) {
         // The sheet is a window of its own: protect it too while the draft is visible.
@@ -1084,7 +1106,7 @@ private fun JournalComposer(
             Modifier
                 .fillMaxSize()
                 .background(Color.Black.copy(alpha = if (design.isDark) 0.5f else 0.28f))
-                .clickable(remember { MutableInteractionSource() }, null) { onDismiss() }
+                .clickable(remember { MutableInteractionSource() }, null) { onLeave() }
                 .clearAndSetSemantics {}
         )
         Box(Modifier.fillMaxSize().statusBarsPadding().imePadding(), contentAlignment = Alignment.BottomCenter) {

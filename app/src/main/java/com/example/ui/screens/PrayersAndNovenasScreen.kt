@@ -460,7 +460,7 @@ fun PrayersAndNovenasScreen(
         else -> PrayersRoute.Night
     }
     // Opening another page or leaving the screen ends the narration (and its notification).
-    DisposableEffect(route) { onDispose { ttsManager.stop() } }
+    DisposableEffect(route) { onDispose { ttsManager.leaveScreen() } }
 
     // The tab root's title and view switcher, as the first rows of each list.
     val header: LazyListScope.() -> Unit = {

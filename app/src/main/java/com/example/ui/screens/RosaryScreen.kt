@@ -1910,11 +1910,11 @@ private fun MercyHourPromise(lang: AppLanguage, modifier: Modifier = Modifier) {
         AppLanguage.PT -> "«Às três horas da tarde implora a Minha misericórdia, especialmente para os pecadores e, ao menos por um breve momento, aprofunda-te na Minha Paixão, particularmente no Meu desamparo no momento da agonia. Esta é a hora da grande misericórdia para o mundo inteiro. […] Nesta hora nada negarei à alma que Me pedir pelos méritos da Minha Paixão»"
     }
     val source = lang.pick("Diario de Santa Faustina, 1320", "Diary of Saint Faustina, 1320", "Diário de Santa Faustina, 1320")
-    // The chaplet's own promise, as the app has always quoted it; the gap it left is marked «[…]».
+    // The chaplet's own promises, each with its own number of the Diary. 811 speaks of the hour of death.
     val chapletQuote = when (lang) {
-        AppLanguage.ES -> "«Quienquiera que la rece recibirá gran misericordia a la hora de la muerte […] Defenderé como Mi propia gloria a cada alma que rece esta coronilla»"
-        AppLanguage.EN -> "“Whoever will recite it will receive great mercy at the hour of death […] I will defend as My own glory every soul that will say this chaplet”"
-        AppLanguage.PT -> "«Quem quer que a recite receberá grande misericórdia na hora da morte […] Defenderei como Minha própria glória cada alma que recitar este terço»"
+        AppLanguage.ES -> "«Quienquiera que la rece recibirá gran misericordia a la hora de la muerte» (687)\n\n«Defenderé como Mi gloria a cada alma que rece esta coronilla en la hora de la muerte» (811)"
+        AppLanguage.EN -> "“Whoever will recite it will receive great mercy at the hour of death” (687)\n\n“At the hour of their death, I defend as My own glory every soul that will say this chaplet” (811)"
+        AppLanguage.PT -> "«Quem quer que a recite receberá grande misericórdia na hora da morte» (687)\n\n«Defendo toda alma que recitar esse terço na hora da morte, como se fosse a Minha própria glória» (811)"
     }
     val chapletSource = lang.pick("Diario de Santa Faustina, 687 y 811", "Diary of Saint Faustina, 687 and 811", "Diário de Santa Faustina, 687 e 811")
     AppCard(modifier.fillMaxWidth().testTag("mercy_hour_promise")) {

@@ -88,7 +88,7 @@ fun ConfessionScreen(
     }
     val emptyList = !loading && data != null && profile != null && section == 1 && selected.isEmpty()
 
-    Column(Modifier.fillMaxSize().padding(bottom = appDockInset()).imePadding()) {
+    Column(Modifier.fillMaxSize().appBottomOrKeyboardPadding()) {
     LazyColumn(
         Modifier.weight(1f).fillMaxWidth().testTag("confession_screen"),
         state = listState,
