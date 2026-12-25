@@ -2,6 +2,16 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.7.7
+
+[Descargar Catholic1 2.7.7](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.7/Catholic1-2.7.7.apk) · Código 106. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
+
+- **Mi oratorio en toda la app.** Los sonidos siguen al cambiar de pantalla. Bajan cuando la app lee en voz alta y se pausan con una llamada, al desconectar los auriculares, al salir de la app o al apagarse la pantalla.
+- **Velita.** Una vela pequeña en el margen, mientras hay sonido: al tocarla se pausa, se apaga o se abre Mi oratorio. Se mueve manteniéndola pulsada y se puede ocultar.
+- **Tiempo de silencio.** Si se sale de Mi oratorio con el tiempo en marcha, el sonido termina a su hora.
+
+[Informe](../docs/projects/catholic1-siguiente/AVANCE.md). Pendiente de prueba en teléfono físico: el sonido, una llamada y los auriculares.
+
 ## Catholic1 2.7.6
 
 [Descargar Catholic1 2.7.6](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.7.6/Catholic1-2.7.6.apk) · Código 105. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.

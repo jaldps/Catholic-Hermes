@@ -61,7 +61,7 @@ Rama `claude/plan-piezas-nuevas`.
 - **Nombres del atlas.** «En la Biblia …» solo aparece si ese nombre está impreso en el versículo que se muestra: 565 de los 688 anteriores.
 - **Sin comprobar en un teléfono:** sonido de la melodía guía, gestos del mapa, TalkBack y envío de la tarjeta.
 
-## El sonido de Mi oratorio en toda la app · para la 2.7.7
+## El sonido de Mi oratorio en toda la app · en la 2.7.7
 
 Rama `claude/velita-ambiente`.
 
