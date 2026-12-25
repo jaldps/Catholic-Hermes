@@ -10,6 +10,7 @@ import android.media.MediaFormat
 import android.os.Process
 import java.util.concurrent.Callable
 import java.util.concurrent.FutureTask
+import java.util.concurrent.atomic.AtomicInteger
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.pow
@@ -81,19 +82,39 @@ internal class LoopSeam(track: AmbienceTrack, rate: Int, private val channels: I
 /** Plays one [track] over and over, decoding as it goes, so a long chant needs no more memory than a short one. */
 internal class AmbienceLoop(
     private val context: Context, val track: AmbienceTrack, private val attributes: AudioAttributes,
-    @Volatile var level: Float, private val onFailure: (AmbienceLoop) -> Unit
+    @Volatile var level: Float, private val startAt: Long, private val onFailure: (AmbienceLoop) -> Unit
 ) {
     @Volatile private var ending = false
     private val thread = Thread({ play() }, "oratory-ambience").apply { isDaemon = true }
 
-    fun start() = thread.start()
+    fun start() { alive.incrementAndGet(); thread.start() }
 
     /** Fades out in half a second and frees everything. */
     fun finish() { ending = true }
 
-    private inner class Pass {
-        val extractor = MediaExtractor()
-        val codec: MediaCodec
+    /** Where a long chant was left, in microseconds, so a pause does not send it back to the start. */
+    @Volatile var position = 0L
+        private set
+
+    /** One reading of the file, from [from] on; it hands out only the samples that belong to the loop. */
+    private inner class Pass(from: Long = 0) {
+        private val extractor = MediaExtractor()
+        private val codec: MediaCodec
+        private val info = MediaCodec.BufferInfo()
+        private var seam: LoopSeam? = null
+        private var fed = false
+        private var over = false
+        private var primed: Int? = null
+        var samples = ShortArray(0)
+            private set
+        var rate = 0
+            private set
+        var channels = 0
+            private set
+        var time = 0L
+            private set
+        val nearEnd get() = seam?.let { if (it.left == Long.MAX_VALUE) fed else it.left < rate * 2L } == true
+
         init {
             try {
                 context.assets.openFd("oratory/${track.file}").use { extractor.setDataSource(it.fileDescriptor, it.startOffset, it.length) }
@@ -101,11 +122,53 @@ internal class AmbienceLoop(
                     extractor.getTrackFormat(it).getString(MediaFormat.KEY_MIME)!!.startsWith("audio/")
                 }
                 extractor.selectTrack(index)
+                if (from > 0) extractor.seekTo(from, MediaExtractor.SEEK_TO_PREVIOUS_SYNC)
                 val format = extractor.getTrackFormat(index)
                 codec = MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME)!!)
                 try { codec.configure(format, null, null, 0); codec.start() } catch (e: Exception) { codec.release(); throw e }
             } catch (e: Exception) { extractor.release(); throw e }
         }
+
+        /** Decodes up to the first sample of the loop. */
+        fun prime() = apply {
+            try { while (primed == null) primed = decode().takeIf { it != 0 } } catch (e: Exception) { close(); throw e }
+        }
+
+        /** How many values of [samples] to play now; 0 when none is ready yet and -1 at the end. */
+        fun next(): Int = primed?.also { primed = null } ?: decode()
+
+        private fun decode(): Int {
+            if (over) { check(seam != null) { "no sound in ${track.file}" }; return -1 }
+            if (!fed) {
+                val i = codec.dequeueInputBuffer(5_000)
+                if (i >= 0) {
+                    val size = extractor.readSampleData(codec.getInputBuffer(i)!!, 0)
+                    if (size < 0) { fed = true; codec.queueInputBuffer(i, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM) }
+                    else { codec.queueInputBuffer(i, 0, size, extractor.sampleTime, 0); extractor.advance() }
+                }
+            }
+            val o = codec.dequeueOutputBuffer(info, 5_000)
+            if (o < 0) return 0
+            var kept = 0
+            if (info.size > 0) {
+                val cutter = seam ?: codec.outputFormat.let {
+                    rate = it.getInteger(MediaFormat.KEY_SAMPLE_RATE)
+                    channels = it.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
+                    LoopSeam(track, rate, channels).also { new -> seam = new }
+                }
+                val count = info.size / 2
+                if (samples.size < count) samples = ShortArray(count)
+                codec.getOutputBuffer(o)!!.apply { position(info.offset); limit(info.offset + info.size) }
+                    .order(java.nio.ByteOrder.nativeOrder()).asShortBuffer().get(samples, 0, count)
+                kept = cutter.take(samples, count)
+                time = info.presentationTimeUs
+                over = cutter.finished
+            }
+            over = over || info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0
+            codec.releaseOutputBuffer(o, false)
+            return kept
+        }
+
         fun close() { runCatching { codec.stop() }; codec.release(); extractor.release() }
     }
 
@@ -115,69 +178,42 @@ internal class AmbienceLoop(
         var next: FutureTask<Pass>? = null
         var output: AudioTrack? = null
         try {
-            pass = Pass()
+            pass = Pass(startAt)
             var gain = 0f
-            val info = MediaCodec.BufferInfo()
-            var samples = ShortArray(0)
             while (true) {
-                var fed = false
-                var rate = 0
-                var channels = 0
-                var seam: LoopSeam? = null
-                val codec = pass!!.codec
-                var over = false
-                while (!over) {
-                    if (!fed) {
-                        val i = codec.dequeueInputBuffer(5_000)
-                        if (i >= 0) {
-                            val size = pass.extractor.readSampleData(codec.getInputBuffer(i)!!, 0)
-                            if (size < 0) { fed = true; codec.queueInputBuffer(i, 0, 0, 0, MediaCodec.BUFFER_FLAG_END_OF_STREAM) }
-                            else { codec.queueInputBuffer(i, 0, size, pass.extractor.sampleTime, 0); pass.extractor.advance() }
-                        }
-                    }
-                    val o = codec.dequeueOutputBuffer(info, 5_000)
-                    if (o < 0) { if (ending && gain == 0f) return; continue }
-                    if (info.size > 0) {
-                        if (seam == null) {
-                            val format = codec.outputFormat
-                            rate = format.getInteger(MediaFormat.KEY_SAMPLE_RATE)
-                            channels = format.getInteger(MediaFormat.KEY_CHANNEL_COUNT)
-                            seam = LoopSeam(track, rate, channels)
-                            if (output == null) output = open(rate, channels)
-                        }
-                        val count = info.size / 2
-                        if (samples.size < count) samples = ShortArray(count)
-                        codec.getOutputBuffer(o)!!.apply { position(info.offset); limit(info.offset + info.size) }
-                            .order(java.nio.ByteOrder.nativeOrder()).asShortBuffer().get(samples, 0, count)
-                        val kept = seam.take(samples, count)
-                        // A full sweep takes half a second, whether it is a start, a volume change or the end.
-                        val target = if (ending) 0f else level
-                        val step = track.gain / (rate * 0.5f)
-                        for (f in 0 until kept / channels) {
-                            gain = if (gain < target) minOf(target, gain + step) else maxOf(target, gain - step)
-                            for (c in 0 until channels) {
-                                val i = f * channels + c
-                                samples[i] = (samples[i] * gain).toInt().coerceIn(-32768, 32767).toShort()
-                            }
-                        }
-                        var done = 0
-                        while (done < kept) {
-                            val wrote = output!!.write(samples, done, kept - done)
-                            check(wrote >= 0) { "AudioTrack $wrote" }
-                            done += wrote
-                        }
-                        if (ending && gain == 0f) return
-                    }
-                    over = info.flags and MediaCodec.BUFFER_FLAG_END_OF_STREAM != 0 || seam?.finished == true
-                    codec.releaseOutputBuffer(o, false)
-                    // The next pass is opened aside while this one still sounds, so the seam has no gap.
-                    val nearEnd = seam != null && if (seam.left == Long.MAX_VALUE) fed else seam.left < rate * 2L
-                    if (next == null && nearEnd) next = FutureTask(Callable { Pass() }).also { Thread(it, "oratory-ambience-next").start() }
+                val now = pass ?: break
+                val count = now.next()
+                if (ending && gain == 0f) return
+                if (count < 0) {
+                    now.close(); pass = null
+                    pass = next?.get() ?: Pass()
+                    next = null
+                    continue
                 }
-                check(seam != null) { "no sound in ${track.file}" }
-                pass.close(); pass = null
-                pass = (next ?: FutureTask(Callable { Pass() }).also { it.run() }).get()
-                next = null
+                if (count > 0) {
+                    val out = output ?: open(now.rate, now.channels).also { output = it }
+                    val samples = now.samples
+                    // A full sweep takes half a second, whether it is a start, a volume change or the end.
+                    val target = if (ending) 0f else level
+                    val step = track.gain / (now.rate * 0.5f)
+                    for (f in 0 until count / now.channels) {
+                        gain = if (gain < target) minOf(target, gain + step) else maxOf(target, gain - step)
+                        for (c in 0 until now.channels) {
+                            val i = f * now.channels + c
+                            samples[i] = (samples[i] * gain).toInt().coerceIn(-32768, 32767).toShort()
+                        }
+                    }
+                    var done = 0
+                    while (done < count) {
+                        val wrote = out.write(samples, done, count - done)
+                        check(wrote >= 0) { "AudioTrack $wrote" }
+                        done += wrote
+                    }
+                    if (track.period == null && !ending) position = now.time
+                }
+                // The next pass is made ready aside while this one still sounds, so the seam has no gap.
+                if (next == null && !ending && now.nearEnd)
+                    next = FutureTask(Callable { Pass().prime() }).also { Thread(it, "oratory-ambience-next").start() }
             }
         } catch (_: InterruptedException) {
         } catch (e: Exception) {
@@ -190,6 +226,7 @@ internal class AmbienceLoop(
                 if (ending) runCatching { it.stop(); Thread.sleep(BUFFER_MS) }
                 it.release()
             }
+            alive.decrementAndGet()
         }
     }
 
@@ -201,5 +238,10 @@ internal class AmbienceLoop(
             .setBufferSizeInBytes(bytes).build().also { it.play() }
     }
 
-    private companion object { const val BUFFER_MS = 300L }
+    companion object {
+        private const val BUFFER_MS = 300L
+        private val alive = AtomicInteger()
+        /** Whether one of these is still heard, even while it fades out. */
+        val anyHeard get() = alive.get() > 0
+    }
 }

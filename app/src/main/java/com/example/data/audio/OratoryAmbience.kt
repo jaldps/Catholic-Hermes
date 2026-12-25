@@ -15,6 +15,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import androidx.core.content.ContextCompat
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -26,10 +27,12 @@ data class AmbienceChannel(val track: String = "none", val volume: Int = 0, val 
 data class AmbienceState(
     val candle: AmbienceChannel = AmbienceChannel(),
     val music: AmbienceChannel = AmbienceChannel(),
-    val paused: Boolean = false
+    val paused: Boolean = false,
+    /** Another app holds the sound for a moment (a call, a navigation voice). */
+    val waiting: Boolean = false
 ) {
     val active get() = candle.active || music.active
-    val sounding get() = active && !paused
+    val sounding get() = active && !paused && !waiting
 }
 
 /** The edge the small candle rests on, and how far down the free height, from 0 to 1. */
@@ -54,8 +57,9 @@ object OratoryAmbience {
     private val _candlePlace = MutableStateFlow(CandlePlace())
     /** Where the person left the small candle. */
     val candlePlace: StateFlow<CandlePlace> = _candlePlace
-    /** Told «candle» or «music» when a sound cannot be played. */
-    var onError: ((String) -> Unit)? = null
+    private val _failed = MutableStateFlow<String?>(null)
+    /** «candle» or «music» when that sound could not be played, until someone has told the person. */
+    val failed: StateFlow<String?> = _failed
 
     /** Off only in captures, where there is no decoder to play with. */
     internal var audible = true
@@ -68,8 +72,15 @@ object OratoryAmbience {
     private var startedActivities = 0
     private var foreground = false
     private var hasFocus = false
-    /** Another app holds the sound for a moment (a call, a navigation voice). */
-    private var waiting = false
+    /** Android holds our request, even if another app has the sound for the moment. */
+    private var registered = false
+    private var lowered = false
+    /** Where each chant was left. */
+    private val left = mutableMapOf<String, Long>()
+    private var stopAt = 0L
+    private var waiting
+        get() = _state.value.waiting
+        set(value) { _state.value = _state.value.copy(waiting = value && _state.value.active) }
 
     fun install(app: Application) {
         context = app
@@ -84,7 +95,7 @@ object OratoryAmbience {
                 main.removeCallbacks(leave)
                 if (foreground) return
                 // Music the person started elsewhere meanwhile is not interrupted; the candle waits, paused.
-                val other = guests.isEmpty() && app.getSystemService(AudioManager::class.java)?.isMusicActive == true
+                val other = guests.isEmpty() && !AmbienceLoop.anyHeard && app.getSystemService(AudioManager::class.java)?.isMusicActive == true
                 if (other && _state.value.active) _state.value = _state.value.copy(paused = true)
                 foreground = true
                 sync()
@@ -111,16 +122,26 @@ object OratoryAmbience {
         val next = when (name) { "candle" -> now.copy(candle = clean); "music" -> now.copy(music = clean); else -> return }
         // Turning a sound on is an explicit wish to hear it.
         val turnedOn = clean.active && !(if (name == "candle") now.candle else now.music).active
-        if (turnedOn) waiting = false
-        _state.value = next.copy(paused = next.active && now.paused && !turnedOn)
+        _state.value = next.copy(paused = next.active && now.paused && !turnedOn, waiting = next.active && now.waiting && !turnedOn)
         sync()
     }
 
     fun pause() { if (_state.value.active) { _state.value = _state.value.copy(paused = true); sync() } }
 
-    fun resume() { waiting = false; _state.value = _state.value.copy(paused = false); sync() }
+    fun resume() { _state.value = _state.value.copy(paused = false, waiting = false); sync() }
 
-    fun off() { _state.value = AmbienceState(); sync() }
+    fun off() { _state.value = AmbienceState(); sync(); stopIn(0) }
+
+    /** The scene's time for silence goes on when its page is left: the sound ends with it. 0 forgets it. */
+    fun stopIn(millis: Long) {
+        main.removeCallbacks(timeUp)
+        stopAt = if (millis > 0) SystemClock.elapsedRealtime() + millis else 0
+        if (millis > 0) main.postDelayed(timeUp, millis)
+    }
+
+    private val timeUp = Runnable { off() }
+
+    fun failureTold() { _failed.value = null }
 
     fun showMiniCandle(show: Boolean) {
         _miniCandle.value = show
@@ -148,8 +169,13 @@ object OratoryAmbience {
         if (guests.size == 1 && guests.remove(guest)) lost(briefly)
     }
 
-    /** The sound a guest had lost for a moment is back. */
+    /** The guest that lost the sound for a moment has it back. */
     fun returned() = onMain { if (waiting) { waiting = false; sync() } }
+
+    /** The guest gave its request back, so Android will not tell it when the sound is free: ask for ourselves. */
+    fun released() = onMain { if (waiting && !registered) { main.removeCallbacks(askAgain); main.postDelayed(askAgain, 1200) } }
+
+    private val askAgain = Runnable { if (waiting && !registered) { waiting = false; sync() } }
 
     private fun onMain(work: () -> Unit) { if (Looper.myLooper() == Looper.getMainLooper()) work() else main.post(work) }
 
@@ -159,45 +185,57 @@ object OratoryAmbience {
         if (briefly) { waiting = true; sync() } else pause()
     }
 
-    private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
+    internal val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
+        lowered = change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK
         when (change) {
             AudioManager.AUDIOFOCUS_GAIN -> { hasFocus = true; waiting = false; sync() }
-            AudioManager.AUDIOFOCUS_LOSS -> { hasFocus = false; if (guests.isEmpty()) lost(false) }
-            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> if (guests.isEmpty()) lost(true)
+            AudioManager.AUDIOFOCUS_LOSS -> { hasFocus = false; registered = false; if (guests.isEmpty()) lost(false) }
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT -> { hasFocus = false; if (guests.isEmpty()) lost(true) }
+            // From Android 8 the system lowers the sound by itself.
+            AudioManager.AUDIOFOCUS_LOSS_TRANSIENT_CAN_DUCK -> sync()
         }
     }
     private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
     private val focusRequest by lazy {
         if (Build.VERSION.SDK_INT >= 26) AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
-            .setAudioAttributes(attributes).setOnAudioFocusChangeListener(focusListener, main).build() else null
+            .setAudioAttributes(attributes).setOnAudioFocusChangeListener(focusListener, main)
+            .setAcceptsDelayedFocusGain(true).build() else null
     }
     private val noisy = object : BroadcastReceiver() { override fun onReceive(c: Context?, intent: Intent?) = pause() }
     private var noisyOn = false
 
-    @Suppress("DEPRECATION")
-    private fun focus(wanted: Boolean): Boolean {
+    private fun giveFocusBack() {
+        val had = registered
+        hasFocus = false; registered = false; lowered = false; waiting = false
+        val audio = context?.getSystemService(AudioManager::class.java) ?: return
+        @Suppress("DEPRECATION")
+        if (had) { if (Build.VERSION.SDK_INT >= 26) audio.abandonAudioFocusRequest(focusRequest!!) else audio.abandonAudioFocus(focusListener) }
+    }
+
+    /** False when Android refuses. During a call it answers «later», and the ambience waits. */
+    private fun askForFocus(): Boolean {
+        if (hasFocus) return true
         val audio = context?.getSystemService(AudioManager::class.java) ?: return false
-        if (wanted == hasFocus) return hasFocus
-        if (!wanted) {
-            hasFocus = false
-            if (Build.VERSION.SDK_INT >= 26) audio.abandonAudioFocusRequest(focusRequest!!) else audio.abandonAudioFocus(focusListener)
-            return false
-        }
+        @Suppress("DEPRECATION")
         val answer = if (Build.VERSION.SDK_INT >= 26) audio.requestAudioFocus(focusRequest!!)
         else audio.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
         hasFocus = answer == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
-        return hasFocus
+        registered = answer != AudioManager.AUDIOFOCUS_REQUEST_FAILED
+        lowered = false
+        waiting = registered && !hasFocus
+        return registered
     }
 
     /** Brings the players in line with everything above. */
     private fun sync() {
         val app = context ?: return
+        if (stopAt in 1..SystemClock.elapsedRealtime()) { stopAt = 0; _state.value = AmbienceState() }
+        val wanted = foreground && _state.value.run { active && !paused }
+        // In the background nothing is asked for; on return it is asked again, whatever happened meanwhile.
+        if (!wanted) giveFocusBack()
+        else if (!waiting && guests.isEmpty() && !askForFocus()) { pause(); return }
         val now = _state.value
-        val wanted = foreground && now.sounding
-        // While waiting for a call to end the request stays, so Android says when the sound is free again.
-        if (!wanted) focus(false)
-        else if (!waiting && guests.isEmpty() && !focus(true)) { pause(); return }
         val play = wanted && !waiting && audible
         if (play != noisyOn) {
             noisyOn = play
@@ -206,20 +244,24 @@ object OratoryAmbience {
                 else app.unregisterReceiver(noisy)
             }
         }
-        val duck = guests.minOfOrNull { it.level } ?: 1f
+        val duck = minOf(guests.minOfOrNull { it.level } ?: 1f, if (lowered) 0.3f else 1f)
         for ((name, channel) in listOf("candle" to now.candle, "music" to now.music)) {
             val track = AmbienceTrack.ALL[channel.track]?.takeIf { play && channel.on }
             val current = loops[name]
-            if (current != null && current.track != track) { current.finish(); loops -= name }
+            if (current != null && current.track != track) {
+                current.finish(); loops -= name
+                // A pause keeps the place in a chant; turning it off or choosing another does not.
+                if (channel.active && AmbienceTrack.ALL[channel.track] == current.track) left[name] = current.position else left -= name
+            } else if (!channel.active) left -= name
             if (track == null) continue
             val level = track.level(channel.volume) * duck
             loops[name]?.let { it.level = level } ?: run {
-                loops[name] = AmbienceLoop(app, track, attributes, level) { failed ->
+                loops[name] = AmbienceLoop(app, track, attributes, level, left.remove(name) ?: 0) { failed ->
                     main.post {
                         if (loops[name] !== failed) return@post
                         loops -= name
                         set(name, channel.copy(on = false))
-                        onError?.invoke(name)
+                        _failed.value = name
                     }
                 }.also { it.start() }
             }

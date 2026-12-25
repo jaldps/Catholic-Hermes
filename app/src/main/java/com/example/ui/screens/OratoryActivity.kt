@@ -28,7 +28,10 @@ import androidx.annotation.RequiresApi
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.flow.filterNotNull
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
@@ -54,9 +57,10 @@ class OratoryActivity : ComponentActivity() {
     /** Refused once in this visit: later requests are denied without showing Android's dialog again. */
     private var micRefused = false
     private var pageReady = false
-    private var queuedScript: String? = null
+    private val queuedScripts = mutableListOf<String>()
 
     private var foreground = false
+    private var wasPaused = false
     private var voice: OratoryVoice? = null
     private fun voiceStatus(status: String) {
         toScene("window.voiceStatus && window.voiceStatus('$status')")
@@ -94,14 +98,33 @@ class OratoryActivity : ComponentActivity() {
         }
     }
 
-    /** «candle:embers:60:1» sets a channel; «mini:0» hides the small candle of the other screens. */
+    /** «candle:embers:60:1» sets a channel; «until:300000» ends the sound after that many milliseconds; «mini:0» hides the small candle of the other screens. */
     private fun soundCommand(command: String) {
         val parts = command.split(':')
         if (parts[0] == "mini") return OratoryAmbience.showMiniCandle(parts.getOrNull(1) == "1")
+        when (parts[0]) {
+            "resume" -> return OratoryAmbience.resume()
+            "until" -> return OratoryAmbience.stopIn(parts.getOrNull(1)?.toLongOrNull()?.takeIf { it > 0 }?.plus(1000) ?: 0)
+        }
         if (parts.size == 4) OratoryAmbience.set(parts[0], AmbienceChannel(parts[1], parts[2].toIntOrNull() ?: return, parts[3] == "1"))
     }
 
-    private val soundError: (String) -> Unit = { toScene("window.soundFailed && window.soundFailed('$it')") }
+    /** The app can pause or end the sound by itself; the page shows what is really heard. */
+    private fun followSound() {
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                launch {
+                    OratoryAmbience.state.collect {
+                        toScene("window.appSound && window.appSound(${it.candle.active},${it.music.active},${it.active && !it.sounding})")
+                    }
+                }
+                OratoryAmbience.failed.filterNotNull().collect {
+                    toScene("window.soundFailed && window.soundFailed('$it')")
+                    OratoryAmbience.failureTold()
+                }
+            }
+        }
+    }
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         picking = false
@@ -144,7 +167,7 @@ class OratoryActivity : ComponentActivity() {
 
                 override fun onPageFinished(v: WebView, url: String?) {
                     pageReady = true
-                    queuedScript?.let { queuedScript = null; v.evaluateJavascript(it, null) }
+                    queuedScripts.forEach { v.evaluateJavascript(it, null) }; queuedScripts.clear()
                 }
 
                 override fun shouldOverrideUrlLoading(v: WebView, request: WebResourceRequest): Boolean {
@@ -206,10 +229,10 @@ class OratoryActivity : ComponentActivity() {
             .appendQueryParameter("still", still.toString())
             .apply {
                 // The sound that is already on goes on; its page shows it as it is.
-                OratoryAmbience.resume()
                 val sound = OratoryAmbience.state.value
                 if (sound.candle.active) appendQueryParameter("candle", "${sound.candle.track}:${sound.candle.volume}")
                 if (sound.music.active) appendQueryParameter("music", "${sound.music.track}:${sound.music.volume}")
+                if (sound.active && !sound.sounding) appendQueryParameter("paused", "1")
                 appendQueryParameter("mini", if (OratoryAmbience.miniCandle.value) "1" else "0")
             }
         if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
@@ -221,13 +244,14 @@ class OratoryActivity : ComponentActivity() {
                     _, message, _, mainFrame, _ ->
                 if (mainFrame) message.data?.let(::soundCommand)
             }
-            OratoryAmbience.onError = soundError
+            followSound()
         }
         view.loadUrl(scene.build().toString())
     }
 
     override fun onPause() {
         foreground = false
+        wasPaused = true
         voice?.stop()
         view.evaluateJavascript("window.pauseOratory && window.pauseOratory()", null)
         view.keepScreenOn = false
@@ -238,6 +262,8 @@ class OratoryActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         foreground = true
+        // The page paused its time for silence with the screen; from here on it is in charge again.
+        if (wasPaused) OratoryAmbience.stopIn(0)
         view.onResume()
         view.evaluateJavascript("if(window.refresh){refresh();wake()}", null)
     }
@@ -245,7 +271,7 @@ class OratoryActivity : ComponentActivity() {
     /** Scripts sent before the scene has loaded (e.g. a photo picked while the activity was recreated) wait for it. */
     private fun toScene(script: String) {
         if (isDestroyed) return
-        if (pageReady) view.evaluateJavascript(script, null) else queuedScript = script
+        if (pageReady) view.evaluateJavascript(script, null) else queuedScripts += script
     }
 
     private fun pickBackdrop() {
@@ -340,7 +366,6 @@ class OratoryActivity : ComponentActivity() {
 
     override fun onDestroy() {
         voice?.close()
-        if (OratoryAmbience.onError === soundError) OratoryAmbience.onError = null
         pendingMic?.deny()
         pendingMic = null
         (view.parent as? android.view.ViewGroup)?.removeView(view)

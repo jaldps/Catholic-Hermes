@@ -306,7 +306,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         } else {
             am.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN)
         }
-        return granted == AudioManager.AUDIOFOCUS_REQUEST_GRANTED
+        return (granted == AudioManager.AUDIOFOCUS_REQUEST_GRANTED).also { if (!it) OratoryAmbience.leave(AmbienceGuest.NARRATION) }
     }
 
     @Suppress("DEPRECATION")
@@ -317,6 +317,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
             focusRequest?.let { am.abandonAudioFocusRequest(it) }
             focusRequest = null
         } else am.abandonAudioFocus(focusListener)
+        OratoryAmbience.released()
     }
 
     private fun registerNoisy() {

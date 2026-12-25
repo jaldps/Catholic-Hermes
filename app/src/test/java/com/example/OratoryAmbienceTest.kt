@@ -56,4 +56,26 @@ class OratoryAmbienceTest {
         OratoryAmbience.off()
         assertFalse(OratoryAmbience.state.value.active)
     }
+
+    /** The phone rings, the call screen covers the app, the call ends and the person comes back. */
+    @Test fun aCallNeverLeavesTheSoundMutedWithTheCandleLit() {
+        OratoryAmbience.audible = false
+        val screen = org.robolectric.Robolectric.buildActivity(android.app.Activity::class.java).setup()
+        val sound = { OratoryAmbience.state.value }
+        OratoryAmbience.set("music", AmbienceChannel("vidi", 45, true))
+        OratoryAmbience.focusListener.onAudioFocusChange(android.media.AudioManager.AUDIOFOCUS_LOSS_TRANSIENT)
+        assertFalse(sound().sounding); assertFalse(sound().paused)
+        screen.pause().stop()
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(2, java.util.concurrent.TimeUnit.SECONDS)
+        screen.restart().resume()
+        assertTrue(sound().sounding)
+        // Another app that keeps the sound pauses the ambience for good.
+        OratoryAmbience.focusListener.onAudioFocusChange(android.media.AudioManager.AUDIOFOCUS_LOSS)
+        assertTrue(sound().paused)
+        // The time for silence ends the sound on any screen.
+        OratoryAmbience.resume(); OratoryAmbience.stopIn(60_000)
+        org.robolectric.shadows.ShadowLooper.idleMainLooper(61, java.util.concurrent.TimeUnit.SECONDS)
+        assertFalse(sound().active)
+        screen.pause().stop().destroy()
+    }
 }

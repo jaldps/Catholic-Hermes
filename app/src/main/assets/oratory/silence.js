@@ -56,8 +56,10 @@ function pauseSession(){
  if(!remaining)return;
  stopClock();renderSession();
 }
+// In the app the sound outlives this page, so the app is told when to end it.
+function soundUntil(ms){if(mixer.app)window.OratorySound.postMessage('until:'+Math.round(ms))}
 function endSession(finished){
- stopClock();remaining=0;renderSession();
+ stopClock();soundUntil(0);remaining=0;renderSession();
  $('quietTitle').textContent=quietTitle;
  if(lit)$('toggle').click();
  mixer.silenceAll(false);showSound();
@@ -68,17 +70,17 @@ function endSession(finished){
  }
 }
 begin.onclick=()=>{
- if(interval!==null){pauseSession();return}
+ if(interval!==null){pauseSession();soundUntil(0);return}
  if(!lit)$('toggle').click();
  if(!remaining)remaining=Number(minutes.value)*60000;
  $('notice').textContent='';
- deadline=performance.now()+remaining;
+ deadline=performance.now()+remaining;soundUntil(remaining);
  interval=setInterval(tick,250);tick();renderSession();
  $('options').close();syncAwake();
 };
 cancel.onclick=()=>{endSession(false);$('options').close()};
 $('toggle').addEventListener('click',()=>{
- if(!lit)pauseSession();
+ if(!lit&&interval!==null){pauseSession();soundUntil(0)}
  if(!remaining)clock.hidden=true;
 });
 $('choose').addEventListener('click',()=>{if(interval!==null)tick()});

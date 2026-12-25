@@ -60,3 +60,14 @@ Rama `claude/plan-piezas-nuevas`.
 - **Crítico (25 dic).** Quince hallazgos (1 grave, 5 importantes, 9 menores): catorce corregidos y uno a medias: en el segundo viaje, con el mapa sin acercar, «Atenas» queda entre dos puntos y Éfeso sin nombre. El latín de «Alma Redemptoris» está corregido; el otro caso de ese hallazgo no era un fallo: «Ven, Espíritu Santo» no muestra ninguna respuesta sin latín, porque el texto que se ve es la secuencia entera.
 - **Nombres del atlas.** «En la Biblia …» solo aparece si ese nombre está impreso en el versículo que se muestra: 565 de los 688 anteriores.
 - **Sin comprobar en un teléfono:** sonido de la melodía guía, gestos del mapa, TalkBack y envío de la tarjeta.
+
+## El sonido de Mi oratorio en toda la app · para la 2.7.7
+
+Rama `claude/velita-ambiente`.
+
+- **Qué hace.** Los dos sonidos siguen mientras se cambia de pantalla. Una velita de 12 dp, en el margen lateral, indica que hay sonido; al tocarla se pausa, se apaga o se abre Mi oratorio. Se mueve manteniéndola pulsada y se puede ocultar.
+- **Cuándo calla.** La narración lo baja al 30 % y la melodía guía de los cantos lo silencia. Se pausa con una llamada, con música de otra app, al desconectar los auriculares y al salir de la app o apagarse la pantalla. La app siempre arranca en silencio.
+- **Tiempo de silencio.** Si se sale de Mi oratorio con el tiempo en marcha, el sonido termina a su hora.
+- **Cómo.** `OratoryAmbience` (estado, foco y pausas) y `AmbienceLoop` (reproduce el archivo sin cargarlo entero). La página solo elige. En un WebView antiguo sigue sonando la página, como antes.
+- **Pruebas:** `OratoryAmbienceTest`, `tools/check_oratory_dom.js`, y empalmes medidos con los siete archivos reales. Capturas: `-Pshots.details=velita`.
+- **Sin comprobar en un teléfono:** el sonido real, una llamada, auriculares y TalkBack.

@@ -99,7 +99,7 @@ body.moving #lamp{cursor:grabbing}
 #count{padding:2px 16px 6px;font-size:13px;color:#b9c4d4;margin:0}
 #grid{flex:1;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:10px;padding:4px 16px 28px;align-content:start;list-style:none;margin:0}
 .card{position:relative;min-width:0}
-.card[hidden],.check[hidden],.note[hidden]{display:none}
+.card[hidden],.channel[hidden]{display:none}
 .card .pick{display:block;width:100%;padding:0;border-radius:16px;overflow:hidden;background:#0b1626;text-align:left;min-height:0;border:1px solid #ffffff24}
 .card img,.card .swatch{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border:0;border-radius:0}
 .card span{display:block;padding:6px 8px 8px;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
@@ -174,8 +174,10 @@ body.moving #lamp{cursor:grabbing}
 <label class="check"><span data-t="on">Activado</span><input id="musicOn" type="checkbox"></label>
 <label><span data-t="volume">Volumen</span><input id="musicVolume" type="range" value="45"></label>
 </fieldset>
-<label class="check" id="miniRow" hidden><span data-t="mini">Mostrar una velita en la app</span><input id="mini" type="checkbox" aria-describedby="miniNote" checked></label>
-<p class="note" id="miniNote" data-t="miniNote" hidden></p>
+<fieldset class="channel" id="miniBox" hidden><legend data-t="miniTitle">Velita</legend>
+<label class="check"><span data-t="mini">Mostrar una velita en la app</span><input id="mini" type="checkbox" aria-describedby="miniNote" checked></label>
+<p class="note" id="miniNote" data-t="miniNote"></p>
+</fieldset>
 <fieldset class="channel"><legend data-t="voiceTitle">Amplificador de voz</legend>
 <p class="note" id="voiceNote" data-t="voiceNote"></p>
 <label class="check"><span data-t="voiceHear">Escuchar mi voz</span><input id="voiceOn" type="checkbox" autocomplete="off" aria-describedby="voiceNote voiceMsg"></label>

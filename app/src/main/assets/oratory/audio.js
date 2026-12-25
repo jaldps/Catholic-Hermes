@@ -1,7 +1,8 @@
 // Two independent sound channels: candle sounds and background music.
 // Each channel has its own track, on/off and volume, its own gain node and its own source,
 // so changing, muting or adjusting one never stops, restarts or re-levels the other.
-// Nothing plays until the person turns a channel on; Android pauses and exits silence both.
+// Nothing plays until the person turns a channel on; in an old WebView, Android pauses and exits silence both.
+// Otherwise the app itself plays (createAppMixer), and the sound goes on in its other screens.
 // Memory: a decoded buffer lives only while its channel needs it. A track the channel switched
 // away from is kept KEEP_PREVIOUS, so going back and forth reuses it instead of decoding it again
 // (the garbage of repeated decodes outlives them until the next collection). A silent channel lets
@@ -178,31 +179,40 @@
  // The same mixer kept by the app: the sound outlives this page. post() receives «channel:track:volume:0|1».
  function createAppMixer(post){
   const state={candle:{track:'candle',volume:60,on:false},music:{track:'none',volume:45,on:false}};
-  const audible={candle:true,music:true},sent={};
+  const audible={candle:true,music:true},sent={},last={};
+  let paused=false;
   function send(name){
    const s=state[name],on=s.on&&audible[name]&&!!TRACKS[s.track];
    const text=[name,s.track,s.volume,on?1:0].join(':');
-   if(on||sent[name])post(text);
-   sent[name]=on;
+   if((on||sent[name])&&text!==last[name])post(text);
+   sent[name]=on;last[name]=text;
    return Promise.resolve();
   }
-  return {
+  const api={
    state,app:true,
    get:name=>({...state[name]}),
    set(name,patch){
     const s=state[name];
     for(const k of ['track','volume','on'])if(k in patch)s[k]=patch[k];
     if(!TRACKS[s.track])s.track='none';
-    return send(name);
+    const done=send(name);
+    if(patch.on)api.resume();
+    return done;
    },
    setAudible(on){audible.candle=!!on;return send('candle')},
-   anyOn:()=>['candle','music'].some(name=>state[name].on&&state[name].track!=='none'),
-   playing:name=>sent[name]?state[name].track:null,
+   anyOn:()=>!paused&&['candle','music'].some(name=>state[name].on&&state[name].track!=='none'),
+   playing:name=>sent[name]&&!paused?state[name].track:null,
    silenceAll(){state.candle.on=false;state.music.on=false;return Promise.all([send('candle'),send('music')])},
+   paused:()=>paused,
+   resume(){if(paused){paused=false;post('resume')}},
+   // What the app really plays. A channel is on or off there without this page having asked.
+   follow(name,on){if(!!sent[name]===on)return;state[name].on=on;sent[name]=on;last[name]=''},
+   setPaused(on){paused=on},
    // The app already plays these when the page opens.
-   adopt(name,track,volume){Object.assign(state[name],{track,volume,on:true});sent[name]=true},
+   adopt(name,track,volume){Object.assign(state[name],{track,volume});api.follow(name,true)},
    loaded:()=>undefined,audioState:()=>null
   };
+  return api;
  }
  const api={TRACKS,createAppMixer,RELEASE_AFTER,KEEP_PREVIOUS,loopify,createMixer};
  if(typeof module==='object'&&module.exports)module.exports=api;

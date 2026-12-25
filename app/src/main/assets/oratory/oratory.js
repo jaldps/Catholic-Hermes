@@ -34,6 +34,7 @@ const T={
  soundTitle:['Sonido','Sound','Som'],
  soundNote:['Cada visita empieza en silencio. Los dos sonidos pueden sonar juntos.','Every visit starts in silence. Both sounds can play together.','Cada visita começa em silêncio. Os dois sons podem tocar juntos.'],
  soundNoteApp:['Los dos sonidos pueden sonar juntos y siguen mientras usas la app.','Both sounds can play together, and they go on while you use the app.','Os dois sons podem tocar juntos e continuam enquanto você usa o app.'],
+ miniTitle:['Velita','Small candle','Velinha'],
  mini:['Mostrar una velita en la app','Show a small candle in the app','Mostrar uma velinha no app'],
  miniNote:['Aparece al borde mientras hay sonido. Tócala para pausarlo o apagarlo.','It appears at the edge while there is sound. Tap it to pause or turn it off.','Aparece na borda enquanto há som. Toque nela para pausar ou desligar.'],
  candleSounds:['Sonidos de vela','Candle sounds','Sons de vela'],music:['Música de fondo','Background music','Música de fundo'],
@@ -597,13 +598,15 @@ for(const name of ['candle','music']){
  const [track,volume]=(mixer.app&&query.get(name)||'').split(':');
  if(A.TRACKS[track]){mixer.adopt(name,track,Number(volume));keepSound(name)}
 }
-$('miniRow').hidden=$('miniNote').hidden=!mixer.app;
+if(mixer.app&&query.get('paused'))mixer.setPaused(true);
+window.appSound=(candle,music,paused)=>{mixer.follow('candle',candle);mixer.follow('music',music);mixer.setPaused(paused);showSound()};
+$('miniBox').hidden=!mixer.app;
 $('mini').checked=query.get('mini')!=='0';
 $('mini').addEventListener('change',e=>{e.stopPropagation();window.OratorySound.postMessage('mini:'+(e.target.checked?1:0))});
 function showSound(){
  for(const name of ['candle','music']){
   const s=mixer.state[name];
-  $(name+'Track').value=s.track;$(name+'On').checked=s.on&&s.track!=='none';$(name+'Volume').value=s.volume;
+  $(name+'Track').value=s.track;$(name+'On').checked=s.on&&s.track!=='none'&&!(mixer.app&&mixer.paused());$(name+'Volume').value=s.volume;
  }
  const on=voiceOn||mixer.anyOn();
  $('sound').setAttribute('aria-pressed',String(on));
@@ -631,6 +634,7 @@ for(const name of ['candle','music']){
 $('sound').onclick=()=>{
  $('warning').hidden=true;
  if(voiceOn||mixer.anyOn()){stopVoice();syncMic();mixer.silenceAll(false)}
+ else if(mixer.app&&mixer.paused())mixer.resume();
  else{
   let any=false;
   for(const name of ['candle','music'])if(mixer.state[name].track!=='none'){mixer.set(name,{on:true});any=true}

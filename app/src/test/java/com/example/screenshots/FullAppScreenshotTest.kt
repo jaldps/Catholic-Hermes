@@ -504,6 +504,17 @@ class FullAppScreenshotTest {
                             com.example.data.audio.OratoryAmbience.resume()
                         }
                         detail("candle") {}
+                        detail("candle_parked") {
+                            compose.runOnUiThread {
+                                val low = destination == AppDestination.ROSARY
+                                com.example.data.audio.OratoryAmbience.placeCandle(com.example.data.audio.CandlePlace(start = low, height = if (low) 1f else 0f))
+                                com.example.data.audio.OratoryAmbience.pause()
+                            }
+                        }
+                        compose.runOnUiThread {
+                            com.example.data.audio.OratoryAmbience.placeCandle(com.example.data.audio.CandlePlace())
+                            com.example.data.audio.OratoryAmbience.resume()
+                        }
                         if (destination == AppDestination.ROSARY) detail("candle_sheet", includeDialog = true) {
                             compose.onNodeWithTag("mini_candle").performClick()
                         }
