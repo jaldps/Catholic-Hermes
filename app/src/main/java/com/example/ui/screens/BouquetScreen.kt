@@ -111,6 +111,11 @@ internal fun giftLabel(gift: BouquetGift, language: AppLanguage): String = when 
     else -> gift.gift.many.get(language).format(gift.count)
 }
 
+/** In portrait the sheet's footer reaches the screen edges; beside the page in landscape it already has its margin. */
+@Composable
+private fun Modifier.footerEdges(): Modifier =
+    if (appIsLandscapePhone()) padding(top = 8.dp) else padding(horizontal = LocalAppDesign.current.spacing.gutter)
+
 /** «Para mamá, en su cumpleaños». The occasion is the person's own words, after a comma. */
 internal fun bouquetFor(bouquet: SpiritualBouquet, language: AppLanguage): String =
     listOf(language.pick("Para ", "For ", "Para ") + bouquet.person.trim(), bouquet.occasion.trim()).filter { it.isNotEmpty() }.joinToString(", ")
@@ -320,7 +325,7 @@ private fun BouquetWordsSheet(bouquet: SpiritualBouquet?, language: AppLanguage,
         title = if (bouquet == null) language.pick("Nuevo ramillete", "New bouquet", "Novo ramalhete") else language.pick("Datos del ramillete", "Bouquet details", "Dados do ramalhete"),
         footer = {
             AppPrimaryCapsule(if (bouquet == null) language.pick("Crear", "Create", "Criar") else language.pick("Guardar", "Save", "Salvar"),
-                { onSave(person.trim(), occasion.trim(), from.trim()) }, Modifier.weight(1f).padding(horizontal = LocalAppDesign.current.spacing.gutter), enabled = person.isNotBlank(), tag = "bouquet_save")
+                { onSave(person.trim(), occasion.trim(), from.trim()) }, Modifier.weight(1f).footerEdges(), enabled = person.isNotBlank(), tag = "bouquet_save")
         }
     ) {
         SheetColumn {
@@ -346,7 +351,7 @@ private fun GiftSheet(gift: BouquetGift?, language: AppLanguage, onDismiss: () -
         footer = {
             AppPrimaryCapsule(if (gift == null) language.pick("Añadir", "Add", "Adicionar") else language.pick("Guardar", "Save", "Salvar"),
                 { if (kind == GiftKind.OTHER) onSave(kind, 1, text.trim()) else onSave(kind, count, "") },
-                Modifier.weight(1f).padding(horizontal = LocalAppDesign.current.spacing.gutter), enabled = kind != GiftKind.OTHER || text.isNotBlank(), tag = "bouquet_gift_save")
+                Modifier.weight(1f).footerEdges(), enabled = kind != GiftKind.OTHER || text.isNotBlank(), tag = "bouquet_gift_save")
         }
     ) {
         SheetColumn {
@@ -390,7 +395,7 @@ private fun CardSheet(bouquet: SpiritualBouquet, language: AppLanguage, onDismis
                         context.startActivity(cardIntent(context, file, cardText(bouquet, language), language))
                     }.isFailure
                 }
-            }, Modifier.weight(1f).padding(horizontal = LocalAppDesign.current.spacing.gutter), tag = "bouquet_send")
+            }, Modifier.weight(1f).footerEdges(), tag = "bouquet_send")
         }
     ) {
         SheetColumn {

@@ -59,6 +59,7 @@ internal fun LatinToggle(choice: LatinChoice, language: AppLanguage, tag: String
 /** Latin under or beside the prayer: the reading face in the quieter ink, marked as Latin for the screen reader. */
 @Composable
 internal fun LatinText(text: String, modifier: Modifier = Modifier, style: TextStyle = LocalAppTextStyles.current.reading) {
-    Text(AnnotatedString(text, SpanStyle(localeList = LocaleList("la"))), style = style,
+    // Without «locl» off, EB Garamond would print every u as v once the text is marked as Latin.
+    Text(AnnotatedString(text, SpanStyle(localeList = LocaleList("la"))), style = style.copy(fontFeatureSettings = "'locl' 0"),
         color = LocalAppDesign.current.palette.textSecondary, modifier = modifier)
 }

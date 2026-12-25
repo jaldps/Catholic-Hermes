@@ -879,7 +879,7 @@ class FullAppScreenshotTest {
         fun back() { compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle() }
         fun await(tag: String) = compose.waitUntil(15_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
         when (destination) {
-            AppDestination.PRAYERS -> detail("latin_prayer") { reach("prayers_landing", "prayer_row_our_father"); tap("prayer_row_our_father"); await("prayer_latin"); tap("prayer_latin") }
+            AppDestination.PRAYERS -> detail("latin_prayer") { reach("prayers_landing", "prayer_row_our_father"); tap("prayer_row_our_father"); await("prayer_latin"); if (!com.example.ui.components.LatinChoice.of(compose.activity).shown) tap("prayer_latin") }
             AppDestination.ROSARY -> {
                 detail("latin_option") { tap("rosary_options_button"); tap("rosary_latin_toggle") }
                 compose.runOnUiThread { (org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.activity.ComponentDialog).onBackPressedDispatcher.onBackPressed() }
