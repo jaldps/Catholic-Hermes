@@ -93,11 +93,11 @@ internal class AmbienceLoop(
     fun finish() { ending = true }
 
     /** Where a long chant was left, in microseconds, so a pause does not send it back to the start. */
-    @Volatile var position = 0L
+    @Volatile var position = startAt
         private set
 
     /** One reading of the file, from [from] on; it hands out only the samples that belong to the loop. */
-    private inner class Pass(from: Long = 0) {
+    private inner class Pass(private val from: Long = 0) {
         private val extractor = MediaExtractor()
         private val codec: MediaCodec
         private val info = MediaCodec.BufferInfo()
@@ -138,7 +138,7 @@ internal class AmbienceLoop(
         fun next(): Int = primed?.also { primed = null } ?: decode()
 
         private fun decode(): Int {
-            if (over) { check(seam != null) { "no sound in ${track.file}" }; return -1 }
+            if (over) { check(seam != null || from > 0) { "no sound in ${track.file}" }; return -1 }
             if (!fed) {
                 val i = codec.dequeueInputBuffer(5_000)
                 if (i >= 0) {

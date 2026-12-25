@@ -75,8 +75,8 @@ object OratoryAmbience {
     /** Android holds our request, even if another app has the sound for the moment. */
     private var registered = false
     private var lowered = false
-    /** Where each chant was left. */
-    private val left = mutableMapOf<String, Long>()
+    /** The chant each channel was playing when it was paused, and where. */
+    private val left = mutableMapOf<String, Pair<AmbienceTrack, Long>>()
     private var stopAt = 0L
     private var waiting
         get() = _state.value.waiting
@@ -138,6 +138,9 @@ object OratoryAmbience {
         stopAt = if (millis > 0) SystemClock.elapsedRealtime() + millis else 0
         if (millis > 0) main.postDelayed(timeUp, millis)
     }
+
+    /** What is left of that time, 0 when there is none. */
+    val timeLeft get() = if (stopAt == 0L) 0 else (stopAt - SystemClock.elapsedRealtime()).coerceAtLeast(0)
 
     private val timeUp = Runnable { off() }
 
@@ -237,10 +240,12 @@ object OratoryAmbience {
         else if (!waiting && guests.isEmpty() && !askForFocus()) { pause(); return }
         val now = _state.value
         val play = wanted && !waiting && audible
-        if (play != noisyOn) {
-            noisyOn = play
+        // Also during a call or in the background: it must not come back through the speaker.
+        val listen = now.active && !now.paused
+        if (listen != noisyOn) {
+            noisyOn = listen
             runCatching {
-                if (play) ContextCompat.registerReceiver(app, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED)
+                if (listen) ContextCompat.registerReceiver(app, noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY), ContextCompat.RECEIVER_NOT_EXPORTED)
                 else app.unregisterReceiver(noisy)
             }
         }
@@ -251,12 +256,12 @@ object OratoryAmbience {
             if (current != null && current.track != track) {
                 current.finish(); loops -= name
                 // A pause keeps the place in a chant; turning it off or choosing another does not.
-                if (channel.active && AmbienceTrack.ALL[channel.track] == current.track) left[name] = current.position else left -= name
+                if (channel.active && AmbienceTrack.ALL[channel.track] == current.track) left[name] = current.track to current.position else left -= name
             } else if (!channel.active) left -= name
             if (track == null) continue
             val level = track.level(channel.volume) * duck
             loops[name]?.let { it.level = level } ?: run {
-                loops[name] = AmbienceLoop(app, track, attributes, level, left.remove(name) ?: 0) { failed ->
+                loops[name] = AmbienceLoop(app, track, attributes, level, left.remove(name)?.takeIf { it.first == track }?.second ?: 0) { failed ->
                     main.post {
                         if (loops[name] !== failed) return@post
                         loops -= name

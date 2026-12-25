@@ -233,6 +233,8 @@ class OratoryActivity : ComponentActivity() {
                 if (sound.candle.active) appendQueryParameter("candle", "${sound.candle.track}:${sound.candle.volume}")
                 if (sound.music.active) appendQueryParameter("music", "${sound.music.track}:${sound.music.volume}")
                 if (sound.active && !sound.sounding) appendQueryParameter("paused", "1")
+                // One second is the margin added below, so the page ends first.
+                (OratoryAmbience.timeLeft - 1000).takeIf { it > 0 }?.let { appendQueryParameter("until", it.toString()) }
                 appendQueryParameter("mini", if (OratoryAmbience.miniCandle.value) "1" else "0")
             }
         if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {

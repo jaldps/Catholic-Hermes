@@ -5,11 +5,11 @@ import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGesturesAfterLongPress
+import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsFocusedAsState
-import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -25,7 +25,9 @@ import androidx.compose.material.icons.outlined.Pause
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.State
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -50,7 +52,17 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChange
+import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -60,6 +72,8 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.IntOffset
@@ -82,6 +96,7 @@ import com.example.ui.theme.LocalAppDesign
 import com.example.ui.theme.LocalAppTextStyles
 import kotlin.math.roundToInt
 import kotlin.math.sin
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -94,7 +109,7 @@ private fun AppLanguage.say(es: String, en: String, pt: String) = when (this) {
  * side margin, so it covers no text; it can be dragged along either edge. A tap opens its controls.
  */
 @Composable
-fun MiniCandle(language: AppLanguage) {
+fun MiniCandle(language: AppLanguage, touch: MiniCandleTouch) {
     val sound by OratoryAmbience.state.collectAsState()
     val shown by OratoryAmbience.miniCandle.collectAsState()
     val failed by OratoryAmbience.failed.collectAsState()
@@ -109,7 +124,7 @@ fun MiniCandle(language: AppLanguage) {
             OratoryAmbience.failureTold()
         }
     }
-    if (shown && sound.active) CandleAtTheEdge(sound, language) { open = true }
+    if (shown && sound.active) CandleAtTheEdge(sound, language, touch) { open = true }
     if (open && sound.active) CandleSheet(sound, shown, language) { open = false }
 }
 
@@ -125,14 +140,14 @@ private fun rememberFlicker(still: Boolean): State<Float> = produceState(0f, sti
 }
 
 @Composable
-private fun CandleAtTheEdge(sound: AmbienceState, language: AppLanguage, onOpen: () -> Unit) {
+private fun CandleAtTheEdge(sound: AmbienceState, language: AppLanguage, touch: MiniCandleTouch, onOpen: () -> Unit) {
     val design = LocalAppDesign.current
     val place by OratoryAmbience.candlePlace.collectAsState()
     val safe = appSafeInsets()
     val haptics = LocalHapticFeedback.current
     val scope = rememberCoroutineScope()
     val flicker = rememberFlicker(design.reduceMotion || LocalInspectionMode.current || !sound.sounding)
-    BoxWithConstraints(Modifier.fillMaxSize().padding(start = safe.start, end = safe.end)) {
+    BoxWithConstraints(Modifier.fillMaxSize().padding(start = safe.start, end = safe.end), contentAlignment = AbsoluteAlignment.TopLeft) {
         val density = LocalDensity.current
         // Below the banner and its buttons; above the dock, or above a prayer's own bar where there is no dock.
         val highest = if (appIsLandscapePhone()) safe.top + 8.dp else BannerHeight + 8.dp
@@ -146,9 +161,9 @@ private fun CandleAtTheEdge(sound: AmbienceState, language: AppLanguage, onOpen:
         val resting by rememberUpdatedState(rest)
         val atLeft = held?.let { it.x < across / 2 } ?: place.start
         val still by rememberUpdatedState(design.reduceMotion)
-        val touch = remember { MutableInteractionSource() }
-        val pressed by touch.collectIsPressedAsState()
-        val focused by touch.collectIsFocusedAsState()
+        val settling = remember { mutableStateOf<Job?>(null) }
+        val focus = remember { MutableInteractionSource() }
+        val focused by focus.collectIsFocusedAsState()
         val paused = language.say("En pausa", "Paused", "Em pausa")
         val playing = language.say("Sonando", "Playing", "Tocando")
         val name = language.say("Velita de Mi oratorio", "My oratory candle", "Velinha do Meu oratório")
@@ -159,31 +174,35 @@ private fun CandleAtTheEdge(sound: AmbienceState, language: AppLanguage, onOpen:
         fun settle(from: Offset) {
             OratoryAmbience.placeCandle(CandlePlace(from.x < across / 2, ((from.y - top) / travel).coerceIn(0f, 1f)))
             if (still) { held = null; return }
-            scope.launch {
+            settling.value = scope.launch {
                 val to = if (from.x < across / 2) 0f else across
                 animate(from.x, to, animationSpec = spring(dampingRatio = 0.85f, stiffness = 500f)) { x, _ -> held = Offset(x.coerceIn(0f, across), from.y) }
                 held = null
             }
         }
+        SideEffect {
+            touch.onTap = onOpen
+            touch.onLift = { settling.value?.cancel(); haptics.performHapticFeedback(HapticFeedbackType.LongPress); held = resting }
+            touch.onMove = { delta -> held = held?.let { Offset((it.x + delta.x).coerceIn(0f, across), (it.y + delta.y).coerceIn(top, top + travel)) } }
+            touch.onDrop = { held?.let(::settle) }
+        }
+        DisposableEffect(touch) { onDispose { touch.candle = null } }
         Box(
             Modifier
                 .absoluteOffset { (held ?: rest).let { IntOffset(it.x.roundToInt(), it.y.roundToInt()) } }
                 .size(TouchWidth, TouchHeight)
                 .then(if (focused) Modifier.border(2.dp, design.palette.textPrimary, RoundedCornerShape(8.dp)) else Modifier)
-                .clickable(touch, null, onClickLabel = action, role = Role.Button, onClick = onOpen)
-                // After a long press only, so a scroll or the back gesture that begins here still works.
-                .pointerInput(across, top, travel) {
-                    detectDragGesturesAfterLongPress(
-                        onDragStart = { haptics.performHapticFeedback(HapticFeedbackType.LongPress); held = resting },
-                        onDragCancel = { held = null },
-                        onDragEnd = { held?.let(::settle) }
-                    ) { change, delta ->
-                        change.consume()
-                        held = held?.let { Offset((it.x + delta.x).coerceIn(0f, across), (it.y + delta.y).coerceIn(top, top + travel)) }
+                .onGloballyPositioned { touch.candle = it }
+                .onKeyEvent { event ->
+                    (event.key == Key.Enter || event.key == Key.DirectionCenter || event.key == Key.Spacebar).also {
+                        if (it && event.type == KeyEventType.KeyUp) onOpen()
                     }
                 }
+                .focusable(interactionSource = focus)
                 .semantics {
                     contentDescription = name
+                    role = Role.Button
+                    onClick(action) { onOpen(); true }
                     stateDescription = if (sound.sounding) playing else paused
                     fun move(label: String, to: () -> CandlePlace) = CustomAccessibilityAction(label) { OratoryAmbience.placeCandle(to()); true }
                     customActions = listOf(
@@ -197,11 +216,63 @@ private fun CandleAtTheEdge(sound: AmbienceState, language: AppLanguage, onOpen:
         ) {
             val inset = ((design.spacing.gutter - CandleWidth) / 2).coerceAtLeast(2.dp)
             val outline = if (design.isDark) Color(0xFFB98A2E) else Color(0xFF8A6417)
-            val scale = if (pressed || held != null) 1.15f else 1f
+            val scale = if (touch.pressed || held != null) 1.15f else 1f
             Canvas(Modifier.padding(horizontal = inset).size(CandleWidth, 44.dp).graphicsLayer { scaleX = scale; scaleY = scale }) {
                 candle(outline, lit = sound.sounding, flicker = flicker.value)
             }
         }
+    }
+}
+
+/** What the page's container needs to give the candle its touches; see [miniCandleTouch]. */
+class MiniCandleTouch {
+    internal var host: LayoutCoordinates? = null
+    internal var candle: LayoutCoordinates? = null
+    internal var pressed by mutableStateOf(false)
+    internal var onTap: () -> Unit = {}
+    internal var onLift: () -> Unit = {}
+    internal var onMove: (Offset) -> Unit = {}
+    internal var onDrop: () -> Unit = {}
+
+    internal fun holds(point: Offset): Boolean {
+        val here = host?.takeIf { it.isAttached } ?: return false
+        val there = candle?.takeIf { it.isAttached } ?: return false
+        return here.localBoundingBoxOf(there).contains(point)
+    }
+}
+
+/**
+ * Goes on the container that holds both the page and the candle. The container hears a touch before either of them:
+ * a tap opens the candle without opening the row below, a long press lifts it, and a scroll that begins on it is
+ * left to the page.
+ */
+fun Modifier.miniCandleTouch(touch: MiniCandleTouch): Modifier = onGloballyPositioned { touch.host = it }.pointerInput(touch) {
+    awaitEachGesture {
+        val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+        if (!touch.holds(down.position)) return@awaitEachGesture
+        down.consume()
+        touch.pressed = true
+        try {
+            var over = false
+            val quick = withTimeoutOrNull(viewConfiguration.longPressTimeoutMillis) {
+                while (!over) {
+                    val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id }
+                    if (change == null || (change.position - down.position).getDistance() > viewConfiguration.touchSlop) over = true
+                    else if (change.changedToUp()) { change.consume(); touch.onTap(); over = true }
+                }
+                true
+            }
+            if (quick != null) return@awaitEachGesture
+            touch.onLift()
+            try {
+                while (true) {
+                    val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break
+                    touch.onMove(change.positionChange())
+                    change.consume()
+                    if (!change.pressed) break
+                }
+            } finally { touch.onDrop() }
+        } finally { touch.pressed = false }
     }
 }
 
@@ -274,7 +345,9 @@ private fun CandleSheet(sound: AmbienceState, shown: Boolean, language: AppLangu
             }
             if (appIsLandscapePhone()) Row(side, horizontalArrangement = Arrangement.spacedBy(8.dp)) { off(Modifier.weight(1f)); oratory(Modifier.weight(1f)) }
             else { off(side); oratory(side) }
+            // Its own margin is 18 dp; with these it lines up with the rest.
             AppToggleRow(
+                modifier = Modifier.padding(horizontal = (design.spacing.gutter - 18.dp).coerceAtLeast(0.dp)),
                 title = language.say("Mostrar la velita", "Show the candle", "Mostrar a velinha"),
                 subtitle = language.say(
                     "Mantenla pulsada para moverla. Si la ocultas, el sonido sigue; vuelve a mostrarla en Mi oratorio, en Ambiente.",

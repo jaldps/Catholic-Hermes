@@ -40,6 +40,9 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.layout.layout
+import com.example.ui.components.MiniCandle
+import com.example.ui.components.MiniCandleTouch
+import com.example.ui.components.miniCandleTouch
 import com.example.ui.design.LocalScreenFrame
 import com.example.ui.design.ScreenFrame
 import androidx.compose.runtime.mutableIntStateOf
@@ -699,8 +702,9 @@ fun MainApp(
         // gets its own frame: a screen that calls AppEdgeToEdge() draws
         // from the top of the display to the bottom and pads itself with
         // those insets; any other screen is padded here.
+        val candleTouch = remember { MiniCandleTouch() }
         Box(
-            modifier = Modifier
+            modifier = Modifier.miniCandleTouch(candleTouch)
                 .fillMaxSize()
                 .clipToBounds()
         ) {
@@ -1321,7 +1325,7 @@ fun MainApp(
               }
               }
             }
-            com.example.ui.components.MiniCandle(currentLanguage)
+            MiniCandle(currentLanguage, candleTouch)
             if (current == AppDestination.BIBLE || current == AppDestination.CATECHISM ||
                 current == AppDestination.PRAYERS || current == AppDestination.BOOKMARKS) {
                 val readerClearance = when (current) {

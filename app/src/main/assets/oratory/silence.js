@@ -88,7 +88,9 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseSessio
 const pauseScene=window.pauseOratory;
 // Android calls this on pause; it has already let the screen sleep, so only the record changes here.
 window.pauseOratory=()=>{pauseSession();pauseScene();awakeNow=false};
-renderSession();
+// The time that was running when the oratory was left goes on.
+if(mixer.app&&Number(query.get('until'))>0){remaining=Number(query.get('until'));begin.onclick()}
+else renderSession();
 
 const panel=$('options');
 function scrollCue(){

@@ -34,6 +34,7 @@ const T={
  soundTitle:['Sonido','Sound','Som'],
  soundNote:['Cada visita empieza en silencio. Los dos sonidos pueden sonar juntos.','Every visit starts in silence. Both sounds can play together.','Cada visita começa em silêncio. Os dois sons podem tocar juntos.'],
  soundNoteApp:['Los dos sonidos pueden sonar juntos y siguen mientras usas la app.','Both sounds can play together, and they go on while you use the app.','Os dois sons podem tocar juntos e continuam enquanto você usa o app.'],
+ soundResume:['En pausa · Continuar','Paused · Resume','Em pausa · Continuar'],
  miniTitle:['Velita','Small candle','Velinha'],
  mini:['Mostrar una velita en la app','Show a small candle in the app','Mostrar uma velinha no app'],
  miniNote:['Aparece al borde mientras hay sonido. Tócala para pausarlo o apagarlo.','It appears at the edge while there is sound. Tap it to pause or turn it off.','Aparece na borda enquanto há som. Toque nela para pausar ou desligar.'],
@@ -606,13 +607,15 @@ $('mini').addEventListener('change',e=>{e.stopPropagation();window.OratorySound.
 function showSound(){
  for(const name of ['candle','music']){
   const s=mixer.state[name];
-  $(name+'Track').value=s.track;$(name+'On').checked=s.on&&s.track!=='none'&&!(mixer.app&&mixer.paused());$(name+'Volume').value=s.volume;
+  $(name+'Track').value=s.track;$(name+'On').checked=s.on&&s.track!=='none';$(name+'Volume').value=s.volume;
  }
+ $('soundResume').hidden=!(mixer.app&&mixer.paused()&&(mixer.state.candle.on||mixer.state.music.on));
  const on=voiceOn||mixer.anyOn();
  $('sound').setAttribute('aria-pressed',String(on));
  $('sound').setAttribute('aria-label',on?t('soundOff'):t('sound'));
  $('sound').title=$('sound').getAttribute('aria-label');
 }
+$('soundResume').onclick=()=>{mixer.resume();showSound()};
 function keepSound(name){prefs[name]={track:mixer.state[name].track,volume:mixer.state[name].volume};commit()}
 if(mixer.app)document.querySelector('[data-t=soundNote]').textContent=t('soundNoteApp');
 const FIRST={candle:'candle',music:'vidi'};

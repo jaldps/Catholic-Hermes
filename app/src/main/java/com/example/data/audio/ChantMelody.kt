@@ -142,6 +142,7 @@ class ChantMelodyPlayer(private val context: Context, private val scope: Corouti
         runCatching { context.unregisterReceiver(noisy) }
         @Suppress("DEPRECATION")
         if (Build.VERSION.SDK_INT >= 26) manager?.abandonAudioFocusRequest(focus!!) else manager?.abandonAudioFocus(focusListener)
+        OratoryAmbience.released()
     }
 
     companion object {
