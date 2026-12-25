@@ -2,6 +2,7 @@ package com.example.ui.screens
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Image
+import androidx.compose.material.icons.outlined.Map
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -68,6 +69,13 @@ internal fun FaithPathsEntry(
             leadingIcon = Icons.Outlined.Image,
             modifier = Modifier.testTag("study_paintings"),
             onClick = { onOpenTool(StudyTool.ART) }
+        )
+        AppListRow(
+            LocalizedText("Atlas bíblico", "Bible atlas", "Atlas bíblico").get(language),
+            subtitle = LocalizedText("Los lugares de la Biblia en el mapa", "The places of the Bible on the map", "Os lugares da Bíblia no mapa").get(language),
+            leadingIcon = Icons.Outlined.Map,
+            modifier = Modifier.testTag("study_atlas"),
+            onClick = { onOpenTool(StudyTool.ATLAS) }
         )
     }
     if (!expanded) return

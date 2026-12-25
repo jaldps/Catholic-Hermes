@@ -19,7 +19,6 @@ import com.example.data.models.ChurchSchismHistory
 import com.example.data.models.CommandmentExploration
 import com.example.data.models.DailyMassReading
 import com.example.data.models.DivineMercyStep
-import com.example.data.models.GregorianChantItem
 import com.example.data.models.MarianApparition
 import com.example.data.models.NearbyParish
 import com.example.data.models.Novena
@@ -761,7 +760,6 @@ class CatholicDataRepository(
     val sinTheology: SinTheologyExplanation get() = DoctrineAndSpiritualData.sinTheology
 
     // Spiritual Life & Additions
-    val gregorianChants: List<GregorianChantItem> get() = DoctrineAndSpiritualData.gregorianChants
     val viaCrucisStations: List<ViaCrucisStation> get() = DoctrineAndSpiritualData.viaCrucisStations
     val triviaQuestions: List<TriviaQuestion> get() = DoctrineAndSpiritualData.triviaQuestions
     val nearbyParishes: List<NearbyParish> get() = DoctrineAndSpiritualData.nearbyParishes

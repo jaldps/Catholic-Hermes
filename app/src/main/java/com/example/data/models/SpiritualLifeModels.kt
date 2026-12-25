@@ -54,13 +54,3 @@ data class ViaCrucisStation(
     val meditation: LocalizedText,
     val prayer: LocalizedText
 )
-
-data class GregorianChantItem(
-    val id: String,
-    val title: String,
-    val liturgicalSeason: LocalizedText,
-    val description: LocalizedText,
-    val latinLyrics: String,
-    val translatedLyrics: LocalizedText,
-    val pitchBaseHz: Float = 220f
-)

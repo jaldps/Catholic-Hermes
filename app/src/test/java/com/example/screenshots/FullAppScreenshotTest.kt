@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.ui.test.hasText
@@ -859,7 +860,12 @@ class FullAppScreenshotTest {
     /** Capture only: Latin beside the prayers, Bible topics and praying with the paintings. */
     private fun newPieces(destination: AppDestination, language: AppLanguage, landscape: Boolean, detail: (String, () -> Unit) -> Unit) {
         fun settle() { compose.waitForIdle(); Thread.sleep(700); compose.waitForIdle() }
-        fun tap(tag: String) { compose.onAllNodesWithTag(tag)[0].performSemanticsAction(SemanticsActions.OnClick); settle() }
+        fun tap(tag: String) { 
+            val node = compose.onAllNodesWithTag(tag)[0]
+            // Rows carry their tag outside the pressable part.
+            if (SemanticsActions.OnClick in node.fetchSemanticsNode().config) node.performSemanticsAction(SemanticsActions.OnClick) else node.performClick()
+            settle()
+        }
         fun reach(list: String, tag: String) { compose.onNodeWithTag(list).performScrollToNode(hasTestTag(tag)); settle() }
         fun back() { compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle() }
         fun await(tag: String) = compose.waitUntil(15_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
@@ -880,6 +886,23 @@ class FullAppScreenshotTest {
                 detail("painting") { reach("painting_index", "painting_joyful_2_visitation"); tap("painting_joyful_2_visitation"); await("painting_card"); settle() }
                 detail("painting_detail") { tap("painting_step_2") }
                 detail("painting_last") { tap("painting_step_3") }
+                back(); back()
+                detail("atlas") { reach("study_overview_page", "study_atlas"); tap("study_atlas"); await("atlas_read"); settle() }
+                detail("atlas_near") { repeat(2) { tap("atlas_zoom_in") } }
+                if (!landscape) detail("atlas_card") { reach("atlas_page", "atlas_search") }
+                detail("atlas_paul") {
+                    if (!landscape) compose.onNodeWithTag("atlas_page").performScrollToIndex(0)
+                    settle(); tap("atlas_filter_1"); tap("atlas_journey_1"); settle()
+                }
+                if (!landscape) detail("atlas_paul_card") { reach("atlas_page", "atlas_search") }
+                if (!landscape) compose.onNodeWithTag("atlas_page").performScrollToIndex(0)
+                detail("atlas_all") { settle(); tap("atlas_filter_2"); repeat(3) { tap("atlas_zoom_out") } }
+                detail("atlas_list") { reach("atlas_page", "atlas_search"); tap("atlas_search"); await("atlas_index"); settle() }
+                detail("atlas_open") {
+                    compose.onNodeWithTag("atlas_query").performTextInput("betlehem"); settle()
+                    tap("atlas_row_a112427"); await("atlas_read"); settle()
+                }
+                detail("atlas_passages") { reach("atlas_page", "atlas_place"); tap("atlas_more"); settle() }
             }
             AppDestination.MY_PATH -> {
                 fun type(tag: String, text: String) { compose.onNodeWithTag(tag).performTextInput(text); compose.waitForIdle() }
@@ -903,6 +926,15 @@ class FullAppScreenshotTest {
                     if (!landscape) { compose.onNodeWithTag("bouquet_page").performScrollToIndex(0); settle() }
                 }
                 detail("bouquet_card") { if (!landscape) reach("bouquet_page", "bouquet_card"); tap("bouquet_card"); await("bouquet_card_picture"); settle() }
+                back(); back(); back()
+                detail("chant_list") {
+                    await("my_path_screen"); reach("my_path_screen", "my_path_section_practices"); tap("my_path_section_practices"); settle()
+                    compose.onAllNodesWithText("Canto gregoriano", useUnmergedTree = true)[0].performClick(); await("chant_salve_regina"); settle()
+                }
+                detail("chant_salve") { tap("chant_salve_regina"); await("chant_melody"); settle() }
+                detail("chant_score") { reach("chant_page", "chant_stanza_0") }
+                back()
+                detail("chant_veni") { reach("chant_list", "chant_veni_creator"); tap("chant_veni_creator"); await("chant_melody"); settle(); reach("chant_page", "chant_stanza_1") }
             }
             else -> Unit
         }

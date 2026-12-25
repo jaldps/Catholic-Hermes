@@ -107,7 +107,6 @@ import com.example.data.audio.LiturgicalTtsManager
 import com.example.data.local.JournalEntryEntity
 import com.example.data.local.SanctaFidesDao
 import com.example.data.models.AppLanguage
-import com.example.data.models.GregorianChantItem
 import com.example.data.models.TriviaQuestion
 import com.example.data.models.ViaCrucisStation
 import com.example.data.repository.CatholicDataRepository
@@ -228,10 +227,6 @@ private fun relativeDate(timestamp: Long, language: AppLanguage): String {
     )
 }
 
-/** The title without a trailing "(Canto Gregoriano Simple)" style parenthetical. */
-private fun chantDisplayTitle(title: String): String =
-    title.replace(Regex("""\s*\([^)]*\)\s*$"""), "").ifBlank { title }
-
 /** "I Estación: Jesús es condenado" → "Jesús es condenado" (the page numbers it). */
 private fun stationDisplayTitle(title: String): String =
     if (": " in title) title.substringAfter(": ").ifBlank { title } else title
@@ -310,7 +305,6 @@ fun SpiritualLifeScreen(
     // Audio: the voice is global, but each page shows "stop" only for what it started.
     val isPlayingAudio by ttsManager.isPlaying.collectAsState()
     var playingSource by remember { mutableStateOf<String?>(null) }
-    var selectedChantId by rememberSaveable { mutableStateOf(repository.gregorianChants.firstOrNull()?.id) }
     // Another page or leaving the screen ends the narration (and its notification).
     DisposableEffect(page) { onDispose { ttsManager.stop() } }
 
@@ -372,25 +366,15 @@ fun SpiritualLifeScreen(
                     }
                 )
 
-                PAGE_CHANT -> ChantPage(
-                    chants = repository.gregorianChants,
-                    selectedChantId = selectedChantId,
-                    playingChantId = if (isPlayingAudio) playingSource?.removePrefix("chant:")
-                        ?.takeIf { playingSource?.startsWith("chant:") == true } else null,
+                PAGE_CHANT -> ChantScreen(
                     language = currentLanguage,
-                    onSelect = { chant ->
-                        selectedChantId = if (selectedChantId == chant.id) null else chant.id
+                    readingId = if (isPlayingAudio) playingSource?.takeIf { it.startsWith("chant:") }?.removePrefix("chant:") else null,
+                    onRead = { chant ->
+                        if (isPlayingAudio) ttsManager.stop()
+                        playingSource = "chant:${chant.id}"
+                        ttsManager.speakSingle(chant.latin, title = chant.title)
                     },
-                    onTogglePlayback = { chant ->
-                        selectedChantId = chant.id
-                        if (isPlayingAudio && playingSource == "chant:${chant.id}") {
-                            ttsManager.stop()
-                        } else {
-                            if (isPlayingAudio) ttsManager.stop()
-                            playingSource = "chant:${chant.id}"
-                            ttsManager.speakSingle(chant.latinLyrics, title = chant.title)
-                        }
-                    }
+                    onStopReading = { ttsManager.stop() }
                 )
 
                 else -> SpiritualHub(
@@ -548,7 +532,7 @@ private fun SpiritualHub(
         Practice(language.pick("Preguntas de fe", "Faith quiz", "Perguntas de fé"), Icons.Outlined.Quiz, PAGE_QUIZ,
             language.pick("Preguntas para repasar la fe", "Questions to review the faith", "Perguntas para rever a fé")),
         Practice(language.pick("Canto gregoriano", "Gregorian chant", "Canto gregoriano"), Icons.Outlined.MusicNote, PAGE_CHANT,
-            language.pick("Cantos para escuchar", "Chants to listen to", "Cantos para ouvir"))
+            language.pick("Partitura, melodía y letra", "Notation, melody and words", "Partitura, melodia e letra"))
     )
 
     val showJournal = focus != SpiritualFocus.PRACTICES
@@ -1793,146 +1777,5 @@ private fun TransportGlyph(
         contentAlignment = Alignment.Center
     ) {
         Icon(icon, null, tint = if (onClick != null) p.textPrimary else p.inkQuiet, modifier = Modifier.size(26.dp))
-    }
-}
-
-// --------------------------------------------------------------------- chant
-
-@Composable
-private fun ChantPage(
-    chants: List<GregorianChantItem>,
-    selectedChantId: String?,
-    playingChantId: String?,
-    language: AppLanguage,
-    onSelect: (GregorianChantItem) -> Unit,
-    onTogglePlayback: (GregorianChantItem) -> Unit
-) {
-    val design = LocalAppDesign.current
-    val dock = appDockInset()
-    val hero = rememberFirstAsset("heroes/lumen/chant.jpg", "heroes/lumen/spiritual.jpg")
-    val title = language.pick("Canto gregoriano", "Gregorian chant", "Canto gregoriano")
-    AppInlineTitle(title)
-
-    LazyColumn(
-        Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(bottom = dock + 24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        item(key = "chant_header") {
-            AppDetailHeader(
-                title = title,
-                assetPath = hero,
-                meta = if (chants.isEmpty()) null else language.pick(
-                    "${chants.size} ${if (chants.size == 1) "canto" else "cantos"}",
-                    "${chants.size} ${if (chants.size == 1) "chant" else "chants"}",
-                    "${chants.size} ${if (chants.size == 1) "canto" else "cantos"}"
-                ),
-                imageHeight = 180.dp
-            )
-        }
-        if (chants.isEmpty()) {
-            item(key = "chant_empty") {
-                AppEmptyState(
-                    title = language.pick("Sin cantos", "No chants", "Sem cantos"),
-                    body = language.pick(
-                        "El repertorio no está disponible.",
-                        "The repertoire is not available.",
-                        "O repertório não está disponível."
-                    ),
-                    icon = Icons.Outlined.MusicNote
-                )
-            }
-        } else {
-            items(chants, key = { it.id }) { chant ->
-                ChantCard(
-                    chant = chant,
-                    expanded = chant.id == selectedChantId,
-                    playing = chant.id == playingChantId,
-                    language = language,
-                    onSelect = { onSelect(chant) },
-                    onTogglePlayback = { onTogglePlayback(chant) },
-                    modifier = Modifier.padding(horizontal = design.spacing.gutter)
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun ChantCard(
-    chant: GregorianChantItem,
-    expanded: Boolean,
-    playing: Boolean,
-    language: AppLanguage,
-    onSelect: () -> Unit,
-    onTogglePlayback: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val design = LocalAppDesign.current
-    val p = design.palette
-    val styles = LocalAppTextStyles.current
-    val name = chantDisplayTitle(chant.title)
-    val turn = if (expanded) 90f else 0f
-    AppGlassSurface(
-        modifier = modifier.fillMaxWidth(),
-        onClick = onSelect,
-        contentPadding = PaddingValues(design.spacing.cardPadding)
-    ) {
-        Column(
-            Modifier.semantics {
-                stateDescription = if (expanded) language.pick("Expandida", "Expanded", "Expandida")
-                else language.pick("Contraída", "Collapsed", "Recolhida")
-            }
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Outlined.MusicNote, null, tint = p.textPrimary, modifier = Modifier.size(24.dp))
-                Spacer(Modifier.width(14.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(name, style = styles.headline, color = p.textPrimary)
-                    Spacer(Modifier.height(2.dp))
-                    Text(chant.liturgicalSeason.get(language), style = styles.footnote, color = p.textSecondary)
-                }
-                Spacer(Modifier.width(12.dp))
-                AppRoundPlayButton(
-                    playing = playing,
-                    onClick = onTogglePlayback,
-                    contentDescription = if (playing) language.pick("Detener", "Stop", "Parar")
-                    else language.pick("Leer letra latina de $name · voz sintética", "Read Latin lyrics of $name · synthetic voice", "Ler letra latina de $name · voz sintética")
-                )
-            }
-            Spacer(Modifier.height(12.dp))
-            Text(chant.description.get(language), style = styles.subhead, color = p.textSecondary)
-            Spacer(Modifier.height(8.dp))
-            Text(
-                language.pick("Lectura de la letra latina con voz sintética; no es canto grabado.", "Latin lyrics read by a synthetic voice; this is not recorded singing.", "Leitura da letra latina com voz sintética; não é canto gravado."),
-                style = styles.footnote,
-                color = p.textSecondary
-            )
-            Spacer(Modifier.height(14.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    language.pick("Letra y traducción", "Lyrics and translation", "Letra e tradução"),
-                    style = styles.footnote.copy(fontWeight = FontWeight.Medium),
-                    color = p.textPrimary,
-                    modifier = Modifier.weight(1f)
-                )
-                AppChevron(Modifier.graphicsLayer { rotationZ = turn })
-            }
-            AnimatedVisibility(
-                visible = expanded,
-                enter = expandVertically(tween(design.motion.mediumMillis)) + fadeIn(tween(design.motion.mediumMillis)),
-                exit = shrinkVertically(tween(design.motion.fastMillis)) + fadeOut(tween(design.motion.fastMillis))
-            ) {
-                Column(Modifier.padding(top = 16.dp)) {
-                    Text(language.pick("Latín", "Latin", "Latim"), style = styles.eyebrow, color = p.textSecondary)
-                    Spacer(Modifier.height(6.dp))
-                    Text(chant.latinLyrics, style = styles.reading, color = p.textPrimary)
-                    Spacer(Modifier.height(18.dp))
-                    Text(language.pick("Traducción", "Translation", "Tradução"), style = styles.eyebrow, color = p.textSecondary)
-                    Spacer(Modifier.height(6.dp))
-                    Text(chant.translatedLyrics.get(language), style = styles.reading, color = p.textSecondary)
-                }
-            }
-        }
     }
 }

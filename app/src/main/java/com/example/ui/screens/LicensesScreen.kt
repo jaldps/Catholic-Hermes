@@ -10,6 +10,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Collections
+import androidx.compose.material.icons.outlined.Map
+import androidx.compose.material.icons.outlined.MusicNote
 import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material3.Text
@@ -49,7 +51,9 @@ private enum class FontLicense(val title: String, val asset: String, val license
     CINZEL("Cinzel", "OFL-Cinzel.txt"),
     ROBOTO("Roboto", "OFL-Roboto.txt"),
     /** Not a font: the martyrology and the Latin of the «O» antiphons. Listed under «Otros créditos». */
-    DIVINUM_OFFICIUM("Divinum Officium", "divinum-officium-MIT.txt", "MIT License")
+    DIVINUM_OFFICIUM("Divinum Officium", "divinum-officium-MIT.txt", "MIT License"),
+    /** The square notes of the chant pages. */
+    EXSURGE("exsurge", "exsurge-MIT.txt", "MIT License")
 }
 
 /** A licence text as shown: rule lines become dividers and hard-wrapped lines rejoin (presentation only). */
@@ -116,7 +120,7 @@ fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit)
                     }
                     item(key = "fonts") {
                         AppListGroup {
-                            FontLicense.entries.filter { it != FontLicense.DIVINUM_OFFICIUM }.forEach { font ->
+                            FontLicense.entries.filter { it != FontLicense.DIVINUM_OFFICIUM && it != FontLicense.EXSURGE }.forEach { font ->
                                 AppListRow(
                                     title = font.title,
                                     subtitle = "SIL Open Font License 1.1",
@@ -164,10 +168,50 @@ fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit)
                             )
                             AppListRow(
                                 title = FontLicense.DIVINUM_OFFICIUM.title,
-                                subtitle = pick("Martirologio y latín de oraciones y antífonas · MIT", "Martyrology and Latin of prayers and antiphons · MIT", "Martirológio e latim de orações e antífonas · MIT"),
+                                subtitle = pick("Martirologio, latín de oraciones y antífonas, y cantos · MIT", "Martyrology, Latin of prayers and antiphons, and chants · MIT", "Martirológio, latim de orações e antífonas, e cantos · MIT"),
                                 leadingIcon = AppIcons.pair(AppIconSlot.PRAYERS).first,
                                 onClick = { selected = FontLicense.DIVINUM_OFFICIUM.name },
                                 modifier = Modifier.testTag("license_divinum_officium")
+                            )
+                            AppListRow(
+                                title = "exsurge",
+                                subtitle = pick("Notas cuadradas del canto gregoriano · MIT", "Square notes of the Gregorian chant · MIT", "Notas quadradas do canto gregoriano · MIT"),
+                                leadingIcon = Icons.Outlined.MusicNote,
+                                onClick = { selected = FontLicense.EXSURGE.name },
+                                modifier = Modifier.testTag("license_exsurge")
+                            )
+                            AppListRow(
+                                title = "Christian Pure · OpenBible.info",
+                                subtitle = pick(
+                                    "Lugares del Atlas bíblico · CC BY 4.0 · Adaptados; quince lugares añadidos por la app",
+                                    "Places of the Bible atlas · CC BY 4.0 · Adapted; fifteen places added by the app",
+                                    "Lugares do Atlas bíblico · CC BY 4.0 · Adaptados; quinze lugares acrescentados pelo app"
+                                ),
+                                leadingIcon = Icons.Outlined.Map,
+                                onClick = { runCatching { uriHandler.openUri("https://www.openbible.info/geo/") } },
+                                modifier = Modifier.testTag("licenses_atlas_places")
+                            )
+                            AppListRow(
+                                title = "Itiner-e",
+                                subtitle = pick(
+                                    "Vías romanas de los viajes de Pablo · Brughmans, Pažout, de Soto y Bjerregaard Vahlstrup · CC BY 4.0 · Adaptadas",
+                                    "Roman roads of Paul's journeys · Brughmans, Pažout, de Soto and Bjerregaard Vahlstrup · CC BY 4.0 · Adapted",
+                                    "Vias romanas das viagens de Paulo · Brughmans, Pažout, de Soto e Bjerregaard Vahlstrup · CC BY 4.0 · Adaptadas"
+                                ),
+                                leadingIcon = Icons.Outlined.Map,
+                                onClick = { runCatching { uriHandler.openUri("https://doi.org/10.5281/zenodo.17122148") } },
+                                modifier = Modifier.testTag("licenses_atlas_roads")
+                            )
+                            AppListRow(
+                                title = "Natural Earth",
+                                subtitle = pick(
+                                    "Costas, ríos y lagos del Atlas · Dominio público",
+                                    "Coasts, rivers and lakes of the atlas · Public domain",
+                                    "Costas, rios e lagos do Atlas · Domínio público"
+                                ),
+                                leadingIcon = Icons.Outlined.Map,
+                                onClick = { runCatching { uriHandler.openUri("https://www.naturalearthdata.com/") } },
+                                modifier = Modifier.testTag("licenses_atlas_map")
                             )
                             AppListRow(
                                 title = "Open-Meteo · GeoNames",

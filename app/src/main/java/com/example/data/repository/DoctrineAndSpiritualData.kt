@@ -6,7 +6,6 @@ import com.example.data.models.ChurchPrecept
 import com.example.data.models.CommandmentExploration
 import com.example.data.models.FaithCourse
 import com.example.data.models.FaithCourseDay
-import com.example.data.models.GregorianChantItem
 import com.example.data.models.LocalizedText
 import com.example.data.models.NearbyParish
 import com.example.data.models.SinTheologyExplanation
@@ -245,33 +244,6 @@ object DoctrineAndSpiritualData {
             "Pasos para una Santa Confesión:\n1. Haz un examen de conciencia sincero y razonable a la luz de la Palabra de Dios, sin reconstruir cada detalle sin fin.\n2. Arrepiéntete sinceramente y confía en la misericordia de Dios.\n3. Ten el firme propósito de enmendarte.\n4. Di al sacerdote los pecados graves que recuerdes, según su especie y número, sin ocultarlos deliberadamente. Puedes empezar: «Padre, necesito ayuda para confesarme». El sacerdote te orientará y te dará la absolución si estás debidamente dispuesto. Un olvido sincero no equivale a ocultar un pecado; si después recuerdas un pecado grave, menciónalo en la próxima confesión.\n5. Cumple la penitencia recibida y repara el daño en lo posible.\nEste examen prepara el sacramento; no es lo mismo que el examen diario de oración. Si persisten los escrúpulos o la necesidad de revisar repetidamente, busca el acompañamiento estable de un confesor. Esta app no determina tu culpabilidad (CEC 1454–1460; Código de Derecho Canónico, can. 988).",
             "Steps to a Fruitful Confession:\n1. Make a sincere, reasonable examination of conscience in the light of God's Word, without endlessly reconstructing every detail.\n2. Be sincerely sorry and trust in God's mercy.\n3. Resolve firmly to amend your life.\n4. Tell the priest the grave sins you remember, in kind and number, without deliberately concealing them. You can begin: 'Father, I need help making my confession.' The priest will guide you and give absolution if you are properly disposed. An honest omission is not deliberate concealment; if you later remember a grave sin, mention it at your next confession.\n5. Fulfil the penance given and repair harm where possible.\nThis examination prepares for the sacrament; it differs from the daily prayer examen. If scruples or the urge to check repeatedly persist, seek steady guidance from a confessor. This app does not determine your culpability (CCC 1454–1460; Code of Canon Law, can. 988).",
             "Passos para uma Boa Confissão:\n1. Faça um exame de consciência sincero e razoável à luz da Palavra de Deus, sem reconstruir cada detalhe sem fim.\n2. Arrependa-se sinceramente e confie na misericórdia de Deus.\n3. Tenha o firme propósito de emenda.\n4. Diga ao sacerdote os pecados graves de que se lembra, segundo a espécie e o número, sem os ocultar deliberadamente. Pode começar: 'Padre, preciso de ajuda para me confessar'. O sacerdote orientará você e dará a absolvição se estiver devidamente disposto. Um esquecimento sincero não é ocultação deliberada; se depois recordar um pecado grave, mencione-o na próxima confissão.\n5. Cumpra a penitência recebida e repare o dano na medida do possível.\nEste exame prepara o sacramento; é diferente do exame diário de oração. Se persistirem os escrúpulos ou a necessidade de rever tudo repetidamente, procure o acompanhamento estável de um confessor. Este app não determina a sua culpabilidade (CIC 1454–1460; Código de Direito Canônico, cân. 988)."
-        )
-    )
-
-    val gregorianChants: List<GregorianChantItem> = listOf(
-        GregorianChantItem(
-            id = "salve_regina",
-            title = "Salve Regina (Canto Gregoriano Simple)",
-            liturgicalSeason = LocalizedText("Tiempo Ordinario / Todo el año", "Ordinary Time / Year-round", "Tempo Comum"),
-            description = LocalizedText("La más venerable antífona mariana de la liturgia latina.", "The timeless Marian chant sung at Compline.", "A mais sublime antífona mariana entoada no fim do dia."),
-            latinLyrics = "Salve, Regína, Mater misericórdiae;\nvita, dulcédo, et spes nostra, salve.\nAd te clamámus, éxsules fílii Hevae;\nad te suspirámus, geméntes et flentes\nin hac lacrimárum valle.\nEia ergo, advocáta nostra,\nillos tuos misericórdes óculos ad nos convérte;\net Jesum, benedíctum fructum ventris tui,\nnobis post hoc exsílium osténde.\nO clemens, o pia, o dulcis Virgo María.",
-            translatedLyrics = LocalizedText(
-                "Dios te salve, Reina y Madre de misericordia, vida, dulzura y esperanza nuestra, Dios te salve. A ti clamamos los desterrados hijos de Eva; a ti suspiramos, gimiendo y llorando en este valle de lágrimas. Ea, pues, Señora, abogada nuestra, vuelve a nosotros esos tus ojos misericordiosos; y después de este destierro muéstranos a Jesús, fruto bendito de tu vientre. ¡Oh clementísima, oh piadosa, oh dulce Virgen María!",
-                "Hail, holy Queen, Mother of Mercy, our life, our sweetness and our hope! To thee do we cry, poor banished children of Eve; to thee do we send up our sighs, mourning and weeping in this valley of tears. Turn then, most gracious advocate, thine eyes of mercy toward us; and after this our exile, show unto us the blessed fruit of thy womb, Jesus. O clement, O loving, O sweet Virgin Mary!",
-                "Salve, Rainha, Mãe de misericórdia, vida, doçura e esperança nossa, salve! A vós bradamos os degredados filhos de Eva. A vós suspiramos, gemendo e chorando neste vale de lágrimas. Eia, pois, advogada nossa, esses vossos olhos misericordiosos a nós volvei, e depois deste desterro mostrai-nos Jesus, bendito fruto do vosso ventre, ó clemente, ó piedosa, ó doce sempre Virgem Maria!"
-            )
-        ),
-        GregorianChantItem(
-            id = "tantum_ergo",
-            title = "Tantum Ergo Sacramentum",
-            liturgicalSeason = LocalizedText("Adoración Eucarística y Bendición", "Eucharistic Adoration and Benediction", "Adoração ao Santíssimo"),
-            description = LocalizedText("Compuesto por Santo Tomás de Aquino para la fiesta de Corpus Christi.", "Hymn by St. Thomas Aquinas sung before Eucharistic Benediction.", "Hino eucarístico de São Tomás de Aquino para a Bênção solene."),
-            latinLyrics = "Tantum ergo Sacraméntum\nvenerémur cérnui:\net antíquum documéntum\nnovo cedat rítui:\npræstet fides suppleméntum\nsénsuum deféctui.\n\nGenitóri, Genitóque\nlaus et iubilátio,\nsalus, honor, virtus quoque\nsit et benedíctio:\nprocedénti ab utróque\ncompar sit laudátio. Amen.",
-            translatedLyrics = LocalizedText(
-                "Adoremos reverentes tan grande Sacramento, y la antigua alianza ceda el paso al nuevo rito; supla la fe lo que los sentidos no alcanzan a percibir. Al Padre y al Hijo sean la alabanza, el honor, la gloria, la bendición y el poder; y al que procede de ambos sea dada igual gloria. Amén.",
-                "Down in adoration falling, this great Sacrament we hail; over ancient forms departing, newer rites of grace prevail; faith for all defects supplying, where the feeble senses fail. To the everlasting Father, and the Son who reigns on high, with the Holy Spirit proceeding, be all honor, praise and might. Amen.",
-                "Tão sublime sacramento adoremos nós aqui; pois o Antigo Testamento deu ao Novo o seu lugar. Venha a fé por suplemento os sentidos completar. Ao eterno Pai cantemos e a Jesus o Salvador; ao Espírito exaltemos, na Trindade eterno amor. Amém."
-            )
         )
     )
 

@@ -86,8 +86,13 @@ private fun AppLanguage.pick(es: String, en: String, pt: String) = when (this) {
 internal object StudyTool {
     const val TOPICS = "tool:topics"
     const val ART = "tool:art"
+    const val ATLAS = "tool:atlas"
+    const val ATLAS_LIST = "tool:atlas:list"
     fun isTool(route: String?) = route != null && route.startsWith("tool:")
-    fun parent(route: String): String? = route.split(':').let { if (it.size > 2) it.take(2).joinToString(":") else null }
+    fun parent(route: String): String? = route.split(':').let {
+        // A place is a state of the map, not a page above it; only the list of places goes back to the map.
+        if (it.size > 2 && (it[1] != "atlas" || route == ATLAS_LIST)) it.take(2).joinToString(":") else null
+    }
 }
 
 internal typealias OpenStudyBible = (bookId: String, chapter: Int, verse: Int?, returnTo: String) -> Unit
@@ -104,6 +109,10 @@ internal fun StudyToolScreen(
     val guides = remember(context) { StudyGuides { context.assets.open(it) } }
     val parts = route.split(':')
     AppBackHandler { onRoute(StudyTool.parent(route)) }
+    if (parts[1] == "atlas") {
+        AtlasScreen(parts.getOrNull(2), repository, language, onOpenBible, listing = route == StudyTool.ATLAS_LIST, onRoute = onRoute)
+        return
+    }
     val list = rememberIoContent("study_guides") { guides.topics to guides.paintings }
     val (topics, paintings) = list.data ?: return
     val place = parts.getOrNull(3)?.toIntOrNull() ?: 0
