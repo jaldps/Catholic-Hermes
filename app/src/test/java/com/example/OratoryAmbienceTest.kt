@@ -1,0 +1,59 @@
+package com.example
+
+import com.example.data.audio.AmbienceChannel
+import com.example.data.audio.AmbienceTrack
+import com.example.data.audio.LoopSeam
+import com.example.data.audio.OratoryAmbience
+import kotlin.math.PI
+import kotlin.math.abs
+import kotlin.math.sin
+import org.junit.After
+import org.junit.Assert.*
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34])
+class OratoryAmbienceTest {
+    @After fun silence() = OratoryAmbience.off()
+
+    /** A steady tone cut into two loops keeps its shape across the seam, whatever the size of the decoder's pieces. */
+    @Test fun theSeamHasNoClick() {
+        val rate = 8000
+        for (track in AmbienceTrack.ALL.values.filter { it.period != null }) {
+            val period = (track.period!! * rate).toLong()
+            // A whole number of cycles per loop, as in the rendered pieces.
+            val cycles = period / 40
+            val source = ShortArray(((track.offset + track.period + 1) * rate).toInt()) { (8000 * sin(2 * PI * cycles * it / period)).toInt().toShort() }
+            val loop = ArrayList<Short>()
+            val seam = LoopSeam(track, rate, 1)
+            var at = 0
+            while (!seam.finished) {
+                val piece = source.copyOfRange(at, minOf(source.size, at + 1153)); at += piece.size
+                val kept = seam.take(piece, piece.size)
+                for (i in 0 until kept) loop += piece[i]
+            }
+            assertEquals(track.file, period, loop.size.toLong())
+            // The largest step of that tone, with room for the louder middle of an equal-power blend.
+            val step = 8000 * 2 * PI / 40 * 1.5
+            val twice = loop.takeLast(2 * rate) + loop.take(rate)
+            twice.zipWithNext { a, b -> assertTrue("${track.file}: $a $b", abs(a - b) < step) }
+        }
+    }
+
+    @Test fun pausingKeepsTheChoiceAndTurningOffForgetsIt() {
+        OratoryAmbience.set("music", AmbienceChannel("vidi", 45, true))
+        assertTrue(OratoryAmbience.state.value.sounding)
+        OratoryAmbience.pause()
+        assertTrue(OratoryAmbience.state.value.active); assertFalse(OratoryAmbience.state.value.sounding)
+        // A volume change does not break the pause; a new sound does.
+        OratoryAmbience.set("music", AmbienceChannel("vidi", 30, true))
+        assertTrue(OratoryAmbience.state.value.paused)
+        OratoryAmbience.set("candle", AmbienceChannel("candle", 60, true))
+        assertTrue(OratoryAmbience.state.value.sounding)
+        OratoryAmbience.off()
+        assertFalse(OratoryAmbience.state.value.active)
+    }
+}

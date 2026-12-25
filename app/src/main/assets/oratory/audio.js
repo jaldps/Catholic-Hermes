@@ -175,7 +175,36 @@
    audioState:()=>ac?ac.state:null
   };
  }
- const api={TRACKS,RELEASE_AFTER,KEEP_PREVIOUS,loopify,createMixer};
+ // The same mixer kept by the app: the sound outlives this page. post() receives «channel:track:volume:0|1».
+ function createAppMixer(post){
+  const state={candle:{track:'candle',volume:60,on:false},music:{track:'none',volume:45,on:false}};
+  const audible={candle:true,music:true},sent={};
+  function send(name){
+   const s=state[name],on=s.on&&audible[name]&&!!TRACKS[s.track];
+   const text=[name,s.track,s.volume,on?1:0].join(':');
+   if(on||sent[name])post(text);
+   sent[name]=on;
+   return Promise.resolve();
+  }
+  return {
+   state,app:true,
+   get:name=>({...state[name]}),
+   set(name,patch){
+    const s=state[name];
+    for(const k of ['track','volume','on'])if(k in patch)s[k]=patch[k];
+    if(!TRACKS[s.track])s.track='none';
+    return send(name);
+   },
+   setAudible(on){audible.candle=!!on;return send('candle')},
+   anyOn:()=>['candle','music'].some(name=>state[name].on&&state[name].track!=='none'),
+   playing:name=>sent[name]?state[name].track:null,
+   silenceAll(){state.candle.on=false;state.music.on=false;return Promise.all([send('candle'),send('music')])},
+   // The app already plays these when the page opens.
+   adopt(name,track,volume){Object.assign(state[name],{track,volume,on:true});sent[name]=true},
+   loaded:()=>undefined,audioState:()=>null
+  };
+ }
+ const api={TRACKS,createAppMixer,RELEASE_AFTER,KEEP_PREVIOUS,loopify,createMixer};
  if(typeof module==='object'&&module.exports)module.exports=api;
  root.OratoryAudio=api;
 })(typeof window==='object'?window:globalThis);

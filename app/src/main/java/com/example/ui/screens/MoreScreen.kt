@@ -382,13 +382,15 @@ internal fun OratoryCard(language: AppLanguage) {
             spokenTitle = title,
             assetPath = "heroes/lumen/night.jpg",
             onClick = {
-                context.startActivity(android.content.Intent(context, OratoryActivity::class.java)
-                    .putExtra("language", language.code))
+                openOratory(context, language)
             },
             tag = "nav_oratory_explore" // Stable automation ID retained after the move to Mi camino.
         )
     }
 }
+
+internal fun openOratory(context: android.content.Context, language: AppLanguage) =
+    context.startActivity(android.content.Intent(context, OratoryActivity::class.java).putExtra("language", language.code))
 
 /** Landscape phone Discover tile: the glyph sits on a tinted circle so tiles stay distinct at night. */
 @Composable

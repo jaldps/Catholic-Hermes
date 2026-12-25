@@ -33,6 +33,9 @@ const T={
  voiceNote:['Usa auriculares y empieza con el volumen bajo. Tu voz se escucha en directo, sin guardarse ni enviarse. «Apagar soplando» se pausa mientras tanto.','Use headphones and start at low volume. Your voice plays live without being saved or sent. Blow detection pauses while you listen.','Use fones e comece com o volume baixo. Sua voz é reproduzida ao vivo, sem ser salva ou enviada. A detecção de sopro fica pausada.'],
  soundTitle:['Sonido','Sound','Som'],
  soundNote:['Cada visita empieza en silencio. Los dos sonidos pueden sonar juntos.','Every visit starts in silence. Both sounds can play together.','Cada visita começa em silêncio. Os dois sons podem tocar juntos.'],
+ soundNoteApp:['Los dos sonidos pueden sonar juntos y siguen mientras usas la app.','Both sounds can play together, and they go on while you use the app.','Os dois sons podem tocar juntos e continuam enquanto você usa o app.'],
+ mini:['Mostrar una velita en la app','Show a small candle in the app','Mostrar uma velinha no app'],
+ miniNote:['Aparece al borde mientras hay sonido. Tócala para pausarlo o apagarlo.','It appears at the edge while there is sound. Tap it to pause or turn it off.','Aparece na borda enquanto há som. Toque nela para pausar ou desligar.'],
  candleSounds:['Sonidos de vela','Candle sounds','Sons de vela'],music:['Música de fondo','Background music','Música de fundo'],
  none:['Ninguno','None','Nenhum'],noneF:['Ninguna','None','Nenhuma'],
  trackCandle:['Vela encendida','Burning candle','Vela acesa'],trackEmbers:['Brasas suaves','Soft embers','Brasas suaves'],
@@ -266,7 +269,8 @@ function refresh(){
  $('lamp').ariaLabel=$('toggle').textContent+tr(' vela',' candle',' vela');
  if(!lit||document.hidden)stopVoice();
  showVoice();
- mixer.setAudible(lit&&!document.hidden,document.hidden,!document.hidden);
+ if(mixer.app)mixer.setAudible(lit);
+ else mixer.setAudible(lit&&!document.hidden,document.hidden,!document.hidden);
  if(window.syncAwake)syncAwake();
  syncSensors();
 }
@@ -575,14 +579,27 @@ async function openMic(){
 }
 function syncSensors(){syncMotion();syncMic()}
 
-// Sound: two channels that never touch each other. Tracks and volumes persist; on/off does not,
-// so every visit starts silent. «Mis ambientes» can switch channels on when chosen explicitly.
-const mixer=A.createMixer({
+function soundFailed(name){
+ if(mixer.app)mixer.state[name].on=false;
+ $('warning').textContent=t('soundError');$('warning').hidden=false;showSound();
+}
+window.soundFailed=soundFailed;
+// Sound: two channels that never touch each other. In the app they go on when this page closes; in an
+// old WebView (or a browser) they stop with it. Tracks and volumes persist; on/off does not,
+// so the app always starts silent. «Mis ambientes» can switch channels on when chosen explicitly.
+const mixer=window.OratorySound?A.createAppMixer(text=>window.OratorySound.postMessage(text)):A.createMixer({
  context:()=>new AudioContext(),
  fetch:file=>fetch(file).then(r=>{if(!r.ok)throw new Error(String(r.status));return r.arrayBuffer()}),
- onError:()=>{$('warning').textContent=t('soundError');$('warning').hidden=false;showSound()}
+ onError:soundFailed
 });
-for(const name of ['candle','music'])Object.assign(mixer.state[name],prefs[name],{on:false});
+for(const name of ['candle','music']){
+ Object.assign(mixer.state[name],prefs[name],{on:false});
+ const [track,volume]=(mixer.app&&query.get(name)||'').split(':');
+ if(A.TRACKS[track]){mixer.adopt(name,track,Number(volume));keepSound(name)}
+}
+$('miniRow').hidden=$('miniNote').hidden=!mixer.app;
+$('mini').checked=query.get('mini')!=='0';
+$('mini').addEventListener('change',e=>{e.stopPropagation();window.OratorySound.postMessage('mini:'+(e.target.checked?1:0))});
 function showSound(){
  for(const name of ['candle','music']){
   const s=mixer.state[name];
@@ -594,6 +611,7 @@ function showSound(){
  $('sound').title=$('sound').getAttribute('aria-label');
 }
 function keepSound(name){prefs[name]={track:mixer.state[name].track,volume:mixer.state[name].volume};commit()}
+if(mixer.app)document.querySelector('[data-t=soundNote]').textContent=t('soundNoteApp');
 const FIRST={candle:'candle',music:'vidi'};
 for(const name of ['candle','music']){
  $(name+'Track').addEventListener('change',e=>{
@@ -620,8 +638,8 @@ $('sound').onclick=()=>{
  }
  showSound();wake();
 };
-window.addEventListener('pagehide',()=>{stopVoice();mixer.silenceAll(true);showSound();closeMic()});
-window.pauseOratory=()=>{stopVoice();mixer.silenceAll(true);showSound();cancelAnimationFrame(raf);scenePaused=true;syncSensors()};
+window.addEventListener('pagehide',()=>{stopVoice();if(!mixer.app){mixer.silenceAll(true);showSound()}closeMic()});
+window.pauseOratory=()=>{stopVoice();if(!mixer.app)mixer.silenceAll(true);showSound();cancelAnimationFrame(raf);scenePaused=true;syncSensors()};
 
 const credits=$('credits');
 function credit(text,href,rest){

@@ -63,7 +63,9 @@ class ChantMelodyPlayer(private val context: Context, private val scope: Corouti
     private var job: Job? = null
     private val manager get() = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
     private val attributes = AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_MUSIC).build()
-    private val focusListener = AudioManager.OnAudioFocusChangeListener { if (it < 0) scope.launch { stop() } }
+    private val focusListener = AudioManager.OnAudioFocusChangeListener {
+        if (it < 0) scope.launch { OratoryAmbience.taken(AmbienceGuest.MELODY, briefly = it != AudioManager.AUDIOFOCUS_LOSS); stop() }
+    }
     private val focus = if (Build.VERSION.SDK_INT >= 26) AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT).setAudioAttributes(attributes).setOnAudioFocusChangeListener(focusListener).build() else null
     private val noisy = object : BroadcastReceiver() { override fun onReceive(c: Context?, intent: Intent?) = stop() }
     private var held = false
@@ -71,9 +73,10 @@ class ChantMelodyPlayer(private val context: Context, private val scope: Corouti
     fun play(chant: Chant, high: Boolean) {
         stop()
         val audio = manager ?: return
+        OratoryAmbience.enter(AmbienceGuest.MELODY)
         @Suppress("DEPRECATION")
         val granted = if (Build.VERSION.SDK_INT >= 26) audio.requestAudioFocus(focus!!) else audio.requestAudioFocus(focusListener, AudioManager.STREAM_MUSIC, AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
-        if (granted != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) return
+        if (granted != AudioManager.AUDIOFOCUS_REQUEST_GRANTED) { OratoryAmbience.leave(AmbienceGuest.MELODY); return }
         context.registerReceiver(noisy, IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY))
         held = true
         _playing.value = chant.id
@@ -135,6 +138,7 @@ class ChantMelodyPlayer(private val context: Context, private val scope: Corouti
         _playing.value = null
         if (!held) return
         held = false
+        OratoryAmbience.leave(AmbienceGuest.MELODY)
         runCatching { context.unregisterReceiver(noisy) }
         @Suppress("DEPRECATION")
         if (Build.VERSION.SDK_INT >= 26) manager?.abandonAudioFocusRequest(focus!!) else manager?.abandonAudioFocus(focusListener)

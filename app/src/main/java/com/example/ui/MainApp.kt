@@ -1321,6 +1321,7 @@ fun MainApp(
               }
               }
             }
+            com.example.ui.components.MiniCandle(currentLanguage)
             if (current == AppDestination.BIBLE || current == AppDestination.CATECHISM ||
                 current == AppDestination.PRAYERS || current == AppDestination.BOOKMARKS) {
                 val readerClearance = when (current) {

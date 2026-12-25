@@ -18,6 +18,7 @@ class SanctaFidesApplication : Application() {
         // The speech process does not own the main process's catalogs or log files.
         if (process == packageName + PiperTtsService.PROCESS_SUFFIX) return
         com.example.data.diagnostics.AppLog.initialize(this)
+        com.example.data.audio.OratoryAmbience.install(this)
         com.example.data.repository.ConfessionCatalog.install(this)
         NovenaCatalog.install(this)
         PrayerDetailsCatalog.install(this)

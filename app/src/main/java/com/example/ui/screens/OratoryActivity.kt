@@ -32,6 +32,8 @@ import androidx.lifecycle.lifecycleScope
 import androidx.webkit.WebViewAssetLoader
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
+import com.example.data.audio.AmbienceChannel
+import com.example.data.audio.OratoryAmbience
 import java.io.File
 import java.io.FileOutputStream
 import kotlinx.coroutines.Dispatchers
@@ -91,6 +93,15 @@ class OratoryActivity : ComponentActivity() {
             }
         }
     }
+
+    /** «candle:embers:60:1» sets a channel; «mini:0» hides the small candle of the other screens. */
+    private fun soundCommand(command: String) {
+        val parts = command.split(':')
+        if (parts[0] == "mini") return OratoryAmbience.showMiniCandle(parts.getOrNull(1) == "1")
+        if (parts.size == 4) OratoryAmbience.set(parts[0], AmbienceChannel(parts[1], parts[2].toIntOrNull() ?: return, parts[3] == "1"))
+    }
+
+    private val soundError: (String) -> Unit = { toScene("window.soundFailed && window.soundFailed('$it')") }
 
     private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
         picking = false
@@ -193,11 +204,24 @@ class OratoryActivity : ComponentActivity() {
         val scene = android.net.Uri.parse("https://oratory.invalid/assets/oratory/index.html").buildUpon()
             .appendQueryParameter("lang", language)
             .appendQueryParameter("still", still.toString())
+            .apply {
+                // The sound that is already on goes on; its page shows it as it is.
+                OratoryAmbience.resume()
+                val sound = OratoryAmbience.state.value
+                if (sound.candle.active) appendQueryParameter("candle", "${sound.candle.track}:${sound.candle.volume}")
+                if (sound.music.active) appendQueryParameter("music", "${sound.music.track}:${sound.music.volume}")
+                appendQueryParameter("mini", if (OratoryAmbience.miniCandle.value) "1" else "0")
+            }
         if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
             WebViewCompat.addWebMessageListener(view, "OratoryVoice", setOf("https://oratory.invalid")) {
                     _, message, _, mainFrame, _ ->
                 if (mainFrame) message.data?.let(::voiceCommand)
             }
+            WebViewCompat.addWebMessageListener(view, "OratorySound", setOf("https://oratory.invalid")) {
+                    _, message, _, mainFrame, _ ->
+                if (mainFrame) message.data?.let(::soundCommand)
+            }
+            OratoryAmbience.onError = soundError
         }
         view.loadUrl(scene.build().toString())
     }
@@ -316,6 +340,7 @@ class OratoryActivity : ComponentActivity() {
 
     override fun onDestroy() {
         voice?.close()
+        if (OratoryAmbience.onError === soundError) OratoryAmbience.onError = null
         pendingMic?.deny()
         pendingMic = null
         (view.parent as? android.view.ViewGroup)?.removeView(view)

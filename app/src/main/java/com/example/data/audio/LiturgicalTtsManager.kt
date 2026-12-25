@@ -280,6 +280,11 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     internal fun handleFocusChange(change: Int) {
         when (change) {
+            AudioManager.AUDIOFOCUS_GAIN -> OratoryAmbience.returned()
+            AudioManager.AUDIOFOCUS_LOSS -> OratoryAmbience.taken(AmbienceGuest.NARRATION, briefly = false)
+            else -> OratoryAmbience.taken(AmbienceGuest.NARRATION, briefly = true)
+        }
+        when (change) {
             AudioManager.AUDIOFOCUS_LOSS -> interrupt(giveUpFocus = true)
             // TTS cannot pause mid-utterance (or duck): stop now, continue on request.
             AudioManager.AUDIOFOCUS_LOSS_TRANSIENT,
@@ -290,6 +295,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     @Suppress("DEPRECATION")
     private fun requestFocus(): Boolean {
         val am = audioManager ?: return true
+        OratoryAmbience.enter(AmbienceGuest.NARRATION)
         val granted = if (Build.VERSION.SDK_INT >= 26) {
             val request = focusRequest ?: AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
                 .setAudioAttributes(focusAttributes)
@@ -305,6 +311,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     @Suppress("DEPRECATION")
     private fun abandonFocus() {
+        OratoryAmbience.leave(AmbienceGuest.NARRATION)
         val am = audioManager ?: return
         if (Build.VERSION.SDK_INT >= 26) {
             focusRequest?.let { am.abandonAudioFocusRequest(it) }
@@ -408,6 +415,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         resumeRequest = lastRequest
         _interrupted.value = true
         halt()
+        OratoryAmbience.leave(AmbienceGuest.NARRATION)
         if (giveUpFocus) abandonFocus()
         // A forgotten pause must not keep a notification forever.
         sessionHandler.removeCallbacks(idleEnd)

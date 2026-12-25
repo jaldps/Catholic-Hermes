@@ -474,7 +474,7 @@ class FullAppScreenshotTest {
                         compose.activity.window, compose.activity.window.decorView).isAppearanceLightStatusBars
                     println("WROTE ${scrollFile.absolutePath}; light status glyphs = $lightGlyphs")
                 }
-                if (fixReview || detailsMode == "true" || detailsMode == "remates" || detailsMode == "piezas") {
+                if (fixReview || detailsMode == "true" || detailsMode == "remates" || detailsMode == "piezas" || detailsMode == "velita") {
                     fun detail(name: String, includeDialog: Boolean = false, navigate: () -> Unit) {
                         navigate()
                         compose.waitForIdle()
@@ -494,7 +494,21 @@ class FullAppScreenshotTest {
                         image.recycle()
                         println("WROTE ${detailFile.absolutePath}")
                     }
-                    if (detailsMode == "piezas") {
+                    if (detailsMode == "velita") {
+                        val candle = com.example.data.audio.AmbienceChannel("candle", 60, true)
+                        val chant = com.example.data.audio.AmbienceChannel("vidi", 45, true)
+                        compose.runOnUiThread {
+                            com.example.data.audio.OratoryAmbience.audible = false
+                            com.example.data.audio.OratoryAmbience.set("candle", candle)
+                            com.example.data.audio.OratoryAmbience.set("music", chant)
+                            com.example.data.audio.OratoryAmbience.resume()
+                        }
+                        detail("candle") {}
+                        if (destination == AppDestination.ROSARY) detail("candle_sheet", includeDialog = true) {
+                            compose.onNodeWithTag("mini_candle").performClick()
+                        }
+                        compose.runOnUiThread { com.example.data.audio.OratoryAmbience.off() }
+                    } else if (detailsMode == "piezas") {
                         // One section that fails does not leave the others without pictures.
                         try {
                             newPieces(destination, language, landscape) { name, navigate ->
