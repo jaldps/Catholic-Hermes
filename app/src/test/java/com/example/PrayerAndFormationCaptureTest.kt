@@ -76,7 +76,7 @@ class PrayerAndFormationCaptureTest {
             SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "DARK", fontScale = 1.3f, reduceMotion = true) {
                 Column {
                     WeeklyMercy(AppLanguage.ES, LocalDate.of(2026, 12, 3), onOpenCatechism = { paragraph = it })
-                    FaithPathsEntry(repo, AppLanguage.ES, onOpenCatechism = {}, onOpenLesson = {})
+                    FaithPathsEntry(repo, AppLanguage.ES, onOpenCatechism = {}, onOpenLesson = {}, onOpenTool = {})
                 }
             }
         }

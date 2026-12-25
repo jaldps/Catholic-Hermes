@@ -156,12 +156,16 @@ import com.example.data.models.VaticanPrayer
 import com.example.data.prefs.UserPreferences
 import com.example.data.repository.CatholicDataRepository
 import com.example.data.repository.PrayerDetailsCatalog
+import com.example.data.repository.LatinPrayers
 import com.example.data.repository.OccasionGroup
 import com.example.data.repository.OccasionHighlight
 import com.example.data.repository.PrayerOccasion
 import com.example.data.repository.PrayerOccasionsCatalog
 import com.example.data.models.PrayerDetails
 import com.example.data.models.NovenaPromise
+import com.example.ui.components.LatinText
+import com.example.ui.components.LatinToggle
+import com.example.ui.components.rememberLatinChoice
 import com.example.ui.design.AppSheet
 import com.example.ui.design.AppListRow
 import com.example.ui.design.AppListGroup
@@ -1738,6 +1742,9 @@ internal fun PrayerDetailView(
     AppHideTabBar(hidden = portrait)
     val dockInset = appDockInset()
     val measure = appReadingMeasure(currentLanguage)
+    val latin = remember(prayer.id) { LatinPrayers.default[prayer.id] }
+    val latinChoice = rememberLatinChoice()
+    val shownLatin = latin?.takeIf { latinChoice.shown }
 
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
@@ -1755,12 +1762,30 @@ internal fun PrayerDetailView(
                 titleTag = "prayer_detail_title"
             )
         }
+        if (latin != null) item(key = "latin_toggle") {
+            Row(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(bottom = 12.dp)) {
+                LatinToggle(latinChoice, currentLanguage, "prayer_latin")
+            }
+        }
         item(key = "text") {
+            // Upright, the Latin goes under each part. Sideways there is room for two columns.
+            @Composable
+            fun Part(text: String, latinText: String?) {
+                if (latinText == null) PrayerReadingText(text, highlighted = currentlySpeaking == text, measured = portrait, readingMeasure = measure)
+                else if (portrait) {
+                    PrayerReadingText(text, highlighted = currentlySpeaking == text, measured = true, readingMeasure = measure)
+                    Spacer(Modifier.height(8.dp))
+                    LatinText(latinText, Modifier.testTag("prayer_latin_text"))
+                } else Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+                    PrayerReadingText(text, highlighted = currentlySpeaking == text, modifier = Modifier.weight(1f))
+                    LatinText(latinText, Modifier.weight(1f).testTag("prayer_latin_text"))
+                }
+            }
             val body: @Composable () -> Unit = {
-                PrayerReadingText(leader, highlighted = currentlySpeaking == leader, measured = portrait, readingMeasure = measure)
+                Part(leader, if (response == null) shownLatin?.whole else shownLatin?.latin)
                 if (response != null) {
                     Spacer(Modifier.height(if (portrait) design.spacing.cardGap else 16.dp))
-                    PrayerReadingText(response, highlighted = currentlySpeaking == response, measured = portrait, readingMeasure = measure)
+                    Part(response, shownLatin?.response)
                 }
             }
             if (portrait) Box(Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter), contentAlignment = Alignment.TopCenter) {

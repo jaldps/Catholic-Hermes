@@ -29,6 +29,8 @@ import com.example.data.bookmarks.ReadingBookmark
 import com.example.data.bookmarks.ReadingBookmarkCodec
 import com.example.data.bookmarks.ReadingBookmarksSnapshot
 import com.example.data.bookmarks.ReadingReference
+import com.example.data.bouquet.BouquetCodec
+import com.example.data.bouquet.SpiritualBouquet
 import com.example.data.persistence.PersonalDataCommands
 import com.example.data.practices.FirstMonthPractice
 import com.example.data.practices.FirstMonthSeries
@@ -145,6 +147,37 @@ class UserPreferencesStore(
         var removed: ReadingBookmark? = null
         editPreference(key) { removed = it.remove(stringPreferencesKey(key))?.let { raw -> ReadingBookmarkCodec.decode(key, raw) } }
         return removed
+    }
+
+    internal val bouquets: Flow<List<SpiritualBouquet>> = snapshots.map { snapshot ->
+        snapshot.data.asMap().mapNotNull { (key, value) ->
+            if (key.name.startsWith(BouquetCodec.PREFIX)) BouquetCodec.decode(key.name, value as? String) else null
+        }.sortedWith(compareByDescending<SpiritualBouquet> { it.createdAt }.thenBy { it.id })
+    }
+
+    internal suspend fun saveBouquet(bouquet: SpiritualBouquet) {
+        val key = BouquetCodec.key(bouquet.id)
+        val raw = BouquetCodec.encode(bouquet.copy(updatedAt = System.currentTimeMillis()))
+        requireNotNull(BouquetCodec.decode(key, raw))
+        editPreference(key) { it[stringPreferencesKey(key)] = raw }
+    }
+
+    /** Edits what is stored, not what the screen last saw, so two quick taps both count. */
+    internal suspend fun updateBouquet(id: String, edit: (SpiritualBouquet) -> SpiritualBouquet) {
+        val key = BouquetCodec.key(id)
+        val preference = stringPreferencesKey(key)
+        editPreference(key) { prefs ->
+            BouquetCodec.decode(key, prefs[preference])?.let {
+                val raw = BouquetCodec.encode(edit(it).copy(updatedAt = System.currentTimeMillis()))
+                requireNotNull(BouquetCodec.decode(key, raw))
+                prefs[preference] = raw
+            }
+        }
+    }
+
+    internal suspend fun deleteBouquet(id: String) {
+        val key = BouquetCodec.key(id)
+        editPreference(key) { it.remove(stringPreferencesKey(key)) }
     }
 
     private val VOICE_KEYS = listOf("es", "en", "pt").flatMap { l ->

@@ -1738,7 +1738,7 @@ private fun RootSheet(
 
 /** Glass text field (radius 20) with a placeholder; multi-line up to 3. */
 @Composable
-internal fun GlassField(value: String, onValueChange: (String) -> Unit, placeholder: String, tag: String, singleLine: Boolean = false) {
+internal fun GlassField(value: String, onValueChange: (String) -> Unit, placeholder: String, tag: String, singleLine: Boolean = false, spokenLabel: String = placeholder) {
     val design = LocalAppDesign.current
     val p = design.palette
     val styles = LocalAppTextStyles.current
@@ -1751,7 +1751,7 @@ internal fun GlassField(value: String, onValueChange: (String) -> Unit, placehol
         cursorBrush = SolidColor(p.textPrimary),
         modifier = Modifier
             .fillMaxWidth()
-            .semantics { contentDescription = placeholder }
+            .semantics { contentDescription = spokenLabel }
             .testTag(tag),
         decorationBox = { inner ->
             Box(

@@ -473,7 +473,7 @@ class FullAppScreenshotTest {
                         compose.activity.window, compose.activity.window.decorView).isAppearanceLightStatusBars
                     println("WROTE ${scrollFile.absolutePath}; light status glyphs = $lightGlyphs")
                 }
-                if (fixReview || detailsMode == "true" || detailsMode == "remates") {
+                if (fixReview || detailsMode == "true" || detailsMode == "remates" || detailsMode == "piezas") {
                     fun detail(name: String, includeDialog: Boolean = false, navigate: () -> Unit) {
                         navigate()
                         compose.waitForIdle()
@@ -493,7 +493,9 @@ class FullAppScreenshotTest {
                         image.recycle()
                         println("WROTE ${detailFile.absolutePath}")
                     }
-                    if (detailsMode == "remates") {
+                    if (detailsMode == "piezas") {
+                        newPieces(destination, language, landscape) { name, navigate -> detail(name, navigate = navigate) }
+                    } else if (detailsMode == "remates") {
                         when (destination) {
                             AppDestination.HOME -> {
                                 val list = compose.onNodeWithTag("home_screen")
@@ -851,6 +853,58 @@ class FullAppScreenshotTest {
                     repository.close()
                 }
             }
+        }
+    }
+
+    /** Capture only: Latin beside the prayers, Bible topics and praying with the paintings. */
+    private fun newPieces(destination: AppDestination, language: AppLanguage, landscape: Boolean, detail: (String, () -> Unit) -> Unit) {
+        fun settle() { compose.waitForIdle(); Thread.sleep(700); compose.waitForIdle() }
+        fun tap(tag: String) { compose.onAllNodesWithTag(tag)[0].performSemanticsAction(SemanticsActions.OnClick); settle() }
+        fun reach(list: String, tag: String) { compose.onNodeWithTag(list).performScrollToNode(hasTestTag(tag)); settle() }
+        fun back() { compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle() }
+        fun await(tag: String) = compose.waitUntil(15_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
+        when (destination) {
+            AppDestination.PRAYERS -> detail("latin_prayer") { tap("prayer_row_our_father"); tap("prayer_latin") }
+            AppDestination.ROSARY -> {
+                detail("latin_option") { tap("rosary_options_button"); tap("rosary_latin_toggle") }
+                back()
+                detail("latin_rosary") { settle() }
+            }
+            AppDestination.BIBLE -> {
+                val study = when (language) { AppLanguage.ES -> "Estudio"; AppLanguage.EN -> "Study"; AppLanguage.PT -> "Estudo" }
+                detail("study") { compose.onNodeWithText(study).performClick(); settle() }
+                detail("topics") { reach("study_overview_page", "study_bible_topics"); tap("study_bible_topics"); await("bible_topics") }
+                detail("topic") { tap("bible_topic_prayer"); await("topic_passage_0"); settle() }
+                back(); back()
+                detail("paintings") { tap("study_paintings"); await("painting_index"); settle() }
+                detail("painting") { reach("painting_index", "painting_joyful_2_visitation"); tap("painting_joyful_2_visitation"); await("painting_card"); settle() }
+                detail("painting_detail") { tap("painting_step_2") }
+                detail("painting_last") { tap("painting_step_3") }
+            }
+            AppDestination.MY_PATH -> {
+                fun type(tag: String, text: String) { compose.onNodeWithTag(tag).performTextInput(text); compose.waitForIdle() }
+                fun gift(kind: String, more: Int = 0) {
+                    tap("bouquet_add"); await("bouquet_gift_sheet"); tap("gift_kind_$kind")
+                    repeat(more) { tap("gift_more") }
+                }
+                detail("path_sections") { reach("my_path_screen", "my_path_section_bouquet") }
+                detail("bouquet_empty") { tap("my_path_section_bouquet"); await("bouquet_new"); settle() }
+                detail("bouquet_words") {
+                    tap("bouquet_new"); await("bouquet_person")
+                    type("bouquet_person", "mamá"); type("bouquet_occasion", "en su cumpleaños"); type("bouquet_from", "Ana"); settle()
+                }
+                detail("bouquet_none") { tap("bouquet_save"); await("bouquet_page"); settle() }
+                detail("bouquet_gift") { gift("rosary", 2) }
+                tap("bouquet_gift_save")
+                listOf("mass", "sacrifice", "adoration").forEach { gift(it); tap("bouquet_gift_save") }
+                detail("bouquet_page") {
+                    if (!landscape) reach("bouquet_page", "bouquet_gifts")
+                    tap("bouquet_check_0"); tap("bouquet_check_1")
+                    if (!landscape) { compose.onNodeWithTag("bouquet_page").performScrollToIndex(0); settle() }
+                }
+                detail("bouquet_card") { if (!landscape) reach("bouquet_page", "bouquet_card"); tap("bouquet_card"); await("bouquet_card_picture"); settle() }
+            }
+            else -> Unit
         }
     }
 

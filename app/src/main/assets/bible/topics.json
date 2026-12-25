@@ -1,0 +1,1378 @@
+{
+ "groups": [
+  {
+   "id": "god",
+   "title": {
+    "es": "Acercarse a Dios",
+    "en": "Drawing near to God",
+    "pt": "Aproximar-se de Deus"
+   }
+  },
+  {
+   "id": "trial",
+   "title": {
+    "es": "En la prueba",
+    "en": "In times of trial",
+    "pt": "Na provação"
+   }
+  },
+  {
+   "id": "others",
+   "title": {
+    "es": "Con los demás",
+    "en": "With others",
+    "pt": "Com os outros"
+   }
+  },
+  {
+   "id": "christ",
+   "title": {
+    "es": "Cristo y la Iglesia",
+    "en": "Christ and the Church",
+    "pt": "Cristo e a Igreja"
+   }
+  }
+ ],
+ "topics": [
+  {
+   "id": "prayer",
+   "group": "god",
+   "title": {
+    "es": "La oración",
+    "en": "Prayer",
+    "pt": "A oração"
+   },
+   "passages": [
+    {
+     "ref": "1sa 3:9-10"
+    },
+    {
+     "ref": "psa 63:2-5",
+     "editions": {
+      "bundled-en": "psa 63:1-4"
+     }
+    },
+    {
+     "ref": "psa 130"
+    },
+    {
+     "ref": "sir 35:16-18",
+     "editions": {
+      "vulgate": "sir 35:20-21"
+     }
+    },
+    {
+     "ref": "mat 6:5-13"
+    },
+    {
+     "ref": "mat 7:7-11"
+    },
+    {
+     "ref": "luk 11:5-10"
+    },
+    {
+     "ref": "luk 18:1-8"
+    },
+    {
+     "ref": "rom 8:26-27"
+    },
+    {
+     "ref": "jam 5:13-16"
+    }
+   ]
+  },
+  {
+   "id": "faith",
+   "group": "god",
+   "title": {
+    "es": "La fe",
+    "en": "Faith",
+    "pt": "A fé"
+   },
+   "passages": [
+    {
+     "ref": "gen 15:1-6"
+    },
+    {
+     "ref": "hab 2:1-4"
+    },
+    {
+     "ref": "2ma 7:27-29"
+    },
+    {
+     "ref": "mat 8:5-10"
+    },
+    {
+     "ref": "mar 9:22-24",
+     "editions": {
+      "vulgate": "mar 9:21-23",
+      "bundled-es": "mar 9:22-24"
+     }
+    },
+    {
+     "ref": "luk 17:5-6"
+    },
+    {
+     "ref": "joh 20:24-29"
+    },
+    {
+     "ref": "rom 10:8-11"
+    },
+    {
+     "ref": "heb 11:1-3"
+    },
+    {
+     "ref": "jam 2:14-18"
+    }
+   ]
+  },
+  {
+   "id": "hope",
+   "group": "god",
+   "title": {
+    "es": "La esperanza",
+    "en": "Hope",
+    "pt": "A esperança"
+   },
+   "passages": [
+    {
+     "ref": "psa 42:2-6",
+     "editions": {
+      "bundled-en": "psa 42:1-5"
+     }
+    },
+    {
+     "ref": "isa 40:28-31"
+    },
+    {
+     "ref": "jer 29:11-14"
+    },
+    {
+     "ref": "lam 3:21-26"
+    },
+    {
+     "ref": "wis 3:1-4"
+    },
+    {
+     "ref": "rom 5:1-5"
+    },
+    {
+     "ref": "rom 8:22-25"
+    },
+    {
+     "ref": "rom 15:13"
+    },
+    {
+     "ref": "heb 6:18-20"
+    },
+    {
+     "ref": "1pe 1:3-5"
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "group": "god",
+   "title": {
+    "es": "La confianza ante el miedo",
+    "en": "Trust in the face of fear",
+    "pt": "A confiança diante do medo"
+   },
+   "passages": [
+    {
+     "ref": "jos 1:9"
+    },
+    {
+     "ref": "psa 23"
+    },
+    {
+     "ref": "psa 27:1-3"
+    },
+    {
+     "ref": "pro 3:5-6"
+    },
+    {
+     "ref": "isa 41:10"
+    },
+    {
+     "ref": "isa 43:1-3"
+    },
+    {
+     "ref": "sir 2:6-9"
+    },
+    {
+     "ref": "mat 6:25-34"
+    },
+    {
+     "ref": "mat 10:28-31"
+    },
+    {
+     "ref": "mat 14:24-33"
+    },
+    {
+     "ref": "mar 4:35-41",
+     "editions": {
+      "vulgate": "mar 4:35-40",
+      "bundled-es": "mar 4:35-41"
+     }
+    },
+    {
+     "ref": "1pe 5:6-7"
+    }
+   ]
+  },
+  {
+   "id": "conversion",
+   "group": "god",
+   "title": {
+    "es": "La conversión",
+    "en": "Conversion",
+    "pt": "A conversão"
+   },
+   "passages": [
+    {
+     "ref": "psa 51:3-14",
+     "editions": {
+      "bundled-en": "psa 51:2-13"
+     }
+    },
+    {
+     "ref": "isa 55:6-9"
+    },
+    {
+     "ref": "eze 36:25-27"
+    },
+    {
+     "ref": "joe 2:12-13"
+    },
+    {
+     "ref": "wis 11:23-26",
+     "editions": {
+      "vulgate": "wis 11:24-27"
+     }
+    },
+    {
+     "ref": "mar 1:14-15"
+    },
+    {
+     "ref": "luk 15:17-24"
+    },
+    {
+     "ref": "luk 19:1-10"
+    },
+    {
+     "ref": "act 2:37-39"
+    },
+    {
+     "ref": "act 9:3-6"
+    }
+   ]
+  },
+  {
+   "id": "mercy",
+   "group": "god",
+   "title": {
+    "es": "La misericordia de Dios",
+    "en": "The mercy of God",
+    "pt": "A misericórdia de Deus"
+   },
+   "passages": [
+    {
+     "ref": "exo 34:5-7"
+    },
+    {
+     "ref": "psa 103:8-13"
+    },
+    {
+     "ref": "mic 7:18-20"
+    },
+    {
+     "ref": "sir 18:13-14",
+     "editions": {
+      "vulgate": "sir 18:12-14"
+     }
+    },
+    {
+     "ref": "mat 9:10-13"
+    },
+    {
+     "ref": "luk 7:44-50"
+    },
+    {
+     "ref": "luk 15:1-7"
+    },
+    {
+     "ref": "joh 8:3-11"
+    },
+    {
+     "ref": "eph 2:4-7"
+    },
+    {
+     "ref": "1ti 1:15-16"
+    }
+   ]
+  },
+  {
+   "id": "word",
+   "group": "god",
+   "title": {
+    "es": "La Palabra de Dios",
+    "en": "The word of God",
+    "pt": "A Palavra de Deus"
+   },
+   "passages": [
+    {
+     "ref": "deu 6:4-9"
+    },
+    {
+     "ref": "psa 19:8-11"
+    },
+    {
+     "ref": "isa 55:10-11"
+    },
+    {
+     "ref": "bar 4:1-4"
+    },
+    {
+     "ref": "mat 7:24-27"
+    },
+    {
+     "ref": "luk 8:11-15"
+    },
+    {
+     "ref": "luk 11:27-28"
+    },
+    {
+     "ref": "joh 6:67-69"
+    },
+    {
+     "ref": "2ti 3:14-17"
+    },
+    {
+     "ref": "heb 4:12-13"
+    }
+   ]
+  },
+  {
+   "id": "wisdom",
+   "group": "god",
+   "title": {
+    "es": "La sabiduría",
+    "en": "Wisdom",
+    "pt": "A sabedoria"
+   },
+   "passages": [
+    {
+     "ref": "1ki 3:7-12"
+    },
+    {
+     "ref": "job 28:23-28"
+    },
+    {
+     "ref": "pro 2:1-6"
+    },
+    {
+     "ref": "wis 7:7-11"
+    },
+    {
+     "ref": "wis 9:9-11"
+    },
+    {
+     "ref": "sir 1:1-4"
+    },
+    {
+     "ref": "mat 11:25-27"
+    },
+    {
+     "ref": "1co 1:22-25"
+    },
+    {
+     "ref": "jam 1:5-6"
+    },
+    {
+     "ref": "jam 3:13-18"
+    }
+   ]
+  },
+  {
+   "id": "vocation",
+   "group": "god",
+   "title": {
+    "es": "La vocación",
+    "en": "Vocation",
+    "pt": "A vocação"
+   },
+   "passages": [
+    {
+     "ref": "gen 12:1-4"
+    },
+    {
+     "ref": "exo 3:1-6"
+    },
+    {
+     "ref": "1sa 3:7-10"
+    },
+    {
+     "ref": "isa 6:5-8"
+    },
+    {
+     "ref": "jer 1:4-9"
+    },
+    {
+     "ref": "mat 4:18-22"
+    },
+    {
+     "ref": "mat 9:9"
+    },
+    {
+     "ref": "luk 5:4-11"
+    },
+    {
+     "ref": "joh 1:35-42"
+    },
+    {
+     "ref": "rom 12:1-2"
+    }
+   ]
+  },
+  {
+   "id": "suffering",
+   "group": "trial",
+   "title": {
+    "es": "El sufrimiento",
+    "en": "Suffering",
+    "pt": "O sofrimento"
+   },
+   "passages": [
+    {
+     "ref": "job 1:20-22"
+    },
+    {
+     "ref": "psa 22:2-6",
+     "editions": {
+      "bundled-en": "psa 22:1-5"
+     }
+    },
+    {
+     "ref": "isa 53:3-5"
+    },
+    {
+     "ref": "sir 2:1-6"
+    },
+    {
+     "ref": "mat 11:28-30"
+    },
+    {
+     "ref": "rom 8:35-39"
+    },
+    {
+     "ref": "2co 4:7-10"
+    },
+    {
+     "ref": "2co 12:7-10"
+    },
+    {
+     "ref": "col 1:24"
+    },
+    {
+     "ref": "1pe 4:12-14"
+    }
+   ]
+  },
+  {
+   "id": "illness",
+   "group": "trial",
+   "title": {
+    "es": "La enfermedad",
+    "en": "Illness",
+    "pt": "A doença"
+   },
+   "passages": [
+    {
+     "ref": "psa 41:2-5",
+     "editions": {
+      "bundled-en": "psa 41:1-4"
+     }
+    },
+    {
+     "ref": "isa 38:1-5"
+    },
+    {
+     "ref": "sir 38:1-9"
+    },
+    {
+     "ref": "mat 8:14-17"
+    },
+    {
+     "ref": "mar 1:40-42"
+    },
+    {
+     "ref": "mar 2:1-5"
+    },
+    {
+     "ref": "mar 5:25-34"
+    },
+    {
+     "ref": "joh 9:1-7"
+    },
+    {
+     "ref": "act 3:1-8"
+    },
+    {
+     "ref": "jam 5:14-15"
+    }
+   ]
+  },
+  {
+   "id": "mourning",
+   "group": "trial",
+   "title": {
+    "es": "El duelo y la vida eterna",
+    "en": "Mourning and eternal life",
+    "pt": "O luto e a vida eterna"
+   },
+   "passages": [
+    {
+     "ref": "job 19:25-27"
+    },
+    {
+     "ref": "isa 25:7-9"
+    },
+    {
+     "ref": "wis 3:1-9"
+    },
+    {
+     "ref": "2ma 12:43-45",
+     "editions": {
+      "vulgate": "2ma 12:43-46"
+     }
+    },
+    {
+     "ref": "joh 11:20-27"
+    },
+    {
+     "ref": "joh 14:1-6"
+    },
+    {
+     "ref": "1co 15:20-26"
+    },
+    {
+     "ref": "1co 15:51-57"
+    },
+    {
+     "ref": "1th 4:13-18",
+     "editions": {
+      "bundled-en": "1th 4:12-17",
+      "en.drbcr": "1th 4:12-17"
+     }
+    },
+    {
+     "ref": "rev 21:1-5"
+    }
+   ]
+  },
+  {
+   "id": "temptation",
+   "group": "trial",
+   "title": {
+    "es": "La tentación",
+    "en": "Temptation",
+    "pt": "A tentação"
+   },
+   "passages": [
+    {
+     "ref": "gen 3:1-6"
+    },
+    {
+     "ref": "sir 21:1-2"
+    },
+    {
+     "ref": "mat 4:1-11"
+    },
+    {
+     "ref": "mat 26:40-41"
+    },
+    {
+     "ref": "1co 10:12-13"
+    },
+    {
+     "ref": "eph 6:10-17"
+    },
+    {
+     "ref": "heb 4:14-16"
+    },
+    {
+     "ref": "jam 1:12-15"
+    },
+    {
+     "ref": "jam 4:7-8"
+    },
+    {
+     "ref": "1pe 5:8-10"
+    }
+   ]
+  },
+  {
+   "id": "peace",
+   "group": "trial",
+   "title": {
+    "es": "La paz",
+    "en": "Peace",
+    "pt": "A paz"
+   },
+   "passages": [
+    {
+     "ref": "num 6:24-26"
+    },
+    {
+     "ref": "psa 4:9",
+     "editions": {
+      "vulgate": "psa 4:9-10",
+      "bundled-es": "psa 4:9",
+      "bundled-en": "psa 4:8-9"
+     }
+    },
+    {
+     "ref": "psa 85:9-12",
+     "editions": {
+      "bundled-en": "psa 85:8-11"
+     }
+    },
+    {
+     "ref": "isa 26:3-4"
+    },
+    {
+     "ref": "mat 5:9"
+    },
+    {
+     "ref": "joh 14:27"
+    },
+    {
+     "ref": "joh 20:19-21"
+    },
+    {
+     "ref": "eph 2:14-18"
+    },
+    {
+     "ref": "phi 4:6-9"
+    },
+    {
+     "ref": "col 3:15"
+    }
+   ]
+  },
+  {
+   "id": "joy",
+   "group": "trial",
+   "title": {
+    "es": "La alegría",
+    "en": "Joy",
+    "pt": "A alegria"
+   },
+   "passages": [
+    {
+     "ref": "neh 8:10"
+    },
+    {
+     "ref": "psa 16:8-11"
+    },
+    {
+     "ref": "psa 100"
+    },
+    {
+     "ref": "psa 126"
+    },
+    {
+     "ref": "hab 3:17-19"
+    },
+    {
+     "ref": "zep 3:14-17"
+    },
+    {
+     "ref": "bar 5:1-4"
+    },
+    {
+     "ref": "joh 15:9-11"
+    },
+    {
+     "ref": "joh 16:20-22"
+    },
+    {
+     "ref": "phi 4:4-5"
+    },
+    {
+     "ref": "1pe 1:6-9"
+    }
+   ]
+  },
+  {
+   "id": "charity",
+   "group": "others",
+   "title": {
+    "es": "El amor al prójimo",
+    "en": "Love of neighbour",
+    "pt": "O amor ao próximo"
+   },
+   "passages": [
+    {
+     "ref": "lev 19:17-18"
+    },
+    {
+     "ref": "mat 22:34-40"
+    },
+    {
+     "ref": "mat 25:34-40"
+    },
+    {
+     "ref": "luk 10:30-37"
+    },
+    {
+     "ref": "joh 13:34-35"
+    },
+    {
+     "ref": "rom 13:8-10"
+    },
+    {
+     "ref": "1co 13:1-8"
+    },
+    {
+     "ref": "gal 6:2"
+    },
+    {
+     "ref": "1jo 3:16-18"
+    },
+    {
+     "ref": "1jo 4:7-12"
+    }
+   ]
+  },
+  {
+   "id": "forgiveness",
+   "group": "others",
+   "title": {
+    "es": "El perdón",
+    "en": "Forgiveness",
+    "pt": "O perdão"
+   },
+   "passages": [
+    {
+     "ref": "gen 50:18-21"
+    },
+    {
+     "ref": "sir 28:2-7",
+     "editions": {
+      "vulgate": "sir 28:2-9"
+     }
+    },
+    {
+     "ref": "mat 5:23-24"
+    },
+    {
+     "ref": "mat 6:14-15"
+    },
+    {
+     "ref": "mat 18:21-22"
+    },
+    {
+     "ref": "luk 6:36-38"
+    },
+    {
+     "ref": "luk 17:3-4"
+    },
+    {
+     "ref": "luk 23:33-34"
+    },
+    {
+     "ref": "eph 4:31-32"
+    },
+    {
+     "ref": "col 3:12-14"
+    }
+   ]
+  },
+  {
+   "id": "poor",
+   "group": "others",
+   "title": {
+    "es": "Los pobres y la justicia",
+    "en": "The poor and justice",
+    "pt": "Os pobres e a justiça"
+   },
+   "passages": [
+    {
+     "ref": "deu 15:7-11"
+    },
+    {
+     "ref": "pro 19:17"
+    },
+    {
+     "ref": "isa 58:6-10"
+    },
+    {
+     "ref": "amo 5:21-24"
+    },
+    {
+     "ref": "mic 6:8"
+    },
+    {
+     "ref": "tob 4:7-9",
+     "editions": {
+      "vulgate": "tob 4:7-10"
+     }
+    },
+    {
+     "ref": "sir 4:1-5"
+    },
+    {
+     "ref": "luk 4:16-21"
+    },
+    {
+     "ref": "luk 16:19-25"
+    },
+    {
+     "ref": "2co 9:6-8"
+    },
+    {
+     "ref": "jam 2:1-5"
+    }
+   ]
+  },
+  {
+   "id": "marriage",
+   "group": "others",
+   "title": {
+    "es": "El matrimonio",
+    "en": "Marriage",
+    "pt": "O matrimônio"
+   },
+   "passages": [
+    {
+     "ref": "gen 1:27-28"
+    },
+    {
+     "ref": "gen 2:21-24"
+    },
+    {
+     "ref": "sng 8:6-7"
+    },
+    {
+     "ref": "tob 8:4-8",
+     "editions": {
+      "vulgate": "tob 8:4-10"
+     }
+    },
+    {
+     "ref": "sir 26:1-4"
+    },
+    {
+     "ref": "mal 2:14-16"
+    },
+    {
+     "ref": "mat 19:3-6"
+    },
+    {
+     "ref": "joh 2:1-11"
+    },
+    {
+     "ref": "1co 13:4-7"
+    },
+    {
+     "ref": "eph 5:25-33"
+    },
+    {
+     "ref": "heb 13:4"
+    }
+   ]
+  },
+  {
+   "id": "family",
+   "group": "others",
+   "title": {
+    "es": "La familia",
+    "en": "Family",
+    "pt": "A família"
+   },
+   "passages": [
+    {
+     "ref": "exo 20:12"
+    },
+    {
+     "ref": "psa 128"
+    },
+    {
+     "ref": "sir 3:2-6",
+     "editions": {
+      "vulgate": "sir 3:3-7"
+     }
+    },
+    {
+     "ref": "sir 3:12-14",
+     "editions": {
+      "vulgate": "sir 3:14-15"
+     }
+    },
+    {
+     "ref": "mar 10:13-16"
+    },
+    {
+     "ref": "luk 2:41-52"
+    },
+    {
+     "ref": "1ti 5:8"
+    },
+    {
+     "ref": "eph 6:1-4"
+    },
+    {
+     "ref": "col 3:18-21"
+    },
+    {
+     "ref": "2ti 1:5"
+    }
+   ]
+  },
+  {
+   "id": "friendship",
+   "group": "others",
+   "title": {
+    "es": "La amistad",
+    "en": "Friendship",
+    "pt": "A amizade"
+   },
+   "passages": [
+    {
+     "ref": "rut 1:16-17"
+    },
+    {
+     "ref": "1sa 18:1-4"
+    },
+    {
+     "ref": "pro 17:17"
+    },
+    {
+     "ref": "ecc 4:9-12"
+    },
+    {
+     "ref": "sir 6:14-17"
+    },
+    {
+     "ref": "sir 9:10",
+     "editions": {
+      "vulgate": "sir 9:14-15"
+     }
+    },
+    {
+     "ref": "luk 5:18-20"
+    },
+    {
+     "ref": "joh 11:32-36"
+    },
+    {
+     "ref": "joh 15:13-15"
+    },
+    {
+     "ref": "phi 1:3-8"
+    }
+   ]
+  },
+  {
+   "id": "work",
+   "group": "others",
+   "title": {
+    "es": "El trabajo y el descanso",
+    "en": "Work and rest",
+    "pt": "O trabalho e o descanso"
+   },
+   "passages": [
+    {
+     "ref": "gen 2:15"
+    },
+    {
+     "ref": "exo 20:8-11"
+    },
+    {
+     "ref": "psa 127:1-2"
+    },
+    {
+     "ref": "pro 6:6-11"
+    },
+    {
+     "ref": "ecc 3:12-13"
+    },
+    {
+     "ref": "sir 38:31-32",
+     "editions": {
+      "vulgate": "sir 38:35-36"
+     }
+    },
+    {
+     "ref": "mar 6:30-32"
+    },
+    {
+     "ref": "luk 10:38-42"
+    },
+    {
+     "ref": "col 3:23-24"
+    },
+    {
+     "ref": "2th 3:10-13"
+    }
+   ]
+  },
+  {
+   "id": "gratitude",
+   "group": "others",
+   "title": {
+    "es": "La gratitud",
+    "en": "Gratitude",
+    "pt": "A gratidão"
+   },
+   "passages": [
+    {
+     "ref": "1ch 16:8-12"
+    },
+    {
+     "ref": "psa 136:1-9"
+    },
+    {
+     "ref": "psa 138:1-3"
+    },
+    {
+     "ref": "tob 12:6-7"
+    },
+    {
+     "ref": "sir 50:22-24",
+     "editions": {
+      "vulgate": "sir 50:24-26"
+     }
+    },
+    {
+     "ref": "luk 17:11-19"
+    },
+    {
+     "ref": "2co 9:15"
+    },
+    {
+     "ref": "eph 5:19-20"
+    },
+    {
+     "ref": "col 3:16-17"
+    },
+    {
+     "ref": "1th 5:16-18"
+    }
+   ]
+  },
+  {
+   "id": "humility",
+   "group": "others",
+   "title": {
+    "es": "La humildad",
+    "en": "Humility",
+    "pt": "A humildade"
+   },
+   "passages": [
+    {
+     "ref": "psa 131"
+    },
+    {
+     "ref": "pro 11:2"
+    },
+    {
+     "ref": "sir 3:17-20",
+     "editions": {
+      "vulgate": "sir 3:19-21"
+     }
+    },
+    {
+     "ref": "mat 18:1-4"
+    },
+    {
+     "ref": "luk 14:8-11"
+    },
+    {
+     "ref": "luk 18:9-14"
+    },
+    {
+     "ref": "joh 13:3-9"
+    },
+    {
+     "ref": "joh 13:12-15"
+    },
+    {
+     "ref": "phi 2:3-8"
+    },
+    {
+     "ref": "1pe 5:5"
+    }
+   ]
+  },
+  {
+   "id": "creation",
+   "group": "christ",
+   "title": {
+    "es": "La creación",
+    "en": "Creation",
+    "pt": "A criação"
+   },
+   "passages": [
+    {
+     "ref": "gen 1:1-5"
+    },
+    {
+     "ref": "gen 1:26-31"
+    },
+    {
+     "ref": "job 38:4-11"
+    },
+    {
+     "ref": "psa 8"
+    },
+    {
+     "ref": "psa 104:24-30"
+    },
+    {
+     "ref": "wis 13:1-5"
+    },
+    {
+     "ref": "sir 42:22-25",
+     "editions": {
+      "vulgate": "sir 42:23-26"
+     }
+    },
+    {
+     "ref": "joh 1:1-5"
+    },
+    {
+     "ref": "rom 8:19-22"
+    },
+    {
+     "ref": "col 1:15-17"
+    }
+   ]
+  },
+  {
+   "id": "passion",
+   "group": "christ",
+   "title": {
+    "es": "La Cruz y la Resurrección",
+    "en": "The Cross and the Resurrection",
+    "pt": "A Cruz e a Ressurreição"
+   },
+   "passages": [
+    {
+     "ref": "isa 53:4-7"
+    },
+    {
+     "ref": "wis 2:12-20"
+    },
+    {
+     "ref": "luk 23:33-43"
+    },
+    {
+     "ref": "joh 19:28-34"
+    },
+    {
+     "ref": "luk 24:1-8"
+    },
+    {
+     "ref": "joh 20:11-18"
+    },
+    {
+     "ref": "rom 6:3-9"
+    },
+    {
+     "ref": "1co 15:3-8"
+    },
+    {
+     "ref": "gal 2:19-20"
+    },
+    {
+     "ref": "1pe 2:21-25"
+    }
+   ]
+  },
+  {
+   "id": "eucharist",
+   "group": "christ",
+   "title": {
+    "es": "La Eucaristía",
+    "en": "The Eucharist",
+    "pt": "A Eucaristia"
+   },
+   "passages": [
+    {
+     "ref": "gen 14:18-20"
+    },
+    {
+     "ref": "exo 16:13-15"
+    },
+    {
+     "ref": "1ki 19:4-8"
+    },
+    {
+     "ref": "wis 16:20-21"
+    },
+    {
+     "ref": "mal 1:11"
+    },
+    {
+     "ref": "luk 22:14-20"
+    },
+    {
+     "ref": "luk 24:28-35"
+    },
+    {
+     "ref": "joh 6:48-58"
+    },
+    {
+     "ref": "act 2:42"
+    },
+    {
+     "ref": "1co 10:16-17"
+    },
+    {
+     "ref": "1co 11:23-29"
+    }
+   ]
+  },
+  {
+   "id": "spirit",
+   "group": "christ",
+   "title": {
+    "es": "El Espíritu Santo",
+    "en": "The Holy Spirit",
+    "pt": "O Espírito Santo"
+   },
+   "passages": [
+    {
+     "ref": "isa 11:1-3"
+    },
+    {
+     "ref": "joe 3:1-2",
+     "editions": {
+      "vulgate": "joe 2:28-29"
+     }
+    },
+    {
+     "ref": "wis 1:7"
+    },
+    {
+     "ref": "joh 14:15-17"
+    },
+    {
+     "ref": "joh 16:12-14"
+    },
+    {
+     "ref": "joh 20:21-23"
+    },
+    {
+     "ref": "act 2:1-4"
+    },
+    {
+     "ref": "rom 8:14-17"
+    },
+    {
+     "ref": "1co 12:4-11"
+    },
+    {
+     "ref": "gal 5:22-25"
+    }
+   ]
+  },
+  {
+   "id": "mary",
+   "group": "christ",
+   "title": {
+    "es": "La Virgen María",
+    "en": "The Virgin Mary",
+    "pt": "A Virgem Maria"
+   },
+   "passages": [
+    {
+     "ref": "gen 3:15"
+    },
+    {
+     "ref": "isa 7:14"
+    },
+    {
+     "ref": "jdt 13:18-20",
+     "editions": {
+      "vulgate": "jdt 13:23-25"
+     }
+    },
+    {
+     "ref": "luk 1:26-38"
+    },
+    {
+     "ref": "luk 1:39-45"
+    },
+    {
+     "ref": "luk 1:46-55"
+    },
+    {
+     "ref": "luk 2:15-19"
+    },
+    {
+     "ref": "luk 2:33-35"
+    },
+    {
+     "ref": "joh 2:1-5"
+    },
+    {
+     "ref": "joh 19:25-27"
+    },
+    {
+     "ref": "act 1:12-14"
+    },
+    {
+     "ref": "rev 12:1-6"
+    }
+   ]
+  },
+  {
+   "id": "church",
+   "group": "christ",
+   "title": {
+    "es": "La Iglesia",
+    "en": "The Church",
+    "pt": "A Igreja"
+   },
+   "passages": [
+    {
+     "ref": "mat 16:13-19"
+    },
+    {
+     "ref": "mat 28:16-20"
+    },
+    {
+     "ref": "joh 10:14-16"
+    },
+    {
+     "ref": "joh 17:20-23"
+    },
+    {
+     "ref": "joh 21:15-17"
+    },
+    {
+     "ref": "act 2:42-47"
+    },
+    {
+     "ref": "1co 12:12-20"
+    },
+    {
+     "ref": "eph 2:19-22"
+    },
+    {
+     "ref": "eph 4:1-6"
+    },
+    {
+     "ref": "1ti 3:14-15"
+    },
+    {
+     "ref": "1pe 2:9-10"
+    }
+   ]
+  }
+ ]
+}

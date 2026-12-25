@@ -1136,6 +1136,26 @@ class CatholicDataRepository(
         return out.toList()
     }
 
+    /** A citation in the Bible being read (its own words, numbering and book names), or null when that Bible lacks it. */
+    fun chosenPassage(raw: String, language: AppLanguage, edition: String = _activeBibleEditionId.value): ChosenPassage? {
+        val editionId = resolvedEditionId(edition, language)
+        val provider = bibleProvider ?: return null
+        val verses = citedVerses(raw, editionId, language)
+        val first = verses.firstOrNull() ?: return null
+        val text = verses.groupBy { it.chapter }.flatMap { (chapter, cited) ->
+            val byNumber = provider.getVerses(first.bookId, chapter, language, editionId).associateBy { it.number }
+            cited.mapNotNull { byNumber[it.verse]?.text?.get(language)?.trim()?.takeIf(String::isNotEmpty) }
+        }.joinToString(" ")
+        return ChosenPassage(studyScriptureLabel(raw, language, editionId), text, first.bookId, first.chapter,
+            first.verse.takeIf { ':' in raw })
+    }
+
+    fun bookChapterLabel(passage: ChosenPassage, language: AppLanguage): String =
+        "${BibleData.catholicCanonBooks.firstOrNull { it.id == passage.bookId }?.name?.get(language).orEmpty()} ${passage.chapter}".trim()
+
+    fun bibleEditionName(edition: String, language: AppLanguage): String =
+        bibleEditions?.edition(resolvedEditionId(edition, language))?.name.orEmpty()
+
     /**
      * Cross-references of a course or plan citation ([raw], e.g. `joh 3:16` or `psa 23`), grouped by
      * verse: the [perVerse] strongest links of each of the first [maxVerses] verses that have any.

@@ -55,6 +55,9 @@ class PrayerDetailsCatalog(private val open: (String) -> InputStream) {
         }
     }
 
+    /** Another file of the same folder. */
+    internal fun stream(file: String): InputStream = open(file)
+
     private val moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
     private val adapter = moshi.adapter<List<RawPrayerEntry>>(
         Types.newParameterizedType(List::class.java, RawPrayerEntry::class.java)

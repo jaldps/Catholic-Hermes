@@ -180,6 +180,9 @@ fun ScriptureStudyScreen(
     var selectedTrackIndex by rememberSaveable { mutableIntStateOf(linked?.let { tracks.indexOf(it) } ?: 0) }
     var activeLessonId by rememberSaveable { mutableStateOf<String?>(initialLessonId?.takeIf { linked != null }) }
 
+    // Topics and paintings are screens of their own; the route survives the trip to the Bible reader and back.
+    var tool by rememberSaveable { mutableStateOf(initialLessonId?.takeIf(StudyTool::isTool)) }
+
     val allProgress by dao.getAllScriptureProgress().collectAsState(initial = emptyList())
     val completedLessonIds = remember(allProgress) {
         allProgress.filter { it.isCompleted }.map { it.lessonId }.toSet()
@@ -191,7 +194,7 @@ fun ScriptureStudyScreen(
     // Opening or leaving a lesson starts with the banner whole (the scaffold's bar follows accumulated scroll).
     val pageDispatcher = remember { androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher() }
     val noScroll = remember { object : androidx.compose.ui.input.nestedscroll.NestedScrollConnection {} }
-    LaunchedEffect(activeLessonId) {
+    LaunchedEffect(activeLessonId, tool) {
         pageDispatcher.dispatchPostScroll(
             consumed = androidx.compose.ui.geometry.Offset(0f, 1_000_000f), available = androidx.compose.ui.geometry.Offset.Zero,
             source = androidx.compose.ui.input.nestedscroll.NestedScrollSource.UserInput
@@ -217,7 +220,13 @@ fun ScriptureStudyScreen(
         }
         val currentTrack = tracks.getOrElse(selectedTrackIndex) { tracks.first() }
         val lesson = activeLessonId?.let { id -> tracks.flatMap { it.lessons }.firstOrNull { it.id == id } }
-        if (lesson == null) {
+        val openTool = tool
+        if (openTool != null) {
+            // Each page keeps its own scroll and choices.
+            lessonState.SaveableStateProvider(openTool) {
+                StudyToolScreen(openTool, repository, currentLanguage, onRoute = { tool = it }, onOpenBible = onOpenBible)
+            }
+        } else if (lesson == null) {
             TrackOverviewView(
                 repository = repository,
                 header = header,
@@ -229,6 +238,7 @@ fun ScriptureStudyScreen(
                 bottom = bottom,
                 onSelectTrack = { selectedTrackIndex = it },
                 onOpenCatechism = onOpenCatechism,
+                onOpenTool = { tool = it },
                 onSelectLesson = {
                     selectedTrackIndex = tracks.indexOfFirst { track -> track.id == it.trackId }.coerceAtLeast(0)
                     activeLessonId = it.id
@@ -294,6 +304,7 @@ private fun TrackOverviewView(
     bottom: androidx.compose.ui.unit.Dp,
     onSelectTrack: (Int) -> Unit,
     onOpenCatechism: ((Int) -> Unit)?,
+    onOpenTool: (String) -> Unit,
     onSelectLesson: (ScriptureLesson) -> Unit
 ) {
     val design = LocalAppDesign.current
@@ -329,10 +340,10 @@ private fun TrackOverviewView(
             )
         }
         val faithPaths: @Composable () -> Unit = {
-            FaithPathsEntry(repository, currentLanguage, onOpenCatechism) { id ->
+            FaithPathsEntry(repository, currentLanguage, onOpenCatechism, onOpenLesson = { id ->
                 tracks.asSequence().flatMap { it.lessons.asSequence() }
                     .firstOrNull { it.id == id }?.let(onSelectLesson)
-            }
+            }, onOpenTool = onOpenTool)
         }
         if (twoUp) {
             // Landscape phone: the course picker and the faith paths side by side instead of two 770 dp stretched cards.

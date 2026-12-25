@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.material3.Text
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
@@ -74,7 +75,7 @@ import kotlinx.coroutines.withContext
  * Explore destinations (Hábitos y Virtudes, Vida espiritual), shown unchanged. The old destinations still exist and
  * open the matching section.
  */
-enum class MyPathSection { HUB, HABITS, DIARY, TEMPTATIONS, PRACTICES }
+enum class MyPathSection { HUB, HABITS, DIARY, TEMPTATIONS, PRACTICES, BOUQUET }
 
 /**
  * Start page of «Mi camino»: the shared header, «Hoy en mi camino» (today's habits, the fidelity run, the reading plan
@@ -248,6 +249,13 @@ fun MyPathHub(
                             onClick = { onOpenSection(MyPathSection.PRACTICES) },
                             modifier = Modifier.testTag("my_path_section_practices")
                         )
+                        AppListRow(
+                            title = tr("Ramillete espiritual", "Spiritual bouquet", "Ramalhete espiritual"),
+                            subtitle = tr("Oraciones y obras por alguien", "Prayers and works for someone", "Orações e obras por alguém"),
+                            leadingIcon = Icons.Outlined.VolunteerActivism,
+                            onClick = { onOpenSection(MyPathSection.BOUQUET) },
+                            modifier = Modifier.testTag("my_path_section_bouquet")
+                        )
                         if (onOpenBookmarks != null) ReadingBookmarksEntry(language, onOpenBookmarks, "my_path_bookmarks", bookmarkSubtitle)
                     }
                     Spacer(Modifier.height(12.dp))
@@ -351,6 +359,13 @@ fun MyPathHub(
                     leadingIcon = AppIcons.pair(AppIconSlot.PRACTICES).first,
                     onClick = { onOpenSection(MyPathSection.PRACTICES) },
                     modifier = Modifier.testTag("my_path_section_practices")
+                )
+                AppListRow(
+                    title = tr("Ramillete espiritual", "Spiritual bouquet", "Ramalhete espiritual"),
+                    subtitle = tr("Oraciones y obras por alguien", "Prayers and works for someone", "Orações e obras por alguém"),
+                    leadingIcon = Icons.Outlined.VolunteerActivism,
+                    onClick = { onOpenSection(MyPathSection.BOUQUET) },
+                    modifier = Modifier.testTag("my_path_section_bouquet")
                 )
                 if (onOpenBookmarks != null) ReadingBookmarksEntry(language, onOpenBookmarks, "my_path_bookmarks", bookmarkSubtitle)
             }

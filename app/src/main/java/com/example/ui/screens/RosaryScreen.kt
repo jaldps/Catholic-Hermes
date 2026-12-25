@@ -122,11 +122,15 @@ import com.example.data.repository.Chaplet
 import com.example.data.repository.ChapletCatalog
 import com.example.data.repository.ChapletPrayers
 import com.example.ui.components.BeadStyle
+import com.example.data.repository.LatinPrayer
+import com.example.data.repository.LatinPrayers
 import com.example.data.repository.LitanyLine
 import com.example.data.repository.LitanyOfLoreto
 import com.example.data.repository.RosaryMysteryReflection
 import com.example.data.repository.rosaryMysteryReflection
+import com.example.ui.components.LatinText
 import com.example.ui.components.RosaryBeadHaptics
+import com.example.ui.components.rememberLatinChoice
 import com.example.ui.components.BeadKind
 import com.example.ui.components.BeadReel
 import com.example.ui.components.RosaryLoopMap
@@ -434,6 +438,21 @@ private fun chapletClosing(lang: AppLanguage) = Said(
         "Ó Deus Eterno, em quem a misericórdia é infinita e o tesouro da compaixão inesgotável, olhai-nos com bondade e aumentai a Vossa misericórdia em nós, para que nos momentos difíceis não desesperemos nem desanimemos, mas com grande confiança nos submetamos à Vossa santa vontade, que é o próprio Amor e a Misericórdia. Amém.\n\nJesus, eu confio em Vós!"
     )
 )
+
+/** The Latin of a step whose words are one of the common prayers. The Fatima prayer and the chaplet's own words have none here. */
+internal fun latinOf(step: GuideStep, lang: AppLanguage): LatinPrayer? {
+    val id = when (step.leader) {
+        signOfCross(lang).leader -> "sign_of_the_cross"
+        ourFather(lang).leader -> "our_father"
+        hailMary(lang).leader -> "hail_mary"
+        gloryBe(lang).leader -> "glory_be"
+        hailHolyQueen(lang).leader -> "salve_regina"
+        prayForUs(lang).leader -> "rosary_versicle"
+        rosaryCollect(lang).leader -> "rosary_collect"
+        else -> if (step.name == creedName(lang)) "creed" else return null
+    }
+    return LatinPrayers.default[id]
+}
 
 private fun LocalizedText.said(lang: AppLanguage, response: LocalizedText? = null) =
     Said(get(lang), response?.get(lang) ?: "")
@@ -2055,6 +2074,7 @@ private fun PrayerBody(
     } else design.spacing.readingMaxWidth
     val leaderSpoken = spokenNow != null && (spokenNow == step.leader || spokenNow == step.narration)
     val responseSpoken = spokenNow != null && step.response.isNotBlank() && spokenNow == step.response
+    val latin = if (rememberLatinChoice().shown) remember(step, lang) { latinOf(step, lang) } else null
 
     Column {
         if (step.optional) {
@@ -2083,16 +2103,19 @@ private fun PrayerBody(
             if (step.response.isBlank()) {
                 val ink by animateColorAsState(p.textPrimary, label = "leader")
                 Text(text = step.leader, style = reading, color = ink, modifier = Modifier.testTag("prayer_leader_text").then(readingAnchor?.textModifier("leader") ?: Modifier))
+                latin?.let { Spacer(Modifier.height(8.dp)); LatinText(it.whole, Modifier.testTag("prayer_latin_text"), reading) }
             } else {
                 val leaderInk by animateColorAsState(if (responseSpoken) p.textSecondary else p.textPrimary, tween(if (design.reduceMotion) 0 else 300), label = "leader")
                 val responseInk by animateColorAsState(if (leaderSpoken) p.textSecondary else p.textPrimary, tween(if (design.reduceMotion) 0 else 300), label = "response")
                 HungVoice("V.", step.leader, reading, leaderInk, if (catholicPortrait) p.accent else p.textSecondary,
                     Modifier.testTag("prayer_leader_text").then(readingAnchor?.textModifier("leader") ?: Modifier), flat = catholicPortrait)
+                latin?.let { Spacer(Modifier.height(4.dp)); LatinVoice(it.latin, reading, catholicPortrait) }
                 Spacer(Modifier.height(10.dp))
                 HungVoice(
                     "R.", step.response, reading, responseInk, if (catholicPortrait) p.accent else p.textSecondary,
                     responseModifier.then(readingAnchor?.textModifier("response") ?: Modifier), flat = catholicPortrait
                 )
+                latin?.response?.let { Spacer(Modifier.height(4.dp)); LatinVoice(it, reading, catholicPortrait) }
             }
             if (showMeditation) step.mysteryReflection?.let {
                 Spacer(Modifier.height(12.dp))
@@ -2114,6 +2137,26 @@ private fun PrayerBody(
     }
 }
 
+/** Latin under a voice, on the same text edge: the mark is already said above it. */
+@Composable
+private fun LatinVoice(text: String, style: TextStyle, flat: Boolean) {
+    if (!flat) return LatinText(text, Modifier.testTag("prayer_latin_text"), style)
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Spacer(Modifier.width(rememberVoiceMarkWidth(style)))
+        LatinText(text, Modifier.weight(1f).testTag("prayer_latin_text"), style)
+    }
+}
+
+@Composable
+private fun rememberVoiceMarkWidth(style: TextStyle): Dp {
+    val markStyle = style.copy(fontWeight = FontWeight.Bold)
+    val measure = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(markStyle, measure, density) {
+        with(density) { listOf("R.", "V.").maxOf { measure.measure(it, markStyle, maxLines = 1).size.width }.toDp() }
+    }
+}
+
 /**
  * One voice of a dialogue: the text on the gutter, and its "V." / "R." mark in
  * the reading face (0.72em, secondary ink, on the first baseline) right-aligned
@@ -2123,14 +2166,7 @@ private fun PrayerBody(
 private fun HungVoice(mark: String, text: String, style: TextStyle, ink: Color, markInk: Color, modifier: Modifier = Modifier, flat: Boolean = false) {
     if (flat) {
         val markStyle = style.copy(fontWeight = FontWeight.Bold)
-        val measure = rememberTextMeasurer()
-        val density = LocalDensity.current
-        val markWidth = remember(markStyle, measure, density) {
-            with(density) { maxOf(
-                measure.measure("R.", markStyle, maxLines = 1).size.width,
-                measure.measure("V.", markStyle, maxLines = 1).size.width
-            ).toDp() }
-        }
+        val markWidth = rememberVoiceMarkWidth(style)
         Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(mark, style = markStyle, color = markInk, maxLines = 1, softWrap = false,
                 modifier = Modifier.width(markWidth).alignByBaseline().clearAndSetSemantics {})
@@ -2390,6 +2426,7 @@ private fun OptionsSheet(
     val p = design.palette
     val styles = LocalAppTextStyles.current
     val isRosary = spec.isRosary
+    val latin = rememberLatinChoice()
     val modes = listOf(RecitationVoiceMode.DUAL_DIALOGUE, RecitationVoiceMode.MALE, RecitationVoiceMode.FEMALE)
     val landscape = appWindowClass() == AppWindowClass.LandscapePhone
     val settings: @Composable () -> Unit = {
@@ -2402,6 +2439,16 @@ private fun OptionsSheet(
                 onClick = onToggleInstructions,
                 modifier = Modifier.testTag("prayer_instructions_toggle").semantics {
                     toggleableState = if (instructionsOn) ToggleableState.On else ToggleableState.Off
+                }
+            )
+            if (guide.steps.any { latinOf(it, lang) != null }) AppListRow(
+                title = lang.pick("Texto en latín", "Latin text", "Texto em latim"),
+                trailingText = if (latin.shown) lang.pick("Activo", "On", "Ativo") else lang.pick("Inactivo", "Off", "Desativado"),
+                showsNavigationAffordance = false,
+                selected = latin.shown,
+                onClick = latin::toggle,
+                modifier = Modifier.testTag("rosary_latin_toggle").semantics {
+                    toggleableState = if (latin.shown) ToggleableState.On else ToggleableState.Off
                 }
             )
             AppListRow(lang.pick("Tamaño y tipo de letra", "Text size and font", "Tamanho e tipo de letra"),

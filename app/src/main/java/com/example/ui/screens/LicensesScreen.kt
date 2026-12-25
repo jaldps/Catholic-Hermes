@@ -164,7 +164,7 @@ fun LicensesScreen(currentLanguage: AppLanguage, onOpenBibleCredits: () -> Unit)
                             )
                             AppListRow(
                                 title = FontLicense.DIVINUM_OFFICIUM.title,
-                                subtitle = pick("Martirologio y latín de las antífonas de Adviento · MIT", "Martyrology and Latin of the Advent antiphons · MIT", "Martirológio e latim das antífonas do Advento · MIT"),
+                                subtitle = pick("Martirologio y latín de oraciones y antífonas · MIT", "Martyrology and Latin of prayers and antiphons · MIT", "Martirológio e latim de orações e antífonas · MIT"),
                                 leadingIcon = AppIcons.pair(AppIconSlot.PRAYERS).first,
                                 onClick = { selected = FontLicense.DIVINUM_OFFICIUM.name },
                                 modifier = Modifier.testTag("license_divinum_officium")

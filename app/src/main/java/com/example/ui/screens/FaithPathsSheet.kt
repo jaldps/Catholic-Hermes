@@ -1,5 +1,7 @@
 package com.example.ui.screens
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
@@ -31,7 +33,9 @@ internal fun FaithPathsEntry(
     repository: CatholicDataRepository,
     language: AppLanguage,
     onOpenCatechism: ((Int) -> Unit)?,
-    onOpenLesson: (String) -> Unit
+    onOpenLesson: (String) -> Unit,
+    /** Opens one of the study tools listed under the paths (see [StudyTool]). */
+    onOpenTool: (String) -> Unit
 ) {
     val spacing = LocalAppDesign.current.spacing
     val title = LocalizedText("Itinerarios de fe", "Paths of faith", "Caminhos da fé").get(language)
@@ -50,6 +54,20 @@ internal fun FaithPathsEntry(
             leadingIcon = AppIcons.pair(AppIconSlot.CATECHISM).first,
             modifier = Modifier.testTag("study_faith_paths"),
             onClick = { expanded = true }
+        )
+        AppListRow(
+            LocalizedText("Temas de la Biblia", "Bible topics", "Temas da Bíblia").get(language),
+            subtitle = LocalizedText("Pasajes elegidos para leer y rezar", "Chosen passages to read and pray", "Passagens escolhidas para ler e rezar").get(language),
+            leadingIcon = AppIcons.pair(AppIconSlot.BIBLE).first,
+            modifier = Modifier.testTag("study_bible_topics"),
+            onClick = { onOpenTool(StudyTool.TOPICS) }
+        )
+        AppListRow(
+            LocalizedText("Mirar para rezar", "Look and pray", "Olhar para rezar").get(language),
+            subtitle = LocalizedText("Los misterios del Rosario en veinte cuadros", "The mysteries of the Rosary in twenty paintings", "Os mistérios do Rosário em vinte quadros").get(language),
+            leadingIcon = Icons.Outlined.Image,
+            modifier = Modifier.testTag("study_paintings"),
+            onClick = { onOpenTool(StudyTool.ART) }
         )
     }
     if (!expanded) return

@@ -971,6 +971,11 @@ fun MainApp(
                                     onOpenConfession = { go(AppDestination.CONFESSION) },
                                     onOpenFirstFridays = { go(AppDestination.FIRST_FRIDAYS) }
                                 )
+
+                                MyPathSection.BOUQUET -> com.example.ui.screens.SpiritualBouquetScreen(
+                                    preferencesStore, currentLanguage, com.example.ui.screens.rememberToday(),
+                                    listFrame = { LandscapeListColumn(it) }
+                                )
                             }
                         }
                     }
