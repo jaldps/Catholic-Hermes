@@ -32,13 +32,13 @@ object LiturgicalServiceGuidance {
         val easterOctave = today.lectionaryKey.startsWith("easter_octave_day")
         if (!christmas && !easterOctave && (date.isSunday || today.rank == CelebrationRank.SOLEMNITY)) return null
         val base = if (next.isSunday) LocalizedText(
-            "Si hoy vas a la Misa vespertina, normalmente se celebra la del domingo.",
-            "If you go to Mass this evening, it is usually the Sunday Mass.",
-            "Se hoje você for à Missa vespertina, normalmente se celebra a do domingo."
+            "La Misa vespertina de hoy suele ser ya la del domingo.",
+            "This evening's Mass is usually already the Sunday Mass.",
+            "A Missa vespertina de hoje costuma já ser a do domingo."
         ) else LocalizedText(
-            "Si hoy vas a la Misa vespertina, normalmente se celebra la de mañana: ${tomorrow.title.es}.",
-            "If you go to Mass this evening, it is usually tomorrow's: ${tomorrow.title.en}.",
-            "Se hoje você for à Missa vespertina, normalmente se celebra a de amanhã: ${tomorrow.title.pt}."
+            "La Misa vespertina de hoy suele ser ya la de mañana: ${tomorrow.title.es}.",
+            "This evening's Mass is usually already tomorrow's: ${tomorrow.title.en}.",
+            "A Missa vespertina de hoje costuma já ser a de amanhã: ${tomorrow.title.pt}."
         )
         if (tomorrow.lectionaryKey !in ownVigil && tomorrow.celebration.id !in ownVigil) return base
         return LocalizedText(

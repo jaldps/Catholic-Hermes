@@ -474,7 +474,7 @@ class FullAppScreenshotTest {
                         compose.activity.window, compose.activity.window.decorView).isAppearanceLightStatusBars
                     println("WROTE ${scrollFile.absolutePath}; light status glyphs = $lightGlyphs")
                 }
-                if (fixReview || detailsMode == "true" || detailsMode == "remates" || detailsMode == "piezas" || detailsMode == "velita") {
+                if (fixReview || detailsMode == "true" || detailsMode == "remates" || detailsMode == "piezas" || detailsMode == "velita" || detailsMode == "c278") {
                     fun detail(name: String, includeDialog: Boolean = false, navigate: () -> Unit) {
                         navigate()
                         compose.waitForIdle()
@@ -519,6 +519,28 @@ class FullAppScreenshotTest {
                             compose.onNodeWithTag("mini_candle").performClick()
                         }
                         compose.runOnUiThread { com.example.data.audio.OratoryAmbience.off() }
+                    } else if (detailsMode == "c278") {
+                        // The corrections of 2.7.8: the Mass of today and tomorrow, the chaplet's promises, a sheet over the keyboard.
+                        fun settle() { compose.waitForIdle(); Thread.sleep(1500); compose.waitForIdle() }
+                        when (destination) {
+                            AppDestination.BIBLE -> {
+                                val mass = when (language) { AppLanguage.ES -> "Misa"; AppLanguage.PT -> "Missa"; else -> "Mass" }
+                                detail("mass") { compose.onNodeWithText(mass).performClick(); settle() }
+                                val list = if (landscape) "missal_side" else "daily_missal_screen"
+                                detail("mass_note") { compose.onNodeWithTag(list).performTouchInput { swipe(Offset(centerX, height * 0.6f), Offset(centerX, height * 0.6f - 200.dp.toPx()), durationMillis = 800) }; settle() }
+                                detail("mass_tomorrow") {
+                                    compose.onNodeWithTag(list).performScrollToNode(hasTestTag("mass_show_tomorrow"))
+                                    compose.onNodeWithTag(list).performTouchInput { swipe(Offset(centerX, height * 0.6f), Offset(centerX, height * 0.6f - 200.dp.toPx()), durationMillis = 800) }; settle()
+                                    compose.onNodeWithTag("mass_show_tomorrow").performClick(); settle()
+                                }
+                                detail("mass_back") { compose.onNodeWithTag(list).performScrollToNode(hasTestTag("mass_show_today")); settle() }
+                            }
+                            AppDestination.PRAYERS -> detail("promises") {
+                                compose.onNodeWithTag("open_chaplet_row").performScrollTo().performClick(); settle()
+                                compose.onNodeWithTag("prayer_content_scroll").performScrollToNode(hasTestTag("mercy_chaplet_promise_source")); settle()
+                            }
+                            else -> Unit
+                        }
                     } else if (detailsMode == "piezas") {
                         // One section that fails does not leave the others without pictures.
                         try {

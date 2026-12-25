@@ -2614,7 +2614,8 @@ internal fun DailyMissalView(
                         }
                     }
                     MissalCardKey -> item(key = key) {
-                        TodayMassCard(reading, currentLanguage, seasonColor, isoToday, celebrationHeading, goodFriday || holySaturday)
+                        TodayMassCard(reading, currentLanguage, seasonColor, isoToday, celebrationHeading, goodFriday || holySaturday,
+                            showsPicture = serviceGuidance == null)
                     }
                     // Landscape phone: the day's readings, selectable; the chosen one is read on the right.
                     MissalLessonListKey -> item(key = key) {
@@ -2640,16 +2641,23 @@ internal fun DailyMissalView(
                         )
                         val anticipated = remember(date, rules) { LiturgicalServiceGuidance.anticipatedMass(date, rules) }
                         if (onShowTomorrow != null && anticipated != null) {
-                            Text(anticipated.get(currentLanguage), style = styles.callout, color = p.textPrimary,
-                                modifier = Modifier.padding(horizontal = design.spacing.gutter + 4.dp).padding(top = 14.dp).testTag("mass_anticipated_note"))
-                            AppTextButton(
-                                if (date.plusDays(1).isSunday) currentLanguage.pick("Ver lecturas del domingo", "See Sunday's readings", "Ver leituras do domingo")
-                                else currentLanguage.pick("Ver lecturas de mañana", "See tomorrow's readings", "Ver leituras de amanhã"),
-                                onShowTomorrow, Modifier.padding(horizontal = design.spacing.gutter).testTag("mass_show_tomorrow"))
+                            AppListGroup(Modifier.padding(top = 12.dp).testTag("mass_anticipated_note")) {
+                                AppListRow(
+                                    title = if (date.plusDays(1).isSunday) currentLanguage.pick("Ver lecturas del domingo", "See Sunday's readings", "Ver leituras do domingo")
+                                        else currentLanguage.pick("Ver lecturas de mañana", "See tomorrow's readings", "Ver leituras de amanhã"),
+                                    subtitle = anticipated.get(currentLanguage),
+                                    onClick = onShowTomorrow,
+                                    modifier = Modifier.testTag("mass_show_tomorrow")
+                                )
+                            }
                         }
-                        if (onShowToday != null) AppTextButton(
-                            currentLanguage.pick("Volver a las lecturas de hoy", "Back to today's readings", "Voltar às leituras de hoje"),
-                            onShowToday, Modifier.padding(horizontal = design.spacing.gutter).padding(top = 6.dp).testTag("mass_show_today"))
+                        if (onShowToday != null) AppListGroup(Modifier.padding(top = 12.dp)) {
+                            AppListRow(
+                                title = currentLanguage.pick("Volver a las lecturas de hoy", "Back to today's readings", "Voltar às leituras de hoje"),
+                                onClick = onShowToday,
+                                modifier = Modifier.testTag("mass_show_today")
+                            )
+                        }
                         androidx.compose.foundation.layout.FlowRow(
                             Modifier.fillMaxWidth().padding(horizontal = design.spacing.gutter).padding(top = 12.dp),
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -3149,7 +3157,9 @@ private fun inicioDateLine(iso: String, language: AppLanguage): String? = runCat
 @Composable
 private fun TodayMassCard(
     reading: DailyMassReading, currentLanguage: AppLanguage, seasonColor: Color, isoDate: String,
-    celebrationHeading: String, solemnService: Boolean
+    celebrationHeading: String, solemnService: Boolean,
+    /** Off on days with their own notice above the card, which already takes that room. */
+    showsPicture: Boolean = true
 ) {
     val design = LocalAppDesign.current
     val p = design.palette
@@ -3158,7 +3168,7 @@ private fun TodayMassCard(
     // A plain card: the Last Supper is content, framed and clipped inside it (CATHOLIC1.md §1.4).
     AppCard(Modifier.padding(horizontal = design.spacing.gutter).testTag("missal_today_card")) {
         // With very large text the picture gives its place to the words and to the guide below the card.
-        if (!solemnService && !appIsLandscapePhone() && LocalDensity.current.fontScale < 1.5f) {
+        if (showsPicture && !solemnService && !appIsLandscapePhone() && styles.body.fontSize.value * LocalDensity.current.fontScale < 22f) {
             val art = rememberFirstAsset("heroes/lumen/mass.jpg", "heroes/cathedral_dome.jpg")
             val bitmap = rememberAssetBitmap(art, 1080)
             val meta = rememberHeroMeta(art)
@@ -3168,7 +3178,7 @@ private fun TodayMassCard(
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     alignment = meta.alignment,
-                    modifier = Modifier.fillMaxWidth().height(112.dp).clip(design.shapes.thumbnail)
+                    modifier = Modifier.fillMaxWidth().height(96.dp).clip(design.shapes.thumbnail)
                 )
                 Spacer(Modifier.height(14.dp))
             }
