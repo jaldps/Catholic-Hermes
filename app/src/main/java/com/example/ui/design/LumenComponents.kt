@@ -1,5 +1,8 @@
 package com.example.ui.design
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.layout.onPlaced
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -1209,18 +1212,38 @@ fun AppFilterChips(
     selectedIndex: Int,
     onSelect: (Int) -> Unit,
     modifier: Modifier = Modifier,
-    tagFor: ((Int) -> String)? = null
+    tagFor: ((Int) -> String)? = null,
+    /** What the screen reader says for a chip whose label is only a number. */
+    describe: ((Int) -> String?)? = null
 ) {
     val design = LocalAppDesign.current
+    val scroll = rememberScrollState()
+    val gutter = with(LocalDensity.current) { design.spacing.gutter.roundToPx() }
+    // The chosen chip is always whole on screen: its left edge and width, inside the margins.
+    var chosen by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    LaunchedEffect(chosen, scroll.viewportSize, scroll.maxValue) {
+        val (x, width) = chosen ?: return@LaunchedEffect
+        if (scroll.viewportSize == 0 || scroll.maxValue == 0 || scroll.maxValue == Int.MAX_VALUE) return@LaunchedEffect
+        val to = when {
+            x < scroll.value -> x
+            x + width + 2 * gutter > scroll.value + scroll.viewportSize -> x + width + 2 * gutter - scroll.viewportSize
+            else -> return@LaunchedEffect
+        }
+        if (design.reduceMotion) scroll.scrollTo(to) else scroll.animateScrollTo(to)
+    }
     Row(
         modifier
             .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
+            .horizontalScroll(scroll)
             .padding(horizontal = design.spacing.gutter, vertical = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         options.forEachIndexed { i, label ->
-            AppKitChip(label, i == selectedIndex, { onSelect(i) }, Modifier.tagged(tagFor?.invoke(i)))
+            val said = describe?.invoke(i)
+            AppKitChip(label, i == selectedIndex, { onSelect(i) }, Modifier
+                .then(if (i == selectedIndex) Modifier.onPlaced { chosen = it.positionInParent().x.roundToInt() to it.size.width } else Modifier)
+                .then(if (said != null) Modifier.semantics { contentDescription = said } else Modifier)
+                .tagged(tagFor?.invoke(i)))
         }
     }
 }

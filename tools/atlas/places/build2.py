@@ -1,5 +1,6 @@
 import sys,os,json,re,collections,csv,math
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../..'))
+import chk
 from chk import chap,V
 P=os.environ['ATLAS_WORK']+'/'
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'build1.py')).read().split("def dist")[0].split("ALT=")[0].split("R=list")[0])
@@ -90,6 +91,11 @@ def site(q,own):
 nt=set(list(order)[list(order).index('mat'):]); gos={'mat','mar','luk','joh'}
 def ref(v): return f"{v[0]} {v[1]}:{v[2]}"+(f"={v[3][0]}:{v[3][1]}" if v[3] and v[3]!='x' else '')
 WATER={'Dead Sea':{},'Sea of Galilee':{'lat':32.82,'lon':35.59},'Mediterranean Sea':{'lat':33.6,'lon':32.6},'Adriatic Sea':{'lat':42.6,'lon':16.2},'Red Sea':{}}
+NOT_A_PLACE={'Joram','Recem','Elcesite','Arorite','Pharathonite','Meronathite','Naamathite','Salaboni'}
+def printed(l,v):
+    r,_,o=v.partition('='); b=r.split()[0]; c,a=map(int,(o or r.split()[1]).split(':'))
+    if not o and b=='psa': c=chk.ps(c)
+    return chk.chap('bundled-'+l,b,c).get(a,'')
 out=[]
 for p in s:
     vs=sorted({tuple(tuple(q) if isinstance(q,list) else q for q in v) for v in p['vs']},key=lambda v:(order[v[0]],v[1],v[2]))
@@ -106,6 +112,9 @@ for p in s:
     own=set(p['n'].values())
     o={'id':p['id'],'name':p['n'],'lat':round(p['l'][0] if p['l'] else p['lat'],4),'lon':round(p['l'][1] if p['l'] else p['lon'],4),'sure':p['c'],'verses':[ref(v) for v in vs],'key':vs.index(kv),'total':total}
     t={l:n for l,n in p['b'].items() if nz(n)!=nz(p['n'][l]) and nz(n) not in nz(p['n'][l])}
+    # only what the verse shown with the place prints, so that anyone can check it; never a people or a person
+    kr=ref(kv)
+    t={l:n for l,n in t.items() if n not in NOT_A_PLACE and re.search(r'(?<!\w)'+re.escape(n)+r'(?!\w)',printed(l,kr))}
     if t: o['also']=t
     if p['c']!='region':
         q=site(p['site'],own)

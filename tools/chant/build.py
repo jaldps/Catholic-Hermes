@@ -50,6 +50,9 @@ def melody(name):
     # rhythmic signs: vertical and horizontal episemas, dots, and the placing of both
     body = re.sub(r"\(([^)]*)\)", lambda m: "(" + re.sub(r"\[[^\]]*\]|_\d*|['.]", "", m[1]) + ")", body)
     body = re.sub(r"([^\s()]*)\(\)", r"\1", body).replace("*", "")
+    # one spelling for the whole book: the diphthongs joined, as the chant books print them
+    for plain, joined in (("aé", "ǽ"), ("ae", "æ"), ("oe", "œ"), ("Ae", "Æ")): body = re.sub(plain + r"(?![^()]*\))", joined, body)
+    body = re.sub(r"(In\([^)]*\))ten(\([^)]*\)de)", r"\1tén\2", body)
     clef, body = re.match(r"\s*\(([cf]\d)\)(.*)", body, re.S).groups()
     body = re.sub(r"\b\d\.\s*", "", body)
     body = re.sub(r"\s+([:;,])", r"\1", body)
@@ -68,6 +71,10 @@ def capitals(text):
     first = re.sub(r"(^|\))([^()]+)", lambda m: m[1] + m[2].lower(), first)
     return first[0].upper() + first[1:] + rest
 
+SPELLING = {
+    "es": {"tambien": "también", "Jesus": "Jesús", "oracion": "oración", "varon": "varón", "crímen": "crimen"},
+    "pt": {"saiste": "saíste", "protector": "protetor", "prémio": "prêmio", "Baptista": "Batista", "Unigénito": "Unigênito", "dextra": "destra"},
+}
 LANGS = {"es": "Espanol", "en": "English", "pt": "Portugues"}
 def translation(lang, file, section):
     text = (DO / LANGS[lang] / file).read_text(encoding="utf-8")
@@ -84,6 +91,8 @@ def translation(lang, file, section):
         if skip: skip = 0; continue
         assert not line.startswith(("(", "@", "$", "&")), line
         lines.append(re.sub(r"^(?:v\.|\*)\s*", "", line))
+    # misprints of the source, and the spelling of Portuguese the app uses
+    for wrong, right in SPELLING.get(lang, {}).items(): lines = [re.sub(rf"\b{wrong}\b", right, l) for l in lines]
     stanzas = [s.strip() for s in re.split(r"\n_\n|\n{2,}", "\n".join(lines).strip().strip("_").strip())]
     return [s for s in (re.sub(r"^_\n|\n_$|^_$", "", s).strip() for s in stanzas) if s]
 

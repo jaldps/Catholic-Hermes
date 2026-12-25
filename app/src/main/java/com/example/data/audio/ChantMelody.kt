@@ -12,6 +12,7 @@ import android.media.AudioTrack
 import android.os.Build
 import com.example.data.repository.Chant
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -77,7 +78,9 @@ class ChantMelodyPlayer(private val context: Context, private val scope: Corouti
         held = true
         _playing.value = chant.id
         val notes = guideMelody(chant, high)
-        job = scope.launch {
+        // Lazy, so that [job] already names this melody when it starts.
+        val started = scope.launch(start = CoroutineStart.LAZY) {
+            val self = coroutineContext[Job]
             var track: AudioTrack? = null
             try {
                 val player = AudioTrack.Builder().setAudioAttributes(attributes)
@@ -113,9 +116,12 @@ class ChantMelodyPlayer(private val context: Context, private val scope: Corouti
             } catch (_: UnsupportedOperationException) {
             } finally {
                 track?.let { runCatching { it.pause(); it.flush() }; it.release() }
-                if (job == null || job?.isCancelled != true) silence()
+                // A melody replaced by another leaves the new one's state alone.
+                if (job === self) { job = null; silence() }
             }
         }
+        job = started
+        started.start()
     }
 
     fun stop() {

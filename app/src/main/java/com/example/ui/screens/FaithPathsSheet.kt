@@ -48,7 +48,7 @@ internal fun FaithPathsEntry(
         pillar = null
         topicId = null
     }
-    AppListGroup(Modifier.padding(horizontal = if (com.example.ui.design.appIsLandscapePhone()) 0.dp else spacing.gutter).padding(top = spacing.cardGap)) {
+    AppListGroup(Modifier.padding(top = spacing.cardGap)) {
         AppListRow(
             title,
             subtitle = LocalizedText("Credo, sacramentos, vida en Cristo y oración", "Creed, sacraments, life in Christ and prayer", "Credo, sacramentos, vida em Cristo e oração").get(language),

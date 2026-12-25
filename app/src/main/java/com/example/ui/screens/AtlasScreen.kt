@@ -5,7 +5,11 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateCentroid
+import androidx.compose.foundation.gestures.calculatePan
+import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -56,7 +60,9 @@ import androidx.compose.ui.graphics.drawscope.Fill
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.positionChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
@@ -195,7 +201,7 @@ private fun AtlasMapPage(
         )
     }
     val map: @Composable (Modifier) -> Unit = { modifier ->
-        AtlasCanvas(atlas, shown, place, route?.lines.orEmpty(), "$filter:$journey", language, ::select, modifier)
+        AtlasCanvas(atlas, shown, place, route?.lines.orEmpty(), "$filter:$journey", language, ::select, !appIsLandscapePhone(), modifier)
     }
     val card: @Composable (Modifier) -> Unit = { modifier ->
         val back = "${StudyTool.ATLAS}:${place.id}" + if (route != null) ":$journey:$stop" else ""
@@ -262,10 +268,35 @@ private val Waters = listOf(
     Triple(50.8, 28.2, Triple("Golfo Pérsico", "Persian Gulf", "Golfo Pérsico"))
 )
 
+/**
+ * Moves and zooms the map. Inside the page's list, one finger going up or down belongs to the list: the map takes it once
+ * it goes sideways, and always takes two fingers.
+ */
+private suspend fun PointerInputScope.mapGestures(inList: Boolean, onMove: (Offset, Offset, Float) -> Unit) = awaitEachGesture {
+    awaitFirstDown(requireUnconsumed = false)
+    var walked = Offset.Zero
+    var ours = false
+    while (true) {
+        val event = awaitPointerEvent()
+        val down = event.changes.count { it.pressed }
+        if (down == 0 || event.changes.any { it.isConsumed }) break
+        val pan = event.calculatePan()
+        if (!ours) {
+            walked += pan
+            ours = down > 1 || walked.getDistance() > viewConfiguration.touchSlop && (!inList || kotlin.math.abs(walked.x) > kotlin.math.abs(walked.y))
+        }
+        if (ours) {
+            val zoom = event.calculateZoom()
+            if (pan != Offset.Zero || zoom != 1f) onMove(event.calculateCentroid(useCurrent = false), pan, zoom)
+            event.changes.forEach { if (it.positionChanged()) it.consume() }
+        }
+    }
+}
+
 @Composable
 private fun AtlasCanvas(
     atlas: BibleAtlas, places: List<AtlasPlace>, selected: AtlasPlace, route: List<FloatArray>, frame: String, language: AppLanguage,
-    onSelect: (AtlasPlace) -> Unit, modifier: Modifier
+    onSelect: (AtlasPlace) -> Unit, inList: Boolean, modifier: Modifier
 ) {
     val design = LocalAppDesign.current
     val palette = design.palette
@@ -300,8 +331,10 @@ private fun AtlasCanvas(
         if (scale == 0f) {
             if (route.isNotEmpty()) {
                 val xs = places.map { it.x }; val ys = places.map { it.y }
-                scale = min(w * 0.80f / (xs.max() - xs.min()), h * 0.72f / (ys.max() - ys.min())).coerceIn(least, most)
-                cx = (xs.max() + xs.min()) / 2; cy = (ys.max() + ys.min()) / 2
+                // The whole journey fits beside the zoom buttons.
+                val free = w - 62f * dp
+                scale = min(free * 0.88f / (xs.max() - xs.min()), h * 0.72f / (ys.max() - ys.min())).coerceIn(least, most)
+                cx = (xs.max() + xs.min()) / 2 + 31f * dp / scale; cy = (ys.max() + ys.min()) / 2
             } else {
                 scale = (if (selected.certainty == PlaceCertainty.REGION) 60f else 260f) * dp
                 cx = selected.x; cy = selected.y
@@ -328,6 +361,8 @@ private fun AtlasCanvas(
             val dots = ArrayList<Offset>()
             val result = ArrayList<Mark>()
             val gap = 4f * dp
+            // With few places, a name also keeps away from the dots of the others, named or not.
+            val all = if (places.size <= 60) places.map(at) else emptyList()
             for (p in listOf(selected) + places) {
                 if (result.size >= 70) break
                 if (p.id == selected.id && result.isNotEmpty()) continue
@@ -342,11 +377,12 @@ private fun AtlasCanvas(
                     Offset(c.x + r + gap, c.y - th / 2), Offset(c.x - r - gap - tw, c.y - th / 2),
                     Offset(c.x - tw / 2, c.y + r), Offset(c.x - tw / 2, c.y - r - th)
                 )
-                val corner = spots.firstOrNull { s ->
+                val free = spots.filter { s ->
                     val box = Rect(s, Size(tw, th))
                     box.left >= gap && box.top >= gap && box.right <= w - gap && box.bottom <= h - gap && taken.none { it.overlaps(box.inflate(gap)) } &&
                         dots.none { box.inflate(6f * dp).contains(it) }
                 }
+                val corner = free.firstOrNull { s -> all.none { it != c && Rect(s, Size(tw, th)).inflate(12f * dp).contains(it) } } ?: free.firstOrNull()
                 if (corner == null && dotless) continue
                 if (!dotless) dots += c
                 corner?.let { taken += Rect(it, Size(tw, th)) }
@@ -357,8 +393,8 @@ private fun AtlasCanvas(
         Canvas(
             Modifier.fillMaxSize()
                 .semantics { contentDescription = summary }
-                .pointerInput(frame, w, h) {
-                    detectTransformGestures { centroid, pan, zoom, _ ->
+                .pointerInput(frame, w, h, inList) {
+                    mapGestures(inList) { centroid, pan, zoom ->
                         val next = (scale * zoom).coerceIn(least, most)
                         // The point under the fingers stays under them.
                         val gx = cx + (centroid.x - w / 2) / scale; val gy = cy + (centroid.y - h / 2) / scale
@@ -451,7 +487,7 @@ private fun Legend(language: AppLanguage, route: Boolean, modifier: Modifier) {
                     val dp = LocalDensity.current.density
                     Canvas(Modifier.size(16.dp).clearAndSetSemantics { }) { drawMark(c, center, ink, dp) }
                     Text(when (c) {
-                        PlaceCertainty.SURE -> language.pick("Segura", "Certain", "Segura")
+                        PlaceCertainty.SURE -> language.pick("Conocida", "Known", "Conhecida")
                         PlaceCertainty.LIKELY -> language.pick("Probable", "Probable", "Provável")
                         else -> language.pick("Discutida", "Disputed", "Discutida")
                     }, style = styles.footnote, color = palette.textSecondary)
@@ -472,7 +508,7 @@ private fun Legend(language: AppLanguage, route: Boolean, modifier: Modifier) {
 
 internal fun certaintyLine(place: AtlasPlace, language: AppLanguage): String {
     val word = when (place.certainty) {
-        PlaceCertainty.SURE -> language.pick("Ubicación segura", "Certain location", "Localização segura")
+        PlaceCertainty.SURE -> language.pick("Ubicación conocida", "Known location", "Localização conhecida")
         PlaceCertainty.LIKELY -> language.pick("Ubicación probable", "Probable location", "Localização provável")
         PlaceCertainty.UNSURE -> language.pick("Ubicación discutida", "Disputed location", "Localização discutida")
         PlaceCertainty.REGION -> language.pick("Región, señalada de forma aproximada", "Region, marked approximately", "Região, marcada de forma aproximada")

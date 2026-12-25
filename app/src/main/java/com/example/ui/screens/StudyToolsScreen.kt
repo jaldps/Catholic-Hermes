@@ -1,5 +1,14 @@
 package com.example.ui.screens
 
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.NestedScrollDispatcher
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import com.example.ui.design.statusBarHeight
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -170,6 +179,8 @@ private fun TopicIndex(groups: List<Pair<String, List<BibleTopic>>>, language: A
     }
 }
 
+private val StillConnection = object : NestedScrollConnection {}
+
 @Composable
 private fun TopicPassages(
     topic: BibleTopic, place: Int, repository: CatholicDataRepository, language: AppLanguage, onOpenBible: OpenStudyBible?
@@ -188,15 +199,29 @@ private fun TopicPassages(
     val shown = passages.data.orEmpty().withIndex().filter { (_, p) ->
         p.second != null && (testament == 0 || p.first.isNewTestament == (testament == 2))
     }
-    LaunchedEffect(passages.data != null) { if (place > 0 && passages.data != null) state.scrollToItem(place + 1) }
+    val chips = topic.passages.any { !it.isNewTestament }
+    val clear = with(LocalDensity.current) { (statusBarHeight() + 72.dp).roundToPx() }
+    val jump = remember { NestedScrollDispatcher() }
+    var landed by rememberSaveable(topic.id) { mutableStateOf(place <= 0) }
+    LaunchedEffect(passages.data != null) {
+        if (landed || passages.data == null) return@LaunchedEffect
+        landed = true
+        // Below the top bar, after the header and the chips; an edition may leave a passage out.
+        val at = shown.indexOfFirst { it.index == place }
+        if (at >= 0) {
+            state.scrollToItem(at + if (chips) 2 else 1, -clear)
+            // A jump is not a drag: the page's bar is told that the banner is gone, as in the Bible.
+            jump.dispatchPostScroll(Offset(0f, -1_000_000f), Offset.Zero, NestedScrollSource.UserInput)
+        }
+    }
     LazyColumn(
-        Modifier.fillMaxSize().testTag("bible_topic"), state = state, contentPadding = bottomSpace(),
+        Modifier.fillMaxSize().nestedScroll(StillConnection, jump).testTag("bible_topic"), state = state, contentPadding = bottomSpace(),
         verticalArrangement = Arrangement.spacedBy(design.spacing.cardGap)
     ) {
         item(key = "head") {
             AppDetailHeader(topic.title.get(language), meta = language.pick("Pasajes para leer y rezar", "Passages to read and pray", "Passagens para ler e rezar"))
         }
-        if (topic.passages.any { !it.isNewTestament }) item(key = "testament") {
+        if (chips) item(key = "testament") {
             AppFilterChips(
                 listOf(
                     language.pick("Todos", "All", "Todos"), language.pick("Antiguo Testamento", "Old Testament", "Antigo Testamento"),
@@ -279,13 +304,14 @@ private fun PaintingView(
     }
     val steps: @Composable (Modifier) -> Unit = { modifier ->
         AppFilterChips(
-            listOf(whole) + painting.details.indices.map { "${it + 1}" }, step, { step = it }, modifier, tagFor = { "painting_step_$it" }
+            listOf(whole) + painting.details.indices.map { "${it + 1}" }, step, { step = it }, modifier, tagFor = { "painting_step_$it" },
+            describe = { i -> painting.details.getOrNull(i - 1)?.let { language.pick("Detalle $i: ", "Detail $i: ", "Detalhe $i: ") + it.title.get(language) } }
         )
     }
     val card: @Composable (Modifier) -> Unit = { modifier ->
         AppCard(modifier.fillMaxWidth().testTag("painting_card")) {
             Text(detail?.title?.get(language) ?: painting.title.get(language), style = styles.title3, color = palette.textPrimary,
-                modifier = Modifier.semantics { heading() })
+                modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite })
             Spacer(Modifier.height(6.dp))
             Text(
                 detail?.text?.get(language) ?: language.pick(

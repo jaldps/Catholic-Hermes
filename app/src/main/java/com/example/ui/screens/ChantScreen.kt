@@ -1,5 +1,8 @@
 package com.example.ui.screens
 
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.Lifecycle
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
@@ -88,7 +91,10 @@ internal fun ChantScreen(language: AppLanguage, readingId: String?, onRead: (Cha
     val book = content.data
     val chant = book?.chants?.firstOrNull { it.id == open }
     if (book != null && chant != null) {
-        AppBackHandler { open = null }
+        AppBackHandler {
+            if (readingId == chant.id) onStopReading()
+            open = null
+        }
         ChantPage(book, chant, language, readingId == chant.id, { onRead(chant) }, onStopReading)
         return
     }
@@ -117,7 +123,13 @@ private fun ChantPage(book: ChantBook, chant: Chant, language: AppLanguage, read
     val context = LocalContext.current.applicationContext
     val scope = rememberCoroutineScope()
     val player = remember(chant.id) { ChantMelodyPlayer(context, scope) }
-    DisposableEffect(player) { onDispose { player.stop() } }
+    // The melody has no notification to stop it from, so it ends when the app leaves the screen.
+    val owner = LocalLifecycleOwner.current
+    DisposableEffect(player, owner) {
+        val observer = LifecycleEventObserver { _, event -> if (event == Lifecycle.Event.ON_STOP) player.stop() }
+        owner.lifecycle.addObserver(observer)
+        onDispose { owner.lifecycle.removeObserver(observer); player.stop() }
+    }
     val playing by player.playing.collectAsState()
     val active by player.active.collectAsState()
     var high by rememberSaveable { mutableStateOf(false) }

@@ -329,8 +329,8 @@ private fun BouquetWordsSheet(bouquet: SpiritualBouquet?, language: AppLanguage,
         }
     ) {
         SheetColumn {
-            Field(language.pick("Para quién", "For whom", "Para quem"), person, language.pick("Mamá", "Mum", "Mamãe"), "bouquet_person") { person = it }
-            Field(language.pick("Ocasión (opcional)", "Occasion (optional)", "Ocasião (opcional)"), occasion, language.pick("En su cumpleaños", "On her birthday", "No aniversário dela"), "bouquet_occasion") { occasion = it }
+            Field(language.pick("Para quién", "For whom", "Para quem"), person, language.pick("mamá", "Mum", "mamãe"), "bouquet_person") { person = it }
+            Field(language.pick("Ocasión (opcional)", "Occasion (optional)", "Ocasião (opcional)"), occasion, language.pick("en su cumpleaños", "on her birthday", "no aniversário dela"), "bouquet_occasion") { occasion = it }
             Field(language.pick("De parte de (opcional)", "From (optional)", "Da parte de (opcional)"), from, language.pick("Tu nombre", "Your name", "Seu nome"), "bouquet_from") { from = it }
         }
     }
@@ -355,9 +355,7 @@ private fun GiftSheet(gift: BouquetGift?, language: AppLanguage, onDismiss: () -
         }
     ) {
         SheetColumn {
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                GiftKind.entries.forEach { AppKitChip(it.chip.get(language), it == kind, { kindName = it.name }, Modifier.testTag("gift_kind_${it.name.lowercase()}")) }
-            }
+            // How many comes first: in landscape the kinds would push it under the button.
             if (kind == GiftKind.OTHER) GlassField(text, { text = it.take(BouquetCodec.MAX_TEXT) },
                 language.pick("Escribe tu ofrenda", "Write your offering", "Escreva sua oferenda"), "gift_text", singleLine = true)
             else Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -365,6 +363,9 @@ private fun GiftSheet(gift: BouquetGift?, language: AppLanguage, onDismiss: () -
                     modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite })
                 AppGlassIconButton(Icons.Outlined.Remove, language.pick("Una menos", "One fewer", "Uma a menos"), { if (count > 1) count-- }, tag = "gift_less")
                 AppGlassIconButton(Icons.Outlined.Add, language.pick("Una más", "One more", "Mais uma"), { if (count < 99) count++ }, tag = "gift_more")
+            }
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                GiftKind.entries.forEach { AppKitChip(it.chip.get(language), it == kind, { kindName = it.name }, Modifier.testTag("gift_kind_${it.name.lowercase()}")) }
             }
             if (gift != null) AppTextButton(language.pick("Quitar esta ofrenda", "Remove this offering", "Remover esta oferenda"), onRemove, Modifier.testTag("gift_remove"))
         }
