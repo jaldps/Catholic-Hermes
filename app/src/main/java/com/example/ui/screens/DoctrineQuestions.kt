@@ -780,7 +780,7 @@ private fun QuestionPage(
 
 private fun refLabel(ref: FoundationRef, repository: CatholicDataRepository, language: AppLanguage): String = when (ref) {
     is FoundationRef.BibleRef -> {
-        repository.foundationLabel(ref.reference, language)
+        scriptureRef(repository.foundationLabel(ref.reference, language), language)
     }
     is FoundationRef.CatechismRef -> {
         val number = language.catechismAbbreviation + " " + ref.startParagraph +

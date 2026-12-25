@@ -39,6 +39,7 @@ class PsalmVersesTest {
         check("psa 46:2", "Dios es para nosotros refugio", "Our God is our refuge", "Deus é nosso refúgio")
         // A psalm printed without a shift, and the ones the Vulgate joins or splits.
         check("psa 23:2", "Él me hace recostar", "He hath set me in a place of pasture", "em verdes pastos")
+        check("psa 11:4", "Está Yahvé en su santo templo", "The Lord is in his holy temple", "O Senhor habita no seu santo templo")
         check("psa 115:1", "No a nosotros", "Not to us", "Não a nós")
         check("psa 116:12", "¿Qué daré", "What shall I render", "Que darei")
         check("psa 147:12", "Da gloria a Yahvé", "Praise the Lord, O Jerusalem", "Louva, ó Jerusalém")
@@ -48,6 +49,12 @@ class PsalmVersesTest {
         assertNull(repo.chosenPassage("psa 3:1", AppLanguage.EN, "bundled-en"))
         assertNotNull(repo.chosenPassage("psa 3:1", AppLanguage.ES, "bundled-es"))
         assertEquals(1, ReadingPlanLinks.bibleTarget("psa 3:1", "bundled-en")!!.verse)
+    }
+
+    @Test fun psalmElevenKeepsItsFirstSentence() = withRepo { repo ->
+        for ((edition, words) in listOf("bundled-en" to "put my trust", "en.drbcr" to "put my trust"))
+            assertTrue(edition, repo.chosenPassage("psa 11:1", AppLanguage.EN, edition)!!.text.contains(words))
+        assertTrue(repo.chosenPassage("psa 11:1", AppLanguage.PT, "bundled-pt")!!.text.length > 60)
     }
 
     @Test fun labelsShowBothNumbers() = withRepo { repo ->

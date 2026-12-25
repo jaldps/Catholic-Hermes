@@ -865,6 +865,7 @@ private fun AdventAntiphonCard(antiphon: com.example.data.liturgy.AdventAntiphon
  * The one card-header pattern: the title (headline) on the left, its reference
  * (footnote, secondary ink) on the right, on one baseline. No icon.
  */
+@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 @Composable
 private fun CardHeader(title: String, reference: String) {
     val design = LocalAppDesign.current
@@ -877,25 +878,20 @@ private fun CardHeader(title: String, reference: String) {
         }
         return
     }
-    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
+    // A reference that does not fit beside the title goes under it, whole.
+    androidx.compose.foundation.layout.FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
         Text(
             title,
             style = styles.headline,
             color = design.palette.textPrimary,
-            modifier = Modifier.semantics { heading() }
+            modifier = Modifier.align(Alignment.Bottom).padding(end = 12.dp).semantics { heading() }
         )
-        if (reference.isNotBlank()) {
-            Spacer(Modifier.width(12.dp))
-            Text(
-                reference,
-                style = styles.footnote,
-                color = design.palette.textSecondary,
-                maxLines = com.example.ui.design.appMaxLines(1),
-                overflow = TextOverflow.Ellipsis,
-                textAlign = TextAlign.End,
-                modifier = Modifier.weight(1f).padding(bottom = 1.dp)
-            )
-        }
+        if (reference.isNotBlank()) Text(
+            reference,
+            style = styles.footnote,
+            color = design.palette.textSecondary,
+            modifier = Modifier.align(Alignment.Bottom).padding(bottom = 1.dp)
+        )
     }
 }
 
@@ -1201,9 +1197,8 @@ internal fun firstLineOf(text: String): String {
  */
 internal fun scriptureRef(reference: String, language: AppLanguage): String {
     var ref = TextFormat.ranges(reference.trim())
-    if (language != AppLanguage.EN) {
-        ref = ref.replace(Regex("^Salmos\\s+(\\d+)(?=\\s*,)"), "Salmo $1")
-    }
+    ref = if (language == AppLanguage.EN) ref.replace(Regex("^Psalms\\s+(\\d+)(?=:)"), "Psalm $1")
+    else ref.replace(Regex("^Salmos\\s+(\\d+)(?=\\s*,)"), "Salmo $1")
     return ref
 }
 

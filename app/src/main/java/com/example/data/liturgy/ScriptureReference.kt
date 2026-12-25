@@ -74,7 +74,7 @@ class ScriptureResolver(
     private val versesOf: (bookId: String, chapter: Int, AppLanguage) -> List<BibleVerse>,
     private val editionId: String?,
     /**
-     * For lectionary and daily-verse callers (no psalm conversion): the edition read in each language. When given,
+     * For lectionary callers (no psalm conversion): the edition read in each language. When given,
      * modern-numbered verses outside the psalter are moved to that edition's own division ([VerseDivisionMap], John 6)
      * for the passage, the verses and the label, which shows both numbers: "John 6:51-58 (6:51-59)".
      */
@@ -92,7 +92,7 @@ class ScriptureResolver(
     /**
      * Lesson citations are written in Hebrew numbering. [editionNumbering] non-null means "this reference is
      * Hebrew-numbered; present it in that edition's numbering": the label then reads e.g. `Sal 22 (21)`.
-     * Null (the default, used by lectionary and daily-verse callers) leaves the numbers untouched.
+     * Null (the default, used by lectionary callers) leaves the numbers untouched.
      */
     fun display(reference: ScriptureReference, language: AppLanguage, editionNumbering: PsalmNumbering? = null): String =
         "${bookLabel(reference, language)} ${displayRanges(reference, language, editionNumbering)}"
@@ -164,12 +164,12 @@ class ScriptureResolver(
                 endChapter = PsalmNumberingMap.hebrewToVulgate(r.endChapter).last()
             )
             val (start, from) = PsalmNumberingMap.verseInVulgate(r.chapter, startVerse)
-            val (end, to) = PsalmNumberingMap.verseInVulgate(r.endChapter, r.verseEnd ?: startVerse)
+            val (end, to) = PsalmNumberingMap.verseInVulgate(r.endChapter, r.verseEnd ?: startVerse, end = true)
             val last = to - PsalmNumberingMap.titleOffset(editionId, end)
             // A citation of the title alone ends on verse 0: this edition does not print it, so nothing is shown.
             val first = (from - PsalmNumberingMap.titleOffset(editionId, start)).let { if (last >= 1 || end != start) it.coerceAtLeast(1) else it }
             r.copy(chapter = start, verseStart = first, endChapter = end,
-                verseEnd = if (r.verseEnd == null && end == start) null else last)
+                verseEnd = if (r.verseEnd == null && end == start && last <= first) null else last)
         }
         val first = ranges.first()
         return reference.copy(chapter = first.chapter, verseStart = first.verseStart, verseEnd = first.verseEnd,

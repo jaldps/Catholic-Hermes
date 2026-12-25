@@ -831,6 +831,12 @@ class FullAppScreenshotTest {
                                 compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag(target))
                                 compose.waitForIdle()
                             }
+                            // «Más para hoy» is still open here.
+                            detail("daily_verse") {
+                                compose.onNodeWithTag("home_screen").performScrollToNode(hasTestTag("verse_of_the_day_card"))
+                                // Clear of the collapsed header, so the card's title shows.
+                                compose.onNodeWithTag("home_screen").performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.ScrollBy) { it(0f, -150f) }
+                            }
                         }
                         AppDestination.CONFESSION -> {
                             // The erase dialog needs a marked question; the details pass above captures it.

@@ -900,7 +900,7 @@ class CatholicDataRepository(
     /**
      * Study citations are Hebrew-numbered (Catechism) and resolve, by default, against the included edition
      * (never an optional one). [editionId] selects another edition; the psalm numbers are converted to its
-     * numbering and the label shows both, e.g. "Sal 22 (21)". Mass readings and the verse of the day do not use this.
+     * numbering and the label shows both, e.g. "Sal 22 (21)". Mass readings do not use this.
      */
     private fun studyResolver(editionId: String) = ScriptureResolver(
         bookName = { bookId, language -> BibleData.catholicCanonBooks.firstOrNull { it.id == bookId }?.name?.get(language) },

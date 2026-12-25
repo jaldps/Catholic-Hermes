@@ -6,15 +6,11 @@ enum class PsalmNumbering { HEBREW, VULGATE }
 /**
  * Hebrew (modern, Catechism) to Vulgate/LXX psalm chapter numbers.
  *
- * Only chapter numbers are mapped. Verse numbers are never shifted, so for the
- * Hebrew chapters that are split or joined in the Vulgate (9, 10, 114, 115,
- * 116 and 147) a reference with verses only resolves correctly when the cited
- * verses lie in the first Vulgate chapter of the pair at the same numbers
- * (Hebrew 9:1-21, 114:1-8, 116:1-9, 147:1-11). Whole-chapter citations are
- * always exact because both Vulgate chapters are read.
+ * Verses move too: in the psalms the Vulgate joins or splits (10, 115, 116 and 147), in psalm 11, and where an
+ * edition leaves the title out ([titleOffset]).
  *
- * Used only on the course/lesson path; lectionary, verse-of-the-day and
- * cross-reference data carry their own (Vulgate) numbers and never go through it.
+ * Used for lessons, plans, topics, the atlas, the verse of the day and the doctrine answers; lectionary, Compline
+ * and cross-reference data carry their own (Vulgate) numbers and never go through it.
  */
 object PsalmNumberingMap {
     /** Vulgate chapters that hold Hebrew psalm [hebrew] (1..150); one or two entries. */
@@ -29,8 +25,10 @@ object PsalmNumberingMap {
         else -> listOf(hebrew)
     }
 
-    /** Where verse [verse] of Hebrew psalm [hebrew] stands in the Vulgate count, titles counted: chapter to verse. */
-    fun verseInVulgate(hebrew: Int, verse: Int): Pair<Int, Int> = when {
+    /** Where verse [verse] of Hebrew psalm [hebrew] stands in the Vulgate count, titles counted: chapter to verse. [end] closes a range. */
+    fun verseInVulgate(hebrew: Int, verse: Int, end: Boolean = false): Pair<Int, Int> = when {
+        // Modern 11:1 holds the title and the first sentence, which are 10:1 and 10:2 in the Vulgate.
+        hebrew == 11 -> 10 to if (verse > 1 || end) verse + 1 else 1
         hebrew == 10 -> 9 to verse + 21
         hebrew == 115 -> 113 to verse + 8
         hebrew == 116 && verse >= 10 -> 115 to verse - 9
@@ -49,7 +47,10 @@ object PsalmNumberingMap {
 
     /** Verses to take from a title-counting number in Vulgate chapter [vulgate] of [editionId]. */
     fun titleOffset(editionId: String?, vulgate: Int): Int =
-        if (editionId == "bundled-en" && vulgate in englishWithoutTitle) 1 else 0
+        if (editionId == "bundled-en" && vulgate in englishWithoutTitle) 1
+        // The included Spanish Bible prints 10:1 as the modern ones do, title and first sentence together.
+        else if (editionId == "bundled-es" && vulgate == 10) 1
+        else 0
 
     /** Editions whose psalter follows the Vulgate/LXX count: the three original Bibles and Douay-Rheims (en.drbcr, verified in its text). */
     private val vulgateEditions = setOf("bundled", "bundled-es", "bundled-en", "bundled-pt", "en.drbcr")
