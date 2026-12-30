@@ -50,6 +50,31 @@ class WrittenDialogueTest {
         assertEquals("Líbranos, como piadoso.", refrain.last().text)
     }
 
+    private fun said(text: String, language: AppLanguage) = WrittenDialogue.turns(text, "", language)!!.map { it.text to it.response }
+
+    @Test fun aRefrainMarkedAtTheEndOfAStanzaIsSaidWholeInEnglishToo() = assertEquals(
+        listOf("Hear us, O Lord." to true, "To thee we cry." to false, "Hear us, O Lord." to true, "Right hand of the Father." to false, "Hear us, O Lord." to true),
+        said("R. Hear us, O Lord.\n\nTo thee we cry. R.\n\nRight hand of the Father. R.", AppLanguage.EN))
+
+    @Test fun commonPrayersArePrayedByHalvesHoweverTheyArePrinted() {
+        for ((language, name) in listOf(AppLanguage.ES to "Ave María.", AppLanguage.PT to "Ave-Maria.", AppLanguage.EN to "Hail Mary")) {
+            val turns = said("V. A.\nR. B.\n$name", language)
+            assertEquals("$name $turns", listOf(false, true, false, true), turns.map { it.second })
+            assertTrue(turns.last().first.length > 40)
+        }
+        val whole = "Dios te salve, María, llena eres de gracia. Santa María, Madre de Dios, ruega por nosotros."
+        val halves = listOf("Dios te salve, María, llena eres de gracia." to false, "Santa María, Madre de Dios, ruega por nosotros." to true)
+        assertEquals(halves, said("V. A.\nR. B.\n$whole", AppLanguage.ES).drop(2))
+        assertEquals(halves, said("V. A.\nR. B.\n" + whole.replace(" Santa", "\nSanta"), AppLanguage.ES).drop(2))
+        assertEquals("three in a row are three", 8, said("V. A.\nR. B.\nAve María.\nAve María.\nAve María.", AppLanguage.ES).size)
+        // A title over the prayer is read as a title, not prayed twice.
+        assertEquals(1, said("V. A.\nR. B.\nAve María.\n$whole", AppLanguage.ES).count { it.first.startsWith("Santa María") })
+    }
+
+    @Test fun aCollectOnTheLineOfTheResponseGoesBackToTheLeader() = assertEquals(
+        listOf("Rogai por nós." to false, "Para que sejamos dignos." to true, "Oremos. Nós vos rogamos." to false, "Amém." to true),
+        said("V. Rogai por nós.\nR. Para que sejamos dignos. Oremos. Nós vos rogamos. Amém.", AppLanguage.PT))
+
     @Test fun ordinaryTextIsLeftAsItWas() {
         for (text in listOf("Padre nuestro, que estás en el cielo.", "J. R. R. Tolkien era católico.", "San Pío V. promulgó el misal.",
             "I. Fe\nII. Esperanza\nIII. Caridad\nIV. Prudencia\nV. Justicia", "Dios te salve, María…"))

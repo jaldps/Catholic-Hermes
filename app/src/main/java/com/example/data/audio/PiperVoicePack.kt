@@ -165,7 +165,8 @@ private val PiperVoicePack.defaultLeader get() = speakers[if (language == AppLan
 private val PiperVoicePack.defaultResponse get() = speakers[9]
 
 /**
- * Auto is the Supertonic pair above when it is installed (its woman responds to a man chosen by hand to lead);
+ * Auto is the Supertonic pair above when it is installed (its woman responds to a Supertonic man chosen by
+ * hand to lead, and never both parts in one voice unless chosen so);
  * otherwise a distinct speaker from the same pack, then another installed pack.
  */
 internal fun choosePiperSpeakers(
@@ -179,10 +180,11 @@ internal fun choosePiperSpeakers(
     val preferred = packs.firstOrNull { it.supertonic }
     fun explicit(name: String?) = speakers.firstOrNull { it.key == name }
     fun canUseAndroid(name: String?) = androidAvailable && name != null && !name.startsWith("piper:")
-    val leader = explicit(savedLeader) ?: (preferred?.defaultLeader ?: speakers.first()).takeUnless { canUseAndroid(savedLeader) }
+    val automatic = preferred?.run { if (explicit(savedResponse) == defaultLeader) defaultResponse else defaultLeader }
+    val leader = explicit(savedLeader) ?: (automatic ?: speakers.first()).takeUnless { canUseAndroid(savedLeader) }
     val response = explicit(savedResponse) ?: if (canUseAndroid(savedResponse)) null else {
         if (leader != null && leader.pack.supertonic) leader.pack.run { if (leader.id < 5) defaultResponse else defaultLeader }
-        else if (leader == null && preferred != null) preferred.defaultResponse
+        else if (preferred != null) preferred.defaultResponse
         else leader?.pack?.speakers?.firstOrNull { it != leader }
             ?: speakers.firstOrNull { it != leader }
             ?: speakers.firstOrNull { !androidAvailable }

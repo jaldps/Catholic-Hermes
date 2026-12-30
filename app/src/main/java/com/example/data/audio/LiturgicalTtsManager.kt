@@ -847,12 +847,13 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     /**
      * One thing said by one voice. [shown]: the text of the page it belongs to, highlighted while it is
-     * said. [breath]: the silence before it, unless it is the first. [halves]: the common prayer it is
+     * said. [breath]: the silence before it, unless it is the first; [lead]: the silence before it when it
+     * is, for what you say before the voice. [halves]: the common prayer it is
      * half of, when it is not the whole request that is one.
      */
     private data class VoicePart(
         val name: String, val text: String, val response: Boolean, val speaker: PiperSpeaker?,
-        val shown: String = text, val breath: Long = 900, val halves: Pair<String, String>? = null
+        val shown: String = text, val breath: Long = 900, val lead: Long = 0, val halves: Pair<String, String>? = null
     )
 
     /**
@@ -869,7 +870,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
                     yours += 700 + (turn.text.length * 65 / speedMultiplier).toLong()
                 } else {
                     add(VoicePart("turn$i", turn.text, turn.response, if (turn.response) choice.response else choice.leader,
-                        shown = turn.shown, breath = TURN_BREATH_MS + yours, halves = turn.halves))
+                        shown = turn.shown, breath = TURN_BREATH_MS + yours, lead = if (isEmpty()) yours else 0, halves = turn.halves))
                     yours = 0
                 }
             }
@@ -888,6 +889,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         discardCarried()
         // A short silence lets the chime ring before the first word.
         if (chime) silence(gen, "pre", 350, flush = true)
+        parts.firstOrNull()?.lead?.takeIf { it > 0 }?.let { silence(gen, "lead", it, flush = !chime) }
         parts.forEachIndexed { i, part ->
             if (i > 0) silence(gen, "breath$i", part.breath, flush = false)
             queuePart(gen, part.name, part.text, female = part.response, flush = i == 0 && !chime, choice.android, shown = part.shown)
@@ -940,6 +942,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
                     }
                     NarrationTrace.span(NarrationTrace.Span.CHIME_WAIT, gen) { NarrationTrace.pause(350, gen); delay(350) }
                 }
+                if (parts[0].lead > 0) { NarrationTrace.pause(parts[0].lead, gen); delay(parts[0].lead) }
                 var usePiper = true
                 parts.forEachIndexed { index, part ->
                     if (index > 0) NarrationTrace.span(NarrationTrace.Span.BREATH_WAIT, gen, index) { NarrationTrace.pause(part.breath, gen); delay(part.breath) }
@@ -1090,6 +1093,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
                 var segments = segmentsOf(gen, parts, 0, usePiper)
                 if (firstKey != null) ahead = adopted ?: start(firstKey, 0)
                 if (chime) NarrationTrace.span(NarrationTrace.Span.CHIME_WAIT, gen) { NarrationTrace.pause(350, gen); delay(350) }
+                if (parts[0].lead > 0) { NarrationTrace.pause(parts[0].lead, gen); delay(parts[0].lead) }
                 parts.forEachIndexed { index, part ->
                     if (index > 0) {
                         NarrationTrace.span(NarrationTrace.Span.BREATH_WAIT, gen, index) { NarrationTrace.pause(part.breath, gen); delay(part.breath) }

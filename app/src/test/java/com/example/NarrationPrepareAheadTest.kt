@@ -210,6 +210,13 @@ class NarrationPrepareAheadTest {
         runUntilSilent(audio)
         assertEquals(listOf("Envía tu Espíritu.", "Oremos juntos."), piper.synthesized.map { it.text })
         assertTrue("time to answer", starts()[1] - ends()[0] > 2_000)
+
+        // You lead: the voice waits for your versicle before its first answer.
+        NarrationTrace.reset()
+        audio.setVoiceMode(RecitationVoiceMode.FEMALE)
+        audio.speakDialogue("V/. Envía tu Espíritu y serán creadas.\nR/. Y renovarás la faz de la tierra.", "")
+        runUntilSilent(audio)
+        assertTrue("time to lead", starts().single() > 2_000)
     }
 
     // ------------------------------------------------------------------ the breath

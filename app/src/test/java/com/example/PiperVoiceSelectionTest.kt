@@ -59,9 +59,10 @@ class PiperVoiceSelectionTest {
             assertEquals(supertonic[first] to supertonic[9], leader to response)
             assertEquals(listOf(true, true), listOf(leader!!.label.startsWith("Supertonic F${first + 1}"), response!!.label.startsWith("Supertonic M5")))
             assertEquals(null to supertonic[9], choosePiperSpeakers(all, ANDROID_AUTOMATIC, null, true))
-            // A voice chosen by hand stays.
+            assertEquals("never one voice for both unless asked", supertonic[9] to supertonic[first], choosePiperSpeakers(all, null, supertonic[first].key, true))
+            // A voice chosen by hand stays, and M5 answers it.
             val mine = all.first { !it.supertonic }.speakers.first()
-            assertEquals(mine, choosePiperSpeakers(all, mine.key, null, true).first)
+            assertEquals(mine to supertonic[9], choosePiperSpeakers(all, mine.key, null, true))
             assertEquals(supertonic[first] to mine, choosePiperSpeakers(all, null, mine.key, true))
         }
     }

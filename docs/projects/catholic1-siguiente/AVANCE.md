@@ -93,6 +93,8 @@ Rama `claude/correcciones-278`. Doce puntos: VIS-01, MISA-05, PRIV-02, PRIV-04, 
 - **Voces.** `choosePiperSpeakers`: F1 y M5 en español, F4 y M5 en inglés y portugués. No se descargan solas: piden aceptar su licencia.
 - **Botones del tutorial.** La lección y el video toman los bordes de la pantalla además de los de su ventana (`appWindowEdges`), como ya hacían las hojas.
 - **Pruebas:** `WrittenDialogueTest`, `NarrationPrepareAheadTest`, `PiperVoiceSelectionTest`, `TutorialAndChapletBackTest`.
+- **Crítico independiente:** pidió dos correcciones, ya hechas: un «R.» al final de estrofa que se leía en inglés y la espera para tu primer versículo cuando guías tú. También se corrigieron el Avemaría abreviado como «Ave María.», las oraciones impresas enteras (ahora por mitades), la colecta en la misma línea que la respuesta y la pareja de voces cuando una se elige a mano.
+- **Sin cambiar:** los estribillos «Líbranos, &c.» de la novena 255 se dicen abreviados; el editor del diario mantiene sus propios márgenes.
 - **Sin comprobar en un teléfono:** cómo suena y el toque de los botones.
 
 ## Tutorial de toda la app y sección de coronillas · en la 2.8.0

@@ -336,7 +336,12 @@ internal fun TutorialLesson(tutorial: Tutorial, topic: TutorialTopic, language: 
                     Text(topic.example.get(language), style = styles.body, color = p.textPrimary)
                 }
             }
-            Column(Modifier.fillMaxWidth().widthIn(max = 520.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // Side by side when the screen is low, so the example keeps its room.
+            if (wide) Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                topic.open?.let { AppSecondaryCapsule(language.tutorial("Abrir en la app", "Open in the app", "Abrir no app"), onClick = { onOpen(it) }, modifier = Modifier.weight(1f), fillWidth = true, tag = "tutorial_lesson_open") }
+                if (next != null) AppPrimaryCapsule(language.tutorial("Siguiente: ", "Next: ", "Próximo: ") + next.title.get(language), onClick = { onTopic(next) }, modifier = Modifier.weight(1f), tag = "tutorial_next_topic")
+                else AppPrimaryCapsule(language.tutorial("Terminar", "Finish", "Concluir"), onClick = onClose, modifier = Modifier.weight(1f), tag = "tutorial_finish")
+            } else Column(Modifier.fillMaxWidth().widthIn(max = 520.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Spacer(Modifier.height(4.dp))
                 if (next != null) AppPrimaryCapsule(language.tutorial("Siguiente: ", "Next: ", "Próximo: ") + next.title.get(language), onClick = { onTopic(next) }, tag = "tutorial_next_topic")
                 topic.open?.let { AppSecondaryCapsule(language.tutorial("Abrir en la app", "Open in the app", "Abrir no app"), onClick = { onOpen(it) }, fillWidth = true, tag = "tutorial_lesson_open") }
