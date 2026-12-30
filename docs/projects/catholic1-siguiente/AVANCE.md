@@ -94,7 +94,8 @@ Rama `claude/eloquent-franklin-5ie2sj`.
 - **Una sola fuente.** `tools/tutorial/scenes.txt` (qué se toca) y `tools/tutorial/text/` (qué se dice). De ahí salen las imágenes, el texto, la práctica y el video.
 - **Rehacerlo.** `TutorialShots*Test` con `-Pshots.only=tutorial -Pshots.lang=es|en|pt`, después `oratory.cjs`, `build.py` y `video.py`. `build.py` falla si un paso no tiene imagen o un texto falta en un idioma.
 - **Voz del video.** Supertonic 3, sintética, con los mismos archivos que descarga la app, comprobados por SHA-256. El video lo dice al empezar.
-- **Orar en pantallas estrechas.** Si los cinco apartados no caben en una línea, van en dos.
-- **Pruebas:** `TutorialTest`, `ChapletPurposesTest`, `ChapletFlowTest`.
+- **Orar en pantallas estrechas.** Si los cinco apartados no caben en una línea, van en dos o más, con cada palabra entera.
+- **Pruebas:** `TutorialTest`, `TutorialAndChapletBackTest`, `ChapletPurposesTest`, `ChapletFlowTest`.
+- **Sin corregir:** los filtros de las coronillas recortan su texto con letra muy grande; 18 de las 55 coronillas no tienen intención propia.
 - **Sin corregir, ya estaba en la 2.7.8:** en horizontal y con letra al 130 %, la tarjeta de la Divina Misericordia es más alta que la del Rosario (`CompactPrayerGuidesTest`).
 - **Sin comprobar en un teléfono:** sonido y giro del video, TalkBack y la descarga completa.

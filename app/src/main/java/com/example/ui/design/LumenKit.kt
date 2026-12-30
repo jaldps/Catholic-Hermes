@@ -1304,19 +1304,26 @@ object LumenKit : AppKit {
                     w + spare * w / widths.sum() + selectedExtra * (1f - kotlin.math.abs(at - i)).coerceIn(0f, 1f)
                 }
             }
-            // Five or more words that cannot share one line even compact take two, so none hides off the edge.
+            // Five or more words that cannot share one line even compact take two, so none hides off the edge;
+            // each word has room in proportion to its width, so none breaks (more lines at the largest text).
             if (scrolling && compact && options.size >= 5) {
-                val perRow = (options.size + 1) / 2
-                val room = maxWidth.value - 8f - (perRow - 1) * 4f
-                val rowLabels = if (textWidthsOf(options).max() + 16f <= room / perRow) options else compactOptions
-                Column(Modifier.fillMaxWidth().lumenGlass(shape, lifted = false).clip(shape).padding(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                fun rowsFit(words: List<String>, count: Int) = textWidthsOf(words).chunked(count).all { row ->
+                    row.sum() + row.size * 12f + (row.size - 1) * 4f <= maxWidth.value - 8f
+                }
+                val most = (options.size + 1) / 2
+                val rowLabels = if (rowsFit(options, most)) options else compactOptions
+                val perRow = (most downTo 1).firstOrNull { rowsFit(rowLabels, it) } ?: 1
+                val rowWidths = textWidthsOf(rowLabels)
+                // Concentric with the 48 dp segments: a full capsule this tall would cut the corner ones.
+                val trackShape = androidx.compose.foundation.shape.RoundedCornerShape(28.dp)
+                Column(Modifier.fillMaxWidth().lumenGlass(trackShape, lifted = false).clip(trackShape).padding(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     options.indices.chunked(perRow).forEach { row ->
                         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                             row.forEach { index ->
                                 val active = index == selectedIndex
                                 val description = optionDescriptions.getOrNull(index) ?: options[index].takeIf { it != rowLabels[index] }
                                 Box(
-                                    Modifier.weight(1f).fillMaxHeight().heightIn(min = 48.dp)
+                                    Modifier.weight(rowWidths[index] + 12f).fillMaxHeight().heightIn(min = 48.dp)
                                         .then(if (!active) Modifier else if (design.isSanctuary) Modifier.clip(shape).background(p.action) else Modifier.liquidPane(shape, thumb))
                                         .clip(shape)
                                         .lumenPress({ onSelect(index) }, role = Role.Tab, shape = shape)

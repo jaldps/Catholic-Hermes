@@ -408,9 +408,11 @@ private fun TutorialPicture(topic: TutorialTopic, step: Int, language: AppLangua
         val h = maxOf(maxHeight * place.height, 48.dp).coerceAtMost(maxHeight)
         val x = (maxWidth * (place.x + place.width / 2) - w / 2).coerceIn(0.dp, maxWidth - w)
         val y = (maxHeight * (place.y + place.height / 2) - h / 2).coerceIn(0.dp, maxHeight - h)
-        // The pictures are of the light theme and the frame may fall on ivory, gold or navy: a navy ring edged in ivory shows on all three.
+        // The pictures are of the light theme and the frame may fall on ivory, gold or navy: a navy ring lined in ivory shows on all three.
         val ring = RoundedCornerShape(12.dp)
-        Box(Modifier.offset(x, y).size(w, h).clip(ring).background(MarkGold.copy(alpha = 0.30f * pulse)).border(5.dp, MarkIvory, ring).border(3.dp, MarkNavy, ring)
+        Box(Modifier.offset(x, y).size(w, h).clip(ring).background(MarkGold.copy(alpha = 0.30f * pulse))
+            // The first border is painted last: navy at the edge, ivory just inside it.
+            .border(3.dp, MarkNavy, ring).border(5.dp, MarkIvory, ring)
             .clickable(role = Role.Button, onClick = onHit)
             .semantics { contentDescription = language.tutorial("Lugar marcado", "Marked place", "Lugar marcado") }.testTag("tutorial_place"))
     }

@@ -665,7 +665,7 @@ class FullAppScreenshotTest {
                         AppDestination.TUTORIAL_GUIDED -> {
                             detail("lesson", includeDialog = true) { compose.onNodeWithTag("tutorial_continue").performClick() }
                             detail("miss", includeDialog = true) { compose.onNodeWithTag("tutorial_picture").performClick() }
-                            detail("ending", includeDialog = true) { repeat(5) { compose.onNodeWithTag("tutorial_step_next").performClick(); compose.waitForIdle() } }
+                            detail("ending", includeDialog = true) { repeat(5) { if (compose.onAllNodesWithTag("tutorial_step_next").fetchSemanticsNodes().isNotEmpty()) { compose.onNodeWithTag("tutorial_step_next").performClick(); compose.waitForIdle() } } }
                         }
                         AppDestination.TUTORIAL_VIDEO -> if (compose.onAllNodesWithTag("tutorial_video_play").fetchSemanticsNodes().isNotEmpty()) {
                             detail("player", includeDialog = true) { compose.onNodeWithTag("tutorial_video_play").performClick() }
