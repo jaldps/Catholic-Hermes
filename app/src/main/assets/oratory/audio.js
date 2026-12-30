@@ -20,7 +20,16 @@
   sicut:{file:'sound/sicut.ogg',prepared:true,gain:1.45},
   organ:{file:'sound/organ.mp3',offset:2,period:64,fade:.04,gain:2},
   drone:{file:'sound/drone.mp3',offset:2,period:48,fade:.04,gain:2},
-  psalm:{file:'sound/psalm.mp3',offset:2,period:36.98,fade:.04,gain:2}
+  psalm:{file:'sound/psalm.mp3',offset:2,period:36.98,fade:.04,gain:2},
+  // Exact circles too, by tools/oratory_scene/music.py: five to be still with and three in a major key to give thanks.
+  incense:{file:'sound/incense.ogg',offset:2,period:93.225813,fade:.04,gain:2},
+  harp:{file:'sound/harp.ogg',offset:2,period:86.446187,fade:.04,gain:2},
+  cloister:{file:'sound/cloister.ogg',offset:2,period:116.948979,fade:.04,gain:2},
+  bells:{file:'sound/bells.ogg',offset:2,period:104.007042,fade:.04,gain:2},
+  lamp:{file:'sound/lamp.ogg',offset:2,period:82.604125,fade:.04,gain:2},
+  thanks:{file:'sound/thanks.ogg',offset:2,period:84.391937,fade:.04,gain:2},
+  gladness:{file:'sound/gladness.ogg',offset:2,period:70.649917,fade:.04,gain:2},
+  morning:{file:'sound/morning.ogg',offset:2,period:88.227937,fade:.04,gain:2}
  };
  const RELEASE_AFTER=30000,KEEP_PREVIOUS=10000;
  const channelOf=track=>track==='candle'||track==='embers'?'candle':'music';

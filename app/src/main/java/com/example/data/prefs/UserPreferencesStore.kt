@@ -584,6 +584,8 @@ class UserPreferencesStore(
 /** What the other screens need of Mi oratorio's settings: which of its five candles, and whether it is still. */
 internal data class OratoryCandleChoice(
     val kind: Int = 0,
+    /** How its flame burns; see FlameStyle. */
+    val flame: Int = 0,
     val still: Boolean = false,
     val keepOn: Boolean = false,
     /** The last sounds chosen there, to start from when the person raises a volume from silence. */
@@ -595,7 +597,7 @@ internal data class OratoryCandleChoice(
             val p = org.json.JSONObject(json ?: return OratoryCandleChoice())
             fun track(name: String, fallback: String) =
                 p.optJSONObject(name)?.optString("track")?.takeIf { it.isNotEmpty() && it != "none" } ?: fallback
-            OratoryCandleChoice(p.optInt("kind").coerceIn(0, 4), p.optBoolean("still"), p.optBoolean("keepOn"),
+            OratoryCandleChoice(p.optInt("kind").coerceIn(0, 9), p.optInt("flame").coerceIn(0, 5), p.optBoolean("still"), p.optBoolean("keepOn"),
                 track("candle", "candle"), track("music", "vidi"))
         }.getOrDefault(OratoryCandleChoice())
     }

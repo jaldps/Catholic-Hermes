@@ -34,14 +34,14 @@ function novenaOf(it){
 }
 function imageFor(src){
  if(!images.has(src)){
-  const im=new Image();im.decoding='async';im.onload=()=>paintBackdrop();
+  const im=new Image();im.decoding='async';im.onload=()=>window.paintBackdrop();
   // A photo of the person's own that can no longer be read is forgotten, as if they had removed it.
   im.onerror=()=>{const c=customItem();if(c&&c.img===src)window.onCustomBackdrop(0)};
   im.src=src;images.set(src,im);
  }
  return images.get(src);
 }
-function paintBackdrop(){
+function paintArt(){
  const it=byId.get(prefs.bg)||byId.get('black');
  document.body.classList.toggle('paint',!!it.img);
  art.style.opacity=(1-prefs.dark/100)*(lit?1:.42);
@@ -58,8 +58,35 @@ function paintBackdrop(){
  art.style.backgroundSize=w+'px '+h+'px';
  art.style.backgroundPosition=x+'px '+y+'px';
 }
-window.paintBackdrop=paintBackdrop;
-window.addEventListener('resize',paintBackdrop);
+window.paintBackdrop=()=>{paintArt();paintCast()};
+// What the candle lights of the picture behind it: the same picture, warm and only near the flame. It is painted once
+// and the living flame then says how strongly it shows (oratory.js, frame).
+function paintCast(){
+ const c=$('cast'),it=byId.get(prefs.bg)||byId.get('black'),im=it.img&&imageFor(it.img);
+ const k=.5,w=c.width=Math.round(innerWidth*k),h=c.height=Math.round(innerHeight*k),g=c.getContext('2d');
+ if(!im||!im.naturalWidth||!art.clientWidth)return;
+ const lamp=$('lamp').getBoundingClientRect(),box=art.getBoundingClientRect(),s=box.width/art.clientWidth;
+ const x=(lamp.left+lamp.width/2)*k,y=(lamp.top+lamp.height*.44)*k,reach=lamp.width*.78*k;
+ const [px,py]=art.style.backgroundPosition.split(' ').map(parseFloat),[pw,ph]=art.style.backgroundSize.split(' ').map(parseFloat);
+ if(!(pw&&ph))return;
+ const tall=innerHeight>=innerWidth;
+ g.save();g.beginPath();g.rect(box.left*k,box.top*k,box.width*k,box.height*k);g.clip();
+ if(prefs.blur)g.filter='blur('+prefs.blur*k+'px)';
+ g.drawImage(im,(box.left+px*s)*k,(box.top+py*s)*k,pw*s*k,ph*s*k);g.restore();
+ const cover=(mode,fill)=>{g.globalCompositeOperation=mode;g.fillStyle=fill;g.fillRect(0,0,w,h)};
+ cover('multiply','#ffcf8c');
+ const near=g.createRadialGradient(x,y,0,x,y,reach);
+ [[0,.62],[.25,.44],[.5,.20],[.75,.06],[1,0]].forEach(([d,a])=>near.addColorStop(d,'rgba(0,0,0,'+a*(1-prefs.dark/220)+')'));
+ cover('destination-in',near);
+ if(!tall){
+  // Sideways the picture fades out at its edges; so does its light.
+  const edge=g.createLinearGradient(box.left*k,0,box.right*k,0);
+  [[0,0],[.28,1],[.62,1],[1,0]].forEach(([d,a])=>edge.addColorStop(d,'rgba(0,0,0,'+a+')'));cover('destination-in',edge);
+ }
+ g.globalCompositeOperation='source-over';
+}
+window.paintCast=paintCast;
+window.addEventListener('resize',()=>window.paintBackdrop());
 function setFav(button,on,name){
  button.setAttribute('aria-pressed',String(on));
  button.textContent=on?'★':'☆';

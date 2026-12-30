@@ -90,6 +90,14 @@ Rama `claude/correcciones-278`. Doce puntos: VIS-01, MISA-05, PRIV-02, PRIV-04, 
 - El título y el texto que se ven ya eran los auténticos (`text-overrides.json`). La ficha de reserva guardaba el formulario antiguo «Alma Missionum», sin fuente: ahora es la misma antífona. El identificador se conserva por los favoritos guardados.
 - La antífona ya no aparece en «Misiones» ni en «La Iglesia y el Papa»; sigue en las oraciones a María. El subtítulo de ese grupo ya no promete oraciones por las misiones.
 
+## Velas realistas, llamas y música nueva del oratorio · sin publicar
+
+- **Diez velas propias**, dibujadas con luz real y sin fotografías de terceros: la cera se ilumina por dentro, el vidrio tiñe y refleja. Sustituyen a las cinco anteriores. Cada vela se guarda apagada y encendida desde dos lados; la llama viva mezcla los dibujos y el teléfono no calcula luces.
+- **Seis llamas** a elegir (cinco nuevas), con la luz de la imagen y de la cera moviéndose a la vez.
+- **Ocho músicas propias:** cinco para contemplar y tres en tono mayor en el grupo «Para dar gracias». Cada una se repite en un círculo exacto.
+- **Fuera del oratorio**, la vela del encabezado y la de «A la luz de la vela» usan las mismas ceras y llamas. La luz mueve la imagen, nunca el texto.
+- **Detalles, medidas y archivos:** [Mi oratorio](../mi-oratorio/README.md) y [sonido](../mi-oratorio/sonido.md). Programas: `tools/oratory_scene/`.
+
 ## La vela en el encabezado y a la luz de la vela · sin publicar
 
 Rama `claude/eloquent-franklin-5ie2sj`. Las ideas 1 y 2 de las cinco propuestas al dueño, a elección de cada persona. Sustituyen a la velita del margen.
@@ -100,7 +108,7 @@ Rama `claude/eloquent-franklin-5ie2sj`. Las ideas 1 y 2 de las cinco propuestas 
 - **Imágenes de novena propias.** Ninguna novena carga ya su imagen de `catholicnovenaapp.com`: usan una libre incluida en la app, con su crédito en la ficha, o el arte de su clase.
 - **Figura centrada.** Cada imagen de Orar tiene marcada su figura y la vela la centra sobre el texto. Hoja de todas: `-Pshots.details=altar` con `AltarFrameTest`.
 - **Dónde se elige.** En la tarjeta de la vela y en Mi oratorio → Ambiente → «Vela fuera del oratorio». Por defecto, el encabezado.
-- **Cómo.** `OratoryFlame.kt` (la llama del oratorio, llevada a la app), `candles/*.webp` (las cinco ceras, 64 KB), `OratoryCompanion.kt`, `Candlelight.kt` y `AppLayers.kt`.
+- **Cómo.** `OratoryFlame.kt` (la llama del oratorio, llevada a la app), `candles/*.webp` (las ceras), `OratoryCompanion.kt`, `Candlelight.kt` y `AppLayers.kt`.
 - **En los rituales**, pasar de paso a la luz de la vela lo marca como hecho; el día de una novena solo se completa con su botón.
 - **Pruebas:** `MiniCandleTest`, `OratoryAmbienceTest`, `tools/check_oratory_dom.js`. Capturas: `-Pshots.details=velita`.
 - **Crítico independiente:** «apto con cambios», ya hechos. Al girar el teléfono la oración sigue en su párrafo; en horizontal los controles quedan junto al texto y no encima; los controles respetan el tiempo de accesibilidad de Android; la imagen desaparece del todo al avanzar; la píldora de la década no pisa la figura; la vela se retira con los controles abiertos; «Anterior» se atenúa en vez de dejar un hueco; la Divina Misericordia ya no sale sin cabeza en su tarjeta; la indicación «…mientras dices:» va antes de la oración y la cita lleva la fecha escrita.

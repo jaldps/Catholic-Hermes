@@ -42,7 +42,7 @@ with sync_playwright() as playwright:
         page.reload()
         assert page.evaluate("document.documentElement.lang") == language
         wait("document.getElementById('grid').children.length > 200")
-        page.evaluate("Promise.all(candles.map(c=>c.decode()))")
+        page.evaluate("Promise.all(WAX.map(c=>c.decode()))")
         assert page.evaluate("!mixer.anyOn()"), "every visit starts silent"
         # Quick sound button: the burning-candle loop, then silence.
         page.click("#sound")
@@ -54,12 +54,12 @@ with sync_playwright() as playwright:
         wait("mixer.playing('candle')==='candle'")
         page.evaluate("pauseOratory();refresh();wake()")
         assert page.evaluate("!mixer.anyOn() && !mixer.playing('candle')")
-        for index in range(5):
+        for index in range(10):
             assert page.evaluate("kind") == index
             page.click("#swap")
         page.click("#swap")
         page.reload()
-        page.evaluate("Promise.all(candles.map(c=>c.decode()))")
+        page.evaluate("Promise.all(WAX.map(c=>c.decode()))")
         assert page.evaluate("kind===1 && !mixer.anyOn()")
         page.wait_for_timeout(600)
         page.screenshot(path=shots / f"{language}.jpg")
@@ -153,7 +153,7 @@ with sync_playwright() as playwright:
     page.set_viewport_size(dict(width=380, height=740))
     page.goto(url)
     wait("document.getElementById('grid').children.length > 200")
-    page.evaluate("Promise.all(candles.map(c=>c.decode()))")
+    page.evaluate("Promise.all(WAX.map(c=>c.decode()))")
     page.evaluate("prefs.pos=null;commit();refresh()")
     box = page.locator("#lamp").bounding_box()
     cx, cy = box["x"] + box["width"] / 2, box["y"] + box["height"] * 0.6

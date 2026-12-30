@@ -36,7 +36,15 @@ class AmbienceTrack private constructor(
             "sicut" to AmbienceTrack("sound/sicut.ogg", 1.45f),
             "organ" to AmbienceTrack("sound/organ.mp3", 2f, 64.0, 2.0, .04),
             "drone" to AmbienceTrack("sound/drone.mp3", 2f, 48.0, 2.0, .04),
-            "psalm" to AmbienceTrack("sound/psalm.mp3", 2f, 36.98, 2.0, .04)
+            "psalm" to AmbienceTrack("sound/psalm.mp3", 2f, 36.98, 2.0, .04),
+            "incense" to AmbienceTrack("sound/incense.ogg", 2f, 93.225813, 2.0, .04),
+            "harp" to AmbienceTrack("sound/harp.ogg", 2f, 86.446187, 2.0, .04),
+            "cloister" to AmbienceTrack("sound/cloister.ogg", 2f, 116.948979, 2.0, .04),
+            "bells" to AmbienceTrack("sound/bells.ogg", 2f, 104.007042, 2.0, .04),
+            "lamp" to AmbienceTrack("sound/lamp.ogg", 2f, 82.604125, 2.0, .04),
+            "thanks" to AmbienceTrack("sound/thanks.ogg", 2f, 84.391937, 2.0, .04),
+            "gladness" to AmbienceTrack("sound/gladness.ogg", 2f, 70.649917, 2.0, .04),
+            "morning" to AmbienceTrack("sound/morning.ogg", 2f, 88.227937, 2.0, .04)
         )
     }
 }

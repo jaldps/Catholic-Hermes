@@ -7,9 +7,10 @@
  const LEGACY=['black','chaplet:santisima-trinidad-coronilla','devotion:inmaculada_concepcion','devotion:sacred_heart_jesus','saint:joseph_spouse_of_mary'];
  const CATS=['all','favs','black','trinity','jesus','mary','joseph','novena','saints','calm'];
  const CANDLE_TRACKS=['none','candle','embers'];
- const MUSIC_TRACKS=['none','vidi','sicut','organ','drone','psalm'];
+ const MUSIC_TRACKS=['none','vidi','sicut','organ','drone','psalm','incense','harp','cloister','bells','lamp','thanks','gladness','morning'];
+ const CANDLES=10,FLAMES=6;
  const DEFAULTS={
-  v:2,kind:0,bg:'devotion:inmaculada_concepcion',
+  v:2,kind:0,flame:0,bg:'devotion:inmaculada_concepcion',
   dark:39,blur:2,bright:100,sx:0,sy:0,protect:true,
   size:100,light:86,air:58,still:false,keepOn:false,
   motion:true,blow:false,pos:null,custom:0,
@@ -28,7 +29,7 @@
   p=p&&typeof p==='object'?p:{};
   const d=DEFAULTS,has=id=>!ids||ids.has(id);
   return {
-   v:2,kind:num(p.kind,0,4,d.kind),
+   v:2,kind:num(p.kind,0,CANDLES-1,d.kind),flame:num(p.flame,0,FLAMES-1,d.flame),
    // «Mi imagen» that is gone falls back to black, not to the default artwork.
    bg:typeof p.bg==='string'&&has(p.bg)?p.bg:p.bg==='custom'?'black':d.bg,
    dark:num(p.dark,0,100,d.dark),blur:num(p.blur,0,22,d.blur),bright:num(p.bright,40,130,d.bright),
@@ -83,7 +84,7 @@
   return p;
  }
  function save(storage,p){try{storage.setItem(KEY,JSON.stringify(p));return true}catch(e){return false}}
- const LOOK=['kind','bg','dark','blur','bright','sx','sy','protect','size','light','air','still'];
+ const LOOK=['kind','flame','bg','dark','blur','bright','sx','sy','protect','size','light','air','still'];
  // An ambience keeps candle, backdrop, light and both sound channels, each with its own on/off.
  function pack(p,name,on){
   const a={name:String(name||'').trim().slice(0,40)};

@@ -158,13 +158,13 @@ private fun Modifier.candleButton(language: AppLanguage, sound: AmbienceState, o
         .testTag("mini_candle")
 }
 
-/** The photographed candle on the altar of the banner: its foot behind the gold wave, its light on the Virgin's face. */
+/** The candle on the altar of the banner: its foot behind the gold wave, its light on the Virgin's face. */
 @Composable
 private fun BoxScope.BannerCandle(sky: BannerSky, language: AppLanguage, onOpen: (Dp) -> Unit) {
     val sound by OratoryAmbience.state.collectAsState()
     val choice = rememberOratoryCandleChoice()
     val covered = LocalChrome.current?.layers?.isNotEmpty() == true
-    val candle = rememberOratoryCandle(choice.kind, lit = sound.sounding, still = choice.still || covered || LocalInspectionMode.current, sharp = false)
+    val candle = rememberOratoryCandle(choice.kind, choice.flame, lit = sound.sounding, still = choice.still || covered || LocalInspectionMode.current, sharp = false)
     val wax = candle.wax
     val free = (sky.end - sky.start).coerceAtLeast(40.dp)
     // As large as the sky allows, never so large that it rivals the Virgin.
@@ -172,7 +172,7 @@ private fun BoxScope.BannerCandle(sky: BannerSky, language: AppLanguage, onOpen:
     val bodyMiddle = (wax.left + wax.right) / 2 * unit
     val centre = (sky.end - 34.dp - (wax.width * unit / 2).dp).coerceIn(sky.start + free / 2, maxOf(sky.start + free / 2, sky.start + 110.dp))
     val footX = centre - bodyMiddle.dp
-    // A tall candle hides its foot behind the wave; the glass of the votive stands on it.
+    // A tall candle hides its foot behind the wave; a low one stands on it.
     val footY = maxOf(100.dp - (176.dp - sky.height), sky.wave(centre) + 7.dp - (wax.bottom * unit).dp)
     val virgin = sky.end + 52.dp
     Canvas(Modifier.matchParentSize()) {
@@ -227,7 +227,7 @@ private fun RailCandle(language: AppLanguage, onOpen: () -> Unit) {
 private fun SmallCandle(lit: Boolean, modifier: Modifier) {
     val covered = LocalChrome.current?.layers?.isNotEmpty() == true
     val choice = rememberOratoryCandleChoice()
-    val candle = rememberOratoryCandle(choice.kind, lit, still = choice.still || covered || LocalInspectionMode.current, sharp = false)
+    val candle = rememberOratoryCandle(choice.kind, choice.flame, lit, still = choice.still || covered || LocalInspectionMode.current, sharp = false)
     Canvas(modifier.clip(RoundedCornerShape(10.dp)).graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }) {
         val unit = waxUnit(candle.wax, size.width * 0.72f, 0.2.dp.toPx())
         val middle = size.width / 2 - (candle.wax.left + candle.wax.right) / 2 * unit
@@ -304,7 +304,9 @@ private fun OratoryCard(language: AppLanguage, under: Dp?, title: String, onDism
     }
 }
 
-private val MusicTracks = listOf("vidi", "sicut", "organ", "drone", "psalm")
+private val MusicTracks = listOf("vidi", "sicut", "organ", "drone", "psalm", "incense", "harp", "cloister", "bells", "lamp")
+/** In a major key, to pray in thanksgiving. */
+private val ThanksTracks = listOf("thanks", "gladness", "morning")
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -345,12 +347,16 @@ private fun OratoryControls(language: AppLanguage, onDismiss: () -> Unit, modifi
         LevelRow(Icons.Outlined.MusicNote, language.say("Música", "Music", "Música"), if (sound.music.active) sound.music.volume else 0, "mini_candle_music_volume") {
             OratoryAmbience.setVolume("music", it, choice.musicTrack)
         }
-        if (choosing) FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = Modifier.padding(vertical = 4.dp).testTag("mini_candle_tracks")) {
-            MusicTracks.forEach { track ->
-                AppKitChip(trackName(track, language), selected = sound.music.active && sound.music.track == track, onClick = {
-                    OratoryAmbience.set("music", com.example.data.audio.AmbienceChannel(track, sound.music.volume.takeIf { it > 0 } ?: 45, true))
-                }, modifier = Modifier.testTag("mini_candle_track_$track"))
+        if (choosing) Column(Modifier.padding(vertical = 4.dp).testTag("mini_candle_tracks")) {
+            listOf(null to MusicTracks, language.say("Para dar gracias", "For giving thanks", "Para dar graças") to ThanksTracks).forEach { (name, tracks) ->
+                if (name != null) Text(name, style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(top = 10.dp, bottom = 6.dp).semantics { heading() })
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    tracks.forEach { track ->
+                        AppKitChip(trackName(track, language), selected = sound.music.active && sound.music.track == track, onClick = {
+                            OratoryAmbience.set("music", com.example.data.audio.AmbienceChannel(track, sound.music.volume.takeIf { it > 0 } ?: 45, true))
+                        }, modifier = Modifier.testTag("mini_candle_track_$track"))
+                    }
+                }
             }
         }
         FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
@@ -442,5 +448,13 @@ internal fun trackName(track: String, language: AppLanguage): String = when (tra
     "sicut" -> "Sicut cervus"
     "organ" -> language.say("Órgano sereno", "Serene organ", "Órgão sereno")
     "drone" -> language.say("Bordón contemplativo", "Contemplative drone", "Bordão contemplativo")
+    "incense" -> language.say("Incienso", "Incense", "Incenso")
+    "harp" -> language.say("El arpa del salmista", "The psalmist’s harp", "A harpa do salmista")
+    "cloister" -> language.say("Claustro", "Cloister", "Claustro")
+    "bells" -> language.say("Campanas lejanas", "Distant bells", "Sinos distantes")
+    "lamp" -> language.say("La lámpara del Sagrario", "Sanctuary lamp", "A lâmpada do Sacrário")
+    "thanks" -> language.say("Gracias, Señor", "Thank you, Lord", "Graças, Senhor")
+    "gladness" -> language.say("Alegría serena", "Quiet joy", "Alegria serena")
+    "morning" -> language.say("Cántico de la mañana", "Morning canticle", "Cântico da manhã")
     else -> language.say("Salmodia modal", "Modal psalmody", "Salmodia modal")
 }

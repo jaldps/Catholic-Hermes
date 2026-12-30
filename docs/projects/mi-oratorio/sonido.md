@@ -15,8 +15,18 @@ El [amplificador de voz opcional](voz.md) permite escucharse en directo junto a 
 | Música | Órgano sereno | sound/organ.mp3 | Original, 8 acordes en re dórico, ciclo de 64 s | Propia del proyecto. |
 | Música | Bordón contemplativo | sound/drone.mp3 | Original, bordón de re y la, ciclo de 48 s | Propia del proyecto. |
 | Música | Salmodia modal | sound/psalm.mp3 | Melodía modal original sobre bordón, ciclo de 37 s | Propia del proyecto. No cita ninguna melodía gregoriana existente. |
+| Música | Incienso | sound/incense.ogg | Original: voces a boca cerrada que suben y se abren sobre un bordón, re menor, ciclo de 93 s | Propia del proyecto. |
+| Música | El arpa del salmista | sound/harp.ogg | Original: arpa de tripa alrededor de una melodía, violas al fondo, la menor, ciclo de 86 s | Propia del proyecto. |
+| Música | Claustro | sound/cloister.ogg | Original: ronda sin fin a cuatro voces, modo frigio de mi, ciclo de 117 s | Propia del proyecto. |
+| Música | Campanas lejanas | sound/bells.ogg | Original: tres campanas en un valle, flauta y violas, fa lidio, ciclo de 104 s | Propia del proyecto. |
+| Música | La lámpara del Sagrario | sound/lamp.ogg | Original: una viola que vela sobre el órgano más suave, sol menor, ciclo de 83 s | Propia del proyecto. |
+| Dar gracias | Gracias, Señor | sound/thanks.ogg | Original: himno a cuatro voces, re mayor, ciclo de 84 s | Propia del proyecto. |
+| Dar gracias | Alegría serena | sound/gladness.ogg | Original: arpa y flauta en tres tiempos, sol mayor, ciclo de 71 s | Propia del proyecto. |
+| Dar gracias | Cántico de la mañana | sound/morning.ogg | Original: órgano, voces y campanas de fiesta, fa mayor, ciclo de 88 s | Propia del proyecto. |
 
-Las piezas originales se sintetizan con numpy y se codifican con libmp3lame a 112 kbps. Cada archivo es un ciclo exacto con 2 s de margen periódico a cada lado, de modo que el bucle no depende del retardo del codificador. Comprobación del empalme sobre el MP3 decodificado: órgano y bordón 0,000, salmodia 0,001, brasas 0,084 (ruido).
+Órgano, bordón, salmodia y brasas se sintetizan con numpy y se codifican con libmp3lame a 112 kbps. Cada archivo es un ciclo exacto con 2 s de margen periódico a cada lado, de modo que el bucle no depende del retardo del codificador. Comprobación del empalme sobre el MP3 decodificado: órgano y bordón 0,000, salmodia 0,001, brasas 0,084 (ruido).
+
+Las ocho piezas en `.ogg` las compone y sintetiza `tools/oratory_scene/music.py`, sin muestras, grabaciones ni melodías citadas, y van en Opus a 88 kbps (unos 9 MB en total). Cada una es un círculo exacto: notas, reverberación y aire dan la vuelta por el final, así que el último acorde cae sobre el primero. `tools/check_oratory_music.py` lo mide en todos los bucles sobre el archivo ya decodificado: el salto en el empalme nunca supera un tercio del mayor salto que hay en el resto de la pieza, no hay silencios y el volumen es parejo. **Sin comprobar:** nadie las ha escuchado todavía en un teléfono.
 
 No se compraron ni se usan las tres pistas de Envato (TibaSFX y prosoundfx).
 

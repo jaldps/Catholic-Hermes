@@ -2,6 +2,15 @@
 
 Sección independiente de Catholic1. Se abre solo desde la tarjeta «Mi oratorio» de Explorar. El estado de la fase 3 está en [fase-3.md](fase-3.md), las fuentes de sonido en [sonido.md](sonido.md) y el catálogo de fondos en [catalog-report.md](catalog-report.md). Lo que sigue es el informe histórico de las fases 1 y 2; sus accesos desde Orar y Novenas ya se retiraron.
 
+## Velas, llamas y luz (diciembre de 2026)
+
+- **Diez velas propias**, sin fotografías de terceros. `tools/oratory_scene/candles.py` las modela y las dibuja siguiendo el recorrido real de la luz (Blender Cycles): la cera deja pasar la luz por dentro, el vidrio la tiñe y la refleja, y el charco de cera brilla. `pack.py` las guarda en `assets/candles`.
+- **Tres dibujos por vela:** apagada, encendida con la llama hacia la izquierda y hacia la derecha. La llama viva decide cuánto se ve de cada uno, y así la cera se ilumina con ella. El teléfono solo mezcla imágenes: no calcula luces.
+- **Seis llamas** (`assets/oratory/flame.js` y `OratoryFlame.kt`, con las mismas cuentas): Natural, Recogida, Respiración pausada, Danzante, Viva y Chispeante. «Llama quieta» y la reducción de movimiento del sistema las detienen.
+- **Luz en la escena:** halo, motas de polvo, reflejo en la madera y la imagen de fondo iluminada desde la vela.
+- **Fuera del oratorio** se usan la misma vela y la misma llama. La luz mueve la imagen, nunca el texto.
+- **Medir:** la página con `?stats=1` muestra fotogramas por segundo y tiempo de dibujo.
+
 ## Fase 1
 
 Base de CatholicGPT en f1b0ef75 (2.6.14). Orar → Oraciones → Mi oratorio, debajo de Ayúdame a orar. La actividad privada abre una escena local con WebViewAssetLoader. Las preferencias visuales y el volumen se guardan en el dispositivo. Cada visita comienza en silencio.

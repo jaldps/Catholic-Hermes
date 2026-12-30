@@ -251,6 +251,7 @@ Segunda forma de acompañar, a elección de la persona: una oración sola, ilumi
 - **Reparto:** la imagen arriba se retira al avanzar; el texto ocupa casi todo el alto con 22 dp de margen; la vela, un 19 %. Las oraciones cortas van en letra mayor.
 - **Encuadre:** `assets/image_frames.json` marca, a ojo y una por una, dónde está la figura de cada imagen (izquierda, arriba, derecha, abajo, en %). `altarFrame` la centra y la deja por encima del texto; los bordes se funden con el oscuro y la imagen ha desaparecido en la primera palabra. Las tarjetas y encabezados recortan por la misma marca. **Una imagen nueva de Orar necesita su marca** (`AltarFrameTest` lo exige).
 - **Uso:** un toque sigue; la vela abre los controles unos segundos (fijos con TalkBack). Los textos largos van por párrafos: el que se reza, iluminado.
+- **Vela y llama:** las elegidas en Mi oratorio (diez ceras y seis llamas). La luz mueve la imagen un 8 % como mucho; el texto y sus colores no cambian nunca.
 - **La página de debajo sigue siendo la dueña** del progreso, la voz y las cuentas.
 
 ## 6. Iconos

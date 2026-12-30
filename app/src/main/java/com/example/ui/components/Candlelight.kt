@@ -263,7 +263,7 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
     val scope = rememberCoroutineScope()
     val now by rememberUpdatedState(page)
     val still = design.reduceMotion || LocalInspectionMode.current
-    val candle = rememberOratoryCandle(choice.kind, lit = true, still = choice.still || LocalInspectionMode.current, sharp = true)
+    val candle = rememberOratoryCandle(choice.kind, choice.flame, lit = true, still = choice.still || LocalInspectionMode.current, sharp = true)
     BackHandler { state.leave() }
     AppStatusBarGlyphs(lightGlyphs = true, coversStatusBar = true)
     DarkWindow(keepOn = choice.keepOn)
@@ -291,9 +291,9 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
         val textStart = if (sideways) safe.start + maxWidth * 0.32f else 0.dp
         val unit = if (sideways) 0.62f else (height / 891.dp * 0.74f).coerceIn(0.5f, 0.95f)
         val candleX = if (sideways) safe.start + maxWidth * 0.16f else maxWidth / 2
-        // The votive glass is seen whole; the others always go on below the screen.
+        // The low ones are seen whole; the others always go on below the screen.
         val footFromBottom = maxOf(zone - (100 * unit).dp, 40.dp).let {
-            if (candle.wax == OratoryWax.VOTIVE) minOf(it, (candle.wax.bottom * unit + 4).dp + safe.bottom)
+            if (candle.wax.whole) minOf(it, ((candle.wax.bottom + 34) * unit).dp + safe.bottom)
             else minOf(it, (candle.wax.bottom * unit - 6).dp)
         }
 
@@ -371,7 +371,9 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
         ) {
             Altar(page, sideways, light, if (sideways) textStart + 56.dp else height * 0.46f,
                 // Raised hands stay clear of «Década 1 de 5».
-                safe.top + if (page.place != null && !sideways) 34.dp else 8.dp, if (sideways) height * 0.62f else maxOf(height * 0.30f, safe.top + 148.dp) - 4.dp, { lead }) { scroll.value }
+                safe.top + if (page.place != null && !sideways) 34.dp else 8.dp, if (sideways) height * 0.62f else maxOf(height * 0.30f, safe.top + 148.dp) - 4.dp, { lead },
+                // The flame lights the image too: hardly more than a breath, and never the text.
+                flicker = { candle.frame; 0.92f + 0.08f * (candle.flame?.brightness ?: 0.86f) / 0.86f }) { scroll.value }
             // The candle's light over the darkness, breathing with the flame. It turns with the image.
             val turn = if (still) snap<Color>() else tween(600)
             val near by animateColorAsState(state.hue?.let { DesignTokens.candleDark(it, 0.62f, Color(0xFF6A3E14)) } ?: Color(0xFF6A3E14), turn, label = "near")
@@ -446,7 +448,7 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
             // The controls take its place.
             val candleShown by animateFloatAsState(if (controls || permanent) 0f else 1f, if (still) snap() else tween(200), label = "candleShown")
             Canvas(Modifier.fillMaxSize().graphicsLayer { alpha = candleShown }) {
-                val foot = Offset((candleX - ((candle.wax.left + candle.wax.right) / 2 * unit).dp * if (candle.wax == OratoryWax.VOTIVE) 0f else 0.35f).toPx(), size.height - footFromBottom.toPx())
+                val foot = Offset((candleX - ((candle.wax.left + candle.wax.right) / 2 * unit).dp * 0.35f).toPx(), size.height - footFromBottom.toPx())
                 with(candle) { candle(foot, unit.dp.toPx(), 0.7f + 0.3f * light / 100f) }
             }
             if (!permanent) {
@@ -552,12 +554,12 @@ private val AnySubject = Rect(0.1f, 0.05f, 0.9f, 0.6f)
 
 /** The image of the mystery or the saint, framed above [line] and gone by the first of the [words], and withdrawing as the text climbs. */
 @Composable
-internal fun Altar(page: CandlelightPage, sideways: Boolean, light: Int, extent: Dp, top: Dp, line: Dp, words: () -> Int, scrolled: () -> Int) {
+internal fun Altar(page: CandlelightPage, sideways: Boolean, light: Int, extent: Dp, top: Dp, line: Dp, words: () -> Int, flicker: () -> Float = { 1f }, scrolled: () -> Int) {
     if (page.artAsset == null) return
     val dark = LocalAppDesign.current.palette.canvas
     Box((if (sideways) Modifier.fillMaxHeight().width(extent) else Modifier.fillMaxWidth().height(extent)).graphicsLayer {
         val away = if (sideways) 0f else (scrolled() / (extent.toPx() * 0.55f)).coerceIn(0f, 1f)
-        alpha = (0.62f + 0.38f * light / 100f) * (1f - away)
+        alpha = ((0.62f + 0.38f * light / 100f) * (1f - away) * flicker()).coerceIn(0f, 1f)
     }) {
         Crossfade(page.artAsset, animationSpec = if (LocalAppDesign.current.reduceMotion) snap() else tween(500), label = "altar") { asset ->
             val picture = rememberAssetBitmap(asset, 1080)

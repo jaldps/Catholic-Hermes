@@ -42,8 +42,9 @@ assert.strictEqual(p.candle.track,'candle');assert.strictEqual(p.music.track,'no
 assert(!('on' in p.candle)&&!('on' in p.music));
 p=M.load(store({oratory2:'{not json'}),ids,M.LEGACY);
 assert.strictEqual(p.bg,'devotion:inmaculada_concepcion');
-p=M.load(store({oratory2:JSON.stringify({bg:'saint:nobody',kind:9,dark:500,favs:['x','black','black'],candle:{track:'bogus',volume:-4}})}),ids,M.LEGACY);
-assert.strictEqual(p.bg,'devotion:inmaculada_concepcion');assert.strictEqual(p.kind,4);assert.strictEqual(p.dark,100);
+p=M.load(store({oratory2:JSON.stringify({bg:'saint:nobody',kind:99,flame:99,dark:500,favs:['x','black','black'],candle:{track:'bogus',volume:-4}})}),ids,M.LEGACY);
+assert.strictEqual(p.bg,'devotion:inmaculada_concepcion');assert.strictEqual(p.kind,9);assert.strictEqual(p.flame,5);assert.strictEqual(p.dark,100);
+assert.strictEqual(M.clean({kind:3}).flame,0,'whoever had a candle keeps its natural flame');
 assert.deepStrictEqual(p.favs,['black']);assert.deepStrictEqual(p.candle,{track:'candle',volume:0});
 
 // Migration from phase 1–2 (list positions) to stable ids.
@@ -76,7 +77,7 @@ assert.deepStrictEqual(find('','favs',p.favs),['black',rita.id],'favourites, new
 p=M.toggleFav(p,'black');assert.deepStrictEqual(p.favs,[rita.id]);
 
 // «Mis ambientes»: both channels' track, level and on/off are kept separately and restored.
-p.kind=3;p.light=50;p.candle={track:'embers',volume:20};p.music={track:'organ',volume:80};
+p.kind=3;p.flame=2;p.light=50;p.candle={track:'embers',volume:20};p.music={track:'organ',volume:80};
 let a=M.pack(p,'  Noche  ',{candle:false,music:true});
 p=M.addAmbience(p,a);
 assert.strictEqual(p.ambiences[0].name,'Noche');
@@ -86,7 +87,7 @@ assert.deepStrictEqual(back.ambiences[0].candle,{track:'embers',volume:20,on:fal
 assert.deepStrictEqual(back.ambiences[0].music,{track:'organ',volume:80,on:true});
 back.kind=0;back.bg='black';back.candle={track:'candle',volume:60};back.music={track:'none',volume:45};
 const used=M.apply(back,back.ambiences[0]);
-assert.strictEqual(used.prefs.kind,3);assert.strictEqual(used.prefs.bg,rita.id);assert.strictEqual(used.prefs.light,50);
+assert.strictEqual(used.prefs.kind,3);assert.strictEqual(used.prefs.flame,2);assert.strictEqual(used.prefs.bg,rita.id);assert.strictEqual(used.prefs.light,50);
 assert.deepStrictEqual(used.prefs.candle,{track:'embers',volume:20});assert.deepStrictEqual(used.on,{candle:false,music:true});
 assert.deepStrictEqual(used.prefs.favs,[rita.id],'favourites are not part of an ambience');
 p=M.addAmbience(p,M.pack(p,'noche',{}));assert.strictEqual(p.ambiences.length,1,'same name replaces');
@@ -465,5 +466,39 @@ function fakeContext(log,nodes){
   await sleep(800);
   assert.deepStrictEqual(held(keep),['sicut']);assert.strictEqual(ctx.state,'running');
  }
+// The flame: every style stays in its frame and lights the wax, still or not; and the app's tables say the same.
+{
+ const F=require('../app/src/main/assets/oratory/flame.js'),ramp=F.light(),words=new Uint32Array(F.COLS*F.ROWS);
+ F.STYLES.forEach((s,style)=>{
+  let sparks=0,low=1e9,high=0;
+  for(let t=0;t<30;t+=.31){
+   const f=F.burn(words,ramp,{t,style,air:.58,light:.86,tall:style%2===0});
+   low=Math.min(low,f.h);high=Math.max(high,f.h);sparks+=f.sparks.length;
+   const lit=words.filter(w=>w>>>24>128).length;assert(lit>1500&&lit<14000,s.id+' '+lit);
+   for(let y=0;y<F.ROWS;y++)assert(!(words[y*F.COLS]>>>24)&&!(words[y*F.COLS+F.COLS-1]>>>24),s.id+' touches its frame');
+   for(const a of F.layers(f.brightness,f.center))assert(a>=0&&a<=1);
+  }
+  assert(high<=149&&low>50,s.id+' '+low+' '+high);assert.strictEqual(sparks>0,s.id==='sparks');
+  assert(s.id!=='breath'||high/low>1.25,'the breath is seen');
+  const a=F.burn(words,ramp,{t:0,style,still:true,air:.58,light:.86}),first=words.slice();F.burn(words,ramp,{t:0,style,still:true,air:.9,light:.86});
+  assert.deepStrictEqual(words,first,s.id+' keeps still');assert.strictEqual(a.sparks.length,0);
+ });
+ const fs=require('fs'),read=f=>fs.readFileSync(require('path').join(__dirname,'../app/src/main/',f),'utf8');
+ const kotlin=read('java/com/example/data/audio/AmbienceLoop.kt'),html=read('assets/oratory/index.html');
+ for(const [id,s] of Object.entries(A.TRACKS)){
+  assert(fs.existsSync(__dirname+'/../app/src/main/assets/oratory/'+s.file),s.file);
+  const line=kotlin.split('\n').find(l=>l.includes('"'+id+'" to'));assert(line&&line.includes('"'+s.file+'"'),id);
+  if(s.period)assert(line.includes(String(s.period)),id+' lasts the same in the app');
+  assert(html.includes('<option value="'+id+'"'),id+' can be chosen');
+ }
+ assert.deepStrictEqual([...html.match(/<select id="musicTrack">.*?<\/select>/)[0].matchAll(/<option value="(\w+)"/g)].map(m=>m[1]).sort(),[...M.MUSIC_TRACKS].sort());
+ const styles=read('java/com/example/ui/components/OratoryFlame.kt').match(/enum class FlameStyle[^]*?\n}/)[0];
+ F.STYLES.forEach((s,i)=>{
+  const row=styles.split('\n').filter(l=>/^ {4}[A-Z]+\(/.test(l))[i].match(/[\d.]+/g).map(Number);
+  assert.deepStrictEqual(row,[s.h,s.w,s.air,s.pace,...(s.dance?[s.dance]:[]),...(s.sparks?[s.sparks]:[])],s.id);
+ });
+ for(let k=0;k<10;k++)for(const v of ['off','l','r','s-off','s-on'])assert(fs.existsSync(__dirname+'/../app/src/main/assets/candles/'+k+'-'+v+'.webp'),k+'-'+v);
+}
+
  console.log('Oratory model checks passed:',catalog.items.length,'backdrops,',novenas.length,'novena correspondences');
 })().catch(e=>{console.error(e);process.exit(1)});

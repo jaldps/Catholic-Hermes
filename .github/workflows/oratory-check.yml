@@ -7,6 +7,7 @@ on:
   pull_request:
     paths:
       - app/src/main/assets/oratory/**
+      - app/src/main/assets/candles/**
       - app/src/main/java/com/example/ui/screens/OratoryActivity.kt
       - app/src/main/java/com/example/ui/screens/MoreScreen.kt
       - app/src/main/java/com/example/ui/screens/PrayersAndNovenasScreen.kt

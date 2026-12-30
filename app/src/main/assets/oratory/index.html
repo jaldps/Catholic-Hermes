@@ -47,7 +47,7 @@ body.rest #exit{pointer-events:none}
 #options{scroll-padding-top:80px}
 #top span,h1{font-family:system-ui;font-weight:600}
 @media(max-width:350px){h1{font-size:21px}#controls button{font-size:13px;padding:0 7px}}
-@media(prefers-reduced-motion:reduce){#top,#art,#wax{transition:none}}
+@media(prefers-reduced-motion:reduce){#top,#art{transition:none}}
 .still{min-height:48px;cursor:pointer}
 @media(orientation:landscape){body.paint #art{width:min(62vw,94dvh);left:29%;mask-image:linear-gradient(to right,transparent,#000 28%,#000 62%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 28%,#000 62%,transparent)}}
 body.reduced *{transition:none !important}
@@ -118,9 +118,13 @@ body.moving #lamp{cursor:grabbing}
 #ambEditor{flex-wrap:wrap}#ambAsk{flex:0 0 100%;margin:6px 0 0}#ambAsk[hidden]{display:none}
 #ambSave{background:none;color:#ecd197;border-color:#ecd19780;font-weight:600}
 @media(orientation:landscape){#gallery{height:94dvh;max-height:94dvh}#grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}}
+/* The candle's pictures share one frame: from -170,-96 to 170,276 units round the foot of the flame, in the lamp's 380 x 570. */
+#lamp img{position:absolute;left:5.263%;top:34.737%;width:89.474%;height:65.263%;pointer-events:none;-webkit-user-drag:none;user-select:none}
+#wax-l,#wax-r{opacity:0;will-change:opacity}
+#cast{pointer-events:none;opacity:0;will-change:opacity}
 </style>
-<main><div id="art"></div><div id="veil"></div>
-<div id="lamp" role="button" tabindex="0" aria-label="Apagar vela" aria-describedby="lampHelp"><canvas id="wax" width="760" height="1140"></canvas><canvas id="fire" width="760" height="1140"></canvas><canvas id="smoke" width="760" height="1140"></canvas></div></main>
+<main><div id="art"></div><div id="veil"></div><canvas id="cast" aria-hidden="true"></canvas>
+<div id="lamp" role="button" tabindex="0" aria-label="Apagar vela" aria-describedby="lampHelp"><img id="wax-off" alt=""><img id="wax-l" alt=""><img id="wax-r" alt=""><canvas id="fire" width="760" height="1140"></canvas><canvas id="smoke" width="760" height="1140"></canvas></div></main>
 <p id="lampHelp" hidden></p>
 <div id="top"><a id="exit" href="/exit" aria-label="Salir">‹</a><img alt="Catholic1" src="logo.webp"><span>Mi oratorio</span></div><div id="controls"><button id="swap" aria-label="Cambiar vela"><svg viewBox="0 0 24 24"><path d="M12 2Q6 10 12 10Q18 10 12 2ZM7 13h10v8H7zM4 21h16"/></svg></button><button id="toggle">Apagar</button><button id="sound" aria-label="Sonido" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="waves" d="M16 8q3 4 0 8M19 5q6 7 0 14"/><path class="mute" d="m16 10 5 5m0-5-5 5"/></svg></button><button id="choose"><svg viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg><span data-t="ambient">Ambiente</span></button></div>
 <div id="notice" role="status"></div><div id="time" hidden></div><div id="warning" role="alert" hidden></div>
@@ -135,7 +139,9 @@ body.moving #lamp{cursor:grabbing}
 </section>
 <section class="group">
 <h2 data-t="candleTitle">Vela</h2>
-<label><span data-t="candle">Vela</span><select id="kind"><option data-t="amber">Ámbar</option><option data-t="ivory">Marfil</option><option data-t="beeswax">Cera de abeja</option><option data-t="ruby">Votiva rubí</option><option data-t="pillar">Cirio blanco</option></select></label>
+<label><span data-t="candle">Vela</span><select id="kind"><option data-t="amber">Ámbar</option><option data-t="ivory">Marfil</option><option data-t="beeswax">Cera de abeja</option><option data-t="ruby">Votiva rubí</option><option data-t="pillar">Cirio blanco</option><option data-t="paschal">Cirio pascual</option><option data-t="blue">Votiva azul</option><option data-t="stick">Candelero de bronce</option><option data-t="clay">Lámpara de barro</option><option data-t="crystal">Cristal tallado</option></select></label>
+<label><span data-t="flame">Llama</span><select id="flame"><option data-t="flameNatural">Natural</option><option data-t="flameQuiet">Recogida</option><option data-t="flameBreath">Respiración pausada</option><option data-t="flameDance">Danzante</option><option data-t="flameTall">Viva</option><option data-t="flameSparks">Chispeante</option></select></label>
+<p class="note" data-t="flameNote" id="flameNote" hidden></p>
 <details class="more"><summary data-t="moreCandle">Más ajustes de la vela</summary>
 <label><span data-t="light">Luz</span><input id="light" type="range" min="30" value="86"></label>
 <label><span data-t="size">Tamaño</span><input id="size" type="range" min="65" max="118" value="100"></label>
@@ -172,7 +178,7 @@ body.moving #lamp{cursor:grabbing}
 <label><span data-t="volume">Volumen</span><input id="candleVolume" type="range" value="60"></label>
 </fieldset>
 <fieldset class="channel"><legend data-t="music">Música de fondo</legend>
-<select id="musicTrack"><option value="none" data-t="noneF">Ninguna</option><option value="vidi">Vidi aquam</option><option value="sicut">Sicut cervus</option><option value="organ" data-t="trackOrgan">Órgano sereno</option><option value="drone" data-t="trackDrone">Bordón contemplativo</option><option value="psalm" data-t="trackPsalm">Salmodia modal</option></select>
+<select id="musicTrack"><option value="none" data-t="noneF">Ninguna</option><optgroup label="Canto gregoriano" data-t="groupChant"><option value="vidi">Vidi aquam</option><option value="sicut">Sicut cervus</option></optgroup><optgroup label="Para contemplar" data-t="groupStill"><option value="organ" data-t="trackOrgan">Órgano sereno</option><option value="drone" data-t="trackDrone">Bordón contemplativo</option><option value="psalm" data-t="trackPsalm">Salmodia modal</option><option value="incense" data-t="trackIncense">Incienso</option><option value="harp" data-t="trackHarp">El arpa del salmista</option><option value="cloister" data-t="trackCloister">Claustro</option><option value="bells" data-t="trackBells">Campanas lejanas</option><option value="lamp" data-t="trackLamp">La lámpara del Sagrario</option></optgroup><optgroup label="Para dar gracias" data-t="groupThanks"><option value="thanks" data-t="trackThanks">Gracias, Señor</option><option value="gladness" data-t="trackGladness">Alegría serena</option><option value="morning" data-t="trackMorning">Cántico de la mañana</option></optgroup></select>
 <label class="check"><span data-t="on">Activado</span><input id="musicOn" type="checkbox"></label>
 <label><span data-t="volume">Volumen</span><input id="musicVolume" type="range" value="45"></label>
 </fieldset>
@@ -208,6 +214,7 @@ body.moving #lamp{cursor:grabbing}
 </dialog>
 <script src="model.js"></script>
 <script src="audio.js"></script>
+<script src="flame.js"></script>
 <script src="oratory.js"></script>
 <script src="backdrops.js"></script>
 <script src="ambiences.js"></script>
