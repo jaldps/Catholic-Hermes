@@ -55,7 +55,9 @@ class AltarFrameTest {
         val pictures = Regex("\"image\"\\s*:\\s*\"([^\"]+)\"").findAll(text).map { it.groupValues[1] }.toSet()
         assertEquals("not marked", emptyList<String>(), pictures.filter { it !in frames })
         assertEquals("missing", emptyList<String>(), frames.keys.filter { runCatching { context.assets.open(it).close() }.isFailure })
-        assertEquals("no credit", emptyList<String>(), pictures.filter { com.example.data.repository.DevotionImageCredits.forAsset(it) == null })
+        // The heroes carry theirs in the Rosary's own credits page.
+        com.example.data.repository.DevotionImageCredits.install(context)
+        assertEquals("no credit", emptyList<String>(), pictures.filter { !it.startsWith("heroes/") && com.example.data.repository.DevotionImageCredits.forAsset(it) == null })
     }
 
     @Test fun everyFigureIsCentredAboveTheText() {
@@ -83,7 +85,7 @@ class AltarFrameTest {
         compose.setContent {
             SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "DARK", reduceMotion = true) {
                 Box(Modifier.fillMaxWidth().height(410.dp).background(LocalAppDesign.current.palette.canvas)) {
-                    page?.let { Altar(it, false, 70, 410.dp, 32.dp, 263.dp) { 0 } }
+                    page?.let { Altar(it, false, 70, 410.dp, 32.dp, 263.dp, { 267 }) { 0 } }
                 }
             }
         }

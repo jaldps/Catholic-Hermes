@@ -249,6 +249,7 @@ Segunda forma de acompañar, a elección de la persona: una oración sola, ilumi
 - **Dónde:** Rosario, Coronilla de la Misericordia, todas las coronillas, oraciones, días de novena, ritual de la mañana y los tres oficios de la noche.
 - **Paleta propia** (`DesignTokens.candlelight`): el oscuro toma el color que manda en la imagen (`ImageHue`), nunca más claro que el marrón de la vela `#0B0705`, que queda para las imágenes sin color. Texto `#F6E7C8` y oro `#F1C77B`, siempre iguales, de día y de noche. El oro de la acción sigue llevando texto marino.
 - **Reparto:** la imagen arriba se retira al avanzar; el texto ocupa casi todo el alto con 22 dp de margen; la vela, un 19 %. Las oraciones cortas van en letra mayor.
+- **Encuadre:** `assets/image_frames.json` marca, a ojo y una por una, dónde está la figura de cada imagen (izquierda, arriba, derecha, abajo, en %). `altarFrame` la centra y la deja por encima del texto; los bordes se funden con el oscuro y la imagen ha desaparecido en la primera palabra. Las tarjetas y encabezados recortan por la misma marca. **Una imagen nueva de Orar necesita su marca** (`AltarFrameTest` lo exige).
 - **Uso:** un toque sigue; la vela abre los controles unos segundos (fijos con TalkBack). Los textos largos van por párrafos: el que se reza, iluminado.
 - **La página de debajo sigue siendo la dueña** del progreso, la voz y las cuentas.
 

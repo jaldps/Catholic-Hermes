@@ -353,7 +353,7 @@ private fun Chapel(state: CandlelightState, language: AppLanguage, page: Candlel
                     }) { _, by -> way += by }
                 }
         ) {
-            Altar(page, sideways, light, if (sideways) textStart + 56.dp else height * 0.46f, safe.top + 8.dp, if (sideways) height * 0.62f else maxOf(height * 0.30f, safe.top + 148.dp) - 4.dp) { scroll.value }
+            Altar(page, sideways, light, if (sideways) textStart + 56.dp else height * 0.46f, safe.top + 8.dp, if (sideways) height * 0.62f else maxOf(height * 0.30f, safe.top + 148.dp) - 4.dp, { lead }) { scroll.value }
             // The candle's light over the darkness, breathing with the flame. It turns with the image.
             val turn = if (still) snap<Color>() else tween(600)
             val near by animateColorAsState(state.hue?.let { DesignTokens.candleDark(it, 0.62f, Color(0xFF6A3E14)) } ?: Color(0xFF6A3E14), turn, label = "near")
@@ -528,9 +528,9 @@ internal fun altarFrame(picture: IntSize, subject: Rect, width: Float, top: Floa
 /** Pictures with nobody marked: what is above their middle. */
 private val AnySubject = Rect(0.1f, 0.05f, 0.9f, 0.6f)
 
-/** The image of the mystery or the saint, coming out of the dark above [line], where the text begins, and withdrawing as the text climbs. */
+/** The image of the mystery or the saint, framed above [line] and gone by the first of the [words], and withdrawing as the text climbs. */
 @Composable
-internal fun Altar(page: CandlelightPage, sideways: Boolean, light: Int, extent: Dp, top: Dp, line: Dp, scrolled: () -> Int) {
+internal fun Altar(page: CandlelightPage, sideways: Boolean, light: Int, extent: Dp, top: Dp, line: Dp, words: () -> Int, scrolled: () -> Int) {
     if (page.artAsset == null) return
     val dark = LocalAppDesign.current.palette.canvas
     Box((if (sideways) Modifier.fillMaxHeight().width(extent) else Modifier.fillMaxWidth().height(extent)).graphicsLayer {
@@ -550,7 +550,10 @@ internal fun Altar(page: CandlelightPage, sideways: Boolean, light: Int, extent:
                 if (place.left > 1f) edge(Brush.horizontalGradient(*Melt, startX = place.left, endX = place.left + melt))
                 if (place.right < size.width - 1f) edge(Brush.horizontalGradient(*Melt, startX = place.right, endX = place.right - melt))
                 val end = minOf(place.bottom, size.height)
-                edge(Brush.verticalGradient(*Melt, startY = end, endY = if (sideways) end - melt else minOf(line.toPx() - 28.dp.toPx(), end - melt * 1.2f)))
+                edge(Brush.verticalGradient(*Melt, startY = end, endY = end - melt * 1.2f))
+                // Wherever this page begins, the picture has gone by its first word.
+                val word = words().takeIf { it > 0 }?.toFloat() ?: line.toPx()
+                if (!sideways) edge(Brush.verticalGradient(*Melt, startY = word + 30.dp.toPx(), endY = word - 96.dp.toPx()))
             }
         }
         // The status bar and, by the text, the last of the picture.
