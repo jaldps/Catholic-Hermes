@@ -5,7 +5,14 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.foundation.clickable
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.focus.*
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.StateRestorationTester
@@ -37,6 +44,9 @@ class MiniCandleTest {
     private var step by mutableIntStateOf(0)
     private var there by mutableStateOf(true)
     private var paragraphs = 1
+    private lateinit var focus: FocusManager
+    private lateinit var input: InputModeManager
+    private var pageFocused = false
 
     @Before fun sound() {
         OratoryAmbience.audible = false
@@ -50,13 +60,14 @@ class MiniCandleTest {
     private fun show() = compose.setContent { Prayer() }
 
     @Composable private fun Prayer() {
+        focus = LocalFocusManager.current; input = LocalInputModeManager.current
         SanctaFidesTheme(designLanguage = "CATHOLIC1", darkModeSetting = "LIGHT", reduceMotion = true) {
             val companion = rememberOratoryCompanion()
             CompositionLocalProvider(LocalHeaderGuest provides rememberHeaderCandle(AppLanguage.ES, companion)) {
                 AppScaffold(title = "Oración", navItems = emptyList(), selectedNavIndex = 0, onNavSelected = {}, onBack = {}) {
                     if (there) {
                         val candle = rememberCandlelight()
-                        Column(Modifier.fillMaxSize()) { AppDetailHeader(title = "Oración"); Text("Página", Modifier.testTag("page")) }
+                        Column(Modifier.fillMaxSize()) { AppDetailHeader(title = "Oración"); Text("Página", Modifier.testTag("page").onFocusChanged { pageFocused = it.isFocused }.clickable { }) }
                         CandlelightPrayer(candle, AppLanguage.ES, CandlelightPage(
                             key = step, artAsset = null, title = "Paso $step", byParagraph = paragraphs > 1,
                             parts = List(paragraphs) { i -> CandlePart(i) { Text("Párrafo $i", Modifier.height(60.dp)) } },
@@ -131,6 +142,20 @@ class MiniCandleTest {
         compose.onNodeWithTag("candlelight_finish").performScrollTo().performClick()
         compose.waitForIdle()
         compose.onNodeWithTag("candlelight").assertDoesNotExist()
+    }
+
+    @OptIn(ExperimentalComposeUiApi::class)
+    @Test fun theKeyboardStaysInTheCandlelight() {
+        show()
+        compose.runOnUiThread { input.requestInputMode(InputMode.Keyboard) }
+        fun walk(): Boolean { var seen = false; repeat(12) { compose.runOnUiThread { focus.moveFocus(FocusDirection.Next) }; compose.waitForIdle(); seen = seen || pageFocused }; return seen }
+        assertTrue(walk())
+        compose.onNodeWithTag("mini_candle").performClick()
+        compose.onNodeWithTag("oratory_company_candlelight").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag("candlelight").assertExists()
+        assertFalse(walk())
+        compose.onNodeWithTag("candlelight_close").assertExists()
     }
 
     @Test fun turningThePhoneKeepsTheParagraphInHand() {

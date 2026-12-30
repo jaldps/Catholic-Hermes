@@ -1,5 +1,6 @@
 package com.example.ui.design
 
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -10,6 +11,11 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.Dp
 
 /**
@@ -42,12 +48,19 @@ fun AppLayer(content: @Composable () -> Unit) {
     val chrome = LocalChrome.current ?: return
     val latest by rememberUpdatedState(content)
     val id = rememberSaveable { java.util.UUID.randomUUID().toString() }
+    val focus = LocalFocusManager.current
     DisposableEffect(chrome) {
+        // What was in focus stays below, covered.
+        focus.clearFocus(force = true)
         val entry = AppLayerEntry(id).apply { this.content = { latest() } }
         chrome.layers.add(entry)
         onDispose { chrome.layers.remove(entry) }
     }
 }
+
+/** The arrows and the tabulator do not wander into what a layer covers. */
+@OptIn(ExperimentalComposeUiApi::class)
+internal fun Modifier.outOfKeyboardReach() = focusProperties { enter = { FocusRequester.Cancel } }.focusGroup()
 
 /** What a prayer screen offers to whoever wants to open it by candlelight from outside (the candle's own card). */
 val ChromeState.candlelightPrayer: (() -> Unit)? get() = candlelightPrayers.lastOrNull()

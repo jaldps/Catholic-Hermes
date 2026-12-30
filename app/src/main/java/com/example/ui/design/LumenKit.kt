@@ -187,7 +187,7 @@ object LumenKit : AppKit {
             Box(Modifier.fillMaxSize()) {
                 androidx.compose.material3.Scaffold(
                     // Under a full-screen layer the page is only a backdrop.
-                    modifier = if (chrome.layers.isEmpty()) Modifier else Modifier.clearAndSetSemantics {},
+                    modifier = if (chrome.layers.isEmpty()) Modifier else Modifier.clearAndSetSemantics {}.outOfKeyboardReach(),
                     containerColor = Color.Transparent,
                     contentWindowInsets = WindowInsets(0, 0, 0, 0),
                     bottomBar = {
