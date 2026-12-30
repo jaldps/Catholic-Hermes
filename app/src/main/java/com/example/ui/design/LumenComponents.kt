@@ -589,6 +589,18 @@ internal fun catholic1WavePath(w: Float, h: Float, close: Boolean): androidx.com
         if (close) close()
     }
 
+/** How far down the banner its wave is at [x], both from 0 to 1. */
+internal fun catholic1WaveAt(x: Float): Float {
+    fun bezier(t: Float, a: Float, b: Float, c: Float, d: Float): Float {
+        val u = 1 - t
+        return u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d
+    }
+    var low = 0f; var high = 1f
+    // The curve runs from the right edge to the left.
+    repeat(16) { val t = (low + high) / 2; if (bezier(t, 1f, 0.60f, 0.34f, 0f) > x) low = t else high = t }
+    return bezier(low, 0.985f, 0.995f, 0.70f, 0.70f)
+}
+
 private val Catholic1WaveShape = androidx.compose.foundation.shape.GenericShape { size, _ ->
     addPath(catholic1WavePath(size.width, size.height, close = true))
 }
@@ -688,6 +700,7 @@ private fun Catholic1Banner(
     val belowStatus = (statusTop - contentTop).coerceAtLeast(0.dp)
     // The compact bar follows this banner's real position (not accumulated drags).
     val chromeState = LocalChrome.current
+    val guest = LocalHeaderGuest.current
     val bannerKey = remember { Any() }
     androidx.compose.runtime.DisposableEffect(chromeState) {
         onDispose {
@@ -728,6 +741,16 @@ private fun Catholic1Banner(
                     modifier = Modifier.align(Alignment.TopEnd)
                         .offset(x = 10.dp, y = if (contentTop == 0.dp) 4.dp else 0.dp)
                         .size(width = 180.dp, height = 240.dp))
+                // Only the banner in view: a neighbouring page's would burn unseen.
+                if (guest != null && bannerUnderStatus != null) androidx.compose.foundation.layout.BoxWithConstraints(Modifier.matchParentSize()) {
+                    val width = maxWidth
+                    guest.banner(this, BannerSky(
+                        // After the logo on a section root, after the back button elsewhere; the Virgin's veil begins some 150 dp from the edge.
+                        start = if (showLogo) design.spacing.gutter + 152.dp else design.spacing.gutter + 52.dp,
+                        end = width - 148.dp, height = bannerHeight,
+                        wave = { x -> bannerHeight * catholic1WaveAt((x / width).coerceIn(0f, 1f)) }
+                    ))
+                }
             }
             androidx.compose.foundation.Canvas(Modifier.matchParentSize()) {
                 // The gold line sits just inside the clipped edge, so no half of it bleeds onto the ivory.

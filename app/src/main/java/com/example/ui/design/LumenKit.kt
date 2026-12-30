@@ -181,8 +181,13 @@ object LumenKit : AppKit {
             LocalLiquidBackdrop provides backdrop
         ) {
             val effectiveBack = overrides.current ?: onBack
+            val guest = LocalHeaderGuest.current
+            // The compact bar carries the guest once the banner has gone, and on the few screens without one.
+            val guestInBar = guest != null && !compact && design.isCatholic1 && (bannerBottom == null || edge > 0.5f)
             Box(Modifier.fillMaxSize()) {
                 androidx.compose.material3.Scaffold(
+                    // Under a full-screen layer the page is only a backdrop.
+                    modifier = if (chrome.layers.isEmpty()) Modifier else Modifier.clearAndSetSemantics {},
                     containerColor = Color.Transparent,
                     contentWindowInsets = WindowInsets(0, 0, 0, 0),
                     bottomBar = {
@@ -331,7 +336,7 @@ object LumenKit : AppKit {
                                         Catholic1CompactTitle(
                                             title = chrome.titleOverride ?: title,
                                             startPad = if (hasBack) design.spacing.gutter + 46.dp else design.spacing.gutter,
-                                            endPad = 72.dp,
+                                            endPad = if (guestInBar) 112.dp else 72.dp,
                                             modifier = Modifier.matchParentSize()
                                         )
                                     } else Text(
@@ -421,6 +426,11 @@ object LumenKit : AppKit {
                             )
                         }
 
+                        if (guest != null && guestInBar) Box(
+                            Modifier.align(Alignment.TopEnd).padding(top = statusTop, end = safe.end + design.spacing.gutter - 8.dp).height(BarRow),
+                            contentAlignment = Alignment.Center
+                        ) { guest.bar() }
+
                         if (rail && spine) {
                             val readerMode = chrome.dockHidden || effectiveBack != null
                             Box(Modifier.align(Alignment.CenterStart)) {
@@ -433,6 +443,7 @@ object LumenKit : AppKit {
                         }
                     }
                 }
+                chrome.layers.forEach { layer -> androidx.compose.runtime.key(layer) { layer.content() } }
             }
         }
     }
@@ -815,6 +826,7 @@ object LumenKit : AppKit {
                             modifier = Modifier.size(20.dp).offset(x = 3.dp))
                     }
                     Spacer(Modifier.weight(1f).testTag("navigation_rail"))
+                    LocalHeaderGuest.current?.let { it.rail(); Spacer(Modifier.height(4.dp)) }
                     if (symbol != null) androidx.compose.foundation.Image(symbol, null, Modifier.size(28.dp))
                 } else {
                     if (symbol != null) androidx.compose.foundation.Image(symbol, null, Modifier.size(28.dp))
@@ -838,6 +850,7 @@ object LumenKit : AppKit {
                             }
                         }
                     }
+                    LocalHeaderGuest.current?.rail?.invoke()
                 }
             }
         }

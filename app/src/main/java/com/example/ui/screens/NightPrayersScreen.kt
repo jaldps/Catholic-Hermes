@@ -88,7 +88,15 @@ import com.example.data.models.AppLanguage
 import com.example.data.models.ComplineOffice
 import com.example.data.models.VaticanPrayer
 import com.example.data.repository.CatholicDataRepository
+import com.example.ui.components.CandlePart
+import com.example.ui.components.CandlelightButton
+import com.example.ui.components.CandlelightPage
+import com.example.ui.components.CandlelightPrayer
+import com.example.ui.components.CandlelightState
+import com.example.ui.components.CandlelightTheme
+import com.example.ui.components.rememberCandlelight
 import com.example.ui.design.AppBackHandler
+import com.example.ui.design.rememberFirstAsset
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppReadingBar
 import com.example.ui.design.appIsLandscapePhone
@@ -400,26 +408,46 @@ private fun ComplineView(
     val currentAntiphon = compline.marianAntiphons.getOrNull(selectedMarianAntiphonIndex)
         ?: compline.marianAntiphons.firstOrNull()
 
+    val sections = remember(compline, currentLanguage, psalmVerses) { complineSections(compline, currentLanguage, psalmVerses) }
     // The whole office, in order, for the voice, which takes its V/. and R/. as turns.
-    val officeText = buildString {
-        listOf(
-            compline.openingVerseTranslation.get(currentLanguage),
-            compline.confiteorText.get(currentLanguage),
-            compline.hymnTranslation.get(currentLanguage),
-            compline.psalmAntiphon.get(currentLanguage),
-            psalmVerses?.joinToString("\n") ?: compline.psalmText.get(currentLanguage),
-            compline.readingText.get(currentLanguage),
-            compline.responsoryTranslation.get(currentLanguage),
-            compline.canticleAntiphon.get(currentLanguage),
-            compline.canticleOfSimeonTranslation.get(currentLanguage),
-            compline.concludingPrayer.get(currentLanguage),
-            compline.blessing.get(currentLanguage),
-            currentAntiphon?.translatedText?.get(currentLanguage).orEmpty()
-        ).filter { it.isNotBlank() }.forEach {
-            append(it)
-            append("\n\n")
-        }
-    }.trim()
+    val officeText = (sections.map { it.spoken } + currentAntiphon?.translatedText?.get(currentLanguage).orEmpty())
+        .filter { it.isNotBlank() }.joinToString("\n\n").trim()
+
+    val candle = rememberCandlelight(auto = false)
+    var candlePart by rememberSaveable { mutableIntStateOf(0) }
+    val partCount = sections.size + if (currentAntiphon != null) 1 else 0
+    val at = candlePart.coerceIn(0, partCount - 1)
+    val section = sections.getOrNull(at)
+    fun showPart(part: Int) { if (isNarrating) ttsManager.stop(); candlePart = part }
+    CandlelightPrayer(candle, currentLanguage, CandlelightPage(
+        key = at,
+        artAsset = rememberFirstAsset(NightArt, "heroes/night_sky.jpg"),
+        place = currentLanguage.pick("Parte ${at + 1} de $partCount", "Part ${at + 1} of $partCount", "Parte ${at + 1} de $partCount"),
+        kicker = section?.caption ?: currentLanguage.pick("Antífona mariana final", "Final Marian antiphon", "Antífona mariana final"),
+        title = section?.reference ?: currentAntiphon?.titleTranslation?.get(currentLanguage),
+        parts = listOf(CandlePart("office") {
+            Column {
+                if (section != null) {
+                    if (section.number in latinParts) { LiturgicalText(section.latin, muted = true, latin = true); Spacer(Modifier.height(16.dp)) }
+                    section.body(this)
+                } else if (currentAntiphon != null) {
+                    LiturgicalText(currentAntiphon.latinText, muted = true, latin = true)
+                    Spacer(Modifier.height(14.dp))
+                    LiturgicalText(currentAntiphon.translatedText.get(currentLanguage))
+                }
+            }
+        }),
+        onPrevious = if (at > 0) ({ showPart(at - 1) }) else null,
+        onNext = if (at < partCount - 1) ({ showPart(at + 1) }) else null,
+        listening = isNarrating,
+        // Here the voice reads the part in view, not the whole office.
+        onListen = {
+            if (isNarrating) ttsManager.stop()
+            else ttsManager.speakSingle(section?.spoken ?: currentAntiphon?.translatedText?.get(currentLanguage).orEmpty(), title = title)
+        },
+        onText = { showReading = true },
+        onFinish = { showPart(0) }
+    ))
 
     val window = appWindowSize()
     val portrait = window.height >= window.width
@@ -472,118 +500,25 @@ private fun ComplineView(
                         color = p.textSecondary
                     )
                 }
+                Spacer(Modifier.height(12.dp))
+                CandlelightButton(currentLanguage, candle)
             }
             }
             Spacer(Modifier.height(if (portrait) 8.dp else 12.dp))
         }
 
-        item(key = "part1") {
-            OfficePart(
-                number = 1,
-                caption = currentLanguage.pick("Invocación inicial", "Opening versicle", "Invocação inicial"),
-                reference = "Deus in adiutórium",
-                latinText = compline.openingVerseLatin,
-                latinShown = 1 in latinParts,
-                onToggleLatin = { toggleLatin(1) },
-                currentLanguage = currentLanguage, sheetWidth = sheetWidth
-            ) { LiturgicalText(compline.openingVerseTranslation.get(currentLanguage)) }
-        }
-        item(key = "part2") {
-            OfficePart(
-                number = 2,
-                caption = currentLanguage.pick("Acto penitencial", "Penitential act", "Ato penitencial"),
-                reference = "Confiteor Deo omnipotenti",
-                latinText = ConfiteorLatin,
-                latinShown = 2 in latinParts,
-                onToggleLatin = { toggleLatin(2) },
-                currentLanguage = currentLanguage, sheetWidth = sheetWidth
-            ) { LiturgicalText(compline.confiteorText.get(currentLanguage)) }
-        }
-        item(key = "part3") {
-            OfficePart(
-                number = 3,
-                caption = currentLanguage.pick("Himno de Completas", "Hymn at Compline", "Hino de Completas"),
-                reference = compline.hymnLatinTitle,
-                latinText = compline.hymnLatin,
-                latinShown = 3 in latinParts,
-                onToggleLatin = { toggleLatin(3) },
-                currentLanguage = currentLanguage, sheetWidth = sheetWidth
-            ) { LiturgicalText(compline.hymnTranslation.get(currentLanguage)) }
-        }
-        item(key = "part4") {
-            OfficePart(
-                number = 4,
-                caption = if (psalmVerses != null) currentLanguage.pick("Salmo completo", "Full psalm", "Salmo completo")
-                else currentLanguage.pick("Extracto del salmo", "Psalm excerpt", "Trecho do salmo"),
-                reference = compline.psalmReference,
-                latinText = PsalmLatin,
-                latinShown = 4 in latinParts,
-                onToggleLatin = { toggleLatin(4) },
-                currentLanguage = currentLanguage, sheetWidth = sheetWidth
-            ) {
-                AntiphonLine(compline.psalmAntiphon.get(currentLanguage))
-                Spacer(Modifier.height(16.dp))
-                (psalmVerses ?: stichs(compline.psalmText.get(currentLanguage))).forEachIndexed { index, stich ->
-                    VerseLine(index + 1, stich)
-                }
-            }
-        }
-        item(key = "part5") {
-            OfficePart(
-                number = 5,
-                caption = currentLanguage.pick("Lectura breve y responsorio", "Short reading and responsory", "Leitura breve e responsório"),
-                reference = compline.readingReference.get(currentLanguage),
-                latinText = compline.responsoryLatin,
-                latinShown = 5 in latinParts,
-                onToggleLatin = { toggleLatin(5) },
-                currentLanguage = currentLanguage, sheetWidth = sheetWidth
-            ) {
-                LiturgicalText(compline.readingText.get(currentLanguage))
-                Spacer(Modifier.height(22.dp))
-                Text(
-                    currentLanguage.pick("Responsorio breve", "Short responsory", "Responsório breve"),
-                    style = styles.footnote,
-                    color = p.textSecondary
+        sections.forEach { section ->
+            item(key = "part${section.number}") {
+                OfficePart(
+                    number = section.number,
+                    caption = section.caption,
+                    reference = section.reference,
+                    latinText = section.latin,
+                    latinShown = section.number in latinParts,
+                    onToggleLatin = { toggleLatin(section.number) },
+                    currentLanguage = currentLanguage, sheetWidth = sheetWidth,
+                    body = section.body
                 )
-                Spacer(Modifier.height(8.dp))
-                LiturgicalText(compline.responsoryTranslation.get(currentLanguage))
-            }
-        }
-        item(key = "part6") {
-            OfficePart(
-                number = 6,
-                caption = currentLanguage.pick("Cántico evangélico (Nunc Dimittis)", "Gospel canticle (Nunc Dimittis)", "Cântico evangélico (Nunc Dimittis)"),
-                reference = "Canticum Simeonis (Lc 2, 29-32)",
-                latinText = "${compline.canticleAntiphon.get(currentLanguage)}\n\n" + compline.canticleOfSimeonLatin,
-                latinShown = 6 in latinParts,
-                onToggleLatin = { toggleLatin(6) },
-                currentLanguage = currentLanguage, sheetWidth = sheetWidth
-            ) {
-                AntiphonLine(compline.canticleAntiphon.get(currentLanguage))
-                Spacer(Modifier.height(16.dp))
-                val canticle = compline.canticleOfSimeonTranslation.get(currentLanguage).split("\n\n")
-                canticle.first().split("\n").map { it.trim() }.filter { it.isNotEmpty() }
-                    .forEachIndexed { index, stich -> VerseLine(NuncDimittisFirstVerse + index, stich) }
-                val doxology = canticle.drop(1).joinToString("\n\n").trim()
-                if (doxology.isNotEmpty()) {
-                    Spacer(Modifier.height(14.dp))
-                    LiturgicalText(doxology)
-                }
-            }
-        }
-        item(key = "part7") {
-            OfficePart(
-                number = 7,
-                caption = currentLanguage.pick("Oración conclusiva y bendición", "Concluding prayer and blessing", "Oração conclusiva e bênção"),
-                reference = "Oratio et Benedictio",
-                latinText = ConcludingLatin,
-                latinShown = 7 in latinParts,
-                onToggleLatin = { toggleLatin(7) },
-                currentLanguage = currentLanguage, sheetWidth = sheetWidth
-            ) {
-                LiturgicalText(compline.concludingPrayer.get(currentLanguage))
-                Spacer(Modifier.height(16.dp))
-                LiturgicalText(compline.blessing.get(currentLanguage), muted = true)
             }
         }
 
@@ -670,7 +605,70 @@ private fun ComplineView(
     )
     }
 
-    if (showReading) PrayerReadingSheet(currentLanguage) { showReading = false }
+    if (showReading) CandlelightTheme(candle.open) { PrayerReadingSheet(currentLanguage) { showReading = false } }
+}
+
+/** One part of the office: its text on the page and by candlelight, and what the voice says of it. */
+private class OfficeSection(
+    val number: Int, val caption: String, val reference: String?, val latin: String, val spoken: String,
+    val body: @Composable ColumnScope.() -> Unit
+)
+
+private fun complineSections(compline: ComplineOffice, language: AppLanguage, psalmVerses: List<String>?): List<OfficeSection> {
+    fun spoken(vararg texts: String) = texts.filter { it.isNotBlank() }.joinToString("\n\n")
+    return listOf(
+        OfficeSection(1, language.pick("Invocación inicial", "Opening versicle", "Invocação inicial"), "Deus in adiutórium",
+            compline.openingVerseLatin, compline.openingVerseTranslation.get(language)
+        ) { LiturgicalText(compline.openingVerseTranslation.get(language)) },
+        OfficeSection(2, language.pick("Acto penitencial", "Penitential act", "Ato penitencial"), "Confiteor Deo omnipotenti",
+            ConfiteorLatin, compline.confiteorText.get(language)
+        ) { LiturgicalText(compline.confiteorText.get(language)) },
+        OfficeSection(3, language.pick("Himno de Completas", "Hymn at Compline", "Hino de Completas"), compline.hymnLatinTitle,
+            compline.hymnLatin, compline.hymnTranslation.get(language)
+        ) { LiturgicalText(compline.hymnTranslation.get(language)) },
+        OfficeSection(4,
+            if (psalmVerses != null) language.pick("Salmo completo", "Full psalm", "Salmo completo")
+            else language.pick("Extracto del salmo", "Psalm excerpt", "Trecho do salmo"), compline.psalmReference, PsalmLatin,
+            spoken(compline.psalmAntiphon.get(language), psalmVerses?.joinToString("\n") ?: compline.psalmText.get(language))
+        ) {
+            AntiphonLine(compline.psalmAntiphon.get(language))
+            Spacer(Modifier.height(16.dp))
+            (psalmVerses ?: stichs(compline.psalmText.get(language))).forEachIndexed { index, stich -> VerseLine(index + 1, stich) }
+        },
+        OfficeSection(5, language.pick("Lectura breve y responsorio", "Short reading and responsory", "Leitura breve e responsório"),
+            compline.readingReference.get(language), compline.responsoryLatin,
+            spoken(compline.readingText.get(language), compline.responsoryTranslation.get(language))
+        ) {
+            LiturgicalText(compline.readingText.get(language))
+            Spacer(Modifier.height(22.dp))
+            Text(language.pick("Responsorio breve", "Short responsory", "Responsório breve"),
+                style = LocalAppTextStyles.current.footnote, color = LocalAppDesign.current.palette.textSecondary)
+            Spacer(Modifier.height(8.dp))
+            LiturgicalText(compline.responsoryTranslation.get(language))
+        },
+        OfficeSection(6, language.pick("Cántico evangélico (Nunc Dimittis)", "Gospel canticle (Nunc Dimittis)", "Cântico evangélico (Nunc Dimittis)"),
+            "Canticum Simeonis (Lc 2, 29-32)", "${compline.canticleAntiphon.get(language)}\n\n" + compline.canticleOfSimeonLatin,
+            spoken(compline.canticleAntiphon.get(language), compline.canticleOfSimeonTranslation.get(language))
+        ) {
+            AntiphonLine(compline.canticleAntiphon.get(language))
+            Spacer(Modifier.height(16.dp))
+            val canticle = compline.canticleOfSimeonTranslation.get(language).split("\n\n")
+            canticle.first().split("\n").map { it.trim() }.filter { it.isNotEmpty() }
+                .forEachIndexed { index, stich -> VerseLine(NuncDimittisFirstVerse + index, stich) }
+            val doxology = canticle.drop(1).joinToString("\n\n").trim()
+            if (doxology.isNotEmpty()) {
+                Spacer(Modifier.height(14.dp))
+                LiturgicalText(doxology)
+            }
+        },
+        OfficeSection(7, language.pick("Oración conclusiva y bendición", "Concluding prayer and blessing", "Oração conclusiva e bênção"),
+            "Oratio et Benedictio", ConcludingLatin, spoken(compline.concludingPrayer.get(language), compline.blessing.get(language))
+        ) {
+            LiturgicalText(compline.concludingPrayer.get(language))
+            Spacer(Modifier.height(16.dp))
+            LiturgicalText(compline.blessing.get(language), muted = true)
+        }
+    )
 }
 
 /** A part's heading: numbered glass circle, caption, reference, optional trailing toggle. */
@@ -912,6 +910,49 @@ private fun ritualSteps(prayers: List<VaticanPrayer>, language: AppLanguage, mor
     return steps.mapIndexed { i, s -> s.copy(number = i + 1) }
 }
 
+private const val NightArt = "heroes/lumen/night.jpg"
+
+/** The steps of a ritual, one by one, by candlelight. */
+@Composable
+private fun RitualCandlelight(
+    state: CandlelightState, language: AppLanguage, name: String, steps: List<GuidedStep>, index: Int, art: String,
+    onPrayed: () -> Unit, onSelect: (Int) -> Unit, listening: Boolean = false, onListen: (() -> Unit)? = null, onText: (() -> Unit)? = null
+) {
+    val step = steps.getOrNull(index) ?: return
+    CandlelightPrayer(state, language, CandlelightPage(
+        key = index,
+        artAsset = rememberFirstAsset(art),
+        place = language.pick("Paso ${index + 1} de ${steps.size}", "Step ${index + 1} of ${steps.size}", "Passo ${index + 1} de ${steps.size}"),
+        kicker = name,
+        title = step.title,
+        parts = listOfNotNull(
+            step.description?.takeIf { it.isNotBlank() }?.let { text -> CandlePart("description") {
+                Text(text, style = LocalAppTextStyles.current.callout, color = LocalAppDesign.current.palette.textSecondary)
+            } },
+            CandlePart("prayer") { LiturgicalText(step.prayer) },
+            step.guidance?.takeIf { it.isNotBlank() }?.let { text -> CandlePart("guidance") {
+                Text(text, style = LocalAppTextStyles.current.footnote, color = LocalAppDesign.current.palette.textSecondary)
+            } }
+        ),
+        onPrevious = if (index > 0) ({ onSelect(index - 1) }) else null,
+        onNext = if (index < steps.lastIndex) ({ onPrayed(); onSelect(index + 1) }) else null,
+        listening = listening, onListen = onListen, onText = onText,
+        onFinish = onPrayed
+    ))
+}
+
+/** Orar › Mañana by candlelight. */
+@Composable
+internal fun MorningCandlelight(state: CandlelightState, prayers: List<VaticanPrayer>, language: AppLanguage) {
+    val steps = remember(prayers, language) { ritualSteps(prayers, language, morning = true) }
+    var index by rememberSaveable { mutableIntStateOf(0) }
+    var showReading by rememberSaveable { mutableStateOf(false) }
+    RitualCandlelight(state, language, language.pick("Ritual de la mañana", "Morning ritual", "Ritual da manhã"), steps,
+        index.coerceIn(0, steps.lastIndex), "heroes/lumen/habits.jpg", onPrayed = { if (index == steps.lastIndex) index = 0 }, onSelect = { index = it },
+        onText = { showReading = true })
+    if (showReading) CandlelightTheme(state.open) { PrayerReadingSheet(language) { showReading = false } }
+}
+
 /**
  * A guided office (the examen, the traditional prayer): one step on stage at
  * a time with the Rosary's transport, a check to mark it, and the steps below.
@@ -963,6 +1004,16 @@ private fun GuidedOfficeView(
         if (portrait && next != index && isNarrating) ttsManager.stop()
         onSelect(next)
     }
+    val candle = rememberCandlelight(auto = false)
+    if (step != null) RitualCandlelight(
+        candle, currentLanguage, title, steps, index, NightArt,
+        // By candlelight a step is done when the person goes on to the next.
+        onPrayed = { onDone(done + step.number) },
+        onSelect = { if (isNarrating) ttsManager.stop(); onSelect(it) },
+        listening = isNarrating,
+        onListen = { if (isNarrating) ttsManager.stop() else ttsManager.speakSingle(step.prayer, title = "$title · ${step.title}") },
+        onText = { showReading = true }
+    )
 
     Box(Modifier.fillMaxSize()) {
     LazyColumn(
@@ -995,6 +1046,8 @@ private fun GuidedOfficeView(
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(stepsDoneText, style = styles.footnote, color = p.textSecondary)
+                Spacer(Modifier.height(12.dp))
+                CandlelightButton(currentLanguage, candle)
             }
             }
         }
@@ -1192,7 +1245,7 @@ private fun GuidedOfficeView(
     )
     }
 
-    if (showReading) PrayerReadingSheet(currentLanguage) { showReading = false }
+    if (showReading) CandlelightTheme(candle.open) { PrayerReadingSheet(currentLanguage) { showReading = false } }
 }
 
 @Composable

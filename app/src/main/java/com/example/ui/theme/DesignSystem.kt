@@ -561,6 +561,22 @@ object DesignTokens {
         sunken = Color(0xFF1D2D44)
     )
 
+    /**
+     * A prayer lit only by the candle of «Mi oratorio»: Catholic1 at night with its navy turned to the warm black of
+     * a chapel. The gold action keeps its navy text.
+     */
+    private val Catholic1Candlelight = Catholic1Dark.copy(
+        canvas = Color(0xFF0B0705), canvasTop = Color(0xFF0B0705), canvasBottom = Color(0xFF0B0705),
+        groupedSurface = Color(0xFF1D130C), raised = Color(0xFF2A1C12), pane = Color(0xFF1D130C),
+        glass = Color(0xFF1D130C), glassStrong = Color(0xFF2A1C12), sunken = Color(0xFF2A1C12), selectionTint = Color(0xFF2A1C12),
+        hairline = Color(0xFF4A3420), separator = Color(0xFF4A3420), glassEdgeTop = Color(0xFF4A3420), glassEdgeBottom = Color(0xFF4A3420),
+        accent = Color(0xFFF1C77B), accentMuted = Color(0xFF33230F), gold = Color(0xFFF0B955),
+        textPrimary = Color(0xFFF6E7C8), textSecondary = Color(0xFFCDB68F), textTertiary = Color(0xFFCDB68F), inkQuiet = Color(0xFF6B523A),
+        brand = Color(0xFFF6E7C8), onBrand = Color(0xFF1D130C)
+    )
+
+    fun candlelight(design: AppDesign): AppDesign = design.copy(isDark = true, palette = Catholic1Candlelight)
+
     fun of(language: DesignLanguage, isDark: Boolean): AppDesign {
         val sanctuary = language == DesignLanguage.SANCTUARY
         return AppDesign(

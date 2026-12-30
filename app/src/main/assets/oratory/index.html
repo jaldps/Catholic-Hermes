@@ -176,9 +176,11 @@ body.moving #lamp{cursor:grabbing}
 <label class="check"><span data-t="on">Activado</span><input id="musicOn" type="checkbox"></label>
 <label><span data-t="volume">Volumen</span><input id="musicVolume" type="range" value="45"></label>
 </fieldset>
-<fieldset class="channel" id="miniBox" hidden><legend data-t="miniTitle">Velita</legend>
-<label class="check"><span data-t="mini">Mostrar una velita en la app</span><input id="mini" type="checkbox" aria-describedby="miniNote" checked></label>
+<fieldset class="channel" id="miniBox" hidden><legend data-t="miniTitle">Vela fuera del oratorio</legend>
+<label class="check"><span data-t="mini">Mostrar la vela en el encabezado</span><input id="mini" type="checkbox" aria-describedby="miniNote" checked></label>
 <p class="note" id="miniNote" data-t="miniNote"></p>
+<label><span data-t="company">Al rezar</span><select id="company" aria-describedby="companyNote"><option value="header" data-t="companyHeader">Vela en el encabezado</option><option value="candlelight" data-t="companyLight">A la luz de la vela</option></select></label>
+<p class="note" id="companyNote" data-t="companyNote"></p>
 </fieldset>
 <fieldset class="channel"><legend data-t="voiceTitle">Amplificador de voz</legend>
 <p class="note" id="voiceNote" data-t="voiceNote"></p>

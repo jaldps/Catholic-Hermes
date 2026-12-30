@@ -40,9 +40,6 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.structuralEqualityPolicy
 import androidx.compose.ui.layout.layout
-import com.example.ui.components.MiniCandle
-import com.example.ui.components.MiniCandleTouch
-import com.example.ui.components.miniCandleTouch
 import com.example.ui.design.LocalScreenFrame
 import com.example.ui.design.ScreenFrame
 import androidx.compose.runtime.mutableIntStateOf
@@ -711,8 +708,10 @@ fun MainApp(
     // which identity is in force or whether the scaffold content is composed.
     BackHandler(enabled = current != AppDestination.HOME) { pop() }
 
+    val oratoryCompanion = com.example.ui.components.rememberOratoryCompanion()
     CompositionLocalProvider(
         com.example.ui.design.LocalPreferencesStore provides preferencesStore,
+        com.example.ui.design.LocalHeaderGuest provides com.example.ui.components.rememberHeaderCandle(currentLanguage, oratoryCompanion),
         LocalBookmarkNotice provides { bookmarkNotices.trySend(it) }
     ) {
     AppScaffold(
@@ -751,9 +750,8 @@ fun MainApp(
         // gets its own frame: a screen that calls AppEdgeToEdge() draws
         // from the top of the display to the bottom and pads itself with
         // those insets; any other screen is padded here.
-        val candleTouch = remember { MiniCandleTouch() }
         Box(
-            modifier = Modifier.miniCandleTouch(candleTouch)
+            modifier = Modifier
                 .fillMaxSize()
                 .clipToBounds()
         ) {
@@ -1393,7 +1391,7 @@ fun MainApp(
               }
               }
             }
-            MiniCandle(currentLanguage, candleTouch)
+            com.example.ui.components.OratoryCompanionLayer(currentLanguage, oratoryCompanion)
             if (current == AppDestination.BIBLE || current == AppDestination.CATECHISM ||
                 current == AppDestination.PRAYERS || current == AppDestination.BOOKMARKS) {
                 val readerClearance = when (current) {

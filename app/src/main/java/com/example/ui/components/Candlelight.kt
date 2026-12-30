@@ -1,0 +1,596 @@
+package com.example.ui.components
+
+import android.view.accessibility.AccessibilityManager
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.LightMode
+import androidx.compose.material.icons.outlined.MusicNote
+import androidx.compose.material.icons.outlined.TextFields
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.SkipNext
+import androidx.compose.material.icons.rounded.SkipPrevious
+import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInParent
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.paneTitle
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.example.data.audio.OratoryAmbience
+import com.example.data.audio.OratoryCompany
+import com.example.data.models.AppLanguage
+import com.example.ui.design.AppCandlelightEntry
+import com.example.ui.design.AppLayer
+import com.example.ui.design.AppRemoteImage
+import com.example.ui.design.AppSecondaryCapsule
+import com.example.ui.design.AppStatusBarGlyphs
+import com.example.ui.design.alphaMask
+import com.example.ui.design.appSafeInsets
+import com.example.ui.design.lumenPress
+import com.example.ui.theme.DesignTokens
+import com.example.ui.theme.LocalAppDesign
+import com.example.ui.theme.LocalAppTextStyles
+import kotlin.math.abs
+import kotlin.math.roundToInt
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+/** Whether a prayer screen is being prayed by candlelight. */
+@Stable
+class CandlelightState internal constructor(open: Boolean) {
+    var open by mutableStateOf(open)
+        private set
+    fun enter() { open = true }
+    fun leave() { open = false }
+
+    internal companion object { val Saver = Saver<CandlelightState, Boolean>({ it.open }, { CandlelightState(it) }) }
+}
+
+/**
+ * For a screen that shows a prayer. With [auto], whoever chose candlelight and has the oratory sounding finds the
+ * screen already lit by the candle, on entering or as soon as they start the sound; leaving it lasts until they come
+ * back to the prayer.
+ */
+@Composable
+fun rememberCandlelight(auto: Boolean = true): CandlelightState {
+    val sound by OratoryAmbience.state.collectAsState()
+    val company by OratoryAmbience.company.collectAsState()
+    val wanted = auto && sound.active && company == OratoryCompany.CANDLELIGHT
+    val state = rememberSaveable(saver = CandlelightState.Saver) { CandlelightState(wanted) }
+    var hadSound by rememberSaveable { mutableStateOf(sound.active) }
+    LaunchedEffect(sound.active) {
+        if (wanted && !hadSound) state.enter()
+        hadSound = sound.active
+    }
+    AppCandlelightEntry { state.enter() }
+    return state
+}
+
+/** A stretch of the prayer: one paragraph, one voice, one count. */
+class CandlePart(val key: Any, val content: @Composable () -> Unit)
+
+/** Paragraphs prayed in one breath: a heading goes with what it heads, and a lone «Amén» with what it closes. */
+fun candleGroups(texts: List<String>): List<IntRange> {
+    val groups = mutableListOf<IntRange>()
+    var length = 0
+    texts.forEachIndexed { i, text ->
+        if (groups.isNotEmpty() && (length < 45 || text.length <= 12)) groups[groups.lastIndex] = groups.last().first..i
+        else { groups += i..i; length = 0 }
+        length += text.length
+    }
+    return groups
+}
+
+/** The beads of the group in hand, drawn as embers. */
+class CandleBeads(val count: Int, val active: Int, val large: Set<Int> = emptySet(), val colors: List<Color?> = emptyList())
+
+/** What candlelight shows at one moment: a step of a rosary, a day of a novena, a part of an office. */
+class CandlelightPage(
+    /** Changes with the page, so its text starts from the top. */
+    val key: Any,
+    val artAsset: String?,
+    val artUrl: String? = null,
+    /** «Década 1 de 5», top right. */
+    val place: String? = null,
+    val kicker: String? = null,
+    val title: String? = null,
+    val count: String? = null,
+    val parts: List<CandlePart>,
+    /** A long text goes by paragraphs: the one being prayed is lit, the rest wait in the shade. */
+    val byParagraph: Boolean = false,
+    /** The part the voice is reading, when it is known. */
+    val spoken: Int? = null,
+    val beads: CandleBeads? = null,
+    val onPrevious: (() -> Unit)? = null,
+    val onNext: (() -> Unit)? = null,
+    val listening: Boolean = false,
+    val preparing: Boolean = false,
+    val onListen: (() -> Unit)? = null,
+    val onText: (() -> Unit)? = null,
+    val onOptions: (() -> Unit)? = null,
+    /** What the last page offers before «Terminar», such as completing the day. */
+    val ending: (@Composable () -> Unit)? = null,
+    val onFinish: (() -> Unit)? = null
+)
+
+/** The palette of candlelight for whatever is opened over it, such as the prayer's own options. */
+@Composable
+fun CandlelightTheme(on: Boolean, content: @Composable () -> Unit) {
+    val design = LocalAppDesign.current
+    val lit = remember(design) { DesignTokens.candlelight(design) }
+    CompositionLocalProvider(LocalAppDesign provides if (on) lit else design, content = content)
+}
+
+/** The answer of the others, in the gold of the flame. */
+@Composable
+fun CandleResponse(content: @Composable () -> Unit) {
+    val design = LocalAppDesign.current
+    CompositionLocalProvider(LocalAppDesign provides design.copy(palette = design.palette.copy(textPrimary = design.palette.accent)), content = content)
+}
+
+/** The way in from a prayer's own page. */
+@Composable
+fun CandlelightButton(language: AppLanguage, state: CandlelightState, modifier: Modifier = Modifier) =
+    AppSecondaryCapsule(candlelightLabel(language), state::enter, modifier, fillWidth = true, tag = "candlelight_enter")
+
+/**
+ * A prayer lit only by the candle of «Mi oratorio»: its image as an altar above, the text in the middle, the candle
+ * below and nothing else. A tap goes on; the candle brings the controls for a few seconds. The page underneath stays
+ * composed and keeps the progress, the voice and the beads.
+ */
+@Composable
+fun CandlelightPrayer(state: CandlelightState, language: AppLanguage, page: CandlelightPage) {
+    if (!state.open) return
+    AppLayer {
+        CandlelightTheme(true) {
+            val styles = LocalAppTextStyles.current
+            // A step larger than on the page, unless the person already reads large.
+            val larger = if (LocalDensity.current.fontScale > 1.2f) 1f else 1.16f
+            val reading = styles.reading.copy(fontSize = styles.reading.fontSize * larger, lineHeight = styles.reading.lineHeight * (1f + (larger - 1f) * 0.6f))
+            CompositionLocalProvider(LocalAppTextStyles provides styles.copy(reading = reading)) { Chapel(state, language, page) }
+        }
+    }
+}
+
+@Composable
+private fun Chapel(state: CandlelightState, language: AppLanguage, page: CandlelightPage) {
+    val design = LocalAppDesign.current
+    val p = design.palette
+    val styles = LocalAppTextStyles.current
+    val density = LocalDensity.current
+    val choice = rememberOratoryCandleChoice()
+    val light by OratoryAmbience.light.collectAsState()
+    val scope = rememberCoroutineScope()
+    val now by rememberUpdatedState(page)
+    val still = design.reduceMotion || LocalInspectionMode.current
+    val candle = rememberOratoryCandle(choice.kind, lit = true, still = choice.still || LocalInspectionMode.current, sharp = true)
+    BackHandler { state.leave() }
+    AppStatusBarGlyphs(lightGlyphs = true, coversStatusBar = true)
+    DarkWindow(keepOn = choice.keepOn)
+
+    // With a screen reader the controls never leave: a tap on the page is not there for it.
+    val exploring = rememberTouchExploration()
+    var controls by remember { mutableStateOf(false) }
+    var attention by remember { mutableIntStateOf(0) }
+    LaunchedEffect(controls, attention) { if (controls) { delay(6_000); controls = false } }
+    var hint by rememberSaveable { mutableStateOf(true) }
+    LaunchedEffect(Unit) { delay(7_000); hint = false }
+
+    BoxWithConstraints(
+        Modifier.fillMaxSize().background(p.canvas).testTag("candlelight")
+            .semantics { paneTitle = candlelightLabel(language) }
+    ) {
+        val sideways = maxWidth > maxHeight && maxHeight < 600.dp
+        val height = maxHeight
+        val safe = appSafeInsets()
+        // The text has most of the screen; the candle keeps a fifth.
+        val zone = if (sideways) height * 0.52f else (height * 0.19f).coerceIn(112.dp, 172.dp) + safe.bottom
+        val textStart = if (sideways) safe.start + maxWidth * 0.32f else 0.dp
+        val unit = if (sideways) 0.62f else (height / 891.dp * 0.74f).coerceIn(0.5f, 0.95f)
+        val candleX = if (sideways) safe.start + maxWidth * 0.16f else maxWidth / 2
+        // The votive glass is seen whole; the others always go on below the screen.
+        val footFromBottom = maxOf(zone - (100 * unit).dp, 40.dp).let {
+            if (candle.wax == OratoryWax.VOTIVE) minOf(it, (candle.wax.bottom * unit + 4).dp + safe.bottom)
+            else minOf(it, (candle.wax.bottom * unit - 6).dp)
+        }
+
+        // Each page begins at its first word; the image, the candle and the controls stay.
+        val scroll = rememberSaveable(page.key, saver = ScrollState.Saver) { ScrollState(0) }
+        val held by scroll.interactionSource.collectIsDraggedAsState()
+        val places = remember(page.key) { mutableStateListOf<Pair<Int, Int>>() }
+        var current by rememberSaveable(page.key) { mutableIntStateOf(0) }
+        var lead by remember(page.key) { mutableIntStateOf(0) }
+        var byHand by remember(page.key) { mutableStateOf(false) }
+        var viewport by remember { mutableIntStateOf(0) }
+        val ends = page.onNext == null
+        val total = page.parts.size + if (ends) 1 else 0
+        val shelf = with(density) { (safe.top + if (sideways) 60.dp else 84.dp).roundToPx() }
+
+        suspend fun move(to: Int) { if (still) scroll.scrollTo(to) else scroll.animateScrollTo(to, tween(420)) }
+        fun show(part: Int) {
+            byHand = false
+            current = part
+            places.getOrNull(part)?.let { (top, _) -> scope.launch { move((lead + top - shelf).coerceIn(0, scroll.maxValue)) } }
+        }
+        fun advance() {
+            hint = false
+            val visible = ((viewport - shelf) * 0.82f).roundToInt()
+            val end = places.getOrNull(current)?.let { lead + it.first + it.second } ?: 0
+            when {
+                // What is being prayed does not fit: first the rest of it.
+                now.byParagraph && end - scroll.value > viewport && scroll.value < scroll.maxValue ->
+                    scope.launch { move((scroll.value + visible).coerceAtMost(end - viewport + shelf / 2)) }
+                now.byParagraph && current < total - 1 -> show(current + 1)
+                !now.byParagraph && scroll.value < scroll.maxValue - 4 -> scope.launch { move(scroll.value + visible) }
+                else -> now.onNext?.invoke()
+            }
+        }
+        fun back() {
+            hint = false
+            if (now.byParagraph && current > 0) show(current - 1) else if (scroll.value > 0) scope.launch { move(0) } else now.onPrevious?.invoke()
+        }
+        LaunchedEffect(page.key, page.spoken) { page.spoken?.let { if (page.byParagraph && it != current) show(it) } }
+        // Whoever scrolls by hand takes the light with them.
+        LaunchedEffect(held) { if (held) byHand = true }
+        LaunchedEffect(page.key, byHand) {
+            if (byHand && page.byParagraph) snapshotFlow { scroll.value }.collect { y ->
+                val line = y + shelf + (viewport - shelf) / 4
+                places.indexOfLast { lead + it.first <= line }.takeIf { it >= 0 }?.let { current = it }
+            }
+        }
+        // A short prayer uses the room it leaves: the same text, larger.
+        var larger by remember(page.key) { mutableStateOf(false) }
+        // The taps that went through the prayer do not press what closes it.
+        var settled by remember { mutableStateOf(false) }
+        val atEnd = ends && (!page.byParagraph || current >= total - 1)
+        LaunchedEffect(page.key, atEnd) { settled = false; if (atEnd) { delay(700); settled = true } }
+        val arrival = remember(page.key) { Animatable(if (still) 1f else 0f) }
+        LaunchedEffect(page.key) { arrival.animateTo(1f, tween(320)) }
+
+        val forward by rememberUpdatedState({ advance() })
+        val backward by rememberUpdatedState({ back() })
+        Box(
+            Modifier.fillMaxSize()
+                .pointerInput(Unit) { detectTapGestures { if (controls) controls = false else forward() } }
+                .pointerInput(Unit) {
+                    var way = 0f
+                    detectHorizontalDragGestures(onDragStart = { way = 0f }, onDragEnd = {
+                        if (abs(way) > 64.dp.toPx()) { if (way < 0) forward() else backward() }
+                    }) { _, by -> way += by }
+                }
+        ) {
+            Altar(page, sideways, light, if (sideways) textStart + 56.dp else height * 0.46f) { scroll.value }
+            // The candle's light over the darkness, breathing with the flame.
+            Canvas(Modifier.fillMaxSize().graphicsLayer {}) {
+                candle.frame
+                val strength = (0.25f + 0.75f * light / 100f) * (candle.flame?.brightness ?: 0.86f) / 0.86f
+                val centre = Offset(candleX.toPx(), size.height - footFromBottom.toPx() - 40 * unit.dp.toPx())
+                val reach = (size.maxDimension * (0.34f + 0.28f * light / 100f))
+                drawCircle(Brush.radialGradient(0f to Color(0xFF6A3E14).copy(alpha = 0.95f * strength.coerceAtMost(1f)), 0.4f to Color(0xFF3A210D).copy(alpha = 0.7f * strength.coerceAtMost(1f)),
+                    1f to Color(0x000B0705), center = centre, radius = reach), reach, centre)
+            }
+
+            val permanent = exploring
+            var panelHeight by remember { mutableIntStateOf(0) }
+            val below = if (sideways) safe.bottom + 8.dp else maxOf(zone, if (permanent) with(density) { panelHeight.toDp() } + 8.dp else 0.dp)
+            Column(Modifier.fillMaxSize().padding(start = textStart, end = safe.end, bottom = below)) {
+                BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().onSizeChanged { viewport = it.height }.graphicsLayer {}
+                    .alphaMask {
+                        val h = size.height
+                        val top = (safe.top + if (sideways) 20.dp else 40.dp).toPx() / h
+                        Brush.verticalGradient(0f to Color.Transparent, (top * 0.6f) to Color.Transparent, (top + 44.dp.toPx() / h) to Color.Black,
+                            (1f - 26.dp.toPx() / h) to Color.Black, 1f to Color.Transparent)
+                    }
+                ) {
+                    val room = constraints.maxHeight
+                    // The first words leave the image its place; it goes with the first tap.
+                    val least = shelf + if (sideways) 0 else with(density) { 64.dp.roundToPx() }
+                    val most = with(density) { if (sideways) shelf else maxOf((height * 0.30f).roundToPx(), least) }
+                    Box(Modifier.fillMaxSize().verticalScroll(scroll), contentAlignment = Alignment.TopCenter) {
+                        key(page.key) { Column(
+                            Modifier.widthIn(max = 620.dp).fillMaxWidth()
+                                .layout { measurable, c ->
+                                    // Short prayers rest near the candle; long ones start higher, below the pills.
+                                    val text = measurable.measure(c)
+                                    if (!page.byParagraph && !larger && text.height * 1.6f < room - most) larger = true
+                                    val gap = (room - text.height).coerceIn(least, most)
+                                    lead = gap
+                                    layout(text.width, text.height + gap) { text.place(0, gap) }
+                                }
+                                .padding(horizontal = 22.dp).padding(bottom = if (page.byParagraph) with(density) { (room * 0.62f).toDp() } else 18.dp)
+                                .graphicsLayer { alpha = arrival.value }
+                        ) {
+                            Heading(page)
+                            val type = if (!larger) styles else styles.copy(reading = styles.reading.copy(
+                                fontSize = styles.reading.fontSize * 1.2f, lineHeight = styles.reading.lineHeight * 1.18f))
+                            CompositionLocalProvider(LocalAppTextStyles provides type) {
+                                page.parts.forEachIndexed { i, part ->
+                                    key(part.key) {
+                                        Lit(!page.byParagraph || i == current, still, Modifier.padding(bottom = 14.dp).record(places, i)) { part.content() }
+                                    }
+                                }
+                            }
+                            if (ends) Lit(!page.byParagraph || current == total - 1, still, Modifier.record(places, page.parts.size)) {
+                                Box {
+                                    Column(Modifier.fillMaxWidth().padding(top = 10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                                    page.ending?.invoke()
+                                    AppSecondaryCapsule(language.say("Terminar", "Finish", "Terminar"), { page.onFinish?.invoke(); state.leave() }, fillWidth = true, tag = "candlelight_finish")
+                                    }
+                                    // A tap on it before its turn only takes the person there.
+                                    if (!settled) Box(Modifier.matchParentSize().pointerInput(atEnd) { detectTapGestures { if (!atEnd) show(total - 1) } })
+                                }
+                            }
+                        } }
+                    }
+                }
+                page.beads?.takeIf { it.count > 1 }?.let { Embers(it, Modifier.align(Alignment.CenterHorizontally).padding(top = 2.dp, bottom = 10.dp)
+                    // The controls rise over their place.
+                    .graphicsLayer { alpha = if (controls && !permanent) 0f else 1f }) }
+            }
+
+            Canvas(Modifier.fillMaxSize().graphicsLayer {}) {
+                val foot = Offset((candleX - ((candle.wax.left + candle.wax.right) / 2 * unit).dp * if (candle.wax == OratoryWax.VOTIVE) 0f else 0.35f).toPx(), size.height - footFromBottom.toPx())
+                with(candle) { candle(foot, unit.dp.toPx(), if (controls || permanent) 0.45f else 0.7f + 0.3f * light / 100f) }
+            }
+            if (!permanent) {
+                val label = language.say("Vela. Mostrar los controles", "Candle. Show the controls", "Vela. Mostrar os controles")
+                Box(Modifier.align(Alignment.BottomStart).offset(x = candleX - 60.dp).size(120.dp, minOf(zone, footFromBottom + (96 * unit).dp))
+                    .lumenPress({ hint = false; controls = true; attention++ }, 1f, shape = RoundedCornerShape(24.dp))
+                    .semantics { contentDescription = label }.testTag("candlelight_candle"))
+            }
+
+            val panel = Modifier.align(if (sideways) Alignment.BottomStart else Alignment.BottomCenter)
+                .padding(start = 14.dp + if (sideways) safe.start else 0.dp, end = 14.dp, bottom = safe.bottom + 12.dp).widthIn(max = 400.dp)
+            AnimatedVisibility(controls || permanent, panel,
+                enter = if (still) androidx.compose.animation.EnterTransition.None else fadeIn(tween(200)),
+                exit = if (still) androidx.compose.animation.ExitTransition.None else fadeOut(tween(260))) {
+                Controls(language, page, light, choice.musicTrack, Modifier.onSizeChanged { panelHeight = it.height },
+                    onTouch = { attention++ },
+                    // The buttons go by prayers; the taps on the page, through its text.
+                    onPrevious = { if (page.byParagraph) back() else page.onPrevious?.invoke() },
+                    onNext = { if (page.byParagraph) advance() else page.onNext?.invoke() },
+                    canPrevious = page.onPrevious != null || (page.byParagraph && current > 0),
+                    canNext = page.onNext != null || (page.byParagraph && current < total - 1))
+            }
+            val word = when {
+                page.preparing -> preparingVoiceLabel(language)
+                hint -> language.say("Toca para seguir · la vela abre los controles", "Tap to go on · the candle opens the controls", "Toque para seguir · a vela abre os controles")
+                else -> null
+            }
+            if (word != null && !controls && !permanent) Text(
+                word, style = styles.footnote, color = p.textPrimary, textAlign = TextAlign.Center,
+                // Lying down, under the candle and clear of the beads.
+                modifier = Modifier.align(if (sideways) Alignment.BottomStart else Alignment.BottomCenter)
+                    .then(if (sideways) Modifier.width(textStart) else Modifier).padding(horizontal = 14.dp).padding(bottom = safe.bottom + 14.dp)
+                    .background(p.groupedSurface.copy(alpha = 0.92f), RoundedCornerShape(18.dp)).padding(horizontal = 14.dp, vertical = 7.dp).testTag("candlelight_hint")
+            )
+        }
+
+        // Above the text and always in the same place.
+        Row(Modifier.fillMaxWidth().padding(top = safe.top + 6.dp, start = safe.start + 14.dp, end = safe.end + 14.dp),
+            verticalAlignment = Alignment.CenterVertically) {
+            val leave = language.say("Salir de la penumbra", "Leave candlelight", "Sair da penumbra")
+            Box(Modifier.size(48.dp).lumenPress(state::leave, 0.94f, shape = CircleShape).background(p.groupedSurface.copy(alpha = 0.82f), CircleShape)
+                .semantics { contentDescription = leave }.testTag("candlelight_close"), contentAlignment = Alignment.Center) {
+                Icon(Icons.Rounded.Close, null, tint = p.textPrimary, modifier = Modifier.size(22.dp))
+            }
+            Spacer(Modifier.weight(1f))
+            page.place?.let {
+                Text(it, style = styles.subhead.copy(fontWeight = FontWeight.Medium), color = p.textPrimary,
+                    modifier = Modifier.padding(start = 12.dp).background(p.groupedSurface.copy(alpha = 0.82f), CircleShape).padding(horizontal = 14.dp, vertical = 9.dp).testTag("candlelight_place"))
+            }
+        }
+    }
+}
+
+private fun Modifier.record(places: MutableList<Pair<Int, Int>>, index: Int) = onPlaced {
+    val place = it.positionInParent().y.roundToInt() to it.size.height
+    while (places.size <= index) places.add(0 to 0)
+    if (places[index] != place) places[index] = place
+}
+
+@Composable
+private fun Lit(lit: Boolean, still: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
+    // Half the light still reads at 5:1 on the dark.
+    val shine by animateFloatAsState(if (lit) 1f else 0.56f, if (still) snap() else tween(380), label = "lit")
+    Box(modifier.graphicsLayer { alpha = shine }) { content() }
+}
+
+@Composable
+private fun Heading(page: CandlelightPage) {
+    val p = LocalAppDesign.current.palette
+    val styles = LocalAppTextStyles.current
+    page.kicker?.let { Text(it, style = styles.footnote.copy(fontWeight = FontWeight.Medium), color = p.accent, modifier = Modifier.padding(bottom = 2.dp)) }
+    if (page.title != null || page.count != null) Row(verticalAlignment = Alignment.Bottom) {
+        Text(page.title.orEmpty(), style = styles.title2, color = p.textPrimary, modifier = Modifier.weight(1f).semantics { heading() }.testTag("candlelight_title"))
+        page.count?.let { Text(it, style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(start = 12.dp, bottom = 3.dp)) }
+    }
+    Spacer(Modifier.height(8.dp))
+}
+
+/** The image of the mystery or the saint, coming out of the dark above and withdrawing as the text climbs. */
+@Composable
+private fun Altar(page: CandlelightPage, sideways: Boolean, light: Int, extent: Dp, scrolled: () -> Int) {
+    if (page.artAsset == null && page.artUrl.isNullOrBlank()) return
+    val dark = LocalAppDesign.current.palette.canvas
+    Box((if (sideways) Modifier.fillMaxHeight().width(extent) else Modifier.fillMaxWidth().height(extent)).graphicsLayer {
+        val away = if (sideways) 0f else (scrolled() / (extent.toPx() * 0.55f)).coerceIn(0f, 1f)
+        alpha = (0.62f + 0.38f * light / 100f) * (1f - 0.78f * away)
+    }) {
+        Crossfade(page.artUrl to page.artAsset, animationSpec = if (LocalAppDesign.current.reduceMotion) snap() else tween(500), label = "altar") { (url, asset) ->
+            AppRemoteImage(url, asset, Modifier.fillMaxSize(), alignment = androidx.compose.ui.BiasAlignment(0f, -0.6f))
+        }
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(
+            if (sideways) listOf(dark.copy(alpha = 0.35f), dark.copy(alpha = 0.15f), dark.copy(alpha = 0.85f), dark)
+            else listOf(dark.copy(alpha = 0.45f), dark.copy(alpha = 0.10f), dark.copy(alpha = 0.55f), dark.copy(alpha = 0.90f), dark)
+        )))
+        if (sideways) Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0.45f to Color.Transparent, 1f to dark)))
+    }
+}
+
+/** Beads as embers: what has been prayed glows, the one in hand burns. */
+@Composable
+private fun Embers(beads: CandleBeads, modifier: Modifier) {
+    val p = LocalAppDesign.current.palette
+    // A run longer than a decade shows the beads around the one in hand.
+    val shown = 13
+    val first = if (beads.count <= shown) 0 else (beads.active - shown / 2).coerceIn(0, beads.count - shown)
+    Row(modifier.clearAndSetSemantics {}.testTag("candlelight_beads"), horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+        (first until minOf(beads.count, first + shown)).forEach { i ->
+            val here = i == beads.active
+            val color = beads.colors.getOrNull(i) ?: p.gold
+            val size = if (here) 13.dp else 9.dp
+            Box(Modifier.size(size).then(if (i in beads.large) Modifier.rotate(45f).clip(RoundedCornerShape(2.dp)) else Modifier.clip(CircleShape))
+                .background(if (i <= beads.active) color.copy(alpha = if (here) 1f else 0.72f) else p.inkQuiet))
+        }
+    }
+}
+
+@Composable
+private fun Controls(
+    language: AppLanguage, page: CandlelightPage, light: Int, musicTrack: String, modifier: Modifier, onTouch: () -> Unit,
+    onPrevious: () -> Unit, onNext: () -> Unit, canPrevious: Boolean, canNext: Boolean
+) {
+    val p = LocalAppDesign.current.palette
+    val sound by OratoryAmbience.state.collectAsState()
+    val shape = RoundedCornerShape(28.dp)
+    Column(modifier.fillMaxWidth().background(p.groupedSurface.copy(alpha = 0.96f), shape).border(1.dp, p.hairline, shape)
+        .pointerInput(Unit) { detectTapGestures { onTouch() } }.testTag("candlelight_controls").padding(horizontal = 16.dp, vertical = 10.dp)) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+            Key(Icons.Outlined.TextFields, language.say("Tamaño y tipo de letra", "Text size and font", "Tamanho e tipo de letra"), "candlelight_text", page.onText != null) { onTouch(); page.onText?.invoke() }
+            Key(Icons.Rounded.SkipPrevious, language.say("Anterior", "Back", "Anterior"), "candlelight_previous", canPrevious) { onTouch(); onPrevious() }
+            val label = if (page.listening) language.say("Detener la voz", "Stop the voice", "Parar a voz") else language.say("Escuchar", "Listen", "Ouvir")
+            val waiting = if (page.preparing) preparingVoiceLabel(language) else ""
+            if (page.onListen != null) Box(Modifier.size(56.dp).lumenPress({ onTouch(); page.onListen.invoke() }, 0.94f, shape = CircleShape).background(p.action, CircleShape)
+                .semantics { contentDescription = label; stateDescription = waiting }.testTag("candlelight_listen"), contentAlignment = Alignment.Center) {
+                Icon(if (page.listening) Icons.Rounded.Stop else Icons.Rounded.PlayArrow, null, tint = p.onAction, modifier = Modifier.size(28.dp))
+            }
+            Key(Icons.Rounded.SkipNext, language.say("Siguiente", "Next", "Seguinte"), "candlelight_next", canNext) { onTouch(); onNext() }
+            Key(Icons.Rounded.Tune, language.say("Opciones", "Options", "Opções"), "candlelight_options", page.onOptions != null) { onTouch(); page.onOptions?.invoke() }
+        }
+        LevelRow(Icons.Outlined.LightMode, language.say("Luz", "Light", "Luz"), light, "candlelight_light") { onTouch(); OratoryAmbience.setLight(it) }
+        LevelRow(Icons.Outlined.MusicNote, language.say("Música", "Music", "Música"), if (sound.music.active) sound.music.volume else 0, "candlelight_music") {
+            onTouch(); OratoryAmbience.setVolume("music", it, musicTrack)
+        }
+    }
+}
+
+/** Keeps its place in the row even when the page has no use for it. */
+@Composable
+private fun Key(icon: ImageVector, label: String, tag: String, enabled: Boolean, onClick: () -> Unit) {
+    if (!enabled) return Spacer(Modifier.size(48.dp))
+    Box(Modifier.size(48.dp).lumenPress(onClick, 0.92f, shape = CircleShape).semantics { contentDescription = label }.testTag(tag), contentAlignment = Alignment.Center) {
+        Icon(icon, null, tint = LocalAppDesign.current.palette.textPrimary, modifier = Modifier.size(26.dp))
+    }
+}
+
+/** Light glyphs on the navigation bar and, if Mi oratorio is set to keep the screen on, the screen on. */
+@Composable
+private fun DarkWindow(keepOn: Boolean) {
+    val view = LocalView.current
+    if (view.isInEditMode) return
+    DisposableEffect(view, keepOn) {
+        val window = generateSequence(view.context) { (it as? android.content.ContextWrapper)?.baseContext }.filterIsInstance<android.app.Activity>().firstOrNull()?.window
+        val bars = window?.let { androidx.core.view.WindowCompat.getInsetsController(it, view) }
+        val before = bars?.isAppearanceLightNavigationBars
+        val kept = view.keepScreenOn
+        bars?.isAppearanceLightNavigationBars = false
+        if (keepOn) view.keepScreenOn = true
+        onDispose {
+            if (before != null) bars.isAppearanceLightNavigationBars = before
+            view.keepScreenOn = kept
+        }
+    }
+}
+
+@Composable
+private fun rememberTouchExploration(): Boolean {
+    val context = LocalContext.current
+    val manager = remember(context) { context.getSystemService(AccessibilityManager::class.java) }
+    var on by remember(manager) { mutableStateOf(manager?.isTouchExplorationEnabled == true) }
+    DisposableEffect(manager) {
+        val listener = AccessibilityManager.TouchExplorationStateChangeListener { on = it }
+        manager?.addTouchExplorationStateChangeListener(listener)
+        onDispose { manager?.removeTouchExplorationStateChangeListener(listener) }
+    }
+    return on
+}

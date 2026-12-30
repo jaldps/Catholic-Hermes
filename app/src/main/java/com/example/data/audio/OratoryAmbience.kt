@@ -35,8 +35,8 @@ data class AmbienceState(
     val sounding get() = active && !paused && !waiting
 }
 
-/** The edge the small candle rests on, and how far down the free height, from 0 to 1. */
-data class CandlePlace(val start: Boolean = false, val height: Float = 0.7f)
+/** How the oratory accompanies a prayer: its candle in the header, or the whole screen lit only by it. */
+enum class OratoryCompany { HEADER, CANDLELIGHT }
 
 /** Something in the app that also sounds: narration lowers the ambience, a guide melody silences it. */
 enum class AmbienceGuest(val level: Float) { NARRATION(0.3f), MELODY(0f) }
@@ -52,11 +52,14 @@ object OratoryAmbience {
     private val _state = MutableStateFlow(AmbienceState())
     val state: StateFlow<AmbienceState> = _state
     private val _miniCandle = MutableStateFlow(true)
-    /** Whether the small candle accompanies the other screens. */
+    /** Whether the candle accompanies the other screens. */
     val miniCandle: StateFlow<Boolean> = _miniCandle
-    private val _candlePlace = MutableStateFlow(CandlePlace())
-    /** Where the person left the small candle. */
-    val candlePlace: StateFlow<CandlePlace> = _candlePlace
+    private val _company = MutableStateFlow(OratoryCompany.HEADER)
+    /** What the person chose for their prayers. */
+    val company: StateFlow<OratoryCompany> = _company
+    private val _light = MutableStateFlow(LIGHT)
+    /** How far the candle lights the screen when praying by it, from 0 to 100. */
+    val light: StateFlow<Int> = _light
     private val _failed = MutableStateFlow<String?>(null)
     /** «candle» or «music» when that sound could not be played, until someone has told the person. */
     val failed: StateFlow<String?> = _failed
@@ -87,7 +90,8 @@ object OratoryAmbience {
         prefs = app.getSharedPreferences("oratory_ambience", Context.MODE_PRIVATE)
             .also {
                 _miniCandle.value = it.getBoolean(MINI, true)
-                _candlePlace.value = CandlePlace(it.getBoolean(START, false), it.getFloat(HEIGHT, CandlePlace().height).coerceIn(0f, 1f))
+                _company.value = OratoryCompany.entries.firstOrNull { c -> c.name == it.getString(COMPANY, null) } ?: OratoryCompany.HEADER
+                _light.value = it.getInt(LIGHT_KEY, LIGHT).coerceIn(0, 100)
             }
         app.registerActivityLifecycleCallbacks(object : Application.ActivityLifecycleCallbacks {
             override fun onActivityStarted(activity: Activity) {
@@ -151,9 +155,21 @@ object OratoryAmbience {
         prefs?.edit()?.putBoolean(MINI, show)?.apply()
     }
 
-    fun placeCandle(place: CandlePlace) {
-        _candlePlace.value = place
-        prefs?.edit()?.putBoolean(START, place.start)?.putFloat(HEIGHT, place.height)?.apply()
+    fun chooseCompany(company: OratoryCompany) {
+        _company.value = company
+        prefs?.edit()?.putString(COMPANY, company.name)?.apply()
+    }
+
+    fun setLight(level: Int) {
+        _light.value = level.coerceIn(0, 100)
+        prefs?.edit()?.putInt(LIGHT_KEY, _light.value)?.apply()
+    }
+
+    /** The channel's volume from a slider in the app: moving it from silence turns the sound on, at 0 it is off. */
+    fun setVolume(name: String, volume: Int, fallbackTrack: String) {
+        val now = if (name == "candle") _state.value.candle else _state.value.music
+        val track = now.track.takeIf { it in AmbienceTrack.ALL } ?: fallbackTrack
+        set(name, AmbienceChannel(track, volume, volume > 0))
     }
 
     /** Call before the guest asks Android for the audio focus, so the loss is recognised as our own. */
@@ -274,6 +290,7 @@ object OratoryAmbience {
     }
 
     private const val MINI = "mini_candle"
-    private const val START = "candle_start"
-    private const val HEIGHT = "candle_height"
+    private const val COMPANY = "company"
+    private const val LIGHT_KEY = "light"
+    private const val LIGHT = 70
 }

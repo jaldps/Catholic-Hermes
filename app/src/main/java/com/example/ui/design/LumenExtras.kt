@@ -159,6 +159,9 @@ class ChromeState {
      */
     internal var bannerBottomPx by mutableStateOf<Float?>(null)
     internal var bannerOwner: Any? = null
+    /** Full-screen layers above everything, last on top; see [AppLayer]. */
+    internal val layers = mutableStateListOf<AppLayerEntry>()
+    internal val candlelightPrayers = mutableStateListOf<() -> Unit>()
     val dockHidden: Boolean get() = dockHiders > 0
     val titleOverride: String? get() = titles.lastOrNull()
 }
@@ -1135,7 +1138,9 @@ fun AppReadingSettingsSheet(
     currentScale: Float,
     currentFontId: String,
     onDismiss: () -> Unit,
-    labels: ReadingSheetLabels = ReadingSheetLabels()
+    labels: ReadingSheetLabels = ReadingSheetLabels(),
+    /** Another way to read, offered before the size and the typeface. */
+    lead: (@Composable () -> Unit)? = null
 ) {
     val store = LocalPreferencesStore.current
     val scope = rememberCoroutineScope()
@@ -1143,6 +1148,7 @@ fun AppReadingSettingsSheet(
     val p = design.palette
     val styles = LocalAppTextStyles.current
     AppSheet(onDismiss = onDismiss, title = labels.title, tag = "reading_settings_sheet") {
+        lead?.let { it(); Spacer(Modifier.height(14.dp)) }
         Text(labels.size, style = styles.footnote, color = p.textSecondary, modifier = Modifier.padding(horizontal = 24.dp, vertical = 6.dp))
         Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(0.9f, 1.0f, 1.15f, 1.3f).forEachIndexed { i, s ->

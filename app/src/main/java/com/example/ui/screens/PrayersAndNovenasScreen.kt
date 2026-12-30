@@ -166,6 +166,15 @@ import com.example.data.repository.PrayerOccasion
 import com.example.data.repository.PrayerOccasionsCatalog
 import com.example.data.models.PrayerDetails
 import com.example.data.models.NovenaPromise
+import com.example.ui.components.CandlePart
+import com.example.ui.components.CandleResponse
+import com.example.ui.components.CandlelightButton
+import com.example.ui.components.CandlelightPage
+import com.example.ui.components.CandlelightPrayer
+import com.example.ui.components.CandlelightTheme
+import com.example.ui.components.candleGroups
+import com.example.ui.components.candlelightLabel
+import com.example.ui.components.rememberCandlelight
 import com.example.ui.components.LatinText
 import com.example.ui.components.LatinToggle
 import com.example.ui.components.rememberLatinChoice
@@ -1125,10 +1134,15 @@ private fun MorningPrayersPage(
     var ritualExpanded by rememberSaveable { mutableStateOf(true) }
     var browserFailed by rememberSaveable { mutableStateOf(false) }
     val laudes = remember(all) { all.firstOrNull { it.id == "laudes" } }
+    val candle = rememberCandlelight(auto = false)
+    MorningCandlelight(candle, all, currentLanguage)
     LazyColumn(Modifier.fillMaxSize().testTag("prayers_morning"), contentPadding = PaddingValues(bottom = bottomPadding)) {
         header()
         item(key = "morning_lead") { Spacer(Modifier.height(LocalAppDesign.current.spacing.cardGap)) }
         morningRitual(all, currentLanguage, ritualExpanded) { ritualExpanded = !ritualExpanded }
+        item(key = "morning_candlelight") {
+            CandlelightButton(currentLanguage, candle, Modifier.padding(horizontal = LocalAppDesign.current.spacing.gutter))
+        }
         item(key = "morning_laudes") {
             PrayerSectionHeader(currentLanguage.pick("Laudes", "Lauds", "Laudes"))
             com.example.ui.design.AppListGroup {
@@ -1932,8 +1946,36 @@ internal fun PrayerDetailView(
     )
     }
 
-    if (showReading) PrayerReadingSheet(currentLanguage) { showReading = false }
+    val candle = rememberCandlelight()
+    val parts = remember(leader) { prayerParagraphs(leader) }
+    val answers = remember(response) { response?.let(::prayerParagraphs).orEmpty() }
+    CandlelightPrayer(candle, currentLanguage, CandlelightPage(
+        key = prayer.id,
+        artAsset = rememberFirstAsset(prayerArt(prayer), ArtLily),
+        place = prayer.category.title.get(currentLanguage),
+        title = title,
+        byParagraph = shownLatin == null && candleGroups(parts).size + candleGroups(answers).size > 1,
+        parts = if (shownLatin != null) listOfNotNull(
+            // The Latin goes under the whole of each voice, as on the page.
+            CandlePart("leader") {
+                Column { PrayerReadingText(leader, highlighted = false); Spacer(Modifier.height(8.dp)); (if (response == null) shownLatin.whole else shownLatin.latin)?.let { LatinText(it) } }
+            },
+            response?.let { said -> CandlePart("response") {
+                Column { CandleResponse { PrayerReadingText(said, highlighted = false) }; shownLatin.response?.let { Spacer(Modifier.height(8.dp)); LatinText(it) } }
+            } }
+        ) else candleGroups(parts).map { group -> CandlePart("leader_${group.first}") { PrayerReadingText(parts.slice(group).joinToString("\n\n"), highlighted = false) } } +
+            candleGroups(answers).map { group -> CandlePart("response_${group.first}") { CandleResponse { PrayerReadingText(answers.slice(group).joinToString("\n\n"), highlighted = false) } } },
+        spoken = when (currentlySpeaking) { null -> null; leader -> 0; response -> candleGroups(parts).size; else -> null },
+        listening = speaking,
+        onListen = if (speaking) onStopAudio else onPlayAudio,
+        onText = { showReading = true }
+    ))
+    if (showReading) CandlelightTheme(candle.open) {
+        PrayerReadingSheet(currentLanguage, onCandlelight = if (candle.open) null else candle::enter) { showReading = false }
+    }
 }
+
+private fun prayerParagraphs(text: String): List<String> = text.split(Regex("\\n\\s*\\n")).map { it.trim() }.filter { it.isNotEmpty() }
 
 /** A grouped note: footnote label over callout text. */
 @Composable
@@ -3190,6 +3232,8 @@ internal fun NovenaDayView(
         novenaRosaryGuideAnchor(novena.id, currentLanguage, paragraphs)
     }
     val rosaryAction: @Composable (Int) -> Unit = { index ->
+        // Read where it is drawn: candlelight has its own.
+        val p = LocalAppDesign.current.palette
         if (index == rosaryAnchor && onOpenRosary != null) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(currentLanguage.pick(
@@ -3219,6 +3263,7 @@ internal fun NovenaDayView(
     val segmentAnchors = remember(counterIdentity) { if (segmentedRosary) List(3) { BringIntoViewRequester() } else emptyList() }
     val segmentScope = rememberCoroutineScope()
     val segmentHeading: @Composable (Int) -> Unit = { index ->
+        val p = LocalAppDesign.current.palette
         if (segmentedRosary && index in 4..6) {
             val label = when (index) {
                 4 -> currentLanguage.pick("Rosario · decenas 1–3", "Rosary · decades 1–3", "Terço · mistérios 1–3")
@@ -3598,7 +3643,55 @@ internal fun NovenaDayView(
             }
         }
     }
-    if (showReading) PrayerReadingSheet(currentLanguage) { showReading = false }
+    val candle = rememberCandlelight()
+    val meditationParagraphs = remember(meditation) { prayerParagraphs(meditation) }
+    CandlelightPrayer(candle, currentLanguage, CandlelightPage(
+        key = "${novena.id}/${dayData.dayNumber}",
+        artAsset = rememberFirstAsset(novenaFallbackArt(novena), ArtLily),
+        artUrl = novena.imageUrl,
+        place = fullDayLabel,
+        kicker = novena.title.get(currentLanguage).takeIf { theme != null },
+        title = theme ?: novena.title.get(currentLanguage),
+        byParagraph = true,
+        parts = candleGroups(meditationParagraphs).map { group -> CandlePart("meditation_${group.first}") { PrayerReadingText(meditationParagraphs.slice(group).joinToString("\n\n"), highlighted = false) } } +
+            listOfNotNull(guidance.takeIf { it.isNotBlank() }?.let { text -> CandlePart("guidance") {
+                val ink = LocalAppDesign.current.palette
+                Column {
+                    Text(currentLanguage.pick("Tu intención", "Your intention", "Sua intenção"), style = styles.footnote, color = ink.accent)
+                    Text(text, style = styles.callout, color = ink.textPrimary)
+                }
+            } }) +
+            candleGroups(paragraphs).map { group -> CandlePart("prayer_${group.first}") {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) { group.forEach { i ->
+                    segmentHeading(i)
+                    PrayerReadingText(paragraphs[i], highlighted = false, literalResponseSigla = i in writtenResponseParagraphs,
+                        sectionHeading = i in writtenHeadingParagraphs, literalRefrainRanges = writtenRefrainRanges[i].orEmpty())
+                    paragraphCounter(i)
+                    rosaryAction(i)
+                } }
+            } },
+        listening = speaking,
+        onListen = listenAction,
+        onText = { showReading = true },
+        ending = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                if (continueChaplet != null) AppSecondaryCapsule(
+                    label = currentLanguage.pick("Continuar con la Coronilla", "Continue with the Chaplet", "Continuar com o Terço"),
+                    onClick = { if (speaking) onStop(); continueChaplet() }, fillWidth = true, tag = "candlelight_continue_chaplet"
+                )
+                if (prayed) Text(currentLanguage.pick("Día ${dayData.dayNumber} rezado", "Day ${dayData.dayNumber} prayed", "Dia ${dayData.dayNumber} rezado"),
+                    style = styles.headline, color = LocalAppDesign.current.palette.textPrimary)
+                else AppPrimaryCapsule(
+                    label = currentLanguage.pick("Completar día ${dayData.dayNumber}", "Complete day ${dayData.dayNumber}", "Completar dia ${dayData.dayNumber}"),
+                    onClick = { onToggleDay(dayData.dayNumber) }, icon = Icons.Filled.Check,
+                    modifier = Modifier.fillMaxWidth(), tag = "candlelight_complete_day"
+                )
+            }
+        }
+    ))
+    if (showReading) CandlelightTheme(candle.open) {
+        PrayerReadingSheet(currentLanguage, onCandlelight = if (candle.open) null else candle::enter) { showReading = false }
+    }
 }
 
 /** Sharing preserves the historical body; any editorial note follows it as a footnote. */
@@ -3760,7 +3853,7 @@ internal fun prayerQuietSigil(): SpanStyle = SpanStyle(
 
 /** The shared "Aa" sheet, fed with the current preferences. */
 @Composable
-internal fun PrayerReadingSheet(currentLanguage: AppLanguage, onDismiss: () -> Unit) {
+internal fun PrayerReadingSheet(currentLanguage: AppLanguage, onCandlelight: (() -> Unit)? = null, onDismiss: () -> Unit) {
     val store = LocalPreferencesStore.current
     val prefs by remember(store) { store?.preferences ?: flowOf(null) }.collectAsState(initial = null as UserPreferences?)
     AppReadingSettingsSheet(
@@ -3772,7 +3865,13 @@ internal fun PrayerReadingSheet(currentLanguage: AppLanguage, onDismiss: () -> U
             size = currentLanguage.pick("Tamaño", "Size", "Tamanho"),
             font = currentLanguage.pick("Tipografía", "Typeface", "Tipografia"),
             defaultFont = currentLanguage.pick("Predeterminada", "Default", "Padrão")
-        )
+        ),
+        lead = onCandlelight?.let { open -> {
+            com.example.ui.design.AppListGroup {
+                com.example.ui.design.AppListRow(candlelightLabel(currentLanguage), leadingIcon = Icons.Outlined.LocalFireDepartment,
+                    onClick = { onDismiss(); open() }, modifier = Modifier.testTag("reading_candlelight"))
+            }
+        } }
     )
 }
 

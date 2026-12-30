@@ -78,4 +78,20 @@ class OratoryAmbienceTest {
         assertFalse(sound().active)
         screen.pause().stop().destroy()
     }
+
+    @Test fun aSliderTurnsTheSoundOnAndAtZeroOff() {
+        OratoryAmbience.setVolume("music", 40, "sicut")
+        assertEquals(AmbienceChannel("sicut", 40, true), OratoryAmbience.state.value.music)
+        OratoryAmbience.setVolume("music", 0, "vidi")
+        assertFalse(OratoryAmbience.state.value.active)
+        // It comes back as what it was.
+        OratoryAmbience.setVolume("music", 20, "vidi")
+        assertEquals("sicut", OratoryAmbience.state.value.music.track)
+    }
+
+    @Test fun theCandleIsTheOneChosenInTheOratory() {
+        val choice = com.example.data.prefs.OratoryCandleChoice.of("""{"kind":3,"still":true,"music":{"track":"organ","volume":30}}""")
+        assertEquals(3, choice.kind); assertTrue(choice.still); assertEquals("organ", choice.musicTrack)
+        assertEquals(com.example.data.prefs.OratoryCandleChoice(), com.example.data.prefs.OratoryCandleChoice.of("not json"))
+    }
 }

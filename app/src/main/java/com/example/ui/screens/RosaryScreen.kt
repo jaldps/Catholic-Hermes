@@ -128,6 +128,13 @@ import com.example.data.repository.LitanyLine
 import com.example.data.repository.LitanyOfLoreto
 import com.example.data.repository.RosaryMysteryReflection
 import com.example.data.repository.rosaryMysteryReflection
+import com.example.ui.components.CandleBeads
+import com.example.ui.components.CandlePart
+import com.example.ui.components.CandlelightPage
+import com.example.ui.components.CandlelightPrayer
+import com.example.ui.components.CandlelightTheme
+import com.example.ui.components.candlelightLabel
+import com.example.ui.components.rememberCandlelight
 import com.example.ui.components.LatinText
 import com.example.ui.components.RosaryBeadHaptics
 import com.example.ui.components.rememberLatinChoice
@@ -1536,7 +1543,37 @@ fun RosaryScreen(
         }
     }
 
-    when (sheet) {
+    val candle = rememberCandlelight()
+    val beadsInHand = remember(guide, step.section) { guide.steps.filter { it.section == step.section }.map { it.bead }.distinct().sorted() }
+    CandlelightPrayer(candle, lang, CandlelightPage(
+        key = prayerKey,
+        artAsset = artPath,
+        place = where.takeIf(String::isNotBlank) ?: spec.notificationName(lang),
+        // The mystery stays in view through its decade; elsewhere, the devotion's own name.
+        kicker = if (labelInDecade) section.subtitle else spec.notificationName(lang).takeIf { where.isNotBlank() },
+        title = step.name,
+        count = count,
+        parts = listOfNotNull(
+            CandlePart("prayer") {
+                CandlePrayerStep(step, lang, currentlySpeaking, instructionsOn)
+            },
+            if (showsMercyPromise) CandlePart("promise") { MercyHourPromise(lang, Modifier.padding(top = 12.dp)) } else null
+        ),
+        beads = CandleBeads(
+            beadsInHand.size, beadsInHand.indexOf(step.bead).coerceAtLeast(0),
+            beadsInHand.indices.filter { guide.beads.getOrNull(beadsInHand[it])?.kind == BeadKind.LARGE }.toSet(),
+            beadsInHand.map { beadStyle.color(it) }
+        ),
+        onPrevious = if (index > 0) ({ go(index - 1) }) else null,
+        onNext = if (index < guide.steps.lastIndex) ({ go(index + 1) }) else null,
+        listening = narration.isSpeaking,
+        preparing = preparingVoice,
+        onListen = { toggleNarration() },
+        onText = { sheet = RosarySheet.READING },
+        onOptions = { sheet = RosarySheet.OPTIONS }
+    ))
+
+    if (sheet != null) CandlelightTheme(candle.open) { when (sheet) {
         RosarySheet.MYSTERIES -> MysteriesSheet(
             lang = lang,
             selected = selectedMysteryType,
@@ -1562,6 +1599,7 @@ fun RosaryScreen(
             instructionsOn = instructionsOn,
             onToggleInstructions = { dispatch(RosaryEvent.ToggleInstructions) },
             onReading = { sheet = RosarySheet.READING },
+            onCandlelight = if (candle.open) null else ({ sheet = null; candle.enter() }),
             onOpenCatalogue = { sheet = null; onOpenChaplets() },
             onGo = { target ->
                 if (target == index) playBeadFeedback(guide.beads.getOrNull(step.bead)?.kind == BeadKind.LARGE)
@@ -1621,7 +1659,16 @@ fun RosaryScreen(
             }
         }
         null -> Unit
-    }
+    } }
+}
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun CandlePrayerStep(step: GuideStep, lang: AppLanguage, spokenNow: String?, instructionsOn: Boolean) {
+    val responseView = remember { BringIntoViewRequester() }
+    val answering = spokenNow != null && step.response.isNotBlank() && spokenNow == step.response
+    LaunchedEffect(answering) { if (answering) responseView.bringIntoView() }
+    PrayerBody(step, lang, spokenNow, instructionsOn, Modifier.bringIntoViewRequester(responseView), catholicPortrait = true)
 }
 
 /** Save a text block and a fraction of it, never the old orientation's pixel offset. */
@@ -2408,6 +2455,7 @@ private fun OptionsSheet(
     instructionsOn: Boolean,
     onToggleInstructions: () -> Unit,
     onReading: () -> Unit,
+    onCandlelight: (() -> Unit)?,
     onOpenCatalogue: () -> Unit,
     onGo: (Int) -> Unit,
     onDismiss: () -> Unit
@@ -2421,6 +2469,7 @@ private fun OptionsSheet(
     val landscape = appWindowClass() == AppWindowClass.LandscapePhone
     val settings: @Composable () -> Unit = {
         AppListGroup {
+            if (onCandlelight != null) AppListRow(candlelightLabel(lang), onClick = onCandlelight, modifier = Modifier.testTag("rosary_candlelight"))
             AppListRow(
                 title = lang.pick("Guía de oración", "Prayer guidance", "Guia de oração"),
                 trailingText = if (instructionsOn) lang.pick("Activa", "On", "Ativo") else lang.pick("Inactiva", "Off", "Desativado"),

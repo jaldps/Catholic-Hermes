@@ -495,30 +495,56 @@ class FullAppScreenshotTest {
                         println("WROTE ${detailFile.absolutePath}")
                     }
                     if (detailsMode == "velita") {
-                        val candle = com.example.data.audio.AmbienceChannel("candle", 60, true)
-                        val chant = com.example.data.audio.AmbienceChannel("vidi", 45, true)
+                        val ambience = com.example.data.audio.OratoryAmbience
+                        fun settle() { compose.waitForIdle(); Thread.sleep(900); compose.waitForIdle() }
+                        fun act(tag: String) { compose.onAllNodesWithTag(tag)[0].performSemanticsAction(SemanticsActions.OnClick); settle() }
+                        fun back() { compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }; settle() }
+                        fun await(tag: String) = compose.waitUntil(20_000) { compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty() }
                         compose.runOnUiThread {
-                            com.example.data.audio.OratoryAmbience.audible = false
-                            com.example.data.audio.OratoryAmbience.set("candle", candle)
-                            com.example.data.audio.OratoryAmbience.set("music", chant)
-                            com.example.data.audio.OratoryAmbience.resume()
+                            ambience.audible = false
+                            ambience.chooseCompany(com.example.data.audio.OratoryCompany.HEADER)
+                            ambience.set("candle", com.example.data.audio.AmbienceChannel("candle", 60, true))
+                            ambience.set("music", com.example.data.audio.AmbienceChannel("vidi", 45, true))
+                            ambience.resume()
                         }
-                        detail("candle") {}
-                        detail("candle_parked") {
-                            compose.runOnUiThread {
-                                val low = destination == AppDestination.ROSARY
-                                com.example.data.audio.OratoryAmbience.placeCandle(com.example.data.audio.CandlePlace(start = low, height = if (low) 1f else 0f))
-                                com.example.data.audio.OratoryAmbience.pause()
+                        val dialog = { org.robolectric.shadows.ShadowDialog.getLatestDialog()?.isShowing == true }
+                        try {
+                            detail("candle") { settle() }
+                            if (destination == AppDestination.ROSARY) {
+                                act("mini_candle")
+                                detail("candle_card", includeDialog = dialog()) {}
+                                act("oratory_company_candlelight")
+                                detail("light") {}
+                                act("candlelight_candle")
+                                detail("light_controls") {}
+                                repeat(7) { act("candlelight_next") }
+                                detail("light_decade") { Thread.sleep(100); compose.mainClock.advanceTimeBy(7_000) }
                             }
-                        }
-                        compose.runOnUiThread {
-                            com.example.data.audio.OratoryAmbience.placeCandle(com.example.data.audio.CandlePlace())
-                            com.example.data.audio.OratoryAmbience.resume()
-                        }
-                        if (destination == AppDestination.ROSARY) detail("candle_sheet", includeDialog = true) {
-                            compose.onNodeWithTag("mini_candle").performClick()
-                        }
-                        compose.runOnUiThread { com.example.data.audio.OratoryAmbience.off() }
+                            if (destination == AppDestination.PRAYERS) {
+                                act("mini_candle"); detail("candle_card", includeDialog = dialog()) {}
+                                if (dialog()) compose.runOnUiThread { (org.robolectric.shadows.ShadowDialog.getLatestDialog() as androidx.activity.ComponentDialog).onBackPressedDispatcher.onBackPressed() } else back()
+                                settle()
+                                if (!landscape) detail("candle_bar") {
+                                    compose.onNodeWithTag("prayers_landing").performTouchInput { swipe(Offset(centerX, height * 0.8f), Offset(centerX, height * 0.2f), durationMillis = 600) }; settle()
+                                }
+                                compose.runOnUiThread { ambience.chooseCompany(com.example.data.audio.OratoryCompany.CANDLELIGHT) }
+                                compose.onNodeWithTag("prayers_landing").performScrollToIndex(0); settle()
+                                act("prayers_segment_night"); await("candlelight_enter"); detail("night_page") {}
+                                act("candlelight_enter"); detail("light_night") {}
+                                val store = com.example.data.prefs.UserPreferencesStore(compose.activity.applicationContext)
+                                for (kind in 1..4) detail("light_wax$kind") { store.submitOratoryPrefs("{\"kind\":$kind}"); settle() }
+                                back()
+                                compose.onAllNodesWithTag("night_traditional_reader")[0].performScrollToIndex(0)
+                                for (kind in 4 downTo 1) detail("wax$kind") { store.submitOratoryPrefs("{\"kind\":$kind}"); settle() }
+                                store.submitOratoryPrefs(null); settle()
+                                act("prayers_segment_novenas"); settle()
+                                compose.onNodeWithTag("novena_index").performScrollToNode(hasTestTag("novena_card_novena-a-san-jose")); settle()
+                                compose.onNode(hasClickAction() and (hasTestTag("novena_card_novena-a-san-jose") or hasAnyAncestor(hasTestTag("novena_card_novena-a-san-jose")))).performSemanticsAction(SemanticsActions.OnClick); settle()
+                                act("novena_start_button"); await("candlelight"); detail("light_novena") { settle() }
+                                detail("light_novena_on") { repeat(3) { compose.onNodeWithTag("candlelight").performTouchInput { down(Offset(centerX, height * 0.5f)); up() }; settle() } }
+                            }
+                        } catch (e: Throwable) { println("CANDLE FAILED in $destination: ${e.stackTraceToString().take(1200)}") }
+                        compose.runOnUiThread { ambience.off(); ambience.chooseCompany(com.example.data.audio.OratoryCompany.HEADER) }
                     } else if (detailsMode == "c278") {
                         // The corrections of 2.7.8: the Mass of today and tomorrow, the chaplet's promises, a sheet over the keyboard.
                         fun settle() { compose.waitForIdle(); Thread.sleep(1500); compose.waitForIdle() }

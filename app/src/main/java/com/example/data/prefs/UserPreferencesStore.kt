@@ -23,6 +23,7 @@ import com.example.data.liturgy.CalendarRules
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.onEach
 import com.example.data.bookmarks.ReadingBookmark
@@ -228,6 +229,10 @@ class UserPreferencesStore(
         PersonalDataCommands.awaitIdle()
         return runCatching { dataStore.data.map { it[Keys.ORATORY_PREFS] }.firstOrNull() }.getOrNull()
     }
+
+    /** The candle chosen in Mi oratorio and its two habits, for the rest of the app. */
+    internal val oratoryCandle: Flow<OratoryCandleChoice> = snapshots.map { it.data[Keys.ORATORY_PREFS] }
+        .distinctUntilChanged().map(OratoryCandleChoice::of)
 
     /** Runs to its end even if the oratory closes meanwhile. */
     internal fun submitOratoryPrefs(json: String?) {
@@ -573,5 +578,25 @@ class UserPreferencesStore(
             it[Keys.FONT_SCALE] = fontSizeScale
             it[Keys.NARRATION_SPEED] = audioNarrationSpeed
         }
+    }
+}
+
+/** What the other screens need of Mi oratorio's settings: which of its five candles, and whether it is still. */
+internal data class OratoryCandleChoice(
+    val kind: Int = 0,
+    val still: Boolean = false,
+    val keepOn: Boolean = false,
+    /** The last sounds chosen there, to start from when the person raises a volume from silence. */
+    val candleTrack: String = "candle",
+    val musicTrack: String = "vidi"
+) {
+    companion object {
+        fun of(json: String?): OratoryCandleChoice = runCatching {
+            val p = org.json.JSONObject(json ?: return OratoryCandleChoice())
+            fun track(name: String, fallback: String) =
+                p.optJSONObject(name)?.optString("track")?.takeIf { it.isNotEmpty() && it != "none" } ?: fallback
+            OratoryCandleChoice(p.optInt("kind").coerceIn(0, 4), p.optBoolean("still"), p.optBoolean("keepOn"),
+                track("candle", "candle"), track("music", "vidi"))
+        }.getOrDefault(OratoryCandleChoice())
     }
 }

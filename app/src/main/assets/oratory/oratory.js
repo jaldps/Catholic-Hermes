@@ -35,9 +35,13 @@ const T={
  soundNote:['Cada visita empieza en silencio. Los dos sonidos pueden sonar juntos.','Every visit starts in silence. Both sounds can play together.','Cada visita começa em silêncio. Os dois sons podem tocar juntos.'],
  soundNoteApp:['Los dos sonidos pueden sonar juntos y siguen mientras usas la app.','Both sounds can play together, and they go on while you use the app.','Os dois sons podem tocar juntos e continuam enquanto você usa o app.'],
  soundResume:['En pausa · Continuar','Paused · Resume','Em pausa · Continuar'],
- miniTitle:['Velita','Small candle','Velinha'],
- mini:['Mostrar una velita en la app','Show a small candle in the app','Mostrar uma velinha no app'],
- miniNote:['Aparece al borde mientras hay sonido. Tócala para pausarlo o apagarlo.','It appears at the edge while there is sound. Tap it to pause or turn it off.','Aparece na borda enquanto há som. Toque nela para pausar ou desligar.'],
+ miniTitle:['Vela fuera del oratorio','Candle outside the oratory','Vela fora do oratório'],
+ mini:['Mostrar la vela en el encabezado','Show the candle in the header','Mostrar a vela no cabeçalho'],
+ miniNote:['Te acompaña mientras hay sonido. Tócala para pausarlo, cambiarlo o apagarlo.','It stays with you while there is sound. Tap it to pause, change or turn it off.','Acompanha você enquanto há som. Toque nela para pausar, mudar ou desligar.'],
+ company:['Al rezar','When praying','Ao rezar'],
+ companyHeader:['Vela en el encabezado','Candle in the header','Vela no cabeçalho'],
+ companyLight:['A la luz de la vela','By candlelight','À luz da vela'],
+ companyNote:['A la luz de la vela, la pantalla queda en penumbra: solo la imagen, la vela y el texto.','By candlelight the screen darkens: only the image, the candle and the text.','À luz da vela, a tela fica na penumbra: só a imagem, a vela e o texto.'],
  candleSounds:['Sonidos de vela','Candle sounds','Sons de vela'],music:['Música de fondo','Background music','Música de fundo'],
  none:['Ninguno','None','Nenhum'],noneF:['Ninguna','None','Nenhuma'],
  trackCandle:['Vela encendida','Burning candle','Vela acesa'],trackEmbers:['Brasas suaves','Soft embers','Brasas suaves'],
@@ -611,6 +615,8 @@ if(mixer.app&&query.get('paused'))mixer.setPaused(true);
 window.appSound=(candle,music,paused)=>{mixer.follow('candle',candle);mixer.follow('music',music);mixer.setPaused(paused);showSound()};
 $('miniBox').hidden=!mixer.app;
 $('mini').checked=query.get('mini')!=='0';
+$('company').value=query.get('company')==='candlelight'?'candlelight':'header';
+$('company').addEventListener('change',e=>{e.stopPropagation();window.OratorySound.postMessage('company:'+e.target.value)});
 $('mini').addEventListener('change',e=>{e.stopPropagation();window.OratorySound.postMessage('mini:'+(e.target.checked?1:0))});
 function showSound(){
  for(const name of ['candle','music']){

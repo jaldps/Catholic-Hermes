@@ -37,6 +37,7 @@ import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import com.example.data.audio.AmbienceChannel
 import com.example.data.audio.OratoryAmbience
+import com.example.data.audio.OratoryCompany
 import com.example.data.prefs.UserPreferencesStore
 import java.io.File
 import java.io.FileOutputStream
@@ -99,10 +100,12 @@ class OratoryActivity : ComponentActivity() {
         }
     }
 
-    /** «candle:embers:60:1» sets a channel; «until:300000» ends the sound after that many milliseconds; «mini:0» hides the small candle of the other screens. */
+    /** «candle:embers:60:1» sets a channel; «until:300000» ends the sound after that many milliseconds; «mini:0» hides the candle of the other screens; «company:candlelight» prays by its light. */
     private fun soundCommand(command: String) {
         val parts = command.split(':')
         if (parts[0] == "mini") return OratoryAmbience.showMiniCandle(parts.getOrNull(1) == "1")
+        if (parts[0] == "company") return OratoryAmbience.chooseCompany(
+            if (parts.getOrNull(1) == "candlelight") OratoryCompany.CANDLELIGHT else OratoryCompany.HEADER)
         when (parts[0]) {
             "resume" -> return OratoryAmbience.resume()
             "until" -> return OratoryAmbience.stopIn(parts.getOrNull(1)?.toLongOrNull()?.takeIf { it > 0 }?.plus(1000) ?: 0)
@@ -237,6 +240,7 @@ class OratoryActivity : ComponentActivity() {
                 // One second is the margin added below, so the page ends first.
                 (OratoryAmbience.timeLeft - 1000).takeIf { it > 0 }?.let { appendQueryParameter("until", it.toString()) }
                 appendQueryParameter("mini", if (OratoryAmbience.miniCandle.value) "1" else "0")
+                appendQueryParameter("company", OratoryAmbience.company.value.name.lowercase())
             }
         if (WebViewFeature.isFeatureSupported(WebViewFeature.WEB_MESSAGE_LISTENER)) {
             WebViewCompat.addWebMessageListener(view, "OratoryVoice", setOf("https://oratory.invalid")) {

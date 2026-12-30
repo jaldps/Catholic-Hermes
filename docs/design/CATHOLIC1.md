@@ -176,6 +176,7 @@ Todas las cabeceras actuales lo usan: `AppHeroHeader`, `AppDetailHeader` y `AppL
 - **Forma de la onda (decisión del dueño, 28-nov):** estrecha a la izquierda, justo bajo el logo (70 % del alto), y honda a la derecha (98,5 %), para que la Virgen se vea entera y no quede espacio vacío entre el logo y la línea dorada.
 - **Borde en onda real:** el banner se **recorta** con la forma de la onda, mediante un `Shape` de Compose con `clip`. No se pinta un rectángulo y se tapa con un parche del color del lienzo, porque eso deja un filete recto visible bajo la curva. El trazo dorado de 2,5 dp va por encima, en la misma curva.
   - horizontal: banda compacta de 64 dp (la retomará el rediseño del horizontal).
+- **Vela de Mi oratorio:** mientras hay sonido, la vela elegida arde en el hueco libre del banner, entre el logo o el botón de volver y la Virgen. La onda corta su base y su luz llega al rostro de la Virgen. Al desplazar, pasa a la barra compacta con la pausa al lado; en un teléfono en horizontal, al lomo. Es el único huésped del banner (`LocalHeaderGuest`).
 - **Título:** **fuera** del banner, en el lienzo, a 16 dp de la onda. Así el título siempre es legible y no compite con la imagen. Los renders 7–9 lo ponían dentro; los 5–6, fuera.
 
 **Puerta P4 · sitio del título:**
@@ -240,6 +241,16 @@ Anillo de 72 dp con pista `text.secondary` al 22 % (visible también a 0) y arco
 **Contador de «Mis prácticas» en Inicio (decisión del dueño, 30-nov):** anillo de 112 dp con trazo de 9 dp; la cifra en `largeTitle` y «de 12» en `caption` dentro (con letra grande, solo la cifra en `title1` y «de 12 hoy» al lado). A la derecha, una frase de ánimo según el avance (`title3`): 0 «Empieza con una práctica», menos de la mitad «Buen comienzo», la mitad o más «¡Vas muy bien!», 12 «¡Día completo! Gracias a Dios». Todo el bloque abre Hábitos, con el enlace visual «Ver mis hábitos ›».
 
 ---
+
+### 5.9 A la luz de la vela
+
+Segunda forma de acompañar, a elección de la persona: una oración sola, iluminada por la vela (`CandlelightPrayer`).
+
+- **Dónde:** Rosario, Coronilla de la Misericordia, todas las coronillas, oraciones, días de novena, ritual de la mañana y los tres oficios de la noche.
+- **Paleta propia** (`DesignTokens.candlelight`): negro cálido `#0B0705`, texto `#F6E7C8`, oro `#F1C77B`. Es la misma de día y de noche. El oro de la acción sigue llevando texto marino.
+- **Reparto:** la imagen arriba se retira al avanzar; el texto ocupa casi todo el alto con 22 dp de margen; la vela, un 19 %. Las oraciones cortas van en letra mayor.
+- **Uso:** un toque sigue; la vela abre los controles unos segundos (fijos con TalkBack). Los textos largos van por párrafos: el que se reza, iluminado.
+- **La página de debajo sigue siendo la dueña** del progreso, la voz y las cuentas.
 
 ## 6. Iconos
 
