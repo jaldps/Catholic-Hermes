@@ -97,6 +97,8 @@ Rama `claude/correcciones-278`. Doce puntos: VIS-01, MISA-05, PRIV-02, PRIV-04, 
 - **Ocho músicas propias:** cinco para contemplar y tres en tono mayor en el grupo «Para dar gracias». Cada una se repite en un círculo exacto.
 - **Fuera del oratorio**, la vela del encabezado y la de «A la luz de la vela» usan las mismas ceras y llamas. La luz mueve la imagen, nunca el texto.
 - **Detalles, medidas y archivos:** [Mi oratorio](../mi-oratorio/README.md) y [sonido](../mi-oratorio/sonido.md). Programas: `tools/oratory_scene/`.
+- **Crítico independiente (30 dic):** «apto con cambios», sin nada que bloquee; cinco hallazgos importantes y nueve menores. Corregido: la llama espera a que su vela esté cargada; su altura (también «Viva») queda por debajo del texto y de las cuentas; el vidrio azul y el cristal dejan ver lo que tienen detrás; la cera clara ya no tiene manchas de color; la lámpara de barro se toca y se mueve entera; las velas bajas se apoyan en la ola del encabezado; créditos de las novenas sin restos y con enlace a su fuente.
+- **Novenas:** 66 imágenes propias con licencia libre comprobada. Se retiraron dos por derechos dudosos (McGivney y León Magno; León usa la que ya tenía el santoral). 26 novenas siguen sin imagen libre y muestran el arte de su clase.
 
 ## La vela en el encabezado y a la luz de la vela · en la 2.9.0
 
