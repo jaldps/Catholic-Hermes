@@ -76,18 +76,18 @@ abstract class TutorialShots(private val share: Int) {
     private val w = 822
     private val h = 1782
 
-    private data class Scene(val id: String, val start: AppDestination, val today: Boolean, val commands: List<String>)
+    private data class Scene(val id: String, val start: AppDestination, val date: LocalDate?, val commands: List<String>)
 
     private fun scenes(): List<Scene> {
         val file = generateSequence(File("").absoluteFile) { it.parentFile }.map { File(it, "tools/tutorial/scenes.txt") }.first { it.isFile }
         val out = mutableListOf<Scene>()
-        var id: String? = null; var start = AppDestination.HOME; var today = false; var commands = mutableListOf<String>()
-        fun flush() { id?.let { out += Scene(it, start, today, commands) } }
+        var id: String? = null; var start = AppDestination.HOME; var date: LocalDate? = null; var commands = mutableListOf<String>()
+        fun flush() { id?.let { out += Scene(it, start, date, commands) } }
         file.readLines().map { it.substringBefore(" #").trim() }.filter { it.isNotEmpty() && !it.startsWith("#") }.forEach { line ->
             if (line.startsWith("@")) {
                 flush()
                 val (name, destination) = line.drop(1).split(' ')
-                today = line.endsWith(" today")
+                date = line.split(' ').getOrNull(2)?.let { if (it == "today") LocalDate.now() else LocalDate.parse(it) }
                 id = name; start = AppDestination.valueOf(destination); commands = mutableListOf()
             } else commands += line
         }
@@ -215,7 +215,7 @@ abstract class TutorialShots(private val share: Int) {
     }
 
     private fun draw(scene: Scene, dir: File): String? {
-        day = if (scene.today) LocalDate.now() else LocalDate.parse(System.getProperty("shots.date") ?: "2026-10-25")
+        day = scene.date ?: LocalDate.parse(System.getProperty("shots.date") ?: "2026-10-25")
         val repository = CatholicDataRepository(context, dateProvider = { CalendarDate(day.year, day.monthValue, day.dayOfMonth) }).apply { setLanguage(language) }
         val db = Room.inMemoryDatabaseBuilder(context, SanctaFidesDatabase::class.java).allowMainThreadQueries().build()
         val tts = LiturgicalTtsManager(context)

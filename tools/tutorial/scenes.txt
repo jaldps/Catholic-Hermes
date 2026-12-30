@@ -1,7 +1,7 @@
 # The tutorial's pictures, topic by topic. Drawn by screenshots.TutorialShotsATest/BTest/CTest.
 # @topic DESTINATION   the screen it starts on
 #   tap TAG    picture with TAG marked, then touches it      point TAG  picture with TAG marked
-#   «today» after the destination: the topic uses the real date, because it records something
+#   A date after the destination draws the topic on that day; «today» is the real one, for topics that record something
 #   look [TAG] plain picture, scrolled to TAG                do TAG     touches it without a picture
 #   type TAG text (es|en|pt)   enter TAG   back   wait MS     try TAG   touches it if present
 # TAG may be «text:…». Each picture is one step of the same topic in app/src/main/assets/tutorial/tutorial.json.
@@ -62,7 +62,7 @@ point home_fidelity_card
 point home_open_temptations
 tap home_weekly_mercy
 look
-@home_saint HOME
+@home_saint HOME 2026-11-04
 do today_more_toggle
 look saint_of_the_day_card
 do nav_prayers
