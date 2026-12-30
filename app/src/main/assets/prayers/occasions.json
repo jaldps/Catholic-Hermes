@@ -544,14 +544,13 @@
     "pt": "A Igreja e o Papa"
    },
    "subtitle": {
-    "es": "Por el Papa, las misiones y la Iglesia",
-    "en": "For the Pope, the missions and the Church",
-    "pt": "Pelo Papa, as missões e a Igreja"
+    "es": "Por el Papa, la Iglesia y el servicio",
+    "en": "For the Pope, the Church and service",
+    "pt": "Pelo Papa, a Igreja e o serviço"
    },
    "icon": "church",
    "prayers": [
     "oremus_pro_pontifice",
-    "alma_missionum",
     "adsumus_full",
     "prayer_for_generosity"
    ]

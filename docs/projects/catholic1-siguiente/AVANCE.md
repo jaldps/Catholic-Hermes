@@ -85,6 +85,11 @@ Rama `claude/correcciones-278`. Doce puntos: VIS-01, MISA-05, PRIV-02, PRIV-04, 
 - **Pruebas:** `Corrections278Test`, `MassTomorrowTest`, `tools/check_oratory_dom.js`. Capturas: `-Pshots.details=c278`.
 - **Sin comprobar en un teléfono:** girar mientras lee, el teclado sobre los paneles, restaurar una copia y TalkBack.
 
+## «Alma Redemptoris Mater» · pendiente de publicar
+
+- El título y el texto que se ven ya eran los auténticos (`text-overrides.json`). La ficha de reserva guardaba el formulario antiguo «Alma Missionum», sin fuente: ahora es la misma antífona. El identificador se conserva por los favoritos guardados.
+- La antífona ya no aparece en «Misiones» ni en «La Iglesia y el Papa»; sigue en las oraciones a María. El subtítulo de ese grupo ya no promete oraciones por las misiones.
+
 ## Ángelus a dos voces, voces predeterminadas y botones del tutorial · en la 2.8.1
 
 - **Causa.** El Ángelus guarda sus V. y R. en un solo texto «de quien guía», y el lector lo daba entero a la primera voz, marcas incluidas.

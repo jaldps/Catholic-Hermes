@@ -29,6 +29,14 @@ class PrayerOccasionsCatalogTest {
         }
     }
 
+    @Test fun theAntiphonOfAdventIsNotAPrayerForMissions() {
+        val raw = com.example.data.repository.PrayerAndNovenaData.vaticanOfficialPrayers.single { it.id == "alma_missionum" }
+        assertEquals("Alma Redemptoris Mater", raw.latinTitle)
+        assertEquals(listOf("marian", "daily_routine"), raw.thematicTags)
+        assertEquals("the entry and its reviewed text agree", raw,
+            com.example.data.repository.PrayerDetailsCatalog.default.mergeInto(listOf(raw)).first { it.id == raw.id })
+    }
+
     @Test fun everyPrayerHasAnOccasion() {
         prayers.forEach { p -> assertTrue("${p.id} is tagged", catalog.occasionsFor(p.id).isNotEmpty()) }
         assertTrue(catalog.occasionsFor("memorare").any { it.key == "help" })

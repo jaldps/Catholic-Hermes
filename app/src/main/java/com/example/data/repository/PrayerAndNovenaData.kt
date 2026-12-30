@@ -535,14 +535,15 @@ object PrayerAndNovenaData {
             thematicTags = listOf("marian", "daily_routine")
         ),
         VaticanPrayer(
+            // The id is kept: favourites and history are saved with it.
             id = "alma_missionum",
-            title = LocalizedText("Alma Misionera de la Madre del Redentor", "Alma Missionum Redemptoris Mater", "Alma Missionum Redemptoris Mater"),
-            latinTitle = "Alma Missionum Redemptoris Mater",
+            title = LocalizedText("Madre amorosa del Redentor", "Loving Mother of the Redeemer", "Mãe amorosa do Redentor"),
+            latinTitle = "Alma Redemptoris Mater",
             category = PrayerCategory.MARIAN,
-            leaderText = LocalizedText("Alma misionera de la Madre del Redentor, Reina del mundo, ruega por nosotros.\nCristo, escúchanos. Cristo, escúchanos. Cristo, escúchanos.\nDios Padre, ten piedad de nosotros. Dios Hijo, Redentor del mundo, ten piedad de nosotros. Dios Espíritu Santo, ten piedad de nosotros.", "Alma Missionum, Mother of the Redeemer, Queen of the world, pray for us.\nChrist, hear us. Christ, hear us. Christ, hear us.\nGod the Father in heaven, have mercy on us. God the Son, Redeemer of the world, have mercy on us. God the Holy Spirit, have mercy on us.", "Alma Missionum, Mãe do Redentor, Rainha do mundo, rogai por nós.\nCristo, ouvi-nos. Cristo, ouvi-nos. Cristo, ouvi-nos.\nDeus Pai que estais no céu, tende piedade de nós. Deus Filho, Redentor do mundo, tende piedade de nós. Deus Espírito Santo, tende piedade de nós."),
-            responseText = LocalizedText("Santa María, Madre de la Iglesia, ruega por los misioneros, para que el Evangelio sea anunciado hasta los confines de la tierra.", "Holy Mary, Mother of the Church, pray for missionaries, that the Gospel may reach the ends of the earth.", "Santa Maria, Mãe da Igreja, rogai pelos missionários, para que o Evangelho chegue até os confins da terra."),
-            whenToPray = LocalizedText("En el mes del Rosario y especialmente en el mes de octubre y en las intenciones misioneras.", "During the Rosary month and missions intentions, especially in October.", "No mês do Terço e nas intenções missionárias, especialmente em outubro."),
-            thematicTags = listOf("marian", "mission", "protection")
+            leaderText = LocalizedText("Madre amorosa del Redentor,\nque permaneces puerta abierta del cielo\ny estrella del mar,\nsocorre al pueblo que cae y procura levantarse.\nTú que engendraste, ante el asombro de la naturaleza,\na tu santo Creador,\nVirgen antes y después,\nque recibiste de labios de Gabriel aquel saludo: Ave,", "Loving Mother of the Redeemer,\nwho remain the open gate of heaven\nand star of the sea,\nhelp the falling people who strive to rise.\nYou who bore, to the wonder of nature,\nyour holy Creator,\nVirgin before and afterward,\nwho received that greeting, Ave, from Gabriel’s lips,", "Mãe amorosa do Redentor,\nque permaneceis porta aberta do céu\ne estrela do mar,\nsocorrei o povo que cai e procura levantar-se.\nVós que gerastes, diante do assombro da natureza,\nvosso santo Criador,\nVirgem antes e depois,\nque recebestes dos lábios de Gabriel aquela saudação: Ave,"),
+            responseText = LocalizedText("ten misericordia de los pecadores.", "have mercy on sinners.", "tende misericórdia dos pecadores."),
+            whenToPray = LocalizedText("Oración mariana al concluir el día, especialmente en Adviento y Navidad; en Completas, según el libro litúrgico aprobado.", "Marian prayer at the close of the day, especially in Advent and Christmas; at Compline, according to the approved liturgical book.", "Oração mariana ao concluir o dia, especialmente no Advento e no Natal; nas Completas, segundo o livro litúrgico aprovado."),
+            thematicTags = listOf("marian", "daily_routine")
         ),
         VaticanPrayer(
             id = "sub_tuum_praesidium",
