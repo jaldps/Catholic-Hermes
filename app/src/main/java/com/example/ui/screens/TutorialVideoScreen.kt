@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -69,6 +68,8 @@ import com.example.data.models.AppLanguage
 import com.example.data.repository.Tutorial
 import com.example.data.repository.TutorialVideo
 import com.example.ui.AppDestination
+import com.example.ui.design.appWindowEdges
+import com.example.ui.design.rememberAppWindowHost
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppDetailHeader
 import com.example.ui.design.AppEdgeToEdge
@@ -187,6 +188,7 @@ private fun TutorialPlayer(video: TutorialVideo, tutorial: Tutorial, language: A
         onDispose { audio?.abandonAudioFocus(listener) }
     }
 
+    val edges = rememberAppWindowHost()
     Dialog(onDismissRequest = { onClose(position) }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false, dismissOnClickOutside = false)) {
         val view = LocalView.current
         DisposableEffect(view) {
@@ -260,7 +262,7 @@ private fun TutorialPlayer(video: TutorialVideo, tutorial: Tutorial, language: A
             }
         }
         Box(Modifier.fillMaxSize().background(Color(0xFF070D18)).testTag("tutorial_video_player")) {
-            val page = Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = 16.dp, vertical = 8.dp)
+            val page = Modifier.fillMaxSize().appWindowEdges(edges).padding(horizontal = 16.dp).padding(top = 8.dp)
             if (appIsLandscapePhone()) Row(page, horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                 film(Modifier.fillMaxHeight())
                 Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.SpaceBetween) { top(); controls() }

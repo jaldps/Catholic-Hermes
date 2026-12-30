@@ -50,6 +50,22 @@ class PiperVoiceSelectionTest {
         }
     }
 
+    @Test fun automaticIsTheOwnersSupertonicPairWheneverItIsInstalled() {
+        for (language in AppLanguage.entries) {
+            val all = PiperVoicePack.forLanguage(language)
+            val supertonic = all.single { it.supertonic }.speakers
+            val first = if (language == AppLanguage.ES) 0 else 3
+            val (leader, response) = choosePiperSpeakers(all, null, null, true)
+            assertEquals(supertonic[first] to supertonic[9], leader to response)
+            assertEquals(listOf(true, true), listOf(leader!!.label.startsWith("Supertonic F${first + 1}"), response!!.label.startsWith("Supertonic M5")))
+            assertEquals(null to supertonic[9], choosePiperSpeakers(all, ANDROID_AUTOMATIC, null, true))
+            // A voice chosen by hand stays.
+            val mine = all.first { !it.supertonic }.speakers.first()
+            assertEquals(mine, choosePiperSpeakers(all, mine.key, null, true).first)
+            assertEquals(supertonic[first] to mine, choosePiperSpeakers(all, null, mine.key, true))
+        }
+    }
+
     @Test fun multilingualVoicesShareOneDownloadButNotKeysOrLabels() {
         val packs = PiperVoicePack.entries.filter { it.supertonic }
         assertEquals(AppLanguage.entries.toSet(), packs.map { it.language }.toSet())
@@ -60,7 +76,7 @@ class PiperVoiceSelectionTest {
             assertEquals(packs, pack.sharedPacks)
             assertEquals(10, pack.speakers.map { it.label }.distinct().size)
             for (speaker in pack.speakers) {
-                val other = pack.speakers[(speaker.id + 5) % 10]
+                val other = pack.speakers[if (speaker.id < 5) 9 else if (pack.language == AppLanguage.ES) 0 else 3]
                 assertEquals(speaker to other, choosePiperSpeakers(listOf(pack), speaker.key, null, true))
                 assertEquals(speaker to speaker, choosePiperSpeakers(listOf(pack), speaker.key, speaker.key, true))
             }

@@ -802,14 +802,19 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         NarrationTrace.count(NarrationTrace.Count.REQUESTS, gen)
         tracker.begin(text)
         publish()
-        queueSingle(gen, "single", text, isFemaleVoice, currentChoice(), upcoming)
+        val choice = currentChoice()
+        // A text printed as versicle and response is said in turns, and its marks are never read out.
+        val turns = if (isFemaleVoice) null else writtenParts(text, "", choice, RecitationVoiceMode.DUAL_DIALOGUE)
+        if (turns != null) queueParts(gen, turns, choice, chime = false, halves = null, upcoming = upcoming)
+        else queueSingle(gen, "single", text, isFemaleVoice, choice, upcoming)
     }
 
     /**
      * A prayer said as leader and response. In [RecitationVoiceMode.DUAL_DIALOGUE]
      * the leader is read in one voice, then, after a breath, the response
      * in another when two voices are available. The other modes read only their half (a prayer with no
-     * response is always read in full). [upcoming]: see [speakSingle].
+     * response is always read in full). A prayer printed as versicles and responses (the Angelus, a
+     * litany) alternates line by line instead: see [WrittenDialogue]. [upcoming]: see [speakSingle].
      */
     fun speakDialogue(leaderText: String, responseText: String, title: String? = null, upcoming: UpcomingSpeech? = null) {
         if (leaderText.isBlank() && responseText.isBlank()) return
@@ -833,28 +838,63 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         publish()
 
         val choice = currentChoice()
-        val parts = buildList {
+        val parts = writtenParts(leaderText, responseText, choice, mode) ?: buildList {
             if (readLeader && leaderText.isNotBlank()) add(VoicePart("leader", leaderText, response = false, choice.leader))
             if (readResponse) add(VoicePart("response", responseText, response = true, choice.response))
         }
-        if (parts.any { it.speaker != null }) {
-            queueMixed(gen, parts, choice.android, chime = true, halves = halvesOf(leaderText, responseText), upcoming = upcoming)
-            return
-        }
-        discardCarried()
+        queueParts(gen, parts, choice, chime = true, halves = halvesOf(leaderText, responseText), upcoming = upcoming)
+    }
 
-        // A short silence lets the chime ring before the first word.
-        silence(gen, "pre", 350, flush = true)
-        if (readLeader && leaderText.isNotBlank()) {
-            queuePart(gen, "leader", leaderText, female = false, flush = false, choice.android)
-        }
-        if (readLeader && readResponse) silence(gen, "breath", 900, flush = false)
-        if (readResponse) {
-            queuePart(gen, "response", responseText, female = true, flush = false, choice.android)
+    /**
+     * One thing said by one voice. [shown]: the text of the page it belongs to, highlighted while it is
+     * said. [breath]: the silence before it, unless it is the first. [halves]: the common prayer it is
+     * half of, when it is not the whole request that is one.
+     */
+    private data class VoicePart(
+        val name: String, val text: String, val response: Boolean, val speaker: PiperSpeaker?,
+        val shown: String = text, val breath: Long = 900, val halves: Pair<String, String>? = null
+    )
+
+    /**
+     * The turns of a prayer printed as versicle and response, or null when it is not. In a mode that
+     * voices only one side, the other side's turns become silence long enough to say them.
+     */
+    private fun writtenParts(leaderText: String, responseText: String, choice: NarrationChoice, mode: RecitationVoiceMode): List<VoicePart>? {
+        val turns = WrittenDialogue.turns(leaderText, responseText, requestedLanguage ?: deviceLanguage()) ?: return null
+        val both = mode == RecitationVoiceMode.DUAL_DIALOGUE || turns.none { it.response } || turns.all { it.response }
+        var yours = 0L
+        return buildList {
+            turns.forEachIndexed { i, turn ->
+                if (!both && turn.response != (mode == RecitationVoiceMode.FEMALE)) {
+                    yours += 700 + (turn.text.length * 65 / speedMultiplier).toLong()
+                } else {
+                    add(VoicePart("turn$i", turn.text, turn.response, if (turn.response) choice.response else choice.leader,
+                        shown = turn.shown, breath = TURN_BREATH_MS + yours, halves = turn.halves))
+                    yours = 0
+                }
+            }
         }
     }
 
-    private data class VoicePart(val name: String, val text: String, val response: Boolean, val speaker: PiperSpeaker?)
+    /** Says [parts] in order with whichever engine their voices need. */
+    private fun queueParts(
+        gen: Int, parts: List<VoicePart>, choice: NarrationChoice, chime: Boolean,
+        halves: Pair<String, String>?, upcoming: UpcomingSpeech?
+    ) {
+        if (parts.any { it.speaker != null }) {
+            queueMixed(gen, parts, choice.android, chime = chime, halves = halves, upcoming = upcoming)
+            return
+        }
+        discardCarried()
+        // A short silence lets the chime ring before the first word.
+        if (chime) silence(gen, "pre", 350, flush = true)
+        parts.forEachIndexed { i, part ->
+            if (i > 0) silence(gen, "breath$i", part.breath, flush = false)
+            queuePart(gen, part.name, part.text, female = part.response, flush = i == 0 && !chime, choice.android, shown = part.shown)
+            // The engine is gone: the problem is already on screen.
+            if (!tracker.playing) return
+        }
+    }
 
     /** Both halves of a dialogue, which the generated-audio cache may recognise as a public formula. */
     private fun halvesOf(leaderText: String, responseText: String): Pair<String, String>? =
@@ -902,11 +942,11 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
                 }
                 var usePiper = true
                 parts.forEachIndexed { index, part ->
-                    if (index > 0) NarrationTrace.span(NarrationTrace.Span.BREATH_WAIT, gen, index) { NarrationTrace.pause(900, gen); delay(900) }
+                    if (index > 0) NarrationTrace.span(NarrationTrace.Span.BREATH_WAIT, gen, index) { NarrationTrace.pause(part.breath, gen); delay(part.breath) }
                     val limit = if (part.speaker != null && usePiper) minOf(maxInput(), PiperTtsService.MAX_TEXT) else maxInput()
                     chunk(part.text, limit).forEachIndexed { i, text -> NarrationTrace.span(NarrationTrace.Span.PART, gen, index) {
                         val id = "g$gen:${part.name}:$i"
-                        tracker.register(id, part.text)
+                        tracker.register(id, part.shown)
                         tracker.onStart(id)
                         publish()
                         val piperPlayed = part.speaker != null && usePiper && playPiper(gen, part, text, halves)
@@ -1007,7 +1047,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
 
     private fun keyOf(text: String, part: VoicePart, halves: Pair<String, String>?) = AudioKey(
         text, checkNotNull(part.speaker), speedMultiplier, requestedLanguage ?: deviceLanguage(),
-        if (part.response) NarrationRole.RESPONSE else NarrationRole.LEADER, halves
+        if (part.response) NarrationRole.RESPONSE else NarrationRole.LEADER, part.halves ?: halves
     )
 
     /**
@@ -1052,12 +1092,12 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
                 if (chime) NarrationTrace.span(NarrationTrace.Span.CHIME_WAIT, gen) { NarrationTrace.pause(350, gen); delay(350) }
                 parts.forEachIndexed { index, part ->
                     if (index > 0) {
-                        NarrationTrace.span(NarrationTrace.Span.BREATH_WAIT, gen, index) { NarrationTrace.pause(900, gen); delay(900) }
+                        NarrationTrace.span(NarrationTrace.Span.BREATH_WAIT, gen, index) { NarrationTrace.pause(part.breath, gen); delay(part.breath) }
                         segments = segmentsOf(gen, parts, index, usePiper)
                     }
                     val current = segments
                     current.forEachIndexed { i, segment -> NarrationTrace.span(NarrationTrace.Span.PART, gen, index) {
-                        tracker.register(segment.id, part.text)
+                        tracker.register(segment.id, part.shown)
                         tracker.onStart(segment.id)
                         publish()
                         val next = current.getOrNull(i + 1)
@@ -1221,7 +1261,13 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         val choice = currentChoice()
         val part: VoicePart
         val halves: Pair<String, String>?
-        if (upcoming.dialogue) {
+        val written = if (upcoming.female) null else writtenParts(
+            upcoming.leader, upcoming.response, choice, if (upcoming.dialogue) _voiceMode.value else RecitationVoiceMode.DUAL_DIALOGUE
+        )
+        if (written != null) {
+            part = written.firstOrNull() ?: return
+            halves = if (upcoming.dialogue) halvesOf(upcoming.leader, upcoming.response) else null
+        } else if (upcoming.dialogue) {
             val mode = _voiceMode.value
             val hasResponse = upcoming.response.isNotBlank()
             val readLeader = !hasResponse || mode != RecitationVoiceMode.FEMALE
@@ -1291,7 +1337,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
     /** Queues [text] in engine-sized chunks under one logical part. */
     private fun queuePart(
         gen: Int, part: String, text: String, female: Boolean, flush: Boolean,
-        choice: VoiceChoice
+        choice: VoiceChoice, shown: String = text
     ) {
         val engine = tts
         if (engine == null || androidAvailability != VoiceAvailability.READY) {
@@ -1304,7 +1350,7 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
         val chunks = chunk(text, maxInput())
         chunks.forEachIndexed { i, piece ->
             val id = "g$gen:$part:$i"
-            tracker.register(id, text)
+            tracker.register(id, shown)
             NarrationTrace.count(NarrationTrace.Count.ANDROID_QUEUED)
             val result = engine.speak(piece, if (flush && i == 0) TextToSpeech.QUEUE_FLUSH else TextToSpeech.QUEUE_ADD, null, id)
             // A refused request never reports back; without this the narrator
@@ -1453,6 +1499,9 @@ class LiturgicalTtsManager(context: Context) : TextToSpeech.OnInitListener {
             "pt" -> AppLanguage.PT
             else -> AppLanguage.EN
         }
+        /** The silence between a versicle and its response, and before the next versicle. */
+        private const val TURN_BREATH_MS = 450L
+
         /**
          * Splits [text] into pieces no longer than [limit], preferring
          * paragraph, then sentence, then word boundaries.

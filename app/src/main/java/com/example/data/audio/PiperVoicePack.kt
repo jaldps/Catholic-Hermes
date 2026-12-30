@@ -158,7 +158,16 @@ internal data class PiperSpeaker(val pack: PiperVoicePack, val id: Int) {
 
 internal const val ANDROID_AUTOMATIC = "android:automatic"
 
-/** Auto prefers a distinct speaker from the same pack, then another installed pack. */
+/** The owner's voices for "Automatic" once Supertonic is downloaded: F1 leads in Spanish, F4 in English and Portuguese. */
+private val PiperVoicePack.defaultLeader get() = speakers[if (language == AppLanguage.ES) 0 else 3]
+
+/** M5 responds in the three languages. */
+private val PiperVoicePack.defaultResponse get() = speakers[9]
+
+/**
+ * Auto is the Supertonic pair above when it is installed (its woman responds to a man chosen by hand to lead);
+ * otherwise a distinct speaker from the same pack, then another installed pack.
+ */
 internal fun choosePiperSpeakers(
     packs: List<PiperVoicePack>,
     savedLeader: String?,
@@ -166,12 +175,14 @@ internal fun choosePiperSpeakers(
     androidAvailable: Boolean
 ): Pair<PiperSpeaker?, PiperSpeaker?> {
     if (packs.isEmpty()) return null to null
-    val speakers = packs.flatMap { it.speakers }
+    val speakers = packs.sortedByDescending { it.supertonic }.flatMap { it.speakers }
+    val preferred = packs.firstOrNull { it.supertonic }
     fun explicit(name: String?) = speakers.firstOrNull { it.key == name }
     fun canUseAndroid(name: String?) = androidAvailable && name != null && !name.startsWith("piper:")
-    val leader = explicit(savedLeader) ?: speakers.first().takeUnless { canUseAndroid(savedLeader) }
+    val leader = explicit(savedLeader) ?: (preferred?.defaultLeader ?: speakers.first()).takeUnless { canUseAndroid(savedLeader) }
     val response = explicit(savedResponse) ?: if (canUseAndroid(savedResponse)) null else {
-        if (leader != null && leader.pack.supertonic) leader.pack.speakers[(leader.id + 5) % 10]
+        if (leader != null && leader.pack.supertonic) leader.pack.run { if (leader.id < 5) defaultResponse else defaultLeader }
+        else if (leader == null && preferred != null) preferred.defaultResponse
         else leader?.pack?.speakers?.firstOrNull { it != leader }
             ?: speakers.firstOrNull { it != leader }
             ?: speakers.firstOrNull { !androidAvailable }

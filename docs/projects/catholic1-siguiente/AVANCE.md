@@ -85,6 +85,16 @@ Rama `claude/correcciones-278`. Doce puntos: VIS-01, MISA-05, PRIV-02, PRIV-04, 
 - **Pruebas:** `Corrections278Test`, `MassTomorrowTest`, `tools/check_oratory_dom.js`. Capturas: `-Pshots.details=c278`.
 - **Sin comprobar en un teléfono:** girar mientras lee, el teclado sobre los paneles, restaurar una copia y TalkBack.
 
+## Ángelus a dos voces, voces predeterminadas y botones del tutorial · en la 2.8.1
+
+- **Causa.** El Ángelus guarda sus V. y R. en un solo texto «de quien guía», y el lector lo daba entero a la primera voz, marcas incluidas.
+- **Turnos.** `WrittenDialogue` parte en turnos cualquier texto con V./R. sin tocar lo que se ve. Lo que no lleva marca es de quien guía, salvo el «Amén» que cierra un «Oremos». «Dios te salve, María…» y «Gloria al Padre…» se dicen enteros con el mismo audio guardado del Rosario; un estribillo abreviado se repite completo.
+- **Una sola voz.** Si en el Rosario se eligió oír solo a quien guía o solo la respuesta, la otra parte queda en silencio el tiempo de decirla.
+- **Voces.** `choosePiperSpeakers`: F1 y M5 en español, F4 y M5 en inglés y portugués. No se descargan solas: piden aceptar su licencia.
+- **Botones del tutorial.** La lección y el video toman los bordes de la pantalla además de los de su ventana (`appWindowEdges`), como ya hacían las hojas.
+- **Pruebas:** `WrittenDialogueTest`, `NarrationPrepareAheadTest`, `PiperVoiceSelectionTest`, `TutorialAndChapletBackTest`.
+- **Sin comprobar en un teléfono:** cómo suena y el toque de los botones.
+
 ## Tutorial de toda la app y sección de coronillas · en la 2.8.0
 
 Rama `claude/eloquent-franklin-5ie2sj`.

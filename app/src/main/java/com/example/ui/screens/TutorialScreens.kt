@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
@@ -75,6 +74,8 @@ import com.example.data.repository.TutorialPlace
 import com.example.data.repository.TutorialProgress
 import com.example.data.repository.TutorialTopic
 import com.example.ui.AppDestination
+import com.example.ui.design.appWindowEdges
+import com.example.ui.design.rememberAppWindowHost
 import com.example.ui.design.AppBackHandler
 import com.example.ui.design.AppCard
 import com.example.ui.design.AppDetailHeader
@@ -291,6 +292,7 @@ internal fun TutorialLesson(tutorial: Tutorial, topic: TutorialTopic, language: 
     fun advance() { step++; if (step >= topic.steps.size) TutorialProgress.finish(context, topic.id) }
     fun back() { if (step > 0) step-- else onClose() }
 
+    val edges = rememberAppWindowHost()
     Dialog(onDismissRequest = ::back, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false, dismissOnClickOutside = false)) {
         val wide = appIsLandscapePhone()
         @Composable fun top() {
@@ -342,7 +344,7 @@ internal fun TutorialLesson(tutorial: Tutorial, topic: TutorialTopic, language: 
             }
         }
         Box(Modifier.fillMaxSize().lumenCanvas().testTag("tutorial_lesson")) {
-            val page = Modifier.fillMaxSize().systemBarsPadding().padding(horizontal = design.spacing.gutter, vertical = 8.dp)
+            val page = Modifier.fillMaxSize().appWindowEdges(edges).padding(horizontal = design.spacing.gutter).padding(top = 8.dp)
             when {
                 finished -> Column(page) { top(); ending() }
                 wide -> Row(page, horizontalArrangement = Arrangement.spacedBy(24.dp)) {

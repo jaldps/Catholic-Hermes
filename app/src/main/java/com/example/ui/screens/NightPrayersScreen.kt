@@ -400,7 +400,7 @@ private fun ComplineView(
     val currentAntiphon = compline.marianAntiphons.getOrNull(selectedMarianAntiphonIndex)
         ?: compline.marianAntiphons.firstOrNull()
 
-    // The whole office, in order, for the voice.
+    // The whole office, in order, for the voice, which takes its V/. and R/. as turns.
     val officeText = buildString {
         listOf(
             compline.openingVerseTranslation.get(currentLanguage),
@@ -416,7 +416,7 @@ private fun ComplineView(
             compline.blessing.get(currentLanguage),
             currentAntiphon?.translatedText?.get(currentLanguage).orEmpty()
         ).filter { it.isNotBlank() }.forEach {
-            append(it.replace(Regex("[VR]/\\.\\s*"), ""))
+            append(it)
             append("\n\n")
         }
     }.trim()

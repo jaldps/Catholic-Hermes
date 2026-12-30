@@ -180,6 +180,38 @@ class NarrationPrepareAheadTest {
         assertEquals(0L, NarrationTrace.calls(Span.CHIME_WAIT))
     }
 
+    // ------------------------------------------------------------------ versicle and response
+
+    /** The Angelus as its page asks for it: the two voices alternate and the repeated prayer is made once. */
+    @Test fun theAngelusAlternatesTheTwoVoicesAndHighlightsItsPage() {
+        piper.synthMs = 100
+        val audio = narrator(PiperVoicePack.SHARVARD)
+        audio.synthesisProfile = { CacheFixtures.profileEs }
+        val angelus = com.example.data.repository.PrayerAndNovenaData.vaticanOfficialPrayers.first { it.id == "angelus" }
+        val leader = angelus.leaderText.get(AppLanguage.ES)
+        val response = angelus.responseText!!.get(AppLanguage.ES)
+        audio.speakDialogue(leader, response)
+        assertEquals(listOf(leader, response), runUntilSilent(audio))
+        assertEquals("eighteen turns, the long prayer in two chunks", 19, starts().size)
+        val made = piper.synthesized
+        assertEquals("both voices speak", setOf(0, 1), made.map { it.speaker }.toSet())
+        assertEquals(listOf(0, 1, 0, 1), made.take(4).map { it.speaker })
+        assertTrue(made.none { Regex("""[VR]/|…""").containsMatchIn(it.text) })
+        assertEquals("the Hail Mary's answer is made once", 1, made.count { it.text.startsWith("Santa María, Madre de Dios") })
+        assertOneSynthesisAtATime()
+    }
+
+    /** «Guía»: only the versicles are heard, with time to answer each one. */
+    @Test fun whenOnlyTheLeaderIsVoicedTheAnswersAreSilence() {
+        piper.synthMs = 100
+        val audio = narrator(PiperVoicePack.SHARVARD)
+        audio.setVoiceMode(RecitationVoiceMode.MALE)
+        audio.speakDialogue("V/. Envía tu Espíritu.\nR/. Y renovarás la faz de la tierra.\nV/. Oremos juntos.", "")
+        runUntilSilent(audio)
+        assertEquals(listOf("Envía tu Espíritu.", "Oremos juntos."), piper.synthesized.map { it.text })
+        assertTrue("time to answer", starts()[1] - ends()[0] > 2_000)
+    }
+
     // ------------------------------------------------------------------ the breath
 
     @Test fun theBreathCountsFromTheRealEndOfTheLeader() {

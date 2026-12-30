@@ -620,6 +620,36 @@ fun AppSearchBar(
     }
 }
 
+// ------------------------------------------------- windows over everything
+
+/** The screen's own edges, read before opening a window over it: some phones report none to the window. */
+class AppWindowHost internal constructor(internal val safe: AppSafeInsets, internal val gestureBottom: Dp, internal val view: android.view.View)
+
+/** Call it outside the Dialog, and give the result to [appWindowEdges] inside it. */
+@Composable
+fun rememberAppWindowHost(): AppWindowHost = AppWindowHost(
+    appSafeInsets(), WindowInsets.systemGestures.asPaddingValues().calculateBottomPadding(), androidx.compose.ui.platform.LocalView.current)
+
+/**
+ * Keeps the content of a full-screen Dialog clear of the bars, with a finger's gap above the gesture
+ * area as [AppSheet] does, and inside the glass when the phone lays the window past the bottom edge.
+ */
+@Composable
+fun Modifier.appWindowEdges(host: AppWindowHost): Modifier {
+    val density = androidx.compose.ui.platform.LocalDensity.current
+    val view = androidx.compose.ui.platform.LocalView.current
+    val own = appSafeInsets()
+    var past by remember { androidx.compose.runtime.mutableIntStateOf(0) }
+    val bottom = maxOf(maxOf(own.bottom, host.safe.bottom, 24.dp), host.gestureBottom,
+        WindowInsets.systemGestures.asPaddingValues().calculateBottomPadding()) + 20.dp + with(density) { past.toDp() }
+    return this
+        .onGloballyPositioned {
+            fun bottomOf(v: android.view.View) = IntArray(2).also(v::getLocationOnScreen)[1] + v.height
+            past = (bottomOf(view) - bottomOf(host.view.rootView)).coerceAtLeast(0)
+        }
+        .padding(start = maxOf(own.start, host.safe.start), top = maxOf(own.top, host.safe.top), end = maxOf(own.end, host.safe.end), bottom = bottom)
+}
+
 // ------------------------------------------------------------- sheet/menus
 
 /**

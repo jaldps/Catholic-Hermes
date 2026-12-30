@@ -55,8 +55,9 @@ import kotlin.math.roundToInt
 @OptIn(ExperimentalLayoutApi::class)
 internal fun OfflineVoiceSettings(store: PiperVoiceStore, language: AppLanguage) {
     var catalogLanguage by rememberSaveable(language) { mutableStateOf(language) }
-    val packs = PiperVoicePack.forLanguage(catalogLanguage)
-    var selected by rememberSaveable(catalogLanguage) { mutableStateOf(packs.first()) }
+    // Supertonic, the automatic voice, is offered first; a voice already downloaded is shown before it.
+    val packs = remember(catalogLanguage) { PiperVoicePack.forLanguage(catalogLanguage).sortedByDescending { it.supertonic } }
+    var selected by rememberSaveable(catalogLanguage) { mutableStateOf(packs.firstOrNull { store.isInstalled(it) } ?: packs.first()) }
     val pack = selected
     val operations by store.operations.collectAsState()
     // The files are checked once per install state, not at every download percent (each percent

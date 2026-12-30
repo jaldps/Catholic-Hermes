@@ -2,6 +2,17 @@
 
 Desde la 1.8.22, cada versión se publica también en **Releases** (columna derecha del repositorio). Las APK que pesen más de 100 MB estarán solo allí.
 
+## Catholic1 2.8.1
+
+[Descargar Catholic1 2.8.1](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.8.1/Catholic1-2.8.1.apk) · Código 109. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.
+
+- **Ángelus a dos voces.** Una voz dice cada V. y la otra contesta cada R. El Avemaría y el Gloria se rezan enteros, mitad y mitad, y la segunda voz contesta «Amén». También en el Regina Caeli, las letanías y las demás oraciones y novenas escritas con V. y R.
+- **Las marcas ya no se leen.** «V.» y «R.» siguen en la pantalla; la voz solo las usa para saber a quién le toca.
+- **Voces predeterminadas.** Con Supertonic descargada, en «Automática» guía F1 en español y F4 en inglés y portugués, y responde M5. Si elegiste otra voz, se respeta.
+- **Tutorial.** Los botones de abajo de la lección y del video quedan por encima de la barra del teléfono.
+
+[Informe](../docs/projects/catholic1-siguiente/AVANCE.md). Pendiente de prueba en teléfono físico.
+
 ## Catholic1 2.8.0
 
 [Descargar Catholic1 2.8.0](https://github.com/jaldps/Catholic-Hermes/releases/download/v2.8.0/Catholic1-2.8.0.apk) · Código 108. También disponible desde Explorar → Ajustes → Actualizaciones tras la publicación.

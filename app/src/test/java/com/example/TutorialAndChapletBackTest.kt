@@ -16,6 +16,7 @@ import com.example.ui.AppDestination
 import com.example.ui.MainApp
 import com.example.ui.theme.DesignLanguage
 import com.example.ui.theme.SanctaFidesTheme
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -66,6 +67,22 @@ class TutorialAndChapletBackTest {
         compose.onNodeWithTag("chaplet_purpose_healing").assertDoesNotExist()
         back()
         reach("chaplet_purpose_healing")
+    }
+
+    /** The bars are known to the screen, not to the lesson's own window: the buttons still clear them. */
+    @Test fun theLessonButtonsStayAboveTheNavigationBar() {
+        launch(AppDestination.TUTORIAL_GUIDED)
+        com.example.LandscapeInsetsHarness.dispatch(compose.activity, 891)
+        compose.waitForIdle()
+        waitFor("tutorial_continue")
+        compose.onNodeWithTag("tutorial_continue").performClick()
+        waitFor("tutorial_step_next")
+        compose.onNodeWithTag("tutorial_step_next").performClick()
+        compose.waitForIdle()
+        for (tag in listOf("tutorial_previous", "tutorial_step_next")) {
+            val bottom = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInWindow.bottom / compose.density.density
+            assertTrue("$tag ends at $bottom dp of 891", bottom <= 891 - 44)
+        }
     }
 
     @Test fun aSettingOpensItsOwnSheetFromTheTutorial() {
